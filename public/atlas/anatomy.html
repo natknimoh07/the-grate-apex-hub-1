@@ -2231,9 +2231,11 @@ bool inRegion(vec3 p) {
           return;
         }
         const es = sideOf(o, /^External abdominal oblique muscle\.([lr])$/i);
-        if (es) targets.push([o, es, 'external']);
+        if (es) targets.push([o, es, 'external abdominal oblique']);
         const is = sideOf(o, /^Internal abdominal oblique muscle\.([lr])$/i);
-        if (is) targets.push([o, is, 'internal']);
+        if (is) targets.push([o, is, 'internal abdominal oblique']);
+        const ts = sideOf(o, /^Transversus abdominis muscle\.([lr])$/i);
+        if (ts) targets.push([o, ts, 'transversus abdominis']);
       });
       for (const [o, side, which] of targets) {
         const m = edge[side];
@@ -2250,7 +2252,7 @@ bool inRegion(vec3 p) {
           const cx = Math.abs(a.x + b.x + c.x) / 3, cy = (a.y + b.y + c.y) / 3, cz = (a.z + b.z + c.z) / 3;
           const k = Math.round(cy * 100);
           const e = k >= lo && k <= hi ? (m.get(k) ?? m.get(k - 1) ?? m.get(k + 1)) : undefined;
-          (e !== undefined && cz > 0.06 && cx < e + 0.012 ? sheet : rest).push(idx[t], idx[t + 1], idx[t + 2]);
+          (e !== undefined && cz > (which === 'transversus abdominis' ? 0.02 : 0.06) && cx < e + 0.012 ? sheet : rest).push(idx[t], idx[t + 1], idx[t + 2]);
         }
         if (!sheet.length || !rest.length) continue;
         // the left and right muscles share one geometry (the left is the mirrored right), so each side gets its own copies
@@ -2261,7 +2263,7 @@ bool inRegion(vec3 p) {
         o.geometry = g1;
         const piece = new THREE.Mesh(g2, o.material);
         piece.position.copy(o.position); piece.quaternion.copy(o.quaternion); piece.scale.copy(o.scale);
-        piece.name = 'Aponeurosis of ' + which + ' abdominal oblique muscle.' + side;
+        piece.name = 'Aponeurosis of ' + which + ' muscle.' + side;
         piece.userData = { name: piece.name };
         o.parent.add(piece);
       }
