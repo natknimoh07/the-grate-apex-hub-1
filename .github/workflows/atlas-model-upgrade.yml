@@ -27,7 +27,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender and source tools
-        run: sudo apt-get update && sudo apt-get install -y blender unzip curl
+        run: sudo apt-get update && sudo apt-get install -y blender python3-numpy unzip curl
       - name: Stage and verify Z-Anatomy source
         run: ./atlas-upgrade/pipeline/fetch-source.sh
       - name: Inventory source collections
