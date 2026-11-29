@@ -2621,7 +2621,12 @@ bool inRegion(vec3 p) {
       }
       return supplyLoad;
     }
-    const supplyEntry = () => (selected && supplyData && supplyData[selected.userData.label.name]) || null;
+    // the oblique's aponeurosis is split off its muscle at load (splitObliqueAponeurosis), and has the muscle's supply
+    const supplyEntry = () => {
+      if (!selected || !supplyData) return null;
+      const n = selected.userData.label.name;
+      return supplyData[n] || supplyData[n.replace(/^Aponeurosis of /, '').replace(/^(.)/, c => c.toUpperCase())] || null;
+    };
     function setSupplyButtons(kind) { for (const b of supplyBtns) b.setAttribute('aria-pressed', String(b.dataset.supply === kind)); }
     function renderSupplyText(kind, part, extra) {
       supplyTextEl.replaceChildren();
