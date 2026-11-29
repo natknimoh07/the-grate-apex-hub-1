@@ -2214,6 +2214,57 @@ bool inRegion(vec3 p) {
       const b = s.match(/^(.*) ([LR])$/); if (b) { suf = b[2] === 'L' ? '.l' : '.r'; s = b[1]; }
       return s.charAt(0).toUpperCase() + s.slice(1) + suf;
     }
+    // In the muscle model the external oblique and its aponeurosis (the flat tendon sheet over the rectus abdominis) are one mesh,
+    // so the sheet is drawn in muscle red. Split the sheet off into its own mesh named "Aponeurosis of ...", which muscleColor
+    // paints as a tendon sheet. The sheet is the front part medial to the rectus's outer edge (the semilunar line).
+    function splitObliqueAponeurosis(root) {
+      root.updateMatrixWorld(true);
+      const sideOf = (o, re) => { for (let n = o; n && n !== root; n = n.parent) { const m = re.exec((n.userData && n.userData.name) || n.name || ''); if (m) return m[1].toLowerCase(); } return null; };
+      const edge = { r: new Map(), l: new Map() };   // height band (1 cm) -> outer edge of the rectus (largest |x|)
+      const targets = [], v = new THREE.Vector3();
+      root.traverse(o => {
+        if (!o.isMesh) return;
+        const rs = sideOf(o, /^Rectus abdominis muscle\.([lr])$/i);
+        if (rs) {
+          const pos = o.geometry.attributes.position, m = edge[rs];
+          for (let i = 0; i < pos.count; i++) { v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); const k = Math.round(v.y * 100); m.set(k, Math.max(m.get(k) || 0, Math.abs(v.x))); }
+          return;
+        }
+        const es = sideOf(o, /^External abdominal oblique muscle\.([lr])$/i);
+        if (es) targets.push([o, es]);
+      });
+      for (const [o, side] of targets) {
+        const m = edge[side];
+        if (!m.size) continue;
+        const keys = [...m.keys()], lo = Math.min(...keys), hi = Math.max(...keys);
+        const g = o.geometry, pos = g.attributes.position;
+        const idx = g.index ? g.index.array : Uint32Array.from({ length: pos.count }, (_, i) => i);
+        const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+        const sheet = [], rest = [];
+        for (let t = 0; t < idx.length; t += 3) {
+          a.fromBufferAttribute(pos, idx[t]).applyMatrix4(o.matrixWorld);
+          b.fromBufferAttribute(pos, idx[t + 1]).applyMatrix4(o.matrixWorld);
+          c.fromBufferAttribute(pos, idx[t + 2]).applyMatrix4(o.matrixWorld);
+          const cx = Math.abs(a.x + b.x + c.x) / 3, cy = (a.y + b.y + c.y) / 3, cz = (a.z + b.z + c.z) / 3;
+          const k = Math.round(cy * 100);
+          const e = k >= lo && k <= hi ? (m.get(k) ?? m.get(k - 1) ?? m.get(k + 1)) : undefined;
+          (e !== undefined && cz > 0.06 && cx < e + 0.012 ? sheet : rest).push(idx[t], idx[t + 1], idx[t + 2]);
+        }
+        if (!sheet.length || !rest.length) continue;
+        // the left and right muscles share one geometry (the left is the mirrored right), so each side gets its own copies
+        const g2 = g.clone();
+        g2.setIndex(sheet);
+        const g1 = g.clone();
+        g1.setIndex(rest);
+        o.geometry = g1;
+        const piece = new THREE.Mesh(g2, o.material);
+        piece.position.copy(o.position); piece.quaternion.copy(o.quaternion); piece.scale.copy(o.scale);
+        piece.name = 'Aponeurosis of external abdominal oblique muscle.' + side;
+        piece.userData = { name: piece.name };
+        o.parent.add(piece);
+      }
+      root.updateMatrixWorld(true);
+    }
     function rawName(o) {
       for (let n = o; n; n = n.parent) if (n.userData && n.userData.name) return n.userData.name;
       return (o.name || 'Unnamed structure').replace(/_/g, ' ');
@@ -2381,9 +2432,7 @@ bool inRegion(vec3 p) {
           if (parts.length === 1) s.group = parts[0];
           else { s.group = new THREE.Group(); parts.forEach(p => s.group.add(p)); }
           if (s.offset) s.group.position.set(...s.offset);
-          // The model's internal oblique reaches the midline in the same plane as the rectus abdominis (front faces 0.122 vs 0.120 m),
-          // so they overlap and flicker. In life the rectus lies in its sheath, in front of the deep muscles: bring it forward 5 mm.
-          s.group.traverse(n => { if (/^Rectus abdominis muscle\.[lr]$/i.test(n.name || '')) n.position.z += 0.005; });
+          if (s.id === 'muscular') splitObliqueAponeurosis(s.group);
           s.group.traverse(n => { if (/^VH_F_/.test(n.name || '')) { n.userData.name = vhName(n.name); if (REPRO_IDS[n.name]) n.userData.onto = REPRO_IDS[n.name]; } });
           const kids = SYSTEMS.filter(c => c.via === s.id);
           const moves = [], drops = [];
