@@ -2514,6 +2514,30 @@
    ]
   }
  },
+ "Transversus abdominis muscle": {
+  "n": {
+   "t": "Lower intercostal nerves (T7-T12), with the iliohypogastric and ilio-inguinal nerves (L1).",
+   "m": [
+    "Intercostal nerves",
+    "Iliohypogastric nerve",
+    "Ilio-inguinal nerve"
+   ]
+  },
+  "a": {
+   "t": "Lower posterior intercostal, subcostal and lumbar arteries, with the deep circumflex iliac and the superior and inferior epigastric arteries.",
+   "m": [
+    "Posterior intercostal arteries",
+    "Subcostal artery",
+    "Lumbar arteries"
+   ]
+  },
+  "v": {
+   "t": "Lumbar and lower posterior intercostal veins, with the deep circumflex iliac and epigastric veins.",
+   "m": [
+    "Lumbar veins"
+   ]
+  }
+ },
  "Quadratus lumborum muscle": {
   "n": {
    "t": "Anterior rami of the upper lumbar nerves (T12-L4). The model does not draw these separately.",
