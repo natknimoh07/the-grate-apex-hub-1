@@ -2231,9 +2231,11 @@ bool inRegion(vec3 p) {
           return;
         }
         const es = sideOf(o, /^External abdominal oblique muscle\.([lr])$/i);
-        if (es) targets.push([o, es]);
+        if (es) targets.push([o, es, 'external']);
+        const is = sideOf(o, /^Internal abdominal oblique muscle\.([lr])$/i);
+        if (is) targets.push([o, is, 'internal']);
       });
-      for (const [o, side] of targets) {
+      for (const [o, side, which] of targets) {
         const m = edge[side];
         if (!m.size) continue;
         const keys = [...m.keys()], lo = Math.min(...keys), hi = Math.max(...keys);
@@ -2259,7 +2261,7 @@ bool inRegion(vec3 p) {
         o.geometry = g1;
         const piece = new THREE.Mesh(g2, o.material);
         piece.position.copy(o.position); piece.quaternion.copy(o.quaternion); piece.scale.copy(o.scale);
-        piece.name = 'Aponeurosis of external abdominal oblique muscle.' + side;
+        piece.name = 'Aponeurosis of ' + which + ' abdominal oblique muscle.' + side;
         piece.userData = { name: piece.name };
         o.parent.add(piece);
       }
