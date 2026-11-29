@@ -3419,5 +3419,1381 @@
     "Internal jugular vein"
    ]
   }
+ },
+ "Occipitalis muscle": {
+  "n": {
+   "t": "Posterior auricular branch of the facial nerve (VII).",
+   "m": [
+    "Facial nerve (VII)"
+   ]
+  },
+  "a": {
+   "t": "Occipital artery and posterior auricular artery.",
+   "m": [
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Occipital and posterior auricular veins.",
+   "m": [
+    "Occipital vein",
+    "Posterior auricular vein"
+   ]
+  }
+ },
+ "Temporoparietalis muscle": {
+  "n": {
+   "t": "Temporal branches of the facial nerve (VII).",
+   "m": [
+    "Facial nerve (VII)"
+   ]
+  },
+  "a": {
+   "t": "Superficial temporal artery.",
+   "m": [
+    "Superficial temporal artery"
+   ]
+  },
+  "v": {
+   "t": "Superficial temporal veins.",
+   "m": [
+    "Superficial temporal veins"
+   ]
+  }
+ },
+ "Nasalis muscle": {
+  "n": {
+   "t": "Buccal branches of the facial nerve (VII).",
+   "m": [
+    "Facial nerve (VII)"
+   ]
+  },
+  "a": {
+   "t": "Lateral nasal branch of the facial artery, with the infra-orbital and dorsal nasal arteries.",
+   "m": [
+    "Facial artery"
+   ]
+  },
+  "v": {
+   "t": "Facial vein, with the angular vein.",
+   "m": [
+    "Facial vein",
+    "Angular vein"
+   ]
+  }
+ },
+ "Procerus muscle": {
+  "n": {
+   "t": "Temporal and zygomatic branches of the facial nerve (VII).",
+   "m": [
+    "Facial nerve (VII)"
+   ]
+  },
+  "a": {
+   "t": "Angular artery (end of the facial artery) and the dorsal nasal artery.",
+   "m": [
+    "Angular artery"
+   ]
+  },
+  "v": {
+   "t": "Angular vein.",
+   "m": [
+    "Angular vein"
+   ]
+  }
+ },
+ "Orbicularis oris muscle": {
+  "n": {
+   "t": "Buccal and marginal mandibular branches of the facial nerve (VII).",
+   "m": [
+    "Facial nerve (VII)"
+   ]
+  },
+  "a": {
+   "t": "Superior and inferior labial arteries (from the facial artery).",
+   "m": [
+    "Superior labial artery",
+    "Inferior labial artery"
+   ]
+  },
+  "v": {
+   "t": "Superior and inferior labial veins, draining to the facial vein.",
+   "m": [
+    "Superior labial vein",
+    "Inferior labial veins"
+   ]
+  }
+ },
+ "Zygomaticus major muscle": {
+  "n": {
+   "t": "Zygomatic and buccal branches of the facial nerve (VII).",
+   "m": [
+    "Facial nerve (VII)"
+   ]
+  },
+  "a": {
+   "t": "Facial artery (its superior labial branch).",
+   "m": [
+    "Facial artery"
+   ]
+  },
+  "v": {
+   "t": "Facial vein.",
+   "m": [
+    "Facial vein"
+   ]
+  }
+ },
+ "Zygomaticus minor muscle": {
+  "n": {
+   "t": "Zygomatic and buccal branches of the facial nerve (VII).",
+   "m": [
+    "Facial nerve (VII)"
+   ]
+  },
+  "a": {
+   "t": "Facial artery (its superior labial branch).",
+   "m": [
+    "Facial artery"
+   ]
+  },
+  "v": {
+   "t": "Facial vein.",
+   "m": [
+    "Facial vein"
+   ]
+  }
+ },
+ "Risorius muscle": {
+  "n": {
+   "t": "Buccal branch of the facial nerve (VII).",
+   "m": [
+    "Facial nerve (VII)"
+   ]
+  },
+  "a": {
+   "t": "Facial artery and the transverse facial artery.",
+   "m": [
+    "Facial artery",
+    "Transverse facial artery"
+   ]
+  },
+  "v": {
+   "t": "Facial vein.",
+   "m": [
+    "Facial vein"
+   ]
+  }
+ },
+ "Mentalis muscle": {
+  "n": {
+   "t": "Marginal mandibular branch of the facial nerve (VII).",
+   "m": [
+    "Facial nerve (VII)"
+   ]
+  },
+  "a": {
+   "t": "Inferior labial artery (from the facial artery) and the mental branch of the inferior alveolar artery.",
+   "m": [
+    "Inferior labial artery",
+    "Mental branch of inferior alveolar artery"
+   ]
+  },
+  "v": {
+   "t": "Inferior labial veins, draining to the facial vein.",
+   "m": [
+    "Inferior labial veins",
+    "Facial vein"
+   ]
+  }
+ },
+ "Deep part of masseter": {
+  "n": {
+   "t": "Masseteric nerve, from the anterior division of the mandibular nerve (V3).",
+   "m": [
+    "Anterior division of mandibular nerve"
+   ]
+  },
+  "a": {
+   "t": "Masseteric branch of the maxillary artery, with the transverse facial artery.",
+   "m": [
+    "Maxillary artery",
+    "Transverse facial artery"
+   ]
+  },
+  "v": {
+   "t": "Masseteric veins, draining to the pterygoid plexus and the retromandibular vein.",
+   "m": [
+    "Retromandibular vein"
+   ]
+  }
+ },
+ "Inferior head of lateral pterygoid muscle": {
+  "n": {
+   "t": "Nerve to the lateral pterygoid, from the anterior division of the mandibular nerve (V3).",
+   "m": [
+    "Anterior division of mandibular nerve"
+   ]
+  },
+  "a": {
+   "t": "Pterygoid branches of the maxillary artery.",
+   "m": [
+    "Maxillary artery"
+   ]
+  },
+  "v": {
+   "t": "Pterygoid venous plexus, draining to the maxillary veins.",
+   "m": [
+    "Maxillary veins"
+   ]
+  }
+ },
+ "Superior head of lateral pterygoid muscle": {
+  "n": {
+   "t": "Nerve to the lateral pterygoid, from the anterior division of the mandibular nerve (V3).",
+   "m": [
+    "Anterior division of mandibular nerve"
+   ]
+  },
+  "a": {
+   "t": "Pterygoid branches of the maxillary artery.",
+   "m": [
+    "Maxillary artery"
+   ]
+  },
+  "v": {
+   "t": "Pterygoid venous plexus, draining to the maxillary veins.",
+   "m": [
+    "Maxillary veins"
+   ]
+  }
+ },
+ "Temporalis muscle": {
+  "n": {
+   "t": "Deep temporal nerves, from the anterior division of the mandibular nerve (V3).",
+   "m": [
+    "Anterior division of mandibular nerve"
+   ]
+  },
+  "a": {
+   "t": "Deep temporal arteries (from the maxillary artery), with the middle temporal artery.",
+   "m": [
+    "Anterior deep temporal artery",
+    "Posterior deep temporal artery"
+   ]
+  },
+  "v": {
+   "t": "Deep temporal veins, draining to the pterygoid plexus.",
+   "m": [
+    "Maxillary veins"
+   ]
+  }
+ },
+ "Palatopharyngeus muscle": {
+  "n": {
+   "t": "Pharyngeal plexus (fibres of the vagus nerve, X).",
+   "m": [
+    "Vagus nerve (X)"
+   ]
+  },
+  "a": {
+   "t": "Ascending pharyngeal artery, with the ascending palatine and greater palatine arteries.",
+   "m": [
+    "Ascending pharyngeal artery",
+    "Greater palatine artery"
+   ]
+  },
+  "v": {
+   "t": "Pharyngeal venous plexus, draining to the internal jugular vein.",
+   "m": [
+    "Internal jugular vein"
+   ]
+  }
+ },
+ "Stylopharyngeus muscle": {
+  "n": {
+   "t": "Glossopharyngeal nerve (IX), the only muscle it supplies.",
+   "m": [
+    "Glossopharyngeal nerve (IX)"
+   ]
+  },
+  "a": {
+   "t": "Pharyngeal branch of the ascending pharyngeal artery.",
+   "m": [
+    "Ascending pharyngeal artery"
+   ]
+  },
+  "v": {
+   "t": "Pharyngeal venous plexus, draining to the internal jugular vein.",
+   "m": [
+    "Internal jugular vein"
+   ]
+  }
+ },
+ "Longus colli muscle": {
+  "n": {
+   "t": "Anterior rami of the cervical nerves (C2-C6). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Inferior thyroid, ascending pharyngeal and vertebral arteries.",
+   "m": [
+    "Inferior thyroid artery",
+    "Ascending pharyngeal artery",
+    "Vertebral artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Longus capitis muscle": {
+  "n": {
+   "t": "Anterior rami of the cervical nerves (C1-C3). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Ascending pharyngeal and vertebral arteries.",
+   "m": [
+    "Ascending pharyngeal artery",
+    "Vertebral artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Rectus anterior capitis muscle": {
+  "n": {
+   "t": "Anterior ramus of C1 (lateralis: C1-C2). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Vertebral and ascending pharyngeal arteries.",
+   "m": [
+    "Vertebral artery",
+    "Ascending pharyngeal artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Rectus lateralis capitis muscle": {
+  "n": {
+   "t": "Anterior ramus of C1 (lateralis: C1-C2). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Vertebral and ascending pharyngeal arteries.",
+   "m": [
+    "Vertebral artery",
+    "Ascending pharyngeal artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Stylohyoid muscle": {
+  "n": {
+   "t": "Stylohyoid branch of the facial nerve (VII).",
+   "m": [
+    "Facial nerve (VII)"
+   ]
+  },
+  "a": {
+   "t": "Facial, occipital and posterior auricular arteries.",
+   "m": [
+    "Facial artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Facial vein.",
+   "m": [
+    "Facial vein"
+   ]
+  }
+ },
+ "Geniohyoid muscle": {
+  "n": {
+   "t": "Fibres of C1, carried by the hypoglossal nerve (XII).",
+   "m": [
+    "Hypoglossal nerve (XII)"
+   ]
+  },
+  "a": {
+   "t": "Sublingual branch of the lingual artery. The model does not draw the lingual artery.",
+   "m": []
+  },
+  "v": {
+   "t": "Lingual vein.",
+   "m": [
+    "Lingual vein"
+   ]
+  }
+ },
+ "Sternohyoid muscle": {
+  "n": {
+   "t": "Ansa cervicalis (C1-C3). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Superior thyroid artery.",
+   "m": []
+  },
+  "v": {
+   "t": "Superior thyroid vein.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "Sternothyroid muscle": {
+  "n": {
+   "t": "Ansa cervicalis (C1-C3). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Superior thyroid artery.",
+   "m": []
+  },
+  "v": {
+   "t": "Superior thyroid vein.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "Omohyoid muscle": {
+  "n": {
+   "t": "Ansa cervicalis (C1-C3). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Superior thyroid artery.",
+   "m": []
+  },
+  "v": {
+   "t": "Superior thyroid vein.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "Thyrohyoid muscle": {
+  "n": {
+   "t": "Fibres of C1, carried by the hypoglossal nerve (XII).",
+   "m": [
+    "Hypoglossal nerve (XII)"
+   ]
+  },
+  "a": {
+   "t": "Superior thyroid artery.",
+   "m": []
+  },
+  "v": {
+   "t": "Superior thyroid vein.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "Oblique part of cricothyroid muscle": {
+  "n": {
+   "t": "External laryngeal nerve, from the superior laryngeal branch of the vagus nerve (X).",
+   "m": [
+    "Vagus nerve (X)"
+   ]
+  },
+  "a": {
+   "t": "Cricothyroid branch of the superior thyroid artery, with the superior laryngeal artery.",
+   "m": []
+  },
+  "v": {
+   "t": "Superior thyroid vein.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "Straight part of cricothyroid muscle": {
+  "n": {
+   "t": "External laryngeal nerve, from the superior laryngeal branch of the vagus nerve (X).",
+   "m": [
+    "Vagus nerve (X)"
+   ]
+  },
+  "a": {
+   "t": "Cricothyroid branch of the superior thyroid artery, with the superior laryngeal artery.",
+   "m": []
+  },
+  "v": {
+   "t": "Superior thyroid vein.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "External part of thyro-arytenoid muscle": {
+  "n": {
+   "t": "Recurrent laryngeal nerve, a branch of the vagus nerve (X).",
+   "m": [
+    "Vagus nerve (X)"
+   ]
+  },
+  "a": {
+   "t": "Inferior laryngeal artery (from the inferior thyroid) and the superior laryngeal artery.",
+   "m": [
+    "Inferior thyroid artery"
+   ]
+  },
+  "v": {
+   "t": "Laryngeal veins, draining to the superior and inferior thyroid veins.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "Thyro-epiglottic part of thyro-arytenoid muscle": {
+  "n": {
+   "t": "Recurrent laryngeal nerve, a branch of the vagus nerve (X).",
+   "m": [
+    "Vagus nerve (X)"
+   ]
+  },
+  "a": {
+   "t": "Inferior laryngeal artery (from the inferior thyroid) and the superior laryngeal artery.",
+   "m": [
+    "Inferior thyroid artery"
+   ]
+  },
+  "v": {
+   "t": "Laryngeal veins, draining to the superior and inferior thyroid veins.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "Ary-epiglottic part of oblique arytenoid muscle": {
+  "n": {
+   "t": "Recurrent laryngeal nerve, a branch of the vagus nerve (X).",
+   "m": [
+    "Vagus nerve (X)"
+   ]
+  },
+  "a": {
+   "t": "Inferior laryngeal artery (from the inferior thyroid) and the superior laryngeal artery.",
+   "m": [
+    "Inferior thyroid artery"
+   ]
+  },
+  "v": {
+   "t": "Laryngeal veins, draining to the superior and inferior thyroid veins.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "Lateral crico-arytenoid muscle": {
+  "n": {
+   "t": "Recurrent laryngeal nerve, a branch of the vagus nerve (X).",
+   "m": [
+    "Vagus nerve (X)"
+   ]
+  },
+  "a": {
+   "t": "Inferior laryngeal artery (from the inferior thyroid) and the superior laryngeal artery.",
+   "m": [
+    "Inferior thyroid artery"
+   ]
+  },
+  "v": {
+   "t": "Laryngeal veins, draining to the superior and inferior thyroid veins.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "Posterior crico-arytenoid muscle": {
+  "n": {
+   "t": "Recurrent laryngeal nerve, a branch of the vagus nerve (X).",
+   "m": [
+    "Vagus nerve (X)"
+   ]
+  },
+  "a": {
+   "t": "Inferior laryngeal artery (from the inferior thyroid) and the superior laryngeal artery.",
+   "m": [
+    "Inferior thyroid artery"
+   ]
+  },
+  "v": {
+   "t": "Laryngeal veins, draining to the superior and inferior thyroid veins.",
+   "m": [
+    "Superior thyroid vein"
+   ]
+  }
+ },
+ "External intercostal muscles": {
+  "n": {
+   "t": "Intercostal nerves (anterior rami of T1-T11).",
+   "m": [
+    "Intercostal nerves"
+   ]
+  },
+  "a": {
+   "t": "Posterior intercostal arteries (from the aorta) and the anterior intercostal arteries (from the internal thoracic artery).",
+   "m": [
+    "Posterior intercostal arteries"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Internal intercostal muscles": {
+  "n": {
+   "t": "Intercostal nerves (anterior rami of T1-T11).",
+   "m": [
+    "Intercostal nerves"
+   ]
+  },
+  "a": {
+   "t": "Posterior intercostal arteries (from the aorta) and the anterior intercostal arteries (from the internal thoracic artery).",
+   "m": [
+    "Posterior intercostal arteries"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Innermost intercostal muscles": {
+  "n": {
+   "t": "Intercostal nerves (anterior rami of T1-T11).",
+   "m": [
+    "Intercostal nerves"
+   ]
+  },
+  "a": {
+   "t": "Posterior intercostal arteries (from the aorta) and the anterior intercostal arteries (from the internal thoracic artery).",
+   "m": [
+    "Posterior intercostal arteries"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Transversus thoracis muscle": {
+  "n": {
+   "t": "Intercostal nerves (T2-T6).",
+   "m": [
+    "Intercostal nerves"
+   ]
+  },
+  "a": {
+   "t": "Internal thoracic artery and its anterior intercostal branches.",
+   "m": []
+  },
+  "v": {
+   "t": "Internal thoracic veins.",
+   "m": []
+  }
+ },
+ "Subclavius muscle": {
+  "n": {
+   "t": "Nerve to subclavius (C5-C6, from the upper trunk of the brachial plexus). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Clavicular branch of the thoraco-acromial artery and the suprascapular artery.",
+   "m": [
+    "Thoraco-acromial artery",
+    "Suprascapular artery"
+   ]
+  },
+  "v": {
+   "t": "Veins that accompany the arteries, draining to the subclavian vein.",
+   "m": []
+  }
+ },
+ "Serratus posterior superior muscle": {
+  "n": {
+   "t": "Intercostal nerves (T2-T5).",
+   "m": [
+    "Intercostal nerves"
+   ]
+  },
+  "a": {
+   "t": "Posterior intercostal arteries.",
+   "m": [
+    "Posterior intercostal arteries"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Serratus posterior inferior muscle": {
+  "n": {
+   "t": "Intercostal nerves (T9-T11) and the subcostal nerve (T12).",
+   "m": [
+    "Intercostal nerves"
+   ]
+  },
+  "a": {
+   "t": "Posterior intercostal and subcostal arteries.",
+   "m": [
+    "Posterior intercostal arteries",
+    "Subcostal artery"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal and subcostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Pyramidalis muscle": {
+  "n": {
+   "t": "Subcostal nerve (T12). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Inferior epigastric artery.",
+   "m": [
+    "Inferior epigastric artery"
+   ]
+  },
+  "v": {
+   "t": "Inferior epigastric vein.",
+   "m": [
+    "Inferior epigastric vein"
+   ]
+  }
+ },
+ "Iliocostalis lumborum muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Lumbar arteries.",
+   "m": [
+    "Lumbar arteries"
+   ]
+  },
+  "v": {
+   "t": "Lumbar veins.",
+   "m": [
+    "Lumbar veins"
+   ]
+  }
+ },
+ "Iliocostalis thoracis muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Posterior intercostal arteries (their dorsal branches).",
+   "m": [
+    "Posterior intercostal arteries"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Longissimus thoracis muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Posterior intercostal arteries (their dorsal branches).",
+   "m": [
+    "Posterior intercostal arteries"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Spinalis thoracis muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Posterior intercostal arteries (their dorsal branches).",
+   "m": [
+    "Posterior intercostal arteries"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Multifidus thoracis muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Posterior intercostal arteries (their dorsal branches).",
+   "m": [
+    "Posterior intercostal arteries"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Semispinalis thoracis muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Posterior intercostal arteries (their dorsal branches).",
+   "m": [
+    "Posterior intercostal arteries"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Interspinales thoracis muscles": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Posterior intercostal arteries (their dorsal branches).",
+   "m": [
+    "Posterior intercostal arteries"
+   ]
+  },
+  "v": {
+   "t": "Posterior intercostal veins, draining to the azygos vein.",
+   "m": [
+    "Azygos vein"
+   ]
+  }
+ },
+ "Iliocostalis colli muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Deep cervical and vertebral arteries, with the occipital artery.",
+   "m": [
+    "Deep cervical artery",
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and deep cervical veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Longissimus colli muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Deep cervical and vertebral arteries, with the occipital artery.",
+   "m": [
+    "Deep cervical artery",
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and deep cervical veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Longissimus capitis muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Deep cervical and vertebral arteries, with the occipital artery.",
+   "m": [
+    "Deep cervical artery",
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and deep cervical veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Spinalis capitis muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Deep cervical and vertebral arteries, with the occipital artery.",
+   "m": [
+    "Deep cervical artery",
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and deep cervical veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Spinalis colli muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Deep cervical and vertebral arteries, with the occipital artery.",
+   "m": [
+    "Deep cervical artery",
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and deep cervical veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Multifidus colli muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Deep cervical and vertebral arteries, with the occipital artery.",
+   "m": [
+    "Deep cervical artery",
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and deep cervical veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Semispinalis colli muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Deep cervical and vertebral arteries, with the occipital artery.",
+   "m": [
+    "Deep cervical artery",
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and deep cervical veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Interspinales colli muscles": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Deep cervical and vertebral arteries, with the occipital artery.",
+   "m": [
+    "Deep cervical artery",
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and deep cervical veins.",
+   "m": [
+    "Vertebral vein"
+   ]
+  }
+ },
+ "Multifidus lumborum muscle": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Lumbar arteries.",
+   "m": [
+    "Lumbar arteries"
+   ]
+  },
+  "v": {
+   "t": "Lumbar veins.",
+   "m": [
+    "Lumbar veins"
+   ]
+  }
+ },
+ "Interspinales lumborum muscles": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Lumbar arteries.",
+   "m": [
+    "Lumbar arteries"
+   ]
+  },
+  "v": {
+   "t": "Lumbar veins.",
+   "m": [
+    "Lumbar veins"
+   ]
+  }
+ },
+ "Dorsal parts of lateral intertransversarii lumborum muscles": {
+  "n": {
+   "t": "Posterior rami of the spinal nerves (segmental). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Lumbar arteries.",
+   "m": [
+    "Lumbar arteries"
+   ]
+  },
+  "v": {
+   "t": "Lumbar veins.",
+   "m": [
+    "Lumbar veins"
+   ]
+  }
+ },
+ "Ventral parts of lateral intertransversarii lumborum muscles": {
+  "n": {
+   "t": "Anterior rami of the lumbar nerves. The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Lumbar arteries.",
+   "m": [
+    "Lumbar arteries"
+   ]
+  },
+  "v": {
+   "t": "Lumbar veins.",
+   "m": [
+    "Lumbar veins"
+   ]
+  }
+ },
+ "Splenius capitis muscle": {
+  "n": {
+   "t": "Posterior rami of the middle and lower cervical nerves. The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Occipital artery and the transverse cervical artery.",
+   "m": [
+    "Occipital artery",
+    "Transverse cervical artery"
+   ]
+  },
+  "v": {
+   "t": "Occipital vein and the deep cervical veins.",
+   "m": [
+    "Occipital vein"
+   ]
+  }
+ },
+ "Splenius colli muscle": {
+  "n": {
+   "t": "Posterior rami of the middle and lower cervical nerves. The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Occipital artery and the transverse cervical artery.",
+   "m": [
+    "Occipital artery",
+    "Transverse cervical artery"
+   ]
+  },
+  "v": {
+   "t": "Occipital vein and the deep cervical veins.",
+   "m": [
+    "Occipital vein"
+   ]
+  }
+ },
+ "Obliquus inferior capitis muscle": {
+  "n": {
+   "t": "Suboccipital nerve (posterior ramus of C1). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Vertebral artery and the occipital artery.",
+   "m": [
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and occipital veins.",
+   "m": [
+    "Vertebral vein",
+    "Occipital vein"
+   ]
+  }
+ },
+ "Obliquus superior capitis muscle": {
+  "n": {
+   "t": "Suboccipital nerve (posterior ramus of C1). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Vertebral artery and the occipital artery.",
+   "m": [
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and occipital veins.",
+   "m": [
+    "Vertebral vein",
+    "Occipital vein"
+   ]
+  }
+ },
+ "Rectus posterior major capitis muscle": {
+  "n": {
+   "t": "Suboccipital nerve (posterior ramus of C1). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Vertebral artery and the occipital artery.",
+   "m": [
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and occipital veins.",
+   "m": [
+    "Vertebral vein",
+    "Occipital vein"
+   ]
+  }
+ },
+ "Rectus posterior minor capitis muscle": {
+  "n": {
+   "t": "Suboccipital nerve (posterior ramus of C1). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Vertebral artery and the occipital artery.",
+   "m": [
+    "Vertebral artery",
+    "Occipital artery"
+   ]
+  },
+  "v": {
+   "t": "Vertebral and occipital veins.",
+   "m": [
+    "Vertebral vein",
+    "Occipital vein"
+   ]
+  }
+ },
+ "Coccygeus muscle": {
+  "n": {
+   "t": "Anterior rami of S3-S4 (nerve to coccygeus). The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Inferior gluteal and internal pudendal arteries.",
+   "m": [
+    "Inferior gluteal artery",
+    "Internal pudendal artery"
+   ]
+  },
+  "v": {
+   "t": "Inferior gluteal and internal pudendal veins.",
+   "m": [
+    "Inferior gluteal veins",
+    "Internal pudendal vein"
+   ]
+  }
+ },
+ "Iliococcygeus muscle": {
+  "n": {
+   "t": "Nerve to levator ani (S3-S4), with branches of the pudendal nerve. The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Inferior gluteal and internal pudendal arteries.",
+   "m": [
+    "Inferior gluteal artery",
+    "Internal pudendal artery"
+   ]
+  },
+  "v": {
+   "t": "Inferior gluteal and internal pudendal veins.",
+   "m": [
+    "Inferior gluteal veins",
+    "Internal pudendal vein"
+   ]
+  }
+ },
+ "Pubococcygeus muscle": {
+  "n": {
+   "t": "Nerve to levator ani (S3-S4), with branches of the pudendal nerve. The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Inferior gluteal and internal pudendal arteries.",
+   "m": [
+    "Inferior gluteal artery",
+    "Internal pudendal artery"
+   ]
+  },
+  "v": {
+   "t": "Inferior gluteal and internal pudendal veins.",
+   "m": [
+    "Inferior gluteal veins",
+    "Internal pudendal vein"
+   ]
+  }
+ },
+ "Pubo-analis muscle": {
+  "n": {
+   "t": "Nerve to levator ani (S3-S4), with branches of the pudendal nerve. The model does not draw these separately.",
+   "m": []
+  },
+  "a": {
+   "t": "Inferior gluteal and internal pudendal arteries.",
+   "m": [
+    "Inferior gluteal artery",
+    "Internal pudendal artery"
+   ]
+  },
+  "v": {
+   "t": "Inferior gluteal and internal pudendal veins.",
+   "m": [
+    "Inferior gluteal veins",
+    "Internal pudendal vein"
+   ]
+  }
+ },
+ "Quadratus plantae muscle": {
+  "n": {
+   "t": "Lateral plantar nerve.",
+   "m": [
+    "Lateral plantar nerve"
+   ]
+  },
+  "a": {
+   "t": "Lateral plantar artery.",
+   "m": [
+    "Lateral plantar artery"
+   ]
+  },
+  "v": {
+   "t": "Lateral plantar veins.",
+   "m": [
+    "Lateral plantar veins"
+   ]
+  }
+ },
+ "(Opponens digiti minimi muscle of foot)": {
+  "n": {
+   "t": "Lateral plantar nerve. This muscle is not always present.",
+   "m": [
+    "Lateral plantar nerve"
+   ]
+  },
+  "a": {
+   "t": "Lateral plantar artery.",
+   "m": [
+    "Lateral plantar artery"
+   ]
+  },
+  "v": {
+   "t": "Lateral plantar veins.",
+   "m": [
+    "Lateral plantar veins"
+   ]
+  }
  }
 }
