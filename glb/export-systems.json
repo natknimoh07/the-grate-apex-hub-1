@@ -1,0 +1,16 @@
+[
+  {
+    "key": "skeletal",
+    "label": "Skeletal system",
+    "collections": [
+      "Bonus collection/Skeletal system"
+    ]
+  },
+  {
+    "key": "muscular_insertions",
+    "label": "Muscular insertions",
+    "collections": [
+      "2: Muscular insertions"
+    ]
+  }
+]

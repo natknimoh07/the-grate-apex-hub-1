@@ -1,0 +1,3527 @@
+[
+  {
+    "node": "Rectus abdominis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "(Abdominal part of pectoralis major muscle).or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocostal head of pectoralis major muscle.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus abdominis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.o5r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocleidomastoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.o5r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Masseter.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Anterior belly of digastric muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Masseter.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocleidomastoid muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Spinalis capitis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Procerus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Temporalis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Thyrohyoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Thyrohyoid muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Mylohyoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Zygomaticus major muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Zygomaticus minor muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Depressor anguli oris.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Depressor labii inferioris.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Mentalis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Orbicularis oris muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator anguli oris.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Depressor septi nasi.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator nasolabialis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Orbital part of orbicularis oculi.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator labii superioris.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Medial pterygoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral pterygoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Medial pterygoid muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Frontalis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Geniohyoid muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Occipitalis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus posterior minor capitis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus posterior major capitis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Obliquus superior capitis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus lateralis capitis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus posterior inferior muscle.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus posterior superior muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus anterior muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus medius muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e6r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus posterior minor capitis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternohyoid muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Geniohyoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternohyoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transversus thoracis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus posterior major capitis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Obliquus inferior capitis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus anterior muscle.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Nasalis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus anterior capitis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus anterior capitis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Obliquus inferior capitis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator scapulae.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Splenius colli muscle.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus medius muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e25r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longus capitis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Temporalis muscle.o2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis minor muscle.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis minor muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis minor muscle.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.o2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.o3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Bucinator.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Bucinator.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Masseter.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Temporalis muscle.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Temporalis muscle.o3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Temporalis muscle.o4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Splenius colli muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus anterior muscle.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus anterior muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus medius muscle.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral pterygoid muscle.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocostal head of pectoralis major muscle.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.o4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.o2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.o3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Internal abdominal oblique muscle.o2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Internal abdominal oblique muscle.o4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Internal abdominal oblique muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Internal abdominal oblique muscle.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus posterior inferior muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus posterior inferior muscle.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus posterior inferior muscle.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e8r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e5r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e7r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e9r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e10r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e23r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e21r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e19r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e17r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e15r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e13r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e9r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e7r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e5r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e11r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e10r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e6r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e22r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e20r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e18r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e16r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e12r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e8r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e24r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e26r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e14r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus posterior superior muscle.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus posterior superior muscle.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus posterior superior muscle.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Procerus muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transversus thoracis muscle.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocostal head of pectoralis major muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Iliocostalis colli muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus posterior muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Ascending part of trapezius muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator scapulae.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator scapulae.o2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator scapulae.o3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e7r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e6r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e8l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e5r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Omohyoid muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Omohyoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Subscapularis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long head of biceps brachii.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long head of triceps brachii.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Coracobrachialis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Short head of biceps brachii.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Acromial part of deltoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Infraspinatus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Supraspinatus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scapular spinal part of deltoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Clavicular part of deltoid muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Teres minor muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Teres major muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis minor muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Subclavius muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transverse part of trapezius muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Descending part of trapezius muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Ascending part of trapezius muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocleidomastoid muscle.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis major muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor carpi ulnaris.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Deep head of flexor pollicis brevis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor digiti minimi of hand.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Opponens digiti minimi muscle of hand.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digiti minimi of hand.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor pollicis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor pollicis longus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor carpi radialis longus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor carpi radialis brevis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rhomboid major muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rhomboid minor muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator scapulae.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor carpi ulnaris.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e5r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e6r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e7r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum profundus.e3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum profundus.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum profundus.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum profundus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor pollicis longus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum superficialis.e3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum superficialis.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum superficialis.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor indicis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digiti minimi of hand.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor digiti minimi of hand.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor pollicis longus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Dorsal interossei muscles of hand.o4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Dorsal interossei muscles of hand.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor pollicis.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Deep head of flexor pollicis brevis.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Dorsal interossei muscles of hand.o3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Dorsal interossei muscles of hand.o2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Dorsal interossei muscles of hand.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Latissimus dorsi muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum superficialis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Piriformis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Plantar interossei muscles.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transverse head of adductor hallucis.e3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Plantar interossei muscles.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Oblique head of adductor hallucis.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transverse head of adductor hallucis.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Plantar interossei muscles.o2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transverse head of adductor hallucis.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum brevis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor hallucis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long plantar ligament.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Oblique head of adductor hallucis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Vastus intermedius muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Vastus lateralis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Vastus medialis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Articularis genus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Plantaris muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Popliteus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Fibularis brevis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Soleus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Fibularis tertius muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sartorius muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Tensor fasciae latae.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Semitendinosus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gluteus minimus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus femoris muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gluteus maximus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gluteus medius muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long head of biceps femoris.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectineus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor longus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gracilis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor magnus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Superior gemellus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Obturator internus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Semimembranosus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Quadratus femoris muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator ani.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Erector spinae.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Latissimus dorsi muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Tibialis anterior muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Tibialis posterior muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor hallucis longus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor hallucis longus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Fibularis longus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Patellar ligament.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Soleus muscle.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum longus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Tibialis anterior muscle.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral head of flexor hallucis brevis.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long plantar ligament.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long plantar ligament.o2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long plantar ligament.o3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long plantar ligament.o4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Fibularis brevis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Fibularis tertius muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "(Opponens digiti minimi muscle of foot).or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Triceps surae muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor hallucis brevis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor hallucis longus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum longus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum longus.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum longus.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.e3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum longus.e3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Iliopsoas muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gluteus medius muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectineus muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor magnus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Short head of biceps femoris.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor longus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gluteus maximus muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Quadratus femoris muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Piriformis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Biceps femoris muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.o4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transversus abdominis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Internal abdominal oblique muscle.o3r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sartorius muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Semimembranosus muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Tibialis anterior muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum brevis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum brevis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum brevis.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum brevis.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum brevis.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum brevis.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Quadriceps femoris muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor hallucis longus.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral head of flexor hallucis brevis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor hallucis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Medial head of flexor hallucis brevis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Plantar interossei muscles.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor digiti minimi of foot.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digiti minimi of foot.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Oblique head of adductor hallucis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transverse head of adductor hallucis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Patellar ligament.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gracilis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Semitendinosus muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Popliteus muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Inferior gemellus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.e4r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Obturator externus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral head of gastrocnemius.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral head of flexor hallucis brevis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Plantar interossei muscles.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Medial head of gastrocnemius.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Teres minor muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Supraspinatus muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Subscapularis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pronator teres.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis major muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Medial head of triceps brachii.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral head of triceps brachii.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Infraspinatus muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor carpi radialis longus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Deltoid muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Common flexor tendon.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Common extensor tendon.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Brachioradialis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Brachialis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Anconeus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Supinator.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pronator teres.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pronator quadratus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor pollicis longus.o1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum superficialis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor pollicis brevis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Brachioradialis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Biceps brachii muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor pollicis longus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Ulnar head of flexor carpi ulnaris.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Supinator.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pronator quadratus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor pollicis longus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor pollicis longus.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor indicis.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor carpi ulnaris.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Brachialis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Anconeus muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Plantar interossei muscles.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor pollicis brevis.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus abdominis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Masseter.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Anterior belly of digastric muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Spinalis capitis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Procerus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Thyrohyoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Thyrohyoid muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Depressor anguli oris.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Depressor labii inferioris.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Mentalis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Orbicularis oris muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Medial pterygoid muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Geniohyoid muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Occipitalis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus posterior minor capitis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus posterior major capitis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Obliquus superior capitis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus lateralis capitis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus posterior minor capitis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternohyoid muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus posterior major capitis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Obliquus inferior capitis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus anterior muscle.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus anterior capitis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus anterior capitis muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Obliquus inferior capitis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator scapulae.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Splenius colli muscle.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus medius muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e25l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Temporalis muscle.o2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Splenius colli muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus anterior muscle.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus anterior muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus medius muscle.e1r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.o2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.o3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e23l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e21l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e19l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e17l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e15l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e13l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e9l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e7l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e5l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e11l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Iliocostalis colli muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus posterior muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Ascending part of trapezius muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator scapulae.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator scapulae.o2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator scapulae.o3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Omohyoid muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Piriformis muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "(Abdominal part of pectoralis major muscle).ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocostal head of pectoralis major muscle.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.o5l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocleidomastoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.o5l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Masseter.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocleidomastoid muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Temporalis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Mylohyoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Zygomaticus major muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Zygomaticus minor muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator anguli oris.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Depressor septi nasi.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator nasolabialis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Orbital part of orbicularis oculi.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator labii superioris.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Medial pterygoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral pterygoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Frontalis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e6l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Geniohyoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternohyoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transversus thoracis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Nasalis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longus capitis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.o2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.o3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Bucinator.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Bucinator.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Masseter.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Temporalis muscle.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Temporalis muscle.o3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Temporalis muscle.o4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral pterygoid muscle.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocostal head of pectoralis major muscle.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.o4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Diaphragm.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Internal abdominal oblique muscle.o2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Internal abdominal oblique muscle.o4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Internal abdominal oblique muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Internal abdominal oblique muscle.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e8l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e5l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e7l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e9l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e10l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levatores longi costarum.e4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e10l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e6l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e22l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e20l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e18l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e16l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e12l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e8l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e24l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e26l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Longissimus thoracis muscle.e14l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transversus thoracis muscle.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocostal head of pectoralis major muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Omohyoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Subscapularis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long head of biceps brachii.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long head of triceps brachii.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Coracobrachialis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Acromial part of deltoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Infraspinatus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Supraspinatus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Clavicular part of deltoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Teres minor muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Teres major muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Subclavius muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transverse part of trapezius muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Descending part of trapezius muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Ascending part of trapezius muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sternocleidomastoid muscle.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor carpi ulnaris.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Deep head of flexor pollicis brevis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor digiti minimi of hand.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Opponens digiti minimi muscle of hand.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digiti minimi of hand.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor pollicis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor pollicis longus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor carpi radialis longus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor carpi radialis brevis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator scapulae.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor carpi ulnaris.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e5l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e6l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e7l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum profundus.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum profundus.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum profundus.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum profundus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor pollicis longus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum superficialis.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum superficialis.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum superficialis.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor indicis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digiti minimi of hand.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor digiti minimi of hand.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor pollicis longus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Dorsal interossei muscles of hand.o4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Dorsal interossei muscles of hand.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor pollicis.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Deep head of flexor pollicis brevis.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Dorsal interossei muscles of hand.o3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Dorsal interossei muscles of hand.o2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Dorsal interossei muscles of hand.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Latissimus dorsi muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum superficialis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transverse head of adductor hallucis.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Oblique head of adductor hallucis.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transverse head of adductor hallucis.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transverse head of adductor hallucis.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum brevis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor hallucis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long plantar ligament.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Oblique head of adductor hallucis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Vastus intermedius muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Vastus lateralis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Vastus medialis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Articularis genus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Fibularis brevis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Soleus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Fibularis tertius muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Tensor fasciae latae.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gluteus minimus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gluteus maximus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gluteus medius muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long head of biceps femoris.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor longus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gracilis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor magnus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Superior gemellus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Obturator internus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Levator ani.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Erector spinae.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Latissimus dorsi muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Tibialis anterior muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Tibialis posterior muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor hallucis longus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor hallucis longus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Fibularis longus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Soleus muscle.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum longus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Tibialis anterior muscle.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral head of flexor hallucis brevis.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long plantar ligament.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long plantar ligament.o2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long plantar ligament.o3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Long plantar ligament.o4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Fibularis brevis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Fibularis tertius muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "(Opponens digiti minimi muscle of foot).ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Triceps surae muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor hallucis brevis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor hallucis longus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum longus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum longus.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum longus.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum longus.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Iliopsoas muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gluteus medius muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor magnus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Adductor longus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gluteus maximus muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Biceps femoris muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "External abdominal oblique muscle.o4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transversus abdominis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Internal abdominal oblique muscle.o3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Tibialis anterior muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum brevis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum brevis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum brevis.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum brevis.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum brevis.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum brevis.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor hallucis longus.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral head of flexor hallucis brevis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor hallucis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Medial head of flexor hallucis brevis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor digiti minimi of foot.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digiti minimi of foot.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Oblique head of adductor hallucis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Transverse head of adductor hallucis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Gracilis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Inferior gemellus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor digitorum longus.e4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Obturator externus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral head of gastrocnemius.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral head of flexor hallucis brevis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Medial head of gastrocnemius.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Teres minor muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Supraspinatus muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Subscapularis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Medial head of triceps brachii.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Lateral head of triceps brachii.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Infraspinatus muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor carpi radialis longus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Deltoid muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Common flexor tendon.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Common extensor tendon.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Brachioradialis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Brachialis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Anconeus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Supinator.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor pollicis longus.o1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor digitorum superficialis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor pollicis brevis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Brachioradialis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Biceps brachii muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Abductor pollicis longus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Ulnar head of flexor carpi ulnaris.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Supinator.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Flexor pollicis longus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor pollicis longus.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor indicis.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor carpi ulnaris.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Brachialis muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Anconeus muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Extensor pollicis brevis.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus abdominis muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus anterior muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scalenus medius muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis minor muscle.e2l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis minor muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis minor muscle.e1l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e4l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e7l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e2r.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e3l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e6l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.e5l.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Scapular spinal part of deltoid muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis minor muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis major muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rhomboid major muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rhomboid minor muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Serratus anterior muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Plantaris muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Popliteus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sartorius muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Semitendinosus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Rectus femoris muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectineus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Semimembranosus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Quadratus femoris muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Patellar ligament.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Quadratus femoris muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Sartorius muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Semimembranosus muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Quadriceps femoris muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Patellar ligament.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Semitendinosus muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Popliteus muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pronator teres.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pectoralis major muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Iliacus muscle.or.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Iliacus muscle.ol.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Triceps brachii muscle.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Triceps brachii muscle.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Trochanteric insertion.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Trochanteric insertion.er.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  },
+  {
+    "node": "Pronator teres.el.001",
+    "source_type": "MESH",
+    "system": "muscular_insertions"
+  }
+]

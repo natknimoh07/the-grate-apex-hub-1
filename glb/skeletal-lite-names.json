@@ -1,0 +1,4022 @@
+[
+  {
+    "node": "Axial skeleton.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Facial bones.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Neurocranium.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Viscerocranium.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Parietal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Parietal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sinus of frontal bone.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Frontal bone.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Occipital bone.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sinus of sphenoid bone.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sphenoid bone.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Temporal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Ethmoid bone.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior nasal concha bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lacrimal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nasal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Maxilla.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Palatine bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Zygomatic bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Foramen magnum.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of cranium.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cranium.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mandible.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Hyoid bone.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Extracranial bones of head.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Malleus.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Incus.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Stapes.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Auditory ossicles.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper medial incisor.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper lateral incisor.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper canine.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower medial incisor.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower lateral incisor.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower canine.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper first premolar.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper second premolar.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper first molar tooth.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper second molar tooth.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower first premolar.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower second premolar.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower first molar tooth.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower second molar tooth.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Teeth.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Major alar cartilage.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral process of nasal septal cartilage.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nasal septal cartilage.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nasal cartilages.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cartilages of ear.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Thyroid cartilage.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cricoid cartilage.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Arytenoid cartilage.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Corniculate cartilage.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Laryngeal cartilages.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Atlas (C1).001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra C6.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra C3.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra C5.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra C7.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cervical vertebrae.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra C4.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T2.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T3.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T4.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T5.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T6.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T7.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T9.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T10.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T11.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T12.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T8.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra T1.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Thoracic vertebrae.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra L1.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra L2.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra L4.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra L5.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra L3.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lumbar vertebrae.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Coccyx.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of vertebral column.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebral column.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fifth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "First rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fourth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Second rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Seventh rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sixth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Third rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "True ribs.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Eleventh rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Twelfth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Floating ribs.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Eighth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Ninth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tenth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "False ribs.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Ribs.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Manubrium of sternum.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Xiphoid process.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of sternum.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sternum.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of thorax.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of first rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of second rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of third rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of fourth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of fifth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of sixth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of seventh rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of eighth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of tenth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of ninth rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilages.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Thoracic skeleton.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Internal surface of parietal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "External surface of parietal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for middle meningeal artery.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior temporal line.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior temporal line.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Parietal eminence.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Occipital border of parietal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Squamosal border of parietal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sagittal border of parietal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Frontal border of parietal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Frontal angle of parietal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Occipital angle of parietal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sphenoidal angle of parietal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mastoid angle of parietal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Parietal foramen.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal arch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intercostal space.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Infrasternal angle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Petrous part of temporal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tympanic part of temporal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Squamous part of temporal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Occipital margin of temporal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mastoid process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mastoid notch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Apex of petrous part.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior surface of petrous part.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Arcuate eminence.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tegmen tympani.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior surface of petrous part.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Styloid process of temporal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for vertebral artery.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Axis (C2).001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sacrum.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Temporal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior nasal concha bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lacrimal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nasal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vomer.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Maxilla.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Palatine bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Zygomatic bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Malleus.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Incus.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Stapes.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper medial incisor.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper lateral incisor.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper canine.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower medial incisor.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower lateral incisor.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower canine.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper first premolar.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper second premolar.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper first molar tooth.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Upper second molar tooth.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower first premolar.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower second premolar.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower first molar tooth.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lower second molar tooth.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Major alar cartilage.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral process of nasal septal cartilage.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Arytenoid cartilage.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Corniculate cartilage.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fifth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "First rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fourth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Second rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Seventh rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sixth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Third rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Eleventh rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Twelfth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Eighth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Ninth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tenth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of first rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of second rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of third rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of fourth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of fifth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of sixth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of seventh rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of eighth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of tenth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal cartilage of ninth rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Petrous part of temporal bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tympanic part of temporal bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Squamous part of temporal bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Occipital margin of temporal bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mastoid process.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mastoid notch.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Apex of petrous part.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior surface of petrous part.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Arcuate eminence.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tegmen tympani.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior surface of petrous part.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Styloid process of temporal bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior costal facet.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior costal facet.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Transverse costal facet.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Thoracic vertebra.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Clavicle.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Humerus.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Patella.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Talus.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Calcaneus.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Navicular bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intermediate cuneiform bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral cuneiform bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial cuneiform bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "First metatarsal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fifth metatarsal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Second metatarsal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Third metatarsal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fourth metatarsal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of fifth finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of first finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of fourth finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of second finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of third finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of second finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of third finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of fourth finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of fifth finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of first finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of second finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of third finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of fourth finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of fifth finger of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cuboid bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sesamoid bones of foot.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Linea terminalis.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of first finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of second finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of third finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of fourth finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of fifth finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of second finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of third finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of fourth finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of fifth finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of first finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of second finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of third finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of fourth finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of fifth finger of hand.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "First metacarpal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Second metacarpal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Third metacarpal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fourth metacarpal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fifth metacarpal bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Capitate bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Hamate bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lunate bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pisiform bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Scaphoid bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trapezium bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trapezoid bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Triquetrum bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Scapula.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Radius.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Ulna.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Femur.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Hip bone.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tibia.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fibula.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Clavicle.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Humerus.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Patella.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Talus.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Calcaneus.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Navicular bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cuboid bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intermediate cuneiform bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral cuneiform bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial cuneiform bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "First metatarsal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fifth metatarsal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Second metatarsal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Third metatarsal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fourth metatarsal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of fifth finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of first finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of fourth finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of second finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of third finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of second finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of third finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of fourth finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of fifth finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of first finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of second finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of third finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of fourth finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of fifth finger of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sesamoid bones of foot.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of first finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of second finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of third finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of fourth finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal phalanx of fifth finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of second finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of third finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of fourth finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle phalanx of fifth finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of first finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of second finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of third finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of fourth finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Proximal phalanx of fifth finger of hand.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "First metacarpal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Second metacarpal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Third metacarpal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fourth metacarpal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fifth metacarpal bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Capitate bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Hamate bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lunate bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pisiform bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Scaphoid bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trapezium bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trapezoid bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Triquetrum bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Scapula.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Radius.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Ulna.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Femur.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Hip bone.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tibia.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fibula.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Parietal margin of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Zygomatic process of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Foramen caecum of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Orbital plate of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Orbital surface of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Ethmoidal notch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nasal spine of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trochlear fovea.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Frontal eminence.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "[Trochlear spine].j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Orbital part of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sphenoidal margin of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Glabella.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Supercilliary arch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Squamous part of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Frontal part of orbital margin.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "External surface of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Temporal surface of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Temporal line.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Internal surface of squamous part of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Frontal crest.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nasal margin of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nasal part of frontal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "(Supra-orbital notch).j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fossa for lacrimal gland.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Opening of frontal sinus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Septum of frontal sinuses.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Basilar part of occipital bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pharyngeal tubercle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cerebral fossa.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Condylar canal.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Hypoglossal canal.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intrajugular process of occipital bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Jugular notch of occipital bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Jugular process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral part of occipital bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Occipital condyle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cerebellar fossa.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Condylar fossa.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cruciform eminence.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "(External occipital crest).j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "External occipital protuberance.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for marginal sinus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for occipital sinus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for transverse sinus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior nuchal line.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "(Internal occipital crest).j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Internal occipital protuberance.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mastoid border of occipital bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Occipital plane.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Squamous part of occipital bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior nuchal line.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Supreme nuchal line.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "(Vermian fossa).j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pterygoid notch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Scaphoid fossa.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pterygoid canal.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pterygospinous process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pterygoid fossa.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of sphenoid bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Carotid sulcus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Chiasmatic sulcus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Limbus of sphenoid.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sphenoidal crest.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sphenoidal lingula.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sphenoidal yoke.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Dorsum sellae.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Hypophysial fossa.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "(Middle clinoid process).j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior clinoid process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sella turcica.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tuberculum sellae.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Septum of sphenoidal sinuses.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior clinoid process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lesser wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Optic canal.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Foramen rotundum.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cerebral surface of greater wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Foramen ovale.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Foramen spinosum.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Frontal margin of greater wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Greater wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Infratemporal surface of greater wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Maxillary surface of greater wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Orbital surface of greater wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Parietal margin of greater wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Temporal surface of greater wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Zygomatic margin of greater wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Spine of sphenoid bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Squamosal margin of greater wing.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sulcus of auditory tube.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral pterygoid plate.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial pterygoid plate.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pterygoid process .j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vaginal process of sphenoid bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove of pterygoid hamulus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pterygoid hamulus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior semicircular canal.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior bony ampulla.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior semicircular canal.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior bony ampulla.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Common bony limb.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral semicircular canal.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral bony ampulla.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Simple bony limb.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cochlear cupula.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of cochlea.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Spiral canal of cochlea.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Maxillary dental arch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Maxillary dental arch.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mandibular dental arch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of mandible.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of mandible.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "(Mandibular symphysis).j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Gnathion.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mental protuberance.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mental tubercle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior mental spine.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior mental spine.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Genion.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mental foramen.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mylohyoid line.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Digastric fossa.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Oblique line of mandible.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sublingual fossa.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of hyoid bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lesser horn of hyoid bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Greater horn of hyoid bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Handle of malleus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Head of malleus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral process of malleus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior process of malleus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Neck of malleus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facet of head of malleus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior process of malleus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facet of head of malleus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Handle of malleus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Head of malleus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral process of malleus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Neck of malleus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facet for malleus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Long limb of incus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lenticular process of incus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of incus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facet for stapes.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facet for malleus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facet for stapes.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of incus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lenticular process of incus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Long limb of incus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Stapes.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facet of head of stapes.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior limb of stapes.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior limb of stapes.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of stapes.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior limb of stapes.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facet of head of stapes.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of stapes.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior limb of stapes.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Stapes.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Crown of tooth.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Occlusal surface of tooth.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vestibular surface of tooth.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lingual surface of tooth.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mesial surface of tooth.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal surface of tooth.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Neck of tooth.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Root of tooth.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Root apex.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cusp of tooth.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Crown of tooth.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cusp of tooth.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Distal surface of tooth.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lingual surface of tooth.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Mesial surface of tooth.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Neck of tooth.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Root apex.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Root of tooth.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vestibular surface of tooth.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Occlusal surface of tooth.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Laryngeal prominence.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior thyroid notch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior thyroid notch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior horn of thyroid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior thyroid tubercle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lamina of thyroid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Oblique line of thyroid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior horn of thyroid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior thyroid tubercle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Arch of cricoid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Arytenoid articular surface.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lamina of cricoid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Thyroid articular surface.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial surface of arytenoid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior surface of arytenoid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Apex of arytenoid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Apex of arytenoid cartilage.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial surface of arytenoid cartilage.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior surface of arytenoid cartilage.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular surface of arytenoid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of arytenoid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Muscular process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vocal process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular surface of arytenoid cartilage.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of arytenoid cartilage.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Muscular process.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterolateral surface of arytenoid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Arcuate crest.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Colliculus of arytenoid cartilage.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Oblong fovea.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Triangular fovea.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterolateral surface of arytenoid cartilage.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Arcuate crest.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Colliculus of arytenoid cartilage.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Oblong fovea.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Triangular fovea.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Interspinous ligaments.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior longitudinal ligament.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior longitudinal ligament.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nuchal ligament.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intertransverse ligaments.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Ligamenta flava.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intertransverse ligaments.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus L5-S1.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus L4-L5.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus L3-L4.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus L2-L3.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus L1-L2.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T12-L1.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T11-T12.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T10-T11.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T9-T10.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T8-T9.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T7-T8.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T6-T7.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T5-T6.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T4-T5.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T3-T4.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T2-T3.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus T1-T2.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus C7-T1.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus C6-C7.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus C5-C6.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus C4-C5.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus C3-C4.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Nucleus pulposus C2-C3.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intra-articular ligament of head of rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intra-articular ligament of head of rib.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Radiate ligament of head of rib.l.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Radiate ligament of head of rib.r.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc C2-C3.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc C3-C4.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc C4-C5.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc C5-C6.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc C6-C7.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc C7-T1.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc L1-L2.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc L2-L3.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc L3-L4.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc L4-L5.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc L5-S1.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T1-T2.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T10-T11.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T11-T12.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T12-L1.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T2-T3.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T3-T4.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T4-T5.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T5-T6.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T6-T7.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T7-T8.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T8-T9.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral disc T9-T10.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sacrococcygeal symphysis.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Annular epiphysis.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral surface.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebral body.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebral arch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pedicle of vertebral arch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lamina of vertebral arch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Pars interarticularis of vertebral arch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal part of transverse process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral part of transverse process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Transverse process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior articular process of vertebra.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior vertebral notch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior vertebral notch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Intervertebral foramen.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior tubercle of transverse process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Cervical vertebra.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Foramen transversarium.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for spinal nerve.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior tubercle of transverse process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Uncinate process of vertebra.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Atlas.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior arch of atlas.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior tubercle of atlas.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Facet for dens.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "(Canal for vertebral artery).j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior arch of atlas.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior tubercle of atlas.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior articular surface of atlas.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral mass.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior articular surface of atlas.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Transverse ligament tubercle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Uncinate process of first thoracic vertebra.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebra.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Spinous process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior articular facet of vertebra.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Vertebral foramen.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Inferior articular facet of vertebra.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Coccyx.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of coccyx.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Apex of coccyx.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Coccygeal horn.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Rib.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Rib.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facets of head of rib.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Crest of head of rib.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Head of rib.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facets of head of rib.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Crest of head of rib.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Head of rib.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Crest of neck of rib.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Neck of rib.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Crest of neck of rib.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Neck of rib.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of rib.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Angle of rib.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal groove.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Angle of rib.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of rib.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal groove.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tubercle of rib.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facet of tubercle of rib.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular facet of tubercle of rib.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tubercle of rib.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sternal angle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Costal notches.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Clavicular notch.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Manubrium of sternum.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Xiphoid process.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of pectoral girdle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Carpal bones.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Metacarpal bones.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of hand.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of free part of upper limb.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of upper limb.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Phalanges of hand.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Impression for costoclavicular ligament.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sternal articular surface.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sternal end.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Impression for costoclavicular ligament.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sternal articular surface.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sternal end.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of clavicle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for subclavius muscle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of clavicle.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for subclavius muscle.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Acromial end.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Acromial facet.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Acromial facet.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Acromial end.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Conoid tubercle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trapezoid line.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tuberosity for coracoclavicular ligament.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Conoid tubercle.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tuberosity for coracoclavicular ligament.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trapezoid line.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bony pelvis.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of pelvic girdle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tarsal bones.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Metatarsal bones.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Phalanges of foot.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of foot.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of free part of lower limb.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Bones of lower limb.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Talar sulcus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of talus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial malleolar facet.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior calcaneal articular facet.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of talus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial malleolar facet.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior calcaneal articular facet.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Talar sulcus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Head of talus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Navicular articular surface.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Facet for plantar calcaneonavicular ligament.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Facet for calcaneonavicular part of bifurcate ligament.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Facet for calcaneonavicular part of bifurcate ligament.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Facet for plantar calcaneonavicular ligament.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Head of talus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Navicular articular surface.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle facet for calcaneus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Neck of talus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Middle facet for calcaneus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Neck of talus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior facet of talus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trochlea of talus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Superior facet of talus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trochlea of talus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral malleolar facet.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral process of talus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral malleolar facet.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral process of talus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral tubercle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for tendon of flexor hallucis longus of talus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial tubercle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior process of talus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for tendon of flexor hallucis longus of talus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral tubercle.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial tubercle.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Posterior process of talus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Calcaneal tubercle.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Calcaneal sulcus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tarsal sinus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular surface for cuboid.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior process of calcaneus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Anterior process of calcaneus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Articular surface for cuboid.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Calcaneal sulcus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Calcaneal tubercle.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tarsal sinus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Calcaneal tuberosity.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral process of calcaneal tuberosity.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial process of calcaneal tuberosity.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Calcaneal tuberosity.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Lateral process of calcaneal tuberosity.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Medial process of calcaneal tuberosity.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for tendon of flexor hallucis longus of calcaneus.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sustentaculum tali.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for tendon of flexor hallucis longus of calcaneus.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Sustentaculum tali.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tuberosity of navicular bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tuberosity of navicular bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for tendon of fibularis longus muscle of cuboid bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tuberosity of cuboid bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Groove for tendon of fibularis longus muscle of cuboid bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tuberosity of cuboid bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of metatarsal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of metatarsal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Head of metatarsal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of metatarsal bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of metatarsal bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Head of metatarsal bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "First metatarsal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "First metatarsal bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fifth metatarsal bone.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Fifth metatarsal bone.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tuberosity of distal phalanx of foot.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Tuberosity of distal phalanx of foot.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of phalanx of foot.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of phalanx of foot.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Base of phalanx of foot.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Body of phalanx of foot.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Head of phalanx of foot.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trochlea of phalanx of foot.j.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Head of phalanx of foot.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  },
+  {
+    "node": "Trochlea of phalanx of foot.i.001",
+    "source_type": "MESH",
+    "system": "skeletal"
+  }
+]
