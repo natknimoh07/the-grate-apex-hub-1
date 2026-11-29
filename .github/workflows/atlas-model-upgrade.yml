@@ -19,7 +19,7 @@ on:
         type: string
         default: '0.58'
 permissions:
-  contents: read
+  contents: write
 jobs:
   pipeline:
     runs-on: ubuntu-latest
@@ -68,3 +68,14 @@ jobs:
           path: atlas-upgrade/output/
           if-no-files-found: error
           retention-days: 14
+      - name: Publish exports to the atlas-pilot-output branch
+        if: inputs.mode != 'inventory'
+        run: |
+          rm -rf /tmp/out && mkdir /tmp/out && cp -r atlas-upgrade/output/. /tmp/out/
+          cd /tmp/out
+          git init -q -b atlas-pilot-output
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Atlas pipeline output (${{ inputs.mode }}) from run ${{ github.run_id }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" atlas-pilot-output
