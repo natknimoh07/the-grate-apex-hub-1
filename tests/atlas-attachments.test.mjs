@@ -61,6 +61,14 @@ describe('atlas muscle origins and insertions', () => {
     }
   });
 
+  it('gives every entry a short plain-text action', () => {
+    for (const [name, e] of entries) {
+      assert.equal(typeof e.a, 'string', `${name}.a`);
+      assert.ok(e.a.length >= 10 && e.a.length <= 140, `${name}.a length`);
+      assert.doesNotMatch(e.a, /[<>]/, `${name}.a markup`);
+    }
+  });
+
   it('only names muscles that are in the model and in supply.json', () => {
     for (const [name] of entries) {
       assert.ok(model.has(name), `${name} is not a muscle in MuscularSystem100.glb`);

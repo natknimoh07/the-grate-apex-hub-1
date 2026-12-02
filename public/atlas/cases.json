@@ -1,0 +1,485 @@
+{
+ "_about": "Case questions for the atlas Quiz tab. o[0] is always the right answer (the atlas shuffles them); s is the structure in clinical.json whose note is shown after answering.",
+ "cases": [
+  {
+   "s": "Axillary nerve",
+   "q": "A man falls on his shoulder and fractures the surgical neck of the humerus. He cannot abduct his arm past the first few degrees and has numb skin over the regimental-badge area. Which nerve is injured?",
+   "o": [
+    "Axillary nerve",
+    "Radial nerve",
+    "Musculocutaneous nerve",
+    "Suprascapular nerve"
+   ]
+  },
+  {
+   "s": "Radial nerve",
+   "q": "After a midshaft humeral fracture a patient has wrist drop and cannot extend the fingers, with a small patch of numbness on the back of the first web space. Which nerve is injured?",
+   "o": [
+    "Radial nerve",
+    "Ulnar nerve",
+    "Median nerve",
+    "Axillary nerve"
+   ]
+  },
+  {
+   "s": "Median nerve",
+   "q": "A woman wakes at night with tingling in the thumb, index and middle fingers and weak thumb opposition. Which nerve is compressed at the wrist?",
+   "o": [
+    "Median nerve",
+    "Ulnar nerve",
+    "Radial nerve",
+    "Musculocutaneous nerve"
+   ]
+  },
+  {
+   "s": "Ulnar nerve",
+   "q": "A child fractures the medial epicondyle of the humerus. Later she has a claw hand and numbness over the little finger. Which nerve is injured?",
+   "o": [
+    "Ulnar nerve",
+    "Median nerve",
+    "Radial nerve",
+    "Axillary nerve"
+   ]
+  },
+  {
+   "s": "Long thoracic nerve",
+   "q": "After a radical mastectomy the medial border of the scapula sticks out when the patient pushes against a wall (winged scapula). Which nerve was damaged?",
+   "o": [
+    "Long thoracic nerve",
+    "Thoracodorsal nerve",
+    "Dorsal scapular nerve",
+    "Axillary nerve"
+   ]
+  },
+  {
+   "s": "Common fibular nerve",
+   "q": "A footballer is kicked on the lateral side of the knee. He now drags his toes when walking (foot drop) and has numbness on the dorsum of the foot. Which nerve is injured?",
+   "o": [
+    "Common fibular nerve",
+    "Tibial nerve",
+    "Femoral nerve",
+    "Sciatic nerve proper at the buttock"
+   ]
+  },
+  {
+   "s": "Sciatic nerve",
+   "q": "A nurse gives an injection into the lower medial buttock and the patient develops foot drop and loss of sensation below the knee. Which nerve was hit?",
+   "o": [
+    "Sciatic nerve",
+    "Femoral nerve",
+    "Obturator nerve",
+    "Superior gluteal nerve"
+   ]
+  },
+  {
+   "s": "Femoral nerve",
+   "q": "Following a pelvic haematoma in the iliacus compartment, a patient cannot extend the knee and has lost the knee-jerk reflex. Which nerve is compressed?",
+   "o": [
+    "Femoral nerve",
+    "Obturator nerve",
+    "Sciatic nerve",
+    "Tibial nerve"
+   ]
+  },
+  {
+   "s": "Obturator nerve",
+   "q": "During pelvic lymph-node surgery a nerve is cut and the patient cannot adduct the thigh and has numbness of the medial thigh. Which nerve?",
+   "o": [
+    "Obturator nerve",
+    "Femoral nerve",
+    "Pudendal nerve",
+    "Genitofemoral nerve"
+   ]
+  },
+  {
+   "s": "Gluteus medius muscle",
+   "q": "When a patient stands on the right leg, the left side of the pelvis drops (positive Trendelenburg sign). Which muscle on the right is weak?",
+   "o": [
+    "Gluteus medius muscle",
+    "Gluteus maximus muscle",
+    "Piriformis muscle",
+    "Psoas major"
+   ]
+  },
+  {
+   "s": "Scaphoid bone",
+   "q": "A young man falls on an outstretched hand and has tenderness in the anatomical snuffbox, though the first X-ray is normal. Which bone is most likely fractured?",
+   "o": [
+    "Scaphoid bone",
+    "Lunate bone",
+    "Hamate bone",
+    "Radius (Colles' fracture site)"
+   ]
+  },
+  {
+   "s": "Hamate bone",
+   "q": "A golfer breaks a hook-shaped carpal bone and later has weak grip and ulnar-nerve symptoms. Which bone?",
+   "o": [
+    "Hamate bone",
+    "Scaphoid bone",
+    "Lunate bone",
+    "Pisiform"
+   ]
+  },
+  {
+   "s": "Clavicle",
+   "q": "A child falls on the shoulder and a fracture occurs at the junction of the middle and lateral thirds of the clavicle. Which structure usually pulls the medial fragment upward?",
+   "o": [
+    "Sternocleidomastoid muscle",
+    "Pectoralis major",
+    "Deltoid",
+    "Trapezius"
+   ]
+  },
+  {
+   "s": "Anterior cruciate ligament",
+   "q": "A footballer lands awkwardly, hears a pop, and the tibia can be pulled forward on the femur (positive anterior drawer test). Which structure is torn?",
+   "o": [
+    "Anterior cruciate ligament",
+    "Posterior cruciate ligament",
+    "Medial meniscus",
+    "Lateral meniscus"
+   ]
+  },
+  {
+   "s": "Posterior cruciate ligament",
+   "q": "In a car crash a passenger's knee strikes the dashboard and the tibia sags backward on the femur. Which ligament is torn?",
+   "o": [
+    "Posterior cruciate ligament",
+    "Anterior cruciate ligament",
+    "Medial collateral ligament",
+    "Patellar ligament"
+   ]
+  },
+  {
+   "s": "Anterior talofibular ligament",
+   "q": "A runner inverts her ankle on uneven ground and has swelling and pain in front of the lateral malleolus. Which ligament is the commonest to tear?",
+   "o": [
+    "Anterior talofibular ligament",
+    "Deltoid ligament",
+    "Calcaneofibular ligament",
+    "Anterior tibiofibular ligament"
+   ]
+  },
+  {
+   "s": "Middle meningeal artery",
+   "q": "A boxer is struck at the temple, is lucid for a few hours, then collapses. A lens-shaped bleed lies between skull and dura (extradural haematoma). Which vessel tore?",
+   "o": [
+    "Middle meningeal artery",
+    "Anterior cerebral artery",
+    "Bridging veins",
+    "Basilar artery"
+   ]
+  },
+  {
+   "s": "Middle cerebral artery (M1-segment)",
+   "q": "A stroke gives right-sided weakness of the face and arm more than the leg, with aphasia. Which artery is occluded?",
+   "o": [
+    "Left middle cerebral artery",
+    "Left anterior cerebral artery",
+    "Left posterior cerebral artery",
+    "Basilar artery"
+   ]
+  },
+  {
+   "s": "Anterior cerebral artery",
+   "q": "A stroke leaves a patient with weakness and numbness mainly of the contralateral leg. Which artery is occluded?",
+   "o": [
+    "Anterior cerebral artery",
+    "Middle cerebral artery",
+    "Posterior cerebral artery",
+    "Vertebral artery"
+   ]
+  },
+  {
+   "s": "Posterior cerebral artery",
+   "q": "A patient wakes with loss of the opposite half of the visual field in both eyes (homonymous hemianopia) but intact macular vision. Which artery is involved?",
+   "o": [
+    "Posterior cerebral artery",
+    "Anterior cerebral artery",
+    "Middle cerebral artery",
+    "Anterior communicating artery"
+   ]
+  },
+  {
+   "s": "Anterior communicating artery",
+   "q": "A patient has a sudden 'worst headache of life'. Angiography shows a berry aneurysm at the commonest site in the circle of Willis. Which artery is it?",
+   "o": [
+    "Anterior communicating artery",
+    "Basilar artery",
+    "Posterior communicating artery",
+    "Vertebral artery"
+   ]
+  },
+  {
+   "s": "Facial nerve (VII)",
+   "q": "A man wakes unable to close his right eye, wrinkle the right forehead or smile on that side (Bell's palsy). Which cranial nerve is affected?",
+   "o": [
+    "Facial nerve (VII)",
+    "Trigeminal nerve (V)",
+    "Glossopharyngeal nerve (IX)",
+    "Accessory nerve (XI)"
+   ]
+  },
+  {
+   "s": "Oculomotor nerve (III)",
+   "q": "A patient has a drooping eyelid, a dilated pupil and an eye turned 'down and out'. Which cranial nerve is damaged?",
+   "o": [
+    "Oculomotor nerve (III)",
+    "Trochlear nerve (IV)",
+    "Abducens nerve (VI)",
+    "Optic nerve (II)"
+   ]
+  },
+  {
+   "s": "Abducens nerve (VI)",
+   "q": "A patient with raised intracranial pressure cannot move the right eye outward and has double vision on looking right. Which cranial nerve has the longest intracranial course and is most often affected?",
+   "o": [
+    "Abducens nerve (VI)",
+    "Oculomotor nerve (III)",
+    "Trochlear nerve (IV)",
+    "Trigeminal nerve (V)"
+   ]
+  },
+  {
+   "s": "Trigeminal nerve (V)",
+   "q": "A woman has electric-shock pains over the cheek triggered by touching the face. Which cranial nerve is involved (trigeminal neuralgia)?",
+   "o": [
+    "Trigeminal nerve (V)",
+    "Facial nerve (VII)",
+    "Glossopharyngeal nerve (IX)",
+    "Vagus nerve (X)"
+   ]
+  },
+  {
+   "s": "Hypoglossal nerve (XII)",
+   "q": "After a neck operation the tongue deviates to the right on protrusion. Which nerve was injured?",
+   "o": [
+    "Right hypoglossal nerve (XII)",
+    "Left hypoglossal nerve (XII)",
+    "Right vagus nerve (X)",
+    "Right glossopharyngeal nerve (IX)"
+   ]
+  },
+  {
+   "s": "Accessory nerve (XI)",
+   "q": "A biopsy of a lymph node in the posterior triangle of the neck leaves a patient unable to shrug the shoulder. Which nerve was cut?",
+   "o": [
+    "Accessory nerve (XI)",
+    "Long thoracic nerve",
+    "Phrenic nerve",
+    "Hypoglossal nerve (XII)"
+   ]
+  },
+  {
+   "s": "Vagus nerve (X)",
+   "q": "A patient has hoarseness after thyroid surgery, with a paralysed vocal cord. Which nerve (a branch of which cranial nerve) was injured?",
+   "o": [
+    "Recurrent laryngeal branch of the vagus nerve (X)",
+    "Hypoglossal nerve (XII)",
+    "Glossopharyngeal nerve (IX)",
+    "Accessory nerve (XI)"
+   ]
+  },
+  {
+   "s": "Right main bronchus",
+   "q": "A child inhales a peanut. Which main bronchus does it usually enter, and why?",
+   "o": [
+    "Right main bronchus, because it is wider, shorter and more vertical",
+    "Left main bronchus, because it is wider and shorter",
+    "Left main bronchus, because it is more vertical",
+    "Right main bronchus, because it is narrower and longer"
+   ]
+  },
+  {
+   "s": "Vermiform appendix",
+   "q": "A teenager has central abdominal pain that moves to the right iliac fossa, with tenderness at McBurney's point. Which organ is inflamed?",
+   "o": [
+    "Vermiform appendix",
+    "Sigmoid colon",
+    "Gallbladder",
+    "Duodenum"
+   ]
+  },
+  {
+   "s": "Gallbladder",
+   "q": "A woman has right upper quadrant pain after a fatty meal, and pain on inspiration when the examiner presses below the right costal margin (Murphy's sign). Which organ is inflamed?",
+   "o": [
+    "Gallbladder",
+    "Stomach",
+    "Pancreas",
+    "Right kidney"
+   ]
+  },
+  {
+   "s": "Gastroduodenal artery",
+   "q": "A patient with a posterior duodenal ulcer vomits blood after the ulcer erodes into an artery behind the duodenum. Which artery?",
+   "o": [
+    "Gastroduodenal artery",
+    "Splenic artery",
+    "Superior mesenteric artery",
+    "Left gastric artery"
+   ]
+  },
+  {
+   "s": "Superior mesenteric artery",
+   "q": "An elderly man with atrial fibrillation has sudden severe abdominal pain out of proportion to the findings. Which artery is most likely blocked by an embolus?",
+   "o": [
+    "Superior mesenteric artery",
+    "Inferior mesenteric artery",
+    "Renal artery",
+    "Coeliac trunk"
+   ]
+  },
+  {
+   "s": "Hepatic portal vein",
+   "q": "A cirrhotic patient has caput medusae, haemorrhoids and oesophageal varices. Which vein is under raised pressure?",
+   "o": [
+    "Hepatic portal vein",
+    "Inferior vena cava",
+    "Hepatic veins",
+    "Azygos vein"
+   ]
+  },
+  {
+   "s": "Ureter",
+   "q": "A man has severe loin-to-groin colicky pain. Where do kidney stones most often lodge in the ureter?",
+   "o": [
+    "At the pelvic brim, where it crosses the iliac vessels",
+    "At the renal hilum only",
+    "Along the whole length equally",
+    "At the apex of the bladder"
+   ]
+  },
+  {
+   "s": "Thyroid gland",
+   "q": "A woman has a neck swelling that moves up when she swallows. Which structure is enlarged?",
+   "o": [
+    "Thyroid gland",
+    "Parotid gland",
+    "Submandibular gland",
+    "Cervical lymph node"
+   ]
+  },
+  {
+   "s": "Brachial artery",
+   "q": "A nurse takes a blood pressure reading. Over which vessel is the stethoscope placed in the cubital fossa?",
+   "o": [
+    "Brachial artery",
+    "Radial artery",
+    "Basilic vein",
+    "Median cubital vein"
+   ]
+  },
+  {
+   "s": "Median cubital vein",
+   "q": "A trainee draws blood from the cubital fossa. Which vein is usually chosen because it is large and well anchored?",
+   "o": [
+    "Median cubital vein",
+    "Basilic vein",
+    "Cephalic vein at the wrist",
+    "Brachial artery"
+   ]
+  },
+  {
+   "s": "Femoral artery",
+   "q": "An angiography catheter is inserted by feeling a pulse just below the inguinal ligament, halfway between the ASIS and the pubic symphysis. Which vessel is this?",
+   "o": [
+    "Femoral artery",
+    "External iliac vein",
+    "Great saphenous vein",
+    "Deep femoral artery"
+   ]
+  },
+  {
+   "s": "Great saphenous vein",
+   "q": "A patient with varicose veins undergoes harvest of the vein that passes in front of the medial malleolus. Which vein is it?",
+   "o": [
+    "Great saphenous vein",
+    "Small saphenous vein",
+    "Femoral vein",
+    "Popliteal vein"
+   ]
+  },
+  {
+   "s": "Dorsalis pedis artery",
+   "q": "A doctor checks for peripheral arterial disease. Where is the pulse lateral to the tendon of extensor hallucis longus felt?",
+   "o": [
+    "Dorsalis pedis artery",
+    "Posterior tibial artery",
+    "Popliteal artery",
+    "Anterior tibial artery at the knee"
+   ]
+  },
+  {
+   "s": "Popliteal artery",
+   "q": "A knee dislocation leaves a patient with a cold, pulseless foot. Which artery behind the knee is likely to be injured?",
+   "o": [
+    "Popliteal artery",
+    "Femoral artery",
+    "Dorsalis pedis artery",
+    "Posterior tibial artery"
+   ]
+  },
+  {
+   "s": "Intervertebral disc L5-S1",
+   "q": "A man lifts a heavy box and has back pain radiating down the back of his leg and weak plantarflexion. Which disc commonly bulges in this pattern?",
+   "o": [
+    "L5-S1 disc",
+    "L1-L2 disc",
+    "C5-C6 disc",
+    "T6-T7 disc"
+   ]
+  },
+  {
+   "s": "Cauda equina",
+   "q": "A patient with a central disc herniation has saddle numbness, urinary retention and weak legs. Which structure is compressed (an emergency)?",
+   "o": [
+    "Cauda equina",
+    "Conus medullaris only",
+    "Spinal cord at C5",
+    "Sciatic nerve at the thigh"
+   ]
+  },
+  {
+   "s": "Axis (C2)",
+   "q": "A hanged man's fracture breaks the pars interarticularis of which vertebra?",
+   "o": [
+    "Axis (C2)",
+    "Atlas (C1)",
+    "Vertebra C7",
+    "Vertebra T12"
+   ]
+  },
+  {
+   "s": "Atlas (C1)",
+   "q": "A diver hits the bottom of a pool head-first and has a burst fracture of the ring of the first cervical vertebra. Which bone?",
+   "o": [
+    "Atlas (C1)",
+    "Axis (C2)",
+    "Vertebra C7",
+    "Occipital condyle"
+   ]
+  },
+  {
+   "s": "Diaphragm",
+   "q": "A baby has a bulge in the chest on X-ray and bowel sounds on auscultation of the lung, because the abdominal contents pass through a defect in the muscle that separates the thorax from the abdomen. Which muscle?",
+   "o": [
+    "Diaphragm",
+    "Intercostal muscles",
+    "Transversus abdominis",
+    "Serratus anterior"
+   ]
+  },
+  {
+   "s": "Parotid gland",
+   "q": "A patient with mumps has painful swelling in front of the ear. Which gland is inflamed, and which nerve may be affected by a tumour here?",
+   "o": [
+    "Parotid gland, with the facial nerve passing through it",
+    "Submandibular gland, with the lingual nerve",
+    "Thyroid gland, with the vagus",
+    "Sublingual gland, with the hypoglossal nerve"
+   ]
+  }
+ ]
+}
