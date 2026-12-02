@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-02-atlas-clinical-importance",
+      "date": "2026-12-02",
+      "title": "Clinical importance in the 3D atlas",
+      "points": [
+        "Tap a bone, muscle, nerve, vessel or organ to see why it matters in practice (injuries, diseases, procedures).",
+        "Nerve and blood supply and origin and insertion are now on 70 more muscles.",
+        "Sharper, smoother models on computers, and the oblique aponeuroses now show as tendon sheets."
+      ]
+    },
+    {
       "id": "2026-11-24-atlas-cross-section",
       "date": "2026-11-24",
       "title": "Cross-section mode in the 3D atlas",

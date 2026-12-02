@@ -535,6 +535,16 @@
     #attachBox strong { color: var(--ink); }
     #attachBox small { display: block; margin-top: 4px; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
 
+    /* clinical importance of the selected structure (data in clinical.json) */
+    #clinicalBox {
+      margin: 0 0 12px; padding: 9px 11px; border-radius: var(--r-sm); background: var(--well); border: 1px solid var(--line);
+      border-left: 3px solid #e0803c; color: var(--ink-2); font-size: 13px; line-height: 1.45;
+    }
+    #clinicalBox[hidden], #info.pin #clinicalBox { display: none; }
+    #clinicalBox p { margin: 0; }
+    #clinicalBox strong { display: block; margin-bottom: 3px; color: var(--ink); }
+    #clinicalBox small { display: block; margin-top: 5px; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+
     /* ---------- view controls (dock) ---------- */
     #nav {
       --nb: 40px;
@@ -1121,6 +1131,7 @@
     <h2 id="name"></h2>
     <p id="meta"></p>
     <div id="attachBox" hidden></div>
+    <div id="clinicalBox" hidden></div>
     <div id="supplyBox" hidden>
       <div class="supplyBtns" role="group" aria-label="Nerve and blood supply">
         <button class="btn" type="button" data-supply="nerve" aria-pressed="false"><span class="sdot" style="--c:#f2c230"></span>Nerve supply</button>
@@ -2587,6 +2598,7 @@ bool inRegion(vec3 p) {
       info.classList.add('open');
       updateSupplyBox();
       updateAttachBox();
+      updateClinicalBox();
       refreshPins();
       post({ type: 'select', name, side, system: s.id, ontology: onto });
     }
@@ -2645,6 +2657,35 @@ bool inRegion(vec3 p) {
           attachBox.append(small);
         }
         attachBox.hidden = false;
+      });
+    }
+
+    /* ---------- clinical importance of the selected structure ---------- */
+    // clinical.json: a short note on why the structure matters in practice (injuries, diseases, procedures), keyed by structure name.
+    // Text only; nothing on the model changes. Structures without an entry show no box.
+    const clinicalBox = document.getElementById('clinicalBox');
+    let clinicalData = null, clinicalLoad = null;
+    function loadClinical() {
+      if (clinicalData) return Promise.resolve(clinicalData);
+      if (!clinicalLoad) {
+        clinicalLoad = fetch(BASE + 'clinical.json').then(r => { if (!r.ok) throw new Error('clinical.json ' + r.status); return r.json(); })
+          .then(d => (clinicalData = d)).catch(err => { console.error(err); clinicalLoad = null; return null; });
+      }
+      return clinicalLoad;
+    }
+    function updateClinicalBox() {
+      clinicalBox.hidden = true;
+      clinicalBox.replaceChildren();
+      const target = selected;
+      loadClinical().then(() => {
+        if (selected !== target) return;   // the learner moved on while it loaded
+        const text = target && clinicalData && clinicalData[target.userData.label.name];
+        if (!text) return;
+        const h = document.createElement('strong'); h.textContent = 'Clinical importance';
+        const p = document.createElement('p'); p.textContent = text;
+        const small = document.createElement('small'); small.textContent = 'Summary from standard clinical anatomy; check it against your lecture notes.';
+        clinicalBox.append(h, p, small);
+        clinicalBox.hidden = false;
       });
     }
 

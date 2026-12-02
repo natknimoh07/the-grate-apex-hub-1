@@ -581,5 +581,294 @@
   "o": "Skin below the clavicle and upper thorax",
   "i": "Mandible and the muscles around the mouth",
   "n": "From the course lecture notes."
+ },
+ "Transversus abdominis muscle": {
+  "o": "Inner surfaces of ribs 7-12, thoracolumbar fascia, iliac crest and inguinal ligament",
+  "i": "Linea alba, and the pubic crest through the conjoint tendon"
+ },
+ "Occipitalis muscle": {
+  "o": "Lateral two-thirds of the superior nuchal line",
+  "i": "Epicranial aponeurosis"
+ },
+ "Temporoparietalis muscle": {
+  "o": "Temporal fascia above the ear",
+  "i": "Epicranial aponeurosis (galea)"
+ },
+ "Nasalis muscle": {
+  "o": "Maxilla above the lateral incisor and canine",
+  "i": "Nasal cartilages and the aponeurosis over the bridge of the nose"
+ },
+ "Procerus muscle": {
+  "o": "Nasal bone and upper lateral nasal cartilage",
+  "i": "Skin of the lower forehead between the eyebrows"
+ },
+ "Orbicularis oris muscle": {
+  "o": "Maxilla, mandible, buccinator and the modiolus",
+  "i": "Skin and mucous membrane of the lips"
+ },
+ "Zygomaticus major muscle": {
+  "o": "Lateral surface of the zygomatic bone",
+  "i": "Skin and modiolus at the angle of the mouth"
+ },
+ "Zygomaticus minor muscle": {
+  "o": "Lateral surface of the zygomatic bone (in front of major)",
+  "i": "Muscle and skin of the upper lip"
+ },
+ "Risorius muscle": {
+  "o": "Parotid fascia and skin over the masseter",
+  "i": "Modiolus at the angle of the mouth"
+ },
+ "Mentalis muscle": {
+  "o": "Incisive fossa of the mandible",
+  "i": "Skin of the chin"
+ },
+ "Deep part of masseter": {
+  "o": "Medial surface and posterior part of the zygomatic arch",
+  "i": "Upper ramus and coronoid process of the mandible"
+ },
+ "Inferior head of lateral pterygoid muscle": {
+  "o": "Lateral pterygoid plate (inferior head) and greater wing of the sphenoid (superior head)",
+  "i": "Neck of the mandible and the articular disc of the temporomandibular joint"
+ },
+ "Superior head of lateral pterygoid muscle": {
+  "o": "Lateral pterygoid plate (inferior head) and greater wing of the sphenoid (superior head)",
+  "i": "Neck of the mandible and the articular disc of the temporomandibular joint"
+ },
+ "Temporalis muscle": {
+  "o": "Temporal fossa and temporal fascia",
+  "i": "Coronoid process and anterior border of the ramus of the mandible"
+ },
+ "Palatopharyngeus muscle": {
+  "o": "Palatine aponeurosis and hard palate",
+  "i": "Posterior border of the thyroid cartilage and the pharyngeal wall"
+ },
+ "Stylopharyngeus muscle": {
+  "o": "Medial side of the base of the styloid process",
+  "i": "Pharyngeal wall and posterior border of the thyroid cartilage"
+ },
+ "Longus colli muscle": {
+  "o": "Anterior surfaces of the vertebral bodies C5-T3 and transverse processes C3-C6",
+  "i": "Anterior tubercle of the atlas, bodies of C2-C4 and transverse processes C5-C6"
+ },
+ "Longus capitis muscle": {
+  "o": "Anterior tubercles of the transverse processes of C3-C6",
+  "i": "Basilar part of the occipital bone"
+ },
+ "Rectus anterior capitis muscle": {
+  "o": "Anterior surface of the lateral mass of the atlas",
+  "i": "Basilar part of the occipital bone, in front of the foramen magnum"
+ },
+ "Rectus lateralis capitis muscle": {
+  "o": "Transverse process of the atlas",
+  "i": "Jugular process of the occipital bone"
+ },
+ "Stylohyoid muscle": {
+  "o": "Posterior surface of the styloid process",
+  "i": "Body of the hyoid bone near the greater horn"
+ },
+ "Geniohyoid muscle": {
+  "o": "Inferior mental spine of the mandible",
+  "i": "Anterior surface of the body of the hyoid bone"
+ },
+ "Sternohyoid muscle": {
+  "o": "Posterior manubrium and the medial end of the clavicle",
+  "i": "Inferior border of the body of the hyoid bone"
+ },
+ "Sternothyroid muscle": {
+  "o": "Posterior manubrium and the first costal cartilage",
+  "i": "Oblique line of the thyroid cartilage"
+ },
+ "Omohyoid muscle": {
+  "o": "Superior border of the scapula near the suprascapular notch",
+  "i": "Body of the hyoid bone, joined by an intermediate tendon"
+ },
+ "Thyrohyoid muscle": {
+  "o": "Oblique line of the thyroid cartilage",
+  "i": "Greater horn and body of the hyoid bone"
+ },
+ "Oblique part of cricothyroid muscle": {
+  "o": "Anterolateral surface of the cricoid cartilage",
+  "i": "Inferior horn and lower border of the thyroid cartilage"
+ },
+ "Straight part of cricothyroid muscle": {
+  "o": "Anterolateral surface of the cricoid cartilage",
+  "i": "Inferior horn and lower border of the thyroid cartilage"
+ },
+ "External part of thyro-arytenoid muscle": {
+  "o": "Inner surface of the thyroid cartilage near the angle",
+  "i": "Muscular process and lateral surface of the arytenoid cartilage"
+ },
+ "Thyro-epiglottic part of thyro-arytenoid muscle": {
+  "o": "Inner surface of the thyroid cartilage",
+  "i": "Lateral margin of the epiglottis"
+ },
+ "Ary-epiglottic part of oblique arytenoid muscle": {
+  "o": "Posterior surface of the muscular process of the arytenoid",
+  "i": "Apex of the opposite arytenoid, continuing into the aryepiglottic fold"
+ },
+ "Lateral crico-arytenoid muscle": {
+  "o": "Upper border of the arch of the cricoid cartilage",
+  "i": "Muscular process of the arytenoid cartilage"
+ },
+ "Posterior crico-arytenoid muscle": {
+  "o": "Posterior surface of the cricoid lamina",
+  "i": "Muscular process of the arytenoid cartilage"
+ },
+ "External intercostal muscles": {
+  "o": "Lower border of the rib above",
+  "i": "Upper border of the rib below"
+ },
+ "Internal intercostal muscles": {
+  "o": "Costal groove on the lower border of the rib above",
+  "i": "Upper border of the rib below"
+ },
+ "Innermost intercostal muscles": {
+  "o": "Inner surface of the rib above",
+  "i": "Inner surface of the rib below"
+ },
+ "Transversus thoracis muscle": {
+  "o": "Posterior surface of the lower sternum and xiphoid process",
+  "i": "Inner surfaces of the costal cartilages of ribs 2-6"
+ },
+ "Subclavius muscle": {
+  "o": "First rib and its costal cartilage",
+  "i": "Subclavian groove on the underside of the clavicle"
+ },
+ "Serratus posterior superior muscle": {
+  "o": "Nuchal ligament and spinous processes of C7-T3",
+  "i": "Upper borders of ribs 2-5"
+ },
+ "Serratus posterior inferior muscle": {
+  "o": "Spinous processes of T11-L2",
+  "i": "Lower borders of ribs 9-12"
+ },
+ "Pyramidalis muscle": {
+  "o": "Pubic crest and the front of the pubic symphysis",
+  "i": "Linea alba"
+ },
+ "Iliocostalis lumborum muscle": {
+  "o": "Sacrum, iliac crest and lumbar spines (erector spinae aponeurosis)",
+  "i": "Angles of the lower six ribs"
+ },
+ "Iliocostalis thoracis muscle": {
+  "o": "Angles of the lower six ribs",
+  "i": "Angles of the upper six ribs and the C7 transverse process"
+ },
+ "Iliocostalis colli muscle": {
+  "o": "Angles of ribs 3-6",
+  "i": "Transverse processes of C4-C6"
+ },
+ "Longissimus thoracis muscle": {
+  "o": "Erector spinae aponeurosis and the transverse processes of the lumbar and thoracic vertebrae",
+  "i": "Transverse processes of the thoracic vertebrae and ribs 3-12"
+ },
+ "Longissimus colli muscle": {
+  "o": "Transverse processes of T1-T5",
+  "i": "Transverse processes of C2-C6"
+ },
+ "Longissimus capitis muscle": {
+  "o": "Transverse processes of T1-T5 and articular processes of C4-C7",
+  "i": "Posterior margin of the mastoid process"
+ },
+ "Spinalis thoracis muscle": {
+  "o": "Spinous processes of T11-L2",
+  "i": "Spinous processes of T1-T8"
+ },
+ "Spinalis capitis muscle": {
+  "o": "Spinous processes of the lower cervical and upper thoracic vertebrae",
+  "i": "Occipital bone, with semispinalis capitis"
+ },
+ "Spinalis colli muscle": {
+  "o": "Nuchal ligament and spinous processes of C7-T2",
+  "i": "Spinous process of the axis (C2)"
+ },
+ "Multifidus lumborum muscle": {
+  "o": "Sacrum, posterior superior iliac spine and mamillary processes of L1-L5",
+  "i": "Spinous processes two to four vertebrae above"
+ },
+ "Multifidus thoracis muscle": {
+  "o": "Transverse processes of T1-T12",
+  "i": "Spinous processes two to four vertebrae above"
+ },
+ "Multifidus colli muscle": {
+  "o": "Articular processes of C4-C7",
+  "i": "Spinous processes of C2-C5"
+ },
+ "Semispinalis thoracis muscle": {
+  "o": "Transverse processes of T6-T10",
+  "i": "Spinous processes of C6-T4"
+ },
+ "Semispinalis colli muscle": {
+  "o": "Transverse processes of T1-T6",
+  "i": "Spinous processes of C2-C5"
+ },
+ "Interspinales colli muscles": {
+  "o": "Spinous process of the vertebra below",
+  "i": "Spinous process of the vertebra above"
+ },
+ "Interspinales thoracis muscles": {
+  "o": "Spinous process of the vertebra below",
+  "i": "Spinous process of the vertebra above"
+ },
+ "Interspinales lumborum muscles": {
+  "o": "Spinous process of the vertebra below",
+  "i": "Spinous process of the vertebra above"
+ },
+ "Dorsal parts of lateral intertransversarii lumborum muscles": {
+  "o": "Transverse process of the lumbar vertebra below",
+  "i": "Transverse process of the lumbar vertebra above"
+ },
+ "Ventral parts of lateral intertransversarii lumborum muscles": {
+  "o": "Transverse process of the lumbar vertebra below",
+  "i": "Transverse process of the lumbar vertebra above"
+ },
+ "Splenius capitis muscle": {
+  "o": "Lower half of the nuchal ligament and spinous processes of C7-T3",
+  "i": "Mastoid process and lateral part of the superior nuchal line"
+ },
+ "Splenius colli muscle": {
+  "o": "Spinous processes of T3-T6",
+  "i": "Transverse processes of C1-C3"
+ },
+ "Obliquus inferior capitis muscle": {
+  "o": "Spinous process of the axis",
+  "i": "Transverse process of the atlas"
+ },
+ "Obliquus superior capitis muscle": {
+  "o": "Transverse process of the atlas",
+  "i": "Occipital bone between the nuchal lines"
+ },
+ "Rectus posterior major capitis muscle": {
+  "o": "Spinous process of the axis",
+  "i": "Lateral part of the inferior nuchal line"
+ },
+ "Rectus posterior minor capitis muscle": {
+  "o": "Posterior tubercle of the atlas",
+  "i": "Medial part of the inferior nuchal line"
+ },
+ "Coccygeus muscle": {
+  "o": "Ischial spine and sacrospinous ligament",
+  "i": "Lateral border of the coccyx and lower sacrum"
+ },
+ "Iliococcygeus muscle": {
+  "o": "Tendinous arch of levator ani (obturator fascia)",
+  "i": "Anococcygeal body and the coccyx"
+ },
+ "Pubococcygeus muscle": {
+  "o": "Posterior surface of the body of the pubis",
+  "i": "Anococcygeal body, coccyx and perineal body"
+ },
+ "Pubo-analis muscle": {
+  "o": "Posterior surface of the body of the pubis",
+  "i": "Wall of the anal canal, looping behind it with the opposite side"
+ },
+ "Quadratus plantae muscle": {
+  "o": "Medial and lateral surfaces of the calcaneus",
+  "i": "Lateral border of the flexor digitorum longus tendon"
+ },
+ "(Opponens digiti minimi muscle of foot)": {
+  "o": "Long plantar ligament and the cuboid bone",
+  "i": "Fifth metatarsal",
+  "n": "Not always present."
  }
 }
