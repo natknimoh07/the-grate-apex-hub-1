@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grateapex-pwa-v13';
+const CACHE_NAME = 'grateapex-pwa-v14';
 // Study material kept for offline revision (question banks, lecture diagrams, and what
 // Settings → Offline study saves: src/lib/offline-study.ts). A different prefix from
 // CACHE_PREFIX on purpose: an app update must never delete what a learner saved.
@@ -7,7 +7,31 @@ const CACHE_PREFIX = 'grateapex-pwa-';
 const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/grateapex-192-v2.png', '/icons/grateapex-512-v2.png'];
 const CACHEABLE_DESTINATIONS = new Set(['font', 'image', 'script', 'style']);
 // How long a question bank may take from the network before the saved copy is shown instead.
-const BANK_WAIT_MS = 5000;
+const BANK_WAIT_MS = 1500;
+
+async function precacheShellAssets(cache, html) {
+  const assets = [...new Set([...html.matchAll(/\/_expo\/static\/[^"'\s<>]+\.(?:js|css)/g)].map((m) => m[0]))];
+  await Promise.all(assets.map(async (assetUrl) => {
+    if (!(await cache.match(assetUrl))) {
+      await cache.add(assetUrl).catch(() => undefined);
+    }
+  }));
+}
+
+async function refreshShell(request) {
+  try {
+    const response = await fetch(request.url, { cache: 'no-store', credentials: 'same-origin' });
+    if (!response.ok || response.type !== 'basic' || response.redirected) return null;
+    const copy = response.clone();
+    const html = await response.clone().text();
+    const cache = await caches.open(CACHE_NAME);
+    await precacheShellAssets(cache, html);
+    await cache.put(request, copy);
+    return response;
+  } catch {
+    return null;
+  }
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
@@ -16,6 +40,8 @@ self.addEventListener('install', (event) => {
     try {
       const cache = await caches.open(CACHE_NAME);
       await Promise.all(APP_SHELL.map((url) => cache.add(url).catch(() => undefined)));
+      const shell = await cache.match('/');
+      if (shell) await precacheShellAssets(cache, await shell.text());
     } catch { /* caching is optional */ }
     await self.skipWaiting();
   })());
@@ -79,20 +105,25 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate') {
-    // Always the newest page from the network (bypassing the HTTP cache); the
-    // saved copy is only for offline use.
+    // Serve the saved page shell immediately so repeat opens never stall on the network,
+    // then refresh the shell (and pre-cache its scripts/styles) in the background.
+    // AppUpdateWatcher still detects new versions and lets the learner choose when to reload.
     event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      const cached = (await cache.match(request)) || (await cache.match(request, { ignoreSearch: true })) || (await cache.match('/'));
+      if (cached) {
+        event.waitUntil(refreshShell(request));
+        return cached;
+      }
       try {
         const response = await fetch(request.url, { cache: 'no-store', credentials: 'same-origin' });
-        // Keep the page just opened, so a screen visited once still opens with no connection.
         if (response.ok && response.type === 'basic' && !response.redirected) {
           const copy = response.clone();
-          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(request, copy)).catch(() => undefined));
+          event.waitUntil(cache.put(request, copy).catch(() => undefined));
         }
         return response;
       } catch {
-        // Offline: this exact page, the same page without its query string, or the app shell.
-        return (await caches.match(request)) || (await caches.match(request, { ignoreSearch: true })) || (await caches.match('/')) || Response.error();
+        return Response.error();
       }
     })());
     return;

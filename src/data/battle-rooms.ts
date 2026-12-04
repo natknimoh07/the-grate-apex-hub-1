@@ -10,8 +10,9 @@ import { collection, doc, onSnapshot, query, where, type Unsubscribe } from 'fir
 
 import type { BankCourse, BattleCount, BattleDifficulty } from '@/data/battle-race-rules';
 import { auth, db } from '@/lib/firebase';
-import { ensureLiveQuizSignIn } from '@/data/live-quiz';
+import { activateAppDataFailover, ensureAppDataSignIn, watchAppDataRoute, type BattleDataRoute } from '@/data/app-data-failover';
 import { liveQuizDb, liveQuizFirebaseConfigured } from '@/lib/live-quiz-firebase';
+import { grateApex3Db } from '@/lib/grate-apex-3-firebase';
 import { API_BASE, LIVE_SITE_LABEL, SITE_BASE } from '@/lib/live-site';
 
 export type RaceStatus = 'invited' | 'lobby' | 'live' | 'done' | 'declined' | 'expired' | 'cancelled';
@@ -128,7 +129,7 @@ const denied = (error: unknown) => (error as { code?: string })?.code === 'permi
 export function watchRace(id: string, onRoom: (room: RaceRoom) => void, onError: (error: unknown) => void): Unsubscribe {
   let poll: ReturnType<typeof setInterval> | null = null;
   let stopped = false;
-  let mode: 'primary' | 'live' | 'server' | null = null;
+  let mode: 'primary' | 'live' | 'grate-apex-3' | 'server' | null = null;
   let stopRoom: Unsubscribe | null = null;
   const stopCurrent = () => {
     stopRoom?.();
@@ -144,28 +145,32 @@ export function watchRace(id: string, onRoom: (room: RaceRoom) => void, onError:
     void ask();
     poll = setInterval(() => void ask(), 2_500);
   };
-  const startDatabase = (target: 'primary' | 'live') => {
+  const startDatabase = (target: 'primary' | BattleDataRoute) => {
     if (stopped || mode === target) return;
     stopCurrent();
     mode = target;
     const generation = target;
     const subscribe = () => {
       if (stopped || mode !== generation) return;
-      const targetDb = target === 'live' ? liveQuizDb : db;
+      const targetDb = target === 'grate-apex-3' ? grateApex3Db : target === 'live' ? liveQuizDb : db;
       stopRoom = onSnapshot(doc(targetDb, 'battleRooms', id), (snap) => {
         if (snap.exists()) onRoom(snap.data() as RaceRoom);
       }, (error) => {
-        if (denied(error)) return startServer();
-        onError(error);
+        if ((error as { code?: string })?.code === 'resource-exhausted' && target !== 'grate-apex-3') {
+          void activateAppDataFailover('live', 'battle').catch(() => {});
+        }
+        if (!denied(error)) return onError(error);
+        return startServer();
       });
     };
-    if (target === 'live') void ensureLiveQuizSignIn().then(subscribe).catch((error) => { if (!stopped) onError(error); });
+    if (target !== 'primary') void ensureAppDataSignIn().then(subscribe).catch((error) => { if (!stopped) onError(error); });
     else subscribe();
   };
-  startDatabase(liveQuizFirebaseConfigured ? 'live' : 'primary');
+  const stopRoute = watchAppDataRoute(({ battleRoute }) => startDatabase(liveQuizFirebaseConfigured ? battleRoute : 'primary'));
   return () => {
     stopped = true;
     stopCurrent();
+    stopRoute();
   };
 }
 
@@ -175,7 +180,7 @@ export function watchRace(id: string, onRoom: (room: RaceRoom) => void, onError:
  */
 export function watchMyRaces(uid: string, onRooms: (rooms: RaceRoom[]) => void, onStats: (stats: RaceStats | null) => void, onError: (error: unknown) => void) {
   let stopped = false;
-  let mode: 'primary' | 'live' | 'server' | null = null;
+  let mode: 'primary' | 'live' | 'grate-apex-3' | 'server' | null = null;
   let stopRooms: Unsubscribe | null = null;
   let stopStats: Unsubscribe | null = null;
   let poll: ReturnType<typeof setInterval> | null = null;
@@ -201,33 +206,40 @@ export function watchMyRaces(uid: string, onRooms: (rooms: RaceRoom[]) => void, 
     void ask();
     poll = setInterval(() => void ask(), 2_500);
   };
-  const startDatabase = (target: 'primary' | 'live') => {
+  const startDatabase = (target: 'primary' | BattleDataRoute) => {
     if (stopped || mode === target) return;
     stopCurrent();
     mode = target;
     const currentGeneration = generation;
     const subscribe = () => {
       if (stopped || mode !== target || generation !== currentGeneration) return;
-      const targetDb = target === 'live' ? liveQuizDb : db;
+      const targetDb = target === 'grate-apex-3' ? grateApex3Db : target === 'live' ? liveQuizDb : db;
       stopRooms = onSnapshot(query(collection(targetDb, 'battleRooms'), where('players', 'array-contains', uid)), (snap) => {
         onRooms(snap.docs.map((item) => item.data() as RaceRoom).filter((room) => room.open).sort((a, b) => b.createdAt - a.createdAt));
       }, (error) => {
         if (denied(error)) return startServer();
+        if ((error as { code?: string })?.code === 'resource-exhausted' && target !== 'grate-apex-3') {
+          void activateAppDataFailover('live', 'battle').catch(() => {});
+        }
         onError(error);
       });
       stopStats = onSnapshot(doc(targetDb, 'battleStats', uid), (snap) => onStats(snap.exists() ? (snap.data() as RaceStats) : null), (error) => {
         if (denied(error)) return startServer();
+        if ((error as { code?: string })?.code === 'resource-exhausted' && target !== 'grate-apex-3') {
+          void activateAppDataFailover('live', 'battle').catch(() => {});
+        }
         onError(error);
       });
     };
-    if (target === 'live') void ensureLiveQuizSignIn().then(subscribe).catch((error) => { if (!stopped) onError(error); });
+    if (target !== 'primary') void ensureAppDataSignIn().then(subscribe).catch((error) => { if (!stopped) onError(error); });
     else subscribe();
   };
-  startDatabase(liveQuizFirebaseConfigured ? 'live' : 'primary');
+  const stopRoute = watchAppDataRoute(({ battleRoute }) => startDatabase(liveQuizFirebaseConfigured ? battleRoute : 'primary'));
   return {
     stop() {
       stopped = true;
       stopCurrent();
+      stopRoute();
     },
     /** After an action: the listeners update themselves; the fallback asks again. */
     refresh() {

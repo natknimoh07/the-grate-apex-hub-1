@@ -361,10 +361,10 @@ export default function LearnScreen() {
   const allStudyTiles: Tile[] = [
     {
       id: 'daily', icon: 'reinforce', title: 'Daily 10',
-      detail: dailyIds.length === 0 ? 'Finish a lesson and ten mixed questions wait here each day.' : questMarks.daily ? 'Done today. Go again for more practice.' : 'Ten questions on what is due, from all your courses, mixed.',
+      detail: dailyIds.length === 0 ? 'Finish a lesson and ten mixed questions wait here each day.' : questMarks.daily ? 'Done today on your account.' : 'Ten questions on what is due, from all your courses, mixed.',
       badge: dailyIds.length > 0 && !questMarks.daily ? 'Today' : undefined,
       onPress: openDaily,
-      disabled: dailyIds.length === 0,
+      disabled: dailyIds.length === 0 || questMarks.daily,
     },
     {
       id: 'sprint', icon: 'timer', title: '2-minute sprint',

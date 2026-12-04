@@ -11,7 +11,7 @@ import {
 import Animated, { Easing, Keyframe, useReducedMotion } from 'react-native-reanimated';
 
 const DURATION = 600;
-const INTRO_DURATION_MS = 3000;
+const INTRO_DURATION_MS = 600;
 const INITIAL_SCALE_FACTOR = Dimensions.get('screen').height / 90;
 
 type AnimatedSplashOverlayProps = {
@@ -29,10 +29,10 @@ export function AnimatedSplashOverlay({ appReady }: AnimatedSplashOverlayProps) 
   useEffect(() => {
     if (!appReady || !nativeSplashHidden) return;
 
-    if (reduceMotion) progress.setValue(0.88);
+    if (reduceMotion) progress.setValue(0.6);
     const intro = RNAnimated.timing(progress, {
       toValue: 1,
-      duration: reduceMotion ? 400 : INTRO_DURATION_MS,
+      duration: reduceMotion ? 250 : INTRO_DURATION_MS,
       easing: RNEasing.linear,
       useNativeDriver: true,
     });
@@ -47,7 +47,7 @@ export function AnimatedSplashOverlay({ appReady }: AnimatedSplashOverlayProps) 
   if (!visible) return null;
 
   const overlayOpacity = progress.interpolate({
-    inputRange: [0, 0.88, 1],
+    inputRange: [0, 0.45, 1],
     outputRange: [1, 1, 0],
   });
   const logoScale = progress.interpolate({

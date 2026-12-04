@@ -32,7 +32,7 @@ On the merger branch every row is fixed, except where noted:
 | **Still refused / not built** | Table Conferences (`calls` belongs to the original app's voice calls), friend battles (`battles` is server-only), weekly freeze reward, explore_weekly_sessions — shown as "coming soon" |
 | **Trust gaps (no rule change made)** | users/{uid}.coins and progress/{uid}.xp are client-writable, as in the original app — server-side XP/coins would be needed to make them tamper-proof |
 
-**Rules to paste:** the whole of `firestore.rules`. Compared with the deployed rules it only **adds** three owner-only blocks (attempts, completions, planner) — 0 existing lines changed (`git diff 1d7b6f2 -- firestore.rules`). Verified: 53 emulator rules tests, and every app emulator check passes under both the deployed and the proposed rules. Safe to paste before any new release: neither the live new app nor the original app uses these paths yet. Rollback: paste the previous rules back (Firebase console keeps the history; a copy is in `tests/emulator/deployed-2026-10-09.rules`).
+**Rules to paste:** the whole of `firestore.rules`. Compared with the deployed rules it adds owner-only paths for attempts, completions, planner, question attempts and learning events; existing paths are unchanged. The append-only question-attempt and learning-event records prevent two devices from overwriting each other's learning history. Rollback: paste the previous rules back (Firebase console keeps the history; a copy is in `tests/emulator/deployed-2026-10-09.rules`).
 
 ## Where the live production build disagrees with the rules
 

@@ -1,0 +1,177 @@
+// Shared learning-data, league, and XP-battle routing. The Live Quiz standby
+// (grate-apex-2) is deliberately not referenced here.
+import { LiveQuizError } from '../server/live-quiz-referee.mjs';
+
+const MAIN = 'main';
+const LIVE = 'live';
+const TERTIARY = 'grate-apex-3';
+
+const isQuotaError = (error) => /429|RESOURCE_EXHAUSTED|quota exceeded/i.test(String(error?.message ?? error));
+
+function routeFromBackup(data) {
+  if (!data || typeof data !== 'object') return null;
+  const learningRoute = data.learningRoute === TERTIARY ? TERTIARY : data.learningRoute === LIVE ? LIVE : MAIN;
+  const battleRoute = data.battleRoute === TERTIARY ? TERTIARY : LIVE;
+  return { learningRoute, battleRoute, liveExhausted: data.liveExhausted === true };
+}
+
+export async function appDataRoute({ liveAdmin, backupAdmin }) {
+  if (backupAdmin) {
+    try {
+      const saved = routeFromBackup((await backupAdmin.db.doc('systemStatus/database').get()).data?.());
+      if (saved) return saved;
+    } catch {
+      // If the new project is not ready yet, keep the existing Live fallback working.
+    }
+  }
+  if (liveAdmin) {
+    try {
+      const legacy = (await liveAdmin.db.doc('systemStatus/database').get()).data?.();
+      if (legacy && (legacy.learningRoute === MAIN || legacy.learningRoute === LIVE || legacy.learningRoute === TERTIARY)) {
+        return routeFromBackup(legacy);
+      }
+      if (legacy?.failover === true) return { learningRoute: LIVE, battleRoute: LIVE, liveExhausted: false };
+    } catch {
+      // The main project remains the default until a server-side quota check switches it.
+    }
+  }
+  return { learningRoute: MAIN, battleRoute: LIVE, liveExhausted: false };
+}
+
+async function saveRoute({ liveAdmin, backupAdmin, route, reason, uid }) {
+  if ((route.learningRoute === TERTIARY || route.battleRoute === TERTIARY) && !backupAdmin) {
+    throw new LiveQuizError(503, 'The GrateApex 3 server account is not connected yet.');
+  }
+  const saved = {
+    learningRoute: route.learningRoute,
+    battleRoute: route.battleRoute,
+    liveExhausted: route.liveExhausted === true,
+    reason: String(reason || 'firestore-quota-exceeded').slice(0, 80),
+    activatedAt: Date.now(),
+    activatedBy: uid,
+  };
+  if (backupAdmin) await backupAdmin.db.doc('systemStatus/database').set(saved);
+  if (liveAdmin) {
+    await liveAdmin.db.doc('systemStatus/database').set({
+      failover: route.learningRoute !== MAIN,
+      learningRoute: route.learningRoute,
+      battleRoute: route.battleRoute,
+      liveExhausted: route.liveExhausted === true,
+      reason: saved.reason,
+      activatedAt: saved.activatedAt,
+      activatedBy: uid,
+    }).catch(() => {});
+  }
+  return { learningRoute: saved.learningRoute, battleRoute: saved.battleRoute, liveExhausted: saved.liveExhausted };
+}
+
+export async function activateAppDataFallback({ mainAdmin, liveAdmin, backupAdmin, uid, from, scope, reason }) {
+  const current = await appDataRoute({ liveAdmin, backupAdmin });
+  const target = from === LIVE ? liveAdmin : mainAdmin;
+  if (!target) throw new LiveQuizError(503, from === LIVE ? 'The Live project server account is not connected.' : 'The main project server account is not connected.');
+
+  let exhausted = false;
+  try {
+    await target.db.doc(`${from === LIVE ? 'xpLedgers' : 'progress'}/${uid}`).get();
+  } catch (error) {
+    if (!isQuotaError(error)) throw new LiveQuizError(503, 'The Firebase project could not be checked for a read quota limit.');
+    exhausted = true;
+  }
+  if (!exhausted) {
+    try {
+      const probe = target.db.doc('systemStatus/quotaProbe');
+      await probe.set({ checkedAt: Date.now() });
+      await probe.delete();
+    } catch (error) {
+      if (!isQuotaError(error)) throw new LiveQuizError(503, 'The Firebase project could not be checked for a write quota limit.');
+      exhausted = true;
+    }
+  }
+  if (!exhausted) throw new LiveQuizError(409, 'That Firebase project has not reported a quota limit.');
+
+  if (from === LIVE) {
+    return saveRoute({
+      liveAdmin,
+      backupAdmin,
+      route: { learningRoute: TERTIARY, battleRoute: TERTIARY, liveExhausted: true },
+      reason: reason || 'live-firestore-quota-exceeded',
+      uid,
+    });
+  }
+
+  const learningRoute = current.liveExhausted ? TERTIARY : LIVE;
+  return saveRoute({
+    liveAdmin,
+    backupAdmin,
+    route: { ...current, learningRoute },
+    reason: reason || 'main-firestore-quota-exceeded',
+    uid,
+  });
+}
+
+function cleanLeagueEntry(value) {
+  if (!value || typeof value !== 'object') return null;
+  const entryWeek = String(value.week ?? '');
+  const entryTier = Number(value.tier);
+  const startXp = Number(value.startXp);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(entryWeek) || !Number.isInteger(entryTier) || entryTier < 0 || entryTier > 9 || !Number.isFinite(startXp)) return null;
+  return {
+    week: entryWeek,
+    tier: entryTier,
+    startXp: Math.max(0, Math.min(1_000_000, Math.round(startXp))),
+    ...(Number.isFinite(Number(value.weeklyXp)) ? { weeklyXp: Math.max(0, Math.min(1_000_000, Math.round(Number(value.weeklyXp)))) } : {}),
+    ...(typeof value.xpWeek === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.xpWeek) ? { xpWeek: value.xpWeek } : {}),
+    ...(typeof value.nextWeek === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value.nextWeek) ? { nextWeek: value.nextWeek } : {}),
+    ...(Number.isFinite(Number(value.nextXp)) ? { nextXp: Math.max(0, Math.min(1_000_000, Math.round(Number(value.nextXp)))) } : {}),
+    ...(value.prev && typeof value.prev === 'object' ? { prev: value.prev } : {}),
+  };
+}
+
+async function writeLeagueRow(admin, uid, input) {
+  const { week, tier, username, weeklyXp, league } = input;
+  const ref = admin.db.doc(`leagueTables/${week}_${tier}`);
+  const found = await ref.get();
+  if (!found.exists) await ref.set({ week, tier, rows: {} });
+  await ref.update({ [`rows.${uid}`]: { username, weeklyXp: Math.round(weeklyXp), at: Date.now() } });
+  const savedLeague = cleanLeagueEntry(league);
+  if (savedLeague) await admin.db.doc(`leagueEntries/${uid}`).set({ username, league: savedLeague, updatedAt: Date.now() });
+}
+
+export async function saveAppLeagueRow({ liveAdmin, backupAdmin, uid, body }) {
+  const week = String(body.week ?? '').slice(0, 10);
+  const tier = Number(body.tier);
+  const username = String(body.username ?? '').trim().toLowerCase().slice(0, 20);
+  const weeklyXp = Number(body.weeklyXp);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(week) || !Number.isInteger(tier) || tier < 0 || tier > 9
+    || !/^[a-z0-9_]{3,20}$/.test(username) || !Number.isFinite(weeklyXp) || weeklyXp < 0 || weeklyXp > 1_000_000) {
+    throw new LiveQuizError(400, 'The league row is not valid.');
+  }
+  const route = await appDataRoute({ liveAdmin, backupAdmin });
+  if (route.learningRoute === TERTIARY) {
+    await writeLeagueRow(backupAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+    return { saved: true, route: TERTIARY };
+  }
+
+  const destinations = [
+    ...(liveAdmin ? [{ name: LIVE, admin: liveAdmin }] : []),
+    ...(backupAdmin ? [{ name: TERTIARY, admin: backupAdmin }] : []),
+  ];
+  const results = await Promise.allSettled(destinations.map(({ admin }) => writeLeagueRow(admin, uid, { week, tier, username, weeklyXp, league: body.league })));
+  const liveIndex = destinations.findIndex(({ name }) => name === LIVE);
+  const liveResult = liveIndex < 0 ? null : results[liveIndex];
+  if (liveResult?.status === 'rejected' && isQuotaError(liveResult.reason)) {
+    const next = await saveRoute({
+      liveAdmin,
+      backupAdmin,
+      route: { learningRoute: TERTIARY, battleRoute: TERTIARY, liveExhausted: true },
+      reason: 'live-firestore-quota-exceeded',
+      uid,
+    }).catch(() => null);
+    if (next?.learningRoute === TERTIARY) await writeLeagueRow(backupAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+  }
+  return { saved: true, route: route.learningRoute };
+}
+
+export function isAppDataQuotaError(error) {
+  return isQuotaError(error);
+}

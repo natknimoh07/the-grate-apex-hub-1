@@ -18,6 +18,7 @@ import { adminToken, serviceAccount } from './_admin.mjs';
 import { restAdmin } from './_admin-rest.mjs';
 import { DB, encode, firestore, leagueTableWrites, lifetimeXp, savedWeeklyXp, usersWhere, weeklyContributionTotal } from './_league-store.mjs';
 import { leagueFinalPlaces, leagueWeek, nextLeagueTier, settledLeagueFix } from './_push-logic.mjs';
+import { activateAppDataFallback, appDataRoute } from './_app-data.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 const PROJECT = 'grate-apex';
@@ -29,14 +30,91 @@ const liveAdmin = liveAccount ? restAdmin(liveAccount) : null;
 async function isAuthorized(req) {
   const authorization = String(req.headers.authorization ?? '');
   const secret = process.env.CRON_SECRET;
-  if (secret && authorization === `Bearer ${secret}`) return 'cron';
+  if (secret && authorization === `Bearer ${secret}`) return { role: 'cron', uid: 'league-cron' };
   const token = authorization.replace(/^Bearer\s+/i, '');
   try {
-    await jwtVerify(token, KEYS, { issuer: `https://securetoken.google.com/${PROJECT}`, audience: PROJECT });
-    return 'learner';
+    const { payload } = await jwtVerify(token, KEYS, { issuer: `https://securetoken.google.com/${PROJECT}`, audience: PROJECT });
+    return { role: 'learner', uid: String(payload.user_id ?? payload.sub ?? '') };
   } catch {
     return null;
   }
+}
+
+/** Settle a week from the app-data backup's leagueEntries and xpLedgers. */
+async function settleBackupLeagueWeek(admin, week, newWeek, dry) {
+  const [waitingSnap, movedSnap] = await Promise.all([
+    admin.db.collection('leagueEntries').where('league.week', '==', week).get(),
+    admin.db.collection('leagueEntries').where('league.prev.week', '==', week).get(),
+  ]);
+  const waiting = waitingSnap.docs.map((item) => ({ id: item.id, ...item.data() }));
+  const movedOn = movedSnap.docs.map((item) => ({ id: item.id, ...item.data() }));
+  const xp = new Map();
+  await Promise.all(waiting.map(async (person) => {
+    const ledger = await admin.db.doc(`xpLedgers/${person.id}`).get();
+    xp.set(person.id, Math.max(0, Number(ledger.data?.()?.xp) || 0));
+  }));
+  const tiers = new Map();
+  const add = (tier, row) => { if (!tiers.has(tier)) tiers.set(tier, []); tiers.get(tier).push(row); };
+  for (const person of waiting) {
+    const entry = person.league ?? {};
+    const saved = savedWeeklyXp(entry, week, true);
+    const closed = saved !== null && entry.nextWeek === newWeek && typeof entry.nextXp === 'number';
+    const trusted = Number(entry.startXp) > 0 || saved !== null;
+    const fromLedger = !closed && trusted ? Math.max(0, (xp.get(person.id) ?? 0) - (Number(entry.startXp) || 0)) : 0;
+    add(Math.round(Number(entry.tier) || 0), { uid: person.id, weeklyXp: Math.max(weeklyContributionTotal(entry, week, true), fromLedger), person, moved: false });
+  }
+  for (const person of movedOn) {
+    if (waiting.some((other) => other.id === person.id)) continue;
+    const prev = person.league?.prev ?? {};
+    add(Math.round(Number(prev.tier) || 0), { uid: person.id, weeklyXp: weeklyContributionTotal(prev, week, true), person, moved: true });
+  }
+
+  const counts = { promoted: 0, stays: 0, relegated: 0, corrected: 0 };
+  const newTables = new Map();
+  const updates = [];
+  for (const [tier, rows] of tiers) {
+    const places = leagueFinalPlaces(rows);
+    for (const row of rows) {
+      const place = places.get(row.uid);
+      counts[place.outcome] += 1;
+      if (row.moved) {
+        const fix = settledLeagueFix(row.person.league, week, place);
+        if (!fix) continue;
+        counts.corrected += 1;
+        updates.push({ uid: row.uid, username: row.person.username ?? null, league: { ...row.person.league, ...fix } });
+        continue;
+      }
+      const lifetime = xp.get(row.uid) ?? 0;
+      const entry = row.person.league ?? {};
+      const since = entry.nextWeek === newWeek && typeof entry.nextXp === 'number'
+        ? Math.max(0, Math.min(lifetime, Math.round(entry.nextXp)))
+        : null;
+      const league = {
+        week: newWeek,
+        tier: nextLeagueTier(tier, place.outcome),
+        startXp: lifetime - (since ?? 0),
+        ...(since !== null ? { weeklyXp: since, xpWeek: newWeek } : {}),
+        prev: { week, tier, weeklyXp: place.weeklyXp, position: place.position, size: place.size, outcome: place.outcome, rechecked: true },
+      };
+      updates.push({ uid: row.uid, username: row.person.username ?? null, league });
+      if (!newTables.has(league.tier)) newTables.set(league.tier, []);
+      newTables.get(league.tier).push({ uid: row.uid, username: row.person.username ?? null, weeklyXp: since ?? 0 });
+    }
+  }
+
+  if (!dry) {
+    await Promise.all(updates.map(({ uid, username, league }) =>
+      admin.db.doc(`leagueEntries/${uid}`).set({ username, league, updatedAt: Date.now() })
+    ));
+    await Promise.all([...newTables].map(async ([tier, rows]) => {
+      const ref = admin.db.doc(`leagueTables/${newWeek}_${tier}`);
+      const existing = (await ref.get()).data?.() ?? {};
+      const tableRows = { ...(existing.rows ?? {}) };
+      for (const row of rows) tableRows[row.uid] = { username: row.username, weeklyXp: row.weeklyXp, at: Date.now() };
+      await ref.set({ week: newWeek, tier: Number(tier), rows: tableRows });
+    }));
+  }
+  return { week, newWeek, learners: waiting.length, alreadyMoved: movedOn.length, ...counts, written: dry ? 0 : updates.length + newTables.size, skipped: 0, dry };
 }
 
 /** Settles one finished week. Returns what changed (or would, when dry). */
@@ -246,10 +324,25 @@ export default async function handler(req, res) {
   const now = Date.now();
   const newWeek = leagueWeek(now);
   const asked = typeof req.query?.week === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.query.week) ? req.query.week : null;
-  if (authorization === 'learner' && asked) return res.status(403).json({ error: 'Learners can only settle the most recently ended week.' });
+  if (authorization.role === 'learner' && asked) return res.status(403).json({ error: 'Learners can only settle the most recently ended week.' });
   const week = asked ?? leagueWeek(now - 7 * 86_400_000);
   if (week >= newWeek) return res.status(400).json({ error: `The week of ${week} has not ended yet.` });
+  let activeRoute = null;
   try {
+    const liveAccount = serviceAccount('LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT');
+    const backupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
+    const liveAdmin = liveAccount ? restAdmin(liveAccount) : null;
+    const backupAdmin = backupAccount ? restAdmin(backupAccount) : null;
+    const route = await appDataRoute({ liveAdmin, backupAdmin });
+    activeRoute = route;
+    const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : route.learningRoute === 'live' ? liveAdmin : null;
+    if (route.learningRoute !== 'main') {
+      if (!backup) return res.status(503).json({ error: 'The active league backup is not connected.' });
+      const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1');
+      console.log('Backup league week settled:', JSON.stringify(report));
+      return res.status(200).json(report);
+    }
+
     const call = firestore(account ? await adminToken(account) : '');
     const dry = req.query?.dry === '1';
     let report;
@@ -267,6 +360,31 @@ export default async function handler(req, res) {
     console.log('League week settled:', JSON.stringify(report));
     return res.status(200).json(report);
   } catch (problem) {
+    if (/429|RESOURCE_EXHAUSTED|quota exceeded/i.test(String(problem?.message ?? problem))
+      && activeRoute?.learningRoute !== 'grate-apex-3') {
+      try {
+        const liveAccount = serviceAccount('LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT');
+        const backupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
+        const liveAdmin = liveAccount ? restAdmin(liveAccount) : null;
+        const backupAdmin = backupAccount ? restAdmin(backupAccount) : null;
+        const route = await activateAppDataFallback({
+          mainAdmin: restAdmin(account),
+          liveAdmin,
+          backupAdmin,
+          uid: authorization.uid || 'league-cron',
+          from: activeRoute?.learningRoute === 'live' ? 'live' : 'main',
+          scope: 'learning',
+          reason: 'main-league-settlement-firestore-quota-exceeded',
+        });
+        const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : liveAdmin;
+        if (backup) {
+          const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1');
+          return res.status(200).json(report);
+        }
+      } catch (fallbackError) {
+        console.error('League settlement backup failed:', fallbackError);
+      }
+    }
     console.error('League settling failed:', problem);
     return res.status(500).json({ error: problem instanceof Error ? problem.message : 'League settling failed.' });
   }

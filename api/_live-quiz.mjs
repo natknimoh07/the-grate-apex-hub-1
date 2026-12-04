@@ -8,6 +8,85 @@ const LEADERBOARD_DISPLAY_MS = 10_000;
 const bankDirectory = new URL('../server/live-quiz-bank/', import.meta.url);
 let cachedCourses = null;
 const cachedCourseBanks = new Map();
+let backupRouteCache = { checkedAt: 0, active: false };
+const BACKUP_ROUTE_DOC = 'systemStatus/liveQuizRoute';
+const BACKUP_ROUTE_CACHE_MS = 5_000;
+
+function quotaError(error) {
+  return /RESOURCE_EXHAUSTED|quota exceeded|\b429\b/i.test(`${error?.code ?? ''} ${error?.message ?? error ?? ''}`);
+}
+
+async function projectCall(project, operation) {
+  try {
+    return await operation();
+  } catch (error) {
+    if (error && typeof error === 'object') error.liveQuizProject = project;
+    throw error;
+  }
+}
+
+/** Reads stay on the primary; successful session writes are copied to standby. */
+function mirroredQuizAdmin(primary, backup) {
+  const mirrorDoc = (path) => {
+    const primaryRef = primary.db.doc(path);
+    const backupRef = backup.db.doc(path);
+    const ref = {
+      id: primaryRef.id,
+      path,
+      async get() {
+        const snapshot = await projectCall('primary', () => primaryRef.get());
+        return { ...snapshot, ref };
+      },
+      async set(data, precondition) {
+        await projectCall('backup', () => backupRef.set(data, precondition));
+        await projectCall('primary', () => primaryRef.set(data, precondition));
+      },
+      async update(changes) {
+        await projectCall('backup', () => backupRef.update(changes));
+        await projectCall('primary', () => primaryRef.update(changes));
+      },
+    };
+    return ref;
+  };
+  return {
+    auth: primary.auth,
+    db: {
+      doc: mirrorDoc,
+      collection(path) {
+        return {
+          where(field, operator, value) {
+            const query = primary.db.collection(path).where(field, operator, value);
+            return { get: () => projectCall('primary', () => query.get()) };
+          },
+        };
+      },
+    },
+  };
+}
+
+async function backupRouteActive(backup) {
+  if (backupRouteCache.active) return true;
+  if (Date.now() - backupRouteCache.checkedAt < BACKUP_ROUTE_CACHE_MS) return false;
+  const status = await projectCall('backup', () => backup.db.doc(BACKUP_ROUTE_DOC).get());
+  backupRouteCache = {
+    checkedAt: Date.now(),
+    active: status.data?.()?.project === 'backup',
+  };
+  return backupRouteCache.active;
+}
+
+async function activateQuizBackup(backup, reason) {
+  try {
+    await backup.db.doc(BACKUP_ROUTE_DOC).set({
+      project: 'backup',
+      reason: String(reason ?? 'firestore-quota-exceeded').slice(0, 100),
+      activatedAt: Date.now(),
+    });
+  } catch (error) {
+    throw new LiveQuizError(503, 'The standby Live Quiz database could not be activated. Ask the host to try again.');
+  }
+  backupRouteCache = { checkedAt: Date.now(), active: true };
+}
 
 function catalog() {
   if (cachedCourses) return cachedCourses;
@@ -55,6 +134,19 @@ function questionFor(key) {
 
 function publicQuestion(question, position) {
   return { position, key: question.key, prompt: question.prompt, options: question.options };
+}
+
+function shuffleQuestionOptions(question) {
+  const order = question.options.map((_, index) => index);
+  for (let index = order.length - 1; index > 0; index -= 1) {
+    const other = Math.floor(Math.random() * (index + 1));
+    [order[index], order[other]] = [order[other], order[index]];
+  }
+  return {
+    ...question,
+    options: order.map((index) => question.options[index]),
+    answer: order.indexOf(question.answer),
+  };
 }
 
 async function signedIn(admin, req) {
@@ -135,7 +227,9 @@ async function actionCreate(admin, uid, body) {
     throw new LiveQuizError(400, 'Set an answer time between 5 and 180 seconds.');
   }
   if (refs.length < 1 || refs.length > 30) throw new LiveQuizError(400, 'Select between 1 and 30 questions.');
-  const questions = refs.map(questionFor);
+  // Save one shuffled order for the whole session so every player sees the same choices
+  // and the private answer key still points to the correct option.
+  const questions = refs.map(questionFor).map(shuffleQuestionOptions);
   const code = await newCode(admin);
   const now = Date.now();
   await admin.db.doc(`liveQuizKeys/${code}`).set({
@@ -317,16 +411,27 @@ async function actionAnswer(admin, uid, body) {
   const participant = await admin.db.doc(`liveQuizParticipants/${code}_${uid}`).get();
   if (!participant.exists) throw new LiveQuizError(403, 'Join this live quiz before answering.');
   const answerRef = admin.db.doc(`liveQuizAnswers/${code}_${current.currentIndex}_${uid}`);
-  if ((await answerRef.get()).exists) throw new LiveQuizError(409, 'Your answer is already locked in.');
+  const existingAnswer = await answerRef.get();
+  if (existingAnswer.exists) {
+    const saved = existingAnswer.data();
+    if (Number(saved.choiceIndex) !== choiceIndex) throw new LiveQuizError(409, 'Your answer is already locked in.');
+    // A quota can land between saving the answer and updating the score. Replaying
+    // the same answer completes that second write without awarding points twice.
+    if (Number.isFinite(Number(saved.scoreAfter))) {
+      await participant.ref.update({ score: Number(saved.scoreAfter), updatedAt: Number(saved.answeredAt ?? Date.now()) });
+    }
+    return { accepted: true, now: Number(saved.answeredAt ?? Date.now()) };
+  }
   const keys = await admin.db.doc(`liveQuizKeys/${code}`).get();
   const question = keys.data?.()?.questions?.[current.currentIndex];
   if (!question) throw new LiveQuizError(500, 'This question is unavailable.');
   const now = Date.now();
   const correct = choiceIndex === question.answer;
   const points = scoreLiveAnswer({ correct, answeredAt: now, startedAt: current.questionStartedAt, durationSeconds: current.durationSeconds });
-  await answerRef.set({ code, uid, position: current.currentIndex, choiceIndex, correct, points, answeredAt: now }, { exists: false });
   const priorScore = Number(participant.data().score ?? 0);
-  await participant.ref.update({ score: priorScore + points, updatedAt: now });
+  const scoreAfter = priorScore + points;
+  await answerRef.set({ code, uid, position: current.currentIndex, choiceIndex, correct, points, scoreAfter, answeredAt: now }, { exists: false });
+  await participant.ref.update({ score: scoreAfter, updatedAt: now });
   return { accepted: true, now };
 }
 
@@ -414,39 +519,88 @@ async function actionEnd(admin, uid, body) {
   await admin.db.doc(`liveQuizSessions/${current.code}`).update({ status: 'ended', phase: 'ended', leaderboard: entries, endedAt: Date.now(), updatedAt: Date.now() });
 }
 
-export async function handleLiveQuiz({ req, res, admin, liveQuizAdmin, body }) {
+async function runQuizAction(action, quizAdmin, uid, body, identityAdmin) {
+  if (action === 'create') return actionCreate(quizAdmin, uid, body);
+  if (action === 'host-session') return actionHostSession(quizAdmin, uid, body);
+  if (action === 'history') return actionHistory(quizAdmin, uid);
+  if (action === 'history-detail') return actionHistoryDetail(quizAdmin, uid, body);
+  if (action === 'join') return actionJoin(quizAdmin, uid, body);
+  if (action === 'start') return actionStart(quizAdmin, uid, body);
+  if (action === 'answer') return actionAnswer(quizAdmin, uid, body);
+  if (action === 'my-result') return actionMyResult(quizAdmin, uid, body);
+  if (action === 'reveal') return actionReveal(quizAdmin, uid, body);
+  if (action === 'leaderboard') return actionLeaderboard(quizAdmin, uid, body);
+  if (action === 'next') return actionNext(quizAdmin, uid, body);
+  if (action === 'auto-advance') return actionAutoAdvance(quizAdmin, uid, body);
+  if (action === 'end') return actionEnd(quizAdmin, uid, body);
+  if (action === 'activate-data-fallback') return actionActivateDataFallback(quizAdmin, identityAdmin, uid, body);
+  if (action === 'save-league-fallback-row') return actionSaveLeagueFallbackRow(quizAdmin, uid, body);
+  throw new LiveQuizError(400, 'Unknown Live Quiz action.');
+}
+
+export async function handleLiveQuiz({ req, res, admin, liveQuizAdmin, liveQuizBackupAdmin, body }) {
   try {
     const token = await signedIn(admin, req);
     const action = text(body.liveAction, 40);
-    const quizAdmin = liveQuizAdmin ?? admin;
+    const primaryAdmin = liveQuizAdmin ?? admin;
+
     if (action === 'client-token') {
       if (!liveQuizAdmin) return res.status(503).json({ error: 'The separate Live Quiz Firebase project is not connected yet.', code: 'live-quiz-not-configured' });
-      return res.status(200).json({ customToken: await liveQuizAdmin.auth.createCustomToken(token.uid) });
+      const tokens = { customToken: await liveQuizAdmin.auth.createCustomToken(token.uid) };
+      if (liveQuizBackupAdmin) tokens.backupCustomToken = await liveQuizBackupAdmin.auth.createCustomToken(token.uid);
+      return res.status(200).json(tokens);
     }
-    if (action === 'catalog') {
-      return res.status(200).json(await actionCatalog());
+    if (action === 'catalog') return res.status(200).json(await actionCatalog());
+    if (action === 'questions') return res.status(200).json(await actionQuestions(body));
+
+    if (action === 'storage-route') {
+      if (!liveQuizBackupAdmin) return res.status(200).json({ dataProject: 'primary' });
+      if (await backupRouteActive(liveQuizBackupAdmin)) return res.status(200).json({ dataProject: 'backup' });
+      const code = text(body.code, 6).toUpperCase();
+      if (code) {
+        try {
+          await session(primaryAdmin, code);
+        } catch (error) {
+          if (!quotaError(error)) throw error;
+          await activateQuizBackup(liveQuizBackupAdmin, error.message);
+          return res.status(200).json({ dataProject: 'backup' });
+        }
+      }
+      return res.status(200).json({ dataProject: 'primary' });
     }
-    if (action === 'questions') {
-      return res.status(200).json(await actionQuestions(body));
+
+    // The learning/league fallback is separate from the Live Quiz event route.
+    if (action === 'activate-data-fallback' || action === 'save-league-fallback-row') {
+      const result = await runQuizAction(action, primaryAdmin, token.uid, body, admin);
+      return res.status(200).json(result);
     }
-    if (action === 'create') return res.status(200).json(await actionCreate(quizAdmin, token.uid, body));
-    if (action === 'host-session') return res.status(200).json(await actionHostSession(quizAdmin, token.uid, body));
-    if (action === 'history') return res.status(200).json(await actionHistory(quizAdmin, token.uid));
-    if (action === 'history-detail') return res.status(200).json(await actionHistoryDetail(quizAdmin, token.uid, body));
-    if (action === 'activate-data-fallback') return res.status(200).json(await actionActivateDataFallback(quizAdmin, admin, token.uid, body));
-    if (action === 'save-league-fallback-row') return res.status(200).json(await actionSaveLeagueFallbackRow(quizAdmin, token.uid, body));
-    if (action === 'join') return res.status(200).json(await actionJoin(quizAdmin, token.uid, body));
-    if (action === 'start') return res.status(200).json(await actionStart(quizAdmin, token.uid, body));
-    if (action === 'answer') return res.status(200).json(await actionAnswer(quizAdmin, token.uid, body));
-    if (action === 'my-result') return res.status(200).json(await actionMyResult(quizAdmin, token.uid, body));
-    if (action === 'reveal') return res.status(200).json(await actionReveal(quizAdmin, token.uid, body));
-    if (action === 'leaderboard') return res.status(200).json(await actionLeaderboard(quizAdmin, token.uid, body));
-    if (action === 'next') return res.status(200).json(await actionNext(quizAdmin, token.uid, body));
-    if (action === 'auto-advance') return res.status(200).json(await actionAutoAdvance(quizAdmin, token.uid, body));
-    if (action === 'end') return res.status(200).json(await actionEnd(quizAdmin, token.uid, body));
-    throw new LiveQuizError(400, 'Unknown Live Quiz action.');
+
+    const backupAvailable = Boolean(liveQuizAdmin && liveQuizBackupAdmin);
+    if (backupAvailable && await backupRouteActive(liveQuizBackupAdmin)) {
+      const result = await runQuizAction(action, liveQuizBackupAdmin, token.uid, body, admin);
+      return res.status(200).json({ ...result, dataProject: 'backup' });
+    }
+
+    if (!backupAvailable) {
+      const result = await runQuizAction(action, primaryAdmin, token.uid, body, admin);
+      return res.status(200).json({ ...result, dataProject: 'primary' });
+    }
+
+    try {
+      const result = await runQuizAction(action, mirroredQuizAdmin(liveQuizAdmin, liveQuizBackupAdmin), token.uid, body, admin);
+      return res.status(200).json({ ...result, dataProject: 'primary' });
+    } catch (error) {
+      if (!quotaError(error) || error.liveQuizProject === 'backup') throw error;
+      await activateQuizBackup(liveQuizBackupAdmin, error.message);
+      const result = await runQuizAction(action, liveQuizBackupAdmin, token.uid, body, admin);
+      return res.status(200).json({ ...result, dataProject: 'backup' });
+    }
   } catch (error) {
     if (error instanceof LiveQuizError) return res.status(error.status).json({ error: error.message });
+    if (error?.liveQuizProject === 'backup') {
+      console.error('Live Quiz standby database failed:', error);
+      return res.status(503).json({ error: 'The standby Live Quiz database is not ready. Ask the host to check its Firebase setup.' });
+    }
     console.error('Live Quiz failed:', error);
     return res.status(500).json({ error: 'The Live Quiz server had a problem. Try again.' });
   }

@@ -44,9 +44,111 @@ service cloud.firestore {
     match /xpLedgers/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
       allow create, update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['xp', 'xpEvents', 'xpSeq', 'streak', 'lastActivityDate', 'streakFreezes', 'freezeWeeks', 'lostStreak', 'lessonProgress', 'savedAt', 'updatedAt'])
-        && (!('lessonProgress' in request.resource.data) || request.resource.data.lessonProgress is map);
+        && request.resource.data.keys().hasOnly(['xp', 'xpEvents', 'xpSeq', 'streak', 'lastActivityDate', 'streakFreezes', 'freezeWeeks', 'lostStreak', 'lessonProgress', 'reviewSchedule', 'savedAt', 'updatedAt'])
+        && (!('lessonProgress' in request.resource.data) || request.resource.data.lessonProgress is map)
+        && (!('reviewSchedule' in request.resource.data) || (request.resource.data.reviewSchedule is list && request.resource.data.reviewSchedule.size() <= 2000));
       allow delete: if false;
+    }
+
+    // Private learning history copied from the primary app-data project.
+    match /xpLedgers/{uid}/attempts/{attemptId} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && attemptId.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
+        && request.resource.data.keys().hasAll(['id', 'userId', 'attemptType', 'courseId', 'lessonId', 'score', 'total', 'percentage', 'timeSeconds', 'wrongConcepts', 'wrongQuestionIds', 'practice', 'completedAt', 'savedAt'])
+        && request.resource.data.keys().hasOnly(['id', 'userId', 'attemptType', 'courseId', 'lessonId', 'score', 'total', 'percentage', 'timeSeconds', 'wrongConcepts', 'wrongQuestionIds', 'practice', 'completedAt', 'savedAt'])
+        && request.resource.data.id == attemptId
+        && request.resource.data.userId == uid
+        && request.resource.data.attemptType in ['lesson', 'apex_challenge', 'topic', 'review', 'practice']
+        && (request.resource.data.courseId == null || (request.resource.data.courseId is string && request.resource.data.courseId.size() <= 120))
+        && (request.resource.data.lessonId == null || (request.resource.data.lessonId is string && request.resource.data.lessonId.size() <= 120))
+        && request.resource.data.total is int && request.resource.data.total >= 1 && request.resource.data.total <= 100
+        && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= request.resource.data.total
+        && request.resource.data.percentage is number && request.resource.data.percentage >= 0 && request.resource.data.percentage <= 100
+        && request.resource.data.timeSeconds is number && request.resource.data.timeSeconds >= 0 && request.resource.data.timeSeconds <= 86400
+        && request.resource.data.wrongConcepts is list && request.resource.data.wrongConcepts.size() <= 100
+        && request.resource.data.wrongQuestionIds is list && request.resource.data.wrongQuestionIds.size() <= 100
+        && request.resource.data.practice is bool
+        && request.resource.data.completedAt is int
+        && request.resource.data.savedAt == request.time;
+      allow update: if false;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /xpLedgers/{uid}/completions/{lessonId} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && lessonId.matches('^[a-z0-9-]{1,120}$')
+        && request.resource.data.keys().hasAll(['lessonId', 'completedAt', 'xp', 'savedAt'])
+        && request.resource.data.keys().hasOnly(['lessonId', 'completedAt', 'xp', 'savedAt'])
+        && request.resource.data.lessonId == lessonId
+        && request.resource.data.completedAt is int && request.resource.data.completedAt > 0
+        && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp <= 1000
+        && request.resource.data.savedAt == request.time;
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /xpLedgers/{uid}/questionAttempts/{attemptId} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && attemptId.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
+        && request.resource.data.keys().hasOnly(['id', 'questionId', 'topicId', 'lessonId', 'concept', 'correct', 'attemptedAt', 'mode', 'savedAt'])
+        && request.resource.data.id == attemptId
+        && request.resource.data.questionId is string && request.resource.data.questionId.size() <= 300
+        && request.resource.data.topicId is string && request.resource.data.topicId.size() <= 160
+        && request.resource.data.lessonId is string && request.resource.data.lessonId.size() <= 160
+        && request.resource.data.concept is string && request.resource.data.concept.size() <= 300
+        && request.resource.data.correct is bool
+        && request.resource.data.attemptedAt is int
+        && request.resource.data.mode in ['interactive', 'interactive-retry', 'lesson-quiz', 'topic-quiz', 'practice', 'review', 'recall', 'apex', 'mastery-check']
+        && request.resource.data.savedAt == request.time;
+      allow update: if false;
+    }
+
+    match /xpLedgers/{uid}/learningEvents/{eventId} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && eventId.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
+        && request.resource.data.keys().hasOnly(['id', 'type', 'at', 'topicId', 'lessonId', 'refId', 'data', 'savedAt'])
+        && request.resource.data.id == eventId
+        && request.resource.data.type in ['LESSON_STARTED', 'LESSON_COMPLETED', 'QUIZ_STARTED', 'QUIZ_COMPLETED', 'REVIEW_STARTED', 'REVIEW_COMPLETED', 'CONCEPT_MASTERED', 'TOPIC_COMPLETED', 'APEX_CHALLENGE_STARTED', 'APEX_CHALLENGE_COMPLETED']
+        && request.resource.data.at is int
+        && (request.resource.data.topicId == null || (request.resource.data.topicId is string && request.resource.data.topicId.size() <= 160))
+        && (request.resource.data.lessonId == null || (request.resource.data.lessonId is string && request.resource.data.lessonId.size() <= 160))
+        && (request.resource.data.refId == null || (request.resource.data.refId is string && request.resource.data.refId.size() <= 160))
+        && (request.resource.data.data == null || request.resource.data.data is map)
+        && request.resource.data.savedAt == request.time;
+      allow update: if false;
+    }
+
+    match /xpLedgers/{uid}/quizDrafts/{draftId} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && draftId.size() <= 600
+        && request.resource.data.keys().hasOnly(['lessonId', 'title', 'data', 'savedAt'])
+        && request.resource.data.title is string && request.resource.data.title.size() <= 200
+        && request.resource.data.data is string && request.resource.data.data.size() <= 300000
+        && request.resource.data.savedAt == request.time;
+    }
+
+    match /xpLedgers/{uid}/notes/{noteId} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && noteId.size() <= 600
+        && request.resource.data.keys().hasOnly(['questionId', 'text', 'updatedAt'])
+        && request.resource.data.questionId is string && request.resource.data.questionId.size() <= 200
+        && request.resource.data.text is string && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 1000
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /xpLedgers/{uid}/starred/{sid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && sid.size() <= 300
+        && request.resource.data.keys().hasOnly(['questionId', 'starredAt'])
+        && request.resource.data.questionId is string && request.resource.data.questionId.size() <= 200
+        && request.resource.data.starredAt == request.time;
+      allow update: if false;
     }
 
     // The app reads the shared tier table live; all writes go through the Vercel API,

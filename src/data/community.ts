@@ -320,7 +320,7 @@ export async function locallyBlockedLearners(): Promise<Set<string>> {
   }
 }
 
-export async function listCommunityFeed(limitCount = 50): Promise<CommunityPost[]> {
+export async function listCommunityFeed(limitCount = 20): Promise<CommunityPost[]> {
   await auth.authStateReady();
   const [snap, blocked] = await Promise.all([getDocs(query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(limitCount))), blockedLearners()]);
   return postsFrom(snap.docs.filter((item) => !blocked.has(String(item.data().authorUid))));

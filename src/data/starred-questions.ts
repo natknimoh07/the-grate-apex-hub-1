@@ -1,7 +1,9 @@
-import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore';
+import { deleteDoc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useEffect, useSyncExternalStore } from 'react';
 
-import { auth, db } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
+import { watchAppDataRoute } from '@/data/app-data-failover';
+import { activeLearningStorage, deleteLearningMirror, learningStorageCollection, learningStorageDoc, mirrorLearningRecords, retryLearningOperationOnQuota } from '@/data/learning-storage';
 
 // Starred questions: questions a learner saved to practise again. One document each,
 // progress/{uid}/starred/{questionId}, owner only (firestore.rules).
@@ -10,6 +12,8 @@ const EMPTY: ReadonlySet<string> = new Set();
 let current: Set<string> = new Set();
 let loadedFor: string | null = null;
 let loading: Promise<void> | null = null;
+let watchingRoute = false;
+let routeVersion = 0;
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -22,8 +26,8 @@ function subscribe(listener: () => void) {
 }
 
 // Firestore ids cannot contain "/", so the question id is encoded.
-function starRef(uid: string, questionId: string) {
-  return doc(db, 'progress', uid, 'starred', encodeURIComponent(questionId));
+function starRef(store: Awaited<ReturnType<typeof activeLearningStorage>>, uid: string, questionId: string) {
+  return learningStorageDoc(store, uid, 'starred', encodeURIComponent(questionId));
 }
 
 async function load() {
@@ -34,11 +38,22 @@ async function load() {
     emit();
     return;
   }
-  if (loadedFor === uid) return;
-  const snap = await getDocs(collection(db, 'progress', uid, 'starred'));
+  const version = routeVersion;
+  let store = await activeLearningStorage();
+  const loadKey = `${uid}:${store.route}`;
+  if (loadedFor === loadKey) return;
+  const loaded = await getDocs(learningStorageCollection(store, uid, 'starred'))
+    .then((result) => ({ store, result }))
+    .catch((problem) => retryLearningOperationOnQuota(store, problem, (next) => getDocs(learningStorageCollection(next, uid, 'starred'))));
+  store = loaded.store;
+  const snap = loaded.result;
+  if (version !== routeVersion) return load();
   current = new Set(snap.docs.map((item) => String(item.data().questionId ?? decodeURIComponent(item.id))));
-  loadedFor = uid;
+  loadedFor = `${uid}:${store.route}`;
   emit();
+  if (store.route !== 'grate-apex-3') {
+    void mirrorLearningRecords(uid, 'starred', snap.docs.map((item) => ({ id: item.id, data: item.data() })), true);
+  }
 }
 
 export function ensureStarredLoaded(): Promise<void> {
@@ -49,7 +64,17 @@ export function ensureStarredLoaded(): Promise<void> {
 /** The ids of the questions this learner has starred. Re-renders when a star changes. */
 export function useStarredIds(): ReadonlySet<string> {
   const ids = useSyncExternalStore(subscribe, () => current, () => EMPTY);
-  useEffect(() => { void ensureStarredLoaded(); }, []);
+  useEffect(() => {
+    void ensureStarredLoaded();
+    if (!watchingRoute) {
+      watchingRoute = true;
+      watchAppDataRoute(() => {
+        routeVersion += 1;
+        loadedFor = null;
+        void ensureStarredLoaded();
+      });
+    }
+  }, []);
   return ids;
 }
 
@@ -63,9 +88,21 @@ export async function toggleStar(questionId: string): Promise<void> {
   else next.add(questionId);
   current = next;
   emit();
+  let store: Awaited<ReturnType<typeof activeLearningStorage>>;
   try {
-    if (was) await deleteDoc(starRef(uid, questionId));
-    else await setDoc(starRef(uid, questionId), { questionId: questionId.slice(0, 200), starredAt: serverTimestamp() });
+    store = await activeLearningStorage();
+    const write = (target: typeof store) => was
+      ? deleteDoc(starRef(target, uid, questionId))
+      : setDoc(starRef(target, uid, questionId), { questionId: questionId.slice(0, 200), starredAt: serverTimestamp() });
+    try {
+      await write(store);
+    } catch (problem) {
+      store = (await retryLearningOperationOnQuota(store, problem, write)).store;
+    }
+    if (was) await deleteLearningMirror(uid, 'starred', encodeURIComponent(questionId));
+    else if (store.route !== 'grate-apex-3') {
+      void mirrorLearningRecords(uid, 'starred', [{ id: encodeURIComponent(questionId), data: { questionId: questionId.slice(0, 200) } }], true);
+    }
   } catch (problem) {
     const reverted = new Set(current);
     if (was) reverted.add(questionId);

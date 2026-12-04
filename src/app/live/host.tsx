@@ -242,7 +242,11 @@ function HostRoom({ code }: { code: string }) {
   useEffect(() => {
     let live = true;
     void getLiveQuizHostSession(code)
-      .then(({ questions: found }) => { if (live) setQuestions(found); })
+      .then(({ session: foundSession, questions: foundQuestions }) => {
+        if (!live) return;
+        setSession((current) => current ?? foundSession);
+        setQuestions(foundQuestions);
+      })
       .catch((error) => { if (live) setProblem(friendlyError(error, 'This host session could not be opened.')); });
     return () => { live = false; };
   }, [code]);

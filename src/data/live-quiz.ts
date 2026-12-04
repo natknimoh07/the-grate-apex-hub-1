@@ -1,8 +1,15 @@
-import { collection, doc, getDoc, onSnapshot, query, where, type Unsubscribe } from 'firebase/firestore';
+import { collection, doc, getDoc, onSnapshot, query, where, type Firestore, type Unsubscribe } from 'firebase/firestore';
 import { signInWithCustomToken } from 'firebase/auth';
 
 import { auth } from '@/lib/firebase';
-import { liveQuizAuth, liveQuizDb, liveQuizFirebaseConfigured } from '@/lib/live-quiz-firebase';
+import {
+  liveQuizAuth,
+  liveQuizBackupAuth,
+  liveQuizBackupDb,
+  liveQuizBackupFirebaseConfigured,
+  liveQuizDb,
+  liveQuizFirebaseConfigured,
+} from '@/lib/live-quiz-firebase';
 import { API_BASE, LIVE_SITE_LABEL } from '@/lib/live-site';
 
 export type LiveQuizPhase = 'lobby' | 'question' | 'reveal' | 'leaderboard' | 'ended';
@@ -66,9 +73,23 @@ export type LiveQuizParticipant = {
 };
 
 export class LiveQuizServerError extends Error {
-  constructor(public status: number, message: string) {
+  readonly status: number;
+
+  constructor(status: number, message: string) {
     super(message);
+    this.status = status;
   }
+}
+
+type LiveQuizStorageProject = 'primary' | 'backup';
+let liveQuizStorageProject: LiveQuizStorageProject = 'primary';
+const liveQuizRouteListeners = new Set<() => void>();
+
+function setLiveQuizStorageProject(project: LiveQuizStorageProject) {
+  if (project === 'backup' && !liveQuizBackupFirebaseConfigured) return;
+  if (liveQuizStorageProject === project) return;
+  liveQuizStorageProject = project;
+  for (const listener of liveQuizRouteListeners) listener();
 }
 
 async function call<T>(action: string, body: Record<string, unknown> = {}): Promise<T> {
@@ -88,6 +109,8 @@ async function call<T>(action: string, body: Record<string, unknown> = {}): Prom
   const data = await response.json().catch(() => null);
   if (!data) throw new LiveQuizServerError(response.status, `Live Quiz runs on the live app (${LIVE_SITE_LABEL}).`);
   if (!response.ok) throw new LiveQuizServerError(response.status, String(data.error ?? 'The Live Quiz server had a problem. Try again.'));
+  if (data.dataProject === 'backup') setLiveQuizStorageProject('backup');
+  if (data.dataProject === 'primary') setLiveQuizStorageProject('primary');
   return data as T;
 }
 
@@ -102,21 +125,41 @@ export async function ensureLiveQuizSignIn() {
   const mainUser = auth.currentUser;
   if (!mainUser) throw new LiveQuizServerError(401, 'Sign in to use Live Quiz.');
   await liveQuizAuth.authStateReady();
-  if (liveQuizAuth.currentUser?.uid === mainUser.uid) {
+  if (liveQuizAuth.currentUser?.uid === mainUser.uid
+    && (!liveQuizBackupFirebaseConfigured || liveQuizBackupAuth.currentUser?.uid === mainUser.uid)) {
     secondaryUid = mainUser.uid;
     return;
   }
   if (secondarySignIn && secondaryUid === mainUser.uid) return secondarySignIn;
   secondaryUid = mainUser.uid;
   secondarySignIn = (async () => {
-    const { customToken } = await call<{ customToken: string }>('client-token');
-    await signInWithCustomToken(liveQuizAuth, customToken);
+    const tokens = await call<{ customToken: string; backupCustomToken?: string }>('client-token');
+    if (liveQuizAuth.currentUser?.uid !== mainUser.uid) {
+      await signInWithCustomToken(liveQuizAuth, tokens.customToken);
+    }
+    if (liveQuizBackupFirebaseConfigured) {
+      if (!tokens.backupCustomToken) {
+        throw new LiveQuizServerError(503, 'The standby Live Quiz Firebase project is not connected on the server yet.');
+      }
+      await liveQuizBackupAuth.authStateReady();
+      if (liveQuizBackupAuth.currentUser?.uid !== mainUser.uid) {
+        await signInWithCustomToken(liveQuizBackupAuth, tokens.backupCustomToken);
+      }
+    }
   })();
   try {
     await secondarySignIn;
   } finally {
     secondarySignIn = null;
   }
+}
+
+export async function getLiveQuizStorageRoute(code?: string): Promise<LiveQuizStorageProject> {
+  const result = await call<{ dataProject: LiveQuizStorageProject }>('storage-route', code ? { code } : {});
+  if (result.dataProject === 'backup' && !liveQuizBackupFirebaseConfigured) {
+    throw new LiveQuizServerError(503, 'The standby Live Quiz Firebase project is not configured on this device.');
+  }
+  return result.dataProject;
 }
 
 /** Whether the original Firestore project has been put into shared quota failover mode. */
@@ -177,6 +220,57 @@ function watchWithLiveQuizAuth<T>(subscribe: () => Unsubscribe, onError: (error:
   };
 }
 
+function watchRoutedLiveQuiz<T>(
+  code: string,
+  subscribe: (db: Firestore, onChange: (value: T) => void, onError: (error: Error) => void) => Unsubscribe,
+  onChange: (value: T) => void,
+  onError: (error: Error) => void,
+): Unsubscribe {
+  let active = true;
+  let ready = false;
+  let subscribedProject: LiveQuizStorageProject | null = null;
+  let unsubscribe: Unsubscribe | undefined;
+
+  const sync = () => {
+    if (!active || !ready || subscribedProject === liveQuizStorageProject) return;
+    unsubscribe?.();
+    const project = liveQuizStorageProject;
+    if (project === 'backup' && !liveQuizBackupFirebaseConfigured) {
+      onError(new LiveQuizServerError(503, 'The standby Live Quiz Firebase project is not configured on this device.'));
+      return;
+    }
+    subscribedProject = project;
+    const db = project === 'backup' ? liveQuizBackupDb : liveQuizDb;
+    unsubscribe = subscribe(db, onChange, (error) => {
+      if (project === 'primary' && liveQuizBackupFirebaseConfigured && isPrimaryFirestoreQuotaError(error)) {
+        void getLiveQuizStorageRoute(code)
+          .then((route) => {
+            if (route === 'backup') setLiveQuizStorageProject('backup');
+            else onError(error);
+          })
+          .catch((routeError) => onError(routeError instanceof Error ? routeError : error));
+        return;
+      }
+      onError(error);
+    });
+  };
+
+  liveQuizRouteListeners.add(sync);
+  void ensureLiveQuizSignIn()
+    .then(() => getLiveQuizStorageRoute(code))
+    .then(() => {
+      ready = true;
+      sync();
+    })
+    .catch((error) => onError(error instanceof Error ? error : new Error('Live Quiz connection failed.')));
+
+  return () => {
+    active = false;
+    liveQuizRouteListeners.delete(sync);
+    unsubscribe?.();
+  };
+}
+
 export const getLiveQuizCatalog = () => call<{ courses: LiveQuizCourse[] }>('catalog');
 export const getLiveQuizQuestions = (course: string, topic?: string, search?: string) => call<{ questions: LiveQuizQuestionSummary[] }>('questions', { course, topic, search });
 export const createLiveQuiz = (input: { title: string; durationSeconds: number; questionKeys: string[] }) => call<{ code: string }>('create', input);
@@ -194,11 +288,11 @@ export const autoAdvanceLiveQuizQuestion = (code: string) => call<{ advanced: bo
 export const endLiveQuiz = (code: string) => call<void>('end', { code });
 
 export function watchLiveQuiz(code: string, onChange: (session: LiveQuizSession | null) => void, onError: (error: Error) => void): Unsubscribe {
-  return watchWithLiveQuizAuth(() => onSnapshot(doc(liveQuizDb, 'liveQuizSessions', code), (snapshot) => onChange(snapshot.exists() ? (snapshot.data() as LiveQuizSession) : null), onError), onError);
+  return watchRoutedLiveQuiz(code, (db, onNext, onFail) => onSnapshot(doc(db, 'liveQuizSessions', code), (snapshot) => onNext(snapshot.exists() ? (snapshot.data() as LiveQuizSession) : null), onFail), onChange, onError);
 }
 
 export function watchLiveQuizParticipants(code: string, onChange: (participants: LiveQuizParticipant[]) => void, onError: (error: Error) => void): Unsubscribe {
-  return watchWithLiveQuizAuth(() => onSnapshot(query(collection(liveQuizDb, 'liveQuizParticipants'), where('sessionCode', '==', code)), (snapshot) => {
-    onChange(snapshot.docs.map((item) => item.data() as LiveQuizParticipant).sort((first, second) => second.score - first.score || first.joinedAt - second.joinedAt));
-  }, onError), onError);
+  return watchRoutedLiveQuiz(code, (db, onNext, onFail) => onSnapshot(query(collection(db, 'liveQuizParticipants'), where('sessionCode', '==', code)), (snapshot) => {
+    onNext(snapshot.docs.map((item) => item.data() as LiveQuizParticipant).sort((first, second) => second.score - first.score || first.joinedAt - second.joinedAt));
+  }, onFail), onChange, onError);
 }

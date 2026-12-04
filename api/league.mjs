@@ -12,38 +12,26 @@ import { adminToken, serviceAccount } from './_admin.mjs';
 import { restAdmin } from './_admin-rest.mjs';
 import { firestore, tierTable } from './_league-store.mjs';
 import { leagueWeek } from './_push-logic.mjs';
+import { activateAppDataFallback, appDataRoute } from './_app-data.mjs';
 
 const PROJECT = 'grate-apex';
 const liveAccount = serviceAccount('LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT');
 const liveAdmin = liveAccount ? restAdmin(liveAccount) : null;
+const appDataBackupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
+const appDataBackupAdmin = appDataBackupAccount ? restAdmin(appDataBackupAccount) : null;
 const KEYS = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'));
 const LIVE_MS = 10 * 60_000; // this week's table: kept 10 minutes
 const FINISHED_MS = 60 * 60_000; // a finished week no longer changes much
 const cache = new Map(); // `${week}:${tier}` → { at, ttl, rows: Promise }
-let failoverState = { checkedAt: 0, active: false };
-
-async function liveFailoverActive() {
-  if (!liveAdmin) return false;
-  if (failoverState.active) return true;
-  if (Date.now() - failoverState.checkedAt < 30_000) return false;
-  failoverState.checkedAt = Date.now();
-  try {
-    failoverState.active = (await liveAdmin.db.doc('systemStatus/database').get()).data?.()?.failover === true;
-  } catch {
-    return false;
-  }
-  return failoverState.active;
+function adminForLearningRoute(route) {
+  if (route === 'grate-apex-3') return appDataBackupAdmin;
+  if (route === 'live') return liveAdmin;
+  return null;
 }
 
-async function activateLiveFailover(reason) {
-  if (!liveAdmin) return;
-  await liveAdmin.db.doc('systemStatus/database').set({ failover: true, reason, activatedAt: Date.now(), activatedBy: 'league-api' });
-  failoverState = { checkedAt: Date.now(), active: true };
-}
-
-async function secondaryTableRows(week, tier) {
-  if (!liveAdmin) throw new Error('The Live project service account is not configured.');
-  const table = (await liveAdmin.db.doc(`leagueTables/${week}_${tier}`).get()).data?.();
+async function secondaryTableRows(week, tier, admin = liveAdmin) {
+  if (!admin) throw new Error('The learning-data backup service account is not configured.');
+  const table = (await admin.db.doc(`leagueTables/${week}_${tier}`).get()).data?.();
   const rows = table?.rows;
   if (!rows || typeof rows !== 'object') return [];
   return Object.entries(rows).map(([userId, row]) => ({
@@ -54,15 +42,17 @@ async function secondaryTableRows(week, tier) {
 }
 
 async function mirrorTableRows(week, tier, rows) {
-  if (!liveAdmin || !rows.length) return;
-  const ref = liveAdmin.db.doc(`leagueTables/${week}_${tier}`);
-  const existing = await ref.get();
-  const merged = { ...(existing.data?.()?.rows ?? {}) };
-  for (const row of rows) merged[row.userId] = { username: row.username, weeklyXp: row.weeklyXp, at: Date.now() };
-  await ref.set({ week, tier, rows: merged });
-  await Promise.all(rows.flatMap((row) => row.league && row.userId ? [
-    liveAdmin.db.doc(`leagueEntries/${row.userId}`).set({ username: row.username, league: row.league, updatedAt: Date.now() }),
-  ] : []));
+  if (!rows.length) return;
+  await Promise.all([liveAdmin, appDataBackupAdmin].filter(Boolean).map(async (target) => {
+    const ref = target.db.doc(`leagueTables/${week}_${tier}`);
+    const existing = await ref.get();
+    const merged = { ...(existing.data?.()?.rows ?? {}) };
+    for (const row of rows) merged[row.userId] = { username: row.username, weeklyXp: row.weeklyXp, at: Date.now() };
+    await ref.set({ week, tier, rows: merged });
+    await Promise.all(rows.flatMap((row) => row.league && row.userId ? [
+      target.db.doc(`leagueEntries/${row.userId}`).set({ username: row.username, league: row.league, updatedAt: Date.now() }),
+    ] : []));
+  }));
 }
 
 function isQuotaError(error) {
@@ -75,8 +65,10 @@ export default async function handler(req, res) {
   const account = serviceAccount();
   if (!account) return res.status(503).json({ error: 'Not set up.', code: 'not-configured' });
   const token = String(req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
+  let uid;
   try {
-    await jwtVerify(token, KEYS, { issuer: `https://securetoken.google.com/${PROJECT}`, audience: PROJECT });
+    const { payload } = await jwtVerify(token, KEYS, { issuer: `https://securetoken.google.com/${PROJECT}`, audience: PROJECT });
+    uid = String(payload.user_id ?? payload.sub ?? '');
   } catch {
     return res.status(401).json({ error: 'Please sign in again.', code: 'auth' });
   }
@@ -84,17 +76,29 @@ export default async function handler(req, res) {
   const tier = Number(req.query?.tier);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(week) || !Number.isInteger(tier) || tier < 0 || tier > 9) return res.status(400).json({ error: 'Bad league.' });
 
-  if (await liveFailoverActive()) {
+  let route = await appDataRoute({ liveAdmin, backupAdmin: appDataBackupAdmin });
+  if (route.learningRoute !== 'main') {
     try {
-      const rows = await secondaryTableRows(week, tier);
-      return res.status(200).json({ week, tier, at: Date.now(), rows, source: 'grate-apex-live' });
+      const source = route.learningRoute;
+      const rows = await secondaryTableRows(week, tier, adminForLearningRoute(source));
+      return res.status(200).json({ week, tier, at: Date.now(), rows, source });
     } catch (error) {
-      console.error('Live league backup failed:', error);
-      return res.status(502).json({ error: 'The live league backup could not be read.', code: 'backup-unavailable' });
+      if (route.learningRoute === 'live' && isQuotaError(error) && appDataBackupAdmin) {
+        try {
+          route = await activateAppDataFallback({ mainAdmin: restAdmin(account), liveAdmin, backupAdmin: appDataBackupAdmin, uid, from: 'live', scope: 'learning', reason: 'live-league-firestore-quota-exceeded' });
+          const rows = await secondaryTableRows(week, tier, adminForLearningRoute(route.learningRoute));
+          return res.status(200).json({ week, tier, at: Date.now(), rows, source: route.learningRoute });
+        } catch (fallbackError) {
+          console.error('GrAte Apex 3 league backup failed:', fallbackError);
+          return res.status(502).json({ error: 'The league backup could not be read.', code: 'backup-unavailable' });
+        }
+      }
+      console.error('Learning-data league backup failed:', error);
+      return res.status(502).json({ error: 'The learning-data league backup could not be read.', code: 'backup-unavailable' });
     }
   }
 
-  const key = `${week}:${tier}`;
+  const key = `main:${week}:${tier}`;
   const now = Date.now();
   let entry = cache.get(key);
   if (!entry || now - entry.at > entry.ttl) {
@@ -112,18 +116,18 @@ export default async function handler(req, res) {
     const rows = await entry.rows;
     return res.status(200).json({ week, tier, at: entry.at, rows: rows.map(({ league: _league, ...row }) => row) });
   } catch (error) {
-    if (isQuotaError(error) && !liveAdmin) {
-      console.error('Live league failover is unavailable: LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT is missing or invalid.');
-      return res.status(503).json({ error: 'The league backup needs a server setting. Please ask the administrator to check Vercel.', code: 'live-backup-not-configured' });
+    if (isQuotaError(error) && !liveAdmin && !appDataBackupAdmin) {
+      console.error('Learning-data league failover is unavailable: no backup service account is configured.');
+      return res.status(503).json({ error: 'The learning-data backup needs a server setting. Please ask the administrator to check Vercel.', code: 'app-data-backup-not-configured' });
     }
-    if (isQuotaError(error) && liveAdmin) {
+    if (isQuotaError(error) && (liveAdmin || appDataBackupAdmin)) {
       try {
-        await activateLiveFailover('primary-firestore-quota-exceeded');
-        const rows = await secondaryTableRows(week, tier);
-        return res.status(200).json({ week, tier, at: Date.now(), rows, source: 'grate-apex-live' });
+        route = await activateAppDataFallback({ mainAdmin: restAdmin(account), liveAdmin, backupAdmin: appDataBackupAdmin, uid, from: 'main', scope: 'learning', reason: 'main-league-firestore-quota-exceeded' });
+        const rows = await secondaryTableRows(week, tier, adminForLearningRoute(route.learningRoute));
+        return res.status(200).json({ week, tier, at: Date.now(), rows, source: route.learningRoute });
       } catch (fallbackError) {
-        console.error('Live league failover failed:', fallbackError);
-        return res.status(502).json({ error: 'The league backup is not responding. Your progress is kept; try again later.', code: 'live-backup-unavailable' });
+        console.error('Learning-data league failover failed:', fallbackError);
+        return res.status(502).json({ error: 'The league backup is not responding. Your progress is kept; try again later.', code: 'app-data-backup-unavailable' });
       }
     }
     console.error('League table failed:', error);

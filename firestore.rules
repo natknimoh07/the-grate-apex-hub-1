@@ -169,6 +169,44 @@ service cloud.firestore {
         allow update, delete: if false;
       }
 
+      // Daily quest progress is shared by the learner's devices. Daily 10 is
+      // recorded once on submission; its account transaction rejects a second finish.
+      // The other quest ticks are also one-way.
+      match /dailyQuests/{day} {
+        function validQuestRecord(data) {
+          return data.keys().hasOnly([
+              'day', 'daily', 'label', 'study', 'dailySessionId', 'dailyCompletedAt'
+            ])
+            && data.day == day
+            && data.daily is bool && data.label is bool && data.study is bool
+            && data.dailySessionId is string
+            && (data.daily
+              ? data.dailySessionId.size() > 0 && data.dailyCompletedAt is timestamp
+              : data.dailySessionId == '' && data.dailyCompletedAt == null);
+        }
+        allow read: if request.auth.uid == uid;
+        allow create: if request.auth.uid == uid
+          && day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+          && validQuestRecord(request.resource.data)
+          && (request.resource.data.daily
+            ? request.resource.data.dailyCompletedAt == request.time
+            : request.resource.data.label || request.resource.data.study);
+        allow update: if request.auth.uid == uid
+          && validQuestRecord(request.resource.data)
+          && request.resource.data.day == resource.data.day
+          && (
+            (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['daily', 'dailySessionId', 'dailyCompletedAt'])
+              && !resource.data.daily && request.resource.data.daily
+              && request.resource.data.dailySessionId.size() > 0
+              && request.resource.data.dailyCompletedAt == request.time)
+            || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['label'])
+              && !resource.data.label && request.resource.data.label)
+            || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['study'])
+              && !resource.data.study && request.resource.data.study)
+          );
+        allow delete: if false;
+      }
+
       // Stories: photo / video / text that disappears after 24 hours (the app hides
       // anything older than that). Anyone signed in can read, except someone the owner has
       // blocked; only the owner posts.
@@ -415,6 +453,42 @@ service cloud.firestore {
         && request.resource.data.xp is int && request.resource.data.xp >= 0 && request.resource.data.xp <= 1000
         && request.resource.data.savedAt == request.time;
       allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Individual question attempts and learning events are append-only records.
+    // Keeping them out of arrays means two signed-in devices cannot overwrite each
+    // other's history while both are studying offline or at the same time.
+    match /progress/{uid}/questionAttempts/{attemptId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && attemptId.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
+        && request.resource.data.keys().hasOnly(['id', 'questionId', 'topicId', 'lessonId', 'concept', 'correct', 'attemptedAt', 'mode', 'savedAt'])
+        && request.resource.data.id == attemptId
+        && request.resource.data.questionId is string && request.resource.data.questionId.size() <= 300
+        && request.resource.data.topicId is string && request.resource.data.topicId.size() <= 160
+        && request.resource.data.lessonId is string && request.resource.data.lessonId.size() <= 160
+        && request.resource.data.concept is string && request.resource.data.concept.size() <= 300
+        && request.resource.data.correct is bool
+        && request.resource.data.attemptedAt is int
+        && request.resource.data.mode in ['interactive', 'interactive-retry', 'lesson-quiz', 'topic-quiz', 'practice', 'review', 'recall', 'apex', 'mastery-check']
+        && request.resource.data.savedAt == request.time;
+      allow update: if false;
+    }
+
+    match /progress/{uid}/learningEvents/{eventId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && eventId.matches('^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
+        && request.resource.data.keys().hasOnly(['id', 'type', 'at', 'topicId', 'lessonId', 'refId', 'data', 'savedAt'])
+        && request.resource.data.id == eventId
+        && request.resource.data.type in ['LESSON_STARTED', 'LESSON_COMPLETED', 'QUIZ_STARTED', 'QUIZ_COMPLETED', 'REVIEW_STARTED', 'REVIEW_COMPLETED', 'CONCEPT_MASTERED', 'TOPIC_COMPLETED', 'APEX_CHALLENGE_STARTED', 'APEX_CHALLENGE_COMPLETED']
+        && request.resource.data.at is int
+        && (request.resource.data.topicId == null || (request.resource.data.topicId is string && request.resource.data.topicId.size() <= 160))
+        && (request.resource.data.lessonId == null || (request.resource.data.lessonId is string && request.resource.data.lessonId.size() <= 160))
+        && (request.resource.data.refId == null || (request.resource.data.refId is string && request.resource.data.refId.size() <= 160))
+        && (request.resource.data.data == null || request.resource.data.data is map)
+        && request.resource.data.savedAt == request.time;
+      allow update: if false;
     }
 
     // Public leaderboard entry. Readable by any signed-in student; writable

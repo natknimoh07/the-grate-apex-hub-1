@@ -1,0 +1,61 @@
+# Learning-data backup projects
+
+GrAteApex app data uses this order:
+
+1. `grate-apex` — normal learning progress and league data.
+2. `grate-apex-live` — learning/league fallback and the current XP-battle database.
+3. `grate-apex-3` — learning/league and XP-battle fallback.
+
+`grate-apex-2` is intentionally absent from this route. It is only the Live Quiz standby.
+The third project does not hold account profiles, posts, chats, or other social data.
+
+The server records the active learning and battle routes in `systemStatus/database` in
+GrAteApex 3. A quota error on the main project moves learning and leagues to GrAteApex
+Live. If Live also reaches its Firestore quota, learning, leagues, and battles move to
+GrAteApex 3. Devices listen to the shared route so they follow the same project.
+
+## Firebase setup for `grate-apex-3`
+
+1. In Firebase Console, open the `grate-apex-3` project and confirm **Authentication**
+   and the default **Cloud Firestore** database are enabled.
+2. In `grate-apex-live`, publish the updated
+   [`firestore.live-quiz.rules`](../firestore.live-quiz.rules) so its fallback learning data
+   (progress history, review schedule, notes, starred questions, and saved quizzes) is
+   accessible only to the signed-in learner who owns it. This project also keeps its
+   existing Live Quiz, league, and battle rules.
+3. In `grate-apex-3`, open **Firestore Database → Rules** and publish the contents of
+   [`firestore.grate-apex-3.rules`](../firestore.grate-apex-3.rules) to this project only.
+   These rules cover learning ledgers/history, league rows, battle rooms and stats, and
+   the server-owned route marker. They deny all other collections by default.
+4. In **Project settings → Service accounts**, generate a private key for this project.
+   Add its full JSON to Vercel as `GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT` for Production.
+   Keep the key in Vercel; do not put it in the app, source files, or chat.
+5. Add the public web-app settings as Vercel Production environment variables using the
+   names below. The values are the `grate-apex-3` web config already supplied by the
+   project owner. The local `.env` has also been updated for development.
+
+   ```env
+   EXPO_PUBLIC_GRATE_APEX_3_FIREBASE_API_KEY
+   EXPO_PUBLIC_GRATE_APEX_3_FIREBASE_AUTH_DOMAIN
+   EXPO_PUBLIC_GRATE_APEX_3_FIREBASE_PROJECT_ID
+   EXPO_PUBLIC_GRATE_APEX_3_FIREBASE_APP_ID
+   EXPO_PUBLIC_GRATE_APEX_3_FIREBASE_MESSAGING_SENDER_ID
+   ```
+
+   These are public Firebase Web app settings. The private key belongs only in the
+   server-side `GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT` variable.
+6. Redeploy the Vercel app after adding the server and public settings. The client build
+   reads `EXPO_PUBLIC_*` values at build time.
+
+Learning progress is mirrored as learners open and use its sync features. League tables
+are mirrored when the server serves them, and battle rooms/stats are copied as battles
+change. Saved quiz drafts, starred questions, and question notes are mirrored too. A new
+project is not populated with every historical record until those records are read or
+updated by the app; keep both upstream projects available during rollout.
+
+## Related files
+
+- `src/lib/grate-apex-3-firebase.ts` — client Firebase app for the third project.
+- `src/data/app-data-failover.ts` — shared learning/battle route and sign-in.
+- `api/_app-data.mjs` — server-side route, league-row, and quota handling.
+- `firestore.live-quiz-backup.rules` — separate rules for the `grate-apex-2` Live Quiz standby.

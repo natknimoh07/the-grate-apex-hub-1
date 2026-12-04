@@ -1,5 +1,5 @@
-// Saved Apex AI chats. Kept on this device (AsyncStorage), one list per signed-in
-// learner, like the saved AI flashcards. Nothing here is sent to a server.
+// Legacy local chat helper. The current AI chat experience uses tutor-chats.ts,
+// which saves conversations to users/{uid}/tutorChats for every signed-in device.
 import type { ChatTurn } from '@/lib/ai-study-api';
 
 export type StoredChat = { id: string; title: string; updatedAt: number; turns: ChatTurn[] };

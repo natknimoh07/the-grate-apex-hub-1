@@ -14,6 +14,8 @@ import {
   setDoc,
   updateDoc,
   writeBatch,
+  type Firestore,
+  type Unsubscribe,
 } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
 
@@ -28,8 +30,10 @@ import { mergeAppLessons } from '@/data/legacy-lessons';
 import { isLegacyLessonId } from '@/data/legacy-ids';
 import { applyUploads, type CloudLedger, cloudLedgerOf, type LedgerUpload } from '@/data/learning/xp-ledger';
 import { auth, db } from '@/lib/firebase';
-import { activateLiveDataFailover, ensureLiveQuizSignIn, isLiveDataFailoverActive, isPrimaryFirestoreQuotaError } from '@/data/live-quiz';
+import { activateAppDataFailover, ensureAppDataSignIn, getLearningDataRoute, watchAppDataRoute } from '@/data/app-data-failover';
+import { isPrimaryFirestoreQuotaError } from '@/data/live-quiz';
 import { liveQuizDb, liveQuizFirebaseConfigured } from '@/lib/live-quiz-firebase';
+import { grateApex3Db, grateApex3FirebaseConfigured } from '@/lib/grate-apex-3-firebase';
 
 const LEGACY_CACHE_OWNER_KEY = 'grateapex_learning_cache_owner';
 
@@ -131,6 +135,68 @@ const emptyCloudLedger = (): CloudLedger => ({ xp: 0, xpEvents: {}, xpSeq: 0 });
 const MAX_FALLBACK_LESSONS = 2000;
 const mirroredLessonProgress = new Map<string, string>();
 
+type LearningStore = { database: Firestore; root: 'progress' | 'xpLedgers'; route: 'main' | 'live' | 'grate-apex-3' };
+
+async function learningStore(): Promise<LearningStore> {
+  const route = await getLearningDataRoute().catch(() => 'main' as const);
+  if (route === 'main') return { database: db, root: 'progress', route };
+  return {
+    database: route === 'grate-apex-3' ? grateApex3Db : liveQuizDb,
+    root: 'xpLedgers',
+    route,
+  };
+}
+
+function learningRootDoc(store: LearningStore, userId: string) {
+  return doc(store.database, store.root, userId);
+}
+
+function learningSubcollection(store: LearningStore, userId: string, name: string) {
+  return collection(store.database, store.root, userId, name);
+}
+
+async function mirrorLearningSubcollection(
+  userId: string,
+  name: 'attempts' | 'questionAttempts' | 'learningEvents',
+  rows: readonly { id: string; data: Record<string, unknown> }[],
+) {
+  if (!rows.length) return;
+  try {
+    await ensureAppDataSignIn();
+  } catch {
+    return;
+  }
+  const backups = await learningBackupDatabases();
+  if (backups.length === 0) return;
+  await Promise.all(backups.map(async (backupDb) => {
+    await Promise.all(rows.map(async ({ id, data }) => {
+      const ref = doc(backupDb, 'xpLedgers', userId, name, id);
+      try {
+        if ((await getDoc(ref)).exists()) return;
+        await setDoc(ref, { ...data, savedAt: serverTimestamp() });
+      } catch (problem) {
+        // Mirroring is best effort while the primary database is healthy.
+        reportLiveBackupQuota(backupDb, problem);
+      }
+    }));
+  }));
+}
+
+async function mirrorLearningRootFields(userId: string, fields: Record<string, unknown>) {
+  try {
+    await ensureAppDataSignIn();
+  } catch {
+    return;
+  }
+  const backups = await learningBackupDatabases();
+  if (backups.length === 0) return;
+  await Promise.all(backups.map((backupDb) =>
+    setDoc(doc(backupDb, 'xpLedgers', userId), { ...fields, updatedAt: Date.now() }, { merge: true }).catch((problem) => {
+      reportLiveBackupQuota(backupDb, problem);
+    })
+  ));
+}
+
 function lessonProgressMap(value: unknown): Record<string, number | null> {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value as Record<string, unknown>)
@@ -160,28 +226,57 @@ function sameLessonProgress(left: Record<string, number | null>, right: Record<s
   return a.length === b.length && a.every((key, index) => key === b[index] && left[key] === right[key]);
 }
 
+async function learningBackupDatabases() {
+  const route = await getLearningDataRoute().catch(() => 'main' as const);
+  return [
+    ...(route === 'main' && liveQuizFirebaseConfigured ? [liveQuizDb] : []),
+    ...(route !== 'grate-apex-3' && grateApex3FirebaseConfigured ? [grateApex3Db] : []),
+  ];
+}
+
+function reportLiveBackupQuota(backupDb: Firestore, problem: unknown) {
+  if (backupDb === liveQuizDb && isPrimaryFirestoreQuotaError(problem)) {
+    void activateAppDataFailover('live').catch(() => {});
+  }
+}
+
+async function routedLearningBackupDb() {
+  await ensureAppDataSignIn();
+  return await getLearningDataRoute() === 'grate-apex-3' ? grateApex3Db : liveQuizDb;
+}
+
 async function mirrorLessonProgressToLiveProject(userId: string, rows: readonly CloudLessonRow[]) {
-  if (!liveQuizFirebaseConfigured || rows.length === 0) return;
+  if (rows.length === 0) return;
   const incoming = mergeLessonProgress({}, rows);
   const signature = JSON.stringify(Object.entries(incoming).sort(([a], [b]) => a.localeCompare(b)));
-  if (mirroredLessonProgress.get(userId) === signature) return;
-  await ensureLiveQuizSignIn();
-  const ref = doc(liveQuizDb, 'xpLedgers', userId);
-  await runTransaction(liveQuizDb, async (transaction) => {
-    const current = await transaction.get(ref);
-    const currentData = current.data() ?? {};
-    const saved = lessonProgressMap(currentData.lessonProgress);
-    const merged = mergeLessonProgress(saved, rows);
-    if (!sameLessonProgress(saved, merged)) transaction.set(ref, { lessonProgress: merged, updatedAt: Date.now() }, { mergeFields: ['lessonProgress', 'updatedAt'] });
-  });
-  mirroredLessonProgress.set(userId, signature);
+  await ensureAppDataSignIn();
+  const backups = await learningBackupDatabases();
+  if (backups.length === 0) return;
+  await Promise.all(backups.map(async (backupDb) => {
+    const mirrorKey = `${userId}:${backupDb === liveQuizDb ? 'live' : 'grate-apex-3'}`;
+    if (mirroredLessonProgress.get(mirrorKey) === signature) return;
+    const ref = doc(backupDb, 'xpLedgers', userId);
+    try {
+      await runTransaction(backupDb, async (transaction) => {
+        const current = await transaction.get(ref);
+        const currentData = current.data() ?? {};
+        const saved = lessonProgressMap(currentData.lessonProgress);
+        const merged = mergeLessonProgress(saved, rows);
+        if (!sameLessonProgress(saved, merged)) transaction.set(ref, { lessonProgress: merged, updatedAt: Date.now() }, { mergeFields: ['lessonProgress', 'updatedAt'] });
+      });
+    } catch (problem) {
+      reportLiveBackupQuota(backupDb, problem);
+      return;
+    }
+    mirroredLessonProgress.set(mirrorKey, signature);
+  }));
 }
 
 async function saveFallbackLearningProgress(userId: string, completedLessons: readonly { lessonId: string; completedAt?: number | null }[], stats: CloudLearningStats) {
-  await ensureLiveQuizSignIn();
-  const ref = doc(liveQuizDb, 'xpLedgers', userId);
+  const backupDb = await routedLearningBackupDb();
+  const ref = doc(backupDb, 'xpLedgers', userId);
   let savedLessonProgress: Record<string, number | null> = {};
-  await runTransaction(liveQuizDb, async (transaction) => {
+  await runTransaction(backupDb, async (transaction) => {
     const current = await transaction.get(ref);
     const currentData = current.data() ?? {};
     const lessonProgress = mergeLessonProgress(currentData.lessonProgress, completedLessons);
@@ -190,34 +285,47 @@ async function saveFallbackLearningProgress(userId: string, completedLessons: re
     });
     savedLessonProgress = lessonProgress;
   });
-  mirroredLessonProgress.set(userId, JSON.stringify(Object.entries(savedLessonProgress).sort(([a], [b]) => a.localeCompare(b))));
+  if (await getLearningDataRoute().catch(() => 'main' as const) === 'live') {
+    await mirrorLessonProgressToLiveProject(userId, lessonProgressRows(savedLessonProgress)).catch(() => {});
+  }
 }
 
 async function loadFallbackXpLedger(userId: string) {
-  await ensureLiveQuizSignIn();
-  const snap = await getDoc(doc(liveQuizDb, 'xpLedgers', userId));
+  const backupDb = await routedLearningBackupDb();
+  const snap = await getDoc(doc(backupDb, 'xpLedgers', userId));
   return { snap, ledger: cloudLedgerOf(snap.data()) };
 }
 
 async function mirrorXpLedgerToLiveProject(userId: string, ledger: CloudLedger, stats: CloudLearningStats) {
-  if (!liveQuizFirebaseConfigured || (ledger.xpSeq <= 0 && ledger.xp <= 0) || ledger.xpSeq <= (mirroredXpSeq.get(userId) ?? -1)) return;
-  await ensureLiveQuizSignIn();
-  const ref = doc(liveQuizDb, 'xpLedgers', userId);
-  let currentSeq = ledger.xpSeq;
-  await runTransaction(liveQuizDb, async (transaction) => {
-    const current = await transaction.get(ref);
-    if (current.exists()) {
-      const saved = cloudLedgerOf(current.data());
-      if (saved.xpSeq > ledger.xpSeq || (saved.xpSeq === ledger.xpSeq && saved.xp >= ledger.xp)) {
-        currentSeq = saved.xpSeq;
-        return;
-      }
+  if (ledger.xpSeq <= 0 && ledger.xp <= 0) return;
+  await ensureAppDataSignIn();
+  const backups = await learningBackupDatabases();
+  if (backups.length === 0) return;
+  await Promise.all(backups.map(async (backupDb) => {
+    const mirrorKey = `${userId}:${backupDb === liveQuizDb ? 'live' : 'grate-apex-3'}`;
+    if (ledger.xpSeq <= (mirroredXpSeq.get(mirrorKey) ?? -1)) return;
+    let currentSeq = ledger.xpSeq;
+    try {
+      await runTransaction(backupDb, async (transaction) => {
+        const ref = doc(backupDb, 'xpLedgers', userId);
+        const current = await transaction.get(ref);
+        if (current.exists()) {
+          const saved = cloudLedgerOf(current.data());
+          if (saved.xpSeq > ledger.xpSeq || (saved.xpSeq === ledger.xpSeq && saved.xp >= ledger.xp)) {
+            currentSeq = Math.max(currentSeq, saved.xpSeq);
+            return;
+          }
+        }
+        transaction.set(ref, { ...ledger, ...summaryFields(stats), updatedAt: Date.now() }, {
+          mergeFields: ['xp', 'xpEvents', 'xpSeq', 'streak', 'lastActivityDate', 'savedAt', 'updatedAt', ...Object.keys(streakFields(stats))],
+        });
+      });
+    } catch (problem) {
+      reportLiveBackupQuota(backupDb, problem);
+      return;
     }
-    transaction.set(ref, { ...ledger, ...summaryFields(stats), updatedAt: Date.now() }, {
-      mergeFields: ['xp', 'xpEvents', 'xpSeq', 'streak', 'lastActivityDate', 'savedAt', 'updatedAt', ...Object.keys(streakFields(stats))],
-    });
-  });
-  mirroredXpSeq.set(userId, currentSeq);
+    mirroredXpSeq.set(mirrorKey, currentSeq);
+  }));
 }
 
 async function uploadFallbackXpEvents(
@@ -227,9 +335,9 @@ async function uploadFallbackXpEvents(
   floorXp?: number,
   seed?: CloudLedger
 ) {
-  await ensureLiveQuizSignIn();
-  const ref = doc(liveQuizDb, 'xpLedgers', userId);
-  const result = await runTransaction(liveQuizDb, async (transaction) => {
+  const backupDb = await routedLearningBackupDb();
+  const ref = doc(backupDb, 'xpLedgers', userId);
+  const result = await runTransaction(backupDb, async (transaction) => {
     const current = await transaction.get(ref);
     const stored = current.exists() ? cloudLedgerOf(current.data()) : emptyCloudLedger();
     const base = seed && (seed.xpSeq > stored.xpSeq || (seed.xpSeq === stored.xpSeq && seed.xp > stored.xp)) ? seed : stored;
@@ -239,7 +347,6 @@ async function uploadFallbackXpEvents(
     });
     return next;
   });
-  mirroredXpSeq.set(userId, result.xpSeq);
   return result;
 }
 
@@ -316,7 +423,8 @@ export function createLearningRecordId() {
 export async function loadCloudProgress(): Promise<CloudProgress | null> {
   const userId = await getUserId();
   if (!userId) return null;
-  const fallbackActive = await isLiveDataFailoverActive().catch(() => false);
+  const learningRoute = await getLearningDataRoute().catch(() => 'main' as const);
+  const fallbackActive = learningRoute !== 'main';
   // Once the shared switch is set, avoid spending more reads on the original project.
   if (fallbackActive) {
     try {
@@ -330,7 +438,7 @@ export async function loadCloudProgress(): Promise<CloudProgress | null> {
   try {
     const progressDocRef = doc(db, 'progress', userId);
     const snap = await getDoc(progressDocRef);
-    if (await isLiveDataFailoverActive().catch(() => false)) return await fallbackCloudProgress(userId);
+    if (await getLearningDataRoute().catch(() => 'main' as const) !== 'main') return await fallbackCloudProgress(userId);
 
     if (!snap.exists()) {
       return null;
@@ -385,7 +493,7 @@ export async function loadCloudProgress(): Promise<CloudProgress | null> {
   } catch (error) {
     if (isPrimaryFirestoreQuotaError(error)) {
       try {
-        if (!fallbackActive) await activateLiveDataFailover('quota-exceeded');
+        if (!fallbackActive) await activateAppDataFailover('main');
         return await fallbackCloudProgress(userId);
       } catch (fallbackError) {
         console.warn('Could not switch learning progress to the Live project:', fallbackError);
@@ -397,7 +505,15 @@ export async function loadCloudProgress(): Promise<CloudProgress | null> {
 }
 
 async function fallbackCloudProgress(userId: string): Promise<CloudProgress> {
-  const { snap, ledger } = await loadFallbackXpLedger(userId);
+  let loaded: Awaited<ReturnType<typeof loadFallbackXpLedger>>;
+  try {
+    loaded = await loadFallbackXpLedger(userId);
+  } catch (error) {
+    if (await getLearningDataRoute().catch(() => 'main' as const) !== 'live' || !isPrimaryFirestoreQuotaError(error)) throw error;
+    await activateAppDataFailover('live');
+    loaded = await loadFallbackXpLedger(userId);
+  }
+  const { snap, ledger } = loaded;
   const d = snap.data() ?? {};
   return {
     stats: {
@@ -421,20 +537,29 @@ async function fallbackCloudProgress(userId: string): Promise<CloudProgress> {
 /** Live XP updates after the account-wide quota switch has moved the ledger. */
 export function watchCloudXpLedger(userId: string, onChange: (ledger: CloudLedger, completedLessons: CloudLessonRow[]) => void, onError?: (error: Error) => void) {
   let active = true;
-  let stop: (() => void) | null = null;
-  void ensureLiveQuizSignIn()
-    .then(() => {
-      if (!active) return;
-      stop = onSnapshot(doc(liveQuizDb, 'xpLedgers', userId), (snapshot) => {
-        if (snapshot.metadata.fromCache) return;
-        const data = snapshot.data();
-        onChange(cloudLedgerOf(data), lessonProgressRows(data?.lessonProgress));
-      }, (error) => onError?.(error));
-    })
-    .catch((error) => onError?.(error instanceof Error ? error : new Error('Could not connect to the XP backup.')));
+  let stop: Unsubscribe | null = null;
+  let currentProject: 'main' | 'live' | 'grate-apex-3' | null = null;
+  const stopRoute = watchAppDataRoute((route) => {
+    if (!active || currentProject === route.learningRoute) return;
+    stop?.();
+    currentProject = route.learningRoute;
+    const targetDb = route.learningRoute === 'grate-apex-3' ? grateApex3Db : route.learningRoute === 'live' ? liveQuizDb : db;
+    stop = onSnapshot(doc(targetDb, route.learningRoute === 'main' ? 'progress' : 'xpLedgers', userId), (snapshot) => {
+      if (snapshot.metadata.fromCache) return;
+      const data = snapshot.data();
+      onChange(route.learningRoute === 'main' ? cloudLedgerOf(data) : cloudLedgerOf(data), route.learningRoute === 'main'
+        ? []
+        : lessonProgressRows(data?.lessonProgress));
+    }, (error) => {
+      if (isPrimaryFirestoreQuotaError(error)) {
+        void activateAppDataFailover(route.learningRoute === 'main' ? 'main' : 'live').catch((fallbackError) => onError?.(fallbackError instanceof Error ? fallbackError : new Error('Could not switch learning data projects.')));
+      } else onError?.(error);
+    });
+  });
   return () => {
     active = false;
     stop?.();
+    stopRoute();
   };
 }
 
@@ -444,7 +569,7 @@ export function watchCloudXpLedger(userId: string, onChange: (ledger: CloudLedge
 // (2026-10-26: reading it on every sync helped use up the free plan's daily
 // reads); what this device writes is added to the kept copy.
 const COMPLETIONS_KEEP_MS = 30 * 60_000;
-let completionsCache: { userId: string; at: number; stored: Map<string, StoredCompletion> } | null = null;
+let completionsCache: { userId: string; route: LearningStore['route']; at: number; stored: Map<string, StoredCompletion> } | null = null;
 
 /** Another device completed a lesson: the next sync reads the completions again. */
 export function forgetCompletionsCache() {
@@ -452,17 +577,30 @@ export function forgetCompletionsCache() {
 }
 
 async function readCompletionDocs(userId: string): Promise<Map<string, StoredCompletion> | null> {
-  if (completionsCache && completionsCache.userId === userId && Date.now() - completionsCache.at < COMPLETIONS_KEEP_MS) {
+  const route = await getLearningDataRoute().catch(() => null);
+  if (completionsCache && completionsCache.userId === userId
+    && (route === null || route === completionsCache.route)
+    && Date.now() - completionsCache.at < COMPLETIONS_KEEP_MS) {
     return new Map(completionsCache.stored);
   }
   try {
-    const snap = await getDocs(collection(db, 'progress', userId, 'completions'));
+    const store = await learningStore();
+    if (store.route !== 'main') {
+      const root = await getDoc(learningRootDoc(store, userId));
+      const stored = new Map<string, StoredCompletion>();
+      Object.entries(lessonProgressMap(root.data()?.lessonProgress)).forEach(([lessonId, completedAt]) => {
+        stored.set(lessonId, { completedAt: Number(completedAt) || 0, xp: 0 });
+      });
+      completionsCache = { userId, route: store.route, at: Date.now(), stored: new Map(stored) };
+      return stored;
+    }
+    const snap = await getDocs(learningSubcollection(store, userId, 'completions'));
     const stored = new Map<string, StoredCompletion>();
     snap.docs.forEach((item) => {
       const data = item.data();
       stored.set(item.id, { completedAt: Number(data.completedAt) || 0, xp: Number(data.xp) || 0 });
     });
-    completionsCache = { userId, at: Date.now(), stored: new Map(stored) };
+    completionsCache = { userId, route: store.route, at: Date.now(), stored: new Map(stored) };
     return stored;
   } catch {
     return null;
@@ -479,17 +617,19 @@ const isPermissionDenied = (error: unknown) => (error as { code?: string } | nul
 // Deletes every document in one of the learner's own subcollections. A path
 // the rules don't open can't hold anything, so "permission denied" on the
 // listing means there is nothing to delete.
-async function deleteOwnSubcollection(userId: string, name: 'completions' | 'attempts') {
+async function deleteOwnSubcollection(userId: string, name: 'completions' | 'attempts' | 'questionAttempts' | 'learningEvents') {
   if (name === 'completions') completionsCache = null;
   let snap;
   try {
-    snap = await getDocs(collection(db, 'progress', userId, name));
+    const store = await learningStore();
+    snap = await getDocs(learningSubcollection(store, userId, name));
   } catch (error) {
     if (isPermissionDenied(error)) return;
     throw error;
   }
   for (let i = 0; i < snap.docs.length; i += 400) {
-    const batch = writeBatch(db);
+    const store = await learningStore();
+    const batch = writeBatch(store.database);
     snap.docs.slice(i, i + 400).forEach((item) => batch.delete(item.ref));
     await batch.commit();
   }
@@ -505,25 +645,76 @@ export async function resetCloudLearningProgress() {
   const userId = await getUserId();
   if (!userId) throw new Error('Sign in before resetting your learning progress.');
 
-  await deleteOwnSubcollection(userId, 'completions');
-  await deleteOwnSubcollection(userId, 'attempts');
+  let fallbackActive = await getLearningDataRoute().catch(() => 'main' as const) !== 'main';
+  try {
+    if (fallbackActive) throw new Error('Learning data is already routed to its backup project.');
+    await deleteOwnSubcollection(userId, 'completions');
+    await deleteOwnSubcollection(userId, 'attempts');
+    await deleteOwnSubcollection(userId, 'questionAttempts');
+    await deleteOwnSubcollection(userId, 'learningEvents');
 
-  const progressDocRef = doc(db, 'progress', userId);
-  const snap = await getDoc(progressDocRef);
-  const update: Record<string, unknown> = {
-    xp: 0,
-    xpEvents: deleteField(),
-    xpSeq: deleteField(),
-    streak: 0,
-    lastActivityDate: null,
-    savedAt: serverTimestamp(),
-    updatedAt: Date.now(),
-  };
-  // Earlier completions this app stored in the shared map (objects only).
-  for (const lessonId of appLessonIdsInSharedMap(snap.data()?.lessons)) {
-    update[`lessons.${lessonId}`] = deleteField();
+    const progressDocRef = doc(db, 'progress', userId);
+    const snap = await getDoc(progressDocRef);
+    const update: Record<string, unknown> = {
+      xp: 0,
+      xpEvents: deleteField(),
+      xpSeq: deleteField(),
+      questionAttempts: deleteField(),
+      learningEvents: deleteField(),
+      streak: 0,
+      lastActivityDate: null,
+      savedAt: serverTimestamp(),
+      updatedAt: Date.now(),
+    };
+    // Earlier completions this app stored in the shared map (objects only).
+    for (const lessonId of appLessonIdsInSharedMap(snap.data()?.lessons)) {
+      update[`lessons.${lessonId}`] = deleteField();
+    }
+    if (snap.exists()) await updateDoc(progressDocRef, update);
+  } catch (error) {
+    if (!fallbackActive && !isPrimaryFirestoreQuotaError(error)) throw error;
+    if (!fallbackActive) await activateAppDataFailover('main');
+    fallbackActive = true;
   }
-  if (snap.exists()) await updateDoc(progressDocRef, update);
+  if (fallbackActive || liveQuizFirebaseConfigured || grateApex3FirebaseConfigured) {
+    try {
+      let backupDb = await routedLearningBackupDb();
+      let resetSeq = 0;
+      const reset = async () => runTransaction(backupDb, async (transaction) => {
+        const ref = doc(backupDb, 'xpLedgers', userId);
+        const current = await transaction.get(ref);
+        resetSeq = cloudLedgerOf(current.data()).xpSeq + 1;
+        transaction.set(ref, {
+          xp: 0,
+          xpEvents: {},
+          xpSeq: resetSeq,
+          streak: 0,
+          lastActivityDate: null,
+          streakFreezes: 0,
+          freezeWeeks: [],
+          lostStreak: null,
+          lessonProgress: {},
+          savedAt: serverTimestamp(),
+          updatedAt: Date.now(),
+        }, {
+          mergeFields: ['xp', 'xpEvents', 'xpSeq', 'streak', 'lastActivityDate', 'streakFreezes', 'freezeWeeks', 'lostStreak', 'lessonProgress', 'savedAt', 'updatedAt'],
+        });
+      });
+      try {
+        await reset();
+      } catch (error) {
+        if (backupDb !== liveQuizDb || !isPrimaryFirestoreQuotaError(error)) throw error;
+        await activateAppDataFailover('live');
+        backupDb = grateApex3Db;
+        await reset();
+      }
+      for (const key of mirroredXpSeq.keys()) if (key.startsWith(`${userId}:`)) mirroredXpSeq.delete(key);
+      for (const key of mirroredLessonProgress.keys()) if (key.startsWith(`${userId}:`)) mirroredLessonProgress.delete(key);
+    } catch (error) {
+      if (fallbackActive) throw error;
+      console.warn('Could not reset the XP backup project:', error);
+    }
+  }
 }
 
 /**
@@ -575,12 +766,20 @@ export async function saveCloudProgress(
 ) {
   const userId = await getUserId();
   if (!userId) return;
-  const fallbackActive = await isLiveDataFailoverActive().catch(() => false);
+  let fallbackActive = await getLearningDataRoute().catch(() => 'main' as const) !== 'main';
   if (fallbackActive) {
     try {
       await saveFallbackLearningProgress(userId, completedLessons, stats);
     } catch (error) {
-      console.warn('Could not save learning progress to the Live project:', error);
+      if (await getLearningDataRoute().catch(() => 'main' as const) === 'live' && isPrimaryFirestoreQuotaError(error)) {
+        try {
+          await activateAppDataFailover('live');
+          await saveFallbackLearningProgress(userId, completedLessons, stats);
+          return;
+        } catch (fallbackError) {
+          console.warn('Could not save learning progress to the GrAte Apex 3 project:', fallbackError);
+        }
+      } else console.warn('Could not save learning progress to the backup project:', error);
     }
     return;
   }
@@ -633,11 +832,11 @@ export async function saveCloudProgress(
   } catch (error) {
     if (isPrimaryFirestoreQuotaError(error)) {
       try {
-        await activateLiveDataFailover('quota-exceeded');
+        await activateAppDataFailover('main');
         await saveFallbackLearningProgress(userId, completedLessons, stats);
         return;
       } catch (fallbackError) {
-        console.warn('Could not save learning progress to the Live project:', fallbackError);
+        console.warn('Could not save learning progress to the backup project:', fallbackError);
       }
     }
     console.warn('Could not save learning progress to Firestore:', error);
@@ -657,10 +856,19 @@ export type LedgerUploadResult = CloudLedger & { duplicates: string[] };
 export async function uploadCloudXpEvents(uploads: readonly LedgerUpload[], stats: CloudLearningStats, floorXp?: number, seed?: CloudLedger): Promise<LedgerUploadResult | null> {
   const userId = await getUserId();
   if (!userId) return null;
-  let fallbackActive = await isLiveDataFailoverActive().catch(() => false);
+  let fallbackActive = await getLearningDataRoute().catch(() => 'main' as const) !== 'main';
   let result: CloudLedger & { duplicates: string[]; changed: boolean };
   if (fallbackActive) {
-    result = await uploadFallbackXpEvents(userId, uploads, stats, floorXp, seed);
+    try {
+      result = await uploadFallbackXpEvents(userId, uploads, stats, floorXp, seed);
+    } catch (error) {
+      if (await getLearningDataRoute().catch(() => 'main' as const) !== 'live' || !isPrimaryFirestoreQuotaError(error)) throw error;
+      await activateAppDataFailover('live');
+      result = await uploadFallbackXpEvents(userId, uploads, stats, floorXp, seed);
+    }
+    if (await getLearningDataRoute().catch(() => 'main' as const) === 'live') {
+      void mirrorXpLedgerToLiveProject(userId, result, stats).catch(() => {});
+    }
   } else {
     const progressDocRef = doc(db, 'progress', userId);
     try {
@@ -681,7 +889,7 @@ export async function uploadCloudXpEvents(uploads: readonly LedgerUpload[], stat
       await mirrorXpLedgerToLiveProject(userId, result, stats).catch((error) => console.warn('Could not refresh the XP backup:', error));
     } catch (error) {
       if (!isPrimaryFirestoreQuotaError(error)) throw error;
-      await activateLiveDataFailover('quota-exceeded');
+      await activateAppDataFailover('main');
       fallbackActive = true;
       result = await uploadFallbackXpEvents(userId, uploads, stats, floorXp, seed);
     }
@@ -700,14 +908,15 @@ export async function loadCloudQuizAttempts(): Promise<CloudQuizAttempt[]> {
   if (!userId) return [];
 
   try {
+    const store = await learningStore();
     const attemptsQuery = query(
-      collection(db, 'progress', userId, 'attempts'),
+      learningSubcollection(store, userId, 'attempts'),
       orderBy('completedAt', 'desc'),
       limit(200)
     );
     const snap = await getDocs(attemptsQuery);
 
-    return snap.docs.map((docSnap) => {
+    const attempts = snap.docs.map((docSnap) => {
       const d = docSnap.data();
       return {
         id: docSnap.id,
@@ -724,7 +933,20 @@ export async function loadCloudQuizAttempts(): Promise<CloudQuizAttempt[]> {
         completedAt: toMillis(d.completedAt || d.completed_at),
       };
     });
+    if (store.route !== 'grate-apex-3') {
+      void mirrorLearningSubcollection(userId, 'attempts', snap.docs.map((item) => ({ id: item.id, data: item.data() } as { id: string; data: Record<string, unknown> })));
+    }
+    return attempts;
   } catch (error) {
+    const store = await learningStore();
+    if (store.route !== 'grate-apex-3' && isPrimaryFirestoreQuotaError(error)) {
+      try {
+        await activateAppDataFailover(store.route === 'main' ? 'main' : 'live');
+        return loadCloudQuizAttempts();
+      } catch {
+        // Keep the existing offline-safe empty result below.
+      }
+    }
     console.warn('Could not load quiz attempts from Firestore:', error);
     return [];
   }
@@ -734,32 +956,47 @@ export async function saveCloudQuizAttempt(attempt: CloudQuizAttempt): Promise<b
   const userId = await getUserId();
   if (!userId || attempt.total <= 0) return false;
 
-  const attemptRef = doc(db, 'progress', userId, 'attempts', attempt.id);
+  const data = {
+    id: attempt.id,
+    userId,
+    attemptType: attempt.attemptType,
+    courseId: attempt.courseId,
+    lessonId: attempt.lessonId,
+    score: attempt.score,
+    total: attempt.total,
+    percentage: attempt.percentage,
+    timeSeconds: attempt.timeSeconds,
+    wrongConcepts: attempt.wrongConcepts,
+    wrongQuestionIds: attempt.wrongQuestionIds,
+    practice: attempt.practice,
+    completedAt: attempt.completedAt,
+    savedAt: serverTimestamp(),
+  };
   try {
+    let store = await learningStore();
+    const attemptRef = doc(store.database, store.root, userId, 'attempts', attempt.id);
     // Create only: the rules never let an attempt change, so sending the same
     // attempt again (retry, second device) can't make a copy or alter it.
     // Exactly the fields the rules allow — no XP.
-    await setDoc(attemptRef, {
-      id: attempt.id,
-      userId,
-      attemptType: attempt.attemptType,
-      courseId: attempt.courseId,
-      lessonId: attempt.lessonId,
-      score: attempt.score,
-      total: attempt.total,
-      percentage: attempt.percentage,
-      timeSeconds: attempt.timeSeconds,
-      wrongConcepts: attempt.wrongConcepts,
-      wrongQuestionIds: attempt.wrongQuestionIds,
-      practice: attempt.practice,
-      completedAt: attempt.completedAt,
-      savedAt: serverTimestamp(),
-    });
+    await setDoc(attemptRef, data);
+    if (store.route !== 'grate-apex-3') void mirrorLearningSubcollection(userId, 'attempts', [{ id: attempt.id, data }]);
     return true;
   } catch (error) {
+    const route = await getLearningDataRoute().catch(() => 'main' as const);
+    if (isPrimaryFirestoreQuotaError(error) && route !== 'grate-apex-3') {
+      try {
+        await activateAppDataFailover(route === 'main' ? 'main' : 'live');
+        const store = await learningStore();
+        await setDoc(doc(store.database, store.root, userId, 'attempts', attempt.id), data);
+        return true;
+      } catch {
+        // Try the idempotent lookup below before reporting failure.
+      }
+    }
     // Already saved earlier counts as saved.
     try {
-      if ((await getDoc(attemptRef)).exists()) return true;
+      const store = await learningStore();
+      if ((await getDoc(doc(store.database, store.root, userId, 'attempts', attempt.id))).exists()) return true;
     } catch {
       // fall through
     }
@@ -770,20 +1007,64 @@ export async function saveCloudQuizAttempt(attempt: CloudQuizAttempt): Promise<b
 
 // ─── Question attempts ───────────────────────────────────────────────
 
+function questionAttemptOf(id: string, value: Record<string, any>): CloudQuestionAttempt | null {
+  if (
+    typeof value.questionId !== 'string' ||
+    typeof value.topicId !== 'string' ||
+    typeof value.lessonId !== 'string' ||
+    typeof value.concept !== 'string' ||
+    typeof value.correct !== 'boolean' ||
+    typeof value.attemptedAt === 'undefined' ||
+    typeof value.mode !== 'string'
+  ) return null;
+  return {
+    id,
+    questionId: value.questionId,
+    topicId: value.topicId,
+    lessonId: value.lessonId,
+    concept: value.concept,
+    correct: value.correct,
+    attemptedAt: toMillis(value.attemptedAt),
+    mode: value.mode as AttemptMode,
+  };
+}
+
 export async function loadCloudQuestionAttempts(): Promise<CloudQuestionAttempt[]> {
   const userId = await getUserId();
   if (!userId) return [];
 
   try {
-    const progressDocRef = doc(db, 'progress', userId);
-    const snap = await getDoc(progressDocRef);
-    const d = snap.data();
-    const attempts = d?.questionAttempts || [];
-    return attempts.map((a: any) => ({
-      ...a,
-      attemptedAt: toMillis(a.attemptedAt),
-    }));
+    const store = await learningStore();
+    const [legacy, stored] = await Promise.all([
+      getDoc(learningRootDoc(store, userId)),
+      getDocs(query(learningSubcollection(store, userId, 'questionAttempts'), orderBy('attemptedAt', 'asc'), limit(QUESTION_ATTEMPT_LIMIT))),
+    ]);
+    const byId = new Map<string, CloudQuestionAttempt>();
+    for (const item of legacy.data()?.questionAttempts ?? []) {
+      if (item?.id && typeof item.id === 'string') {
+        const attempt = questionAttemptOf(item.id, item);
+        if (attempt) byId.set(attempt.id, attempt);
+      }
+    }
+    for (const item of stored.docs) {
+      const attempt = questionAttemptOf(item.id, item.data());
+      if (attempt) byId.set(attempt.id, attempt);
+    }
+    const attempts = [...byId.values()].sort((a, b) => a.attemptedAt - b.attemptedAt).slice(-QUESTION_ATTEMPT_LIMIT);
+    if (store.route !== 'grate-apex-3') {
+      void mirrorLearningSubcollection(userId, 'questionAttempts', attempts.map((attempt) => ({ id: attempt.id, data: attempt as unknown as Record<string, unknown> })));
+    }
+    return attempts;
   } catch (error) {
+    const store = await learningStore();
+    if (store.route !== 'grate-apex-3' && isPrimaryFirestoreQuotaError(error)) {
+      try {
+        await activateAppDataFailover(store.route === 'main' ? 'main' : 'live');
+        return loadCloudQuestionAttempts();
+      } catch {
+        // Preserve the existing offline-safe empty result below.
+      }
+    }
     console.warn('Could not load question attempts from Firestore:', error);
     return [];
   }
@@ -794,23 +1075,56 @@ export async function saveCloudQuestionAttempts(attempts: CloudQuestionAttempt[]
   const userId = await getUserId();
   if (!userId) return;
 
+  const save = async (store: LearningStore) => Promise.all(attempts.map(async (attempt) => {
+    const ref = doc(store.database, store.root, userId, 'questionAttempts', attempt.id);
+    if ((await getDoc(ref)).exists()) return;
+    await setDoc(ref, { ...attempt, savedAt: serverTimestamp() });
+  }));
   try {
-    const progressDocRef = doc(db, 'progress', userId);
-    const snap = await getDoc(progressDocRef);
-    const existing = snap.data()?.questionAttempts || [];
-    const merged = [...existing, ...attempts].slice(-2000);
-
-    await setDoc(
-      progressDocRef,
-      {
-        questionAttempts: merged,
-        updatedAt: Date.now(),
-      },
-      { merge: true }
-    );
+    let store = await learningStore();
+    try {
+      await save(store);
+    } catch (error) {
+      if (store.route === 'grate-apex-3' || !isPrimaryFirestoreQuotaError(error)) throw error;
+      await activateAppDataFailover(store.route === 'main' ? 'main' : 'live');
+      store = await learningStore();
+      await save(store);
+    }
+    if (store.route !== 'grate-apex-3') {
+      void mirrorLearningSubcollection(userId, 'questionAttempts', attempts.map((attempt) => ({ id: attempt.id, data: attempt as unknown as Record<string, unknown> })));
+    }
   } catch (error) {
     console.warn('Could not save question attempts to Firestore:', error);
   }
+}
+
+/** Receives newly saved question attempts from the learner's other devices. */
+export function watchCloudQuestionAttempts(userId: string, onChange: (attempts: CloudQuestionAttempt[]) => void) {
+  let active = true;
+  let stop: Unsubscribe | null = null;
+  let currentRoute: string | null = null;
+  const stopRoute = watchAppDataRoute(({ learningRoute }) => {
+    if (!active || currentRoute === learningRoute) return;
+    currentRoute = learningRoute;
+    stop?.();
+    void learningStore().then((store) => {
+      if (!active || currentRoute !== learningRoute) return;
+      stop = onSnapshot(
+        query(learningSubcollection(store, userId, 'questionAttempts'), orderBy('attemptedAt', 'asc'), limit(QUESTION_ATTEMPT_LIMIT)),
+        (snap) => {
+          if (snap.metadata.fromCache) return;
+          onChange(snap.docs.flatMap((item) => {
+            const attempt = questionAttemptOf(item.id, item.data());
+            return attempt ? [attempt] : [];
+          }));
+        },
+        (error) => {
+          if (isPrimaryFirestoreQuotaError(error)) void activateAppDataFailover(learningRoute === 'main' ? 'main' : 'live').catch(() => {});
+        }
+      );
+    }).catch(() => {});
+  });
+  return () => { active = false; stop?.(); stopRoute(); };
 }
 
 // ─── Review schedule (projection of the memory model) ────────────────
@@ -820,17 +1134,29 @@ export async function loadCloudReviewItems(): Promise<CloudReviewItem[]> {
   if (!userId) return [];
 
   try {
-    const progressDocRef = doc(db, 'progress', userId);
+    const store = await learningStore();
+    const progressDocRef = learningRootDoc(store, userId);
     const snap = await getDoc(progressDocRef);
     const d = snap.data();
     const items = d?.reviewSchedule || [];
-    return items.map((item: any) => ({
+    const result = items.map((item: any) => ({
       ...item,
       dueAt: toMillis(item.dueAt),
       lastReviewedAt: toMillis(item.lastReviewedAt),
       firstTrackedAt: toMillis(item.firstTrackedAt),
     }));
+    if (store.route !== 'grate-apex-3' && Array.isArray(items)) void mirrorLearningRootFields(userId, { reviewSchedule: items });
+    return result;
   } catch (error) {
+    const store = await learningStore();
+    if (store.route !== 'grate-apex-3' && isPrimaryFirestoreQuotaError(error)) {
+      try {
+        await activateAppDataFailover(store.route === 'main' ? 'main' : 'live');
+        return loadCloudReviewItems();
+      } catch {
+        // Keep the existing offline-safe empty result below.
+      }
+    }
     console.warn('Could not load review items from Firestore:', error);
     return [];
   }
@@ -842,15 +1168,17 @@ export async function saveCloudReviewItems(items: CloudReviewItem[]) {
   if (!userId) return;
 
   try {
-    const progressDocRef = doc(db, 'progress', userId);
-    await setDoc(
-      progressDocRef,
-      {
-        reviewSchedule: items,
-        updatedAt: Date.now(),
-      },
-      { merge: true }
-    );
+    let store = await learningStore();
+    const write = async () => setDoc(learningRootDoc(store, userId), { reviewSchedule: items, updatedAt: Date.now() }, { merge: true });
+    try {
+      await write();
+    } catch (error) {
+      if (store.route === 'grate-apex-3' || !isPrimaryFirestoreQuotaError(error)) throw error;
+      await activateAppDataFailover(store.route === 'main' ? 'main' : 'live');
+      store = await learningStore();
+      await write();
+    }
+    if (store.route !== 'grate-apex-3') void mirrorLearningRootFields(userId, { reviewSchedule: items });
   } catch (error) {
     console.warn('Could not save review items to Firestore:', error);
   }
@@ -858,20 +1186,54 @@ export async function saveCloudReviewItems(items: CloudReviewItem[]) {
 
 // ─── Learning events ─────────────────────────────────────────────────
 
+function learningEventOf(id: string, value: Record<string, any>): CloudLearningEvent | null {
+  if (
+    typeof value.type !== 'string' ||
+    typeof value.at === 'undefined' ||
+    (value.topicId !== null && typeof value.topicId !== 'string') ||
+    (value.lessonId !== null && typeof value.lessonId !== 'string') ||
+    (value.refId !== null && typeof value.refId !== 'string') ||
+    (value.data !== null && (typeof value.data !== 'object' || Array.isArray(value.data)))
+  ) return null;
+  return { id, type: value.type, at: toMillis(value.at), topicId: value.topicId, lessonId: value.lessonId, refId: value.refId, data: value.data };
+}
+
 export async function loadCloudLearningEvents(): Promise<CloudLearningEvent[]> {
   const userId = await getUserId();
   if (!userId) return [];
 
   try {
-    const progressDocRef = doc(db, 'progress', userId);
-    const snap = await getDoc(progressDocRef);
-    const d = snap.data();
-    const events = d?.learningEvents || [];
-    return events.map((event: any) => ({
-      ...event,
-      at: toMillis(event.at),
-    }));
+    const store = await learningStore();
+    const [legacy, stored] = await Promise.all([
+      getDoc(learningRootDoc(store, userId)),
+      getDocs(query(learningSubcollection(store, userId, 'learningEvents'), orderBy('at', 'desc'), limit(LEARNING_EVENT_LIMIT))),
+    ]);
+    const byId = new Map<string, CloudLearningEvent>();
+    for (const item of legacy.data()?.learningEvents ?? []) {
+      if (item?.id && typeof item.id === 'string') {
+        const event = learningEventOf(item.id, item);
+        if (event) byId.set(event.id, event);
+      }
+    }
+    for (const item of stored.docs) {
+      const event = learningEventOf(item.id, item.data());
+      if (event) byId.set(event.id, event);
+    }
+    const events = [...byId.values()].sort((a, b) => b.at - a.at).slice(0, LEARNING_EVENT_LIMIT);
+    if (store.route !== 'grate-apex-3') {
+      void mirrorLearningSubcollection(userId, 'learningEvents', events.map((event) => ({ id: event.id, data: event as unknown as Record<string, unknown> })));
+    }
+    return events;
   } catch (error) {
+    const store = await learningStore();
+    if (store.route !== 'grate-apex-3' && isPrimaryFirestoreQuotaError(error)) {
+      try {
+        await activateAppDataFailover(store.route === 'main' ? 'main' : 'live');
+        return loadCloudLearningEvents();
+      } catch {
+        // Keep the existing offline-safe empty result below.
+      }
+    }
     console.warn('Could not load learning events from Firestore:', error);
     return [];
   }
@@ -882,21 +1244,54 @@ export async function saveCloudLearningEvents(events: CloudLearningEvent[]) {
   const userId = await getUserId();
   if (!userId) return;
 
+  const save = async (store: LearningStore) => Promise.all(events.map(async (event) => {
+    const ref = doc(store.database, store.root, userId, 'learningEvents', event.id);
+    if ((await getDoc(ref)).exists()) return;
+    await setDoc(ref, { ...event, savedAt: serverTimestamp() });
+  }));
   try {
-    const progressDocRef = doc(db, 'progress', userId);
-    const snap = await getDoc(progressDocRef);
-    const existing = snap.data()?.learningEvents || [];
-    const merged = [...existing, ...events].slice(-500);
-
-    await setDoc(
-      progressDocRef,
-      {
-        learningEvents: merged,
-        updatedAt: Date.now(),
-      },
-      { merge: true }
-    );
+    let store = await learningStore();
+    try {
+      await save(store);
+    } catch (error) {
+      if (store.route === 'grate-apex-3' || !isPrimaryFirestoreQuotaError(error)) throw error;
+      await activateAppDataFailover(store.route === 'main' ? 'main' : 'live');
+      store = await learningStore();
+      await save(store);
+    }
+    if (store.route !== 'grate-apex-3') {
+      void mirrorLearningSubcollection(userId, 'learningEvents', events.map((event) => ({ id: event.id, data: event as unknown as Record<string, unknown> })));
+    }
   } catch (error) {
     console.warn('Could not save learning events to Firestore:', error);
   }
+}
+
+/** Receives new learning events from the learner's other devices. */
+export function watchCloudLearningEvents(userId: string, onChange: (events: CloudLearningEvent[]) => void) {
+  let active = true;
+  let stop: Unsubscribe | null = null;
+  let currentRoute: string | null = null;
+  const stopRoute = watchAppDataRoute(({ learningRoute }) => {
+    if (!active || currentRoute === learningRoute) return;
+    currentRoute = learningRoute;
+    stop?.();
+    void learningStore().then((store) => {
+      if (!active || currentRoute !== learningRoute) return;
+      stop = onSnapshot(
+        query(learningSubcollection(store, userId, 'learningEvents'), orderBy('at', 'desc'), limit(LEARNING_EVENT_LIMIT)),
+        (snap) => {
+          if (snap.metadata.fromCache) return;
+          onChange(snap.docs.flatMap((item) => {
+            const event = learningEventOf(item.id, item.data());
+            return event ? [event] : [];
+          }));
+        },
+        (error) => {
+          if (isPrimaryFirestoreQuotaError(error)) void activateAppDataFailover(learningRoute === 'main' ? 'main' : 'live').catch(() => {});
+        }
+      );
+    }).catch(() => {});
+  });
+  return () => { active = false; stop?.(); stopRoute(); };
 }

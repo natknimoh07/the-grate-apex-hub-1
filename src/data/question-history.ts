@@ -9,6 +9,7 @@ import {
   saveCloudQuestionAttempts,
   subscribeToLearningAuthChanges,
   type CloudQuestionAttempt,
+  watchCloudQuestionAttempts,
   writeLearningCache,
 } from '@/data/learning-sync';
 
@@ -39,6 +40,7 @@ const EMPTY: QuestionAttempt[] = [];
 let attempts: QuestionAttempt[] = [];
 let loadPromise: Promise<void> | null = null;
 let loaded = false;
+let stopWatching: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
 const MODES: AttemptMode[] = [
@@ -153,6 +155,17 @@ async function hydrateQuestionHistory() {
   );
 }
 
+function mergeRemoteAttempts(remote: readonly CloudQuestionAttempt[]) {
+  const combined = new Map<string, QuestionAttempt>();
+  remote.forEach((attempt) => combined.set(attempt.id, attempt));
+  attempts.forEach((attempt) => {
+    if (attempt.id) combined.set(attempt.id, attempt);
+  });
+  attempts = Array.from(combined.values()).sort((a, b) => a.attemptedAt - b.attemptedAt).slice(-LIMIT);
+  notify();
+  void saveLocalHistory();
+}
+
 export function ensureQuestionHistoryLoaded() {
   if (!loadPromise) loadPromise = loadHistory();
   return loadPromise;
@@ -233,9 +246,18 @@ let activeLearningUserId: string | null | undefined;
 subscribeToLearningAuthChanges((userId) => {
   if (activeLearningUserId === userId) return;
   activeLearningUserId = userId;
+  stopWatching?.();
+  stopWatching = null;
   attempts = [];
   loaded = false;
   loadPromise = null;
   notify();
-  if (userId) void ensureQuestionHistoryLoaded();
+  if (userId) {
+    void ensureQuestionHistoryLoaded().then(() => {
+      if (activeLearningUserId !== userId || stopWatching) return;
+      stopWatching = watchCloudQuestionAttempts(userId, (remote) => {
+        if (activeLearningUserId === userId) mergeRemoteAttempts(remote);
+      });
+    });
+  }
 });

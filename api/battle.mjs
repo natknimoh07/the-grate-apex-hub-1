@@ -12,6 +12,7 @@ import { BattleError, handleBattle } from '../server/battle-referee.mjs';
 import { restAdmin } from './_admin-rest.mjs';
 import { serviceAccount } from './_admin.mjs';
 import { handleLiveQuiz } from './_live-quiz.mjs';
+import { activateAppDataFallback, appDataRoute, saveAppLeagueRow } from './_app-data.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -53,40 +54,54 @@ function tooMany(uid) {
 }
 
 /** The referee's store: battle data uses GrAte Apex Live; notifications stay in the account project. */
-function firestoreStore(db, notificationDb = db) {
+function firestoreStore(db, notificationDb = db, mirrorDb = null) {
+  const mirror = async (path, value) => {
+    if (!mirrorDb || mirrorDb === db) return;
+    try { await mirrorDb.doc(path).set(withoutMirrorAt(value)); } catch { /* Keep the active battle responsive if a mirror is unavailable. */ }
+  };
   return {
     async getRoom(id) {
       const snap = await db.doc(`battleRooms/${id}`).get();
       if (!snap.exists) return null;
-      return { room: withoutMirrorAt(snap.data()), version: snap.updateTime };
+      const room = withoutMirrorAt(snap.data());
+      void mirror(`battleRooms/${id}`, room);
+      return { room, version: snap.updateTime };
     },
     async saveRoom(room, version) {
       await db.doc(`battleRooms/${room.id}`).set(withoutMirrorAt(room), { updateTime: version });
+      await mirror(`battleRooms/${room.id}`, room);
     },
     async createRoom(room, key) {
       await db.doc(`battleKeys/${room.id}`).set(key, { exists: false });
       keys.set(room.id, key.answers);
       await db.doc(`battleRooms/${room.id}`).set(withoutMirrorAt(room), { exists: false });
+      await Promise.all([mirror(`battleKeys/${room.id}`, key), mirror(`battleRooms/${room.id}`, room)]);
     },
     async getKey(id) {
       if (keys.has(id)) return { answers: keys.get(id) };
       const snap = await db.doc(`battleKeys/${id}`).get();
       const answers = snap.exists ? snap.data().answers : null;
       if (answers) keys.set(id, answers);
+      if (answers) void mirror(`battleKeys/${id}`, snap.data());
       if (keys.size > 500) keys.delete(keys.keys().next().value);
       return answers ? { answers } : null;
     },
     async getStats(uid) {
       const snap = await db.doc(`battleStats/${uid}`).get();
       if (!snap.exists) return null;
-      return { stats: withoutMirrorAt(snap.data()), version: snap.updateTime };
+      const stats = withoutMirrorAt(snap.data());
+      void mirror(`battleStats/${uid}`, stats);
+      return { stats, version: snap.updateTime };
     },
     async saveStats(uid, stats, version) {
       await db.doc(`battleStats/${uid}`).set(withoutMirrorAt(stats), version ? { updateTime: version } : { exists: false });
+      await mirror(`battleStats/${uid}`, stats);
     },
     async openRooms(uid) {
       const { docs } = await db.collection('battleRooms').where('players', 'array-contains', uid).get();
-      return docs.map((item) => withoutMirrorAt(item.data())).filter((room) => room.open).slice(0, 20);
+      const rooms = docs.map((item) => withoutMirrorAt(item.data())).filter((room) => room.open).slice(0, 20);
+      await Promise.all(rooms.map((room) => mirror(`battleRooms/${room.id}`, room)));
+      return rooms;
     },
     async notify(to, { from, fromName, roomId, course, count }) {
       // The bell on the other player's account (the same shape the app writes).
@@ -111,6 +126,10 @@ export default async function handler(req, res) {
   if (!admin) return res.status(503).json({ error: 'Battles are not set up on the server yet.', code: 'not-configured' });
   const liveQuizAccount = serviceAccount('LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT');
   const liveQuizAdmin = liveQuizAccount ? restAdmin(liveQuizAccount) : null;
+  const liveQuizBackupAccount = serviceAccount('LIVE_QUIZ_BACKUP_FIREBASE_SERVICE_ACCOUNT');
+  const liveQuizBackupAdmin = liveQuizBackupAccount ? restAdmin(liveQuizBackupAccount) : null;
+  const appDataBackupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
+  const appDataBackupAdmin = appDataBackupAccount ? restAdmin(appDataBackupAccount) : null;
 
   let body = req.body ?? {};
   if (typeof body === 'string') {
@@ -120,7 +139,7 @@ export default async function handler(req, res) {
   // Vercel Hobby's serverless-function limit. Its own handler still verifies the
   // signed-in caller, owner access and scoring independently.
   if (body.action === 'live-quiz') {
-    return handleLiveQuiz({ req, res, admin, liveQuizAdmin, body });
+    return handleLiveQuiz({ req, res, admin, liveQuizAdmin, liveQuizBackupAdmin, body });
   }
 
   let uid;
@@ -132,43 +151,110 @@ export default async function handler(req, res) {
   }
   if (tooMany(uid)) return res.status(429).json({ error: 'Slow down a little.' });
 
+  if (body.action === 'app-data-client-token') {
+    try {
+      const route = await appDataRoute({ liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin });
+      return res.status(200).json({
+        route,
+        ...(liveQuizAdmin ? { liveCustomToken: await liveQuizAdmin.auth.createCustomToken(uid) } : {}),
+        ...(appDataBackupAdmin ? { grateApex3CustomToken: await appDataBackupAdmin.auth.createCustomToken(uid) } : {}),
+      });
+    } catch (error) {
+      console.error('App-data sign-in token failed:', error);
+      return res.status(503).json({ error: 'The learning-data backup could not be reached yet.' });
+    }
+  }
+
+  if (body.action === 'activate-app-data-fallback') {
+    try {
+      const route = await activateAppDataFallback({
+        mainAdmin: admin,
+        liveAdmin: liveQuizAdmin,
+        backupAdmin: appDataBackupAdmin,
+        uid,
+        from: body.from === 'live' ? 'live' : 'main',
+        scope: body.scope === 'battle' ? 'battle' : 'learning',
+        reason: body.reason,
+      });
+      return res.status(200).json({ route });
+    } catch (error) {
+      if (error instanceof BattleError) return res.status(error.status).json({ error: error.message });
+      const status = Number(error?.status) || 503;
+      return res.status(status).json({ error: String(error?.message ?? 'The app-data backup could not be activated.') });
+    }
+  }
+
+  if (body.action === 'save-app-league-row') {
+    try {
+      const result = await saveAppLeagueRow({ liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin, uid, body });
+      return res.status(200).json(result);
+    } catch (error) {
+      const status = Number(error?.status) || 503;
+      return res.status(status).json({ error: String(error?.message ?? 'The league row could not be saved.') });
+    }
+  }
+
+  const appDataState = await appDataRoute({ liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin })
+    .catch(() => ({ learningRoute: 'main', battleRoute: 'live' }));
+  const battleAdmin = appDataState.battleRoute === 'grate-apex-3' ? appDataBackupAdmin : liveQuizAdmin ?? admin;
+  if (appDataState.battleRoute === 'grate-apex-3' && !battleAdmin) {
+    return res.status(503).json({ error: 'The GrAte Apex 3 battle project is not connected on the server yet.', code: 'battle-backup-not-configured' });
+  }
+
   if (body.action === 'seed-block-list') {
-    if (!liveQuizAdmin) return res.status(503).json({ error: 'The separate GrAte Apex Live project is not connected.' });
+    if (!battleAdmin) return res.status(503).json({ error: 'The battle data project is not connected.' });
     const incoming = Array.isArray(body.blockedIds)
       ? [...new Set(body.blockedIds.filter((id) => typeof id === 'string' && /^[A-Za-z0-9]{6,64}$/.test(id)))].slice(0, 200)
       : [];
-    const profileRef = liveQuizAdmin.db.doc(`battleProfiles/${uid}`);
+    const profileRef = battleAdmin.db.doc(`battleProfiles/${uid}`);
     const profile = await profileRef.get();
     const saved = profile.data?.() ?? {};
     const existing = Array.isArray(saved.blocked) ? saved.blocked.filter((id) => typeof id === 'string') : [];
     const blocked = [...new Set([...existing, ...incoming])].slice(0, 200);
-    await profileRef.set({ ...saved, blocked, updatedAt: Date.now() });
+    const profileData = { ...saved, blocked, updatedAt: Date.now() };
+    await profileRef.set(profileData);
+    if (appDataBackupAdmin && battleAdmin !== appDataBackupAdmin) {
+      await appDataBackupAdmin.db.doc(`battleProfiles/${uid}`).set(profileData).catch(() => {});
+    }
     return res.status(200).json({ saved: true });
   }
 
   if (body.action === 'sync-block-list') {
-    if (!liveQuizAdmin) return res.status(503).json({ error: 'The separate GrAte Apex Live project is not connected.' });
+    if (!battleAdmin) return res.status(503).json({ error: 'The battle data project is not connected.' });
     const blocked = Array.isArray(body.blockedIds)
       ? [...new Set(body.blockedIds.filter((id) => typeof id === 'string' && /^[A-Za-z0-9]{6,64}$/.test(id)))].slice(0, 200)
       : [];
-    const profileRef = liveQuizAdmin.db.doc(`battleProfiles/${uid}`);
+    const profileRef = battleAdmin.db.doc(`battleProfiles/${uid}`);
     const profile = await profileRef.get();
-    await profileRef.set({ ...(profile.data?.() ?? {}), blocked, updatedAt: Date.now() });
+    const profileData = { ...(profile.data?.() ?? {}), blocked, updatedAt: Date.now() };
+    await profileRef.set(profileData);
+    if (appDataBackupAdmin && battleAdmin !== appDataBackupAdmin) {
+      await appDataBackupAdmin.db.doc(`battleProfiles/${uid}`).set(profileData).catch(() => {});
+    }
     return res.status(200).json({ saved: true });
   }
 
   const opponentUid = body.action === 'create' ? String(body.opponent?.uid ?? '') : '';
   try {
-    const battleDb = liveQuizAdmin?.db ?? admin.db;
-    const store = firestoreStore(battleDb, admin.db);
+    const battleDb = battleAdmin?.db ?? admin.db;
+    const mirrorDb = battleAdmin !== appDataBackupAdmin ? appDataBackupAdmin?.db ?? null : null;
+    const store = firestoreStore(battleDb, admin.db, mirrorDb);
     const base = origin(req);
     // Both players' names come from their own profiles, never from what the app sends, and a
     // learner can't challenge someone who has blocked them (2026-11-10 audit).
-    if (body.action === 'create' && liveQuizAdmin) {
+    if (body.action === 'create' && battleAdmin) {
       if (!/^[A-Za-z0-9]{6,64}$/.test(opponentUid)) return res.status(400).json({ error: 'Choose who to battle.' });
-      const profile = await liveQuizAdmin.db.doc(`battleProfiles/${uid}`).get();
-      const other = await liveQuizAdmin.db.doc(`battleProfiles/${opponentUid}`).get();
-      const otherData = other.data?.() ?? {};
+      const profile = await battleAdmin.db.doc(`battleProfiles/${uid}`).get();
+      let other = await battleAdmin.db.doc(`battleProfiles/${opponentUid}`).get();
+      let otherData = other.data?.() ?? {};
+      if (!other.exists && battleAdmin === appDataBackupAdmin && liveQuizAdmin) {
+        const fromLive = await liveQuizAdmin.db.doc(`battleProfiles/${opponentUid}`).get().catch(() => null);
+        if (fromLive?.exists) {
+          otherData = fromLive.data?.() ?? {};
+          await battleAdmin.db.doc(`battleProfiles/${opponentUid}`).set(otherData);
+          other = await battleAdmin.db.doc(`battleProfiles/${opponentUid}`).get();
+        }
+      }
       if (!other.exists || !Array.isArray(otherData.blocked)) {
         return res.status(503).json({ error: 'This learner needs to open Connect once so their battle settings can sync to GrAte Apex Live. Ask them to open Connect, then try again.' });
       }
@@ -194,6 +280,28 @@ export default async function handler(req, res) {
     return res.status(200).json(reply);
   } catch (error) {
     if (error instanceof BattleError) return res.status(error.status).json({ error: error.message });
+    if (/429|RESOURCE_EXHAUSTED|quota exceeded/i.test(String(error?.message ?? error))
+      && appDataState.battleRoute !== 'grate-apex-3' && appDataBackupAdmin) {
+      try {
+        const route = await activateAppDataFallback({
+          mainAdmin: admin,
+          liveAdmin: liveQuizAdmin,
+          backupAdmin: appDataBackupAdmin,
+          uid,
+          from: 'live',
+          scope: 'battle',
+          reason: 'live-battle-firestore-quota-exceeded',
+        });
+        if (route.battleRoute === 'grate-apex-3') {
+          const retryStore = firestoreStore(appDataBackupAdmin.db, admin.db);
+          const reply = await handleBattle({ uid, body, store: retryStore, loadBank: (course) => loadBank(base, course) });
+          return res.status(200).json({ ...reply, dataProject: 'grate-apex-3' });
+        }
+      } catch (fallbackError) {
+        console.error('XP battle fallback failed:', fallbackError);
+        return res.status(503).json({ error: 'The Live battle database reached its quota, and GrAte Apex 3 could not take over yet.' });
+      }
+    }
     console.error('Battle failed:', error);
     return res.status(500).json({ error: 'The battle server had a problem. Try again.' });
   }

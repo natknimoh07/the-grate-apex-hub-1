@@ -1,7 +1,9 @@
 import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useEffect, useSyncExternalStore } from 'react';
 
-import { auth, db } from '@/lib/firebase';
+import { auth } from '@/lib/firebase';
+import { watchAppDataRoute } from '@/data/app-data-failover';
+import { activeLearningStorage, deleteLearningMirror, learningStorageCollection, learningStorageDoc, mirrorLearningRecords, retryLearningOperationOnQuota } from '@/data/learning-storage';
 
 // Personal notes on questions (a mnemonic, why you got it wrong). One document each,
 // progress/{uid}/notes/{questionId}, owner only (firestore.rules).
@@ -12,6 +14,8 @@ const EMPTY: ReadonlyMap<string, string> = new Map();
 let current: Map<string, string> = new Map();
 let loadedFor: string | null = null;
 let loading: Promise<void> | null = null;
+let watchingRoute = false;
+let routeVersion = 0;
 const listeners = new Set<() => void>();
 
 function emit() {
@@ -24,8 +28,8 @@ function subscribe(listener: () => void) {
 }
 
 // Firestore ids cannot contain "/", so the question id is encoded.
-function noteRef(uid: string, questionId: string) {
-  return doc(db, 'progress', uid, 'notes', encodeURIComponent(questionId));
+function noteRef(store: Awaited<ReturnType<typeof activeLearningStorage>>, uid: string, questionId: string) {
+  return learningStorageDoc(store, uid, 'notes', encodeURIComponent(questionId));
 }
 
 async function load() {
@@ -36,13 +40,24 @@ async function load() {
     emit();
     return;
   }
-  if (loadedFor === uid) return;
-  const snap = await getDocs(collection(db, 'progress', uid, 'notes'));
+  const version = routeVersion;
+  let store = await activeLearningStorage();
+  const loadKey = `${uid}:${store.route}`;
+  if (loadedFor === loadKey) return;
+  const loaded = await getDocs(learningStorageCollection(store, uid, 'notes'))
+    .then((result) => ({ store, result }))
+    .catch((problem) => retryLearningOperationOnQuota(store, problem, (next) => getDocs(learningStorageCollection(next, uid, 'notes'))));
+  store = loaded.store;
+  const snap = loaded.result;
+  if (version !== routeVersion) return load();
   current = new Map(
     snap.docs.map((item) => [String(item.data().questionId ?? decodeURIComponent(item.id)), String(item.data().text ?? '')])
   );
-  loadedFor = uid;
+  loadedFor = `${uid}:${store.route}`;
   emit();
+  if (store.route !== 'grate-apex-3') {
+    void mirrorLearningRecords(uid, 'notes', snap.docs.map((item) => ({ id: item.id, data: item.data() })));
+  }
 }
 
 export function ensureNotesLoaded(): Promise<void> {
@@ -53,7 +68,17 @@ export function ensureNotesLoaded(): Promise<void> {
 /** Every note this learner has written, by question id. Re-renders when one changes. */
 export function useQuestionNotes(): ReadonlyMap<string, string> {
   const notes = useSyncExternalStore(subscribe, () => current, () => EMPTY);
-  useEffect(() => { void ensureNotesLoaded(); }, []);
+  useEffect(() => {
+    void ensureNotesLoaded();
+    if (!watchingRoute) {
+      watchingRoute = true;
+      watchAppDataRoute(() => {
+        routeVersion += 1;
+        loadedFor = null;
+        void ensureNotesLoaded();
+      });
+    }
+  }, []);
   return notes;
 }
 
@@ -68,9 +93,20 @@ export async function saveQuestionNote(questionId: string, text: string): Promis
   else next.delete(questionId);
   current = next;
   emit();
+  let store: Awaited<ReturnType<typeof activeLearningStorage>>;
   try {
-    if (clean) await setDoc(noteRef(uid, questionId), { questionId: questionId.slice(0, 200), text: clean, updatedAt: serverTimestamp() });
-    else await deleteDoc(noteRef(uid, questionId));
+    store = await activeLearningStorage();
+    const write = async (target: typeof store) => clean
+      ? setDoc(noteRef(target, uid, questionId), { questionId: questionId.slice(0, 200), text: clean, updatedAt: serverTimestamp() })
+      : deleteDoc(noteRef(target, uid, questionId));
+    try {
+      await write(store);
+    } catch (problem) {
+      store = (await retryLearningOperationOnQuota(store, problem, write)).store;
+    }
+    if (clean && store.route !== 'grate-apex-3') {
+      void mirrorLearningRecords(uid, 'notes', [{ id: encodeURIComponent(questionId), data: { questionId: questionId.slice(0, 200), text: clean } }]);
+    } else if (!clean) await deleteLearningMirror(uid, 'notes', encodeURIComponent(questionId));
   } catch (problem) {
     const reverted = new Map(current);
     if (before) reverted.set(questionId, before);

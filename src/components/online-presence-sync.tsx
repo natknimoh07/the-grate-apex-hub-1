@@ -15,9 +15,10 @@ import { PRESENCE_EVERY_MS } from '@/lib/presence';
 export function OnlinePresenceSync() {
   const { user } = useAuth();
   const { shareOnlineStatus } = usePrivacyPreferences();
+  const profileLoaded = user?.profileLoaded ?? false;
 
   useEffect(() => {
-    if (!user) return;
+    if (!user || !profileLoaded) return;
     let foreground =
       Platform.OS !== 'web' || (typeof document !== 'undefined' && document.visibilityState === 'visible');
     const update = async () => {
@@ -56,7 +57,7 @@ export function OnlinePresenceSync() {
         document.removeEventListener('visibilitychange', visibility);
       void setDoc(doc(db, 'users', user.id), { isOnline: false }, { merge: true }).catch(() => {});
     };
-  }, [user?.id, shareOnlineStatus]);
+  }, [user?.id, profileLoaded, shareOnlineStatus]);
 
   return null;
 }

@@ -7,6 +7,7 @@ import {
   readLearningCache,
   saveCloudLearningEvents,
   subscribeToLearningAuthChanges,
+  watchCloudLearningEvents,
   writeLearningCache,
 } from '@/data/learning-sync';
 
@@ -48,6 +49,7 @@ const EMPTY: LearningEvent[] = [];
 
 let events: LearningEvent[] = []; // newest first
 let loadPromise: Promise<void> | null = null;
+let stopWatching: (() => void) | null = null;
 const listeners = new Set<() => void>();
 
 function notify() {
@@ -98,6 +100,14 @@ async function mergeCloudEvents() {
   await save();
   // Also retry local-only events when the cloud has no rows yet.
   await saveCloudLearningEvents(events.filter((event) => localIds.has(event.id) && !remoteIds.has(event.id)));
+}
+
+function mergeRemoteEvents(remote: readonly LearningEvent[]) {
+  const byId = new Map(events.map((event) => [event.id, event]));
+  for (const event of remote) if (!byId.has(event.id)) byId.set(event.id, event);
+  events = Array.from(byId.values()).sort((a, b) => b.at - a.at).slice(0, LIMIT);
+  notify();
+  void save();
 }
 
 export function ensureEventsLoaded() {
@@ -160,8 +170,17 @@ let activeLearningUserId: string | null | undefined;
 subscribeToLearningAuthChanges((userId) => {
   if (activeLearningUserId === userId) return;
   activeLearningUserId = userId;
+  stopWatching?.();
+  stopWatching = null;
   events = [];
   loadPromise = null;
   notify();
-  if (userId) void ensureEventsLoaded();
+  if (userId) {
+    void ensureEventsLoaded().then(() => {
+      if (activeLearningUserId !== userId || stopWatching) return;
+      stopWatching = watchCloudLearningEvents(userId, (remote) => {
+        if (activeLearningUserId === userId) mergeRemoteEvents(remote as LearningEvent[]);
+      });
+    });
+  }
 });

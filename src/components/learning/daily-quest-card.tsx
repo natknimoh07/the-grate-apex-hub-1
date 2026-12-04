@@ -1,6 +1,6 @@
 // The daily quest (2026-10-28): three small steps a day — the Daily 10, label a
 // diagram, finish a lesson / quiz / sprint — and XP once all three are done.
-// Ticks live on this device for today (data/daily-quest.ts); the reward is paid
+// Ticks sync through the learner's account (data/daily-quest.ts); the reward is paid
 // once a day through the XP ledger (practice:daily-quest:<day>).
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';

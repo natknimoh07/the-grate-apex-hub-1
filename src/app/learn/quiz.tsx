@@ -22,7 +22,7 @@ import { nowMs } from '@/data/learning/time';
 import { XP_RULES } from '@/data/learning/xp-rules';
 import { isAnswerComplete } from '@/data/questions';
 import { DRILL_SIZE, drillQuestions } from '@/data/anatomy-drills';
-import { markQuest, SPRINT_POOL, SPRINT_SECONDS } from '@/data/daily-practice';
+import { checkDailyQuizAvailable, completeDailyQuiz, markQuest, SPRINT_POOL, SPRINT_SECONDS } from '@/data/daily-practice';
 import { examBanks, examTitle, type ExamSettings, markWeakestDone, mockPool, parseExam, spotterPool, SUBJECT_NAME, bankSubject } from '@/data/exam-practice';
 import { pastCourseForSubject } from '@/data/past-question-topics';
 import { pastCourseOf, pastQuestionsFor, usePastQuestions } from '@/data/past-questions';
@@ -30,6 +30,7 @@ import { useProgress } from '@/data/progress';
 import { deleteQuizDraft, getQuizDraft, type QuizDraft, saveQuizDraft } from '@/data/quiz-drafts';
 import { ensureQuestionHistoryLoaded } from '@/data/question-history';
 import { type AttemptKind, type CustomQuizSettings, ensureQuizHistoryLoaded, getQuizHistory } from '@/data/quiz-history';
+import { createLearningRecordId } from '@/data/learning-sync';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
 import type { Href } from 'expo-router';
@@ -504,7 +505,9 @@ function QuizScreen({
     try {
       await Promise.all([ensureQuestionHistoryLoaded(), ensureQuizHistoryLoaded()]);
       const now = nowMs();
-      const nextSeed = `${plan.kind}:${plan.lessonId ?? plan.topicId ?? 'practice'}:${now}`;
+      const nextSeed = exam?.kind === 'daily'
+        ? `daily:${createLearningRecordId()}`
+        : `${plan.kind}:${plan.lessonId ?? plan.topicId ?? 'practice'}:${now}`;
       const previous = getQuizHistory().find(
         (attempt) =>
           attempt.kind === plan.kind &&
@@ -531,6 +534,9 @@ function QuizScreen({
         setStarting(false);
         return;
       }
+      // Read the account state before starting; submission also uses a transaction
+      // so two devices cannot both finish today's Daily 10.
+      if (exam?.kind === 'daily') await checkDailyQuizAvailable();
       if (saved) void deleteQuizDraft(saved.key).catch(() => undefined);
       setSaved(null);
       latest.current = null;
@@ -544,7 +550,14 @@ function QuizScreen({
       });
     } catch (problem) {
       console.warn('Could not start quiz:', problem);
-      setError('The quiz could not be prepared. Please try again.');
+      const message = problem instanceof Error ? problem.message : '';
+      setError(
+        /already complete|sign in to start/i.test(message)
+          ? message
+          : exam?.kind === 'daily'
+            ? 'Connect to the internet so we can check whether today’s Daily 10 is still available, then try again.'
+            : 'The quiz could not be prepared. Please try again.'
+      );
     }
     setStarting(false);
   }
@@ -565,6 +578,11 @@ function QuizScreen({
 
   async function submitAttempt(result: SessionResult) {
     if (!plan || !items) return;
+    if (exam?.kind === 'daily') {
+      // Claim the one daily completion before recording answers or awarding XP.
+      // If another device submitted first, this session is rejected here.
+      await completeDailyQuiz(seed);
+    }
     const outcome = await submitQuiz({
       kind: plan.kind,
       mode: plan.attemptMode,
@@ -582,7 +600,6 @@ function QuizScreen({
       customQuiz: plan.customQuiz,
     });
     if (exam?.kind === 'weakest') void markWeakestDone();
-    if (exam?.kind === 'daily') void markQuest('daily');
     const extra = outcome.milestones.reduce((sum, item) => sum + item.xp, 0);
     if (outcome.xpApplied !== 0 || extra !== 0) {
       setPendingXpReward({
