@@ -1520,7 +1520,7 @@
   {
    "id": "medgen",
    "name": "Basic Medical Genetics",
-   "total": 1996,
+   "total": 2000,
    "topics": [
     {
      "id": "Apoptosis & Programmed Cell Death",
@@ -2041,6 +2041,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 1
+    },
+    {
+     "id": "Module 5 - Gene Interactions",
+     "title": "Module 5 - Gene Interactions",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
     },
     {
      "id": "Molecular Genetics: Gene Structure & Mutation",

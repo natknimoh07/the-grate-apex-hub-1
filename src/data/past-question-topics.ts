@@ -83,6 +83,7 @@ export const PAST_TOPICS: Record<string, readonly PastTopic[]> = {
     { id: 'apoptosis', title: 'Apoptosis and Programmed Cell Death' },
     { id: 'prions', title: 'Prions and Spongiform Encephalopathies' },
     { id: 'immunology', title: 'Immunology and Immunoglobulins' },
+    { id: 'module-5-gene-interactions', title: 'Module 5 - Gene Interactions' },
     { id: OTHER_PAST_TOPIC, title: 'Other topics' },
   ],
   cellstruct: [
