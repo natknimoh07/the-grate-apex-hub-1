@@ -52,6 +52,62 @@ const pic = (file: string, width: number, height: number, caption: string): Illu
 });
 
 export const ILLUSTRATIONS: Record<string, Record<string, Illustration[]>> = {
+  // Gross anatomy atlas views. These OpenStax figures are already part of the
+  // app's CC BY 4.0 image set; placing them here makes them appear beside the
+  // matching gross lesson text as well as in their original teaching contexts.
+  'cardiovascular-system-gross-1': {
+    'The Mediastinum and its Subdivisions': [pic('2001-heart-position-in-thoraxn.jpg', 1000, 758, 'The heart and great vessels in the thorax, related to the lungs, sternum and diaphragm.')],
+  },
+  'cardiovascular-system-gross-3': {
+    'Shape, Size and Position': [pic('2001-heart-position-in-thoraxn.jpg', 1000, 758, 'The heart in the thorax, showing its oblique position and relation to the lungs.')],
+    'The Cardiac Wall, Chambers and Grooves': [pic('2004-heart-wall.jpg', 1000, 695, 'The heart wall: endocardium, myocardium and epicardium, inside the pericardial sac.'), pic('2006-heart-musculature.jpg', 1000, 752, 'The right and left ventricles and the orientation of their myocardium.')],
+  },
+  'cardiovascular-system-gross-4': {
+    'The Right Atrium': [pic('2004-heart-wall.jpg', 1000, 695, 'The cardiac chambers in relation to the endocardium, myocardium and epicardium.')],
+    'The Left Atrium and Left Ventricle': [pic('2011-heart-valves.jpg', 1000, 798, 'The four heart valves viewed from above with the atria removed.')],
+  },
+  'cardiovascular-system-gross-5': {
+    'The Coronary Arteries': [pic('2014ab-coronary-blood-vessels.jpg', 1000, 918, 'The coronary arteries and veins on the anterior and posterior surfaces of the heart.')],
+  },
+  'cardiovascular-system-gross-6': {
+    'The Vessel Wall and Arteries': [pic('2103-muscular-and-elastic-artery-arteriole.jpg', 1000, 255, 'Compare the wall and lumen of an elastic artery, muscular artery and arteriole.')],
+  },
+  'cardiovascular-system-gross-7': {
+    'The Ascending Aorta and the Arch': [pic('2001-heart-position-in-thoraxn.jpg', 1000, 758, 'The ascending aorta and arch in relation to the heart and thoracic cavity.')],
+  },
+  'respiratory-system-gross-1': {
+    'Components of the Respiratory System': [pic('2301-major-respiratory-organs.jpg', 1000, 841, 'The respiratory tract from the nasal cavity through the pharynx and larynx to the lungs.')],
+    'The Pharynx': [pic('2305-divisions-of-the-pharynx.jpg', 1000, 878, 'The nasopharynx, oropharynx and laryngopharynx behind the nasal and oral cavities.')],
+  },
+  'respiratory-system-gross-2': {
+    'Cartilages, Ligaments and Membranes': [pic('2306-the-larynx.jpg', 1000, 922, 'The laryngeal cartilages and vocal folds, viewed from the front and in section.')],
+  },
+  'respiratory-system-gross-3': {
+    'Relations in the Thorax': [pic('2312-gross-anatomy-of-the-lungs.jpg', 1000, 688, 'The trachea dividing into main bronchi and the bronchial tree within the lungs.')],
+  },
+  'respiratory-system-gross-6': {
+    'The Thoracic Cavity and the Pleura': [pic('2313-the-lung-pleurea.jpg', 1000, 879, 'The visceral and parietal pleura and the pleural cavity around the lungs.')],
+  },
+  'respiratory-system-gross-7': {
+    'General Features, Surfaces and Borders': [pic('2312-gross-anatomy-of-the-lungs.jpg', 1000, 688, 'The right and left lungs, their lobes and the branching bronchial tree.')],
+  },
+  'gastrointestinal-system-gross-1': {
+    'Boundaries, Quadrants and Regions': [pic('111-abdominal-quadrant-regions.jpg', 1000, 516, 'The four abdominal quadrants and nine abdominal regions on the anterior body wall.')],
+  },
+  'gastrointestinal-system-gross-5': {
+    'The Stomach': [pic('2414-stomach.jpg', 1000, 660, 'The regions, curvatures and muscular layers of the stomach.')],
+  },
+  'gastrointestinal-system-gross-6': {
+    'The Duodenum': [pic('2422-accessory-organs.jpg', 1000, 695, 'The liver, gallbladder and pancreas alongside the duodenum.')],
+    'Jejunum, Ileum and Meckel’s Diverticulum': [pic('2417-small-intestinen.jpg', 839, 552, 'The three parts of the small intestine and their distinguishing features.')],
+  },
+  'gastrointestinal-system-gross-7': {
+    'Caecum, Appendix and Colon': [pic('2420-large-intestine.jpg', 633, 427, 'The caecum, appendix, ascending, transverse, descending and sigmoid colon.')],
+  },
+  'gastrointestinal-system-gross-8': {
+    'The Gallbladder': [pic('2425-gallbladder.jpg', 787, 641, 'The gallbladder, cystic duct and extrahepatic biliary tree.')],
+    'The Pancreas': [pic('2424-exocrine-and-endocrine-pancreas.jpg', 637, 827, 'The pancreas, its head, body and tail, and the main pancreatic duct.')],
+  },
   'gastrointestinal-system-micro-1': {
     "The digestive system": [pic('2401-components-of-the-digestive-system.jpg', 885, 1100, "The alimentary canal and the accessory digestive organs.")],
   },
