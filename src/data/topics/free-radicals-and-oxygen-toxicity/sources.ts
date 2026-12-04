@@ -22,6 +22,7 @@ export const TOPIC_ID = 'free-radicals-and-oxygen-toxicity';
 export const hb = (numbers: number[]): SourceReference[] => slides('frox-free-radical-human-biology-2021-autosaved', numbers);
 export const fy = (numbers: number[]): SourceReference[] => slides('frox-free-radical-and-oxygen-toxicity-prof-fay', numbers);
 export const sg = (numbers: number[]): SourceReference[] => slides('frox-free-radicals-ros-hb-2026', numbers);
+export const vcAssay = (numbers: number[]): SourceReference[] => slides('biochem-vitamin-c-antioxidant-assay-2026-12-04', numbers);
 
 const L = (n: number) => `${TOPIC_ID}-${n}`;
 
@@ -73,6 +74,7 @@ export const concepts = {
   'obesity-diabetes-ros': { lessonId: L(6), name: 'Obesity, diabetes and its complications', category: 'clinical', relevance: 'core', sourceRefs: sg([39, 50, 54, 55, 65]) },
   'neurodegeneration-ros': { lessonId: L(6), name: 'Alzheimer’s, Parkinson’s and other diseases of the brain and immune system', category: 'clinical', relevance: 'core', sourceRefs: sg([49, 50, 55, 64]) },
   'ageing-theory': { lessonId: L(6), name: 'The free radical theory of ageing', category: 'clinical', relevance: 'core', sourceRefs: sg([51, 52]) },
+  'vitamin-c-antioxidant-assay': { lessonId: L(7), name: 'Vitamin C as an antioxidant and the 2,4-DNPH assay', category: 'core', relevance: 'core', sourceRefs: vcAssay([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]) },
 } satisfies Record<string, ConceptDraft>;
 
 export type ConceptId = keyof typeof concepts;

@@ -8,7 +8,7 @@
 // inserted and those files renumbered; the section-question ids (sL-S-n) keep
 // their original numbers.
 import type { LessonDraft } from '@/data/topics/build';
-import { fy, hb, sg, type ConceptId } from '@/data/topics/free-radicals-and-oxygen-toxicity/sources';
+import { fy, hb, sg, vcAssay, type ConceptId } from '@/data/topics/free-radicals-and-oxygen-toxicity/sources';
 import { interactive, readingExtras } from '@/data/topics/free-radicals-and-oxygen-toxicity/interactive';
 
 type Draft = LessonDraft<ConceptId>;
@@ -817,7 +817,98 @@ const lesson6: Draft = {
   ],
 };
 
-export const lessons: Draft[] = [lesson1, lesson2, lesson3, lesson4, lesson5, lesson6].map((lesson) => ({
+const lesson7: Draft = {
+  id: 'free-radicals-and-oxygen-toxicity-7',
+  title: 'Vitamin C: Antioxidant Roles and the DNPH Assay',
+  description: 'The forms and biological roles of vitamin C, the lecture’s claims about deficiency and clinical use, and the complete 2,4-DNPH teaching assay protocol.',
+  xp: 25,
+  sourceRefs: vcAssay([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+  objectives: [
+    'Distinguish reduced ascorbic acid from dehydroascorbic acid',
+    'Explain the lecture’s antioxidant and biosynthetic roles for vitamin C',
+    'State the principle, reagents, steps and wavelength of the 2,4-DNPH assay',
+    'Identify the calculation data and the slide’s MDA wording issue',
+  ],
+  chunks: [
+    {
+      title: 'Vitamin C: forms, properties and why it is dietary',
+      kind: 'classification',
+      paragraphs: [
+        'Vitamin C is L-ascorbic acid, a water-soluble vitamin. The reduced form is ascorbic acid; the oxidised form is dehydroascorbic acid (slides 2–3).',
+        'The slide gives a formula weight of 176.13 g/mol and a melting point of 190–192 °C. It is unstable in oxygen-containing solutions because it is readily oxidised (slide 3).',
+        'The lecture explains that humans cannot synthesise vitamin C because the liver lacks active L-gulonolactone oxidase, so it must come from the diet (slide 4).',
+      ],
+      sourceRefs: vcAssay([2, 3, 4]),
+    },
+    {
+      title: 'Biological roles and deficiency',
+      kind: 'pathway',
+      paragraphs: [
+        'The lecture lists antioxidant activity, collagen manufacture, neurotransmitter biosynthesis, immune function and lowering blood cholesterol among vitamin C roles. It says vitamin C is involved in over 300 biological processes and that complete deficiency causes scurvy (slide 5).',
+        'As an antioxidant, ascorbate neutralises free radicals and pollutants. The slide also describes vitamin C as helping regenerate vitamin E, linking water-soluble ascorbate to protection against lipid peroxidation (slide 6).',
+        'Slides 10–11 illustrate scurvy and furunculosis. Slide 8 is headed “Sources of Vitamin C” and gives the lecture’s adult RDA values, but does not name individual foods on that slide.',
+      ],
+      table: {
+        columns: ['Lecture item', 'What the slide states'],
+        rows: [
+          ['Reduced form', 'Ascorbic acid'],
+          ['Oxidised form', 'Dehydroascorbic acid'],
+          ['Adult RDA in the slide', '90 mg/day for men; 75 mg/day for women'],
+          ['Complete deficiency', 'Scurvy'],
+        ],
+      },
+      notes: [{ kind: 'check', text: 'RDA figures are copied from this lecture slide (18 years and above). NIH ODS lists 90 mg/day for adult men and 75 mg/day for adult women; requirements vary by age, pregnancy, lactation and smoking status.' }],
+      sourceRefs: vcAssay([5, 6, 8, 10, 11]),
+    },
+    {
+      title: 'Clinical claims listed by the lecture',
+      kind: 'clinical',
+      paragraphs: [
+        'The slides list treatment of colds, scurvy, gum disease, acne and other skin infections, bronchitis, Helicobacter pylori stomach ulcers, tuberculosis, dysentery and furunculosis as clinical uses of vitamin C (slide 9).',
+        'The lecture also reports older claims that fruit- and vegetable-rich diets protect against cancer and that increased vitamin C could control breast-cancer metastasis attributed to free-radical damage (slide 7).',
+      ],
+      notes: [{ kind: 'check', text: 'These are claims reported by the lecture, not treatment instructions. The slides provide no dose or supporting clinical evidence. Check current clinical evidence before presenting vitamin C as a treatment; NIH ODS notes that routine supplements do not prevent colds for most people.' }],
+      sourceRefs: vcAssay([7, 9]),
+    },
+    {
+      title: 'Principle of the 2,4-DNPH method',
+      kind: 'pathway',
+      paragraphs: [
+        'The method estimates vitamin C by oxidising ascorbic acid to dehydroascorbic acid. Coupling with 2,4-dinitrophenylhydrazine (2,4-DNPH) produces a red complex whose absorbance is measured spectrophotometrically at 520 nm (slide 12).',
+        'The stated principle first deproteinises the blood plasma with trichloroacetic acid (TCA), then oxidises ascorbic acid to dehydroascorbic acid with 2,4-DNPH in the presence of thiourea (slide 13).',
+      ],
+      steps: [
+        { label: '1. Deproteinise', detail: 'Mix 1 mL plasma with 1 mL ice-cold 10% TCA; shake well.' },
+        { label: '2. Centrifuge', detail: 'Centrifuge at 3,500 rpm for 20 minutes.' },
+        { label: '3. Add DNPH', detail: 'Transfer 0.5 mL supernatant and add 1 mL DNPH reagent; shake well.' },
+        { label: '4. Incubate', detail: 'Incubate for 3 hours at 37 °C.' },
+        { label: '5. Develop colour', detail: 'Add 0.75 mL ice-cold 65% H₂SO₄ after incubation; mix and stand for 10 minutes.' },
+        { label: '6. Read', detail: 'Measure absorbance at 520 nm.' },
+      ],
+      notes: [{ kind: 'check', text: 'Slide 14 says “blood serum”, while the principle on slide 13 specifies plasma. The app preserves both statements here; confirm the correct sample matrix with the course instructor before using the procedure.' }],
+      sourceRefs: vcAssay([12, 13, 14]),
+    },
+    {
+      title: 'Calculations and post-lab questions',
+      kind: 'clinical',
+      paragraphs: [
+        'The post-lab gives a molar extinction coefficient of 4.14 × 10⁴ L mol⁻¹ cm⁻¹. Use the measured absorbance with Beer–Lambert law (A = εlc), then convert the result to mg/L as requested (slide 15).',
+        'The slide asks learners to compare the blood result with its stated RDA values and draw an inference. It provides no absorbance result, path length or patient data, so a numerical concentration or clinical conclusion cannot be calculated from the slide alone.',
+        'The final quiz asks for the reduced form of vitamin C, the assay principle, three functions, why humans cannot synthesise it, and two deficiency diseases (slide 16).',
+      ],
+      notes: [{ kind: 'check', text: 'The last post-lab question switches to “MDA concentration above the upper limit” even though this deck measures vitamin C. This appears to be a copied question; report it to the course instructor rather than silently treating MDA as a vitamin C result.' }],
+      sourceRefs: vcAssay([15, 16]),
+    },
+  ],
+  summary: [
+    'Ascorbic acid is the reduced, dietary form; dehydroascorbic acid is the oxidised form. Humans lack active hepatic L-gulonolactone oxidase.',
+    'The lecture links vitamin C with antioxidant action, vitamin E regeneration, collagen, neurotransmitters, immunity and scurvy prevention.',
+    '2,4-DNPH assay: deproteinise → oxidise/couple → red complex → read at 520 nm.',
+    'Keep the serum/plasma discrepancy and the MDA post-lab wording visible for instructor review.',
+  ],
+};
+
+export const lessons: Draft[] = [lesson1, lesson2, lesson3, lesson4, lesson5, lesson6, lesson7].map((lesson) => ({
   ...lesson,
   ...readingExtras[lesson.id],
   interactive: interactive[lesson.id],

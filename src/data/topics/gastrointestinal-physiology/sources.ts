@@ -10,7 +10,10 @@ import { slides, type ConceptDraft } from '@/data/topics/build';
 
 export const TOPIC_ID = 'gastrointestinal-physiology';
 
-export const ds = (numbers: number[]): SourceReference[] => slides('gi-digestive-system', numbers);
+export const ds = (numbers: number[]): SourceReference[] => [
+  ...slides('gi-digestive-system', numbers),
+  ...slides('gi-digestive-system-telegram-2026-12-04', numbers),
+];
 
 const L = (n: number) => `${TOPIC_ID}-${n}`;
 

@@ -24,6 +24,7 @@ import { slides, type ConceptDraft } from '@/data/topics/build';
 
 export const TOPIC_ID = 'heme-metabolism';
 const SYN = 'heme-haem26';
+const SYN_26A = 'heme-haem26a-2026-12-04';
 const CAT = 'heme-haem-catabolism25c-1';
 
 const SYN_VISUAL = [3, 5, 6, 8, 9, 10, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 29, 30, 36, 37, 40];
@@ -32,6 +33,10 @@ const CAT_VISUAL = [4, 5, 6, 7, 8, 10, 12, 17, 19, 20];
 // syn([13, 14]) → synthesis deck slides 13 and 14.
 export function syn(numbers: number[]): SourceReference[] {
   return slides(SYN, numbers, numbers.filter((n) => SYN_VISUAL.includes(n)));
+}
+
+export function syn26a(numbers: number[]): SourceReference[] {
+  return slides(SYN_26A, numbers);
 }
 
 // cat([3]) → catabolism deck slide 3.

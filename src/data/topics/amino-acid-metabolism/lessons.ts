@@ -496,7 +496,7 @@ const lesson8: Draft = {
   title: 'Sulfur-Containing Amino Acids',
   description: 'Methionine, SAM and the trans-sulfuration pathway to cysteine; homocystinuria and cystathioninuria; and the roles and breakdown of cysteine.',
   xp: 25,
-  sourceRefs: a4([5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]),
+  sourceRefs: [...a4([5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]), ...a4new([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20])],
   objectives: [
     'Name the sulfur-containing amino acids and which are in proteins',
     'Trace methionine to cysteine through SAM and cystathionine',
@@ -564,7 +564,7 @@ const lesson9: Draft = {
   title: 'One-Carbon Metabolism',
   description: 'The three one-carbon carriers — biotin, tetrahydrofolate and SAM — where the one-carbon pool comes from and goes, and what happens when folate metabolism fails.',
   xp: 25,
-  sourceRefs: a4([21, 22, 23, 25, 28, 32, 33, 34, 35, 37, 39, 40]),
+  sourceRefs: [...a4([21, 22, 23, 25, 28, 32, 33, 34, 35, 37, 39, 40]), ...a4new([36, 37, 38, 40, 41, 42, 44, 45, 46, 47])],
   objectives: [
     'Match biotin, THF and SAM to the one-carbon groups they carry',
     'Describe the structure and formation of tetrahydrofolate',
@@ -615,7 +615,8 @@ const lesson9: Draft = {
           ['Reduction of N⁵,N¹⁰-methylene-THF', 'N⁵-Methyl', 'Vitamin B12 → methyl-B12'],
         ],
       },
-      sourceRefs: a4([33, 34, 35, 37]),
+      sourceRefs: [...a4([33, 34, 35, 37]), ...a4new([36, 37, 38, 40])],
+      notes: [{ kind: 'annotation', text: 'The 47-slide copy adds a review prompt on slide 44 (“What are the metabolic roles of folic acid?”) without an answer; slides 45–47 contain no additional legible text. The lesson above supplies the pathway roles from the lecture material.' }],
     },
     {
       title: 'Sulfonamides and folate disorders',
@@ -623,9 +624,9 @@ const lesson9: Draft = {
       paragraphs: [
         'Many bacteria make THF via dihydropteroate; humans lack these enzymes. Sulfonamides competitively bind dihydropteroate synthetase, competing with para-aminobenzoic acid (PABA) — so they are effective antibacterials (AA4 slide 39).',
         'Inborn errors of folate transport and metabolism: hereditary folate malabsorption, glutamate formiminotransferase deficiency, methylenetetrahydrofolate reductase deficiency, methionine synthase reductase deficiency (cblE) and methionine synthase deficiency (cblG) (AA4 slide 39).',
-        'Impaired folate status reduces SAM (hypomethylated DNA, high homocysteine), thymidylate (more uracil in DNA) and purines, decreasing DNA synthesis and cell division — associated with cancer, cardiovascular disease, demyelination, neural tube defects and anaemia (AA4 slide 40).',
+        'Impaired folate status reduces SAM (hypomethylated DNA, high homocysteine), thymidylate (more uracil in DNA) and purines, decreasing DNA synthesis and cell division — associated with cancer, cardiovascular disease, demyelination, neural tube defects and anaemia (AA4 slide 40; slide 42 in the 47-slide copy).',
       ],
-      sourceRefs: a4([39, 40]),
+      sourceRefs: [...a4([39, 40]), ...a4new([41, 42])],
     },
   ],
   summary: [

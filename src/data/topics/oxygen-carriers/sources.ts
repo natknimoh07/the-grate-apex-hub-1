@@ -22,12 +22,17 @@ import { slides, type ConceptDraft } from '@/data/topics/build';
 
 export const TOPIC_ID = 'oxygen-carriers';
 const DECK = 'o2c-oxygen-carriers25';
+const DECK_2026 = 'o2c-oxygen-carriers-2026-12-04';
 
 const VISUAL = [3, 5, 9, 11, 15, 17, 23, 25, 28, 29, 32, 33, 34, 37, 38, 42, 45, 46, 48, 49, 50, 54, 55, 58];
 
 // ref([24, 25]) → deck slides 24 and 25.
 export function ref(numbers: number[]): SourceReference[] {
   return slides(DECK, numbers, numbers.filter((n) => VISUAL.includes(n)));
+}
+
+export function ref2026(numbers: number[]): SourceReference[] {
+  return slides(DECK_2026, numbers);
 }
 
 // leh(172) → Lehninger page 172.

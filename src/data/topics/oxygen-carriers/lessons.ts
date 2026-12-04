@@ -10,7 +10,7 @@
 import { thalassaemiaExtras, thalassaemiaInteractive, thalassaemiaLesson } from '@/data/topics/oxygen-carriers/thalassaemias';
 import type { LessonDraft } from '@/data/topics/build';
 import { interactive, readingExtras } from '@/data/topics/oxygen-carriers/interactive';
-import { leh, ref, type ConceptId } from '@/data/topics/oxygen-carriers/sources';
+import { leh, ref, ref2026, type ConceptId } from '@/data/topics/oxygen-carriers/sources';
 
 type Draft = LessonDraft<ConceptId>;
 
@@ -21,7 +21,7 @@ const lesson1: Draft = {
   title: 'Myoglobin: Roles, Haem Iron and Structure',
   description: 'What the oxygen carriers do, how haem iron binds, and how myoglobin is folded.',
   xp: 25,
-  sourceRefs: ref([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]),
+  sourceRefs: [...ref([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]), ...ref2026([2, 3, 5, 7, 8, 9, 11, 13, 14, 15, 17])],
   objectives: [
     'Describe what myoglobin and haemoglobin bind and what myoglobin is for',
     'Describe the haem iron’s coordination positions and oxidation states',
@@ -103,7 +103,7 @@ const lesson2: Draft = {
   title: 'The Active Site: Histidines, Oxidation and CO',
   description: 'The proximal and distal histidines, why bound haem is not oxidised, why CO binds less, conserved residues.',
   xp: 25,
-  sourceRefs: [...ref([16, 17, 18, 19, 20, 21, 22, 23, 26, 27, 28, 29]), ...leh(162)],
+  sourceRefs: [...ref([16, 17, 18, 19, 20, 21, 22, 23, 26, 27, 28, 29]), ...ref2026([19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30]), ...leh(162)],
   objectives: [
     'Locate the proximal and distal histidines and the oxygen-binding position',
     'Explain why free haem is quickly oxidised and how myoglobin prevents it',
@@ -199,7 +199,7 @@ const lesson3: Draft = {
   title: 'Haemoglobin: Structure, Allostery and Cooperativity',
   description: 'α₂β₂ structure, allosteric regulation, the T ↔ R switch and the oxygen dissociation curve.',
   xp: 30,
-  sourceRefs: ref([24, 25, 30, 31, 32, 33, 34, 35, 36, 37, 38]),
+  sourceRefs: [...ref([24, 25, 30, 31, 32, 33, 34, 35, 36, 37, 38]), ...ref2026([25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38])],
   objectives: [
     'Describe the structure of haemoglobin A',
     'Define an allosteric interaction and list haemoglobin’s regulators',
@@ -289,7 +289,7 @@ const lesson4: Draft = {
   title: 'Oxygen Delivery: Bohr Effect, 2,3-BPG and Fetal Haemoglobin',
   description: 'How pH, CO₂ and 2,3-BPG shift haemoglobin’s affinity — and why fetal haemoglobin binds O₂ more tightly.',
   xp: 30,
-  sourceRefs: [...ref([39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]), ...leh(171, 172)],
+  sourceRefs: [...ref([39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58]), ...ref2026([40, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59]), ...leh(171, 172)],
   objectives: [
     'Explain the Bohr–Haldane effect at the tissues and in the lungs',
     'Explain which residues carry the Bohr protons',

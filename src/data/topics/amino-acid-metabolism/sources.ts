@@ -14,10 +14,20 @@ import { slides, type ConceptDraft } from '@/data/topics/build';
 
 export const TOPIC_ID = 'amino-acid-metabolism';
 
-export const a1 = (numbers: number[]): SourceReference[] => slides('aa-1-amino-acid-metabolism-maa-2024', numbers);
-export const a2 = (numbers: number[]): SourceReference[] => slides('aa-2-fate-of-carbon-skeleton-in-amino-acid-cataboli', numbers);
-export const a3 = (numbers: number[]): SourceReference[] => slides('aa-3-transport-of-ammonia-maa-2024', numbers);
+export const a1 = (numbers: number[]): SourceReference[] => [
+  ...slides('aa-1-amino-acid-metabolism-maa-2024', numbers),
+  ...slides('aa-1-amino-acid-metabolism-telegram-2026-12-04', numbers),
+];
+export const a2 = (numbers: number[]): SourceReference[] => [
+  ...slides('aa-2-fate-of-carbon-skeleton-in-amino-acid-cataboli', numbers),
+  ...slides('aa-2-carbon-skeleton-telegram-2026-12-04', numbers),
+];
+export const a3 = (numbers: number[]): SourceReference[] => [
+  ...slides('aa-3-transport-of-ammonia-maa-2024', numbers),
+  ...slides('aa-3-ammonia-transport-telegram-2026-12-04', numbers),
+];
 export const a4 = (numbers: number[]): SourceReference[] => slides('aa-4-catabolism-of-sulfur-containing-amino-acids-ma', numbers);
+export const a4new = (numbers: number[]): SourceReference[] => slides('aa-4-sulfur-catabolism-telegram-2026-12-04', numbers);
 
 const L = (n: number) => `${TOPIC_ID}-${n}`;
 

@@ -11,7 +11,7 @@
 //   note on CAT slide 2 is an 'annotation'.
 import type { LessonDraft } from '@/data/topics/build';
 import { interactive, readingExtras } from '@/data/topics/heme-metabolism/interactive';
-import { cat, leh, syn, type ConceptId } from '@/data/topics/heme-metabolism/sources';
+import { cat, leh, syn, syn26a, type ConceptId } from '@/data/topics/heme-metabolism/sources';
 
 type Draft = LessonDraft<ConceptId>;
 
@@ -22,7 +22,7 @@ const lesson1: Draft = {
   title: 'Porphyrins and Haem',
   description: 'Where haem is found, the porphin ring, the porphyrin families and protoporphyrin IX.',
   xp: 20,
-  sourceRefs: syn([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
+  sourceRefs: [...syn([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]), ...syn26a([2, 3, 4, 5, 7, 8, 9, 10, 11, 12])],
   objectives: [
     'Name the main haem-containing proteins',
     'Describe the porphin ring: pyrroles, methene bridges, unsaturation',
@@ -125,7 +125,7 @@ const lesson2: Draft = {
   title: 'Haem Synthesis I: ALA to Uroporphyrinogen III',
   description: 'The committed step, porphobilinogen, and how four pyrroles become an asymmetric ring.',
   xp: 25,
-  sourceRefs: [...syn([13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25]), ...leh(855)],
+  sourceRefs: [...syn([13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 24, 25]), ...syn26a([12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]), ...leh(855)],
   objectives: [
     'Describe the first, committed step: glycine + succinyl-CoA → ALA',
     'Name where haem’s nitrogen and carbon atoms come from',
@@ -219,7 +219,7 @@ const lesson3: Draft = {
   title: 'Haem Synthesis II: From Uroporphyrinogen to Haem',
   description: 'The last four steps, the vinyl groups, inserting iron, and the two compartments.',
   xp: 25,
-  sourceRefs: [...syn([23, 24, 25, 40]), ...leh(855)],
+  sourceRefs: [...syn([23, 24, 25, 40]), ...syn26a([23, 24, 25, 26]), ...leh(855)],
   objectives: [
     'Describe the decarboxylation of uroporphyrinogen III',
     'Explain how coproporphyrinogen oxidase makes the two vinyl groups',
@@ -299,7 +299,7 @@ const lesson4: Draft = {
   title: 'Regulating Haem Synthesis',
   description: 'ALA synthase as the control point, liver vs red cells, hemin and globin, and hemin as a drug.',
   xp: 25,
-  sourceRefs: [...syn([24, 26, 27, 28, 29, 30, 31, 32, 39, 40]), ...leh(855)],
+  sourceRefs: [...syn([24, 26, 27, 28, 29, 30, 31, 32, 39, 40]), ...syn26a([26, 27, 28, 29, 30]), ...leh(855)],
   objectives: [
     'Explain why ALA synthase is the control point and how haem regulates it',
     'Contrast haem synthesis in the liver and in developing red cells',
@@ -354,9 +354,12 @@ const lesson4: Draft = {
         'Hemin (trade name Panhematin) is protoporphyrin IX containing ferric iron (haem B) with a chloride ligand. It is given by intravenous infusion and used to manage porphyria attacks, particularly in acute intermittent porphyria (slides 30–32).',
         'It works by providing negative feedback to the haem pathway — just as haem represses ALA synthase — so the toxic precursors stop accumulating (slide 39).',
         'Hematin is similar but has a hydroxide in place of the chloride (the names are sometimes used interchangeably). Hematin is the “X factor” that Haemophilus influenzae needs to grow (slide 32).',
+        'The Haem26A appendix lists hemin’s systematic name as chloro[3,7,12,17-tetramethyl-8,13-divinylporphyrin-2,18-dipropanoato(2−)]iron(III), formula C₃₄H₃₂ClFeN₄O₄ and molecular mass 651.94 g/mol. It gives CAS 16009-13-5, ATC B06AB01, PubChem CID 5318002, ChemSpider 21160444, UNII 743LRP9S7N and ChEMBL1628226 (slides 38–41).',
+        'That appendix also labels the US pregnancy category as C (“risk not ruled out”), says it is prescription-only, and lists intravenous infusion as the route. Its SMILES and InChI fields are shown as “[show]” without the actual strings (slides 38–41).',
       ],
       keyPoints: ['Hemin = ferric protoporphyrin IX + chloride; IV; treats porphyria attacks by feedback repression.'],
-      sourceRefs: syn([30, 31, 32, 39]),
+      notes: [{ kind: 'check', text: 'Haem26A identifies its appendix text as copied from Wikipedia. The pregnancy category is a historical US label; do not use it as current prescribing guidance.' }],
+      sourceRefs: [...syn([30, 31, 32, 39]), ...syn26a([37, 38, 39, 40, 41])],
     },
   ],
   summary: [
@@ -375,7 +378,7 @@ const lesson5: Draft = {
   title: 'Porphyrias and Lead Poisoning',
   description: 'What an enzyme block does, the porphyrias, and how lead disrupts haem synthesis.',
   xp: 30,
-  sourceRefs: [...syn([35, 36, 37, 38, 39, 40, 41, 42]), ...leh(857)],
+  sourceRefs: [...syn([35, 36, 37, 38, 39, 40, 41, 42]), ...syn26a([31, 32, 33, 35, 36, 37, 38, 39, 40, 41]), ...leh(857)],
   objectives: [
     'Predict what an enzyme block does to a pathway',
     'Describe what porphyrias are, how they are inherited, triggered and treated',
