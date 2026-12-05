@@ -332,3 +332,22 @@ describe('reports 2026-11-14 to 2026-12-05: questions the owner left to Claude',
     assert.doesNotMatch(line, /probably the urinary bladder|pic\(/);
   });
 });
+
+describe('bmc questions that pointed at structures the app does not have', () => {
+  const bank = JSON.parse(readFileSync('public/curriculum/bmc.json', 'utf8')).sets.flatMap((set) => set.questions);
+  it('none asks the learner to pick "Structure (a)" … without a picture', () => {
+    for (const q of bank) {
+      if (q.img) continue;
+      assert.ok(!q.o.some((option) => /^Structure \([a-e]\)/.test(option)), `${q.id} still offers structures that are not shown`);
+    }
+  });
+  it('hgo5cg (no correct option) is gone and the rewritten questions keep their keys', () => {
+    const byId = (id) => bank.find((q) => q.id === id);
+    assert.equal(byId('hgo5cg'), undefined);
+    assert.equal(byId('7eo7hq').o[byId('7eo7hq').a], '2-Chloro-2-methylpropane (tertiary)');
+    assert.equal(byId('179tc78').o[byId('179tc78').a], '2-Butanol');
+    assert.equal(byId('1a3hemc').o[byId('1a3hemc').a], '2,5-Diiodophenol');
+    assert.equal(byId('7cjxes').o[byId('7cjxes').a], '4-Bromo-2-chloro-1-nitrobenzene');
+    assert.match(byId('5e2fza').q, /\(CH₃\)₂CHCH₂COOH/);
+  });
+});

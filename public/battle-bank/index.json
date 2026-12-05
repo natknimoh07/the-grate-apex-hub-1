@@ -3110,7 +3110,7 @@
   {
    "id": "bmc",
    "name": "Basic Medical Chemistry",
-   "total": 898,
+   "total": 897,
    "topics": [
     {
      "id": "Acid chlorides",
@@ -3158,7 +3158,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 69
+     "unrated": 68
     },
     {
      "id": "Alkane family",
