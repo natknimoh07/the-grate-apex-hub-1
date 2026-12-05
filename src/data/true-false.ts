@@ -34,6 +34,15 @@ const PLURAL = new Set(['are', 'were', 'have']);
 // A fragment that stops here is waiting for its answer ("…is converted to").
 const OPEN_END = /\b(is|are|was|were|be|by|of|to|in|into|as|at|on|for|from|with|via|the|a|an|called|named|termed|known|include|includes|contains|forms|form|produces|yields|requires|uses|than|between)$/i;
 
+// "…, and from what?", "…and what is it equal to?": two questions in one (reports 2026-11-20 and 2026-12-02).
+const TWO_PART = /\b(and|or) (?:(?:from|in|by|with|to|of|at|for|on) )?(what|which|how|why|where|when|who|whom)\b/i;
+
+/**
+ * A stem that cannot be answered by typing: it asks for two things, or points at options the
+ * learner would not see ("From A–D, choose the sentence…", report 2026-12-01).
+ */
+export const NOT_TYPED_STEM = new RegExp(`${TWO_PART.source}|\\bfrom [A-E]\\s*[–-]\\s*[A-E]\\b|\\b(choose|select|pick) the (sentence|option|word|statement)\\b`, 'i');
+
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 const sentence = (text: string) => {
@@ -71,7 +80,7 @@ export function trueFalseStatement(prompt: string, answer: string): string | nul
   if (!question || !option || option.length > 90 || question.length > 220) return null;
   if (NOT_A_STATEMENT.test(question) || ORDER_WORDS.test(option) || POINTS_AT_OPTIONS.test(option) || /^(true|false|yes|no)$/i.test(option)) return null;
   // Two questions in one ("Who coined X, and from what language…?", "…? I. … II. …"), or an answer that is a clause ("It activates…").
-  if (/\?./.test(question) || /\b(and|or) (what|which|how|why|where|when|who)\b|\bname and\b|\bI\.\s/i.test(question)) return null;
+  if (/\?./.test(question) || /\b(and|or) (what|which|how|why|where|when|who)\b|\bname and\b|\bI\.\s/i.test(question) || TWO_PART.test(question)) return null;
   if (/^(it|they|this|these|that|he|she)\b/i.test(option) || /;|, (which|who|where)\b/.test(option)) return null;
   if (/\ba\. .+\bb\. /i.test(question)) return null;
 

@@ -103,7 +103,7 @@ export const interactive: Record<string, Steps> = {
       'ALA dehydrase (also called ALA dehydratase or PBG synthase) joins two ALA, removing two waters, to make porphobilinogen (PBG) — the first pyrrole. It works in the cytosol and needs zinc.',
     ], { sourceRefs: syn([16, 24]) }),
     ask(
-      fill('c2-04', 'pbg-formation', 'Two molecules of ALA condense to form ____.', ['porphobilinogen', 'PBG'], {
+      fill('c2-04', 'pbg-formation', 'Two molecules of ALA condense to form ____.', ['porphobilinogen', 'PBG', 'porphobilinogen (PBG)', 'PBG (porphobilinogen)', 'one porphobilinogen', 'a porphobilinogen'], {
         explanation: 'Slide 16: ALA dehydrase (PBG synthase) condenses two ALA to porphobilinogen.',
       })
     ),

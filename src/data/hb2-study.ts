@@ -13,7 +13,7 @@ import { markSegments, marksToTags } from '@/data/lesson-marks';
 import { illustrationsFor } from '@/data/illustrations';
 import { chunkFigures, type Lesson, type LessonChunk, type LessonChunkKind, type SubjectId, type Topic } from '@/data/lesson-types';
 import type { Question } from '@/data/questions';
-import { OPEN_WHICH, trueFalseStatement, typedAcceptVariants, wrongIsPartOfAnswer } from '@/data/true-false';
+import { NOT_TYPED_STEM, OPEN_WHICH, trueFalseStatement, typedAcceptVariants, wrongIsPartOfAnswer } from '@/data/true-false';
 
 /** The same shape as an original course (data/legacy-study.ts), marked with its subject. */
 export type LocalCourse = { id: string; name: string; icon: string; desc: string; classId: 'HB2'; semester: 1; gradient: readonly [string, string]; subject: SubjectId };
@@ -205,6 +205,26 @@ function seeded(seed: string) {
 }
 
 const ORDER_WORDS = /\b(all|none|both|neither) of the (above|following)|^all the above|^none of the above/i;
+
+// Other ways of writing a correct typed answer that learners reported (by question id).
+const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
+  // Reported 2026-11-25: "should have been accepted".
+  'free-radicals-and-oxygen-toxicity:s1-4-1': ['reperfusion', 'on reperfusion', 'during reperfusion', 'after reperfusion', 'when reperfusion occurs', 'when blood returns', 'when blood flow is restored', 'when the blood returns', 'when circulation returns', 'when blood flow returns (reperfusion)'],
+  'free-radicals-and-oxygen-toxicity:q1-17': ['short', 'very short half-lives', 'very short half-life', 'a very short half-life', 'short half-lives', 'short half-life', 'extremely short'],
+  // Reported 2026-11-27.
+  'cardiovascular-system-gross:q6-04': ['simple squamous', 'simple squamous epithelium', 'simple squamous (endothelium)', 'the endothelium is simple squamous epithelium'],
+  // Reported 2026-11-30: the sulfonic acid group of taurine.
+  'cholesterol-and-bile-biosynthesis:q5-13': ['SO3H', '-SO3H', '–SO3H', 'sulfonic acid', 'sulphonic acid', 'sulfonate', 'sulphonate', 'sulfonic acid group', 'sulphonic acid group', 'sulfonic acid (–SO₃H)'],
+  // Reported 2026-11-21: the lecture's "Sinoatrial (SA) node".
+  'cardiovascular-physiology:fig-conduction-sa-node': ['SA node', 'sinoatrial node', 'sino-atrial node', 'sinuatrial node', 'SA', 'SAN', 'sinoatrial', 'sinoatrial (SA) node'],
+};
+
+// "Variability, cost and time" and "Variability, cost, and time" are one answer in a matching round.
+const sameAnswer = (a: string, b: string) => {
+  const norm = (text: string) => text.toLowerCase().replace(/[^a-z0-9+\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  return norm(a) === norm(b);
+};
+
 const short = (text: string) => text.length <= 28 && text.split(/\s+/).length <= 4 && !ORDER_WORDS.test(text) && !/^(true|false|yes|no)$/i.test(text);
 
 /**
@@ -223,8 +243,8 @@ export function buildLocalPractice(source: readonly Question[], count: number, s
     if (question.type === 'choice' && question.options.length >= 3 && !question.fixedOrder && !/\bexcept\b|\bnot\b/i.test(question.prompt)) {
       const answer = question.options[question.answer];
       const roll = random();
-      if (roll < 0.15 && short(answer) && !/which of the following/i.test(question.prompt) && !OPEN_WHICH.test(question.prompt) && !question.prompt.includes('____')) {
-        out.push({ ...question, id: `${question.id}:type`, type: 'type', accept: typedAcceptVariants(answer), label: 'Type the answer', reviewEligible: false } as Question);
+      if (roll < 0.15 && short(answer) && !/which of the following/i.test(question.prompt) && !OPEN_WHICH.test(question.prompt) && !NOT_TYPED_STEM.test(question.prompt) && !question.prompt.includes('____')) {
+        out.push({ ...question, id: `${question.id}:type`, type: 'type', accept: [...typedAcceptVariants(answer), ...(EXTRA_TYPED_ANSWERS[question.id] ?? [])], label: 'Type the answer', reviewEligible: false } as Question);
         continue;
       }
       if (roll < 0.3) {
@@ -251,7 +271,7 @@ export function buildLocalPractice(source: readonly Question[], count: number, s
     const group: typeof matchable = [];
     while (group.length < 4 && matchable.length) {
       const next = matchable.shift()!;
-      if (!group.some((item) => item.options[item.answer] === next.options[next.answer])) group.push(next);
+      if (!group.some((item) => sameAnswer(item.options[item.answer], next.options[next.answer]))) group.push(next);
       else out.push(next);
     }
     if (group.length < 4) {

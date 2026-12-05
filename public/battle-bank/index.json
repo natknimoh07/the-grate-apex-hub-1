@@ -4,12 +4,12 @@
   {
    "id": "hb2-anatomy",
    "name": "Anatomy",
-   "total": 3532,
+   "total": 3533,
    "topics": [
     {
      "id": "organology",
      "title": "Organology",
-     "easy": 47,
+     "easy": 48,
      "medium": 3,
      "hard": 0,
      "unrated": 20
@@ -218,7 +218,7 @@
   {
    "id": "hb2-biochemistry",
    "name": "Biochemistry",
-   "total": 4284,
+   "total": 4283,
    "topics": [
     {
      "id": "fatty-acid-biosynthesis",
@@ -231,7 +231,7 @@
     {
      "id": "cholesterol-and-bile-biosynthesis",
      "title": "Cholesterol and Bile Biosynthesis",
-     "easy": 181,
+     "easy": 180,
      "medium": 51,
      "hard": 6,
      "unrated": 0
@@ -3110,7 +3110,7 @@
   {
    "id": "bmc",
    "name": "Basic Medical Chemistry",
-   "total": 900,
+   "total": 897,
    "topics": [
     {
      "id": "Acid chlorides",
@@ -3158,7 +3158,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 69
+     "unrated": 68
     },
     {
      "id": "Alkane family",
@@ -3222,7 +3222,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 35
+     "unrated": 33
     },
     {
      "id": "Alkyne Structure & Properties",
