@@ -47,6 +47,7 @@ export const concepts = {
   // Lesson 5 — Oesophagus and Stomach
   'oesophagus': { lessonId: L(5), name: 'The oesophagus: course, constrictions and sphincters', category: 'core', relevance: 'core', sourceRefs: gi([3, 4, 5, 6, 7]) },
   'stomach': { lessonId: L(5), name: 'The stomach: parts, relations and clinical notes', category: 'core', relevance: 'core', sourceRefs: gi([10, 11, 12, 13, 14]) },
+  'gross-organ-recognition': { lessonId: L(5), name: 'Identify the alimentary canal and accessory digestive organs in an anterior overview', category: 'core', relevance: 'core', sourceRefs: gi([1, 2, 10, 12, 20, 31, 37, 57, 68, 71, 75]) },
   'hiatal-hernia': { lessonId: L(5), name: 'Phrenicoesophageal ligament and hiatal hernia', category: 'clinical', relevance: 'core', sourceRefs: gi([15, 16]) },
 
   // Lesson 6 — The Small Intestine

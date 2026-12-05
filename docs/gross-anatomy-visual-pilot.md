@@ -31,7 +31,7 @@ Existing real dissection photographs are now used as interactive identification 
 
 The figures keep their source credits. Where the specimen has printed labels, the label areas are covered in the test/label modes so the picture can be used for retrieval practice. The visible reading picture remains a study atlas view.
 
-The 11 newly added dissection stations generate **86 image-based identification questions** across the three courses. The broader target-course dissection set currently has 17 interactive photo figures and 143 marked structures; this includes earlier course figures, so it is not 143 additional images.
+The 11 newly added dissection stations generate **86 image-based identification questions** across the three courses. Three already-counted OpenStax diagrams are now also label-and-recall stations: heart valves, the lung tree, and the digestive-organ overview. Together they add **38 marked structures/questions**. The target courses now have 20 interactive figures and 181 marked structures in total (17 photo figures plus the 3 OpenStax diagrams); these are practice counts, not 181 additional images.
 
 The three gross courses now also show **18 distinct OpenStax atlas diagrams in 22 lesson placements** beside the matching reading sections. They cover heart position and wall, valves and coronary vessels, artery structure, the pharynx and larynx, lungs and pleura, abdominal regions, stomach, intestine, gallbladder and pancreas. OpenStax figures already used in the microanatomy or physiology lessons are reused by reference; no duplicate image files were created. These are labeled explanatory diagrams, not gross specimen photographs.
 

@@ -31,6 +31,7 @@ import { figures as upperLimbPictures } from '@/data/figures/pictures/upper-limb
 import { figures as headAndNeckPictures } from '@/data/figures/pictures/head-and-neck';
 import { figures as neuroanatomyPictures } from '@/data/figures/pictures/neuroanatomy';
 import { cadaverFigures } from '@/data/figures/cadaver';
+import { openStaxGrossFigures } from '@/data/figures/openstax-gross';
 import { figureMasks, grownSpotBoxes } from '@/data/figures/covers';
 import type { FigureSpot, LessonFigure } from '@/data/lesson-types';
 
@@ -61,6 +62,8 @@ const lectureFigures: LessonFigure[] = [
   ...neuroanatomyPictures,
   // Real dissection photos (Wikimedia Commons, CC BY-SA 3.0): data/figures/cadaver.ts.
   ...cadaverFigures,
+  // OpenStax atlas diagrams (CC BY 4.0) with covered-label retrieval practice.
+  ...openStaxGrossFigures,
 ];
 
 /** Adds the extra covers (data/figures/covers.ts) so no printed label gives an answer away. */

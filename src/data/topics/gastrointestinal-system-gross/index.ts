@@ -5,6 +5,7 @@
 //   questions.ts   — the quiz bank (with Assertion–Reason questions)
 import { contentTopics } from '@/data/content-catalog';
 import { cadaverPictures } from '@/data/figures/cadaver';
+import { openStaxGrossPictures } from '@/data/figures/openstax-gross';
 import { pictures } from '@/data/figures/pictures/gastrointestinal-system-gross';
 import { buildTopic } from '@/data/topics/build';
 import { lessons } from '@/data/topics/gastrointestinal-system-gross/lessons';
@@ -26,6 +27,6 @@ export const gastrointestinalGross = buildTopic({
   concepts,
   lessons,
   questions,
-  pictures: [...pictures, ...cadaverPictures(TOPIC_ID)],
+  pictures: [...pictures, ...cadaverPictures(TOPIC_ID), ...openStaxGrossPictures(TOPIC_ID)],
   discrepancies,
 });
