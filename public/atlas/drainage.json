@@ -1,0 +1,376 @@
+{
+ "_about": "Lymph drainage for the atlas info card. f = where its lymph comes from, t = where it goes next. Standard textbook pathways; check against your lecture notes.",
+ "_source": "Standard anatomy textbooks (Gray's Anatomy for Students, OpenStax Anatomy and Physiology, CC BY 4.0)",
+ "Occipital nodes": {
+  "f": "Back of the scalp",
+  "t": "Superficial lateral and upper deep cervical nodes"
+ },
+ "Mastoid nodes": {
+  "f": "Scalp behind the ear and the back of the auricle",
+  "t": "Upper deep lateral cervical nodes"
+ },
+ "Pre-auricular nodes": {
+  "f": "Temple, front of the auricle and upper face",
+  "t": "Upper deep lateral cervical nodes"
+ },
+ "Superficial parotid nodes": {
+  "f": "Forehead, lateral scalp, eyelids, cheek and auricle",
+  "t": "Upper deep lateral cervical nodes"
+ },
+ "Intraglandular parotid nodes": {
+  "f": "Parotid gland, eyelids and middle ear",
+  "t": "Upper deep lateral cervical nodes"
+ },
+ "Submental nodes": {
+  "f": "Tip of the tongue, floor of the mouth, central lower lip and chin",
+  "t": "Submandibular nodes and the lower deep cervical nodes"
+ },
+ "Submandibular nodes": {
+  "f": "Cheek, nose, upper lip, sides of the lower lip, gums, teeth, front of the tongue and the submandibular gland",
+  "t": "Upper deep lateral cervical nodes"
+ },
+ "Mandibular node": {
+  "f": "Cheek and lips (facial nodes)",
+  "t": "Submandibular nodes"
+ },
+ "Bucinator node": {
+  "f": "Cheek (facial nodes)",
+  "t": "Submandibular nodes"
+ },
+ "Nasolabial node": {
+  "f": "Nose and upper lip (facial nodes)",
+  "t": "Submandibular nodes"
+ },
+ "Jugulodigastric node": {
+  "f": "Palatine tonsil and the back of the tongue",
+  "t": "Deep cervical chain, then the jugular trunk"
+ },
+ "Palatine tonsil": {
+  "f": "Mouth and oropharynx; its own lymph drains to the jugulodigastric node",
+  "t": "Jugulodigastric node, then the deep cervical chain"
+ },
+ "Retropharyngeal nodes": {
+  "f": "Nasopharynx, auditory tube and upper pharynx",
+  "t": "Deep lateral cervical nodes"
+ },
+ "Thyroid nodes": {
+  "f": "Thyroid gland",
+  "t": "Pretracheal and paratracheal nodes, then the deep cervical nodes"
+ },
+ "Pretracheal nodes": {
+  "f": "Thyroid, larynx below the vocal folds and trachea",
+  "t": "Deep lateral cervical and paratracheal nodes"
+ },
+ "Paratracheal cervical nodes": {
+  "f": "Thyroid, trachea and oesophagus",
+  "t": "Inferior deep lateral cervical nodes"
+ },
+ "Superficial anterior cervical nodes": {
+  "f": "Skin and superficial tissue of the front of the neck",
+  "t": "Inferior deep lateral cervical nodes"
+ },
+ "Superficial lateral cervical nodes": {
+  "f": "Skin of the neck and the area around the ear lobe",
+  "t": "Deep lateral cervical nodes"
+ },
+ "Inferior deep lateral cervical nodes": {
+  "f": "Lower neck and the upper deep nodes",
+  "t": "Jugular trunk, then the thoracic duct (left) or right lymphatic duct"
+ },
+ "Supraclavicular nodes": {
+  "f": "Lower neck; on the left, abdominal lymph via the thoracic duct",
+  "t": "Jugular and subclavian trunks, then the venous angle"
+ },
+ "Supratrochlear nodes": {
+  "f": "Ulnar side of the hand and forearm",
+  "t": "Lateral axillary nodes"
+ },
+ "Cubital nodes": {
+  "f": "Ulnar side of the hand and forearm",
+  "t": "Lateral axillary nodes"
+ },
+ "Brachial nodes": {
+  "f": "Upper limb, along the axillary vein",
+  "t": "Central axillary nodes"
+ },
+ "Lateral axillary nodes": {
+  "f": "Most of the upper limb",
+  "t": "Central axillary nodes"
+ },
+ "Anterior axillary nodes": {
+  "f": "Anterior chest wall and the lateral breast",
+  "t": "Central axillary nodes"
+ },
+ "Posterior axillary nodes": {
+  "f": "Back, scapular region and posterior chest wall",
+  "t": "Central axillary nodes"
+ },
+ "Central axillary nodes": {
+  "f": "Anterior, posterior and lateral axillary nodes",
+  "t": "Apical axillary nodes"
+ },
+ "Apical axillary nodes": {
+  "f": "Central axillary nodes, infraclavicular nodes and the upper breast",
+  "t": "Subclavian trunk, then the right lymphatic or thoracic duct"
+ },
+ "Infraclavicular nodes": {
+  "f": "Deltopectoral area and the cephalic vein territory",
+  "t": "Apical axillary nodes"
+ },
+ "Interpectoral nodes": {
+  "f": "Breast, between pectoralis major and minor",
+  "t": "Apical axillary nodes"
+ },
+ "Parasternal nodes": {
+  "f": "Medial breast, anterior chest wall and upper surface of the liver",
+  "t": "Bronchomediastinal trunk"
+ },
+ "Intercostal nodes": {
+  "f": "Posterior intercostal spaces and the pleura",
+  "t": "Thoracic duct"
+ },
+ "Prepericardial nodes": {
+  "f": "Pericardium and the anterior diaphragm",
+  "t": "Parasternal and brachiocephalic nodes"
+ },
+ "Lateral pericardial nodes": {
+  "f": "Pericardium and the diaphragm",
+  "t": "Brachiocephalic and posterior mediastinal nodes"
+ },
+ "Brachiocephalic nodes": {
+  "f": "Thymus, pericardium, thyroid and anterior mediastinum",
+  "t": "Bronchomediastinal trunk"
+ },
+ "Paratracheal thoracic nodes": {
+  "f": "Trachea, oesophagus and tracheobronchial nodes",
+  "t": "Bronchomediastinal trunk"
+ },
+ "Superior tracheobronchial nodes": {
+  "f": "Lungs and bronchi, trachea",
+  "t": "Paratracheal nodes, then the bronchomediastinal trunk"
+ },
+ "Inferior tracheobronchial nodes": {
+  "f": "Lower lobes, oesophagus and the heart",
+  "t": "Right paratracheal nodes, then the bronchomediastinal trunk"
+ },
+ "Intrapulmonary nodes": {
+  "f": "Lung tissue",
+  "t": "Bronchopulmonary (hilar) nodes"
+ },
+ "Juxta-oesophageal nodes": {
+  "f": "Oesophagus and the posterior mediastinum",
+  "t": "Tracheobronchial nodes and the thoracic duct"
+ },
+ "Node of ligamentum arteriosum": {
+  "f": "Left lung, aortic arch region",
+  "t": "Tracheobronchial nodes"
+ },
+ "Node of arch of azygos vein": {
+  "f": "Right lung and bronchi",
+  "t": "Tracheobronchial nodes"
+ },
+ "Superior diaphragmatic nodes": {
+  "f": "Upper diaphragm and the bare area of the liver",
+  "t": "Parasternal and posterior mediastinal nodes"
+ },
+ "Inferior diaphragmatic nodes": {
+  "f": "Lower surface of the diaphragm",
+  "t": "Lateral aortic and coeliac nodes"
+ },
+ "Left lobe of thymus": {
+  "f": "Thymus",
+  "t": "Brachiocephalic and parasternal nodes"
+ },
+ "Right lobe of thymus": {
+  "f": "Thymus",
+  "t": "Brachiocephalic and parasternal nodes"
+ },
+ "Coeliac nodes": {
+  "f": "Foregut: lower oesophagus, stomach, liver, gallbladder, spleen, pancreas and upper duodenum",
+  "t": "Intestinal trunk, then the cisterna chyli"
+ },
+ "Cystic node": {
+  "f": "Gallbladder",
+  "t": "Hepatic nodes, then the coeliac nodes"
+ },
+ "Right gastric nodes": {
+  "f": "Lesser curvature of the stomach",
+  "t": "Hepatic, then coeliac nodes"
+ },
+ "Right gastro-omental nodes": {
+  "f": "Right part of the greater curvature of the stomach",
+  "t": "Subpyloric nodes, then hepatic and coeliac nodes"
+ },
+ "Splenic nodes": {
+  "f": "Spleen, fundus and left greater curvature of the stomach, tail of the pancreas",
+  "t": "Coeliac nodes"
+ },
+ "Spleen": {
+  "f": "Spleen (its lymph leaves through the splenic nodes)",
+  "t": "Splenic nodes, then coeliac nodes"
+ },
+ "Superior pancreatic nodes": {
+  "f": "Upper pancreas",
+  "t": "Coeliac nodes"
+ },
+ "Inferior pancreatic nodes": {
+  "f": "Lower pancreas",
+  "t": "Superior mesenteric nodes"
+ },
+ "Superior pancreaticoduodenal nodes": {
+  "f": "Upper duodenum and head of the pancreas",
+  "t": "Coeliac nodes"
+ },
+ "Juxta-intestinal mesenteric nodes": {
+  "f": "Jejunum and ileum",
+  "t": "Central superior mesenteric nodes"
+ },
+ "Central superior mesenteric nodes": {
+  "f": "Jejunum, ileum and the right colon",
+  "t": "Intestinal trunk, then the cisterna chyli"
+ },
+ "Ileocolic nodes": {
+  "f": "Terminal ileum, caecum and appendix",
+  "t": "Superior mesenteric nodes"
+ },
+ "Appendicular nodes": {
+  "f": "Appendix",
+  "t": "Ileocolic nodes"
+ },
+ "Precaecal nodes": {
+  "f": "Caecum",
+  "t": "Ileocolic nodes"
+ },
+ "Retrocaecal nodes": {
+  "f": "Caecum and appendix",
+  "t": "Ileocolic nodes"
+ },
+ "Right colic nodes": {
+  "f": "Ascending colon",
+  "t": "Superior mesenteric nodes"
+ },
+ "Middle colic nodes": {
+  "f": "Transverse colon (proximal two thirds)",
+  "t": "Superior mesenteric nodes"
+ },
+ "Paracolic superior mesenteric nodes": {
+  "f": "Colon wall",
+  "t": "Superior mesenteric nodes"
+ },
+ "Left colic nodes": {
+  "f": "Distal transverse colon and descending colon",
+  "t": "Inferior mesenteric nodes"
+ },
+ "Sigmoid nodes": {
+  "f": "Sigmoid colon",
+  "t": "Inferior mesenteric nodes"
+ },
+ "Pre-aortic nodes": {
+  "f": "Gut, via the coeliac, superior and inferior mesenteric nodes",
+  "t": "Intestinal trunk, then the cisterna chyli"
+ },
+ "Lateral aortic nodes": {
+  "f": "Kidneys, suprarenals, testes or ovaries, uterine tubes and the fundus of the uterus; common iliac nodes",
+  "t": "Lumbar trunk, then the cisterna chyli"
+ },
+ "Retro-aortic nodes": {
+  "f": "Posterior abdominal wall",
+  "t": "Lumbar trunk"
+ },
+ "Retrocaval nodes": {
+  "f": "Right posterior abdominal wall and right kidney",
+  "t": "Lumbar trunk"
+ },
+ "Precaval nodes": {
+  "f": "Right posterior abdominal wall",
+  "t": "Lumbar trunk"
+ },
+ "Lateral caval nodes": {
+  "f": "Right kidney, suprarenal and abdominal wall",
+  "t": "Lumbar trunk"
+ },
+ "Intermediate lumbar nodes": {
+  "f": "Posterior abdominal wall",
+  "t": "Lumbar trunk"
+ },
+ "Intermediate common iliac nodes": {
+  "f": "External and internal iliac nodes",
+  "t": "Lateral aortic nodes"
+ },
+ "Lateral common iliac nodes": {
+  "f": "External iliac nodes",
+  "t": "Lateral aortic nodes"
+ },
+ "Medial common iliac nodes": {
+  "f": "Internal iliac and sacral nodes",
+  "t": "Lateral aortic nodes"
+ },
+ "Median sacral nodes": {
+  "f": "Pelvic viscera and the rectum",
+  "t": "Common iliac nodes"
+ },
+ "Lateral sacral nodes": {
+  "f": "Rectum and the posterior pelvic wall",
+  "t": "Internal and common iliac nodes"
+ },
+ "Intermediate external iliac nodes": {
+  "f": "Inguinal nodes, bladder and cervix",
+  "t": "Common iliac nodes"
+ },
+ "Medial external iliac nodes": {
+  "f": "Inguinal nodes, bladder and cervix",
+  "t": "Common iliac nodes"
+ },
+ "Obturator nodes": {
+  "f": "Bladder, prostate or cervix and the medial thigh",
+  "t": "External and internal iliac nodes"
+ },
+ "Inferior epigastric nodes": {
+  "f": "Lower anterior abdominal wall",
+  "t": "External iliac nodes"
+ },
+ "Superior gluteal nodes": {
+  "f": "Gluteal region",
+  "t": "Internal iliac nodes"
+ },
+ "Inferior gluteal nodes": {
+  "f": "Gluteal region and back of the thigh",
+  "t": "Internal iliac nodes"
+ },
+ "Prevesical nodes": {
+  "f": "Front of the bladder",
+  "t": "External iliac nodes"
+ },
+ "Postvesical nodes": {
+  "f": "Back of the bladder",
+  "t": "Internal iliac nodes"
+ },
+ "Lateral vesical nodes": {
+  "f": "Sides of the bladder",
+  "t": "External iliac nodes"
+ },
+ "Pararectal nodes": {
+  "f": "Rectum",
+  "t": "Inferior mesenteric nodes (upper) and internal iliac nodes (lower)"
+ },
+ "Superolateral superficial inguinal nodes": {
+  "f": "Lateral buttock and the abdominal wall below the umbilicus",
+  "t": "Deep inguinal and external iliac nodes"
+ },
+ "Superomedial superficial inguinal nodes": {
+  "f": "Perineum, external genitalia, lower anal canal and fundus of the uterus",
+  "t": "Deep inguinal and external iliac nodes"
+ },
+ "Inferior superficial inguinal nodes": {
+  "f": "Superficial lower limb (great saphenous territory)",
+  "t": "Deep inguinal and external iliac nodes"
+ },
+ "Superficial popliteal nodes": {
+  "f": "Lateral foot and back of the calf (small saphenous territory)",
+  "t": "Deep popliteal nodes"
+ },
+ "Deep popliteal nodes": {
+  "f": "Knee joint, deep leg and superficial popliteal nodes",
+  "t": "Deep inguinal nodes"
+ }
+}

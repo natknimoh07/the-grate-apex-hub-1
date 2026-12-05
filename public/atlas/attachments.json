@@ -4,871 +4,1078 @@
  "Acromial part of deltoid muscle": {
   "o": "Clavicle, acromion and spine of the scapula",
   "i": "Deltoid tuberosity of the humerus",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Abducts the arm from 15° to 90° (the main abductor once supraspinatus has started it)."
  },
  "Clavicular part of deltoid muscle": {
   "o": "Clavicle, acromion and spine of the scapula",
   "i": "Deltoid tuberosity of the humerus",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes and medially rotates the arm."
  },
  "Scapular spinal part of deltoid muscle": {
   "o": "Clavicle, acromion and spine of the scapula",
   "i": "Deltoid tuberosity of the humerus",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Extends and laterally rotates the arm."
  },
  "Supraspinatus muscle": {
   "o": "Supraspinous fossa of the scapula",
-  "i": "Greater tubercle of the humerus"
+  "i": "Greater tubercle of the humerus",
+  "a": "Starts abduction of the arm (first 15°) and holds the humeral head in the glenoid."
  },
  "Infraspinatus muscle": {
   "o": "Infraspinous fossa of the scapula",
-  "i": "Greater tubercle of the humerus"
+  "i": "Greater tubercle of the humerus",
+  "a": "Laterally rotates the arm; steadies the shoulder joint."
  },
  "Teres minor muscle": {
   "o": "Lateral border of the back of the scapula",
-  "i": "Greater tubercle of the humerus"
+  "i": "Greater tubercle of the humerus",
+  "a": "Laterally rotates the arm; steadies the shoulder joint."
  },
  "Subscapularis muscle": {
   "o": "Subscapular fossa of the scapula",
-  "i": "Lesser tubercle of the humerus"
+  "i": "Lesser tubercle of the humerus",
+  "a": "Medially rotates the arm; steadies the humeral head."
  },
  "Teres major muscle": {
   "o": "Back of the scapula",
-  "i": "Intertubercular sulcus of the humerus"
+  "i": "Intertubercular sulcus of the humerus",
+  "a": "Medially rotates, adducts and extends the arm."
  },
  "Latissimus dorsi muscle": {
   "o": "Vertebrae T7-T12 and lumbar vertebrae, ribs 9-12, iliac crest",
-  "i": "Intertubercular sulcus of the humerus"
+  "i": "Intertubercular sulcus of the humerus",
+  "a": "Extends, adducts and medially rotates the arm (climbing, rowing, pulling the body up)."
  },
  "Descending part of trapezius muscle": {
   "o": "Skull and vertebral column",
   "i": "Acromion and spine of the scapula; clavicle",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Elevates the scapula (shrugging) and helps rotate it upward."
  },
  "Transverse part of trapezius muscle": {
   "o": "Skull and vertebral column",
   "i": "Acromion and spine of the scapula; clavicle",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Retracts the scapula (pulls it toward the spine)."
  },
  "Ascending part of trapezius muscle": {
   "o": "Skull and vertebral column",
   "i": "Acromion and spine of the scapula; clavicle",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Depresses the scapula and helps rotate it upward."
  },
  "Rhomboid major muscle": {
   "o": "Vertebrae T2-T5",
-  "i": "Medial border of the scapula"
+  "i": "Medial border of the scapula",
+  "a": "Retracts the scapula and rotates it so the glenoid faces downward."
  },
  "Rhomboid minor muscle": {
   "o": "Vertebrae C7 and T1",
-  "i": "Medial border of the scapula"
+  "i": "Medial border of the scapula",
+  "a": "Retracts the scapula and rotates it so the glenoid faces downward."
  },
  "Serratus anterior muscle": {
   "o": "Slips from ribs 1-8 (sometimes 1-9)",
-  "i": "Front of the vertebral border of the scapula"
+  "i": "Front of the vertebral border of the scapula",
+  "a": "Protracts the scapula and holds it against the chest wall; rotates it upward for raising the arm above 90°."
  },
  "Clavicular head of pectoralis major muscle": {
   "o": "Clavicle, sternum, costal cartilages, external oblique aponeurosis",
   "i": "Greater tubercle of the humerus (lateral lip of the intertubercular sulcus)",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes the arm; helps adduct and medially rotate it."
  },
  "Sternocostal head of pectoralis major muscle": {
   "o": "Clavicle, sternum, costal cartilages, external oblique aponeurosis",
   "i": "Greater tubercle of the humerus (lateral lip of the intertubercular sulcus)",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Adducts and medially rotates the arm; extends the flexed arm."
  },
  "(Abdominal part of pectoralis major muscle)": {
   "o": "Clavicle, sternum, costal cartilages, external oblique aponeurosis",
   "i": "Greater tubercle of the humerus (lateral lip of the intertubercular sulcus)",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Adducts and medially rotates the arm (a variable slip)."
  },
  "Pectoralis minor muscle": {
   "o": "Front of ribs 2-4 or 3-5",
-  "i": "Coracoid process of the scapula"
+  "i": "Coracoid process of the scapula",
+  "a": "Depresses the scapula and draws it forward; raises ribs 3-5 when the scapula is fixed."
  },
  "Long head of biceps brachii": {
   "o": "Supraglenoid tubercle and coracoid process of the scapula",
   "i": "Radial tuberosity",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes the elbow and supinates the forearm; helps flex the shoulder."
  },
  "Short head of biceps brachii": {
   "o": "Supraglenoid tubercle and coracoid process of the scapula",
   "i": "Radial tuberosity",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes the elbow and supinates the forearm; helps flex the shoulder."
  },
  "Brachialis muscle": {
   "o": "Front of the lower humerus",
-  "i": "Coronoid process of the ulna"
+  "i": "Coronoid process of the ulna",
+  "a": "Main flexor of the elbow in every forearm position."
  },
  "Coracobrachialis muscle": {
   "o": "Coracoid process of the scapula",
-  "i": "Medial shaft of the humerus"
+  "i": "Medial shaft of the humerus",
+  "a": "Flexes and adducts the arm."
  },
  "Long head of triceps brachii": {
   "o": "Infraglenoid tubercle of the scapula and back of the humerus",
   "i": "Olecranon of the ulna",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Extends the elbow; extends and adducts the arm."
  },
  "Lateral head of triceps brachii": {
   "o": "Infraglenoid tubercle of the scapula and back of the humerus",
   "i": "Olecranon of the ulna",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Extends the elbow (powerful, against resistance)."
  },
  "Medial head of triceps brachii": {
   "o": "Infraglenoid tubercle of the scapula and back of the humerus",
   "i": "Olecranon of the ulna",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Extends the elbow (the workhorse for weak extension)."
  },
  "Anconeus muscle": {
   "o": "Lateral epicondyle of the humerus",
-  "i": "Lateral side of the olecranon"
+  "i": "Lateral side of the olecranon",
+  "a": "Helps triceps extend the elbow; tenses the elbow joint capsule."
  },
  "Brachioradialis muscle": {
   "o": "Lateral supracondylar ridge of the humerus",
-  "i": "Base of the radial styloid process"
+  "i": "Base of the radial styloid process",
+  "a": "Flexes the elbow, most strongly with the forearm in mid-pronation."
  },
  "Extensor carpi radialis longus": {
   "o": "Lateral supracondylar ridge of the humerus",
-  "i": "Base of metacarpal 2"
+  "i": "Base of metacarpal 2",
+  "a": "Extends and abducts (radially deviates) the wrist."
  },
  "Extensor carpi radialis brevis": {
   "o": "Lateral epicondyle of the humerus",
-  "i": "Base of metacarpal 3"
+  "i": "Base of metacarpal 3",
+  "a": "Extends and abducts the wrist; steadies the wrist when gripping."
  },
  "Supinator": {
   "o": "Lateral epicondyle of the humerus and upper ulna",
-  "i": "Upper radius"
+  "i": "Upper radius",
+  "a": "Supinates the forearm (turns the palm upward)."
  },
  "Extensor digitorum": {
   "o": "Lateral epicondyle of the humerus",
-  "i": "Extensor expansions and distal phalanges of fingers 2-5"
+  "i": "Extensor expansions and distal phalanges of fingers 2-5",
+  "a": "Extends the fingers (digits 2-5) and helps extend the wrist."
  },
  "Extensor digiti minimi": {
   "o": "Lateral epicondyle of the humerus",
-  "i": "Extensor expansion and distal phalanx of the little finger"
+  "i": "Extensor expansion and distal phalanx of the little finger",
+  "a": "Extends the little finger."
  },
  "Humeral head of extensor carpi ulnaris": {
   "o": "Lateral epicondyle of the humerus and the ulna",
   "i": "Base of metacarpal 5",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Extends and adducts (ulnar deviates) the wrist."
  },
  "Ulnar head of extensor carpi ulnaris": {
   "o": "Lateral epicondyle of the humerus and the ulna",
   "i": "Base of metacarpal 5",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Extends and adducts (ulnar deviates) the wrist."
  },
  "Abductor pollicis longus": {
   "o": "Radius, ulna and interosseous membrane",
-  "i": "Base of metacarpal 1 and the trapezium"
+  "i": "Base of metacarpal 1 and the trapezium",
+  "a": "Abducts the thumb and extends it at the carpometacarpal joint; helps abduct the wrist."
  },
  "Extensor pollicis brevis": {
   "o": "Radius, ulna and interosseous membrane",
-  "i": "Base of the thumb proximal phalanx"
+  "i": "Base of the thumb proximal phalanx",
+  "a": "Extends the proximal phalanx of the thumb."
  },
  "Extensor pollicis longus": {
   "o": "Radius, ulna and interosseous membrane",
-  "i": "Base of the thumb distal phalanx"
+  "i": "Base of the thumb distal phalanx",
+  "a": "Extends the distal phalanx of the thumb; helps extend the wrist."
  },
  "Extensor indicis": {
   "o": "Lower ulna and interosseous membrane",
-  "i": "Extensor digitorum tendon of the index finger"
+  "i": "Extensor digitorum tendon of the index finger",
+  "a": "Extends the index finger independently (pointing)."
  },
  "Superficial head of pronator teres": {
   "o": "Medial epicondyle of the humerus and coronoid process of the ulna",
   "i": "Lateral surface of the radius",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Pronates the forearm; helps flex the elbow."
  },
  "Deep head of pronator teres": {
   "o": "Medial epicondyle of the humerus and coronoid process of the ulna",
   "i": "Lateral surface of the radius",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Pronates the forearm; helps flex the elbow."
  },
  "Flexor carpi radialis": {
   "o": "Medial epicondyle of the humerus",
-  "i": "Bases of metacarpals 2 and 3"
+  "i": "Bases of metacarpals 2 and 3",
+  "a": "Flexes and abducts the wrist."
  },
  "Palmaris longus muscle": {
   "o": "Medial epicondyle of the humerus",
-  "i": "Palmar aponeurosis and fascia of the palm"
+  "i": "Palmar aponeurosis and fascia of the palm",
+  "a": "Weakly flexes the wrist and tenses the palmar aponeurosis."
  },
  "Humeral head of flexor carpi ulnaris": {
   "o": "Medial epicondyle of the humerus, olecranon and ulna",
   "i": "Pisiform, hamate and base of metacarpal 5",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes and adducts (ulnar deviates) the wrist."
  },
  "Ulnar head of flexor carpi ulnaris": {
   "o": "Medial epicondyle of the humerus, olecranon and ulna",
   "i": "Pisiform, hamate and base of metacarpal 5",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes and adducts (ulnar deviates) the wrist."
  },
  "Humero-ulnar head of flexor digitorum superficialis": {
   "o": "Medial epicondyle, coronoid process of the ulna and shaft of the radius",
   "i": "Middle phalanges of fingers 2-5",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes the middle phalanges of digits 2-5 (and the wrist)."
  },
  "Radial head of flexor digitorum superficialis": {
   "o": "Medial epicondyle, coronoid process of the ulna and shaft of the radius",
   "i": "Middle phalanges of fingers 2-5",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes the middle phalanges of digits 2-5 (and the wrist)."
  },
  "Flexor digitorum profundus": {
   "o": "Coronoid process, ulna and interosseous membrane",
-  "i": "Distal phalanges of fingers 2-5"
+  "i": "Distal phalanges of fingers 2-5",
+  "a": "Flexes the distal phalanges of digits 2-5 (the only muscle that flexes the DIP joints)."
  },
  "Flexor pollicis longus": {
   "o": "Front of the radius and interosseous membrane",
-  "i": "Distal phalanx of the thumb"
+  "i": "Distal phalanx of the thumb",
+  "a": "Flexes the distal phalanx of the thumb."
  },
  "Pronator quadratus": {
   "o": "Lower front of the ulna",
-  "i": "Lower front of the radius"
+  "i": "Lower front of the radius",
+  "a": "Pronates the forearm; holds the radius and ulna together."
  },
  "Abductor pollicis brevis": {
   "o": "Flexor retinaculum and nearby carpal bones",
-  "i": "Lateral base of the thumb proximal phalanx"
+  "i": "Lateral base of the thumb proximal phalanx",
+  "a": "Abducts the thumb (moves it forward away from the palm)."
  },
  "Opponens pollicis muscle": {
   "o": "Flexor retinaculum and trapezium",
-  "i": "Front of metacarpal 1"
+  "i": "Front of metacarpal 1",
+  "a": "Opposes the thumb: draws the first metacarpal across the palm."
  },
  "Superficial head of flexor pollicis brevis": {
   "o": "Flexor retinaculum and trapezium",
   "i": "Lateral base of the thumb proximal phalanx",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes the thumb at the metacarpophalangeal joint."
  },
  "Deep head of flexor pollicis brevis": {
   "o": "Flexor retinaculum and trapezium",
   "i": "Lateral base of the thumb proximal phalanx",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes the thumb at the metacarpophalangeal joint."
  },
  "Oblique head of adductor pollicis": {
   "o": "Capitate and bases of metacarpals 2-4",
   "i": "Medial base of the thumb proximal phalanx",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Adducts the thumb toward the middle finger (pinch and grip)."
  },
  "Transverse head of adductor pollicis": {
   "o": "Capitate and bases of metacarpals 2-4",
   "i": "Medial base of the thumb proximal phalanx",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Adducts the thumb toward the palm (pinch and grip)."
  },
  "Abductor digiti minimi of hand": {
   "o": "Pisiform",
-  "i": "Medial side of the little finger proximal phalanx"
+  "i": "Medial side of the little finger proximal phalanx",
+  "a": "Abducts the little finger; helps flex its proximal phalanx."
  },
  "Flexor digiti minimi of hand": {
   "o": "Hamate and flexor retinaculum",
-  "i": "Medial side of the little finger proximal phalanx"
+  "i": "Medial side of the little finger proximal phalanx",
+  "a": "Flexes the little finger at the metacarpophalangeal joint."
  },
  "Opponens digiti minimi muscle of hand": {
   "o": "Hamate and flexor retinaculum",
-  "i": "Medial side of metacarpal 5"
+  "i": "Medial side of metacarpal 5",
+  "a": "Draws the fifth metacarpal forward, cupping the palm."
  },
  "Lumbrical muscles of hand": {
   "o": "Tendons of flexor digitorum profundus",
-  "i": "Extensor expansions of fingers 2-5"
+  "i": "Extensor expansions of fingers 2-5",
+  "a": "Flex the metacarpophalangeal joints and extend the interphalangeal joints of digits 2-5."
  },
  "Palmar interossei muscles": {
   "o": "Sides of metacarpals facing metacarpal 3",
-  "i": "Extensor expansion of each finger except finger 3"
+  "i": "Extensor expansion of each finger except finger 3",
+  "a": "Adduct the fingers toward the middle finger (PAD: Palmar ADduct)."
  },
  "Dorsal interossei muscles of hand": {
   "o": "Sides of the metacarpals",
-  "i": "Finger 3 on both sides; extensor expansion of the other fingers"
+  "i": "Finger 3 on both sides; extensor expansion of the other fingers",
+  "a": "Abduct the fingers away from the middle finger (DAB: Dorsal ABduct)."
  },
  "Iliacus muscle": {
   "o": "Iliac fossa, iliac crest and lateral sacrum",
-  "i": "Lesser trochanter of the femur"
+  "i": "Lesser trochanter of the femur",
+  "a": "Flexes the thigh at the hip (with psoas major, as iliopsoas) and stabilises the trunk."
  },
  "Psoas major": {
   "o": "Lumbar vertebrae L1-L5 and T12",
-  "i": "Lesser trochanter of the femur"
+  "i": "Lesser trochanter of the femur",
+  "a": "Flexes the thigh at the hip; flexes the lumbar spine when the thigh is fixed."
  },
  "Gluteus maximus muscle": {
   "o": "Back of the ilium, sacrum and coccyx",
-  "i": "Gluteal tuberosity and iliotibial tract"
+  "i": "Gluteal tuberosity and iliotibial tract",
+  "a": "Extends and laterally rotates the thigh (rising from sitting, climbing stairs, running)."
  },
  "Gluteus medius muscle": {
   "o": "Lateral surface of the ilium",
-  "i": "Greater trochanter of the femur"
+  "i": "Greater trochanter of the femur",
+  "a": "Abducts the thigh and holds the pelvis level when the opposite foot is lifted."
  },
  "Gluteus minimus muscle": {
   "o": "Outer surface of the ilium",
-  "i": "Greater trochanter of the femur"
+  "i": "Greater trochanter of the femur",
+  "a": "Abducts and medially rotates the thigh; helps keep the pelvis level."
  },
  "Piriformis muscle": {
   "o": "Front of the sacrum, lateral part",
-  "i": "Greater trochanter of the femur"
+  "i": "Greater trochanter of the femur",
+  "a": "Laterally rotates the extended thigh and abducts the flexed thigh; steadies the femoral head."
  },
  "Obturator internus": {
   "o": "Inner obturator membrane and greater sciatic notch",
-  "i": "Greater trochanter of the femur"
+  "i": "Greater trochanter of the femur",
+  "a": "Laterally rotates the extended thigh and abducts the flexed thigh."
  },
  "Superior gemellus muscle": {
   "o": "Ischial spine",
-  "i": "Greater trochanter of the femur"
+  "i": "Greater trochanter of the femur",
+  "a": "Laterally rotates the thigh; steadies the femoral head."
  },
  "Inferior gemellus muscle": {
   "o": "Ischial tuberosity",
-  "i": "Greater trochanter of the femur"
+  "i": "Greater trochanter of the femur",
+  "a": "Laterally rotates the thigh; steadies the femoral head."
  },
  "Quadratus femoris muscle": {
   "o": "Ischial tuberosity",
-  "i": "Trochanteric crest of the femur"
+  "i": "Trochanteric crest of the femur",
+  "a": "Laterally rotates the thigh; steadies the femoral head."
  },
  "Obturator externus": {
   "o": "Outer obturator membrane, pubis and ischium",
-  "i": "Trochanteric fossa of the femur"
+  "i": "Trochanteric fossa of the femur",
+  "a": "Laterally rotates the thigh; steadies the femoral head."
  },
  "Pectineus muscle": {
   "o": "Pectineal line of the pubis",
-  "i": "Femur, from the lesser trochanter to the linea aspera"
+  "i": "Femur, from the lesser trochanter to the linea aspera",
+  "a": "Flexes and adducts the thigh."
  },
  "Sartorius muscle": {
   "o": "Anterior superior iliac spine",
-  "i": "Medial upper tibia"
+  "i": "Medial upper tibia",
+  "a": "Flexes, abducts and laterally rotates the thigh and flexes the knee (cross-legged sitting)."
  },
  "Rectus femoris muscle": {
   "o": "Anterior inferior iliac spine and rim of the acetabulum",
-  "i": "Patella and tibial tuberosity"
+  "i": "Patella and tibial tuberosity",
+  "a": "Extends the knee and flexes the thigh (the only quadriceps part that crosses the hip)."
  },
  "Vastus lateralis muscle": {
   "o": "Greater trochanter and linea aspera",
-  "i": "Patella and tibial tuberosity"
+  "i": "Patella and tibial tuberosity",
+  "a": "Extends the knee."
  },
  "Vastus intermedius muscle": {
   "o": "Upper shaft of the femur",
-  "i": "Patella and tibial tuberosity"
+  "i": "Patella and tibial tuberosity",
+  "a": "Extends the knee."
  },
  "Vastus medialis muscle": {
   "o": "Linea aspera and intertrochanteric line",
-  "i": "Patella and tibial tuberosity"
+  "i": "Patella and tibial tuberosity",
+  "a": "Extends the knee; its lowest fibres stop the patella sliding laterally."
  },
  "Adductor longus": {
   "o": "Pubis near the pubic symphysis",
-  "i": "Linea aspera of the femur"
+  "i": "Linea aspera of the femur",
+  "a": "Adducts and flexes the thigh."
  },
  "Adductor brevis": {
   "o": "Body and inferior ramus of the pubis",
-  "i": "Linea aspera of the femur, above adductor longus"
+  "i": "Linea aspera of the femur, above adductor longus",
+  "a": "Adducts the thigh; helps flex it."
  },
  "Gracilis muscle": {
   "o": "Pubic and ischial rami",
-  "i": "Medial tibia"
+  "i": "Medial tibia",
+  "a": "Adducts the thigh, flexes the knee and medially rotates the leg."
  },
  "Semitendinosus muscle": {
   "o": "Ischial tuberosity",
-  "i": "Upper shaft of the tibia"
+  "i": "Upper shaft of the tibia",
+  "a": "Extends the thigh, flexes the knee and medially rotates the flexed leg."
  },
  "Semimembranosus muscle": {
   "o": "Ischial tuberosity",
-  "i": "Medial tibial condyle and lateral femoral condyle"
+  "i": "Medial tibial condyle and lateral femoral condyle",
+  "a": "Extends the thigh, flexes the knee and medially rotates the flexed leg."
  },
  "Long head of biceps femoris": {
   "o": "Ischial tuberosity, linea aspera and lower femur",
   "i": "Head of the fibula and lateral tibial condyle",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Extends the thigh, flexes the knee and laterally rotates the flexed leg."
  },
  "Short head of biceps femoris": {
   "o": "Ischial tuberosity, linea aspera and lower femur",
   "i": "Head of the fibula and lateral tibial condyle",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes the knee and laterally rotates the flexed leg."
  },
  "Lateral head of gastrocnemius": {
   "o": "Medial and lateral femoral condyles",
   "i": "Back of the calcaneus",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Plantarflexes the ankle and helps flex the knee."
  },
  "Medial head of gastrocnemius": {
   "o": "Medial and lateral femoral condyles",
   "i": "Back of the calcaneus",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Plantarflexes the ankle and helps flex the knee."
  },
  "Plantaris muscle": {
   "o": "Back of the femur above the lateral condyle",
-  "i": "Calcaneus or calcaneal tendon"
+  "i": "Calcaneus or calcaneal tendon",
+  "a": "Weakly assists gastrocnemius in plantarflexion and knee flexion (often absent)."
  },
  "Soleus muscle": {
   "o": "Upper tibia and fibula",
-  "i": "Back of the calcaneus"
+  "i": "Back of the calcaneus",
+  "a": "Plantarflexes the ankle; a postural muscle and 'peripheral heart' that pumps venous blood upward."
  },
  "Popliteus muscle": {
   "o": "Lateral femoral condyle and lateral meniscus",
-  "i": "Upper tibia"
+  "i": "Upper tibia",
+  "a": "Unlocks the knee at the start of flexion by laterally rotating the femur on the fixed tibia."
  },
  "Tibialis posterior muscle": {
   "o": "Upper tibia and fibula",
-  "i": "Tarsal bones and metatarsals 2-4"
+  "i": "Tarsal bones and metatarsals 2-4",
+  "a": "Inverts the foot, plantarflexes the ankle and supports the medial arch."
  },
  "Flexor digitorum longus": {
   "o": "Back of the tibia",
-  "i": "Distal phalanges of toes 2-5"
+  "i": "Distal phalanges of toes 2-5",
+  "a": "Flexes the lateral four toes; plantarflexes the ankle and supports the arches."
  },
  "Flexor hallucis longus": {
   "o": "Mid shaft of the fibula",
-  "i": "Distal phalanx of the big toe"
+  "i": "Distal phalanx of the big toe",
+  "a": "Flexes the big toe (push-off in walking); supports the medial arch."
  },
  "Tibialis anterior muscle": {
   "o": "Lateral tibial condyle and upper tibia",
-  "i": "Medial cuneiform and metatarsal 1"
+  "i": "Medial cuneiform and metatarsal 1",
+  "a": "Dorsiflexes the ankle and inverts the foot; supports the medial arch."
  },
  "Extensor hallucis longus": {
   "o": "Anteromedial fibula",
-  "i": "Distal phalanx of the big toe"
+  "i": "Distal phalanx of the big toe",
+  "a": "Extends the big toe and dorsiflexes the ankle."
  },
  "Fibularis longus muscle": {
   "o": "Upper lateral fibula",
-  "i": "Metatarsal 1 and medial cuneiform"
+  "i": "Metatarsal 1 and medial cuneiform",
+  "a": "Everts the foot and plantarflexes the ankle; supports the transverse arch."
  },
  "Fibularis brevis muscle": {
   "o": "Lower shaft of the fibula",
-  "i": "Base of metatarsal 5"
+  "i": "Base of metatarsal 5",
+  "a": "Everts the foot and weakly plantarflexes the ankle."
  },
  "Extensor digitorum brevis": {
   "o": "Calcaneus and extensor retinaculum",
-  "i": "Big toe phalanx and extensor expansions of toes 2-5"
+  "i": "Big toe phalanx and extensor expansions of toes 2-5",
+  "a": "Extends the toes 2-4 at the metatarsophalangeal joints."
  },
  "Extensor hallucis brevis": {
   "o": "Calcaneus and extensor retinaculum",
   "i": "Big toe phalanx and extensor expansions of toes 2-5",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Extends the big toe at the metatarsophalangeal joint."
  },
  "Abductor hallucis": {
   "o": "Calcaneal tuberosity and flexor retinaculum",
-  "i": "Proximal phalanx of the big toe"
+  "i": "Proximal phalanx of the big toe",
+  "a": "Abducts and flexes the big toe; supports the medial arch."
  },
  "Flexor digitorum brevis": {
   "o": "Calcaneal tuberosity",
-  "i": "Middle phalanges of toes 2-4"
+  "i": "Middle phalanges of toes 2-4",
+  "a": "Flexes the middle phalanges of the lateral four toes; supports the arch."
  },
  "Medial head of flexor hallucis brevis": {
   "o": "Lateral cuneiform and cuboid",
   "i": "Proximal phalanx of the big toe",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes the big toe at the metatarsophalangeal joint."
  },
  "Lateral head of flexor hallucis brevis": {
   "o": "Lateral cuneiform and cuboid",
   "i": "Proximal phalanx of the big toe",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Flexes the big toe at the metatarsophalangeal joint."
  },
  "Abductor digiti minimi of foot": {
   "o": "Calcaneal tuberosity",
-  "i": "Proximal phalanx of the little toe"
+  "i": "Proximal phalanx of the little toe",
+  "a": "Abducts and flexes the little toe."
  },
  "Flexor digiti minimi of foot": {
   "o": "Base of metatarsal 5",
-  "i": "Proximal phalanx of the little toe"
+  "i": "Proximal phalanx of the little toe",
+  "a": "Flexes the little toe at the metatarsophalangeal joint."
  },
  "Lumbrical muscles of foot": {
   "o": "Tendons of flexor digitorum longus",
-  "i": "Medial side of the proximal phalanges of toes 2-5"
+  "i": "Medial side of the proximal phalanges of toes 2-5",
+  "a": "Flex the metatarsophalangeal joints and extend the interphalangeal joints of the lateral four toes."
  },
  "Plantar interossei muscles": {
   "o": "Sides of metatarsals facing metatarsal 2",
-  "i": "Extensor expansions of toes 3-5"
+  "i": "Extensor expansions of toes 3-5",
+  "a": "Adduct toes 3-5 toward the second toe and flex the metatarsophalangeal joints."
  },
  "Dorsal interossei muscles of foot": {
   "o": "Sides of the metatarsals",
-  "i": "Toe 2 on both sides; extensor expansions of the other toes"
+  "i": "Toe 2 on both sides; extensor expansions of the other toes",
+  "a": "Abduct toes 2-4 away from the second toe's axis and flex the metatarsophalangeal joints."
  },
  "Oblique head of adductor hallucis": {
   "o": "Bases of metatarsals 2-4 and nearby ligaments",
   "i": "Proximal phalanx of the big toe",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Adducts the big toe and supports the transverse arch."
  },
  "Transverse head of adductor hallucis": {
   "o": "Bases of metatarsals 2-4 and nearby ligaments",
   "i": "Proximal phalanx of the big toe",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Adducts the big toe and supports the transverse arch."
  },
  "Adductor magnus": {
   "o": "Ischial and pubic rami and ischial tuberosity",
-  "i": "Linea aspera and adductor tubercle of the femur"
+  "i": "Linea aspera and adductor tubercle of the femur",
+  "a": "Adducts the thigh; the adductor part flexes it and the hamstring part extends it."
  },
  "Extensor digitorum longus": {
   "o": "Lateral tibial condyle and upper fibula",
-  "i": "Phalanges of toes 2-5"
+  "i": "Phalanges of toes 2-5",
+  "a": "Extends toes 2-5 and dorsiflexes the ankle."
  },
  "Rectus abdominis muscle": {
   "o": "Pubis",
-  "i": "Sternum and ribs 5 and 7"
+  "i": "Sternum and ribs 5 and 7",
+  "a": "Flexes the trunk, compresses the abdomen and stabilises the pelvis."
  },
  "External abdominal oblique muscle": {
   "o": "Ilium and ribs 5-12",
   "i": "Ribs 7-10, linea alba and ilium",
-  "n": "The textbooks give one combined row for both oblique muscles."
+  "n": "The textbooks give one combined row for both oblique muscles.",
+  "a": "Flexes and rotates the trunk to the opposite side; compresses the abdomen."
  },
  "Internal abdominal oblique muscle": {
   "o": "Ilium and ribs 5-12",
   "i": "Ribs 7-10, linea alba and ilium",
-  "n": "The textbooks give one combined row for both oblique muscles."
+  "n": "The textbooks give one combined row for both oblique muscles.",
+  "a": "Flexes and rotates the trunk to the same side; compresses the abdomen."
  },
  "Quadratus lumborum muscle": {
   "o": "Ilium and ribs 5-10",
-  "i": "Rib 12 and vertebrae L1-L4"
+  "i": "Rib 12 and vertebrae L1-L4",
+  "a": "Laterally flexes the trunk, fixes the 12th rib and helps extend the lumbar spine."
  },
  "Sternocleidomastoid muscle": {
   "o": "Sternum and clavicle",
-  "i": "Mastoid process of the temporal bone and occipital bone"
+  "i": "Mastoid process of the temporal bone and occipital bone",
+  "a": "One side tilts the head to its side and turns the face to the opposite side; both flex the neck."
  },
  "Bucinator": {
   "o": "Maxilla, mandible and the pterygomandibular raphe",
-  "i": "Orbicularis oris"
+  "i": "Orbicularis oris",
+  "a": "Presses the cheek against the teeth (chewing, blowing, sucking)."
  },
  "Frontalis muscle": {
   "o": "Epicranial aponeurosis",
-  "i": "Skin of the forehead"
+  "i": "Skin of the forehead",
+  "a": "Raises the eyebrows and wrinkles the forehead."
  },
  "Superficial part of masseter": {
   "o": "Maxillary and zygomatic arches",
   "i": "Mandible",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Elevates and protrudes the mandible (closes the jaw)."
  },
  "Medial pterygoid muscle": {
   "o": "Sphenoid bone and maxilla",
-  "i": "Mandible and temporomandibular joint"
+  "i": "Mandible and temporomandibular joint",
+  "a": "Elevates the mandible and helps protrude it and move it sideways."
  },
  "Mylohyoid muscle": {
   "o": "Mandible",
-  "i": "Hyoid bone and median raphe"
+  "i": "Hyoid bone and median raphe",
+  "a": "Elevates the hyoid and floor of the mouth; depresses the mandible."
  },
  "Anterior belly of digastric muscle": {
   "o": "Mandible and temporal bone",
   "i": "Hyoid bone",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Depresses the mandible (opens the mouth) and raises the hyoid."
  },
  "Posterior belly of digastric muscle": {
   "o": "Mandible and temporal bone",
   "i": "Hyoid bone",
-  "n": "This part is modelled on its own; the text describes the whole muscle."
+  "n": "This part is modelled on its own; the text describes the whole muscle.",
+  "a": "Raises and retracts the hyoid; helps depress the mandible."
  },
  "Genioglossus muscle": {
   "o": "Mandible",
-  "i": "Underside of the tongue and the hyoid bone"
+  "i": "Underside of the tongue and the hyoid bone",
+  "a": "Protrudes the tongue and depresses its centre."
  },
  "Hyoglossus muscle": {
   "o": "Hyoid bone",
-  "i": "Sides of the tongue"
+  "i": "Sides of the tongue",
+  "a": "Depresses and retracts the tongue."
  },
  "Levator palpebrae superioris": {
   "o": "Roof of the orbit (sphenoid bone)",
-  "i": "Skin of the upper eyelid"
+  "i": "Skin of the upper eyelid",
+  "a": "Raises the upper eyelid."
  },
  "Superior rectus muscle": {
   "o": "Common tendinous ring",
-  "i": "Upper surface of the eyeball"
+  "i": "Upper surface of the eyeball",
+  "a": "Elevates the eye, with some adduction and medial rotation."
  },
  "Inferior rectus muscle": {
   "o": "Common tendinous ring",
-  "i": "Lower surface of the eyeball"
+  "i": "Lower surface of the eyeball",
+  "a": "Depresses the eye, with some adduction and lateral rotation."
  },
  "Medial rectus muscle": {
   "o": "Common tendinous ring",
-  "i": "Medial surface of the eyeball"
+  "i": "Medial surface of the eyeball",
+  "a": "Adducts the eye (turns it toward the nose)."
  },
  "Lateral rectus muscle": {
   "o": "Common tendinous ring",
-  "i": "Lateral surface of the eyeball"
+  "i": "Lateral surface of the eyeball",
+  "a": "Abducts the eye (turns it away from the nose)."
  },
  "Superior oblique muscle": {
   "o": "Sphenoid bone",
-  "i": "Eyeball surface between superior and lateral rectus"
+  "i": "Eyeball surface between superior and lateral rectus",
+  "a": "Depresses the adducted eye and rotates it medially (intorsion); abducts the eye."
  },
  "Inferior oblique muscle": {
   "o": "Floor of the orbit (maxilla)",
-  "i": "Eyeball surface between inferior and lateral rectus"
+  "i": "Eyeball surface between inferior and lateral rectus",
+  "a": "Elevates the adducted eye and rotates it laterally (extorsion); abducts the eye."
  },
  "Platysma": {
   "o": "Skin below the clavicle and upper thorax",
   "i": "Mandible and the muscles around the mouth",
-  "n": "From the course lecture notes."
+  "n": "From the course lecture notes.",
+  "a": "Tenses the skin of the neck and depresses the lower lip and mandible."
  },
  "Transversus abdominis muscle": {
   "o": "Inner surfaces of ribs 7-12, thoracolumbar fascia, iliac crest and inguinal ligament",
-  "i": "Linea alba, and the pubic crest through the conjoint tendon"
+  "i": "Linea alba, and the pubic crest through the conjoint tendon",
+  "a": "Compresses the abdominal contents and raises intra-abdominal pressure."
  },
  "Occipitalis muscle": {
   "o": "Lateral two-thirds of the superior nuchal line",
-  "i": "Epicranial aponeurosis"
+  "i": "Epicranial aponeurosis",
+  "a": "Pulls the scalp backward."
  },
  "Temporoparietalis muscle": {
   "o": "Temporal fascia above the ear",
-  "i": "Epicranial aponeurosis (galea)"
+  "i": "Epicranial aponeurosis (galea)",
+  "a": "Tenses the scalp and raises the ear slightly."
  },
  "Nasalis muscle": {
   "o": "Maxilla above the lateral incisor and canine",
-  "i": "Nasal cartilages and the aponeurosis over the bridge of the nose"
+  "i": "Nasal cartilages and the aponeurosis over the bridge of the nose",
+  "a": "Compresses the nostrils (transverse part) and flares them (alar part)."
  },
  "Procerus muscle": {
   "o": "Nasal bone and upper lateral nasal cartilage",
-  "i": "Skin of the lower forehead between the eyebrows"
+  "i": "Skin of the lower forehead between the eyebrows",
+  "a": "Pulls the medial eyebrow down, wrinkling the bridge of the nose."
  },
  "Orbicularis oris muscle": {
   "o": "Maxilla, mandible, buccinator and the modiolus",
-  "i": "Skin and mucous membrane of the lips"
+  "i": "Skin and mucous membrane of the lips",
+  "a": "Closes and purses the lips."
  },
  "Zygomaticus major muscle": {
   "o": "Lateral surface of the zygomatic bone",
-  "i": "Skin and modiolus at the angle of the mouth"
+  "i": "Skin and modiolus at the angle of the mouth",
+  "a": "Draws the corner of the mouth up and back (smiling)."
  },
  "Zygomaticus minor muscle": {
   "o": "Lateral surface of the zygomatic bone (in front of major)",
-  "i": "Muscle and skin of the upper lip"
+  "i": "Muscle and skin of the upper lip",
+  "a": "Raises the upper lip."
  },
  "Risorius muscle": {
   "o": "Parotid fascia and skin over the masseter",
-  "i": "Modiolus at the angle of the mouth"
+  "i": "Modiolus at the angle of the mouth",
+  "a": "Draws the corner of the mouth laterally."
  },
  "Mentalis muscle": {
   "o": "Incisive fossa of the mandible",
-  "i": "Skin of the chin"
+  "i": "Skin of the chin",
+  "a": "Raises and protrudes the lower lip (pouting) and wrinkles the chin."
  },
  "Deep part of masseter": {
   "o": "Medial surface and posterior part of the zygomatic arch",
-  "i": "Upper ramus and coronoid process of the mandible"
+  "i": "Upper ramus and coronoid process of the mandible",
+  "a": "Elevates and retracts the mandible."
  },
  "Inferior head of lateral pterygoid muscle": {
   "o": "Lateral pterygoid plate (inferior head) and greater wing of the sphenoid (superior head)",
-  "i": "Neck of the mandible and the articular disc of the temporomandibular joint"
+  "i": "Neck of the mandible and the articular disc of the temporomandibular joint",
+  "a": "Protrudes and depresses the mandible; opens the mouth."
  },
  "Superior head of lateral pterygoid muscle": {
   "o": "Lateral pterygoid plate (inferior head) and greater wing of the sphenoid (superior head)",
-  "i": "Neck of the mandible and the articular disc of the temporomandibular joint"
+  "i": "Neck of the mandible and the articular disc of the temporomandibular joint",
+  "a": "Pulls the articular disc forward; steadies the joint during closing."
  },
  "Temporalis muscle": {
   "o": "Temporal fossa and temporal fascia",
-  "i": "Coronoid process and anterior border of the ramus of the mandible"
+  "i": "Coronoid process and anterior border of the ramus of the mandible",
+  "a": "Elevates the mandible; the posterior fibres retract it."
  },
  "Palatopharyngeus muscle": {
   "o": "Palatine aponeurosis and hard palate",
-  "i": "Posterior border of the thyroid cartilage and the pharyngeal wall"
+  "i": "Posterior border of the thyroid cartilage and the pharyngeal wall",
+  "a": "Elevates the pharynx and larynx and narrows the oropharyngeal isthmus in swallowing."
  },
  "Stylopharyngeus muscle": {
   "o": "Medial side of the base of the styloid process",
-  "i": "Pharyngeal wall and posterior border of the thyroid cartilage"
+  "i": "Pharyngeal wall and posterior border of the thyroid cartilage",
+  "a": "Elevates the pharynx and larynx in swallowing."
  },
  "Longus colli muscle": {
   "o": "Anterior surfaces of the vertebral bodies C5-T3 and transverse processes C3-C6",
-  "i": "Anterior tubercle of the atlas, bodies of C2-C4 and transverse processes C5-C6"
+  "i": "Anterior tubercle of the atlas, bodies of C2-C4 and transverse processes C5-C6",
+  "a": "Flexes the neck."
  },
  "Longus capitis muscle": {
   "o": "Anterior tubercles of the transverse processes of C3-C6",
-  "i": "Basilar part of the occipital bone"
+  "i": "Basilar part of the occipital bone",
+  "a": "Flexes the head and upper neck."
  },
  "Rectus anterior capitis muscle": {
   "o": "Anterior surface of the lateral mass of the atlas",
-  "i": "Basilar part of the occipital bone, in front of the foramen magnum"
+  "i": "Basilar part of the occipital bone, in front of the foramen magnum",
+  "a": "Flexes the head at the atlanto-occipital joint."
  },
  "Rectus lateralis capitis muscle": {
   "o": "Transverse process of the atlas",
-  "i": "Jugular process of the occipital bone"
+  "i": "Jugular process of the occipital bone",
+  "a": "Bends the head to the same side."
  },
  "Stylohyoid muscle": {
   "o": "Posterior surface of the styloid process",
-  "i": "Body of the hyoid bone near the greater horn"
+  "i": "Body of the hyoid bone near the greater horn",
+  "a": "Draws the hyoid up and back."
  },
  "Geniohyoid muscle": {
   "o": "Inferior mental spine of the mandible",
-  "i": "Anterior surface of the body of the hyoid bone"
+  "i": "Anterior surface of the body of the hyoid bone",
+  "a": "Pulls the hyoid forward and up; depresses the mandible."
  },
  "Sternohyoid muscle": {
   "o": "Posterior manubrium and the medial end of the clavicle",
-  "i": "Inferior border of the body of the hyoid bone"
+  "i": "Inferior border of the body of the hyoid bone",
+  "a": "Depresses the hyoid after swallowing."
  },
  "Sternothyroid muscle": {
   "o": "Posterior manubrium and the first costal cartilage",
-  "i": "Oblique line of the thyroid cartilage"
+  "i": "Oblique line of the thyroid cartilage",
+  "a": "Depresses the larynx."
  },
  "Omohyoid muscle": {
   "o": "Superior border of the scapula near the suprascapular notch",
-  "i": "Body of the hyoid bone, joined by an intermediate tendon"
+  "i": "Body of the hyoid bone, joined by an intermediate tendon",
+  "a": "Depresses and retracts the hyoid; tenses the deep cervical fascia."
  },
  "Thyrohyoid muscle": {
   "o": "Oblique line of the thyroid cartilage",
-  "i": "Greater horn and body of the hyoid bone"
+  "i": "Greater horn and body of the hyoid bone",
+  "a": "Depresses the hyoid or raises the larynx."
  },
  "Oblique part of cricothyroid muscle": {
   "o": "Anterolateral surface of the cricoid cartilage",
-  "i": "Inferior horn and lower border of the thyroid cartilage"
+  "i": "Inferior horn and lower border of the thyroid cartilage",
+  "a": "Tilts the thyroid cartilage forward, tensing and lengthening the vocal cords (raises pitch)."
  },
  "Straight part of cricothyroid muscle": {
   "o": "Anterolateral surface of the cricoid cartilage",
-  "i": "Inferior horn and lower border of the thyroid cartilage"
+  "i": "Inferior horn and lower border of the thyroid cartilage",
+  "a": "Tilts the thyroid cartilage forward, tensing the vocal cords (raises pitch)."
  },
  "External part of thyro-arytenoid muscle": {
   "o": "Inner surface of the thyroid cartilage near the angle",
-  "i": "Muscular process and lateral surface of the arytenoid cartilage"
+  "i": "Muscular process and lateral surface of the arytenoid cartilage",
+  "a": "Relaxes the vocal cords (lowers pitch) and narrows the glottis."
  },
  "Thyro-epiglottic part of thyro-arytenoid muscle": {
   "o": "Inner surface of the thyroid cartilage",
-  "i": "Lateral margin of the epiglottis"
+  "i": "Lateral margin of the epiglottis",
+  "a": "Widens the laryngeal inlet."
  },
  "Ary-epiglottic part of oblique arytenoid muscle": {
   "o": "Posterior surface of the muscular process of the arytenoid",
-  "i": "Apex of the opposite arytenoid, continuing into the aryepiglottic fold"
+  "i": "Apex of the opposite arytenoid, continuing into the aryepiglottic fold",
+  "a": "Narrows the laryngeal inlet like a sphincter in swallowing."
  },
  "Lateral crico-arytenoid muscle": {
   "o": "Upper border of the arch of the cricoid cartilage",
-  "i": "Muscular process of the arytenoid cartilage"
+  "i": "Muscular process of the arytenoid cartilage",
+  "a": "Adducts the vocal cords (closes the glottis)."
  },
  "Posterior crico-arytenoid muscle": {
   "o": "Posterior surface of the cricoid lamina",
-  "i": "Muscular process of the arytenoid cartilage"
+  "i": "Muscular process of the arytenoid cartilage",
+  "a": "Abducts the vocal cords (opens the glottis); the only muscle that opens the airway."
  },
  "External intercostal muscles": {
   "o": "Lower border of the rib above",
-  "i": "Upper border of the rib below"
+  "i": "Upper border of the rib below",
+  "a": "Elevate the ribs in inspiration."
  },
  "Internal intercostal muscles": {
   "o": "Costal groove on the lower border of the rib above",
-  "i": "Upper border of the rib below"
+  "i": "Upper border of the rib below",
+  "a": "Depress the ribs in forced expiration; the interosseous part also helps."
  },
  "Innermost intercostal muscles": {
   "o": "Inner surface of the rib above",
-  "i": "Inner surface of the rib below"
+  "i": "Inner surface of the rib below",
+  "a": "Depress the ribs and support the intercostal space in expiration."
  },
  "Transversus thoracis muscle": {
   "o": "Posterior surface of the lower sternum and xiphoid process",
-  "i": "Inner surfaces of the costal cartilages of ribs 2-6"
+  "i": "Inner surfaces of the costal cartilages of ribs 2-6",
+  "a": "Depresses ribs 2-6 (weak expiration)."
  },
  "Subclavius muscle": {
   "o": "First rib and its costal cartilage",
-  "i": "Subclavian groove on the underside of the clavicle"
+  "i": "Subclavian groove on the underside of the clavicle",
+  "a": "Depresses and steadies the clavicle at the sternoclavicular joint."
  },
  "Serratus posterior superior muscle": {
   "o": "Nuchal ligament and spinous processes of C7-T3",
-  "i": "Upper borders of ribs 2-5"
+  "i": "Upper borders of ribs 2-5",
+  "a": "Elevates the upper ribs (inspiration)."
  },
  "Serratus posterior inferior muscle": {
   "o": "Spinous processes of T11-L2",
-  "i": "Lower borders of ribs 9-12"
+  "i": "Lower borders of ribs 9-12",
+  "a": "Depresses the lower ribs and fixes them during breathing."
  },
  "Pyramidalis muscle": {
   "o": "Pubic crest and the front of the pubic symphysis",
-  "i": "Linea alba"
+  "i": "Linea alba",
+  "a": "Tenses the linea alba."
  },
  "Iliocostalis lumborum muscle": {
   "o": "Sacrum, iliac crest and lumbar spines (erector spinae aponeurosis)",
-  "i": "Angles of the lower six ribs"
+  "i": "Angles of the lower six ribs",
+  "a": "Extends the spine and bends it to the same side."
  },
  "Iliocostalis thoracis muscle": {
   "o": "Angles of the lower six ribs",
-  "i": "Angles of the upper six ribs and the C7 transverse process"
+  "i": "Angles of the upper six ribs and the C7 transverse process",
+  "a": "Extends the spine and keeps the thoracic region upright."
  },
  "Iliocostalis colli muscle": {
   "o": "Angles of ribs 3-6",
-  "i": "Transverse processes of C4-C6"
+  "i": "Transverse processes of C4-C6",
+  "a": "Extends the neck and bends it to the same side."
  },
  "Longissimus thoracis muscle": {
   "o": "Erector spinae aponeurosis and the transverse processes of the lumbar and thoracic vertebrae",
-  "i": "Transverse processes of the thoracic vertebrae and ribs 3-12"
+  "i": "Transverse processes of the thoracic vertebrae and ribs 3-12",
+  "a": "Extends the spine and bends it to the same side."
  },
  "Longissimus colli muscle": {
   "o": "Transverse processes of T1-T5",
-  "i": "Transverse processes of C2-C6"
+  "i": "Transverse processes of C2-C6",
+  "a": "Extends the neck and bends it to the same side."
  },
  "Longissimus capitis muscle": {
   "o": "Transverse processes of T1-T5 and articular processes of C4-C7",
-  "i": "Posterior margin of the mastoid process"
+  "i": "Posterior margin of the mastoid process",
+  "a": "Extends the head and turns the face to the same side."
  },
  "Spinalis thoracis muscle": {
   "o": "Spinous processes of T11-L2",
-  "i": "Spinous processes of T1-T8"
+  "i": "Spinous processes of T1-T8",
+  "a": "Extends the spine."
  },
  "Spinalis capitis muscle": {
   "o": "Spinous processes of the lower cervical and upper thoracic vertebrae",
-  "i": "Occipital bone, with semispinalis capitis"
+  "i": "Occipital bone, with semispinalis capitis",
+  "a": "Extends the head."
  },
  "Spinalis colli muscle": {
   "o": "Nuchal ligament and spinous processes of C7-T2",
-  "i": "Spinous process of the axis (C2)"
+  "i": "Spinous process of the axis (C2)",
+  "a": "Extends the neck."
  },
  "Multifidus lumborum muscle": {
   "o": "Sacrum, posterior superior iliac spine and mamillary processes of L1-L5",
-  "i": "Spinous processes two to four vertebrae above"
+  "i": "Spinous processes two to four vertebrae above",
+  "a": "Stabilises the lumbar vertebrae and extends the spine; rotates it to the opposite side."
  },
  "Multifidus thoracis muscle": {
   "o": "Transverse processes of T1-T12",
-  "i": "Spinous processes two to four vertebrae above"
+  "i": "Spinous processes two to four vertebrae above",
+  "a": "Stabilises the vertebrae and rotates the spine to the opposite side."
  },
  "Multifidus colli muscle": {
   "o": "Articular processes of C4-C7",
-  "i": "Spinous processes of C2-C5"
+  "i": "Spinous processes of C2-C5",
+  "a": "Stabilises the cervical vertebrae and rotates the neck to the opposite side."
  },
  "Semispinalis thoracis muscle": {
   "o": "Transverse processes of T6-T10",
-  "i": "Spinous processes of C6-T4"
+  "i": "Spinous processes of C6-T4",
+  "a": "Extends the thoracic spine and rotates it to the opposite side."
  },
  "Semispinalis colli muscle": {
   "o": "Transverse processes of T1-T6",
-  "i": "Spinous processes of C2-C5"
+  "i": "Spinous processes of C2-C5",
+  "a": "Extends the neck and rotates it to the opposite side."
  },
  "Interspinales colli muscles": {
   "o": "Spinous process of the vertebra below",
-  "i": "Spinous process of the vertebra above"
+  "i": "Spinous process of the vertebra above",
+  "a": "Extend and steady the neck."
  },
  "Interspinales thoracis muscles": {
   "o": "Spinous process of the vertebra below",
-  "i": "Spinous process of the vertebra above"
+  "i": "Spinous process of the vertebra above",
+  "a": "Extend and steady the thoracic spine."
  },
  "Interspinales lumborum muscles": {
   "o": "Spinous process of the vertebra below",
-  "i": "Spinous process of the vertebra above"
+  "i": "Spinous process of the vertebra above",
+  "a": "Extend and steady the lumbar spine."
  },
  "Dorsal parts of lateral intertransversarii lumborum muscles": {
   "o": "Transverse process of the lumbar vertebra below",
-  "i": "Transverse process of the lumbar vertebra above"
+  "i": "Transverse process of the lumbar vertebra above",
+  "a": "Bend the lumbar spine to the same side and steady it."
  },
  "Ventral parts of lateral intertransversarii lumborum muscles": {
   "o": "Transverse process of the lumbar vertebra below",
-  "i": "Transverse process of the lumbar vertebra above"
+  "i": "Transverse process of the lumbar vertebra above",
+  "a": "Bend the lumbar spine to the same side and steady it."
  },
  "Splenius capitis muscle": {
   "o": "Lower half of the nuchal ligament and spinous processes of C7-T3",
-  "i": "Mastoid process and lateral part of the superior nuchal line"
+  "i": "Mastoid process and lateral part of the superior nuchal line",
+  "a": "Extends the head and turns the face to the same side."
  },
  "Splenius colli muscle": {
   "o": "Spinous processes of T3-T6",
-  "i": "Transverse processes of C1-C3"
+  "i": "Transverse processes of C1-C3",
+  "a": "Extends the neck and turns it to the same side."
  },
  "Obliquus inferior capitis muscle": {
   "o": "Spinous process of the axis",
-  "i": "Transverse process of the atlas"
+  "i": "Transverse process of the atlas",
+  "a": "Rotates the atlas, turning the face to the same side."
  },
  "Obliquus superior capitis muscle": {
   "o": "Transverse process of the atlas",
-  "i": "Occipital bone between the nuchal lines"
+  "i": "Occipital bone between the nuchal lines",
+  "a": "Extends the head and bends it to the same side."
  },
  "Rectus posterior major capitis muscle": {
   "o": "Spinous process of the axis",
-  "i": "Lateral part of the inferior nuchal line"
+  "i": "Lateral part of the inferior nuchal line",
+  "a": "Extends the head and turns the face to the same side."
  },
  "Rectus posterior minor capitis muscle": {
   "o": "Posterior tubercle of the atlas",
-  "i": "Medial part of the inferior nuchal line"
+  "i": "Medial part of the inferior nuchal line",
+  "a": "Extends the head."
  },
  "Coccygeus muscle": {
   "o": "Ischial spine and sacrospinous ligament",
-  "i": "Lateral border of the coccyx and lower sacrum"
+  "i": "Lateral border of the coccyx and lower sacrum",
+  "a": "Supports the pelvic floor and flexes the coccyx."
  },
  "Iliococcygeus muscle": {
   "o": "Tendinous arch of levator ani (obturator fascia)",
-  "i": "Anococcygeal body and the coccyx"
+  "i": "Anococcygeal body and the coccyx",
+  "a": "Supports the pelvic viscera as part of levator ani."
  },
  "Pubococcygeus muscle": {
   "o": "Posterior surface of the body of the pubis",
-  "i": "Anococcygeal body, coccyx and perineal body"
+  "i": "Anococcygeal body, coccyx and perineal body",
+  "a": "Supports the pelvic viscera and helps maintain continence as part of levator ani."
  },
  "Pubo-analis muscle": {
   "o": "Posterior surface of the body of the pubis",
-  "i": "Wall of the anal canal, looping behind it with the opposite side"
+  "i": "Wall of the anal canal, looping behind it with the opposite side",
+  "a": "Pulls the anal canal forward, helping to maintain faecal continence."
  },
  "Quadratus plantae muscle": {
   "o": "Medial and lateral surfaces of the calcaneus",
-  "i": "Lateral border of the flexor digitorum longus tendon"
+  "i": "Lateral border of the flexor digitorum longus tendon",
+  "a": "Straightens the pull of flexor digitorum longus so the toes flex directly."
  },
  "(Opponens digiti minimi muscle of foot)": {
   "o": "Long plantar ligament and the cuboid bone",
   "i": "Fifth metatarsal",
-  "n": "Not always present."
+  "n": "Not always present.",
+  "a": "Draws the fifth metatarsal toward the sole (a variable slip)."
  }
 }

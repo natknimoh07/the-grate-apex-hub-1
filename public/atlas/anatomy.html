@@ -437,7 +437,8 @@
     #info.open { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
 
     /* ---------- quiz ---------- */
-    #quizStart { width: 100%; margin-top: 10px; }
+    #quizStart, #casesStart { width: 100%; margin-top: 10px; }
+    #qwhy { margin: 8px 0 0; font-size: 12.5px; line-height: 1.45; opacity: .85; }
 
     #quiz {
       display: none;
@@ -543,6 +544,23 @@
     #clinicalBox[hidden], #info.pin #clinicalBox { display: none; }
     #clinicalBox p { margin: 0; }
     #clinicalBox strong { display: block; margin-bottom: 3px; color: var(--ink); }
+    #embryoBox {
+      margin: 0 0 12px; padding: 9px 11px; border-radius: var(--r-sm); background: var(--well); border: 1px solid var(--line);
+      border-left: 3px solid #9a6ce0; color: var(--ink-2); font-size: 13px; line-height: 1.45;
+    }
+    #embryoBox[hidden], #info.pin #embryoBox { display: none; }
+    #embryoBox p { margin: 0; }
+    #embryoBox strong { display: block; margin-bottom: 3px; color: var(--ink); }
+    #embryoBox small { display: block; margin-top: 5px; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
+    #drainBox {
+      margin: 0 0 12px; padding: 9px 11px; border-radius: var(--r-sm); background: var(--well); border: 1px solid var(--line);
+      border-left: 3px solid #3caa7a; color: var(--ink-2); font-size: 13px; line-height: 1.45;
+    }
+    #drainBox[hidden], #info.pin #drainBox { display: none; }
+    #drainBox p { margin: 0 0 4px; }
+    #drainBox strong { color: var(--ink); }
+    #drainBox > strong { display: block; margin-bottom: 3px; }
+    #drainBox small { display: block; margin-top: 5px; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
     #clinicalBox small { display: block; margin-top: 5px; color: var(--muted); font-size: 11.5px; line-height: 1.4; }
 
     /* ---------- view controls (dock) ---------- */
@@ -1016,6 +1034,7 @@
           <p class="organstatus" style="margin:0">Questions</p>
           <div id="quizLen" class="chips" role="group" aria-label="Number of questions"></div>
           <button id="quizStart" class="btn primary" type="button">Start 10-question quiz</button>
+          <button id="casesStart" class="btn" type="button">Clinical cases: 10 questions</button>
           <p id="quizStatus" class="organstatus" role="status">Name the highlighted structure. Choose a body system, and a region if you want to be tested on just one part of the body.</p>
         </div>
       </section>
@@ -1132,6 +1151,8 @@
     <p id="meta"></p>
     <div id="attachBox" hidden></div>
     <div id="clinicalBox" hidden></div>
+    <div id="embryoBox" hidden></div>
+    <div id="drainBox" hidden></div>
     <div id="supplyBox" hidden>
       <div class="supplyBtns" role="group" aria-label="Nerve and blood supply">
         <button class="btn" type="button" data-supply="nerve" aria-pressed="false"><span class="sdot" style="--c:#f2c230"></span>Nerve supply</button>
@@ -1236,6 +1257,7 @@
       </div>
       <h2 id="qprompt">What is the highlighted structure?</h2>
       <div id="qopts" class="qopts" role="group" aria-label="Answers"></div>
+      <p id="qwhy" hidden></p>
       <div class="qfoot" aria-live="polite">
         <span id="qfeed"></span>
         <button id="qnext" class="btn primary" type="button" hidden>Next</button>
@@ -2599,6 +2621,8 @@ bool inRegion(vec3 p) {
       updateSupplyBox();
       updateAttachBox();
       updateClinicalBox();
+      updateDrainBox();
+      updateEmbryoBox();
       refreshPins();
       post({ type: 'select', name, side, system: s.id, ontology: onto });
     }
@@ -2643,7 +2667,8 @@ bool inRegion(vec3 p) {
         if (selected !== target) return;   // the learner moved on while it loaded
         const e = target && attachData && attachData[target.userData.label.name];
         if (!e) return;
-        for (const [label, text] of [['Origin', e.o], ['Insertion', e.i]]) {
+        for (const [label, text] of [['Origin', e.o], ['Insertion', e.i], ['Action', e.a]]) {
+          if (!text) continue;
           const p = document.createElement('p');
           const b = document.createElement('strong');
           b.textContent = label + ': ';
@@ -2686,6 +2711,68 @@ bool inRegion(vec3 p) {
         const small = document.createElement('small'); small.textContent = 'Summary from standard clinical anatomy; check it against your lecture notes.';
         clinicalBox.append(h, p, small);
         clinicalBox.hidden = false;
+      });
+    }
+
+    /* ---------- embryological origin of the selected structure ---------- */
+    // embryology.json: what a structure develops from (germ layer, somite, pharyngeal arch, bud...), keyed by structure name. Text only.
+    const embryoBox = document.getElementById('embryoBox');
+    let embryoData = null, embryoLoad = null;
+    function loadEmbryo() {
+      if (embryoData) return Promise.resolve(embryoData);
+      if (!embryoLoad) {
+        embryoLoad = fetch(BASE + 'embryology.json').then(r => { if (!r.ok) throw new Error('embryology.json ' + r.status); return r.json(); })
+          .then(d => (embryoData = d)).catch(err => { console.error(err); embryoLoad = null; return null; });
+      }
+      return embryoLoad;
+    }
+    function updateEmbryoBox() {
+      embryoBox.hidden = true;
+      embryoBox.replaceChildren();
+      const target = selected;
+      loadEmbryo().then(() => {
+        if (selected !== target) return;
+        const text = target && embryoData && embryoData[target.userData.label.name];
+        if (!text) return;
+        const h = document.createElement('strong'); h.textContent = 'Embryological origin';
+        const p = document.createElement('p'); p.textContent = text;
+        const small = document.createElement('small'); small.textContent = 'Standard embryology; textbooks differ on some details, so check your lecture notes.';
+        embryoBox.append(h, p, small);
+        embryoBox.hidden = false;
+      });
+    }
+
+    /* ---------- lymph drainage of the selected node ---------- */
+    // drainage.json: where a node group receives lymph from and where it sends it next, keyed by structure name. Text only.
+    const drainBox = document.getElementById('drainBox');
+    let drainData = null, drainLoad = null;
+    function loadDrain() {
+      if (drainData) return Promise.resolve(drainData);
+      if (!drainLoad) {
+        drainLoad = fetch(BASE + 'drainage.json').then(r => { if (!r.ok) throw new Error('drainage.json ' + r.status); return r.json(); })
+          .then(d => (drainData = d)).catch(err => { console.error(err); drainLoad = null; return null; });
+      }
+      return drainLoad;
+    }
+    function updateDrainBox() {
+      drainBox.hidden = true;
+      drainBox.replaceChildren();
+      const target = selected;
+      loadDrain().then(() => {
+        if (selected !== target) return;
+        const e = target && drainData && drainData[target.userData.label.name];
+        if (!e) return;
+        const h = document.createElement('strong'); h.textContent = 'Lymph drainage';
+        drainBox.append(h);
+        for (const [label, text] of [['Receives lymph from', e.f], ['Drains to', e.t]]) {
+          const p = document.createElement('p');
+          const b = document.createElement('strong'); b.textContent = label + ': ';
+          p.append(b, text);
+          drainBox.append(p);
+        }
+        const small = document.createElement('small'); small.textContent = 'Standard textbook pathways; check them against your lecture notes.';
+        drainBox.append(small);
+        drainBox.hidden = false;
       });
     }
 
@@ -3389,10 +3476,12 @@ return (pickSheets ? hits[0] : hits.find(h => !h.object.userData.system.ghost)) 
     const quizIsLimb = () => quiz.reg === 6 || quiz.reg === 7;
     const regionSlug = r => r.label.toLowerCase().replace(/\s+/g, '-');
     const quizById = id => document.getElementById(id);
+    const qWhy = quizById('qwhy'), casesBtn = quizById('casesStart');
     const quizStartBtn = quizById('quizStart'), quizStatus = quizById('quizStatus'), quizSysEl = quizById('quizSys');
     const qOpts = quizById('qopts'), qNext = quizById('qnext'), qFeed = quizById('qfeed');
     const qCount = quizById('qcount'), qScore = quizById('qscore');
     const qPlay = quizById('qplay'), qSummary = quizById('qsummary');
+    const quizCasesLabel = () => { casesBtn.textContent = `Clinical cases: ${Math.min(quiz.length, 48)} questions`; };
     const quizLabel = e => (e.side ? `${e.name} (${e.side.toLowerCase()})` : e.name);
     const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -3441,7 +3530,7 @@ return (pickSheets ? hits[0] : hits.find(h => !h.object.userData.system.ghost)) 
     }
 
     const quizLenEl = quizById('quizLen');
-    const quizStartLabel = () => { quizStartBtn.textContent = `Start ${quiz.length}-question quiz`; };
+    const quizStartLabel = () => { quizStartBtn.textContent = `Start ${quiz.length}-question quiz`; quizCasesLabel(); };
     for (const n of QUIZ_LENGTHS) {
       const b = document.createElement('button');
       b.className = 'chip'; b.type = 'button'; b.textContent = String(n);
@@ -3582,7 +3671,7 @@ return (pickSheets ? hits[0] : hits.find(h => !h.object.userData.system.ghost)) 
       }
     }
     function beginRound() {
-      quiz.qs = quizQuestions(quiz.pool);
+      quiz.qs = quiz.cases ? caseQuestions() : quizQuestions(quiz.pool);
       quiz.i = 0; quiz.score = 0; quiz.missed = [];
       qSummary.hidden = true; qPlay.hidden = false;
       quizById('qxp').textContent = '';
@@ -3594,7 +3683,19 @@ return (pickSheets ? hits[0] : hits.find(h => !h.object.userData.system.ghost)) 
       qCount.textContent = `Question ${quiz.i + 1} of ${quiz.qs.length}`;
       qScore.textContent = `Score ${quiz.score}`;
       qFeed.textContent = '';
+      qWhy.hidden = true;
       qNext.hidden = true;
+      if (q.case) {
+        quizById('qprompt').textContent = q.case.q;
+        qOpts.replaceChildren(...q.options.map(o => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'btn'; b.textContent = o.label; b._opt = o;
+          b.onclick = () => answerQuiz(b, o);
+          return b;
+        }));
+        return;
+      }
+      quizById('qprompt').textContent = 'What is the highlighted structure?';
       qOpts.replaceChildren(...q.options.map(o => {
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'btn'; b.textContent = o.label; b._opt = o;
@@ -3613,9 +3714,13 @@ return (pickSheets ? hits[0] : hits.find(h => !h.object.userData.system.ghost)) 
       quiz.answered = true;
       const q = quiz.qs[quiz.i], ok = opt === q.target;
       for (const b of qOpts.children) { b.disabled = true; if (b._opt === q.target) b.classList.add('right'); }
-      if (!ok) { btn.classList.add('wrong'); quiz.missed.push(q.target.label); } else quiz.score++;
+      if (!ok) { btn.classList.add('wrong'); quiz.missed.push(q.case ? q.case.s : q.target.label); } else quiz.score++;
       qScore.textContent = `Score ${quiz.score}`;
       qFeed.textContent = ok ? 'Correct.' : `Not quite. It is ${q.target.label}.`;
+      if (q.case) {
+        const note = clinicalData && clinicalData[q.case.s];
+        if (note) { qWhy.textContent = q.case.s + ': ' + note; qWhy.hidden = false; }
+      }
       qNext.textContent = quiz.i + 1 < quiz.qs.length ? 'Next' : 'See score';
       qNext.hidden = false;
       qNext.focus({ preventScroll: true });
@@ -3623,12 +3728,13 @@ return (pickSheets ? hits[0] : hits.find(h => !h.object.userData.system.ghost)) 
     function quizNext() {
       if (!quiz.answered) return;
       if (++quiz.i < quiz.qs.length) { showQuestion(); return; }
-      restoreSelection(); selectedParts = []; syncXrayFocus(); resetView();
+      restoreSelection(); selectedParts = []; syncXrayFocus(); if (!quiz.cases) resetView();
       const total = quiz.qs.length;
       quizById('qresult').textContent = `${quiz.score} out of ${total}`;
       quizById('qmissed').textContent = quiz.missed.length ? 'To review: ' + quiz.missed.slice(0, 6).join(', ') + (quiz.missed.length > 6 ? ` and ${quiz.missed.length - 6} more` : '') + '.' : 'No mistakes. Well done.';
       qPlay.hidden = true; qSummary.hidden = false;
       quizById('qxp').textContent = '';
+      if (quiz.cases) { post({ type: 'quiz', system: 'clinical', score: quiz.score, total }); return; }
       const reg = quiz.reg ? REGIONS.find(r => r.id === quiz.reg) : null;
       const part = quizIsLimb() ? limbPartOf(quiz.reg, quiz.part) : null;
       post({ type: 'quiz', system: quiz.sys.id, region: reg ? regionSlug(reg) : undefined, side: quizIsLimb() ? (quiz.side < 0 ? 'right' : 'left') : undefined, part: part ? part.label.toLowerCase() : undefined, score: quiz.score, total });
@@ -3643,7 +3749,41 @@ return (pickSheets ? hits[0] : hits.find(h => !h.object.userData.system.ghost)) 
       quiz.active = false;
       document.body.classList.remove('quizzing');
       quizLeaveScene();
+      quiz.cases = false;
+      quizById('qprompt').textContent = 'What is the highlighted structure?';
     }
+    // Clinical cases: a short patient story, four choices; no model is highlighted. After answering, the structure's note
+    // from clinical.json explains why it matters. cases.json lists the right answer first; the choices are shuffled here.
+    let casesData = null;
+    function caseQuestions() {
+      return shuffle(casesData.slice()).slice(0, quiz.length).map(c => {
+        const options = shuffle(c.o.map((label, i) => ({ label, right: i === 0 })));
+        return { case: c, options, target: options.find(o => o.right) };
+      });
+    }
+    async function startCases() {
+      if (quiz.active || quiz.starting) return;
+      quiz.starting = true; casesBtn.disabled = true;
+      try {
+        if (!casesData) {
+          const r = await fetch(BASE + 'cases.json');
+          if (!r.ok) throw new Error('cases.json ' + r.status);
+          casesData = (await r.json()).cases;
+        }
+        await loadClinical();
+      } catch (err) {
+        console.error(err);
+        quizStatus.textContent = 'Could not load the cases. Check your connection and try again.';
+        return;
+      } finally {
+        quiz.starting = false; casesBtn.disabled = false;
+      }
+      restoreSelection(); selectedParts = [];
+      quiz.cases = true; quiz.active = true;
+      document.body.classList.add('quizzing');
+      beginRound();
+    }
+    casesBtn.addEventListener('click', startCases);
     quizStartBtn.addEventListener('click', startQuiz);
     qNext.addEventListener('click', quizNext);
     quizById('qend').addEventListener('click', endQuiz);
