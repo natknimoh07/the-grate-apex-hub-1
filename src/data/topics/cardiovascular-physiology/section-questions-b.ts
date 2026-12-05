@@ -210,7 +210,7 @@ export const sectionQuestionsB: Q[] = [
     explanation: 'The arterial baroreceptors give reflex bradycardia.',
   }),
   tf({ id: 's6-9-3', conceptId: 'cushing-reflex', statement: 'The rise in BP in Cushing’s reflex restores blood flow to the medulla.', answer: true, explanation: 'Slides 35–36.' }),
-  mcq('s6-9-4', 'cushing-reflex', 'Which of these can raise intracranial pressure enough to trigger it?', 'A blood clot in the skull', ['A sprained ankle', 'A mild cold with a blocked nose', 'Mild dehydration'], {
+  mcq('s6-9-4', 'cushing-reflex', 'Which of these can raise intracranial pressure enough to trigger the Cushing reflex?', 'A blood clot in the skull', ['A sprained ankle', 'A mild cold with a blocked nose', 'Mild dehydration'], {
     explanation: 'Hydrocephalus, tumours, a blood clot.',
   }),
   mcq('s6-9-5', 'cushing-reflex', 'What does raised intracranial pressure do to blood flow to the VMC?', 'Reduces it', ['Increases it', 'Has no effect', 'Reverses it'], {

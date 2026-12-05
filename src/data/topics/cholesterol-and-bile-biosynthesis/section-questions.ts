@@ -59,7 +59,7 @@ export const sectionQuestions: Q[] = [
   mcq('s1-4-2', 'synthesis-sites', 'Which of these is NOT named as a site with a high rate of cholesterol synthesis?', 'The skeletal muscles', ['The intestines', 'The adrenal glands', 'The reproductive organs'], {
     explanation: 'The lecture names the intestines, adrenal glands and reproductive organs.',
   }),
-  tf({ id: 's1-4-3', conceptId: 'synthesis-sites', statement: 'The liver makes most of the body’s daily cholesterol.', answer: false, explanation: 'About 20% of daily production is in the liver; the intestines, adrenals and reproductive organs also make a lot.' }),
+  tf({ id: 's1-4-3', conceptId: 'synthesis-sites', statement: 'The lecture says the liver accounts for about 20% of the body’s daily cholesterol production.', answer: true, explanation: 'The lecture gives about 20% for the liver, with the intestines, adrenals and reproductive organs also making a lot. Other sources give the liver a larger share, so check the figure your lecturer expects.' }),
   mcq('s1-4-4', 'synthesis-sites', 'In animal tissue, cholesterol is synthesised from which acid?', 'Acetic acid', ['Citric acid', 'Lactic acid', 'Malonic acid'], {
     explanation: 'Cholesterol is synthesised in animal tissue from acetic acid.',
   }),
@@ -104,7 +104,6 @@ export const sectionQuestions: Q[] = [
   mcq('s2-1-2', 'five-stages', 'What is the product of stage 1?', 'HMG-CoA', ['Mevalonate', 'Squalene', 'Lanosterol'], {
     explanation: 'Stage 1: acetyl-CoAs → HMG-CoA (3-hydroxy-3-methylglutaryl-CoA).',
   }),
-  tf({ id: 's2-1-3', conceptId: 'five-stages', statement: 'Lesson 2 covers stages 1 and 2; Lesson 3 covers stages 3 to 5.', answer: true, explanation: 'This lesson takes the pathway as far as mevalonate.' }),
   mcq('s2-1-4', 'five-stages', 'How many stages does the lecture divide cholesterol synthesis into?', 'Five', ['Three', 'Four', 'Seven'], {
     explanation: 'Slide 7 lists five stages, from acetyl-CoA to cholesterol.',
   }),

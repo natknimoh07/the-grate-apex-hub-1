@@ -305,8 +305,8 @@ const lesson3: Q[] = [
     explanation: 'Lehninger (pp. 818–819): each IPP adds five carbons — geranyl pyrophosphate has 10, farnesyl pyrophosphate 15; two farnesyl units give squalene (30).',
     difficulty: 'intermediate',
   }),
-  mcq('q3-13', 'squalene-to-cholesterol', 'Which molecule is the immediate precursor of lanosterol?', 'Squalene', ['Farnesyl pyrophosphate', 'Cholesterol', 'Mevalonate'], {
-    explanation: 'Slide 12: squalene → lanosterol → cholesterol.',
+  mcq('q3-13', 'squalene-to-cholesterol', 'Which molecule is the precursor that is first oxidised to its 2,3-epoxide and then cyclised to lanosterol?', 'Squalene', ['Farnesyl pyrophosphate', 'Cholesterol', 'Mevalonate'], {
+    explanation: 'Slide 12: squalene → lanosterol → cholesterol. Squalene is first oxidised to squalene 2,3-epoxide (2,3-oxidosqualene), which the cyclase closes into lanosterol.',
   }),
   mcq('q3-14', 'squalene-to-cholesterol', 'Which comes directly AFTER farnesyl pyrophosphate on the way to cholesterol?', 'Squalene', ['Lanosterol', 'Geranyl pyrophosphate', 'Mevalonate'], {
     explanation: 'Slide 12: farnesyl pyrophosphate → squalene.',

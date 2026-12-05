@@ -1,7 +1,7 @@
 // Pure helpers for the original app's lessons and questions (no React Native,
 // no Firebase), so the tests can check them. Used by data/legacy-study.ts.
 import type { Question } from '@/data/questions';
-import { OPEN_WHICH, trueFalseStatement, typedAcceptVariants, wrongIsPartOfAnswer } from '@/data/true-false';
+import { NOT_TYPED_STEM, OPEN_WHICH, trueFalseStatement, typedAcceptVariants, wrongIsPartOfAnswer } from '@/data/true-false';
 
 // Other correct answers a learner reported (by question id), e.g. the calculated value behind a rounded answer.
 const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
@@ -10,6 +10,10 @@ const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
   // Reported 2026-11-05: the answer is the prefix n- (normal); "n", "n-" and "normal" mean the same.
   'legacy:bmc:alk17': ['n-', 'n', 'normal', 'n- normal', 'n-normal'],
   // Reported 2026-11-05: CH3Cl is chloromethane (methyl chloride) and HCl is hydrogen chloride.
+  // Reported 2026-11-23: UV light is the sunlight the lecture names as the largest energy source for prebiotic synthesis.
+  'legacy:biolchem:bcev15': ['UV light', 'ultraviolet light', 'ultraviolet radiation', 'the sun', 'solar energy', 'solar radiation', 'sun', 'sun light'],
+  // Reported 2026-11-24: the same answer written with ; / spaces or without the dashes.
+  'legacy:bmc:rn4v3k': ['1,2, 1,3 and 1,4', '1,2; 1,3; 1,4', '1,2 1,3 1,4', '1,2- 1,3- 1,4-', '1,2-; 1,3-; 1,4-', '1,2, 1,3, 1,4', '1,2-, 1,3-, 1,4-', '1,2-, 1,3- and 1,4-', '1,2 / 1,3 / 1,4', '1,2-/1,3-/1,4-', 'ortho 1,2 meta 1,3 para 1,4', 'ortho 1,2-, meta 1,3-, para 1,4-'],
   'legacy:bmc:alk25': ['CH3Cl', 'CH3Cl + HCl', 'CH3Cl and hydrogen chloride', 'chloromethane and HCl', 'chloromethane and hydrogen chloride', 'methyl chloride and HCl', 'methyl chloride and hydrogen chloride', 'chloromethane', 'methyl chloride'],
 };
 
@@ -112,6 +116,12 @@ export function toQuestion(q: BankQuestion, base: Base): Question {
   return { ...common, type: 'choice', options, answer: q.a, fixedOrder: trueFalse || letters || options.some((option) => ORDER_WORDS.test(option)) };
 }
 
+// "Variability, cost and time" and "Variability, cost, and time" are one answer (report 2026-11-20: a correct match was marked wrong).
+const sameAnswer = (a: string, b: string) => {
+  const norm = (text: string) => text.toLowerCase().replace(/[^a-z0-9+\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  return norm(a) === norm(b);
+};
+
 const short = (text: string) => text.length <= 28 && text.split(/\s+/).length <= 4 && !ORDER_WORDS.test(text) && !/^(true|false|yes|no)$/i.test(text);
 
 /**
@@ -132,7 +142,7 @@ export function buildPractice(source: readonly (BankQuestion & { setName?: strin
     // A question about a picture is asked as written (a matching round or typed answer would drop the picture).
     if (original.type === 'choice' && !q.img && q.o.length >= 3 &&!/\bexcept\b|\bnot\b/i.test(q.q)) {
       const answer = plainText(q.o[q.a]);
-      if (roll < 0.15 && short(answer) && !/which of the following/i.test(q.q) && !OPEN_WHICH.test(q.q)) {
+      if (roll < 0.15 && short(answer) && !/which of the following/i.test(q.q) && !OPEN_WHICH.test(q.q) && !NOT_TYPED_STEM.test(q.q)) {
         out.push({ ...original, id: `${original.id}:type`, type: 'type', accept: [...typedAcceptVariants(answer), ...(EXTRA_TYPED_ANSWERS[original.id] ?? [])], label: 'Type the answer' } as Question);
         continue;
       }
@@ -160,7 +170,7 @@ export function buildPractice(source: readonly (BankQuestion & { setName?: strin
     const group: typeof matchable = [];
     while (group.length < 4 && matchable.length) {
       const next = matchable.shift()!;
-      if (!group.some((item) => plainText(item.o[item.a]) === plainText(next.o[next.a]))) group.push(next);
+      if (!group.some((item) => sameAnswer(plainText(item.o[item.a]), plainText(next.o[next.a])))) group.push(next);
       else out.push(toQuestion(next, { ...base, concept: next.t || 'General' }));
     }
     if (group.length < 4) {

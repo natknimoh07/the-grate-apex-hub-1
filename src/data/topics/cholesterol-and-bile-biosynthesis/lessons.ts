@@ -85,7 +85,7 @@ const lesson1: Draft = {
       notes: [
         {
           kind: 'check',
-          text: 'The lecture gives “about 20%” as the liver’s share. Lehninger says only that “much of the cholesterol synthesis in vertebrates takes place in the liver” (p. 820), with no figure. Confirm the expected figure with your lecturer — it is not quizzed here.',
+          text: 'The lecture gives “about 20%” as the liver’s share. Lehninger says only that “much of the cholesterol synthesis in vertebrates takes place in the liver” (p. 820), with no figure. Confirm the expected figure with your lecturer — the quiz only asks what the lecture says.',
         },
       ],
     },

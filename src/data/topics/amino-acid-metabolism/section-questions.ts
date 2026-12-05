@@ -273,7 +273,7 @@ export const sectionQuestions: Q[] = [
   mcq('s5-4-4', 'histidine-serine', 'How many steps make serine from 3-phosphoglycerate?', 'Three', ['One', 'Two', 'Seven'], {
     explanation: 'Dehydrogenase, transaminase, phosphatase.',
   }),
-  mcq('s5-4-5', 'histidine-serine', 'Which molecules are made using glycine?', 'Haem, porphyrins and purines', ['Cholesterol and bile acids', 'Fatty acids and glycerol', 'Glycogen and starch in cells'], {
+  mcq('s5-4-5', 'histidine-serine', 'Which molecules are made using glycine?', 'Haem, porphyrins and purines', ['Cholesterol and steroid hormones', 'Fatty acids and glycerol', 'Glycogen and starch in cells'], {
     explanation: 'Glycine is used for haem, porphyrins and purines.',
   }),
 

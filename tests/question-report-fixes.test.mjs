@@ -242,3 +242,72 @@ describe('report 2026-11-13: bmc statement keys, organology q4-11, ejection frac
     assert.ok(matchedWithout > 0, 'no matching round was made even without pictures: the test needs other questions');
   });
 });
+
+describe('reports 2026-11-14 to 2026-12-05', () => {
+  const bank = (course) => JSON.parse(readFileSync(`public/curriculum/${course}.json`, 'utf8')).sets.flatMap((set) => set.questions);
+  const get = (course, id) => {
+    const q = bank(course).find((item) => item.id === id);
+    assert.ok(q, `${course}:${id} is missing`);
+    return q;
+  };
+  it('Excel questions keyed to the option their own explanation describes', () => {
+    assert.match(get('compapp', '1f6qnmg').o[get('compapp', '1f6qnmg').a], /New blank cells are inserted and existing cells move down/);
+    assert.equal(get('compapp', 'nhexzu').o[get('compapp', 'nhexzu').a], 'The step size between values');
+    assert.match(get('compapp', '1qrv6gy').o[get('compapp', '1qrv6gy').a], /across Sheet1, Sheet2, Sheet3 and Sheet4/);
+  });
+  it('stems that depended on a missing picture, cell or earlier question now stand alone', () => {
+    assert.match(get('compapp', '1qwyup8').q, /entered in cell F4/);
+    assert.match(get('commskills', '1rl71tl').q, /the word "tomorrow"/);
+    assert.match(get('bmc', '1lgyj3d').q, /\(CH₃\)₂CHCH₂F/);
+    for (const id of ['stds02', 'stds03']) assert.match(get('stats', id).q, /118, 120, 122, 125, 130, 130, 140/);
+    assert.match(get('stats', 'stcd15').q, /4th side effect/);
+    assert.doesNotMatch(get('stats', 'stds03').q, /same seven/);
+  });
+  it('the grouped mode of the heart-rate table is 68.25, i.e. 68.3', () => {
+    const q = get('stats', '116avf3');
+    assert.equal(q.ans, '68.3');
+    assert.ok(64.5 + ((14 - 8) / (2 * 14 - 8 - 12)) * 5 === 68.25);
+  });
+  it('statement-set keys follow the chemistry: 1usdcsh has one true statement, qv01bu two', () => {
+    const a = get('bmc', '1usdcsh');
+    assert.equal(a.o[a.a], 'Only one of the statements is true');
+    const b = get('bmc', 'qv01bu');
+    assert.equal(b.o[b.a], 'Two of the three statements are true');
+    assert.match(b.e, /^Statements \(1\) and \(3\) are true/);
+  });
+  it('a two-part question is never turned into a true/false statement or a typed answer', async () => {
+    const { trueFalseStatement, NOT_TYPED_STEM } = await import('@/data/true-false');
+    assert.equal(trueFalseStatement('Who first isolated benzene, and from what?', 'Michael Faraday, from coal gas'), null);
+    assert.ok(NOT_TYPED_STEM.test('What does the symbol µm stand for, and what is it equal to in metres?'));
+    assert.ok(NOT_TYPED_STEM.test('From A–D, choose the sentence that has the functional pattern: SVC'));
+    assert.ok(!NOT_TYPED_STEM.test('Which reagent turns 2-butyne into cis-2-butene?'));
+  });
+  it('a matching round never holds the same answer twice, however it is punctuated', () => {
+    const rows = ['Variability, cost and time', 'Variability, cost, and time', 'Outliers', 'Statistical ethics', 'Bar chart', 'Pie chart', 'Ogive', 'Polygon'];
+    const source = rows.map((answer, i) => ({ id: `m${i}`, q: `Question number ${i}?`, o: [answer, `x${i}a`, `x${i}b`, `x${i}c`], a: 0, e: '', t: 'T' }));
+    for (let i = 0; i < 400; i++) {
+      for (const q of buildPractice(source, { course: 'stats' }, 8, `seed-${i}`)) {
+        if (q.type !== 'match') continue;
+        const norm = q.pairs.map((pair) => pair.right.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim());
+        assert.equal(new Set(norm).size, norm.length, `seed-${i}: a matching round has near-identical answers`);
+      }
+    }
+  });
+  it('learners’ other correct typed answers are accepted', () => {
+    const src = readFileSync('src/data/legacy-questions.ts', 'utf8');
+    for (const id of ['legacy:biolchem:bcev15', 'legacy:bmc:rn4v3k']) assert.ok(src.includes(`'${id}'`), `${id} has no extra typed answers`);
+    const hb2 = readFileSync('src/data/hb2-study.ts', 'utf8');
+    for (const id of ['free-radicals-and-oxygen-toxicity:s1-4-1', 'free-radicals-and-oxygen-toxicity:q1-17', 'cardiovascular-system-gross:q6-04', 'cholesterol-and-bile-biosynthesis:q5-13', 'cardiovascular-physiology:fig-conduction-sa-node']) assert.ok(hb2.includes(`'${id}'`), `${id} has no extra typed answers`);
+  });
+  it('topic questions: Cushing reflex named, glycine distractor fixed, squalene precursor, no course-map question', () => {
+    const read = (path) => readFileSync(path, 'utf8');
+    assert.match(read('src/data/topics/cardiovascular-physiology/section-questions-b.ts'), /trigger the Cushing reflex\?/);
+    const aa = read('src/data/topics/amino-acid-metabolism/section-questions.ts').split('\n').find((l) => l.includes("'s5-4-5'"));
+    assert.doesNotMatch(aa, /Cholesterol and bile acids/);
+    const chol = read('src/data/topics/cholesterol-and-bile-biosynthesis/questions.ts').split('\n').find((l) => l.includes("'q3-13'"));
+    assert.doesNotMatch(chol, /immediate precursor/);
+    const sec = read('src/data/topics/cholesterol-and-bile-biosynthesis/section-questions.ts');
+    assert.doesNotMatch(sec, /id: 's2-1-3'/);
+    assert.match(sec, /The lecture says the liver accounts for about 20%/);
+  });
+});
