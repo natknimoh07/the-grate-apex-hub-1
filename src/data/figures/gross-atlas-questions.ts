@@ -1,0 +1,105 @@
+import { grossAtlasImages, type GrossAtlasImage } from '@/data/figures/gross-atlas-manifest';
+import { mcq, type QuestionDraft } from '@/data/topics/build';
+
+type GrossSystem = GrossAtlasImage['system'];
+
+/**
+ * Atlas reference questions (one per Commons image in the manifest).
+ *
+ * These pictures are reference plates and photos, many with their own printed
+ * labels, so they are NOT blind spotter stations: they ask which part of the
+ * course a picture mainly shows. Unlabelled "What is the marked part?" practice
+ * stays with the dissection-photo and lecture-diagram figures (data/figures/).
+ *
+ * Every option is a course objective, so the answer cannot be picked out by its
+ * wording. Wrong options come from a different part of the course than the
+ * answer, because a picture of the heart also shows the pericardium and great
+ * vessels, and a picture of the abdomen shows several organs at once.
+ */
+
+/** The part of the course each lesson (1, 2, …) belongs to. */
+const PART_OF_LESSON: Record<GrossSystem, string[]> = {
+  cardiovascular: ['mediastinum', 'heart', 'heart', 'heart', 'heart', 'vessels', 'vessels'],
+  respiratory: ['airway', 'airway', 'airway', 'wall', 'wall', 'lungs', 'lungs'],
+  gastrointestinal: ['wall', 'wall', 'wall', 'posterior wall', 'gut tube', 'gut tube', 'gut tube', 'glands', 'supply', 'supply'],
+};
+
+/** Whole-region objectives: too broad to be a wrong option; their own questions use other systems' options. */
+const BROAD = new Set(['cvs-overview', 'vascular-organization', 'rs-components', 'gross-organ-recognition']);
+
+type Choice = { conceptId: string; system: GrossSystem; part: string; label: string };
+
+const lessonNumber = (item: GrossAtlasImage) => Number(item.lessonId.match(/-(\d+)$/)?.[1] ?? 1);
+const partOf = (item: GrossAtlasImage) => PART_OF_LESSON[item.system][lessonNumber(item) - 1] ?? 'other';
+
+/** A small stable hash, so each question keeps the same options on every device. */
+function hash(text: string): number {
+  let value = 2166136261;
+  for (let i = 0; i < text.length; i++) value = Math.imul(value ^ text.charCodeAt(i), 16777619) >>> 0;
+  return value;
+}
+
+/** One label per objective: the one most images use (then alphabetical). */
+const CHOICES: Choice[] = (() => {
+  const counts = new Map<string, { item: GrossAtlasImage; labels: Map<string, number> }>();
+  for (const item of grossAtlasImages) {
+    const key = `${item.system}:${item.conceptId}`;
+    const entry = counts.get(key) ?? { item, labels: new Map<string, number>() };
+    entry.labels.set(item.objective, (entry.labels.get(item.objective) ?? 0) + 1);
+    counts.set(key, entry);
+  }
+  return [...counts.values()].map(({ item, labels }) => ({
+    conceptId: item.conceptId,
+    system: item.system,
+    part: partOf(item),
+    label: [...labels.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0],
+  }));
+})();
+
+function wrongOptions(item: GrossAtlasImage, correct: string): string[] {
+  const broad = BROAD.has(item.conceptId);
+  const labels = CHOICES.filter((choice) =>
+    !BROAD.has(choice.conceptId)
+    && choice.label.toLowerCase() !== correct.toLowerCase()
+    && (broad ? choice.system !== item.system : choice.system === item.system && choice.part !== partOf(item)))
+    .map((choice) => choice.label);
+  const pool = [...new Set(labels)].sort((a, b) => hash(`${item.id}${a}`) - hash(`${item.id}${b}`));
+  const picked = pool.slice(0, 3);
+  // "Pick the longest option" must not win: usually give the answer a wrong option at least as long,
+  // and never leave it far longer than every wrong one.
+  const longestWrong = Math.max(0, ...picked.map((label) => label.length));
+  const farLonger = correct.length >= longestWrong * 1.5 && correct.length - longestWrong >= 10;
+  if (picked.length === 3 && correct.length > longestWrong && (hash(item.id) % 8 !== 0 || farLonger)) {
+    const rest = pool.slice(3);
+    const longer = rest.find((label) => label.length >= correct.length)
+      ?? rest.reduce<string | undefined>((best, label) => (label.length > (best?.length ?? longestWrong) ? label : best), undefined);
+    if (longer) picked[picked.indexOf(picked.reduce((a, b) => (b.length < a.length ? b : a)))] = longer;
+  }
+  return picked;
+}
+
+/** Atlas reference questions for one system, built from the rights-audited Commons manifest. */
+export function grossAtlasQuestionsFor<K extends string>(system: GrossSystem): QuestionDraft<K>[] {
+  return grossAtlasImages.filter((item) => item.system === system).map((item) => {
+    const broad = BROAD.has(item.conceptId);
+    return mcq<K>(
+      `gross-atlas-${item.id}`,
+      item.conceptId as K,
+      broad
+        ? 'Atlas reference picture (it may carry its own labels). Which region of the body does it mainly show?'
+        : 'Atlas reference picture (it may carry its own labels). Which part of the course does it mainly show?',
+      item.objective,
+      wrongOptions(item, item.objective),
+      {
+        label: 'Atlas reference',
+        skill: 'terminology',
+        difficulty: broad ? 'introductory' : 'intermediate',
+        objective: item.objective,
+        image: item.image,
+        imageCredit: { author: item.author, license: item.license, sourceUrl: item.sourceUrl, licenseUrl: item.licenseUrl },
+        explanation: `${item.caption === item.objective ? 'This picture' : `This picture (“${item.caption}”)`} goes with the objective “${item.objective}”, matched from its Wikimedia Commons title and description (“${item.title}”). It is a reference view, not a blind spotter: name what you can see, then practise unlabelled identification on the dissection photos and lecture diagrams.`,
+        takeaway: item.objective,
+      }
+    );
+  });
+}

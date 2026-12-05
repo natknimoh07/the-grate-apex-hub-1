@@ -54,6 +54,7 @@ type QuestionBase = {
   // A plain picture shown with the question, e.g. a past paper's labelled
   // diagram (path under public/, like /figures/hb2-histology-past/f1.jpg).
   image?: string;
+  imageCredit?: { author: string; license: string; sourceUrl: string; licenseUrl: string };
 };
 
 export type ChoiceQuestion = QuestionBase & {

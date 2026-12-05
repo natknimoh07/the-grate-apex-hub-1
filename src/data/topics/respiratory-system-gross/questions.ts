@@ -3,6 +3,7 @@
 // questions per lesson.
 import { assertionReason as ar, fill, match, mcq, multi, order, tf, spotQuestion, type QuestionDraft } from '@/data/topics/build';
 import { thoracicJoints } from '@/data/figures/respiratory-system-gross';
+import { grossAtlasQuestionsFor } from '@/data/figures/gross-atlas-questions';
 import type { ConceptId } from '@/data/topics/respiratory-system-gross/sources';
 
 type Q = QuestionDraft<ConceptId>;
@@ -228,4 +229,4 @@ const lesson7: Q[] = [
   ar('ar7-05', 'lung-supply', 'Sympathetic stimulation dilates the bronchi.', 'Sympathetic efferents to the lung are vasoconstrictor.', 'true-unrelated', 'Both true (slide 229), but vasoconstriction does not explain bronchodilation.'),
 ];
 
-export const questions: Q[] = [...lesson1, ...lesson2, ...lesson3, ...lesson4, ...lesson5, ...lesson6, ...lesson7];
+export const questions: Q[] = [...lesson1, ...lesson2, ...lesson3, ...lesson4, ...lesson5, ...lesson6, ...lesson7, ...grossAtlasQuestionsFor<ConceptId>('respiratory')];

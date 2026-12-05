@@ -18,7 +18,7 @@ import { Paper, Radius, Type, type ThemeColors } from '@/constants/theme';
 import type { Illustration } from '@/data/illustrations';
 import { useThemedStyles } from '@/hooks/use-theme';
 
-const uriOf = (src: string) => (Platform.OS === 'web' ? src : `${LIVE_SITE}${src}`);
+const uriOf = (src: string) => (Platform.OS === 'web' || /^https?:\/\//i.test(src) ? src : `${LIVE_SITE}${src}`);
 
 // Wide enough for text and a picture side by side (the lesson page also has
 // its outline column on desktop, so this is the window, not the text column).

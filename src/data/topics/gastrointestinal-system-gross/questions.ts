@@ -2,6 +2,7 @@
 // three GIT lecture decks. Includes 5 Assertion–Reason questions per lesson.
 import { assertionReason as ar, fill, match, mcq, multi, order, tf, spotQuestion, type QuestionDraft } from '@/data/topics/build';
 import { portalVenousSystem } from '@/data/figures/gastrointestinal-system-gross';
+import { grossAtlasQuestionsFor } from '@/data/figures/gross-atlas-questions';
 import type { ConceptId } from '@/data/topics/gastrointestinal-system-gross/sources';
 
 type Q = QuestionDraft<ConceptId>;
@@ -321,4 +322,4 @@ const lesson10: Q[] = [
   spotQuestion('q10-fig-left-gastric-vein', 'portal-system', portalVenousSystem, 'left-gastric-vein', ['portal-vein', 'splenic-vein', 'imv']),
 ];
 
-export const questions: Q[] = [...lesson1, ...lesson2, ...lesson3, ...lesson4, ...lesson5, ...lesson6, ...lesson7, ...lesson8, ...lesson9, ...lesson10];
+export const questions: Q[] = [...lesson1, ...lesson2, ...lesson3, ...lesson4, ...lesson5, ...lesson6, ...lesson7, ...lesson8, ...lesson9, ...lesson10, ...grossAtlasQuestionsFor<ConceptId>('gastrointestinal')];

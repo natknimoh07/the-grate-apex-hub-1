@@ -3,6 +3,7 @@
 // questions per lesson.
 import { assertionReason as ar, fill, match, mcq, multi, order, tf, spotQuestion, type QuestionDraft } from '@/data/topics/build';
 import { rightAtrium } from '@/data/figures/cardiovascular-system-gross';
+import { grossAtlasQuestionsFor } from '@/data/figures/gross-atlas-questions';
 import type { ConceptId } from '@/data/topics/cardiovascular-system-gross/sources';
 
 type Q = QuestionDraft<ConceptId>;
@@ -232,4 +233,4 @@ const lesson7: Q[] = [
   ar('ar7-05', 'thoracic-aorta', 'The thoracic aorta passes behind the median arcuate ligament at T12.', 'The median arcuate ligament is formed by the medial margins of the crura of the diaphragm.', 'explains', 'Both true; the arch formed by the crura lies in front of the aorta as it enters the abdomen (slide 46; Respiratory lecture, slide 180).'),
 ];
 
-export const questions: Q[] = [...lesson1, ...lesson2, ...lesson3, ...lesson4, ...lesson5, ...lesson6, ...lesson7];
+export const questions: Q[] = [...lesson1, ...lesson2, ...lesson3, ...lesson4, ...lesson5, ...lesson6, ...lesson7, ...grossAtlasQuestionsFor<ConceptId>('cardiovascular')];

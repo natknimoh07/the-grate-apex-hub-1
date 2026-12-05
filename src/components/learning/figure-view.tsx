@@ -36,7 +36,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 // Pictures are served from public/ by the website; the phone app loads
 // them from the live site.
 const SITE = LIVE_SITE;
-const figureUri = (src: string) => (Platform.OS === 'web' ? src : `${SITE}${src}`);
+const figureUri = (src: string) => (Platform.OS === 'web' || /^https?:\/\//i.test(src) ? src : `${SITE}${src}`);
 const pct = (fraction: number) => `${fraction * 100}%` as const;
 // A real dissection photo (data/figures/cadaver.ts) rather than a lecture slide's diagram.
 const kindOf = (figure: LessonFigure) => (figure.credit ? 'Dissection photo' : 'Lecture diagram');
@@ -114,12 +114,22 @@ function Picture({ uri, label, onReady }: { uri: string; label: string; onReady?
 }
 
 /** A plain picture with a question (a past paper's labelled diagram). */
-export function QuestionImage({ src, label = 'Diagram for this question', onReady }: { src: string; label?: string; onReady?: () => void }) {
+export function QuestionImage({ src, label = 'Diagram for this question', onReady, credit }: { src: string; label?: string; onReady?: () => void; credit?: { author: string; license: string; sourceUrl: string; licenseUrl: string } }) {
   const styles = useThemedStyles(createStyles);
   return (
-    <View style={[styles.canvas, styles.questionImage]}>
-      <Picture uri={figureUri(src)} label={label} onReady={onReady} />
-    </View>
+    <>
+      <View style={[styles.canvas, styles.questionImage]}>
+        <Picture uri={figureUri(src)} label={label} onReady={onReady} />
+      </View>
+      {credit ? (
+        <Text style={styles.imageCredit}>
+          Image: {credit.author} ·{' '}
+          <Text accessibilityRole="link" onPress={() => void Linking.openURL(credit.licenseUrl)}>{credit.license}</Text>
+          {' · '}
+          <Text accessibilityRole="link" onPress={() => void Linking.openURL(credit.sourceUrl)}>Wikimedia Commons source</Text>
+        </Text>
+      ) : null}
+    </>
   );
 }
 
@@ -585,6 +595,7 @@ function createStyles(colors: ThemeColors) {
     credit: { fontSize: 11, color: colors.textTertiary, textDecorationLine: 'underline' },
     questionFigure: { marginVertical: 4 },
     questionImage: { height: QUESTION_MAX_HEIGHT, marginVertical: 4 },
+    imageCredit: { fontSize: 11, lineHeight: 15, color: colors.textTertiary, textDecorationLine: 'underline', marginBottom: 4 },
     pictureState: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center', gap: 8, padding: 12 },
     pictureText: { fontSize: 13, color: colors.textSecondary, textAlign: 'center' },
     previewCard: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 10, marginVertical: 6, borderRadius: Radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },

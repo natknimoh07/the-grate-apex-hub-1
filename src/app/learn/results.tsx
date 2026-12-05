@@ -581,7 +581,7 @@ function QuestionReview({ row, index, onStump }: { row: Row; index: number; onSt
       </Text>
       <Text style={styles.reviewPrompt}>{row.question.prompt}</Text>
       {row.question.figure ? <QuestionFigure figure={row.question.figure} revealed /> : null}
-      {row.question.image ? <QuestionImage src={row.question.image} /> : null}
+      {row.question.image ? <QuestionImage src={row.question.image} label={row.question.prompt} credit={row.question.imageCredit} /> : null}
       {!row.correct ? (
         <Text style={styles.reviewLine}>
           <Text style={styles.reviewLabel}>Your answer: </Text>

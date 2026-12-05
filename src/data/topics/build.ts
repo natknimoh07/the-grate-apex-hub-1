@@ -192,6 +192,8 @@ export type QuestionExtra = {
   objective?: string;
   sourceRefs?: SourceReference[];
   figure?: { id: string; spot?: string }; // a lecture diagram (data/figures/)
+  image?: string;
+  imageCredit?: { author: string; license: string; sourceUrl: string; licenseUrl: string };
 };
 
 const SKILL_LABEL: Partial<Record<QuestionSkill, string>> = {

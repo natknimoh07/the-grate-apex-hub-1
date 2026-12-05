@@ -39,6 +39,8 @@ The three gross courses now also show **18 distinct OpenStax atlas diagrams in 2
 
 This is a first image-identification pass, not yet a claim that every practical objective has a dedicated spotter station. The remaining audit should check each practical objective against a specific lesson, a labeled atlas view, and at least one unlabeled identification/retrieval task. In particular, the next image pass should add specimen identification for mediastinal contents and pericardial sinuses, heart chamber landmarks and cardiac veins, lung roots/hila and pleural recesses, and the nasal/pharyngeal/laryngeal and thoracic-wall structures. The Organology tasks should also be checked against each specimen in its virtual folders.
 
+The 1,001-image Commons atlas below does **not** close these gaps by itself: it adds reference pictures, and its coverage of the narrow practical objectives is thin or missing (see "Objective coverage"). Blind identification practice still comes only from the 20 interactive figures above (181 marked structures).
+
 ## Image references
 
 - University of Michigan BlueLink resources: <https://sites.google.com/a/umich.edu/bluelink/resources/bluelink>
@@ -50,14 +52,57 @@ This is a first image-identification pass, not yet a claim that every practical 
 
 The target is 1,000 distinct, useful images across these three courses, not 1,000 copies, crops, or generated variants. The supplied gross lecture decks contain 465 byte-distinct embedded media files, but their image rights and textbook origins are not cleared for app reuse, so they are not counted toward the target. The current project has 42 image files in the three system-specific `public/figures/` folders; these are existing lesson figures, not new assets.
 
-Wikimedia Commons has candidate public-domain Gray's Anatomy plate groups of 258 cardiovascular, 146 digestive, and 67 respiratory files (471 combined before checking duplicates and relevance): [cardiovascular plates](https://commons.wikimedia.org/wiki/Category:Gray%27s_Anatomy_plates_of_cardiovascular_system), [digestive plates](https://commons.wikimedia.org/wiki/Category:Gray%27s_Anatomy_plates_of_digestive_system), and [respiratory plates](https://commons.wikimedia.org/wiki/Category:Gray%27s_Anatomy_plates_of_respiratory_system). Other Commons categories include heart dissections, lung anatomy, and abdominal anatomy. These totals are candidate-pool sizes, not a verified 1,000-image collection. The acquisition script `scripts/gross-atlas/discover-commons.mjs` collects file-level source and license metadata before any image is downloaded.
+BlueLink image files are not included in the candidate pool. BlueLink permits educational, non-commercial use with credit and author notification, and its page prohibits generative-AI use without specific permission from the authors. The assistant has not contacted the authors or ingested their image files.
 
-BlueLink image files are not included in the candidate pool at this stage. BlueLink permits educational, non-commercial use with credit and author notification, and its page prohibits generative-AI use without specific permission from the authors. The assistant has not contacted the authors or ingested their image files.
+### The Commons atlas (rebuilt 2026-12-05)
 
-The workspace's network sandbox blocked the Commons metadata request, including after an elevated request. Therefore, a deduplicated, file-by-file rights audit and the 1,000-image import are still outstanding. Do not claim the 1,000-image count until the manifest and imported assets confirm it.
+**Result: 1,001 distinct images** — 367 cardiovascular, 293 respiratory, 341 gastrointestinal — in `src/data/figures/gross-atlas-manifest.ts`. The final audit (`scripts/gross-atlas/audit-remote-manifest.mjs`) found 1,001 different Commons SHA-1s (no byte-identical copies), 0 records missing a creator, licence, licence link or source page, and no file that the app already showed elsewhere (17 files already in `data/cadaver-photos.ts` / `data/figures/cadaver.ts` were left out, so the 12 existing dissection photos above are not counted twice). Licences: public domain 456, CC BY-SA 3.0 153, CC BY 4.0 132, CC BY-SA 4.0 115, CC BY 3.0 49, CC BY-SA 2.1 JP 24, CC0 22, CC BY 2.5 20, CC BY 2.0 15, CC BY-SA 2.0 10, CC BY-SA 2.5 5. No non-commercial or no-derivatives licence is accepted.
+
+**How it was built** (rerun in this order; all intermediate files are in the git-ignored `scratch/`):
+
+1. `discover-commons.mjs` lists Commons categories and keeps per-file licence and author metadata. Seven inventories were merged with `merge-inventories.mjs` into **3,083 distinct file titles**: the base scan, the extra GI scan, the objective-specific scan, and four targeted batches. Batch 3 (aortic arch, pericardial cavity, coronary sinus, main bronchi, pleural cavity, coeliac/celiac trunk, mesenteric vasculature) finished but found only the "Thoracic aorta" and "Abdominal aorta" files: the other names do not exist on Commons, and "Aortic arch" is empty. Batch 4 used the real category names found instead (e.g. Human aorta, Pulmonary artery, Electrical conduction system of the heart, Bronchi, Vocal folds, Human duodenum, Bile ducts, Portal vein, Human peritoneum, Thoracic duct) and added 806 files.
+2. `prepare-manifest.mjs` maps each file to a course objective (concept ID and lesson) and leaves out files that would not help a learner identify gross human anatomy. It writes a reason and examples for every rejection:
+
+   | Left out | Files |
+   | --- | --- |
+   | Labels in another language (translated diagrams, non-English titles or descriptions) | 533 + 211 language-variant copies |
+   | Ultrasound, echo schematics, endoscopy, ECG, manometry | 243 |
+   | Pathology, surgery and clinical procedures | 226 |
+   | Licence not accepted or image under 300 px | 188 |
+   | Documents, videos and 3D files (PDF, WebM, STL…) | 142 |
+   | Not anatomy (gene tables, graphs, phonetics, art, encyclopedia plates) | 128 |
+   | Microscopy and histology | 100 |
+   | Animals (incl. animal organs sold as food) | 91 |
+   | Not in these three systems | 72 |
+   | Pre-1600 and traditional-medicine drawings | 58 |
+   | Embryology | 26 |
+   | Near-duplicates (crops, relabelled copies, other formats of one plate) | 24 |
+   | Already in the app as a dissection photo | 17 |
+   | Vessel plates of regions these courses do not teach (head, pelvis, lower limb, genital organs, bone) | 15 |
+   | No author recorded on a licence that needs one | 8 |
+
+   `audit-objectives.mjs` confirmed every concept ID used exists in the topic's `sources.ts`.
+3. `prepare-remote-manifest.mjs` asks Commons for each file's SHA-1 and its 960 px thumbnail address, drops byte-identical files, and spreads the selection across objectives (thin objectives first). The run used every one of the 1,001 candidates (`node scripts/gross-atlas/prepare-remote-manifest.mjs scratch/gross-atlas-prepared.json src/data/figures/gross-atlas-manifest.ts scratch/gross-atlas-remote-audit.json 1001`).
+4. `audit-remote-manifest.mjs` checks the result (`scratch/gross-atlas-final-audit.json`).
+
+The filter is keyword-based. Not every one of the 1,001 pictures was looked at: a random sample was, and the rules were tightened until samples came back clean, but a few stray files (an old engraving, a diagram labelled in another language, a physiology drawing) are probably still in. Learners can flag them with "Report a problem with this question"; the fix is a rule in `prepare-manifest.mjs`, then steps 2–4.
+
+**Internet.** 27 pictures are stored in `public/images/gross-atlas/` (6.8 MB). The other 974 load from Wikimedia's servers (`upload.wikimedia.org`), so they need a connection, and the app's offline mode does not save them (the service worker only handles this site's own files). In a check of 30 random addresses, 29 loaded; the other was refused for too many requests in a row, which is a risk if Wikimedia slows a heavy user. 40 earlier downloads that the atlas no longer uses were moved to `scratch/gross-atlas-unused-local/`.
+
+**In lessons.** Each reading section whose title shares a word with an image's objective shows one atlas picture beside the text: 71 of the 98 reading sections in the three topics (cardiovascular 22/30, respiratory 23/30, gastrointestinal 26/38). The caption is the picture's English description (or its title, or the objective), followed by the course objective; the credit line links to the Commons page and the licence. The 92 real dissection photos are blurred until tapped, like the existing cadaver photos.
+
+**In quizzes: "Atlas reference" questions, not spotters.** Every image has one question (1,001 in total), labelled "Atlas reference". The question asks which part of the course a picture mainly shows. Many of these pictures carry their own printed labels, so they are study aids, not blind identification. They are not in the Spotter pool, which still uses only the marked-part diagrams, dissection photos and past-paper pictures. All four options are course objectives, so the answer cannot be spotted by its wording. The wrong options come from a different part of the same course, because a heart picture also shows the pericardium and an abdominal picture shows several organs. For whole-region overview pictures, the wrong options come from the other two systems. The answer is the longest option in 4% of these questions, and never far longer than every wrong one.
+
+**Objective coverage (be careful with the 1,001).** About a third of the images are general overviews rather than one objective: 154 "systemic vessels" plates, 79 digestive-organ overviews, 16 respiratory-tract overviews, and 109 general heart views. Of the 97 course concepts in these three topics, **62 have at least one image and 35 have none**:
+
+- Cardiovascular (19 of 31 covered). None: course overview, superior mediastinum, fibrous and serous pericardium, pericardial sinuses, pericardial supply, heart size and position, cardiac skeleton, left coronary artery, clinical notes, vessel wall, capillaries, veins. Only 1–2 images: cardiac veins, conduction system, surface marking, posterior mediastinum, mediastinal divisions, pulmonary trunk, right atrium, right ventricle, thoracic aorta.
+- Respiratory (17 of 29 covered). None: larynx position, laryngeal membranes, laryngeal aditus, trachea in the neck and thorax, tracheal supply, thoracic apertures, intercostal spaces and joints, diaphragm openings, diaphragm development, pleural reflections, pleural clinical notes. Only 1–3 images: diaphragm supply, lung features, lung supply, main bronchi, pleural layers, pleural recesses, Waldeyer's ring.
+- Gastrointestinal (26 of 37 covered). None: abdominal regions, surface points, rectus sheath, wall vessels, wall nerves, incisions, umbilical defects, lumbar plexus and autonomics, hiatal hernia, duodenal clinical notes, portocaval anastomoses. Only 1–4 images: anal canal, innervation, GI lymphatics, gut arteries overview, inguinal and femoral hernia, lymphatic ducts, portal system, posterior wall vessels, SMA/IMA branches, spermatic cord, wall layers and fascia.
+
+These thin objectives are thin on Commons itself once animal, pathology, ultrasound and foreign-language files are removed. Closing them needs specimen photos or drawings made for the course, or permission for BlueLink or the lab-PDF images. More Commons scanning will not do it.
 
 ### Local gross-lab image inventory
 
 The user-provided gross-lab PDFs contain **426 byte-distinct JPEG streams** across the reviewed PDFs. This is a candidate count only: the PDFs include other systems, repeats and images whose original author or reuse terms are not recorded. A sample inspection confirmed that the set includes both useful anatomical models and unrelated material. None of these 426 images is counted in the rights-cleared total or copied into the app yet. The audit script and manifest remain in ignored `scratch/gross-pdf-images/` for review; they link every extracted candidate back to its source PDF and object number.
 
-The verified asset set now includes at least **30 distinct CC-licensed image assets** for the three target topics: 18 OpenStax CC BY 4.0 diagrams and 12 Wikimedia Commons CC BY-SA 3.0 dissection photographs. They are currently used alongside the existing lecture figures. This is far below the requested 1,000-image target, and objective-by-objective coverage still needs to be completed. The next acquisition pass must add rights metadata and a specific practical-objective mapping for every image before it is counted.
+Before this Commons atlas import, the three topics already used **18 OpenStax CC BY 4.0 diagrams** and **12 Wikimedia Commons CC BY-SA 3.0 dissection photographs**. These existing images remain separate from the new Commons atlas count: `prepare-manifest.mjs` leaves out any Commons file the app already uses.

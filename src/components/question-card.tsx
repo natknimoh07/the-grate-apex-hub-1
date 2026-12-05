@@ -195,7 +195,7 @@ export function QuestionCard({
       </Text>
 
       {question.figure ? <QuestionFigure figure={question.figure} revealed={revealed} onReady={onPictureReady} /> : null}
-      {question.image ? <QuestionImage src={question.image} onReady={onPictureReady} /> : null}
+      {question.image ? <QuestionImage src={question.image} label={question.prompt} credit={question.imageCredit} onReady={onPictureReady} /> : null}
 
       {showMeta && !compact ? (
         <View style={styles.meta}>
