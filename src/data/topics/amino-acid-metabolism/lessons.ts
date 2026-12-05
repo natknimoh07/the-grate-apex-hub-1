@@ -2,7 +2,7 @@
 // Sources: the four decks by Dr Annani-Akollor (a1–a4). References:
 // "AA1 slide 22", "AA3 slide 15".
 import type { LessonDraft } from '@/data/topics/build';
-import { a1, a2, a3, a4, type ConceptId } from '@/data/topics/amino-acid-metabolism/sources';
+import { a1, a2, a3, a4, a4new, type ConceptId } from '@/data/topics/amino-acid-metabolism/sources';
 import { interactive, readingExtras } from '@/data/topics/amino-acid-metabolism/interactive';
 
 type Draft = LessonDraft<ConceptId>;
