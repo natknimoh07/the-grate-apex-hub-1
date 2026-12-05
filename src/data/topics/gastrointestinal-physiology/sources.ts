@@ -12,7 +12,13 @@ export const TOPIC_ID = 'gastrointestinal-physiology';
 
 export const ds = (numbers: number[]): SourceReference[] => [
   ...slides('gi-digestive-system', numbers),
-  ...slides('gi-digestive-system-telegram-2026-12-04', numbers),
+  // The Telegram copy omits a blank slide after slide 48. Its slides 49–175
+  // therefore correspond to original lecture slides 50–176; after that point
+  // the numbering aligns again.
+  ...slides(
+    'gi-digestive-system-telegram-2026-12-04',
+    numbers.map((number) => (number >= 50 && number <= 176 ? number - 1 : number)),
+  ),
 ];
 
 const L = (n: number) => `${TOPIC_ID}-${n}`;
@@ -34,7 +40,7 @@ export const concepts = {
   // Lesson 3 — Water, electrolytes, minerals and vitamins
   'water-absorption': { lessonId: L(3), name: 'Absorption of water', category: 'core', relevance: 'core', sourceRefs: ds([36, 37, 38]) },
   'sodium-absorption': { lessonId: L(3), name: 'Absorption of Na⁺, Cl⁻ and HCO₃⁻', category: 'core', relevance: 'core', sourceRefs: ds([41, 42, 43, 45, 46]) },
-  'calcium-absorption': { lessonId: L(3), name: 'Absorption of calcium', category: 'core', relevance: 'core', sourceRefs: ds([47, 48]) },
+  'calcium-absorption': { lessonId: L(3), name: 'Absorption of calcium', category: 'core', relevance: 'core', sourceRefs: ds([47, 48, 50]) },
   'iron-absorption': { lessonId: L(3), name: 'Absorption of iron', category: 'visual-process', relevance: 'core', sourceRefs: ds([51, 52, 53]) },
   'vitamin-absorption': { lessonId: L(3), name: 'Absorption of vitamins and B12', category: 'core', relevance: 'core', sourceRefs: ds([55]) },
 

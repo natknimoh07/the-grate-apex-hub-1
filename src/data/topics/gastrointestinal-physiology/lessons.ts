@@ -184,7 +184,7 @@ const lesson3: Draft = {
   title: 'Absorption of Water, Electrolytes, Minerals and Vitamins',
   description: 'How the intestine absorbs water, sodium, chloride and bicarbonate, calcium, iron and vitamins, including vitamin B12.',
   xp: 25,
-  sourceRefs: ds([36, 37, 38, 41, 42, 43, 45, 46, 47, 48, 51, 52, 53, 55]),
+  sourceRefs: ds([36, 37, 38, 41, 42, 43, 45, 46, 47, 48, 50, 51, 52, 53, 55]),
   objectives: [
     'Account for the water entering and leaving the gut each day',
     'Explain how water follows sodium',
@@ -233,9 +233,10 @@ const lesson3: Draft = {
       ],
       keyPoints: [
         'Transcellular transport matters most when calcium intake is low; with high intake CaT1 and CaBP are down-regulated and it contributes little.',
+        'Most calcium leaves the enterocyte through Ca²⁺-ATPase (PMCA); a smaller amount leaves through Na⁺/Ca²⁺ exchange. Chyme takes about 3 hours to travel through the small intestine, spending only minutes in the duodenum but over 2 hours in its distal half (slide 50).',
         'CaBP synthesis is fully, and CaT1 function about 90%, vitamin D–dependent (slide 48).',
       ],
-      sourceRefs: ds([47, 48]),
+      sourceRefs: ds([47, 48, 50]),
     },
     {
       title: 'Iron',
