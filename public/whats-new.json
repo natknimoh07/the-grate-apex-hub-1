@@ -2,6 +2,14 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-05-atlas-embryology",
+      "date": "2026-12-05",
+      "title": "Embryological origin in the 3D atlas",
+      "points": [
+        "Tap a muscle, bone, nerve, vessel or organ to see what it develops from (germ layer, somite or pharyngeal arch)."
+      ]
+    },
+    {
       "id": "2026-12-03-atlas-lymph-drainage",
       "date": "2026-12-03",
       "title": "Lymph drainage in the 3D atlas",
