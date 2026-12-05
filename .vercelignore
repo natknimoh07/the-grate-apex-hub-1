@@ -16,8 +16,10 @@ old-reference/
 node_modules/
 dist/
 dist-verify/
+dist-live-verify/
 web-build/
 .expo/
+.league-push-worktree/
 
 # Editor / tool folders
 .claude/

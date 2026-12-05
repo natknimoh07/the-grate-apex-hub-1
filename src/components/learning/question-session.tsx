@@ -141,11 +141,12 @@ export function QuestionSession({
   // A question with a picture (spotter stations, diagrams): its clock starts only
   // once the picture has loaded, and the next pictures download in the background.
   const [picturesReady, setPicturesReady] = useState<Set<string>>(() => new Set());
+  const prefetchedPictureUris = useRef(new Set<string>());
   const pictureWaiting = Boolean(question && questionPictureUri(question) && !picturesReady.has(question.id));
   const markPictureReady = (id: string) =>
     setPicturesReady((previous) => (previous.has(id) ? previous : new Set(previous).add(id)));
   useEffect(() => {
-    prefetchQuestionPictures(items.slice(index, index + 4).map((item) => item.question));
+    prefetchQuestionPictures(items.slice(index + 1, index + 5).map((item) => item.question), prefetchedPictureUris.current);
   }, [items, index]);
   // If a picture never reports back, the clock still starts after a while.
   useEffect(() => {
@@ -333,7 +334,9 @@ export function QuestionSession({
     }
   }
 
-  finishRef.current = finish;
+  useEffect(() => {
+    finishRef.current = finish;
+  });
 
   async function saveAndExit() {
     if (!onSaveExit || leaving || submitting) return;

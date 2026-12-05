@@ -61,8 +61,13 @@ export function questionPictureUri(question: { figure?: { id: string }; image?: 
 }
 
 /** Starts downloading the pictures of the next questions, so they are ready when reached. */
-export function prefetchQuestionPictures(questions: readonly { figure?: { id: string }; image?: string }[]) {
-  const uris = questions.map(questionPictureUri).filter((uri): uri is string => Boolean(uri));
+export function prefetchQuestionPictures(
+  questions: readonly { figure?: { id: string }; image?: string }[],
+  alreadyPrefetched?: Set<string>
+) {
+  const uris = [...new Set(questions.map(questionPictureUri).filter((uri): uri is string => Boolean(uri)))]
+    .filter((uri) => !alreadyPrefetched?.has(uri));
+  uris.forEach((uri) => alreadyPrefetched?.add(uri));
   if (uris.length) void Image.prefetch(uris).catch(() => undefined);
 }
 

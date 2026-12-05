@@ -1985,6 +1985,7 @@ bool inRegion(vec3 p) {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     // PC: render at least 1.5x (sharper edges on 1x screens) and up to 2.5x on sharp screens; phones and lite keep the old cap of 2
     const PC_HQ = !LITE && !matchMedia('(pointer: coarse)').matches;
+    const SMOOTH_NORMAL_SYSTEMS = new Set(['skeletal', 'muscular', 'nervous', 'cardiovascular', 'visceral', 'joints']);
     renderer.setPixelRatio(PC_HQ ? Math.min(Math.max(devicePixelRatio, 1.5), 2.5) : Math.min(devicePixelRatio, 2));
     renderer.toneMapping = THREE.NeutralToneMapping;   // keeps tissue colours true while rolling off highlights
     renderer.toneMappingExposure = 0.92;
@@ -2524,6 +2525,10 @@ bool inRegion(vec3 p) {
           s.group.traverse(n => { if (/^VH_F_/.test(n.name || '')) { n.userData.name = vhName(n.name); if (REPRO_IDS[n.name]) n.userData.onto = REPRO_IDS[n.name]; } });
           const kids = SYSTEMS.filter(c => c.via === s.id);
           const moves = [], drops = [];
+          // Smoothing every triangle of a full atlas model can monopolize the
+          // browser thread for several seconds. Keep the visual refinement but
+          // cap its total work per model; the remaining meshes keep their source normals.
+          let normalSmoothingWork = 350000;
           s.group.updateMatrixWorld(true);
           s.group.traverse(o => {
             if (!o.isMesh) return;
@@ -2532,7 +2537,15 @@ bool inRegion(vec3 p) {
             if (s.keep && !s.keep.includes(o.name)) { drops.push(o); return; }   // only the listed structures
             if (s.id === 'visceral' && /^sigmoid[ _]colon$/i.test(o.name || '')) { drops.push(o); return; }   // removed: it stopped short of the midline and the model has no rectum
             if (s.id === 'visceral' && /^stomach$/i.test(o.name || '')) fillOpenHoles(o.geometry);   // the source stomach has gaps in its wall: close them
-            if (PC_HQ && ['skeletal', 'muscular', 'nervous', 'cardiovascular', 'visceral', 'joints'].includes(s.id)) smoothNormals(o.geometry);
+            if (PC_HQ && SMOOTH_NORMAL_SYSTEMS.has(s.id)) {
+              const geometry = o.geometry;
+              const canSmooth = geometry.index && geometry.attributes.normal && !geometry.userData?.smoothed;
+              const work = canSmooth ? geometry.index.count * 2 : 0; // smoothNormals makes two passes over each index
+              if (work > 0 && work <= normalSmoothingWork) {
+                smoothNormals(geometry);
+                normalSmoothingWork -= work;
+              }
+            }
             let owner = s;
             for (let n = o; kids.length && n && n !== s.group; n = n.parent) {
               const hit = kids.find(c => (c.match && c.match.test(rawName(n))) || (c.node && c.node.test(n.name || '')));

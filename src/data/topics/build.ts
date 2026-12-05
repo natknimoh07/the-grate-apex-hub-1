@@ -29,6 +29,17 @@ import type {
 } from '@/data/lesson-types';
 import type { Question, QuestionSkill } from '@/data/questions';
 
+// Export PDFs are looked up for nearly every slide reference while topics are
+// assembled. Index them once so app startup does not rescan the full catalog
+// for every question and lesson section.
+const pdfExportsBySource = new Map<string, { sourceId: string }[]>();
+for (const file of sourceFiles) {
+  if (file.format !== 'pdf' || !file.duplicateOf) continue;
+  const exports = pdfExportsBySource.get(file.duplicateOf) ?? [];
+  exports.push({ sourceId: file.id });
+  pdfExportsBySource.set(file.duplicateOf, exports);
+}
+
 // A lesson quiz aims for at least this many lesson-specific questions
 // when the lesson's material can support them (authoring check only).
 export const TARGET_QUIZ_QUESTIONS_PER_LESSON = 30;
@@ -155,10 +166,8 @@ export function withExports(refs: SourceReference[]): SourceReference[] {
   for (const ref of refs) {
     if (ref.slide === undefined) continue;
 
-    for (const file of sourceFiles) {
-      if (file.duplicateOf === ref.sourceId && file.format === 'pdf') {
-        extra.push({ ...ref, sourceId: file.id, slide: undefined, page: ref.slide });
-      }
+    for (const file of pdfExportsBySource.get(ref.sourceId) ?? []) {
+      extra.push({ ...ref, sourceId: file.sourceId, slide: undefined, page: ref.slide });
     }
   }
 
@@ -494,34 +503,44 @@ export function buildTopic<K extends string>(draft: TopicDraft<K>): BuiltTopic {
   const questions = [...quizQuestions, ...learnQuestions];
 
   // ── Authoring checks. They never stop the app; they print in development.
-  const lessonIds = new Set(lessons.map((lesson) => lesson.id));
-  const names = new Set<string>();
-  for (const id of Object.keys(concepts) as K[]) {
-    const concept = concepts[id];
-    if (!lessonIds.has(concept.lessonId)) {
-      problems.push(`Concept "${id}" points to unknown lesson "${concept.lessonId}"`);
+  // Authoring checks run in development; production content is checked by the
+  // test suite, so scanning every question here only delays app startup.
+  const development = typeof __DEV__ !== 'undefined' && __DEV__;
+  if (development) {
+    const lessonIds = new Set(lessons.map((lesson) => lesson.id));
+    const names = new Set<string>();
+    for (const id of Object.keys(concepts) as K[]) {
+      const concept = concepts[id];
+      if (!lessonIds.has(concept.lessonId)) {
+        problems.push(`Concept "${id}" points to unknown lesson "${concept.lessonId}"`);
+      }
+      if (names.has(concept.name)) problems.push(`Duplicate concept name "${concept.name}"`);
+      names.add(concept.name);
     }
-    if (names.has(concept.name)) problems.push(`Duplicate concept name "${concept.name}"`);
-    names.add(concept.name);
-  }
 
-  const ids = new Set<string>();
-  for (const item of [...questions, ...recalls]) {
-    if (ids.has(item.id)) problems.push(`Duplicate question/recall id "${item.id}"`);
-    ids.add(item.id);
-  }
-  for (const question of questions) problems.push(...checkQuestion(question));
+    const ids = new Set<string>();
+    for (const item of [...questions, ...recalls]) {
+      if (ids.has(item.id)) problems.push(`Duplicate question/recall id "${item.id}"`);
+      ids.add(item.id);
+    }
+    for (const question of questions) problems.push(...checkQuestion(question));
 
-  for (const lesson of builtLessons) {
-    const quizCount = quizQuestions.filter((question) => question.lessonId === lesson.id).length;
-    if (quizCount < TARGET_QUIZ_QUESTIONS_PER_LESSON) {
-      problems.push(
-        `Lesson "${lesson.id}" has ${quizCount} quiz questions (target ${TARGET_QUIZ_QUESTIONS_PER_LESSON}; its quiz asks only its own questions)`
-      );
+    const quizCountByLesson = new Map<string, number>();
+    for (const question of quizQuestions) {
+      if (!question.lessonId) continue;
+      quizCountByLesson.set(question.lessonId, (quizCountByLesson.get(question.lessonId) ?? 0) + 1);
+    }
+    for (const lesson of builtLessons) {
+      const quizCount = quizCountByLesson.get(lesson.id) ?? 0;
+      if (quizCount < TARGET_QUIZ_QUESTIONS_PER_LESSON) {
+        problems.push(
+          `Lesson "${lesson.id}" has ${quizCount} quiz questions (target ${TARGET_QUIZ_QUESTIONS_PER_LESSON}; its quiz asks only its own questions)`
+        );
+      }
     }
   }
 
-  if (problems.length > 0 && typeof __DEV__ !== 'undefined' && __DEV__) {
+  if (problems.length > 0 && development) {
     console.warn(`Content notes for ${draft.id}:\n${problems.join('\n')}`);
   }
 
