@@ -6,10 +6,12 @@ import { getProgressSnapshot, type ProgressData } from '@/data/progress';
 import { getQuestionHistory } from '@/data/question-history';
 import {
   buildMemoryModel,
+  extendMemoryModel,
   type HistoryAttempt,
   type LegacySchedule,
   type LessonCompletion,
   type MemoryModel,
+  refreshMemoryModel,
 } from '@/data/learning/memory';
 import { DAY_MS } from '@/data/learning/time';
 
@@ -49,8 +51,26 @@ let modelCache: {
   completions: string;
   legacy: readonly LegacySchedule[];
   minute: number;
+  lastEventAt: number;
   model: MemoryModel;
 } | null = null;
+
+function isAppendOnly(previous: readonly HistoryAttempt[], next: readonly HistoryAttempt[], lastEventAt: number) {
+  if (next.length <= previous.length) return false;
+  for (let index = 0; index < previous.length; index += 1) {
+    if (previous[index] !== next[index]) return false;
+  }
+  // Old or same-millisecond remote events can change replay order, so rebuild
+  // when the new events do not come strictly after the events already applied.
+  return next[previous.length].attemptedAt > lastEventAt;
+}
+
+function latestEventAt(attempts: readonly HistoryAttempt[], completions: readonly LessonCompletion[]) {
+  let latest = 0;
+  for (const attempt of attempts) latest = Math.max(latest, attempt.attemptedAt);
+  for (const completion of completions) latest = Math.max(latest, completion.completedAt);
+  return latest;
+}
 
 export function getMemoryModel(
   attempts: readonly HistoryAttempt[],
@@ -60,17 +80,34 @@ export function getMemoryModel(
 ): MemoryModel {
   const minute = Math.floor(now / 60000);
   const signature = completionSignature(completions);
-  if (
-    modelCache &&
-    modelCache.attempts === attempts &&
-    modelCache.completions === signature &&
-    modelCache.legacy === legacy &&
-    modelCache.minute === minute
-  ) {
-    return modelCache.model;
+  if (modelCache && modelCache.completions === signature && modelCache.legacy === legacy) {
+    if (modelCache.attempts === attempts) {
+      if (modelCache.minute === minute) return modelCache.model;
+      const model = refreshMemoryModel(modelCache.model, now);
+      modelCache = { ...modelCache, minute, model };
+      return model;
+    }
+
+    if (isAppendOnly(modelCache.attempts, attempts, modelCache.lastEventAt)) {
+      const additions = attempts.slice(modelCache.attempts.length);
+      const model = extendMemoryModel(modelCache.model, additions, now);
+      const lastEventAt = additions.reduce(
+        (latest, attempt) => Math.max(latest, attempt.attemptedAt),
+        modelCache.lastEventAt
+      );
+      modelCache = {
+        attempts,
+        completions: signature,
+        legacy,
+        minute,
+        lastEventAt,
+        model,
+      };
+      return model;
+    }
   }
   const model = buildMemoryModel({ attempts, completions, legacy, now });
-  modelCache = { attempts, completions: signature, legacy, minute, model };
+  modelCache = { attempts, completions: signature, legacy, minute, lastEventAt: latestEventAt(attempts, completions), model };
   return model;
 }
 

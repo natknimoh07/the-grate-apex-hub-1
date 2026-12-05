@@ -41,6 +41,7 @@ let attempts: QuestionAttempt[] = [];
 let loadPromise: Promise<void> | null = null;
 let loaded = false;
 let stopWatching: (() => void) | null = null;
+let historyHydration: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
 const MODES: AttemptMode[] = [
@@ -76,6 +77,26 @@ function isAttempt(item: unknown): item is QuestionAttempt {
     typeof value.correct === 'boolean' &&
     typeof value.attemptedAt === 'number'
   );
+}
+
+function sameAttempt(left: QuestionAttempt, right: QuestionAttempt) {
+  return left.id === right.id &&
+    left.questionId === right.questionId &&
+    left.topicId === right.topicId &&
+    left.lessonId === right.lessonId &&
+    left.concept === right.concept &&
+    left.conceptId === right.conceptId &&
+    left.correct === right.correct &&
+    left.partial === right.partial &&
+    left.confidence === right.confidence &&
+    left.chosen === right.chosen &&
+    left.attemptedAt === right.attemptedAt &&
+    left.mode === right.mode &&
+    left.sessionId === right.sessionId;
+}
+
+function sameHistory(left: readonly QuestionAttempt[], right: readonly QuestionAttempt[]) {
+  return left.length === right.length && left.every((attempt, index) => sameAttempt(attempt, right[index]));
 }
 
 async function loadHistory() {
@@ -128,7 +149,16 @@ function toCloudAttempt(attempt: QuestionAttempt): CloudQuestionAttempt {
   };
 }
 
-async function hydrateQuestionHistory() {
+function hydrateQuestionHistory() {
+  if (historyHydration) return historyHydration;
+  const current = hydrateQuestionHistoryNow().finally(() => {
+    if (historyHydration === current) historyHydration = null;
+  });
+  historyHydration = current;
+  return current;
+}
+
+async function hydrateQuestionHistoryNow() {
   const requestedUserId = await getAuthenticatedLearningUserId();
   if (!requestedUserId) return;
   const remote = await loadCloudQuestionAttempts();
@@ -143,11 +173,14 @@ async function hydrateQuestionHistory() {
     if (attempt.id) combined.set(attempt.id, attempt);
   });
   const localIds = new Set(attempts.map((attempt) => attempt.id));
-  attempts = Array.from(combined.values())
+  const mergedAttempts = Array.from(combined.values())
     .sort((a, b) => a.attemptedAt - b.attemptedAt)
     .slice(-LIMIT);
-  notify();
-  await saveLocalHistory();
+  if (!sameHistory(attempts, mergedAttempts)) {
+    attempts = mergedAttempts;
+    notify();
+    await saveLocalHistory();
+  }
   // Upload only what the cloud did not have.
   const remoteIds = new Set(remote.map((attempt) => attempt.id));
   await saveCloudQuestionAttempts(
@@ -161,7 +194,9 @@ function mergeRemoteAttempts(remote: readonly CloudQuestionAttempt[]) {
   attempts.forEach((attempt) => {
     if (attempt.id) combined.set(attempt.id, attempt);
   });
-  attempts = Array.from(combined.values()).sort((a, b) => a.attemptedAt - b.attemptedAt).slice(-LIMIT);
+  const mergedAttempts = Array.from(combined.values()).sort((a, b) => a.attemptedAt - b.attemptedAt).slice(-LIMIT);
+  if (sameHistory(attempts, mergedAttempts)) return;
+  attempts = mergedAttempts;
   notify();
   void saveLocalHistory();
 }
@@ -248,6 +283,7 @@ subscribeToLearningAuthChanges((userId) => {
   activeLearningUserId = userId;
   stopWatching?.();
   stopWatching = null;
+  historyHydration = null;
   attempts = [];
   loaded = false;
   loadPromise = null;

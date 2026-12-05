@@ -86,6 +86,8 @@ export type QuestionMemory = {
 export type MemoryModel = {
   concepts: Map<string, ConceptMemory>;
   questions: Map<string, QuestionMemory>;
+  /** Lessons that were completed or worked through step by step. */
+  studiedLessons?: ReadonlySet<string>;
   computedAt: number;
 };
 
@@ -95,6 +97,107 @@ type Event =
 
 function conceptDifficulty(key: string): DifficultyLevel {
   return getConceptEntry(key)?.concept.difficulty ?? 'introductory';
+}
+
+function conceptFromRecord(
+  key: string,
+  record: MemoryRecord,
+  now: number,
+  studiedLessons: ReadonlySet<string>
+): ConceptMemory | null {
+  const entry = getConceptEntry(key);
+  if (!entry) return null;
+  return {
+    ...record,
+    key,
+    topicId: entry.topic.id,
+    lessonId: entry.lesson.id,
+    conceptId: entry.concept.id,
+    name: entry.concept.name,
+    state: classify(record),
+    due: studiedLessons.has(entry.lesson.id) && isDue(record, now),
+    mastery: masteryEstimate(record, now),
+    priority: reviewPriority(record, now),
+  };
+}
+
+/** Refresh time-dependent labels without replaying the learner's full history. */
+export function refreshMemoryModel(model: MemoryModel, now: number): MemoryModel {
+  if (model.computedAt === now) return model;
+  const studiedLessons = model.studiedLessons ?? new Set(
+    Array.from(model.concepts.values())
+      .filter((concept) => concept.learnedAt !== null)
+      .map((concept) => concept.lessonId)
+  );
+  const concepts = new Map<string, ConceptMemory>();
+  for (const [key, record] of model.concepts) {
+    const updated = conceptFromRecord(key, record, now, studiedLessons);
+    if (updated) concepts.set(key, updated);
+  }
+  return { concepts, questions: model.questions, studiedLessons, computedAt: now };
+}
+
+/**
+ * Apply newly appended answers to an existing model. Replaying thousands of
+ * older answers for every quiz answer made the whole app pause while tapping.
+ */
+export function extendMemoryModel(
+  previous: MemoryModel,
+  additions: readonly HistoryAttempt[],
+  now: number
+): MemoryModel {
+  if (additions.length === 0) return refreshMemoryModel(previous, now);
+
+  const studiedLessons = new Set(previous.studiedLessons ?? []);
+  const concepts = new Map(previous.concepts);
+  const questions = new Map(previous.questions);
+
+  for (const attempt of additions) {
+    const question = getQuestion(attempt.questionId);
+    if (attempt.mode === 'interactive' || attempt.mode === 'interactive-retry') {
+      const lessonId = attempt.lessonId ?? question?.lessonId;
+      if (lessonId) studiedLessons.add(lessonId);
+    }
+
+    const previousQuestion = questions.get(attempt.questionId);
+    const correctStreak = attempt.correct ? (previousQuestion?.correctStreak ?? 0) + 1 : 0;
+    const seenIn = previousQuestion?.seenIn.includes(attempt.mode)
+      ? previousQuestion.seenIn
+      : [...(previousQuestion?.seenIn ?? []), attempt.mode];
+    questions.set(attempt.questionId, {
+      questionId: attempt.questionId,
+      attempts: (previousQuestion?.attempts ?? 0) + 1,
+      correct: (previousQuestion?.correct ?? 0) + (attempt.correct ? 1 : 0),
+      lastSeenAt: attempt.attemptedAt,
+      lastCorrect: attempt.correct,
+      correctStreak,
+      wrongCount: (previousQuestion?.wrongCount ?? 0) + (attempt.correct ? 0 : 1),
+      seenIn,
+      restUntil: questionRestUntil(attempt.attemptedAt, correctStreak),
+    });
+
+    const key = conceptKeyForItem(attempt.questionId, {
+      lessonId: attempt.lessonId,
+      concept: attempt.concept,
+    });
+    if (!key) continue;
+    const entry = getConceptEntry(key);
+    if (!entry || !isTrackableConcept(entry.concept)) continue;
+
+    const record = concepts.get(key) ?? emptyMemory(entry.concept.difficulty ?? 'introductory');
+    const updated = applyAnswer(record, {
+      at: attempt.attemptedAt,
+      correct: attempt.correct,
+      mode: attempt.mode,
+      difficulty: question?.difficulty,
+      partial: attempt.partial,
+      confidence: attempt.confidence,
+    });
+    const concept = conceptFromRecord(key, updated, now, studiedLessons);
+    if (concept) concepts.set(key, concept);
+  }
+
+  return refreshMemoryModel({ concepts, questions, studiedLessons, computedAt: Number.NaN }, now);
 }
 
 export function buildMemoryModel(input: {
@@ -214,23 +317,11 @@ export function buildMemoryModel(input: {
 
   const concepts = new Map<string, ConceptMemory>();
   for (const [key, record] of records) {
-    const entry = getConceptEntry(key);
-    if (!entry) continue;
-    concepts.set(key, {
-      ...record,
-      key,
-      topicId: entry.topic.id,
-      lessonId: entry.lesson.id,
-      conceptId: entry.concept.id,
-      name: entry.concept.name,
-      state: classify(record),
-      due: studied.has(entry.lesson.id) && isDue(record, now),
-      mastery: masteryEstimate(record, now),
-      priority: reviewPriority(record, now),
-    });
+    const concept = conceptFromRecord(key, record, now, studied);
+    if (concept) concepts.set(key, concept);
   }
 
-  return { concepts, questions, computedAt: now };
+  return { concepts, questions, studiedLessons: studied, computedAt: now };
 }
 
 // ─── Selectors over a model ──────────────────────────────────────────

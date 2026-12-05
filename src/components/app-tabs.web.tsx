@@ -1,8 +1,9 @@
 import Tabs from 'expo-router/js-tabs';
+import { Freeze } from 'react-freeze';
 import { CrashBoundary } from '@/components/crash-boundary';
-import { type Href, router, useGlobalSearchParams, useSegments } from 'expo-router';
+import type { ReactNode } from 'react';
+import { type Href, router, useGlobalSearchParams, useIsFocused, useSegments } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
-import { useReducedMotion } from 'react-native-reanimated';
 
 import { Atmosphere } from '@/components/atmosphere/atmosphere';
 import { OnlinePresenceSync } from '@/components/online-presence-sync';
@@ -17,7 +18,7 @@ import { webStyle } from '@/components/ui/web';
 import { cssTransition, MOTION } from '@/constants/motion';
 import { DESKTOP_BREAKPOINT } from '@/constants/theme';
 import { SidePanelHost } from '@/components/side-panel';
-import { SidebarResizeHandle, useSidebarWidth } from '@/components/sidebar-resize';
+import { SidebarResizeHandle } from '@/components/sidebar-resize';
 import { useTabBarLocked } from '@/components/tab-bar-visibility';
 import { useTabBarMode } from '@/data/navigation-settings';
 import { useExperience } from '@/hooks/use-experience';
@@ -34,15 +35,29 @@ import { useExperience } from '@/hooks/use-experience';
  */
 const NAV_PATHS = Object.fromEntries(NAV_ITEMS.map((item) => [item.route, item.path]));
 
+/**
+ * Every page is a tab screen and visited ones stay mounted, so after a study session dozens of
+ * hidden pages kept re-rendering on every XP / history / progress update and the whole app slowed
+ * down (owner, 2026-12-05). A page that is not the focused one is frozen: it keeps its state but
+ * does not render until it is shown again. Focus comes from the navigator itself, so an odd URL can
+ * never leave the visible page frozen. (react-native-screens does not freeze on the web.)
+ */
+function FreezeWhenBlurred({ children }: { children: ReactNode }) {
+  const focused = useIsFocused();
+  return (
+    <Freeze freeze={!focused}>
+      <CrashBoundary>{children}</CrashBoundary>
+    </Freeze>
+  );
+}
+
 export default function AppTabs() {
   const segments = useSegments();
   const { width } = useWindowDimensions();
   const mode = useTabBarMode();
   const mood = useAtmosphereMood();
-  const reduceMotion = useReducedMotion();
   const experience = useExperience();
   const originals = experience === 'originals';
-  const sidebarWidth = useSidebarWidth();
   const originalAutoHide = useOriginalAutoHide();
   const barLocked = useTabBarLocked(); // the atlas in full screen: no bottom bar over it
 
@@ -82,7 +97,7 @@ export default function AppTabs() {
         <Tabs
           backBehavior="history"
           // Each page has its own crash screen (components/crash-boundary.tsx); the navigation stays.
-          screenLayout={({ children }) => <CrashBoundary>{children}</CrashBoundary>}
+          screenLayout={({ children }) => <FreezeWhenBlurred>{children}</FreezeWhenBlurred>}
           tabBar={({ navigation }) =>
             useRail || isAuthRoute || isWidgetRoute || inChat || barLocked || noBottomBar ? null : originals ? (
               <LegacyFloatingBar onNavigate={(route) => navigation.navigate(route as never)} />
@@ -92,13 +107,13 @@ export default function AppTabs() {
           }
           screenOptions={{
             headerShown: false,
+            lazy: true,
+            freezeOnBlur: true,
             // Screens are transparent so the atmosphere shows through.
             sceneStyle: styles.scene,
-            // Screens are transparent, so inactive ones must fade out rather
-            // than rely on an opaque background to cover them. Also gives tab
-            // switches a short cross-fade (instant under reduced motion).
-            animation: 'fade',
-            transitionSpec: { animation: 'timing', config: { duration: reduceMotion ? 0 : MOTION.standard - 40 } },
+            // Web tab transitions are JavaScript-driven; skip the fade so it
+            // cannot compete with page rendering or delay a tap response.
+            animation: 'none',
           }}
         >
           {NAV_ITEMS.map((item) => (

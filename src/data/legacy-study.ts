@@ -20,8 +20,14 @@ import { auth, db } from '@/lib/firebase';
 import { isOffline, offlineSupported, readOffline, readSavedFile, writeOffline } from '@/lib/offline-study';
 import { type BankQuestion } from '@/data/legacy-questions';
 import { HB2_COURSES, hb2Course, hb2LessonById, hb2Lessons, hb2Sets, lessonBody } from '@/data/hb2-study';
-import { HB1_LOCAL_LESSONS, hb1LessonBody, hb1LessonMeta, hb1LocalLesson } from '@/data/hb1-lessons';
 import type { SubjectId } from '@/data/lesson-types';
+
+// The HB1 lessons written in the app (~4 MB of text, 150 files) are only needed once an HB1 course
+// or lesson is opened, so they are a separate downloaded chunk instead of part of the start-up
+// script (owner, 2026-12-05: the whole app was slow to start). Opening an HB1 course list loads it, so
+// Settings → Offline study (which loads every lesson) fetches it too, and the service worker keeps it
+// like the other scripts.
+const loadHb1Lessons = () => import('@/data/hb1-lessons');
 
 export { buildPractice, parseRich, plainText, toQuestion, type BankQuestion, type Run } from '@/data/legacy-questions';
 
@@ -116,7 +122,8 @@ export function loadLegacyLessonList(): Promise<LegacyLessonMeta[]> {
         })
         .catch(saved))
       // HB1 lessons written in the app (data/hb1-lessons/) join their course, in lecture order.
-      .then((list) => {
+      .then(async (list) => {
+        const { HB1_LOCAL_LESSONS, hb1LessonMeta } = await loadHb1Lessons();
         const local = HB1_LOCAL_LESSONS.map(hb1LessonMeta);
         const ids = new Set(local.map((lesson) => lesson.id));
         return [...list.filter((lesson) => !ids.has(lesson.id)), ...local].sort((a, b) => a.order - b.order);
@@ -148,6 +155,7 @@ export async function loadLegacyLessonBody(id: string): Promise<LegacyLessonBody
   const local = hb2LessonById(id);
   if (local) return lessonBody(local.lesson) as LegacyLessonBody;
   // HB1 lessons written in the app (data/hb1-lessons/), not in the database.
+  const { hb1LessonBody, hb1LocalLesson } = await loadHb1Lessons();
   const hb1 = hb1LocalLesson(id);
   if (hb1) return hb1LessonBody(hb1);
   const hit = bodyCache.get(id);

@@ -44,18 +44,33 @@ function asRoute(value: unknown): AppDataRoute {
   return { learningRoute, battleRoute };
 }
 
+// Every learning read and write waits for this route check, so it must never hang:
+// a slow server gives up after REQUEST_TIMEOUT_MS (callers then use the main project),
+// and after a failure the check is not repeated for RETRY_AFTER_MS (before, every
+// single learning call started a new request while the server was down).
+const REQUEST_TIMEOUT_MS = 8000;
+const RETRY_AFTER_MS = 60_000;
+let failedAt = 0;
+
 async function request(action: string, body: Record<string, unknown> = {}) {
   await auth.authStateReady();
   const token = await auth.currentUser?.getIdToken().catch(() => undefined);
   if (!token) throw new Error('Sign in to sync learning progress.');
-  const response = await fetch(`${API_BASE}/api/battle`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
-    body: JSON.stringify({ action, ...body }),
-  });
-  const data = await response.json().catch(() => null) as Record<string, unknown> | null;
-  if (!response.ok || !data) throw new Error(String(data?.error ?? 'The app-data backup could not be reached.'));
-  return data;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  try {
+    const response = await fetch(`${API_BASE}/api/battle`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+      body: JSON.stringify({ action, ...body }),
+      signal: controller.signal,
+    });
+    const data = await response.json().catch(() => null) as Record<string, unknown> | null;
+    if (!response.ok || !data) throw new Error(String(data?.error ?? 'The app-data backup could not be reached.'));
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function startRouteWatches() {
@@ -114,6 +129,10 @@ export async function ensureAppDataSignIn(): Promise<AppDataRoute> {
     return currentRoute;
   }
 
+  if (failedAt && Date.now() - failedAt < RETRY_AFTER_MS) {
+    throw new Error('The learning-data route check failed a moment ago; using the main project.');
+  }
+
   signedInUid = user.uid;
   liveTokenChecked = false;
   tertiaryTokenChecked = false;
@@ -134,8 +153,11 @@ export async function ensureAppDataSignIn(): Promise<AppDataRoute> {
     return currentRoute;
   })();
   try {
-    return await signInPromise;
+    const route = await signInPromise;
+    failedAt = 0;
+    return route;
   } catch (error) {
+    failedAt = Date.now();
     signedInUid = null;
     liveTokenChecked = false;
     tertiaryTokenChecked = false;

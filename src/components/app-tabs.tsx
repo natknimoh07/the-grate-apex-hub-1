@@ -55,6 +55,8 @@ export default function AppTabs() {
         }
         screenOptions={{
           headerShown: false,
+          lazy: true,
+          freezeOnBlur: true,
           // Transparent screens let the atmosphere show through.
           sceneStyle: styles.scene,
           // Transparent screens: inactive ones fade out instead of relying on
