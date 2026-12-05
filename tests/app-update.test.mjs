@@ -42,6 +42,18 @@ describe('what is new in each update', () => {
     assert.equal(noteDay('2026-11-10'), '10 Nov');
   });
 
+  it('"Update now" replaces the service worker\'s saved pages before reloading', () => {
+    // The worker (public/sw.js) answers a page load with its saved copy first and refreshes it only for
+    // the next load, so a bare reload kept the old version and the same popup (owner, 2026-12-05).
+    const store = read('src/data/app-update.ts');
+    assert.match(store, /replaceSavedPages\(\)\.finally\(\(\) => window\.location\.reload\(\)\)/, 'the reload waits for the saved pages to be replaced');
+    assert.match(store, /name\.startsWith\('grateapex-pwa-'\)/, 'only the app cache is touched');
+    assert.doesNotMatch(store, /grateapex-offline/, 'offline study material is never deleted');
+    assert.match(store, /cache: 'no-store'/, 'the replacement comes from the network, not the browser cache');
+    const sw = read('public/sw.js');
+    assert.match(sw, /const CACHE_PREFIX = 'grateapex-pwa-'/, 'the prefix used in app-update.ts is the worker\'s own');
+  });
+
   it('never reloads the app by itself', () => {
     const watcher = read('src/components/app-update-watcher.tsx');
     assert.doesNotMatch(watcher, /location\.reload/, 'the watcher must offer the update, not reload');
