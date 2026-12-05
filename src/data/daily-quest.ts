@@ -11,6 +11,8 @@ import { db } from '@/lib/firebase';
 
 export type QuestMarks = { day: string; daily: boolean; label: boolean; study: boolean };
 const QUEST_KEY = 'grateapex_daily_quest';
+/** How long finishing the Daily 10 waits for the server before it asks the learner to try again. */
+const DAILY_CLAIM_WAIT_MS = 12_000;
 const fresh = (): QuestMarks => ({ day: localDay(), daily: false, label: false, study: false });
 let marks: QuestMarks | null = null;
 let loadedForUser: string | null | undefined;
@@ -91,23 +93,36 @@ export async function checkDailyQuizAvailable(): Promise<void> {
 export async function completeDailyQuiz(sessionId: string, day = localDay()) {
   const userId = await getAuthenticatedLearningUserId();
   if (!userId) throw new Error('Sign in to finish the Daily 10.');
-  await runTransaction(db, async (transaction) => {
-    const ref = questRef(userId, day);
-    const snapshot = await transaction.get(ref);
-    const saved = snapshot.data();
-    if (saved?.daily === true) {
-      if (saved.dailySessionId === sessionId) return;
-      throw new Error('The Daily 10 was already completed today on this account.');
-    }
-    transaction.set(ref, {
-      day,
-      daily: true,
-      label: saved?.label === true,
-      study: saved?.study === true,
-      dailySessionId: sessionId,
-      dailyCompletedAt: serverTimestamp(),
-    });
+  // The claim needs the server, so on a slow or absent connection it used to hold the results back
+  // with no end. It now gives up after DAILY_CLAIM_WAIT_MS with a clear message; trying again with the
+  // same session is safe (the saved session id matches, so it is not counted twice).
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const tooSlow = new Promise<never>((_, reject) => {
+    timer = setTimeout(
+      () => reject(new Error('Could not reach the server to finish the Daily 10. Check your connection and try again; your answers are kept.')),
+      DAILY_CLAIM_WAIT_MS
+    );
   });
+  await Promise.race([
+    runTransaction(db, async (transaction) => {
+      const ref = questRef(userId, day);
+      const snapshot = await transaction.get(ref);
+      const saved = snapshot.data();
+      if (saved?.daily === true) {
+        if (saved.dailySessionId === sessionId) return;
+        throw new Error('The Daily 10 was already completed today on this account.');
+      }
+      transaction.set(ref, {
+        day,
+        daily: true,
+        label: saved?.label === true,
+        study: saved?.study === true,
+        dailySessionId: sessionId,
+        dailyCompletedAt: serverTimestamp(),
+      });
+    }),
+    tooSlow,
+  ]).finally(() => clearTimeout(timer));
   if (day === localDay()) {
     marks = { ...current(), daily: true };
     notify();

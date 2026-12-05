@@ -46,6 +46,8 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
 
 const MAX_TRUSTED_SECONDS = 24 * 60 * 60;
+// How many answer reviews are drawn at first, and how many each "Show more" adds.
+const REVIEW_PAGE = 8;
 
 const KIND_LABEL: Record<AttemptKind, string> = {
   lesson: 'QUIZ RESULTS',
@@ -136,6 +138,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
   const { memory, now } = useLearning();
   const [xpReward, setXpReward] = useState<XpReward | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const [visibleReviews, setVisibleReviews] = useState(REVIEW_PAGE);
   const [stumpQuestion, setStumpQuestion] = useState<ChoiceQuestion | null>(null);
   // Confetti right after finishing (owner, 2026-11-10: "so the user feels good after a quiz"):
   // only when the attempt was handed in within the last minute, so opening an old
@@ -354,9 +357,18 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
             }
             style={styles.sectionTop}
           />
-          {(showAll ? rows : missed).map((row, index) => (
+          {/* The first few only: a long exam used to draw every explanation, picture and AI helper at once,
+              which held the results back (owner, 2026-12-05: "results take too long to show"). */}
+          {(showAll ? rows : missed).slice(0, visibleReviews).map((row, index) => (
             <QuestionReview key={row.question.id} row={row} index={index} onStump={canStump(row.question) ? () => setStumpQuestion(row.question as ChoiceQuestion) : undefined} />
           ))}
+          {(showAll ? rows : missed).length > visibleReviews ? (
+            <Button
+              label={`Show ${Math.min(REVIEW_PAGE, (showAll ? rows : missed).length - visibleReviews)} more (${(showAll ? rows : missed).length - visibleReviews} left)`}
+              variant="secondary"
+              onPress={() => setVisibleReviews((count) => count + REVIEW_PAGE)}
+            />
+          ) : null}
         </>
       ) : rows.length > 0 ? (
         <InlineNotice tone="success" title="NOTHING MISSED" message="Every question was answered correctly." />
