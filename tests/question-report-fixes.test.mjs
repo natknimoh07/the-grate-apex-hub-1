@@ -311,3 +311,24 @@ describe('reports 2026-11-14 to 2026-12-05', () => {
     assert.match(sec, /The lecture says the liver accounts for about 20%/);
   });
 });
+
+describe('reports 2026-11-14 to 2026-12-05: questions the owner left to Claude', () => {
+  const bank = (course) => JSON.parse(readFileSync(`public/curriculum/${course}.json`, 'utf8')).sets.flatMap((set) => set.questions);
+  it('fct571 names the compound its keyed answer describes', () => {
+    const q = bank('bmc').find((item) => item.id === 'fct571');
+    assert.match(q.q, /1-bromo-2,2-dimethylpropane/);
+    assert.equal(q.o[q.a], 'Neopentyl bromide');
+  });
+  it('questions about a structure that is not in the app are out of the bank', () => {
+    const ids = new Set(bank('bmc').map((item) => item.id));
+    assert.ok(!ids.has('nmarh6') && !ids.has('11ajlfh'));
+  });
+  it('1ydln1l is keyed to the lecture’s “artificial” reason', () => {
+    const q = bank('biolchem').find((item) => item.id === '1ydln1l');
+    assert.equal(q.o[q.a], 'Synthetic');
+  });
+  it('organology q4-07 no longer depends on naming an unlabelled picture', () => {
+    const line = readFileSync('src/data/topics/organology/questions.ts', 'utf8').split('\n').find((text) => text.includes("'q4-07'"));
+    assert.doesNotMatch(line, /probably the urinary bladder|pic\(/);
+  });
+});

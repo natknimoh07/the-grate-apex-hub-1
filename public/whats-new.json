@@ -7,7 +7,8 @@
       "title": "Question fixes from your reports",
       "points": [
         "Fixed garbled symbols in Medical Genetics questions and wrong keys in some Excel and chemistry questions.",
-        "Matching rounds no longer repeat the same answer, and more typed answers are accepted."
+        "Matching rounds no longer repeat the same answer, and more typed answers are accepted.",
+        "Two chemistry questions that pointed at missing drawings were removed."
       ]
     },
     {

@@ -861,7 +861,7 @@ export const LESSON_PAGES: Record<1 | 2 | 3 | 4 | 5, Page[]> = {
       caption: 'A wide hollow organ with a thick folded lining and a muscular wall, probably the urinary bladder (slide 62).',
       note: 'Notice the wide lumen, the thick, folded lining and the thick muscular wall. A storage organ for urine needs a stretchy lining and strong muscle.',
       lecture: 'Unlabelled picture (slide 62).',
-      check: 'The slide is unlabelled. It is named here as the urinary bladder from its wide lumen, thick folded lining and thick muscle; report it if your lecturer named a different organ.',
+      check: 'The slide is unlabelled. It is named here as the urinary bladder from its wide lumen, thick folded lining and thick muscle; report it if your lecturer named a different organ. A learner thought it looks like the oesophagus or ureter, so the quiz no longer asks you to identify it.',
     },
     {
       type: 'organ',
