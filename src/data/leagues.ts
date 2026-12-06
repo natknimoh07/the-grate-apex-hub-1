@@ -295,13 +295,24 @@ export function leagueNotice(problem: unknown): string {
   return 'The league table could not be refreshed just now. Your place and XP are saved; it will try again by itself.';
 }
 
-/** The newest league entry by week (the first of two in the same week wins). */
+/** The Monday before a week key. */
+function weekBefore(week: string) {
+  const [y, m, d] = week.split('-').map(Number);
+  return new Date(Date.UTC(y, (m ?? 1) - 1, d ?? 1) - 7 * 86_400_000).toISOString().slice(0, 10);
+}
+
+/** 2 when the copy carries the result of the week before (only the server's settlement writes it), else 1. */
+function leagueTrust(entry: LeagueEntry) {
+  return entry.prev && entry.prev.week === weekBefore(entry.week) ? 2 : 1;
+}
+
+/** The newest league entry: the latest week; in the same week the one carrying last week's settled result, else the first. */
 export function newestLeagueEntry(...entries: unknown[]): LeagueEntry | undefined {
   let best: LeagueEntry | undefined;
   for (const value of entries) {
     const entry = value && typeof value === 'object' ? value as LeagueEntry : undefined;
     if (!entry || typeof entry.week !== 'string' || typeof entry.tier !== 'number') continue;
-    if (!best || entry.week > best.week) best = entry;
+    if (!best || entry.week > best.week || (entry.week === best.week && leagueTrust(entry) > leagueTrust(best))) best = entry;
   }
   return best;
 }

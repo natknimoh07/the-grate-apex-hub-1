@@ -406,14 +406,20 @@ export default async function handler(req, res) {
   const account = serviceAccount();
   if (!account && !process.env.FIRESTORE_EMULATOR_HOST) return res.status(503).json({ error: 'Set FIREBASE_SERVICE_ACCOUNT in Vercel first.' });
 
+  const syncNow = async (dry) => {
+    const backupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
+    const targets = [liveAdmin, backupAccount ? restAdmin(backupAccount) : null];
+    const report = await syncLeaguesToBackups(firestore(account ? await adminToken(account) : ''), targets, dry);
+    console.log('Leagues copied to the backups:', JSON.stringify(report));
+    return report;
+  };
+  // The daily 09:00 run (no extra schedule needed: the plan allows three) first gives the backups
+  // every learner's current league, so a copy left on an old tier is put right within a day.
+  if (authorization.role === 'cron' && req.query?.retry === '1') await syncNow(false).catch((problem) => console.warn('League sync skipped:', problem));
   if (req.query?.sync === '1') {
     if (authorization.role !== 'cron') return res.status(403).json({ error: 'Only the scheduled job can sync leagues.' });
     try {
-      const backupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
-      const targets = [liveAdmin, backupAccount ? restAdmin(backupAccount) : null];
-      const report = await syncLeaguesToBackups(firestore(account ? await adminToken(account) : ''), targets, req.query?.dry === '1');
-      console.log('Leagues copied to the backups:', JSON.stringify(report));
-      return res.status(200).json(report);
+      return res.status(200).json(await syncNow(req.query?.dry === '1'));
     } catch (problem) {
       console.error('League sync failed:', problem);
       return res.status(500).json({ error: problem instanceof Error ? problem.message : 'League sync failed.' });

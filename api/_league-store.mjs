@@ -53,13 +53,31 @@ export function firestore(token) {
  * `force` (the server's own settlement) always writes. Returns { written, league } with the entry
  * that is now stored (or null when skipped).
  */
+/** The Monday before a week key ('YYYY-MM-DD'). */
+export function weekBefore(week) {
+  const [y, m, d] = String(week).split('-').map(Number);
+  const date = new Date(Date.UTC(y, (m ?? 1) - 1, d ?? 1) - 7 * 86_400_000);
+  return date.toISOString().slice(0, 10);
+}
+
+/**
+ * How far a copy of a league can be trusted within one week: 2 when it carries the result of the
+ * week before (only the server's settlement writes that, so its tier is the earned one), 1 otherwise
+ * (a device joined the week, for example back from time away, at whatever tier it remembered).
+ * Owner, 2026-12-06: a learner promoted to Ruby still saw Sapphire because a joined-at-the-old-tier
+ * copy beat the settled one.
+ */
+export function leagueTrust(league) {
+  return league?.prev && typeof league.week === 'string' && league.prev.week === weekBefore(league.week) ? 2 : 1;
+}
+
 export async function putLeagueEntry(admin, uid, username, league, { force = false, stored: known } = {}) {
   const ref = admin.db.doc(`leagueEntries/${uid}`);
   if (!force) {
     const stored = known !== undefined ? known : (await ref.get()).data?.()?.league;
     if (stored && typeof stored.week === 'string' && typeof league?.week === 'string') {
       if (stored.week > league.week) return { written: false, league: null, stored };
-      if (stored.week === league.week) {
+      if (stored.week === league.week && leagueTrust(league) <= leagueTrust(stored)) {
         const merged = { ...league, tier: stored.tier, ...(stored.prev ? { prev: stored.prev } : {}) };
         if (!stored.prev) delete merged.prev;
         await ref.set({ username, league: merged, updatedAt: Date.now() });
@@ -71,13 +89,14 @@ export async function putLeagueEntry(admin, uid, username, league, { force = fal
   return { written: true, league };
 }
 
-/** The newer of two league entries (later week wins; the same week keeps `preferred`). */
+/** The newer of two league entries: the later week; in the same week the more trusted (see leagueTrust), else `preferred`. */
 export function newerLeagueEntry(preferred, other) {
   const a = preferred && typeof preferred.week === 'string' ? preferred : null;
   const b = other && typeof other.week === 'string' ? other : null;
   if (!a) return b;
   if (!b) return a;
-  return b.week > a.week ? b : a;
+  if (b.week !== a.week) return b.week > a.week ? b : a;
+  return leagueTrust(b) > leagueTrust(a) ? b : a;
 }
 
 /** Learners whose league entry has `field` == week, with the entry and when the document last changed. */

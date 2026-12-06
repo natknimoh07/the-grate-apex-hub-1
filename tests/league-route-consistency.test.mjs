@@ -161,3 +161,26 @@ test('the sync copies the main leagues into the backups without overwriting newe
   assert.equal(report.written, 1);
   assert.equal(report.kept, 1);
 });
+
+test('a copy that carries last week\'s settled result beats one that only joined the week', async () => {
+  const joinedAtOldTier = entry('2026-11-30', 3); // Sapphire, no result: a device rejoined the week
+  const settled = entry('2026-11-30', 4, { prev: { week: '2026-11-23', tier: 3, outcome: 'promoted', position: 1, size: 9, rechecked: true } }); // Ruby
+  assert.equal(newerLeagueEntry(joinedAtOldTier, settled).tier, 4);
+  assert.equal(newerLeagueEntry(settled, joinedAtOldTier).tier, 4);
+
+  // The backup holds the rejoined copy; the main profile holds the settled one: the server answers Ruby.
+  const live = fakeProject({ 'leagueEntries/u1': { league: joinedAtOldTier } });
+  const main = fakeProject({ 'users/u1': { league: settled } });
+  const found = await appLeagueEntry({ mainAdmin: main, liveAdmin: live, backupAdmin: null, uid: 'u1' });
+  assert.equal(found.league.tier, 4);
+
+  // Saving the settled copy replaces the Sapphire one, and its table row goes to Ruby.
+  await saveAppLeagueRow({ liveAdmin: live, backupAdmin: null, uid: 'u1', body: { week: '2026-11-30', tier: 4, username: 'ama_k', weeklyXp: 30, league: settled } });
+  assert.equal(live.docs.get('leagueEntries/u1').league.tier, 4);
+  assert.equal(live.docs.get('leagueTables/2026-11-30_4').rows.u1.weeklyXp, 30);
+
+  // And the Sapphire copy can no longer take Ruby back.
+  await saveAppLeagueRow({ liveAdmin: live, backupAdmin: null, uid: 'u1', body: { week: '2026-11-30', tier: 3, username: 'ama_k', weeklyXp: 31, league: joinedAtOldTier } });
+  assert.equal(live.docs.get('leagueEntries/u1').league.tier, 4);
+  assert.equal(live.docs.has('leagueTables/2026-11-30_3'), false);
+});

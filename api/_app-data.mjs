@@ -139,12 +139,16 @@ async function writeLeagueRow(admin, uid, input) {
     if (stored.week > week) return { skipped: 'older-week' };
     if (stored.week === week && Number.isFinite(Number(stored.tier))) tier = Math.max(0, Math.min(9, Math.round(Number(stored.tier))));
   }
+  const savedLeague = cleanLeagueEntry(league);
+  if (savedLeague) {
+    // A copy carrying last week's settled result outranks one that merely joined the week.
+    const result = await putLeagueEntry(admin, uid, username, savedLeague, { stored: stored ?? null });
+    if (result.league && result.league.week === week && Number.isFinite(Number(result.league.tier))) tier = Math.max(0, Math.min(9, Math.round(Number(result.league.tier))));
+  }
   const ref = admin.db.doc(`leagueTables/${week}_${tier}`);
   const found = await ref.get();
   if (!found.exists) await ref.set({ week, tier, rows: {} });
   await ref.update({ [`rows.${uid}`]: { username, weeklyXp: Math.round(weeklyXp), at: Date.now() } });
-  const savedLeague = cleanLeagueEntry(league);
-  if (savedLeague) await putLeagueEntry(admin, uid, username, savedLeague, { stored: stored ?? null });
   return { tier };
 }
 
