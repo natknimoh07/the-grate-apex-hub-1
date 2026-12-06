@@ -136,8 +136,22 @@ export function loadLegacyLessonList(): Promise<LegacyLessonMeta[]> {
   return lessonList;
 }
 
+// An HB2 lesson's practice also asks its past exam questions (data/past-question-lessons.ts), which are
+// known only once the course's past papers have loaded: wait for them, so the lesson list and a lesson's
+// "Practice · N questions" count them too (owner, 2026-12-06: the counts had not grown).
+async function withPastQuestions(courseId: string) {
+  try {
+    await (await import('@/data/past-questions')).loadPastQuestions(courseId);
+  } catch {
+    // offline or the bank is missing: the lessons' own questions are still shown
+  }
+}
+
 export async function loadLegacyLessons(courseId: string): Promise<LegacyLessonMeta[]> {
-  if (hb2Course(courseId)) return hb2Lessons(courseId);
+  if (hb2Course(courseId)) {
+    await withPastQuestions(courseId);
+    return hb2Lessons(courseId);
+  }
   return (await loadLegacyLessonList()).filter((lesson) => lesson.course === courseId);
 }
 
@@ -147,7 +161,10 @@ const bodyCache = new Map<string, LegacyLessonBody>();
 /** A lesson's title and sections: an original lesson, or an HB2 one. */
 export async function loadLegacyLessonMeta(id: string): Promise<LegacyLessonMeta | null> {
   const local = hb2LessonById(id);
-  if (local) return local.meta;
+  if (local) {
+    await withPastQuestions(local.course.id);
+    return hb2LessonById(id)!.meta;
+  }
   return (await loadLegacyLessonList()).find((item) => item.id === id) ?? null;
 }
 
