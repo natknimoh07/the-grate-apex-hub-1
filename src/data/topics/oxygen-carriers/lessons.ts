@@ -151,8 +151,11 @@ const lesson2: Draft = {
         'Haem has a high affinity for carbon monoxide: free haem in solution binds CO 25,000 times more strongly than O₂. In myoglobin and haemoglobin the preference falls to only about 200 times (slide 21).',
         'The reason is geometry. Free haem binds CO with Fe, C and O in a straight line. In the proteins the distal histidine prevents this linear binding, so the Fe–C bond is at an angle to the C–O bond — a strained, weaker binding (slides 22–23). O₂ binds in a bent mode anyway, so it is not hindered in the same way (slide 23).',
       ],
-      keyPoints: ['Free haem: CO ≈ 25,000× O₂. In Mb/Hb: ≈ 200× — the distal histidine forces CO to bind bent.'],
-      sourceRefs: [...ref([21, 22, 23]), ...leh(162)],
+      keyPoints: [
+        'Free haem: CO ≈ 25,000× O₂. In Mb/Hb: ≈ 200× — the distal histidine forces CO to bind bent.',
+        'The three drawings (2026 deck, slide 24), each with proximal His F8 under the iron: A, CO bound end-on, straight up from the iron with no distal histidine in the way (free haem); B, CO forced to tilt because distal His E7 sits above the site, so the Fe–C–O line is bent; C, O₂ bound at an angle, which is its natural geometry, so His E7 does not hinder it.',
+      ],
+      sourceRefs: [...ref([21, 22, 23]), ...ref2026([24]), ...leh(162)],
       notes: [
         {
           kind: 'textbook',
@@ -243,7 +246,10 @@ const lesson3: Draft = {
           ['α₁β₂ contact', 'α₁ Tyr C7 – β₂ Asp G1', 'α₁ Asp G1 – β₂ Asn G4'],
         ],
       },
-      sourceRefs: ref([32, 33, 34]),
+      keyPoints: [
+        'The ion-pair drawing (2026 deck, slide 35) shows the four chains α₁, β₂, α₂, β₁ as bars with their N-terminal (NH₃⁺) and C-terminal (COO⁻) ends. The salt bridges that hold the T state are drawn as dashed lines: Arg HC3 of each α chain with Asp H9 of the other α chain (crossing between α₁ and α₂); His⁺ HC3 with Asp⁻ FG1 within each β chain; Lys⁺ C5 of each α chain with the C-terminal COO⁻ of a β chain; and the α C-terminal COO⁻ with the α N-terminal NH₃⁺ of the partner chain. On oxygenation these are broken and the molecule relaxes to the R state.',
+      ],
+      sourceRefs: [...ref([32, 33, 34]), ...ref2026([35])],
       notes: [{ kind: 'annotation', text: 'A speaker note on slide 33 adds the residue numbers: α₁ Tyr C7 = α42 Tyr (its phenolic –OH forms the hydrogen bond) and β₂ Asp G1 = β99 Asp. Not quizzed until confirmed.' }],
     },
     {
@@ -336,8 +342,12 @@ const lesson4: Draft = {
         'One molecule of 2,3-BPG binds one molecule of haemoglobin, in its central cavity. Six positive charges — three on each β chain (the α-amino group/His NA2, Lys 82 (EF6) and His 143 (H21)) — bind the negative charges of 2,3-BPG (slides 47–50).',
         'By cross-linking the β chains, 2,3-BPG stabilises the deoxyhaemoglobin (T) quaternary structure. It binds deoxyhaemoglobin but not oxyhaemoglobin, so O₂ and BPG binding are mutually exclusive. BPG is present in red cells at about the same molar concentration as haemoglobin (slides 51, 54).',
       ],
-      keyPoints: ['2,3-BPG: one per tetramer, central cavity, three + charges per β chain, stabilises T → lowers O₂ affinity.'],
-      sourceRefs: [...ref([47, 48, 49, 50, 51, 54]), ...leh(172)],
+      keyPoints: [
+        '2,3-BPG: one per tetramer, central cavity, three + charges per β chain, stabilises T → lowers O₂ affinity.',
+        'Pictures (2026 deck, slides 50–52): 2,3-diphosphoglycerate has a carboxylate and two phosphates, all negatively charged; the structure of deoxyhaemoglobin shows the DPG binding site in the central cavity between the two β chains; the close-up labels the three positive groups on each β chain that hold it — the α-amino group (NH₃⁺) of His 2 (NA2), Lys 82 and His 143.',
+        'The BPG curves (2026 deck, slide 57): five oxygen-binding curves for red-cell haemoglobin at 2,3-DPG concentrations of 0.1, 1.9, 4.4, 11.6 and 23.0 µmol per gram of haemoglobin. Each higher concentration moves the curve further to the right, so haemoglobin is less saturated at the same pO₂.',
+      ],
+      sourceRefs: [...ref([47, 48, 49, 50, 51, 54]), ...ref2026([50, 51, 52, 57]), ...leh(172)],
       notes: [
         { kind: 'textbook', text: 'Lehninger: BPG lowers haemoglobin’s affinity for O₂ by stabilising the T state; the transition to the R state narrows the binding pocket, so BPG cannot bind (p. 172).' },
         { kind: 'check', text: 'The lecture says 2,3-BPG has five negative charges; the textbook page pasted on slide 50 says four. The number is not quizzed.' },
@@ -369,8 +379,11 @@ const lesson4: Draft = {
         'Fetal haemoglobin (HbF, α₂γ₂) has a higher oxygen affinity than haemoglobin A — which helps oxygen pass from the mother’s circulation to the fetus (slides 56, 58).',
         'At position H21 fetal haemoglobin has serine instead of histidine (when HbF is replaced by adult HbA, Ser 143 is replaced by His 143). The slide describes serine as more negatively charged than histidine, so it relatively repels 2,3-BPG: BPG binds HbF less strongly, and its oxygen affinity is higher (slide 57).',
       ],
-      keyPoints: ['HbF: Ser instead of His at H21 → less BPG bound → higher O₂ affinity → O₂ flows from mother to fetus.'],
-      sourceRefs: [...ref([56, 57, 58]), ...leh(172)],
+      keyPoints: [
+        'HbF: Ser instead of His at H21 → less BPG bound → higher O₂ affinity → O₂ flows from mother to fetus.',
+        'The graph (2026 deck, slide 60): saturation against pO₂ for fetal and maternal red cells. The fetal curve lies to the left of the maternal one; at the same pO₂ the fetal cells are more saturated (the arrow marks the gap), so O₂ flows from maternal oxyhaemoglobin to fetal deoxyhaemoglobin.',
+      ],
+      sourceRefs: [...ref([56, 57, 58]), ...ref2026([60]), ...leh(172)],
       notes: [
         { kind: 'clarified', text: 'His H21 (His 143) is one of the positive groups that hold BPG (slide 47). Serine lacks that positive charge, so the binding pocket is less positive — “more negatively charged” in relative terms. Lehninger confirms that α₂γ₂ fetal haemoglobin has a much lower affinity for BPG and a correspondingly higher affinity for O₂ (p. 172).' },
       ],
