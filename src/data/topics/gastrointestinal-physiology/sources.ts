@@ -10,16 +10,28 @@ import { slides, type ConceptDraft } from '@/data/topics/build';
 
 export const TOPIC_ID = 'gastrointestinal-physiology';
 
+// Slide alignment between the two 217-slide copies (checked slide by slide,
+// 2026-12-06, by comparing text and pictures):
+// - Original slide 49 (a pasted AI-chat screenshot on calcium absorption) is not
+//   in the Telegram copy, so original slides 50–178 are Telegram slides 49–177.
+// - The Telegram copy has one extra picture slide, 178 (sitting versus
+//   squatting, with the anorectal angle); from 179 the numbering aligns again.
+// - Original slide 133 (slow-wave graph with AI-chat screenshots beside it) is
+//   Telegram slide 132, where only the plain graph remains.
+// - The Telegram copy has no speaker notes; its text is otherwise the same.
 export const ds = (numbers: number[]): SourceReference[] => [
   ...slides('gi-digestive-system', numbers),
-  // The Telegram copy omits a blank slide after slide 48. Its slides 49–175
-  // therefore correspond to original lecture slides 50–176; after that point
-  // the numbering aligns again.
   ...slides(
     'gi-digestive-system-telegram-2026-12-04',
-    numbers.map((number) => (number >= 50 && number <= 176 ? number - 1 : number)),
+    numbers
+      .filter((number) => number !== 49)
+      .map((number) => (number >= 50 && number <= 178 ? number - 1 : number)),
   ),
 ];
+
+/** Slides that exist only in the Telegram copy (by Telegram slide number). */
+export const dsTelegramOnly = (numbers: number[]): SourceReference[] =>
+  slides('gi-digestive-system-telegram-2026-12-04', numbers);
 
 const L = (n: number) => `${TOPIC_ID}-${n}`;
 

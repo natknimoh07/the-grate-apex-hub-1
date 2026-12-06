@@ -4,6 +4,7 @@
 //   interactive.ts  — each lesson's interactive layer + reading extras
 //   questions.ts    — the topic question bank (quiz layer)
 //   questions-2026.ts — bank questions from the 2026 deck (added 2026-11-10)
+//   questions-vitc.ts — bank questions for lesson 7 (vitamin C, added 2026-12-06)
 //   section-questions.ts — five questions per reading section
 import { sectionQuestions } from '@/data/topics/free-radicals-and-oxygen-toxicity/section-questions';
 import { contentTopics } from '@/data/content-catalog';
@@ -11,6 +12,7 @@ import { buildTopic } from '@/data/topics/build';
 import { lessons } from '@/data/topics/free-radicals-and-oxygen-toxicity/lessons';
 import { questions } from '@/data/topics/free-radicals-and-oxygen-toxicity/questions';
 import { questions2026 } from '@/data/topics/free-radicals-and-oxygen-toxicity/questions-2026';
+import { questionsVitC } from '@/data/topics/free-radicals-and-oxygen-toxicity/questions-vitc';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/free-radicals-and-oxygen-toxicity/sources';
 
 export const freeRadicals = buildTopic({
@@ -25,7 +27,7 @@ export const freeRadicals = buildTopic({
   contentVersion: 2,
   concepts,
   lessons,
-  questions: [...questions, ...questions2026, ...sectionQuestions],
+  questions: [...questions, ...questions2026, ...questionsVitC, ...sectionQuestions],
   discrepancies,
   diagrams: [],
 });

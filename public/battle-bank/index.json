@@ -218,7 +218,7 @@
   {
    "id": "hb2-biochemistry",
    "name": "Biochemistry",
-   "total": 4283,
+   "total": 4299,
    "topics": [
     {
      "id": "fatty-acid-biosynthesis",
@@ -287,7 +287,7 @@
     {
      "id": "free-radicals-and-oxygen-toxicity",
      "title": "Free Radicals and Oxygen Toxicity",
-     "easy": 361,
+     "easy": 377,
      "medium": 1,
      "hard": 0,
      "unrated": 0

@@ -201,6 +201,30 @@ export const teaching: Teaching = {
       'For DNA, oxidised or otherwise altered bases, such as 8-hydroxydeoxyguanosine, are measured in cells and in urine, together with aldehyde adducts on bases and fragments of the sugar deoxyribose. For proteins, the markers include oxidised thiol groups, carbonyl groups formed when amino acid side chains are oxidised, aldehyde adducts, oxidation products of many amino acids, and tyrosine that has gained a nitro or halogen group, which points to attack by peroxynitrite or by hypochlorous acid from neutrophils.',
     ],
   },
+  'free-radicals-and-oxygen-toxicity-7': {
+    0: [
+      'Vitamin C is the everyday name for L-ascorbic acid. It dissolves in water, so it works in the watery parts of the cell and blood, in contrast to vitamin E, which sits in membranes. Its useful property is that it gives up electrons easily: when it does, the reduced form, ascorbic acid, becomes the oxidised form, dehydroascorbic acid. The same property makes it fragile, which is why solutions of vitamin C slowly spoil when exposed to air.',
+      'Most mammals make their own vitamin C in the liver, and the last enzyme on that route is L-gulonolactone oxidase. Humans, other primates and a few other species carry a damaged copy of that gene, so the enzyme is not active. As a result the vitamin has to arrive in food, mainly fruit and vegetables, which is why it is called a vitamin rather than just a metabolite.',
+    ],
+    1: [
+      'Ascorbic acid is a reducing agent, and most of its jobs follow from that. In the antioxidant role it hands an electron to a free radical, turning a dangerous radical into something harmless while becoming a fairly unreactive radical itself. It also hands electrons to the vitamin E radical left in membranes, restoring vitamin E so it can trap more lipid radicals, which is the relay seen earlier in this topic.',
+      'The same electron-donating ability keeps certain iron- and copper-containing enzymes working. Among them are the enzymes that put hydroxyl groups on proline and lysine in collagen, which is why collagen made without enough vitamin C is weak, and an enzyme in the synthesis of noradrenaline. Vitamin C also takes part in immune function and in iron absorption from food.',
+      'When vitamin C is completely absent for weeks, the body cannot make strong collagen, and the result is scurvy: bleeding gums, easy bruising, poor wound healing and loosening of teeth. The lecture also shows furunculosis, a skin infection with boils, among the pictures that go with deficiency.',
+    ],
+    2: [
+      'The lecture lists many things for which vitamin C has been used or studied, from colds and gum disease to skin infection and tuberculosis. It is helpful to separate two kinds of statements. One is well established: vitamin C prevents and cures scurvy. The other is a claim of benefit in common illnesses, for which the evidence is weak or mixed, and which the slides do not support with doses or trial data.',
+      'The idea that diets rich in fruit and vegetables protect against cancer, and that vitamin C might limit spread of breast cancer, comes from observation, and observation cannot tell whether vitamin C itself or something else in those foods is responsible. For that reason the app marks these slide statements as claims to check, not as treatment advice.',
+    ],
+    3: [
+      'To measure vitamin C in the laboratory, the method uses a colour reaction. In plasma, proteins would cloud the reaction, so they are first removed by adding trichloroacetic acid, which makes them precipitate, and centrifuging so that a clear liquid, the supernatant, is left.',
+      'In the supernatant, ascorbic acid is oxidised to dehydroascorbic acid. This product reacts with 2,4-dinitrophenylhydrazine to form a derivative that is red. After the incubation the strong acid, sulphuric acid, develops the colour, and the more vitamin C there was, the deeper the red.',
+      'A spectrophotometer passes light of 520 nm through the tube, and the red solution absorbs part of it. The absorbance reading is proportional to the concentration of the coloured complex, which is the basis of the Beer–Lambert law. Standards of known vitamin C, or the extinction coefficient, let you turn the reading into a concentration.',
+    ],
+    4: [
+      'The Beer–Lambert law says that absorbance A equals the molar extinction coefficient ε, multiplied by the path length l of the cuvette (usually 1 cm) and by the concentration c. So c = A ÷ (ε × l), in mol per litre. Multiplying by the molar mass of vitamin C, 176.13 g/mol, gives grams per litre, and multiplying by 1000 gives mg/L.',
+      'In an exercise like this, a result is only meaningful when compared with a reference value. A learner should compare the measured plasma level with the expected range, remembering that one measurement of one person cannot by itself show deficiency or excess, and that the stored sample, the time of day and recent intake can all change the result.',
+    ],
+  },
   'free-radicals-and-oxygen-toxicity-6': {
     0: [
       'Atherosclerosis is the build-up of fatty, inflamed plaques in the walls of large arteries, and it lies behind most heart attacks and many strokes. It begins when the endothelium, the single layer of cells lining the artery, stops working normally. A dysfunctional endothelium lets LDL particles slip into the wall beneath it, where they are trapped and exposed to oxidants.',

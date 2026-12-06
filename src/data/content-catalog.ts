@@ -1601,6 +1601,7 @@ export const sourceFiles: SourceFile[] = [
     title: "Digestive System (Telegram copy, 2026-12-04)",
     slideCount: 217,
     textStatus: "text",
+    note: "Copy of the 217-slide Digestive System deck with the speaker notes removed. Slide 49 of the original (an AI-chat screenshot on calcium absorption) is missing, so original slides 50–178 are slides 49–177 here; slide 178 here is an extra sitting-versus-squatting picture; original slide 133 (slow-wave graph with AI screenshots) is slide 132 here. Same lecture content otherwise; see ds() in the topic sources.ts.",
   },
   {
     id: "aa-1-amino-acid-metabolism-telegram-2026-12-04",

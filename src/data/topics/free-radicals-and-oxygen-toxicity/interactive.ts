@@ -3,7 +3,7 @@
 // Steps from the 2026 deck (sg) were added on 2026-11-10 (contentVersion 2).
 import type { LessonConfusion } from '@/data/lesson-types';
 import { ask, learn, match, mcq, multi, order, recall, type InteractiveDraft } from '@/data/topics/build';
-import { hb, sg, type ConceptId } from '@/data/topics/free-radicals-and-oxygen-toxicity/sources';
+import { hb, sg, vcAssay, type ConceptId } from '@/data/topics/free-radicals-and-oxygen-toxicity/sources';
 
 type Steps = InteractiveDraft<ConceptId>[];
 
@@ -98,6 +98,21 @@ export const interactive: Record<string, Steps> = {
       'ROS rise further, the mitochondrial permeability transition pore opens and cytochrome c is released, so cells die.',
     ], sg([43, 44])),
   ],
+  'free-radicals-and-oxygen-toxicity-7': [
+    learn('Two forms of one vitamin', ['Vitamin C is L-ascorbic acid, a water-soluble vitamin. Its reduced form is ascorbic acid; when it gives up electrons (for example to a free radical) it becomes the oxidised form, dehydroascorbic acid. Because it is oxidised so readily, it is unstable in oxygen-containing solutions.'], { sourceRefs: vcAssay([2, 3]) }),
+    ask(mcq('c7-01', 'vitamin-c-antioxidant-assay', 'Which form of vitamin C is the reduced form?', 'Ascorbic acid', ['Dehydroascorbic acid', 'Ascorbyl radical only', 'Gulonolactone'], { explanation: 'Slides 2–3: ascorbic acid is reduced; dehydroascorbic acid is the oxidised form.' })),
+    ask(mcq('c7-02', 'vitamin-c-antioxidant-assay', 'According to the lecture, why can humans not make their own vitamin C?', 'The liver lacks active L-gulonolactone oxidase', ['The kidney cannot absorb the precursor from the diet', 'Vitamin C is destroyed by stomach acid before it is made', 'The body breaks it down as fast as it is formed'], { explanation: 'Slide 4: so it has to come from the diet.' })),
+    learn('What it does for the body', ['The lecture lists antioxidant activity, collagen manufacture, neurotransmitter biosynthesis, immune function and lowering of blood cholesterol among its roles, and says complete deficiency causes scurvy. As an antioxidant it neutralises free radicals and helps regenerate vitamin E — the relay you met in the antioxidant lesson.'], { sourceRefs: vcAssay([5, 6]) }),
+    ask(mcq('c7-03', 'vitamin-c-antioxidant-assay', 'What disease follows complete deficiency of vitamin C?', 'Scurvy', ['Pellagra', 'Beriberi', 'Rickets'], { explanation: 'Slide 5.', clinical: true })),
+    learn('Measuring it: the 2,4-DNPH assay', ['Ascorbic acid is oxidised to dehydroascorbic acid, which couples with 2,4-dinitrophenylhydrazine (2,4-DNPH) to give a red complex. The colour is read in a spectrophotometer at 520 nm, and a molar extinction coefficient of 4.14 × 10⁴ L mol⁻¹ cm⁻¹ turns the absorbance into a concentration with the Beer–Lambert law (A = εlc).'], { sourceRefs: vcAssay([12, 13, 15]) }),
+    ask(order('c7-04', 'vitamin-c-antioxidant-assay', 'Order the steps of the 2,4-DNPH assay.', ['Deproteinise the plasma with ice-cold 10% TCA', 'Centrifuge at 3,500 rpm for 20 minutes', 'Add DNPH reagent to the supernatant and incubate 3 hours at 37 °C', 'Add ice-cold 65% H₂SO₄ and stand 10 minutes', 'Read the absorbance at 520 nm'], { explanation: 'Slide 14.' })),
+    ask(mcq('c7-05', 'vitamin-c-antioxidant-assay', 'At what wavelength is the red 2,4-DNPH–dehydroascorbic acid complex read?', '520 nm', ['260 nm', '340 nm', '660 nm'], { explanation: 'Slide 12.' })),
+    recall('r7-01', 'vitamin-c-antioxidant-assay', 'Describe the principle of the 2,4-DNPH assay for vitamin C.', [
+      'Plasma is first deproteinised with trichloroacetic acid.',
+      'Ascorbic acid is oxidised to dehydroascorbic acid, which couples with 2,4-DNPH (with thiourea present).',
+      'The red complex is measured by absorbance at 520 nm and converted to concentration with ε = 4.14 × 10⁴ L mol⁻¹ cm⁻¹.',
+    ], vcAssay([12, 13, 15])),
+  ],
 };
 
 type ReadingExtras = { estimatedMinutes: number; xp: number; highYield: string[]; confusions: LessonConfusion[] };
@@ -138,6 +153,12 @@ export const readingExtras: Record<string, ReadingExtras> = {
       { confusion: 'All pregnant women need antioxidant supplements.', clarification: 'Antioxidant activity rises naturally; there is no evidence supplements are needed in normal pregnancy (HB slide 51).' },
       { confusion: 'p53 only ever lowers ROS.', clarification: 'After severe or extended stress it switches on pro-oxidant genes, raising ROS to eliminate damaged cells (2026 slide 47).' },
     ],
+  },
+  'free-radicals-and-oxygen-toxicity-7': {
+    estimatedMinutes: 10,
+    xp: 25,
+    highYield: ['Ascorbic acid = reduced; dehydroascorbic acid = oxidised.', 'Humans lack active L-gulonolactone oxidase, so vitamin C is dietary.', 'Complete deficiency causes scurvy.', '2,4-DNPH assay: red complex read at 520 nm.'],
+    confusions: [{ confusion: 'The red colour measures ascorbic acid directly.', clarification: 'Ascorbic acid is first oxidised to dehydroascorbic acid; that is what couples with 2,4-DNPH (slides 12–13).' }],
   },
   'free-radicals-and-oxygen-toxicity-6': {
     estimatedMinutes: 13,

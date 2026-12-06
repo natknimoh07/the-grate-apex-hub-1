@@ -25,4 +25,11 @@ export const keyWords: Record<string, LessonTerm[]> = {
     { term: 'Xanthine oxidase', meaning: 'Triggers ischaemia–reperfusion injury; allopurinol inhibits it.' },
     { term: 'Biomarkers', meaning: 'Measurable signs of antioxidant status or oxidation, such as SOD or malondialdehyde.' },
   ],
+  'free-radicals-and-oxygen-toxicity-7': [
+    { term: 'Ascorbic acid', meaning: 'The reduced form of vitamin C.' },
+    { term: 'Dehydroascorbic acid', meaning: 'The oxidised form of vitamin C.' },
+    { term: 'Scurvy', meaning: 'The disease of complete vitamin C deficiency.' },
+    { term: 'L-gulonolactone oxidase', meaning: 'The liver enzyme humans lack, so vitamin C must come from the diet.' },
+    { term: '2,4-DNPH', meaning: 'The reagent that couples with dehydroascorbic acid to give a red complex for the assay.' },
+  ],
 };
