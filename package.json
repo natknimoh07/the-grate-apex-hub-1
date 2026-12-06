@@ -42,6 +42,7 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
+    "postinstall": "node scripts/patch-expo-chunks.mjs",
     "prestart": "node scripts/assemble-games.mjs && node --import ./tests/register.mjs scripts/build-live-quiz-bank.mjs",
     "start": "expo start",
     "reset-project": "node ./scripts/reset-project.js",

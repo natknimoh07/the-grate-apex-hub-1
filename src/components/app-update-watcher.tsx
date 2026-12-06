@@ -14,14 +14,19 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // New versions, installed when the learner chooses (owner, 2026-11-10: the app was updated many
 // times a day, and reloading by itself each time was annoying). This compares the running version
-// (its entry script) with the live site's soon after opening, whenever the app comes back to the
+// (the start-up scripts named in the page) with the live site's soon after opening, whenever the app comes back to the
 // screen, and every few minutes. When a new version is out it shows "Update ready" with what is new
 // (public/whats-new.json) and two buttons, Update now and Later; on a lesson, quiz or battle page it
 // shows only a small chip, so nothing gets in the way. Nothing reloads the app but "Update now".
 // "Later" lasts for this visit: the learner can still update from Settings → Help → App updates, and
 // the next time the app is opened afresh it starts on the newest version anyway.
 
-const ENTRY = /\/_expo\/static\/js\/web\/entry-[a-f0-9]+\.js/;
+// A version is its start-up scripts: the entry script and the shared ones (__common, __vendor…,
+// __c-<topic>…). Since 2026-12-06 the shared script is split into files that keep their names until
+// their own code changes (scripts/split-common-chunk.cjs), so an update that only changes one topic
+// changes one of these names and not the entry script: all of them are compared, not just the entry.
+const VERSION_FILE = /\/_expo\/static\/js\/web\/(?:entry|__[a-z0-9-]+)-[a-f0-9]+\.js/g;
+const versionOf = (names: Iterable<string>) => [...new Set(names)].sort().join('|') || null;
 const EVERY_MS = 5 * 60_000;
 /** Pages where a popup would interrupt: only the chip there. */
 const BUSY = /^\/(learn\/(quiz|lesson|hb-lesson|hb-practice|review|apex|mock-exam|spotter|label|simulation)|social\/battle|games\/|onboarding|login)/;
@@ -29,17 +34,13 @@ const LATER_KEY = 'grateapex_update_later';
 
 function runningEntry() {
   if (typeof document === 'undefined') return null;
-  for (const script of Array.from(document.scripts)) {
-    const match = ENTRY.exec(script.src);
-    if (match) return match[0];
-  }
-  return null;
+  return versionOf(Array.from(document.scripts).flatMap((script) => [...script.src.matchAll(VERSION_FILE)].map((match) => match[0])));
 }
 
 async function liveEntry() {
   const response = await fetch(`/?version-check=${Date.now()}`, { cache: 'no-store' });
   if (!response.ok) return null;
-  return ENTRY.exec(await response.text())?.[0] ?? null;
+  return versionOf([...(await response.text()).matchAll(VERSION_FILE)].map((match) => match[0]));
 }
 
 async function liveNotes(): Promise<UpdateNote[]> {

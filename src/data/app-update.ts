@@ -19,7 +19,7 @@ export type AppUpdate = {
   ready: boolean;
   /** What it brings (empty: small fixes). */
   notes: UpdateNote[];
-  /** Its entry script, so "Later" applies to this version only. */
+  /** Its start-up scripts, so "Later" applies to this version only. */
   version: string | null;
   /** A check is running (Settings → Check now). */
   checking: boolean;
