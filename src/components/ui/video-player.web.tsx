@@ -52,7 +52,11 @@ export function VideoPlayer({
       controls={!bare}
       playsInline
       autoPlay={autoPlay}
-      preload={bare ? 'auto' : 'metadata'}
+      // Feed videos download nothing until the learner presses play: the poster is the
+      // still frame. With 'metadata' the browser fetched every video on the page at once
+      // (the feed had 6 copies of one reposted video, each downloaded in full alongside the
+      // app's own script), which made the Feed slow to open (2026-12-06).
+      preload={bare || autoPlay ? 'auto' : safeUrl(url) ? 'none' : 'metadata'}
       aria-label={label}
       onEnded={onEnded}
       onTimeUpdate={onProgress ? (event) => {
