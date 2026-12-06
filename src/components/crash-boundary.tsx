@@ -2,7 +2,8 @@ import { router, usePathname } from 'expo-router';
 import { Component, type ErrorInfo, type ReactNode, useEffect, useState } from 'react';
 import { Platform } from 'react-native';
 
-import { ErrorScreen } from '@/components/ui/state-views';
+import { ErrorScreen, LoadingState } from '@/components/ui/state-views';
+import { applyAppUpdate, isMissingPieceError, recoverFromMissingPiece } from '@/data/app-update';
 import { reportCrash } from '@/lib/crash-report';
 
 // Catches a crash in any page (owner, 2026-10-25: a battle crash used to blank the
@@ -11,7 +12,7 @@ import { reportCrash } from '@/lib/crash-report';
 // Going to another page clears it.
 
 type Props = { children: ReactNode; resetKey: string; onReset: () => void };
-type State = { error: Error | null };
+type State = { error: Error | null; updating?: boolean };
 
 class Boundary extends Component<Props, State> {
   state: State = { error: null };
@@ -22,14 +23,17 @@ class Boundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, info: ErrorInfo) {
     reportCrash(error, 'page', info.componentStack ?? undefined);
+    // An older version asking for a piece of the app a newer deploy replaced: get the new version once, by itself.
+    if (isMissingPieceError(error) && recoverFromMissingPiece()) this.setState({ updating: true });
   }
 
   componentDidUpdate(previous: Props) {
-    if (this.state.error && previous.resetKey !== this.props.resetKey) this.setState({ error: null });
+    if (this.state.error && previous.resetKey !== this.props.resetKey) this.setState({ error: null, updating: false });
   }
 
   render() {
     if (!this.state.error) return this.props.children;
+    if (this.state.updating) return <LoadingState label="Updating the app to the newest version…" />;
     return (
       <ErrorScreen
         title="Something went wrong"
@@ -37,7 +41,8 @@ class Boundary extends Component<Props, State> {
         primary={{
           label: 'Reload',
           onPress: () => {
-            if (Platform.OS === 'web' && typeof window !== 'undefined') window.location.reload();
+            // The saved copy of the page would bring the same old version back, so it is replaced first.
+            if (Platform.OS === 'web' && typeof window !== 'undefined') applyAppUpdate();
             else this.setState({ error: null });
           },
         }}

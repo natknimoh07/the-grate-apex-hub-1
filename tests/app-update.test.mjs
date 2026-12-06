@@ -54,6 +54,29 @@ describe('what is new in each update', () => {
     assert.match(sw, /const CACHE_PREFIX = 'grateapex-pwa-'/, 'the prefix used in app-update.ts is the worker\'s own');
   });
 
+  it('a page that cannot load its chunk after a deploy updates itself once instead of crashing', () => {
+    // Crash report 2026-12-05: "AsyncRequireError: Loading module …/lesson-<hash>.js failed" on /learn/lesson.
+    const store = read('src/data/app-update.ts');
+    const pattern = /const MISSING_PIECE = (\/.+\/i);/.exec(store);
+    assert.ok(pattern, 'the missing-piece pattern is in app-update.ts');
+    const regex = eval(pattern[1]);
+    for (const text of [
+      'AsyncRequireError Loading module https://grateapex.vercel.app/_expo/static/js/web/lesson-df96055c7b4ef8cab3342566c4ed139f.js failed.',
+      'ChunkLoadError Loading chunk 7 failed',
+      'TypeError Failed to fetch dynamically imported module: https://x/y.js',
+    ]) assert.match(text, regex);
+    for (const text of ['TypeError Cannot read properties of undefined', 'Error Network request failed']) assert.doesNotMatch(text, regex, 'other crashes still show the error screen');
+    // Once only: no reload loop for a page that keeps failing.
+    assert.match(store, /RECOVER_GAP_MS = 2 \* 60_000/);
+    assert.match(store, /if \(Date\.now\(\) - last < RECOVER_GAP_MS\) return false;/);
+    assert.match(store, /\} catch \{\r?\n    return false;/, 'no remembered attempt, no reload');
+    // The crash screen uses it, and its Reload button replaces saved pages too.
+    const boundary = read('src/components/crash-boundary.tsx');
+    assert.match(boundary, /isMissingPieceError\(error\) && recoverFromMissingPiece\(\)/);
+    assert.match(boundary, /applyAppUpdate\(\)/);
+    assert.doesNotMatch(boundary, /location\.reload/, 'only applyAppUpdate reloads');
+  });
+
   it('never reloads the app by itself', () => {
     const watcher = read('src/components/app-update-watcher.tsx');
     assert.doesNotMatch(watcher, /location\.reload/, 'the watcher must offer the update, not reload');

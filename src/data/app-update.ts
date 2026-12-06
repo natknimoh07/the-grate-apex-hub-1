@@ -82,6 +82,37 @@ async function replaceSavedPages() {
   }
 }
 
+// A page that is part of an older version asks for a piece of the app (a page chunk such as
+// lesson-<hash>.js) that a newer deploy has replaced, so it fails to load (owner, 2026-12-06: "Something
+// went wrong" on several pages; crash report "AsyncRequireError: Loading module … failed").
+const MISSING_PIECE = /AsyncRequireError|Loading module .* failed|ChunkLoadError|Failed to fetch dynamically imported module|Importing a module script failed/i;
+
+export function isMissingPieceError(error: unknown) {
+  const item = error as { name?: unknown; message?: unknown } | null | undefined;
+  return MISSING_PIECE.test(`${String(item?.name ?? '')} ${String(item?.message ?? '')}`);
+}
+
+const RECOVER_KEY = 'grateapex_missing_piece_recovery';
+const RECOVER_GAP_MS = 2 * 60_000;
+
+/**
+ * For a missing-piece error: gets the newest version (saved pages replaced, then a reload), once. Returns
+ * false when it already tried in the last two minutes, or cannot remember that it did, so a page that
+ * keeps failing shows its error instead of reloading in a loop.
+ */
+export function recoverFromMissingPiece(): boolean {
+  if (Platform.OS !== 'web' || typeof window === 'undefined') return false;
+  try {
+    const last = Number(sessionStorage.getItem(RECOVER_KEY) ?? 0);
+    if (Date.now() - last < RECOVER_GAP_MS) return false;
+    sessionStorage.setItem(RECOVER_KEY, String(Date.now()));
+  } catch {
+    return false;
+  }
+  applyAppUpdate();
+  return true;
+}
+
 /** Installs the new version: the page loads again from the live site. Only the learner's "Update now" calls this. */
 export function applyAppUpdate() {
   if (Platform.OS === 'web' && typeof window !== 'undefined') void replaceSavedPages().finally(() => window.location.reload());
