@@ -83,7 +83,13 @@ describe('what is new in each update', () => {
     // deploy added another 12 MB entry script to the cache until storage was full.
     const sw = read('public/sw.js');
     assert.match(sw, /async function filesOfEntry/, 'the chunk list is read from the entry script');
-    assert.match(sw, /await Promise\.all\(chunks\.map\(save\)\)/, 'every chunk the entry names is saved with the page');
+    assert.match(sw, /await saveOneByOne\(cache, chunks\)/, 'every chunk the entry names is saved with the page');
+    // Owner, 2026-12-06: "when I tap Biochemistry nothing opens". Saving all of a new version at once filled the
+    // phone's connection and the tapped page waited behind it: one file at a time, low priority, not on slow links.
+    assert.match(sw, /for \(const file of files\)/, 'saved one file at a time');
+    assert.match(sw, /priority: 'low'/, 'at low priority');
+    assert.match(sw, /if \(pages && !slowConnection\(\)\)/, 'page chunks are not saved ahead on a slow connection');
+    assert.match(sw, /\{ pages: false \}/, 'install saves only what the start page needs');
     assert.match(sw, /async function pruneOldVersions/, 'versions no saved page uses are removed');
     assert.match(sw, /refreshShell\(request, cached\.clone\(\)\)/, 'the version the learner was on is kept');
     assert.match(sw, /storage full: the script is still used this time/, 'a full cache never stops a script from loading');

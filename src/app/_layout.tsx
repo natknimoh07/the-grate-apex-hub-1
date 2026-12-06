@@ -36,10 +36,16 @@ import { loadWebFonts } from '@/lib/web-fonts';
 import { routes } from '@/lib/routes';
 import { initAnalytics } from '@/lib/analytics';
 import { warmPagesSoon } from '@/lib/warm-pages';
+import { installPageLoadWatch } from '@/lib/page-loads';
+import { PageLoadingNotice } from '@/components/page-loading-notice';
 import { installWebScrolling } from '@/lib/web-scrolling';
 import { installCrashReporting } from '@/lib/crash-report';
 import { useHomeUnderneath } from '@/lib/home-underneath';
 import { FirstTimeTips } from '@/components/first-time-tips';
+
+// A page script that is slow or stalls is retried and shown as "Opening…" (lib/page-loads.ts).
+// Installed before any page is opened.
+installPageLoadWatch();
 
 SplashScreen.preventAutoHideAsync();
 
@@ -249,6 +255,7 @@ export default function TabLayout() {
               <CoinGiftSync />
               <CoinGainFloat />
               <AppUpdateWatcher />
+              <PageLoadingNotice />
               <ProfileCardHost />
               <LeaguePromotionWatcher />
               <NotificationPrompt />

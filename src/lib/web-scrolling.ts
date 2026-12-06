@@ -7,7 +7,7 @@ import { Platform } from 'react-native';
 //    redraw as the pointer crossed it: frames of 100–480 ms while scrolling
 //    (measured 2026-10-24; phones have no hover, which is why they felt smoother).
 //    While a page scrolls its content ignores the mouse, and 150 ms after the
-//    last scroll it reacts again.
+//    last scroll it reacts again. Mouse and trackpad only: never on touch screens.
 // 2. Page Up / Page Down, Space, the arrow keys, Home and End scroll the page
 //    straight away, without clicking into it first (the page is a scrolling box
 //    inside the window, which the browser only scrolls once it has focus).
@@ -15,8 +15,15 @@ import { Platform } from 'react-native';
 
 const SCROLLING = 'data-gx-scrolling';
 const IDLE_MS = 150;
+// Only for a mouse or trackpad. On a phone this made the page ignore taps: a finger always moves a
+// little while tapping, the page scrolls a pixel, and the tap landed while the page was ignoring it
+// (owner, 2026-12-06: "when I tap Biochemistry on Study nothing opens", "tap Show in Settings and
+// nothing shows"). Phones have no hover, so they never needed it.
+const MOUSE = '(hover: hover) and (pointer: fine)';
 const CSS = `
-[${SCROLLING}] > * { pointer-events: none; }
+@media ${MOUSE} {
+  [${SCROLLING}] > * { pointer-events: none; }
+}
 @media (min-width: 900px) and (pointer: fine) {
   * { scrollbar-width: thin; scrollbar-color: rgba(128, 128, 140, 0.45) transparent; }
 }
@@ -33,7 +40,10 @@ export function installWebScrolling() {
   document.head.appendChild(style);
 
   const timers = new Map<Element, ReturnType<typeof setTimeout>>();
+  const mouse = typeof window.matchMedia === 'function' ? window.matchMedia(MOUSE) : null;
   const markScrolling = (box: Element) => {
+    // Touch screens: nothing to do (see MOUSE above).
+    if (!mouse?.matches) return;
     if (!timers.has(box)) box.setAttribute(SCROLLING, '');
     clearTimeout(timers.get(box));
     timers.set(box, setTimeout(() => {

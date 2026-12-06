@@ -36,15 +36,33 @@ async function filesOfPage(cache, html) {
   return { entry, direct, chunks: entry ? await filesOfEntry(cache, entry) : [] };
 }
 
-async function precacheShellAssets(cache, html) {
-  const save = async (file) => {
-    if (!(await cache.match(file))) await cache.add(file).catch(() => undefined);
-  };
+// Saved ONE FILE AT A TIME, at low priority (owner, 2026-12-06: "when I tap Biochemistry nothing
+// opens"). Saving all ~100 files of a new version at once, right when the app opened, filled a
+// phone's connection for a minute after every deploy, and the page the learner tapped waited behind
+// them with a blank screen. On a slow connection or with data saver on, page chunks are not saved
+// ahead at all (they are saved when opened; a missing one makes the app load the new version).
+function slowConnection() {
+  const connection = self.navigator && self.navigator.connection;
+  if (!connection) return false;
+  return connection.saveData === true || ['slow-2g', '2g', '3g'].includes(connection.effectiveType || '');
+}
+
+async function saveOneByOne(cache, files) {
+  for (const file of files) {
+    try {
+      if (await cache.match(file)) continue;
+      const response = await fetch(file, { priority: 'low', credentials: 'same-origin' });
+      if (response.ok && response.type === 'basic') await cache.put(file, response);
+    } catch { /* saving ahead is a favour */ }
+  }
+}
+
+async function precacheShellAssets(cache, html, { pages = true } = {}) {
   const page = await filesOfPage(cache, html);
-  await Promise.all(page.direct.map(save));
+  await saveOneByOne(cache, page.direct);
   // The entry script is saved now, so the chunk list can be read from it.
   const chunks = page.entry ? await filesOfEntry(cache, page.entry) : [];
-  await Promise.all(chunks.map(save));
+  if (pages && !slowConnection()) await saveOneByOne(cache, chunks);
   return { entry: page.entry, files: new Set([...page.direct, ...chunks]) };
 }
 
@@ -109,7 +127,9 @@ self.addEventListener('install', (event) => {
       const cache = await caches.open(CACHE_NAME);
       await Promise.all(APP_SHELL.map((url) => cache.add(url).catch(() => undefined)));
       const shell = await cache.match('/');
-      if (shell) await precacheShellAssets(cache, await shell.text());
+      // Only what the start page needs: a long install could be stopped by the browser, and then this
+      // worker would never take over. The page chunks follow on the next open (refreshShell).
+      if (shell) await precacheShellAssets(cache, await shell.text(), { pages: false });
     } catch { /* caching is optional */ }
     await self.skipWaiting();
   })());

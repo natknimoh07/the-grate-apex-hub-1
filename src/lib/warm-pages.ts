@@ -12,6 +12,8 @@
 // is never loaded twice. If expo-router changes how that works, this does nothing.
 import { Platform } from 'react-native';
 
+import { loadQuietly } from '@/lib/page-loads';
+
 /** Page files to get ready, most likely first (paths as in src/app). */
 export const WARM_PAGES = [
   './learn/index.tsx',
@@ -51,10 +53,19 @@ const whenIdle = (run: () => void) => {
 
 let started = false;
 
+function slowConnection() {
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+  if (!connection) return false;
+  return connection.saveData === true || ['slow-2g', '2g', '3g'].includes(connection.effectiveType ?? '');
+}
+
 /** Called once the app has started (app/_layout.tsx). Web only. */
 export function warmPagesSoon() {
   if (started || Platform.OS !== 'web' || typeof window === 'undefined') return;
   started = true;
+  // On a slow connection or with data saver on, every byte is the learner's: download pages only
+  // when they are opened, so a page they tap never waits behind one they did not.
+  if (slowConnection()) return;
   setTimeout(() => {
     let routes: Map<string, RouteNode>;
     try {
@@ -76,7 +87,8 @@ export function warmPagesSoon() {
       }
       let result: unknown;
       try {
-        result = node.loadRoute?.();
+        // Not shown as "Opening…" (lib/page-loads.ts): the learner did not ask for it.
+        result = loadQuietly(() => node.loadRoute?.());
       } catch {
         result = null;
       }
