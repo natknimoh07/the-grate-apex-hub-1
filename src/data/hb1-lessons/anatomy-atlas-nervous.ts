@@ -14,6 +14,7 @@ export const anatomyAtlasNervous: Hb1Lesson = {
   source: "Connective tissue 2021 and Nervous tissue 26 slides; di Fiore’s Atlas of Histology ch. 7",
   quizId: "axnrv",
   quizName: "Quiz · Nervous Tissue Atlas",
+  pastTopics: ['nervous-tissue'],
   sections: numberFigures([
     {"id": "x-ct176", "title": "The human nervous system", "kicker": "Lecture slide 176 · Drawing", "blocks": [{"k": "illus", "src": "/figures/hb1-micro/ct176.jpg", "w": 960, "h": 853, "cap": "The human nervous system", "credit": "Lecture slide 176, Connective Tissue 2021 (lecture slides)", "url": "", "side": 1, "note": "Look for: 1) Brain + cord = CNS · 2) Nerves + ganglia = PNS · 3) Autonomic to organs"}, {"k": "p", "x": "The brain and spinal cord form the central nervous system; nerves and ganglia form the peripheral. The autonomic nerves to organs are drawn too."}, {"k": "p", "x": "<b>Shows:</b> Nervous system overview."}]},
     {"id": "x-ct177", "title": "Basic divisions of the nervous system", "kicker": "Lecture slide 177 · Drawing", "blocks": [{"k": "illus", "src": "/figures/hb1-micro/ct177.jpg", "w": 727, "h": 929, "cap": "Basic divisions of the nervous system", "credit": "Lecture slide 177, Connective Tissue 2021 (lecture slides)", "url": "", "side": 1, "note": "Look for: 1) CNS · 2) PNS · 3) Ganglia"}, {"k": "p", "x": "Brain and spinal cord (CNS) with nerves and ganglia (PNS)."}, {"k": "p", "x": "<b>Shows:</b> CNS and PNS."}]},

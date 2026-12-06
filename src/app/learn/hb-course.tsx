@@ -1,6 +1,7 @@
 import { findLessonPractice, findPractice, resumeHref, resumeLabel, useQuizDrafts } from '@/hooks/use-quiz-drafts';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
+import { usePastQuestions } from '@/data/past-questions';
 import { StyleSheet, View } from 'react-native';
 
 import { BackLink } from '@/components/learning/nav-bits';
@@ -42,6 +43,8 @@ export default function LegacyCourseScreen() {
   const params = useLocalSearchParams<{ course?: string | string[]; tab?: string | string[] }>();
   const course = legacyCourse(param(params.course));
   const progress = useProgress();
+  // HB2 lessons count the past exam questions about them in their practice.
+  usePastQuestions(course?.subject ? [course.id] : []);
   const history = useQuestionHistory();
   const now = useNow();
   // The original questions in the same spaced-review engine (HB2 questions are in Study → Spaced review).

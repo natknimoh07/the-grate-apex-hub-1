@@ -13,7 +13,7 @@ export const bmcStereochemistry: Hb1Lesson = {
   source: 'SOB STEREOCHEMISTRY SMS 151 BMC PPT SEM 1 2025 2026.pptx (S. O. Bekoe)',
   quizId: 'ste',
   quizName: 'Quiz 8 · Stereochemistry',
-  pastTopics: [],
+  pastTopics: ['hydrocarbons'],
   sections: [
     {
       id: 'ste-overview',

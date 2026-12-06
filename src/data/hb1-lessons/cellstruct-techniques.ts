@@ -14,6 +14,7 @@ export const cellstructTechniques: Hb1Lesson = {
   source: '2025 BIOL 151 CELL STRUCTURE.pdf (pages 97–188)',
   quizId: 'cste',
   quizName: 'Quiz · Light Microscopy Techniques and Electron Microscopy (lesson)',
+  pastTopics: ['microscopy-techniques', 'specimen-preparation'],
   pastSets: ['s2'],
   sections: numberFigures([
     {

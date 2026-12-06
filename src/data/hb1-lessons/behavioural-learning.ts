@@ -12,6 +12,7 @@ export const behaviouralLearning: Hb1Lesson = {
   source: 'LECTURE 3 learning lecture revised.pptx (Dr F. E. Owusu-Ansah)',
   quizId: 'lrn',
   quizName: 'Topic Review — Learning',
+  pastTopics: ['learning-and-conditioning'],
   sections: [
     {
       id: 'lrn-overview',

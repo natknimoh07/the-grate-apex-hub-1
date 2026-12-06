@@ -178,7 +178,8 @@ export function QuestionCard({
   const yourAnswer = !correct && revealed ? answerText(question, value) : null;
 
   return (
-    <Animated.View style={[styles.card, compact && styles.cardCompact, motion]}>
+    <Animated.View style={[styles.card, compact && styles.cardCompact, question.past && styles.cardPast, motion]}>
+      {question.past ? <Pill label="Past exam question" tone="gold" style={styles.pastPill} /> : null}
       {headingParts.length > 0 || onStar ? (
         <View style={styles.headRow}>
           <Text style={styles.heading}>{headingParts.join(' · ')}</Text>
@@ -666,6 +667,9 @@ function createStyles(colors: ThemeColors) {
       ...elevation(colors, 1),
     },
     cardCompact: { padding: 18, marginBottom: 12 },
+    // A question from a past exam paper stands out from the lesson's own questions (owner, 2026-12-06).
+    cardPast: { borderLeftWidth: 5, borderLeftColor: colors.accent },
+    pastPill: { marginBottom: 10 },
     heading: { flex: 1, fontSize: 11, fontWeight: '800', color: colors.textTertiary, letterSpacing: 1, marginBottom: 10 },
     headRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
     starButton: { padding: 4, marginTop: -4, marginRight: -4 },

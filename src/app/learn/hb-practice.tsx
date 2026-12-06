@@ -22,6 +22,7 @@ import { bankHasAll, bankQuestions, buildPractice, legacyCourse, lessonQuestionT
 import { shuffleSeeded } from '@/data/legacy-questions';
 import { modeSettings, modeTitle, parsePracticeMode } from '@/data/practice-modes';
 import { pastTopicTitle } from '@/data/past-question-topics';
+import { loadPastQuestions } from '@/data/past-questions';
 import { loadPrePost, percentOf, savePrePost } from '@/data/prepost';
 import { buildLocalPractice, hb2LessonById, hb2Sets } from '@/data/hb2-study';
 import { legacyQuestionMemory, legacyReviewFor } from '@/data/legacy-review';
@@ -96,6 +97,7 @@ function LegacyPracticeAttempt() {
       const isHb2SupplSet = course.subject && setId && !hb2Sets(course.id).find((s) => s.id === setId);
       if (course.subject && !isHb2SupplSet && practice.kind !== 'pastTopic') {
         // HB2: this app's questions (their ids feed spaced review).
+        await loadPastQuestions(course.id).catch(() => undefined); // each lesson's own past exam questions
         const sets = hb2Sets(course.id);
         const all = sets.flatMap((item) => item.questions);
         const set = setId ? sets.find((item) => item.id === setId) : undefined;

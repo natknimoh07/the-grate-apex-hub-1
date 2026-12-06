@@ -645,7 +645,7 @@
 {"id":"p:ls-cpst:cpst22","topic":"Filling","level":null,"prompt":"Double-clicking the fill handle of a formula","options":["Deletes the formula entirely","Copies it down the column","Opens the Fill Series dialog","Hides the fill handle"],"answer":1},
 {"id":"p:ls-cpst:cpst23","topic":"Filling","level":null,"prompt":"Holding Ctrl while dragging two selected numbers","options":["Extends a growth series","Copies, not extends","Deletes the selected cells","Creates a line chart"],"answer":1},
 {"id":"p:ls-cpst:cpst24","topic":"Filling","level":null,"prompt":"Starting “Jan, Mar” and dragging gives","options":["Apr, May, Jun","May, Jul, Aug","May, Jul, Sep","Feb, Apr, Jun"],"answer":2},
-{"id":"p:ls-cpst:cpst25","topic":"Filling","level":null,"prompt":"In Fill → Series, the Growth type","options":["Adds the step value each time","Repeats the first value","Adds one day each time","Multiplies by the step"],"answer":3},
+{"id":"p:ls-cpst:cpst25","topic":"Filling","level":null,"prompt":"In Fill → Series, the Growth type","options":["Multiplies by the step","Adds the step value each time","Repeats the first value","Adds one day each time"],"answer":0},
 {"id":"p:ls-cpst:cpst26","topic":"Filling","level":null,"prompt":"A custom list may contain","options":["Only plain numbers","Only calendar dates","Formulas and functions","Text (with or without numbers)"],"answer":3},
 {"id":"p:ls-cpfm:cpfm01","topic":"Formulas","level":null,"prompt":"A cell holding a formula displays","options":["The formula text","Nothing until printed","Its cell address","Its result"],"answer":3},
 {"id":"p:ls-cpfm:cpfm02","topic":"Formulas","level":null,"prompt":"Which key shows a formula inside its cell for editing?","options":["F4","F9","F2","F12"],"answer":2},

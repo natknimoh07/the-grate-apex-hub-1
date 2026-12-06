@@ -13,6 +13,7 @@ export const biolchemElements: Hb1Lesson = {
   source: 'BIOL 157_Lecture 1.pdf',
   quizId: 'bcel',
   quizName: 'Quiz · Elemental Composition of Cells (lesson)',
+  pastTopics: ['origins-and-elements'],
   pastSets: ['s1'],
   sections: numberFigures([
     {

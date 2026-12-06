@@ -15,6 +15,7 @@ export const biochemistryPracUrinalysis: Hb1Lesson = {
   source: '07 Urinalysis.pdf (Department of Molecular Medicine, KNUST)',
   quizId: 'prurin',
   quizName: 'Quiz · Practical 7: Urinalysis (lesson)',
+  pastTopics: ['laboratory-practicals'],
   sections: [
     {
       id: 'uri-urine',

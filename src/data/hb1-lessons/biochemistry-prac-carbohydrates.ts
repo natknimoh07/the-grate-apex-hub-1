@@ -14,6 +14,7 @@ export const biochemistryPracCarbohydrates: Hb1Lesson = {
   source: '06 CARBOHYDRATES.pdf (Department of Molecular Medicine, KNUST)',
   quizId: 'prcarb',
   quizName: 'Quiz · Practical 5: Carbohydrate Tests (lesson)',
+  pastTopics: ['laboratory-practicals'],
   sections: [
     {
       id: 'carb-basics',

@@ -14,6 +14,7 @@ export const biolchemBonds: Hb1Lesson = {
   source: 'BIOL 157 Lecture 4 (DOC-20260202-WA0027.pdf)',
   quizId: 'bcbo',
   quizName: 'Quiz · Bond Formation and Molecules (lesson)',
+  pastTopics: ['general-chemistry'],
   pastSets: ['s4'],
   sections: numberFigures([
     {

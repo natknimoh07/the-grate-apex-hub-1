@@ -107,7 +107,7 @@ type Base = { course: string; lessonId?: string; concept: string };
 
 /** The original question, unchanged in meaning: multiple choice, or type-the-answer. */
 export function toQuestion(q: BankQuestion, base: Base): Question {
-  const common = { id: `legacy:${base.course}:${q.id}`, prompt: plainText(q.q), concept: base.concept || q.t || 'General', explanation: q.e ? plainText(q.e) : undefined, topicId: base.course, lessonId: base.lessonId, usage: 'quiz' as const, reviewEligible: false, image: q.img };
+  const common = { id: `legacy:${base.course}:${q.id}`, prompt: plainText(q.q), concept: base.concept || q.t || 'General', explanation: q.e ? plainText(q.e) : undefined, topicId: base.course, lessonId: base.lessonId, usage: 'quiz' as const, reviewEligible: false, image: q.img, past: q.tp !== undefined ? true : undefined };
   if (q.kind === 'input' || !q.o?.length || q.a < 0) return { ...common, type: 'type', accept: [String(q.ans ?? '')] };
   const options = q.o.map(plainText);
   const trueFalse = options.length === 2 && /^true$/i.test(options[0]) && /^false$/i.test(options[1]);

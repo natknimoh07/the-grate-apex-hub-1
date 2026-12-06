@@ -16,6 +16,7 @@ export const biochemistryGlycogen: Hb1Lesson = {
   source: 'LECTURE 10 Glycogen Metabolism[24].pdf (S. N. Darko); Glycogen Met 2024. physio pdf.pdf (L. A. Fondjo)',
   quizId: 'gyc',
   quizName: 'Quiz · Glycogen Metabolism (lesson)',
+  pastTopics: ['other'],
   pastSets: ['s16'],
   sections: numberFigures([
     {

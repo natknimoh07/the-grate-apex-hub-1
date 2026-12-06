@@ -13,6 +13,7 @@ export const algebraSets: Hb1Lesson = {
   source: 'MATH 157 ALGEBRA 1.pdf',
   quizId: 'alst',
   quizName: 'Quiz · Summation and Sets (lesson)',
+  pastTopics: ['numbers-sets-radicals'],
   pastSets: ['s1'],
   sections: [
     {

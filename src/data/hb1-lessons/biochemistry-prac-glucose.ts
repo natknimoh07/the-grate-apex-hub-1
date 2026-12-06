@@ -15,6 +15,7 @@ export const biochemistryPracGlucose: Hb1Lesson = {
   source: 'Determination of Glucose in Blood_Final.pdf (Department of Molecular Medicine, KNUST)',
   quizId: 'prglu',
   quizName: 'Quiz · Practical 6: Blood Glucose (lesson)',
+  pastTopics: ['laboratory-practicals'],
   sections: [
     {
       id: 'glu-control',

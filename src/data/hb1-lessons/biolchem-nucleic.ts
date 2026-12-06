@@ -13,6 +13,7 @@ export const biolchemNucleic: Hb1Lesson = {
   source: 'BIOL 157_Lecture 6-1.pdf',
   quizId: 'bcna',
   quizName: 'Quiz · Nucleic Acids (lesson)',
+  pastTopics: ['nucleic-acids'],
   pastSets: ['s6'],
   sections: numberFigures([
     {

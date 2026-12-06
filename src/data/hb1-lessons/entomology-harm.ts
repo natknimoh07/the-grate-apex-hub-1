@@ -12,6 +12,7 @@ export const entomologyHarm: Hb1Lesson = {
   source: '15.Common Injuries by Vectors.ppt; Venomous Insects_HB1_12.07.2023_BD.pdf',
   quizId: 'hrm',
   quizName: 'Topic Review — Venoms, Allergies and Injuries (lesson)',
+  pastTopics: ['other-vectors'],
   sections: [
     {
       id: 'hrm-types',

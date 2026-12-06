@@ -38,6 +38,15 @@
       ]
     },
     {
+      "id": "2026-12-06-past-questions-in-lessons",
+      "date": "2026-12-06",
+      "title": "Past exam questions inside every lesson",
+      "points": [
+        "A lesson's practice and quiz now include the past exam questions about that lesson, marked \"Past exam question\".",
+        "About 350 new Biochemistry past questions, with notes where a question had no single correct answer."
+      ]
+    },
+    {
       "id": "2026-12-06-gross-identification",
       "date": "2026-12-06",
       "title": "Identify the structures, like a practical",

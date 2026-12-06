@@ -12,6 +12,7 @@ export const statsContinuous: Hb1Lesson = {
   source: 'Statistical_Methods_5.pdf',
   quizId: 'stcd',
   quizName: 'Quiz · Continuous Distributions (lesson)',
+  pastTopics: ['probability'],
   pastSets: ['s6'],
   sections: [
     {
@@ -132,7 +133,7 @@ export const statsContinuous: Hb1Lesson = {
     ['An MGF of 4(4 − t)⁻¹ means an exponential with λ =', '4', ['1/4', '16', '−4'], 'λ/(λ − t).', 'Exponential'],
     ['In Gamma(α, β), β is the', 'Scale: average time between events', ['Shape: the number of events', 'Mean of the whole distribution', 'Rate of a Poisson process'], 'α is the shape.', 'Gamma'],
     ['Side effects every 3 days, waiting for the 4th: mean =', '12 days', ['7 days', '36 days', '4 days'], 'αβ.', 'Gamma'],
-    ['For the same example, Var(X) =', '36 days²', ['12 days²', '9 days²', '6 days²'], 'αβ².', 'Gamma'],
+    ['Side effects occur every 3 days on average. For the waiting time until the 4th side effect, Var(X) =', '36 days²', ['12 days²', '9 days²', '6 days²'], 'αβ².', 'Gamma'],
     ['Mean 6 weeks and variance 12 give', 'α = 3, β = 2', ['α = 2, β = 3', 'α = 6, β = 1', 'α = 1, β = 6'], 'αβ = 6, αβ² = 12.', 'Gamma'],
     ['Γ(5) equals', '24', ['120', '5', '4'], '(5 − 1)!.', 'Gamma'],
     ['Radiation Gamma(α = 2, β = 5): Var(X) =', '50', ['10', '25', '100'], '2 × 25.', 'Gamma'],

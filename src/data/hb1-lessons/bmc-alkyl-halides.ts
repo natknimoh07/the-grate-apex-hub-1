@@ -14,6 +14,7 @@ export const bmcAlkylHalides: Hb1Lesson = {
   source: 'BMC2026 (1).pptx, slides 1–45 (Prof. A. Brobbey)',
   quizId: 'rxh',
   quizName: 'Quiz · Alkyl Halides (lesson)',
+  pastTopics: ['alkyl-halides-and-aromatics'],
   bankTopics: ['RX Classification & Naming', 'RX Properties & Synthesis', 'SN1 / SN2 / Elimination', 'Organohalogen Compounds'],
   sections: [
     {

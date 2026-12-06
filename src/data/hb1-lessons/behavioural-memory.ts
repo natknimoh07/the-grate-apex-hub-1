@@ -14,6 +14,7 @@ export const behaviouralMemory: Hb1Lesson = {
   source: 'LECTURE 4 Memory.pptx (Mrs E. Ohenewa)',
   quizId: 'mem',
   quizName: 'Topic Review — Memory and Intelligence (lesson)',
+  pastTopics: ['learning-and-conditioning'],
   sections: [
     {
       id: 'mem-processes',

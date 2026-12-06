@@ -14,6 +14,7 @@ export const physiologySmoothMuscle: Hb1Lesson = {
   source: 'LECTURE 6 smooth muscle.pptx',
   quizId: 'smm',
   quizName: 'Quiz · Smooth Muscle (lesson)',
+  pastTopics: ['skeletal-muscle', 'cardiac-muscle'],
   pastSets: ['s6'],
   sections: numberFigures([
     {

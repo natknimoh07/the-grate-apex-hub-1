@@ -13,6 +13,7 @@ export const entomologyFleas: Hb1Lesson = {
   source: '12. Ectoparasitic Insects Fleas and Lice [Autosaved].pptx, slides 2–25',
   quizId: 'fle',
   quizName: 'Topic Review — Fleas (lesson)',
+  pastTopics: ['other-vectors'],
   sections: [
     {
       id: 'fle-body',

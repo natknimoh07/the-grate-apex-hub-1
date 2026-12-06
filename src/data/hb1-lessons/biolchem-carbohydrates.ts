@@ -13,6 +13,7 @@ export const biolchemCarbohydrates: Hb1Lesson = {
   source: 'BIOL 157_Lecture 5.pdf',
   quizId: 'bcca',
   quizName: 'Quiz · Carbohydrates (lesson)',
+  pastTopics: ['carbohydrates'],
   pastSets: ['s5'],
   sections: numberFigures([
     {

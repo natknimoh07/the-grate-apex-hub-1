@@ -13,6 +13,7 @@ export const biolchemProteins: Hb1Lesson = {
   source: 'BIOL 157_Lecture 7.pdf',
   quizId: 'bcpr',
   quizName: 'Quiz · Proteins (lesson)',
+  pastTopics: ['amino-acids-and-proteins'],
   pastSets: ['s7'],
   sections: numberFigures([
     {

@@ -14,6 +14,7 @@ export const statsDiscrete: Hb1Lesson = {
   source: 'Statistical_Methods_4.pdf',
   quizId: 'strv',
   quizName: 'Quiz · Discrete Distributions (lesson)',
+  pastTopics: ['probability'],
   pastSets: ['s5'],
   sections: [
     {

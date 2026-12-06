@@ -15,6 +15,7 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
   source: 'LECTURE 12 Beta Oxidation[46].pdf',
   quizId: 'lox',
   quizName: 'Quiz · Lipid Oxidation (lesson)',
+  pastTopics: ['other'],
   pastSets: ['s14'],
   sections: numberFigures([
     {

@@ -22,6 +22,7 @@ import {
   conceptKeyForItem,
   findLesson,
   getCourseTopics,
+  getLessonPastQuestions,
   getLessonQuestions,
   getQuestion,
   getQuestionsByIds,
@@ -162,7 +163,8 @@ function poolFor(scope: SelectionScope): Candidate[] {
       // first; its own step-by-step checkpoints top it up when the bank is short.
       if (!findLesson(scope.lessonId)) return [];
       const own = getLessonQuestions(scope.lessonId);
-      return [...wrap(own.filter(isQuizUsage)), ...wrap(own.filter((q) => !isQuizUsage(q)), 'checkpoint')];
+      // Past exam questions on the lesson (loaded with the course's past questions) join its own bank.
+      return [...wrap(own.filter(isQuizUsage)), ...wrap(getLessonPastQuestions(scope.lessonId)), ...wrap(own.filter((q) => !isQuizUsage(q)), 'checkpoint')];
     }
     case 'topic': {
       const topic = getTopic(scope.topicId);

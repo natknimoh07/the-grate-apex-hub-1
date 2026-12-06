@@ -13,7 +13,7 @@ export const bmcAlkanes: Hb1Lesson = {
   source: 'SMS 151 2025.pdf (Prof. I. Ayensu)',
   quizId: 'alk',
   quizName: 'Quiz 6 · Hydrocarbons & Alkanes',
-  pastTopics: [],
+  pastTopics: ['hydrocarbons'],
   sections: [
     {
       id: 'alk-overview',

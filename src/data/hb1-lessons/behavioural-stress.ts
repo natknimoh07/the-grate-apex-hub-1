@@ -13,6 +13,7 @@ export const behaviouralStress: Hb1Lesson = {
   source: 'Stress for HB1.pptx (Sr. Dr F. E. Owusu-Ansah)',
   quizId: 'str',
   quizName: 'Topic Review — Stress and Emotions',
+  pastTopics: ['motivation-and-emotion'],
   sections: [
     {
       id: 'str-emotions',

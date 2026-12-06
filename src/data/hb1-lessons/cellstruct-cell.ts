@@ -15,6 +15,7 @@ export const cellstructCell: Hb1Lesson = {
   source: '2025 BIOL 151 CELL STRUCTURE.pdf (pages 189–205, with the assignment topics from the set textbooks)',
   quizId: 'csce',
   quizName: 'Quiz · Cell Fundamentals (lesson)',
+  pastTopics: ['cell-biology'],
   pastSets: ['s3'],
   sections: numberFigures([
     {

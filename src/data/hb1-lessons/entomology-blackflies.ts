@@ -13,6 +13,7 @@ export const entomologyBlackflies: Hb1Lesson = {
   source: '7. BLACKFLIES.pptx (R. C. Brenya)',
   quizId: 'blk',
   quizName: 'Topic Review — Blackflies (lesson)',
+  pastTopics: ['other-vectors'],
   sections: [
     {
       id: 'blk-adult',

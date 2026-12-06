@@ -4,7 +4,8 @@
 // quiz can mix them with lesson questions, and results and retakes show them.
 import { useEffect, useState } from 'react';
 
-import { registerExtraQuestions } from '@/data/curriculum';
+import { registerExtraQuestions, registerLessonPastQuestions } from '@/data/curriculum';
+import { PAST_QUESTION_LESSONS } from '@/data/past-question-lessons';
 import { loadLegacyBank, toQuestion } from '@/data/legacy-study';
 import { OTHER_PAST_TOPIC, pastTopicTitle } from '@/data/past-question-topics';
 import type { Question } from '@/data/questions';
@@ -33,6 +34,12 @@ export function loadPastQuestions(courseId: string): Promise<ByTopic> {
     }
     registerExtraQuestions([...byTopic.values()].flat());
     loaded.set(courseId, byTopic);
+    // Each lesson's practice asks the past questions about that lesson (data/past-question-lessons.ts).
+    const byId = new Map([...byTopic.values()].flat().map((question) => [question.id, question]));
+    for (const [lessonId, ids] of Object.entries(PAST_QUESTION_LESSONS[courseId] ?? {})) {
+      const list = ids.split(' ').map((id) => byId.get(`legacy:${courseId}:${id}`)).filter((question): question is Question => Boolean(question));
+      registerLessonPastQuestions(lessonId, list);
+    }
     return byTopic;
   });
   loading.set(courseId, promise);

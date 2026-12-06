@@ -13,6 +13,7 @@ export const bmcAromatics: Hb1Lesson = {
   source: 'LECTURE 1-SMS 151_AROMATICS_CARBONYLS_CARBOXYLICS.pptx, slides 1–56; Aromatics_lecture.pdf (J. N. A. Addotey)',
   quizId: 'aro',
   quizName: 'Quiz · Aromatic Compounds (lesson)',
+  pastTopics: ['alkyl-halides-and-aromatics'],
   pastSets: ['s4'],
   sections: [
     {

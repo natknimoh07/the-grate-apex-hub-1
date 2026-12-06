@@ -13,6 +13,7 @@ export const physiologyAns: Hb1Lesson = {
   source: 'LECTURE 8 ans.pptx (Physiology 1)',
   quizId: 'ans',
   quizName: 'Quiz · Autonomic Nervous System (lesson)',
+  pastTopics: ['autonomic-nervous-system'],
   pastSets: ['rv1'],
   sections: [
     {

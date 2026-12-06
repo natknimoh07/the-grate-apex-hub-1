@@ -14,6 +14,7 @@ export const cellstructMicroscopy: Hb1Lesson = {
   source: '2025 BIOL 151 CELL STRUCTURE.pdf (pages 15–96)',
   quizId: 'csmi',
   quizName: 'Quiz · Microscopy Fundamentals and Optics (lesson)',
+  pastTopics: ['microscopy-fundamentals', 'lens-aberrations'],
   pastSets: ['s1'],
   sections: numberFigures([
     {

@@ -13,6 +13,7 @@ export const biolchemAtoms: Hb1Lesson = {
   source: 'BIOL 157_Lecture 3.pdf',
   quizId: 'bcat',
   quizName: 'Quiz · Atomic Structure and Periodic Chemistry (lesson)',
+  pastTopics: ['general-chemistry'],
   pastSets: ['s3'],
   sections: numberFigures([
     {

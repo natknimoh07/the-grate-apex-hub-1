@@ -13,6 +13,7 @@ export const biolchemEvolution: Hb1Lesson = {
   source: 'BIOL 157_Lecture 2.pdf',
   quizId: 'bcev',
   quizName: 'Quiz · Evolution of Living Organisms (lesson)',
+  pastTopics: ['origins-and-elements'],
   pastSets: ['s2'],
   sections: numberFigures([
     {

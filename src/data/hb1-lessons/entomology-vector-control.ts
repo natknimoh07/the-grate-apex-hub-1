@@ -12,6 +12,7 @@ export const entomologyVectorControl: Hb1Lesson = {
   source: '3. IVM.pptx (R. C. Brenyah); Mosquito Control Methods.docx; Insecticide Treated Bed Nets; Roll Back Malaria: Its Successes and Failures',
   quizId: 'ivm',
   quizName: 'Topic Review — Vector Control (lesson)',
+  pastTopics: ['vector-control'],
   sections: [
     {
       id: 'ivm-what',

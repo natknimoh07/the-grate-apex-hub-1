@@ -14,6 +14,7 @@ export const anatomyAtlasUterus: Hb1Lesson = {
   source: "Female reproductive system MICRO 2025 slides; practical micrographs; di Fiore’s Atlas of Histology ch. 19",
   quizId: "axute",
   quizName: "Quiz · Female Atlas II: Tube, Uterus and the Cycle",
+  pastTopics: ['embryology'],
   sections: numberFigures([
     {"id": "x-fe085", "title": "Ovary and uterine tube", "kicker": "Lecture slide 85 · Drawing", "blocks": [{"k": "illus", "src": "/figures/hb1-micro/fe085.jpg", "w": 719, "h": 570, "cap": "Ovary and uterine tube", "credit": "Lecture slide 85, Female Reproductive System Micro 2025 (lecture slides)", "url": "", "side": 1, "note": "Look for: 1) Fimbriae catch the ovum · 2) Follicles · 3) Corpus luteum"}, {"k": "p", "x": "Infundibulum and fimbriae over the ovary, a mature corpus luteum, developing follicles, ovarian cysts and a discharged ovum."}, {"k": "p", "x": "<b>Shows:</b> Ovary and uterine tube."}]},
     {"id": "x-fe087", "title": "Parts of the uterine tube", "kicker": "Lecture slide 87 · Drawing", "blocks": [{"k": "illus", "src": "/figures/hb1-micro/fe087.jpg", "w": 893, "h": 827, "cap": "Parts of the uterine tube", "credit": "Lecture slide 87, Female Reproductive System Micro 2025 (lecture slides)", "url": "", "side": 1, "note": "Look for: 1) Infundibulum with fimbriae · 2) Ampulla widest · 3) Isthmus narrow"}, {"k": "p", "x": "Infundibulum, ampulla, isthmus and intramural part, about 10–12 cm long, from ovary to uterus."}, {"k": "p", "x": "<b>Shows:</b> Uterine tube."}]},

@@ -14,6 +14,7 @@ import { Type, type ThemeColors } from '@/constants/theme';
 import type { ClassSelection } from '@/data/class-curriculum';
 import { type LegacyCourse, type LegacyLessonMeta, loadLegacyLessonList } from '@/data/legacy-study';
 import { hb2Lessons } from '@/data/hb2-study';
+import { usePastQuestions } from '@/data/past-questions';
 import { useProgress } from '@/data/progress';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
@@ -29,6 +30,7 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
   const progress = useProgress();
   const [lessons, setLessons] = useState<LegacyLessonMeta[] | null>(null);
   const [failed, setFailed] = useState(false);
+  usePastQuestions(courses.filter((course) => course.subject).map((course) => course.id));
   useEffect(() => {
     let live = true;
     loadLegacyLessonList().then((list) => { if (live) setLessons(list); }).catch(() => { if (live) { setLessons([]); setFailed(true); } });

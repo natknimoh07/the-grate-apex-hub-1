@@ -229,6 +229,20 @@ export function registerExtraQuestions(list: readonly Question[]) {
   for (const question of list) extraQuestions.set(question.id, question);
 }
 
+/**
+ * Past exam questions that belong to a lesson (data/past-question-lessons.ts), once their course has
+ * loaded (data/past-questions.ts). A lesson's quiz and practice ask them with its own questions.
+ */
+const pastByLesson = new Map<string, Question[]>();
+
+export function registerLessonPastQuestions(lessonId: string, list: readonly Question[]) {
+  pastByLesson.set(lessonId, [...list]);
+}
+
+export function getLessonPastQuestions(lessonId: string): Question[] {
+  return pastByLesson.get(lessonId) ?? [];
+}
+
 export function getQuestion(questionId: string | undefined | null): Question | undefined {
   return questionId ? (questions().byId.get(questionId) ?? extraQuestions.get(questionId)) : undefined;
 }
@@ -253,7 +267,7 @@ export function getLessonQuestions(lessonId: string): Question[] {
 
 // The lesson's quiz bank (excludes interactive checkpoints).
 export function getLessonQuizBank(lessonId: string): Question[] {
-  return getLessonQuestions(lessonId).filter((question) => question.usage !== 'learn');
+  return [...getLessonQuestions(lessonId).filter((question) => question.usage !== 'learn'), ...getLessonPastQuestions(lessonId)];
 }
 
 export function hasLessonQuiz(lessonId: string) {

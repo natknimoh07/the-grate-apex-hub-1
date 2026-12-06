@@ -13,6 +13,7 @@ export const biolchemPathways: Hb1Lesson = {
   source: 'BIOL 157_Lecture 9.pdf',
   quizId: 'bcmp',
   quizName: 'Quiz · Metabolic Pathways (lesson)',
+  pastTopics: ['general-biochemistry'],
   pastSets: ['s9'],
   sections: numberFigures([
     {

@@ -46,6 +46,9 @@ type QuestionBase = {
   //         by Review); quiz — the lesson quiz bank (default)
   usage?: 'learn' | 'quiz';
   reviewEligible?: boolean; // default true
+  // From a past exam paper (owner, 2026-12-06): the question card says so, so a learner who meets it
+  // among a lesson's own questions knows it is an exam question.
+  past?: boolean;
   version?: number; // bump when the question's meaning changes
   sourceRefs?: SourceReference[];
   // A lecture diagram shown with the question, its printed labels hidden

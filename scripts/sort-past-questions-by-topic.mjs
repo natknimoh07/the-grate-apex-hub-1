@@ -73,6 +73,12 @@ const PAPER_TOPICS = {
     'Haem, Haemoglobin & Haemostasis': ['heme-metabolism', 'oxygen-carriers', 'blood-coagulation-and-fibrinolysis'],
     'Hormones & Endocrine System': ['hormones-endocrine-biochemistry'],
     Immunology: ['immunology'],
+    'Amino Acid Metabolism': ['amino-acid-metabolism'],
+    'Inborn Errors of Metabolism': ['inborn-errors-of-metabolism'],
+    'Fatty Acid Synthesis and Fatty Acids': ['fatty-acid-biosynthesis'],
+    'Cholesterol, Lipoproteins and Bile': ['cholesterol-and-bile-biosynthesis'],
+    'Free Radicals and Oxygen Toxicity': ['free-radicals-and-oxygen-toxicity'],
+    'Haem and Haemoglobin': ['heme-metabolism', 'oxygen-carriers'],
   },
   'hb2-physiology': {
     'CVS & Respiratory': ['cardiovascular-physiology', 'respiratory-physiology', 'blood'],

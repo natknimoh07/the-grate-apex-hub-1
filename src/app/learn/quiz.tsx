@@ -91,6 +91,8 @@ export default function QuizRoute() {
     ...(customPastTopicIds ?? []).map((id) => pastCourseForSubject(getTopic(id)!.subject)),
     ...(practiceIds ?? []).map(pastCourseOf).filter((id): id is string => Boolean(id)),
     ...examBanks(exam),
+    // A lesson's quiz also asks the past exam questions about that lesson.
+    ...(lessonId && findLesson(lessonId) ? [pastCourseForSubject(findLesson(lessonId)!.topic.subject)] : []),
   ];
   const pastReady = usePastQuestions(pastCourses);
 

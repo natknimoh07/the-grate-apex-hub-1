@@ -13,6 +13,7 @@ export const biolchemLipids: Hb1Lesson = {
   source: 'BIOL 157_Lecture 10.pdf',
   quizId: 'bcli',
   quizName: 'Quiz · Lipids (lesson)',
+  pastTopics: ['lipids'],
   pastSets: ['s10'],
   sections: numberFigures([
     {

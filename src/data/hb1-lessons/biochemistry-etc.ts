@@ -16,6 +16,7 @@ export const biochemistryEtc: Hb1Lesson = {
   source: 'LECTURE 8 ETC and Oxidative Phosphorylation -Revised-.pptx; LECTURE 11 Electron Transport Chain - PA 1[61].pdf (M. E. Annani-Akollor)',
   quizId: 'etc',
   quizName: 'Quiz · Electron Transport Chain (lesson)',
+  pastTopics: ['other'],
   pastSets: ['s15'],
   sections: numberFigures([
     {

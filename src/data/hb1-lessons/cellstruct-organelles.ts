@@ -13,6 +13,7 @@ export const cellstructOrganelles: Hb1Lesson = {
   source: '2025 BIOL 151 CELL STRUCTURE.pdf (pages 206–286)',
   quizId: 'csor',
   quizName: 'Quiz · Cytoplasmic Organelles (lesson)',
+  pastTopics: ['cell-biology'],
   pastSets: ['s4'],
   sections: numberFigures([
     {

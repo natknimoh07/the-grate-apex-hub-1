@@ -112,8 +112,8 @@ export const statsDescriptive: Hb1Lesson = {
   ],
   quiz: [
     ['The mean of 118, 120, 122, 125, 130, 130, 140 is about', '126.4', ['125.0', '130.0', '122.0'], '885 / 7.', 'Centre'],
-    ['The median of the same seven readings is', '125', ['126.4', '130', '122'], 'The 4th value.', 'Centre'],
-    ['The mode of the same seven readings is', '130', ['125', '126.4', '140'], 'Appears twice.', 'Centre'],
+    ['The median of the readings 118, 120, 122, 125, 130, 130, 140 is', '125', ['126.4', '130', '122'], 'The 4th value.', 'Centre'],
+    ['The mode of the readings 118, 120, 122, 125, 130, 130, 140 is', '130', ['125', '126.4', '140'], 'Appears twice.', 'Centre'],
     ['The best measure for the most common diagnosis on a ward is the', 'Mode', ['Mean', 'Median', 'Range'], 'Categorical data.', 'Centre'],
     ['The median is preferred for skewed data because it', 'Resists outliers', ['Uses every value', 'Is always largest', 'Needs no ordering'], 'Middle value.', 'Centre'],
     ['The range of 4.8, 5.1, 5.3, 6.0, 7.2, 9.0 is', '4.2', ['1.6', '6.2', '9.0'], '9.0 − 4.8.', 'Spread'],

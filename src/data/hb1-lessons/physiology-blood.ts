@@ -16,6 +16,7 @@ export const physiologyBlood: Hb1Lesson = {
   source: 'LECTURE 9 Blood & CVS  THE LECTURE-  Body Fluids.ppt',
   quizId: 'bld',
   quizName: 'Quiz · Blood (lesson)',
+  pastTopics: ['blood'],
   pastSets: ['s8'],
   sections: numberFigures([
     {

@@ -13,6 +13,7 @@ export const biolchemEnzymes: Hb1Lesson = {
   source: 'BIOL 157_Lecture 8.pdf',
   quizId: 'bcen',
   quizName: 'Quiz · Enzymes (lesson)',
+  pastTopics: ['enzymes-and-coenzymes'],
   pastSets: ['s8'],
   sections: numberFigures([
     {

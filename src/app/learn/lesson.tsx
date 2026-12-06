@@ -19,6 +19,8 @@ import { Columns, Screen } from '@/components/ui/screen';
 import { ErrorScreen, InlineNotice, LoadingState } from '@/components/ui/state-views';
 import { XpReward, XpToast } from '@/components/xp-toast';
 import type { ThemeColors } from '@/constants/theme';
+import { pastCourseForSubject } from '@/data/past-question-topics';
+import { usePastQuestions } from '@/data/past-questions';
 import { conceptKey, findLesson, getCourseInfo, getLessonQuizBank, isTrackableConcept } from '@/data/curriculum';
 import { classLessonCompletion, firstClassOffering, firstIncompleteClassBefore, isClassAhead, readAcademicTrial, readClassSelection } from '@/data/class-curriculum';
 import { lessonToText } from '@/data/ai-study';
@@ -78,6 +80,8 @@ function LessonPlayer({
   const found = findLesson(lessonId);
   const foundLesson = found?.lesson;
   const foundTopic = found?.topic;
+  // The lesson's quiz also asks the past exam questions about it, once they are loaded.
+  usePastQuestions(foundTopic ? [pastCourseForSubject(foundTopic.subject)] : []);
   const sessions = useLessonSessions();
   const { progress, memory, now } = useLearning();
   const [xpReward, setXpReward] = useState<XpReward | null>(null);

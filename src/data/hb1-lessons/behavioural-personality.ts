@@ -13,6 +13,7 @@ export const behaviouralPersonality: Hb1Lesson = {
   source: 'LECTURE 5 Personality updated.pptx (Mrs E. Ohenewa)',
   quizId: 'per',
   quizName: 'Topic Review — Personality',
+  pastTopics: ['schools-and-perspectives'],
   sections: [
     {
       id: 'per-define',

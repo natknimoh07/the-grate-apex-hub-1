@@ -14,6 +14,7 @@ export const cellstructMembrane: Hb1Lesson = {
   source: '2025 BIOL 151 CELL STRUCTURE.pdf (pages 287–410)',
   quizId: 'csme',
   quizName: 'Quiz · Plasma Membrane and Cell Fractionation (lesson)',
+  pastTopics: ['cell-biology'],
   pastSets: ['s5'],
   sections: numberFigures([
     {
