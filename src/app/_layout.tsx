@@ -35,6 +35,7 @@ import { useResolvedColorScheme, useTheme } from '@/hooks/use-theme';
 import { loadWebFonts } from '@/lib/web-fonts';
 import { routes } from '@/lib/routes';
 import { initAnalytics } from '@/lib/analytics';
+import { warmPagesSoon } from '@/lib/warm-pages';
 import { installWebScrolling } from '@/lib/web-scrolling';
 import { installCrashReporting } from '@/lib/crash-report';
 import { useHomeUnderneath } from '@/lib/home-underneath';
@@ -196,6 +197,8 @@ export default function TabLayout() {
     if (Platform.OS === 'web') (window as Window & { __grateapexBooted?: () => void }).__grateapexBooted?.();
     loadWebFonts();
     initAnalytics();
+    // Get the most-used pages ready in idle time, so a tap opens them at once (lib/warm-pages.ts).
+    warmPagesSoon();
     installWebScrolling();
     installCrashReporting();
   }, []);

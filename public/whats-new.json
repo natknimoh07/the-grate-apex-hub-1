@@ -2,6 +2,14 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-06-pages-open-faster",
+      "date": "2026-12-06",
+      "title": "Pages open faster after a tap",
+      "points": [
+        "The app now gets your most-used pages ready while it is idle, so they open sooner the first time you tap them."
+      ]
+    },
+    {
       "id": "2026-12-06-smoother-phones",
       "date": "2026-12-06",
       "title": "Smoother on phones",
