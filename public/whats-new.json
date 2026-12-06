@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-06-gross-identification",
+      "date": "2026-12-06",
+      "title": "Identify the structures, like a practical",
+      "points": [
+        "28 new labelled pictures in the Cardiovascular, Respiratory and Gastrointestinal gross lessons.",
+        "Hide the labels and name each part: Test yourself, Label it, quizzes and 349 new Spotter stations.",
+        "Chosen to cover what the gross practicals ask you to identify, from the lab models and lecture slides."
+      ]
+    },
+    {
       "id": "2026-12-06-digestive-and-vitamin-c",
       "date": "2026-12-06",
       "title": "Digestive System and Vitamin C lessons updated",

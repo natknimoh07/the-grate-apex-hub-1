@@ -1393,6 +1393,21 @@ export const sourceFiles: SourceFile[] = [
     author: "Anatomist90 (Adrian Halga)",
     note: "JPEG photos of real dissections with their printed labels, published on Wikimedia Commons under CC BY-SA 3.0. Used for picture questions only; each photo is shown with its credit. See docs/cadaver-photos.md.",
   },
+  {
+    // Identification practice for the three pilot gross topics (owner, 2026-12-06: use the
+    // gross labs folder so the lessons "train your eyes"). Labelled photos of anatomical
+    // models from GROSS MODELS.pdf in the owner's gross labs folder; the original
+    // photographers are not recorded in the PDF. Built by scripts/gross-atlas/figures/.
+    id: "gross-lab-models",
+    path: "public/figures/gross-models",
+    format: "pdf",
+    topicId: "",
+    subjectFolder: "ANATOMY",
+    role: "reference",
+    title: "Gross models collection (gross labs folder): labelled model photos",
+    shortName: "Gross models (gross labs folder)",
+    note: "Labelled photos of anatomical models, used as tappable identification figures: Explore, Test yourself, Label it and \"What is the marked part?\" questions. Labels are the ones printed on each photo. See docs/gross-anatomy-visual-pilot.md.",
+  },
   // ── HB2 Gross Anatomy (Anatomy ZIP → Gross/) ──
   {
     // Added by the owner on 2026-11-12 to the extracted Anatomy folder. Slides

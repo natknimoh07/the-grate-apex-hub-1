@@ -39,7 +39,7 @@ The three gross courses now also show **18 distinct OpenStax atlas diagrams in 2
 
 This is a first image-identification pass, not yet a claim that every practical objective has a dedicated spotter station. The remaining audit should check each practical objective against a specific lesson, a labeled atlas view, and at least one unlabeled identification/retrieval task. In particular, the next image pass should add specimen identification for mediastinal contents and pericardial sinuses, heart chamber landmarks and cardiac veins, lung roots/hila and pleural recesses, and the nasal/pharyngeal/laryngeal and thoracic-wall structures. The Organology tasks should also be checked against each specimen in its virtual folders.
 
-The 1,001-image Commons atlas below does **not** close these gaps by itself: it adds reference pictures, and its coverage of the narrow practical objectives is thin or missing (see "Objective coverage"). Blind identification practice still comes only from the 20 interactive figures above (181 marked structures).
+The 1,001-image Commons atlas below does **not** close these gaps by itself: it adds reference pictures, and its coverage of the narrow practical objectives is thin or missing (see "Objective coverage"). Blind identification practice comes from the interactive figures: the 20 above, plus the 28 practical identification figures added on 2026-12-06 (see the last section), measured against the practicals' own identify-lists.
 
 ## Image references
 
@@ -106,3 +106,60 @@ These thin objectives are thin on Commons itself once animal, pathology, ultraso
 The user-provided gross-lab PDFs contain **426 byte-distinct JPEG streams** across the reviewed PDFs. This is a candidate count only: the PDFs include other systems, repeats and images whose original author or reuse terms are not recorded. A sample inspection confirmed that the set includes both useful anatomical models and unrelated material. None of these 426 images is counted in the rights-cleared total or copied into the app yet. The audit script and manifest remain in ignored `scratch/gross-pdf-images/` for review; they link every extracted candidate back to its source PDF and object number.
 
 Before this Commons atlas import, the three topics already used **18 OpenStax CC BY 4.0 diagrams** and **12 Wikimedia Commons CC BY-SA 3.0 dissection photographs**. These existing images remain separate from the new Commons atlas count: `prepare-manifest.mjs` leaves out any Commons file the app already uses.
+
+## Practical identification figures (2026-12-06)
+
+The owner's aim: the lessons should "train your eyes" as well as teach, like an atlas, so a learner can identify every structure the practicals ask for. The Commons atlas above gives reference pictures; this section adds **pinned identification figures** and measures them against the practicals themselves.
+
+### What the practicals ask learners to identify
+
+`scripts/gross-atlas/practical-checklist.mjs` lists the **304 structures** that practical sessions 1A (mediastinum and pericardium), 2A (heart), 7A (aorta, gut arteries and portal circulation, trunk only), 10A (thoracic wall), 12A (nose, pharynx, larynx, trachea) and 14A (pleura and lungs) tell learners to identify. The names are copied from the session PDFs in the gross labs folder, with common other names (e.g. "moderator band|septomarginal trabecula"). `node --import ./tests/register.mjs scripts/gross-atlas/audit-practical-coverage.mjs <report.json>` counts a structure as covered when a pin in a figure of any of the three topics carries one of its names. Commons atlas pictures have no pins, so they do not count.
+
+| Session | Before | After |
+| --- | --- | --- |
+| 1A Mediastinum and pericardium | 20 / 35 | 26 / 35 |
+| 2A The heart | 31 / 58 | 40 / 58 |
+| 7A Aorta, gut arteries, portal circulation | 32 / 54 | 37 / 54 |
+| 10A Thoracic wall | 13 / 45 | 28 / 45 |
+| 12A Nose, pharynx, larynx, trachea | 29 / 76 | 48 / 76 |
+| 14A Pleura and lungs | 27 / 36 | 27 / 36 |
+| **All** | **152 / 304 (50%)** | **206 / 304 (68%)** |
+
+### What was added
+
+**28 figures with 349 pins**, in `src/data/figures/gross-practical.ts` (generated):
+
+- **14 labelled model photos** (142 pins) from `GROSS MODELS.pdf` in the gross labs folder: larynx (sagittal, front, with thyroid gland), pulmonary lobule, superior mediastinum and great veins (torso models), heart and great vessels, heart from the front with its coronary vessels, opened heart, abdominal aorta branches, coeliac trunk with pancreas and portal tributaries, pancreas and duodenum, stomach, liver. Pictures in `public/figures/gross-models/`.
+- **14 labelled lecture-slide diagrams** (207 pins) cropped from the topics' own decks. The respiratory deck (`anat-respiratory-gross`) gave 8: the pharynx from behind (slide 88), surface landmarks of the thorax (124), scalenes and pectoralis minor (168), the larynx from behind and cut open (92), the larynx in coronal section (93), the inside of the anterior thoracic wall (162), laryngeal cartilages, ligaments and joints (69) and the thoracic inlet (171). The cardiovascular deck (`anat-cvs-gross-1`) gave 6: mediastinal divisions (20), a thoracic cross-section (17), the right atrium (114), the right ventricle (119), the valves and fibrous skeleton from above (143) and the coronary arteries (170). Pictures in each topic's `public/figures/<topic>/`.
+
+Each figure sits beside the matching reading section. It opens as Explore, Test yourself (labels covered), and Label it. Every pin is also a "What is the marked part?" question in the lesson's quizzes and a **Spotter** station (anatomy Spotter now has 1,205 stations). Labels are the ones printed on the picture, read with Windows OCR and checked by eye (spelling tidied, e.g. "Chordae tendineae"). Pins sit where each label's leader line starts, or on the structure when the label is printed on it. A second copy of a label, or a label that would give away another answer, is covered too.
+
+### How they are built (no Python needed)
+
+1. `scripts/gross-atlas/figures/render.ps1 -Deck <deck> -OutDir <dir>` exports every slide with PowerPoint (in the background) and records where its pictures sit. `ocr.ps1` reads every label with its box using the OCR built into Windows.
+2. `prep-slides.mjs` crops chosen slides to the picture and its labels. `draft.mjs` groups the OCR lines into labels, places draft pins and draws numbered check images.
+3. The check images are looked at, and the choices are written as pixel specs in `scripts/gross-atlas/figures/specs.json` (which OCR lines make each label, the corrected label, where the leader starts, extra cover for labels the OCR clipped).
+4. `node scripts/gross-atlas/figures/build.mjs` writes the pictures (≤ 1,200 px JPEG), redraws the check images from the final specs, and generates the figure module. The topics take their placements through `grossPracticalPictures(TOPIC_ID)`.
+
+### Left out on purpose
+
+- **Steeplechase photos and Virtual Gross specimens** (gross labs folder): there is no answer key, so every pinned structure would have to be identified from a phone photo. Several also show the department's own donor bodies, and whether those photos may be published in an app is the department's decision. They are not used until the owner confirms.
+- **BlueLink** (University of Michigan): "All rights reserved"; reuse is for educational, non-commercial purposes with credit and notification to the authors, and "may not be used for generative Artificial Intelligence without specific permission from the authors". Not used until the authors give permission (contacts on BlueLink's About page).
+- **Textbooks in the Telegram folder** (Netter's Atlas, Saladin) and the GetLockedIn / DOMiNANCE material: copyrighted books, and files from outside the lecturers.
+
+The Gross Models photos and some lecture-slide diagrams are themselves copied from websites and textbooks (some slides credit Netter). Their original creators are not recorded, so they carry the folder or slide as their source, not a licence. They are used at the owner's request, as the earlier lecture pictures are.
+
+### Still without a pin (98 structures)
+
+Run the audit for the current list. On 2026-12-06 the main gaps were:
+
+- the nasal lateral wall (meatuses, sphenoethmoidal recess, ethmoidal bulla, hiatus semilunaris, paranasal sinuses);
+- the intrinsic laryngeal muscles, the conus elasticus and the quadrangular membrane;
+- rib features and costovertebral joints;
+- the smaller coronary branches and cardiac veins;
+- the lesser coeliac branches (short gastric, gastro-omental, cystic, right gastric);
+- the paired aortic branches;
+- the right lung's medial grooves;
+- the mediastinal nerves and the oblique sinus.
+
+The next figures should come from the lecture slides that label these (rank them with the same OCR pass).

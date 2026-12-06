@@ -1,0 +1,6212 @@
+[
+ {
+  "name": "larynx-sagittal-model",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-2",
+  "chunk": 2,
+  "conceptId": "larynx-cartilages-resp",
+  "title": "Interior of the larynx, sagittal model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 197
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-197.jpg",
+  "width": 600,
+  "height": 450,
+  "spots": [
+   {
+    "id": "hyoid-bone",
+    "label": "Hyoid bone",
+    "pin": [
+     472,
+     15
+    ],
+    "boxes": [
+     [
+      463,
+      2,
+      129,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "epiglottis",
+    "label": "Epiglottis",
+    "pin": [
+     268,
+     17
+    ],
+    "boxes": [
+     [
+      167,
+      4,
+      109,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "cuneiform-cartilage",
+    "label": "Cuneiform cartilage",
+    "pin": [
+     206,
+     65
+    ],
+    "boxes": [
+     [
+      10,
+      52,
+      204,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "corniculate-cartilage",
+    "label": "Corniculate cartilage",
+    "pin": [
+     214,
+     151
+    ],
+    "boxes": [
+     [
+      9,
+      138,
+      213,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "arytenoid-cartilage",
+    "label": "Arytenoid cartilage",
+    "pin": [
+     199,
+     195
+    ],
+    "boxes": [
+     [
+      8,
+      182,
+      199,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "vestibular-fold",
+    "label": "Vestibular fold",
+    "pin": [
+     215,
+     223
+    ],
+    "boxes": [
+     [
+      11,
+      213,
+      210,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "thyroid-cartilage",
+    "label": "Thyroid cartilage",
+    "pin": [
+     517,
+     238
+    ],
+    "boxes": [
+     [
+      493,
+      210,
+      107,
+      56
+     ]
+    ]
+   },
+   {
+    "id": "vestibule-of-larynx",
+    "label": "Vestibule of larynx",
+    "pin": [
+     202,
+     259
+    ],
+    "boxes": [
+     [
+      17,
+      246,
+      193,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "cricothyroid-ligament",
+    "label": "Cricothyroid ligament",
+    "pin": [
+     487,
+     294
+    ],
+    "boxes": [
+     [
+      463,
+      266,
+      137,
+      56
+     ]
+    ]
+   },
+   {
+    "id": "true-vocal-fold",
+    "label": "True vocal fold",
+    "pin": [
+     174,
+     287
+    ],
+    "boxes": [
+     [
+      22,
+      277,
+      158,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "cricoid-cartilage",
+    "label": "Cricoid cartilage",
+    "pin": [
+     190,
+     321
+    ],
+    "boxes": [
+     [
+      25,
+      308,
+      173,
+      25
+     ],
+     [
+      494,
+      326,
+      106,
+      56
+     ]
+    ]
+   },
+   {
+    "id": "tracheal-cartilages",
+    "label": "Tracheal cartilages",
+    "pin": [
+     208,
+     373
+    ],
+    "boxes": [
+     [
+      19,
+      360,
+      197,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "cricotracheal-ligament",
+    "label": "Cricotracheal ligament",
+    "pin": [
+     462,
+     404
+    ],
+    "boxes": [
+     [
+      438,
+      376,
+      162,
+      56
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "larynx-thyroid-model",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-2",
+  "chunk": 0,
+  "conceptId": "larynx-position",
+  "title": "Larynx, hyoid and thyroid gland, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 26
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-26.jpg",
+  "width": 600,
+  "height": 450,
+  "spots": [
+   {
+    "id": "hyoid-bone",
+    "label": "Hyoid bone",
+    "pin": [
+     152,
+     23
+    ],
+    "boxes": [
+     [
+      31,
+      10,
+      129,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "thyrohyoid-membrane",
+    "label": "Thyrohyoid membrane",
+    "pin": [
+     222,
+     65
+    ],
+    "boxes": [
+     [
+      1,
+      52,
+      229,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "thyrohyoid-muscle",
+    "label": "Thyrohyoid muscle",
+    "pin": [
+     198,
+     111
+    ],
+    "boxes": [
+     [
+      7,
+      98,
+      199,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "thyroid-cartilage",
+    "label": "Thyroid cartilage",
+    "pin": [
+     181,
+     139
+    ],
+    "boxes": [
+     [
+      10,
+      126,
+      179,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "thyroid-prominence",
+    "label": "Thyroid prominence",
+    "pin": [
+     468,
+     206
+    ],
+    "boxes": [
+     [
+      447,
+      181,
+      153,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "superior-thyroid-artery",
+    "label": "Superior thyroid artery",
+    "pin": [
+     228,
+     221
+    ],
+    "boxes": [
+     [
+      0,
+      208,
+      237,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "thyroid-gland",
+    "label": "Thyroid gland",
+    "pin": [
+     160,
+     291
+    ],
+    "boxes": [
+     [
+      17,
+      278,
+      151,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "trachea",
+    "label": "Trachea",
+    "pin": [
+     100,
+     355
+    ],
+    "boxes": [
+     [
+      13,
+      345,
+      93,
+      20
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "larynx-front-model",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-2",
+  "chunk": 2,
+  "conceptId": "larynx-membranes",
+  "title": "Hyoid bone and larynx from the front, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 248
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-248.jpg",
+  "width": 960,
+  "height": 720,
+  "spots": [
+   {
+    "id": "greater-horn-of-hyoid",
+    "label": "Greater horn of hyoid",
+    "pin": [
+     138,
+     37
+    ],
+    "boxes": [
+     [
+      0,
+      24,
+      147,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "lesser-horn-of-hyoid",
+    "label": "Lesser horn of hyoid",
+    "pin": [
+     130,
+     129
+    ],
+    "boxes": [
+     [
+      0,
+      116,
+      139,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "epiglottis",
+    "label": "Epiglottis",
+    "pin": [
+     775,
+     147
+    ],
+    "boxes": [
+     [
+      764,
+      132,
+      126,
+      31
+     ]
+    ]
+   },
+   {
+    "id": "body-of-hyoid-bone",
+    "label": "Body of hyoid bone",
+    "pin": [
+     174,
+     204
+    ],
+    "boxes": [
+     [
+      0,
+      170,
+      204,
+      67
+     ]
+    ]
+   },
+   {
+    "id": "thyrohyoid-muscle",
+    "label": "Thyrohyoid muscle",
+    "pin": [
+     186,
+     256
+    ],
+    "boxes": [
+     [
+      0,
+      239,
+      198,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "superior-thyroid-notch",
+    "label": "Superior thyroid notch",
+    "pin": [
+     769,
+     285
+    ],
+    "boxes": [
+     [
+      742,
+      253,
+      219,
+      63
+     ]
+    ]
+   },
+   {
+    "id": "median-cricothyroid-ligament",
+    "label": "Median cricothyroid ligament",
+    "pin": [
+     764,
+     360
+    ],
+    "boxes": [
+     [
+      712,
+      304,
+      222,
+      112
+     ]
+    ]
+   },
+   {
+    "id": "thyroepiglottic-ligament",
+    "label": "Thyroepiglottic ligament",
+    "pin": [
+     156,
+     364
+    ],
+    "boxes": [
+     [
+      0,
+      328,
+      188,
+      73
+     ]
+    ]
+   },
+   {
+    "id": "laryngeal-prominence-thyroid-angle",
+    "label": "Laryngeal prominence (thyroid angle)",
+    "pin": [
+     168,
+     474
+    ],
+    "boxes": [
+     [
+      0,
+      418,
+      220,
+      112
+     ]
+    ]
+   },
+   {
+    "id": "cricothyroid-muscle-straight-part",
+    "label": "Cricothyroid muscle, straight part",
+    "pin": [
+     766,
+     477
+    ],
+    "boxes": [
+     [
+      755,
+      462,
+      163,
+      31
+     ]
+    ]
+   },
+   {
+    "id": "cricothyroid-muscle-oblique-part",
+    "label": "Cricothyroid muscle, oblique part",
+    "pin": [
+     768,
+     513
+    ],
+    "boxes": [
+     [
+      757,
+      498,
+      161,
+      31
+     ]
+    ]
+   },
+   {
+    "id": "cricotracheal-ligament",
+    "label": "Cricotracheal ligament",
+    "pin": [
+     768,
+     571
+    ],
+    "boxes": [
+     [
+      737,
+      536,
+      205,
+      70
+     ]
+    ]
+   }
+  ],
+  "masks": [
+   [
+    750,
+    427,
+    210,
+    24
+   ]
+  ]
+ },
+ {
+  "name": "pulmonary-lobule-model",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-7",
+  "chunk": 4,
+  "conceptId": "lung-supply",
+  "title": "Pulmonary vessels in a lobule, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 161
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-161.jpg",
+  "width": 400,
+  "height": 357,
+  "spots": [
+   {
+    "id": "branch-of-pulmonary-vein",
+    "label": "Branch of pulmonary vein",
+    "pin": [
+     174,
+     15
+    ],
+    "boxes": [
+     [
+      63,
+      8,
+      114,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "branch-of-pulmonary-artery",
+    "label": "Branch of pulmonary artery",
+    "pin": [
+     278,
+     122
+    ],
+    "boxes": [
+     [
+      274,
+      114,
+      123,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "pulmonary-capillaries",
+    "label": "Pulmonary capillaries",
+    "pin": [
+     83,
+     188
+    ],
+    "boxes": [
+     [
+      30,
+      181,
+      96,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "pulmonary-venule",
+    "label": "Pulmonary venule",
+    "pin": [
+     323,
+     243
+    ],
+    "boxes": [
+     [
+      320,
+      236,
+      80,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "pulmonary-arteriole",
+    "label": "Pulmonary arteriole",
+    "pin": [
+     324,
+     297
+    ],
+    "boxes": [
+     [
+      313,
+      282,
+      73,
+      31
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "superior-mediastinum-model",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-1",
+  "chunk": 2,
+  "conceptId": "superior-mediastinum",
+  "title": "Great vessels of the superior mediastinum, torso model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 50
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-50.jpg",
+  "width": 1100,
+  "height": 625,
+  "spots": [
+   {
+    "id": "left-internal-jugular-vein",
+    "label": "Left internal jugular vein",
+    "pin": [
+     738,
+     88
+    ],
+    "boxes": [
+     [
+      701,
+      77,
+      236,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "left-common-carotid-artery",
+    "label": "Left common carotid artery",
+    "pin": [
+     730,
+     123
+    ],
+    "boxes": [
+     [
+      695,
+      113,
+      238,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "left-brachiocephalic-vein",
+    "label": "Left brachiocephalic vein",
+    "pin": [
+     736,
+     154
+    ],
+    "boxes": [
+     [
+      699,
+      143,
+      239,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "right-common-carotid-artery",
+    "label": "Right common carotid artery",
+    "pin": [
+     341,
+     158
+    ],
+    "boxes": [
+     [
+      123,
+      147,
+      225,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "brachiocephalic-trunk",
+    "label": "Brachiocephalic trunk",
+    "pin": [
+     319,
+     180
+    ],
+    "boxes": [
+     [
+      106,
+      169,
+      220,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "left-subclavian-artery",
+    "label": "Left subclavian artery",
+    "pin": [
+     773,
+     178
+    ],
+    "boxes": [
+     [
+      736,
+      167,
+      249,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "left-subclavian-vein",
+    "label": "Left subclavian vein",
+    "pin": [
+     836,
+     207
+    ],
+    "boxes": [
+     [
+      801,
+      197,
+      190,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "right-subclavian-artery",
+    "label": "Right subclavian artery",
+    "pin": [
+     278,
+     209
+    ],
+    "boxes": [
+     [
+      53,
+      198,
+      232,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "ascending-aorta",
+    "label": "Ascending aorta",
+    "pin": [
+     934,
+     244
+    ],
+    "boxes": [
+     [
+      898,
+      233,
+      199,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "superior-vena-cava",
+    "label": "Superior vena cava",
+    "pin": [
+     190,
+     247
+    ],
+    "boxes": [
+     [
+      2,
+      237,
+      194,
+      20
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "great-veins-model",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-1",
+  "chunk": 2,
+  "conceptId": "superior-mediastinum",
+  "title": "Great veins and arteries at the root of the neck, torso model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 257
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-257.jpg",
+  "width": 960,
+  "height": 720,
+  "spots": [
+   {
+    "id": "right-internal-jugular-vein",
+    "label": "Right internal jugular vein",
+    "pin": [
+     282,
+     86
+    ],
+    "boxes": [
+     [
+      0,
+      71,
+      292,
+      29
+     ]
+    ]
+   },
+   {
+    "id": "right-common-carotid-artery",
+    "label": "Right common carotid artery",
+    "pin": [
+     294,
+     150
+    ],
+    "boxes": [
+     [
+      0,
+      136,
+      304,
+      28
+     ]
+    ]
+   },
+   {
+    "id": "left-internal-jugular-vein",
+    "label": "Left internal jugular vein",
+    "pin": [
+     698,
+     162
+    ],
+    "boxes": [
+     [
+      663,
+      148,
+      297,
+      28
+     ]
+    ]
+   },
+   {
+    "id": "right-subclavian-vein",
+    "label": "Right subclavian vein",
+    "pin": [
+     217,
+     210
+    ],
+    "boxes": [
+     [
+      0,
+      196,
+      227,
+      28
+     ]
+    ]
+   },
+   {
+    "id": "left-common-carotid-artery",
+    "label": "Left common carotid artery",
+    "pin": [
+     674,
+     225
+    ],
+    "boxes": [
+     [
+      638,
+      210,
+      322,
+      29
+     ]
+    ]
+   },
+   {
+    "id": "left-subclavian-vein",
+    "label": "Left subclavian vein",
+    "pin": [
+     738,
+     280
+    ],
+    "boxes": [
+     [
+      706,
+      269,
+      253,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "right-brachiocephalic-vein",
+    "label": "Right brachiocephalic vein",
+    "pin": [
+     179,
+     335
+    ],
+    "boxes": [
+     [
+      0,
+      283,
+      227,
+      104
+     ]
+    ]
+   },
+   {
+    "id": "left-brachiocephalic-vein",
+    "label": "Left brachiocephalic vein",
+    "pin": [
+     674,
+     324
+    ],
+    "boxes": [
+     [
+      638,
+      309,
+      312,
+      29
+     ]
+    ]
+   },
+   {
+    "id": "arch-of-aorta",
+    "label": "Arch of aorta",
+    "pin": [
+     672,
+     363
+    ],
+    "boxes": [
+     [
+      639,
+      351,
+      183,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "superior-vena-cava",
+    "label": "Superior vena cava",
+    "pin": [
+     213,
+     418
+    ],
+    "boxes": [
+     [
+      54,
+      404,
+      169,
+      28
+     ],
+     [
+      60,
+      440,
+      62,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "oesophagus",
+    "label": "Oesophagus",
+    "pin": [
+     724,
+     463
+    ],
+    "boxes": [
+     [
+      688,
+      448,
+      162,
+      29
+     ]
+    ]
+   },
+   {
+    "id": "trachea",
+    "label": "Trachea",
+    "pin": [
+     114,
+     504
+    ],
+    "boxes": [
+     [
+      19,
+      493,
+      102,
+      22
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "great-vessels-heart-model",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-7",
+  "chunk": 0,
+  "conceptId": "ascending-aorta-arch",
+  "title": "Heart and great vessels from the front, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 68
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-68.jpg",
+  "width": 720,
+  "height": 540,
+  "spots": [
+   {
+    "id": "brachiocephalic-trunk",
+    "label": "Brachiocephalic trunk",
+    "pin": [
+     166,
+     44
+    ],
+    "boxes": [
+     [
+      7,
+      19,
+      180,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "left-subclavian-artery",
+    "label": "Left subclavian artery",
+    "pin": [
+     524,
+     41
+    ],
+    "boxes": [
+     [
+      495,
+      28,
+      215,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "left-brachiocephalic-vein",
+    "label": "Left brachiocephalic vein",
+    "pin": [
+     159,
+     89
+    ],
+    "boxes": [
+     [
+      0,
+      76,
+      168,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "left-common-carotid-artery",
+    "label": "Left common carotid artery",
+    "pin": [
+     524,
+     87
+    ],
+    "boxes": [
+     [
+      518,
+      77,
+      180,
+      20
+     ],
+     [
+      515,
+      98,
+      73,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "arch-of-aorta",
+    "label": "Arch of aorta",
+    "pin": [
+     529,
+     135
+    ],
+    "boxes": [
+     [
+      523,
+      125,
+      106,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "right-brachiocephalic-vein",
+    "label": "Right brachiocephalic vein",
+    "pin": [
+     160,
+     149
+    ],
+    "boxes": [
+     [
+      0,
+      136,
+      169,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "ligamentum-arteriosum",
+    "label": "Ligamentum arteriosum",
+    "pin": [
+     512,
+     173
+    ],
+    "boxes": [
+     [
+      483,
+      160,
+      233,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "ascending-aorta",
+    "label": "Ascending aorta",
+    "pin": [
+     143,
+     215
+    ],
+    "boxes": [
+     [
+      0,
+      202,
+      152,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "left-pulmonary-vein",
+    "label": "Left pulmonary vein",
+    "pin": [
+     524,
+     221
+    ],
+    "boxes": [
+     [
+      495,
+      208,
+      199,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "superior-vena-cava",
+    "label": "Superior vena cava",
+    "pin": [
+     146,
+     269
+    ],
+    "boxes": [
+     [
+      46,
+      262,
+      103,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "pulmonary-trunk",
+    "label": "Pulmonary trunk",
+    "pin": [
+     133,
+     317
+    ],
+    "boxes": [
+     [
+      0,
+      304,
+      142,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "right-coronary-artery",
+    "label": "Right coronary artery",
+    "pin": [
+     518,
+     394
+    ],
+    "boxes": [
+     [
+      494,
+      366,
+      169,
+      56
+     ]
+    ]
+   },
+   {
+    "id": "pulmonary-semilunar-valve",
+    "label": "Pulmonary semilunar valve",
+    "pin": [
+     136,
+     404
+    ],
+    "boxes": [
+     [
+      0,
+      379,
+      157,
+      50
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "heart-anterior-model",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-3",
+  "chunk": 3,
+  "conceptId": "cardiac-wall-grooves",
+  "title": "Heart from the front with its coronary vessels, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 326
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-326.jpg",
+  "width": 400,
+  "height": 357,
+  "spots": [
+   {
+    "id": "arch-of-aorta",
+    "label": "Arch of aorta",
+    "pin": [
+     276,
+     30
+    ],
+    "boxes": [
+     [
+      253,
+      23,
+      76,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "ligamentum-arteriosum",
+    "label": "Ligamentum arteriosum",
+    "pin": [
+     272,
+     64
+    ],
+    "boxes": [
+     [
+      249,
+      57,
+      128,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "superior-vena-cava",
+    "label": "Superior vena cava",
+    "pin": [
+     118,
+     73
+    ],
+    "boxes": [
+     [
+      33,
+      66,
+      88,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "left-pulmonary-artery",
+    "label": "Left pulmonary artery",
+    "pin": [
+     290,
+     91
+    ],
+    "boxes": [
+     [
+      266,
+      83,
+      120,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "ascending-aorta",
+    "label": "Ascending aorta",
+    "pin": [
+     116,
+     93
+    ],
+    "boxes": [
+     [
+      43,
+      86,
+      76,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "pulmonary-trunk",
+    "label": "Pulmonary trunk",
+    "pin": [
+     284,
+     115
+    ],
+    "boxes": [
+     [
+      261,
+      108,
+      100,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "left-pulmonary-veins",
+    "label": "Left pulmonary veins",
+    "pin": [
+     292,
+     153
+    ],
+    "boxes": [
+     [
+      269,
+      146,
+      112,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "right-atrium",
+    "label": "Right atrium",
+    "pin": [
+     82,
+     171
+    ],
+    "boxes": [
+     [
+      23,
+      164,
+      62,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "right-coronary-artery",
+    "label": "Right coronary artery",
+    "pin": [
+     62,
+     194
+    ],
+    "boxes": [
+     [
+      0,
+      187,
+      65,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "left-coronary-artery",
+    "label": "Left coronary artery",
+    "pin": [
+     82,
+     221
+    ],
+    "boxes": [
+     [
+      0,
+      214,
+      85,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "circumflex-artery",
+    "label": "Circumflex artery",
+    "pin": [
+     280,
+     233
+    ],
+    "boxes": [
+     [
+      257,
+      226,
+      101,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "anterior-interventricular-artery",
+    "label": "Anterior interventricular artery",
+    "pin": [
+     288,
+     255
+    ],
+    "boxes": [
+     [
+      265,
+      248,
+      135,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "great-cardiac-vein",
+    "label": "Great cardiac vein",
+    "pin": [
+     274,
+     284
+    ],
+    "boxes": [
+     [
+      252,
+      277,
+      103,
+      13
+     ]
+    ]
+   },
+   {
+    "id": "right-ventricle",
+    "label": "Right ventricle",
+    "pin": [
+     100,
+     306
+    ],
+    "boxes": [
+     [
+      32,
+      298,
+      71,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "left-ventricle",
+    "label": "Left ventricle",
+    "pin": [
+     272,
+     319
+    ],
+    "boxes": [
+     [
+      249,
+      312,
+      84,
+      14
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "heart-interior-model",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-4",
+  "chunk": 1,
+  "conceptId": "right-ventricle",
+  "title": "Opened heart: right atrium and both ventricles, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 227
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-227.jpg",
+  "width": 600,
+  "height": 600,
+  "spots": [
+   {
+    "id": "right-auricle",
+    "label": "Right auricle",
+    "pin": [
+     295,
+     18
+    ],
+    "boxes": [
+     [
+      259,
+      7,
+      72,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "right-atrium",
+    "label": "Right atrium",
+    "pin": [
+     342,
+     105
+    ],
+    "boxes": [
+     [
+      294,
+      80,
+      97,
+      49
+     ]
+    ]
+   },
+   {
+    "id": "tricuspid-valve",
+    "label": "Tricuspid valve",
+    "pin": [
+     504,
+     120
+    ],
+    "boxes": [
+     [
+      483,
+      95,
+      116,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "chordae-tendineae",
+    "label": "Chordae tendineae",
+    "pin": [
+     508,
+     202
+    ],
+    "boxes": [
+     [
+      487,
+      177,
+      113,
+      50
+     ],
+     [
+      0,
+      531,
+      103,
+      49
+     ]
+    ]
+   },
+   {
+    "id": "pulmonary-semilunar-valve",
+    "label": "Pulmonary semilunar valve",
+    "pin": [
+     498,
+     284
+    ],
+    "boxes": [
+     [
+      463,
+      245,
+      137,
+      78
+     ]
+    ]
+   },
+   {
+    "id": "papillary-muscle-of-right-ventricle",
+    "label": "Papillary muscle of right ventricle",
+    "pin": [
+     500,
+     358
+    ],
+    "boxes": [
+     [
+      480,
+      333,
+      118,
+      49
+     ]
+    ]
+   },
+   {
+    "id": "trabeculae-carneae-of-right-ventricle",
+    "label": "Trabeculae carneae of right ventricle",
+    "pin": [
+     504,
+     448
+    ],
+    "boxes": [
+     [
+      483,
+      423,
+      117,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "mitral-valve",
+    "label": "Mitral valve",
+    "pin": [
+     85,
+     498
+    ],
+    "boxes": [
+     [
+      0,
+      473,
+      106,
+      49
+     ]
+    ]
+   },
+   {
+    "id": "interventricular-septum",
+    "label": "Interventricular septum",
+    "pin": [
+     477,
+     556
+    ],
+    "boxes": [
+     [
+      454,
+      528,
+      146,
+      55
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "abdominal-aorta-branches-model",
+  "topic": "gastrointestinal-system-gross",
+  "lessonId": "gastrointestinal-system-gross-9",
+  "chunk": 0,
+  "conceptId": "gut-arteries-overview",
+  "title": "Abdominal aorta and its gut branches, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 221
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-221.jpg",
+  "width": 863,
+  "height": 648,
+  "spots": [
+   {
+    "id": "abdominal-aorta",
+    "label": "Abdominal aorta",
+    "pin": [
+     809,
+     55
+    ],
+    "boxes": [
+     [
+      743,
+      45,
+      120,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "coeliac-trunk",
+    "label": "Coeliac trunk",
+    "pin": [
+     739,
+     108
+    ],
+    "boxes": [
+     [
+      702,
+      97,
+      161,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "splenic-artery",
+    "label": "Splenic artery",
+    "pin": [
+     742,
+     165
+    ],
+    "boxes": [
+     [
+      713,
+      152,
+      126,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "hepatic-artery",
+    "label": "Hepatic artery",
+    "pin": [
+     168,
+     177
+    ],
+    "boxes": [
+     [
+      69,
+      164,
+      107,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "renal-artery",
+    "label": "Renal artery",
+    "pin": [
+     739,
+     234
+    ],
+    "boxes": [
+     [
+      713,
+      224,
+      106,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "superior-mesenteric-artery",
+    "label": "Superior mesenteric artery",
+    "pin": [
+     738,
+     279
+    ],
+    "boxes": [
+     [
+      696,
+      253,
+      167,
+      52
+     ]
+    ]
+   },
+   {
+    "id": "inferior-mesenteric-artery",
+    "label": "Inferior mesenteric artery",
+    "pin": [
+     730,
+     341
+    ],
+    "boxes": [
+     [
+      689,
+      316,
+      174,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "common-iliac-artery",
+    "label": "Common iliac artery",
+    "pin": [
+     726,
+     476
+    ],
+    "boxes": [
+     [
+      699,
+      465,
+      164,
+      22
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "coeliac-pancreas-model",
+  "topic": "gastrointestinal-system-gross",
+  "lessonId": "gastrointestinal-system-gross-9",
+  "chunk": 1,
+  "conceptId": "coeliac-trunk",
+  "title": "Coeliac trunk, pancreas and portal tributaries, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 260
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-260.jpg",
+  "width": 800,
+  "height": 600,
+  "spots": [
+   {
+    "id": "hepatic-portal-vein",
+    "label": "Hepatic portal vein",
+    "pin": [
+     618,
+     106
+    ],
+    "boxes": [
+     [
+      597,
+      88,
+      118,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "hepatic-artery-proper",
+    "label": "Hepatic artery proper",
+    "pin": [
+     516,
+     142
+    ],
+    "boxes": [
+     [
+      495,
+      124,
+      126,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "left-gastric-artery",
+    "label": "Left gastric artery",
+    "pin": [
+     452,
+     162
+    ],
+    "boxes": [
+     [
+      347,
+      152,
+      110,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "common-bile-duct",
+    "label": "Common bile duct",
+    "pin": [
+     674,
+     178
+    ],
+    "boxes": [
+     [
+      653,
+      160,
+      126,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "common-hepatic-artery",
+    "label": "Common hepatic artery",
+    "pin": [
+     468,
+     190
+    ],
+    "boxes": [
+     [
+      447,
+      172,
+      133,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "coeliac-trunk",
+    "label": "Coeliac trunk",
+    "pin": [
+     384,
+     205
+    ],
+    "boxes": [
+     [
+      301,
+      198,
+      86,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "spleen",
+    "label": "Spleen",
+    "pin": [
+     92,
+     223
+    ],
+    "boxes": [
+     [
+      60,
+      212,
+      65,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "splenic-artery",
+    "label": "Splenic artery",
+    "pin": [
+     291,
+     267
+    ],
+    "boxes": [
+     [
+      236,
+      245,
+      111,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "superior-mesenteric-vein",
+    "label": "Superior mesenteric vein",
+    "pin": [
+     622,
+     399
+    ],
+    "boxes": [
+     [
+      607,
+      390,
+      141,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "splenic-vein",
+    "label": "Splenic vein",
+    "pin": [
+     347,
+     424
+    ],
+    "boxes": [
+     [
+      297,
+      425,
+      101,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "superior-mesenteric-artery",
+    "label": "Superior mesenteric artery",
+    "pin": [
+     568,
+     439
+    ],
+    "boxes": [
+     [
+      553,
+      430,
+      148,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "pancreas",
+    "label": "Pancreas",
+    "pin": [
+     219,
+     460
+    ],
+    "boxes": [
+     [
+      182,
+      462,
+      74,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "duodenum",
+    "label": "Duodenum",
+    "pin": [
+     672,
+     494
+    ],
+    "boxes": [
+     [
+      620,
+      486,
+      97,
+      17
+     ]
+    ]
+   },
+   {
+    "id": "inferior-mesenteric-vein",
+    "label": "Inferior mesenteric vein",
+    "pin": [
+     464,
+     526
+    ],
+    "boxes": [
+     [
+      404,
+      526,
+      109,
+      17
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "pancreas-duodenum-model",
+  "topic": "gastrointestinal-system-gross",
+  "lessonId": "gastrointestinal-system-gross-8",
+  "chunk": 2,
+  "conceptId": "pancreas",
+  "title": "Pancreas, duodenum and spleen, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 8
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-8.jpg",
+  "width": 500,
+  "height": 375,
+  "spots": [
+   {
+    "id": "gastroduodenal-artery",
+    "label": "Gastroduodenal artery",
+    "pin": [
+     95,
+     53
+    ],
+    "boxes": [
+     [
+      0,
+      46,
+      108,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "left-gastric-artery",
+    "label": "Left gastric artery",
+    "pin": [
+     234,
+     133
+    ],
+    "boxes": [
+     [
+      168,
+      98,
+      132,
+      36
+     ]
+    ]
+   },
+   {
+    "id": "pancreas",
+    "label": "Pancreas",
+    "pin": [
+     274,
+     242
+    ],
+    "boxes": [
+     [
+      247,
+      244,
+      88,
+      14
+     ]
+    ]
+   },
+   {
+    "id": "spleen",
+    "label": "Spleen",
+    "pin": [
+     421,
+     264
+    ],
+    "boxes": [
+     [
+      373,
+      265,
+      77,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "superior-mesenteric-artery",
+    "label": "Superior mesenteric artery",
+    "pin": [
+     178,
+     286
+    ],
+    "boxes": [
+     [
+      148,
+      282,
+      122,
+      56
+     ]
+    ]
+   },
+   {
+    "id": "superior-mesenteric-vein",
+    "label": "Superior mesenteric vein",
+    "pin": [
+     137,
+     316
+    ],
+    "boxes": [
+     [
+      77,
+      312,
+      119,
+      53
+     ]
+    ]
+   },
+   {
+    "id": "duodenal-papilla",
+    "label": "Duodenal papilla",
+    "pin": [
+     58,
+     331
+    ],
+    "boxes": [
+     [
+      12,
+      330,
+      92,
+      35
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "stomach-model",
+  "topic": "gastrointestinal-system-gross",
+  "lessonId": "gastrointestinal-system-gross-5",
+  "chunk": 2,
+  "conceptId": "stomach",
+  "title": "Stomach opened to show its wall and lining, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 41
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-41.jpg",
+  "width": 1280,
+  "height": 971,
+  "spots": [
+   {
+    "id": "oesophagus",
+    "label": "Oesophagus",
+    "pin": [
+     555,
+     59
+    ],
+    "boxes": [
+     [
+      439,
+      8,
+      232,
+      55
+     ]
+    ]
+   },
+   {
+    "id": "fundus",
+    "label": "Fundus",
+    "pin": [
+     1099,
+     112
+    ],
+    "boxes": [
+     [
+      1050,
+      70,
+      186,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "lower-oesophageal-sphincter",
+    "label": "Lower oesophageal sphincter",
+    "pin": [
+     442,
+     226
+    ],
+    "boxes": [
+     [
+      180,
+      174,
+      524,
+      56
+     ]
+    ]
+   },
+   {
+    "id": "cardia",
+    "label": "Cardia",
+    "pin": [
+     682,
+     326
+    ],
+    "boxes": [
+     [
+      608,
+      285,
+      147,
+      43
+     ]
+    ]
+   },
+   {
+    "id": "pyloric-sphincter",
+    "label": "Pyloric sphincter",
+    "pin": [
+     306,
+     420
+    ],
+    "boxes": [
+     [
+      162,
+      307,
+      287,
+      127
+     ]
+    ]
+   },
+   {
+    "id": "rugae",
+    "label": "Rugae",
+    "pin": [
+     1036,
+     397
+    ],
+    "boxes": [
+     [
+      942,
+      376,
+      163,
+      42
+     ]
+    ]
+   },
+   {
+    "id": "duodenum",
+    "label": "Duodenum",
+    "pin": [
+     91,
+     456
+    ],
+    "boxes": [
+     [
+      0,
+      415,
+      203,
+      43
+     ]
+    ]
+   },
+   {
+    "id": "pyloric-antrum",
+    "label": "Pyloric antrum",
+    "pin": [
+     525,
+     554
+    ],
+    "boxes": [
+     [
+      407,
+      452,
+      237,
+      115
+     ]
+    ]
+   },
+   {
+    "id": "body",
+    "label": "Body",
+    "pin": [
+     1201,
+     773
+    ],
+    "boxes": [
+     [
+      1106,
+      769,
+      166,
+      55
+     ]
+    ]
+   },
+   {
+    "id": "pylorus",
+    "label": "Pylorus",
+    "pin": [
+     211,
+     857
+    ],
+    "boxes": [
+     [
+      119,
+      853,
+      184,
+      56
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "liver-anterior-model",
+  "topic": "gastrointestinal-system-gross",
+  "lessonId": "gastrointestinal-system-gross-8",
+  "chunk": 0,
+  "conceptId": "liver",
+  "title": "Liver from the front, model",
+  "source": {
+   "pdf": "GROSS MODELS.pdf",
+   "object": 212
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\gross-pdf-images\\GROSS-MODELS\\obj-212.jpg",
+  "width": 960,
+  "height": 720,
+  "spots": [
+   {
+    "id": "inferior-vena-cava",
+    "label": "Inferior vena cava",
+    "pin": [
+     544,
+     66
+    ],
+    "boxes": [
+     [
+      501,
+      43,
+      274,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "left-triangular-ligament",
+    "label": "Left triangular ligament",
+    "pin": [
+     829,
+     218
+    ],
+    "boxes": [
+     [
+      802,
+      207,
+      80,
+      22
+     ],
+     [
+      777,
+      228,
+      183,
+      70
+     ]
+    ]
+   },
+   {
+    "id": "coronary-ligament",
+    "label": "Coronary ligament",
+    "pin": [
+     757,
+     316
+    ],
+    "boxes": [
+     [
+      618,
+      316,
+      248,
+      28
+     ]
+    ]
+   },
+   {
+    "id": "right-lobe-of-the-liver",
+    "label": "Right lobe of the liver",
+    "pin": [
+     235,
+     388
+    ],
+    "boxes": [
+     [
+      91,
+      371,
+      288,
+      34
+     ]
+    ]
+   },
+   {
+    "id": "left-lobe-of-the-liver",
+    "label": "Left lobe of the liver",
+    "pin": [
+     720,
+     426
+    ],
+    "boxes": [
+     [
+      571,
+      413,
+      267,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "falciform-ligament",
+    "label": "Falciform ligament",
+    "pin": [
+     381,
+     508
+    ],
+    "boxes": [
+     [
+      173,
+      494,
+      218,
+      28
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "pharynx-posterior",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-1",
+  "chunk": 2,
+  "conceptId": "pharynx-parts",
+  "title": "Pharynx opened from behind",
+  "source": {
+   "sourceId": "anat-respiratory-gross",
+   "slide": 88
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\resp-s88.jpg",
+  "width": 1007,
+  "height": 1190,
+  "spots": [
+   {
+    "id": "choanae",
+    "label": "Choanae",
+    "pin": [
+     410,
+     36
+    ],
+    "boxes": [
+     [
+      325,
+      26,
+      91,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "pharyngeal-tonsil",
+    "label": "Pharyngeal tonsil",
+    "pin": [
+     617,
+     65
+    ],
+    "boxes": [
+     [
+      583,
+      52,
+      187,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "nasopharynx",
+    "label": "Nasopharynx",
+    "pin": [
+     156,
+     376
+    ],
+    "boxes": [
+     [
+      38,
+      364,
+      126,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "oropharynx",
+    "label": "Oropharynx",
+    "pin": [
+     156,
+     621
+    ],
+    "boxes": [
+     [
+      48,
+      609,
+      116,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "laryngopharynx",
+    "label": "Laryngopharynx",
+    "pin": [
+     156,
+     810
+    ],
+    "boxes": [
+     [
+      13,
+      798,
+      151,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "oesophagus",
+    "label": "Oesophagus",
+    "pin": [
+     156,
+     1021
+    ],
+    "boxes": [
+     [
+      53,
+      1008,
+      111,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "trachea",
+    "label": "Trachea",
+    "pin": [
+     596,
+     1140
+    ],
+    "boxes": [
+     [
+      565,
+      1130,
+      109,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "torus-tubarius",
+    "label": "Torus tubarius",
+    "pin": [
+     877,
+     304
+    ],
+    "boxes": [
+     [
+      846,
+      294,
+      109,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "pharyngeal-opening-of-pharyngotympanic-auditory-tube",
+    "label": "Pharyngeal opening of pharyngotympanic (auditory) tube",
+    "pin": [
+     821,
+     329
+    ],
+    "boxes": [
+     [
+      813,
+      317,
+      185,
+      24
+     ],
+     [
+      813,
+      336,
+      190,
+      22
+     ],
+     [
+      811,
+      354,
+      139,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "pharyngeal-recess",
+    "label": "Pharyngeal recess",
+    "pin": [
+     824,
+     389
+    ],
+    "boxes": [
+     [
+      816,
+      377,
+      164,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "salpingopharyngeal-fold",
+    "label": "Salpingopharyngeal fold",
+    "pin": [
+     787,
+     495
+    ],
+    "boxes": [
+     [
+      779,
+      483,
+      220,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "soft-palate",
+    "label": "Soft palate",
+    "pin": [
+     783,
+     520
+    ],
+    "boxes": [
+     [
+      775,
+      508,
+      111,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "uvula",
+    "label": "Uvula",
+    "pin": [
+     752,
+     588
+    ],
+    "boxes": [
+     [
+      722,
+      578,
+      87,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "palatine-tonsil",
+    "label": "Palatine tonsil",
+    "pin": [
+     728,
+     611
+    ],
+    "boxes": [
+     [
+      697,
+      600,
+      160,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "palatopharyngeal-arch",
+    "label": "Palatopharyngeal arch",
+    "pin": [
+     718,
+     663
+    ],
+    "boxes": [
+     [
+      710,
+      651,
+      203,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "epiglottis",
+    "label": "Epiglottis",
+    "pin": [
+     711,
+     727
+    ],
+    "boxes": [
+     [
+      703,
+      715,
+      99,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "laryngeal-inlet-aditus",
+    "label": "Laryngeal inlet (aditus)",
+    "pin": [
+     703,
+     751
+    ],
+    "boxes": [
+     [
+      695,
+      739,
+      207,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "aryepiglottic-fold",
+    "label": "Aryepiglottic fold",
+    "pin": [
+     692,
+     816
+    ],
+    "boxes": [
+     [
+      685,
+      805,
+      157,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "piriform-fossa",
+    "label": "Piriform fossa",
+    "pin": [
+     691,
+     838
+    ],
+    "boxes": [
+     [
+      685,
+      828,
+      122,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "cuneiform-tubercle",
+    "label": "Cuneiform tubercle",
+    "pin": [
+     688,
+     860
+    ],
+    "boxes": [
+     [
+      682,
+      849,
+      171,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "corniculate-tubercle",
+    "label": "Corniculate tubercle",
+    "pin": [
+     674,
+     927
+    ],
+    "boxes": [
+     [
+      668,
+      917,
+      179,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "interarytenoid-notch",
+    "label": "Interarytenoid notch",
+    "pin": [
+     669,
+     954
+    ],
+    "boxes": [
+     [
+      662,
+      943,
+      180,
+      22
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "thorax-surface-landmarks",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-4",
+  "chunk": 0,
+  "conceptId": "thorax-components",
+  "title": "Surface landmarks of the front of the thorax",
+  "source": {
+   "sourceId": "anat-respiratory-gross",
+   "slide": 124
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\resp-s124.jpg",
+  "width": 1600,
+  "height": 1099,
+  "spots": [
+   {
+    "id": "supraclavicular-fossa",
+    "label": "Supraclavicular fossa",
+    "pin": [
+     1006,
+     211
+    ],
+    "boxes": [
+     [
+      967,
+      168,
+      287,
+      85
+     ]
+    ]
+   },
+   {
+    "id": "clavicle",
+    "label": "Clavicle",
+    "pin": [
+     1266,
+     250
+    ],
+    "boxes": [
+     [
+      1211,
+      231,
+      174,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "trapezius",
+    "label": "Trapezius",
+    "pin": [
+     272,
+     341
+    ],
+    "boxes": [
+     [
+      124,
+      319,
+      167,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "acromion-process",
+    "label": "Acromion process",
+    "pin": [
+     1354,
+     379
+    ],
+    "boxes": [
+     [
+      1294,
+      354,
+      307,
+      49
+     ]
+    ]
+   },
+   {
+    "id": "tendon-of-sternocleidomastoid",
+    "label": "Tendon of sternocleidomastoid",
+    "pin": [
+     269,
+     473
+    ],
+    "boxes": [
+     [
+      0,
+      430,
+      308,
+      87
+     ]
+    ]
+   },
+   {
+    "id": "sternal-angle-angle-of-louis",
+    "label": "Sternal angle (angle of Louis)",
+    "pin": [
+     1350,
+     579
+    ],
+    "boxes": [
+     [
+      1306,
+      530,
+      294,
+      97
+     ]
+    ]
+   },
+   {
+    "id": "suprasternal-notch",
+    "label": "Suprasternal notch",
+    "pin": [
+     253,
+     608
+    ],
+    "boxes": [
+     [
+      0,
+      586,
+      271,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "deltoid",
+    "label": "Deltoid",
+    "pin": [
+     1367,
+     654
+    ],
+    "boxes": [
+     [
+      1323,
+      636,
+      153,
+      36
+     ]
+    ]
+   },
+   {
+    "id": "manubrium-sterni",
+    "label": "Manubrium sterni",
+    "pin": [
+     251,
+     674
+    ],
+    "boxes": [
+     [
+      0,
+      654,
+      267,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "body-of-sternum",
+    "label": "Body of sternum",
+    "pin": [
+     256,
+     741
+    ],
+    "boxes": [
+     [
+      13,
+      717,
+      262,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "pectoralis-major",
+    "label": "Pectoralis major",
+    "pin": [
+     1370,
+     744
+    ],
+    "boxes": [
+     [
+      1311,
+      720,
+      289,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "anterior-axillary-fold",
+    "label": "Anterior axillary fold",
+    "pin": [
+     258,
+     813
+    ],
+    "boxes": [
+     [
+      55,
+      766,
+      246,
+      94
+     ]
+    ]
+   },
+   {
+    "id": "nipple",
+    "label": "Nipple",
+    "pin": [
+     1363,
+     813
+    ],
+    "boxes": [
+     [
+      1314,
+      789,
+      155,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "xiphoid-process",
+    "label": "Xiphoid process",
+    "pin": [
+     250,
+     888
+    ],
+    "boxes": [
+     [
+      15,
+      864,
+      255,
+      48
+     ]
+    ]
+   },
+   {
+    "id": "areola",
+    "label": "Areola",
+    "pin": [
+     1370,
+     958
+    ],
+    "boxes": [
+     [
+      1324,
+      938,
+      148,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "costal-margin",
+    "label": "Costal margin",
+    "pin": [
+     247,
+     973
+    ],
+    "boxes": [
+     [
+      42,
+      949,
+      225,
+      48
+     ]
+    ]
+   },
+   {
+    "id": "linea-semilunaris",
+    "label": "Linea semilunaris",
+    "pin": [
+     259,
+     1017
+    ],
+    "boxes": [
+     [
+      16,
+      997,
+      258,
+      39
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "scalenes-pectoralis-minor",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-4",
+  "chunk": 1,
+  "conceptId": "thoracic-muscles",
+  "title": "Scalene muscles, subclavius and pectoralis minor",
+  "source": {
+   "sourceId": "anat-respiratory-gross",
+   "slide": 168
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\resp-s168.jpg",
+  "width": 1598,
+  "height": 1113,
+  "spots": [
+   {
+    "id": "posterior-scalene-muscle",
+    "label": "Posterior scalene muscle",
+    "pin": [
+     402,
+     49
+    ],
+    "boxes": [
+     [
+      0,
+      28,
+      418,
+      41
+     ]
+    ]
+   },
+   {
+    "id": "middle-scalene-muscle",
+    "label": "Middle scalene muscle",
+    "pin": [
+     1125,
+     51
+    ],
+    "boxes": [
+     [
+      1069,
+      30,
+      432,
+      41
+     ]
+    ]
+   },
+   {
+    "id": "brachial-plexus",
+    "label": "Brachial plexus",
+    "pin": [
+     402,
+     122
+    ],
+    "boxes": [
+     [
+      140,
+      97,
+      283,
+      49
+     ]
+    ]
+   },
+   {
+    "id": "anterior-scalene-muscle",
+    "label": "Anterior scalene muscle",
+    "pin": [
+     1124,
+     173
+    ],
+    "boxes": [
+     [
+      1068,
+      153,
+      450,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "subclavius-muscle",
+    "label": "Subclavius muscle",
+    "pin": [
+     1125,
+     240
+    ],
+    "boxes": [
+     [
+      1069,
+      219,
+      368,
+      41
+     ]
+    ]
+   },
+   {
+    "id": "clavicle",
+    "label": "Clavicle",
+    "pin": [
+     1459,
+     368
+    ],
+    "boxes": [
+     [
+      1403,
+      347,
+      195,
+      41
+     ]
+    ]
+   },
+   {
+    "id": "1st-rib",
+    "label": "1st rib",
+    "pin": [
+     1461,
+     461
+    ],
+    "boxes": [
+     [
+      1415,
+      441,
+      161,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "sternum",
+    "label": "Sternum",
+    "pin": [
+     1459,
+     532
+    ],
+    "boxes": [
+     [
+      1402,
+      511,
+      196,
+      42
+     ]
+    ]
+   },
+   {
+    "id": "pectoralis-minor-muscle",
+    "label": "Pectoralis minor muscle",
+    "pin": [
+     402,
+     759
+    ],
+    "boxes": [
+     [
+      11,
+      738,
+      408,
+      41
+     ]
+    ]
+   },
+   {
+    "id": "subclavian-artery",
+    "label": "Subclavian artery",
+    "pin": [
+     403,
+     838
+    ],
+    "boxes": [
+     [
+      106,
+      813,
+      318,
+      49
+     ]
+    ]
+   },
+   {
+    "id": "subclavian-vein",
+    "label": "Subclavian vein",
+    "pin": [
+     401,
+     909
+    ],
+    "boxes": [
+     [
+      135,
+      889,
+      281,
+      39
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "larynx-posterior-cutaway",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-2",
+  "chunk": 3,
+  "conceptId": "laryngeal-aditus",
+  "title": "Larynx from behind and cut open from the front",
+  "source": {
+   "sourceId": "anat-respiratory-gross",
+   "slide": 92
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\resp-s92.jpg",
+  "width": 1600,
+  "height": 1056,
+  "spots": [
+   {
+    "id": "hyoid-bone",
+    "label": "Hyoid bone",
+    "pin": [
+     425,
+     20
+    ],
+    "boxes": [
+     [
+      295,
+      6,
+      140,
+      28
+     ]
+    ]
+   },
+   {
+    "id": "epiglottis",
+    "label": "Epiglottis",
+    "pin": [
+     819,
+     135
+    ],
+    "boxes": [
+     [
+      759,
+      105,
+      121,
+      31
+     ]
+    ]
+   },
+   {
+    "id": "aryepiglottic-fold",
+    "label": "Aryepiglottic fold",
+    "pin": [
+     819,
+     253
+    ],
+    "boxes": [
+     [
+      715,
+      221,
+      207,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "thyrohyoid-membrane",
+    "label": "Thyrohyoid membrane",
+    "pin": [
+     108,
+     296
+    ],
+    "boxes": [
+     [
+      0,
+      263,
+      137,
+      66
+     ]
+    ]
+   },
+   {
+    "id": "laryngeal-inlet",
+    "label": "Laryngeal inlet",
+    "pin": [
+     778,
+     366
+    ],
+    "boxes": [
+     [
+      690,
+      334,
+      175,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "cuneiform-tubercle",
+    "label": "Cuneiform tubercle",
+    "pin": [
+     106,
+     477
+    ],
+    "boxes": [
+     [
+      0,
+      445,
+      134,
+      64
+     ]
+    ]
+   },
+   {
+    "id": "laryngeal-saccule",
+    "label": "Laryngeal saccule",
+    "pin": [
+     803,
+     534
+    ],
+    "boxes": [
+     [
+      676,
+      533,
+      228,
+      32
+     ],
+     [
+      1378,
+      210,
+      222,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "corniculate-tubercle",
+    "label": "Corniculate tubercle",
+    "pin": [
+     107,
+     563
+    ],
+    "boxes": [
+     [
+      0,
+      531,
+      135,
+      63
+     ]
+    ]
+   },
+   {
+    "id": "laryngeal-ventricle",
+    "label": "Laryngeal ventricle",
+    "pin": [
+     820,
+     611
+    ],
+    "boxes": [
+     [
+      712,
+      610,
+      215,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "infraglottic-space",
+    "label": "Infraglottic space",
+    "pin": [
+     820,
+     673
+    ],
+    "boxes": [
+     [
+      720,
+      672,
+      199,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "muscular-process-of-arytenoid-cartilage",
+    "label": "Muscular process of arytenoid cartilage",
+    "pin": [
+     804,
+     715
+    ],
+    "boxes": [
+     [
+      672,
+      709,
+      263,
+      70
+     ]
+    ]
+   },
+   {
+    "id": "interarytenoid-notch",
+    "label": "Interarytenoid notch",
+    "pin": [
+     163,
+     823
+    ],
+    "boxes": [
+     [
+      5,
+      806,
+      170,
+      32
+     ],
+     [
+      91,
+      835,
+      80,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "cricoid-cartilage",
+    "label": "Cricoid cartilage",
+    "pin": [
+     773,
+     885
+    ],
+    "boxes": [
+     [
+      678,
+      884,
+      189,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "vestibular-fold",
+    "label": "Vestibular fold",
+    "pin": [
+     1408,
+     518
+    ],
+    "boxes": [
+     [
+      1357,
+      462,
+      243,
+      111
+     ]
+    ]
+   },
+   {
+    "id": "vocal-fold",
+    "label": "Vocal fold",
+    "pin": [
+     1390,
+     723
+    ],
+    "boxes": [
+     [
+      1338,
+      667,
+      262,
+      112
+     ]
+    ]
+   },
+   {
+    "id": "cricoid-arch",
+    "label": "Cricoid arch",
+    "pin": [
+     842,
+     810
+    ],
+    "boxes": [
+     [
+      808,
+      797,
+      164,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "trachea",
+    "label": "Trachea",
+    "pin": [
+     1425,
+     876
+    ],
+    "boxes": [
+     [
+      1391,
+      863,
+      127,
+      25
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "larynx-coronal",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-2",
+  "chunk": 2,
+  "conceptId": "larynx-cartilages-resp",
+  "title": "Larynx in coronal section",
+  "source": {
+   "sourceId": "anat-respiratory-gross",
+   "slide": 93
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\resp-s93.jpg",
+  "width": 1600,
+  "height": 999,
+  "spots": [
+   {
+    "id": "vestibule",
+    "label": "Vestibule",
+    "pin": [
+     1086,
+     58
+    ],
+    "boxes": [
+     [
+      1037,
+      30,
+      276,
+      56
+     ]
+    ]
+   },
+   {
+    "id": "aryepiglottic-fold",
+    "label": "Aryepiglottic fold",
+    "pin": [
+     488,
+     84
+    ],
+    "boxes": [
+     [
+      93,
+      50,
+      424,
+      67
+     ]
+    ]
+   },
+   {
+    "id": "vestibular-fold",
+    "label": "Vestibular fold",
+    "pin": [
+     1198,
+     242
+    ],
+    "boxes": [
+     [
+      1150,
+      214,
+      383,
+      55
+     ]
+    ]
+   },
+   {
+    "id": "middle-part-of-laryngeal-cavity",
+    "label": "Middle part of laryngeal cavity",
+    "pin": [
+     323,
+     340
+    ],
+    "boxes": [
+     [
+      0,
+      255,
+      404,
+      171
+     ]
+    ]
+   },
+   {
+    "id": "saccule",
+    "label": "Saccule",
+    "pin": [
+     1282,
+     409
+    ],
+    "boxes": [
+     [
+      1234,
+      381,
+      234,
+      55
+     ]
+    ]
+   },
+   {
+    "id": "infraglottic-cavity",
+    "label": "Infraglottic cavity",
+    "pin": [
+     373,
+     577
+    ],
+    "boxes": [
+     [
+      0,
+      543,
+      403,
+      67
+     ]
+    ]
+   },
+   {
+    "id": "laryngeal-ventricle",
+    "label": "Laryngeal ventricle",
+    "pin": [
+     1215,
+     577
+    ],
+    "boxes": [
+     [
+      1160,
+      543,
+      440,
+      67
+     ]
+    ]
+   },
+   {
+    "id": "trachea",
+    "label": "Trachea",
+    "pin": [
+     302,
+     718
+    ],
+    "boxes": [
+     [
+      105,
+      690,
+      221,
+      56
+     ]
+    ]
+   },
+   {
+    "id": "vocal-fold",
+    "label": "Vocal fold",
+    "pin": [
+     1283,
+     791
+    ],
+    "boxes": [
+     [
+      1235,
+      763,
+      286,
+      55
+     ]
+    ]
+   },
+   {
+    "id": "thyroid-gland",
+    "label": "Thyroid gland",
+    "pin": [
+     302,
+     868
+    ],
+    "boxes": [
+     [
+      0,
+      834,
+      332,
+      67
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "thoracic-wall-internal",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-4",
+  "chunk": 3,
+  "conceptId": "intercostal-space-joints",
+  "title": "Inside of the front of the thoracic wall",
+  "source": {
+   "sourceId": "anat-respiratory-gross",
+   "slide": 162
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\resp-s162.jpg",
+  "width": 1600,
+  "height": 1100,
+  "spots": [
+   {
+    "id": "anterior-scalene-muscle",
+    "label": "Anterior scalene muscle",
+    "pin": [
+     455,
+     36
+    ],
+    "boxes": [
+     [
+      38,
+      16,
+      432,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "subclavian-artery",
+    "label": "Subclavian artery",
+    "pin": [
+     1186,
+     98
+    ],
+    "boxes": [
+     [
+      1141,
+      73,
+      359,
+      49
+     ]
+    ]
+   },
+   {
+    "id": "brachiocephalic-vein",
+    "label": "Brachiocephalic vein",
+    "pin": [
+     356,
+     132
+    ],
+    "boxes": [
+     [
+      0,
+      108,
+      375,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "intercostal-nerve-artery-and-vein",
+    "label": "Intercostal nerve, artery and vein",
+    "pin": [
+     382,
+     261
+    ],
+    "boxes": [
+     [
+      44,
+      207,
+      388,
+      108
+     ]
+    ]
+   },
+   {
+    "id": "internal-thoracic-mammary-artery",
+    "label": "Internal thoracic (mammary) artery",
+    "pin": [
+     1251,
+     396
+    ],
+    "boxes": [
+     [
+      1201,
+      342,
+      396,
+      108
+     ]
+    ]
+   },
+   {
+    "id": "internal-intercostal-muscles",
+    "label": "Internal intercostal muscles",
+    "pin": [
+     1262,
+     573
+    ],
+    "boxes": [
+     [
+      1193,
+      524,
+      407,
+      97
+     ]
+    ]
+   },
+   {
+    "id": "transversus-thoracis-muscle",
+    "label": "Transversus thoracis muscle",
+    "pin": [
+     373,
+     694
+    ],
+    "boxes": [
+     [
+      59,
+      646,
+      357,
+      95
+     ]
+    ]
+   },
+   {
+    "id": "innermost-intercostal-muscles",
+    "label": "Innermost intercostal muscles",
+    "pin": [
+     1223,
+     702
+    ],
+    "boxes": [
+     [
+      1154,
+      654,
+      446,
+      95
+     ]
+    ]
+   },
+   {
+    "id": "xiphoid-process",
+    "label": "Xiphoid process",
+    "pin": [
+     1245,
+     846
+    ],
+    "boxes": [
+     [
+      1200,
+      822,
+      339,
+      48
+     ]
+    ]
+   },
+   {
+    "id": "diaphragm",
+    "label": "Diaphragm",
+    "pin": [
+     300,
+     869
+    ],
+    "boxes": [
+     [
+      96,
+      845,
+      224,
+      48
+     ]
+    ]
+   },
+   {
+    "id": "musculophrenic-artery-and-vein",
+    "label": "Musculophrenic artery and vein",
+    "pin": [
+     1223,
+     979
+    ],
+    "boxes": [
+     [
+      1179,
+      931,
+      421,
+      95
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "larynx-lateral-medial",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-2",
+  "chunk": 2,
+  "conceptId": "larynx-membranes",
+  "title": "Cartilages, ligaments and joints of the larynx",
+  "source": {
+   "sourceId": "anat-respiratory-gross",
+   "slide": 69
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\resp-s69.jpg",
+  "width": 1597,
+  "height": 900,
+  "spots": [
+   {
+    "id": "epiglottis",
+    "label": "Epiglottis",
+    "pin": [
+     755,
+     46
+    ],
+    "boxes": [
+     [
+      739,
+      26,
+      145,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "hyoepiglottic-ligament",
+    "label": "Hyoepiglottic ligament",
+    "pin": [
+     665,
+     93
+    ],
+    "boxes": [
+     [
+      649,
+      73,
+      311,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "hyoid-bone",
+    "label": "Hyoid bone",
+    "pin": [
+     733,
+     142
+    ],
+    "boxes": [
+     [
+      718,
+      123,
+      179,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "triticeal-cartilage",
+    "label": "Triticeal cartilage",
+    "pin": [
+     700,
+     190
+    ],
+    "boxes": [
+     [
+      684,
+      170,
+      241,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "thyrohyoid-membrane",
+    "label": "Thyrohyoid membrane",
+    "pin": [
+     663,
+     232
+    ],
+    "boxes": [
+     [
+      648,
+      213,
+      312,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "thyroid-cartilage-lamina",
+    "label": "Thyroid cartilage lamina",
+    "pin": [
+     658,
+     279
+    ],
+    "boxes": [
+     [
+      643,
+      260,
+      323,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "oblique-line",
+    "label": "Oblique line",
+    "pin": [
+     722,
+     320
+    ],
+    "boxes": [
+     [
+      706,
+      300,
+      186,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "laryngeal-prominence",
+    "label": "Laryngeal prominence",
+    "pin": [
+     666,
+     367
+    ],
+    "boxes": [
+     [
+      651,
+      348,
+      303,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "corniculate-cartilage",
+    "label": "Corniculate cartilage",
+    "pin": [
+     677,
+     416
+    ],
+    "boxes": [
+     [
+      662,
+      397,
+      284,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "arytenoid-cartilage",
+    "label": "Arytenoid cartilage",
+    "pin": [
+     690,
+     462
+    ],
+    "boxes": [
+     [
+      674,
+      442,
+      265,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "muscular-process",
+    "label": "Muscular process",
+    "pin": [
+     695,
+     511
+    ],
+    "boxes": [
+     [
+      679,
+      491,
+      248,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "vocal-process",
+    "label": "Vocal process",
+    "pin": [
+     720,
+     558
+    ],
+    "boxes": [
+     [
+      704,
+      538,
+      206,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "vocal-ligament",
+    "label": "Vocal ligament",
+    "pin": [
+     711,
+     607
+    ],
+    "boxes": [
+     [
+      696,
+      588,
+      217,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "thyroepiglottic-ligament",
+    "label": "Thyroepiglottic ligament",
+    "pin": [
+     651,
+     654
+    ],
+    "boxes": [
+     [
+      636,
+      635,
+      335,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "cricothyroid-ligament",
+    "label": "Cricothyroid ligament",
+    "pin": [
+     678,
+     703
+    ],
+    "boxes": [
+     [
+      663,
+      684,
+      298,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "cricoid-cartilage",
+    "label": "Cricoid cartilage",
+    "pin": [
+     702,
+     749
+    ],
+    "boxes": [
+     [
+      686,
+      729,
+      233,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "cricothyroid-joint",
+    "label": "Cricothyroid joint",
+    "pin": [
+     696,
+     796
+    ],
+    "boxes": [
+     [
+      680,
+      776,
+      249,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "trachea",
+    "label": "Trachea",
+    "pin": [
+     752,
+     843
+    ],
+    "boxes": [
+     [
+      740,
+      826,
+      127,
+      32
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "thoracic-inlet",
+  "topic": "respiratory-system-gross",
+  "lessonId": "respiratory-system-gross-4",
+  "chunk": 2,
+  "conceptId": "thoracic-apertures",
+  "title": "The thoracic inlet from above",
+  "source": {
+   "sourceId": "anat-respiratory-gross",
+   "slide": 171
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\resp-s171.jpg",
+  "width": 1430,
+  "height": 1017,
+  "spots": [
+   {
+    "id": "1st-thoracic-vertebra",
+    "label": "1st thoracic vertebra",
+    "pin": [
+     662,
+     181
+    ],
+    "boxes": [
+     [
+      524,
+      147,
+      276,
+      35
+     ]
+    ]
+   },
+   {
+    "id": "8th-cervical-nerve",
+    "label": "8th cervical nerve",
+    "pin": [
+     773,
+     200
+    ],
+    "boxes": [
+     [
+      735,
+      183,
+      231,
+      34
+     ]
+    ]
+   },
+   {
+    "id": "scalenus-anterior",
+    "label": "Scalenus anterior",
+    "pin": [
+     359,
+     241
+    ],
+    "boxes": [
+     [
+      136,
+      224,
+      235,
+      32
+     ],
+     [
+      1066,
+      797,
+      236,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "internal-jugular-vein",
+    "label": "Internal jugular vein",
+    "pin": [
+     270,
+     300
+    ],
+    "boxes": [
+     [
+      29,
+      282,
+      255,
+      36
+     ]
+    ]
+   },
+   {
+    "id": "subclavian-artery",
+    "label": "Subclavian artery",
+    "pin": [
+     211,
+     359
+    ],
+    "boxes": [
+     [
+      16,
+      342,
+      208,
+      34
+     ],
+     [
+      925,
+      287,
+      216,
+      31
+     ]
+    ]
+   },
+   {
+    "id": "subclavian-vein",
+    "label": "Subclavian vein",
+    "pin": [
+     189,
+     821
+    ],
+    "boxes": [
+     [
+      15,
+      806,
+      186,
+      31
+     ]
+    ]
+   },
+   {
+    "id": "common-carotid-artery",
+    "label": "Common carotid artery",
+    "pin": [
+     901,
+     878
+    ],
+    "boxes": [
+     [
+      862,
+      860,
+      296,
+      36
+     ]
+    ]
+   },
+   {
+    "id": "brachiocephalic-vein",
+    "label": "Brachiocephalic vein",
+    "pin": [
+     282,
+     881
+    ],
+    "boxes": [
+     [
+      33,
+      863,
+      263,
+      36
+     ]
+    ]
+   },
+   {
+    "id": "superior-vena-cava",
+    "label": "Superior vena cava",
+    "pin": [
+     389,
+     897
+    ],
+    "boxes": [
+     [
+      323,
+      896,
+      131,
+      32
+     ],
+     [
+      319,
+      920,
+      391,
+      34
+     ]
+    ]
+   },
+   {
+    "id": "trachea",
+    "label": "Trachea",
+    "pin": [
+     738,
+     940
+    ],
+    "boxes": [
+     [
+      702,
+      925,
+      148,
+      31
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "mediastinum-divisions",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-1",
+  "chunk": 1,
+  "conceptId": "mediastinum-divisions",
+  "title": "Divisions of the mediastinum (side view)",
+  "source": {
+   "sourceId": "anat-cvs-gross-1",
+   "slide": 20
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\cvs1-s20.jpg",
+  "width": 1600,
+  "height": 997,
+  "spots": [
+   {
+    "id": "superior-mediastinum",
+    "label": "Superior mediastinum",
+    "pin": [
+     1221,
+     146
+    ],
+    "boxes": [
+     [
+      1171,
+      117,
+      418,
+      57
+     ]
+    ]
+   },
+   {
+    "id": "manubrium",
+    "label": "Manubrium",
+    "pin": [
+     362,
+     164
+    ],
+    "boxes": [
+     [
+      160,
+      142,
+      221,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "sternal-angle",
+    "label": "Sternal angle",
+    "pin": [
+     338,
+     278
+    ],
+    "boxes": [
+     [
+      109,
+      247,
+      255,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "anterior-mediastinum",
+    "label": "Anterior mediastinum",
+    "pin": [
+     350,
+     405
+    ],
+    "boxes": [
+     [
+      0,
+      380,
+      371,
+      49
+     ]
+    ]
+   },
+   {
+    "id": "body-of-sternum",
+    "label": "Body of sternum",
+    "pin": [
+     357,
+     514
+    ],
+    "boxes": [
+     [
+      74,
+      486,
+      307,
+      56
+     ]
+    ]
+   },
+   {
+    "id": "middle-mediastinum",
+    "label": "Middle mediastinum",
+    "pin": [
+     323,
+     652
+    ],
+    "boxes": [
+     [
+      63,
+      593,
+      315,
+      118
+     ]
+    ]
+   },
+   {
+    "id": "inferior-mediastinum",
+    "label": "Inferior mediastinum",
+    "pin": [
+     1228,
+     698
+    ],
+    "boxes": [
+     [
+      1183,
+      673,
+      394,
+      49
+     ]
+    ]
+   },
+   {
+    "id": "xiphoid-process",
+    "label": "Xiphoid process",
+    "pin": [
+     268,
+     781
+    ],
+    "boxes": [
+     [
+      0,
+      753,
+      291,
+      55
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "thorax-cross-section",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-1",
+  "chunk": 3,
+  "conceptId": "inferior-mediastinum-contents",
+  "title": "Cross-section of the thorax and its compartments",
+  "source": {
+   "sourceId": "anat-cvs-gross-1",
+   "slide": 17
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\cvs1-s17.jpg",
+  "width": 1569,
+  "height": 1144,
+  "spots": [
+   {
+    "id": "sternum",
+    "label": "Sternum",
+    "pin": [
+     719,
+     98
+    ],
+    "boxes": [
+     [
+      640,
+      62,
+      158,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "pericardial-cavity",
+    "label": "Pericardial cavity",
+    "pin": [
+     784,
+     182
+    ],
+    "boxes": [
+     [
+      732,
+      92,
+      249,
+      101
+     ]
+    ]
+   },
+   {
+    "id": "anterior-mediastinum",
+    "label": "Anterior mediastinum",
+    "pin": [
+     682,
+     184
+    ],
+    "boxes": [
+     [
+      460,
+      103,
+      269,
+      90
+     ]
+    ]
+   },
+   {
+    "id": "thoracic-wall",
+    "label": "Thoracic wall",
+    "pin": [
+     423,
+     262
+    ],
+    "boxes": [
+     [
+      217,
+      244,
+      220,
+      36
+     ]
+    ]
+   },
+   {
+    "id": "heart-in-middle-mediastinum",
+    "label": "Heart (in middle mediastinum)",
+    "pin": [
+     1219,
+     351
+    ],
+    "boxes": [
+     [
+      1174,
+      302,
+      395,
+      98
+     ]
+    ]
+   },
+   {
+    "id": "lung",
+    "label": "Lung",
+    "pin": [
+     274,
+     352
+    ],
+    "boxes": [
+     [
+      178,
+      328,
+      115,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "parietal-pericardium",
+    "label": "Parietal pericardium",
+    "pin": [
+     222,
+     428
+    ],
+    "boxes": [
+     [
+      94,
+      410,
+      142,
+      36
+     ],
+     [
+      89,
+      448,
+      211,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "visceral-pericardium",
+    "label": "Visceral pericardium",
+    "pin": [
+     189,
+     515
+    ],
+    "boxes": [
+     [
+      53,
+      496,
+      151,
+      38
+     ],
+     [
+      50,
+      533,
+      211,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "parietal-pleura",
+    "label": "Parietal pleura",
+    "pin": [
+     1249,
+     456
+    ],
+    "boxes": [
+     [
+      1206,
+      434,
+      272,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "visceral-pleura",
+    "label": "Visceral pleura",
+    "pin": [
+     1282,
+     538
+    ],
+    "boxes": [
+     [
+      1238,
+      514,
+      280,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "pleural-cavity",
+    "label": "Pleural cavity",
+    "pin": [
+     1302,
+     625
+    ],
+    "boxes": [
+     [
+      1258,
+      601,
+      237,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "oesophagus",
+    "label": "Oesophagus",
+    "pin": [
+     173,
+     667
+    ],
+    "boxes": [
+     [
+      0,
+      643,
+      192,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "bronchus",
+    "label": "Bronchus",
+    "pin": [
+     1064,
+     977
+    ],
+    "boxes": [
+     [
+      1026,
+      959,
+      193,
+      35
+     ]
+    ]
+   },
+   {
+    "id": "posterior-mediastinum",
+    "label": "Posterior mediastinum",
+    "pin": [
+     548,
+     1029
+    ],
+    "boxes": [
+     [
+      213,
+      1011,
+      349,
+      36
+     ]
+    ]
+   },
+   {
+    "id": "thoracic-vertebra",
+    "label": "Thoracic vertebra",
+    "pin": [
+     962,
+     1035
+    ],
+    "boxes": [
+     [
+      923,
+      1017,
+      307,
+      36
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "right-atrium-interior",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-4",
+  "chunk": 0,
+  "conceptId": "right-atrium",
+  "title": "Interior of the right atrium",
+  "source": {
+   "sourceId": "anat-cvs-gross-1",
+   "slide": 114
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\cvs1-s114.jpg",
+  "width": 1493,
+  "height": 1200,
+  "spots": [
+   {
+    "id": "arch-of-aorta",
+    "label": "Arch of aorta",
+    "pin": [
+     800,
+     99
+    ],
+    "boxes": [
+     [
+      763,
+      82,
+      216,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "superior-vena-cava",
+    "label": "Superior vena cava",
+    "pin": [
+     307,
+     361
+    ],
+    "boxes": [
+     [
+      49,
+      342,
+      273,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "right-auricle",
+    "label": "Right auricle",
+    "pin": [
+     1093,
+     378
+    ],
+    "boxes": [
+     [
+      1052,
+      358,
+      216,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "limbus-of-fossa-ovalis",
+    "label": "Limbus of fossa ovalis",
+    "pin": [
+     286,
+     501
+    ],
+    "boxes": [
+     [
+      0,
+      484,
+      298,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "crista-terminalis",
+    "label": "Crista terminalis",
+    "pin": [
+     269,
+     647
+    ],
+    "boxes": [
+     [
+      34,
+      630,
+      247,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "right-ventricle",
+    "label": "Right ventricle",
+    "pin": [
+     1305,
+     660
+    ],
+    "boxes": [
+     [
+      1264,
+      640,
+      229,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "musculi-pectinati",
+    "label": "Musculi pectinati",
+    "pin": [
+     270,
+     787
+    ],
+    "boxes": [
+     [
+      26,
+      769,
+      258,
+      36
+     ]
+    ]
+   },
+   {
+    "id": "fossa-ovalis",
+    "label": "Fossa ovalis",
+    "pin": [
+     298,
+     909
+    ],
+    "boxes": [
+     [
+      129,
+      894,
+      181,
+      31
+     ]
+    ]
+   },
+   {
+    "id": "inferior-vena-cava",
+    "label": "Inferior vena cava",
+    "pin": [
+     383,
+     1017
+    ],
+    "boxes": [
+     [
+      147,
+      1000,
+      248,
+      32
+     ]
+    ]
+   },
+   {
+    "id": "valve-of-inferior-vena-cava",
+    "label": "Valve of inferior vena cava",
+    "pin": [
+     598,
+     1134
+    ],
+    "boxes": [
+     [
+      236,
+      1119,
+      374,
+      31
+     ]
+    ]
+   },
+   {
+    "id": "opening-of-coronary-sinus",
+    "label": "Opening of coronary sinus",
+    "pin": [
+     813,
+     1138
+    ],
+    "boxes": [
+     [
+      773,
+      1119,
+      407,
+      38
+     ]
+    ]
+   },
+   {
+    "id": "valve-of-coronary-sinus",
+    "label": "Valve of coronary sinus",
+    "pin": [
+     710,
+     1159
+    ],
+    "boxes": [
+     [
+      539,
+      1158,
+      342,
+      38
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "right-ventricle-interior",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-4",
+  "chunk": 1,
+  "conceptId": "right-ventricle",
+  "title": "Interior of the right ventricle",
+  "source": {
+   "sourceId": "anat-cvs-gross-1",
+   "slide": 119
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\cvs1-s119.jpg",
+  "width": 1333,
+  "height": 958,
+  "spots": [
+   {
+    "id": "pericardial-reflection",
+    "label": "Pericardial reflection",
+    "pin": [
+     256,
+     79
+    ],
+    "boxes": [
+     [
+      94,
+      69,
+      167,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "pulmonary-trunk",
+    "label": "Pulmonary trunk",
+    "pin": [
+     713,
+     102
+    ],
+    "boxes": [
+     [
+      682,
+      91,
+      163,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "transverse-pericardial-sinus",
+    "label": "Transverse pericardial sinus",
+    "pin": [
+     233,
+     247
+    ],
+    "boxes": [
+     [
+      144,
+      239,
+      94,
+      17
+     ],
+     [
+      803,
+      169,
+      137,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "aorta",
+    "label": "Aorta",
+    "pin": [
+     228,
+     180
+    ],
+    "boxes": [
+     [
+      177,
+      170,
+      56,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "anterior-semilunar-cusp-of-pulmonary-valve",
+    "label": "Anterior semilunar cusp of pulmonary valve",
+    "pin": [
+     818,
+     221
+    ],
+    "boxes": [
+     [
+      787,
+      210,
+      357,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "right-semilunar-cusp-of-pulmonary-valve",
+    "label": "Right semilunar cusp of pulmonary valve",
+    "pin": [
+     848,
+     262
+    ],
+    "boxes": [
+     [
+      816,
+      251,
+      297,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "superior-vena-cava",
+    "label": "Superior vena cava",
+    "pin": [
+     205,
+     291
+    ],
+    "boxes": [
+     [
+      53,
+      280,
+      159,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "left-semilunar-cusp-of-pulmonary-valve",
+    "label": "Left semilunar cusp of pulmonary valve",
+    "pin": [
+     893,
+     302
+    ],
+    "boxes": [
+     [
+      862,
+      291,
+      295,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "right-auricle",
+    "label": "Right auricle",
+    "pin": [
+     199,
+     332
+    ],
+    "boxes": [
+     [
+      93,
+      321,
+      113,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "conus-arteriosus",
+    "label": "Conus arteriosus",
+    "pin": [
+     884,
+     339
+    ],
+    "boxes": [
+     [
+      854,
+      329,
+      160,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "right-atrium",
+    "label": "Right atrium",
+    "pin": [
+     204,
+     376
+    ],
+    "boxes": [
+     [
+      101,
+      365,
+      110,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "supraventricular-crest",
+    "label": "Supraventricular crest",
+    "pin": [
+     911,
+     379
+    ],
+    "boxes": [
+     [
+      879,
+      368,
+      165,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "septal-papillary-muscle",
+    "label": "Septal papillary muscle",
+    "pin": [
+     937,
+     445
+    ],
+    "boxes": [
+     [
+      905,
+      434,
+      216,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "membranous-part-of-interventricular-septum",
+    "label": "Membranous part of interventricular septum",
+    "pin": [
+     208,
+     492
+    ],
+    "boxes": [
+     [
+      18,
+      470,
+      209,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "interventricular-septum-muscular-part",
+    "label": "Interventricular septum (muscular part)",
+    "pin": [
+     957,
+     526
+    ],
+    "boxes": [
+     [
+      913,
+      502,
+      235,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "anterior-cusp-of-tricuspid-valve",
+    "label": "Anterior cusp of tricuspid valve",
+    "pin": [
+     194,
+     554
+    ],
+    "boxes": [
+     [
+      55,
+      532,
+      158,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "septal-cusp-of-tricuspid-valve",
+    "label": "Septal cusp of tricuspid valve",
+    "pin": [
+     200,
+     635
+    ],
+    "boxes": [
+     [
+      71,
+      613,
+      148,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "septal-limb-of-septomarginal-trabecula",
+    "label": "Septal limb of septomarginal trabecula",
+    "pin": [
+     961,
+     697
+    ],
+    "boxes": [
+     [
+      917,
+      673,
+      246,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "posterior-cusp-of-tricuspid-valve",
+    "label": "Posterior cusp of tricuspid valve",
+    "pin": [
+     193,
+     698
+    ],
+    "boxes": [
+     [
+      47,
+      674,
+      165,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "chordae-tendineae",
+    "label": "Chordae tendineae",
+    "pin": [
+     240,
+     794
+    ],
+    "boxes": [
+     [
+      89,
+      784,
+      156,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "moderator-band-septomarginal-trabecula",
+    "label": "Moderator band (septomarginal trabecula)",
+    "pin": [
+     851,
+     807
+    ],
+    "boxes": [
+     [
+      807,
+      783,
+      246,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "trabeculae-carneae",
+    "label": "Trabeculae carneae",
+    "pin": [
+     300,
+     891
+    ],
+    "boxes": [
+     [
+      142,
+      881,
+      164,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "anterior-papillary-muscle",
+    "label": "Anterior papillary muscle",
+    "pin": [
+     611,
+     905
+    ],
+    "boxes": [
+     [
+      417,
+      894,
+      201,
+      21
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ },
+ {
+  "name": "heart-base-valves",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-4",
+  "chunk": 3,
+  "conceptId": "cardiac-skeleton",
+  "title": "Heart valves and fibrous skeleton seen from above",
+  "source": {
+   "sourceId": "anat-cvs-gross-1",
+   "slide": 143
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\cvs1-s143.jpg",
+  "width": 1226,
+  "height": 998,
+  "spots": [
+   {
+    "id": "right-semilunar-cusp-of-pulmonary-valve",
+    "label": "Right semilunar cusp of pulmonary valve",
+    "pin": [
+     509,
+     39
+    ],
+    "boxes": [
+     [
+      202,
+      28,
+      314,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "right-coronary-semilunar-cusp-of-aortic-valve",
+    "label": "Right (coronary) semilunar cusp of aortic valve",
+    "pin": [
+     631,
+     54
+    ],
+    "boxes": [
+     [
+      584,
+      43,
+      392,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "anterior-semilunar-cusp-of-pulmonary-valve",
+    "label": "Anterior semilunar cusp of pulmonary valve",
+    "pin": [
+     443,
+     88
+    ],
+    "boxes": [
+     [
+      117,
+      77,
+      333,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "conus-arteriosus",
+    "label": "Conus arteriosus",
+    "pin": [
+     751,
+     138
+    ],
+    "boxes": [
+     [
+      720,
+      128,
+      162,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "left-semilunar-cusp-of-pulmonary-valve",
+    "label": "Left semilunar cusp of pulmonary valve",
+    "pin": [
+     340,
+     171
+    ],
+    "boxes": [
+     [
+      93,
+      160,
+      254,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "left-coronary-semilunar-cusp-of-aortic-valve",
+    "label": "Left (coronary) semilunar cusp of aortic valve",
+    "pin": [
+     261,
+     255
+    ],
+    "boxes": [
+     [
+      89,
+      234,
+      189,
+      42
+     ]
+    ]
+   },
+   {
+    "id": "right-coronary-artery",
+    "label": "Right coronary artery",
+    "pin": [
+     806,
+     285
+    ],
+    "boxes": [
+     [
+      774,
+      274,
+      152,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "left-fibrous-trigone",
+    "label": "Left fibrous trigone",
+    "pin": [
+     266,
+     349
+    ],
+    "boxes": [
+     [
+      123,
+      338,
+      150,
+      22
+     ]
+    ]
+   },
+   {
+    "id": "posterior-noncoronary-semilunar-cusp-of-aortic-valve",
+    "label": "Posterior (noncoronary) semilunar cusp of aortic valve",
+    "pin": [
+     254,
+     415
+    ],
+    "boxes": [
+     [
+      96,
+      393,
+      177,
+      45
+     ],
+     [
+      157,
+      430,
+      100,
+      18
+     ]
+    ]
+   },
+   {
+    "id": "anterior-cusp-of-tricuspid-valve",
+    "label": "Anterior cusp of tricuspid valve",
+    "pin": [
+     950,
+     449
+    ],
+    "boxes": [
+     [
+      907,
+      427,
+      184,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "circumflex-branch-of-left-coronary-artery",
+    "label": "Circumflex branch of left coronary artery",
+    "pin": [
+     210,
+     522
+    ],
+    "boxes": [
+     [
+      48,
+      512,
+      167,
+      18
+     ],
+     [
+      95,
+      530,
+      127,
+      21
+     ]
+    ]
+   },
+   {
+    "id": "septal-cusp-of-tricuspid-valve",
+    "label": "Septal cusp of tricuspid valve",
+    "pin": [
+     956,
+     539
+    ],
+    "boxes": [
+     [
+      913,
+      517,
+      175,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "anterior-cusp-of-mitral-valve",
+    "label": "Anterior cusp of mitral valve",
+    "pin": [
+     150,
+     614
+    ],
+    "boxes": [
+     [
+      23,
+      593,
+      144,
+      42
+     ]
+    ]
+   },
+   {
+    "id": "posterior-cusp-of-tricuspid-valve",
+    "label": "Posterior cusp of tricuspid valve",
+    "pin": [
+     953,
+     669
+    ],
+    "boxes": [
+     [
+      909,
+      645,
+      191,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "right-fibrous-ring-of-tricuspid-valve",
+    "label": "Right fibrous ring (of tricuspid valve)",
+    "pin": [
+     911,
+     742
+    ],
+    "boxes": [
+     [
+      868,
+      720,
+      203,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "left-fibrous-ring-of-mitral-valve",
+    "label": "Left fibrous ring (of mitral valve)",
+    "pin": [
+     292,
+     791
+    ],
+    "boxes": [
+     [
+      152,
+      769,
+      159,
+      45
+     ]
+    ]
+   },
+   {
+    "id": "atrioventricular-av-nodal-branch-of-right-coronary-artery",
+    "label": "Atrioventricular (AV) nodal branch of right coronary artery",
+    "pin": [
+     816,
+     822
+    ],
+    "boxes": [
+     [
+      772,
+      798,
+      314,
+      46
+     ]
+    ]
+   },
+   {
+    "id": "right-fibrous-trigone",
+    "label": "Right fibrous trigone",
+    "pin": [
+     497,
+     867
+    ],
+    "boxes": [
+     [
+      336,
+      855,
+      169,
+      24
+     ]
+    ]
+   },
+   {
+    "id": "posterior-interventricular-branch-of-right-coronary-artery",
+    "label": "Posterior interventricular branch of right coronary artery",
+    "pin": [
+     688,
+     920
+    ],
+    "boxes": [
+     [
+      644,
+      896,
+      318,
+      46
+     ]
+    ]
+   }
+  ],
+  "masks": [
+   [
+    59,
+    689,
+    168,
+    46
+   ]
+  ]
+ },
+ {
+  "name": "coronary-arteries-anterior",
+  "topic": "cardiovascular-system-gross",
+  "lessonId": "cardiovascular-system-gross-5",
+  "chunk": 1,
+  "conceptId": "right-coronary",
+  "title": "Coronary arteries from the front",
+  "source": {
+   "sourceId": "anat-cvs-gross-1",
+   "slide": 170
+  },
+  "src": "C:\\Users\\User\\GRATEAPEX\\scratch\\ga-figs\\slides\\crops\\cvs1-s170.jpg",
+  "width": 1600,
+  "height": 1161,
+  "spots": [
+   {
+    "id": "arch-of-aorta",
+    "label": "Arch of aorta",
+    "pin": [
+     953,
+     25
+    ],
+    "boxes": [
+     [
+      901,
+      0,
+      404,
+      56
+     ]
+    ]
+   },
+   {
+    "id": "ascending-aorta",
+    "label": "Ascending aorta",
+    "pin": [
+     537,
+     59
+    ],
+    "boxes": [
+     [
+      114,
+      24,
+      454,
+      69
+     ]
+    ]
+   },
+   {
+    "id": "superior-vena-cava",
+    "label": "Superior vena cava",
+    "pin": [
+     511,
+     167
+    ],
+    "boxes": [
+     [
+      14,
+      131,
+      530,
+      73
+     ]
+    ]
+   },
+   {
+    "id": "pulmonary-trunk",
+    "label": "Pulmonary trunk",
+    "pin": [
+     1055,
+     166
+    ],
+    "boxes": [
+     [
+      999,
+      131,
+      474,
+      70
+     ]
+    ]
+   },
+   {
+    "id": "left-atrium",
+    "label": "Left atrium",
+    "pin": [
+     1133,
+     311
+    ],
+    "boxes": [
+     [
+      1083,
+      282,
+      332,
+      57
+     ]
+    ]
+   },
+   {
+    "id": "right-atrium",
+    "label": "Right atrium",
+    "pin": [
+     373,
+     353
+    ],
+    "boxes": [
+     [
+      55,
+      320,
+      347,
+      66
+     ]
+    ]
+   },
+   {
+    "id": "left-coronary-artery",
+    "label": "Left coronary artery",
+    "pin": [
+     1057,
+     450
+    ],
+    "boxes": [
+     [
+      998,
+      412,
+      580,
+      76
+     ]
+    ]
+   },
+   {
+    "id": "right-coronary-artery",
+    "label": "Right coronary artery",
+    "pin": [
+     426,
+     570
+    ],
+    "boxes": [
+     [
+      0,
+      492,
+      500,
+      157
+     ]
+    ]
+   },
+   {
+    "id": "circumflex-artery",
+    "label": "Circumflex artery",
+    "pin": [
+     1122,
+     555
+    ],
+    "boxes": [
+     [
+      1064,
+      517,
+      502,
+      74
+     ]
+    ]
+   },
+   {
+    "id": "anterior-interventricular-artery",
+    "label": "Anterior interventricular artery",
+    "pin": [
+     1181,
+     681
+    ],
+    "boxes": [
+     [
+      1087,
+      608,
+      513,
+      146
+     ],
+     [
+      1218,
+      752,
+      227,
+      62
+     ]
+    ]
+   },
+   {
+    "id": "marginal-artery",
+    "label": "Marginal artery",
+    "pin": [
+     421,
+     761
+    ],
+    "boxes": [
+     [
+      23,
+      726,
+      429,
+      70
+     ]
+    ]
+   },
+   {
+    "id": "left-ventricle",
+    "label": "Left ventricle",
+    "pin": [
+     1194,
+     913
+    ],
+    "boxes": [
+     [
+      1144,
+      884,
+      386,
+      57
+     ]
+    ]
+   },
+   {
+    "id": "right-ventricle",
+    "label": "Right ventricle",
+    "pin": [
+     1078,
+     1073
+    ],
+    "boxes": [
+     [
+      1023,
+      1039,
+      426,
+      67
+     ]
+    ]
+   },
+   {
+    "id": "posterior-interventricular-artery",
+    "label": "Posterior interventricular artery",
+    "pin": [
+     432,
+     1046
+    ],
+    "boxes": [
+     [
+      25,
+      1039,
+      815,
+      77
+     ]
+    ]
+   }
+  ],
+  "masks": []
+ }
+]

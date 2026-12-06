@@ -32,6 +32,7 @@ import { figures as headAndNeckPictures } from '@/data/figures/pictures/head-and
 import { figures as neuroanatomyPictures } from '@/data/figures/pictures/neuroanatomy';
 import { cadaverFigures } from '@/data/figures/cadaver';
 import { openStaxGrossFigures } from '@/data/figures/openstax-gross';
+import { grossPracticalFigures } from '@/data/figures/gross-practical';
 import { figureMasks, grownSpotBoxes } from '@/data/figures/covers';
 import type { FigureSpot, LessonFigure } from '@/data/lesson-types';
 
@@ -64,6 +65,8 @@ const lectureFigures: LessonFigure[] = [
   ...cadaverFigures,
   // OpenStax atlas diagrams (CC BY 4.0) with covered-label retrieval practice.
   ...openStaxGrossFigures,
+  // Practical identification figures: gross lab model photos and lecture-slide diagrams.
+  ...grossPracticalFigures,
 ];
 
 /** Adds the extra covers (data/figures/covers.ts) so no printed label gives an answer away. */

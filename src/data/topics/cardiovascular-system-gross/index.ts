@@ -6,6 +6,7 @@
 import { contentTopics } from '@/data/content-catalog';
 import { cadaverPictures } from '@/data/figures/cadaver';
 import { openStaxGrossPictures } from '@/data/figures/openstax-gross';
+import { grossPracticalPictures } from '@/data/figures/gross-practical';
 import { pictures } from '@/data/figures/pictures/cardiovascular-system-gross';
 import { buildTopic } from '@/data/topics/build';
 import { lessons } from '@/data/topics/cardiovascular-system-gross/lessons';
@@ -27,6 +28,6 @@ export const cardiovascularGross = buildTopic({
   concepts,
   lessons,
   questions,
-  pictures: [...pictures, ...cadaverPictures(TOPIC_ID), ...openStaxGrossPictures(TOPIC_ID)],
+  pictures: [...pictures, ...cadaverPictures(TOPIC_ID), ...openStaxGrossPictures(TOPIC_ID), ...grossPracticalPictures(TOPIC_ID)],
   discrepancies,
 });
