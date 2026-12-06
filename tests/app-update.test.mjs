@@ -77,6 +77,23 @@ describe('what is new in each update', () => {
     assert.doesNotMatch(boundary, /location\.reload/, 'only applyAppUpdate reloads');
   });
 
+  it('the service worker saves every chunk of a version and keeps only two versions', () => {
+    // Owner, 2026-12-06: "app fails to download after updates". The app loads each page on demand; the worker saved
+    // only the pages already opened, so a saved page asked the server for chunks a deploy had removed. And every
+    // deploy added another 12 MB entry script to the cache until storage was full.
+    const sw = read('public/sw.js');
+    assert.match(sw, /async function filesOfEntry/, 'the chunk list is read from the entry script');
+    assert.match(sw, /await Promise\.all\(chunks\.map\(save\)\)/, 'every chunk the entry names is saved with the page');
+    assert.match(sw, /async function pruneOldVersions/, 'versions no saved page uses are removed');
+    assert.match(sw, /refreshShell\(request, cached\.clone\(\)\)/, 'the version the learner was on is kept');
+    assert.match(sw, /storage full: the script is still used this time/, 'a full cache never stops a script from loading');
+    assert.match(sw, /CACHE_NAME = 'grateapex-pwa-v(1[5-9]|[2-9]\d)'/, 'the cache name was raised so phones drop the old saved pages');
+    // The start-up screen's Try again clears the saved pages when the download failed (a bare reload serves the same stale page).
+    const html = read('src/app/+html.tsx');
+    assert.match(html, /kind === 'failed' \? 'repair' : 'reload'/);
+    assert.match(html, /n\.indexOf\('grateapex-pwa-'\) === 0/, 'only the app cache is cleared');
+  });
+
   it('never reloads the app by itself', () => {
     const watcher = read('src/components/app-update-watcher.tsx');
     assert.doesNotMatch(watcher, /location\.reload/, 'the watcher must offer the update, not reload');

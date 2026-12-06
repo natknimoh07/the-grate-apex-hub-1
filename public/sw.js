@@ -1,4 +1,4 @@
-const CACHE_NAME = 'grateapex-pwa-v14';
+const CACHE_NAME = 'grateapex-pwa-v15';
 // Study material kept for offline revision (question banks, lecture diagrams, and what
 // Settings → Offline study saves: src/lib/offline-study.ts). A different prefix from
 // CACHE_PREFIX on purpose: an app update must never delete what a learner saved.
@@ -9,28 +9,96 @@ const CACHEABLE_DESTINATIONS = new Set(['font', 'image', 'script', 'style']);
 // How long a question bank may take from the network before the saved copy is shown instead.
 const BANK_WAIT_MS = 1500;
 
-async function precacheShellAssets(cache, html) {
-  const assets = [...new Set([...html.matchAll(/\/_expo\/static\/[^"'\s<>]+\.(?:js|css)/g)].map((m) => m[0]))];
-  await Promise.all(assets.map(async (assetUrl) => {
-    if (!(await cache.match(assetUrl))) {
-      await cache.add(assetUrl).catch(() => undefined);
-    }
-  }));
+// A page names its entry script, and the entry script names EVERY page chunk of that version
+// (the app loads each route on demand: /_expo/static/js/web/<route>-<hash>.js). A deploy removes
+// the old chunks from the server, so a saved page whose chunks were never saved failed to load
+// (owner, 2026-12-06: "app fails to download after updates"). Everything a version needs is saved
+// together, and versions no saved page uses any more are removed (pruneOldVersions).
+const STATIC_FILE = /\/_expo\/static\/[^"'\s<>]+\.(?:js|css)/g;
+const ENTRY_FILE = /\/_expo\/static\/js\/web\/entry-[a-f0-9]+\.js/;
+const isStatic = (pathname) => pathname.startsWith('/_expo/static/') && /\.(?:js|css)$/.test(pathname);
+
+async function filesOfEntry(cache, entry) {
+  try {
+    const saved = await cache.match(entry);
+    if (!saved) return [];
+    const text = await saved.clone().text();
+    return [...new Set([...text.matchAll(STATIC_FILE)].map((m) => m[0]))];
+  } catch {
+    return [];
+  }
 }
 
-async function refreshShell(request) {
+// What a saved page needs: the scripts and styles it names, its entry script and every chunk that names.
+async function filesOfPage(cache, html) {
+  const direct = [...new Set([...html.matchAll(STATIC_FILE)].map((m) => m[0]))];
+  const entry = direct.find((file) => ENTRY_FILE.test(file)) || null;
+  return { entry, direct, chunks: entry ? await filesOfEntry(cache, entry) : [] };
+}
+
+async function precacheShellAssets(cache, html) {
+  const save = async (file) => {
+    if (!(await cache.match(file))) await cache.add(file).catch(() => undefined);
+  };
+  const page = await filesOfPage(cache, html);
+  await Promise.all(page.direct.map(save));
+  // The entry script is saved now, so the chunk list can be read from it.
+  const chunks = page.entry ? await filesOfEntry(cache, page.entry) : [];
+  await Promise.all(chunks.map(save));
+  return { entry: page.entry, files: new Set([...page.direct, ...chunks]) };
+}
+
+// One 12 MB entry script per deploy piled up until the storage was full, and then no new script could
+// be saved. Keep the version the learner is on now and the one they were on, drop the rest.
+async function pruneOldVersions(cache, current, previousHtml) {
   try {
-    const response = await fetch(request.url, { cache: 'no-store', credentials: 'same-origin' });
-    if (!response.ok || response.type !== 'basic' || response.redirected) return null;
-    const copy = response.clone();
-    const html = await response.clone().text();
-    const cache = await caches.open(CACHE_NAME);
-    await precacheShellAssets(cache, html);
-    await cache.put(request, copy);
-    return response;
-  } catch {
-    return null;
-  }
+    if (!current.entry || !(await cache.match(current.entry))) return;
+    const keep = new Set([current.entry]);
+    const used = new Set(current.files);
+    if (previousHtml) {
+      const before = await filesOfPage(cache, previousHtml);
+      if (before.entry) keep.add(before.entry);
+      [...before.direct, ...before.chunks].forEach((file) => used.add(file));
+    }
+    for (const request of await cache.keys()) {
+      if (new URL(request.url).pathname.startsWith('/_expo/static/')) continue;
+      const saved = await cache.match(request);
+      if (!saved || !(saved.headers.get('content-type') || '').includes('text/html')) continue;
+      const page = await filesOfPage(cache, await saved.text());
+      if (!page.entry) continue;
+      // A page that names scripts about to be removed goes too: it would be served and then fail.
+      if (!keep.has(page.entry)) await cache.delete(request);
+      else [...page.direct, ...page.chunks].forEach((file) => used.add(file));
+    }
+    for (const request of await cache.keys()) {
+      const path = new URL(request.url).pathname;
+      if (isStatic(path) && !used.has(path)) await cache.delete(request);
+    }
+  } catch { /* tidying is optional */ }
+}
+
+// One refresh at a time: two at once could each remove what the other has just saved.
+let shellWork = Promise.resolve();
+
+function refreshShell(request, previous) {
+  const work = shellWork.then(async () => {
+    try {
+      const response = await fetch(request.url, { cache: 'no-store', credentials: 'same-origin' });
+      if (!response.ok || response.type !== 'basic' || response.redirected) return null;
+      const copy = response.clone();
+      const html = await response.clone().text();
+      const cache = await caches.open(CACHE_NAME);
+      const current = await precacheShellAssets(cache, html);
+      await cache.put(request, copy);
+      const before = previous ? await previous.text().catch(() => '') : '';
+      await pruneOldVersions(cache, current, before);
+      return response;
+    } catch {
+      return null;
+    }
+  });
+  shellWork = work.catch(() => undefined);
+  return work;
 }
 
 self.addEventListener('install', (event) => {
@@ -112,7 +180,7 @@ self.addEventListener('fetch', (event) => {
       const cache = await caches.open(CACHE_NAME);
       const cached = (await cache.match(request)) || (await cache.match(request, { ignoreSearch: true })) || (await cache.match('/'));
       if (cached) {
-        event.waitUntil(refreshShell(request));
+        event.waitUntil(refreshShell(request, cached.clone()));
         return cached;
       }
       try {
@@ -179,8 +247,11 @@ self.addEventListener('fetch', (event) => {
 
     const response = await fetch(request);
     if (response.ok) {
-      const cache = await caches.open(CACHE_NAME);
-      await cache.put(request, response.clone());
+      // Saving is a favour: a full cache must never stop the script from loading.
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(request, response.clone());
+      } catch { /* storage full: the script is still used this time */ }
     }
     return response;
   })());

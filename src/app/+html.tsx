@@ -189,13 +189,22 @@ const bootWatch = `
     var text = TEXT[kind];
     note.innerHTML = '<div style="font-weight:600;margin-bottom:4px"></div><div style="opacity:.9"></div>' +
       (text[2] ? '<div style="margin-top:14px;display:flex;justify-content:center">' +
-        '<button data-act="reload" style="border:0;border-radius:10px;padding:10px 18px;background:#fff;color:#1436B8;font:600 15px system-ui,sans-serif;cursor:pointer">Try again</button>' +
+        '<button data-act="' + (kind === 'failed' ? 'repair' : 'reload') + '" style="border:0;border-radius:10px;padding:10px 18px;background:#fff;color:#1436B8;font:600 15px system-ui,sans-serif;cursor:pointer">Try again</button>' +
         '</div>' : '');
     note.children[0].textContent = text[0];
     note.children[1].textContent = text[1];
     note.onclick = function (event) {
       var act = event.target && event.target.getAttribute && event.target.getAttribute('data-act');
       if (act === 'reload') location.reload();
+      // The saved copy of the page names scripts an update removed, so loading it again fails the same way:
+      // forget the saved pages (never the offline study material) and fetch the app afresh.
+      if (act === 'repair') {
+        var done = function () { location.reload(); };
+        if (!window.caches) return done();
+        caches.keys().then(function (names) {
+          return Promise.all(names.filter(function (n) { return n.indexOf('grateapex-pwa-') === 0; }).map(function (n) { return caches.delete(n); }));
+        }).then(done, done);
+      }
     };
   }
   setTimeout(function () { show('slow'); }, 8000);
