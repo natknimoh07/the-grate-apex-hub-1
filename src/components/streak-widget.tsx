@@ -81,7 +81,73 @@ let flameIds = 0;
  * learner prefers reduced motion); otherwise it is grey and still. `glow` adds
  * the breathing halo behind it (off by default inside small buttons).
  */
-export function Flame({ size, lit = true, glow = false }: { size: number; lit?: boolean; glow?: boolean }) {
+export function Flame(props: { size: number; lit?: boolean; glow?: boolean }) {
+  return Platform.OS === 'web' ? <CssFlame {...props} /> : <AnimatedFlame {...props} />;
+}
+
+// On the web the flicker is a CSS animation of transform and opacity only, which the browser
+// runs off the page's main thread. Driving it from JavaScript every frame (Reanimated, below)
+// kept a phone's processor ~30% busy while Study just sat on screen, and every tap and scroll
+// waited behind it (owner, 2026-12-06: "responsiveness of mobile device is still slow").
+// Same movements, timings and pivot as the phone version; still under reduced motion.
+const FLAME_CSS = `
+@keyframes gaFlameSway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+@keyframes gaFlameStretch{from{transform:scaleY(.96)}to{transform:scaleY(1.06)}}
+@keyframes gaFlameInnerSway{from{transform:rotate(2.4deg)}to{transform:rotate(-2.4deg)}}
+@keyframes gaFlameTongue{from{transform:scaleY(.9)}to{transform:scaleY(1.14)}}
+@keyframes gaFlameHalo{from{opacity:.126;transform:scale(.9625)}to{opacity:.28;transform:scale(1.1)}}
+[data-flame]{transform-origin:50% 95%;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+[data-flame="sway"]{animation-name:gaFlameSway;animation-duration:700ms}
+[data-flame="stretch"]{animation-name:gaFlameStretch;animation-duration:520ms}
+[data-flame="inner-sway"]{animation-name:gaFlameInnerSway;animation-duration:700ms}
+[data-flame="tongue"]{animation-name:gaFlameTongue;animation-duration:380ms}
+[data-flame="halo"]{transform-origin:50% 50%;animation-name:gaFlameHalo;animation-duration:900ms}
+@media (prefers-reduced-motion: reduce){[data-flame]{animation:none}}
+`;
+let flameCssAdded = false;
+function addFlameCss() {
+  if (flameCssAdded || typeof document === 'undefined') return;
+  flameCssAdded = true;
+  const tag = document.createElement('style');
+  tag.setAttribute('data-grateapex', 'flame');
+  tag.textContent = FLAME_CSS;
+  document.head.appendChild(tag);
+}
+
+function CssFlame({ size, lit = true, glow = false }: { size: number; lit?: boolean; glow?: boolean }) {
+  const colors = useTheme();
+  const reduced = useReducedMotion();
+  const id = useFlameId();
+  const moving = lit && !reduced;
+  useEffect(() => {
+    if (moving) addFlameCss();
+  }, [moving]);
+  const box = { width: size, height: size };
+  const motion = (name: string) => (moving ? { dataSet: { flame: name } } : {});
+
+  return (
+    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      {glow && lit ? (
+        <View
+          {...motion('halo')}
+          style={{ position: 'absolute', width: size * 1.3, height: size * 1.3, borderRadius: size, backgroundColor: colors.accent, opacity: 0.17 }}
+        />
+      ) : null}
+      <View {...motion('sway')} style={[box, !lit && { opacity: 0.3 }]}>
+        <View {...motion('stretch')} style={box}>
+          <OuterFlame size={size} id={id} />
+        </View>
+      </View>
+      <View {...motion('inner-sway')} style={[box, { position: 'absolute' }, !lit && { opacity: 0.3 }]}>
+        <View {...motion('tongue')} style={box}>
+          <InnerFlame size={size} id={id} />
+        </View>
+      </View>
+    </View>
+  );
+}
+
+function AnimatedFlame({ size, lit = true, glow = false }: { size: number; lit?: boolean; glow?: boolean }) {
   const colors = useTheme();
   const reduced = useReducedMotion();
   const sway = useSharedValue(0);
