@@ -271,7 +271,10 @@ async function serverTierRows(week: string, tier: number, me: string): Promise<L
   }
 }
 
-export type LeagueView = { week: string; tier: number; endsAt: number; rows: LeagueRow[]; prev: LeagueEntry['prev'] | null; /** Last week's final table, while the server settles it. */ settling?: boolean; /** While settling: my XP since Monday 00:00. */ thisWeekXp?: number };
+/** Where the league on screen came from, for the small details line on the card. */
+export type LeagueInfo = { route: string; entryWeek: string; tier: number; lastResult: string; copies: string };
+
+export type LeagueView = { info?: LeagueInfo; week: string; tier: number; endsAt: number; rows: LeagueRow[]; prev: LeagueEntry['prev'] | null; /** Last week's final table, while the server settles it. */ settling?: boolean; /** While settling: my XP since Monday 00:00. */ thisWeekXp?: number };
 
 // A league load reads everyone in the tier (and their XP), hundreds of reads on
 // Firebase's free plan: one result is shared by every screen for a while.
@@ -579,7 +582,7 @@ async function readLeague(): Promise<LeagueView> {
     rememberEntry(uid, entry);
     const finished = standings((await tierRows(entry.week, entry.tier, uid, true)).map((row) => (row.isMe ? { ...row, weeklyXp: finalXp } : row)));
     if (!finished.some((row) => row.isMe)) finished.push({ userId: uid, username: mine.username ?? null, weeklyXp: finalXp, isMe: true });
-    return { week: entry.week, tier: entry.tier, endsAt: weekEnds(), rows: standings(finished), prev: null, settling: true, thisWeekXp: nextXp };
+    return { week: entry.week, tier: entry.tier, endsAt: weekEnds(), rows: standings(finished), prev: null, settling: true, thisWeekXp: nextXp, info: leagueInfo(learningRoute, entry, mine) };
   } else if (entry.week !== week) {
     // Away for more than a week: back into this week's league at the same level (nothing to settle).
     entry = { week, tier: clampTier(entry.tier), startXp: myXp };
@@ -599,5 +602,16 @@ async function readLeague(): Promise<LeagueView> {
   if (myXp > 0 || fallbackActive) await saveMyTableRow(uid, week, entry.tier, ledgerWeekly, typeof mine.username === 'string' ? mine.username : null, entry);
   const rows = standings((await tierRows(week, entry.tier, uid)).map((row) => (row.isMe ? { ...row, weeklyXp: ledgerWeekly } : row)));
   if (!rows.some((row) => row.isMe)) rows.push({ userId: uid, username: mine.username ?? null, weeklyXp: ledgerWeekly, isMe: true });
-  return { week, tier: entry.tier, endsAt: weekEnds(), rows: standings(rows), prev: entry.prev && entry.prev.week !== week ? entry.prev : null };
+  return { week, tier: entry.tier, endsAt: weekEnds(), rows: standings(rows), prev: entry.prev && entry.prev.week !== week ? entry.prev : null, info: leagueInfo(learningRoute, entry, mine) };
+}
+
+function leagueInfo(route: string, entry: LeagueEntry, mine: Record<string, any>): LeagueInfo {
+  const profile = mine.league as LeagueEntry | undefined;
+  return {
+    route,
+    entryWeek: entry.week,
+    tier: entry.tier,
+    lastResult: entry.prev ? `${entry.prev.outcome} from ${LEAGUE_TIERS[clampTier(entry.prev.tier)].name} (week ${entry.prev.week})` : 'none',
+    copies: profile ? `${profile.week} · ${LEAGUE_TIERS[clampTier(profile.tier)].name}` : 'none',
+  };
 }
