@@ -272,7 +272,7 @@ async function serverTierRows(week: string, tier: number, me: string): Promise<L
 }
 
 /** Where the league on screen came from, for the small details line on the card. */
-export type LeagueInfo = { route: string; entryWeek: string; tier: number; lastResult: string; copies: string };
+export type LeagueInfo = { route: string; entryWeek: string; tier: number; lastResult: string; copies: string; mainCopy?: string };
 
 export type LeagueView = { info?: LeagueInfo; week: string; tier: number; endsAt: number; rows: LeagueRow[]; prev: LeagueEntry['prev'] | null; /** Last week's final table, while the server settles it. */ settling?: boolean; /** While settling: my XP since Monday 00:00. */ thisWeekXp?: number };
 
@@ -323,6 +323,8 @@ export function newestLeagueEntry(...entries: unknown[]): LeagueEntry | undefine
 // The league this device last settled on, so a stale profile never puts an old week or tier back
 // while the app runs on a backup project.
 let lastKnown: { uid: string; entry: LeagueEntry } | null = null;
+let lastMainCopy = '';
+let settlementAskedAt = 0;
 const rememberEntry = (uid: string, entry: LeagueEntry) => { lastKnown = { uid, entry }; };
 
 function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
@@ -493,9 +495,21 @@ async function readFallbackProfile(uid: string, ref: DocumentReference): Promise
   const cached = (await getDocFromCache(ref).catch(() => null))?.data();
   const thisWeek = weekKey();
   let league = newestLeagueEntry(backup?.league, lastKnown?.uid === uid ? lastKnown.entry : null, cached?.league);
-  if (!league || league.week < thisWeek) {
+  // The server's look is also needed when this week's copy has no result from last week while the main
+  // project still holds that week unsettled: the promotion was never applied (the week was settled while
+  // the app ran on a backup that did not hold this learner), so the server settles it now.
+  let settledAsk = false;
+  if (!league || league.week < thisWeek || (leagueTrust(league) < 2 && league.week === thisWeek)) {
     try {
-      const found = await fetchAppLeagueEntry();
+      let found = await fetchAppLeagueEntry();
+      const main = found.main as LeagueEntry | null;
+      lastMainCopy = main && typeof main.week === 'string' ? `${main.week} · ${LEAGUE_TIERS[clampTier(Number(main.tier))].name}` : 'none';
+      if (main && main.week === weekKey(Date.now() - 7 * 86_400_000) && Date.now() - settlementAskedAt > 30 * 60_000) {
+        settlementAskedAt = Date.now();
+        settledAsk = true;
+        await requestLeagueSettlement().catch(() => {});
+        found = await fetchAppLeagueEntry();
+      }
       league = newestLeagueEntry(league, found.league);
       if (!league && !found.complete) throw new Error(LEAGUE_CHECKING);
     } catch (error) {
@@ -503,6 +517,7 @@ async function readFallbackProfile(uid: string, ref: DocumentReference): Promise
       if (!league) throw new Error(LEAGUE_CHECKING);
     }
   }
+
   const mine: Record<string, any> = { ...(cached ?? {}), ...(backup ?? {}) };
   if (league) mine.league = league; else delete mine.league;
   return mine;
@@ -613,5 +628,6 @@ function leagueInfo(route: string, entry: LeagueEntry, mine: Record<string, any>
     tier: entry.tier,
     lastResult: entry.prev ? `${entry.prev.outcome} from ${LEAGUE_TIERS[clampTier(entry.prev.tier)].name} (week ${entry.prev.week})` : 'none',
     copies: profile ? `${profile.week} · ${LEAGUE_TIERS[clampTier(profile.tier)].name}` : 'none',
+    ...(lastMainCopy ? { mainCopy: lastMainCopy } : {}),
   };
 }

@@ -162,6 +162,7 @@ export async function appLeagueEntry({ mainAdmin, liveAdmin, backupAdmin, uid })
   const route = await appDataRoute({ liveAdmin, backupAdmin });
   const backups = route.learningRoute === TERTIARY ? [backupAdmin, liveAdmin] : [liveAdmin, backupAdmin];
   let best = null;
+  let main = null;
   let complete = true;
   for (const admin of backups) {
     if (!admin) continue;
@@ -173,12 +174,13 @@ export async function appLeagueEntry({ mainAdmin, liveAdmin, backupAdmin, uid })
   }
   if (mainAdmin) {
     try {
-      best = newerLeagueEntry(best, (await mainAdmin.db.doc(`users/${uid}`).get()).data?.()?.league);
+      main = (await mainAdmin.db.doc(`users/${uid}`).get()).data?.()?.league ?? null;
+      best = newerLeagueEntry(best, main);
     } catch {
       complete = false;
     }
   }
-  return { league: best, complete, route };
+  return { league: best, main, complete, route };
 }
 
 export async function saveAppLeagueRow({ liveAdmin, backupAdmin, uid, body }) {

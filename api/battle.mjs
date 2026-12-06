@@ -197,8 +197,8 @@ export default async function handler(req, res) {
   if (body.action === 'get-app-league-entry') {
     // The learner's real league, read from every project, for an app running on a backup.
     try {
-      const { league, complete } = await appLeagueEntry({ mainAdmin: admin, liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin, uid });
-      return res.status(200).json({ league, complete });
+      const { league, main, complete } = await appLeagueEntry({ mainAdmin: admin, liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin, uid });
+      return res.status(200).json({ league, main, complete });
     } catch (error) {
       console.error('League entry lookup failed:', error);
       return res.status(503).json({ error: 'Your league could not be checked just now.' });

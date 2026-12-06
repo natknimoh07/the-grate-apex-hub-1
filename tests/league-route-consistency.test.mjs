@@ -184,3 +184,32 @@ test('a copy that carries last week\'s settled result beats one that only joined
   assert.equal(live.docs.get('leagueEntries/u1').league.tier, 4);
   assert.equal(live.docs.has('leagueTables/2026-11-30_3'), false);
 });
+
+test('learners a backup never held are settled from the main project, and the backups get the result', async () => {
+  const { encode, DB } = await import('../api/_league-store.mjs');
+  const { settleLeagueWeek } = await import('../api/leagues.mjs');
+  const week = '2026-11-23';
+  // originate finished first in Sapphire (tier 3) but was never settled; a backup holds a Sapphire copy that rejoined week 11-30.
+  const people = [100, 80, 60, 40, 20].map((weeklyXp, index) => ({ id: index === 0 ? 'originate1' : `other${index}`, league: { week, tier: 3, startXp: 1000, weeklyXp, xpWeek: week } }));
+  const writes = [];
+  const call = async (path, body) => {
+    if (path === ':runQuery') {
+      const field = body.structuredQuery.where.fieldFilter.field.fieldPath;
+      return field === 'league.week'
+        ? people.map((person) => ({ document: { name: `${DB}/users/${person.id}`, updateTime: 't1', fields: { league: encode(person.league), username: { stringValue: person.id } } } }))
+        : [{ readTime: 'x' }];
+    }
+    if (path === ':batchGet') return body.documents.map((name) => ({ found: { name, fields: { xp: { integerValue: '1000' } } } }));
+    if (path === ':batchWrite') { writes.push(...body.writes); return { status: body.writes.map(() => ({})) }; }
+    throw new Error(`unexpected ${path}`);
+  };
+  const backup = fakeProject({ 'leagueEntries/originate1': { username: 'originate', league: entry('2026-11-30', 3) } });
+  // other1 was already settled by the backup: it keeps that result.
+  const report = await settleLeagueWeek(call, week, '2026-11-30', false, [backup], { skipIds: new Set(['other1']) });
+  assert.equal(report.promoted, 1, 'originate is the one promoted');
+  const saved = backup.docs.get('leagueEntries/originate1').league;
+  assert.equal(saved.tier, 4, 'Ruby');
+  assert.equal(saved.prev.outcome, 'promoted');
+  assert.equal(backup.docs.has('leagueEntries/other1'), false, 'the already-settled learner is left alone');
+  assert.equal(writes.some((write) => write.update.name.endsWith('/users/other1')), false);
+});

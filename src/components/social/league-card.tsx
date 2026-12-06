@@ -106,7 +106,7 @@ export function LeagueCard() {
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {view?.settling ? <Text style={styles.rules}>{`Last week's results are being finalised for everyone (by 10:00 at the latest). You will then move to the league your place earned. This week started on Monday at 00:00: your ${(view.thisWeekXp ?? 0).toLocaleString()} XP since then counts for this week.`}</Text> : null}
       <Text style={styles.rules}>Top 20% move up a league, the bottom 20% move down. Earn XP this week to climb.</Text>
-      {view?.info ? <Text style={styles.rules}>{`Details: read from ${view.info.route === 'main' ? 'the main project' : view.info.route === 'live' ? 'the Live backup' : 'the third backup'} · league week ${view.info.entryWeek} · ${LEAGUE_TIERS[view.info.tier]?.name} · last result: ${view.info.lastResult} · copy on your account: ${view.info.copies}`}</Text> : null}
+      {view?.info ? <Text style={styles.rules}>{`Details: read from ${view.info.route === 'main' ? 'the main project' : view.info.route === 'live' ? 'the Live backup' : 'the third backup'} · league week ${view.info.entryWeek} · ${LEAGUE_TIERS[view.info.tier]?.name} · last result: ${view.info.lastResult} · copy on your account: ${view.info.copies}${view.info.mainCopy ? ` · main project: ${view.info.mainCopy}` : ''}`}</Text> : null}
       <View style={styles.list}>
         {rows.slice(0, 30).map((row, index) => {
           const position = index + 1;

@@ -198,10 +198,11 @@ export function watchAppDataRoute(onChange: (route: AppDataRoute) => void): Unsu
  * project may only see a stale copy). `complete` is false when a project could not be read, so a
  * missing league then means "not known yet", never "Bronze".
  */
-export async function fetchAppLeagueEntry(): Promise<{ league: Record<string, unknown> | null; complete: boolean }> {
+export async function fetchAppLeagueEntry(): Promise<{ league: Record<string, unknown> | null; /** The main project's own copy. */ main: Record<string, unknown> | null; complete: boolean }> {
   const data = await request('get-app-league-entry');
   const league = data.league && typeof data.league === 'object' ? data.league as Record<string, unknown> : null;
-  return { league, complete: data.complete === true };
+  const main = data.main && typeof data.main === 'object' ? data.main as Record<string, unknown> : null;
+  return { league, main, complete: data.complete === true };
 }
 
 export async function saveAppLeagueFallbackRow(input: {

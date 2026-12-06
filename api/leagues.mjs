@@ -161,7 +161,7 @@ async function settleBackupLeagueWeek(admin, week, newWeek, dry, mirrorTo = []) 
 }
 
 /** Settles one finished week. Returns what changed (or would, when dry). */
-export async function settleLeagueWeek(call, week, newWeek, dry, mirrorTo = []) {
+export async function settleLeagueWeek(call, week, newWeek, dry, mirrorTo = [], options = {}) {
   const [waiting, movedOn] = await Promise.all([usersWhere(call, 'league.week', week), usersWhere(call, 'league.prev.week', week)]);
   const xp = await lifetimeXp(call, waiting.map((person) => person.id));
   const tiers = new Map(); // tier → rows
@@ -192,6 +192,8 @@ export async function settleLeagueWeek(call, week, newWeek, dry, mirrorTo = []) 
     const places = leagueFinalPlaces(rows);
     for (const row of rows) {
       const place = places.get(row.uid);
+      // Learners a backup project already settled keep that result (they still count for the places).
+      if (options.skipIds?.has(row.uid)) continue;
       counts[place.outcome] += 1;
       if (row.moved) {
         // Already moved on: put them in the league their final place earned, if they aren't.
@@ -449,7 +451,21 @@ export default async function handler(req, res) {
       const otherBackup = backup === backupAdmin ? liveAdmin : backupAdmin;
       const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [otherBackup, account ? { main: restAdmin(account) } : null]);
       console.log('Backup league week settled:', JSON.stringify(report));
-      return res.status(200).json(report);
+      // Learners the backup never held for that week (their app never saved there) are still waiting
+      // in the main project: a learner promoted that week kept the old league, and a copy made when they
+      // opened the new week sat at the old tier with no result (owner, 2026-12-06: promoted to Ruby,
+      // still Sapphire). Settle those from the main project and copy the result into the backups.
+      let leftovers = null;
+      if (req.query?.dry !== '1' && account) {
+        try {
+          const settledIds = new Set((await backup.db.collection('leagueEntries').where('league.prev.week', '==', week).get()).docs.map((item) => item.id));
+          leftovers = await settleLeagueWeek(firestore(await adminToken(account)), week, newWeek, false, [liveAdmin, backupAdmin], { skipIds: settledIds });
+          console.log('Main-project leftovers settled:', JSON.stringify(leftovers));
+        } catch (problem) {
+          console.warn('Main-project leftovers not settled:', problem);
+        }
+      }
+      return res.status(200).json(leftovers ? { ...report, leftovers } : report);
     }
 
     const call = firestore(account ? await adminToken(account) : '');
