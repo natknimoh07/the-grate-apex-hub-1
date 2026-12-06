@@ -29,7 +29,7 @@ import { getLeagueOutcome, type LeagueOutcome } from '@/data/ranks';
 import { auth, db } from '@/lib/firebase';
 import { API_BASE } from '@/lib/live-site';
 import { getProgressSnapshot, waitForProgressSync } from '@/data/progress';
-import { activateAppDataFailover, ensureAppDataSignIn, getLearningDataRoute, saveAppLeagueFallbackRow, watchAppDataRoute } from '@/data/app-data-failover';
+import { activateAppDataFailover, ensureAppDataSignIn, fetchAppLeagueEntry, getLearningDataRoute, saveAppLeagueFallbackRow, watchAppDataRoute } from '@/data/app-data-failover';
 import { isPrimaryFirestoreQuotaError } from '@/data/live-quiz';
 import { liveQuizDb } from '@/lib/live-quiz-firebase';
 import { grateApex3Db } from '@/lib/grate-apex-3-firebase';
@@ -255,12 +255,9 @@ async function serverTierRows(week: string, tier: number, me: string): Promise<L
     const token = await auth.currentUser?.getIdToken();
     if (!token) return null;
     const response = await fetch(`${API_BASE}/api/league?week=${week}&tier=${tier}`, { headers: { Authorization: `Bearer ${token}` } });
-    if (!response.ok) {
-      const body = await response.json().catch(() => null) as { code?: unknown } | null;
-      if (body?.code === 'live-backup-not-configured') throw new Error('The league backup needs a server setting. Please ask the administrator to check Vercel.');
-      if (body?.code === 'live-backup-unavailable') throw new Error('The league backup is not responding. Your progress is kept; try again later.');
-      return null;
-    }
+    // Not reachable (a local preview, a backup that is busy): the app reads Firebase itself, and the
+    // live table listener fills in the rest. Never a message for the learner (they were swallowed here anyway).
+    if (!response.ok) return null;
     const body = (await response.json()) as { rows?: { userId?: unknown; username?: unknown; weeklyXp?: unknown }[] };
     if (!Array.isArray(body.rows)) return null;
     return body.rows.map((row) => ({
@@ -282,7 +279,37 @@ const LEAGUE_REUSE_MS = 10 * 60_000;
 // When Firebase's daily free reads run out it keeps retrying instead of failing, which left the
 // league on "Loading…" (2026-10-26): give up after a while with a message instead.
 const LEAGUE_TIMEOUT_MS = 25_000;
-const LEAGUE_BUSY = 'The league is taking longer than expected. Your place is kept; please try again soon.';
+const LEAGUE_BUSY = 'The league table is slow to load. Your place is kept; it will refresh by itself.';
+const LEAGUE_CHECKING = 'Checking which league you are in. This takes a moment and your place is kept.';
+
+/**
+ * What a learner reads when the league cannot be loaded or saved (owner, 2026-12-06: raw server
+ * messages such as "Slow down a little." or "The GrateApex 3 server account is not connected yet."
+ * showed on the league card). Saving a league row never shows anything: it is kept and retried.
+ */
+export function leagueNotice(problem: unknown): string {
+  const message = problem instanceof Error ? problem.message : typeof problem === 'string' ? problem : '';
+  if (message === LEAGUE_CHECKING || message === LEAGUE_BUSY) return message;
+  if (/sign in/i.test(message)) return 'Sign in again to see your league.';
+  if (/offline|network|failed to fetch|no connection|internet/i.test(message)) return 'No connection right now. Your league is saved and will update when you are back online.';
+  return 'The league table could not be refreshed just now. Your place and XP are saved; it will try again by itself.';
+}
+
+/** The newest league entry by week (the first of two in the same week wins). */
+export function newestLeagueEntry(...entries: unknown[]): LeagueEntry | undefined {
+  let best: LeagueEntry | undefined;
+  for (const value of entries) {
+    const entry = value && typeof value === 'object' ? value as LeagueEntry : undefined;
+    if (!entry || typeof entry.week !== 'string' || typeof entry.tier !== 'number') continue;
+    if (!best || entry.week > best.week) best = entry;
+  }
+  return best;
+}
+
+// The league this device last settled on, so a stale profile never puts an old week or tier back
+// while the app runs on a backup project.
+let lastKnown: { uid: string; entry: LeagueEntry } | null = null;
+const rememberEntry = (uid: string, entry: LeagueEntry) => { lastKnown = { uid, entry }; };
 
 function withTimeout<T>(promise: Promise<T>, ms: number, message: string): Promise<T> {
   return new Promise<T>((resolve, reject) => {
@@ -341,10 +368,13 @@ export async function requestLeagueSettlement() {
  */
 export async function saveWeeklyLeagueXp(value: unknown, username?: string | null) {
   const uid = auth.currentUser?.uid;
-  const saved = savedLeague(value);
   if (!uid) return;
-  const entry = value as LeagueEntry | null;
   const fallbackActive = await getLearningDataRoute().catch(() => 'main' as const) !== 'main';
+  // On a backup project the profile (main project) can be a week or more behind the league the
+  // server settled: never save from it when this device already knows a newer one.
+  const effective = fallbackActive ? newestLeagueEntry(lastKnown?.uid === uid ? lastKnown.entry : null, value) ?? value : value;
+  const saved = savedLeague(effective);
+  const entry = effective as LeagueEntry | null;
   if (!fallbackActive) await repairPreviousLeagueXp(uid, entry);
   if (entry?.week === weekKey(Date.now() - 7 * 86_400_000)) {
     // The week has ended and the server has not settled it yet.
@@ -433,6 +463,37 @@ async function joinLeague(ref: DocumentReference, week: string, myXp: number): P
   });
 }
 
+/**
+ * The learner's league while the app runs on a backup project: the newest of the backup's copy,
+ * what this device last knew and the saved profile. When none is from this week, the server looks
+ * in every project (a settled week may not have reached this project's copy yet). Nobody is ever started in Bronze unless every project was read
+ * and none has a league.
+ */
+async function readFallbackProfile(uid: string, ref: DocumentReference): Promise<Record<string, any>> {
+  let backup: Record<string, any> | undefined;
+  try {
+    backup = await readBackupLeagueEntry(uid);
+  } catch {
+    // the backup could not be read: the other copies below may still know
+  }
+  const cached = (await getDocFromCache(ref).catch(() => null))?.data();
+  const thisWeek = weekKey();
+  let league = newestLeagueEntry(backup?.league, lastKnown?.uid === uid ? lastKnown.entry : null, cached?.league);
+  if (!league || league.week < thisWeek) {
+    try {
+      const found = await fetchAppLeagueEntry();
+      league = newestLeagueEntry(league, found.league);
+      if (!league && !found.complete) throw new Error(LEAGUE_CHECKING);
+    } catch (error) {
+      if (error instanceof Error && error.message === LEAGUE_CHECKING) throw error;
+      if (!league) throw new Error(LEAGUE_CHECKING);
+    }
+  }
+  const mine: Record<string, any> = { ...(cached ?? {}), ...(backup ?? {}) };
+  if (league) mine.league = league; else delete mine.league;
+  return mine;
+}
+
 async function readBackupLeagueEntry(uid: string) {
   const route = await getLearningDataRoute();
   const targetDb = route === 'grate-apex-3' ? grateApex3Db : liveQuizDb;
@@ -457,12 +518,7 @@ async function readLeague(): Promise<LeagueView> {
   let fallbackActive = learningRoute !== 'main';
   let mine: Record<string, any> | undefined;
   if (fallbackActive) {
-    try {
-      mine = await readBackupLeagueEntry(uid);
-    } catch {
-      // The prior profile may still be available in Firestore's local cache.
-    }
-    if (!mine) mine = (await getDocFromCache(ref).catch(() => null))?.data();
+    mine = await readFallbackProfile(uid, ref);
   } else {
     try {
       mine = (await getDocFromServer(ref)).data();
@@ -471,11 +527,11 @@ async function readLeague(): Promise<LeagueView> {
       await activateAppDataFailover('main');
       fallbackActive = true;
       try {
-        mine = await readBackupLeagueEntry(uid);
-      } catch {
-        mine = (await getDocFromCache(ref).catch(() => null))?.data();
+        mine = await readFallbackProfile(uid, ref);
+      } catch (fallbackError) {
+        if (fallbackError instanceof Error && fallbackError.message === LEAGUE_CHECKING) throw fallbackError;
+        throw error;
       }
-      if (!mine) throw error;
     }
   }
   mine ??= {};
@@ -509,6 +565,7 @@ async function readLeague(): Promise<LeagueView> {
         league: { ...entry, weeklyXp: finalXp, xpWeek: entry.week, nextWeek: weekKey(), nextXp } as unknown as Record<string, unknown>,
       }).catch((error) => console.warn('Could not save the backup league entry:', error));
     }
+    rememberEntry(uid, entry);
     const finished = standings((await tierRows(entry.week, entry.tier, uid, true)).map((row) => (row.isMe ? { ...row, weeklyXp: finalXp } : row)));
     if (!finished.some((row) => row.isMe)) finished.push({ userId: uid, username: mine.username ?? null, weeklyXp: finalXp, isMe: true });
     return { week: entry.week, tier: entry.tier, endsAt: weekEnds(), rows: standings(finished), prev: null, settling: true, thisWeekXp: nextXp };
@@ -527,6 +584,7 @@ async function readLeague(): Promise<LeagueView> {
     // Only the XP figures: the league itself is the server's to change.
     if (!fallbackActive) await updateDoc(ref, { 'league.startXp': fixedStart, 'league.weeklyXp': ledgerWeekly, 'league.xpWeek': week }).catch(() => {});
   }
+  rememberEntry(uid, entry);
   if (myXp > 0 || fallbackActive) await saveMyTableRow(uid, week, entry.tier, ledgerWeekly, typeof mine.username === 'string' ? mine.username : null, entry);
   const rows = standings((await tierRows(week, entry.tier, uid)).map((row) => (row.isMe ? { ...row, weeklyXp: ledgerWeekly } : row)));
   if (!rows.some((row) => row.isMe)) rows.push({ userId: uid, username: mine.username ?? null, weeklyXp: ledgerWeekly, isMe: true });

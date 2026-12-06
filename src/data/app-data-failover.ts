@@ -193,6 +193,17 @@ export function watchAppDataRoute(onChange: (route: AppDataRoute) => void): Unsu
   };
 }
 
+/**
+ * The learner's real league, read by the server from every project (an app running on a backup
+ * project may only see a stale copy). `complete` is false when a project could not be read, so a
+ * missing league then means "not known yet", never "Bronze".
+ */
+export async function fetchAppLeagueEntry(): Promise<{ league: Record<string, unknown> | null; complete: boolean }> {
+  const data = await request('get-app-league-entry');
+  const league = data.league && typeof data.league === 'object' ? data.league as Record<string, unknown> : null;
+  return { league, complete: data.complete === true };
+}
+
 export async function saveAppLeagueFallbackRow(input: {
   week: string;
   tier: number;

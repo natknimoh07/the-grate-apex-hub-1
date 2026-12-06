@@ -11,12 +11,11 @@ import { SectionHeader } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { useNow } from '@/data/learning/use-learning';
-import { LEAGUE_TIERS, type LeagueRow, type LeagueView, loadLeague, mergeTableRows, myXpInWeek, outcomeFor, watchLeagueTable } from '@/data/leagues';
+import { LEAGUE_TIERS, type LeagueRow, type LeagueView, leagueNotice, loadLeague, mergeTableRows, myXpInWeek, outcomeFor, watchLeagueTable } from '@/data/leagues';
 import { useProgress } from '@/data/progress';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
-import { friendlyError } from '@/lib/errors';
 
 // Connect → League: this week's league with everyone in your tier (friends
 // and strangers), ranked by XP earned this week. Top 20% move up a tier, the
@@ -39,10 +38,19 @@ export function LeagueCard() {
       setView(await loadLeague({ fresh }));
       setError(null);
     } catch (problem) {
-      setError(friendlyError(problem, 'The league could not be loaded.'));
+      // A calm note, never a server message; the card keeps the league saved on the account.
+      setError(leagueNotice(problem));
     }
   }, []);
   useFocusEffect(useCallback(() => { void refresh(); }, [refresh]));
+  // A league that could not load tries again by itself (a few times, then the Refresh button).
+  const [retries, setRetries] = useState(0);
+  useEffect(() => {
+    if (!error || retries >= 4) return;
+    const timer = setTimeout(() => { setRetries((count) => count + 1); void refresh(true); }, 20_000);
+    return () => clearTimeout(timer);
+  }, [error, retries, refresh]);
+  useEffect(() => { if (!error) setRetries(0); }, [error]);
 
   // The shared table, only while this card is on screen and the week is running.
   const liveWeek = view && !view.settling ? view.week : null;
@@ -83,7 +91,7 @@ export function LeagueCard() {
           <Text style={styles.badgeEmoji}>{tier?.emoji ?? ''}</Text>
         </View>
         <View style={styles.flex}>
-          <SectionHeader title={tier ? `${tier.name} League` : 'Your league'} subtitle={view ? (view.settling ? `Last week's final table · ${size} learner${size === 1 ? '' : 's'}` : `${size} learner${size === 1 ? '' : 's'} · ends in ${days}d ${hours}h`) : error ? 'The table could not be loaded' : 'Loading…'} style={styles.noMargin} />
+          <SectionHeader title={tier ? `${tier.name} League` : 'Your league'} subtitle={view ? (view.settling ? `Last week's final table · ${size} learner${size === 1 ? '' : 's'}` : `${size} learner${size === 1 ? '' : 's'} · ends in ${days}d ${hours}h`) : error ? 'Updating your table…' : 'Loading…'} style={styles.noMargin} />
         </View>
         <Button label="Refresh" variant="ghost" size="sm" onPress={() => void refresh(true)} />
       </View>

@@ -16,7 +16,7 @@
 // Needs FIREBASE_SERVICE_ACCOUNT (like api/reminders.mjs).
 import { adminToken, serviceAccount } from './_admin.mjs';
 import { restAdmin } from './_admin-rest.mjs';
-import { DB, encode, firestore, leagueTableWrites, lifetimeXp, savedWeeklyXp, usersWhere, weeklyContributionTotal } from './_league-store.mjs';
+import { DB, encode, firestore, leagueTableWrites, lifetimeXp, putLeagueEntry, savedWeeklyXp, usersWhere, weeklyContributionTotal } from './_league-store.mjs';
 import { leagueFinalPlaces, leagueWeek, nextLeagueTier, settledLeagueFix } from './_push-logic.mjs';
 import { activateAppDataFallback, appDataRoute } from './_app-data.mjs';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
@@ -40,8 +40,50 @@ async function isAuthorized(req) {
   }
 }
 
+/**
+ * Copies a settled week into other projects (owner, 2026-12-06: learners saw the league they had
+ * already left). The server settles the project the app reads from (main, or the active backup),
+ * but an app running on another project reads ITS copy of the league, which stayed on last week's
+ * tier. Every new entry and every correction is written to each given project (the settlement is
+ * the truth, so it always replaces), together with the new week's shared tables. Best effort: a
+ * project that cannot be written is reported, never fatal. A target is a backup project's admin,
+ * or `{ main: admin }` for the main project, whose copy is the learner's profile (users/{uid}.league).
+ */
+export async function mirrorLeagueResults(targets, entries, newTables, newWeek) {
+  const report = { projects: 0, entries: 0, failed: 0 };
+  for (const target of targets.filter(Boolean)) {
+    const admin = target.main ?? target;
+    const isMain = Boolean(target.main);
+    report.projects += 1;
+    for (let i = 0; i < entries.length; i += 25) {
+      await Promise.all(entries.slice(i, i + 25).map(async ({ uid, username, league }) => {
+        try {
+          if (isMain) await admin.db.doc(`users/${uid}`).update({ league });
+          else await putLeagueEntry(admin, uid, username ?? null, league, { force: true });
+          report.entries += 1;
+        } catch {
+          report.failed += 1;
+        }
+      }));
+    }
+    for (const [tier, rows] of newTables) {
+      if (!rows.length) continue;
+      try {
+        const ref = admin.db.doc(`leagueTables/${newWeek}_${tier}`);
+        const existing = (await ref.get()).data?.() ?? {};
+        const tableRows = { ...(existing.rows ?? {}) };
+        for (const row of rows) tableRows[row.uid] = { username: row.username ?? null, weeklyXp: Math.max(0, Math.round(row.weeklyXp) || 0), at: Date.now() };
+        await ref.set({ week: newWeek, tier: Number(tier), rows: tableRows });
+      } catch {
+        report.failed += 1;
+      }
+    }
+  }
+  return report;
+}
+
 /** Settle a week from the app-data backup's leagueEntries and xpLedgers. */
-async function settleBackupLeagueWeek(admin, week, newWeek, dry) {
+async function settleBackupLeagueWeek(admin, week, newWeek, dry, mirrorTo = []) {
   const [waitingSnap, movedSnap] = await Promise.all([
     admin.db.collection('leagueEntries').where('league.week', '==', week).get(),
     admin.db.collection('leagueEntries').where('league.prev.week', '==', week).get(),
@@ -114,11 +156,12 @@ async function settleBackupLeagueWeek(admin, week, newWeek, dry) {
       await ref.set({ week: newWeek, tier: Number(tier), rows: tableRows });
     }));
   }
-  return { week, newWeek, learners: waiting.length, alreadyMoved: movedOn.length, ...counts, written: dry ? 0 : updates.length + newTables.size, skipped: 0, dry };
+  const mirrored = dry || !mirrorTo.length ? null : await mirrorLeagueResults(mirrorTo, updates, newTables, newWeek).catch(() => null);
+  return { week, newWeek, learners: waiting.length, alreadyMoved: movedOn.length, ...counts, written: dry ? 0 : updates.length + newTables.size, skipped: 0, dry, ...(mirrored ? { mirrored } : {}) };
 }
 
 /** Settles one finished week. Returns what changed (or would, when dry). */
-export async function settleLeagueWeek(call, week, newWeek, dry) {
+export async function settleLeagueWeek(call, week, newWeek, dry, mirrorTo = []) {
   const [waiting, movedOn] = await Promise.all([usersWhere(call, 'league.week', week), usersWhere(call, 'league.prev.week', week)]);
   const xp = await lifetimeXp(call, waiting.map((person) => person.id));
   const tiers = new Map(); // tier → rows
@@ -141,6 +184,7 @@ export async function settleLeagueWeek(call, week, newWeek, dry) {
   }
 
   const writes = [];
+  const entryMirrors = []; // the league each entry write gives, in step with the first writes
   const counts = { promoted: 0, stays: 0, relegated: 0, corrected: 0 };
   // The new week's shared live tables (leagueTables/{newWeek}_{tier}): everyone's row from the start.
   const newTables = new Map(); // new tier → [{ uid, username, weeklyXp }]
@@ -159,6 +203,7 @@ export async function settleLeagueWeek(call, week, newWeek, dry) {
           updateMask: { fieldPaths: ['league.tier', 'league.prev'] },
           currentDocument: { updateTime: row.person.updateTime },
         });
+        entryMirrors.push({ uid: row.uid, username: row.person.username ?? null, league: { ...row.person.league, tier: fix.tier, prev: fix.prev } });
         continue;
       }
       // The new week counts from Monday 00:00, not from this run (which can be hours later):
@@ -178,6 +223,7 @@ export async function settleLeagueWeek(call, week, newWeek, dry) {
         updateMask: { fieldPaths: ['league'] },
         currentDocument: { updateTime: row.person.updateTime },
       });
+      entryMirrors.push({ uid: row.uid, username: row.person.username ?? null, league });
       if (!newTables.has(league.tier)) newTables.set(league.tier, []);
       newTables.get(league.tier).push({ uid: row.uid, username: row.person.username ?? null, weeklyXp: since ?? 0 });
     }
@@ -186,15 +232,21 @@ export async function settleLeagueWeek(call, week, newWeek, dry) {
 
   let written = 0;
   let skipped = 0;
+  const done = []; // true for every write that was applied, in order
   if (!dry) {
     // batchWrite applies each write on its own: one learner whose app changed their
     // entry meanwhile (precondition fails) does not stop the others.
     for (let i = 0; i < writes.length; i += 400) {
       const result = await call(':batchWrite', { writes: writes.slice(i, i + 400) });
-      for (const status of result.status ?? []) if (!status.code) written += 1; else skipped += 1;
+      for (const status of result.status ?? []) { done.push(!status.code); if (!status.code) written += 1; else skipped += 1; }
     }
   }
-  return { week, newWeek, learners: waiting.length, alreadyMoved: movedOn.length, ...counts, written, skipped, dry, ...(dry ? { changes: writes.map((write) => ({ uid: write.update.name.split('/').pop(), league: write.update.fields.league })) } : {}) };
+  // The other projects get the same settlement, only for entries that were really written here.
+  const applied = entryMirrors.filter((_, index) => done[index]);
+  const appliedIds = new Set(applied.map((item) => item.uid));
+  const appliedTables = new Map([...newTables].map(([tier, rows]) => [tier, rows.filter((row) => appliedIds.has(row.uid))]));
+  const mirrored = dry || !mirrorTo.length ? null : await mirrorLeagueResults(mirrorTo, applied, appliedTables, newWeek).catch(() => null);
+  return { week, newWeek, learners: waiting.length, alreadyMoved: movedOn.length, ...counts, written, skipped, dry, ...(mirrored ? { mirrored } : {}), ...(dry ? { changes: writes.map((write) => ({ uid: write.update.name.split('/').pop(), league: write.update.fields.league })) } : {}) };
 }
 
 /**
@@ -299,6 +351,39 @@ export async function settleLeagueWeekFromLive(admin, week, newWeek, dry) {
   };
 }
 
+/**
+ * GET /api/leagues?sync=1 (cron secret only; `dry=1` counts): copies every learner's current
+ * league from the main project into the backups' `leagueEntries`, for this week and last week, so
+ * an app reading a backup shows the league the learner is really in. Never replaces a newer week
+ * or a same-week tier (see putLeagueEntry); safe to run again.
+ */
+export async function syncLeaguesToBackups(call, backups, dry, now = Date.now()) {
+  const weeks = [leagueWeek(now), leagueWeek(now - 7 * 86_400_000)];
+  const found = (await Promise.all(weeks.map((week) => usersWhere(call, 'league.week', week)))).flat();
+  const newest = new Map();
+  for (const person of found) {
+    const known = newest.get(person.id);
+    if (!known || String(person.league.week) > String(known.league.week)) newest.set(person.id, person);
+  }
+  const people = [...newest.values()];
+  const report = { learners: people.length, projects: 0, written: 0, kept: 0, failed: 0, dry };
+  for (const admin of backups.filter(Boolean)) {
+    report.projects += 1;
+    for (let i = 0; i < people.length; i += 25) {
+      await Promise.all(people.slice(i, i + 25).map(async (person) => {
+        try {
+          if (dry) { report.written += 1; return; }
+          const result = await putLeagueEntry(admin, person.id, person.username, person.league);
+          if (result.written) report.written += 1; else report.kept += 1;
+        } catch {
+          report.failed += 1;
+        }
+      }));
+    }
+  }
+  return report;
+}
+
 function isQuotaError(error) {
   return /429|RESOURCE_EXHAUSTED|quota exceeded/i.test(String(error?.code ?? '') + ' ' + String(error?.message ?? error));
 }
@@ -321,6 +406,20 @@ export default async function handler(req, res) {
   const account = serviceAccount();
   if (!account && !process.env.FIRESTORE_EMULATOR_HOST) return res.status(503).json({ error: 'Set FIREBASE_SERVICE_ACCOUNT in Vercel first.' });
 
+  if (req.query?.sync === '1') {
+    if (authorization.role !== 'cron') return res.status(403).json({ error: 'Only the scheduled job can sync leagues.' });
+    try {
+      const backupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
+      const targets = [liveAdmin, backupAccount ? restAdmin(backupAccount) : null];
+      const report = await syncLeaguesToBackups(firestore(account ? await adminToken(account) : ''), targets, req.query?.dry === '1');
+      console.log('Leagues copied to the backups:', JSON.stringify(report));
+      return res.status(200).json(report);
+    } catch (problem) {
+      console.error('League sync failed:', problem);
+      return res.status(500).json({ error: problem instanceof Error ? problem.message : 'League sync failed.' });
+    }
+  }
+
   const now = Date.now();
   const newWeek = leagueWeek(now);
   const asked = typeof req.query?.week === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(req.query.week) ? req.query.week : null;
@@ -338,7 +437,11 @@ export default async function handler(req, res) {
     const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : route.learningRoute === 'live' ? liveAdmin : null;
     if (route.learningRoute !== 'main') {
       if (!backup) return res.status(503).json({ error: 'The active league backup is not connected.' });
-      const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1');
+      // The active backup holds the freshest XP (the app saves there, not in main), so it settles the
+      // week; the other backup and the main project then get the same result, so an app reading any of
+      // them shows the league the learner is really in.
+      const otherBackup = backup === backupAdmin ? liveAdmin : backupAdmin;
+      const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [otherBackup, account ? { main: restAdmin(account) } : null]);
       console.log('Backup league week settled:', JSON.stringify(report));
       return res.status(200).json(report);
     }
@@ -350,7 +453,7 @@ export default async function handler(req, res) {
       report = await settleLeagueWeekFromLive(liveAdmin, week, newWeek, dry);
     } else {
       try {
-        report = await settleLeagueWeek(call, week, newWeek, dry);
+        report = await settleLeagueWeek(call, week, newWeek, dry, [liveAdmin, backupAdmin]);
       } catch (error) {
         if (!isQuotaError(error) || !liveAdmin) throw error;
         await activateLiveFailover('primary-firestore-quota-exceeded');
@@ -378,7 +481,8 @@ export default async function handler(req, res) {
         });
         const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : liveAdmin;
         if (backup) {
-          const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1');
+          const otherBackup = backup === backupAdmin ? liveAdmin : backupAdmin;
+          const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [otherBackup]);
           return res.status(200).json(report);
         }
       } catch (fallbackError) {

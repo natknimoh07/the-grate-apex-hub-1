@@ -1,6 +1,7 @@
 // Shared learning-data, league, and XP-battle routing. The Live Quiz standby
 // (grate-apex-2) is deliberately not referenced here.
 import { LiveQuizError } from '../server/live-quiz-referee.mjs';
+import { newerLeagueEntry, putLeagueEntry } from './_league-store.mjs';
 
 const MAIN = 'main';
 const LIVE = 'live';
@@ -128,13 +129,52 @@ function cleanLeagueEntry(value) {
 }
 
 async function writeLeagueRow(admin, uid, input) {
-  const { week, tier, username, weeklyXp, league } = input;
+  const { week, username, weeklyXp, league } = input;
+  let { tier } = input;
+  // The league this project already holds for the learner wins over what a device says: a device
+  // whose copy is old (the main project's profile while the app runs on a backup) used to put an
+  // old week or an old tier back (owner, 2026-12-06).
+  const stored = (await admin.db.doc(`leagueEntries/${uid}`).get()).data?.()?.league;
+  if (stored && typeof stored.week === 'string') {
+    if (stored.week > week) return { skipped: 'older-week' };
+    if (stored.week === week && Number.isFinite(Number(stored.tier))) tier = Math.max(0, Math.min(9, Math.round(Number(stored.tier))));
+  }
   const ref = admin.db.doc(`leagueTables/${week}_${tier}`);
   const found = await ref.get();
   if (!found.exists) await ref.set({ week, tier, rows: {} });
   await ref.update({ [`rows.${uid}`]: { username, weeklyXp: Math.round(weeklyXp), at: Date.now() } });
   const savedLeague = cleanLeagueEntry(league);
-  if (savedLeague) await admin.db.doc(`leagueEntries/${uid}`).set({ username, league: savedLeague, updatedAt: Date.now() });
+  if (savedLeague) await putLeagueEntry(admin, uid, username, savedLeague, { stored: stored ?? null });
+  return { tier };
+}
+
+/**
+ * The learner's league as the projects hold it, newest week first: the active backup, the other
+ * backup and the main project's profile. `complete` is false when a project could not be read
+ * (e.g. the main one is out of reads), so the app never invents a Bronze entry for someone whose
+ * real league it simply could not see.
+ */
+export async function appLeagueEntry({ mainAdmin, liveAdmin, backupAdmin, uid }) {
+  const route = await appDataRoute({ liveAdmin, backupAdmin });
+  const backups = route.learningRoute === TERTIARY ? [backupAdmin, liveAdmin] : [liveAdmin, backupAdmin];
+  let best = null;
+  let complete = true;
+  for (const admin of backups) {
+    if (!admin) continue;
+    try {
+      best = newerLeagueEntry(best, (await admin.db.doc(`leagueEntries/${uid}`).get()).data?.()?.league);
+    } catch {
+      complete = false;
+    }
+  }
+  if (mainAdmin) {
+    try {
+      best = newerLeagueEntry(best, (await mainAdmin.db.doc(`users/${uid}`).get()).data?.()?.league);
+    } catch {
+      complete = false;
+    }
+  }
+  return { league: best, complete, route };
 }
 
 export async function saveAppLeagueRow({ liveAdmin, backupAdmin, uid, body }) {

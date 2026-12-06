@@ -99,7 +99,7 @@ export function LeaguePromotionWatcher() {
           }
         }
         const promotion = promotionOf(view);
-        if (saved.settled) void saveWeeklyLeagueXp(league, username);
+        if (saved.settled) void saveWeeklyLeagueXp(league, username).catch(() => {});
         if (!live || !promotion) return;
         const tier = LEAGUE_TIERS[promotion.tier];
         setItems([{

@@ -10,7 +10,7 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
 import { restAdmin } from './_admin-rest.mjs';
-import { firestore, tierTable } from './_league-store.mjs';
+import { firestore, putLeagueEntry, tierTable } from './_league-store.mjs';
 import { leagueWeek } from './_push-logic.mjs';
 import { activateAppDataFallback, appDataRoute } from './_app-data.mjs';
 
@@ -49,8 +49,9 @@ async function mirrorTableRows(week, tier, rows) {
     const merged = { ...(existing.data?.()?.rows ?? {}) };
     for (const row of rows) merged[row.userId] = { username: row.username, weeklyXp: row.weeklyXp, at: Date.now() };
     await ref.set({ week, tier, rows: merged });
-    await Promise.all(rows.flatMap((row) => row.league && row.userId ? [
-      target.db.doc(`leagueEntries/${row.userId}`).set({ username: row.username, league: row.league, updatedAt: Date.now() }),
+    // Never over a newer league the backup already holds (see putLeagueEntry).
+    await Promise.all(rows.flatMap((row) => row.league && row.userId && typeof row.league.week === 'string' ? [
+      putLeagueEntry(target, row.userId, row.username, row.league),
     ] : []));
   }));
 }

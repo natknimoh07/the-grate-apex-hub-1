@@ -41,6 +41,45 @@ export function firestore(token) {
   };
 }
 
+/**
+ * Saves a learner's league entry in a backup project (`leagueEntries/{uid}`) without ever putting
+ * an older league back (owner, 2026-12-06: learners saw a league they had already left). A device
+ * whose copy of the league is stale (the main project's profile while the app runs on a backup)
+ * used to overwrite the settled entry with last week's.
+ *   - stored week newer than `league.week`  → nothing is written (`'older'`);
+ *   - same week                              → the stored tier and last result are kept, only the XP
+ *                                              figures change (a device never moves a learner's tier);
+ *   - newer week, or nothing stored          → written as given.
+ * `force` (the server's own settlement) always writes. Returns { written, league } with the entry
+ * that is now stored (or null when skipped).
+ */
+export async function putLeagueEntry(admin, uid, username, league, { force = false, stored: known } = {}) {
+  const ref = admin.db.doc(`leagueEntries/${uid}`);
+  if (!force) {
+    const stored = known !== undefined ? known : (await ref.get()).data?.()?.league;
+    if (stored && typeof stored.week === 'string' && typeof league?.week === 'string') {
+      if (stored.week > league.week) return { written: false, league: null, stored };
+      if (stored.week === league.week) {
+        const merged = { ...league, tier: stored.tier, ...(stored.prev ? { prev: stored.prev } : {}) };
+        if (!stored.prev) delete merged.prev;
+        await ref.set({ username, league: merged, updatedAt: Date.now() });
+        return { written: true, league: merged, stored };
+      }
+    }
+  }
+  await ref.set({ username, league, updatedAt: Date.now() });
+  return { written: true, league };
+}
+
+/** The newer of two league entries (later week wins; the same week keeps `preferred`). */
+export function newerLeagueEntry(preferred, other) {
+  const a = preferred && typeof preferred.week === 'string' ? preferred : null;
+  const b = other && typeof other.week === 'string' ? other : null;
+  if (!a) return b;
+  if (!b) return a;
+  return b.week > a.week ? b : a;
+}
+
 /** Learners whose league entry has `field` == week, with the entry and when the document last changed. */
 export async function usersWhere(call, field, week) {
   const rows = await call(':runQuery', {

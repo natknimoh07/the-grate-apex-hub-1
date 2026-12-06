@@ -12,7 +12,7 @@ import { BattleError, handleBattle } from '../server/battle-referee.mjs';
 import { restAdmin } from './_admin-rest.mjs';
 import { serviceAccount } from './_admin.mjs';
 import { handleLiveQuiz } from './_live-quiz.mjs';
-import { activateAppDataFallback, appDataRoute, saveAppLeagueRow } from './_app-data.mjs';
+import { activateAppDataFallback, appDataRoute, appLeagueEntry, saveAppLeagueRow } from './_app-data.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -191,6 +191,17 @@ export default async function handler(req, res) {
     } catch (error) {
       const status = Number(error?.status) || 503;
       return res.status(status).json({ error: String(error?.message ?? 'The league row could not be saved.') });
+    }
+  }
+
+  if (body.action === 'get-app-league-entry') {
+    // The learner's real league, read from every project, for an app running on a backup.
+    try {
+      const { league, complete } = await appLeagueEntry({ mainAdmin: admin, liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin, uid });
+      return res.status(200).json({ league, complete });
+    } catch (error) {
+      console.error('League entry lookup failed:', error);
+      return res.status(503).json({ error: 'Your league could not be checked just now.' });
     }
   }
 

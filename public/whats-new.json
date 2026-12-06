@@ -10,6 +10,15 @@
       ]
     },
     {
+      "id": "2026-12-06-league-right-tier",
+      "date": "2026-12-06",
+      "title": "Your league is always up to date",
+      "points": [
+        "Everyone now sees the league they are really in, not an older one they have already moved on from.",
+        "League messages are calmer: if the table is slow, your place is kept and it refreshes by itself."
+      ]
+    },
+    {
       "id": "2026-12-06-smaller-updates",
       "date": "2026-12-06",
       "title": "Smaller, faster updates",
