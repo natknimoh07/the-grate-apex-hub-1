@@ -42,58 +42,58 @@ export const concepts = {
   'digestive-processes': { lessonId: L(1), name: 'The five digestive processes', category: 'core', relevance: 'core', sourceRefs: ds([12, 13, 14, 15]) },
 
   // Lesson 2 — Digestion and absorption of nutrients
-  'carbohydrate-digestion': { lessonId: L(2), name: 'Digestion of carbohydrate', category: 'core', relevance: 'core', sourceRefs: ds([16, 17, 18]) },
-  'carbohydrate-absorption': { lessonId: L(2), name: 'Absorption of monosaccharides', category: 'core', relevance: 'core', sourceRefs: ds([21]) },
-  'protein-digestion': { lessonId: L(2), name: 'Digestion of protein', category: 'core', relevance: 'core', sourceRefs: ds([23, 24, 25]) },
-  'protein-absorption': { lessonId: L(2), name: 'Absorption of peptides and amino acids', category: 'core', relevance: 'core', sourceRefs: ds([27, 28]) },
+  'carbohydrate-digestion': { lessonId: L(2), name: 'Digestion of carbohydrate', category: 'core', relevance: 'core', sourceRefs: ds([16, 17, 18, 19]) },
+  'carbohydrate-absorption': { lessonId: L(2), name: 'Absorption of monosaccharides', category: 'core', relevance: 'core', sourceRefs: ds([20, 21, 22]) },
+  'protein-digestion': { lessonId: L(2), name: 'Digestion of protein', category: 'core', relevance: 'core', sourceRefs: ds([23, 24, 25, 26]) },
+  'protein-absorption': { lessonId: L(2), name: 'Absorption of peptides and amino acids', category: 'core', relevance: 'core', sourceRefs: ds([27, 28, 29]) },
   'lipid-digestion': { lessonId: L(2), name: 'Digestion of lipid', category: 'core', relevance: 'core', sourceRefs: ds([30, 31, 32]) },
-  'lipid-absorption': { lessonId: L(2), name: 'Micelles, chylomicrons and lacteals', category: 'visual-process', relevance: 'core', sourceRefs: ds([32, 33, 34]) },
+  'lipid-absorption': { lessonId: L(2), name: 'Micelles, chylomicrons and lacteals', category: 'visual-process', relevance: 'core', sourceRefs: ds([32, 33, 34, 35]) },
 
   // Lesson 3 — Water, electrolytes, minerals and vitamins
-  'water-absorption': { lessonId: L(3), name: 'Absorption of water', category: 'core', relevance: 'core', sourceRefs: ds([36, 37, 38]) },
-  'sodium-absorption': { lessonId: L(3), name: 'Absorption of Na⁺, Cl⁻ and HCO₃⁻', category: 'core', relevance: 'core', sourceRefs: ds([41, 42, 43, 45, 46]) },
-  'calcium-absorption': { lessonId: L(3), name: 'Absorption of calcium', category: 'core', relevance: 'core', sourceRefs: ds([47, 48, 50]) },
-  'iron-absorption': { lessonId: L(3), name: 'Absorption of iron', category: 'visual-process', relevance: 'core', sourceRefs: ds([51, 52, 53]) },
+  'water-absorption': { lessonId: L(3), name: 'Absorption of water', category: 'core', relevance: 'core', sourceRefs: ds([36, 37, 38, 39]) },
+  'sodium-absorption': { lessonId: L(3), name: 'Absorption of Na⁺, Cl⁻ and HCO₃⁻', category: 'core', relevance: 'core', sourceRefs: ds([40, 41, 42, 43, 44, 45, 46]) },
+  'calcium-absorption': { lessonId: L(3), name: 'Absorption of calcium', category: 'core', relevance: 'core', sourceRefs: ds([47, 48, 49, 50]) },
+  'iron-absorption': { lessonId: L(3), name: 'Absorption of iron', category: 'visual-process', relevance: 'core', sourceRefs: ds([51, 52, 53, 54]) },
   'vitamin-absorption': { lessonId: L(3), name: 'Absorption of vitamins and B12', category: 'core', relevance: 'core', sourceRefs: ds([55]) },
 
   // Lesson 4 — Saliva and gastric juice
-  'gi-secretion': { lessonId: L(4), name: 'Secretion in the GI tract', category: 'core', relevance: 'core', sourceRefs: ds([56]) },
-  'saliva': { lessonId: L(4), name: 'Salivary glands, saliva and its formation', category: 'core', relevance: 'core', sourceRefs: ds([58, 59, 61, 62, 63, 65, 66]) },
+  'gi-secretion': { lessonId: L(4), name: 'Secretion in the GI tract', category: 'core', relevance: 'core', sourceRefs: ds([56, 57]) },
+  'saliva': { lessonId: L(4), name: 'Salivary glands, saliva and its formation', category: 'core', relevance: 'core', sourceRefs: ds([58, 59, 60, 61, 62, 63, 64, 65, 66]) },
   'saliva-control': { lessonId: L(4), name: 'Control of salivation', category: 'core', relevance: 'core', sourceRefs: ds([63, 117, 118, 119, 120]) },
-  'gastric-mucus': { lessonId: L(4), name: 'Gastric juice and mucus', category: 'core', relevance: 'core', sourceRefs: ds([67, 69, 70]) },
-  'gastric-acid': { lessonId: L(4), name: 'HCl secretion by the parietal cell', category: 'visual-process', relevance: 'core', sourceRefs: ds([70, 71, 72]) },
+  'gastric-mucus': { lessonId: L(4), name: 'Gastric juice and mucus', category: 'core', relevance: 'core', sourceRefs: ds([67, 68, 69, 70]) },
+  'gastric-acid': { lessonId: L(4), name: 'HCl secretion by the parietal cell', category: 'visual-process', relevance: 'core', sourceRefs: ds([70, 71, 72, 73]) },
   'gastric-other': { lessonId: L(4), name: 'Intrinsic factor, enzymes and gastrin', category: 'core', relevance: 'core', sourceRefs: ds([74, 75, 76]) },
 
   // Lesson 5 — Pancreatic and intestinal secretion
-  'pancreas-structure': { lessonId: L(5), name: 'The exocrine pancreas', category: 'core', relevance: 'core', sourceRefs: ds([76, 77, 78]) },
+  'pancreas-structure': { lessonId: L(5), name: 'The exocrine pancreas', category: 'core', relevance: 'core', sourceRefs: ds([76, 77, 78, 79]) },
   'pancreatic-enzymes': { lessonId: L(5), name: 'Pancreatic enzymes', category: 'core', relevance: 'core', sourceRefs: ds([80, 81, 82, 83]) },
   'pancreatic-bicarbonate': { lessonId: L(5), name: 'Pancreatic bicarbonate secretion', category: 'core', relevance: 'core', sourceRefs: ds([83, 84, 85, 86]) },
   'pancreas-control': { lessonId: L(5), name: 'Phases of pancreatic secretion', category: 'core', relevance: 'core', sourceRefs: ds([121, 122, 123, 124, 125, 126, 127]) },
-  'intestinal-secretion': { lessonId: L(5), name: 'Secretion by the small and large intestine', category: 'core', relevance: 'core', sourceRefs: ds([87, 88, 89, 90, 92, 93]) },
+  'intestinal-secretion': { lessonId: L(5), name: 'Secretion by the small and large intestine', category: 'core', relevance: 'core', sourceRefs: ds([87, 88, 89, 90, 91, 92, 93]) },
 
   // Lesson 6 — Control of the gut
-  'gi-control': { lessonId: L(6), name: 'Endocrine and paracrine control; GI peptides', category: 'core', relevance: 'core', sourceRefs: ds([94, 95, 96, 97]) },
-  'neural-control': { lessonId: L(6), name: 'Long and short reflexes', category: 'core', relevance: 'core', sourceRefs: ds([99, 100]) },
-  'enteric-nervous-system': { lessonId: L(6), name: 'The enteric nervous system', category: 'core', relevance: 'core', sourceRefs: ds([103, 104, 105, 106]) },
+  'gi-control': { lessonId: L(6), name: 'Endocrine and paracrine control; GI peptides', category: 'core', relevance: 'core', sourceRefs: ds([94, 95, 96, 97, 98]) },
+  'neural-control': { lessonId: L(6), name: 'Long and short reflexes', category: 'core', relevance: 'core', sourceRefs: ds([99, 100, 101]) },
+  'enteric-nervous-system': { lessonId: L(6), name: 'The enteric nervous system', category: 'core', relevance: 'core', sourceRefs: ds([102, 103, 104, 105, 106]) },
   'extrinsic-nerves': { lessonId: L(6), name: 'Parasympathetic and sympathetic supply', category: 'core', relevance: 'core', sourceRefs: ds([107, 108, 109]) },
   'gastric-phases': { lessonId: L(6), name: 'Cephalic, gastric and intestinal phases of gastric secretion', category: 'visual-process', relevance: 'core', sourceRefs: ds([110, 111, 112, 113, 114, 115]) },
 
   // Lesson 7 — Motility I
-  'gi-smooth-muscle': { lessonId: L(7), name: 'GI smooth muscle and slow waves', category: 'core', relevance: 'core', sourceRefs: ds([128, 129, 131, 132, 134]) },
+  'gi-smooth-muscle': { lessonId: L(7), name: 'GI smooth muscle and slow waves', category: 'core', relevance: 'core', sourceRefs: ds([128, 129, 130, 131, 132, 133, 134]) },
   'motility-types': { lessonId: L(7), name: 'Peristalsis and segmentation', category: 'core', relevance: 'core', sourceRefs: ds([135, 136, 137]) },
-  'swallowing': { lessonId: L(7), name: 'Swallowing and its control', category: 'visual-process', relevance: 'core', sourceRefs: ds([139, 140, 141, 142, 143, 144, 145, 146]) },
-  'gastric-motility': { lessonId: L(7), name: 'Gastric motility, emptying and their control', category: 'core', relevance: 'core', sourceRefs: ds([148, 150, 151, 152, 153, 156, 157, 158, 159, 160, 161, 162, 163]) },
+  'swallowing': { lessonId: L(7), name: 'Swallowing and its control', category: 'visual-process', relevance: 'core', sourceRefs: ds([139, 140, 141, 142, 143, 144, 145, 146, 147]) },
+  'gastric-motility': { lessonId: L(7), name: 'Gastric motility, emptying and their control', category: 'core', relevance: 'core', sourceRefs: ds([148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163]) },
 
   // Lesson 8 — Motility II
   'small-intestine-motility': { lessonId: L(8), name: 'Small intestinal motility and the MMC', category: 'core', relevance: 'core', sourceRefs: ds([163, 164, 165]) },
-  'colon': { lessonId: L(8), name: 'The large intestine and its motility', category: 'core', relevance: 'core', sourceRefs: ds([165, 166, 167, 169, 170, 171, 172, 173]) },
-  'defecation': { lessonId: L(8), name: 'Defecation', category: 'visual-process', relevance: 'core', sourceRefs: ds([174, 175, 179, 180, 181, 182]) },
-  'vomiting': { lessonId: L(8), name: 'Vomiting and its control', category: 'core', relevance: 'core', sourceRefs: ds([184, 185, 186, 188, 189, 190, 191]) },
+  'colon': { lessonId: L(8), name: 'The large intestine and its motility', category: 'core', relevance: 'core', sourceRefs: ds([165, 166, 167, 168, 169, 170, 171, 172, 173]) },
+  'defecation': { lessonId: L(8), name: 'Defecation', category: 'visual-process', relevance: 'core', sourceRefs: ds([174, 175, 176, 177, 178, 179, 180, 181, 182, 183]) },
+  'vomiting': { lessonId: L(8), name: 'Vomiting and its control', category: 'core', relevance: 'core', sourceRefs: ds([184, 185, 186, 187, 188, 189, 190, 191, 192]) },
 
   // Lesson 9 — Liver and bile
-  'liver': { lessonId: L(9), name: 'Structure and functions of the liver', category: 'core', relevance: 'core', sourceRefs: ds([193, 195, 196, 199]) },
-  'bile': { lessonId: L(9), name: 'Bile: composition, production and the gallbladder', category: 'core', relevance: 'core', sourceRefs: ds([200, 201, 202, 203, 204]) },
-  'bile-secretion': { lessonId: L(9), name: 'Functions and control of bile secretion', category: 'core', relevance: 'core', sourceRefs: ds([207, 208, 209]) },
+  'liver': { lessonId: L(9), name: 'Structure and functions of the liver', category: 'core', relevance: 'core', sourceRefs: ds([193, 194, 195, 196, 197, 198, 199]) },
+  'bile': { lessonId: L(9), name: 'Bile: composition, production and the gallbladder', category: 'core', relevance: 'core', sourceRefs: ds([200, 201, 202, 203, 204, 205]) },
+  'bile-secretion': { lessonId: L(9), name: 'Functions and control of bile secretion', category: 'core', relevance: 'core', sourceRefs: ds([206, 207, 208, 209, 210]) },
   'jaundice': { lessonId: L(9), name: 'Jaundice', category: 'clinical', relevance: 'core', sourceRefs: ds([211, 212, 213, 214, 215, 216, 217]) },
 } satisfies Record<string, ConceptDraft>;
 
