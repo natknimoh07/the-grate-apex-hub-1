@@ -58,12 +58,20 @@ const CHOICES: Choice[] = (() => {
 
 function wrongOptions(item: GrossAtlasImage, correct: string): string[] {
   const broad = BROAD.has(item.conceptId);
+  const itemPart = partOf(item);
+  const correctLower = correct.toLowerCase();
   const labels = CHOICES.filter((choice) =>
     !BROAD.has(choice.conceptId)
-    && choice.label.toLowerCase() !== correct.toLowerCase()
-    && (broad ? choice.system !== item.system : choice.system === item.system && choice.part !== partOf(item)))
+    && choice.label.toLowerCase() !== correctLower
+    && (broad ? choice.system !== item.system : choice.system === item.system && choice.part !== itemPart))
     .map((choice) => choice.label);
-  const pool = [...new Set(labels)].sort((a, b) => hash(`${item.id}${a}`) - hash(`${item.id}${b}`));
+  // Each option's sort key is worked out once, not again on every comparison: this runs for all
+  // 1,001 atlas pictures while the app starts, and hashing inside the sort made it one of the
+  // slowest parts of start-up (2026-12-06). Same keys, same stable sort, so the same options.
+  const pool = [...new Set(labels)]
+    .map((label) => ({ label, key: hash(`${item.id}${label}`) }))
+    .sort((a, b) => a.key - b.key)
+    .map((entry) => entry.label);
   const picked = pool.slice(0, 3);
   // "Pick the longest option" must not win: usually give the answer a wrong option at least as long,
   // and never leave it far longer than every wrong one.

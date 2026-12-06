@@ -2302,6 +2302,14 @@ export function getTopicsForSubject(subject: ContentTopic['subject']) {
   return contentTopics.filter((topic) => topic.subject === subject);
 }
 
+// Looked up for every cited slide of every lesson card, so it is an index, not a search
+// through the whole list each time (2026-12-06). The first entry with an id wins, as before.
+let sourceFileById: Map<string, SourceFile> | null = null;
+
 export function getSourceFile(id: string) {
-  return sourceFiles.find((file) => file.id === id);
+  if (!sourceFileById) {
+    sourceFileById = new Map();
+    for (const file of sourceFiles) if (!sourceFileById.has(file.id)) sourceFileById.set(file.id, file);
+  }
+  return sourceFileById.get(id);
 }

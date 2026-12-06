@@ -107,14 +107,19 @@ async function loadHistory() {
     if (saved) {
       const parsed: unknown = JSON.parse(saved);
       if (Array.isArray(parsed)) {
-        attempts = parsed.filter(isAttempt).map((item) => ({
-          ...item,
-          mode: MODES.includes(item.mode) ? item.mode : 'practice',
-          id: isUuid(item.id) ? item.id : createLearningRecordId(),
-        }));
+        let repaired = false;
+        attempts = parsed.filter(isAttempt).map((item) => {
+          const mode = MODES.includes(item.mode) ? item.mode : 'practice';
+          const id = isUuid(item.id) ? item.id : createLearningRecordId();
+          if (mode !== item.mode || id !== item.id) repaired = true;
+          return { ...item, mode, id };
+        });
+        if (attempts.length !== parsed.length) repaired = true;
         loaded = true;
         notify();
-        await saveLocalHistory();
+        // Writing the whole history back (up to 5,000 answers) on every start-up held up
+        // opening the app; it is only needed when something above was repaired (2026-12-06).
+        if (repaired) await saveLocalHistory();
       }
     }
   } catch (error) {
