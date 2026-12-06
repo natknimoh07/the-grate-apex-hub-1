@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 
+import { isNotOurCrash } from '@/lib/crash-filter';
 import { auth } from '@/lib/firebase';
 import { API_BASE } from '@/lib/live-site';
 
@@ -14,6 +15,7 @@ const sent = new Set<string>();
 export function reportCrash(error: unknown, where: string, extra?: string) {
   try {
     const problem = error instanceof Error ? error : new Error(typeof error === 'string' ? error : JSON.stringify(error));
+    if (isNotOurCrash(problem)) return;
     const signature = `${problem.name}: ${problem.message}`.slice(0, 300);
     if (sent.has(signature) || sent.size >= MAX_PER_VISIT) return;
     sent.add(signature);

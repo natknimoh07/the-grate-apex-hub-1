@@ -1,3 +1,4 @@
+import '@/lib/web-guards';
 import { rememberReturnTo, takeReturnTo } from '@/lib/return-to';
 import { DarkTheme, DefaultTheme, type Href, ThemeProvider, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';

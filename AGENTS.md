@@ -548,6 +548,7 @@ The full redesign rationale is in `docs/redesign-notes.md`.
 
 * Every page is wrapped in `CrashBoundary` (`src/components/crash-boundary.tsx`, through the tabs' `screenLayout` in both `app-tabs` files): a crash shows "Something went wrong" with Reload / Go to Study, the navigation stays, and a new page clears it.
 * `src/lib/crash-report.ts` sends the error (and, on the web, uncaught script errors) to `api/crash-report.mjs` (at most 5 per visit, each error once). The function logs every report (Vercel → Logs, search "CRASH") and emails theapexhub921@gmail.com through Resend (`RESEND_API_KEY` or `RESEND_KEY`), at most once an hour per error.
+* **Crash report sweep (2026-12-06):** `src/lib/web-guards.ts` (imported first by `_layout.tsx` and `lib/firebase.ts`) replaces a refused `localStorage`/`sessionStorage` with one in memory ("SecurityError … Access is denied") and skips stale `removeChild`/`insertBefore` calls left by page translation or extensions. `markConversationSeen` does nothing when signed out; the sound player ignores a refused audio start. `src/lib/crash-filter.ts` stops emails for errors that are not the app's code (`__firefox__`, `EmptyRanges`, Google's `getContext`, Firebase's "Pending promise was never set", `AbortError`); `tests/crash-filter.test.mjs`.
 
 ### Deleting an account (2026-10-25)
 

@@ -4,6 +4,7 @@ import { connectFirestoreEmulator, type Firestore, getFirestore, initializeFires
 import { Platform } from 'react-native';
 
 import { createAuth } from '@/lib/firebase-auth';
+import { webStorageBlocked } from '@/lib/web-guards';
 
 const firebaseConfig = {
   apiKey: process.env.EXPO_PUBLIC_FIREBASE_API_KEY || 'AIzaSyCy4HizcdGEYEMC45mbrq4S4U2znUM9k6I',
@@ -47,6 +48,7 @@ const MEMORY_UNTIL_KEY = 'grateapex_firestore_memory_until';
 const BROKEN_CACHE = /INTERNAL ASSERTION FAILED|IndexedDbTransactionError|PutOrAdd|not enough space|Database deleted/i;
 
 function browserCacheBroken() {
+  if (webStorageBlocked) return true; // storage blocked for this site: the browser's database will be too
   try {
     return Number(localStorage.getItem(MEMORY_UNTIL_KEY)) > Date.now();
   } catch {

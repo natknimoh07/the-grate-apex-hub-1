@@ -1266,6 +1266,9 @@ export function messageStatus(message: { created_at: string }, meta: Conversatio
 /** Marks the chat as read by me (only when my read receipts are on). */
 export async function markConversationSeen(conversationId: string, readReceipts: boolean) {
   if (!readReceipts) return;
-  const me = await signedInUserId();
+  // Signed out while a chat was still open (crash reports 2026-11-18 and 11-29, on the
+  // way to /login): there is no one to mark it read for, so nothing to do.
+  const me = await signedInUserId().catch(() => null);
+  if (!me) return;
   await updateDoc(doc(db, 'chats', conversationId), { [`seen.${me}`]: serverTimestamp() }).catch(() => {});
 }

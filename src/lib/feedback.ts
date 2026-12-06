@@ -58,7 +58,9 @@ function context(): AudioContext | null {
   if (!Ctor) return null;
   try {
     audio ??= new Ctor();
-    if (audio.state === 'suspended') void audio.resume();
+    // iPhones can refuse to start sound ("InvalidStateError: Failed to start the audio
+    // device", crash report 2026-11-12): the sound is skipped, nothing else.
+    if (audio.state === 'suspended') void audio.resume().catch(() => undefined);
     return audio;
   } catch {
     return null;
