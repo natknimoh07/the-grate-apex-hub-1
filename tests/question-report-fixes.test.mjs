@@ -351,3 +351,24 @@ describe('bmc questions that pointed at structures the app does not have', () =>
     assert.match(byId('5e2fza').q, /\(CH₃\)₂CHCH₂COOH/);
   });
 });
+
+describe('question reports 2026-12-06', () => {
+  const find = (course, id) => JSON.parse(readFileSync(`public/curriculum/${course}.json`, 'utf8')).sets.flatMap((set) => set.questions).find((q) => q.id === id);
+  it('d1pgi4: 1-Chlorophenol is the one incorrect name', () => {
+    const q = find('bmc', 'd1pgi4');
+    assert.equal(q.o[q.a], '1-Chlorophenol');
+  });
+  it('15q02rf: only one statement is true (glycerin is a triol, MTBE is an ether)', () => {
+    const q = find('bmc', '15q02rf');
+    assert.equal(q.o[q.a], 'Only one of the statements is true');
+  });
+  it('17ebz5i: C-F > C-Cl > C-Br > C-I', () => {
+    const q = find('bmc', '17ebz5i');
+    assert.equal(q.o[q.a], 'R-F > R-Cl > R-Br > R-I');
+  });
+  it('1kt9jd0 no longer depends on graphs that are not shown', () => {
+    const q = find('algebra', '1kt9jd0');
+    assert.ok(!q.o.some((option) => /^Graph [A-D]$/.test(option)));
+    assert.equal(q.o[q.a], 'y = (1/3)x²');
+  });
+});
