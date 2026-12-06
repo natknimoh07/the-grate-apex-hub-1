@@ -225,12 +225,14 @@ describe('selection', () => {
 });
 
 describe('xp rules', () => {
-  it('quiz rewards stay within the 10–50 task range and deduct for wrong answers', () => {
+  it('quiz rewards grow with the questions answered and deduct for wrong answers', () => {
+    // Completion + 1 XP per answered question (+ a score bonus); wrong answers cost 2 each (2026-11-22).
+    const rules = xp.XP_RULES;
     const perfect = xp.quizXp({ kind: 'lesson', correct: 25, answered: 25, total: 25, multiplier: 1 });
-    assert.equal(perfect.net, 40);
+    assert.equal(perfect.net, rules.lessonQuiz.completion + 25 * rules.perQuestion + rules.lessonQuiz.bonusAt90);
     const poor = xp.quizXp({ kind: 'lesson', correct: 10, answered: 25, total: 25, multiplier: 1 });
     assert.equal(poor.penalty, -30);
-    assert.equal(poor.net, -10);
+    assert.equal(poor.net, rules.lessonQuiz.completion + 25 * rules.perQuestion - 30);
   });
 
   it('practice and review are never penalised', () => {

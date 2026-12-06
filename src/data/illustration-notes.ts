@@ -6,6 +6,10 @@
 // tests/illustrations.test.mjs checks every picture has a note.
 
 export const ILLUSTRATION_NOTES: Record<string, string> = {
+  '2006-heart-musculature.jpg':
+    "Notice that the muscle is drawn as bands that wrap round the chambers, and the arrows show how they spiral. The atrial muscle (top) forms thin sheets that wrap each atrium, while the ventricular muscle (below) is much thicker and sweeps round both ventricles toward the apex. This spiral arrangement is why the ventricles squeeze inward and upward when they contract.",
+  '111-abdominal-quadrant-regions.jpg':
+    "Compare (a) and (b): two lines make four quadrants, but two vertical and two horizontal lines make nine regions. Both are drawn on the same organs, so use them to say where pain sits: the liver lies mostly in the right upper quadrant (right hypochondriac and epigastric regions) and the appendix in the right lower quadrant. This picture calls the bottom corners the iliac regions, which some textbooks call inguinal (groin).",
   '2903-preembryonic-cleavages-02.jpg':
     "The red row happens in the uterine tube, the blue row in the uterus. Notice that the outer circle (the zona pellucida) stays the same size from two cells to the morula: the cells get smaller, not the embryo. In the last panel the blastocoel has opened, the trophoblast forms the wall and the inner cell mass sits at one pole.",
   '2904-preembryonic-development-02.jpg':

@@ -67,7 +67,9 @@ describe('dissection photos', () => {
       assert.ok(shown.has(figure.id), `${figure.id}: not shown in any lesson`);
       assert.equal(figure.credit?.license, CC_BY_SA_3, `${figure.id}: credit`);
       assert.equal(figure.credit?.licenseUrl, CC_BY_SA_3_URL);
-      assert.ok(figure.spots.length >= 6, `${figure.id}: too few parts to label`);
+      // Four is the least a photo needs: the greater omentum photo is printed with only four labels
+      // (liver, stomach, transverse mesocolon, greater omentum), and a pin must never name more than the picture shows.
+      assert.ok(figure.spots.length >= 4, `${figure.id}: too few parts to label`);
       for (const spot of figure.spots) {
         assert.ok(inside(spot.x) && inside(spot.y), `${figure.id}/${spot.id}: pin outside`);
         for (const [x, y, w, h] of spot.boxes ?? []) assert.ok(inside(x) && inside(y) && x + w <= 1.01 && y + h <= 1.01, `${figure.id}/${spot.id}: box outside`);

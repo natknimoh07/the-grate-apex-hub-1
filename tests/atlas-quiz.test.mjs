@@ -46,10 +46,12 @@ describe('atlas quiz message', () => {
 });
 
 describe('atlas quiz XP', () => {
-  it('pays for finishing, with a bonus for a good score and no penalty', () => {
-    assert.equal(atlasQuizXp({ correct: 0, total: 10 }).net, XP_RULES.atlasQuiz.completion);
-    assert.equal(atlasQuizXp({ correct: 8, total: 10 }).net, XP_RULES.atlasQuiz.completion + XP_RULES.atlasQuiz.bonusAt75);
-    assert.equal(atlasQuizXp({ correct: 9, total: 10 }).net, XP_RULES.atlasQuiz.completion + XP_RULES.atlasQuiz.bonusAt90);
+  it('pays for finishing and for each question, with a bonus for a good score and no penalty', () => {
+    // Every quiz format also pays XP_RULES.perQuestion per question (owner, 2026-11-22).
+    const perRound = 10 * XP_RULES.perQuestion;
+    assert.equal(atlasQuizXp({ correct: 0, total: 10 }).net, XP_RULES.atlasQuiz.completion + perRound);
+    assert.equal(atlasQuizXp({ correct: 8, total: 10 }).net, XP_RULES.atlasQuiz.completion + perRound + XP_RULES.atlasQuiz.bonusAt75);
+    assert.equal(atlasQuizXp({ correct: 9, total: 10 }).net, XP_RULES.atlasQuiz.completion + perRound + XP_RULES.atlasQuiz.bonusAt90);
     assert.equal(atlasQuizXp({ correct: 10, total: 10 }).penalty, 0);
   });
 

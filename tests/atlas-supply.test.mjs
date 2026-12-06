@@ -36,8 +36,17 @@ function labels(file) {
   return found;
 }
 
+// Whole organ groups the atlas can pick as one thing (Heart.g, Brain.g, Lungs.g…): the group's name without ".g".
+function groups(file) {
+  const { nodes } = glbJson(file);
+  return new Set(nodes.map(n => n.name || '').filter(name => /.g$/i.test(name)).map(name => name.replace(/.g$/i, '').trim()));
+}
+
 const models = {
   muscle: labels('MuscularSystem100.glb'),
+  // The supply card also covers organs (stomach, kidney, heart…), which are in the visceral and cardiovascular models.
+  organ: labels('VisceralSystem100.glb'),
+  organGroup: groups('CardioVascular41.glb'),
   nerve: labels('NervousSystem100.glb'),
   vessel: labels('CardioVascular41.glb'),
 };
@@ -62,9 +71,12 @@ describe('atlas supply data', () => {
     }
   });
 
-  it('only describes muscles that are in the muscular model, on both sides', () => {
+  it('only describes muscles and organs that are in the models, on both sides', () => {
     for (const [name] of entries) {
-      for (const side of ['Right', 'Left']) assert.ok(has(models.muscle, name, side), `${name} (${side}) is not in MuscularSystem100.glb`);
+      for (const side of ['Right', 'Left']) {
+        const found = has(models.muscle, name, side) || has(models.organ, name, side) || models.organGroup.has(name);
+        assert.ok(found, `${name} (${side}) is not in MuscularSystem100.glb, VisceralSystem100.glb or an organ group of CardioVascular41.glb`);
+      }
     }
   });
 
