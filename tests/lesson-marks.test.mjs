@@ -69,6 +69,26 @@ describe('lesson marks', () => {
     assert.ok(highlights >= 80, `only ${highlights} sections have a highlighted line`);
   });
 
+  it('format every Gastrointestinal Physiology section (owner, 2026-12-07)', () => {
+    const topic = builtTopics.find(({ topic }) => topic.id === 'gastrointestinal-physiology').topic;
+    let lists = 0;
+    let highlights = 0;
+    let sections = 0;
+    for (const lesson of topic.lessons) {
+      lesson.chunks.forEach((chunk, index) => {
+        sections += 1;
+        const taught = (chunk.teach ?? []).join('\n');
+        const lecture = [...(chunk.paragraphs ?? []), ...(chunk.keyPoints ?? [])].join('\n');
+        assert.match(taught, /\*\*[^*]+\*\*/, `${lesson.id} §${index} (${chunk.title}): the teaching has no bold key terms`);
+        if (chunk.paragraphs?.length || chunk.keyPoints?.length) assert.match(lecture, /\*\*[^*]+\*\*/, `${lesson.id} §${index} (${chunk.title}): the lecture points have no bold key terms`);
+        if (/(^|\n)(- |\d+\. )/.test(taught)) lists += 1;
+        if (/==/.test(taught + lecture)) highlights += 1;
+      });
+    }
+    assert.ok(lists >= Math.floor(sections * 0.7), `only ${lists} of ${sections} sections have a bulleted or numbered list in their teaching`);
+    assert.ok(highlights >= Math.floor(sections * 0.7), `only ${highlights} of ${sections} sections have a highlighted line`);
+  });
+
   it('reach the HB2 lesson page as tags and lists, and Ask AI as plain text', () => {
     const lesson = builtTopics.find(({ topic }) => topic.id === 'cardiovascular-physiology').topic.lessons[0];
     const blocks = lessonBody(lesson).sections.flatMap((section) => section.blocks);

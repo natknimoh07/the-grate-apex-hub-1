@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-07-gi-physiology-easier",
+      "date": "2026-12-07",
+      "title": "Easier Digestive System lessons",
+      "points": [
+        "Gastrointestinal Physiology now has numbered steps, bullets, highlights and the lecture pictures right in the lesson.",
+        "Short forms such as CCK and CFTR are spelled out the first time you meet them.",
+        "Every lesson has about 90 more practice questions."
+      ]
+    },
+    {
       "id": "2026-12-06-taps-always-open",
       "date": "2026-12-06",
       "title": "Taps that did nothing now work",

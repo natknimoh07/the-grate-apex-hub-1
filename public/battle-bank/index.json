@@ -123,7 +123,7 @@
   {
    "id": "hb2-physiology",
    "name": "Physiology",
-   "total": 3158,
+   "total": 3821,
    "topics": [
     {
      "id": "cardiovascular-physiology",
@@ -160,7 +160,7 @@
     {
      "id": "gastrointestinal-physiology",
      "title": "Gastrointestinal Physiology",
-     "easy": 187,
+     "easy": 850,
      "medium": 0,
      "hard": 0,
      "unrated": 118

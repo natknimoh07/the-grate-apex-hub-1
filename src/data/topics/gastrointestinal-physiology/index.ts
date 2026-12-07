@@ -4,12 +4,14 @@
 //   interactive.ts  — each lesson's interactive layer + reading extras
 //   questions.ts    — the topic question bank (quiz layer)
 import { contentTopics } from '@/data/content-catalog';
-import { buildTopic } from '@/data/topics/build';
+import { buildTopic, type BuiltTopic } from '@/data/topics/build';
 import { lessons } from '@/data/topics/gastrointestinal-physiology/lessons';
+import { lessonQuestions } from '@/data/topics/gastrointestinal-physiology/lesson-questions';
 import { questions } from '@/data/topics/gastrointestinal-physiology/questions';
+import { spellOutChunk } from '@/data/topics/gastrointestinal-physiology/spell-out';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/gastrointestinal-physiology/sources';
 
-export const gastrointestinalPhysiology = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'physiology',
   courseId: 'physiology-lectures',
@@ -21,7 +23,16 @@ export const gastrointestinalPhysiology = buildTopic({
   contentVersion: 2, // 2: a simulation in every lesson
   concepts,
   lessons,
-  questions,
+  questions: [...questions, ...lessonQuestions],
   discrepancies,
   diagrams: [],
 });
+
+// Every short form (CCK, CFTR, Na⁺ …) is spelled out the first time a reading section uses it.
+export const gastrointestinalPhysiology: BuiltTopic = {
+  ...built,
+  topic: {
+    ...built.topic,
+    lessons: built.topic.lessons.map((lesson) => ({ ...lesson, chunks: lesson.chunks.map(spellOutChunk) })),
+  },
+};

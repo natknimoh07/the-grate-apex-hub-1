@@ -9,6 +9,7 @@ import { describe, it } from 'node:test';
 const { builtTopics } = await import('@/data/topics');
 const { teachingOf, teachingTopics } = await import('@/data/teaching');
 const { marksProblems } = await import('@/data/lesson-marks');
+const { spellOutChunk } = await import('@/data/topics/gastrointestinal-physiology/spell-out');
 
 const words = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
 const runs = (text, n) => {
@@ -32,7 +33,9 @@ describe('textbook-style teaching', () => {
         for (const [index, paragraphs] of Object.entries(byIndex)) {
           const chunk = lesson.chunks[Number(index)];
           assert.ok(chunk, `${lessonId} §${index}: no such section`);
-          assert.deepEqual(chunk.teach, paragraphs, `${lessonId} §${index}: not attached`);
+          // Gastrointestinal Physiology spells out its short forms when it is built (spell-out.ts).
+          const expected = topicId === 'gastrointestinal-physiology' ? spellOutChunk({ title: '', teach: paragraphs }).teach : paragraphs;
+          assert.deepEqual(chunk.teach, expected, `${lessonId} §${index}: not attached`);
         }
       }
     }
