@@ -56,7 +56,7 @@ describe('HB2 past question banks', () => {
   it('every question has options and a valid answer; every diagram exists', () => {
     for (const hb2 of banks) {
       for (const set of hb2.sets) {
-        assert.match(set.name, /^(Past Questions \d+|Practice Questions) — /, set.name);
+        assert.match(set.name, /^Past Questions \d+ — /, set.name);
         for (const q of set.questions) {
           assert.ok(q.q.trim() && q.o.length >= 2 && q.a >= 0 && q.a < q.o.length, `${hb2.id} ${set.id} ${q.id}`);
           if (q.img) assert.doesNotThrow(() => readFileSync(`public${q.img}`), q.img);

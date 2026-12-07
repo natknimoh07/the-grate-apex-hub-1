@@ -61,15 +61,12 @@ for (const [subject, course] of Object.entries(COURSES)) {
   const topicIds = new Set(topics.map((topic) => topic.id));
   for (const set of bank.sets) {
     for (const q of set.questions) {
-      // `tp` is a past question's topic; `lt` the topic of a question that is not a past question
-      // (the "Practice Questions" sets, scripts/physiology-questions/): both give a lesson practice.
-      const qTopic = q.tp ?? q.lt;
-      if (seen.has(q.id) || !topicIds.has(qTopic)) continue;
+      if (seen.has(q.id) || !topicIds.has(q.tp)) continue;
       seen.add(q.id);
       total++;
-      const candidates = docs.filter((doc) => doc.topic === qTopic);
+      const candidates = docs.filter((doc) => doc.topic === q.tp);
       if (candidates.length === 0) continue;
-      pool.push({ id: q.id, topic: qTopic, words: [...new Set(tokens(`${plainText(q.q)} ${(q.o ?? []).map(plainText).join(' ')} ${plainText(q.e ?? '')}`))] });
+      pool.push({ id: q.id, topic: q.tp, words: [...new Set(tokens(`${plainText(q.q)} ${(q.o ?? []).map(plainText).join(' ')} ${plainText(q.e ?? '')}`))] });
       let best;
       if (candidates.length === 1) {
         best = candidates[0];

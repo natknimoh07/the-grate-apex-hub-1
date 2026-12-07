@@ -17,11 +17,11 @@ for (const courseId of Object.keys(PAST_TOPICS)) {
     const papers = hb2 ? bank.sets : bank.sets.filter((set) => setKind(set.name) === 'past' || setKind(set.name) === 'predicted');
     assert.ok(papers.length > 0, `${courseId} has past papers`);
     const questions = papers.flatMap((set) => set.questions);
-    const missing = questions.filter((q) => !known.has(q.tp ?? q.lt));
+    const missing = questions.filter((q) => !known.has(q.tp));
     const script = hb2 ? 'sort-past-questions-by-topic.mjs' : 'sort-hb1-past-questions-by-topic.mjs';
     assert.equal(missing.length, 0, `run node scripts/${script} (e.g. ${missing[0]?.id} has topic ${missing[0]?.tp})`);
     // Most questions are sorted into a real topic, not "other".
-    assert.ok(questions.filter((q) => (q.tp ?? q.lt) === 'other').length < questions.length * 0.05);
+    assert.ok(questions.filter((q) => q.tp === 'other').length < questions.length * 0.05);
   });
 }
 

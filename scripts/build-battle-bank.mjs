@@ -124,7 +124,7 @@ export function buildBattleBanks() {
     }
     for (const set of bank(course.id).sets) {
       for (const q of set.questions) {
-        const topic = q.tp?.trim() || q.lt?.trim() || OTHER_PAST_TOPIC;
+        const topic = q.tp?.trim() || OTHER_PAST_TOPIC;
         const item = fromBank(q, topic, set.id);
         if (item) questions.push(item);
       }
