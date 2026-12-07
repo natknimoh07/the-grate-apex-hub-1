@@ -47,3 +47,14 @@ test('a past-question topic sits the chosen number, or all of them', () => {
   assert.equal(modeSettings(parsePracticeMode(from('course=anatomy&ptopic=heart'))).count, Infinity);
   assert.equal(modeSettings(parsePracticeMode(from('course=anatomy&ptopic=heart&pcount=400'))).count, Infinity);
 });
+
+// After a lesson, the learner picks 10, 20, 30, 40, 50 or all of its practice questions (owner, 2026-12-07).
+test('a lesson practice sits the chosen number, or all of its questions', () => {
+  for (const n of [10, 20, 30, 40, 50]) {
+    const mode = parsePracticeMode(from(`course=anatomy&lesson=anatomy-01&lcount=${n}`));
+    assert.equal(mode.kind, 'lesson');
+    assert.equal(modeSettings(mode).count, n);
+  }
+  assert.equal(modeSettings(parsePracticeMode(from('course=anatomy&lesson=anatomy-01'))).count, Infinity);
+  assert.equal(modeSettings(parsePracticeMode(from('course=anatomy&lesson=anatomy-01&lcount=35'))).count, Infinity);
+});

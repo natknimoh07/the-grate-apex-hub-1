@@ -21,6 +21,8 @@ import { Icon } from '@/components/ui/icon';
 import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { ProgressBar } from '@/components/ui/progress-bar';
+import { SegmentedControl } from '@/components/ui/segmented-control';
+import { LESSON_PRACTICE_COUNTS } from '@/data/practice-modes';
 import { Screen } from '@/components/ui/screen';
 import { Sheet } from '@/components/ui/sheet';
 import { ErrorScreen, LoadingState } from '@/components/ui/state-views';
@@ -73,6 +75,8 @@ function LegacyLessonScreen() {
   const [error, setError] = useState<string | null>(null);
   const [term, setTerm] = useState<{ word: string; meaning: string } | null>(null);
   const [finished, setFinished] = useState<{ xp: number } | null>(null);
+  // How many of the lesson's practice questions to sit after finishing: 10 … 50 or all (owner, 2026-12-07).
+  const [practiceCount, setPracticeCount] = useState<string>('all');
   const [tab, setTab] = useState<ToolTab>(() => (param(params.tab) === 'cards' ? 'cards' : param(params.tab) === 'glossary' ? 'glossary' : 'read'));
   // The lesson's study tools (data/flashcards.ts): its key words as a glossary and flashcards.
   const glossary = useMemo(() => (body ? glossaryOf(body.sections) : []), [body]);
@@ -143,6 +147,14 @@ function LegacyLessonScreen() {
   }
 
   const savedPractice = course ? findLessonPractice(drafts, course.id, meta.id) : undefined;
+  // Only sizes smaller than the lesson's own question count are offered, then "All".
+  const countOptions = [
+    ...LESSON_PRACTICE_COUNTS.filter((n) => n < questions).map((n) => ({ value: String(n), label: String(n) })),
+    { value: 'all', label: 'All' },
+  ];
+  const chosenCount = countOptions.some((option) => option.value === practiceCount) && practiceCount !== 'all' ? Number(practiceCount) : undefined;
+  const practiceHref = course ? routes.legacyPractice({ course: course.id, lesson: meta.id, lessonCount: chosenCount }) : routes.learn();
+  const practiceTotal = chosenCount ?? questions;
 
   const outline = (
     <>
@@ -171,8 +183,14 @@ function LegacyLessonScreen() {
       <Text style={styles.finishedEmoji}>🎉</Text>
       <Text style={styles.finishedTitle}>Lesson completed</Text>
       <Text style={styles.finishedText}>{finished.xp > 0 ? `+${finished.xp} XP · +${LESSON_COINS} Apex Coins · ${meta.title}` : `${meta.title} — already completed earlier.`}</Text>
+      {questions > 10 && course && !savedPractice ? (
+        <View style={styles.countPicker}>
+          <Text style={styles.finishedText}>How many practice questions do you want to answer?</Text>
+          <SegmentedControl label="Number of practice questions" options={countOptions} value={countOptions.some((option) => option.value === practiceCount) ? practiceCount : 'all'} onChange={setPracticeCount} />
+        </View>
+      ) : null}
       <View style={styles.finishedActions}>
-        {questions > 0 && course ? <Button label={savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : `Practice · ${questions} questions`} onPress={() => router.push(savedPractice ? resumeHref(savedPractice) : routes.legacyPractice({ course: course.id, lesson: meta.id }))} /> : null}
+        {questions > 0 && course ? <Button label={savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : `Practice · ${practiceTotal} question${practiceTotal === 1 ? '' : 's'}`} onPress={() => router.push(savedPractice ? resumeHref(savedPractice) : practiceHref)} /> : null}
         {meta.subject ? <Button label="Learn by answering" variant="secondary" onPress={() => router.push(routes.lesson(meta.id, { layer: 'learn' }))} /> : null}
         <Button label="Back to the course" variant="secondary" onPress={() => router.push(course ? routes.legacyCourse(course.id) : routes.learn())} />
       </View>
@@ -383,6 +401,7 @@ function createStyles(colors: ThemeColors) {
     finishedEmoji: { fontSize: 44 },
     finishedTitle: { ...Type.title2, color: colors.text },
     finishedText: { fontSize: 15, color: colors.textSecondary, textAlign: 'center' },
+    countPicker: { alignSelf: 'stretch', gap: 8, marginTop: 4 },
     finishedActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginTop: 6 },
     aids: { gap: 14, marginTop: 22, alignSelf: 'stretch' },
     aidsTitle: { ...Type.title3, color: colors.text },

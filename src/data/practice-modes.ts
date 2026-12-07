@@ -16,7 +16,7 @@ import { APEX } from '@/data/learning/apex';
 export type CustomSettings = { lessons: string[]; sets: string[]; topics?: string[]; count: number; seconds?: number; feedback: 'instant' | 'submit' };
 export type PracticeMode =
   | { kind: 'practice' }
-  | { kind: 'lesson'; lessonId: string }
+  | { kind: 'lesson'; lessonId: string; count?: number }
   | { kind: 'set'; setId: string; exam: boolean }
   | { kind: 'pastTopic'; topicId: string; count?: number }
   | { kind: 'apex' }
@@ -34,6 +34,8 @@ export const CUSTOM_COUNTS = [10, 20, 30, 50] as const;
 export const CUSTOM_SECONDS = [0, 10, 20, 30] as const;
 /** "By topic" past questions: how many to sit (0 in the picker = all of them). */
 export const PAST_TOPIC_COUNTS = [20, 30, 50] as const;
+/** After a lesson: how many of its practice questions to sit (owner, 2026-12-07); no number = all of them. */
+export const LESSON_PRACTICE_COUNTS = [10, 20, 30, 40, 50] as const;
 
 const list = (value: string | undefined) => (value ? value.split(',').map((item) => item.trim()).filter(Boolean) : []);
 
@@ -67,7 +69,10 @@ export function parsePracticeMode(get: (key: string) => string | undefined): Pra
     const count = Number(get('pcount'));
     return { kind: 'pastTopic', topicId: get('ptopic')!, ...((PAST_TOPIC_COUNTS as readonly number[]).includes(count) ? { count } : {}) };
   }
-  if (lesson) return { kind: 'lesson', lessonId: lesson };
+  if (lesson) {
+    const count = Number(get('lcount'));
+    return { kind: 'lesson', lessonId: lesson, ...((LESSON_PRACTICE_COUNTS as readonly number[]).includes(count) ? { count } : {}) };
+  }
   if (set) return { kind: 'set', setId: set, exam: get('exam') === '1' };
   return { kind: 'practice' };
 }
@@ -99,7 +104,7 @@ export function modeSettings(mode: PracticeMode): ModeSettings {
       ? { count: Infinity, feedback: 'submit', variants: false, fixed: false, xp: 'practice', key: `paper-${mode.setId}` }
       : { count: 30, feedback: 'instant', variants: true, fixed: false, xp: 'practice', key: mode.setId };
     case 'pastTopic': return { count: mode.count ?? Infinity, feedback: 'submit', variants: false, fixed: false, xp: 'practice', key: `topic-${mode.topicId}` };
-    case 'lesson': return { count: Infinity, feedback: 'instant', variants: true, fixed: false, xp: 'practice', key: mode.lessonId };
+    case 'lesson': return { count: mode.count ?? Infinity, feedback: 'instant', variants: true, fixed: false, xp: 'practice', key: mode.lessonId };
     default: return { count: 20, feedback: 'instant', variants: true, fixed: false, xp: 'practice', key: 'all' };
   }
 }
