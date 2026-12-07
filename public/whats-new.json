@@ -2,6 +2,14 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-07-more-biochem-past-questions",
+      "date": "2026-12-07",
+      "title": "More Biochemistry past questions",
+      "points": [
+        "New first-semester Biochemistry past questions added to their lessons and to Apex High Yield."
+      ]
+    },
+    {
       "id": "2026-12-07-physiology-biochem-easier",
       "date": "2026-12-07",
       "title": "Easier Physiology and Biochemistry lessons",
