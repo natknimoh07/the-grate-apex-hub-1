@@ -7,6 +7,8 @@
 import { sectionQuestions } from '@/data/topics/collagen-synthesis/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/collagen-synthesis/polish';
 import { assertionReasonQuestions } from '@/data/topics/collagen-synthesis/assertion-reason';
 import { lessons } from '@/data/topics/collagen-synthesis/lessons';
 import { questions } from '@/data/topics/collagen-synthesis/questions';
@@ -17,7 +19,7 @@ import {
   TOPIC_ID,
 } from '@/data/topics/collagen-synthesis/sources';
 
-export const collagenAndElastin = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -35,3 +37,6 @@ export const collagenAndElastin = buildTopic({
   discrepancies,
   diagrams,
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const collagenAndElastin = withPolish(built, polishChunk);

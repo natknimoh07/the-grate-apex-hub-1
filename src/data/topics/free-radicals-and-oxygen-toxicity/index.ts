@@ -9,13 +9,15 @@
 import { sectionQuestions } from '@/data/topics/free-radicals-and-oxygen-toxicity/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/free-radicals-and-oxygen-toxicity/polish';
 import { lessons } from '@/data/topics/free-radicals-and-oxygen-toxicity/lessons';
 import { questions } from '@/data/topics/free-radicals-and-oxygen-toxicity/questions';
 import { questions2026 } from '@/data/topics/free-radicals-and-oxygen-toxicity/questions-2026';
 import { questionsVitC } from '@/data/topics/free-radicals-and-oxygen-toxicity/questions-vitc';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/free-radicals-and-oxygen-toxicity/sources';
 
-export const freeRadicals = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -31,3 +33,6 @@ export const freeRadicals = buildTopic({
   discrepancies,
   diagrams: [],
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const freeRadicals = withPolish(built, polishChunk);

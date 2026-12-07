@@ -6,11 +6,13 @@
 import { sectionQuestions } from '@/data/topics/nucleic-acids/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/nucleic-acids/polish';
 import { lessons } from '@/data/topics/nucleic-acids/lessons';
 import { questions } from '@/data/topics/nucleic-acids/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/nucleic-acids/sources';
 
-export const nucleicAcids = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -26,3 +28,6 @@ export const nucleicAcids = buildTopic({
   discrepancies,
   diagrams: [],
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const nucleicAcids = withPolish(built, polishChunk);

@@ -7,12 +7,14 @@ import { gapQuestions } from '@/data/topics/cardiovascular-physiology/gap-questi
 import { sectionQuestions } from '@/data/topics/cardiovascular-physiology/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/cardiovascular-physiology/spell-out';
 import { assertionReasonQuestions } from '@/data/topics/cardiovascular-physiology/assertion-reason';
 import { lessons } from '@/data/topics/cardiovascular-physiology/lessons';
 import { questions } from '@/data/topics/cardiovascular-physiology/questions';
 import { concepts, diagrams, discrepancies, TOPIC_ID } from '@/data/topics/cardiovascular-physiology/sources';
 
-export const cardiovascularPhysiology = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'physiology',
   courseId: 'physiology-lectures',
@@ -29,3 +31,6 @@ export const cardiovascularPhysiology = buildTopic({
   discrepancies,
   diagrams,
 });
+
+// Every short form (BP, JVP, QRS …) is spelled out the first time a reading section uses it.
+export const cardiovascularPhysiology = withSpellOut(built, spellOutChunk);

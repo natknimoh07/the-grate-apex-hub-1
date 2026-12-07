@@ -5,6 +5,8 @@
 //   questions.ts    — the topic question bank (quiz layer)
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/cholesterol-and-bile-biosynthesis/polish';
 import { assertionReasonQuestions } from '@/data/topics/cholesterol-and-bile-biosynthesis/assertion-reason';
 import { lessons } from '@/data/topics/cholesterol-and-bile-biosynthesis/lessons';
 import { questions } from '@/data/topics/cholesterol-and-bile-biosynthesis/questions';
@@ -16,7 +18,7 @@ import {
   TOPIC_ID,
 } from '@/data/topics/cholesterol-and-bile-biosynthesis/sources';
 
-export const cholesterolAndBileBiosynthesis = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -34,3 +36,6 @@ export const cholesterolAndBileBiosynthesis = buildTopic({
   discrepancies,
   diagrams,
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const cholesterolAndBileBiosynthesis = withPolish(built, polishChunk);

@@ -6,6 +6,8 @@
 import { sectionQuestions } from '@/data/topics/blood-coagulation-and-fibrinolysis/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/blood-coagulation-and-fibrinolysis/polish';
 import { assertionReasonQuestions } from '@/data/topics/blood-coagulation-and-fibrinolysis/assertion-reason';
 import { lessons } from '@/data/topics/blood-coagulation-and-fibrinolysis/lessons';
 import { questions } from '@/data/topics/blood-coagulation-and-fibrinolysis/questions';
@@ -16,7 +18,7 @@ import {
   TOPIC_ID,
 } from '@/data/topics/blood-coagulation-and-fibrinolysis/sources';
 
-export const bloodCoagulation = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -34,3 +36,6 @@ export const bloodCoagulation = buildTopic({
   discrepancies,
   diagrams,
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const bloodCoagulation = withPolish(built, polishChunk);

@@ -4,12 +4,17 @@
 // - paragraphs are plain prose of a sensible length, and do not just repeat the
 //   section's own lecture text
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 const { builtTopics } = await import('@/data/topics');
 const { teachingOf, teachingTopics } = await import('@/data/teaching');
 const { marksProblems } = await import('@/data/lesson-marks');
-const { spellOutChunk } = await import('@/data/topics/gastrointestinal-physiology/spell-out');
+// Topics that spell out their short forms when built (src/data/spell-out.ts, topics/<topic>/spell-out.ts).
+const spellers = new Map();
+for (const id of teachingTopics) {
+  if (existsSync(`src/data/topics/${id}/spell-out.ts`)) spellers.set(id, (await import(`@/data/topics/${id}/spell-out`)).spellOutChunk);
+}
 
 const words = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
 const runs = (text, n) => {
@@ -33,8 +38,12 @@ describe('textbook-style teaching', () => {
         for (const [index, paragraphs] of Object.entries(byIndex)) {
           const chunk = lesson.chunks[Number(index)];
           assert.ok(chunk, `${lessonId} §${index}: no such section`);
-          // Gastrointestinal Physiology spells out its short forms when it is built (spell-out.ts).
-          const expected = topicId === 'gastrointestinal-physiology' ? spellOutChunk({ title: '', teach: paragraphs }).teach : paragraphs;
+          if (existsSync(`src/data/topics/${topicId}/polish.ts`)) {
+            // Polished topics (src/data/lesson-polish.ts) are checked in lesson-polish.test.mjs; here: same number of paragraphs.
+            assert.equal(chunk.teach?.length, paragraphs.length, `${lessonId} §${index}: not attached`);
+            continue;
+          }
+          const expected = spellers.has(topicId) ? spellers.get(topicId)({ title: '', teach: paragraphs }).teach : paragraphs;
           assert.deepEqual(chunk.teach, expected, `${lessonId} §${index}: not attached`);
         }
       }

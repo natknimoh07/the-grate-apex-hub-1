@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-07-physiology-biochem-easier",
+      "date": "2026-12-07",
+      "title": "Easier Physiology and Biochemistry lessons",
+      "points": [
+        "Every Physiology and Biochemistry lesson now has bullets, numbered steps, bold key words and highlights.",
+        "Short forms such as ATP, GFR and ACTH are spelled out the first time you meet them.",
+        "Many lessons now show the lecture pictures beside the text."
+      ]
+    },
+    {
       "id": "2026-12-07-gi-physiology-easier",
       "date": "2026-12-07",
       "title": "Easier Digestive System lessons",

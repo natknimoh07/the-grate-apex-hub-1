@@ -5,11 +5,13 @@
 //   questions.ts    — the topic question bank (quiz layer)
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/endocrinology/polish';
 import { lessons } from '@/data/topics/endocrinology/lessons';
 import { questions } from '@/data/topics/endocrinology/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/endocrinology/sources';
 
-export const endocrinology = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'physiology',
   courseId: 'physiology-lectures',
@@ -25,3 +27,6 @@ export const endocrinology = buildTopic({
   discrepancies,
   diagrams: [],
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const endocrinology = withPolish(built, polishChunk);

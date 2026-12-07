@@ -189,7 +189,7 @@ const lesson2: Draft = {
     {
       title: 'The JVP in disease',
       kind: 'clinical',
-      paragraphs: ['Slide 28 uses the JVP to diagnose:'],
+      paragraphs: ['The JVP helps to diagnose three conditions:'],
       table: {
         columns: ['Condition', 'JVP finding'],
         rows: [
@@ -1106,7 +1106,7 @@ const lesson7: Draft = {
     {
       title: 'The vicious cycle of irreversible shock',
       kind: 'pathway',
-      paragraphs: ['Slide 27 draws why shock becomes irreversible as a chain in which each step worsens the next:'],
+      paragraphs: ['Shock becomes irreversible as a chain in which each step worsens the next (see the picture):'],
       steps: [
         { label: 'Inadequate perfusion → cell hypoxia', detail: 'Too little O₂ reaches the cells.' },
         { label: 'Energy deficit → anaerobic metabolism', detail: 'Lactic acid accumulates and pH falls: metabolic acidosis.' },

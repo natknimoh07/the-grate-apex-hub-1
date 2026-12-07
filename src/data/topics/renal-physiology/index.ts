@@ -6,12 +6,14 @@
 //   extra-questions.ts — more practice and Assertion–Reason questions
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/renal-physiology/polish';
 import { lessons } from '@/data/topics/renal-physiology/lessons';
 import { extraQuestions } from '@/data/topics/renal-physiology/extra-questions';
 import { questions } from '@/data/topics/renal-physiology/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/renal-physiology/sources';
 
-export const renalPhysiology = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'physiology',
   courseId: 'physiology-lectures',
@@ -27,3 +29,6 @@ export const renalPhysiology = buildTopic({
   discrepancies,
   diagrams: [],
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const renalPhysiology = withPolish(built, polishChunk);

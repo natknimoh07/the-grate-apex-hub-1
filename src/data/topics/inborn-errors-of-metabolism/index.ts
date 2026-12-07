@@ -6,6 +6,8 @@
 import { sectionQuestions } from '@/data/topics/inborn-errors-of-metabolism/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/inborn-errors-of-metabolism/polish';
 import { assertionReasonQuestions } from '@/data/topics/inborn-errors-of-metabolism/assertion-reason';
 import { lessons } from '@/data/topics/inborn-errors-of-metabolism/lessons';
 import { questions } from '@/data/topics/inborn-errors-of-metabolism/questions';
@@ -16,7 +18,7 @@ import {
   TOPIC_ID,
 } from '@/data/topics/inborn-errors-of-metabolism/sources';
 
-export const inbornErrors = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -34,3 +36,6 @@ export const inbornErrors = buildTopic({
   discrepancies,
   diagrams,
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const inbornErrors = withPolish(built, polishChunk);

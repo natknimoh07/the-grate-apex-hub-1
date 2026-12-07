@@ -1,0 +1,128 @@
+// Free Radicals and Oxygen Toxicity → easier reading (owner, 2026-12-07). The engine and the rules are in
+// src/data/lesson-polish.ts. Keys are "<lesson number>.<section index>"; `hl` is [teaching paragraph,
+// sentence]; `teach` replaces a teaching paragraph with a list written out again, fact for fact.
+import { makePolish, type SectionPolish } from '@/data/lesson-polish';
+import type { Meanings } from '@/data/spell-out';
+
+const MEANINGS: Meanings = [
+  ['ROS', 'reactive oxygen species'],
+  ['RNS', 'reactive nitrogen species'],
+  ['RS', 'reactive species'],
+  ['SOD', 'superoxide dismutase'],
+  ['GSH', 'reduced glutathione'],
+  ['GSSG', 'oxidised glutathione'],
+  ['NADPH', 'reduced nicotinamide adenine dinucleotide phosphate'],
+  ['NADH', 'reduced nicotinamide adenine dinucleotide'],
+  ['NAD⁺', 'nicotinamide adenine dinucleotide'],
+  ['LDL', 'low-density lipoprotein'],
+  ['HDL', 'high-density lipoprotein'],
+  ['PUFA', 'polyunsaturated fatty acid'],
+  ['PUFAs', 'polyunsaturated fatty acids'],
+  ['MDA', 'malondialdehyde'],
+  ['HNE', '4-hydroxynonenal'],
+  ['LOOH', 'lipid hydroperoxide'],
+  ['ONOO⁻', 'peroxynitrite'],
+  ['HOCl', 'hypochlorous acid'],
+  ['G6PD', 'glucose-6-phosphate dehydrogenase'],
+  ['TCA', 'tricarboxylic acid'],
+  ['NF-κB', 'nuclear factor kappa B'],
+  ['AP-1', 'activator protein 1'],
+  ['Nrf2', 'nuclear factor erythroid 2-related factor 2'],
+  ['HIV', 'human immunodeficiency virus'],
+  ['TNF', 'tumour necrosis factor'],
+  ['AGEs', 'advanced glycation end-products'],
+  ['DAMPs', 'damage-associated molecular patterns'],
+  ['PAMPs', 'pathogen-associated molecular patterns'],
+  ['MAPK', 'mitogen-activated protein kinase'],
+  ['HIF-1', 'hypoxia-inducible factor 1'],
+  ['VEGF', 'vascular endothelial growth factor'],
+  ['MCP-1', 'monocyte chemoattractant protein 1'],
+  ['VCAM-1', 'vascular cell adhesion molecule 1'],
+  ['ICAM-1', 'intercellular adhesion molecule 1'],
+  ['IL-1', 'interleukin 1'],
+  ['IL-6', 'interleukin 6'],
+  ['UPS', 'ubiquitin–proteasome system'],
+  ['DNPH', '2,4-dinitrophenylhydrazine'],
+  ['UV', 'ultraviolet'],
+  ['ATP', 'adenosine triphosphate'],
+  ['ADP', 'adenosine diphosphate'],
+  ['AMP', 'adenosine monophosphate'],
+  ['DNA', 'deoxyribonucleic acid'],
+  ['MMPs', 'matrix metalloproteinases'],
+  ['GPx', 'glutathione peroxidase'],
+  ['GPx4', 'glutathione peroxidase 4'],
+  ['CoQ10', 'coenzyme Q10'],
+  ['MPO', 'myeloperoxidase'],
+  ['NO', 'nitric oxide'],
+  ['NOS', 'nitric oxide synthase'],
+  ['H₂O₂', 'hydrogen peroxide'],
+  ['PPP', 'pentose phosphate pathway'],
+];
+
+export const POLISH: Record<string, SectionPolish> = {
+  // ── Lesson 1: Where free radicals come from
+  '1.0': { hl: [1, 2], bold: ['antioxidants', 'oxidative stress'] },
+  '1.1': { hl: [0, 1], bold: ['free radical', 'unpaired electron', 'reactive oxygen species', 'oxidative stress', 'oxidative damage'] },
+  '1.2': { hl: [0, 0], bold: ['mitochondria', 'peroxisomes', 'cigarette smoke', 'respiratory chain'] },
+  '1.3': { hl: [0, 1], bold: ['ischaemia–reperfusion', 'respiratory burst', 'xanthine oxidase'] },
+  '1.4': { hl: [3, 0], bold: ['redox biology', 'NADPH oxidase', 'hydrogen peroxide', 'nitric oxide'] },
+  // ── Lesson 2: How radicals form and react, the major ROS
+  '2.0': { hl: [0, 1], bold: ['radical cation', 'radical anion', 'homolytic fission'] },
+  '2.1': { hl: [1, 0], bold: ['dismutation', 'superoxide dismutase', 'chain reaction'] },
+  '2.2': { hl: [0, 1], bold: ['superoxide', 'hydroxyl radical', 'hydrogen peroxide', 'hypochlorous acid'] },
+  '2.3': { hl: [3, 0], bold: ['superoxide', 'hydrogen peroxide', 'singlet oxygen', 'hydroxyl radical', 'peroxyl radical'] },
+  '2.4': { hl: [1, 0], bold: ['four electrons', 'cytochrome oxidase', 'Fenton reaction', 'Haber–Weiss reaction', 'ferrous iron'] },
+  '2.5': { hl: [2, 0], bold: ['nitric oxide', 'nitric oxide synthase', 'guanylate cyclase', 'peroxynitrite'] },
+  // ── Lesson 3: How radicals damage cells
+  '3.0': { hl: [1, 0], bold: ['lipids', 'proteins', 'DNA'] },
+  '3.1': {
+    hl: [0, 0],
+    teach: {
+      1: 'The process has **three stages**:\n1. In **initiation**, a radical removes a hydrogen atom from a fatty acid, leaving a carbon radical in the fatty acid chain.\n2. In **propagation**, this carbon radical reacts very quickly with oxygen, forming a peroxyl radical. The peroxyl radical then removes a hydrogen from a neighbouring fatty acid, forming a lipid peroxide and a new carbon radical, which reacts with oxygen in turn. In this way, a single initiating radical can damage many fatty acids in a chain reaction spreading through the membrane.',
+      2: 'As lipid peroxides build up, the membrane is damaged and becomes leaky to ions, so calcium floods into the cell and the pH changes.\n3. In **termination**, the chain reaction ends when two radicals meet and combine into a stable product. Antioxidants such as vitamin E (a tocopherol) stop the chain by giving an electron to the peroxyl radical, breaking the cycle.',
+    },
+  },
+  '3.2': { hl: [0, 1], bold: ['sulphur', 'methionine', 'thioether', 'malondialdehyde', 'glycation'] },
+  '3.3': { hl: [0, 1], bold: ['hydroxyl radicals', 'bases', 'mutations'] },
+  '3.4': { hl: [0, 0], bold: ['repair', 'cytosine', 'uracil', 'mismatch repair', 'double-strand breaks'] },
+  '3.5': { hl: [0, 1], bold: ['atherosclerosis', 'oxidised LDL', 'scavenger receptors', 'foam cells'] },
+  // ── Lesson 4: Antioxidants
+  '4.0': { hl: [0, 1], bold: ['antioxidant', 'total antioxidant capacity'] },
+  '4.1': { hl: [0, 1], bold: ['chain-breaking', 'vitamin E', 'glutathione', 'preventive', 'transferrin', 'ferritin'] },
+  '4.2': { hl: [0, 1], bold: ['limit contact with oxygen', 'controlling formation', 'catalysts'] },
+  '4.3': { hl: [0, 1], bold: ['superoxide dismutase', 'catalase', 'glutathione peroxidase', 'copper', 'zinc', 'manganese', 'selenium'] },
+  '4.4': { hl: [2, 0], bold: ['red cells', 'pentose phosphate pathway', 'glutathione reductase', 'glucose 6-phosphate dehydrogenase'] },
+  '4.5': { hl: [0, 1], bold: ['vitamin E', 'β-carotene', 'vitamin C', 'ascorbic acid', 'coenzyme Q10', 'uric acid'] },
+  '4.6': { hl: [2, 0], bold: ['vitamin E', 'dehydroascorbate', 'team', 'glutathione peroxidase 4'] },
+  '4.7': { hl: [0, 1], bold: ['fruits and vegetables', 'selenium', 'zinc', 'carotenoids', 'polyphenols'] },
+  // ── Lesson 5: Free radicals in disease
+  '5.0': { hl: [0, 0], bold: ['oxidative stress', 'necrosis', 'apoptosis'] },
+  '5.1': { hl: [0, 1], bold: ['cause or consequence', 'iron and copper'] },
+  '5.2': {
+    hl: [2, 0],
+    teach: {
+      0: 'Cancer develops in **three stages**, and free radicals can contribute to each of them:\n1. In the first stage, **initiation**, radicals produced by radiation, chemicals, inflammatory cells or ordinary respiration damage the DNA of a cell, causing mutations and chromosome breaks. If these mutations activate genes that drive cell division (proto-oncogenes becoming oncogenes) or inactivate genes that restrain it (tumour suppressor genes), the cell becomes abnormal. At this early stage, the immune system may still recognise and remove it.',
+      1: '2. In the second stage, **promotion**, radicals activate chemicals that promote tumour growth, encouraging the abnormal cell to multiply into a premalignant growth.\n3. In the third stage, **progression**, the cells become increasingly abnormal, escape normal controls and depend less on growth signals, eventually forming a clinical cancer.',
+    },
+  },
+  '5.3': { hl: [0, 0], bold: ['p53', 'transcription factor', 'NF-κB', 'AP-1'] },
+  '5.4': { hl: [0, 1], bold: ['HIV', 'hydrogen peroxide', 'glutathione'] },
+  '5.5': { hl: [0, 0], bold: ['pregnancy', 'diabetic embryopathy', 'Down syndrome'] },
+  '5.6': { hl: [0, 1], bold: ['transplantation', 'allopurinol', 'xanthine oxidase', 'total antioxidant capacity'] },
+  '5.7': { hl: [0, 1], bold: ['biomarkers', 'isoprostanes', '8-hydroxydeoxyguanosine', 'carbonyl'] },
+  // ── Lesson 6: Heart disease, diabetes, brain and ageing
+  '6.0': { hl: [0, 1], bold: ['atherosclerosis', 'endothelium', 'oxidised LDL', 'foam cell', 'peroxynitrite'] },
+  '6.1': { hl: [1, 0], bold: ['ischaemia', 'reperfusion injury', 'ATP', 'hypoxanthine', 'xanthine oxidase'] },
+  '6.2': { hl: [0, 1], bold: ['obesity', 'diabetes', 'β-cells', 'polyol pathway', 'AGEs'] },
+  '6.3': { hl: [0, 1], bold: ['Alzheimer’s', 'Parkinson’s', 'complex I', 'ubiquitin', 'Huntington’s disease'] },
+  '6.4': { hl: [0, 1], bold: ['Denham Harman', 'free radical theory of ageing', 'hormesis'] },
+  // ── Lesson 7: Vitamin C and the DNPH assay
+  '7.0': { hl: [0, 1], bold: ['L-ascorbic acid', 'water', 'primates'] },
+  '7.1': { hl: [0, 1], bold: ['reducing agent', 'collagen', 'scurvy', 'proline', 'lysine'] },
+  '7.2': { hl: [0, 1], bold: ['claims', 'cancer'] },
+  '7.3': { hl: [0, 1], bold: ['trichloroacetic acid', 'dehydroascorbic acid', '2,4-dinitrophenylhydrazine', '520 nm'] },
+  '7.4': { hl: [0, 1], bold: ['Beer–Lambert law', 'absorbance', 'extinction coefficient'] },
+};
+
+/** A reading section polished: lists, highlight, bold key words, short forms spelled out. */
+export const polishChunk = makePolish(MEANINGS, POLISH);

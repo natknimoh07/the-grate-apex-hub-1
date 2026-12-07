@@ -1,16 +1,9 @@
-// Gastrointestinal Physiology → spelling out short forms (owner, 2026-12-07: "for the acronyms
-// and stuff put their full meanings in bracket … a first time reader with no experience will be
-// able to read and understand clearly").
-//
-// The lesson text is written with the short forms the lecture uses (CCK, CFTR, Na⁺ …). When a
-// lesson is built, the FIRST time each short form appears in a reading section its full meaning
-// is added in brackets: "CCK (cholecystokinin)". A short form the text already explains
-// ("cholecystokinin (CCK)") is left alone. Done here, in one place, so the lesson files stay
-// as the lecture words them. Only this topic uses it. tests/gi-spell-out.test.mjs.
-import type { LessonChunk } from '@/data/lesson-types';
+// Gastrointestinal Physiology → spelling out short forms (owner, 2026-12-07). The engine and the rules
+// are in src/data/spell-out.ts; this is the topic's own list. tests/gi-spell-out.test.mjs.
+import { makeSpellOut, type Meanings } from '@/data/spell-out';
 
-/** [short form, full meaning]. Longer forms first: "Na⁺/K⁺-ATPase" must win over "Na⁺". */
-const MEANINGS: [string, string][] = [
+/** [short form, full meaning]. */
+const MEANINGS: Meanings = [
   // Pumps and carriers written as one piece
   ['Na⁺-K⁺-2Cl⁻', 'sodium, potassium and two chloride ions carried together'],
   ['Na⁺/K⁺-ATPase', 'the sodium–potassium pump'],
@@ -107,47 +100,5 @@ const MEANINGS: [string, string][] = [
   ['NO', 'nitric oxide'],
 ];
 
-const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const LETTERS = 'A-Za-z0-9₀-₉⁰-⁹⁺⁻';
-// Not part of a longer word, name or formula: "Na⁺" inside "Na⁺/H⁺" or "2Cl⁻" is left to its own entry.
-const PATTERN = new RegExp(
-  `(?<![${LETTERS}/\\-–])(${MEANINGS.map(([form]) => escape(form)).join('|')})(?![${LETTERS}/])(?!-[A-Za-z0-9])`,
-  'g',
-);
-const MEANING = new Map(MEANINGS);
-
-/** Meaning of a form, with the plural or sibling forms ("EECs", "EEC") counted as one. */
-const keyOf = (form: string) => MEANING.get(form)!.split(',')[0].replace(/s$/, '');
-
-/** Spells out the first use of each short form in a run of texts; `seen` carries over between texts. */
-function spell(text: string, seen: Set<string>): string {
-  return text.replace(PATTERN, (form: string, _group: string, offset: number, whole: string) => {
-    const key = keyOf(form);
-    if (seen.has(key)) return form;
-    seen.add(key);
-    // Already explained by the text: "cholecystokinin (CCK)" or "CCK (cholecystokinin)".
-    const before = whole.slice(0, offset).replace(/(\*\*|==|\*)$/, '');
-    const after = whole.slice(offset + form.length).replace(/^(\*\*|==|\*)/, '');
-    // A bracket after the form counts only when it opens with a long lower-case word ("(cholecystokinin)"), not "(I cells)" or "(slide 5)".
-    const explainedAfter = /^ \([a-z][a-z-]{5,}/.test(after);
-    const explainedBefore = before.endsWith('(') && after.startsWith(')');
-    if (explainedBefore || explainedAfter) return form;
-    return `${form} (${MEANING.get(form)})`;
-  });
-}
-
 /** A reading section with each short form spelled out where it is first used (in reading order). */
-export function spellOutChunk(chunk: LessonChunk): LessonChunk {
-  const seen = new Set<string>();
-  const next = (text: string) => spell(text, seen);
-  return {
-    ...chunk,
-    ...(chunk.teach ? { teach: chunk.teach.map(next) } : {}),
-    ...(chunk.paragraphs ? { paragraphs: chunk.paragraphs.map(next) } : {}),
-    ...(chunk.steps ? { steps: chunk.steps.map((step) => ({ ...step, label: next(step.label), ...(step.detail ? { detail: next(step.detail) } : {}) })) } : {}),
-    ...(chunk.table ? { table: { columns: chunk.table.columns.map(next), rows: chunk.table.rows.map((row) => row.map(next)) } } : {}),
-    ...(chunk.terms ? { terms: chunk.terms.map((term) => ({ ...term, term: next(term.term), meaning: next(term.meaning) })) } : {}),
-    ...(chunk.keyPoints ? { keyPoints: chunk.keyPoints.map(next) } : {}),
-    ...(chunk.notes ? { notes: chunk.notes.map((note) => ({ ...note, text: next(note.text) })) } : {}),
-  };
-}
+export const spellOutChunk = makeSpellOut(MEANINGS);

@@ -6,6 +6,8 @@
 import { sectionQuestions } from '@/data/topics/heme-metabolism/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/heme-metabolism/polish';
 import { assertionReasonQuestions } from '@/data/topics/heme-metabolism/assertion-reason';
 import { lessons } from '@/data/topics/heme-metabolism/lessons';
 import { questions } from '@/data/topics/heme-metabolism/questions';
@@ -16,7 +18,7 @@ import {
   TOPIC_ID,
 } from '@/data/topics/heme-metabolism/sources';
 
-export const hemeMetabolism = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -34,3 +36,6 @@ export const hemeMetabolism = buildTopic({
   discrepancies,
   diagrams,
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const hemeMetabolism = withPolish(built, polishChunk);

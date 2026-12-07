@@ -6,11 +6,13 @@
 import { sectionQuestions } from '@/data/topics/amino-acid-metabolism/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/amino-acid-metabolism/polish';
 import { lessons } from '@/data/topics/amino-acid-metabolism/lessons';
 import { questions } from '@/data/topics/amino-acid-metabolism/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/amino-acid-metabolism/sources';
 
-export const aminoAcidMetabolism = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -26,3 +28,6 @@ export const aminoAcidMetabolism = buildTopic({
   discrepancies,
   diagrams: [],
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const aminoAcidMetabolism = withPolish(built, polishChunk);

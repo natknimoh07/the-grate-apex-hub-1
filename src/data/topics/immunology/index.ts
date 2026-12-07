@@ -6,11 +6,13 @@
 import { sectionQuestions } from '@/data/topics/immunology/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/immunology/polish';
 import { lessons } from '@/data/topics/immunology/lessons';
 import { questions } from '@/data/topics/immunology/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/immunology/sources';
 
-export const immunology = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -26,3 +28,6 @@ export const immunology = buildTopic({
   discrepancies,
   diagrams: [],
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const immunology = withPolish(built, polishChunk);

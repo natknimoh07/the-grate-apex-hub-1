@@ -6,11 +6,13 @@
 //   questions.ts    — the topic question bank (quiz layer)
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/central-nervous-system/polish';
 import { lessons } from '@/data/topics/central-nervous-system/lessons';
 import { questions } from '@/data/topics/central-nervous-system/questions';
 import { concepts, diagrams, discrepancies, TOPIC_ID } from '@/data/topics/central-nervous-system/sources';
 
-export const centralNervousSystem = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'physiology',
   courseId: 'physiology-lectures',
@@ -27,3 +29,6 @@ export const centralNervousSystem = buildTopic({
   discrepancies,
   diagrams,
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const centralNervousSystem = withPolish(built, polishChunk);

@@ -7,6 +7,8 @@
 import { sectionQuestions } from '@/data/topics/oxygen-carriers/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/oxygen-carriers/polish';
 import { assertionReasonQuestions } from '@/data/topics/oxygen-carriers/assertion-reason';
 import { lessons } from '@/data/topics/oxygen-carriers/lessons';
 import { questions } from '@/data/topics/oxygen-carriers/questions';
@@ -18,7 +20,7 @@ import {
   TOPIC_ID,
 } from '@/data/topics/oxygen-carriers/sources';
 
-export const oxygenCarriers = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -36,3 +38,6 @@ export const oxygenCarriers = buildTopic({
   discrepancies,
   diagrams,
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const oxygenCarriers = withPolish(built, polishChunk);

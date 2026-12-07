@@ -5,6 +5,8 @@
 //   questions.ts, more-questions.ts — the topic question bank (quiz layer)
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/fatty-acid-biosynthesis/polish';
 import { assertionReasonQuestions } from '@/data/topics/fatty-acid-biosynthesis/assertion-reason';
 import { lessons } from '@/data/topics/fatty-acid-biosynthesis/lessons';
 import { moreQuestions } from '@/data/topics/fatty-acid-biosynthesis/more-questions';
@@ -17,7 +19,7 @@ import {
   TOPIC_ID,
 } from '@/data/topics/fatty-acid-biosynthesis/sources';
 
-export const fattyAcidBiosynthesis = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
   courseId: 'biochemistry-lectures',
@@ -35,3 +37,6 @@ export const fattyAcidBiosynthesis = buildTopic({
   discrepancies,
   diagrams,
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const fattyAcidBiosynthesis = withPolish(built, polishChunk);

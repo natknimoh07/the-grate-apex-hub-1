@@ -6,11 +6,13 @@
 import { sectionQuestions } from '@/data/topics/respiratory-physiology/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/respiratory-physiology/polish';
 import { lessons } from '@/data/topics/respiratory-physiology/lessons';
 import { questions } from '@/data/topics/respiratory-physiology/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/respiratory-physiology/sources';
 
-export const respiratoryPhysiology = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'physiology',
   courseId: 'physiology-lectures',
@@ -26,3 +28,6 @@ export const respiratoryPhysiology = buildTopic({
   questions: [...questions, ...sectionQuestions],
   discrepancies,
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const respiratoryPhysiology = withPolish(built, polishChunk);

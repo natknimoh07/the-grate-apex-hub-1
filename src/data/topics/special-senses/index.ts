@@ -5,11 +5,13 @@
 //   questions.ts    — the topic question bank (quiz layer)
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { withPolish } from '@/data/lesson-polish';
+import { polishChunk } from '@/data/topics/special-senses/polish';
 import { lessons } from '@/data/topics/special-senses/lessons';
 import { questions } from '@/data/topics/special-senses/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/special-senses/sources';
 
-export const specialSenses = buildTopic({
+const built = buildTopic({
   id: TOPIC_ID,
   subject: 'physiology',
   courseId: 'physiology-lectures',
@@ -25,3 +27,6 @@ export const specialSenses = buildTopic({
   discrepancies,
   diagrams: [],
 });
+
+// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
+export const specialSenses = withPolish(built, polishChunk);
