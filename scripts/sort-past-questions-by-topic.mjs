@@ -245,10 +245,15 @@ for (const bankId of Object.keys(TOPICS)) {
     for (const group of groups) {
       const corrected = group.items.map((q) => OVERRIDES[bankId][q.id]).find(Boolean);
       for (const q of group.items) {
-        q.tp = corrected ?? group.smoothed ?? group.topic;
-        if (q.tp === 'histology' && !corrected) q.tp = microTopic(bankId, q) ?? q.tp;
-        counts[q.tp] = (counts[q.tp] ?? 0) + 1;
-        if (samplesFor === q.tp) console.log(`  [${set.id}] ${plain(q.q).replace(/\s+/g, ' ').slice(0, 150)}`);
+        // A set that is not a past paper ("Practice Questions", scripts/physiology-questions/) gets its topic as
+        // `lt`, never `tp`: its questions are not past questions (no tag, not in Apex High Yield).
+        const key = /^(past questions|predicted paper)/i.test(set.name) ? 'tp' : 'lt';
+        const other = key === 'tp' ? 'lt' : 'tp';
+        delete q[other];
+        q[key] = corrected ?? group.smoothed ?? group.topic;
+        if (q[key] === 'histology' && !corrected) q[key] = microTopic(bankId, q) ?? q[key];
+        counts[q[key]] = (counts[q[key]] ?? 0) + 1;
+        if (samplesFor === q[key]) console.log(`  [${set.id}] ${plain(q.q).replace(/\s+/g, ' ').slice(0, 150)}`);
       }
     }
   }

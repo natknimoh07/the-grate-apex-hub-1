@@ -13,6 +13,8 @@ import type { Question } from '@/data/questions';
 type ByTopic = Map<string, Question[]>; // topic id → questions
 
 const loaded = new Map<string, ByTopic>();
+/** Questions that are NOT past questions ("Practice Questions" sets, `lt` topic): mock exams and lesson practice only. */
+const loadedPractice = new Map<string, Question[]>();
 const loading = new Map<string, Promise<ByTopic>>();
 
 /** A course's past questions by topic (each question once, even if it is in several papers). */
@@ -21,11 +23,18 @@ export function loadPastQuestions(courseId: string): Promise<ByTopic> {
   if (pending) return pending;
   const promise = loadLegacyBank(courseId).then((bank) => {
     const byTopic: ByTopic = new Map();
+    const practice: Question[] = [];
     const seen = new Set<string>();
-    for (const set of bank.sets) {
+    // Past papers first, so a question that is in a past paper and in a practice set stays a past question.
+    const sets = [...bank.sets].sort((a, b) => Number(a.questions[0]?.tp === undefined) - Number(b.questions[0]?.tp === undefined));
+    for (const set of sets) {
       for (const q of set.questions) {
         if (seen.has(q.id)) continue;
         seen.add(q.id);
+        if (q.tp === undefined && q.lt !== undefined) {
+          practice.push(toQuestion(q, { course: courseId, concept: pastTopicTitle(courseId, q.lt) }));
+          continue;
+        }
         const topic = q.tp ?? OTHER_PAST_TOPIC;
         const list = byTopic.get(topic) ?? [];
         list.push(toQuestion(q, { course: courseId, concept: pastTopicTitle(courseId, topic) }));
@@ -33,9 +42,11 @@ export function loadPastQuestions(courseId: string): Promise<ByTopic> {
       }
     }
     registerExtraQuestions([...byTopic.values()].flat());
+    registerExtraQuestions(practice);
     loaded.set(courseId, byTopic);
+    loadedPractice.set(courseId, practice);
     // Each lesson's practice asks the past questions about that lesson (data/past-question-lessons.ts).
-    const byId = new Map([...byTopic.values()].flat().map((question) => [question.id, question]));
+    const byId = new Map([...byTopic.values()].flat().concat(practice).map((question) => [question.id, question]));
     for (const [lessonId, ids] of Object.entries(PAST_QUESTION_LESSONS[courseId] ?? {})) {
       const list = ids.split(' ').map((id) => byId.get(`legacy:${courseId}:${id}`)).filter((question): question is Question => Boolean(question));
       registerLessonPastQuestions(lessonId, list);
@@ -47,8 +58,11 @@ export function loadPastQuestions(courseId: string): Promise<ByTopic> {
   return promise;
 }
 
-/** All of a course's past questions, once it has loaded (empty before). */
-export const allPastQuestions = (courseId: string): Question[] => [...(loaded.get(courseId)?.values() ?? [])].flat();
+/**
+ * All of a course's past questions, once it has loaded (empty before), plus its practice questions
+ * that are not past questions (the mock exam draws from both; only the past ones are tagged as past).
+ */
+export const allPastQuestions = (courseId: string): Question[] => [...(loaded.get(courseId)?.values() ?? [])].flat().concat(loadedPractice.get(courseId) ?? []);
 
 /** A topic's past questions, once its course has loaded (empty before). */
 export const pastQuestionsFor = (courseId: string, topicId: string): Question[] => loaded.get(courseId)?.get(topicId) ?? [];

@@ -15,7 +15,7 @@ export const physiologyHomeostasis: Hb1Lesson = {
   source: 'LECTURE 2 homeostasis and control systems.pptx',
   quizId: 'hom',
   quizName: 'Quiz · Homeostasis & Signal Transduction (lesson)',
-  pastSets: ['s2'],
+  pastSets: ['s2', 'pq2'],
   pastTopics: ['homeostasis-and-cell-signalling'],
   sections: numberFigures([
     {

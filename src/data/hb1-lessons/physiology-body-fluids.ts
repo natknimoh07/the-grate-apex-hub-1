@@ -16,7 +16,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
   source: 'LECTURE 1 body fluid,plasma membrane & transport.pptx (K. Bedu-Addo)',
   quizId: 'bfl',
   quizName: 'Quiz · Body Fluids & Membrane Transport (lesson)',
-  pastSets: ['s1'],
+  pastSets: ['s1', 'pq2'],
   pastTopics: ['body-fluids-and-membrane-transport'],
   sections: numberFigures([
     {

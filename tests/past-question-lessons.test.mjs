@@ -19,7 +19,7 @@ test('every mapped past question exists, is on its lesson’s topic, and has one
       for (const id of ids.split(' ')) {
         const q = byId.get(id);
         assert.ok(q, `${course} has no question ${id}`);
-        assert.equal(q.tp, found.topic.id, `${id} is on topic ${q.tp}, not ${found.topic.id}`);
+        assert.equal(q.tp ?? q.lt, found.topic.id, `${id} is on topic ${q.tp ?? q.lt}, not ${found.topic.id}`);
         assert.ok(!owner.has(`${course}:${id}`), `${id} is given to two lessons (${owner.get(`${course}:${id}`)} and ${lessonId})`);
         owner.set(`${course}:${id}`, lessonId);
       }
@@ -33,7 +33,7 @@ test('every lesson whose topic has past questions practises some of them', () =>
   for (const [subject, course] of Object.entries(subjects)) {
     const bank = JSON.parse(readFileSync(`public/curriculum/${course}.json`, 'utf8'));
     const perTopic = new Map();
-    for (const q of bank.sets.flatMap((set) => set.questions)) if (q.tp) perTopic.set(q.tp, (perTopic.get(q.tp) ?? new Set()).add(q.id));
+    for (const q of bank.sets.flatMap((set) => set.questions)) if (q.tp ?? q.lt) perTopic.set(q.tp ?? q.lt, (perTopic.get(q.tp ?? q.lt) ?? new Set()).add(q.id));
     for (const topic of getSubjectTopics(subject)) {
       const have = perTopic.get(topic.id)?.size ?? 0;
       if (have < topic.lessons.length) continue; // too few questions to give every lesson one

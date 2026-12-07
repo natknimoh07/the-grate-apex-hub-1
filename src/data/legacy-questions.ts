@@ -17,7 +17,7 @@ const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
   'legacy:bmc:alk25': ['CH3Cl', 'CH3Cl + HCl', 'CH3Cl and hydrogen chloride', 'chloromethane and HCl', 'chloromethane and hydrogen chloride', 'methyl chloride and HCl', 'methyl chloride and hydrogen chloride', 'chloromethane', 'methyl chloride'],
 };
 
-export type BankQuestion = { id: string; q: string; o: string[]; a: number; e: string; t: string; p?: string[]; kind?: 'input'; ans?: string; img?: string; tp?: string };
+export type BankQuestion = { id: string; q: string; o: string[]; a: number; e: string; t: string; p?: string[]; kind?: 'input'; ans?: string; img?: string; tp?: string; lt?: string };
 
 // ── Rich text (the original mini-markup: <b> <i> <sub> <sup> <term d="…">) ──
 // Plus fractions, drawn as a numerator over a bar over a denominator (owner, 2026-11-07: "use math

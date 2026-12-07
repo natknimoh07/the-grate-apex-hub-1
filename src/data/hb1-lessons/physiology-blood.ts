@@ -17,7 +17,7 @@ export const physiologyBlood: Hb1Lesson = {
   quizId: 'bld',
   quizName: 'Quiz · Blood (lesson)',
   pastTopics: ['blood'],
-  pastSets: ['s8'],
+  pastSets: ['s8', 'pq2'],
   sections: numberFigures([
     {
       id: 'bld-intro',

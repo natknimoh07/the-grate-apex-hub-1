@@ -14,7 +14,7 @@ export const physiologyAns: Hb1Lesson = {
   quizId: 'ans',
   quizName: 'Quiz · Autonomic Nervous System (lesson)',
   pastTopics: ['autonomic-nervous-system'],
-  pastSets: ['rv1'],
+  pastSets: ['rv1', 'pq2'],
   sections: [
     {
       id: 'ans-overview',

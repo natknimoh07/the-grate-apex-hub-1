@@ -9136,7 +9136,7 @@
   {
    "id": "physiology",
    "name": "Physiology",
-   "total": 879,
+   "total": 913,
    "topics": [
     {
      "id": "Action potential",
@@ -10201,6 +10201,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 8
+    },
+    {
+     "id": "general",
+     "title": "Other / general",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 34
     }
    ]
   },

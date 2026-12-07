@@ -15,7 +15,7 @@ export const physiologyCardiacMuscle: Hb1Lesson = {
   source: 'LECTURE 5 cardiac muscle.pptx',
   quizId: 'cdm',
   quizName: 'Quiz · Cardiac Muscle (lesson)',
-  pastSets: ['s5'],
+  pastSets: ['s5', 'pq2'],
   pastTopics: ['cardiac-muscle'],
   sections: numberFigures([
     {
