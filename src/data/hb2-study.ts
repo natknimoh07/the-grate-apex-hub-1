@@ -215,6 +215,8 @@ const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
   'cardiovascular-system-gross:q6-04': ['simple squamous', 'simple squamous epithelium', 'simple squamous (endothelium)', 'the endothelium is simple squamous epithelium'],
   // Reported 2026-11-30: the sulfonic acid group of taurine.
   'cholesterol-and-bile-biosynthesis:q5-13': ['SO3H', '-SO3H', '–SO3H', 'sulfonic acid', 'sulphonic acid', 'sulfonate', 'sulphonate', 'sulfonic acid group', 'sulphonic acid group', 'sulfonic acid (–SO₃H)'],
+  // Reported 2026-12-07: "should have been accepted" (the cells are also written ICC or pacemaker cells).
+  'gastrointestinal-physiology:q7-03': ['ICC', 'ICCs', 'the ICC', 'cells of Cajal', 'Cajal cells', 'interstitial cells', 'interstitial cell of Cajal', 'interstitial cells of Cajal (ICC)', 'the interstitial cells of Cajal'],
   // Reported 2026-11-21: the lecture's "Sinoatrial (SA) node".
   'cardiovascular-physiology:fig-conduction-sa-node': ['SA node', 'sinoatrial node', 'sino-atrial node', 'sinuatrial node', 'SA', 'SAN', 'sinoatrial', 'sinoatrial (SA) node'],
 };

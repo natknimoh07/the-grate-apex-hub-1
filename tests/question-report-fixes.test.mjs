@@ -351,3 +351,22 @@ describe('bmc questions that pointed at structures the app does not have', () =>
     assert.match(byId('5e2fza').q, /\(CH₃\)₂CHCH₂COOH/);
   });
 });
+
+describe('reports 2026-12-07', () => {
+  it('commskills xs50u0 names the word instead of pointing at an underline that is not shown', () => {
+    const q = JSON.parse(readFileSync('public/curriculum/commskills.json', 'utf8')).sets.flatMap((set) => set.questions).find((item) => item.id === 'xs50u0');
+    assert.doesNotMatch(q.q, /underlined/);
+    assert.match(q.q, /"beautifully"/);
+    assert.equal(q.o[q.a], 'Adverb');
+  });
+  it('GI s7-2-15 teaches a lecture fact, not a note about checking numbers', () => {
+    const text = readFileSync('src/data/topics/gastrointestinal-physiology/lesson-questions-7.ts', 'utf8');
+    const line = text.split('\n').find((row) => row.includes("'s7-2-15'"));
+    assert.doesNotMatch(line, /AI-chat|textbook/);
+    assert.match(line, /threshold/);
+  });
+  it('GI q7-03 typed answer also accepts ICC and "cells of Cajal"', () => {
+    const text = readFileSync('src/data/hb2-study.ts', 'utf8');
+    assert.match(text, /'gastrointestinal-physiology:q7-03': \[[^\]]*'ICC'[^\]]*'cells of Cajal'/);
+  });
+});

@@ -53,7 +53,7 @@ export const lessonQuestions7: Q[] = [
     ['Tonic (anus)', 'The internal anal sphincter'],
   ], { explanation: 'Slide 134.' }),
   mcq('s7-2-14', 'gi-smooth-muscle', 'What kind of spikes does the AI-chat note on slide 133 say these are?', 'Ca²⁺ spikes', ['Na⁺ spikes only', 'K⁺ spikes', 'Cl⁻ spikes'], { explanation: 'Slide 133.' }),
-  tf({ id: 's7-2-15', conceptId: 'gi-smooth-muscle', statement: 'The numbers taken from the AI-chat screenshots on slide 133 should be checked against a textbook before relying on them.', answer: true, explanation: 'Lesson note on slide 133.' }),
+  tf({ id: 's7-2-15', conceptId: 'gi-smooth-muscle', statement: 'Action potentials fire in GI smooth muscle only where a slow wave crosses the threshold line.', answer: true, explanation: 'Slide 131: the graph shows spikes only at the slow-wave peaks that cross the dashed threshold; no spikes means little or no contraction.' }),
 
   // ─── S3 Peristalsis and segmentation (15) ─────────────────────────
   mcq('s7-3-1', 'motility-types', 'What is the purpose of peristalsis?', 'To propel the contents along the gut towards the anus', ['To mix the contents back and forth in one place of the tube', 'To absorb water from the contents of the gut', 'To store the contents in the gut for a long time'], { explanation: 'Slides 135–137.' }),
