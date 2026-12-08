@@ -47,6 +47,9 @@ import { useGreeting } from '@/hooks/use-greeting';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
 
+// Highlight Apex High Yield for the seven calendar days Dec 8–14, 2026.
+const HIGH_YIELD_HIGHLIGHT_UNTIL = new Date(2026, 11, 15).getTime();
+
 // Learn — the academic workspace: what to do next, every subject, and the
 // topics in progress. All numbers come from the learning engine.
 export default function LearnScreen() {
@@ -65,6 +68,7 @@ export default function LearnScreen() {
   const viewingOwnClass = sameClassSelection(viewing, ownSelection);
   const [browseOpen, setBrowseOpen] = useState(Boolean(querySelection && !viewingOwnClass));
   const { progress, inputs, memory, attempts, now } = useLearning();
+  const highYieldHighlightActive = (ownSelection?.classId === 'HB1' || ownSelection?.classId === 'HB2') && now < HIGH_YIELD_HIGHLIGHT_UNTIL;
   const weakest = useMemo(() => weakestCount(memory), [memory]);
   const weakestDone = useWeakestDoneToday();
   const [openingWeakest, setOpeningWeakest] = useState(false);
@@ -141,13 +145,16 @@ export default function LearnScreen() {
         <Button label="Open AI tutor" variant="secondary" trailing="chevronRight" onPress={() => router.push('/learn/tutor' as never)} />
       </Card>
 
-      <Card style={styles.tutorCard} tone="outline">
+      <Card style={styles.tutorCard} tone={highYieldHighlightActive ? 'reward' : 'outline'}>
         <View style={styles.tutorCopy}>
-          <Text style={styles.tutorEyebrow}>APEX HIGH YIELD</Text>
+          <View style={styles.tutorEyebrowRow}>
+            <Text style={styles.tutorEyebrow}>APEX HIGH YIELD</Text>
+            {highYieldHighlightActive ? <Pill label="MID-SEM PREP" tone="gold" /> : null}
+          </View>
           <Text style={styles.tutorTitle}>Past papers and predicted papers</Text>
           <Text style={styles.subjectTagline}>Choose a course and sit a paper with answers at the end, like the real exam.</Text>
         </View>
-        <Button label="Open Apex High Yield" variant="secondary" trailing="chevronRight" onPress={() => router.push('/learn/past-questions' as never)} />
+        <Button label="Open Apex High Yield" variant={highYieldHighlightActive ? 'gold' : 'secondary'} trailing="chevronRight" onPress={() => router.push('/learn/past-questions' as never)} />
       </Card>
 
       <SectionHeader title="Subjects" subtitle="Subject → course → topic → lessons." style={styles.section} />
@@ -601,6 +608,7 @@ function createStyles(colors: ThemeColors) {
     column: { gap: 16 },
     tutorCard: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between', gap: 14, padding: 18 },
     tutorCopy: { flex: 1, minWidth: 230, gap: 4 },
+    tutorEyebrowRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
     tutorEyebrow: { ...Type.overline, color: colors.primaryText },
     tutorTitle: { ...Type.headline, color: colors.text },
     section: { marginTop: 20, marginBottom: 0 },
