@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { Arena } from '@/components/learning/apex-arena';
+import { OwnerPdfExport } from '@/components/learning/owner-pdf-export';
 import { QuestionCard } from '@/components/question-card';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -94,6 +95,7 @@ export function ApexRun({ questions, seed, onDone }: { questions: readonly Quest
 
   return (
     <Arena scroll={false} intensity="low">
+      <OwnerPdfExport questions={questions} />
       <View style={styles.runHeader}>
         <Text style={styles.kicker}>{index + 1} / {questions.length}</Text>
         <View style={styles.momentum} accessibilityLabel={`${correctSoFar} correct, streak ${streak}`}>
