@@ -16,6 +16,7 @@ import Animated, {
 import { AiExplain } from '@/components/learning/ai-explain';
 import { QuestionFigure, QuestionImage } from '@/components/learning/figure-view';
 import { QuestionReportLink, UnderReviewNote } from '@/components/learning/question-report';
+import { canStampQuestion, StampQuestionButton } from '@/components/learning/stamp-question-button';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
@@ -64,6 +65,8 @@ type QuestionCardProps = {
   onPictureReady?: () => void;
   /** The learner marked this answer "Guessing": Explain with AI is offered even when it was right. */
   guessed?: boolean;
+  /** Practice: a lightning "Stamp a friend" button under the answer. */
+  stampable?: boolean;
 };
 
 function choiceOrder(question: Extract<Question, { type: 'choice' | 'multi' }>, seed: string) {
@@ -135,6 +138,7 @@ export function QuestionCard({
   showMeta = false,
   onPictureReady,
   guessed = false,
+  stampable = false,
 }: QuestionCardProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
@@ -305,6 +309,7 @@ export function QuestionCard({
           {question.conceptId && question.topicId ? (
             <MemoryHookBox key={`hook:${question.id}`} conceptKey={conceptKey(question.topicId, question.conceptId)} concept={question.concept} />
           ) : null}
+          {stampable && canStampQuestion(question) ? <StampQuestionButton key={`stamp:${question.id}`} question={question} /> : null}
           <ShareQuestionButton key={`share:${question.id}`} question={question} />
           {!correct || guessed ? <AiExplain key={question.id} item={{ ...explainItem(question, value), ...(correct ? { picked: null } : {}) }} getLesson={() => aiLessonForQuestion(question)} /> : null}
           <QuestionReportLink key={`report:${question.id}`} question={question} place={courseNameForQuestion(question) ?? 'Quiz'} />

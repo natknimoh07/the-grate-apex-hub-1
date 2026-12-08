@@ -503,6 +503,7 @@ export function QuestionSession({
             showMeta
             onPictureReady={() => markPictureReady(question.id)}
             guessed={confidence[question.id] === 'guess'}
+            stampable={attemptMode === 'practice'}
           />
           {complete && !timedOut.has(question.id) && !(mode === 'instant' && isChecked) ? (
             <ConfidenceToggle

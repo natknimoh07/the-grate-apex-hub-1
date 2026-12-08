@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-08-practice-stamp-button",
+      "date": "2026-12-08",
+      "title": "Stamp a friend from practice",
+      "points": [
+        "After you answer a practice question, tap the lightning Stamp a friend button to send it to the feed, friends or groups.",
+        "The Practice button on a lesson now opens a fresh practice every time."
+      ]
+    },
+    {
       "id": "2026-12-07-lesson-practice-count",
       "date": "2026-12-07",
       "title": "Choose how many practice questions",

@@ -153,10 +153,10 @@ function LegacyLessonScreen() {
     { value: 'all', label: 'All' },
   ];
   const chosenCount = countOptions.some((option) => option.value === practiceCount) && practiceCount !== 'all' ? Number(practiceCount) : undefined;
-  const practiceHref = course ? routes.legacyPractice({ course: course.id, lesson: meta.id, lessonCount: chosenCount }) : routes.learn();
   const practiceTotal = chosenCount ?? questions;
   const showCountPicker = questions > 10 && Boolean(course) && !savedPractice;
-  const startPractice = () => router.push(savedPractice ? resumeHref(savedPractice) : practiceHref);
+  // Built when pressed: its `attempt` stamp must be new each time, or the open practice page shows the old run.
+  const startPractice = () => { if (course) router.push(savedPractice ? resumeHref(savedPractice) : routes.legacyPractice({ course: course.id, lesson: meta.id, lessonCount: chosenCount })); };
   const practiceLabel = savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : `Practice · ${practiceTotal} question${practiceTotal === 1 ? '' : 's'}`;
   const countPicker = (
     <View style={styles.countPicker}>
