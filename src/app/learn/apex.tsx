@@ -7,6 +7,7 @@ import Animated, { cancelAnimation, Easing, useAnimatedStyle, useSharedValue, wi
 
 import { ApexWordmark } from '@/components/motion/apex-wordmark';
 import { Arena, Countdown, Rule } from '@/components/learning/apex-arena';
+import { OwnerPdfExport } from '@/components/learning/owner-pdf-export';
 import { QuestionCard } from '@/components/question-card';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -284,6 +285,7 @@ function ApexArena({ courseId, available }: { courseId?: string; available: stri
   if (phase === 'run' && current) {
     return (
       <Arena scroll={false} intensity="low">
+        <OwnerPdfExport questions={items.map((item) => item.question)} />
         <View style={styles.runHeader}>
           <Text style={styles.kicker}>
             {index + 1} / {items.length}
@@ -319,6 +321,7 @@ function ApexArena({ courseId, available }: { courseId?: string; available: stri
   const percentage = items.length ? Math.round((correctCount / items.length) * 100) : 0;
   return (
     <Arena>
+      <OwnerPdfExport questions={items.map((item) => item.question)} />
       <Text style={styles.kicker}>RUN COMPLETE · {course.title.toUpperCase()}</Text>
       <Text style={styles.score}>{percentage}%</Text>
       <Text style={[styles.lead, { color: colors.apexText }]}>

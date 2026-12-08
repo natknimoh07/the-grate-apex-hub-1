@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import { Text } from '@/components/ui/text';
 
 import { QuestionCard } from '@/components/question-card';
+import { OwnerPdfExport } from '@/components/learning/owner-pdf-export';
 import { QuestionNote } from '@/components/learning/question-note';
 import { ConfidenceToggle, confidenceNote } from '@/components/learning/confidence-toggle';
 import type { Confidence } from '@/data/learning/scheduler';
@@ -567,6 +568,7 @@ export function QuestionSession({
 
   return (
     <View style={styles.screen}>
+      <OwnerPdfExport questions={items.map((item) => item.question)} />
       <Screen ref={scrollRef} width="wide">
         {desktop ? <Columns main={main} side={navigator} sideWidth={300} /> : main}
       </Screen>
