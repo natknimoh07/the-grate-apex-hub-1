@@ -25,6 +25,9 @@ import { markAccountNotificationsRead, useAccountNotifications } from '@/data/ac
 import { sendFriendRequest } from '@/data/social';
 import { usePromotionNotifications } from '@/components/league-promotion';
 import { saveSynced, syncedValue } from '@/data/account-sync';
+import { readClassSelection } from '@/data/class-curriculum';
+import { activeTimetable, examReminders } from '@/data/exam-timetable-rules';
+import { useAuth } from '@/hooks/use-auth';
 
 type Filter = 'all' | 'learning' | 'updates';
 
@@ -39,9 +42,18 @@ export function useNotifications() {
   const messages = useMessageNotifications();
   const promotions = usePromotionNotifications();
   const account = useAccountNotifications();
+  // Exam-day reminders for the learner's own class (HB1 and HB2 only): the bell, and a
+  // device alert when the app is in the background. Shown once each (the seen list below).
+  const { user } = useAuth();
+  const examClass = readClassSelection(user?.user_metadata)?.classId;
+  const exams = useMemo<AppNotification[]>(
+    () => examReminders(activeTimetable(), examClass, now).map((item): AppNotification => ({ ...item, group: 'learning', icon: 'calendar', tone: 'primary', href: '/learn?open=timetable' as never })),
+    [examClass, now]
+  );
   const items = useMemo(
     () =>
       [
+        ...exams,
         ...messages,
         ...promotions,
         ...account,
@@ -56,7 +68,7 @@ export function useNotifications() {
           reviewedToday,
         }),
       ].filter((item) => preferences[preferenceFor(item)]).sort((a, b) => b.at - a.at),
-    [messages, promotions, account, social.notifications, memory, events, progress.streak, progress.lastActivityDate, progress.xp, now, reviewedToday, preferences]
+    [exams, messages, promotions, account, social.notifications, memory, events, progress.streak, progress.lastActivityDate, progress.xp, now, reviewedToday, preferences]
   );
   const read = useMemo(() => new Set([...localRead, ...readSocialNotificationIds(social.notifications), ...account.filter((item) => item.read).map((item) => item.id)]), [localRead, social.notifications, account]);
   const unread = items.filter((item) => !read.has(item.id)).length;

@@ -8,6 +8,7 @@ import { Text } from '@/components/ui/text';
 import { SubjectGlyph } from '@/components/learning/glyphs';
 import { ClassAccessCard } from '@/components/learning/class-access-card';
 import { ExamCountdownCard } from '@/components/learning/exam-countdown-card';
+import { ExamTimetableButton } from '@/components/learning/exam-timetable';
 import { LegacyCourseList } from '@/components/learning/legacy-course-list';
 import { legacyCoursesForClass } from '@/data/legacy-study';
 import { LearningWelcomeAtmosphere } from '@/components/learning/learning-welcome-atmosphere';
@@ -494,6 +495,10 @@ export default function LearnScreen() {
     </Card>
   ) : null;
 
+  // Mid-semester timetable (HB1 and HB2 only, the learner's own class even while
+  // previewing another; gone 2 hours after the class's last paper).
+  const timetableButton = <ExamTimetableButton classId={ownSelection?.classId} now={now} autoOpen={param(params.open) === 'timetable'} />;
+
   // Originate (docs/design-system.md): one heading and one primary action (the
   // engine's next step), then the same Study sections as The Originals —
   // courses, question of the day, practise and plan, your progress and your
@@ -521,6 +526,7 @@ export default function LearnScreen() {
             ) : (
               <Button label="Back to my class" onPress={() => showEnvironment(ownSelection ?? viewing)} />
             )}
+            {timetableButton}
           </View>
         </View>
 
@@ -535,7 +541,10 @@ export default function LearnScreen() {
     <Screen width="wide">
       <View style={styles.topRow}>
         <BackLink fallback={'/' as never} style={styles.noMargin} />
-        <StreakWidgetCompact onPress={() => router.push(routes.progress())} />
+        <View style={styles.topRowEnd}>
+          {timetableButton}
+          <StreakWidgetCompact onPress={() => router.push(routes.progress())} />
+        </View>
       </View>
       <LearningWelcomeAtmosphere>
         <PageHeader
@@ -616,6 +625,7 @@ function createStyles(colors: ThemeColors) {
       flexWrap: 'wrap',
     },
     noMargin: { marginBottom: 0 },
+    topRowEnd: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
     mobileWelcomeBadge: { alignSelf: 'flex-start', marginTop: 10 },
     browseArea: { marginTop: -8, marginBottom: 18 },
     browseActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
