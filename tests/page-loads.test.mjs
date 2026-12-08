@@ -18,6 +18,13 @@ describe('a tapped page always opens or says why not', () => {
     assert.match(notice, /Try again/);
   });
 
+  it('a download that fails outright is tried again, and a page that updates itself is not emailed (2026-12-08)', () => {
+    const loads = read('src/lib/page-loads.ts');
+    assert.match(loads, /load\(path\)\)\.catch\(\(\) => downloadAgain\(path\)\)/);
+    const boundary = read('src/components/crash-boundary.tsx');
+    assert.ok(boundary.indexOf('recoverFromMissingPiece()') < boundary.indexOf("reportCrash(error, 'page'"), 'recovery is tried before reporting');
+  });
+
   it('getting pages ready in the background is never shown and stays off slow connections', () => {
     const warm = read('src/lib/warm-pages.ts');
     assert.match(warm, /loadQuietly\(\(\) => node\.loadRoute/);

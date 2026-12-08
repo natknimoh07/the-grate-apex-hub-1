@@ -22,9 +22,13 @@ class Boundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: ErrorInfo) {
+    // An older version asking for a piece of the app a newer deploy replaced (or a download that failed twice): get the
+    // new version once, by itself, and do not email about it. If that was already tried, the error is reported.
+    if (isMissingPieceError(error) && recoverFromMissingPiece()) {
+      this.setState({ updating: true });
+      return;
+    }
     reportCrash(error, 'page', info.componentStack ?? undefined);
-    // An older version asking for a piece of the app a newer deploy replaced: get the new version once, by itself.
-    if (isMissingPieceError(error) && recoverFromMissingPiece()) this.setState({ updating: true });
   }
 
   componentDidUpdate(previous: Props) {

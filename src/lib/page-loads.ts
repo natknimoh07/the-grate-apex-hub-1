@@ -115,7 +115,8 @@ export function installPageLoadWatch() {
       setTimeout(update, SLOW_AFTER_MS + 20),
     ];
     let settled = false;
-    const first = Promise.resolve().then(() => load(path));
+    // A download that fails outright (a dropped connection, a file a deploy just replaced) is tried once more, like a stalled one.
+    const first = Promise.resolve().then(() => load(path)).catch(() => downloadAgain(path));
     const second = new Promise<void>((resolve, reject) => {
       timers.push(setTimeout(() => {
         if (!settled) downloadAgain(path).then(resolve, reject);
