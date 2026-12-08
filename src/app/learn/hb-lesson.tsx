@@ -155,6 +155,15 @@ function LegacyLessonScreen() {
   const chosenCount = countOptions.some((option) => option.value === practiceCount) && practiceCount !== 'all' ? Number(practiceCount) : undefined;
   const practiceHref = course ? routes.legacyPractice({ course: course.id, lesson: meta.id, lessonCount: chosenCount }) : routes.learn();
   const practiceTotal = chosenCount ?? questions;
+  const showCountPicker = questions > 10 && Boolean(course) && !savedPractice;
+  const startPractice = () => router.push(savedPractice ? resumeHref(savedPractice) : practiceHref);
+  const practiceLabel = savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : `Practice · ${practiceTotal} question${practiceTotal === 1 ? '' : 's'}`;
+  const countPicker = (
+    <View style={styles.countPicker}>
+      <Text style={styles.finishedText}>How many practice questions do you want to answer?</Text>
+      <SegmentedControl label="Number of practice questions" options={countOptions} value={countOptions.some((option) => option.value === practiceCount) ? practiceCount : 'all'} onChange={setPracticeCount} />
+    </View>
+  );
 
   const outline = (
     <>
@@ -183,14 +192,9 @@ function LegacyLessonScreen() {
       <Text style={styles.finishedEmoji}>🎉</Text>
       <Text style={styles.finishedTitle}>Lesson completed</Text>
       <Text style={styles.finishedText}>{finished.xp > 0 ? `+${finished.xp} XP · +${LESSON_COINS} Apex Coins · ${meta.title}` : `${meta.title} — already completed earlier.`}</Text>
-      {questions > 10 && course && !savedPractice ? (
-        <View style={styles.countPicker}>
-          <Text style={styles.finishedText}>How many practice questions do you want to answer?</Text>
-          <SegmentedControl label="Number of practice questions" options={countOptions} value={countOptions.some((option) => option.value === practiceCount) ? practiceCount : 'all'} onChange={setPracticeCount} />
-        </View>
-      ) : null}
+      {showCountPicker ? countPicker : null}
       <View style={styles.finishedActions}>
-        {questions > 0 && course ? <Button label={savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : `Practice · ${practiceTotal} question${practiceTotal === 1 ? '' : 's'}`} onPress={() => router.push(savedPractice ? resumeHref(savedPractice) : practiceHref)} /> : null}
+        {questions > 0 && course ? <Button label={practiceLabel} onPress={startPractice} /> : null}
         {meta.subject ? <Button label="Learn by answering" variant="secondary" onPress={() => router.push(routes.lesson(meta.id, { layer: 'learn' }))} /> : null}
         <Button label="Back to the course" variant="secondary" onPress={() => router.push(course ? routes.legacyCourse(course.id) : routes.learn())} />
       </View>
@@ -226,7 +230,15 @@ function LegacyLessonScreen() {
     ...(questions > 0 && course ? [{ id: 'practice' as const, label: `Practice (${questions})`, icon: 'edit' as const }] : []),
   ];
   const panel =
-    tab === 'cards' ? <FlashcardsPanel cards={cards} aiLesson={aiLesson} />
+    tab === 'practice' ? (
+      <Card style={styles.practicePanel}>
+        <Text style={styles.finishedTitle}>Practice this lesson</Text>
+        <Text style={styles.finishedText}>{questions} questions from the bank are ready for this lesson.</Text>
+        {countPicker}
+        <Button label={practiceLabel} onPress={startPractice} />
+      </Card>
+    )
+    : tab === 'cards' ? <FlashcardsPanel cards={cards} aiLesson={aiLesson} />
     : tab === 'glossary' ? <GlossaryPanel glossary={glossary} />
     : tab === 'ask' && aiLesson ? <AskAiPanel lesson={aiLesson} />
     : tab === 'aicards' && aiLesson ? <AiFlashcardsPanel lesson={aiLesson} />
@@ -268,8 +280,9 @@ function LegacyLessonScreen() {
       {/* The Apex Explained video that matches this lesson, if there is one. */}
       <LessonVideoCard lessonId={meta.id} />
       <LessonToolTabs tabs={tabs} active={tab} onChange={(next) => {
-        if (next === 'practice') {
-          if (course) router.push(savedPractice ? resumeHref(savedPractice) : routes.legacyPractice({ course: course.id, lesson: meta.id }));
+        // Nothing to choose (10 questions or fewer, or an unfinished practice to resume): go straight in.
+        if (next === 'practice' && !showCountPicker) {
+          if (course) startPractice();
           return;
         }
         setTab(next);
@@ -401,6 +414,7 @@ function createStyles(colors: ThemeColors) {
     finishedEmoji: { fontSize: 44 },
     finishedTitle: { ...Type.title2, color: colors.text },
     finishedText: { fontSize: 15, color: colors.textSecondary, textAlign: 'center' },
+    practicePanel: { alignItems: 'center', gap: 12, padding: 22 },
     countPicker: { alignSelf: 'stretch', gap: 8, marginTop: 4 },
     finishedActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginTop: 6 },
     aids: { gap: 14, marginTop: 22, alignSelf: 'stretch' },
