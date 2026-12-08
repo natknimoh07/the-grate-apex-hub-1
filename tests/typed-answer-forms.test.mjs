@@ -143,3 +143,14 @@ it('typed answers accept other correct ways of saying it (owner, 2026-11-04)', a
   no('1 or 2 seconds', ['1', '2 seconds']);
   no('Mitochondria', ['it is the nucleus']);
 });
+
+describe('answers that are only a symbol (reports 2026-12-06/07)', () => {
+  it('accepts the symbol typed, with spaces, or its name', () => {
+    assert.ok(typedAnswerMatches('$', ['$']));
+    assert.ok(typedAnswerMatches(' ^ ', ['^']));
+    assert.ok(typedAnswerMatches('&', ['&']));
+    assert.ok(typedAnswerMatches('Ampersand', ['&']));
+    assert.ok(!typedAnswerMatches('#', ['&']));
+    assert.ok(!typedAnswerMatches('$', ['&']));
+  });
+});

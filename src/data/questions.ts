@@ -193,7 +193,26 @@ export function aiAcceptedReason(questionId: string, typed: unknown): string | n
 // "It is the mitochondria", "The answer is ATP" → the answer itself (owner, 2026-11-04).
 const ANSWER_LEAD = /^\s*(?:the\s+answer\s+is|answer\s*[:=-]|it\s+is|it's|its|this\s+is|that\s+is|they\s+are|these\s+are|is|are)\s+/i;
 
+// Answers that are only a symbol ("$", "^", "&") have no letters, so the usual comparison (which keeps letters and digits)
+// reduced them to nothing and no typed answer could match (reported 2026-12-06/07: "my answer is the same as the key").
+const SYMBOL_NAMES: Record<string, string[]> = {
+  '&': ['ampersand', 'and sign'],
+  '$': ['dollar', 'dollar sign', 'dollar symbol'],
+  '^': ['caret', 'carat', 'circumflex'],
+};
+
+function symbolAnswerMatches(input: string, accept: string[]) {
+  const typed = input.replace(/\s+/g, '').toLowerCase();
+  const typedName = input.trim().toLowerCase().replace(/\s+/g, ' ');
+  return accept.some((option) => {
+    const symbol = option.replace(/\s+/g, '');
+    if (!symbol || normalizeAnswer(symbol)) return false;
+    return typed === symbol.toLowerCase() || (SYMBOL_NAMES[symbol] ?? []).includes(typedName);
+  });
+}
+
 export function typedAnswerMatches(input: string, accept: string[]) {
+  if (symbolAnswerMatches(input, accept)) return true;
   const bare = input.replace(ANSWER_LEAD, '');
   if (bare !== input && bare.trim() && typedAnswerMatchesExactly(bare, accept)) return true;
   return typedAnswerMatchesExactly(input, accept);

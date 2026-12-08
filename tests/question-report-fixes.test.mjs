@@ -351,3 +351,32 @@ describe('bmc questions that pointed at structures the app does not have', () =>
     assert.match(byId('5e2fza').q, /\(CH₃\)₂CHCH₂COOH/);
   });
 });
+
+describe('reports 2026-12-06 to 2026-12-07', () => {
+  const bank = (course) => JSON.parse(readFileSync(`public/curriculum/${course}.json`, 'utf8')).sets.flatMap((set) => set.questions);
+  const find = (course, id) => bank(course).find((item) => item.id === id);
+  it('carbon-halogen bond strength is F > Cl > Br > I', () => {
+    const q = find('bmc', '17ebz5i');
+    assert.equal(q.o[q.a], 'R-F > R-Cl > R-Br > R-I');
+  });
+  it('only 1-chlorophenol is an incorrect phenol name', () => {
+    const q = find('bmc', 'd1pgi4');
+    assert.equal(q.o[q.a], '1-Chlorophenol');
+  });
+  it('only the thiol statement is true (glycerin is a triol, MTBE an ether)', () => {
+    const q = find('bmc', '15q02rf');
+    assert.equal(q.o[q.a], 'Only one of the statements is true');
+  });
+  it('the adverb question names the word it asks about; the graph question without graphs is gone', () => {
+    assert.match(find('commskills', 'xs50u0').q, /"beautifully"/);
+    assert.equal(find('algebra', '1kt9jd0'), undefined);
+  });
+  it('the enterohepatic question says what circulates', () => {
+    assert.match(find('hb2-physiology', '3d6c97').q, /recycling of which/);
+  });
+  it('GI questions: jaundice wording, the AI-chat note statement is out of the bank', () => {
+    const t9 = readFileSync('src/data/topics/gastrointestinal-physiology/lesson-questions-9.ts', 'utf8');
+    assert.match(t9, /At what blood bilirubin concentration does jaundice/);
+    assert.doesNotMatch(readFileSync('src/data/topics/gastrointestinal-physiology/lesson-questions-7.ts', 'utf8'), /'s7-2-15'/);
+  });
+});

@@ -208,6 +208,8 @@ const ORDER_WORDS = /\b(all|none|both|neither) of the (above|following)|^all the
 
 // Other ways of writing a correct typed answer that learners reported (by question id).
 const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
+  // Reported 2026-12-07: "should have been accepted" (the cells are the ICC / cells of Cajal).
+  'gastrointestinal-physiology:q7-03': ['ICC', 'ICCs', 'cells of Cajal', 'cell of Cajal', 'interstitial cells', 'interstitial cell of Cajal', 'interstitial cells of cajal (ICC)', 'pacemaker cells of Cajal'],
   // Reported 2026-11-25: "should have been accepted".
   'free-radicals-and-oxygen-toxicity:s1-4-1': ['reperfusion', 'on reperfusion', 'during reperfusion', 'after reperfusion', 'when reperfusion occurs', 'when blood returns', 'when blood flow is restored', 'when the blood returns', 'when circulation returns', 'when blood flow returns (reperfusion)'],
   'free-radicals-and-oxygen-toxicity:q1-17': ['short', 'very short half-lives', 'very short half-life', 'a very short half-life', 'short half-lives', 'short half-life', 'extremely short'],
