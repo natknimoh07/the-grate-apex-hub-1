@@ -154,10 +154,10 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
     setBusy(true);
     setError(null);
     try {
-      const response = await fetch(`${API_BASE}/api/past-question-submission`, {
+      const response = await fetch(`${API_BASE}/api/question-report`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
-        body: JSON.stringify({ prompt, options }),
+        body: JSON.stringify({ kind: 'past-question', prompt, options }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'Could not send your contribution.');

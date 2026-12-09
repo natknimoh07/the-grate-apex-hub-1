@@ -60,9 +60,10 @@ export default async function handler(req, res) {
   if (req.headers['content-length'] && Number(req.headers['content-length']) > 16_384) {
     return res.status(413).json({ error: 'Report is too large.' });
   }
-  if (!process.env.RESEND_API_KEY && !process.env.RESEND_KEY && !process.env.FORMSPREE_FORM_ID) return res.status(503).json({ error: 'Email notifications are not configured.' });
   const body = typeof req.body === 'string' ? safeJson(req.body) : req.body;
   if (!body || typeof body !== 'object' || Array.isArray(body)) return res.status(400).json({ error: 'Invalid report.' });
+  if (!process.env.RESEND_API_KEY && !process.env.RESEND_KEY && !process.env.FORMSPREE_FORM_ID) return res.status(503).json({ error: 'Email notifications are not configured.' });
+  if (body.kind === 'past-question') return await submitPastQuestion(uid, body, res);
   const questionId = clean(body?.questionId, 300);
   const prompt = clean(body?.prompt, 600);
   const reason = clean(body?.reason, 40);
@@ -92,6 +93,20 @@ export default async function handler(req, res) {
   if (await sendWithResend(subject, details)) return res.status(200).json({ sent: true, via: 'resend' });
   if (await sendWithFormspree(subject, details, { questionId, reason })) return res.status(200).json({ sent: true, via: 'formspree' });
   return res.status(502).json({ error: 'The report email could not be sent.' });
+}
+
+async function submitPastQuestion(uid, body, res) {
+  const prompt = clean(body.prompt, 1200);
+  const options = Array.isArray(body.options) ? body.options.slice(0, 4).map((option) => clean(option, 500)) : [];
+  if (!prompt || options.length !== 4 || options.some((option) => !option)) {
+    return res.status(400).json({ error: 'Enter a question and four options.' });
+  }
+  if (tooSoon(uid)) return res.status(429).json({ error: 'Please wait before sending another contribution.' });
+  const details = [`Question:\n${prompt}`, ...options.map((option, index) => `Option ${String.fromCharCode(65 + index)}: ${option}`), `Learner account: ${uid}`].join('\n\n');
+  const subject = 'Past question contribution — GRATEAPEX';
+  if (await sendWithResend(subject, details)) return res.status(200).json({ sent: true, via: 'resend' });
+  if (await sendWithFormspree(subject, details, { kind: 'past-question' })) return res.status(200).json({ sent: true, via: 'formspree' });
+  return res.status(502).json({ error: 'The contribution email could not be sent.' });
 }
 
 async function sendWithResend(subject, details) {
