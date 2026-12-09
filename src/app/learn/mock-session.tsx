@@ -9,7 +9,8 @@ import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { submitQuiz } from '@/data/learning/actions';
-import { claimQuizDraft, getQuizDraft, saveQuizDraft, type QuizDraft } from '@/data/quiz-drafts';
+import type { QuizDraft } from '@/data/quiz-drafts';
+import { claimScheduledMockAttempt, getScheduledMockAttempt, saveScheduledMockAttempt, submitScheduledMockAttempt } from '@/data/scheduled-mock-api';
 import { mockAttemptKey, mockWindowState, SCHEDULED_MOCKS } from '@/data/mock-exams/scheduled-mocks';
 import { routes } from '@/lib/routes';
 import { useThemedStyles } from '@/hooks/use-theme';
@@ -53,7 +54,7 @@ export default function MockSessionScreen() {
   useEffect(() => {
     if (!mock) { setLoading(false); return; }
     let live = true;
-    getQuizDraft(mockAttemptKey(mock.id)).then((draft) => {
+    getScheduledMockAttempt(mock.id).then((draft) => {
       if (!live) return;
       setSaved(draft);
       if (draft?.mockEvent?.status === 'started') {
@@ -79,9 +80,9 @@ export default function MockSessionScreen() {
       savedAt: at, mockEvent: { status: 'started', startedAt: at },
     };
     try {
-      const claimed = await claimQuizDraft(next);
+      const claimed = await claimScheduledMockAttempt(next);
       if (!claimed) {
-        const existing = await getQuizDraft(next.key).catch(() => null);
+        const existing = await getScheduledMockAttempt(mock.id).catch(() => null);
         setSaved(existing);
         if (existing?.mockEvent?.status === 'started') {
           setStartedAt(existing.mockEvent.startedAt);
@@ -91,7 +92,7 @@ export default function MockSessionScreen() {
         setStarting(false);
         return;
       }
-      setSaved(next); setStartedAt(at);
+      setSaved(claimed); setStartedAt(claimed.mockEvent!.startedAt);
       setProgress({ index: 0, answers: {}, checked: [], skipped: [], recorded: [], timedOut: [], elapsed: 0, confidence: {} });
     } catch (problem) {
       console.warn('Could not reserve scheduled mock:', problem);
@@ -106,7 +107,7 @@ export default function MockSessionScreen() {
     const elapsed = Math.floor((Date.now() - saved.mockEvent.startedAt) / 1000);
     const draft: QuizDraft = { ...saved, ...next, elapsed, savedAt: Date.now(), mockEvent: saved.mockEvent };
     setSaved(draft);
-    saveQueue.current = saveQueue.current.then(() => saveQuizDraft(draft)).catch((problem) => {
+    saveQueue.current = saveQueue.current.then(() => saveScheduledMockAttempt(draft)).catch((problem) => {
       console.warn('Could not save mock progress:', problem);
     });
   }
@@ -123,7 +124,7 @@ export default function MockSessionScreen() {
         feedbackMode: 'timed', practice: true,
       });
       const done: QuizDraft = { ...saved, answers: result.answers, elapsed: result.timeSeconds, savedAt: Date.now(), mockEvent: { status: 'submitted', startedAt: saved.mockEvent.startedAt, attemptId: outcome.attempt.id, score: outcome.attempt.score } };
-      await saveQuizDraft(done);
+      await submitScheduledMockAttempt(done);
       setSaved(done);
       allowNavigation.current = true;
       router.replace(routes.results(outcome.attempt.id));

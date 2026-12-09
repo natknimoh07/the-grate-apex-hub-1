@@ -13,6 +13,7 @@ import { restAdmin } from './_admin-rest.mjs';
 import { serviceAccount } from './_admin.mjs';
 import { handleLiveQuiz } from './_live-quiz.mjs';
 import { activateAppDataFallback, appDataRoute, appLeagueEntry, saveAppLeagueRow } from './_app-data.mjs';
+import { handleScheduledMock } from './_scheduled-mock.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -130,6 +131,8 @@ export default async function handler(req, res) {
   const liveQuizBackupAdmin = liveQuizBackupAccount ? restAdmin(liveQuizBackupAccount) : null;
   const appDataBackupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
   const appDataBackupAdmin = appDataBackupAccount ? restAdmin(appDataBackupAccount) : null;
+  const scheduledMockAccount = serviceAccount('GRATE_APEX_4_SERVICE_ACCOUNT');
+  const scheduledMockAdmin = scheduledMockAccount ? restAdmin(scheduledMockAccount) : null;
 
   let body = req.body ?? {};
   if (typeof body === 'string') {
@@ -163,6 +166,25 @@ export default async function handler(req, res) {
       console.error('App-data sign-in token failed:', error);
       return res.status(503).json({ error: 'The learning-data backup could not be reached yet.' });
     }
+  }
+
+  // Scheduled mocks use their own Firebase Auth/Firestore project. The token is
+  // minted only after the learner's main Grate Apex sign-in was verified above.
+  if (body.action === 'grate-apex-4-client-token') {
+    if (!scheduledMockAdmin) {
+      return res.status(503).json({ error: 'The scheduled-mock Firebase project is not connected on the server yet.', code: 'mock-project-not-configured' });
+    }
+    try {
+      return res.status(200).json({ customToken: await scheduledMockAdmin.auth.createCustomToken(uid) });
+    } catch (error) {
+      console.error('Scheduled-mock sign-in token failed:', error);
+      return res.status(503).json({ error: 'The scheduled-mock Firebase project could not sign you in.' });
+    }
+  }
+
+  if (body.action === 'scheduled-mock') {
+    const result = await handleScheduledMock({ admin: scheduledMockAdmin, uid, body });
+    return res.status(result.status).json(result.body);
   }
 
   if (body.action === 'activate-app-data-fallback') {
