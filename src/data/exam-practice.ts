@@ -6,12 +6,13 @@ import { useEffect, useState } from 'react';
 import { getQuestion, getTopicQuestions, publishedTopics } from '@/data/curriculum';
 import type { ExamSettings } from '@/data/exam-practice-rules';
 import { weakestQuestionIds, localDay } from '@/data/learning/weakest';
+import { PAPER_MOCKS, pickPaperMock } from '@/data/paper-mock-rules';
 import { ensureDrillQuestions } from '@/data/anatomy-drills';
 import { hb1MicroSpotterQuestions } from '@/data/hb1-micro-spotter';
 import type { MemoryModel } from '@/data/learning/memory';
 import type { SubjectId } from '@/data/lesson-types';
 import { pastCourseForSubject } from '@/data/past-question-topics';
-import { allPastQuestions, loadPastQuestions, pastCourseOf } from '@/data/past-questions';
+import { allPastQuestions, loadPastQuestions, pastCourseOf, pastQuestionsFor } from '@/data/past-questions';
 import type { Question } from '@/data/questions';
 
 export * from '@/data/exam-practice-rules';
@@ -39,6 +40,15 @@ export function examBanks(exam: ExamSettings | null): string[] {
 
 /** A mock exam's pool: every past question of the course (once). */
 export const mockPool = (bank: string): Question[] => allPastQuestions(bank);
+
+/** The mock before a timetabled paper: 65 past and 35 app questions from its topics. */
+export function paperMockQuestions(paperId: string, seed: string): Question[] {
+  const mock = PAPER_MOCKS[paperId];
+  if (!mock) return [];
+  const past = mock.topics.map((topic) => pastQuestionsFor(mock.bank, topic));
+  const app = mock.topics.map((topic) => getTopicQuestions(topic).filter((question) => question.usage !== 'learn' && !question.past));
+  return pickPaperMock(past, app, seed);
+}
 
 /**
  * A spotter's stations: questions asked on a picture — the lecture diagrams'
