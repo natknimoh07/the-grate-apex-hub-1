@@ -93,8 +93,9 @@ export default function MockSessionScreen() {
       }
       setSaved(next); setStartedAt(at);
       setProgress({ index: 0, answers: {}, checked: [], skipped: [], recorded: [], timedOut: [], elapsed: 0, confidence: {} });
-    } catch {
-      setError('We could not reserve your attempt. Check your connection and try again.');
+    } catch (problem) {
+      console.warn('Could not reserve scheduled mock:', problem);
+      setError(reservationErrorMessage(problem));
     }
     setStarting(false);
   }
@@ -180,6 +181,25 @@ export default function MockSessionScreen() {
       header={<View style={styles.header}><Text style={styles.title}>{mock.title}</Text><Text style={styles.muted}>KNUST-style online exam practice · answers at the end</Text>{error ? <Text style={styles.error}>{error}</Text> : null}</View>}
     />
   );
+}
+
+function reservationErrorMessage(problem: unknown) {
+  const error = problem as { code?: unknown; message?: unknown } | null;
+  const code = String(error?.code ?? '').toLowerCase();
+  if (code.includes('permission-denied')) {
+    return 'The mock could not be reserved because the database rejected the request. Please send this message to the app administrator.';
+  }
+  if (code.includes('unauthenticated')) {
+    return 'Your sign-in expired before the attempt could be reserved. Sign in again, then retry.';
+  }
+  if (code.includes('resource-exhausted') || /quota exceeded|resource_exhausted|429/i.test(String(error?.message ?? ''))) {
+    return 'The learning database has reached its current quota, so it could not reserve your attempt. Please try again later.';
+  }
+  if (code.includes('unavailable') || code.includes('deadline-exceeded')) {
+    return 'The learning database is not responding yet. Your internet may be working; wait a moment and retry.';
+  }
+  const detail = code || (typeof error?.message === 'string' ? error.message : 'unknown error');
+  return `We could not reserve your attempt (${detail}). Please retry or send this message to the app administrator.`;
 }
 
 function createStyles(colors: ThemeColors) {

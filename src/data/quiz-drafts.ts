@@ -91,14 +91,22 @@ export async function claimQuizDraft(input: Omit<QuizDraft, 'savedAt'>): Promise
   if (data.length > MAX_DATA) throw new Error('This quiz is too long to save.');
   let store = await activeLearningStorage();
   const id = encodeURIComponent(draft.key);
-  const ref = draftRef(store, owner, draft.key);
   const fields = { lessonId: draft.lessonId, title: draft.title.slice(0, 200), data };
-  const claimed = await runTransaction(store.database, async (transaction) => {
+  const claim = (target: typeof store) => runTransaction(target.database, async (transaction) => {
+    const ref = draftRef(target, owner, draft.key);
     const existing = await transaction.get(ref);
     if (existing.exists()) return false;
     transaction.set(ref, { ...fields, savedAt: serverTimestamp() });
     return true;
   });
+  let claimed: boolean;
+  try {
+    claimed = await claim(store);
+  } catch (problem) {
+    const retried = await retryLearningOperationOnQuota(store, problem, claim);
+    store = retried.store;
+    claimed = retried.result;
+  }
   if (claimed && store.route !== 'grate-apex-3') {
     void mirrorLearningRecords(owner, 'quizDrafts', [{ id, data: fields }], true);
   }
