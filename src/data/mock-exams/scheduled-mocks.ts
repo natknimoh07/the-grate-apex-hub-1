@@ -1,4 +1,5 @@
 import { HB1_ALGEBRA_MOCK_30, HB1_GENETICS_PREVIEW_10 } from '@/data/mock-exams/hb1-batch-1';
+import { HB1_COMMSKILLS_MOCK_80 } from '@/data/mock-exams/commskills-mock-80';
 import type { Question } from '@/data/questions';
 
 export type ScheduledMock = {
@@ -31,6 +32,16 @@ export const SCHEDULED_MOCKS: readonly ScheduledMock[] = [
     closesAt: Date.UTC(2026, 11, 10, 17, 0) + 12 * 60 * 60 * 1000,
     seconds: 60 * 60,
     questions: HB1_ALGEBRA_MOCK_30,
+    preview: false,
+  },
+  {
+    id: 'commskills-2026-12-09',
+    title: 'Communication Skills mock',
+    course: 'Communication Skills',
+    opensAt: Date.UTC(2026, 11, 9, 19, 0),
+    closesAt: Date.UTC(2026, 11, 9, 19, 0) + 36 * 60 * 60 * 1000,
+    seconds: 60 * 60,
+    questions: HB1_COMMSKILLS_MOCK_80,
     preview: false,
   },
 ];
