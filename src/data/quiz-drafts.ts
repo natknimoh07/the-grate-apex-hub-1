@@ -99,13 +99,20 @@ export async function claimQuizDraft(input: Omit<QuizDraft, 'savedAt'>): Promise
     transaction.set(ref, { ...fields, savedAt: serverTimestamp() });
     return true;
   });
-  let claimed: boolean;
-  try {
-    claimed = await claim(store);
-  } catch (problem) {
-    const retried = await retryLearningOperationOnQuota(store, problem, claim);
-    store = retried.store;
-    claimed = retried.result;
+  let claimed = false;
+  let finished = false;
+  while (!finished) {
+    try {
+      claimed = await claim(store);
+      finished = true;
+    } catch (problem) {
+      const previousRoute = store.route;
+      // Advance through main -> Live -> GrAte Apex 3 in one start action. The
+      // transaction only failed, so retrying it on the next project is safe.
+      const retried = await retryLearningOperationOnQuota(store, problem, async (next) => next);
+      store = retried.result;
+      if (store.route === previousRoute) throw problem;
+    }
   }
   if (claimed && store.route !== 'grate-apex-3') {
     void mirrorLearningRecords(owner, 'quizDrafts', [{ id, data: fields }], true);
