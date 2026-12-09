@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Platform, Share, StyleSheet, View } from 'react-native';
+import { Alert, Platform, Share, StyleSheet, TextInput, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { Avatar } from '@/components/ui/avatar';
@@ -24,6 +24,8 @@ import { addPostComment, deletePostComment, createCommunityPost, createPollPost,
 import { personName, type SocialPerson, useSocial } from '@/data/social';
 import { useDisplayName } from '@/data/user';
 import { useAuth } from '@/hooks/use-auth';
+import { auth } from '@/lib/firebase';
+import { API_BASE } from '@/lib/live-site';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { MentionInput } from '@/components/social/mention-input';
 import { PostDetail, type PostComment } from '@/components/social/post-detail';
@@ -53,6 +55,9 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   const [visibility, setVisibility] = useState<'everyone' | 'friends'>('everyone');
   // Polls (data/polls.ts): written in their own sheet, posted to the feed.
   const [pollOpen, setPollOpen] = useState(false);
+  const [questionOpen, setQuestionOpen] = useState(false);
+  const [questionDraft, setQuestionDraft] = useState('');
+  const [questionOptions, setQuestionOptions] = useState(['', '', '', '']);
   const [selectedPost, setSelectedPost] = useState<CommunityPost | null>(null);
   const [comments, setComments] = useState<PostComment[]>([]);
   const [commentDraft, setCommentDraft] = useState('');
@@ -136,6 +141,31 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
       setNotice(resharedPostId ? 'Reposted to your feed.' : visibility === 'friends' ? 'Your post is live for your friends.' : 'Your post is live for everyone.');
       await refresh();
     } catch (caught) { setError(getErrorMessage(caught, 'Could not publish this post.')); }
+    finally { setBusy(false); }
+  }
+
+  async function submitPastQuestion() {
+    if (busy) return;
+    const prompt = questionDraft.trim();
+    const options = questionOptions.map((option) => option.trim());
+    if (!prompt || options.some((option) => !option)) { setError('Enter the question and all four options.'); return; }
+    const token = await auth.currentUser?.getIdToken();
+    if (!token) { setError('Sign in to contribute a past question.'); return; }
+    setBusy(true);
+    setError(null);
+    try {
+      const response = await fetch(`${API_BASE}/api/past-question-submission`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+        body: JSON.stringify({ prompt, options }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || 'Could not send your contribution.');
+      setQuestionOpen(false);
+      setQuestionDraft('');
+      setQuestionOptions(['', '', '', '']);
+      setNotice('Thanks for contributing a past question!');
+    } catch (caught) { setError(getErrorMessage(caught, 'Could not send your contribution.')); }
     finally { setBusy(false); }
   }
 
@@ -285,6 +315,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
           <Button label="Write a post" variant="secondary" size="sm" onPress={() => setComposeOpen(true)} />
           <Button label="Add photos or video" variant="ghost" size="sm" icon={<Icon name="image" size={16} color={colors.primaryText} />} onPress={() => { setComposeOpen(true); void chooseMedia(); }} />
           <Button label="Create a poll" variant="ghost" size="sm" icon={<Icon name="chart" size={16} color={colors.primaryText} />} onPress={() => setPollOpen(true)} />
+          <Button label="Contribute a past question" variant="ghost" size="sm" onPress={() => setQuestionOpen(true)} />
         </View>
       </Card> : null}
       <PollComposer
@@ -345,6 +376,13 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
             <Button label={media.length ? `Add more (${media.length}/3)` : 'Choose photos or video'} variant="secondary" size="sm" onPress={() => void chooseMedia()} />
             <Button label="Publish" size="sm" onPress={() => void publish()} loading={busy} disabled={(!draft.trim() && !media.length && !voice) || busy} />
           </View>
+        </View>
+      </Sheet>
+      <Sheet visible={questionOpen} onClose={() => setQuestionOpen(false)} title="Contribute a past question" subtitle="Help build GRATEAPEX’s question bank for future learners.">
+        <View style={styles.composeSheet}>
+          <TextInput value={questionDraft} onChangeText={setQuestionDraft} multiline maxLength={1200} placeholder="Type the question" placeholderTextColor={colors.textTertiary} style={[styles.postInput, styles.questionInput]} accessibilityLabel="Past question" />
+          {questionOptions.map((option, index) => <TextInput key={index} value={option} onChangeText={(value) => setQuestionOptions((all) => all.map((item, at) => at === index ? value : item))} maxLength={500} placeholder={`Option ${String.fromCharCode(65 + index)}`} placeholderTextColor={colors.textTertiary} style={[styles.postInput, styles.questionOption]} accessibilityLabel={`Option ${String.fromCharCode(65 + index)}`} />)}
+          <View style={styles.actions}><Button label="Send contribution" size="sm" onPress={() => void submitPastQuestion()} loading={busy} disabled={busy || !questionDraft.trim() || questionOptions.some((option) => !option.trim())} /></View>
         </View>
       </Sheet>
       <PostDetail
@@ -500,6 +538,8 @@ function createStyles(colors: ThemeColors) {
     railAction: { minWidth: 48, minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingVertical: 3 },
     action: { flex: 1, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', minHeight: 42, paddingVertical: 8 },
     composeSheet: { gap: 12 },
+    questionInput: { minHeight: 96, textAlignVertical: 'top' },
+    questionOption: { minHeight: 44 },
     audienceSelector: { gap: 6, paddingVertical: 2 },
     audienceLabel: { ...Type.caption, color: colors.textSecondary, fontWeight: '600' },
     audiencePills: { flexDirection: 'row', gap: 8 },
