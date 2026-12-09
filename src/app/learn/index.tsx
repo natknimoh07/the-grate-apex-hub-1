@@ -400,6 +400,7 @@ export default function LearnScreen() {
     { id: 'custom', icon: 'edit', title: 'Custom quiz', detail: 'Choose the lessons, how many questions, a timer and when you see the answers.', onPress: () => router.push(routes.customQuizBuilder()) },
     { id: 'starred', icon: 'star', title: 'Starred questions', detail: 'Questions you starred while practising, to go over again.', onPress: () => router.push('/learn/starred' as never) },
     { id: 'past', icon: 'book', title: 'Apex High Yield', detail: 'Real past papers and predicted papers, sat like the exam.', onPress: () => router.push('/learn/past-questions' as never) },
+    { id: 'scheduled-mocks', icon: 'timer', title: 'Scheduled mock exams', detail: 'Timed one-attempt mocks with set opening times.', onPress: () => router.push(routes.scheduledMocks()) },
     { id: 'planner', icon: 'calendar', title: 'Timetable and plans', detail: 'Your weekly calendar, and a lesson path for your goals.', onPress: () => router.push('/learn/planner' as never) },
     { id: 'mock', icon: 'achievement', title: 'Mock exam', detail: 'A timed paper from the past papers, marked by topic so you know what to revise.', onPress: () => router.push(routes.mockExamBuilder()) },
     { id: 'spotter', icon: 'image', title: 'Spotter', detail: 'Timed picture stations, like a practical: name what is marked, then move on.', onPress: () => router.push(routes.spotterBuilder()) },

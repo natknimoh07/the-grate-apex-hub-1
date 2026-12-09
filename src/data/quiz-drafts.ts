@@ -1,5 +1,5 @@
 import { onAuthStateChanged } from 'firebase/auth';
-import { deleteDoc, getDoc, getDocFromCache, onSnapshot, serverTimestamp, setDoc } from 'firebase/firestore';
+import { deleteDoc, getDoc, getDocFromCache, onSnapshot, runTransaction, serverTimestamp, setDoc } from 'firebase/firestore';
 
 import { auth } from '@/lib/firebase';
 import { activateAppDataFailover, watchAppDataRoute } from '@/data/app-data-failover';
@@ -25,7 +25,9 @@ export type QuizDraft = {
   recorded: string[];
   timedOut: string[];
   elapsed?: number; // seconds already spent, so the timer carries on
+  confidence?: Record<string, 'sure' | 'guess'>;
   savedAt: number;
+  mockEvent?: { status: 'started' | 'submitted'; startedAt: number; attemptId?: string; score?: number };
 };
 
 const MAX_DATA = 300000;
@@ -79,6 +81,28 @@ export async function saveQuizDraft(input: Omit<QuizDraft, 'savedAt'>): Promise<
   const write = persist();
   const outcome = await Promise.race([write.then(() => 'saved' as const), wait(SERVER_WAIT_MS).then(() => 'queued' as const)]);
   if (outcome === 'queued') write.catch((problem: unknown) => console.warn('Could not save quiz progress:', problem));
+}
+
+/** Claims a one-attempt scheduled mock atomically, so two devices cannot both start it. */
+export async function claimQuizDraft(input: Omit<QuizDraft, 'savedAt'>): Promise<boolean> {
+  const owner = uid();
+  const draft: QuizDraft = { ...input, savedAt: Date.now() };
+  const data = JSON.stringify(draft);
+  if (data.length > MAX_DATA) throw new Error('This quiz is too long to save.');
+  let store = await activeLearningStorage();
+  const id = encodeURIComponent(draft.key);
+  const ref = draftRef(store, owner, draft.key);
+  const fields = { lessonId: draft.lessonId, title: draft.title.slice(0, 200), data };
+  const claimed = await runTransaction(store.database, async (transaction) => {
+    const existing = await transaction.get(ref);
+    if (existing.exists()) return false;
+    transaction.set(ref, { ...fields, savedAt: serverTimestamp() });
+    return true;
+  });
+  if (claimed && store.route !== 'grate-apex-3') {
+    void mirrorLearningRecords(owner, 'quizDrafts', [{ id, data: fields }], true);
+  }
+  return claimed;
 }
 
 const SERVER_WAIT_MS = 4000;

@@ -82,6 +82,8 @@ export function QuestionSession({
   showReasons = false,
   reviewNote = 'This concept comes back for review tomorrow.',
   submitLabel = 'Finish',
+  exitWarning,
+  exitRequest = 0,
   initial,
   onProgress,
   onSaveExit,
@@ -102,6 +104,10 @@ export function QuestionSession({
   showReasons?: boolean;
   reviewNote?: string | null;
   submitLabel?: string;
+  /** A final-attempt mock can use this to warn before submitting and leaving. */
+  exitWarning?: { title: string; body: string; confirmLabel: string };
+  /** External navigation (e.g. Android back) can raise this to open the warning. */
+  exitRequest?: number;
   /** Where to carry on from, when resuming a saved quiz. */
   initial?: SessionProgress;
   /** Called after every change, so the quiz can be saved as the learner goes. */
@@ -124,10 +130,12 @@ export function QuestionSession({
   const [timedOut, setTimedOut] = useState<Set<string>>(() => new Set(initial?.timedOut ?? []));
   const [confidence, setConfidence] = useState<Record<string, Confidence>>(() => initial?.confidence ?? {});
   const [confirming, setConfirming] = useState(false);
+  const [leaveConfirming, setLeaveConfirming] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [judging, setJudging] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  useEffect(() => { if (exitRequest > 0) setLeaveConfirming(true); }, [exitRequest]);
   const [startedAt] = useState(() => Date.now() - (initial?.elapsed ?? 0) * 1000);
   const [elapsed, setElapsed] = useState(initial?.elapsed ?? 0);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
@@ -362,6 +370,11 @@ export function QuestionSession({
     }
   }
 
+  function requestLeave() {
+    if (exitWarning) setLeaveConfirming(true);
+    else void saveAndExit();
+  }
+
   function resumeAnswering() {
     const firstOpen = items.findIndex((item) => !isAnswerComplete(item.question, answers[item.question.id]));
     setConfirming(false);
@@ -436,7 +449,7 @@ export function QuestionSession({
       <Text style={styles.navMeta}>{mode === 'instant' ? 'Instant feedback' : 'Feedback when you finish'}</Text>
       {isWeb && desktop ? <Text style={styles.keys}>Keys: 1–4 / A–D choose · Enter check/next · ← → move</Text> : null}
       <Button label={submitLabel} variant="secondary" onPress={requestFinish} disabled={submitting || leaving} loading={submitting} fullWidth />
-      {onSaveExit ? <Button label="Save & exit" variant="ghost" onPress={() => void saveAndExit()} disabled={submitting} loading={leaving} fullWidth /> : null}
+      {onSaveExit ? <Button label={exitWarning ? 'Leave mock' : 'Save & exit'} variant="ghost" onPress={requestLeave} disabled={submitting} loading={leaving} fullWidth /> : null}
     </Card>
   );
 
@@ -547,7 +560,7 @@ export function QuestionSession({
             <Button label={submitLabel} variant="ghost" onPress={requestFinish} disabled={submitting || leaving} style={styles.finishLink} />
           ) : null}
           {!desktop && onSaveExit ? (
-            <Button label="Save & exit" variant="ghost" onPress={() => void saveAndExit()} disabled={submitting} loading={leaving} style={styles.finishLink} />
+            <Button label={exitWarning ? 'Leave mock' : 'Save & exit'} variant="ghost" onPress={requestLeave} disabled={submitting} loading={leaving} style={styles.finishLink} />
           ) : null}
         </>
       ) : (
@@ -585,6 +598,18 @@ export function QuestionSession({
             <View style={styles.actionsWrap}>
               <Button label="Continue answering" variant="secondary" onPress={resumeAnswering} />
               <Button label="Submit anyway" onPress={() => void finish()} loading={submitting} />
+            </View>
+          </Card>
+        </View>
+      ) : null}
+      {leaveConfirming && exitWarning ? (
+        <View style={styles.overlay} accessibilityViewIsModal>
+          <Card style={styles.confirmCard}>
+            <Text style={styles.finishTitle}>{exitWarning.title}</Text>
+            <Text style={styles.finishText}>{exitWarning.body}</Text>
+            <View style={styles.actionsWrap}>
+              <Button label="Stay in the mock" variant="secondary" onPress={() => setLeaveConfirming(false)} />
+              <Button label={exitWarning.confirmLabel} onPress={() => { setLeaveConfirming(false); void saveAndExit(); }} loading={leaving} />
             </View>
           </Card>
         </View>
