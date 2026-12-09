@@ -18,6 +18,7 @@ import { setPendingXpReward } from '@/components/xp-toast';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { APEX } from '@/data/learning/apex';
 import { XP_RULES } from '@/data/learning/xp-rules';
+import { HB1_PAPER_MOCKS, PAPER_MOCK_MINUTES, pickHb1PaperMock } from '@/data/paper-mock-rules';
 import { bankHasAll, bankQuestions, buildPractice, legacyCourse, lessonQuestionTest, loadLegacyBank, loadLegacyLessonList, toQuestion } from '@/data/legacy-study';
 import { shuffleSeeded } from '@/data/legacy-questions';
 import { modeSettings, modeTitle, parsePracticeMode } from '@/data/practice-modes';
@@ -137,6 +138,11 @@ function LegacyPracticeAttempt() {
         // Only sorted questions have a topic (HB1 quizzes and practice tests have none).
         const seen = new Set<string>();
         source = all.filter((q) => q.tp === practice.topicId && !seen.has(q.id) && Boolean(seen.add(q.id)));
+      } else if (practice.kind === 'paper') {
+        // The mock before a timetabled paper: 65 past + 35 from the app, new mix each time.
+        const mock = HB1_PAPER_MOCKS[practice.paper];
+        if (!mock || mock.course !== course.id) return fail('There is no mock for this paper.');
+        source = pickHb1PaperMock(all, mock, seed) as typeof all;
       } else if (reviewIds) {
         // Spaced review of the original questions (data/legacy-review.ts).
         source = all.filter((q) => reviewIds.has(q.id));
@@ -480,6 +486,7 @@ function LegacyPracticeAttempt() {
         onModeChange={apex ? undefined : setMode}
         modeSwitchAnytime
         perQuestionSeconds={settings.seconds}
+        timeLimitSeconds={practice.kind === 'paper' ? PAPER_MOCK_MINUTES * 60 : undefined}
         attemptMode={apex ? 'apex' : 'practice'}
         sessionId={`hb:${seed}${reviewing ? `:r${reviewing.round}` : ''}`}
         seed={reviewing ? `${seed}:r${reviewing.round}` : seed}

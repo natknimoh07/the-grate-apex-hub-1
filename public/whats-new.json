@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-08-paper-mocks",
+      "date": "2026-12-08",
+      "title": "A mock before your paper (HB1 and HB2)",
+      "points": [
+        "Study now suggests a 100-question mock before each mid-sem paper, on the topics it covers.",
+        "65 past questions and 35 from the app, timed for an hour, answers at the end."
+      ]
+    },
+    {
       "id": "2026-12-08-practice-stamp-button",
       "date": "2026-12-08",
       "title": "Stamp a friend from practice",

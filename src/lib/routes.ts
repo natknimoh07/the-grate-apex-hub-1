@@ -60,13 +60,13 @@ export const routes = {
     valid(lessonId) ? (`/learn/hb-lesson${query({ lesson: lessonId, section, tab })}` as Href) : fallback('legacyLesson', '/learn'),
   legacyPractice: (options: {
     course: string; lesson?: string; lessonCount?: number; set?: string; pastTopic?: string; pastTopicCount?: number; apex?: boolean; review?: 'due' | 'missed';
-    exam?: boolean; mock?: number; drill?: boolean; prepost?: 'pre' | 'post';
+    exam?: boolean; mock?: number; paper?: string; drill?: boolean; prepost?: 'pre' | 'post';
     custom?: { lessons: string[]; sets: string[]; topics?: string[]; count: number; seconds?: number; feedback: 'instant' | 'submit' };
   }) =>
     valid(options.course)
       ? (`/learn/hb-practice${query({
           course: options.course, lesson: options.lesson, lcount: options.lessonCount || undefined, set: options.set, ptopic: options.pastTopic, pcount: options.pastTopicCount || undefined, apex: options.apex ? 1 : undefined, review: options.review,
-          exam: options.exam ? 1 : undefined, mock: options.mock, drill: options.drill ? 1 : undefined, prepost: options.prepost,
+          exam: options.exam ? 1 : undefined, mock: options.mock, paper: options.paper, drill: options.drill ? 1 : undefined, prepost: options.prepost,
           custom: options.custom ? 1 : undefined, lessons: options.custom?.lessons.join(',') || undefined, sets: options.custom?.sets.join(',') || undefined,
           ptopics: options.custom?.topics?.join(',') || undefined,
           count: options.custom?.count, seconds: options.custom?.seconds, feedback: options.custom ? options.custom.feedback : undefined,
