@@ -127,6 +127,8 @@ export const routes = {
   exam: (exam: ExamSettings, questionIds: string[] = []) =>
     `/learn/quiz${query({ ...examQuery(exam), practice: questionIds.join(',') || undefined, attempt: Date.now() })}` as Href,
   mockExamBuilder: () => '/learn/mock-exam' as Href,
+  scheduledMocks: () => '/learn/mocks' as Href,
+  scheduledMock: (mockId: string) => `/learn/mock-session${query({ mock: /^[a-z0-9-]+$/.test(mockId) ? mockId : undefined })}` as Href,
   spotterBuilder: () => '/learn/spotter' as Href,
   focusTimer: () => '/learn/focus' as Href,
   /** "Label a diagram": a lecture diagram to label (2026-10-28). */
