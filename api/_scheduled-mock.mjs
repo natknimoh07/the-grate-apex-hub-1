@@ -49,10 +49,16 @@ export async function handleScheduledMock({ admin, uid, body }) {
     }
 
     const existing = await ref.get();
-    if (!existing.exists || existing.data()?.mockEvent?.status !== 'started') {
+    if (!existing.exists) {
       return { status: 409, body: { error: 'This attempt has already been submitted or is no longer available.', code: 'mock-attempt-closed' } };
     }
     const current = existing.data();
+    if (mockAction === 'submit' && current.mockEvent?.status === 'submitted') {
+      return { status: 200, body: { saved: true, attempt: current } };
+    }
+    if (current.mockEvent?.status !== 'started') {
+      return { status: 409, body: { error: 'This attempt has already been submitted or is no longer available.', code: 'mock-attempt-closed' } };
+    }
     const startedAt = Number(current.mockEvent.startedAt);
     if (JSON.stringify(current.itemIds) !== JSON.stringify(incoming.itemIds)) {
       return { status: 409, body: { error: 'The questions in this attempt cannot be changed.', code: 'mock-content-changed' } };

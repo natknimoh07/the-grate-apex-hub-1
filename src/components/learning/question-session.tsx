@@ -74,6 +74,7 @@ export function QuestionSession({
   modeSwitchAnytime = false,
   perQuestionSeconds,
   timeLimitSeconds,
+  bestEffortAiOnSubmit = false,
   attemptMode,
   sessionId,
   seed,
@@ -96,6 +97,8 @@ export function QuestionSession({
   perQuestionSeconds?: number;
   /** A time limit for the whole paper (mock exams): when it runs out, the answers are submitted. */
   timeLimitSeconds?: number;
+  /** Continue submission if an optional AI typed-answer check is unavailable. */
+  bestEffortAiOnSubmit?: boolean;
   attemptMode: AttemptMode;
   sessionId: string;
   seed: string;
@@ -332,7 +335,16 @@ export function QuestionSession({
     setError(null);
     try {
       // Typed answers not yet checked (submit-at-the-end mode) are checked by the AI now.
-      await Promise.all(items.map(({ question: asked }) => (needsAiJudge(asked, answers[asked.id]) ? judgeAnswerWithAi(asked, answers[asked.id]) : null)));
+      await Promise.all(items.map(async ({ question: asked }) => {
+        if (!needsAiJudge(asked, answers[asked.id])) return;
+        if (!bestEffortAiOnSubmit) return judgeAnswerWithAi(asked, answers[asked.id]);
+        try {
+          await judgeAnswerWithAi(asked, answers[asked.id]);
+        } catch (problem) {
+          // A failed optional typed-answer check must not block a timed exam hand-in.
+          console.warn('Could not check a typed answer before submission:', problem);
+        }
+      }));
       await onSubmit({ answers, recordedIds: recorded, timeSeconds: secondsSince(startedAt), confidence });
     } catch (problem) {
       console.warn('Could not submit:', problem);

@@ -10,6 +10,9 @@ import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { submitQuiz } from '@/data/learning/actions';
 import type { QuizDraft } from '@/data/quiz-drafts';
+import { recordQuizAttempt, type QuizAttempt } from '@/data/quiz-history';
+import { isAnswerComplete, isAnswerCorrect } from '@/data/questions';
+import { createLearningRecordId } from '@/data/learning-sync';
 import { claimScheduledMockAttempt, getScheduledMockAttempt, saveScheduledMockAttempt, submitScheduledMockAttempt } from '@/data/scheduled-mock-api';
 import { mockAttemptKey, mockWindowState, SCHEDULED_MOCKS } from '@/data/mock-exams/scheduled-mocks';
 import { routes } from '@/lib/routes';
@@ -115,19 +118,42 @@ export default function MockSessionScreen() {
   async function submit(result: SessionResult) {
     if (!mock || !saved?.mockEvent || saved.mockEvent.status !== 'started') return;
     try {
-      await saveQueue.current;
-      const outcome = await submitQuiz({
-        kind: 'practice', mode: 'practice', sessionId: `scheduled-mock:${mock.id}:${saved.mockEvent.startedAt}`,
-        courseId: mock.id.startsWith('genetics') ? 'medgen' : 'algebra',
-        questions: mock.questions, answers: result.answers, recordedIds: result.recordedIds,
-        timeSeconds: Math.floor((Date.now() - saved.mockEvent.startedAt) / 1000),
-        feedbackMode: 'timed', practice: true,
-      });
-      const done: QuizDraft = { ...saved, answers: result.answers, elapsed: result.timeSeconds, savedAt: Date.now(), mockEvent: { status: 'submitted', startedAt: saved.mockEvent.startedAt, attemptId: outcome.attempt.id, score: outcome.attempt.score } };
-      await submitScheduledMockAttempt(done);
-      setSaved(done);
+      const attemptId = saved.mockEvent.attemptId ?? createLearningRecordId();
+      const submitting: QuizDraft = { ...saved, mockEvent: { ...saved.mockEvent, attemptId } };
+      setSaved(submitting);
+      const courseId = mock.id.startsWith('genetics') ? 'medgen' : mock.id.startsWith('commskills') ? 'commskills' : 'algebra';
+      let attempt: QuizAttempt;
+      try {
+        const outcome = await submitQuiz({
+          kind: 'practice', mode: 'practice', sessionId: `scheduled-mock:${mock.id}:${saved.mockEvent.startedAt}`,
+          attemptId, awardRewards: false, courseId,
+          questions: mock.questions, answers: result.answers, recordedIds: result.recordedIds,
+          timeSeconds: Math.floor((Date.now() - saved.mockEvent.startedAt) / 1000),
+          feedbackMode: 'timed', practice: true,
+        });
+        attempt = outcome.attempt;
+      } catch (problem) {
+        // Learning-history or reward sync must not prevent the exam from being handed in.
+        console.warn('Could not sync scheduled mock to learning history; saving its local result:', problem);
+        const answered = mock.questions.filter((question) => isAnswerComplete(question, result.answers[question.id]));
+        const correct = answered.filter((question) => isAnswerCorrect(question, result.answers[question.id]));
+        const wrong = answered.filter((question) => !isAnswerCorrect(question, result.answers[question.id]));
+        attempt = await recordQuizAttempt({
+          id: attemptId, kind: 'practice', lessonId: '', topicId: '', courseId,
+          score: correct.length, total: mock.questions.length, answered: answered.length,
+          percentage: mock.questions.length ? Math.round((correct.length / mock.questions.length) * 100) : 0,
+          timeSeconds: result.timeSeconds,
+          wrongConcepts: [...new Set(wrong.map((question) => question.concept))],
+          wrongQuestionIds: wrong.map((question) => question.id), questionIds: mock.questions.map((question) => question.id),
+          answers: result.answers, confidence: result.confidence, feedbackMode: 'timed', practice: true,
+          xp: { net: 0, lines: [] }, questions: mock.questions,
+        });
+      }
+      const done: QuizDraft = { ...submitting, answers: result.answers, elapsed: result.timeSeconds, savedAt: Date.now(), mockEvent: { status: 'submitted', startedAt: saved.mockEvent.startedAt, attemptId: attempt.id, score: attempt.score } };
+      const stored = await submitScheduledMockAttempt(done);
+      setSaved(stored ?? done);
       allowNavigation.current = true;
-      router.replace(routes.results(outcome.attempt.id));
+      router.replace(routes.results(stored?.mockEvent?.attemptId ?? attempt.id));
     } catch (problem) {
       console.warn('Could not submit scheduled mock:', problem);
       setError('Your saved answers are safe. We could not submit the mock yet; stay on this page and try again.');
@@ -179,6 +205,7 @@ export default function MockSessionScreen() {
       exitRequest={exitRequest}
       submitLabel="Submit mock"
       timeLimitSeconds={mock.seconds}
+      bestEffortAiOnSubmit
       header={<View style={styles.header}><Text style={styles.title}>{mock.title}</Text><Text style={styles.muted}>KNUST-style online exam practice · answers at the end</Text>{error ? <Text style={styles.error}>{error}</Text> : null}</View>}
     />
   );

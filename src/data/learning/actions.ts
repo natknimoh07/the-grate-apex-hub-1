@@ -202,6 +202,10 @@ export type QuizSubmission = {
   customQuiz?: CustomQuizSettings;
   /** "Sure / Guessing" per question id, picked before checking. */
   confidence?: Record<string, Confidence>;
+  /** Skip XP and milestone writes for formal mocks that only record a result. */
+  awardRewards?: boolean;
+  /** Stable result id so a mock can safely retry a submission. */
+  attemptId?: string;
 };
 
 export type QuizOutcome = {
@@ -284,10 +288,15 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
     }
   }
 
+  if (submission.awardRewards === false) {
+    xp = { lines: [], gained: 0, penalty: 0, net: 0, multiplier: 1 };
+  }
+
   // Daily quest: a finished lesson, quiz, review or sprint ticks "study".
   void markQuest('study').catch(() => undefined);
 
   const attempt = await recordQuizAttempt({
+    id: submission.attemptId,
     kind: submission.practice ? 'practice' : submission.kind,
     lessonId: submission.lessonId ?? '',
     topicId: submission.topicId ?? questions[0]?.topicId ?? '',
@@ -319,11 +328,13 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
           : submission.kind === 'topic'
             ? `Topic quiz · ${getTopic(submission.topicId)?.title ?? ''}`
             : `Quiz · ${findLesson(submission.lessonId)?.lesson.title ?? ''}`;
-  const xpApplied = answered.length > 0 ? await awardXp({ sourceType, sourceId: attempt.id, amount: xp, label }) : 0;
-  if (earnsPowerup) await grantPowerup('quiz', attempt.id, 1.5);
+  const xpApplied = answered.length > 0 && submission.awardRewards !== false
+    ? await awardXp({ sourceType, sourceId: attempt.id, amount: xp, label })
+    : 0;
+  if (earnsPowerup && submission.awardRewards !== false) await grantPowerup('quiz', attempt.id, 1.5);
 
   const milestones: MilestoneAward[] = [];
-  for (const key of masteredKeys) {
+  for (const key of submission.awardRewards === false ? [] : masteredKeys) {
     const entry = getConceptEntry(key);
     if (!entry || !isTrackableConcept(entry.concept)) continue;
     const sourceId = `concept-mastered:${key}`;
