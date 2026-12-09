@@ -1,7 +1,7 @@
 const schedules = {
-  'genetics-preview-2026-12-09': { opensAt: Date.UTC(2026, 11, 9, 15, 30), closesAt: Date.UTC(2026, 11, 11, 3, 30), seconds: 7 * 60 },
-  'algebra-2026-12-09': { opensAt: Date.UTC(2026, 11, 9, 17), closesAt: Date.UTC(2026, 11, 11, 5), seconds: 60 * 60 },
-  'commskills-2026-12-09': { opensAt: Date.UTC(2026, 11, 9, 18, 29), closesAt: Date.UTC(2026, 11, 11, 6, 29), seconds: 60 * 60 },
+  'genetics-preview-2026-12-09': { opensAt: Date.UTC(2026, 11, 9, 15, 30), closesAt: Date.UTC(2026, 11, 9, 23, 59), seconds: 7 * 60 },
+  'algebra-2026-12-09': { opensAt: Date.UTC(2026, 11, 9, 17), closesAt: Date.UTC(2026, 11, 9, 23, 59), seconds: 60 * 60 },
+  'commskills-2026-12-09': { opensAt: Date.UTC(2026, 11, 9, 18, 29), closesAt: Date.UTC(2026, 11, 9, 23, 59), seconds: 60 * 60 },
 };
 
 const validStatuses = new Set(['started', 'submitted']);
