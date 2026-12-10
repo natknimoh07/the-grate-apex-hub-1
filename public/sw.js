@@ -98,22 +98,16 @@ async function pruneOldVersions(cache, current, previousHtml) {
 // One refresh at a time: two at once could each remove what the other has just saved.
 let shellWork = Promise.resolve();
 
-function refreshShell(request, previous) {
+function saveShell(request, response, previous) {
   const work = shellWork.then(async () => {
     try {
-      const response = await fetch(request.url, { cache: 'no-store', credentials: 'same-origin' });
-      if (!response.ok || response.type !== 'basic' || response.redirected) return null;
-      const copy = response.clone();
       const html = await response.clone().text();
       const cache = await caches.open(CACHE_NAME);
       const current = await precacheShellAssets(cache, html);
-      await cache.put(request, copy);
+      await cache.put(request, response.clone());
       const before = previous ? await previous.text().catch(() => '') : '';
       await pruneOldVersions(cache, current, before);
-      return response;
-    } catch {
-      return null;
-    }
+    } catch { /* caching is optional */ }
   });
   shellWork = work.catch(() => undefined);
   return work;
@@ -193,26 +187,21 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (request.mode === 'navigate') {
-    // Serve the saved page shell immediately so repeat opens never stall on the network,
-    // then refresh the shell (and pre-cache its scripts/styles) in the background.
-    // AppUpdateWatcher still detects new versions and lets the learner choose when to reload.
+    // Prefer the current deployed page on every open or refresh. Keep the saved shell as an
+    // offline fallback, then refresh the cache and save its scripts/styles in the background.
     event.respondWith((async () => {
       const cache = await caches.open(CACHE_NAME);
       const cached = (await cache.match(request)) || (await cache.match(request, { ignoreSearch: true })) || (await cache.match('/'));
-      if (cached) {
-        event.waitUntil(refreshShell(request, cached.clone()));
-        return cached;
-      }
       try {
         const response = await fetch(request.url, { cache: 'no-store', credentials: 'same-origin' });
         if (response.ok && response.type === 'basic' && !response.redirected) {
-          const copy = response.clone();
-          event.waitUntil(cache.put(request, copy).catch(() => undefined));
+          event.waitUntil(saveShell(request, response.clone(), cached ? cached.clone() : null));
+          return response;
         }
-        return response;
       } catch {
-        return Response.error();
+        // Offline: fall through to the saved page shell below.
       }
+      return cached || Response.error();
     })());
     return;
   }
