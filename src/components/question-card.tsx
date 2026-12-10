@@ -311,15 +311,18 @@ export function QuestionCard({
           ) : null}
           {stampable && canStampQuestion(question) ? <StampQuestionButton key={`stamp:${question.id}`} question={question} /> : null}
           <ShareQuestionButton key={`share:${question.id}`} question={question} />
-          {!correct || guessed ? <AiExplain key={question.id} item={{ ...explainItem(question, value), ...(correct ? { picked: null } : {}) }} getLesson={() => aiLessonForQuestion(question)} /> : null}
+          <AiExplain key={question.id} item={{ ...explainItem(question, value), ...(correct ? { picked: null } : {}) }} getLesson={() => aiLessonForQuestion(question)} />
           <QuestionReportLink key={`report:${question.id}`} question={question} place={courseNameForQuestion(question) ?? 'Quiz'} />
         </View>
       )}
 
       {revealed && compact && (
-        <Text style={[styles.compactResult, correct ? styles.feedbackTitleCorrect : styles.feedbackTitleIncorrect]}>
-          {correct ? 'Correct' : `Answer: ${correctAnswerText(question)}`}
-        </Text>
+        <>
+          <Text style={[styles.compactResult, correct ? styles.feedbackTitleCorrect : styles.feedbackTitleIncorrect]}>
+            {correct ? 'Correct' : `Answer: ${correctAnswerText(question)}`}
+          </Text>
+          <AiExplain key={question.id} item={{ ...explainItem(question, value), ...(correct ? { picked: null } : {}) }} getLesson={() => aiLessonForQuestion(question)} />
+        </>
       )}
     </Animated.View>
   );
