@@ -4,6 +4,7 @@ import { Text } from '@/components/ui/text';
 
 import { ApexCoinButton } from '@/components/apex-coin-button';
 import { ContinueWhereYouLeftOff } from '@/components/learning/quiz-in-progress-card';
+import { ApexHighYieldBeacon } from '@/components/learning/apex-high-yield-beacon';
 import { LogoMark } from '@/components/logo-mark';
 import { SocialActivityFeed } from '@/components/social/social-activity-feed';
 import { CommunityPostsFeed } from '@/components/social/community-posts-feed';
@@ -13,6 +14,7 @@ import { IconButton } from '@/components/ui/icon-button';
 import { Screen } from '@/components/ui/screen';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { useThemedStyles } from '@/hooks/use-theme';
+import { isHighYieldPromoActive } from '@/data/high-yield-promo';
 // Feed is the social front door: people's stories and posts. Course progress,
 // planning and review live in Study; rank and goals in You.
 export default function HomeScreen() {
@@ -42,6 +44,15 @@ export default function HomeScreen() {
       <View style={wide ? styles.row : null}>
         <View style={[styles.socialFeed, wide && styles.center]}>
           <SocialActivityFeed showActivity={false}>
+            {isHighYieldPromoActive() ? (
+              <View style={styles.promo}>
+                <ApexHighYieldBeacon
+                  title="Preparing for your midsems…"
+                  description="Try past questions on Apex High Yield to see what has been asked before."
+                  actionLabel="Find past questions"
+                />
+              </View>
+            ) : null}
             <CommunityPostsFeed />
           </SocialActivityFeed>
         </View>
@@ -61,6 +72,7 @@ function createStyles(colors: ThemeColors) {
     headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     feedColumn: { width: '100%', maxWidth: 760, alignSelf: 'center' },
     feedColumnWide: { maxWidth: 1040 },
+    promo: { marginBottom: 18 },
     row: { flexDirection: 'row', alignItems: 'flex-start', gap: 56 },
     center: { flex: 1, maxWidth: 640, minWidth: 0 },
     socialFeed: { width: '100%' },
