@@ -34,7 +34,7 @@ const lesson1: Draft = {
     {
       title: 'Where haem is found',
       kind: 'overview',
-      paragraphs: ['Haem is the prosthetic group of a whole family of proteins (slide 2):'],
+      paragraphs: ['**Haem** is the prosthetic group of a whole family of proteins (slide 2):'],
       terms: [
         { term: 'Haemoglobin', meaning: 'In red blood cells.' },
         { term: 'Myoglobin', meaning: 'In red muscle. A globular monomer with tertiary structure; its haem is ferroprotoporphyrin IX (slide 3).' },
@@ -53,7 +53,7 @@ const lesson1: Draft = {
       title: 'The porphin ring',
       kind: 'structure',
       paragraphs: [
-        'All porphyrins are derived from porphin (C₂₀H₁₄N₄), which has no side chains (slides 4–6). Porphin is:',
+        'All porphyrins are derived from **porphin** (C₂₀H₁₄N₄), which has no side chains (slides 4–6). Porphin is:',
       ],
       steps: [
         { label: 'Macrocyclic', detail: 'A big ring.' },
@@ -62,7 +62,7 @@ const lesson1: Draft = {
         { label: 'Joined by four methene bridges', detail: '–CH= links between the pyrroles.' },
       ],
       keyPoints: [
-        'The same macrocycle underlies chlorophyll, vitamin B₁₂, protoporphyrin, haem and bilirubin — molecules important in photosynthesis, respiration and digestion (slide 7).',
+        'The same macrocycle underlies chlorophyll, vitamin B₁₂, protoporphyrin, **haem** and **bilirubin** — molecules important in photosynthesis, respiration and digestion (slide 7).',
       ],
       sourceRefs: syn([4, 5, 6, 7, 8]),
     },
@@ -70,7 +70,7 @@ const lesson1: Draft = {
       title: 'Side chains name the porphyrin',
       kind: 'classification',
       paragraphs: [
-        'Porphyrins differ in the side chains on their four pyrroles. Haem synthesis passes through them in the order uro → copro → proto (slide 9):',
+        'Porphyrins differ in the side chains on their four pyrroles. **Haem synthesis** passes through them in the order uro → copro → proto (slide 9):',
       ],
       table: {
         columns: ['Porphyrin', 'Side chains'],
@@ -89,22 +89,22 @@ const lesson1: Draft = {
       paragraphs: [
         'There are four ways to arrange an acetate and a propionate on each pyrrole around the ring, giving uroporphyrins I–IV. Type I has a regular alternation (-AP-AP-AP-AP-); type III has one pyrrole reversed (-AP-AP-AP-PA-). Natural porphyrins come from types I and III (slide 10).',
         'Slide 10 asks how many coproporphyrins there are. Each pyrrole still carries two different groups (methyl and propionate), so the same four arrangements exist — four coproporphyrins.',
-        'Protoporphyrins carry three kinds of side chain, which allows fifteen isomers. The ninth, protoporphyrin IX, is the one present in haem proteins (slide 11).',
+        'Protoporphyrins carry three kinds of side chain, which allows fifteen isomers. The ninth, **protoporphyrin IX**, is the one present in **haem** proteins (slide 11).',
       ],
-      keyPoints: ['4 uroporphyrins · 4 coproporphyrins · 15 protoporphyrins → protoporphyrin IX is in haem.'],
+      keyPoints: ['4 uroporphyrins · 4 coproporphyrins · 15 protoporphyrins → **protoporphyrin IX** is in **haem**.'],
       sourceRefs: syn([10, 11]),
     },
     {
       title: 'Protoporphyrin IX and the iron',
       kind: 'structure',
       paragraphs: [
-        'Slide 12 asks you to recognise protoporphyrin IX by its side chains: methyl groups on carbons 1, 3, 5 and 8; vinyl groups on 2 and 4; propionate groups on 6 and 7. The propionates (–CH₂–CH₂–COO⁻) are the longest side chains and the methyls the shortest.',
-        'Haem is Fe-protoporphyrin IX (ferroprotoporphyrin IX): the iron binds the four nitrogens at the centre of the ring. The iron can form six bonds — four in the plane of the haem and one on each side of it (the fifth and sixth coordination positions).',
-        'The iron can be ferrous (Fe²⁺) or ferric (Fe³⁺). Ferric haemoglobin is called methaemoglobin; only the ferrous form binds oxygen.',
+        'Slide 12 asks you to recognise **protoporphyrin IX** by its side chains:\n- methyl groups on carbons 1, 3, 5 and 8\n- vinyl groups on 2 and 4\n- propionate groups on 6 and 7. The propionates (–CH₂–CH₂–COO⁻) are the longest side chains and the methyls the shortest.',
+        '**Haem** is Fe-**protoporphyrin IX** (ferroprotoporphyrin IX): the iron binds the four nitrogens at the centre of the ring. The iron can form six bonds — four in the plane of the haem and one on each side of it (the fifth and sixth coordination positions).',
+        'The **iron** can be ferrous (**Fe²⁺**) or ferric (Fe³⁺). Ferric haemoglobin is called methaemoglobin; *only* the ferrous form binds oxygen.',
       ],
       keyPoints: [
         'Methyl 1, 3, 5, 8 · vinyl 2, 4 · propionate 6, 7.',
-        'Haem = ferroprotoporphyrin IX. Only Fe²⁺ haem binds O₂.',
+        '==**Haem** = ferroprotoporphyrin IX. Only **Fe²⁺** haem binds O₂.==',
       ],
       sourceRefs: syn([3, 11, 12]),
     },
@@ -138,8 +138,8 @@ const lesson2: Draft = {
       title: 'Step 1: ALA synthase',
       kind: 'pathway',
       paragraphs: [
-        'Haem synthesis begins with the condensation of glycine and succinyl-CoA, with decarboxylation, to form δ-aminolevulinic acid (ALA) — chemically a 4-oxo-pentanoic acid (5-amino-4-oxopentanoic acid) (slide 13).',
-        'The enzyme is δ-aminolevulinate (ALA) synthase — a pyridoxal phosphate (PLP, vitamin B₆) enzyme in the mitochondria. This is the committed step of the pathway, and it is regulated (slides 14, 24).',
+        '**Haem synthesis** begins with the condensation of glycine and succinyl-CoA, with decarboxylation, to form δ-aminolevulinic acid (**ALA**) — chemically a 4-oxo-pentanoic acid (5-amino-4-oxopentanoic acid) (slide 13).',
+        '==The enzyme is **δ-aminolevulinate** (**ALA**) synthase — a pyridoxal phosphate (PLP, vitamin B₆) enzyme in the mitochondria. This is the committed step of the pathway, and it is regulated (slides 14, 24).==',
       ],
       steps: [{ label: 'Succinyl-CoA + glycine → ALA + CO₂ + CoA', detail: 'ALA synthase (PLP), in the mitochondria.' }],
       sourceRefs: [...syn([13, 14, 24]), ...leh(855)],
@@ -154,18 +154,18 @@ const lesson2: Draft = {
       title: 'Where haem’s atoms come from',
       kind: 'overview',
       paragraphs: [
-        'The labelling studies on slides 14–15 trace every atom: haem’s nitrogens come from glycine; 8 of its carbons come from glycine’s α-carbon (none from glycine’s carboxyl carbon, which is lost as CO₂); the other 26 carbons come from acetate, by way of succinyl-CoA.',
+        'The labelling studies on slides 14–15 trace every atom: **haem**’s nitrogens come from glycine; 8 of its carbons come from glycine’s α-carbon (none from glycine’s carboxyl carbon, which is lost as CO₂); the other 26 carbons come from acetate, by way of succinyl-CoA.',
         'Succinyl-CoA is supplied by the TCA cycle in the mitochondria (slide 24).',
       ],
-      keyPoints: ['All four nitrogens of haem come from glycine.'],
+      keyPoints: ['All four nitrogens of **haem** come from glycine.'],
       sourceRefs: syn([14, 15, 24]),
     },
     {
       title: 'Step 2: two ALA → porphobilinogen',
       kind: 'pathway',
       paragraphs: [
-        'ALA dehydrase (also called ALA dehydratase or porphobilinogen synthase) condenses two molecules of ALA, removing two molecules of water, to form porphobilinogen (PBG) — the first pyrrole of the pathway (slides 15–16).',
-        'This enzyme works in the cytosol and needs zinc (slide 24). Its zinc sites matter in lead poisoning (Lesson 5).',
+        '==**ALA** dehydrase (also called ALA dehydratase or **porphobilinogen** synthase) condenses two molecules of ALA, removing two molecules of water, to form porphobilinogen (PBG) — the first pyrrole of the pathway (slides 15–16).==',
+        'This enzyme works in the cytosol and needs zinc (slide 24). Its zinc sites matter in **lead** poisoning (Lesson 5).',
       ],
       steps: [{ label: '2 ALA → porphobilinogen + 2 H₂O', detail: 'ALA dehydrase (PBG synthase); cytosol; zinc.' }],
       sourceRefs: syn([15, 16, 24]),
@@ -174,8 +174,8 @@ const lesson2: Draft = {
       title: 'Step 3: PBG deaminase builds a chain',
       kind: 'mechanism',
       paragraphs: [
-        'Porphobilinogen deaminase (also called uroporphyrinogen I synthase) carries a dipyrromethane prosthetic group, linked at its active site through a cysteine sulphur. The enzyme makes this prosthetic group itself (slide 17).',
-        'PBG units are added to the dipyrromethane until a linear hexapyrrole has formed (slide 18). Hydrolysis of the link to the enzyme’s own dipyrromethane then releases the linear tetrapyrrole hydroxymethylbilane (slide 19). An ammonium ion (NH₄⁺) is released for each bridge formed between pyrroles (slide 15).',
+        '**Porphobilinogen** deaminase (also called **uroporphyrinogen** I synthase) carries a dipyrromethane prosthetic group, linked at its active site through a cysteine sulphur. The enzyme makes this prosthetic group itself (slide 17).',
+        '**PBG** units are added to the dipyrromethane until a linear hexapyrrole has formed (slide 18). Hydrolysis of the link to the enzyme’s own dipyrromethane then releases the linear tetrapyrrole **hydroxymethylbilane** (slide 19). An ammonium ion (NH₄⁺) is released for each bridge formed between pyrroles (slide 15).',
       ],
       steps: [
         { label: 'Dipyrromethane cofactor on the enzyme', detail: 'Attached through a cysteine S; made by the enzyme itself.' },
@@ -188,8 +188,8 @@ const lesson2: Draft = {
       title: 'Step 4: closing the ring — III, not I',
       kind: 'comparison',
       paragraphs: [
-        'Uroporphyrinogen III synthase (cosynthase) closes hydroxymethylbilane into the macrocyclic uroporphyrinogen III. While closing the ring it flips one pyrrole over — thought to happen via a spiro intermediate — so the product is asymmetric (slides 20–22).',
-        'Without the cosynthase, hydroxymethylbilane cyclises spontaneously to uroporphyrinogen I. With it, the reaction goes mainly down the series III pathway, which leads to haem (slide 25).',
+        '**Uroporphyrinogen** III synthase (cosynthase) closes **hydroxymethylbilane** into the macrocyclic uroporphyrinogen III. While closing the ring it flips one pyrrole over — thought to happen via a spiro intermediate — so the product is asymmetric (slides 20–22).',
+        'Without the cosynthase, **hydroxymethylbilane** cyclises spontaneously to uroporphyrinogen I. With it, the reaction goes mainly down the series III pathway, which leads to **haem** (slide 25).',
       ],
       table: {
         columns: ['', 'Uroporphyrinogen I', 'Uroporphyrinogen III'],
@@ -199,7 +199,7 @@ const lesson2: Draft = {
           ['Leads to haem?', 'No (→ coproporphyrinogen I)', 'Yes'],
         ],
       },
-      keyPoints: ['Same enzyme, different names: ALA dehydrase = PBG synthase; PBG deaminase = uroporphyrinogen I synthase; uroporphyrinogen III synthase = cosynthase.'],
+      keyPoints: ['Same enzyme, different names: **ALA** dehydrase = **PBG** synthase; PBG deaminase = uroporphyrinogen I synthase; uroporphyrinogen III synthase = cosynthase.'],
       sourceRefs: syn([10, 20, 21, 22, 25]),
     },
   ],
@@ -231,7 +231,7 @@ const lesson3: Draft = {
       title: 'Step 5: uroporphyrinogen decarboxylase',
       kind: 'pathway',
       paragraphs: [
-        'Uroporphyrinogen decarboxylase removes CO₂ from the four acetate side chains of uroporphyrinogen III, turning them into methyl groups. The product is coproporphyrinogen III. This step is in the cytosol (slides 23–24).',
+        '**Uroporphyrinogen** decarboxylase removes CO₂ from the four acetate side chains of uroporphyrinogen III, turning them into methyl groups. The product is **coproporphyrinogen** III. This step is in the cytosol (slides 23–24).',
       ],
       steps: [{ label: 'Uroporphyrinogen III → coproporphyrinogen III', detail: 'Four acetates → four methyls (4 CO₂); cytosol.' }],
       sourceRefs: syn([23, 24, 25]),
@@ -240,17 +240,17 @@ const lesson3: Draft = {
       title: 'Step 6: coproporphyrinogen oxidase',
       kind: 'mechanism',
       paragraphs: [
-        'Coproporphyrinogen oxidase is a mitochondrial enzyme. It decarboxylates and dehydrogenates (an “oxido-decarboxylation”) the propionate side chains at positions 2 and 4, converting them into vinyl groups. The product is protoporphyrinogen IX (slides 23–24).',
+        '**Coproporphyrinogen** oxidase is a mitochondrial enzyme. It decarboxylates and dehydrogenates (an “oxido-decarboxylation”) the propionate side chains at positions 2 and 4, converting them into vinyl groups. The product is **protoporphyrinogen** IX (slides 23–24).',
       ],
       steps: [{ label: 'Coproporphyrinogen III → protoporphyrinogen IX', detail: 'Propionates at 2 and 4 → vinyls; mitochondria.' }],
-      keyPoints: ['The two vinyl groups of haem are made here.'],
+      keyPoints: ['The two vinyl groups of **haem** are made here.'],
       sourceRefs: syn([23, 24, 25]),
     },
     {
       title: 'Steps 7–8: protoporphyrin IX, then iron',
       kind: 'pathway',
       paragraphs: [
-        'Protoporphyrinogen oxidase oxidises protoporphyrinogen IX to protoporphyrin IX. Finally ferrochelatase (haem synthase), located on the inner mitochondrial membrane, inserts ferrous iron (Fe²⁺) into protoporphyrin IX to form haem (slides 24, 25, 40).',
+        'Protoporphyrinogen oxidase oxidises protoporphyrinogen IX to **protoporphyrin IX**. Finally ferrochelatase (**haem** synthase), located on the inner mitochondrial membrane, inserts ferrous iron (Fe²⁺) into protoporphyrin IX to form haem (slides 24, 25, 40).',
       ],
       steps: [
         { label: 'Protoporphyrinogen IX → protoporphyrin IX', detail: 'Protoporphyrinogen oxidase.' },
@@ -278,7 +278,7 @@ const lesson3: Draft = {
       },
       keyPoints: [
         'First step and last three: mitochondria. Middle four: cytosol.',
-        'Only PBG synthase needs a metal activator — zinc.',
+        '==Only **PBG** synthase needs a metal activator — zinc.==',
         'The four cytosolic enzymes are kept in red cells after they lose their mitochondria.',
       ],
       sourceRefs: syn([24]),
@@ -311,18 +311,18 @@ const lesson4: Draft = {
       title: 'ALA synthase: the control point',
       kind: 'regulation',
       paragraphs: [
-        'ALA synthase catalyses the committed step of haem synthesis and is usually rate-limiting for the whole pathway (slide 26).',
-        'It is regulated mainly through control of gene transcription: haem acts as a feedback inhibitor, repressing transcription of the ALA synthase gene in most cells. Excess haem also inhibits the enzyme already made (slides 24, 40).',
-        'Developing red cells express their own variant of ALA synthase, which is regulated instead by the availability of iron, in the form of iron–sulphur clusters (slide 26).',
+        '==**ALA synthase** catalyses the committed step of **haem synthesis** and is usually rate-limiting for the whole pathway (slide 26).==',
+        'It is regulated mainly through control of gene transcription: **haem** acts as a feedback inhibitor, repressing transcription of the **ALA synthase** gene in most cells. Excess haem also inhibits the enzyme already made (slides 24, 40).',
+        'Developing red cells express their own variant of **ALA synthase**, which is regulated instead by the availability of **iron**, in the form of iron–sulphur clusters (slide 26).',
       ],
-      keyPoints: ['Haem ↑ → ALA synthase gene repressed (and existing enzyme inhibited) → less haem made.'],
+      keyPoints: ['**Haem** ↑ → **ALA synthase** gene repressed (and existing enzyme inhibited) → less haem made.'],
       sourceRefs: [...syn([24, 26, 40]), ...leh(855)],
       notes: [{ kind: 'textbook', text: 'Lehninger: porphyrin synthesis in higher eukaryotes is regulated by the concentration of haem, which serves as a feedback inhibitor of early steps of the pathway (p. 855).' }],
     },
     {
       title: 'Liver vs red cells',
       kind: 'comparison',
-      paragraphs: ['Two tissues make most of the body’s haem (slides 27–28):'],
+      paragraphs: ['Two tissues make most of the body’s **haem** (slides 27–28):'],
       table: {
         columns: ['', 'Liver', 'Immature red cells'],
         rows: [
@@ -337,27 +337,27 @@ const lesson4: Draft = {
     {
       title: 'Hemin keeps haem and globin in step',
       kind: 'regulation',
-      paragraphs: ['Slide 29 shows how a red-cell precursor avoids making too much haem or too much globin:'],
+      paragraphs: ['Slide 29 shows how a red-cell precursor avoids making too much **haem** or too much globin:'],
       steps: [
         { label: 'Free haem accumulates', detail: 'It is spontaneously oxidised to hemin.' },
         { label: 'Hemin represses ALA synthase', detail: 'Less is made, and its transfer from the cytosol into the mitochondria may be blocked.' },
         { label: 'Hemin inhibits the eIF2 kinase', detail: 'That kinase phosphorylates eIF2 (a translation initiation factor), inactivating it.' },
         { label: 'eIF2 stays active → globin is made', detail: 'More globin combines with the excess haem.' },
       ],
-      keyPoints: ['Neither haem nor globin is allowed to get ahead of the other.'],
+      keyPoints: ['Neither **haem** nor globin is allowed to get ahead of the other.'],
       sourceRefs: syn([29]),
     },
     {
       title: 'Hemin as a drug',
       kind: 'clinical',
       paragraphs: [
-        'Hemin (trade name Panhematin) is protoporphyrin IX containing ferric iron (haem B) with a chloride ligand. It is given by intravenous infusion and used to manage porphyria attacks, particularly in acute intermittent porphyria (slides 30–32).',
-        'It works by providing negative feedback to the haem pathway — just as haem represses ALA synthase — so the toxic precursors stop accumulating (slide 39).',
-        'Hematin is similar but has a hydroxide in place of the chloride (the names are sometimes used interchangeably). Hematin is the “X factor” that Haemophilus influenzae needs to grow (slide 32).',
-        'The Haem26A appendix lists hemin’s systematic name as chloro[3,7,12,17-tetramethyl-8,13-divinylporphyrin-2,18-dipropanoato(2−)]iron(III), formula C₃₄H₃₂ClFeN₄O₄ and molecular mass 651.94 g/mol. It gives CAS 16009-13-5, ATC B06AB01, PubChem CID 5318002, ChemSpider 21160444, UNII 743LRP9S7N and ChEMBL1628226 (slides 38–41).',
-        'That appendix also labels the US pregnancy category as C (“risk not ruled out”), says it is prescription-only, and lists intravenous infusion as the route. Its SMILES and InChI fields are shown as “[show]” without the actual strings (slides 38–41).',
+        'Hemin (trade name Panhematin) is **protoporphyrin IX** containing ferric iron (**haem** B) with a chloride ligand. It is given by intravenous infusion and used to manage porphyria attacks, particularly in acute intermittent porphyria (slides 30–32).',
+        'It works by providing negative feedback to the **haem** pathway — just as haem represses **ALA synthase** — so the toxic precursors stop accumulating (slide 39).',
+        'Hematin is similar *but* has a hydroxide in place of the chloride (the names are sometimes used interchangeably). Hematin is the “X factor” that Haemophilus influenzae needs to grow (slide 32).',
+        'The Haem26A appendix lists hemin’s systematic name as chloro[3,7,12,17-tetramethyl-8,13-divinylporphyrin-2,18-dipropanoato(2−)]**iron**(III), formula C₃₄H₃₂ClFeN₄O₄ and molecular mass 651.94 g/mol. It gives CAS 16009-13-5, ATC B06AB01, PubChem CID 5318002, ChemSpider 21160444, UNII 743LRP9S7N and ChEMBL1628226 (slides 38–41).',
+        'That appendix also labels the US pregnancy category as C (“risk *not* ruled out”), says it is prescription-*only*, and lists intravenous infusion as the route. Its SMILES and InChI fields are shown as “[show]” without the actual strings (slides 38–41).',
       ],
-      keyPoints: ['Hemin = ferric protoporphyrin IX + chloride; IV; treats porphyria attacks by feedback repression.'],
+      keyPoints: ['Hemin = ferric **protoporphyrin IX** + chloride; IV; treats **porphyria** attacks by feedback repression.'],
       notes: [{ kind: 'check', text: 'Haem26A identifies its appendix text as copied from Wikipedia. The pregnancy category is a historical US label; do not use it as current prescribing guidance.' }],
       sourceRefs: [...syn([30, 31, 32, 39]), ...syn26a([37, 38, 39, 40, 41])],
     },
@@ -418,7 +418,7 @@ const lesson5: Draft = {
     {
       title: 'Which enzyme, which porphyria',
       kind: 'classification',
-      paragraphs: ['Slide 40 places each porphyria at its enzyme:'],
+      paragraphs: ['==Slide 40 places each **porphyria** at its enzyme:=='],
       table: {
         columns: ['Deficient enzyme', 'Porphyria'],
         rows: [
@@ -474,9 +474,9 @@ const lesson5: Draft = {
       figure: 'heme-metabolism:lead-poisoning',
       kind: 'clinical',
       paragraphs: [
-        'Lead inhibits ALA dehydrase (porphobilinogen synthase) most strongly, and ferrochelatase (haem synthase) (slides 35–36). PBG synthase’s zinc-binding sites, which include cysteine sulphur ligands, can bind Pb²⁺ instead (slide 37).',
-        'ALA, protoporphyrin and coproporphyrin appear in the urine, and the symptoms are like those of acute intermittent porphyria (slide 35). Blood ALA rises not only because its enzyme is blocked: impaired haem synthesis also de-represses transcription of the ALA synthase gene (slide 37).',
-        'High ALA is thought to cause some of the neurological effects (lead may also act on the nervous system directly). ALA may be toxic to the brain because its structure resembles the neurotransmitter GABA, and because ALA autoxidation generates reactive oxygen species (slide 37).',
+        'Lead inhibits **ALA** dehydrase (porphobilinogen synthase) most strongly, and ferrochelatase (**haem** synthase) (slides 35–36). PBG synthase’s zinc-binding sites, which include cysteine sulphur ligands, can bind Pb²⁺ instead (slide 37).',
+        'ALA, protoporphyrin and coproporphyrin appear in the urine, and the symptoms are like those of acute intermittent porphyria (slide 35). Blood ALA rises not *only* because its enzyme is blocked: impaired **haem synthesis** also de-represses transcription of the **ALA synthase** gene (slide 37).',
+        'High **ALA** is thought to cause some of the neurological effects (**lead** may also act on the nervous system directly). ALA may be toxic to the brain because its structure resembles the neurotransmitter GABA, and because ALA autoxidation generates reactive oxygen species (slide 37).',
       ],
       table: {
         columns: ['Laboratory sign (slide 36)', 'Why'],
@@ -523,14 +523,14 @@ const lesson6: Draft = {
     {
       title: 'Where the haem comes from',
       kind: 'overview',
-      paragraphs: ['Haem for breakdown comes from (slide 2):'],
+      paragraphs: ['**Haem** for breakdown comes from (slide 2):'],
       steps: [
         { label: 'Haemoglobin of senescent red cells', detail: 'Removed from the circulation by the reticuloendothelial system, especially in the spleen.' },
         { label: 'Cytochrome P450 enzymes' },
         { label: 'Other haem proteins' },
         { label: 'Ineffective erythropoiesis', detail: 'e.g. pernicious anaemia and thalassaemia.' },
       ],
-      keyPoints: ['Daily bilirubin production is about 250–300 mg: ~85% from the haemoglobin of senescent red cells, ~15% from ineffective erythropoiesis and other haem proteins (textbook page, slide 4).'],
+      keyPoints: ['Daily **bilirubin** production is about 250–300 mg:\n- ~85% from the haemoglobin of senescent red cells\n- ~15% from ineffective erythropoiesis and other **haem** proteins (textbook page, slide 4).'],
       sourceRefs: cat([2, 4]),
       notes: [{ kind: 'annotation', text: 'A speaker note added to slide 2 says other haem proteins are a minor source (<5–10%): myoglobin (muscle), catalase, peroxidase, other (mitochondrial) cytochromes, tryptophan pyrrolase. Not quizzed until confirmed.' }],
     },
@@ -538,14 +538,14 @@ const lesson6: Draft = {
       title: 'Haem oxygenase',
       figure: 'heme-metabolism:haem-breakdown',
       kind: 'mechanism',
-      paragraphs: ['The first enzyme of haem breakdown is unusual in several ways (slide 3):'],
+      paragraphs: ['==The first enzyme of **haem** breakdown is unusual in several ways (slide 3):=='],
       steps: [
         { label: 'Substrate inducible', detail: 'More haem → more enzyme.' },
         { label: 'Cleaves one specific methine bridge', detail: 'The bridge joining the two pyrroles that carry the vinyl groups (the α-methene bridge, slide 4).' },
         { label: 'The only reaction that releases CO in the body', detail: 'Endogenous carbon monoxide comes from here.' },
         { label: 'Acts only on haem', detail: 'Free protoporphyrin IX is not a substrate.' },
       ],
-      keyPoints: ['Haem + O₂ + NADPH → biliverdin + CO + iron (slides 4, 20).'],
+      keyPoints: ['**Haem** + O₂ + NADPH → **biliverdin** + CO + iron (slides 4, 20).'],
       sourceRefs: [...cat([3, 4, 20]), ...leh(855)],
       notes: [
         {
@@ -562,7 +562,7 @@ const lesson6: Draft = {
       title: 'Biliverdin → bilirubin',
       kind: 'pathway',
       paragraphs: [
-        'Haem oxygenase leaves the green pigment biliverdin IXα, a linear tetrapyrrole. Biliverdin reductase — a cytosolic, NADPH-dependent enzyme — reduces it to the orange-yellow bilirubin IXα (slides 4, 20).',
+        '**Haem** oxygenase leaves the green pigment **biliverdin** IXα, a linear tetrapyrrole. Biliverdin reductase — a cytosolic, NADPH-dependent enzyme — reduces it to the orange-yellow bilirubin IXα (slides 4, 20).',
       ],
       steps: [
         { label: 'Haem → biliverdin (green)', detail: 'Haem oxygenase; CO and iron released.' },
@@ -612,7 +612,7 @@ const lesson7: Draft = {
       title: 'To the liver',
       kind: 'pathway',
       paragraphs: [
-        'Unconjugated bilirubin is transported to the liver bound to albumin and α-globulins (slide 9). It is taken up across the hepatocyte’s sinusoidal membrane and, inside, bound by cytosolic proteins such as ligandin (textbook page, slide 5).',
+        'Unconjugated **bilirubin** is transported to the liver bound to albumin and α-globulins (slide 9). It is taken up across the hepatocyte’s sinusoidal membrane and, inside, bound by cytosolic proteins such as ligandin (textbook page, slide 5).',
       ],
       sourceRefs: [...cat([5, 9, 12]), ...leh(856)],
       notes: [{ kind: 'textbook', text: 'Lehninger: bilirubin is largely insoluble, so it travels in the bloodstream as a complex with serum albumin (p. 856).' }],
@@ -621,17 +621,17 @@ const lesson7: Draft = {
       title: 'Conjugation',
       kind: 'mechanism',
       paragraphs: [
-        'In the liver, each of bilirubin’s two propionic acid side chains is esterified to the hydroxyl group at C-1 of glucuronic acid, forming water-soluble bilirubin diglucuronide (slide 9).',
-        'The enzyme is UDP-glucuronyl transferase — also called UDP-glucuronosyl transferase (UGT), “the conjugating enzyme” (slide 5). It sits in the endoplasmic reticulum, and the conjugated bilirubin is then excreted into bile (textbook page, slide 5).',
+        'In the liver, each of **bilirubin**’s two propionic acid side chains is esterified to the hydroxyl group at C-1 of glucuronic acid, forming water-soluble bilirubin diglucuronide (slide 9).',
+        'The enzyme is **UDP-glucuronyl transferase** — also called UDP-glucuronosyl transferase (UGT), “the conjugating enzyme” (slide 5). It sits in the endoplasmic reticulum, and the conjugated **bilirubin** is then excreted into bile (textbook page, slide 5).',
       ],
       steps: [{ label: 'Bilirubin + 2 UDP-glucuronate → bilirubin diglucuronide + 2 UDP', detail: 'UDP-glucuronyl transferase (slide 8).' }],
-      keyPoints: ['Conjugation makes bilirubin water-soluble so it can leave in bile.'],
+      keyPoints: ['==Conjugation makes **bilirubin** water-soluble so it can leave in bile.=='],
       sourceRefs: [...cat([5, 8, 9, 10]), ...leh(856)],
     },
     {
       title: 'In the gut',
       kind: 'pathway',
-      paragraphs: ['Slide 11 follows bilirubin diglucuronide after it reaches the intestine:'],
+      paragraphs: ['Slide 11 follows **bilirubin** diglucuronide after it reaches the intestine:'],
       steps: [
         { label: 'Poorly absorbed', detail: 'The intestinal mucosa absorbs little of it.' },
         { label: 'Glucuronides removed', detail: 'By bacterial hydrolases (slide 11: terminal ileum and large intestine).' },
@@ -651,7 +651,7 @@ const lesson7: Draft = {
       title: 'Causes of jaundice',
       kind: 'clinical',
       paragraphs: [
-        'Jaundice is the yellowing of the skin and eyes when bilirubin builds up in the blood. The lecture groups its causes by where the problem lies (slides 13–17):',
+        'Jaundice is the yellowing of the skin and eyes when **bilirubin** builds up in the blood. The lecture groups its causes by where the problem lies (slides 13–17):',
       ],
       table: {
         columns: ['Type', 'Causes and examples'],
@@ -676,7 +676,7 @@ const lesson7: Draft = {
       title: 'Phototherapy for neonatal jaundice',
       kind: 'clinical',
       paragraphs: [
-        'Newborns can become jaundiced because their conjugating system is immature (slide 13). Phototherapy uses blue wavelengths of light to alter the unconjugated bilirubin in the skin: it is converted to less toxic, water-soluble photoisomers, which are excreted in bile and urine without needing conjugation (slide 18).',
+        'Newborns can become jaundiced because their conjugating system is immature (slide 13). Phototherapy uses blue wavelengths of light to alter the unconjugated **bilirubin** in the skin: it is converted to less toxic, water-soluble photoisomers, which are excreted in bile and urine without needing conjugation (slide 18).',
       ],
       sourceRefs: [...cat([13, 18]), ...leh(856)],
       notes: [{ kind: 'textbook', text: 'Lehninger: newborns may develop jaundice because they have not yet produced enough glucuronyl bilirubin transferase; light converts bilirubin to more soluble compounds that are easily excreted (p. 856).' }],
