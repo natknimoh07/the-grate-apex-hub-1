@@ -1,3 +1,5 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 // The learner's app experience: Legacy (id 'originals', formerly named
 // "The Originals") or Originate (Hybrid was removed on 2026-10-18; a learner who
 // had it is asked to choose again)
@@ -5,9 +7,9 @@
 // changes data, and it is independent of Appearance (themes).
 //
 // Saved on the account as users/{uid}.experience (allowed by the deployed
-// rules). There is no default: when EXPERIENCES_ENABLED is on, a learner
-// without a saved choice is asked before entering the app.
-/** On: every signed-in learner chooses once (no default); Settings → Experience changes it. */
+// rules). A learner without a saved choice is offered the chooser, or can use
+// the default interface on this device and choose later in Settings.
+/** On: signed-in learners without a saved choice are offered the chooser. */
 export const EXPERIENCES_ENABLED = true;
 
 export const EXPERIENCES = ['originals', 'originate'] as const;
@@ -38,6 +40,8 @@ export function needsExperience(profile: Record<string, unknown> | undefined, pr
 // so the choice is held here, the app is drawn in it, and it is saved on the
 // account right after the username is chosen (choose-username).
 let held: ExperienceId | null = null;
+const SKIPPED_EXPERIENCE_KEY = 'grateapex_experience_skipped:';
+const skippedOnDevice = new Set<string>();
 
 /** The interface chosen before the account could store it, if any. */
 export function heldExperience() {
@@ -46,6 +50,29 @@ export function heldExperience() {
 
 export function holdExperience(experience: ExperienceId) {
   held = experience;
+}
+
+/** Use the default on this device for now, without saving a choice to the account. */
+export async function skipExperienceForNow(uid: string) {
+  skippedOnDevice.add(uid);
+  await AsyncStorage.setItem(SKIPPED_EXPERIENCE_KEY + uid, '1');
+}
+
+/** Synchronous same-session check, used while the route guard refreshes its state. */
+export function isExperienceSkippedInMemory(uid: string) {
+  return skippedOnDevice.has(uid);
+}
+
+/** Read the per-device skip before the route guard decides whether to show the chooser. */
+export async function loadExperienceSkipped(uid: string) {
+  if (skippedOnDevice.has(uid)) return true;
+  try {
+    const skipped = (await AsyncStorage.getItem(SKIPPED_EXPERIENCE_KEY + uid)) === '1';
+    if (skipped) skippedOnDevice.add(uid);
+    return skipped;
+  } catch {
+    return false;
+  }
 }
 
 /** Saves a held choice on the account (after the username exists). Kept held until the profile reloads with it. */
@@ -67,7 +94,9 @@ export async function saveExperience(experience: ExperienceId) {
   const write = setDoc(doc(db, 'users', uid), { experience }, { merge: true });
   const outcome = await Promise.race([write.then(() => 'saved' as const), new Promise<'queued'>((resolve) => setTimeout(() => resolve('queued'), 8_000))]).catch((error: unknown) => {
     console.warn('Could not save the experience:', error instanceof Error ? `${error.name}: ${error.message}` : String(error));
-    throw new Error('Your interface could not be saved. Please try again.');
+    // Keep Firebase's error code so the screen can distinguish a rules rejection
+    // from a network problem instead of showing the same generic message for both.
+    throw error;
   });
   if (outcome === 'queued') write.catch((error: unknown) => console.warn('Could not save the experience:', error));
 }

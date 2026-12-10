@@ -20,7 +20,7 @@ import { LearningSync } from '@/components/learning/learning-sync';
 import { DeviceNotificationBridge } from '@/components/notifications';
 import { PageTitle } from '@/components/page-title';
 import { StreakCelebrationWatcher } from '@/components/streak-celebration-watcher';
-import { EXPERIENCES_ENABLED, heldExperience, needsExperience, saveHeldExperience } from '@/data/experience';
+import { EXPERIENCES_ENABLED, heldExperience, isExperienceSkippedInMemory, loadExperienceSkipped, needsExperience, saveHeldExperience } from '@/data/experience';
 import { needsOnboarding, saveHeldSignUpConsent, useOnboardingState } from '@/data/onboarding';
 import { syncProfileWithCloud } from '@/data/user';
 import { usePageZoomPreference } from '@/data/settings';
@@ -68,6 +68,20 @@ function AppGuard({ children }: { children: ReactNode }) {
   const segments = useSegments();
   const router = useRouter();
   const onboarding = useOnboardingState();
+  const [experienceSkipState, setExperienceSkipState] = useState<{ uid: string; skipped: boolean } | null>(null);
+
+  useEffect(() => {
+    const uid = session?.user.profileLoaded ? session.user.id : null;
+    if (!uid) {
+      setExperienceSkipState(null);
+      return;
+    }
+    let live = true;
+    void loadExperienceSkipped(uid).then((skipped) => {
+      if (live) setExperienceSkipState({ uid, skipped });
+    });
+    return () => { live = false; };
+  }, [session?.user.id, session?.user.profileLoaded]);
 
   // Once a new account has a username (and so a users document): save a Terms
   // tick given before "Continue with Google", and read the name again (the
@@ -113,12 +127,21 @@ function AppGuard({ children }: { children: ReactNode }) {
     if (!session.user.profileLoaded) return;
 
     // A new learner's first steps, in this order (owner's request, 2026-10-18):
-    // 1. the interface (no default) — only while EXPERIENCES_ENABLED is on. A choice
-    //    made before the account has a username is held until the username exists.
+    // 1. offer the interface chooser while EXPERIENCES_ENABLED is on. A learner
+    //    can skip it and use the default on this device; a selection made before
+    //    the account has a username is held until the username exists.
     const onChooseExperience = first === 'choose-experience';
     if (needsExperience(session.user.profile, session.user.profileLoaded) && !heldExperience()) {
-      if (!onChooseExperience) router.replace('/choose-experience' as Href);
-      return;
+      // Let the chooser's device-only "use the default" choice stand across launches.
+      // Wait for that local setting to load before redirecting, to avoid a flash back
+      // to the chooser on startup.
+      const skipLoaded = experienceSkipState?.uid === session.user.id;
+      const skipped = (skipLoaded && experienceSkipState.skipped) || isExperienceSkippedInMemory(session.user.id);
+      if (!skipLoaded && !skipped) return;
+      if (!skipped) {
+        if (!onChooseExperience) router.replace('/choose-experience' as Href);
+        return;
+      }
     }
     if (onChooseExperience && !EXPERIENCES_ENABLED) {
       router.replace('/');
@@ -185,7 +208,7 @@ function AppGuard({ children }: { children: ReactNode }) {
     if (onLoginScreen) {
       router.replace('/');
     }
-  }, [session, loading, segments, router, onboarding]);
+  }, [session, loading, segments, router, onboarding, experienceSkipState]);
 
   return <>{children}</>;
 }

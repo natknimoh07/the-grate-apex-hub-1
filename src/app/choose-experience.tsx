@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -13,7 +13,7 @@ import { Card, Interactive } from '@/components/ui/interactive';
 import { PageHeader, Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { Radius, type ThemeColors, Type } from '@/constants/theme';
-import { DEFAULT_EXPERIENCE, EXPERIENCE_INFO, EXPERIENCES, type ExperienceId, holdExperience, isExperience, saveExperience } from '@/data/experience';
+import { DEFAULT_EXPERIENCE, EXPERIENCE_INFO, EXPERIENCES, type ExperienceId, holdExperience, isExperience, saveExperience, skipExperienceForNow } from '@/data/experience';
 import { useAuth } from '@/hooks/use-auth';
 import { ExperiencePreview, setActiveExperience } from '@/hooks/use-experience';
 import { needsUsername } from '@/lib/login-identifier';
@@ -29,6 +29,7 @@ import { friendlyError } from '@/lib/errors';
 // icon and navigation), in the learner's own themes.
 export default function ChooseExperienceScreen() {
   const styles = useThemedStyles(createStyles);
+  const { from } = useLocalSearchParams<{ from?: string }>();
   const { user } = useAuth();
   const saved = isExperience(user?.profile?.experience) ? user?.profile?.experience : null;
   const [choice, setChoice] = useState<ExperienceId | null>(saved ?? DEFAULT_EXPERIENCE);
@@ -60,10 +61,19 @@ export default function ChooseExperienceScreen() {
     }
   }
 
+  function continueWithDefault() {
+    if (!user) return;
+    // This is a device-only skip, not an account preference. The learner can
+    // choose an interface later from Settings.
+    void skipExperienceForNow(user.id).catch(() => undefined);
+    setActiveExperience(DEFAULT_EXPERIENCE);
+    router.replace('/');
+  }
+
   return (
     <Screen width="content" contentStyle={styles.page}>
       {/* Opened from Settings: a way back. (On first sign-in the choice has to be made, so none.) */}
-      {saved ? <BackLink fallback={'/settings' as never} /> : null}
+      {saved || from === 'settings' ? <BackLink fallback={'/settings' as never} /> : null}
       <PageHeader
         eyebrow="Your app"
         title="Choose your interface"
@@ -103,6 +113,7 @@ export default function ChooseExperienceScreen() {
         </Text>
       ) : null}
       <Button label="Continue" size="lg" fullWidth disabled={!choice || !user} loading={saving} onPress={() => void confirm()} />
+      <Button label="Use OrigiNate for now" variant="ghost" size="lg" fullWidth disabled={!user || saving} onPress={continueWithDefault} />
     </Screen>
   );
 }
