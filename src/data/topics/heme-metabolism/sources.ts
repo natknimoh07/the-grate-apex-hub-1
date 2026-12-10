@@ -136,7 +136,7 @@ export const concepts = {
   },
   'hemin-drug': {
     lessonId: L4, name: 'Hemin as a drug', category: 'clinical', relevance: 'core',
-    sourceRefs: syn([30, 31, 32, 39]),
+    sourceRefs: syn([30, 31, 32, 33, 34, 39]),
   },
 
   // Lesson 5 — Porphyrias and lead poisoning
@@ -192,7 +192,11 @@ export const concepts = {
   },
   'bilirubin-conjugation': {
     lessonId: L7, name: 'Conjugating bilirubin', category: 'core', relevance: 'core',
-    sourceRefs: [...cat([5, 8, 9, 10]), ...leh(856)],
+    sourceRefs: [...cat([5, 6, 7, 8, 9, 10]), ...leh(856)],
+  },
+  'glucuronidation-general': {
+    lessonId: L7, name: 'Glucuronidation of other substrates', category: 'important-detail', relevance: 'core',
+    sourceRefs: cat([6, 7]),
   },
   'intestinal-fate': {
     lessonId: L7, name: 'Bilirubin in the gut', category: 'core', relevance: 'core',

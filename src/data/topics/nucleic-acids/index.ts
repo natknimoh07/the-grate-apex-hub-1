@@ -9,6 +9,7 @@ import { buildTopic } from '@/data/topics/build';
 import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/nucleic-acids/polish';
 import { lessons } from '@/data/topics/nucleic-acids/lessons';
+import { lessonQuestions } from '@/data/topics/nucleic-acids/lesson-questions';
 import { questions } from '@/data/topics/nucleic-acids/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/nucleic-acids/sources';
 
@@ -24,7 +25,7 @@ const built = buildTopic({
   contentVersion: 1,
   concepts,
   lessons,
-  questions: [...questions, ...sectionQuestions],
+  questions: [...questions, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
   diagrams: [],
 });

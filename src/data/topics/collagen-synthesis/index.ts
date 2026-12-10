@@ -11,6 +11,7 @@ import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/collagen-synthesis/polish';
 import { assertionReasonQuestions } from '@/data/topics/collagen-synthesis/assertion-reason';
 import { lessons } from '@/data/topics/collagen-synthesis/lessons';
+import { lessonQuestions } from '@/data/topics/collagen-synthesis/lesson-questions';
 import { questions } from '@/data/topics/collagen-synthesis/questions';
 import {
   concepts,
@@ -33,7 +34,7 @@ const built = buildTopic({
   contentVersion: 1,
   concepts,
   lessons,
-  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions],
+  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
   diagrams,
 });

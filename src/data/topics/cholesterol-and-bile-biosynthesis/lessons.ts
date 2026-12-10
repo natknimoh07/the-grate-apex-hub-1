@@ -352,11 +352,16 @@ const lesson3: Draft = {
 const lesson4: Draft = {
   id: 'cholesterol-and-bile-biosynthesis-4',
   title: 'Regulating Cholesterol Synthesis',
-  description: 'How cells keep cholesterol steady, and the four ways HMG-CoA reductase is controlled.',
+  description: 'How cells keep cholesterol steady, how VLDL becomes LDL, and the four ways HMG-CoA reductase is controlled.',
   xp: 30,
-  sourceRefs: [...ref([13, 14, 15, 16, 17]), ...leh(826, 827)],
+  sourceRefs: [
+    ...ref([3, 13, 14, 15, 16, 17]),
+    ...leh(826, 827),
+    { sourceId: 'lippincott-biochemistry-6e', note: 'Chapter 18, Figure 18.17: metabolism of VLDL and LDL' },
+  ],
   objectives: [
     'List the mechanisms that keep a cell’s cholesterol supply steady',
+    'Trace liver VLDL through IDL to LDL and explain how LDL delivers cholesterol to cells',
     'Name the four ways HMG-CoA reductase is controlled',
     'Explain how cholesterol and sterols speed up HMGR degradation',
     'Explain how phosphorylation switches HMGR off, and which kinases and phosphatases act',
@@ -383,6 +388,31 @@ const lesson4: Draft = {
         {
           kind: 'textbook',
           text: 'Lehninger: high intracellular cholesterol activates ACAT, which esterifies cholesterol for storage, and reduces transcription of the LDL-receptor gene, so less cholesterol is taken up from the blood (p. 826).',
+        },
+      ],
+    },
+    {
+      title: 'How VLDL becomes LDL',
+      kind: 'pathway',
+      paragraphs: [
+        'The lecture names LDL-receptor uptake and HDL reverse transport as controls on plasma **cholesterol** (slide 13). Lippincott’s Figure 18.17 fills in the carrier sequence: **VLDL** carries endogenous triacylglycerol and cholesterol from the liver into the blood.',
+      ],
+      steps: [
+        { label: 'The liver releases VLDL', detail: 'New VLDL carries triacylglycerol and cholesterol and contains apolipoprotein B-100 (apoB-100).' },
+        { label: 'Capillaries remove triacylglycerol', detail: 'ApoC-II activates lipoprotein lipase (LPL), which releases fatty acids for nearby tissues and glycerol that returns to the liver.' },
+        { label: 'VLDL becomes IDL', detail: 'As triacylglycerol is removed, the particle shrinks into intermediate-density lipoprotein (IDL). Some IDL is taken up by the liver.' },
+        { label: 'IDL becomes LDL', detail: 'Further triacylglycerol removal, mainly by hepatic lipase, produces cholesterol-rich LDL.' },
+        { label: 'LDL delivers cholesterol', detail: 'ApoB-100 binds the LDL receptor. The particle is taken into the cell and its cholesterol can be used or stored.' },
+      ],
+      keyPoints: ['VLDL → IDL → LDL: the particle loses triacylglycerol and becomes progressively richer in cholesterol.'],
+      sourceRefs: [
+        ...ref([13]),
+        { sourceId: 'lippincott-biochemistry-6e', note: 'Chapter 18, Figure 18.17: metabolism of VLDL and LDL' },
+      ],
+      notes: [
+        {
+          kind: 'textbook',
+          text: 'Lippincott: liver-derived VLDL acquires apoC-II and apoE from HDL; LPL uses apoC-II and releases fatty acids, leaving IDL. IDL is either cleared by the liver or further remodelled into LDL. LDL carries cholesterol to peripheral tissues through LDL-receptor uptake.',
         },
       ],
     },
@@ -467,6 +497,7 @@ const lesson4: Draft = {
   ],
   summary: [
     'Cholesterol supply is kept steady through HMGR, ACAT (excess free cholesterol), LDL-receptor uptake and HDL reverse transport, utilisation, and cellular sterol content.',
+    'The liver exports triacylglycerol and cholesterol in VLDL; after losing triacylglycerol, VLDL becomes IDL and then cholesterol-rich LDL, which delivers cholesterol through LDL receptors.',
     'HMGR is controlled by feedback inhibition, gene expression, degradation and phosphorylation.',
     'Cholesterol inhibits HMGR and triggers its polyubiquitination and proteasomal degradation; rising sterols act through the sterol-sensing domain.',
     'High pathway flux → faster HMGR degradation; low flux (e.g. with a statin) → slower.',

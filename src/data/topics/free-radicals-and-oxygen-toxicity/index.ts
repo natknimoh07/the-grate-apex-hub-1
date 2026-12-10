@@ -12,6 +12,7 @@ import { buildTopic } from '@/data/topics/build';
 import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/free-radicals-and-oxygen-toxicity/polish';
 import { lessons } from '@/data/topics/free-radicals-and-oxygen-toxicity/lessons';
+import { lessonQuestions } from '@/data/topics/free-radicals-and-oxygen-toxicity/lesson-questions';
 import { questions } from '@/data/topics/free-radicals-and-oxygen-toxicity/questions';
 import { questions2026 } from '@/data/topics/free-radicals-and-oxygen-toxicity/questions-2026';
 import { questionsVitC } from '@/data/topics/free-radicals-and-oxygen-toxicity/questions-vitc';
@@ -29,7 +30,7 @@ const built = buildTopic({
   contentVersion: 2,
   concepts,
   lessons,
-  questions: [...questions, ...questions2026, ...questionsVitC, ...sectionQuestions],
+  questions: [...questions, ...questions2026, ...questionsVitC, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
   diagrams: [],
 });

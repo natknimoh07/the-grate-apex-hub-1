@@ -4,6 +4,7 @@
 //   interactive.ts  — each lesson's interactive layer + reading extras
 //   questions.ts    — the topic question bank (quiz layer)
 import { sectionQuestions } from '@/data/topics/hormones-endocrine-biochemistry/section-questions';
+import { lessonQuestions } from '@/data/topics/hormones-endocrine-biochemistry/lesson-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
 import { withPolish } from '@/data/lesson-polish';
@@ -32,7 +33,7 @@ const built = buildTopic({
   contentVersion: 1,
   concepts,
   lessons,
-  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions],
+  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
   diagrams,
 });

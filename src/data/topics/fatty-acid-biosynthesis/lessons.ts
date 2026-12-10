@@ -609,6 +609,7 @@ const lesson7: Draft = {
     'Why other fatty acids are needed if the synthase makes palmitate',
     'How the ER elongation system works, and its main product',
     'Why longer fatty acids are mostly polyunsaturated',
+    'How omega-3 and omega-6 fatty acids are named, and why their parent fatty acids are essential',
     'The second elongation system in the mitochondria',
   ],
   chunks: [
@@ -676,6 +677,28 @@ const lesson7: Draft = {
       ],
     },
     {
+      title: 'Essential omega-3 and omega-6 fatty acids',
+      paragraphs: [
+        'The **omega** (or **n−**) family name counts from the methyl end of a fatty acid to its first double bond. Mammalian cells cannot introduce the double bonds needed to make the parent omega-3 and omega-6 fatty acids, so these must come from the diet.',
+        'The two essential parent fatty acids are **α-linolenic acid** (18:3, omega-3) and **linoleic acid** (18:2, omega-6). The body can elongate and add further double bonds to them: α-linolenic acid can give rise to the longer omega-3 fatty acids EPA and DHA, while linoleic acid is a precursor of the omega-6 fatty acid arachidonic acid. The omega-3 and omega-6 families are separate pathways; one cannot replace the other.',
+        'These long-chain products also enter membrane lipids and act as precursors for signalling molecules. Arachidonic acid, for example, is used to make eicosanoids.',
+      ],
+      table: {
+        columns: ['Family', 'Essential dietary parent', 'Longer products'],
+        rows: [
+          ['Omega-3 (n−3)', 'α-Linolenic acid (18:3)', 'EPA and DHA'],
+          ['Omega-6 (n−6)', 'Linoleic acid (18:2)', 'Arachidonic acid'],
+        ],
+      },
+      sourceRefs: [...ref([13]), ...leh(798)],
+      notes: [
+        {
+          kind: 'textbook',
+          text: 'Lehninger: mammals lack the desaturases needed to make linoleate and α-linolenate from oleate, so both are dietary essentials; they are precursors for longer-chain polyunsaturated fatty acids.',
+        },
+      ],
+    },
+    {
       title: 'A second system in the mitochondria',
       paragraphs: [
         'Another **elongation** system exists in the mitosol (mitochondrial matrix), probably to provide long fatty acids for mitochondrial structure.',
@@ -703,6 +726,7 @@ const lesson7: Draft = {
     'ER elongation: activate to palmitoyl-CoA → same reactions, individual enzymes → major product stearoyl-CoA.',
     'ER enzymes prefer ≤ C16; cis kinks let longer unsaturated chains bind, so 20-, 22- and 24-carbon unsaturated fatty acids are made.',
     'Most longer fatty acids are polyunsaturated.',
+    'Linoleic acid (omega-6) and α-linolenic acid (omega-3) are essential dietary precursors of longer polyunsaturated fatty acids.',
     'Mitochondrial elongation: β-oxidation activities + an NADPH-dependent enoyl-CoA reductase; probably for mitochondrial structure.',
   ],
 };

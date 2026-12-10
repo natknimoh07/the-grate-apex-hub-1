@@ -218,28 +218,28 @@
   {
    "id": "hb2-biochemistry",
    "name": "Biochemistry",
-   "total": 4657,
+   "total": 8280,
    "topics": [
     {
      "id": "fatty-acid-biosynthesis",
      "title": "Fatty Acid Biosynthesis",
-     "easy": 281,
+     "easy": 600,
      "medium": 75,
      "hard": 9,
-     "unrated": 40
+     "unrated": 53
     },
     {
      "id": "cholesterol-and-bile-biosynthesis",
      "title": "Cholesterol and Bile Biosynthesis",
-     "easy": 180,
+     "easy": 379,
      "medium": 51,
      "hard": 6,
-     "unrated": 58
+     "unrated": 80
     },
     {
      "id": "heme-metabolism",
      "title": "Haem and Haem Metabolism",
-     "easy": 271,
+     "easy": 581,
      "medium": 75,
      "hard": 11,
      "unrated": 56
@@ -247,7 +247,7 @@
     {
      "id": "oxygen-carriers",
      "title": "Oxygen Carriers: Myoglobin and Haemoglobin",
-     "easy": 193,
+     "easy": 422,
      "medium": 43,
      "hard": 8,
      "unrated": 106
@@ -255,7 +255,7 @@
     {
      "id": "blood-coagulation-and-fibrinolysis",
      "title": "Blood Coagulation and Fibrinolysis",
-     "easy": 155,
+     "easy": 341,
      "medium": 37,
      "hard": 1,
      "unrated": 20
@@ -263,7 +263,7 @@
     {
      "id": "hormones-endocrine-biochemistry",
      "title": "Endocrine System: Hormones",
-     "easy": 106,
+     "easy": 237,
      "medium": 21,
      "hard": 1,
      "unrated": 102
@@ -271,39 +271,39 @@
     {
      "id": "inborn-errors-of-metabolism",
      "title": "Inborn Errors of Metabolism",
-     "easy": 274,
-     "medium": 42,
+     "easy": 494,
+     "medium": 51,
      "hard": 0,
-     "unrated": 53
+     "unrated": 23
     },
     {
      "id": "collagen-synthesis",
      "title": "Collagen and Elastin",
-     "easy": 197,
-     "medium": 107,
+     "easy": 362,
+     "medium": 176,
      "hard": 1,
-     "unrated": 194
+     "unrated": 193
     },
     {
      "id": "free-radicals-and-oxygen-toxicity",
      "title": "Free Radicals and Oxygen Toxicity",
-     "easy": 377,
+     "easy": 739,
      "medium": 1,
      "hard": 0,
-     "unrated": 43
+     "unrated": 63
     },
     {
      "id": "amino-acid-metabolism",
      "title": "Amino Acid Metabolism",
-     "easy": 269,
+     "easy": 689,
      "medium": 0,
      "hard": 0,
-     "unrated": 160
+     "unrated": 163
     },
     {
      "id": "nucleic-acids",
      "title": "Nucleic Acids",
-     "easy": 453,
+     "easy": 995,
      "medium": 0,
      "hard": 0,
      "unrated": 45
@@ -311,10 +311,18 @@
     {
      "id": "immunology",
      "title": "Immunology",
-     "easy": 339,
+     "easy": 773,
      "medium": 0,
      "hard": 0,
      "unrated": 114
+    },
+    {
+     "id": "fructose-and-galactose",
+     "title": "Fructose and Galactose Metabolism",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
     },
     {
      "id": "vitamin-a-and-vision",

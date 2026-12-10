@@ -113,7 +113,8 @@ export function toQuestion(q: BankQuestion, base: Base): Question {
   const trueFalse = options.length === 2 && /^true$/i.test(options[0]) && /^false$/i.test(options[1]);
   // Letters naming the parts of a diagram (A, B, C…) stay in order.
   const letters = options.every((option) => /^[A-E]$/.test(option));
-  return { ...common, type: 'choice', options, answer: q.a, fixedOrder: trueFalse || letters || options.some((option) => ORDER_WORDS.test(option)) };
+  const printedLabels = options.every((option) => /^[A-E][.)]\s*/.test(option));
+  return { ...common, type: 'choice', options, answer: q.a, fixedOrder: trueFalse || letters || printedLabels || options.some((option) => ORDER_WORDS.test(option)) };
 }
 
 // "Variability, cost and time" and "Variability, cost, and time" are one answer (report 2026-11-20: a correct match was marked wrong).

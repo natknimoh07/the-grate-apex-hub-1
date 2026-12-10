@@ -10095,769 +10095,331 @@
         },
         {
           "id": "f771a6",
-          "q": "The metabolic fate of oxaloacetate includes: condensing with acetyl-CoA and committing to the TCA cycle.",
+          "q": "The metabolic fate of oxaloacetate includes:\nI. condensing with acetyl-CoA and committing to the TCA cycle.\nII. conversion to glucose.\nIII. conversion to aspartate.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "c8abaf",
-          "q": "The metabolic fate of oxaloacetate includes: conversion to glucose.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "Oxaloacetate is an intermediate of gluconeogenesis.",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "216384",
-          "q": "The metabolic fate of oxaloacetate includes: conversion to aspartate.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "By transamination with glutamate.",
+          "e": "Statement II: Oxaloacetate is an intermediate of gluconeogenesis. Statement III: By transamination with glutamate. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "fdaafc",
-          "q": "The generation of ammonia in the reaction catalysed by glutamate dehydrogenase requires the participation of NAD⁺ or NADP⁺.",
+          "q": "The generation of ammonia in the reaction catalysed by glutamate dehydrogenase:\nI. requires the participation of NAD⁺ or NADP⁺.\nII. may be reversed to consume ammonia when it is present in excess.\nIII. is enhanced by an increased ATP/ADP or GTP/GDP ratio.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "879b94",
-          "q": "The generation of ammonia in the reaction catalysed by glutamate dehydrogenase may be reversed to consume ammonia when it is present in excess.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "fda433",
-          "q": "The generation of ammonia in the reaction catalysed by glutamate dehydrogenase is enhanced by an increased ATP/ADP or GTP/GDP ratio.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "ATP and GTP inhibit the enzyme; ADP and GDP activate it.",
+          "e": "Statement III: ATP and GTP inhibit the enzyme; ADP and GDP activate it. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "0ef64d",
-          "q": "The accumulation of ammonia may lead to: impaired protein synthesis.",
+          "q": "The accumulation of ammonia may lead to:\nI. impaired protein synthesis.\nII. decreased synthesis of ATP.\nIII. impaired impulse conduction.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "33bab6",
-          "q": "The accumulation of ammonia may lead to: decreased synthesis of ATP.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "Ammonia drains α-ketoglutarate from the TCA cycle.",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "ed2889",
-          "q": "The accumulation of ammonia may lead to: impaired impulse conduction.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "e": "Statement II: Ammonia drains α-ketoglutarate from the TCA cycle. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "65c4fd",
-          "q": "Amino acids that can result in maple syrup urine disease during catabolism of their carbon chains: leucine.",
+          "q": "Which of these amino acids can result in maple syrup disease during catabolism of their carbon chain:\nI. leucine.\nII. valine.\nIII. isoleucine.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "6c9f10",
-          "q": "Amino acids that can result in maple syrup urine disease during catabolism of their carbon chains: valine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "620dce",
-          "q": "Amino acids that can result in maple syrup urine disease during catabolism of their carbon chains: isoleucine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "b346b7",
-          "q": "Tyrosinaemia is characterised by the following: type III tyrosinaemia is associated with a deficiency of p-hydroxyphenylpyruvate dioxygenase.",
+          "q": "Tyrosinaemia is characterized by the following:\nI. type III tyrosinaemia is associated with a deficiency of p-hydroxyphenylpyruvate dioxygenase.\nII. type I tyrosinaemia is associated with increased susceptibility to hepatorenal disease and hepatic cancers.\nIII. type II tyrosinaemia is associated with a deficiency of fumarylacetoacetase.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "85801c",
-          "q": "Tyrosinaemia is characterised by the following: type I tyrosinaemia is associated with increased susceptibility to hepatorenal disease and hepatic cancers.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "8542c3",
-          "q": "Tyrosinaemia is characterised by the following: type II tyrosinaemia is associated with a deficiency of fumarylacetoacetase.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "Fumarylacetoacetase is deficient in type I; type II is a deficiency of tyrosine aminotransferase.",
+          "e": "Statement III: Fumarylacetoacetase is deficient in type I; type II is a deficiency of tyrosine aminotransferase. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "ad71a3",
-          "q": "Tyrosinaemia type II is associated with: intellectual disability.",
+          "q": "Tyrosinaemia type II is associated with:\nI. intellectual disability.\nII. eye and skin lesions.\nIII. seizures.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "4b8361",
-          "q": "Tyrosinaemia type II is associated with: eye and skin lesions.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "de025c",
-          "q": "Tyrosinaemia type II is associated with: seizures.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "",
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "9e9666",
-          "q": "Phenylketonuria: the slight lightening of skin and hair pigmentation is due to defective phenylalanine hydroxylase.",
+          "q": "Phenylketonuria:\nI. the slight lightening of skin and hair pigmentation is due to defective phenylalanine hydroxylase.\nII. may be characterised by high levels of phenylpyruvic acid in the urine of affected subjects.\nIII. may be due to a deficiency of tetrahydrobiopterin.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "Less tyrosine is made, so there is less melanin.",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "02e8e5",
-          "q": "Phenylketonuria: may be characterised by high levels of phenylpyruvic acid in the urine of affected subjects.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "75a3f1",
-          "q": "Phenylketonuria: may be due to a deficiency of tetrahydrobiopterin.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "Defects in making or recycling the cofactor BH4 cause atypical (malignant) PKU.",
+          "e": "Statement I: Less tyrosine is made, so there is less melanin. Statement III: Defects in making or recycling the cofactor BH4 cause atypical (malignant) PKU. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "59344a",
-          "q": "Deficiency of the following enzymes may be characterised by the following: ornithine transcarbamoylase and citrullinaemia.",
+          "q": "Deficiency of the following enzymes may be characterized by the following:\nI. ornithine transcarbamoylase and citrullinaemia.\nII. argininosuccinate lyase and argininosuccinic aciduria.\nIII. carbamoyl phosphate synthetase I and hyperammonaemia.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 1,
-          "e": "Citrullinaemia is a deficiency of argininosuccinate synthetase; ornithine transcarbamoylase deficiency gives hyperammonaemia with orotic aciduria.",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "daace4",
-          "q": "Deficiency of the following enzymes may be characterised by the following: argininosuccinate lyase and argininosuccinic aciduria.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "fe2a0d",
-          "q": "Deficiency of the following enzymes may be characterised by the following: carbamoyl phosphate synthetase I and hyperammonaemia.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "a": 2,
+          "e": "Statement I: Citrullinaemia is a deficiency of argininosuccinate synthetase; ornithine transcarbamoylase deficiency gives hyperammonaemia with orotic aciduria. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "38d2d0",
-          "q": "The urea cycle: synthesis of carbamoyl phosphate is enhanced by amino acid ingestion.",
+          "q": "The urea cycle:\nI. synthesis of carbamoyl phosphate is enhanced by amino acid ingestion.\nII. ornithine transcarbamoylase is also active in the cytosol of humans.\nIII. the generation of a mole of urea requires the expenditure of four ATPs.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "Arginine stimulates N-acetylglutamate synthase, and N-acetylglutamate activates carbamoyl phosphate synthetase I.",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "6ddb4b",
-          "q": "The urea cycle: ornithine transcarbamoylase is also active in the cytosol of humans.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "It is a mitochondrial enzyme.",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "d85795",
-          "q": "The urea cycle: the generation of a mole of urea requires the expenditure of four ATPs.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "Four high-energy phosphate bonds are used (2 ATP for carbamoyl phosphate, and ATP to AMP for argininosuccinate).",
+          "e": "Note on this question: The printed key marks A (I, II and III), but statement II is false, and the printed answer codes have no option for I and III only. The original options are preserved. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "22d02b",
-          "q": "Ammonia is toxic because: it inhibits the Na⁺/K⁺-ATPase system.",
+          "q": "Ammonia is toxic because:\nI. it inhibits the Na⁺/K⁺-ATPase system.\nII. it reverses the glutamate dehydrogenase reaction.\nIII. it impedes synthesis of the neurotransmitter gamma-aminobutyric acid.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "5403a7",
-          "q": "Ammonia is toxic because: it reverses the glutamate dehydrogenase reaction.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "Excess ammonia pushes α-ketoglutarate to glutamate, depleting the TCA cycle.",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "5dd11b",
-          "q": "Ammonia is toxic because: it impedes synthesis of the neurotransmitter gamma-aminobutyric acid.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "e": "Statement II: Excess ammonia pushes α-ketoglutarate to glutamate, depleting the TCA cycle. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "7cca1d",
-          "q": "Cystathioninuria is associated with: reduced affinity of cystathionine γ-lyase (for pyridoxal phosphate).",
+          "q": "Cystathionuria is associated with the following:\nI. reduced affinity of cystathionine γ-lyase (for pyridoxal phosphate).\nII. deficiency of biotin.\nIII. deficiency of cystathionine β-synthase.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "014360",
-          "q": "Cystathioninuria is associated with: deficiency of biotin.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "a33815",
-          "q": "Cystathioninuria is associated with: deficiency of cystathionine β-synthase.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "That deficiency causes homocystinuria.",
+          "a": 3,
+          "e": "Statement III: That deficiency causes homocystinuria. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "15a286",
-          "q": "Homocystinuria is caused by a deficiency of cystathionine β-synthase.",
+          "q": "Homocystinuria is caused by:\nI. methionine synthase.\nII. pyridoxal phosphate.\nIII. deficiency of cystathionine β-synthase.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 0,
-          "e": "Homocysteine cannot be converted to cystathionine, so it and methionine build up.",
+          "a": 4,
+          "e": "Only statement III matches the source key: cystathionine β-synthase deficiency causes classical homocystinuria. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "42e0ab",
-          "q": "Isovaleric acidaemia is characterised by: speech defects.",
+          "q": "Isovaleryl acidemia is characterized by:\nI. speech defects.\nII. mild mental retardation.\nIII. a cheesy (sweaty feet) odour.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 1,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "194829",
-          "q": "Isovaleric acidaemia is characterised by: mild mental retardation.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "e52e3a",
-          "q": "Isovaleric acidaemia is characterised by: a cheesy (sweaty feet) odour.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "Isovaleric acid accumulates.",
+          "a": 2,
+          "e": "Statement III: Isovaleric acid accumulates. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "cd1f53",
-          "q": "The carbon skeleton of cysteine is metabolised to: pyruvate.",
+          "q": "The carbon skeleton of cysteine is metabolised to:\nI. pyruvate.\nII. taurine.\nIII. glutathione.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "80edac",
-          "q": "The carbon skeleton of cysteine is metabolised to: taurine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "0a8199",
-          "q": "The carbon skeleton of cysteine is metabolised to: glutathione.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "Glutathione is a tripeptide made from glutamate, cysteine and glycine; cysteine is built into it, not broken down to it.",
+          "e": "Statement III: Glutathione is a tripeptide made from glutamate, cysteine and glycine; cysteine is built into it, not broken down to it. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "d8078b",
-          "q": "Intermittent branched-chain ketonuria is characterised by: symptoms appearing early in life.",
+          "q": "Intermittent branch chain ketonuria is characterized by:\nI. symptoms appearing early in life.\nII. being a variant of maple syrup urine disease.\nIII. deficiency of the α-keto acid dehydrogenase complex.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 1,
-          "e": "It is a milder variant with attacks in later childhood, often triggered by infection.",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "a61654",
-          "q": "Intermittent branched-chain ketonuria is characterised by: being a variant of maple syrup urine disease.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "599f06",
-          "q": "Intermittent branched-chain ketonuria is characterised by: deficiency of the α-keto acid dehydrogenase complex.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "a": 2,
+          "e": "Statement I: It is a milder variant with attacks in later childhood, often triggered by infection. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "e9ff08",
-          "q": "The α-keto acid dehydrogenase complex is similar to: the pyruvate dehydrogenase complex.",
+          "q": "α-keto acid dehydrogenase complex is synonymous to:\nI. the pyruvate dehydrogenase complex.\nII. glutamate dehydrogenase.\nIII. malate dehydrogenase.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 0,
-          "e": "Both have E1, E2 and E3 and use thiamine pyrophosphate, lipoate, CoA, FAD and NAD⁺.",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "6af911",
-          "q": "The α-keto acid dehydrogenase complex is similar to: glutamate dehydrogenase.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "76d626",
-          "q": "The α-keto acid dehydrogenase complex is similar to: malate dehydrogenase.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "",
+          "a": 3,
+          "e": "Statement I: Both have E1, E2 and E3 and use thiamine pyrophosphate, lipoate, CoA, FAD and NAD⁺. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "3b368d",
-          "q": "The components of folic acid are: para-aminobenzoic acid.",
+          "q": "The components of folic acid are:\nI. para-aminobenzoic acid.\nII. a substituted pteridine.\nIII. glutamine.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "939795",
-          "q": "The components of folic acid are: a substituted pteridine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "199619",
-          "q": "The components of folic acid are: glutamine.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "It carries glutamate, not glutamine.",
+          "e": "Statement III: It carries glutamate, not glutamine. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "ccea74",
-          "q": "The following amino acids are purely glucogenic: serine, alanine, threonine.",
+          "q": "The following groups of amino acids are purely glycogenic:\nI. serine, alanine, threonine.\nII. aspartate, cysteine, histidine.\nIII. isoleucine, asparagine, threonine.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "d963bc",
-          "q": "The following amino acids are purely glucogenic: aspartate, cysteine, histidine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "fc26ce",
-          "q": "The following amino acids are purely glucogenic: isoleucine, asparagine, threonine.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "Isoleucine is both glucogenic and ketogenic.",
+          "e": "Statement III: Isoleucine is both glucogenic and ketogenic. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "1268ff",
-          "q": "The following amino acids are both glucogenic and ketogenic: isoleucine.",
+          "q": "The following amino acids are both glycogenic and ketogenic:\nI. isoleucine.\nII. tyrosine.\nIII. serine.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "d2a9af",
-          "q": "The following amino acids are both glucogenic and ketogenic: tyrosine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "ef8cbc",
-          "q": "The following amino acids are both glucogenic and ketogenic: serine.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "Serine is purely glucogenic.",
+          "e": "Statement III: Serine is purely glucogenic. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "d03d1b",
-          "q": "The carbon skeletons of the following amino acids are converted to acetyl-CoA: tyrosine.",
+          "q": "The carbon skeletons of the following amino acids are converted to acetyl CoA:\nI. tyrosine.\nII. isoleucine.\nIII. tryptophan.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "f6362e",
-          "q": "The carbon skeletons of the following amino acids are converted to acetyl-CoA: isoleucine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "b2d19a",
-          "q": "The carbon skeletons of the following amino acids are converted to acetyl-CoA: tryptophan.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "557bb4",
-          "q": "Polar uncharged amino acids include: serine.",
+          "q": "Polar uncharged amino acids:\nI. serine.\nII. cysteine.\nIII. methionine.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "0fa704",
-          "q": "Polar uncharged amino acids include: cysteine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "6a7b3c",
-          "q": "Polar uncharged amino acids include: methionine.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "Methionine is non-polar.",
+          "e": "Statement III: Methionine is non-polar. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "c6e5ae",
-          "q": "The following are polar positively charged amino acids: arginine.",
+          "q": "The following are polar positively charged amino acids:\nI. arginine.\nII. glutamine.\nIII. glutamate.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "80a643",
-          "q": "The following are polar positively charged amino acids: glutamine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "Glutamine is polar but uncharged.",
-          "t": "",
-          "tp": "amino-acid-metabolism"
-        },
-        {
-          "id": "8c5045",
-          "q": "The following are polar positively charged amino acids: glutamate.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "Glutamate is negatively charged.",
+          "a": 3,
+          "e": "Statement II: Glutamine is polar but uncharged. Statement III: Glutamate is negatively charged. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
@@ -11985,565 +11547,241 @@
       "questions": [
         {
           "id": "91ea43",
-          "q": "Inborn errors of metabolism: may be manifested early in life.",
+          "q": "Inborn errors of metabolism:\nI. may be manifested early in life.\nII. may be manifested later in life.\nIII. dependent on external factors.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "da7592",
-          "q": "Inborn errors of metabolism: may be manifested later in life.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "a": 1,
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "71cd40",
-          "q": "The biochemical consequences of a metabolic block involve: a reduction in substrate concentration.",
+          "q": "The biochemical consequences of metabolic block involve:\nI. a reduction in substrate concentration.\nII. interference with feedback mechanisms.\nIII. reduced formation of product.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 1,
-          "e": "The substrate accumulates behind the block.",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "9d10e6",
-          "q": "The biochemical consequences of a metabolic block involve: interference with feedback mechanisms.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "af0388",
-          "q": "The biochemical consequences of a metabolic block involve: reduced formation of product.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "a": 2,
+          "e": "Statement I: The substrate accumulates behind the block. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "50c7c7",
-          "q": "The initial specimen for detection of inborn errors of metabolism is: red cell haemolysates.",
+          "q": "Initial specimen for detection of inborn errors of metabolism:\nI. red cell haemolysates.\nII. skin biopsies.\nIII. urine.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 1,
-          "e": "Enzyme assays on cells come later, to confirm.",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "ab4972",
-          "q": "The initial specimen for detection of inborn errors of metabolism is: skin biopsies.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "Biopsies are used to confirm the diagnosis.",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "385e80",
-          "q": "The initial specimen for detection of inborn errors of metabolism is: urine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "a": 4,
+          "e": "Statement I: Enzyme assays on cells come later, to confirm. Statement II: Biopsies are used to confirm the diagnosis. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "206028",
-          "q": "Specimens for prenatal screening for inborn errors of metabolism include: a chorionic villus sample.",
+          "q": "Specimen for prenatal screening for inborn error of metabolism include:\nI. a chorionic villus sample.\nII. amniotic fluid.\nIII. a liver biopsy.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "84e1d1",
-          "q": "Specimens for prenatal screening for inborn errors of metabolism include: amniotic fluid.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "3f46d1",
-          "q": "Specimens for prenatal screening for inborn errors of metabolism include: a liver biopsy.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "",
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "d239da",
-          "q": "Neonatal screening for inborn errors focuses on a disease that is: relatively common in the population.",
+          "q": "Neonatal screening for inborn error focuses on a disease:\nI. relatively common in the population.\nII. treatable.\nIII. easily tested.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "7a64a3",
-          "q": "Neonatal screening for inborn errors focuses on a disease that is: treatable.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "941905",
-          "q": "Neonatal screening for inborn errors focuses on a disease that is: easily tested.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "701619",
-          "q": "Late clinical findings of inborn errors of metabolism may include: failure to thrive.",
+          "q": "Late clinical findings of inborn errors of metabolism may include:\nI. failure to thrive.\nII. persistent jaundice.\nIII. intellectual disability.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "6cde58",
-          "q": "Late clinical findings of inborn errors of metabolism may include: persistent jaundice.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "0b1ec3",
-          "q": "Late clinical findings of inborn errors of metabolism may include: intellectual disability.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "67d4b4",
-          "q": "Routine laboratory investigations for an inborn error of metabolism with an acid–base disturbance include: blood gases.",
+          "q": "Routine laboratory investigations for inborn error of metabolism related acid-base disturbance:\nI. blood gases.\nII. bicarbonate.\nIII. plasma ammonia.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "ac1d14",
-          "q": "Routine laboratory investigations for an inborn error of metabolism with an acid–base disturbance include: bicarbonate.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "3c364a",
-          "q": "Routine laboratory investigations for an inborn error of metabolism with an acid–base disturbance include: plasma ammonia.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "Ammonia is measured separately, to look for urea cycle defects.",
+          "e": "Statement III: Ammonia is measured separately, to look for urea cycle defects. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "a34096",
-          "q": "Management of inborn errors of metabolism focuses on: limiting precursors in the affected pathway.",
+          "q": "Management of inborn errors of metabolism focuses on:\nI. limiting precursors in the affected pathway.\nII. reducing the accumulated products.\nIII. supplying the deficient enzyme.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "b727ae",
-          "q": "Management of inborn errors of metabolism focuses on: reducing the accumulated products.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "941054",
-          "q": "Management of inborn errors of metabolism focuses on: supplying the deficient enzyme.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "a4e7e8",
-          "q": "Phenylketonuria: has an incidence of 1 in 100,000 live births.",
+          "q": "Phenylketonuria:\nI. has an incidence of 1 in 100,000 live births.\nII. is associated with light hair, eyes and skin.\nIII. is an autosomal recessive condition.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 1,
-          "e": "It is about 1 in 10,000 to 15,000.",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "259cf6",
-          "q": "Phenylketonuria: is associated with light hair, eyes and skin.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "209a69",
-          "q": "Phenylketonuria: is an autosomal recessive condition.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "a": 2,
+          "e": "Statement I: It is about 1 in 10,000 to 15,000. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "10395c",
-          "q": "Classic galactosaemia is a result of a defect in the enzyme galactokinase.",
+          "q": "Classic galactosaemia is as a result of a defect in the enzyme:\nI. galactokinase.\nII. UDP-galactose-4-epimerase.\nIII. galactose-1-phosphate uridylyltransferase.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 1,
-          "e": "Galactokinase deficiency gives a milder galactosaemia (cataracts).",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "8f08a6",
-          "q": "Classic galactosaemia is a result of a defect in the enzyme UDP-galactose-4-epimerase.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "b77ae0",
-          "q": "Classic galactosaemia is a result of a defect in the enzyme galactose-1-phosphate uridylyltransferase.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "a": 4,
+          "e": "Statement I: Galactokinase deficiency gives a milder galactosaemia (cataracts). Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "07daff",
-          "q": "Precursor amino acids in the inborn error methylmalonic aciduria include: isoleucine.",
+          "q": "Precursor amino acids in the inborn error of metabolism methyl malonic aciduria:\nI. isoleucine.\nII. leucine.\nIII. serine.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
-          "a": 0,
-          "e": "Isoleucine, valine, methionine and threonine are broken down through propionyl-CoA.",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "ceb6fc",
-          "q": "Precursor amino acids in the inborn error methylmalonic aciduria include: leucine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "Leucine is broken down to acetyl-CoA and acetoacetate, not through propionyl-CoA.",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "fed077",
-          "q": "Precursor amino acids in the inborn error methylmalonic aciduria include: serine.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 1,
-          "e": "",
+          "a": 3,
+          "e": "Statement I: Isoleucine, valine, methionine and threonine are broken down through propionyl-CoA. Statement II: Leucine is broken down to acetyl-CoA and acetoacetate, not through propionyl-CoA. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "e4a612",
-          "q": "Tay–Sachs disease presents with: muscle weakness.",
+          "q": "Tay Sachs disease presents with:\nI. muscle weakness.\nII. diminished muscle tone.\nIII. deterioration of cognitive processes.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "890119",
-          "q": "Tay–Sachs disease presents with: diminished muscle tone.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "847d71",
-          "q": "Tay–Sachs disease presents with: deterioration of cognitive processes.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "a88c85",
-          "q": "Complications seen in a child with severe combined immunodeficiency include: infection from vaccination.",
+          "q": "What is likely to be the complications exhibited by a child with severe combined immunodeficiency:\nI. infection from vaccination.\nII. severe yeast infections.\nIII. greater susceptibility to infection than siblings.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "0986eb",
-          "q": "Complications seen in a child with severe combined immunodeficiency include: severe yeast infections.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "096746",
-          "q": "Complications seen in a child with severe combined immunodeficiency include: greater susceptibility to infection than siblings.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "5911f7",
-          "q": "These conditions are due to mutations in transport proteins: Menkes syndrome.",
+          "q": "These conditions are due to mutations in transport proteins:\nI. Menkes syndrome.\nII. cystinosis.\nIII. thalassaemia.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "A copper transporter (ATP7A).",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "866041",
-          "q": "These conditions are due to mutations in transport proteins: cystinosis.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "The lysosomal cystine transporter (cystinosin).",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "ca781c",
-          "q": "These conditions are due to mutations in transport proteins: thalassaemia.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "Thalassaemia is reduced synthesis of globin chains.",
+          "e": "Statement I: A copper transporter (ATP7A). Statement II: The lysosomal cystine transporter (cystinosin). Statement III: Thalassaemia is reduced synthesis of globin chains. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "931e7d",
-          "q": "In osteogenesis imperfecta: the gene COL1A1 is implicated.",
+          "q": "In osteogenesis imperfecta:\nI. the gene COL1A1 is implicated.\nII. triple helix formation is slow.\nIII. cross-linking of the protein fibres is compact.",
           "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "4da384",
-          "q": "In osteogenesis imperfecta: triple helix formation is slow.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "53065d",
-          "q": "In osteogenesis imperfecta: cross-linking of the protein fibres is compact.",
-          "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 1,
-          "e": "Collagen fibres are abnormal and poorly cross-linked.",
+          "e": "Statement III: Collagen fibres are abnormal and poorly cross-linked. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },
         {
           "id": "4b7d06",
-          "q": "Inborn errors of metabolism caused by mutation in hormone receptor genes include: dwarfism.",
+          "q": "Inborn errors of metabolism caused by mutation in hormonal receptor genes:\nI. dwarfism.\nII. vitamin D-dependent rickets.\nIII. testicular feminisation.",
           "o": [
-            "True",
-            "False"
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
           ],
           "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "7a9e9d",
-          "q": "Inborn errors of metabolism caused by mutation in hormone receptor genes include: vitamin D-dependent rickets.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
-          "t": "",
-          "tp": "inborn-errors-of-metabolism"
-        },
-        {
-          "id": "94367b",
-          "q": "Inborn errors of metabolism caused by mutation in hormone receptor genes include: testicular feminisation.",
-          "o": [
-            "True",
-            "False"
-          ],
-          "a": 0,
-          "e": "",
+          "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
           "t": "",
           "tp": "inborn-errors-of-metabolism"
         },

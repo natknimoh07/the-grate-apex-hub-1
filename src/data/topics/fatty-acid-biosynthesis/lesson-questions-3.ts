@@ -1,0 +1,51 @@
+// Biochemistry → Fatty Acid Biosynthesis: 50 more practice questions for lesson 3 (owner, 2026-12-07),
+// written from the lesson text. IDs: lqL-S-n = lesson L, section S, question n.
+import { fill, mcq, multi, order, tf, type QuestionDraft } from '@/data/topics/build';
+import type { ConceptId } from '@/data/topics/fatty-acid-biosynthesis/sources';
+
+type Q = QuestionDraft<ConceptId>;
+
+export const lessonQuestions3: Q[] = [
+  // ─── S1 The first step ─────────────────────────────────────────────
+  mcq('lq3-1-1', 'acetyl-coa-carboxylase', 'Why is acetyl-CoA “activated” before chain building?', 'On its own it is not reactive enough to drive chain building', ['On its own it is too large to enter the cytosol of the cell', 'On its own it is destroyed by the enzymes of the synthase', 'On its own it is already bound to the fatty acid synthase'], { explanation: 'A carbon dioxide is attached to it first.' }),
+  mcq('lq3-1-2', 'acetyl-coa-carboxylase', 'Which enzyme carries out the first step of fatty acid synthesis?', 'Acetyl-CoA carboxylase', ['Fatty acid synthase', 'ATP-citrate lyase', 'Malic enzyme'], { explanation: 'A carboxylase adds a carboxyl group.' }),
+  mcq('lq3-1-3', 'acetyl-coa-carboxylase', 'What is the product of acetyl-CoA carboxylase?', 'Malonyl-CoA', ['Acetoacetyl-CoA', 'Palmitoyl-CoA', 'Citrate'], { explanation: 'Acetyl-CoA plus carboxyl.' }),
+  mcq('lq3-1-4', 'acetyl-coa-carboxylase', 'How many carbons does the acyl part of malonyl-CoA have?', 'Three', ['Two', 'Four', 'Six'], { explanation: 'Two from acetyl plus the new carboxyl carbon.' }),
+  mcq('lq3-1-5', 'acetyl-coa-carboxylase', 'How many carbons does malonyl-CoA supply to the chain in each turn?', 'Two', ['One', 'Three', 'Four'], { explanation: 'The carboxyl carbon is lost as CO₂.' }),
+  mcq('lq3-1-6', 'acetyl-coa-carboxylase', 'Why is this step the main control point of the pathway?', 'It is the first step that commits acetyl-CoA to fat synthesis', ['It is the last step before the fatty acid is released', 'It is the only step that needs NADPH from the cytosol', 'It is the step that happens inside the mitochondria'], { explanation: 'The first committed step.' }),
+  mcq('lq3-1-7', 'acetyl-coa-carboxylase', 'When insulin is high, what happens to acetyl-CoA carboxylase?', 'It is switched on', ['It is switched off', 'It is destroyed', 'It moves into the mitochondria'], { explanation: 'In the fed state.' }),
+  mcq('lq3-1-8', 'acetyl-coa-carboxylase', 'What happens to acetyl-CoA carboxylase during fasting?', 'Hormones such as glucagon switch it off', ['Hormones such as insulin switch it on', 'It is released into the blood', 'It is converted into fatty acid synthase'], { explanation: 'Fasting shuts the pathway down.' }),
+  tf({ id: 'lq3-1-9', conceptId: 'acetyl-coa-carboxylase', statement: 'Acetyl-CoA carboxylase is the main control point of fatty acid synthesis.', answer: true, explanation: 'It is the committed step.' }),
+  tf({ id: 'lq3-1-10', conceptId: 'acetyl-coa-carboxylase', statement: 'Glucagon switches acetyl-CoA carboxylase on.', answer: false, explanation: 'Glucagon switches it off; insulin switches it on.' }),
+  fill('lq3-1-11', 'acetyl-coa-carboxylase', 'The activated building block made by this step is ____-CoA.', ['malonyl'], { explanation: 'Malonyl-CoA.' }),
+  mcq('lq3-1-12', 'acetyl-coa-carboxylase', 'What does a carboxylase add?', 'A carboxyl group', ['A phosphate group', 'A hydroxyl group', 'An acetyl group'], { explanation: 'Taken from CO₂.' }),
+  mcq('lq3-1-13', 'acetyl-coa-carboxylase', 'Which hormone state favours fat synthesis?', 'Fed state, with high insulin', ['Fasting state, with high glucagon', 'Exercise, with high adrenaline', 'Starvation, with high cortisol'], { explanation: 'Insulin switches on the control enzyme.' }),
+  // ─── S2 Behind the reaction ────────────────────────────────────────
+  mcq('lq3-2-1', 'acc-energy', 'What helper molecule does acetyl-CoA carboxylase use?', 'Biotin', ['Thiamine', 'Riboflavin', 'Pyridoxal phosphate'], { explanation: 'Biotin is a B vitamin bound to the enzyme.' }),
+  mcq('lq3-2-2', 'acc-energy', 'What does biotin do?', 'Carries carbon dioxide temporarily', ['Carries electrons temporarily', 'Carries acyl groups temporarily', 'Carries phosphate temporarily'], { explanation: 'It acts as a CO₂ carrier.' }),
+  mcq('lq3-2-3', 'acc-energy', 'How many halves does the reaction have?', 'Two', ['One', 'Three', 'Four'], { explanation: 'Carboxylation of biotin, then transfer to acetyl-CoA.' }),
+  mcq('lq3-2-4', 'acc-energy', 'In the first half, where does the CO₂ come from?', 'Bicarbonate', ['Pyruvate', 'Citrate', 'Acetyl-CoA'], { explanation: 'It is attached to biotin.' }),
+  mcq('lq3-2-5', 'acc-energy', 'What pays for attaching CO₂ to biotin?', 'The breakdown of one ATP', ['The breakdown of one NADPH', 'The loss of one acetyl group', 'The splitting of citrate'], { explanation: 'It needs energy.' }),
+  mcq('lq3-2-6', 'acc-energy', 'What happens in the second half?', 'The loaded biotin passes CO₂ to acetyl-CoA', ['The loaded biotin passes CO₂ to bicarbonate', 'The loaded biotin passes ATP to acetyl-CoA', 'The loaded biotin is released from the enzyme'], { explanation: 'Malonyl-CoA forms.' }),
+  mcq('lq3-2-7', 'acc-energy', 'How many ATP are used for each malonyl-CoA made?', 'One', ['Two', 'Three', 'None'], { explanation: 'This is where the energy of synthesis is spent.' }),
+  mcq('lq3-2-8', 'acc-energy', 'How much ATP does every two carbons added to a fatty acid cost at this step?', 'One ATP', ['Two ATP', 'Half an ATP', 'No ATP'], { explanation: 'One malonyl-CoA per turn.' }),
+  tf({ id: 'lq3-2-9', conceptId: 'acc-energy', statement: 'The acetyl-CoA carboxylase reaction can easily run backwards.', answer: false, explanation: 'It is irreversible.' }),
+  tf({ id: 'lq3-2-10', conceptId: 'acc-energy', statement: 'ATP is used for every malonyl-CoA that is made.', answer: true, explanation: 'One ATP each.' }),
+  fill('lq3-2-11', 'acc-energy', 'The B vitamin used as a CO₂ carrier by acetyl-CoA carboxylase is ____.', ['biotin'], { explanation: 'Attached to the enzyme.' }),
+  multi('lq3-2-12', 'acc-energy', 'What does the first half of the reaction need? Select all that apply.', ['Biotin on the enzyme', 'Bicarbonate', 'ATP'], ['NADPH', 'Citrate'], { explanation: 'The CO₂ goes onto biotin first.' }),
+  order('lq3-2-13', 'acc-energy', 'Put the steps of the reaction in order.', ['ATP is split to give energy', 'CO₂ from bicarbonate is attached to biotin', 'The loaded biotin swings to acetyl-CoA', 'CO₂ is passed on to acetyl-CoA', 'Malonyl-CoA is formed'], { explanation: 'Energy, loading, swing, transfer, product.' }),
+  mcq('lq3-2-14', 'acc-energy', 'Where in fatty acid synthesis is ATP spent?', 'At the formation of malonyl-CoA', ['At the joining of the two groups', 'At each of the two reductions', 'At the release of palmitate'], { explanation: 'The synthase itself does not use ATP.' }),
+  // ─── S3 Why add CO₂ at all? ────────────────────────────────────────
+  mcq('lq3-3-1', 'co2-fate', 'Why is joining two acyl groups directly difficult?', 'Forming the carbon–carbon bond is energetically uphill', ['Forming the carbon–carbon bond releases too much heat', 'Forming the carbon–carbon bond needs oxygen in the cytosol', 'Forming the carbon–carbon bond needs a membrane protein'], { explanation: 'On its own the reaction would not go.' }),
+  mcq('lq3-3-2', 'co2-fate', 'What happens to the carboxyl group when malonyl joins the growing chain?', 'It is released as carbon dioxide', ['It is kept as part of the chain', 'It is converted into a hydroxyl group', 'It is passed on to biotin again'], { explanation: 'The loss of CO₂ releases energy.' }),
+  mcq('lq3-3-3', 'co2-fate', 'What drives the formation of the new carbon–carbon bond?', 'The energy and electrons released as CO₂ leaves', ['The energy released as ATP is split on the synthase', 'The energy released as NADPH is oxidised on the synthase', 'The energy released as water is added to the chain'], { explanation: 'The two are coupled.' }),
+  mcq('lq3-3-4', 'co2-fate', 'How can the temporary CO₂ be compared?', 'To a loaded spring', ['To a permanent label', 'To a waste product', 'To a final end product'], { explanation: 'Energy is stored when attached and released when it leaves.' }),
+  mcq('lq3-3-5', 'co2-fate', 'What is formed when an acetyl group and a malonyl group are joined in the first turn?', 'Acetoacetyl-ACP, a four-carbon chain', ['Palmitoyl-ACP, a sixteen-carbon chain', 'Butyryl-ACP, a four-carbon saturated chain', 'Malonyl-ACP, a three-carbon chain'], { explanation: '2 + 3 − 1 = 4 carbons.' }),
+  tf({ id: 'lq3-3-6', conceptId: 'co2-fate', statement: 'The added CO₂ stays in the fatty acid chain.', answer: false, explanation: 'It leaves again at condensation.' }),
+  tf({ id: 'lq3-3-7', conceptId: 'co2-fate', statement: 'The cell carboxylates acetyl-CoA now so that it can decarboxylate later.', answer: true, explanation: 'The CO₂ is a temporary handle.' }),
+  fill('lq3-3-8', 'co2-fate', 'The reaction that joins the two groups is called a ____ reaction.', ['condensation'], { explanation: 'It forms a new carbon–carbon bond.' }),
+  mcq('lq3-3-9', 'co2-fate', 'Which carbon of malonyl is lost as CO₂?', 'The carboxyl carbon added by acetyl-CoA carboxylase', ['The carbon next to the thioester bond', 'The methyl carbon of the original acetyl group', 'The carbon of the CoA part'], { explanation: 'It is the same carbon that was added.' }),
+  mcq('lq3-3-10', 'co2-fate', 'What does the lecture mean by carboxylating now to decarboxylate later?', 'The CO₂ pays for making the new carbon–carbon bond', ['The CO₂ is a waste product that must be removed', 'The CO₂ is needed only to make the chain water-soluble', 'The CO₂ is used to make the final carboxyl group of palmitate'], { explanation: 'Energy stored at carboxylation is spent at condensation.' }),
+  mcq('lq3-3-11', 'co2-fate', 'Which stage of the cycle does the loss of CO₂ drive?', 'Elongation (condensation)', ['Reduction of the keto group', 'Dehydration', 'Release of palmitate'], { explanation: 'It makes the joining favourable.' }),
+  tf({ id: 'lq3-3-12', conceptId: 'co2-fate', statement: 'Without the extra carboxyl group, joining two acetyl groups would be strongly favourable.', answer: false, explanation: 'It would be energetically uphill.' }),
+];

@@ -9,6 +9,7 @@ import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/cholesterol-and-bile-biosynthesis/polish';
 import { assertionReasonQuestions } from '@/data/topics/cholesterol-and-bile-biosynthesis/assertion-reason';
 import { lessons } from '@/data/topics/cholesterol-and-bile-biosynthesis/lessons';
+import { lessonQuestions } from '@/data/topics/cholesterol-and-bile-biosynthesis/lesson-questions';
 import { questions } from '@/data/topics/cholesterol-and-bile-biosynthesis/questions';
 import { sectionQuestions } from '@/data/topics/cholesterol-and-bile-biosynthesis/section-questions';
 import {
@@ -32,7 +33,7 @@ const built = buildTopic({
   contentVersion: 1,
   concepts,
   lessons,
-  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions],
+  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
   diagrams,
 });
