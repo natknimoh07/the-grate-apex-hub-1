@@ -1,0 +1,65 @@
+// Biochemistry → Amino Acid Metabolism: 50 more practice questions for lesson 9 (owner, 2026-12-07),
+// written from the lesson text. IDs: lqL-S-n = lesson L, section S, question n.
+import { fill, mcq, multi, order, tf, type QuestionDraft } from '@/data/topics/build';
+import type { ConceptId } from '@/data/topics/amino-acid-metabolism/sources';
+
+type Q = QuestionDraft<ConceptId>;
+
+export const lessonQuestions9: Q[] = [
+  // ─── S1 Three carriers ─────────────────────────────────────────────
+  mcq('lq9-1-1', 'one-carbon-carriers', 'Which is the most oxidised form of one-carbon unit?', 'Carbon dioxide', ['A methyl group', 'A methylene group', 'A formyl group'], { explanation: 'Slide 22.' }),
+  mcq('lq9-1-2', 'one-carbon-carriers', 'Which is the most reduced form?', 'A methyl group', ['Carbon dioxide', 'A formyl group', 'A methenyl group'], { explanation: 'Slide 22.' }),
+  mcq('lq9-1-3', 'one-carbon-carriers', 'Which carrier carries carbon dioxide?', 'Biotin', ['Tetrahydrofolate', 'S-Adenosylmethionine', 'Lipoic acid'], { explanation: 'Carboxylation reactions.' }),
+  mcq('lq9-1-4', 'one-carbon-carriers', 'Which enzymes use biotin?', 'Acetyl-CoA carboxylase and pyruvate carboxylase', ['Pyruvate dehydrogenase and α-ketoglutarate dehydrogenase', 'Glutamate dehydrogenase and lactate dehydrogenase', 'Hexokinase and phosphofructokinase'], { explanation: 'Slide 23.' }),
+  mcq('lq9-1-5', 'one-carbon-carriers', 'Which carrier carries one-carbon units at intermediate oxidation states?', 'Tetrahydrofolate', ['Biotin', 'S-Adenosylmethionine', 'Coenzyme A'], { explanation: 'Formyl to methyl.' }),
+  mcq('lq9-1-6', 'one-carbon-carriers', 'Which carrier is the main donor for methylation?', 'S-Adenosylmethionine', ['Biotin', 'Tetrahydrofolate', 'Pyridoxal phosphate in the liver'], { explanation: 'Methyl only.' }),
+  mcq('lq9-1-7', 'one-carbon-carriers', 'What binds biotin tightly in raw egg white?', 'Avidin', ['Albumin', 'Lysozyme', 'Ovalbumin'], { explanation: 'Can cause deficiency.' }),
+  mcq('lq9-1-8', 'one-carbon-carriers', 'Where does biotin come from?', 'The diet and gut bacteria', ['The liver only as part of the pathway', 'Sunlight only', 'Muscle only'], { explanation: 'Slide 23.' }),
+  mcq('lq9-1-9', 'one-carbon-carriers', 'How is biotin attached to the enzyme?', 'To the ε-amino group of a lysine', ['To a cysteine sulphur at the same time', 'To a serine hydroxyl', 'To a histidine ring'], { explanation: 'Biocytin.' }),
+  mcq('lq9-1-10', 'one-carbon-carriers', 'What does bicarbonate form with biotin and ATP?', 'Carboxybiotin', ['Biotin sulfoxide', 'Biotin methyl ester', 'Avidin–biotin'], { explanation: 'Hands CO₂ to the acceptor.' }),
+  tf({ id: 'lq9-1-11', conceptId: 'one-carbon-carriers', statement: 'Cooking egg white destroys the avidin that traps biotin.', answer: true, explanation: 'Uncooked egg white is the problem.' }),
+  tf({ id: 'lq9-1-12', conceptId: 'one-carbon-carriers', statement: 'SAM carries carbon dioxide.', answer: false, explanation: 'It carries methyl groups.' }),
+  order('lq9-1-13', 'one-carbon-carriers', 'Put one-carbon forms from most to least oxidised.', ['Carbon dioxide', 'Formyl', 'Methenyl', 'Methylene', 'Methyl'], { explanation: 'Slide 22.' }),
+  // ─── S2 Tetrahydrofolate ───────────────────────────────────────────
+  mcq('lq9-2-1', 'thf', 'What is folate also called?', 'Vitamin B₉', ['Vitamin B₆', 'Vitamin B₁₂', 'Vitamin B₂'], { explanation: 'Slide 25.' }),
+  mcq('lq9-2-2', 'thf', 'Which three parts make up folate?', 'A pteridine ring, PABA and glutamate', ['A purine ring, PABA and aspartate', 'A pteridine ring, biotin and glutamate', 'A pyrimidine ring, ribose and phosphate'], { explanation: 'Slide 28.' }),
+  mcq('lq9-2-3', 'thf', 'What is folic acid?', 'The synthetic form used in supplements and fortified foods', ['The natural form in leafy vegetables only in most tissues in the cell', 'The form in animal fat', 'The storage form in the liver'], { explanation: 'Pteroylmonoglutamic acid.' }),
+  mcq('lq9-2-4', 'thf', 'Which enzyme reduces folate?', 'Dihydrofolate reductase', ['Thymidylate synthase', 'Methionine synthase', 'Serine hydroxymethyltransferase'], { explanation: 'Two steps.' }),
+  mcq('lq9-2-5', 'thf', 'What does dihydrofolate reductase use?', 'NADPH', ['NADH', 'FADH₂', 'ATP'], { explanation: 'For both steps.' }),
+  mcq('lq9-2-6', 'thf', 'Which atoms of THF carry one-carbon units?', 'N⁵ and N¹⁰, or both', ['N¹ and N³ only during the first step', 'C² and C⁸ only', 'O⁴ and S²'], { explanation: 'Slide 32.' }),
+  mcq('lq9-2-7', 'thf', 'Why is dihydrofolate reductase a drug target?', 'Blocking it with methotrexate stops DNA synthesis', ['Blocking it with methotrexate stops fat synthesis', 'Blocking it with sulfonamides stops DNA synthesis', 'Blocking it with aspirin stops protein synthesis'], { explanation: 'Used to treat cancer.' }),
+  mcq('lq9-2-8', 'thf', 'How many glutamate residues can the poly-γ-glutamate tail have?', 'Up to five', ['Up to one', 'Up to twenty', 'Exactly two'], { explanation: 'Slide 32.' }),
+  mcq('lq9-2-9', 'thf', 'Which is also a name for folic acid?', 'Pteroylmonoglutamic acid', ['Pyridoxal phosphate in healthy people', 'Cobalamin', 'Riboflavin'], { explanation: 'Slide 31.' }),
+  mcq('lq9-2-10', 'thf', 'What is pteroic acid?', 'A pteridine joined to p-aminobenzoic acid', ['A pteridine joined to glutamic acid in the cell', 'A purine joined to ribose', 'A pyrimidine joined to phosphate'], { explanation: 'Adding glutamate gives folic acid.' }),
+  tf({ id: 'lq9-2-11', conceptId: 'thf', statement: 'Folate must be reduced to be active.', answer: true, explanation: 'To tetrahydrofolate.' }),
+  tf({ id: 'lq9-2-12', conceptId: 'thf', statement: 'The forms of THF cannot be converted into one another.', answer: false, explanation: 'They are interconvertible.' }),
+  fill('lq9-2-13', 'thf', 'Folate is reduced first to dihydrofolate and then to ____.', ['tetrahydrofolate', 'THF', 'FH4'], { explanation: 'FH₄.' }),
+  // ─── S3 The one-carbon pool ────────────────────────────────────────
+  mcq('lq9-3-1', 'thf', 'What is the most important source of one-carbon units?', 'Serine', ['Alanine', 'Valine', 'Leucine'], { explanation: 'Serine to glycine.' }),
+  mcq('lq9-3-2', 'thf', 'What forms when serine becomes glycine?', 'N⁵,N¹⁰-methylene-tetrahydrofolate', ['N⁵-formyl-tetrahydrofolate in most cells', 'N⁵-methyl-tetrahydrofolate', 'Dihydrofolate'], { explanation: 'Slide 33.' }),
+  mcq('lq9-3-3', 'thf', 'Why is dietary carbohydrate a major source of one-carbon units?', 'Serine is made from glucose', ['Glucose is burnt to make folate', 'Glucose binds folate in the gut', 'Glucose is made from serine'], { explanation: 'Slide 35.' }),
+  mcq('lq9-3-4', 'thf', 'Which other amino acid gives a formimino group?', 'Histidine', ['Tyrosine', 'Leucine', 'Lysine'], { explanation: 'Via formiminoglutamate.' }),
+  mcq('lq9-3-5', 'thf', 'Which forms supply carbons 2 and 8 of the purine ring?', 'Formyl and methenyl', ['Methylene and methyl', 'Formimino and methyl', 'Carboxyl and formyl'], { explanation: 'Making adenine and guanine.' }),
+  mcq('lq9-3-6', 'thf', 'What does the methylene form do?', 'Converts dUMP to dTMP', ['Converts dTMP to dUMP', 'Converts glycine to serine', 'Converts methionine to SAM'], { explanation: 'Making thymine.' }),
+  mcq('lq9-3-7', 'thf', 'What happens to N⁵-methyl-THF?', 'It gives its methyl to vitamin B₁₂, which converts homocysteine to methionine', ['It gives its methyl to biotin, which converts pyruvate to oxaloacetate under normal conditions', 'It gives its methyl to SAM, which converts serine to glycine', 'It gives its methyl to PLP, which converts glutamate to GABA'], { explanation: 'Links folate and sulphur.' }),
+  mcq('lq9-3-8', 'thf', 'What may low folate do to DNA?', 'Cause uracil to be wrongly built in, making DNA unstable', ['Cause thymine to be removed, making DNA stable', 'Cause DNA to be copied twice per division', 'Cause DNA to bind more histone'], { explanation: 'Slide 44.' }),
+  mcq('lq9-3-9', 'thf', 'Which defect is the neural tube defect shown?', 'Spina bifida', ['Cleft palate', 'Hydrocephalus', 'Anencephaly alone'], { explanation: 'Slide 43.' }),
+  mcq('lq9-3-10', 'thf', 'Which neurotransmitters are inhibitory amino acids?', 'Glycine, GABA, β-alanine and taurine', ['Glutamate, aspartate and cysteine in the liver', 'Homocysteine and aspartate', 'Dopamine and serotonin'], { explanation: 'Slide 45.' }),
+  tf({ id: 'lq9-3-11', conceptId: 'thf', statement: 'Folate supports the synthesis of methionine, purines and thymine.', answer: true, explanation: 'Slide 35.' }),
+  tf({ id: 'lq9-3-12', conceptId: 'thf', statement: 'Formate is a source of the formyl form of THF.', answer: true, explanation: 'Along with tryptophan.' }),
+  multi('lq9-3-13', 'thf', 'Which depend on one-carbon units from THF? Select all that apply.', ['Methionine', 'Purines', 'Thymine'], ['Cholesterol', 'Glycogen'], { explanation: 'Slide 35.' }),
+  // ─── S4 Sulfonamides and folate disorders ──────────────────────────
+  mcq('lq9-4-1', 'folate-disorders', 'How do humans obtain folate?', 'From the diet', ['By making it from PABA', 'By making it from glucose', 'By making it from serine'], { explanation: 'We lack the bacterial enzymes.' }),
+  mcq('lq9-4-2', 'folate-disorders', 'How do many bacteria obtain folate?', 'They make their own from simpler molecules', ['They take it from the host blood as part of the pathway', 'They do not need folate', 'They take it from the soil only'], { explanation: 'Using PABA.' }),
+  mcq('lq9-4-3', 'folate-disorders', 'Which enzyme adds PABA to a pteridine?', 'Dihydropteroate synthetase', ['Dihydrofolate reductase at the same time', 'Thymidylate synthase', 'Methionine synthase'], { explanation: 'Absent in humans.' }),
+  mcq('lq9-4-4', 'folate-disorders', 'How do sulphonamides act?', 'They resemble PABA and compete for the bacterial enzyme', ['They resemble folate and block human uptake', 'They resemble glutamate and block the ribosome in most tissues', 'They resemble glucose and block the cell wall'], { explanation: 'Competitive inhibition.' }),
+  mcq('lq9-4-5', 'folate-disorders', 'Why are human cells unaffected by sulphonamides?', 'They do not make folate this way', ['They destroy the drug quickly', 'They have a different ribosome during the first step', 'They have a thick cell wall'], { explanation: 'Selective toxicity.' }),
+  mcq('lq9-4-6', 'folate-disorders', 'Which of these is an inborn error of folate metabolism?', 'Methylenetetrahydrofolate reductase deficiency', ['Phenylalanine hydroxylase deficiency in healthy people', 'Homogentisate dioxygenase deficiency', 'Tyrosinase deficiency'], { explanation: 'Slide 39.' }),
+  mcq('lq9-4-7', 'folate-disorders', 'What does poor folate status do to DNA methylation?', 'Reduces SAM, so DNA is under-methylated', ['Raises SAM, so DNA is over-methylated in the cell', 'Has no effect on methylation', 'Moves methylation to RNA'], { explanation: 'And homocysteine rises.' }),
+  mcq('lq9-4-8', 'folate-disorders', 'What does low thymidylate cause?', 'Wrong incorporation of uracil into DNA', ['Wrong incorporation of thymine into RNA', 'Excess synthesis of purines', 'Excess formation of cysteine'], { explanation: 'Slide 40.' }),
+  mcq('lq9-4-9', 'folate-disorders', 'Why are women advised to take folic acid before and during early pregnancy?', 'To prevent neural tube defects in the baby', ['To prevent anaemia in the father', 'To prevent jaundice in the baby', 'To prevent clotting in the mother'], { explanation: 'Slide 40.' }),
+  mcq('lq9-4-10', 'folate-disorders', 'Which conditions are linked with folate deficiency?', 'Anaemia, cancer, cardiovascular disease and myelin damage', ['Obesity, gout and hypertension under normal conditions as part of the pathway', 'Asthma, eczema and hay fever', 'Fractures, rickets and scurvy'], { explanation: 'Slide 40.' }),
+  tf({ id: 'lq9-4-11', conceptId: 'folate-disorders', statement: 'Humans have dihydropteroate synthetase.', answer: false, explanation: 'Only bacteria do.' }),
+  tf({ id: 'lq9-4-12', conceptId: 'folate-disorders', statement: 'Poor folate status slows DNA synthesis and cell division.', answer: true, explanation: 'Slide 40.' }),
+  fill('lq9-4-13', 'folate-disorders', 'Sulphonamides compete with ____ (abbreviated PABA).', ['para-aminobenzoic acid', 'p-aminobenzoic acid', 'paba'], { explanation: 'For the bacterial enzyme.' }),
+];

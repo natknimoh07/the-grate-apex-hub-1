@@ -196,17 +196,21 @@ const lesson3: Draft = {
     {
       title: 'Decarboxylation',
       kind: 'mechanism',
-      paragraphs: ['Amino acids are decarboxylated to amines, some with important roles (AA1 slides 52–55).'],
+      paragraphs: [
+        'Amino acids are decarboxylated to amines, some with important roles (AA1 slides 52–55).',
+        'The lecture also lists **GABA** as a derivative of **glutamate** (AA3 slide 37). Glutamate loses its carboxyl group to form GABA, an inhibitory neurotransmitter.',
+      ],
       table: {
         columns: ['Amine', 'From', 'Role'],
         rows: [
           ['Histamine', 'Histidine', 'Stimulates gastric secretion; immune response (itching)'],
+          ['GABA (γ-aminobutyric acid)', 'Glutamate', 'Inhibitory neurotransmitter (AA3 slide 37)'],
           ['Dopamine', 'DOPA', 'Intermediate to adrenaline; the “feel good” neurotransmitter'],
           ['Serotonin (5-hydroxytryptamine)', '5-Hydroxytryptophan', 'Neurotransmitter for mood and memory'],
         ],
       },
       keyPoints: ['Histidine versus histamine (slide 53): histidine is a basic, essential **amino acid** with a **carboxyl group**, important for growth and repair of tissue and the source of histamine; histamine is an amine with no carboxyl group, made from histidine by decarboxylation, and released in injury and allergic and inflammatory reactions, causing smooth muscle contraction and dilation of capillaries.'],
-      sourceRefs: a1([52, 53, 54, 55]),
+      sourceRefs: [...a1([52, 53, 54, 55]), ...a3([37])],
     },
     {
       title: 'Transamination',
@@ -483,10 +487,10 @@ const lesson7: Draft = {
   title: 'Tyrosine, Tryptophan, Histidine and Serine',
   description: 'What tyrosine becomes, the tyrosinaemias, alkaptonuria and albinism, serotonin and melatonin from tryptophan, histidinaemia, and serine and glycine.',
   xp: 25,
-  sourceRefs: a2([23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 40, 41, 42, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 56]),
+  sourceRefs: a2([23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 56]),
   objectives: [
     'List the metabolic fates of tyrosine and the steps of catecholamine synthesis',
-    'Match the tyrosinaemias, alkaptonuria and albinism to their enzyme defects',
+    'Match the tyrosinaemias, alkaptonuria and albinism to their enzyme defects, and distinguish albinism from vitiligo',
     'Describe serotonin, melatonin and niacin formation from tryptophan',
     'Describe histidinaemia and the formation of serine and glycine',
   ],
@@ -520,6 +524,7 @@ const lesson7: Draft = {
       kind: 'clinical',
       paragraphs: [
         'About 10% of neonates have temporarily raised **tyrosine**, from vitamin C deficiency or immature liver enzymes in prematurity (AA2 slide 28).',
+        'Slide 39 contrasts congenital partial or complete loss of melanin in **albinism** with the patchy pigment loss of **vitiligo**, where melanocytes do not produce enough melanin. The slide describes vitiligo as autoimmune and says sunburn, emotional distress or chemical exposure may trigger or worsen it. It also describes **melanism** as excess melanin causing very dark skin or hair in animals.',
       ],
       table: {
         columns: ['Disorder', 'Deficient enzyme', 'Features'],
@@ -533,7 +538,7 @@ const lesson7: Draft = {
       },
       keyPoints: ['==People with PKU may have light skin and hair but are *not* albinos: they get enough **tyrosine** from the diet to make melanin (AA2 slide 38).=='],
       notes: [{ kind: 'check', text: 'AA2 names the alkaptonuria enzyme as homogentisate 1,2-dioxygenase (slide 35) and homogentisic acid oxidase (slide 44), and its review question asks how alkaptonuria differs from homogentisic aciduria. Both names are kept; the difference is not quizzed.' }],
-      sourceRefs: a2([27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 40, 44]),
+      sourceRefs: a2([27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 44]),
     },
     {
       title: 'Tryptophan',

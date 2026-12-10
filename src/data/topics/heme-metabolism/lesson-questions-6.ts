@@ -1,0 +1,58 @@
+// Biochemistry → Haem Metabolism: 50 more practice questions for lesson 6 (owner, 2026-12-07), written
+// from the lesson text. IDs: lqL-S-n = lesson L, section S, question n.
+import { fill, mcq, multi, order, tf, type QuestionDraft } from '@/data/topics/build';
+import type { ConceptId } from '@/data/topics/heme-metabolism/sources';
+
+type Q = QuestionDraft<ConceptId>;
+
+export const lessonQuestions6: Q[] = [
+  // ─── S1 Where the haem comes from ──────────────────────────────────
+  mcq('lq6-1-1', 'haem-sources', 'How long do red blood cells live?', 'About 120 days', ['About 12 days', 'About 12 months', 'About 1,200 days'], { explanation: 'Then they become stiff and are removed.' }),
+  mcq('lq6-1-2', 'haem-sources', 'Which cells remove old red cells from the circulation?', 'Macrophages of the reticuloendothelial system, especially in the spleen', ['Neutrophils of the bone marrow, especially in the long bones', 'Platelets of the blood, especially in small vessels', 'Hepatocytes of the liver, especially near the bile ducts'], { explanation: 'Their haemoglobin is then broken down.' }),
+  mcq('lq6-1-3', 'haem-sources', 'Which is the main source of haem for catabolism?', 'The haemoglobin of old red cells', ['The myoglobin of muscle', 'The catalase of the liver', 'The cytochromes of the respiratory chain'], { explanation: 'About 85%.' }),
+  mcq('lq6-1-4', 'haem-sources', 'Which of these is a smaller source of haem for breakdown?', 'Cytochrome P450 enzymes of the liver', ['Plasma albumin', 'Dietary fat', 'Collagen of the skin at the same time'], { explanation: 'Along with myoglobin, catalase and cytochromes.' }),
+  mcq('lq6-1-5', 'haem-sources', 'What is ineffective erythropoiesis?', 'Destruction of red cells while they are still developing in the bone marrow', ['Destruction of red cells while they are circulating in the spleen in most tissues', 'Excess making of red cells in response to low oxygen', 'Failure of the liver to conjugate bilirubin at birth'], { explanation: 'Raised in pernicious anaemia and thalassaemia.' }),
+  mcq('lq6-1-6', 'haem-sources', 'About how much bilirubin does the body make each day?', '250–300 mg', ['25–30 mg', '2.5–3 g', '25–30 g'], { explanation: 'Slide 4.' }),
+  mcq('lq6-1-7', 'haem-sources', 'What share of daily bilirubin comes from old red cells?', 'About 85%', ['About 15%', 'About 50%', 'About 100%'], { explanation: 'The rest is from ineffective erythropoiesis and other haem proteins.' }),
+  tf({ id: 'lq6-1-8', conceptId: 'haem-sources', statement: 'Ineffective erythropoiesis increases greatly in thalassaemia.', answer: true, explanation: 'Developing cells are destroyed.' }),
+  tf({ id: 'lq6-1-9', conceptId: 'haem-sources', statement: 'Myoglobin and catalase contribute no haem to catabolism.', answer: false, explanation: 'They give smaller amounts.' }),
+  multi('lq6-1-10', 'haem-sources', 'Which are sources of haem for breakdown? Select all that apply.', ['Haemoglobin of old red cells', 'Myoglobin', 'Catalase', 'Respiratory chain cytochromes'], ['Plasma albumin', 'Dietary starch'], { explanation: 'Slide 2.' }),
+  fill('lq6-1-11', 'haem-sources', 'Red cells are removed by macrophages of the ____ system.', ['reticuloendothelial'], { explanation: 'Especially in the spleen.' }),
+  // ─── S2 Haem oxygenase ─────────────────────────────────────────────
+  mcq('lq6-2-1', 'haem-oxygenase', 'Which enzyme begins haem breakdown?', 'Haem oxygenase', ['Biliverdin reductase', 'UDP-glucuronyl transferase', 'Ferrochelatase'], { explanation: 'It opens the porphyrin ring.' }),
+  mcq('lq6-2-2', 'haem-oxygenase', 'Where does it cut the ring?', 'At the α-methene bridge between the two pyrroles carrying vinyl groups', ['At the β-methene bridge between two propionate pyrroles during the first step', 'At the iron atom in the centre of the ring', 'At the bond between globin and the ring'], { explanation: 'One specific bridge.' }),
+  mcq('lq6-2-3', 'haem-oxygenase', 'What does the reaction need?', 'Oxygen and electrons from NADPH', ['Water and electrons from NADH', 'ATP and electrons from FADH₂', 'Carbon dioxide and electrons from glutathione'], { explanation: 'Slide 3.' }),
+  mcq('lq6-2-4', 'haem-oxygenase', 'What happens to the bridge carbon?', 'It is released as carbon monoxide', ['It is released as carbon dioxide in healthy people', 'It is kept as a methyl group', 'It is released as methane'], { explanation: 'Breathed out through the lungs.' }),
+  mcq('lq6-2-5', 'haem-oxygenase', 'What is special about the carbon monoxide made here?', 'It is the only reaction in the body that produces it', ['It is the main way the body stores oxygen', 'It is the signal that starts red cell making in the cell', 'It is the product that turns bile green'], { explanation: 'A small fraction of haemoglobin always carries it.' }),
+  mcq('lq6-2-6', 'haem-oxygenase', 'What happens to the iron released?', 'It is recycled to make new haem', ['It is excreted in the bile', 'It is burnt for energy in the mitochondria', 'It is converted to bilirubin'], { explanation: 'Iron is valuable.' }),
+  mcq('lq6-2-7', 'haem-oxygenase', 'How is haem oxygenase regulated?', 'It is induced by its substrate, haem', ['It is repressed by its substrate, haem', 'It is induced by bilirubin only', 'It is repressed by iron only'], { explanation: 'More haem, more enzyme.' }),
+  mcq('lq6-2-8', 'haem-oxygenase', 'Why is iron-free protoporphyrin not broken down by it?', 'The enzyme acts only on haem', ['The enzyme is blocked by protoporphyrin', 'The enzyme needs globin to be present', 'The enzyme works only in the nucleus'], { explanation: 'It requires the iron-containing ring.' }),
+  tf({ id: 'lq6-2-9', conceptId: 'haem-oxygenase', statement: 'Haem oxygenase uses NADPH as its electron source.', answer: true, explanation: 'Haem + O₂ + NADPH.' }),
+  tf({ id: 'lq6-2-10', conceptId: 'haem-oxygenase', statement: 'Haem oxygenase closes the porphyrin ring.', answer: false, explanation: 'It opens it.' }),
+  fill('lq6-2-11', 'haem-oxygenase', 'Haem oxygenase releases iron, carbon monoxide and ____.', ['biliverdin'], { explanation: 'A green linear tetrapyrrole.' }),
+  // ─── S3 Biliverdin → bilirubin ─────────────────────────────────────
+  mcq('lq6-3-1', 'biliverdin-to-bilirubin', 'What is biliverdin?', 'A green straight chain of four pyrroles', ['A yellow ring of four pyrroles', 'A colourless chain of two pyrroles in most cells', 'A red protein of four chains'], { explanation: 'Biliverdin IXα.' }),
+  mcq('lq6-3-2', 'biliverdin-to-bilirubin', 'Which enzyme turns biliverdin into bilirubin?', 'Biliverdin reductase', ['Haem oxygenase', 'Glucuronyl transferase', 'Ferritin reductase'], { explanation: 'A cytosolic enzyme.' }),
+  mcq('lq6-3-3', 'biliverdin-to-bilirubin', 'What does biliverdin reductase use?', 'NADPH', ['NADH', 'FADH₂', 'ATP'], { explanation: 'It adds hydrogen to the central bridge.' }),
+  mcq('lq6-3-4', 'biliverdin-to-bilirubin', 'What colour is bilirubin?', 'Orange-yellow', ['Green', 'Purple-black under normal conditions', 'Colourless'], { explanation: 'Bilirubin IXα.' }),
+  mcq('lq6-3-5', 'biliverdin-to-bilirubin', 'What is the type of reaction at the central bridge?', 'A reduction, adding hydrogen', ['An oxidation, removing hydrogen', 'A hydrolysis, adding water', 'A decarboxylation, removing CO₂'], { explanation: 'The bridge becomes CH₂.' }),
+  mcq('lq6-3-6', 'biliverdin-to-bilirubin', 'Which colour change does a bruise show over the days?', 'Purple-black, then green, then yellow', ['Yellow, then green, then purple-black', 'Green, then purple-black, then yellow', 'Red, then blue, then colourless'], { explanation: 'Haemoglobin, biliverdin, bilirubin.' }),
+  mcq('lq6-3-7', 'biliverdin-to-bilirubin', 'What does the green stage of a bruise show?', 'Biliverdin from haem breakdown', ['Bilirubin from biliverdin reduction', 'Haemoglobin from new red cells', 'Iron from ferritin'], { explanation: 'The bruise is breaking down haem.' }),
+  tf({ id: 'lq6-3-8', conceptId: 'biliverdin-to-bilirubin', statement: 'Biliverdin is converted to bilirubin by a reduction.', answer: true, explanation: 'Slides 4 and 20.' }),
+  tf({ id: 'lq6-3-9', conceptId: 'biliverdin-to-bilirubin', statement: 'Biliverdin is yellow and bilirubin is green.', answer: false, explanation: 'Biliverdin is green, bilirubin orange-yellow.' }),
+  order('lq6-3-10', 'biliverdin-to-bilirubin', 'Put the stages of haem breakdown in order.', ['Haem', 'Biliverdin', 'Bilirubin'], { explanation: 'Oxygenase, then reductase.' }),
+  fill('lq6-3-11', 'biliverdin-to-bilirubin', 'Biliverdin reductase works in the ____.', ['cytosol'], { explanation: 'NADPH-dependent.' }),
+  // ─── S4 Inside the macrophage ──────────────────────────────────────
+  mcq('lq6-4-1', 'macrophage-handling', 'How does a macrophage take in an old red cell?', 'By phagocytosis', ['By pinocytosis of the plasma', 'By passive diffusion', 'By active transport of haem'], { explanation: 'It then digests it in a phagolysosome.' }),
+  mcq('lq6-4-2', 'macrophage-handling', 'What happens to the globin?', 'It is broken down into amino acids that are reused', ['It is converted to bilirubin and excreted', 'It is stored in the macrophage as ferritin', 'It is released into the blood unchanged'], { explanation: 'Globin is a protein.' }),
+  mcq('lq6-4-3', 'macrophage-handling', 'Where may the iron be stored in the macrophage?', 'As ferritin or haemosiderin', ['As transferrin or ceruloplasmin', 'As albumin or globin', 'As bilirubin or biliverdin'], { explanation: 'Or released into the blood.' }),
+  mcq('lq6-4-4', 'macrophage-handling', 'Which protein carries iron in the blood?', 'Transferrin', ['Albumin', 'Ferritin', 'Haptoglobin'], { explanation: 'To the bone marrow.' }),
+  mcq('lq6-4-5', 'macrophage-handling', 'Which copper-containing protein helps iron bind transferrin?', 'Ceruloplasmin', ['Ferritin in the liver', 'Albumin', 'Ligandin'], { explanation: 'It oxidises iron so it can bind.' }),
+  mcq('lq6-4-6', 'macrophage-handling', 'Where does transferrin deliver iron for reuse?', 'The bone marrow, to make new red cells', ['The kidney, to make urine', 'The bile duct, to make bile as part of the pathway', 'The skin, to make melanin'], { explanation: 'Iron is recycled.' }),
+  mcq('lq6-4-7', 'macrophage-handling', 'What is the bilirubin leaving the macrophage called?', 'Unconjugated bilirubin', ['Conjugated bilirubin at the same time', 'Direct bilirubin', 'Stercobilin'], { explanation: 'Not yet modified by the liver.' }),
+  mcq('lq6-4-8', 'macrophage-handling', 'How does unconjugated bilirubin travel in the blood?', 'Bound to albumin, because it is insoluble in water', ['Free in the plasma, because it is soluble in water', 'Inside red cells, because it is soluble in lipid', 'Bound to transferrin, because it is a metal'], { explanation: 'It is insoluble.' }),
+  tf({ id: 'lq6-4-9', conceptId: 'macrophage-handling', statement: 'The iron released from haem is not wasted.', answer: true, explanation: 'It is stored or sent on in transferrin.' }),
+  tf({ id: 'lq6-4-10', conceptId: 'macrophage-handling', statement: 'The porphyrin ring is converted to amino acids.', answer: false, explanation: 'It becomes bilirubin; globin gives amino acids.' }),
+  multi('lq6-4-11', 'macrophage-handling', 'What becomes of the parts of haemoglobin? Select all that apply.', ['Globin is broken down into amino acids', 'The ring is converted to bilirubin', 'Iron is stored or carried by transferrin'], ['Globin is converted to bilirubin', 'Iron is excreted in the bile'], { explanation: 'Slides 12 and 19.' }),
+  fill('lq6-4-12', 'macrophage-handling', 'Unconjugated bilirubin is carried in the blood bound to ____.', ['albumin'], { explanation: 'It is water-insoluble.' }),
+];

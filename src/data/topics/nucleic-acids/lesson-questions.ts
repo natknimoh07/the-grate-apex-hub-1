@@ -1,0 +1,15 @@
+import { lessonQuestions1 } from '@/data/topics/nucleic-acids/lesson-questions-1';
+import { lessonQuestions2 } from '@/data/topics/nucleic-acids/lesson-questions-2';
+import { lessonQuestions3 } from '@/data/topics/nucleic-acids/lesson-questions-3';
+import { lessonQuestions4 } from '@/data/topics/nucleic-acids/lesson-questions-4';
+import { lessonQuestions5 } from '@/data/topics/nucleic-acids/lesson-questions-5';
+import { lessonQuestions6 } from '@/data/topics/nucleic-acids/lesson-questions-6';
+import { lessonQuestions7 } from '@/data/topics/nucleic-acids/lesson-questions-7';
+import { lessonQuestions8 } from '@/data/topics/nucleic-acids/lesson-questions-8';
+import { lessonQuestions9 } from '@/data/topics/nucleic-acids/lesson-questions-9';
+import { lessonQuestions10 } from '@/data/topics/nucleic-acids/lesson-questions-10';
+import { lessonQuestions11 } from '@/data/topics/nucleic-acids/lesson-questions-11';
+import { lessonQuestions12 } from '@/data/topics/nucleic-acids/lesson-questions-12';
+import { lessonQuestions13 } from '@/data/topics/nucleic-acids/lesson-questions-13';
+import { lessonQuestions14 } from '@/data/topics/nucleic-acids/lesson-questions-14';
+export const lessonQuestions = [...lessonQuestions1, ...lessonQuestions2, ...lessonQuestions3, ...lessonQuestions4, ...lessonQuestions5, ...lessonQuestions6, ...lessonQuestions7, ...lessonQuestions8, ...lessonQuestions9, ...lessonQuestions10, ...lessonQuestions11, ...lessonQuestions12, ...lessonQuestions13, ...lessonQuestions14];

@@ -12,6 +12,7 @@ import { lessons } from '@/data/topics/fatty-acid-biosynthesis/lessons';
 import { moreQuestions } from '@/data/topics/fatty-acid-biosynthesis/more-questions';
 import { questions } from '@/data/topics/fatty-acid-biosynthesis/questions';
 import { sectionQuestions } from '@/data/topics/fatty-acid-biosynthesis/section-questions';
+import { lessonQuestions } from '@/data/topics/fatty-acid-biosynthesis/lesson-questions';
 import {
   concepts,
   diagrams,
@@ -33,7 +34,7 @@ const built = buildTopic({
   contentVersion: 2,
   concepts,
   lessons,
-  questions: [...questions, ...moreQuestions, ...assertionReasonQuestions, ...sectionQuestions],
+  questions: [...questions, ...moreQuestions, ...assertionReasonQuestions, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
   diagrams,
 });

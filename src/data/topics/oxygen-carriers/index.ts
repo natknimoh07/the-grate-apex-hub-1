@@ -11,6 +11,7 @@ import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/oxygen-carriers/polish';
 import { assertionReasonQuestions } from '@/data/topics/oxygen-carriers/assertion-reason';
 import { lessons } from '@/data/topics/oxygen-carriers/lessons';
+import { lessonQuestions } from '@/data/topics/oxygen-carriers/lesson-questions';
 import { questions } from '@/data/topics/oxygen-carriers/questions';
 import { thalassaemiaQuestions } from '@/data/topics/oxygen-carriers/thalassaemias';
 import {
@@ -34,7 +35,7 @@ const built = buildTopic({
   contentVersion: 2,
   concepts,
   lessons,
-  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions, ...thalassaemiaQuestions],
+  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions, ...thalassaemiaQuestions, ...lessonQuestions],
   discrepancies,
   diagrams,
 });

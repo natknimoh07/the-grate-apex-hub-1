@@ -47,6 +47,7 @@ function fromBank(q, topic, set) {
   if (options.some((option) => !option) || new Set(options).size !== options.length) return null;
   const trueFalse = options.length === 2 && /^true$/i.test(options[0]) && /^false$/i.test(options[1]);
   const letters = options.every((option) => /^[A-E]$/.test(option));
+  const printedLabels = options.every((option) => /^[A-E][.)]\s*/.test(option));
   return {
     id: `p:${set}:${q.id}`,
     topic,
@@ -54,7 +55,7 @@ function fromBank(q, topic, set) {
     prompt: clean(plainText(q.q)),
     options,
     answer: q.a,
-    fixed: trueFalse || letters || options.some((option) => ORDER_WORDS.test(option)) || undefined,
+    fixed: trueFalse || letters || printedLabels || options.some((option) => ORDER_WORDS.test(option)) || undefined,
   };
 }
 

@@ -4,9 +4,9 @@
 // and every answer was checked against the lectures and textbooks (a printed key that was wrong
 // was not followed). The sets carry no source names (owner's choice).
 //
-// Papers that use "multiple completion" (i / ii / iii) are written as one true/false statement
-// per line, like the existing haem and haemoglobin papers. Questions already in any bank
-// (same words) are skipped, so this is safe to run again.
+// The amino-acid and inborn-error papers use an I / II / III multiple-completion format.
+// `biochem-multiple-completion.mjs` preserves that printed format and its A–E answer code.
+// Questions already in any bank (same words) are skipped, so this is safe to run again.
 //
 // After running: node scripts/sort-past-questions-by-topic.mjs, then
 // node --import ./tests/register.mjs scripts/build-battle-bank.mjs
@@ -15,6 +15,7 @@
 
 import { readFileSync, readdirSync, writeFileSync } from 'fs';
 import { createHash } from 'crypto';
+import { restoreBankMultipleCompletion, restoreMultipleCompletion } from './biochem-multiple-completion.mjs';
 
 const BANK_DIR = 'public/curriculum';
 const qid = (text) => createHash('sha256').update(text).digest('hex').slice(0, 6);
@@ -462,13 +463,24 @@ const isKnown = (q) => {
 
 const path = `${BANK_DIR}/hb2-biochemistry.json`;
 const bank = JSON.parse(readFileSync(path, 'utf8'));
+
+// Restore the paper's I/II/III multiple-completion format without re-importing
+// or changing any other questions. The source answer-code choices are in the
+// original paper's answer-code summary.
+if (process.argv.includes('--restore-completion-format-only')) {
+  restoreBankMultipleCompletion(bank);
+  writeFileSync(path, `${JSON.stringify(bank, null, 2)}\n`);
+  console.log('Restored the printed multiple-completion format in the amino-acid and inborn-error sets.');
+  process.exit(0);
+}
+
 let added = 0;
 for (const paper of PLAN) {
   const existing = bank.sets.find((set) => set.name.endsWith(`— ${paper.label}`));
   const fresh = [];
   const seen = new Set(existing ? existing.questions.map((q) => q.id) : []);
   let skipped = 0;
-  for (const q of paper.questions) {
+  for (const q of restoreMultipleCompletion(paper.questions, paper.label)) {
     if (seen.has(q.id) || isKnown(q)) { skipped++; continue; }
     seen.add(q.id);
     fresh.push(q);

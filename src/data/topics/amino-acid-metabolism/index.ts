@@ -9,6 +9,7 @@ import { buildTopic } from '@/data/topics/build';
 import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/amino-acid-metabolism/polish';
 import { lessons } from '@/data/topics/amino-acid-metabolism/lessons';
+import { lessonQuestions } from '@/data/topics/amino-acid-metabolism/lesson-questions';
 import { questions } from '@/data/topics/amino-acid-metabolism/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/amino-acid-metabolism/sources';
 
@@ -24,7 +25,7 @@ const built = buildTopic({
   contentVersion: 1,
   concepts,
   lessons,
-  questions: [...questions, ...sectionQuestions],
+  questions: [...questions, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
   diagrams: [],
 });

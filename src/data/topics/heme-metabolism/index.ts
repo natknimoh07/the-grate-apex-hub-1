@@ -10,6 +10,7 @@ import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/heme-metabolism/polish';
 import { assertionReasonQuestions } from '@/data/topics/heme-metabolism/assertion-reason';
 import { lessons } from '@/data/topics/heme-metabolism/lessons';
+import { lessonQuestions } from '@/data/topics/heme-metabolism/lesson-questions';
 import { questions } from '@/data/topics/heme-metabolism/questions';
 import {
   concepts,
@@ -32,7 +33,7 @@ const built = buildTopic({
   contentVersion: 1,
   concepts,
   lessons,
-  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions],
+  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
   diagrams,
 });

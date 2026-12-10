@@ -40,12 +40,12 @@ export const concepts = {
   'radical-reactions': { lessonId: L(2), name: 'Radical–radical and radical–non-radical reactions', category: 'core', relevance: 'core', sourceRefs: [...hb([15, 21]), ...fy([9, 10]), ...sg([13, 14])] },
   'major-ros': { lessonId: L(2), name: 'Superoxide, hydrogen peroxide, singlet oxygen and hydroxyl radical', category: 'core', relevance: 'core', sourceRefs: [...hb([34, 35, 36]), ...sg([59])] },
   'nitric-oxide-peroxynitrite': { lessonId: L(2), name: 'Nitric oxide, peroxynitrite and peroxyl radicals', category: 'core', relevance: 'core', sourceRefs: sg([7, 11, 41, 59]) },
-  'fenton-haber-weiss': { lessonId: L(2), name: 'Fenton and Haber–Weiss reactions; transition metals; reduction of oxygen', category: 'visual-process', relevance: 'core', sourceRefs: [...hb([37, 69]), ...sg([9, 59])] },
+  'fenton-haber-weiss': { lessonId: L(2), name: 'Fenton and Haber–Weiss reactions; transition metals; reduction of oxygen', category: 'visual-process', relevance: 'core', sourceRefs: [...hb([20, 37, 69]), ...sg([9, 59])] },
 
   // Lesson 3 — How free radicals damage cells
-  'toxicity-mechanisms': { lessonId: L(3), name: 'Mechanisms of free radical toxicity', category: 'core', relevance: 'core', sourceRefs: [...hb([13, 17, 18, 19]), ...fy([11]), ...sg([33, 36])] },
+  'toxicity-mechanisms': { lessonId: L(3), name: 'Mechanisms of free radical toxicity', category: 'core', relevance: 'core', sourceRefs: [...hb([13, 17, 18, 19, 20, 28]), ...fy([11]), ...sg([33, 36])] },
   'lipid-peroxidation': { lessonId: L(3), name: 'Lipid peroxidation', category: 'visual-process', relevance: 'core', sourceRefs: [...hb([22, 23, 24, 25, 29]), ...fy([12, 13]), ...sg([18, 19, 20, 21])] },
-  'protein-damage': { lessonId: L(3), name: 'Oxidative damage to proteins', category: 'core', relevance: 'core', sourceRefs: sg([23, 24, 36]) },
+  'protein-damage': { lessonId: L(3), name: 'Oxidative damage to proteins', category: 'core', relevance: 'core', sourceRefs: [...hb([28]), ...sg([23, 24, 36])] },
   'dna-damage': { lessonId: L(3), name: 'Oxidative DNA damage', category: 'core', relevance: 'core', sourceRefs: [...hb([26, 27]), ...fy([14, 15]), ...sg([13, 16, 36])] },
   'dna-repair-outcomes': { lessonId: L(3), name: 'Repair, failed repair and mutation of damaged DNA', category: 'core', relevance: 'core', sourceRefs: sg([17, 37, 38]) },
   'oxidised-ldl': { lessonId: L(3), name: 'Why oxidised LDL is atherogenic', category: 'clinical', relevance: 'core', sourceRefs: [...hb([32, 33]), ...sg([41])] },
@@ -56,13 +56,13 @@ export const concepts = {
   'antioxidant-enzymes': { lessonId: L(4), name: 'SOD, catalase, glutathione peroxidase and the antioxidant enzyme system', category: 'core', relevance: 'core', sourceRefs: [...hb([40, 48]), ...fy([24, 25]), ...sg([28])] },
   'antioxidant-network': { lessonId: L(4), name: 'Protecting red cells; NADPH and glutathione', category: 'core', relevance: 'core', sourceRefs: sg([3, 29]) },
   'antioxidant-vitamins': { lessonId: L(4), name: 'Antioxidant vitamins and other antioxidants', category: 'core', relevance: 'core', sourceRefs: [...hb([41, 44, 45]), ...sg([28, 31, 32])] },
-  'chain-breaking': { lessonId: L(4), name: 'Stopping lipid peroxidation: vitamin E, the antioxidant team, GPx4 and PON1', category: 'visual-process', relevance: 'core', sourceRefs: sg([22, 30]) },
+  'chain-breaking': { lessonId: L(4), name: 'Stopping lipid peroxidation: vitamin E, the antioxidant team, GPx4 and PON1', category: 'visual-process', relevance: 'core', sourceRefs: [...hb([30]), ...sg([22, 30])] },
   'antioxidant-sources': { lessonId: L(4), name: 'Food sources and location of antioxidants', category: 'supporting', relevance: 'supporting', sourceRefs: [...hb([42, 47, 49]), ...fy([27]), ...sg([57, 61])] },
 
   // Lesson 5 — ROS in disease
   'ros-disease': { lessonId: L(5), name: 'Oxidative stress, ageing and disease', category: 'clinical', relevance: 'core', sourceRefs: [...hb([31, 52, 53]), ...fy([18, 19])] },
   'cause-or-consequence': { lessonId: L(5), name: 'Cause or consequence; why tissue injury causes oxidative stress', category: 'clinical', relevance: 'core', sourceRefs: sg([35, 62]) },
-  'ros-cancer': { lessonId: L(5), name: 'Free radicals and antioxidants in carcinogenesis', category: 'clinical', relevance: 'core', sourceRefs: hb([58, 59, 61, 62, 63]) },
+  'ros-cancer': { lessonId: L(5), name: 'Free radicals and antioxidants in carcinogenesis', category: 'clinical', relevance: 'core', sourceRefs: hb([58, 59, 60, 61, 62, 63]) },
   'p53-lung-cancer': { lessonId: L(5), name: 'Radiation, p53 and lung carcinogenesis', category: 'clinical', relevance: 'core', sourceRefs: sg([46, 47, 48, 63]) },
   'ros-hiv-pregnancy': { lessonId: L(5), name: 'HIV, pregnancy, diabetic embryopathy and Down syndrome', category: 'clinical', relevance: 'core', sourceRefs: [...hb([51, 54, 55, 56, 57, 58]), ...fy([20, 21, 22])] },
   'ros-transplant': { lessonId: L(5), name: 'Transplantation and measuring oxidative stress', category: 'clinical', relevance: 'core', sourceRefs: [...hb([64, 65, 66, 67]), ...fy([23, 26])] },

@@ -1,0 +1,68 @@
+// Biochemistry → Amino Acid Metabolism: 50 more practice questions for lesson 1 (owner, 2026-12-07),
+// written from the lesson text. IDs: lqL-S-n = lesson L, section S, question n.
+import { fill, mcq, multi, order, tf, type QuestionDraft } from '@/data/topics/build';
+import type { ConceptId } from '@/data/topics/amino-acid-metabolism/sources';
+
+type Q = QuestionDraft<ConceptId>;
+
+export const lessonQuestions1: Q[] = [
+  // ─── S1 The α-amino acid ───────────────────────────────────────────
+  mcq('lq1-1-1', 'aa-structure', 'Which four groups are attached to the α-carbon of an amino acid?', 'An amino group, a carboxyl group, a hydrogen and a side chain', ['A hydroxyl group, a carboxyl group, a hydrogen and a phosphate', 'An amino group, a methyl group, a carbonyl and a side chain', 'A thiol group, an amino group, a hydrogen and a sugar ring'], { explanation: 'Arranged in a tetrahedron.' }),
+  mcq('lq1-1-2', 'aa-structure', 'What makes one amino acid differ from another?', 'The side chain, R', ['The amino group', 'The carboxyl group', 'The α-hydrogen'], { explanation: 'It can be as small as H or a large ring.' }),
+  mcq('lq1-1-3', 'aa-structure', 'Why is the α-carbon chiral?', 'It has four different groups attached', ['It has two identical groups attached', 'It carries a double bond to oxygen', 'It lies in the centre of an aromatic ring'], { explanation: 'Mirror-image forms exist.' }),
+  mcq('lq1-1-4', 'aa-structure', 'Which amino acid is not chiral?', 'Glycine', ['Alanine', 'Serine', 'Proline'], { explanation: 'Its side chain is a hydrogen.' }),
+  mcq('lq1-1-5', 'aa-structure', 'Which form is found in the proteins of living things?', 'The L form', ['The D form', 'A 50:50 mixture of D and L', 'Neither, because proteins are achiral'], { explanation: 'Almost entirely L.' }),
+  mcq('lq1-1-6', 'aa-structure', 'What do L and D correspond to in the newer naming system?', 'S and R', ['R and S in the opposite order', 'α and β', 'cis and trans'], { explanation: 'IUPAC nomenclature.' }),
+  mcq('lq1-1-7', 'aa-structure', 'How many α-amino acids are in the genetic code?', '22', ['12', '42', '200'], { explanation: 'Twenty are common.' }),
+  mcq('lq1-1-8', 'aa-structure', 'What is removed when a peptide bond forms?', 'A molecule of water', ['A molecule of carbon dioxide', 'A molecule of ammonia', 'A phosphate group'], { explanation: 'A condensation reaction (slide 10).' }),
+  mcq('lq1-1-9', 'aa-structure', 'What happens to the carboxyl group in a basic environment?', 'It loses a proton and becomes –COO⁻', ['It gains a proton and becomes –COOH₂⁺', 'It loses water and becomes an aldehyde', 'It is reduced to an alcohol group'], { explanation: 'Slide 7.' }),
+  mcq('lq1-1-10', 'aa-structure', 'Where do amino acid carbon skeletons enter metabolism, according to slide 4?', 'Pyruvate, acetyl-CoA and the citric acid cycle', ['The pentose phosphate pathway only under normal conditions', 'The urea cycle only', 'The glycogen granule only'], { explanation: 'While the NH₃ goes to urea.' }),
+  tf({ id: 'lq1-1-11', conceptId: 'aa-structure', statement: 'The α-carbon of glycine is chiral.', answer: false, explanation: 'Two of its groups are the same.' }),
+  tf({ id: 'lq1-1-12', conceptId: 'aa-structure', statement: 'The amino and carboxyl groups give amino acids their name.', answer: true, explanation: 'Slide 5.' }),
+  fill('lq1-1-13', 'aa-structure', 'Proteins are built from ____ amino acids.', ['L', 'l'], { explanation: 'Not D.' }),
+  // ─── S2 Charge and the isoelectric point ───────────────────────────
+  mcq('lq1-2-1', 'aa-ionisation', 'What does amphoteric mean for an amino acid?', 'It can act as both an acid and a base', ['It can act only as an acid', 'It can act only as a base', 'It cannot be charged at any pH in the fed state'], { explanation: 'It has both groups.' }),
+  mcq('lq1-2-2', 'aa-ionisation', 'About what pH does the α-carboxyl group give up its hydrogen?', 'About pH 2', ['About pH 5', 'About pH 9', 'About pH 12'], { explanation: 'pKa near 2.' }),
+  mcq('lq1-2-3', 'aa-ionisation', 'About what pH does the α-amino group lose its extra hydrogen?', 'About pH 9', ['About pH 2', 'About pH 5', 'About pH 7'], { explanation: 'pKa near 9.' }),
+  mcq('lq1-2-4', 'aa-ionisation', 'What is a zwitterion?', 'A molecule with both a positive and a negative charge but no net charge', ['A molecule with two positive charges and a net positive charge in the liver', 'A molecule with no charges at all and no polarity', 'A molecule with two negative charges and a net negative charge'], { explanation: 'The usual state at pH 7.4.' }),
+  mcq('lq1-2-5', 'aa-ionisation', 'What is the isoelectric point?', 'The pH at which the amino acid has no net charge', ['The pH at which the amino acid has the greatest positive charge', 'The pH at which the amino acid is destroyed', 'The pH at which the amino acid is most soluble in fat'], { explanation: 'Slide 22.' }),
+  mcq('lq1-2-6', 'aa-ionisation', 'What does an amino acid do in an electric field at its pI?', 'It does not move', ['It moves to the positive electrode', 'It moves to the negative electrode', 'It spins in place'], { explanation: 'No net charge.' }),
+  mcq('lq1-2-7', 'aa-ionisation', 'What is the charge of an amino acid below its pI?', 'Positive', ['Negative', 'Zero', 'It varies at random'], { explanation: 'It picks up hydrogen ions.' }),
+  mcq('lq1-2-8', 'aa-ionisation', 'What is the charge of an amino acid above its pI?', 'Negative', ['Positive', 'Zero', 'Double positive'], { explanation: 'It loses hydrogen ions.' }),
+  mcq('lq1-2-9', 'aa-ionisation', 'What is the pI of glycine?', '5.97', ['2.34', '9.60', '7.40'], { explanation: '(2.34 + 9.60) ÷ 2.' }),
+  mcq('lq1-2-10', 'aa-ionisation', 'What is pK₂ of glycine (the amino group)?', '9.60', ['2.34', '5.97', '4.80'], { explanation: 'Slide 23.' }),
+  mcq('lq1-2-11', 'aa-ionisation', 'What technique uses charge differences to separate amino acids and proteins?', 'Electrophoresis', ['Centrifugation at low speed', 'Distillation', 'Dialysis alone'], { explanation: 'They move in an electric field.' }),
+  tf({ id: 'lq1-2-12', conceptId: 'aa-ionisation', statement: 'At pH 7.4 most amino acids exist as zwitterions.', answer: true, explanation: 'The carboxyl is negative and the amino positive.' }),
+  tf({ id: 'lq1-2-13', conceptId: 'aa-ionisation', statement: 'Below its pI an amino acid is a cation.', answer: true, explanation: 'Slide 24.' }),
+  fill('lq1-2-14', 'aa-ionisation', 'The pI of a simple amino acid is the average of its two pK values: (pK₁ + pK₂) ÷ ____.', ['2', 'two'], { explanation: 'For glycine 5.97.' }),
+  // ─── S3 From amino acids to proteins ───────────────────────────────
+  mcq('lq1-3-1', 'protein-structure', 'Which groups react to form a peptide bond?', 'The carboxyl of one and the amino group of the next', ['The side chains of two neighbouring amino acids as part of the pathway', 'The two amino groups of adjacent amino acids', 'The carboxyl and hydroxyl of one amino acid'], { explanation: 'Condensation.' }),
+  mcq('lq1-3-2', 'protein-structure', 'How many residues does an oligopeptide have?', 'About 2–10', ['About 11–100', 'More than 100', 'Exactly 1'], { explanation: 'Slide 51.' }),
+  mcq('lq1-3-3', 'protein-structure', 'How many residues does a polypeptide have?', 'About 11–100', ['About 2–10', 'More than 1,000', 'Exactly 2'], { explanation: 'Longer chains are proteins.' }),
+  mcq('lq1-3-4', 'protein-structure', 'What is primary structure?', 'The sequence of amino acids joined by peptide bonds', ['The local folding into helices and sheets', 'The three-dimensional shape of a whole chain at the same time', 'The way several chains fit together'], { explanation: 'The simplest level.' }),
+  mcq('lq1-3-5', 'protein-structure', 'What holds secondary structure together?', 'Hydrogen bonds between backbone atoms', ['Peptide bonds between side chains', 'Ionic bonds between metal atoms', 'Covalent bonds between the helices in most tissues'], { explanation: 'Regular local shapes.' }),
+  mcq('lq1-3-6', 'protein-structure', 'Which are the main secondary structures?', 'The α-helix and the β-pleated sheet', ['The α-sheet and the β-helix', 'The disulphide loop and the zinc finger', 'The primary coil and the tertiary sheet'], { explanation: 'A coil and a zigzag.' }),
+  mcq('lq1-3-7', 'protein-structure', 'What is tertiary structure?', 'The overall three-dimensional shape of one chain', ['The sequence of the amino acids during the first step', 'The local folding into helices', 'The joining of several chains'], { explanation: 'Held by side-chain bonds.' }),
+  mcq('lq1-3-8', 'protein-structure', 'What drives water-avoiding side chains in tertiary structure?', 'They cluster inside the protein', ['They spread over the outside of the protein', 'They form covalent bonds with water', 'They are cut off by proteases'], { explanation: 'The hydrophobic effect.' }),
+  mcq('lq1-3-9', 'protein-structure', 'What is quaternary structure?', 'How several chains fit together in one protein', ['How one chain folds on itself', 'The order of amino acids in a chain', 'The coil of the backbone atoms'], { explanation: 'Haemoglobin has four chains.' }),
+  mcq('lq1-3-10', 'protein-structure', 'Which bond sometimes stabilises quaternary structure?', 'A disulphide bond', ['A glycosidic bond', 'A phosphodiester bond', 'An ester bond'], { explanation: 'Mostly non-covalent bonds.' }),
+  tf({ id: 'lq1-3-11', conceptId: 'protein-structure', statement: 'Haemoglobin has quaternary structure.', answer: true, explanation: 'It has four chains.' }),
+  tf({ id: 'lq1-3-12', conceptId: 'protein-structure', statement: 'Primary structure is held by hydrogen bonds.', answer: false, explanation: 'Peptide bonds hold it.' }),
+  order('lq1-3-13', 'protein-structure', 'Put the levels of protein structure in order.', ['Primary', 'Secondary', 'Tertiary', 'Quaternary'], { explanation: 'Sequence, local folds, whole chain, several chains.' }),
+  // ─── S4 What amino acids do ────────────────────────────────────────
+  mcq('lq1-4-1', 'aa-functions', 'Which of these is made from amino acids as well as proteins?', 'Glucose during fasting, by gluconeogenesis', ['Cholesterol by the mevalonate pathway in the cell', 'Glycogen by the liver only', 'Fatty acids by the pentose pathway'], { explanation: 'Slide 18.' }),
+  mcq('lq1-4-2', 'aa-functions', 'Which amino acid is used to make haem?', 'Glycine', ['Alanine', 'Lysine', 'Valine'], { explanation: 'Along with succinyl-CoA.' }),
+  mcq('lq1-4-3', 'aa-functions', 'Which two amino acids not found in proteins are urea cycle intermediates?', 'Ornithine and citrulline', ['Arginine and leucine', 'Cysteine and cystine', 'Proline and hydroxyproline'], { explanation: 'Non-protein amino acids.' }),
+  mcq('lq1-4-4', 'aa-functions', 'Which amino acid is part of some phospholipids?', 'Serine', ['Valine', 'Lysine', 'Tryptophan'], { explanation: 'Slide 18.' }),
+  mcq('lq1-4-5', 'aa-functions', 'Which amino acid is attached to bile acids?', 'Glycine', ['Serine', 'Alanine', 'Methionine'], { explanation: 'Forming bile salts.' }),
+  mcq('lq1-4-6', 'aa-functions', 'Which two amino acids are themselves neurotransmitters?', 'Glutamate and glycine', ['Tyrosine and tryptophan', 'Histidine and lysine', 'Valine and leucine'], { explanation: 'Aspartate also on slide 26.' }),
+  mcq('lq1-4-7', 'aa-functions', 'Which neurotransmitter or hormone comes from tryptophan?', 'Serotonin', ['Histamine', 'Adrenaline', 'Thyroxine'], { explanation: 'Slide 18.' }),
+  mcq('lq1-4-8', 'aa-functions', 'Which compound comes from histidine?', 'Histamine', ['Serotonin', 'Dopamine', 'Melatonin'], { explanation: 'By decarboxylation.' }),
+  mcq('lq1-4-9', 'aa-functions', 'Which hormones come from tyrosine?', 'Adrenaline and thyroid hormones', ['Insulin and glucagon', 'Cortisol and aldosterone', 'Oestrogen and testosterone in most cells'], { explanation: 'Tyrosine is the precursor.' }),
+  mcq('lq1-4-10', 'aa-functions', 'How do amino acids behave when heated strongly?', 'They decompose above 200 °C rather than melting', ['They melt at about 50 °C and then evaporate under normal conditions', 'They burn with a yellow flame at 100 °C', 'They turn to gas below 100 °C'], { explanation: 'Charged, salt-like.' }),
+  mcq('lq1-4-11', 'aa-functions', 'Which amino acid is the 21st, containing selenium?', 'Selenocysteine', ['Cystine', 'Methionine', 'Hydroxyproline'], { explanation: 'Sec, U.' }),
+  tf({ id: 'lq1-4-12', conceptId: 'aa-functions', statement: 'Hydroxyproline is made by modifying a common amino acid.', answer: true, explanation: 'Found in collagen.' }),
+  tf({ id: 'lq1-4-13', conceptId: 'aa-functions', statement: 'Amino acids are coloured, volatile liquids.', answer: false, explanation: 'Colourless crystalline solids.' }),
+  multi('lq1-4-14', 'aa-functions', 'Which of these are made from amino acids? Select all that apply.', ['Serotonin', 'Histamine', 'Adrenaline'], ['Cholesterol', 'Triglycerides'], { explanation: 'From tryptophan, histidine and tyrosine.' }),
+  fill('lq1-4-15', 'aa-functions', 'Tyrosine is the precursor of adrenaline and ____ hormones.', ['thyroid'], { explanation: 'Slide 18.' }),
+];

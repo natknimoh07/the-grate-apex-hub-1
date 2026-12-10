@@ -130,7 +130,7 @@ const lesson2: Draft = {
   title: 'How Free Radicals Form and React, and the Major ROS',
   description: 'How radicals form, the ways they react with each other and with non-radicals, the biologically important species including nitric oxide and peroxynitrite, and the Fenton and Haber–Weiss reactions.',
   xp: 25,
-  sourceRefs: [...hb([15, 21, 34, 35, 36, 37, 69]), ...fy([8, 9, 10]), ...sg([7, 8, 9, 11, 13, 14, 41, 59])],
+  sourceRefs: [...hb([15, 20, 21, 34, 35, 36, 37, 69]), ...fy([8, 9, 10]), ...sg([7, 8, 9, 11, 13, 14, 41, 59])],
   objectives: [
     'Explain how radicals form by losing or gaining one electron, and by homolytic fission',
     'Explain what happens when a radical meets a radical or a non-radical',
@@ -219,7 +219,7 @@ const lesson2: Draft = {
         'Transition metals (Fe²⁺, Cu⁺) act as redox catalysts that generate true free radicals from non-radical precursors. The reduced metal (Mⁿ) makes ·OH from **H₂O₂** in the Fenton reaction and is itself oxidised (Mⁿ⁺¹); in the Haber–Weiss reaction **superoxide** reduces it back, giving O₂, so the metal keeps cycling (2026 slide 9).',
         'Each oxygen molecule we breathe is reduced to water by four electrons added one at a time: O₂ → **superoxide** → **hydrogen peroxide** → hydroxyl radical → water. So where there is life there are oxidants (HB slides 37, 69).',
       ],
-      sourceRefs: [...hb([37, 69]), ...sg([9, 59])],
+      sourceRefs: [...hb([20, 37, 69]), ...sg([9, 59])],
     },
     {
       title: 'Nitric oxide and peroxynitrite',
@@ -248,7 +248,7 @@ const lesson3: Draft = {
   title: 'How Free Radicals Damage Cells',
   description: 'Lipid peroxidation, protein damage, DNA damage and what becomes of it, ROS as signals through NF-κB, and why oxidised LDL is atherogenic.',
   xp: 25,
-  sourceRefs: [...hb([13, 17, 18, 19, 22, 23, 24, 25, 26, 27, 29, 32, 33]), ...fy([11, 12, 13, 14, 15]), ...sg([13, 16, 17, 18, 19, 20, 21, 23, 24, 33, 36, 37, 38, 41])],
+  sourceRefs: [...hb([13, 17, 18, 19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 32, 33]), ...fy([11, 12, 13, 14, 15]), ...sg([13, 16, 17, 18, 19, 20, 21, 23, 24, 33, 36, 37, 38, 41])],
   objectives: [
     'List the mechanisms of free radical toxicity',
     'Describe initiation, propagation and termination of lipid peroxidation',
@@ -273,9 +273,11 @@ const lesson3: Draft = {
         '==DNA injury may be lethal (cell death, removal by phagocytes) or sublethal (increased permeability, toxicity, mutation) (HB slide 18).==',
         '**ROS** also act as signals, for example through NF-κB — transcription factors for immunity, inflammation, apoptosis and proliferation — which may link them to disease (HB slide 19).',
         'Lipids are the biomolecules affected earliest during **oxidative stress** (2026 slide 33).',
+        'The HB figure connects mitochondrial and oxidase production of superoxide to H₂O₂; if Fe²⁺ is available, the Fenton reaction makes **hydroxyl radicals** that directly injure lipids, DNA and proteins (HB slide 20).',
+        'The HB cell-damage figure also shows protein degradation, oxidation disrupting the membrane bilayer, DNA strands unravelling and base pairs being misread, and activation of signalling enzymes such as protein kinases (HB slide 28). The later sections explain these damage pathways in detail.',
         'In disease (2026 slide 36): oxidised amino acid residues change protein structure, causing fragmentation and cross-linking, loss of function and aggregates; **lipid peroxidation** disrupts the bilayer, costs the cell its integrity and makes reactive aldehydes that damage other molecules; DNA attack gives base changes (e.g. 8-hydroxydeoxyguanosine), strand breaks and mutations that can lead to cancer.',
       ],
-      sourceRefs: [...hb([13, 17, 18, 19]), ...fy([11]), ...sg([33, 36])],
+      sourceRefs: [...hb([13, 17, 18, 19, 20, 28]), ...fy([11]), ...sg([33, 36])],
     },
     {
       title: 'Lipid peroxidation',
@@ -375,7 +377,7 @@ const lesson4: Draft = {
   title: 'Antioxidants',
   description: 'What antioxidants are and the principles of antioxidant defence, the antioxidant enzymes, how red cells are protected, the antioxidant vitamins working as a team against lipid peroxidation, and dietary sources.',
   xp: 25,
-  sourceRefs: [...hb([38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50]), ...fy([24, 25, 27]), ...sg([3, 4, 22, 26, 27, 28, 29, 30, 31, 32, 56, 57, 61])],
+  sourceRefs: [...hb([30, 38, 39, 40, 41, 42, 43, 44, 45, 47, 48, 49, 50]), ...fy([24, 25, 27]), ...sg([3, 4, 22, 26, 27, 28, 29, 30, 31, 32, 56, 57, 61])],
   objectives: [
     'Define an antioxidant and a good antioxidant',
     'Describe the four modes of antioxidant action and the general principles of antioxidant defence',
@@ -546,7 +548,7 @@ const lesson5: Draft = {
   title: 'Free Radicals in Disease',
   description: 'Oxidative stress in ageing, cancer and atherosclerosis; cause or consequence; p53 and lung cancer; HIV, pregnancy and diabetic embryopathy, Down syndrome, transplantation, and how oxidative stress is measured.',
   xp: 25,
-  sourceRefs: [...hb([31, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67]), ...fy([18, 19, 20, 21, 22, 23, 26]), ...sg([35, 45, 46, 47, 48, 53, 62, 63])],
+  sourceRefs: [...hb([31, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67]), ...fy([18, 19, 20, 21, 22, 23, 26]), ...sg([35, 45, 46, 47, 48, 53, 62, 63])],
   objectives: [
     'List diseases linked to free radical chain reactions',
     'Explain why oxidative stress accompanies most diseases, and why it is usually a consequence rather than the cause',

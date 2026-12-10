@@ -126,6 +126,13 @@ export const concepts = {
     sourceRefs: [...ref([13]), ...leh(826)],
     verificationNote: 'Slide 13 announces "three distinct mechanisms" and then lists five (discrepancy "regulation-count"). All five are taught; the count is not quizzed.',
   },
+  'vldl-ldl-pathway': {
+    lessonId: L4, name: 'VLDL to LDL and cholesterol delivery', category: 'visual-process', relevance: 'core',
+    sourceRefs: [
+      ...ref([13]),
+      { sourceId: 'lippincott-biochemistry-6e', note: 'Chapter 18, Figure 18.17: metabolism of VLDL and LDL' },
+    ],
+  },
   'hmgr-controls': {
     lessonId: L4, name: 'Four ways HMGR is controlled', category: 'core', relevance: 'core',
     sourceRefs: [...ref([14])],

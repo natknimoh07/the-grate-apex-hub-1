@@ -22,7 +22,7 @@ const lesson1: Draft = {
   title: 'Porphyrins and Haem',
   description: 'Where haem is found, the porphin ring, the porphyrin families and protoporphyrin IX.',
   xp: 20,
-  sourceRefs: [...syn([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]), ...syn26a([2, 3, 4, 5, 7, 8, 9, 10, 11, 12])],
+  sourceRefs: [...syn([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]), ...syn26a([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12])],
   objectives: [
     'Name the main haem-containing proteins',
     'Describe the porphin ring: pyrroles, methene bridges, unsaturation',
@@ -64,7 +64,7 @@ const lesson1: Draft = {
       keyPoints: [
         'The same macrocycle underlies chlorophyll, vitamin B₁₂, protoporphyrin, **haem** and **bilirubin** — molecules important in photosynthesis, respiration and digestion (slide 7).',
       ],
-      sourceRefs: syn([4, 5, 6, 7, 8]),
+      sourceRefs: [...syn([4, 5, 6, 7, 8]), ...syn26a([6])],
     },
     {
       title: 'Side chains name the porphyrin',
@@ -299,7 +299,7 @@ const lesson4: Draft = {
   title: 'Regulating Haem Synthesis',
   description: 'ALA synthase as the control point, liver vs red cells, hemin and globin, and hemin as a drug.',
   xp: 25,
-  sourceRefs: [...syn([24, 26, 27, 28, 29, 30, 31, 32, 39, 40]), ...syn26a([26, 27, 28, 29, 30]), ...leh(855)],
+  sourceRefs: [...syn([24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 39, 40]), ...syn26a([26, 27, 28, 29, 30]), ...leh(855)],
   objectives: [
     'Explain why ALA synthase is the control point and how haem regulates it',
     'Contrast haem synthesis in the liver and in developing red cells',
@@ -359,7 +359,7 @@ const lesson4: Draft = {
       ],
       keyPoints: ['Hemin = ferric **protoporphyrin IX** + chloride; IV; treats **porphyria** attacks by feedback repression.'],
       notes: [{ kind: 'check', text: 'Haem26A identifies its appendix text as copied from Wikipedia. The pregnancy category is a historical US label; do not use it as current prescribing guidance.' }],
-      sourceRefs: [...syn([30, 31, 32, 39]), ...syn26a([37, 38, 39, 40, 41])],
+      sourceRefs: [...syn([30, 31, 32, 33, 34, 39]), ...syn26a([37, 38, 39, 40, 41])],
     },
   ],
   summary: [
@@ -599,7 +599,7 @@ const lesson7: Draft = {
   title: 'Bilirubin: Conjugation, Excretion and Jaundice',
   description: 'Albumin transport, glucuronide conjugation, urobilinogens, the causes of jaundice, phototherapy.',
   xp: 30,
-  sourceRefs: [...cat([5, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 20]), ...leh(856)],
+  sourceRefs: [...cat([5, 6, 7, 8, 9, 10, 11, 13, 14, 15, 16, 17, 18, 20]), ...leh(856)],
   objectives: [
     'Describe how bilirubin travels to the liver',
     'Describe the conjugation reaction and why it matters',
@@ -621,12 +621,13 @@ const lesson7: Draft = {
       title: 'Conjugation',
       kind: 'mechanism',
       paragraphs: [
+        '**UDP-glucuronic acid (UDPGA)** is a general conjugating donor. The lecture diagrams show UDP-glucuronosyl transferases (UGTs) joining its glucuronic acid to substrates with oxygen, nitrogen, carboxyl or sulfur groups; the reaction releases UDP. This glucuronidation often makes a molecule more water-soluble and easier to excrete. Bilirubin is one important substrate (slides 6–7).',
         'In the liver, each of **bilirubin**’s two propionic acid side chains is esterified to the hydroxyl group at C-1 of glucuronic acid, forming water-soluble bilirubin diglucuronide (slide 9).',
         'The enzyme is **UDP-glucuronyl transferase** — also called UDP-glucuronosyl transferase (UGT), “the conjugating enzyme” (slide 5). It sits in the endoplasmic reticulum, and the conjugated **bilirubin** is then excreted into bile (textbook page, slide 5).',
       ],
       steps: [{ label: 'Bilirubin + 2 UDP-glucuronate → bilirubin diglucuronide + 2 UDP', detail: 'UDP-glucuronyl transferase (slide 8).' }],
       keyPoints: ['==Conjugation makes **bilirubin** water-soluble so it can leave in bile.=='],
-      sourceRefs: [...cat([5, 8, 9, 10]), ...leh(856)],
+      sourceRefs: [...cat([5, 6, 7, 8, 9, 10]), ...leh(856)],
     },
     {
       title: 'In the gut',
@@ -684,6 +685,7 @@ const lesson7: Draft = {
   ],
   summary: [
     'Unconjugated bilirubin travels bound to albumin (and α-globulins); hepatocytes take it up and bind it to ligandin.',
+    'UGTs transfer glucuronic acid from UDPGA to O-, N-, carboxyl- or S-containing substrates, releasing UDP; bilirubin is converted to its diglucuronide.',
     'UDP-glucuronyl transferase: bilirubin + 2 UDP-glucuronate → bilirubin diglucuronide + 2 UDP (each propionate esterified to C-1 of glucuronic acid) — water-soluble, excreted in bile.',
     'In the gut: little absorbed; glucuronides removed; bacteria reduce bilirubin to colourless urobilinogens, which oxidise to coloured urobilins/stercobilins; some urobilinogen recirculates.',
     'Jaundice: prehepatic (haemolysis), hepatic (hepatitis, drugs, Gilbert’s, Crigler–Najjar, Dubin–Johnson, Rotor…), posthepatic (bile-duct obstruction).',

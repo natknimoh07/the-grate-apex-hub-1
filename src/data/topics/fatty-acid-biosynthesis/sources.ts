@@ -191,6 +191,10 @@ export const concepts = {
     lessonId: L7, name: 'Elongating unsaturated fatty acids', category: 'important-detail', relevance: 'core',
     sourceRefs: [...ref([13], [10]), ...leh(798)],
   },
+  'essential-fatty-acids': {
+    lessonId: L7, name: 'Essential omega-3 and omega-6 fatty acids', category: 'core', relevance: 'core',
+    sourceRefs: [...ref([13]), ...leh(798)],
+  },
   'mitochondrial-elongation': {
     lessonId: L7, name: 'Mitochondrial elongation', category: 'important-detail', relevance: 'core',
     sourceRefs: [...ref([14], [11]), ...leh(797)],
