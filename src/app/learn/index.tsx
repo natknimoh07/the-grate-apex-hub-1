@@ -1,4 +1,5 @@
 import { BackLink } from '@/components/learning/nav-bits';
+import { ChristmasGreeting } from '@/components/atmosphere/christmas-greeting';
 import { StreakWidgetCompact } from '@/components/streak-widget';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
@@ -47,6 +48,7 @@ import { useExperience } from '@/hooks/use-experience';
 import { useGreeting } from '@/hooks/use-greeting';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { isHighYieldPromoActive } from '@/data/high-yield-promo';
+import { isChristmasSeasonActive } from '@/data/christmas-season';
 import { param, routes } from '@/lib/routes';
 
 // Learn — the academic workspace: what to do next, every subject, and the
@@ -532,6 +534,8 @@ export default function LearnScreen() {
           </View>
         </View>
 
+        {isChristmasSeasonActive(now) ? <ChristmasGreeting /> : null}
+
         {browsePanel ? <View style={styles.oBrowse}>{browsePanel}</View> : null}
 
         {studyHub}
@@ -548,6 +552,7 @@ export default function LearnScreen() {
           <StreakWidgetCompact onPress={() => router.push(routes.progress())} />
         </View>
       </View>
+      {isChristmasSeasonActive(now) ? <ChristmasGreeting /> : null}
       <LearningWelcomeAtmosphere>
         <PageHeader
           eyebrow={viewing ? `${viewingOwnClass ? 'My class' : 'Browsing'} · ${viewing.classId} · Semester ${viewing.semester}` : 'Your curriculum'}

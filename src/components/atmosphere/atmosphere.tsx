@@ -1,11 +1,16 @@
 import { StyleSheet, View } from 'react-native';
 
+import { ChristmasAtmosphere } from '@/components/atmosphere/christmas-atmosphere';
 import { type AtmosphereMood, useAtmospherePalette } from '@/components/atmosphere/config';
+import { isChristmasSeasonActive } from '@/data/christmas-season';
 
-// The Originate page background: one plain colour from the theme
-// (docs/design-system.md — no aurora, rays, grid, grain, vignette or drawings).
-// `mood` is kept so the shell's call stays the same; it no longer changes the look.
+// Originate keeps its theme's plain base with a quiet seasonal layer during
+// the temporary holiday period.
 export function Atmosphere(_props: { mood: AtmosphereMood }) {
   const { palette } = useAtmospherePalette();
-  return <View pointerEvents="none" accessible={false} style={[StyleSheet.absoluteFill, { backgroundColor: palette.base }]} />;
+  return (
+    <View pointerEvents="none" accessible={false} style={[StyleSheet.absoluteFill, { backgroundColor: palette.base }]}>
+      {isChristmasSeasonActive() ? <ChristmasAtmosphere /> : null}
+    </View>
+  );
 }

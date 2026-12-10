@@ -3,6 +3,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { ApexCoinButton } from '@/components/apex-coin-button';
+import { ChristmasGreeting } from '@/components/atmosphere/christmas-greeting';
 import { ContinueWhereYouLeftOff } from '@/components/learning/quiz-in-progress-card';
 import { ApexHighYieldBeacon } from '@/components/learning/apex-high-yield-beacon';
 import { LogoMark } from '@/components/logo-mark';
@@ -15,6 +16,7 @@ import { Screen } from '@/components/ui/screen';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { isHighYieldPromoActive } from '@/data/high-yield-promo';
+import { isChristmasSeasonActive } from '@/data/christmas-season';
 // Feed is the social front door: people's stories and posts. Course progress,
 // planning and review live in Study; rank and goals in You.
 export default function HomeScreen() {
@@ -34,6 +36,8 @@ export default function HomeScreen() {
           <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
         </View>
       </View>
+
+      {isChristmasSeasonActive() ? <ChristmasGreeting /> : null}
 
       <ContinueWhereYouLeftOff />
 
