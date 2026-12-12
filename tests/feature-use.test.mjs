@@ -7,7 +7,7 @@ import { test } from 'node:test';
 
 import {
   addUse, backfillCounts, cleanTally, combinedCounts, COUNT_GAP_MS, emptyTally, FEATURE_IDS, FEATURES, featureForQuiz,
-  featureForRoute, MAX_DEVICES, mergeTallies, rankFeatures, tallyTotals,
+  featureForAwardKey, featureForRoute, MAX_DEVICES, mergeTallies, rankFeatures, tallyTotals,
 } from '../src/data/feature-use-rules.ts';
 
 test('every feature is in the catalogue once, with a page to try it', () => {
@@ -101,4 +101,42 @@ test('counting adds no Firebase reads and is mounted in the app shell', () => {
   assert.match(store, /syncedValue<FeatureTally>\('featureUse'\)/);
   assert.match(store, /FEATURE_USE_SAVE_EVERY_MS = 10 \* 60_000/);
   assert.match(readFileSync(new URL('../src/app/_layout.tsx', import.meta.url), 'utf8'), /<FeatureUseWatcher \/>/);
+});
+
+test('XP rewards the account already has show older use, without counting a quiz twice', () => {
+  assert.equal(featureForAwardKey('apex:hb:hb1:apex:r1'), 'apexChallenge');
+  assert.equal(featureForAwardKey('practice:hb:hb2:mock2:r1'), 'highYield');
+  assert.equal(featureForAwardKey('practice:hb:hb2:paper-mock-3:r1'), 'highYield');
+  assert.equal(featureForAwardKey('practice:hb:hb2:topic-t4:r1'), 'highYield');
+  assert.equal(featureForAwardKey('practice:hb:hb2:custom:r1'), 'customQuiz');
+  assert.equal(featureForAwardKey('practice:hb:hb2:review-due:r1'), 'review');
+  assert.equal(featureForAwardKey('practice:hb:hb2:lesson-9:r1'), 'practice');
+  assert.equal(featureForAwardKey('quiz:battle-room:x'), 'battles');
+  assert.equal(featureForAwardKey('quiz:battle:x'), 'battles');
+  assert.equal(featureForAwardKey('review:a1'), 'review');
+  assert.equal(featureForAwardKey('practice:label-diagram:s:1'), 'label');
+  assert.equal(featureForAwardKey('practice:ai-questions:l:d:1'), 'ai');
+  assert.equal(featureForAwardKey('quiz:a1'), 'lessons');
+  assert.equal(featureForAwardKey('milestone:topic-completed:t'), null);
+
+  const counts = backfillCounts({
+    quizzes: [{ kind: 'apex' }, { kind: 'apex' }],
+    awardKeys: ['apex:a', 'apex:b', 'apex:c', 'practice:hb:hb2:mock1:r'],
+    lessonsCompleted: 0, battles: 0, focusSessions: 0, flashcards: 0,
+  });
+  assert.equal(counts.apexChallenge, 3); // the larger of 2 (history) and 3 (rewards), not 5
+  assert.equal(counts.highYield, 1);
+});
+
+test('starred questions, stories seen, pinned chats and an exam date count as use', () => {
+  const counts = backfillCounts({
+    quizzes: [], lessonsCompleted: 0, battles: 0, focusSessions: 0, flashcards: 0,
+    signs: { starred: 4, storiesSeen: 11, chatIds: ['a_b', 'g1'], stumpShortcuts: 1, examDateSet: true },
+  });
+  assert.equal(counts.starred, 4);
+  assert.equal(counts.stories, 3);
+  assert.equal(counts.messages, 1);
+  assert.equal(counts.groups, 1);
+  assert.equal(counts.stumps, 1);
+  assert.equal(counts.planner, 1);
 });

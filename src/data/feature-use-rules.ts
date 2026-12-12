@@ -7,7 +7,9 @@
 // story posted). Each device keeps its own counts and the account keeps them all
 // (`synced.featureUse`), so two devices add up instead of overwriting each other.
 // Older use from before the tally existed is filled in from the quiz history and the
-// other records (backfillCounts); AI chats, groups and messages count only from then on.
+// other records (backfillCounts): the quiz history, every XP reward the account was given,
+// starred questions, stories seen and chats pinned. A learner can also mark a feature as
+// used themselves from "Not tried yet", for what none of these show.
 
 export const FEATURE_IDS = [
   'lessons', 'practice', 'highYield', 'mock', 'review', 'flashcards', 'apexChallenge', 'daily', 'ai', 'focus',
@@ -223,6 +225,20 @@ export type BackfillInput = {
   focusSessions: number;
   /** Flashcards with a review schedule. */
   flashcards: number;
+  /** Every XP reward key the account was ever given (progress.awardedKeys, already loaded). */
+  awardKeys?: readonly string[];
+  /** Other signs of use that are already on the device or in the account copy. */
+  signs?: UseSigns;
+};
+
+/** Small records that show a feature was used, without any extra reads. */
+export type UseSigns = {
+  starred?: number;
+  storiesSeen?: number;
+  /** Chats the learner pinned, archived or muted: ids with "_" are one-to-one chats, others groups. */
+  chatIds?: readonly string[];
+  stumpShortcuts?: number;
+  examDateSet?: boolean;
 };
 
 /** What one finished quiz was, from how it was saved. */
@@ -240,16 +256,59 @@ export function featureForQuiz(quiz: BackfillInput['quizzes'][number]): FeatureI
   return 'practice';
 }
 
+/** Which feature an XP reward was for, from its key (`${sourceType}:${sourceId}`). */
+export function featureForAwardKey(key: string): FeatureId | null {
+  if (key.startsWith('milestone:')) return null;
+  if (key.startsWith('quiz:battle-room:') || key.startsWith('quiz:battle:')) return 'battles';
+  if (key.startsWith('apex:')) return 'apexChallenge';
+  if (key.startsWith('review:')) return 'review';
+  if (key.startsWith('practice:label-diagram:')) return 'label';
+  if (key.startsWith('practice:ai-questions:')) return 'ai';
+  const course = /^practice:hb:[^:]+:(.+):[^:]+$/.exec(key);
+  if (course) {
+    const mode = course[1];
+    if (mode === 'apex') return 'apexChallenge';
+    if (mode === 'custom') return 'customQuiz';
+    if (mode.startsWith('review-')) return 'review';
+    if (/^(mock\d+|paper-|topic-)/.test(mode)) return 'highYield';
+    return 'practice';
+  }
+  if (key.startsWith('practice:')) return 'practice';
+  // A lesson or topic quiz: its key is the attempt's id.
+  if (key.startsWith('quiz:')) return 'lessons';
+  return null;
+}
+
 /** Counts that the app's other records already show, for the time before the tally. */
 export function backfillCounts(input: BackfillInput): Partial<Record<FeatureId, number>> {
+  // The quiz history (this device) and the XP keys (the account) see the same quizzes,
+  // so each feature takes the larger of the two rather than both.
+  const fromQuizzes: Partial<Record<FeatureId, number>> = {};
+  for (const quiz of input.quizzes) {
+    const feature = featureForQuiz(quiz);
+    fromQuizzes[feature] = (fromQuizzes[feature] ?? 0) + 1;
+  }
+  const fromKeys: Partial<Record<FeatureId, number>> = {};
+  for (const key of input.awardKeys ?? []) {
+    const feature = featureForAwardKey(key);
+    if (feature) fromKeys[feature] = (fromKeys[feature] ?? 0) + 1;
+  }
   const out: Partial<Record<FeatureId, number>> = {};
-  const add = (feature: FeatureId, n: number) => { if (n > 0) out[feature] = (out[feature] ?? 0) + n; };
-  for (const quiz of input.quizzes) add(featureForQuiz(quiz), 1);
-  add('lessons', input.lessonsCompleted);
-  add('battles', input.battles);
+  const add = (feature: FeatureId, n: number) => { if (n > 0) out[feature] = Math.max(out[feature] ?? 0, n); };
+  for (const feature of FEATURE_IDS) add(feature, Math.max(fromQuizzes[feature] ?? 0, fromKeys[feature] ?? 0));
+  add('lessons', Math.max(out.lessons ?? 0, input.lessonsCompleted));
+  add('battles', Math.max(out.battles ?? 0, input.battles));
   add('focus', input.focusSessions);
   // A card scheduled means the flashcards were used; ten cards count as one sitting.
   add('flashcards', Math.ceil(input.flashcards / 10));
+  const signs = input.signs ?? {};
+  add('starred', signs.starred ?? 0);
+  add('stories', Math.ceil((signs.storiesSeen ?? 0) / 5));
+  add('stumps', signs.stumpShortcuts ?? 0);
+  add('planner', signs.examDateSet ? 1 : 0);
+  const chats = signs.chatIds ?? [];
+  add('messages', chats.filter((id) => id.includes('_')).length);
+  add('groups', chats.filter((id) => !id.includes('_')).length);
   return out;
 }
 
