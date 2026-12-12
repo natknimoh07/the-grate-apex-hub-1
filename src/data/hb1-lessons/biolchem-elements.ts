@@ -115,7 +115,7 @@ export const biolchemElements: Hb1Lesson = {
     ['Kaolin, used against diarrhoea, contains', 'Aluminium', ['Lithium', 'Platinum', 'Elemental gold'], 'A clay.', 'Exclusion'],
     ['Carbon’s ability to bond to itself in chains and rings is', 'Catenation', ['Tetravalency', 'Hybridisation', 'Isomerism'], 'A reason it is unique.', 'Carbon'],
     ['Si–Si bonds are weak because silicon atoms are', 'Too large', ['Too small', 'Too electronegative', 'Electron-deficient'], 'Poor orbital overlap.', 'Carbon'],
-    ['Boron compounds are unstable because boron has', 'Three valence electrons', ['Five valence electrons', 'A lone pair on each atom', 'A full stable octet'], 'Electron-deficient.', 'Carbon'],
+    ['Boron compounds are unstable because boron has', 'Three valence electrons', ['Five valence electrons', 'A lone pair on each atom', 'A full stable octet'], 'Boron has only three valence electrons, so in compounds such as BF3 it shares just six electrons: an incomplete octet. It is electron-deficient and reactive, because it readily accepts a lone pair to complete its octet.', 'Carbon'],
     ['The N–N bond is weaker than C–C because of', 'Lone-pair repulsion', ['Larger atomic size', 'Electron deficiency', 'Lack of valence electrons'], 'Each N keeps a lone pair.', 'Carbon'],
   ],
 };
