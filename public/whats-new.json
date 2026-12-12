@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-12-biolchem-thermodynamics",
+      "date": "2026-12-12",
+      "title": "New Biological Chemistry lesson",
+      "points": [
+        "Thermodynamics and Reaction Kinetics: energy, entropy, free energy, ATP, rate laws, half-life and carbon dating.",
+        "It comes with a 42-question quiz for practice."
+      ]
+    },
+    {
       "id": "2026-12-12-reported-fixes",
       "date": "2026-12-12",
       "title": "Fixes from your reports",
