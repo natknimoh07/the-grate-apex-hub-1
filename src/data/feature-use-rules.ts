@@ -131,7 +131,8 @@ export function featureForRoute(pathname: string, params: Params = {}): FeatureI
 
 export type UseCount = { n: number; last: number };
 export type DeviceUses = { at: number; uses: Record<string, UseCount> };
-export type FeatureTally = { devices: Record<string, DeviceUses> };
+/** `since`: when this account's tally first counted a use (the earliest of its copies). */
+export type FeatureTally = { devices: Record<string, DeviceUses>; since?: number };
 
 /** The same feature opened again within this time counts once. */
 export const COUNT_GAP_MS = 20 * 60_000;
@@ -163,6 +164,8 @@ export function cleanTally(value: unknown): FeatureTally {
     const at = typeof (entry as DeviceUses).at === 'number' ? (entry as DeviceUses).at : 0;
     out.devices[device] = { at, uses };
   }
+  const since = (value as Partial<FeatureTally> | null | undefined)?.since;
+  if (typeof since === 'number' && Number.isFinite(since) && since > 0) out.since = since;
   return prune(out);
 }
 
@@ -170,8 +173,10 @@ function prune(tally: FeatureTally): FeatureTally {
   const entries = Object.entries(tally.devices);
   if (entries.length <= MAX_DEVICES) return tally;
   entries.sort((a, b) => b[1].at - a[1].at);
-  return { devices: Object.fromEntries(entries.slice(0, MAX_DEVICES)) };
+  return withSince({ devices: Object.fromEntries(entries.slice(0, MAX_DEVICES)) }, tally.since);
 }
+
+const withSince = (tally: FeatureTally, since: number | undefined): FeatureTally => (since ? { ...tally, since } : tally);
 
 /** One use of a feature on this device. `changed` is false when it was counted moments ago. */
 export function addUse(tally: FeatureTally, device: string, feature: FeatureId, now: number): { tally: FeatureTally; changed: boolean } {
@@ -179,7 +184,7 @@ export function addUse(tally: FeatureTally, device: string, feature: FeatureId, 
   const before = mine.uses[feature];
   if (before && now - before.last < COUNT_GAP_MS && now >= before.last) return { tally, changed: false };
   const next: DeviceUses = { at: Math.max(mine.at, now), uses: { ...mine.uses, [feature]: { n: (before?.n ?? 0) + 1, last: now } } };
-  return { tally: prune({ devices: { ...tally.devices, [device]: next } }), changed: true };
+  return { tally: prune(withSince({ devices: { ...tally.devices, [device]: next } }, tally.since ?? now)), changed: true };
 }
 
 /** Two copies of the tally (this device's and the account's): each device keeps its larger counts. */
@@ -197,7 +202,8 @@ export function mergeTallies(a: FeatureTally | undefined, b: FeatureTally | unde
     }
     devices[device] = { at: Math.max(mine.at, entry.at), uses };
   }
-  return prune({ devices });
+  const starts = [left.since, right.since].filter((n): n is number => typeof n === 'number');
+  return prune(withSince({ devices }, starts.length ? Math.min(...starts) : undefined));
 }
 
 /** Uses of each feature across all devices. */
@@ -332,4 +338,26 @@ export function rankFeatures(counts: Partial<Record<FeatureId, number>>): { used
     .map((item) => item.feature);
   const unused = FEATURES.filter((feature) => !(counts[feature.id] ?? 0));
   return { used, unused };
+}
+
+// ── What "Not spotted yet" may list ────────────────────────────────────────
+
+/**
+ * Features whose earlier use the app can see in its own records (the quiz history, the
+ * XP rewards, the focus log and the flashcard schedule). Anything else is only counted
+ * once the tally runs, so it is listed as not used only after the tally has watched for
+ * TALLY_TRUSTED_AFTER_MS (owner, 2026-12-12: show only what is tracked, not "I've used it").
+ */
+export const HISTORY_FEATURES: ReadonlySet<FeatureId> = new Set<FeatureId>([
+  'lessons', 'practice', 'highYield', 'mock', 'review', 'flashcards', 'apexChallenge', 'daily', 'focus',
+  'weakest', 'spotter', 'sprint', 'pairs', 'customQuiz', 'label', 'drills', 'battles',
+]);
+
+export const TALLY_TRUSTED_AFTER_MS = 30 * 24 * 60 * 60_000;
+
+/** The unused features the app can vouch for, and how many more it cannot tell about yet. */
+export function spottableUnused(unused: readonly Feature[], tallySince: number | null | undefined, now: number): { list: Feature[]; unsure: number } {
+  const trusted = typeof tallySince === 'number' && now - tallySince >= TALLY_TRUSTED_AFTER_MS;
+  const list = unused.filter((feature) => trusted || HISTORY_FEATURES.has(feature.id));
+  return { list, unsure: unused.length - list.length };
 }

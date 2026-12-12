@@ -1,14 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { type Href, router } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type LayoutChangeEvent, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { type LayoutChangeEvent, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { BounceIn, FadeInDown, FlipInEasyY, LightSpeedInRight, ZoomIn } from 'react-native-reanimated';
 
 import { BackLink } from '@/components/learning/nav-bits';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Screen } from '@/components/ui/screen';
-import { Text } from '@/components/ui/text';
+import { Text, TextInput } from '@/components/ui/text';
 import { Aurora, AURORA_PALETTES } from '@/components/wrapped/aurora';
 import { Bars, CountUp, SparkBurst } from '@/components/wrapped/bursts';
 import { ElectricLogo } from '@/components/wrapped/electric-logo';
@@ -16,26 +16,30 @@ import { GlassShatter } from '@/components/wrapped/glass-shatter';
 import { GlitchText } from '@/components/wrapped/glitch-text';
 import { Type } from '@/constants/theme';
 import { computeMetrics, NO_LEGACY } from '@/data/achievements';
-import { useAchievementStore } from '@/data/achievements-store';
+import { useAchievements, useAchievementStore } from '@/data/achievements-store';
 import { syncedValue } from '@/data/account-sync';
 import { getTopic } from '@/data/curriculum';
 import { useChatListPrefs } from '@/data/chat-list-prefs';
 import { useExamDate } from '@/data/exam-plan';
-import { backfillCounts, combinedCounts, type Feature, FEATURES, type FeatureId, flushFeatureUse, rankFeatures, recordFeatureUse, useFeatureUseTotals } from '@/data/feature-use';
-import { loadFocusLog } from '@/data/focus';
+import { backfillCounts, combinedCounts, type Feature, FEATURES, rankFeatures, spottableUnused, useFeatureUseTotals } from '@/data/feature-use';
+import { focusTotals, loadFocusLog } from '@/data/focus';
 import { useLearning } from '@/data/learning/use-learning';
 import { LEAGUE_TIERS } from '@/data/leagues';
+import { useSocial } from '@/data/social';
 import { legacyCourse } from '@/data/legacy-study';
 import { useStampShortcuts } from '@/data/stamp-shortcuts';
 import { useStarredCountIfLoaded } from '@/data/starred-questions';
 import { useSeenStories } from '@/data/story-views';
+import { badgeSummary, biggestDay, focusComparison, focusTime, friendsSummary, RATING_MAX, ratingEmail, ratingRequest, ratingWord, SUGGESTION_MAX } from '@/data/wrapped-extra-rules';
 import { ALTER_EGOS, alterEgo, hourName, MONTHS, studyRhythm, WEEKDAYS } from '@/data/wrapped-persona-rules';
 import { guessChoices, type GuessVerdict, guessVerdict, nameChoices, scoreLine, verdictLine } from '@/data/wrapped-game-rules';
 import { grouped, hasWrapped, topicResults, type WrappedStats, wrappedSeason, wrappedShareCard, wrappedStats } from '@/data/wrapped-rules';
+import { songCredit, WRAPPED_SONG } from '@/data/wrapped-song';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme } from '@/hooks/use-theme';
+import { CONTACT_EMAIL } from '@/lib/contact';
 import { auth } from '@/lib/firebase';
-import { LIVE_SITE } from '@/lib/live-site';
+import { API_BASE, LIVE_SITE } from '@/lib/live-site';
 import { shareCardOutside, shareNotice } from '@/lib/share-card';
 import { playWrappedEffect, setWrappedSound, soundAvailable, startWrappedMusic, stopWrappedMusic, useWrappedSoundOn } from '@/lib/wrapped-sound';
 
@@ -50,25 +54,33 @@ import { playWrappedEffect, setWrappedSound, soundAvailable, startWrappedMusic, 
 // learner guesses three stats before they are shown (data/wrapped-game-rules.ts), the
 // question pane shatters and the number counts up; music and effects are made in the
 // browser (lib/wrapped-sound.ts); the backgrounds are an aurora and the intro has the
-// mark with electricity around it (components/wrapped/). "Not tried yet" has an
-// "I've used it" button for anything the app could not see.
+// mark with electricity around it (components/wrapped/).
+//
+// Fourth round (owner, 2026-12-12): a real song can play with the beat under it
+// (data/wrapped-song.ts); new pages for the biggest day, focus time, badges and XP, and
+// friends made (data/wrapped-extra-rules.ts); "Not spotted yet" lists only what the app
+// can vouch for (the learner no longer marks features as used); and the last page rates the app, with a
+// suggestion, emailed to the team (api/question-report.mjs, kind "app-rating").
 
-type PageId = 'intro' | 'study' | 'streak' | 'clock' | 'months' | 'topics' | 'league' | 'mostUsed' | 'alterEgo' | 'notTried' | 'share';
+type PageId =
+  | 'intro' | 'study' | 'streak' | 'bigDay' | 'clock' | 'months' | 'focus' | 'topics' | 'badges' | 'league'
+  | 'friends' | 'mostUsed' | 'alterEgo' | 'notTried' | 'share' | 'rate';
 
 const FLASHCARDS_KEY = 'grateapex_flashcards';
 
 /** Older use that the tally did not see: focus sessions and scheduled flashcards. */
 function useOlderUse() {
-  const [value, setValue] = useState({ focusSessions: 0, flashcards: 0 });
+  const [value, setValue] = useState({ focusSessions: 0, focusMinutes: 0, flashcards: 0 });
   useEffect(() => {
     let live = true;
     void (async () => {
       const log = await loadFocusLog().catch(() => null);
       const focusSessions = log ? Object.values(log.sessions ?? {}).reduce((sum, n) => sum + (Number(n) || 0), 0) : 0;
+      const focusMinutes = log ? focusTotals(log, Date.now()).total : 0;
       const local = await AsyncStorage.getItem(FLASHCARDS_KEY).then((raw) => (raw ? (JSON.parse(raw) as Record<string, unknown>) : {})).catch(() => ({}));
       const remote = (await syncedValue<Record<string, unknown>>('flashcards').catch(() => undefined)) ?? {};
       const flashcards = new Set([...Object.keys(local), ...Object.keys(remote)]).size;
-      if (live) setValue({ focusSessions, flashcards });
+      if (live) setValue({ focusSessions, focusMinutes, flashcards });
     })();
     return () => { live = false; };
   }, []);
@@ -84,8 +96,11 @@ const GOLD = '#FFD54A';
 const ON_GOLD = '#1B1400';
 
 const PALETTE: Record<PageId, keyof typeof AURORA_PALETTES> = {
-  intro: 'night', study: 'ocean', streak: 'ember', clock: 'night', months: 'ocean', topics: 'night', alterEgo: 'ember', league: 'ember', mostUsed: 'ocean', notTried: 'night', share: 'gold',
+  intro: 'night', study: 'ocean', streak: 'ember', bigDay: 'gold', clock: 'night', months: 'ocean', focus: 'ocean', topics: 'night',
+  badges: 'gold', alterEgo: 'ember', league: 'ember', friends: 'ember', mostUsed: 'ocean', notTried: 'night', share: 'gold', rate: 'night',
 };
+const RATED_KEY = 'grateapex_wrapped_rated';
+const CREDIT = songCredit(WRAPPED_SONG);
 // A different way in for each page.
 const ENTERING = [ZoomIn.duration(520), LightSpeedInRight.duration(520), FlipInEasyY.duration(520), FadeInDown.duration(520), BounceIn.duration(620)];
 
@@ -98,7 +113,8 @@ export default function WrappedScreen() {
   const { user } = useAuth();
   const { progress, attempts, quizzes, now } = useLearning();
   const { legacy, legacyFor } = useAchievementStore();
-  const { totals } = useFeatureUseTotals();
+  const { totals, since: tallySince } = useFeatureUseTotals();
+  const social = useSocial();
   const older = useOlderUse();
   const starred = useStarredCountIfLoaded();
   const seenStories = useSeenStories();
@@ -110,7 +126,9 @@ export default function WrappedScreen() {
   const [showAll, setShowAll] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
-  const [markedUsed, setMarkedUsed] = useState<ReadonlySet<FeatureId>>(new Set());
+  const [stars, setStars] = useState(0);
+  const [suggestion, setSuggestion] = useState('');
+  const [rating, setRating] = useState<{ state: 'idle' | 'sending' | 'sent' | 'failed'; error?: string }>({ state: 'idle' });
   const [results, setResults] = useState<Partial<Record<PageId, GuessResult>>>({});
   const [shatter, setShatter] = useState<Shatter | null>(null);
   const [egoShown, setEgoShown] = useState(false);
@@ -137,24 +155,26 @@ export default function WrappedScreen() {
         examDateSet: Boolean(examDate.date),
       },
     });
-    const counts = combinedCounts(totals, backfill);
-    for (const id of markedUsed) counts[id] = Math.max(1, counts[id] ?? 0);
-    return rankFeatures(counts);
-  }, [quizzes, progress.awardedKeys, progress.lessonsCompleted, battles, older, starred, seenStories, chatList, stumpShortcuts, examDate.date, totals, markedUsed]);
+    return rankFeatures(combinedCounts(totals, backfill));
+  }, [quizzes, progress.awardedKeys, progress.lessonsCompleted, battles, older, starred, seenStories, chatList, stumpShortcuts, examDate.date, totals]);
+
+  const metrics = useMemo(() => computeMetrics(
+    {
+      answers: attempts,
+      quizzes,
+      xp: progress.xp,
+      lessonsCompleted: progress.lessonsCompleted,
+      lessonCompletedAt: Object.values(progress.lessonCompletedAt),
+      topicsCompleted: 0,
+      conceptsMastered: 0,
+    },
+    legacyStats
+  ), [attempts, quizzes, progress.xp, progress.lessonsCompleted, progress.lessonCompletedAt, legacyStats]);
+  // The same achievement levels as the Achievements page (worked out once and shared).
+  const { states: achievementStates } = useAchievements();
+  const badges = useMemo(() => badgeSummary(achievementStates), [achievementStates]);
 
   const stats: WrappedStats = useMemo(() => {
-    const metrics = computeMetrics(
-      {
-        answers: attempts,
-        quizzes,
-        xp: progress.xp,
-        lessonsCompleted: progress.lessonsCompleted,
-        lessonCompletedAt: Object.values(progress.lessonCompletedAt),
-        topicsCompleted: 0,
-        conceptsMastered: 0,
-      },
-      legacyStats
-    );
     const topics = topicResults(attempts, (id) => getTopic(id)?.title ?? legacyCourse(id)?.name);
     const tier = user?.profile?.league?.tier;
     const league = typeof tier === 'number' && LEAGUE_TIERS[tier] ? { name: LEAGUE_TIERS[tier].name, emoji: LEAGUE_TIERS[tier].emoji } : null;
@@ -173,9 +193,14 @@ export default function WrappedScreen() {
       battles,
       used: ranked.used,
     });
-  }, [attempts, quizzes, progress.xp, progress.lessonsCompleted, progress.lessonCompletedAt, legacyStats, user?.profile?.league, now, battles, ranked.used]);
+  }, [metrics, attempts, user?.profile?.league, now, battles, ranked.used]);
 
   const rhythm = useMemo(() => studyRhythm(attempts.map((a) => a.attemptedAt), stats.year), [attempts, stats.year]);
+  const bigDay = useMemo(() => biggestDay(attempts.map((a) => a.attemptedAt), stats.year), [attempts, stats.year]);
+  // The friends list is already loaded by the app (the coin gifts read it): no extra reads.
+  const friends = useMemo(() => (social.status === 'ready' ? friendsSummary(social.people, stats.year) : null), [social.status, social.people, stats.year]);
+  const focus = focusTime(older.focusMinutes);
+  const notSpotted = useMemo(() => spottableUnused(ranked.unused, tallySince, now), [ranked.unused, tallySince, now]);
   const ego = useMemo(() => alterEgo({
     answered: stats.answered, accuracy: stats.accuracy, longestStreak: stats.longestStreak, studyDays: stats.studyDays,
     bestDay: stats.bestDay, lessons: stats.lessons, battles: stats.battles, featuresUsed: ranked.used.length,
@@ -193,28 +218,35 @@ export default function WrappedScreen() {
     if (stats.longestStreak > 0) {
       out.streak = { question: 'Your longest streak: how many days in a row?', kind: 'number', answer: stats.longestStreak, choices: guessChoices(stats.longestStreak, `${seed}:streak`) };
     }
+    if (friends && friends.friends > 0) {
+      out.friends = { question: 'How many friends do you have on GrAte Apex?', kind: 'number', answer: friends.friends, choices: guessChoices(friends.friends, `${seed}:friends`) };
+    }
     if (stats.mostUsed.length >= 2) {
       const top = stats.mostUsed[0].name;
       const others = [...stats.mostUsed.slice(1).map((f) => f.name), ...FEATURES.map((f) => f.name)];
       out.mostUsed = { question: 'Which feature did you use the most?', kind: 'name', answer: top, choices: nameChoices(top, others.slice(0, 6), `${seed}:top`) };
     }
     return out;
-  }, [stats, uid]);
+  }, [stats, uid, friends]);
 
   const pages: PageId[] = useMemo(() => {
     const list: PageId[] = ['intro'];
     if (stats.lessons > 0 || stats.answered > 0) list.push('study');
     if (stats.studyDays > 0) list.push('streak');
+    if (bigDay && bigDay.count >= 5) list.push('bigDay');
     if (rhythm.total >= 10 && rhythm.peakHour !== null) list.push('clock');
     if (rhythm.peakMonth !== null && rhythm.byMonth.filter((n) => n > 0).length >= 2) list.push('months');
+    if (older.focusMinutes >= 5) list.push('focus');
     if (stats.strongest) list.push('topics');
+    if (stats.xp > 0 || badges.levels > 0) list.push('badges');
     if (stats.league || stats.battles > 0) list.push('league');
+    if (friends && friends.friends > 0) list.push('friends');
     if (stats.mostUsed.length) list.push('mostUsed');
     if (hasWrapped(stats)) list.push('alterEgo');
-    if (ranked.unused.length) list.push('notTried');
-    list.push('share');
+    if (notSpotted.list.length) list.push('notTried');
+    list.push('share', 'rate');
     return list;
-  }, [stats, ranked.unused.length, rhythm]);
+  }, [stats, notSpotted.list.length, rhythm, bigDay, older.focusMinutes, badges.levels, friends]);
 
   const page = pages[Math.min(index, pages.length - 1)];
   const last = index >= pages.length - 1;
@@ -284,9 +316,53 @@ export default function WrappedScreen() {
     setTimeout(() => playWrappedEffect(verdict === 'right' ? 'right' : 'wrong'), 260);
   }
 
-  function markUsed(feature: Feature) {
-    setMarkedUsed((set) => new Set([...set, feature.id]));
-    void recordFeatureUse(feature.id).then(flushFeatureUse);
+  // A rating already sent this year shows as sent (on this device).
+  useEffect(() => {
+    let live = true;
+    void AsyncStorage.getItem(`${RATED_KEY}:${stats.year}`).then((saved) => {
+      const n = Number(saved);
+      if (live && Number.isInteger(n) && n >= 1 && n <= RATING_MAX) { setStars(n); setRating({ state: 'sent' }); }
+    }).catch(() => undefined);
+    return () => { live = false; };
+  }, [stats.year]);
+
+  function rate(n: number) {
+    if (rating.state === 'sending' || rating.state === 'sent') return;
+    startWrappedMusic();
+    setStars(n);
+    setRating({ state: 'idle' });
+    playWrappedEffect(n >= 4 ? 'right' : 'pick');
+  }
+
+  async function sendRating() {
+    if (rating.state === 'sending' || rating.state === 'sent') return;
+    const request = ratingRequest(stars, suggestion, stats.year);
+    if ('error' in request) { setRating({ state: 'idle', error: request.error }); return; }
+    const token = await auth.currentUser?.getIdToken().catch(() => null);
+    if (!token) { setRating({ state: 'failed', error: 'Sign in to send your rating.' }); return; }
+    setRating({ state: 'sending' });
+    try {
+      const response = await fetch(`${API_BASE}/api/question-report`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+        body: JSON.stringify(request.body),
+      });
+      const result = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) throw new Error(result.error || 'Your rating could not be sent.');
+      await AsyncStorage.setItem(`${RATED_KEY}:${stats.year}`, String(stars)).catch(() => undefined);
+      setRating({ state: 'sent' });
+      playWrappedEffect('zap');
+    } catch (caught) {
+      setRating({ state: 'failed', error: caught instanceof Error ? caught.message : 'Your rating could not be sent.' });
+    }
+  }
+
+  /** If the app could not send it, the learner can email it from their own email app. */
+  function emailRating() {
+    const { subject, text } = ratingEmail(stars, suggestion, `Apex Wrapped ${stats.year}`);
+    const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    if (Platform.OS === 'web' && typeof window !== 'undefined') window.location.href = mailto;
+    else void Linking.openURL(mailto).catch(() => undefined);
   }
 
   async function share() {
@@ -304,7 +380,7 @@ export default function WrappedScreen() {
 
   const played = Object.values(results).filter((r): r is { pick: number | string; verdict: GuessVerdict } => Boolean(r) && r !== 'skipped');
   const score = scoreLine(played.filter((r) => r.verdict === 'right').length, played.length);
-  const unused = ranked.unused;
+  const unused = notSpotted.list;
   const open = (feature: Feature) => router.push(feature.href as Href);
   const empty = !hasWrapped(stats);
   const entering = ENTERING[index % ENTERING.length];
@@ -376,7 +452,7 @@ export default function WrappedScreen() {
       <View style={[styles.story, onGold && styles.storyGold]}>
         <Aurora palette={AURORA_PALETTES[PALETTE[page]]} />
         {/* Tap the left side to go back and the right side to go on, as in Stories. */}
-        {page !== 'intro' && page !== 'notTried' && page !== 'share' && !guessing ? (
+        {page !== 'intro' && page !== 'notTried' && page !== 'share' && page !== 'rate' && !guessing ? (
           <View style={styles.tapZones}>
             <Pressable style={styles.tapBack} onPress={back} accessibilityRole="button" accessibilityLabel="Previous page" />
             <Pressable style={styles.tapNext} onPress={next} accessibilityRole="button" accessibilityLabel="Next page" />
@@ -390,6 +466,7 @@ export default function WrappedScreen() {
               <GlitchText style={styles.huge}>{`Your ${stats.year} on GrAte Apex`}</GlitchText>
               <Text style={styles.lead}>{empty ? 'Finish a lesson or answer a few questions, and your Wrapped fills up.' : 'Guess your numbers before you see them, then find out how your year really went.'}</Text>
               <Button label="Start" variant="gold" trailing="chevronRight" onPress={() => { startWrappedMusic(); playWrappedEffect('zap'); turn(1); }} />
+              {CREDIT ? <Text style={styles.small}>Music: {CREDIT}</Text> : null}
             </>
           ) : null}
           {page === 'study' ? (
@@ -415,6 +492,15 @@ export default function WrappedScreen() {
               )}
             </>
           ) : null}
+          {page === 'bigDay' && bigDay ? (
+            <>
+              <Text style={styles.kicker}>YOUR BIGGEST DAY</Text>
+              <GlitchText style={styles.huge}>{`${bigDay.weekday}, ${bigDay.date}`}</GlitchText>
+              <Big value={bigDay.count} label={bigDay.count === 1 ? 'answer in one day' : 'answers in one day'} />
+              <Text style={styles.lead}>{bigDay.count >= 100 ? 'An exam week, maybe? Whatever it was, you went all in.' : 'Your best day of the year so far.'}</Text>
+              <SparkBurst burstKey={`day:${bigDay.date}`} />
+            </>
+          ) : null}
           {page === 'clock' && rhythm.peakHour !== null ? (
             <>
               <Text style={styles.kicker}>WHEN YOU STUDY</Text>
@@ -437,6 +523,13 @@ export default function WrappedScreen() {
               <Text style={styles.lead}>{grouped(rhythm.byMonth[rhythm.peakMonth])} answers in {MONTHS[rhythm.peakMonth]} alone.</Text>
             </>
           ) : null}
+          {page === 'focus' ? (
+            <>
+              <Text style={styles.kicker}>YOU LOCKED IN</Text>
+              <Big value={focus.value} label={`${focus.unit} with the focus timer`} />
+              {focusComparison(older.focusMinutes) ? <Text style={styles.lead}>{focusComparison(older.focusMinutes)}</Text> : null}
+            </>
+          ) : null}
           {page === 'topics' && stats.strongest ? (
             <>
               <Text style={styles.kicker}>YOUR STRONGEST AREA</Text>
@@ -450,6 +543,25 @@ export default function WrappedScreen() {
               ) : null}
             </>
           ) : null}
+          {page === 'badges' ? (
+            <>
+              <Text style={styles.kicker}>YOU LEVELLED UP</Text>
+              <Big value={stats.xp} label="XP earned" />
+              {badges.levels > 0 ? (
+                <Text style={styles.lead}>
+                  {grouped(badges.levels)} achievement {badges.levels === 1 ? 'level' : 'levels'} across {grouped(badges.started)} {badges.started === 1 ? 'achievement' : 'achievements'}
+                  {badges.mastered > 0 ? `, and ${grouped(badges.mastered)} mastered` : ''}.
+                </Text>
+              ) : null}
+              {badges.top.map((badge, i) => (
+                <View key={badge.name} style={[styles.row, i === 0 && styles.rowTop]}>
+                  <Icon name="achievement" size={20} color={GOLD} />
+                  <Text style={styles.rowName} numberOfLines={1}>{badge.name}</Text>
+                  <Text style={styles.rowCount}>Level {badge.level}</Text>
+                </View>
+              ))}
+            </>
+          ) : null}
           {page === 'league' ? (
             <>
               <Text style={styles.kicker}>YOU COMPETED</Text>
@@ -460,6 +572,20 @@ export default function WrappedScreen() {
                 </View>
               ) : null}
               {stats.battles > 0 ? <Text style={styles.lead}>You fought {grouped(stats.battles)} {stats.battles === 1 ? 'battle' : 'battles'} against classmates.</Text> : null}
+            </>
+          ) : null}
+          {page === 'friends' && friends ? (
+            <>
+              <Text style={styles.kicker}>YOUR STUDY CREW</Text>
+              {guessBlock(
+                <>
+                  <Big value={friends.friends} label={friends.friends === 1 ? 'friend on GrAte Apex' : 'friends on GrAte Apex'} />
+                  {friends.newThisYear > 0 ? (
+                    <Text style={styles.lead}>{friends.newThisYear === friends.friends ? `You made every one of them in ${stats.year}.` : `${grouped(friends.newThisYear)} of them you made in ${stats.year}.`}</Text>
+                  ) : null}
+                  <Text style={styles.small}>Friends are people you follow who follow you back.</Text>
+                </>
+              )}
             </>
           ) : null}
           {page === 'mostUsed' ? (
@@ -508,15 +634,12 @@ export default function WrappedScreen() {
           {page === 'notTried' ? (
             <>
               <Text style={styles.kicker}>NOT SPOTTED YET</Text>
-              <Text style={styles.lead}>{unused.length === 1 ? 'One feature we have not seen you use.' : `${unused.length} features we have not seen you use.`} Used one already? Tap "I've used it". Only you see this.</Text>
+              <Text style={styles.lead}>{unused.length === 1 ? 'One feature you have not used yet.' : `${unused.length} features you have not used yet.`} Only you see this.</Text>
               {(showAll ? unused : unused.slice(0, 5)).map((feature) => (
                 <View key={feature.id} style={styles.tryRow}>
                   <View style={styles.tryCopy}>
                     <Text style={styles.rowName}>{feature.name}</Text>
                     <Text style={styles.noteText}>{feature.blurb}</Text>
-                    <Pressable onPress={() => markUsed(feature)} accessibilityRole="button" style={styles.usedLink}>
-                      <Text style={styles.usedText}>I&apos;ve used it</Text>
-                    </Pressable>
                   </View>
                   <Button label="Try it" size="sm" variant="gold" onPress={() => open(feature)} />
                 </View>
@@ -526,6 +649,7 @@ export default function WrappedScreen() {
                   <Text style={styles.usedText}>Show all {unused.length}</Text>
                 </Pressable>
               ) : null}
+              {notSpotted.unsure > 0 ? <Text style={styles.small}>Some features are only tracked from now on, so they show here once the app is sure you have not used them.</Text> : null}
             </>
           ) : null}
           {page === 'share' ? (
@@ -537,6 +661,58 @@ export default function WrappedScreen() {
               <Text style={[styles.lead, styles.onGold]}>A picture with your highlights and the GrAte Apex logo. What you have not tried yet and your weakest area stay off it.</Text>
               <Button label="Share" variant="primary" onPress={() => void share()} loading={sharing} icon={<Icon name="share" size={16} color={colors.onPrimary} />} />
               {notice ? <Text style={[styles.small, styles.onGold]}>{notice}</Text> : null}
+              {CREDIT ? <Text style={[styles.small, styles.onGold]}>Music: {CREDIT}</Text> : null}
+            </>
+          ) : null}
+          {page === 'rate' ? (
+            <>
+              <Text style={styles.kicker}>ONE LAST THING</Text>
+              <GlitchText style={styles.huge}>{rating.state === 'sent' ? 'Thank you!' : 'How is GrAte Apex for you?'}</GlitchText>
+              <View style={styles.stars} accessibilityRole="radiogroup" accessibilityLabel="Rate GrAte Apex">
+                {Array.from({ length: RATING_MAX }, (_, i) => i + 1).map((n) => (
+                  <Pressable
+                    key={n}
+                    onPress={() => rate(n)}
+                    disabled={rating.state === 'sending' || rating.state === 'sent'}
+                    accessibilityRole="radio"
+                    accessibilityState={{ checked: stars === n }}
+                    accessibilityLabel={`${n} ${n === 1 ? 'star' : 'stars'}`}
+                    style={({ pressed }) => [styles.star, pressed && styles.starPressed]}
+                  >
+                    <Animated.View key={`${n}:${n <= stars}`} entering={n <= stars ? ZoomIn.duration(260).delay(n * 50) : undefined}>
+                      <Icon name="star" size={40} color={n <= stars ? GOLD : 'rgba(255,255,255,0.5)'} filled={n <= stars} />
+                    </Animated.View>
+                  </Pressable>
+                ))}
+              </View>
+              {stars > 0 ? <Text style={[styles.lead, styles.center]}>{ratingWord(stars)}</Text> : null}
+              {rating.state === 'sent' ? (
+                <>
+                  <Text style={styles.lead}>Your rating went straight to the GrAte Apex team. We read every one.</Text>
+                  <SparkBurst burstKey="rated" />
+                </>
+              ) : (
+                <>
+                  <TextInput
+                    value={suggestion}
+                    onChangeText={setSuggestion}
+                    placeholder="Any suggestions? What should we add or fix next?"
+                    placeholderTextColor="rgba(255,255,255,0.55)"
+                    multiline
+                    maxLength={SUGGESTION_MAX}
+                    style={styles.suggestion}
+                    accessibilityLabel="Your suggestion"
+                  />
+                  <Button label="Send to the team" variant="gold" onPress={() => void sendRating()} loading={rating.state === 'sending'} disabled={stars === 0} />
+                  {rating.error ? <Text style={styles.error}>{rating.error}</Text> : null}
+                  {rating.state === 'failed' ? (
+                    <Pressable onPress={emailRating} accessibilityRole="button" style={styles.usedLink}>
+                      <Text style={styles.usedText}>Email it instead</Text>
+                    </Pressable>
+                  ) : null}
+                  <Text style={styles.small}>Goes to the GrAte Apex team by email, with your account so we can follow up.</Text>
+                </>
+              )}
             </>
           ) : null}
         </Animated.View>
@@ -609,6 +785,12 @@ const styles = StyleSheet.create({
   choiceText: { ...Type.headline, color: INK, textAlign: 'center' },
   verdict: { ...Type.headline, color: INK_MUTED, marginTop: 10 },
   verdictRight: { color: '#7CFFB2' },
+  stars: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
+  star: { padding: 4, borderRadius: 999 },
+  starPressed: { transform: [{ scale: 0.9 }] },
+  center: { textAlign: 'center' },
+  suggestion: { ...Type.body, color: INK, minHeight: 96, padding: 12, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(143,247,255,0.45)', backgroundColor: 'rgba(10,8,34,0.55)', textAlignVertical: 'top' },
+  error: { ...Type.callout, color: '#FFB4A8' },
   shatterBox: { position: 'absolute', top: 0, left: 0, overflow: 'visible' },
   nav: { flexDirection: 'row', justifyContent: 'space-between' },
 });

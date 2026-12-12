@@ -1,0 +1,31 @@
+// The song behind Apex Wrapped (owner, 2026-12-12: "can we use an actual song with your
+// track playing at the background"). Only music the app may use: a track whose licence
+// allows it in an app (royalty-free, credited when the licence asks), never a commercial
+// song. The file goes in public/audio/ and is played by lib/wrapped-sound.ts, with the
+// app's own beat (made in the browser) quietly underneath, in time with the song.
+//
+// To use a track: put the file at public/audio/<name>.mp3 and fill in WRAPPED_SONG.
+// `bpm` and `firstBeat` keep the beat in time with the song; `transpose` (semitones from
+// A minor) lets the bass and chords join in too, otherwise only the drums play under it.
+
+export type WrappedSong = {
+  /** Served from public/: e.g. '/audio/wrapped-song.mp3'. */
+  src: string;
+  title: string;
+  artist: string;
+  /** The licence's name, e.g. 'CC BY 4.0'. */
+  licence: string;
+  /** Shown small on the first and last pages when the licence asks for credit. */
+  credit: string | null;
+  bpm: number;
+  /** Seconds from the start of the file to the first downbeat. */
+  firstBeat: number;
+  /** Semitones from A minor to the song's key, when known: the bass and chords then play too. */
+  transpose?: number | null;
+};
+
+/** Null until a track is chosen: Wrapped then plays its own beat on its own. */
+export const WRAPPED_SONG: WrappedSong | null = null;
+
+/** The credit line to show, if the song needs one. */
+export const songCredit = (song: WrappedSong | null) => (song?.credit ? song.credit : null);

@@ -1,6 +1,8 @@
 import { Platform } from 'react-native';
 import { useSyncExternalStore } from 'react';
 
+import { WRAPPED_SONG, type WrappedSong } from '@/data/wrapped-song';
+
 // Apex Wrapped's music and sound effects (owner, 2026-12-12: "could you add music").
 // Made in the browser with the Web Audio API, so there is no audio file to download
 // or license: an original synthwave loop (A minor, F, C, G) with bass, drums and an
@@ -8,11 +10,19 @@ import { useSyncExternalStore } from 'react';
 // Browsers only allow sound after a tap, so it starts from the learner's first tap.
 // The phone app stays silent (no audio library there). The choice to keep sound on
 // or off is remembered on the device.
+//
+// With a song chosen (data/wrapped-song.ts; owner, 2026-12-12: "an actual song with your
+// track playing at the background"), the song plays and this beat runs quietly under it
+// on the same clock, at the song's tempo and from its first beat, so the two stay in
+// time. Until the song has loaded (or if it cannot), the beat plays on its own.
 
 const PREF_KEY = 'grateapex_wrapped_sound';
 const BPM = 112;
-const STEP = 60 / BPM / 4; // one 16th note, in seconds
 const LOOKAHEAD = 0.12;
+/** How loud the beat is on its own, and under a song. */
+const BEAT_ALONE = 0.7;
+const BEAT_UNDER_SONG = 0.22;
+const SONG_GAIN = 0.85;
 
 // A minor, F, C, G: one bar each, as MIDI notes.
 const CHORDS = [
@@ -36,6 +46,16 @@ let timer: ReturnType<typeof setInterval> | null = null;
 let nextTime = 0;
 let step = 0;
 let playing = false;
+// One 16th note, in seconds (the song's tempo once it plays), and the semitones to move
+// the bass and chords by (null: drums only, as the song's key is not known).
+let stepLength = 60 / BPM / 4;
+let transpose: number | null = 0;
+
+const song: WrappedSong | null = WRAPPED_SONG;
+let songBus: GainNode | null = null;
+let songBuffer: AudioBuffer | null = null;
+let songLoad: Promise<AudioBuffer | null> | null = null;
+let songSource: AudioBufferSourceNode | null = null;
 
 let enabled = readPref();
 const listeners = new Set<() => void>();
@@ -65,6 +85,9 @@ function ensureContext(): Ctx | null {
     musicBus = ctx.createGain();
     musicBus.gain.value = 0;
     musicBus.connect(master);
+    songBus = ctx.createGain();
+    songBus.gain.value = 0;
+    songBus.connect(master);
     noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const data = noise.getChannelData(0);
     for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
@@ -116,14 +139,19 @@ function hiss(at: number, length: number, opts: { gain?: number; type?: BiquadFi
 function scheduleStep(at: number, n: number) {
   const bar = Math.floor(n / 16) % CHORDS.length;
   const s = n % 16;
-  const chord = CHORDS[bar];
   const bus = musicBus!;
+  const STEP = stepLength;
   // Drums: kick on the beat, snare-ish noise on 2 and 4, hats on the off-beats.
   if (s % 4 === 0) tone(at, 140, 0.32, { gain: 0.55, slideTo: 42, bus });
   if (s === 4 || s === 12) hiss(at, 0.18, { gain: 0.16, type: 'bandpass', freq: 1800, bus });
   if (s % 2 === 1) hiss(at, 0.05, { gain: 0.05, freq: 8000, bus });
+  // Under a song in an unknown key, only the drums play (notes could clash with it).
+  const shift = transpose;
+  if (shift === null) return;
+  const chord = CHORDS[bar].map((note) => note + shift);
+  const bass = BASS[bar] + shift;
   // Bass on every 8th, an octave jump on the off-beat.
-  if (s % 2 === 0) tone(at, hz(BASS[bar] + (s % 4 === 2 ? 12 : 0)), STEP * 1.8, { type: 'sawtooth', gain: 0.13, cutoff: 520, bus });
+  if (s % 2 === 0) tone(at, hz(bass + (s % 4 === 2 ? 12 : 0)), STEP * 1.8, { type: 'sawtooth', gain: 0.13, cutoff: 520, bus });
   // The arpeggio, an octave up, a little brighter on the last bar.
   tone(at, hz(chord[ARP[s]] + 12), STEP * 0.9, { type: 'square', gain: 0.045, cutoff: bar === 3 ? 3200 : 2200, bus });
   // A soft pad at the start of each bar.
@@ -139,22 +167,77 @@ function tick() {
   if (!ctx) return;
   while (nextTime < ctx.currentTime + LOOKAHEAD) {
     scheduleStep(nextTime, step);
-    nextTime += STEP;
+    nextTime += stepLength;
     step += 1;
   }
+}
+
+function fadeTo(bus: GainNode | null, value: number, seconds: number) {
+  if (!ctx || !bus) return;
+  bus.gain.cancelScheduledValues(ctx.currentTime);
+  bus.gain.setValueAtTime(Math.max(0.0001, bus.gain.value), ctx.currentTime);
+  if (value <= 0) bus.gain.linearRampToValueAtTime(0, ctx.currentTime + seconds);
+  else bus.gain.exponentialRampToValueAtTime(value, ctx.currentTime + seconds);
+}
+
+/** The beat from `at`: step 0 is a downbeat. */
+function beatFrom(at: number, bpm: number, shift: number | null) {
+  stepLength = 60 / bpm / 4;
+  transpose = shift;
+  step = 0;
+  nextTime = at;
+  if (timer) clearInterval(timer);
+  timer = setInterval(tick, 25);
+  tick();
+}
+
+function loadSong(): Promise<AudioBuffer | null> {
+  if (!song || !ctx) return Promise.resolve(null);
+  if (!songLoad) {
+    const c = ctx;
+    songLoad = fetch(song.src)
+      .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(new Error(String(response.status)))))
+      .then((data) => c.decodeAudioData(data))
+      .then((buffer) => { songBuffer = buffer; return buffer; })
+      .catch(() => null); // No song: the beat plays on its own.
+  }
+  return songLoad;
+}
+
+/** The song from the start, looping on whole bars, with the beat under it in time. */
+function playSong(buffer: AudioBuffer) {
+  if (!ctx || !songBus || !song || !playing) return;
+  const at = ctx.currentTime + 0.08;
+  const source = ctx.createBufferSource();
+  source.buffer = buffer;
+  const bar = (60 / song.bpm) * 4;
+  const first = Math.max(0, Math.min(song.firstBeat, buffer.duration));
+  const bars = Math.floor((buffer.duration - first) / bar);
+  if (bars >= 1) {
+    source.loop = true;
+    source.loopStart = first;
+    source.loopEnd = first + bars * bar;
+  }
+  source.connect(songBus);
+  source.start(at);
+  songSource = source;
+  fadeTo(songBus, SONG_GAIN, 0.6);
+  fadeTo(musicBus, BEAT_UNDER_SONG, 0.6);
+  // A loop that repeats from the first beat keeps the beat's bars lined up with it.
+  beatFrom(at + first, song.bpm, song.transpose ?? null);
 }
 
 function startLoop() {
   const c = ensureContext();
   if (!c || !musicBus || playing) return;
   playing = true;
-  step = 0;
-  nextTime = c.currentTime + 0.05;
-  musicBus.gain.cancelScheduledValues(c.currentTime);
-  musicBus.gain.setValueAtTime(0.0001, c.currentTime);
-  musicBus.gain.exponentialRampToValueAtTime(0.7, c.currentTime + 1.5);
-  timer = setInterval(tick, 25);
-  tick();
+  if (song && songBuffer) {
+    playSong(songBuffer);
+    return;
+  }
+  beatFrom(c.currentTime + 0.05, BPM, 0);
+  fadeTo(musicBus, BEAT_ALONE, 1.5);
+  if (song) void loadSong().then((buffer) => { if (buffer && playing && !songSource) playSong(buffer); });
 }
 
 function stopLoop() {
@@ -162,10 +245,12 @@ function stopLoop() {
   playing = false;
   if (timer) clearInterval(timer);
   timer = null;
-  if (ctx && musicBus) {
-    musicBus.gain.cancelScheduledValues(ctx.currentTime);
-    musicBus.gain.setValueAtTime(musicBus.gain.value, ctx.currentTime);
-    musicBus.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
+  fadeTo(musicBus, 0, 0.4);
+  fadeTo(songBus, 0, 0.4);
+  if (songSource && ctx) {
+    const source = songSource;
+    songSource = null;
+    try { source.stop(ctx.currentTime + 0.45); } catch { /* already stopped */ }
   }
 }
 
