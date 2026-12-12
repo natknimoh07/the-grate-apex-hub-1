@@ -31,7 +31,7 @@ import { legacyCourse } from '@/data/legacy-study';
 import { useStampShortcuts } from '@/data/stamp-shortcuts';
 import { useStarredCountIfLoaded } from '@/data/starred-questions';
 import { useSeenStories } from '@/data/story-views';
-import { badgeSummary, biggestDay, focusComparison, focusTime, friendsSummary, RATING_MAX, ratingEmail, ratingRequest, ratingWord, SUGGESTION_MAX } from '@/data/wrapped-extra-rules';
+import { badgeSummary, biggestDay, climbLine, focusComparison, focusTime, friendsSummary, leaguesClimbed, RATING_MAX, ratingEmail, ratingRequest, ratingWord, SUGGESTION_MAX } from '@/data/wrapped-extra-rules';
 import { ALTER_EGOS, alterEgo, hourName, MONTHS, studyRhythm, WEEKDAYS } from '@/data/wrapped-persona-rules';
 import { guessChoices, type GuessVerdict, guessVerdict, nameChoices, scoreLine, verdictLine } from '@/data/wrapped-game-rules';
 import { grouped, hasWrapped, topicResults, type WrappedStats, wrappedSeason, wrappedShareCard, wrappedStats } from '@/data/wrapped-rules';
@@ -180,7 +180,8 @@ export default function WrappedScreen() {
   const stats: WrappedStats = useMemo(() => {
     const topics = topicResults(attempts, (id) => getTopic(id)?.title ?? legacyCourse(id)?.name);
     const tier = user?.profile?.league?.tier;
-    const league = typeof tier === 'number' && LEAGUE_TIERS[tier] ? { name: LEAGUE_TIERS[tier].name, emoji: LEAGUE_TIERS[tier].emoji, tier } : null;
+    const prevLeague = (user?.profile?.league as { prev?: { tier?: unknown; outcome?: unknown } } | undefined)?.prev ?? null;
+    const league = typeof tier === 'number' && LEAGUE_TIERS[tier] ? { name: LEAGUE_TIERS[tier].name, emoji: LEAGUE_TIERS[tier].emoji, tier, climbed: leaguesClimbed(tier, prevLeague) } : null;
     return wrappedStats({
       year: wrappedSeason(now).year,
       lessons: metrics.lessonsStarted,
@@ -210,6 +211,7 @@ export default function WrappedScreen() {
     nightShare: rhythm.nightShare, morningShare: rhythm.morningShare,
   }), [stats, ranked.used.length, rhythm]);
   const opposite = ALTER_EGOS[ego.opposite];
+  const climbed = stats.league?.climbed ?? [];
 
   // The stats to guess before they are shown. The choices stay the same for this learner.
   const guesses = useMemo(() => {
@@ -595,12 +597,26 @@ export default function WrappedScreen() {
           ) : null}
           {page === 'league' ? (
             <>
-              <Text style={styles.kicker}>YOU COMPETED</Text>
+              <Text style={styles.kicker}>{climbed.length ? 'YOU CLIMBED' : 'YOU COMPETED'}</Text>
               {stats.league ? (
-                <View style={styles.big}>
-                  <Animated.View entering={ZoomIn.springify().damping(9)}><LeagueGem tier={stats.league.tier ?? 0} size={150} /></Animated.View>
-                  <Text style={styles.bigLabel}>{stats.league.name} league</Text>
-                </View>
+                <>
+                  {climbed.length ? (
+                    <View style={styles.climb}>
+                      {climbed.map((t, i) => (
+                        <Animated.View key={t} entering={ZoomIn.delay(150 + i * 220).springify().damping(10)} style={styles.climbStep}>
+                          <LeagueGem tier={t} size={climbed.length > 5 ? 36 : 46} />
+                          <Text style={styles.climbName}>{LEAGUE_TIERS[t].name}</Text>
+                          <Icon name="check" size={14} color="#34D399" />
+                        </Animated.View>
+                      ))}
+                    </View>
+                  ) : null}
+                  <View style={styles.big}>
+                    <Animated.View entering={ZoomIn.delay(150 + climbed.length * 220).springify().damping(9)}><LeagueGem tier={stats.league.tier ?? 0} size={climbed.length ? 120 : 150} /></Animated.View>
+                    <Text style={styles.bigLabel}>{climbed.length ? `Now in the ${stats.league.name} League` : `${stats.league.name} League`}</Text>
+                  </View>
+                  {climbLine(climbed.map((t) => LEAGUE_TIERS[t].name), stats.league.name) ? <Text style={styles.lead}>{climbLine(climbed.map((t) => LEAGUE_TIERS[t].name), stats.league.name)}</Text> : null}
+                </>
               ) : null}
               {stats.battles > 0 ? <Text style={styles.lead}>You fought {grouped(stats.battles)} {stats.battles === 1 ? 'battle' : 'battles'} against classmates.</Text> : null}
             </>
@@ -803,6 +819,9 @@ const styles = StyleSheet.create({
   pictureFrame: { borderRadius: 18, overflow: 'hidden', borderWidth: 2, borderColor: 'rgba(27,20,0,0.35)', shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 8 },
   picture: { width: 171, height: 304 },
   bigLabel: { ...Type.headline, color: INK },
+  climb: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, maxWidth: 380 },
+  climbStep: { alignItems: 'center', width: 66, gap: 2 },
+  climbName: { ...Type.caption, color: INK, ...webText },
   note: { marginTop: 8, padding: 14, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.12)', gap: 2 },
   noteTitle: { ...Type.headline, color: INK },
   noteText: { ...Type.callout, color: INK_MUTED },

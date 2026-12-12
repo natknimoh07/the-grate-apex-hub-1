@@ -92,3 +92,27 @@ export function ratingEmail(stars: number, suggestion: string, source: string): 
     text: [`Rating: ${'★'.repeat(stars)}${'☆'.repeat(RATING_MAX - stars)} (${stars}/${RATING_MAX})`, `Suggestion: ${text || 'None'}`, `From: ${source}`].join('\n\n'),
   };
 }
+
+/**
+ * The leagues a learner has climbed out of (owner, 2026-12-12: "for those who went up
+ * multiple leagues show them the leagues they completed"). Everyone starts in Bronze and a
+ * week moves a learner at most one league, so being in a league means they were promoted out
+ * of every league below it. A learner relegated last week was promoted out of the league they
+ * are in now too. Lowest first.
+ */
+export function leaguesClimbed(tier: number, prev?: { tier?: unknown; outcome?: unknown } | null): number[] {
+  const now = Math.max(0, Math.min(9, Math.round(Number.isFinite(tier) ? tier : 0)));
+  const fell = prev && prev.outcome === 'relegated' && typeof prev.tier === 'number' ? Math.min(9, Math.round(prev.tier)) : 0;
+  const top = Math.max(now, fell);
+  return Array.from({ length: top }, (_, i) => i);
+}
+
+/** "Bronze", "Bronze and Silver", "Bronze, Silver and Gold". */
+export const listJoin = (names: readonly string[]) => (names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`);
+
+/** The line under the leagues climbed. */
+export function climbLine(names: readonly string[], now: string): string | null {
+  if (!names.length) return null;
+  if (names.length === 1) return `You completed the ${names[0]} League and moved up to ${now}.`;
+  return `You completed ${names.length} leagues on the way up: ${listJoin(names)}.`;
+}

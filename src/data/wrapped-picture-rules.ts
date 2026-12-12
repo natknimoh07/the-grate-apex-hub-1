@@ -24,7 +24,8 @@ export type WrappedPicture = {
   hero: { value: string; label: string; sub: string | null };
   /** Up to six, in pairs. */
   tiles: WrappedPictureTile[];
-  league: { tier: number; name: string } | null;
+  /** `climbed`: how many leagues they moved up through. */
+  league: { tier: number; name: string; climbed: number } | null;
   studyType: string | null;
   strongest: string | null;
 };
@@ -54,7 +55,7 @@ export function wrappedPicture(input: WrappedPictureInput): WrappedPicture {
   add((input.friends ?? 0) > 0, 'Friends', input.friends ?? 0, unit(input.friends ?? 0, 'friend'));
   add(stats.xp > 0, 'XP earned', stats.xp, 'XP');
   add(stats.battles > 0, 'Battles', stats.battles, unit(stats.battles, 'battle'));
-  const league = stats.league && typeof stats.league.tier === 'number' ? { tier: stats.league.tier, name: stats.league.name } : null;
+  const league = stats.league && typeof stats.league.tier === 'number' ? { tier: stats.league.tier, name: stats.league.name, climbed: stats.league.climbed?.length ?? 0 } : null;
   return {
     year: stats.year,
     hero,

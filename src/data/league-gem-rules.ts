@@ -286,6 +286,17 @@ const SHADES = {
 /** What each league's badge is, for its label. */
 export const GEM_NAMES = ['bronze medal', 'silver medal', 'gold medal', 'sapphire', 'ruby', 'emerald', 'amethyst', 'pearl', 'obsidian', 'diamond'] as const;
 
+/**
+ * The gems go live with Apex Wrapped (owner, 2026-12-12: "the gem badges should be updated at
+ * the badges of the connect page when Apex wrapped is live on Dec 16"). Until then the live app
+ * keeps the old emoji badges; a pull request's preview shows the gems at once.
+ */
+export const GEMS_LIVE_FROM = new Date(2026, 11, 16).getTime();
+export const gemsLive = (now: number, preview = false) => preview || now >= GEMS_LIVE_FROM;
+
+/** The badges the live app showed before the gems (until Dec 16). */
+export const OLD_LEAGUE_EMOJI = ['🥉', '🥈', '🥇', '💙', '❤️', '💚', '💜', '🤍', '🖤', '💎'] as const;
+
 const cache = new Map<number, GemShape[]>();
 
 /** The badge of a league (0 Bronze … 9 Diamond); out-of-range tiers are clamped. */

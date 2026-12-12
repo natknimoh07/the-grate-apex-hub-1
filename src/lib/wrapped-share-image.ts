@@ -311,6 +311,7 @@ export async function drawWrappedPicture(pic: WrappedPicture): Promise<Blob | nu
   const textW = W - PAD - 40 - textX;
   const lines: [string, string, number, number][] = [];
   if (pic.league) lines.push([`${pic.league.name} League`.toUpperCase(), '#FFE27A', 800, 40]);
+  if (pic.league && pic.league.climbed > 1) lines.push([`Climbed ${pic.league.climbed} leagues`, '#5EEBFF', 700, 32]);
   if (pic.studyType) lines.push([`Study type: ${pic.studyType}`, '#FFFFFF', 700, 36]);
   if (pic.strongest) lines.push([`Strongest: ${pic.strongest}`, 'rgba(255,255,255,0.75)', 500, 30]);
   if (!lines.length) lines.push(['Another year closer to the Apex', '#FFFFFF', 700, 38]);

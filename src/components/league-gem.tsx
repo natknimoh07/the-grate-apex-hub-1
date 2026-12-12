@@ -1,13 +1,24 @@
 // A league's badge: the real stone or metal it is named after (data/league-gem-rules.ts).
 import { useId } from 'react';
+import { Platform } from 'react-native';
 import Svg, { Circle, Defs, LinearGradient, Polygon, RadialGradient, Stop } from 'react-native-svg';
 
-import { GEM_NAMES, leagueGem } from '@/data/league-gem-rules';
+import { Text } from '@/components/ui/text';
+import { GEM_NAMES, gemsLive, leagueGem, OLD_LEAGUE_EMOJI } from '@/data/league-gem-rules';
+import { isPreviewHost } from '@/data/wrapped-rules';
+import { LIVE_SITE } from '@/lib/live-site';
+
+const preview = () => Platform.OS === 'web' && typeof window !== 'undefined' && isPreviewHost(window.location.hostname, LIVE_SITE.replace(/^https:\/\//, ''));
 
 export function LeagueGem({ tier, size = 40 }: { tier: number; size?: number }) {
   const prefix = `gem${useId().replace(/[^A-Za-z0-9]/g, '')}`;
-  const shapes = leagueGem(tier);
-  const name = GEM_NAMES[Math.max(0, Math.min(GEM_NAMES.length - 1, Math.round(tier) || 0))];
+  const index = Math.max(0, Math.min(GEM_NAMES.length - 1, Math.round(tier) || 0));
+  // Until Dec 16 the live app keeps the old badges (they go live with Apex Wrapped).
+  if (!gemsLive(Date.now(), preview())) {
+    return <Text style={{ fontSize: Math.round(size * 0.62), lineHeight: Math.round(size * 0.8) }}>{OLD_LEAGUE_EMOJI[index]}</Text>;
+  }
+  const shapes = leagueGem(index);
+  const name = GEM_NAMES[index];
   return (
     <Svg width={size} height={size} viewBox="0 0 100 100" accessibilityLabel={name} accessibilityRole="image">
       <Defs>

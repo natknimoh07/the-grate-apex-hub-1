@@ -54,3 +54,15 @@ test('no league uses a heart any more, and the app draws the gems', () => {
   assert.doesNotMatch(card, /tier\?\.emoji/);
   assert.doesNotMatch(promo, /\{tier\.emoji\}/);
 });
+
+test('the gems go live with Apex Wrapped on Dec 16 (previews show them now)', async () => {
+  const { gemsLive, GEMS_LIVE_FROM, OLD_LEAGUE_EMOJI } = await import('../src/data/league-gem-rules.ts');
+  assert.equal(GEMS_LIVE_FROM, new Date(2026, 11, 16).getTime());
+  assert.equal(gemsLive(new Date(2026, 11, 15, 23, 59).getTime()), false);
+  assert.equal(gemsLive(new Date(2026, 11, 15).getTime(), true), true);
+  assert.equal(gemsLive(new Date(2026, 11, 16).getTime()), true);
+  assert.equal(gemsLive(new Date(2027, 5, 1).getTime()), true);
+  assert.equal(OLD_LEAGUE_EMOJI.length, 10);
+  const component = readFileSync(new URL('../src/components/league-gem.tsx', import.meta.url), 'utf8');
+  assert.match(component, /gemsLive\(Date\.now\(\), preview\(\)\)/);
+});

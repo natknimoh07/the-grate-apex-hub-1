@@ -116,3 +116,19 @@ test('the chosen song is in public/audio and carries its CC BY credit', async ()
   assert.match(WRAPPED_SONG.credit, /Newer Wave.*Kevin MacLeod.*CC BY 4\.0/);
   assert.equal(WRAPPED_SONG.bpm, 110);
 });
+
+test('the leagues climbed are every league below the highest one reached', async () => {
+  const { leaguesClimbed, climbLine, listJoin } = await import('../src/data/wrapped-extra-rules.ts');
+  assert.deepEqual(leaguesClimbed(0), []);
+  assert.deepEqual(leaguesClimbed(3), [0, 1, 2]);
+  assert.deepEqual(leaguesClimbed(2, { tier: 3, outcome: 'relegated' }), [0, 1, 2]);
+  assert.deepEqual(leaguesClimbed(2, { tier: 1, outcome: 'promoted' }), [0, 1]);
+  assert.deepEqual(leaguesClimbed(99), [0, 1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.equal(listJoin(['Bronze', 'Silver', 'Gold']), 'Bronze, Silver and Gold');
+  assert.equal(climbLine([], 'Bronze'), null);
+  assert.equal(climbLine(['Bronze'], 'Silver'), 'You completed the Bronze League and moved up to Silver.');
+  assert.equal(climbLine(['Bronze', 'Silver', 'Gold'], 'Sapphire'), 'You completed 3 leagues on the way up: Bronze, Silver and Gold.');
+  const screen = readFileSync(new URL('../src/app/wrapped.tsx', import.meta.url), 'utf8');
+  assert.match(screen, /climbed: leaguesClimbed\(tier, prevLeague\)/);
+  assert.match(screen, /climbed\.map\(\(t, i\) =>/);
+});

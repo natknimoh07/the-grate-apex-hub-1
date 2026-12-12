@@ -77,7 +77,7 @@ export type WrappedStats = {
   strongest: TopicResult | null;
   weakest: TopicResult | null;
   /** `tier` is the league's number (0 Bronze … 9 Diamond), for its gem badge. */
-  league: { name: string; emoji: string; tier?: number } | null;
+  league: { name: string; emoji: string; tier?: number; climbed?: number[] } | null;
   battles: number;
   mostUsed: RankedFeature[];
 };

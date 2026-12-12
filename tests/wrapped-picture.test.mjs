@@ -9,7 +9,7 @@ const stats = {
   year: 2026, lessons: 40, answered: 1234, correct: 1000, accuracy: 81, longestStreak: 12, studyDays: 90, bestDay: 80, xp: 5400,
   strongest: { id: 'a', name: 'Anatomy', answered: 300, accuracy: 90 },
   weakest: { id: 'b', name: 'Biochemistry', answered: 100, accuracy: 40 },
-  league: { name: 'Emerald', emoji: '💎', tier: 5 }, battles: 3, mostUsed: [],
+  league: { name: 'Emerald', emoji: '💎', tier: 5, climbed: [0, 1, 2, 3, 4] }, battles: 3, mostUsed: [],
 };
 
 test('leads with questions answered and fills up to six tiles', () => {
@@ -20,7 +20,7 @@ test('leads with questions answered and fills up to six tiles', () => {
   assert.equal(pic.tiles.length, PICTURE_TILES_MAX);
   assert.deepEqual(pic.tiles.map((t) => t.label), ['Lessons', 'Best streak', 'Study days', 'Biggest day', 'Focus time', 'Friends']);
   assert.deepEqual(pic.tiles[4], { label: 'Focus time', value: '10', unit: 'hours' });
-  assert.deepEqual(pic.league, { tier: 5, name: 'Emerald' });
+  assert.deepEqual(pic.league, { tier: 5, name: 'Emerald', climbed: 5 });
   assert.equal(pic.studyType, 'Night Owl');
   assert.equal(pic.strongest, 'Anatomy');
 });
