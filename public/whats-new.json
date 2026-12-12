@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-12-reported-fixes",
+      "date": "2026-12-12",
+      "title": "Fixes from your reports",
+      "points": [
+        "Typed answers that are a symbol, like ^ or $, are now marked right.",
+        "Corrected answer keys in Organic Chemistry, Cell Structure, Communication Skills and Biochemistry.",
+        "A page that fails on a weak connection now says so and lets you try again."
+      ]
+    },
+    {
       "id": "2026-12-08-paper-mocks",
       "date": "2026-12-08",
       "title": "A mock before your paper (HB1 and HB2)",

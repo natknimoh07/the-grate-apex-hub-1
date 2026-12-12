@@ -205,6 +205,11 @@ function typedAnswerMatchesExactly(input: string, accept: string[]) {
     const numbers = accept.map(signedNumber);
     if (numbers.some((value) => value !== null)) return numbers.some((value) => value !== null && Math.abs(value - typedNumber) < 1e-9);
   }
+  // A symbol answer ("^", "$", "&") has no letters or digits, so normalizeAnswer leaves nothing of it: compare the
+  // symbols themselves (reports 2026-12-06 to 12-11: "^", "$" and "&" were marked wrong when typed exactly).
+  const symbols = (text: string) => text.replace(/[\s"'`“”‘’]/g, '');
+  if (symbols(input) && accept.some((option) => !normalizeAnswer(option) && symbols(option) === symbols(input))) return true;
+
   const typed = normalizeAnswer(input);
 
   if (!typed) {
