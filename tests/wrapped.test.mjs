@@ -76,3 +76,8 @@ test('preview builds show the Study card now; the live app waits for Dec 16', ()
   assert.ok(!isPreviewHost(undefined));
   assert.ok(!isPreviewHost('example.com'));
 });
+
+test('the Study card is on both Study layouts (HB1/HB2 courses and subjects)', () => {
+  const study = readFileSync(new URL('../src/app/learn/index.tsx', import.meta.url), 'utf8');
+  assert.equal(study.match(/\{wrappedCard\}/g)?.length, 2);
+});
