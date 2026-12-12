@@ -10,7 +10,7 @@ import { Icon } from '@/components/ui/icon';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { Aurora, AURORA_PALETTES } from '@/components/wrapped/aurora';
-import { CountUp, SparkBurst } from '@/components/wrapped/bursts';
+import { Bars, CountUp, SparkBurst } from '@/components/wrapped/bursts';
 import { ElectricLogo } from '@/components/wrapped/electric-logo';
 import { GlassShatter } from '@/components/wrapped/glass-shatter';
 import { GlitchText } from '@/components/wrapped/glitch-text';
@@ -29,6 +29,7 @@ import { legacyCourse } from '@/data/legacy-study';
 import { useStampShortcuts } from '@/data/stamp-shortcuts';
 import { useStarredCountIfLoaded } from '@/data/starred-questions';
 import { useSeenStories } from '@/data/story-views';
+import { ALTER_EGOS, alterEgo, hourName, MONTHS, studyRhythm, WEEKDAYS } from '@/data/wrapped-persona-rules';
 import { guessChoices, type GuessVerdict, guessVerdict, nameChoices, scoreLine, verdictLine } from '@/data/wrapped-game-rules';
 import { grouped, hasWrapped, topicResults, type WrappedStats, wrappedSeason, wrappedShareCard, wrappedStats } from '@/data/wrapped-rules';
 import { useAuth } from '@/hooks/use-auth';
@@ -52,7 +53,7 @@ import { playWrappedEffect, setWrappedSound, soundAvailable, startWrappedMusic, 
 // mark with electricity around it (components/wrapped/). "Not tried yet" has an
 // "I've used it" button for anything the app could not see.
 
-type PageId = 'intro' | 'study' | 'streak' | 'topics' | 'league' | 'mostUsed' | 'notTried' | 'share';
+type PageId = 'intro' | 'study' | 'streak' | 'clock' | 'months' | 'topics' | 'league' | 'mostUsed' | 'alterEgo' | 'notTried' | 'share';
 
 const FLASHCARDS_KEY = 'grateapex_flashcards';
 
@@ -83,7 +84,7 @@ const GOLD = '#FFD54A';
 const ON_GOLD = '#1B1400';
 
 const PALETTE: Record<PageId, keyof typeof AURORA_PALETTES> = {
-  intro: 'night', study: 'ocean', streak: 'ember', topics: 'night', league: 'ember', mostUsed: 'ocean', notTried: 'night', share: 'gold',
+  intro: 'night', study: 'ocean', streak: 'ember', clock: 'night', months: 'ocean', topics: 'night', alterEgo: 'ember', league: 'ember', mostUsed: 'ocean', notTried: 'night', share: 'gold',
 };
 // A different way in for each page.
 const ENTERING = [ZoomIn.duration(520), LightSpeedInRight.duration(520), FlipInEasyY.duration(520), FadeInDown.duration(520), BounceIn.duration(620)];
@@ -112,6 +113,8 @@ export default function WrappedScreen() {
   const [markedUsed, setMarkedUsed] = useState<ReadonlySet<FeatureId>>(new Set());
   const [results, setResults] = useState<Partial<Record<PageId, GuessResult>>>({});
   const [shatter, setShatter] = useState<Shatter | null>(null);
+  const [egoShown, setEgoShown] = useState(false);
+  const [egoSpin, setEgoSpin] = useState<string | null>(null);
   const pane = useRef({ width: 0, height: 0, choiceY: [] as number[] });
 
   const uid = auth.currentUser?.uid ?? null;
@@ -172,6 +175,14 @@ export default function WrappedScreen() {
     });
   }, [attempts, quizzes, progress.xp, progress.lessonsCompleted, progress.lessonCompletedAt, legacyStats, user?.profile?.league, now, battles, ranked.used]);
 
+  const rhythm = useMemo(() => studyRhythm(attempts.map((a) => a.attemptedAt), stats.year), [attempts, stats.year]);
+  const ego = useMemo(() => alterEgo({
+    answered: stats.answered, accuracy: stats.accuracy, longestStreak: stats.longestStreak, studyDays: stats.studyDays,
+    bestDay: stats.bestDay, lessons: stats.lessons, battles: stats.battles, featuresUsed: ranked.used.length,
+    nightShare: rhythm.nightShare, morningShare: rhythm.morningShare,
+  }), [stats, ranked.used.length, rhythm]);
+  const opposite = ALTER_EGOS[ego.opposite];
+
   // The stats to guess before they are shown. The choices stay the same for this learner.
   const guesses = useMemo(() => {
     const out: Partial<Record<PageId, Guess>> = {};
@@ -194,19 +205,22 @@ export default function WrappedScreen() {
     const list: PageId[] = ['intro'];
     if (stats.lessons > 0 || stats.answered > 0) list.push('study');
     if (stats.studyDays > 0) list.push('streak');
+    if (rhythm.total >= 10 && rhythm.peakHour !== null) list.push('clock');
+    if (rhythm.peakMonth !== null && rhythm.byMonth.filter((n) => n > 0).length >= 2) list.push('months');
     if (stats.strongest) list.push('topics');
     if (stats.league || stats.battles > 0) list.push('league');
     if (stats.mostUsed.length) list.push('mostUsed');
+    if (hasWrapped(stats)) list.push('alterEgo');
     if (ranked.unused.length) list.push('notTried');
     list.push('share');
     return list;
-  }, [stats, ranked.unused.length]);
+  }, [stats, ranked.unused.length, rhythm]);
 
   const page = pages[Math.min(index, pages.length - 1)];
   const last = index >= pages.length - 1;
   const guess = guesses[page];
   const result = results[page];
-  const guessing = Boolean(guess && !result);
+  const guessing = Boolean(guess && !result) || (page === 'alterEgo' && !egoShown);
 
   // Music stops when Wrapped closes or the tab is hidden, and starts again on the next tap.
   useEffect(() => {
@@ -228,6 +242,7 @@ export default function WrappedScreen() {
     setShatter(null);
   }, [pages.length, index]);
   const next = () => {
+    if (page === 'alterEgo' && !egoShown) { revealEgo(false); return; }
     if (guessing) {
       // "Skip": show the answer without a guess.
       startWrappedMusic();
@@ -237,6 +252,26 @@ export default function WrappedScreen() {
     turn(1);
   };
   const back = () => turn(-1);
+
+  // The alter ego is revealed like a slot machine: the study types flash past, then stop.
+  function revealEgo(spin = true) {
+    startWrappedMusic();
+    if (!spin) { setEgoShown(true); return; }
+    const names = Object.values(ALTER_EGOS).map((type) => type.name);
+    let n = 0;
+    playWrappedEffect('zap');
+    const timer = setInterval(() => {
+      n += 1;
+      setEgoSpin(names[n % names.length]);
+      if (n % 3 === 0) playWrappedEffect('pick');
+      if (n >= 14) {
+        clearInterval(timer);
+        setEgoSpin(null);
+        setEgoShown(true);
+        playWrappedEffect('right');
+      }
+    }, 90 + n * 4);
+  }
 
   function pick(choice: number | string, at: number) {
     if (!guess) return;
@@ -259,7 +294,7 @@ export default function WrappedScreen() {
     setSharing(true);
     setNotice(null);
     try {
-      setNotice(shareNotice(await shareCardOutside(wrappedShareCard(stats, `${LIVE_SITE}/wrapped`))));
+      setNotice(shareNotice(await shareCardOutside(wrappedShareCard(stats, `${LIVE_SITE}/wrapped`, ego.id === 'risingStar' ? undefined : ego.name))));
     } catch {
       setNotice('Could not share right now. Please try again.');
     } finally {
@@ -331,8 +366,7 @@ export default function WrappedScreen() {
             accessibilityRole="button"
             accessibilityLabel={soundOn ? 'Turn the music off' : 'Turn the music on'}
           >
-            <Icon name={soundOn ? 'volume' : 'volumeOff'} size={18} color={colors.text} />
-            <Text style={[styles.soundText, { color: colors.text }]}>{soundOn ? 'Music on' : 'Music off'}</Text>
+            <Icon name={soundOn ? 'volume' : 'volumeOff'} size={20} color={colors.text} />
           </Pressable>
         ) : null}
       </View>
@@ -356,7 +390,6 @@ export default function WrappedScreen() {
               <GlitchText style={styles.huge}>{`Your ${stats.year} on GrAte Apex`}</GlitchText>
               <Text style={styles.lead}>{empty ? 'Finish a lesson or answer a few questions, and your Wrapped fills up.' : 'Guess your numbers before you see them, then find out how your year really went.'}</Text>
               <Button label="Start" variant="gold" trailing="chevronRight" onPress={() => { startWrappedMusic(); playWrappedEffect('zap'); turn(1); }} />
-              {soundAvailable() ? <Text style={styles.small}>{soundOn ? 'With music. The button at the top turns it off.' : 'Music is off. The button at the top turns it on.'}</Text> : null}
             </>
           ) : null}
           {page === 'study' ? (
@@ -380,6 +413,28 @@ export default function WrappedScreen() {
                   <Text style={styles.lead}>You studied on {grouped(stats.studyDays)} {stats.studyDays === 1 ? 'day' : 'different days'}{stats.bestDay > 0 ? `, and your biggest day had ${grouped(stats.bestDay)} answers` : ''}.</Text>
                 </>
               )}
+            </>
+          ) : null}
+          {page === 'clock' && rhythm.peakHour !== null ? (
+            <>
+              <Text style={styles.kicker}>WHEN YOU STUDY</Text>
+              <GlitchText style={styles.huge}>{`Around ${hourName(rhythm.peakHour)}`}</GlitchText>
+              <Bars values={rhythm.byHour} highlight={rhythm.peakHour} color={NEON} />
+              <View style={styles.axis}>
+                {['12 am', '6 am', '12 pm', '6 pm'].map((label) => <Text key={label} style={styles.small}>{label}</Text>)}
+              </View>
+              {rhythm.peakWeekday !== null ? <Text style={styles.lead}>Your favourite day to study was {WEEKDAYS[rhythm.peakWeekday]}.</Text> : null}
+            </>
+          ) : null}
+          {page === 'months' && rhythm.peakMonth !== null ? (
+            <>
+              <Text style={styles.kicker}>YOUR BUSIEST MONTH</Text>
+              <GlitchText style={styles.huge}>{MONTHS[rhythm.peakMonth]}</GlitchText>
+              <Bars values={rhythm.byMonth} highlight={rhythm.peakMonth} color={GOLD} tall />
+              <View style={styles.axis}>
+                {MONTHS.map((month) => <Text key={month} style={styles.tiny}>{month[0]}</Text>)}
+              </View>
+              <Text style={styles.lead}>{grouped(rhythm.byMonth[rhythm.peakMonth])} answers in {MONTHS[rhythm.peakMonth]} alone.</Text>
             </>
           ) : null}
           {page === 'topics' && stats.strongest ? (
@@ -424,6 +479,32 @@ export default function WrappedScreen() {
               )}
             </>
           ) : null}
+          {page === 'alterEgo' ? (
+            <>
+              <Text style={styles.kicker}>YOUR STUDY ALTER EGO</Text>
+              {egoShown ? (
+                <>
+                  <View style={styles.egoBadge}>
+                    <Icon name={ego.icon} size={44} color={GOLD} />
+                  </View>
+                  <GlitchText style={styles.huge}>{ego.name}</GlitchText>
+                  <Text style={styles.lead}>{ego.tagline}</Text>
+                  <View style={styles.note}>
+                    <Text style={styles.noteTitle}>Why</Text>
+                    <Text style={styles.noteText}>{ego.because}</Text>
+                  </View>
+                  <Text style={styles.small}>Your opposite: {opposite.name}. Worked out from your own habits only.</Text>
+                  <SparkBurst burstKey={`ego:${ego.id}`} />
+                </>
+              ) : (
+                <>
+                  <Text style={[styles.huge, egoSpin ? styles.spinning : null]}>{egoSpin ?? 'Who are you when you study?'}</Text>
+                  <Text style={styles.lead}>Your habits point to one of {Object.keys(ALTER_EGOS).length} study types.</Text>
+                  {egoSpin ? null : <Button label="Reveal my alter ego" variant="gold" onPress={() => revealEgo()} />}
+                </>
+              )}
+            </>
+          ) : null}
           {page === 'notTried' ? (
             <>
               <Text style={styles.kicker}>NOT SPOTTED YET</Text>
@@ -449,7 +530,7 @@ export default function WrappedScreen() {
           ) : null}
           {page === 'share' ? (
             <>
-              <ElectricLogo size={110} />
+              <ElectricLogo size={110} letters={ON_GOLD} />
               <Text style={[styles.kicker, styles.onGold]}>THAT WAS YOUR {stats.year}</Text>
               <GlitchText style={[styles.huge, styles.onGold]}>Share your Wrapped</GlitchText>
               {score ? <Text style={[styles.lead, styles.onGold, styles.bold]}>{score}</Text> : null}
@@ -487,7 +568,6 @@ const styles = StyleSheet.create({
   page: { gap: 14, paddingBottom: 32 },
   top: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   sound: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999 },
-  soundText: { ...Type.caption },
   bars: { flexDirection: 'row', gap: 4 },
   bar: { flex: 1, height: 4, borderRadius: 2, backgroundColor: 'rgba(127,127,127,0.3)' },
   barOn: { backgroundColor: NEON },
@@ -502,6 +582,10 @@ const styles = StyleSheet.create({
   lead: { ...Type.body, color: INK },
   bold: { fontWeight: '800' },
   small: { ...Type.caption, color: INK_MUTED },
+  tiny: { fontSize: 10, lineHeight: 12, color: INK_MUTED, flex: 1, textAlign: 'center' },
+  axis: { flexDirection: 'row', justifyContent: 'space-between' },
+  egoBadge: { width: 84, height: 84, borderRadius: 42, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,213,74,0.14)', borderWidth: 2, borderColor: GOLD },
+  spinning: { color: GOLD, opacity: 0.9 },
   onGold: { color: ON_GOLD },
   big: { gap: 2 },
   bigValue: { ...Type.numeral, fontSize: 64, lineHeight: 70, color: INK, ...webText },

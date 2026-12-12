@@ -1,6 +1,5 @@
-import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
-import { type ImageStyle, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Image, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Polyline } from 'react-native-svg';
 
@@ -31,7 +30,7 @@ function lightning(size: number): Arc {
   return { points: pts.join(' '), color: Math.random() < 0.6 ? '#8FF7FF' : '#FFE27A' };
 }
 
-export function ElectricLogo({ size = 150 }: { size?: number }) {
+export function ElectricLogo({ size = 150, letters = '#FFFFFF' }: { size?: number; letters?: string }) {
   const reduce = useReducedMotion();
   const [arcs, setArcs] = useState<Arc[]>([]);
   const pulse = useSharedValue(0);
@@ -51,6 +50,8 @@ export function ElectricLogo({ size = 150 }: { size?: number }) {
     return () => clearInterval(timer);
   }, [reduce, size, pulse]);
 
+  const markW = size * 0.66;
+  const markH = markW * (495 / 617);
   const glow = useAnimatedStyle(() => ({ opacity: 0.35 + 0.65 * pulse.value, transform: [{ scale: 0.92 + 0.12 * pulse.value }] }));
   const mark = useAnimatedStyle(() => ({ transform: [{ scale: 1 + 0.04 * pulse.value }] }));
 
@@ -67,18 +68,18 @@ export function ElectricLogo({ size = 150 }: { size?: number }) {
         ))}
       </Svg>
       <Animated.View style={[styles.markWrap, mark]}>
-        <Image
-          source={require('@/assets/images/grateapex-mark-gold.png')}
-          style={[{ width: size * 0.56, height: size * 0.45 }, Platform.OS === 'web' ? ({ filter: 'drop-shadow(0 0 6px #8FF7FF) drop-shadow(0 0 16px #FFD54A)' } as unknown as ImageStyle) : null]}
-          contentFit="contain"
-          accessibilityLabel="GrAte Apex"
-        />
+        {/* The mark is two pictures: the G and A letters (white here) and the gold cap, swoosh and star. */}
+        <View style={[{ width: markW, height: markH }, Platform.OS === 'web' ? ({ filter: 'drop-shadow(0 0 6px #8FF7FF) drop-shadow(0 0 14px rgba(255,213,74,0.8))' } as unknown as ViewStyle) : null]}>
+          <Image source={require('@/assets/images/grateapex-mark-letters.png')} style={[styles.layer, { width: markW, height: markH }]} tintColor={letters} resizeMode="contain" />
+          <Image source={require('@/assets/images/grateapex-mark-gold.png')} style={[styles.layer, { width: markW, height: markH }]} resizeMode="contain" accessibilityLabel="GrAte Apex" />
+        </View>
       </Animated.View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  glow: { position: 'absolute', top: '14%', left: '14%', right: '14%', bottom: '14%', backgroundColor: '#5EE7FF' },
+  glow: { position: 'absolute', top: '14%', left: '14%', right: '14%', bottom: '14%', backgroundColor: '#2A6BFF' },
+  layer: { position: 'absolute', top: 0, left: 0 },
   markWrap: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
 });

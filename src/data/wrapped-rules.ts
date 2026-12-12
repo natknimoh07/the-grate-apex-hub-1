@@ -99,7 +99,7 @@ export const grouped = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3}
 const plural = (n: number, one: string, many = `${one}s`) => `${grouped(n)} ${n === 1 ? one : many}`;
 
 /** The picture and message to share. Never includes the weakest topic or what is not tried yet. */
-export function wrappedShareCard(stats: WrappedStats, url: string): ShareCard {
+export function wrappedShareCard(stats: WrappedStats, url: string, studyType?: string): ShareCard {
   const lines: ShareCard['lines'] = [];
   if (stats.lessons > 0) lines.push({ label: 'Lessons', text: grouped(stats.lessons) });
   if (stats.answered > 0) lines.push({ label: 'Questions', text: `${grouped(stats.answered)} answered, ${stats.accuracy}% right` });
@@ -107,6 +107,8 @@ export function wrappedShareCard(stats: WrappedStats, url: string): ShareCard {
   if (stats.strongest) lines.push({ label: 'Strongest', text: stats.strongest.name });
   if (stats.league) lines.push({ label: 'League', text: `${stats.league.emoji} ${stats.league.name}` });
   if (stats.mostUsed[0]) lines.push({ label: 'Favourite', text: stats.mostUsed[0].name });
+  // The study type is the learner's own (data/wrapped-persona-rules.ts), so it may be shared.
+  if (studyType) lines.splice(Math.min(lines.length, 5), 0, { label: 'Study type', text: studyType });
   const headline = stats.answered > 0
     ? `I answered ${plural(stats.answered, 'question')} on ${SHARE_BRAND} in ${stats.year}.`
     : `I studied ${plural(stats.lessons, 'lesson')} on ${SHARE_BRAND} in ${stats.year}.`;
