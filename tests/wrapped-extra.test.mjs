@@ -105,3 +105,14 @@ test('Wrapped has no "I\'ve used it" button, reads nothing extra, and has the ne
   for (const page of ['bigDay', 'focus', 'badges', 'friends', 'rate']) assert.match(screen, new RegExp(`page === '${page}'`));
   assert.match(screen, /'share', 'rate'/); // the rating is the last page
 });
+
+test('the chosen song is in public/audio and carries its CC BY credit', async () => {
+  const { WRAPPED_SONG } = await import('../src/data/wrapped-song.ts');
+  assert.ok(WRAPPED_SONG);
+  const file = new URL(`../public${WRAPPED_SONG.src}`, import.meta.url);
+  const { statSync } = await import('node:fs');
+  assert.ok(statSync(file).size > 1_000_000);
+  assert.equal(WRAPPED_SONG.licence, 'CC BY 4.0');
+  assert.match(WRAPPED_SONG.credit, /Newer Wave.*Kevin MacLeod.*CC BY 4\.0/);
+  assert.equal(WRAPPED_SONG.bpm, 110);
+});

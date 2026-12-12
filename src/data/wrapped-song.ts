@@ -26,8 +26,7 @@ export type WrappedSong = {
 
 /**
  * The owner's pick (2026-12-12): "Newer Wave" by Kevin MacLeod, CC BY 4.0, so the credit
- * must show. Its tempo and first beat are filled in once the file is in public/audio/
- * (measured from the file itself); until then the song is not used.
+ * must show. The file (public/audio/newer-wave.mp3) is the owner's copy, emailed in.
  */
 export const NEWER_WAVE: Omit<WrappedSong, 'bpm' | 'firstBeat'> = {
   src: '/audio/newer-wave.mp3',
@@ -37,8 +36,12 @@ export const NEWER_WAVE: Omit<WrappedSong, 'bpm' | 'firstBeat'> = {
   credit: '"Newer Wave" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0)',
 };
 
-/** Null until the chosen track's file is added: Wrapped then plays its own beat on its own. */
-export const WRAPPED_SONG: WrappedSong | null = null;
+/**
+ * The song Wrapped plays (null: the beat alone). Measured from the file: 110 BPM (also its
+ * tag), kick drum on a grid starting 0.036 s in. Its key is not known, so only the drums
+ * of the beat play under it.
+ */
+export const WRAPPED_SONG: WrappedSong | null = { ...NEWER_WAVE, bpm: 110, firstBeat: 0.036, transpose: null };
 
 /** The credit line to show, if the song needs one. */
 export const songCredit = (song: WrappedSong | null) => (song?.credit ? song.credit : null);
