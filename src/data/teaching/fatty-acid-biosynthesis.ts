@@ -152,10 +152,15 @@ export const teaching: Teaching = {
       'As a result, the body can make unsaturated fatty acids of 20, 22 and 24 carbons, and most very long fatty acids are polyunsaturated. These very long polyunsaturated fatty acids are important components of cell membranes, especially in the brain and retina, and are precursors of signalling molecules.',
     ],
     3: [
+      'Unsaturated fatty acids are grouped into families by where their first double bond sits, counted from the methyl end of the chain, the end farthest from the carboxyl group. This end is called the omega end, so a fatty acid whose first double bond begins three carbons from it belongs to the omega-3 (n−3) family, and one whose first double bond begins six carbons from it belongs to the omega-6 (n−6) family.',
+      'Human desaturases can only add double bonds up to the ninth carbon counted from the carboxyl end. They therefore cannot create the double bonds near the methyl end that define these two families. Linoleic acid, an 18-carbon omega-6 fatty acid with two double bonds, and α-linolenic acid, an 18-carbon omega-3 fatty acid with three double bonds, must come from food, which is why they are called essential fatty acids.',
+      'Once eaten, these parents enter the same elongation and desaturation reactions described in this lesson. Linoleic acid is lengthened and desaturated to arachidonic acid, while α-linolenic acid gives rise to EPA and DHA. Each family keeps the position of its first double bond, so the body cannot turn an omega-6 fatty acid into an omega-3 one, and both kinds are needed in the diet.',
+    ],
+    4: [
       'A second elongation system exists inside the mitochondria, in the mitochondrial matrix. Its role is probably to make long fatty acids for the mitochondria’s own structures, such as their membranes.',
       'Interestingly, this system works by reusing most of the enzymes of β-oxidation in reverse: the thiolase, the hydroxyacyl dehydrogenase and the hydratase can all run in the direction of synthesis. The one step that cannot be reversed is the first step of β-oxidation, the FAD-linked dehydrogenase. So the mitochondrial system replaces it with a different enzyme, an enoyl-CoA reductase that uses NADPH to reduce the double bond.',
     ],
-    4: [
+    5: [
       'Deck B includes an extra chart summarising fatty acid elongation in the ER. It is a screenshot added to the slides rather than part of the lecture, so it should be treated as background reading until the lecturer confirms that it is examinable.',
       'The chart shows the same logic described in this lesson. A long-chain fatty acid is first activated by attaching coenzyme A, using the energy of ATP. It is then condensed with malonyl-CoA, adding two carbons, and the keto group is removed by reduction, dehydration and reduction.',
       'The chart also shows what can happen next. Stearoyl-CoA can be desaturated to oleoyl-CoA by stearoyl-CoA desaturase, an enzyme that uses oxygen and NADPH, with electrons passed through cytochrome b5 and its reductase. And long-chain acyl-CoAs can be used to make sphingolipids such as ceramide and sphingomyelin, or attached to proteins.',

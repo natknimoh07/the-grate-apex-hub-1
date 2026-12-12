@@ -83,21 +83,27 @@ export const teaching: Teaching = {
       'The level of cholesterol in the blood is also controlled. Cells take up cholesterol from the blood by capturing LDL particles with LDL receptors; when a cell has enough cholesterol, it makes fewer receptors. HDL particles collect excess cholesterol from tissues and carry it back to the liver, a process called reverse cholesterol transport. Finally, cholesterol is used up, for example to make bile acids and hormones, and the cell constantly senses its sterol content and adjusts all these processes accordingly.',
     ],
     1: [
+      'Cholesterol made in the liver reaches other tissues inside lipoprotein particles. The liver packs newly made triacylglycerol and cholesterol into very-low-density lipoprotein (VLDL), whose main protein is apolipoprotein B-100 (apoB-100), and releases it into the blood.',
+      'As VLDL travels through the capillaries of muscle and adipose tissue, the enzyme lipoprotein lipase on the capillary walls strips triacylglycerol from it. The enzyme is switched on by apoC-II, which VLDL picks up from HDL. The released fatty acids enter the nearby tissues, and the glycerol returns to the liver.',
+      'Losing triacylglycerol makes the particle smaller and denser, so VLDL becomes intermediate-density lipoprotein (IDL). Some IDL is taken back up by the liver; the rest loses more triacylglycerol, mainly through hepatic lipase, and becomes low-density lipoprotein (LDL). At each step the particle has less fat and relatively more cholesterol, so LDL is the most cholesterol-rich of the three.',
+      'LDL carries this cholesterol to the tissues. Its apoB-100 binds the LDL receptor on the cell surface, the particle is taken into the cell, and its cholesterol is released for use or storage. This is why the number of LDL receptors a cell makes is one of the controls on the level of cholesterol in the blood.',
+    ],
+    2: [
       'Because HMG-CoA reductase controls the rate of the whole pathway, it is regulated in several independent ways, which together give the cell very fine control.',
       'First, feedback inhibition: cholesterol and related products reduce the activity of the enzyme molecules already present. Second, gene expression: the cell can increase or decrease how much new enzyme it makes. Third, degradation: the cell can change how quickly existing enzyme molecules are destroyed. Fourth, covalent modification: adding a phosphate group to the enzyme switches it off, and removing it switches it back on.',
       'The first and fourth controls act within minutes, adjusting the activity of existing enzyme; the second and third act over hours, changing the amount of enzyme. Having several layers of control means the cell can respond both quickly and in a sustained way.',
     ],
-    2: [
+    3: [
       'Cholesterol controls its own synthesis in a classic example of feedback. When cholesterol builds up in the cell, it inhibits HMG-CoA reductase molecules already present, reduces the making of new enzyme, and speeds up the destruction of existing enzyme. All three effects reduce cholesterol synthesis.',
       'The destruction works through the cell’s waste-disposal system. When sterols are plentiful, the enzyme is tagged with chains of a small protein called ubiquitin (polyubiquitination). This tag marks it for destruction by the proteasome, a large protein-digesting machine. The enzyme can detect sterols because it contains a sterol-sensing domain within its membrane-spanning part; when sterol levels rise, this domain triggers the enzyme’s rapid breakdown.',
       'The rate of degradation also follows how busy the pathway is. When a lot of material is flowing through the pathway, products accumulate and the enzyme is destroyed faster; when flow is low, it is destroyed more slowly. Statins illustrate this: by inhibiting the enzyme, they reduce the flow through the pathway, so fewer products build up and the enzyme is degraded more slowly. The cell also makes more of it. Even so, statins lower cholesterol overall, partly because the cell responds to its reduced cholesterol by making more LDL receptors and taking more cholesterol out of the blood.',
     ],
-    3: [
+    4: [
       'A fast way of switching HMG-CoA reductase off is to add a phosphate group to it. The unmodified, dephosphorylated enzyme is active; the phosphorylated enzyme is much less active.',
       'The phosphate is added by AMP-activated protein kinase (AMPK). As its name suggests, AMPK is activated when AMP levels are high, which means that the cell is running low on energy. This makes sense: when energy is short, the cell should not spend ATP and NADPH making cholesterol. AMPK is itself switched on by being phosphorylated by another kinase, AMPK kinase.',
       'Phosphatases reverse these effects. HMG-CoA reductase phosphatase removes the phosphate from the reductase, switching it back on. Protein phosphatase 2C removes the phosphate from AMPK, switching AMPK off, which also favours an active reductase. The balance between the kinases and the phosphatases determines how active the enzyme is.',
     ],
-    4: [
+    5: [
       'Hormones adjust cholesterol synthesis according to whether the body is fed or fasting. Insulin, which is high after a meal, increases cholesterol synthesis, just as it increases fatty acid synthesis: it promotes the removal of the phosphate from HMG-CoA reductase, keeping the enzyme active.',
       'Glucagon and adrenaline (epinephrine), which are high during fasting and stress, reduce cholesterol synthesis. They work by raising cyclic AMP inside the cell, which activates protein kinase A (PKA). PKA phosphorylates and activates a protein called phosphoprotein phosphatase inhibitor-1 (PPI-1).',
       'Once activated, PPI-1 blocks the phosphatases that would normally remove the phosphate from HMG-CoA reductase and AMPK. With the phosphatases blocked, the reductase stays phosphorylated and inactive, so less cholesterol is made. This is the same general strategy that glucagon uses to switch off other energy-consuming building pathways during fasting.',

@@ -79,8 +79,9 @@ export const POLISH: Record<string, SectionPolish> = {
   '7.0': { hl: [1, 0], bold: ['palmitate', 'elongation'] },
   '7.1': { hl: [0, 0], bold: ['endoplasmic reticulum', 'stearoyl-CoA', 'oleate'] },
   '7.2': { hl: [1, 1], bold: ['cis', 'kinked', 'unsaturated'] },
-  '7.3': { hl: [1, 0], bold: ['mitochondrial matrix', 'enoyl-CoA reductase'] },
-  '7.4': { hl: [1, 0], bold: ['stearoyl-CoA desaturase', 'sphingolipids'] },
+  '7.3': { hl: [1, 2], bold: ['omega-3', 'omega-6', 'essential fatty acids'] },
+  '7.4': { hl: [1, 0], bold: ['mitochondrial matrix', 'enoyl-CoA reductase'] },
+  '7.5': { hl: [1, 0], bold: ['stearoyl-CoA desaturase', 'sphingolipids'] },
   // ── Lesson 8: The pyruvate–malate cycle
   '8.0': { hl: [1, 1], bold: ['pyruvate–malate cycle', 'citrate shuttle', 'citrate', 'NADPH'] },
   '8.1': { hl: [1, 2], bold: ['ATP-citrate lyase', 'malate dehydrogenase', 'malic enzyme', 'pyruvate carboxylase'] },
