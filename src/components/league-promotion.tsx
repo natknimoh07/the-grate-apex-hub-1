@@ -3,6 +3,7 @@ import { router, type Href } from 'expo-router';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { LeagueGem } from '@/components/league-gem';
 import { Button } from '@/components/ui/button';
 import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
@@ -146,7 +147,7 @@ export function LeaguePromotionWatcher() {
     <Sheet visible={card !== null} onClose={() => close()} title="Promoted!" width={420} footer={<View style={styles.actions}><Button label="See the league" variant="secondary" onPress={() => close(true)} /><Button label="Nice!" onPress={() => close()} /></View>}>
       {card && tier ? (
         <View style={styles.body}>
-          <View style={[styles.badge, { backgroundColor: tier.color }]}><Text style={styles.emoji}>{tier.emoji}</Text></View>
+          <View style={[styles.badge, { backgroundColor: `${tier.color}26`, borderColor: `${tier.color}80` }]}><LeagueGem tier={card.tier} size={60} /></View>
           <Text style={styles.title}>Welcome to the {tier.name} League</Text>
           <Text style={styles.text}>
             You finished #{card.position} of {card.size} in {LEAGUE_TIERS[card.prevTier].name} last week with {card.weeklyXp.toLocaleString()} XP and moved up a league. Keep earning XP this week to climb again.
@@ -160,8 +161,7 @@ export function LeaguePromotionWatcher() {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     body: { alignItems: 'center', gap: 12, paddingVertical: 6 },
-    badge: { width: 76, height: 76, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
-    emoji: { fontSize: 40 },
+    badge: { width: 76, height: 76, borderRadius: 24, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
     title: { ...Type.title3, color: colors.text, textAlign: 'center' },
     text: { fontSize: 14.5, lineHeight: 21, color: colors.textSecondary, textAlign: 'center' },
     actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10 },

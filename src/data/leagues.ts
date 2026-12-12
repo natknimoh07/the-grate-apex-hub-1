@@ -34,17 +34,21 @@ import { isPrimaryFirestoreQuotaError } from '@/data/live-quiz';
 import { liveQuizDb } from '@/lib/live-quiz-firebase';
 import { grateApex3Db } from '@/lib/grate-apex-3-firebase';
 
+// Each league's badge in the app is a drawing of the real stone or metal (components/
+// league-gem.tsx; owner, 2026-12-12: "not heart colours"). `emoji` is only for plain text
+// (notifications, shared messages), so the gem leagues use the gem, never a heart;
+// `color` is the stone's own colour, used behind the badge.
 export const LEAGUE_TIERS = [
-  { name: 'Bronze', emoji: '🥉', color: '#C07A3C' },
-  { name: 'Silver', emoji: '🥈', color: '#9AA5B8' },
-  { name: 'Gold', emoji: '🥇', color: '#E8B21E' },
-  { name: 'Sapphire', emoji: '💙', color: '#3B6FE0' },
-  { name: 'Ruby', emoji: '❤️', color: '#D63A4A' },
-  { name: 'Emerald', emoji: '💚', color: '#1EA672' },
-  { name: 'Amethyst', emoji: '💜', color: '#8B5CF6' },
-  { name: 'Pearl', emoji: '🤍', color: '#C8C2D8' },
-  { name: 'Obsidian', emoji: '🖤', color: '#3A3A44' },
-  { name: 'Diamond', emoji: '💎', color: '#4FD1E8' },
+  { name: 'Bronze', emoji: '🥉', color: '#B8733C' },
+  { name: 'Silver', emoji: '🥈', color: '#AEB8C9' },
+  { name: 'Gold', emoji: '🥇', color: '#E2AA12' },
+  { name: 'Sapphire', emoji: '💎', color: '#1550C8' },
+  { name: 'Ruby', emoji: '💎', color: '#C8103E' },
+  { name: 'Emerald', emoji: '💎', color: '#0F9A5E' },
+  { name: 'Amethyst', emoji: '💎', color: '#8352D6' },
+  { name: 'Pearl', emoji: '🦪', color: '#D9CFE0' },
+  { name: 'Obsidian', emoji: '🌑', color: '#2A2A36' },
+  { name: 'Diamond', emoji: '💎', color: '#7FD3EA' },
 ] as const;
 
 /**

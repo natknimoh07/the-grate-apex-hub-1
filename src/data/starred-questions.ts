@@ -112,3 +112,9 @@ export async function toggleStar(questionId: string): Promise<void> {
     throw problem;
   }
 }
+
+/** How many questions are starred, only if they were already loaded this visit (no read of its own). */
+export function useStarredCountIfLoaded(): number {
+  const ids = useSyncExternalStore(subscribe, () => current, () => EMPTY);
+  return loadedFor ? ids.size : 0;
+}

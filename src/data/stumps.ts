@@ -26,6 +26,7 @@ import { collection, doc, getDoc, getDocs, limit, onSnapshot, orderBy, query, se
 import { sendChatMessage } from '@/data/chat';
 import { blockedLearners, type CommunityMessage, createCommunityPost, getOrCreateFriendConversation, type MessageShare, myUsername } from '@/data/community';
 import { getQuestion } from '@/data/curriculum';
+import { recordFeatureUse } from '@/data/feature-use';
 import { loadPastQuestions } from '@/data/past-questions';
 import { forgetFriendStreak } from '@/data/friend-streak-store';
 import { sendGroupMessage } from '@/data/group-chat';
@@ -214,6 +215,7 @@ export async function sendStump(question: ChoiceQuestion, note: string, targets:
   }
   if (!result.feed && !result.friends && !result.groups) throw new Error('The question could not be sent. Check your connection and try again.');
   track('stamp_sent', { feed: result.feed, friends: result.friends, groups: result.groups });
+  void recordFeatureUse('stumps');
   return result;
 }
 
