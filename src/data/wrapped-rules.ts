@@ -19,6 +19,18 @@ export function wrappedSeason(now: number): { year: number; open: boolean } {
   };
 }
 
+/**
+ * A preview build of a pull request (owner, 2026-12-12: "allow it to appear right now so I
+ * see how it'll look"): any *.vercel.app address except the live one, or localhost. The
+ * live app keeps the Dec 16 start.
+ */
+export function isPreviewHost(hostname: string | undefined | null, liveHost = 'grateapex.vercel.app'): boolean {
+  if (!hostname) return false;
+  const host = hostname.toLowerCase();
+  if (host === liveHost) return false;
+  return host.endsWith('.vercel.app') || host === 'localhost' || host === '127.0.0.1';
+}
+
 export type TopicResult = { topicId: string; name: string; answered: number; accuracy: number };
 
 /** A topic needs this many answers before it can be the strongest or weakest. */

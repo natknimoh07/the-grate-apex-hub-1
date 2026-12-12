@@ -2,7 +2,7 @@ import { BackLink } from '@/components/learning/nav-bits';
 import { StreakWidgetCompact } from '@/components/streak-widget';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { SubjectGlyph } from '@/components/learning/glyphs';
@@ -47,7 +47,8 @@ import { useExperience } from '@/hooks/use-experience';
 import { useGreeting } from '@/hooks/use-greeting';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
-import { wrappedSeason } from '@/data/wrapped-rules';
+import { isPreviewHost, wrappedSeason } from '@/data/wrapped-rules';
+import { LIVE_SITE } from '@/lib/live-site';
 
 // Highlight Apex High Yield for the seven calendar days Dec 8–14, 2026.
 const HIGH_YIELD_HIGHLIGHT_UNTIL = new Date(2026, 11, 15).getTime();
@@ -70,7 +71,10 @@ export default function LearnScreen() {
   const viewingOwnClass = sameClassSelection(viewing, ownSelection);
   const [browseOpen, setBrowseOpen] = useState(Boolean(querySelection && !viewingOwnClass));
   const { progress, inputs, memory, attempts, now } = useLearning();
-  const wrapped = wrappedSeason(now);
+  const season = wrappedSeason(now);
+  // In a pull request's preview the card shows at once, so the owner can see it before Dec 16.
+  const previewHost = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.hostname : null;
+  const wrapped = { ...season, open: season.open || isPreviewHost(previewHost, LIVE_SITE.replace(/^https:\/\//, '')) };
   const highYieldHighlightActive = (ownSelection?.classId === 'HB1' || ownSelection?.classId === 'HB2') && now < HIGH_YIELD_HIGHLIGHT_UNTIL;
   const weakest = useMemo(() => weakestCount(memory), [memory]);
   const weakestDone = useWeakestDoneToday();

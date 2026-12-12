@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { grouped, hasWrapped, topicResults, wrappedSeason, wrappedShareCard, wrappedStats } from '../src/data/wrapped-rules.ts';
+import { grouped, hasWrapped, isPreviewHost, topicResults, wrappedSeason, wrappedShareCard, wrappedStats } from '../src/data/wrapped-rules.ts';
 
 test('the Study card shows from Dec 16 to Jan 10, for the year that is ending', () => {
   assert.deepEqual(wrappedSeason(new Date(2026, 11, 15, 23).getTime()), { year: 2026, open: false });
@@ -66,4 +66,13 @@ test('the Wrapped page never puts "not tried yet" on the share picture', () => {
   const screen = readFileSync(new URL('../src/app/wrapped.tsx', import.meta.url), 'utf8');
   assert.match(screen, /wrappedShareCard\(stats/);
   assert.doesNotMatch(screen, /wrappedShareCard\([^)]*unused/);
+});
+
+test('preview builds show the Study card now; the live app waits for Dec 16', () => {
+  assert.ok(isPreviewHost('the-grate-apex-hub-1-git-feat-apex-wrapped-grateapex.vercel.app'));
+  assert.ok(isPreviewHost('localhost'));
+  assert.ok(!isPreviewHost('grateapex.vercel.app'));
+  assert.ok(!isPreviewHost('GrateApex.vercel.app'));
+  assert.ok(!isPreviewHost(undefined));
+  assert.ok(!isPreviewHost('example.com'));
 });
