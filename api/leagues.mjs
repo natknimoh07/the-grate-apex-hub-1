@@ -41,6 +41,38 @@ async function isAuthorized(req) {
 }
 
 /**
+ * How often a learner's app may start a settlement (2026-12-12). A learner-asked settlement reads
+ * every league entry of the week (twice), each waiting learner's XP and the main project's leftovers:
+ * a few hundred reads each time. Apps asked whenever their copy still showed last week, so the same
+ * week (2026-11-30) was settled again and again five days later, and grate-apex-3's free daily reads
+ * were gone by morning ("League settling failed ... runQuery failed (429)", ~7,500 times from ~450
+ * learners; league saves failing after it). Now one learner-asked settlement per week per hour is
+ * run for everyone; the others get `skipped: 'recently-settled'`. The cron runs are never held back.
+ * The marker is one small document in the project the settlement runs on (one read per ask).
+ */
+export const LEARNER_SETTLE_EVERY_MS = 60 * 60_000;
+const learnerSettledAt = new Map(); // week → when this server instance last saw it settled or claimed
+
+/** True when this learner's ask may run the settlement now (and claims it); false to skip it. */
+export async function claimLearnerSettlement(store, week, now = Date.now(), memory = learnerSettledAt) {
+  const local = memory.get(week);
+  if (typeof local === 'number' && now - local < LEARNER_SETTLE_EVERY_MS) return false;
+  if (store) {
+    const ref = store.db.doc('systemStatus/leagueSettlement');
+    const saved = (await ref.get()).data?.();
+    const at = Number(saved?.at);
+    if (saved?.week === week && Number.isFinite(at) && now - at < LEARNER_SETTLE_EVERY_MS) {
+      memory.set(week, at);
+      return false;
+    }
+    await ref.set({ week, at: now });
+  }
+  memory.set(week, now);
+  if (memory.size > 20) memory.delete(memory.keys().next().value);
+  return true;
+}
+
+/**
  * Copies a settled week into other projects (owner, 2026-12-06: learners saw the league they had
  * already left). The server settles the project the app reads from (main, or the active backup),
  * but an app running on another project reads ITS copy of the league, which stayed on last week's
@@ -443,6 +475,17 @@ export default async function handler(req, res) {
     const route = await appDataRoute({ liveAdmin, backupAdmin });
     activeRoute = route;
     const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : route.learningRoute === 'live' ? liveAdmin : null;
+    if (authorization.role === 'learner') {
+      let mayRun;
+      try {
+        mayRun = await claimLearnerSettlement(backup ?? (account ? restAdmin(account) : null), week);
+      } catch (problem) {
+        // Out of reads already: a settlement would fail too, and only the cron moves the route on.
+        console.warn('League settlement ask skipped:', problem instanceof Error ? problem.message : problem);
+        return res.status(503).json({ error: 'The league is busy. Your place is kept; it will be settled soon.', code: 'busy' });
+      }
+      if (!mayRun) return res.status(200).json({ week, newWeek, skipped: 'recently-settled' });
+    }
     if (route.learningRoute !== 'main') {
       if (!backup) return res.status(503).json({ error: 'The active league backup is not connected.' });
       // The active backup holds the freshest XP (the app saves there, not in main), so it settles the

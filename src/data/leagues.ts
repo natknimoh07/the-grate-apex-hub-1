@@ -215,7 +215,11 @@ async function lifetimeXp(uids: readonly string[]) {
  */
 async function tierRows(week: string, tier: number, me: string, finished = false): Promise<LeagueRow[]> {
   const shared = await serverTierRows(week, tier, me);
+  if (shared === 'failed') throw new Error(LEAGUE_BUSY);
   if (shared) return shared;
+  // On a backup route the main project's copy of the league is out of date, and reading it whole
+  // only spends main's reads: wait for the server instead.
+  if (await getLearningDataRoute().catch(() => 'main' as const) !== 'main') throw new Error(LEAGUE_BUSY);
   const [current, moved] = await Promise.all([
     getDocs(query(collection(db, 'users'), where('league.week', '==', week), where('league.tier', '==', tier), limit(200))).catch(() => null),
     getDocs(query(collection(db, 'users'), where('league.prev.week', '==', week), where('league.prev.tier', '==', tier), limit(200))).catch(() => null),
@@ -250,14 +254,21 @@ async function tierRows(week: string, tier: number, me: string, finished = false
  * the tier and keeps it a few minutes: a handful of reads instead of hundreds per learner.
  * Null when it cannot be reached (a local preview, or not set up): then the app reads Firebase.
  */
-async function serverTierRows(week: string, tier: number, me: string): Promise<LeagueRow[] | null> {
+async function serverTierRows(week: string, tier: number, me: string): Promise<LeagueRow[] | null | 'failed'> {
   try {
     const token = await auth.currentUser?.getIdToken();
     if (!token) return null;
     const response = await fetch(`${API_BASE}/api/league?week=${week}&tier=${tier}`, { headers: { Authorization: `Bearer ${token}` } });
-    // Not reachable (a local preview, a backup that is busy): the app reads Firebase itself, and the
-    // live table listener fills in the rest. Never a message for the learner (they were swallowed here anyway).
-    if (!response.ok) return null;
+    // No league server here (a local preview, or not set up): the app reads Firebase itself.
+    if (response.status === 404 || response.status === 405) return null;
+    if (!response.ok) {
+      const body = await response.json().catch(() => null) as { code?: unknown } | null;
+      if (body?.code === 'not-configured') return null;
+      // The server answered but could not read the table (2026-12-12: a backup out of its daily reads).
+      // Reading the whole tier from the app then cost hundreds of reads per learner per look on the
+      // main project, which kept it out of reads too. The card says it will try again instead.
+      return 'failed';
+    }
     const body = (await response.json()) as { rows?: { userId?: unknown; username?: unknown; weeklyXp?: unknown }[] };
     if (!Array.isArray(body.rows)) return null;
     return body.rows.map((row) => ({
@@ -365,8 +376,18 @@ export function savedLeague(value: unknown, week = weekKey()): { settled: boolea
   return { settled: !recheck, tier: entry.tier, prev: entry.prev && entry.prev.week !== week ? entry.prev : null };
 }
 
-/** Ask the server to recover a missed end-of-week cron run. It verifies the Firebase ID token. */
-export async function requestLeagueSettlement() {
+// A settlement asked by this device: at most once per half hour (2026-12-12). The league card and
+// the promotion check both asked, the promotion check every time it ran, and each ask made the
+// server read the whole week (see LEARNER_SETTLE_EVERY_MS in api/leagues.mjs).
+const SETTLEMENT_ASK_EVERY_MS = 30 * 60_000;
+
+/**
+ * Ask the server to recover a missed end-of-week cron run. It verifies the Firebase ID token.
+ * Null when this device asked less than half an hour ago (nothing is sent).
+ */
+export async function requestLeagueSettlement(): Promise<{ week: string; newWeek: string; skipped?: string } | null> {
+  if (Date.now() - settlementAskedAt < SETTLEMENT_ASK_EVERY_MS) return null;
+  settlementAskedAt = Date.now();
   const token = await auth.currentUser?.getIdToken();
   if (!token) throw new Error('Sign in to settle the league week.');
   const response = await fetch(`${API_BASE}/api/leagues`, { headers: { Authorization: `Bearer ${token}` } });
@@ -374,7 +395,7 @@ export async function requestLeagueSettlement() {
     const body = await response.json().catch(() => null) as { error?: unknown } | null;
     throw new Error(typeof body?.error === 'string' ? body.error : 'The league could not be settled yet.');
   }
-  return response.json() as Promise<{ week: string; newWeek: string }>;
+  return response.json() as Promise<{ week: string; newWeek: string; skipped?: string }>;
 }
 
 /**
@@ -504,11 +525,10 @@ async function readFallbackProfile(uid: string, ref: DocumentReference): Promise
       let found = await fetchAppLeagueEntry();
       const main = found.main as LeagueEntry | null;
       lastMainCopy = main && typeof main.week === 'string' ? `${main.week} · ${LEAGUE_TIERS[clampTier(Number(main.tier))].name}` : 'none';
-      if (main && main.week === weekKey(Date.now() - 7 * 86_400_000) && Date.now() - settlementAskedAt > 30 * 60_000) {
-        settlementAskedAt = Date.now();
+      if (main && main.week === weekKey(Date.now() - 7 * 86_400_000) && Date.now() - settlementAskedAt > SETTLEMENT_ASK_EVERY_MS) {
         settledAsk = true;
-        await requestLeagueSettlement().catch(() => {});
-        found = await fetchAppLeagueEntry();
+        const asked = await requestLeagueSettlement().catch(() => null);
+        if (asked) found = await fetchAppLeagueEntry();
       }
       league = newestLeagueEntry(league, found.league);
       if (!league && !found.complete) throw new Error(LEAGUE_CHECKING);

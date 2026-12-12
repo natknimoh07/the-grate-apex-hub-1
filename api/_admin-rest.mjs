@@ -249,7 +249,8 @@ export function restAdmin(account = serviceAccount()) {
     },
   };
 
-  return { auth, db, FieldValue };
+  // `project` lets callers keep a small per-project cache (api/_app-data.mjs appDataRoute).
+  return { auth, db, FieldValue, project };
 }
 
 function setPath(target, parts, value) {

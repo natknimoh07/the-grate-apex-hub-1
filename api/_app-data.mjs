@@ -16,7 +16,32 @@ function routeFromBackup(data) {
   return { learningRoute, battleRoute, liveExhausted: data.liveExhausted === true };
 }
 
-export async function appDataRoute({ liveAdmin, backupAdmin }) {
+// The route marker was read from Firestore on every API call (/api/league, /api/battle,
+// /api/leagues): one read per request on the project that is already short of reads
+// (2026-12-12, grate-apex-3 out of its daily reads by morning). It changes only when a quota
+// error moves the route on, so a copy is kept for a minute per server instance; a route this
+// instance saves itself replaces the copy at once. Only real projects (restAdmin's `project`)
+// are kept, so tests with fake projects always read.
+export const ROUTE_CACHE_MS = 60_000;
+const routeCache = new Map(); // `${backup}|${live}` → { at, route }
+
+function routeCacheKey({ liveAdmin, backupAdmin }) {
+  const live = liveAdmin ? liveAdmin.project : '-';
+  const backup = backupAdmin ? backupAdmin.project : '-';
+  if (typeof live !== 'string' || typeof backup !== 'string' || (live === '-' && backup === '-')) return null;
+  return `${backup}|${live}`;
+}
+
+export async function appDataRoute(admins) {
+  const key = routeCacheKey(admins);
+  const kept = key ? routeCache.get(key) : null;
+  if (kept && Date.now() - kept.at < ROUTE_CACHE_MS) return { ...kept.route };
+  const route = await readAppDataRoute(admins);
+  if (key) routeCache.set(key, { at: Date.now(), route });
+  return { ...route };
+}
+
+async function readAppDataRoute({ liveAdmin, backupAdmin }) {
   if (backupAdmin) {
     try {
       const saved = routeFromBackup((await backupAdmin.db.doc('systemStatus/database').get()).data?.());
@@ -63,11 +88,15 @@ async function saveRoute({ liveAdmin, backupAdmin, route, reason, uid }) {
       activatedBy: uid,
     }).catch(() => {});
   }
-  return { learningRoute: saved.learningRoute, battleRoute: saved.battleRoute, liveExhausted: saved.liveExhausted };
+  const result = { learningRoute: saved.learningRoute, battleRoute: saved.battleRoute, liveExhausted: saved.liveExhausted };
+  const key = routeCacheKey({ liveAdmin, backupAdmin });
+  if (key) routeCache.set(key, { at: Date.now(), route: result });
+  return { ...result };
 }
 
 export async function activateAppDataFallback({ mainAdmin, liveAdmin, backupAdmin, uid, from, scope, reason }) {
-  const current = await appDataRoute({ liveAdmin, backupAdmin });
+  // Always the saved marker, never the kept copy: another server may have moved the route on.
+  const current = await readAppDataRoute({ liveAdmin, backupAdmin });
   const target = from === LIVE ? liveAdmin : mainAdmin;
   if (!target) throw new LiveQuizError(503, from === LIVE ? 'The Live project server account is not connected.' : 'The main project server account is not connected.');
 
