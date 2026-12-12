@@ -14,6 +14,12 @@ const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
   'legacy:biolchem:bcev15': ['UV light', 'ultraviolet light', 'ultraviolet radiation', 'the sun', 'solar energy', 'solar radiation', 'sun', 'sun light'],
   // Reported 2026-11-24: the same answer written with ; / spaces or without the dashes.
   'legacy:bmc:rn4v3k': ['1,2, 1,3 and 1,4', '1,2; 1,3; 1,4', '1,2 1,3 1,4', '1,2- 1,3- 1,4-', '1,2-; 1,3-; 1,4-', '1,2, 1,3, 1,4', '1,2-, 1,3-, 1,4-', '1,2-, 1,3- and 1,4-', '1,2 / 1,3 / 1,4', '1,2-/1,3-/1,4-', 'ortho 1,2 meta 1,3 para 1,4', 'ortho 1,2-, meta 1,3-, para 1,4-'],
+  // Reported 2026-12-10: the reworded stem asks what staining does to the cells.
+  'legacy:cellstruct:cste02': ['kills the cells', 'it kills the cells', 'kills cells', 'kills the cell', 'the cells die', 'cells die', 'it usually kills the cells', 'it kills them'],
+  // Reported 2026-12-07: alkanes do not mix with water.
+  'legacy:bmc:8h61uj': ['water-repelling', 'water repelling', 'water-hating', 'water hating', 'non-polar and hydrophobic'],
+  // Reported 2026-12-09: bile acids are the same molecules before conjugation.
+  'legacy:hb2-physiology:3d6c97': ['bile salt', 'bile acids', 'bile acid', 'bile salts and bile acids', 'conjugated bile acids'],
   'legacy:bmc:alk25': ['CH3Cl', 'CH3Cl + HCl', 'CH3Cl and hydrogen chloride', 'chloromethane and HCl', 'chloromethane and hydrogen chloride', 'methyl chloride and HCl', 'methyl chloride and hydrogen chloride', 'chloromethane', 'methyl chloride'],
 };
 

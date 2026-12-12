@@ -41,6 +41,38 @@ async function isAuthorized(req) {
 }
 
 /**
+ * How often a learner's app may start a settlement (2026-12-12). A learner-asked settlement reads
+ * every league entry of the week (twice), each waiting learner's XP and the main project's leftovers:
+ * a few hundred reads each time. Apps asked whenever their copy still showed last week, so the same
+ * week (2026-11-30) was settled again and again five days later, and grate-apex-3's free daily reads
+ * were gone by morning ("League settling failed ... runQuery failed (429)", ~7,500 times from ~450
+ * learners; league saves failing after it). Now one learner-asked settlement per week per hour is
+ * run for everyone; the others get `skipped: 'recently-settled'`. The cron runs are never held back.
+ * The marker is one small document in the project the settlement runs on (one read per ask).
+ */
+export const LEARNER_SETTLE_EVERY_MS = 60 * 60_000;
+const learnerSettledAt = new Map(); // week → when this server instance last saw it settled or claimed
+
+/** True when this learner's ask may run the settlement now (and claims it); false to skip it. */
+export async function claimLearnerSettlement(store, week, now = Date.now(), memory = learnerSettledAt) {
+  const local = memory.get(week);
+  if (typeof local === 'number' && now - local < LEARNER_SETTLE_EVERY_MS) return false;
+  if (store) {
+    const ref = store.db.doc('systemStatus/leagueSettlement');
+    const saved = (await ref.get()).data?.();
+    const at = Number(saved?.at);
+    if (saved?.week === week && Number.isFinite(at) && now - at < LEARNER_SETTLE_EVERY_MS) {
+      memory.set(week, at);
+      return false;
+    }
+    await ref.set({ week, at: now });
+  }
+  memory.set(week, now);
+  if (memory.size > 20) memory.delete(memory.keys().next().value);
+  return true;
+}
+
+/**
  * Copies a settled week into other projects (owner, 2026-12-06: learners saw the league they had
  * already left). The server settles the project the app reads from (main, or the active backup),
  * but an app running on another project reads ITS copy of the league, which stayed on last week's
@@ -410,7 +442,12 @@ export default async function handler(req, res) {
 
   const syncNow = async (dry) => {
     const backupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
-    const targets = [liveAdmin, backupAccount ? restAdmin(backupAccount) : null];
+    const tertiaryAdmin = backupAccount ? restAdmin(backupAccount) : null;
+    // Only the project the app reads leagues from now gets the daily correction; the other backup
+    // is no longer kept as a copy (owner, 2026-12-12).
+    const syncRoute = await appDataRoute({ liveAdmin, backupAdmin: tertiaryAdmin });
+    const targets = syncRoute.learningRoute === 'grate-apex-3' ? [tertiaryAdmin] : syncRoute.learningRoute === 'live' ? [liveAdmin] : [];
+    if (!targets.some(Boolean)) return { learners: 0, projects: 0, written: 0, kept: 0, failed: 0, dry, skipped: 'main-route' };
     const report = await syncLeaguesToBackups(firestore(account ? await adminToken(account) : ''), targets, dry);
     console.log('Leagues copied to the backups:', JSON.stringify(report));
     return report;
@@ -443,13 +480,23 @@ export default async function handler(req, res) {
     const route = await appDataRoute({ liveAdmin, backupAdmin });
     activeRoute = route;
     const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : route.learningRoute === 'live' ? liveAdmin : null;
+    if (authorization.role === 'learner') {
+      let mayRun;
+      try {
+        mayRun = await claimLearnerSettlement(backup ?? (account ? restAdmin(account) : null), week);
+      } catch (problem) {
+        // Out of reads already: a settlement would fail too, and only the cron moves the route on.
+        console.warn('League settlement ask skipped:', problem instanceof Error ? problem.message : problem);
+        return res.status(503).json({ error: 'The league is busy. Your place is kept; it will be settled soon.', code: 'busy' });
+      }
+      if (!mayRun) return res.status(200).json({ week, newWeek, skipped: 'recently-settled' });
+    }
     if (route.learningRoute !== 'main') {
       if (!backup) return res.status(503).json({ error: 'The active league backup is not connected.' });
       // The active backup holds the freshest XP (the app saves there, not in main), so it settles the
-      // week; the other backup and the main project then get the same result, so an app reading any of
-      // them shows the league the learner is really in.
-      const otherBackup = backup === backupAdmin ? liveAdmin : backupAdmin;
-      const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [otherBackup, account ? { main: restAdmin(account) } : null]);
+      // week; the main project then gets the same result, because the app also reads the learner's
+      // league from the main profile. The other backup is no longer kept as a copy (owner, 2026-12-12).
+      const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [account ? { main: restAdmin(account) } : null]);
       console.log('Backup league week settled:', JSON.stringify(report));
       // Learners the backup never held for that week (their app never saved there) are still waiting
       // in the main project: a learner promoted that week kept the old league, and a copy made when they
@@ -459,7 +506,7 @@ export default async function handler(req, res) {
       if (req.query?.dry !== '1' && account) {
         try {
           const settledIds = new Set((await backup.db.collection('leagueEntries').where('league.prev.week', '==', week).get()).docs.map((item) => item.id));
-          leftovers = await settleLeagueWeek(firestore(await adminToken(account)), week, newWeek, false, [liveAdmin, backupAdmin], { skipIds: settledIds });
+          leftovers = await settleLeagueWeek(firestore(await adminToken(account)), week, newWeek, false, [backup], { skipIds: settledIds });
           console.log('Main-project leftovers settled:', JSON.stringify(leftovers));
         } catch (problem) {
           console.warn('Main-project leftovers not settled:', problem);
@@ -475,7 +522,8 @@ export default async function handler(req, res) {
       report = await settleLeagueWeekFromLive(liveAdmin, week, newWeek, dry);
     } else {
       try {
-        report = await settleLeagueWeek(call, week, newWeek, dry, [liveAdmin, backupAdmin]);
+        // On the main route nothing is copied into the backups any more (owner, 2026-12-12).
+        report = await settleLeagueWeek(call, week, newWeek, dry, []);
       } catch (error) {
         if (!isQuotaError(error) || !liveAdmin) throw error;
         await activateLiveFailover('primary-firestore-quota-exceeded');
@@ -503,8 +551,7 @@ export default async function handler(req, res) {
         });
         const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : liveAdmin;
         if (backup) {
-          const otherBackup = backup === backupAdmin ? liveAdmin : backupAdmin;
-          const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [otherBackup]);
+          const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', []);
           return res.status(200).json(report);
         }
       } catch (fallbackError) {

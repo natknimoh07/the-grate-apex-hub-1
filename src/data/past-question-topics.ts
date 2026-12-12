@@ -36,6 +36,7 @@ export const PAST_TOPICS: Record<string, readonly PastTopic[]> = {
     { id: 'inborn-errors-of-metabolism', title: 'Inborn Errors of Metabolism' },
     { id: 'collagen-synthesis', title: 'Collagen and Elastin' },
     { id: 'amino-acid-metabolism', title: 'Amino Acid Metabolism' },
+    { id: 'fructose-and-galactose', title: 'Fructose and Galactose Metabolism' },
     { id: 'free-radicals-and-oxygen-toxicity', title: 'Free Radicals and Oxygen Toxicity' },
     { id: 'immunology', title: 'Immunology' },
     { id: 'nucleic-acids', title: 'Nucleic Acids' },

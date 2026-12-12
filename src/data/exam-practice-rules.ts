@@ -7,7 +7,7 @@ import type { SubjectId } from '@/data/lesson-types';
 
 export type ExamSettings =
   /** A timed paper mixed from one HB2 course's past papers, answers at the end. */
-  | { kind: 'mock'; bank: string; size: number; minutes: number }
+  | { kind: 'mock'; bank: string; size: number; minutes: number; paper?: string }
   /** Timed stations on pictures (lecture diagrams and past-paper pictures), answers at the end. */
   | { kind: 'spotter'; subject: SubjectId | 'all'; size: number; seconds: number }
   /** The learner's most-missed questions, with instant feedback. */
@@ -49,7 +49,9 @@ export function parseExam(get: (name: string) => string | undefined): ExamSettin
     const bank = get('bank') ?? '';
     if (!/^hb2-[a-z]+$/.test(bank)) return null;
     const size = clampTo(Number(get('size')), MOCK_SIZES, 40);
-    return { kind: 'mock', bank, size, minutes: clampTo(Number(get('minutes')), MOCK_MINUTES, defaultMockMinutes(size)) };
+    // `paper`: the mock recommended before a timetabled paper (data/paper-mock-rules.ts).
+    const paper = get('paper');
+    return { kind: 'mock', bank, size, minutes: clampTo(Number(get('minutes')), MOCK_MINUTES, defaultMockMinutes(size)), ...(paper && /^[a-z0-9-]+$/.test(paper) ? { paper } : {}) };
   }
   if (kind === 'spotter') {
     const subject = get('subject') as SubjectId | 'all' | undefined;
@@ -68,7 +70,7 @@ export function parseExam(get: (name: string) => string | undefined): ExamSettin
 export function examQuery(exam: ExamSettings): Record<string, string | number> {
   switch (exam.kind) {
     case 'mock':
-      return { exam: 'mock', bank: exam.bank, size: exam.size, minutes: exam.minutes };
+      return { exam: 'mock', bank: exam.bank, size: exam.size, minutes: exam.minutes, ...(exam.paper ? { paper: exam.paper } : {}) };
     case 'spotter':
       return { exam: 'spotter', subject: exam.subject, size: exam.size, seconds: exam.seconds };
     case 'drill':

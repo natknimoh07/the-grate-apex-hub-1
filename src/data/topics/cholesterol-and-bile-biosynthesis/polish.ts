@@ -53,15 +53,16 @@ export const POLISH: Record<string, SectionPolish> = {
   '3.3': { hl: [1, 1], bold: ['prenylation', 'farnesyl pyrophosphate', 'statins'] },
   // ── Lesson 4: Regulating cholesterol synthesis
   '4.0': { hl: [1, 1], bold: ['HMG-CoA reductase', 'ACAT', 'LDL receptors', 'HDL'] },
-  '4.1': {
+  '4.1': { hl: [2, 2], bold: ['VLDL', 'lipoprotein lipase', 'IDL', 'LDL receptor'] },
+  '4.2': {
     hl: [0, 0],
     teach: {
       1: 'HMG-CoA reductase is controlled in **four ways**:\n1. **Feedback inhibition:** cholesterol and related products reduce the activity of the enzyme molecules already present.\n2. **Gene expression:** the cell can increase or decrease how much new enzyme it makes.\n3. **Degradation:** the cell can change how quickly existing enzyme molecules are destroyed.\n4. **Covalent modification:** adding a phosphate group to the enzyme switches it off, and removing it switches it back on.',
     },
   },
-  '4.2': { hl: [0, 1], bold: ['proteasome', 'ubiquitin', 'sterol-sensing domain', 'statins'] },
-  '4.3': { hl: [1, 1], bold: ['AMP-activated protein kinase', 'phosphatase', 'dephosphorylated'] },
-  '4.4': { hl: [0, 1], bold: ['insulin', 'glucagon', 'adrenaline', 'cyclic AMP', 'PPI-1'] },
+  '4.3': { hl: [0, 1], bold: ['proteasome', 'ubiquitin', 'sterol-sensing domain', 'statins'] },
+  '4.4': { hl: [1, 1], bold: ['AMP-activated protein kinase', 'phosphatase', 'dephosphorylated'] },
+  '4.5': { hl: [0, 1], bold: ['insulin', 'glucagon', 'adrenaline', 'cyclic AMP', 'PPI-1'] },
   // ── Lesson 5: Bile acids
   '5.0': { hl: [0, 1], bold: ['7α-hydroxylase', 'rate-limiting', 'cholic acid', 'chenodeoxycholic acid'] },
   '5.1': { hl: [0, 1], bold: ['conjugation', 'glycine', 'taurine', 'bile salts'] },

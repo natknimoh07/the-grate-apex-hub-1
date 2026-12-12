@@ -16,7 +16,32 @@ function routeFromBackup(data) {
   return { learningRoute, battleRoute, liveExhausted: data.liveExhausted === true };
 }
 
-export async function appDataRoute({ liveAdmin, backupAdmin }) {
+// The route marker was read from Firestore on every API call (/api/league, /api/battle,
+// /api/leagues): one read per request on the project that is already short of reads
+// (2026-12-12, grate-apex-3 out of its daily reads by morning). It changes only when a quota
+// error moves the route on, so a copy is kept for a minute per server instance; a route this
+// instance saves itself replaces the copy at once. Only real projects (restAdmin's `project`)
+// are kept, so tests with fake projects always read.
+export const ROUTE_CACHE_MS = 60_000;
+const routeCache = new Map(); // `${backup}|${live}` → { at, route }
+
+function routeCacheKey({ liveAdmin, backupAdmin }) {
+  const live = liveAdmin ? liveAdmin.project : '-';
+  const backup = backupAdmin ? backupAdmin.project : '-';
+  if (typeof live !== 'string' || typeof backup !== 'string' || (live === '-' && backup === '-')) return null;
+  return `${backup}|${live}`;
+}
+
+export async function appDataRoute(admins) {
+  const key = routeCacheKey(admins);
+  const kept = key ? routeCache.get(key) : null;
+  if (kept && Date.now() - kept.at < ROUTE_CACHE_MS) return { ...kept.route };
+  const route = await readAppDataRoute(admins);
+  if (key) routeCache.set(key, { at: Date.now(), route });
+  return { ...route };
+}
+
+async function readAppDataRoute({ liveAdmin, backupAdmin }) {
   if (backupAdmin) {
     try {
       const saved = routeFromBackup((await backupAdmin.db.doc('systemStatus/database').get()).data?.());
@@ -63,11 +88,15 @@ async function saveRoute({ liveAdmin, backupAdmin, route, reason, uid }) {
       activatedBy: uid,
     }).catch(() => {});
   }
-  return { learningRoute: saved.learningRoute, battleRoute: saved.battleRoute, liveExhausted: saved.liveExhausted };
+  const result = { learningRoute: saved.learningRoute, battleRoute: saved.battleRoute, liveExhausted: saved.liveExhausted };
+  const key = routeCacheKey({ liveAdmin, backupAdmin });
+  if (key) routeCache.set(key, { at: Date.now(), route: result });
+  return { ...result };
 }
 
 export async function activateAppDataFallback({ mainAdmin, liveAdmin, backupAdmin, uid, from, scope, reason }) {
-  const current = await appDataRoute({ liveAdmin, backupAdmin });
+  // Always the saved marker, never the kept copy: another server may have moved the route on.
+  const current = await readAppDataRoute({ liveAdmin, backupAdmin });
   const target = from === LIVE ? liveAdmin : mainAdmin;
   if (!target) throw new LiveQuizError(503, from === LIVE ? 'The Live project server account is not connected.' : 'The main project server account is not connected.');
 
@@ -198,14 +227,17 @@ export async function saveAppLeagueRow({ liveAdmin, backupAdmin, uid, body }) {
     return { saved: true, route: TERTIARY };
   }
 
-  const destinations = [
-    ...(liveAdmin ? [{ name: LIVE, admin: liveAdmin }] : []),
-    ...(backupAdmin ? [{ name: TERTIARY, admin: backupAdmin }] : []),
-  ];
-  const results = await Promise.allSettled(destinations.map(({ admin }) => writeLeagueRow(admin, uid, { week, tier, username, weeklyXp, league: body.league })));
-  const liveIndex = destinations.findIndex(({ name }) => name === LIVE);
-  const liveResult = liveIndex < 0 ? null : results[liveIndex];
-  if (liveResult?.status === 'rejected' && isQuotaError(liveResult.reason)) {
+  // The row goes only to the project the app is using now; it is no longer copied into
+  // grate-apex-3 as well (owner, 2026-12-12).
+  if (!liveAdmin) {
+    if (!backupAdmin) throw new LiveQuizError(503, 'The league backup is not connected.');
+    await writeLeagueRow(backupAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+    return { saved: true, route: TERTIARY };
+  }
+  try {
+    await writeLeagueRow(liveAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+  } catch (error) {
+    if (!isQuotaError(error) || !backupAdmin) throw error;
     const next = await saveRoute({
       liveAdmin,
       backupAdmin,
@@ -213,7 +245,9 @@ export async function saveAppLeagueRow({ liveAdmin, backupAdmin, uid, body }) {
       reason: 'live-firestore-quota-exceeded',
       uid,
     }).catch(() => null);
-    if (next?.learningRoute === TERTIARY) await writeLeagueRow(backupAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+    if (next?.learningRoute !== TERTIARY) throw error;
+    await writeLeagueRow(backupAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+    return { saved: true, route: TERTIARY };
   }
   return { saved: true, route: route.learningRoute };
 }

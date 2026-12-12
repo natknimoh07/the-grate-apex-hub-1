@@ -45,7 +45,7 @@ export const lessonQuestions8: Q[] = [
   order('s8-2-11', 'colon', 'Order the colon from the caecum to the rectum.', ['Ascending colon', 'Transverse colon', 'Descending colon', 'Sigmoid colon'], { explanation: 'Slide 168.' }),
   mcq('s8-2-12', 'colon', 'Which valve guards the entry of the ileum into the caecum?', 'The ileocaecal valve', ['The pyloric valve', 'The cardiac sphincter', 'The sphincter of Oddi'], { explanation: 'Slide 168.' }),
   mcq('s8-2-13', 'colon', 'Which structure suspends the transverse colon?', 'The transverse mesocolon', ['The falciform ligament', 'The lesser omentum', 'The gastrocolic ligament only'], { explanation: 'Slide 168.' }),
-  mcq('s8-2-14', 'colon', 'Which artery is shown at the root of the mesentery in the slide 168 drawing?', 'The superior mesenteric artery', ['The inferior mesenteric artery', 'The coeliac trunk', 'The renal artery'], { explanation: 'Slide 168.' }),
+  mcq('s8-2-14', 'colon', 'Which artery runs in the root of the mesentery of the small intestine (slide 168)?', 'The superior mesenteric artery', ['The inferior mesenteric artery', 'The coeliac trunk', 'The renal artery'], { explanation: 'Slide 168.' }),
   tf({ id: 's8-2-15', conceptId: 'colon', statement: 'Apart from bacterial digestion, no digestion happens in the colon.', answer: true, explanation: 'Slide 166.' }),
   tf({ id: 's8-2-16', conceptId: 'colon', statement: 'The colon’s longitudinal muscle forms a complete continuous layer, as in the small intestine.', answer: false, explanation: 'It is reduced to three taeniae coli (slide 166).' }),
   fill('s8-2-17', 'colon', 'The three bands of longitudinal muscle in the colon are called the ____ coli.', ['taeniae', 'teniae', 'taenia'], { explanation: 'Slide 166.' }),

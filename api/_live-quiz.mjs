@@ -8,9 +8,6 @@ const LEADERBOARD_DISPLAY_MS = 10_000;
 const bankDirectory = new URL('../server/live-quiz-bank/', import.meta.url);
 let cachedCourses = null;
 const cachedCourseBanks = new Map();
-let backupRouteCache = { checkedAt: 0, active: false };
-const BACKUP_ROUTE_DOC = 'systemStatus/liveQuizRoute';
-const BACKUP_ROUTE_CACHE_MS = 5_000;
 
 function quotaError(error) {
   return /RESOURCE_EXHAUSTED|quota exceeded|\b429\b/i.test(`${error?.code ?? ''} ${error?.message ?? error ?? ''}`);
@@ -23,69 +20,6 @@ async function projectCall(project, operation) {
     if (error && typeof error === 'object') error.liveQuizProject = project;
     throw error;
   }
-}
-
-/** Reads stay on the primary; successful session writes are copied to standby. */
-function mirroredQuizAdmin(primary, backup) {
-  const mirrorDoc = (path) => {
-    const primaryRef = primary.db.doc(path);
-    const backupRef = backup.db.doc(path);
-    const ref = {
-      id: primaryRef.id,
-      path,
-      async get() {
-        const snapshot = await projectCall('primary', () => primaryRef.get());
-        return { ...snapshot, ref };
-      },
-      async set(data, precondition) {
-        await projectCall('backup', () => backupRef.set(data, precondition));
-        await projectCall('primary', () => primaryRef.set(data, precondition));
-      },
-      async update(changes) {
-        await projectCall('backup', () => backupRef.update(changes));
-        await projectCall('primary', () => primaryRef.update(changes));
-      },
-    };
-    return ref;
-  };
-  return {
-    auth: primary.auth,
-    db: {
-      doc: mirrorDoc,
-      collection(path) {
-        return {
-          where(field, operator, value) {
-            const query = primary.db.collection(path).where(field, operator, value);
-            return { get: () => projectCall('primary', () => query.get()) };
-          },
-        };
-      },
-    },
-  };
-}
-
-async function backupRouteActive(backup) {
-  if (backupRouteCache.active) return true;
-  if (Date.now() - backupRouteCache.checkedAt < BACKUP_ROUTE_CACHE_MS) return false;
-  const status = await projectCall('backup', () => backup.db.doc(BACKUP_ROUTE_DOC).get());
-  backupRouteCache = {
-    checkedAt: Date.now(),
-    active: status.data?.()?.project === 'backup',
-  };
-  return backupRouteCache.active;
-}
-
-async function activateQuizBackup(backup, reason) {
-  try {
-    await backup.db.doc(BACKUP_ROUTE_DOC).set({
-      project: 'backup',
-      reason: String(reason ?? 'firestore-quota-exceeded').slice(0, 100),
-      activatedAt: Date.now(),
-    });
-  } catch (error) {
-    throw new LiveQuizError(503, 'The standby Live Quiz database could not be activated. Ask the host to try again.');
-  }
-  backupRouteCache = { checkedAt: Date.now(), active: true };
 }
 
 function catalog() {
@@ -553,53 +487,34 @@ export async function handleLiveQuiz({ req, res, admin, liveQuizAdmin, liveQuizB
     if (action === 'catalog') return res.status(200).json(await actionCatalog());
     if (action === 'questions') return res.status(200).json(await actionQuestions(body));
 
-    if (action === 'storage-route') {
-      if (!liveQuizBackupAdmin) return res.status(200).json({ dataProject: 'primary' });
-      if (await backupRouteActive(liveQuizBackupAdmin)) return res.status(200).json({ dataProject: 'backup' });
-      const code = text(body.code, 6).toUpperCase();
-      if (code) {
-        try {
-          await session(primaryAdmin, code);
-        } catch (error) {
-          if (!quotaError(error)) throw error;
-          await activateQuizBackup(liveQuizBackupAdmin, error.message);
-          return res.status(200).json({ dataProject: 'backup' });
-        }
-      }
-      return res.status(200).json({ dataProject: 'primary' });
-    }
+    // Live Quiz lives only in grate-apex-2 (owner, 2026-12-12: "keeping grateapex2 for grateapex
+    // live exclusively"). Nothing is copied to another project any more, so a quota error there is
+    // reported plainly instead of switching projects.
+    const quizHome = liveQuizBackupAdmin ?? primaryAdmin;
+    const dataProject = liveQuizBackupAdmin ? 'backup' : 'primary';
 
-    // The learning/league fallback is separate from the Live Quiz event route.
+    if (action === 'storage-route') return res.status(200).json({ dataProject });
+
+    // The learning/league fallback is separate from Live Quiz and stays on grate-apex-live.
     if (action === 'activate-data-fallback' || action === 'save-league-fallback-row') {
       const result = await runQuizAction(action, primaryAdmin, token.uid, body, admin);
       return res.status(200).json(result);
     }
 
-    const backupAvailable = Boolean(liveQuizAdmin && liveQuizBackupAdmin);
-    if (backupAvailable && await backupRouteActive(liveQuizBackupAdmin)) {
-      const result = await runQuizAction(action, liveQuizBackupAdmin, token.uid, body, admin);
-      return res.status(200).json({ ...result, dataProject: 'backup' });
-    }
-
-    if (!backupAvailable) {
-      const result = await runQuizAction(action, primaryAdmin, token.uid, body, admin);
-      return res.status(200).json({ ...result, dataProject: 'primary' });
-    }
-
     try {
-      const result = await runQuizAction(action, mirroredQuizAdmin(liveQuizAdmin, liveQuizBackupAdmin), token.uid, body, admin);
-      return res.status(200).json({ ...result, dataProject: 'primary' });
+      const result = await projectCall('quiz', () => runQuizAction(action, quizHome, token.uid, body, admin));
+      return res.status(200).json({ ...result, dataProject });
     } catch (error) {
-      if (!quotaError(error) || error.liveQuizProject === 'backup') throw error;
-      await activateQuizBackup(liveQuizBackupAdmin, error.message);
-      const result = await runQuizAction(action, liveQuizBackupAdmin, token.uid, body, admin);
-      return res.status(200).json({ ...result, dataProject: 'backup' });
+      if (quotaError(error)) {
+        throw new LiveQuizError(503, 'Live Quiz has used today\'s free Firebase allowance. It resets at 08:00 GMT. Try again after that.');
+      }
+      throw error;
     }
   } catch (error) {
     if (error instanceof LiveQuizError) return res.status(error.status).json({ error: error.message });
-    if (error?.liveQuizProject === 'backup') {
-      console.error('Live Quiz standby database failed:', error);
-      return res.status(503).json({ error: 'The standby Live Quiz database is not ready. Ask the host to check its Firebase setup.' });
+    if (error?.liveQuizProject === 'quiz') {
+      console.error('Live Quiz database failed:', error);
+      return res.status(503).json({ error: 'The Live Quiz database is not ready. Ask the host to try again.' });
     }
     console.error('Live Quiz failed:', error);
     return res.status(500).json({ error: 'The Live Quiz server had a problem. Try again.' });

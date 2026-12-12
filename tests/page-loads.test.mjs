@@ -38,3 +38,28 @@ describe('a tapped page always opens or says why not', () => {
     assert.match(scrolling, /if \(!mouse\?\.matches\) return;/);
   });
 });
+
+// Crash reports 2026-12-08 to 12-11: "Loading module …/index-<hash>.js failed" kept coming after the app had already
+// updated itself, mostly from phones whose connection dropped. Those are told to check the connection, not emailed.
+describe('a page piece that still fails after updating', () => {
+  it('is put down to the connection when it cannot be downloaded', async () => {
+    const { missingPieceCause, missingPieceAddress } = await import('@/lib/missing-piece');
+    const error = new Error('Loading module https://grateapex.vercel.app/_expo/static/js/web/index-fbde9eed.js failed.');
+    assert.equal(missingPieceAddress(error), 'https://grateapex.vercel.app/_expo/static/js/web/index-fbde9eed.js');
+    assert.equal(missingPieceAddress(new Error('Loading module /_expo/static/js/web/lesson-1.js failed.')), '/_expo/static/js/web/lesson-1.js');
+    let asked = '';
+    const fetcher = (status) => async (url) => { asked = url; return { ok: status === 200, status }; };
+    assert.equal(await missingPieceCause(error, { online: false, fetcher: fetcher(200) }), 'connection');
+    assert.equal(await missingPieceCause(error, { fetcher: async () => { throw new TypeError('Load failed'); } }), 'connection');
+    assert.equal(await missingPieceCause(error, { fetcher: () => new Promise(() => {}), timeoutMs: 20 }), 'connection');
+    assert.equal(await missingPieceCause(error, { fetcher: fetcher(200) }), 'loads-now');
+    assert.match(asked, /index-fbde9eed\.js\?check=\d+$/, 'a fresh address, never a saved copy');
+    assert.equal(await missingPieceCause(error, { fetcher: fetcher(404) }), 'missing');
+  });
+
+  it('only a piece the server no longer has is emailed', () => {
+    const boundary = read('src/components/crash-boundary.tsx');
+    assert.match(boundary, /if \(cause === 'missing'\) reportCrash\(error, 'page'/);
+    assert.match(boundary, /Check your internet, then tap Try again/);
+  });
+});

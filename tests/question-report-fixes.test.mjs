@@ -351,3 +351,65 @@ describe('bmc questions that pointed at structures the app does not have', () =>
     assert.match(byId('5e2fza').q, /\(CH₃\)₂CHCH₂COOH/);
   });
 });
+
+describe('reports 2026-12-06 to 2026-12-11', () => {
+  const bank = (course) => JSON.parse(readFileSync(`public/curriculum/${course}.json`, 'utf8')).sets.flatMap((set) => set.questions);
+  const byId = (course, id) => bank(course).find((q) => q.id === id);
+  const keyed = (course, id) => { const q = byId(course, id); return q.o[q.a]; };
+
+  it('a typed symbol answer (^, $, &) is accepted, as the symbol or its name', () => {
+    for (const [answer, inputs, wrong] of [
+      ['^', ['^', ' ^ ', 'caret'], ['*', '%']],
+      ['$', ['$', 'dollar sign'], ['#', '&']],
+      ['Ampersand (&)', ['&', 'ampersand', 'Ampersand (&)'], ['+', '*']],
+    ]) {
+      const accept = typedAcceptVariants(answer);
+      for (const input of inputs) assert.ok(typedAnswerMatches(input, accept), `${answer}: "${input}" was refused`);
+      for (const input of wrong) assert.ok(!typedAnswerMatches(input, accept), `${answer}: "${input}" was accepted`);
+    }
+  });
+
+  it('"which of these" questions are never asked as typed answers', () => {
+    const target = bank('algebra').filter((q) => q.id === 'lqr84n');
+    assert.equal(target.length, 1);
+    for (let i = 0; i < 300; i++) {
+      for (const q of buildPractice(target, { course: 'algebra' }, 1, `seed-${i}`)) assert.notEqual(q.type, 'type', 'lqr84n was asked as a typed answer');
+    }
+  });
+
+  it('wrong keys are corrected', () => {
+    assert.equal(keyed('bmc', 'd1pgi4'), '1-Chlorophenol');
+    assert.equal(keyed('bmc', '15q02rf'), 'Only one of the statements is true');
+    assert.equal(keyed('bmc', '17ebz5i'), 'R-F > R-Cl > R-Br > R-I');
+    assert.equal(keyed('cellstruct', '1pjklyf'), '100 microns');
+    assert.equal(keyed('cellstruct', '29a85m'), 'Contrast');
+    assert.equal(keyed('commskills', 'dw8sxe'), 'It helps us to achieve brevity.');
+    assert.equal(keyed('hb2-biochemistry', '1697e4'), 'Both statements are true, but the second is NOT a correct explanation of the first');
+  });
+
+  it('questions that cannot be answered as written are out of the bank', () => {
+    assert.equal(byId('algebra', '1kt9jd0'), undefined, 'asked about graphs the app does not have');
+    assert.equal(byId('cellstruct', 'w3tqb8'), undefined, 'its key was a true statement and another option was cut off');
+    assert.doesNotMatch(readFileSync('src/data/topics/gastrointestinal-physiology/lesson-questions-7.ts', 'utf8'), /'s7-2-15'/);
+  });
+
+  it('no question asks about an underlined word (the app cannot underline)', () => {
+    for (const q of bank('commskills')) assert.doesNotMatch(q.q, /the underlined word/i, q.id);
+  });
+
+  it('typed answers learners reported are accepted', async () => {
+    const { buildLocalPractice } = await import('@/data/hb2-study');
+    const typedFor = (id, answer, prompt) => {
+      for (let i = 0; i < 400; i++) {
+        const q = { id, type: 'choice', prompt, options: [answer, 'Option two here', 'Option three here', 'Option four here'], answer: 0, concept: 'x' };
+        const typed = buildLocalPractice([q], 1, `seed-${i}`).find((item) => item.type === 'type');
+        if (typed) return typed.accept;
+      }
+      return null;
+    };
+    const cajal = typedFor('gastrointestinal-physiology:q7-03', 'Interstitial cells of Cajal', 'Which cells generate slow waves?');
+    assert.ok(cajal && typedAnswerMatches('ICC', cajal) && typedAnswerMatches('cells of Cajal', cajal));
+    const aspartate = typedFor('amino-acid-metabolism:s7-2-4', 'It donates a nitrogen', 'Why is aspartate made from oxaloacetate useful to the urea cycle?');
+    assert.ok(aspartate && typedAnswerMatches('donates nitrogen', aspartate) && typedAnswerMatches('it provides the second nitrogen', aspartate));
+  });
+});

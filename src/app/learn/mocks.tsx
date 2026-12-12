@@ -8,8 +8,9 @@ import { Card } from '@/components/ui/interactive';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
-import { getQuizDraft, type QuizDraft } from '@/data/quiz-drafts';
-import { mockAttemptKey, mockWindowState, SCHEDULED_MOCKS } from '@/data/mock-exams/scheduled-mocks';
+import type { QuizDraft } from '@/data/quiz-drafts';
+import { mockWindowState, SCHEDULED_MOCKS } from '@/data/mock-exams/scheduled-mocks';
+import { getScheduledMockAttempt } from '@/data/scheduled-mock-api';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 
@@ -21,7 +22,7 @@ export default function ScheduledMocksScreen() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
     let live = true;
-    Promise.all(SCHEDULED_MOCKS.map(async (mock) => [mock.id, await getQuizDraft(mockAttemptKey(mock.id)).catch(() => null)] as const)).then((rows) => {
+    Promise.all(SCHEDULED_MOCKS.map(async (mock) => [mock.id, await getScheduledMockAttempt(mock.id).catch(() => null)] as const)).then((rows) => {
       if (live) { setAttempts(Object.fromEntries(rows)); setReady(true); }
     });
     return () => { live = false; };

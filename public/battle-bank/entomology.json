@@ -883,7 +883,7 @@
 {"id":"p:s11:144gq9z","topic":"general","level":null,"prompt":"The biting midge pupal period lasts:","options":["3–10 days","30 days","2–9 days","14–25 days"],"answer":0},
 {"id":"p:s11:1h0c0t9","topic":"general","level":null,"prompt":"Biting midge bites cause:","options":["Painless swelling that resolves in minutes","Intense itching and welts that persist a long time","No reaction at all","Blistering burns"],"answer":1},
 {"id":"p:s11:1n1ud35","topic":"general","level":null,"prompt":"Dipetalonema perstans causes dermatitis mainly in:","options":["Asia","South America","West Africa","East Africa"],"answer":3},
-{"id":"p:s11:7rz7sd","topic":"general","level":null,"prompt":"Which Culicoides species transmits Dipetalonema streptocerca?","options":["C. milnei","C. grahamii","C. sonorensis","C. impunctatus"],"answer":1},
+{"id":"p:s11:7rz7sd","topic":"general","level":null,"prompt":"Which Culicoides species transmits Dipetalonema streptocerca?","options":["C. milnei","C. grahamii","C. sonorensis","C. impunctatus"],"answer":1,"fixed":true},
 {"id":"p:s11:1xoxrda","topic":"general","level":null,"prompt":"Microfilariae transmitted by biting midges are:","options":["Sub-periodic only in Asia","Nocturnally periodic","Non-periodic","Diurnally periodic"],"answer":2},
 {"id":"p:s11:hbcocq","topic":"general","level":null,"prompt":"Microfilariae transmitted by biting midges are described as:","options":["Always fatal","Non-pathogenic","Causing blindness","Highly pathogenic"],"answer":1},
 {"id":"p:s11:x15nvq","topic":"general","level":null,"prompt":"Where do microfilariae moult in the biting midge vector?","options":["Thoracic muscles","Malpighian tubules","Midgut","Salivary glands"],"answer":0},

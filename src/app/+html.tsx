@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 
 import { ScrollViewStyleReset } from 'expo-router/html';
 
+// Cloudflare Web Analytics site token (from Cloudflare → Web Analytics → Manage site).
+const CLOUDFLARE_ANALYTICS_TOKEN = '22253656d6494b80b7316cd83abdadad';
+
 // Web metadata for every page. Expo Router renders this into the exported
 // HTML shell, so the browser tab / window title shows the product name
 // ("GrAte Apex Hub") instead of falling back to the development URL.
@@ -57,6 +60,15 @@ export default function Root({ children }: { children: React.ReactNode }) {
             The script is served by Vercel itself, so nothing is installed. */}
         <script dangerouslySetInnerHTML={{ __html: 'window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };' }} />
         <script defer src="/_vercel/insights/script.js" />
+
+        {/* Cloudflare Web Analytics (free; Cloudflare lists no monthly page view limit): visitors and
+            page views, including moves between screens. See it in Cloudflare → Web Analytics.
+            The token is not a secret: it only tells Cloudflare which site the visit belongs to. */}
+        <script
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: CLOUDFLARE_ANALYTICS_TOKEN })}
+        />
 
         <ScrollViewStyleReset />
         <style dangerouslySetInnerHTML={{ __html: responsiveBackground }} />

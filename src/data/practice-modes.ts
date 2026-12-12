@@ -24,7 +24,9 @@ export type PracticeMode =
   | { kind: 'mock'; n: number }
   | { kind: 'drill' }
   | { kind: 'prepost'; phase: 'pre' | 'post' }
-  | { kind: 'custom'; custom: CustomSettings };
+  | { kind: 'custom'; custom: CustomSettings }
+  /** HB1: the 100-question mock before a timetabled paper (data/paper-mock-rules.ts). */
+  | { kind: 'paper'; paper: string };
 
 export const MOCK_TESTS = 5;
 export const MOCK_SIZE = 70;
@@ -45,6 +47,8 @@ export function parsePracticeMode(get: (key: string) => string | undefined): Pra
   const set = get('set');
   const mock = Number(get('mock'));
   if (get('apex') === '1') return { kind: 'apex' };
+  const paper = get('paper');
+  if (paper && /^[a-z0-9-]+$/.test(paper)) return { kind: 'paper', paper };
   if (get('review') === 'due' || get('review') === 'missed') return { kind: 'review', which: get('review') as 'due' | 'missed' };
   if (Number.isInteger(mock) && mock >= 1 && mock <= MOCK_TESTS) return { kind: 'mock', n: mock };
   if (get('drill') === '1') return { kind: 'drill' };
@@ -96,6 +100,7 @@ export function modeSettings(mode: PracticeMode): ModeSettings {
     // Apex: single-answer questions as written, so each answer locks instantly in the arena.
     case 'apex': return { count: APEX.questionsPerRun, feedback: 'instant', seconds: APEX.secondsPerQuestion, variants: false, fixed: false, xp: 'apex', key: 'apex' };
     case 'mock': return { count: MOCK_SIZE, feedback: 'submit', variants: false, fixed: true, xp: 'practice', key: `mock${mode.n}` };
+    case 'paper': return { count: Infinity, feedback: 'submit', variants: false, fixed: false, xp: 'practice', key: `paper-mock-${mode.paper}` };
     case 'drill': return { count: DRILL.questions, feedback: 'instant', seconds: DRILL.seconds, variants: true, fixed: false, xp: 'practice', key: 'drill' };
     case 'prepost': return { count: PREPOST_SIZE, feedback: 'submit', variants: false, fixed: false, xp: 'practice', key: mode.phase };
     case 'custom': return { count: mode.custom.count, feedback: mode.custom.feedback, seconds: mode.custom.seconds, variants: true, fixed: false, xp: 'practice', key: 'custom' };
@@ -114,6 +119,7 @@ export function modeTitle(mode: PracticeMode, courseName: string, names: { lesso
   switch (mode.kind) {
     case 'apex': return `${courseName} · Apex Challenge`;
     case 'mock': return `${courseName} · Predicted test ${mode.n}`;
+    case 'paper': return `${courseName} · Mock before the paper`;
     case 'drill': return `${courseName} · Timed drill`;
     case 'prepost': return `${courseName} · ${mode.phase === 'pre' ? 'Pre-test' : 'Post-test'}`;
     case 'custom': return `${courseName} · Custom quiz`;

@@ -66,11 +66,12 @@ export default function AppTabs() {
   const params = useGlobalSearchParams<{ friend?: string; group?: string }>();
   const inChat = segments.join('/') === 'social/message' && Boolean(params.friend || params.group);
   const isWidgetRoute = segments[0] === 'widget';
+  const isMockSession = segments.join('/') === 'learn/mock-session';
   // The Originals keeps the original app's desktop width for its sidebar.
   const isDesktop = width >= (originals ? LEGACY_DESKTOP_MIN : DESKTOP_BREAKPOINT);
   // First-run setup pages show no navigation at all; quizzes keep the desktop rail
   // (it sits beside the page) but drop the bottom bar that would cover the answers.
-  const useRail = !isAuthRoute && !isWidgetRoute && !isSetupRoute(segments) && isDesktop;
+  const useRail = !isAuthRoute && !isWidgetRoute && !isMockSession && !isSetupRoute(segments) && isDesktop;
   const noBottomBar = hidesBottomBar(segments);
   // A game fills the page with its own frame, so the pointer never reaches the page's left
   // edge and an auto-hiding sidebar could never come back: while a game is open it stays docked.

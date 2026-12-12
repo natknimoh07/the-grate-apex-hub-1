@@ -12,6 +12,8 @@ describe('which crashes are emailed', () => {
     assert.ok(isNotOurCrash({ name: 'ReferenceError', message: "Can't find variable: EmptyRanges" }));
     assert.ok(isNotOurCrash({ name: 'Error', message: 'INTERNAL ASSERTION FAILED: Pending promise was never set' }));
     assert.ok(isNotOurCrash({ name: 'AbortError', message: 'AbortError' }));
+    assert.ok(isNotOurCrash({ name: 'ReferenceError', message: "Can't find variable: SCDynimacBridge", stack: 'global code@https://grateapex.vercel.app/learn/hb-practice:1:16' }));
+    assert.ok(isNotOurCrash({ name: 'UnknownError', message: 'Database deleted by request of the user' }));
     assert.ok(isNotOurCrash({
       name: 'TypeError',
       message: "Cannot read properties of undefined (reading 'getContext')",

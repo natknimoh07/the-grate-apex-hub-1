@@ -363,7 +363,7 @@ export const sectionQuestions: Q[] = [
   }),
 
   // ─── Lesson 6 · S5 So — a reversal of β-oxidation? ────────────────
-  mcq('s6-5-1', 'pathway-comparison', 'Which feature does NOT make synthesis a separate pathway from β-oxidation?', 'Its reduce–dehydrate–reduce steps', ['Activation of acetyl-CoA to malonyl', 'Its use of NADPH as reductant', 'Its location in the cytosol'], {
+  mcq('s6-5-1', 'pathway-comparison', 'Which feature does NOT make synthesis a separate pathway from β-oxidation?', 'Its reduce–dehydrate–reduce steps', ['Its use of malonyl-CoA (acetyl-CoA activated by adding CO₂)', 'Its use of NADPH as reductant', 'Its location in the cytosol'], {
     explanation: 'Reduce–dehydrate–reduce is the shared, reversed part; the others make synthesis separate.',
     difficulty: 'intermediate',
   }),

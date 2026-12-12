@@ -23,7 +23,8 @@ import { XP_RULES } from '@/data/learning/xp-rules';
 import { isAnswerComplete } from '@/data/questions';
 import { DRILL_SIZE, drillQuestions } from '@/data/anatomy-drills';
 import { checkDailyQuizAvailable, completeDailyQuiz, markQuest, SPRINT_POOL, SPRINT_SECONDS } from '@/data/daily-practice';
-import { examBanks, examTitle, type ExamSettings, markWeakestDone, mockPool, parseExam, spotterPool, SUBJECT_NAME, bankSubject } from '@/data/exam-practice';
+import { examBanks, examTitle, type ExamSettings, markWeakestDone, mockPool, paperMockQuestions, parseExam, spotterPool, SUBJECT_NAME, bankSubject } from '@/data/exam-practice';
+import { PAPER_MOCK_APP, PAPER_MOCK_PAST, PAPER_MOCKS } from '@/data/paper-mock-rules';
 import { pastCourseForSubject } from '@/data/past-question-topics';
 import { pastCourseOf, pastQuestionsFor, usePastQuestions } from '@/data/past-questions';
 import { useProgress } from '@/data/progress';
@@ -149,17 +150,20 @@ function buildPlan(input: {
 
   // Exam practice (data/exam-practice.ts): a mock exam, a spotter, or "Your weakest 20".
   if (exam?.kind === 'mock' || exam?.kind === 'spotter') {
-    const pool = exam.kind === 'mock' ? mockPool(exam.bank) : spotterPool(exam.subject);
+    const paper = exam.kind === 'mock' ? exam.paper : undefined;
+    const pool = exam.kind === 'mock' ? (paper ? paperMockQuestions(paper, 'preview') : mockPool(exam.bank)) : spotterPool(exam.subject);
     if (pool.length === 0) return null;
     const size = Math.min(exam.size, pool.length);
     const subject = exam.kind === 'mock' ? bankSubject(exam.bank) : undefined;
-    const back = exam.kind === 'mock' ? routes.mockExamBuilder() : routes.spotterBuilder();
+    const back = paper ? routes.learn() : exam.kind === 'mock' ? routes.mockExamBuilder() : routes.spotterBuilder();
     return {
       kind: 'practice',
       attemptMode: 'practice',
       title: examTitle(exam, subject ? SUBJECT_NAME[subject] : undefined),
       subtitle:
-        exam.kind === 'mock'
+        paper
+          ? `${size} questions (${PAPER_MOCK_PAST} past, ${PAPER_MOCK_APP} from the app), ${exam.kind === 'mock' ? exam.minutes : 0} minutes. Covers: ${PAPER_MOCKS[paper]?.covers}. See the answers at the end or after each question.`
+          : exam.kind === 'mock'
           ? `${size} questions from the past papers, ${exam.minutes} minutes for the whole paper. Choose to see the answers at the end, like the real exam, or after each question. When the time runs out, your answers are handed in, and you get your score in each topic.`
           : `${size} stations, ${exam.seconds} seconds each. Name what is shown; when a station's time runs out you move on, like the practical exam. The clock starts once the picture has loaded. See the answers at the end or after each station.`,
       request: { scope: { kind: 'questions', questionIds: pool.map((question) => question.id) }, strategy: 'random', size },
@@ -322,7 +326,7 @@ function buildPlan(input: {
 // Which saved quiz this is: its kind and what it covers (the same quiz always gets the same key).
 function draftKey(plan: QuizPlan, practiceIds?: string[]): string {
   const exam = plan.customQuiz?.exam;
-  if (exam?.kind === 'mock') return `exam:mock:${exam.bank}`;
+  if (exam?.kind === 'mock') return `exam:mock:${exam.bank}${exam.paper ? `:${exam.paper}` : ''}`;
   if (exam?.kind === 'spotter') return `exam:spotter:${exam.subject}`;
   if (exam?.kind === 'weakest') return 'exam:weakest';
   if (exam) return `exam:${exam.kind}`;
@@ -520,7 +524,11 @@ function QuizScreen({
       // A sprint asks only about lessons the learner has really studied, and so does a topic quiz
       // (owner, 2026-11-14: "questions from other lessons"; a concept met only in an Apex Challenge
       // or the Daily 10 no longer brings its unstudied lesson into the topic quiz).
-      const request: QuizPlan['request'] =
+      // A paper mock draws a new 65 + 35 mix each time it is started.
+      const paperIds = exam?.kind === 'mock' && exam.paper ? paperMockQuestions(exam.paper, nextSeed).map((question) => question.id) : null;
+      const request: QuizPlan['request'] = paperIds
+        ? { scope: { kind: 'questions', questionIds: paperIds }, size: paperIds.length }
+        :
         exam?.kind === 'sprint' || plan.kind === 'topic'
           ? { ...plan.request, filters: { ...plan.request.filters, studiedLessons: studiedLessonIds(progress.completedLessons, memoryNow) } }
           : plan.request;

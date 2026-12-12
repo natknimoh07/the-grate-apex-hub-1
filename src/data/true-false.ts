@@ -41,7 +41,7 @@ const TWO_PART = /\b(and|or) (?:(?:from|in|by|with|to|of|at|for|on) )?(what|whic
  * A stem that cannot be answered by typing: it asks for two things, or points at options the
  * learner would not see ("From A–D, choose the sentence…", report 2026-12-01).
  */
-export const NOT_TYPED_STEM = new RegExp(`${TWO_PART.source}|\\bfrom [A-E]\\s*[–-]\\s*[A-E]\\b|\\b(choose|select|pick) the (sentence|option|word|statement)\\b`, 'i');
+export const NOT_TYPED_STEM = new RegExp(`${TWO_PART.source}|\\bfrom [A-E]\\s*[–-]\\s*[A-E]\\b|\\b(choose|select|pick) the (sentence|option|word|statement)\\b|\\bwhich of these\\b`, 'i');
 
 const clean = (text: string) => text.replace(/\s+/g, ' ').trim();
 const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
@@ -172,8 +172,23 @@ export function typedAcceptVariants(answer: string): string[] {
   const alt = new RegExp(`\\b(${word})(?:\\s*/\\s*|\\s+or\\s+)(${word})\\b`);
   const pair = alt.exec(answer);
   if (pair) for (const pick of [pair[1], pair[2]]) out.push(answer.replace(alt, pick));
+  // A symbol, alone or in brackets ("Ampersand (&)", "^"), may be typed as the symbol or by its name (reports 2026-12-06 to 12-11).
+  const symbol = /^\s*([^\sA-Za-z0-9]{1,3})\s*$/.exec(answer)?.[1] ?? /\(\s*([^\sA-Za-z0-9()]{1,3})\s*\)/.exec(answer)?.[1];
+  if (symbol) out.push(symbol, ...(SYMBOL_NAMES[symbol] ?? []));
   return [...new Set(out.filter((item) => item.length > 0))];
 }
+
+const SYMBOL_NAMES: Record<string, string[]> = {
+  '^': ['caret', 'caret sign', 'circumflex'],
+  $: ['dollar sign', 'dollar'],
+  '&': ['ampersand', 'and sign'],
+  '%': ['percent sign', 'percentage sign', 'percent'],
+  '#': ['hash', 'hash sign', 'pound sign'],
+  '*': ['asterisk', 'star'],
+  '/': ['forward slash', 'slash'],
+  '!': ['exclamation mark'],
+  '=': ['equals sign', 'equal sign'],
+};
 
 /** "Which is an obstructive cause…": many answers fit, so it is never asked as a typed answer. */
 export const OPEN_WHICH = /^which (is|are|was|were) (a|an|one|some)\b/i;

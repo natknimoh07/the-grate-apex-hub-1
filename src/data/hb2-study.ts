@@ -216,6 +216,12 @@ const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
   // Reported 2026-11-30: the sulfonic acid group of taurine.
   'cholesterol-and-bile-biosynthesis:q5-13': ['SO3H', '-SO3H', '–SO3H', 'sulfonic acid', 'sulphonic acid', 'sulfonate', 'sulphonate', 'sulfonic acid group', 'sulphonic acid group', 'sulfonic acid (–SO₃H)'],
   // Reported 2026-11-21: the lecture's "Sinoatrial (SA) node".
+  // Reported 2026-12-08: "should have been accepted".
+  'gastrointestinal-physiology:q7-03': ['ICC', 'ICCs', 'interstitial cells', 'interstitial cell of Cajal', 'cells of Cajal', 'Cajal cells', 'interstitial cells of Cajal (ICC)', 'ICC cells', 'pacemaker cells (interstitial cells of Cajal)'],
+  // Reported 2026-12-11: "should have been accepted".
+  'amino-acid-metabolism:s7-2-4': ['donates nitrogen', 'it donates nitrogen', 'it donates a nitrogen atom', 'donates a nitrogen atom', 'provides nitrogen', 'provides a nitrogen', 'it provides the second nitrogen', 'supplies the second nitrogen', 'the second nitrogen of urea', 'nitrogen donor', 'it is a nitrogen donor', 'donates an amino group', 'provides an amino group'],
+  // Reported 2026-12-10: the reworded stem asks for a concentration.
+  'gastrointestinal-physiology:s9-5-2': ['2.5–3 mg/dL', '2.5-3 mg/dL', '2.5 to 3 mg/dL', 'about 2.5 to 3 mg/dL', 'above 2.5 mg/dL', 'above 3 mg/dL', '2.5 mg/dL', '3 mg/dL', 'above 2.5–3 mg/dL'],
   'cardiovascular-physiology:fig-conduction-sa-node': ['SA node', 'sinoatrial node', 'sino-atrial node', 'sinuatrial node', 'SA', 'SAN', 'sinoatrial', 'sinoatrial (SA) node'],
 };
 

@@ -21,6 +21,60 @@ const MIN_COVERAGE = 0.2; // share of a question's key words (by weight) that it
 const MIN_MARGIN = 1.05; // the best lesson must beat the second best by this factor
 const MIN_PER_LESSON = 5; // a lesson with fewer is topped up with its topic's best matching questions
 
+// These newly imported questions have short stems or repeat a lecture's exact terminology,
+// so the word matcher cannot always choose the correct lesson. Keep the explicit assignments
+// here so regenerating the lesson practice map preserves their intended lesson destinations.
+const LESSON_OVERRIDES = {
+  'hb2-biochemistry': {
+    '85eb45': 'inborn-errors-of-metabolism-1',
+    'd0fd17': 'amino-acid-metabolism-1',
+    'a6de12': 'cholesterol-and-bile-biosynthesis-4',
+    'e45f25': 'amino-acid-metabolism-3',
+    '2f948a': 'amino-acid-metabolism-1',
+    '5c3cbd': 'cholesterol-and-bile-biosynthesis-4',
+    '43259d': 'cholesterol-and-bile-biosynthesis-4',
+    '1dd60a': 'cholesterol-and-bile-biosynthesis-4',
+    '20cb24': 'cholesterol-and-bile-biosynthesis-5',
+    '3fec08': 'fatty-acid-biosynthesis-5',
+    'c53600': 'fatty-acid-biosynthesis-5',
+    'bb31c8': 'amino-acid-metabolism-1',
+    '7175c5': 'amino-acid-metabolism-3',
+    '9e6058': 'amino-acid-metabolism-1',
+    '88d7e5': 'amino-acid-metabolism-1',
+    'e29fa1': 'amino-acid-metabolism-8',
+    '3dfd08': 'cholesterol-and-bile-biosynthesis-4',
+    'a374f1': 'cholesterol-and-bile-biosynthesis-4',
+    '4407ac': 'cholesterol-and-bile-biosynthesis-4',
+    'a10dbe': 'cholesterol-and-bile-biosynthesis-4',
+    '515339': 'cholesterol-and-bile-biosynthesis-5',
+    'd1fd40': 'cholesterol-and-bile-biosynthesis-4',
+    '9dbd61': 'fatty-acid-biosynthesis-4',
+    '3d4c77': 'free-radicals-and-oxygen-toxicity-1',
+    '5f188a': 'free-radicals-and-oxygen-toxicity-1',
+    'fb55c7': 'free-radicals-and-oxygen-toxicity-3',
+    'bbab44': 'free-radicals-and-oxygen-toxicity-3',
+    '611e14': 'amino-acid-metabolism-2',
+    'f357f4': 'amino-acid-metabolism-2',
+    'de8d9d': 'fatty-acid-biosynthesis-4',
+    '188dd2': 'fatty-acid-biosynthesis-5',
+    '214744': 'free-radicals-and-oxygen-toxicity-3',
+    '4ceba7': 'free-radicals-and-oxygen-toxicity-4',
+    'd681bf': 'amino-acid-metabolism-7',
+    '5cbe9c': 'amino-acid-metabolism-3',
+  },
+};
+
+const existingMap = readFileSync('src/data/past-question-lessons.ts', 'utf8');
+const existingLessonByCourseAndQuestion = new Map();
+const existingQuestionOrderByCourseAndLesson = new Map();
+for (const [, course, courseBody] of existingMap.matchAll(/'([^']+)': \{([\s\S]*?)\n  \},/g)) {
+  for (const [, lesson, ids] of courseBody.matchAll(/^\s*"([^"]+)": '([^']*)',/gm)) {
+    const list = ids.split(/\s+/).filter(Boolean);
+    existingQuestionOrderByCourseAndLesson.set(`${course}:${lesson}`, list);
+    for (const id of list) existingLessonByCourseAndQuestion.set(`${course}:${id}`, lesson);
+  }
+}
+
 const STOP = new Set(
   'the and for are was were with that this from which these those have has had not but can may will its their they them than then into onto over under between within without about also such only other more most some any all each both either neither one two three four five six seven eight nine ten following correct incorrect true false statement statements option options answer answers below above except include includes included including called known name named which what when where how why does did done being been use used uses using form forms formed type types'.split(' ')
 );
@@ -68,7 +122,11 @@ for (const [subject, course] of Object.entries(COURSES)) {
       if (candidates.length === 0) continue;
       pool.push({ id: q.id, topic: q.tp, words: [...new Set(tokens(`${plainText(q.q)} ${(q.o ?? []).map(plainText).join(' ')} ${plainText(q.e ?? '')}`))] });
       let best;
-      if (candidates.length === 1) {
+      const forcedLesson = LESSON_OVERRIDES[course]?.[q.id] ?? existingLessonByCourseAndQuestion.get(`${course}:${q.id}`);
+      if (forcedLesson) {
+        best = candidates.find((doc) => doc.lesson === forcedLesson);
+        if (!best) throw new Error(`Invalid lesson override for ${q.id}: ${forcedLesson}`);
+      } else if (candidates.length === 1) {
         best = candidates[0];
       } else {
         const words = [...new Set(tokens(`${plainText(q.q)} ${(q.o ?? []).map(plainText).join(' ')} ${plainText(q.e ?? '')}`))];
@@ -108,6 +166,7 @@ for (const [subject, course] of Object.entries(COURSES)) {
     for (const { entry } of ranked) {
       if (countOf(doc.lesson) >= target) break;
       if (owner.get(entry.id) === doc.lesson) continue;
+      if (existingLessonByCourseAndQuestion.has(`${course}:${entry.id}`)) continue; // preserve an established lesson assignment
       const from = owner.get(entry.id);
       if (from && countOf(from) <= Math.max(target, 1)) continue; // do not drain a lesson that is itself small
       giveTo(doc, entry);
@@ -116,6 +175,17 @@ for (const [subject, course] of Object.entries(COURSES)) {
   if (report) {
     console.log(`\n${course}`);
     for (const doc of docs) console.log(`  ${String(out[course]?.[doc.lesson]?.length ?? 0).padStart(4)}  ${doc.topic} / ${doc.title}`);
+  }
+}
+
+// Keep the pre-existing practice order stable and append newly mapped questions after it.
+for (const [course, lessons] of Object.entries(out)) {
+  for (const [lesson, ids] of Object.entries(lessons)) {
+    const existing = existingQuestionOrderByCourseAndLesson.get(`${course}:${lesson}`) ?? [];
+    const present = new Set(ids);
+    const previous = existing.filter((id) => present.has(id));
+    const previousSet = new Set(previous);
+    lessons[lesson] = [...previous, ...ids.filter((id) => !previousSet.has(id))];
   }
 }
 

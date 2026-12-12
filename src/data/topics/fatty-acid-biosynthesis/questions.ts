@@ -478,13 +478,13 @@ const lesson3: Q[] = [
     difficulty: 'intermediate',
     prompt: 'Why is it worth adding a CO₂ that will only be lost again?',
     options: [
-      'Its loss provides the electrons that drive the condensation',
+      'Its loss drives the condensation forward',
       'It is needed to make NADPH',
       'It lets the chain leave the mitochondria',
       'It marks where thioesterase should cut',
     ],
     answer: 0,
-    explanation: 'The departing CO₂’s bond electrons attack the acyl group, driving chain building.',
+    explanation: 'Adding CO₂ turns acetyl-CoA into malonyl-CoA. When that CO₂ leaves, the malonyl carbon is left ready to attack the acyl group, and the loss makes the condensation strongly favourable. (NADPH supplies the electrons for the later reductions, not for this step.)',
   },
 ];
 

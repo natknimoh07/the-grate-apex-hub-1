@@ -226,12 +226,10 @@ function sameLessonProgress(left: Record<string, number | null>, right: Record<s
   return a.length === b.length && a.every((key, index) => key === b[index] && left[key] === right[key]);
 }
 
-async function learningBackupDatabases() {
-  const route = await getLearningDataRoute().catch(() => 'main' as const);
-  return [
-    ...(route === 'main' && liveQuizFirebaseConfigured ? [liveQuizDb] : []),
-    ...(route !== 'grate-apex-3' && grateApex3FirebaseConfigured ? [grateApex3Db] : []),
-  ];
+// Learning data is no longer copied into the other projects (owner, 2026-12-12): the copies used up
+// the backups' daily writes, which is what kept pushing them over their free limit.
+async function learningBackupDatabases(): Promise<Firestore[]> {
+  return [];
 }
 
 function reportLiveBackupQuota(backupDb: Firestore, problem: unknown) {

@@ -82,7 +82,9 @@ export class LiveQuizServerError extends Error {
 }
 
 type LiveQuizStorageProject = 'primary' | 'backup';
-let liveQuizStorageProject: LiveQuizStorageProject = 'primary';
+// Live Quiz lives only in grate-apex-2 (the "backup" Live Quiz config) when it is set up; the server
+// confirms this on every call (owner, 2026-12-12).
+let liveQuizStorageProject: LiveQuizStorageProject = liveQuizBackupFirebaseConfigured ? 'backup' : 'primary';
 const liveQuizRouteListeners = new Set<() => void>();
 
 function setLiveQuizStorageProject(project: LiveQuizStorageProject) {
@@ -139,7 +141,7 @@ export async function ensureLiveQuizSignIn() {
     }
     if (liveQuizBackupFirebaseConfigured) {
       if (!tokens.backupCustomToken) {
-        throw new LiveQuizServerError(503, 'The standby Live Quiz Firebase project is not connected on the server yet.');
+        throw new LiveQuizServerError(503, 'The Live Quiz Firebase project (grate-apex-2) is not connected on the server yet.');
       }
       await liveQuizBackupAuth.authStateReady();
       if (liveQuizBackupAuth.currentUser?.uid !== mainUser.uid) {
@@ -157,7 +159,7 @@ export async function ensureLiveQuizSignIn() {
 export async function getLiveQuizStorageRoute(code?: string): Promise<LiveQuizStorageProject> {
   const result = await call<{ dataProject: LiveQuizStorageProject }>('storage-route', code ? { code } : {});
   if (result.dataProject === 'backup' && !liveQuizBackupFirebaseConfigured) {
-    throw new LiveQuizServerError(503, 'The standby Live Quiz Firebase project is not configured on this device.');
+    throw new LiveQuizServerError(503, 'The Live Quiz Firebase project (grate-apex-2) is not configured on this device.');
   }
   return result.dataProject;
 }
@@ -236,7 +238,7 @@ function watchRoutedLiveQuiz<T>(
     unsubscribe?.();
     const project = liveQuizStorageProject;
     if (project === 'backup' && !liveQuizBackupFirebaseConfigured) {
-      onError(new LiveQuizServerError(503, 'The standby Live Quiz Firebase project is not configured on this device.'));
+      onError(new LiveQuizServerError(503, 'The Live Quiz Firebase project (grate-apex-2) is not configured on this device.'));
       return;
     }
     subscribedProject = project;

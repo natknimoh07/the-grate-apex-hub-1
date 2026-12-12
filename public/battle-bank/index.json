@@ -123,7 +123,7 @@
   {
    "id": "hb2-physiology",
    "name": "Physiology",
-   "total": 3821,
+   "total": 3820,
    "topics": [
     {
      "id": "cardiovascular-physiology",
@@ -160,7 +160,7 @@
     {
      "id": "gastrointestinal-physiology",
      "title": "Gastrointestinal Physiology",
-     "easy": 850,
+     "easy": 849,
      "medium": 0,
      "hard": 0,
      "unrated": 118
@@ -2367,7 +2367,7 @@
   {
    "id": "cellstruct",
    "name": "Cell Structure",
-   "total": 571,
+   "total": 570,
    "topics": [
     {
      "id": "Aberrations",
@@ -2839,7 +2839,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 31
+     "unrated": 30
     },
     {
      "id": "Microscopy Fundamentals & Optics",
@@ -3805,7 +3805,7 @@
   {
    "id": "algebra",
    "name": "Algebra",
-   "total": 1160,
+   "total": 1159,
    "topics": [
     {
      "id": "Absolute value",
@@ -4149,7 +4149,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 17
+     "unrated": 16
     },
     {
      "id": "Evaluating Limits",
