@@ -41,6 +41,25 @@ async function secondaryTableRows(week, tier, admin = liveAdmin) {
   }));
 }
 
+/**
+ * A backup's table, kept like the main one (2026-12-12): on a backup route every look used to
+ * read the table again, one read per learner per look, on the project already short of reads.
+ * The card's live listener (watchLeagueTable) still shows changes as they happen.
+ */
+function keptSecondaryRows(source, week, tier) {
+  const key = `${source}:${week}:${tier}`;
+  const now = Date.now();
+  let entry = cache.get(key);
+  if (!entry || now - entry.at > entry.ttl) {
+    const ttl = week < leagueWeek(now) ? FINISHED_MS : LIVE_MS;
+    entry = { at: now, ttl, rows: secondaryTableRows(week, tier, adminForLearningRoute(source)) };
+    cache.set(key, entry);
+    if (cache.size > 200) cache.delete(cache.keys().next().value);
+    entry.rows.catch(() => { if (cache.get(key) === entry) cache.delete(key); });
+  }
+  return entry;
+}
+
 async function mirrorTableRows(week, tier, rows) {
   if (!rows.length) return;
   await Promise.all([liveAdmin, appDataBackupAdmin].filter(Boolean).map(async (target) => {
@@ -81,14 +100,16 @@ export default async function handler(req, res) {
   if (route.learningRoute !== 'main') {
     try {
       const source = route.learningRoute;
-      const rows = await secondaryTableRows(week, tier, adminForLearningRoute(source));
-      return res.status(200).json({ week, tier, at: Date.now(), rows, source });
+      const kept = keptSecondaryRows(source, week, tier);
+      const rows = await kept.rows;
+      return res.status(200).json({ week, tier, at: kept.at, rows, source });
     } catch (error) {
       if (route.learningRoute === 'live' && isQuotaError(error) && appDataBackupAdmin) {
         try {
           route = await activateAppDataFallback({ mainAdmin: restAdmin(account), liveAdmin, backupAdmin: appDataBackupAdmin, uid, from: 'live', scope: 'learning', reason: 'live-league-firestore-quota-exceeded' });
-          const rows = await secondaryTableRows(week, tier, adminForLearningRoute(route.learningRoute));
-          return res.status(200).json({ week, tier, at: Date.now(), rows, source: route.learningRoute });
+          const kept = keptSecondaryRows(route.learningRoute, week, tier);
+          const rows = await kept.rows;
+          return res.status(200).json({ week, tier, at: kept.at, rows, source: route.learningRoute });
         } catch (fallbackError) {
           console.error('GrAte Apex 3 league backup failed:', fallbackError);
           return res.status(502).json({ error: 'The league backup could not be read.', code: 'backup-unavailable' });
@@ -124,8 +145,9 @@ export default async function handler(req, res) {
     if (isQuotaError(error) && (liveAdmin || appDataBackupAdmin)) {
       try {
         route = await activateAppDataFallback({ mainAdmin: restAdmin(account), liveAdmin, backupAdmin: appDataBackupAdmin, uid, from: 'main', scope: 'learning', reason: 'main-league-firestore-quota-exceeded' });
-        const rows = await secondaryTableRows(week, tier, adminForLearningRoute(route.learningRoute));
-        return res.status(200).json({ week, tier, at: Date.now(), rows, source: route.learningRoute });
+        const kept = keptSecondaryRows(route.learningRoute, week, tier);
+        const rows = await kept.rows;
+        return res.status(200).json({ week, tier, at: kept.at, rows, source: route.learningRoute });
       } catch (fallbackError) {
         console.error('Learning-data league failover failed:', fallbackError);
         return res.status(502).json({ error: 'The league backup is not responding. Your progress is kept; try again later.', code: 'app-data-backup-unavailable' });

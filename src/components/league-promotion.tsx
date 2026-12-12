@@ -92,8 +92,9 @@ export function LeaguePromotionWatcher() {
           if (before.settling) {
             // The scheduled server job is the normal path. If it missed, any signed-in
             // learner can safely ask the same server calculation to finish the week.
-            await requestLeagueSettlement();
-            view = await loadLeague({ fresh: true });
+            // At most once per half hour per device (requestLeagueSettlement); null when not asked.
+            const asked = await requestLeagueSettlement();
+            view = asked ? await loadLeague({ fresh: true }) : before;
           } else {
             view = before;
           }
