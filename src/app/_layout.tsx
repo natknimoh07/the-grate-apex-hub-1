@@ -42,6 +42,7 @@ import { installWebScrolling } from '@/lib/web-scrolling';
 import { installCrashReporting } from '@/lib/crash-report';
 import { useHomeUnderneath } from '@/lib/home-underneath';
 import { FirstTimeTips } from '@/components/first-time-tips';
+import { FeatureUseWatcher } from '@/components/feature-use-watcher';
 
 // A page script that is slow or stalls is retried and shown as "Opening…" (lib/page-loads.ts).
 // Installed before any page is opened.
@@ -283,6 +284,7 @@ export default function TabLayout() {
               <LeaguePromotionWatcher />
               <NotificationPrompt />
               <FirstTimeTips />
+              <FeatureUseWatcher />
               <AchievementWatcher />
               <DeviceNotificationBridge />
               <StreakCelebrationWatcher />
