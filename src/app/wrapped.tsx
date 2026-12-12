@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { type Href, router } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type LayoutChangeEvent, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Image, type LayoutChangeEvent, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { BounceIn, FadeInDown, FlipInEasyY, LightSpeedInRight, ZoomIn } from 'react-native-reanimated';
 
 import { BackLink } from '@/components/learning/nav-bits';
@@ -11,6 +11,7 @@ import { Screen } from '@/components/ui/screen';
 import { Text, TextInput } from '@/components/ui/text';
 import { Aurora, AURORA_PALETTES } from '@/components/wrapped/aurora';
 import { Bars, CountUp, SparkBurst } from '@/components/wrapped/bursts';
+import { LeagueGem } from '@/components/league-gem';
 import { ElectricLogo } from '@/components/wrapped/electric-logo';
 import { GlassShatter } from '@/components/wrapped/glass-shatter';
 import { GlitchText } from '@/components/wrapped/glitch-text';
@@ -34,6 +35,7 @@ import { badgeSummary, biggestDay, focusComparison, focusTime, friendsSummary, R
 import { ALTER_EGOS, alterEgo, hourName, MONTHS, studyRhythm, WEEKDAYS } from '@/data/wrapped-persona-rules';
 import { guessChoices, type GuessVerdict, guessVerdict, nameChoices, scoreLine, verdictLine } from '@/data/wrapped-game-rules';
 import { grouped, hasWrapped, topicResults, type WrappedStats, wrappedSeason, wrappedShareCard, wrappedStats } from '@/data/wrapped-rules';
+import { wrappedPicture } from '@/data/wrapped-picture-rules';
 import { songCredit, WRAPPED_SONG } from '@/data/wrapped-song';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme } from '@/hooks/use-theme';
@@ -41,6 +43,7 @@ import { CONTACT_EMAIL } from '@/lib/contact';
 import { auth } from '@/lib/firebase';
 import { API_BASE, LIVE_SITE } from '@/lib/live-site';
 import { shareCardOutside, shareNotice } from '@/lib/share-card';
+import { drawWrappedPicture } from '@/lib/wrapped-share-image';
 import { playWrappedEffect, setWrappedSound, soundAvailable, startWrappedMusic, stopWrappedMusic, useWrappedSoundOn } from '@/lib/wrapped-sound';
 
 // /wrapped — Apex Wrapped (owner, 2026-12-12): the learner's year as story pages, the
@@ -177,7 +180,7 @@ export default function WrappedScreen() {
   const stats: WrappedStats = useMemo(() => {
     const topics = topicResults(attempts, (id) => getTopic(id)?.title ?? legacyCourse(id)?.name);
     const tier = user?.profile?.league?.tier;
-    const league = typeof tier === 'number' && LEAGUE_TIERS[tier] ? { name: LEAGUE_TIERS[tier].name, emoji: LEAGUE_TIERS[tier].emoji } : null;
+    const league = typeof tier === 'number' && LEAGUE_TIERS[tier] ? { name: LEAGUE_TIERS[tier].name, emoji: LEAGUE_TIERS[tier].emoji, tier } : null;
     return wrappedStats({
       year: wrappedSeason(now).year,
       lessons: metrics.lessonsStarted,
@@ -253,6 +256,33 @@ export default function WrappedScreen() {
   const guess = guesses[page];
   const result = results[page];
   const guessing = Boolean(guess && !result) || (page === 'alterEgo' && !egoShown);
+
+  // The share poster (lib/wrapped-share-image.ts), drawn when the share page opens so it can be
+  // shown before it is sent.
+  const studyType = ego.id === 'risingStar' ? undefined : ego.name;
+  const picture = useMemo(() => wrappedPicture({
+    stats, studyType, focusMinutes: older.focusMinutes, friends: friends?.friends ?? null, biggestDay: bigDay?.count ?? null,
+  }), [stats, studyType, older.focusMinutes, friends, bigDay]);
+  const pictureBlob = useRef<Blob | null>(null);
+  const [pictureUrl, setPictureUrl] = useState<string | null>(null);
+  const onSharePage = page === 'share';
+  useEffect(() => {
+    if (!onSharePage || Platform.OS !== 'web' || typeof URL === 'undefined') return;
+    let live = true;
+    let url: string | null = null;
+    void drawWrappedPicture(picture).then((blob) => {
+      if (!live || !blob) return;
+      pictureBlob.current = blob;
+      url = URL.createObjectURL(blob);
+      setPictureUrl(url);
+    }).catch(() => undefined);
+    return () => {
+      live = false;
+      pictureBlob.current = null;
+      setPictureUrl(null);
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, [onSharePage, picture]);
 
   // Music stops when Wrapped closes or the tab is hidden, and starts again on the next tap.
   useEffect(() => {
@@ -370,7 +400,8 @@ export default function WrappedScreen() {
     setSharing(true);
     setNotice(null);
     try {
-      setNotice(shareNotice(await shareCardOutside(wrappedShareCard(stats, `${LIVE_SITE}/wrapped`, ego.id === 'risingStar' ? undefined : ego.name))));
+      const made = () => (pictureBlob.current ? Promise.resolve(pictureBlob.current) : drawWrappedPicture(picture));
+      setNotice(shareNotice(await shareCardOutside(wrappedShareCard(stats, `${LIVE_SITE}/wrapped`, studyType), made)));
     } catch {
       setNotice('Could not share right now. Please try again.');
     } finally {
@@ -567,7 +598,7 @@ export default function WrappedScreen() {
               <Text style={styles.kicker}>YOU COMPETED</Text>
               {stats.league ? (
                 <View style={styles.big}>
-                  <Text style={styles.bigValue}>{stats.league.emoji}</Text>
+                  <Animated.View entering={ZoomIn.springify().damping(9)}><LeagueGem tier={stats.league.tier ?? 0} size={150} /></Animated.View>
                   <Text style={styles.bigLabel}>{stats.league.name} league</Text>
                 </View>
               ) : null}
@@ -654,11 +685,15 @@ export default function WrappedScreen() {
           ) : null}
           {page === 'share' ? (
             <>
-              <ElectricLogo size={110} letters={ON_GOLD} />
+              {pictureUrl ? (
+                <Animated.View entering={ZoomIn.springify().damping(12)} style={styles.pictureFrame}>
+                  <Image source={{ uri: pictureUrl }} style={styles.picture} accessibilityLabel="Your Apex Wrapped picture" />
+                </Animated.View>
+              ) : <ElectricLogo size={110} letters={ON_GOLD} />}
               <Text style={[styles.kicker, styles.onGold]}>THAT WAS YOUR {stats.year}</Text>
               <GlitchText style={[styles.huge, styles.onGold]}>Share your Wrapped</GlitchText>
               {score ? <Text style={[styles.lead, styles.onGold, styles.bold]}>{score}</Text> : null}
-              <Text style={[styles.lead, styles.onGold]}>A picture with your highlights and the GrAte Apex logo. What you have not tried yet and your weakest area stay off it.</Text>
+              <Text style={[styles.lead, styles.onGold]}>Your poster with your highlights, your league gem and the GrAte Apex logo, sized for a status or story. What you have not tried yet and your weakest area stay off it.</Text>
               <Button label="Share" variant="primary" onPress={() => void share()} loading={sharing} icon={<Icon name="share" size={16} color={colors.onPrimary} />} />
               {notice ? <Text style={[styles.small, styles.onGold]}>{notice}</Text> : null}
               {CREDIT ? <Text style={[styles.small, styles.onGold]}>Music: {CREDIT}</Text> : null}
@@ -765,6 +800,8 @@ const styles = StyleSheet.create({
   onGold: { color: ON_GOLD },
   big: { gap: 2 },
   bigValue: { ...Type.numeral, fontSize: 64, lineHeight: 70, color: INK, ...webText },
+  pictureFrame: { borderRadius: 18, overflow: 'hidden', borderWidth: 2, borderColor: 'rgba(27,20,0,0.35)', shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 8 },
+  picture: { width: 171, height: 304 },
   bigLabel: { ...Type.headline, color: INK },
   note: { marginTop: 8, padding: 14, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.12)', gap: 2 },
   noteTitle: { ...Type.headline, color: INK },

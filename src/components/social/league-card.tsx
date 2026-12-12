@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { PersonAvatar } from '@/components/social/profile-card';
 import { VerifiedBadge } from '@/components/ui/verified-badge';
+import { LeagueGem } from '@/components/league-gem';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
@@ -78,6 +79,7 @@ export function LeagueCard() {
   const savedEntry = useAuth().user?.profile?.league as { tier?: unknown } | undefined;
   const savedTier = typeof savedEntry?.tier === 'number' ? LEAGUE_TIERS[Math.max(0, Math.min(LEAGUE_TIERS.length - 1, Math.round(savedEntry.tier)))] : null;
   const tier = view ? LEAGUE_TIERS[view.tier] : savedTier;
+  const tierIndex = tier ? (LEAGUE_TIERS as readonly { name: string }[]).indexOf(tier) : null;
   const msLeft = view ? Math.max(0, view.endsAt - now) : 0;
   const days = Math.floor(msLeft / 86_400_000);
   const hours = Math.floor((msLeft % 86_400_000) / 3_600_000);
@@ -87,8 +89,8 @@ export function LeagueCard() {
   return (
     <Card style={styles.card}>
       <View style={styles.head}>
-        <View style={[styles.badge, { backgroundColor: tier?.color ?? colors.surfaceMuted }]}>
-          <Text style={styles.badgeEmoji}>{tier?.emoji ?? ''}</Text>
+        <View style={[styles.badge, { backgroundColor: tier ? `${tier.color}26` : colors.surfaceMuted, borderColor: tier ? `${tier.color}80` : 'transparent' }]}>
+          {tierIndex !== null ? <LeagueGem tier={tierIndex} size={36} /> : null}
         </View>
         <View style={styles.flex}>
           <SectionHeader title={tier ? `${tier.name} League` : 'Your league'} subtitle={view ? (view.settling ? `Last week's final table · ${size} learner${size === 1 ? '' : 's'}` : `${size} learner${size === 1 ? '' : 's'} · ends in ${days}d ${hours}h`) : error ? 'Updating your table…' : 'Loading…'} style={styles.noMargin} />
@@ -139,8 +141,7 @@ function createStyles(colors: ThemeColors) {
     flex: { flex: 1, minWidth: 0 },
     noMargin: { marginBottom: 0 },
     head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-    badge: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-    badgeEmoji: { fontSize: 24 },
+    badge: { width: 46, height: 46, borderRadius: 14, alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
     prev: { padding: 12, borderRadius: 12, backgroundColor: colors.surfaceMuted },
     prevUp: { backgroundColor: colors.successSubtle },
     prevDown: { backgroundColor: colors.errorSubtle },
