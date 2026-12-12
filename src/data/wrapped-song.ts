@@ -24,7 +24,20 @@ export type WrappedSong = {
   transpose?: number | null;
 };
 
-/** Null until a track is chosen: Wrapped then plays its own beat on its own. */
+/**
+ * The owner's pick (2026-12-12): "Newer Wave" by Kevin MacLeod, CC BY 4.0, so the credit
+ * must show. Its tempo and first beat are filled in once the file is in public/audio/
+ * (measured from the file itself); until then the song is not used.
+ */
+export const NEWER_WAVE: Omit<WrappedSong, 'bpm' | 'firstBeat'> = {
+  src: '/audio/newer-wave.mp3',
+  title: 'Newer Wave',
+  artist: 'Kevin MacLeod',
+  licence: 'CC BY 4.0',
+  credit: '"Newer Wave" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0 (creativecommons.org/licenses/by/4.0)',
+};
+
+/** Null until the chosen track's file is added: Wrapped then plays its own beat on its own. */
 export const WRAPPED_SONG: WrappedSong | null = null;
 
 /** The credit line to show, if the song needs one. */
