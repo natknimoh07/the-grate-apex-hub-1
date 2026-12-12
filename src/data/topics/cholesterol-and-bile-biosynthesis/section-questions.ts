@@ -163,7 +163,7 @@ export const sectionQuestions: Q[] = [
   mcq('s3-1-2', 'mevalonate-to-ipp', 'Which products come out of the last step of stage 3, besides IPP?', 'ADP, Pi and CO₂', ['NADPH and CO₂', 'PPi and water', 'AMP and acetyl-CoA'], {
     explanation: '5-Pyrophosphomevalonate → IPP: ATP → ADP + Pi + CO₂.',
   }),
-  tf({ id: 's3-1-3', conceptId: 'mevalonate-to-ipp', statement: 'Each of the three steps of stage 3 uses one ATP.', answer: true, explanation: 'Slide 9 shows three ATP-driven steps.' }),
+  tf({ id: 's3-1-3', conceptId: 'mevalonate-to-ipp', statement: 'In cholesterol synthesis, each of the three steps of stage 3 (mevalonate to isopentenyl pyrophosphate) uses one ATP.', answer: true, explanation: 'Slide 9 shows three ATP-driven steps.' }),
   mcq('s3-1-4', 'mevalonate-to-ipp', 'Put the stage 3 intermediates in order.', 'Mevalonate → 5-phospho → 5-pyrophospho → IPP', ['Mevalonate → 5-pyrophospho → 5-phospho → IPP', 'IPP → 5-phospho → 5-pyrophospho → mevalonate', '5-Phospho → mevalonate → IPP → 5-pyrophospho'], {
     explanation: 'Phosphate is added twice, then CO₂ leaves to give IPP.',
   }),

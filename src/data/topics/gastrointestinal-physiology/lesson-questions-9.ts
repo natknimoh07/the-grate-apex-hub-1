@@ -108,7 +108,7 @@ export const lessonQuestions9: Q[] = [
 
   // ─── S5 Jaundice (18) ─────────────────────────────────────────────
   mcq('s9-5-1', 'jaundice', 'What is jaundice?', 'Yellowing of the skin, mucous membranes and sclerae from raised bilirubin', ['A swelling of the abdomen from fluid in the peritoneum caused by liver failure', 'A pallor of the skin from a lack of haemoglobin in the blood', 'A redness of the skin from widened blood vessels'], { explanation: 'Slide 211.' }),
-  mcq('s9-5-2', 'jaundice', 'At what blood bilirubin does jaundice usually appear?', 'Above about 2.5–3 mg/dL', ['Above about 0.1 mg/dL in plasma', 'Above about 30 mg/dL', 'Above about 300 mg/dL'], { explanation: 'Slide 211.' }),
+  mcq('s9-5-2', 'jaundice', 'Above what blood bilirubin concentration does jaundice usually appear?', 'Above about 2.5–3 mg/dL', ['Above about 0.1 mg/dL in plasma', 'Above about 30 mg/dL', 'Above about 300 mg/dL'], { explanation: 'Slide 211.' }),
   tf({ id: 's9-5-3', conceptId: 'jaundice', statement: 'Jaundice is a sign of an underlying problem, not a disease in itself.', answer: true, explanation: 'Slide 211.' }),
   mcq('s9-5-4', 'jaundice', 'Where does most bilirubin come from?', 'The haem of broken-down red cells', ['The bile salts recycled by the liver', 'The amino acids of the diet', 'The fats of the adipose tissue'], { explanation: 'Slide 212.' }),
   mcq('s9-5-5', 'jaundice', 'What does the liver do to bilirubin?', 'Conjugates it, making it water-soluble, and excretes it in bile', ['Oxidises it, making it fat-soluble, and stores it in the liver cells', 'Breaks it into amino acids and releases them to the blood', 'Converts it to haem and returns it to the red cells'], { explanation: 'Slide 212.' }),
