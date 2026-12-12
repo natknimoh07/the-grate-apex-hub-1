@@ -10,7 +10,7 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
 import { restAdmin } from './_admin-rest.mjs';
-import { firestore, putLeagueEntry, tierTable } from './_league-store.mjs';
+import { firestore, tierTable } from './_league-store.mjs';
 import { leagueWeek } from './_push-logic.mjs';
 import { activateAppDataFallback, appDataRoute } from './_app-data.mjs';
 
@@ -58,21 +58,6 @@ function keptSecondaryRows(source, week, tier) {
     entry.rows.catch(() => { if (cache.get(key) === entry) cache.delete(key); });
   }
   return entry;
-}
-
-async function mirrorTableRows(week, tier, rows) {
-  if (!rows.length) return;
-  await Promise.all([liveAdmin, appDataBackupAdmin].filter(Boolean).map(async (target) => {
-    const ref = target.db.doc(`leagueTables/${week}_${tier}`);
-    const existing = await ref.get();
-    const merged = { ...(existing.data?.()?.rows ?? {}) };
-    for (const row of rows) merged[row.userId] = { username: row.username, weeklyXp: row.weeklyXp, at: Date.now() };
-    await ref.set({ week, tier, rows: merged });
-    // Never over a newer league the backup already holds (see putLeagueEntry).
-    await Promise.all(rows.flatMap((row) => row.league && row.userId && typeof row.league.week === 'string' ? [
-      putLeagueEntry(target, row.userId, row.username, row.league),
-    ] : []));
-  }));
 }
 
 function isQuotaError(error) {
@@ -125,11 +110,9 @@ export default async function handler(req, res) {
   let entry = cache.get(key);
   if (!entry || now - entry.at > entry.ttl) {
     const ttl = week < leagueWeek(now) ? FINISHED_MS : LIVE_MS;
-    entry = { at: now, ttl, rows: adminToken(account).then(async (admin) => {
-      const rows = await tierTable(firestore(admin), week, tier);
-      await mirrorTableRows(week, tier, rows).catch((error) => console.warn('Could not refresh the Live project league backup:', error));
-      return rows;
-    }) };
+    // The main table is no longer copied into grate-apex-live and grate-apex-3 on every read
+    // (owner, 2026-12-12): those copies used up the backups' daily writes.
+    entry = { at: now, ttl, rows: adminToken(account).then((admin) => tierTable(firestore(admin), week, tier)) };
     cache.set(key, entry);
     if (cache.size > 200) cache.delete(cache.keys().next().value);
     entry.rows.catch(() => { if (cache.get(key) === entry) cache.delete(key); });

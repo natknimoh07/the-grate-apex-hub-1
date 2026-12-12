@@ -227,14 +227,17 @@ export async function saveAppLeagueRow({ liveAdmin, backupAdmin, uid, body }) {
     return { saved: true, route: TERTIARY };
   }
 
-  const destinations = [
-    ...(liveAdmin ? [{ name: LIVE, admin: liveAdmin }] : []),
-    ...(backupAdmin ? [{ name: TERTIARY, admin: backupAdmin }] : []),
-  ];
-  const results = await Promise.allSettled(destinations.map(({ admin }) => writeLeagueRow(admin, uid, { week, tier, username, weeklyXp, league: body.league })));
-  const liveIndex = destinations.findIndex(({ name }) => name === LIVE);
-  const liveResult = liveIndex < 0 ? null : results[liveIndex];
-  if (liveResult?.status === 'rejected' && isQuotaError(liveResult.reason)) {
+  // The row goes only to the project the app is using now; it is no longer copied into
+  // grate-apex-3 as well (owner, 2026-12-12).
+  if (!liveAdmin) {
+    if (!backupAdmin) throw new LiveQuizError(503, 'The league backup is not connected.');
+    await writeLeagueRow(backupAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+    return { saved: true, route: TERTIARY };
+  }
+  try {
+    await writeLeagueRow(liveAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+  } catch (error) {
+    if (!isQuotaError(error) || !backupAdmin) throw error;
     const next = await saveRoute({
       liveAdmin,
       backupAdmin,
@@ -242,7 +245,9 @@ export async function saveAppLeagueRow({ liveAdmin, backupAdmin, uid, body }) {
       reason: 'live-firestore-quota-exceeded',
       uid,
     }).catch(() => null);
-    if (next?.learningRoute === TERTIARY) await writeLeagueRow(backupAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+    if (next?.learningRoute !== TERTIARY) throw error;
+    await writeLeagueRow(backupAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+    return { saved: true, route: TERTIARY };
   }
   return { saved: true, route: route.learningRoute };
 }

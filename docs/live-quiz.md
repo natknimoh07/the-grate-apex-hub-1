@@ -36,7 +36,7 @@ When the curriculum changes, first rebuild the normal battle bank, then the Live
    EXPO_PUBLIC_LIVE_QUIZ_FIREBASE_MESSAGING_SENDER_ID=
    ```
 
-   The standby project uses:
+   The Live Quiz project, `grate-apex-2`, uses (the variable names still say BACKUP for history):
 
    ```env
    EXPO_PUBLIC_LIVE_QUIZ_BACKUP_FIREBASE_API_KEY=
@@ -50,6 +50,6 @@ When the curriculum changes, first rebuild the normal battle bank, then the Live
 3. Deploy the web app so the public backup config is included, then redeploy Vercel with the backup service account available to `api/battle.mjs`.
 4. Sign in to any GrateApex account. Open `/live/host`, select questions, create a session, and share its join address.
 
-While GrateApex Live is active, quiz reads stay there and quiz session writes are copied to `grate-apex-2`. If the primary reports a Firestore quota error, the server marks `systemStatus/liveQuizRoute` in the standby, retries the request there, and connected clients move their live listeners to the standby. Create the event session after both projects are configured so the standby has its answer key and session state from the beginning. This Live Quiz route is separate from the app data, leagues, and XP battles.
+Every Live Quiz session, participant, answer and answer key lives only in `grate-apex-2` (owner, 2026-12-12). Nothing is copied to `grate-apex-live` or any other project. If `grate-apex-2` runs out of its daily free Firestore allowance, Live Quiz tells the host and players to try again after 08:00 GMT, when the allowance resets. `grate-apex-live` still signs players in for learning data and holds `systemStatus/database`, but it no longer holds quiz data. Sessions created before this change that were never copied to `grate-apex-2` do not show in quiz history.
 
-The `grate-apex-3` app-data failover has its own rules file, `firestore.grate-apex-3.rules`, and setup steps in `docs/app-data-failover.md`. It is not part of the Live Quiz standby route and must not use `grate-apex-2` for league, progress, profile, or battle data.
+The `grate-apex-3` app-data failover has its own rules file, `firestore.grate-apex-3.rules`, and setup steps in `docs/app-data-failover.md`. It is not part of Live Quiz and must not use `grate-apex-2` for league, progress, profile, or battle data.

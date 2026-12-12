@@ -270,7 +270,9 @@ export default async function handler(req, res) {
   const opponentUid = body.action === 'create' ? String(body.opponent?.uid ?? '') : '';
   try {
     const battleDb = battleAdmin?.db ?? admin.db;
-    const mirrorDb = battleAdmin !== appDataBackupAdmin ? appDataBackupAdmin?.db ?? null : null;
+    // Battles are no longer copied into grate-apex-3 on every read and write (owner, 2026-12-12):
+    // the copies used up that project's daily writes.
+    const mirrorDb = null;
     const store = firestoreStore(battleDb, admin.db, mirrorDb);
     const base = origin(req);
     // Both players' names come from their own profiles, never from what the app sends, and a
