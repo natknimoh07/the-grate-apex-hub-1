@@ -3,10 +3,16 @@
 GrAteApex app data uses this order:
 
 1. `grate-apex` — normal learning progress and league data.
-2. `grate-apex-live` — learning/league fallback and the current XP-battle database.
-3. `grate-apex-3` — learning/league and XP-battle fallback.
+2. `grate-apex-live` — learning/league fallback.
+3. `grate-apex-3` — learning/league fallback.
 
-`grate-apex-2` is intentionally absent from this route. It is only the Live Quiz standby.
+XP battles live in `grate-apex-4`, beside scheduled mocks, since 2026-12-12. They no longer
+follow this route. Without `GRATE_APEX_4_SERVICE_ACCOUNT` on the server and the
+`EXPO_PUBLIC_GRATE_APEX_4_FIREBASE_*` web config, battles fall back to the old route (Live, then
+`grate-apex-3`). Publish [`firestore.grate-apex-4.rules`](../firestore.grate-apex-4.rules) as the
+Firestore rules of `grate-apex-4` so the battle pages can listen instead of asking the server.
+
+`grate-apex-2` is intentionally absent from this route. It is only for Live Quiz.
 The third project does not hold account profiles, posts, chats, or other social data.
 
 The server records the active learning and battle routes in `systemStatus/database` in

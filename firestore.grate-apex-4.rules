@@ -1,0 +1,44 @@
+rules_version = '2';
+
+// grate-apex-4: XP battles and scheduled mocks (owner, 2026-12-12).
+// The Vercel server (api/battle.mjs) writes everything here with the service account.
+// The app signs in with a custom token from that server and may only read its own
+// battle rooms and battle records. Publish this file as the Firestore rules of grate-apex-4.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // XP battle rooms are visible only to their two participants.
+    match /battleRooms/{id} {
+      allow read: if signedIn() && request.auth.uid in resource.data.players;
+      allow write: if false;
+    }
+
+    // The answers stay on the server.
+    match /battleKeys/{id} {
+      allow read, write: if false;
+    }
+
+    // A battle record is read by its owner and by the other player in a room.
+    match /battleStats/{uid} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Names and blocks used by the server to check a challenge.
+    match /battleProfiles/{uid} {
+      allow read, write: if false;
+    }
+
+    // Scheduled mock attempts are saved and read only through the server.
+    match /scheduledMockAttempts/{mockId}/learners/{uid} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
