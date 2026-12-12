@@ -572,7 +572,8 @@ The full redesign rationale is in `docs/redesign-notes.md`.
 ### Usage analytics (owner, 2026-10-20)
 
 * **Google Analytics for Firebase** (web, so the Android app too): `src/lib/analytics.ts` (`initAnalytics` in `_layout.tsx`, `track`, `setAnalyticsUser` in `use-auth.tsx`). Page views are automatic; events: `sign_up`, `login`, `lesson_complete`, `first_lesson_complete`, `quiz_complete`, `apex_challenge_complete`, `battle_start`, `battle_finish`, `stamp_sent`. Never send names, emails or answers. Every call is fire-and-forget and does nothing on native or with the emulators.
-* **Vercel Web Analytics**: the script tag in `src/app/+html.tsx` (served by Vercel, no package); `public/sw.js` lets `/_vercel/` go straight to the network. Switched on in Vercel → Analytics.
+* **Vercel Web Analytics**: the script tag in `src/app/+html.tsx` (served by Vercel, no package); `public/sw.js` lets `/_vercel/` go straight to the network. Switched on in Vercel → Analytics. The free plan stops collecting after 50,000 events a month (paused on 2026-11-28 and 2026-12-11).
+* **Cloudflare Web Analytics** (owner, 2026-12-12: free, Cloudflare lists no monthly page view limit): the beacon script tag in `src/app/+html.tsx`, with the site token in `CLOUDFLARE_ANALYTICS_TOKEN` (not a secret). It follows moves between screens by itself. The service worker never touches it (it only handles this site's own requests). Data: Cloudflare → Web Analytics.
 
 ### Crash reports (2026-10-25)
 
