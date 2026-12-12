@@ -47,11 +47,13 @@ GrAteApex 3. Devices listen to the shared route so they follow the same project.
 6. Redeploy the Vercel app after adding the server and public settings. The client build
    reads `EXPO_PUBLIC_*` values at build time.
 
-Learning progress is mirrored as learners open and use its sync features. League tables
-are mirrored when the server serves them, and battle rooms/stats are copied as battles
-change. Saved quiz drafts, starred questions, and question notes are mirrored too. A new
-project is not populated with every historical record until those records are read or
-updated by the app; keep both upstream projects available during rollout.
+Nothing is copied between projects as routine any more (owner, 2026-12-12). The copies used up
+the backups' free daily writes. Learning records, league tables and battle rooms and stats stay in
+the project the app is using at the time. When the route moves to a backup after a quota error,
+that backup holds only what it already had, so learners may see older progress there until the
+main project's allowance resets. Two copies are kept on purpose: a league week settled on a backup
+is also written into main's `users/{uid}.league`, and the daily 09:00 run puts each learner's
+current league into the backup the app is reading now (`syncLeaguesToBackups`).
 
 ## Related files
 

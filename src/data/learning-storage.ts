@@ -26,13 +26,10 @@ export const learningStorageCollection = (store: LearningStorage, uid: string, n
 export const learningStorageDoc = (store: LearningStorage, uid: string, name?: string, id?: string) =>
   name && id ? doc(store.database, store.root, uid, name, id) : doc(store.database, store.root, uid);
 
-/** Copy a learning record to the downstream backup projects while this route is upstream. */
-async function downstreamLearningDatabases() {
-  const route = await getLearningDataRoute().catch(() => 'main' as const);
-  return [
-    ...(route === 'main' && liveQuizFirebaseConfigured ? [liveQuizDb] : []),
-    ...(route !== 'grate-apex-3' && grateApex3FirebaseConfigured ? [grateApex3Db] : []),
-  ];
+/** Learning records are no longer copied to other projects (owner, 2026-12-12): each project keeps
+ * its own allowance for its own work, so the copies only used up the backups' daily writes. */
+async function downstreamLearningDatabases(): Promise<Firestore[]> {
+  return [];
 }
 
 function reportLiveBackupQuota(database: Firestore, problem: unknown) {

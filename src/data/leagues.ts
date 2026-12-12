@@ -169,8 +169,8 @@ async function saveMyTableRow(uid: string, week: string, tier: number, weeklyXp:
     if (await getLearningDataRoute().catch(() => 'main' as const) !== 'main') {
       await saveAppLeagueFallbackRow({ week, tier: clampTier(tier), username, weeklyXp, league: league as unknown as Record<string, unknown> });
     } else {
+      // Only the main project gets the row: it is no longer copied into the backups (owner, 2026-12-12).
       await setDoc(doc(db, 'leagueTables', leagueTableId(week, tier)), { week, tier: clampTier(tier), rows: { [uid]: { username, weeklyXp, at: serverTimestamp() } } }, { merge: true });
-      void saveAppLeagueFallbackRow({ week, tier: clampTier(tier), username, weeklyXp, league: league as unknown as Record<string, unknown> }).catch(() => {});
     }
   } catch (error) {
     if (isPrimaryFirestoreQuotaError(error)) {

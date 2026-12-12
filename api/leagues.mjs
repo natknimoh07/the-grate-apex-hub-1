@@ -442,7 +442,12 @@ export default async function handler(req, res) {
 
   const syncNow = async (dry) => {
     const backupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
-    const targets = [liveAdmin, backupAccount ? restAdmin(backupAccount) : null];
+    const tertiaryAdmin = backupAccount ? restAdmin(backupAccount) : null;
+    // Only the project the app reads leagues from now gets the daily correction; the other backup
+    // is no longer kept as a copy (owner, 2026-12-12).
+    const syncRoute = await appDataRoute({ liveAdmin, backupAdmin: tertiaryAdmin });
+    const targets = syncRoute.learningRoute === 'grate-apex-3' ? [tertiaryAdmin] : syncRoute.learningRoute === 'live' ? [liveAdmin] : [];
+    if (!targets.some(Boolean)) return { learners: 0, projects: 0, written: 0, kept: 0, failed: 0, dry, skipped: 'main-route' };
     const report = await syncLeaguesToBackups(firestore(account ? await adminToken(account) : ''), targets, dry);
     console.log('Leagues copied to the backups:', JSON.stringify(report));
     return report;
@@ -489,10 +494,9 @@ export default async function handler(req, res) {
     if (route.learningRoute !== 'main') {
       if (!backup) return res.status(503).json({ error: 'The active league backup is not connected.' });
       // The active backup holds the freshest XP (the app saves there, not in main), so it settles the
-      // week; the other backup and the main project then get the same result, so an app reading any of
-      // them shows the league the learner is really in.
-      const otherBackup = backup === backupAdmin ? liveAdmin : backupAdmin;
-      const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [otherBackup, account ? { main: restAdmin(account) } : null]);
+      // week; the main project then gets the same result, because the app also reads the learner's
+      // league from the main profile. The other backup is no longer kept as a copy (owner, 2026-12-12).
+      const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [account ? { main: restAdmin(account) } : null]);
       console.log('Backup league week settled:', JSON.stringify(report));
       // Learners the backup never held for that week (their app never saved there) are still waiting
       // in the main project: a learner promoted that week kept the old league, and a copy made when they
@@ -502,7 +506,7 @@ export default async function handler(req, res) {
       if (req.query?.dry !== '1' && account) {
         try {
           const settledIds = new Set((await backup.db.collection('leagueEntries').where('league.prev.week', '==', week).get()).docs.map((item) => item.id));
-          leftovers = await settleLeagueWeek(firestore(await adminToken(account)), week, newWeek, false, [liveAdmin, backupAdmin], { skipIds: settledIds });
+          leftovers = await settleLeagueWeek(firestore(await adminToken(account)), week, newWeek, false, [backup], { skipIds: settledIds });
           console.log('Main-project leftovers settled:', JSON.stringify(leftovers));
         } catch (problem) {
           console.warn('Main-project leftovers not settled:', problem);
@@ -518,7 +522,8 @@ export default async function handler(req, res) {
       report = await settleLeagueWeekFromLive(liveAdmin, week, newWeek, dry);
     } else {
       try {
-        report = await settleLeagueWeek(call, week, newWeek, dry, [liveAdmin, backupAdmin]);
+        // On the main route nothing is copied into the backups any more (owner, 2026-12-12).
+        report = await settleLeagueWeek(call, week, newWeek, dry, []);
       } catch (error) {
         if (!isQuotaError(error) || !liveAdmin) throw error;
         await activateLiveFailover('primary-firestore-quota-exceeded');
@@ -546,8 +551,7 @@ export default async function handler(req, res) {
         });
         const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : liveAdmin;
         if (backup) {
-          const otherBackup = backup === backupAdmin ? liveAdmin : backupAdmin;
-          const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [otherBackup]);
+          const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', []);
           return res.status(200).json(report);
         }
       } catch (fallbackError) {
