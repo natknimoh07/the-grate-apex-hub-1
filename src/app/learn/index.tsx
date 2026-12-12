@@ -47,6 +47,7 @@ import { useExperience } from '@/hooks/use-experience';
 import { useGreeting } from '@/hooks/use-greeting';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
+import { wrappedSeason } from '@/data/wrapped-rules';
 
 // Highlight Apex High Yield for the seven calendar days Dec 8–14, 2026.
 const HIGH_YIELD_HIGHLIGHT_UNTIL = new Date(2026, 11, 15).getTime();
@@ -69,6 +70,7 @@ export default function LearnScreen() {
   const viewingOwnClass = sameClassSelection(viewing, ownSelection);
   const [browseOpen, setBrowseOpen] = useState(Boolean(querySelection && !viewingOwnClass));
   const { progress, inputs, memory, attempts, now } = useLearning();
+  const wrapped = wrappedSeason(now);
   const highYieldHighlightActive = (ownSelection?.classId === 'HB1' || ownSelection?.classId === 'HB2') && now < HIGH_YIELD_HIGHLIGHT_UNTIL;
   const weakest = useMemo(() => weakestCount(memory), [memory]);
   const weakestDone = useWeakestDoneToday();
@@ -127,6 +129,18 @@ export default function LearnScreen() {
   const main = (
     <View style={styles.column}>
       {actions[0] ? <NextActionHero action={actions[0]} /> : null}
+
+      {/* Apex Wrapped (owner, 2026-12-12): Dec 16 – Jan 10 here; on Profile all year (app/wrapped.tsx). */}
+      {wrapped.open ? (
+        <Card style={styles.tutorCard} tone="reward">
+          <View style={styles.tutorCopy}>
+            <Text style={styles.tutorEyebrow}>APEX WRAPPED</Text>
+            <Text style={styles.tutorTitle}>Your {wrapped.year} on GrAte Apex</Text>
+            <Text style={styles.subjectTagline}>Your lessons, your best streak, the features you use most and the ones still waiting for you.</Text>
+          </View>
+          <Button label="See your Wrapped" variant="gold" trailing="chevronRight" onPress={() => router.push('/wrapped' as never)} />
+        </Card>
+      ) : null}
 
       <Card style={styles.tutorCard} tone="outline">
         <View style={styles.tutorCopy}>

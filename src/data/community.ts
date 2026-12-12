@@ -22,6 +22,7 @@ import {
   type Unsubscribe,
 } from 'firebase/firestore';
 
+import { recordFeatureUse } from '@/data/feature-use';
 import { type Poll, type PollDef, pollOf } from '@/data/polls';
 import { isFriendsShell, PRIVATE_PART, splitFriendsPost, withPrivateWords } from '@/data/private-posts';
 import { auth, db } from '@/lib/firebase';
@@ -879,6 +880,7 @@ export async function createCommunityStory(body: string, media?: CommunityMedia,
     ...(background ? { bg: background } : {}),
     createdAt: serverTimestamp(),
   });
+  void recordFeatureUse('stories');
   return toStory(me.uid, ref.id, { username: me.username, media: uploaded, text: text || undefined, bg: background, createdAt: Date.now() });
 }
 

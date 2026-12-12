@@ -396,6 +396,14 @@ Stories live in `users/{uid}/stories` (rules already allow them; nothing to depl
 * "+" on your own ring always adds another story.
 * **Replies** (owner, 2026-10-31, like Instagram / WhatsApp status): a friend's story has a reply box and quick reactions (`STORY_REACTIONS`); the story waits while you type. A reply is a message in your private chat with them carrying `share: { kind: 'story', id, text, img | bg }` (`src/data/story-replies.ts`), drawn as "Replied to your story" with a thumbnail. Only friends (chats are between friends); no rules change.
 
+## Apex Wrapped and feature use (owner, 2026-12-12)
+
+"Apex Wrapped" is the learner's year as story pages at `/wrapped` (`src/app/wrapped.tsx`, hidden tab): lessons, questions and accuracy, longest streak, strongest area (and, privately, the weakest), league and battles, the five most-used features, "Not tried yet" with Try it buttons, and a share picture (`wrappedShareCard` in `src/data/wrapped-rules.ts`; never the weakest area or what is not tried yet). The Study page shows its card from Dec 16 to Jan 10 (`wrappedSeason`); Profile links to it all year. All numbers come from what the device already keeps: no extra Firebase reads.
+
+* **Feature use**: `src/data/feature-use-rules.ts` (pure: the catalogue `FEATURES`, `featureForRoute`, the tally) and `src/data/feature-use.ts` (store). `src/components/feature-use-watcher.tsx` in `_layout.tsx` counts the page opened, at most once per feature every 20 minutes; `sendStump` and `createCommunityStory` count stumps and stories. Each device keeps its own counts under `synced.featureUse` (`{ devices: { <deviceId>: { at, uses: { <feature>: { n, last } } } } }`, newest 5 devices), merged by taking each device's larger count, written at most every 10 minutes and when the web page is hidden.
+* **Before the tally**: `backfillCounts` fills in older use from the quiz history, completed lessons, battle XP keys, focus sessions and scheduled flashcards; the larger of tally and backfill counts. AI chats, groups and messages count only from the release.
+* Adding a page: give it a feature in `FEATURES` and `featureForRoute`, or it is not counted. Tests: `tests/feature-use.test.mjs`, `tests/wrapped.test.mjs`.
+
 ## Progress system
 
 GRATEAPEX has persistent progress using AsyncStorage.
