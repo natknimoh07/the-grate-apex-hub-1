@@ -64,3 +64,20 @@ test('a league row on the live route goes to grate-apex-live only', async () => 
   assert.equal(third.docs.has('leagueTables/2026-12-07_2'), false);
   assert.equal(third.docs.has('leagueEntries/u1'), false);
 });
+
+test('battles live in grate-apex-4 and move old records over once', () => {
+  const server = read('api/battle.mjs');
+  assert.match(server, /const battleAdmin = scheduledMockAdmin \?\? previousBattleAdmin;/);
+  assert.match(server, /firestoreStore\(battleDb, admin\.db, mirrorDb, previousDb\)/);
+  // A missing record is copied from the old project with a create-only write, never over newer data.
+  assert.match(server, /set\(withoutMirrorAt\(old\.data\(\)\), \{ exists: false \}\)/);
+  assert.match(server, /getMoved\(db, previousDb, `battleStats\/\$\{uid\}`\)/);
+  // grate-apex-4 waits for the daily reset instead of switching projects.
+  assert.match(server, /quotaError && battlesOnGrateApex4[\s\S]*?08:00 GMT/);
+  const app = read('src/data/battle-rooms.ts');
+  assert.match(app, /if \(grateApex4FirebaseConfigured\) \{\s*start\('grate-apex-4'\);/);
+  assert.match(app, /'grate-apex-4-client-token'/);
+  const rules = read('firestore.grate-apex-4.rules');
+  assert.match(rules, /match \/battleRooms\/\{id\} \{\s*allow read: if signedIn\(\) && request\.auth\.uid in resource\.data\.players;\s*allow write: if false;/);
+  assert.match(rules, /match \/scheduledMockAttempts\/\{mockId\}\/learners\/\{uid\} \{\s*allow read, write: if false;/);
+});
