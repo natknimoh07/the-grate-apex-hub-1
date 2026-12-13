@@ -123,7 +123,7 @@
   {
    "id": "hb2-physiology",
    "name": "Physiology",
-   "total": 3820,
+   "total": 3825,
    "topics": [
     {
      "id": "cardiovascular-physiology",
@@ -163,7 +163,7 @@
      "easy": 849,
      "medium": 0,
      "hard": 0,
-     "unrated": 118
+     "unrated": 123
     },
     {
      "id": "renal-physiology",
