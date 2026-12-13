@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { mergeLearningRoots, moveLearningToLive, saveAppLeagueRow } from '../api/_app-data.mjs';
+import { appLeagueEntry, LEAGUE_QUOTA_MESSAGE, mergeLearningRoots, moveLearningToLive, saveAppLeagueRow } from '../api/_app-data.mjs';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 
@@ -82,17 +82,61 @@ test('learning records, league tables and battles are not copied into the backup
   assert.doesNotMatch(leagues, /otherBackup/);
 });
 
-test('a league row on the live route goes to grate-apex-live only', async () => {
+test('leagues live in grate-apex-3: a row goes there even when the shared route says live', async () => {
   const live = fakeProject();
   const third = fakeProject({ 'systemStatus/database': { learningRoute: 'live', battleRoute: 'live', liveExhausted: false } });
   const result = await saveAppLeagueRow({
     liveAdmin: live, backupAdmin: third, uid: 'u1',
     body: { week: '2026-12-07', tier: 2, username: 'ama_k', weeklyXp: 40, league: { week: '2026-12-07', tier: 2, startXp: 100 } },
   });
-  assert.equal(result.route, 'live');
-  assert.equal(live.docs.has('leagueTables/2026-12-07_2'), true);
-  assert.equal(third.docs.has('leagueTables/2026-12-07_2'), false);
-  assert.equal(third.docs.has('leagueEntries/u1'), false);
+  assert.equal(result.route, 'grate-apex-3');
+  assert.equal(third.docs.get('leagueTables/2026-12-07_2').rows.u1.weeklyXp, 40);
+  assert.equal(third.docs.get('leagueEntries/u1').league.tier, 2);
+  assert.equal(live.docs.has('leagueTables/2026-12-07_2'), false, 'nothing is copied to grate-apex-live');
+  assert.equal(live.docs.has('leagueEntries/u1'), false);
+});
+
+test('a quota error on grate-apex-3 never moves leagues to another project', async () => {
+  const live = fakeProject();
+  const marker = { learningRoute: 'grate-apex-3', battleRoute: 'grate-apex-3', liveExhausted: true };
+  const third = fakeProject({ 'systemStatus/database': marker, __quota: ['read'] });
+  await assert.rejects(
+    saveAppLeagueRow({
+      liveAdmin: live, backupAdmin: third, uid: 'u1',
+      body: { week: '2026-12-14', tier: 3, username: 'ama_k', weeklyXp: 25, league: { week: '2026-12-14', tier: 3, startXp: 100 } },
+    }),
+    (error) => error.code === 'league-quota' && error.status === 503 && error.message === LEAGUE_QUOTA_MESSAGE && /08:00 GMT/.test(error.message),
+  );
+  assert.equal(live.docs.size, 0, 'nothing written to grate-apex-live');
+  third.quotaOn.clear();
+  assert.deepEqual(third.docs.get('systemStatus/database'), marker, 'the route marker is not changed');
+});
+
+test('the league lookup reads grate-apex-3 first, without the route marker', async () => {
+  const live = fakeProject({ 'leagueEntries/u1': { league: { week: '2026-12-07', tier: 2, startXp: 100 } } });
+  const third = fakeProject({ 'leagueEntries/u1': { league: { week: '2026-12-14', tier: 3, startXp: 120 } } });
+  const reads = [];
+  const doc = third.db.doc;
+  third.db.doc = (path) => { reads.push(path); return doc(path); };
+  const found = await appLeagueEntry({ mainAdmin: null, liveAdmin: live, backupAdmin: third, uid: 'u1' });
+  assert.equal(found.league.week, '2026-12-14');
+  assert.equal(found.route.learningRoute, 'grate-apex-3');
+  assert.equal(reads.includes('systemStatus/database'), false);
+});
+
+test('league table, settlement and app all stay on grate-apex-3', () => {
+  const table = read('api/league.mjs');
+  assert.match(table, /if \(appDataBackupAdmin\) \{\s*try \{\s*const kept = keptSecondaryRows\(LEAGUE_HOME, week, tier\);/);
+  assert.match(table, /if \(isQuotaError\(error\)\) return res\.status\(503\)\.json\(\{ error: LEAGUE_QUOTA_MESSAGE, code: 'league-quota' \}\);/);
+  const settle = read('api/leagues.mjs');
+  assert.match(settle, /const route = backupAdmin \? \{ learningRoute: 'grate-apex-3' \} : await appDataRoute/);
+  assert.match(settle, /const syncRoute = tertiaryAdmin \? \{ learningRoute: 'grate-apex-3' \} : await appDataRoute/);
+  const app = read('src/data/leagues.ts');
+  assert.doesNotMatch(app, /getLearningDataRoute|watchAppDataRoute|activateAppDataFailover/);
+  assert.match(app, /if \(shared === 'quota'\) throw new LeagueQuotaError\(\);/);
+  const routing = read('src/data/app-data-failover.ts');
+  assert.match(routing, /export async function activateLeagueFailover\(from: 'main' \| 'live'\) \{\s*if \(grateApex3FirebaseConfigured\) throw new LeagueQuotaError\(\);/);
+  assert.match(routing, /if \(!grateApex3FirebaseConfigured\) return getLearningDataRoute\(\);\s*[\s\S]*?return 'grate-apex-3';/);
 });
 
 test('battles live in grate-apex-4 and move old records over once', () => {
