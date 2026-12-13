@@ -67,7 +67,15 @@ const movedPaths = new Set();
  */
 async function moveFromPrevious(db, previousDb, path) {
   if (!previousDb || previousDb === db || movedPaths.has(path)) return false;
-  const old = await previousDb.doc(path).get().catch(() => null);
+  let old;
+  try {
+    old = await previousDb.doc(path).get();
+  } catch (error) {
+    // The old project couldn't be read (often its daily allowance). Never carry on as if the
+    // learner had nothing there: a fresh record in grate-apex-4 would hide the old one for good.
+    console.error(`Battle move of ${path} waits: the previous project could not be read:`, error);
+    throw new BattleError(503, 'Your battle record is still moving to the new battle database. Try again after 08:00 GMT.');
+  }
   if (movedPaths.size > 5000) movedPaths.clear();
   movedPaths.add(path);
   if (!old?.exists) return false;

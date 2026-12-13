@@ -72,6 +72,8 @@ test('battles live in grate-apex-4 and move old records over once', () => {
   // A missing record is copied from the old project with a create-only write, never over newer data.
   assert.match(server, /set\(withoutMirrorAt\(old\.data\(\)\), \{ exists: false \}\)/);
   assert.match(server, /getMoved\(db, previousDb, `battleStats\/\$\{uid\}`\)/);
+  // A failed read of the old project stops the request instead of starting an empty record.
+  assert.match(server, /old = await previousDb\.doc\(path\)\.get\(\);\s*\} catch \(error\) \{[\s\S]*?throw new BattleError\(503/);
   // grate-apex-4 waits for the daily reset instead of switching projects.
   assert.match(server, /quotaError && battlesOnGrateApex4[\s\S]*?08:00 GMT/);
   const app = read('src/data/battle-rooms.ts');
