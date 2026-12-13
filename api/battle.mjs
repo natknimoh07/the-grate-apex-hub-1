@@ -281,7 +281,13 @@ export default async function handler(req, res) {
       ? [...new Set(body.blockedIds.filter((id) => typeof id === 'string' && /^[A-Za-z0-9]{6,64}$/.test(id)))].slice(0, 200)
       : [];
     const profileRef = battleAdmin.db.doc(`battleProfiles/${uid}`);
-    const profile = await battleProfile(uid);
+    let profile;
+    try {
+      profile = await battleProfile(uid);
+    } catch (error) {
+      if (error instanceof BattleError) return res.status(error.status).json({ error: error.message });
+      throw error;
+    }
     const saved = profile.data?.() ?? {};
     const existing = Array.isArray(saved.blocked) ? saved.blocked.filter((id) => typeof id === 'string') : [];
     const blocked = [...new Set([...existing, ...incoming])].slice(0, 200);
@@ -299,7 +305,13 @@ export default async function handler(req, res) {
       ? [...new Set(body.blockedIds.filter((id) => typeof id === 'string' && /^[A-Za-z0-9]{6,64}$/.test(id)))].slice(0, 200)
       : [];
     const profileRef = battleAdmin.db.doc(`battleProfiles/${uid}`);
-    const profile = await battleProfile(uid);
+    let profile;
+    try {
+      profile = await battleProfile(uid);
+    } catch (error) {
+      if (error instanceof BattleError) return res.status(error.status).json({ error: error.message });
+      throw error;
+    }
     const profileData = { ...(profile.data?.() ?? {}), blocked, updatedAt: Date.now() };
     await profileRef.set(profileData);
     if (!battlesOnGrateApex4 && appDataBackupAdmin && battleAdmin !== appDataBackupAdmin) {
