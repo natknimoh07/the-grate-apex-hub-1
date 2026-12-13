@@ -1,3 +1,5 @@
+// Firestore rules for the Firebase project grate-apex-2: Live Quiz only.
+// Publish in grate-apex-2 → Firestore Database → Rules.
 rules_version = '2';
 
 service cloud.firestore {

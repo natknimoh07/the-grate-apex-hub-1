@@ -6,7 +6,7 @@ import { watchAppDataRoute } from '@/data/app-data-failover';
 import { activeLearningStorage, deleteLearningMirror, learningStorageCollection, learningStorageDoc, mirrorLearningRecords, retryLearningOperationOnQuota } from '@/data/learning-storage';
 
 // Starred questions: questions a learner saved to practise again. One document each,
-// progress/{uid}/starred/{questionId}, owner only (firestore.rules).
+// progress/{uid}/starred/{questionId}, owner only (firestore.grate-apex.rules).
 
 const EMPTY: ReadonlySet<string> = new Set();
 let current: Set<string> = new Set();

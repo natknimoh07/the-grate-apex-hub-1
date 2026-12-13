@@ -14,7 +14,7 @@ export const LESSON_COINS = 10;
 
 // ─── The coin log ──────────────────────────────────────────────────────
 // Every coin that comes in is written with an entry in users/{uid}/coinLog/{kind}_{ref},
-// in the same transaction. The rules (firestore.rules → coinLog) let the balance go up
+// in the same transaction. The rules (firestore.grate-apex.rules → coinLog) let the balance go up
 // only by a logged amount, once per entry, and only for something real: a lesson
 // completed (+10), an Apex Challenge played (+10), a topic finished (+5), a friend's
 // gift claimed, or a refund of an earlier payment. Spending writes a 'spend' entry, so

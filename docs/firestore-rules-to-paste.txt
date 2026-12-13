@@ -13,7 +13,7 @@
 //   - Study planner      → plans, timetable and goals saved to your account
 //   - Apex Coin gifts    → send coins to friends (coins only, never XP)
 //
-// The full rules file with these blocks already in place is firestore.rules in the repository.
+// The full rules file with these blocks already in place is firestore.grate-apex.rules in the repository.
 // ---------------------------------------------------------------------------
 
     // Quiz attempts (new app): one document per attempt, private to the owner.

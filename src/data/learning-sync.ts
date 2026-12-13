@@ -898,7 +898,7 @@ export async function uploadCloudXpEvents(uploads: readonly LedgerUpload[], stat
 
 // ─── Quiz attempts ───────────────────────────────────────────────────
 // One document per attempt at progress/{uid}/attempts/{attemptId}, private to
-// the learner (firestore.rules). `scores/{uid}` is only the public leaderboard
+// the learner (firestore.grate-apex.rules). `scores/{uid}` is only the public leaderboard
 // summary and never holds attempts.
 
 export async function loadCloudQuizAttempts(): Promise<CloudQuizAttempt[]> {
