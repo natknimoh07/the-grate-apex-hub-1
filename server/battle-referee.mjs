@@ -2,7 +2,7 @@
 // score: it sends each tap here, this marks it against answers only the server holds,
 // and writes the room that both players watch. So nobody can fake a score.
 //
-// Firestore (written only with the service account; firestore.rules lets the two
+// Firestore (written only with the service account; firestore.grate-apex.rules lets the two
 // players read their room and everyone signed in read battle records):
 //   battleRooms/{id}   the room: players, questions (no answers), both players' live
 //                      progress and score, the result (answers revealed once it is over)

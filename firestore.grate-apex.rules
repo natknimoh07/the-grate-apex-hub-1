@@ -1,4 +1,4 @@
-// Copy of the Firestore security rules deployed to the grate-apex project, as
+// Firestore rules for the main Firebase project grate-apex (accounts, social, learning). Copy of the rules deployed there, as
 // supplied by the owner on 2026-10-09. This repository has no firebase.json, so
 // nothing is deployed from here: changes are reviewed as diffs against this
 // file and deployed only with the owner's approval (the owner pastes the whole

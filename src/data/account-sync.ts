@@ -3,7 +3,7 @@
 // shown, lessons in progress, flashcard schedules and pre/post tests.
 //
 // They live on the learner's own private document, progress/{uid}, as
-// `synced.<name>` (owner-only in firestore.rules: no rules change needed). The
+// `synced.<name>` (owner-only in firestore.grate-apex.rules: no rules change needed). The
 // document is read once per sign-in (one read), and changes are written a few
 // seconds after they happen, each name replaced whole. Every module merges the
 // account's copy with its device copy when it loads, so nothing is lost when

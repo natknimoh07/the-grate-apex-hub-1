@@ -1,5 +1,5 @@
-// Apex Coins rules (firestore.rules → coinLog, coinsChangeOk), checked as signed-in learners on the
-// LOCAL emulators: start them with this repo's firestore.rules (auth 9099, firestore 8085), then
+// Apex Coins rules (firestore.grate-apex.rules → coinLog, coinsChangeOk), checked as signed-in learners on the
+// LOCAL emulators: start them with this repo's firestore.grate-apex.rules (auth 9099, firestore 8085), then
 // node tests/rules/coins.rules-test.mjs. Every line should say PASS (2026-10-25: 17 of 17).
 const PROJECT = 'grate-apex';
 const BASE = `http://127.0.0.1:8085/v1/projects/${PROJECT}/databases/(default)/documents`;

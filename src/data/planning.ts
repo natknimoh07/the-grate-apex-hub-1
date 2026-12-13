@@ -7,7 +7,7 @@ import { readLearningCache, writeLearningCache } from '@/data/learning-sync';
 //
 // Always kept on this device for the signed-in learner (account-scoped cache),
 // and synced to the account at users/{uid}/planner/{kind} = { items, updatedAt }
-// when the rules allow it (firestore.rules — an owner-only block). Until then,
+// when the rules allow it (firestore.grate-apex.rules — an owner-only block). Until then,
 // or offline, the device copy is used; nothing claims to have synced when it
 // didn't. Two devices editing the same list: the last save wins.
 

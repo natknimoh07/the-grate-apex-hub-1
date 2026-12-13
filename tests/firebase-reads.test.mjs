@@ -5,7 +5,7 @@
 //  - a group loads its NEWEST messages (limit() on an oldest-first order showed
 //    a busy group's first 300 messages forever);
 //  - the account doesn't rebuild on every presence write;
-//  - every collection the app uses has a rule in firestore.rules.
+//  - every collection the app uses has a rule in firestore.grate-apex.rules.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -115,7 +115,7 @@ function sources(dir) {
 }
 
 test('every collection the app uses has a rule', () => {
-  const rules = read('firestore.rules');
+  const rules = read('firestore.grate-apex.rules');
   const missing = [];
   for (const file of sources(join(ROOT, 'src'))) {
     for (const match of readFileSync(file, 'utf8').matchAll(/(?:collection|doc)\(db,\s*'([A-Za-z]+)'(?:,\s*[^,)]+,\s*'([A-Za-z]+)')?/g)) {

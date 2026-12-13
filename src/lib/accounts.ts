@@ -1,5 +1,5 @@
 // Accounts, usernames and class selection — written to match the deployed
-// Firestore rules exactly (firestore.rules), shared with the original app.
+// Firestore rules exactly (firestore.grate-apex.rules), shared with the original app.
 //
 // - users/{uid}: `username` (3–20 chars on create; changes need the 30-day
 //   limit, `usernameChangedAt: serverTimestamp()` and a usernames claim in the

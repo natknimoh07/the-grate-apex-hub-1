@@ -6,7 +6,7 @@ import { watchAppDataRoute } from '@/data/app-data-failover';
 import { activeLearningStorage, deleteLearningMirror, learningStorageCollection, learningStorageDoc, mirrorLearningRecords, retryLearningOperationOnQuota } from '@/data/learning-storage';
 
 // Personal notes on questions (a mnemonic, why you got it wrong). One document each,
-// progress/{uid}/notes/{questionId}, owner only (firestore.rules).
+// progress/{uid}/notes/{questionId}, owner only (firestore.grate-apex.rules).
 
 export const MAX_NOTE_LENGTH = 1000;
 

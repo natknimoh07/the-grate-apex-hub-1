@@ -2,7 +2,7 @@ import { LegalPage } from '@/components/legal-page';
 import { FULL_ACCOUNT_DELETION } from '@/lib/account';
 
 // GRATEAPEX privacy policy (public: /privacy). Keep it in step with what
-// the app actually stores — see firestore.rules, data/social.ts and lib/account.ts.
+// the app actually stores — see firestore.grate-apex.rules, data/social.ts and lib/account.ts.
 export default function PrivacyScreen() {
   return (
     <LegalPage

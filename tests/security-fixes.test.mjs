@@ -59,8 +59,8 @@ describe('bell notes and blocking', () => {
     assert.match(read('src/app/settings.tsx'), /<BlockedPeople \/>/);
   });
 
-  it('every rule the app now relies on is in firestore.rules', () => {
-    const rules = read('firestore.rules');
+  it('every rule the app now relies on is in firestore.grate-apex.rules', () => {
+    const rules = read('firestore.grate-apex.rules');
     for (const piece of ['match /blocks/{id}', 'match /private/{part}', 'function notificationOk', 'function blockedBy', 'function loginIsMine']) {
       assert.ok(rules.includes(piece), `${piece} is missing`);
     }

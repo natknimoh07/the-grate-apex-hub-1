@@ -1,5 +1,5 @@
-// Live league tables (firestore.rules → leagueTables, 2026-11-14), checked on the LOCAL
-// Firestore emulator only (port 8085, started with this repo's firestore.rules; it accepts
+// Live league tables (firestore.grate-apex.rules → leagueTables, 2026-11-14), checked on the LOCAL
+// Firestore emulator only (port 8085, started with this repo's firestore.grate-apex.rules; it accepts
 // unsigned sign-in tokens). Run: node tests/rules/league-tables.rules-test.mjs — every line
 // should say PASS.
 import { Buffer } from 'node:buffer';

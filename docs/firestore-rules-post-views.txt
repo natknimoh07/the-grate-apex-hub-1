@@ -15,7 +15,7 @@
 //
 // Until this is published, the app simply shows no view count.
 //
-// The full rules file with this block already in place is firestore.rules in the repository.
+// The full rules file with this block already in place is firestore.grate-apex.rules in the repository.
 // ---------------------------------------------------------------------------
 
     match /posts/{postId} {

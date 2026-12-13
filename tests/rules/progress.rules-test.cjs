@@ -2,14 +2,14 @@
 // firebase-tools). From tests/emulator, with @firebase/rules-unit-testing and
 // firebase installed in the folder named by DEPS:
 //   firebase emulators:exec --only firestore,auth --project demo-grateapex "node --test ../rules/progress.rules-test.cjs"
-// PROPOSED_RULES defaults to firestore.rules, BASELINE_RULES to the deployed copy.
+// PROPOSED_RULES defaults to firestore.grate-apex.rules, BASELINE_RULES to the deployed copy.
 const fs = require('node:fs');
 const path = require('node:path');
 const { createRequire } = require('node:module');
 const { after, before, beforeEach, describe, it } = require('node:test');
 
 const ROOT = path.resolve(process.cwd(), process.env.GRATEAPEX_ROOT || "../..");
-const PROPOSED = process.env.PROPOSED_RULES || path.join(ROOT, 'firestore.rules');
+const PROPOSED = process.env.PROPOSED_RULES || path.join(ROOT, 'firestore.grate-apex.rules');
 const BASELINE = process.env.BASELINE_RULES || path.join(ROOT, 'tests', 'emulator', 'deployed-2026-10-09.rules');
 
 const req = createRequire(path.join(process.env.DEPS, 'package.json'));

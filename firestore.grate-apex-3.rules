@@ -1,3 +1,5 @@
+// Firestore rules for the Firebase project grate-apex-3: learning and league fallback and the route marker.
+// Publish in grate-apex-3 → Firestore Database → Rules.
 rules_version = '2';
 
 service cloud.firestore {

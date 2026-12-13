@@ -25,7 +25,7 @@ GrAteApex 3. Devices listen to the shared route so they follow the same project.
 1. In Firebase Console, open the `grate-apex-3` project and confirm **Authentication**
    and the default **Cloud Firestore** database are enabled.
 2. In `grate-apex-live`, publish the updated
-   [`firestore.live-quiz.rules`](../firestore.live-quiz.rules) so its fallback learning data
+   [`firestore.grate-apex-live.rules`](../firestore.grate-apex-live.rules) so its fallback learning data
    (progress history, review schedule, notes, starred questions, and saved quizzes) is
    accessible only to the signed-in learner who owns it. This project also keeps its
    existing Live Quiz, league, and battle rules.
@@ -66,4 +66,4 @@ current league into the backup the app is reading now (`syncLeaguesToBackups`).
 - `src/lib/grate-apex-3-firebase.ts` — client Firebase app for the third project.
 - `src/data/app-data-failover.ts` — shared learning/battle route and sign-in.
 - `api/_app-data.mjs` — server-side route, league-row, and quota handling.
-- `firestore.live-quiz-backup.rules` — separate rules for the `grate-apex-2` Live Quiz standby.
+- `firestore.grate-apex-2.rules` — separate rules for the `grate-apex-2` Live Quiz standby.
