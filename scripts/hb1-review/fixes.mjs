@@ -29,6 +29,7 @@ export const FIXES = {
     { id: 'gbqkwd', q: 'Which equation describes a parabola that opens downwards with its vertex at (h, k), to the right of the y-axis and above the x-axis? (a, h and k are positive real numbers.)', why: 'referred to a graph that is not in the app' },
   ],
   biolchem: [
+    { id: 'bcel25', q: 'Boron compounds such as BF₃ are electron-deficient and reactive because a boron atom has', e: 'Boron has only three valence electrons, so in its compounds it ends up with six electrons around it, short of a full octet. It is electron-deficient, which makes its compounds reactive. (Five valence electrons is nitrogen; a full octet would make it stable.)', why: 'a learner reported the answer as wrong; the key (three valence electrons) is right, but “unstable” was vague and the explanation was one word, so the wording and explanation now say why' },
     { id: '1wx9b83', q: "In the lecture's chart of minerals and what they do, which mineral helps the body 'fight infection'?", why: 'referred to a diagram that is not in the app' },
     { id: '1tolkvt', q: "In the lecture's chart of minerals and what they do, which mineral helps to 'reduce blood pressure'?", why: 'referred to a diagram that is not in the app' },
     { id: '3aixvm', q: "In the lecture's chart of minerals and what they do, which mineral is linked to 'blood production and disease resistance'?", why: 'referred to a diagram that is not in the app' },
