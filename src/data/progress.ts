@@ -50,7 +50,7 @@ import {
 } from '@/data/learning/streak-rules';
 import { track } from '@/lib/analytics';
 import { db } from '@/lib/firebase';
-import { activateAppDataFailover, watchAppDataRoute } from '@/data/app-data-failover';
+import { activateLearningFailover, watchLearnerDataRoute } from '@/data/app-data-failover';
 import { isPrimaryFirestoreQuotaError } from '@/data/live-quiz';
 
 // XP, level, streak and completed lessons — persisted with AsyncStorage
@@ -531,7 +531,7 @@ export function watchCloudProgress(userId: string): () => void {
       (error) => {
         stopPrimaryProgress?.();
         stopPrimaryProgress = null;
-        if (isPrimaryFirestoreQuotaError(error)) void activateAppDataFailover('main').catch((fallbackError) => console.warn('Could not activate the learning-data backup:', fallbackError));
+        if (isPrimaryFirestoreQuotaError(error)) void activateLearningFailover('main').catch((fallbackError) => console.warn('Could not activate the learning-data backup:', fallbackError));
       } // offline or signed out: the sync on return still runs
     );
   };
@@ -566,11 +566,11 @@ export function watchCloudProgress(userId: string): () => void {
         });
       },
       (error) => {
-        if (isPrimaryFirestoreQuotaError(error)) void activateAppDataFailover('main').catch((fallbackError) => console.warn('Could not activate the learning-data backup:', fallbackError));
+        if (isPrimaryFirestoreQuotaError(error)) void activateLearningFailover('main').catch((fallbackError) => console.warn('Could not activate the learning-data backup:', fallbackError));
       }
     );
   };
-  const stopFailoverWatch = watchAppDataRoute(({ learningRoute }) => {
+  const stopFailoverWatch = watchLearnerDataRoute(({ learningRoute }) => {
     const active = learningRoute !== 'main';
     if (active !== fallbackActive) forgetCompletionsCache();
     fallbackActive = active;

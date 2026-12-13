@@ -2,7 +2,7 @@ import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from 'fi
 import { useEffect, useSyncExternalStore } from 'react';
 
 import { auth } from '@/lib/firebase';
-import { watchAppDataRoute } from '@/data/app-data-failover';
+import { watchLearnerDataRoute } from '@/data/app-data-failover';
 import { activeLearningStorage, deleteLearningMirror, learningStorageCollection, learningStorageDoc, mirrorLearningRecords, retryLearningOperationOnQuota } from '@/data/learning-storage';
 
 // Personal notes on questions (a mnemonic, why you got it wrong). One document each,
@@ -72,7 +72,7 @@ export function useQuestionNotes(): ReadonlyMap<string, string> {
     void ensureNotesLoaded();
     if (!watchingRoute) {
       watchingRoute = true;
-      watchAppDataRoute(() => {
+      watchLearnerDataRoute(() => {
         routeVersion += 1;
         loadedFor = null;
         void ensureNotesLoaded();

@@ -12,6 +12,18 @@ follow this route. Without `GRATE_APEX_4_SERVICE_ACCOUNT` on the server and the
 `grate-apex-3`). Publish [`firestore.grate-apex-4.rules`](../firestore.grate-apex-4.rules) as the
 Firestore rules of `grate-apex-4` so the battle pages can listen instead of asking the server.
 
+Learning has its own home in `grate-apex-live` since 2026-12-13 and no longer follows this
+route once a learner's records have moved. Each learner's records move once, the first time
+their app opens (`move-learning-to-live` in `api/battle.mjs`, `moveLearningToLive` in
+`api/_app-data.mjs`): notes, starred questions, quiz drafts, attempts, question attempts and
+learning events are copied create-only from `grate-apex-3`, then from main; the root record
+takes the furthest XP ledger, every finished lesson and the newest streak. Progress is kept in
+`learningMoves/{uid}` on `grate-apex-live` (no app access), so a move stopped by a quota error
+or the 6-second time limit continues next time. Nothing is deleted from the old projects. Until
+the move reports done, the learner's app keeps using the route below, so nobody starts from an
+empty record. After it, a quota error on `grate-apex-live` does not switch project: progress
+stays on the device and saves after 08:00 GMT. Leagues still follow the route below.
+
 `grate-apex-2` is intentionally absent from this route. It is only for Live Quiz.
 The third project does not hold account profiles, posts, chats, or other social data.
 

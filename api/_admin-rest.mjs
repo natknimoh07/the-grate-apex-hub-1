@@ -150,6 +150,26 @@ export function restAdmin(account = serviceAccount()) {
         return parts.length > 1 ? docRef(parts.slice(0, -1).join('/')) : null;
       },
       where: (field, op, value) => query(parts.length > 1 ? `${root}/${parts.slice(0, -1).join('/')}` : root, id, false, field, op, value),
+      /**
+       * Up to `max` documents of this collection, in pages of 300. Each comes with its raw
+       * Firestore `fields`, so a copy keeps timestamps as timestamps (learning move, 2026-12-13).
+       */
+      async list(max = 1000) {
+        const docs = [];
+        let pageToken;
+        do {
+          const params = new URLSearchParams({ pageSize: String(Math.min(300, max - docs.length)) });
+          if (pageToken) params.set('pageToken', pageToken);
+          const page = await call(`${docUrl(path)}?${params}`, { allow404: true });
+          for (const item of page?.documents ?? []) {
+            const fields = item.fields ?? {};
+            const itemPath = item.name.slice(root.length + 1);
+            docs.push({ id: itemPath.split('/').pop(), ref: docRef(itemPath), exists: true, fields, data: () => decode({ mapValue: { fields } }) });
+          }
+          pageToken = page?.nextPageToken;
+        } while (pageToken && docs.length < max);
+        return { docs };
+      },
     };
   }
 
@@ -194,7 +214,35 @@ export function restAdmin(account = serviceAccount()) {
     await call(docUrl(ref.path), { method: 'DELETE' });
   }
 
+  /**
+   * Creates the documents that do not exist yet, up to 500 a request, and leaves the ones that
+   * do. Each item is `{ path, fields }` (raw, from list()) or `{ path, data }`. Returns how many
+   * were created. A quota error throws (code RESOURCE_EXHAUSTED), so the caller can stop.
+   */
+  async function createMissing(items) {
+    let created = 0;
+    for (let i = 0; i < items.length; i += 500) {
+      const writes = items.slice(i, i + 500).map((item) => ({
+        update: { name: `${root}/${item.path}`, fields: item.fields ?? encode(item.data).mapValue.fields },
+        currentDocument: { exists: false },
+      }));
+      const result = await call(`${firestoreBase}/${root}:batchWrite`, { method: 'POST', body: { writes } });
+      for (const status of result.status ?? []) {
+        const code = Number(status?.code) || 0;
+        if (code === 0) created += 1;
+        else if (code === 6 || code === 9) continue; // already there
+        else {
+          const error = new Error(status?.message || `Copy failed (${code})`);
+          error.code = code === 8 ? 'RESOURCE_EXHAUSTED' : code;
+          throw error;
+        }
+      }
+    }
+    return created;
+  }
+
   const db = {
+    createMissing,
     doc: docRef,
     collection: collectionRef,
     collectionGroup: (id) => ({ where: (field, op, value) => query(root, id, true, field, op, value) }),
