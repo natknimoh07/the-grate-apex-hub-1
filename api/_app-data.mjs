@@ -7,7 +7,7 @@ const MAIN = 'main';
 const LIVE = 'live';
 const TERTIARY = 'grate-apex-3';
 
-const isQuotaError = (error) => /429|RESOURCE_EXHAUSTED|quota exceeded/i.test(String(error?.message ?? error));
+const isQuotaError = (error) => error?.code === 'RESOURCE_EXHAUSTED' || /429|RESOURCE_EXHAUSTED|quota exceeded/i.test(String(error?.message ?? error));
 
 function routeFromBackup(data) {
   if (!data || typeof data !== 'object') return null;
@@ -254,4 +254,175 @@ export async function saveAppLeagueRow({ liveAdmin, backupAdmin, uid, body }) {
 
 export function isAppDataQuotaError(error) {
   return isQuotaError(error);
+}
+
+// ─── Learning's own home: grate-apex-live (owner, 2026-12-13: "Start") ──────────────────────────
+// Learning stops following the shared route. Each learner's records move once, the first time
+// their app opens after this change, from where they are now (grate-apex-3's xpLedgers, then the
+// main project's progress) into grate-apex-live's xpLedgers. Nothing is deleted from the old
+// projects. Copies are create-only, so a move that stops half way (a quota error, the time limit)
+// picks up where it stopped. The learner's app keeps using the old place until the move reports
+// done, so nobody ever starts from an empty record because an old project could not be read.
+
+export const LEARNING_HOME_ROOT_FIELDS = ['xp', 'xpEvents', 'xpSeq', 'streak', 'lastActivityDate', 'streakFreezes', 'freezeWeeks', 'lostStreak', 'lessonProgress', 'reviewSchedule'];
+const LEARNING_MOVE_STREAK_FIELDS = ['streak', 'lastActivityDate', 'streakFreezes', 'freezeWeeks', 'lostStreak'];
+// The same limits the app reads with (src/data/learning-sync.ts), so nothing it shows is left out.
+export const LEARNING_MOVE_COLLECTIONS = [
+  ['notes', 2000],
+  ['starred', 2000],
+  ['quizDrafts', 300],
+  ['attempts', 2000],
+  ['questionAttempts', 5000],
+  ['learningEvents', 1500],
+];
+const MAX_MOVED_LESSONS = 2000;
+const LEARNING_MOVE_BUDGET_MS = 6000;
+export const LEARNING_MOVE_QUOTA_MESSAGE = "Your learning records are moving to their new home. Firebase's free allowance for today is used up, so the move finishes after 08:00 GMT. Your progress is safe meanwhile.";
+
+const finite = (value) => (typeof value === 'number' && Number.isFinite(value) ? value : Number(value) || 0);
+
+function movedLedger(data) {
+  if (!data || typeof data !== 'object') return null;
+  const xp = Math.max(0, Math.round(finite(data.xp)));
+  const xpSeq = Math.max(0, Math.round(finite(data.xpSeq)));
+  if (xp === 0 && xpSeq === 0) return null;
+  const xpEvents = data.xpEvents && typeof data.xpEvents === 'object' && !Array.isArray(data.xpEvents) ? data.xpEvents : {};
+  return { xp, xpSeq, xpEvents };
+}
+
+/** The furthest-along XP ledger wins, as the app's own upload does (higher sequence, then higher XP). */
+export function pickMovedLedger(ledgers) {
+  let best = null;
+  for (const ledger of ledgers.map(movedLedger)) {
+    if (!ledger) continue;
+    if (!best || ledger.xpSeq > best.xpSeq || (ledger.xpSeq === best.xpSeq && ledger.xp > best.xp)) best = ledger;
+  }
+  return best;
+}
+
+/** Every lesson finished anywhere, with the earliest time it was finished. */
+export function mergeMovedLessons(...maps) {
+  const merged = {};
+  for (const map of maps) {
+    if (!map || typeof map !== 'object' || Array.isArray(map)) continue;
+    for (const [lessonId, value] of Object.entries(map)) {
+      if (!lessonId || lessonId.length > 160) continue;
+      const at = typeof value === 'number' && Number.isFinite(value) && value > 0 ? Math.round(value) : null;
+      if (!(lessonId in merged)) merged[lessonId] = at;
+      else if (at !== null && (merged[lessonId] === null || at < merged[lessonId])) merged[lessonId] = at;
+    }
+  }
+  return Object.fromEntries(Object.entries(merged).slice(-MAX_MOVED_LESSONS));
+}
+
+/** The root record for grate-apex-live, from every place the learner's records are. */
+export function mergeLearningRoots({ live, sources, mainCompletions }) {
+  const roots = [live, ...sources].filter((item) => item && typeof item === 'object');
+  const merged = {};
+  const ledger = pickMovedLedger(roots);
+  if (ledger) Object.assign(merged, ledger);
+  // Streak and review plan: from the record that was studied most recently.
+  const dated = roots
+    .filter((item) => typeof item.lastActivityDate === 'string')
+    .sort((a, b) => b.lastActivityDate.localeCompare(a.lastActivityDate));
+  const streakFrom = dated[0] ?? roots[0];
+  if (streakFrom) {
+    for (const field of LEARNING_MOVE_STREAK_FIELDS) if (streakFrom[field] !== undefined) merged[field] = streakFrom[field];
+  }
+  const review = [streakFrom, ...roots].find((item) => Array.isArray(item?.reviewSchedule));
+  if (review) merged.reviewSchedule = review.reviewSchedule.slice(0, 2000);
+  const lessons = mergeMovedLessons(...roots.map((item) => item.lessonProgress), mainCompletions);
+  if (Object.keys(lessons).length) merged.lessonProgress = lessons;
+  return merged;
+}
+
+function learningMoveError(error) {
+  const quota = isQuotaError(error);
+  const problem = new LiveQuizError(503, quota ? LEARNING_MOVE_QUOTA_MESSAGE : 'Your learning records could not be moved just now. Your progress is safe; the app tries again later.');
+  problem.code = quota ? 'learning-move-quota' : 'learning-move-failed';
+  return problem;
+}
+
+const pendingMoves = new Map(); // uid → promise, so two calls from one learner don't copy twice
+
+/**
+ * Moves one learner's learning records into grate-apex-live. Returns { moved: true } once done,
+ * { moved: false, more: true } when the time ran out part way (call again), or throws a 503
+ * when an old project can't be read or a quota is used up (the app keeps the old place).
+ */
+export function moveLearningToLive(options) {
+  const key = options.uid;
+  if (pendingMoves.has(key)) return pendingMoves.get(key);
+  const run = runLearningMove(options).finally(() => pendingMoves.delete(key));
+  pendingMoves.set(key, run);
+  return run;
+}
+
+async function runLearningMove({ mainAdmin, liveAdmin, backupAdmin, uid, now = Date.now, budgetMs = LEARNING_MOVE_BUDGET_MS }) {
+  if (!liveAdmin) return { moved: false, reason: 'not-configured' };
+  const started = now();
+  const markerRef = liveAdmin.db.doc(`learningMoves/${uid}`);
+  let marker;
+  try {
+    const snap = await markerRef.get();
+    marker = snap.exists ? snap.data() ?? {} : {};
+  } catch (error) {
+    throw learningMoveError(error);
+  }
+  if (typeof marker.movedAt === 'number') return { moved: true };
+  const done = new Set(Array.isArray(marker.done) ? marker.done.filter((item) => typeof item === 'string') : []);
+
+  // Newest place first: create-only copies keep the first one written.
+  const sources = [
+    ...(backupAdmin ? [{ name: TERTIARY, admin: backupAdmin, root: `xpLedgers/${uid}` }] : []),
+    ...(mainAdmin ? [{ name: MAIN, admin: mainAdmin, root: `progress/${uid}` }] : []),
+  ];
+
+  try {
+    for (const source of sources) {
+      for (const [name, max] of LEARNING_MOVE_COLLECTIONS) {
+        const step = `${source.name}:${name}`;
+        if (done.has(step)) continue;
+        if (now() - started > budgetMs) {
+          await markerRef.set({ done: [...done], startedAt: marker.startedAt ?? started, updatedAt: now() });
+          return { moved: false, more: true };
+        }
+        const { docs } = await source.admin.db.collection(`${source.root}/${name}`).list(max);
+        if (docs.length) {
+          await liveAdmin.db.createMissing(docs.map((item) => ({ path: `xpLedgers/${uid}/${name}/${item.id}`, ...(item.fields ? { fields: item.fields } : { data: item.data() }) })));
+        }
+        done.add(step);
+      }
+    }
+
+    // The root record last, read now so it holds what the learner did while the copies ran.
+    const liveRootRef = liveAdmin.db.doc(`xpLedgers/${uid}`);
+    const [liveRoot, ...sourceRoots] = await Promise.all([liveRootRef.get(), ...sources.map((source) => source.admin.db.doc(source.root).get())]);
+    let mainCompletions = null;
+    const main = sources.find((source) => source.name === MAIN);
+    if (main) {
+      const { docs } = await main.admin.db.collection(`${main.root}/completions`).list(MAX_MOVED_LESSONS);
+      mainCompletions = Object.fromEntries(docs.map((item) => [item.id, finite(item.data()?.completedAt) || null]));
+    }
+    const merged = mergeLearningRoots({
+      live: liveRoot.exists ? liveRoot.data() : null,
+      sources: sourceRoots.map((snap) => (snap.exists ? snap.data() : null)),
+      mainCompletions,
+    });
+    if (Object.keys(merged).length) {
+      const kept = liveRoot.exists ? Object.fromEntries(Object.entries(liveRoot.data() ?? {}).filter(([field]) => LEARNING_HOME_ROOT_FIELDS.includes(field))) : {};
+      await liveRootRef.set({ ...kept, ...merged, updatedAt: now() }, liveRoot.exists && liveRoot.updateTime ? { updateTime: liveRoot.updateTime } : { exists: false });
+    }
+    await markerRef.set({ done: [...done], startedAt: marker.startedAt ?? started, movedAt: now(), from: sources.map((source) => source.name) });
+    return { moved: true };
+  } catch (error) {
+    // Keep what was finished, so the next try doesn't copy it again.
+    await markerRef.set({ done: [...done], startedAt: marker.startedAt ?? started, updatedAt: now() }).catch(() => {});
+    if (error?.code === 9) {
+      const retry = new LiveQuizError(503, 'Your learning records changed while they were moving. The app tries again in a moment.');
+      retry.code = 'learning-move-failed';
+      throw retry;
+    }
+    throw learningMoveError(error);
+  }
 }

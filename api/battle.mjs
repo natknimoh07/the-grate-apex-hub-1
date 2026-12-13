@@ -15,7 +15,7 @@ import { BattleError, handleBattle } from '../server/battle-referee.mjs';
 import { restAdmin } from './_admin-rest.mjs';
 import { serviceAccount } from './_admin.mjs';
 import { handleLiveQuiz } from './_live-quiz.mjs';
-import { activateAppDataFallback, appDataRoute, appLeagueEntry, saveAppLeagueRow } from './_app-data.mjs';
+import { activateAppDataFallback, appDataRoute, appLeagueEntry, moveLearningToLive, saveAppLeagueRow } from './_app-data.mjs';
 import { handleScheduledMock } from './_scheduled-mock.mjs';
 
 const banks = new Map(); // course -> { at, bank }
@@ -240,6 +240,18 @@ export default async function handler(req, res) {
       if (error instanceof BattleError) return res.status(error.status).json({ error: error.message });
       const status = Number(error?.status) || 503;
       return res.status(status).json({ error: String(error?.message ?? 'The app-data backup could not be activated.') });
+    }
+  }
+
+  // Learning's own home (owner, 2026-12-13): the learner's records move into grate-apex-live
+  // once, the first time their app opens. The app keeps the old place until this says done.
+  if (body.action === 'move-learning-to-live') {
+    try {
+      const result = await moveLearningToLive({ mainAdmin: admin, liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin, uid });
+      return res.status(200).json(result);
+    } catch (error) {
+      if (error?.code !== 'learning-move-quota') console.error('Learning move failed:', error);
+      return res.status(Number(error?.status) || 503).json({ error: String(error?.message ?? 'Your learning records could not be moved just now.'), code: error?.code ?? 'learning-move-failed' });
     }
   }
 

@@ -2,7 +2,7 @@ import { deleteDoc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore'
 import { useEffect, useSyncExternalStore } from 'react';
 
 import { auth } from '@/lib/firebase';
-import { watchAppDataRoute } from '@/data/app-data-failover';
+import { watchLearnerDataRoute } from '@/data/app-data-failover';
 import { activeLearningStorage, deleteLearningMirror, learningStorageCollection, learningStorageDoc, mirrorLearningRecords, retryLearningOperationOnQuota } from '@/data/learning-storage';
 
 // Starred questions: questions a learner saved to practise again. One document each,
@@ -68,7 +68,7 @@ export function useStarredIds(): ReadonlySet<string> {
     void ensureStarredLoaded();
     if (!watchingRoute) {
       watchingRoute = true;
-      watchAppDataRoute(() => {
+      watchLearnerDataRoute(() => {
         routeVersion += 1;
         loadedFor = null;
         void ensureStarredLoaded();
