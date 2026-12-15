@@ -12,7 +12,7 @@ import { adminToken, serviceAccount } from './_admin.mjs';
 import { restAdmin } from './_admin-rest.mjs';
 import { firestore, tierTable } from './_league-store.mjs';
 import { leagueWeek } from './_push-logic.mjs';
-import { activateAppDataFallback, appDataRoute } from './_app-data.mjs';
+import { activateAppDataFallback, appDataRoute, LEAGUE_HOME, LEAGUE_QUOTA_MESSAGE } from './_app-data.mjs';
 
 const PROJECT = 'grate-apex';
 const liveAccount = serviceAccount('LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT');
@@ -81,6 +81,22 @@ export default async function handler(req, res) {
   const tier = Number(req.query?.tier);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(week) || !Number.isInteger(tier) || tier < 0 || tier > 9) return res.status(400).json({ error: 'Bad league.' });
 
+  // Leagues live in grate-apex-3 (owner, 2026-12-13, plan step 5): the table is read there and
+  // nowhere else, and a quota error never moves leagues to another project. The app keeps showing
+  // the table it has and its own XP until the free allowance resets at 08:00 GMT.
+  if (appDataBackupAdmin) {
+    try {
+      const kept = keptSecondaryRows(LEAGUE_HOME, week, tier);
+      const rows = await kept.rows;
+      return res.status(200).json({ week, tier, at: kept.at, rows, source: LEAGUE_HOME });
+    } catch (error) {
+      if (isQuotaError(error)) return res.status(503).json({ error: LEAGUE_QUOTA_MESSAGE, code: 'league-quota' });
+      console.error('League table on grate-apex-3 failed:', error);
+      return res.status(502).json({ error: 'The league could not be read.', code: 'backup-unavailable' });
+    }
+  }
+
+  // Without a grate-apex-3 account (a test or local setup) the older shared route still decides.
   let route = await appDataRoute({ liveAdmin, backupAdmin: appDataBackupAdmin });
   if (route.learningRoute !== 'main') {
     try {

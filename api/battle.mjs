@@ -261,7 +261,7 @@ export default async function handler(req, res) {
       return res.status(200).json(result);
     } catch (error) {
       const status = Number(error?.status) || 503;
-      return res.status(status).json({ error: String(error?.message ?? 'The league row could not be saved.') });
+      return res.status(status).json({ error: String(error?.message ?? 'The league row could not be saved.'), ...(error?.code === 'league-quota' ? { code: 'league-quota' } : {}) });
     }
   }
 

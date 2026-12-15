@@ -188,7 +188,8 @@ async function writeLeagueRow(admin, uid, input) {
  * real league it simply could not see.
  */
 export async function appLeagueEntry({ mainAdmin, liveAdmin, backupAdmin, uid }) {
-  const route = await appDataRoute({ liveAdmin, backupAdmin });
+  // grate-apex-3 is the league home (2026-12-13), so its copy is read first without the route marker.
+  const route = backupAdmin ? { learningRoute: TERTIARY } : await appDataRoute({ liveAdmin, backupAdmin });
   const backups = route.learningRoute === TERTIARY ? [backupAdmin, liveAdmin] : [liveAdmin, backupAdmin];
   let best = null;
   let main = null;
@@ -221,11 +222,21 @@ export async function saveAppLeagueRow({ liveAdmin, backupAdmin, uid, body }) {
     || !/^[a-z0-9_]{3,20}$/.test(username) || !Number.isFinite(weeklyXp) || weeklyXp < 0 || weeklyXp > 1_000_000) {
     throw new LiveQuizError(400, 'The league row is not valid.');
   }
-  const route = await appDataRoute({ liveAdmin, backupAdmin });
-  if (route.learningRoute === TERTIARY) {
-    await writeLeagueRow(backupAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+  // Leagues live in grate-apex-3 (owner, 2026-12-13, plan step 5): every row goes there and the
+  // route is never switched. When its free allowance is used up the app keeps the figure and saves
+  // it again after 08:00 GMT.
+  if (backupAdmin) {
+    try {
+      await writeLeagueRow(backupAdmin, uid, { week, tier, username, weeklyXp, league: body.league });
+    } catch (error) {
+      if (isQuotaError(error)) throw leagueQuotaError();
+      throw error;
+    }
     return { saved: true, route: TERTIARY };
   }
+
+  // Without a grate-apex-3 account (a test or local setup) the older shared route still decides.
+  const route = await appDataRoute({ liveAdmin, backupAdmin });
 
   // The row goes only to the project the app is using now; it is no longer copied into
   // grate-apex-3 as well (owner, 2026-12-12).
@@ -250,6 +261,15 @@ export async function saveAppLeagueRow({ liveAdmin, backupAdmin, uid, body }) {
     return { saved: true, route: TERTIARY };
   }
   return { saved: true, route: route.learningRoute };
+}
+
+export const LEAGUE_HOME = TERTIARY;
+export const LEAGUE_QUOTA_MESSAGE = "Leagues have used today's free Firebase allowance. Your XP still counts, and the table updates again after 08:00 GMT.";
+
+export function leagueQuotaError() {
+  const problem = new LiveQuizError(503, LEAGUE_QUOTA_MESSAGE);
+  problem.code = 'league-quota';
+  return problem;
 }
 
 export function isAppDataQuotaError(error) {
