@@ -1,4 +1,5 @@
-// Firestore rules for the Firebase project grate-apex-3: learning and league fallback and the route marker.
+// Firestore rules for the Firebase project grate-apex-3: leagues' home (leagueEntries, leagueTables), the
+// shared route marker, and learning for learners whose records haven't moved to grate-apex-live yet.
 // Publish in grate-apex-3 → Firestore Database → Rules.
 rules_version = '2';
 

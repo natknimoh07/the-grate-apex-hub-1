@@ -4,6 +4,9 @@ const schedules = {
   'commskills-2026-12-09': { opensAt: Date.UTC(2026, 11, 9, 18, 29), closesAt: Date.UTC(2026, 11, 9, 23, 59), seconds: 60 * 60 },
 };
 
+/** Every scheduled mock's id, so account deletion can remove a learner's attempts (tidy-up, 2026-12-16). */
+export const SCHEDULED_MOCK_IDS = Object.keys(schedules);
+
 const validStatuses = new Set(['started', 'submitted']);
 
 function validAttempt(attempt, mockId) {
