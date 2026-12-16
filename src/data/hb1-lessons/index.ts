@@ -110,6 +110,7 @@ import { cellstructMembrane } from '@/data/hb1-lessons/cellstruct-membrane';
 import { biolchemElements } from '@/data/hb1-lessons/biolchem-elements';
 import { biolchemEvolution } from '@/data/hb1-lessons/biolchem-evolution';
 import { biolchemAtoms } from '@/data/hb1-lessons/biolchem-atoms';
+import { biolchemThermodynamics } from '@/data/hb1-lessons/biolchem-thermodynamics';
 import { biolchemBonds } from '@/data/hb1-lessons/biolchem-bonds';
 import { biolchemCarbohydrates } from '@/data/hb1-lessons/biolchem-carbohydrates';
 import { biolchemNucleic } from '@/data/hb1-lessons/biolchem-nucleic';
@@ -211,7 +212,7 @@ export const HB1_LOCAL_LESSONS: Hb1Lesson[] = [
   entomologyIntroduction, entomologyMosquitoes, entomologyAnophelineCulicine, entomologyLiceBedbugs, entomologySandfliesScabies, entomologyTsetseMidges, entomologyTicks, entomologyCockroaches, entomologyMyiasis, entomologyCollecting,
   entomologyVectorControl, entomologyFleas, entomologyBlackflies, entomologyHarm,
   cellstructMicroscopy, cellstructTechniques, cellstructCell, cellstructOrganelles, cellstructMembrane,
-  biolchemElements, biolchemEvolution, biolchemAtoms, biolchemBonds, biolchemCarbohydrates, biolchemNucleic, biolchemProteins, biolchemEnzymes, biolchemPathways, biolchemLipids,
+  biolchemElements, biolchemEvolution, biolchemAtoms, biolchemThermodynamics, biolchemBonds, biolchemCarbohydrates, biolchemNucleic, biolchemProteins, biolchemEnzymes, biolchemPathways, biolchemLipids,
 
   medgenHistory, medgenCell, medgenChromosomes, medgenCellCycle, medgenMendel, medgenProbability, medgenSex, medgenMolecular, medgenBacterial, medgenRegulation,
 

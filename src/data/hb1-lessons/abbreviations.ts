@@ -278,6 +278,7 @@ export const COURSE_ABBREVIATIONS: Record<string, Meanings> = {
     VSEPR: 'valence shell electron pair repulsion',
     PH: 'pleckstrin homology, a protein domain',
     TBA: 'thiobarbituric acid',
+    MgATP: 'the magnesium–ATP complex',
   },
   cellstruct: {
     Pi: 'inorganic phosphate',

@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-12-biolchem-thermodynamics",
+      "date": "2026-12-12",
+      "title": "New Biological Chemistry lesson",
+      "points": [
+        "Thermodynamics and Reaction Kinetics: energy, entropy, free energy, ATP, rate laws, half-life and carbon dating.",
+        "It comes with a 42-question quiz for practice."
+      ]
+    },
+    {
       "id": "2026-12-12-reported-fixes",
       "date": "2026-12-12",
       "title": "Fixes from your reports",
@@ -9,6 +18,15 @@
         "Typed answers that are a symbol, like ^ or $, are now marked right.",
         "Corrected answer keys in Organic Chemistry, Cell Structure, Communication Skills and Biochemistry.",
         "A page that fails on a weak connection now says so and lets you try again."
+      ]
+    },
+    {
+      "id": "2026-12-09-digestive-renal-past-questions",
+      "date": "2026-12-09",
+      "title": "More Digestive and Renal questions",
+      "points": [
+        "56 new questions are available in Physiology past questions, topic practice and Apex High Yield.",
+        "A few faulty questions include a note with the corrected answer."
       ]
     },
     {

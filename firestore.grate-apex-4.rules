@@ -1,0 +1,56 @@
+// Grate Apex 4 — scheduled mock exams.
+//
+// Client sign-in is minted by /api/battle only after the learner's main Grate Apex
+// token is verified. Mock writes and answer-key access stay on the Vercel server,
+// using GRATE_APEX_4_SERVICE_ACCOUNT. Firebase Admin requests bypass these rules.
+//
+// Data layout:
+//   scheduledMocks/{mockId}                         public schedule/metadata
+//   scheduledMocks/{mockId}/questions/{questionId} prompt and options only
+//   scheduledMockKeys/{mockId}                      private correct answers
+//   scheduledMockAttempts/{mockId}/learners/{uid}    that learner's attempt
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function publishedMock(mockId) {
+      return exists(/databases/$(database)/documents/scheduledMocks/$(mockId))
+        && get(/databases/$(database)/documents/scheduledMocks/$(mockId)).data.published == true;
+    }
+
+    // Learners can see only published mock metadata. Schedule changes are made
+    // through the trusted server or Firebase console, never from the app.
+    match /scheduledMocks/{mockId} {
+      allow get, list: if signedIn() && resource.data.published == true;
+      allow create, update, delete: if false;
+
+      // These documents contain question text/options only. Keep answer fields
+      // in scheduledMockKeys, which is inaccessible to client SDKs.
+      match /questions/{questionId} {
+        allow get, list: if signedIn()
+          && publishedMock(mockId)
+          && !resource.data.keys().hasAny(['answer', 'answerIndex', 'correctAnswer', 'correctOption']);
+        allow create, update, delete: if false;
+      }
+    }
+
+    // Correct answers are server-only, including to signed-in learners.
+    match /scheduledMockKeys/{mockId} {
+      allow read, write: if false;
+    }
+
+    // A learner can read their own attempt. Claiming, saving, and submitting
+    // attempts go through the trusted server so one-attempt rules and scores
+    // cannot be changed by editing a client request.
+    match /scheduledMockAttempts/{mockId}/learners/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+      allow create, update, delete: if false;
+    }
+
+    // Anything not explicitly listed above is denied by default.
+  }
+}

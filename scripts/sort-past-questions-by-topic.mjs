@@ -83,6 +83,7 @@ const PAPER_TOPICS = {
   'hb2-physiology': {
     'CVS & Respiratory': ['cardiovascular-physiology', 'respiratory-physiology', 'blood'],
     'Cardiovascular Physiology': ['cardiovascular-physiology'],
+    'Digestive, Renal and Respiratory Physiology': ['gastrointestinal-physiology', 'renal-physiology', 'respiratory-physiology'],
   },
   'hb2-anatomy': {
     'Anatomy Part 1 · Single-answer': ['embryology'],
