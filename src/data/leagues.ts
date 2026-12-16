@@ -29,22 +29,26 @@ import { getLeagueOutcome, type LeagueOutcome } from '@/data/ranks';
 import { auth, db } from '@/lib/firebase';
 import { API_BASE } from '@/lib/live-site';
 import { getProgressSnapshot, waitForProgressSync } from '@/data/progress';
-import { activateAppDataFailover, ensureAppDataSignIn, fetchAppLeagueEntry, getLearningDataRoute, saveAppLeagueFallbackRow, watchAppDataRoute } from '@/data/app-data-failover';
+import { activateLeagueFailover, ensureAppDataSignIn, LEAGUE_QUOTA_MESSAGE, LeagueQuotaError, fetchAppLeagueEntry, getLeagueDataRoute, saveAppLeagueFallbackRow, watchLeagueDataRoute } from '@/data/app-data-failover';
 import { isPrimaryFirestoreQuotaError } from '@/data/live-quiz';
 import { liveQuizDb } from '@/lib/live-quiz-firebase';
 import { grateApex3Db } from '@/lib/grate-apex-3-firebase';
 
+// Each league's badge in the app is a drawing of the real stone or metal (components/
+// league-gem.tsx; owner, 2026-12-12: "not heart colours"). `emoji` is only for plain text
+// (notifications, shared messages), so the gem leagues use the gem, never a heart;
+// `color` is the stone's own colour, used behind the badge.
 export const LEAGUE_TIERS = [
-  { name: 'Bronze', emoji: '🥉', color: '#C07A3C' },
-  { name: 'Silver', emoji: '🥈', color: '#9AA5B8' },
-  { name: 'Gold', emoji: '🥇', color: '#E8B21E' },
-  { name: 'Sapphire', emoji: '💙', color: '#3B6FE0' },
-  { name: 'Ruby', emoji: '❤️', color: '#D63A4A' },
-  { name: 'Emerald', emoji: '💚', color: '#1EA672' },
-  { name: 'Amethyst', emoji: '💜', color: '#8B5CF6' },
-  { name: 'Pearl', emoji: '🤍', color: '#C8C2D8' },
-  { name: 'Obsidian', emoji: '🖤', color: '#3A3A44' },
-  { name: 'Diamond', emoji: '💎', color: '#4FD1E8' },
+  { name: 'Bronze', emoji: '🥉', color: '#B8733C' },
+  { name: 'Silver', emoji: '🥈', color: '#AEB8C9' },
+  { name: 'Gold', emoji: '🥇', color: '#E2AA12' },
+  { name: 'Sapphire', emoji: '💎', color: '#1550C8' },
+  { name: 'Ruby', emoji: '💎', color: '#C8103E' },
+  { name: 'Emerald', emoji: '💎', color: '#0F9A5E' },
+  { name: 'Amethyst', emoji: '💎', color: '#8352D6' },
+  { name: 'Pearl', emoji: '🦪', color: '#D9CFE0' },
+  { name: 'Obsidian', emoji: '🌑', color: '#2A2A36' },
+  { name: 'Diamond', emoji: '💎', color: '#7FD3EA' },
 ] as const;
 
 /**
@@ -124,7 +128,7 @@ export function watchLeagueTable(week: string, tier: number, onRows: (rows: Leag
   const me = auth.currentUser?.uid ?? '';
   let stopTable: Unsubscribe | null = null;
   let currentRoute: string | null = null;
-  const stopMode = watchAppDataRoute(({ learningRoute }) => {
+  const stopMode = watchLeagueDataRoute(({ learningRoute }) => {
     if (currentRoute === learningRoute) return;
     currentRoute = learningRoute;
     stopTable?.();
@@ -135,7 +139,7 @@ export function watchLeagueTable(week: string, tier: number, onRows: (rows: Leag
         (snap) => onRows(tableRows(snap.data(), me)),
         (error) => {
           if (isPrimaryFirestoreQuotaError(error)) {
-            void activateAppDataFailover(learningRoute === 'main' ? 'main' : 'live').catch((fallbackError) => onError?.(fallbackError));
+            void activateLeagueFailover(learningRoute === 'main' ? 'main' : 'live').catch((fallbackError) => onError?.(fallbackError));
           } else onError?.(error);
         }
       );
@@ -166,7 +170,7 @@ async function saveMyTableRow(uid: string, week: string, tier: number, weeklyXp:
   if (mark === lastRowWrite) return;
   lastRowWrite = mark;
   try {
-    if (await getLearningDataRoute().catch(() => 'main' as const) !== 'main') {
+    if (await getLeagueDataRoute().catch(() => 'main' as const) !== 'main') {
       await saveAppLeagueFallbackRow({ week, tier: clampTier(tier), username, weeklyXp, league: league as unknown as Record<string, unknown> });
     } else {
       // Only the main project gets the row: it is no longer copied into the backups (owner, 2026-12-12).
@@ -175,7 +179,7 @@ async function saveMyTableRow(uid: string, week: string, tier: number, weeklyXp:
   } catch (error) {
     if (isPrimaryFirestoreQuotaError(error)) {
       try {
-        await activateAppDataFailover('main');
+        await activateLeagueFailover('main');
         await saveAppLeagueFallbackRow({ week, tier: clampTier(tier), username, weeklyXp, league: league as unknown as Record<string, unknown> });
         return;
       } catch (fallbackError) {
@@ -216,10 +220,11 @@ async function lifetimeXp(uids: readonly string[]) {
 async function tierRows(week: string, tier: number, me: string, finished = false): Promise<LeagueRow[]> {
   const shared = await serverTierRows(week, tier, me);
   if (shared === 'failed') throw new Error(LEAGUE_BUSY);
+  if (shared === 'quota') throw new LeagueQuotaError();
   if (shared) return shared;
   // On a backup route the main project's copy of the league is out of date, and reading it whole
   // only spends main's reads: wait for the server instead.
-  if (await getLearningDataRoute().catch(() => 'main' as const) !== 'main') throw new Error(LEAGUE_BUSY);
+  if (await getLeagueDataRoute().catch(() => 'main' as const) !== 'main') throw new Error(LEAGUE_BUSY);
   const [current, moved] = await Promise.all([
     getDocs(query(collection(db, 'users'), where('league.week', '==', week), where('league.tier', '==', tier), limit(200))).catch(() => null),
     getDocs(query(collection(db, 'users'), where('league.prev.week', '==', week), where('league.prev.tier', '==', tier), limit(200))).catch(() => null),
@@ -254,7 +259,7 @@ async function tierRows(week: string, tier: number, me: string, finished = false
  * the tier and keeps it a few minutes: a handful of reads instead of hundreds per learner.
  * Null when it cannot be reached (a local preview, or not set up): then the app reads Firebase.
  */
-async function serverTierRows(week: string, tier: number, me: string): Promise<LeagueRow[] | null | 'failed'> {
+async function serverTierRows(week: string, tier: number, me: string): Promise<LeagueRow[] | null | 'failed' | 'quota'> {
   try {
     const token = await auth.currentUser?.getIdToken();
     if (!token) return null;
@@ -264,6 +269,8 @@ async function serverTierRows(week: string, tier: number, me: string): Promise<L
     if (!response.ok) {
       const body = await response.json().catch(() => null) as { code?: unknown } | null;
       if (body?.code === 'not-configured') return null;
+      // grate-apex-3, the league home, has used today's free allowance: the card says when it returns.
+      if (body?.code === 'league-quota') return 'quota';
       // The server answered but could not read the table (2026-12-12: a backup out of its daily reads).
       // Reading the whole tier from the app then cost hundreds of reads per learner per look on the
       // main project, which kept it out of reads too. The card says it will try again instead.
@@ -303,7 +310,7 @@ const LEAGUE_CHECKING = 'Checking which league you are in. This takes a moment a
  */
 export function leagueNotice(problem: unknown): string {
   const message = problem instanceof Error ? problem.message : typeof problem === 'string' ? problem : '';
-  if (message === LEAGUE_CHECKING || message === LEAGUE_BUSY) return message;
+  if (message === LEAGUE_CHECKING || message === LEAGUE_BUSY || message === LEAGUE_QUOTA_MESSAGE) return message;
   if (/sign in/i.test(message)) return 'Sign in again to see your league.';
   if (/offline|network|failed to fetch|no connection|internet/i.test(message)) return 'No connection right now. Your league is saved and will update when you are back online.';
   return 'The league table could not be refreshed just now. Your place and XP are saved; it will try again by itself.';
@@ -354,7 +361,7 @@ export async function loadLeague(options: { fresh?: boolean } = {}): Promise<Lea
   await auth.authStateReady();
   const uid = auth.currentUser?.uid ?? '';
   const week = weekKey();
-  if (await getLearningDataRoute().catch(() => 'main' as const) !== 'main') lastLeague = null;
+  if (await getLeagueDataRoute().catch(() => 'main' as const) !== 'main') lastLeague = null;
   if (!options.fresh && lastLeague && lastLeague.uid === uid && lastLeague.week === week && Date.now() - lastLeague.at < LEAGUE_REUSE_MS) {
     return lastLeague.view;
   }
@@ -406,7 +413,7 @@ export async function requestLeagueSettlement(): Promise<{ week: string; newWeek
 export async function saveWeeklyLeagueXp(value: unknown, username?: string | null) {
   const uid = auth.currentUser?.uid;
   if (!uid) return;
-  const fallbackActive = await getLearningDataRoute().catch(() => 'main' as const) !== 'main';
+  const fallbackActive = await getLeagueDataRoute().catch(() => 'main' as const) !== 'main';
   // On a backup project the profile (main project) can be a week or more behind the league the
   // server settled: never save from it when this device already knows a newer one.
   const effective = fallbackActive ? newestLeagueEntry(lastKnown?.uid === uid ? lastKnown.entry : null, value) ?? value : value;
@@ -544,14 +551,14 @@ async function readFallbackProfile(uid: string, ref: DocumentReference): Promise
 }
 
 async function readBackupLeagueEntry(uid: string) {
-  const route = await getLearningDataRoute();
+  const route = await getLeagueDataRoute();
   const targetDb = route === 'grate-apex-3' ? grateApex3Db : liveQuizDb;
   await ensureAppDataSignIn();
   try {
     return (await getDoc(doc(targetDb, 'leagueEntries', uid))).data();
   } catch (error) {
     if (route !== 'live' || !isPrimaryFirestoreQuotaError(error)) throw error;
-    await activateAppDataFailover('live');
+    await activateLeagueFailover('live');
     await ensureAppDataSignIn();
     return (await getDoc(doc(grateApex3Db, 'leagueEntries', uid))).data();
   }
@@ -563,7 +570,7 @@ async function readLeague(): Promise<LeagueView> {
   if (!uid) throw new Error('Sign in to see your league.');
   const week = weekKey();
   const ref = doc(db, 'users', uid);
-  let learningRoute = await getLearningDataRoute().catch(() => 'main' as const);
+  let learningRoute = await getLeagueDataRoute().catch(() => 'main' as const);
   let fallbackActive = learningRoute !== 'main';
   let mine: Record<string, any> | undefined;
   if (fallbackActive) {
@@ -573,7 +580,7 @@ async function readLeague(): Promise<LeagueView> {
       mine = (await getDocFromServer(ref)).data();
     } catch (error) {
       if (!isPrimaryFirestoreQuotaError(error)) throw error;
-      await activateAppDataFailover('main');
+      await activateLeagueFailover('main');
       fallbackActive = true;
       try {
         mine = await readFallbackProfile(uid, ref);

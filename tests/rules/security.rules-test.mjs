@@ -1,6 +1,6 @@
 // Security rules of 2026-11-10 (friends-only posts, blocking, bell notes, username logins),
 // checked on the LOCAL Firestore emulator only (port 8085, started with this repo's
-// firestore.rules). The emulator accepts unsigned sign-in tokens, so no Auth emulator is
+// firestore.grate-apex.rules). The emulator accepts unsigned sign-in tokens, so no Auth emulator is
 // needed. Run: node tests/rules/security.rules-test.mjs — every line should say PASS.
 import { Buffer } from 'node:buffer';
 

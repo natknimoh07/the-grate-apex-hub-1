@@ -3,7 +3,7 @@ import { ChristmasGreeting } from '@/components/atmosphere/christmas-greeting';
 import { StreakWidgetCompact } from '@/components/streak-widget';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { SubjectGlyph } from '@/components/learning/glyphs';
@@ -51,6 +51,8 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { isHighYieldPromoActive } from '@/data/high-yield-promo';
 import { isChristmasSeasonActive } from '@/data/christmas-season';
 import { param, routes } from '@/lib/routes';
+import { isPreviewHost, wrappedSeason } from '@/data/wrapped-rules';
+import { LIVE_SITE } from '@/lib/live-site';
 
 // Learn — the academic workspace: what to do next, every subject, and the
 // topics in progress. All numbers come from the learning engine.
@@ -70,6 +72,10 @@ export default function LearnScreen() {
   const viewingOwnClass = sameClassSelection(viewing, ownSelection);
   const [browseOpen, setBrowseOpen] = useState(Boolean(querySelection && !viewingOwnClass));
   const { progress, inputs, memory, attempts, now } = useLearning();
+  const season = wrappedSeason(now);
+  // In a pull request's preview the card shows at once, so the owner can see it before Dec 16.
+  const previewHost = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.hostname : null;
+  const wrapped = { ...season, open: season.open || isPreviewHost(previewHost, LIVE_SITE.replace(/^https:\/\//, '')) };
   const highYieldHighlightActive = (ownSelection?.classId === 'HB1' || ownSelection?.classId === 'HB2') && isHighYieldPromoActive(now);
   const weakest = useMemo(() => weakestCount(memory), [memory]);
   const weakestDone = useWeakestDoneToday();
@@ -125,9 +131,23 @@ export default function LearnScreen() {
     else router.replace(routes.learnEnvironment(selection));
   }
 
+  // Apex Wrapped (owner, 2026-12-12): Dec 16 – Jan 10 here, on both Study layouts; on Profile all year (app/wrapped.tsx).
+  const wrappedCard = wrapped.open ? (
+    <Card style={styles.tutorCard} tone="reward">
+      <View style={styles.tutorCopy}>
+        <Text style={styles.tutorEyebrow}>APEX WRAPPED</Text>
+        <Text style={styles.tutorTitle}>Your {wrapped.year} on GrAte Apex</Text>
+        <Text style={styles.subjectTagline}>Your lessons, your best streak, the features you use most and the ones still waiting for you.</Text>
+      </View>
+      <Button label="See your Wrapped" variant="gold" trailing="chevronRight" onPress={() => router.push('/wrapped' as never)} />
+    </Card>
+  ) : null;
+
   const main = (
     <View style={styles.column}>
       {actions[0] ? <NextActionHero action={actions[0]} /> : null}
+
+      {wrappedCard}
 
       <Card style={styles.tutorCard} tone="outline">
         <View style={styles.tutorCopy}>
@@ -423,6 +443,7 @@ export default function LearnScreen() {
   );
   const studyHub = (
     <View style={styles.column}>
+      {wrappedCard}
       {viewingOwnClass ? <PaperMockCard classId={ownSelection?.classId} now={now} /> : null}
       {/* Courses across the page, then the Question of the Day (owner, 2026-10-31: a new arrangement). */}
       <LegacyCourseList courses={legacyCourses} selection={viewing as ClassSelection} headerRight={originate && !browseOpen ? <Button label="Other classes" variant="ghost" size="sm" onPress={() => setBrowseOpen(true)} /> : undefined} />

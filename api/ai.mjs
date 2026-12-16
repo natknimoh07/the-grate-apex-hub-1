@@ -29,7 +29,7 @@
 // Keys live in Vercel's settings; at least one of CHAT_API_KEY / GEMINI_API_KEY is needed.
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
-import { geminiCall, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
+import { busyMessage, geminiCall, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
 import { GRADE_RULES, gradeBlock, parseGrade } from './_grade.mjs';
 import { JUDGE_RULES, judgeBlock, parseJudge } from './_judge.mjs';
 
@@ -123,7 +123,14 @@ function itemBlock(item) {
   return lines.join('\n');
 }
 
-class ProviderError extends Error {}
+class ProviderError extends Error {
+  constructor(reason, retryAfterMs = null) {
+    super(reason);
+    this.retryAfterMs = retryAfterMs; // when every model's free allowance is used up
+  }
+}
+
+const waitOf = (problem) => (problem instanceof ModelCallError ? problem.retryAfterMs : null);
 
 // turns: [{ role: 'user' | 'model', text }], already alternating and starting with 'user'.
 async function openAiCompatible({ system, turns, maxTokens, json }) {
@@ -136,7 +143,7 @@ async function openAiCompatible({ system, turns, maxTokens, json }) {
   try {
     data = await openAiCompatibleCall({ key, base: process.env.CHAT_API_BASE, configured: process.env.CHAT_MODEL, payload, timeoutMs: 45_000, label: 'Lesson AI' });
   } catch (problem) {
-    throw new ProviderError(problem instanceof ModelCallError && problem.status === 429 ? 'busy' : 'upstream');
+    throw new ProviderError(problem instanceof ModelCallError && problem.status === 429 ? 'busy' : 'upstream', waitOf(problem));
   }
   const output = String(data?.choices?.[0]?.message?.content ?? '').trim();
   if (!output) throw new ProviderError('empty');
@@ -157,7 +164,7 @@ async function gemini({ system, turns, maxTokens, json }) {
   try {
     data = await geminiCall({ key, configured: process.env.GEMINI_MODEL, body, timeoutMs: 45_000, label: 'Lesson AI (Gemini)' });
   } catch (problem) {
-    throw new ProviderError(problem instanceof ModelCallError && [429, 503].includes(problem.status) ? 'busy' : 'upstream');
+    throw new ProviderError(problem instanceof ModelCallError && [429, 503].includes(problem.status) ? 'busy' : 'upstream', waitOf(problem));
   }
   const candidate = data?.candidates?.[0];
   const output = (candidate?.content?.parts ?? []).filter((part) => !part.thought && typeof part.text === 'string').map((part) => part.text).join('').trim();
@@ -168,17 +175,24 @@ async function gemini({ system, turns, maxTokens, json }) {
 const PROVIDERS = [openAiCompatible, gemini];
 
 // Tries each configured provider in turn; throws the last failure if none answers.
+// The error's retryAfterMs is the soonest a provider is back, set only when every
+// provider that failed said when (its free allowance was used up).
 async function generate(request) {
   let last = 'upstream';
+  let wait = null;
+  let untimed = false;
   for (const run of PROVIDERS) {
     try {
       const output = await run(request);
       if (output) return output;
     } catch (problem) {
       last = problem instanceof ProviderError ? problem.message : 'upstream';
+      const ms = problem instanceof ProviderError ? problem.retryAfterMs : null;
+      if (ms == null) untimed = true;
+      else wait = wait == null ? ms : Math.min(wait, ms);
     }
   }
-  throw new Error(last);
+  throw new ProviderError(last, untimed ? null : wait);
 }
 
 function parseQuestions(raw, count) {
@@ -328,7 +342,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Unknown request.', code: 'bad-mode' });
   } catch (problem) {
     const reason = problem instanceof Error ? problem.message : '';
-    if (reason === 'busy') return res.status(503).json({ error: 'The AI is busy right now. Try again in a moment.', code: 'busy' });
+    if (reason === 'busy') return res.status(503).json({ error: busyMessage(problem instanceof ProviderError ? problem.retryAfterMs : null), code: 'busy' });
     if (reason === 'blocked') return res.status(422).json({ error: 'The AI could not answer that. Try rewording your question.', code: 'blocked' });
     return res.status(502).json({ error: 'The AI could not answer right now. Please try again.', code: 'upstream' });
   }

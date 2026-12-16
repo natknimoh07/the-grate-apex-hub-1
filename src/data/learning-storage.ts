@@ -1,7 +1,7 @@
 import { collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore';
 import type { Firestore } from 'firebase/firestore';
 
-import { activateAppDataFailover, ensureAppDataSignIn, getLearningDataRoute } from '@/data/app-data-failover';
+import { activateLearningFailover, ensureAppDataSignIn, getLearnerDataRoute } from '@/data/app-data-failover';
 import { isPrimaryFirestoreQuotaError } from '@/data/live-quiz';
 import { db } from '@/lib/firebase';
 import { liveQuizDb, liveQuizFirebaseConfigured } from '@/lib/live-quiz-firebase';
@@ -11,7 +11,7 @@ export type LearningStorageRoute = 'main' | 'live' | 'grate-apex-3';
 export type LearningStorage = { database: Firestore; root: 'progress' | 'xpLedgers'; route: LearningStorageRoute };
 
 export async function activeLearningStorage(): Promise<LearningStorage> {
-  const route = await getLearningDataRoute().catch(() => 'main' as const);
+  const route = await getLearnerDataRoute().catch(() => 'main' as const);
   if (route !== 'main') await ensureAppDataSignIn();
   return {
     database: route === 'main' ? db : route === 'live' ? liveQuizDb : grateApex3Db,
@@ -34,7 +34,7 @@ async function downstreamLearningDatabases(): Promise<Firestore[]> {
 
 function reportLiveBackupQuota(database: Firestore, problem: unknown) {
   if (database === liveQuizDb && isPrimaryFirestoreQuotaError(problem)) {
-    void activateAppDataFailover('live').catch(() => {});
+    void activateLearningFailover('live').catch(() => {});
   }
 }
 
@@ -91,7 +91,7 @@ export async function retryLearningOperationOnQuota<T>(
   operation: (next: LearningStorage) => Promise<T>,
 ): Promise<{ store: LearningStorage; result: T }> {
   if (store.route === 'grate-apex-3' || !isPrimaryFirestoreQuotaError(problem)) throw problem;
-  await activateAppDataFailover(store.route === 'main' ? 'main' : 'live');
+  await activateLearningFailover(store.route === 'main' ? 'main' : 'live');
   const next = await activeLearningStorage();
   return { store: next, result: await operation(next) };
 }

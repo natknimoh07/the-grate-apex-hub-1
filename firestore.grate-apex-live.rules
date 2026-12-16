@@ -1,3 +1,5 @@
+// Firestore rules for the Firebase project grate-apex-live: the first fallback for learning and leagues,
+// and where battles' old records move from. Publish in grate-apex-live → Firestore Database → Rules.
 rules_version = '2';
 
 service cloud.firestore {

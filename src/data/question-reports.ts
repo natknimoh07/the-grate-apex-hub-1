@@ -12,7 +12,7 @@ import { API_BASE } from '@/lib/live-site';
 // (questionFlags/{key}) counts the reports, so a question that several
 // learners say has a wrong answer shows "being checked" to everyone.
 // The database rules only let a learner add to the counter together with
-// their own new report (firestore.rules → questionReports, questionFlags).
+// their own new report (firestore.grate-apex.rules → questionReports, questionFlags).
 //
 // Reads (free plan): flagged questions are read ONCE per session with one
 // query (only questions with 2+ "wrong answer" reports, a short list);

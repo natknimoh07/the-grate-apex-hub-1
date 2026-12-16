@@ -20,7 +20,7 @@
 // environment variables and never reach the app.
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
-import { geminiCall, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
+import { busyMessage, geminiCall, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
 
 const PROJECT = 'grate-apex';
 const KEYS = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'));
@@ -58,12 +58,15 @@ const RULES = [
 ].join('\n');
 
 class ProviderError extends Error {
-  constructor(kind, status) {
+  constructor(kind, status, retryAfterMs = null) {
     super(kind);
     this.kind = kind; // 'busy' | 'blocked' | 'upstream'
     this.status = status;
+    this.retryAfterMs = retryAfterMs; // when every model's free allowance is used up
   }
 }
+
+const waitOf = (problem) => (problem instanceof ModelCallError ? problem.retryAfterMs : null);
 
 async function openAiCompatible(messages) {
   const key = process.env.CHAT_API_KEY;
@@ -73,7 +76,7 @@ async function openAiCompatible(messages) {
     data = await openAiCompatibleCall({ key, base: process.env.CHAT_API_BASE, configured: process.env.CHAT_MODEL, payload: { messages, max_tokens: 4096, temperature: 0.6 }, timeoutMs: 20_000, label: 'Apex AI' });
   } catch (problem) {
     const status = problem instanceof ModelCallError ? problem.status : 0;
-    throw new ProviderError(status === 429 ? 'busy' : 'upstream', status);
+    throw new ProviderError(status === 429 ? 'busy' : 'upstream', status, waitOf(problem));
   }
   const output = String(data?.choices?.[0]?.message?.content ?? '').trim();
   if (!output) throw new ProviderError('upstream', 200);
@@ -95,7 +98,7 @@ async function gemini(messages) {
     data = await geminiCall({ key, configured, body: { systemInstruction: { parts: [{ text: RULES }] }, contents, generationConfig: { maxOutputTokens: 4096 } }, timeoutMs: 20_000, label: 'Apex AI (Gemini)' });
   } catch (problem) {
     const status = problem instanceof ModelCallError ? problem.status : 0;
-    throw new ProviderError([429, 503].includes(status) ? 'busy' : 'upstream', status);
+    throw new ProviderError([429, 503].includes(status) ? 'busy' : 'upstream', status, waitOf(problem));
   }
   const candidate = data?.candidates?.[0];
   const output = (candidate?.content?.parts ?? []).filter((part) => !part.thought && typeof part.text === 'string').map((part) => part.text).join('').trim();
@@ -136,15 +139,20 @@ export default async function handler(req, res) {
   const messages = [{ role: 'system', content: RULES }, ...history, { role: 'user', content: message }];
 
   let last = 'upstream';
+  let wait = null; // soonest a provider is back, only while every failed provider said when
+  let untimed = false;
   for (const [name, run] of PROVIDERS) {
     try {
       const answer = await run(messages);
       if (answer) return res.status(200).json({ answer, provider: name });
     } catch (problem) {
       last = problem instanceof ProviderError ? problem.kind : 'upstream';
+      const ms = problem instanceof ProviderError ? problem.retryAfterMs : null;
+      if (ms == null) untimed = true;
+      else wait = wait == null ? ms : Math.min(wait, ms);
     }
   }
-  if (last === 'busy') return res.status(503).json({ error: 'The AI is busy right now. Try again in a moment.', code: 'busy' });
+  if (last === 'busy') return res.status(503).json({ error: busyMessage(untimed ? null : wait), code: 'busy' });
   if (last === 'blocked') return res.status(422).json({ error: 'The AI could not answer that. Try rewording your message.', code: 'blocked' });
   return res.status(502).json({ error: 'The AI could not answer right now. Please try again.', code: 'upstream' });
 }

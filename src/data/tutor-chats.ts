@@ -7,7 +7,7 @@ import type { ChatTurn } from '@/lib/ai-study-api';
 // AI chat history (every AI chat in the app: Apex AI, Ask AI in lessons,
 // "Explain with AI" and Voice tutor), saved to the signed-in learner's account at
 // users/{uid}/tutorChats/{chatId} = { title, turns, createdAt, updatedAt }.
-// Only the owner can read, change or delete their chats (firestore.rules).
+// Only the owner can read, change or delete their chats (firestore.grate-apex.rules).
 // How one collection holds every kind: data/ai-chat-history.ts.
 
 export type TutorChatSummary = {

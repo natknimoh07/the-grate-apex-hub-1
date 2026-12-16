@@ -20,7 +20,7 @@ test('a question shows "being checked" after two wrong-answer reports since the 
 });
 
 test('the database rules accept exactly the app’s report reasons', () => {
-  const rules = readFileSync(new URL('../firestore.rules', import.meta.url), 'utf8');
+  const rules = readFileSync(new URL('../firestore.grate-apex.rules', import.meta.url), 'utf8');
   const block = rules.slice(rules.indexOf('match /questionReports/'), rules.indexOf('match /questionFlags/'));
   for (const reason of REPORT_REASONS) assert.ok(block.includes(`'${reason.id}'`), reason.id);
   assert.ok(rules.includes('match /questionFlags/{qkey}'));

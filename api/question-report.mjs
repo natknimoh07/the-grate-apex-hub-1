@@ -1,4 +1,5 @@
-// POST /api/question-report — email a saved question report to the content team.
+// POST /api/question-report — email a saved question report to the content team (also a
+// past-question contribution, and an app rating with a suggestion from Apex Wrapped).
 // Email goes through Resend (RESEND_API_KEY, or RESEND_KEY, in Vercel; 3,000 a month free). If Resend
 // is not set up or fails, Formspree is the backup (FORMSPREE_FORM_ID in Vercel, the
 // id from formspree.io/f/<id>; 50 a month free), so a report is emailed once, never
@@ -64,6 +65,7 @@ export default async function handler(req, res) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return res.status(400).json({ error: 'Invalid report.' });
   if (!process.env.RESEND_API_KEY && !process.env.RESEND_KEY && !process.env.FORMSPREE_FORM_ID) return res.status(503).json({ error: 'Email notifications are not configured.' });
   if (body.kind === 'past-question') return await submitPastQuestion(uid, body, res);
+  if (body.kind === 'app-rating') return await submitRating(uid, body, res);
   const questionId = clean(body?.questionId, 300);
   const prompt = clean(body?.prompt, 600);
   const reason = clean(body?.reason, 40);
@@ -107,6 +109,27 @@ async function submitPastQuestion(uid, body, res) {
   if (await sendWithResend(subject, details)) return res.status(200).json({ sent: true, via: 'resend' });
   if (await sendWithFormspree(subject, details, { kind: 'past-question' })) return res.status(200).json({ sent: true, via: 'formspree' });
   return res.status(502).json({ error: 'The contribution email could not be sent.' });
+}
+
+// A rating of the app and a suggestion, from the last page of Apex Wrapped (owner,
+// 2026-12-12: "let the users rate the app at the end of the wrapped which gets sent to
+// our email and also suggestions"). Nothing is saved in the database: only emailed.
+async function submitRating(uid, body, res) {
+  const rating = Number(body.rating);
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) return res.status(400).json({ error: 'Tap a star to rate GrAte Apex first.' });
+  const suggestion = clean(body.suggestion, 1000);
+  const source = clean(body.source, 60) || 'Apex Wrapped';
+  if (tooSoon(uid)) return res.status(429).json({ error: 'Thanks, we got your rating. Please wait a minute before sending another.' });
+  const details = [
+    `Rating: ${'★'.repeat(rating)}${'☆'.repeat(5 - rating)} (${rating}/5)`,
+    `Suggestion: ${suggestion || 'None'}`,
+    `From: ${source}`,
+    `Learner account: ${uid}`,
+  ].join('\n\n');
+  const subject = `App rating: ${rating}/5 (${source})`;
+  if (await sendWithResend(subject, details)) return res.status(200).json({ sent: true, via: 'resend' });
+  if (await sendWithFormspree(subject, details, { kind: 'app-rating', rating })) return res.status(200).json({ sent: true, via: 'formspree' });
+  return res.status(502).json({ error: 'Your rating could not be sent.' });
 }
 
 async function sendWithResend(subject, details) {

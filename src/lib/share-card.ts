@@ -189,7 +189,8 @@ export async function drawShareCard(card: ShareCard): Promise<Blob | null> {
 }
 
 /** Shares a card outside the app: picture + message + link where possible. */
-export async function shareCardOutside(card: ShareCard): Promise<ShareResult> {
+/** `picture` draws a different picture than the standard card (Apex Wrapped has its own). */
+export async function shareCardOutside(card: ShareCard, picture?: () => Promise<Blob | null>): Promise<ShareResult> {
   if (Platform.OS !== 'web') {
     const result = await Share.share({ message: card.message, title: SHARE_BRAND });
     return result.action === Share.sharedAction ? 'shared' : 'cancelled';
@@ -198,7 +199,7 @@ export async function shareCardOutside(card: ShareCard): Promise<ShareResult> {
     share?: (data: ShareData & { files?: File[] }) => Promise<void>;
     canShare?: (data: ShareData & { files?: File[] }) => boolean;
   };
-  const blob = await drawShareCard(card).catch(() => null);
+  const blob = await (picture ? picture() : drawShareCard(card)).catch(() => null);
   const file = blob ? new File([blob], shareFileName(card), { type: 'image/png' }) : null;
   try {
     if (file && nav.share && nav.canShare?.({ files: [file] })) {

@@ -2,11 +2,11 @@ import { deleteDoc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore'
 import { useEffect, useSyncExternalStore } from 'react';
 
 import { auth } from '@/lib/firebase';
-import { watchAppDataRoute } from '@/data/app-data-failover';
+import { watchLearnerDataRoute } from '@/data/app-data-failover';
 import { activeLearningStorage, deleteLearningMirror, learningStorageCollection, learningStorageDoc, mirrorLearningRecords, retryLearningOperationOnQuota } from '@/data/learning-storage';
 
 // Starred questions: questions a learner saved to practise again. One document each,
-// progress/{uid}/starred/{questionId}, owner only (firestore.rules).
+// progress/{uid}/starred/{questionId}, owner only (firestore.grate-apex.rules).
 
 const EMPTY: ReadonlySet<string> = new Set();
 let current: Set<string> = new Set();
@@ -68,7 +68,7 @@ export function useStarredIds(): ReadonlySet<string> {
     void ensureStarredLoaded();
     if (!watchingRoute) {
       watchingRoute = true;
-      watchAppDataRoute(() => {
+      watchLearnerDataRoute(() => {
         routeVersion += 1;
         loadedFor = null;
         void ensureStarredLoaded();
@@ -111,4 +111,10 @@ export async function toggleStar(questionId: string): Promise<void> {
     emit();
     throw problem;
   }
+}
+
+/** How many questions are starred, only if they were already loaded this visit (no read of its own). */
+export function useStarredCountIfLoaded(): number {
+  const ids = useSyncExternalStore(subscribe, () => current, () => EMPTY);
+  return loadedFor ? ids.size : 0;
 }

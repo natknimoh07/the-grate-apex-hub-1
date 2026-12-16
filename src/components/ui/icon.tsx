@@ -350,6 +350,18 @@ const ICONS = {
   ),
   star: ({ color, filled, sw }) => <Path d="m12 3.8 2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4-3.9 5.6-.8z" {...stroke(color, sw)} fill={filled ? color : 'none'} />,
   pin: ({ color, filled, sw }) => <Path d="M9 4.5h6l-1 5 3 3v1.5H7V12.5l3-3zM12 14v6" {...stroke(color, sw)} fill={filled ? color : 'none'} />,
+  volume: ({ color, sw }) => (
+    <>
+      <Path d="M4.5 9.5h3.2L12 6v12l-4.3-3.5H4.5z" {...stroke(color, sw)} />
+      <Path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.4 7.4 0 0 1 0 10.4" {...stroke(color, sw)} />
+    </>
+  ),
+  volumeOff: ({ color, sw }) => (
+    <>
+      <Path d="M4.5 9.5h3.2L12 6v12l-4.3-3.5H4.5z" {...stroke(color, sw)} />
+      <Path d="M16 9.5l5 5M21 9.5l-5 5" {...stroke(color, sw)} />
+    </>
+  ),
   bellOff: ({ color, sw }) => (
     <>
       <Path d="M8.2 6.6A5.8 5.8 0 0 1 17.8 11v4M6.2 11v5.4l-1.6 1.6H16" {...stroke(color, sw)} />

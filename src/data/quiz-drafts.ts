@@ -2,11 +2,11 @@ import { onAuthStateChanged } from 'firebase/auth';
 import { deleteDoc, getDoc, getDocFromCache, onSnapshot, runTransaction, serverTimestamp, setDoc } from 'firebase/firestore';
 
 import { auth } from '@/lib/firebase';
-import { activateAppDataFailover, watchAppDataRoute } from '@/data/app-data-failover';
+import { activateLearningFailover, watchLearnerDataRoute } from '@/data/app-data-failover';
 import { activeLearningStorage, deleteLearningMirror, learningStorageCollection, learningStorageDoc, mirrorLearningRecords, retryLearningOperationOnQuota } from '@/data/learning-storage';
 
 // A quiz the learner has started but not finished. One document per quiz,
-// progress/{uid}/quizDrafts/{key}, owner only (firestore.rules). The quiz's details are
+// progress/{uid}/quizDrafts/{key}, owner only (firestore.grate-apex.rules). The quiz's details are
 // kept as one JSON string so the document stays simple.
 
 export type QuizDraft = {
@@ -179,7 +179,7 @@ function watchDrafts(
       onChange([]);
       return;
     }
-    stopRoute = watchAppDataRoute(({ learningRoute }) => {
+    stopRoute = watchLearnerDataRoute(({ learningRoute }) => {
       const currentGeneration = ++generation;
       stopCollection?.();
       stopCollection = null;
@@ -207,7 +207,7 @@ function watchDrafts(
             },
             (problem) => {
               if ((problem as { code?: string }).code === 'resource-exhausted') {
-                void activateAppDataFailover(learningRoute === 'main' ? 'main' : 'live').catch(() => onError(problem.message));
+                void activateLearningFailover(learningRoute === 'main' ? 'main' : 'live').catch(() => onError(problem.message));
               } else onError(problem.message);
             }
           );

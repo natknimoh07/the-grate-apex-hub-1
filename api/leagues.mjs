@@ -115,7 +115,7 @@ export async function mirrorLeagueResults(targets, entries, newTables, newWeek) 
 }
 
 /** Settle a week from the app-data backup's leagueEntries and xpLedgers. */
-async function settleBackupLeagueWeek(admin, week, newWeek, dry, mirrorTo = []) {
+async function settleBackupLeagueWeek(admin, week, newWeek, dry, mirrorTo = [], ledgerAdmins = []) {
   const [waitingSnap, movedSnap] = await Promise.all([
     admin.db.collection('leagueEntries').where('league.week', '==', week).get(),
     admin.db.collection('leagueEntries').where('league.prev.week', '==', week).get(),
@@ -125,7 +125,14 @@ async function settleBackupLeagueWeek(admin, week, newWeek, dry, mirrorTo = []) 
   const xp = new Map();
   await Promise.all(waiting.map(async (person) => {
     const ledger = await admin.db.doc(`xpLedgers/${person.id}`).get();
-    xp.set(person.id, Math.max(0, Number(ledger.data?.()?.xp) || 0));
+    let lifetime = Math.max(0, Number(ledger.data?.()?.xp) || 0);
+    // Learning lives in grate-apex-live now (2026-12-13), so a learner who has moved keeps their
+    // up-to-date XP there. The higher figure counts; a project that can't be read is skipped.
+    for (const other of ledgerAdmins) {
+      const moved = await other.db.doc(`xpLedgers/${person.id}`).get().catch(() => null);
+      lifetime = Math.max(lifetime, Number(moved?.data?.()?.xp) || 0);
+    }
+    xp.set(person.id, lifetime);
   }));
   const tiers = new Map();
   const add = (tier, row) => { if (!tiers.has(tier)) tiers.set(tier, []); tiers.get(tier).push(row); };
@@ -445,7 +452,8 @@ export default async function handler(req, res) {
     const tertiaryAdmin = backupAccount ? restAdmin(backupAccount) : null;
     // Only the project the app reads leagues from now gets the daily correction; the other backup
     // is no longer kept as a copy (owner, 2026-12-12).
-    const syncRoute = await appDataRoute({ liveAdmin, backupAdmin: tertiaryAdmin });
+    // Leagues live in grate-apex-3 (2026-12-13), so that is the one project corrected.
+    const syncRoute = tertiaryAdmin ? { learningRoute: 'grate-apex-3' } : await appDataRoute({ liveAdmin, backupAdmin: tertiaryAdmin });
     const targets = syncRoute.learningRoute === 'grate-apex-3' ? [tertiaryAdmin] : syncRoute.learningRoute === 'live' ? [liveAdmin] : [];
     if (!targets.some(Boolean)) return { learners: 0, projects: 0, written: 0, kept: 0, failed: 0, dry, skipped: 'main-route' };
     const report = await syncLeaguesToBackups(firestore(account ? await adminToken(account) : ''), targets, dry);
@@ -477,7 +485,11 @@ export default async function handler(req, res) {
     const backupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
     const liveAdmin = liveAccount ? restAdmin(liveAccount) : null;
     const backupAdmin = backupAccount ? restAdmin(backupAccount) : null;
-    const route = await appDataRoute({ liveAdmin, backupAdmin });
+    // Leagues live in grate-apex-3 (owner, 2026-12-13, plan step 5): the week is settled there,
+    // without reading the route marker, and a quota error never moves leagues elsewhere (the daily
+    // 09:00 run settles a week the midnight run could not). Without that account the older shared
+    // route still decides.
+    const route = backupAdmin ? { learningRoute: 'grate-apex-3' } : await appDataRoute({ liveAdmin, backupAdmin });
     activeRoute = route;
     const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : route.learningRoute === 'live' ? liveAdmin : null;
     if (authorization.role === 'learner') {
@@ -496,7 +508,7 @@ export default async function handler(req, res) {
       // The active backup holds the freshest XP (the app saves there, not in main), so it settles the
       // week; the main project then gets the same result, because the app also reads the learner's
       // league from the main profile. The other backup is no longer kept as a copy (owner, 2026-12-12).
-      const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [account ? { main: restAdmin(account) } : null]);
+      const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [account ? { main: restAdmin(account) } : null], [liveAdmin].filter((other) => other && other !== backup));
       console.log('Backup league week settled:', JSON.stringify(report));
       // Learners the backup never held for that week (their app never saved there) are still waiting
       // in the main project: a learner promoted that week kept the old league, and a copy made when they
@@ -551,7 +563,7 @@ export default async function handler(req, res) {
         });
         const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : liveAdmin;
         if (backup) {
-          const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', []);
+          const report = await settleBackupLeagueWeek(backup, week, newWeek, req.query?.dry === '1', [], [liveAdmin].filter((other) => other && other !== backup));
           return res.status(200).json(report);
         }
       } catch (fallbackError) {

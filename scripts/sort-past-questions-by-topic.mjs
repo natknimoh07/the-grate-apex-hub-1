@@ -118,6 +118,8 @@ const OVERRIDES = {
     e13546: 'renal-physiology', c71ea1: 'renal-physiology', c605fa: 'renal-physiology', '96e182': 'renal-physiology', '3534cc': 'renal-physiology', a311f0: 'renal-physiology', '0e802d': 'renal-physiology', acb051: 'renal-physiology', fb5546: 'renal-physiology', '12a422': 'renal-physiology', '608a0e': 'renal-physiology', '7846a5': 'renal-physiology', '83245d': 'renal-physiology', ec23fe: 'renal-physiology', dadbe5: 'renal-physiology', '12a874': 'renal-physiology', '9ff3a5': 'renal-physiology', b580a4: 'renal-physiology', '8a7f15': 'renal-physiology', b1469c: 'renal-physiology', '384839': 'renal-physiology', '4d7130': 'renal-physiology', '182c02': 'renal-physiology', '626062': 'renal-physiology', fde222: 'renal-physiology', d15b70: 'renal-physiology',
     '1fd1cc': 'special-senses', '7a08f1': 'special-senses', '19a2bd': 'special-senses',
     '1a87a4': 'other',
+    // Shared by learners (2026-12-13, scripts/import-learner-contributions.mjs).
+    f6ec29: 'gastrointestinal-physiology', '8b97e2': 'gastrointestinal-physiology', a6fedd: 'gastrointestinal-physiology', '0300e9': 'gastrointestinal-physiology', fd4615: 'gastrointestinal-physiology',
   },
   'hb2-anatomy': {
     ed5c22: 'general-anatomy', b92f3c: 'general-anatomy', '19ba0c': 'general-anatomy', '83880b': 'general-anatomy', '9be734': 'general-anatomy', '5b94b9': 'general-anatomy',

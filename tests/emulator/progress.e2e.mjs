@@ -1,5 +1,5 @@
 // Progress, lesson completions and quiz attempts: the app's real sync code
-// against the emulator, with the proposed rules (firestore.rules) and with the
+// against the emulator, with the proposed rules (firestore.grate-apex.rules) and with the
 // rules deployed today. Also checks the contract with the ORIGINAL app, which
 // saves the whole progress document (setDoc, no merge) with numeric lessons.
 import { fileURLToPath } from 'node:url';
@@ -19,7 +19,7 @@ const legacyDoc = (lessons, xp = 500) => ({
 
 // ── Proposed rules ────────────────────────────────────────────────────────
 await loadRules();
-console.log('rules: firestore.rules (proposed)');
+console.log('rules: firestore.grate-apex.rules (proposed)');
 {
   const { uid } = await freshUser('progress');
   await seed(`progress/${uid}`, legacyDoc({ 'biolchem-1': 3, 'medgen-2': 0 }));

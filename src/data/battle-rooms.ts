@@ -3,9 +3,11 @@
 // start and mark each tap, and watches the room the server writes (battleRooms/{id}).
 // Rules: api/_battle-rules.mjs (shown in the app by data/battle-race-rules.ts).
 //
-// Battle data uses GrAte Apex Live: one room listener while a battle page is open,
-// and room plus stats listeners while Connect is open. If rules refuse a listener,
-// the page asks the server for the data only while that screen is open.
+// Battle data lives in grate-apex-4 (owner, 2026-12-12), beside scheduled mocks: one room
+// listener while a battle page is open, and room plus stats listeners while Connect is open.
+// If rules refuse a listener, the page asks the server for the data only while that screen
+// is open. Without the grate-apex-4 web config, battles follow the older Live / grate-apex-3 route.
+import { signInWithCustomToken } from 'firebase/auth';
 import { collection, doc, onSnapshot, query, where, type Unsubscribe } from 'firebase/firestore';
 
 import type { BankCourse, BattleCount, BattleDifficulty } from '@/data/battle-race-rules';
@@ -13,6 +15,7 @@ import { auth, db } from '@/lib/firebase';
 import { activateAppDataFailover, ensureAppDataSignIn, watchAppDataRoute, type BattleDataRoute } from '@/data/app-data-failover';
 import { liveQuizDb, liveQuizFirebaseConfigured } from '@/lib/live-quiz-firebase';
 import { grateApex3Db } from '@/lib/grate-apex-3-firebase';
+import { grateApex4Auth, grateApex4Db, grateApex4FirebaseConfigured } from '@/lib/grate-apex-4-firebase';
 import { API_BASE, LIVE_SITE_LABEL, SITE_BASE } from '@/lib/live-site';
 
 export type RaceStatus = 'invited' | 'lobby' | 'live' | 'done' | 'declined' | 'expired' | 'cancelled';
@@ -122,6 +125,54 @@ export function leaveRaceSoon(id: string) {
 
 const denied = (error: unknown) => (error as { code?: string })?.code === 'permission-denied';
 
+type BattleTarget = 'primary' | BattleDataRoute | 'grate-apex-4';
+
+let battleSignIn: { uid: string; done: Promise<void> } | null = null;
+
+/** Signs this learner in to grate-apex-4 (once per account) so the battle listeners can read. */
+async function ensureBattleSignIn(): Promise<void> {
+  await auth.authStateReady();
+  const uid = auth.currentUser?.uid;
+  if (!uid) throw new BattleServerError(401, 'Sign in to battle.');
+  if (battleSignIn?.uid === uid) return battleSignIn.done;
+  const done = (async () => {
+    await grateApex4Auth.authStateReady();
+    if (grateApex4Auth.currentUser?.uid === uid) return;
+    const { customToken } = await call<{ customToken: string }>('grate-apex-4-client-token');
+    await signInWithCustomToken(grateApex4Auth, customToken);
+  })();
+  battleSignIn = { uid, done };
+  done.catch(() => { if (battleSignIn?.done === done) battleSignIn = null; });
+  return done;
+}
+
+const battleDb = (target: BattleTarget) => target === 'grate-apex-4'
+  ? grateApex4Db
+  : target === 'grate-apex-3' ? grateApex3Db : target === 'live' ? liveQuizDb : db;
+
+/** grate-apex-4 when its web config is set; otherwise the older shared route. */
+function followBattleData(start: (target: BattleTarget) => void): Unsubscribe {
+  if (grateApex4FirebaseConfigured) {
+    start('grate-apex-4');
+    return () => {};
+  }
+  return watchAppDataRoute(({ battleRoute }) => start(liveQuizFirebaseConfigured ? battleRoute : 'primary'));
+}
+
+/** Only the older route switches to grate-apex-3 when it runs out of reads; grate-apex-4 waits for the reset. */
+const reportQuota = (error: unknown, target: BattleTarget) => {
+  if ((error as { code?: string })?.code === 'resource-exhausted' && target !== 'grate-apex-3' && target !== 'grate-apex-4') {
+    void activateAppDataFailover('live', 'battle').catch(() => {});
+  }
+};
+
+/** Signs in to the project a listener needs; grate-apex-4 falls back to the server if that fails. */
+function signInFor(target: BattleTarget, subscribe: () => void, onServer: () => void, onFail: (error: unknown) => void) {
+  if (target === 'grate-apex-4') void ensureBattleSignIn().then(subscribe).catch(onServer);
+  else if (target !== 'primary') void ensureAppDataSignIn().then(subscribe).catch(onFail);
+  else subscribe();
+}
+
 /**
  * Follows one room in the dedicated battle database. If its rules are not published yet, it asks
  * the server every 2.5 seconds instead (only while the battle page is open).
@@ -129,7 +180,7 @@ const denied = (error: unknown) => (error as { code?: string })?.code === 'permi
 export function watchRace(id: string, onRoom: (room: RaceRoom) => void, onError: (error: unknown) => void): Unsubscribe {
   let poll: ReturnType<typeof setInterval> | null = null;
   let stopped = false;
-  let mode: 'primary' | 'live' | 'grate-apex-3' | 'server' | null = null;
+  let mode: BattleTarget | 'server' | null = null;
   let stopRoom: Unsubscribe | null = null;
   const stopCurrent = () => {
     stopRoom?.();
@@ -145,28 +196,25 @@ export function watchRace(id: string, onRoom: (room: RaceRoom) => void, onError:
     void ask();
     poll = setInterval(() => void ask(), 2_500);
   };
-  const startDatabase = (target: 'primary' | BattleDataRoute) => {
+  const startDatabase = (target: BattleTarget) => {
     if (stopped || mode === target) return;
     stopCurrent();
     mode = target;
     const generation = target;
     const subscribe = () => {
       if (stopped || mode !== generation) return;
-      const targetDb = target === 'grate-apex-3' ? grateApex3Db : target === 'live' ? liveQuizDb : db;
+      const targetDb = battleDb(target);
       stopRoom = onSnapshot(doc(targetDb, 'battleRooms', id), (snap) => {
         if (snap.exists()) onRoom(snap.data() as RaceRoom);
       }, (error) => {
-        if ((error as { code?: string })?.code === 'resource-exhausted' && target !== 'grate-apex-3') {
-          void activateAppDataFailover('live', 'battle').catch(() => {});
-        }
+        reportQuota(error, target);
         if (!denied(error)) return onError(error);
         return startServer();
       });
     };
-    if (target !== 'primary') void ensureAppDataSignIn().then(subscribe).catch((error) => { if (!stopped) onError(error); });
-    else subscribe();
+    signInFor(target, subscribe, startServer, (error) => { if (!stopped) onError(error); });
   };
-  const stopRoute = watchAppDataRoute(({ battleRoute }) => startDatabase(liveQuizFirebaseConfigured ? battleRoute : 'primary'));
+  const stopRoute = followBattleData(startDatabase);
   return () => {
     stopped = true;
     stopCurrent();
@@ -180,7 +228,7 @@ export function watchRace(id: string, onRoom: (room: RaceRoom) => void, onError:
  */
 export function watchMyRaces(uid: string, onRooms: (rooms: RaceRoom[]) => void, onStats: (stats: RaceStats | null) => void, onError: (error: unknown) => void) {
   let stopped = false;
-  let mode: 'primary' | 'live' | 'grate-apex-3' | 'server' | null = null;
+  let mode: BattleTarget | 'server' | null = null;
   let stopRooms: Unsubscribe | null = null;
   let stopStats: Unsubscribe | null = null;
   let poll: ReturnType<typeof setInterval> | null = null;
@@ -206,35 +254,30 @@ export function watchMyRaces(uid: string, onRooms: (rooms: RaceRoom[]) => void, 
     void ask();
     poll = setInterval(() => void ask(), 2_500);
   };
-  const startDatabase = (target: 'primary' | BattleDataRoute) => {
+  const startDatabase = (target: BattleTarget) => {
     if (stopped || mode === target) return;
     stopCurrent();
     mode = target;
     const currentGeneration = generation;
     const subscribe = () => {
       if (stopped || mode !== target || generation !== currentGeneration) return;
-      const targetDb = target === 'grate-apex-3' ? grateApex3Db : target === 'live' ? liveQuizDb : db;
+      const targetDb = battleDb(target);
       stopRooms = onSnapshot(query(collection(targetDb, 'battleRooms'), where('players', 'array-contains', uid)), (snap) => {
         onRooms(snap.docs.map((item) => item.data() as RaceRoom).filter((room) => room.open).sort((a, b) => b.createdAt - a.createdAt));
       }, (error) => {
         if (denied(error)) return startServer();
-        if ((error as { code?: string })?.code === 'resource-exhausted' && target !== 'grate-apex-3') {
-          void activateAppDataFailover('live', 'battle').catch(() => {});
-        }
+        reportQuota(error, target);
         onError(error);
       });
       stopStats = onSnapshot(doc(targetDb, 'battleStats', uid), (snap) => onStats(snap.exists() ? (snap.data() as RaceStats) : null), (error) => {
         if (denied(error)) return startServer();
-        if ((error as { code?: string })?.code === 'resource-exhausted' && target !== 'grate-apex-3') {
-          void activateAppDataFailover('live', 'battle').catch(() => {});
-        }
+        reportQuota(error, target);
         onError(error);
       });
     };
-    if (target !== 'primary') void ensureAppDataSignIn().then(subscribe).catch((error) => { if (!stopped) onError(error); });
-    else subscribe();
+    signInFor(target, subscribe, startServer, (error) => { if (!stopped) onError(error); });
   };
-  const stopRoute = watchAppDataRoute(({ battleRoute }) => startDatabase(liveQuizFirebaseConfigured ? battleRoute : 'primary'));
+  const stopRoute = followBattleData(startDatabase);
   return {
     stop() {
       stopped = true;

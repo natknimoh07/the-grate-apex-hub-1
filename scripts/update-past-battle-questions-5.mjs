@@ -6,7 +6,7 @@ import { serialise } from './build-battle-bank.mjs';
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
 const write = (path, value) => writeFileSync(path, serialise(value));
 const bank = read('public/curriculum/hb2-physiology.json');
-const set = bank.sets.find((item) => item.id === 's4');
+const set = bank.sets.find((item) => item.id === 's5');
 const battlePath = 'public/battle-bank/hb2-physiology.json';
 const indexPath = 'public/battle-bank/index.json';
 const battle = read(battlePath);

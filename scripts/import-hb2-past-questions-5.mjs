@@ -81,16 +81,16 @@ const fresh = questions.filter((q) => {
     return t.size >= 4 && hit / t.size >= 0.9 && hit / k.size >= 0.9;
   });
 });
-const existing = bank.sets.find((set) => set.id === 's4');
+const existing = bank.sets.find((set) => set.id === 's5');
 if (existing) {
-  if (!/^Past Questions 4 — Digestive and Renal Physiology$|^Past Questions 4 — Digestive, Renal and Respiratory Physiology$/.test(existing.name)) {
-    throw new Error('Set s4 already exists with a different name; choose the next free set id.');
+  if (!/^Past Questions 5 — Digestive and Renal Physiology$|^Past Questions 5 — Digestive, Renal and Respiratory Physiology$/.test(existing.name)) {
+    throw new Error('Set s5 already exists with a different name; choose the next free set id.');
   }
-  existing.name = 'Past Questions 4 — Digestive, Renal and Respiratory Physiology';
+  existing.name = 'Past Questions 5 — Digestive, Renal and Respiratory Physiology';
 } else {
-  bank.sets.push({ id: 's4', name: 'Past Questions 4 — Digestive, Renal and Respiratory Physiology', questions: [] });
+  bank.sets.push({ id: 's5', name: 'Past Questions 5 — Digestive, Renal and Respiratory Physiology', questions: [] });
 }
-const target = bank.sets.find((set) => set.id === 's4');
+const target = bank.sets.find((set) => set.id === 's5');
 const oldIds = new Set(target.questions.map((q) => q.id));
 for (const q of fresh) if (!oldIds.has(q.id)) target.questions.push(q);
 writeFileSync(path, `${JSON.stringify(bank)}\n`);

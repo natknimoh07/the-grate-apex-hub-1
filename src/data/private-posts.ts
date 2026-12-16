@@ -2,7 +2,7 @@
 // posts collection (the feed can't be filtered by friendship), so a friends-only post is
 // written as an empty shell there, and its words and pictures go to
 // posts/{id}/private/content, which the rules let only the author and their friends open
-// (firestore.rules → posts → private). Older friends-only posts still carry their words in
+// (firestore.grate-apex.rules → posts → private). Older friends-only posts still carry their words in
 // the post itself until scripts/security/move-friends-posts.mjs moves them.
 // Pure, so tests/private-posts.test.mjs can check it.
 

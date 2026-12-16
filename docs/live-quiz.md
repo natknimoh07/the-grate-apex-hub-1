@@ -46,7 +46,7 @@ When the curriculum changes, first rebuild the normal battle bank, then the Live
    EXPO_PUBLIC_LIVE_QUIZ_BACKUP_FIREBASE_MESSAGING_SENDER_ID=
    ```
 
-   Add its service-account JSON as the Vercel environment variable `LIVE_QUIZ_BACKUP_FIREBASE_SERVICE_ACCOUNT`. Keep the private key out of source control. Deploy `firestore.live-quiz.rules` to the default Firestore database in `grate-apex-live`, and deploy `firestore.live-quiz-backup.rules` to `grate-apex-2`. The `grate-apex-2` rules intentionally contain only Live Quiz session, participant, and route access; they do not include leagues, learning progress, or XP battles.
+   Add its service-account JSON as the Vercel environment variable `LIVE_QUIZ_BACKUP_FIREBASE_SERVICE_ACCOUNT`. Keep the private key out of source control. Deploy `firestore.grate-apex-live.rules` to the default Firestore database in `grate-apex-live`, and deploy `firestore.grate-apex-2.rules` to `grate-apex-2`. The `grate-apex-2` rules intentionally contain only Live Quiz session, participant, and route access; they do not include leagues, learning progress, or XP battles.
 3. Deploy the web app so the public backup config is included, then redeploy Vercel with the backup service account available to `api/battle.mjs`.
 4. Sign in to any GrateApex account. Open `/live/host`, select questions, create a session, and share its join address.
 

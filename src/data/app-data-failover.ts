@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { signInWithCustomToken } from 'firebase/auth';
 import { doc, onSnapshot, type Unsubscribe } from 'firebase/firestore';
 
@@ -52,12 +53,12 @@ const REQUEST_TIMEOUT_MS = 8000;
 const RETRY_AFTER_MS = 60_000;
 let failedAt = 0;
 
-async function request(action: string, body: Record<string, unknown> = {}) {
+async function request(action: string, body: Record<string, unknown> = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
   await auth.authStateReady();
   const token = await auth.currentUser?.getIdToken().catch(() => undefined);
   if (!token) throw new Error('Sign in to sync learning progress.');
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(`${API_BASE}/api/battle`, {
       method: 'POST',
@@ -181,6 +182,148 @@ export async function activateAppDataFailover(from: 'main' | 'live', scope: 'lea
   const route = asRoute(data.route);
   publish(route);
   return route;
+}
+
+// ─── Learning's own home: grate-apex-live (owner, 2026-12-13) ───────────────────────────────────
+// Learning no longer follows the shared route above (which leagues still use). Each learner's
+// records move into grate-apex-live once (api/_app-data.mjs, moveLearningToLive); until the server
+// says the move is done, this learner keeps the old place, so nobody starts from an empty record.
+// On a quota error grate-apex-live is not switched away from: progress stays on this device and
+// saves again after the free allowance resets at 08:00 GMT.
+
+export const LEARNING_QUOTA_MESSAGE = "Learning progress has used today's free Firebase allowance. It stays on this device and saves again after 08:00 GMT.";
+
+export class LearningQuotaError extends Error {
+  code = 'learning-quota';
+  constructor() {
+    super(LEARNING_QUOTA_MESSAGE);
+    this.name = 'LearningQuotaError';
+  }
+}
+
+const LEARNING_HOME_KEY = 'learningHome:grate-apex-live:';
+const LEARNING_MOVE_RETRY_MS = 10 * 60_000;
+const LEARNING_MOVE_TIMEOUT_MS = 20_000;
+const LEARNING_MOVE_ROUNDS = 6;
+let learningHome: { uid: string; moved: boolean; checkedAt: number } | null = null;
+let learningHomePromise: Promise<boolean> | null = null;
+const learnerListeners = new Set<() => void>();
+
+async function moveLearnerRecords(): Promise<boolean> {
+  for (let round = 0; round < LEARNING_MOVE_ROUNDS; round += 1) {
+    const result = await request('move-learning-to-live', {}, LEARNING_MOVE_TIMEOUT_MS);
+    if (result.moved === true) return true;
+    if (result.more !== true) return false;
+  }
+  return false;
+}
+
+/** True once this learner's records live in grate-apex-live. Moves them the first time. */
+export async function learnerOnLearningHome(): Promise<boolean> {
+  if (!liveQuizFirebaseConfigured) return false;
+  await auth.authStateReady();
+  const uid = auth.currentUser?.uid;
+  if (!uid) return false;
+  if (learningHome?.uid === uid && (learningHome.moved || Date.now() - learningHome.checkedAt < LEARNING_MOVE_RETRY_MS)) {
+    return learningHome.moved;
+  }
+  if (learningHomePromise) return learningHomePromise;
+  learningHomePromise = (async () => {
+    let moved = (await AsyncStorage.getItem(`${LEARNING_HOME_KEY}${uid}`).catch(() => null)) === '1';
+    if (!moved) {
+      moved = await moveLearnerRecords().catch((error) => {
+        console.warn('Learning records stay where they are for now:', error);
+        return false;
+      });
+      if (moved) await AsyncStorage.setItem(`${LEARNING_HOME_KEY}${uid}`, '1').catch(() => {});
+    }
+    if (auth.currentUser?.uid !== uid) return false;
+    const changed = moved && !(learningHome?.uid === uid && learningHome.moved);
+    learningHome = { uid, moved, checkedAt: Date.now() };
+    if (changed) learnerListeners.forEach((listener) => listener());
+    return moved;
+  })();
+  try {
+    return await learningHomePromise;
+  } finally {
+    learningHomePromise = null;
+  }
+}
+
+const learnerMoved = () => Boolean(learningHome?.moved && learningHome.uid === auth.currentUser?.uid);
+const learnerRoute = (route: AppDataRoute): AppDataRoute => (learnerMoved() ? { ...route, learningRoute: 'live' } : route);
+
+/** Where this learner's learning records are: grate-apex-live once moved, else the shared route. */
+export async function getLearnerDataRoute(): Promise<LearningDataRoute> {
+  if (await learnerOnLearningHome().catch(() => false)) {
+    // Never back to an old project once moved: if this sign-in fails, the reads fail too and the
+    // device's own copy is kept, which is safer than an out-of-date record elsewhere.
+    await ensureAppDataSignIn().catch(() => {});
+    return 'live';
+  }
+  return getLearningDataRoute();
+}
+
+/** Learning screens follow this learner's own place (see getLearnerDataRoute). */
+export function watchLearnerDataRoute(onChange: (route: AppDataRoute) => void): Unsubscribe {
+  const forward = (route: AppDataRoute) => onChange(learnerRoute(route));
+  const moved = () => forward(currentRoute);
+  learnerListeners.add(moved);
+  const stop = watchAppDataRoute(forward);
+  void learnerOnLearningHome().catch(() => false);
+  return () => {
+    learnerListeners.delete(moved);
+    stop();
+  };
+}
+
+/**
+ * A learning quota error. A learner on grate-apex-live stays there (LearningQuotaError);
+ * one not moved yet still switches the shared route as before.
+ */
+export async function activateLearningFailover(from: 'main' | 'live') {
+  if (await learnerOnLearningHome().catch(() => false)) throw new LearningQuotaError();
+  return activateAppDataFailover(from, 'learning');
+}
+
+// ─── Leagues' own home: grate-apex-3 (owner, 2026-12-13, plan step 5) ─────────────────────────
+// League entries and tables live in grate-apex-3 and no longer follow the shared route. A quota
+// error there does not move leagues to another project: the app keeps the table it has and the
+// learner's own XP (which lives with learning) and saves the league figure again after 08:00 GMT.
+
+export const LEAGUE_QUOTA_MESSAGE = "Leagues have used today's free Firebase allowance. Your XP still counts, and the table updates again after 08:00 GMT.";
+
+export class LeagueQuotaError extends Error {
+  code = 'league-quota';
+  constructor() {
+    super(LEAGUE_QUOTA_MESSAGE);
+    this.name = 'LeagueQuotaError';
+  }
+}
+
+/** Where leagues are read and saved: grate-apex-3 when it is set up, else the shared route. */
+export async function getLeagueDataRoute(): Promise<LearningDataRoute> {
+  if (!grateApex3FirebaseConfigured) return getLearningDataRoute();
+  // Never back to another project: if this sign-in fails, the league read fails too and the card
+  // shows its calm "slow to load" text, which is safer than an out-of-date copy elsewhere.
+  await ensureAppDataSignIn().catch(() => {});
+  return 'grate-apex-3';
+}
+
+/** League screens stay on grate-apex-3 (see getLeagueDataRoute). */
+export function watchLeagueDataRoute(onChange: (route: AppDataRoute) => void): Unsubscribe {
+  if (!grateApex3FirebaseConfigured) return watchAppDataRoute(onChange);
+  let stopped = false;
+  void ensureAppDataSignIn().catch(() => currentRoute).then(() => {
+    if (!stopped) onChange({ ...currentRoute, learningRoute: 'grate-apex-3' });
+  });
+  return () => { stopped = true; };
+}
+
+/** A league quota error: leagues stay on grate-apex-3 (LeagueQuotaError) instead of switching. */
+export async function activateLeagueFailover(from: 'main' | 'live') {
+  if (grateApex3FirebaseConfigured) throw new LeagueQuotaError();
+  return activateAppDataFailover(from, 'learning');
 }
 
 /** Keeps open progress, league, and battle screens on the same shared project route. */

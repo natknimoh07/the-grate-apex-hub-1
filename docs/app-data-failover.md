@@ -3,23 +3,48 @@
 GrAteApex app data uses this order:
 
 1. `grate-apex` — normal learning progress and league data.
-2. `grate-apex-live` — learning/league fallback and the current XP-battle database.
-3. `grate-apex-3` — learning/league and XP-battle fallback.
+2. `grate-apex-live` — learning/league fallback.
+3. `grate-apex-3` — learning/league fallback.
 
-`grate-apex-2` is intentionally absent from this route. It is only the Live Quiz standby.
+XP battles live in `grate-apex-4`, beside scheduled mocks, since 2026-12-12. They no longer
+follow this route. Without `GRATE_APEX_4_SERVICE_ACCOUNT` on the server and the
+`EXPO_PUBLIC_GRATE_APEX_4_FIREBASE_*` web config, battles fall back to the old route (Live, then
+`grate-apex-3`). Publish [`firestore.grate-apex-4.rules`](../firestore.grate-apex-4.rules) as the
+Firestore rules of `grate-apex-4` so the battle pages can listen instead of asking the server.
+
+Learning has its own home in `grate-apex-live` since 2026-12-13 and no longer follows this
+route once a learner's records have moved. Each learner's records move once, the first time
+their app opens (`move-learning-to-live` in `api/battle.mjs`, `moveLearningToLive` in
+`api/_app-data.mjs`): notes, starred questions, quiz drafts, attempts, question attempts and
+learning events are copied create-only from `grate-apex-3`, then from main; the root record
+takes the furthest XP ledger, every finished lesson and the newest streak. Progress is kept in
+`learningMoves/{uid}` on `grate-apex-live` (no app access), so a move stopped by a quota error
+or the 6-second time limit continues next time. Nothing is deleted from the old projects. Until
+the move reports done, the learner's app keeps using the route below, so nobody starts from an
+empty record. After it, a quota error on `grate-apex-live` does not switch project: progress
+stays on the device and saves after 08:00 GMT.
+
+Leagues have their own home in `grate-apex-3` since 2026-12-13 and no longer follow the route
+below. League entries (`leagueEntries/{uid}`) and tables (`leagueTables/{week}_{tier}`) are read,
+saved and settled there only; the settlement reads XP from `grate-apex-live` and copies the
+result into main's `users/{uid}.league`. A quota error on `grate-apex-3` does not switch
+project: `/api/league` and `save-app-league-row` answer 503 with code `league-quota`, the league
+card says the table updates again after 08:00 GMT, and the 09:00 cron run settles a week that
+the midnight run could not.
+
+`grate-apex-2` is intentionally absent from this route. It is only for Live Quiz.
 The third project does not hold account profiles, posts, chats, or other social data.
 
 The server records the active learning and battle routes in `systemStatus/database` in
-GrAteApex 3. A quota error on the main project moves learning and leagues to GrAteApex
-Live. If Live also reaches its Firestore quota, learning, leagues, and battles move to
-GrAteApex 3. Devices listen to the shared route so they follow the same project.
+GrAteApex 3. A quota error on the main project moves learning (for learners not moved yet) to GrAteApex
+Live. If Live also reaches its Firestore quota, it moves to GrAteApex 3. Devices listen to the shared route so they follow the same project.
 
 ## Firebase setup for `grate-apex-3`
 
 1. In Firebase Console, open the `grate-apex-3` project and confirm **Authentication**
    and the default **Cloud Firestore** database are enabled.
 2. In `grate-apex-live`, publish the updated
-   [`firestore.live-quiz.rules`](../firestore.live-quiz.rules) so its fallback learning data
+   [`firestore.grate-apex-live.rules`](../firestore.grate-apex-live.rules) so its fallback learning data
    (progress history, review schedule, notes, starred questions, and saved quizzes) is
    accessible only to the signed-in learner who owns it. This project also keeps its
    existing Live Quiz, league, and battle rules.
@@ -60,4 +85,4 @@ current league into the backup the app is reading now (`syncLeaguesToBackups`).
 - `src/lib/grate-apex-3-firebase.ts` — client Firebase app for the third project.
 - `src/data/app-data-failover.ts` — shared learning/battle route and sign-in.
 - `api/_app-data.mjs` — server-side route, league-row, and quota handling.
-- `firestore.live-quiz-backup.rules` — separate rules for the `grate-apex-2` Live Quiz standby.
+- `firestore.grate-apex-2.rules` — separate rules for the `grate-apex-2` Live Quiz standby.
