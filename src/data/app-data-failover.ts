@@ -286,6 +286,46 @@ export async function activateLearningFailover(from: 'main' | 'live') {
   return activateAppDataFailover(from, 'learning');
 }
 
+// ─── Leagues' own home: grate-apex-3 (owner, 2026-12-13, plan step 5) ─────────────────────────
+// League entries and tables live in grate-apex-3 and no longer follow the shared route. A quota
+// error there does not move leagues to another project: the app keeps the table it has and the
+// learner's own XP (which lives with learning) and saves the league figure again after 08:00 GMT.
+
+export const LEAGUE_QUOTA_MESSAGE = "Leagues have used today's free Firebase allowance. Your XP still counts, and the table updates again after 08:00 GMT.";
+
+export class LeagueQuotaError extends Error {
+  code = 'league-quota';
+  constructor() {
+    super(LEAGUE_QUOTA_MESSAGE);
+    this.name = 'LeagueQuotaError';
+  }
+}
+
+/** Where leagues are read and saved: grate-apex-3 when it is set up, else the shared route. */
+export async function getLeagueDataRoute(): Promise<LearningDataRoute> {
+  if (!grateApex3FirebaseConfigured) return getLearningDataRoute();
+  // Never back to another project: if this sign-in fails, the league read fails too and the card
+  // shows its calm "slow to load" text, which is safer than an out-of-date copy elsewhere.
+  await ensureAppDataSignIn().catch(() => {});
+  return 'grate-apex-3';
+}
+
+/** League screens stay on grate-apex-3 (see getLeagueDataRoute). */
+export function watchLeagueDataRoute(onChange: (route: AppDataRoute) => void): Unsubscribe {
+  if (!grateApex3FirebaseConfigured) return watchAppDataRoute(onChange);
+  let stopped = false;
+  void ensureAppDataSignIn().catch(() => currentRoute).then(() => {
+    if (!stopped) onChange({ ...currentRoute, learningRoute: 'grate-apex-3' });
+  });
+  return () => { stopped = true; };
+}
+
+/** A league quota error: leagues stay on grate-apex-3 (LeagueQuotaError) instead of switching. */
+export async function activateLeagueFailover(from: 'main' | 'live') {
+  if (grateApex3FirebaseConfigured) throw new LeagueQuotaError();
+  return activateAppDataFailover(from, 'learning');
+}
+
 /** Keeps open progress, league, and battle screens on the same shared project route. */
 export function watchAppDataRoute(onChange: (route: AppDataRoute) => void): Unsubscribe {
   routeListeners.add(onChange);

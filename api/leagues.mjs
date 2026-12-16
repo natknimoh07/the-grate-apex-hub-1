@@ -452,7 +452,8 @@ export default async function handler(req, res) {
     const tertiaryAdmin = backupAccount ? restAdmin(backupAccount) : null;
     // Only the project the app reads leagues from now gets the daily correction; the other backup
     // is no longer kept as a copy (owner, 2026-12-12).
-    const syncRoute = await appDataRoute({ liveAdmin, backupAdmin: tertiaryAdmin });
+    // Leagues live in grate-apex-3 (2026-12-13), so that is the one project corrected.
+    const syncRoute = tertiaryAdmin ? { learningRoute: 'grate-apex-3' } : await appDataRoute({ liveAdmin, backupAdmin: tertiaryAdmin });
     const targets = syncRoute.learningRoute === 'grate-apex-3' ? [tertiaryAdmin] : syncRoute.learningRoute === 'live' ? [liveAdmin] : [];
     if (!targets.some(Boolean)) return { learners: 0, projects: 0, written: 0, kept: 0, failed: 0, dry, skipped: 'main-route' };
     const report = await syncLeaguesToBackups(firestore(account ? await adminToken(account) : ''), targets, dry);
@@ -484,7 +485,11 @@ export default async function handler(req, res) {
     const backupAccount = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT');
     const liveAdmin = liveAccount ? restAdmin(liveAccount) : null;
     const backupAdmin = backupAccount ? restAdmin(backupAccount) : null;
-    const route = await appDataRoute({ liveAdmin, backupAdmin });
+    // Leagues live in grate-apex-3 (owner, 2026-12-13, plan step 5): the week is settled there,
+    // without reading the route marker, and a quota error never moves leagues elsewhere (the daily
+    // 09:00 run settles a week the midnight run could not). Without that account the older shared
+    // route still decides.
+    const route = backupAdmin ? { learningRoute: 'grate-apex-3' } : await appDataRoute({ liveAdmin, backupAdmin });
     activeRoute = route;
     const backup = route.learningRoute === 'grate-apex-3' ? backupAdmin : route.learningRoute === 'live' ? liveAdmin : null;
     if (authorization.role === 'learner') {

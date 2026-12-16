@@ -22,15 +22,31 @@ takes the furthest XP ledger, every finished lesson and the newest streak. Progr
 or the 6-second time limit continues next time. Nothing is deleted from the old projects. Until
 the move reports done, the learner's app keeps using the route below, so nobody starts from an
 empty record. After it, a quota error on `grate-apex-live` does not switch project: progress
-stays on the device and saves after 08:00 GMT. Leagues still follow the route below.
+stays on the device and saves after 08:00 GMT.
+
+Leagues have their own home in `grate-apex-3` since 2026-12-13 and no longer follow the route
+below. League entries (`leagueEntries/{uid}`) and tables (`leagueTables/{week}_{tier}`) are read,
+saved and settled there only; the settlement reads XP from `grate-apex-live` and copies the
+result into main's `users/{uid}.league`. A quota error on `grate-apex-3` does not switch
+project: `/api/league` and `save-app-league-row` answer 503 with code `league-quota`, the league
+card says the table updates again after 08:00 GMT, and the 09:00 cron run settles a week that
+the midnight run could not.
+
+What stays on purpose (tidy-up, 2026-12-16): this route, the marker `systemStatus/database` and
+the old copies in the earlier projects are kept. Learners whose records haven't moved to
+`grate-apex-live` still read and save through the route, and battles use it when
+`grate-apex-4` isn't configured. Deleting the old copies now would lose those learners' records.
+Remove them only once every active learner has moved.
+
+Deleting an account clears the learner's own records in every project whose service account is
+set, not only main (`deleteFromProject` in `server/account-deletion.mjs`).
 
 `grate-apex-2` is intentionally absent from this route. It is only for Live Quiz.
 The third project does not hold account profiles, posts, chats, or other social data.
 
 The server records the active learning and battle routes in `systemStatus/database` in
-GrAteApex 3. A quota error on the main project moves learning and leagues to GrAteApex
-Live. If Live also reaches its Firestore quota, learning, leagues, and battles move to
-GrAteApex 3. Devices listen to the shared route so they follow the same project.
+GrAteApex 3. A quota error on the main project moves learning (for learners not moved yet) to GrAteApex
+Live. If Live also reaches its Firestore quota, it moves to GrAteApex 3. Devices listen to the shared route so they follow the same project.
 
 ## Firebase setup for `grate-apex-3`
 
