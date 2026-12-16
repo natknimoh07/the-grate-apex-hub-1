@@ -20,6 +20,8 @@ const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
   'legacy:bmc:8h61uj': ['water-repelling', 'water repelling', 'water-hating', 'water hating', 'non-polar and hydrophobic'],
   // Reported 2026-12-09: bile acids are the same molecules before conjugation.
   'legacy:hb2-physiology:3d6c97': ['bile salt', 'bile acids', 'bile acid', 'bile salts and bile acids', 'conjugated bile acids'],
+  // Reported 2026-12-15 (typed version): Excel also lets a range name start with a backslash, as the explanation says.
+  'legacy:compapp:1d69lwu': ['a letter, underscore or backslash', 'a letter, an underscore or a backslash', 'letter, underscore or backslash', 'letter or underscore or backslash', 'a letter, underscore (_) or backslash (\\)'],
   'legacy:bmc:alk25': ['CH3Cl', 'CH3Cl + HCl', 'CH3Cl and hydrogen chloride', 'chloromethane and HCl', 'chloromethane and hydrogen chloride', 'methyl chloride and HCl', 'methyl chloride and hydrogen chloride', 'chloromethane', 'methyl chloride'],
 };
 
