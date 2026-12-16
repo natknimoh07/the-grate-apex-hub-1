@@ -10,6 +10,14 @@
 //   replies on other posts (counters kept right) · their group memberships
 //   (groups they own are deleted) · messages they sent in groups and chats ·
 //   finally the Auth account itself.
+// The other Firebase projects (tidy-up, 2026-12-16): learning, leagues, battles, mocks and Live
+// Quiz each live in their own project now (grate-apex-live, grate-apex-3, grate-apex-4,
+// grate-apex-2), and older copies can still sit in the project a learner used before. So every
+// project in `deps.otherProjects` is cleared of the learner's own records first:
+//   xpLedgers/{uid} with every subcollection · learningMoves/{uid} · leagueEntries/{uid} and their
+//   row in that week's and last week's leagueTables · battleStats/{uid} · battleProfiles/{uid} ·
+//   scheduledMockAttempts/{mock}/learners/{uid} · their Live Quiz participant and answer documents.
+// Not removed there: battle rooms and Live Quiz sessions, which belong to the other players too.
 // Order: data first, login last — if anything fails, the request can simply be
 // sent again (every step is safe to repeat).
 // Not removed: files on Cloudinary (the unsigned preset can't delete; the
@@ -47,8 +55,12 @@ export async function handleAccountDeletion(authorization, deps, now = Date.now(
 }
 
 /** Deletes everything belonging to `uid`, then the Auth account. Safe to repeat. */
-export async function deleteAccount({ auth, db, FieldValue }, uid) {
+export async function deleteAccount({ auth, db, FieldValue, otherProjects = [], scheduledMockIds = [] }, uid) {
   const removed = { documents: 0 };
+  // The other projects first: a failure there leaves the login in place, so the learner can try again.
+  for (const project of otherProjects) {
+    removed[project.name] = await deleteFromProject(project, uid, scheduledMockIds);
+  }
   const del = async (ref) => {
     await db.recursiveDelete(ref);
     removed.documents += 1;
@@ -124,4 +136,51 @@ export async function deleteAccount({ auth, db, FieldValue }, uid) {
     if (error?.code !== 'auth/user-not-found') throw error; // already gone on a retry
   });
   return removed;
+}
+
+/**
+ * Removes the learner's own records from one of the other Firebase projects (tidy-up, 2026-12-16).
+ * `project` is `{ name, db, FieldValue }`. Every step is safe to repeat; returns how many documents went.
+ */
+export async function deleteFromProject({ db, FieldValue }, uid, scheduledMockIds = []) {
+  let documents = 0;
+  const gone = async (ref) => {
+    if ((await ref.get()).exists) {
+      await ref.delete();
+      documents += 1;
+    }
+  };
+
+  // League: take the learner's row out of the tables their entry points to, then the entry.
+  const entryRef = db.doc(`leagueEntries/${uid}`);
+  const league = (await entryRef.get()).data?.()?.league;
+  for (const place of [league, league?.prev]) {
+    if (!place || typeof place.week !== 'string' || !Number.isFinite(Number(place.tier))) continue;
+    const table = db.doc(`leagueTables/${place.week}_${Math.round(Number(place.tier))}`);
+    const rows = (await table.get()).data?.()?.rows;
+    if (rows && Object.hasOwn(rows, uid)) {
+      await table.update({ [`rows.${uid}`]: FieldValue.delete() });
+      documents += 1;
+    }
+  }
+  await gone(entryRef);
+
+  // Learning (with every subcollection) and the move marker.
+  const ledger = db.doc(`xpLedgers/${uid}`);
+  await db.recursiveDelete(ledger);
+  documents += 1;
+  await gone(db.doc(`learningMoves/${uid}`));
+
+  // Battles and mocks: the learner's own documents. Rooms stay, as the opponent shares them.
+  for (const path of [`battleStats/${uid}`, `battleProfiles/${uid}`]) await gone(db.doc(path));
+  for (const mockId of scheduledMockIds) await gone(db.doc(`scheduledMockAttempts/${mockId}/learners/${uid}`));
+
+  // Live Quiz: the learner's place in each quiz and their answers.
+  for (const collection of ['liveQuizParticipants', 'liveQuizAnswers']) {
+    for (const found of (await db.collection(collection).where('uid', '==', uid).get()).docs) {
+      await found.ref.delete();
+      documents += 1;
+    }
+  }
+  return documents;
 }
