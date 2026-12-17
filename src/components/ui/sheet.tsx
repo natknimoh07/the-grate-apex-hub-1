@@ -52,9 +52,15 @@ export function Sheet({
     if (visible) {
       progress.value = reduceMotion ? withTiming(1, { duration: MOTION.micro }) : withSpring(1, SPRING.gentle);
     } else {
-      progress.value = withTiming(0, { duration: reduceMotion ? MOTION.micro : MOTION.standard, easing: Easing.in(Easing.cubic) }, (finished) => {
+      const duration = reduceMotion ? MOTION.micro : MOTION.standard;
+      progress.value = withTiming(0, { duration, easing: Easing.in(Easing.cubic) }, (finished) => {
         if (finished) runOnJS(setMounted)(false);
       });
+      // The popup is removed when that animation reports it finished. If the report is dropped (the
+      // animation was interrupted, or the browser held back its frames), the popup stayed on screen
+      // after its X was pressed. This timer removes it anyway; opening it again cancels the timer.
+      const backstop = setTimeout(() => setMounted(false), duration + 150);
+      return () => clearTimeout(backstop);
     }
   }, [visible, mounted, progress, reduceMotion]);
 

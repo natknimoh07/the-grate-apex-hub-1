@@ -2,6 +2,14 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-17-popups-close",
+      "date": "2026-12-17",
+      "title": "Popups now always close",
+      "points": [
+        "A popup could stay on screen after you pressed its X. It now closes every time."
+      ]
+    },
+    {
       "id": "2026-12-13-ai-daily-limit",
       "date": "2026-12-13",
       "title": "The AI keeps answering in the evening",
