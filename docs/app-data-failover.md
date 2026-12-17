@@ -32,6 +32,15 @@ project: `/api/league` and `save-app-league-row` answer 503 with code `league-qu
 card says the table updates again after 08:00 GMT, and the 09:00 cron run settles a week that
 the midnight run could not.
 
+What stays on purpose (tidy-up, 2026-12-16): this route, the marker `systemStatus/database` and
+the old copies in the earlier projects are kept. Learners whose records haven't moved to
+`grate-apex-live` still read and save through the route, and battles use it when
+`grate-apex-4` isn't configured. Deleting the old copies now would lose those learners' records.
+Remove them only once every active learner has moved.
+
+Deleting an account clears the learner's own records in every project whose service account is
+set, not only main (`deleteFromProject` in `server/account-deletion.mjs`).
+
 `grate-apex-2` is intentionally absent from this route. It is only for Live Quiz.
 The third project does not hold account profiles, posts, chats, or other social data.
 

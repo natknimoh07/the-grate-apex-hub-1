@@ -104,7 +104,15 @@ test('push devices from both places are merged once each, newest place first', (
 
 // Collections used by Table Conferences, which is hidden and not built on the
 // rules yet (the owner will come back to it).
-const KNOWN_WITHOUT_RULES = new Set(['calls/*/participants', 'calls/*/messages']);
+const KNOWN_WITHOUT_RULES = new Set([
+  'calls/*/participants',
+  'calls/*/messages',
+  // Live in other Firebase projects now (2026-12-17: their rules left the main file). The names
+  // are still in the app because it falls back to the main project when those are not set up.
+  'leagueTables',
+  'liveQuizSessions',
+  'liveQuizParticipants',
+]);
 
 function sources(dir) {
   return readdirSync(dir).flatMap((name) => {

@@ -7,8 +7,8 @@ import { sectionQuestions } from '@/data/topics/respiratory-physiology/section-q
 import { lessonQuestions } from '@/data/topics/respiratory-physiology/lesson-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/respiratory-physiology/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/respiratory-physiology/spell-out';
 import { lessons } from '@/data/topics/respiratory-physiology/lessons';
 import { questions } from '@/data/topics/respiratory-physiology/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/respiratory-physiology/sources';
@@ -30,5 +30,5 @@ const built = buildTopic({
   discrepancies,
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const respiratoryPhysiology = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const respiratoryPhysiology = withSpellOut(built, spellOutChunk);

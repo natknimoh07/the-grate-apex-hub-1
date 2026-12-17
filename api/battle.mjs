@@ -17,6 +17,7 @@ import { serviceAccount } from './_admin.mjs';
 import { handleLiveQuiz } from './_live-quiz.mjs';
 import { activateAppDataFallback, appDataRoute, appLeagueEntry, moveLearningToLive, saveAppLeagueRow } from './_app-data.mjs';
 import { handleScheduledMock } from './_scheduled-mock.mjs';
+import { presenceServiceAccount } from './_presence-project.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -216,6 +217,21 @@ export default async function handler(req, res) {
     } catch (error) {
       console.error('Scheduled-mock sign-in token failed:', error);
       return res.status(503).json({ error: 'The scheduled-mock Firebase project could not sign you in.' });
+    }
+  }
+
+  // Online status lives in grate-apex-5 (owner, 2026-12-17). Same idea: the token is minted only
+  // after the learner's main sign-in was verified above, so the app can read and write there.
+  if (body.action === 'grate-apex-5-client-token') {
+    const presenceAccount = presenceServiceAccount();
+    if (!presenceAccount) {
+      return res.status(503).json({ error: 'The online-status Firebase project is not connected on the server yet.', code: 'presence-project-not-configured' });
+    }
+    try {
+      return res.status(200).json({ customToken: await restAdmin(presenceAccount).auth.createCustomToken(uid) });
+    } catch (error) {
+      console.error('Online-status sign-in token failed:', error);
+      return res.status(503).json({ error: 'The online-status Firebase project could not sign you in.' });
     }
   }
 

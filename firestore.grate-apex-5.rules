@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// grate-apex-5: online status only (owner, 2026-12-17). Publish this file as the Firestore rules of
+// the grate-apex-5 project (Firestore Database -> Rules). Learners sign in here with a custom token
+// the server makes for their main account, so request.auth.uid is the same uid as in the main
+// project. The server's service account (Vercel) is not affected by rules.
+//
+//   presence/{uid}  isOnline, lastSeen, appActiveAt
+//     read  - one document at a time (get), by any signed-in learner: the same thing the main
+//             project already shows to every signed-in learner on a profile. Nobody can list the
+//             collection.
+//     write - only the owner of the document, only these three fields, only the right kinds of value.
+//
+// Everything else is refused.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function presenceOk() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['isOnline', 'lastSeen', 'appActiveAt'])
+        && (!('isOnline' in d) || d.isOnline is bool)
+        && (!('lastSeen' in d) || d.lastSeen == null || d.lastSeen is number)
+        && (!('appActiveAt' in d) || d.appActiveAt is number);
+    }
+
+    match /presence/{uid} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create, update: if signedIn() && request.auth.uid == uid && presenceOk();
+      allow delete: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

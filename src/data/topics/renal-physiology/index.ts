@@ -6,8 +6,8 @@
 //   extra-questions.ts — more practice and Assertion–Reason questions
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/renal-physiology/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/renal-physiology/spell-out';
 import { lessons } from '@/data/topics/renal-physiology/lessons';
 import { extraQuestions } from '@/data/topics/renal-physiology/extra-questions';
 import { questions } from '@/data/topics/renal-physiology/questions';
@@ -31,5 +31,5 @@ const built = buildTopic({
   diagrams: [],
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const renalPhysiology = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const renalPhysiology = withSpellOut(built, spellOutChunk);
