@@ -123,7 +123,7 @@
   {
    "id": "hb2-physiology",
    "name": "Physiology",
-   "total": 4411,
+   "total": 6139,
    "topics": [
     {
      "id": "cardiovascular-physiology",
@@ -136,7 +136,7 @@
     {
      "id": "respiratory-physiology",
      "title": "Respiratory Physiology",
-     "easy": 502,
+     "easy": 818,
      "medium": 47,
      "hard": 0,
      "unrated": 132
@@ -144,7 +144,7 @@
     {
      "id": "central-nervous-system",
      "title": "Central Nervous System",
-     "easy": 204,
+     "easy": 594,
      "medium": 0,
      "hard": 0,
      "unrated": 33
@@ -152,7 +152,7 @@
     {
      "id": "endocrinology",
      "title": "Endocrinology",
-     "easy": 127,
+     "easy": 386,
      "medium": 0,
      "hard": 0,
      "unrated": 58
@@ -168,7 +168,7 @@
     {
      "id": "renal-physiology",
      "title": "Renal Physiology",
-     "easy": 229,
+     "easy": 446,
      "medium": 45,
      "hard": 0,
      "unrated": 131
@@ -176,7 +176,7 @@
     {
      "id": "reproductive-physiology",
      "title": "Reproductive Physiology",
-     "easy": 166,
+     "easy": 444,
      "medium": 0,
      "hard": 0,
      "unrated": 21
@@ -184,7 +184,7 @@
     {
      "id": "special-senses",
      "title": "Special Senses",
-     "easy": 162,
+     "easy": 430,
      "medium": 0,
      "hard": 0,
      "unrated": 52

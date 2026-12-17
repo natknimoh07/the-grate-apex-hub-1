@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-17-more-lesson-practice",
+      "date": "2026-12-17",
+      "title": "Many more practice questions in lessons",
+      "points": [
+        "Almost every Physiology and Biochemistry lesson now has a lot more practice questions to work through.",
+        "They cover Respiratory, Nervous System, Hormones, Kidney, Reproduction, Senses, Blood, Immunity and more."
+      ]
+    },
+    {
       "id": "2026-12-17-popups-close",
       "date": "2026-12-17",
       "title": "Popups now always close",

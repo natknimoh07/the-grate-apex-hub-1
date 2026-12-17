@@ -11,6 +11,7 @@ import { polishChunk } from '@/data/topics/renal-physiology/polish';
 import { lessons } from '@/data/topics/renal-physiology/lessons';
 import { extraQuestions } from '@/data/topics/renal-physiology/extra-questions';
 import { questions } from '@/data/topics/renal-physiology/questions';
+import { lessonQuestions } from '@/data/topics/renal-physiology/lesson-questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/renal-physiology/sources';
 
 const built = buildTopic({
@@ -25,7 +26,7 @@ const built = buildTopic({
   contentVersion: 2, // 2: a simulation in every lesson
   concepts,
   lessons,
-  questions: [...questions, ...extraQuestions],
+  questions: [...questions, ...extraQuestions, ...lessonQuestions],
   discrepancies,
   diagrams: [],
 });

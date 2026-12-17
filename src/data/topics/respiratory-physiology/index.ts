@@ -4,6 +4,7 @@
 //   interactive.ts — each lesson's interactive layer
 //   questions.ts   — the quiz bank (with Assertion–Reason questions)
 import { sectionQuestions } from '@/data/topics/respiratory-physiology/section-questions';
+import { lessonQuestions } from '@/data/topics/respiratory-physiology/lesson-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
 import { withPolish } from '@/data/lesson-polish';
@@ -25,7 +26,7 @@ const built = buildTopic({
   contentVersion: 2,
   concepts,
   lessons,
-  questions: [...questions, ...sectionQuestions],
+  questions: [...questions, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
 });
 

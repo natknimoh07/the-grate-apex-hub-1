@@ -9,6 +9,7 @@ import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/reproductive-physiology/polish';
 import { lessons } from '@/data/topics/reproductive-physiology/lessons';
 import { questions } from '@/data/topics/reproductive-physiology/questions';
+import { lessonQuestions } from '@/data/topics/reproductive-physiology/lesson-questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/reproductive-physiology/sources';
 
 const built = buildTopic({
@@ -23,7 +24,7 @@ const built = buildTopic({
   contentVersion: 2, // 2: a simulation in every lesson
   concepts,
   lessons,
-  questions,
+  questions: [...questions, ...lessonQuestions],
   discrepancies,
   diagrams: [],
 });

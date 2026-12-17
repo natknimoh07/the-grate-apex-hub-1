@@ -10,6 +10,7 @@ import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/central-nervous-system/polish';
 import { lessons } from '@/data/topics/central-nervous-system/lessons';
 import { questions } from '@/data/topics/central-nervous-system/questions';
+import { lessonQuestions } from '@/data/topics/central-nervous-system/lesson-questions';
 import { concepts, diagrams, discrepancies, TOPIC_ID } from '@/data/topics/central-nervous-system/sources';
 
 const built = buildTopic({
@@ -25,7 +26,7 @@ const built = buildTopic({
   contentVersion: 1,
   concepts,
   lessons,
-  questions,
+  questions: [...questions, ...lessonQuestions],
   discrepancies,
   diagrams,
 });

@@ -1,0 +1,59 @@
+// Physiology → Central Nervous System: more practice questions for lesson 2 (owner, 2026-12-07), written from the
+// lesson text. IDs: lqL-S-n = lesson L, section S, question n.
+import { fill, mcq, multi, order, tf, type QuestionDraft } from '@/data/topics/build';
+import type { ConceptId } from '@/data/topics/central-nervous-system/sources';
+
+type Q = QuestionDraft<ConceptId>;
+
+export const lessonQuestions2: Q[] = [
+  // ─── S1 The reflex arc ─────────────────────────────────────────────
+  mcq('lq2-1-1', 'reflex-arc', 'What is a reflex?', 'An automatic, rapid and stereotyped response to a stimulus', ['A voluntary movement', 'A learned skill in the majority of normal healthy adults at rest', 'A slow response'], { explanation: 'It happens without thinking.' }),
+  mcq('lq2-1-2', 'reflex-arc', 'How many parts does a reflex arc have?', 'Five', ['Three', 'Four', 'Seven'], { explanation: 'Receptor, afferent, integrating centre, efferent, effector.' }),
+  mcq('lq2-1-3', 'reflex-arc', 'What does the afferent neuron do?', 'Carries the signal to the CNS', ['Carries the command out', 'Contracts the muscle', 'Detects the stimulus in adults'], { explanation: 'It is the sensory neuron.' }),
+  mcq('lq2-1-4', 'reflex-arc', 'What is the effector?', 'A muscle or gland', ['A sensory neuron at rest', 'An interneuron', 'A receptor'], { explanation: 'It carries out the response.' }),
+  mcq('lq2-1-5', 'reflex-arc', 'Where do sensory fibres enter the spinal cord?', 'Through the dorsal root', ['Through the ventral root', 'Through the lateral horn', 'Through the central canal'], { explanation: 'Bell–Magendie law.' }),
+  mcq('lq2-1-6', 'reflex-arc', 'What does damage to a ventral root cause?', 'Paralysis', ['Loss of sensation', 'Pain', 'Increased reflexes only'], { explanation: 'Motor fibres leave by the ventral root.' }),
+  order('lq2-1-7', 'reflex-arc', 'Put the parts of a reflex arc in order.', ['Receptor', 'Afferent neuron', 'Integrating centre', 'Efferent neuron', 'Effector'], { explanation: 'Slide text.' }),
+  // ─── S2 Muscle fibres and the muscle spindle ───────────────────────
+  mcq('lq2-2-1', 'muscle-spindle', 'What does the muscle spindle measure?', 'Muscle length', ['Muscle tension', 'Muscle temperature', 'Blood flow'], { explanation: 'It is a sense organ in the muscle.' }),
+  mcq('lq2-2-2', 'muscle-spindle', 'Which fibres do the work of contraction?', 'Extrafusal fibres', ['Intrafusal fibres', 'Nuclear bag fibres', 'Nuclear chain fibres'], { explanation: 'Supplied by α motor neurons.' }),
+  mcq('lq2-2-3', 'muscle-spindle', 'How does the spindle lie relative to the extrafusal fibres?', 'In parallel', ['In series', 'At right angles', 'Inside the tendon'], { explanation: 'So it is stretched when the muscle is.' }),
+  mcq('lq2-2-4', 'muscle-spindle', 'What are the two kinds of intrafusal fibre?', 'Nuclear bag and nuclear chain fibres', ['Fast and slow fibres', 'Red and white fibres in healthy adults', 'Type I and type II fibres'], { explanation: 'Named by nucleus arrangement.' }),
+  mcq('lq2-2-5', 'muscle-spindle', 'What do primary (Ia) endings respond to?', 'Stretch, especially the rate of length change', ['Length only', 'Tension', 'Temperature in the majority of normal healthy adults at rest'], { explanation: 'They spiral around both fibre types.' }),
+  mcq('lq2-2-6', 'muscle-spindle', 'What do secondary (II) endings respond to?', 'Mainly muscle length itself', ['Rate of change only in adults', 'Tension', 'Pain'], { explanation: 'They are on the chain fibres.' }),
+  mcq('lq2-2-7', 'muscle-spindle', 'Which neurons supply the intrafusal fibres?', 'γ motor neurons', ['α motor neurons', 'Ia afferents', 'Interneurons'], { explanation: 'They adjust spindle sensitivity.' }),
+  // ─── S3 The stretch reflex ─────────────────────────────────────────
+  mcq('lq2-3-1', 'stretch-reflex', 'What is the stretch reflex also called?', 'Myotatic reflex', ['Withdrawal reflex', 'Inverse reflex', 'Crossed reflex'], { explanation: 'The knee jerk is an example.' }),
+  mcq('lq2-3-2', 'stretch-reflex', 'What does tapping the patellar tendon stretch?', 'The quadriceps and its spindles', ['The hamstrings', 'The calf under normal resting conditions', 'The Golgi tendon organs only'], { explanation: 'The muscle then contracts.' }),
+  mcq('lq2-3-3', 'stretch-reflex', 'Which fibres carry the signal into the cord?', 'Ia afferent fibres', ['γ efferents', 'C fibres', 'Ib fibres in adults'], { explanation: 'They synapse on α motor neurons.' }),
+  mcq('lq2-3-4', 'stretch-reflex', 'Why is the stretch reflex monosynaptic?', 'There is only one synapse between the afferent and efferent neurons', ['It has no synapses in the majority of normal healthy adults at rest at rest', 'It has two interneurons', 'It has many synapses'], { explanation: 'That makes it fast.' }),
+  mcq('lq2-3-5', 'stretch-reflex', 'What is its everyday purpose?', 'Keeping muscle length steady against unexpected stretch', ['Producing pain', 'Relaxing the muscle in the majority of normal healthy adults at rest', 'Learning movements'], { explanation: 'It helps maintain posture.' }),
+  mcq('lq2-3-6', 'stretch-reflex', 'Why do doctors test the knee jerk?', 'To check that every part of the arc is intact', ['To test memory', 'To test vision', 'To test blood pressure under normal resting conditions'], { explanation: 'Sensory nerve, cord segment, motor nerve and muscle.' }),
+  tf({ id: 'lq2-3-7', conceptId: 'stretch-reflex', statement: 'The ankle jerk is an example of a monosynaptic stretch reflex.', answer: true, explanation: 'Slide: knee jerk and ankle jerk.' }),
+  // ─── S4 γ-efferent discharge ───────────────────────────────────────
+  mcq('lq2-4-1', 'gamma-efferents', 'What does γ motor neuron firing do to the intrafusal fibre?', 'Contracts its ends, pulling the middle taut', ['Relaxes the fibre under normal resting conditions', 'Contracts the middle', 'Blocks the sensory endings'], { explanation: 'The middle cannot contract itself.' }),
+  mcq('lq2-4-2', 'gamma-efferents', 'What is the effect on the spindle?', 'It becomes more sensitive to stretch', ['It becomes less sensitive', 'It stops firing during quiet breathing', 'It measures tension'], { explanation: 'Already partly stretched.' }),
+  mcq('lq2-4-3', 'gamma-efferents', 'Why does γ activity help during shortening?', 'It keeps the spindle taut so it can still report length', ['It stops the reflex', 'It relaxes the muscle', 'It raises tension in the majority of normal healthy adults at rest'], { explanation: 'Slide text.' }),
+  mcq('lq2-4-4', 'gamma-efferents', 'What controls γ discharge?', 'Descending tracts from the brain', ['The spinal cord alone in most cases', 'The Golgi organs', 'Blood pressure'], { explanation: 'Slide 24.' }),
+  mcq('lq2-4-5', 'gamma-efferents', 'Why do anxious people often have brisk reflexes?', 'γ discharge rises with anxiety', ['Their muscles are larger', 'Their tendons are tighter at rest', 'Their nerves conduct faster'], { explanation: 'Hyperactive reflexes.' }),
+  mcq('lq2-4-6', 'gamma-efferents', 'What is the Jendrassik manoeuvre?', 'Clenching teeth or pulling hooked hands apart to reinforce reflexes', ['Tapping the tendon twice', 'Relaxing the limb fully', 'Stretching the muscle in the majority of normal healthy adults at rest'], { explanation: 'It raises γ discharge.' }),
+  // ─── S5 Reciprocal innervation ─────────────────────────────────────
+  mcq('lq2-5-1', 'stretch-reflex', 'What is an antagonist muscle?', 'A muscle that opposes the action of another', ['A muscle that assists another in healthy adults', 'A tendon', 'A spindle'], { explanation: 'E.g. triceps opposes biceps.' }),
+  mcq('lq2-5-2', 'stretch-reflex', 'What happens to the triceps when the biceps contracts in a stretch reflex?', 'It relaxes', ['It contracts too', 'It shortens', 'It becomes rigid'], { explanation: 'Reciprocal inhibition.' }),
+  mcq('lq2-5-3', 'stretch-reflex', 'How is reciprocal innervation produced?', 'Ia branches excite inhibitory interneurons to the antagonist', ['Ia branches excite the antagonist', 'γ fibres inhibit the agonist in the majority of normal healthy adults at rest', 'Golgi organs relax the agonist'], { explanation: 'Slide 25.' }),
+  mcq('lq2-5-4', 'stretch-reflex', 'What does reciprocal innervation make movement?', 'Smooth and efficient', ['Slow and weak', 'Jerky', 'Rigid in healthy adults'], { explanation: 'Muscles do not fight each other.' }),
+  // ─── S6 The inverse stretch reflex ─────────────────────────────────
+  mcq('lq2-6-1', 'inverse-stretch', 'Where is the Golgi tendon organ?', 'In the tendon at the junction with the muscle', ['Inside the muscle belly in parallel in most cases', 'In the skin', 'In the joint capsule only'], { explanation: 'In series with the muscle.' }),
+  mcq('lq2-6-2', 'inverse-stretch', 'What does the Golgi tendon organ measure?', 'Muscle tension', ['Muscle length', 'Rate of length change', 'Temperature'], { explanation: 'The force the muscle produces.' }),
+  mcq('lq2-6-3', 'inverse-stretch', 'What happens when tendon organs fire strongly?', 'The same muscle relaxes via inhibitory interneurons', ['The muscle contracts more', 'The antagonist relaxes under normal resting conditions', 'Nothing'], { explanation: 'Inverse stretch reflex.' }),
+  mcq('lq2-6-4', 'inverse-stretch', 'What is the protective purpose of the inverse stretch reflex?', 'Prevents the muscle or tendon tearing from excess force', ['Increases force', 'Increases length', 'Raises tone in the majority of normal healthy adults at rest'], { explanation: 'Slide 26.' }),
+  mcq('lq2-6-5', 'inverse-stretch', 'How do spindle and Golgi organ differ?', 'Spindle: in parallel, senses length, causes contraction; Golgi organ: in series, senses tension, causes relaxation', ['Spindle: in series, senses tension; Golgi organ: in parallel, senses length in the majority of normal healthy adults at rest', 'Both sense length', 'Both cause contraction'], { explanation: 'Remember the pair.' }),
+  mcq('lq2-6-6', 'inverse-stretch', 'How does the Golgi tendon reflex help muscle fibres?', 'It helps distribute force evenly among them', ['It makes them contract', 'It lengthens them under normal resting conditions', 'It raises their tone'], { explanation: 'Slide text.' }),
+  // ─── S7 Muscle tone ────────────────────────────────────────────────
+  mcq('lq2-7-1', 'stretch-reflex', 'What is muscle tone?', 'The resistance of muscle to stretch', ['The strength of contraction', 'The size of the muscle', 'The speed of reflexes in healthy adults'], { explanation: 'Slide 27.' }),
+  mcq('lq2-7-2', 'stretch-reflex', 'What mostly produces muscle tone?', 'Low-level reflex activity from the spindles', ['Elastic fibres only under normal resting conditions', 'Fatty tissue', 'Blood flow'], { explanation: 'A few motor units stay active.' }),
+  mcq('lq2-7-3', 'stretch-reflex', 'What is hypotonia?', 'Reduced tone: a floppy limb', ['Increased tone', 'Normal tone in healthy adults', 'Stiffness'], { explanation: 'Flaccidity.' }),
+  mcq('lq2-7-4', 'stretch-reflex', 'What can cause hypotonia?', 'A broken reflex arc or cerebellar disease', ['A stroke affecting the brain’s control', 'Anxiety', 'Exercise in the majority of normal healthy adults at rest'], { explanation: 'Slide text.' }),
+  mcq('lq2-7-5', 'stretch-reflex', 'What causes spasticity?', 'Loss of the brain’s control over spinal reflexes, as after a stroke', ['Broken reflex arc in the majority of normal healthy adults at rest at rest', 'A damaged peripheral nerve', 'Cerebellar disease only'], { explanation: 'Stretch reflexes become overactive.' }),
+  mcq('lq2-7-6', 'stretch-reflex', 'Why is the withdrawal reflex polysynaptic?', 'It involves a chain of interneurons with several synapses', ['It has one synapse', 'It has no synapse in the majority of normal healthy adults at rest', 'It uses only the dorsal root'], { explanation: 'It excites flexors and inhibits extensors.' }),
+];
