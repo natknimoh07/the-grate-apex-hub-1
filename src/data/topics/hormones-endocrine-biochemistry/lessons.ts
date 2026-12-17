@@ -27,7 +27,7 @@ const lesson1: Draft = {
       title: 'The endocrine glands',
       kind: 'overview',
       paragraphs: [
-        'The **endocrine system** is the body’s controlling system alongside the CNS; it interacts with the CNS to coordinate and integrate the body’s activities (slide 8). The lecture counts ten endocrine glands (slide 5):',
+        'The **endocrine system** is the body’s controlling system alongside the CNS; it interacts with the CNS to coordinate and integrate the body’s activities (slide 8). The lecture counts **ten endocrine glands** (slide 5):',
       ],
       steps: [
         { label: 'Hypothalamus' },
@@ -47,9 +47,9 @@ const lesson1: Draft = {
       title: 'What a hormone is',
       kind: 'definitions',
       paragraphs: [
-        'A hormone is a chemical (organic) substance secreted by a **ductless** gland into the extracellular fluid, where it regulates the metabolic function of cells, tissues and organs (slide 8). The endocrine system has a rich vascular and lymphatic drainage.',
-        'Some organs contain discrete areas of **endocrine** tissue and make both hormones and exocrine products — the pancreas and the gonads. Other tissues produce hormones though they are not endocrine glands, e.g. the small intestine, stomach and kidney (slide 8).',
-        '**Adipose** tissue is considered an endocrine organ: it mediates effects on metabolism and inflammation, helps maintain energy homeostasis, and probably contributes to disease. Slide 4 points out that it is missing from the usual picture of the endocrine glands; white and brown adipose tissue (WAT and BAT) have different cellular functions and locations.',
+        'A hormone is a **chemical (organic) substance** secreted by a **ductless** gland into the extracellular fluid, where it regulates the metabolic function of cells, tissues and organs (slide 8). The endocrine system has a rich vascular and lymphatic drainage.',
+        'Some organs contain discrete areas of **endocrine** tissue and make both hormones and exocrine products — the **pancreas** and the gonads. Other tissues produce hormones though they are not endocrine glands, e.g. the small intestine, stomach and kidney (slide 8).',
+        '**Adipose** tissue is considered an endocrine organ: it mediates effects on metabolism and inflammation, helps maintain **energy homeostasis**, and probably contributes to disease. Slide 4 points out that it is missing from the usual picture of the endocrine glands; white and brown adipose tissue (WAT and BAT) have different cellular functions and locations.',
       ],
       sourceRefs: ref([4, 8]),
     },
@@ -57,8 +57,8 @@ const lesson1: Draft = {
       title: 'Target-cell specificity',
       kind: 'mechanism',
       paragraphs: [
-        'Major hormones reach virtually all tissues, but each affects only its **target cells** — those with specific protein receptors for it. Receptors for ACTH, for example, are found on certain cells of the adrenal cortex, whereas thyroxine, the main stimulant of cellular metabolism, has receptors on nearly all body cells (slide 9).',
-        'Hormone–receptor binding is the crucial first step. How strongly a target cell is activated depends equally on three factors (slide 10):',
+        'Major hormones reach virtually all tissues, but each affects *only* its **target cells** — those with specific protein receptors for it. Receptors for **ACTH**, for example, are found on certain cells of the adrenal cortex, whereas **thyroxine**, the main stimulant of cellular metabolism, has receptors on **nearly all body cells** (slide 9).',
+        'Hormone–receptor binding is the crucial first step. How strongly a target cell is activated depends *equally* on **three factors** (slide 10):',
       ],
       steps: [
         { label: 'Blood level of the hormone' },
@@ -70,7 +70,7 @@ const lesson1: Draft = {
     {
       title: 'What hormones control',
       kind: 'overview',
-      paragraphs: ['Slide 11 lists the major processes hormones control and integrate:'],
+      paragraphs: ['Slide 11 lists the **major processes** hormones control and integrate:'],
       steps: [
         { label: 'Reproduction' },
         { label: 'Growth and development' },
@@ -126,7 +126,7 @@ const lesson2: Draft = {
     {
       title: 'What a hormone does',
       kind: 'mechanism',
-      paragraphs: ['A hormonal stimulus typically produces one or more of these changes (slide 13):'],
+      paragraphs: ['A **hormonal stimulus** typically produces one or more of these changes (slide 13):'],
       steps: [
         { label: 'Changes in membrane permeability or electrical state', detail: 'By opening or closing ion channels.' },
         { label: 'Synthesis of proteins or regulatory molecules (e.g. enzymes)' },
@@ -134,16 +134,16 @@ const lesson2: Draft = {
         { label: 'Induction of secretory activity' },
         { label: 'Stimulation of mitosis' },
       ],
-      keyPoints: ['Two main mechanisms (slide 14): peptide hormones use G proteins and second messengers; lipid-soluble (steroid) hormones activate genes directly.'],
+      keyPoints: ['**Two main mechanisms** (slide 14): peptide hormones use **G proteins** and **second messengers**; **lipid-soluble (steroid) hormones** activate genes *directly*.'],
       sourceRefs: ref([13, 14]),
     },
     {
       title: 'cAMP as second messenger',
       kind: 'pathway',
       paragraphs: [
-        'Three membrane components set the cell’s cAMP level: the hormone receptor, the signal transducer (a G protein) and the effector enzyme (adenylate cyclase) (slide 16).',
-        'The hormone — the first messenger — binds its receptor. The G protein relays the signal to adenylate cyclase, which makes cAMP from ATP. The energy comes from GTP hydrolysis: the G protein has GTPase activity, cleaving GTP’s terminal phosphate much as an ATPase cleaves ATP (slides 15–16).',
-        'cAMP activates protein kinases; phosphorylation of proteins then triggers the cell’s responses — enzyme activation, secretion, permeability changes, gene activation (slides 15, 17). Inhibitory G proteins can also inhibit adenylate cyclase (slide 17).',
+        'Three membrane components set the cell’s **cAMP** level (slide 16):\n1. The **hormone receptor**.\n2. The **signal transducer** (a G protein).\n3. The **effector enzyme** (adenylate cyclase).',
+        'The hormone — the first messenger — binds its receptor. The **G protein** relays the signal to **adenylate cyclase**, which makes cAMP from ATP. The energy comes from **GTP hydrolysis**: the G protein has GTPase activity, cleaving GTP’s terminal phosphate much as an ATPase cleaves ATP (slides 15–16).',
+        'cAMP activates **protein kinases**; **phosphorylation** of proteins then triggers the cell’s responses (slides 15, 17):\n- Enzyme activation.\n- Secretion.\n- Permeability changes.\n- Gene activation.\n**Inhibitory G proteins** can also *inhibit* adenylate cyclase (slide 17).',
       ],
       steps: [
         { label: 'Hormone binds receptor', detail: 'First messenger.' },
@@ -152,15 +152,15 @@ const lesson2: Draft = {
         { label: 'cAMP activates protein kinase' },
         { label: 'Protein phosphorylation → cell response' },
       ],
-      keyPoints: ['cAMP hormones (slides 15, 17): ACTH, FSH, LH, PTH, TSH, catecholamines, calcitonin, glucagon.'],
+      keyPoints: ['**cAMP hormones** (slides 15, 17): ACTH, FSH, LH, PTH, TSH, catecholamines, calcitonin, glucagon.'],
       sourceRefs: ref([15, 16, 17]),
     },
     {
       title: 'DAG, IP₃ and calcium',
       kind: 'pathway',
       paragraphs: [
-        'Here the hormone–receptor binding activates a membrane phospholipase that splits PIP₂ (phosphatidylinositol bisphosphate) into **diacylglycerol** (DAG) and IP₃ (inositol trisphosphate) — both second messengers (slide 18).',
-        'DAG activates specific protein kinases; IP₃ releases Ca²⁺ from the endoplasmic reticulum and other stores. Ca²⁺ then acts as a third messenger — directly altering enzymes and ion channels, or by binding the regulatory protein calmodulin (slides 18–19).',
+        'Here the hormone–receptor binding activates a membrane phospholipase that splits **PIP₂** (phosphatidylinositol bisphosphate) into **diacylglycerol** (DAG) and **IP₃** (inositol trisphosphate) — *both* second messengers (slide 18).',
+        '- **DAG** activates specific protein kinases.\n- **IP₃** releases **Ca²⁺** from the endoplasmic reticulum and other stores.\nCa²⁺ then acts as a **third messenger** — directly altering enzymes and ion channels, or by binding the regulatory protein calmodulin (slides 18–19).',
       ],
       steps: [
         { label: 'Hormone → receptor → G protein → phospholipase' },
@@ -168,7 +168,7 @@ const lesson2: Draft = {
         { label: 'DAG → protein kinase' },
         { label: 'IP₃ → Ca²⁺ released from the ER', detail: 'Ca²⁺ (and Ca²⁺–calmodulin) = third messenger.' },
       ],
-      keyPoints: ['Examples on slide 19: catecholamines, TRH, ADH, LHRH, oxytocin.'],
+      keyPoints: ['**Examples** on slide 19: catecholamines, TRH, ADH, LHRH, oxytocin.'],
       sourceRefs: ref([18, 19]),
     },
   ],
@@ -201,7 +201,7 @@ const lesson3: Draft = {
       title: 'Steroid hormones',
       kind: 'classification',
       paragraphs: [
-        'All steroid hormones are derived from **cholesterol** and are lipid-soluble. There are two functional classes (slide 20):',
+        'All steroid hormones are derived from **cholesterol** and are **lipid-soluble**. There are **two functional classes** (slide 20):',
       ],
       table: {
         columns: ['Class', 'Made mainly in', 'Examples and roles'],
@@ -212,8 +212,8 @@ const lesson3: Draft = {
         ],
       },
       keyPoints: [
-        'Mineralocorticoid deficiency → hyperkalaemia (less K⁺ excreted by the kidney) and hyponatraemia (less Na⁺ reabsorbed) (slide 20).',
-        'Steroids are inactivated mainly in the liver and excreted in urine as methyl, sulphate and/or glucuronide conjugates (slide 20).',
+        'Mineralocorticoid deficiency → **hyperkalaemia** (less K⁺ excreted by the kidney) and **hyponatraemia** (less Na⁺ reabsorbed) (slide 20).',
+        'Steroids are inactivated mainly in the **liver** and excreted in urine as methyl, sulphate and/or glucuronide conjugates (slide 20).',
       ],
       sourceRefs: [...ref([20, 25]), ...guy(955)],
       notes: [{ kind: 'clarified', text: 'Slide 20 gives cortisol as an example of a mineralocorticoid. The lecture’s own slides 21 and 25 treat cortisol as the major glucocorticoid made in the zona fasciculata, and Guyton agrees (cortisol from the zona fasciculata/reticularis; aldosterone, the mineralocorticoid, from the zona glomerulosa, p. 955).' }],
@@ -222,9 +222,9 @@ const lesson3: Draft = {
       title: 'Making adrenal steroids',
       kind: 'pathway',
       paragraphs: [
-        'Adrenal steroid synthesis begins with cholesterol — made in the adrenal itself from acetate, or made in the liver and delivered by LDL (slide 21).',
-        'The rate-limiting step for all steroids is cholesterol → pregnenolone. It is stimulated by ACTH in the zona fasciculata and reticularis, and by angiotensin in the zona glomerulosa (slide 21; see note).',
-        'The pathway to progesterone is shared by aldosterone and cortisol. In the zona fasciculata and reticularis, progesterone is hydroxylated at positions 17, 21 and 11 to form cortisol (10–30 mg a day). The zona glomerulosa has no 17-hydroxylase, so it hydroxylates at 21, 11 and 18 instead — making aldosterone (slides 21–22).',
+        'Adrenal steroid synthesis begins with **cholesterol** — made in the adrenal itself from acetate, or made in the liver and delivered by **LDL** (slide 21).',
+        'The **rate-limiting step** for all steroids is **cholesterol → pregnenolone**. It is stimulated (slide 21; see note):\n- By **ACTH** in the zona fasciculata and reticularis.\n- By **angiotensin** in the zona glomerulosa.',
+        'The pathway to progesterone is shared by aldosterone and cortisol:\n- In the **zona fasciculata and reticularis**, progesterone is hydroxylated at positions 17, 21 and 11 to form **cortisol** (10–30 mg a day).\n- The **zona glomerulosa** has *no* **17-hydroxylase**, so it hydroxylates at 21, 11 and 18 instead — making **aldosterone** (slides 21–22).',
       ],
       steps: [
         { label: 'Acetyl-CoA → cholesterol' },
@@ -243,8 +243,8 @@ const lesson3: Draft = {
       title: 'How steroid hormones act',
       kind: 'mechanism',
       paragraphs: [
-        'Steroids are small hydrophobic molecules, so they cross the cell membrane by simple diffusion. Some bind receptors in the cytoplasm and then move into the **nucleus**; others diffuse straight into the nucleus and bind an acceptor molecule (slide 23).',
-        'The activated hormone–**receptor** complex binds specific sites on the chromatin, starting transcription of certain genes. The mRNA moves to the cytoplasm and directs synthesis of specific proteins (slides 23–24).',
+        'Steroids are small **hydrophobic** molecules, so they cross the cell membrane by **simple diffusion**:\n- Some bind receptors in the cytoplasm and then move into the **nucleus**.\n- Others diffuse straight into the nucleus and bind an acceptor molecule (slide 23).',
+        '1. The activated hormone–**receptor** complex binds specific sites on the chromatin, starting **transcription** of certain genes.\n2. The **mRNA** moves to the cytoplasm and directs synthesis of specific proteins (slides 23–24).',
       ],
       steps: [
         { label: 'Steroid diffuses across the membrane' },
@@ -259,8 +259,8 @@ const lesson3: Draft = {
       figure: 'hormones-endocrine-biochemistry:hpa-axis',
       kind: 'regulation',
       paragraphs: [
-        'Blood glucocorticoid levels are controlled by feedback between the hypothalamus, the pituitary and the adrenal cortex (slides 25–26). When cortisol falls, the hypothalamus secretes CRF, which stimulates the anterior pituitary to release ACTH, which stimulates the adrenal cortex to make cortisol (and corticosterone).',
-        'As cortisol rises it acts on receptors in the hypothalamus and pituitary, inhibiting CRF and ACTH production. ACTH also feeds back to inhibit CRF release (slides 25–26).',
+        'Blood glucocorticoid levels are controlled by **feedback** between the hypothalamus, the pituitary and the adrenal cortex (slides 25–26). When cortisol falls:\n1. The **hypothalamus** secretes **CRF**.\n2. CRF stimulates the **anterior pituitary** to release **ACTH**.\n3. ACTH stimulates the adrenal cortex to make **cortisol** (and corticosterone).',
+        'As cortisol *rises* it acts on receptors in the hypothalamus and pituitary, inhibiting **CRF and ACTH** production. ACTH also **feeds back** to inhibit CRF release (slides 25–26).',
       ],
       steps: [
         { label: 'Hypothalamus → CRF (+)' },

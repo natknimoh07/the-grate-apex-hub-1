@@ -32,8 +32,8 @@ const lesson1: Draft = {
       title: 'Why free radicals matter',
       kind: 'overview',
       paragraphs: [
-        'The body makes free radicals all the time, from its own processes, from toxins, radiation or poor digestion, and from disease. Normally it copes, *but* if antioxidants are lacking or production is excessive, cells are damaged. Some researchers see **free radical** damage behind almost every disease: ageing, cancer, impaired immunity, cardiovascular disease, arthritis, Alzheimer’s and Parkinson’s disease (HB slide 4; Fay slide 3).',
-        'Disease itself makes free radicals: infection, inflammation, **ischaemia–reperfusion**, diabetes, cancer and many other diseases are associated with **oxidative stress**, and toxins or radiation add to the excess (2026 slide 6).',
+        'The body makes free radicals all the time:\n- From its own processes.\n- From toxins, radiation or poor digestion.\n- From disease.\nNormally it copes, *but* if **antioxidants** are lacking or production is excessive, cells are damaged. Some researchers see **free radical** damage behind almost every disease: **ageing**, **cancer**, impaired immunity, **cardiovascular disease**, arthritis, **Alzheimer’s** and **Parkinson’s disease** (HB slide 4; Fay slide 3).',
+        'Disease itself makes free radicals: **infection**, **inflammation**, **ischaemia–reperfusion**, **diabetes**, cancer and many other diseases are associated with **oxidative stress**, and toxins or radiation add to the excess (2026 slide 6).',
       ],
       notes: [{ kind: 'annotation', text: 'Speaker notes on HB slide 4 (inadequate antioxidants at the core of disease; life arising from radical reactions) were added to the deck and are not quizzed.' }],
       sourceRefs: [...hb([4]), ...fy([3]), ...sg([6])],
@@ -42,9 +42,9 @@ const lesson1: Draft = {
       title: 'What a free radical is',
       kind: 'definitions',
       paragraphs: [
-        'A **free radical** is any species capable of independent existence with one or more unpaired electrons — a highly reactive entity with a single unpaired electron in its outer orbit. It is unstable and tries to become stable by accepting or donating an electron (HB slides 5–6; 2026 slide 4).',
-        'Two radicals that meet neutralise each other. *But* a radical that reacts with a stable molecule makes a new radical, so radicals drive autocatalytic chain reactions that propagate damage (HB slide 5; Fay slide 7).',
-        'The 2026 lecture speaks of **reactive species** (RS) in general: reactive oxygen, nitrogen, chlorine, bromine, iron and sulphur species. Radical RS carry unpaired electrons and start oxidative chain reactions directly; non-radical RS have none but add to oxidative stress indirectly or by generating radicals. So all oxygen radicals are **ROS**, but *not* all ROS are oxygen radicals: H₂O₂ and peroxynitrite are reactive species that are not free radicals (2026 slides 4, 7).',
+        'A **free radical** is any species capable of independent existence with one or more **unpaired electrons** — a highly reactive entity with a single unpaired electron in its outer orbit. It is *unstable* and tries to become stable by accepting or donating an electron (HB slides 5–6; 2026 slide 4).',
+        'Two radicals that meet **neutralise** each other. *But* a radical that reacts with a stable molecule makes a new radical, so radicals drive **autocatalytic chain reactions** that propagate damage (HB slide 5; Fay slide 7).',
+        'The 2026 lecture speaks of **reactive species** (RS) in general: reactive oxygen, nitrogen, chlorine, bromine, iron and sulphur species.\n- **Radical RS** carry unpaired electrons and start oxidative chain reactions directly.\n- **Non-radical RS** have none but add to oxidative stress indirectly or by generating radicals.\nSo all oxygen radicals are **ROS**, but *not* all ROS are oxygen radicals: **H₂O₂** and **peroxynitrite** are reactive species that are not free radicals (2026 slides 4, 7).',
       ],
       terms: [
         { term: 'Oxygen toxicity', meaning: 'The overall toxic effect of oxidative free radical species at cellular level (HB). The 2026 deck: cell and tissue injury caused by excess oxygen, through oxygen radicals that overwhelm the antioxidant defences.' },
@@ -53,8 +53,8 @@ const lesson1: Draft = {
         { term: 'Oxidative damage', meaning: 'The damage to biomolecules caused by reactive species attacking the constituents of living organisms (2026 deck).' },
       ],
       keyPoints: [
-        '**ROS** have very short half-lives; they arise normally from oxygen metabolism and have roles in cell signalling, *but* rise sharply under environmental stress (HB slide 11).',
-        'Examples of free radicals in the 2026 deck: **superoxide** (O₂·⁻) and the hydroxyl radical (·OH) among the **reactive oxygen species**; nitric oxide (NO·) and nitrogen dioxide (NO₂·) among the reactive nitrogen species (slide 11).',
+        'ROS have very **short half-lives**; they arise normally from oxygen metabolism and have roles in cell signalling, *but* rise sharply under environmental stress (HB slide 11).',
+        'Examples of free radicals in the 2026 deck: **superoxide** (O₂·⁻) and the **hydroxyl radical** (·OH) among the **reactive oxygen species**; **nitric oxide** (NO·) and **nitrogen dioxide** (NO₂·) among the reactive nitrogen species (slide 11).',
       ],
       sourceRefs: [...hb([5, 6, 8, 11, 12]), ...fy([4, 7]), ...sg([4, 5, 7, 11])],
     },
@@ -62,8 +62,8 @@ const lesson1: Draft = {
       title: 'Sources',
       kind: 'classification',
       paragraphs: [
-        'Potential cellular sources include:\n- the mitochondria\n- peroxisomes\n- endoplasmic reticulum\n- cytoplasm\n- lysosomes\n- nucleus and DNA (HB slide 7).',
-        'The 2026 deck maps them in one cell (slide 10): the respiratory chain and oxidases in the mitochondrion; cytochrome P450, cytochrome b5 and Ero1p in the endoplasmic reticulum; oxidases in the peroxisome; xanthine oxidase, catecholamines and flavins in the cytoplasm; cyclooxygenase, lipoxygenase and **NADPH oxidase** (Nox4) at the lipid bilayer; an electron transport system in the lysosome; and Fe²⁺ and Cu⁺ driving the **Fenton reaction**.',
+        'Potential cellular sources include:\n- The **mitochondria**\n- **Peroxisomes**\n- **Endoplasmic reticulum**\n- Cytoplasm\n- Lysosomes\n- Nucleus and **DNA** (HB slide 7).',
+        'The 2026 deck maps them in one cell (slide 10):\n- The **respiratory chain** and oxidases in the mitochondrion.\n- **Cytochrome P450**, cytochrome b5 and Ero1p in the endoplasmic reticulum.\n- Oxidases in the peroxisome.\n- **Xanthine oxidase**, catecholamines and flavins in the cytoplasm.\n- Cyclooxygenase, lipoxygenase and **NADPH oxidase** (Nox4) at the lipid bilayer.\n- An electron transport system in the lysosome.\n- **Fe²⁺** and **Cu⁺** driving the **Fenton reaction**.',
       ],
       table: {
         columns: ['Internal', 'External'],
@@ -77,12 +77,12 @@ const lesson1: Draft = {
         ],
       },
       keyPoints: [
-        '==Normal respiration gives **superoxide**, **H₂O₂**, HOCl and NO; free transition metals (Fe²⁺, Cu⁺) behave as radicals (HB slide 14).==',
-        'Radicals also form by autoxidation (catecholamines, haemoglobin, myoglobin, reduced cytochrome c, thiols) and enzymatic oxidation (xanthine oxidase, prostaglandin synthase, lipoxygenase, aldehyde oxidase) (HB slide 16).',
-        'The 2026 deck groups them simply:\n- endogenous — mitochondrial respiration, enzymatic reactions and immune-cell activation\n- exogenous — UV radiation, ionising radiation, tobacco smoke, pollution, and chemicals and drugs (slide 11).',
-        'The mitochondrial electron transport chain is the major source of **ROS** in aerobic cells: during oxidative phosphorylation electrons leak from complexes I and III and react with oxygen to form **superoxide** (2026 slide 60).',
-        'Enzymes: xanthine oxidase makes **superoxide** and **hydrogen peroxide**; the cytochrome P450 system makes free radicals during drug metabolism and detoxification; nitric oxide synthase makes NO, which can react to form other reactive nitrogen species (2026 slide 60).',
-        'The endoplasmic reticulum and peroxisomes make **ROS** as part of normal function, usually in smaller amounts; fatty acid oxidation in peroxisomes produces **hydrogen peroxide** (2026 slide 60).',
+        'Normal respiration gives superoxide, H₂O₂, **HOCl** and **NO**; free **transition metals** (Fe²⁺, Cu⁺) behave as radicals (HB slide 14).',
+        'Radicals also form by **autoxidation** (catecholamines, haemoglobin, myoglobin, reduced cytochrome c, thiols) and **enzymatic oxidation** (xanthine oxidase, prostaglandin synthase, lipoxygenase, aldehyde oxidase) (HB slide 16).',
+        'The 2026 deck groups them simply: **endogenous** — mitochondrial respiration, enzymatic reactions and immune-cell activation; **exogenous** — UV radiation, ionising radiation, tobacco smoke, pollution, and chemicals and drugs (slide 11).',
+        'The mitochondrial **electron transport chain** is the major source of ROS in aerobic cells: during oxidative phosphorylation electrons leak from **complexes I and III** and react with oxygen to form superoxide (2026 slide 60).',
+        'Enzymes: xanthine oxidase makes superoxide and hydrogen peroxide; the cytochrome P450 system makes free radicals during drug metabolism and detoxification; **nitric oxide synthase** makes NO, which can react to form other **reactive nitrogen species** (2026 slide 60).',
+        'The endoplasmic reticulum and peroxisomes make ROS as part of normal function, usually in smaller amounts; **fatty acid oxidation** in peroxisomes produces **hydrogen peroxide** (2026 slide 60).',
       ],
       sourceRefs: [...hb([7, 9, 14, 16]), ...fy([5, 6, 8]), ...sg([10, 11, 12, 60])],
     },
@@ -90,9 +90,9 @@ const lesson1: Draft = {
       title: 'Ischaemia–reperfusion and the respiratory burst',
       kind: 'mechanism',
       paragraphs: [
-        'During ischaemia xanthine and xanthine oxidase rise greatly, while the antioxidants **superoxide** dismutase and **glutathione peroxidase** are lost — so radicals flood the tissue when blood returns (HB slide 10).',
-        'In the **respiratory burst**, phagocytes consume large amounts of oxygen during phagocytosis; 70–90% of it becomes **superoxide** (HB slide 16).',
-        'Activated neutrophils and macrophages make **ROS** to kill pathogens: NADPH oxidase produces **superoxide**, which goes on to hydrogen peroxide and then hypochlorous acid. This is beneficial in infection *but* harmful if it is excessive or chronic (2026 slide 60). The 2026 lecture treats ischaemia–reperfusion injury as a disease of its own; its full mechanism is in Lesson 6.',
+        'During ischaemia **xanthine** and xanthine oxidase rise greatly, while the antioxidants **superoxide dismutase** and **glutathione peroxidase** are lost — so radicals flood the tissue when blood *returns* (HB slide 10).',
+        'In the **respiratory burst**, phagocytes consume large amounts of oxygen during phagocytosis; **70–90%** of it becomes superoxide (HB slide 16).',
+        'Activated **neutrophils** and **macrophages** make ROS to kill pathogens: **NADPH oxidase** produces superoxide, which goes on to hydrogen peroxide and then **hypochlorous acid**. This is beneficial in infection *but* harmful if it is excessive or chronic (2026 slide 60). The 2026 lecture treats **ischaemia–reperfusion injury** as a disease of its own; its full mechanism is in Lesson 6.',
       ],
       sourceRefs: [...hb([10, 16]), ...sg([60])],
     },
@@ -100,7 +100,7 @@ const lesson1: Draft = {
       title: 'Not all bad: the useful side of reactive species',
       kind: 'overview',
       paragraphs: [
-        'Free radicals, especially **ROS** and reactive nitrogen species, are *not* harmful by nature. At physiological levels they do useful work, which is the subject of **redox** biology (2026 slide 54):',
+        'Free radicals, especially ROS and reactive nitrogen species, are *not* harmful by nature. At physiological levels they do useful work, which is the subject of **redox** biology (2026 slide 54):',
       ],
       steps: [
         { label: 'Host defence', detail: 'Neutrophils use superoxide and HOCl in the respiratory burst to kill microbes.' },
@@ -108,9 +108,9 @@ const lesson1: Draft = {
         { label: 'Vascular tone', detail: 'Nitric oxide (NO·) regulates the tone of blood vessels.' },
       ],
       keyPoints: [
-        'The effect depends on the amount: low concentrations of **H₂O₂** activate MAPK signalling and promote cell survival, *whereas* high concentrations induce apoptosis — **ROS** have concentration-dependent effects (2026 slide 33).',
-        '**ROS** arise normally from oxygen metabolism and have roles in cell signalling (HB slide 11).',
-        'So antioxidants help maintain **redox** balance; they do *not* eliminate **ROS** completely (2026 slide 56).',
+        'The effect depends on the amount: low concentrations of H₂O₂ activate **MAPK signalling** and promote cell survival, *whereas* high concentrations induce **apoptosis** — ROS have **concentration-dependent** effects (2026 slide 33).',
+        'ROS arise normally from oxygen metabolism and have roles in **cell signalling** (HB slide 11).',
+        'So antioxidants help maintain **redox balance**; they do *not* eliminate ROS completely (2026 slide 56).',
       ],
       sourceRefs: [...hb([11]), ...sg([33, 54, 56])],
     },
@@ -145,8 +145,8 @@ const lesson2: Draft = {
       title: 'How radicals form',
       kind: 'mechanism',
       paragraphs: [
-        'A radical forms when a non-radical loses a single electron, leaving behind an unpaired electron and a positive charge (X − e⁻ → X·⁺, a **radical cation**), or gains a single electron (Y + e⁻ → Y·⁻, a radical anion) (2026 slide 8).',
-        'Radicals also form by homolytic fission, when a covalent bond breaks so that each partner keeps one of its two electrons. Radiolysis of water by ionising radiation works this way: one electron goes to the oxygen and one to the hydrogen, giving a hydrogen radical (H·: one proton, one electron, no charge) and a **hydroxyl radical** (·OH: nine protons, nine electrons — four pairs and one unpaired — no charge) (2026 slide 8).',
+        'A radical forms when a non-radical **loses** a single electron, leaving behind an unpaired electron and a positive charge (X − e⁻ → X·⁺, a **radical cation**), or **gains** a single electron (Y + e⁻ → Y·⁻, a **radical anion**) (2026 slide 8).',
+        'Radicals also form by **homolytic fission**, when a covalent bond breaks so that each partner keeps one of its two electrons. **Radiolysis** of water by ionising radiation works this way: one electron goes to the oxygen and one to the hydrogen, giving:\n- A **hydrogen radical** (H·: one proton, one electron, no charge).\n- A **hydroxyl radical** (·OH: nine protons, nine electrons — four pairs and one unpaired — no charge) (2026 slide 8).',
       ],
       terms: [
         { term: 'Radical cation', meaning: 'Formed when a non-radical loses one electron: it has an unpaired electron and a positive charge.' },
@@ -159,8 +159,8 @@ const lesson2: Draft = {
       title: 'How radicals react',
       kind: 'mechanism',
       paragraphs: [
-        'Reactivity depends on the radical and what it meets. Two radicals can pair their electrons into a covalent bond — **superoxide** and nitric oxide give peroxynitrite (ONOO⁻). Most superoxide in the body undergoes dismutation, non-enzymatically or by SOD, to **hydrogen peroxide** and oxygen (HB slide 15; Fay slide 9; 2026 slides 7, 59).',
-        'Most molecules are *not* radicals, so a radical usually meets a non-radical — starting a chain reaction that makes new radicals. Attack on membranes or lipoproteins starts **lipid peroxidation** (e.g. atherosclerosis); attack on DNA causes mutation (HB slide 21; Fay slide 10).',
+        'Reactivity depends on the radical and what it meets. Two radicals can pair their electrons into a **covalent bond** — **superoxide** and nitric oxide give **peroxynitrite** (ONOO⁻). Most superoxide in the body undergoes **dismutation**, non-enzymatically or by **SOD**, to **hydrogen peroxide** and oxygen (HB slide 15; Fay slide 9; 2026 slides 7, 59).',
+        'Most molecules are *not* radicals, so a radical usually meets a non-radical — starting a **chain reaction** that makes new radicals. Attack on membranes or lipoproteins starts **lipid peroxidation** (e.g. atherosclerosis); attack on DNA causes **mutation** (HB slide 21; Fay slide 10).',
         'When a **free radical** reacts with a non-radical, a new radical results. The 2026 lecture gives the ways this can happen (slides 13–14):',
       ],
       steps: [
@@ -190,7 +190,7 @@ const lesson2: Draft = {
         ],
       },
       keyPoints: [
-        '==Other examples: trichloromethyl (CCl₃·) and alkoxyl (RO·) radicals (Fay slide 8).==',
+        'Other examples: **trichloromethyl** (CCl₃·) and **alkoxyl** (RO·) radicals (Fay slide 8).',
         'Peroxynitrite and **H₂O₂** are **reactive species** but *not* free radicals (2026 slide 7).',
       ],
       sourceRefs: [...hb([34]), ...fy([8]), ...sg([7, 11])],
@@ -216,8 +216,8 @@ const lesson2: Draft = {
         { label: 'Haber–Weiss reaction', detail: 'O₂·⁻ + H₂O₂ → O₂ + ·OH + OH⁻, with a metal catalyst.' },
       ],
       paragraphs: [
-        'Transition metals (Fe²⁺, Cu⁺) act as redox catalysts that generate true free radicals from non-radical precursors. The reduced metal (Mⁿ) makes ·OH from **H₂O₂** in the Fenton reaction and is itself oxidised (Mⁿ⁺¹); in the Haber–Weiss reaction **superoxide** reduces it back, giving O₂, so the metal keeps cycling (2026 slide 9).',
-        'Each oxygen molecule we breathe is reduced to water by four electrons added one at a time: O₂ → **superoxide** → **hydrogen peroxide** → hydroxyl radical → water. So where there is life there are oxidants (HB slides 37, 69).',
+        '**Transition metals** (Fe²⁺, Cu⁺) act as **redox catalysts** that generate true free radicals from non-radical precursors:\n- The reduced metal (Mⁿ) makes ·OH from H₂O₂ in the **Fenton reaction** and is itself oxidised (Mⁿ⁺¹).\n- In the **Haber–Weiss reaction** superoxide reduces it back, giving O₂, so the metal keeps cycling (2026 slide 9).',
+        'Each oxygen molecule we breathe is reduced to water by **four electrons** added one at a time: O₂ → superoxide → hydrogen peroxide → **hydroxyl radical** → water. So where there is life there are oxidants (HB slides 37, 69).',
       ],
       sourceRefs: [...hb([20, 37, 69]), ...sg([9, 59])],
     },
@@ -225,10 +225,10 @@ const lesson2: Draft = {
       title: 'Nitric oxide and peroxynitrite',
       kind: 'definitions',
       paragraphs: [
-        '**Nitric oxide** (NO·) is made by nitric oxide synthase (NOS), which converts L-arginine into L-citrulline. There are three isoforms: neuronal (nNOS), endothelial (eNOS) and inducible (iNOS). Soluble in both water and lipid, NO· diffuses easily through the cytoplasm and plasma membrane. It controls enzyme activity and takes part in **redox** regulation by nitrosylating proteins, and it stimulates protein kinases and guanylate cyclase in blood vessels (2026 slide 59).',
-        'Making NO· and **superoxide** together is dangerous: they react at once to form **peroxynitrite** (ONOO⁻). Peroxynitrite is lipid-soluble and about as reactive as hypochlorous acid. With a proton it becomes ONOOH (ONOO⁻ + H⁺ ⇌ ONOOH), which splits into two radicals: ONOOH → ·OH + ·NO₂. Peroxynitrite also forms highly reactive, toxic nitroso-peroxo-carboxylates (ONOOCO₂⁻) (2026 slides 7, 59).',
+        '**Nitric oxide** (NO·) is made by **nitric oxide synthase** (NOS), which converts **L-arginine** into **L-citrulline**. There are three isoforms:\n- Neuronal (**nNOS**)\n- Endothelial (**eNOS**)\n- Inducible (**iNOS**).\nSoluble in both water and lipid, NO· diffuses easily through the cytoplasm and plasma membrane. It controls enzyme activity and takes part in **redox** regulation by **nitrosylating** proteins, and it stimulates protein kinases and guanylate cyclase in blood vessels (2026 slide 59).',
+        'Making NO· and superoxide together is dangerous: they react at once to form **peroxynitrite** (ONOO⁻). Peroxynitrite is **lipid-soluble** and about as reactive as **hypochlorous acid**. With a proton it becomes **ONOOH** (ONOO⁻ + H⁺ ⇌ ONOOH), which splits into two radicals: ONOOH → ·OH + ·NO₂. Peroxynitrite also forms highly reactive, toxic **nitroso-peroxo-carboxylates** (ONOOCO₂⁻) (2026 slides 7, 59).',
       ],
-      keyPoints: ['In atherosclerosis ONOOH readily oxidises LDL, which **superoxide**, **H₂O₂** and NO· cannot do directly (2026 slide 41; Lesson 6).'],
+      keyPoints: ['In **atherosclerosis** ONOOH readily oxidises **LDL**, which superoxide, H₂O₂ and NO· *cannot* do directly (2026 slide 41; Lesson 6).'],
       sourceRefs: sg([7, 11, 41, 59]),
     },
   ],
@@ -261,7 +261,7 @@ const lesson3: Draft = {
     {
       title: 'Mechanisms of toxicity',
       kind: 'classification',
-      paragraphs: ['Radicals — also called oxidants — injure cell and organelle membranes by oxidation (HB slide 17). The mechanisms (HB slide 13; Fay slide 11):'],
+      paragraphs: ['Radicals — also called **oxidants** — injure cell and organelle membranes by **oxidation** (HB slide 17). The mechanisms (HB slide 13; Fay slide 11):'],
       steps: [
         { label: 'Lipid peroxidation', detail: 'Membrane PUFAs are readily attacked.' },
         { label: 'Protein damage', detail: 'Cross-linking and fragmentation; oxidation of cysteine and methionine; altered enzymes and receptors. Proteins and nucleic acids are less susceptible than PUFAs.' },
@@ -270,12 +270,12 @@ const lesson3: Draft = {
         { label: 'Altered calcium homeostasis' },
       ],
       keyPoints: [
-        '==DNA injury may be lethal (cell death, removal by phagocytes) or sublethal (increased permeability, toxicity, mutation) (HB slide 18).==',
-        '**ROS** also act as signals, for example through NF-κB — transcription factors for immunity, inflammation, apoptosis and proliferation — which may link them to disease (HB slide 19).',
-        'Lipids are the biomolecules affected earliest during **oxidative stress** (2026 slide 33).',
-        'The HB figure connects mitochondrial and oxidase production of superoxide to H₂O₂; if Fe²⁺ is available, the Fenton reaction makes **hydroxyl radicals** that directly injure lipids, DNA and proteins (HB slide 20).',
-        'The HB cell-damage figure also shows protein degradation, oxidation disrupting the membrane bilayer, DNA strands unravelling and base pairs being misread, and activation of signalling enzymes such as protein kinases (HB slide 28). The later sections explain these damage pathways in detail.',
-        'In disease (2026 slide 36): oxidised amino acid residues change protein structure, causing fragmentation and cross-linking, loss of function and aggregates; **lipid peroxidation** disrupts the bilayer, costs the cell its integrity and makes reactive aldehydes that damage other molecules; DNA attack gives base changes (e.g. 8-hydroxydeoxyguanosine), strand breaks and mutations that can lead to cancer.',
+        'DNA injury may be **lethal** (cell death, removal by phagocytes) or **sublethal** (increased permeability, toxicity, mutation) (HB slide 18).',
+        '**ROS** also act as signals, for example through **NF-κB** — transcription factors for immunity, inflammation, apoptosis and proliferation — which may link them to disease (HB slide 19).',
+        '**Lipids** are the biomolecules affected **earliest** during **oxidative stress** (2026 slide 33).',
+        'The HB figure connects mitochondrial and oxidase production of **superoxide** to H₂O₂; if **Fe²⁺** is available, the **Fenton reaction** makes **hydroxyl radicals** that directly injure lipids, DNA and proteins (HB slide 20).',
+        'The HB cell-damage figure also shows **protein degradation**, oxidation disrupting the **membrane bilayer**, DNA strands unravelling and base pairs being misread, and activation of signalling enzymes such as **protein kinases** (HB slide 28). The later sections explain these damage pathways in detail.',
+        'In disease (2026 slide 36): oxidised amino acid residues change **protein structure**, causing fragmentation and cross-linking, loss of function and aggregates; **lipid peroxidation** disrupts the bilayer, costs the cell its integrity and makes **reactive aldehydes** that damage other molecules; DNA attack gives base changes (e.g. **8-hydroxydeoxyguanosine**), strand breaks and mutations that can lead to cancer.',
       ],
       sourceRefs: [...hb([13, 17, 18, 19, 20, 28]), ...fy([11]), ...sg([33, 36])],
     },
@@ -283,8 +283,8 @@ const lesson3: Draft = {
       title: 'Lipid peroxidation',
       kind: 'pathway',
       paragraphs: [
-        '**Lipid peroxidation** is the oxidative degradation of lipids with C=C double bonds: radicals “steal” electrons from **membrane** lipids. PUFAs are most affected, because the methylene (–CH₂–) groups between their double bonds have especially reactive hydrogens — a double bond weakens the C–H bonds next to it (HB slides 22, 29).',
-        'In the 2026 lecture (slides 18–21) the targets are **membrane** lipids and proteins. Peroxidation is initiated by addition of a **reactive species** to a lipid or, more usually, by abstraction of a hydrogen atom from a methylene group, which leaves a carbon-centred radical. Removal of H· can happen at several places in the chain. The carbon radical can stabilise itself by molecular rearrangement into a conjugated diene, and it reacts with O₂ to form a peroxyl (peroxy) radical: R· + O₂ → ROO· (also written RO₂·). The peroxyl radical takes H· from an adjacent fatty-acid side-chain, giving a lipid hydroperoxide (ROOH) and a new carbon radical that reacts with O₂ in turn, so the chain continues.',
+        'Lipid peroxidation is the oxidative degradation of lipids with **C=C double bonds**: radicals “steal” electrons from **membrane** lipids. **PUFAs** are most affected, because the **methylene** (–CH₂–) groups between their double bonds have especially reactive hydrogens — a double bond weakens the C–H bonds next to it (HB slides 22, 29).',
+        'In the 2026 lecture (slides 18–21) the targets are membrane lipids and proteins:\n1. Peroxidation is initiated by addition of a **reactive species** to a lipid or, more usually, by **abstraction of a hydrogen atom** from a methylene group, which leaves a **carbon-centred radical**. Removal of H· can happen at several places in the chain.\n2. The carbon radical can stabilise itself by molecular rearrangement into a **conjugated diene**, and it reacts with O₂ to form a **peroxyl** (peroxy) radical: R· + O₂ → ROO· (also written RO₂·).\n3. The peroxyl radical takes H· from an adjacent fatty-acid side-chain, giving a **lipid hydroperoxide** (ROOH) and a new carbon radical that reacts with O₂ in turn, so the chain continues.',
       ],
       steps: [
         { label: 'Initiation', detail: 'A radical abstracts a hydrogen from a PUFA side-chain: LH + X· → L· + XH, leaving an unpaired electron on carbon. Inhibited by tocopherols, mannitol and formate.' },
@@ -293,8 +293,8 @@ const lesson3: Draft = {
         { label: 'Termination', detail: 'Radicals combine into non-radical products: LOO· + LOO·, L· + LOO·, L· + L· (e.g. stable dimers).' },
       ],
       keyPoints: [
-        '**Lipid peroxidation** is an indicator of **oxidative stress**. Phototherapy may cause haemolysis this way, and end-products such as malondialdehyde form DNA adducts with deoxyadenosine and deoxyguanosine — mutagenic and carcinogenic (HB slide 24).',
-        'Peroxyl radicals have other reactions too: they oxidise cholesterol, attack **membrane** proteins, and two peroxyl radicals can react together to form singlet oxygen (¹O₂) — the Russell mechanism. Singlet oxygen can also react directly with the lipid to give the hydroperoxide (2026 slide 18).',
+        'Lipid peroxidation is an indicator of oxidative stress. **Phototherapy** may cause haemolysis this way, and end-products such as **malondialdehyde** form **DNA adducts** with deoxyadenosine and deoxyguanosine — mutagenic and carcinogenic (HB slide 24).',
+        'Peroxyl radicals have other reactions too: they oxidise **cholesterol**, attack membrane proteins, and two peroxyl radicals can react together to form **singlet oxygen** (¹O₂) — the **Russell mechanism**. Singlet oxygen can also react directly with the lipid to give the hydroperoxide (2026 slide 18).',
       ],
       notes: [
         { kind: 'clarified', text: 'Slide 21 runs two ideas together: “The RO₂· combines with the H· that it abstracts to give a lipid hydroperoxide (ROOH), which result when a peroxyl radical attacks another double bond in the same fatty-acid residue.” In the reference textbook (Halliwell and Gutteridge, the deck’s own source), the hydroperoxide comes from the H· taken from a neighbouring chain; attack on another double bond of the same fatty acid gives cyclic peroxides instead.' },
@@ -305,7 +305,7 @@ const lesson3: Draft = {
     {
       title: 'Protein damage',
       kind: 'mechanism',
-      paragraphs: ['**Reactive species** damage proteins in several ways (2026 slides 23–24):'],
+      paragraphs: ['Reactive species damage proteins in several ways (2026 slides 23–24):'],
       steps: [
         { label: 'Thiol oxidation', detail: 'Thiol (–SH) groups, as in cysteine, are easily oxidised by reactive species.' },
         { label: 'Methionine oxidation', detail: 'The thioether linkage of methionine (–CH₂–CH₂–S–CH₃) is readily oxidised by ·OH, ¹O₂, HOCl, HOBr and ONOOH to methionine sulphoxide; methionine sulphoxide reductases can reverse it.' },
@@ -313,8 +313,8 @@ const lesson3: Draft = {
         { label: 'Secondary damage', detail: 'Secondary products of lipid peroxidation (MDA and HNE) and glycation/glycoxidation also damage proteins.' },
       ],
       keyPoints: [
-        'Damaged proteins work poorly: receptors, antibodies, signal transduction proteins, enzymes, and structural and transport proteins can all be impaired (2026 slide 24).',
-        'Increased levels of oxidative protein damage in vivo have been associated with multiple diseases, including cancer (2026 slide 23).',
+        'Damaged proteins work poorly: **receptors**, **antibodies**, signal transduction proteins, **enzymes**, and structural and transport proteins can all be impaired (2026 slide 24).',
+        'Increased levels of **oxidative protein damage** in vivo have been associated with multiple diseases, including **cancer** (2026 slide 23).',
       ],
       sourceRefs: sg([23, 24, 36]),
     },
@@ -322,9 +322,9 @@ const lesson3: Draft = {
       title: 'DNA damage',
       kind: 'mechanism',
       paragraphs: [
-        '**Hydroxyl radicals** generated near DNA attack purine and pyrimidine bases. Guanine becomes 8-hydroxyguanine, a mutagenic lesion, or ring-opened guanine, which halts DNA replication (Fay slide 14; HB slide 26).',
-        'A study of estradiol catechols found that copper-dependent oxidation generates **ROS** that damage DNA; the damage seemed to come from localised singlet oxygen or a bound **reactive species** *rather than* free hydroxyl radicals (HB slides 26–27; Fay slide 15).',
-        'The 2026 lecture: **reactive species** damage DNA directly, by strand breakage and by chemical modification of the bases or of 2-deoxyribose. Guanine is the base most susceptible to oxidation, giving 8-hydroxydeoxyguanosine (8-OHdG) — ·OH adds to position 8 of its ring. The biological significance depends on the extent of the damage, where it is in the genome and how fast it can be repaired (2026 slides 13, 16).',
+        '**Hydroxyl radicals** generated near DNA attack **purine** and **pyrimidine** bases. Guanine becomes **8-hydroxyguanine**, a mutagenic lesion, or **ring-opened guanine**, which halts DNA replication (Fay slide 14; HB slide 26).',
+        'A study of **estradiol catechols** found that **copper**-dependent oxidation generates ROS that damage DNA; the damage seemed to come from localised singlet oxygen or a bound reactive species *rather than* free hydroxyl radicals (HB slides 26–27; Fay slide 15).',
+        'The 2026 lecture: reactive species damage DNA directly, by **strand breakage** and by chemical modification of the **bases** or of **2-deoxyribose**. **Guanine** is the base most susceptible to oxidation, giving **8-hydroxydeoxyguanosine** (8-OHdG) — ·OH adds to position 8 of its ring. The biological significance depends on the extent of the damage, where it is in the genome and how fast it can be repaired (2026 slides 13, 16).',
       ],
       sourceRefs: [...hb([26, 27]), ...fy([14, 15]), ...sg([13, 16])],
     },
@@ -332,7 +332,7 @@ const lesson3: Draft = {
       title: 'What happens to damaged DNA',
       kind: 'mechanism',
       paragraphs: [
-        'Repair itself can fail: **reactive species** damage the polymerases and repair enzymes; damaged polymerases replicate DNA inaccurately; and a rise in intracellular free Ca²⁺ activates nucleases that cleave DNA (2026 slide 17).',
+        'Repair itself can fail:\n- Reactive species damage the **polymerases** and repair enzymes.\n- Damaged polymerases replicate DNA inaccurately.\n- A rise in intracellular free **Ca²⁺** activates **nucleases** that cleave DNA (2026 slide 17).',
         'The 2026 figure (slide 37) follows one chemically altered base — a **cytosine** deaminated to uracil, giving a U·G mismatch — down four routes:',
       ],
       steps: [
@@ -342,8 +342,8 @@ const lesson3: Draft = {
         { label: '4. Mismatch repair gone wrong', detail: 'MSH2–MSH6 (MutS homologues 2 and 6) and exonuclease I remove a stretch around the mismatch; error-prone polymerases filling it can add mutations at C/G and A/T, and a gap opposite a gap or nick gives a DSB.' },
       ],
       keyPoints: [
-        'Types of **DNA damage** the repair machinery meets (2026 slide 38): point mutations (replication errors, deamination), microsatellite variation (polymerase slippage), depurination (heat), alkylation (alkylating agents), thymine dimers (UV irradiation) and strand breaks (X-irradiation).',
-        'Double-strand breaks are repaired by non-homologous end joining (NHEJ) or homology-directed repair (HDR) (2026 slide 38).',
+        'Types of **DNA damage** the repair machinery meets (2026 slide 38): **point mutations** (replication errors, deamination), **microsatellite variation** (polymerase slippage), **depurination** (heat), **alkylation** (alkylating agents), **thymine dimers** (UV irradiation) and **strand breaks** (X-irradiation).',
+        '**Double-strand breaks** are repaired by **non-homologous end joining** (NHEJ) or **homology-directed repair** (HDR) (2026 slide 38).',
       ],
       sourceRefs: sg([17, 37, 38]),
     },
@@ -358,7 +358,7 @@ const lesson3: Draft = {
         { label: 'Switches on genes', detail: 'Activates NF-κB and other redox-sensitive transcription factors (2026 slide 41).' },
         { label: 'Immunogenic', detail: 'Elicits autoantibodies and reactive T cells.' },
       ],
-      keyPoints: ['Activated monocytes and macrophages make O₂·⁻, **H₂O₂** and possibly NO·, *but* none of these can oxidise LDL directly; ONOOH readily does (2026 slide 41). The whole disease process is in Lesson 6.'],
+      keyPoints: ['Activated monocytes and macrophages make O₂·⁻, **H₂O₂** and possibly NO·, *but* none of these can oxidise LDL directly; **ONOOH** readily does (2026 slide 41). The whole disease process is in Lesson 6.'],
       sourceRefs: [...hb([32, 33]), ...sg([41])],
     },
   ],
@@ -392,9 +392,9 @@ const lesson4: Draft = {
       title: 'What antioxidants are',
       kind: 'definitions',
       paragraphs: [
-        'Antioxidants protect against harmful oxygen-derived radicals. An **antioxidant** is a molecule stable enough to donate an electron to a radical and neutralise it. The body has its own (in vivo) antioxidants and we can add more from outside; normally radicals and antioxidants are balanced. Serum antioxidant activity is measured as % inhibition of **lipid peroxidation** in a standard brain homogenate (HB slides 38, 47).',
-        'A good **antioxidant** is relatively unreactive as a radical, is repaired rapidly and decays to harmless products. When the balance breaks — more radicals or fewer antioxidants — **oxidative stress** results (HB slide 50).',
-        'The 2026 lecture defines an antioxidant more broadly: any substance that delays, prevents or removes **oxidative damage** to a target molecule. Antioxidants help maintain redox balance; they do *not* eliminate **ROS** completely (2026 slides 4, 56).',
+        'Antioxidants protect against harmful oxygen-derived radicals. An **antioxidant** is a molecule stable enough to **donate an electron** to a radical and neutralise it. The body has its own (**in vivo**) antioxidants and we can add more from outside; normally radicals and antioxidants are **balanced**. Serum antioxidant activity is measured as % inhibition of **lipid peroxidation** in a standard brain homogenate (HB slides 38, 47).',
+        'A good antioxidant is relatively **unreactive** as a radical, is **repaired rapidly** and decays to **harmless products**. When the balance breaks — more radicals or fewer antioxidants — **oxidative stress** results (HB slide 50).',
+        'The 2026 lecture defines an antioxidant more broadly: any substance that **delays, prevents or removes oxidative damage** to a target molecule. Antioxidants help maintain **redox balance**; they do *not* eliminate **ROS** completely (2026 slides 4, 56).',
       ],
       sourceRefs: [...hb([38, 47, 50]), ...fy([24]), ...sg([4, 56])],
     },
@@ -408,8 +408,8 @@ const lesson4: Draft = {
         { label: 'Chelating transition metals', detail: 'Transferrin, lactoferrin and ferritin hold iron; caeruloplasmin and albumin hold copper.' },
       ],
       keyPoints: [
-        'Preventive antioxidants are binding proteins that keep free ions bound (transferrin for Fe, caeruloplasmin for Cu); scavenger (chain-breaking) antioxidants break the radical chain (HB slide 43).',
-        'Largely extracellular: transferrin, lactoferrin, caeruloplasmin, haemopexin, haptoglobin. Both inside and outside cells: α-tocopherol. GSH, urate, α-tocopherol and ascorbate react directly with radicals, non-catalytically (HB slide 47).',
+        '**Preventive antioxidants** are binding proteins that keep free ions bound (**transferrin** for Fe, **caeruloplasmin** for Cu); **scavenger** (chain-breaking) antioxidants break the radical chain (HB slide 43).',
+        'Largely **extracellular**: transferrin, lactoferrin, caeruloplasmin, haemopexin, haptoglobin. Both inside and outside cells: **α-tocopherol**. GSH, urate, α-tocopherol and ascorbate react directly with radicals, **non-catalytically** (HB slide 47).',
       ],
       sourceRefs: hb([39, 43, 46, 47]),
     },
@@ -417,7 +417,7 @@ const lesson4: Draft = {
       title: 'Principles of antioxidant defence',
       kind: 'classification',
       paragraphs: [
-        'The 2026 lecture sets out the general principles of defence (slides 26–28). The simplest is to minimise exposure to oxygen: food manufacturers seal foods under nitrogen or in vacuum packs, or coat them with wax, and the lecture gives stem cells as an example in the body. Beyond that:',
+        'The 2026 lecture sets out the general principles of defence (slides 26–28). The simplest is to **minimise exposure to oxygen**: food manufacturers seal foods under **nitrogen** or in **vacuum packs**, or coat them with **wax**, and the lecture gives **stem cells** as an example in the body. Beyond that:',
       ],
       steps: [
         { label: 'Catalytic removal', detail: 'Enzymes remove reactive species: superoxide dismutase and catalase.' },
@@ -446,8 +446,8 @@ const lesson4: Draft = {
         ],
       },
       keyPoints: [
-        'Selenium, copper, manganese and zinc are needed by these enzymes, so dietary shortage of these minerals weakens enzymatic defence (HB slide 48; Fay slide 25).',
-        'The 2026 figure (slide 28) shows the antioxidant enzyme system as six enzymes: SOD, **catalase**, **glutathione peroxidase**, glutathione reductase, thioredoxin reductase and peroxiredoxin. Non-enzymatic antioxidants — vitamins A, C and E, flavonoids, carotenoids and glutathione — turn free radicals into non-radicals.',
+        '**Selenium**, **copper**, **manganese** and **zinc** are needed by these enzymes, so dietary shortage of these minerals weakens enzymatic defence (HB slide 48; Fay slide 25).',
+        'The 2026 figure (slide 28) shows the antioxidant enzyme system as six enzymes: **SOD**, **catalase**, **glutathione peroxidase**, **glutathione reductase**, **thioredoxin reductase** and **peroxiredoxin**. **Non-enzymatic antioxidants** — vitamins A, C and E, flavonoids, carotenoids and glutathione — turn free radicals into non-radicals.',
       ],
       sourceRefs: [...hb([40, 48]), ...fy([24, 25]), ...sg([28])],
     },
@@ -455,7 +455,7 @@ const lesson4: Draft = {
       title: 'Protecting red cells: NADPH and glutathione',
       kind: 'pathway',
       paragraphs: [
-        'Red cells carry oxygen on iron, so they need strong defences (2026 slide 29). Oxyhaemoglobin can release **superoxide** and become methaemoglobin, which methaemoglobin reductases (MR) turn back into haemoglobin using NADH (or NADPH).',
+        'Red cells carry oxygen on iron, so they need strong defences (2026 slide 29). **Oxyhaemoglobin** can release **superoxide** and become **methaemoglobin**, which **methaemoglobin reductases** (MR) turn back into haemoglobin using **NADH** (or NADPH).',
       ],
       steps: [
         { label: 'Superoxide', detail: 'Superoxide dismutase (CuZnSOD) turns it into H₂O₂.' },
@@ -464,9 +464,9 @@ const lesson4: Draft = {
         { label: 'NADPH supplied', detail: 'By the pentose phosphate pathway (PPP), whose glucose 6-phosphate dehydrogenase (G6PD) turns glucose 6-phosphate into 6-phosphoglucono-δ-lactone.' },
       ],
       keyPoints: [
-        'The same cycle is on 2026 slide 3: GSH donates electrons to reduce **H₂O₂** to water (**glutathione peroxidase**) and to reduce oxidised cysteine residues (–S–S–) of enzymes and other proteins back to –SH, reactivating them; GSSG is reduced back to GSH by NADPH.',
-        'In mitochondria (2026 slide 3) **superoxide** forms when partly reduced ubiquinone (Q) passes an electron to O₂; SOD makes **H₂O₂**, glutathione peroxidase removes it, and nicotinamide nucleotide transhydrogenase supplies NADPH.',
-        'Singlet oxygen is involved in red cell damage in G6PD deficiency (HB slide 36).',
+        'The same cycle is on 2026 slide 3: **GSH** donates electrons to reduce **H₂O₂** to water (glutathione peroxidase) and to reduce oxidised cysteine residues (–S–S–) of enzymes and other proteins back to –SH, reactivating them; **GSSG** is reduced back to GSH by **NADPH**.',
+        'In mitochondria (2026 slide 3) superoxide forms when partly reduced **ubiquinone** (Q) passes an electron to O₂; SOD makes H₂O₂, glutathione peroxidase removes it, and **nicotinamide nucleotide transhydrogenase** supplies NADPH.',
+        '**Singlet oxygen** is involved in red cell damage in **G6PD deficiency** (HB slide 36).',
       ],
       sourceRefs: [...sg([3, 29]), ...hb([36])],
     },
@@ -482,9 +482,9 @@ const lesson4: Draft = {
         ],
       },
       keyPoints: [
-        'Other antioxidants: **glutathione**, CoQ10, uric acid, albumin. Drugs: xanthine oxidase inhibitors (allopurinol), “NADPH inhibitors” (adenosine, Ca²⁺ channel blockers), and inhibitors of iron **redox** cycling (deferoxamine, apotransferrin) (HB slide 45).',
-        '==Humans lack L-gulonolactone oxidase, so vitamin C comes from the diet *only*. Good sources: oranges, lemons, guava, berries, mango, broccoli and peppers (2026 slide 32).==',
-        'Carotenoids include lycopene; urate (uric acid), bilirubin and dietary polyphenols are also antioxidants (2026 slides 28, 31).',
+        'Other antioxidants: **glutathione**, **CoQ10**, **uric acid**, albumin. Drugs: xanthine oxidase inhibitors (**allopurinol**), “NADPH inhibitors” (adenosine, Ca²⁺ channel blockers), and inhibitors of iron **redox** cycling (**deferoxamine**, apotransferrin) (HB slide 45).',
+        'Humans lack **L-gulonolactone oxidase**, so **vitamin C** comes from the diet *only*. Good sources: oranges, lemons, guava, berries, mango, broccoli and peppers (2026 slide 32).',
+        '**Carotenoids** include **lycopene**; **urate** (uric acid), **bilirubin** and dietary **polyphenols** are also antioxidants (2026 slides 28, 31).',
       ],
       sourceRefs: [...hb([41, 44, 45]), ...sg([28, 31, 32])],
     },
@@ -492,8 +492,8 @@ const lesson4: Draft = {
       title: 'Stopping lipid peroxidation: antioxidants as a team',
       kind: 'mechanism',
       paragraphs: [
-        'Vitamin E (α-tocopherol) is a radical-scavenging **antioxidant**: it reacts with the lipid peroxyl radical (LO₂·) before that radical can attack a lipid (LH) to make a lipid hydroperoxide (LOOH) and a new lipid radical (L·). In the 2026 figure (slide 22) the rate constant for this chain inhibition is about 10⁶, against about 10² for chain propagation, so vitamin E wins easily.',
-        '**Vitamin E** then becomes a radical itself (E·, the α-tocopheroxyl radical). Vitamin C (ascorbate) or ubiquinol can reduce it back to vitamin E. Otherwise E· may attack LH or LOOH, restarting chain oxidation; react with another LO₂· to form an adduct; or react with a second E· to form a dimer, a stable non-radical product (2026 slide 22).',
+        '**Vitamin E** (α-tocopherol) is a radical-scavenging antioxidant: it reacts with the **lipid peroxyl radical** (LO₂·) before that radical can attack a lipid (LH) to make a lipid hydroperoxide (LOOH) and a new lipid radical (L·). In the 2026 figure (slide 22) the rate constant for this chain inhibition is about **10⁶**, against about **10²** for chain propagation, so vitamin E wins easily.',
+        'Vitamin E then becomes a radical itself (E·, the **α-tocopheroxyl radical**). **Vitamin C** (ascorbate) or **ubiquinol** can reduce it back to vitamin E. Otherwise E· may:\n- Attack LH or LOOH, restarting chain oxidation.\n- React with another LO₂· to form an **adduct**.\n- React with a second E· to form a **dimer**, a stable non-radical product (2026 slide 22).',
         'The antioxidants act synergistically, passing the electron along a chain (2026 slide 30):',
       ],
       steps: [
@@ -503,8 +503,8 @@ const lesson4: Draft = {
         { label: 'Enzymes and NAD(P)H', detail: 'GSSG is enzymatically regenerated to GSH using NAD(P)H.' },
       ],
       keyPoints: [
-        'GPx4 (**glutathione peroxidase** 4) uses GSH to reduce lipid hydroperoxides (LOOH) to harmless lipid alcohols (LOH), preventing iron-mediated **lipid peroxidation**: otherwise Fe²⁺ turns LOOH into alkoxyl radicals (LO·), leading to ferroptosis. RSL3 (Ras-selective lethal 3) and withaferin A inhibit GPx4 (2026 slide 22).',
-        'PON1, one of the paraoxonases (PON), hydrolyses lipid hydroperoxides and prevents oxidative alteration of LDL (2026 slide 22).',
+        '**GPx4** (glutathione peroxidase 4) uses **GSH** to reduce lipid hydroperoxides (LOOH) to harmless **lipid alcohols** (LOH), preventing iron-mediated lipid peroxidation: otherwise Fe²⁺ turns LOOH into **alkoxyl radicals** (LO·), leading to **ferroptosis**. **RSL3** (Ras-selective lethal 3) and withaferin A inhibit GPx4 (2026 slide 22).',
+        '**PON1**, one of the **paraoxonases** (PON), hydrolyses lipid hydroperoxides and prevents oxidative alteration of **LDL** (2026 slide 22).',
       ],
       sourceRefs: sg([22, 30]),
     },
@@ -512,9 +512,9 @@ const lesson4: Draft = {
       title: 'Sources',
       kind: 'definitions',
       paragraphs: [
-        'Antioxidants come as medicines (vitamins A, C, E; cystine, **glutathione**, methionine; selenium, zinc) and in food: green and yellow vegetables, turmeric, garlic, grapes, tea, berries, carrots, spinach, broccoli, red meat, kidney and liver (HB slide 42).',
-        'Phytochemicals: **carotenoids** (carrots, tomatoes, greens, mangoes, spinach, legumes, nuts) and polyphenolic flavonoids (berries, green tea, apples, chocolate, red grapes) (HB slide 49; Fay slide 27).',
-        'We can minimise the effects of free radicals by eating fresh fruits and vegetables, which supplement the body’s own **antioxidant** systems. They provide dietary antioxidants (vitamins C and E, carotenoids, polyphenols) and micronutrients such as selenium and zinc that the antioxidant enzymes need (2026 slide 57). Natural phenolic compounds (2026 slide 61):',
+        'Antioxidants come as **medicines** (vitamins A, C, E; cystine, glutathione, methionine; selenium, zinc) and in **food**: green and yellow vegetables, turmeric, garlic, grapes, tea, berries, carrots, spinach, broccoli, red meat, kidney and liver (HB slide 42).',
+        '**Phytochemicals**: **carotenoids** (carrots, tomatoes, greens, mangoes, spinach, legumes, nuts) and polyphenolic **flavonoids** (berries, green tea, apples, chocolate, red grapes) (HB slide 49; Fay slide 27).',
+        'We can minimise the effects of free radicals by eating **fresh fruits and vegetables**, which supplement the body’s own antioxidant systems. They provide **dietary antioxidants** (vitamins C and E, carotenoids, polyphenols) and **micronutrients** such as selenium and zinc that the antioxidant enzymes need (2026 slide 57). Natural phenolic compounds (2026 slide 61):',
       ],
       table: {
         columns: ['Compound (group)', 'Source', 'Action'],
@@ -564,9 +564,9 @@ const lesson5: Draft = {
       title: 'Oxidative stress and disease',
       kind: 'clinical',
       paragraphs: [
-        'Excess radicals and **oxidative stress** harm proteins, lipids and DNA and can cause necrosis or apoptosis; ageing speeds up and degenerative diseases — cancer, atherosclerosis, Alzheimer’s, arthritis — become more likely (HB slide 52).',
-        'Chain reactions are linked to carcinogenesis, reperfusion injury of the heart, shock-related injury, arteriosclerosis, rheumatoid arthritis, adult respiratory disease, diabetes, obesity and lipid disorders (HB slide 31).',
-        'Cancer: endogenous radical reactions, like those of ionising radiation, may cause tumours; the correlation between fat and oil intake and deaths from leukaemia and cancers of the breast, ovary and rectum over 55 may reflect **lipid peroxidation**. Atherosclerosis may come from radical reactions of dietary lipids in the artery wall, producing peroxides that injure the endothelium (HB slide 53; Fay slide 19).',
+        'Excess radicals and **oxidative stress** harm proteins, lipids and DNA and can cause **necrosis** or **apoptosis**; **ageing** speeds up and degenerative diseases — cancer, atherosclerosis, Alzheimer’s, arthritis — become more likely (HB slide 52).',
+        'Chain reactions are linked to **carcinogenesis**, **reperfusion injury** of the heart, shock-related injury, arteriosclerosis, rheumatoid arthritis, adult respiratory disease, diabetes, obesity and lipid disorders (HB slide 31).',
+        'Cancer: endogenous radical reactions, like those of **ionising radiation**, may cause tumours; the correlation between **fat and oil intake** and deaths from leukaemia and cancers of the breast, ovary and rectum over 55 may reflect **lipid peroxidation**. **Atherosclerosis** may come from radical reactions of dietary lipids in the artery wall, producing **peroxides** that injure the endothelium (HB slide 53; Fay slide 19).',
       ],
       sourceRefs: [...hb([31, 52, 53]), ...fy([18, 19])],
     },
@@ -574,8 +574,8 @@ const lesson5: Draft = {
       title: 'Cause or consequence?',
       kind: 'clinical',
       paragraphs: [
-        'Free radicals and other **reactive species** are involved in human disease, and increased RS formation is *not* unusual: it probably accompanies tissue injury in most, if not all, human diseases. Some disorders are probably caused by **oxidative stress** (cancer can sometimes be), but in most diseases oxidative stress is a consequence, not the cause (2026 slide 35).',
-        'Why tissue injury causes **oxidative stress**: injury from **ischaemia–reperfusion**, heat, trauma, freezing, exercise to excess, toxins, radiation or infection sets off several processes (2026 slide 62):',
+        'Free radicals and other **reactive species** are involved in human disease, and increased RS formation is *not* unusual: it probably accompanies **tissue injury** in most, if not all, human diseases. Some disorders are probably caused by oxidative stress (cancer can sometimes be), but in most diseases oxidative stress is a **consequence**, *not* the cause (2026 slide 35).',
+        'Why tissue injury causes oxidative stress: injury from **ischaemia–reperfusion**, heat, trauma, freezing, exercise to excess, toxins, radiation or infection sets off several processes (2026 slide 62):',
       ],
       steps: [
         { label: 'Phagocytes', detail: 'Activated and recruited by DAMPs and PAMPs, they produce more O₂·⁻, H₂O₂, NO·, HOCl and ONOO⁻.' },
@@ -592,16 +592,16 @@ const lesson5: Draft = {
     {
       title: 'Carcinogenesis',
       kind: 'pathway',
-      paragraphs: ['Early on, a transformed cell can revert if the immune system detects and corrects it. Otherwise it passes through initiation, promotion and progression (HB slide 58).'],
+      paragraphs: ['Early on, a transformed cell can **revert** if the immune system detects and corrects it. Otherwise it passes through **initiation**, **promotion** and **progression** (HB slide 58).'],
       steps: [
         { label: 'Initiation', detail: 'Radicals (from radiation, xenobiotics, inflammatory cells, respiration) damage DNA — mutagenesis and clastogenesis — activating proto-oncogenes and inactivating tumour suppressor genes.' },
         { label: 'Promotion', detail: 'Radicals activate procarcinogens and tumour promoters → premalignant cell.' },
         { label: 'Progression', detail: 'Dysregulation, greater autonomy, less dependence on growth factors → clinical cancer.' },
       ],
       keyPoints: [
-        'Antioxidants can repair at each stage. They protect lipids and enzymes and slow radical generation (preventing initiation); later they deactivate genotoxins and tumour promoters and maintain gap junctions and **membrane** stability (HB slides 61–63).',
-        '==Most epidemiological data suggest supplementing vitamins A, E, C, β-carotene and selenium lowers the incidence of various cancers (HB slide 63).==',
-        'Initiation is an irreversible genetic change, for example from chemicals or **reactive species** such as ·OH reacting directly with DNA. Some genetic damage by radiation comes from DNA absorbing the energy directly, *but* much is mediated by ·OH (2026 slide 46).',
+        'Antioxidants can repair at each stage. They protect lipids and enzymes and slow radical generation (preventing initiation); later they deactivate **genotoxins** and **tumour promoters** and maintain **gap junctions** and **membrane** stability (HB slides 61–63).',
+        'Most epidemiological data suggest supplementing vitamins A, E, C, **β-carotene** and **selenium** lowers the incidence of various cancers (HB slide 63).',
+        'Initiation is an **irreversible** genetic change, for example from chemicals or reactive species such as ·OH reacting directly with DNA. Some genetic damage by radiation comes from DNA absorbing the energy directly, *but* much is mediated by ·OH (2026 slide 46).',
       ],
       sourceRefs: [...hb([58, 59, 61, 62, 63]), ...sg([46])],
     },
@@ -609,7 +609,7 @@ const lesson5: Draft = {
       title: 'Cancer: p53 and the lung',
       kind: 'clinical',
       paragraphs: [
-        'The tumour suppressor p53 has both **antioxidant** and pro-oxidant roles (2026 slide 47), and it can itself be inactivated by oxidation of its cysteine residues (slide 46):',
+        'The tumour suppressor **p53** has both **antioxidant** and **pro-oxidant** roles (2026 slide 47), and it can itself be inactivated by oxidation of its **cysteine** residues (slide 46):',
       ],
       steps: [
         { label: 'No stress or mild, reversible damage', detail: 'Normal p53 switches on antioxidant genes, lowering ROS, so mutations are prevented or repaired and cells grow normally.' },
@@ -617,8 +617,8 @@ const lesson5: Draft = {
         { label: 'Mutant p53', detail: 'It does neither; ROS rise unchecked and mutations accumulate — tumorigenesis.' },
       ],
       keyPoints: [
-        'Lung carcinogenesis (2026 slide 48): exogenous sources (tobacco smoke, infections, environmental smoke, occupational and domestic exposure) and endogenous ones (the respiratory chain, xanthine oxidase and P450 oxidase, the cyclooxygenase pathway) raise the oxidant burden and deplete the defences. The resulting **oxidative stress** causes protein and **lipid peroxidation**, sequesters neutrophils and macrophages, and activates NF-κB and AP-1, whose pro-inflammatory cytokines (interleukins, TNF-α) bring more oxidants and chronic inflammation. DNA damage and mutation, loss of repair (impaired repair proteins) and inhibition of apoptosis then lead through initiation, promotion, proliferation and transformation to lung cancer.',
-        '**ROS** and RNS in cancer (2026 slide 63): direct **DNA damage** (mutations such as 8-OHdG), activation of NF-κB and MAPKs, HIF-1 stabilisation and genomic instability; in the tumour microenvironment (hypoxia, inflammation, high metabolic activity) they promote angiogenesis, invasion, metastasis and immune evasion, with more VEGF and MMPs; in metastasis they drive epithelial–mesenchymal transition (loss of cell–cell adhesion, more migration); and they help tumours evade immunity by killing cytotoxic T cells and NK cells and recruiting immunosuppressive cells (Tregs, MDSCs).',
+        'Lung carcinogenesis (2026 slide 48): exogenous sources (**tobacco smoke**, infections, environmental smoke, occupational and domestic exposure) and endogenous ones (the respiratory chain, xanthine oxidase and P450 oxidase, the cyclooxygenase pathway) raise the oxidant burden and deplete the defences. The resulting oxidative stress causes protein and lipid peroxidation, sequesters neutrophils and macrophages, and activates **NF-κB** and **AP-1**, whose pro-inflammatory cytokines (interleukins, **TNF-α**) bring more oxidants and **chronic inflammation**. DNA damage and mutation, loss of repair (impaired repair proteins) and inhibition of apoptosis then lead through initiation, promotion, proliferation and transformation to lung cancer.',
+        '**ROS** and RNS in cancer (2026 slide 63): direct **DNA damage** (mutations such as 8-OHdG), activation of NF-κB and MAPKs, **HIF-1** stabilisation and genomic instability; in the tumour microenvironment (hypoxia, inflammation, high metabolic activity) they promote **angiogenesis**, **invasion**, **metastasis** and **immune evasion**, with more **VEGF** and **MMPs**; in metastasis they drive **epithelial–mesenchymal transition** (loss of cell–cell adhesion, more migration); and they help tumours evade immunity by killing cytotoxic T cells and NK cells and recruiting immunosuppressive cells (Tregs, MDSCs).',
       ],
       notes: [{ kind: 'annotation', text: 'The speaker notes on 2026 slide 47 (a legend from the source figure) explain the three panels in more detail; they are not quizzed.' }],
       sourceRefs: sg([46, 47, 48, 63]),
@@ -627,8 +627,8 @@ const lesson5: Draft = {
       title: 'HIV',
       kind: 'clinical',
       paragraphs: [
-        'H₂O₂ crosses membranes easily and promotes viral gene expression. **Oxidative stress** increases HIV replication by activating NF-κB. At the infection site **ROS** stress tissue and induce pro-inflammatory cytokines (inflammatory injury), and cytokines in turn release ROS and activate HIV (HB slide 54; Fay slides 20–21).',
-        'People living with HIV have about 30% lower **glutathione**, and lower SOD and **glutathione peroxidase**; glutathione supplementation reduced HIV expression in infected cells, and oral vitamin C has helped in HIV, hepatitis, influenza and infectious mononucleosis (HB slide 55).',
+        '**H₂O₂** crosses membranes easily and promotes **viral gene expression**. Oxidative stress increases HIV replication by activating NF-κB. At the infection site ROS stress tissue and induce pro-inflammatory cytokines (inflammatory injury), and cytokines in turn release ROS and activate HIV (HB slide 54; Fay slides 20–21).',
+        'People living with HIV have about **30%** lower **glutathione**, and lower SOD and **glutathione peroxidase**; glutathione supplementation reduced HIV expression in infected cells, and oral **vitamin C** has helped in HIV, hepatitis, influenza and infectious mononucleosis (HB slide 55).',
       ],
       notes: [{ kind: 'annotation', text: 'Speaker notes explaining cytokines and SOD on these slides were added to the decks and are not quizzed.' }],
       sourceRefs: [...hb([54, 55]), ...fy([20, 21, 22])],
@@ -637,9 +637,9 @@ const lesson5: Draft = {
       title: 'Pregnancy, diabetic embryopathy and Down syndrome',
       kind: 'clinical',
       paragraphs: [
-        'Pregnancy increases radical production (stress, rapid fetal growth), and **antioxidant** activity rises progressively — serum tocopherol, **glutathione peroxidase**, caeruloplasmin and transferrin. There is no evidence that antioxidants need to be given in normal pregnancy, *but* drugs that generate radicals should be avoided (HB slide 51).',
-        'In poorly controlled diabetes, **oxidative stress** may contribute to fetal malformations: swings in glucose, ketone bodies and branched-chain amino acids, and later a glucose load accelerating mitochondrial electron flow and radical leakage in embryonic tissue. Keeping blood glucose normal is key (HB slides 56–57).',
-        'Radicals, a hallmark of ageing, increase with maternal age and may play a role in **Down syndrome**; antioxidants may help prevent it (HB slide 58).',
+        'Pregnancy increases radical production (stress, rapid fetal growth), and antioxidant activity rises progressively — serum **tocopherol**, glutathione peroxidase, **caeruloplasmin** and **transferrin**. There is *no* evidence that antioxidants need to be given in normal pregnancy, *but* drugs that generate radicals should be avoided (HB slide 51).',
+        'In poorly controlled **diabetes**, oxidative stress may contribute to **fetal malformations**: swings in glucose, ketone bodies and branched-chain amino acids, and later a **glucose load** accelerating mitochondrial electron flow and radical leakage in embryonic tissue. Keeping **blood glucose** normal is key (HB slides 56–57).',
+        'Radicals, a hallmark of **ageing**, increase with **maternal age** and may play a role in **Down syndrome**; antioxidants may help prevent it (HB slide 58).',
       ],
       sourceRefs: hb([51, 56, 57, 58]),
     },
@@ -647,8 +647,8 @@ const lesson5: Draft = {
       title: 'Transplantation and measurement',
       kind: 'clinical',
       paragraphs: [
-        'Organs for transplant suffer long hypoxia, and **ischaemia–reperfusion** injury can occur in liver, kidney and heart, triggered by xanthine oxidase. Allopurinol (a xanthine oxidase inhibitor) improves myocardial contractility in cardiopulmonary bypass; SOD reduced acute renal failure in renal transplants; SOD, **catalase** and allopurinol preserved organ function in ischaemia. In the US antioxidant therapy before bypass and kidney transplant has become routine (HB slides 65–67; Fay slides 23, 26).',
-        'The 2026 lecture’s question on transplantation (slide 45) points the same way: xanthine oxidase may trigger post-ischaemic injury in a transplanted organ and so contribute to its rejection, and transfusion of older stored blood can cause adverse effects through accumulated **reactive species**, **oxidative damage** to the red cells and pro-inflammatory responses in the recipient. Ischaemia–reperfusion injury is *not* limited to transplanted organs; it also follows heart attacks and strokes (Lesson 6).',
+        'Organs for transplant suffer long **hypoxia**, and **ischaemia–reperfusion** injury can occur in liver, kidney and heart, triggered by **xanthine oxidase**. **Allopurinol** (a xanthine oxidase inhibitor) improves myocardial contractility in **cardiopulmonary bypass**; **SOD** reduced acute renal failure in renal transplants; SOD, **catalase** and allopurinol preserved organ function in ischaemia. In the US antioxidant therapy before bypass and kidney transplant has become **routine** (HB slides 65–67; Fay slides 23, 26).',
+        'The 2026 lecture’s question on transplantation (slide 45) points the same way: xanthine oxidase may trigger post-ischaemic injury in a transplanted organ and so contribute to its **rejection**, and transfusion of **older stored blood** can cause adverse effects through accumulated reactive species, **oxidative damage** to the red cells and pro-inflammatory responses in the recipient. Ischaemia–reperfusion injury is *not* limited to transplanted organs; it also follows heart attacks and strokes (Lesson 6).',
       ],
       table: {
         columns: ['Antioxidant biomarkers', 'Oxidative biomarkers'],
@@ -663,7 +663,7 @@ const lesson5: Draft = {
     {
       title: 'Biomarkers of oxidative damage',
       kind: 'classification',
-      paragraphs: ['The 2026 lecture lists “biomarkers” of **oxidative stress** or **reactive species** by the molecule damaged (slide 53):'],
+      paragraphs: ['The 2026 lecture lists “**biomarkers**” of oxidative stress or reactive species by the molecule damaged (slide 53):'],
       table: {
         columns: ['Target', 'Biomarkers'],
         rows: [
@@ -705,8 +705,8 @@ const lesson6: Draft = {
       title: 'Atherosclerosis',
       kind: 'clinical',
       paragraphs: [
-        '**Atherosclerosis** begins with impairment of the function of the vascular endothelium. LDL entering the vessel wall undergoes oxidation, and the foam cell becomes the hallmark of the arterial lesion. Foam cells secrete pro-inflammatory cytokines that amplify the local inflammatory response, and activated mononuclear phagocytes, by producing matrix metalloproteinases, are implicated in the thrombotic complications (2026 slide 40).',
-        'Oxidised LDL (Lesson 3) increases the expression of the adhesion molecules VCAM-1 (vascular cell adhesion molecule) and ICAM-1 (intercellular adhesion molecule) in the endothelium, promoting monocyte recruitment, and activates NF-κB and other **redox**-sensitive transcription factors. Activated monocytes and macrophages produce O₂·⁻, **H₂O₂** and possibly NO·; these cannot oxidise LDL directly, *but* ONOOH readily does (2026 slide 41).',
+        '**Atherosclerosis** begins with impairment of the function of the **vascular endothelium**. LDL entering the vessel wall undergoes **oxidation**, and the **foam cell** becomes the hallmark of the arterial lesion. Foam cells secrete **pro-inflammatory cytokines** that amplify the local inflammatory response, and activated mononuclear phagocytes, by producing **matrix metalloproteinases**, are implicated in the **thrombotic complications** (2026 slide 40).',
+        '**Oxidised LDL** (Lesson 3) increases the expression of the adhesion molecules **VCAM-1** (vascular cell adhesion molecule) and **ICAM-1** (intercellular adhesion molecule) in the endothelium, promoting monocyte recruitment, and activates **NF-κB** and other **redox**-sensitive transcription factors. Activated monocytes and macrophages produce O₂·⁻, **H₂O₂** and possibly NO·; these *cannot* oxidise LDL directly, *but* **ONOOH** readily does (2026 slide 41).',
       ],
       steps: [
         { label: 'Initial steps', detail: 'Blood monocytes (and T cells) adhere to the activated endothelium and move into the intima; monocytes mature into macrophages, take up lipid and become foam cells (2026 slide 42, Fig. 1).' },
@@ -733,7 +733,7 @@ const lesson6: Draft = {
       title: 'Ischaemia–reperfusion injury',
       kind: 'pathway',
       paragraphs: [
-        '**Ischaemia** damages the heart or brain by depriving it of oxygen and nutrients, for example when an atherosclerotic lesion ruptures and the thrombosis blocks an essential coronary or cerebral artery. Restoring the blood supply adds injury of its own: reperfusion (2026 slide 43). How the radicals arise (the slide 43 figure):',
+        '**Ischaemia** damages the heart or brain by depriving it of **oxygen and nutrients**, for example when an atherosclerotic lesion ruptures and the thrombosis blocks an essential coronary or cerebral artery. Restoring the blood supply adds injury of its own: **reperfusion** (2026 slide 43). How the radicals arise (the slide 43 figure):',
       ],
       steps: [
         { label: 'ATP is broken down', detail: 'Deprived of oxygen, the tissue breaks ATP → ADP → AMP → adenosine; deamination gives inosine, and hypoxanthine accumulates.' },
@@ -742,8 +742,8 @@ const lesson6: Draft = {
         { label: 'Hydroxyl radicals', detail: 'Iron and copper ions released by ischaemic and reperfusion tissue injury turn these into ·OH.' },
       ],
       keyPoints: [
-        'Inside the cell (2026 slide 44): in the ischaemic state O₂ and ATP fall; anaerobic metabolism (glucose → pyruvate → lactate) acidifies the cell; the Na⁺/H⁺ exchanger brings in Na⁺, and the Na⁺/Ca²⁺ exchanger then brings in Ca²⁺, which overloads the mitochondria. In the reperfusion state O₂ and ATP rise, **ROS** increase, the mitochondrial permeability transition pore (mPTP) opens and cytochrome c is released.',
-        '==Xanthine oxidase may trigger post-ischaemic injury in transplanted organs and contribute to their rejection (2026 slide 45; Lesson 5).==',
+        'Inside the cell (2026 slide 44): in the **ischaemic state** O₂ and ATP fall; anaerobic metabolism (glucose → pyruvate → lactate) acidifies the cell; the **Na⁺/H⁺ exchanger** brings in Na⁺, and the **Na⁺/Ca²⁺ exchanger** then brings in Ca²⁺, which overloads the mitochondria. In the **reperfusion state** O₂ and ATP rise, **ROS** increase, the **mitochondrial permeability transition pore** (mPTP) opens and **cytochrome c** is released.',
+        '**Xanthine oxidase** may trigger post-ischaemic injury in transplanted organs and contribute to their **rejection** (2026 slide 45; Lesson 5).',
       ],
       terms: [
         { term: 'Ischaemia', meaning: 'Loss of blood supply, depriving a tissue of oxygen and nutrients.' },
@@ -756,8 +756,8 @@ const lesson6: Draft = {
       title: 'Obesity and diabetes',
       kind: 'clinical',
       paragraphs: [
-        'Obesity is associated with increased **oxidative damage** to lipids and proteins. The activity of glutathione S-transferase alpha 4 (GST-A4), an enzyme especially effective in removing 4-HNE and other aldehydes using GSH, decreases. White adipose tissue releases pro-inflammatory cytokines — IL-1β, IL-6, monocyte chemoattractant protein-1 (MCP-1) and TNF-α — linking obesity with **oxidative stress** (2026 slide 39).',
-        '**Oxidative stress** contributes to diabetes, and diabetes then causes oxidative stress (2026 slide 54). The links are β-cell dysfunction, insulin resistance and vascular complications (2026 slide 55). Pancreatic β-cells are particularly vulnerable to **oxidative damage** because of their low expression of antioxidant enzymes (2026 slide 50).',
+        '**Obesity** is associated with increased **oxidative damage** to lipids and proteins. The activity of **glutathione S-transferase alpha 4** (GST-A4), an enzyme especially effective in removing **4-HNE** and other aldehydes using GSH, decreases. **White adipose tissue** releases pro-inflammatory cytokines — IL-1β, IL-6, monocyte chemoattractant protein-1 (MCP-1) and TNF-α — linking obesity with **oxidative stress** (2026 slide 39).',
+        'Oxidative stress contributes to diabetes, and diabetes then causes oxidative stress (2026 slide 54). The links are:\n- **β-cell dysfunction**\n- **Insulin resistance**\n- **Vascular complications** (2026 slide 55).\nPancreatic β-cells are particularly vulnerable to oxidative damage because of their **low expression of antioxidant enzymes** (2026 slide 50).',
       ],
       table: {
         columns: ['Condition', 'Mechanism', 'Effects'],
@@ -777,14 +777,14 @@ const lesson6: Draft = {
       title: 'Alzheimer’s, Parkinson’s and the brain',
       kind: 'clinical',
       paragraphs: [
-        'Neurotoxins raise **ROS** in the brain (2026 slide 49). **Oxidative stress** with complex I inhibition damages the mitochondria, increasing apoptosis (caspases 3 and 9) and leading to neurodegeneration. It decreases the levels of protective proteins, causing oxidative neuronal cell damage. With neuroinflammation (TNF-α, IL-1β, IL-6, NO, MPO) it leaves misfolded proteins.',
-        'The **ubiquitin–proteasome system** (UPS) fails to handle the misfolded protein, which accumulates in the cytoplasm while protective proteins fall. Inclusions form: Lewy body-like inclusions of α-synuclein in Parkinson’s disease, and aggregates of amyloid-β (Aβ) with neurofibrillary tau tangles in Alzheimer’s disease. Altered neurotrophic function and abnormal neuronal activity end in behavioural imbalance (2026 slide 49).',
+        'Neurotoxins raise ROS in the brain (2026 slide 49). Oxidative stress with **complex I** inhibition damages the mitochondria, increasing **apoptosis** (caspases 3 and 9) and leading to **neurodegeneration**. It decreases the levels of protective proteins, causing oxidative neuronal cell damage. With **neuroinflammation** (TNF-α, IL-1β, IL-6, NO, MPO) it leaves **misfolded proteins**.',
+        'The **ubiquitin–proteasome system** (UPS) fails to handle the misfolded protein, which accumulates in the cytoplasm while protective proteins fall. Inclusions form:\n- **Lewy body**-like inclusions of **α-synuclein** in Parkinson’s disease.\n- Aggregates of **amyloid-β** (Aβ) with **neurofibrillary tau tangles** in Alzheimer’s disease.\nAltered neurotrophic function and abnormal neuronal activity end in behavioural imbalance (2026 slide 49).',
       ],
       keyPoints: [
-        'A post-mortem Parkinson’s brain showing increased **lipid peroxidation** and reduced **glutathione** points most likely to impaired mitochondrial electron transport chain function (2026 slide 50).',
-        'Neurodegeneration involves **lipid peroxidation**, protein misfolding and mitochondrial **ROS** (2026 slide 55).',
-        'Disease table (2026 slide 64): Alzheimer’s — **ROS** damage, Aβ aggregation and impaired Aβ clearance (ROS, RNS), with impaired autophagy and proteasomal degradation; Parkinson’s — dopamine metabolism, mitochondrial dysfunction, misfolding of α-synuclein and neuroinflammation (hydroxyl radicals, H₂O₂); Huntington’s — disrupted mitochondria, impaired defences and more ROS (**superoxide**, RNS), damaging motor neurons and axonal transport.',
-        'Autoimmune diseases (2026 slide 64): rheumatoid arthritis — oxidative modification of self-antigens forms neo-antigens that activate autoreactive T cells; systemic lupus erythematosus — mitochondrial dysfunction and the type I interferon pathway, with autoantibodies; multiple sclerosis — demyelination, neuroinflammation and mitochondrial dysfunction, with microglia and astrocytes activated.',
+        'A post-mortem Parkinson’s brain showing increased **lipid peroxidation** and reduced **glutathione** points most likely to impaired **mitochondrial electron transport chain** function (2026 slide 50).',
+        'Neurodegeneration involves lipid peroxidation, **protein misfolding** and mitochondrial ROS (2026 slide 55).',
+        'Disease table (2026 slide 64): **Alzheimer’s** — ROS damage, **Aβ aggregation** and impaired Aβ clearance (ROS, RNS), with impaired autophagy and proteasomal degradation; **Parkinson’s** — dopamine metabolism, mitochondrial dysfunction, misfolding of α-synuclein and neuroinflammation (hydroxyl radicals, H₂O₂); **Huntington’s** — disrupted mitochondria, impaired defences and more ROS (superoxide, RNS), damaging **motor neurons** and axonal transport.',
+        'Autoimmune diseases (2026 slide 64): **rheumatoid arthritis** — oxidative modification of self-antigens forms **neo-antigens** that activate autoreactive T cells; **systemic lupus erythematosus** — mitochondrial dysfunction and the **type I interferon** pathway, with autoantibodies; **multiple sclerosis** — **demyelination**, neuroinflammation and mitochondrial dysfunction, with microglia and astrocytes activated.',
       ],
       terms: [{ term: 'Ubiquitin–proteasome system (UPS)', meaning: 'The cell’s system for tagging and destroying misfolded proteins; when it fails they accumulate.' }],
       notes: [{ kind: 'lecturer', text: 'Slide 49 asks you to think about why neurons are particularly vulnerable to oxidative stress (no answer on the slides).' }],
@@ -794,7 +794,7 @@ const lesson6: Draft = {
       title: 'Free radicals and ageing',
       kind: 'overview',
       paragraphs: [
-        'In 1956 Denham Harman proposed that ageing results from random, cumulative, deleterious damage to tissues by free radicals (2026 slide 51). **Reactive species** may affect ageing because they (slides 51–52):',
+        'In 1956 **Denham Harman** proposed that ageing results from random, **cumulative**, deleterious damage to tissues by **free radicals** (2026 slide 51). **Reactive species** may affect ageing because they (slides 51–52):',
       ],
       steps: [
         { label: '1. Damage', detail: 'Cause oxidative damage to important molecules, impairing cell function.' },
@@ -805,7 +805,7 @@ const lesson6: Draft = {
         { label: '6. Hormesis', detail: 'Exert a hormetic effect, raising levels of antioxidants and other defences.' },
         { label: '7. All together', detail: 'Any combination of 1–6.' },
       ],
-      keyPoints: ['Genetic or epigenetic changes that affect the rate of **ROS** production, the levels of **antioxidant** defences, or the targets of damage or repair systems could have complex, interlinked effects on lifespan and health span (2026 slide 52).'],
+      keyPoints: ['Genetic or epigenetic changes that affect the rate of ROS production, the levels of **antioxidant** defences, or the targets of damage or repair systems could have complex, interlinked effects on **lifespan** and **health span** (2026 slide 52).'],
       terms: [{ term: 'Hormesis', meaning: 'A small dose of a stressor that strengthens defences: reactive species can raise antioxidant levels.' }],
       sourceRefs: sg([51, 52]),
     },
@@ -836,9 +836,9 @@ const lesson7: Draft = {
       title: 'Vitamin C: forms, properties and why it is dietary',
       kind: 'classification',
       paragraphs: [
-        'Vitamin C is **L-ascorbic acid**, a water-soluble vitamin. The reduced form is ascorbic acid; the oxidised form is dehydroascorbic acid (slides 2–3).',
-        'The slide gives a formula weight of 176.13 g/mol and a melting point of **190–192 °C**. It is unstable in oxygen-containing solutions because it is readily oxidised (slide 3).',
-        '==The lecture explains that humans cannot synthesise vitamin C because the liver lacks active L-gulonolactone oxidase, so it must come from the diet (slide 4).==',
+        'Vitamin C is **L-ascorbic acid**, a **water-soluble** vitamin:\n- The **reduced** form is ascorbic acid.\n- The **oxidised** form is dehydroascorbic acid (slides 2–3).',
+        'The slide gives a formula weight of **176.13 g/mol** and a melting point of **190–192 °C**. It is *unstable* in oxygen-containing solutions because it is readily oxidised (slide 3).',
+        'The lecture explains that humans cannot synthesise vitamin C because the liver lacks active **L-gulonolactone oxidase**, so it must come from the **diet** (slide 4).',
       ],
       sourceRefs: vcAssay([2, 3, 4]),
     },
@@ -846,9 +846,9 @@ const lesson7: Draft = {
       title: 'Biological roles and deficiency',
       kind: 'pathway',
       paragraphs: [
-        'The lecture lists **antioxidant** activity, collagen manufacture, neurotransmitter biosynthesis, immune function and lowering blood cholesterol among vitamin C roles. It says vitamin C is involved in over 300 biological processes and that complete deficiency causes scurvy (slide 5).',
-        'As an **antioxidant**, ascorbate neutralises free radicals and pollutants. The slide also describes vitamin C as helping regenerate vitamin E, linking water-soluble ascorbate to protection against **lipid peroxidation** (slide 6).',
-        'Slides 10–11 illustrate **scurvy** and furunculosis. Slide 8 is headed “Sources of Vitamin C” and gives the lecture’s adult RDA values, *but* does *not* name individual foods on that slide.',
+        'The lecture lists **antioxidant** activity, **collagen** manufacture, **neurotransmitter** biosynthesis, **immune function** and lowering **blood cholesterol** among vitamin C roles. It says vitamin C is involved in over **300** biological processes and that complete deficiency causes **scurvy** (slide 5).',
+        'As an antioxidant, ascorbate neutralises free radicals and pollutants. The slide also describes vitamin C as helping **regenerate vitamin E**, linking water-soluble ascorbate to protection against **lipid peroxidation** (slide 6).',
+        'Slides 10–11 illustrate scurvy and **furunculosis**. Slide 8 is headed “Sources of Vitamin C” and gives the lecture’s adult **RDA** values, *but* does *not* name individual foods on that slide.',
       ],
       table: {
         columns: ['Lecture item', 'What the slide states'],
@@ -866,8 +866,8 @@ const lesson7: Draft = {
       title: 'Clinical claims listed by the lecture',
       kind: 'clinical',
       paragraphs: [
-        'The slides list treatment of colds, scurvy, gum disease, acne and other skin infections, bronchitis, Helicobacter pylori stomach ulcers, tuberculosis, dysentery and furunculosis as clinical uses of vitamin C (slide 9).',
-        'The lecture also reports older **claims** that fruit- and vegetable-rich diets protect against cancer and that increased vitamin C could control breast-cancer metastasis attributed to free-radical damage (slide 7).',
+        'The slides list treatment of colds, scurvy, gum disease, acne and other skin infections, bronchitis, **Helicobacter pylori** stomach ulcers, **tuberculosis**, dysentery and furunculosis as clinical uses of vitamin C (slide 9).',
+        'The lecture also reports older **claims** that fruit- and vegetable-rich diets protect against **cancer** and that increased vitamin C could control **breast-cancer metastasis** attributed to free-radical damage (slide 7).',
       ],
       notes: [{ kind: 'check', text: 'These are claims reported by the lecture, not treatment instructions. The slides provide no dose or supporting clinical evidence. Check current clinical evidence before presenting vitamin C as a treatment; NIH ODS notes that routine supplements do not prevent colds for most people.' }],
       sourceRefs: vcAssay([7, 9]),
@@ -876,8 +876,8 @@ const lesson7: Draft = {
       title: 'Principle of the 2,4-DNPH method',
       kind: 'pathway',
       paragraphs: [
-        'The method estimates vitamin C by oxidising ascorbic acid to **dehydroascorbic acid**. Coupling with 2,4-dinitrophenylhydrazine (2,4-DNPH) produces a red complex whose absorbance is measured spectrophotometrically at 520 nm (slide 12).',
-        'The stated principle first deproteinises the blood plasma with **trichloroacetic acid** (TCA), then oxidises ascorbic acid to dehydroascorbic acid with 2,4-DNPH in the presence of thiourea (slide 13).',
+        'The method estimates vitamin C by oxidising ascorbic acid to **dehydroascorbic acid**. Coupling with **2,4-dinitrophenylhydrazine** (2,4-DNPH) produces a **red complex** whose absorbance is measured spectrophotometrically at **520 nm** (slide 12).',
+        'The stated principle:\n1. First **deproteinises** the blood plasma with **trichloroacetic acid** (TCA).\n2. Then oxidises ascorbic acid to dehydroascorbic acid with **2,4-DNPH** in the presence of **thiourea** (slide 13).',
       ],
       steps: [
         { label: '1. Deproteinise', detail: 'Mix 1 mL plasma with 1 mL ice-cold 10% TCA; shake well.' },
@@ -894,9 +894,9 @@ const lesson7: Draft = {
       title: 'Calculations and post-lab questions',
       kind: 'clinical',
       paragraphs: [
-        'The post-lab gives a molar **extinction coefficient** of 4.14 × 10⁴ L mol⁻¹ cm⁻¹. Use the measured absorbance with Beer–Lambert law (A = εlc), then convert the result to mg/L as requested (slide 15).',
-        'The slide asks learners to compare the blood result with its stated RDA values and draw an inference. It provides no **absorbance** result, path length or patient data, so a numerical concentration or clinical conclusion cannot be calculated from the slide alone.',
-        'The final quiz asks for the reduced form of vitamin C, the assay principle, three functions, why humans cannot synthesise it, and two deficiency diseases (slide 16).',
+        'The post-lab gives a molar **extinction coefficient** of **4.14 × 10⁴ L mol⁻¹ cm⁻¹**. Use the measured absorbance with **Beer–Lambert law** (A = εlc), then convert the result to **mg/L** as requested (slide 15).',
+        'The slide asks learners to compare the blood result with its stated **RDA** values and draw an inference. It provides *no* **absorbance** result, path length or patient data, so a numerical concentration or clinical conclusion *cannot* be calculated from the slide alone.',
+        'The final quiz asks for:\n- The **reduced form** of vitamin C.\n- The **assay principle**.\n- Three **functions**.\n- Why humans cannot **synthesise** it.\n- Two **deficiency diseases** (slide 16).',
       ],
       notes: [{ kind: 'check', text: 'The last post-lab question switches to “MDA concentration above the upper limit” even though this deck measures vitamin C. This appears to be a copied question; report it to the course instructor rather than silently treating MDA as a vitamin C result.' }],
       sourceRefs: vcAssay([15, 16]),

@@ -27,8 +27,8 @@ export const thalassaemiaLesson: LessonDraft<ConceptId> = {
       title: 'What thalassaemia is',
       kind: 'overview',
       paragraphs: [
-        'The thalassaemias are inherited disorders in which too little of one kind of globin chain is made, giving anaemia that ranges from moderate to severe (slide 2). They are commonest around the Mediterranean, in Africa, Western and Southeast Asia, India and Burma — the same distribution as Plasmodium falciparum (slide 3).',
-        'Beta thalassaemia is usually caused by point mutations in the β-globin genes that reduce (β⁺) or abolish (β⁰) chain production, in various combinations such as β⁰β⁰, β⁺β⁺ or β⁺β⁰ (slide 19).',
+        'The **thalassaemias** are inherited disorders in which **too little** of one kind of globin chain is made, giving **anaemia** that ranges from moderate to severe (slide 2). They are commonest around the Mediterranean, in Africa, Western and Southeast Asia, India and Burma — the same distribution as **Plasmodium falciparum** (slide 3).',
+        '**Beta thalassaemia** is usually caused by **point mutations** in the β-globin genes that **reduce** (β⁺) or **abolish** (β⁰) chain production, in various combinations such as β⁰β⁰, β⁺β⁺ or β⁺β⁰ (slide 19).',
       ],
       steps: [
         { label: 'Unmatched chains', detail: 'The chains made in excess have no partner, so they precipitate inside the developing red cells (slides 18, 27).' },
@@ -42,7 +42,7 @@ export const thalassaemiaLesson: LessonDraft<ConceptId> = {
       title: 'Alpha thalassaemia',
       kind: 'classification',
       paragraphs: [
-        'Each chromosome 16 carries two α genes, so a person has four. In the notation, α marks a working gene, a slash separates the genes from each parent, and a dash marks a deleted gene (slides 5–7). Alpha thalassaemias are caused mainly by gene deletions (slide 29). The grades are minima (silent carrier), minor, intermedia and major (slide 4).',
+        'Each **chromosome 16** carries **two α genes**, so a person has four. In the notation, **α** marks a working gene, a slash separates the genes from each parent, and a dash marks a deleted gene (slides 5–7). Alpha thalassaemias are caused mainly by **gene deletions** (slide 29). The grades are:\n- **Minima** (silent carrier)\n- **Minor**\n- **Intermedia**\n- **Major** (slide 4).',
       ],
       table: {
         columns: ['Genotype', 'Condition (slides 8, 29–31)'],
@@ -55,8 +55,8 @@ export const thalassaemiaLesson: LessonDraft<ConceptId> = {
         ],
       },
       keyPoints: [
-        'HbH is a β₄ tetramer, linked to −−/−α (slide 15).',
-        'Hb Barts is a γ₄ tetramer, linked to −−/−−; it is lethal, and at high concentration it can sickle (slide 16).',
+        '**HbH** is a **β₄** tetramer, linked to −−/−α (slide 15).',
+        '**Hb Barts** is a **γ₄** tetramer, linked to −−/−−; it is **lethal**, and at high concentration it can sickle (slide 16).',
       ],
       terms: [
         { term: 'HbH', meaning: 'A tetramer of four β chains, formed when α chains are scarce (three α genes deleted).' },
@@ -67,7 +67,7 @@ export const thalassaemiaLesson: LessonDraft<ConceptId> = {
     {
       title: 'Beta thalassaemia',
       kind: 'classification',
-      paragraphs: ['β⁺ means a gene that makes some, but less, β chain; β⁰ means a gene that makes none (slides 10, 11). The grades (slide 13):'],
+      paragraphs: ['β⁺ means a gene that makes **some, but less**, β chain; β⁰ means a gene that makes **none** (slides 10, 11). The grades (slide 13):'],
       table: {
         columns: ['Grade', 'Genotype', 'Features (slides 21–24)'],
         rows: [
@@ -77,7 +77,7 @@ export const thalassaemiaLesson: LessonDraft<ConceptId> = {
         ],
       },
       keyPoints: [
-        'In Cooley’s anaemia iron deposits can cause endocrine failure (pituitary, thyroid, pancreas), liver disease and cardiac toxicity. HbA is absent, HbF is markedly raised and HbA₂ varies; the film shows very hypochromic, microcytic cells with target cells and nucleated red cells (slides 24, 25).',
+        'In **Cooley’s anaemia** **iron deposits** can cause endocrine failure (pituitary, thyroid, pancreas), liver disease and cardiac toxicity. **HbA is absent**, **HbF is markedly raised** and HbA₂ varies; the film shows very **hypochromic, microcytic** cells with **target cells** and nucleated red cells (slides 24, 25).',
       ],
       terms: [
         { term: 'β⁰', meaning: 'A β-globin gene that makes no β chain.' },
@@ -103,7 +103,7 @@ export const thalassaemiaLesson: LessonDraft<ConceptId> = {
       title: 'Tests, treatment and prevention',
       kind: 'clinical',
       paragraphs: [
-        'Tests: full blood count, mean cell volume, blood film, serum iron, HbA₂, HbF and haemoglobin electrophoresis (slide 20).',
+        'Tests: **full blood count**, mean cell volume, blood film, serum iron, HbA₂, HbF and **haemoglobin electrophoresis** (slide 20).',
       ],
       steps: [
         { label: 'Transfusion', detail: 'Keep Hb above 9 g/dL to suppress the ineffective extramedullary haematopoiesis and allow normal growth (slide 25).' },
@@ -112,7 +112,7 @@ export const thalassaemiaLesson: LessonDraft<ConceptId> = {
         { label: 'Hormone replacement', detail: 'For diabetes mellitus, hypothyroidism and growth hormone deficiency (slide 26).' },
         { label: 'Cure', detail: 'A histocompatible bone marrow transplant (slide 26).' },
       ],
-      keyPoints: ['Prevention: genetic counselling; antenatal diagnosis from fetal blood or DNA, followed by therapeutic abortion if necessary (slide 28).'],
+      keyPoints: ['Prevention: **genetic counselling**; **antenatal diagnosis** from fetal blood or DNA, followed by therapeutic abortion if necessary (slide 28).'],
       notes: [{ kind: 'check', text: 'Slide 25 spells the oral chelator “desferriprone”; its name is deferiprone.' }],
       sourceRefs: thal([20, 25, 26, 28]),
     },
