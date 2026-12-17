@@ -47,7 +47,7 @@ export const PAST_QUESTION_LESSONS: Record<string, Record<string, string>> = {
     "upper-limb-6": 'aee0e5 16c6eb c23eae 929e6e 25c2f5',
   },
   'hb2-biochemistry': {
-    "amino-acid-metabolism-1": '595dfc a952f1 11aa90 8c3d50 5d54fa 6777c8 7fdf85 ab79dd f30535 45f28a f93bd1 f8263a d0fd17 921673 646298 2f948a bb31c8 342e0f 9e6058 88d7e5',
+    "amino-acid-metabolism-1": '595dfc a952f1 11aa90 8c3d50 5d54fa 6777c8 7fdf85 ab79dd f30535 45f28a f93bd1 f8263a d0fd17 921673 646298 2f948a bb31c8 342e0f 9e6058 88d7e5 d479ae',
     "amino-acid-metabolism-2": '6d245c dd7dae ccea74 1268ff d03d1b 557bb4 c6e5ae 39aa59 35f526 9881b0 466b89 3916de f90da5 2845b5 d5d38f f619bc c016ed 957a36 2aed11 440803 6e7c85 9414b5 7b5f16 08fad5 5c8efb 21e33e af7cf8 972bdf 039b21 b5c60a e3ad8f 7e59e2 5d3b5e 60af34 333c02 0e4531 cd7ac6 f6f249 cee2a5 611e14 f357f4',
     "amino-acid-metabolism-3": '001289 e82ecf 383292 f4f51a 7bb635 745af7 32ad44 29e0ea 82d305 61d802 e45f25 239882 7175c5 ce6b60 5cbe9c 7f83ed 7fe94c b348ff c486d5 ec0e41',
     "amino-acid-metabolism-4": '8240b8 b4dfe0 fdaafc 0ef64d 22d02b f07287 bc3022 c4288a ea1123',
@@ -77,7 +77,7 @@ export const PAST_QUESTION_LESSONS: Record<string, Record<string, string>> = {
     "fatty-acid-biosynthesis-4": '02a2d1 dbb02a 07b3cd 5ce7df b541b0 de8d9d 9a7046 6484c0 20c169 9dbd61',
     "fatty-acid-biosynthesis-5": '7043d7 717a28 b20236 5783ad b80387 3fec08 c53600 10c9a0 188dd2 2decfe 98ab82',
     "fatty-acid-biosynthesis-6": 'ee2fb3 66d784 ee2522 8ee47c 84a28c 6c75b4 f6727e',
-    "fatty-acid-biosynthesis-7": '8a8b73 c5ddfe e2aa83 317b5a f858d8',
+    "fatty-acid-biosynthesis-7": '8a8b73 c5ddfe e2aa83 317b5a f858d8 0546b8 c1566d',
     "fatty-acid-biosynthesis-8": '5994fb ad9c4a 20a479 72efaf a252ae',
     "free-radicals-and-oxygen-toxicity-1": '9a58cf 3a9a99 335544 3b32a6 e35779 a4e1f6 d82de1 3d4c77 5f188a',
     "free-radicals-and-oxygen-toxicity-2": '226fb8 ee4d4a a64f75 d89fce a079e6',
