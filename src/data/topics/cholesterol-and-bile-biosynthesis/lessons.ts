@@ -45,7 +45,7 @@ const lesson1: Draft = {
       kind: 'structure',
       paragraphs: [
         'The four-ring nucleus of **cholesterol** is the cyclopentanoperhydrophenanthrene ring. The structure on slide 4 shows three six-membered rings (A, B and C) fused to one five-membered ring (D).',
-        'The lecture stresses that this is *NOT* a benzene ring — animals cannot synthesise a benzene ring.',
+        'The lecture stresses that this is *NOT* a **benzene ring** — animals cannot synthesise a benzene ring.',
       ],
       terms: [
         { term: 'Cyclopentanoperhydrophenanthrene', meaning: 'The four-ring steroid nucleus of cholesterol: three six-membered rings and one five-membered ring, fused together.' },
@@ -434,7 +434,7 @@ const lesson4: Draft = {
       paragraphs: [
         '**Cholesterol** acts as a feedback inhibitor of pre-existing HMGR, and it also induces rapid degradation of the enzyme: cholesterol triggers polyubiquitination of HMGR, which is then degraded in the proteasome (slide 14). A rise in intracellular cholesterol also inhibits the synthesis of HMGR (slide 16).',
         'The amount of HMGR also follows the flux through the **mevalonate pathway** (slide 15). When flux is high, HMGR is degraded faster; when flux is low, degradation slows. The lecture notes that this is easy to see with a **statin** drug: the statin lowers flux, so less HMGR is degraded.',
-        'HMGR sits in the ER and contains a sterol-sensing domain (SSD). When sterol levels in the cell rise, the rate of HMGR degradation rises with them (slide 15).',
+        'HMGR sits in the ER and contains a **sterol-sensing domain** (SSD). When sterol levels in the cell rise, the rate of HMGR degradation rises with them (slide 15).',
       ],
       terms: [
         { term: 'Polyubiquitination', meaning: 'Tagging HMGR with ubiquitin chains — the signal for its destruction in the proteasome.' },
@@ -453,8 +453,8 @@ const lesson4: Draft = {
       title: 'Phosphorylation switches HMGR off',
       kind: 'mechanism',
       paragraphs: [
-        'HMGR is most active in its unmodified, dephosphorylated form; phosphorylation decreases its activity (slides 14, 16).',
-        'The phosphate is added by AMP-activated protein kinase (AMPK) — formerly called HMGR kinase. AMPK is itself controlled by phosphorylation: AMPK kinase (AMPKK) phosphorylates it, which activates it (slide 16). The diagram on slide 17 completes the cycle with two phosphatases:',
+        'HMGR is most active in its unmodified, **dephosphorylated** form; phosphorylation decreases its activity (slides 14, 16).',
+        'The phosphate is added by **AMP-activated protein kinase** (AMPK) — formerly called HMGR kinase. AMPK is itself controlled by phosphorylation: AMPK kinase (AMPKK) phosphorylates it, which activates it (slide 16). The diagram on slide 17 completes the cycle with two phosphatases:',
       ],
       table: {
         columns: ['Enzyme', 'What it does', 'Net effect on HMGR'],

@@ -78,7 +78,7 @@ const lesson1: Draft = {
       kind: 'overview',
       paragraphs: [
         'Besides building proteins, amino acids are precursors of glucose (gluconeogenesis), purines and pyrimidines, and haem; some non-protein amino acids are intermediates of the **urea cycle**; serine forms part of phospholipids and **glycine** part of bile salts; and some are neurotransmitters, mediators or hormones, or their precursors (AA1 slide 18).',
-        'They are colourless, non-volatile crystalline solids that decompose above 200 °C (AA1 slide 20). Unusual amino acids such as hydroxyproline, ornithine and norleucine arise by modification of the common ones (AA1 slide 50).',
+        'They are colourless, non-volatile crystalline solids that decompose above **200 °C** (AA1 slide 20). Unusual amino acids such as hydroxyproline, **ornithine** and norleucine arise by modification of the common ones (AA1 slide 50).',
       ],
       keyPoints: [
         'The roles diagram (slide 26) shows one L-**amino acid** at the centre. It is a component of peptides, proteins and phospholipids; a precursor of keto acids, biogenic amines, glucose, nucleotides, haem and creatine; the source of neurotransmitters (**glutamate**, aspartate, glycine); and a transport molecule for NH₂ groups.',
@@ -545,7 +545,7 @@ const lesson7: Draft = {
       kind: 'pathway',
       paragraphs: [
         '**Tryptophan** hydroxylase (needing tetrahydrobiopterin) makes 5-hydroxytryptophan, which aromatic **amino acid** decarboxylase turns into serotonin (5-HT) (AA2 slide 49).',
-        'Serotonin is made in the brain (sleep, mood, appetite), platelets (aggregation, vasoconstriction), smooth muscle (contraction) and the gut’s enterochromaffin cells, the major store. Drugs acting on it treat depression (SSRIs), migraine, schizophrenia, OCD and chemotherapy-induced vomiting; LSD is an agonist (AA2 slide 50).',
+        '**Serotonin** is made in the brain (sleep, mood, appetite), platelets (aggregation, vasoconstriction), smooth muscle (contraction) and the gut’s enterochromaffin cells, the major store. Drugs acting on it treat depression (SSRIs), migraine, schizophrenia, OCD and chemotherapy-induced vomiting; LSD is an agonist (AA2 slide 50).',
         'In two steps serotonin becomes melatonin, made mainly in the pineal gland under the control of light; it lightens skin, suppresses ovarian function and may help sleep disorders (AA2 slide 51). **Tryptophan** is also converted, in several steps, to nicotinic acid (niacin) and NAD (AA2 slide 52).',
       ],
       keyPoints: ['The slide 52 scheme shows **tryptophan** going through several steps to nicotinic acid (niacin), which becomes nicotinamide adenine dinucleotide (NAD).'],
@@ -618,7 +618,7 @@ const lesson8: Draft = {
         'Homocystinuria is a deficiency of cystathionine β-synthase (all types autosomal recessive). **Homocysteine** accumulates in blood and urine and **methionine** in blood. Homocysteine is prothrombotic, increasing cardiac events (AA4 slide 11).',
         '**Homocysteine** reacts with lysyl semialdehydes and interferes with collagen cross-linking; homocysteine thiolactone modifies LDL, causing aggregation and atheroma. Patients have severe mental retardation, spine deformity, bone demineralisation, joint dislocation, aortic aneurysms, bilateral lens dislocation, fair complexion with blue eyes, and hepatomegaly (AA4 slides 11–12).',
         'Treatment depends on subtype *but* usually includes more pyridoxine (B6). For cystathionine synthase deficiency: less **methionine**, more **cysteine**, B6, B12 and folate; feed betaine or its precursor choline (AA4 slide 13).',
-        'Cystathioninuria is a rare deficiency of cystathionine γ-lyase (or reduced affinity, or PLP deficiency): cystathionine accumulates in blood and urine. Most are asymptomatic (AA4 slide 14).',
+        '**Cystathioninuria** is a rare deficiency of cystathionine γ-lyase (or reduced affinity, or PLP deficiency): cystathionine accumulates in blood and urine. Most are asymptomatic (AA4 slide 14).',
       ],
       notes: [{ kind: 'check', text: 'AA4 slide 13 says “eat more Met” when cystathionine synthase has reduced affinity for PLP, while the same slide advises restricting methionine. Kept as written; not quizzed.' }],
       sourceRefs: a4([11, 12, 13, 14]),
@@ -674,7 +674,7 @@ const lesson9: Draft = {
       },
       paragraphs: [
         'Carbon in metabolism exists as CO₂, formyl (–CHO), formimino (–CHNH–), methenyl (–CH=), methylene (–CH₂–) and methyl (–CH₃) (AA4 slide 22).',
-        'Biotin comes from the diet and gut flora and is sequestered by avidin in uncooked egg white (AA4 slide 23).',
+        '**Biotin** comes from the diet and gut flora and is sequestered by avidin in uncooked egg white (AA4 slide 23).',
       ],
       keyPoints: [
         'Biotin is attached to the ε-**amino group** of a lysine in the enzyme (enzyme-bound biotin, “biocytin”) (47-slide copy, slide 27). Carboxylation: bicarbonate + biotin–enzyme + ATP (→ ADP + Pᵢ) → carboxybiotin, which hands the CO₂ to the acceptor, for example enol-pyruvate → oxaloacetate, and the biotin is regenerated.',
@@ -688,7 +688,7 @@ const lesson9: Draft = {
       kind: 'structure',
       paragraphs: [
         'Folate (vitamin B9; tetrahydropteroyl **glutamate**) has a substituted pteridine, para-aminobenzoate and glutamate. It comes from the diet (folic acid is the synthetic form) and gut flora (AA4 slides 25, 28).',
-        'Dihydrofolate reductase reduces folate first to 7,8-dihydrofolate (FH₂) and then to 5,6,7,8-tetrahydrofolate (FH₄), using NADPH for both steps. One-carbon units attach to N⁵, N¹⁰ or bridge both, and are interconvertible (AA4 slides 25, 32, 33).',
+        '**Dihydrofolate reductase** reduces folate first to 7,8-dihydrofolate (FH₂) and then to 5,6,7,8-tetrahydrofolate (FH₄), using NADPH for both steps. One-carbon units attach to N⁵, N¹⁰ or bridge both, and are interconvertible (AA4 slides 25, 32, 33).',
       ],
       table: {
         columns: ['Position', 'Group', 'Name of the form'],
@@ -740,7 +740,7 @@ const lesson9: Draft = {
       title: 'Sulfonamides and folate disorders',
       kind: 'clinical',
       paragraphs: [
-        'Many bacteria make THF via dihydropteroate; humans lack these enzymes. Sulfonamides competitively bind dihydropteroate synthetase, competing with para-aminobenzoic acid (PABA) — so they are effective antibacterials (AA4 slide 39).',
+        'Many bacteria make THF via dihydropteroate; humans lack these enzymes. Sulfonamides competitively bind dihydropteroate synthetase, competing with para-aminobenzoic acid (**PABA**) — so they are effective antibacterials (AA4 slide 39).',
         'Inborn errors of folate transport and metabolism: hereditary folate malabsorption, **glutamate** formiminotransferase deficiency, methylenetetrahydrofolate reductase deficiency, **methionine** synthase reductase deficiency (cblE) and methionine synthase deficiency (cblG) (AA4 slide 39).',
         'Impaired folate status reduces SAM (hypomethylated DNA, high **homocysteine**), thymidylate (more uracil in DNA) and purines, decreasing DNA synthesis and cell division — associated with cancer, cardiovascular disease, demyelination, neural tube defects and anaemia (AA4 slide 40; slide 42 in the 47-slide copy).',
       ],

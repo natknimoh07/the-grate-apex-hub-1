@@ -31,7 +31,7 @@ const lesson1: Draft = {
       title: 'A cascade of proteases',
       kind: 'overview',
       paragraphs: [
-        'The clotting factors are serine endopeptidases that attack Arg–X bonds. Each activated enzyme activates many molecules of the next, so the effect is amplified and the cascade gathers momentum: there are only trace amounts of the first factors but large amounts of the final substrate (fibrinogen, about 250 mg/100 mL) (slide 2).',
+        'The clotting factors are serine endopeptidases that attack Arg–X bonds. Each activated enzyme activates many molecules of the next, so the effect is **amplified** and the cascade gathers momentum: there are only trace amounts of the first factors but large amounts of the final substrate (fibrinogen, about 250 mg/100 mL) (slide 2).',
         'Cascades ensure a rapid response to the trigger, while inhibitors prevent premature triggering — a stimulus below a threshold does not start it (slide 3). Clotting is limited by blood flow carrying activated factors away and by their inactivation and excretion, mainly by the liver (slide 4).',
         'Other hydrolytic cascades in blood: lysis of clots, formation of kinins (bradykinin, kallidin — which dilate vessels) and activation of complement (slide 5).',
       ],
@@ -72,8 +72,8 @@ const lesson1: Draft = {
       kind: 'classification',
       paragraphs: [
         'In the body (slide 28): collagen and other sub-endothelial vessel-wall constituents, gram-negative bacterial endotoxins, cell-wall products of gram-positive organisms, some fatty acids, and antigen–antibody complexes.',
-        'In the test tube (slide 29): glass, kaolin and some acids activate it; silicon and some plastic surfaces do not.',
-        'The “contact system” (appendix, slides 53–54): factor XII, prekallikrein (Fletcher factor) and HMW kininogen (Fitzgerald factor) form a self-amplifying system. It starts the intrinsic pathway, promotes plasminogen → plasmin, makes bradykinin and starts parts of complement. Remarkably, absence of factor XII, Fletcher factor or HMW kininogen does not cause a bleeding disorder.',
+        'In the test tube (slide 29): **glass**, kaolin and some acids activate it; silicon and some plastic surfaces do not.',
+        'The “contact system” (appendix, slides 53–54): **factor XII**, prekallikrein (Fletcher factor) and HMW kininogen (Fitzgerald factor) form a self-amplifying system. It starts the intrinsic pathway, promotes plasminogen → plasmin, makes bradykinin and starts parts of complement. Remarkably, absence of factor XII, Fletcher factor or HMW kininogen does not cause a bleeding disorder.',
       ],
       table: {
         columns: ['In the body', 'In vitro activators', 'In vitro non-activators'],
@@ -139,7 +139,7 @@ const lesson2: Draft = {
       figure: 'blood-coagulation-and-fibrinolysis:platelet',
       kind: 'structure',
       paragraphs: [
-        'Platelets (thrombocytes) are disk-shaped cells about 1 × 3 microns. They lack nuclei but contain mitochondria, other organelles and dense bodies. There is about one platelet for every 20 red cells, and platelets descend from megakaryocytes (slide 14).',
+        'Platelets (thrombocytes) are disk-shaped cells about 1 × 3 microns. They lack nuclei but contain mitochondria, other organelles and dense bodies. There is about one platelet for every 20 red cells, and platelets descend from **megakaryocytes** (slide 14).',
         'Platelet factor IV and β-thromboglobulin are normally present inside intact platelets (slide 14). The lecture asks you to read about platelets yourself, focusing on platelet function.',
       ],
       table: {
@@ -157,7 +157,7 @@ const lesson2: Draft = {
       kind: 'structure',
       paragraphs: [
         'Fibrinogen is about 460 Å long with a mass of 340 kDa. It has six polypeptide chains — two each of Aα, Bβ and γ — appearing as three nodules joined by two rods (slides 7, 18–19).',
-        'Thrombin cleaves four Arg–Gly peptide bonds in fibrinogen (slide 18).',
+        '**Thrombin** cleaves four Arg–Gly peptide bonds in fibrinogen (slide 18).',
       ],
       keyPoints: ['Fibrinogen = 2(Aα, Bβ, γ); 340 kDa; thrombin cuts four Arg–Gly bonds.'],
       sourceRefs: ref([7, 18, 19, 20, 21]),
@@ -167,7 +167,7 @@ const lesson2: Draft = {
       title: 'Fibrinopeptides and the fibrin monomer',
       kind: 'mechanism',
       paragraphs: [
-        'Thrombin releases two A peptides (18 residues each) and two B peptides (20 residues each) — the fibrinopeptides. What remains is the fibrin monomer, (αβγ)₂, which keeps 97% of fibrinogen’s amino acid residues (slide 24).',
+        'Thrombin releases two A peptides (18 residues each) and two B peptides (20 residues each) — the **fibrinopeptides**. What remains is the fibrin monomer, (αβγ)₂, which keeps **97%** of fibrinogen’s amino acid residues (slide 24).',
         'Fibrinopeptides carry large net negative charges: they are rich in aspartate and glutamate, and fibrinopeptide B also contains negatively charged tyrosine-O-sulphate. These surface negative charges repel each other and keep fibrinogen molecules apart (slides 25–27).',
         'Once the fibrinopeptides are gone, fibrin monomers assemble spontaneously into fibrin (slides 20, 22).',
       ],
@@ -182,7 +182,7 @@ const lesson2: Draft = {
       title: 'Cross-linking the clot',
       kind: 'mechanism',
       paragraphs: [
-        'The first fibrin clot is held together by weak forces. Factor XIII (fibrin-stabilising factor), once activated by thrombin to XIIIa, is a transglutaminase: it links the glutamyl side chain of a glutamine on one fibrin monomer to the side chain of a lysine on the next, releasing NH₄⁺ (slides 43–44). These covalent cross-links make the clot rigid.',
+        'The first fibrin clot is held together by weak forces. **Factor XIII** (fibrin-stabilising factor), once activated by thrombin to XIIIa, is a transglutaminase: it links the glutamyl side chain of a glutamine on one fibrin monomer to the side chain of a lysine on the next, releasing NH₄⁺ (slides 43–44). These covalent cross-links make the clot rigid.',
       ],
       sourceRefs: ref([43, 44]),
       notes: [{ kind: 'annotation', text: 'A speaker note on slide 43 adds that factor XIII is also called fibrin-stabilising factor (FSF), transglutaminase or transamidase. Not quizzed until confirmed.' }],
@@ -217,7 +217,7 @@ const lesson3: Draft = {
       title: 'Thrombin (factor IIa)',
       kind: 'structure',
       paragraphs: [
-        'Factor Xa activates prothrombin (factor II) by cleaving it at two places (slides 30–32). Thrombin has a mass of 33.7 kDa and two chains, A and B. Its B chain resembles trypsin, chymotrypsin and elastase; its active-site sequence –Gly-Asp-Ser-Gly-Gly-Pro– marks it as a serine esterase. Thrombin cleaves Arg–Gly bonds (slide 33).',
+        'Factor Xa activates **prothrombin** (factor II) by cleaving it at two places (slides 30–32). Thrombin has a mass of 33.7 kDa and two chains, A and B. Its B chain resembles trypsin, chymotrypsin and elastase; its active-site sequence –Gly-Asp-Ser-Gly-Gly-Pro– marks it as a serine esterase. Thrombin cleaves Arg–Gly bonds (slide 33).',
       ],
       sourceRefs: ref([30, 31, 32, 33]),
     },
@@ -225,8 +225,8 @@ const lesson3: Draft = {
       title: 'Phospholipid and calcium',
       kind: 'mechanism',
       paragraphs: [
-        'Disrupted platelet phospholipid surfaces draw the clotting factors together, concentrate them as much as 10⁴-fold, and make sure the accelerated reactions happen only at the site of injury (slide 34).',
-        'Calcium is essential: anything that removes or sequesters Ca²⁺ — oxalate, citrate, EDTA — prevents clotting (slide 36). Prothrombin is anchored through Ca²⁺ to platelet phospholipid membranes for activation; factors II, VII, IX and X all need this anchoring (slide 37).',
+        'Disrupted platelet **phospholipid** surfaces draw the clotting factors together, concentrate them as much as 10⁴-fold, and make sure the accelerated reactions happen only at the site of injury (slide 34).',
+        '**Calcium** is essential: anything that removes or sequesters Ca²⁺ — oxalate, citrate, EDTA — prevents clotting (slide 36). Prothrombin is anchored through Ca²⁺ to platelet phospholipid membranes for activation; factors II, VII, IX and X all need this anchoring (slide 37).',
       ],
       keyPoints: ['Citrate, oxalate and EDTA stop clotting by removing Ca²⁺.'],
       sourceRefs: ref([34, 36, 37]),
@@ -235,9 +235,9 @@ const lesson3: Draft = {
       title: 'Vitamin K and γ-carboxyglutamate',
       kind: 'mechanism',
       paragraphs: [
-        'Factors II, VII, IX and X — together called the prothrombin complex — must be anchored to phospholipid surfaces, which depends on their Ca²⁺-binding. They owe this to vitamin K-dependent, post-translational formation of γ-carboxyglutamate residues near their amino termini (slide 38).',
+        'Factors II, VII, IX and X — together called the prothrombin complex — must be anchored to phospholipid surfaces, which depends on their Ca²⁺-binding. They owe this to vitamin K-dependent, post-translational formation of **γ-carboxyglutamate** residues near their amino termini (slide 38).',
         'Glutamate is a weak calcium chelator, but γ-carboxyglutamate is a strong one (slide 39).',
-        'Vitamin K antagonists such as dicoumarol and warfarin are antithrombotic anticoagulants and effective rat poisons (slide 41).',
+        '**Vitamin K** antagonists such as dicoumarol and warfarin are antithrombotic anticoagulants and effective rat poisons (slide 41).',
       ],
       steps: [
         { label: 'Glutamate residues near the N-terminus' },
@@ -251,7 +251,7 @@ const lesson3: Draft = {
     {
       title: 'Vitamin K deficiency bleeding',
       kind: 'clinical',
-      paragraphs: ['Slide 42 lists when bleeding due to vitamin K deficiency is seen:'],
+      paragraphs: ['Slide 42 lists when bleeding due to **vitamin K** deficiency is seen:'],
       steps: [
         { label: 'Obstructive jaundice' },
         { label: 'Malnutrition and malabsorption' },
@@ -263,7 +263,7 @@ const lesson3: Draft = {
       title: 'Haemophilia',
       kind: 'clinical',
       paragraphs: [
-        'Haemophilias A and B are X-linked recessive. Haemophilia A (over 80% of haemophiliacs) is due to an ineffective form of factor VIII; haemophilia B (about 15%) to absence of Christmas factor (factor IX). Haemophilia C is due to absence of factor XI, and congenital parahaemophilia to absence of factor V (slide 45).',
+        'Haemophilias A and B are X-linked recessive. Haemophilia A (over **80%** of haemophiliacs) is due to an ineffective form of factor VIII; haemophilia B (about **15%**) to absence of Christmas factor (factor IX). Haemophilia C is due to absence of factor XI, and congenital parahaemophilia to absence of factor V (slide 45).',
         'Clinical features (slide 46): excessive bleeding after trauma; bleeding into joints (haemarthrosis) without apparent cause; subcutaneous and intramuscular haemorrhage; haematomas of the head and neck that can kill by asphyxiation; haematuria; intracranial haemorrhage with or without trauma.',
       ],
       table: {
@@ -281,8 +281,8 @@ const lesson3: Draft = {
       title: 'Von Willebrand factor and kallikreins',
       kind: 'overview',
       paragraphs: [
-        'Von Willebrand factor (vWF) is a blood glycoprotein in haemostasis. It binds other proteins — particularly factor VIII — and is important for platelet adhesion to wound sites; it is not an enzyme. It is deficient or defective in von Willebrand disease and involved in other diseases (e.g. thrombotic thrombocytopenic purpura). Its levels rise in many cardiovascular, neoplastic and connective-tissue diseases, and high levels may predict thrombosis (slides 50–52).',
-        'Kallikreins are a subgroup of serine proteases (appendix, slides 47–49). Plasma kallikrein generates bradykinin, a vasodilator that increases vascular permeability and drives acute inflammation.',
+        'Von Willebrand factor (vWF) is a blood **glycoprotein** in haemostasis. It binds other proteins — particularly factor VIII — and is important for platelet adhesion to wound sites; it is not an enzyme. It is deficient or defective in von Willebrand disease and involved in other diseases (e.g. thrombotic thrombocytopenic purpura). Its levels rise in many cardiovascular, neoplastic and connective-tissue diseases, and high levels may predict thrombosis (slides 50–52).',
+        '**Kallikreins** are a subgroup of serine proteases (appendix, slides 47–49). Plasma kallikrein generates bradykinin, a vasodilator that increases vascular permeability and drives acute inflammation.',
       ],
       sourceRefs: ref([47, 48, 49, 50, 51, 52]),
     },
@@ -315,8 +315,8 @@ const lesson4: Draft = {
       title: 'Keeping clotting local',
       kind: 'regulation',
       paragraphs: [
-        'Fibrin adsorbs thrombin: as the clot forms it removes the last active factor of the cascade, tending to limit the reaction to the site of injury (slide 59).',
-        'Activated clotting factors have a short half-life. They are diluted by blood flow, inactivated by specific inhibitors, removed by the liver and the reticuloendothelial system, and degraded by proteases (slide 60).',
+        'Fibrin adsorbs **thrombin**: as the clot forms it removes the last active factor of the cascade, tending to limit the reaction to the site of injury (slide 59).',
+        'Activated clotting factors have a short half-life. They are diluted by blood flow, inactivated by specific **inhibitors**, removed by the liver and the reticuloendothelial system, and degraded by proteases (slide 60).',
       ],
       sourceRefs: ref([4, 59, 60]),
     },
@@ -324,8 +324,8 @@ const lesson4: Draft = {
       title: 'Antithrombin III and heparin',
       kind: 'regulation',
       paragraphs: [
-        'Antithrombin III (heparin cofactor) is a plasma protein that inactivates thrombin (IIa) by forming an irreversible complex with it. It also inhibits plasmin and factors IXa, Xa and XIa (slide 61).',
-        'Heparin — a negatively charged polysaccharide (glycosaminoglycan) found in mast cells near blood-vessel walls — enhances this. It increases a hundred-fold the affinity between antithrombin III and the serine proteases (IIa, IXa, Xa, XIa), speeding formation of the irreversible thrombin–antithrombin III complex and rapidly neutralising any thrombin generated (slides 61–64).',
+        '**Antithrombin III** (heparin cofactor) is a plasma protein that inactivates thrombin (IIa) by forming an irreversible complex with it. It also inhibits plasmin and factors IXa, Xa and XIa (slide 61).',
+        '**Heparin** — a negatively charged polysaccharide (glycosaminoglycan) found in mast cells near blood-vessel walls — enhances this. It increases a hundred-fold the affinity between antithrombin III and the serine proteases (IIa, IXa, Xa, XIa), speeding formation of the irreversible thrombin–antithrombin III complex and rapidly neutralising any thrombin generated (slides 61–64).',
       ],
       steps: [{ label: 'Thrombin + antithrombin III → thrombin–antithrombin III (irreversible)', detail: 'Heparin speeds this ~100-fold.' }],
       sourceRefs: ref([61, 62, 63, 64]),
@@ -334,9 +334,9 @@ const lesson4: Draft = {
       title: 'Fibrinolysis: plasmin',
       kind: 'pathway',
       paragraphs: [
-        'Plasmin (fibrinolysin) is the proteolytic enzyme that lyses clots. It circulates as its inactive precursor, plasminogen (slide 65 says plasminogen is synthesised in the kidneys). Plasmin is a trypsin-like enzyme that breaks insoluble fibrin into small soluble peptides — fibrin degradation products (FDPs) (slides 65, 68–69). It also degrades factors VIII, V and XIII (slide 72).',
-        'Activators (slide 66): tissue plasminogen activator (TPA) from vascular endothelium, released in greater amounts from damaged arteries and veins; the blood (plasma) activator, from contact between factor XII and the kallikrein system; and urokinase, secreted by the kidneys to prevent clots in the ureters and bladder (it is present in blood and urine, slide 68).',
-        'TPA is released at the site of injury and has a high affinity for fibrin. Plasminogen adsorbs to fibrin as it is deposited, so TPA activates plasminogen on the fibrin mesh, and the plasmin formed also binds fibrin tightly (slides 70–71).',
+        '**Plasmin** (fibrinolysin) is the proteolytic enzyme that lyses clots. It circulates as its inactive precursor, plasminogen (slide 65 says plasminogen is synthesised in the kidneys). Plasmin is a trypsin-like enzyme that breaks insoluble fibrin into small soluble peptides — fibrin degradation products (FDPs) (slides 65, 68–69). It also degrades factors VIII, V and XIII (slide 72).',
+        'Activators (slide 66): **tissue plasminogen activator** (TPA) from vascular endothelium, released in greater amounts from damaged arteries and veins; the blood (plasma) activator, from contact between factor XII and the kallikrein system; and urokinase, secreted by the kidneys to prevent clots in the ureters and bladder (it is present in blood and urine, slide 68).',
+        'TPA is released at the site of injury and has a high affinity for fibrin. **Plasminogen** adsorbs to fibrin as it is deposited, so TPA activates plasminogen on the fibrin mesh, and the plasmin formed also binds fibrin tightly (slides 70–71).',
         'Plasmin is held in check by antiplasmins: a rapidly acting antiplasmin and α₂-macroglobulin (slide 73).',
       ],
       steps: [
@@ -350,8 +350,8 @@ const lesson4: Draft = {
       title: 'Aspirin and thrombolytic drugs',
       kind: 'clinical',
       paragraphs: [
-        'Activated platelets convert arachidonic acid (via PGG₂ and PGH₂, by cyclo-oxygenase) into thromboxane A₂, a potent platelet-aggregating agent. Aspirin blocks cyclo-oxygenase-1 (COX-1) (slides 74, 76). Low doses (typically 75–81 mg/day) irreversibly acetylate serine 530 of COX-1, inhibiting platelet thromboxane A₂ and giving an antithrombotic effect (slide 75).',
-        'Thrombolytic agents activate plasminogen: urokinase, streptokinase, TPA, and factor XIIa + kallikrein (slide 69). Streptokinase dissolves clots in blood vessels — given soon after a heart attack to improve survival, and for pulmonary embolism, deep venous thrombosis and blocked catheters (slide 77).',
+        'Activated platelets convert arachidonic acid (via PGG₂ and PGH₂, by cyclo-oxygenase) into **thromboxane A₂**, a potent platelet-aggregating agent. Aspirin blocks cyclo-oxygenase-1 (COX-1) (slides 74, 76). Low doses (typically 75–81 mg/day) irreversibly acetylate serine 530 of COX-1, inhibiting platelet thromboxane A₂ and giving an antithrombotic effect (slide 75).',
+        'Thrombolytic agents activate plasminogen: **urokinase**, streptokinase, TPA, and factor XIIa + kallikrein (slide 69). Streptokinase dissolves clots in blood vessels — given soon after a heart attack to improve survival, and for pulmonary embolism, deep venous thrombosis and blocked catheters (slide 77).',
       ],
       sourceRefs: ref([69, 74, 75, 76, 77]),
     },

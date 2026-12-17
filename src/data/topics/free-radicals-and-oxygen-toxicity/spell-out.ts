@@ -1,0 +1,63 @@
+// Free Radicals and Oxygen Toxicity → spelling out short forms. The engine and the rules are in src/data/spell-out.ts; this is
+// the topic's own list. The lesson text carries its own marks (bold, highlights, lists), written by hand
+// like Gastrointestinal and Cardiovascular Physiology (owner, 2026-12-17).
+import { makeSpellOut, type Meanings } from '@/data/spell-out';
+
+/** [short form, full meaning]. */
+const MEANINGS: Meanings = [
+  ['ROS', 'reactive oxygen species'],
+  ['RNS', 'reactive nitrogen species'],
+  ['RS', 'reactive species'],
+  ['SOD', 'superoxide dismutase'],
+  ['GSH', 'reduced glutathione'],
+  ['GSSG', 'oxidised glutathione'],
+  ['NADPH', 'reduced nicotinamide adenine dinucleotide phosphate'],
+  ['NADH', 'reduced nicotinamide adenine dinucleotide'],
+  ['NAD⁺', 'nicotinamide adenine dinucleotide'],
+  ['LDL', 'low-density lipoprotein'],
+  ['HDL', 'high-density lipoprotein'],
+  ['PUFA', 'polyunsaturated fatty acid'],
+  ['PUFAs', 'polyunsaturated fatty acids'],
+  ['MDA', 'malondialdehyde'],
+  ['HNE', '4-hydroxynonenal'],
+  ['LOOH', 'lipid hydroperoxide'],
+  ['ONOO⁻', 'peroxynitrite'],
+  ['HOCl', 'hypochlorous acid'],
+  ['G6PD', 'glucose-6-phosphate dehydrogenase'],
+  ['TCA', 'tricarboxylic acid'],
+  ['NF-κB', 'nuclear factor kappa B'],
+  ['AP-1', 'activator protein 1'],
+  ['Nrf2', 'nuclear factor erythroid 2-related factor 2'],
+  ['HIV', 'human immunodeficiency virus'],
+  ['TNF', 'tumour necrosis factor'],
+  ['AGEs', 'advanced glycation end-products'],
+  ['DAMPs', 'damage-associated molecular patterns'],
+  ['PAMPs', 'pathogen-associated molecular patterns'],
+  ['MAPK', 'mitogen-activated protein kinase'],
+  ['HIF-1', 'hypoxia-inducible factor 1'],
+  ['VEGF', 'vascular endothelial growth factor'],
+  ['MCP-1', 'monocyte chemoattractant protein 1'],
+  ['VCAM-1', 'vascular cell adhesion molecule 1'],
+  ['ICAM-1', 'intercellular adhesion molecule 1'],
+  ['IL-1', 'interleukin 1'],
+  ['IL-6', 'interleukin 6'],
+  ['UPS', 'ubiquitin–proteasome system'],
+  ['DNPH', '2,4-dinitrophenylhydrazine'],
+  ['UV', 'ultraviolet'],
+  ['ATP', 'adenosine triphosphate'],
+  ['ADP', 'adenosine diphosphate'],
+  ['AMP', 'adenosine monophosphate'],
+  ['DNA', 'deoxyribonucleic acid'],
+  ['MMPs', 'matrix metalloproteinases'],
+  ['GPx', 'glutathione peroxidase'],
+  ['GPx4', 'glutathione peroxidase 4'],
+  ['CoQ10', 'coenzyme Q10'],
+  ['MPO', 'myeloperoxidase'],
+  ['NO', 'nitric oxide'],
+  ['NOS', 'nitric oxide synthase'],
+  ['H₂O₂', 'hydrogen peroxide'],
+  ['PPP', 'pentose phosphate pathway'],
+];
+
+/** A reading section with each short form spelled out where it is first used (in reading order). */
+export const spellOutChunk = makeSpellOut(MEANINGS);

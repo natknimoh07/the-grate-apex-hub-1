@@ -5,8 +5,8 @@
 //   questions.ts, more-questions.ts — the topic question bank (quiz layer)
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/fatty-acid-biosynthesis/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/fatty-acid-biosynthesis/spell-out';
 import { assertionReasonQuestions } from '@/data/topics/fatty-acid-biosynthesis/assertion-reason';
 import { lessons } from '@/data/topics/fatty-acid-biosynthesis/lessons';
 import { moreQuestions } from '@/data/topics/fatty-acid-biosynthesis/more-questions';
@@ -39,5 +39,5 @@ const built = buildTopic({
   diagrams,
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const fattyAcidBiosynthesis = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const fattyAcidBiosynthesis = withSpellOut(built, spellOutChunk);

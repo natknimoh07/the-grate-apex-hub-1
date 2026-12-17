@@ -6,8 +6,8 @@
 import { sectionQuestions } from '@/data/topics/amino-acid-metabolism/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/amino-acid-metabolism/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/amino-acid-metabolism/spell-out';
 import { lessons } from '@/data/topics/amino-acid-metabolism/lessons';
 import { lessonQuestions } from '@/data/topics/amino-acid-metabolism/lesson-questions';
 import { questions } from '@/data/topics/amino-acid-metabolism/questions';
@@ -30,5 +30,5 @@ const built = buildTopic({
   diagrams: [],
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const aminoAcidMetabolism = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const aminoAcidMetabolism = withSpellOut(built, spellOutChunk);

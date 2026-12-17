@@ -9,8 +9,8 @@
 import { sectionQuestions } from '@/data/topics/free-radicals-and-oxygen-toxicity/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/free-radicals-and-oxygen-toxicity/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/free-radicals-and-oxygen-toxicity/spell-out';
 import { lessons } from '@/data/topics/free-radicals-and-oxygen-toxicity/lessons';
 import { lessonQuestions } from '@/data/topics/free-radicals-and-oxygen-toxicity/lesson-questions';
 import { questions } from '@/data/topics/free-radicals-and-oxygen-toxicity/questions';
@@ -35,5 +35,5 @@ const built = buildTopic({
   diagrams: [],
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const freeRadicals = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const freeRadicals = withSpellOut(built, spellOutChunk);

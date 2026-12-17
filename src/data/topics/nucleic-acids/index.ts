@@ -6,8 +6,8 @@
 import { sectionQuestions } from '@/data/topics/nucleic-acids/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/nucleic-acids/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/nucleic-acids/spell-out';
 import { lessons } from '@/data/topics/nucleic-acids/lessons';
 import { lessonQuestions } from '@/data/topics/nucleic-acids/lesson-questions';
 import { questions } from '@/data/topics/nucleic-acids/questions';
@@ -30,5 +30,5 @@ const built = buildTopic({
   diagrams: [],
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const nucleicAcids = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const nucleicAcids = withSpellOut(built, spellOutChunk);

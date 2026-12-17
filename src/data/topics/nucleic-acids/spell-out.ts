@@ -1,0 +1,63 @@
+// Nucleic Acids → spelling out short forms. The engine and the rules are in src/data/spell-out.ts; this is
+// the topic's own list. The lesson text carries its own marks (bold, highlights, lists), written by hand
+// like Gastrointestinal and Cardiovascular Physiology (owner, 2026-12-17).
+import { makeSpellOut, type Meanings } from '@/data/spell-out';
+
+/** [short form, full meaning]. */
+const MEANINGS: Meanings = [
+  ['DNA', 'deoxyribonucleic acid'],
+  ['RNA', 'ribonucleic acid'],
+  ['mRNA', 'messenger RNA'],
+  ['tRNA', 'transfer RNA'],
+  ['rRNA', 'ribosomal RNA'],
+  ['AMP', 'adenosine monophosphate'],
+  ['ADP', 'adenosine diphosphate'],
+  ['ATP', 'adenosine triphosphate'],
+  ['GMP', 'guanosine monophosphate'],
+  ['GTP', 'guanosine triphosphate'],
+  ['GDP', 'guanosine diphosphate'],
+  ['IMP', 'inosine monophosphate'],
+  ['XMP', 'xanthosine monophosphate'],
+  ['CTP', 'cytidine triphosphate'],
+  ['CMP', 'cytidine monophosphate'],
+  ['UMP', 'uridine monophosphate'],
+  ['UDP', 'uridine diphosphate'],
+  ['UTP', 'uridine triphosphate'],
+  ['OMP', 'orotidine monophosphate'],
+  ['PRPP', '5-phosphoribosyl-1-pyrophosphate'],
+  ['PPi', 'pyrophosphate'],
+  ['PCR', 'polymerase chain reaction'],
+  ['HGPRT', 'hypoxanthine-guanine phosphoribosyltransferase'],
+  ['APRT', 'adenine phosphoribosyltransferase'],
+  ['ADA', 'adenosine deaminase'],
+  ['SCID', 'severe combined immunodeficiency'],
+  ['ATCase', 'aspartate transcarbamoylase'],
+  ['THF', 'tetrahydrofolate'],
+  ['SAM', 'S-adenosylmethionine'],
+  ['NAD⁺', 'nicotinamide adenine dinucleotide'],
+  ['NADPH', 'reduced nicotinamide adenine dinucleotide phosphate'],
+  ['FAD', 'flavin adenine dinucleotide'],
+  ['CoA', 'coenzyme A'],
+  ['UV', 'ultraviolet'],
+  ['HIV', 'human immunodeficiency virus'],
+  ['CAD', 'the multifunctional protein carbamoyl phosphate synthetase II, aspartate transcarbamoylase and dihydroorotase'],
+  ['RFLP', 'restriction fragment length polymorphism'],
+  ['STRs', 'short tandem repeats'],
+  ['VNTRs', 'variable number tandem repeats'],
+  ['CRISPR', 'clustered regularly interspaced short palindromic repeats'],
+  ['YACs', 'yeast artificial chromosomes'],
+  ['SSB', 'single-strand binding protein'],
+  ['PCNA', 'proliferating cell nuclear antigen'],
+  ['VEGF', 'vascular endothelial growth factor'],
+  ['FGF', 'fibroblast growth factor'],
+  ['PDGF', 'platelet-derived growth factor'],
+  ['TGF', 'transforming growth factor'],
+  ['HPV', 'human papillomavirus'],
+  ['HTLV', 'human T-cell leukaemia virus'],
+  ['NSAIDs', 'non-steroidal anti-inflammatory drugs'],
+  ['ROS', 'reactive oxygen species'],
+  ['GMO', 'genetically modified organism'],
+];
+
+/** A reading section with each short form spelled out where it is first used (in reading order). */
+export const spellOutChunk = makeSpellOut(MEANINGS);

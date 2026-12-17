@@ -7,8 +7,8 @@ import { sectionQuestions } from '@/data/topics/hormones-endocrine-biochemistry/
 import { lessonQuestions } from '@/data/topics/hormones-endocrine-biochemistry/lesson-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/hormones-endocrine-biochemistry/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/hormones-endocrine-biochemistry/spell-out';
 import { assertionReasonQuestions } from '@/data/topics/hormones-endocrine-biochemistry/assertion-reason';
 import { lessons } from '@/data/topics/hormones-endocrine-biochemistry/lessons';
 import { questions } from '@/data/topics/hormones-endocrine-biochemistry/questions';
@@ -38,5 +38,5 @@ const built = buildTopic({
   diagrams,
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const hormones = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const hormones = withSpellOut(built, spellOutChunk);

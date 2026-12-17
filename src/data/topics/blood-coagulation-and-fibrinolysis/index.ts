@@ -6,8 +6,8 @@
 import { sectionQuestions } from '@/data/topics/blood-coagulation-and-fibrinolysis/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/blood-coagulation-and-fibrinolysis/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/blood-coagulation-and-fibrinolysis/spell-out';
 import { assertionReasonQuestions } from '@/data/topics/blood-coagulation-and-fibrinolysis/assertion-reason';
 import { lessons } from '@/data/topics/blood-coagulation-and-fibrinolysis/lessons';
 import { lessonQuestions } from '@/data/topics/blood-coagulation-and-fibrinolysis/lesson-questions';
@@ -38,5 +38,5 @@ const built = buildTopic({
   diagrams,
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const bloodCoagulation = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const bloodCoagulation = withSpellOut(built, spellOutChunk);

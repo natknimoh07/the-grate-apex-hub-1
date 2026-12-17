@@ -7,8 +7,8 @@
 import { sectionQuestions } from '@/data/topics/collagen-synthesis/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/collagen-synthesis/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/collagen-synthesis/spell-out';
 import { assertionReasonQuestions } from '@/data/topics/collagen-synthesis/assertion-reason';
 import { lessons } from '@/data/topics/collagen-synthesis/lessons';
 import { lessonQuestions } from '@/data/topics/collagen-synthesis/lesson-questions';
@@ -39,5 +39,5 @@ const built = buildTopic({
   diagrams,
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const collagenAndElastin = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const collagenAndElastin = withSpellOut(built, spellOutChunk);

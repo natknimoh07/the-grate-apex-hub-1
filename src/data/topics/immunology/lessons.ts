@@ -27,8 +27,8 @@ const lesson1: Draft = {
       title: 'Immunity',
       kind: 'definitions',
       paragraphs: [
-        'Immunity comes from the Latin immunis, “exempt” — the state of protection from infectious disease. In 430 BC in Athens, people who had recovered from the plague could nurse the sick without catching it again (IN slide 3).',
-        'The immune system is the molecules, cells, tissues and organs that give non-specific and specific protection against microorganisms, their toxins and tumour cells. Not all immune responses protect from disease (IN slide 4).',
+        '**Immunity** comes from the Latin immunis, “exempt” — the state of protection from infectious disease. In 430 BC in Athens, people who had recovered from the plague could nurse the sick without catching it again (IN slide 3).',
+        'The **immune system** is the molecules, cells, tissues and organs that give non-specific and specific protection against microorganisms, their toxins and tumour cells. Not all immune responses protect from disease (IN slide 4).',
       ],
       sourceRefs: intro([3, 4]),
     },
@@ -36,9 +36,9 @@ const lesson1: Draft = {
       title: 'The first vaccines',
       kind: 'overview',
       paragraphs: [
-        'In 1718 Lady Mary Wortley Montagu saw variolation in Constantinople — smallpox material inhaled or put into small skin cuts — and used it on her own children (IN slide 8).',
-        'In 1798 Edward Jenner, noticing that milkmaids who had had cowpox were immune to smallpox, inoculated an eight-year-old boy with cowpox fluid and later with smallpox; the boy did not get smallpox. Jenner is called the “Father of Immunology” (IN slides 8, 21).',
-        'Louis Pasteur found that an old culture of fowl cholera bacteria made chickens ill but they recovered and were then protected: ageing had attenuated the pathogen. He called the attenuated strain a vaccine (from vacca, cow). In 1881 at Pouilly-le-Fort, sheep given heat-attenuated anthrax all survived challenge while unvaccinated sheep died; in 1885 he gave attenuated rabies vaccine to Joseph Meister, who lived (IN slides 9–11).',
+        'In 1718 Lady Mary Wortley Montagu saw variolation in Constantinople — **smallpox** material inhaled or put into small skin cuts — and used it on her own children (IN slide 8).',
+        'In 1798 **Edward Jenner**, noticing that milkmaids who had had cowpox were immune to smallpox, inoculated an eight-year-old boy with cowpox fluid and later with smallpox; the boy did not get smallpox. Jenner is called the “Father of Immunology” (IN slides 8, 21).',
+        '**Louis Pasteur** found that an old culture of fowl cholera bacteria made chickens ill but they recovered and were then protected: ageing had attenuated the pathogen. He called the attenuated strain a vaccine (from vacca, cow). In 1881 at Pouilly-le-Fort, sheep given heat-attenuated anthrax all survived challenge while unvaccinated sheep died; in 1885 he gave attenuated rabies vaccine to Joseph Meister, who lived (IN slides 9–11).',
       ],
       sourceRefs: intro([8, 9, 10, 11, 21]),
     },
@@ -46,8 +46,8 @@ const lesson1: Draft = {
       title: 'Cells or serum?',
       kind: 'comparison',
       paragraphs: [
-        'In 1883 Elie Metchnikoff showed that cells he called phagocytes (likely monocytes and neutrophils) ingest microbes, and proposed cells as the main effectors — cell-mediated immunity (IN slide 12).',
-        'In 1890 von Behring and Kitasato showed that serum from animals immunised against diphtheria transferred immunity — von Behring won the 1901 Nobel prize. Serum activities were named antitoxin, precipitin and agglutinin; in the 1930s Elvin Kabat isolated the responsible gamma-globulin (immunoglobulin) fraction. Immunity carried by body fluids (humors) was called humoral immunity (IN slides 13–14).',
+        'In 1883 Elie **Metchnikoff** showed that cells he called phagocytes (likely monocytes and neutrophils) ingest microbes, and proposed cells as the main effectors — cell-mediated immunity (IN slide 12).',
+        'In 1890 **von Behring** and Kitasato showed that serum from animals immunised against diphtheria transferred immunity — von Behring won the 1901 Nobel prize. Serum activities were named antitoxin, precipitin and agglutinin; in the 1930s Elvin Kabat isolated the responsible gamma-globulin (immunoglobulin) fraction. Immunity carried by body fluids (humors) was called humoral immunity (IN slides 13–14).',
         'Both were right. In the 1940s Merrill Chase transferred immunity to tuberculosis with white cells; in the 1950s the lymphocyte was found to underlie both; Bruce Glick’s chicken experiments showed T lymphocytes (thymus) for cellular immunity and B lymphocytes for humoral immunity (IN slides 15–16).',
         'Later, Miller showed the role of T cells and the thymus, Cooper that B cells secrete antibody, and Steinman that dendritic cells activate T cells (IN slide 22). Bordet, with Ehrlich, von Behring and Kitasato, contributed to soluble factors (IN slide 21).',
       ],
@@ -57,9 +57,9 @@ const lesson1: Draft = {
       title: 'How specificity arises',
       kind: 'mechanism',
       paragraphs: [
-        'Paul Ehrlich’s selective theory: blood cells carry varied “side-chain” receptors whose specificity is set before exposure; the antigen selects the matching receptor, fitting like lock and key (IN slide 17).',
+        '**Paul Ehrlich**’s selective theory: blood cells carry varied “side-chain” receptors whose specificity is set before exposure; the antigen selects the matching receptor, fitting like lock and key (IN slide 17).',
         'Instructional theories (1930s–40s; Linus Pauling) proposed that antigen acts as a template around which antibody folds. They were disproved (IN slide 18).',
-        'Clonal selection, the refined selective theory, is now accepted: each lymphocyte carries receptors for one antigen, with specificity fixed before it meets antigen (IN slide 18).',
+        '**Clonal selection**, the refined selective theory, is now accepted: each lymphocyte carries receptors for one antigen, with specificity fixed before it meets antigen (IN slide 18).',
       ],
       sourceRefs: intro([17, 18]),
     },
@@ -96,7 +96,7 @@ const lesson2: Draft = {
         ],
       },
       paragraphs: [
-        'A pathogen can cause infection or disease. Infection is the pathogen’s ability to enter, multiply and stimulate an immune response; disease is the clinical manifestation (IN slide 26).',
+        'A pathogen can cause **infection** or disease. Infection is the pathogen’s ability to enter, multiply and stimulate an immune response; disease is the clinical manifestation (IN slide 26).',
       ],
       sourceRefs: intro([24, 25, 26]),
     },
@@ -104,8 +104,8 @@ const lesson2: Draft = {
       title: 'Innate immunity',
       kind: 'overview',
       paragraphs: [
-        'Innate immunity is non-specific, present from birth and acts within minutes to hours. Its cells include neutrophils, dendritic cells, macrophages, NK cells and mast cells; its receptors recognise broad classes of pathogen (PAMPs) (IN slide 32).',
-        'Its functions: recruiting immune cells with cytokines, activating complement, removing foreign material, presenting antigen to the adaptive system, and acting as physical and chemical barriers (IN slide 43). Complement — over 30 proteins made by hepatocytes, macrophages and gut epithelium — is part of innate immunity but can be activated by antibody (IN slide 53).',
+        '**Innate immunity** is non-specific, present from birth and acts within minutes to hours. Its cells include neutrophils, dendritic cells, macrophages, NK cells and mast cells; its receptors recognise broad classes of pathogen (PAMPs) (IN slide 32).',
+        'Its functions: recruiting immune cells with cytokines, activating complement, removing foreign material, presenting antigen to the adaptive system, and acting as physical and chemical barriers (IN slide 43). Complement — over 30 proteins made by hepatocytes, **macrophages** and gut epithelium — is part of innate immunity but can be activated by antibody (IN slide 53).',
         'Immunity is part of the neuroendocrine-immune (NEI) network (IN slide 28).',
       ],
       table: {
@@ -122,9 +122,9 @@ const lesson2: Draft = {
       title: 'Adaptive immunity',
       kind: 'mechanism',
       paragraphs: [
-        'Adaptive immunity is acquired on exposure to antigen, takes days to weeks, and is specific, diverse (at least a billion threats) and has memory. Antigen recognition causes clonal expansion into effector cells and memory cells (IN slides 54–56).',
+        '**Adaptive immunity** is acquired on exposure to antigen, takes days to weeks, and is specific, diverse (at least a billion threats) and has memory. Antigen recognition causes clonal expansion into effector cells and memory cells (IN slides 54–56).',
         'B and T cells arise from bone marrow stem cells; B cells mature in the bone marrow, T cells in the thymus (as helper and cytotoxic cells). They wait, naive, in lymph nodes, spleen and lymphoid tissue (IN slide 57).',
-        'Humoral immunity: antibodies from plasma cells kill pathogens, neutralise toxins and opsonise. Cell-mediated immunity: CD8⁺ cytotoxic and CD4⁺ helper T cells recognise peptide on MHC molecules, distinguishing self from non-self (IN slides 58, 61, 62).',
+        '**Humoral immunity**: antibodies from plasma cells kill pathogens, neutralise toxins and opsonise. Cell-mediated immunity: CD8⁺ cytotoxic and CD4⁺ helper T cells recognise peptide on MHC molecules, distinguishing self from non-self (IN slides 58, 61, 62).',
       ],
       notes: [{ kind: 'check', text: 'IN slide 28 calls adaptive immunity the second line of defence and slide 55 the third. The line number is not quizzed.' }],
       sourceRefs: intro([54, 55, 56, 57, 58, 60, 61, 62]),
@@ -184,7 +184,7 @@ const lesson3: Draft = {
         'PAMP → PRR → adaptors (MyD88/TRIF) → transcription factors (NF-κB/IRF) → cytokines: inflammation, recruitment, fever and signals that hand over to adaptive immunity (IN slide 46).',
         'TLR examples: LPS → TLR4 (with CD14); flagellin → TLR5; CpG DNA → TLR9; peptidoglycan and lipoteichoic acid → TLR2; peptidoglycan fragments → NOD1 and NOD2 in the cytosol (IN slide 50; IF0 slide 31).',
         'Phagocytes also use mannose and scavenger receptors (scavenger receptors bind apoptotic cells via phosphatidylserine) and opsonic receptors — the IgG Fc receptor and complement receptor CR1 (CE slides 30, 35).',
-        'Clinical relevance: PRR agonists act as vaccine adjuvants; excessive PRR signalling drives sepsis and cytokine storm; misdirected recognition may trigger lupus; PRR drugs aid cancer immunotherapy (IN slide 47).',
+        'Clinical relevance: PRR agonists act as vaccine **adjuvants**; excessive PRR signalling drives sepsis and cytokine storm; misdirected recognition may trigger lupus; PRR drugs aid cancer immunotherapy (IN slide 47).',
       ],
       notes: [{ kind: 'check', text: 'CE slide 30 labels teichoic acid as Gram-negative and LPS as Gram-positive, the reverse of IN slide 44. Lessons follow IN slide 44.' }],
       sourceRefs: [...intro([45, 46, 47, 48, 49, 50]), ...ce([28, 30, 34, 35]), ...inf0([28, 31])],
@@ -193,8 +193,8 @@ const lesson3: Draft = {
       title: 'Acute inflammation',
       kind: 'mechanism',
       paragraphs: [
-        'Signs: redness and heat (increased blood flow and metabolism), swelling (leaky capillaries, from histamine and other chemicals), pain (pressure and kinins, prostaglandins), and sometimes loss of function. Acute inflammation is local and non-specific, lasting about 8–10 days, and may become chronic (IN slide 51).',
-        'Vascular changes: arteriolar vasodilation, increased capillary permeability and display of cell adhesion molecules, forming exudate. Cell recruitment: margination, diapedesis and chemotaxis of neutrophils along chemical gradients from mast cells and injured tissue (IN slide 52).',
+        'Signs: redness and heat (increased blood flow and metabolism), swelling (leaky capillaries, from histamine and other chemicals), pain (pressure and kinins, prostaglandins), and sometimes loss of function. **Acute inflammation** is local and non-specific, lasting about **8–10 days**, and may become chronic (IN slide 51).',
+        'Vascular changes: arteriolar vasodilation, increased capillary permeability and display of cell **adhesion** molecules, forming exudate. Cell recruitment: margination, diapedesis and chemotaxis of neutrophils along chemical gradients from mast cells and injured tissue (IN slide 52).',
       ],
       notes: [{ kind: 'annotation', text: 'Speaker notes on IN slides 51–52 were added to the deck and are not quizzed.' }],
       sourceRefs: intro([51, 52]),
@@ -225,9 +225,9 @@ const lesson4: Draft = {
       title: 'Blood and haematopoiesis',
       kind: 'overview',
       paragraphs: [
-        'Blood is about 55% plasma and 45% cells: red cells, white cells (lymphocytes, macrophages, granulocytes) and platelets (CE slide 3). Plasma is 90% water and 6–8% protein (CE slide 5).',
-        'Haematopoiesis — proliferation, differentiation and maturation of blood cells — happens mostly in bone marrow from stem cells, regulated by cytokines and growth factors (CE slide 7).',
-        'Myeloid cells: granulocytes (neutrophils, eosinophils, basophils) and monocytes/macrophages, dendritic cells. Lymphoid cells: T, B and NK cells. Innate cells are monocytes/macrophages, granulocytes, dendritic cells and NK cells; adaptive cells are B and T lymphocytes (CE slides 10, 22).',
+        'Blood is about **55%** **plasma** and **45%** cells: red cells, white cells (lymphocytes, macrophages, granulocytes) and platelets (CE slide 3). Plasma is **90%** water and 6–8% protein (CE slide 5).',
+        '**Haematopoiesis** — proliferation, differentiation and maturation of blood cells — happens mostly in bone marrow from stem cells, regulated by cytokines and growth factors (CE slide 7).',
+        '**Myeloid** cells: granulocytes (neutrophils, eosinophils, basophils) and monocytes/macrophages, dendritic cells. Lymphoid cells: T, B and NK cells. Innate cells are monocytes/macrophages, granulocytes, dendritic cells and NK cells; adaptive cells are B and T lymphocytes (CE slides 10, 22).',
       ],
       sourceRefs: [...ce([3, 5, 7, 10, 22]), ...intro([41, 42])],
     },
@@ -255,9 +255,9 @@ const lesson4: Draft = {
       title: 'Macrophages and neutrophils',
       kind: 'mechanism',
       paragraphs: [
-        'Monocytes circulate with a half-life of about 8 hours and become tissue macrophages, 5–10 times larger with more organelles and greater phagocytic power. Macrophages ingest and digest pathogens, process and present antigen, and secrete factors (IN slide 42; CE slides 24, 60).',
-        'Oxygen-dependent killing: the respiratory burst (NADPH oxidase) makes superoxide, H₂O₂ and hydroxyl radicals; inducible NO synthase makes nitric oxide, which with superoxide forms peroxynitrite. Oxygen-independent killing: lysozyme, defensins and hydrolytic enzymes (CE slides 36–38).',
-        'Neutrophils are 50–70% of white cells, first to arrive at inflammation and live 2–3 days. They have a larger respiratory burst than macrophages and are more likely to kill what they ingest; secondary granules contain collagenase, lactoferrin and lysozyme (CE slides 42, 44).',
+        'Monocytes circulate with a half-life of about **8 hours** and become tissue **macrophages**, 5–10 times larger with more organelles and greater phagocytic power. Macrophages ingest and digest pathogens, process and present antigen, and secrete factors (IN slide 42; CE slides 24, 60).',
+        '**Oxygen-dependent** killing: the respiratory burst (NADPH oxidase) makes superoxide, H₂O₂ and hydroxyl radicals; inducible NO synthase makes nitric oxide, which with superoxide forms peroxynitrite. Oxygen-independent killing: lysozyme, defensins and hydrolytic enzymes (CE slides 36–38).',
+        '**Neutrophils** are **50–70%** of white cells, first to arrive at inflammation and live **2–3 days**. They have a larger respiratory burst than macrophages and are more likely to kill what they ingest; secondary granules contain collagenase, lactoferrin and lysozyme (CE slides 42, 44).',
       ],
       sourceRefs: [...ce([24, 36, 37, 38, 42, 44, 60]), ...intro([42])],
     },
@@ -280,8 +280,8 @@ const lesson4: Draft = {
       kind: 'mechanism',
       paragraphs: [
         'NK cells are large granular lymphocytes with no specific antigen receptor and no thymic development (nude mice, lacking a thymus, still have NK cells). Markers: CD16 (IgG Fc receptor) and CD56 (CE slide 50).',
-        'They are the first line against virus-infected and tumour cells, killing by perforin/granzyme (the most common), FasL–Fas, and antibody-dependent cell-mediated cytotoxicity (ADCC) (CE slides 51, 53).',
-        'They balance activating receptors (ITAM motifs) and inhibitory receptors (ITIM motifs) such as KIRs, whose ligand is MHC class I (CE slide 56; CE22 slides 54–55).',
+        'They are the first line against virus-infected and tumour cells, killing by **perforin**/granzyme (the most common), FasL–Fas, and antibody-dependent cell-mediated cytotoxicity (ADCC) (CE slides 51, 53).',
+        'They balance **activating** receptors (ITAM motifs) and inhibitory receptors (ITIM motifs) such as KIRs, whose ligand is MHC class I (CE slide 56; CE22 slides 54–55).',
         'NKT cells have T-cell receptors recognising CD1-presented antigen and NK markers, and kill tumour and virus-infected cells (CE slide 58).',
       ],
       sourceRefs: [...ce([50, 51, 53, 56, 58]), ...ce22([54, 55])],
@@ -313,7 +313,7 @@ const lesson5: Draft = {
       kind: 'definitions',
       paragraphs: [
         'A cytokine is a secreted, low-molecular-weight protein that regulates the nature, intensity and duration of the immune response (CY slide 4; RS slide 3).',
-        'Classes: interleukins, interferons (type I: IFN-α, IFN-β; type II: IFN-γ), tumour necrosis factors, colony-stimulating factors (G-CSF, M-CSF, GM-CSF), transforming growth factors and chemokines (CY slide 5).',
+        'Classes: **interleukins**, interferons (type I: IFN-α, IFN-β; type II: IFN-γ), tumour necrosis factors, colony-stimulating factors (G-CSF, M-CSF, GM-CSF), transforming growth factors and chemokines (CY slide 5).',
       ],
       terms: [
         { term: 'Lymphokine', meaning: 'Made by activated lymphocytes, especially TH cells (e.g. IL-2, IFN-γ).' },
@@ -328,7 +328,7 @@ const lesson5: Draft = {
       kind: 'mechanism',
       paragraphs: [
         'Cytokines are made on demand, not stored — so the response takes hours. They have short half-lives, bind receptors with very high (pM–nM) affinity, and act at low concentration. Many cells make them; TH cells and macrophages are the principal producers (CY slide 7; RS slide 14).',
-        'They act on the producing cell (autocrine), nearby cells (paracrine) or distant cells via blood (endocrine — e.g. fever, acute phase) (CY slide 7).',
+        'They act on the producing cell (**autocrine**), nearby cells (paracrine) or distant cells via blood (endocrine — e.g. fever, acute phase) (CY slide 7).',
       ],
       table: {
         columns: ['Property', 'Example'],
@@ -358,7 +358,7 @@ const lesson5: Draft = {
         ],
       },
       paragraphs: [
-        'Class I and II receptors are the most abundant. JAK/STAT: cytokine binds → receptor subunits dimerise → JAKs (JAK1, JAK2, TYK2) trans-phosphorylate → STATs recruited and phosphorylated → STATs dimerise, enter the nucleus and switch on genes (CY slides 13–14).',
+        'Class I and II receptors are the most abundant. JAK/**STAT**: cytokine binds → receptor subunits dimerise → JAKs (JAK1, JAK2, TYK2) trans-phosphorylate → STATs recruited and phosphorylated → STATs dimerise, enter the nucleus and switch on genes (CY slides 13–14).',
       ],
       sourceRefs: [...cy([12, 13, 14]), ...rs([19])],
     },
@@ -428,8 +428,8 @@ const lesson6: Draft = {
       title: 'Definitions',
       kind: 'definitions',
       paragraphs: [
-        'An immunogen induces an immune response; an antigen binds specifically to its products (antibody or TCR). All immunogens are antigens, but not all antigens are immunogens (AG slides 5–6).',
-        'Haptens are low-molecular-weight substances (e.g. antibiotics, drugs) that cannot induce a response alone but react with antibody; coupled to a carrier protein they induce antibodies against both hapten and carrier (AG slides 15–16).',
+        'An **immunogen** induces an immune response; an antigen binds specifically to its products (antibody or TCR). All immunogens are antigens, but not all antigens are immunogens (AG slides 5–6).',
+        'Haptens are low-molecular-weight substances (e.g. antibiotics, drugs) that cannot induce a response alone but react with antibody; coupled to a carrier protein they induce antibodies against both **hapten** and carrier (AG slides 15–16).',
       ],
       terms: [
         { term: 'Allergen', meaning: 'Induces an allergic response (allergenicity).' },
@@ -442,7 +442,7 @@ const lesson6: Draft = {
       title: 'What makes a good immunogen',
       kind: 'regulation',
       paragraphs: [
-        'Foreignness (substances not met by lymphocytes in embryonic life); molecular weight (<1000 Da non-immunogenic, 1000–6000 may be, >6000 immunogenic); chemical complexity; and degradability — APCs must be able to process it, so D-amino acid polymers are not immunogenic (AG22 slides 16–17).',
+        '**Foreignness** (substances not met by lymphocytes in embryonic life); molecular weight (<1000 Da non-immunogenic, 1000–6000 may be, >6000 immunogenic); chemical complexity; and degradability — APCs must be able to process it, so D-amino acid polymers are not immunogenic (AG22 slides 16–17).',
         'Particulate beats soluble, denatured beats native. Route: subcutaneous > intravenous > intragastric. Genetics determine responders and non-responders (AG22 slides 17–19).',
         'Proteins are the best immunogens; carbohydrates usually good; nucleic acids and lipids poor unless coupled to carriers (AG22 slide 21).',
       ],
@@ -452,8 +452,8 @@ const lesson6: Draft = {
       title: 'Epitopes',
       kind: 'structure',
       paragraphs: [
-        'An epitope (antigenic determinant) is the smallest part of an antigen that binds antibody or TCR; it fits the antibody’s hypervariable region, the paratope. Antigenic valence is the number of epitopes: most natural antigens are polyvalent; haptens are monovalent (AG slides 19, 22, 23).',
-        'Conformational determinants are residues brought together by folding, on the surface, recognised by B cells. Linear (sequential) determinants are adjacent residues, on the surface or inside, recognised mainly by T cells (AG slide 24).',
+        'An **epitope** (antigenic determinant) is the smallest part of an antigen that binds antibody or TCR; it fits the antibody’s hypervariable region, the paratope. Antigenic valence is the number of epitopes: most natural antigens are polyvalent; haptens are monovalent (AG slides 19, 22, 23).',
+        '**Conformational** determinants are residues brought together by folding, on the surface, recognised by B cells. Linear (sequential) determinants are adjacent residues, on the surface or inside, recognised mainly by T cells (AG slide 24).',
       ],
       table: {
         columns: ['', 'T-cell epitope', 'B-cell epitope'],
@@ -471,8 +471,8 @@ const lesson6: Draft = {
       title: 'Classes of antigen',
       kind: 'classification',
       paragraphs: [
-        'Exogenous antigens enter by inhalation, ingestion or injection, are processed by APCs and shown on MHC class II to helper T cells. Endogenous antigens arise inside cells (normal metabolism, viruses, intracellular bacteria) and are shown on MHC class I to cytotoxic CD8⁺ T cells (AG slides 28, 31).',
-        'Xenoantigens come from other species; alloantigens from other individuals of the same species (ABO, Rh, HLA); autoantigens from oneself (lens protein; released sequestered antigen). Heterophile (Forssman) antigens are shared across species — e.g. streptococcal M protein and kidney basement membrane — causing cross-reactions that matter in disease and diagnosis (AG slides 33–35, 39).',
+        '**Exogenous** antigens enter by inhalation, ingestion or injection, are processed by APCs and shown on MHC class II to helper T cells. Endogenous antigens arise inside cells (normal metabolism, viruses, intracellular bacteria) and are shown on MHC class I to cytotoxic CD8⁺ T cells (AG slides 28, 31).',
+        '**Xenoantigens** come from other species; alloantigens from other individuals of the same species (ABO, Rh, HLA); autoantigens from oneself (lens protein; released sequestered antigen). Heterophile (Forssman) antigens are shared across species — e.g. streptococcal M protein and kidney basement membrane — causing cross-reactions that matter in disease and diagnosis (AG slides 33–35, 39).',
         'Tumour-specific antigens are found only on tumour cells; tumour-associated antigens (AFP, CEA) are high on tumours but low on normal cells (AG slide 35).',
         'Exotoxins of Gram-positive bacteria are strongly antigenic; a toxoid has lost toxicity but kept antigenicity; antibody to either is antitoxin (AG slide 38).',
       ],
@@ -492,8 +492,8 @@ const lesson6: Draft = {
       title: 'Adjuvants and mitogens',
       kind: 'mechanism',
       paragraphs: [
-        'An adjuvant non-specifically enhances or changes the immune response when given before or with antigen: it alters the antigen’s physical form, improves processing by macrophages, stimulates lymphocytes and releases antigen slowly. Examples: BCG, aluminium hydroxide (alum, the most widely used), poly I:C, and Freund’s adjuvant — antigen in mineral oil; the complete form adds killed mycobacteria (AG slides 43–47; AG22 slide 20).',
-        'Mitogens make a high percentage of T or B cells divide. Concanavalin A and phytohaemagglutinin are T-cell mitogens; pokeweed mitogen stimulates T and B cells; LPS (Gram-negative endotoxin) is a potent B-cell mitogen. Superantigens are the most potent T-cell mitogens and cause toxic shock (AG slides 36–37).',
+        'An **adjuvant** non-specifically enhances or changes the immune response when given before or with antigen: it alters the antigen’s physical form, improves processing by macrophages, stimulates lymphocytes and releases antigen slowly. Examples: BCG, aluminium hydroxide (alum, the most widely used), poly I:C, and Freund’s adjuvant — antigen in mineral oil; the complete form adds killed mycobacteria (AG slides 43–47; AG22 slide 20).',
+        '**Mitogens** make a high percentage of T or B cells divide. Concanavalin A and phytohaemagglutinin are T-cell mitogens; pokeweed mitogen stimulates T and B cells; LPS (Gram-negative endotoxin) is a potent B-cell mitogen. Superantigens are the most potent T-cell mitogens and cause toxic shock (AG slides 36–37).',
       ],
       sourceRefs: [...ag([36, 37, 43, 44, 45, 46, 47]), ...ag22([20])],
     },
@@ -523,8 +523,8 @@ const lesson7: Draft = {
       title: 'Structure',
       kind: 'structure',
       paragraphs: [
-        'Antibodies are glycoproteins made by plasma cells, mostly in the γ-globulin fraction of serum (serum = plasma minus fibrinogen). γ-Globulin is a physical term; immunoglobulin a functional one (IG22 slides 4, 8).',
-        'The basic unit is two identical light chains (23 kDa) and two identical heavy chains, held by inter- and intra-chain disulfide bonds and non-covalent forces into a Y. Light chains have VL and CL domains; heavy chains VH and CH1–CH3 (or CH4). The hinge gives flexibility (AB slide 6; IG22 slides 11–12).',
+        '**Antibodies** are glycoproteins made by plasma cells, mostly in the γ-globulin fraction of serum (serum = plasma minus fibrinogen). γ-Globulin is a physical term; immunoglobulin a functional one (IG22 slides 4, 8).',
+        'The basic unit is two identical **light chains** (23 kDa) and two identical heavy chains, held by inter- and intra-chain disulfide bonds and non-covalent forces into a Y. Light chains have VL and CL domains; heavy chains VH and CH1–CH3 (or CH4). The hinge gives flexibility (AB slide 6; IG22 slides 11–12).',
         'Hypervariable regions — complementarity-determining regions (CDRs) — form the antigen-binding site (IG22 slide 32). Papain (from papaya) cuts antibody into two Fab fragments (antigen binding, valence 1) and Fc (crystallisable, effector functions); F(ab′)₂ is two Fab-like arms together, divalent (IG22 slides 27, 29).',
         'Membrane Ig is the B-cell receptor; secreted Ig acts in humoral immunity (IG22 slide 10).',
       ],
@@ -558,8 +558,8 @@ const lesson7: Draft = {
       kind: 'mechanism',
       paragraphs: [
         'Antibodies recognise the shape of epitopes; the better the fit, the stronger the binding (AB slide 15).',
-        'Affinity is the strength of one epitope binding one antigen-binding site; avidity is the overall strength of the antigen–antibody complex; cross-reactivity is binding to similar epitopes on different antigens (AB slide 15).',
-        'Outcomes: agglutination, complement activation, phagocytic clearance, and initiation of cellular and humoral responses (AB slide 16). Antibodies also bind Fc receptors on phagocytes, NK cells and mast cells for phagocytosis or ADCC (IG22 slides 9, 17).',
+        '**Affinity** is the strength of one epitope binding one antigen-binding site; avidity is the overall strength of the antigen–antibody complex; cross-reactivity is binding to similar epitopes on different antigens (AB slide 15).',
+        'Outcomes: **agglutination**, complement activation, phagocytic clearance, and initiation of cellular and humoral responses (AB slide 16). Antibodies also bind Fc receptors on phagocytes, NK cells and mast cells for phagocytosis or ADCC (IG22 slides 9, 17).',
       ],
       sourceRefs: [...ab([15, 16]), ...ig22([9, 17])],
     },
@@ -589,8 +589,8 @@ const lesson8: Draft = {
       title: 'Making monoclonals',
       kind: 'pathway',
       paragraphs: [
-        'Monoclonal antibodies come from a single clone and bind a single epitope; polyclonal antibodies bind many (AB slides 19–20).',
-        'An animal (usually a mouse) is immunised repeatedly; B cells from its spleen are fused with immortal myeloma cells to make hybridomas. In HAT medium (hypoxanthine, aminopterin, thymidine) only hybridomas grow — unfused myeloma cells cannot and unfused B cells die. Hybridomas are screened, grown and the antibody purified (AB slides 19, 34–35).',
+        '**Monoclonal** antibodies come from a single clone and bind a single epitope; polyclonal antibodies bind many (AB slides 19–20).',
+        'An animal (usually a mouse) is immunised repeatedly; B cells from its spleen are fused with immortal **myeloma** cells to make hybridomas. In HAT medium (hypoxanthine, aminopterin, thymidine) only hybridomas grow — unfused myeloma cells cannot and unfused B cells die. Hybridomas are screened, grown and the antibody purified (AB slides 19, 34–35).',
       ],
       sourceRefs: ab([18, 19, 20, 34, 35]),
     },
@@ -607,7 +607,7 @@ const lesson8: Draft = {
         ],
       },
       paragraphs: [
-        'Chimeric and humanised forms reduce immunogenicity and lengthen half-life while keeping specificity (AB slides 23–24).',
+        '**Chimeric** and humanised forms reduce immunogenicity and lengthen half-life while keeping specificity (AB slides 23–24).',
       ],
       sourceRefs: ab([21, 22, 23, 24, 25]),
     },
@@ -615,9 +615,9 @@ const lesson8: Draft = {
       title: 'Kinds by function',
       kind: 'clinical',
       paragraphs: [
-        'Naked mAbs, the most common in cancer, carry no drug: alemtuzumab marks CLL cells for destruction; trastuzumab (Herceptin) blocks HER2 in breast and stomach cancer (AB slides 27–28).',
-        'Conjugated mAbs home drugs or radiation to cancer cells, sparing normal cells. Radiolabelled: ibritumomab tiuxetan (rituximab + yttrium-90, anti-CD20) — radioimmunotherapy. Chemolabelled: brentuximab vedotin (anti-CD30 + MMAE) and ado-trastuzumab emtansine (anti-HER2 + DM1) (AB slides 29–31).',
-        'Bispecific mAbs join two antibodies: blinatumomab binds CD19 on leukaemia cells and CD3 on T cells, bringing them together (AB slide 32).',
+        '**Naked** mAbs, the most common in cancer, carry no drug: alemtuzumab marks CLL cells for destruction; trastuzumab (Herceptin) blocks HER2 in breast and stomach cancer (AB slides 27–28).',
+        '**Conjugated** mAbs home drugs or radiation to cancer cells, sparing normal cells. Radiolabelled: ibritumomab tiuxetan (rituximab + yttrium-90, anti-CD20) — radioimmunotherapy. Chemolabelled: brentuximab vedotin (anti-CD30 + MMAE) and ado-trastuzumab emtansine (anti-HER2 + DM1) (AB slides 29–31).',
+        '**Bispecific** mAbs join two antibodies: blinatumomab binds CD19 on leukaemia cells and CD3 on T cells, bringing them together (AB slide 32).',
       ],
       sourceRefs: ab([26, 27, 28, 29, 30, 31, 32]),
     },
@@ -627,7 +627,7 @@ const lesson8: Draft = {
       paragraphs: [
         'Uses: treating cancers, rheumatoid arthritis, MS, SLE, Crohn’s, ulcerative colitis, psoriasis and transplant rejection; identifying cell markers; immunoassays for diagnosis; identifying tumour origin in tissue sections (AB slides 36–37).',
         'Patients given mouse antibodies may make human anti-mouse antibodies (HAMA), which block or clear the drug and can cause serum sickness; humanised antibodies are much less likely to (AB slide 38).',
-        'Side effects: injection-site reactions, flu-like symptoms, sores, hypertension, heart failure, lung inflammation, allergy and cytokine release syndrome (AB slide 39).',
+        '**Side effects**: injection-site reactions, flu-like symptoms, sores, hypertension, heart failure, lung inflammation, allergy and cytokine release syndrome (AB slide 39).',
       ],
       sourceRefs: ab([36, 37, 38, 39]),
     },
@@ -657,9 +657,9 @@ const lesson9: Draft = {
       title: 'What complement is',
       kind: 'overview',
       paragraphs: [
-        'Complement is over 30 circulating and membrane proteins (about 3 g/L, ~5% of serum protein), made mainly by hepatocytes, macrophages and gut epithelium, and present in inactive form (CM slide 3; AB slide 43).',
-        'Buchner found a bacteria-killing factor in serum; Bordet (1894) showed it had a heat-stable part (specific — antibody) and a heat-labile part, complement (formerly “alexine”), destroyed at 56 °C for 30 minutes (CM slide 4).',
-        'Activation is a proteolytic cascade: components split into a small “a” fragment (released) and a large “b” fragment (stays bound, carries enzyme activity) — C2 is the exception (CM slide 5).',
+        '**Complement** is over 30 circulating and membrane proteins (about **3 g/L**, ~**5%** of serum protein), made mainly by hepatocytes, macrophages and gut epithelium, and present in inactive form (CM slide 3; AB slide 43).',
+        'Buchner found a bacteria-killing factor in serum; Bordet (1894) showed it had a heat-stable part (specific — antibody) and a heat-labile part, complement (formerly “alexine”), destroyed at **56 °C** for **30 minutes** (CM slide 4).',
+        'Activation is a proteolytic **cascade**: components split into a small “a” fragment (released) and a large “b” fragment (stays bound, carries enzyme activity) — C2 is the exception (CM slide 5).',
       ],
       sourceRefs: [...cm([3, 4, 5]), ...ab([43, 44])],
     },
@@ -676,8 +676,8 @@ const lesson9: Draft = {
         ],
       },
       paragraphs: [
-        'C1q must bind two Fc regions to be activated; an IgG has only one, so at least two IgG molecules must lie close together. IgM is the most efficient activator of the classical pathway (AB slides 11, 48).',
-        'Alternative pathway: C3’s unstable thioester bond lets it hydrolyse slowly to C3b, which binds foreign surfaces; host cells’ sialic acid inactivates C3b. C3bBb lasts ~5 minutes unless properdin extends it to ~30. Amplification makes 2 × 10⁶ C3b in 5 minutes. It bypasses C1, C4 and C2 and is slower than the classical pathway (CM slides 22–29; AB slide 52).',
+        'C1q must bind two Fc regions to be activated; an IgG has only one, so at least two IgG molecules must lie close together. IgM is the most efficient activator of the **classical** pathway (AB slides 11, 48).',
+        '**Alternative** pathway: C3’s unstable thioester bond lets it hydrolyse slowly to C3b, which binds foreign surfaces; host cells’ sialic acid inactivates C3b. C3bBb lasts ~**5 minutes** unless properdin extends it to ~30. Amplification makes 2 × 10⁶ C3b in **5 minutes**. It bypasses C1, C4 and C2 and is slower than the classical pathway (CM slides 22–29; AB slide 52).',
         'MBL is an acute-phase protein from the liver that binds mannose on Salmonella, Listeria, Neisseria, Cryptococcus and Candida (AB slides 54–55; CM slide 33).',
       ],
       notes: [{ kind: 'check', text: 'The decks disagree on which C2 fragment stays with C4b (C4b2b in CM slides 12–13 and AB slides 49–50; C4b2a in AB slides 53–56 and CM slide 34). The lesson writes “C4b2”; the fragment name is not quizzed.' }],
@@ -699,7 +699,7 @@ const lesson9: Draft = {
       title: 'Regulation and its diseases',
       kind: 'clinical',
       paragraphs: [
-        'Fluid-phase regulators: C1 inhibitor (binds C1qrs), C4b-binding protein, factor H (stops factor B binding C3b), factor I (breaks down C3b), and S protein/vitronectin (blocks C5b67 insertion). Membrane regulators: DAF (CD55) and MCP speed convertase decay; homologous restriction factor stops C8/C9 insertion; CD59 (protectin) blocks C9 polymerisation (CM slides 46–47).',
+        'Fluid-phase regulators: **C1 inhibitor** (binds C1qrs), C4b-binding protein, factor H (stops factor B binding C3b), factor I (breaks down C3b), and S protein/vitronectin (blocks C5b67 insertion). Membrane regulators: DAF (CD55) and MCP speed convertase decay; homologous restriction factor stops C8/C9 insertion; CD59 (protectin) blocks C9 polymerisation (CM slides 46–47).',
         'Receptors: CR1 (erythrocytes, phagocytes, B cells; immune-complex clearance), CR2 (B cells, follicular DCs), CR3 and CR4 (phagocytes; opsonisation) (CM slide 49).',
       ],
       table: {
@@ -716,9 +716,9 @@ const lesson9: Draft = {
       title: 'Testing',
       kind: 'clinical',
       paragraphs: [
-        'CH50 measures the whole classical pathway: the serum dilution that lyses 50% of antibody-coated sheep red cells. Low CH50 means consumption or deficiency (CM slides 55–57).',
-        'C3 and C4 are measured by nephelometry: C3 is common to both pathways, C4 only to the classical. Low complement suggests consumption (infection, active autoimmunity); high suggests an acute-phase response (AB slides 60–61; CM slide 57).',
-        'Immune complexes can be detected by C1q-binding ELISA or with Raji cells (Burkitt’s lymphoma cells with complement receptors but no surface Ig) (CM slides 58–59).',
+        '**CH50** measures the whole classical pathway: the serum dilution that lyses **50%** of antibody-coated sheep red cells. Low CH50 means consumption or deficiency (CM slides 55–57).',
+        'C3 and C4 are measured by **nephelometry**: C3 is common to both pathways, C4 only to the classical. Low complement suggests consumption (infection, active autoimmunity); high suggests an acute-phase response (AB slides 60–61; CM slide 57).',
+        '**Immune complexes** can be detected by C1q-binding ELISA or with Raji cells (Burkitt’s lymphoma cells with complement receptors but no surface Ig) (CM slides 58–59).',
       ],
       sourceRefs: [...cm([55, 57, 58, 59]), ...ab([60, 61])],
     },
@@ -750,7 +750,7 @@ const lesson10: Draft = {
       paragraphs: [
         'Pathogens include viruses, bacteria, fungi, protozoa and helminths, plus prions and viroids. They enter through skin (wounds, bites) or mucosa (airway, gut, reproductive tract); infection proceeds by entry, invasion and colonisation, evasion, and tissue injury (IF slides 4–5).',
         'Damage may be direct (cytopathic effect, exotoxins, endotoxin) or indirect (anti-host antibody, immune complexes, cell-mediated injury) (IF slide 6).',
-        'Innate and adaptive immunity act together; responses differ by microbe; survival depends on evasion; some infections persist latently; host responses can cause injury; immune defects predispose to infection (IF slide 7).',
+        '**Innate** and adaptive immunity act together; responses differ by microbe; survival depends on evasion; some infections persist latently; host responses can cause injury; immune defects predispose to infection (IF slide 7).',
       ],
       sourceRefs: inf([4, 5, 6, 7]),
     },
@@ -758,7 +758,7 @@ const lesson10: Draft = {
       title: 'Viruses',
       kind: 'mechanism',
       paragraphs: [
-        'Innate: interferons, induced by viral dsRNA, block viral replication, protect uninfected cells and activate NK cells — type I (IFN-α, IFN-β) from infected cells, type II (IFN-γ) from T and NK cells. NK cells kill infected cells early, before antibody, without MHC restriction (IF slide 8; IF0 slide 10).',
+        'Innate: **interferons**, induced by viral dsRNA, block viral replication, protect uninfected cells and activate NK cells — type I (IFN-α, IFN-β) from infected cells, type II (IFN-γ) from T and NK cells. NK cells kill infected cells early, before antibody, without MHC restriction (IF slide 8; IF0 slide 10).',
         'Adaptive: antibody blocks attachment (polio, mumps, measles, rubella), secretory IgA neutralises at mucosae, and antibody aggregates, opsonises, fixes complement and directs ADCC. CD8⁺ CTLs kill via MHC I; CD4⁺ T cells activate macrophages (IF slide 10).',
         'Evasion: antigenic variation (HIV), influenza haemagglutinin drift (minor) and shift (major), viral cytokine homologues that disrupt interferon, complement and chemokine disruption, and down-regulating MHC (IF slide 11; IF0 slide 18).',
         'Immunopathology: immune complexes in chronic infection; antibody-dependent enhancement (dengue); CTL damage (chronic hepatitis); molecular mimicry (Coxsackie B cardiomyopathy) (IF0 slides 20–21).',
@@ -769,9 +769,9 @@ const lesson10: Draft = {
       title: 'Bacteria',
       kind: 'comparison',
       paragraphs: [
-        'Extracellular bacteria: innate defences are complement (activated by peptidoglycan, LPS or mannose), opsonisation and MAC lysis, and TLR-triggered cytokines. Antibody is the main adaptive defence — neutralising toxins, opsonising and fixing complement; polysaccharides act as T-independent antigens (IF slides 12–13).',
-        'Their evasion: capsules, exotoxins against phagocytes, factor H and C4BP binding, C5a-ase, thick peptidoglycan; antigenic variation (Borrelia, Neisseria pili); IgA proteases (Haemophilus influenzae) (IF slides 14–15; IF0 slide 23).',
-        'Intracellular bacteria hide in phagocytes, safe from antibody. NK cells (via IL-12/IL-15) make IFN-γ early; CD4⁺ T cells activate macrophages with CD40L and IFN-γ; CD8⁺ CTLs kill cells that escape. Elimination needs cell-mediated immunity (IF slide 16).',
+        'Extracellular bacteria: innate defences are **complement** (activated by peptidoglycan, LPS or mannose), opsonisation and MAC lysis, and TLR-triggered cytokines. Antibody is the main adaptive defence — neutralising toxins, opsonising and fixing complement; polysaccharides act as T-independent antigens (IF slides 12–13).',
+        'Their evasion: **capsules**, exotoxins against phagocytes, factor H and C4BP binding, C5a-ase, thick peptidoglycan; antigenic variation (Borrelia, Neisseria pili); IgA proteases (Haemophilus influenzae) (IF slides 14–15; IF0 slide 23).',
+        'Intracellular bacteria hide in **phagocytes**, safe from antibody. NK cells (via IL-12/IL-15) make IFN-γ early; CD4⁺ T cells activate macrophages with CD40L and IFN-γ; CD8⁺ CTLs kill cells that escape. Elimination needs cell-mediated immunity (IF slide 16).',
         'TB: Th1 cells release IFN-γ; activated macrophages kill mainly with nitric oxide; exhausted macrophages are killed by CTLs and NK cells and the bacilli re-taken by new macrophages (IF slide 17).',
         'Their evasion: blocking phagolysosome fusion (M. tuberculosis, Legionella), escaping into the cytosol (Listeria), and inactivating ROS and NO (M. leprae) (IF slide 18).',
       ],
@@ -790,7 +790,7 @@ const lesson10: Draft = {
         ],
       },
       paragraphs: [
-        'Immunopathology: endotoxin shock (LPS → vasodilation, hypotension, DIC), the Shwartzman reaction (local necrosis after repeated endotoxin), the Koch phenomenon (exaggerated hypersensitivity to TB) and superantigens (IF slide 22).',
+        'Immunopathology: **endotoxin** shock (LPS → vasodilation, hypotension, DIC), the Shwartzman reaction (local necrosis after repeated endotoxin), the Koch phenomenon (exaggerated hypersensitivity to TB) and superantigens (IF slide 22).',
       ],
       sourceRefs: [...inf([19, 20, 21, 22, 23, 24]), ...inf0([54, 55])],
     },

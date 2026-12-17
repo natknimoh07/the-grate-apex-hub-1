@@ -34,7 +34,7 @@ const lesson1: Draft = {
       title: 'Two oxygen carriers',
       kind: 'overview',
       paragraphs: [
-        'Myoglobin and haemoglobin both bind oxygen, carbon dioxide and H⁺ ions — but these species do not affect the two carriers in the same way (slide 2).',
+        '**Myoglobin** and haemoglobin both bind oxygen, carbon dioxide and H⁺ ions — but these species do not affect the two carriers in the same way (slide 2).',
         'Myoglobin serves as a reserve supply of oxygen and helps oxygen move within red muscle. Both proteins bind oxygen because they carry a non-polypeptide unit, the haem group.',
       ],
       sourceRefs: ref([2, 3]),
@@ -44,7 +44,7 @@ const lesson1: Draft = {
       kind: 'structure',
       paragraphs: [
         'The iron in haem binds the four nitrogens at the centre of the protoporphyrin ring. It can form two more bonds, one on each side of the haem plane — the fifth and sixth coordination positions (slides 4–5).',
-        'With iron in the +2 (ferrous) state, haemoglobin is called ferrohaemoglobin; in the +3 (ferric) state it is ferrihaemoglobin or methaemoglobin. Only ferrohaemoglobin binds oxygen. Myoglobin is named the same way: ferromyoglobin and ferrimyoglobin (slide 6).',
+        'With iron in the +2 (**ferrous**) state, haemoglobin is called ferrohaemoglobin; in the +3 (ferric) state it is ferrihaemoglobin or methaemoglobin. Only ferrohaemoglobin binds oxygen. Myoglobin is named the same way: ferromyoglobin and ferrimyoglobin (slide 6).',
       ],
       table: {
         columns: ['Iron', 'Haemoglobin', 'Myoglobin', 'Binds O₂?'],
@@ -59,7 +59,7 @@ const lesson1: Draft = {
       title: 'A compact, helical protein',
       kind: 'structure',
       paragraphs: [
-        'Myoglobin is compact (about 45 × 35 × 25 Å) with a high α-helix content: about 75% of its main chain forms right-handed α-helical segments — eight major helices, labelled A to H (slide 7).',
+        'Myoglobin is compact (about 45 × 35 × 25 Å) with a high α-helix content: about **75%** of its main chain forms right-handed α-helical segments — **eight** major helices, labelled A to H (slide 7).',
         'Residues are named by helix: the first residue of helix A is A1, the second A2, and so on. The seven non-helical segments between helices are named after the two helices they join (e.g. CD between C and D). The two N-terminal residues are NA1 and NA2, and the five C-terminal residues HC1–HC5 (slide 8).',
       ],
       keyPoints: ['Eight helices (A–H); residues named by position, e.g. E7, F8, CD1.'],
@@ -69,7 +69,7 @@ const lesson1: Draft = {
       title: 'What ends a helix',
       kind: 'mechanism',
       paragraphs: [
-        'Why α-helices end is not fully understood. Proline is known to terminate a helix: its bulky five-membered ring (slide 10 calls it a pyrrolidone ring) does not fit inside an α-helix unless proline sits at one end (slides 10–11).',
+        'Why α-helices end is not fully understood. **Proline** is known to terminate a helix: its bulky five-membered ring (slide 10 calls it a pyrrolidone ring) does not fit inside an α-helix unless proline sits at one end (slides 10–11).',
         'But myoglobin has only four prolines and eight helix terminations, so other factors must also end helices — for example, the hydroxyl group of serine or threonine interacting with a main-chain carbonyl group (slide 12).',
       ],
       sourceRefs: ref([10, 11, 12]),
@@ -133,7 +133,7 @@ const lesson2: Draft = {
       kind: 'mechanism',
       paragraphs: [
         'Free haem in water (with no polypeptide chain) binds oxygen reversibly only for a very short time: it is rapidly oxidised to methaem, which cannot bind oxygen. A haem–O₂–haem complex forms first (slide 18).',
-        'In myoglobin, the distal histidine E7 and the other residues around the sixth coordination position block the formation of this sandwich. They therefore prevent oxidation of the iron and stabilise the ferrous form (slide 19).',
+        'In myoglobin, the distal histidine E7 and the other residues around the sixth coordination position block the formation of this **sandwich**. They therefore prevent oxidation of the iron and stabilise the ferrous form (slide 19).',
         'So the polypeptide chain creates a hindered haem environment that lets haem bind oxygen reversibly for long periods; otherwise the O₂ would become trapped in a haem–O₂–haem complex (slide 20).',
       ],
       steps: [
@@ -148,8 +148,8 @@ const lesson2: Draft = {
       title: 'Why CO binds less tightly',
       kind: 'clinical',
       paragraphs: [
-        'Haem has a high affinity for carbon monoxide: free haem in solution binds CO 25,000 times more strongly than O₂. In myoglobin and haemoglobin the preference falls to only about 200 times (slide 21).',
-        'The reason is geometry. Free haem binds CO with Fe, C and O in a straight line. In the proteins the distal histidine prevents this linear binding, so the Fe–C bond is at an angle to the C–O bond — a strained, weaker binding (slides 22–23). O₂ binds in a bent mode anyway, so it is not hindered in the same way (slide 23).',
+        'Haem has a high affinity for **carbon monoxide**: free haem in solution binds CO 25,000 times more strongly than O₂. In myoglobin and haemoglobin the preference falls to only about 200 times (slide 21).',
+        'The reason is geometry. Free haem binds CO with Fe, C and O in a **straight line**. In the proteins the distal histidine prevents this linear binding, so the Fe–C bond is at an angle to the C–O bond — a strained, weaker binding (slides 22–23). O₂ binds in a bent mode anyway, so it is not hindered in the same way (slide 23).',
       ],
       keyPoints: [
         'Free haem: CO ≈ 25,000× O₂. In Mb/Hb: ≈ 200× — the distal histidine forces CO to bind bent.',
@@ -167,7 +167,7 @@ const lesson2: Draft = {
       title: 'Conserved residues',
       kind: 'classification',
       paragraphs: [
-        'Comparing haemoglobins from more than 20 species shows variation at most positions — but nine positions hold the same amino acid in all or nearly all of them. These conserved residues are especially important for function, and several sit at the oxygen-binding site (slides 26–29).',
+        'Comparing haemoglobins from more than 20 species shows variation at most positions — but nine positions hold the same amino acid in all or nearly all of them. These **conserved** residues are especially important for function, and several sit at the oxygen-binding site (slides 26–29).',
       ],
       table: {
         columns: ['Position', 'Amino acid', 'Role'],
@@ -216,7 +216,7 @@ const lesson3: Draft = {
       figure: 'oxygen-carriers:haemoglobin',
       kind: 'structure',
       paragraphs: [
-        'Normal adult haemoglobin A (α₂β₂) is a spherical molecule about 55 Å across, made of four polypeptide chains packed together. Its haems sit in crevices near the outside of the molecule, far apart from each other, and each α chain is in contact with both β chains (slide 24).',
+        'Normal adult **haemoglobin A** (α₂β₂) is a spherical molecule about 55 Å across, made of four polypeptide chains packed together. Its haems sit in crevices near the outside of the molecule, far apart from each other, and each α chain is in contact with both β chains (slide 24).',
         'The α chains have 141 amino acids and the β chains 146 (slide 25).',
       ],
       sourceRefs: ref([24, 25]),
@@ -225,7 +225,7 @@ const lesson3: Draft = {
       title: 'An allosteric protein',
       kind: 'regulation',
       paragraphs: [
-        'An allosteric interaction is an interaction between two spatially separate sites on a protein. Haemoglobin transports H⁺ and CO₂ as well as O₂, and its O₂ binding is regulated by H⁺, CO₂ and organic phosphates such as 2,3-diphosphoglycerate (2,3-DPG, also called 2,3-BPG) (slide 30).',
+        'An **allosteric** interaction is an interaction between two spatially separate sites on a protein. Haemoglobin transports H⁺ and CO₂ as well as O₂, and its O₂ binding is regulated by H⁺, CO₂ and organic phosphates such as 2,3-diphosphoglycerate (2,3-DPG, also called 2,3-BPG) (slide 30).',
         'These molecules bind far from the haems yet change the oxygen affinity of the haem groups — a classic allosteric effect (slide 31).',
       ],
       sourceRefs: ref([30, 31]),
@@ -271,8 +271,8 @@ const lesson3: Draft = {
       kind: 'pathway',
       paragraphs: [
         'Plotting percentage saturation (fractional occupancy, Y, from 0 to 1) of the oxygen-binding sites against the partial pressure of oxygen (pO₂) gives the oxygen dissociation curve (ODC) (slide 36).',
-        'Myoglobin’s curve is hyperbolic and lies to the left; haemoglobin’s is sigmoid and lies to the right. At any pO₂ above zero myoglobin is more saturated than haemoglobin. Myoglobin’s binding is non-co-operative; haemoglobin’s is co-operative (slide 37).',
-        'P50 — the pO₂ at half saturation — is about 1 torr for myoglobin and 26 torr for haemoglobin. Typical pO₂ is about 100 torr in the alveoli and about 20 torr in the capillaries of active muscle, so haemoglobin’s P50 lies between them: it loads in the lungs and unloads in the tissues (slide 38).',
+        'Myoglobin’s curve is **hyperbolic** and lies to the left; haemoglobin’s is sigmoid and lies to the right. At any pO₂ above zero myoglobin is more saturated than haemoglobin. Myoglobin’s binding is non-co-operative; haemoglobin’s is co-operative (slide 37).',
+        'P50 — the pO₂ at half saturation — is about 1 torr for myoglobin and 26 torr for haemoglobin. Typical pO₂ is about **100 torr** in the alveoli and about 20 torr in the capillaries of active muscle, so haemoglobin’s P50 lies between them: it loads in the lungs and unloads in the tissues (slide 38).',
       ],
       keyPoints: ['Mb: hyperbolic, left, P50 ≈ 1 torr. Hb: sigmoid, right, P50 = 26 torr.'],
       sourceRefs: ref([36, 37, 38]),
@@ -308,7 +308,7 @@ const lesson4: Draft = {
       title: 'The Bohr–Haldane effect',
       kind: 'regulation',
       paragraphs: [
-        'This is the effect of pH and pCO₂ on oxygen binding by haemoglobin (myoglobin is not affected). Within the physiological range, lowering the pH shifts the ODC to the right — haemoglobin’s oxygen affinity falls. Raising the pCO₂ does the same (slide 39).',
+        'This is the effect of pH and pCO₂ on oxygen binding by haemoglobin (myoglobin is not affected). Within the physiological range, lowering the pH shifts the ODC to the **right** — haemoglobin’s oxygen affinity falls. Raising the pCO₂ does the same (slide 39).',
         'At the tissues the pH is near the lower end of normal and the pCO₂ near the upper end, so the curve shifts right and O₂ is released. In the alveolar capillaries the pH rises and pCO₂ falls, so the curve shifts left and affinity rises — O₂ is loaded (slides 40–41).',
       ],
       table: {
@@ -339,8 +339,8 @@ const lesson4: Draft = {
       title: 'How 2,3-BPG binds',
       kind: 'mechanism',
       paragraphs: [
-        'One molecule of 2,3-BPG binds one molecule of haemoglobin, in its central cavity. Six positive charges — three on each β chain (the α-amino group/His NA2, Lys 82 (EF6) and His 143 (H21)) — bind the negative charges of 2,3-BPG (slides 47–50).',
-        'By cross-linking the β chains, 2,3-BPG stabilises the deoxyhaemoglobin (T) quaternary structure. It binds deoxyhaemoglobin but not oxyhaemoglobin, so O₂ and BPG binding are mutually exclusive. BPG is present in red cells at about the same molar concentration as haemoglobin (slides 51, 54).',
+        'One molecule of **2,3-BPG** binds one molecule of haemoglobin, in its central cavity. Six positive charges — three on each β chain (the α-amino group/His NA2, Lys 82 (EF6) and His 143 (H21)) — bind the negative charges of 2,3-BPG (slides 47–50).',
+        'By **cross-linking** the β chains, 2,3-BPG stabilises the deoxyhaemoglobin (T) quaternary structure. It binds deoxyhaemoglobin but not oxyhaemoglobin, so O₂ and BPG binding are mutually exclusive. BPG is present in red cells at about the same molar concentration as haemoglobin (slides 51, 54).',
       ],
       keyPoints: [
         '2,3-BPG: one per tetramer, central cavity, three + charges per β chain, stabilises T → lowers O₂ affinity.',
@@ -357,7 +357,7 @@ const lesson4: Draft = {
       title: 'Why 2,3-BPG matters',
       kind: 'regulation',
       paragraphs: [
-        'Without 2,3-BPG, haemoglobin’s P50 is 1 torr — like myoglobin’s. With it, P50 becomes 26 torr: BPG lowers the oxygen affinity 26-fold (slides 52–53).',
+        'Without 2,3-BPG, haemoglobin’s P50 is 1 torr — like myoglobin’s. With it, P50 becomes **26 torr**: BPG lowers the oxygen affinity 26-fold (slides 52–53).',
         'The pO₂ in the capillaries is about 26 torr. Without BPG, haemoglobin would stay fully saturated at that pressure and could not unload oxygen; with BPG it is only half saturated, so half its oxygen is released (slides 53–54). Higher BPG concentrations shift the curve further right (slide 55).',
       ],
       table: {
@@ -376,7 +376,7 @@ const lesson4: Draft = {
       title: 'Fetal haemoglobin',
       kind: 'clinical',
       paragraphs: [
-        'Fetal haemoglobin (HbF, α₂γ₂) has a higher oxygen affinity than haemoglobin A — which helps oxygen pass from the mother’s circulation to the fetus (slides 56, 58).',
+        '**Fetal haemoglobin** (HbF, α₂γ₂) has a higher oxygen affinity than haemoglobin A — which helps oxygen pass from the mother’s circulation to the fetus (slides 56, 58).',
         'At position H21 fetal haemoglobin has serine instead of histidine (when HbF is replaced by adult HbA, Ser 143 is replaced by His 143). The slide describes serine as more negatively charged than histidine, so it relatively repels 2,3-BPG: BPG binds HbF less strongly, and its oxygen affinity is higher (slide 57).',
       ],
       keyPoints: [

@@ -27,7 +27,7 @@ const lesson1: Draft = {
       title: 'The endocrine glands',
       kind: 'overview',
       paragraphs: [
-        'The endocrine system is the body’s controlling system alongside the CNS; it interacts with the CNS to coordinate and integrate the body’s activities (slide 8). The lecture counts ten endocrine glands (slide 5):',
+        'The **endocrine system** is the body’s controlling system alongside the CNS; it interacts with the CNS to coordinate and integrate the body’s activities (slide 8). The lecture counts ten endocrine glands (slide 5):',
       ],
       steps: [
         { label: 'Hypothalamus' },
@@ -47,9 +47,9 @@ const lesson1: Draft = {
       title: 'What a hormone is',
       kind: 'definitions',
       paragraphs: [
-        'A hormone is a chemical (organic) substance secreted by a ductless gland into the extracellular fluid, where it regulates the metabolic function of cells, tissues and organs (slide 8). The endocrine system has a rich vascular and lymphatic drainage.',
-        'Some organs contain discrete areas of endocrine tissue and make both hormones and exocrine products — the pancreas and the gonads. Other tissues produce hormones though they are not endocrine glands, e.g. the small intestine, stomach and kidney (slide 8).',
-        'Adipose tissue is considered an endocrine organ: it mediates effects on metabolism and inflammation, helps maintain energy homeostasis, and probably contributes to disease. Slide 4 points out that it is missing from the usual picture of the endocrine glands; white and brown adipose tissue (WAT and BAT) have different cellular functions and locations.',
+        'A hormone is a chemical (organic) substance secreted by a **ductless** gland into the extracellular fluid, where it regulates the metabolic function of cells, tissues and organs (slide 8). The endocrine system has a rich vascular and lymphatic drainage.',
+        'Some organs contain discrete areas of **endocrine** tissue and make both hormones and exocrine products — the pancreas and the gonads. Other tissues produce hormones though they are not endocrine glands, e.g. the small intestine, stomach and kidney (slide 8).',
+        '**Adipose** tissue is considered an endocrine organ: it mediates effects on metabolism and inflammation, helps maintain energy homeostasis, and probably contributes to disease. Slide 4 points out that it is missing from the usual picture of the endocrine glands; white and brown adipose tissue (WAT and BAT) have different cellular functions and locations.',
       ],
       sourceRefs: ref([4, 8]),
     },
@@ -57,7 +57,7 @@ const lesson1: Draft = {
       title: 'Target-cell specificity',
       kind: 'mechanism',
       paragraphs: [
-        'Major hormones reach virtually all tissues, but each affects only its target cells — those with specific protein receptors for it. Receptors for ACTH, for example, are found on certain cells of the adrenal cortex, whereas thyroxine, the main stimulant of cellular metabolism, has receptors on nearly all body cells (slide 9).',
+        'Major hormones reach virtually all tissues, but each affects only its **target cells** — those with specific protein receptors for it. Receptors for ACTH, for example, are found on certain cells of the adrenal cortex, whereas thyroxine, the main stimulant of cellular metabolism, has receptors on nearly all body cells (slide 9).',
         'Hormone–receptor binding is the crucial first step. How strongly a target cell is activated depends equally on three factors (slide 10):',
       ],
       steps: [
@@ -159,7 +159,7 @@ const lesson2: Draft = {
       title: 'DAG, IP₃ and calcium',
       kind: 'pathway',
       paragraphs: [
-        'Here the hormone–receptor binding activates a membrane phospholipase that splits PIP₂ (phosphatidylinositol bisphosphate) into diacylglycerol (DAG) and IP₃ (inositol trisphosphate) — both second messengers (slide 18).',
+        'Here the hormone–receptor binding activates a membrane phospholipase that splits PIP₂ (phosphatidylinositol bisphosphate) into **diacylglycerol** (DAG) and IP₃ (inositol trisphosphate) — both second messengers (slide 18).',
         'DAG activates specific protein kinases; IP₃ releases Ca²⁺ from the endoplasmic reticulum and other stores. Ca²⁺ then acts as a third messenger — directly altering enzymes and ion channels, or by binding the regulatory protein calmodulin (slides 18–19).',
       ],
       steps: [
@@ -201,7 +201,7 @@ const lesson3: Draft = {
       title: 'Steroid hormones',
       kind: 'classification',
       paragraphs: [
-        'All steroid hormones are derived from cholesterol and are lipid-soluble. There are two functional classes (slide 20):',
+        'All steroid hormones are derived from **cholesterol** and are lipid-soluble. There are two functional classes (slide 20):',
       ],
       table: {
         columns: ['Class', 'Made mainly in', 'Examples and roles'],
@@ -243,8 +243,8 @@ const lesson3: Draft = {
       title: 'How steroid hormones act',
       kind: 'mechanism',
       paragraphs: [
-        'Steroids are small hydrophobic molecules, so they cross the cell membrane by simple diffusion. Some bind receptors in the cytoplasm and then move into the nucleus; others diffuse straight into the nucleus and bind an acceptor molecule (slide 23).',
-        'The activated hormone–receptor complex binds specific sites on the chromatin, starting transcription of certain genes. The mRNA moves to the cytoplasm and directs synthesis of specific proteins (slides 23–24).',
+        'Steroids are small hydrophobic molecules, so they cross the cell membrane by simple diffusion. Some bind receptors in the cytoplasm and then move into the **nucleus**; others diffuse straight into the nucleus and bind an acceptor molecule (slide 23).',
+        'The activated hormone–**receptor** complex binds specific sites on the chromatin, starting transcription of certain genes. The mRNA moves to the cytoplasm and directs synthesis of specific proteins (slides 23–24).',
       ],
       steps: [
         { label: 'Steroid diffuses across the membrane' },

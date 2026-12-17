@@ -67,7 +67,7 @@ const lesson1: Draft = {
       title: 'Synthase or synthetase?',
       paragraphs: [
         'These two names look almost identical, and both kinds of enzyme form chemical bonds to build a new molecule. The difference is energy.',
-        '==By definition, a synthetase must cleave (hydrolyse) ATP in order to work. A synthase does *not* need energy from ATP hydrolysis.==',
+        '==By definition, a **synthetase** must cleave (hydrolyse) ATP in order to work. A synthase does *not* need energy from ATP hydrolysis.==',
       ],
       table: {
         columns: ['', 'Synthase', 'Synthetase'],
@@ -428,7 +428,7 @@ const lesson5: Draft = {
     {
       title: 'Reset and repeat',
       paragraphs: [
-        'After the second reduction, the chain is saturated and sits on ACP₂. To grow it again, the cycle resets:',
+        'After the second reduction, the chain is saturated and sits on **ACP₂**. To grow it again, the cycle resets:',
       ],
       steps: [
         { label: 'Transfer back to ACP₁', detail: 'ACP-acyltransferase moves the acyl group from the pantetheinyl-S of ACP₂ to the cysteinyl-S on ACP₁.' },
@@ -660,7 +660,7 @@ const lesson7: Draft = {
     {
       title: 'Why longer fatty acids are mostly unsaturated',
       paragraphs: [
-        'The ER enzymes prefer chains of C16 or less, so long saturated chains are poor substrates. Unsaturated chains are different: the kink of a cis double bond makes them effectively shorter, so longer unsaturated fatty acids still bind.',
+        'The ER enzymes prefer chains of C16 or less, so long saturated chains are poor substrates. **Unsaturated** chains are different: the kink of a cis double bond makes them effectively shorter, so longer unsaturated fatty acids still bind.',
         'As a result, unsaturated fatty acids of 20, 22 and 24 carbons are also made — and most longer fatty acids are polyunsaturated.',
       ],
       steps: [

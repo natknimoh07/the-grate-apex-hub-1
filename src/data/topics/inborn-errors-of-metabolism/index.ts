@@ -6,8 +6,8 @@
 import { sectionQuestions } from '@/data/topics/inborn-errors-of-metabolism/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/inborn-errors-of-metabolism/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/inborn-errors-of-metabolism/spell-out';
 import { assertionReasonQuestions } from '@/data/topics/inborn-errors-of-metabolism/assertion-reason';
 import { lessons } from '@/data/topics/inborn-errors-of-metabolism/lessons';
 import { lessonQuestions } from '@/data/topics/inborn-errors-of-metabolism/lesson-questions';
@@ -38,5 +38,5 @@ const built = buildTopic({
   diagrams,
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const inbornErrors = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const inbornErrors = withSpellOut(built, spellOutChunk);

@@ -6,8 +6,8 @@
 import { sectionQuestions } from '@/data/topics/immunology/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/immunology/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/immunology/spell-out';
 import { lessons } from '@/data/topics/immunology/lessons';
 import { lessonQuestions } from '@/data/topics/immunology/lesson-questions';
 import { questions } from '@/data/topics/immunology/questions';
@@ -30,5 +30,5 @@ const built = buildTopic({
   diagrams: [],
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const immunology = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const immunology = withSpellOut(built, spellOutChunk);

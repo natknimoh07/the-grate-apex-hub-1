@@ -145,7 +145,7 @@ const lesson2: Draft = {
       title: 'How radicals form',
       kind: 'mechanism',
       paragraphs: [
-        'A radical forms when a non-radical loses a single electron, leaving behind an unpaired electron and a positive charge (X − e⁻ → X·⁺, a radical cation), or gains a single electron (Y + e⁻ → Y·⁻, a radical anion) (2026 slide 8).',
+        'A radical forms when a non-radical loses a single electron, leaving behind an unpaired electron and a positive charge (X − e⁻ → X·⁺, a **radical cation**), or gains a single electron (Y + e⁻ → Y·⁻, a radical anion) (2026 slide 8).',
         'Radicals also form by homolytic fission, when a covalent bond breaks so that each partner keeps one of its two electrons. Radiolysis of water by ionising radiation works this way: one electron goes to the oxygen and one to the hydrogen, giving a hydrogen radical (H·: one proton, one electron, no charge) and a **hydroxyl radical** (·OH: nine protons, nine electrons — four pairs and one unpaired — no charge) (2026 slide 8).',
       ],
       terms: [
@@ -322,7 +322,7 @@ const lesson3: Draft = {
       title: 'DNA damage',
       kind: 'mechanism',
       paragraphs: [
-        'Hydroxyl radicals generated near DNA attack purine and pyrimidine bases. Guanine becomes 8-hydroxyguanine, a mutagenic lesion, or ring-opened guanine, which halts DNA replication (Fay slide 14; HB slide 26).',
+        '**Hydroxyl radicals** generated near DNA attack purine and pyrimidine bases. Guanine becomes 8-hydroxyguanine, a mutagenic lesion, or ring-opened guanine, which halts DNA replication (Fay slide 14; HB slide 26).',
         'A study of estradiol catechols found that copper-dependent oxidation generates **ROS** that damage DNA; the damage seemed to come from localised singlet oxygen or a bound **reactive species** *rather than* free hydroxyl radicals (HB slides 26–27; Fay slide 15).',
         'The 2026 lecture: **reactive species** damage DNA directly, by strand breakage and by chemical modification of the bases or of 2-deoxyribose. Guanine is the base most susceptible to oxidation, giving 8-hydroxydeoxyguanosine (8-OHdG) — ·OH adds to position 8 of its ring. The biological significance depends on the extent of the damage, where it is in the genome and how fast it can be repaired (2026 slides 13, 16).',
       ],
@@ -333,7 +333,7 @@ const lesson3: Draft = {
       kind: 'mechanism',
       paragraphs: [
         'Repair itself can fail: **reactive species** damage the polymerases and repair enzymes; damaged polymerases replicate DNA inaccurately; and a rise in intracellular free Ca²⁺ activates nucleases that cleave DNA (2026 slide 17).',
-        'The 2026 figure (slide 37) follows one chemically altered base — a cytosine deaminated to uracil, giving a U·G mismatch — down four routes:',
+        'The 2026 figure (slide 37) follows one chemically altered base — a **cytosine** deaminated to uracil, giving a U·G mismatch — down four routes:',
       ],
       steps: [
         { label: '1. Accurate repair', detail: 'Excision repair or mismatch repair restores the original C·G pair.' },
@@ -493,7 +493,7 @@ const lesson4: Draft = {
       kind: 'mechanism',
       paragraphs: [
         'Vitamin E (α-tocopherol) is a radical-scavenging **antioxidant**: it reacts with the lipid peroxyl radical (LO₂·) before that radical can attack a lipid (LH) to make a lipid hydroperoxide (LOOH) and a new lipid radical (L·). In the 2026 figure (slide 22) the rate constant for this chain inhibition is about 10⁶, against about 10² for chain propagation, so vitamin E wins easily.',
-        'Vitamin E then becomes a radical itself (E·, the α-tocopheroxyl radical). Vitamin C (ascorbate) or ubiquinol can reduce it back to vitamin E. Otherwise E· may attack LH or LOOH, restarting chain oxidation; react with another LO₂· to form an adduct; or react with a second E· to form a dimer, a stable non-radical product (2026 slide 22).',
+        '**Vitamin E** then becomes a radical itself (E·, the α-tocopheroxyl radical). Vitamin C (ascorbate) or ubiquinol can reduce it back to vitamin E. Otherwise E· may attack LH or LOOH, restarting chain oxidation; react with another LO₂· to form an adduct; or react with a second E· to form a dimer, a stable non-radical product (2026 slide 22).',
         'The antioxidants act synergistically, passing the electron along a chain (2026 slide 30):',
       ],
       steps: [
@@ -513,7 +513,7 @@ const lesson4: Draft = {
       kind: 'definitions',
       paragraphs: [
         'Antioxidants come as medicines (vitamins A, C, E; cystine, **glutathione**, methionine; selenium, zinc) and in food: green and yellow vegetables, turmeric, garlic, grapes, tea, berries, carrots, spinach, broccoli, red meat, kidney and liver (HB slide 42).',
-        'Phytochemicals: carotenoids (carrots, tomatoes, greens, mangoes, spinach, legumes, nuts) and polyphenolic flavonoids (berries, green tea, apples, chocolate, red grapes) (HB slide 49; Fay slide 27).',
+        'Phytochemicals: **carotenoids** (carrots, tomatoes, greens, mangoes, spinach, legumes, nuts) and polyphenolic flavonoids (berries, green tea, apples, chocolate, red grapes) (HB slide 49; Fay slide 27).',
         'We can minimise the effects of free radicals by eating fresh fruits and vegetables, which supplement the body’s own **antioxidant** systems. They provide dietary antioxidants (vitamins C and E, carotenoids, polyphenols) and micronutrients such as selenium and zinc that the antioxidant enzymes need (2026 slide 57). Natural phenolic compounds (2026 slide 61):',
       ],
       table: {
@@ -639,7 +639,7 @@ const lesson5: Draft = {
       paragraphs: [
         'Pregnancy increases radical production (stress, rapid fetal growth), and **antioxidant** activity rises progressively — serum tocopherol, **glutathione peroxidase**, caeruloplasmin and transferrin. There is no evidence that antioxidants need to be given in normal pregnancy, *but* drugs that generate radicals should be avoided (HB slide 51).',
         'In poorly controlled diabetes, **oxidative stress** may contribute to fetal malformations: swings in glucose, ketone bodies and branched-chain amino acids, and later a glucose load accelerating mitochondrial electron flow and radical leakage in embryonic tissue. Keeping blood glucose normal is key (HB slides 56–57).',
-        'Radicals, a hallmark of ageing, increase with maternal age and may play a role in Down syndrome; antioxidants may help prevent it (HB slide 58).',
+        'Radicals, a hallmark of ageing, increase with maternal age and may play a role in **Down syndrome**; antioxidants may help prevent it (HB slide 58).',
       ],
       sourceRefs: hb([51, 56, 57, 58]),
     },
@@ -705,7 +705,7 @@ const lesson6: Draft = {
       title: 'Atherosclerosis',
       kind: 'clinical',
       paragraphs: [
-        'Atherosclerosis begins with impairment of the function of the vascular endothelium. LDL entering the vessel wall undergoes oxidation, and the foam cell becomes the hallmark of the arterial lesion. Foam cells secrete pro-inflammatory cytokines that amplify the local inflammatory response, and activated mononuclear phagocytes, by producing matrix metalloproteinases, are implicated in the thrombotic complications (2026 slide 40).',
+        '**Atherosclerosis** begins with impairment of the function of the vascular endothelium. LDL entering the vessel wall undergoes oxidation, and the foam cell becomes the hallmark of the arterial lesion. Foam cells secrete pro-inflammatory cytokines that amplify the local inflammatory response, and activated mononuclear phagocytes, by producing matrix metalloproteinases, are implicated in the thrombotic complications (2026 slide 40).',
         'Oxidised LDL (Lesson 3) increases the expression of the adhesion molecules VCAM-1 (vascular cell adhesion molecule) and ICAM-1 (intercellular adhesion molecule) in the endothelium, promoting monocyte recruitment, and activates NF-κB and other **redox**-sensitive transcription factors. Activated monocytes and macrophages produce O₂·⁻, **H₂O₂** and possibly NO·; these cannot oxidise LDL directly, *but* ONOOH readily does (2026 slide 41).',
       ],
       steps: [
@@ -733,7 +733,7 @@ const lesson6: Draft = {
       title: 'Ischaemia–reperfusion injury',
       kind: 'pathway',
       paragraphs: [
-        'Ischaemia damages the heart or brain by depriving it of oxygen and nutrients, for example when an atherosclerotic lesion ruptures and the thrombosis blocks an essential coronary or cerebral artery. Restoring the blood supply adds injury of its own: reperfusion (2026 slide 43). How the radicals arise (the slide 43 figure):',
+        '**Ischaemia** damages the heart or brain by depriving it of oxygen and nutrients, for example when an atherosclerotic lesion ruptures and the thrombosis blocks an essential coronary or cerebral artery. Restoring the blood supply adds injury of its own: reperfusion (2026 slide 43). How the radicals arise (the slide 43 figure):',
       ],
       steps: [
         { label: 'ATP is broken down', detail: 'Deprived of oxygen, the tissue breaks ATP → ADP → AMP → adenosine; deamination gives inosine, and hypoxanthine accumulates.' },
@@ -778,7 +778,7 @@ const lesson6: Draft = {
       kind: 'clinical',
       paragraphs: [
         'Neurotoxins raise **ROS** in the brain (2026 slide 49). **Oxidative stress** with complex I inhibition damages the mitochondria, increasing apoptosis (caspases 3 and 9) and leading to neurodegeneration. It decreases the levels of protective proteins, causing oxidative neuronal cell damage. With neuroinflammation (TNF-α, IL-1β, IL-6, NO, MPO) it leaves misfolded proteins.',
-        'The ubiquitin–proteasome system (UPS) fails to handle the misfolded protein, which accumulates in the cytoplasm while protective proteins fall. Inclusions form: Lewy body-like inclusions of α-synuclein in Parkinson’s disease, and aggregates of amyloid-β (Aβ) with neurofibrillary tau tangles in Alzheimer’s disease. Altered neurotrophic function and abnormal neuronal activity end in behavioural imbalance (2026 slide 49).',
+        'The **ubiquitin–proteasome system** (UPS) fails to handle the misfolded protein, which accumulates in the cytoplasm while protective proteins fall. Inclusions form: Lewy body-like inclusions of α-synuclein in Parkinson’s disease, and aggregates of amyloid-β (Aβ) with neurofibrillary tau tangles in Alzheimer’s disease. Altered neurotrophic function and abnormal neuronal activity end in behavioural imbalance (2026 slide 49).',
       ],
       keyPoints: [
         'A post-mortem Parkinson’s brain showing increased **lipid peroxidation** and reduced **glutathione** points most likely to impaired mitochondrial electron transport chain function (2026 slide 50).',
@@ -836,8 +836,8 @@ const lesson7: Draft = {
       title: 'Vitamin C: forms, properties and why it is dietary',
       kind: 'classification',
       paragraphs: [
-        'Vitamin C is L-ascorbic acid, a water-soluble vitamin. The reduced form is ascorbic acid; the oxidised form is dehydroascorbic acid (slides 2–3).',
-        'The slide gives a formula weight of 176.13 g/mol and a melting point of 190–192 °C. It is unstable in oxygen-containing solutions because it is readily oxidised (slide 3).',
+        'Vitamin C is **L-ascorbic acid**, a water-soluble vitamin. The reduced form is ascorbic acid; the oxidised form is dehydroascorbic acid (slides 2–3).',
+        'The slide gives a formula weight of 176.13 g/mol and a melting point of **190–192 °C**. It is unstable in oxygen-containing solutions because it is readily oxidised (slide 3).',
         '==The lecture explains that humans cannot synthesise vitamin C because the liver lacks active L-gulonolactone oxidase, so it must come from the diet (slide 4).==',
       ],
       sourceRefs: vcAssay([2, 3, 4]),
@@ -848,7 +848,7 @@ const lesson7: Draft = {
       paragraphs: [
         'The lecture lists **antioxidant** activity, collagen manufacture, neurotransmitter biosynthesis, immune function and lowering blood cholesterol among vitamin C roles. It says vitamin C is involved in over 300 biological processes and that complete deficiency causes scurvy (slide 5).',
         'As an **antioxidant**, ascorbate neutralises free radicals and pollutants. The slide also describes vitamin C as helping regenerate vitamin E, linking water-soluble ascorbate to protection against **lipid peroxidation** (slide 6).',
-        'Slides 10–11 illustrate scurvy and furunculosis. Slide 8 is headed “Sources of Vitamin C” and gives the lecture’s adult RDA values, *but* does *not* name individual foods on that slide.',
+        'Slides 10–11 illustrate **scurvy** and furunculosis. Slide 8 is headed “Sources of Vitamin C” and gives the lecture’s adult RDA values, *but* does *not* name individual foods on that slide.',
       ],
       table: {
         columns: ['Lecture item', 'What the slide states'],
@@ -867,7 +867,7 @@ const lesson7: Draft = {
       kind: 'clinical',
       paragraphs: [
         'The slides list treatment of colds, scurvy, gum disease, acne and other skin infections, bronchitis, Helicobacter pylori stomach ulcers, tuberculosis, dysentery and furunculosis as clinical uses of vitamin C (slide 9).',
-        'The lecture also reports older claims that fruit- and vegetable-rich diets protect against cancer and that increased vitamin C could control breast-cancer metastasis attributed to free-radical damage (slide 7).',
+        'The lecture also reports older **claims** that fruit- and vegetable-rich diets protect against cancer and that increased vitamin C could control breast-cancer metastasis attributed to free-radical damage (slide 7).',
       ],
       notes: [{ kind: 'check', text: 'These are claims reported by the lecture, not treatment instructions. The slides provide no dose or supporting clinical evidence. Check current clinical evidence before presenting vitamin C as a treatment; NIH ODS notes that routine supplements do not prevent colds for most people.' }],
       sourceRefs: vcAssay([7, 9]),
@@ -876,8 +876,8 @@ const lesson7: Draft = {
       title: 'Principle of the 2,4-DNPH method',
       kind: 'pathway',
       paragraphs: [
-        'The method estimates vitamin C by oxidising ascorbic acid to dehydroascorbic acid. Coupling with 2,4-dinitrophenylhydrazine (2,4-DNPH) produces a red complex whose absorbance is measured spectrophotometrically at 520 nm (slide 12).',
-        'The stated principle first deproteinises the blood plasma with trichloroacetic acid (TCA), then oxidises ascorbic acid to dehydroascorbic acid with 2,4-DNPH in the presence of thiourea (slide 13).',
+        'The method estimates vitamin C by oxidising ascorbic acid to **dehydroascorbic acid**. Coupling with 2,4-dinitrophenylhydrazine (2,4-DNPH) produces a red complex whose absorbance is measured spectrophotometrically at 520 nm (slide 12).',
+        'The stated principle first deproteinises the blood plasma with **trichloroacetic acid** (TCA), then oxidises ascorbic acid to dehydroascorbic acid with 2,4-DNPH in the presence of thiourea (slide 13).',
       ],
       steps: [
         { label: '1. Deproteinise', detail: 'Mix 1 mL plasma with 1 mL ice-cold 10% TCA; shake well.' },
@@ -894,8 +894,8 @@ const lesson7: Draft = {
       title: 'Calculations and post-lab questions',
       kind: 'clinical',
       paragraphs: [
-        'The post-lab gives a molar extinction coefficient of 4.14 × 10⁴ L mol⁻¹ cm⁻¹. Use the measured absorbance with Beer–Lambert law (A = εlc), then convert the result to mg/L as requested (slide 15).',
-        'The slide asks learners to compare the blood result with its stated RDA values and draw an inference. It provides no absorbance result, path length or patient data, so a numerical concentration or clinical conclusion cannot be calculated from the slide alone.',
+        'The post-lab gives a molar **extinction coefficient** of 4.14 × 10⁴ L mol⁻¹ cm⁻¹. Use the measured absorbance with Beer–Lambert law (A = εlc), then convert the result to mg/L as requested (slide 15).',
+        'The slide asks learners to compare the blood result with its stated RDA values and draw an inference. It provides no **absorbance** result, path length or patient data, so a numerical concentration or clinical conclusion cannot be calculated from the slide alone.',
         'The final quiz asks for the reduced form of vitamin C, the assay principle, three functions, why humans cannot synthesise it, and two deficiency diseases (slide 16).',
       ],
       notes: [{ kind: 'check', text: 'The last post-lab question switches to “MDA concentration above the upper limit” even though this deck measures vitamin C. This appears to be a copied question; report it to the course instructor rather than silently treating MDA as a vitamin C result.' }],
