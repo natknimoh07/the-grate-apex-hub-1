@@ -7,8 +7,10 @@
 // Auth is verified against FIREBASE_SERVICE_ACCOUNT. Battle state lives in grate-apex-4
 // (GRATE_APEX_4_SERVICE_ACCOUNT) beside scheduled mocks (owner, 2026-12-12), so learning,
 // leagues and Live Quiz can't use up its daily allowance. A learner's record and battle
-// settings move over from the previous battle project the first time they are needed.
-// Without that account, battles stay on GrAte Apex Live / grate-apex-3 as before.
+// settings move over from the previous battle projects the first time they are needed
+// (server/battle-move.mjs); if those have run out for the day, battles carry on and the old
+// record is merged in after the reset. Without that account, battles stay on GrAte Apex Live /
+// grate-apex-3 as before.
 // Account notifications remain best-effort in the main project.
 // Questions come from this deployment's public/battle-bank/*.json.
 import { BattleError, handleBattle } from '../server/battle-referee.mjs';
@@ -17,6 +19,7 @@ import { serviceAccount } from './_admin.mjs';
 import { handleLiveQuiz } from './_live-quiz.mjs';
 import { activateAppDataFallback, appDataRoute, appLeagueEntry, moveLearningToLive, saveAppLeagueRow } from './_app-data.mjs';
 import { handleScheduledMock } from './_scheduled-mock.mjs';
+import { battleMover, moveMemory, MOVE_PENDING, withoutMovePending } from '../server/battle-move.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -57,51 +60,31 @@ function tooMany(uid) {
   return list.length > 40;
 }
 
-// Documents already looked up in the previous battle project by this server instance.
-const movedPaths = new Set();
+// What this server instance remembers about moving battle records from the old projects.
+const moveState = moveMemory();
+
+/** Battle data as the app sees it: no copy or move markers. */
+const clean = (value) => withoutMovePending(withoutMirrorAt(value));
 
 /**
- * Battles moved to grate-apex-4 (owner, 2026-12-12). When a record, setting, room or key is
- * not there yet, it is copied once from the project battles used before, so nobody loses
- * their wins or blocks. Returns true when something was copied.
+ * The referee's store: battle data uses grate-apex-4; notifications stay in the account project.
+ * `mover` (server/battle-move.mjs) brings a record, setting, room or key over from the projects
+ * battles used before. When those can't be read, battles carry on with a provisional record that
+ * is merged with the old one later, instead of stopping until the daily reset.
  */
-async function moveFromPrevious(db, previousDb, path) {
-  if (!previousDb || previousDb === db || movedPaths.has(path)) return false;
-  let old;
-  try {
-    old = await previousDb.doc(path).get();
-  } catch (error) {
-    // The old project couldn't be read (often its daily allowance). Never carry on as if the
-    // learner had nothing there: a fresh record in grate-apex-4 would hide the old one for good.
-    console.error(`Battle move of ${path} waits: the previous project could not be read:`, error);
-    throw new BattleError(503, 'Your battle record is still moving to the new battle database. Try again after 08:00 GMT.');
-  }
-  if (movedPaths.size > 5000) movedPaths.clear();
-  movedPaths.add(path);
-  if (!old?.exists) return false;
-  // Only creates: if the other player's request copied it a moment ago, that copy stays.
-  await db.doc(path).set(withoutMirrorAt(old.data()), { exists: false }).catch(() => {});
-  return true;
-}
-
-/** Reads a document, first moving it from the previous battle project when it is missing. */
-async function getMoved(db, previousDb, path) {
-  const snap = await db.doc(path).get();
-  if (snap.exists || !(await moveFromPrevious(db, previousDb, path))) return snap;
-  return db.doc(path).get();
-}
-
-/** The referee's store: battle data uses grate-apex-4; notifications stay in the account project. */
-function firestoreStore(db, notificationDb = db, mirrorDb = null, previousDb = null) {
+function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null) {
   const mirror = async (path, value) => {
     if (!mirrorDb || mirrorDb === db) return;
     try { await mirrorDb.doc(path).set(withoutMirrorAt(value)); } catch { /* Keep the active battle responsive if a mirror is unavailable. */ }
   };
+  const read = async (path, kind) => (mover ? mover.get(path, kind) : { snap: await db.doc(path).get(), pending: false });
+  // Players whose record in grate-apex-4 is (or will be) provisional: saves keep the marker.
+  const provisional = new Set();
   return {
     async getRoom(id) {
-      const snap = await getMoved(db, previousDb, `battleRooms/${id}`);
+      const { snap } = await read(`battleRooms/${id}`, 'room');
       if (!snap.exists) return null;
-      const room = withoutMirrorAt(snap.data());
+      const room = clean(snap.data());
       void mirror(`battleRooms/${id}`, room);
       return { room, version: snap.updateTime };
     },
@@ -117,7 +100,7 @@ function firestoreStore(db, notificationDb = db, mirrorDb = null, previousDb = n
     },
     async getKey(id) {
       if (keys.has(id)) return { answers: keys.get(id) };
-      const snap = await getMoved(db, previousDb, `battleKeys/${id}`);
+      const { snap } = await read(`battleKeys/${id}`, 'key');
       const answers = snap.exists ? snap.data().answers : null;
       if (answers) keys.set(id, answers);
       if (answers) void mirror(`battleKeys/${id}`, snap.data());
@@ -125,19 +108,21 @@ function firestoreStore(db, notificationDb = db, mirrorDb = null, previousDb = n
       return answers ? { answers } : null;
     },
     async getStats(uid) {
-      const snap = await getMoved(db, previousDb, `battleStats/${uid}`);
+      const { snap, pending } = await read(`battleStats/${uid}`, 'stats');
+      if (pending) provisional.add(uid);
       if (!snap.exists) return null;
-      const stats = withoutMirrorAt(snap.data());
+      const stats = clean(snap.data());
       void mirror(`battleStats/${uid}`, stats);
       return { stats, version: snap.updateTime };
     },
     async saveStats(uid, stats, version) {
-      await db.doc(`battleStats/${uid}`).set(withoutMirrorAt(stats), version ? { updateTime: version } : { exists: false });
+      const saved = provisional.has(uid) ? { ...clean(stats), [MOVE_PENDING]: Date.now() } : clean(stats);
+      await db.doc(`battleStats/${uid}`).set(saved, version ? { updateTime: version } : { exists: false });
       await mirror(`battleStats/${uid}`, stats);
     },
     async openRooms(uid) {
       const { docs } = await db.collection('battleRooms').where('players', 'array-contains', uid).get();
-      const rooms = docs.map((item) => withoutMirrorAt(item.data())).filter((room) => room.open).slice(0, 20);
+      const rooms = docs.map((item) => clean(item.data())).filter((room) => room.open).slice(0, 20);
       await Promise.all(rooms.map((room) => mirror(`battleRooms/${room.id}`, room)));
       return rooms;
     },
@@ -276,14 +261,33 @@ export default async function handler(req, res) {
     }
   }
 
-  const appDataState = await appDataRoute({ liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin })
-    .catch(() => ({ learningRoute: 'main', battleRoute: 'live' }));
-  const previousBattleAdmin = appDataState.battleRoute === 'grate-apex-3' ? appDataBackupAdmin : liveQuizAdmin ?? admin;
-  const battleAdmin = scheduledMockAdmin ?? previousBattleAdmin;
   const battlesOnGrateApex4 = Boolean(scheduledMockAdmin);
-  const previousDb = battlesOnGrateApex4 ? previousBattleAdmin?.db ?? null : null;
-  const battleProfile = (profileUid) => getMoved(battleAdmin.db, previousDb, `battleProfiles/${profileUid}`);
-  if (!battlesOnGrateApex4 && appDataState.battleRoute === 'grate-apex-3' && !battleAdmin) {
+  // With grate-apex-4 the shared route marker (kept in grate-apex-3) isn't needed for battles, so
+  // it isn't read: when grate-apex-3 had run out, that read used to fall back to GrAte Apex Live
+  // and point the move at the wrong old project.
+  const appDataState = battlesOnGrateApex4
+    ? null
+    : await appDataRoute({ liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin })
+      .catch(() => ({ learningRoute: 'main', battleRoute: 'live' }));
+  const previousBattleAdmin = appDataState?.battleRoute === 'grate-apex-3' ? appDataBackupAdmin : liveQuizAdmin ?? admin;
+  const battleAdmin = scheduledMockAdmin ?? previousBattleAdmin;
+  // Old battle records sit in grate-apex-3 (battles' last home, and where every battle was copied
+  // before 2026-12-12) and GrAte Apex Live (battles' home before that). Both are checked.
+  const mover = battlesOnGrateApex4
+    ? battleMover({
+      db: scheduledMockAdmin.db,
+      previous: [
+        appDataBackupAdmin && { name: 'grate-apex-3', db: appDataBackupAdmin.db },
+        { name: liveQuizAdmin ? 'grate-apex-live' : 'grate-apex', db: (liveQuizAdmin ?? admin).db },
+      ],
+      memory: moveState,
+    })
+    : null;
+  const battleProfile = async (profileUid) => {
+    const path = `battleProfiles/${profileUid}`;
+    return mover ? mover.get(path, 'profile') : { snap: await battleAdmin.db.doc(path).get(), pending: false };
+  };
+  if (!battlesOnGrateApex4 && appDataState?.battleRoute === 'grate-apex-3' && !battleAdmin) {
     return res.status(503).json({ error: 'The GrAte Apex 3 battle project is not connected on the server yet.', code: 'battle-backup-not-configured' });
   }
 
@@ -293,17 +297,14 @@ export default async function handler(req, res) {
       ? [...new Set(body.blockedIds.filter((id) => typeof id === 'string' && /^[A-Za-z0-9]{6,64}$/.test(id)))].slice(0, 200)
       : [];
     const profileRef = battleAdmin.db.doc(`battleProfiles/${uid}`);
-    let profile;
-    try {
-      profile = await battleProfile(uid);
-    } catch (error) {
-      if (error instanceof BattleError) return res.status(error.status).json({ error: error.message });
-      throw error;
-    }
+    // While the old project can't be read, this starts a provisional profile (marked) that the
+    // old one is merged into later, so blocks are never lost and nobody has to wait.
+    const { snap: profile, pending } = await battleProfile(uid);
+    const marker = pending && !profile.exists ? { [MOVE_PENDING]: Date.now() } : {};
     const saved = profile.data?.() ?? {};
     const existing = Array.isArray(saved.blocked) ? saved.blocked.filter((id) => typeof id === 'string') : [];
     const blocked = [...new Set([...existing, ...incoming])].slice(0, 200);
-    const profileData = { ...saved, blocked, updatedAt: Date.now() };
+    const profileData = { ...saved, blocked, updatedAt: Date.now(), ...marker };
     await profileRef.set(profileData);
     if (!battlesOnGrateApex4 && appDataBackupAdmin && battleAdmin !== appDataBackupAdmin) {
       await appDataBackupAdmin.db.doc(`battleProfiles/${uid}`).set(profileData).catch(() => {});
@@ -317,14 +318,11 @@ export default async function handler(req, res) {
       ? [...new Set(body.blockedIds.filter((id) => typeof id === 'string' && /^[A-Za-z0-9]{6,64}$/.test(id)))].slice(0, 200)
       : [];
     const profileRef = battleAdmin.db.doc(`battleProfiles/${uid}`);
-    let profile;
-    try {
-      profile = await battleProfile(uid);
-    } catch (error) {
-      if (error instanceof BattleError) return res.status(error.status).json({ error: error.message });
-      throw error;
-    }
-    const profileData = { ...(profile.data?.() ?? {}), blocked, updatedAt: Date.now() };
+    // While the old project can't be read, this starts a provisional profile (marked) that the
+    // old one is merged into later, so blocks are never lost and nobody has to wait.
+    const { snap: profile, pending } = await battleProfile(uid);
+    const marker = pending && !profile.exists ? { [MOVE_PENDING]: Date.now() } : {};
+    const profileData = { ...(profile.data?.() ?? {}), blocked, updatedAt: Date.now(), ...marker };
     await profileRef.set(profileData);
     if (!battlesOnGrateApex4 && appDataBackupAdmin && battleAdmin !== appDataBackupAdmin) {
       await appDataBackupAdmin.db.doc(`battleProfiles/${uid}`).set(profileData).catch(() => {});
@@ -338,14 +336,14 @@ export default async function handler(req, res) {
     // Battles are no longer copied into grate-apex-3 on every read and write (owner, 2026-12-12):
     // the copies used up that project's daily writes.
     const mirrorDb = null;
-    const store = firestoreStore(battleDb, admin.db, mirrorDb, previousDb);
+    const store = firestoreStore(battleDb, admin.db, mirrorDb, mover);
     const base = origin(req);
     // Both players' names come from their own profiles, never from what the app sends, and a
     // learner can't challenge someone who has blocked them (2026-11-10 audit).
     if (body.action === 'create' && battleAdmin) {
       if (!/^[A-Za-z0-9]{6,64}$/.test(opponentUid)) return res.status(400).json({ error: 'Choose who to battle.' });
-      const profile = await battleProfile(uid);
-      let other = await battleProfile(opponentUid);
+      const [mine, theirs] = await Promise.all([battleProfile(uid), battleProfile(opponentUid)]);
+      let other = theirs.snap;
       let otherData = other.data?.() ?? {};
       if (!battlesOnGrateApex4 && !other.exists && battleAdmin === appDataBackupAdmin && liveQuizAdmin) {
         const fromLive = await liveQuizAdmin.db.doc(`battleProfiles/${opponentUid}`).get().catch(() => null);
@@ -355,10 +353,27 @@ export default async function handler(req, res) {
           other = await battleAdmin.db.doc(`battleProfiles/${opponentUid}`).get();
         }
       }
-      if (!other.exists || !Array.isArray(otherData.blocked)) {
+      let settingsKnown = other.exists && Array.isArray(otherData.blocked);
+      if (!settingsKnown && theirs.pending) {
+        // Their battle settings are still in the old project, which can't be read until its
+        // daily reset. The account project's block list decides instead, so the battle goes on.
+        const [block, account] = await Promise.all([
+          admin.db.doc(`blocks/${opponentUid}_${uid}`).get(),
+          admin.db.doc(`users/${opponentUid}`).get().catch(() => null),
+        ]);
+        if (block.exists) return res.status(403).json({ error: 'You can’t challenge this learner.' });
+        const username = otherData.username ?? account?.data?.()?.username;
+        otherData = { ...otherData, ...(typeof username === 'string' ? { username } : {}), blocked: [] };
+        settingsKnown = true;
+      }
+      if (!settingsKnown) {
         return res.status(503).json({ error: 'This learner needs to open Connect once so their battle settings can sync. Ask them to open Connect, then try again.' });
       }
-      const profileData = profile.data?.() ?? {};
+      let profileData = mine.snap.data?.() ?? {};
+      if (mine.pending && typeof profileData.username !== 'string') {
+        const me = await admin.db.doc(`users/${uid}`).get().catch(() => null);
+        profileData = { ...profileData, username: me?.data?.()?.username };
+      }
       if (Array.isArray(otherData.blocked) && otherData.blocked.includes(uid)) return res.status(403).json({ error: 'You can’t challenge this learner.' });
       body = { ...body, name: typeof profileData.username === 'string' ? profileData.username : null, opponent: { ...(body.opponent ?? {}), name: typeof otherData.username === 'string' ? otherData.username : null } };
     } else if (body.action === 'create') {
