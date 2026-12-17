@@ -37,13 +37,13 @@ const lesson1: Draft = {
           ['Locomotion', 'Actin, myosin'],
         ],
       },
-      keyPoints: ['Structural proteins hold biological structures together or form body structures — e.g. keratin in hair, skin and nails (and fur, hooves, claws and scales in other animals) (slide 3).'],
+      keyPoints: ['**Structural proteins** hold biological structures together or form body structures — e.g. keratin in hair, skin and nails (and fur, hooves, claws and scales in other animals) (slide 3).'],
       sourceRefs: ref([2, 3]),
     },
     {
       title: 'Cellular and extracellular structural proteins',
       kind: 'classification',
-      paragraphs: ['Slide 4 divides structural proteins into two groups:'],
+      paragraphs: ['Slide 4 divides structural proteins into **two groups**:'],
       table: {
         columns: ['Cellular proteins', 'Extracellular proteins'],
         rows: [
@@ -58,9 +58,9 @@ const lesson1: Draft = {
       title: 'Cells and the extracellular matrix',
       kind: 'structure',
       paragraphs: [
-        '**Connective tissue** under an epithelium contains many cells (fibroblasts, macrophages, mast cells) and matrix components — collagen fibres, elastic fibres and a ground substance of hyaluronan, proteoglycans and glycoproteins. Cells are connected to the matrix (slide 5).',
+        '**Connective tissue** under an epithelium contains:\n- Many cells (fibroblasts, macrophages, mast cells).\n- Matrix components: collagen fibres, elastic fibres and a ground substance of hyaluronan, proteoglycans and glycoproteins.\nCells are connected to the matrix (slide 5).',
         '**Fibronectin** is an extracellular protein that helps cells attach to the matrix. It has separate binding domains for collagen, heparin, cells and itself; its cell-binding domain carries the RGD (Arg-Gly-Asp) sequence (slide 7).',
-        '**Integrins** link the extracellular matrix to the cytoskeleton. An integrin’s α and β subunits span the plasma membrane: outside they bind a matrix protein, inside they connect — via α-actinin, talin or filamin and vinculin — to actin filaments (slide 8).',
+        '**Integrins** link the extracellular matrix to the cytoskeleton. An integrin’s **α and β subunits** span the plasma membrane: *outside* they bind a matrix protein, *inside* they connect — via α-actinin, talin or filamin and vinculin — to actin filaments (slide 8).',
       ],
       sourceRefs: ref([5, 7, 8]),
     },
@@ -93,7 +93,7 @@ const lesson1: Draft = {
     {
       title: 'Types of scars',
       kind: 'clinical',
-      paragraphs: ['Slide 12 lists four types: normal scars, atrophic scars, hypertrophic scars and keloids. Myofibroblasts make the excess collagen of keloids and hypertrophic scars (slide 18).'],
+      paragraphs: ['Slide 12 lists four types:\n- Normal scars\n- Atrophic scars\n- Hypertrophic scars\n- Keloids\nMyofibroblasts make the excess collagen of keloids and hypertrophic scars (slide 18).'],
       sourceRefs: ref([12, 18]),
     },
   ],
@@ -125,7 +125,7 @@ const lesson2: Draft = {
       title: 'Collagen',
       kind: 'overview',
       paragraphs: [
-        '**Collagen** is a family of fibrous proteins — the most abundant protein in mammals. It is the major fibrous element of skin, bone, tendon, cartilage, blood vessels and teeth. It has a structural role in mature tissue and a directive role in developing tissue, and it forms insoluble fibres of high tensile strength (slide 13).',
+        '**Collagen** is a family of fibrous proteins — the most abundant protein in mammals. It is the major fibrous element of skin, bone, tendon, cartilage, blood vessels and teeth. It has:\n- A **structural** role in mature tissue.\n- A **directive** role in developing tissue.\nIt forms insoluble fibres of high tensile strength (slide 13).',
         'In tadpole skin, collagen fibrils lie in layers at angles to each other; the same arrangement is found in bone and the cornea (slides 14, 20).',
       ],
       sourceRefs: ref([13, 14, 19, 20]),
@@ -133,7 +133,7 @@ const lesson2: Draft = {
     {
       title: 'Types of collagen',
       kind: 'classification',
-      paragraphs: ['Slide 22 groups collagens by the form they polymerise into:'],
+      paragraphs: ['Slide 22 groups collagens by the **form they polymerise into**:'],
       table: {
         columns: ['Type', 'Chains', 'Polymerised form', 'Where'],
         rows: [
@@ -151,8 +151,8 @@ const lesson2: Draft = {
         ],
       },
       keyPoints: [
-        'Types I, IV, V, IX and XI contain two or three kinds of α chain; types II, III, VII, XII, XVII and XVIII contain only one kind.',
-        'The slide notes about 20 types of collagen and about 25 types of α chain identified so far.',
+        'Types **I, IV, V, IX and XI** contain two or three kinds of α chain; types **II, III, VII, XII, XVII and XVIII** contain *only* one kind.',
+        'The slide notes about **20 types** of collagen and about **25 types of α chain** identified so far.',
       ],
       sourceRefs: ref([21, 22, 23]),
       notes: [{ kind: 'clarified', text: 'The slide prints type XI as α1(XI)α2(IX)α3(XI); in a type XI row the middle chain is α2(XI), as written above. The type XI formula is not quizzed.' }],
@@ -161,8 +161,8 @@ const lesson2: Draft = {
       title: 'Tropocollagen: the triple-stranded helical rod',
       kind: 'structure',
       paragraphs: [
-        '**Tropocollagen** is the structural unit of collagen (mass 285 kDa). It is three polypeptide chains of the same size, each of about a thousand amino acid residues; the chain composition depends on the type of collagen (slide 24).',
-        'It is **3000 Å** long and 15 Å in diameter — one of the longest known proteins. Each strand is a type II trans helix (like synthetic poly-L-proline) with three residues per turn and a rise of 3.12 Å per residue (slides 25–27).',
+        '**Tropocollagen** is the structural unit of collagen (mass **285 kDa**). It is three polypeptide chains of the same size, each of about a thousand amino acid residues; the chain composition depends on the type of collagen (slide 24).',
+        'It is **3000 Å** long and **15 Å** in diameter — one of the longest known proteins. Each strand is a **type II trans helix** (like synthetic poly-L-proline) with:\n- Three residues per turn.\n- A rise of **3.12 Å** per residue (slides 25–27).',
       ],
       sourceRefs: ref([24, 25, 26, 27]),
     },
@@ -171,7 +171,7 @@ const lesson2: Draft = {
       kind: 'structure',
       paragraphs: [
         'Nearly every third residue is **glycine**, so glycine makes up nearly **33.3%** of all collagen (haemoglobin has about **5%**). Proline is much more common than in most proteins, and collagen contains hydroxyproline and hydroxylysine — modified amino acids found in few other proteins (slides 30–31).',
-        'The sequence glycine–proline–hydroxyproline recurs frequently. Silk fibroin and elastin also have regularly repeating sequences, whereas globular proteins rarely do (slides 29, 32).',
+        'The sequence **glycine–proline–hydroxyproline** recurs frequently. **Silk fibroin** and elastin also have regularly repeating sequences, whereas globular proteins rarely do (slides 29, 32).',
       ],
       sourceRefs: ref([29, 30, 31, 32]),
     },
@@ -222,7 +222,7 @@ const lesson3: Draft = {
       title: 'Hydroxyproline and hydroxylysine',
       kind: 'mechanism',
       paragraphs: [
-        'Proline and lysine are built into the nascent collagen chain first and hydroxylated afterwards by special enzymes. Proline is the precursor of **hydroxyproline** in collagen; free hydroxyproline is not incorporated into the chain (slide 36).',
+        'Proline and lysine are built into the nascent collagen chain *first* and hydroxylated *afterwards* by special enzymes. Proline is the precursor of **hydroxyproline** in collagen; **free hydroxyproline** is not incorporated into the chain (slide 36).',
       ],
       sourceRefs: ref([36, 37, 38, 39]),
     },
@@ -230,8 +230,8 @@ const lesson3: Draft = {
       title: 'Prolyl hydroxylase',
       kind: 'mechanism',
       paragraphs: [
-        '**Prolyl-4-hydroxylase** converts some prolyl residues to 4-hydroxyproline. It is a dioxygenase with ferrous iron (Fe²⁺) at its active site, and it needs molecular oxygen, α-ketoglutarate and ascorbate (slides 40–41).',
-        'One oxygen atom of O₂ goes onto proline; the other ends up in succinate, made from **α-ketoglutarate** with release of CO₂. Ascorbate keeps the iron reduced in the +2 state (slides 40, 42).',
+        '**Prolyl-4-hydroxylase** converts some prolyl residues to 4-hydroxyproline. It is a dioxygenase with **ferrous iron (Fe²⁺)** at its active site, and it needs:\n- Molecular oxygen.\n- α-ketoglutarate.\n- Ascorbate (slides 40–41).',
+        'One oxygen atom of O₂ goes onto proline; the other ends up in succinate, made from α-ketoglutarate with release of CO₂. **Ascorbate** keeps the iron reduced in the **+2 state** (slides 40, 42).',
       ],
       terms: [
         { term: 'Ascorbic acid', meaning: 'Vitamin C. Primates and guinea pigs cannot synthesise it (slide 43).' },
@@ -249,7 +249,7 @@ const lesson3: Draft = {
         { label: 'A few lysines are hydroxylated at C-5', detail: 'By lysyl hydroxylase (Fe²⁺; needs O₂, α-ketoglutarate and ascorbate); all lie on the amino side of glycine.' },
       ],
       paragraphs: [
-        '**α,α′-Bipyridyl**, an iron chelator, pulls iron out of prolyl hydroxylase and inhibits it. The unhydroxylated collagen made does not form a triple helix at **37 °C**, but becomes helical if cooled below **24 °C** (slide 45).',
+        '**α,α′-Bipyridyl**, an **iron chelator**, pulls iron out of prolyl hydroxylase and inhibits it. The unhydroxylated collagen made does *not* form a triple helix at **37 °C**, but becomes helical if cooled below **24 °C** (slide 45).',
       ],
       sourceRefs: ref([44, 45, 46]),
     },
@@ -257,8 +257,8 @@ const lesson3: Draft = {
       title: 'Melting and the stability of the helix',
       kind: 'structure',
       paragraphs: [
-        'Extraction hydrolyses covalent bonds and frees tropocollagen units, which are held together mainly by many hydrogen bonds acting co-operatively. Heating a tropocollagen solution melts the molecules (slide 47): the triple helix collapses abruptly into gelatin, a random coil (slide 48).',
-        'The **melting temperature** (Tm) is the temperature at which half of the helical structure is lost; for intact fibres the comparable index is the shrinkage temperature (Ts). The higher the imino acid (proline + hydroxyproline) content, the more stable the helix — and the Tm tracks the body temperature of the species (slide 49):',
+        '1. Extraction hydrolyses covalent bonds and frees tropocollagen units, which are held together mainly by many hydrogen bonds acting co-operatively.\n2. Heating a tropocollagen solution melts the molecules (slide 47): the triple helix collapses abruptly into gelatin, a random coil (slide 48).',
+        'The **melting temperature** (Tm) is the temperature at which half of the helical structure is lost; for intact fibres the comparable index is the **shrinkage temperature** (Ts). The *higher* the **imino acid** (proline + hydroxyproline) content, the more stable the helix — and the Tm tracks the body temperature of the species (slide 49):',
       ],
       table: {
         columns: ['Source', 'Pro + Hyp /1000 residues', 'Ts', 'Tm', 'Body temperature'],
@@ -274,8 +274,8 @@ const lesson3: Draft = {
       title: 'Sugars on hydroxylysine',
       kind: 'mechanism',
       paragraphs: [
-        'A disaccharide of **glucose** and galactose is attached to hydroxylysine residues, added in sequence by galactosyl and glucosyl transferases. These enzymes act on hydroxylysine in nascent collagen before it becomes helical (slide 50).',
-        'The amount varies by type: tendon collagen (**type I**, fibrillar) has 6 carbohydrate units per tropocollagen molecule, lens capsule (type IV, sheetlike network) about 110 (slide 51).',
+        'A disaccharide of glucose and galactose is attached to hydroxylysine residues, added in sequence by galactosyl and glucosyl transferases. These enzymes act on hydroxylysine in nascent collagen *before* it becomes helical (slide 50).',
+        'The amount varies by type:\n- Tendon collagen (**type I**, fibrillar) has **6** carbohydrate units per tropocollagen molecule.\n- Lens capsule (**type IV**, sheetlike network) about **110** (slide 51).',
       ],
       sourceRefs: ref([50, 51, 52]),
     },
@@ -309,8 +309,8 @@ const lesson4: Draft = {
       title: 'Procollagen peptidases control fibre formation',
       kind: 'mechanism',
       paragraphs: [
-        'Collagen is secreted as procollagen, with extension peptides at both ends. **Procollagen peptidases** cut them off in the extracellular space (slide 54).',
-        'The extra peptides prevent fibres from forming too early and may guide the transport of procollagen across the cell membrane (slide 54). The C-terminal extensions also carry cysteines whose disulfide bonds first hold the three chains together and help the triple helix form (slide 34 figure).',
+        'Collagen is secreted as procollagen, with **extension peptides** at both ends. Procollagen peptidases cut them off in the **extracellular space** (slide 54).',
+        'The extra peptides:\n- Prevent fibres from forming too early.\n- May guide the transport of procollagen across the cell membrane (slide 54).\nThe **C-terminal extensions** also carry cysteines whose **disulfide bonds** first hold the three chains together and help the triple helix form (slide 34 figure).',
       ],
       sourceRefs: ref([34, 54, 55]),
     },
@@ -318,22 +318,22 @@ const lesson4: Draft = {
       title: 'From molecules to fibres',
       kind: 'structure',
       paragraphs: [
-        'Unlike globular proteins folded into compact shapes, collagen’s elongated triple helix leaves many amino acid side chains on its surface. Bonds between exposed R groups of neighbouring molecules make them aggregate into fibres (slide 53).',
-        'In a fibre, tropocollagen molecules (3000 Å) form a quarter-staggered array. Along a row they are not joined end to end: a gap of about 400 Å separates one molecule from the next, and these gaps may be nucleation sites in bone formation (slide 60).',
+        'Unlike globular proteins folded into compact shapes, collagen’s elongated triple helix leaves many amino acid side chains on its surface. Bonds between exposed R groups of neighbouring molecules make them **aggregate into fibres** (slide 53).',
+        'In a fibre, tropocollagen molecules (3000 Å) form a **quarter-staggered array**. Along a row they are *not* joined end to end: a gap of about 400 Å separates one molecule from the next, and these gaps may be **nucleation sites** in bone formation (slide 60).',
       ],
       sourceRefs: ref([53, 60]),
     },
     {
       title: 'Cross-links',
       kind: 'pathway',
-      paragraphs: ['Collagen fibres are strengthened by covalent cross-links, both within a tropocollagen molecule (intramolecular) and between molecules (intermolecular) (slides 28, 56). They are built from lysine side chains:'],
+      paragraphs: ['Collagen fibres are strengthened by covalent cross-links, both within a tropocollagen molecule (**intramolecular**) and between molecules (**intermolecular**) (slides 28, 56). They are built from lysine side chains:'],
       steps: [
         { label: 'Lysyl oxidase makes allysine', detail: 'The ε-amino group of certain lysine side chains is converted to an aldehyde.' },
         { label: 'Aldol condensation', detail: 'Two allysine aldehydes join to form an aldol cross-link.' },
         { label: 'Histidine–aldol cross-link', detail: 'A histidine side chain adds across the aldol cross-link’s C=C double bond.' },
         { label: 'Schiff base', detail: 'Its aldehyde can link to another side chain such as hydroxylysine — four side chains joined.' },
       ],
-      keyPoints: ['The extent of cross-linking varies with function and age: the Achilles tendon of mature rats is highly cross-linked; the flexible tail tendon much less so (slide 28).'],
+      keyPoints: ['The extent of cross-linking varies with function and age: the **Achilles tendon** of mature rats is highly cross-linked; the flexible **tail tendon** much less so (slide 28).'],
       sourceRefs: ref([28, 56, 57, 58, 59]),
       notes: [{ kind: 'lecturer', text: 'Lathyrism (Lesson 5) shows why cross-links matter: β-aminopropionitrile blocks the lysyl → aldehyde step, and the collagen becomes extremely fragile.' }],
     },
@@ -365,8 +365,8 @@ const lesson5: Draft = {
       title: 'Scurvy',
       kind: 'clinical',
       paragraphs: [
-        '**Scurvy** is caused by a dietary deficiency of ascorbic acid. The iron in prolyl hydroxylase is not kept reduced, so the collagen made is not properly hydroxylated and has a lower melting temperature (slide 61).',
-        'Diagnosis: no test is completely satisfactory; white cell ascorbic acid is low (slide 64).',
+        'Scurvy is caused by a dietary deficiency of ascorbic acid. The iron in prolyl hydroxylase is *not* kept reduced, so the collagen made is not properly hydroxylated and has a lower melting temperature (slide 61).',
+        '**Diagnosis**: no test is completely satisfactory; **white cell ascorbic acid** is low (slide 64).',
       ],
       table: {
         columns: ['Infants (slide 62)', 'Adults (slide 63)'],
@@ -384,23 +384,23 @@ const lesson5: Draft = {
       title: 'Ehlers-Danlos syndrome',
       kind: 'clinical',
       paragraphs: [
-        'A group of rare hereditary disorders in which collagen synthesis is impaired; many are poorly characterised. Known defects (slide 65): defective type III collagen synthesis, deficiency of procollagen peptidases, defective hydroxylation of lysine, deficiency of lysyl oxidase, and uncharacterised lesions.',
-        'Features (slide 66): hyperextensible **joints**, excessive stretching of skin, ready bruising and easy tearing of skin, and short stature.',
-        'Slide 67’s gel of skin (type I) collagen: normal collagen shows only α1 and α2 chains, but in **Ehlers-Danlos** syndrome type VII pro-α1 and pro-α2 chains appear too — the propeptides have not been removed.',
+        'A group of rare **hereditary disorders** in which collagen synthesis is impaired; many are poorly characterised. Known defects (slide 65):\n- Defective type III collagen synthesis.\n- Deficiency of procollagen peptidases.\n- Defective hydroxylation of lysine.\n- Deficiency of lysyl oxidase.\n- Uncharacterised lesions.',
+        'Features (slide 66):\n- Hyperextensible joints.\n- Excessive **stretching of skin**.\n- Ready bruising and easy tearing of skin.\n- **Short stature**.',
+        'Slide 67’s gel of skin (type I) collagen: normal collagen shows *only* α1 and α2 chains, but in Ehlers-Danlos syndrome type VII pro-α1 and pro-α2 chains appear too — the **propeptides** have not been removed.',
       ],
       sourceRefs: ref([65, 66, 67]),
     },
     {
       title: 'Dermatoparaxis',
       kind: 'clinical',
-      paragraphs: ['A genetically transmitted recessive disease of **cattle** caused by the absence of a procollagen peptidase. Affected animals have very fragile skin with disorganised collagen bundles, and the amino-terminal propeptides are retained (slide 68).'],
+      paragraphs: ['A genetically transmitted recessive disease of cattle caused by the absence of a procollagen peptidase. Affected animals have very **fragile skin** with disorganised collagen bundles, and the **amino-terminal propeptides** are retained (slide 68).'],
       sourceRefs: ref([68]),
     },
     {
       title: 'Lathyrism',
       kind: 'clinical',
       paragraphs: [
-        'Animals that eat seeds of the sweet pea make extremely fragile collagen. The toxic agent, **β-aminopropionitrile**, inhibits the conversion of lysyl side chains into aldehydes — so cross-links cannot form (slides 69–70; slide 28).',
+        'Animals that eat seeds of the sweet pea make extremely **fragile collagen**. The toxic agent, β-aminopropionitrile, inhibits the conversion of lysyl side chains into aldehydes — so cross-links cannot form (slides 69–70; slide 28).',
       ],
       sourceRefs: ref([28, 69, 70]),
       notes: [{ kind: 'check', text: 'Slide 69 also describes lathyrism as “acute spastic paralysis in lathyrus pea eaters with no satisfactory treatment”, but the deck doesn’t explain how this relates to the collagen defect. Ask your lecturer — not quizzed.' }],
@@ -409,9 +409,9 @@ const lesson5: Draft = {
       title: 'Osteogenesis imperfecta',
       kind: 'clinical',
       paragraphs: [
-        'Defective **type I** collagen: brittle bones, multiple fractures and skeletal deformities. Mutation of a single glycine can be lethal. Both a normal and a mutant allele for the α1 chain of type I collagen are found (slide 71).',
-        'In one case residue 988 changes from **glycine** to cysteine. This disrupts the triple helix near its carboxyl end, exposing it to excessive hydroxylation and glycosylation; the abnormal collagen is partly unfolded at body temperature and cannot form ordered fibrils (slide 72).',
-        'A single nucleotide change in a genome of 3 × 10⁹ base pairs causes a fatal disorder. The mutant allele is **dominant** because its aberrant chain is built into the triple helix and spoils it. Had the mutant allele produced a completely unusable α1 chain, the collagen made would be normal, just less of it (slide 73).',
+        'Defective **type I** collagen:\n- **Brittle bones**.\n- Multiple fractures.\n- Skeletal deformities.\nMutation of a single glycine can be **lethal**. Both a normal and a **mutant allele** for the α1 chain of type I collagen are found (slide 71).',
+        'In one case residue 988 changes from glycine to cysteine. This disrupts the triple helix near its **carboxyl end**, exposing it to excessive hydroxylation and glycosylation; the abnormal collagen is **partly unfolded** at body temperature and cannot form ordered fibrils (slide 72).',
+        'A **single nucleotide** change in a genome of **3 × 10⁹** base pairs causes a fatal disorder. The mutant allele is dominant because its aberrant chain is **built into the triple helix** and spoils it. Had the mutant allele produced a completely unusable α1 chain, the collagen made would be normal, just *less* of it (slide 73).',
       ],
       sourceRefs: ref([71, 72, 73]),
     },
@@ -443,9 +443,9 @@ const lesson6: Draft = {
       title: 'Where elastin is and what it does',
       kind: 'overview',
       paragraphs: [
-        '**Elastin** is found in most connective tissues together with collagen and polysaccharides. It is the major component of elastic fibres, which can stretch to several times their length and then rapidly return to their original size and shape when tension is released (slide 74).',
-        'There is a lot of elastin in blood vessel walls — especially the arch of the aorta near the heart — and in ligaments; there is relatively little in skin, tendon and loose connective tissue (slide 75).',
-        'In the **network**, cross-links join single elastin molecules, and each molecule expands and contracts like a coil as the fibre stretches and relaxes (slide 6).',
+        'Elastin is found in most connective tissues together with collagen and **polysaccharides**. It is the major component of elastic fibres, which can stretch to several times their length and then rapidly return to their original size and shape when tension is released (slide 74).',
+        'There is a lot of elastin in **blood vessel walls** — especially the **arch of the aorta** near the heart — and in ligaments; there is relatively *little* in skin, tendon and loose connective tissue (slide 75).',
+        'In the network, cross-links join single elastin molecules, and each molecule expands and contracts like a **coil** as the fibre stretches and relaxes (slide 6).',
       ],
       sourceRefs: ref([6, 74, 75]),
       notes: [{ kind: 'lecturer', text: 'The deck labels the elastin section “Appendix 1”.' }],
@@ -470,8 +470,8 @@ const lesson6: Draft = {
       title: 'Cross-links in elastin',
       kind: 'structure',
       paragraphs: [
-        'A repeating sequence in elastin is Lys-Ala-Ala-Lys or Lys-Ala-Ala-Ala-Lys, which places lysines for cross-linking (slide 78).',
-        'The regions between cross-links are rich in glycine, proline and valine. The cross-links may help elastic fibres return to their original size and shape after stretching (slide 79).',
+        'A repeating sequence in elastin is **Lys-Ala-Ala-Lys** or **Lys-Ala-Ala-Ala-Lys**, which places lysines for cross-linking (slide 78).',
+        'The regions between cross-links are rich in glycine, proline and valine. The cross-links may help elastic fibres **return to their original size and shape** after stretching (slide 79).',
       ],
       table: {
         columns: ['Cross-link', 'Found in', 'Made from'],

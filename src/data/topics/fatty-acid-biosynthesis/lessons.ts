@@ -44,16 +44,16 @@ const lesson1: Draft = {
     {
       title: 'Where this topic starts',
       paragraphs: [
-        '**β-Oxidation** is the pathway that breaks fatty acids down. It removes the chain two carbons at a time, and each two-carbon piece leaves as **acetyl-CoA**.',
-        '**Fatty acid biosynthesis** runs in the opposite direction: it starts from **acetyl-CoA** and builds a fatty acid up, two carbons at a time.',
-        'So **acetyl-CoA** is the link between the two pathways — the product of one and the starting material of the other. The two pathways use similar chemistry, but as the next lessons show, synthesis is *not* simply **β-oxidation** run backwards.',
+        'β-Oxidation is the pathway that breaks fatty acids down. It removes the chain two carbons at a time, and each two-carbon piece leaves as acetyl-CoA.',
+        '**Fatty acid biosynthesis** runs in the opposite direction: it starts from acetyl-CoA and builds a fatty acid up, two carbons at a time.',
+        'So acetyl-CoA is the **link** between the two pathways — the product of one and the starting material of the other. The two pathways use similar chemistry, but as the next lessons show, synthesis is *not* simply β-oxidation run backwards.',
       ],
       sourceRefs: [...ref([2]), ...leh(638)],
     },
     {
       title: 'Enzyme names tell you the job',
       paragraphs: [
-        'Most enzyme names are built from what the enzyme acts on plus the type of reaction, ending in “-ase”. If you know the reaction words, you can predict what an unfamiliar enzyme does. The lecture reminds you of these reaction types:',
+        'Most enzyme names are built from what the enzyme **acts on** plus the **type of reaction**, ending in “-ase”. If you know the reaction words, you can predict what an unfamiliar enzyme does. The lecture reminds you of these reaction types:',
       ],
       terms: [
         { term: 'Kinase', meaning: 'A type of transferase that transfers a phosphate group.' },
@@ -66,8 +66,8 @@ const lesson1: Draft = {
     {
       title: 'Synthase or synthetase?',
       paragraphs: [
-        'These two names look almost identical, and both kinds of enzyme form chemical bonds to build a new molecule. The difference is energy.',
-        '==By definition, a **synthetase** must cleave (hydrolyse) ATP in order to work. A synthase does *not* need energy from ATP hydrolysis.==',
+        'These two names look almost identical, and both kinds of enzyme form **chemical bonds** to build a new molecule. The difference is energy.',
+        'By definition, a synthetase must cleave (**hydrolyse**) ATP in order to work. A synthase does *not* need energy from ATP hydrolysis.',
       ],
       table: {
         columns: ['', 'Synthase', 'Synthetase'],
@@ -91,13 +91,13 @@ const lesson1: Draft = {
     {
       title: 'Hydratase or dehydratase?',
       paragraphs: [
-        'You will meet both in this topic, and they do opposite jobs:',
+        'You will meet both in this topic, and they do **opposite jobs**:',
       ],
       terms: [
         { term: 'Hydratase', meaning: 'ADDS water across a C=C double bond, giving an –OH group. Example: enoyl-CoA hydratase in β-oxidation (Lesson 6).' },
         { term: 'Dehydratase', meaning: 'REMOVES water, creating a C=C double bond. Example: β-hydroxyacyl-ACP dehydratase in fatty acid synthesis (Lesson 5).' },
       ],
-      keyPoints: ['“De-” means removal: **dehydratase** removes water, dehydrogenase removes hydrogen.'],
+      keyPoints: ['“De-” means removal: dehydratase removes water, dehydrogenase removes hydrogen.'],
       sourceRefs: [...ref([2, 8, 10], [6]), ...leh(613, 638, 791)],
       notes: [
         {
@@ -109,7 +109,7 @@ const lesson1: Draft = {
     {
       title: 'Reading the enzyme names in this topic',
       paragraphs: [
-        'Every enzyme in this topic follows the same naming logic. Learn the reaction word and you know the job:',
+        'Every enzyme in this topic follows the same naming logic. Learn the **reaction word** and you know the job:',
       ],
       terms: [
         { term: 'Carboxylase', meaning: 'Adds a carboxyl group (CO₂). Acetyl-CoA carboxylase turns acetyl-CoA into malonyl-CoA.' },
@@ -151,8 +151,8 @@ const lesson2: Draft = {
     {
       title: 'An anabolic pathway of the fed state',
       paragraphs: [
-        '**Fatty acid biosynthesis** is an anabolic pathway: it builds a larger molecule from smaller ones, and that costs energy and reducing power.',
-        'It takes place in the cytosol, and it runs under fed conditions — after a meal, when the body has more fuel than it needs right now and can store the extra as fat.',
+        '**Fatty acid biosynthesis** is an anabolic pathway: it builds a larger molecule from smaller ones, and that costs **energy** and **reducing power**.',
+        'It takes place in the cytosol, and it runs under **fed conditions** — after a meal, when the body has more fuel than it needs right now and can store the extra as fat.',
       ],
       steps: [
         { label: 'Glucose is taken up by the liver', detail: 'After a meal (fed conditions).' },
@@ -170,7 +170,7 @@ const lesson2: Draft = {
     {
       title: 'Is synthesis just β-oxidation in reverse?',
       paragraphs: [
-        '**β-Oxidation** removes two carbons at a time. Running it backwards would add two carbons at a time — so it is natural to ask whether synthesis is simply β-oxidation in reverse. The lecture’s answer is: *not* quite. Two reactions make the synthesis pathway possible:',
+        'β-Oxidation removes two carbons at a time. Running it backwards would add two carbons at a time — so it is natural to ask whether synthesis is simply β-oxidation in reverse. The lecture’s answer is: *not* quite. **Two reactions** make the synthesis pathway possible:',
       ],
       table: {
         columns: ['Change', 'What it does'],
@@ -200,8 +200,8 @@ const lesson2: Draft = {
         { label: 'Reduction', detail: 'The double bond is reduced, using NADPH, giving a saturated chain (Lesson 5).' },
       ],
       keyPoints: [
-        'Each pass round the cycle adds two carbons.',
-        '==The cycle continues until palmitoyl-**ACP** — a 16-carbon chain — is formed. It is then released as **palmitate**.==',
+        'Each pass round the cycle adds **two carbons**.',
+        'The cycle continues until palmitoyl-**ACP** — a **16-carbon** chain — is formed. It is then released as palmitate.',
       ],
       sourceRefs: [...ref([4]), ...leh(788)],
     },
@@ -232,7 +232,7 @@ const lesson3: Draft = {
     {
       title: 'The first step',
       paragraphs: [
-        'Before any chain can be built, acetyl-CoA must be “activated”. The first step in **fatty acid biosynthesis** does this by adding a carbon dioxide to acetyl-CoA. The enzyme is **acetyl-CoA carboxylase** — a carboxylase adds a carboxyl group.',
+        'Before any chain can be built, acetyl-CoA must be “activated”. The first step in **fatty acid biosynthesis** does this by adding a carbon dioxide to acetyl-CoA. The enzyme is acetyl-CoA carboxylase — a carboxylase adds a carboxyl group.',
       ],
       steps: [
         { label: 'Acetyl-CoA + CO₂', detail: 'The starting materials: a two-carbon acetyl group on coenzyme A, plus carbon dioxide.' },
@@ -255,8 +255,8 @@ const lesson3: Draft = {
       title: 'Behind the reaction',
       origin: 'textbook',
       paragraphs: [
-        '**Acetyl-CoA carboxylase** carries a biotin group. In the first half of the reaction, CO₂ (from bicarbonate) is attached to biotin, using the energy of ATP. In the second half, biotin hands the CO₂ on to acetyl-CoA, giving **malonyl-CoA**. The reaction is irreversible.',
-        '==This is where **fatty acid synthesis** spends its ATP: one ATP for every **malonyl-CoA** made.==',
+        '**Acetyl-CoA carboxylase** carries a biotin group. In the first half of the reaction, **CO₂** (from bicarbonate) is attached to biotin, using the energy of ATP. In the second half, biotin hands the CO₂ on to acetyl-CoA, giving malonyl-CoA. The reaction is **irreversible**.',
+        'This is where **fatty acid synthesis** spends its ATP: one ATP for every malonyl-CoA made.',
       ],
       sourceRefs: leh(787, 793),
     },
@@ -264,7 +264,7 @@ const lesson3: Draft = {
       title: 'Why add CO₂ at all?',
       paragraphs: [
         'The added carbon dioxide is *not* kept. When the **malonyl** group is later joined to the growing chain (Lesson 4), that CO₂ leaves again — and the electrons from its bond attack the acyl group, driving the joining (**condensation**) reaction.',
-        'So the cell carboxylates now in order to decarboxylate later: the CO₂ is a temporary “handle” that pays for making the new carbon–carbon bond.',
+        'So the cell **carboxylates** now in order to **decarboxylate** later: the CO₂ is a temporary “handle” that pays for making the new carbon–carbon bond.',
       ],
       steps: [
         { label: 'Carboxylation', detail: 'Acetyl-CoA carboxylase adds CO₂ → malonyl-CoA.' },
@@ -306,7 +306,7 @@ const lesson4: Draft = {
     {
       title: 'One complex, two carriers',
       paragraphs: [
-        'All the chain-building reactions happen on one large enzyme complex, the **fatty acid synthase**. The growing chain never floats free: it stays attached to the complex the whole time. The lecture describes two carriers on the complex:',
+        'All the chain-building reactions happen on one large enzyme complex, the **fatty acid synthase**. The growing chain *never* floats free: it stays attached to the complex the whole time. The lecture describes **two carriers** on the complex:',
       ],
       table: {
         columns: ['', 'ACP₁', 'ACP₂'],
@@ -331,15 +331,15 @@ const lesson4: Draft = {
     {
       title: 'Loading the carriers',
       paragraphs: [
-        '==Before chain building can start, both carriers must be “charged”. Each loading enzyme is a transacylase: it moves a group off coenzyme A and onto the synthase.==',
+        'Before chain building can start, both carriers must be “**charged**”. Each loading enzyme is a **transacylase**: it moves a group off coenzyme A and onto the synthase.',
       ],
       steps: [
         { label: 'Acetyl group loaded onto ACP₁', detail: 'Acetyl-CoA:ACP transacylase moves an acetyl group from coenzyme A to the cysteinyl-S on ACP₁.' },
         { label: 'Malonyl group loaded onto ACP₂', detail: 'Malonyl-CoA:ACP transacylase moves a malonyl group from coenzyme A to the pantetheinyl-S of ACP₂.' },
       ],
       keyPoints: [
-        'Acetyl → ACP₁ (cysteinyl-S). **Malonyl** → ACP₂ (pantetheinyl-S).',
-        'The lecture diagram shows the acetyl group passing via **ACP** to the KSase (the synthase), freeing ACP for **malonyl**.',
+        '**Acetyl** → ACP₁ (cysteinyl-S). **Malonyl** → ACP₂ (pantetheinyl-S).',
+        'The lecture diagram shows the acetyl group passing via **ACP** to the **KSase** (the synthase), freeing ACP for malonyl.',
       ],
       sourceRefs: [...ref([7, 8], [4, 6]), ...leh(790)],
     },
@@ -365,7 +365,7 @@ const lesson4: Draft = {
       keyPoints: [
         'Enzyme: ketoacyl-**ACP** synthase.',
         'Each **condensation** adds two carbons to the chain.',
-        'The β-ketoacyl group is now ready to go through the reverse of the reactions of **β-oxidation** (Lesson 5).',
+        'The β-ketoacyl group is now ready to go through the *reverse* of the reactions of β-oxidation (Lesson 5).',
       ],
       sourceRefs: [...ref([7, 8], [4, 6]), ...leh(791)],
     },
@@ -396,14 +396,14 @@ const lesson5: Draft = {
     {
       title: 'Why three more steps?',
       paragraphs: [
-        '**Condensation** leaves a keto group (C=O) on the β-carbon of the chain. A finished, saturated fatty acid has no keto group — just –CH₂– units. Three steps remove it:\n1. reduce\n2. dehydrate\n3. reduce.',
-        'The lecture calls this a “reversal of **β-oxidation**”: these three steps are the reverse of three β-oxidation reactions (compared in Lesson 6).',
+        '**Condensation** leaves a **keto group** (C=O) on the β-carbon of the chain. A finished, saturated fatty acid has *no* keto group — just –CH₂– units. Three steps remove it:\n1. reduce\n2. dehydrate\n3. reduce.',
+        'The lecture calls this a “**reversal of β-oxidation**”: these three steps are the reverse of three β-oxidation reactions (compared in Lesson 6).',
       ],
       sourceRefs: [...ref([7, 9], [4, 5]), ...leh(788)],
     },
     {
       title: 'The three steps (first round)',
-      paragraphs: ['==Named as in the lecture’s pathway diagram, following the first round:=='],
+      paragraphs: ['Named as in the lecture’s **pathway diagram**, following the **first round**:'],
       steps: [
         { label: 'Reduction — β-ketoacyl-ACP reductase (KR)', detail: 'The keto group is reduced to an alcohol, using NADPH. Acetoacetyl-ACP → D-β-hydroxybutyryl-ACP.' },
         { label: 'Dehydration — β-hydroxyacyl-ACP dehydratase (DH)', detail: 'Water is removed, forming a trans double bond (an enoyl group). D-β-Hydroxybutyryl-ACP → crotonyl-ACP (trans-Δ²-butenoyl-ACP).' },
@@ -428,7 +428,7 @@ const lesson5: Draft = {
     {
       title: 'Reset and repeat',
       paragraphs: [
-        'After the second reduction, the chain is saturated and sits on **ACP₂**. To grow it again, the cycle resets:',
+        'After the second reduction, the chain is **saturated** and sits on ACP₂. To grow it again, the cycle **resets**:',
       ],
       steps: [
         { label: 'Transfer back to ACP₁', detail: 'ACP-acyltransferase moves the acyl group from the pantetheinyl-S of ACP₂ to the cysteinyl-S on ACP₁.' },
@@ -440,8 +440,8 @@ const lesson5: Draft = {
     {
       title: 'Releasing palmitate',
       paragraphs: [
-        'Slide 12 summarises the cycle using the complex’s activity names: after each round of chain building, the β-keto group is fully saturated by the ketoreductase (KR), dehydratase (DH) and enoyl reductase (ER), acting in sequence. The growing chain is carried between these active sites while attached to the phosphopantetheine prosthetic group of the **acyl carrier protein** (**ACP**).',
-        'When the chain reaches 16 carbons, a thioesterase (TE) releases it. In animal cells, palmitoyl-**ACP** is hydrolysed to free **palmitate** and ACP-SH. The lecture diagram adds that in E. coli, palmitoyl-ACP goes on to triacylglycerol and phospholipid synthesis.',
+        'Slide 12 summarises the cycle using the complex’s activity names: after each round of chain building, the β-keto group is fully saturated by the ketoreductase (KR), dehydratase (DH) and enoyl reductase (ER), acting in sequence. The growing chain is carried between these active sites while attached to the **phosphopantetheine** prosthetic group of the acyl carrier protein (**ACP**).',
+        'When the chain reaches 16 carbons, a thioesterase (TE) releases it. In animal cells, palmitoyl-**ACP** is **hydrolysed** to free palmitate and ACP-SH. The lecture diagram adds that in *E. coli*, palmitoyl-ACP goes on to **triacylglycerol** and **phospholipid** synthesis.',
       ],
       terms: [
         { term: 'KR', meaning: 'Ketoreductase — reduces the β-keto group.' },
@@ -464,7 +464,7 @@ const lesson5: Draft = {
     {
       title: 'Counting cycles and NADPH',
       paragraphs: [
-        'The lecture diagram works through one full cycle (acetyl → butyryl-**ACP**, C4) and then shows “6 cycles” more to palmitoyl-ACP (C16). That is 7 cycles in total. Each cycle uses two **NADPH** — one for each reduction.',
+        'The lecture diagram works through one full cycle (acetyl → butyryl-**ACP**, C4) and then shows “6 cycles” more to palmitoyl-ACP (C16). That is **7 cycles** in total. Each cycle uses **two NADPH** — one for each reduction.',
       ],
       table: {
         columns: ['To make one palmitate', ''],
@@ -515,7 +515,7 @@ const lesson6: Draft = {
   chunks: [
     {
       title: 'β-Oxidation in four reactions',
-      paragraphs: ['==The lecture recaps **β-oxidation** (slide 10). Each round shortens the chain by two carbons:=='],
+      paragraphs: ['The lecture recaps β-oxidation (slide 10). Each round shortens the chain by **two carbons**:'],
       steps: [
         { label: 'Acyl-CoA dehydrogenase', detail: 'Fatty acyl-CoA → 2-trans-enoyl-CoA. FAD is reduced to FADH₂. A double bond is made.' },
         { label: 'Enoyl-CoA hydratase', detail: 'Water is added across the double bond → L-3-hydroxyacyl-CoA.' },
@@ -533,7 +533,7 @@ const lesson6: Draft = {
     {
       title: 'One pathway undoes the other',
       paragraphs: [
-        'Put the reactions side by side. Reading synthesis from the bottom up, each step reverses a **β-oxidation** step — *but* with a different enzyme and a different cofactor:',
+        'Put the reactions side by side. Reading synthesis from the bottom up, each step **reverses** a **β-oxidation** step — *but* with a different enzyme and a **different cofactor**:',
       ],
       table: {
         columns: ['β-Oxidation (breaks down)', 'Synthesis (builds up)'],
@@ -570,7 +570,7 @@ const lesson6: Draft = {
     {
       title: 'Why NADPH?',
       paragraphs: [
-        'The lecture’s reason: **NADPH** is substituted as a more powerful reducing agent than FADH₂. Synthesis needs to push electrons INTO the chain (two reductions per cycle), so it uses a strong electron donor.',
+        'The lecture’s reason: NADPH is substituted as a **more powerful reducing agent** than FADH₂. Synthesis needs to push electrons INTO the chain (**two reductions** per cycle), so it uses a strong electron donor.',
       ],
       sourceRefs: [...ref([5, 9], [2, 5]), ...leh(794)],
       notes: [
@@ -583,7 +583,7 @@ const lesson6: Draft = {
     {
       title: 'So — a reversal of β-oxidation?',
       paragraphs: [
-        'Partly. The reduction → dehydration → reduction steps of synthesis are the reverse of three **β-oxidation** steps, as the lecture diagram points out. But activation to malonyl, NADPH, **ACP** and the cytosolic location make synthesis a separate pathway — *not* β-oxidation simply run backwards.',
+        'Partly. The reduction → dehydration → reduction steps of synthesis are the reverse of three **β-oxidation** steps, as the lecture diagram points out. But **activation to malonyl**, NADPH, ACP and the **cytosolic location** make synthesis a separate pathway — *not* β-oxidation simply run backwards.',
       ],
       sourceRefs: [...ref([5, 8], [2, 6]), ...leh(787)],
     },
@@ -616,11 +616,11 @@ const lesson7: Draft = {
     {
       title: 'Palmitate is the synthase’s product',
       paragraphs: [
-        'The **fatty acid synthase** complex releases its chain at 16 carbons, so its product is **palmitate**. The lecture asks: where do all the other fatty acids come from?',
+        'The fatty acid synthase complex releases its chain at 16 carbons, so its product is palmitate. The lecture asks: where do all the other fatty acids come from?',
       ],
       keyPoints: [
-        'Shorter than **palmitate**: palmitate can be shortened by **β-oxidation**.',
-        'Longer than **palmitate**: separate fatty acid **elongation** systems add more carbons.',
+        'Shorter than palmitate: palmitate can be shortened by β-oxidation.',
+        'Longer than palmitate: separate fatty acid **elongation** systems add more carbons.',
       ],
       sourceRefs: [...ref([13], [10]), ...leh(797)],
       notes: [
@@ -633,7 +633,7 @@ const lesson7: Draft = {
     {
       title: 'Elongation on the endoplasmic reticulum',
       paragraphs: [
-        '==For longer fatty acids, the main system is the fatty acid **elongation** system on the endoplasmic reticulum (ER).==',
+        'For longer fatty acids, the main system is the fatty acid **elongation** system on the endoplasmic reticulum (ER).',
       ],
       steps: [
         { label: 'Activate', detail: 'Palmitate is first activated to palmitoyl-CoA.' },
@@ -660,7 +660,7 @@ const lesson7: Draft = {
     {
       title: 'Why longer fatty acids are mostly unsaturated',
       paragraphs: [
-        'The ER enzymes prefer chains of C16 or less, so long saturated chains are poor substrates. **Unsaturated** chains are different: the kink of a cis double bond makes them effectively shorter, so longer unsaturated fatty acids still bind.',
+        'The ER enzymes prefer chains of **C16** or less, so long saturated chains are poor substrates. Unsaturated chains are different: the kink of a **cis double bond** makes them effectively shorter, so longer unsaturated fatty acids still bind.',
         'As a result, unsaturated fatty acids of 20, 22 and 24 carbons are also made — and most longer fatty acids are polyunsaturated.',
       ],
       steps: [
@@ -679,9 +679,9 @@ const lesson7: Draft = {
     {
       title: 'Essential omega-3 and omega-6 fatty acids',
       paragraphs: [
-        'The **omega** (or **n−**) family name counts from the methyl end of a fatty acid to its first double bond. Mammalian cells cannot introduce the double bonds needed to make the parent omega-3 and omega-6 fatty acids, so these must come from the diet.',
-        'The two essential parent fatty acids are **α-linolenic acid** (18:3, omega-3) and **linoleic acid** (18:2, omega-6). The body can elongate and add further double bonds to them: α-linolenic acid can give rise to the longer omega-3 fatty acids EPA and DHA, while linoleic acid is a precursor of the omega-6 fatty acid arachidonic acid. The omega-3 and omega-6 families are separate pathways; one cannot replace the other.',
-        'These long-chain products also enter membrane lipids and act as precursors for signalling molecules. Arachidonic acid, for example, is used to make eicosanoids.',
+        'The **omega** (or **n−**) family name counts from the methyl end of a fatty acid to its first double bond. Mammalian cells cannot introduce the double bonds needed to make the parent omega-3 and omega-6 fatty acids, so these must come from the **diet**.',
+        'The two **essential** parent fatty acids are:\n- α-Linolenic acid (18:3, omega-3).\n- Linoleic acid (18:2, omega-6).\nThe body can elongate and add further double bonds to them: α-linolenic acid can give rise to the longer omega-3 fatty acids EPA and DHA, while linoleic acid is a precursor of the omega-6 fatty acid arachidonic acid. The omega-3 and omega-6 families are **separate pathways**; one cannot replace the other.',
+        'These long-chain products also enter **membrane lipids** and act as precursors for **signalling molecules**. Arachidonic acid, for example, is used to make **eicosanoids**.',
       ],
       table: {
         columns: ['Family', 'Essential dietary parent', 'Longer products'],
@@ -701,7 +701,7 @@ const lesson7: Draft = {
     {
       title: 'A second system in the mitochondria',
       paragraphs: [
-        'Another **elongation** system exists in the mitosol (mitochondrial matrix), probably to provide long fatty acids for mitochondrial structure.',
+        'Another **elongation** system exists in the **mitosol** (mitochondrial matrix), probably to provide long fatty acids for **mitochondrial structure**.',
         'It uses most of the same activities as **β-oxidation** — *but* an **NADPH**-dependent enoyl-CoA reductase replaces the FAD-dependent dehydrogenase.',
       ],
       sourceRefs: [...ref([14], [11]), ...leh(797)],
@@ -709,8 +709,8 @@ const lesson7: Draft = {
     {
       title: 'ER elongation chart (added to deck B)',
       paragraphs: [
-        'Deck B adds a pathway chart titled “Fatty acids elongation in the endoplasmic reticulum”. It shows long-chain fatty acids activated to acyl-CoA (ATP + CoA → AMP + PPi), **condensation** with **malonyl-CoA**, and the reduction–dehydration–reduction steps.',
-        'It also shows stearoyl-CoA desaturated to oleoyl-CoA by stearoyl-CoA desaturase (with cytochrome b5, cytochrome b5 reductase, O₂ and **NADPH**), and branches to sphingomyelin/ceramide metabolism and protein acylation.',
+        'Deck B adds a pathway chart titled “Fatty acids elongation in the endoplasmic reticulum”. It shows long-chain fatty acids activated to acyl-CoA (ATP + CoA → AMP + PPi), **condensation** with malonyl-CoA, and the **reduction–dehydration–reduction** steps.',
+        'It also shows stearoyl-CoA desaturated to oleoyl-CoA by stearoyl-CoA desaturase (with cytochrome b5, cytochrome b5 reductase, O₂ and **NADPH**), and branches to **sphingomyelin/ceramide** metabolism and **protein acylation**.',
       ],
       sourceRefs: ref([], [8]),
       notes: [
@@ -749,8 +749,8 @@ const lesson8: Draft = {
     {
       title: 'The problem',
       paragraphs: [
-        'All the reactions of **fatty acid synthesis** take place in the cytosol. *But* **acetyl-CoA** is made in the mitochondria, and it can’t cross the inner mitochondrial membrane.',
-        'The solution is the Pyruvate–Malate Cycle (also called the Citrate–Pyruvate Cycle). It takes acetyl groups to the cytosol while also providing a source of **NADPH** from NADH — and so couples **fatty acid synthesis** to glycolysis.',
+        'All the reactions of **fatty acid synthesis** take place in the cytosol. *But* acetyl-CoA is made in the mitochondria, and it can’t cross the inner mitochondrial membrane.',
+        'The solution is the Pyruvate–Malate Cycle (also called the Citrate–Pyruvate Cycle). It takes acetyl groups to the cytosol while also providing a source of NADPH from NADH — and so couples fatty acid synthesis to glycolysis.',
       ],
       sourceRefs: [...ref([15], [12]), ...leh(795)],
       notes: [
@@ -763,7 +763,7 @@ const lesson8: Draft = {
     {
       title: 'Around the cycle',
       figure: 'fatty-acid-biosynthesis:pyruvate-malate-cycle',
-      paragraphs: ['Following the slides and the lecture’s pathway diagram (slide 17), starting with glucose:'],
+      paragraphs: ['Following the slides and the lecture’s **pathway diagram** (slide 17), starting with glucose:'],
       steps: [
         { label: 'Cytosol: glucose → pyruvate', detail: 'Glycolysis. Pyruvate enters the mitochondria.' },
         { label: 'Mitochondria: make citrate', detail: 'Pyruvate DH complex turns pyruvate into acetyl-CoA. Citrate synthase joins acetyl-CoA to oxaloacetate, making citrate.' },
@@ -799,8 +799,8 @@ const lesson8: Draft = {
     {
       title: 'Turning NADH into NADPH',
       paragraphs: [
-        'Follow the electrons in the cytosol: malate dehydrogenase uses NADH to make malate, and malic enzyme then takes electrons from malate to make **NADPH**. The net effect is that reducing power from NADH ends up as NADPH — exactly what the two reduction steps of synthesis need.',
-        'This is what the lecture means by “providing a source of **NADPH** from NADH”.',
+        'Follow the electrons in the cytosol: malate dehydrogenase uses NADH to make malate, and malic enzyme then takes electrons from malate to make NADPH. The net effect is that **reducing power** from NADH ends up as NADPH — exactly what the **two reduction steps** of synthesis need.',
+        'This is what the lecture means by “providing a source of NADPH from NADH”.',
       ],
       sourceRefs: [...ref([15, 16, 17], [12, 13, 14]), ...leh(794, 795)],
       notes: [
@@ -813,10 +813,10 @@ const lesson8: Draft = {
     {
       title: 'Why it matters',
       keyPoints: [
-        '==Delivers acetyl groups (as **citrate**) to the cytosol, where synthesis happens.==',
-        'Provides **NADPH** (via malic enzyme) for the two reduction steps.',
-        'Couples **fatty acid synthesis** to glycolysis: glucose → pyruvate feeds the cycle.',
-        'Costs ATP: **citrate** cleavage, and pyruvate carboxylase.',
+        'Delivers **acetyl groups** (as citrate) to the cytosol, where synthesis happens.',
+        'Provides NADPH (via malic enzyme) for the two reduction steps.',
+        'Couples **fatty acid synthesis** to **glycolysis**: glucose → pyruvate feeds the cycle.',
+        'Costs **ATP**: citrate cleavage, and pyruvate carboxylase.',
       ],
       sourceRefs: [...ref([15, 16, 17], [12, 13, 14])],
     },

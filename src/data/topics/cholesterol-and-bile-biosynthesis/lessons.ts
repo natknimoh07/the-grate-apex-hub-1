@@ -34,8 +34,8 @@ const lesson1: Draft = {
       title: 'Where this topic goes',
       kind: 'overview',
       paragraphs: [
-        'The lecture groups **bile salts**, lipoproteins and **cholesterol** together. Cholesterol is made in the body from acetyl-CoA: synthesis starts with the mevalonate pathway, where two molecules of acetyl-CoA condense to form acetoacetyl-CoA.',
-        'This topic follows that pathway all the way to **cholesterol** (Lessons 2–3), then how cells regulate it (Lesson 4), and finally how the liver turns cholesterol into **bile acids** (Lesson 5). First: the molecule itself, and its raw materials.',
+        'The lecture groups **bile salts**, lipoproteins and cholesterol together. Cholesterol is made in the body from **acetyl-CoA**: synthesis starts with the **mevalonate pathway**, where two molecules of acetyl-CoA condense to form acetoacetyl-CoA.',
+        'This topic follows:\n1. That pathway all the way to cholesterol (Lessons 2–3).\n2. Then how cells regulate it (Lesson 4).\n3. Finally how the liver turns cholesterol into bile acids (Lesson 5).\nFirst: the molecule itself, and its raw materials.',
       ],
       sourceRefs: ref([2, 3]),
     },
@@ -44,14 +44,14 @@ const lesson1: Draft = {
       figure: 'cholesterol-and-bile-biosynthesis:cholesterol-structure',
       kind: 'structure',
       paragraphs: [
-        'The four-ring nucleus of **cholesterol** is the cyclopentanoperhydrophenanthrene ring. The structure on slide 4 shows three six-membered rings (A, B and C) fused to one five-membered ring (D).',
+        'The four-ring nucleus of cholesterol is the cyclopentanoperhydrophenanthrene ring. The structure on slide 4 shows three six-membered rings (A, B and C) fused to one five-membered ring (D).',
         'The lecture stresses that this is *NOT* a **benzene ring** — animals cannot synthesise a benzene ring.',
       ],
       terms: [
         { term: 'Cyclopentanoperhydrophenanthrene', meaning: 'The four-ring steroid nucleus of cholesterol: three six-membered rings and one five-membered ring, fused together.' },
         { term: 'Benzene ring', meaning: 'Not part of cholesterol — animals cannot make one.' },
       ],
-      keyPoints: ['==**Cholesterol**’s nucleus = cyclopentanoperhydrophenanthrene (rings A–D), *not* benzene.=='],
+      keyPoints: ['**Cholesterol**’s nucleus = cyclopentanoperhydrophenanthrene (rings A–D), *not* benzene.'],
       sourceRefs: [...ref([3, 4]), ...leh(820)],
       notes: [
         {
@@ -63,14 +63,14 @@ const lesson1: Draft = {
     {
       title: 'Landmarks on the molecule',
       kind: 'structure',
-      paragraphs: ['Slide 4 labels the parts you need to recognise on any **cholesterol** structure:'],
+      paragraphs: ['Slide 4 labels the parts you need to recognise on any cholesterol structure:'],
       terms: [
         { term: 'Ring A', meaning: 'Carries the hydroxyl group (HO–) on carbon 3.' },
         { term: 'Ring B', meaning: 'Has the double bond between carbons 5 and 6.' },
         { term: 'Ring C', meaning: 'A six-membered ring between B and D.' },
         { term: 'Ring D', meaning: 'The five-membered ring; the branched hydrocarbon side chain is attached at carbon 17.' },
       ],
-      keyPoints: ['–OH at C-3 · double bond C-5=C-6 · side chain at C-17.'],
+      keyPoints: ['**–OH at C-3** · **double bond C-5=C-6** · **side chain at C-17**.'],
       sourceRefs: [...ref([4]), ...leh(816)],
       notes: [{ kind: 'textbook', text: 'Lehninger describes cholesterol as a 27-carbon compound (p. 816).' }],
     },
@@ -78,8 +78,8 @@ const lesson1: Draft = {
       title: 'Where cholesterol is made',
       kind: 'overview',
       paragraphs: [
-        '**Cholesterol** is found in all cells, and in animal tissue it is synthesised from acetic acid. The lecture names the liver and the intestinal mucosa as sites of synthesis.',
-        'About 20% of total daily **cholesterol** production occurs in the liver. Other sites with high synthesis rates are:\n- the intestines\n- the adrenal glands and the reproductive organs.',
+        '**Cholesterol** is found in all cells, and in animal tissue it is synthesised from **acetic acid**. The lecture names the liver and the **intestinal mucosa** as sites of synthesis.',
+        'About **20%** of total daily cholesterol production occurs in the liver. Other sites with high synthesis rates are:\n- The **intestines**\n- The adrenal glands and the reproductive organs.',
       ],
       sourceRefs: [...ref([2, 3]), ...leh(820)],
       notes: [
@@ -93,7 +93,7 @@ const lesson1: Draft = {
       title: 'Every carbon comes from acetate',
       kind: 'pathway',
       paragraphs: [
-        'Slide 5 colours every carbon of **cholesterol** by where it came from: cholesterol is synthesised from acetate precursors, with some carbons originating from acetate’s methyl group and the rest from its carbonyl group.',
+        'Slide 5 colours every carbon of cholesterol by where it came from: cholesterol is synthesised from acetate precursors, with some carbons originating from acetate’s methyl group and the rest from its carbonyl group.',
         'Inside the cell, acetate is used as **acetyl-CoA** — which is why the pathway begins with acetyl-CoA (Lesson 2).',
       ],
       keyPoints: ['All of **cholesterol**’s carbons come from acetate (**acetyl-CoA**).'],
@@ -109,7 +109,7 @@ const lesson1: Draft = {
       title: 'Supplying the cytosol: the Pyruvate–Malate cycle',
       kind: 'pathway',
       paragraphs: [
-        '**Acetyl-CoA** is made in the mitochondrial matrix, *but* **cholesterol** is built outside the mitochondria. Slide 6 shows the Pyruvate–Malate cycle — the same cycle you meet in Fatty Acid Biosynthesis (that deck is included in this topic’s ZIP for this reason).',
+        '**Acetyl-CoA** is made in the mitochondrial matrix, *but* cholesterol is built *outside* the mitochondria. Slide 6 shows the Pyruvate–Malate cycle — the same cycle you meet in Fatty Acid Biosynthesis (that deck is included in this topic’s ZIP for this reason).',
       ],
       steps: [
         { label: 'Matrix: acetyl-CoA + oxaloacetate → citrate', detail: 'Citrate synthase (CoA-SH released).' },
@@ -154,7 +154,7 @@ const lesson2: Draft = {
       title: 'The pathway in five stages',
       figure: 'cholesterol-and-bile-biosynthesis:cholesterol-summary',
       kind: 'overview',
-      paragraphs: ['The lecture divides **cholesterol** synthesis into five stages (slide 7):'],
+      paragraphs: ['The lecture divides cholesterol synthesis into **five stages** (slide 7):'],
       steps: [
         { label: '1. Acetyl-CoAs → HMG-CoA', detail: '3-hydroxy-3-methylglutaryl-CoA.' },
         { label: '2. HMG-CoA → mevalonate' },
@@ -176,7 +176,7 @@ const lesson2: Draft = {
       kind: 'pathway',
       paragraphs: [
         'The **mevalonate pathway** starts when two molecules of **acetyl-CoA** condense to form acetoacetyl-CoA (slide 2).',
-        'Acetoacetyl-CoA then combines with another **acetyl-CoA** and water to give 3-hydroxy-3-methylglutaryl-CoA — **HMG-CoA** (slide 8). So HMG-CoA is built from three acetyl-CoA units in total.',
+        'Acetoacetyl-CoA then combines with another acetyl-CoA and water to give 3-hydroxy-3-methylglutaryl-CoA — **HMG-CoA** (slide 8). So HMG-CoA is built from three acetyl-CoA units in total.',
       ],
       steps: [
         { label: 'Acetyl-CoA + acetyl-CoA → acetoacetyl-CoA' },
@@ -193,7 +193,7 @@ const lesson2: Draft = {
     {
       title: 'HMG-CoA at a crossroads',
       kind: 'comparison',
-      paragraphs: ['Slide 8 shows that **HMG-CoA** has two possible fates, depending on where it is:'],
+      paragraphs: ['Slide 8 shows that **HMG-CoA** has **two possible fates**, depending on where it is:'],
       table: {
         columns: ['', 'In the mitochondria', 'In the cytosol'],
         rows: [
@@ -202,7 +202,7 @@ const lesson2: Draft = {
           ['Leads to', 'Not cholesterol', 'Cholesterol (stage 2 onward)'],
         ],
       },
-      keyPoints: ['==Only the reductase route — outside the mitochondria — leads on to **cholesterol**.=='],
+      keyPoints: ['*Only* the **reductase** route — outside the mitochondria — leads on to **cholesterol**.'],
       sourceRefs: [...ref([8, 15]), ...leh(817)],
       notes: [
         {
@@ -219,14 +219,14 @@ const lesson2: Draft = {
       title: 'Stage 2: HMG-CoA reductase',
       kind: 'mechanism',
       paragraphs: [
-        '**HMG-CoA reductase** (HMGR) reduces **HMG-CoA** to mevalonate, using two NADPH (slide 12). Mevalonate gives the pathway its name — the mevalonate pathway.',
-        'The lecture calls HMGR the primary mechanism for regulating **cholesterol** (slide 14). Lesson 4 shows how it is controlled.',
+        '**HMG-CoA reductase** (HMGR) reduces **HMG-CoA** to mevalonate, using two NADPH (slide 12). Mevalonate gives the pathway its name — the **mevalonate pathway**.',
+        'The lecture calls HMGR the **primary mechanism** for regulating cholesterol (slide 14). Lesson 4 shows how it is controlled.',
       ],
       terms: [
         { term: 'HMG-CoA reductase (HMGR)', meaning: 'HMG-CoA + 2 NADPH → mevalonate. The main control point of cholesterol synthesis.' },
         { term: 'Mevalonate', meaning: 'The product of stage 2, and the start of stage 3.' },
       ],
-      keyPoints: ['**HMG-CoA** → mevalonate: **HMG-CoA reductase**, 2 NADPH — the key regulated step.'],
+      keyPoints: ['**HMG-CoA** → mevalonate: **HMG-CoA reductase**, 2 NADPH — the **key regulated step**.'],
       sourceRefs: [...ref([8, 12, 14]), ...leh(817)],
       notes: [
         {
@@ -262,14 +262,14 @@ const lesson3: Draft = {
     {
       title: 'Stage 3: mevalonate → isopentenyl pyrophosphate',
       kind: 'pathway',
-      paragraphs: ['Slide 9 shows three ATP-driven steps:'],
+      paragraphs: ['Slide 9 shows **three ATP-driven steps**:'],
       steps: [
         { label: 'Mevalonate → 5-phosphomevalonate', detail: 'ATP → ADP.' },
         { label: '5-Phosphomevalonate → 5-pyrophosphomevalonate', detail: 'ATP → ADP.' },
         { label: '5-Pyrophosphomevalonate → isopentenyl pyrophosphate (IPP)', detail: 'ATP → ADP + Pi + CO₂.' },
       ],
       keyPoints: [
-        'Three ATP per **mevalonate** (slide 12: “(3) ATP”).',
+        '**Three ATP** per mevalonate (slide 12: “(3) ATP”).',
         'CO₂ leaves in the last step — the “loss of CO₂” of stage 3.',
         '**IPP** is the isoprene-based building block.',
       ],
@@ -285,8 +285,8 @@ const lesson3: Draft = {
       title: 'Stage 4: joining isoprene units',
       kind: 'mechanism',
       paragraphs: [
-        'Slide 10 shows how the chain grows. An allylic substrate (a pyrophosphate ester) loses its pyrophosphate (PPi), leaving a positively charged carbon. **Isopentenyl pyrophosphate** attacks that carbon and joins on, forming a “condensation carbonium ion”, which becomes geranyl (or farnesyl) pyrophosphate.',
-        'Each round adds one **IPP** unit and releases PPi. Repeated, it builds geranyl pyrophosphate, then **farnesyl pyrophosphate**, and on to squalene (slide 12).',
+        'Slide 10 shows how the chain grows. An **allylic substrate** (a pyrophosphate ester) loses its pyrophosphate (PPi), leaving a **positively charged carbon**. **Isopentenyl pyrophosphate** attacks that carbon and joins on, forming a “**condensation carbonium ion**”, which becomes geranyl (or farnesyl) pyrophosphate.',
+        'Each round adds one **IPP** unit and releases PPi. Repeated, it builds geranyl pyrophosphate, then farnesyl pyrophosphate, and on to squalene (slide 12).',
       ],
       terms: [
         { term: 'Isopentenyl pyrophosphate (IPP)', meaning: 'The isoprene unit added in each condensation.' },
@@ -305,8 +305,8 @@ const lesson3: Draft = {
       title: 'Stage 5: squalene → cholesterol',
       kind: 'pathway',
       paragraphs: [
-        '**Squalene** is a long, linear C₃₀ molecule. Slide 11 draws it folded so you can see how it closes up into the four rings of **cholesterol**.',
-        'The summary (slide 12) shows the order: **squalene** → lanosterol → (several steps) → **cholesterol**.',
+        '**Squalene** is a long, linear **C₃₀** molecule. Slide 11 draws it folded so you can see how it closes up into the four rings of cholesterol.',
+        'The summary (slide 12) shows the order: squalene → **lanosterol** → (several steps) → cholesterol.',
       ],
       steps: [
         { label: 'Squalene (C₃₀, linear)' },
@@ -325,7 +325,7 @@ const lesson3: Draft = {
     {
       title: 'What branches off the pathway',
       kind: 'overview',
-      paragraphs: ['The pathway does not *only* make **cholesterol**. Slide 12 shows several branches:'],
+      paragraphs: ['The pathway does not *only* make **cholesterol**. Slide 12 shows **several branches**:'],
       table: {
         columns: ['Starting from', 'Products (slide 12)'],
         rows: [
@@ -335,7 +335,7 @@ const lesson3: Draft = {
           ['Cholesterol, in endocrine glands', 'Steroids'],
         ],
       },
-      keyPoints: ['==**Farnesyl pyrophosphate** is the main branch point before **squalene**.=='],
+      keyPoints: ['**Farnesyl pyrophosphate** is the main **branch point** before squalene.'],
       sourceRefs: ref([12]),
     },
   ],
@@ -371,7 +371,7 @@ const lesson4: Draft = {
     {
       title: 'Keeping the supply steady',
       kind: 'regulation',
-      paragraphs: ['Slide 13 lists how the cellular supply of **cholesterol** is kept at a steady level:'],
+      paragraphs: ['Slide 13 lists how the cellular supply of cholesterol is kept at a **steady level**:'],
       steps: [
         { label: 'Regulation of HMGR activity and levels' },
         { label: 'Handling excess intracellular free cholesterol', detail: 'Through acyl-CoA:cholesterol acyltransferase (ACAT).' },
@@ -395,7 +395,7 @@ const lesson4: Draft = {
       title: 'How VLDL becomes LDL',
       kind: 'pathway',
       paragraphs: [
-        'The lecture names LDL-receptor uptake and HDL reverse transport as controls on plasma **cholesterol** (slide 13). Lippincott’s Figure 18.17 fills in the carrier sequence: **VLDL** carries endogenous triacylglycerol and cholesterol from the liver into the blood.',
+        'The lecture names LDL-receptor uptake and HDL reverse transport as controls on **plasma cholesterol** (slide 13). Lippincott’s Figure 18.17 fills in the carrier sequence: **VLDL** carries endogenous triacylglycerol and cholesterol from the liver into the blood.',
       ],
       steps: [
         { label: 'The liver releases VLDL', detail: 'New VLDL carries triacylglycerol and cholesterol and contains apolipoprotein B-100 (apoB-100).' },
@@ -404,7 +404,7 @@ const lesson4: Draft = {
         { label: 'IDL becomes LDL', detail: 'Further triacylglycerol removal, mainly by hepatic lipase, produces cholesterol-rich LDL.' },
         { label: 'LDL delivers cholesterol', detail: 'ApoB-100 binds the LDL receptor. The particle is taken into the cell and its cholesterol can be used or stored.' },
       ],
-      keyPoints: ['VLDL → IDL → LDL: the particle loses triacylglycerol and becomes progressively richer in cholesterol.'],
+      keyPoints: ['VLDL → IDL → LDL: the particle loses triacylglycerol and becomes progressively **richer in cholesterol**.'],
       sourceRefs: [
         ...ref([13]),
         { sourceId: 'lippincott-biochemistry-6e', note: 'Chapter 18, Figure 18.17: metabolism of VLDL and LDL' },
@@ -419,7 +419,7 @@ const lesson4: Draft = {
     {
       title: 'HMGR: four controls',
       kind: 'regulation',
-      paragraphs: ['HMGR is the primary **cholesterol**-regulating mechanism. The enzyme is controlled in four distinct ways (slide 14):'],
+      paragraphs: ['HMGR is the **primary cholesterol-regulating mechanism**. The enzyme is controlled in **four distinct ways** (slide 14):'],
       terms: [
         { term: 'Feedback inhibition', meaning: 'Cholesterol inhibits HMGR that is already there.' },
         { term: 'Control of gene expression', meaning: 'How much new HMGR is made.' },
@@ -432,15 +432,15 @@ const lesson4: Draft = {
       title: 'Cholesterol turns HMGR down — and destroys it',
       kind: 'regulation',
       paragraphs: [
-        '**Cholesterol** acts as a feedback inhibitor of pre-existing HMGR, and it also induces rapid degradation of the enzyme: cholesterol triggers polyubiquitination of HMGR, which is then degraded in the proteasome (slide 14). A rise in intracellular cholesterol also inhibits the synthesis of HMGR (slide 16).',
-        'The amount of HMGR also follows the flux through the **mevalonate pathway** (slide 15). When flux is high, HMGR is degraded faster; when flux is low, degradation slows. The lecture notes that this is easy to see with a **statin** drug: the statin lowers flux, so less HMGR is degraded.',
+        '**Cholesterol** acts as a **feedback inhibitor** of pre-existing HMGR, and it also induces **rapid degradation** of the enzyme: cholesterol triggers **polyubiquitination** of HMGR, which is then degraded in the proteasome (slide 14). A rise in intracellular cholesterol also inhibits the **synthesis** of HMGR (slide 16).',
+        'The amount of HMGR also follows the **flux** through the mevalonate pathway (slide 15):\n- When flux is high, HMGR is degraded *faster*.\n- When flux is low, degradation *slows*.\nThe lecture notes that this is easy to see with a **statin** drug: the statin lowers flux, so less HMGR is degraded.',
         'HMGR sits in the ER and contains a **sterol-sensing domain** (SSD). When sterol levels in the cell rise, the rate of HMGR degradation rises with them (slide 15).',
       ],
       terms: [
         { term: 'Polyubiquitination', meaning: 'Tagging HMGR with ubiquitin chains — the signal for its destruction in the proteasome.' },
         { term: 'Sterol-sensing domain (SSD)', meaning: 'Part of HMGR that responds to sterol levels: more sterols → faster HMGR degradation.' },
       ],
-      keyPoints: ['==High flux or high sterols → HMGR destroyed faster. Low flux (e.g. with a **statin**) → slower.=='],
+      keyPoints: ['High flux or high sterols → HMGR destroyed faster. Low flux (e.g. with a **statin**) → slower.'],
       sourceRefs: [...ref([14, 15, 16]), ...leh(826, 827)],
       notes: [
         {
@@ -453,8 +453,8 @@ const lesson4: Draft = {
       title: 'Phosphorylation switches HMGR off',
       kind: 'mechanism',
       paragraphs: [
-        'HMGR is most active in its unmodified, **dephosphorylated** form; phosphorylation decreases its activity (slides 14, 16).',
-        'The phosphate is added by **AMP-activated protein kinase** (AMPK) — formerly called HMGR kinase. AMPK is itself controlled by phosphorylation: AMPK kinase (AMPKK) phosphorylates it, which activates it (slide 16). The diagram on slide 17 completes the cycle with two phosphatases:',
+        'HMGR is most active in its unmodified, dephosphorylated form; **phosphorylation** *decreases* its activity (slides 14, 16).',
+        'The phosphate is added by AMP-activated protein kinase (AMPK) — formerly called **HMGR kinase**. AMPK is itself controlled by phosphorylation: AMPK kinase (AMPKK) phosphorylates it, which activates it (slide 16). The diagram on slide 17 completes the cycle with **two phosphatases**:',
       ],
       table: {
         columns: ['Enzyme', 'What it does', 'Net effect on HMGR'],
@@ -465,14 +465,14 @@ const lesson4: Draft = {
           ['Protein phosphatase 2C', 'Removes the phosphate from AMPK → inactive AMPK', 'On (indirectly)'],
         ],
       },
-      keyPoints: ['Phosphorylated HMGR = inactive. Dephosphorylated HMGR = active.'],
+      keyPoints: ['Phosphorylated HMGR = **inactive**. Dephosphorylated HMGR = **active**.'],
       sourceRefs: [...ref([14, 16, 17]), ...leh(826)],
     },
     {
       title: 'Hormones',
       kind: 'regulation',
       paragraphs: [
-        'Glucagon and epinephrine reduce **cholesterol** synthesis; insulin increases it (slide 16). The slide-17 diagram shows the route for the inhibitory signal:',
+        '**Glucagon** and **epinephrine** *reduce* cholesterol synthesis; **insulin** *increases* it (slide 16). The slide-17 diagram shows the route for the **inhibitory signal**:',
       ],
       steps: [
         { label: 'Glucagon / epinephrine', detail: 'Increase the activity of PPI-1 (phosphoprotein phosphatase inhibitor-1).' },
@@ -482,9 +482,9 @@ const lesson4: Draft = {
         { label: 'HMGR stays phosphorylated → inactive', detail: 'Less cholesterol is made.' },
       ],
       keyPoints: [
-        'Glucagon and epinephrine → HMGR off.',
-        'Insulin stimulates removal of the phosphates → HMGR on.',
-        'High intracellular **cholesterol** inhibits both HMGR activity and its synthesis.',
+        'Glucagon and epinephrine → HMGR **off**.',
+        'Insulin stimulates removal of the phosphates → HMGR **on**.',
+        'High intracellular cholesterol inhibits both HMGR **activity** and its **synthesis**.',
       ],
       sourceRefs: [...ref([16, 17]), ...leh(826)],
       notes: [
@@ -525,7 +525,7 @@ const lesson5: Draft = {
       title: 'From cholesterol to bile acids',
       kind: 'pathway',
       paragraphs: [
-        'In the liver, **cholesterol** is turned into **bile salts** (slide 12). Slide 18 shows how:',
+        'In the liver, cholesterol is turned into **bile salts** (slide 12). Slide 18 shows how:',
       ],
       steps: [
         { label: 'Cholesterol → 7-hydroxycholesterol', detail: '7α-hydroxylase; uses NADPH + H⁺ and O₂ (NADP⁺ formed). An –OH is added to the ring system.' },
@@ -538,7 +538,7 @@ const lesson5: Draft = {
         { term: 'Chenodeoxycholyl-CoA', meaning: 'A bile acid–CoA carrying two –OH groups.' },
         { term: 'Propionyl-CoA', meaning: 'Released as the side chain is shortened on the way to either product.' },
       ],
-      keyPoints: ['==Both products end as CoA thioesters (–CO–S-CoA) on a shortened side chain.=='],
+      keyPoints: ['Both products end as CoA **thioesters** (–CO–S-CoA) on a **shortened side chain**.'],
       sourceRefs: [...ref([12, 18]), ...leh(820)],
       notes: [
         {
@@ -551,7 +551,7 @@ const lesson5: Draft = {
       title: 'Conjugation: glycine and taurine',
       kind: 'structure',
       paragraphs: [
-        'Slide 19 shows two **conjugated** **bile acids**. In each, the bile acid’s side chain is joined through a –CO–NH– link to a small molecule:',
+        'Slide 19 shows two **conjugated bile acids**. In each, the bile acid’s side chain is joined through a **–CO–NH– link** to a small molecule:',
       ],
       table: {
         columns: ['Conjugated bile acid', 'Attached molecule', 'End of the side chain'],
@@ -560,13 +560,13 @@ const lesson5: Draft = {
           ['Taurocholic acid', 'Taurine', '–CO–NH–(CH₂)₂–SO₃H'],
         ],
       },
-      keyPoints: ['Glyco- = glycine (ends in –COOH). Tauro- = taurine (ends in –SO₃H).'],
+      keyPoints: ['**Glyco-** = glycine (ends in –COOH). **Tauro-** = taurine (ends in –SO₃H).'],
       sourceRefs: ref([19]),
     },
     {
       title: 'Why bile acids matter: four functions',
       kind: 'clinical',
-      paragraphs: ['The lecture lists four physiologically significant functions (slide 20):'],
+      paragraphs: ['The lecture lists **four physiologically significant functions** (slide 20):'],
       steps: [
         { label: 'Eliminating excess cholesterol', detail: 'Bile acid synthesis and excretion in the faeces is the ONLY significant mechanism for eliminating excess cholesterol.' },
         { label: 'Keeping cholesterol dissolved in bile', detail: 'With phospholipids, bile acids solubilise cholesterol in the bile, preventing it from precipitating in the gall bladder.' },

@@ -27,8 +27,8 @@ const lesson1: Draft = {
       figure: 'inborn-errors-of-metabolism:garrod-hypothesis',
       kind: 'overview',
       paragraphs: [
-        'In the early 1900s, Garrod studied alkaptonuria and hypothesised that a defective **enzyme** leads to an “inborn error in metabolism”. The slide sums the idea up as one gene → one enzyme (page 3).',
-        'The page 3 figure shows the model: in a pathway A → B → C, the enzyme for B → C is blocked. B piles up (substrate excess), C is lacking (product deficiency), and B is pushed down a side route to D, a toxic metabolite.',
+        'In the early 1900s, **Garrod** studied **alkaptonuria** and hypothesised that a defective **enzyme** leads to an “inborn error in metabolism”. The slide sums the idea up as **one gene → one enzyme** (page 3).',
+        'The page 3 figure shows the model: in a pathway A → B → C, the enzyme for B → C is blocked:\n- B piles up (**substrate excess**)\n- C is lacking (**product deficiency**)\n- B is pushed down a side route to D, a **toxic metabolite**.',
       ],
       sourceRefs: [...ref([3]), ...leh(681, 924)],
       notes: [
@@ -75,7 +75,7 @@ const lesson1: Draft = {
           ['Interference with feedback control', '↑ TSH in hypothyroidism'],
         ],
       },
-      keyPoints: ['A remote product is made several steps beyond the block, so it is lacking even though its own enzyme works.'],
+      keyPoints: ['A **remote product** is made several steps beyond the block, so it is lacking even though its own enzyme works.'],
       sourceRefs: ref([6]),
     },
   ],
@@ -108,8 +108,8 @@ const lesson2: Draft = {
       title: 'Detecting inborn errors',
       kind: 'overview',
       paragraphs: [
-        'Detection relies heavily on chemical investigations based on **chromatography** and electrophoresis (page 7).',
-        'The first specimens examined are usually **urine** and blood. Others include leucocyte concentrates, red cell haemolysates, and biopsies of the skin, liver and thyroid (page 7).',
+        'Detection relies heavily on chemical investigations based on **chromatography** and **electrophoresis** (page 7).',
+        'The first specimens examined are usually **urine** and blood. Others include:\n- Leucocyte concentrates\n- Red cell haemolysates\n- Biopsies of the skin, liver and thyroid (page 7).',
       ],
       sourceRefs: ref([7]),
     },
@@ -141,7 +141,7 @@ const lesson2: Draft = {
     {
       title: 'The UK newborn screen',
       kind: 'clinical',
-      paragraphs: ['In the United Kingdom, babies are screened between the 5th and 8th day after birth for (page 10):'],
+      paragraphs: ['In the United Kingdom, babies are screened between the **5th and 8th day** after birth for (page 10):'],
       steps: [
         { label: 'Neonatal hypothyroidism' },
         { label: 'Phenylketonuria' },
@@ -201,7 +201,7 @@ const lesson3: Draft = {
     {
       title: 'Late clinical findings',
       kind: 'clinical',
-      paragraphs: ['Findings that appear later (page 13): **intellectual disability**, neuropathy and short stature.'],
+      paragraphs: ['Findings that appear later (page 13): **intellectual disability**, **neuropathy** and **short stature**.'],
       sourceRefs: ref([13]),
     },
     {
@@ -301,8 +301,8 @@ const lesson4: Draft = {
       title: 'Phenylketonuria (PKU)',
       kind: 'clinical',
       paragraphs: [
-        '**Phenylalanine** hydroxylase (PAH) converts phenylalanine to tyrosine; in PKU this step fails. The PAH gene is on chromosome 12 (page 20 figure).',
-        'PKU is **autosomal recessive**, with an incidence of about 1 in 10,000. Features: mental retardation, seizures, stunted growth, a mousy odour, and light hair, eyes and skin (page 20).',
+        '**Phenylalanine** hydroxylase (**PAH**) converts phenylalanine to **tyrosine**; in PKU this step fails. The PAH gene is on **chromosome 12** (page 20 figure).',
+        'PKU is **autosomal recessive**, with an incidence of about **1 in 10,000**. Features:\n- Mental retardation\n- Seizures\n- Stunted growth\n- A mousy odour\n- Light hair, eyes and skin (page 20).',
         'The figure’s inheritance diagram: when both parents are unaffected carriers, each child has a **25%** chance of being affected, **50%** of being an unaffected carrier and **25%** of being unaffected.',
       ],
       sourceRefs: [...ref([20]), ...leh(679, 680)],
@@ -315,8 +315,8 @@ const lesson4: Draft = {
       figure: 'inborn-errors-of-metabolism:galactosaemia',
       kind: 'clinical',
       paragraphs: [
-        'Lactase splits **lactose** into glucose and galactose. Galactokinase makes galactose-1-phosphate, and galactose-1-phosphate uridyl transferase (GALT) converts it, with UDP-glucose, into glucose-1-phosphate and UDP-galactose (page 21 figure). In galactosaemia GALT is defective (page 19).',
-        'Autosomal recessive; incidence 1 in 30,000–60,000. Features: jaundice, lethargy, renal tubular dysfunction and **cataract** (page 21).',
+        'Lactase splits **lactose** into glucose and galactose. **Galactokinase** makes galactose-1-phosphate, and galactose-1-phosphate uridyl transferase (**GALT**) converts it, with UDP-glucose, into glucose-1-phosphate and UDP-galactose (page 21 figure). In galactosaemia GALT is defective (page 19).',
+        'Autosomal recessive; incidence **1 in 30,000–60,000**. Features:\n- Jaundice\n- Lethargy\n- Renal tubular dysfunction\n- **Cataract** (page 21).',
       ],
       sourceRefs: ref([19, 21]),
     },
@@ -324,8 +324,8 @@ const lesson4: Draft = {
       title: 'Methylmalonic aciduria (MMA)',
       kind: 'clinical',
       paragraphs: [
-        'Isoleucine, valine, methionine and threonine, odd-chain fatty acids and gut flora all feed into **methylmalonyl-CoA**. Methylmalonyl-CoA mutase, which needs cobalamin (vitamin B12), converts it to succinyl-CoA for energy. When the mutase is defective, methylmalonyl-CoA rises and backs up to propionyl-CoA, which inhibits the urea cycle, the citric acid cycle and other pathways (page 22 figure).',
-        'Autosomal recessive; incidence 1 in 50,000–100,000. Features: respiratory distress, lethargy, muscle weakness and severe ketoacidosis (page 22).',
+        'Isoleucine, valine, methionine and threonine, odd-chain fatty acids and gut flora all feed into **methylmalonyl-CoA**. **Methylmalonyl-CoA mutase**, which needs **cobalamin** (vitamin B12), converts it to **succinyl-CoA** for energy. When the mutase is defective, methylmalonyl-CoA rises and backs up to **propionyl-CoA**, which inhibits the urea cycle, the citric acid cycle and other pathways (page 22 figure).',
+        'Autosomal recessive; incidence **1 in 50,000–100,000**. Features:\n- Respiratory distress\n- Lethargy\n- Muscle weakness\n- Severe **ketoacidosis** (page 22).',
       ],
       sourceRefs: ref([19, 22]),
       notes: [{ kind: 'lecturer', text: 'The table calls it methylmalonic aciduria; the figure is titled methylmalonic acidaemia (MMA) — the same block seen in urine and in blood.' }],
@@ -334,8 +334,8 @@ const lesson4: Draft = {
       title: 'Tay-Sachs disease',
       kind: 'clinical',
       paragraphs: [
-        '**Lysosomes** normally digest ganglioside GM2 using hexosaminidase A. In Tay-Sachs, a HEXA gene mutation leaves lysosomes with every digestive enzyme except hexosaminidase A, so GM2 cannot be digested and residual vacuoles accumulate in neurons. The neurons swell with lamellar inclusions and degenerate, and a “cherry red spot” appears in the macula (pages 23–24 figures).',
-        'Autosomal recessive; incidence about 1 in 320,000. Features: muscle stiffness and restricted movement, diminished muscle tone, seizures, and deterioration of cognitive processes (pages 23–24).',
+        '**Lysosomes** normally digest ganglioside GM2 using **hexosaminidase A**. In Tay-Sachs, a **HEXA** gene mutation leaves lysosomes with every digestive enzyme except hexosaminidase A, so GM2 cannot be digested and residual vacuoles accumulate in neurons. The neurons swell with lamellar inclusions and degenerate, and a “**cherry red spot**” appears in the macula (pages 23–24 figures).',
+        'Autosomal recessive; incidence about **1 in 320,000**. Features:\n- Muscle stiffness and restricted movement\n- Diminished muscle tone\n- Seizures\n- Deterioration of cognitive processes (pages 23–24).',
       ],
       sourceRefs: ref([19, 23, 24]),
     },
@@ -343,8 +343,8 @@ const lesson4: Draft = {
       title: 'Severe combined immunodeficiency (SCID)',
       kind: 'clinical',
       paragraphs: [
-        '**Adenosine deaminase** (ADA) deaminates deoxyadenosine to deoxyinosine. Without ADA, deoxyadenosine is phosphorylated to dAMP, dADP and then dATP, which is toxic to lymphocytes (lymphotoxicity) (page 25 figure).',
-        'Autosomal recessive or X-linked; incidence about 1 in 100,000. Features: severe yeast and bacterial infections, and viral infection from breast milk and vaccinations. The “bubble boy” image (page 26) shows why: affected children had to be protected from all infection.',
+        '**Adenosine deaminase** (ADA) deaminates deoxyadenosine to deoxyinosine. Without ADA, deoxyadenosine is phosphorylated to dAMP, dADP and then **dATP**, which is toxic to **lymphocytes** (lymphotoxicity) (page 25 figure).',
+        'Autosomal recessive or **X-linked**; incidence about **1 in 100,000**. Features: severe yeast and bacterial infections, and viral infection from breast milk and vaccinations. The “**bubble boy**” image (page 26) shows why: affected children had to be protected from all infection.',
       ],
       sourceRefs: ref([19, 25, 26]),
     },
@@ -393,8 +393,8 @@ const lesson5: Draft = {
       title: 'Thalassaemias',
       kind: 'clinical',
       paragraphs: [
-        'Thalassaemias are caused by deletions and/or mutations of either the β or the α subunit of normal adult haemoglobin (HbA, α₂β₂) (page 28 figure).',
-        'Autosomal recessive; incidence 4.4 per 10,000 live births. Features: jaundice, hyperuricaemia and gallstones (page 28).',
+        'Thalassaemias are caused by deletions and/or mutations of either the β or the α subunit of normal adult haemoglobin (**HbA**, α₂β₂) (page 28 figure).',
+        'Autosomal recessive; incidence **4.4 per 10,000** live births. Features: **jaundice**, **hyperuricaemia** and **gallstones** (page 28).',
       ],
       table: {
         columns: ['', 'β-thalassaemia', 'α-thalassaemia'],
@@ -410,8 +410,8 @@ const lesson5: Draft = {
       title: 'Cystic fibrosis',
       kind: 'clinical',
       paragraphs: [
-        'The defective protein is **CFTR**, the cystic fibrosis transmembrane conductance regulator — a chloride transporter in the lungs, sweat glands and pancreas (pages 27, 29). Normally CFTR moves Cl⁻ onto the airway surface while ENaC absorbs Na⁺. In cystic fibrosis Cl⁻ movement fails while Na⁺ absorption continues, leaving dehydrated mucus (page 29 figure).',
-        'Autosomal recessive; incidence 1 in 3,000–6,000. Features: very salty-tasting skin, persistent cough, frequent lung infections, and poor growth and weight gain (page 29).',
+        'The defective protein is **CFTR**, the cystic fibrosis transmembrane conductance regulator — a chloride transporter in the lungs, sweat glands and pancreas (pages 27, 29). Normally CFTR moves Cl⁻ onto the airway surface while **ENaC** absorbs Na⁺. In cystic fibrosis Cl⁻ movement fails while Na⁺ absorption continues, leaving **dehydrated mucus** (page 29 figure).',
+        'Autosomal recessive; incidence **1 in 3,000–6,000**. Features:\n- Very salty-tasting skin\n- Persistent cough\n- Frequent lung infections\n- Poor growth and weight gain (page 29).',
       ],
       sourceRefs: ref([27, 29]),
     },
@@ -419,8 +419,8 @@ const lesson5: Draft = {
       title: 'Cystinosis',
       kind: 'clinical',
       paragraphs: [
-        'The CTNS gene encodes **cystinosin**, an H⁺-driven cystine transporter in the lysosomal membrane. When it fails, cystine is trapped and accumulates inside lysosomes, causing multisystemic disease (page 30 figure).',
-        'Autosomal recessive; incidence 1 in 100,000–200,000. Features: **photophobia**, Fanconi syndrome and failure to thrive (page 30).',
+        'The **CTNS** gene encodes **cystinosin**, an H⁺-driven cystine transporter in the lysosomal membrane. When it fails, cystine is trapped and accumulates inside lysosomes, causing multisystemic disease (page 30 figure).',
+        'Autosomal recessive; incidence **1 in 100,000–200,000**. Features: **photophobia**, **Fanconi syndrome** and **failure to thrive** (page 30).',
       ],
       sourceRefs: ref([27, 30]),
     },
@@ -428,8 +428,8 @@ const lesson5: Draft = {
       title: 'Menkes syndrome',
       kind: 'clinical',
       paragraphs: [
-        'The defective protein moves **copper** inside cells. The figure shows ATP7A, a copper-transporting ATPase that shuttles between the trans-Golgi and the plasma membrane to export copper (page 31 figure).',
-        'X-linked recessive; incidence about 1 in 300,000. Features: brittle, “kinky” hair; loss of muscle tone; mental retardation and seizures (page 31).',
+        'The defective protein moves **copper** inside cells. The figure shows **ATP7A**, a copper-transporting ATPase that shuttles between the **trans-Golgi** and the **plasma membrane** to export copper (page 31 figure).',
+        '**X-linked recessive**; incidence about **1 in 300,000**. Features:\n- Brittle, “kinky” hair\n- Loss of muscle tone\n- Mental retardation and seizures (page 31).',
       ],
       sourceRefs: ref([27, 31]),
     },
@@ -477,8 +477,8 @@ const lesson6: Draft = {
       title: 'Osteogenesis imperfecta',
       kind: 'clinical',
       paragraphs: [
-        '**Osteogenesis imperfecta** involves the COL1A1 gene, with glycine substitution in collagen. The page 33 figure compares normal collagen production with osteogenesis imperfecta, where a defect in one chain disturbs the triple helix and the fibrils built from it.',
-        'Autosomal dominant; incidence 1 in 20,000. Features: frequent bone fractures, bone deformity, and bluish discolouration of the white of the eye (page 33).',
+        '**Osteogenesis imperfecta** involves the **COL1A1** gene, with **glycine substitution** in collagen. The page 33 figure compares normal collagen production with osteogenesis imperfecta, where a defect in one chain disturbs the **triple helix** and the fibrils built from it.',
+        '**Autosomal dominant**; incidence **1 in 20,000**. Features:\n- Frequent bone fractures\n- Bone deformity\n- Bluish discolouration of the white of the eye (page 33).',
       ],
       sourceRefs: ref([32, 33]),
     },
@@ -486,8 +486,8 @@ const lesson6: Draft = {
       title: 'Zellweger syndrome',
       kind: 'clinical',
       paragraphs: [
-        '**Zellweger** syndrome is caused by a defect in a protein needed for peroxisome biogenesis (page 32). Peroxisomes form from pre-peroxisomes budding from the ER, import their matrix proteins, grow and divide (page 34 figure).',
-        'Autosomal recessive; incidence 1 in 50,000–100,000. Features: dysmorphic facial features, degeneration of the brain, liver and kidney (cerebro-hepato-renal), and accumulation of **very-long-chain fatty acids** (page 34).',
+        '**Zellweger** syndrome is caused by a defect in a protein needed for **peroxisome biogenesis** (page 32). Peroxisomes form from pre-peroxisomes budding from the ER, import their matrix proteins, grow and divide (page 34 figure).',
+        'Autosomal recessive; incidence **1 in 50,000–100,000**. Features:\n- Dysmorphic facial features\n- Degeneration of the brain, liver and kidney (cerebro-hepato-renal)\n- Accumulation of **very-long-chain fatty acids** (page 34).',
       ],
       sourceRefs: ref([32, 34]),
     },
@@ -509,8 +509,8 @@ const lesson6: Draft = {
       title: 'Haemophilia A',
       kind: 'clinical',
       paragraphs: [
-        'After injury the vessel constricts and clotting factors are activated. Normally **factor VIII**, with other substances, helps form a strong platelet plug, and a stable fibrin clot then seals the injury. Without factor VIII the platelet plug is weak and the fibrin clot is incomplete or delayed, so bleeding continues (page 36 figure).',
-        'X-linked; incidence 1 in 5,000. Features: spontaneous bleeding, deep tissue haemorrhage, easy bruising and haematuria (page 36).',
+        'After injury the vessel constricts and clotting factors are activated. Normally **factor VIII**, with other substances, helps form a strong **platelet plug**, and a stable **fibrin clot** then seals the injury. Without factor VIII the platelet plug is weak and the fibrin clot is incomplete or delayed, so bleeding continues (page 36 figure).',
+        '**X-linked**; incidence **1 in 5,000**. Features:\n- Spontaneous bleeding\n- Deep tissue haemorrhage\n- Easy bruising\n- Haematuria (page 36).',
       ],
       sourceRefs: ref([35, 36]),
     },
