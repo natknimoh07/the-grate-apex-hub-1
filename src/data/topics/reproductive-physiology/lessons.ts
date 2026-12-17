@@ -25,7 +25,7 @@ const lesson1: Draft = {
       title: 'Reproduction',
       kind: 'overview',
       paragraphs: [
-        'Reproduction is the biological process by which new offspring are produced from their parents. It is a fundamental feature of all life — not essential for the survival of the individual, but essential for the survival of the species. The organs that work together for it make up the reproductive system, which differs between males and females (Male, slide 6).',
+        'Reproduction is the biological process by which new offspring are produced from their parents. It is a fundamental feature of all life — not essential for the survival of the individual, but essential for the survival of the species. The organs that work together for it make up the **reproductive system**, which differs between males and females (Male, slide 6).',
       ],
       sourceRefs: ma([6]),
     },
@@ -47,7 +47,7 @@ const lesson1: Draft = {
       title: 'The testis',
       kind: 'structure',
       paragraphs: [
-        'The testis, the male gonad, lies in the scrotum and measures about 3.8 cm long and 2.5 cm wide. It is surrounded by three tunics (Male, slides 11–12):',
+        'The testis, the male gonad, lies in the scrotum and measures about **3.8 cm** long and **2.5 cm** wide. It is surrounded by three tunics (Male, slides 11–12):',
       ],
       terms: [
         { term: 'Tunica vaginalis', meaning: 'Serous covering derived from peritoneum, with visceral and parietal layers.' },
@@ -69,9 +69,9 @@ const lesson1: Draft = {
       title: 'Sertoli and Leydig cells',
       kind: 'structure',
       paragraphs: [
-        'Seminiferous tubules contain germ cells at every stage of development and Sertoli (sustentacular) cells. Sertoli cells reach from the basement membrane to the lumen and wrap their processes around many spermatogenic cells (Male, slide 18).',
+        'Seminiferous tubules contain germ cells at every stage of development and Sertoli (sustentacular) cells. **Sertoli cells** reach from the basement membrane to the lumen and wrap their processes around many spermatogenic cells (Male, slide 18).',
         'Tight junctions between neighbouring Sertoli cells near the base form the blood–testis barrier, which divides each tubule into a basal and an adluminal compartment (slides 18–19).',
-        'Leydig cells lie in the interstitial tissue between the tubules. They are almost absent before puberty, when testosterone production begins, and they produce testosterone (slide 20).',
+        '**Leydig cells** lie in the interstitial tissue between the tubules. They are almost absent before puberty, when testosterone production begins, and they produce testosterone (slide 20).',
       ],
       sourceRefs: ma([18, 19, 20]),
     },
@@ -103,7 +103,7 @@ const lesson2: Draft = {
       title: 'Spermatogenesis',
       kind: 'pathway',
       paragraphs: [
-        'Spermatogenesis is the development of spermatozoa from spermatogonia. It begins at puberty and continues throughout life, occurs in the seminiferous tubules and takes about 74 days (Male, slide 22).',
+        'Spermatogenesis is the development of spermatozoa from spermatogonia. It begins at puberty and continues throughout life, occurs in the seminiferous tubules and takes about **74 days** (Male, slide 22).',
       ],
       steps: [
         { label: 'Proliferative (mitotic) phase', detail: 'Type A spermatogonia (stem cells on the basal lamina) divide by mitosis to renew themselves and to make type B spermatogonia, which divide again to form primary spermatocytes.' },
@@ -133,7 +133,7 @@ const lesson2: Draft = {
       title: 'Maturation and storage',
       kind: 'mechanism',
       paragraphs: [
-        'Sperm pass from the seminiferous tubules into the epididymis, where they are stored for up to 2 weeks, mature and develop motility, bathed in a fluid rich in proteins and ions. They are then stored in the vas deferens until ejaculation (Male, slide 41).',
+        'Sperm pass from the seminiferous tubules into the **epididymis**, where they are stored for up to **2 weeks**, mature and develop motility, bathed in a fluid rich in proteins and ions. They are then stored in the vas deferens until ejaculation (Male, slide 41).',
       ],
       sourceRefs: ma([41]),
     },
@@ -141,7 +141,7 @@ const lesson2: Draft = {
       title: 'Capacitation',
       kind: 'mechanism',
       paragraphs: [
-        'Freshly ejaculated sperm can barely fertilise an egg. They acquire the ability — capacitation — while in the female tract, stimulated by secretions of the vagina, uterus and uterine tubes; it takes 5–7 hours (Male, slide 42).',
+        'Freshly ejaculated sperm can barely fertilise an egg. They acquire the ability — **capacitation** — while in the female tract, stimulated by secretions of the vagina, uterus and uterine tubes; it takes **5–7 hours** (Male, slide 42).',
       ],
       steps: [
         { label: 'Removal of adherent seminal plasma proteins' },
@@ -181,7 +181,7 @@ const lesson3: Draft = {
       title: 'Hormonal control',
       kind: 'regulation',
       paragraphs: [
-        'The hypothalamus, pituitary and local testicular regulators control spermatogenesis. Sertoli and Leydig cells both regulate it through steroids and growth factors (Male, slide 31).',
+        'The hypothalamus, pituitary and local testicular regulators control spermatogenesis. Sertoli and **Leydig cells** both regulate it through steroids and growth factors (Male, slide 31).',
       ],
       table: {
         columns: ['Factor', 'From', 'Effect'],
@@ -202,7 +202,7 @@ const lesson3: Draft = {
     {
       title: 'Temperature',
       kind: 'regulation',
-      paragraphs: ['Body temperature is too warm for sperm production, so the scrotum holds the testes about 3 °C below it (Male, slides 35–38), by:'],
+      paragraphs: ['Body temperature is too warm for sperm production, so the scrotum holds the testes about **3 °C** below it (Male, slides 35–38), by:'],
       steps: [
         { label: 'Countercurrent heat exchange', detail: 'The pampiniform plexus of veins surrounds the testicular artery and cools arterial blood before it reaches the testis.' },
         { label: 'Cremaster muscle', detail: 'Lowers the testes to cool them, raises them to warm them.' },
@@ -217,7 +217,7 @@ const lesson3: Draft = {
       title: 'Semen',
       kind: 'definitions',
       paragraphs: [
-        'Semen is the greyish-white fluid ejaculated at orgasm: sperm (2–3%) plus secretions of the testis, epididymis (< 5%), seminal vesicles, prostate and bulbourethral glands (Male, slide 47). They arrive in order:',
+        'Semen is the greyish-white fluid ejaculated at orgasm: sperm (**2–3%**) plus secretions of the testis, epididymis (< **5%**), seminal vesicles, prostate and bulbourethral glands (Male, slide 47). They arrive in order:',
       ],
       table: {
         columns: ['Secretion', 'Share', 'Content and role'],
@@ -303,7 +303,7 @@ const lesson4: Draft = {
       title: 'Cryptorchidism',
       kind: 'clinical',
       paragraphs: [
-        'Failure of one or both testes to descend, in up to 30% of premature and 3–4% of term boys. Descent may complete in the first year; persistent failure can cause sterility. It is corrected surgically, and gonadotropin therapy succeeds in 10–50% (Male, slides 64–65).',
+        'Failure of one or both testes to descend, in up to **30%** of premature and **3–4%** of term boys. Descent may complete in the first year; persistent failure can cause sterility. It is corrected surgically, and gonadotropin therapy succeeds in **10–50%** (Male, slides 64–65).',
       ],
       table: {
         columns: ['Phase of descent', 'Depends on'],
@@ -318,7 +318,7 @@ const lesson4: Draft = {
       title: 'Male hypogonadism',
       kind: 'clinical',
       paragraphs: [
-        'The body does not make enough testosterone. Primary hypogonadism (testicular failure) arises in the testes; secondary from the hypothalamus or pituitary. It may be congenital or follow injury or infection, and its signs depend on when it begins (Male, slides 67–68).',
+        'The body does not make enough testosterone. **Primary hypogonadism** (testicular failure) arises in the testes; secondary from the hypothalamus or pituitary. It may be congenital or follow injury or infection, and its signs depend on when it begins (Male, slides 67–68).',
       ],
       table: {
         columns: ['When', 'Features'],
@@ -375,7 +375,7 @@ const lesson5: Draft = {
       title: 'The ovary',
       kind: 'structure',
       paragraphs: [
-        'Two almond-shaped ovaries lie on either side of the uterus. Each is covered by simple cuboidal germinal epithelium over a dense capsule, the tunica albuginea. The outer cortex is dense and granular with follicles, each containing an oocyte; the inner medulla is loose connective tissue with vessels, lymphatics and nerves (Female, slides 5–6).',
+        'Two almond-shaped ovaries lie on either side of the uterus. Each is covered by simple cuboidal **germinal epithelium** over a dense capsule, the tunica albuginea. The outer cortex is dense and granular with follicles, each containing an oocyte; the inner medulla is loose connective tissue with vessels, lymphatics and nerves (Female, slides 5–6).',
       ],
       sourceRefs: fe([5, 6]),
     },
@@ -395,7 +395,7 @@ const lesson5: Draft = {
     {
       title: 'The follicular phase',
       kind: 'pathway',
-      paragraphs: ['The ovarian cycle has a follicular phase (variable length), an ovulatory phase (~1 day) and a luteal phase (13–14 days). At the start of each cycle 30–40 primordial follicles are recruited (Female, slides 13–14).'],
+      paragraphs: ['The ovarian cycle has a follicular phase (variable length), an ovulatory phase (~**1 day**) and a luteal phase (**13–14 days**). At the start of each cycle 30–40 primordial follicles are recruited (Female, slides 13–14).'],
       steps: [
         { label: 'Primordial follicle', detail: 'A non-growing oocyte with one layer of flat granulosa cells.' },
         { label: 'Primary follicle', detail: 'Granulosa cells become cuboidal; the oocyte grows and lays down the zona pellucida.' },
@@ -539,8 +539,8 @@ const lesson7: Draft = {
       title: 'Estrogens',
       kind: 'definitions',
       paragraphs: [
-        'Steroid hormones made mainly in ovarian follicles, the corpus luteum and the placenta, with small amounts from the testes, adrenals, brain and fat. 17β-estradiol is the most abundant and potent; estrone and estriol are the others. Aromatase converts androgens to estrogens (Female, slide 52).',
-        'Transport: 60% bound to albumin, 38% to the sex hormone–binding globulin, 2% free. They act on receptors on the membrane or inside the cell (slide 53).',
+        'Steroid hormones made mainly in ovarian follicles, the corpus luteum and the placenta, with small amounts from the testes, adrenals, brain and fat. **17β-estradiol** is the most abundant and potent; estrone and estriol are the others. Aromatase converts androgens to estrogens (Female, slide 52).',
+        'Transport: **60%** bound to albumin, **38%** to the sex hormone–binding globulin, **2%** free. They act on receptors on the membrane or inside the cell (slide 53).',
       ],
       steps: [
         { label: 'Development', detail: 'Form the female tract and external genitals in the fetus; secondary sex characteristics at puberty; fuel then halt the adolescent growth spurt.' },
@@ -553,7 +553,7 @@ const lesson7: Draft = {
       title: 'Progestins',
       kind: 'definitions',
       paragraphs: [
-        'Made mainly in ovarian follicles, the corpus luteum, the placenta and the testes. Progesterone is the most abundant and potent; it is the building block for the other steroids. Transport: 80% albumin, 18% binding globulin, 2% free (Female, slides 57–58).',
+        'Made mainly in ovarian follicles, the **corpus luteum**, the placenta and the testes. Progesterone is the most abundant and potent; it is the building block for the other steroids. Transport: **80%** albumin, **18%** binding globulin, **2%** free (Female, slides 57–58).',
       ],
       steps: [
         { label: 'Breast', detail: 'Growth of lobules and alveoli.' },
@@ -602,8 +602,8 @@ const lesson8: Draft = {
       title: 'Puberty',
       kind: 'regulation',
       paragraphs: [
-        'Puberty is the transition to adulthood ending in mature gametes — usually 10–14 years in girls and 12–16 in boys. It requires maturation of the hypothalamic–pituitary–gonadal axis; body fat may play a part, with leptin from adipocytes a possible mediator (Sexual Response, slides 1–2).',
-        'The trigger is a change in hypothalamic kisspeptin and its receptor GPR54, which changes GnRH. Neurokinin B and dynorphin A, made with kisspeptin, may regulate it. Kisspeptin releases GnRH directly and LH and FSH indirectly, starting gonadal activity (slides 2–3).',
+        'Puberty is the transition to adulthood ending in mature gametes — usually **10–14 years** in girls and 12–16 in boys. It requires maturation of the hypothalamic–pituitary–gonadal axis; **body fat** may play a part, with leptin from adipocytes a possible mediator (Sexual Response, slides 1–2).',
+        'The trigger is a change in hypothalamic **kisspeptin** and its receptor GPR54, which changes GnRH. Neurokinin B and dynorphin A, made with kisspeptin, may regulate it. Kisspeptin releases GnRH directly and LH and FSH indirectly, starting gonadal activity (slides 2–3).',
       ],
       table: {
         columns: ['Girls', 'Boys'],
@@ -622,7 +622,7 @@ const lesson8: Draft = {
     {
       title: 'The climacteric',
       kind: 'comparison',
-      paragraphs: ['The climacteric (Greek klimaktēr, “rung of a ladder”) is the passage out of the reproductive phase of life. Men keep reproductive competence into their eighties; women lose it completely at menopause (Sexual Response, slide 10).'],
+      paragraphs: ['The **climacteric** (Greek klimaktēr, “rung of a ladder”) is the passage out of the reproductive phase of life. Men keep reproductive competence into their eighties; women lose it completely at menopause (Sexual Response, slide 10).'],
       table: {
         columns: ['', 'Andropause', 'Menopause'],
         rows: [
@@ -636,7 +636,7 @@ const lesson8: Draft = {
     {
       title: 'The sexual response',
       kind: 'definitions',
-      paragraphs: ['The sequence of physical and emotional changes with sexual arousal follows four phases — the “EPOR” model: excitement, plateau, orgasm and resolution. Timing can differ between the sexes (Sexual Response, slide 23).'],
+      paragraphs: ['The sequence of physical and emotional changes with sexual arousal follows four phases — the “EPOR” model: **excitement**, plateau, orgasm and resolution. Timing can differ between the sexes (Sexual Response, slide 23).'],
       sourceRefs: sr([23]),
     },
     {
@@ -685,7 +685,7 @@ const lesson9: Draft = {
       title: 'Fertilisation',
       kind: 'pathway',
       paragraphs: [
-        'Fertilisation — fusion of male and female gametes — usually occurs in the ampulla of the uterine tube. Of the millions of sperm ejaculated, over 99% never enter the cervix (leakage, or death in the acidic vagina); about 1% reach the ampulla, capacitating on the way (Sexual Response, slides 40–41).',
+        'Fertilisation — fusion of male and female gametes — usually occurs in the **ampulla** of the uterine tube. Of the millions of sperm ejaculated, over **99%** never enter the cervix (leakage, or death in the acidic vagina); about **1%** reach the ampulla, capacitating on the way (Sexual Response, slides 40–41).',
       ],
       steps: [
         { label: 'Cumulus oophorus', detail: 'Crossed using hyperactivated motility and hyaluronidases.' },
@@ -765,7 +765,7 @@ const lesson10: Draft = {
       title: 'Endocrine factors in labour',
       kind: 'regulation',
       paragraphs: [
-        'Parturition delivers the baby and placenta; gestation is about 38 weeks. It is started by the fetal–placental unit and needs coordinated endocrine and mechanical signals (Sexual Response, slide 65).',
+        'Parturition delivers the baby and placenta; gestation is about **38 weeks**. It is started by the fetal–placental unit and needs coordinated endocrine and mechanical signals (Sexual Response, slide 65).',
       ],
       table: {
         columns: ['Factor', 'Role'],
@@ -796,7 +796,7 @@ const lesson10: Draft = {
       title: 'Lactogenesis',
       kind: 'regulation',
       paragraphs: [
-        'In pregnancy estrogen, progesterone, rising prolactin and placental lactogen (hPL/hCS) develop the ducts, lobules and alveoli (Sexual Response, slide 80).',
+        'In pregnancy estrogen, progesterone, rising **prolactin** and placental lactogen (hPL/hCS) develop the ducts, lobules and alveoli (Sexual Response, slide 80).',
       ],
       steps: [
         { label: 'Lactogenesis I', detail: 'Begins late in pregnancy.' },
@@ -829,7 +829,7 @@ const lesson10: Draft = {
         ],
       },
       paragraphs: [
-        'Full breastfeeding (every 4 hours by day and 6 hours at night, with little supplementation) usually stops ovarian cycles and menstruation (Sexual Response, slides 87–88). Suckling releases β-endorphin in the hypothalamus, which:',
+        'Full breastfeeding (every **4 hours** by day and **6 hours** at night, with little supplementation) usually stops ovarian cycles and menstruation (Sexual Response, slides 87–88). Suckling releases **β-endorphin** in the hypothalamus, which:',
       ],
       steps: [
         { label: 'Inhibits GnRH', detail: 'Pulsatile LH secretion is impaired — the main mechanism suppressing follicles and ovulation.' },

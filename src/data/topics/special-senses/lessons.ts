@@ -26,7 +26,7 @@ const lesson1: Draft = {
       title: 'The eye and light',
       kind: 'overview',
       paragraphs: [
-        'The visual system detects and interprets light — electromagnetic waves. The human eye detects wavelengths of 400–700 nm, visible light. The eye is nearly a sphere about 24 mm across, with a wall of three layers: sclera, choroid and retina (Visual System, slides 1–2).',
+        'The visual system detects and interprets light — electromagnetic waves. The human eye detects wavelengths of **400–700 nm**, **visible light**. The eye is nearly a sphere about 24 mm across, with a wall of three layers: sclera, choroid and retina (Visual System, slides 1–2).',
       ],
       sourceRefs: vs([1, 2]),
     },
@@ -41,16 +41,16 @@ const lesson1: Draft = {
           ['Retina (inner, neural)', 'Contains rods and cones; covers the back of the eye except the optic disc (blind spot). The macula lutea has a central fovea centralis of cones only — the point of sharpest vision'],
         ],
       },
-      keyPoints: ['The iris is pigmented (eye colour); its circular and radial smooth muscles act antagonistically on the pupil. The lens is held by suspensory ligaments attached to the ciliary body (slide 4).'],
+      keyPoints: ['The iris is pigmented (eye colour); its **circular** and **radial** smooth muscles act **antagonistically** on the pupil. The lens is held by suspensory ligaments attached to the ciliary body (slide 4).'],
       sourceRefs: vs([2, 3, 4, 5, 6]),
     },
     {
       title: 'Cavities, lens and tears',
       kind: 'structure',
       paragraphs: [
-        'The lens divides the eye into a larger posterior cavity, filled with gelatinous vitreous humour, and an anterior cavity filled with watery aqueous humour. The anterior cavity has an anterior chamber (cornea to iris) and a posterior chamber (iris to lens) (Visual System, slides 6–7).',
-        'The lens is a transparent protein gel in an elastic sac, behind the pupil; it adds the optical power needed to focus light on the back of the eye (slide 8).',
-        'The conjunctiva is a thin transparent membrane over the front of the eyeball and inside the lids; its cells add mucus to the tears. The lacrimal glands in the upper lids, under parasympathetic control, secrete watery tears that keep the cornea smooth and clear; tears drain through the nasolacrimal duct into the nose (slides 8–9).',
+        'The lens divides the eye into two cavities:\n- A larger **posterior cavity**, filled with gelatinous vitreous humour.\n- An **anterior cavity** filled with watery aqueous humour. The anterior cavity has an anterior chamber (cornea to iris) and a posterior chamber (iris to lens) (Visual System, slides 6–7).',
+        'The lens is a **transparent protein gel** in an **elastic sac**, behind the pupil; it adds the **optical power** needed to focus light on the back of the eye (slide 8).',
+        'The conjunctiva is a thin transparent membrane over the front of the eyeball and inside the lids; its cells add mucus to the tears. The lacrimal glands in the upper lids, under parasympathetic control, secrete watery tears that keep the cornea smooth and clear; tears drain through the **nasolacrimal duct** into the nose (slides 8–9).',
       ],
       sourceRefs: vs([6, 7, 8, 9]),
     },
@@ -63,8 +63,8 @@ const lesson1: Draft = {
         { label: 'Drainage', detail: 'Through the trabecular meshwork into the canal of Schlemm, at the filtration angle between cornea and iris.' },
       ],
       keyPoints: [
-        'The balance of production and drainage sets intraocular pressure. If production exceeds drainage, pressure rises and damages the retina and optic nerve — glaucoma, which can cause blindness (slides 11–12).',
-        'Vitreous humour keeps enough pressure to stop the eyeball collapsing; it turns over slowly and may develop opacities (slide 14).',
+        'The balance of **production and drainage** sets **intraocular pressure**. If production *exceeds* drainage, pressure rises and damages the retina and optic nerve — glaucoma, which can cause **blindness** (slides 11–12).',
+        '**Vitreous humour** keeps enough pressure to stop the eyeball collapsing; it turns over *slowly* and may develop **opacities** (slide 14).',
       ],
       sourceRefs: vs([11, 12, 14]),
     },
@@ -97,15 +97,15 @@ const lesson2: Draft = {
       title: 'Image formation',
       kind: 'mechanism',
       paragraphs: [
-        'Refraction — bending of waves as they enter a medium of different speed — forms the image on the retina. The refractive media are the cornea, aqueous humour, lens and vitreous humour. About 80% of refraction happens at the cornea and 20% in the lens, whose refraction is adjustable (Visual System, slides 15–16).',
-        'The retinal image is real, left–right reversed, inverted and smaller; the brain interprets it as upright (slide 16).',
+        'Refraction — bending of waves as they enter a medium of different speed — forms the image on the retina. The **refractive media** are the cornea, aqueous humour, lens and vitreous humour. About 80% of refraction happens at the cornea and 20% in the lens, whose refraction is *adjustable* (Visual System, slides 15–16).',
+        'The retinal image is real, **left–right reversed**, **inverted** and smaller; the brain interprets it as **upright** (slide 16).',
       ],
       sourceRefs: vs([15, 16]),
     },
     {
       title: 'Accommodation',
       kind: 'comparison',
-      paragraphs: ['Accommodation adjusts the lens’s refractive power to bring objects at different distances into focus (Visual System, slide 18).'],
+      paragraphs: ['Accommodation adjusts the lens’s **refractive power** to bring objects at different distances into focus (Visual System, slide 18).'],
       table: {
         columns: ['', 'Near object', 'Far object'],
         rows: [
@@ -115,8 +115,8 @@ const lesson2: Draft = {
         ],
       },
       keyPoints: [
-        'The near point — closest clear focus — is often taken as 25 cm. Accommodation declines with age as the ciliary muscle and lens lose elasticity: presbyopia, making reading difficult; corrected with bifocals (slide 22).',
-        'Looking at a near object triggers the near response: accommodation, convergence of the visual axes and pupil constriction (slides 22–23).',
+        'The **near point** — closest clear focus — is often taken as **25 cm**. Accommodation **declines with age** as the ciliary muscle and lens lose elasticity: presbyopia, making reading difficult; corrected with bifocals (slide 22).',
+        'Looking at a near object triggers the near response: accommodation, **convergence** of the visual axes and **pupil constriction** (slides 22–23).',
       ],
       sourceRefs: vs([18, 19, 22, 23]),
     },
@@ -137,7 +137,7 @@ const lesson2: Draft = {
       title: 'Cataract',
       kind: 'clinical',
       paragraphs: [
-        'Cataract is clouding of the lens as its proteins, notably alpha-crystallins, clump into opaque areas. Causes: ageing, long-term UV exposure, trauma, diseases such as diabetes, smoking and toxins. It causes blurred sight, dazzle and altered colour vision, and is treated by replacing the lens with an artificial one (Visual System, slides 30–31).',
+        'Cataract is clouding of the lens as its proteins, notably **alpha-crystallins**, clump into opaque areas. Causes:\n- **Ageing**\n- Long-term **UV exposure**\n- **Trauma**\n- Diseases such as diabetes\n- **Smoking**\n- **Toxins**.\nIt causes **blurred sight**, **dazzle** and **altered colour vision**, and is treated by **replacing the lens** with an artificial one (Visual System, slides 30–31).',
       ],
       sourceRefs: vs([30, 31]),
     },
@@ -170,7 +170,7 @@ const lesson3: Draft = {
     {
       title: 'Layers of the retina',
       kind: 'structure',
-      paragraphs: ['The retina is 100–200 µm thick, with five basic cell types: photoreceptors (rods and cones), bipolar, horizontal, amacrine and ganglion cells (Visual System, slide 34). From outside in:'],
+      paragraphs: ['The retina is 100–200 µm thick, with **five basic cell types**: photoreceptors (rods and cones), **bipolar**, horizontal, **amacrine** and ganglion cells (Visual System, slide 34). From outside in:'],
       steps: [
         { label: 'Pigment epithelium', detail: 'One cell thick; absorbs stray light.' },
         { label: 'Outer and inner segment layers', detail: 'Of the photoreceptors.' },
@@ -181,15 +181,15 @@ const lesson3: Draft = {
         { label: 'Ganglion cell layer', detail: 'Ganglion (and amacrine) cell bodies; their axons form the optic nerve fibre layer, leaving at the optic disc.' },
       ],
       keyPoints: [
-        'Light enters from the ganglion side and crosses every layer before reaching the rods and cones (slide 40).',
-        'At the fovea there are almost only cones, at their highest density; the other cells move aside and there are no blood vessels (slides 36–37).',
+        'Light enters from the **ganglion side** and crosses **every layer** before reaching the rods and cones (slide 40).',
+        'At the fovea there are almost **only cones**, at their highest density; the other cells move aside and there are **no blood vessels** (slides 36–37).',
       ],
       sourceRefs: vs([34, 35, 36, 37, 40, 41]),
     },
     {
       title: 'Rods and cones',
       kind: 'comparison',
-      paragraphs: ['Each photoreceptor has an outer segment, inner segment, cell body and synaptic terminal (Visual System, slide 43).'],
+      paragraphs: ['Each photoreceptor has an outer segment, inner segment, cell body and **synaptic terminal** (Visual System, slide 43).'],
       table: {
         columns: ['', 'Rods', 'Cones'],
         rows: [
@@ -200,7 +200,7 @@ const lesson3: Draft = {
           ['Pigment', 'Rhodopsin (purple): 11-cis retinal + scotopsin', 'Iodopsin (violet): 11-cis retinal + photopsin'],
         ],
       },
-      keyPoints: ['At twilight (mesopic range) rods are coupled to cones by gap junctions, so rod signals travel in the cone pathway (slide 45).'],
+      keyPoints: ['At twilight (**mesopic** range) rods are coupled to cones by gap junctions, so rod signals travel in the **cone pathway** (slide 45).'],
       sourceRefs: vs([43, 44, 45, 47, 56]),
     },
     {
@@ -223,15 +223,15 @@ const lesson3: Draft = {
         { label: 'CNG channels close', detail: 'Na⁺ and Ca²⁺ influx stops while K⁺ still leaves and the Na⁺/K⁺ pump works.' },
         { label: 'Hyperpolarisation', detail: 'From about −30 to −90 mV; glutamate release falls.' },
       ],
-      keyPoints: ['Three cone types each contain a different photopsin, sensitive to red (520–700 nm), green (450–600 nm) or blue (360–480 nm) light; transduction is similar to rods (slides 56–57).'],
+      keyPoints: ['**Three cone types** each contain a different **photopsin**, sensitive to **red (520–700 nm)**, **green (450–600 nm)** or **blue (360–480 nm)** light; transduction is similar to rods (slides 56–57).'],
       sourceRefs: vs([51, 52, 56, 57]),
     },
     {
       title: 'Recovery',
       kind: 'regulation',
       paragraphs: [
-        'Pigment: all-trans retinal is released and reduced to all-trans retinol (retinol dehydrogenase), carried to the pigment epithelium, re-made into 11-cis retinal and returned to join opsin as rhodopsin — without light (Visual System, slide 58).',
-        'Receptor: with Ca²⁺ influx blocked, Ca²⁺ keeps leaving by the Na⁺/Ca²⁺-K⁺ exchanger. Falling Ca²⁺ triggers recovery (slides 60–61):',
+        'Pigment: all-trans retinal is released and reduced to **all-trans retinol** (**retinol dehydrogenase**), carried to the pigment epithelium, re-made into 11-cis retinal and returned to join opsin as **rhodopsin** — *without* light (Visual System, slide 58).',
+        '**Receptor**: with Ca²⁺ influx blocked, Ca²⁺ keeps leaving by the **Na⁺/Ca²⁺-K⁺ exchanger**. **Falling Ca²⁺** triggers recovery (slides 60–61):',
       ],
       steps: [
         { label: 'GCAP', detail: 'Freed of Ca²⁺, activates guanylyl cyclase → more cGMP.' },
@@ -270,8 +270,8 @@ const lesson4: Draft = {
       title: 'Processing in the retina',
       kind: 'mechanism',
       paragraphs: [
-        'Rods and cones signal to bipolar cells directly or through horizontal cells. Many rods converge on one bipolar cell, but only one or a few cones do: convergence increases sensitivity but reduces acuity in the rod pathway (Visual System, slide 63).',
-        'Horizontal cell connections give bipolar cells a receptive field of two concentric discs, producing on-centre and off-centre bipolar cells. Most bipolar cells synapse with amacrine cells; most input to ganglion cells comes from amacrine cells (slides 63–64).',
+        'Rods and cones signal to **bipolar cells** directly or through horizontal cells. Many rods converge on one bipolar cell, but only one or a few cones do: **convergence** *increases* sensitivity but *reduces* acuity in the rod pathway (Visual System, slide 63).',
+        'Horizontal cell connections give bipolar cells a receptive field of **two concentric discs**, producing on-centre and off-centre bipolar cells. Most bipolar cells synapse with amacrine cells; most input to ganglion cells comes from amacrine cells (slides 63–64).',
       ],
       steps: [
         { label: 'Dark', detail: 'Depolarised photoreceptors release glutamate (described as inhibitory) onto bipolar cells.' },
@@ -289,7 +289,7 @@ const lesson4: Draft = {
     {
       title: 'The optic pathway',
       kind: 'pathway',
-      paragraphs: ['Light from the temporal visual field falls on the nasal hemiretina, and light from the nasal field on the temporal hemiretina (Visual System, slide 68).'],
+      paragraphs: ['Light from the **temporal visual field** falls on the **nasal hemiretina**, and light from the **nasal field** on the **temporal hemiretina** (Visual System, slide 68).'],
       steps: [
         { label: 'Optic nerves' },
         { label: 'Optic chiasm', detail: 'Nasal hemiretina fibres cross to the opposite optic tract; temporal fibres stay on the same side.' },
@@ -343,7 +343,7 @@ const lesson5: Draft = {
       title: 'Colour vision',
       kind: 'classification',
       paragraphs: [
-        'Three cone types, each responding to red, green or blue, give trichromatic colour vision; combinations make other colours (Visual System, slide 74). Colour blindness affects about 1 in 12 males and 1 in 20 females (slide 76).',
+        '**Three cone types**, each responding to red, green or blue, give trichromatic colour vision; combinations make other colours (Visual System, slide 74). **Colour blindness** affects about 1 in 12 males and **1 in 20 females** (slide 76).',
       ],
       table: {
         columns: ['Term', 'Meaning'],
@@ -354,7 +354,7 @@ const lesson5: Draft = {
           ['Monochromat', 'No cones, or only one type'],
         ],
       },
-      keyPoints: ['Usually inherited. Red/green deficiency is about 99% of cases; blue/yellow is rare. Tested with the Ishihara test (slides 77–78).'],
+      keyPoints: ['Usually inherited. **Red/green deficiency** is about **99%** of cases; blue/yellow is *rare*. Tested with the **Ishihara test** (slides 77–78).'],
       sourceRefs: vs([74, 76, 77, 78]),
     },
     {
@@ -368,15 +368,15 @@ const lesson5: Draft = {
           ['Time', 'Nearly maximal in 20 min; cones adapt first, rods for up to 4 hours', 'About 5 minutes'],
         ],
       },
-      keyPoints: ['Vitamin A deficiency impairs dark adaptation: night blindness (nyctalopia) (slide 83).'],
+      keyPoints: ['**Vitamin A deficiency** impairs dark adaptation: night blindness (**nyctalopia**) (slide 83).'],
       sourceRefs: vs([82, 83, 85]),
     },
     {
       title: 'The pupil',
       kind: 'pathway',
       paragraphs: [
-        'Too much light can damage the retina; too little gives a dim image. Radial iris muscles dilate the pupil (sympathetic); circular muscles constrict it (parasympathetic — blocked by atropine). In very bright light the lids close (Visual System, slides 86–87).',
-        'Light in one eye constricts that pupil (pupillary light reflex) and the other pupil too (consensual light reflex) (slide 87).',
+        'Too much light can damage the retina; too little gives a dim image. Radial iris muscles **dilate** the pupil (sympathetic); **circular** muscles **constrict** it (parasympathetic — blocked by atropine). In very bright light the **lids close** (Visual System, slides 86–87).',
+        'Light in one eye constricts that pupil (**pupillary light reflex**) and the *other* pupil too (**consensual** light reflex) (slide 87).',
       ],
       steps: [
         { label: 'Afferent', detail: 'Some optic tract fibres leave before the LGN for the pretectal nucleus of the midbrain.' },
@@ -389,7 +389,7 @@ const lesson5: Draft = {
     {
       title: 'Eye movements',
       kind: 'classification',
-      paragraphs: ['Eye movements keep images on the fovea: to fixate objects, follow moving ones, and compensate for our own movement (Visual System, slide 92).'],
+      paragraphs: ['Eye movements keep images on the fovea:\n- To **fixate** objects.\n- To **follow** moving ones.\n- To **compensate** for our own movement (Visual System, slide 92).'],
       terms: [
         { term: 'Saccades', meaning: 'Rapid, ballistic movements that abruptly change fixation (from A to B).' },
         { term: 'Smooth pursuit', meaning: 'Slower tracking that keeps a moving target on the fovea.' },
@@ -407,7 +407,7 @@ const lesson5: Draft = {
           ['Inferior oblique', 'Extorsion (top of eye away from the nose)'],
         ],
       },
-      keyPoints: ['Each muscle’s action depends on the position of the eye when it contracts (slide 97).'],
+      keyPoints: ['Each muscle’s action depends on the **position of the eye** when it contracts (slide 97).'],
       sourceRefs: vs([92, 93, 94, 95, 97, 99, 100]),
     },
   ],
@@ -438,7 +438,7 @@ const lesson6: Draft = {
     {
       title: 'Three parts of the ear',
       kind: 'structure',
-      paragraphs: ['All three parts serve hearing; only the inner ear serves balance. The ear hears 20–20,000 Hz (Auditory, slides 1–2).'],
+      paragraphs: ['All three parts serve **hearing**; *only* the inner ear serves **balance**. The ear hears **20–20,000 Hz** (Auditory, slides 1–2).'],
       table: {
         columns: ['Part', 'Features'],
         rows: [
@@ -452,7 +452,7 @@ const lesson6: Draft = {
     {
       title: 'The cochlea',
       kind: 'structure',
-      paragraphs: ['A snail shell of about 2¾ turns around a bony core (modiolus) with a spiral lamina (Auditory, slide 12). It has three canals:'],
+      paragraphs: ['A snail shell of about **2¾ turns** around a bony core (modiolus) with a **spiral lamina** (Auditory, slide 12). It has three canals:'],
       table: {
         columns: ['Canal', 'Fluid', 'Notes'],
         rows: [
@@ -461,13 +461,13 @@ const lesson6: Draft = {
           ['Scala media (cochlear duct)', 'Endolymph', 'Membranous; holds the organ of Corti. Reissner’s membrane separates it from the vestibuli; the basilar membrane is its floor'],
         ],
       },
-      keyPoints: ['The basilar membrane is narrowest and stiffest at the base, widest and most flexible at the helicotrema (slide 14).'],
+      keyPoints: ['The basilar membrane is **narrowest and stiffest at the base**, **widest and most flexible at the helicotrema** (slide 14).'],
       sourceRefs: av([12, 13, 14]),
     },
     {
       title: 'The organ of Corti',
       kind: 'comparison',
-      paragraphs: ['It rests on the basilar membrane; hair cells sit on the membrane with their stereocilia touching the tectorial membrane, and auditory nerve fibres lie beneath (Auditory, slide 20).'],
+      paragraphs: ['It rests on the **basilar membrane**; hair cells sit on the membrane with their stereocilia touching the tectorial membrane, and **auditory nerve fibres** lie beneath (Auditory, slide 20).'],
       table: {
         columns: ['', 'Inner hair cells', 'Outer hair cells'],
         rows: [
@@ -482,7 +482,7 @@ const lesson6: Draft = {
       title: 'Sound',
       kind: 'definitions',
       paragraphs: [
-        'Sound is a series of longitudinal compression waves — alternating condensation and rarefaction — travelling at about 340 m/s in air. Its components are amplitude, wavelength and frequency. Intensity is measured in decibels (Auditory, slides 28–29).',
+        'Sound is a series of **longitudinal compression waves** — alternating **condensation** and rarefaction — travelling at about **340 m/s** in air. Its components are amplitude, wavelength and frequency. Intensity is measured in decibels (Auditory, slides 28–29).',
       ],
       table: {
         columns: ['Sound', 'dB'],
@@ -497,8 +497,8 @@ const lesson6: Draft = {
         ],
       },
       keyPoints: [
-        'Any sound above 85 dB can damage hearing; 8 hours at 90 dB does; any exposure to 140 dB causes immediate damage and pain (slide 30).',
-        'The ear is most sensitive at 500–4000 Hz — the speech band (slide 31).',
+        'Any sound above 85 dB can damage hearing; **8 hours at 90 dB** does; any exposure to 140 dB causes **immediate damage and pain** (slide 30).',
+        'The ear is most sensitive at **500–4000 Hz** — the **speech band** (slide 31).',
       ],
       sourceRefs: av([28, 29, 30, 31]),
     },
@@ -576,8 +576,8 @@ const lesson7: Draft = {
         { label: 'Primary auditory cortex (temporal lobe)' },
       ],
       keyPoints: [
-        'A lesion of the auditory nerve or the cochlear nuclei causes deafness in the same ear; lesions above the cochlear nuclei do not cause one-sided deafness, because the pathway is bilateral (slide 44).',
-        'The superior olive localises sound. The left hemisphere (Wernicke’s area) recognises speech; the right processes non-verbal sound, including music (slide 47).',
+        'A lesion of the **auditory nerve** or the **cochlear nuclei** causes deafness in the **same ear**; lesions *above* the cochlear nuclei do *not* cause one-sided deafness, because the pathway is bilateral (slide 44).',
+        'The superior olive localises sound. The left hemisphere (Wernicke’s area) recognises speech; the **right** processes **non-verbal sound**, including music (slide 47).',
       ],
       sourceRefs: av([43, 44, 47]),
     },
@@ -593,7 +593,7 @@ const lesson7: Draft = {
           ['Causes', 'Wax, infection', 'Loud noise, head injury, infection, ageing; congenital causes (infection, drugs, lack of oxygen, genetics)'],
         ],
       },
-      keyPoints: ['An audiogram shows the loss at each frequency (slide 51).'],
+      keyPoints: ['An audiogram shows the loss **at each frequency** (slide 51).'],
       sourceRefs: av([48, 49, 50, 51]),
     },
   ],
@@ -624,7 +624,7 @@ const lesson8: Draft = {
       title: 'Overview',
       kind: 'overview',
       paragraphs: [
-        'The vestibular system detects the position and motion of the head, maintaining visual and postural stability. Three semicircular canals sense angular acceleration; the saccule and utricle (otolith organs) sense linear acceleration (Auditory, slides 52–53).',
+        'The vestibular system detects the **position and motion of the head**, maintaining **visual and postural stability**:\n- Three semicircular canals sense angular acceleration.\n- The saccule and utricle (otolith organs) sense linear acceleration (Auditory, slides 52–53).',
       ],
       sourceRefs: av([52, 53]),
     },
@@ -632,7 +632,7 @@ const lesson8: Draft = {
       title: 'Semicircular canals',
       kind: 'pathway',
       paragraphs: [
-        'The anterior, posterior and horizontal canals lie roughly at right angles to each other, behind the vestibule, filled with endolymph. Each has a dilatation, the ampulla, holding the crista ampullaris: hair cells whose stereocilia are embedded in a gelatinous cupula that blocks the ampulla. The tallest cilium is the kinocilium (Auditory, slides 54–55).',
+        'The **anterior**, **posterior** and **horizontal** canals lie roughly at right angles to each other, behind the vestibule, filled with endolymph. Each has a dilatation, the ampulla, holding the crista ampullaris: hair cells whose stereocilia are embedded in a gelatinous cupula that blocks the ampulla. The tallest cilium is the kinocilium (Auditory, slides 54–55).',
       ],
       steps: [
         { label: 'Rotation', detail: 'The endolymph lags behind because of its inertia and deflects the cupula.' },
@@ -653,7 +653,7 @@ const lesson8: Draft = {
         ],
       },
       paragraphs: [
-        'Both are in the bony vestibule with endolymph continuous with the cochlear duct. Their hair cells have stereocilia and one kinocilium embedded in an otolith membrane containing CaCO₃ crystals (otoconia). In linear acceleration the denser crystals lag behind; bending towards the kinocilium excites and away inhibits, changing the firing of VIII (Auditory, slides 62–68).',
+        'Both are in the **bony vestibule** with **endolymph** continuous with the cochlear duct. Their hair cells have stereocilia and one **kinocilium** embedded in an **otolith membrane** containing **CaCO₃ crystals** (otoconia). In **linear acceleration** the denser crystals **lag behind**; bending *towards* the kinocilium **excites** and *away* **inhibits**, changing the firing of VIII (Auditory, slides 62–68).',
       ],
       sourceRefs: av([62, 63, 64, 68]),
     },
@@ -666,7 +666,7 @@ const lesson8: Draft = {
         { label: 'Medial longitudinal fasciculus', detail: 'To midbrain nuclei of the extraocular muscles — eye movements that compensate for head movement.' },
         { label: 'Vestibulocerebellar tracts', detail: 'To the cerebellum for coordination, balance and tone.' },
       ],
-      keyPoints: ['Disturbance of the apparatus or its medullary centres causes dizziness, imbalance, disturbed tone and nystagmus (slide 72).'],
+      keyPoints: ['Disturbance of the apparatus or its **medullary centres** causes dizziness, **imbalance**, **disturbed tone** and nystagmus (slide 72).'],
       sourceRefs: av([71, 72]),
     },
   ],
@@ -697,14 +697,14 @@ const lesson9: Draft = {
       title: 'The chemical senses',
       kind: 'overview',
       paragraphs: [
-        'Smell and taste are our oldest senses, detecting chemicals in air (smell) or dissolved in liquid (taste). They complement each other, are essential for feeding, mating and avoiding danger, and connect to brain centres for emotion, thirst, sex, hunger and memory (Chemical Senses, slides 1–2).',
+        'Smell and taste are our **oldest senses**, detecting chemicals in air (smell) or dissolved in liquid (taste). They complement each other, are essential for **feeding, mating and avoiding danger**, and connect to brain centres for **emotion, thirst, sex, hunger and memory** (Chemical Senses, slides 1–2).',
       ],
       sourceRefs: cs([1, 2]),
     },
     {
       title: 'Five tastes',
       kind: 'classification',
-      paragraphs: ['Taste organs are mainly on the tongue, and also on the palate, pharynx and epiglottis (Chemical Senses, slide 4).'],
+      paragraphs: ['Taste organs are mainly on the **tongue**, and also on the **palate**, **pharynx** and **epiglottis** (Chemical Senses, slide 4).'],
       table: {
         columns: ['Taste', 'Evoked by'],
         rows: [
@@ -730,15 +730,15 @@ const lesson9: Draft = {
         ],
       },
       keyPoints: [
-        'Taste cells live only about 250 ± 50 hours; their apical microvilli project into the taste pore (slides 9–10).',
-        'Papillae: fungiform (front two-thirds), foliate (edges), circumvallate (back third) carry taste buds; filiform — the most numerous — are mechanical only. There is no tongue “map”: all five tastes are sensed everywhere (slides 11–12).',
+        'Taste cells live only about **250 ± 50 hours**; their apical microvilli project into the **taste pore** (slides 9–10).',
+        'Papillae: fungiform (front two-thirds), foliate (edges), circumvallate (back third) carry taste buds; filiform — the most numerous — are **mechanical only**. There is *no* tongue “map”: all five tastes are sensed everywhere (slides 11–12).',
       ],
       sourceRefs: cs([8, 9, 10, 11, 12]),
     },
     {
       title: 'Transduction',
       kind: 'mechanism',
-      paragraphs: ['Stimuli pass through ion channels (salt, sour), block them (sour, bitter), open them (some sweet amino acids) or act on receptors linked to second messengers (sweet, bitter). The resulting receptor potential releases transmitter, giving a generator potential in the afferent (Chemical Senses, slides 15–16).'],
+      paragraphs: ['Stimuli may:\n- Pass through ion channels (salt, sour).\n- **Block** them (sour, bitter).\n- **Open** them (some sweet amino acids).\n- Act on **receptors linked to second messengers** (sweet, bitter).\nThe resulting **receptor potential** releases transmitter, giving a **generator potential** in the afferent (Chemical Senses, slides 15–16).'],
       table: {
         columns: ['Taste', 'Mechanism'],
         rows: [
@@ -789,15 +789,15 @@ const lesson10: Draft = {
       title: 'Odours and the olfactory epithelium',
       kind: 'structure',
       paragraphs: [
-        'Smells are molecules small and light enough to vaporise. Smell uses more of the brain than any other sense. Humans recognise ten primary odours: fragrant, fruity, citrus, woody and resinous, chemical, sweet, minty, toasted and nutty, pungent, and decayed (Chemical Senses, slides 26–27).',
-        'The olfactory epithelium, about 4.8 cm² in the roof of the nasal cavity, holds millions of receptor cells — the endings of primary afferent neurons. Its three cell types are olfactory sensory neurons, supporting (sustentacular) cells and basal cells that generate new neurons. Cilia project from the receptors into mucus made by underlying olfactory glands; odorants dissolve in the mucus to stimulate them (slides 27–29).',
+        'Smells are molecules **small and light enough to vaporise**. Smell uses **more of the brain** than any other sense. Humans recognise **ten primary odours**:\n- Fragrant\n- Fruity\n- Citrus\n- Woody and resinous\n- Chemical\n- Sweet\n- Minty\n- Toasted and nutty\n- Pungent\n- Decayed (Chemical Senses, slides 26–27).',
+        'The olfactory epithelium, about 4.8 cm² in the roof of the nasal cavity, holds millions of receptor cells — the endings of **primary afferent neurons**. Its three cell types are:\n- **Olfactory sensory neurons**.\n- **Supporting (sustentacular) cells**.\n- **Basal cells** that generate new neurons.\nCilia project from the receptors into mucus made by underlying **olfactory glands**; odorants dissolve in the mucus to stimulate them (slides 27–29).',
       ],
       sourceRefs: cs([26, 27, 28]),
     },
     {
       title: 'Olfactory transduction',
       kind: 'pathway',
-      paragraphs: ['Odorants have 3–4 to 18–20 carbon atoms and are both water- and lipid-soluble (Chemical Senses, slide 29).'],
+      paragraphs: ['Odorants have **3–4 to 18–20 carbon atoms** and are both **water- and lipid-soluble** (Chemical Senses, slide 29).'],
       steps: [
         { label: 'Binding', detail: 'An odorant binds a receptor molecule in the cilia.' },
         { label: 'Odorant-specific G protein', detail: 'Activates adenylate cyclase: ATP → cAMP.' },
@@ -805,7 +805,7 @@ const lesson10: Draft = {
         { label: 'Cl⁻ efflux', detail: 'Ca²⁺ opens Ca²⁺-gated Cl⁻ channels; Cl⁻ leaves, depolarising further.' },
         { label: 'Action potential', detail: 'The receptor potential brings the axon to threshold.' },
       ],
-      keyPoints: ['The firing rate depends on the odorant’s concentration (slides 30–31).'],
+      keyPoints: ['The **firing rate** depends on the odorant’s **concentration** (slides 30–31).'],
       sourceRefs: cs([29, 30, 31]),
     },
     {

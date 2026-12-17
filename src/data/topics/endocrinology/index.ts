@@ -5,8 +5,8 @@
 //   questions.ts    — the topic question bank (quiz layer)
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
-import { withPolish } from '@/data/lesson-polish';
-import { polishChunk } from '@/data/topics/endocrinology/polish';
+import { withSpellOut } from '@/data/spell-out';
+import { spellOutChunk } from '@/data/topics/endocrinology/spell-out';
 import { lessons } from '@/data/topics/endocrinology/lessons';
 import { questions } from '@/data/topics/endocrinology/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/endocrinology/sources';
@@ -28,5 +28,5 @@ const built = buildTopic({
   diagrams: [],
 });
 
-// Lists, highlights, bold key words and spelled-out short forms (src/data/lesson-polish.ts).
-export const endocrinology = withPolish(built, polishChunk);
+// Every short form is spelled out the first time a reading section uses it; the marks are in the text.
+export const endocrinology = withSpellOut(built, spellOutChunk);

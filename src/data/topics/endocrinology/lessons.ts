@@ -28,7 +28,7 @@ const lesson1: Draft = {
     {
       title: 'Ways cells communicate',
       kind: 'overview',
-      paragraphs: ['Cells communicate through neurons and through chemicals. Chemical signals are named by the route they take (Introduction, p. 2):'],
+      paragraphs: ['Cells communicate through **neurons** and through chemicals. Chemical signals are named by the **route** they take (Introduction, p. 2):'],
       terms: [
         { term: 'Autocrine', meaning: 'Acts on the cell that made it — via the intracellular fluid.' },
         { term: 'Paracrine', meaning: 'Acts on nearby cells — via the extracellular fluid.' },
@@ -62,28 +62,28 @@ const lesson1: Draft = {
         ],
       },
       keyPoints: [
-        'A hormone acts only on target cells with its receptor — a lock-and-key relationship (Introduction, p. 7).',
-        'Hormones acting on membrane receptors work through second messengers: signal transduction.',
+        'A hormone acts *only* on **target cells** with its receptor — a **lock-and-key** relationship (Introduction, p. 7).',
+        'Hormones acting on **membrane receptors** work through second messengers: **signal transduction**.',
       ],
       sourceRefs: intro([6, 7]),
     },
     {
       title: 'Control of secretion',
       kind: 'regulation',
-      paragraphs: ['Secretion may come in short bursts, at fluctuating levels, or cyclically with a 24-hour variation. It is controlled by four main kinds of input (Introduction, p. 9):'],
+      paragraphs: ['Secretion may come in short bursts, at **fluctuating levels**, or **cyclically** with a **24-hour** variation. It is controlled by **four main kinds of input** (Introduction, p. 9):'],
       steps: [
         { label: 'Changes in plasma mineral concentration', detail: 'e.g. calcium controlling PTH (Lesson 7).' },
         { label: 'Changes in organic nutrients', detail: 'e.g. glucose controlling insulin (Lesson 6).' },
         { label: 'Neurons, via neurotransmitters', detail: 'So secretion can be altered by drugs.' },
         { label: 'Another hormone acting on the gland', detail: 'e.g. TSH on the thyroid.' },
       ],
-      keyPoints: ['Hormonal control works by feedback: negative feedback (the commonest) and positive feedback, through short, intermediate and long loops (p. 23).'],
+      keyPoints: ['Hormonal control works by **feedback**: negative feedback (the *commonest*) and positive feedback, through **short, intermediate and long loops** (p. 23).'],
       sourceRefs: intro([9, 23, 24, 25]),
     },
     {
       title: 'Primary and secondary disorders',
       kind: 'clinical',
-      paragraphs: ['The anterior pituitary mainly makes trophic hormones — hormones that stimulate the production and secretion of other hormones. A defect can lie in the gland itself or in its trophic control (Introduction, p. 26):'],
+      paragraphs: ['The anterior pituitary mainly makes trophic hormones — hormones that stimulate the production and secretion of other hormones. A defect can lie in the **gland itself** or in its **trophic control** (Introduction, p. 26):'],
       table: {
         columns: ['', 'Primary (1°)', 'Secondary (2°)'],
         rows: [
@@ -123,8 +123,8 @@ const lesson2: Draft = {
       title: 'The hypothalamus',
       kind: 'overview',
       paragraphs: [
-        'The hypothalamus synthesises two hormones in its paraventricular and supraoptic nuclei, and controls the anterior pituitary (Introduction, p. 10).',
-        'It regulates the anterior pituitary by secreting releasing and inhibiting factors. These pass down the hypothalamo-pituitary portal system and do not enter the systemic circulation (p. 19).',
+        'The hypothalamus synthesises **two hormones** in its **paraventricular** and **supraoptic nuclei**, and controls the anterior pituitary (Introduction, p. 10).',
+        'It regulates the anterior pituitary by secreting **releasing and inhibiting factors**. These pass down the hypothalamo-pituitary portal system and do *not* enter the systemic circulation (p. 19).',
       ],
       table: {
         columns: ['Hypothalamic hormone', 'Effect on the anterior pituitary'],
@@ -144,7 +144,7 @@ const lesson2: Draft = {
       title: 'The posterior pituitary',
       kind: 'structure',
       paragraphs: [
-        'The anterior pituitary is the adenohypophysis; the posterior pituitary is the neurohypophysis. The posterior hormones — ADH (vasopressin) and oxytocin — are formed in the hypothalamus and move down the nerve fibres for storage in the posterior pituitary, carried by proteins called neurophysins (Introduction, p. 11).',
+        'The anterior pituitary is the adenohypophysis; the posterior pituitary is the neurohypophysis. The posterior hormones — ADH (**vasopressin**) and oxytocin — are formed in the **hypothalamus** and move down the nerve fibres for storage in the posterior pituitary, carried by proteins called neurophysins (Introduction, p. 11).',
       ],
       sourceRefs: intro([11]),
     },
@@ -152,8 +152,8 @@ const lesson2: Draft = {
       title: 'Oxytocin',
       kind: 'mechanism',
       paragraphs: [
-        'Oxytocin is a peptide. It contracts the uterus at the end of pregnancy and causes milk ejection — the let-down reflex. It is secreted in response to afferent impulses from the cervix in late pregnancy, and the uterus has more receptors in pregnancy because of uterine distension and oestrogen (Introduction, p. 12).',
-        'Milk has already been secreted into the alveoli, but it cannot be sucked out unless it is ejected into the ducts (p. 13):',
+        'Oxytocin is a peptide. It:\n- Contracts the uterus at the end of pregnancy\n- Causes **milk ejection** — the let-down reflex\nIt is secreted in response to **afferent impulses from the cervix** in late pregnancy, and the uterus has **more receptors** in pregnancy because of **uterine distension** and oestrogen (Introduction, p. 12).',
+        'Milk has already been secreted into the alveoli, but it cannot be sucked out unless it is **ejected into the ducts** (p. 13):',
       ],
       steps: [
         { label: 'Baby sucks' },
@@ -168,7 +168,7 @@ const lesson2: Draft = {
     {
       title: 'ADH (arginine vasopressin)',
       kind: 'regulation',
-      paragraphs: ['ADH is a peptide that controls water and electrolyte balance (Introduction, p. 16). Its secretion is controlled by:'],
+      paragraphs: ['ADH is a **peptide** that controls **water and electrolyte balance** (Introduction, p. 16). Its secretion is controlled by:'],
       terms: [
         { term: 'Baroreceptors', meaning: 'Atrial volume receptors: a reduced ECF volume (diarrhoea, haemorrhage) increases ADH.' },
         { term: 'Osmoreceptors', meaning: 'Located in the hypothalamus.' },
@@ -188,7 +188,7 @@ const lesson2: Draft = {
           ['Body', 'Dehydration and thirst', 'Mild water retention; hyponatraemia and hypo-osmolality'],
         ],
       },
-      keyPoints: ['In SIADH the low sodium is due to excess water, not to a loss of Na⁺ (Introduction, p. 18).'],
+      keyPoints: ['In SIADH the low sodium is due to **excess water**, *not* to a loss of **Na⁺** (Introduction, p. 18).'],
       sourceRefs: intro([17, 18]),
     },
   ],
@@ -238,7 +238,7 @@ const lesson3: Draft = {
     {
       title: 'What growth hormone does',
       kind: 'mechanism',
-      paragraphs: ['Growth hormone is a peptide that stimulates postnatal somatic growth and development — hypertrophy and hyperplasia of all tissues. Its metabolic effects are directed at promoting growth (Introduction, p. 28):'],
+      paragraphs: ['**Growth hormone** is a **peptide** that stimulates **postnatal somatic growth** and development — hypertrophy and hyperplasia of all tissues. Its metabolic effects are directed at **promoting growth** (Introduction, p. 28):'],
       table: {
         columns: ['Target', 'Effects'],
         rows: [
@@ -248,13 +248,13 @@ const lesson3: Draft = {
           ['Bone (chondrocytes)', '↑ linear growth at the epiphyseal plates; ↑ amino acid uptake, protein, RNA and DNA synthesis, collagen, chondroitin sulphate, cell size and number'],
         ],
       },
-      keyPoints: ['Its action is not direct: it is mediated by insulin-like growth factors made in the liver — the somatomedins (p. 32).'],
+      keyPoints: ['Its action is *not* direct: it is mediated by insulin-like growth factors made in the liver — the somatomedins (p. 32).'],
       sourceRefs: intro([28, 29, 30, 31, 32]),
     },
     {
       title: 'Control of growth hormone',
       kind: 'regulation',
-      paragraphs: ['Secretion varies through the day. It is slightly higher in children, peaks at puberty and falls to adult levels and in old age (Introduction, p. 32).'],
+      paragraphs: ['Secretion **varies through the day**. It:\n- Is slightly higher in **children**\n- **Peaks at puberty**\n- Falls to **adult levels** and in old age (Introduction, p. 32).'],
       table: {
         columns: ['Stimulate GH', 'Inhibit GH'],
         rows: [
@@ -270,7 +270,7 @@ const lesson3: Draft = {
     {
       title: 'Too much or too little growth hormone',
       kind: 'clinical',
-      paragraphs: ['Hypersecretion, from hyperactive cells or tumours, looks different depending on age (Introduction, pp. 35–37):'],
+      paragraphs: ['**Hypersecretion**, from **hyperactive cells** or **tumours**, looks different depending on **age** (Introduction, pp. 35–37):'],
       table: {
         columns: ['', 'Before puberty: gigantism', 'After puberty: acromegaly'],
         rows: [
@@ -279,15 +279,15 @@ const lesson3: Draft = {
         ],
       },
       keyPoints: [
-        'Other effects: growth of other glands, hirsutism, visual field changes, gynaecomastia and lactation (p. 37).',
-        'Hyposecretion: pituitary dwarfism. Lack of GH receptors: Laron dwarfism (p. 37).',
+        'Other effects: growth of **other glands**, **hirsutism**, **visual field changes**, **gynaecomastia** and **lactation** (p. 37).',
+        '**Hyposecretion**: pituitary dwarfism. Lack of **GH receptors**: Laron dwarfism (p. 37).',
       ],
       sourceRefs: intro([35, 36, 37]),
     },
     {
       title: 'Prolactin',
       kind: 'regulation',
-      paragraphs: ['Prolactin is a peptide that stimulates breast development and milk production (lactation) (Introduction, p. 40).'],
+      paragraphs: ['Prolactin is a **peptide** that stimulates **breast development** and **milk production** (**lactation**) (Introduction, p. 40).'],
       table: {
         columns: ['Stimulate prolactin', 'Inhibit prolactin'],
         rows: [
@@ -302,14 +302,14 @@ const lesson3: Draft = {
         { label: 'Pregnancy', detail: 'With oestrogen and progesterone: development of the lobules of alveoli where milk is made.' },
         { label: 'After delivery', detail: 'With insulin and cortisol: milk secretion.' },
       ],
-      keyPoints: ['Hypersecretion (pituitary adenoma): galactorrhoea, amenorrhoea (it blocks gonadotropins and ovulation) and impotence (it blocks sperm production). Hyposecretion: inability to lactate (p. 43).'],
+      keyPoints: ['**Hypersecretion** (**pituitary adenoma**): galactorrhoea, **amenorrhoea** (it blocks gonadotropins and ovulation) and impotence (it blocks sperm production). **Hyposecretion**: **inability to lactate** (p. 43).'],
       sourceRefs: intro([40, 41, 42, 43]),
     },
     {
       title: 'Melanocyte-stimulating hormone',
       kind: 'definitions',
       paragraphs: [
-        'α-MSH (a melanocortin) is secreted from the intermediate lobe. Its precursor, pro-opiomelanocortin (POMC), is made in the anterior and intermediate lobes. MSH corresponds to the first 13 amino acids of ACTH, so ACTH has some MSH activity. MSH acts on skin melanocytes to make melanin, darkening the skin (Introduction, pp. 44–45).',
+        'α-MSH (a **melanocortin**) is secreted from the intermediate lobe. Its precursor, pro-opiomelanocortin (POMC), is made in the anterior and intermediate lobes. MSH corresponds to the **first 13 amino acids of ACTH**, so ACTH has some MSH activity. MSH acts on skin melanocytes to make melanin, darkening the skin (Introduction, pp. 44–45).',
       ],
       sourceRefs: intro([44, 45]),
     },
@@ -361,7 +361,7 @@ const lesson4: Draft = {
       title: 'Iodine and the follicle',
       kind: 'structure',
       paragraphs: [
-        'The synthetic pathway matters because it explains thyroid disease. Iodine is the key factor: it is taken up as iodide by active transport. The gland is made of many follicles, each lined by epithelial cells and filled with colloid; the epithelial cells secrete into the colloid (Thyroid, pp. 4–5).',
+        'The **synthetic pathway** matters because it explains thyroid disease. Iodine is the key factor: it is taken up as iodide by active transport. The gland is made of many follicles, each lined by epithelial cells and filled with colloid; the epithelial cells secrete into the colloid (Thyroid, pp. 4–5).',
       ],
       sourceRefs: th([4, 5]),
     },
@@ -422,7 +422,7 @@ const lesson4: Draft = {
           ['General', 'Myxoedema, coarse hair, yellow skin (but not sclera)', 'Protruding eyeballs'],
         ],
       },
-      keyPoints: ['Cretinism (thyroid deficiency from birth): short stature, mental retardation, protruding tongue and belly, jaundice (Thyroid, p. 15).'],
+      keyPoints: ['Cretinism (thyroid deficiency from birth): short stature, **mental retardation**, **protruding tongue and belly**, jaundice (Thyroid, p. 15).'],
       sourceRefs: th([14, 15, 16]),
     },
   ],
@@ -467,7 +467,7 @@ const lesson5: Draft = {
         ],
       },
       keyPoints: [
-        'Glucocorticoids are triggered from the hypothalamus and anterior pituitary; mineralocorticoids by signals from the kidneys. The cortex also makes precursors of androgens and oestrogens (p. 3).',
+        'Glucocorticoids are triggered from the **hypothalamus and anterior pituitary**; mineralocorticoids by signals from the kidneys. The cortex also makes **precursors of androgens and oestrogens** (p. 3).',
       ],
       sourceRefs: ad([2, 3, 6]),
     },
@@ -480,7 +480,7 @@ const lesson5: Draft = {
         { label: 'Adrenal cortex', detail: 'Corticosteroids, which feed back negatively.' },
       ],
       paragraphs: [
-        'The precursor is cholesterol. The main glucocorticoid is cortisol, with some corticosterone, made in the zona fasciculata. Little is stored, so it has to be made from scratch (Adrenal, p. 7).',
+        'The precursor is cholesterol. The main glucocorticoid is cortisol, with some **corticosterone**, made in the zona fasciculata. **Little is stored**, so it has to be made from scratch (Adrenal, p. 7).',
       ],
       sourceRefs: ad([4, 5, 7]),
     },
@@ -506,7 +506,7 @@ const lesson5: Draft = {
       title: 'Aldosterone and the renin–angiotensin system',
       kind: 'regulation',
       paragraphs: [
-        'Aldosterone, the main mineralocorticoid, is central to the regulation of blood pressure. It acts on the distal tubules and collecting ducts to increase Na⁺ and water reabsorption — raising blood volume and pressure — and to secrete K⁺ and H⁺ (Adrenal, p. 12).',
+        'Aldosterone, the main mineralocorticoid, is central to the regulation of blood pressure. It acts on the distal tubules and collecting ducts:\n- To increase **Na⁺ and water reabsorption** — raising **blood volume and pressure**\n- To secrete **K⁺** and **H⁺** (Adrenal, p. 12).',
       ],
       steps: [
         { label: 'Renal blood flow falls' },
@@ -529,18 +529,18 @@ const lesson5: Draft = {
           ['Hypoaldosteronism', 'Too little aldosterone', 'High K⁺, urinary Na⁺ loss, low plasma volume, hypotension, circulatory insufficiency, eventually fatal shock'],
         ],
       },
-      keyPoints: ['The hyperpigmentation of Addison’s disease fits Lesson 3: ACTH has some MSH activity.'],
+      keyPoints: ['The **hyperpigmentation** of Addison’s disease fits Lesson 3: ACTH has some MSH activity.'],
       sourceRefs: ad([14, 15, 16, 17, 18, 19]),
     },
     {
       title: 'The adrenal medulla',
       kind: 'mechanism',
       paragraphs: [
-        'The medulla secretes catecholamines — mainly adrenaline, with small amounts of noradrenaline. It is an arm of the sympathetic system without its own neurons, and its secretion is an integral part of the fight-or-flight reaction (Adrenal, p. 20).',
-        'Stimuli: anticipation of danger, trauma, pain, hypovolaemia from haemorrhage or fluid loss, hypotension, anoxia, extreme temperature, hypoglycaemia and severe exercise.',
-        'Acting on α1, α2, β1 and β2 receptors, catecholamines affect glycogenolysis, lipolysis and ketosis, insulin and glucagon secretion, muscle K⁺ uptake, cardiac contractility, heart rate and conduction velocity, and cause arteriolar dilatation in muscle and liver (p. 21).',
+        'The medulla secretes catecholamines — mainly adrenaline, with small amounts of noradrenaline. It is an arm of the **sympathetic system** *without* its own neurons, and its secretion is an integral part of the fight-or-flight reaction (Adrenal, p. 20).',
+        'Stimuli:\n- Anticipation of danger\n- **Trauma**\n- **Pain**\n- **Hypovolaemia** from haemorrhage or fluid loss\n- **Hypotension**\n- **Anoxia**\n- **Extreme temperature**\n- **Hypoglycaemia**\n- **Severe exercise**',
+        'Acting on **α1, α2, β1 and β2 receptors**, catecholamines:\n- Affect **glycogenolysis**, **lipolysis** and **ketosis**, **insulin and glucagon secretion**, **muscle K⁺ uptake**, **cardiac contractility**, **heart rate** and **conduction velocity**\n- Cause **arteriolar dilatation** in muscle and liver (p. 21).',
       ],
-      keyPoints: ['Phaeochromocytoma (excess secretion): episodic hypertension with headaches, palpitations and chest pain; vanillylmandelic acid (VMA) in the urine (p. 22).'],
+      keyPoints: ['Phaeochromocytoma (excess secretion): **episodic hypertension** with headaches, palpitations and chest pain; vanillylmandelic acid (VMA) in the urine (p. 22).'],
       sourceRefs: ad([20, 21, 22]),
     },
   ],
@@ -575,7 +575,7 @@ const lesson6: Draft = {
     {
       title: 'The islets of Langerhans',
       kind: 'structure',
-      paragraphs: ['The islets are innervated by parasympathetic, sympathetic and peptidergic nerves. Their hormones mainly control carbohydrate metabolism, but protein and fat are linked to it (Pancreas, p. 2).'],
+      paragraphs: ['The islets are innervated by parasympathetic, sympathetic and **peptidergic** nerves. Their hormones mainly control **carbohydrate metabolism**, but protein and fat are linked to it (Pancreas, p. 2).'],
       table: {
         columns: ['Cell', 'Hormone'],
         rows: [
@@ -591,8 +591,8 @@ const lesson6: Draft = {
       title: 'Insulin: structure and fate',
       kind: 'definitions',
       paragraphs: [
-        'Insulin is a polypeptide of A and B chains linked by disulphide bonds; its amino acid sequence differs between species. It is made as a large preprohormone → proinsulin → insulin + connecting (C) peptide (Pancreas, p. 3).',
-        'It is broken down in almost all tissues, mainly liver and kidney, with a half-life of 5–8 minutes, by breaking the disulphide links — “insulinase” (hepatic glutathione–insulin transhydrogenase) (p. 5).',
+        'Insulin is a **polypeptide** of **A and B chains** linked by **disulphide bonds**; its amino acid sequence differs between species. It is made as a large **preprohormone** → proinsulin → insulin + **connecting (C) peptide** (Pancreas, p. 3).',
+        'It is broken down in almost all tissues, mainly liver and kidney, with a half-life of 5–8 minutes, by breaking the **disulphide links** — “**insulinase**” (hepatic glutathione–insulin transhydrogenase) (p. 5).',
       ],
       sourceRefs: pa([3, 5]),
     },
@@ -623,8 +623,8 @@ const lesson6: Draft = {
         ],
       },
       keyPoints: [
-        'Insulin moves K⁺ into cells (by stimulating Na⁺/K⁺-ATPase). Hypokalaemia reduces insulin secretion — so thiazide diuretics, which cause hypokalaemia, are diabetogenic (Pancreas, pp. 6, 10).',
-        'Exercise moves glucose into cells and raises the affinity of muscle glucose receptors, lowering blood sugar (p. 10).',
+        'Insulin moves **K⁺ into cells** (by stimulating **Na⁺/K⁺-ATPase**). **Hypokalaemia** *reduces* insulin secretion — so **thiazide diuretics**, which cause hypokalaemia, are **diabetogenic** (Pancreas, pp. 6, 10).',
+        '**Exercise** moves glucose into cells and raises the affinity of **muscle glucose receptors**, lowering **blood sugar** (p. 10).',
       ],
       notes: [{ kind: 'clarified', text: 'Page 10 reads “Hypokalemia causes insulin secretion”, but p. 6 lists K⁺ as a stimulator and K⁺ depletion as an inhibitor, and the next line says thiazides (which cause hypokalaemia) are diabetogenic. Guyton agrees: low K⁺ reduces insulin secretion.' }],
       sourceRefs: [...pa([6, 7, 8, 9, 10]), ...GUYTON],
@@ -632,7 +632,7 @@ const lesson6: Draft = {
     {
       title: 'Diabetes mellitus',
       kind: 'clinical',
-      paragraphs: ['Diabetes is a lack of insulin or abnormal receptors: all of insulin’s effects are reversed (Pancreas, p. 11).'],
+      paragraphs: ['Diabetes is a lack of **insulin** or **abnormal receptors**: all of insulin’s effects are **reversed** (Pancreas, p. 11).'],
       steps: [
         { label: 'Carbohydrate', detail: 'Glucose is not used → hyperglycaemia.' },
         { label: 'Protein', detail: 'Less protein synthesis; more conversion to glucose → hyperglycaemia; wasting; lower resistance to infection (blood sugar is a good culture medium).' },
@@ -650,14 +650,14 @@ const lesson6: Draft = {
           ['Typical patient', 'Young', 'Usually over 40 and obese; fewer insulin receptors on fat (losing weight increases receptor sites)'],
         ],
       },
-      keyPoints: ['A hypothesis for type 2: obesity and overeating → constant stimulation of insulin receptors → down-regulation → insulin insensitivity → pancreatic reserve exceeded → failure to recognise glucose as a stimulus for insulin (p. 20).'],
+      keyPoints: ['A hypothesis for type 2: **obesity** and overeating → constant stimulation of insulin receptors → **down-regulation** → **insulin insensitivity** → **pancreatic reserve** exceeded → failure to recognise glucose as a stimulus for insulin (p. 20).'],
       sourceRefs: pa([11, 12, 13, 14, 15, 16, 17, 18, 19, 20]),
     },
     {
       title: 'Too much insulin',
       kind: 'clinical',
       paragraphs: [
-        'Insulin excess is iatrogenic or from an insulinoma (islet tumour). More glucose uptake causes hypoglycaemia, whose main effects are on the CNS: confusion, weakness, dizziness and hunger. Sympathetic activity is stimulated, with nervousness and sweating. How severe the effects are depends on how fast blood sugar falls relative to the compensatory mechanisms (Pancreas, pp. 21–22).',
+        'Insulin excess is **iatrogenic** or from an insulinoma (islet tumour). More glucose uptake causes hypoglycaemia, whose main effects are on the **CNS**:\n- Confusion\n- Weakness\n- Dizziness\n- Hunger\n**Sympathetic activity** is stimulated, with nervousness and sweating. How severe the effects are depends on **how fast blood sugar falls** relative to the **compensatory mechanisms** (Pancreas, pp. 21–22).',
       ],
       notes: [{ kind: 'check', text: 'Page 22 lists “↓ excitability of cardiac muscle” among the sympathetic effects of hypoglycaemia; sympathetic stimulation would normally increase it. Not quizzed.' }],
       sourceRefs: pa([21, 22]),
@@ -665,7 +665,7 @@ const lesson6: Draft = {
     {
       title: 'Glucagon',
       kind: 'regulation',
-      paragraphs: ['Glucagon is a polypeptide with a half-life of 5–10 minutes. It is gluconeogenic, lipolytic and ketogenic — effects opposite to insulin, and similar to a lack of insulin (Pancreas, p. 28).'],
+      paragraphs: ['Glucagon is a **polypeptide** with a half-life of 5–10 minutes. It is **gluconeogenic**, **lipolytic** and **ketogenic** — effects *opposite* to insulin, and similar to a **lack of insulin** (Pancreas, p. 28).'],
       table: {
         columns: ['Stimulate glucagon', 'Inhibit glucagon'],
         rows: [
@@ -709,7 +709,7 @@ const lesson7: Draft = {
       title: 'Why calcium matters',
       kind: 'overview',
       paragraphs: [
-        'Calcium is involved in action potentials, contraction, enzyme modulation, synaptic transmission, bone and teeth, secretion, as a second messenger and in blood clotting. Its plasma range is 2.16–2.65 mmol/L (Calcium, p. 2).',
+        'Calcium is involved in:\n- **Action potentials**\n- **Contraction**\n- **Enzyme modulation**\n- **Synaptic transmission**\n- **Bone and teeth**\n- **Secretion**\n- As a **second messenger**\n- In blood clotting\nIts plasma range is 2.16–2.65 mmol/L (Calcium, p. 2).',
       ],
       table: {
         columns: ['Hypocalcaemia', 'Hypercalcaemia'],
@@ -734,7 +734,7 @@ const lesson7: Draft = {
       },
       keyPoints: [
         'Skin, liver, bone, kidney and gut are involved (Calcium, p. 5).',
-        'Calcium is absorbed from the gut mostly by active transport (a little passively), helped by proteins and inhibited by phosphates and oxalates; it is reabsorbed in the proximal tubule. Phosphate is absorbed in the duodenum and small intestine and reabsorbed in the proximal tubule (p. 6).',
+        'Calcium is absorbed from the gut mostly by **active transport** (a little passively), helped by **proteins** and inhibited by phosphates and oxalates; it is reabsorbed in the **proximal tubule**. Phosphate is absorbed in the **duodenum** and **small intestine** and reabsorbed in the proximal tubule (p. 6).',
       ],
       sourceRefs: ca([5, 6]),
     },
@@ -742,7 +742,7 @@ const lesson7: Draft = {
       title: 'Bone',
       kind: 'structure',
       paragraphs: [
-        'Bone is a type 1 collagen matrix impregnated with mineral salts, especially calcium hydroxyapatite. It turns over actively and is constantly remodelled, faster (and in positive balance) in children (Calcium, p. 7). It grows laterally (subperiosteal) and in length (epiphyseal), and takes up Pb²⁺, Mg²⁺, fluoride and drugs (p. 9).',
+        'Bone is a type 1 collagen matrix impregnated with **mineral salts**, especially **calcium hydroxyapatite**. It turns over actively and is constantly **remodelled**, faster (and in **positive balance**) in children (Calcium, p. 7). It grows **laterally** (subperiosteal) and **in length** (epiphyseal), and takes up **Pb²⁺**, **Mg²⁺**, fluoride and **drugs** (p. 9).',
       ],
       terms: [
         { term: 'Osteoblast', meaning: 'Bone-forming cell that secretes collagen which calcifies; its activity goes with high alkaline phosphatase.' },
@@ -757,13 +757,13 @@ const lesson7: Draft = {
           ['Osteomalacia / rickets', 'Loss of bone mineralisation'],
         ],
       },
-      keyPoints: ['Mineralisation needs normal plasma Ca²⁺, PO₄³⁻ and vitamin D (p. 8).'],
+      keyPoints: ['Mineralisation needs normal plasma **Ca²⁺**, **PO₄³⁻** and **vitamin D** (p. 8).'],
       sourceRefs: ca([7, 8, 9, 10]),
     },
     {
       title: 'Vitamin D',
       kind: 'pathway',
-      paragraphs: ['Vitamin D₃ (cholecalciferol) and D₂ (ergocalciferol) can be eaten, but synthesis in the skin under UV light is the major source. Either way it is inactive until hydroxylated by the liver and kidney (Calcium, p. 12):'],
+      paragraphs: ['Vitamin D₃ (cholecalciferol) and D₂ (**ergocalciferol**) can be eaten, but synthesis in the skin under **UV light** is the **major source**. Either way it is **inactive** until **hydroxylated** by the liver and kidney (Calcium, p. 12):'],
       steps: [
         { label: '7-dehydrocholesterol', detail: 'Skin, UV light.' },
         { label: 'Previtamin D', detail: 'Skin, UV light.' },
@@ -772,7 +772,7 @@ const lesson7: Draft = {
         { label: '1,25-dihydroxycholecalciferol (active)', detail: 'Kidney, 1α-hydroxylase. (24,25-dihydroxycholecalciferol is an inactive metabolite.)' },
       ],
       keyPoints: [
-        'It raises plasma Ca²⁺: more intestinal absorption of Ca²⁺ and PO₄, more renal reabsorption of Ca²⁺, and mobilisation of Ca²⁺ and PO₄ from bone (p. 14).',
+        'It *raises* plasma **Ca²⁺**: more **intestinal absorption** of Ca²⁺ and PO₄, more **renal reabsorption** of Ca²⁺, and **mobilisation** of Ca²⁺ and PO₄ from bone (p. 14).',
         'Deficiency: rickets in children (lack of ossification, demineralisation); osteomalacia in adults (demineralisation, softening) (p. 18).',
       ],
       sourceRefs: ca([12, 13, 14, 18]),
@@ -781,7 +781,7 @@ const lesson7: Draft = {
       title: 'Parathyroid hormone',
       kind: 'regulation',
       paragraphs: [
-        'Four parathyroid glands lie at the superior and inferior poles of the thyroid. PTH raises plasma Ca²⁺ and lowers plasma phosphate (Calcium, p. 15) by:',
+        'Four parathyroid glands lie at the **superior and inferior poles** of the thyroid. **PTH** *raises* plasma **Ca²⁺** and *lowers* plasma **phosphate** (Calcium, p. 15) by:',
       ],
       steps: [
         { label: 'Bone', detail: 'More resorption, mobilising Ca²⁺.' },
@@ -796,14 +796,14 @@ const lesson7: Draft = {
           ['Treatment', 'PTH; large doses of vitamin D', ''],
         ],
       },
-      keyPoints: ['PTH secretion is controlled by plasma Ca²⁺: high Ca²⁺ favours deposition in bone; low Ca²⁺ favours resorption (p. 16).'],
+      keyPoints: ['PTH secretion is controlled by **plasma Ca²⁺**: **high Ca²⁺** favours **deposition** in bone; **low Ca²⁺** favours **resorption** (p. 16).'],
       sourceRefs: ca([15, 16, 17]),
     },
     {
       title: 'Calcitonin',
       kind: 'regulation',
       paragraphs: [
-        'Calcitonin, from the thyroid, opposes PTH: it lowers blood calcium by suppressing osteoclast activity and increasing urinary calcium excretion. Given to patients with osteoporosis (by injection or nasal spray) it produces modest increases in bone mass because it slows bone resorption (Calcium, p. 19).',
+        'Calcitonin, from the **thyroid**, *opposes* PTH: it lowers blood calcium by suppressing **osteoclast activity** and increasing **urinary calcium excretion**. Given to patients with osteoporosis (by injection or nasal spray) it produces modest increases in bone mass because it slows bone resorption (Calcium, p. 19).',
       ],
       sourceRefs: ca([19]),
     },
