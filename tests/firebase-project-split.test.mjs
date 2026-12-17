@@ -142,12 +142,12 @@ test('league table, settlement and app all stay on grate-apex-3', () => {
 test('battles live in grate-apex-4 and move old records over once', () => {
   const server = read('api/battle.mjs');
   assert.match(server, /const battleAdmin = scheduledMockAdmin \?\? previousBattleAdmin;/);
-  assert.match(server, /firestoreStore\(battleDb, admin\.db, mirrorDb, previousDb\)/);
-  // A missing record is copied from the old project with a create-only write, never over newer data.
-  assert.match(server, /set\(withoutMirrorAt\(old\.data\(\)\), \{ exists: false \}\)/);
-  assert.match(server, /getMoved\(db, previousDb, `battleStats\/\$\{uid\}`\)/);
-  // A failed read of the old project stops the request instead of starting an empty record.
-  assert.match(server, /old = await previousDb\.doc\(path\)\.get\(\);\s*\} catch \(error\) \{[\s\S]*?throw new BattleError\(503/);
+  assert.match(server, /firestoreStore\(battleDb, admin\.db, mirrorDb, mover\)/);
+  // Old records come from grate-apex-3 and GrAte Apex Live (server/battle-move.mjs, tested in
+  // tests/battle-move.test.mjs); a project that has run out no longer stops the battle.
+  assert.match(server, /read\(`battleStats\/\$\{uid\}`, 'stats'\)/);
+  assert.match(server, /name: 'grate-apex-3', db: appDataBackupAdmin\.db/);
+  assert.doesNotMatch(server, /throw new BattleError\(503, 'Your battle record is still moving/);
   // grate-apex-4 waits for the daily reset instead of switching projects.
   assert.match(server, /quotaError && battlesOnGrateApex4[\s\S]*?08:00 GMT/);
   const app = read('src/data/battle-rooms.ts');
