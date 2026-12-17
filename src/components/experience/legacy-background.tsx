@@ -1,6 +1,7 @@
 import { Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { ChristmasAtmosphere } from '@/components/atmosphere/christmas-atmosphere';
 import { PageMotifs } from '@/components/atmosphere/page-motifs';
 import { Text } from '@/components/ui/text';
 import { webStyle } from '@/components/ui/web';
@@ -10,6 +11,7 @@ import { legacyThemeById } from '@/data/legacy-theme-colors';
 import { useLegacyThemePreference } from '@/data/settings';
 import { useExperience } from '@/hooks/use-experience';
 import { useResolvedColorScheme, useThemeFamily } from '@/hooks/use-theme';
+import { isChristmasSeasonActive } from '@/data/christmas-season';
 
 // The original app's background (old-reference/src/Background.tsx): the
 // theme's gradient, start {0.1, 0} → end {0.9, 1}, with six faint floating
@@ -59,6 +61,7 @@ export function LegacyBackground({ lively = false }: { lively?: boolean }) {
         </Svg>
       )}
       {page.scrim ? <View style={[StyleSheet.absoluteFill, { backgroundColor: withAlpha(page.scrim.color, page.scrim.alpha) }]} /> : null}
+      {isChristmasSeasonActive() ? <ChristmasAtmosphere /> : null}
       {experience === 'originals' ? (
         <View style={StyleSheet.absoluteFill}>
           {AMBIENT.map((a) => (

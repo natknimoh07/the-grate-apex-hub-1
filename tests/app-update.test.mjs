@@ -91,7 +91,7 @@ describe('what is new in each update', () => {
     assert.match(sw, /if \(pages && !slowConnection\(\)\)/, 'page chunks are not saved ahead on a slow connection');
     assert.match(sw, /\{ pages: false \}/, 'install saves only what the start page needs');
     assert.match(sw, /async function pruneOldVersions/, 'versions no saved page uses are removed');
-    assert.match(sw, /refreshShell\(request, cached\.clone\(\)\)/, 'the version the learner was on is kept');
+    assert.match(sw, /saveShell\(request, response\.clone\(\), cached \? cached\.clone\(\) : null\)/, 'the version the learner was on is kept');
     assert.match(sw, /storage full: the script is still used this time/, 'a full cache never stops a script from loading');
     assert.match(sw, /CACHE_NAME = 'grateapex-pwa-v(1[5-9]|[2-9]\d)'/, 'the cache name was raised so phones drop the old saved pages');
     // The start-up screen's Try again clears the saved pages when the download failed (a bare reload serves the same stale page).

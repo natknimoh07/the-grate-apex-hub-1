@@ -37,13 +37,13 @@ test('never shows the weakest topic, and skips empty figures', () => {
 });
 
 test('Wrapped shares its own poster and previews it', () => {
-  const wrapped = readFileSync(new URL('../src/app/wrapped.tsx', import.meta.url), 'utf8');
+  const wrapped = readFileSync(new URL('../src/app/wrapped.tsx', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   assert.match(wrapped, /drawWrappedPicture\(picture\)/);
   assert.match(wrapped, /shareCardOutside\(wrappedShareCard\([^)]*\), made\)/);
   assert.match(wrapped, /accessibilityLabel="Your Apex Wrapped picture"/);
-  const share = readFileSync(new URL('../src/lib/share-card.ts', import.meta.url), 'utf8');
+  const share = readFileSync(new URL('../src/lib/share-card.ts', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   assert.match(share, /picture \? picture\(\) : drawShareCard\(card\)/);
-  const image = readFileSync(new URL('../src/lib/wrapped-share-image.ts', import.meta.url), 'utf8');
+  const image = readFileSync(new URL('../src/lib/wrapped-share-image.ts', import.meta.url), 'utf8').replace(/\r\n/g, '\n');
   assert.match(image, /const W = 1080;\nconst H = 1920;/);
   assert.match(image, /leagueGemSvg\(/);
 });

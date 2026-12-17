@@ -11,6 +11,7 @@ import { withSpellOut } from '@/data/spell-out';
 import { spellOutChunk } from '@/data/topics/cardiovascular-physiology/spell-out';
 import { assertionReasonQuestions } from '@/data/topics/cardiovascular-physiology/assertion-reason';
 import { lessons } from '@/data/topics/cardiovascular-physiology/lessons';
+import { lessonQuestions } from '@/data/topics/cardiovascular-physiology/lesson-questions';
 import { questions } from '@/data/topics/cardiovascular-physiology/questions';
 import { concepts, diagrams, discrepancies, TOPIC_ID } from '@/data/topics/cardiovascular-physiology/sources';
 
@@ -27,7 +28,7 @@ const built = buildTopic({
   contentVersion: 4, // 3: simulations added to every lesson; 4: gap-fill against the slides and HB2 syllabus (2026-11-13)
   concepts,
   lessons,
-  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions, ...gapQuestions],
+  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions, ...gapQuestions, ...lessonQuestions],
   discrepancies,
   diagrams,
 });

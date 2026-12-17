@@ -1,4 +1,5 @@
 import { BackLink } from '@/components/learning/nav-bits';
+import { ChristmasGreeting } from '@/components/atmosphere/christmas-greeting';
 import { StreakWidgetCompact } from '@/components/streak-widget';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
@@ -36,6 +37,7 @@ import { prepareWeakest, useWeakestDoneToday, weakestCount } from '@/data/exam-p
 import { bestSprint, dailyMixPool, myConfusedPairs, preparePairDrill, useQuestMarks } from '@/data/daily-practice';
 import { useQuizHistory } from '@/data/quiz-history';
 import { DailyQuestCard } from '@/components/learning/daily-quest-card';
+import { ApexHighYieldBeacon } from '@/components/learning/apex-high-yield-beacon';
 import { getNextActions } from '@/data/learning/next-action';
 import { studiedLessonIds } from '@/data/learning/selection';
 import { curriculumProgress, subjectProgress } from '@/data/learning/progress-model';
@@ -46,12 +48,11 @@ import { useAuth } from '@/hooks/use-auth';
 import { useExperience } from '@/hooks/use-experience';
 import { useGreeting } from '@/hooks/use-greeting';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { isHighYieldPromoActive } from '@/data/high-yield-promo';
+import { isChristmasSeasonActive } from '@/data/christmas-season';
 import { param, routes } from '@/lib/routes';
 import { isPreviewHost, wrappedSeason } from '@/data/wrapped-rules';
 import { LIVE_SITE } from '@/lib/live-site';
-
-// Highlight Apex High Yield for the seven calendar days Dec 8–14, 2026.
-const HIGH_YIELD_HIGHLIGHT_UNTIL = new Date(2026, 11, 15).getTime();
 
 // Learn — the academic workspace: what to do next, every subject, and the
 // topics in progress. All numbers come from the learning engine.
@@ -75,7 +76,7 @@ export default function LearnScreen() {
   // In a pull request's preview the card shows at once, so the owner can see it before Dec 16.
   const previewHost = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.hostname : null;
   const wrapped = { ...season, open: season.open || isPreviewHost(previewHost, LIVE_SITE.replace(/^https:\/\//, '')) };
-  const highYieldHighlightActive = (ownSelection?.classId === 'HB1' || ownSelection?.classId === 'HB2') && now < HIGH_YIELD_HIGHLIGHT_UNTIL;
+  const highYieldHighlightActive = (ownSelection?.classId === 'HB1' || ownSelection?.classId === 'HB2') && isHighYieldPromoActive(now);
   const weakest = useMemo(() => weakestCount(memory), [memory]);
   const weakestDone = useWeakestDoneToday();
   const [openingWeakest, setOpeningWeakest] = useState(false);
@@ -166,17 +167,12 @@ export default function LearnScreen() {
         <Button label="Open AI tutor" variant="secondary" trailing="chevronRight" onPress={() => router.push('/learn/tutor' as never)} />
       </Card>
 
-      <Card style={styles.tutorCard} tone={highYieldHighlightActive ? 'reward' : 'outline'}>
-        <View style={styles.tutorCopy}>
-          <View style={styles.tutorEyebrowRow}>
-            <Text style={styles.tutorEyebrow}>APEX HIGH YIELD</Text>
-            {highYieldHighlightActive ? <Pill label="MID-SEM PREP" tone="gold" /> : null}
-          </View>
-          <Text style={styles.tutorTitle}>Past papers and predicted papers</Text>
-          <Text style={styles.subjectTagline}>Choose a course and sit a paper with answers at the end, like the real exam.</Text>
-        </View>
-        <Button label="Open Apex High Yield" variant={highYieldHighlightActive ? 'gold' : 'secondary'} trailing="chevronRight" onPress={() => router.push('/learn/past-questions' as never)} />
-      </Card>
+      <ApexHighYieldBeacon
+        highlighted={highYieldHighlightActive}
+        title="Past papers and predicted papers"
+        description="Choose a course and sit a paper with answers at the end, like the real exam."
+        actionLabel="Open Apex High Yield"
+      />
 
       <SectionHeader title="Subjects" subtitle="Subject → course → topic → lessons." style={styles.section} />
       <CardGrid minItemWidth={260} maxColumns={3}>
@@ -561,6 +557,8 @@ export default function LearnScreen() {
           </View>
         </View>
 
+        {isChristmasSeasonActive(now) ? <ChristmasGreeting /> : null}
+
         {browsePanel ? <View style={styles.oBrowse}>{browsePanel}</View> : null}
 
         {studyHub}
@@ -577,6 +575,7 @@ export default function LearnScreen() {
           <StreakWidgetCompact onPress={() => router.push(routes.progress())} />
         </View>
       </View>
+      {isChristmasSeasonActive(now) ? <ChristmasGreeting /> : null}
       <LearningWelcomeAtmosphere>
         <PageHeader
           eyebrow={viewing ? `${viewingOwnClass ? 'My class' : 'Browsing'} · ${viewing.classId} · Semester ${viewing.semester}` : 'Your curriculum'}

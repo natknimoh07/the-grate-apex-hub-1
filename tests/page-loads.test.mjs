@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
 // Owner, 2026-12-06: "when I tap Biochemistry on Study nothing opens", "tap Show in Settings and nothing shows".
 describe('a tapped page always opens or says why not', () => {

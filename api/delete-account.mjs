@@ -7,23 +7,25 @@
 // the app is told 503 and deletes what the rules allow instead (src/lib/account.ts).
 //
 // Tidy-up (2026-12-16): the learner's records in the other Firebase projects go too, for each
-// project whose service account is set (grate-apex-live, grate-apex-3, grate-apex-4, grate-apex-2).
+// project whose service account is set (grate-apex-live, grate-apex-3, grate-apex-4, grate-apex-2, grate-apex-5).
 import { handleAccountDeletion } from '../server/account-deletion.mjs';
 import { serviceAccount } from './_admin.mjs';
 import { restAdmin } from './_admin-rest.mjs';
 import { SCHEDULED_MOCK_IDS } from './_scheduled-mock.mjs';
+import { presenceServiceAccount } from './_presence-project.mjs';
 
 const OTHER_PROJECTS = [
   ['grate-apex-live', 'LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT'],
   ['grate-apex-3', 'GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT'],
   ['grate-apex-4', 'GRATE_APEX_4_SERVICE_ACCOUNT'],
   ['grate-apex-2', 'LIVE_QUIZ_BACKUP_FIREBASE_SERVICE_ACCOUNT'],
+  ['grate-apex-5', presenceServiceAccount], // online status (a function: the setting has more than one spelling)
 ];
 
 /** The other projects that are connected on the server, as `{ name, db, FieldValue }`. */
 export function otherProjects() {
   return OTHER_PROJECTS.flatMap(([name, variable]) => {
-    const account = serviceAccount(variable);
+    const account = typeof variable === 'function' ? variable() : serviceAccount(variable);
     const admin = account ? restAdmin(account) : null;
     return admin ? [{ name, db: admin.db, FieldValue: admin.FieldValue }] : [];
   });

@@ -71,6 +71,8 @@ test('a project loses the learner\'s learning, league, battle, mock and Live Qui
     'liveQuizParticipants/ABC_friend': { uid: 'friend', sessionCode: 'ABC' },
     'liveQuizAnswers/ABC_0_me': { uid: 'me', code: 'ABC' },
     'liveQuizSessions/ABC': { hostUid: 'me' },
+    'presence/me': { isOnline: true, lastSeen: 1, appActiveAt: 1 },
+    'presence/friend': { isOnline: false, lastSeen: 2, appActiveAt: 2 },
   });
   const count = await deleteFromProject(project, 'me', ['algebra']);
   const left = [...project.docs.keys()].sort();
@@ -82,6 +84,7 @@ test('a project loses the learner\'s learning, league, battle, mock and Live Qui
     'leagueTables/2026-12-14_3',
     'liveQuizParticipants/ABC_friend',
     'liveQuizSessions/ABC',
+    'presence/friend',
     'scheduledMockAttempts/algebra/learners/friend',
     'xpLedgers/friend',
   ]);
@@ -134,11 +137,12 @@ test('a failure in another project keeps the login, so the learner can try again
   assert.equal(loginDeleted, false);
 });
 
-test('the deletion route connects all four other projects and every scheduled mock', () => {
+test('the deletion route connects all five other projects and every scheduled mock', () => {
   const route = read('api/delete-account.mjs');
   for (const variable of ['LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT', 'GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT', 'GRATE_APEX_4_SERVICE_ACCOUNT', 'LIVE_QUIZ_BACKUP_FIREBASE_SERVICE_ACCOUNT']) {
     assert.match(route, new RegExp(`'${variable}'`));
   }
+  assert.match(route, /'grate-apex-5', presenceServiceAccount/, 'online status (grate-apex-5) is cleared too');
   assert.match(route, /scheduledMockIds: SCHEDULED_MOCK_IDS/);
   assert.match(read('api/_scheduled-mock.mjs'), /export const SCHEDULED_MOCK_IDS = Object\.keys\(schedules\)/);
 });

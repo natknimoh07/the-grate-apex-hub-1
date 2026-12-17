@@ -1,10 +1,9 @@
 import { useEffect } from 'react';
 import { AppState, Platform } from 'react-native';
-import { doc, setDoc } from 'firebase/firestore';
 
 import { usePrivacyPreferences } from '@/data/settings';
 import { useAuth } from '@/hooks/use-auth';
-import { db } from '@/lib/firebase';
+import { writePresence } from '@/data/presence-store';
 import { PRESENCE_EVERY_MS } from '@/lib/presence';
 
 /**
@@ -24,15 +23,12 @@ export function OnlinePresenceSync() {
     const update = async () => {
       try {
         const now = Date.now();
-        await setDoc(
-          doc(db, 'users', user.id),
-          {
-            isOnline: shareOnlineStatus && foreground,
-            lastSeen: shareOnlineStatus ? now : null,
-            ...(foreground ? { appActiveAt: now } : {}),
-          },
-          { merge: true }
-        );
+        // In grate-apex-5 (the main project only when that is not reachable): data/presence-store.ts.
+        await writePresence(user.id, {
+          isOnline: shareOnlineStatus && foreground,
+          lastSeen: shareOnlineStatus ? now : null,
+          ...(foreground ? { appActiveAt: now } : {}),
+        });
       } catch {}
     };
     void update();
@@ -55,7 +51,7 @@ export function OnlinePresenceSync() {
       appState.remove();
       if (Platform.OS === 'web' && typeof document !== 'undefined')
         document.removeEventListener('visibilitychange', visibility);
-      void setDoc(doc(db, 'users', user.id), { isOnline: false }, { merge: true }).catch(() => {});
+      void writePresence(user.id, { isOnline: false }).catch(() => {});
     };
   }, [user?.id, profileLoaded, shareOnlineStatus]);
 

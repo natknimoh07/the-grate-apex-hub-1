@@ -24,7 +24,8 @@ import type { AppNotification } from '@/data/notifications';
 import { chooseUsername } from '@/lib/accounts';
 import { API_BASE } from '@/lib/live-site';
 import { auth, db } from '@/lib/firebase';
-import { ONLINE_WITHIN_MS } from '@/lib/presence';
+import { readPresenceMany } from '@/data/presence-store';
+import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceFollow } from '@/lib/web-push';
 
 export type Relationship = 'none' | 'friends' | 'outgoing' | 'incoming';
@@ -156,16 +157,17 @@ async function readDismissed(userId: string): Promise<Set<string>> {
   }
 }
 
-type PersonData = { profile: Record<string, any>; score: Record<string, any> };
+type PersonData = { profile: Record<string, any>; score: Record<string, any>; presence?: PresenceFields | null };
 
 async function readPeople(uids: string[]): Promise<Map<string, PersonData>> {
   const unique = [...new Set(uids)];
-  const [profiles, scores] = await Promise.all([
+  const [profiles, scores, presence] = await Promise.all([
     Promise.all(unique.map((uid) => getDoc(doc(db, 'users', uid)).catch(() => null))),
     Promise.all(unique.map((uid) => getDoc(doc(db, 'scores', uid)).catch(() => null))),
+    readPresenceMany(unique).catch(() => ({ available: false, found: new Map<string, PresenceFields>() })),
   ]);
   const people = new Map<string, PersonData>();
-  unique.forEach((uid, i) => people.set(uid, { profile: profiles[i]?.data() ?? {}, score: scores[i]?.data() ?? {} }));
+  unique.forEach((uid, i) => people.set(uid, { profile: profiles[i]?.data() ?? {}, score: scores[i]?.data() ?? {}, presence: presence.found.get(uid) ?? null }));
   return people;
 }
 
@@ -196,7 +198,7 @@ function toPerson(uid: string, relationship: Relationship, friendshipId: string 
     weeklyXp: null, // not stored by either app
     streak: friendStudyStreak(score),
     since,
-    isOnline: onlineNow(profile),
+    isOnline: onlineNow(mergePresence(profile, data?.presence)),
   };
 }
 
@@ -268,9 +270,19 @@ export async function refreshFriendPresence() {
   presenceReadAt = Date.now();
   const friends = state.people.filter((person) => person.relationship === 'friends').slice(0, 30);
   if (!friends.length) return;
-  const snaps = await Promise.all(friends.map((person) => getDoc(doc(db, 'users', person.userId)).catch(() => null)));
+  // Online status is read from grate-apex-5; a friend with no presence there yet (an older app, or
+  // grate-apex-5 not reachable) is read from their profile in the main project, as before.
+  const presence = await readPresenceMany(friends.map((person) => person.userId)).catch(() => ({ available: false, found: new Map<string, PresenceFields>() }));
+  const rest = friends.filter((person) => !presence.found.has(person.userId));
+  const snaps = await Promise.all(rest.map((person) => getDoc(doc(db, 'users', person.userId)).catch(() => null)));
   if (state.userId !== uid) return;
-  const online = new Map(friends.flatMap((person, i) => (snaps[i]?.exists() ? [[person.userId, onlineNow(snaps[i]!.data())] as const] : [])));
+  const online = new Map<string, boolean>([
+    ...friends.flatMap((person) => {
+      const fields = presence.found.get(person.userId);
+      return fields ? [[person.userId, onlineNow(mergePresence({}, fields))] as const] : [];
+    }),
+    ...rest.flatMap((person, i) => (snaps[i]?.exists() ? [[person.userId, onlineNow(snaps[i]!.data())] as const] : [])),
+  ]);
   if (!online.size) return;
   setState({ people: state.people.map((person) => (online.has(person.userId) ? { ...person, isOnline: online.get(person.userId)! } : person)) });
 }

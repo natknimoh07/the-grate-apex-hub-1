@@ -6289,6 +6289,201 @@
           "e": "",
           "t": "",
           "tp": "oxygen-carriers"
+        },
+        {
+          "id": "5f80ec",
+          "q": "In myoglobin:\nI. The N-terminal non-helical region is made up of two amino acid residues designated NA1 and NA2.\nII. The oxygen-binding site is the sixth co-ordination position of the haem iron.\nIII. The carboxyl-terminal non-helical region comprises five amino acids termed H1 through to H5.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 1,
+          "e": "Statements I and II are true. The C-terminal non-helical region is HC1–HC5, not H1–H5, so III is false.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "b90d1d",
+          "q": "The following statements are true:\nI. The affinity of free haem for carbon monoxide and oxygen is about the same.\nII. In myoglobin and haemoglobin, the binding affinity for CO is about 200 times that of O₂.\nIII. The hindered haem environment ensures a reduction in affinity for carbon monoxide and reversible binding of oxygen.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 2,
+          "e": "Free haem binds CO about 25,000 times more strongly than O₂, so I is false. The protein’s hindered haem pocket cuts the CO advantage to about 200-fold and allows reversible O₂ binding.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "f4ef07",
+          "q": "An active site in haemoglobin:\nI. Has histidine F8 attached.\nII. Has histidine E7 attached.\nIII. Can bind CO₂, O₂ and CO.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 1,
+          "e": "The proximal histidine F8 binds the iron and the distal histidine E7 lies next to the bound oxygen. The haem binds O₂ and CO; CO₂ binds to the N-terminal amino groups of the globin chains, so III is false.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "f715bc",
+          "q": "Concerning protein structure:\nI. Primary structure is when the protein has only one polypeptide chain.\nII. An example of secondary structure of a protein is the α-helix.\nIII. Primary structure is the sequence of amino acids in a protein.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 2,
+          "e": "Primary structure is the amino acid sequence (not the number of chains). The α-helix is a secondary structure.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "cff565",
+          "q": "The hindered haem environment ensures that:\nI. Haemoglobin is not easily oxygenated.\nII. There is decreased affinity for CO₂.\nIII. There is reversible binding of O₂.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 4,
+          "e": "The pocket keeps Fe²⁺ from oxidising and lowers the affinity for CO, so oxygen binds reversibly. It does not make oxygenation difficult, and CO₂ is not bound at the haem.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "8b9a18",
+          "q": "Conserved amino acids in the haemoglobin polypeptide chains include:\nI. Histidine E7.\nII. Histidine F8.\nIII. Glycine B6.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 0,
+          "e": "The two haem-linked histidines (E7, F8) and glycine B6 (needed for the close B–E helix contact) are conserved.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "cae930",
+          "q": "The allosteric properties of haemoglobin include:\nI. Co-operative binding of O₂.\nII. Conformational changes in structure brought about by an increase in [H⁺].\nIII. The non-sigmoidal nature of the haemoglobin oxygen dissociation curve.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 1,
+          "e": "Haemoglobin binds O₂ co-operatively (a sigmoid curve) and H⁺ changes its conformation (the Bohr effect), so III is false.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "f0a45e",
+          "q": "The allosteric properties of haemoglobin include:\nI. The inability of CO₂ to produce any conformational change on binding to haemoglobin.\nII. Changes in oxygen affinity brought about by the binding of 2,3-BPG.\nIII. The tendency to shift from the R to the T form when haemoglobin binds H⁺.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 2,
+          "e": "CO₂ binding (carbamate formation) does favour the T form, so I is false; 2,3-BPG lowers oxygen affinity and H⁺ pushes haemoglobin from R to T.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "95e469",
+          "q": "The functions of the polypeptide chains of haemoglobin include:\nI. Prevention of oxidation of the haem iron.\nII. Creation of a hindered haem environment.\nIII. Increasing the affinity of binding of carbon monoxide.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 1,
+          "e": "The globin protects the iron from oxidation and creates the hindered pocket that reduces CO affinity, so III is false.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "83e1e5",
+          "q": "The following statements are true:\nI. Binding of 2,3-BPG to haemoglobin causes a shift from the T to the R quaternary structure.\nII. For any given pO₂ beyond zero torr, oxygen saturation is higher for myoglobin than for haemoglobin.\nIII. The binding of CO₂ to haemoglobin favours the deoxyhaemoglobin (T) quaternary structure.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 2,
+          "e": "2,3-BPG stabilises the T form (it moves haemoglobin towards T, not R), so I is false. Myoglobin has a higher affinity, and CO₂ binding favours the T form.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "ab1f06",
+          "q": "The functions of the distal histidine (His E7) in haemoglobin include:\nI. Prevention of oxidation of Fe²⁺ to Fe³⁺.\nII. Encouraging linear binding of CO at the active site.\nIII. Increasing the affinity of binding of CO to haemoglobin.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 3,
+          "e": "His E7 helps keep the iron reduced, but it forces CO to bind at an angle (it discourages linear binding) and so lowers CO affinity.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "58bd27",
+          "q": "In sickle cell trait:\nI. More than 50% of the haemoglobin in the red blood cells is HbS.\nII. Some red blood cells carry only HbA while others carry only HbS.\nIII. Both HbS and HbA molecules are present in all the red blood cells.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 4,
+          "e": "Note on this question: the printed key was C. In the heterozygote HbA is the larger share (about 60%) and every red cell holds both HbA and HbS, so only statement III is true.",
+          "t": "",
+          "tp": "oxygen-carriers"
+        },
+        {
+          "id": "8c9184",
+          "q": "In sickle cell anaemia:\nI. Normally no HbF is detected.\nII. The concentration of HbS is too low for sickling to occur at normal oxygen levels.\nIII. Deoxygenation of the tissues can trigger a sickling crisis.",
+          "o": [
+            "A. I, II and III",
+            "B. I and II only",
+            "C. II and III only",
+            "D. I only",
+            "E. III only"
+          ],
+          "a": 4,
+          "e": "Note on this question: the printed key was A. Patients keep some HbF (it protects against sickling), and in HbS disease the HbS concentration is high enough for sickling when haemoglobin is deoxygenated, so only statement III is true.",
+          "t": "",
+          "tp": "oxygen-carriers"
         }
       ]
     },
@@ -11538,6 +11733,110 @@
           "e": "In albinism melanin is not made (tyrosinase deficiency), so the skin, hair and eyes lack pigment.",
           "t": "",
           "tp": "amino-acid-metabolism"
+        },
+        {
+          "id": "560c6b",
+          "q": "Biotin is a cofactor required in one-carbon metabolism BECAUSE biotin can carry a methyl group bonded at the N⁵ position on the aromatic ring.",
+          "o": [
+            "Both statements are true, and the second is a correct explanation of the first",
+            "Both statements are true, but the second is NOT a correct explanation of the first",
+            "The first statement is true; the second is false",
+            "The first statement is false; the second is true",
+            "Both statements are false"
+          ],
+          "a": 2,
+          "e": "Note on this question: the paper marked B. Biotin carries one-carbon (carboxyl) units in carboxylation reactions, so the first statement is acceptable; it is tetrahydrofolate, not biotin, that carries a methyl group at N⁵, so the second statement is false.",
+          "t": "",
+          "tp": "amino-acid-metabolism"
+        },
+        {
+          "id": "7fe94c",
+          "q": "Transdeamination is a multi-step reaction that generates ammonia BECAUSE transdeamination starts with a keto acid being converted to an amino group (transamination) followed by oxidative deamination.",
+          "o": [
+            "Both statements are true, and the second is a correct explanation of the first",
+            "Both statements are true, but the second is NOT a correct explanation of the first",
+            "The first statement is true; the second is false",
+            "The first statement is false; the second is true",
+            "Both statements are false"
+          ],
+          "a": 0,
+          "e": "Transamination moves the amino group onto α-ketoglutarate to make glutamate, and glutamate dehydrogenase then releases it as NH₃ by oxidative deamination.",
+          "t": "",
+          "tp": "amino-acid-metabolism"
+        },
+        {
+          "id": "7a0413",
+          "q": "Ureogenesis is an energy-expensive process BECAUSE ureogenesis generates 2 molecules of GDP.",
+          "o": [
+            "Both statements are true, and the second is a correct explanation of the first",
+            "Both statements are true, but the second is NOT a correct explanation of the first",
+            "The first statement is true; the second is false",
+            "The first statement is false; the second is true",
+            "Both statements are false"
+          ],
+          "a": 2,
+          "e": "The urea cycle costs about four high-energy phosphate bonds (2 ATP, one of them cleaved to AMP + PPᵢ for argininosuccinate synthesis). It makes no GDP.",
+          "t": "",
+          "tp": "amino-acid-metabolism"
+        },
+        {
+          "id": "b348ff",
+          "q": "Pyridoxal phosphate is an essential cofactor in only transamination BECAUSE pyridoxal phosphate serves as a prosthetic group in the transfer of an amino group to an α-keto acid.",
+          "o": [
+            "Both statements are true, and the second is a correct explanation of the first",
+            "Both statements are true, but the second is NOT a correct explanation of the first",
+            "The first statement is true; the second is false",
+            "The first statement is false; the second is true",
+            "Both statements are false"
+          ],
+          "a": 3,
+          "e": "PLP is used in transamination, but also in decarboxylation, racemisation and other reactions of amino acids, so “only” makes the first statement false.",
+          "t": "",
+          "tp": "amino-acid-metabolism"
+        },
+        {
+          "id": "c486d5",
+          "q": "Decarboxylation reactions are energy expensive BECAUSE decarboxylation reactions expend ATP.",
+          "o": [
+            "Both statements are true, and the second is a correct explanation of the first",
+            "Both statements are true, but the second is NOT a correct explanation of the first",
+            "The first statement is true; the second is false",
+            "The first statement is false; the second is true",
+            "Both statements are false"
+          ],
+          "a": 4,
+          "e": "Decarboxylations release CO₂ and are usually favourable; they do not consume ATP (carboxylations do).",
+          "t": "",
+          "tp": "amino-acid-metabolism"
+        },
+        {
+          "id": "ec0e41",
+          "q": "Hydroxyproline is an unusual amino acid BECAUSE hydroxyproline does not undergo transamination.",
+          "o": [
+            "Both statements are true, and the second is a correct explanation of the first",
+            "Both statements are true, but the second is NOT a correct explanation of the first",
+            "The first statement is true; the second is false",
+            "The first statement is false; the second is true",
+            "Both statements are false"
+          ],
+          "a": 1,
+          "e": "Hydroxyproline is made by post-translational hydroxylation of proline in collagen (so it is “unusual”), but that is not because of any failure to transaminate.",
+          "t": "",
+          "tp": "amino-acid-metabolism"
+        },
+        {
+          "id": "d479ae",
+          "q": "The secondary structure of a polypeptide is held together by which type of bond?",
+          "o": [
+            "Disulphide bridges",
+            "Peptide bonds",
+            "Hydrogen bonds",
+            "Covalent bonds"
+          ],
+          "a": 2,
+          "e": "Hydrogen bonds between backbone C=O and N–H groups hold α-helices and β-sheets; peptide bonds make up the primary structure.",
+          "t": "",
+          "tp": "amino-acid-metabolism"
         }
       ]
     },
@@ -12451,6 +12750,34 @@
           "e": "Malonyl-CoA:ACP transacylase loads malonyl onto the acyl carrier protein of fatty acid synthase.",
           "t": "",
           "tp": "fatty-acid-biosynthesis"
+        },
+        {
+          "id": "0546b8",
+          "q": "What is the significance of “omega” in omega-3 and omega-6 fatty acids?",
+          "o": [
+            "It refers to the position of the first double bond from the methyl end",
+            "It refers to the number of carbon atoms in the chain",
+            "It refers to the number of double bonds",
+            "It refers to the saturation level"
+          ],
+          "a": 0,
+          "e": "Omega-3 means the first double bond is three carbons from the methyl (ω) end; omega-6, six carbons.",
+          "t": "",
+          "tp": "fatty-acid-biosynthesis"
+        },
+        {
+          "id": "c1566d",
+          "q": "Which of the following interventions is commonly recommended to reduce cardiovascular disease risk related to fatty acid intake?",
+          "o": [
+            "Increase trans fatty acid intake",
+            "Increase intake of omega-3 fatty acids",
+            "Increase intake of saturated fatty acids",
+            "Decrease intake of monounsaturated fatty acids"
+          ],
+          "a": 1,
+          "e": "Omega-3 fatty acids lower triglycerides and the risk of cardiovascular disease; trans and saturated fats raise it.",
+          "t": "",
+          "tp": "fatty-acid-biosynthesis"
         }
       ]
     },
@@ -13301,6 +13628,66 @@
           "e": "Cholesterol is the precursor of the steroid hormones, bile acids and vitamin D, so a chronic deficiency can lower them.",
           "t": "",
           "tp": "cholesterol-and-bile-biosynthesis"
+        },
+        {
+          "id": "0f73b2",
+          "q": "In lipid disorders, phenotyping does not indicate the pathophysiology of the disorder BECAUSE apheresis could be therapeutic.",
+          "o": [
+            "Both statements are true, and the second is a correct explanation of the first",
+            "Both statements are true, but the second is NOT a correct explanation of the first",
+            "The first statement is true; the second is false",
+            "The first statement is false; the second is true",
+            "Both statements are false"
+          ],
+          "a": 1,
+          "e": "Phenotyping classifies the lipoprotein pattern and not the cause, and apheresis can treat severe hypercholesterolaemia, but the second statement does not explain the first.",
+          "t": "",
+          "tp": "cholesterol-and-bile-biosynthesis"
+        },
+        {
+          "id": "42190d",
+          "q": "Coronary artery disease is a multifactorial disorder BECAUSE coronary artery disease involves occlusion of the coronary artery with atherosclerotic plaques.",
+          "o": [
+            "Both statements are true, and the second is a correct explanation of the first",
+            "Both statements are true, but the second is NOT a correct explanation of the first",
+            "The first statement is true; the second is false",
+            "The first statement is false; the second is true",
+            "Both statements are false"
+          ],
+          "a": 1,
+          "e": "Both are true, but the plaque description says what happens, not why many factors are involved.",
+          "t": "",
+          "tp": "cholesterol-and-bile-biosynthesis"
+        },
+        {
+          "id": "499fcf",
+          "q": "Cholesterol has a bad reputation BECAUSE in more recent years cholesterol has been associated with blood vessel blockage.",
+          "o": [
+            "Both statements are true, and the second is a correct explanation of the first",
+            "Both statements are true, but the second is NOT a correct explanation of the first",
+            "The first statement is true; the second is false",
+            "The first statement is false; the second is true",
+            "Both statements are false"
+          ],
+          "a": 0,
+          "e": "Its association with atherosclerotic plaques explains its bad name.",
+          "t": "",
+          "tp": "cholesterol-and-bile-biosynthesis"
+        },
+        {
+          "id": "1c9443",
+          "q": "Hypercholesterolaemic individuals taking statins are sometimes advised to take supplements of coenzyme Q BECAUSE hypercholesterolaemic individuals cannot synthesise coenzyme Q.",
+          "o": [
+            "Both statements are true, and the second is a correct explanation of the first",
+            "Both statements are true, but the second is NOT a correct explanation of the first",
+            "The first statement is true; the second is false",
+            "The first statement is false; the second is true",
+            "Both statements are false"
+          ],
+          "a": 2,
+          "e": "Statins block HMG-CoA reductase and so also lower the mevalonate-derived coenzyme Q; the patients can synthesise it, so the second statement is false.",
+          "t": "",
+          "tp": "cholesterol-and-bile-biosynthesis"
         }
       ]
     },
@@ -13912,6 +14299,18 @@
           ],
           "a": 0,
           "e": "Note on this question: the options are loosely worded. Phospholipase A₂ removes peroxidised fatty acids but does not make peroxynitrites or superoxides, and alkoxyl radicals come from lipid hydroperoxides (with iron), not from abstraction of an alkyl group. The only statement that is acceptable is that peroxides in the membrane cause rearrangement of its structure.",
+          "t": "",
+          "tp": "free-radicals-and-oxygen-toxicity"
+        },
+        {
+          "id": "4025de",
+          "q": "Excessive free-radical production and the resulting oxidative stress can harm cell components.",
+          "o": [
+            "True",
+            "False"
+          ],
+          "a": 0,
+          "e": "Free radicals damage lipids, proteins and DNA.",
           "t": "",
           "tp": "free-radicals-and-oxygen-toxicity"
         }
