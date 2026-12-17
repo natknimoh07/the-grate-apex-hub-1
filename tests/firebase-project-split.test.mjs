@@ -7,7 +7,7 @@ import test from 'node:test';
 
 import { appLeagueEntry, LEAGUE_QUOTA_MESSAGE, mergeLearningRoots, moveLearningToLive, saveAppLeagueRow } from '../api/_app-data.mjs';
 
-const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 
 function fakeProject(seed = {}) {
   const docs = new Map(Object.entries(seed).map(([path, data]) => [path, structuredClone(data)]));
