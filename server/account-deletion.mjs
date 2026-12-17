@@ -175,6 +175,9 @@ export async function deleteFromProject({ db, FieldValue }, uid, scheduledMockId
   for (const path of [`battleStats/${uid}`, `battleProfiles/${uid}`]) await gone(db.doc(path));
   for (const mockId of scheduledMockIds) await gone(db.doc(`scheduledMockAttempts/${mockId}/learners/${uid}`));
 
+  // Online status (grate-apex-5).
+  await gone(db.doc(`presence/${uid}`));
+
   // Live Quiz: the learner's place in each quiz and their answers.
   for (const collection of ['liveQuizParticipants', 'liveQuizAnswers']) {
     for (const found of (await db.collection(collection).where('uid', '==', uid).get()).docs) {

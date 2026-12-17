@@ -1,8 +1,8 @@
-// grate-apex-5 is for online status (presence), set up and empty (owner, 2026-12-17).
-// Nothing in the app reads or writes it yet. When it gets a job, the app signs in here with a
-// custom token from the server (like grate-apex-4) and the server writes with its service account
-// (GRATE_APEX_5_SERVICE_ACCOUNT). Until the EXPO_PUBLIC_GRATE_APEX_5_FIREBASE_* values are set,
-// these exports fall back to the main project, so importing this file never breaks anything.
+// grate-apex-5: online status (owner, 2026-12-17). Used by src/data/presence-store.ts: the app signs
+// in here with a custom token from the server (action grate-apex-5-client-token of /api/battle) and
+// keeps one document per learner, presence/{uid}. Until the EXPO_PUBLIC_GRATE_APEX_5_FIREBASE_*
+// values are set, these exports fall back to the main project (and the presence store then
+// uses the learner's profile there, as before), so importing this file never breaks anything.
 import { getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';

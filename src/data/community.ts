@@ -29,7 +29,8 @@ import { auth, db } from '@/lib/firebase';
 import { syncBattleBlockListToLive } from '@/data/battle-rooms';
 import { findMyUsername } from '@/lib/my-username';
 import { cleanMedia, optimized, safeUrl, uploadMedia, uploadVoiceNote } from '@/lib/media';
-import { ONLINE_WITHIN_MS } from '@/lib/presence';
+import { readPresence, watchPresence } from '@/data/presence-store';
+import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceInteraction } from '@/lib/web-push';
 
 export type CommunityMedia = {
@@ -1219,7 +1220,8 @@ export async function loadConversationMeta(conversationId: string, mine: MetaPre
   const chat = (await getDoc(doc(db, 'chats', conversationId)).catch(() => null))?.data() ?? {};
   const otherId = ((chat.members ?? []) as string[]).find((member) => member !== me) ?? null;
   const other = otherId ? (await getDoc(doc(db, 'users', otherId)).catch(() => null))?.data() ?? {} : {};
-  return conversationMetaOf(otherId, chat, other, mine);
+  const presence = otherId ? await readPresence(otherId) : null;
+  return conversationMetaOf(otherId, chat, mergePresence(other, presence), mine);
 }
 
 /** Read marks, typing and the friend's presence, live (the chat and the friend's profile). */
@@ -1228,19 +1230,24 @@ export function watchConversationMeta(conversationId: string, me: string, mine: 
   let other: DocumentData = {};
   let otherId: string | null = null;
   let stopOther: Unsubscribe = () => {};
-  const emit = () => onMeta(conversationMetaOf(otherId, chat, other, mine));
+  let presence: PresenceFields | null = null; // their online status, from grate-apex-5
+  let stopPresence: Unsubscribe = () => {};
+  const emit = () => onMeta(conversationMetaOf(otherId, chat, mergePresence(other, presence), mine));
   const stopChat = onSnapshot(doc(db, 'chats', conversationId), (snap) => {
     chat = snap.data({ serverTimestamps: 'estimate' }) ?? {};
     const next = ((chat.members ?? []) as string[]).find((member) => member !== me) ?? null;
     if (next !== otherId) {
       stopOther();
+      stopPresence();
       otherId = next;
       other = {};
+      presence = null;
+      stopPresence = next ? watchPresence(next, (value) => { presence = value; emit(); }) : () => {};
       stopOther = next ? onSnapshot(doc(db, 'users', next), (user) => { other = user.data() ?? {}; emit(); }, () => {}) : () => {};
     }
     emit();
   }, () => {});
-  return () => { stopChat(); stopOther(); };
+  return () => { stopChat(); stopOther(); stopPresence(); };
 }
 
 function conversationMetaOf(otherId: string | null, chat: DocumentData, other: DocumentData, mine: MetaPrefs): ConversationMeta {
