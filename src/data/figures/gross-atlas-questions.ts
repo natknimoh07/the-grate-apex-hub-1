@@ -1,3 +1,4 @@
+import { ATLAS_OPTION_LABELS, ATLAS_OPTIONS } from '@/data/figures/gross-atlas-options';
 import { grossAtlasImages, type GrossAtlasImage } from '@/data/figures/gross-atlas-manifest';
 import { mcq, type QuestionDraft } from '@/data/topics/build';
 
@@ -56,7 +57,14 @@ const CHOICES: Choice[] = (() => {
   }));
 })();
 
-function wrongOptions(item: GrossAtlasImage, correct: string): string[] {
+/**
+ * The three wrong options for one picture, worked out from the course objectives. Hashing every
+ * objective for every one of the 1,001 pictures took ~0.26 s while the app started (about 1 s on a
+ * phone), so the answers are saved in gross-atlas-options.ts (made by
+ * scripts/gross-atlas/build-options.mjs) and this runs only for a picture that is not in it. The
+ * test tests/gross-atlas-options.test.mjs fails if the saved list and this function ever differ.
+ */
+export function computeWrongOptions(item: GrossAtlasImage, correct: string): string[] {
   const broad = BROAD.has(item.conceptId);
   const itemPart = partOf(item);
   const correctLower = correct.toLowerCase();
@@ -84,6 +92,15 @@ function wrongOptions(item: GrossAtlasImage, correct: string): string[] {
     if (longer) picked[picked.indexOf(picked.reduce((a, b) => (b.length < a.length ? b : a)))] = longer;
   }
   return picked;
+}
+
+function wrongOptions(item: GrossAtlasImage, correct: string): string[] {
+  const saved = ATLAS_OPTIONS[item.id];
+  if (saved) {
+    const labels = saved.split(',').map((index) => ATLAS_OPTION_LABELS[Number(index)]);
+    if (labels.every((label) => typeof label === 'string')) return labels;
+  }
+  return computeWrongOptions(item, correct);
 }
 
 /** Atlas reference questions for one system, built from the rights-audited Commons manifest. */
