@@ -8,6 +8,7 @@
 //
 // Each topic that uses it has `topics/<topic>/spell-out.ts` with its own list of [short form, meaning];
 // its entries win over `COMMON_MEANINGS` below. tests/gi-spell-out.test.mjs, tests/spell-out.test.mjs.
+import { lazyChunk } from '@/data/lazy-chunk';
 import type { LessonChunk } from '@/data/lesson-types';
 
 export type Meanings = readonly (readonly [string, string])[];
@@ -95,6 +96,6 @@ export function makeSpellOut(topicMeanings: Meanings): (chunk: LessonChunk) => L
 export function withSpellOut<T extends { topic: { lessons: { chunks: LessonChunk[] }[] } }>(built: T, spell: (chunk: LessonChunk) => LessonChunk): T {
   return {
     ...built,
-    topic: { ...built.topic, lessons: built.topic.lessons.map((lesson) => ({ ...lesson, chunks: lesson.chunks.map(spell) })) },
+    topic: { ...built.topic, lessons: built.topic.lessons.map((lesson) => ({ ...lesson, chunks: lesson.chunks.map((chunk) => lazyChunk(chunk, spell)) })) },
   };
 }

@@ -17,6 +17,7 @@ import { collection, doc, getDoc, getDocs } from 'firebase/firestore';
 
 import type { ClassSelection } from '@/data/class-curriculum';
 import { auth, db } from '@/lib/firebase';
+import { answerOrFallback, waitAtMost } from '@/lib/slow-fallback';
 import { isOffline, offlineSupported, readOffline, readSavedFile, writeOffline } from '@/lib/offline-study';
 import { type BankQuestion } from '@/data/legacy-questions';
 import { HB2_COURSES, hb2Course, hb2LessonById, hb2Lessons, hb2Sets, lessonBody } from '@/data/hb2-study';
@@ -103,6 +104,12 @@ export type LegacyLessonBody = { sections: LegacySection[]; extras?: LegacyExtra
 
 let lessonList: Promise<LegacyLessonMeta[]> | null = null;
 
+// How long the lesson list waits for the database before it uses the copy saved on the last visit.
+// The database can be slow (a weak connection) or can stop answering altogether (its free daily
+// reads used up: Firebase then keeps retrying quietly for about ten seconds), and every HB1 course
+// page waited behind it (2026-12-18, "I tap and it takes a while before something opens").
+const SLOW_LIST_MS = 3000;
+
 /** Every original lesson's title and sections (the list is open to any signed-in student). */
 export function loadLegacyLessonList(): Promise<LegacyLessonMeta[]> {
   if (!lessonList) {
@@ -112,21 +119,34 @@ export function loadLegacyLessonList(): Promise<LegacyLessonMeta[]> {
       if (list?.length) return list;
       throw error;
     };
+    const fromDatabase = () => getDocs(collection(db, 'lessons'))
+      .then((snap) => snap.docs.map((item) => ({ ...(item.data() as Omit<LegacyLessonMeta, 'id'>), id: item.id, course: item.id.split('-')[0] })))
+      .then((list) => {
+        void writeOffline('lesson-list', list);
+        return list;
+      })
+      .catch(saved);
+    // The late answer still saves the newest copy for next time.
+    const fromDatabaseOrSaved = () => answerOrFallback(
+      fromDatabase(),
+      async () => {
+        const list = await readOffline<LegacyLessonMeta[]>('lesson-list');
+        return list?.length ? list : null;
+      },
+      SLOW_LIST_MS,
+    );
+    // The lessons written in the app (a ~1 MB download) load while the database answers, not after it.
+    const local = loadHb1Lessons();
+    local.catch(() => undefined);
     lessonList = (isOffline()
       ? saved(new Error('You are offline and the lessons have not been saved on this device yet.'))
-      : getDocs(collection(db, 'lessons'))
-        .then((snap) => snap.docs.map((item) => ({ ...(item.data() as Omit<LegacyLessonMeta, 'id'>), id: item.id, course: item.id.split('-')[0] })))
-        .then((list) => {
-          void writeOffline('lesson-list', list);
-          return list;
-        })
-        .catch(saved))
+      : fromDatabaseOrSaved())
       // HB1 lessons written in the app (data/hb1-lessons/) join their course, in lecture order.
       .then(async (list) => {
-        const { HB1_LOCAL_LESSONS, hb1LessonMeta } = await loadHb1Lessons();
-        const local = HB1_LOCAL_LESSONS.map(hb1LessonMeta);
-        const ids = new Set(local.map((lesson) => lesson.id));
-        return [...list.filter((lesson) => !ids.has(lesson.id)), ...local].sort((a, b) => a.order - b.order);
+        const { HB1_LOCAL_LESSONS, hb1LessonMeta } = await local;
+        const own = HB1_LOCAL_LESSONS.map(hb1LessonMeta);
+        const ids = new Set(own.map((lesson) => lesson.id));
+        return [...list.filter((lesson) => !ids.has(lesson.id)), ...own].sort((a, b) => a.order - b.order);
       })
       .catch((error) => {
         lessonList = null;
@@ -194,13 +214,18 @@ export async function loadLegacyLessonBody(id: string): Promise<LegacyLessonBody
         return body;
       }
     }
-    const snap = await getDoc(doc(db, 'lessonContent', id));
-    if (!snap.exists()) throw new Error('This lesson has not been published yet.');
-    const data = snap.data() as LegacyLessonBody;
-    const body = { sections: data.sections ?? [], extras: data.extras };
+    const fetched = getDoc(doc(db, 'lessonContent', id)).then((snap) => {
+      if (!snap.exists()) throw new Error('This lesson has not been published yet.');
+      const data = snap.data() as LegacyLessonBody;
+      const fresh = { sections: data.sections ?? [], extras: data.extras };
+      bodyCache.set(id, fresh);
+      if (offlineSupported()) void writeOffline(`lesson/${id}`, fresh);
+      else AsyncStorage.setItem(key, JSON.stringify(fresh)).catch(() => {});
+      return fresh;
+    });
+    // A slow database shows the copy saved on the last visit after a few seconds (the late answer is still saved).
+    const body = await answerOrFallback(fetched, async () => (await savedBody()) ?? null, SLOW_LIST_MS);
     bodyCache.set(id, body);
-    if (offlineSupported()) void writeOffline(`lesson/${id}`, body);
-    else AsyncStorage.setItem(key, JSON.stringify(body)).catch(() => {});
     return body;
   } catch (error) {
     const body = await savedBody();
@@ -308,20 +333,43 @@ export function lessonQuestionTest(lesson: Pick<LegacyLessonMeta, 'qids'>) {
 
 const SECTIONS_KEY = 'grateapex_legacy_sections';
 
+// The original app's own section counts (progress/{uid}.lessons) are only ever read here, never
+// written, so they are asked of the database once per sign-in and kept for the visit. Before
+// 2026-12-18 every course and lesson page asked again and waited for the answer, with no limit.
+const SLOW_PROGRESS_MS = 2500;
+let remoteSections: { uid: string; counts: Record<string, number> } | null = null;
+let remoteAsked: { uid: string; done: Promise<void> } | null = null;
+
+function askRemoteSections(uid: string): Promise<void> {
+  if (remoteAsked?.uid === uid) return remoteAsked.done;
+  const done = getDoc(doc(db, 'progress', uid))
+    .then((snap) => {
+      const lessons = (snap.data()?.lessons ?? {}) as Record<string, unknown>;
+      const counts: Record<string, number> = {};
+      for (const [id, value] of Object.entries(lessons)) if (typeof value === 'number' && Number.isFinite(value) && value < 1000) counts[id] = value;
+      remoteSections = { uid, counts };
+    })
+    .catch(() => {
+      // Ask again on the next page; this one carries on with the device's own counts.
+      if (remoteAsked?.uid === uid) remoteAsked = null;
+    });
+  remoteAsked = { uid, done };
+  return done;
+}
+
 /** Sections read per original lesson: the original app's own counts (read-only) and this device's, whichever is higher. */
 export async function loadLegacySectionProgress(): Promise<Record<string, number>> {
   const local = JSON.parse((await AsyncStorage.getItem(SECTIONS_KEY).catch(() => null)) ?? '{}') as Record<string, number>;
   const uid = auth.currentUser?.uid;
   if (!uid) return local;
-  try {
-    const snap = await getDoc(doc(db, 'progress', uid));
-    const lessons = (snap.data()?.lessons ?? {}) as Record<string, unknown>;
-    const merged = { ...local };
-    for (const [id, value] of Object.entries(lessons)) if (typeof value === 'number' && Number.isFinite(value) && value < 1000) merged[id] = Math.max(merged[id] ?? 0, value);
-    return merged;
-  } catch {
-    return local;
+  if (remoteSections?.uid !== uid) {
+    // A slow database never holds the page: after SLOW_PROGRESS_MS this page uses what the device has,
+    // and the late answer is kept for the next page.
+    await waitAtMost(askRemoteSections(uid), SLOW_PROGRESS_MS);
   }
+  const merged = { ...local };
+  if (remoteSections?.uid === uid) for (const [id, value] of Object.entries(remoteSections.counts)) merged[id] = Math.max(merged[id] ?? 0, value);
+  return merged;
 }
 
 /** Remembers how many sections of an original lesson this learner has read (this device). */

@@ -61,9 +61,14 @@ export default function LegacyCourseScreen() {
   useEffect(() => {
     if (!course) return;
     let live = true;
-    Promise.all([loadLegacyLessons(course.id), loadLegacySectionProgress()])
-      .then(([list, read]) => { if (live) { setLessons(list); setSectionsRead(read); } })
+    // The lessons show as soon as they are ready; the sections read fill in when they arrive
+    // (they only draw the small progress marks, and never hold the page back).
+    loadLegacyLessons(course.id)
+      .then((list) => { if (live) setLessons(list); })
       .catch((problem) => { if (live) setError(friendlyError(problem, 'This course could not be loaded.')); });
+    loadLegacySectionProgress()
+      .then((read) => { if (live) setSectionsRead(read); })
+      .catch(() => {});
     loadCourseSets(course.id).then((value) => { if (live) setSets(value); }).catch(() => {});
     return () => { live = false; };
   }, [course]);

@@ -21,12 +21,30 @@ type AnalyticsModule = typeof import('firebase/analytics');
 
 let ready: Promise<{ mod: AnalyticsModule; analytics: import('firebase/analytics').Analytics } | null> | null = null;
 
+// Analytics downloads its own settings and the Google tag script (about 100 KB) as soon as it
+// starts, on the same connection and processor the app is using to open its first screen
+// (measured 2026-12-18: two downloads of 1.6 s and 4 s during start-up). It waits a few seconds
+// and then for an idle moment. Every event, and the signed-in learner's id, queues behind this
+// one promise, so nothing is lost: only counted a few seconds later.
+const START_AFTER_MS = 3000;
+
+function whenQuiet(): Promise<void> {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      const idle = (globalThis as typeof globalThis & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback;
+      if (typeof idle === 'function') idle(() => resolve(), { timeout: 2000 });
+      else resolve();
+    }, START_AFTER_MS);
+  });
+}
+
 function load() {
   if (Platform.OS !== 'web' || typeof window === 'undefined') return Promise.resolve(null);
   // Local checks with the Firebase emulators should not count as real use.
   if (process.env.EXPO_PUBLIC_FIREBASE_EMULATOR === '1') return Promise.resolve(null);
   if (!ready) {
-    ready = import('firebase/analytics')
+    ready = whenQuiet()
+      .then(() => import('firebase/analytics'))
       .then(async (mod) => ((await mod.isSupported()) ? { mod, analytics: mod.getAnalytics(app) } : null))
       .catch(() => null);
   }

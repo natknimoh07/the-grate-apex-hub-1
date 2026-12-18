@@ -12,6 +12,7 @@
 // Per topic: `topics/<topic>/polish.ts` exports `POLISH` (by "<lesson number>.<section index>") and
 // `MEANINGS` for the spell-out; `topics/<topic>/index.ts` ends with `withPolish(built, polishChunk)`.
 // tests/lesson-polish.test.mjs.
+import { lazyChunk } from '@/data/lazy-chunk';
 import type { LessonChunk } from '@/data/lesson-types';
 import { COMMON_MEANINGS, makeSpellOut, type Meanings } from '@/data/spell-out';
 
@@ -128,7 +129,7 @@ export function withPolish<T extends { topic: { lessons: { chunks: LessonChunk[]
     ...built,
     topic: {
       ...built.topic,
-      lessons: built.topic.lessons.map((lesson, li) => ({ ...lesson, chunks: lesson.chunks.map((chunk, ci) => polish(chunk, li + 1, ci)) })),
+      lessons: built.topic.lessons.map((lesson, li) => ({ ...lesson, chunks: lesson.chunks.map((chunk, ci) => lazyChunk(chunk, (c) => polish(c, li + 1, ci))) })),
     },
   };
 }
