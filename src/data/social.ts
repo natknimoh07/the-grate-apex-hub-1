@@ -24,6 +24,7 @@ import type { AppNotification } from '@/data/notifications';
 import { chooseUsername } from '@/lib/accounts';
 import { API_BASE } from '@/lib/live-site';
 import { auth, db } from '@/lib/firebase';
+import { feedDb, feedReady } from '@/data/feed-home';
 import { readPresenceMany } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceFollow } from '@/lib/web-push';
@@ -629,7 +630,7 @@ export async function getPublicProfile(uid: string): Promise<PublicProfile> {
     readPeople([uid]),
     followEdges(uid, 'followers'),
     followEdges(uid, 'following'),
-    getCountFromServer(query(collection(db, 'posts'), where('authorUid', '==', uid))).then((snap) => snap.data().count).catch(() => 0),
+    feedReady().then(() => getCountFromServer(query(collection(feedDb, 'posts'), where('authorUid', '==', uid)))).then((snap) => snap.data().count).catch(() => 0),
   ]);
   const data = people.get(uid);
   const profile = data?.profile ?? {};

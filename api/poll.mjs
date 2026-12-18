@@ -9,6 +9,7 @@
 import { handlePoll, PollError } from '../server/poll-referee.mjs';
 import { restAdmin } from './_admin-rest.mjs';
 import { chatHomeAccount, chatHomeIsSix } from './_chat-home.mjs';
+import { feedHomeAccount, feedHomeIsSeven } from './_feed-home.mjs';
 
 // Best-effort brake against a client calling again and again (per server instance).
 const recent = new Map();
@@ -22,10 +23,11 @@ function tooMany(uid) {
 }
 
 /** The referee's store: Firestore through the service account. */
-function firestoreStore(db, chatDb = db) {
+function firestoreStore(db, chatDb = db, feedDb = db) {
   // Chat and group messages (and the group's member list) are in grate-apex-6 once chats moved there;
   // posts, names and the ballots stay in the main project.
-  const where = (path) => (path.startsWith('chats/') || path.startsWith('groups/') ? chatDb : db);
+  // A feed post (with its poll results) is in grate-apex-7 once the feed moved there.
+  const where = (path) => (path.startsWith('chats/') || path.startsWith('groups/') ? chatDb : path.startsWith('posts/') ? feedDb : db);
   return {
     async getHost(path) {
       const snap = await where(path).doc(path).get();
@@ -82,7 +84,7 @@ export default async function handler(req, res) {
     }
   }
   try {
-    return res.status(200).json(await handlePoll({ uid, body, store: firestoreStore(admin.db, chatHomeIsSix() && chatHomeAccount() ? restAdmin(chatHomeAccount()).db : admin.db) }));
+    return res.status(200).json(await handlePoll({ uid, body, store: firestoreStore(admin.db, chatHomeIsSix() && chatHomeAccount() ? restAdmin(chatHomeAccount()).db : admin.db, feedHomeIsSeven() && feedHomeAccount() ? restAdmin(feedHomeAccount()).db : admin.db) }));
   } catch (error) {
     if (error instanceof PollError) return res.status(error.status).json({ error: error.message });
     console.error('Poll failed:', error);

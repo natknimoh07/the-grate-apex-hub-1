@@ -150,6 +150,8 @@ export function restAdmin(account = serviceAccount()) {
         return parts.length > 1 ? docRef(parts.slice(0, -1).join('/')) : null;
       },
       where: (field, op, value) => query(parts.length > 1 ? `${root}/${parts.slice(0, -1).join('/')}` : root, id, false, field, op, value),
+      /** Every document, newest (or oldest) first by a field, up to `limit` (the feed move, 2026-12-18). */
+      orderBy: (field, direction = 'asc') => query(parts.length > 1 ? `${root}/${parts.slice(0, -1).join('/')}` : root, id, false, null, null, null).orderBy(field, direction),
       /**
        * Up to `max` documents of this collection, in pages of 300. Each comes with its raw
        * Firestore `fields`, so a copy keeps timestamps as timestamps (learning move, 2026-12-13).
@@ -176,18 +178,25 @@ export function restAdmin(account = serviceAccount()) {
     };
   }
 
+  const OPERATORS = { '==': 'EQUAL', 'array-contains': 'ARRAY_CONTAINS', '>': 'GREATER_THAN', '>=': 'GREATER_THAN_OR_EQUAL' };
+
   function query(parent, collectionId, allDescendants, field, op, value) {
-    return {
+    const extra = { order: null, max: null };
+    const self = {
+      orderBy(orderField, direction = 'asc') {
+        extra.order = { field: { fieldPath: fieldPath(orderField) }, direction: direction === 'desc' ? 'DESCENDING' : 'ASCENDING' };
+        return self;
+      },
+      limit(count) {
+        extra.max = count;
+        return self;
+      },
       async get() {
-        const rows = await call(`${firestoreBase}/${parent}:runQuery`, {
-          method: 'POST',
-          body: {
-            structuredQuery: {
-              from: [{ collectionId, allDescendants }],
-              where: { fieldFilter: { field: { fieldPath: fieldPath(field) }, op: op === 'array-contains' ? 'ARRAY_CONTAINS' : 'EQUAL', value: encode(value) } },
-            },
-          },
-        });
+        const structuredQuery = { from: [{ collectionId, allDescendants }] };
+        if (field) structuredQuery.where = { fieldFilter: { field: { fieldPath: fieldPath(field) }, op: OPERATORS[op] ?? 'EQUAL', value: encode(value) } };
+        if (extra.order) structuredQuery.orderBy = [extra.order];
+        if (extra.max) structuredQuery.limit = extra.max;
+        const rows = await call(`${firestoreBase}/${parent}:runQuery`, { method: 'POST', body: { structuredQuery } });
         const docs = (Array.isArray(rows) ? rows : []).filter((row) => row.document).map((row) => {
           const path = row.document.name.slice(root.length + 1);
           const fields = row.document.fields ?? {};
@@ -196,6 +205,7 @@ export function restAdmin(account = serviceAccount()) {
         return { docs };
       },
     };
+    return self;
   }
 
   async function recursiveDelete(ref) {

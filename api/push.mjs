@@ -31,6 +31,7 @@ import webpush from 'web-push';
 
 import { adminToken, adminTokenOrNull } from './_admin.mjs';
 import { chatHomeAccount, chatHomeIsSix } from './_chat-home.mjs';
+import { feedHomeAccount, feedHomeIsSeven } from './_feed-home.mjs';
 import { battleResultMessage, battleSide, BATTLE_ID, mergeDevices, pushAddress, USER_ID } from './_push-logic.mjs';
 
 const PROJECT = 'grate-apex';
@@ -66,6 +67,20 @@ async function chatRead(path, token) {
   const response = await fetch(`${CHAT_FIRESTORE}/${path}`, { headers: { authorization: `Bearer ${await chatBearer(token)}` } });
   if (!response.ok) return null;
   return fieldsOf(await response.json());
+}
+
+// The feed in grate-apex-7 (owner, 2026-12-18): a like or comment is read with that project's service
+// account. The like or comment document is itself the proof that the sender was allowed to write it
+// (its rules need a post they can see), and it is checked below as before.
+const FEED_HOME = feedHomeIsSeven() ? feedHomeAccount() : null;
+const FEED_FIRESTORE = FEED_HOME ? `https://firestore.googleapis.com/v1/projects/${FEED_HOME.project_id}/databases/(default)/documents` : null;
+
+async function feedRead(path, token, withTime = false) {
+  if (!FEED_HOME) return withTime ? readWithTime(path, token) : read(path, token);
+  const response = await fetch(`${FEED_FIRESTORE}/${path}`, { headers: { authorization: `Bearer ${await adminToken(FEED_HOME)}` } });
+  if (!response.ok) return null;
+  const doc = await response.json();
+  return withTime ? { ...fieldsOf(doc), __created: Date.parse(doc.createTime) } : fieldsOf(doc);
 }
 
 async function read(path, token) {
@@ -341,17 +356,17 @@ export default async function handler(req, res) {
     const ID = /^[A-Za-z0-9]{6,64}$/;
     if (!ID.test(postId) || !ID.test(to) || to === sender) return res.status(400).json({ error: 'Bad request.' });
     if (tooSoon(`${sender}:${kind}:${postId}:${to}`, 30_000)) return res.status(429).json({ error: 'Slow down.' });
-    const post = await read(`posts/${postId}`, token);
+    const post = await feedRead(`posts/${postId}`, token);
     if (!post) return res.status(404).json({ error: 'Post not found.' });
     const [recipient, profile] = await Promise.all([person(to), read(`users/${sender}`, token)]);
     const username = typeof profile?.username === 'string' ? `@${profile.username}` : 'Someone';
     // A friends-only post keeps its words in posts/{id}/private/content (2026-11-10); the sender may open it.
-    const words = post.visibility === 'friends' && !post.title && !post.body ? await read(`posts/${postId}/private/content`, token) : null;
+    const words = post.visibility === 'friends' && !post.title && !post.body ? await feedRead(`posts/${postId}/private/content`, token) : null;
     const subject = String(words?.title || words?.body || post.title || post.body || '').slice(0, 100);
 
     if (kind === 'like') {
       // The like is a document the sender wrote, on a post that belongs to the recipient.
-      const like = await readWithTime(`posts/${postId}/likes/${sender}`, token);
+      const like = await feedRead(`posts/${postId}/likes/${sender}`, token, true);
       if (post.authorUid !== to || !like || !(Date.now() - like.__created < FRESH)) return res.status(409).json({ error: 'No new like to announce.' });
       const sent = await deliver(recipient, 'socialEngagement', { title: `${username} liked your post`, body: subject, tag: `like:${postId}`, href: '/' });
       return res.status(200).json({ sent });
@@ -360,9 +375,9 @@ export default async function handler(req, res) {
     // A comment: the sender's own, new, and the recipient is the post's author or the person replied to.
     const commentId = String(body.comment ?? '');
     if (!ID.test(commentId)) return res.status(400).json({ error: 'Bad request.' });
-    const comment = await readWithTime(`posts/${postId}/replies/${commentId}`, token);
+    const comment = await feedRead(`posts/${postId}/replies/${commentId}`, token, true);
     if (!comment || comment.authorUid !== sender || !(Date.now() - comment.__created < FRESH)) return res.status(409).json({ error: 'No new comment to announce.' });
-    const parent = typeof comment.parentId === 'string' && ID.test(comment.parentId) ? await read(`posts/${postId}/replies/${comment.parentId}`, token) : null;
+    const parent = typeof comment.parentId === 'string' && ID.test(comment.parentId) ? await feedRead(`posts/${postId}/replies/${comment.parentId}`, token) : null;
     const isReply = Boolean(parent) && parent.authorUid === to;
     if (!isReply && post.authorUid !== to) return res.status(403).json({ error: 'Not for them.' });
     const text = String(comment.body ?? '').slice(0, 140) || 'Sent a voice comment';

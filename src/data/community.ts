@@ -30,6 +30,7 @@ import { syncBattleBlockListToLive } from '@/data/battle-rooms';
 import { findMyUsername } from '@/lib/my-username';
 import { cleanMedia, optimized, safeUrl, uploadMedia, uploadVoiceNote } from '@/lib/media';
 import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
+import { FEED_ON_GRATE_APEX_7, feedDb, feedReady, feedSyncSoon, serverFeed } from '@/data/feed-home';
 import { readPresence, watchPresence } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceInteraction } from '@/lib/web-push';
@@ -325,7 +326,9 @@ export async function locallyBlockedLearners(): Promise<Set<string>> {
 
 export async function listCommunityFeed(limitCount = 20): Promise<CommunityPost[]> {
   await auth.authStateReady();
-  const [snap, blocked] = await Promise.all([getDocs(query(collection(db, 'posts'), orderBy('createdAt', 'desc'), limit(limitCount))), blockedLearners()]);
+  await feedReady();
+  feedSyncSoon();
+  const [snap, blocked] = await Promise.all([getDocs(query(collection(feedDb, 'posts'), orderBy('createdAt', 'desc'), limit(limitCount))), blockedLearners()]);
   return postsFrom(snap.docs.filter((item) => !blocked.has(String(item.data().authorUid))));
 }
 
@@ -340,7 +343,7 @@ async function visiblePostData(id: string, data: DocumentData): Promise<Document
   const hit = privateWords.get(id);
   let words = hit && Date.now() - hit.at < PRIVATE_KEEP_MS ? hit.words : undefined;
   if (words === undefined) {
-    const snap = await getDoc(doc(db, 'posts', id, 'private', PRIVATE_PART)).catch(() => null);
+    const snap = await getDoc(doc(feedDb, 'posts', id, 'private', PRIVATE_PART)).catch(() => null);
     words = snap?.exists() ? snap.data() : null;
     privateWords.set(id, { at: Date.now(), words });
     if (privateWords.size > 300) privateWords.delete(privateWords.keys().next().value!);
@@ -367,12 +370,12 @@ async function postsFrom(found: readonly { id: string; data: () => DocumentData 
     if (!userId) return Promise.resolve(false);
     const have = known.get(item.id);
     if (have !== undefined) return Promise.resolve(have);
-    return getDoc(doc(db, 'posts', item.id, 'likes', userId)).then((like) => { known.set(item.id, like.exists()); return like.exists(); }).catch(() => false);
+    return getDoc(doc(feedDb, 'posts', item.id, 'likes', userId)).then((like) => { known.set(item.id, like.exists()); return like.exists(); }).catch(() => false);
   }));
   const originals = new Map<string, Record<string, any>>();
   await Promise.all(
     [...new Set(rows.map((item) => item.d.resharedPostId).filter((id): id is string => typeof id === 'string'))].map(async (id) => {
-      const original = await getDoc(doc(db, 'posts', id)).catch(() => null);
+      const original = await getDoc(doc(feedDb, 'posts', id)).catch(() => null);
       const data = original?.exists() ? await visiblePostData(id, original.data()) : null;
       if (data) originals.set(id, data);
     })
@@ -444,9 +447,10 @@ export async function recordPostView(postId: string, authorId: string): Promise<
   if (seen.has(postId)) return false;
   viewing.add(`${uid}:${postId}`); // tried once per session, even if it fails
   try {
-    const batch = writeBatch(db);
-    batch.set(doc(db, 'posts', postId, 'views', uid), { at: serverTimestamp() });
-    batch.update(doc(db, 'posts', postId), { viewCount: increment(1) });
+    await feedReady();
+    const batch = writeBatch(feedDb);
+    batch.set(doc(feedDb, 'posts', postId, 'views', uid), { at: serverTimestamp() });
+    batch.update(doc(feedDb, 'posts', postId), { viewCount: increment(1) });
     await batch.commit();
   } catch {
     // Already counted on another device, or the views rules are not live yet.
@@ -465,7 +469,8 @@ export async function recordPostView(postId: string, authorId: string): Promise<
  */
 export async function listPostsBy(uid: string, limitCount = 30): Promise<CommunityPost[]> {
   await auth.authStateReady();
-  const snap = await getDocs(query(collection(db, 'posts'), where('authorUid', '==', uid), limit(150)));
+  await feedReady();
+  const snap = await getDocs(query(collection(feedDb, 'posts'), where('authorUid', '==', uid), limit(150)));
   const millis = (value: unknown) => (value as { toMillis?: () => number } | null)?.toMillis?.() ?? 0;
   const newest = [...snap.docs].sort((a, b) => millis(b.data().createdAt) - millis(a.data().createdAt)).slice(0, limitCount);
   return postsFrom(newest);
@@ -492,8 +497,8 @@ export async function createCommunityPost(
   // The shared board needs a title (3–120 characters): the first line.
   const firstLine = text.split('\n')[0].trim();
   const title = (firstLine.length >= 3 ? firstLine : text).slice(0, 120);
-  const ref = doc(collection(db, 'posts'));
-  await writePost(ref, {
+  const ref = doc(collection(feedDb, 'posts'));
+  const postId = await writePost(ref, {
     board: 'general',
     title,
     body: text,
@@ -509,7 +514,7 @@ export async function createCommunityPost(
     ...(stump ? { stump: { qid: stump.qid, note: stump.note.slice(0, 200) } } : {}),
   });
   return {
-    id: ref.id, author_id: me.uid, author_name: me.username, body: uploaded.length && MEDIA_ONLY_TEXT.includes(text) ? '' : text.trim(), media_path: null,
+    id: postId, author_id: me.uid, author_name: me.username, body: uploaded.length && MEDIA_ONLY_TEXT.includes(text) ? '' : text.trim(), media_path: null,
     media_type: uploaded[0]?.t ?? null, media_url: uploaded[0]?.url ?? null, media_list: mediaList(uploaded),
     reshared_post_id: resharedPostId ?? null, created_at: new Date().toISOString(), reactions: 0, comments: 0, reshares: 0, my_reaction: null,
     stump: stump ?? null,
@@ -526,8 +531,8 @@ export async function createPollPost(poll: PollDef, _visibility: 'everyone' | 'f
   const visibility = 'everyone' as 'everyone' | 'friends';
   const me = await myUsername();
   const text = poll.q.padEnd(3, PAD);
-  const ref = doc(collection(db, 'posts'));
-  await writePost(ref, {
+  const ref = doc(collection(feedDb, 'posts'));
+  const postId = await writePost(ref, {
     board: 'general',
     title: text.slice(0, 120),
     body: text,
@@ -541,7 +546,7 @@ export async function createPollPost(poll: PollDef, _visibility: 'everyone' | 'f
     poll: { q: poll.q, opts: poll.opts, multi: poll.multi, anon: poll.anon },
   });
   return {
-    id: ref.id, author_id: me.uid, author_name: me.username, body: text, media_path: null,
+    id: postId, author_id: me.uid, author_name: me.username, body: text, media_path: null,
     media_type: null, media_url: null, media_list: [],
     reshared_post_id: null, created_at: new Date().toISOString(), reactions: 0, comments: 0, reshares: 0, my_reaction: null,
     stump: null,
@@ -564,8 +569,8 @@ export async function createVoicePost(
   const media = [{ t: 'audio', url, d: Math.max(1, Math.round(clip.seconds)) }];
   const firstLine = text.split('\n')[0].trim();
   const title = (firstLine.length >= 3 ? firstLine : text).slice(0, 120);
-  const ref = doc(collection(db, 'posts'));
-  await writePost(ref, {
+  const ref = doc(collection(feedDb, 'posts'));
+  const postId = await writePost(ref, {
     board: 'general',
     title,
     body: text,
@@ -579,7 +584,7 @@ export async function createVoicePost(
     media,
   });
   return {
-    id: ref.id, author_id: me.uid, author_name: me.username, body: text, media_path: null,
+    id: postId, author_id: me.uid, author_name: me.username, body: text, media_path: null,
     media_type: null, media_url: null, media_list: mediaList(media),
     reshared_post_id: null, created_at: new Date().toISOString(), reactions: 0, comments: 0, reshares: 0, my_reaction: null,
     stump: null,
@@ -592,15 +597,32 @@ export async function createVoicePost(
  * (data/private-posts.ts, rules of 2026-11-10). Until those rules are published that is
  * refused, so it goes up the old way, with its words in the post.
  */
-async function writePost(ref: ReturnType<typeof doc>, data: DocumentData) {
+async function writePost(ref: ReturnType<typeof doc>, data: DocumentData): Promise<string> {
+  await feedReady();
   if (data.visibility !== 'friends') {
     await setDoc(ref, data);
-    return;
+    return ref.id;
+  }
+  if (FEED_ON_GRATE_APEX_7) {
+    // On grate-apex-7 the server makes a friends-only post: only it can see who my friends are.
+    // Polls and stamp questions are always public (they are written with visibility 'everyone').
+    if (data.stump || data.poll) {
+      await setDoc(ref, { ...data, visibility: 'everyone' });
+      return ref.id;
+    }
+    const made = await serverFeed<{ id: string; content: DocumentData }>('feed-friends-post', {
+      title: data.title,
+      body: data.body,
+      media: data.media,
+      resharedPostId: data.resharedPostId,
+    });
+    privateWords.set(made.id, { at: Date.now(), words: made.content });
+    return made.id;
   }
   const { shell, content } = splitFriendsPost(data);
-  const batch = writeBatch(db);
+  const batch = writeBatch(feedDb);
   batch.set(ref, shell);
-  batch.set(doc(db, 'posts', ref.id, 'private', PRIVATE_PART), content);
+  batch.set(doc(feedDb, 'posts', ref.id, 'private', PRIVATE_PART), content);
   try {
     await batch.commit();
     privateWords.set(ref.id, { at: Date.now(), words: content });
@@ -608,15 +630,18 @@ async function writePost(ref: ReturnType<typeof doc>, data: DocumentData) {
     if ((error as { code?: string })?.code !== 'permission-denied') throw error;
     await setDoc(ref, data);
   }
+  return ref.id;
 }
 
 /** Only the author can delete their post (rules); a friends-only post's private words go with it. */
 export async function deleteCommunityPost(postId: string) {
-  const batch = writeBatch(db);
-  batch.delete(doc(db, 'posts', postId, 'private', PRIVATE_PART));
-  batch.delete(doc(db, 'posts', postId));
+  await feedReady();
+  const batch = writeBatch(feedDb);
+  batch.delete(doc(feedDb, 'posts', postId, 'private', PRIVATE_PART));
+  if (FEED_ON_GRATE_APEX_7) batch.delete(doc(feedDb, 'posts', postId, 'private', 'viewers'));
+  batch.delete(doc(feedDb, 'posts', postId));
   // Before the 2026-11-10 rules are published the private part can't be touched: delete the post alone.
-  await batch.commit().catch(() => deleteDoc(doc(db, 'posts', postId)));
+  await batch.commit().catch(() => deleteDoc(doc(feedDb, 'posts', postId)));
   privateWords.delete(postId);
 }
 
@@ -635,16 +660,17 @@ async function notifyAccount(to: string, me: { uid: string; username: string }, 
 /** Like or unlike; returns whether the post is now liked. */
 export async function togglePostLike(postId: string): Promise<boolean> {
   const me = await myUsername();
-  const likeRef = doc(db, 'posts', postId, 'likes', me.uid);
+  await feedReady();
+  const likeRef = doc(feedDb, 'posts', postId, 'likes', me.uid);
   const liked = (await getDoc(likeRef)).exists();
-  const batch = writeBatch(db);
+  const batch = writeBatch(feedDb);
   if (liked) batch.delete(likeRef);
   else batch.set(likeRef, { username: me.username, createdAt: serverTimestamp() });
-  batch.update(doc(db, 'posts', postId), { likeCount: increment(liked ? -1 : 1) });
+  batch.update(doc(feedDb, 'posts', postId), { likeCount: increment(liked ? -1 : 1) });
   await batch.commit();
   likedPostsOf(me.uid).set(postId, !liked);
   if (!liked) {
-    void getDoc(doc(db, 'posts', postId)).then((post) => {
+    void getDoc(doc(feedDb, 'posts', postId)).then((post) => {
       const d = post.data();
       if (typeof d?.authorUid === 'string') void notifyAccount(d.authorUid, me, 'like', String(d.title || d.body || ''), { kind: 'like', post: postId }, `like_${postId}_${me.uid}`);
     }).catch(() => undefined);
@@ -661,12 +687,13 @@ export async function addPostComment(postId: string, body: string, reply?: { par
   if (text.length < 1 && !voice) throw new Error('Write a comment first.');
   if (text.length > 1000) throw new Error('Comments can be up to 1,000 characters.');
   const me = await myUsername();
+  await feedReady();
   const voiceMedia = voice ? [{ t: 'audio', url: await uploadVoiceNote(voice.blob), d: Math.max(1, Math.round(voice.seconds)) }] : null;
-  const batch = writeBatch(db);
+  const batch = writeBatch(feedDb);
   const link = reply ? { parentId: reply.parentId.slice(0, 60), replyTo: reply.replyTo ? reply.replyTo.slice(0, 30) : null } : {};
-  const commentRef = doc(collection(db, 'posts', postId, 'replies'));
+  const commentRef = doc(collection(feedDb, 'posts', postId, 'replies'));
   batch.set(commentRef, { body: text, authorUid: me.uid, authorName: me.username, createdAt: serverTimestamp(), ...link, ...(voiceMedia ? { media: voiceMedia } : {}) });
-  batch.update(doc(db, 'posts', postId), { replyCount: increment(1), lastActivityAt: serverTimestamp() });
+  batch.update(doc(feedDb, 'posts', postId), { replyCount: increment(1), lastActivityAt: serverTimestamp() });
   await batch.commit();
   void notifyAboutComment(postId, commentRef.id, me, text || 'Sent a voice comment', reply?.parentId);
 }
@@ -675,8 +702,8 @@ export async function addPostComment(postId: string, body: string, reply?: { par
 async function notifyAboutComment(postId: string, commentId: string, me: { uid: string; username: string }, text: string, parentId?: string) {
   try {
     const [post, parent] = await Promise.all([
-      getDoc(doc(db, 'posts', postId)),
-      parentId ? getDoc(doc(db, 'posts', postId, 'replies', parentId)) : Promise.resolve(null),
+      getDoc(doc(feedDb, 'posts', postId)),
+      parentId ? getDoc(doc(feedDb, 'posts', postId, 'replies', parentId)) : Promise.resolve(null),
     ]);
     const postAuthor = typeof post.data()?.authorUid === 'string' ? (post.data()!.authorUid as string) : null;
     const parentAuthor = typeof parent?.data()?.authorUid === 'string' ? (parent!.data()!.authorUid as string) : null;
@@ -691,9 +718,10 @@ async function notifyAboutComment(postId: string, commentId: string, me: { uid: 
 
 /** Remove a comment (its writer, or the post's author, under the shared rules). */
 export async function deletePostComment(postId: string, commentId: string) {
-  const batch = writeBatch(db);
-  batch.delete(doc(db, 'posts', postId, 'replies', commentId));
-  batch.update(doc(db, 'posts', postId), { replyCount: increment(-1) });
+  await feedReady();
+  const batch = writeBatch(feedDb);
+  batch.delete(doc(feedDb, 'posts', postId, 'replies', commentId));
+  batch.update(doc(feedDb, 'posts', postId), { replyCount: increment(-1) });
   await batch.commit();
 }
 
@@ -730,6 +758,10 @@ export async function blockCommunityUser(blockedId: string, friendshipId?: strin
   blocked.add(blockedId);
   await AsyncStorage.setItem(`${BLOCKED_KEY}:${uid}`, JSON.stringify([...blocked]));
   await setDoc(doc(db, 'blocks', `${uid}_${blockedId}`), { blocker: uid, blocked: blockedId, at: serverTimestamp() }).catch(() => undefined);
+  if (FEED_ON_GRATE_APEX_7) {
+    // grate-apex-7's rules look the block up in their own project.
+    await feedReady().then(() => setDoc(doc(feedDb, 'blocks', `${uid}_${blockedId}`), { blocker: uid, blocked: blockedId, at: serverTimestamp() })).catch(() => undefined);
+  }
   void syncBattleBlockListToLive([...blocked]).catch(() => undefined);
   await Promise.all([
     deleteDoc(doc(db, 'follows', `${uid}_${blockedId}`)).catch(() => undefined),
@@ -747,12 +779,14 @@ export async function unblockCommunityUser(blockedId: string) {
   await AsyncStorage.setItem(`${BLOCKED_KEY}:${uid}`, JSON.stringify(saved.filter((id) => id !== blockedId)));
   void syncBattleBlockListToLive(saved.filter((id) => id !== blockedId)).catch(() => undefined);
   await deleteDoc(doc(db, 'blocks', `${uid}_${blockedId}`)).catch(() => undefined);
+  if (FEED_ON_GRATE_APEX_7) await feedReady().then(() => deleteDoc(doc(feedDb, 'blocks', `${uid}_${blockedId}`))).catch(() => undefined);
   blockedOnline = null;
   storiesCache = null;
 }
 
 export async function listPostComments(postId: string) {
-  const [snap, blocked] = await Promise.all([getDocs(query(collection(db, 'posts', postId, 'replies'), orderBy('createdAt', 'asc'), limit(200))), blockedLearners()]);
+  await feedReady();
+  const [snap, blocked] = await Promise.all([getDocs(query(collection(feedDb, 'posts', postId, 'replies'), orderBy('createdAt', 'asc'), limit(200))), blockedLearners()]);
   return snap.docs
     .filter((item) => !blocked.has(String(item.data().authorUid)) && !item.data().stump)
     .map((item) => {

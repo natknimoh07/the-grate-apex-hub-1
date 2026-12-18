@@ -33,7 +33,7 @@ import { sendGroupMessage } from '@/data/group-chat';
 import { getQuestionHistory, recordQuestionAttempts } from '@/data/question-history';
 import { type ChoiceQuestion, type Question, stableShuffle } from '@/data/questions';
 import { chatDb, chatReady, whenChatReady } from '@/data/chat-home';
-import { db } from '@/lib/firebase';
+import { feedDb, feedReady } from '@/data/feed-home';
 import { announceGroupMessage, announceMessage } from '@/lib/web-push';
 import { track } from '@/lib/analytics';
 
@@ -106,10 +106,11 @@ export function firstAnswers(list: readonly StumpAnswer[], blocked: ReadonlySet<
 /** Answers I can see on a feed stump: all of them on my own, otherwise only mine. */
 export async function listStumpAnswers(postId: string, sharerId?: string | null): Promise<StumpAnswer[]> {
   const me = (await myUsername().catch(() => null))?.uid ?? null;
-  const privateAnswers = collection(db, 'posts', postId, 'stumpAnswers');
+  await feedReady().catch(() => undefined);
+  const privateAnswers = collection(feedDb, 'posts', postId, 'stumpAnswers');
   const [legacy, hidden, blocked] = await Promise.all([
     // Answers saved before the private rules (public replies).
-    getDocs(query(collection(db, 'posts', postId, 'replies'), orderBy('createdAt', 'asc'), limit(300))).then((snap) => snap.docs.flatMap((item) => {
+    getDocs(query(collection(feedDb, 'posts', postId, 'replies'), orderBy('createdAt', 'asc'), limit(300))).then((snap) => snap.docs.flatMap((item) => {
       const d = item.data();
       if (!d.stump || typeof d.stump.pick !== 'number') return [];
       return [{ userId: String(d.authorUid ?? ''), username: typeof d.authorName === 'string' ? d.authorName : null, pick: d.stump.pick as number, ok: d.stump.ok === true, at: isoOf(d.createdAt) }];
@@ -134,12 +135,13 @@ export async function answerStump(postId: string, question: ChoiceQuestion, pick
   const earlier = (await listStumpAnswers(postId, sharerId)).find((answer) => answer.userId === me.uid);
   if (earlier) return earlier;
   const ok = pick === question.answer;
+  await feedReady();
   try {
-    await setDoc(doc(db, 'posts', postId, 'stumpAnswers', me.uid), { username: me.username, pick, ok, at: serverTimestamp() });
+    await setDoc(doc(feedDb, 'posts', postId, 'stumpAnswers', me.uid), { username: me.username, pick, ok, at: serverTimestamp() });
   } catch (error) {
     if (!denied(error)) throw error;
     // The private rules are not published yet: the old public way.
-    await setDoc(doc(collection(db, 'posts', postId, 'replies')), {
+    await setDoc(doc(collection(feedDb, 'posts', postId, 'replies')), {
       body: 'Answered this Stamp a friend question.',
       authorUid: me.uid,
       authorName: me.username,

@@ -1,11 +1,176 @@
 rules_version = '2';
 
-// grate-apex-7: the feed (owner, 2026-12-18). Set up and empty: nothing uses it yet.
-// This placeholder refuses every read and write from the app. The Vercel server writes with its
-// service account, which rules do not affect. Replace it with the real rules when the feed
-// moves here, then publish the file as the Firestore rules of grate-apex-7.
+// grate-apex-7: the feed (owner, 2026-12-18). Publish this file as the Firestore rules of the
+// grate-apex-7 project (Firestore Database -> Rules).
+//
+// Learners sign in here with a custom token the server makes for their main account (api/_feed-home.mjs,
+// action feed-token), so request.auth.uid is the same uid as in the main project. These rules cannot look
+// at the main project's follows, usernames or blocks, so what depends on them is kept here by the server
+// (service account, not affected by rules) or by the app:
+//   - feedUsers/{uid}  the learner's current username, written by the server at every sign-in; a post's or
+//                      comment's authorName must match it (so nobody posts under someone else's name);
+//   - blocks/{blocker}_{blocked}  a copy of the main project's block list (the app writes both when someone
+//                      blocks or unblocks; the server copies the old ones); a blocked learner can't open,
+//                      like or comment on the blocker's posts;
+//   - posts/{id}/private/viewers  for a friends-only post: the author's friends at the moment it was
+//                      posted (made by the server); only they, and the author, can open its words, like it
+//                      or comment on it. Friends made later can't open an older friends-only post, and
+//                      someone who stops being a friend keeps access to the posts they could already open.
+//   - friends-only posts are created by the server (feed-friends-post), never from the app.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function blockedBy(owner) {
+      return exists(/databases/$(database)/documents/blocks/$(owner + '_' + request.auth.uid));
+    }
+
+    function myName() {
+      return get(/databases/$(database)/documents/feedUsers/$(request.auth.uid)).data.username;
+    }
+
+    // May this learner open the post (and so like it, comment on it, answer its stamp)?
+    function postVisible(postId) {
+      let post = get(/databases/$(database)/documents/posts/$(postId)).data;
+      return signedIn()
+        && (post.get('visibility', 'everyone') == 'everyone'
+            || post.authorUid == request.auth.uid
+            || request.auth.uid in get(/databases/$(database)/documents/posts/$(postId)/private/viewers).data.uids)
+        && !blockedBy(post.authorUid);
+    }
+
+    // The learner's own block list (a copy of blocks/{blocker}_{blocked} in the main project).
+    match /blocks/{id} {
+      allow read: if signedIn() && resource.data.blocker == request.auth.uid;
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['blocker', 'blocked', 'at'])
+        && request.resource.data.blocker == request.auth.uid
+        && request.resource.data.blocked is string
+        && request.resource.data.blocked.matches('^[A-Za-z0-9]{6,64}$')
+        && request.resource.data.blocked != request.auth.uid
+        && id == request.auth.uid + '_' + request.resource.data.blocked;
+      allow delete: if signedIn() && resource.data.blocker == request.auth.uid;
+      allow update: if false;
+    }
+
+    // The server's record of everyone's username: nobody reads or writes it from the app.
+    match /feedUsers/{uid} {
+      allow read, write: if false;
+    }
+
+    // The feed. Everyone signed in can list posts (the feed can't be filtered by friendship), so a
+    // friends-only post is an empty shell here and its words are in posts/{id}/private/content.
+    match /posts/{postId} {
+      allow get: if postVisible(postId);
+      allow list: if signedIn();
+      allow create: if signedIn() && request.auth.uid == request.resource.data.authorUid
+        && request.resource.data.authorName == myName()
+        && request.resource.data.replyCount == 0
+        // Friends-only posts are made by the server.
+        && request.resource.data.get('visibility', 'everyone') == 'everyone'
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 3 && request.resource.data.title.size() <= 120
+        && request.resource.data.body is string
+        && request.resource.data.body.size() >= 3 && request.resource.data.body.size() <= 2000
+        && (!('media' in request.resource.data) || (request.resource.data.media is list && request.resource.data.media.size() <= 3));
+      // The author may edit their post, but not who it is from, when it was posted or a poll's results
+      // (only the server counts votes); a renamed author may move the post to their new username.
+      // Anyone else may only change a counter by exactly 1, with the like or view that goes with it.
+      allow update: if (signedIn() && request.auth.uid == resource.data.authorUid
+          && request.resource.data.authorUid == resource.data.authorUid
+          && (request.resource.data.get('authorName', null) == resource.data.get('authorName', null)
+              || request.resource.data.get('authorName', null) == myName())
+          && request.resource.data.get('createdAt', null) == resource.data.get('createdAt', null)
+          && request.resource.data.get('poll', null) == resource.data.get('poll', null))
+        || (postVisible(postId) && (
+            (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount', 'lastActivityAt'])
+            && request.resource.data.replyCount == resource.data.replyCount + 1)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount'])
+            && request.resource.data.replyCount == resource.data.replyCount - 1
+            && request.resource.data.replyCount >= 0)
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
+            && ((request.resource.data.likeCount == resource.data.get('likeCount', 0) + 1
+                 && existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))
+                 && !exists(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid)))
+              || (request.resource.data.likeCount == resource.data.get('likeCount', 0) - 1
+                 && !existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))
+                 && exists(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid)))))));
+      // A view: one more on the counter, with the learner's own views/{uid} record in the same batch.
+      allow update: if signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['viewCount'])
+        && request.resource.data.viewCount == resource.data.get('viewCount', 0) + 1
+        && existsAfter(/databases/$(database)/documents/posts/$(postId)/views/$(request.auth.uid))
+        && !exists(/databases/$(database)/documents/posts/$(postId)/views/$(request.auth.uid));
+      allow delete: if signedIn() && request.auth.uid == resource.data.authorUid;
+
+      match /likes/{liker} {
+        allow read: if postVisible(postId);
+        allow create: if postVisible(postId)
+          && request.auth.uid == liker
+          && request.resource.data.keys().hasOnly(['username', 'createdAt']);
+        allow delete: if signedIn() && request.auth.uid == liker;
+        allow update: if false;
+      }
+
+      match /replies/{replyId} {
+        allow read: if postVisible(postId);
+        allow create: if postVisible(postId)
+          && request.auth.uid == request.resource.data.authorUid
+          && request.resource.data.authorName == myName()
+          && request.resource.data.body is string
+          && request.resource.data.body.size() <= 1000
+          && (request.resource.data.body.size() >= 1 || ('media' in request.resource.data && request.resource.data.media.size() >= 1))
+          && (!('media' in request.resource.data) || (request.resource.data.media is list && request.resource.data.media.size() <= 3));
+        // the replier, or the author of the post, can remove a reply
+        allow delete: if signedIn() && (request.auth.uid == resource.data.authorUid
+          || request.auth.uid == get(/databases/$(database)/documents/posts/$(postId)).data.authorUid);
+        allow update: if false;
+      }
+
+      // A friends-only post's words (private/content) and who may open them (private/viewers, the server's).
+      match /private/{part} {
+        allow get: if part == 'content' && postVisible(postId);
+        allow list: if false;
+        allow create, update: if false;
+        allow delete: if signedIn()
+          && get(/databases/$(database)/documents/posts/$(postId)).data.authorUid == request.auth.uid;
+      }
+
+      // Stamp a friend answers on the feed: private to the learner who answered and the post's author.
+      match /stumpAnswers/{uid} {
+        allow get: if signedIn()
+          && (request.auth.uid == uid
+              || request.auth.uid == get(/databases/$(database)/documents/posts/$(postId)).data.authorUid);
+        allow list: if signedIn()
+          && request.auth.uid == get(/databases/$(database)/documents/posts/$(postId)).data.authorUid;
+        allow create: if signedIn() && request.auth.uid == uid
+          && postVisible(postId)
+          && request.resource.data.keys().hasOnly(['username', 'pick', 'ok', 'at'])
+          && (request.resource.data.username == null
+              || (request.resource.data.username is string && request.resource.data.username.size() <= 30))
+          && request.resource.data.pick is int && request.resource.data.pick >= 0 && request.resource.data.pick < 8
+          && request.resource.data.ok is bool
+          && request.resource.data.at == request.time;
+        allow update, delete: if false;
+      }
+
+      // Post views: each learner counts once; the record and viewCount + 1 are written in ONE batch.
+      // Only the post's author can see who viewed it.
+      match /views/{viewer} {
+        allow read: if signedIn() && (request.auth.uid == viewer
+          || request.auth.uid == get(/databases/$(database)/documents/posts/$(postId)).data.authorUid);
+        allow create: if signedIn() && request.auth.uid == viewer
+          && request.resource.data.keys().hasOnly(['at'])
+          && request.resource.data.at == request.time
+          && getAfter(/databases/$(database)/documents/posts/$(postId)).data.get('viewCount', 0)
+             == get(/databases/$(database)/documents/posts/$(postId)).data.get('viewCount', 0) + 1;
+        allow update, delete: if false;
+      }
+    }
+
+    // Everything else (feedMoves, the server's own notes) is refused to the app.
     match /{document=**} {
       allow read, write: if false;
     }

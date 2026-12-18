@@ -22,6 +22,7 @@ import { handleScheduledMock } from './_scheduled-mock.mjs';
 import { battleMover, moveMemory, MOVE_PENDING, withoutMovePending } from '../server/battle-move.mjs';
 import { presenceServiceAccount } from './_presence-project.mjs';
 import { CHAT_ACTIONS, handleChatAction } from './_chat-home.mjs';
+import { FEED_ACTIONS, handleFeedAction } from './_feed-home.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -225,6 +226,13 @@ export default async function handler(req, res) {
   // creating a group and adding a member (api/_chat-home.mjs). Used only when EXPO_PUBLIC_CHAT_HOME is set.
   if (CHAT_ACTIONS.has(body.action)) {
     const result = await handleChatAction({ action: body.action, mainAdmin: admin, uid, body });
+    return res.status(result.status).json(result.body);
+  }
+
+  // The feed in grate-apex-7 (owner, 2026-12-18): sign-in token, the copy, and friends-only posts
+  // (api/_feed-home.mjs). Used only when EXPO_PUBLIC_FEED_HOME is set.
+  if (FEED_ACTIONS.has(body.action)) {
+    const result = await handleFeedAction({ action: body.action, mainAdmin: admin, uid, body });
     return res.status(result.status).json(result.body);
   }
 

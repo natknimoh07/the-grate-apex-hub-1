@@ -1,0 +1,237 @@
+// The feed in grate-apex-7 (owner, 2026-12-18: "grateapex-7 for the feed").
+//
+// The app uses grate-apex-7 for posts (with their likes, comments, views, stamp answers and a
+// friends-only post's private words) only when the Vercel setting EXPO_PUBLIC_FEED_HOME is
+// "grate-apex-7" (the app reads it when it is built, this server reads it at run time, so one setting
+// switches both). Until then nothing here runs and the feed stays in the main project as before.
+//
+// grate-apex-7's rules cannot look at the main project's follows, usernames or blocks, so the server
+// does what depends on them (service account, not affected by rules):
+//   feed-token         a sign-in for grate-apex-7, and the learner's current username written to
+//                      feedUsers/{uid} (the rules compare a post's or comment's authorName with it)
+//   feed-move          copies posts into grate-apex-7: the newest posts of everyone and every old
+//                      block (once, shared by everybody), then the learner's own posts, then any
+//                      post newer than the last one copied (so posts made by older app versions in
+//                      the main project still reach the new feed). Create-only, in steps.
+//   feed-friends-post  makes a friends-only post: its empty shell, its private words, and the list of
+//                      the author's friends at that moment (posts/{id}/private/viewers) who may open it
+// Everything else (reading the feed, liking, commenting, viewing, deleting, answering a stamp) is done
+// by the app straight from firestore.grate-apex-7.rules.
+import { serviceAccount } from './_admin.mjs';
+import { restAdmin } from './_admin-rest.mjs';
+
+export const FEED_ACCOUNT_VARIABLES = [
+  'GRATEAPEX_7_SERVICE_ACCOUNT',
+  'GRATEAPEX_7_FIREBASE_SERVICE_ACCOUNT',
+  'GRATE_APEX_7_FIREBASE_SERVICE_ACCOUNT',
+  'GRATE_APEX_7_SERVICE_ACCOUNT',
+];
+export const FEED_ACTIONS = new Set(['feed-token', 'feed-move', 'feed-friends-post']);
+
+/** The service account for grate-apex-7, or null when none of the settings holds a usable key. */
+export function feedHomeAccount() {
+  for (const variable of FEED_ACCOUNT_VARIABLES) {
+    const account = serviceAccount(variable);
+    if (account) return account;
+  }
+  return null;
+}
+
+/** True when the feed is switched to grate-apex-7. */
+export const feedHomeIsSeven = (env = process.env) => String(env.EXPO_PUBLIC_FEED_HOME ?? '').trim() === 'grate-apex-7';
+
+export class FeedHomeError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+const ID = /^[A-Za-z0-9_-]{1,128}$/;
+const NEWEST_POSTS = 300; // the feed shows the newest; older posts of other people are not copied
+const SUB_LIMIT = 500; // likes, comments, views and stamp answers kept per post
+const COPY_BATCH = 20;
+const FRIEND_POSTS_LIMIT = 2000;
+
+async function usernameOf(mainDb, uid) {
+  const snap = await mainDb.doc(`users/${uid}`).get();
+  return snap.exists ? snap.data().username ?? null : null;
+}
+
+/** Everyone who follows me and whom I follow (mutual follows), plus me. Read from the main project. */
+export async function friendsOf(mainDb, uid) {
+  const [following, followers] = await Promise.all([
+    mainDb.collection('follows').where('follower', '==', uid).get(),
+    mainDb.collection('follows').where('followee', '==', uid).get(),
+  ]);
+  const iFollow = new Set(following.docs.map((item) => String(item.data().followee ?? '')).filter(Boolean));
+  const mutual = followers.docs.map((item) => String(item.data().follower ?? '')).filter((id) => id && iFollow.has(id));
+  return [...new Set([uid, ...mutual])].slice(0, FRIEND_POSTS_LIMIT);
+}
+
+// ─── Sign-in ─────────────────────────────────────────────────────────────────
+export async function writeFeedUser({ mainDb, homeDb, uid }) {
+  const username = await usernameOf(mainDb, uid);
+  if (!username) throw new FeedHomeError(400, 'Choose a username first.');
+  await homeDb.doc(`feedUsers/${uid}`).set({ username, at: new Date() });
+  return username;
+}
+
+// ─── Friends-only posts ──────────────────────────────────────────────────────
+const clean = (value, max) => (typeof value === 'string' ? value.slice(0, max) : '');
+const cleanMedia = (media) => (Array.isArray(media)
+  ? media.slice(0, 3).flatMap((item) => (item && typeof item === 'object' && typeof item.url === 'string' && /^https:\/\//.test(item.url) ? [item] : []))
+  : []);
+
+/** A friends-only post: the empty shell everybody can list, the private words, and who may open them. */
+export async function createFriendsPost({ mainDb, homeDb, uid, body }) {
+  const title = clean(body?.title, 120).trim();
+  const text = clean(body?.body, 2000);
+  if (title.length < 3 || text.trim().length < 3) throw new FeedHomeError(400, 'Posts need at least 3 characters.');
+  const media = cleanMedia(body?.media);
+  const authorName = await usernameOf(mainDb, uid);
+  if (!authorName) throw new FeedHomeError(400, 'Choose a username first.');
+  const id = `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+  const now = new Date();
+  const shell = {
+    board: 'general',
+    title: '',
+    body: '',
+    authorUid: uid,
+    authorName,
+    replyCount: 0,
+    likeCount: 0,
+    createdAt: now,
+    lastActivityAt: now,
+    visibility: 'friends',
+  };
+  if (typeof body?.resharedPostId === 'string' && ID.test(body.resharedPostId)) shell.resharedPostId = body.resharedPostId;
+  const content = { title, body: text, ...(media.length ? { media } : {}) };
+  const viewers = await friendsOf(mainDb, uid);
+  await homeDb.doc(`posts/${id}`).set(shell, { exists: false });
+  await homeDb.doc(`posts/${id}/private/content`).set(content, { exists: false });
+  await homeDb.doc(`posts/${id}/private/viewers`).set({ uids: viewers }, { exists: false });
+  return { id, content };
+}
+
+// ─── The move ────────────────────────────────────────────────────────────────
+async function copyDocs(homeDb, items) {
+  let created = 0;
+  for (let i = 0; i < items.length; i += COPY_BATCH) created += await homeDb.createMissing(items.slice(i, i + COPY_BATCH));
+  return created;
+}
+
+const millisOf = (value) => {
+  const time = Date.parse(String(value ?? ''));
+  return Number.isFinite(time) ? time : 0;
+};
+
+/** One post, with its likes, comments, views, stamp answers, private words and the list of who may open them. */
+export async function copyPost({ mainDb, homeDb, postId, friendsCache }) {
+  const snap = await mainDb.doc(`posts/${postId}`).get();
+  if (!snap.exists || !snap.fields) return null;
+  const data = snap.data();
+  await copyDocs(homeDb, [{ path: `posts/${postId}`, fields: snap.fields }]);
+  for (const name of ['likes', 'replies', 'views', 'stumpAnswers']) {
+    const page = await mainDb.collection(`posts/${postId}/${name}`).list(SUB_LIMIT);
+    await copyDocs(homeDb, page.docs.map((item) => ({ path: `posts/${postId}/${name}/${item.id}`, fields: item.fields })));
+  }
+  const words = await mainDb.doc(`posts/${postId}/private/content`).get();
+  if (words.exists && words.fields) await copyDocs(homeDb, [{ path: `posts/${postId}/private/content`, fields: words.fields }]);
+  if (data.visibility === 'friends' && typeof data.authorUid === 'string') {
+    let friends = friendsCache.get(data.authorUid);
+    if (!friends) {
+      friends = await friendsOf(mainDb, data.authorUid);
+      friendsCache.set(data.authorUid, friends);
+    }
+    await copyDocs(homeDb, [{ path: `posts/${postId}/private/viewers`, data: { uids: friends } }]);
+  }
+  return { createdAt: millisOf(data.createdAt) };
+}
+
+/**
+ * One step of the move. `{ done: true }` once everything for this learner is copied; call again while
+ * `done` is false. The shared part (newest posts, every block) is done once by whoever comes first.
+ */
+export async function moveFeed({ mainDb, homeDb, uid, budgetMs = 7000, now = Date.now }) {
+  const started = now();
+  const timeUp = () => now() - started > budgetMs;
+  const friendsCache = new Map();
+
+  // 1. Shared: every block, and the newest posts of everybody.
+  const globalRef = homeDb.doc('feedMoves/global');
+  const globalSnap = await globalRef.get();
+  const global = globalSnap.exists ? globalSnap.data() : {};
+  const finished = new Set(Array.isArray(global.finished) ? global.finished : []);
+  let latest = typeof global.latest === 'number' ? global.latest : 0;
+  let globalDone = global.done === true;
+  const saveGlobal = () => globalRef.set({ done: globalDone, latest, finished: globalDone ? [] : [...finished], at: new Date() });
+
+  if (!globalDone) {
+    if (!global.blocks) {
+      const blocks = await mainDb.collection('blocks').list(2000);
+      await copyDocs(homeDb, blocks.docs.map((item) => ({ path: `blocks/${item.id}`, fields: item.fields })));
+      global.blocks = true;
+      await globalRef.set({ done: false, latest, finished: [...finished], blocks: true, at: new Date() });
+    }
+    const newest = await mainDb.collection('posts').orderBy('createdAt', 'desc').limit(NEWEST_POSTS).get();
+    for (const post of newest.docs) {
+      if (finished.has(post.id)) continue;
+      if (timeUp()) {
+        await globalRef.set({ done: false, latest, finished: [...finished], blocks: true, at: new Date() });
+        return { done: false };
+      }
+      const copied = await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
+      finished.add(post.id);
+      if (copied) latest = Math.max(latest, copied.createdAt);
+    }
+    globalDone = true;
+    await saveGlobal();
+  }
+
+  // 2. Mine: my own posts, whenever they are.
+  const mineRef = homeDb.doc(`feedMoves/${uid}`);
+  const mine = (await mineRef.get()).data?.() ?? {};
+  if (mine.done !== true) {
+    const own = await mainDb.collection('posts').where('authorUid', '==', uid).get();
+    for (const post of own.docs) {
+      if (timeUp()) return { done: false };
+      await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
+    }
+    await mineRef.set({ done: true, at: new Date() });
+  }
+
+  // 3. Newer: posts made after the last one copied (by an older version of the app, in the main project).
+  const newer = await mainDb.collection('posts').where('createdAt', '>', new Date(latest)).orderBy('createdAt', 'asc').limit(100).get();
+  let moved = latest;
+  for (const post of newer.docs) {
+    if (timeUp()) break;
+    const copied = await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
+    if (copied) moved = Math.max(moved, copied.createdAt);
+  }
+  if (moved > latest) {
+    latest = moved;
+    await saveGlobal();
+  }
+  return { done: true };
+}
+
+/** The server side of the three actions above: `{ status, body }` for api/battle.mjs. */
+export async function handleFeedAction({ action, mainAdmin, uid, body, homeAdmin = null }) {
+  const home = homeAdmin ?? (feedHomeAccount() ? restAdmin(feedHomeAccount()) : null);
+  if (!home) return { status: 503, body: { error: 'The feed is not connected on the server yet.', code: 'feed-home-not-configured' } };
+  const parts = { mainDb: mainAdmin.db, homeDb: home.db, uid };
+  try {
+    if (action === 'feed-token') {
+      await writeFeedUser(parts);
+      return { status: 200, body: { customToken: await home.auth.createCustomToken(uid) } };
+    }
+    if (action === 'feed-move') return { status: 200, body: await moveFeed(parts) };
+    if (action === 'feed-friends-post') return { status: 200, body: await createFriendsPost({ ...parts, body }) };
+    return { status: 400, body: { error: 'Unknown action.' } };
+  } catch (error) {
+    if (error instanceof FeedHomeError) return { status: error.status, body: { error: error.message } };
+    console.error(`Feed action ${action} failed:`, error);
+    return { status: 503, body: { error: 'The feed could not be reached. Try again in a moment.' } };
+  }
+}

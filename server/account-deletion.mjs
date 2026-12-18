@@ -58,8 +58,10 @@ export async function handleAccountDeletion(authorization, deps, now = Date.now(
 export async function deleteAccount({ auth, db, FieldValue, otherProjects = [], scheduledMockIds = [] }, uid) {
   const removed = { documents: 0 };
   // The other projects first: a failure there leaves the login in place, so the learner can try again.
+  // The feed's likes are found by the learner's username (grate-apex-7 keeps them under the post).
+  const earlyProfile = otherProjects.some((project) => project.name === 'grate-apex-7') ? (await db.doc(`users/${uid}`).get()).data() ?? {} : {};
   for (const project of otherProjects) {
-    removed[project.name] = await deleteFromProject(project, uid, scheduledMockIds);
+    removed[project.name] = await deleteFromProject({ ...project, username: typeof earlyProfile.username === 'string' ? earlyProfile.username : null }, uid, scheduledMockIds);
   }
   const del = async (ref) => {
     await db.recursiveDelete(ref);
@@ -142,7 +144,7 @@ export async function deleteAccount({ auth, db, FieldValue, otherProjects = [], 
  * Removes the learner's own records from one of the other Firebase projects (tidy-up, 2026-12-16).
  * `project` is `{ name, db, FieldValue }`. Every step is safe to repeat; returns how many documents went.
  */
-export async function deleteFromProject({ db, FieldValue, name }, uid, scheduledMockIds = []) {
+export async function deleteFromProject({ db, FieldValue, name, username }, uid, scheduledMockIds = []) {
   let documents = 0;
   const gone = async (ref) => {
     if ((await ref.get()).exists) {
@@ -196,6 +198,45 @@ export async function deleteFromProject({ db, FieldValue, name }, uid, scheduled
       }
     }
     await gone(db.doc(`chatMoves/${uid}`));
+  }
+
+  // The feed (grate-apex-7): my posts (with their comments, likes and views), my block list, my name
+  // record and the copy marker; then my comments and likes on other people's posts. The last two need
+  // collection-group indexes in that project; until they exist they are skipped (the log says so).
+  if (name === 'grate-apex-7') {
+    for (const post of (await db.collection('posts').where('authorUid', '==', uid).get()).docs) {
+      await db.recursiveDelete(post.ref);
+      documents += 1;
+    }
+    for (const block of (await db.collection('blocks').where('blocker', '==', uid).get()).docs) {
+      await block.ref.delete();
+      documents += 1;
+    }
+    await gone(db.doc(`feedUsers/${uid}`));
+    await gone(db.doc(`feedMoves/${uid}`));
+    const skip = (step) => (error) => {
+      if (error?.code !== 9 && !/FAILED_PRECONDITION|index/i.test(String(error?.message))) throw error;
+      console.warn(`Account deletion: skipped ${step} on grate-apex-7 until its index exists:`, String(error?.message ?? error));
+    };
+    await (async () => {
+      for (const reply of (await db.collectionGroup('replies').where('authorUid', '==', uid).get()).docs) {
+        const post = reply.ref.parent.parent;
+        await reply.ref.delete();
+        documents += 1;
+        if (post) await post.update({ replyCount: FieldValue.increment(-1) }).catch(() => undefined);
+      }
+    })().catch(skip('comments on other posts'));
+    if (username) {
+      await (async () => {
+        for (const like of (await db.collectionGroup('likes').where('username', '==', username).get()).docs) {
+          if (like.id !== uid) continue;
+          const post = like.ref.parent.parent;
+          await like.ref.delete();
+          documents += 1;
+          if (post) await post.update({ likeCount: FieldValue.increment(-1) }).catch(() => undefined);
+        }
+      })().catch(skip('likes on other posts'));
+    }
   }
 
   // Online status (grate-apex-5).

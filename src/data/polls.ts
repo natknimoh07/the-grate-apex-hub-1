@@ -8,7 +8,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 
-import { auth, db } from '@/lib/firebase';
+import { feedDb, whenFeedReady } from '@/data/feed-home';
+import { auth } from '@/lib/firebase';
 import { API_BASE, LIVE_SITE_LABEL } from '@/lib/live-site';
 
 export const POLL_LIMITS = { question: 200, option: 80, minOptions: 2, maxOptions: 12 } as const;
@@ -149,11 +150,11 @@ export function useLivePostPoll(postId: string, initial: Poll | null): Poll | nu
   const [poll, setPoll] = useState(initial);
   useEffect(() => {
     if (!postId) return;
-    return onSnapshot(
-      doc(db, 'posts', postId),
+    return whenFeedReady(() => onSnapshot(
+      doc(feedDb, 'posts', postId),
       (snap) => setPoll(pollOf(snap.data()?.poll)),
       () => undefined,
-    );
+    ));
   }, [postId]);
   return poll;
 }
