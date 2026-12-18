@@ -8,6 +8,9 @@ import test from 'node:test';
 import {
   copyPost,
   createFriendsPost,
+  endFriendship,
+  moveAuthorPosts,
+  openPrivate,
   FEED_ACCOUNT_VARIABLES,
   feedHomeAccount,
   feedHomeIsSeven,
@@ -278,4 +281,64 @@ test('the grate-apex-7 rules compare names with the server\'s record, keep frien
   assert.match(rules, /match \/feedUsers\/\{uid\} \{\s+allow read, write: if false;/);
   assert.match(rules, /match \/\{document=\*\*\} \{\s+allow read, write: if false;/);
   assert.doesNotMatch(rules, /documents\/follows|documents\/users\//, 'follows and users live in the main project');
+});
+
+test('a friend made after a friends-only post asks to open it, and is let in only if they are friends now and not blocked', async () => {
+  const main = fakeProject(mainSeed());
+  const home = fakeProject();
+  const made = await createFriendsPost({ mainDb: main.db, homeDb: home.db, uid: 'a', body: { title: 'Revision tips', body: 'Start early' } });
+  // c is not a friend of a: refused.
+  await assert.rejects(openPrivate({ mainDb: main.db, homeDb: home.db, uid: 'c', postId: made.id }), /Only friends/);
+  // c and a become friends later (and c was never blocked).
+  main.docs.delete('blocks/a_c');
+  main.docs.set('follows/c_a', { data: { follower: 'c', followee: 'a' }, fields: {} });
+  const opened = await openPrivate({ mainDb: main.db, homeDb: home.db, uid: 'c', postId: made.id });
+  assert.equal(opened.content.body, 'Start early');
+  assert.ok(home.docs.get(`posts/${made.id}/private/viewers`).data.uids.includes('c'));
+  // A block stops it, whatever the follows say.
+  main.docs.set('follows/z_a', { data: { follower: 'z', followee: 'a' }, fields: {} });
+  main.docs.set('follows/a_z', { data: { follower: 'a', followee: 'z' }, fields: {} });
+  main.docs.set('blocks/a_z', { data: { blocker: 'a', blocked: 'z' }, fields: {} });
+  await assert.rejects(openPrivate({ mainDb: main.db, homeDb: home.db, uid: 'z', postId: made.id }), /Only friends/);
+  // A public post has no private words.
+  home.docs.set('posts/pub', { data: { authorUid: 'a', visibility: 'everyone' }, fields: {} });
+  await assert.rejects(openPrivate({ mainDb: main.db, homeDb: home.db, uid: 'b', postId: 'pub' }), /not be found/);
+});
+
+test('when two friends stop being friends each is taken off the other\'s friends-only posts', async () => {
+  const main = fakeProject(mainSeed());
+  const home = fakeProject();
+  const mine = await createFriendsPost({ mainDb: main.db, homeDb: home.db, uid: 'a', body: { title: 'From ann', body: 'Only for friends' } });
+  const theirs = await createFriendsPost({ mainDb: main.db, homeDb: home.db, uid: 'b', body: { title: 'From ben', body: 'Also for friends' } });
+  // Still friends: nothing is removed.
+  assert.deepEqual(await endFriendship({ mainDb: main.db, homeDb: home.db, uid: 'a', otherId: 'b' }), { removed: 0 });
+  main.docs.delete('follows/b_a');
+  assert.deepEqual(await endFriendship({ mainDb: main.db, homeDb: home.db, uid: 'a', otherId: 'b' }), { removed: 2 });
+  assert.ok(!home.docs.get(`posts/${mine.id}/private/viewers`).data.uids.includes('b'));
+  assert.ok(!home.docs.get(`posts/${theirs.id}/private/viewers`).data.uids.includes('a'));
+  assert.ok(home.docs.get(`posts/${mine.id}/private/viewers`).data.uids.includes('a'), 'the author keeps their own');
+});
+
+test('one author\'s older posts are copied on request, once', async () => {
+  const main = fakeProject(mainSeed());
+  const home = fakeProject();
+  const args = { mainDb: main.db, homeDb: home.db, authorId: 'a', timeUp: () => false, friendsCache: new Map() };
+  assert.equal(await moveAuthorPosts(args), true);
+  assert.ok(home.docs.has('posts/p1') && home.docs.has('posts/p3') && !home.docs.has('posts/p2'));
+  assert.equal(home.docs.get('feedMoves/a').data.done, true);
+  const before = home.docs.size;
+  assert.equal(await moveAuthorPosts(args), true);
+  assert.equal(home.docs.size, before);
+});
+
+test('the app asks the server for a friend made later, copies a profile\'s posts on request, and tells it when friends part', () => {
+  const community = read('src/data/community.ts');
+  assert.match(community, /serverFeed<\{ content: DocumentData \}>\('feed-private'/);
+  assert.match(community, /serverFeed\('feed-author'/);
+  assert.match(community, /friendshipEnded\(blockedId\)/);
+  const social = read('src/data/social.ts');
+  assert.equal((social.match(/friendshipEnded\(/g) ?? []).length, 2, 'unfollow and remove');
+  const ended = read('src/data/friendship-ended.ts');
+  assert.match(ended, /'chat-friendship'/);
+  assert.match(ended, /'feed-friendship'/);
 });

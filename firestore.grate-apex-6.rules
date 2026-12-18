@@ -7,7 +7,8 @@ rules_version = '2';
 // action chat-token), so request.auth.uid is the same uid as in the main project. These rules cannot look
 // at the main project's follows or usernames, so the things that depend on them go through the server
 // (service account, not affected by rules):
-//   - a chat document is created by the server (only between friends who follow each other);
+//   - a chat document is created by the server (only between friends who follow each other), and marked
+//     closed by the server when they stop following each other (a closed chat can be read, not written);
 //   - a group is created by the server, and the owner adds members through the server (friends who follow
 //     each other); the member names in groups/{gid}.members come from the main project, so a message's
 //     authorName must match the name the server wrote for that member;
@@ -37,6 +38,8 @@ service cloud.firestore {
       match /messages/{mid} {
         allow read: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/chats/$(cid)).data.members;
         allow create: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/chats/$(cid)).data.members
+          // A chat is closed by the server when the two stop following each other (api/_chat-home.mjs).
+          && !get(/databases/$(database)/documents/chats/$(cid)).data.get('closed', false)
           && request.resource.data.from == request.auth.uid
           && request.resource.data.text is string && request.resource.data.text.size() <= 500
           && (request.resource.data.text.size() >= 1 || 'media' in request.resource.data || 'share' in request.resource.data || 'audio' in request.resource.data || 'doc' in request.resource.data || 'call' in request.resource.data)

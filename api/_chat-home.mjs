@@ -11,7 +11,8 @@
 //   chat-token        a sign-in for grate-apex-6 (after the main sign-in was verified)
 //   chat-move         copies the learner's chats and groups (with their messages) from the main
 //                     project, once, in steps; carries on where it stopped
-//   chat-open         makes the chat document between two friends
+//   chat-open         makes the chat document between two friends, and keeps its "closed" mark right
+//   chat-friendship   after one of two friends unfollows or blocks: closes (or reopens) their chat
 //   group-create      makes a group (its member names come from the main project, not the app)
 //   group-add-member  the owner adds a friend who follows them back
 // Sending, reading, reacting, deleting and leaving then happen straight from the app, under
@@ -25,7 +26,7 @@ export const CHAT_ACCOUNT_VARIABLES = [
   'GRATE_APEX_6_FIREBASE_SERVICE_ACCOUNT',
   'GRATE_APEX_6_SERVICE_ACCOUNT',
 ];
-export const CHAT_ACTIONS = new Set(['chat-token', 'chat-move', 'chat-open', 'group-create', 'group-add-member']);
+export const CHAT_ACTIONS = new Set(['chat-token', 'chat-move', 'chat-open', 'chat-friendship', 'group-create', 'group-add-member']);
 export const GROUP_MAX_MEMBERS = 20;
 
 /** The service account for grate-apex-6, or null when none of the settings holds a usable key. */
@@ -64,6 +65,19 @@ async function usernameOf(mainDb, uid) {
   return snap.exists ? snap.data().username ?? null : null;
 }
 
+/**
+ * Opens or closes the chat between two people to match whether they still follow each other. A closed
+ * chat can still be read, but grate-apex-6's rules refuse new messages in it (the main project's rules
+ * used to do that by looking at the follows, which these rules cannot see).
+ */
+async function matchChatToFriendship({ mainDb, ref, snap, uid, friendId }) {
+  const friends = await areFriends(mainDb, uid, friendId);
+  const closed = snap.data().closed === true;
+  if (!friends && !closed) await ref.update({ closed: true });
+  else if (friends && closed) await ref.update({ closed: false });
+  return !friends;
+}
+
 /** The chat document between me and a friend (made the first time; the same id as before). */
 export async function openChat({ mainDb, homeDb, uid, friendId }) {
   need(friendId);
@@ -71,7 +85,8 @@ export async function openChat({ mainDb, homeDb, uid, friendId }) {
   const members = [uid, friendId].sort();
   const id = members.join('_');
   const ref = homeDb.doc(`chats/${id}`);
-  if ((await ref.get()).exists) return { id };
+  const existing = await ref.get();
+  if (existing.exists) return { id, closed: await matchChatToFriendship({ mainDb, ref, snap: existing, uid, friendId }) };
   if (!(await areFriends(mainDb, uid, friendId))) throw new ChatHomeError(403, 'You can message friends who follow you back.');
   const me = await usernameOf(mainDb, uid);
   const now = new Date();
@@ -123,6 +138,17 @@ export async function createGroup({ mainDb, homeDb, uid, name, description, memb
   return { id, failed };
 }
 
+/** One of two friends unfollowed or blocked the other (or followed again): their chat is closed or reopened to match. */
+export async function chatFriendship({ mainDb, homeDb, uid, otherId }) {
+  need(otherId);
+  if (otherId === uid) throw new ChatHomeError(400, 'Bad request.');
+  const id = [uid, otherId].sort().join('_');
+  const ref = homeDb.doc(`chats/${id}`);
+  const snap = await ref.get();
+  if (!snap.exists) return { closed: false, exists: false };
+  return { closed: await matchChatToFriendship({ mainDb, ref, snap, uid, friendId: otherId }), exists: true };
+}
+
 export async function addGroupMember({ mainDb, homeDb, uid, groupId, friendId }) {
   need(groupId);
   need(friendId);
@@ -136,7 +162,7 @@ export async function addGroupMember({ mainDb, homeDb, uid, groupId, friendId })
 // are copied as they are (same ids, times and fields). Progress is kept in chatMoves/{uid} (nothing
 // in the app can read it) so a move cut short by the time limit carries on.
 const COPY_BATCH = 20;
-const MESSAGE_LIMIT = 5000; // per conversation; the app shows the newest 200–300
+const MESSAGE_LIMIT = 50000; // per conversation (the move carries on in steps, so long chats are copied whole)
 
 async function copyDocs(homeDb, items) {
   let created = 0;
@@ -226,6 +252,7 @@ export async function handleChatAction({ action, mainAdmin, uid, body, homeAdmin
     if (action === 'chat-token') return { status: 200, body: { customToken: await home.auth.createCustomToken(uid) } };
     if (action === 'chat-move') return { status: 200, body: await moveChats(parts) };
     if (action === 'chat-open') return { status: 200, body: await openChat({ ...parts, friendId: body?.friendId }) };
+    if (action === 'chat-friendship') return { status: 200, body: await chatFriendship({ ...parts, otherId: body?.otherId }) };
     if (action === 'group-create') return { status: 200, body: await createGroup({ ...parts, name: body?.name, description: body?.description, memberUids: body?.memberUids }) };
     if (action === 'group-add-member') return { status: 200, body: await addGroupMember({ ...parts, groupId: body?.groupId, friendId: body?.friendId }) };
     return { status: 400, body: { error: 'Unknown action.' } };

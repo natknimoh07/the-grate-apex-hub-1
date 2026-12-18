@@ -21,7 +21,7 @@ export const CHAT_ON_GRATE_APEX_6 = process.env.EXPO_PUBLIC_CHAT_HOME === 'grate
 /** The Firestore that holds chats, groups and friend streaks. */
 export const chatDb: Firestore = CHAT_ON_GRATE_APEX_6 ? grateApex6Db : db;
 
-type ChatAction = 'chat-token' | 'chat-move' | 'chat-open' | 'group-create' | 'group-add-member';
+type ChatAction = 'chat-token' | 'chat-move' | 'chat-open' | 'chat-friendship' | 'group-create' | 'group-add-member';
 
 /** A call to the chat part of /api/battle with the learner's main sign-in. */
 export async function serverChat<T = Record<string, unknown>>(action: ChatAction, body: Record<string, unknown> = {}): Promise<T> {

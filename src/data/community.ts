@@ -31,6 +31,7 @@ import { findMyUsername } from '@/lib/my-username';
 import { cleanMedia, optimized, safeUrl, uploadMedia, uploadVoiceNote } from '@/lib/media';
 import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
 import { FEED_ON_GRATE_APEX_7, feedDb, feedReady, feedSyncSoon, serverFeed } from '@/data/feed-home';
+import { friendshipEnded } from '@/data/friendship-ended';
 import { readPresence, watchPresence } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceInteraction } from '@/lib/web-push';
@@ -337,6 +338,22 @@ export async function listCommunityFeed(limitCount = 20): Promise<CommunityPost[
 const privateWords = new Map<string, { at: number; words: DocumentData | null }>();
 const PRIVATE_KEEP_MS = 10 * 60_000;
 
+// On grate-apex-7 who may open a friends-only post is a list made when it was posted, so a friend made
+// since asks the server (which checks the follows) once; "no" is remembered for 10 minutes per author.
+const noPrivateAccess = new Map<string, number>();
+async function askToOpenPrivate(postId: string, authorId: string): Promise<DocumentData | null> {
+  const me = auth.currentUser?.uid;
+  if (!me || me === authorId) return null;
+  const refused = noPrivateAccess.get(authorId);
+  if (refused && Date.now() - refused < PRIVATE_KEEP_MS) return null;
+  try {
+    return (await serverFeed<{ content: DocumentData }>('feed-private', { postId })).content;
+  } catch {
+    noPrivateAccess.set(authorId, Date.now());
+    return null;
+  }
+}
+
 /** A post's data as shown, or null when it is a friends-only post I may not see. */
 async function visiblePostData(id: string, data: DocumentData): Promise<DocumentData | null> {
   if (!isFriendsShell(data)) return data;
@@ -345,6 +362,8 @@ async function visiblePostData(id: string, data: DocumentData): Promise<Document
   if (words === undefined) {
     const snap = await getDoc(doc(feedDb, 'posts', id, 'private', PRIVATE_PART)).catch(() => null);
     words = snap?.exists() ? snap.data() : null;
+    // A friend made after the post was made is not on its list yet: the server checks and adds them.
+    if (!words && FEED_ON_GRATE_APEX_7 && typeof data.authorUid === 'string') words = await askToOpenPrivate(id, data.authorUid);
     privateWords.set(id, { at: Date.now(), words });
     if (privateWords.size > 300) privateWords.delete(privateWords.keys().next().value!);
   }
@@ -467,9 +486,15 @@ export async function recordPostView(postId: string, authorId: string): Promise<
  * sorted here, so no composite index is needed) — it used to read the latest
  * 200 posts of everyone, plus a like check for each, on every profile visit.
  */
+const authorsCopied = new Set<string>();
 export async function listPostsBy(uid: string, limitCount = 30): Promise<CommunityPost[]> {
   await auth.authStateReady();
   await feedReady();
+  // Someone else's older posts are copied to grate-apex-7 the first time their profile is opened.
+  if (FEED_ON_GRATE_APEX_7 && uid !== auth.currentUser?.uid && !authorsCopied.has(uid)) {
+    authorsCopied.add(uid);
+    await serverFeed('feed-author', { authorId: uid }).catch(() => authorsCopied.delete(uid));
+  }
   const snap = await getDocs(query(collection(feedDb, 'posts'), where('authorUid', '==', uid), limit(150)));
   const millis = (value: unknown) => (value as { toMillis?: () => number } | null)?.toMillis?.() ?? 0;
   const newest = [...snap.docs].sort((a, b) => millis(b.data().createdAt) - millis(a.data().createdAt)).slice(0, limitCount);
@@ -767,6 +792,7 @@ export async function blockCommunityUser(blockedId: string, friendshipId?: strin
     deleteDoc(doc(db, 'follows', `${uid}_${blockedId}`)).catch(() => undefined),
     deleteDoc(doc(db, 'follows', `${blockedId}_${uid}`)).catch(() => undefined),
   ]);
+  friendshipEnded(blockedId);
   blockedOnline = null;
   storiesCache = null;
   void friendshipId;

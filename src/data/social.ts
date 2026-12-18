@@ -25,6 +25,7 @@ import { chooseUsername } from '@/lib/accounts';
 import { API_BASE } from '@/lib/live-site';
 import { auth, db } from '@/lib/firebase';
 import { feedDb, feedReady } from '@/data/feed-home';
+import { friendshipEnded } from '@/data/friendship-ended';
 import { readPresenceMany } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceFollow } from '@/lib/web-push';
@@ -386,6 +387,7 @@ export async function removeFriendship(friendshipId: string) {
   if (follower !== me && followee !== me) throw new Error('That connection isn’t yours to remove.');
   const other = follower === me ? followee : follower;
   await deleteDoc(doc(db, 'follows', followId(me, other)));
+  friendshipEnded(other);
   await refreshSocial();
 }
 
@@ -659,6 +661,7 @@ export async function unfollowLearner(targetUserId: string) {
   const me = auth.currentUser?.uid;
   if (!me) throw new Error('Sign in first.');
   await deleteDoc(doc(db, 'follows', followId(me, targetUserId)));
+  friendshipEnded(targetUserId);
   await refreshSocial();
 }
 

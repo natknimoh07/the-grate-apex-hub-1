@@ -15,6 +15,11 @@
 //                      the main project still reach the new feed). Create-only, in steps.
 //   feed-friends-post  makes a friends-only post: its empty shell, its private words, and the list of
 //                      the author's friends at that moment (posts/{id}/private/viewers) who may open it
+//   feed-private       a friend made after the post was made asks to open it: if the author and the
+//                      learner are friends now, they are added to the list and get the words
+//   feed-friendship    two friends stopped being friends: each is taken off the list of the other's
+//                      friends-only posts
+//   feed-author        copies one author's posts (when a profile is opened and they are not there yet)
 // Everything else (reading the feed, liking, commenting, viewing, deleting, answering a stamp) is done
 // by the app straight from firestore.grate-apex-7.rules.
 import { serviceAccount } from './_admin.mjs';
@@ -26,7 +31,7 @@ export const FEED_ACCOUNT_VARIABLES = [
   'GRATE_APEX_7_FIREBASE_SERVICE_ACCOUNT',
   'GRATE_APEX_7_SERVICE_ACCOUNT',
 ];
-export const FEED_ACTIONS = new Set(['feed-token', 'feed-move', 'feed-friends-post']);
+export const FEED_ACTIONS = new Set(['feed-token', 'feed-move', 'feed-friends-post', 'feed-private', 'feed-friendship', 'feed-author']);
 
 /** The service account for grate-apex-7, or null when none of the settings holds a usable key. */
 export function feedHomeAccount() {
@@ -114,6 +119,48 @@ export async function createFriendsPost({ mainDb, homeDb, uid, body }) {
   return { id, content };
 }
 
+// ─── Who may open a friends-only post, kept right as friendships change ──────────
+const mutual = (mainDb, a, b) => Promise.all([mainDb.doc(`follows/${a}_${b}`).get(), mainDb.doc(`follows/${b}_${a}`).get()]).then(([x, y]) => x.exists && y.exists);
+
+/** A friend made after a friends-only post was made asks to open it. Returns its words, or 403. */
+export async function openPrivate({ mainDb, homeDb, uid, postId }) {
+  if (typeof postId !== 'string' || !ID.test(postId)) throw new FeedHomeError(400, 'Bad request.');
+  const post = await homeDb.doc(`posts/${postId}`).get();
+  if (!post.exists || post.data().visibility !== 'friends') throw new FeedHomeError(404, 'This post could not be found.');
+  const author = String(post.data().authorUid ?? '');
+  if (author !== uid) {
+    if (!(await mutual(mainDb, author, uid))) throw new FeedHomeError(403, 'Only friends can open this post.');
+    if ((await mainDb.doc(`blocks/${author}_${uid}`).get()).exists) throw new FeedHomeError(403, 'Only friends can open this post.');
+  }
+  const viewersRef = homeDb.doc(`posts/${postId}/private/viewers`);
+  const viewers = await viewersRef.get();
+  const uids = viewers.exists && Array.isArray(viewers.data().uids) ? viewers.data().uids : [];
+  if (!uids.includes(uid)) await viewersRef.set({ uids: [...uids, uid].slice(0, FRIEND_POSTS_LIMIT) });
+  const words = await homeDb.doc(`posts/${postId}/private/content`).get();
+  if (!words.exists) throw new FeedHomeError(404, 'This post could not be found.');
+  return { content: words.data() };
+}
+
+/** Two people are no longer friends: each is taken off the list of who may open the other's friends-only posts. */
+export async function endFriendship({ mainDb, homeDb, uid, otherId }) {
+  if (typeof otherId !== 'string' || !ID.test(otherId) || otherId === uid) throw new FeedHomeError(400, 'Bad request.');
+  if (await mutual(mainDb, uid, otherId)) return { removed: 0 }; // still friends: nothing to do
+  let removed = 0;
+  for (const [author, viewer] of [[uid, otherId], [otherId, uid]]) {
+    const posts = await homeDb.collection('posts').where('authorUid', '==', author).get();
+    for (const post of posts.docs) {
+      if (post.data().visibility !== 'friends') continue;
+      const ref = homeDb.doc(`posts/${post.id}/private/viewers`);
+      const viewers = await ref.get();
+      const uids = viewers.exists && Array.isArray(viewers.data().uids) ? viewers.data().uids : [];
+      if (!uids.includes(viewer)) continue;
+      await ref.set({ uids: uids.filter((item) => item !== viewer) });
+      removed += 1;
+    }
+  }
+  return { removed };
+}
+
 // ─── The move ────────────────────────────────────────────────────────────────
 async function copyDocs(homeDb, items) {
   let created = 0;
@@ -147,6 +194,20 @@ export async function copyPost({ mainDb, homeDb, postId, friendsCache }) {
     await copyDocs(homeDb, [{ path: `posts/${postId}/private/viewers`, data: { uids: friends } }]);
   }
   return { createdAt: millisOf(data.createdAt) };
+}
+
+/** Copies one author's posts (create-only). Returns true when all of them are in; false when the time ran out. */
+export async function moveAuthorPosts({ mainDb, homeDb, authorId, timeUp, friendsCache }) {
+  const markerRef = homeDb.doc(`feedMoves/${authorId}`);
+  const marker = (await markerRef.get()).data?.() ?? {};
+  if (marker.done === true) return true;
+  const own = await mainDb.collection('posts').where('authorUid', '==', authorId).get();
+  for (const post of own.docs) {
+    if (timeUp()) return false;
+    await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
+  }
+  await markerRef.set({ done: true, at: new Date() });
+  return true;
 }
 
 /**
@@ -190,16 +251,7 @@ export async function moveFeed({ mainDb, homeDb, uid, budgetMs = 7000, now = Dat
   }
 
   // 2. Mine: my own posts, whenever they are.
-  const mineRef = homeDb.doc(`feedMoves/${uid}`);
-  const mine = (await mineRef.get()).data?.() ?? {};
-  if (mine.done !== true) {
-    const own = await mainDb.collection('posts').where('authorUid', '==', uid).get();
-    for (const post of own.docs) {
-      if (timeUp()) return { done: false };
-      await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
-    }
-    await mineRef.set({ done: true, at: new Date() });
-  }
+  if (!(await moveAuthorPosts({ mainDb, homeDb, authorId: uid, timeUp, friendsCache }))) return { done: false };
 
   // 3. Newer: posts made after the last one copied (by an older version of the app, in the main project).
   const newer = await mainDb.collection('posts').where('createdAt', '>', new Date(latest)).orderBy('createdAt', 'asc').limit(100).get();
@@ -228,6 +280,14 @@ export async function handleFeedAction({ action, mainAdmin, uid, body, homeAdmin
     }
     if (action === 'feed-move') return { status: 200, body: await moveFeed(parts) };
     if (action === 'feed-friends-post') return { status: 200, body: await createFriendsPost({ ...parts, body }) };
+    if (action === 'feed-private') return { status: 200, body: await openPrivate({ ...parts, postId: body?.postId }) };
+    if (action === 'feed-friendship') return { status: 200, body: await endFriendship({ ...parts, otherId: body?.otherId }) };
+    if (action === 'feed-author') {
+      if (typeof body?.authorId !== 'string' || !ID.test(body.authorId)) throw new FeedHomeError(400, 'Bad request.');
+      const started = Date.now();
+      const done = await moveAuthorPosts({ mainDb: parts.mainDb, homeDb: parts.homeDb, authorId: body.authorId, timeUp: () => Date.now() - started > 7000, friendsCache: new Map() });
+      return { status: 200, body: { done } };
+    }
     return { status: 400, body: { error: 'Unknown action.' } };
   } catch (error) {
     if (error instanceof FeedHomeError) return { status: error.status, body: { error: error.message } };

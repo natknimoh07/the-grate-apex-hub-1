@@ -12,6 +12,7 @@ import {
   chatHomeAccount,
   chatHomeIsSix,
   createGroup,
+  chatFriendship,
   handleChatAction,
   moveChats,
   openChat,
@@ -285,4 +286,25 @@ test('the grate-apex-6 rules let only members in, and the server alone make chat
   assert.match(rules, /authorName == get\(.*groups\/\$\(gid\)\)\.data\.members\[request\.auth\.uid\]/);
   assert.match(rules, /match \/\{document=\*\*\} \{\s+allow read, write: if false;/);
   assert.doesNotMatch(rules, /documents\/follows|exists\(/, 'the main project\'s follows cannot be read from here');
+});
+
+test('a chat is closed when the two stop following each other, and reopened when they are friends again', async () => {
+  const main = fakeProject(mainSeed());
+  const home = fakeProject({ 'chats/a_b': { members: ['a', 'b'], lastText: 'hi', lastFrom: 'a' } });
+  // Still friends: nothing changes.
+  assert.deepEqual(await chatFriendship({ mainDb: main.db, homeDb: home.db, uid: 'a', otherId: 'b' }), { closed: false, exists: true });
+  assert.equal(home.docs.get('chats/a_b').data.closed, undefined);
+  // b stops following a (the follow document is gone from the main project).
+  main.docs.delete('follows/b_a');
+  assert.deepEqual(await chatFriendship({ mainDb: main.db, homeDb: home.db, uid: 'a', otherId: 'b' }), { closed: true, exists: true });
+  assert.equal(home.docs.get('chats/a_b').data.closed, true);
+  // Opening it later (even from an older app that never told the server) closes it too, and keeps it readable.
+  const opened = await openChat({ mainDb: main.db, homeDb: home.db, uid: 'b', friendId: 'a' });
+  assert.deepEqual(opened, { id: 'a_b', closed: true });
+  // They follow each other again.
+  main.docs.set('follows/b_a', { data: { follower: 'b', followee: 'a' }, fields: {} });
+  assert.deepEqual(await openChat({ mainDb: main.db, homeDb: home.db, uid: 'a', friendId: 'b' }), { id: 'a_b', closed: false });
+  assert.equal(home.docs.get('chats/a_b').data.closed, false);
+  // No chat yet: nothing to close.
+  assert.deepEqual(await chatFriendship({ mainDb: main.db, homeDb: home.db, uid: 'a', otherId: 'c' }), { closed: false, exists: false });
 });

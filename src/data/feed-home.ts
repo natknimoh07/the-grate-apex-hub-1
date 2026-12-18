@@ -22,7 +22,7 @@ export const FEED_ON_GRATE_APEX_7 = process.env.EXPO_PUBLIC_FEED_HOME === 'grate
 /** The Firestore that holds the feed's posts, comments, likes, views, stamp answers and block copies. */
 export const feedDb: Firestore = FEED_ON_GRATE_APEX_7 ? grateApex7Db : db;
 
-type FeedAction = 'feed-token' | 'feed-move' | 'feed-friends-post';
+type FeedAction = 'feed-token' | 'feed-move' | 'feed-friends-post' | 'feed-private' | 'feed-friendship' | 'feed-author';
 
 /** A call to the feed part of /api/battle with the learner's main sign-in. */
 export async function serverFeed<T = Record<string, unknown>>(action: FeedAction, body: Record<string, unknown> = {}): Promise<T> {

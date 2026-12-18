@@ -59,6 +59,12 @@ await check('a member deletes their own message', true, send('DELETE', 'chats/an
 await check('nobody deletes someone else\'s message', false, send('DELETE', 'chats/ann_ben/messages/m1', as('ben')));
 await check('a chat cannot be deleted', false, send('DELETE', 'chats/ann_ben', as('ann')));
 
+await seed('chats/ann_cy', { members: ['ann', 'cy'], names: {}, lastText: 'hi', lastAt: 1, lastFrom: 'ann', seen: { ann: 1 }, closed: true });
+await seed('chats/ann_cy/messages/c1', { from: 'ann', text: 'before', createdAt: 1 });
+await check('a closed chat can still be read', true, send('GET', 'chats/ann_cy/messages/c1', as('cy')));
+await check('nobody can send in a closed chat', false, send('PATCH', 'chats/ann_cy/messages/c2', as('cy'), { from: 'cy', text: 'after', createdAt: 2 }));
+await check('nobody can reopen a closed chat from the app', false, send('PATCH', 'chats/ann_cy', as('ann'), { members: ['ann', 'cy'], names: {}, lastText: 'hi', lastAt: 1, lastFrom: 'ann', seen: { ann: 1 } }));
+
 // ── groups
 await check('a member reads the group', true, send('GET', 'groups/g1', as('ben')));
 await check('a non-member cannot', false, send('GET', 'groups/g1', as('cy')));
