@@ -93,7 +93,7 @@ export function restAdmin(account = serviceAccount()) {
       collection: (id) => collectionRef(`${path}/${id}`),
       async get() {
         const data = await call(docUrl(path), { allow404: true });
-        return { exists: Boolean(data), id: parts[parts.length - 1], ref: docRef(path), updateTime: data?.updateTime ?? null, data: () => (data ? decode({ mapValue: { fields: data.fields ?? {} } }) : undefined) };
+        return { exists: Boolean(data), id: parts[parts.length - 1], ref: docRef(path), updateTime: data?.updateTime ?? null, fields: data?.fields ?? null, data: () => (data ? decode({ mapValue: { fields: data.fields ?? {} } }) : undefined) };
       },
       /**
        * Writes the whole document. `precondition` makes it safe when two requests race:
@@ -154,9 +154,10 @@ export function restAdmin(account = serviceAccount()) {
        * Up to `max` documents of this collection, in pages of 300. Each comes with its raw
        * Firestore `fields`, so a copy keeps timestamps as timestamps (learning move, 2026-12-13).
        */
-      async list(max = 1000) {
+      async list(max = 1000, start) {
         const docs = [];
-        let pageToken;
+        let pageToken = start;
+        let nextPageToken = null;
         do {
           const params = new URLSearchParams({ pageSize: String(Math.min(300, max - docs.length)) });
           if (pageToken) params.set('pageToken', pageToken);
@@ -167,8 +168,10 @@ export function restAdmin(account = serviceAccount()) {
             docs.push({ id: itemPath.split('/').pop(), ref: docRef(itemPath), exists: true, fields, data: () => decode({ mapValue: { fields } }) });
           }
           pageToken = page?.nextPageToken;
+          nextPageToken = pageToken ?? null;
         } while (pageToken && docs.length < max);
-        return { docs };
+        // `nextPageToken` lets a caller carry on where it stopped (chat move, 2026-12-17).
+        return { docs, nextPageToken };
       },
     };
   }
@@ -188,7 +191,7 @@ export function restAdmin(account = serviceAccount()) {
         const docs = (Array.isArray(rows) ? rows : []).filter((row) => row.document).map((row) => {
           const path = row.document.name.slice(root.length + 1);
           const fields = row.document.fields ?? {};
-          return { id: path.split('/').pop(), ref: docRef(path), exists: true, data: () => decode({ mapValue: { fields } }) };
+          return { id: path.split('/').pop(), ref: docRef(path), exists: true, fields, data: () => decode({ mapValue: { fields } }) };
         });
         return { docs };
       },

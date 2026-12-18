@@ -13,7 +13,8 @@ import { useSyncExternalStore } from 'react';
 
 import type { MessageShare } from '@/data/community';
 import { plainChatText } from '@/lib/chat-format';
-import { auth, db } from '@/lib/firebase';
+import { chatDb, chatReady } from '@/data/chat-home';
+import { auth } from '@/lib/firebase';
 import { CLOUDINARY, safeUrl, type Media } from '@/lib/media';
 
 export const REACTIONS = ['❤️', '😂', '😮', '😢', '😡', '👍', '👎', '🔥', '🙏'] as const;
@@ -59,19 +60,20 @@ export function previewOf(message: { body: string; media?: Media[] | null; doc?:
 /** Sends a message with text and/or a reply, photos, a document, or as a forward. */
 export async function sendChatMessage(chatId: string, body: string, extras: ChatExtras = {}) {
   const uid = me();
+  await chatReady();
   const text = body.trim();
   if (text.length > 500) throw new Error('Messages can be up to 500 characters.');
   if (!text && !extras.media?.length && !extras.doc && !extras.share) throw new Error('Write a message first.');
-  const ref = doc(collection(db, 'chats', chatId, 'messages'));
+  const ref = doc(collection(chatDb, 'chats', chatId, 'messages'));
   const data: Record<string, unknown> = { from: uid, text, createdAt: serverTimestamp() };
   if (extras.reply) data.reply = { mid: extras.reply.mid, from: extras.reply.from, text: extras.reply.text.slice(0, 120) };
   if (extras.fwd) data.fwd = true;
   if (extras.media?.length) data.media = extras.media.slice(0, 3).map((item) => ({ t: item.t, url: item.url, ...(item.w ? { w: item.w } : {}), ...(item.h ? { h: item.h } : {}) }));
   if (extras.doc) data.doc = { url: extras.doc.url, name: extras.doc.name.slice(0, 100) };
   if (extras.share) data.share = cleanShare(extras.share);
-  const batch = writeBatch(db);
+  const batch = writeBatch(chatDb);
   batch.set(ref, data);
-  batch.update(doc(db, 'chats', chatId), { lastText: previewOf({ body: text, media: extras.media, doc: extras.doc, share: extras.share }), lastAt: serverTimestamp(), lastFrom: uid, [`seen.${uid}`]: serverTimestamp(), [`typing.${uid}`]: deleteField() });
+  batch.update(doc(chatDb, 'chats', chatId), { lastText: previewOf({ body: text, media: extras.media, doc: extras.doc, share: extras.share }), lastAt: serverTimestamp(), lastFrom: uid, [`seen.${uid}`]: serverTimestamp(), [`typing.${uid}`]: deleteField() });
   try {
     await batch.commit();
   } catch (error) {
@@ -84,7 +86,8 @@ export async function sendChatMessage(chatId: string, body: string, extras: Chat
 /** My reaction on a message (one emoji; the same again, or null, removes it). */
 export async function reactToMessage(chatId: string, messageId: string, emoji: string | null) {
   const uid = me();
-  await updateDoc(doc(db, 'chats', chatId, 'messages', messageId), { [`reactions.${uid}`]: emoji ?? deleteField() });
+  await chatReady();
+  await updateDoc(doc(chatDb, 'chats', chatId, 'messages', messageId), { [`reactions.${uid}`]: emoji ?? deleteField() });
 }
 
 let lastTyping = 0;
@@ -95,7 +98,8 @@ export async function setTyping(chatId: string, typing: boolean) {
   const now = Date.now();
   if (typing && now - lastTyping < 4000) return;
   lastTyping = typing ? now : 0;
-  await updateDoc(doc(db, 'chats', chatId), { [`typing.${uid}`]: typing ? now : deleteField() }).catch(() => {});
+  await chatReady().catch(() => {});
+  await updateDoc(doc(chatDb, 'chats', chatId), { [`typing.${uid}`]: typing ? now : deleteField() }).catch(() => {});
 }
 
 /** Uploads a document (PDF, Word, slides, ZIP… up to 20 MB) to Cloudinary for a chat. */

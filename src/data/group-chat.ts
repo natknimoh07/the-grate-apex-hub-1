@@ -8,6 +8,7 @@ import { arrayRemove, collection, deleteDoc, deleteField, doc, type DocumentData
 
 import { cleanShare, previewOf } from '@/data/chat';
 import { type CommunityMessage, type MessageShare, shareOf } from '@/data/community';
+import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
 import { auth, db } from '@/lib/firebase';
 import { findMyUsername } from '@/lib/my-username';
 import { cleanMedia, safeUrl, type Media } from '@/lib/media';
@@ -41,7 +42,8 @@ function infoOf(id: string, d: Record<string, unknown>): GroupInfo {
 }
 
 export async function getGroup(groupId: string): Promise<GroupInfo | null> {
-  const snap = await getDoc(doc(db, 'groups', groupId));
+  await chatReady();
+  const snap = await getDoc(doc(chatDb, 'groups', groupId));
   return snap.exists() ? infoOf(snap.id, snap.data()) : null;
 }
 
@@ -69,25 +71,26 @@ function watchMyGroups(uid: string): LiveGroups {
   if (liveGroups) { liveGroups.stop(); liveGroups.stops.forEach((stop) => stop()); }
   const entry: LiveGroups = { uid, groups: null, recent: new Map(), stops: new Map(), stop: () => {}, waiting: [] };
   liveGroups = entry;
-  entry.stop = onSnapshot(
-    query(collection(db, 'groups'), where('memberUids', 'array-contains', uid), limit(50)),
+  const failed = () => {
+    entry.waiting.splice(0).forEach((resolve) => resolve(false));
+    if (liveGroups === entry) { entry.stops.forEach((stop) => stop()); liveGroups = null; }
+  };
+  entry.stop = whenChatReady(() => onSnapshot(
+    query(collection(chatDb, 'groups'), where('memberUids', 'array-contains', uid), limit(50)),
     (snap) => {
       entry.groups = new Map(snap.docs.map((item) => [item.id, infoOf(item.id, item.data({ serverTimestamps: 'estimate' }))]));
       for (const [id, stop] of entry.stops) if (!entry.groups.has(id)) { stop(); entry.stops.delete(id); entry.recent.delete(id); }
       for (const id of entry.groups.keys()) {
         if (entry.stops.has(id)) continue;
         // A few, so a hidden stump answer on top still leaves a message to show.
-        entry.stops.set(id, onSnapshot(query(collection(db, 'groups', id, 'messages'), orderBy('createdAt', 'desc'), limit(3)), (last) => {
+        entry.stops.set(id, onSnapshot(query(collection(chatDb, 'groups', id, 'messages'), orderBy('createdAt', 'desc'), limit(3)), (last) => {
           entry.recent.set(id, last.docs.map((item) => item.data({ serverTimestamps: 'estimate' })));
         }, () => {}));
       }
       entry.waiting.splice(0).forEach((resolve) => resolve(true));
     },
-    () => {
-      entry.waiting.splice(0).forEach((resolve) => resolve(false));
-      if (liveGroups === entry) { entry.stops.forEach((stop) => stop()); liveGroups = null; }
-    }
-  );
+    failed
+  ), failed);
   return entry;
 }
 
@@ -108,6 +111,11 @@ export async function createGroup(input: { name: string; description: string; me
   if (name.length < 2 || name.length > 40) throw new Error('Group names are 2–40 characters.');
   if (description.length > 200) throw new Error('Descriptions can be up to 200 characters.');
   const me = await myName();
+  if (CHAT_ON_GRATE_APEX_6) {
+    // On grate-apex-6 the server makes the group and adds the friends it can verify.
+    await chatReady();
+    return await serverChat<{ id: string; failed: string[] }>('group-create', { name, description, memberUids: input.memberUids });
+  }
   const ref = doc(collection(db, 'groups'));
   await setDoc(ref, { ownerUid: me.uid, memberUids: [me.uid], members: { [me.uid]: me.username }, name, description, createdAt: serverTimestamp() });
   const failed: string[] = [];
@@ -118,6 +126,11 @@ export async function createGroup(input: { name: string; description: string; me
 }
 
 export async function addGroupMember(groupId: string, uid: string) {
+  if (CHAT_ON_GRATE_APEX_6) {
+    await chatReady();
+    await serverChat('group-add-member', { groupId, friendId: uid });
+    return;
+  }
   const group = await getGroup(groupId);
   if (!group) throw new Error('This group could not be found.');
   if (group.memberUids.includes(uid)) return;
@@ -134,32 +147,35 @@ export async function addGroupMember(groupId: string, uid: string) {
 export async function leaveGroup(groupId: string) {
   const uid = auth.currentUser?.uid;
   if (!uid) return;
-  await updateDoc(doc(db, 'groups', groupId), { memberUids: arrayRemove(uid), [`members.${uid}`]: deleteField() });
+  await chatReady();
+  await updateDoc(doc(chatDb, 'groups', groupId), { memberUids: arrayRemove(uid), [`members.${uid}`]: deleteField() });
 }
 
 export async function deleteGroup(groupId: string) {
-  await deleteDoc(doc(db, 'groups', groupId));
+  await chatReady();
+  await deleteDoc(doc(chatDb, 'groups', groupId));
 }
 
 export type GroupMessage = CommunityMessage & { author_name: string | null };
 
 // The NEWEST 300 (limitToLast): limit(300) on an oldest-first order showed a
 // busy group's first 300 messages forever, and nothing newer.
-const latestGroupMessages = (groupId: string) => query(collection(db, 'groups', groupId, 'messages'), orderBy('createdAt', 'asc'), limitToLast(300));
+const latestGroupMessages = (groupId: string) => query(collection(chatDb, 'groups', groupId, 'messages'), orderBy('createdAt', 'asc'), limitToLast(300));
 
 export async function listGroupMessages(groupId: string): Promise<GroupMessage[]> {
+  await chatReady();
   const snap = await getDocs(latestGroupMessages(groupId));
   return snap.docs.map((item) => groupMessageOf(groupId, item.id, item.data({ serverTimestamps: 'estimate' })));
 }
 
 /** The group's newest 300 messages, live (one read per new message). */
 export function watchGroupMessages(groupId: string, onList: (list: GroupMessage[]) => void, onError: (error: unknown) => void): Unsubscribe {
-  return onSnapshot(latestGroupMessages(groupId), (snap) => onList(snap.docs.map((item) => groupMessageOf(groupId, item.id, item.data({ serverTimestamps: 'estimate' })))), onError);
+  return whenChatReady(() => onSnapshot(latestGroupMessages(groupId), (snap) => onList(snap.docs.map((item) => groupMessageOf(groupId, item.id, item.data({ serverTimestamps: 'estimate' })))), onError), onError);
 }
 
 /** The group itself, live (members, name); null once it is gone or I left. */
 export function watchGroup(groupId: string, onInfo: (info: GroupInfo | null) => void): Unsubscribe {
-  return onSnapshot(doc(db, 'groups', groupId), (snap) => onInfo(snap.exists() ? infoOf(snap.id, snap.data({ serverTimestamps: 'estimate' })) : null), () => onInfo(null));
+  return whenChatReady(() => onSnapshot(doc(chatDb, 'groups', groupId), (snap) => onInfo(snap.exists() ? infoOf(snap.id, snap.data({ serverTimestamps: 'estimate' })) : null), () => onInfo(null)), () => onInfo(null));
 }
 
 function groupMessageOf(groupId: string, id: string, d: DocumentData): GroupMessage {
@@ -182,6 +198,7 @@ function groupMessageOf(groupId: string, id: string, d: DocumentData): GroupMess
 
 export async function sendGroupMessage(groupId: string, body: string, extras: { reply?: { mid: string; from: string; text: string } | null; fwd?: boolean; media?: Media[]; doc?: { url: string; name: string } | null; audio?: { url: string; seconds: number } | null; share?: MessageShare | null } = {}) {
   const me = await myName();
+  await chatReady();
   const text = body.trim();
   if (text.length > 500) throw new Error('Messages can be up to 500 characters.');
   if (!text && !extras.media?.length && !extras.doc && !extras.audio && !extras.share) throw new Error('Write a message first.');
@@ -193,7 +210,7 @@ export async function sendGroupMessage(groupId: string, body: string, extras: { 
   if (extras.audio) data.audio = { url: extras.audio.url, d: Math.max(1, Math.min(120, Math.round(extras.audio.seconds))) };
   if (extras.share) data.share = cleanShare(extras.share);
   try {
-    await setDoc(doc(collection(db, 'groups', groupId, 'messages')), data);
+    await setDoc(doc(collection(chatDb, 'groups', groupId, 'messages')), data);
   } catch (error) {
     if ((error as { code?: string }).code === 'permission-denied') throw new Error('Only members can send messages in this group.');
     throw error;
@@ -203,9 +220,11 @@ export async function sendGroupMessage(groupId: string, body: string, extras: { 
 export async function reactToGroupMessage(groupId: string, messageId: string, emoji: string | null) {
   const uid = auth.currentUser?.uid;
   if (!uid) return;
-  await updateDoc(doc(db, 'groups', groupId, 'messages', messageId), { [`reactions.${uid}`]: emoji ?? deleteField() });
+  await chatReady();
+  await updateDoc(doc(chatDb, 'groups', groupId, 'messages', messageId), { [`reactions.${uid}`]: emoji ?? deleteField() });
 }
 
 export async function deleteGroupMessage(groupId: string, messageId: string) {
-  await deleteDoc(doc(db, 'groups', groupId, 'messages', messageId));
+  await chatReady();
+  await deleteDoc(doc(chatDb, 'groups', groupId, 'messages', messageId));
 }

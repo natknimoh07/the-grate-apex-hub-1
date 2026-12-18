@@ -29,7 +29,8 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import webpush from 'web-push';
 
-import { adminTokenOrNull } from './_admin.mjs';
+import { adminToken, adminTokenOrNull } from './_admin.mjs';
+import { chatHomeAccount, chatHomeIsSix } from './_chat-home.mjs';
 import { battleResultMessage, battleSide, BATTLE_ID, mergeDevices, pushAddress, USER_ID } from './_push-logic.mjs';
 
 const PROJECT = 'grate-apex';
@@ -51,6 +52,22 @@ function plain(value) {
 
 const fieldsOf = (doc) => Object.fromEntries(Object.entries(doc?.fields ?? {}).map(([key, value]) => [key, plain(value)]));
 
+// Chats and groups in grate-apex-6 (owner, 2026-12-17): the sender's main sign-in token cannot open
+// them, so they are read with that project's service account. The sender is still checked against the
+// chat's or group's own member list below, exactly as before.
+const CHAT_HOME = chatHomeIsSix() ? chatHomeAccount() : null;
+const CHAT_FIRESTORE = CHAT_HOME ? `https://firestore.googleapis.com/v1/projects/${CHAT_HOME.project_id}/databases/(default)/documents` : null;
+async function chatBearer(token) {
+  return CHAT_HOME ? adminToken(CHAT_HOME) : token;
+}
+
+async function chatRead(path, token) {
+  if (!CHAT_HOME) return read(path, token);
+  const response = await fetch(`${CHAT_FIRESTORE}/${path}`, { headers: { authorization: `Bearer ${await chatBearer(token)}` } });
+  if (!response.ok) return null;
+  return fieldsOf(await response.json());
+}
+
 async function read(path, token) {
   const response = await fetch(`${FIRESTORE}/${path}`, { headers: { authorization: `Bearer ${token}` } });
   if (!response.ok) return null;
@@ -67,9 +84,9 @@ async function readWithTime(path, token) {
 
 /** The newest message of a group (read with the sender's token, so only a member gets one). */
 async function latestGroupMessage(groupId, token) {
-  const response = await fetch(`${FIRESTORE}/groups/${groupId}:runQuery`, {
+  const response = await fetch(`${CHAT_FIRESTORE ?? FIRESTORE}/groups/${groupId}:runQuery`, {
     method: 'POST',
-    headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+    headers: { authorization: `Bearer ${await chatBearer(token)}`, 'content-type': 'application/json' },
     body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'messages' }], orderBy: [{ field: { fieldPath: 'createdAt' }, direction: 'DESCENDING' }], limit: 1 } }),
   });
   if (!response.ok) return null;
@@ -162,7 +179,7 @@ export default async function handler(req, res) {
     if (!/^[A-Za-z0-9]{6,64}$/.test(groupId)) return res.status(400).json({ error: 'Bad request.' });
     if (tooSoon(`${sender}:group:${groupId}`, 3_000)) return res.status(429).json({ error: 'Slow down.' });
     // Both reads use the sender's token: the rules only let a member see the group and its messages.
-    const group = await read(`groups/${groupId}`, token);
+    const group = await chatRead(`groups/${groupId}`, token);
     const members = Array.isArray(group?.memberUids) ? group.memberUids.map(String).slice(0, 20) : [];
     if (!members.includes(sender)) return res.status(403).json({ error: 'Not your group.' });
     const message = await latestGroupMessage(groupId, token);
@@ -358,7 +375,7 @@ export default async function handler(req, res) {
   const to = String(body.to ?? '');
   if (!/^[A-Za-z0-9]{6,64}_[A-Za-z0-9]{6,64}$/.test(chatId) || !/^[A-Za-z0-9]{6,64}$/.test(to) || to === sender) return res.status(400).json({ error: 'Bad request.' });
 
-  const chat = await read(`chats/${chatId}`, token);
+  const chat = await chatRead(`chats/${chatId}`, token);
   const members = Array.isArray(chat?.members) ? chat.members : [];
   if (!members.includes(sender) || !members.includes(to)) return res.status(403).json({ error: 'Not your chat.' });
   if (chat.lastFrom !== sender || !(Date.now() - Number(chat.lastAt) < FRESH)) return res.status(409).json({ error: 'No new message to announce.' });

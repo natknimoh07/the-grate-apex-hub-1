@@ -8,6 +8,7 @@
 // No rules change: pollTallies has no rule, so the app can never read the ballots.
 import { handlePoll, PollError } from '../server/poll-referee.mjs';
 import { restAdmin } from './_admin-rest.mjs';
+import { chatHomeAccount, chatHomeIsSix } from './_chat-home.mjs';
 
 // Best-effort brake against a client calling again and again (per server instance).
 const recent = new Map();
@@ -21,14 +22,17 @@ function tooMany(uid) {
 }
 
 /** The referee's store: Firestore through the service account. */
-function firestoreStore(db) {
+function firestoreStore(db, chatDb = db) {
+  // Chat and group messages (and the group's member list) are in grate-apex-6 once chats moved there;
+  // posts, names and the ballots stay in the main project.
+  const where = (path) => (path.startsWith('chats/') || path.startsWith('groups/') ? chatDb : db);
   return {
     async getHost(path) {
-      const snap = await db.doc(path).get();
+      const snap = await where(path).doc(path).get();
       return snap.exists ? snap.data() : null;
     },
     async groupMembers(gid) {
-      const snap = await db.doc(`groups/${gid}`).get();
+      const snap = await chatDb.doc(`groups/${gid}`).get();
       return snap.exists ? snap.data().memberUids ?? [] : null;
     },
     async username(uid) {
@@ -49,7 +53,7 @@ function firestoreStore(db) {
         changes[`${field}.voters`] = state.voters;
         changes[`${field}.names`] = state.names;
       }
-      await db.doc(path).update(changes);
+      await where(path).doc(path).update(changes);
     },
   };
 }
@@ -78,7 +82,7 @@ export default async function handler(req, res) {
     }
   }
   try {
-    return res.status(200).json(await handlePoll({ uid, body, store: firestoreStore(admin.db) }));
+    return res.status(200).json(await handlePoll({ uid, body, store: firestoreStore(admin.db, chatHomeIsSix() && chatHomeAccount() ? restAdmin(chatHomeAccount()).db : admin.db) }));
   } catch (error) {
     if (error instanceof PollError) return res.status(error.status).json({ error: error.message });
     console.error('Poll failed:', error);

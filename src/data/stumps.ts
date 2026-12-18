@@ -32,6 +32,7 @@ import { forgetFriendStreak } from '@/data/friend-streak-store';
 import { sendGroupMessage } from '@/data/group-chat';
 import { getQuestionHistory, recordQuestionAttempts } from '@/data/question-history';
 import { type ChoiceQuestion, type Question, stableShuffle } from '@/data/questions';
+import { chatDb, chatReady, whenChatReady } from '@/data/chat-home';
 import { db } from '@/lib/firebase';
 import { announceGroupMessage, announceMessage } from '@/lib/web-push';
 import { track } from '@/lib/analytics';
@@ -245,8 +246,8 @@ export function watchGroupStumpAnswers(groupId: string, me: string, onAnswers: (
     for (const answer of [...toMe.values(), ...fromMe.values()]) byStump.set(answer.stump, [...(byStump.get(answer.stump) ?? []), answer]);
     onAnswers(byStump);
   };
-  const listen = (field: 'to' | 'from', into: Map<string, StumpAnswer & { stump: string }>) => onSnapshot(
-    query(collection(db, 'groups', groupId, 'stumpAnswers'), where(field, '==', me), limit(500)),
+  const listen = (field: 'to' | 'from', into: Map<string, StumpAnswer & { stump: string }>) => whenChatReady(() => onSnapshot(
+    query(collection(chatDb, 'groups', groupId, 'stumpAnswers'), where(field, '==', me), limit(500)),
     (snap) => {
       into.clear();
       for (const item of snap.docs) {
@@ -256,7 +257,7 @@ export function watchGroupStumpAnswers(groupId: string, me: string, onAnswers: (
       emit();
     },
     () => {} // the private rules are not published yet
-  );
+  ));
   const stops = [listen('to', toMe), listen('from', fromMe)];
   return () => stops.forEach((stop) => stop());
 }
@@ -276,7 +277,8 @@ export async function answerChatStump(
   const share: MessageShare = { kind: 'stumpAnswer', uid: me.uid, username: me.username, id: stumpMessageId, text: 'Answered a Stamp a friend question.', pick, ok };
   if (place.groupId) {
     try {
-      await setDoc(doc(db, 'groups', place.groupId, 'stumpAnswers', `${stumpMessageId}_${me.uid}`), {
+      await chatReady();
+      await setDoc(doc(chatDb, 'groups', place.groupId, 'stumpAnswers', `${stumpMessageId}_${me.uid}`), {
         from: me.uid, to: place.sharerId ?? '', stump: stumpMessageId, username: me.username, pick, ok, at: serverTimestamp(),
       });
     } catch (error) {

@@ -29,6 +29,7 @@ import { auth, db } from '@/lib/firebase';
 import { syncBattleBlockListToLive } from '@/data/battle-rooms';
 import { findMyUsername } from '@/lib/my-username';
 import { cleanMedia, optimized, safeUrl, uploadMedia, uploadVoiceNote } from '@/lib/media';
+import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
 import { readPresence, watchPresence } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceInteraction } from '@/lib/web-push';
@@ -911,7 +912,8 @@ export async function deleteCommunityStory(storyId: string, mediaPath: string | 
 
 export async function listOpenStudyGroups(): Promise<StudyGroup[]> {
   const me = await signedInUserId();
-  const snap = await getDocs(query(collection(db, 'groups'), where('memberUids', 'array-contains', me), limit(100)));
+  await chatReady();
+  const snap = await getDocs(query(collection(chatDb, 'groups'), where('memberUids', 'array-contains', me), limit(100)));
   return snap.docs.map((item) => toGroup(item.id, item.data(), me));
 }
 
@@ -925,6 +927,11 @@ export async function createStudyGroup(input: { title: string; description?: str
   if (name.length < 2 || name.length > 40) throw new Error('Group names are 2–40 characters.');
   if (description.length > 200) throw new Error('Descriptions can be up to 200 characters.');
   const me = await myUsername();
+  if (CHAT_ON_GRATE_APEX_6) {
+    // On grate-apex-6 the server makes the group (its member names come from the main project).
+    await chatReady();
+    return (await serverChat<{ id: string }>('group-create', { name, description, memberUids: [] })).id;
+  }
   const ref = doc(collection(db, 'groups'));
   await setDoc(ref, { ownerUid: me.uid, memberUids: [me.uid], members: { [me.uid]: me.username }, name, description, createdAt: serverTimestamp() });
   return ref.id;
@@ -939,6 +946,11 @@ export async function joinStudyGroup(groupId: string): Promise<boolean> {
 /** The owner adds a friend (you must follow each other). */
 export async function inviteFriendToGroup(groupId: string, friendId: string) {
   const me = await signedInUserId();
+  if (CHAT_ON_GRATE_APEX_6) {
+    await chatReady();
+    await serverChat('group-add-member', { groupId, friendId });
+    return;
+  }
   const ref = doc(db, 'groups', groupId);
   const group = await getDoc(ref);
   const data = group.data();
@@ -965,18 +977,20 @@ export async function respondToGroupInvite(membershipId: string, accept: boolean
 /** A member (not the owner) leaves, with the "left the group" notice the original app shows. */
 export async function leaveStudyGroup(groupId: string) {
   const me = await myUsername();
-  const ref = doc(db, 'groups', groupId);
+  await chatReady();
+  const ref = doc(chatDb, 'groups', groupId);
   const data = (await getDoc(ref)).data();
   if (!data) return;
   if (data.ownerUid === me.uid) throw new Error('Owners can’t leave their own group.');
-  const batch = writeBatch(db);
-  batch.set(doc(collection(db, 'groups', groupId, 'messages')), { text: `@${me.username} left the group`, system: true, authorUid: me.uid, authorName: me.username, createdAt: serverTimestamp() });
+  const batch = writeBatch(chatDb);
+  batch.set(doc(collection(chatDb, 'groups', groupId, 'messages')), { text: `@${me.username} left the group`, system: true, authorUid: me.uid, authorName: me.username, createdAt: serverTimestamp() });
   batch.update(ref, { memberUids: (data.memberUids as string[]).filter((uid) => uid !== me.uid), [`members.${me.uid}`]: deleteField() });
   await batch.commit();
 }
 
 export async function listGroupDiscussion(groupId: string): Promise<GroupDiscussionPost[]> {
-  const snap = await getDocs(query(collection(db, 'groups', groupId, 'messages'), orderBy('createdAt', 'asc'), limitToLast(200)));
+  await chatReady();
+  const snap = await getDocs(query(collection(chatDb, 'groups', groupId, 'messages'), orderBy('createdAt', 'asc'), limitToLast(200)));
   return snap.docs.map((item) => {
     const d = item.data();
     return { id: item.id, group_id: groupId, author_id: String(d.authorUid ?? ''), author_name: d.authorName ?? null, body: String(d.text ?? ''), created_at: iso(d.createdAt) };
@@ -988,7 +1002,8 @@ export async function postToGroupDiscussion(groupId: string, body: string): Prom
   if (text.length < 1) throw new Error('Write a message first.');
   if (text.length > 500) throw new Error('Messages can be up to 500 characters.');
   const me = await myUsername();
-  const ref = doc(collection(db, 'groups', groupId, 'messages'));
+  await chatReady();
+  const ref = doc(collection(chatDb, 'groups', groupId, 'messages'));
   await setDoc(ref, { authorUid: me.uid, authorName: me.username, text, createdAt: serverTimestamp() });
   return { id: ref.id, group_id: groupId, author_id: me.uid, author_name: me.username, body: text, created_at: new Date().toISOString() };
 }
@@ -1003,6 +1018,11 @@ export async function getOrCreateFriendConversation(friendId: string): Promise<s
   const me = await myUsername();
   const members = [me.uid, friendId].sort();
   const id = members.join('_');
+  if (CHAT_ON_GRATE_APEX_6) {
+    // On grate-apex-6 the server makes the chat, after checking the two follow each other.
+    await chatReady();
+    return (await serverChat<{ id: string }>('chat-open', { friendId })).id;
+  }
   const ref = doc(db, 'chats', id);
   if ((await getDoc(ref)).exists()) return id;
   try {
@@ -1027,9 +1047,10 @@ function conversationMessageOf(conversationId: string, id: string, d: DocumentDa
   };
 }
 
-const latestMessages = (conversationId: string) => query(collection(db, 'chats', conversationId, 'messages'), orderBy('createdAt', 'asc'), limitToLast(200));
+const latestMessages = (conversationId: string) => query(collection(chatDb, 'chats', conversationId, 'messages'), orderBy('createdAt', 'asc'), limitToLast(200));
 
 export async function listConversationMessages(conversationId: string): Promise<CommunityMessage[]> {
+  await chatReady();
   const snap = await getDocs(latestMessages(conversationId));
   return snap.docs.map((item) => conversationMessageOf(conversationId, item.id, item.data({ serverTimestamps: 'estimate' })));
 }
@@ -1040,11 +1061,11 @@ export async function listConversationMessages(conversationId: string): Promise<
  * 50,000 reads a day; reading the whole chat every few seconds used it up).
  */
 export function watchConversationMessages(conversationId: string, onList: (list: CommunityMessage[]) => void, onError: (error: unknown) => void): Unsubscribe {
-  return onSnapshot(
+  return whenChatReady(() => onSnapshot(
     latestMessages(conversationId),
     (snap) => onList(snap.docs.map((item) => conversationMessageOf(conversationId, item.id, item.data({ serverTimestamps: 'estimate' })))),
     onError
-  );
+  ), onError);
 }
 
 // My chats, kept live by one listener and shared by the chats list, the bell
@@ -1065,19 +1086,20 @@ function myChatDocs(me: string): Promise<ChatDoc[] | null> {
     liveChats?.stop();
     const entry: LiveChats = { uid: me, docs: null, stop: () => {}, waiting: [] };
     liveChats = entry;
-    entry.stop = onSnapshot(
-      query(collection(db, 'chats'), where('members', 'array-contains', me), limit(100)),
+    const failed = () => {
+      // Signed out, or offline before the first answer: start again next time.
+      entry.waiting.splice(0).forEach((resolve) => resolve(false));
+      if (liveChats === entry) liveChats = null;
+    };
+    entry.stop = whenChatReady(() => onSnapshot(
+      query(collection(chatDb, 'chats'), where('members', 'array-contains', me), limit(100)),
       (snap) => {
         entry.docs = snap.docs.map((item) => ({ id: item.id, data: item.data({ serverTimestamps: 'estimate' }) }));
         entry.waiting.splice(0).forEach((resolve) => resolve(true));
         myChatsListeners.forEach((listener) => listener());
       },
-      () => {
-        // Signed out, or offline before the first answer: start again next time.
-        entry.waiting.splice(0).forEach((resolve) => resolve(false));
-        if (liveChats === entry) liveChats = null;
-      }
-    );
+      failed
+    ), failed);
   }
   const entry = liveChats;
   if (entry.docs) return Promise.resolve(entry.docs);
@@ -1088,7 +1110,7 @@ function myChatDocs(me: string): Promise<ChatDoc[] | null> {
 export async function listMyConversations(max = 8): Promise<ConversationSummary[]> {
   const me = await signedInUserId();
   const docs = (await myChatDocs(me))
-    ?? (await getDocs(query(collection(db, 'chats'), where('members', 'array-contains', me), limit(100)))).docs.map((item) => ({ id: item.id, data: item.data() }));
+    ?? (await chatReady().then(() => getDocs(query(collection(chatDb, 'chats'), where('members', 'array-contains', me), limit(100))))).docs.map((item) => ({ id: item.id, data: item.data() }));
   const millis = (value: unknown) => (value as { toMillis?: () => number } | null)?.toMillis?.() ?? 0;
   return docs
     .map((item) => {
@@ -1109,10 +1131,11 @@ export const VOICE_NOTE_MAX_SECONDS = 120;
 export async function sendVoiceNote(conversationId: string, url: string, seconds: number): Promise<CommunityMessage> {
   const me = await signedInUserId();
   const d = Math.max(1, Math.min(VOICE_NOTE_MAX_SECONDS, Math.round(seconds)));
-  const ref = doc(collection(db, 'chats', conversationId, 'messages'));
-  const batch = writeBatch(db);
+  await chatReady();
+  const ref = doc(collection(chatDb, 'chats', conversationId, 'messages'));
+  const batch = writeBatch(chatDb);
   batch.set(ref, { from: me, text: '', createdAt: serverTimestamp(), audio: { url, d } });
-  batch.update(doc(db, 'chats', conversationId), { lastText: 'Voice note', lastAt: serverTimestamp(), lastFrom: me, [`seen.${me}`]: serverTimestamp() });
+  batch.update(doc(chatDb, 'chats', conversationId), { lastText: 'Voice note', lastAt: serverTimestamp(), lastFrom: me, [`seen.${me}`]: serverTimestamp() });
   try {
     await batch.commit();
   } catch (error) {
@@ -1127,10 +1150,11 @@ export async function sendCommunityMessage(conversationId: string, body: string)
   if (text.length < 1) throw new Error('Write a message first.');
   if (text.length > 500) throw new Error('Messages can be up to 500 characters.');
   const me = await signedInUserId();
-  const ref = doc(collection(db, 'chats', conversationId, 'messages'));
-  const batch = writeBatch(db);
+  await chatReady();
+  const ref = doc(collection(chatDb, 'chats', conversationId, 'messages'));
+  const batch = writeBatch(chatDb);
   batch.set(ref, { from: me, text, createdAt: serverTimestamp() });
-  batch.update(doc(db, 'chats', conversationId), { lastText: text.slice(0, 120), lastAt: serverTimestamp(), lastFrom: me, [`seen.${me}`]: serverTimestamp() });
+  batch.update(doc(chatDb, 'chats', conversationId), { lastText: text.slice(0, 120), lastAt: serverTimestamp(), lastFrom: me, [`seen.${me}`]: serverTimestamp() });
   try {
     await batch.commit();
   } catch (error) {
@@ -1142,7 +1166,8 @@ export async function sendCommunityMessage(conversationId: string, body: string)
 
 /** Only the sender can delete their own message. */
 export async function deleteCommunityMessage(conversationId: string, messageId: string) {
-  await deleteDoc(doc(db, 'chats', conversationId, 'messages', messageId));
+  await chatReady();
+  await deleteDoc(doc(chatDb, 'chats', conversationId, 'messages', messageId));
 }
 
 export async function listFriendChallenges(): Promise<FriendChallenge[]> {
@@ -1217,7 +1242,8 @@ type MetaPrefs = { readReceipts: boolean; shareOnlineStatus: boolean };
 
 export async function loadConversationMeta(conversationId: string, mine: MetaPrefs): Promise<ConversationMeta> {
   const me = await signedInUserId();
-  const chat = (await getDoc(doc(db, 'chats', conversationId)).catch(() => null))?.data() ?? {};
+  await chatReady().catch(() => {});
+  const chat = (await getDoc(doc(chatDb, 'chats', conversationId)).catch(() => null))?.data() ?? {};
   const otherId = ((chat.members ?? []) as string[]).find((member) => member !== me) ?? null;
   const other = otherId ? (await getDoc(doc(db, 'users', otherId)).catch(() => null))?.data() ?? {} : {};
   const presence = otherId ? await readPresence(otherId) : null;
@@ -1233,7 +1259,7 @@ export function watchConversationMeta(conversationId: string, me: string, mine: 
   let presence: PresenceFields | null = null; // their online status, from grate-apex-5
   let stopPresence: Unsubscribe = () => {};
   const emit = () => onMeta(conversationMetaOf(otherId, chat, mergePresence(other, presence), mine));
-  const stopChat = onSnapshot(doc(db, 'chats', conversationId), (snap) => {
+  const stopChat = whenChatReady(() => onSnapshot(doc(chatDb, 'chats', conversationId), (snap) => {
     chat = snap.data({ serverTimestamps: 'estimate' }) ?? {};
     const next = ((chat.members ?? []) as string[]).find((member) => member !== me) ?? null;
     if (next !== otherId) {
@@ -1246,7 +1272,7 @@ export function watchConversationMeta(conversationId: string, me: string, mine: 
       stopOther = next ? onSnapshot(doc(db, 'users', next), (user) => { other = user.data() ?? {}; emit(); }, () => {}) : () => {};
     }
     emit();
-  }, () => {});
+  }, () => {}));
   return () => { stopChat(); stopOther(); stopPresence(); };
 }
 
@@ -1279,5 +1305,6 @@ export async function markConversationSeen(conversationId: string, readReceipts:
   // way to /login): there is no one to mark it read for, so nothing to do.
   const me = await signedInUserId().catch(() => null);
   if (!me) return;
-  await updateDoc(doc(db, 'chats', conversationId), { [`seen.${me}`]: serverTimestamp() }).catch(() => {});
+  await chatReady().catch(() => {});
+  await updateDoc(doc(chatDb, 'chats', conversationId), { [`seen.${me}`]: serverTimestamp() }).catch(() => {});
 }

@@ -11,7 +11,8 @@ import { refundApexCoins, spendApexCoins } from '@/data/apex-coins';
 import { friendStreakStatus, type FriendStreakStatus } from '@/data/friend-streaks';
 import { RESTORE_COST } from '@/data/learning/streak-rules';
 import { spendStreakFreezes, streakProtection } from '@/data/progress';
-import { auth, db } from '@/lib/firebase';
+import { chatDb, chatReady } from '@/data/chat-home';
+import { auth } from '@/lib/firebase';
 
 const STREAK_WINDOW_DAYS = 400;
 const CACHE_MS = 5 * 60_000;
@@ -40,7 +41,8 @@ export function forgetFriendStreak(chatId: string) {
 
 async function coveredDays(chatId: string): Promise<string[]> {
   try {
-    const snap = await getDoc(doc(db, 'friendStreaks', chatId));
+    await chatReady();
+    const snap = await getDoc(doc(chatDb, 'friendStreaks', chatId));
     const list = snap.data()?.covered;
     return Array.isArray(list) ? list.filter((day): day is string => typeof day === 'string') : [];
   } catch {
@@ -60,7 +62,7 @@ export async function loadFriendStreak(friendId: string, options: { fresh?: bool
     const known = seenMessages.get(chatId);
     const since = Math.max(windowStart, known?.newest ?? 0);
     const [snap, covered] = await Promise.all([
-      getDocs(query(collection(db, 'chats', chatId, 'messages'), where('createdAt', known ? '>' : '>=', Timestamp.fromMillis(since)), orderBy('createdAt', 'asc'))),
+      chatReady().then(() => getDocs(query(collection(chatDb, 'chats', chatId, 'messages'), where('createdAt', known ? '>' : '>=', Timestamp.fromMillis(since)), orderBy('createdAt', 'asc')))),
       coveredDays(chatId),
     ]);
     let newest = known?.newest ?? 0;
@@ -96,7 +98,8 @@ export async function protectFriendStreak(friendId: string, method: 'freeze' | '
   }
   const payment = method === 'coins' ? await spendApexCoins(RESTORE_COST) : null;
   try {
-    await setDoc(doc(db, 'friendStreaks', chatId), { covered: arrayUnion(...days), updatedAt: serverTimestamp() }, { merge: true });
+    await chatReady();
+    await setDoc(doc(chatDb, 'friendStreaks', chatId), { covered: arrayUnion(...days), updatedAt: serverTimestamp() }, { merge: true });
   } catch (error) {
     if (payment) await refundApexCoins(payment, RESTORE_COST);
     if ((error as { code?: string })?.code === 'permission-denied') throw new Error('Friend streak restores are not switched on yet. Nothing was spent.');

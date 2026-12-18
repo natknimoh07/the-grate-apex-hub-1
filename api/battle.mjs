@@ -21,6 +21,7 @@ import { activateAppDataFallback, appDataRoute, appLeagueEntry, moveLearningToLi
 import { handleScheduledMock } from './_scheduled-mock.mjs';
 import { battleMover, moveMemory, MOVE_PENDING, withoutMovePending } from '../server/battle-move.mjs';
 import { presenceServiceAccount } from './_presence-project.mjs';
+import { CHAT_ACTIONS, handleChatAction } from './_chat-home.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -218,6 +219,13 @@ export default async function handler(req, res) {
       console.error('Online-status sign-in token failed:', error);
       return res.status(503).json({ error: 'The online-status Firebase project could not sign you in.' });
     }
+  }
+
+  // Chats and groups in grate-apex-6 (owner, 2026-12-17): sign-in token, the move, opening a chat,
+  // creating a group and adding a member (api/_chat-home.mjs). Used only when EXPO_PUBLIC_CHAT_HOME is set.
+  if (CHAT_ACTIONS.has(body.action)) {
+    const result = await handleChatAction({ action: body.action, mainAdmin: admin, uid, body });
+    return res.status(result.status).json(result.body);
   }
 
   if (body.action === 'scheduled-mock') {

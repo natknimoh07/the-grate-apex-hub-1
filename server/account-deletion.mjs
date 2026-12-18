@@ -142,7 +142,7 @@ export async function deleteAccount({ auth, db, FieldValue, otherProjects = [], 
  * Removes the learner's own records from one of the other Firebase projects (tidy-up, 2026-12-16).
  * `project` is `{ name, db, FieldValue }`. Every step is safe to repeat; returns how many documents went.
  */
-export async function deleteFromProject({ db, FieldValue }, uid, scheduledMockIds = []) {
+export async function deleteFromProject({ db, FieldValue, name }, uid, scheduledMockIds = []) {
   let documents = 0;
   const gone = async (ref) => {
     if ((await ref.get()).exists) {
@@ -174,6 +174,29 @@ export async function deleteFromProject({ db, FieldValue }, uid, scheduledMockId
   // Battles and mocks: the learner's own documents. Rooms stay, as the opponent shares them.
   for (const path of [`battleStats/${uid}`, `battleProfiles/${uid}`]) await gone(db.doc(path));
   for (const mockId of scheduledMockIds) await gone(db.doc(`scheduledMockAttempts/${mockId}/learners/${uid}`));
+
+  // Chats and groups (grate-apex-6): the same as in the main project, plus the copy marker.
+  if (name === 'grate-apex-6') {
+    for (const group of (await db.collection('groups').where('memberUids', 'array-contains', uid).get()).docs) {
+      if (group.data().ownerUid === uid) {
+        await db.recursiveDelete(group.ref);
+        documents += 1;
+      } else {
+        await group.ref.update({ memberUids: FieldValue.arrayRemove(uid), [`members.${uid}`]: FieldValue.delete() });
+        for (const message of (await group.ref.collection('messages').where('authorUid', '==', uid).get()).docs) {
+          await message.ref.delete();
+          documents += 1;
+        }
+      }
+    }
+    for (const chat of (await db.collection('chats').where('members', 'array-contains', uid).get()).docs) {
+      for (const message of (await chat.ref.collection('messages').where('from', '==', uid).get()).docs) {
+        await message.ref.delete();
+        documents += 1;
+      }
+    }
+    await gone(db.doc(`chatMoves/${uid}`));
+  }
 
   // Online status (grate-apex-5).
   await gone(db.doc(`presence/${uid}`));

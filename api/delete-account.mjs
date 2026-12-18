@@ -13,6 +13,7 @@ import { serviceAccount } from './_admin.mjs';
 import { restAdmin } from './_admin-rest.mjs';
 import { SCHEDULED_MOCK_IDS } from './_scheduled-mock.mjs';
 import { presenceServiceAccount } from './_presence-project.mjs';
+import { chatHomeAccount } from './_chat-home.mjs';
 
 const OTHER_PROJECTS = [
   ['grate-apex-live', 'LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT'],
@@ -20,6 +21,7 @@ const OTHER_PROJECTS = [
   ['grate-apex-4', 'GRATE_APEX_4_SERVICE_ACCOUNT'],
   ['grate-apex-2', 'LIVE_QUIZ_BACKUP_FIREBASE_SERVICE_ACCOUNT'],
   ['grate-apex-5', presenceServiceAccount], // online status (a function: the setting has more than one spelling)
+  ['grate-apex-6', chatHomeAccount], // chats and groups
 ];
 
 /** The other projects that are connected on the server, as `{ name, db, FieldValue }`. */

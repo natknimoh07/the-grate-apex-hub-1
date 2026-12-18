@@ -1,11 +1,147 @@
 rules_version = '2';
 
-// grate-apex-6: chats and groups (owner, 2026-12-17). Set up and empty: nothing uses it yet.
-// This placeholder refuses every read and write from the app. The Vercel server writes with its
-// service account, which rules do not affect. Replace it with the real rules when chats and groups
-// move here, then publish the file as the Firestore rules of grate-apex-6.
+// grate-apex-6: chats and groups (owner, 2026-12-17). Publish this file as the Firestore rules of the
+// grate-apex-6 project (Firestore Database -> Rules).
+//
+// Learners sign in here with a custom token the server makes for their main account (api/_chat-home.mjs,
+// action chat-token), so request.auth.uid is the same uid as in the main project. These rules cannot look
+// at the main project's follows or usernames, so the things that depend on them go through the server
+// (service account, not affected by rules):
+//   - a chat document is created by the server (only between friends who follow each other);
+//   - a group is created by the server, and the owner adds members through the server (friends who follow
+//     each other); the member names in groups/{gid}.members come from the main project, so a message's
+//     authorName must match the name the server wrote for that member;
+//   - chatMoves/{uid} (the copy from the main project) is the server's only.
+// Everything inside a chat or group (messages, reactions, read marks, typing, leaving) is done by the
+// members themselves, as before.
 service cloud.firestore {
   match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // ─── Direct messages ─────────────────────────────────────────────────────
+    // The chat id is the two uids, sorted and joined with "_".
+    match /chats/{cid} {
+      allow read: if signedIn() && (resource == null || request.auth.uid in resource.data.members); // a missing chat holds nothing, so it may be looked up
+      allow create: if false;
+      allow update: if signedIn() && request.auth.uid in resource.data.members
+        && request.resource.data.members == resource.data.members
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['names', 'lastText', 'lastAt', 'lastFrom', 'seen', 'typing'])
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['lastAt', 'lastText', 'lastFrom']) || request.resource.data.lastFrom == request.auth.uid)
+        && request.resource.data.get('seen', {}).diff(resource.data.get('seen', {})).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.get('names', {}).diff(resource.data.get('names', {})).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.get('typing', {}).diff(resource.data.get('typing', {})).affectedKeys().hasOnly([request.auth.uid]);
+      allow delete: if false;
+
+      match /messages/{mid} {
+        allow read: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/chats/$(cid)).data.members;
+        allow create: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/chats/$(cid)).data.members
+          && request.resource.data.from == request.auth.uid
+          && request.resource.data.text is string && request.resource.data.text.size() <= 500
+          && (request.resource.data.text.size() >= 1 || 'media' in request.resource.data || 'share' in request.resource.data || 'audio' in request.resource.data || 'doc' in request.resource.data || 'call' in request.resource.data)
+          && (!('media' in request.resource.data) || (request.resource.data.media is list && request.resource.data.media.size() <= 3))
+          && (!('share' in request.resource.data) || (request.resource.data.share is map && request.resource.data.share.get('text', '').size() <= 300))
+          && (!('audio' in request.resource.data) || (request.resource.data.audio is map && request.resource.data.audio.url is string && request.resource.data.audio.url.matches('^https://res\\.cloudinary\\.com/.*') && request.resource.data.audio.d is number && request.resource.data.audio.d <= 120))
+          && (!('share' in request.resource.data) || request.resource.data.share.get('kind', '') != 'stump' || request.resource.data.share.get('uid', '') == request.auth.uid)
+          && (!('reply' in request.resource.data) || (request.resource.data.reply is map && request.resource.data.reply.get('text', '').size() <= 120))
+          && (!('doc' in request.resource.data) || (request.resource.data.doc is map && request.resource.data.doc.url is string && request.resource.data.doc.url.matches('^https://res\\.cloudinary\\.com/.*') && request.resource.data.doc.name is string && request.resource.data.doc.name.size() <= 100))
+          && (!('fwd' in request.resource.data) || request.resource.data.fwd is bool)
+          && (!('call' in request.resource.data) || (request.resource.data.call is map && request.resource.data.call.status in ['answered', 'missed', 'declined'] && request.resource.data.call.secs is number && request.resource.data.call.secs >= 0 && request.resource.data.call.secs <= 86400))
+          && request.resource.data.keys().hasOnly(['from', 'text', 'createdAt', 'media', 'share', 'audio', 'doc', 'reply', 'fwd', 'call']);
+        allow delete: if signedIn() && request.auth.uid == resource.data.from;
+        allow update: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/chats/$(cid)).data.members
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+          && request.resource.data.get('reactions', {}).diff(resource.data.get('reactions', {})).affectedKeys().hasOnly([request.auth.uid])
+          && (!(request.auth.uid in request.resource.data.get('reactions', {}))
+              || (request.resource.data.reactions[request.auth.uid] is string && request.resource.data.reactions[request.auth.uid].size() <= 8));
+      }
+    }
+
+    // Friend streaks (src/data/friend-streak-store.ts): the days a freeze or restore covered, shared by the
+    // two friends. The id is the chat id (the two uids, sorted).
+    match /friendStreaks/{cid} {
+      allow read: if signedIn() && request.auth.uid in cid.split('_');
+      allow create, update: if signedIn() && request.auth.uid in cid.split('_')
+        && cid.split('_').size() == 2
+        && request.resource.data.keys().hasOnly(['covered', 'updatedAt'])
+        && request.resource.data.covered is list
+        && request.resource.data.covered.size() <= 400
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
+    // ─── Study groups. Only members can see a group or its chat. ─────────────────
+    match /groups/{gid} {
+      allow read: if signedIn() && request.auth.uid in resource.data.memberUids;
+      allow create: if false; // the server makes groups (action group-create)
+
+      // Members are added by the server (action group-add-member). A member who is not the owner may
+      // remove only themselves; the owner leaves by deleting the group.
+      allow update: if signedIn()
+        && request.auth.uid in resource.data.memberUids
+        && request.auth.uid != resource.data.ownerUid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberUids', 'members'])
+        && request.resource.data.memberUids == resource.data.memberUids.removeAll([request.auth.uid]);
+
+      allow delete: if signedIn() && request.auth.uid == resource.data.ownerUid;
+
+      match /messages/{mid} {
+        allow read: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/groups/$(gid)).data.memberUids;
+        allow create: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/groups/$(gid)).data.memberUids
+          && request.auth.uid == request.resource.data.authorUid
+          // The name must be the one the server wrote for this member (groups/{gid}.members).
+          && request.resource.data.authorName == get(/databases/$(database)/documents/groups/$(gid)).data.members[request.auth.uid]
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 500
+          && (request.resource.data.text.size() >= 1 || ('media' in request.resource.data && request.resource.data.media.size() >= 1) || 'share' in request.resource.data || 'audio' in request.resource.data || 'doc' in request.resource.data || 'call' in request.resource.data)
+          && (!('media' in request.resource.data) || (request.resource.data.media is list && request.resource.data.media.size() <= 3))
+          && (!('share' in request.resource.data) || (request.resource.data.share is map && request.resource.data.share.get('text', '').size() <= 300))
+          && (!('share' in request.resource.data) || request.resource.data.share.get('kind', '') != 'stump' || request.resource.data.share.get('uid', '') == request.auth.uid)
+          && (!('audio' in request.resource.data) || (request.resource.data.audio is map && request.resource.data.audio.url is string && request.resource.data.audio.url.matches('^https://res\\.cloudinary\\.com/.*') && request.resource.data.audio.d is number && request.resource.data.audio.d <= 120))
+          && (!('doc' in request.resource.data) || (request.resource.data.doc is map && request.resource.data.doc.url is string && request.resource.data.doc.url.matches('^https://res\\.cloudinary\\.com/.*') && request.resource.data.doc.name is string && request.resource.data.doc.name.size() <= 100))
+          && (!('fwd' in request.resource.data) || request.resource.data.fwd is bool)
+          // Notices ("X left the group") go only through the rule below.
+          && !('system' in request.resource.data);
+        // "X left the group" notice. It is written in the same batch as the member removal, so the group is still
+        // read as it was before the batch and I'm still a member at this point.
+        allow create: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/groups/$(gid)).data.memberUids
+          && request.resource.data.system == true
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.authorName == get(/databases/$(database)/documents/groups/$(gid)).data.members[request.auth.uid]
+          && request.resource.data.text == '@' + request.resource.data.authorName + ' left the group'
+          && request.resource.data.keys().hasOnly(['text', 'system', 'authorUid', 'authorName', 'createdAt']);
+        allow delete: if signedIn() && request.auth.uid == resource.data.authorUid;
+        allow update: if signedIn() && request.auth.uid in get(/databases/$(database)/documents/groups/$(gid)).data.memberUids
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+          && request.resource.data.get('reactions', {}).diff(resource.data.get('reactions', {})).affectedKeys().hasOnly([request.auth.uid])
+          && (!(request.auth.uid in request.resource.data.get('reactions', {}))
+              || (request.resource.data.reactions[request.auth.uid] is string && request.resource.data.reactions[request.auth.uid].size() <= 8));
+      }
+
+      // Stamp a friend answers in a group (src/data/stumps.ts). Private: only the member who answered (from)
+      // and the member who sent the question (to) can read one. The id is "<stump message id>_<answerer uid>",
+      // so one answer each, and `to` must be the real author of that stump message.
+      match /stumpAnswers/{aid} {
+        allow read: if signedIn()
+          && (request.auth.uid == resource.data.from || request.auth.uid == resource.data.to);
+        allow create: if signedIn()
+          && request.auth.uid in get(/databases/$(database)/documents/groups/$(gid)).data.memberUids
+          && request.resource.data.keys().hasOnly(['from', 'to', 'stump', 'username', 'pick', 'ok', 'at'])
+          && request.resource.data.from == request.auth.uid
+          && request.resource.data.stump is string && request.resource.data.stump.size() <= 64
+          && aid == request.resource.data.stump + '_' + request.auth.uid
+          && request.resource.data.to == get(/databases/$(database)/documents/groups/$(gid)/messages/$(request.resource.data.stump)).data.authorUid
+          && (request.resource.data.username == null
+              || (request.resource.data.username is string && request.resource.data.username.size() <= 30))
+          && request.resource.data.pick is int && request.resource.data.pick >= 0 && request.resource.data.pick < 8
+          && request.resource.data.ok is bool
+          && request.resource.data.at == request.time;
+        allow update, delete: if false;
+      }
+    }
+
+    // Everything else (chatMoves, the server's own notes) is refused to the app.
     match /{document=**} {
       allow read, write: if false;
     }
