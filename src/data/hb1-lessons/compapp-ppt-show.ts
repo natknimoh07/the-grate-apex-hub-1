@@ -21,7 +21,7 @@ export const compappPptShow: Hb1Lesson = {
       title: 'Viewing a presentation',
       kicker: 'Check it as the audience will see it',
       blocks: [
-        { k: 'p', x: 'Once the slides are made, view them to check every slide looks right, and rehearse before you present. PowerPoint has <b>four</b> main views; three of them are buttons at the bottom right of the window in <b>Normal</b> view, the default.' },
+        { k: 'p', x: 'Once the slides are made, view them to check every slide looks right, and rehearse before you present. <mark>PowerPoint has <b>four</b> main views; three of them are buttons at the bottom right of the window in <b>Normal</b> view, the default.</mark>' },
         { k: 'table', head: ['View', 'Use it to'], rows: [
           { c: ['<b>Normal</b>', 'Create and edit slides; reorder them in the Slides tab on the left'] },
           { c: ['<b>Slide Sorter</b>', 'See many miniature slides at once, drag and drop to reorder, and confirm none is missing or deleted'] },
@@ -36,7 +36,7 @@ export const compappPptShow: Hb1Lesson = {
       title: 'Printing slides',
       kicker: 'Copies for you or your audience',
       blocks: [
-        { k: 'p', x: '<b>File → Print</b> opens Backstage view with the <b>print preview</b> on the right and the print settings on the left. Set the options, then click <b>Print</b> to send the document to the printer.' },
+        { k: 'p', x: '<mark><b>File → Print</b> opens Backstage view with the <b>print preview</b> on the right and the print settings on the left.</mark> Set the options, then click <b>Print</b> to send the document to the printer.' },
         { k: 'step', n: '1', title: 'The print settings in order', blocks: [{ k: 'ul', items: [
           '<b>Printer</b>: choose one if you have more than one.',
           '<b>Settings</b>: paper size, one- or double-sided (options vary by printer).',

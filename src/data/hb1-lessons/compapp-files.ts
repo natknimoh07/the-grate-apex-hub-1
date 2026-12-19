@@ -22,7 +22,7 @@ export const compappFiles: Hb1Lesson = {
       kicker: 'In Excel a file is a workbook',
       blocks: [
         { k: 'p', x: 'Excel starts with a blank workbook called <b>Book1</b>. A <b>workbook</b> can hold one or more sheets of different kinds (worksheets, chart sheets, macro sheets). In Excel a <b>file is a workbook</b>: saving or opening a file saves or opens all its sheets. The slides’ default is <b>three worksheets</b> (Sheet1–Sheet3), which can be changed; Excel 2013 and later start with one.' },
-        { k: 'p', x: '<b>Open</b>: File → Open, <b>Ctrl + O</b>, or the Open button on the Quick Access toolbar → <b>Browse</b> to the right folder → select the file → Open (or double-click the name). Select several files: <b>Shift-click</b> the last of a run of adjacent names (or Shift + arrow keys), <b>Ctrl-click</b> each of scattered names.' },
+        { k: 'p', x: '<mark><b>Open</b>: File → Open, <b>Ctrl + O</b>, or the Open button on the Quick Access toolbar → <b>Browse</b> to the right folder → select the file → Open (or double-click the name).</mark> Select several files: <b>Shift-click</b> the last of a run of adjacent names (or Shift + arrow keys), <b>Ctrl-click</b> each of scattered names.' },
         { k: 'p', x: 'A workbook can have <b>two</b> passwords: one against <b>opening</b> and one against <b>saving changes</b> to the original. You are asked for each; type it with exactly the same <b>upper- and lower-case</b> letters.' },
         { k: 'p', x: '<b>Importing</b> means opening files made by other software so you can work on them in Excel, without special conversion: text files, Lotus 1-2-3, Quattro Pro, Works, dBASE, older Excel charts, macros and workbooks, workspaces, templates, HTML and more. In the Open dialog choose the type from the <b>file-type list</b> (or type the extension in the File name box) so only those files are listed.' },
         { k: 'table', head: ['File type', 'Extension'], rows: [
@@ -40,7 +40,7 @@ export const compappFiles: Hb1Lesson = {
       title: 'Saving, naming and protecting',
       kicker: 'Save every 10 to 15 minutes',
       blocks: [
-        { k: 'p', x: 'Save every <b>10 to 15 minutes</b>, so a crash or power cut (common in Ghana) loses little. Saving with the same name <b>replaces</b> the previous version; <b>Save As</b> keeps it and makes a copy under a new name.' },
+        { k: 'p', x: '<mark>Save every <b>10 to 15 minutes</b>, so a crash or power cut (common in Ghana) loses little.</mark> Saving with the same name <b>replaces</b> the previous version; <b>Save As</b> keeps it and makes a copy under a new name.' },
         { k: 'table', head: ['Task', 'How'], rows: [
           { c: ['Save for the first time', 'File → <b>Save As</b> or <b>F12</b> → choose a location (each option has a short description) → the Save As dialog: name, folder → Save'] },
           { c: ['Save again (same name)', 'File → Save, the <b>Save</b> icon on the Quick Access toolbar, or <b>Ctrl + S</b>; only needed if the content changed'] },
@@ -63,7 +63,7 @@ export const compappFiles: Hb1Lesson = {
       title: 'Managing files and worksheets',
       kicker: 'Copy, move, delete, insert, rename',
       blocks: [
-        { k: 'p', x: 'From the <b>Open</b> dialog you can manage files: select them → right-click → <b>Copy</b> or <b>Cut</b> → right-click the destination folder → <b>Paste</b> (they keep their names and extensions). To delete, select → right-click → <b>Delete</b>; confirm the move to the <b>Recycle Bin</b> with Yes (No cancels).' },
+        { k: 'p', x: '<mark>From the <b>Open</b> dialog you can manage files: select them → right-click → <b>Copy</b> or <b>Cut</b> → right-click the destination folder → <b>Paste</b> (they keep their names and extensions).</mark> To delete, select → right-click → <b>Delete</b>; confirm the move to the <b>Recycle Bin</b> with Yes (No cancels).' },
         { k: 'table', head: ['Task', 'How'], rows: [
           { c: ['Insert a sheet at the end', 'Click the <b>New sheet (+)</b> button beside the sheet tabs'] },
           { c: ['Insert before a sheet', 'Select that sheet → Home → Cells → Insert → <b>Insert Sheet</b>, or right-click its tab → Insert → Worksheet → OK'] },
@@ -80,7 +80,7 @@ export const compappFiles: Hb1Lesson = {
       kicker: 'One master sheet from many',
       blocks: [
         { k: 'p', x: '<b>Consolidation</b> combines data from several sheets (or workbooks) on a master sheet that is easy to update: e.g. January, February and March sales by five salespersons of Batik, Kente and Dumas, totalled for the quarter.' },
-        { k: 'step', n: '1', title: 'Step by step', blocks: [{ k: 'ul', items: [
+        { k: 'step', n: '1', title: 'Step by step', blocks: [{ k: 'ul', ol: 1, items: [
           'Select the destination (e.g. A1 on the master sheet).',
           '<b>Data → Data Tools → Consolidate</b>.',
           'In <b>Reference</b>, select a source range (Collapse Dialog to see the sheet), then <b>Add</b> it to <b>All references</b>; repeat for each source.',

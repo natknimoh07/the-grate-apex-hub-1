@@ -25,7 +25,7 @@ export const algebraIntApps: Hb1Lesson = {
           'f = x³ − 2x² − 5x + 1 on [−2, 4]: F(4) − F(−2) = −44/3 − (−8/3) = −12, so the average is −12/6 = <b>−2</b>.',
           'Campus alcohol consumption f = 43e<sup>−0.012x</sup>, 1 ≤ x ≤ 11: (1/10)(43/0.012)(e<sup>−0.012</sup> − e<sup>−0.132</sup>) ≈ <b>40.0</b> per capita per year.',
         ] }] },
-        { k: 'p', x: 'The <b>area</b> between y = f(x), the x-axis and x = a, x = b is ∫ₐᵇ f(x) dx. Area above the axis comes out <b>positive</b>, below it <b>negative</b>; for a total area, integrate each piece separately and add the sizes.' },
+        { k: 'p', x: '<mark>The <b>area</b> between y = f(x), the x-axis and x = a, x = b is ∫ₐᵇ f(x) dx.</mark> Area above the axis comes out <b>positive</b>, below it <b>negative</b>; for a total area, integrate each piece separately and add the sizes.' },
         { k: 'step', n: '2', title: 'Areas, worked', blocks: [{ k: 'ul', items: [
           'y = 2x + 3, x = 1 to 4: [x² + 3x]₁⁴ = 28 − 4 = <b>24</b>. y = 3x + 4: [1.5x² + 4x]₁⁴ = <b>34.5</b>. y = x² + 5, 0 to 3: 9 + 15 = <b>24</b>.',
           'y = x² − 4x − 5 = (x + 1)(x − 5) is below the axis between −1 and 5 (minimum (2, −9)): ∫₋₁⁵ = −36, so the area is <b>36</b>.',
@@ -58,7 +58,7 @@ export const algebraIntApps: Hb1Lesson = {
       title: 'Consumers’ and producers’ surplus',
       kicker: 'Areas on a price–quantity graph',
       blocks: [
-        { k: 'p', x: 'At the <b>equilibrium</b> (q₀, p₀), demand price = supply price. Consumers willing to pay more than p₀ gain the <b>consumers’ surplus</b>; producers willing to sell for less than p₀ gain the <b>producers’ surplus</b>.' },
+        { k: 'p', x: '<mark>At the <b>equilibrium</b> (q₀, p₀), demand price = supply price.</mark> Consumers willing to pay more than p₀ gain the <b>consumers’ surplus</b>; producers willing to sell for less than p₀ gain the <b>producers’ surplus</b>.' },
         { k: 'box', title: 'Formulas', tone: 'formula', blocks: [{ k: 'ul', items: [
           '<b>CS = ∫₀^q₀ (demand) dq − p₀q₀</b>: the area under the demand curve above the price line.',
           '<b>PS = p₀q₀ − ∫₀^q₀ (supply) dq</b>: the area above the supply curve below the price line.',

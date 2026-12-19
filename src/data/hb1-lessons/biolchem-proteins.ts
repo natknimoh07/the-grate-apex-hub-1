@@ -23,7 +23,7 @@ export const biolchemProteins: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'Proteins make up <b>more than 50% of the dry weight</b> of cells. They are the expression of genetic information and the agents of almost every biological function: catalysis, transport and storage (e.g. of O<sub>2</sub>), mechanical support, immune protection, movement, nerve impulses, control of growth and differentiation. They are versatile because they: <b>assemble with each other</b> into complexes and molecular machines; are <b>polymers of 20 amino acids</b> whose sequence folds into a specific <b>3-D shape</b> that sets their function; carry many <b>functional groups</b> (alcohols, thiols, thioethers, carboxylic acids, carboxamides, bases); and can be <b>rigid</b> (cytoskeleton, connective tissue) or <b>flexible</b> (hinges, springs, levers).' },
         ostxBio('figure-03-04-01.jpg', 544, 391, 'An amino acid: a central α-carbon carrying an amino group, a carboxyl group, a hydrogen and a variable R group.', 'The R group gives each amino acid its identity.'),
-        { k: 'p', x: 'There are <b>20 common amino acids</b>; all except <b>proline</b> have a free α-amino and α-carboxyl group (proline’s amino group is in a ring). The most useful classification is by <b>R-group polarity</b>:' },
+        { k: 'p', x: '<mark>There are <b>20 common amino acids</b>; all except <b>proline</b> have a free α-amino and α-carboxyl group (proline’s amino group is in a ring).</mark> The most useful classification is by <b>R-group polarity</b>:' },
         ostxBio('figure-03-04-02.jpg', 900, 834, 'The 20 common amino acids grouped by their R groups.', 'Non-polar, polar uncharged, acidic (negative) and basic (positive).'),
         { k: 'table', head: ['Class', 'Members'], rows: [
           { c: ['<b>Non-polar</b>', 'Gly, Ala, Val, Leu, Ile, Met, Pro, Phe, Trp'] },
@@ -67,7 +67,7 @@ export const biolchemProteins: Hb1Lesson = {
         ] },
         { k: 'box', title: 'The ninhydrin reaction', tone: 'formula', blocks: [{ k: 'p', x: '<b>Ninhydrin</b> (triketohydrindene hydrate), a strong oxidant, <b>oxidatively deaminates</b> the α-amino group, giving an aldehyde, <b>NH<sub>3</sub>, CO<sub>2</sub></b> and hydrindantin. The NH<sub>3</sub> joins hydrindantin and another ninhydrin to form <b>Ruhemann’s purple</b>, measured at <b>570 nm</b> (CO<sub>2</sub> release can also be measured).' }] },
         { k: 'p', x: '<b>Spectra</b>: no amino acid absorbs visible light; all absorb infrared; only the <b>aromatic</b> ones, <b>Phe, Tyr and Trp</b>, absorb UV strongly <b>above 250 nm</b> (the basis of protein absorbance at 280 nm). They also fluoresce weakly, and Trp phosphoresces, useful for studying protein structure.' },
-        { k: 'p', x: '<b>Chromatography</b> separates amino acids by <b>partition</b> between two phases (solid–liquid, liquid–liquid, gas–liquid; the ratio of concentrations is the <b>partition coefficient</b>) or by <b>charge</b>. Methods: ion exchange, GC, LC, HPLC.' },
+        { k: 'p', x: '<mark><b>Chromatography</b> separates amino acids by <b>partition</b> between two phases (solid–liquid, liquid–liquid, gas–liquid; the ratio of concentrations is the <b>partition coefficient</b>) or by <b>charge</b>.</mark> Methods: ion exchange, GC, LC, HPLC.' },
         { k: 'term', name: 'Ion-exchange chromatography', def: 'A charged resin swaps its own ions for charged solutes. <b>Positively</b> charged resins bind negative solutes: <b>anion exchangers</b>. <b>Negatively</b> charged resins bind positive solutes: <b>cation exchangers</b>.' },
       ],
     },
@@ -89,7 +89,7 @@ export const biolchemProteins: Hb1Lesson = {
           '<b>Tryptophan is destroyed</b> by acid (measure it another way); Ser and Thr are slowly destroyed; bonds of Val and Ile break slowly.',
           'Asn and Gln lose their amide as <b>NH<sub>4</sub><sup>+</sup></b> and become Asp and Glu, so results are given as <b>Asx and Glx</b>; the NH<sub>4</sub><sup>+</sup> estimates total Asn + Gln.',
         ] }] },
-        { k: 'p', x: 'Each protein’s identity is its <b>sequence</b>, encoded by DNA and written from the <b>N-terminus to the C-terminus</b>. With 20 choices per position, the number of possible sequences is astronomical.' },
+        { k: 'p', x: '<mark>Each protein’s identity is its <b>sequence</b>, encoded by DNA and written from the <b>N-terminus to the C-terminus</b>.</mark> With 20 choices per position, the number of possible sequences is astronomical.' },
         { k: 'table', head: ['Shape class', 'Features'], rows: [
           { c: ['<b>Fibrous</b>', 'Simple, regular, linear; structural roles; <b>insoluble</b> in water'] },
           { c: ['<b>Globular</b>', 'Compact, roughly spherical; <b>hydrophobic side chains inside</b>, hydrophilic outside; <b>very soluble</b> (most cytosolic enzymes)'] },
@@ -122,7 +122,7 @@ export const biolchemProteins: Hb1Lesson = {
           { c: ['<b>Exotic</b>', '<b>Monellin</b> (intensely sweet, African plant), <b>resilin</b> (insect wing hinges), mussel glue proteins'] },
         ] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The deck calls <i>Phaseolus vulgaris</i> “peas”. It is the <b>common bean</b> (kidney or haricot bean), whose storage protein is phaseolin; peas are <i>Pisum sativum</i>.' }] },
-        { k: 'p', x: '<b>Simple proteins</b> contain only amino acids (ribonuclease, actin). <b>Conjugated proteins</b> carry other groups; a group essential for function is a <b>prosthetic group</b> (if not covalently bound, denaturing the protein releases it).' },
+        { k: 'p', x: '<b>Simple proteins</b> contain only amino acids (ribonuclease, actin). <mark><b>Conjugated proteins</b> carry other groups; a group essential for function is a <b>prosthetic group</b> (if not covalently bound, denaturing the protein releases it).</mark>' },
         { k: 'table', head: ['Conjugated protein', 'Non-protein part, examples'], rows: [
           { c: ['<b>Glycoproteins</b>', 'Carbohydrate: extracellular proteins, fibronectin, proteoglycans, <b>IgG</b>, most membrane proteins'] },
           { c: ['<b>Lipoproteins</b>', 'Lipid: plasma lipoproteins carrying lipids; <b>LDL</b> is a clinical index of vascular disease risk'] },

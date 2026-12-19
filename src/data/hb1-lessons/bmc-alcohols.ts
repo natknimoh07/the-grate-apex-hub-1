@@ -23,7 +23,7 @@ export const bmcAlcohols: Hb1Lesson = {
       title: 'What alcohols are, and their names',
       kicker: 'R–OH',
       blocks: [
-        { k: 'p', x: 'An <b>alcohol</b> has a <b>hydroxyl group (–OH)</b> on an alkyl carbon: R–OH. On a benzene ring the same group makes a <b>phenol</b>. Like alkyl halides, alcohols are <b>primary, secondary or tertiary</b> according to the carbon carrying the –OH.', lede: 1 },
+        { k: 'p', x: 'An <b>alcohol</b> has a <b>hydroxyl group (–OH)</b> on an alkyl carbon: R–OH. On a benzene ring the same group makes a <b>phenol</b>. <mark>Like alkyl halides, alcohols are <b>primary, secondary or tertiary</b> according to the carbon carrying the –OH.</mark>', lede: 1 },
         { k: 'table', head: ['Alcohol (all C<sub>4</sub>H<sub>9</sub>OH)', 'Class'], rows: [
           { c: ['CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH — 1-butanol', '1°'] },
           { c: ['CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub> — 2-butanol (sec-butyl alcohol)', '2°'] },
@@ -42,13 +42,13 @@ export const bmcAlcohols: Hb1Lesson = {
       title: 'Hydrogen bonding and physical properties',
       kicker: 'Why alcohols boil high',
       blocks: [
-        { k: 'p', x: 'The O–H bond lets alcohol molecules <b>hydrogen-bond</b> to each other and to water. That single fact explains their physical properties.', lede: 1 },
+        { k: 'p', x: '<mark>The O–H bond lets alcohol molecules <b>hydrogen-bond</b> to each other and to water.</mark> That single fact explains their physical properties.', lede: 1 },
         { k: 'table', head: ['Property', 'Explanation'], rows: [
           { c: ['Boiling point', '<b>Much higher</b> than alkanes or alkyl halides of similar mass: hydrogen bonds must be broken to boil them'] },
           { c: ['Solubility', 'Under about 4 carbons: soluble in water (they hydrogen-bond with it); over 4: insoluble, as the chain behaves like a hydrocarbon. Branched chains are more soluble (tert-butyl &gt; n-butyl alcohol)'] },
           { c: ['Density', 'Liquid alcohols are about <b>0.8 g/mL</b> — lighter than water'] },
         ] },
-        { k: 'p', x: 'So propanol boils higher than propane and dissolves in water, but n-hexanol does not dissolve: as R grows, ROH behaves more like the hydrocarbon.' },
+        { k: 'p', x: 'So propanol boils higher than propane and dissolves in water, but n-hexanol does <i>not</i> dissolve: as R grows, ROH behaves more like the hydrocarbon.' },
       ],
     },
     {
@@ -63,7 +63,7 @@ export const bmcAlcohols: Hb1Lesson = {
           '<b>Reducing an ester</b> with LiAlH<sub>4</sub>, giving two alcohols (methyl benzoate → benzyl alcohol + methanol).',
           '<b>Grignard reaction</b> (RMgX): with formaldehyde → <b>1°</b>; with another aldehyde → <b>2°</b>; with a ketone → <b>3°</b> alcohol.',
         ] },
-        { k: 'p', x: '<b>LiAlH<sub>4</sub></b> is a very strong reducing agent that reduces many groups; <b>NaBH<sub>4</sub></b> is much milder and reduces essentially only aldehydes and ketones.' },
+        { k: 'p', x: '<mark><b>LiAlH<sub>4</sub></b> is a very strong reducing agent that reduces many groups; <b>NaBH<sub>4</sub></b> is much milder and reduces essentially only aldehydes and ketones.</mark>' },
       ],
     },
     {
@@ -71,7 +71,7 @@ export const bmcAlcohols: Hb1Lesson = {
       title: 'Reactions of alcohols',
       kicker: 'At the O–H and the C–O bond',
       blocks: [
-        { k: 'p', x: 'Oxygen polarises both of its bonds. At the <b>O–H</b> bond the hydrogen is slightly positive, so alcohols are <b>weak acids</b>: methyl &gt; 1° &gt; 2° &gt; 3°. At the <b>C–O</b> bond, OH<sup>−</sup> is a strong base and therefore a <b>very poor leaving group</b>.', lede: 1 },
+        { k: 'p', x: 'Oxygen polarises both of its bonds. <mark>At the <b>O–H</b> bond the hydrogen is slightly positive, so alcohols are <b>weak acids</b>: methyl &gt; 1° &gt; 2° &gt; 3°.</mark> At the <b>C–O</b> bond, OH<sup>−</sup> is a strong base and therefore a <b>very poor leaving group</b>.', lede: 1 },
         { k: 'cards', items: [
           { title: 'With metals: alkoxides and ethers', blocks: [{ k: 'p', x: '2 C<sub>2</sub>H<sub>5</sub>OH + 2 Na → 2 C<sub>2</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + H<sub>2</sub>. The <b>alkoxide</b> then reacts with a primary alkyl halide to make an ether — the <b>Williamson ether synthesis</b> (C<sub>2</sub>H<sub>5</sub>O<sup>−</sup>Na<sup>+</sup> + CH<sub>3</sub>Cl → C<sub>2</sub>H<sub>5</sub>OCH<sub>3</sub> + NaCl).' }] },
           { title: 'Dehydration to alkenes', blocks: [{ k: 'p', x: 'Hot strong acid removes H and OH from adjacent carbons. <b>Tertiary</b> alcohols dehydrate under very mild conditions, <b>secondary</b> under milder ones, <b>primary</b> with most difficulty — following carbocation stability, as in E1.' }] },
@@ -96,7 +96,7 @@ export const bmcAlcohols: Hb1Lesson = {
           { c: ['Methylated spirit (denatured alcohol)', 'Rectified spirit made poisonous with 4–10% methanol, traces of pyridine and copper sulphate'] },
           { c: ['Alcoholic beverages', '2–50% ethanol by volume'] },
         ] },
-        { k: 'p', x: '<b>Alcohol disinfectants</b> (ethanol, isopropyl alcohol) evaporate quickly, dissolve lipids and <b>denature the proteins</b> of infecting organisms. Isopropyl alcohol, butanol and methanol are common laboratory solvents.', lede: 1 },
+        { k: 'p', x: '<mark><b>Alcohol disinfectants</b> (ethanol, isopropyl alcohol) evaporate quickly, dissolve lipids and <b>denature the proteins</b> of infecting organisms.</mark> Isopropyl alcohol, butanol and methanol are common laboratory solvents.', lede: 1 },
       ],
     },
   ],

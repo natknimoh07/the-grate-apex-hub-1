@@ -21,7 +21,7 @@ export const algebraLines: Hb1Lesson = {
       title: 'Points, distance and midpoint',
       kicker: 'Two points fix a line',
       blocks: [
-        { k: 'p', x: 'A line joins two points (x₁, y₁) and (x₂, y₂); the x-coordinates are the <b>abscissae</b> and the y-coordinates the <b>ordinates</b>. A line’s equation can be found from its <b>gradient and one point</b>, or from <b>two points</b>.' },
+        { k: 'p', x: '<mark>A line joins two points (x₁, y₁) and (x₂, y₂); the x-coordinates are the <b>abscissae</b> and the y-coordinates the <b>ordinates</b>.</mark> A line’s equation can be found from its <b>gradient and one point</b>, or from <b>two points</b>.' },
         { k: 'box', title: 'Distance and midpoint', tone: 'formula', blocks: [{ k: 'ul', items: [
           '|AB| = √[(x₂ − x₁)² + (y₂ − y₁)²] = √[(Δx)² + (Δy)²]; the order of subtraction does not matter (it is Pythagoras).',
           'Midpoint M = ((x₁ + x₂)/2, (y₁ + y₂)/2): the average of each coordinate.',
@@ -38,7 +38,7 @@ export const algebraLines: Hb1Lesson = {
       title: 'Gradient',
       kicker: 'Rise over run',
       blocks: [
-        { k: 'p', x: 'The <b>gradient (slope)</b> measures how steep a line is and which way it tilts: <b>m = (y₂ − y₁)/(x₂ − x₁) = Δy/Δx</b> (or (y₁ − y₂)/(x₁ − x₂), the same). P(1, 1), Q(7, 2): m = 1/6.' },
+        { k: 'p', x: '<mark>The <b>gradient (slope)</b> measures how steep a line is and which way it tilts: <b>m = (y₂ − y₁)/(x₂ − x₁) = Δy/Δx</b> (or (y₁ − y₂)/(x₁ − x₂), the same).</mark> P(1, 1), Q(7, 2): m = 1/6.' },
         { k: 'table', head: ['Meaning', 'What it tells you'], rows: [
           { c: ['<b>Rate of change</b>', 'How one quantity changes with another: on a distance–time graph the gradient is <b>speed</b>'] },
           { c: ['<b>Steepness</b>', 'Larger |m| is steeper; <b>m = 0</b> is horizontal; an <b>undefined (infinite)</b> gradient is vertical'] },
@@ -64,7 +64,7 @@ export const algebraLines: Hb1Lesson = {
           'A(−5, 2), B(−2, 13): m = 11/3, <b>3y = 11x + 61</b>. P(−3, 0), Q(0, −2): m = −2/3, <b>2x + 3y + 6 = 0</b>. M(−3, 2), N(7, −2): m = −2/5, <b>2x + 5y − 4 = 0</b>.',
           'Gradient 4 through the origin (past paper): <b>y = 4x</b>.',
         ] }] },
-        { k: 'p', x: 'The <b>intersection</b> of two lines satisfies both equations, so solve them <b>simultaneously</b>: 2x − 3y = 8 and 3x + 4y = −5 meet at <b>(1, −2)</b>.' },
+        { k: 'p', x: '<mark>The <b>intersection</b> of two lines satisfies both equations, so solve them <b>simultaneously</b>: 2x − 3y = 8 and 3x + 4y = −5 meet at <b>(1, −2)</b>.</mark>' },
         { k: 'step', n: '4', title: 'Trial intersections', blocks: [{ k: 'ul', items: [
           'x + y = 2 and 2x + 5y = 0: <b>(10/3, −4/3)</b>.',
           'y = 2x − 9 and 4x − 7y + 5 = 0: 4x − 14x + 63 + 5 = 0, <b>(34/5, 23/5)</b>.',

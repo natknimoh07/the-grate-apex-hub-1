@@ -23,7 +23,7 @@ export const physiologyExcitable: Hb1Lesson = {
       title: 'Excitable tissues and the neuron',
       kicker: 'Cells that make electrical signals',
       blocks: [
-        { k: 'p', x: '<b>Excitable tissues</b> are tissues that can produce <b>electrical signals when excited</b>. Excitability is a basic function of life. The excitable tissues are <b>nerves, muscles</b> and <b>sensory receptors</b>.' },
+        { k: 'p', x: '<mark><b>Excitable tissues</b> are tissues that can produce <b>electrical signals when excited</b>.</mark> Excitability is a basic function of life. The excitable tissues are <b>nerves, muscles</b> and <b>sensory receptors</b>.' },
         { k: 'ul', items: [
           '<b>Describe</b> the structure of a neuron and <b>classify</b> neurons.',
           '<b>Name</b> the glial cells and their functions.',
@@ -76,7 +76,7 @@ export const physiologyExcitable: Hb1Lesson = {
       title: 'Glial cells',
       kicker: 'The support crew',
       blocks: [
-        { k: 'p', x: 'Glial cells <b>support and protect</b> neurons. Their four main functions: they <b>surround neurons and hold them in place</b>, <b>supply nutrients and oxygen</b>, <b>insulate</b> one neuron from another, and <b>destroy and remove dead neurons</b> (clean-up).' },
+        { k: 'p', x: 'Glial cells <b>support and protect</b> neurons. <mark>Their four main functions: they <b>surround neurons and hold them in place</b>, <b>supply nutrients and oxygen</b>, <b>insulate</b> one neuron from another, and <b>destroy and remove dead neurons</b> (clean-up).</mark>' },
         ostx('1209-glial-cells-of-the-cns-02.jpg', 825, 637, 'The glial cells of the CNS: astrocytes, oligodendrocytes, microglia and ependymal cells.', 'Match each shape to its job: the star-shaped astrocyte touches blood vessels (blood–brain barrier), the oligodendrocyte wraps several axons in myelin, the small spiky microglia hunt debris, and the ependymal cells line a ventricle.'),
         { k: 'table', head: ['CNS glial cell', 'Functions'], rows: [
           { c: ['<b>Astrocytes</b>', 'Nutritional support; a supportive skeleton; essential for forming and maintaining the <b>blood–brain barrier</b>; keep the right chemical environment for signalling'] },
@@ -97,7 +97,7 @@ export const physiologyExcitable: Hb1Lesson = {
       title: 'The resting membrane potential',
       kicker: 'The charged calm',
       blocks: [
-        { k: 'p', x: 'The <b>membrane potential</b> is the voltage across a cell’s plasma membrane caused by the <b>separation of charges</b> across it; across a resting cell it is the <b>resting membrane potential (RMP)</b>. Only an <b>insignificant fraction</b> of all the charged particles in body fluids is needed to create it: a thin layer of charge on each face of the membrane.' },
+        { k: 'p', x: '<mark>The <b>membrane potential</b> is the voltage across a cell’s plasma membrane caused by the <b>separation of charges</b> across it; across a resting cell it is the <b>resting membrane potential (RMP)</b>.</mark> Only an <b>insignificant fraction</b> of all the charged particles in body fluids is needed to create it: a thin layer of charge on each face of the membrane.' },
         { k: 'ul', items: [
           'It is <b>negative</b>: by convention, the inside has excess negative charge compared with the outside.',
           'Its magnitude ranges from <b>−9 mV to −100 mV</b> in different cells; a neuron sits at about <b>−70 mV</b>.',
@@ -144,7 +144,7 @@ export const physiologyExcitable: Hb1Lesson = {
       kicker: 'Small, local, summing',
       blocks: [
         { k: 'p', x: 'Stimulate a nerve cell and one of two responses follows, depending on the <b>intensity</b> of the stimulus: a <b>graded</b> (local, electrotonic, generator) potential, or an <b>action potential</b>.' },
-        { k: 'p', x: 'A <b>graded potential</b> is a <b>non-propagating, localised</b> change in membrane potential produced by a stimulus of <b>subthreshold strength</b>.' },
+        { k: 'p', x: '<mark>A <b>graded potential</b> is a <b>non-propagating, localised</b> change in membrane potential produced by a stimulus of <b>subthreshold strength</b>.</mark>' },
         ostx('1223-graded-potentials-02.jpg', 947, 570, 'Graded potentials: depolarising and hyperpolarising changes whose size depends on the stimulus.', 'Notice that the size varies with the stimulus and the change fades away; a depolarising graded potential that reaches threshold (dashed line) triggers an action potential, while a hyperpolarising one moves the membrane away from threshold.'),
         { k: 'table', head: ['Feature', 'Graded potential', 'Action potential'], rows: [
           { c: ['Stimulus', 'Subthreshold', 'At or above <b>threshold</b>'] },
@@ -164,7 +164,7 @@ export const physiologyExcitable: Hb1Lesson = {
       title: 'The action potential',
       kicker: 'The nerve impulse, phase by phase',
       blocks: [
-        { k: 'p', x: 'An <b>action potential (AP)</b> is a <b>self-propagating</b> electrical change produced across the membrane of nerve or muscle cells when they are stimulated above <b>threshold</b>.' },
+        { k: 'p', x: '<mark>An <b>action potential (AP)</b> is a <b>self-propagating</b> electrical change produced across the membrane of nerve or muscle cells when they are stimulated above <b>threshold</b>.</mark>' },
         ostx('1222-action-potential-labels.jpg', 739, 435, 'The action potential: resting potential, threshold, depolarisation, repolarisation and after-hyperpolarisation, with the ion channels behind each.', 'Read the curve with the channels: Na⁺ channels open at threshold (−55 mV) and Na⁺ rushes in to the peak (+40 mV); Na⁺ channels inactivate and slow K⁺ channels let K⁺ out (repolarisation); K⁺ keeps leaving past rest (after-hyperpolarisation).'),
         { k: 'h', x: 'The phases', l: 3 },
         { k: 'step', n: '1', title: 'Latent period', blocks: [{ k: 'p', x: 'An <b>isoelectric interval</b>: the time the stimulus takes to travel from the point of stimulation to the recording electrode.' }] },
@@ -189,7 +189,7 @@ export const physiologyExcitable: Hb1Lesson = {
       title: 'Propagation and conduction speed',
       kicker: 'How the signal travels',
       blocks: [
-        { k: 'p', x: 'Once generated, an AP is <b>conducted along the axon by local current flow</b>. Positive charge inside the active region spreads to the negative adjacent inactive region; this depolarises it to threshold, generating a new AP. The process repeats down the axon, an AP regenerated at each segment of membrane, so the signal arrives at full size however long the axon.' },
+        { k: 'p', x: '<mark>Once generated, an AP is <b>conducted along the axon by local current flow</b>.</mark> Positive charge inside the active region spreads to the negative adjacent inactive region; this depolarises it to threshold, generating a new AP. The process repeats down the axon, an AP regenerated at each segment of membrane, so the signal arrives at full size however long the axon.' },
         { k: 'h', x: 'What sets the speed', l: 3 },
         { k: 'table', head: ['Factor', 'Effect', 'Why'], rows: [
           { c: ['<b>Diameter</b>', 'Larger axon → faster', 'Internal resistance is <b>inversely proportional to cross-sectional area</b>, and ion mobility is high in large axons; in unmyelinated axons velocity is proportional to the <b>square root of the diameter</b>'] },
@@ -209,7 +209,7 @@ export const physiologyExcitable: Hb1Lesson = {
       title: 'Refractory periods and accommodation',
       kicker: 'Limits on firing',
       blocks: [
-        { k: 'p', x: 'The <b>refractory period</b> is the time during an AP when the membrane’s ability to respond to a second stimulus is markedly altered. It <b>limits the number of APs</b> a membrane can fire in a given time and is key to the <b>one-way direction</b> of propagation (the membrane just behind the AP cannot fire again).' },
+        { k: 'p', x: '<mark>The <b>refractory period</b> is the time during an AP when the membrane’s ability to respond to a second stimulus is markedly altered.</mark> It <b>limits the number of APs</b> a membrane can fire in a given time and is key to the <b>one-way direction</b> of propagation (the membrane just behind the AP cannot fire again).' },
         ostx('1221-action-potential.jpg', 686, 435, 'The action potential plotted against time.', 'Mark the two refractory periods on the curve: the absolute one covers the whole spike (Na⁺ channels open or inactivated); the relative one covers the after-hyperpolarisation, when only a stronger than normal stimulus can fire the cell.'),
         { k: 'table', head: ['', 'Absolute refractory period', 'Relative refractory period'], rows: [
           { c: ['Second AP?', '<b>Never</b>, however strong the stimulus', 'Yes, but only with a <b>stronger than threshold</b> stimulus, then progressively weaker ones'] },
@@ -226,7 +226,7 @@ export const physiologyExcitable: Hb1Lesson = {
       title: 'Sensory physiology and sensory receptors',
       kicker: 'How the world becomes signals',
       blocks: [
-        { k: 'p', x: '<b>Sensory physiology</b> is how the body perceives and interacts with stimuli. It has four components:' },
+        { k: 'p', x: '<mark><b>Sensory physiology</b> is how the body perceives and interacts with stimuli.</mark> It has four components:' },
         { k: 'step', n: '1', title: 'Reception', blocks: [{ k: 'p', x: 'The receptor absorbs the energy of a stimulus.' }] },
         { k: 'step', n: '2', title: 'Transduction', blocks: [{ k: 'p', x: 'Stimulus energy is converted into a membrane potential: a <b>receptor potential</b> (or <b>generator potential</b>, which fires an AP).' }] },
         { k: 'step', n: '3', title: 'Transmission', blocks: [{ k: 'p', x: 'Receptor potentials are carried to the CNS as APs.' }] },
@@ -260,7 +260,7 @@ export const physiologyExcitable: Hb1Lesson = {
       kicker: 'Transduction, adaptation and coding',
       blocks: [
         { k: 'p', x: '<b>Sensory transduction</b>: the stimulus opens or closes ion channels in the receptor, changing its membrane potential. This <b>receptor (generator) potential</b> is a <b>graded potential</b>, and it can be depolarising or hyperpolarising. If it reaches threshold, APs are fired in the sensory nerve.' },
-        { k: 'term', name: 'Adequate stimulus', def: 'The type of stimulus a receptor is <b>most sensitive</b> to: light for cones, sound vibration for hair cells.' },
+        { k: 'term', name: 'Adequate stimulus', def: '<mark>The type of stimulus a receptor is <b>most sensitive</b> to: light for cones, sound vibration for hair cells.</mark>' },
         { k: 'term', name: 'Adaptation', def: 'A <b>decrease in responsiveness</b> to a maintained stimulus of constant intensity: AP frequency in the sensory nerve <b>declines with time</b> and the stimulus feels progressively weaker.' },
         { k: 'cards', items: [
           { title: 'Phasic receptors: adapt quickly', blocks: [{ k: 'p', x: 'Touch, odour, temperature, pressure; e.g. the <b>Pacinian corpuscle</b>. You stop feeling your clothes.' }] },

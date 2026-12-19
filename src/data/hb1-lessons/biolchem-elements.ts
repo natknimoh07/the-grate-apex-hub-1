@@ -21,7 +21,7 @@ export const biolchemElements: Hb1Lesson = {
       title: 'Where the elements came from',
       kicker: 'Big Bang, stars, laboratories',
       blocks: [
-        { k: 'p', x: 'All living cells are complex, organised structures built from the elements of nature. A <b>living cell</b> is an active cell with organised structures responsible for its function. An <b>element</b> is a substance whose atoms all have the <b>same number of protons</b> (atomic number). Cells are the building blocks of organisms; in biochemistry, <b>atoms are the building blocks</b>.' },
+        { k: 'p', x: 'All living cells are complex, organised structures built from the elements of nature. A <b>living cell</b> is an active cell with organised structures responsible for its function. <mark>An <b>element</b> is a substance whose atoms all have the <b>same number of protons</b> (atomic number).</mark> Cells are the building blocks of organisms; in biochemistry, <b>atoms are the building blocks</b>.' },
         { k: 'p', x: 'Elements are thought to come from three processes:' },
         { k: 'step', n: '1', title: 'The Big Bang', blocks: [{ k: 'p', x: 'An infinitely hot, dense ball of primordial matter exploded billions of years ago. Only <b>hydrogen and helium</b> formed; there were no stars or light. Gravity pulled the gas clouds together until they collapsed into <b>galaxies</b> of billions of stars.' }] },
         { k: 'step', n: '2', title: 'Fusion in stars (stellar hypothesis)', blocks: [
@@ -38,7 +38,7 @@ export const biolchemElements: Hb1Lesson = {
       title: 'Elements in cells',
       kicker: 'Bulk and trace',
       blocks: [
-        { k: 'p', x: 'About <b>32 elements</b> are recognised as essential to cells. <b>Over 99% of the mass</b> of most cells is made of six <b>major (bulk) elements</b>: <b>C, H, O, N, P and S</b>. <b>Carbon</b> is the most versatile and predominant.' },
+        { k: 'p', x: 'About <b>32 elements</b> are recognised as essential to cells. <mark><b>Over 99% of the mass</b> of most cells is made of six <b>major (bulk) elements</b>: <b>C, H, O, N, P and S</b>.</mark> <b>Carbon</b> is the most versatile and predominant.' },
         { k: 'p', x: '<b>Minor (trace) elements</b>: Na, Mg, Ca, B, V, Mo, Mn, Fe, Co, Ni, Cu, Zn, Si, Se, Cl, Cr and I. The major elements are found in the cell’s <b>organic compounds</b>; the minor ones are mainly in the <b>fluids that bathe the cells</b>.' },
         { k: 'box', title: 'Features of the major elements', tone: 'formula', blocks: [{ k: 'ul', items: ['Mostly <b>p-block</b> elements (H is s-block).', 'Form <b>covalent bonds</b>.', '<b>Non-metals</b>.', '<b>Small</b> atomic size and low atomic number.', '<b>Neither too reactive nor inert</b>.'] }] },
         ostxBio('figure-02-01-04.jpg', 900, 719, 'The periodic table, giving each element’s atomic number and atomic mass.', 'Almost every group has a member in living cells: “chemical democracy”.'),

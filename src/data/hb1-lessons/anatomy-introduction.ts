@@ -25,7 +25,7 @@ export const anatomyIntroduction: Hb1Lesson = {
       title: 'What anatomy is, and how it is divided',
       kicker: 'The map you will use for every other course',
       blocks: [
-        { k: 'term', name: 'Anatomy', def: 'The study of the <b>structure of the body</b> and of the <b>interrelationships</b> of its structures. The word comes from the Greek <i>ana-</i> (“up”) and <i>tomē</i> (“a cutting”): anatomy began as cutting up, i.e. dissection.' },
+        { k: 'term', name: 'Anatomy', def: '<mark>The study of the <b>structure of the body</b> and of the <b>interrelationships</b> of its structures.</mark> The word comes from the Greek <i>ana-</i> (“up”) and <i>tomē</i> (“a cutting”): anatomy began as cutting up, i.e. dissection.' },
         { k: 'p', x: 'Anatomy is the foundation of the pre-clinical sciences. Physiology, pathology, radiology and surgery all describe things by <b>where</b> they are and <b>what they are next to</b>. If you can name a structure, place it precisely and say what lies around it, the clinical years make sense; if you cannot, every examination, X-ray and operation note is a foreign language.' },
         { k: 'ul', items: [
           '<b>Define</b> anatomy, its three divisions and the four ways of studying it.',
@@ -55,7 +55,7 @@ export const anatomyIntroduction: Hb1Lesson = {
       title: 'More branches, surface landmarks and the dissection room',
       kicker: '2025 deck',
       blocks: [
-        { k: 'p', x: 'The word <b>anatomy</b> comes from the Greek <i>anatome</i> (<i>ana</i>, up; <i>tome</i>, a cutting): “a cutting up”, which is dissection. Anatomy is the study of body structures and the relationships among them; physiology is the study of how they work.' },
+        { k: 'p', x: '<mark>The word <b>anatomy</b> comes from the Greek <i>anatome</i> (<i>ana</i>, up; <i>tome</i>, a cutting): “a cutting up”, which is dissection.</mark> Anatomy is the study of body structures and the relationships among them; physiology is the study of how they work.' },
         { k: 'table', head: ['Branch', 'What it studies'], rows: [
           { c: ['<b>Gross (macroscopic)</b>', 'Structures visible to the naked eye; includes regional, systemic and surface anatomy'] },
           { c: ['<b>Microscopic</b>', 'Structures too small to see: <b>cytology</b> (cells) and <b>histology</b> (tissues)'] },
@@ -139,7 +139,7 @@ export const anatomyIntroduction: Hb1Lesson = {
           { c: ['Carpal', 'Wrist', 'Tarsal', 'Ankle'] },
           { c: ['Brachial', 'Arm', 'Cervical', 'Neck'] },
         ] },
-        { k: 'p', x: '<b>Eponyms</b> are structures named after people or legends: <b>Adam’s apple</b> (laryngeal prominence), <b>Eustachian tube</b> (pharyngotympanic tube), <b>Sertoli cells</b> (sustentacular cells of the testis). They are common in clinics, but descriptive names are preferred because they tell you what the structure is.' },
+        { k: 'p', x: '<mark><b>Eponyms</b> are structures named after people or legends: <b>Adam’s apple</b> (laryngeal prominence), <b>Eustachian tube</b> (pharyngotympanic tube), <b>Sertoli cells</b> (sustentacular cells of the testis).</mark> They are common in clinics, but descriptive names are preferred because they tell you what the structure is.' },
         ostx('107-regions-of-human-body.jpg', 1000, 876, 'Regional terms on the body in the anatomical position: (a) anterior view, (b) posterior view.', 'Find axillary, brachial, carpal, crural, gluteal and tarsal: the slide examples.'),
       ],
     },
@@ -202,7 +202,7 @@ export const anatomyIntroduction: Hb1Lesson = {
       title: 'Anatomical position and planes',
       kicker: 'One standard posture, four ways to cut',
       blocks: [
-        { k: 'term', name: 'Anatomical position', def: 'The body standing <b>upright</b> with the <b>head, eyes and toes directed forward</b>; the <b>arms beside the body with the palms facing forward</b>; the <b>lower limbs close together, feet parallel</b>, toes forward.' },
+        { k: 'term', name: 'Anatomical position', def: '<mark>The body standing <b>upright</b> with the <b>head, eyes and toes directed forward</b>; the <b>arms beside the body with the palms facing forward</b>; the <b>lower limbs close together, feet parallel</b>, toes forward.</mark>' },
         { k: 'p', x: 'All descriptions assume this position, whatever the patient is actually doing. A patient lying on the back is still described as if standing: the heart is still “superior” to the stomach. Lying face up is <b>supine</b>; face down is <b>prone</b>.' },
         { k: 'table', head: ['Plane', 'Orientation', 'Divides the body into'], rows: [
           { c: ['<b>Median</b> (midsagittal)', 'Vertical, longitudinal, through the midline', '<b>Equal left and right halves</b>'] },
@@ -219,7 +219,7 @@ export const anatomyIntroduction: Hb1Lesson = {
       title: 'Terms of relationship, comparison and laterality',
       kicker: 'Saying exactly where something is',
       blocks: [
-        { k: 'p', x: 'These terms come in opposite pairs and always describe one structure <b>relative to another</b>, in the anatomical position.' },
+        { k: 'p', x: '<mark>These terms come in opposite pairs and always describe one structure <b>relative to another</b>, in the anatomical position.</mark>' },
         { k: 'table', head: ['Pair', 'Meaning', 'Example'], rows: [
           { c: ['<b>Superior (cranial)</b> / <b>Inferior (caudal)</b>', 'Towards the head / towards the feet (tail)', 'The heart is superior to the diaphragm'] },
           { c: ['<b>Anterior (ventral)</b> / <b>Posterior (dorsal)</b>', 'Towards the front / towards the back', 'The sternum is anterior to the heart'] },
@@ -274,7 +274,7 @@ export const anatomyIntroduction: Hb1Lesson = {
           { c: ['', 'Abdominopelvic cavity (abdominal + pelvic)', '<b>Peritoneum</b> (serous)', 'Digestive organs, spleen, kidneys; rectum, bladder and reproductive organs'] },
         ] },
         ostx('110-dorsal-ventral-body-cavities.jpg', 1000, 579, 'The dorsal cavity (cranial and spinal) and the ventral cavity (thoracic and abdominopelvic) with their subdivisions.', 'The diaphragm separates the thoracic from the abdominopelvic cavity.'),
-        { k: 'term', name: 'Serous membrane', def: 'A thin, two-layered membrane lining the ventral cavities: the <b>parietal</b> layer lines the wall, the <b>visceral</b> layer covers the organ, and a film of <b>serous fluid</b> between them lets the organ move without friction.' },
+        { k: 'term', name: 'Serous membrane', def: '<mark>A thin, two-layered membrane lining the ventral cavities: the <b>parietal</b> layer lines the wall, the <b>visceral</b> layer covers the organ, and a film of <b>serous fluid</b> between them lets the organ move without friction.</mark>' },
         ostx('112-serous-membrane-new.jpg', 883, 433, 'The serous pericardium wraps the heart like a fist pushed into an under-inflated balloon.', 'Parietal layer outside, visceral layer on the organ, fluid-filled space between.'),
         { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The kidneys lie <b>behind</b> the peritoneum (they are <b>retroperitoneal</b>), so they are in the abdominal cavity but not inside the peritoneal sac. The slide lists them with the abdominopelvic contents, which is correct.' }] },
       ],
@@ -284,7 +284,7 @@ export const anatomyIntroduction: Hb1Lesson = {
       title: 'Abdominal quadrants and the nine regions',
       kicker: 'A grid for pain, masses and organs',
       blocks: [
-        { k: 'p', x: 'Four quadrants and nine regions are clinically important for describing the <b>position of a mass</b>, <b>localising a patient’s pain</b> and stating where the abdominal viscera lie.' },
+        { k: 'p', x: '<mark>Four quadrants and nine regions are clinically important for describing the <b>position of a mass</b>, <b>localising a patient’s pain</b> and stating where the abdominal viscera lie.</mark>' },
         { k: 'cards', items: [
           { title: 'Four quadrants', blocks: [
             { k: 'p', x: 'Formed by the <b>median</b> plane and the <b>transumbilical</b> plane (through the umbilicus).' },
@@ -339,7 +339,7 @@ export const anatomyIntroduction: Hb1Lesson = {
       title: 'Medical imaging: a brief overview',
       kicker: 'Seeing anatomy in the living patient',
       blocks: [
-        { k: 'p', x: '<b>Radiological anatomy</b> studies the structure and function of the body using medical imaging. Each technique makes its picture from beams of energy that have <b>passed through, reflected off or been generated by</b> the body’s tissues.' },
+        { k: 'p', x: '<mark><b>Radiological anatomy</b> studies the structure and function of the body using medical imaging.</mark> Each technique makes its picture from beams of energy that have <b>passed through, reflected off or been generated by</b> the body’s tissues.' },
         { k: 'table', head: ['Technique', 'Energy used', 'Key points'], rows: [
           { c: ['<b>Plain radiography (X-ray)</b>', '<b>Ionising</b> X-rays passing through the body', 'Dense structures absorb more X-rays and look <b>white/light</b>. Absorption order: <b>air → fat → fluid → soft tissue → bone → metal</b>. <b>Barium</b> and <b>iodine</b> contrast agents show hollow (luminal) and vascular organs such as the gut.'] },
           { c: ['<b>Computed tomography (CT)</b>', 'X-rays, with the <b>tube and detector rotating</b> around the body', 'A computer compares many overlapping absorptions to find the radiodensity of each volume element, giving images in <b>transverse section</b>.'] },
@@ -377,7 +377,7 @@ export const anatomyIntroduction: Hb1Lesson = {
           { c: ['<b>Radionuclide scan, SPECT</b>', 'An intravenous radionuclide is detected by a gamma camera to show organ activity (e.g. tumours, heart scars); <b>SPECT</b> is especially used for brain, heart, lungs and liver.'] },
           { c: ['<b>Angiography, DSA</b>', 'Vessel pictures for aneurysms, atherosclerosis and bleeding. <b>Digital subtraction</b> takes images before and after dye and subtracts what is common, leaving only the dye-filled vessels.'] },
         ] },
-        { k: 'p', x: 'Radiation dose is measured in <b>millisieverts (mSv)</b>. About 100 mSv in a year raises the risk of cancer, and about 5% of people receiving 1000 mSv over a lifetime could develop a fatal cancer later.' },
+        { k: 'p', x: '<mark>Radiation dose is measured in <b>millisieverts (mSv)</b>.</mark> About 100 mSv in a year raises the risk of cancer, and about 5% of people receiving 1000 mSv over a lifetime could develop a fatal cancer later.' },
         { k: 'p', x: '<b>Contrast media</b> improve contrast: <b>iodine</b> and <b>barium sulphate</b> for X-rays, <b>gadolinium</b> for MRI, <b>microbubbles</b> for ultrasound (echocardiograms); given by injection, mouth or rectum. Reactions include rash, redness and swelling, sometimes with nausea, vomiting and dizziness.' },
         { k: 'ul', items: [
           '<b>Endoscopy</b>: a lighted instrument with lenses passed through natural openings (mouth, anus) — colonoscopy, colposcopy, gastroscopy, hysteroscopy.',

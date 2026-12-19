@@ -22,7 +22,7 @@ export const algebraDiffApps: Hb1Lesson = {
       title: 'Gradients, tangents and normals',
       kicker: 'Substitute the point into dy/dx',
       blocks: [
-        { k: 'p', x: 'dy/dx is the <b>gradient function</b>; putting in the point P(a, b) gives the gradient of the curve, which is the gradient m of the <b>tangent</b> there. The tangent is <b>y − b = m(x − a)</b>. The <b>normal</b> is perpendicular to the tangent at P, so its gradient is <b>−1/m</b> (m₁m₂ = −1).' },
+        { k: 'p', x: '<mark>dy/dx is the <b>gradient function</b>; putting in the point P(a, b) gives the gradient of the curve, which is the gradient m of the <b>tangent</b> there.</mark> The tangent is <b>y − b = m(x − a)</b>. The <b>normal</b> is perpendicular to the tangent at P, so its gradient is <b>−1/m</b> (m₁m₂ = −1).' },
         { k: 'step', n: '1', title: 'Gradients at a point', blocks: [{ k: 'ul', items: [
           '(x² + 3)² at x = ½ (as read): 4x(x² + 3) = 2(3.25) = <b>6.5</b>. (x − 3)(x² + 2) at 1: 3x² − 6x + 2 = <b>−1</b>.',
           'x² + y² = 9 at x = 1: y = ±2√2, y′ = −x/y = <b>∓√2/4</b>. x² − 3 at 1: <b>2</b>. 3x² − 2 at 3: <b>18</b>. √x at 2: 1/(2√2) = <b>√2/4</b>. (x − 3)(x + 4) at −1: 2x + 1 = <b>−1</b>. 1/x at 3: <b>−1/9</b>.',
@@ -50,7 +50,7 @@ export const algebraDiffApps: Hb1Lesson = {
       title: 'Rates of change and small changes',
       kicker: 'Connected rates by the chain rule',
       blocks: [
-        { k: 'p', x: 'dy/dx is the rate of change of y with x: <b>positive when y increases</b>, negative when it decreases. By convention rates of change are with respect to <b>time</b>. Connected rates use the chain rule: <b>dV/dt = (dV/dr)(dr/dt)</b>. Sphere: V = (4/3)πr³, S = 4πr²; cube of side s: V = s³.' },
+        { k: 'p', x: '<mark>dy/dx is the rate of change of y with x: <b>positive when y increases</b>, negative when it decreases.</mark> By convention rates of change are with respect to <b>time</b>. Connected rates use the chain rule: <b>dV/dt = (dV/dr)(dr/dt)</b>. Sphere: V = (4/3)πr³, S = 4πr²; cube of side s: V = s³.' },
         { k: 'step', n: '4', title: 'Rates, worked', blocks: [{ k: 'ul', items: [
           'Ink blot A = πr² at r = 2: dA/dr = 2πr = <b>4π cm² per cm</b>.',
           'Balloon, dV/dt = 15 cm³/s at r = 10: dr/dt = 15/(4π × 100) = 3/(80π) ≈ <b>0.012 cm/s</b>.',
@@ -76,7 +76,7 @@ export const algebraDiffApps: Hb1Lesson = {
       title: 'Stationary points, maxima and minima',
       kicker: 'Where the tangent is flat',
       blocks: [
-        { k: 'p', x: 'A <b>stationary (turning) point</b> has dy/dx = 0; the tangent is parallel to the x-axis and the y-value is the <b>stationary value</b>. Procedure: find dy/dx and d²y/dx²; solve dy/dx = 0; substitute x into y for the point; then <b>d²y/dx² &lt; 0 → maximum, &gt; 0 → minimum</b>. If d²y/dx² = 0, test further (it may be a point of inflection, e.g. y = x³ at 0).' },
+        { k: 'p', x: '<mark>A <b>stationary (turning) point</b> has dy/dx = 0; the tangent is parallel to the x-axis and the y-value is the <b>stationary value</b>.</mark> Procedure: find dy/dx and d²y/dx²; solve dy/dx = 0; substitute x into y for the point; then <b>d²y/dx² &lt; 0 → maximum, &gt; 0 → minimum</b>. If d²y/dx² = 0, test further (it may be a point of inflection, e.g. y = x³ at 0).' },
         { k: 'step', n: '6', title: 'Worked', blocks: [{ k: 'ul', items: [
           'f = x³ − 6x² − 15x − 1: f′ = 3x² − 12x − 15; gradient at x = 1 is −24; f′ = 0 at x = −1 and 5; f″ = 6x − 12: <b>maximum (−1, 7)</b>, <b>minimum (5, −101)</b>.',
           'y = x² − 3x + 5: minimum at <b>(3/2, 11/4)</b>.',
@@ -104,7 +104,7 @@ export const algebraDiffApps: Hb1Lesson = {
       title: 'Increasing, decreasing and curve sketching',
       kicker: 'The sign of dy/dx',
       blocks: [
-        { k: 'p', x: 'dy/dx &gt; 0: the function is <b>increasing</b>; dy/dx &lt; 0: <b>decreasing</b>. Find where the derivative is positive or negative from its factors.' },
+        { k: 'p', x: '<mark>dy/dx &gt; 0: the function is <b>increasing</b>; dy/dx &lt; 0: <b>decreasing</b>.</mark> Find where the derivative is positive or negative from its factors.' },
         { k: 'step', n: '8', title: 'Worked', blocks: [{ k: 'ul', items: [
           'x² − 2x − 5: increasing for <b>x &gt; 1</b>.',
           '2x³ + 3x² − 12x + 5: 6(x + 2)(x − 1) &gt; 0 for <b>x &lt; −2 or x &gt; 1</b>.',
@@ -112,7 +112,7 @@ export const algebraDiffApps: Hb1Lesson = {
           'x³ + x² − 5x − 5: (3x + 5)(x − 1): increasing for x &lt; −5/3 or x &gt; 1, <b>decreasing for −5/3 &lt; x &lt; 1</b>.',
           'x³ − 12x + 5: increasing for <b>x &lt; −2 or x &gt; 2</b>, decreasing for −2 &lt; x &lt; 2.',
         ] }] },
-        { k: 'box', title: 'Curve sketching steps', tone: 'formula', blocks: [{ k: 'ul', items: ['Intercepts: y = 0 for the x-axis, x = 0 for the y-axis.', 'Turning points: dy/dx = 0, then the y-values.', 'Nature: d²y/dx² &gt; 0 minimum, &lt; 0 maximum, = 0 possible inflection.', 'Join them smoothly, respecting the end behaviour (a cubic with a positive x³ term starts low and ends high).'] }] },
+        { k: 'box', title: 'Curve sketching steps', tone: 'formula', blocks: [{ k: 'ul', ol: 1, items: ['Intercepts: y = 0 for the x-axis, x = 0 for the y-axis.', 'Turning points: dy/dx = 0, then the y-values.', 'Nature: d²y/dx² &gt; 0 minimum, &lt; 0 maximum, = 0 possible inflection.', 'Join them smoothly, respecting the end behaviour (a cubic with a positive x³ term starts low and ends high).'] }] },
         { k: 'step', n: '9', title: 'Sketches, worked', blocks: [{ k: 'ul', items: [
           'y = x³ − 7x² + 15x − 9 = (x − 1)(x − 3)²: cuts at x = 1, <b>touches</b> at x = 3, y-intercept −9; y′ = (3x − 5)(x − 3): <b>maximum (5/3, 32/27)</b>, <b>minimum (3, 0)</b>.',
           'y = x(x² − 16): roots 0, ±4; turning at x = ±4/√3 ≈ ±2.31: maximum ≈ (−2.31, 24.6), minimum ≈ (2.31, −24.6).',

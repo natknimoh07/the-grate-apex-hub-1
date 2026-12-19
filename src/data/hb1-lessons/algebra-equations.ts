@@ -24,7 +24,7 @@ export const algebraEquations: Hb1Lesson = {
       blocks: [
         { k: 'term', name: 'Algebraic equation', def: 'A statement that two algebraic expressions are <b>equal</b> (expression 1 = expression 2), where one or both contain variables, numbers and operations (+, −, ×, ÷, powers). Examples: 3x − 2 = 7; x² − 4 = 0; ax³ + bx² + cx + d = 0.' },
         { k: 'term', name: 'Domain of a variable', def: 'The set of values the variable may take for the equation or expression to <b>make sense</b> (be defined). For 2x − 4 = 0 the domain is <b>R</b>. For 1/x = 2/(x − 3) it is <b>R except 0 and 3</b>, because each value makes a denominator zero.' },
-        { k: 'p', x: 'The <b>solution set</b> is the set of values that satisfy the equation; each member is a <b>solution</b> or <b>root</b>. A root must lie in the domain: solving 1/x = 2/(x − 3) gives x − 3 = 2x, so x = −3, which is allowed.' },
+        { k: 'p', x: '<mark>The <b>solution set</b> is the set of values that satisfy the equation; each member is a <b>solution</b> or <b>root</b>.</mark> A root must lie in the domain: solving 1/x = 2/(x − 3) gives x − 3 = 2x, so x = −3, which is allowed.' },
         { k: 'p', x: 'Types met in this course: <b>linear</b>, <b>quadratic</b>, <b>cubic</b> and, in general, <b>polynomial</b> equations.' },
       ],
     },
@@ -33,7 +33,7 @@ export const algebraEquations: Hb1Lesson = {
       title: 'Linear equations and simultaneous equations',
       kicker: 'Highest power 1: a straight line',
       blocks: [
-        { k: 'p', x: 'A <b>linear (first-degree) equation in one variable</b> can be written <b>ax + b = 0, a ≠ 0</b> (5x − 9 = 0 gives x = 9/5). In two variables the standard form is <b>ax + by = c</b> (a, b the coefficients, c the constant term); its graph is a <b>straight line</b>, and each solution is an <b>ordered pair</b> (x, y), a point on that line.' },
+        { k: 'p', x: '<mark>A <b>linear (first-degree) equation in one variable</b> can be written <b>ax + b = 0, a ≠ 0</b> (5x − 9 = 0 gives x = 9/5).</mark> In two variables the standard form is <b>ax + by = c</b> (a, b the coefficients, c the constant term); its graph is a <b>straight line</b>, and each solution is an <b>ordered pair</b> (x, y), a point on that line.' },
         { k: 'table', head: ['Method', 'How it works'], rows: [
           { c: ['<b>Substitution</b>', 'Make one variable the subject of one equation and substitute it into the other'] },
           { c: ['<b>Elimination</b>', 'Add or subtract the equations (after scaling if needed) so one variable cancels'] },
@@ -110,7 +110,7 @@ export const algebraEquations: Hb1Lesson = {
           { c: ['x⁵ − x⁴ + x³ − 10', 'Fifth'] },
         ] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The slide writes P(x) = Σ<sub>k=1</sub><sup>n</sup> aₖxᵏ. Starting at k = 1 leaves out the constant term; it should start at <b>k = 0</b>.' }] },
-        { k: 'term', name: 'Zero of P(x)', def: 'a is a zero of P(x) (a root of P(x) = 0) if <b>P(a) = 0</b>; then <b>(x − a) is a factor</b>. If P(−a) = 0, then (x + a) is a factor. This is the <b>factor theorem</b>.' },
+        { k: 'term', name: 'Zero of P(x)', def: '<mark>a is a zero of P(x) (a root of P(x) = 0) if <b>P(a) = 0</b>; then <b>(x − a) is a factor</b>.</mark> If P(−a) = 0, then (x + a) is a factor. This is the <b>factor theorem</b>.' },
         { k: 'box', title: 'Strictly speaking: the remainder theorem', tone: 'gold', blocks: [{ k: 'p', x: 'Dividing P(x) by (x − a) leaves remainder <b>P(a)</b>; by (ax − b) it leaves <b>P(b/a)</b>. So 4x³ − 3x + 5 ÷ (2x − 3) leaves 4(27/8) − 9/2 + 5 = 14, without dividing. The factor theorem is the case remainder = 0.' }] },
         { k: 'p', x: '<b>Long division</b>: write dividend and divisor in <b>descending powers</b>, inserting <b>0</b> for every missing power, then divide the leading terms, multiply back, subtract and bring down, as in number long division.' },
         { k: 'p', x: '<b>Synthetic division</b> by x − a: list the coefficients (zeros for missing powers); solve x − a = 0 for a; bring down the first coefficient; multiply by a and add to the next; repeat to the constant. The last number is the <b>remainder</b>; the others are the <b>quotient’s coefficients</b>, one degree lower. For a divisor like 2x − 3, use a = 3/2 and then <b>halve</b> the quotient.' },
@@ -127,7 +127,7 @@ export const algebraEquations: Hb1Lesson = {
       title: 'Cubic equations',
       kicker: 'Up to three roots',
       blocks: [
-        { k: 'p', x: 'A <b>cubic equation</b> is ax³ + bx² + cx + d = 0, a ≠ 0. It has <b>three roots</b> (real or complex; at least one is real). Methods: factorising, graphing, or formulas such as <b>Cardano’s formula</b>.' },
+        { k: 'p', x: '<mark>A <b>cubic equation</b> is ax³ + bx² + cx + d = 0, a ≠ 0.</mark> It has <b>three roots</b> (real or complex; at least one is real). Methods: factorising, graphing, or formulas such as <b>Cardano’s formula</b>.' },
         { k: 'step', n: '8', title: 'By grouping: x³ − 4x² − 9x + 36 = 0', blocks: [{ k: 'p', x: 'x²(x − 4) − 9(x − 4) = 0 → (x² − 9)(x − 4) = 0 → (x + 3)(x − 3)(x − 4) = 0: <b>x = −3, 3, 4</b>.' }] },
         { k: 'step', n: '9', title: 'By the factor theorem: x³ − 7x − 6 = 0', blocks: [{ k: 'p', x: 'No common factors to group, so guess and check: x = −1 gives −1 + 7 − 6 = 0, so <b>(x + 1)</b> is a factor. Dividing: (x + 1)(x² − x − 6) = (x + 1)(x − 3)(x + 2): <b>x = −2, −1, 3</b>.' }] },
         { k: 'box', title: 'Strictly speaking: where to guess', tone: 'gold', blocks: [{ k: 'p', x: 'The <b>rational-root test</b>: any rational root p/q has p dividing the constant term and q dividing the leading coefficient. For x³ − 7x − 6, try only ±1, ±2, ±3, ±6. Quick checks: if the coefficients add to 0, x = 1 is a root; if the alternating sum is 0, x = −1 is.' }] },

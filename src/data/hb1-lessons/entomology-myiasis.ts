@@ -39,7 +39,7 @@ export const entomologyMyiasis: Hb1Lesson = {
       title: 'What myiasis is and how it is classified',
       kicker: 'Fly maggots in living tissue',
       blocks: [
-        { k: 'term', name: 'Myiasis', def: 'Infestation of the organs and tissues of a living person or animal by the <b>larvae (maggots) of Diptera</b>, which for a time feed on the host’s living, necrotic or dead tissue, its body fluids, or the food it has swallowed. It may be <b>harmless and silent</b> or cause <b>violent pain and even death</b>.' },
+        { k: 'term', name: 'Myiasis', def: 'Infestation of the organs and tissues of a living person or animal by the <b>larvae (maggots) of Diptera</b>, which for a time feed on the host’s living, necrotic or dead tissue, its body fluids, or the food it has swallowed. <mark>It may be <b>harmless and silent</b> or cause <b>violent pain and even death</b>.</mark>' },
         { k: 'cards', items: [
           { title: '1. By site (anatomical)', blocks: [{ k: 'ul', items: ['Gastric, intestinal or <b>enteric</b>', '<b>Auricular</b> (ear)', '<b>Ophthalmic</b> (eye)', 'Dermal, subdermal or <b>cutaneous</b> (e.g. scalp)', '<b>Urinary / urogenital</b>', '<b>Nasopharyngeal</b>'] }] },
           { title: '2. By the fly’s habits', blocks: [{ k: 'ul', items: ['<b>Specific (obligatory)</b>: the larva can only develop on a living host (screw-worms, tumbu fly, bot flies).', '<b>Semi-specific (facultative)</b>: normally free-living in carrion but can become parasitic (green and blue bottles, flesh flies).', '<b>Accidental (pseudo-myiasis)</b>: eggs laid on food are <b>swallowed by chance</b>; the maggots usually cannot develop in the gut, but symptoms can be severe.'] }] },
@@ -62,7 +62,7 @@ export const entomologyMyiasis: Hb1Lesson = {
         { k: 'step', n: '1', title: 'Eggs', blocks: [{ k: 'p', x: 'Laid singly, in batches of about 50 (up to 300 in all), on <b>dry sandy floors of mud (adobe) huts</b>; hatch in 1–3 days.' }] },
         { k: 'step', n: '2', title: 'Larvae', blocks: [{ k: 'p', x: 'Hide in <b>floor cracks</b> by day. At <b>night</b> they cut the skin of people sleeping on the floor with strong <b>mouth hooks</b> and suck blood for 15–20 minutes, 4–5 times a week, then drop off. 3 instars over 3 weeks to 3 months.' }] },
         { k: 'step', n: '3', title: 'Pupa', blocks: [{ k: 'p', x: 'In cracks, in a puparium; adults emerge in 9–16 days.' }] },
-        { k: 'p', x: '<b>Importance</b>: no disease is transmitted, but bites are <b>painful and burning</b>, leave scars, and repeated night bites <b>disturb sleep</b>. Sleeping off the floor (on a raised bed) prevents it.' },
+        { k: 'p', x: '<mark><b>Importance</b>: no disease is transmitted, but bites are <b>painful and burning</b>, leave scars, and repeated night bites <b>disturb sleep</b>.</mark> Sleeping off the floor (on a raised bed) prevents it.' },
       ],
     },
     {
@@ -70,7 +70,7 @@ export const entomologyMyiasis: Hb1Lesson = {
       title: 'Traumatic (wound) myiasis',
       kicker: 'Blowflies and screw-worms',
       blocks: [
-        { k: 'p', x: 'Flies that normally breed in carrion are drawn by the <b>smell of wounds</b>. Most are <b>Calliphoridae</b>, the metallic blowflies.' },
+        { k: 'p', x: '<mark>Flies that normally breed in carrion are drawn by the <b>smell of wounds</b>.</mark> Most are <b>Calliphoridae</b>, the metallic blowflies.' },
         { k: 'h', x: 'Facultative: green and blue bottles', l: 3 },
         { k: 'table', head: ['Fly', 'Features'], rows: [
           { c: ['<b>Green bottles</b> (Lucilia sericata, L. cuprina)', 'Worldwide; <b>metallic green or coppery green</b>; about 10 mm; important parasites of <b>sheep</b> (fly strike)'] },
@@ -98,7 +98,7 @@ export const entomologyMyiasis: Hb1Lesson = {
       kicker: 'Boil-like lesions',
       blocks: [
         { k: 'h', x: 'The tumbu fly (Cordylobia anthropophaga)', l: 3 },
-        { k: 'p', x: 'Also called the mango fly or a yellow bottle fly: a <b>non-metallic calliphorid</b> found <b>only in Africa</b> and the commonest cause of skin myiasis in tropical Africa.' },
+        { k: 'p', x: '<mark>Also called the mango fly or a yellow bottle fly: a <b>non-metallic calliphorid</b> found <b>only in Africa</b> and the commonest cause of skin myiasis in tropical Africa.</mark>' },
         { k: 'table', head: ['Stage', 'Features'], rows: [
           { c: ['Adult', 'Large (9–12 mm), dull <b>yellow-brown</b>, 2 dark grey poorly defined thoracic stripes, 4 visible abdominal segments of equal length, slightly brownish wings'] },
           { c: ['Eggs', '200–300, white, <b>banana-shaped</b>, on dry soil or sand (and clothes drying on the ground) <b>contaminated with urine or faeces</b>; hatch in 1–2 days'] },
@@ -137,7 +137,7 @@ export const entomologyMyiasis: Hb1Lesson = {
       title: 'Mechanical and biological vectors',
       kicker: 'From the SMS 164 vectors deck',
       blocks: [
-        { k: 'p', x: 'A vector can pass on a pathogen in two ways. In <b>mechanical transmission</b> the pathogen is simply carried <b>on</b> the vector to the next host; the vector is usually not harmed by it. In <b>biological transmission</b> the pathogen uses the vector’s resources to <b>multiply and develop within</b> it before it is passed on (mosquitoes, black flies, tsetse). Insects are the main group of vectors.' },
+        { k: 'p', x: 'A vector can pass on a pathogen in two ways. <mark>In <b>mechanical transmission</b> the pathogen is simply carried <b>on</b> the vector to the next host; the vector is usually not harmed by it.</mark> In <b>biological transmission</b> the pathogen uses the vector’s resources to <b>multiply and develop within</b> it before it is passed on (mosquitoes, black flies, tsetse). Insects are the main group of vectors.' },
         { k: 'table', head: ['Mechanical vector', 'Appearance and habitat', 'How it transmits', 'Diseases', 'Control'], rows: [
           { c: ['<b>Housefly</b>', 'Winged, 6 legs; near decaying protein, rubbish and faeces', 'Contact with its body or <b>spongy mouthparts</b>', '<b>Typhoid fever, cholera, hepatitis</b>', 'Netting, clean surroundings, chemicals'] },
           { c: ['<b>Fleas</b>', 'Wingless crawling ectoparasites of mammals, 1.5–3.3 mm', 'Biting and blood-sucking', 'Bite dermatitis, rickettsial infection, typhus', 'Removal from the skin, chemicals'] },

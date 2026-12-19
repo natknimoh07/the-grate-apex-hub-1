@@ -89,7 +89,7 @@ export const algebraSequences: Hb1Lesson = {
       title: 'Sum to infinity, and applications',
       kicker: 'When the terms shrink to nothing',
       blocks: [
-        { k: 'p', x: 'For |r| &lt; 1, Sₙ = a/(1 − r) − arⁿ/(1 − r). As n → ∞, rⁿ → 0, so the second part vanishes: <b>S∞ = a/(1 − r)</b>. If |r| ≥ 1 the series has <b>no</b> sum to infinity (it diverges).' },
+        { k: 'p', x: 'For |r| &lt; 1, Sₙ = a/(1 − r) − arⁿ/(1 − r). <mark>As n → ∞, rⁿ → 0, so the second part vanishes: <b>S∞ = a/(1 − r)</b>.</mark> If |r| ≥ 1 the series has <b>no</b> sum to infinity (it diverges).' },
         { k: 'step', n: '6', title: 'Worked', blocks: [{ k: 'ul', items: [
           '7/10 + 7/100 + 7/1000 + …: a = 7/10, r = 1/10, S∞ = (7/10)/(9/10) = <b>7/9</b> (so 0.777… = 7/9).',
           '1 + ⅓ + 1/9 + 1/27 + …: S∞ = 1/(2/3) = <b>3/2</b>.',

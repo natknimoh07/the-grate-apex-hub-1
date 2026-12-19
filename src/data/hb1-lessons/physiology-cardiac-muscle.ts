@@ -23,7 +23,7 @@ export const physiologyCardiacMuscle: Hb1Lesson = {
       title: 'Cardiac muscle structure',
       kicker: 'The muscle that never rests',
       blocks: [
-        { k: 'p', x: '<b>Cardiac muscle</b> is the <b>involuntary striated</b> muscle of the heart. Its job is to <b>pump blood</b> through the circulation, about 100 000 times a day, without ever resting long enough to fatigue.' },
+        { k: 'p', x: '<mark><b>Cardiac muscle</b> is the <b>involuntary striated</b> muscle of the heart.</mark> Its job is to <b>pump blood</b> through the circulation, about 100 000 times a day, without ever resting long enough to fatigue.' },
         { k: 'ul', items: [
           '<b>Describe</b> how cardiac muscle differs in structure from skeletal muscle.',
           '<b>Explain</b> the phases of the non-pacemaker and pacemaker action potentials.',
@@ -53,7 +53,7 @@ export const physiologyCardiacMuscle: Hb1Lesson = {
       title: 'The non-pacemaker (fast response) action potential',
       kicker: 'Ventricular and atrial muscle',
       blocks: [
-        { k: 'p', x: 'The RMP of an individual cardiac muscle cell is about <b>−90 mV</b>. Stimulation sets off a sequence of ion movements in and out that together make the action potential. There are two types of cardiac AP: <b>non-pacemaker (“fast response”)</b> and <b>pacemaker (“slow response”)</b>.' },
+        { k: 'p', x: '<mark>The RMP of an individual cardiac muscle cell is about <b>−90 mV</b>.</mark> Stimulation sets off a sequence of ion movements in and out that together make the action potential. There are two types of cardiac AP: <b>non-pacemaker (“fast response”)</b> and <b>pacemaker (“slow response”)</b>.' },
         ostx('2026-action-potential-heart-contraction.jpg', 1000, 1104, 'The ventricular muscle action potential with its long plateau, compared with skeletal muscle, and the long refractory period.', 'Look at the plateau: the cardiac AP stays depolarised for about 200–300 ms, far longer than a skeletal muscle AP. Compare the refractory period with the contraction below it: the heart cannot be re-excited until it has nearly relaxed.'),
         { k: 'p', x: 'The slides say “4 phases” but number them <b>0 to 4</b>: five phases in all.' },
         { k: 'step', n: '0', title: 'Rapid depolarisation', blocks: [{ k: 'p', x: '<b>Fast Na<sup>+</sup> channels</b> open: Na<sup>+</sup> conductance (g<sub>Na</sub>) rises sharply and Na<sup>+</sup> rushes in (I<sub>Na</sub>). At the same time g<sub>K</sub> and the outward K<sup>+</sup> currents fall as K<sup>+</sup> channels close. Together these move the membrane away from E<sub>K</sub> toward <b>E<sub>Na</sub></b>.' }] },
@@ -71,7 +71,7 @@ export const physiologyCardiacMuscle: Hb1Lesson = {
       title: 'Pacemaker tissue and the pacemaker potential',
       kicker: 'The heart’s own rhythm',
       blocks: [
-        { k: 'p', x: '<b>Pacemaker tissues</b> govern the rhythm of the heart. Their cells have <b>no true resting potential</b>; they show <b>automaticity</b>, generating regular, spontaneous action potentials. They make up the <b>conduction system</b> of the heart:' },
+        { k: 'p', x: '<mark><b>Pacemaker tissues</b> govern the rhythm of the heart.</mark> Their cells have <b>no true resting potential</b>; they show <b>automaticity</b>, generating regular, spontaneous action potentials. They make up the <b>conduction system</b> of the heart:' },
         ostx('2018-conduction-system-of-heart.jpg', 1000, 670, 'The conducting system of the heart: SA node, internodal pathways, AV node, bundle of His, bundle branches and Purkinje fibres.', 'Trace the route an impulse takes: SA node in the right atrium → internodal pathways → AV node (where it is delayed) → bundle of His → right and left bundle branches → Purkinje fibres in the ventricular walls.'),
         { k: 'ul', items: [
           'Sinoatrial (<b>SA</b>) node, where the rhythm normally starts in the human heart.',
@@ -106,7 +106,7 @@ export const physiologyCardiacMuscle: Hb1Lesson = {
       title: 'Regulating the pacemaker',
       kicker: 'Sympathetic speeds, vagus slows',
       blocks: [
-        { k: 'p', x: 'The SA node fires on its own, but the <b>autonomic nervous system changes its rate</b>. Both divisions work mainly by changing the <b>slope of phase 4</b>, the time taken to drift up to threshold.' },
+        { k: 'p', x: '<mark>The SA node fires on its own, but the <b>autonomic nervous system changes its rate</b>.</mark> Both divisions work mainly by changing the <b>slope of phase 4</b>, the time taken to drift up to threshold.' },
         ostx('2032-automatic-innervation.jpg', 1000, 1866, 'Autonomic innervation of the heart: sympathetic cardiac nerves from the cardioaccelerator centre and the vagus nerve from the cardioinhibitory centre.', 'Two centres in the medulla pull in opposite directions: the cardioaccelerator centre sends sympathetic fibres to the SA and AV nodes and the ventricles; the cardioinhibitory centre sends vagal (parasympathetic) fibres mainly to the SA and AV nodes.'),
         { k: 'table', head: ['', 'Sympathetic', 'Parasympathetic (vagal)'], rows: [
           { c: ['Transmitter', '<b>Noradrenaline</b>', '<b>Acetylcholine</b>'] },
@@ -138,7 +138,7 @@ export const physiologyCardiacMuscle: Hb1Lesson = {
           '<b>Digitalis</b> (a Na<sup>+</sup> pump inhibitor) <b>increases contractility</b> by causing <b>cytosolic Ca<sup>2+</sup> to accumulate</b>: with the pump blocked, Na<sup>+</sup> builds up inside, so the Na<sup>+</sup>/Ca<sup>2+</sup> exchanger removes less Ca<sup>2+</sup>.',
         ] },
         { k: 'h', x: 'Relaxation', l: 3 },
-        { k: 'p', x: 'Ca<sup>2+</sup> is removed by being pumped <b>back into the SR by a Ca<sup>2+</sup>-ATPase</b>, and <b>out to the ECF</b> by a <b>Na<sup>+</sup>/Ca<sup>2+</sup> antiport</b> and a <b>sarcolemmal Ca<sup>2+</sup>-ATPase</b>.' },
+        { k: 'p', x: '<mark>Ca<sup>2+</sup> is removed by being pumped <b>back into the SR by a Ca<sup>2+</sup>-ATPase</b>, and <b>out to the ECF</b> by a <b>Na<sup>+</sup>/Ca<sup>2+</sup> antiport</b> and a <b>sarcolemmal Ca<sup>2+</sup>-ATPase</b>.</mark>' },
       ],
     },
     {
@@ -146,7 +146,7 @@ export const physiologyCardiacMuscle: Hb1Lesson = {
       title: 'Mechanical properties and Frank–Starling',
       kicker: 'Why the heart cannot be tetanised',
       blocks: [
-        { k: 'p', x: 'The cardiac <b>twitch lasts almost as long as the action potential</b>, and the <b>refractory period extends beyond the end of the AP</b>. So by the time the muscle can be excited again it has already relaxed: <b>it cannot readily be tetanised</b>. That matters, because a heart in tetany could not fill and empty, so it could not pump.' },
+        { k: 'p', x: '<mark>The cardiac <b>twitch lasts almost as long as the action potential</b>, and the <b>refractory period extends beyond the end of the AP</b>.</mark> So by the time the muscle can be excited again it has already relaxed: <b>it cannot readily be tetanised</b>. That matters, because a heart in tetany could not fill and empty, so it could not pump.' },
         { k: 'h', x: 'The length–tension relationship', l: 3 },
         { k: 'p', x: 'Length is a major determinant of how cardiac muscle develops force. Within limits, a greater <b>length (preload)</b> increases <b>active tension</b> and the <b>rate</b> at which it develops. Unlike skeletal muscle, the <b>maximum tension occurs when the muscle is stretched beyond its resting length</b> (the heart normally works on the rising part of its curve).' },
         { k: 'p', x: 'Preload changes tension in two ways: it changes the <b>number of actin–myosin cross-linkages</b> formed, and it changes the <b>sensitivity of troponin C to Ca<sup>2+</sup></b>.' },

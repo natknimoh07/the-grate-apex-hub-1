@@ -46,7 +46,7 @@ export const bmcStereochemistry: Hb1Lesson = {
           ] },
         ] },
         { k: 'term', name: 'Stereochemistry', def: 'The study of the relative spatial arrangement, in three dimensions, of the atoms, radicals or groups in a molecule.' },
-        { k: 'p', x: 'Stereochemistry has its own vocabulary: <b>chiral (asymmetric, stereogenic) centres</b>, <b>achiral centres</b>, <b>superimposable</b> and <b>non-superimposable</b> images, and the <b>plane of symmetry</b>.' },
+        { k: 'p', x: '<mark>Stereochemistry has its own vocabulary: <b>chiral (asymmetric, stereogenic) centres</b>, <b>achiral centres</b>, <b>superimposable</b> and <b>non-superimposable</b> images, and the <b>plane of symmetry</b>.</mark>' },
       ],
     },
     {
@@ -54,8 +54,8 @@ export const bmcStereochemistry: Hb1Lesson = {
       title: 'Chirality and the chiral carbon',
       kicker: '“Handedness”',
       blocks: [
-        { k: 'p', x: 'Your right-hand glove does not fit your left hand: your hands are mirror images, but you cannot lay one exactly on the other. An object is <b>chiral</b> if its mirror image <b>cannot be superimposed</b> on it.', lede: 1 },
-        { k: 'p', x: 'A carbon bonded to <b>four different groups</b> is a <b>chiral (asymmetric, stereogenic) centre</b>. Its mirror image is a different compound — its <b>enantiomer</b>. If any two of the four groups are the same, the mirror image can be turned to fit the original, and the carbon is not chiral.' },
+        { k: 'p', x: 'Your right-hand glove does <i>not</i> fit your left hand: your hands are mirror images, but you cannot lay one exactly on the other. An object is <b>chiral</b> if its mirror image <b>cannot be superimposed</b> on it.', lede: 1 },
+        { k: 'p', x: '<mark>A carbon bonded to <b>four different groups</b> is a <b>chiral (asymmetric, stereogenic) centre</b>.</mark> Its mirror image is a different compound — its <b>enantiomer</b>. If any two of the four groups are the same, the mirror image can be turned to fit the original, and the carbon is not chiral.' },
         { k: 'h', x: 'The plane of symmetry test', l: 3 },
         { k: 'p', x: 'A molecule with an internal <b>plane of symmetry</b> — a plane that cuts it into two mirror-image halves — is <b>achiral</b>, even if it contains chiral-looking carbons.' },
         { k: 'cards', items: [
@@ -76,7 +76,7 @@ export const bmcStereochemistry: Hb1Lesson = {
           { c: ['Size of the optical rotation', 'Smell (enantiomers may smell different)'] },
         ] },
         { k: 'h', x: 'Plane-polarised light and the polarimeter', l: 3 },
-        { k: 'p', x: '<b>Plane-polarised light</b> vibrates in only one plane. Passed through a solution of one enantiomer in a <b>polarimeter</b>, the plane is rotated; the other enantiomer rotates it by the <b>same number of degrees in the opposite direction</b>. This is <b>optical activity</b>.' },
+        { k: 'p', x: '<b>Plane-polarised light</b> vibrates in only one plane. <mark>Passed through a solution of one enantiomer in a <b>polarimeter</b>, the plane is rotated; the other enantiomer rotates it by the <b>same number of degrees in the opposite direction</b>.</mark> This is <b>optical activity</b>.' },
         { k: 'table', head: ['Rotation', 'Name', 'Symbols'], rows: [
           { c: ['Clockwise', 'Dextrorotatory', '(+), d'] },
           { c: ['Anticlockwise', 'Laevorotatory', '(−), l'] },
@@ -89,7 +89,7 @@ export const bmcStereochemistry: Hb1Lesson = {
       title: 'Racemic mixtures, configuration, diastereoisomers and meso compounds',
       kicker: 'More terms',
       blocks: [
-        { k: 'p', x: 'A <b>racemic mixture (modification)</b> contains equal amounts of two enantiomers. Their rotations cancel, so it is optically inactive. The prefix <b>(±)</b> marks it: (±)-lactic acid, (±)-2-methyl-1-butanol.', lede: 1 },
+        { k: 'p', x: '<mark>A <b>racemic mixture (modification)</b> contains equal amounts of two enantiomers.</mark> Their rotations cancel, so it is optically inactive. The prefix <b>(±)</b> marks it: (±)-lactic acid, (±)-2-methyl-1-butanol.', lede: 1 },
         { k: 'p', x: 'Slides 34–36 present the next three ideas as diagrams; the definitions below are the standard ones.' },
         { k: 'ul', items: [
           '<b>Configuration</b> is the actual 3D arrangement of the groups around a chiral centre, written <b>(R)</b> or <b>(S)</b>. Older names use <b>D-</b> and <b>L-</b> (as in D- and L-citrulline). Neither label tells you the direction of rotation.',
@@ -103,7 +103,7 @@ export const bmcStereochemistry: Hb1Lesson = {
       title: 'Why 3D shape decides biological action',
       kicker: 'Stereospecificity in medicine',
       blocks: [
-        { k: 'p', x: 'Receptors and enzyme active sites are themselves chiral. A drug acts when its groups fit their binding sites in the receptor. The lecture’s diagram: of two enantiomers, only <b>compound 1</b> has groups <b>A, B and C</b> pointing the right way to fit their three sites; <b>compound 2</b> cannot fit all three and is <b>inactive</b>. So optical isomerism gives <b>stereospecific</b> biological action.', lede: 1 },
+        { k: 'p', x: 'Receptors and enzyme active sites are themselves chiral. A drug acts when its groups fit their binding sites in the receptor. <mark>The lecture’s diagram: of two enantiomers, only <b>compound 1</b> has groups <b>A, B and C</b> pointing the right way to fit their three sites; <b>compound 2</b> cannot fit all three and is <b>inactive</b>.</mark> So optical isomerism gives <b>stereospecific</b> biological action.', lede: 1 },
         { k: 'h', x: 'Examples of stereospecific action', l: 3 },
         { k: 'ul', items: [
           '<b>(+)-Glucose</b> plays a unique role in animal metabolism; <b>(−)-glucose</b> is neither metabolised by animals nor fermented by yeasts.',

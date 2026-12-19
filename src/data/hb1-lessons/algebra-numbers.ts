@@ -63,7 +63,7 @@ export const algebraNumbers: Hb1Lesson = {
           'Rationalise: 1/√3 = √3/3; 1/(2 + √3) = (2 − √3)/(4 − 3) = 2 − √3 (multiply by the conjugate).',
           '√(x²) = |x|, not x. And <b>√(x² + 25) does not simplify</b>: √(a + b) ≠ √a + √b (try x = 0: √25 = 5, but “x + 5” would also need x = 0 to fit every x).',
         ] }] },
-        { k: 'p', x: 'Indices with roots: (y<sup>−1/5</sup> · y<sup>1/2</sup>) / y<sup>2/5</sup> = y<sup>(−2 + 5 − 4)/10</sup> = y<sup>−1/10</sup> = <b>1/y<sup>1/10</sup></b>.' },
+        { k: 'p', x: '<mark>Indices with roots: (y<sup>−1/5</sup> · y<sup>1/2</sup>) / y<sup>2/5</sup> = y<sup>(−2 + 5 − 4)/10</sup> = y<sup>−1/10</sup> = <b>1/y<sup>1/10</sup></b>.</mark>' },
       ],
     },
     {
@@ -71,7 +71,7 @@ export const algebraNumbers: Hb1Lesson = {
       title: 'Solving inequalities',
       kicker: 'Like equations, with one trap',
       blocks: [
-        { k: 'p', x: 'Solve an inequality like an equation, except: <b>multiplying or dividing by a negative number reverses the sign</b> (−2x &lt; 6 gives x &gt; −3). Linear: 11(3x + 1) &gt; 11 → 3x + 1 &gt; 1 → x &gt; 0: <b>(0, ∞)</b>.' },
+        { k: 'p', x: '<mark>Solve an inequality like an equation, except: <b>multiplying or dividing by a negative number reverses the sign</b> (−2x &lt; 6 gives x &gt; −3).</mark> Linear: 11(3x + 1) &gt; 11 → 3x + 1 &gt; 1 → x &gt; 0: <b>(0, ∞)</b>.' },
         { k: 'step', n: '1', title: 'Quadratic inequalities', blocks: [{ k: 'p', x: 'Factorise and find the roots; an upward parabola is <b>negative between</b> its roots and positive outside. 2x² + 5x − 3 ≤ 0 → (2x − 1)(x + 3) ≤ 0: <b>[−3, 1/2]</b>, both ends included because of “≤”. (One past-paper key printed (−3, 1/2]; that is wrong, and the app’s copy has been corrected.)' }] },
         { k: 'step', n: '2', title: 'Rational inequalities: sign analysis', blocks: [
           { k: 'p', x: 'Mark every zero of the top and bottom on a number line, test the sign in each region, and <b>never include a zero of the denominator</b>.' },
@@ -87,7 +87,7 @@ export const algebraNumbers: Hb1Lesson = {
       title: 'Absolute value',
       kicker: 'Distance from zero',
       blocks: [
-        { k: 'term', name: 'Absolute value |a|', def: 'The <b>distance</b> of a from 0, so never negative: |5| = |−5| = 5. |x − c| is the distance between x and c.' },
+        { k: 'term', name: 'Absolute value |a|', def: '<mark>The <b>distance</b> of a from 0, so never negative: |5| = |−5| = 5. |x − c| is the distance between x and c.</mark>' },
         { k: 'table', head: ['Form (c &gt; 0)', 'Becomes', 'Picture'], rows: [
           { c: ['|ax + b| = c', 'ax + b = c <b>or</b> ax + b = −c', 'Two points'] },
           { c: ['|ax + b| &lt; c (or ≤)', '−c &lt; ax + b &lt; c', 'One piece between'] },

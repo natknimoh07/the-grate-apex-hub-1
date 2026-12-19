@@ -22,7 +22,7 @@ export const algebraIntegration: Hb1Lesson = {
       title: 'The indefinite integral and the basic rules',
       kicker: 'Working back from the derivative',
       blocks: [
-        { k: 'p', x: 'Differentiation finds the rate of change from a function; <b>integration reverses it</b>, recovering the function from its rate of change. If F′(x) = f(x), then <b>∫ f(x) dx = F(x) + c</b>: ∫ is the integral sign, f(x) the <b>integrand</b>, F(x) the integral, c the <b>constant of integration</b> (any constant differentiates to 0) and dx names the variable.' },
+        { k: 'p', x: 'Differentiation finds the rate of change from a function; <b>integration reverses it</b>, recovering the function from its rate of change. <mark>If F′(x) = f(x), then <b>∫ f(x) dx = F(x) + c</b>: ∫ is the integral sign, f(x) the <b>integrand</b>, F(x) the integral, c the <b>constant of integration</b> (any constant differentiates to 0) and dx names the variable.</mark>' },
         { k: 'table', head: ['Rule', 'Statement'], rows: [
           { c: ['Power (n ≠ −1)', '∫ xⁿ dx = xⁿ⁺¹/(n + 1) + c: raise the power by 1, divide by the new power'] },
           { c: ['Constant', '∫ k dx = kx + c; ∫ k f dx = k ∫ f dx'] },
@@ -43,7 +43,7 @@ export const algebraIntegration: Hb1Lesson = {
       title: 'Definite integrals and trigonometric integrals',
       kicker: 'F(b) − F(a)',
       blocks: [
-        { k: 'p', x: 'An indefinite integral has an unknown c. A <b>definite integral</b> has <b>limits</b>: <b>∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) − F(a)</b>, a number (c cancels).' },
+        { k: 'p', x: 'An indefinite integral has an unknown c. <mark>A <b>definite integral</b> has <b>limits</b>: <b>∫ₐᵇ f(x) dx = [F(x)]ₐᵇ = F(b) − F(a)</b>, a number (c cancels).</mark>' },
         { k: 'step', n: '2', title: 'Worked', blocks: [{ k: 'ul', items: [
           '∫₁³ (3x² + 2x + 4) = [x³ + x² + 4x]₁³ = 48 − 6 = <b>42</b>.',
           '∫₁² (x + 1)(x² − 2x + 2)/x² dx: the top is x³ − x² + 2, so the integrand is x − 1 + 2/x²; [x²/2 − x − 2/x]₁² = −1 − (−2.5) = <b>3/2</b>.',
@@ -65,7 +65,7 @@ export const algebraIntegration: Hb1Lesson = {
       title: 'Integration by substitution',
       kicker: 'Spot the inside function and its derivative',
       blocks: [
-        { k: 'p', x: 'When the integrand is not standard, put <b>u = the inside function</b>, find du = u′ dx, and rewrite everything in u. It works when the derivative of the inside (up to a constant) is also present. For a definite integral, change the limits to u-values (or substitute back first).' },
+        { k: 'p', x: '<mark>When the integrand is not standard, put <b>u = the inside function</b>, find du = u′ dx, and rewrite everything in u.</mark> It works when the derivative of the inside (up to a constant) is also present. For a definite integral, change the limits to u-values (or substitute back first).' },
         { k: 'step', n: '3', title: 'Indefinite, worked', blocks: [{ k: 'ul', items: [
           '∫x√(1 − x²): u = 1 − x², x dx = −du/2: <b>−⅓(1 − x²)<sup>3/2</sup> + c</b>.',
           '∫3x(4x² + 3)⁵: u = 4x² + 3, x dx = du/8: <b>(1/16)(4x² + 3)⁶ + c</b>.',
@@ -88,7 +88,7 @@ export const algebraIntegration: Hb1Lesson = {
       title: 'Partial fractions',
       kicker: 'Break a fraction into simpler ones',
       blocks: [
-        { k: 'p', x: 'A <b>rational function</b> is P(x)/Q(x) with P, Q polynomials, Q ≠ 0. It is <b>proper</b> if deg P &lt; deg Q ((x + 1)/(x² − 1)) and <b>improper</b> otherwise ((x² − 2x − 8)/(x + 4)). Writing one as a sum of simpler fractions is <b>resolving into partial fractions</b>: 1/(x − 2) + 3/(x + 1) = (4x − 5)/(x² − x − 2), and resolving goes the other way.' },
+        { k: 'p', x: '<mark>A <b>rational function</b> is P(x)/Q(x) with P, Q polynomials, Q ≠ 0.</mark> It is <b>proper</b> if deg P &lt; deg Q ((x + 1)/(x² − 1)) and <b>improper</b> otherwise ((x² − 2x − 8)/(x + 4)). Writing one as a sum of simpler fractions is <b>resolving into partial fractions</b>: 1/(x − 2) + 3/(x + 1) = (4x − 5)/(x² − x − 2), and resolving goes the other way.' },
         { k: 'table', head: ['Type', 'Denominator', 'Form'], rows: [
           { c: ['I', 'Distinct linear factors', 'A/(x − a) + B/(x − b)'] },
           { c: ['II', 'A quadratic factor that will not factorise', 'A/(x − a) + (Bx + C)/(x² + k)'] },

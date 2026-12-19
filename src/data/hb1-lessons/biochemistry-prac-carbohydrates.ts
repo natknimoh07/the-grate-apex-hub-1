@@ -21,7 +21,7 @@ export const biochemistryPracCarbohydrates: Hb1Lesson = {
       title: 'Carbohydrates and how they are grouped',
       kicker: 'Aldoses, ketoses, and sugars by size',
       blocks: [
-        { k: 'p', x: 'The objective is to <b>identify the carbohydrates in an unknown solution</b> with chemical tests. Carbohydrates (saccharides) are the most abundant biomolecules on Earth: <b>polyhydroxy aldehydes or polyhydroxy ketones</b>, “hydrates of carbon” with the general formula <b>C<sub>n</sub>(H<sub>2</sub>O)<sub>n</sub></b>.' },
+        { k: 'p', x: '<mark>The objective is to <b>identify the carbohydrates in an unknown solution</b> with chemical tests.</mark> Carbohydrates (saccharides) are the most abundant biomolecules on Earth: <b>polyhydroxy aldehydes or polyhydroxy ketones</b>, “hydrates of carbon” with the general formula <b>C<sub>n</sub>(H<sub>2</sub>O)<sub>n</sub></b>.' },
         { k: 'cards', items: [
           { title: 'Aldose', blocks: [{ k: 'p', x: 'Has a <b>terminal aldehyde</b> group plus –OH groups: glucose, galactose, ribose.' }] },
           { title: 'Ketose', blocks: [{ k: 'p', x: 'Has a <b>carbonyl (keto) group between two R groups</b> bearing –OH: fructose.' }] },
@@ -41,7 +41,7 @@ export const biochemistryPracCarbohydrates: Hb1Lesson = {
       title: 'Reducing and non-reducing sugars',
       kicker: 'Is the anomeric carbon free?',
       blocks: [
-        { k: 'p', x: 'If the oxygen on a sugar’s <b>anomeric carbon</b> (the former carbonyl carbon) is <b>not attached</b> to another structure, the ring can open to a free aldehyde or ketone that donates electrons: the sugar is a <b>reducing sugar</b>. <b>All monosaccharides</b> are reducing. <b>Lactose</b> and <b>maltose</b> keep one free anomeric carbon and are reducing; in <b>sucrose</b> both anomeric carbons are tied up in the bond, so it is <b>non-reducing</b> and does not react with Benedict’s solution. Polysaccharides such as <b>starch</b> are effectively non-reducing.' },
+        { k: 'p', x: 'If the oxygen on a sugar’s <b>anomeric carbon</b> (the former carbonyl carbon) is <b>not attached</b> to another structure, the ring can open to a free aldehyde or ketone that donates electrons: the sugar is a <b>reducing sugar</b>. <b>All monosaccharides</b> are reducing. <mark><b>Lactose</b> and <b>maltose</b> keep one free anomeric carbon and are reducing; in <b>sucrose</b> both anomeric carbons are tied up in the bond, so it is <b>non-reducing</b> and does <i>not</i> react with Benedict’s solution.</mark> Polysaccharides such as <b>starch</b> are effectively non-reducing.' },
         { k: 'box', title: 'Clinical significance', tone: 'life', blocks: [{ k: 'ul', items: [
           '<b>Diabetes mellitus</b>: blood glucose concentration.',
           '<b>Seizures</b>: blood glucose is checked for hyper- or hypoglycaemia.',
@@ -55,7 +55,7 @@ export const biochemistryPracCarbohydrates: Hb1Lesson = {
       title: 'The five tests',
       kicker: 'Principles, methods and positive results',
       blocks: [
-        { k: 'p', x: 'Each test uses <b>0.5 mL</b> of each test solution in a separate tube.' },
+        { k: 'p', x: '<mark>Each test uses <b>0.5 mL</b> of each test solution in a separate tube.</mark>' },
         { k: 'step', n: '1', title: 'Molisch test: is it a carbohydrate?', blocks: [
           { k: 'p', x: '<b>Principle</b>: concentrated <b>H<sub>2</sub>SO<sub>4</sub></b> dehydrates pentoses to <b>furfural</b> and hexoses to <b>5-hydroxymethylfurfural</b>, which react with <b>α-naphthol</b> (or thymol) in the reagent to give a <b>purple</b> product. A general test for all carbohydrates.' },
           { k: 'p', x: '<b>Method</b>: add 3 drops of Molisch reagent (alcoholic α-naphthol), mix, tilt the tube and run about 1 mL of concentrated H<sub>2</sub>SO<sub>4</sub> slowly down the side to form a layer; leave 5 minutes <b>without mixing</b>. <b>Positive: a purple ring</b> at the junction.' },

@@ -22,7 +22,7 @@ export const statsDescriptive: Hb1Lesson = {
       title: 'Central tendency: mean, median, mode',
       kicker: 'What is the typical value?',
       blocks: [
-        { k: 'p', x: '<b>Descriptive statistics</b> summarise a data set: where it is <b>centred</b>, how <b>spread</b> it is, and where a value <b>ranks</b>. Measures of <b>central tendency</b> give the typical value.' },
+        { k: 'p', x: '<mark><b>Descriptive statistics</b> summarise a data set: where it is <b>centred</b>, how <b>spread</b> it is, and where a value <b>ranks</b>.</mark> Measures of <b>central tendency</b> give the typical value.' },
         { k: 'table', head: ['Measure', 'Definition', 'Health use'], rows: [
           { c: ['<b>Mean</b> x̄ = Σx / n', 'The arithmetic average', 'Average patient age'] },
           { c: ['<b>Median</b>', 'The <b>middle</b> value once the data are <b>ordered</b> (n even: average the two middle values)', 'Typical blood pressure'] },
@@ -37,7 +37,7 @@ export const statsDescriptive: Hb1Lesson = {
       title: 'Dispersion: range, variance, standard deviation',
       kicker: 'Same mean, different risk',
       blocks: [
-        { k: 'p', x: 'Two groups can share a mean yet differ in how consistent they are. <b>Dispersion</b> measures the spread around the centre, which tells a clinician how variable patients are and how far a reading must be from the mean to look <b>abnormal</b>.' },
+        { k: 'p', x: 'Two groups can share a mean yet differ in how consistent they are. <mark><b>Dispersion</b> measures the spread around the centre, which tells a clinician how variable patients are and how far a reading must be from the mean to look <b>abnormal</b>.</mark>' },
         { k: 'table', head: ['Measure', 'Formula', 'Notes'], rows: [
           { c: ['<b>Range</b>', 'x<sub>max</sub> − x<sub>min</sub>', 'Uses only two values; <b>strongly affected by outliers</b>'] },
           { c: ['<b>Variance</b>', 's² = Σ(x − x̄)² / (n − 1)', 'Sample variance divides by <b>n − 1</b>; units squared'] },
@@ -62,7 +62,7 @@ export const statsDescriptive: Hb1Lesson = {
           { c: ['<b>Decile</b> D<sub>k</sub>', '10', 'k(n + 1) / 10 (k = 1 … 9)'] },
           { c: ['<b>Percentile</b> P<sub>k</sub>', '100', 'k(n + 1) / 100 (k = 1 … 99)'] },
         ] },
-        { k: 'p', x: '<b>Quartiles are percentiles</b>: Q1 = P25, Q2 = P50 = median, Q3 = P75. The <b>interquartile range</b> IQR = Q3 − Q1 measures the spread of the middle half and <b>ignores extreme values</b>.' },
+        { k: 'p', x: '<mark><b>Quartiles are percentiles</b>: Q1 = P25, Q2 = P50 = median, Q3 = P75.</mark> The <b>interquartile range</b> IQR = Q3 − Q1 measures the spread of the middle half and <b>ignores extreme values</b>.' },
         { k: 'step', n: '3', title: 'Worked examples from the slides', blocks: [{ k: 'ul', items: [
           '4, 6, 8, 10, 12, 14, 16 (n = 7): Q1 at 8/4 = 2nd → <b>6</b>; Q2 at 4th → <b>10</b>; Q3 at 6th → <b>14</b>; Q4 = <b>16</b>.',
           '3, 5, 7, …, 19 (n = 9): D4 at 4(10)/10 = 4th → <b>9</b>.',
@@ -83,7 +83,7 @@ export const statsDescriptive: Hb1Lesson = {
       title: 'Grouped frequency tables (for the past questions)',
       kicker: 'Beyond the slides: the past papers ask these',
       blocks: [
-        { k: 'p', x: 'Past Questions 2 gives a <b>grouped frequency table</b> and asks for its mean, median, mode and variance. The slides do not show these, so here are the standard methods. In a table, each class is represented by its <b>midpoint</b> x, with frequency f.' },
+        { k: 'p', x: 'Past Questions 2 gives a <b>grouped frequency table</b> and asks for its mean, median, mode and variance. The slides do not show these, so here are the standard methods. <mark>In a table, each class is represented by its <b>midpoint</b> x, with frequency f.</mark>' },
         { k: 'term', name: 'Class boundaries', def: 'Half a recording unit either side of a class limit, so the classes touch. Integer data in 140–149 have boundaries <b>139.5–149.5</b> and class width <b>10</b>. A single value recorded as 6.78 kg has boundaries <b>6.775–6.785</b>; 128 mmHg has <b>127.5–128.5</b>.' },
         { k: 'table', head: ['Measure', 'Grouped formula'], rows: [
           { c: ['<b>Mean</b>', 'x̄ = Σfx / Σf'] },

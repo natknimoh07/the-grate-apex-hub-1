@@ -22,7 +22,7 @@ export const biolchemBonds: Hb1Lesson = {
       title: 'Types of chemical bond',
       kicker: 'Ionic, covalent, dative',
       blocks: [
-        { k: 'p', x: 'A <b>chemical bond</b> is the force of attraction holding two atoms together. Atoms bond to reach a more stable outer configuration: a <b>duplet</b> (like He) or an <b>octet</b> (like the other noble gases).' },
+        { k: 'p', x: '<mark>A <b>chemical bond</b> is the force of attraction holding two atoms together.</mark> Atoms bond to reach a more stable outer configuration: a <b>duplet</b> (like He) or an <b>octet</b> (like the other noble gases).' },
         { k: 'h', x: 'Ionic (electrovalent) bond', l: 3 },
         ostxBio('figure-02-01-10.jpg', 800, 176, 'Sodium gives its outer electron to chlorine: Na⁺ and Cl⁻ each reach an octet and attract each other.', 'Complete transfer of electrons; the bond is the electrostatic attraction.'),
         { k: 'p', x: '<b>Complete transfer</b> of electrons: Na → Na⁺ + e⁻; Cl + e⁻ → Cl⁻; Na⁺ + Cl⁻ → NaCl. Favoured by <b>low ionisation energy</b> (metal), <b>high (negative) electron affinity</b> (non-metal), <b>high (negative) lattice energy</b> and a large <b>electronegativity difference, about 1.7 or more</b>. (Read: the Born–Haber cycle and Hess’s law.)' },
@@ -51,7 +51,7 @@ export const biolchemBonds: Hb1Lesson = {
       title: 'Hybridisation and molecular shape',
       kicker: 'sp³, sp², sp; VSEPR',
       blocks: [
-        { k: 'p', x: '<b>Hybridisation</b> is the mixing of atomic orbitals of different shapes and energies into new orbitals of <b>equal energy and shape</b>. Carbon (2s² 2p²) has only two unpaired electrons, yet forms four bonds: one 2s electron is <b>promoted</b> to 2p (excited state 2s¹ 2p³) and the four orbitals hybridise.' },
+        { k: 'p', x: '<mark><b>Hybridisation</b> is the mixing of atomic orbitals of different shapes and energies into new orbitals of <b>equal energy and shape</b>.</mark> Carbon (2s² 2p²) has only two unpaired electrons, yet forms four bonds: one 2s electron is <b>promoted</b> to 2p (excited state 2s¹ 2p³) and the four orbitals hybridise.' },
         { k: 'table', head: ['Hybrid', 'Orbitals mixed', 'Shape, angle', 'Examples'], rows: [
           { c: ['<b>sp³</b>', '1 s + 3 p', '<b>Tetrahedral, 109.5°</b>', 'CH<sub>4</sub>, C<sub>2</sub>H<sub>6</sub>, NH<sub>3</sub>, H<sub>2</sub>O'] },
           { c: ['<b>sp²</b>', '1 s + 2 p (one p left for a π bond)', '<b>Trigonal planar, 120°</b>', 'C<sub>2</sub>H<sub>4</sub>, BCl<sub>3</sub>, BH<sub>3</sub>'] },
@@ -87,7 +87,7 @@ export const biolchemBonds: Hb1Lesson = {
           'Bonds between different atoms are <b>polar</b> (H<sup>δ+</sup>–Cl<sup>δ−</sup>); the bigger the EN difference, the more polar: <b>HF &gt; HCl &gt; HBr &gt; HI</b>.',
           'A molecule’s polarity depends on <b>EN difference and shape</b>: O=C=O has two polar bonds that <b>cancel</b>, so CO<sub>2</sub> is non-polar.',
         ] },
-        { k: 'p', x: 'Ionic, covalent and dative bonds are <b>intramolecular</b>. Weaker <b>intermolecular</b> forces decide <b>physical</b> properties (state, solubility, boiling and melting points, specific heat, heats of fusion and vaporisation, viscosity, surface tension), not chemical ones. E.g. CH<sub>4</sub> and H<sub>2</sub>S are gases, H<sub>2</sub>O and CHCl<sub>3</sub> liquids, benzoic acid a solid.' },
+        { k: 'p', x: '<mark>Ionic, covalent and dative bonds are <b>intramolecular</b>.</mark> Weaker <b>intermolecular</b> forces decide <b>physical</b> properties (state, solubility, boiling and melting points, specific heat, heats of fusion and vaporisation, viscosity, surface tension), not chemical ones. E.g. CH<sub>4</sub> and H<sub>2</sub>S are gases, H<sub>2</sub>O and CHCl<sub>3</sub> liquids, benzoic acid a solid.' },
         { k: 'cards', items: [
           { title: 'Van der Waals forces', blocks: [{ k: 'p', x: '<b>Temporary induced dipole–induced dipole</b> attractions, dominant in <b>non-polar</b> molecules: electron clouds distort for an instant, inducing dipoles in neighbours. <b>Bigger molecules</b> (more electrons) distort more, so the forces grow: F<sub>2</sub> and Cl<sub>2</sub> are gases, <b>Br<sub>2</sub> a liquid, I<sub>2</sub> a solid</b>.' }] },
           { title: 'Hydrogen bonds', blocks: [{ k: 'p', x: 'A special, strong <b>permanent dipole–dipole</b> attraction between H bonded to <b>N, O or F</b> and a lone pair on another N, O or F. It is not a covalent bond.' }] },
@@ -100,7 +100,7 @@ export const biolchemBonds: Hb1Lesson = {
         ostxBio('figure-02-03-08.jpg', 550, 403, 'Hydrogen bonds between bases hold the two strands of DNA together.', 'Individually weak, together strong, and easy to undo for copying.'),
         { k: 'h', x: 'Solubility: like dissolves like', l: 3 },
         ostxBio('figure-02-02-03.jpg', 544, 233, 'NaCl dissolving: water molecules surround each ion in a sphere of hydration.', 'The ions attract water more than they attract each other.'),
-        { k: 'p', x: 'A solute dissolves when its attraction to the solvent beats the attraction between its own particles. <b>NaCl dissolves in water</b> (ions attract polar water) but <b>not in ether</b> (non-polar). <b>Candle wax</b> does not dissolve in water (water’s H-bonding excludes it) but does in <b>petrol</b> (van der Waals attraction).' },
+        { k: 'p', x: 'A solute dissolves when its attraction to the solvent beats the attraction between its own particles. <b>NaCl dissolves in water</b> (ions attract polar water) but <b>not in ether</b> (non-polar). <b>Candle wax</b> does <i>not</i> dissolve in water (water’s H-bonding excludes it) but does in <b>petrol</b> (van der Waals attraction).' },
       ],
     },
     {
@@ -108,7 +108,7 @@ export const biolchemBonds: Hb1Lesson = {
       title: 'Isomerism',
       kicker: 'Same formula, different structure',
       blocks: [
-        { k: 'p', x: '<b>Isomers</b> are compounds with the <b>same molecular formula</b> but different structures. They are <b>structural</b> (atoms connected differently) or <b>stereoisomers</b> (same connections, different 3-D arrangement).' },
+        { k: 'p', x: '<mark><b>Isomers</b> are compounds with the <b>same molecular formula</b> but different structures.</mark> They are <b>structural</b> (atoms connected differently) or <b>stereoisomers</b> (same connections, different 3-D arrangement).' },
         { k: 'table', head: ['Structural type', 'Difference', 'Example'], rows: [
           { c: ['<b>Chain</b>', 'Carbon chain', 'Butane CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub> and 2-methylpropane CH<sub>3</sub>CH(CH<sub>3</sub>)CH<sub>3</sub> (C<sub>4</sub>H<sub>10</sub>)'] },
           { c: ['<b>Positional</b>', 'Position of the functional group', 'Propan-1-ol and propan-2-ol (C<sub>3</sub>H<sub>7</sub>OH)'] },

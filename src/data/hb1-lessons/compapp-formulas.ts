@@ -21,7 +21,7 @@ export const compappFormulas: Hb1Lesson = {
       title: 'What a formula is',
       kicker: 'The core of a worksheet',
       blocks: [
-        { k: 'p', x: 'A <b>formula</b> is an entry whose cell shows not the entry itself but the <b>result it generates</b> (a value or a label). Formulas do every calculation you would do by hand or with a calculator, from simple +, −, ×, ÷ to complex financial, statistical and scientific work; without them a spreadsheet would be pointless. The cell shows the <b>result</b>; the <b>formula bar</b> shows the formula. To see it in the cell, double-click or press <b>F2</b>.' },
+        { k: 'p', x: '<mark>A <b>formula</b> is an entry whose cell shows not the entry itself but the <b>result it generates</b> (a value or a label).</mark> Formulas do every calculation you would do by hand or with a calculator, from simple +, −, ×, ÷ to complex financial, statistical and scientific work; without them a spreadsheet would be pointless. The cell shows the <b>result</b>; the <b>formula bar</b> shows the formula. To see it in the cell, double-click or press <b>F2</b>.' },
         { k: 'table', head: ['A formula…', 'Detail'], rows: [
           { c: ['Starts with', '<b>=</b> (normal), or <b>+</b> or <b>−</b>. A leading minus negates what follows: −B3+B4 with 10 and 15 gives <b>5</b>'] },
           { c: ['May contain', 'Constants (numbers, text), arithmetic, comparison and text operators, functions (SUM( ), SQRT( ), COS(20)), parentheses, cell references and names'] },
@@ -35,7 +35,7 @@ export const compappFormulas: Hb1Lesson = {
       title: 'Cell references',
       kicker: 'Addresses in formulas',
       blocks: [
-        { k: 'p', x: 'A <b>cell reference (address)</b> is the column letter and row number, e.g. <b>B10</b>; it lets a formula use values from anywhere on the sheet. The active cell’s reference shows in the <b>name box</b>, at the left of the formula bar. A reference may be one cell or a <b>range</b>.' },
+        { k: 'p', x: '<mark>A <b>cell reference (address)</b> is the column letter and row number, e.g. <b>B10</b>; it lets a formula use values from anywhere on the sheet.</mark> The active cell’s reference shows in the <b>name box</b>, at the left of the formula bar. A reference may be one cell or a <b>range</b>.' },
         { k: 'p', x: '<b>Pointing</b> is the least error-prone way to enter a reference: select the formula cell, type =, click the cell you want (a moving dashed border, the <b>marquee</b>, appears and the status mode changes from <b>Enter to Point</b>), type an operator, point to the next cell or drag across a range, then press Enter.' },
         { k: 'table', head: ['Type', 'Written', 'When the formula is copied'], rows: [
           { c: ['<b>Relative</b> (the default)', 'A5', 'Changes to keep the same <b>position relative</b> to the formula cell'] },
@@ -70,7 +70,7 @@ export const compappFormulas: Hb1Lesson = {
           { c: ['%', 'Percent', '95%'] },
           { c: ['^', 'Exponentiation', '4^3 = 64'] },
         ] },
-        { k: 'p', x: '<b>Comparison</b> operators give a logical <b>TRUE or FALSE</b>: = (A3=C4), &gt; , &lt; , &gt;= , &lt;= and <b>&lt;&gt;</b> (not equal). The one <b>text concatenation</b> operator is <b>&amp;</b>: "CSM"&amp;"183" gives <b>CSM183</b>.' },
+        { k: 'p', x: '<mark><b>Comparison</b> operators give a logical <b>TRUE or FALSE</b>: = (A3=C4), &gt; , &lt; , &gt;= , &lt;= and <b>&lt;&gt;</b> (not equal).</mark> The one <b>text concatenation</b> operator is <b>&amp;</b>: "CSM"&amp;"183" gives <b>CSM183</b>.' },
         { k: 'table', head: ['Reference operator', 'Meaning', 'Example'], rows: [
           { c: [': (colon)', '<b>Range</b> (“to”): every cell between two references, inclusive', 'A10:G40'] },
           { c: [', (comma)', '<b>Union</b> (“and”): joins references into one', 'MAX(B15,B19:G15)'] },
@@ -99,7 +99,7 @@ export const compappFormulas: Hb1Lesson = {
       title: 'Naming cells and ranges',
       kicker: 'Price * Quantity instead of A1*B1',
       blocks: [
-        { k: 'p', x: 'A selected group of cells is a <b>range</b>; it can be formatted, moved, copied, deleted and <b>named</b>. A name works anywhere a reference does, and =Price*Quantity is easier to understand than =A1*B1.' },
+        { k: 'p', x: '<mark>A selected group of cells is a <b>range</b>; it can be formatted, moved, copied, deleted and <b>named</b>.</mark> A name works anywhere a reference does, and =Price*Quantity is easier to understand than =A1*B1.' },
         { k: 'box', title: 'Rules for names', tone: 'recall', blocks: [{ k: 'ul', items: ['Start with a <b>letter or underscore</b>; after that any character except a <b>space</b> or a <b>hyphen</b> (use _ or a full stop instead).', 'Up to <b>255 characters</b>, but keep them short.', 'Upper or lower case: names are not case-sensitive.', 'Textbook addition: a name cannot look like a cell reference (Q1, AB12) or be just R or C.'] }] },
         { k: 'table', head: ['Method', 'Steps'], rows: [
           { c: ['<b>Name box</b>', 'Select the cells → click in the name box (left of the formula bar) → type the name → <b>Enter</b>. Its arrow lists every name in the workbook alphabetically; pick one to jump to and select that range'] },

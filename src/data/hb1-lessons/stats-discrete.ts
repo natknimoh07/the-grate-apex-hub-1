@@ -34,7 +34,7 @@ export const statsDiscrete: Hb1Lesson = {
           { c: ['Mean E(X)', 'Σ x p(x)', '∫ x f(x) dx'] },
           { c: ['Variance', 'E(X²) − [E(X)]²', 'E(X²) − [E(X)]², with E(X²) = ∫ x² f(x) dx'] },
         ] },
-        { k: 'p', x: 'The <b>cumulative distribution function</b> F(x) = P(X ≤ x). It never decreases, runs from 0 (far left) to 1 (far right) and stays between 0 and 1. Discrete: a <b>step function</b>, F(x) = Σ<sub>t ≤ x</sub> p(t). Continuous: F(x) = ∫ f(t) dt from −∞ to x, so f(x) = F′(x) and P(x₁ ≤ X ≤ x₂) = F(x₂) − F(x₁).' },
+        { k: 'p', x: '<mark>The <b>cumulative distribution function</b> F(x) = P(X ≤ x).</mark> It never decreases, runs from 0 (far left) to 1 (far right) and stays between 0 and 1. Discrete: a <b>step function</b>, F(x) = Σ<sub>t ≤ x</sub> p(t). Continuous: F(x) = ∫ f(t) dt from −∞ to x, so f(x) = F′(x) and P(x₁ ≤ X ≤ x₂) = F(x₂) − F(x₁).' },
         { k: 'step', n: '1', title: 'Worked examples from the slides', blocks: [{ k: 'ul', items: [
           'p(x) = k, 2k, k for x = 1, 2, 3: 4k = 1, so k = 1/4 and P(X ≤ 2) = 1/4 + 2/4 = <b>3/4</b>.',
           'p(0) = 1/4, p(1) = 1/8, p(2) = 1/2, p(3) = 1/8: F(0) = 1/4, F(1) = <b>3/8</b>, F(2) = <b>7/8</b>, F(3) = 1.',
@@ -57,7 +57,7 @@ export const statsDiscrete: Hb1Lesson = {
       title: 'Discrete uniform and Bernoulli',
       kicker: 'The simplest two',
       blocks: [
-        { k: 'p', x: 'A <b>probability distribution</b> lists the possible values of X with their probabilities. Distributions used often have their own formulas and tables; they are <b>discrete</b> or <b>continuous</b>.' },
+        { k: 'p', x: 'A <b>probability distribution</b> lists the possible values of X with their probabilities. <mark>Distributions used often have their own formulas and tables; they are <b>discrete</b> or <b>continuous</b>.</mark>' },
         { k: 'term', name: 'Discrete uniform on {a, …, b}', def: 'Every one of the n = b − a + 1 integers is equally likely: P(X = k) = 1/(b − a + 1). <b>Mean</b> (a + b)/2; <b>variance</b> [(b − a + 1)² − 1]/12. For {1, …, n}: (n + 1)/2 and (n² − 1)/12.' },
         { k: 'step', n: '3', title: 'Worked example', blocks: [{ k: 'p', x: 'X uniform on {1, …, 5}: E(X) = 3, Var(X) = (25 − 1)/12 = <b>2</b>. A fair die (n = 6): Var = 35/12 ≈ 2.92.' }] },
         { k: 'p', x: 'A <b>Bernoulli trial</b> has two mutually exclusive outcomes (head or tail, yes or no in an election, alive or dead after surgery, male or female at birth). A sequence of them is a <b>Bernoulli process</b> if: two outcomes each time; <b>p constant</b> from trial to trial (q = 1 − p); trials <b>independent</b>; X binary (0 or 1).' },
@@ -69,7 +69,7 @@ export const statsDiscrete: Hb1Lesson = {
       title: 'Binomial and multinomial',
       kicker: 'Counting successes in n trials',
       blocks: [
-        { k: 'p', x: 'The <b>binomial</b> generalises Bernoulli trials. Conditions: <b>n independent, identical trials</b>; two outcomes each; <b>p constant</b>; X = the <b>number of successes</b>.' },
+        { k: 'p', x: 'The <b>binomial</b> generalises Bernoulli trials. <mark>Conditions: <b>n independent, identical trials</b>; two outcomes each; <b>p constant</b>; X = the <b>number of successes</b>.</mark>' },
         { k: 'box', title: 'X ~ B(n, p)', tone: 'formula', blocks: [{ k: 'p', x: 'P(X = x) = ⁿCₓ pˣ(1 − p)ⁿ⁻ˣ, x = 0, 1, …, n. <b>Mean np</b>, <b>variance np(1 − p)</b>. “At least” questions use the complement.' }] },
         { k: 'step', n: '4', title: 'Worked example: party A, n = 20, p = 0.25', blocks: [{ k: 'ul', items: [
           'Exactly two: ²⁰C₂(0.25)²(0.75)¹⁸ = 190 × 0.0625 × 0.005638 ≈ <b>0.0669</b>.',
@@ -96,7 +96,7 @@ export const statsDiscrete: Hb1Lesson = {
           'At least two in a minute: 1 − (e⁻⁴ + 4e⁻⁴) = 1 − 5e⁻⁴ ≈ <b>0.9084</b>.',
           'At least three in two minutes (μ = 8): 1 − (1 + 8 + 32)e⁻⁸ = 1 − 41e⁻⁸ ≈ <b>0.986</b>.',
         ] }] },
-        { k: 'p', x: '<b>Poisson approximation to the binomial</b>: when <b>n is large and p small</b>, B(n, p) ≈ P(μ = np), which avoids huge factorials.' },
+        { k: 'p', x: '<mark><b>Poisson approximation to the binomial</b>: when <b>n is large and p small</b>, B(n, p) ≈ P(μ = np), which avoids huge factorials.</mark>' },
         { k: 'step', n: '8', title: 'Worked example: a rare complication', blocks: [{ k: 'p', x: 'p = 0.00015, n = 20 000: expected cases np = <b>3</b>; P(at least one) = 1 − e⁻³ ≈ <b>0.9502</b>.' }] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Discrete: PMF, sums; continuous: PDF, areas, P(X = a) = 0. CDF F(x) = P(X ≤ x).',

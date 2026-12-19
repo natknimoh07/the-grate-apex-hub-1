@@ -20,7 +20,7 @@ export const behaviouralPersonality: Hb1Lesson = {
       title: 'What personality is',
       kicker: 'Definitions and components',
       blocks: [
-        { k: 'p', x: '<b>Personality</b> is a person’s characteristic pattern of <b>thinking, feeling and acting</b> — the consistent, enduring and unique qualities that make you who you are, have been and will become.', lede: 1 },
+        { k: 'p', x: '<mark><b>Personality</b> is a person’s characteristic pattern of <b>thinking, feeling and acting</b> — the consistent, enduring and unique qualities that make you who you are, have been and will become.</mark>', lede: 1 },
         { k: 'table', head: ['Term', 'How it differs from personality'], rows: [
           { c: ['<b>Character</b>', 'Personal qualities that have been judged — desirable or undesirable'] },
           { c: ['<b>Temperament</b>', 'The hereditary part: sensitivity, activity level, prevailing mood, irritability, adaptability'] },
@@ -40,7 +40,7 @@ export const behaviouralPersonality: Hb1Lesson = {
       title: 'Freud: id, ego and superego',
       kicker: 'Psychoanalytic theory',
       blocks: [
-        { k: 'p', x: 'Psychodynamic theories hold that many actions come from <b>hidden, unconscious</b> thoughts, needs and emotions. In Sigmund Freud’s psychoanalytic theory, unconscious motives, guilty secrets and conflicts between desire and duty have more power than our conscious intentions. They show in art, dreams, jokes, accidents and slips of the tongue (“Freudian slips”).', lede: 1 },
+        { k: 'p', x: '<mark>Psychodynamic theories hold that many actions come from <b>hidden, unconscious</b> thoughts, needs and emotions.</mark> In Sigmund Freud’s psychoanalytic theory, unconscious motives, guilty secrets and conflicts between desire and duty have more power than our conscious intentions. They show in art, dreams, jokes, accidents and slips of the tongue (“Freudian slips”).', lede: 1 },
         { k: 'cards', items: [
           { title: 'Id', blocks: [{ k: 'p', x: 'Present at birth; innate instincts and urges; selfish, irrational, impulsive and totally unconscious. Runs on the <b>pleasure principle</b>. Holds two instincts: <b>Eros</b>, the life instinct (energy: <b>libido</b>), and <b>Thanatos</b>, the death instinct (aggressive, destructive urges).' }] },
           { title: 'Ego', blocks: [{ k: 'p', x: 'The “<b>executive</b>”: directs the id’s energy and referees between instinct and society. Runs on the <b>reality principle</b>; conscious and unconscious; delays action until it is practical; thinks, plans and decides.' }] },
@@ -56,7 +56,7 @@ export const behaviouralPersonality: Hb1Lesson = {
       title: 'Defence mechanisms and psychosexual stages',
       kicker: 'How the ego copes and how personality forms',
       blocks: [
-        { k: 'p', x: '<b>Defence mechanisms</b> are ways the ego <b>unconsciously</b> protects itself against anxiety and unpleasant impulses.', lede: 1 },
+        { k: 'p', x: '<mark><b>Defence mechanisms</b> are ways the ego <b>unconsciously</b> protects itself against anxiety and unpleasant impulses.</mark>', lede: 1 },
         { k: 'table', head: ['Mechanism', 'What happens'], rows: [
           { c: ['Repression', 'A threatening idea, memory or emotion is blocked from consciousness'] },
           { c: ['Projection', 'Your own unacceptable feelings are attributed to someone else'] },
@@ -90,7 +90,7 @@ export const behaviouralPersonality: Hb1Lesson = {
           { c: ['<b>Carl Jung</b>', 'A <b>personal unconscious</b> and a <b>collective unconscious</b> shared by all humans, holding <b>archetypes</b>. We are driven by future goals too. The <b>persona</b> is the public “mask”.'] },
         ] },
         { k: 'h', x: 'Humanistic theory', l: 3 },
-        { k: 'p', x: 'Humanists stress personal growth and peak experiences: you are largely the product of your choices. <b>Abraham Maslow</b> proposed a <b>hierarchy of needs</b> leading to <b>self-actualisation</b>, the continuous search for fulfilment. <b>Carl Rogers</b> put the <b>self-concept</b> at the centre: when it is positive we act positively; when it falls far short of the ideal self we are unhappy. <b>Conditions of worth</b> limit how we value ourselves; <b>unconditional positive regard</b>, genuineness and empathy help people grow.' },
+        { k: 'p', x: 'Humanists stress personal growth and peak experiences: you are largely the product of your choices. <b>Abraham Maslow</b> proposed a <b>hierarchy of needs</b> leading to <b>self-actualisation</b>, the continuous search for fulfilment. <mark><b>Carl Rogers</b> put the <b>self-concept</b> at the centre: when it is positive we act positively; when it falls far short of the ideal self we are unhappy.</mark> <b>Conditions of worth</b> limit how we value ourselves; <b>unconditional positive regard</b>, genuineness and empathy help people grow.' },
       ],
     },
     {
@@ -98,7 +98,7 @@ export const behaviouralPersonality: Hb1Lesson = {
       title: 'Trait, social-cognitive and behaviourist views',
       kicker: 'Describing and explaining differences',
       blocks: [
-        { k: 'p', x: 'A <b>trait</b> (Gordon Allport) is a stable, enduring quality shown in most situations — friendly, optimistic, cautious.', lede: 1 },
+        { k: 'p', x: '<mark>A <b>trait</b> (Gordon Allport) is a stable, enduring quality shown in most situations — friendly, optimistic, cautious.</mark>', lede: 1 },
         { k: 'table', head: ['Kind of trait', 'Meaning'], rows: [
           { c: ['Common', 'Shared by most of a culture (competitiveness in America; rare among the Hopi)'] },
           { c: ['Cardinal', 'So pervasive the person is almost identified with it'] },

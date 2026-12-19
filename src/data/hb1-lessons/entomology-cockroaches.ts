@@ -22,7 +22,7 @@ export const entomologyCockroaches: Hb1Lesson = {
       title: 'Cockroach biology',
       kicker: 'Order Dictyoptera',
       blocks: [
-        { k: 'p', x: 'Order <b>Dictyoptera</b> → suborder <b>Blattodea (Blattaria)</b> → families <b>Blattidae</b> and <b>Blattellidae</b>. Only about <b>1%</b> of species live in houses (<b>domiciliary</b>); the rest live in vegetation. The four you must know:' },
+        { k: 'p', x: '<mark>Order <b>Dictyoptera</b> → suborder <b>Blattodea (Blattaria)</b> → families <b>Blattidae</b> and <b>Blattellidae</b>.</mark> Only about <b>1%</b> of species live in houses (<b>domiciliary</b>); the rest live in vegetation. The four you must know:' },
         { k: 'ul', items: ['<b>Periplaneta americana</b>: American cockroach.', '<b>Periplaneta australasiae</b>: Australian cockroach.', '<b>Blattella germanica</b>: German cockroach.', '<b>Blatta orientalis</b>: Oriental cockroach.'] },
         { k: 'table', head: ['Trait', 'Detail'], rows: [
           { c: ['Ancient', 'Among the most primitive living winged insects; very adaptable, worldwide'] },
@@ -64,7 +64,7 @@ export const entomologyCockroaches: Hb1Lesson = {
       title: 'Medical importance',
       kicker: 'Mechanical carriers',
       blocks: [
-        { k: 'p', x: 'Cockroaches move between <b>toilets, drains and refuse</b> and our food. They carry pathogens <b>mechanically</b>, on their legs and bodies and in their gut (passed in vomit and faeces). None multiplies or develops in the cockroach.' },
+        { k: 'p', x: '<mark>Cockroaches move between <b>toilets, drains and refuse</b> and our food.</mark> They carry pathogens <b>mechanically</b>, on their legs and bodies and in their gut (passed in vomit and faeces). None multiplies or develops in the cockroach.' },
         { k: 'table', head: ['Group', 'Examples'], rows: [
           { c: ['Bacteria', '<b>Escherichia coli</b>, <b>Staphylococcus aureus</b>, <b>Salmonella</b> spp., <b>Clostridium tetani</b>'] },
           { c: ['Protozoa', '<b>Entamoeba histolytica</b>, Balantidium coli'] },
@@ -80,7 +80,7 @@ export const entomologyCockroaches: Hb1Lesson = {
       title: 'Control: integrated pest management',
       kicker: 'Sanitation first, chemicals second',
       blocks: [
-        { k: 'p', x: '<b>Integrated pest management (IPM)</b> is the most effective approach. Chemicals alone are the <b>least</b> effective: they breed <b>insecticide resistance</b> and fail in the end. IPM combines prevention and sanitation with chemical control.' },
+        { k: 'p', x: '<mark><b>Integrated pest management (IPM)</b> is the most effective approach.</mark> Chemicals alone are the <b>least</b> effective: they breed <b>insecticide resistance</b> and fail in the end. IPM combines prevention and sanitation with chemical control.' },
         { k: 'box', title: 'Why scrubbing matters', tone: 'recall', blocks: [{ k: 'p', x: 'Cockroach faeces contain an <b>aggregation pheromone</b> (volatile carboxylic acids, produced with help from their gut microbes) that draws other cockroaches in. Scrubbing with hot soapy water and vacuuming removes it, along with the skins and faeces that cause allergy.' }] },
         { k: 'cards', items: [
           { title: '1. Exclusion', blocks: [{ k: 'p', x: 'Infestations arrive in grocery bags and <b>cardboard boxes</b>: check them and discard unneeded boxes at once.' }] },

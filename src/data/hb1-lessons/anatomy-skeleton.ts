@@ -24,7 +24,7 @@ export const anatomySkeleton: Hb1Lesson = {
       title: 'Bones: types, shapes and landmarks',
       kicker: 'The vocabulary of osteology',
       blocks: [
-        { k: 'p', x: 'The adult skeleton has <b>206 bones</b>: <b>80 axial</b> (skull, auditory ossicles and hyoid, vertebral column, thoracic cage) and <b>126 appendicular</b> (pectoral and pelvic girdles, upper and lower limbs).' },
+        { k: 'p', x: '<mark>The adult skeleton has <b>206 bones</b>: <b>80 axial</b> (skull, auditory ossicles and hyoid, vertebral column, thoracic cage) and <b>126 appendicular</b> (pectoral and pelvic girdles, upper and lower limbs).</mark>' },
         { k: 'table', head: ['Bone tissue', 'Where', 'Share'], rows: [
           { c: ['<b>Compact (cortical)</b>', 'The exterior of all bones', 'About <b>80%</b> of the skeleton'] },
           { c: ['<b>Spongy (cancellous, trabecular)</b>', 'The interior and ends of bones', 'About 20%'] },
@@ -54,7 +54,7 @@ export const anatomySkeleton: Hb1Lesson = {
       title: 'The skull',
       kicker: 'Eight cranial bones, fourteen facial bones',
       blocks: [
-        { k: 'p', x: '<b>Skull = cranium + mandible</b>; the cranium is the skull without the mandible. The <b>cranial cavity</b> is enclosed by the <b>vault (calvaria)</b> and the <b>base</b>. The facial bones surround and protect the entrances to the respiratory and digestive tracts.' },
+        { k: 'p', x: '<mark><b>Skull = cranium + mandible</b>; the cranium is the skull without the mandible.</mark> The <b>cranial cavity</b> is enclosed by the <b>vault (calvaria)</b> and the <b>base</b>. The facial bones surround and protect the entrances to the respiratory and digestive tracts.' },
         { k: 'table', head: ['Cranial bone (8)', 'Position and features'], rows: [
           { c: ['<b>Frontal</b> (1)', 'Forehead; contains the <b>frontal sinuses</b>'] },
           { c: ['<b>Parietal</b> (2)', 'Sides and <b>roof</b> of the cranial cavity'] },
@@ -97,7 +97,7 @@ export const anatomySkeleton: Hb1Lesson = {
       title: 'The thoracic cage: sternum and ribs',
       kicker: 'Protection and breathing',
       blocks: [
-        { k: 'p', x: 'The thoracic cage is the <b>sternum</b>, the <b>thoracic vertebrae</b>, the <b>ribs</b> and the <b>costal cartilages</b>. It <b>protects</b> the thoracic and upper abdominal organs, <b>supports the upper limbs</b> and takes part in <b>breathing</b>.' },
+        { k: 'p', x: '<mark>The thoracic cage is the <b>sternum</b>, the <b>thoracic vertebrae</b>, the <b>ribs</b> and the <b>costal cartilages</b>.</mark> It <b>protects</b> the thoracic and upper abdominal organs, <b>supports the upper limbs</b> and takes part in <b>breathing</b>.' },
         ostx('721-rib-cage.jpg', 1000, 592, 'The thoracic cage: (a) sternum with manubrium, body and xiphoid process; (b) the 12 pairs of ribs and costal cartilages.', 'Count true, false and floating ribs.'),
         { k: 'table', head: ['Part of sternum', 'Features (slides)'], rows: [
           { c: ['<b>Manubrium</b>', 'Upper, <b>widest and thickest</b> part; articulates with the <b>clavicles</b> and the <b>1st and 2nd costal cartilages</b>; opposite T3–T4; upper border has the <b>jugular notch</b> (at about T3; T2 or T4 in forced inspiration or expiration); clavicular notches laterally'] },
@@ -121,7 +121,7 @@ export const anatomySkeleton: Hb1Lesson = {
       title: 'The vertebral column and its curves',
       kicker: '33 vertebrae, 4 curves',
       blocks: [
-        { k: 'p', x: 'The column has <b>7 cervical</b>, <b>12 thoracic</b> and <b>5 lumbar</b> vertebrae, the <b>sacrum</b> (5 fused) and the <b>coccyx</b> (about 4 fused). It <b>protects the spinal cord</b>, <b>supports the head</b> and gives attachment to the ribs, pelvic girdle and muscles. It is about <b>two-fifths of body height</b>: about <b>70 cm in males, 60 cm in females</b> (cervical 12 cm, thoracic 28 cm, lumbar 18 cm, sacrum + coccyx 12 cm). Vertebrae get larger down to the sacrum because they carry more weight; stability depends on <b>ligaments and muscles</b>.' },
+        { k: 'p', x: '<mark>The column has <b>7 cervical</b>, <b>12 thoracic</b> and <b>5 lumbar</b> vertebrae, the <b>sacrum</b> (5 fused) and the <b>coccyx</b> (about 4 fused).</mark> It <b>protects the spinal cord</b>, <b>supports the head</b> and gives attachment to the ribs, pelvic girdle and muscles. It is about <b>two-fifths of body height</b>: about <b>70 cm in males, 60 cm in females</b> (cervical 12 cm, thoracic 28 cm, lumbar 18 cm, sacrum + coccyx 12 cm). Vertebrae get larger down to the sacrum because they carry more weight; stability depends on <b>ligaments and muscles</b>.' },
         ostx('715-vertebral-column-408a.jpg', 1000, 954, 'The vertebral column: cervical, thoracic, lumbar, sacral and coccygeal regions and the four curves.', 'Primary curves (thoracic, sacral) are concave forward; secondary curves (cervical, lumbar) are convex forward.'),
         { k: 'table', head: ['Curve', 'Type', 'When and why'], rows: [
           { c: ['<b>Thoracic</b> and <b>sacral (pelvic)</b>', '<b>Primary (accommodation)</b>; concave forward', 'Present in the <b>fetus</b>; accommodate the thoracic and pelvic viscera; due to the shape of the vertebral bodies'] },
@@ -145,7 +145,7 @@ export const anatomySkeleton: Hb1Lesson = {
         { k: 'p', x: 'A typical vertebra has a <b>body</b> in front (bears weight; spongy bone with red marrow in a ring of compact bone; foramina for the <b>basivertebral veins</b>), a <b>vertebral arch</b> behind (two <b>pedicles</b> and two <b>laminae</b>) enclosing the <b>vertebral foramen</b>, and <b>seven processes</b>: one <b>spinous</b>, two <b>transverse</b>, two <b>superior</b> and two <b>inferior articular</b> processes (which form synovial facet joints).' },
         ostx('718-vertebra.jpg', 1000, 435, 'A typical vertebra: body, pedicles, laminae, spinous and transverse processes and articular processes; and the intervertebral foramen between two vertebrae.', 'The notches of adjacent pedicles make the intervertebral foramen for the spinal nerve.'),
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The slide calls the pedicle the “posterior part” and the lamina the “anterior part” of the arch. It is the other way round: the <b>pedicles</b> run <b>back from the body</b> (anterior part of the arch) and the <b>laminae</b> meet behind to form the <b>roof</b> (posterior part), where the spinous process starts.' }] },
-        { k: 'p', x: 'The vertebral foramina line up as the <b>vertebral canal</b> for the cord. The <b>intervertebral foramen</b>, formed by the notches of adjacent pedicles with the body and disc, transmits a <b>spinal nerve</b> and vessels. <b>Intervertebral discs</b> between the bodies absorb vertical shock and smooth out body weight and muscle pull.' },
+        { k: 'p', x: '<mark>The vertebral foramina line up as the <b>vertebral canal</b> for the cord.</mark> The <b>intervertebral foramen</b>, formed by the notches of adjacent pedicles with the body and disc, transmits a <b>spinal nerve</b> and vessels. <b>Intervertebral discs</b> between the bodies absorb vertical shock and smooth out body weight and muscle pull.' },
         { k: 'table', head: ['Region', 'Distinguishing features'], rows: [
           { c: ['<b>Cervical</b> (C1–C7)', 'Smallest; <b>foramen transversarium</b> in each transverse process (the single most characteristic feature); short <b>bifid</b> spinous process; large triangular vertebral foramen. C1, C2, C7 are atypical'] },
           { c: ['<b>Atlas</b> (C1)', '<b>No body and no spinous process</b>; two lateral masses with short anterior and long posterior arches; superior facets for the <b>occipital condyles</b> (nodding)'] },
@@ -194,7 +194,7 @@ export const anatomySkeleton: Hb1Lesson = {
         ] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The slide says the conoid tubercle “forms a synovial joint with the coracoid process”. It does not: it is the attachment of the <b>conoid ligament</b>, part of the coracoclavicular ligament that binds the clavicle to the coracoid process.' }] },
         { k: 'h', x: 'Scapula', l: 3 },
-        { k: 'p', x: 'A large triangular flat bone over the posterolateral aspect of ribs <b>2–7</b>. It has a <b>body</b>, a <b>spine</b> ending laterally in the <b>acromion</b>, and a <b>coracoid process</b>. The costal surface is the <b>subscapular fossa</b>; the dorsal surface is divided by the spine into <b>supraspinous</b> and <b>infraspinous fossae</b>, which communicate at the <b>spinoglenoid notch</b>. It has three borders (superior, medial, lateral) and three angles; the <b>lateral angle</b> forms the head carrying the <b>glenoid cavity</b> for the humerus. The superior border cannot be felt (it is under trapezius).' },
+        { k: 'p', x: 'A large triangular flat bone over the posterolateral aspect of ribs <b>2–7</b>. It has a <b>body</b>, a <b>spine</b> ending laterally in the <b>acromion</b>, and a <b>coracoid process</b>. <mark>The costal surface is the <b>subscapular fossa</b>; the dorsal surface is divided by the spine into <b>supraspinous</b> and <b>infraspinous fossae</b>, which communicate at the <b>spinoglenoid notch</b>.</mark> It has three borders (superior, medial, lateral) and three angles; the <b>lateral angle</b> forms the head carrying the <b>glenoid cavity</b> for the humerus. The superior border cannot be felt (it is under trapezius).' },
         ostx('803-the-scapula.jpg', 972, 641, 'The scapula, anterior and posterior views.', 'Spine, acromion and coracoid process are the three projections to name.'),
         { k: 'h', x: 'Humerus', l: 3 },
         { k: 'table', head: ['Part', 'Features and clinical points'], rows: [
@@ -227,7 +227,7 @@ export const anatomySkeleton: Hb1Lesson = {
       title: 'The pelvic girdle',
       kicker: 'Hip bones and sacrum: a ring for weight and birth',
       blocks: [
-        { k: 'p', x: 'The <b>bony pelvis</b> is a ring of the <b>sacrum</b> and the two <b>hip bones</b>, joined in front at the <b>pubic symphysis</b>. It attaches the lower limb to the axial skeleton far more <b>solidly</b> than the pectoral girdle does the upper limb. Weight passes from the vertebral column through the <b>sacroiliac joints</b> to the girdle, then through the <b>hip joints</b> to the femurs.' },
+        { k: 'p', x: '<mark>The <b>bony pelvis</b> is a ring of the <b>sacrum</b> and the two <b>hip bones</b>, joined in front at the <b>pubic symphysis</b>.</mark> It attaches the lower limb to the axial skeleton far more <b>solidly</b> than the pectoral girdle does the upper limb. Weight passes from the vertebral column through the <b>sacroiliac joints</b> to the girdle, then through the <b>hip joints</b> to the femurs.' },
         { k: 'p', x: 'Each <b>hip bone (os coxae)</b> is the <b>ilium</b>, <b>ischium</b> and <b>pubis</b>, fused at the <b>acetabulum</b>. At birth they are joined by hyaline cartilage; at puberty they are still separated by a <b>Y-shaped triradiate cartilage</b> in the acetabulum; the ischiopubic rami fuse by about the <b>9th year</b>; fusion begins at <b>15–17</b> and is complete by <b>20–25</b> years.' },
         ostx('808-hip-bone.jpg', 974, 700, 'The hip bone: ilium, ischium and pubis meeting at the acetabulum, with the obturator foramen below.', 'The obturator foramen is the largest foramen in the skeleton.'),
         { k: 'table', head: ['Part', 'Features'], rows: [
@@ -286,7 +286,7 @@ export const anatomySkeleton: Hb1Lesson = {
           { c: ['Lower end', '<b>Medial malleolus</b>', '<b>Lateral malleolus</b>: more prominent, more posterior and about <b>1 cm lower</b> than the medial'] },
         ] },
         ostx('811-tibia-and-fibula.jpg', 809, 1000, 'The tibia and fibula.', 'The two malleoli grip the talus at the ankle.'),
-        { k: 'p', x: 'A <b>Pott’s fracture</b> is a fracture of one or both <b>malleoli</b>, typically from rolling the ankle or landing badly from a jump.' },
+        { k: 'p', x: '<mark>A <b>Pott’s fracture</b> is a fracture of one or both <b>malleoli</b>, typically from rolling the ankle or landing badly from a jump.</mark>' },
         { k: 'h', x: 'The foot', l: 3 },
         { k: 'p', x: 'The <b>7 tarsals</b>, in order of decreasing size, are <b>calcaneus, talus, cuboid, navicular, medial, lateral and intermediate cuneiforms</b> (<i>Cute Theresa Can Never Make Love Inside</i>). The <b>talus</b> is the only foot bone that articulates with the tibia and fibula; its head rests on the <b>sustentaculum tali</b> of the <b>calcaneus</b>, the largest and strongest tarsal. The talus and calcaneus articulate in front with the <b>navicular</b> and <b>cuboid</b>; the three cuneiforms lie between the navicular and metatarsals I–III; the cuboid meets metatarsals IV and V. The <b>5 metatarsals</b> are numbered from the medial side; the <b>hallux</b> has two phalanges and its metatarsal is the shortest and thickest.' },
         ostx('812-bones-of-the-foot.jpg', 1000, 735, 'Bones of the foot: tarsals, metatarsals and phalanges.', 'Talus on top of the calcaneus; navicular in front of the talus on the medial side.'),

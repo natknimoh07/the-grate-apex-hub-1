@@ -24,7 +24,7 @@ export const bmcAldehydes: Hb1Lesson = {
       title: 'The carbonyl group',
       kicker: 'C=O',
       blocks: [
-        { k: 'p', x: 'Much of organic chemistry is the chemistry of <b>carbonyl compounds</b>. Aldehydes are intermediates in making medicines, in biological pathways and in many industrial processes, so their properties are worth knowing well.', lede: 1 },
+        { k: 'p', x: '<mark>Much of organic chemistry is the chemistry of <b>carbonyl compounds</b>.</mark> Aldehydes are intermediates in making medicines, in biological pathways and in many industrial processes, so their properties are worth knowing well.', lede: 1 },
         { k: 'p', x: 'The <b>carbonyl group, C=O</b>, appears in aldehydes, ketones and many other functional groups (carboxylic acids, esters, amides). Both the carbon and the oxygen are <b>sp<sup>2</sup> hybridised</b>, so the group is flat, with bond angles of <b>120°</b>.' },
         { k: 'p', x: 'In an <b>aldehyde (RCHO)</b> the carbonyl carbon carries <b>at least one hydrogen</b>, plus an alkyl or aryl group. (In a ketone, the next lesson, it carries two carbon groups.)' },
         { k: 'p', x: 'Oxygen is much more electronegative than carbon, so the C=O bond is <b>polar</b>: oxygen slightly negative, carbon slightly positive (electron-poor). That electron-poor carbon is the key to almost every reaction below.' },
@@ -35,7 +35,7 @@ export const bmcAldehydes: Hb1Lesson = {
       title: 'Naming aldehydes',
       kicker: 'Nomenclature',
       blocks: [
-        { k: 'p', x: 'The simplest aldehydes keep <b>common names</b> (formaldehyde, acetaldehyde), and many keep <b>traditional names</b> because they were known long before the systematic rules.', lede: 1 },
+        { k: 'p', x: '<mark>The simplest aldehydes keep <b>common names</b> (formaldehyde, acetaldehyde), and many keep <b>traditional names</b> because they were known long before the systematic rules.</mark>', lede: 1 },
         { k: 'ul', items: [
           'Choose the longest chain that contains the carbonyl carbon.',
           'Replace the <b>-e</b> of the alkane name with <b>-al</b>.',
@@ -51,7 +51,7 @@ export const bmcAldehydes: Hb1Lesson = {
       title: 'Physical properties',
       kicker: 'Smell and solubility',
       blocks: [
-        { k: 'p', x: 'Simple aldehydes such as <b>formaldehyde</b> smell unpleasant and irritating. Aldehydes next to a string of double bonds (e.g. 3-phenyl-2-propenal) often smell pleasant: benzaldehyde (PhCHO) flavours <b>oil of bitter almond</b>, and vanillin flavours <b>vanilla</b>.', lede: 1 },
+        { k: 'p', x: '<mark>Simple aldehydes such as <b>formaldehyde</b> smell unpleasant and irritating.</mark> Aldehydes next to a string of double bonds (e.g. 3-phenyl-2-propenal) often smell pleasant: benzaldehyde (PhCHO) flavours <b>oil of bitter almond</b>, and vanillin flavours <b>vanilla</b>.', lede: 1 },
         { k: 'p', x: 'The C=O dipole makes aldehyde molecules attract each other more than alkanes do — but less than molecules that hydrogen-bond. They <b>cannot hydrogen-bond to each other</b> (no H on oxygen), but the carbonyl oxygen <b>can accept a hydrogen bond from water</b>. So small aldehydes dissolve in water, and solubility falls as the chain grows.' },
       ],
     },
@@ -60,7 +60,7 @@ export const bmcAldehydes: Hb1Lesson = {
       title: 'Oxidation and the Tollens’ test',
       kicker: 'Reactions of the carbonyl group',
       blocks: [
-        { k: 'p', x: 'The reactions of aldehydes fall into two groups: <b>reactions of the carbonyl group</b> and <b>reactions of the α-carbon</b> (the carbon next to the C=O).', lede: 1 },
+        { k: 'p', x: '<mark>The reactions of aldehydes fall into two groups: <b>reactions of the carbonyl group</b> and <b>reactions of the α-carbon</b> (the carbon next to the C=O).</mark>', lede: 1 },
         { k: 'p', x: 'An aldehyde still has a hydrogen on its carbonyl carbon, so it can be <b>oxidised one step further to a carboxylic acid</b> — just as a primary alcohol is oxidised to an aldehyde and then to an acid.' },
         { k: 'h', x: 'The Tollens’ (silver mirror) test', l: 3 },
         { k: 'p', x: '<b>Tollens’ reagent</b> is a mild oxidising agent: silver ions in a basic solution of ammonia. An aldehyde is oxidised to a <b>carboxylate salt</b> (the solution is basic), and the silver ions are reduced to <b>solid silver</b>, coating the tube as a <b>silver mirror</b>. Ketones give no mirror — which is how the test tells the two apart.' },
@@ -76,7 +76,7 @@ export const bmcAldehydes: Hb1Lesson = {
           { title: 'Basic (or neutral) conditions — 2 steps', blocks: [{ k: 'p', x: '(1) OH<sup>−</sup> adds to the carbonyl carbon; (2) the oxygen is protonated. Addition is direct because OH<sup>−</sup> is a stronger nucleophile than water.' }] },
           { title: 'Acidic conditions — 3 steps', blocks: [{ k: 'p', x: '(1) <b>Protonation</b> of the carbonyl oxygen, making the carbon even more electron-poor; (2) <b>addition</b> of the weak nucleophile (water); (3) <b>deprotonation</b>.' }] },
         ] },
-        { k: 'p', x: 'Adding <b>H–Y</b> (Y electronegative) across C=O gives an <b>adduct</b>, formed reversibly. With alcohols, aldehydes give <b>hemiacetals</b> and then <b>acetals</b>.' },
+        { k: 'p', x: '<mark>Adding <b>H–Y</b> (Y electronegative) across C=O gives an <b>adduct</b>, formed reversibly.</mark> With alcohols, aldehydes give <b>hemiacetals</b> and then <b>acetals</b>.' },
         { k: 'p', x: '<b>Aldehydes are more reactive than ketones</b>: they carry only one large group, so the transition state is less crowded; and with fewer alkyl groups to stabilise it, their carbonyl carbon is more positive. <b>Aromatic aldehydes</b> are less reactive than aliphatic ones, because the ring donates electrons by resonance.' },
         { k: 'h', x: 'Reduction', l: 3 },
         { k: 'p', x: 'Adding hydrogen across the C=O turns an aldehyde into a <b>primary (1°) alcohol</b> — the reverse of oxidation. Industrially: H<sub>2</sub> with <b>nickel, platinum or palladium</b>. In the laboratory: the hydride reagents <b>NaBH<sub>4</sub></b> and <b>LiAlH<sub>4</sub></b>, sources of H<sup>−</sup>, which attacks the positive carbon; H<sup>+</sup> from dilute acid or water then protonates the oxygen.' },
@@ -129,7 +129,7 @@ export const bmcKetones: Hb1Lesson = {
       title: 'What a ketone is',
       kicker: 'RCOR′',
       blocks: [
-        { k: 'p', x: 'A <b>ketone</b> has the same flat, polar <b>C=O</b> group as an aldehyde (sp<sup>2</sup>, 120°), but its carbonyl carbon carries <b>two alkyl or aryl groups</b> and <b>no hydrogen</b>. That one difference explains how ketones behave differently from aldehydes.', lede: 1 },
+        { k: 'p', x: '<mark>A <b>ketone</b> has the same flat, polar <b>C=O</b> group as an aldehyde (sp<sup>2</sup>, 120°), but its carbonyl carbon carries <b>two alkyl or aryl groups</b> and <b>no hydrogen</b>.</mark> That one difference explains how ketones behave differently from aldehydes.', lede: 1 },
         { k: 'table', head: ['', 'Aldehyde', 'Ketone'], rows: [
           { c: ['Groups on the carbonyl carbon', 'At least one H + R', 'Two R groups'] },
           { c: ['Name ending', '-al', '-one'] },
@@ -145,7 +145,7 @@ export const bmcKetones: Hb1Lesson = {
       title: 'Naming ketones',
       kicker: 'Nomenclature',
       blocks: [
-        { k: 'p', x: 'The simplest ketone keeps its common name, <b>acetone</b>. Systematically:', lede: 1 },
+        { k: 'p', x: '<mark>The simplest ketone keeps its common name, <b>acetone</b>.</mark> Systematically:', lede: 1 },
         { k: 'ul', items: [
           'Choose the longest chain that contains the carbonyl carbon.',
           'Replace the <b>-e</b> of the alkane name with <b>-one</b>.',
@@ -164,7 +164,7 @@ export const bmcKetones: Hb1Lesson = {
       kicker: 'Smell and solubility',
       blocks: [
         { k: 'p', x: 'Simple ketones have distinctive smells like <b>acetone</b>, not unpleasant in low doses. As with aldehydes, double bonds next to the carbonyl make them more fragrant — the main flavour of <b>oil of caraway</b> is such a ketone.', lede: 1 },
-        { k: 'p', x: 'Ketones cannot hydrogen-bond to each other, but the carbonyl oxygen accepts hydrogen bonds from water, so <b>small ketones are water-soluble</b>; solubility falls as the molecule grows.' },
+        { k: 'p', x: '<mark>Ketones cannot hydrogen-bond to each other, but the carbonyl oxygen accepts hydrogen bonds from water, so <b>small ketones are water-soluble</b>; solubility falls as the molecule grows.</mark>' },
       ],
     },
     {
@@ -172,7 +172,7 @@ export const bmcKetones: Hb1Lesson = {
       title: 'Reactions of ketones',
       kicker: 'Oxidation, addition, reduction',
       blocks: [
-        { k: 'p', x: '<b>Oxidation:</b> a <b>secondary alcohol</b> oxidises to a ketone, and the ketone is <b>not oxidised further</b> — its carbonyl carbon has no hydrogen left to lose. So a ketone gives <b>no silver mirror</b> with Tollens’ reagent.', lede: 1 },
+        { k: 'p', x: '<mark><b>Oxidation:</b> a <b>secondary alcohol</b> oxidises to a ketone, and the ketone is <b>not oxidised further</b> — its carbonyl carbon has no hydrogen left to lose.</mark> So a ketone gives <b>no silver mirror</b> with Tollens’ reagent.', lede: 1 },
         { k: 'p', x: '<b>Nucleophilic addition</b> works as for aldehydes (two steps under basic conditions, three under acidic ones), but <b>more slowly</b>, for two reasons:' },
         { k: 'ul', items: [
           '<b>Room (steric):</b> two large groups crowd the carbonyl carbon, so the transition state is more crowded and higher in energy.',

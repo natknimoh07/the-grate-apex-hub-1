@@ -39,7 +39,7 @@ export const anatomyEmbryology: Hb1Lesson = {
       title: 'Fertilisation',
       kicker: 'Capacitation, acrosome reaction and three phases',
       blocks: [
-        { k: 'p', x: 'Only about <b>1%</b> of sperm in the vagina enter the cervix; they can survive in the female tract about <b>5 days</b>, while an unfertilised oocyte degenerates about <b>24 hours</b> after ovulation. Sperm are moved by <b>muscular contractions of the uterus and tubes</b> plus their own swimming; the trip from cervix to tube takes at least <b>2–7 hours</b>. In the <b>isthmus</b> they slow and wait; at ovulation they become active again, guided by <b>temperature</b> (thermotaxis: the tube with the oocyte is warmer) and then by <b>chemoattractants</b> from the cumulus cells.' },
+        { k: 'p', x: 'Only about <b>1%</b> of sperm in the vagina enter the cervix; they can survive in the female tract about <b>5 days</b>, while an unfertilised oocyte degenerates about <b>24 hours</b> after ovulation. Sperm are moved by <b>muscular contractions of the uterus and tubes</b> plus their own swimming; the trip from cervix to tube takes at least <b>2–7 hours</b>. <mark>In the <b>isthmus</b> they slow and wait; at ovulation they become active again, guided by <b>temperature</b> (thermotaxis: the tube with the oocyte is warmer) and then by <b>chemoattractants</b> from the cumulus cells.</mark>' },
         { k: 'table', head: ['Change in the sperm', 'What it is'], rows: [
           { c: ['<b>Capacitation</b>', 'About <b>7 hours</b> of conditioning in the female tract (uterine tube): the glycoprotein coat and seminal proteins are removed from the membrane over the acrosome. Only capacitated sperm pass the corona radiata'] },
           { c: ['<b>Hyperactivation</b>', 'Faster, more vigorous swimming that helps penetrate the zona'] },
@@ -64,7 +64,7 @@ export const anatomyEmbryology: Hb1Lesson = {
       title: 'Cleavage, morula, blastocyst and twins',
       kicker: 'Days 1 to 5',
       blocks: [
-        { k: 'p', x: '<b>Cleavage</b> is a series of <b>mitotic divisions</b> that split the large zygote into ever smaller cells, the <b>blastomeres</b>. They do <b>not grow</b> between divisions, so cell size halves each time; the whole mass stays the size of the zygote, inside the zona pellucida.' },
+        { k: 'p', x: '<mark><b>Cleavage</b> is a series of <b>mitotic divisions</b> that split the large zygote into ever smaller cells, the <b>blastomeres</b>.</mark> They do <b>not grow</b> between divisions, so cell size halves each time; the whole mass stays the size of the zygote, inside the zona pellucida.' },
         { k: 'table', head: ['Stage', 'Timing'], rows: [
           { c: ['Fertilisation', '12–24 h after ovulation'] },
           { c: ['2-cell', 'About <b>30 h</b> after fertilisation'] },
@@ -119,7 +119,7 @@ export const anatomyEmbryology: Hb1Lesson = {
       title: 'Week 3: gastrulation and the notochord',
       kicker: 'The week of threes',
       blocks: [
-        { k: 'p', x: '<b>Gastrulation</b> turns the bilaminar disc into a <b>trilaminar</b> one and starts the <b>embryonic period (weeks 3–8)</b>. It begins with the <b>primitive streak</b>, a groove on the epiblast whose cranial end is the <b>primitive (Hensen’s) node</b> with its <b>primitive pit</b>. The streak sets up all the body axes: cranial–caudal, dorsal–ventral, medial–lateral and left–right.' },
+        { k: 'p', x: '<mark><b>Gastrulation</b> turns the bilaminar disc into a <b>trilaminar</b> one and starts the <b>embryonic period (weeks 3–8)</b>.</mark> It begins with the <b>primitive streak</b>, a groove on the epiblast whose cranial end is the <b>primitive (Hensen’s) node</b> with its <b>primitive pit</b>. The streak sets up all the body axes: cranial–caudal, dorsal–ventral, medial–lateral and left–right.' },
         { k: 'step', n: '1', title: 'Invagination', blocks: [{ k: 'p', x: 'Epiblast cells move to the streak, become flask-shaped, detach and slip beneath it (controlled by <b>FGF8</b> from streak cells).' }] },
         { k: 'step', n: '2', title: 'Endoderm', blocks: [{ k: 'p', x: 'Some cells <b>displace the hypoblast</b> to form the embryonic <b>endoderm</b>.' }] },
         { k: 'step', n: '3', title: 'Mesoderm', blocks: [{ k: 'p', x: 'Others lie between epiblast and endoderm as <b>mesoderm</b>, spreading out to meet the extraembryonic mesoderm.' }] },
@@ -153,7 +153,7 @@ export const anatomyEmbryology: Hb1Lesson = {
       title: 'Neurulation and neural tube defects',
       kicker: 'Days 18 to 28',
       blocks: [
-        { k: 'p', x: 'The <b>notochord induces</b> the overlying ectoderm to become <b>neuroectoderm</b>, the <b>neural plate</b>, by <b>day 18</b>. Its edges rise as <b>neural folds</b> around a <b>neural groove</b>, then fuse in the midline, starting in the <b>cervical region (about the 5th somite)</b> and zipping both ways, to form the <b>neural tube</b>. The <b>anterior neuropore closes on day 25</b> and the <b>posterior neuropore on day 28</b>. Cells at the crests of the folds, the <b>neural crest</b>, break away to lie in two clusters beside the tube.' },
+        { k: 'p', x: '<mark>The <b>notochord induces</b> the overlying ectoderm to become <b>neuroectoderm</b>, the <b>neural plate</b>, by <b>day 18</b>.</mark> Its edges rise as <b>neural folds</b> around a <b>neural groove</b>, then fuse in the midline, starting in the <b>cervical region (about the 5th somite)</b> and zipping both ways, to form the <b>neural tube</b>. The <b>anterior neuropore closes on day 25</b> and the <b>posterior neuropore on day 28</b>. Cells at the crests of the folds, the <b>neural crest</b>, break away to lie in two clusters beside the tube.' },
         ostx('2912-neurulation-02.jpg', 866, 1000, 'Neurulation: neural plate, neural folds and groove, neural tube and neural crest cells.', 'Failure to close at either end gives the neural tube defects.'),
         { k: 'p', x: 'The wide <b>cranial</b> part of the tube becomes the <b>brain</b>, the narrow <b>caudal</b> part the <b>spinal cord</b>; its lumen becomes the <b>ventricles</b> and the <b>central canal</b>. Body folding then turns the flat disc into a tube-within-a-tube.' },
         ostx('2913-embryonic-folding.jpg', 1000, 916, 'Embryonic folding converts the flat disc into a cylindrical body with the gut inside.', 'Folding happens in week 4, after neurulation starts.'),
@@ -172,7 +172,7 @@ export const anatomyEmbryology: Hb1Lesson = {
       title: 'The placenta and fetal membranes',
       kicker: 'Chorion, decidua, amnion, yolk sac and cord',
       blocks: [
-        { k: 'p', x: 'The <b>fetal membranes</b> (chorion, amnion, yolk sac, allantois, umbilical cord) come from the zygote but form no part of the embryo. <b>Villi</b> develop in three stages: <b>primary</b> (cytotrophoblast core in syncytium, end of week 2), <b>secondary</b> (mesoderm core) and <b>tertiary</b> (blood vessels in the core, end of week 3). The villous vessels join the embryo’s circulation, so when the heart starts beating in <b>week 4</b> the placenta is ready. A <b>cytotrophoblastic shell</b> anchors the sac; <b>stem (anchoring)</b> villi reach the decidua; <b>free (terminal)</b> villi branch from them and do the exchange.' },
+        { k: 'p', x: 'The <b>fetal membranes</b> (chorion, amnion, yolk sac, allantois, umbilical cord) come from the zygote but form no part of the embryo. <b>Villi</b> develop in three stages: <b>primary</b> (cytotrophoblast core in syncytium, end of week 2), <b>secondary</b> (mesoderm core) and <b>tertiary</b> (blood vessels in the core, end of week 3). <mark>The villous vessels join the embryo’s circulation, so when the heart starts beating in <b>week 4</b> the placenta is ready.</mark> A <b>cytotrophoblastic shell</b> anchors the sac; <b>stem (anchoring)</b> villi reach the decidua; <b>free (terminal)</b> villi branch from them and do the exchange.' },
         { k: 'table', head: ['Decidua', 'Position'], rows: [
           { c: ['<b>Decidua basalis</b>', 'Under the embryo, where the <b>chorion frondosum</b> attaches: the <b>maternal part</b> of the placenta'] },
           { c: ['<b>Decidua capsularis</b>', 'Over the embryo, facing the cavity; its villi regress (<b>chorion laeve</b>, smooth chorion)'] },

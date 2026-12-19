@@ -22,7 +22,7 @@ export const medgenRegulation: Hb1Lesson = {
       title: 'Regulating genes',
       kicker: 'Same genome, different proteins',
       blocks: [
-        { k: 'p', x: 'Every cell has essentially the same genome, yet cells make very different proteins. Gene regulation turns genes on, off, up or down: it drives <b>differentiation and morphogenesis</b> and lets bacteria adapt instantly. It can act at any step (transcription, RNA processing, mRNA stability, translation, protein modification), but the most direct and most important control point in <b>both prokaryotes and eukaryotes</b> is <b>initiation of transcription</b>.' },
+        { k: 'p', x: 'Every cell has essentially the same genome, yet cells make very different proteins. <mark>Gene regulation turns genes on, off, up or down: it drives <b>differentiation and morphogenesis</b> and lets bacteria adapt instantly.</mark> It can act at any step (transcription, RNA processing, mRNA stability, translation, protein modification), but the most direct and most important control point in <b>both prokaryotes and eukaryotes</b> is <b>initiation of transcription</b>.' },
         { k: 'table', head: ['Part of an operon', 'Role'], rows: [
           { c: ['<b>Structural genes</b>', 'Encode the enzymes (lacZ, lacY, lacA), transcribed together as one <b>polycistronic mRNA</b>'] },
           { c: ['<b>Promoter</b>', 'Where RNA polymerase binds'] },

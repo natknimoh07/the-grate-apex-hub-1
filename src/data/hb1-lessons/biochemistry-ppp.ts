@@ -37,7 +37,7 @@ export const biochemistryPpp: Hb1Lesson = {
         ] },
         ostxBio('figure-07-01-01ab.jpg', 726, 481, 'The electron carrier NAD⁺ and its reduced form NADH.', 'NADP⁺ is the same molecule with one extra phosphate on the ribose. That phosphate is a “label”: enzymes of biosynthesis recognise NADPH, enzymes of energy production recognise NADH, so the cell can keep the two pools separate.'),
         { k: 'h', x: 'Why it is called a shunt', l: 3 },
-        { k: 'p', x: 'It <b>begins</b> with the glycolytic intermediate <b>glucose 6-phosphate</b>, and two of its <b>end products</b>, <b>glyceraldehyde 3-phosphate and fructose 6-phosphate</b>, are glycolytic intermediates too. So the PPP leaves glycolysis and rejoins it: a <b>shunt</b>.' },
+        { k: 'p', x: '<mark>It <b>begins</b> with the glycolytic intermediate <b>glucose 6-phosphate</b>, and two of its <b>end products</b>, <b>glyceraldehyde 3-phosphate and fructose 6-phosphate</b>, are glycolytic intermediates too.</mark> So the PPP leaves glycolysis and rejoins it: a <b>shunt</b>.' },
       ],
     },
     {
@@ -56,7 +56,7 @@ export const biochemistryPpp: Hb1Lesson = {
           '<b>Transketolase</b> (needs <b>TPP</b>, from thiamine) moves 2-carbon units, and <b>transaldolase</b> 3-carbon units, between 3-, 4-, 5-, 6- and 7-carbon sugars.',
           'Excess pentoses are turned into the glycolytic intermediates <b>fructose 6-phosphate and glyceraldehyde 3-phosphate</b> for ATP; run the other way, glycolytic intermediates can be made into pentoses.',
         ] },
-        { k: 'p', x: 'Most cells need <b>more NADPH than ribose 5-phosphate</b>, so the non-oxidative phase recycles the extra pentoses back to glucose 6-phosphate, which can pass through the oxidative phase again for more NADPH. A dividing cell that needs ribose more than NADPH can make it from glycolytic intermediates by the reverse reactions.' },
+        { k: 'p', x: '<mark>Most cells need <b>more NADPH than ribose 5-phosphate</b>, so the non-oxidative phase recycles the extra pentoses back to glucose 6-phosphate, which can pass through the oxidative phase again for more NADPH.</mark> A dividing cell that needs ribose more than NADPH can make it from glycolytic intermediates by the reverse reactions.' },
       ],
     },
     {
@@ -78,7 +78,7 @@ export const biochemistryPpp: Hb1Lesson = {
       title: 'Glutathione and the red cell',
       kicker: 'Why red cells need NADPH',
       blocks: [
-        { k: 'p', x: '<b>Glutathione</b> is a <b>tripeptide of glutamate, cysteine and glycine</b> made by cells. Its reduced form (<b>GSH</b>) keeps the cell in its normal reduced state. It is a potent <b>antioxidant</b>, <b>conjugates drugs</b> to make them water-soluble, helps <b>amino acid transport</b> across membranes, and is a <b>cofactor</b> in some reactions, such as rearranging protein disulfide bonds.' },
+        { k: 'p', x: '<mark><b>Glutathione</b> is a <b>tripeptide of glutamate, cysteine and glycine</b> made by cells.</mark> Its reduced form (<b>GSH</b>) keeps the cell in its normal reduced state. It is a potent <b>antioxidant</b>, <b>conjugates drugs</b> to make them water-soluble, helps <b>amino acid transport</b> across membranes, and is a <b>cofactor</b> in some reactions, such as rearranging protein disulfide bonds.' },
         { k: 'step', n: '1', title: 'GSH destroys peroxide', blocks: [{ k: 'p', x: '<b>2 GSH + H<sub>2</sub>O<sub>2</sub> → GSSG + 2 H<sub>2</sub>O</b> (glutathione peroxidase). Oxidised glutathione (GSSG) is two molecules joined by a <b>disulfide bridge</b>.' }] },
         { k: 'step', n: '2', title: 'NADPH remakes GSH', blocks: [{ k: 'p', x: '<b>GSSG + NADPH + H<sup>+</sup> → 2 GSH + NADP<sup>+</sup></b> (<b>glutathione reductase</b>).' }] },
         { k: 'p', x: 'Red cells live in a highly oxidising, oxygen-rich environment, and <b>reactive oxygen species (ROS)</b> arise spontaneously during O<sub>2</sub> transport. Mature red cells <b>lack mitochondria</b>, so the PPP is their <b>only source of NADPH</b> to regenerate GSH. GSH also keeps the <b>iron of haemoglobin in the ferrous (Fe<sup>2+</sup>) state</b>.' },
@@ -101,7 +101,7 @@ export const biochemistryPpp: Hb1Lesson = {
           { c: ['Foods', '<b>Fava beans</b>, soybeans and some other legumes (favism)'] },
         ] },
         { k: 'p', x: '<b>Symptoms:</b> pallor (of mouth, lips, tongue), extreme tiredness, rapid heartbeat, shortness of breath, dizziness, <b>jaundice</b> (especially in newborns), and <b>dark, tea-coloured urine</b> (haemoglobin from burst cells).' },
-        { k: 'p', x: '<b>Management:</b> <b>avoid the oxidative stressors</b>; <b>folic acid and iron</b> supplements; <b>oxygen</b> therapy at times; <b>blood transfusion</b> if anaemia is severe. Haemolysis is usually short-lived but can be <b>life-threatening</b>.' },
+        { k: 'p', x: '<mark><b>Management:</b> <b>avoid the oxidative stressors</b>; <b>folic acid and iron</b> supplements; <b>oxygen</b> therapy at times; <b>blood transfusion</b> if anaemia is severe.</mark> Haemolysis is usually short-lived but can be <b>life-threatening</b>.' },
         { k: 'box', title: 'G6PD deficiency in pregnancy (2026 deck)', tone: 'life', blocks: [{ k: 'p', x: 'Cells with little reduced glutathione cannot clear peroxides (2 GSH + H<sub>2</sub>O<sub>2</sub> → GSSG + 2 H<sub>2</sub>O), so red cells haemolyse. In pregnancy the deficiency raises the risk of <b>anaemia</b>, <b>spontaneous abortion</b>, <b>low birth-weight</b> babies and <b>neonatal jaundice</b>.' }] },
       ],
     },

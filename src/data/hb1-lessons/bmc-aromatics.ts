@@ -21,7 +21,7 @@ export const bmcAromatics: Hb1Lesson = {
       title: 'Benzene: unsaturated but unreactive',
       kicker: 'Why aromatics matter',
       blocks: [
-        { k: 'p', x: '<b>Many drugs are aromatic compounds</b> — paracetamol (acetaminophen), ibuprofen, atorvastatin, dabigatran — so their chemical nature, stability, actions and toxicity all rest on aromatic chemistry.', lede: 1 },
+        { k: 'p', x: '<mark><b>Many drugs are aromatic compounds</b> — paracetamol (acetaminophen), ibuprofen, atorvastatin, dabigatran — so their chemical nature, stability, actions and toxicity all rest on aromatic chemistry.</mark>', lede: 1 },
         { k: 'p', x: '<b>Benzene</b>, C<sub>6</sub>H<sub>6</sub>, the simplest aromatic hydrocarbon (arene), was isolated from coal gas by <b>Michael Faraday in 1825</b>. It is highly unsaturated, yet it does <b>not</b> undergo the addition reactions of alkenes, alkynes and dienes. <b>August Kekulé</b> proposed its ring structure in 1872, but the explanation of its stability came later with <b>Erich Hückel’s</b> idea of aromaticity.' },
         { k: 'h', x: 'Its structure', l: 3 },
         { k: 'p', x: 'The six carbons form a <b>regular hexagon</b>, all C–C–C and H–C–C angles <b>120°</b>. Each carbon is sp<sup>2</sup> with one 2p orbital holding one electron; the six parallel p orbitals overlap into a continuous <b>π cloud</b> above and below the ring. The six π electrons fill the three lowest, <b>bonding</b> molecular orbitals — a very stable arrangement.' },
@@ -55,7 +55,7 @@ export const bmcAromatics: Hb1Lesson = {
       title: 'Classes and heterocyclic aromatics',
       kicker: 'Beyond benzene',
       blocks: [
-        { k: 'p', x: 'Aromatics are classified as benzene and its <b>monocyclic</b> derivatives, <b>polycyclic benzenoids</b>, and <b>non-benzenoids</b> (macrocyclic and heterocyclic).', lede: 1 },
+        { k: 'p', x: '<mark>Aromatics are classified as benzene and its <b>monocyclic</b> derivatives, <b>polycyclic benzenoids</b>, and <b>non-benzenoids</b> (macrocyclic and heterocyclic).</mark>', lede: 1 },
         { k: 'p', x: '<b>Polycyclic aromatic hydrocarbons (PAHs)</b> have two or more fused aromatic rings and several resonance structures; <b>many PAHs are carcinogenic</b>.' },
         { k: 'p', x: 'A <b>heterocyclic</b> compound has a heteroatom (N, O, S…) in its ring; if the ring is aromatic it is a heterocyclic aromatic. <b>Pyridine</b> (C<sub>5</sub>H<sub>5</sub>N) and <b>pyrimidine</b> are aromatic analogues of benzene.' },
         { k: 'table', head: ['Ring', 'Where the heteroatom’s lone pair is'], rows: [
@@ -84,7 +84,7 @@ export const bmcAromatics: Hb1Lesson = {
       title: 'Electrophilic aromatic substitution',
       kicker: 'Substitution, not addition',
       blocks: [
-        { k: 'p', x: 'The typical reaction of benzene is <b>substitution at a ring carbon</b>: an electrophile E<sup>+</sup> replaces an H, and the aromatic ring survives. (Adding across the ring would destroy its special stability.) Halogens, nitro, sulfonyl, alkyl and acyl groups can all be put on this way.', lede: 1 },
+        { k: 'p', x: '<mark>The typical reaction of benzene is <b>substitution at a ring carbon</b>: an electrophile E<sup>+</sup> replaces an H, and the aromatic ring survives.</mark> (Adding across the ring would destroy its special stability.) Halogens, nitro, sulfonyl, alkyl and acyl groups can all be put on this way.', lede: 1 },
         { k: 'step', n: '1', title: 'Make the electrophile', blocks: [{ k: 'p', x: 'Often with a catalyst — benzene reacts with Br<sub>2</sub> only in the presence of one.' }] },
         { k: 'step', n: '2', title: 'The π electrons attack E⁺', blocks: [{ k: 'p', x: 'A new bond forms and a resonance-stabilised cation results. This is the <b>slow, rate-determining step</b>.' }] },
         { k: 'step', n: '3', title: 'A base removes H⁺', blocks: [{ k: 'p', x: 'The aromatic ring is restored.' }] },
@@ -99,7 +99,7 @@ export const bmcAromatics: Hb1Lesson = {
       title: 'Directing effects',
       kicker: 'Where the next group goes, and how fast',
       blocks: [
-        { k: 'p', x: 'A group already on the ring affects both the <b>rate</b> (activating or deactivating) and the <b>orientation</b> of the next substitution. The deciding factor is how stable the cation formed in the slow step is: the more stable, the faster.', lede: 1 },
+        { k: 'p', x: '<mark>A group already on the ring affects both the <b>rate</b> (activating or deactivating) and the <b>orientation</b> of the next substitution.</mark> The deciding factor is how stable the cation formed in the slow step is: the more stable, the faster.', lede: 1 },
         { k: 'table', head: ['', 'Ortho/para directors', 'Meta directors'], rows: [
           { c: ['Examples', '–NH<sub>2</sub>, –OH, –OR (e.g. –OCH<sub>3</sub>), alkyl, phenyl, halogens', '–NO<sub>2</sub>, –C=O, –SO<sub>3</sub>H, –NR<sub>3</sub><sup>+</sup>, –CCl<sub>3</sub>, –CF<sub>3</sub>'] },
           { c: ['Effect on the ring', 'Electron-donating (lone pair in resonance): <b>activating</b>, faster', 'Electron-withdrawing: <b>deactivating</b>, slower'] },

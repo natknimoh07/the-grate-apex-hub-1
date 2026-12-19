@@ -42,7 +42,7 @@ export const physiologySmoothMuscle: Hb1Lesson = {
           { c: ['Links between cells', '<b>Desmosomes</b> (mechanical) and <b>gap junctions</b> (electrical)'] },
         ] },
         ostx('1028-smooth-muscle-contraction.jpg', 1000, 207, 'Smooth muscle contraction: dense bodies and intermediate filaments make the cell shorten and bunch up.', 'The thin filaments are anchored to dense bodies scattered through the cell and on its membrane. When the filaments slide, they pull the dense bodies together from many directions, so the whole cell shortens and puckers like a corkscrew rather than in one straight line.'),
-        { k: 'term', name: 'Dense bodies', def: 'In the cytoplasm or at the cell membrane; the <b>organising sites</b> where thick and thin filaments are held and interact. They contain <b>α-actinin</b> and are the equivalent of the <b>Z lines</b> of striated muscle.' },
+        { k: 'term', name: 'Dense bodies', def: '<mark>In the cytoplasm or at the cell membrane; the <b>organising sites</b> where thick and thin filaments are held and interact.</mark> They contain <b>α-actinin</b> and are the equivalent of the <b>Z lines</b> of striated muscle.' },
         { k: 'term', name: 'Intermediate filaments', def: 'Non-contractile filaments of <b>desmin or vimentin</b> that relay the contraction and help shorten the cell.' },
         { k: 'term', name: 'Caveolae', def: 'Numerous invaginations of the plasma membrane at the periphery, believed to help <b>bring in Ca<sup>2+</sup></b> for contraction; the equivalent of the <b>T-tubule system</b> of striated muscle.' },
         { k: 'p', x: 'Smooth muscle is controlled by the <b>autonomic nervous system, hormones, metabolites</b> and <b>drugs</b>, which is why so many medicines (bronchodilators, antihypertensives, antispasmodics) act on it.' },
@@ -71,7 +71,7 @@ export const physiologySmoothMuscle: Hb1Lesson = {
       title: 'Smooth muscle contraction',
       kicker: 'A different trigger: calmodulin, not troponin',
       blocks: [
-        { k: 'p', x: 'Contraction is started by anything that <b>raises intracellular Ca<sup>2+</sup></b>. Smooth muscle has <b>relatively few voltage-gated Na<sup>+</sup> channels</b>, so its action potential is carried mainly by <b>Ca<sup>2+</sup> flowing in</b>.' },
+        { k: 'p', x: '<mark>Contraction is started by anything that <b>raises intracellular Ca<sup>2+</sup></b>.</mark> Smooth muscle has <b>relatively few voltage-gated Na<sup>+</sup> channels</b>, so its action potential is carried mainly by <b>Ca<sup>2+</sup> flowing in</b>.' },
         { k: 'h', x: 'Three ways to raise Ca²⁺', l: 3 },
         { k: 'step', n: '1', title: 'Voltage-gated (L-type) Ca²⁺ channels', blocks: [{ k: 'p', x: 'Depolarisation of the sarcolemma opens them (VOCC).' }] },
         { k: 'step', n: '2', title: 'Calcium-induced calcium influx', blocks: [{ k: 'p', x: 'Ca<sup>2+</sup> that has entered triggers further Ca<sup>2+</sup> entry and release.' }] },
@@ -101,7 +101,7 @@ export const physiologySmoothMuscle: Hb1Lesson = {
           '<b>Reuptake into the sarcoplasmic reticulum</b> by a Ca<sup>2+</sup>-ATPase (the slide names it “sarcolemmal”; in the SR membrane it is the SR Ca<sup>2+</sup>-ATPase, SERCA).',
         ] },
         { k: 'h', x: 'Length and tension', l: 3 },
-        { k: 'p', x: 'When smooth muscle is stretched, it first shows a <b>large transient force</b> (resistance to stretch) that <b>decays to a new constant level within minutes</b>: <b>stress relaxation</b>. Because of this, it is <b>impossible to correlate length and tension accurately</b>, and smooth muscle has <b>no resting length</b>. This plasticity lets a bladder or stomach fill a great deal without its pressure rising much.' },
+        { k: 'p', x: '<mark>When smooth muscle is stretched, it first shows a <b>large transient force</b> (resistance to stretch) that <b>decays to a new constant level within minutes</b>: <b>stress relaxation</b>.</mark> Because of this, it is <b>impossible to correlate length and tension accurately</b>, and smooth muscle has <b>no resting length</b>. This plasticity lets a bladder or stomach fill a great deal without its pressure rising much.' },
         { k: 'h', x: 'All three muscle types side by side', l: 3 },
         { k: 'table', head: ['Feature', 'Skeletal', 'Cardiac', 'Smooth'], rows: [
           { c: ['Striated', 'Yes', 'Yes', '<b>No</b>'] },

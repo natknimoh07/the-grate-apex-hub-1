@@ -23,7 +23,7 @@ export const behaviouralMotivation: Hb1Lesson = {
       title: 'What motivation is',
       kicker: 'Why are you in school? Why did you get up early?',
       blocks: [
-        { k: 'term', name: 'Motives', def: 'The <b>needs, wants and interests</b> that propel organisms in certain directions: what makes us do what we do.' },
+        { k: 'term', name: 'Motives', def: '<mark>The <b>needs, wants and interests</b> that propel organisms in certain directions: what makes us do what we do.</mark>' },
         { k: 'term', name: 'Motivation', def: 'The <b>force or energy that initiates, guides and maintains goal-oriented behaviour</b>, whether grabbing a snack to reduce hunger or enrolling in college for a degree. Its forces can be <b>biological, social, emotional or cognitive</b>.' },
         { k: 'ul', items: ['<b>Define</b> motivation and explain its biological basis.', '<b>Distinguish</b> intrinsic and extrinsic motivation, biological and social motives.', '<b>Compare</b> the theories of what drives motivation, and <b>apply</b> them.'] },
       ],
@@ -33,7 +33,7 @@ export const behaviouralMotivation: Hb1Lesson = {
       title: 'The biological basis: motivation to eat',
       kicker: 'Brain, blood sugar, gut and hormones',
       blocks: [
-        { k: 'p', x: '<b>Hunger</b> is the sensation of a physiological need to eat; <b>satiety</b> is its absence, the feeling of fullness. Hunger does not come only from the stomach: the <b>brain</b>, <b>blood sugar and digestive factors</b>, and <b>hormones</b> all play a part.' },
+        { k: 'p', x: '<mark><b>Hunger</b> is the sensation of a physiological need to eat; <b>satiety</b> is its absence, the feeling of fullness.</mark> Hunger does not come only from the stomach: the <b>brain</b>, <b>blood sugar and digestive factors</b>, and <b>hormones</b> all play a part.' },
         { k: 'table', head: ['Hypothalamic area', 'If stimulated', 'If damaged'], rows: [
           { c: ['<b>Lateral hypothalamus (LH)</b>: hunger centre', 'Feeling of <b>hunger</b>', 'Never feels hungry → <b>weight loss</b>'] },
           { c: ['<b>Ventromedial hypothalamus (VMH)</b>: satiety centre', 'Feeling of <b>fullness</b>', 'Never feels full → <b>weight gain</b>'] },
@@ -80,7 +80,7 @@ export const behaviouralMotivation: Hb1Lesson = {
           { c: ['Mechanism', 'Internal tension <b>pushes</b>', 'External stimuli <b>pull</b>'] },
           { c: ['Source of motivation', '<b>Inside</b> the organism', '<b>Outside</b> the organism'] },
         ] },
-        { k: 'p', x: '<b>Behaviourist theory</b> puts the <b>environment</b> first and stresses <b>extrinsic</b> motivation: through <b>operant conditioning</b>, rewards and punishments shape future behaviour. <b>Humanistic theory</b> (Maslow) arranges needs in a <b>hierarchy</b>: basic <b>deficiency needs</b> below, <b>growth needs</b> above; each level must be met before the next motivates, and the ultimate motivator is <b>self-actualisation</b>.' },
+        { k: 'p', x: '<b>Behaviourist theory</b> puts the <b>environment</b> first and stresses <b>extrinsic</b> motivation: through <b>operant conditioning</b>, rewards and punishments shape future behaviour. <mark><b>Humanistic theory</b> (Maslow) arranges needs in a <b>hierarchy</b>: basic <b>deficiency needs</b> below, <b>growth needs</b> above; each level must be met before the next motivates, and the ultimate motivator is <b>self-actualisation</b>.</mark>' },
         { k: 'h', x: 'Arousal theory and the Yerkes–Dodson law', l: 3 },
         { k: 'p', x: 'People act to keep an <b>optimum level of arousal</b>, which differs between individuals. Bored (too low), we seek stimulation (a night out); overstimulated, we seek calm (a walk, a nap). Unlike drive theory, the aim is to <b>maintain</b> an ideal level, not to reduce tension.' },
         { k: 'box', title: 'Yerkes–Dodson law', tone: 'formula', blocks: [{ k: 'p', x: 'Performance <b>rises with arousal up to an optimal point, then falls</b> (an inverted U). Students do best in exams when <b>moderately anxious</b>: too little and they are inattentive, too much and they cannot think. Athletes can fall apart under too much stress.' }] },

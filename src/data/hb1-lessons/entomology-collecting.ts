@@ -21,7 +21,7 @@ export const entomologyCollecting: Hb1Lesson = {
       title: 'Why and how we survey',
       kicker: 'Match the method to the stage',
       blocks: [
-        { k: 'p', x: 'Insects are the most diverse animals on Earth, more than <b>two-thirds</b> of all known species. Medical entomology needs <b>real specimens</b>, collected and kept so that they can still be identified in the laboratory. Because larvae, nymphs and adults live in different places, the <b>collecting method must match the life stage</b>.' },
+        { k: 'p', x: '<mark>Insects are the most diverse animals on Earth, more than <b>two-thirds</b> of all known species.</mark> Medical entomology needs <b>real specimens</b>, collected and kept so that they can still be identified in the laboratory. Because larvae, nymphs and adults live in different places, the <b>collecting method must match the life stage</b>.' },
         ostxBio('figure-27-01-02.jpg', 800, 673, '(a) Incomplete metamorphosis (egg, nymphs, adult); (b) complete metamorphosis (egg, larva, pupa, adult).', 'Nymphs are caught like adults; larvae need their own methods.'),
         { k: 'ul', items: ['<b>Complete (holometabolous)</b>: egg → larva → pupa → adult. Larvae are soft, tubular and worm-like; fly larvae are <b>maggots</b>.', '<b>Incomplete (hemimetabolous)</b>: egg → nymph → adult; nymphs look like small adults, so they are collected the same way as adults.'] },
         { k: 'table', head: ['Survey type (CDC)', 'Purpose'], rows: [

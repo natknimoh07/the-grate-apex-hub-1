@@ -22,7 +22,7 @@ export const cellstructTechniques: Hb1Lesson = {
       title: 'Ways of getting contrast with light',
       kicker: 'Brightfield, darkfield, phase contrast',
       blocks: [
-        { k: 'p', x: 'Living cells are nearly <b>colourless and transparent</b>, and the eye sees only differences in <b>colour</b> (wavelength) or <b>brightness</b> (amplitude). Each technique below is a different trick for creating contrast.' },
+        { k: 'p', x: '<mark>Living cells are nearly <b>colourless and transparent</b>, and the eye sees only differences in <b>colour</b> (wavelength) or <b>brightness</b> (amplitude).</mark> Each technique below is a different trick for creating contrast.' },
         { k: 'h', x: 'Brightfield microscopy', l: 3 },
         { k: 'p', x: 'The substage condenser gathers lamp light into a <b>cone</b> focused on the specimen. A specimen shows only if it changes the speed and path of light (its <b>refractive index and opacity</b>) enough to make contrast. If its refractive index is close to the medium’s, it is <b>invisible</b>. So specimens need natural contrast or <b>staining</b>, which usually <b>kills</b> them: brightfield cannot show transparent living cells or thin unstained material well.' },
         { k: 'h', x: 'Darkfield microscopy', l: 3 },
@@ -63,7 +63,7 @@ export const cellstructTechniques: Hb1Lesson = {
         ] },
         ostxMicro('m02-01-fluorescen.jpg', 492, 353, 'Endothelial cells stained with three fluorescent dyes: nuclei blue (DAPI), microtubules green, actin filaments red.', 'Each dye marks one structure; the rest of the cell stays dark.'),
         { k: 'box', title: 'Epifluorescence and the dichroic mirror', tone: 'formula', blocks: [{ k: 'p', x: 'In most fluorescence microscopes the <b>objective does two jobs</b>: it focuses the <b>excitation</b> light onto the sample, and collects the <b>emitted</b> fluorescence. Excitation and emission both travel through the objective: <b>epifluorescence</b>. A <b>dichroic mirror</b> separates the two light paths (reflecting the excitation light down and letting the longer-wavelength emission through), so the image is free of background glare.' }] },
-        { k: 'term', name: 'Immunofluorescence', def: 'Antibodies against a particular protein are linked to a fluorescent dye such as <b>fluorescein</b> and applied to cells; only structures containing that protein glow. Widely used in microbiology to identify organisms.' },
+        { k: 'term', name: 'Immunofluorescence', def: '<mark>Antibodies against a particular protein are linked to a fluorescent dye such as <b>fluorescein</b> and applied to cells; only structures containing that protein glow.</mark> Widely used in microbiology to identify organisms.' },
       ],
     },
     {

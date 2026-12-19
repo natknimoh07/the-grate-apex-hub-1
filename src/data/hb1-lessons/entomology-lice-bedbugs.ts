@@ -22,7 +22,7 @@ export const entomologyLiceBedbugs: Hb1Lesson = {
       title: 'Lice: permanent ectoparasites',
       kicker: 'Order Phthiraptera',
       blocks: [
-        { k: 'p', x: 'Lice are <b>permanent ectoparasites</b> of birds and mammals: <b>dorsoventrally flattened</b>, <b>wingless</b>, small (0.4–10 mm), with short stout legs ending in strong <b>claws</b> and small or absent eyes. Their whole life is spent on the host, with <b>incomplete metamorphosis</b>: eggs (<b>nits</b>) cemented to hair or feathers, <b>three nymphal stages</b> and adults. They are very <b>host-specific</b>, die quickly off the host, and spread by <b>close contact</b>.' },
+        { k: 'p', x: '<mark>Lice are <b>permanent ectoparasites</b> of birds and mammals: <b>dorsoventrally flattened</b>, <b>wingless</b>, small (0.4–10 mm), with short stout legs ending in strong <b>claws</b> and small or absent eyes.</mark> Their whole life is spent on the host, with <b>incomplete metamorphosis</b>: eggs (<b>nits</b>) cemented to hair or feathers, <b>three nymphal stages</b> and adults. They are very <b>host-specific</b>, die quickly off the host, and spread by <b>close contact</b>.' },
         { k: 'table', head: ['', 'Biting lice (Mallophaga)', 'Sucking lice (Anoplura)'], rows: [
           { c: ['Head', '<b>Broad</b>, wider than the thorax (for chewing muscles)', '<b>Narrow</b>, narrower than the thorax'] },
           { c: ['Mouthparts', '<b>Chewing</b>', '<b>Piercing–sucking</b>'] },
@@ -55,7 +55,7 @@ export const entomologyLiceBedbugs: Hb1Lesson = {
           '<b>3 nymphal instars</b> over 7–14 days; maturity at <b>16–27 days</b>; adults live about <b>1 month</b> and are very sensitive to temperature (they leave a feverish or dead body). Heavy infestations can exceed 10 000 lice and nits.',
           'Predisposing factors: <b>cold climate</b>, <b>poverty</b>, <b>overcrowding</b>, refugee camps, disasters, homeless shelters, not washing or changing clothes.',
         ] },
-        { k: 'term', name: 'Pediculosis', def: 'Infestation with lice on any part of the body. It brings weariness, irritability, intense <b>itching (pruritus)</b> and rash from allergy to the bites, weeping skin and hay-fever-like symptoms. Sensitisation to louse saliva takes <b>4–6 weeks</b>, so a first infestation may not itch at first; the allergic rash can be <b>morbilliform</b> (measles-like), with excoriations from scratching, swollen lymph nodes and secondary bacterial infection such as impetigo. Pubic lice can spread from the pubic area to the perineum, thighs, umbilicus, chest, moustache, beard and eyelashes. After years of bites and scratching the skin thickens and darkens: <b>vagabond’s disease</b> (morbus errorum).' },
+        { k: 'term', name: 'Pediculosis', def: 'Infestation with lice on any part of the body. It brings weariness, irritability, intense <b>itching (pruritus)</b> and rash from allergy to the bites, weeping skin and hay-fever-like symptoms. Sensitisation to louse saliva takes <b>4–6 weeks</b>, so a first infestation may not itch at first; the allergic rash can be <b>morbilliform</b> (measles-like), with excoriations from scratching, swollen lymph nodes and secondary bacterial infection such as impetigo. Pubic lice can spread from the pubic area to the perineum, thighs, umbilicus, chest, moustache, beard and eyelashes. <mark>After years of bites and scratching the skin thickens and darkens: <b>vagabond’s disease</b> (morbus errorum).</mark>' },
       ],
     },
     {
@@ -78,7 +78,7 @@ export const entomologyLiceBedbugs: Hb1Lesson = {
           { c: ['<b>Body lice</b>', 'Eggs and lice in the <b>seams of clothing</b>, or lice on the skin'] },
           { c: ['<b>Pubic lice</b>', 'A crab louse or eggs in pubic hair (or eyebrows, eyelashes, beard, armpit); a magnifying lens helps'] },
         ] },
-        { k: 'p', x: '<b>Delousing</b>: hot water and hot air, <b>ironing</b> (especially seams), fumigation and good hygiene. <b>Treatment</b>: topical lotions, sprays and shampoos, e.g. <b>1% permethrin</b> or pyrethrins with <b>piperonyl butoxide</b>, repeated to catch newly hatched nymphs.' },
+        { k: 'p', x: '<mark><b>Delousing</b>: hot water and hot air, <b>ironing</b> (especially seams), fumigation and good hygiene.</mark> <b>Treatment</b>: topical lotions, sprays and shampoos, e.g. <b>1% permethrin</b> or pyrethrins with <b>piperonyl butoxide</b>, repeated to catch newly hatched nymphs.' },
         { k: 'table', head: ['Louse', 'Treatment and control (slides 56–60)'], rows: [
           { c: ['<b>Head</b>', 'Check all household members and close contacts; treat those actively infested. <b>Pediculicides</b>: if only weakly <b>ovicidal</b> (egg-killing), re-treat routinely; if strongly ovicidal, re-treat only if live lice remain several days later. Time the re-treatment <b>after all eggs have hatched but before new eggs are laid</b>. Wash hats, scarves, pillowcases, bedding, clothes and towels used in the <b>2 days</b> before treatment in hot water and dry hot: lice and eggs die after <b>5 minutes above 53.5 °C</b>. Dry-clean what cannot be washed, or seal it in a <b>plastic bag for 2 weeks</b>; do not share combs, hats or towels; vacuum furniture and floors for fallen hairs with nits. Nit combs alone are not very effective.'] },
           { c: ['<b>Body</b>', 'Mainly <b>personal hygiene</b>: at least a weekly change into clean clothes; launder clothing, bedding and towels in hot water (about <b>54 °C</b>) and machine-dry hot; boiling, dry heat and dry cleaning also work.'] },
@@ -93,7 +93,7 @@ export const entomologyLiceBedbugs: Hb1Lesson = {
       title: 'Bed bugs',
       kicker: 'Red coats, mahogany flats, wall lice',
       blocks: [
-        { k: 'p', x: 'Order <b>Hemiptera</b> (true bugs, the largest exopterygote order), family <b>Cimicidae</b>: <b>Cimex lectularius</b> (temperate, cosmopolitan) and <b>Cimex hemipterus</b> (tropical). They are <b>temporary ectoparasites</b> of man (occasionally birds, bats and rodents) and <b>obligate blood-feeders</b>.' },
+        { k: 'p', x: '<mark>Order <b>Hemiptera</b> (true bugs, the largest exopterygote order), family <b>Cimicidae</b>: <b>Cimex lectularius</b> (temperate, cosmopolitan) and <b>Cimex hemipterus</b> (tropical).</mark> They are <b>temporary ectoparasites</b> of man (occasionally birds, bats and rodents) and <b>obligate blood-feeders</b>.' },
         { k: 'table', head: ['Feature', 'Description'], rows: [
           { c: ['Body', 'Oval, <b>flattened dorsoventrally</b>, short, broad and squat; pale yellow-brown unfed, <b>mahogany</b> when fed'] },
           { c: ['Head', 'Short, broad, with prominent <b>lateral compound eyes</b>, <b>4-segmented antennae</b> and a <b>3-segmented proboscis</b> folded under the body'] },

@@ -21,7 +21,7 @@ export const commskillsErrors: Hb1Lesson = {
       title: 'Sentence fragments',
       kicker: 'Looks like a sentence, is not one',
       blocks: [
-        { k: 'term', name: 'Sentence fragment', def: 'A phrase or dependent clause <b>punctuated like a sentence</b> (capital letter, full stop) that does <b>not express a complete thought</b>. A true sentence needs a <b>subject</b>, a <b>finite verb</b> and a <b>complete thought</b>; a fragment lacks at least one.' },
+        { k: 'term', name: 'Sentence fragment', def: '<mark>A phrase or dependent clause <b>punctuated like a sentence</b> (capital letter, full stop) that does <b>not express a complete thought</b>.</mark> A true sentence needs a <b>subject</b>, a <b>finite verb</b> and a <b>complete thought</b>; a fragment lacks at least one.' },
         { k: 'p', x: 'Fragments leave you waiting: “When I was going home.” “By the coconut tree.” “Whenever I am waiting for an important phone call.” “At the end of the movie, when the battle began.” “Although I had never played soccer before.”' },
         { k: 'table', head: ['Type', 'Fragment', 'Revised'], rows: [
           { c: ['<b>Dependent-word</b>: begins with after, until, when, although, because, if, since…', 'After I cashed my paycheck. I treated myself to dinner. / I won’t leave the house. Until I hear from you.', 'After I cashed my paycheck, I treated myself to dinner. / I won’t leave the house until I hear from you.'] },
@@ -44,7 +44,7 @@ export const commskillsErrors: Hb1Lesson = {
       title: 'Run-on sentences',
       kicker: 'Two thoughts, no proper break',
       blocks: [
-        { k: 'term', name: 'Run-on sentence', def: 'Two or more <b>independent clauses</b> joined without the right punctuation or conjunction, so the reader cannot see where one thought ends.' },
+        { k: 'term', name: 'Run-on sentence', def: '<mark>Two or more <b>independent clauses</b> joined without the right punctuation or conjunction, so the reader cannot see where one thought ends.</mark>' },
         { k: 'cards', items: [
           { title: 'Fused sentence', blocks: [{ k: 'p', x: '<b>No punctuation at all</b> between the clauses: “The bus stopped suddenly I found myself in an old man’s lap.” “We heard the noise in the garage two birds had flown in.” “I studied for the test all weekend I am well prepared for it.”' }] },
           { title: 'Comma splice', blocks: [{ k: 'p', x: 'Only a <b>comma</b> between the clauses: “The bus stopped suddenly, I found myself in an old man’s lap.”' }] },
@@ -64,7 +64,7 @@ export const commskillsErrors: Hb1Lesson = {
       title: 'Parallelism',
       kicker: 'Keep a series in step',
       blocks: [
-        { k: 'term', name: 'Parallelism', def: 'Items in a series must be <b>balanced</b>: the same grammatical <b>category</b> (noun, verb…), <b>form</b> (number, aspect, voice) and <b>function</b>. Faulty parallelism mixes them.' },
+        { k: 'term', name: 'Parallelism', def: '<mark>Items in a series must be <b>balanced</b>: the same grammatical <b>category</b> (noun, verb…), <b>form</b> (number, aspect, voice) and <b>function</b>.</mark> Faulty parallelism mixes them.' },
         { k: 'table', head: ['Parallel ✓', 'Faulty ✗ → revised'], rows: [
           { c: ['Dancing, singing and writing are my hobbies. (all gerunds)', 'I prefer tennis, handball, and <b>playing golf</b>. → tennis, handball, and golf.'] },
           { c: ['To dance, to sing and to write are my hobbies. (all infinitives)', 'He works hard, he keeps calm and <b>well-liked</b>. → he works hard, keeps calm, and is well-liked.'] },
@@ -79,7 +79,7 @@ export const commskillsErrors: Hb1Lesson = {
       title: 'Shift constructions',
       kicker: 'Stay consistent',
       blocks: [
-        { k: 'term', name: 'Shift construction', def: 'A kind of faulty parallelism: a sudden, needless change in <b>person, number, tense, voice or mood</b> (or level of diction) that confuses the reader, often across a whole paragraph.' },
+        { k: 'term', name: 'Shift construction', def: '<mark>A kind of faulty parallelism: a sudden, needless change in <b>person, number, tense, voice or mood</b> (or level of diction) that confuses the reader, often across a whole paragraph.</mark>' },
         { k: 'table', head: ['Shift in', 'Wrong', 'Revised'], rows: [
           { c: ['<b>Person</b> (I/we; you; he/she/they, one, a person, people)', 'If a person works hard, <b>you</b> can gain recognition.', 'If you work hard, you can… / If a person works hard, he or she can… / Best: If <b>people</b> work hard, <b>they</b> can gain recognition.'] },
           { c: ['<b>Number</b> (pronoun and antecedent)', 'If a student does not understand a lesson, <b>they</b> should consult the instructor.', 'If <b>students</b> do not understand…, they should… / A student who does not understand a lesson should consult the instructor.'] },
@@ -87,7 +87,7 @@ export const commskillsErrors: Hb1Lesson = {
           { c: ['<b>Voice</b> (active: subject acts; passive: subject is acted on)', 'Newsgroups cover many topics. Forums for meeting people <b>are provided</b> in these groups. / Drought and windstorms made farming impossible and many families <b>were forced</b> to leave Okom village due to starvation.', '…cover many topics and <b>provide</b> forums… / …and <b>starvation forced</b> many families to leave Okom village.'] },
           { c: ['<b>Mood</b> (indicative: fact/question; imperative: command; subjunctive: condition/wish)', 'Cook the mixture slowly, and <b>you should stir</b> it until the sugar dissolves.', 'Cook the mixture slowly and <b>stir</b> it until the sugar dissolves.'] },
         ] },
-        { k: 'p', x: 'Each point of view is fine on its own (“People should not drive when they have been drinking”, “One should not drive when one has been drinking”, “You should not drive when you have been drinking”); the error is <b>mixing</b> them. Which shift? “A bank owes more to its customers than <b>is held</b> in reserve” → voice (than <i>it holds</i>); “Then demand will exceed supplies, and banks <b>failed</b>” → tense; “a person’s losses are small because the government insures <b>your</b> deposits” → person.' },
+        { k: 'p', x: 'Each point of view is fine on its own (“People should <i>not</i> drive when they have been drinking”, “One should not drive when one has been drinking”, “You should not drive when you have been drinking”); the error is <b>mixing</b> them. Which shift? “A bank owes more to its customers than <b>is held</b> in reserve” → voice (than <i>it holds</i>); “Then demand will exceed supplies, and banks <b>failed</b>” → tense; “a person’s losses are small because the government insures <b>your</b> deposits” → person.' },
         { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'Modern dictionaries accept <b>singular “they”</b> for a person of unknown gender (“If a student is ill, they should report it”), and many style guides now prefer it. For this course, follow the lecture: keep the antecedent and pronoun the same number, most simply by making both plural.' }] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Fragment = no subject, no finite verb, or no complete thought: dependent-word, -ing, added-details, missing-subject.',

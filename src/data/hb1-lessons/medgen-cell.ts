@@ -23,7 +23,7 @@ export const medgenCell: Hb1Lesson = {
       kicker: 'Membranes make compartments',
       blocks: [
         ostxBio('figure-04-03-01a.jpg', 519, 587, 'A typical animal cell and its organelles.', 'Each membrane-bound compartment runs its own set of reactions.'),
-        { k: 'p', x: 'Every cell is bounded and divided by <b>membranes</b> into compartments, each specialised for a set of tasks. A cell’s <b>shape follows its function</b>: the <b>biconcave red cell</b> for gas exchange, the <b>long neuron</b> for conduction, the <b>streamlined sperm</b> for swimming.' },
+        { k: 'p', x: '<mark>Every cell is bounded and divided by <b>membranes</b> into compartments, each specialised for a set of tasks.</mark> A cell’s <b>shape follows its function</b>: the <b>biconcave red cell</b> for gas exchange, the <b>long neuron</b> for conduction, the <b>streamlined sperm</b> for swimming.' },
         { k: 'box', title: 'Exam trap: the microsome', tone: 'red', blocks: [{ k: 'p', x: 'Complete cells always contain <b>ribosomes</b>. A <b>microsome</b> is <b>not</b> an organelle of the living cell: it is an artificial vesicle made from fragmented ER when cells are <b>homogenised</b> in the laboratory. Exclude it from any list of organelles of an intact cell.' }] },
         { k: 'h', x: 'Plasma membrane and cell surface', l: 3 },
         { k: 'p', x: 'A <b>fluid mosaic</b>: a phospholipid bilayer with proteins, cholesterol and glycolipids.' },
@@ -61,7 +61,7 @@ export const medgenCell: Hb1Lesson = {
       title: 'Lysosomes, peroxisomes and mitochondria',
       kicker: 'Digestion, detoxification, energy',
       blocks: [
-        { k: 'p', x: '<b>Lysosomes</b>: Golgi-derived vesicles of <b>acid hydrolases</b> (proteases, nucleases, lipases, glycosidases) for intracellular digestion, <b>autophagy</b> and organelle turnover. Disordered autophagy is linked to cancer; missing enzymes cause <b>lysosomal storage diseases</b>:' },
+        { k: 'p', x: '<mark><b>Lysosomes</b>: Golgi-derived vesicles of <b>acid hydrolases</b> (proteases, nucleases, lipases, glycosidases) for intracellular digestion, <b>autophagy</b> and organelle turnover.</mark> Disordered autophagy is linked to cancer; missing enzymes cause <b>lysosomal storage diseases</b>:' },
         { k: 'table', head: ['Disease', 'Missing enzyme', 'Result'], rows: [
           { c: ['<b>Hurler syndrome</b>', '<b>α-L-iduronidase</b> (one enzyme, not the lysosomes themselves)', 'Glycosaminoglycans accumulate'] },
           { c: ['<b>Pompe disease</b> (glycogen storage type II)', 'Lysosomal <b>acid α-glucosidase</b>', 'Liver, heart and muscle cells engorged with <b>glycogen</b>'] },
@@ -87,7 +87,7 @@ export const medgenCell: Hb1Lesson = {
       kicker: 'Building, shaping, linking',
       blocks: [
         ostxBio('figure-04-03-06.jpg', 544, 440, 'A ribosome: a large and a small subunit, with mRNA between them.', 'Ribonucleoprotein, without a membrane.'),
-        { k: 'p', x: '<b>Ribosomes</b> are <b>membrane-less</b> ribonucleoprotein particles that translate mRNA. They are the one organelle found in <b>all five kingdoms</b> (Monera, Protista, Fungi, Plantae, Animalia). <b>Free</b> ribosomes make cytosolic proteins; <b>RER-bound</b> ones make secreted and membrane proteins.' },
+        { k: 'p', x: '<mark><b>Ribosomes</b> are <b>membrane-less</b> ribonucleoprotein particles that translate mRNA.</mark> They are the one organelle found in <b>all five kingdoms</b> (Monera, Protista, Fungi, Plantae, Animalia). <b>Free</b> ribosomes make cytosolic proteins; <b>RER-bound</b> ones make secreted and membrane proteins.' },
         ostxBio('figure-04-05-01.jpg', 544, 694, 'The three kinds of cytoskeletal filament in a cell.', 'Microfilaments line the cortex; microtubules radiate from the centre; intermediate filaments give strength.'),
         { k: 'table', head: ['Filament', 'Subunit', 'Diameter', 'Function'], rows: [
           { c: ['<b>Microtubules</b>', 'α/β-<b>tubulin</b>', '<b>~25 nm</b>', 'Shape, transport with motors, <b>spindle</b>, cilia, flagella, centrioles'] },
@@ -120,7 +120,7 @@ export const medgenCell: Hb1Lesson = {
           { c: ['<b>Oncogenes</b>', 'Overactive forms of normal <b>proto-oncogenes</b> that drive growth (<b>RAS, MYC</b>): gain of function'] },
           { c: ['<b>Tumour suppressors</b>', 'Restrain growth or promote repair/apoptosis (<b>TP53, RB1, NF1</b>): cancer usually needs <b>loss of both alleles</b>'] },
         ] },
-        { k: 'p', x: '<b>Neurofibromatosis type 1</b> (loss of the <b>NF1</b> tumour suppressor): <b>café-au-lait spots</b> and <b>neurofibromas</b>.' },
+        { k: 'p', x: '<mark><b>Neurofibromatosis type 1</b> (loss of the <b>NF1</b> tumour suppressor): <b>café-au-lait spots</b> and <b>neurofibromas</b>.</mark>' },
         { k: 'box', title: 'G0, the resting state', tone: 'formula', blocks: [{ k: 'ul', items: [
           'Cells that leave the cycle enter <b>G0</b>. A G0 cell is <b>not destined to die</b> and keeps the normal <b>2n</b> (G1) DNA content, not 4n.',
           '<b>Neurons</b> (and essentially skeletal and cardiac muscle) are permanently in G0. <b>Liver</b> cells sit in G0 but can re-enter the cycle to regenerate.',

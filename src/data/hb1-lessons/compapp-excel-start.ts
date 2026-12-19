@@ -22,7 +22,7 @@ export const compappExcelStart: Hb1Lesson = {
       kicker: 'The electronic accounting worksheet',
       blocks: [
         { k: 'p', x: 'The <b>Microsoft Office</b> suite includes <b>Word</b> (word processor for professional documents), <b>Access</b> (database management), <b>PowerPoint</b> (presentations), <b>Outlook</b> (e-mail and calendar), <b>Publisher</b> (desktop publishing) and <b>Excel</b>, the <b>spreadsheet</b> application.' },
-        { k: 'term', name: 'Spreadsheet (electronic spreadsheet)', def: 'A program that is the <b>electronic equivalent of the accounting worksheet</b>: both have <b>rows and columns</b>, and their intersections (<b>cells</b>) store numbers and text. It handles everything from simple totals, products and percentages to complex automated calculation and analysis. The word is used for the program and for the sheet itself (Excel calls the sheet a <b>worksheet</b>).' },
+        { k: 'term', name: 'Spreadsheet (electronic spreadsheet)', def: '<mark>A program that is the <b>electronic equivalent of the accounting worksheet</b>: both have <b>rows and columns</b>, and their intersections (<b>cells</b>) store numbers and text.</mark> It handles everything from simple totals, products and percentages to complex automated calculation and analysis. The word is used for the program and for the sheet itself (Excel calls the sheet a <b>worksheet</b>).' },
         { k: 'table', head: ['Area of use', 'Examples from the slides'], rows: [
           { c: ['<b>Accounting</b> (KNUST, CSIR, SSNIT, Bank of Ghana)', 'Budgets, balance sheets, trial balances, cash flows, project costing, inventory, payroll; discounts, loans, tax, investment and interest; forecasting; investment proposals'] },
           { c: ['<b>Science</b> (mathematicians, engineers, physicists, chemists, meteorologists, statisticians, biologists)', 'Averages, standard deviation, variance, R²; regression coefficients, ANOVA; simultaneous equations; frequency tables'] },
@@ -59,7 +59,7 @@ export const compappExcelStart: Hb1Lesson = {
           'Numbers may contain only <b>0–9 − + / . E e</b>; apart from the digits, none of these may appear twice, so 2.4e4e2 and 2.3.3 are treated as <b>text</b>. Excel stores both the <b>value</b> and its display <b>format</b>.',
           'A <b>fraction</b> such as 7½ is typed <b>7 1/2</b> (with a space); ½ alone is <b>0 1/2</b>, otherwise Excel reads 1/2 as a <b>date</b>.',
         ] },
-        { k: 'p', x: 'Dates and times become <b>serial numbers</b>, so Excel can calculate with them. A date’s serial is the count of days from the start of the 20th century: 1/1/1900 is day 1, so <b>1/1/1902 is 732</b>. A time is a <b>decimal fraction of a 24-hour day</b> (12:00 noon = 0.5). A correctly entered date shows in the formula bar as m/d/yyyy and, in an unformatted cell, <b>aligns right</b> like a number; in a cell already given a number format it shows its serial number.' },
+        { k: 'p', x: 'Dates and times become <b>serial numbers</b>, so Excel can calculate with them. <mark>A date’s serial is the count of days from the start of the 20th century: 1/1/1900 is day 1, so <b>1/1/1902 is 732</b>.</mark> A time is a <b>decimal fraction of a 24-hour day</b> (12:00 noon = 0.5). A correctly entered date shows in the formula bar as m/d/yyyy and, in an unformatted cell, <b>aligns right</b> like a number; in a cell already given a number format it shows its serial number.' },
         { k: 'table', head: ['Shortcut', 'Does'], rows: [
           { c: ['Ctrl + ;', 'Enters today’s date'] },
           { c: ['Ctrl + :', 'Enters the current time'] },
@@ -93,7 +93,7 @@ export const compappExcelStart: Hb1Lesson = {
           { c: ['Ctrl + Shift + + (plus)', 'Insert cells, rows or columns'] },
         ] },
         { k: 'box', title: 'Erasing a cell properly', tone: 'recall', blocks: [{ k: 'p', x: 'Never “erase” by typing a <b>space</b>: the cell then contains a space, which causes problems later (it is not empty). Use <b>Del</b> or <b>Home → Editing → Clear</b>, which offers: <b>Clear All</b> (contents, notes and formats, back to General), <b>Clear Contents</b> (keeps formats and notes), <b>Clear Comments</b> (keeps contents and formats), plus Clear Formats.' }] },
-        { k: 'p', x: '<b>Deleting</b> cells removes them completely and slides neighbouring cells in to fill the gap. Select, then Ctrl + −, right-click → Delete, or Home → Cells → Delete; the <b>Delete</b> dialog asks: <b>shift cells left</b>, <b>shift cells up</b>, <b>entire row</b> or <b>entire column</b> (no dialog if a whole row or column was selected). <b>Inserting</b> works the same way (Ctrl + Shift + +, right-click → Insert, Home → Cells → Insert) with the <b>Insert</b> dialog.' },
+        { k: 'p', x: '<b>Deleting</b> cells removes them completely and slides neighbouring cells in to fill the gap. <mark>Select, then Ctrl + −, right-click → Delete, or Home → Cells → Delete; the <b>Delete</b> dialog asks: <b>shift cells left</b>, <b>shift cells up</b>, <b>entire row</b> or <b>entire column</b> (no dialog if a whole row or column was selected).</mark> <b>Inserting</b> works the same way (Ctrl + Shift + +, right-click → Insert, Home → Cells → Insert) with the <b>Insert</b> dialog.' },
       ],
     },
     {
@@ -101,7 +101,7 @@ export const compappExcelStart: Hb1Lesson = {
       title: 'Filling data automatically',
       kicker: 'The fill handle, Fill commands and series',
       blocks: [
-        { k: 'p', x: 'The <b>fill handle</b> is the small square at the bottom-right of the selection. Drag it to copy data or continue a pattern (numbers, text-with-numbers, dates, times). It is on by default: <b>File → Options → Advanced → Enable fill handle and cell drag-and-drop</b>; keep <b>Alert before overwriting cells</b> ticked so you are warned before replacing data.' },
+        { k: 'p', x: '<mark>The <b>fill handle</b> is the small square at the bottom-right of the selection.</mark> Drag it to copy data or continue a pattern (numbers, text-with-numbers, dates, times). It is on by default: <b>File → Options → Advanced → Enable fill handle and cell drag-and-drop</b>; keep <b>Alert before overwriting cells</b> ticked so you are warned before replacing data.' },
         { k: 'ul', items: [
           'After dragging, the <b>Auto Fill Options</b> button lets you choose, e.g. <b>Fill Formatting Only</b> or <b>Fill Without Formatting</b>. Hide the button: File → Options → Advanced → Cut, copy and paste → clear <b>Show Paste Options buttons</b>.',
           '<b>Home → Editing → Fill → Down, Right, Up or Left</b> fills the active cell from a neighbour. <b>Ctrl + D</b> fills from the cell <b>above</b>; <b>Ctrl + R</b> from the cell to the <b>left</b> (this works for formulas too).',

@@ -25,7 +25,7 @@ export const bmcAlkenes: Hb1Lesson = {
       title: 'The carbon–carbon double bond',
       kicker: 'Why alkenes react',
       blocks: [
-        { k: 'p', x: '<b>Alkenes</b> are hydrocarbons with a carbon–carbon <b>double bond</b>. The double bond is stronger than a single bond, yet it is the <b>source of the reactivity</b> of these molecules. Nature uses alkenes widely — ethylene, a plant hormone; insect alarm pheromones and termite trail markers; and the bacterial anticancer agent calicheamicin.', lede: 1 },
+        { k: 'p', x: '<mark><b>Alkenes</b> are hydrocarbons with a carbon–carbon <b>double bond</b>.</mark> The double bond is stronger than a single bond, yet it is the <b>source of the reactivity</b> of these molecules. Nature uses alkenes widely — ethylene, a plant hormone; insect alarm pheromones and termite trail markers; and the bacterial anticancer agent calicheamicin.', lede: 1 },
         { k: 'table', head: ['Bond', 'Carbon', 'Shape', 'Bonds between the two carbons'], rows: [
           { c: ['C–C (alkane)', 'sp<sup>3</sup>', 'Tetrahedral, 109.5°', 'One σ'] },
           { c: ['C=C (alkene)', 'sp<sup>2</sup> (2s + two 2p), one p left over', 'Trigonal planar, 120°', 'One σ + one π'] },
@@ -52,7 +52,7 @@ export const bmcAlkenes: Hb1Lesson = {
       title: 'Electrophilic addition and Markovnikov’s rule',
       kicker: 'The main reaction',
       blocks: [
-        { k: 'p', x: 'In <b>electrophilic addition</b>, an electrophile such as H<sup>+</sup> is drawn to the π electrons and adds first, leaving a positive carbon — a <b>carbocation intermediate</b> (formed during the reaction but not a product). A nucleophile such as Br<sup>−</sup> then joins it. Overall, X–Y adds across C=C.', lede: 1 },
+        { k: 'p', x: '<mark>In <b>electrophilic addition</b>, an electrophile such as H<sup>+</sup> is drawn to the π electrons and adds first, leaving a positive carbon — a <b>carbocation intermediate</b> (formed during the reaction but not a product).</mark> A nucleophile such as Br<sup>−</sup> then joins it. Overall, X–Y adds across C=C.', lede: 1 },
         { k: 'p', x: '<b>Markovnikov’s rule</b> (V. W. Markovnikov, 1838–1904): when HX adds to an unsymmetrical alkene, the <b>hydrogen goes to the carbon that already has more hydrogens</b> — “the rich get richer” — and X to the <b>more substituted</b> carbon. The reason: the slow first step makes the carbocation, and a secondary or tertiary carbocation is more stable and forms faster than a primary one. The anti-Markovnikov product, via a primary carbocation, is minor.' },
         { k: 'p', x: 'A reaction that gives one possible product in larger amounts is <b>regioselective</b>; one that gives only one (100%) is <b>regiospecific</b>.' },
         { k: 'box', title: 'Watch out', tone: 'trap', blocks: [{ k: 'p', x: 'A carbocation can <b>rearrange</b> to a more stable one before the nucleophile arrives, so the major product may have a rearranged skeleton. And HBr with <b>peroxides/oxygen</b> adds the <b>anti-Markovnikov</b> way.' }] },
@@ -73,7 +73,7 @@ export const bmcAlkenes: Hb1Lesson = {
       title: 'Cis/trans isomers and conjugation',
       kicker: 'Shape and stability',
       blocks: [
-        { k: 'p', x: 'Unlike a single bond, a C=C <b>cannot rotate</b>: twisting would break the π overlap. So groups on the two carbons are fixed on the <b>same side (cis)</b> or <b>opposite sides (trans)</b> — <b>geometric isomers</b>.', lede: 1 },
+        { k: 'p', x: '<mark>Unlike a single bond, a C=C <b>cannot rotate</b>: twisting would break the π overlap.</mark> So groups on the two carbons are fixed on the <b>same side (cis)</b> or <b>opposite sides (trans)</b> — <b>geometric isomers</b>.', lede: 1 },
         { k: 'p', x: 'Double and single bonds that alternate are <b>conjugated</b>, and conjugation brings <b>extra stability</b> — in chains (1,3-butadiene) and in rings (1,3-cyclohexadiene). Three conjugated double bonds in a six-membered ring is <b>benzene</b>, which reacts with Br<sub>2</sub> only with a catalyst, and then by <b>substitution, not addition</b> — see the Aromatic Compounds lesson.' },
       ],
     },
@@ -124,7 +124,7 @@ export const bmcAlkynes: Hb1Lesson = {
       kicker: 'sp carbons',
       blocks: [
         { k: 'p', x: '<b>Alkynes</b> have a carbon–carbon <b>triple bond</b> and the general formula <b>C<sub>n</sub>H<sub>2n−2</sub></b>. The simplest is <b>ethyne (acetylene)</b>, C<sub>2</sub>H<sub>2</sub>, H–C≡C–H.', lede: 1 },
-        { k: 'p', x: 'A carbon with only two bonding partners needs only two hybrid orbitals: the 2s mixes with one 2p to give two <b>sp</b> orbitals pointing <b>180°</b> apart, so the molecule is <b>linear</b>. Two p orbitals are left on each carbon; they overlap to give <b>two π bonds</b> on top of the σ bond — the triple bond. A linear alkyne cannot have cis/trans isomers.' },
+        { k: 'p', x: '<mark>A carbon with only two bonding partners needs only two hybrid orbitals: the 2s mixes with one 2p to give two <b>sp</b> orbitals pointing <b>180°</b> apart, so the molecule is <b>linear</b>.</mark> Two p orbitals are left on each carbon; they overlap to give <b>two π bonds</b> on top of the σ bond — the triple bond. A linear alkyne cannot have cis/trans isomers.' },
         { k: 'p', x: 'Alkynes are weakly or non-polar, cannot hydrogen-bond, have relatively low melting and boiling points, and do not dissolve in water.' },
       ],
     },
@@ -145,7 +145,7 @@ export const bmcAlkynes: Hb1Lesson = {
       title: 'Terminal alkynes are acids',
       kicker: 'Electronegativity of sp carbon',
       blocks: [
-        { k: 'p', x: 'An <b>sp carbon has more s character</b> (50%) than sp<sup>2</sup> or sp<sup>3</sup>, so its electrons sit closer to the nucleus and it is more <b>electronegative</b>. The ≡C–H bond is therefore more polar, and a <b>terminal alkyne is a weak acid</b>: weaker than water, but able to lose H<sup>+</sup> to a very strong base (NaNH<sub>2</sub> in liquid NH<sub>3</sub>) to give an <b>acetylide ion</b>, RC≡C:<sup>−</sup>. Alkanes and alkenes do not react this way.', lede: 1 },
+        { k: 'p', x: '<mark>An <b>sp carbon has more s character</b> (50%) than sp<sup>2</sup> or sp<sup>3</sup>, so its electrons sit closer to the nucleus and it is more <b>electronegative</b>.</mark> The ≡C–H bond is therefore more polar, and a <b>terminal alkyne is a weak acid</b>: weaker than water, but able to lose H<sup>+</sup> to a very strong base (NaNH<sub>2</sub> in liquid NH<sub>3</sub>) to give an <b>acetylide ion</b>, RC≡C:<sup>−</sup>. Alkanes and alkenes do not react this way.', lede: 1 },
         { k: 'p', x: 'Acid strength: <b>CH<sub>4</sub> &lt; NH<sub>3</sub> &lt; HC≡CH &lt; ROH &lt; H<sub>2</sub>O &lt; HF</b>. So NaOH cannot deprotonate acetylene (water is the stronger acid), but LiNH<sub>2</sub> or CH<sub>3</sub>MgBr can, and active metals (Na) give the sodium acetylide and H<sub>2</sub>.' },
       ],
     },

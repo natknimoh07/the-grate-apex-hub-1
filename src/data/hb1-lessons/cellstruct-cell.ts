@@ -23,7 +23,7 @@ export const cellstructCell: Hb1Lesson = {
       title: 'The cell and cell theory',
       kicker: 'The smallest unit of life',
       blocks: [
-        { k: 'term', name: 'Cell', def: 'The <b>smallest unit of life</b> that can independently carry out all the functions of life: the basic, living, <b>structural and functional unit</b> of every organism, capable of independent reproduction.' },
+        { k: 'term', name: 'Cell', def: '<mark>The <b>smallest unit of life</b> that can independently carry out all the functions of life: the basic, living, <b>structural and functional unit</b> of every organism, capable of independent reproduction.</mark>' },
         { k: 'p', x: 'Like us, single cells <b>grow, reproduce, process information, respond to stimuli</b> and carry out a huge range of <b>chemical reactions</b> (metabolism): the abilities that define life. Even a unicellular organism (a bacterium, an amoeba) shows all of them, which is why the cell is the fundamental unit of life. An organism’s activity depends on the individual and collective activity of its cells, and each cell’s chemistry is dictated by its <b>subcellular structure</b>.' },
         { k: 'box', title: 'The three tenets of cell theory', tone: 'recall', blocks: [{ k: 'ul', items: [
           '<b>All living things are made of one or more cells.</b>',
@@ -52,7 +52,7 @@ export const cellstructCell: Hb1Lesson = {
           { c: ['<b>Functional adaptation</b>', 'Long neurons carry signals far; flat squamous cells allow diffusion; biconcave red cells carry O<sub>2</sub>'] },
         ] },
         { k: 'h', x: 'The surface-area-to-volume ratio', l: 3 },
-        { k: 'p', x: 'A cell takes in food and O<sub>2</sub> and gets rid of waste <b>across its surface</b>, but its needs depend on its <b>volume</b>. Model a cell as a cube of side L: surface area = 6L², volume = L³.' },
+        { k: 'p', x: '<mark>A cell takes in food and O<sub>2</sub> and gets rid of waste <b>across its surface</b>, but its needs depend on its <b>volume</b>.</mark> Model a cell as a cube of side L: surface area = 6L², volume = L³.' },
         { k: 'table', head: ['Side', 'Area of one face', 'Volume', 'Total surface area', 'SA : V'], rows: [
           { c: ['1 cm', '1 cm²', '1 cm³', '6 cm²', '<b>6 cm⁻¹</b>'] },
           { c: ['2 cm', '4 cm²', '8 cm³', '24 cm²', '<b>3 cm⁻¹</b>'] },
@@ -66,7 +66,7 @@ export const cellstructCell: Hb1Lesson = {
       title: 'Prokaryotes and eukaryotes',
       kicker: 'The big split',
       blocks: [
-        { k: 'p', x: 'Every cell is one of two kinds: <b>prokaryotic</b> (no nucleus: the domains <b>Bacteria</b> and <b>Archaea</b>) or <b>eukaryotic</b> (with a nucleus: animals, plants, fungi, protists).' },
+        { k: 'p', x: '<mark>Every cell is one of two kinds: <b>prokaryotic</b> (no nucleus: the domains <b>Bacteria</b> and <b>Archaea</b>) or <b>eukaryotic</b> (with a nucleus: animals, plants, fungi, protists).</mark>' },
         ostxMicro('m03-03-prokcell.jpg', 900, 768, 'A typical prokaryotic cell: plasma membrane, cell wall, nucleoid DNA, ribosomes and inclusions; some have a capsule, flagella, pili and fimbriae.', 'There is no nucleus and no membrane-bound organelle: the DNA lies in the nucleoid.'),
         ostxMicro('m03-04-eukcell.jpg', 900, 730, 'A generalised eukaryotic cell with its nucleus and membrane-bound organelles.', 'Nucleus, ER, Golgi, mitochondria, lysosomes, peroxisomes and the cytoskeleton divide the cell into compartments.'),
         { k: 'table', head: ['Feature', 'Prokaryote', 'Eukaryote'], rows: [

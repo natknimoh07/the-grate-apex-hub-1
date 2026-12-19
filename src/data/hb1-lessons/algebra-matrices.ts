@@ -22,7 +22,7 @@ export const algebraMatrices: Hb1Lesson = {
       title: 'What a matrix is',
       kicker: 'A rectangular array',
       blocks: [
-        { k: 'term', name: 'Matrix', def: 'A rectangular array of numbers (<b>elements</b> or entries) in <b>rows</b> and <b>columns</b>, enclosed in brackets. Its <b>order</b> (dimension) is rows × columns: [[1, 2, 3], [4, 5, 6]] is <b>2 × 3</b>. The element in row i, column j is <b>aᵢⱼ</b>.' },
+        { k: 'term', name: 'Matrix', def: '<mark>A rectangular array of numbers (<b>elements</b> or entries) in <b>rows</b> and <b>columns</b>, enclosed in brackets.</mark> Its <b>order</b> (dimension) is rows × columns: [[1, 2, 3], [4, 5, 6]] is <b>2 × 3</b>. The element in row i, column j is <b>aᵢⱼ</b>.' },
         { k: 'table', head: ['Type', 'Meaning'], rows: [
           { c: ['<b>Square</b>', 'As many rows as columns (2 × 2, 3 × 3)'] },
           { c: ['<b>Null (zero)</b>', 'Every element 0 (any order)'] },
@@ -45,7 +45,7 @@ export const algebraMatrices: Hb1Lesson = {
       title: 'Adding, subtracting and multiplying',
       kicker: 'Same size to add; inner sizes match to multiply',
       blocks: [
-        { k: 'p', x: '<b>Add or subtract</b> only matrices of the <b>same order</b>, element by element. With A = [[3, 4], [9, 1]] and B = [[10, 6], [7, 5]]: A + B = [[13, 10], [16, 6]]; A − B = [[−7, −2], [2, −4]]. A <b>scalar</b> α multiplies every element.' },
+        { k: 'p', x: '<mark><b>Add or subtract</b> only matrices of the <b>same order</b>, element by element.</mark> With A = [[3, 4], [9, 1]] and B = [[10, 6], [7, 5]]: A + B = [[13, 10], [16, 6]]; A − B = [[−7, −2], [2, −4]]. A <b>scalar</b> α multiplies every element.' },
         { k: 'p', x: '<b>Multiply</b> AB only if the number of <b>columns of A equals the rows of B</b>; (m × n)(n × p) gives <b>m × p</b>. Each entry is a row of A times a column of B: [[a, b], [c, d]][[e, f], [g, h]] = [[ae + bg, af + bh], [ce + dg, cf + dh]]. So AB = [[3(10) + 4(7), 3(6) + 4(5)], [9(10) + 7, 9(6) + 5]] = <b>[[58, 38], [97, 59]]</b>. A 2 × 3 times a 3 × 4 has <b>4 columns</b>.' },
         { k: 'box', title: 'Remember', tone: 'recall', blocks: [{ k: 'ul', items: ['Matrix multiplication is <b>not commutative</b>: in general AB ≠ BA.', 'A² = A × A (only for square A).', 'Equal matrices agree in <b>every</b> entry.'] }] },
         { k: 'step', n: '2', title: 'The trial: B = [[13, 5, 7], [1, 9, 8], [9, 12, 3]], C = [[3, 8, 7], [0, 2, 5], [4, 6, 3]]', blocks: [{ k: 'ul', items: [
@@ -61,7 +61,7 @@ export const algebraMatrices: Hb1Lesson = {
       title: 'The transpose',
       kicker: 'Rows become columns',
       blocks: [
-        { k: 'p', x: 'Aᵀ swaps rows and columns: if A = [aᵢⱼ] is m × n, Aᵀ = [aⱼᵢ] is <b>n × m</b>. A = [[2, 1, 4], [3, 5, 0], [7, 3, 9]] has Aᵀ = <b>[[2, 3, 7], [1, 5, 3], [4, 0, 9]]</b>.' },
+        { k: 'p', x: '<mark>Aᵀ swaps rows and columns: if A = [aᵢⱼ] is m × n, Aᵀ = [aⱼᵢ] is <b>n × m</b>.</mark> A = [[2, 1, 4], [3, 5, 0], [7, 3, 9]] has Aᵀ = <b>[[2, 3, 7], [1, 5, 3], [4, 0, 9]]</b>.' },
         { k: 'box', title: 'Rules', tone: 'formula', blocks: [{ k: 'ul', items: ['Symmetric means Aᵀ = A.', '(A + B)ᵀ = Aᵀ + Bᵀ; (αA)ᵀ = αAᵀ.', '<b>(AB)ᵀ = BᵀAᵀ</b>: the order reverses.', '(Aᵀ)ᵀ = A.'] }] },
       ],
     },
@@ -122,7 +122,7 @@ export const algebraMatrices: Hb1Lesson = {
       title: 'Solving systems: Cramer’s rule and Gaussian elimination',
       kicker: 'AX = b',
       blocks: [
-        { k: 'p', x: 'Write a₁x + b₁y + c₁z = α (and two more) as <b>AX = b</b>: A the coefficient matrix, X the column of unknowns, b the column of constants. There is a <b>unique solution when |A| ≠ 0</b> (then X = A⁻¹b).' },
+        { k: 'p', x: '<mark>Write a₁x + b₁y + c₁z = α (and two more) as <b>AX = b</b>: A the coefficient matrix, X the column of unknowns, b the column of constants.</mark> There is a <b>unique solution when |A| ≠ 0</b> (then X = A⁻¹b).' },
         { k: 'box', title: 'Cramer’s rule', tone: 'formula', blocks: [{ k: 'p', x: 'x = |A₁|/|A|, y = |A₂|/|A|, z = |A₃|/|A|, where Aₖ is A with column k replaced by b.' }] },
         { k: 'step', n: '7', title: 'Worked', blocks: [{ k: 'ul', items: [
           '3x₁ + 4x₂ = 6, x₁ − 2x₂ = 3: |A| = −6 − 4 = −10; x₁ = (−12 − 12)/(−10) = <b>12/5</b>; x₂ = (9 − 6)/(−10) = <b>−3/10</b>.',

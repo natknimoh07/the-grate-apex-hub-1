@@ -31,7 +31,7 @@ export const medgenMolecular: Hb1Lesson = {
         ] },
         ostxBio('figure-15-03-02.jpg', 469, 269, 'Processing of eukaryotic pre-mRNA: introns are spliced out, a 5′ cap and a 3′ poly-A tail are added.', 'Only the mature mRNA leaves the nucleus.'),
         { k: 'p', x: 'The <b>spliceosome</b> (snRNAs <b>U1, U2, U4, U5, U6</b> + proteins) removes introns, which nearly always begin with <b>GT</b> and end with <b>AG</b> (the <b>GT–AG rule</b>), using a <b>branch-point A</b>. <b>Alternative splicing</b> makes several proteins from one gene. Intron number varies widely (β-globin has 2 introns and 3 exons; collagen many). Traits depend on protein-coding genes, <b>RNA genes</b> (rRNA, tRNA, snRNA, miRNA, lncRNA, never translated) and <b>epigenetic</b> marks together.' },
-        { k: 'p', x: 'The code is read in non-overlapping <b>triplets</b>, so each strand has three possible <b>reading frames</b>. <b>Pseudogenes</b> are defective, unexpressed copies of genes (from duplication then decay, or from reverse-transcribed mRNA without introns).' },
+        { k: 'p', x: '<mark>The code is read in non-overlapping <b>triplets</b>, so each strand has three possible <b>reading frames</b>.</mark> <b>Pseudogenes</b> are defective, unexpressed copies of genes (from duplication then decay, or from reverse-transcribed mRNA without introns).' },
       ],
     },
     {
@@ -61,7 +61,7 @@ export const medgenMolecular: Hb1Lesson = {
       title: 'Mutations',
       kicker: 'Changes in the DNA sequence',
       blocks: [
-        { k: 'p', x: 'A <b>mutation</b> is any heritable change in DNA sequence: the ultimate source of variation (the term was coined by <b>Hugo de Vries</b>). New gene functions usually need <b>duplication then divergence</b>; crossing over and hybrid vigour are recombination, not mutation.' },
+        { k: 'p', x: '<mark>A <b>mutation</b> is any heritable change in DNA sequence: the ultimate source of variation (the term was coined by <b>Hugo de Vries</b>).</mark> New gene functions usually need <b>duplication then divergence</b>; crossing over and hybrid vigour are recombination, not mutation.' },
         ostxBio('figure-14-06-05.jpg', 469, 599, 'Point mutations: silent (same amino acid), missense (different amino acid), nonsense (stop codon), and frameshift (insertion or deletion).', 'Effect depends on what happens to the protein.'),
         { k: 'table', head: ['Type', 'Change', 'Result'], rows: [
           { c: ['<b>Silent</b>', 'Codon changed, <b>same amino acid</b> (code degeneracy)', 'Protein unchanged, but can still affect splicing, mRNA stability or folding: “silent mutations can have metabolic effects” is <b>true</b>'] },
@@ -110,7 +110,7 @@ export const medgenMolecular: Hb1Lesson = {
           { c: ['<b>Nucleotide excision</b>', 'Bulky lesions, <b>pyrimidine dimers</b>'] },
           { c: ['<b>Double-strand break repair</b>', 'Homologous recombination, non-homologous end joining'] },
         ] },
-        { k: 'p', x: '<b>Cockayne syndrome</b>: faulty UV-damage repair, premature ageing and dwarfism; <b>autosomal recessive</b> (not dominant). <b>Bloom syndrome</b>: BLM helicase defect, genome instability.' },
+        { k: 'p', x: '<mark><b>Cockayne syndrome</b>: faulty UV-damage repair, premature ageing and dwarfism; <b>autosomal recessive</b> (not dominant).</mark> <b>Bloom syndrome</b>: BLM helicase defect, genome instability.' },
         ostxBio('figure-14-06-02.jpg', 544, 575, 'Mismatch repair: after replication, proteins find the wrongly paired base on the new strand, cut it out and resynthesise the stretch.', 'Catches errors that proofreading missed.'),
       ],
     },
@@ -119,7 +119,7 @@ export const medgenMolecular: Hb1Lesson = {
       title: 'Cytoplasmic inheritance and operons',
       kicker: 'Outside the nucleus; prokaryotic contrast',
       blocks: [
-        { k: 'p', x: '<b>Mitochondria and chloroplasts</b> share: <b>naked</b> (histone-free) circular DNA, <b>semi-autonomy</b>, and <b>ATP production</b> (all of these).' },
+        { k: 'p', x: '<mark><b>Mitochondria and chloroplasts</b> share: <b>naked</b> (histone-free) circular DNA, <b>semi-autonomy</b>, and <b>ATP production</b> (all of these).</mark>' },
         { k: 'ul', items: [
           '<b>Maternal inheritance</b>: the egg supplies all the mitochondria, so an affected mother passes an mtDNA trait to <b>all her children</b>, but only daughters pass it on; affected fathers pass it to none.',
           'Maternal inheritance does not always mean cytoplasmic: a <b>maternal effect</b> is set by the mother’s <b>nuclear</b> genotype.',

@@ -25,7 +25,7 @@ export const commskillsWriting: Hb1Lesson = {
       title: 'Paragraphs',
       kicker: 'One main idea, developed',
       blocks: [
-        { k: 'term', name: 'Paragraph', def: 'A group of sentences developing <b>one main idea</b>. The <b>topic sentence</b> states that main idea (usually first); the other sentences support it with explanation, examples and evidence; a closing sentence may round it off.' },
+        { k: 'term', name: 'Paragraph', def: '<mark>A group of sentences developing <b>one main idea</b>.</mark> The <b>topic sentence</b> states that main idea (usually first); the other sentences support it with explanation, examples and evidence; a closing sentence may round it off.' },
         { k: 'cards', items: [
           { title: 'Unity', blocks: [{ k: 'p', x: 'Every sentence serves the main idea in the topic sentence; anything off the point is cut.' }] },
           { title: 'Coherence', blocks: [{ k: 'p', x: 'Sentences follow a logical order and are linked by transitions (first, however, for example, therefore, in conclusion) and by pronouns and repeated key words.' }] },
@@ -45,7 +45,7 @@ export const commskillsWriting: Hb1Lesson = {
       title: 'Summary writing',
       kicker: 'Shorter, neutral, in your own words',
       blocks: [
-        { k: 'p', x: 'A <b>summary</b> restates the <b>main points</b> of a passage briefly. Rules that the past questions test:' },
+        { k: 'p', x: '<mark>A <b>summary</b> restates the <b>main points</b> of a passage briefly.</mark> Rules that the past questions test:' },
         { k: 'ul', items: [
           '<b>Neutral</b>: you must <b>not add your own ideas</b>, opinions or comments; report only the writer’s.',
           '<b>Own words</b> as far as possible: paraphrasing <b>achieves brevity</b> and shows understanding (copying long sentences makes it longer, not shorter).',
@@ -53,7 +53,7 @@ export const commskillsWriting: Hb1Lesson = {
           '<b>Signal words</b> (first, however, therefore, the main reason, in conclusion) help you <b>recognise the points being put across</b>.',
           'Keep to the word limit; write in continuous prose unless asked for points.',
         ] },
-        { k: 'step', n: '1', title: 'Steps', blocks: [{ k: 'ul', items: [
+        { k: 'step', n: '1', title: 'Steps', blocks: [{ k: 'ul', ol: 1, items: [
           'Read the whole passage for its overall meaning.',
           'Read again, underlining the topic sentence of each paragraph and the signal words.',
           'List the main points in your own words.',
@@ -67,7 +67,7 @@ export const commskillsWriting: Hb1Lesson = {
       title: 'Building a paragraph (Lecture 5)',
       kicker: 'Unity, coherence, completeness',
       blocks: [
-        { k: 'p', x: 'The word comes from the Greek <i>paragraphos</i>, a line marking a break in sense or a change of speaker. A paragraph is a <b>group of related sentences developing one main idea</b>: a self-contained unit of writing on one point, a <b>miniature essay</b>. It is shown either by <b>indentation</b> or as a <b>block</b> with a line space.' },
+        { k: 'p', x: 'The word comes from the Greek <i>paragraphos</i>, a line marking a break in sense or a change of speaker. <mark>A paragraph is a <b>group of related sentences developing one main idea</b>: a self-contained unit of writing on one point, a <b>miniature essay</b>.</mark> It is shown either by <b>indentation</b> or as a <b>block</b> with a line space.' },
         { k: 'h', x: 'When to start a new paragraph', l: 3 },
         { k: 'ul', items: ['When you move from one major point to another.', 'When you move the reader to another time or place.', 'When you begin a new step in a process.', 'When you want to emphasise an important idea.', 'Each time a new person speaks in dialogue.', 'To mark the end of the introduction and the start of the conclusion.'] },
         { k: 'cards', items: [
@@ -154,7 +154,7 @@ export const commskillsWriting: Hb1Lesson = {
       title: 'Prepositions and spelling',
       kicker: 'Words examiners love to test',
       blocks: [
-        { k: 'p', x: 'A <b>transitive</b> verb takes its object <b>directly</b>: adding a preposition is a classic Ghanaian-English error.' },
+        { k: 'p', x: '<mark>A <b>transitive</b> verb takes its object <b>directly</b>: adding a preposition is a classic Ghanaian-English error.</mark>' },
         { k: 'table', head: ['No preposition ✓', 'Common error ✗'], rows: [
           { c: ['discuss the procedures', 'discuss <b>about</b>'] },
           { c: ['await the results (but: wait <b>for</b> the results)', 'await <b>for</b>'] },
@@ -184,7 +184,7 @@ export const commskillsWriting: Hb1Lesson = {
       title: 'Voice, conditionals and tense sequence',
       kicker: 'Getting the verb right',
       blocks: [
-        { k: 'p', x: '<b>Passive</b> = the right form of <b>be</b> + <b>past participle</b>; the object of the active becomes the subject. The tense stays the same.' },
+        { k: 'p', x: '<mark><b>Passive</b> = the right form of <b>be</b> + <b>past participle</b>; the object of the active becomes the subject.</mark> The tense stays the same.' },
         { k: 'table', head: ['Tense', 'Active', 'Passive'], rows: [
           { c: ['Simple present', 'The tutor helps the children', 'The children <b>are helped</b>'] },
           { c: ['Present continuous', 'The tutor is helping the children', 'The children <b>are being helped</b> by the tutor'] },
@@ -209,7 +209,7 @@ export const commskillsWriting: Hb1Lesson = {
       title: 'Comprehension',
       kicker: 'Reading the passage closely',
       blocks: [
-        { k: 'p', x: 'Comprehension questions test whether you understood the passage, its words in context and the writer’s attitude. Answer <b>from the passage</b>, in your own words unless told to quote, and in a complete sentence if asked.' },
+        { k: 'p', x: 'Comprehension questions test whether you understood the passage, its words in context and the writer’s attitude. <mark>Answer <b>from the passage</b>, in your own words unless told to quote, and in a complete sentence if asked.</mark>' },
         { k: 'table', head: ['Question type', 'How to answer', 'Past-question example'], rows: [
           { c: ['<b>Meaning in context</b>', 'Replace the word with one that fits the same sentence; keep the same part of speech', '“gobbled down” = ate quickly and greedily; “to succumb” elsewhere (morbid sense) = to die'] },
           { c: ['<b>Word class</b> (part of speech)', 'Apply form, position, function', '“It is <b>regrettable</b> to observe…”: adjective (after linking verb <i>is</i>)'] },

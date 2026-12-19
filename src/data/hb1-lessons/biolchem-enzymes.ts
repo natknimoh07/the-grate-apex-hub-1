@@ -21,7 +21,7 @@ export const biolchemEnzymes: Hb1Lesson = {
       title: 'What enzymes do',
       kicker: 'Power, specificity, regulation',
       blocks: [
-        { k: 'p', x: 'Thousands of reactions run in cells at every moment, nearly all catalysed by <b>enzymes</b>: mostly proteins, occasionally RNA (ribozymes). Their substrates often hardly react outside cells: <b>glucose</b> keeps on a shelf for ever, yet its oxidation to CO<sub>2</sub> and water releases <b>ΔG°′ = −2870 kJ/mol</b>. It is thermodynamically favourable but kinetically slow; enzymes make such reactions run fast.' },
+        { k: 'p', x: '<mark>Thousands of reactions run in cells at every moment, nearly all catalysed by <b>enzymes</b>: mostly proteins, occasionally RNA (ribozymes).</mark> Their substrates often hardly react outside cells: <b>glucose</b> keeps on a shelf for ever, yet its oxidation to CO<sub>2</sub> and water releases <b>ΔG°′ = −2870 kJ/mol</b>. It is thermodynamically favourable but kinetically slow; enzymes make such reactions run fast.' },
         ostxBio('figure-06-05-01.jpg', 544, 468, 'An enzyme lowers the activation energy of a reaction but does not change its overall free-energy change.', 'Same start and end points, lower hill.'),
         { k: 'ul', items: [
           '<b>Catalytic power</b>: rates raised by up to <b>10<sup>16</sup></b>, in dilute water at mild temperature and pH. Example: catalysed rate constant 3 × 10<sup>4</sup> s<sup>−1</sup> vs uncatalysed 3 × 10<sup>−10</sup> s<sup>−1</sup>: a <b>relative catalytic power</b> of 10<sup>14</sup>.',
@@ -47,7 +47,7 @@ export const biolchemEnzymes: Hb1Lesson = {
       title: 'Cofactors and vitamin coenzymes',
       kicker: 'The non-protein helpers',
       blocks: [
-        { k: 'p', x: 'Some enzymes need only their protein; others need <b>cofactors</b>: <b>metal ions</b> or organic <b>coenzymes</b>. Cofactors are simpler than proteins, so they are <b>heat-stable</b> (survive a boiling water bath). Many coenzymes are or contain <b>vitamins</b>, and they often carry functional groups between substrates.' },
+        { k: 'p', x: '<mark>Some enzymes need only their protein; others need <b>cofactors</b>: <b>metal ions</b> or organic <b>coenzymes</b>.</mark> Cofactors are simpler than proteins, so they are <b>heat-stable</b> (survive a boiling water bath). Many coenzymes are or contain <b>vitamins</b>, and they often carry functional groups between substrates.' },
         { k: 'table', head: ['Term', 'Meaning'], rows: [
           { c: ['<b>Prosthetic group</b>', 'A coenzyme bound <b>tightly</b> (even covalently) to its enzyme'] },
           { c: ['<b>Holoenzyme</b>', 'Active enzyme = protein + prosthetic group'] },
@@ -67,7 +67,7 @@ export const biolchemEnzymes: Hb1Lesson = {
       title: 'Enzyme kinetics',
       kicker: 'Michaelis–Menten, Km, Vmax, kcat',
       blocks: [
-        { k: 'p', x: '<b>Kinetics</b> studies reaction rates. It tells us an enzyme’s <b>maximum velocity</b> and its <b>affinity</b> for substrates and inhibitors, reveals mechanisms, explains and controls metabolism, and underpins <b>drug design</b> (many drugs are enzyme inhibitors).' },
+        { k: 'p', x: '<b>Kinetics</b> studies reaction rates. <mark>It tells us an enzyme’s <b>maximum velocity</b> and its <b>affinity</b> for substrates and inhibitors, reveals mechanisms, explains and controls metabolism, and underpins <b>drug design</b> (many drugs are enzyme inhibitors).</mark>' },
         { k: 'box', title: 'Michaelis–Menten model (1913)', tone: 'formula', blocks: [
           { k: 'p', x: '<b>Leonor Michaelis and Maud Menten</b>: E + S ⇌ ES → E + P. The enzyme and substrate form an <b>enzyme–substrate complex</b> rapidly and reversibly; ES then breaks down to product and free enzyme, which binds another S.' },
           { k: 'p', x: '<b>v = Vmax [S] / (Km + [S])</b>' },
@@ -105,7 +105,7 @@ export const biolchemEnzymes: Hb1Lesson = {
           { k: 'p', x: 'Mechanism-based inactivators: substrate analogues that the enzyme’s own action turns into a <b>reactive group</b>, which bonds <b>covalently</b> to the active site (and so labels a key catalytic residue).' },
           { k: 'ul', items: ['<b>Penicillin</b> bonds to the active-site <b>serine</b> of the bacterial <b>transpeptidase</b> that cross-links peptidoglycan; walls fail and bacteria burst by <b>osmotic lysis</b>. (The deck calls it “glycoprotein peptidase”; the enzyme is <b>glycopeptide transpeptidase</b>.)', '<b>Eflornithine</b>, a sleeping-sickness drug, inactivates <b>ornithine decarboxylase</b>.'] },
         ] },
-        { k: 'p', x: '<b>Specificity</b>: some enzymes are <b>absolutely specific</b> (the deck’s example: <b>glucokinase</b> for glucose); others act on a <b>class</b> of compounds (<b>hexokinase</b>, many hexoses). The enzyme is far larger than its substrate; the small <b>active site</b> binds it by weak forces (H-bonds, ionic bonds, van der Waals) between complementary atoms.' },
+        { k: 'p', x: '<b>Specificity</b>: some enzymes are <b>absolutely specific</b> (the deck’s example: <b>glucokinase</b> for glucose); others act on a <b>class</b> of compounds (<b>hexokinase</b>, many hexoses). <mark>The enzyme is far larger than its substrate; the small <b>active site</b> binds it by weak forces (H-bonds, ionic bonds, van der Waals) between complementary atoms.</mark>' },
         ostxBio('figure-06-05-03.jpg', 800, 322, 'Induced fit: substrate binding changes the shape of the active site, straining the substrate towards the transition state.', 'Enzymes are flexible, not rigid locks.'),
         { k: 'cards', items: [
           { title: 'Lock and key (Emil Fischer, 1894; the deck says 1897)', blocks: [{ k: 'p', x: 'The enzyme is a <b>lock</b> and the substrate a <b>key</b>: captures specificity, but enzymes are not rigid.' }] },

@@ -21,7 +21,7 @@ export const biolchemLipids: Hb1Lesson = {
       title: 'Lipids and fatty acids',
       kicker: 'Insoluble in water, soluble in non-polar solvents',
       blocks: [
-        { k: 'p', x: '<b>Lipids</b> are a varied group of compounds related to fatty acids, containing C, H, O and sometimes P, N, S, and defined by <b>low solubility in water</b> and <b>high solubility in non-polar solvents</b>. Their most crucial job is building <b>membranes</b>; others are <b>energy storage</b>, communication, insulation and protection. Largely hydrocarbon, they are <b>highly reduced</b> carbon and yield much energy when oxidised. They are <b>hydrophobic</b> (only non-polar groups) or <b>amphipathic</b> (polar and non-polar parts).' },
+        { k: 'p', x: '<mark><b>Lipids</b> are a varied group of compounds related to fatty acids, containing C, H, O and sometimes P, N, S, and defined by <b>low solubility in water</b> and <b>high solubility in non-polar solvents</b>.</mark> Their most crucial job is building <b>membranes</b>; others are <b>energy storage</b>, communication, insulation and protection. Largely hydrocarbon, they are <b>highly reduced</b> carbon and yield much energy when oxidised. They are <b>hydrophobic</b> (only non-polar groups) or <b>amphipathic</b> (polar and non-polar parts).' },
         { k: 'table', head: ['Class', 'What it is', 'Examples'], rows: [
           { c: ['<b>Simple</b>', 'Esters of fatty acids with alcohols', '<b>True fats</b> (with glycerol); <b>waxes</b> (with a long-chain monohydric alcohol)'] },
           { c: ['<b>Compound</b>', 'Esters with an <b>extra group</b>: phosphate, carbohydrate, sulphate or protein', 'Phospholipids, glycolipids, lipoproteins'] },
@@ -93,7 +93,7 @@ export const biolchemLipids: Hb1Lesson = {
       title: 'Waxes, terpenes and steroids',
       kicker: 'Isoprene-based and other lipids',
       blocks: [
-        { k: 'p', x: '<b>Waxes</b> are esters of <b>long-chain alcohols</b> (sometimes sterols such as cholesterol) with long-chain, usually <b>saturated</b>, fatty acids: a weakly polar ester head and long non-polar tails. Water-insoluble, they waterproof skin, leaves and <b>feathers</b>. <b>Carnauba wax</b> (Brazilian palm fronds) gives high-gloss finishes (car, floor and shoe polish); <b>lanolin</b> (wool wax) is absorbed by skin, a base for creams.' },
+        { k: 'p', x: '<mark><b>Waxes</b> are esters of <b>long-chain alcohols</b> (sometimes sterols such as cholesterol) with long-chain, usually <b>saturated</b>, fatty acids: a weakly polar ester head and long non-polar tails.</mark> Water-insoluble, they waterproof skin, leaves and <b>feathers</b>. <b>Carnauba wax</b> (Brazilian palm fronds) gives high-gloss finishes (car, floor and shoe polish); <b>lanolin</b> (wool wax) is absorbed by skin, a base for creams.' },
         { k: 'table', head: ['Terpene (isoprene units, C5 each)', 'Carbons', 'Examples'], rows: [
           { c: ['Monoterpene (2)', 'C10', 'In all higher plants (essential oils)'] },
           { c: ['Sesquiterpene (3)', 'C15', '—'] },

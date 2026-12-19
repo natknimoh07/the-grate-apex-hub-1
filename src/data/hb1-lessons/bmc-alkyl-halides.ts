@@ -23,7 +23,7 @@ export const bmcAlkylHalides: Hb1Lesson = {
       kicker: 'R–X',
       blocks: [
         { k: 'p', x: 'An <b>alkyl halide (haloalkane)</b>, R–X, has a halogen — fluorine, chlorine, bromine or iodine — bonded to an alkyl group. Halogens on alkenes, alkynes and arenes give <b>alkenyl, alkynyl</b> and <b>aryl halides</b>.', lede: 1 },
-        { k: 'p', x: 'They are classified by the carbon carrying the halogen: <b>primary (1°)</b> if that carbon is bonded to one other carbon, <b>secondary (2°)</b> to two, <b>tertiary (3°)</b> to three. CH<sub>3</sub>X is a <b>methyl</b> halide. This one fact decides most of the chemistry in this lesson.' },
+        { k: 'p', x: '<mark>They are classified by the carbon carrying the halogen: <b>primary (1°)</b> if that carbon is bonded to one other carbon, <b>secondary (2°)</b> to two, <b>tertiary (3°)</b> to three.</mark> CH<sub>3</sub>X is a <b>methyl</b> halide. This one fact decides most of the chemistry in this lesson.' },
         { k: 'p', x: 'Going down the group, the halogen atom gets bigger, so the <b>C–X bond gets longer and weaker</b>: C–F is the shortest and strongest, C–I the longest and weakest. The same holds for the acids: reactivity <b>HI &gt; HBr &gt; HCl ≫ HF</b>.' },
       ],
     },
@@ -61,7 +61,7 @@ export const bmcAlkylHalides: Hb1Lesson = {
           'Addition of HX to alkenes; X<sub>2</sub> + alkene gives a vicinal dihalide.',
           '<b>From alcohols — the major method:</b> with HX (tertiary alcohols react fastest, primary slowest), with <b>thionyl chloride</b> (R–OH + SOCl<sub>2</sub> → R–Cl + SO<sub>2</sub> + HCl; the slide prints the last product as H<sub>2</sub>O — check with your lecturer), or with phosphorus halides PX<sub>3</sub>.',
         ] },
-        { k: 'p', x: '(CH<sub>3</sub>)<sub>3</sub>COH + HCl → (CH<sub>3</sub>)<sub>3</sub>CCl + H<sub>2</sub>O goes by <b>S<sub>N</sub>1</b>: the alcohol takes a proton, the protonated alcohol loses water to give a carbocation, and Cl<sup>−</sup> joins it.' },
+        { k: 'p', x: '<mark>(CH<sub>3</sub>)<sub>3</sub>COH + HCl → (CH<sub>3</sub>)<sub>3</sub>CCl + H<sub>2</sub>O goes by <b>S<sub>N</sub>1</b>: the alcohol takes a proton, the protonated alcohol loses water to give a carbocation, and Cl<sup>−</sup> joins it.</mark>' },
       ],
     },
     {
@@ -69,7 +69,7 @@ export const bmcAlkylHalides: Hb1Lesson = {
       title: 'Nucleophilic substitution: SN1 and SN2',
       kicker: 'R–X + Nu⁻ → R–Nu + X⁻',
       blocks: [
-        { k: 'p', x: 'Halogen is more electronegative than carbon, so the C–X bond is <b>polarised</b>: carbon δ+, halogen δ−. The δ+ carbon attracts <b>nucleophiles</b> (“nucleus lovers”: electron-rich species that give a pair of electrons); <b>electrophiles</b> (“electron lovers”) are electron-poor. In substitution, the nucleophile replaces X, which leaves as the <b>leaving group</b>.', lede: 1 },
+        { k: 'p', x: '<mark>Halogen is more electronegative than carbon, so the C–X bond is <b>polarised</b>: carbon δ+, halogen δ−.</mark> The δ+ carbon attracts <b>nucleophiles</b> (“nucleus lovers”: electron-rich species that give a pair of electrons); <b>electrophiles</b> (“electron lovers”) are electron-poor. In substitution, the nucleophile replaces X, which leaves as the <b>leaving group</b>.', lede: 1 },
         { k: 'table', head: ['', 'S<sub>N</sub>1 (unimolecular)', 'S<sub>N</sub>2 (bimolecular)'], rows: [
           { c: ['Steps', 'Two: slow ionisation to a <b>carbocation</b>, then fast attack by Nu<sup>−</sup>', 'One: Nu<sup>−</sup> bonds as X<sup>−</sup> leaves, through a pentacoordinate transition state'] },
           { c: ['Rate', 'k[R–X]', 'k[R–X][Nu<sup>−</sup>]'] },
@@ -85,7 +85,7 @@ export const bmcAlkylHalides: Hb1Lesson = {
       title: 'Elimination: E1 and E2',
       kicker: 'Dehydrohalogenation',
       blocks: [
-        { k: 'p', x: 'In <b>elimination</b>, H and X are removed from <b>adjacent</b> carbons and a C=C forms — e.g. (CH<sub>3</sub>)<sub>3</sub>CBr → (CH<sub>3</sub>)<sub>2</sub>C=CH<sub>2</sub> + HBr. To draw the products: find the α carbon (bearing X), find every β carbon with an H, remove X and H, and draw the π bond.', lede: 1 },
+        { k: 'p', x: '<mark>In <b>elimination</b>, H and X are removed from <b>adjacent</b> carbons and a C=C forms — e.g. (CH<sub>3</sub>)<sub>3</sub>CBr → (CH<sub>3</sub>)<sub>2</sub>C=CH<sub>2</sub> + HBr.</mark> To draw the products: find the α carbon (bearing X), find every β carbon with an H, remove X and H, and draw the π bond.', lede: 1 },
         { k: 'cards', items: [
           { title: 'E1', blocks: [{ k: 'p', x: 'Two steps, starting like S<sub>N</sub>1: slow ionisation to a carbocation, then a base removes a proton. Favoured by the same things as S<sub>N</sub>1 — polar protic solvents, stable carbocations, branched chains, good leaving groups, no good base — and by <b>higher temperatures</b>. E1 and S<sub>N</sub>1 compete.' }] },
           { title: 'E2', blocks: [{ k: 'p', x: 'One step, like S<sub>N</sub>2: the base removes the β-hydrogen as the leaving group departs and the double bond forms, with no intermediate.' }] },

@@ -20,7 +20,7 @@ export const behaviouralStress: Hb1Lesson = {
       title: 'Emotions',
       kicker: 'Feelings, the body and the brain',
       blocks: [
-        { k: 'p', x: 'An <b>emotion</b> is a complex mixture of feelings and states of being, usually with a <b>physiological response</b>, a <b>behaviour</b> and a <b>cognitive interpretation</b>.', lede: 1 },
+        { k: 'p', x: '<mark>An <b>emotion</b> is a complex mixture of feelings and states of being, usually with a <b>physiological response</b>, a <b>behaviour</b> and a <b>cognitive interpretation</b>.</mark>', lede: 1 },
         { k: 'ul', items: [
           'Emotions are responses to stimuli, and their nature depends on the stimulus — a <b>sudden</b> death brings a deeper sadness.',
           'They are tied to <b>motivation</b>: compassion motivates altruism; hatred motivates aggression.',
@@ -40,7 +40,7 @@ export const behaviouralStress: Hb1Lesson = {
       title: 'What stress is',
       kicker: 'Definition and mechanism',
       blocks: [
-        { k: 'p', x: '<b>Stress</b> is a state of <b>imbalance</b> caused by an actual or perceived gap between the demands of the environment (<b>stressors</b>) and your capacity to cope — the “wear and tear” of daily challenges. Hans Selye borrowed the word from engineering, where it means the force that distorts or deforms an object.', lede: 1 },
+        { k: 'p', x: '<mark><b>Stress</b> is a state of <b>imbalance</b> caused by an actual or perceived gap between the demands of the environment (<b>stressors</b>) and your capacity to cope — the “wear and tear” of daily challenges.</mark> Hans Selye borrowed the word from engineering, where it means the force that distorts or deforms an object.', lede: 1 },
         { k: 'step', n: '1', title: 'Fight or flight', blocks: [{ k: 'p', x: 'Sensing danger — real or imagined — the body’s defences switch on rapidly and automatically.' }] },
         { k: 'step', n: '2', title: 'Recovery', blocks: [{ k: 'p', x: 'When the danger passes, the nervous system calms the body: heart rate slows, blood pressure falls, balance returns.' }] },
         { k: 'step', n: '3', title: 'The problem', blocks: [{ k: 'p', x: 'The body barely tells real threats from daily hassles. An argument or a traffic jam can trigger the same response; switched on again and again, it leads to serious health problems.' }] },
@@ -62,7 +62,7 @@ export const behaviouralStress: Hb1Lesson = {
           { c: ['Chemical/nutritional', 'Too much caffeine, salt or sugar'] },
           { c: ['Internally generated', 'Wanting everyone’s love and admiration, to be competent at all times, and events always to go your way'] },
         ] },
-        { k: 'p', x: 'Nobody is exempt, but people differ: what stresses one person energises another. <b>Personality type</b> affects how we react, and negative emotions — <b>anger, resentment, hostility, irritability, unforgiveness</b> — predispose to stress-related illness, including heart problems.', lede: 1 },
+        { k: 'p', x: 'Nobody is exempt, but people differ: what stresses one person energises another. <mark><b>Personality type</b> affects how we react, and negative emotions — <b>anger, resentment, hostility, irritability, unforgiveness</b> — predispose to stress-related illness, including heart problems.</mark>', lede: 1 },
         { k: 'box', title: 'Know your triggers', tone: 'recall', blocks: [{ k: 'p', x: 'Keep a log of each stressful episode: when and where, what you were doing and with whom, how you felt and what you thought, and what you then did. It shows your triggers and how you operate under pressure.' }] },
       ],
     },

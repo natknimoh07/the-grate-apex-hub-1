@@ -24,7 +24,7 @@ export const biochemistryGlycogen: Hb1Lesson = {
       title: 'Glycogen: structure and roles',
       kicker: 'The animal’s glucose store',
       blocks: [
-        { k: 'p', x: '<b>Glycogen</b> is the storage form of glucose in animals, found in the <b>cytosol</b>, mainly of <b>liver (6–8% of its weight)</b> and <b>muscle (1–2%)</b>. Because muscle is so much bigger, it holds more in total: about <b>250 g in muscle and 75 g in liver</b> (Fondjo’s figures; the gluconeogenesis lecture quotes about 190 g available as stored glycogen).' },
+        { k: 'p', x: '<mark><b>Glycogen</b> is the storage form of glucose in animals, found in the <b>cytosol</b>, mainly of <b>liver (6–8% of its weight)</b> and <b>muscle (1–2%)</b>.</mark> Because muscle is so much bigger, it holds more in total: about <b>250 g in muscle and 75 g in liver</b> (Fondjo’s figures; the gluconeogenesis lecture quotes about 190 g available as stored glycogen).' },
         { k: 'ul', items: [
           '<b>Describe</b> the structure of glycogen and why branching matters.',
           '<b>Describe</b> glycogenesis and glycogenolysis step by step.',
@@ -50,7 +50,7 @@ export const biochemistryGlycogen: Hb1Lesson = {
       title: 'Glycogenesis: building glycogen',
       kicker: 'UDP-glucose, glycogenin and two enzymes',
       blocks: [
-        { k: 'p', x: 'Glycogenesis has three stages: making the activated glucose (<b>UDP-glucose</b>), adding glucose units by <b>α(1→4)</b> links, and creating <b>α(1→6)</b> branches.' },
+        { k: 'p', x: '<mark>Glycogenesis has three stages: making the activated glucose (<b>UDP-glucose</b>), adding glucose units by <b>α(1→4)</b> links, and creating <b>α(1→6)</b> branches.</mark>' },
         { k: 'step', n: '1', title: 'Glucose → glucose 1-phosphate', blocks: [{ k: 'p', x: 'Glucose is phosphorylated to glucose 6-phosphate (hexokinase/glucokinase), and <b>phosphoglucomutase</b> moves the phosphate to give <b>glucose 1-phosphate</b>.' }] },
         { k: 'step', n: '2', title: 'UDP-glucose pyrophosphorylase', blocks: [{ k: 'p', x: '<b>Glucose 1-phosphate + UTP → UDP-glucose + PP<sub>i</sub></b>. Pyrophosphate is split to 2 P<sub>i</sub>, pulling the reaction forward. <b>UDP-glucose</b> (not P<sub>i</sub>-glucose) is the activated glucose donor.' }] },
         { k: 'step', n: '3', title: 'Glycogenin: the primer', blocks: [{ k: 'p', x: 'Glycogen synthase cannot start a chain from nothing. <b>Glycogenin</b>, a protein of <b>two identical subunits</b>, is both the <b>primer</b> and the enzyme that builds it: it has <b>glucosyltransferase</b> and <b>chain-extending</b> activity. The first glucose is linked to a <b>tyrosine –OH</b> of glycogenin, and each subunit adds about <b>8 glucose units</b> to its partner (autoglycosylation).' }] },
@@ -68,7 +68,7 @@ export const biochemistryGlycogen: Hb1Lesson = {
       title: 'Glycogenolysis: breaking it down',
       kicker: 'Phosphorolysis and debranching',
       blocks: [
-        { k: 'p', x: 'Synthesis and breakdown are separate, <b>irreversible</b> pathways with their own enzymes, all in the cytosol. Breakdown has three stages: releasing glucose 1-phosphate, rearranging the branches, and converting glucose 1-phosphate to glucose 6-phosphate.' },
+        { k: 'p', x: '<mark>Synthesis and breakdown are separate, <b>irreversible</b> pathways with their own enzymes, all in the cytosol.</mark> Breakdown has three stages: releasing glucose 1-phosphate, rearranging the branches, and converting glucose 1-phosphate to glucose 6-phosphate.' },
         { k: 'step', n: '1', title: 'Glycogen phosphorylase', blocks: [{ k: 'p', x: 'Cleaves <b>α(1→4)</b> bonds at the non-reducing ends by <b>phosphorolysis</b>, using inorganic phosphate (not water): glycogen(n) + P<sub>i</sub> → glycogen(n − 1) + <b>glucose 1-phosphate</b>. This is economical: the glucose comes off already phosphorylated, saving an ATP. Phosphorylase works repeatedly but <b>stops 4 residues from an α(1→6) branch</b>. It needs <b>pyridoxal phosphate</b> (vitamin B<sub>6</sub>).' }] },
         { k: 'step', n: '2', title: 'Debranching enzyme (bifunctional)', blocks: [{ k: 'ul', items: [
           '<b>Transferase</b> activity (oligo-α(1→6)→α(1→4)-glucantransferase): moves <b>3</b> of the 4 remaining glucose units to a nearby non-reducing end by an α(1→4) bond.',
@@ -85,7 +85,7 @@ export const biochemistryGlycogen: Hb1Lesson = {
       title: 'Regulation',
       kicker: 'Synthase and phosphorylase, in opposite directions',
       blocks: [
-        { k: 'p', x: 'The two regulated enzymes are <b>glycogen phosphorylase</b> (breakdown) and <b>glycogen synthase</b> (synthesis). They are controlled <b>allosterically</b>, by <b>covalent modification</b> (phosphorylation) and by <b>hormones</b>, always in opposite directions, so the cell does not build and break glycogen at once.' },
+        { k: 'p', x: '<mark>The two regulated enzymes are <b>glycogen phosphorylase</b> (breakdown) and <b>glycogen synthase</b> (synthesis).</mark> They are controlled <b>allosterically</b>, by <b>covalent modification</b> (phosphorylation) and by <b>hormones</b>, always in opposite directions, so the cell does not build and break glycogen at once.' },
         { k: 'table', head: ['Enzyme', 'Active form', 'Less active / inactive form'], rows: [
           { c: ['<b>Glycogen phosphorylase</b>', '<b>Phosphorylase a: phosphorylated</b>', 'Phosphorylase b: dephosphorylated'] },
           { c: ['<b>Glycogen synthase</b>', '<b>Synthase a: dephosphorylated</b>', 'Synthase b: phosphorylated'] },
@@ -108,7 +108,7 @@ export const biochemistryGlycogen: Hb1Lesson = {
       title: 'Glycogen storage diseases',
       kicker: 'When an enzyme is missing',
       blocks: [
-        { k: 'p', x: 'Inherited deficiencies of the enzymes of glycogen metabolism cause <b>glycogen storage diseases</b>: abnormal amounts or structures of glycogen, with liver or muscle effects depending on which enzyme is missing.' },
+        { k: 'p', x: '<mark>Inherited deficiencies of the enzymes of glycogen metabolism cause <b>glycogen storage diseases</b>: abnormal amounts or structures of glycogen, with liver or muscle effects depending on which enzyme is missing.</mark>' },
         { k: 'table', head: ['Type', 'Name', 'Missing enzyme', 'Main features'], rows: [
           { c: ['I (Ia)', '<b>Von Gierke</b>', '<b>Glucose 6-phosphatase</b>', 'Liver cannot release glucose: <b>severe fasting hypoglycaemia</b>, enlarged liver, lactic acidosis'] },
           { c: ['II', '<b>Pompe</b>', 'Lysosomal <b>α(1→4)-glucosidase</b> (acid maltase)', 'Glycogen in lysosomes of all organs; heart failure in infants'] },

@@ -20,7 +20,7 @@ export const entomologyBlackflies: Hb1Lesson = {
       title: 'The adult blackfly',
       kicker: 'Order Diptera · Nematocera · Simuliidae',
       blocks: [
-        { k: 'p', x: 'Blackflies belong to the family <b>Simuliidae</b> (12 genera), for example <b>Simulium damnosum</b>. Adults are small (about <b>1.5 mm</b>), stout, <b>hump-backed</b> and black, yellow or grey.', lede: 1 },
+        { k: 'p', x: 'Blackflies belong to the family <b>Simuliidae</b> (12 genera), for example <b>Simulium damnosum</b>. <mark>Adults are small (about <b>1.5 mm</b>), stout, <b>hump-backed</b> and black, yellow or grey.</mark>', lede: 1 },
         { k: 'table', head: ['Part', 'Features'], rows: [
           { c: ['Head', 'Short, stout, cigar-shaped antennae of 8–9 segments; large eyes — <b>females dichoptic</b> (eyes apart), <b>males holoptic</b> (eyes meet); toothed, dagger-like maxillae and mandibles; 5-segmented palps hang down'] },
           { c: ['Thorax', 'The hump is a well-developed mesothorax with flat-lying hairs; short stout legs; wings short, clear, without scales or hairs, <b>crossed like closed scissors</b> at rest'] },
@@ -34,7 +34,7 @@ export const entomologyBlackflies: Hb1Lesson = {
       title: 'Life cycle in fast-flowing streams',
       kicker: 'Egg → larva → pupa → adult',
       blocks: [
-        { k: 'p', x: 'Everything depends on <b>swift, well-aerated water</b> — torrents, rapids and trickles. Adults swarm near such streams at certain times of year.', lede: 1 },
+        { k: 'p', x: '<mark>Everything depends on <b>swift, well-aerated water</b> — torrents, rapids and trickles.</mark> Adults swarm near such streams at certain times of year.', lede: 1 },
         { k: 'step', n: '1', title: 'Eggs', blocks: [{ k: 'p', x: 'Triangular, pale at first then brown-black, coated in a sticky jelly. The female may go partly or wholly under water to lay <b>150–800</b> eggs in sticky masses at <b>communal oviposition sites</b> (in water, on plants or rocks). They hatch in <b>1–4 days</b> (or pause in diapause).' }] },
         { k: 'step', n: '2', title: 'Larvae', blocks: [{ k: 'p', x: 'Sedentary, attached by a <b>posterior hook circlet</b> and silk, and moving by looping. Whitish-green, <b>Indian-club shaped</b>, with large foldable <b>cephalic fans</b> for <b>filter feeding</b>, a thoracic and an abdominal proleg, and <b>anal gills</b> for breathing. They lie parallel to the current, pass 6–8 instars over 1–2 weeks, and show dark <b>gill spots</b> when mature.' }] },
         { k: 'step', n: '3', title: 'Pupa', blocks: [{ k: 'p', x: 'Inside a brown, <b>slipper-shaped</b> cocoon whose open end faces <b>downstream</b>. Its filamentous respiratory gills identify the species. The stage lasts <b>2–6 days</b>; the adult emerges in a <b>bubble of air</b>, and empty pupal cases show which species breed in a stream.' }] },
@@ -47,7 +47,7 @@ export const entomologyBlackflies: Hb1Lesson = {
       kicker: 'Bites and river blindness',
       blocks: [
         { k: 'p', x: 'Relentless, painful bites cause swelling, itching (pruritus) for days and allergic reactions; people cannot go outside, so work and leisure suffer. <b>Black fly fever</b> brings headache, nausea, swollen lymph nodes, aching joints and dermatitis. Animals can die of <b>toxaemia</b> from inhaling flies.', lede: 1 },
-        { k: 'p', x: '<b>Onchocerciasis</b> — river blindness, Roble’s disease — is caused by the filarial worm <b>Onchocerca volvulus</b>, and <b>blackflies are its only vector</b>.' },
+        { k: 'p', x: '<mark><b>Onchocerciasis</b> — river blindness, Roble’s disease — is caused by the filarial worm <b>Onchocerca volvulus</b>, and <b>blackflies are its only vector</b>.</mark>' },
         { k: 'cards', items: [
           { title: 'In the fly', blocks: [{ k: 'p', x: 'Microfilariae taken in with blood go from the stomach to the <b>thoracic muscles</b>, moult twice, then move to the head and proboscis to reach a new host — in <b>6–13 days</b>.' }] },
           { title: 'In man', blocks: [{ k: 'p', x: 'Adult worms lie coiled in <b>subcutaneous nodules</b>, producing <b>700–1000 microfilariae a day</b>. Microfilariae sit in the peripheral tissues by day, where day-biting flies pick them up. Adults live <b>15 years</b> and produce microfilariae for 9; microfilariae live 2 years.' }] },
@@ -65,7 +65,7 @@ export const entomologyBlackflies: Hb1Lesson = {
           '<b>Larvae are the most vulnerable stage:</b> larvicides (organophosphates, organochlorines) and spraying vegetation.',
         ] },
         { k: 'p', x: 'The <b>Onchocerciasis Control Programme (OCP)</b> sprayed larvicide <b>upstream</b> along 20,000 km of waterways — in Ghana the Pra, Pru, Offin, Bui and Volta — using <b>Abate</b> (an organophosphate) and <b>Bacillus thuringiensis</b>, with aerial larviciding in the north and centre, in 7–11 West African countries. Because adult worms live 15 years in man, it ran <b>20 years (1975–1995)</b>.', lede: 1 },
-        { k: 'p', x: 'Since then over <b>100 million ivermectin</b> tablets have been given in Ghana (one tablet per person); over 30 million people are protected, 1.5 million have recovered and 2.5 million hectares are free for farming. The <b>African Programme for Onchocerciasis Control (APOC, 1995)</b> set up <b>community-directed treatment with ivermectin (CDTi)</b> in 20 African countries with 80% of the world’s disease. The aim is elimination, not just control: the disease harms health, social life and productivity, and keeps people poor.' },
+        { k: 'p', x: '<mark>Since then over <b>100 million ivermectin</b> tablets have been given in Ghana (one tablet per person); over 30 million people are protected, 1.5 million have recovered and 2.5 million hectares are free for farming.</mark> The <b>African Programme for Onchocerciasis Control (APOC, 1995)</b> set up <b>community-directed treatment with ivermectin (CDTi)</b> in 20 African countries with 80% of the world’s disease. The aim is elimination, not just control: the disease harms health, social life and productivity, and keeps people poor.' },
       ],
     },
   ],

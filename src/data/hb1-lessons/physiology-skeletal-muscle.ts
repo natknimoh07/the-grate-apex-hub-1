@@ -22,7 +22,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
       title: 'Muscle tissue',
       kicker: 'The body’s engine',
       blocks: [
-        { k: 'p', x: '<b>Muscle</b> is a highly specialised tissue that can both <b>contract</b> and <b>conduct electrical impulses</b>. It is very well supplied with <b>blood vessels</b> and with <b>nerves</b>.' },
+        { k: 'p', x: '<mark><b>Muscle</b> is a highly specialised tissue that can both <b>contract</b> and <b>conduct electrical impulses</b>.</mark> It is very well supplied with <b>blood vessels</b> and with <b>nerves</b>.' },
         { k: 'ul', items: [
           '<b>Describe</b> the structure of skeletal muscle down to the sarcomere and its proteins.',
           '<b>Describe</b> excitation–contraction coupling and the cross-bridge cycle.',
@@ -48,7 +48,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
       title: 'From whole muscle to myofibril',
       kicker: 'Wrappings within wrappings',
       blocks: [
-        { k: 'p', x: 'Skeletal muscles are <b>striated, voluntary</b> muscles, usually attached to bone by <b>tendons</b> of connective tissue. Each level of the muscle has its own connective-tissue sheath:' },
+        { k: 'p', x: '<mark>Skeletal muscles are <b>striated, voluntary</b> muscles, usually attached to bone by <b>tendons</b> of connective tissue.</mark> Each level of the muscle has its own connective-tissue sheath:' },
         ostx('1007-muscle-fibes-large.jpg', 1000, 1033, 'The organisation of skeletal muscle: muscle, fascicles, fibres and myofibrils, with their connective-tissue sheaths.', 'Zoom in step by step: epimysium around the whole muscle, perimysium around each fascicle, endomysium around each fibre (cell), and inside the fibre, myofibrils. The three sheaths merge at the ends to form the tendon.'),
         { k: 'table', head: ['Level', 'Wrapped by'], rows: [
           { c: ['Whole muscle', '<b>Epimysium</b>'] },
@@ -74,7 +74,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
       title: 'Myofibrils and the sarcomere',
       kicker: 'Why muscle is striped',
       blocks: [
-        { k: 'p', x: 'Myofibrils are built of <b>thick and thin myofilaments</b>, arranged so regularly that the fibre looks striped. The striations come from <b>differences in refractive index</b> between the thick and thin filaments.' },
+        { k: 'p', x: '<mark>Myofibrils are built of <b>thick and thin myofilaments</b>, arranged so regularly that the fibre looks striped.</mark> The striations come from <b>differences in refractive index</b> between the thick and thin filaments.' },
         ostx('1003-thick-and-thin-filaments.jpg', 830, 765, 'The sarcomere and its filaments: Z lines, I bands, A band, H zone and M line; thick (myosin) and thin (actin, troponin, tropomyosin) filaments.', 'Locate each band by what it contains: the I band has thin filaments only, the A band spans the full length of the thick filaments, the H zone is the part of the A band with thick filaments only, and the M line holds the thick filaments together in the middle.'),
         { k: 'table', head: ['Band or line', 'What it is'], rows: [
           { c: ['<b>A band</b> (anisotropic)', 'The <b>thick filaments</b> (dark)'] },
@@ -96,7 +96,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
       kicker: 'Myosin, actin, tropomyosin, troponin',
       blocks: [
         { k: 'h', x: 'Thick filaments: myosin', l: 3 },
-        { k: 'p', x: 'Thick filaments are made of <b>myosin</b>. Each myosin molecule has a <b>tail</b>, which forms the core of the filament, and <b>two heads</b> that project out from it. The heads are the <b>cross-bridges</b>. Each cross-bridge has:' },
+        { k: 'p', x: 'Thick filaments are made of <b>myosin</b>. <mark>Each myosin molecule has a <b>tail</b>, which forms the core of the filament, and <b>two heads</b> that project out from it.</mark> The heads are the <b>cross-bridges</b>. Each cross-bridge has:' },
         { k: 'ul', items: [
           'An <b>ATP-binding site</b>, which is an <b>ATPase</b>.',
           'An <b>actin-binding site</b>.',
@@ -123,7 +123,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'Contraction has three main events: <b>electrical excitation</b> of the fibre, <b>excitation–contraction coupling</b>, and <b>contraction by the sliding-filament mechanism</b>.' },
         { k: 'h', x: 'Electrical excitation', l: 3 },
-        { k: 'p', x: 'Fibres are stimulated by a <b>motor neuron</b> in the body or a <b>voltage stimulator</b> in the lab. The RMP of skeletal muscle is <b>−90 mV</b>. Depolarisation starts at the <b>motor end plate</b>; if it reaches threshold, an <b>action potential</b> is initiated.' },
+        { k: 'p', x: '<mark>Fibres are stimulated by a <b>motor neuron</b> in the body or a <b>voltage stimulator</b> in the lab.</mark> The RMP of skeletal muscle is <b>−90 mV</b>. Depolarisation starts at the <b>motor end plate</b>; if it reaches threshold, an <b>action potential</b> is initiated.' },
         ostx('1009-motor-end-plate-and-innervation.jpg', 1000, 1743, 'The neuromuscular junction: the motor axon terminal, synaptic cleft and the motor end plate with ACh receptors.', 'Follow it down: the axon terminal releases ACh into the cleft; ACh binds receptors on the folded motor end plate, opening channels that depolarise the sarcolemma. That depolarisation starts the muscle action potential.'),
         { k: 'h', x: 'Excitation–contraction coupling', l: 3 },
         { k: 'p', x: 'The process by which <b>depolarisation of the fibre initiates contraction</b>:' },
@@ -145,7 +145,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
         { k: 'step', n: '3', title: 'Power stroke', blocks: [{ k: 'p', x: 'Release of P<sub>i</sub> starts the <b>power stroke</b>: the head rotates and pulls the thin filament <b>toward the centre of the sarcomere</b>. <b>ADP is released</b>, but the head stays attached.' }] },
         { k: 'step', n: '4', title: 'Detachment', blocks: [{ k: 'p', x: 'A <b>new ATP binds</b>, which lowers the head’s affinity for actin; the cross-bridge <b>detaches</b> and the cycle begins again.' }] },
         ostx('1010a-contraction-new.jpg', 838, 1105, 'Contraction: cross-bridges cycle while Ca²⁺ is bound to troponin and ATP is available.', 'Each cycle moves the thin filament a short step; many heads cycling out of step keep pulling, like a team pulling a rope hand over hand.'),
-        { k: 'p', x: 'The cycle continues <b>as long as intracellular Ca<sup>2+</sup> stays high</b>. Each cycle shortens the fibre by about <b>1% of its resting length</b>.' },
+        { k: 'p', x: '<mark>The cycle continues <b>as long as intracellular Ca<sup>2+</sup> stays high</b>.</mark> Each cycle shortens the fibre by about <b>1% of its resting length</b>.' },
         { k: 'h', x: 'The sliding-filament theory', l: 3 },
         ostx('1006-sliding-filament-model-of-muscle-contraction.jpg', 1000, 915, 'The sliding-filament model: as a sarcomere contracts, Z lines move closer and the I band and H zone shrink; the A band stays the same.', 'Compare top and bottom: the filaments themselves are the same length; they overlap more. So the A band (thick-filament length) is unchanged, while the I band and H zone shorten and the Z lines come closer.'),
         { k: 'ul', items: [
@@ -162,7 +162,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
       title: 'Relaxation and rigor',
       kicker: 'Switching contraction off',
       blocks: [
-        { k: 'p', x: '<b>Relaxation</b> happens when Ca<sup>2+</sup> is <b>actively pumped back into the SR by the Ca<sup>2+</sup>-ATPase</b>. When Ca<sup>2+</sup> around the myofibrils falls <b>below 10<sup>−7</sup> M</b>, it comes off troponin, tropomyosin moves back to <b>block the myosin-binding sites</b>, and contraction ceases.' },
+        { k: 'p', x: '<mark><b>Relaxation</b> happens when Ca<sup>2+</sup> is <b>actively pumped back into the SR by the Ca<sup>2+</sup>-ATPase</b>.</mark> When Ca<sup>2+</sup> around the myofibrils falls <b>below 10<sup>−7</sup> M</b>, it comes off troponin, tropomyosin moves back to <b>block the myosin-binding sites</b>, and contraction ceases.' },
         ostx('1010b-relaxation-new.jpg', 750, 914, 'Relaxation: Ca²⁺ is pumped back into the SR and tropomyosin re-covers the binding sites on actin.', 'Relaxation also needs ATP, for the SR calcium pump. Without ATP, calcium cannot be put away and heads cannot let go.'),
         { k: 'term', name: 'Rigor', def: 'Depletion of ATP and creatine phosphate leaves the cross-bridges <b>locked to actin</b> (ATP is needed for detachment), giving extreme rigidity. After death it is <b>rigor mortis</b>.' },
       ],
@@ -172,7 +172,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
       title: 'Energy for contraction',
       kicker: 'Three ways to remake ATP',
       blocks: [
-        { k: 'p', x: '<b>ATP is the immediate source of energy</b> for every contraction (the power stroke, detachment and the Ca<sup>2+</sup> pump), but the ATP stored in muscle lasts only about <b>3 seconds</b>. It is regenerated by three sources:' },
+        { k: 'p', x: '<mark><b>ATP is the immediate source of energy</b> for every contraction (the power stroke, detachment and the Ca<sup>2+</sup> pump), but the ATP stored in muscle lasts only about <b>3 seconds</b>.</mark> It is regenerated by three sources:' },
         ostx('1016-muscle-metabolism.jpg', 902, 1014, 'Muscle metabolism: creatine phosphate, anaerobic glycolysis and aerobic respiration regenerate ATP.', 'Read it as speed against stamina: creatine phosphate is instant but tiny; glycolysis is fast but makes little ATP and lactic acid; aerobic respiration in the mitochondria is slow but makes the most ATP and can go on for hours.'),
         { k: 'table', head: ['System', 'How', 'Lasts', 'Name'], rows: [
           { c: ['<b>Creatine phosphate</b> (phosphagen)', 'Creatine phosphate + ADP ⇌ creatine + ATP, catalysed by <b>creatine phosphoryltransferase (creatine kinase)</b>; the pool is about <b>10× larger than ATP</b>', '<b>5–8 s</b>', '<b>Alactic anaerobic</b>: no lactate, no O<sub>2</sub>'] },
@@ -199,7 +199,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
           { c: ['<b>Parallel elastic element (PEE)</b>', 'In parallel with the CE: muscle membranes and connective tissue (<b>endomysium, perimysium, epimysium</b>); produces tension when the muscle is <b>passively stretched past L<sub>0</sub></b>', '<b>Stays the same length</b>'] },
         ] },
         { k: 'h', x: 'Isometric and isotonic contraction', l: 3 },
-        { k: 'p', x: 'In physiology “contraction” means <b>generating tension</b>, not necessarily shortening.' },
+        { k: 'p', x: '<mark>In physiology “contraction” means <b>generating tension</b>, not necessarily shortening.</mark>' },
         ostx('1015-types-of-contraction-new.jpg', 741, 1083, 'Isotonic (concentric and eccentric) and isometric contractions.', 'Watch the muscle length: in concentric it shortens and lifts, in eccentric it lengthens while still pulling (lowering a weight under control), and in isometric it pulls but the length does not change.'),
         { k: 'table', head: ['Type', 'Length', 'Force vs load', 'Example'], rows: [
           { c: ['<b>Isometric</b>', 'No shortening; no visible movement', 'Muscle force <b>equals</b> the load (made possible by the elastic components)', 'Trying to lift an immovable object'] },
@@ -213,7 +213,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
       title: 'Motor units, twitches and summation',
       kicker: 'How force is graded',
       blocks: [
-        { k: 'p', x: 'A <b>motor unit</b> is <b>one motor neuron and the muscle fibres it supplies</b>. The neuron stimulates all its fibres <b>simultaneously</b>. The force of a motor unit depends on the <b>number of fibres</b> in it, the <b>size</b> of the fibres, their <b>initial length</b> at rest, and the <b>number of cross-bridges attached</b> to actin.' },
+        { k: 'p', x: '<mark>A <b>motor unit</b> is <b>one motor neuron and the muscle fibres it supplies</b>.</mark> The neuron stimulates all its fibres <b>simultaneously</b>. The force of a motor unit depends on the <b>number of fibres</b> in it, the <b>size</b> of the fibres, their <b>initial length</b> at rest, and the <b>number of cross-bridges attached</b> to actin.' },
         { k: 'h', x: 'The muscle twitch', l: 3 },
         { k: 'p', x: 'A <b>twitch</b> is the quick contraction of a muscle when <b>a single action potential</b> in a motor neuron stimulates the fibres of its motor unit. The smallest stimulus that produces a twitch is the <b>threshold stimulus</b>. Twitch duration varies with muscle type.' },
         ostx('1012-muscle-twitch-myogram.jpg', 789, 506, 'A myogram of a single twitch: latent period, contraction phase and relaxation phase.', 'The stimulus comes at time zero but force only starts after the short latent period (Ca²⁺ release). Force rises during contraction and falls during relaxation as Ca²⁺ is pumped away.'),
@@ -251,7 +251,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
         ] },
         { k: 'p', x: 'A muscle contains a mixture, but <b>a single motor unit always has only one type</b>.' },
         { k: 'h', x: 'The length–tension relationship', l: 3 },
-        { k: 'p', x: 'The force a muscle develops, contracting or resting, depends strongly on its <b>length</b>, because force depends on <b>how many myosin heads are pulling at once</b>. Holding the muscle at a series of lengths gives three curves:' },
+        { k: 'p', x: '<mark>The force a muscle develops, contracting or resting, depends strongly on its <b>length</b>, because force depends on <b>how many myosin heads are pulling at once</b>.</mark> Holding the muscle at a series of lengths gives three curves:' },
         { k: 'table', head: ['Curve', 'How it is obtained', 'Due to'], rows: [
           { c: ['<b>Passive tension</b>', 'Stretch to different lengths <b>without stimulation</b>', 'Elasticity, mainly <b>titin</b>'] },
           { c: ['<b>Total tension</b>', 'Peak <b>tetanic</b> tension at each length', 'Contractile + elastic elements'] },

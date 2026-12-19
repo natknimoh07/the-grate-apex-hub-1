@@ -21,7 +21,7 @@ export const algebraSets: Hb1Lesson = {
       title: 'Sigma (summation) notation',
       kicker: 'A shorthand for long sums',
       blocks: [
-        { k: 'p', x: 'The capital Greek letter <b>Σ (sigma)</b> stands for “add up”. If five babies weigh x₁, x₂, x₃, x₄ and x₅, their total x₁ + x₂ + x₃ + x₄ + x₅ is written <b>Σ<sub>k=1</sub><sup>5</sup> x<sub>k</sub></b>: start at k = 1, stop at k = 5, and add x<sub>k</sub> each time.' },
+        { k: 'p', x: 'The capital Greek letter <b>Σ (sigma)</b> stands for “add up”. <mark>If five babies weigh x₁, x₂, x₃, x₄ and x₅, their total x₁ + x₂ + x₃ + x₄ + x₅ is written <b>Σ<sub>k=1</sub><sup>5</sup> x<sub>k</sub></b>: start at k = 1, stop at k = 5, and add x<sub>k</sub> each time.</mark>' },
         { k: 'table', head: ['Part of Σ<sub>k=1</sub><sup>5</sup> x<sub>k</sub>', 'Name', 'Meaning'], rows: [
           { c: ['x<sub>k</sub>', '<b>Summand</b>', 'The general term being added'] },
           { c: ['k', '<b>Index of summation</b>', 'A <b>dummy variable</b>: any letter gives the same sum'] },
@@ -53,7 +53,7 @@ export const algebraSets: Hb1Lesson = {
       title: 'Sets and the number sets',
       kicker: 'Collections of well-defined objects',
       blocks: [
-        { k: 'term', name: 'Set', def: 'A collection of <b>well-defined</b> objects (you can always tell whether something belongs), called its <b>elements</b> or <b>members</b>: the days of the week, the regions of Ghana, the counting numbers less than 10.' },
+        { k: 'term', name: 'Set', def: '<mark>A collection of <b>well-defined</b> objects (you can always tell whether something belongs), called its <b>elements</b> or <b>members</b>: the days of the week, the regions of Ghana, the counting numbers less than 10.</mark>' },
         { k: 'p', x: 'Sets are named with <b>capital letters</b> and their members go in <b>curly braces</b>: A = {2, 4, 8} has three elements. A set is given by <b>listing</b> its members or by a <b>defining property</b> (set-builder form). B = {x ∈ N : 1 ≤ x ≤ 10} and D = {1, 2, …, 10} are the <b>same</b> set. Order and repetition do not matter: {1, 2} = {2, 1, 1}.' },
         { k: 'table', head: ['Symbol', 'Read as', 'Relates'], rows: [
           { c: ['x ∈ A', 'x is a member of A (the <b>membership</b> symbol)', 'An <b>element</b> to a set'] },
@@ -122,7 +122,7 @@ export const algebraSets: Hb1Lesson = {
           '(A ∩ B)′ = A′ ∪ B′: not in both = outside at least one.',
           'For n sets: (∪Aₖ)′ = ∩Aₖ′ and (∩Aₖ)′ = ∪Aₖ′. Taking a complement <b>flips ∪ and ∩</b>.',
         ] }] },
-        { k: 'p', x: 'The <b>principle of duality</b>, the most important property of set algebra: swap <b>∪ ↔ ∩</b> and <b>U ↔ ∅</b> in any true statement and the result (its <b>dual</b>) is also true. Complements stay as they are. The dual of (A ∩ B) ∪ D is (A ∪ B) ∩ D; the dual of A ∩ ((B′ ∩ A) ∪ B)′ = ∅ is A ∪ ((B′ ∪ A) ∩ B)′ = U. A statement whose dual is itself is <b>self-dual</b>.' },
+        { k: 'p', x: '<mark>The <b>principle of duality</b>, the most important property of set algebra: swap <b>∪ ↔ ∩</b> and <b>U ↔ ∅</b> in any true statement and the result (its <b>dual</b>) is also true.</mark> Complements stay as they are. The dual of (A ∩ B) ∪ D is (A ∪ B) ∩ D; the dual of A ∩ ((B′ ∩ A) ∪ B)′ = ∅ is A ∪ ((B′ ∪ A) ∩ B)′ = U. A statement whose dual is itself is <b>self-dual</b>.' },
         { k: 'step', n: '5', title: 'The duality exercise, worked', blocks: [{ k: 'ul', items: [
           'A ∪ (B ∩ A) = A → <b>A ∩ (B ∪ A) = A</b> (both are absorption laws).',
           'A ∪ ((B′ ∪ A) ∩ B)′ = U → <b>A ∩ ((B′ ∩ A) ∪ B)′ = ∅</b>.',

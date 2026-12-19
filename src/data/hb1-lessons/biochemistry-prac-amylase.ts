@@ -22,7 +22,7 @@ export const biochemistryPracAmylase: Hb1Lesson = {
       kicker: 'A quick reminder before the experiment',
       blocks: [
         { k: 'p', x: 'The practical has two aims: to find the <b>achromic point</b> of an enzyme, and to study the <b>effect of temperature</b> on <b>salivary amylase</b>.' },
-        { k: 'p', x: '<b>Enzymes</b> are biological catalysts, mostly proteins (<b>ribozymes</b> are catalytic nucleic acids), that speed up the body’s reactions by <b>lowering the activation energy</b>. By composition they are <b>simple</b> (protein only) or <b>complex</b> (protein plus a cofactor); by mechanism they are oxidoreductases, transferases, hydrolases, lyases, isomerases and ligases. They work in digestion, respiration, metabolism, muscle and nerve function, and DNA reactions.' },
+        { k: 'p', x: '<mark><b>Enzymes</b> are biological catalysts, mostly proteins (<b>ribozymes</b> are catalytic nucleic acids), that speed up the body’s reactions by <b>lowering the activation energy</b>.</mark> By composition they are <b>simple</b> (protein only) or <b>complex</b> (protein plus a cofactor); by mechanism they are oxidoreductases, transferases, hydrolases, lyases, isomerases and ligases. They work in digestion, respiration, metabolism, muscle and nerve function, and DNA reactions.' },
         { k: 'p', x: '<b>Diagnostic enzymes</b> help diagnosis and prognosis. Because each is <b>specific for its substrate</b>, its activity can be measured even among many other proteins. Disease damages tissue to a degree that depends on how long and how severe it is, and the damaged tissue <b>releases its own enzymes into the blood</b>, raising their activity in body fluids.' },
         { k: 'table', head: ['Clinical use', 'Example'], rows: [
           { c: ['<b>Biomarkers</b>', '<b>Creatine kinase</b> for muscle weakness and injury'] },
@@ -38,7 +38,7 @@ export const biochemistryPracAmylase: Hb1Lesson = {
       title: 'Salivary amylase and starch',
       kicker: 'Ptyalin cuts α-1,4 bonds',
       blocks: [
-        { k: 'p', x: '<b>Salivary α-amylase</b> breaks large, insoluble starch molecules into successively smaller soluble pieces, the <b>dextrins</b> (<b>amylodextrin → erythrodextrin → achrodextrin</b>), and finally into <b>maltose</b>.' },
+        { k: 'p', x: '<mark><b>Salivary α-amylase</b> breaks large, insoluble starch molecules into successively smaller soluble pieces, the <b>dextrins</b> (<b>amylodextrin → erythrodextrin → achrodextrin</b>), and finally into <b>maltose</b>.</mark>' },
         { k: 'table', head: ['Property of salivary amylase', 'Value'], rows: [
           { c: ['Nature', 'Protein'] },
           { c: ['Optimum temperature', '<b>37 °C</b>'] },
@@ -55,7 +55,7 @@ export const biochemistryPracAmylase: Hb1Lesson = {
       title: 'Procedure 1: the achromic point',
       kicker: 'How long until iodine stops turning blue?',
       blocks: [
-        { k: 'p', x: 'The <b>achromic point</b> is the time salivary amylase takes, under optimum conditions, to hydrolyse starch to <b>achrodextrin</b>: the moment iodine no longer gives a colour.' },
+        { k: 'p', x: '<mark>The <b>achromic point</b> is the time salivary amylase takes, under optimum conditions, to hydrolyse starch to <b>achrodextrin</b>: the moment iodine no longer gives a colour.</mark>' },
         { k: 'step', n: '1', title: 'Set up', blocks: [{ k: 'p', x: 'Prepare a <b>37 °C</b> water bath. Put 2 drops of iodine into each well of a microtitre plate. Keep <b>3 control wells</b>: iodine + a drop of starch, iodine + a drop of amylase, and iodine only.' }] },
         { k: 'step', n: '2', title: 'Start the reaction', blocks: [{ k: 'p', x: 'In a tube labelled “Ach + group number”, mix <b>2 mL starch + 2 mL amylase</b> and put it straight into the water bath; start a stopwatch.' }] },
         { k: 'step', n: '3', title: 'Sample every minute', blocks: [{ k: 'p', x: 'Each minute, add a drop of the mixture to a fresh iodine well. At first it turns <b>blue-black</b>. Record the time when the colour stops changing from the iodine colour: that is the <b>achromic time</b>. Record time, observation and inference in a table and explain what has happened to the starch.' }] },

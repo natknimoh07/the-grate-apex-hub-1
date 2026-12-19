@@ -24,7 +24,7 @@ export const behaviouralParadigms: Hb1Lesson = {
       kicker: 'Different lenses on the same behaviour',
       blocks: [
         { k: 'term', name: 'Approach (paradigm)', def: 'A perspective with certain beliefs about people and how they function. Several theories can sit within one approach, sharing its assumptions.' },
-        { k: 'p', x: 'There are many approaches because behaviour has many causes: <b>biological, psychological and social</b>. Take a patient who will not take their tablets. A psychodynamic view looks for unconscious conflict; a behaviourist looks at rewards and punishments; a humanist at how the patient sees themselves; a cognitive psychologist at their beliefs about the drug; a biologist at side effects; the biopsychosocial model at all of these together.' },
+        { k: 'p', x: '<mark>There are many approaches because behaviour has many causes: <b>biological, psychological and social</b>.</mark> Take a patient who will not take their tablets. A psychodynamic view looks for unconscious conflict; a behaviourist looks at rewards and punishments; a humanist at how the patient sees themselves; a cognitive psychologist at their beliefs about the drug; a biologist at side effects; the biopsychosocial model at all of these together.' },
         { k: 'table', head: ['Approach', 'Founder(s)', 'Core idea'], rows: [
           { c: ['<b>Psychodynamic</b>', 'Sigmund Freud; Jung, Adler, Erikson', 'The <b>unconscious</b> and childhood conflict'] },
           { c: ['<b>Behaviourist</b>', 'J. B. Watson; Pavlov, Thorndike, Skinner', 'All behaviour is <b>learned</b> from the environment'] },
@@ -40,7 +40,7 @@ export const behaviouralParadigms: Hb1Lesson = {
       title: 'The psychodynamic approach',
       kicker: 'Freud and the unconscious',
       blocks: [
-        { k: 'p', x: '“Psychodynamic” refers to the <b>active forces within the personality</b> that drive behaviour, especially <b>unconscious conflict</b> between its parts. It includes Freud’s theory and those built on it by <b>Jung, Adler and Erikson</b>. Freud was interested in how the mind could cause <b>physical symptoms</b>; he experimented with <b>hypnosis</b> and, with his friend <b>Josef Breuer</b>, proposed that many <b>neuroses</b> (phobias, paranoia, hysterical paralysis and pain) begin in <b>traumatic childhood events</b> that have since been forgotten.' },
+        { k: 'p', x: '<mark>“Psychodynamic” refers to the <b>active forces within the personality</b> that drive behaviour, especially <b>unconscious conflict</b> between its parts.</mark> It includes Freud’s theory and those built on it by <b>Jung, Adler and Erikson</b>. Freud was interested in how the mind could cause <b>physical symptoms</b>; he experimented with <b>hypnosis</b> and, with his friend <b>Josef Breuer</b>, proposed that many <b>neuroses</b> (phobias, paranoia, hysterical paralysis and pain) begin in <b>traumatic childhood events</b> that have since been forgotten.' },
         { k: 'ul', items: [
           '<b>Psychic determinism</b>: all behaviour comes from childhood experiences held in the unconscious.',
           'Much behaviour is driven by <b>unconscious thoughts and desires</b>.',
@@ -76,7 +76,7 @@ export const behaviouralParadigms: Hb1Lesson = {
       title: 'Behaviourism',
       kicker: 'Only observable behaviour counts',
       blocks: [
-        { k: 'p', x: 'Proposed by <b>J. B. Watson</b>, with <b>Pavlov, Thorndike and Skinner</b>. All behaviour is <b>learned from the environment</b> (innate factors are neglected).' },
+        { k: 'p', x: 'Proposed by <b>J. B. Watson</b>, with <b>Pavlov, Thorndike and Skinner</b>. <mark>All behaviour is <b>learned from the environment</b> (innate factors are neglected).</mark>' },
         { k: 'ul', items: [
           'Psychology is the science of <b>behaviour</b>, not of the mind.',
           'Only <b>observable</b> behaviour should be studied; no reference to unobservable mental states.',
@@ -109,7 +109,7 @@ export const behaviouralParadigms: Hb1Lesson = {
           { c: ['<b>Aesthetic</b>', 'Order and beauty', 'Growth'] },
           { c: ['<b>Self-actualisation</b>', 'Fulfilling one’s potential', 'Growth (the top)'] },
         ] },
-        { k: 'p', x: 'For Maslow, the main cause of psychopathology is <b>failure to satisfy fundamental needs</b>; a lower level must be largely met before the next motivates.' },
+        { k: 'p', x: '<mark>For Maslow, the main cause of psychopathology is <b>failure to satisfy fundamental needs</b>; a lower level must be largely met before the next motivates.</mark>' },
         { k: 'cards', items: [
           { title: 'Rogers’ person-centred approach', blocks: [{ k: 'p', x: 'Centred on the <b>self-concept</b>. When the self-concept matches the <b>ideal self</b>, self-esteem is high; a big mismatch (incongruence) causes distress. People can solve their own problems given the right conditions: <b>empathy</b>, <b>unconditional positive regard</b> and <b>congruence (genuineness)</b>.' }] },
           { title: 'Evaluation', blocks: [{ k: 'ul', items: ['A collection of diverse theories with shared principles, made by people optimistic about human potential, not one comprehensive theory (Wilson et al., 1996)', 'Hard to test empirically', 'Rogers’ core conditions are arguably what any good health worker does anyway'] }] },
@@ -121,7 +121,7 @@ export const behaviouralParadigms: Hb1Lesson = {
       title: 'Cognitive, biological and biopsychosocial approaches',
       kicker: 'Thinking, biology and the whole person',
       blocks: [
-        { k: 'p', x: 'The <b>cognitive approach</b> studies <b>thought processes</b> and how they shape behaviour: memory, learning, intelligence, thinking, language. It has <b>no single founder or unifying theory</b>. It accepts <b>unobservable mental processes</b> (unlike behaviourism) but studies them <b>scientifically</b>, mostly in laboratory experiments, treating the mind as an <b>information processor</b>, like a computer.' },
+        { k: 'p', x: '<mark>The <b>cognitive approach</b> studies <b>thought processes</b> and how they shape behaviour: memory, learning, intelligence, thinking, language.</mark> It has <b>no single founder or unifying theory</b>. It accepts <b>unobservable mental processes</b> (unlike behaviourism) but studies them <b>scientifically</b>, mostly in laboratory experiments, treating the mind as an <b>information processor</b>, like a computer.' },
         { k: 'box', title: 'Information processing sequence', tone: 'formula', blocks: [{ k: 'p', x: '<b>Stimulus → attention → perception → thought processes → decision → response</b>' }] },
         { k: 'term', name: 'Schema', def: 'A cognitive structure holding knowledge about a thing, its attributes and their relations. Schemas guide how we perceive and interpret events: the basic building blocks of cognition.' },
         { k: 'p', x: '<b>Cognitive behavioural therapy (CBT)</b> combines cognitive and behavioural principles: change unhelpful thoughts and the behaviours they drive. Criticisms: artificial laboratory settings, mechanistic, and ignoring social factors, emotion and biology (e.g. hormones).' },

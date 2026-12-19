@@ -25,7 +25,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
       title: 'What enzymes are',
       kicker: 'Biological catalysts',
       blocks: [
-        { k: 'p', x: '<b>Enzymes</b> are <b>biocatalysts</b> made by living cells. They are <b>protein</b> in nature (the exception: RNA acting as a <b>ribozyme</b>), colloidal, <b>thermolabile</b> and <b>specific</b> in action. Most have tertiary and quaternary structure, and they <b>remain unchanged</b> at the end of the reaction, like a teacher who helps a student learn without being used up.' },
+        { k: 'p', x: '<mark><b>Enzymes</b> are <b>biocatalysts</b> made by living cells.</mark> They are <b>protein</b> in nature (the exception: RNA acting as a <b>ribozyme</b>), colloidal, <b>thermolabile</b> and <b>specific</b> in action. Most have tertiary and quaternary structure, and they <b>remain unchanged</b> at the end of the reaction, like a teacher who helps a student learn without being used up.' },
         { k: 'ul', items: [
           '<b>Describe</b> the characteristics, naming and six classes of enzymes.',
           '<b>Explain</b> the active site, specificity and the models of enzyme action.',
@@ -60,7 +60,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
       title: 'Naming and classification',
       kicker: 'The six EC classes',
       blocks: [
-        { k: 'p', x: 'Early enzymes were named arbitrarily by their discoverers: <b>pepsin, trypsin, chymotrypsin</b> tell you nothing about their function or substrate. Later, <b>-ase</b> was added to the substrate: <b>lipase</b> (lipids), <b>nuclease</b> (nucleic acids), <b>lactase</b> (lactose). These <b>trivial names</b> still gave incomplete information.' },
+        { k: 'p', x: '<mark>Early enzymes were named arbitrarily by their discoverers: <b>pepsin, trypsin, chymotrypsin</b> tell you nothing about their function or substrate.</mark> Later, <b>-ase</b> was added to the substrate: <b>lipase</b> (lipids), <b>nuclease</b> (nucleic acids), <b>lactase</b> (lactose). These <b>trivial names</b> still gave incomplete information.' },
         { k: 'p', x: 'The <b>International Union of Biochemistry (IUB)</b> appointed an <b>Enzyme Commission in 1961</b>, and since <b>1964</b> its system has divided enzymes into <b>six major classes</b>, in this order, each by the general type of reaction:' },
         { k: 'table', head: ['EC', 'Class', 'Reaction', 'Example'], rows: [
           { c: ['<b>1</b>', '<b>Oxidoreductases</b>', 'Oxidation–reduction', 'Lactate dehydrogenase'] },
@@ -103,7 +103,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
           { c: ['<b>Bond</b>', 'Acts on one kind of bond wherever it occurs', '<b>Lipase</b> (ester bonds)'] },
           { c: ['<b>Stereospecific</b>', 'Acts on only one optical isomer', '<b>Glucokinase</b> (D-glucose)'] },
         ] },
-        { k: 'p', x: 'Enzymes are usually very <b>specific</b> for their reactions and substrates, because of <b>complementary shape, charge and hydrophilic/hydrophobic</b> character. They are essential for respiration, digestion, muscle and nerve function, growth, blood clotting, healing, breathing and reproduction, and some have exotic jobs: <b>luciferase</b> makes the light of fireflies. Some break large molecules into absorbable pieces; others join two molecules into a new one.' },
+        { k: 'p', x: '<mark>Enzymes are usually very <b>specific</b> for their reactions and substrates, because of <b>complementary shape, charge and hydrophilic/hydrophobic</b> character.</mark> They are essential for respiration, digestion, muscle and nerve function, growth, blood clotting, healing, breathing and reproduction, and some have exotic jobs: <b>luciferase</b> makes the light of fireflies. Some break large molecules into absorbable pieces; others join two molecules into a new one.' },
       ],
     },
     {
@@ -125,7 +125,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
       title: 'Cofactors, coenzymes and prosthetic groups',
       kicker: 'Helper molecules',
       blocks: [
-        { k: 'p', x: 'Some enzymes need nothing else for full activity; others need a <b>cofactor</b>: a non-protein “helper” compound bound to the enzyme. Cofactors are <b>organic or inorganic</b>, and are classified by how tightly they bind:' },
+        { k: 'p', x: '<mark>Some enzymes need nothing else for full activity; others need a <b>cofactor</b>: a non-protein “helper” compound bound to the enzyme.</mark> Cofactors are <b>organic or inorganic</b>, and are classified by how tightly they bind:' },
         { k: 'cards', items: [
           { title: 'Prosthetic group: tightly bound', blocks: [{ k: 'p', x: 'Stably incorporated into the protein by covalent or non-covalent forces: <b>pyridoxal phosphate, FMN, FAD, thiamine pyrophosphate, biotin</b>, and the metal ions of <b>Co, Cu, Mg, Mn, Se, Zn</b> (metalloenzymes).' }] },
           { title: 'Coenzyme: loosely bound', blocks: [{ k: 'p', x: 'Small organic molecules that <b>carry chemical groups from one enzyme to another</b>. The lecture lists organic coenzymes (from <b>thiamine, riboflavin, niacin, biotin</b>) and “inorganic coenzymes” (<b>Mg<sup>2+</sup>, Fe<sup>2+</sup>, Zn<sup>2+</sup>, Mn<sup>2+</sup></b>; textbooks call metal ions <b>activators</b> or cofactors rather than coenzymes).' }] },
@@ -162,7 +162,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
           { k: 'p', x: '<b>v = V<sub>max</sub> [S] / (K<sub>m</sub> + [S])</b>' },
           { k: 'p', x: '<b>V<sub>max</sub></b>: the maximum velocity, when the enzyme is saturated. <b>K<sub>m</sub></b> (Michaelis constant): the substrate concentration at which v = <b>½ V<sub>max</sub></b>. A <b>low K<sub>m</sub></b> means <b>high affinity</b> (hexokinase); a high K<sub>m</sub>, low affinity (glucokinase).' },
         ] },
-        { k: 'p', x: 'Taking reciprocals gives the <b>Lineweaver–Burk (double reciprocal) plot</b>: <b>1/v = (K<sub>m</sub>/V<sub>max</sub>)(1/[S]) + 1/V<sub>max</sub></b>, a straight line whose y-intercept is <b>1/V<sub>max</sub></b> and x-intercept <b>−1/K<sub>m</sub></b>. It makes K<sub>m</sub> and V<sub>max</sub> easy to read and shows at a glance how an inhibitor acts.' },
+        { k: 'p', x: '<mark>Taking reciprocals gives the <b>Lineweaver–Burk (double reciprocal) plot</b>: <b>1/v = (K<sub>m</sub>/V<sub>max</sub>)(1/[S]) + 1/V<sub>max</sub></b>, a straight line whose y-intercept is <b>1/V<sub>max</sub></b> and x-intercept <b>−1/K<sub>m</sub></b>.</mark> It makes K<sub>m</sub> and V<sub>max</sub> easy to read and shows at a glance how an inhibitor acts.' },
         ostx('212-enzymes-01.jpg', 1000, 403, 'Enzymes lower the activation energy: without and with an enzyme.', 'The same lesson in a second picture: the enzyme gives the reaction a lower hill to climb, so it happens fast at body temperature, without the heat that would be needed otherwise.'),
       ],
     },
@@ -171,7 +171,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
       title: 'Enzyme inhibition',
       kicker: 'Jamming the machine',
       blocks: [
-        { k: 'p', x: 'An <b>inhibitor</b> is a substance (organic or inorganic) that binds an enzyme and <b>decreases its activity</b>. There are two broad categories: <b>reversible</b> and <b>irreversible</b>.' },
+        { k: 'p', x: '<mark>An <b>inhibitor</b> is a substance (organic or inorganic) that binds an enzyme and <b>decreases its activity</b>.</mark> There are two broad categories: <b>reversible</b> and <b>irreversible</b>.' },
         { k: 'h', x: 'Reversible inhibition', l: 3 },
         { k: 'p', x: 'The inhibitor binds <b>non-covalently</b>, and inhibition is reversed when it is removed. This allows <b>dynamic control</b> of enzymes according to metabolic needs and signals, and is essential for regulating pathways and homeostasis.' },
         ostxBio('figure-06-05-04.jpg', 544, 390, 'Competitive and noncompetitive inhibition affect the reaction rate differently.', 'With a competitive inhibitor, adding lots of substrate still reaches the same maximum rate (the curve just rises more slowly); with a noncompetitive inhibitor, the maximum rate itself is lower, however much substrate is added.'),
@@ -200,7 +200,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
       title: 'Regulation of enzymes',
       kicker: 'Cellular economy',
       blocks: [
-        { k: 'p', x: '<b>Enzyme regulation</b> is the control of enzyme activity so that reactions happen at the right time and rate; it keeps the internal environment stable, prevents waste, balances metabolism and lets the body adapt. Activity is regulated in several ways to achieve <b>cellular economy</b>:' },
+        { k: 'p', x: '<mark><b>Enzyme regulation</b> is the control of enzyme activity so that reactions happen at the right time and rate; it keeps the internal environment stable, prevents waste, balances metabolism and lets the body adapt.</mark> Activity is regulated in several ways to achieve <b>cellular economy</b>:' },
         { k: 'step', n: '1', title: 'Allosteric regulation', blocks: [{ k: 'p', x: '<b>Allosteric enzymes</b> have extra sites besides the active site. <b>Allosteric modulators</b> (effectors) bind there: a <b>positive effector</b> at an <b>activator site</b> raises activity; a <b>negative effector</b> at an <b>inhibitor site</b> lowers it. In <b>feedback inhibition</b>, the <b>final product</b> of a pathway inhibits its <b>first</b> step, so the cell does not waste energy making what it already has. Allosteric control is <b>rapid</b> and common in pathways: <b>phosphofructokinase</b> is inhibited by ATP and activated by AMP.' }] },
         { k: 'step', n: '2', title: 'Covalent modification', blocks: [{ k: 'p', x: 'Adding or removing a chemical group switches an enzyme on or off, most often <b>phosphorylation and dephosphorylation</b>: <b>glycogen phosphorylase is activated by phosphorylation</b>.' }] },
         { k: 'step', n: '3', title: 'Activation of latent enzymes', blocks: [{ k: 'p', x: 'Some enzymes are made as inactive <b>proenzymes (zymogens)</b> and activated irreversibly by breaking peptide bonds: <b>chymotrypsinogen → chymotrypsin, trypsinogen → trypsin, pepsinogen → pepsin, plasminogen → plasmin</b>. This stops the enzymes working where they would do harm, such as digesting the pancreas that makes them.' }] },
@@ -214,7 +214,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
       title: 'Ribozymes and enzymes at work',
       kicker: 'RNA catalysts and practical uses',
       blocks: [
-        { k: 'p', x: '<b>Ribozymes</b> are RNA molecules that act as biological catalysts: <b>non-protein enzymes</b>. <b>Altman</b> and co-workers found <b>ribonuclease P</b> in <b>1983</b>; its RNA part alone showed true enzyme activity and obeyed <b>Michaelis–Menten kinetics</b>. RNA adopts tertiary structures as proteins do. The <b>Varkud satellite (VS) ribozyme</b> is the largest known nucleolytic ribozyme.' },
+        { k: 'p', x: '<mark><b>Ribozymes</b> are RNA molecules that act as biological catalysts: <b>non-protein enzymes</b>.</mark> <b>Altman</b> and co-workers found <b>ribonuclease P</b> in <b>1983</b>; its RNA part alone showed true enzyme activity and obeyed <b>Michaelis–Menten kinetics</b>. RNA adopts tertiary structures as proteins do. The <b>Varkud satellite (VS) ribozyme</b> is the largest known nucleolytic ribozyme.' },
         { k: 'table', head: ['Use', 'Enzyme → application'], rows: [
           { c: ['<b>Therapy</b>', '<b>Streptokinase / urokinase</b> → remove blood clots; <b>asparaginase</b> → cancer therapy; <b>papain</b> → anti-inflammatory; <b>α<sub>1</sub>-antitrypsin</b> → emphysema'] },
           { c: ['<b>Analysis</b> (measuring substances)', '<b>Urease</b> → urea; <b>cholesterol oxidase</b> → cholesterol; <b>uricase</b> → uric acid; <b>lipase</b> → triacylglycerols; <b>luciferase</b> → bacterial contamination of food; <b>horseradish peroxidase</b> → ELISA'] },

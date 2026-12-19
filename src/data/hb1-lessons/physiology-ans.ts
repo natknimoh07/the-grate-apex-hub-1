@@ -21,7 +21,7 @@ export const physiologyAns: Hb1Lesson = {
       title: 'What the autonomic nervous system does',
       kicker: 'The involuntary nervous system',
       blocks: [
-        { k: 'p', x: 'The <b>autonomic nervous system (ANS)</b> is the involuntary part of the peripheral nervous system. It regulates <b>smooth muscle, cardiac muscle, certain glands</b> and the <b>visceral organs</b> — the work that goes on without your deciding it.', lede: 1 },
+        { k: 'p', x: '<mark>The <b>autonomic nervous system (ANS)</b> is the involuntary part of the peripheral nervous system.</mark> It regulates <b>smooth muscle, cardiac muscle, certain glands</b> and the <b>visceral organs</b> — the work that goes on without your deciding it.', lede: 1 },
         { k: 'p', x: 'It has <b>visceral sensory (afferent)</b> neurons bringing information in and <b>visceral motor (efferent)</b> neurons carrying commands out, and it is steered by centres in the brain, mainly the <b>hypothalamus</b> and the <b>medulla oblongata</b>.' },
         { k: 'h', x: 'Two neurons in series', l: 3 },
         { k: 'p', x: 'Unlike a somatic motor nerve, which runs straight from the spinal cord to skeletal muscle, every autonomic motor pathway uses <b>two neurons</b>:' },
@@ -41,7 +41,7 @@ export const physiologyAns: Hb1Lesson = {
           { title: 'Prevertebral (collateral) ganglia', blocks: [{ k: 'p', x: 'Some axons pass through the chain without synapsing, into the abdomen: the <b>celiac, aorticorenal, renal, superior mesenteric</b> and <b>inferior mesenteric</b> ganglia, about halfway between the CNS and the effector.' }] },
           { title: 'Chromaffin cells (adrenal medulla)', blocks: [{ k: 'p', x: 'A third set synapses directly on the adrenal medulla. Its chromaffin cells share the embryonic origin of neural tissue and act as <b>modified postganglionic neurons</b>; their secretions travel in the blood to all sympathetic effectors.' }] },
         ] },
-        { k: 'p', x: 'Because the ganglia lie near the spinal cord, sympathetic preganglionic axons are <b>short</b>. One may synapse with <b>20 or more</b> postganglionic neurons — <b>divergence</b> — so sympathetic responses are <b>widespread</b>. Preganglionic axons are <b>myelinated</b>; postganglionic axons are <b>unmyelinated</b>. Sympathetic fibres supply the skin (blood vessels and sweat glands), the head, the thoracic viscera and the abdominal and pelvic viscera.' },
+        { k: 'p', x: '<mark>Because the ganglia lie near the spinal cord, sympathetic preganglionic axons are <b>short</b>.</mark> One may synapse with <b>20 or more</b> postganglionic neurons — <b>divergence</b> — so sympathetic responses are <b>widespread</b>. Preganglionic axons are <b>myelinated</b>; postganglionic axons are <b>unmyelinated</b>. Sympathetic fibres supply the skin (blood vessels and sweat glands), the head, the thoracic viscera and the abdominal and pelvic viscera.' },
       ],
     },
     {
@@ -49,7 +49,7 @@ export const physiologyAns: Hb1Lesson = {
       title: 'The parasympathetic division',
       kicker: '“Rest and digest” — craniosacral',
       blocks: [
-        { k: 'p', x: 'Parasympathetic preganglionic cell bodies lie in <b>brainstem nuclei</b> and the lateral grey horns of sacral segments <b>S2–S4</b> — the <b>craniosacral</b> division.', lede: 1 },
+        { k: 'p', x: '<mark>Parasympathetic preganglionic cell bodies lie in <b>brainstem nuclei</b> and the lateral grey horns of sacral segments <b>S2–S4</b> — the <b>craniosacral</b> division.</mark>', lede: 1 },
         { k: 'ul', items: [
           '<b>Cranial outflow:</b> myelinated preganglionic axons in four cranial nerves — <b>oculomotor (III), facial (VII), glossopharyngeal (IX) and vagus (X)</b>. More than <b>75%</b> of all parasympathetic fibres run in the vagus. They supply the head, thorax and abdomen.',
           '<b>Sacral outflow:</b> axons join to form the <b>pelvic nerves</b>, which supply the <b>descending colon</b> and the <b>genitourinary system</b>.',
@@ -75,7 +75,7 @@ export const physiologyAns: Hb1Lesson = {
           '<b>Parasympathetic only:</b> the lacrimal glands.',
           '<b>Dual innervation</b> (most effectors): the two divisions may be <b>antagonistic, complementary or cooperative</b>.',
         ] },
-        { k: 'p', x: 'The <b>hypothalamus</b> regulates the balance — the <b>tone</b> — of sympathetic versus parasympathetic activity.' },
+        { k: 'p', x: '<mark>The <b>hypothalamus</b> regulates the balance — the <b>tone</b> — of sympathetic versus parasympathetic activity.</mark>' },
       ],
     },
     {

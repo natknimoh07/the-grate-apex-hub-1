@@ -33,7 +33,7 @@ export const physiologySynapses: Hb1Lesson = {
           '<b>Describe</b> the autonomic neuroeffector junction, its cholinergic and adrenergic mechanisms, and denervation hypersensitivity.',
         ] },
         { k: 'term', name: 'Synapse', def: 'The site where information passes between cells. A typical synapse has a <b>presynaptic cell</b> and a <b>postsynaptic cell</b>.' },
-        { k: 'p', x: 'There are two categories: <b>chemical synapses</b>, at a <b>synaptic cleft</b>, where a transmitter carries the message across; and <b>electrical synapses</b>, at <b>gap junctions</b>, where current flows straight through. Almost all synapses are chemical. Turning electricity into chemistry and back looks wasteful, but it buys three things a wire cannot: <b>one-way traffic</b>, the option to <b>inhibit</b>, and connections whose <b>strength can be adjusted</b>.' },
+        { k: 'p', x: '<mark>There are two categories: <b>chemical synapses</b>, at a <b>synaptic cleft</b>, where a transmitter carries the message across; and <b>electrical synapses</b>, at <b>gap junctions</b>, where current flows straight through.</mark> Almost all synapses are chemical. Turning electricity into chemistry and back looks wasteful, but it buys three things a wire cannot: <b>one-way traffic</b>, the option to <b>inhibit</b>, and connections whose <b>strength can be adjusted</b>.' },
       ],
     },
     {
@@ -41,7 +41,7 @@ export const physiologySynapses: Hb1Lesson = {
       title: 'The chemical synapse',
       kicker: 'Electricity → chemistry → electricity',
       blocks: [
-        { k: 'p', x: 'Between neurons, transmission is mostly <b>chemical</b>. The presynaptic membrane is usually an axon terminal; the postsynaptic membrane may be a <b>dendrite, soma or axon</b>. The two are separated by the <b>synaptic cleft</b>, about <b>20 nm</b> wide. An action potential <b>cannot cross the cleft</b>: the signal must become chemical.' },
+        { k: 'p', x: '<mark>Between neurons, transmission is mostly <b>chemical</b>.</mark> The presynaptic membrane is usually an axon terminal; the postsynaptic membrane may be a <b>dendrite, soma or axon</b>. The two are separated by the <b>synaptic cleft</b>, about <b>20 nm</b> wide. An action potential <b>cannot cross the cleft</b>: the signal must become chemical.' },
         ostx('1225-chemical-synapse.jpg', 1000, 925, 'A chemical synapse: the presynaptic terminal with its vesicles, the synaptic cleft and the receptors on the postsynaptic membrane.', 'Follow the numbers: the action potential reaches the terminal, voltage-gated Ca²⁺ channels open, Ca²⁺ makes vesicles fuse and release transmitter, transmitter diffuses across the cleft and binds receptors that open ion channels in the postsynaptic membrane.'),
         { k: 'step', n: '1', title: 'Ca²⁺ enters the terminal', blocks: [{ k: 'p', x: 'The presynaptic AP opens <b>voltage-gated Ca<sup>2+</sup> channels</b> concentrated in the nerve terminal; Ca<sup>2+</sup> flows in.' }] },
         { k: 'step', n: '2', title: 'Exocytosis', blocks: [{ k: 'p', x: 'Ca<sup>2+</sup> makes <b>synaptic vesicles fuse</b> with the membrane and release transmitter by <b>exocytosis</b>.' }] },
@@ -62,7 +62,7 @@ export const physiologySynapses: Hb1Lesson = {
       title: 'Electrical synapses',
       kicker: 'The fast lane',
       blocks: [
-        { k: 'p', x: '<b>Electrical synapses</b> are <b>rare</b> and <b>faster</b> than chemical ones. They occur at <b>gap junctions</b>, where the two membranes are only about <b>2–3 nm</b> apart and ions pass directly from one cell’s cytoplasm into the next. The AP passes almost <b>instantaneously</b>.' },
+        { k: 'p', x: '<mark><b>Electrical synapses</b> are <b>rare</b> and <b>faster</b> than chemical ones.</mark> They occur at <b>gap junctions</b>, where the two membranes are only about <b>2–3 nm</b> apart and ions pass directly from one cell’s cytoplasm into the next. The AP passes almost <b>instantaneously</b>.' },
         { k: 'table', head: ['', 'Chemical synapse', 'Electrical synapse'], rows: [
           { c: ['Gap', 'Cleft ≈ 20 nm', 'Gap junction ≈ 2–3 nm'] },
           { c: ['Signal carrier', 'Neurotransmitter', 'Ions flowing through channels'] },
@@ -85,7 +85,7 @@ export const physiologySynapses: Hb1Lesson = {
           { title: 'Spatial summation', blocks: [{ k: 'p', x: '<b>Several</b> presynaptic neurons fire <b>at the same time</b> at different sites; their EPSPs add to a larger combined EPSP. Depends on the membrane <b>space constant</b> (how far a local potential spreads).' }] },
         ] },
         { k: 'h', x: 'Presynaptic inhibition', l: 3 },
-        { k: 'p', x: '<b>Presynaptic inhibition</b> is <b>axo-axonal</b>: a <b>third neuron</b> synapses on the terminal of a stimulatory presynaptic neuron and inhibits it <b>before</b> it releases transmitter. It adjusts synaptic strength and prevents excessive release.' },
+        { k: 'p', x: '<mark><b>Presynaptic inhibition</b> is <b>axo-axonal</b>: a <b>third neuron</b> synapses on the terminal of a stimulatory presynaptic neuron and inhibits it <b>before</b> it releases transmitter.</mark> It adjusts synaptic strength and prevents excessive release.' },
         { k: 'step', n: '1', title: 'The third neuron fires', blocks: [{ k: 'p', x: 'It releases a transmitter onto the presynaptic terminal.' }] },
         { k: 'step', n: '2', title: 'Ca²⁺ entry falls', blocks: [{ k: 'p', x: 'The transmitter <b>inhibits voltage-gated Ca<sup>2+</sup> channels</b> on that terminal, so less Ca<sup>2+</sup> enters during its AP.' }] },
         { k: 'step', n: '3', title: 'Less transmitter', blocks: [{ k: 'p', x: 'Less Ca<sup>2+</sup> → <b>fewer vesicles released</b> → a smaller response in the postsynaptic cell.' }] },
@@ -98,7 +98,7 @@ export const physiologySynapses: Hb1Lesson = {
       title: 'Neurotransmitters',
       kicker: 'Excite or inhibit: the receptor decides',
       blocks: [
-        { k: 'p', x: '<b>Neurotransmitters</b> are endogenous chemicals that carry signals from a neuron to a target cell across a synapse. They are broadly <b>neuroexciters</b> and <b>neuroinhibitors</b>.' },
+        { k: 'p', x: '<mark><b>Neurotransmitters</b> are endogenous chemicals that carry signals from a neuron to a target cell across a synapse.</mark> They are broadly <b>neuroexciters</b> and <b>neuroinhibitors</b>.' },
         { k: 'table', head: ['Group', 'Effect', 'Examples'], rows: [
           { c: ['<b>Neuroexciters</b>', 'Depolarise → <b>EPSPs</b>', '<b>ACh</b> (at skeletal muscle), <b>noradrenaline, adrenaline, dopamine, aspartate, glutamate</b>'] },
           { c: ['<b>Neuroinhibitors</b>', 'Hyperpolarise → <b>IPSPs</b>', '<b>GABA, glycine</b>, and <b>ACh acting on heart muscle</b>'] },
@@ -112,7 +112,7 @@ export const physiologySynapses: Hb1Lesson = {
       title: 'The neuromuscular junction',
       kicker: 'Where nerve meets skeletal muscle',
       blocks: [
-        { k: 'p', x: 'The <b>neuromuscular (myoneural) junction</b> is the synapse between a motor neuron terminal and the <b>motor end plate</b> of a muscle fibre. At the junction the motor nerve <b>loses its myelin</b> and branches into several <b>terminal buttons</b>, packed with thousands of <b>ACh vesicles</b> and mitochondria. The buttons sit in <b>synaptic troughs</b> (invaginations of the sarcolemma), which are thrown into <b>junctional folds</b> that greatly increase the area for ACh receptors.' },
+        { k: 'p', x: '<mark>The <b>neuromuscular (myoneural) junction</b> is the synapse between a motor neuron terminal and the <b>motor end plate</b> of a muscle fibre.</mark> At the junction the motor nerve <b>loses its myelin</b> and branches into several <b>terminal buttons</b>, packed with thousands of <b>ACh vesicles</b> and mitochondria. The buttons sit in <b>synaptic troughs</b> (invaginations of the sarcolemma), which are thrown into <b>junctional folds</b> that greatly increase the area for ACh receptors.' },
         ostx('1009-motor-end-plate-and-innervation.jpg', 1000, 1743, 'The neuromuscular junction: motor axon terminal, synaptic cleft, motor end plate with junctional folds and ACh receptors.', 'Look at the bottom panel: ACh released from the vesicles binds receptors on the folded end plate, which open and let Na⁺ in. The folds pack in far more receptors than a flat membrane could.'),
         { k: 'h', x: 'Neuromuscular transmission', l: 3 },
         { k: 'step', n: '1', title: 'Ca²⁺ entry', blocks: [{ k: 'p', x: 'The nerve AP depolarises the presynaptic membrane, opening <b>voltage-gated Ca<sup>2+</sup> channels</b>.' }] },
@@ -146,7 +146,7 @@ export const physiologySynapses: Hb1Lesson = {
           { c: ['<b>AChE inhibitors</b> (organophosphates)', 'Junctional', 'ACh <b>accumulates</b>: maintained depolarisation → convulsions, paralysis, death by <b>diaphragm paralysis</b>; insecticides and nerve gases'] },
         ] },
         { k: 'h', x: 'Myasthenia gravis', l: 3 },
-        { k: 'p', x: '<b>Myasthenia gravis</b> is a chronic <b>autoimmune</b> disease of the NMJ: the patient’s own <b>antibodies block, alter or destroy nicotinic ACh receptors</b>, so muscles cannot contract properly. Any voluntary muscle may be weak, but those of the <b>eyes and eyelids, facial expression and swallowing</b> are most often involved; weakness worsens with use and improves with rest.' },
+        { k: 'p', x: '<mark><b>Myasthenia gravis</b> is a chronic <b>autoimmune</b> disease of the NMJ: the patient’s own <b>antibodies block, alter or destroy nicotinic ACh receptors</b>, so muscles cannot contract properly.</mark> Any voluntary muscle may be weak, but those of the <b>eyes and eyelids, facial expression and swallowing</b> are most often involved; weakness worsens with use and improves with rest.' },
         { k: 'p', x: 'Treatment: <b>anticholinesterases</b> such as <b>neostigmine</b> and <b>pyridostigmine</b> (more ACh stays in the cleft to act on the remaining receptors), and <b>thymectomy</b>, since the thymus is often involved in making the antibodies.' },
         { k: 'box', title: 'Do not mix these up', tone: 'red', blocks: [{ k: 'p', x: 'Botulinum toxin <b>blocks release</b>; AChE inhibitors <b>prolong action</b>. Curare <b>competes</b>; succinylcholine <b>over-stimulates</b>. Cholinesterase inhibitors reverse curare but not succinylcholine.' }] },
       ],
@@ -156,7 +156,7 @@ export const physiologySynapses: Hb1Lesson = {
       title: 'The autonomic neuroeffector junction',
       kicker: 'Cholinergic and adrenergic mechanisms',
       blocks: [
-        { k: 'p', x: 'The <b>neuroeffector junction</b> is where a postganglionic autonomic nerve ends on <b>smooth muscle, cardiac muscle or secretory tissue</b>. Near the effector, autonomic axons branch and intermingle as the <b>autonomic ground plexus</b>, partly lose their Schwann-cell covering, and end as a chain of <b>varicosities</b> at <b>5–10 µm</b> intervals. Transmitter is released <b>diffusely</b>, so it affects a wider area, acts more slowly and lasts longer than at the NMJ.' },
+        { k: 'p', x: '<mark>The <b>neuroeffector junction</b> is where a postganglionic autonomic nerve ends on <b>smooth muscle, cardiac muscle or secretory tissue</b>.</mark> Near the effector, autonomic axons branch and intermingle as the <b>autonomic ground plexus</b>, partly lose their Schwann-cell covering, and end as a chain of <b>varicosities</b> at <b>5–10 µm</b> intervals. Transmitter is released <b>diffusely</b>, so it affects a wider area, acts more slowly and lasts longer than at the NMJ.' },
         { k: 'ul', items: [
           'The width of the junctional cleft varies between organs, from <b>10 to 2000 nm</b> (compare 20 nm at a neuronal synapse).',
           'Varicosities hold accumulations of small synaptic <b>vesicles</b> (two types: <b>granular</b> and <b>agranular</b>) and <b>mitochondria</b>.',

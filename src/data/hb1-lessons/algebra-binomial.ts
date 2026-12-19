@@ -22,7 +22,7 @@ export const algebraBinomial: Hb1Lesson = {
       kicker: 'Arrangements: order matters',
       blocks: [
         { k: 'p', x: 'A <b>permutation</b> is an <b>ordered arrangement</b>. A, B, C can be arranged 6 ways: ABC, ACB, BAC, BCA, CAB, CBA; ABC and CBA count as different.' },
-        { k: 'term', name: 'n factorial', def: 'n! = n(n − 1)(n − 2) … 1 for n ∈ N: 2! = 2, 3! = 6, 4! = 24, 5! = 120, 10! = 3 628 800. Key facts: <b>n! = n(n − 1)!</b>, <b>1! = 1</b> and <b>0! = 1</b>. Use n! = n(n − 1)! to cancel: 10!/8! = 10 × 9 = 90.' },
+        { k: 'term', name: 'n factorial', def: 'n! = n(n − 1)(n − 2) … 1 for n ∈ N: 2! = 2, 3! = 6, 4! = 24, 5! = 120, 10! = 3 628 800. <mark>Key facts: <b>n! = n(n − 1)!</b>, <b>1! = 1</b> and <b>0! = 1</b>.</mark> Use n! = n(n − 1)! to cancel: 10!/8! = 10 × 9 = 90.' },
         { k: 'table', head: ['Arrangement', 'Count', 'Slide example'], rows: [
           { c: ['All n distinct objects', 'ⁿPₙ = n!/(n − n)! = <b>n!</b>', 'Words from PARK: 4! = 24'] },
           { c: ['k of n distinct objects', 'ⁿPₖ = <b>n!/(n − k)!</b>', '10 digits two at a time: 10!/8! = 90'] },

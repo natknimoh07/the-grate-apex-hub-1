@@ -38,7 +38,7 @@ export const biolchemNucleic: Hb1Lesson = {
           { c: ['<b>Purines</b> (two rings)', '<b>Adenine, guanine</b>', 'Via <b>N9</b>'] },
           { c: ['<b>Pyrimidines</b> (one ring)', '<b>Cytosine</b>; <b>thymine</b> (5-methyluracil, mainly DNA); <b>uracil</b> (mainly RNA)', 'Via <b>N1</b>'] },
         ] },
-        { k: 'p', x: 'Bases are <b>planar, aromatic heterocycles</b>. They react mostly by <b>nucleophilic</b> addition or displacement at <b>electron-poor</b> positions: <b>2, 4 and 6</b> in pyrimidines (6 most reactive, 2 least) and <b>2, 6 and 8</b> in purines. Reactions of nucleic acids are like those of their nucleotides, but rates depend on position and on single vs double strands.' },
+        { k: 'p', x: 'Bases are <b>planar, aromatic heterocycles</b>. <mark>They react mostly by <b>nucleophilic</b> addition or displacement at <b>electron-poor</b> positions: <b>2, 4 and 6</b> in pyrimidines (6 most reactive, 2 least) and <b>2, 6 and 8</b> in purines.</mark> Reactions of nucleic acids are like those of their nucleotides, but rates depend on position and on single vs double strands.' },
         { k: 'box', title: 'UV absorbance', tone: 'formula', blocks: [{ k: 'ul', items: [
           'Nucleic acids absorb UV below 300 nm, with a maximum near <b>260 nm</b> (and a stronger band below 200 nm).',
           'This is why sunlight’s UV causes <b>mutations</b>, and how we measure nucleic acids in the laboratory.',
@@ -51,7 +51,7 @@ export const biolchemNucleic: Hb1Lesson = {
       title: 'DNA structure',
       kicker: 'Chains, Chargaff and the double helix',
       blocks: [
-        { k: 'p', x: 'Nucleic acids are linear polymers in which <b>phosphodiester</b> groups bridge the <b>3′ and 5′</b> carbons of successive sugars. The phosphates are acidic, so at body pH nucleic acids are <b>polyanions</b>. Each chain has <b>direction</b>: a <b>5′ end</b> and a <b>3′ end</b> (whose C5′ or C3′ is not linked to another nucleotide).' },
+        { k: 'p', x: '<mark>Nucleic acids are linear polymers in which <b>phosphodiester</b> groups bridge the <b>3′ and 5′</b> carbons of successive sugars.</mark> The phosphates are acidic, so at body pH nucleic acids are <b>polyanions</b>. Each chain has <b>direction</b>: a <b>5′ end</b> and a <b>3′ end</b> (whose C5′ or C3′ is not linked to another nucleotide).' },
         { k: 'p', x: 'Because of this <b>negative charge</b>, DNA associates with basic proteins (<b>histones</b>; <b>protamines</b> in sperm), polyamines (<b>spermidine</b>) and Mg<sup>2+</sup>. At pH below ~3 or above ~12 the strands separate, but the backbone stays negative at every pH.' },
         ostxBio('figure-03-05-03.jpg', 469, 285, 'The two strands of DNA run antiparallel: one 5′→3′, the other 3′→5′. The sugar–phosphate backbones are outside and the base pairs inside.', 'A pairs with T (two H-bonds); G pairs with C (three).'),
         { k: 'box', title: 'Chargaff’s rules', tone: 'recall', blocks: [{ k: 'ul', items: [
@@ -77,7 +77,7 @@ export const biolchemNucleic: Hb1Lesson = {
       title: 'Denaturation and melting',
       kicker: 'Hyperchromic effect and Tm',
       blocks: [
-        { k: 'p', x: 'Heating duplex DNA beyond a certain temperature <b>denatures</b> it: the strands separate into flexible <b>random coils</b>.' },
+        { k: 'p', x: '<mark>Heating duplex DNA beyond a certain temperature <b>denatures</b> it: the strands separate into flexible <b>random coils</b>.</mark>' },
         { k: 'ul', items: [
           '<b>Viscosity falls</b> sharply (rigid rods become floppy single strands).',
           '<b>UV absorbance rises by about 40%</b>: the <b>hyperchromic effect</b>, from disrupting interactions between stacked bases. Followed at 260 nm.',
@@ -107,7 +107,7 @@ export const biolchemNucleic: Hb1Lesson = {
           { c: ['<b>Sugar</b>', '<b>Ribose</b> (2′-OH), making RNA more prone to hydrolysis'] },
           { c: ['<b>Base</b>', '<b>Uracil</b> pairs with adenine instead of thymine (uracil is unmethylated thymine)'] },
         ] },
-        { k: 'p', x: 'RNAs regulate and express genes, and some are <b>catalysts</b>: the ribosome’s <b>peptidyl transferase</b> site, which makes peptide bonds, is made entirely of RNA.' },
+        { k: 'p', x: '<mark>RNAs regulate and express genes, and some are <b>catalysts</b>: the ribosome’s <b>peptidyl transferase</b> site, which makes peptide bonds, is made entirely of RNA.</mark>' },
         { k: 'table', head: ['RNA', 'Role'], rows: [
           { c: ['<b>mRNA</b>', 'Carries genetic information from DNA to the ribosome. Made as <b>pre-mRNA</b> by RNA polymerase, processed, then translated; read in <b>codons of three bases</b>'] },
           { c: ['<b>tRNA</b>', 'The <b>adaptor</b> (old name sRNA, soluble RNA), <b>73–94 nucleotides</b>; carries an amino acid and recognises the codon with its <b>anticodon</b>'] },

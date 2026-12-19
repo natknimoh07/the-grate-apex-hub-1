@@ -23,7 +23,7 @@ export const anatomyMaleReproductive: Hb1Lesson = {
       title: 'The system and the testis',
       kicker: 'Sperm and testosterone',
       blocks: [
-        { k: 'p', x: 'The male reproductive system is the <b>testes</b>, the <b>genital ducts</b>, the <b>accessory glands</b> (prostate, seminal vesicles, bulbourethral (Cowper’s) glands) and the <b>penis</b>.' },
+        { k: 'p', x: '<mark>The male reproductive system is the <b>testes</b>, the <b>genital ducts</b>, the <b>accessory glands</b> (prostate, seminal vesicles, bulbourethral (Cowper’s) glands) and the <b>penis</b>.</mark>' },
         { k: 'ul', items: [
           '<b>Identify</b> the main and accessory organs, with their location, structure, function and clinical relevance.',
           '<b>Describe</b> spermatogenesis, the Sertoli and Leydig cells and the blood–testis barrier.',
@@ -46,7 +46,7 @@ export const anatomyMaleReproductive: Hb1Lesson = {
       title: 'Spermatogenesis',
       kicker: 'Three phases, about 65–75 days',
       blocks: [
-        { k: 'p', x: 'The germinal epithelium has two cell populations: <b>proliferating spermatogenic (germ) cells</b>, in poorly defined layers between Sertoli cells, and <b>non-proliferating Sertoli (sustentacular) cells</b>. The most immature germ cells, <b>spermatogonia</b>, rest on the basal lamina; the most mature, <b>spermatids</b>, sit at the apex of Sertoli cells by the lumen. Men make sperm all their lives because a pool of <b>dark type A spermatogonia</b> (stem cells) is always kept in reserve.' },
+        { k: 'p', x: '<mark>The germinal epithelium has two cell populations: <b>proliferating spermatogenic (germ) cells</b>, in poorly defined layers between Sertoli cells, and <b>non-proliferating Sertoli (sustentacular) cells</b>.</mark> The most immature germ cells, <b>spermatogonia</b>, rest on the basal lamina; the most mature, <b>spermatids</b>, sit at the apex of Sertoli cells by the lumen. Men make sperm all their lives because a pool of <b>dark type A spermatogonia</b> (stem cells) is always kept in reserve.' },
         { k: 'table', head: ['Phase', 'What happens', 'Cells'], rows: [
           { c: ['<b>1 · Spermatocytogenesis</b> (spermatogonial phase)', '<b>Mitosis</b>: spermatogonia → primary spermatocytes', 'Diploid'] },
           { c: ['<b>2 · Meiosis</b> (spermatocyte phase)', 'Reduction division: primary spermatocytes → secondary spermatocytes → <b>spermatids</b>', 'Diploid → haploid'] },
@@ -61,7 +61,7 @@ export const anatomyMaleReproductive: Hb1Lesson = {
           { c: ['<b>Spermatids</b>', 'Small haploid cells near the lumen'] },
         ] },
         ostxBio('figure-43-03-05.jpg', 544, 762, 'Spermatogenesis: each primary spermatocyte gives four spermatids, which become four sperm.', 'Contrast oogenesis: one ovum and polar bodies.'),
-        { k: 'p', x: 'It is started by the rise in <b>gonadotrophins</b> shortly before puberty and takes about <b>65–75 days</b>. It does not happen everywhere at once but in <b>waves (cycles of the seminiferous epithelium)</b> along the tubules, so mature sperm are produced continuously.' },
+        { k: 'p', x: 'It is started by the rise in <b>gonadotrophins</b> shortly before puberty and takes about <b>65–75 days</b>. It does <i>not</i> happen everywhere at once but in <b>waves (cycles of the seminiferous epithelium)</b> along the tubules, so mature sperm are produced continuously.' },
         { k: 'h', x: 'Spermiogenesis: four phases', l: 3 },
         { k: 'step', n: '1', title: 'Golgi phase', blocks: [{ k: 'p', x: 'Granules gather in the Golgi to form an <b>acrosomal granule</b> in an <b>acrosomal vesicle</b> on the front of the nucleus; the <b>centrioles</b> move to the back pole to start the <b>axoneme</b> of the flagellum.' }] },
         { k: 'step', n: '2', title: 'Cap phase', blocks: [{ k: 'p', x: 'The acrosomal vesicle spreads over much of the nucleus as the <b>acrosomal cap</b>.' }] },
@@ -75,7 +75,7 @@ export const anatomyMaleReproductive: Hb1Lesson = {
       title: 'Sertoli cells, the blood–testis barrier and Leydig cells',
       kicker: 'Nurse cells and hormone cells',
       blocks: [
-        { k: 'p', x: '<b>Sertoli cells</b> are tall columnar cells from the basal lamina to the lumen, with abundant cytoplasm and a pale oval nucleus with a dark nucleolus. They <b>stop dividing after puberty</b>.' },
+        { k: 'p', x: '<mark><b>Sertoli cells</b> are tall columnar cells from the basal lamina to the lumen, with abundant cytoplasm and a pale oval nucleus with a dark nucleolus.</mark> They <b>stop dividing after puberty</b>.' },
         { k: 'table', head: ['Sertoli function', 'Detail'], rows: [
           { c: ['<b>Support and nourish</b>', 'Hold, protect and feed the developing germ cells'] },
           { c: ['<b>Phagocytosis</b>', 'Of the residual bodies shed by spermatids'] },
@@ -112,7 +112,7 @@ export const anatomyMaleReproductive: Hb1Lesson = {
           { c: ['<b>Membranous</b>', 'About <b>1 cm</b>, through the deep perineal pouch', 'Stratified or pseudostratified columnar; surrounded by skeletal muscle forming the <b>external (voluntary) sphincter</b>'] },
           { c: ['<b>Penile (spongy)</b>', 'About <b>15 cm</b>, in the corpus spongiosum', 'Stratified or pseudostratified columnar; the <b>fossa navicularis</b> at its end is <b>stratified squamous</b>; receives the bulbourethral glands and the mucous <b>glands of Littré</b>'] },
         ] },
-        { k: 'p', x: 'The male urethra (about <b>20 cm</b>) serves both the urinary and genital systems. The female urethra is only <b>3–5 cm</b>, mostly stratified squamous with patches of pseudostratified columnar epithelium, and may have glands of Littré.' },
+        { k: 'p', x: 'The male urethra (about <b>20 cm</b>) serves both the urinary and genital systems. <mark>The female urethra is only <b>3–5 cm</b>, mostly stratified squamous with patches of pseudostratified columnar epithelium, and may have glands of Littré.</mark>' },
       ],
     },
     {
@@ -120,7 +120,7 @@ export const anatomyMaleReproductive: Hb1Lesson = {
       title: 'The penis, accessory glands and semen',
       kicker: 'Erectile tissue and the fluid that carries sperm',
       blocks: [
-        { k: 'p', x: 'The penis has <b>three erectile bodies</b>: two dorsal <b>corpora cavernosa</b> and one ventral <b>corpus spongiosum</b> (corpus cavernosum urethrae) around the penile urethra, whose distal dilation is the <b>glans</b>. A thick fibrous <b>tunica albuginea</b> wraps them (with a median septum between the corpora cavernosa). The <b>prepuce</b> is lined by lightly keratinised stratified squamous epithelium.' },
+        { k: 'p', x: '<mark>The penis has <b>three erectile bodies</b>: two dorsal <b>corpora cavernosa</b> and one ventral <b>corpus spongiosum</b> (corpus cavernosum urethrae) around the penile urethra, whose distal dilation is the <b>glans</b>.</mark> A thick fibrous <b>tunica albuginea</b> wraps them (with a median septum between the corpora cavernosa). The <b>prepuce</b> is lined by lightly keratinised stratified squamous epithelium.' },
         { k: 'table', head: ['', 'Corpora cavernosa', 'Corpus spongiosum'], rows: [
           { c: ['Vascular spaces', 'Irregular, endothelium-lined, <b>smaller towards the periphery</b>', '<b>Uniform</b> size'] },
           { c: ['Trabeculae', 'Connective tissue and <b>smooth muscle</b>', 'More <b>elastic fibres</b>, less smooth muscle'] },

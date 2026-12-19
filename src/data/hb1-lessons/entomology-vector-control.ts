@@ -19,7 +19,7 @@ export const entomologyVectorControl: Hb1Lesson = {
       title: 'What integrated vector management is',
       kicker: 'No vector, no disease',
       blocks: [
-        { k: 'p', x: '<b>Integrated vector management (IVM)</b> is a rational decision-making process for the best use of resources in managing vector populations, so as to reduce or interrupt the transmission of vector-borne disease. It aims to make vector control more <b>effective, cost-effective, ecologically sound and sustainable</b>.', lede: 1 },
+        { k: 'p', x: '<mark><b>Integrated vector management (IVM)</b> is a rational decision-making process for the best use of resources in managing vector populations, so as to reduce or interrupt the transmission of vector-borne disease.</mark> It aims to make vector control more <b>effective, cost-effective, ecologically sound and sustainable</b>.', lede: 1 },
         { k: 'p', x: 'Much of Africa’s disease burden is vector-borne — malaria, guinea worm, onchocerciasis, schistosomiasis, trypanosomiasis, lymphatic filariasis, yellow fever. Vectors may be <b>mechanical</b> (just carrying the organism) or <b>biological</b> (the organism develops inside them). Hence the gist: <b>no vector, no disease</b>.' },
         { k: 'h', x: 'Characteristic features', l: 3 },
         { k: 'ul', ol: 1, items: [
@@ -39,7 +39,7 @@ export const entomologyVectorControl: Hb1Lesson = {
       title: 'Community control',
       kicker: 'Protecting a whole community',
       blocks: [
-        { k: 'p', x: 'Protecting a <b>whole community</b> is harder than protecting a household. Methods differ from place to place (spraying mud walls, ITNs and LLINs, environmental management), depend on what the community prefers, and need consultation and everyone’s active participation. They should be <b>effective, affordable, simple, easy to understand, acceptable to local customs, and safe</b>.', lede: 1 },
+        { k: 'p', x: '<mark>Protecting a <b>whole community</b> is harder than protecting a household.</mark> Methods differ from place to place (spraying mud walls, ITNs and LLINs, environmental management), depend on what the community prefers, and need consultation and everyone’s active participation. They should be <b>effective, affordable, simple, easy to understand, acceptable to local customs, and safe</b>.', lede: 1 },
         { k: 'h', x: 'The housing problem', l: 3 },
         { k: 'p', x: 'Urban migration brings poor, crowded housing that pests exploit; good design and materials reduce infestation. Some pests <b>breed in the house</b> (cockroaches, flies, ticks), some <b>on the body</b> (bed bugs, lice, scabies), and <b>adventitious</b> insects come in to feed but breed nearby (mosquitoes, flies).' },
         { k: 'h', x: 'Avoidance, diversion and spraying', l: 3 },
@@ -57,7 +57,7 @@ export const entomologyVectorControl: Hb1Lesson = {
       title: 'Self-protection',
       kicker: 'For you and your household',
       blocks: [
-        { k: 'p', x: 'Self-protection prevents contact between people and vectors and stops pests sheltering or breeding in and around the house. It is <b>simple, cheap</b> (protective clothing) and needs <b>no specialised health workers</b>.', lede: 1 },
+        { k: 'p', x: 'Self-protection prevents contact between people and vectors and stops pests sheltering or breeding in and around the house. <mark>It is <b>simple, cheap</b> (protective clothing) and needs <b>no specialised health workers</b>.</mark>', lede: 1 },
         { k: 'table', head: ['Method', 'Key points'], rows: [
           { c: ['Repellents (e.g. DEET)', 'Used when avoidance is not possible; on skin or fabric; evaporate faster than insecticides, <b>do not kill</b> insects, last <b>30 min–1 h</b>. Effect depends on the product, how it is applied, weather, loss by sweat or rubbing, how attractive the person is and how sensitive the insects are.'] },
           { c: ['Traditional repellents', 'Smoke from an open fire, <b>citronella</b> oil, <b>neem</b> leaves — known locally, cheap, easy to get.'] },
@@ -76,7 +76,7 @@ export const entomologyVectorControl: Hb1Lesson = {
         { k: 'step', n: '3', title: 'Implementation', blocks: [{ k: 'p', x: 'Natural control (releasing natural enemies) and artificial control: quarantine, biological (microbial insecticides), mechanical, physical, chemical, sterilisation, genetic control, chemotherapy and engineering projects.' }] },
         { k: 'step', n: '4', title: 'Monitoring', blocks: [{ k: 'p', x: 'Regular feedback to stakeholders on progress, with real-time information.' }] },
         { k: 'step', n: '5', title: 'Evaluation', blocks: [{ k: 'p', x: 'A rigorous, independent, in-depth assessment of how far the objectives are met, using monitoring data — valuable to donors, government, planners and scientists. An <b>optional appraisal</b>, often by an independent scientific body, assesses whether a project is worth starting at all.' }] },
-        { k: 'p', x: 'Strategies must be acceptable ecologically, socially, economically and politically, avoid side effects such as contamination, rest on <b>advocacy, legislation</b> and evidence, integrate chemical and non-chemical methods across several diseases, and build <b>capacity</b> — with <b>community participation</b> paramount. Disease comes from the interplay of <b>human, parasite, vector and environment</b>.' },
+        { k: 'p', x: 'Strategies must be acceptable ecologically, socially, economically and politically, avoid side effects such as contamination, rest on <b>advocacy, legislation</b> and evidence, integrate chemical and non-chemical methods across several diseases, and build <b>capacity</b> — with <b>community participation</b> paramount. <mark>Disease comes from the interplay of <b>human, parasite, vector and environment</b>.</mark>' },
       ],
     },
     {
@@ -109,7 +109,7 @@ export const entomologyVectorControl: Hb1Lesson = {
       title: 'Bed nets and Roll Back Malaria',
       kicker: 'From the two course readings',
       blocks: [
-        { k: 'p', x: '<b>Insecticide-treated nets (ITNs)</b> are personal protection that reduce malaria illness, severe disease and death. In community trials in Africa they cut <b>deaths of children under 5 from all causes by about 20%</b>.' },
+        { k: 'p', x: '<mark><b>Insecticide-treated nets (ITNs)</b> are personal protection that reduce malaria illness, severe disease and death.</mark> In community trials in Africa they cut <b>deaths of children under 5 from all causes by about 20%</b>.' },
         { k: 'ul', items: [
           '<b>How they work:</b> a barrier round the sleeper; the insecticide also <b>kills</b> mosquitoes (and other insects) and <b>repels</b> them, so fewer enter the house.',
           '<b>Community effect:</b> with high coverage, mosquito numbers and their lifespan fall, protecting even people without nets. This needs <b>more than half</b> of the community sleeping under ITNs.',

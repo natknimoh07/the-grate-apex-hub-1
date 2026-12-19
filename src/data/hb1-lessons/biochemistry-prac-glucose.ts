@@ -22,7 +22,7 @@ export const biochemistryPracGlucose: Hb1Lesson = {
       title: 'Blood glucose and its control',
       kicker: 'Insulin, glucagon, adrenaline, cortisol',
       blocks: [
-        { k: 'p', x: '<b>Glucose</b> is the main carbohydrate in blood; it is stored as <b>glycogen</b> in the liver and, as fatty acids (triglyceride), in adipose tissue. <b>After a meal</b> most blood glucose comes from the diet; <b>when fasting</b>, <b>gluconeogenesis</b> and <b>glycogenolysis</b> keep it up. Several hormones control it, the most important from the pancreas.' },
+        { k: 'p', x: '<mark><b>Glucose</b> is the main carbohydrate in blood; it is stored as <b>glycogen</b> in the liver and, as fatty acids (triglyceride), in adipose tissue.</mark> <b>After a meal</b> most blood glucose comes from the diet; <b>when fasting</b>, <b>gluconeogenesis</b> and <b>glycogenolysis</b> keep it up. Several hormones control it, the most important from the pancreas.' },
         { k: 'table', head: ['Hormone', 'Source', 'Effect on glucose'], rows: [
           { c: ['<b>Insulin</b>', '<b>β-cells</b> of the islets of Langerhans', '<b>Lowers</b>: stimulates glucose uptake into cells'] },
           { c: ['<b>Glucagon</b>', '<b>α-cells</b> of the islets', '<b>Raises</b>: glycogen → glucose released into the blood'] },
@@ -48,7 +48,7 @@ export const biochemistryPracGlucose: Hb1Lesson = {
           { c: ['<b>2-hour OGTT</b>', 'below 7.8 mmol/L', '<b>7.8–11.1 mmol/L</b> (impaired glucose tolerance)', '11.1 mmol/L or more'] },
           { c: ['<b>HbA1c</b>', '<b>below 5.7%</b>', '<b>5.7–6.4%</b>', '<b>above 6.4%</b>'] },
         ] },
-        { k: 'p', x: 'The <b>oral glucose tolerance test (OGTT)</b> measures glucose before and at intervals after a set oral glucose load. It is more <b>sensitive</b> than a fasting glucose but has <b>poor reproducibility</b>, because so many things affect it:' },
+        { k: 'p', x: '<mark>The <b>oral glucose tolerance test (OGTT)</b> measures glucose before and at intervals after a set oral glucose load.</mark> It is more <b>sensitive</b> than a fasting glucose but has <b>poor reproducibility</b>, because so many things affect it:' },
         { k: 'ul', items: [
           'The patient: <b>duration of fast</b>, <b>3 days of unrestricted diet and activity</b> beforehand, <b>medicines</b> (oral contraceptives, corticosteroids), age, weight, posture and <b>smoking</b>.',
           'The test: time of day (<b>7–9 a.m.</b>), form of glucose (anhydrous or monohydrate), amount (<b>75 g</b>), volume (<b>300 mL</b>) and rate of drinking (<b>within 5 minutes</b>).',
@@ -65,7 +65,7 @@ export const biochemistryPracGlucose: Hb1Lesson = {
       title: 'Glucometers and HbA1c',
       kicker: 'Today’s glucose, and the last three months',
       blocks: [
-        { k: 'p', x: '<b>Glucometers</b> are used in wards, clinics, emergency rooms and at home for fast results in managing hypo- and hyperglycaemia. They have two parts: an <b>enzyme reaction</b> and a <b>detector</b>. The enzyme is dried onto a disposable strip; the blood rehydrates it and reacts to form a detectable product, or, in <b>biosensor</b> meters, generates electrons that the meter measures.' },
+        { k: 'p', x: '<mark><b>Glucometers</b> are used in wards, clinics, emergency rooms and at home for fast results in managing hypo- and hyperglycaemia.</mark> They have two parts: an <b>enzyme reaction</b> and a <b>detector</b>. The enzyme is dried onto a disposable strip; the blood rehydrates it and reacts to form a detectable product, or, in <b>biosensor</b> meters, generates electrons that the meter measures.' },
         { k: 'p', x: '<b>Glycation</b> is the <b>non-enzymatic</b> attachment of a sugar to the amino groups of proteins. Adult haemoglobin is <b>HbA (97%)</b>, HbA<sub>2</sub> (2.5%) and HbF (0.5%); HbA has two α and two β chains. <b>HbA1c</b> forms when glucose condenses with the <b>N-terminal valine of each β-chain</b>, first as an unstable <b>Schiff base</b>, which then rearranges (the Amadori rearrangement, from the textbooks) into a stable form; glycation can also occur on lysines or the α-chain.' },
         { k: 'ul', items: [
           'It is essentially <b>irreversible</b>, so the level depends on the <b>blood glucose</b> and the <b>red-cell lifespan</b>.',

@@ -23,7 +23,7 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
       title: 'What gluconeogenesis is and why it matters',
       kicker: 'New glucose from non-sugars',
       blocks: [
-        { k: 'p', x: '<b>Gluconeogenesis</b> is the synthesis of glucose from <b>non-carbohydrate precursors</b>: lactate, pyruvate, glycerol, citric acid cycle intermediates, glucogenic amino acids and propionate. It occurs mainly in the <b>cytosol</b>, and essentially the same reactions are found in all animals, plants, fungi and microorganisms.' },
+        { k: 'p', x: '<mark><b>Gluconeogenesis</b> is the synthesis of glucose from <b>non-carbohydrate precursors</b>: lactate, pyruvate, glycerol, citric acid cycle intermediates, glucogenic amino acids and propionate.</mark> It occurs mainly in the <b>cytosol</b>, and essentially the same reactions are found in all animals, plants, fungi and microorganisms.' },
         { k: 'ul', items: [
           '<b>Relate</b> gluconeogenesis to glycolysis.',
           '<b>Explain</b> how the three irreversible steps of glycolysis are bypassed.',
@@ -51,7 +51,7 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
       title: 'The three bypasses',
       kicker: 'Not glycolysis in reverse',
       blocks: [
-        { k: 'p', x: 'Gluconeogenesis closely resembles glycolysis run backwards, but it is <b>not</b> a complete reversal. Seven of glycolysis’s ten reactions are reversible and are shared. The three irreversible ones, catalysed by <b>hexokinase, phosphofructokinase and pyruvate kinase</b>, cannot run backwards for energetic reasons, so they are <b>bypassed</b> by other enzymes.' },
+        { k: 'p', x: '<mark>Gluconeogenesis closely resembles glycolysis run backwards, but it is <b>not</b> a complete reversal.</mark> Seven of glycolysis’s ten reactions are reversible and are shared. The three irreversible ones, catalysed by <b>hexokinase, phosphofructokinase and pyruvate kinase</b>, cannot run backwards for energetic reasons, so they are <b>bypassed</b> by other enzymes.' },
         ostx('2510-gluconeogenesis.jpg', 1000, 1557, 'Gluconeogenesis: glucose made from pyruvate, lactate, glycerol and amino acids, mostly in the liver.', 'Find the bypasses: pyruvate goes round through oxaloacetate (in the mitochondrion) to PEP; fructose 1,6-bisphosphate loses a phosphate to fructose 6-phosphate; glucose 6-phosphate loses its phosphate to give free glucose. The middle steps are glycolysis in reverse.'),
         { k: 'step', n: '1', title: 'Pyruvate → phosphoenolpyruvate (bypasses pyruvate kinase)', blocks: [
           { k: 'p', x: '<b>Pyruvate carboxylase</b> carboxylates pyruvate to <b>oxaloacetate</b>. <b>Phosphoenolpyruvate carboxykinase (PEPCK)</b> then decarboxylates and phosphorylates oxaloacetate to <b>PEP</b>: the decarboxylation drives the reaction, and the phosphorylation (from GTP) makes PEP’s high-energy bond.' },
@@ -71,7 +71,7 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
         { k: 'box', title: 'Overall equation', tone: 'formula', blocks: [
           { k: 'p', x: '<b>2 pyruvate + 4 ATP + 2 GTP + 2 NADH + 2 H<sup>+</sup> + 4 H<sub>2</sub>O → glucose + 4 ADP + 2 GDP + 6 P<sub>i</sub> + 2 NAD<sup>+</sup></b>' },
         ] },
-        { k: 'p', x: 'Each glucose costs <b>six high-energy phosphates</b> (<b>4 ATP + 2 GTP</b>) plus <b>2 NADH</b> (to reduce two 1,3-bisphosphoglycerates). Compare glycolysis, which <b>gains</b> 2 ATP: making glucose costs three times what breaking it down earns, which is why the two cannot simply be the same pathway run both ways.' },
+        { k: 'p', x: 'Each glucose costs <b>six high-energy phosphates</b> (<b>4 ATP + 2 GTP</b>) plus <b>2 NADH</b> (to reduce two 1,3-bisphosphoglycerates). <mark>Compare glycolysis, which <b>gains</b> 2 ATP: making glucose costs three times what breaking it down earns, which is why the two cannot simply be the same pathway run both ways.</mark>' },
         { k: 'table', head: ['Where the energy goes', 'Per glucose'], rows: [
           { c: ['Pyruvate carboxylase', '2 ATP'] },
           { c: ['PEPCK', '2 GTP'] },
@@ -86,7 +86,7 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
       title: 'The precursors and their cycles',
       kicker: 'Lactate, alanine and glycerol',
       blocks: [
-        { k: 'p', x: 'The major precursors are <b>lactate</b> (from muscle and red cells), <b>glucogenic amino acids</b> (mainly alanine, from muscle) and <b>glycerol</b> (from fat). Lactate and the amino acids are turned into pyruvate (or citric acid cycle intermediates) and enter the pathway.' },
+        { k: 'p', x: '<mark>The major precursors are <b>lactate</b> (from muscle and red cells), <b>glucogenic amino acids</b> (mainly alanine, from muscle) and <b>glycerol</b> (from fat).</mark> Lactate and the amino acids are turned into pyruvate (or citric acid cycle intermediates) and enter the pathway.' },
         { k: 'h', x: 'Lactate: the Cori cycle', l: 3 },
         { k: 'ul', items: [
           'Active skeletal muscle makes lactate (pyruvate reduced by <b>lactate dehydrogenase, LDH</b>) under anaerobic conditions. Lactate is a <b>dead end</b>: it must become pyruvate again to be used.',
@@ -113,7 +113,7 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
           { c: ['<b>PEPCK</b>', 'Gluconeogenesis', '<b>ADP</b>', '—'] },
         ] },
         { k: 'h', x: 'Control point 2: fructose 1,6-bisphosphate ⇌ fructose 6-phosphate', l: 3 },
-        { k: 'p', x: '<b>Fructose 1,6-bisphosphatase</b> is <b>inhibited by fructose 2,6-bisphosphate and AMP</b>; the same molecules <b>activate PFK-1</b>. One signal, opposite effects.' },
+        { k: 'p', x: '<mark><b>Fructose 1,6-bisphosphatase</b> is <b>inhibited by fructose 2,6-bisphosphate and AMP</b>; the same molecules <b>activate PFK-1</b>.</mark> One signal, opposite effects.' },
         ostx('2522-the-postabsorptive-stage.jpg', 1000, 1307, 'The postabsorptive state: with no food coming in, the body draws on glycogen, makes new glucose and burns fat.', 'In the fasting liver, glycogen breakdown and gluconeogenesis supply blood glucose for the brain, while fat cells release fatty acids and glycerol: the fatty acids fuel other tissues, and the glycerol feeds gluconeogenesis.'),
         { k: 'h', x: 'Hormonal control', l: 3 },
         { k: 'cards', items: [
@@ -136,7 +136,7 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
       kicker: 'When glucose is scarce',
       blocks: [
         { k: 'p', x: 'A <b>ketogenic diet</b> cuts carbohydrate to <b>under 50 g a day</b>, typically <b>70–80% of calories from fat, 5–10% carbohydrate and 10–20% protein</b>. Because amino acids can be made into glucose, the diet keeps enough protein to preserve lean body mass.' },
-        { k: 'p', x: 'In <b>diabetes</b>, without enough insulin, glucose cannot enter cells properly, so hormones break down fat for fuel, producing acids called <b>ketones</b>. Excess ketones build up in the blood and <b>spill over into the urine</b>.' },
+        { k: 'p', x: '<mark>In <b>diabetes</b>, without enough insulin, glucose cannot enter cells properly, so hormones break down fat for fuel, producing acids called <b>ketones</b>.</mark> Excess ketones build up in the blood and <b>spill over into the urine</b>.' },
       ],
     },
   ]),

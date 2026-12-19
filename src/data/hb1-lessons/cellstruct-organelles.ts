@@ -21,7 +21,7 @@ export const cellstructOrganelles: Hb1Lesson = {
       title: 'Microbodies',
       kicker: 'Small single-membrane oxidation organelles',
       blocks: [
-        { k: 'p', x: '<b>Microbodies</b> are small, oval or spherical vesicles bounded by a <b>single membrane</b>, mostly concerned with <b>oxidation</b>. Abundant in vertebrate <b>liver and kidney</b>, plant leaves and seeds, protozoa, yeasts and fungi. Four kinds: <b>peroxisomes, glyoxysomes, hydrogenosomes and glycosomes</b>.' },
+        { k: 'p', x: '<mark><b>Microbodies</b> are small, oval or spherical vesicles bounded by a <b>single membrane</b>, mostly concerned with <b>oxidation</b>.</mark> Abundant in vertebrate <b>liver and kidney</b>, plant leaves and seeds, protozoa, yeasts and fungi. Four kinds: <b>peroxisomes, glyoxysomes, hydrogenosomes and glycosomes</b>.' },
         { k: 'h', x: 'Peroxisomes', l: 3 },
         { k: 'p', x: 'Smaller than lysosomes; they <b>form by division of pre-existing peroxisomes</b>. Three key enzymes:' },
         { k: 'table', head: ['Enzyme', 'Reaction', 'Role'], rows: [
@@ -42,7 +42,7 @@ export const cellstructOrganelles: Hb1Lesson = {
       title: 'Lysosomes',
       kicker: 'The cell’s digestive system',
       blocks: [
-        { k: 'p', x: 'Vesicles bounded by a <b>single smooth membrane</b>, made in the <b>Golgi complex</b>, holding about <b>60 hydrolytic enzymes</b> that work at <b>acid pH</b> and can digest most biological materials.' },
+        { k: 'p', x: '<mark>Vesicles bounded by a <b>single smooth membrane</b>, made in the <b>Golgi complex</b>, holding about <b>60 hydrolytic enzymes</b> that work at <b>acid pH</b> and can digest most biological materials.</mark>' },
         { k: 'step', n: '1', title: 'Primary lysosome', blocks: [{ k: 'p', x: 'Buds as a <b>coated vesicle</b> from the <b>trans cisternae of the Golgi</b>.' }] },
         { k: 'step', n: '2', title: 'Acidification', blocks: [{ k: 'p', x: 'An <b>H<sup>+</sup>-ATPase</b> in the membrane pumps protons in until the inside reaches about <b>pH 5.0</b>, which activates the enzymes.' }] },
         { k: 'step', n: '3', title: 'Secondary lysosome', blocks: [{ k: 'p', x: 'A primary lysosome fuses with an <b>endosome</b> (from receptor-mediated endocytosis) or a <b>phagosome</b> (from phagocytosis); the contents are digested and the small products are absorbed into the cytosol.' }] },
@@ -75,7 +75,7 @@ export const cellstructOrganelles: Hb1Lesson = {
           { c: ['<b>Chromatin</b>', 'DNA + protein (a <b>nucleoprotein</b>): about <b>⅓ DNA, ⅔ protein</b>. Proteins are small basic <b>histones</b> plus non-histone proteins; organised in repeating <b>nucleosomes</b>. <b>Loosely packed</b> in non-dividing cells; <b>condensed into chromosomes</b> (after copying itself) in dividing cells. Humans: <b>46 chromosomes</b>'] },
           { c: ['<b>Nucleolus</b>', 'A <b>membrane-less</b>, dark-staining body; <b>makes rRNA and assembles ribosomal subunits</b> (with ribosomal proteins imported from the cytoplasm). Up to 4 per nucleus (fixed number per species); formed at <b>nucleolar organiser regions</b>; <b>disappears during division</b>; may be linked to cell ageing'] },
         ] },
-        { k: 'p', x: 'Genes in the DNA direct <b>protein synthesis</b>: DNA is <b>transcribed</b> into <b>messenger RNA</b>, which is <b>translated</b> into a sequence of amino acids.' },
+        { k: 'p', x: '<mark>Genes in the DNA direct <b>protein synthesis</b>: DNA is <b>transcribed</b> into <b>messenger RNA</b>, which is <b>translated</b> into a sequence of amino acids.</mark>' },
       ],
     },
     {
@@ -85,7 +85,7 @@ export const cellstructOrganelles: Hb1Lesson = {
       blocks: [
         ostxMicro('m03-04-centrosome.jpg', 900, 345, '(a) A centrosome: two centrioles at right angles, each of nine microtubule triplets. (b) Centrosomes at the poles of the mitotic spindle.', 'The centrosome is the cell’s main microtubule-organising centre.'),
         { k: 'p', x: 'The <b>centrosome</b> lies near the nucleus. In animal cells it has <b>two centrioles at 90°</b>, each a ring of <b>9 triplets of microtubules</b>, in a <b>pericentriolar area</b> where the <b>mitotic spindle and microtubules form</b>. Microtubules radiate from it towards the membrane; their <b>plus ends</b>, farthest away, grow and shrink rapidly. Centrioles replicate before division and help form <b>cilia and flagella</b>.' },
-        { k: 'p', x: 'The <b>cytoskeleton</b> is a dynamic 3-D network of protein filaments and <b>motor proteins</b>, cross-linked to each other and to membranes. It gives <b>shape and support</b> (like a geodesic dome; this is why red cells are biconcave, not spherical), anchors and positions organelles, changes shape by dismantling and rebuilding, and acts as <b>railway tracks</b> for motor proteins carrying cargo. It moves cilia, flagella and sperm, contracts muscle, and pulls chromosomes apart in division.' },
+        { k: 'p', x: '<mark>The <b>cytoskeleton</b> is a dynamic 3-D network of protein filaments and <b>motor proteins</b>, cross-linked to each other and to membranes.</mark> It gives <b>shape and support</b> (like a geodesic dome; this is why red cells are biconcave, not spherical), anchors and positions organelles, changes shape by dismantling and rebuilding, and acts as <b>railway tracks</b> for motor proteins carrying cargo. It moves cilia, flagella and sperm, contracts muscle, and pulls chromosomes apart in division.' },
         ostxMicro('m03-04-cytoskel.jpg', 900, 432, 'The three cytoskeletal filaments, with their subunits and diameters: microtubules (tubulin, 25 nm), actin microfilaments (7 nm), intermediate filaments (keratin, 8–12 nm).', 'The deck rounds these to 25, 8 and 10 nm.'),
         { k: 'table', head: ['Filament', 'Diameter', 'Subunit', 'Motor', 'Main jobs'], rows: [
           { c: ['<b>Microtubules</b>', '<b>~25 nm</b>, hollow', '<b>α and β tubulin</b> dimers', '<b>Kinesin, dynein</b>', 'Cytoplasmic transport (e.g. along axons over 1 m long), <b>axoneme</b> (cilia/flagella) movement, <b>chromosome movement</b>'] },

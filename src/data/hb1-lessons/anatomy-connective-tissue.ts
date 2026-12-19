@@ -23,7 +23,7 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
       title: 'What connective tissue is',
       kicker: 'Cells scattered in a matrix they make themselves',
       blocks: [
-        { k: 'p', x: 'Connective tissue is the <b>most diverse and abundant</b> tissue in the body. It develops mostly from <b>mesoderm</b> (a few parts from <b>neural crest</b>). It is <b>highly vascular</b>, except <b>cartilage</b> (avascular) and <b>tendons</b> (scanty supply), and all of it except cartilage has nerves.' },
+        { k: 'p', x: '<mark>Connective tissue is the <b>most diverse and abundant</b> tissue in the body.</mark> It develops mostly from <b>mesoderm</b> (a few parts from <b>neural crest</b>). It is <b>highly vascular</b>, except <b>cartilage</b> (avascular) and <b>tendons</b> (scanty supply), and all of it except cartilage has nerves.' },
         { k: 'ul', items: [
           '<b>Know</b> the components of connective tissue and how their structure suits their function.',
           '<b>Distinguish</b> the types of connective tissue and state where each is found.',
@@ -45,7 +45,7 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
       title: 'Ground substance and fibres',
       kicker: 'Collagen, reticular and elastic',
       blocks: [
-        { k: 'term', name: 'Ground substance', def: 'A <b>colourless, transparent, gel-like</b> material containing <b>proteoglycans</b> (aggrecan, syndecan), <b>multiadhesive glycoproteins</b> (fibronectin, laminin) and <b>glycosaminoglycans</b> (dermatan sulfate, keratan sulfate, <b>hyaluronan</b>). It lubricates, <b>resists compression</b>, lets substances diffuse, acts as a barrier and holds body fluid. It may be fluid, semifluid, gelatinous or calcified.' },
+        { k: 'term', name: 'Ground substance', def: 'A <b>colourless, transparent, gel-like</b> material containing <b>proteoglycans</b> (aggrecan, syndecan), <b>multiadhesive glycoproteins</b> (fibronectin, laminin) and <b>glycosaminoglycans</b> (dermatan sulfate, keratan sulfate, <b>hyaluronan</b>). <mark>It lubricates, <b>resists compression</b>, lets substances diffuse, acts as a barrier and holds body fluid.</mark> It may be fluid, semifluid, gelatinous or calcified.' },
         { k: 'table', head: ['Fibre', 'Size', 'Structure and staining', 'Where'], rows: [
           { c: ['<b>Collagen</b>', '10–300 nm', 'Most abundant fibre; <b>high tensile strength</b> (resists pulling and tearing); at least <b>28 types</b>, commonest I and III', 'See the collagen types below'] },
           { c: ['<b>Reticular</b>', '0.5–2.0 µm', 'A <b>mesh</b>; mainly <b>type III collagen</b>; high carbohydrate, so <b>argyrophilic</b> (black with silver) and <b>PAS-positive</b>', 'Framework of haemopoietic and lymphatic tissue (<b>not the thymus</b>), liver, around capillary endothelium and muscle fibres'] },
@@ -121,7 +121,7 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
       title: 'Cartilage',
       kicker: 'Avascular, firm and slow to heal',
       blocks: [
-        { k: 'p', x: 'Cartilage is made of <b>chondrocytes</b> in a highly specialised matrix (<b>95%</b> of the tissue: proteoglycan aggregates and chondronectin; <b>60–80% water</b>). It is <b>avascular</b>, nourished by diffusion from the <b>perichondrium</b> or from <b>synovial fluid</b>, so it repairs poorly. It supports soft tissues, helps long bones develop and grow, and is <b>more abundant in the embryo</b> than in the adult.' },
+        { k: 'p', x: '<mark>Cartilage is made of <b>chondrocytes</b> in a highly specialised matrix (<b>95%</b> of the tissue: proteoglycan aggregates and chondronectin; <b>60–80% water</b>).</mark> It is <b>avascular</b>, nourished by diffusion from the <b>perichondrium</b> or from <b>synovial fluid</b>, so it repairs poorly. It supports soft tissues, helps long bones develop and grow, and is <b>more abundant in the embryo</b> than in the adult.' },
         { k: 'table', head: ['Cell', 'Role'], rows: [
           { c: ['<b>Chondrogenic cells</b>', 'Stem cells'] },
           { c: ['<b>Chondroblasts</b>', 'Form cartilage; secrete matrix (type II collagen)'] },
@@ -151,7 +151,7 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
       title: 'Bone tissue',
       kicker: 'A mineralised connective tissue',
       blocks: [
-        { k: 'p', x: 'Unlike cartilage, bone matrix is <b>mineralised</b>. Bone is <b>highly vascular</b> but has <b>no lymphatic vessels</b> in its tissue (lymph drains only from the <b>periosteum</b>).' },
+        { k: 'p', x: 'Unlike cartilage, bone matrix is <b>mineralised</b>. <mark>Bone is <b>highly vascular</b> but has <b>no lymphatic vessels</b> in its tissue (lymph drains only from the <b>periosteum</b>).</mark>' },
         { k: 'table', head: ['Component', 'Share of dry weight', 'Contents'], rows: [
           { c: ['<b>Organic</b>', 'About <b>35%</b>', 'Cells, <b>collagen fibres (90%, mainly type I)</b> and ground substance (10%)'] },
           { c: ['<b>Inorganic</b>', 'About <b>65%</b>', 'Calcium, phosphate, bicarbonate, citrate, Mg, K, Na as <b>hydroxyapatite</b>, Ca<sub>10</sub>(PO<sub>4</sub>)<sub>6</sub>(OH)<sub>2</sub>'] },
@@ -197,7 +197,7 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
       title: 'Bone development and growth',
       kicker: 'Membrane or cartilage model',
       blocks: [
-        { k: 'p', x: '<b>Ossification (osteogenesis)</b> happens in four situations: forming bones in the embryo and fetus; growth until adult size; <b>remodelling</b> throughout life; and <b>fracture repair</b>. It begins in the <b>5th–8th week</b> of embryonic life, in two stages: laying down unmineralised matrix (<b>osteoid</b>), then <b>mineralising</b> it.' },
+        { k: 'p', x: '<mark><b>Ossification (osteogenesis)</b> happens in four situations: forming bones in the embryo and fetus; growth until adult size; <b>remodelling</b> throughout life; and <b>fracture repair</b>.</mark> It begins in the <b>5th–8th week</b> of embryonic life, in two stages: laying down unmineralised matrix (<b>osteoid</b>), then <b>mineralising</b> it.' },
         { k: 'table', head: ['', 'Intramembranous', 'Endochondral'], rows: [
           { c: ['Starts from', 'Mesenchyme directly (mesenchymal cells → osteoblasts)', 'A <b>hyaline cartilage model</b>'] },
           { c: ['Forms', 'Most <b>flat bones of the skull</b>, <b>mandible</b>, <b>clavicle</b> (also scapula and sternum, slide)', '<b>Long bones</b>, vertebrae, ribs, pelvis'] },
@@ -229,7 +229,7 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
       title: 'Vitamins, hormones and bone disorders',
       kicker: 'What builds bone and what goes wrong',
       blocks: [
-        { k: 'p', x: 'Bone needs dietary <b>calcium and phosphorus</b> and <b>vitamins A, C, D, K and B<sub>12</sub></b>.' },
+        { k: 'p', x: '<mark>Bone needs dietary <b>calcium and phosphorus</b> and <b>vitamins A, C, D, K and B<sub>12</sub></b>.</mark>' },
         { k: 'table', head: ['Factor', 'Effect'], rows: [
           { c: ['<b>Vitamin D</b>', 'Needed for Ca<sup>2+</sup> absorption and bone formation. Deficiency → poorly calcified soft bone: <b>rickets</b> (children), <b>osteomalacia</b> (adults). Excess → bone resorption'] },
           { c: ['<b>Vitamin A</b>', 'Deficiency suppresses endochondral growth; excess speeds closure of the plates; <b>both</b> give short stature'] },

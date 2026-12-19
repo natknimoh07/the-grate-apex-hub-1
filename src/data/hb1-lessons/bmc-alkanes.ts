@@ -20,7 +20,7 @@ export const bmcAlkanes: Hb1Lesson = {
       title: 'By the end of this lecture, you will be able to…',
       kicker: 'Learning objectives',
       blocks: [
-        { k: 'p', x: 'Organic chemistry is the study of <b>carbon and its compounds</b>. Most of the carbon comes from the fossil fuels — <b>petroleum, natural gas and coal</b>. About <b>7 million</b> organic compounds are known, about <b>90%</b> of all known substances, and over <b>50,000</b> new ones are made every year.', lede: 1 },
+        { k: 'p', x: 'Organic chemistry is the study of <b>carbon and its compounds</b>. Most of the carbon comes from the fossil fuels — <b>petroleum, natural gas and coal</b>. <mark>About <b>7 million</b> organic compounds are known, about <b>90%</b> of all known substances, and over <b>50,000</b> new ones are made every year.</mark>', lede: 1 },
         { k: 'p', x: 'Almost every drug you will meet is an organic molecule, so the habits you build here — counting carbons, spotting the functional group, naming the chain — are the habits you will use to read drug structures later.' },
         { k: 'h', x: 'Exit learning outcomes', l: 3 },
         { k: 'ul', items: [
@@ -36,7 +36,7 @@ export const bmcAlkanes: Hb1Lesson = {
       title: 'Hydrocarbons: saturated and unsaturated',
       kicker: 'The starting point',
       blocks: [
-        { k: 'p', x: 'A <b>hydrocarbon</b> contains only carbon and hydrogen. A <b>hydrocarbon derivative</b> is built on a hydrocarbon but also contains other elements, such as fluorine, nitrogen or oxygen.', lede: 1 },
+        { k: 'p', x: 'A <b>hydrocarbon</b> contains only carbon and hydrogen. <mark>A <b>hydrocarbon derivative</b> is built on a hydrocarbon but also contains other elements, such as fluorine, nitrogen or oxygen.</mark>', lede: 1 },
         { k: 'p', x: 'Hydrocarbons come in two kinds, and the difference is in the bonds between the carbons. Carbon always makes four bonds; if every carbon–carbon bond is single, each carbon holds as many hydrogens as it can, and the molecule is <b>saturated</b>. A double or triple bond uses up bonding positions that hydrogens would otherwise take, so the molecule is <b>unsaturated</b>.' },
         { k: 'table', head: ['Kind', 'Carbon–carbon bonds', 'Family'], rows: [
           { c: ['Saturated', 'Only single bonds', 'Alkanes (and cycloalkanes)'] },
@@ -60,7 +60,7 @@ export const bmcAlkanes: Hb1Lesson = {
           { c: ['Butane', 'C<sub>4</sub>H<sub>10</sub>', '4'] },
         ] },
         { k: 'p', x: 'Every carbon in an alkane is surrounded by four groups. It is <b>sp<sup>3</sup> hybridised</b> and <b>tetrahedral</b>, with all bond angles <b>109.5°</b> — which is why real alkane chains zig-zag rather than lie in straight lines.' },
-        { k: 'p', x: 'Size decides use: the lighter alkanes (<b>1–10 carbons</b>) are fuels, while the larger ones (<b>20–40 carbons</b>) are solids used to make <b>waxes and candles</b>.' },
+        { k: 'p', x: '<mark>Size decides use: the lighter alkanes (<b>1–10 carbons</b>) are fuels, while the larger ones (<b>20–40 carbons</b>) are solids used to make <b>waxes and candles</b>.</mark>' },
         { k: 'h', x: 'Primary, secondary and tertiary carbons', l: 3 },
         { k: 'p', x: 'A carbon is classified by how many <b>other carbons</b> it is bonded to: <b>primary (1°)</b> — one; <b>secondary (2°)</b> — two; <b>tertiary (3°)</b> — three. Hydrogens take the class of the carbon they sit on (1°, 2° or 3° hydrogens).' },
         { k: 'cards', items: [
@@ -74,7 +74,7 @@ export const bmcAlkanes: Hb1Lesson = {
       title: 'Isomerism',
       kicker: 'Same formula, different molecules',
       blocks: [
-        { k: 'p', x: '<b>Constitutional (structural) isomers</b> are different compounds with the <b>same molecular formula</b>. Butane and isobutane are both C<sub>4</sub>H<sub>10</sub>, but in butane the four carbons form one chain, while in isobutane three carbons hang off a central one. Different connections make different compounds, with different properties.', lede: 1 },
+        { k: 'p', x: '<mark><b>Constitutional (structural) isomers</b> are different compounds with the <b>same molecular formula</b>.</mark> Butane and isobutane are both C<sub>4</sub>H<sub>10</sub>, but in butane the four carbons form one chain, while in isobutane three carbons hang off a central one. Different connections make different compounds, with different properties.', lede: 1 },
         { k: 'p', x: 'The number of isomers grows quickly with chain length. To find them, draw the longest possible chain, then shorten it by one carbon at a time and place the spare carbons as branches in every new way.' },
         { k: 'table', head: ['Formula', 'Isomers'], rows: [
           { c: ['C<sub>4</sub>H<sub>10</sub>', '2 — butane (n-butane) and isobutane'] },
@@ -87,7 +87,7 @@ export const bmcAlkanes: Hb1Lesson = {
       title: 'Naming alkanes',
       kicker: 'Nomenclature',
       blocks: [
-        { k: 'p', x: 'Every organic name has three parts. The <b>parent</b> gives the number of carbons in the longest continuous chain; the <b>suffix</b> gives the functional group (<b>-ane</b> for alkanes); the <b>prefix</b> gives the identity, position and number of substituents.', lede: 1 },
+        { k: 'p', x: 'Every organic name has three parts. <mark>The <b>parent</b> gives the number of carbons in the longest continuous chain; the <b>suffix</b> gives the functional group (<b>-ane</b> for alkanes); the <b>prefix</b> gives the identity, position and number of substituents.</mark>', lede: 1 },
         { k: 'table', head: ['Carbons', 'Root', 'Carbons', 'Root'], rows: [
           { c: ['1', 'meth', '6', 'hex'] },
           { c: ['2', 'eth', '7', 'hept'] },
@@ -121,7 +121,7 @@ export const bmcAlkanes: Hb1Lesson = {
       kicker: 'Physical and chemical',
       blocks: [
         { k: 'h', x: 'Physical properties', l: 3 },
-        { k: 'p', x: 'Alkanes are <b>non-polar</b>: carbon and hydrogen share electrons almost equally, so the molecules hold each other only by weak dispersion forces. Everything else follows from that.', lede: 1 },
+        { k: 'p', x: '<mark>Alkanes are <b>non-polar</b>: carbon and hydrogen share electrons almost equally, so the molecules hold each other only by weak dispersion forces.</mark> Everything else follows from that.', lede: 1 },
         { k: 'ul', items: [
           '<b>No colour or odour.</b>',
           '<b>Density below 1 g/mL</b> — they float on water.',
@@ -149,7 +149,7 @@ export const bmcAlkanes: Hb1Lesson = {
       title: 'Hydrocarbon derivatives and alkanes in medicine',
       kicker: 'Where this leads',
       blocks: [
-        { k: 'p', x: 'Millions of organic compounds are sorted into classes by their <b>functional group</b> — the set of atoms that gives a class its characteristic behaviour. The lecture lists ten classes: five without a carbonyl group (C=O) and five with one. Each later lecture in this course takes one of them in detail.', lede: 1 },
+        { k: 'p', x: '<mark>Millions of organic compounds are sorted into classes by their <b>functional group</b> — the set of atoms that gives a class its characteristic behaviour.</mark> The lecture lists ten classes: five without a carbonyl group (C=O) and five with one. Each later lecture in this course takes one of them in detail.', lede: 1 },
         { k: 'table', head: ['Class', 'Group', 'Key point from the lecture'], rows: [
           { c: ['Organic halide', 'R–X (F, Cl, Br, I)', 'Solvents, drugs and pesticides; nearly non-polar, low boiling points'] },
           { c: ['Alcohol / phenol', '–OH on an alkane / an arene', 'Name ends in -ol (ethanol); hydrogen bonding → water-soluble, higher boiling points'] },

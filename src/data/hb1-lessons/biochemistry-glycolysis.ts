@@ -23,7 +23,7 @@ export const biochemistryGlycolysis: Hb1Lesson = {
       title: 'Carbohydrate metabolism: the big picture',
       kicker: 'Glucose at the centre',
       blocks: [
-        { k: 'p', x: '<b>Carbohydrates are the major source of energy</b> for living cells. They are the first cell constituents green plants make in <b>photosynthesis</b>, from CO<sub>2</sub> and H<sub>2</sub>O using light, so <b>light is the ultimate source of energy</b> for all biological processes.' },
+        { k: 'p', x: '<mark><b>Carbohydrates are the major source of energy</b> for living cells.</mark> They are the first cell constituents green plants make in <b>photosynthesis</b>, from CO<sub>2</sub> and H<sub>2</sub>O using light, so <b>light is the ultimate source of energy</b> for all biological processes.' },
         { k: 'ul', items: [
           '<b>List</b> the major pathways of carbohydrate metabolism.',
           '<b>Explain</b> how glucose enters cells and the role of the GLUT transporters.',
@@ -50,7 +50,7 @@ export const biochemistryGlycolysis: Hb1Lesson = {
       title: 'How glucose enters cells',
       kicker: 'GLUT transporters and insulin',
       blocks: [
-        { k: 'p', x: 'Glucose is much lower inside cells than in plasma (fasting plasma glucose in humans is under <b>5.56 mmol/L</b>), yet it does <b>not enter by simple diffusion</b>: it is too polar. It uses carriers (facilitated diffusion, met in Physiology).' },
+        { k: 'p', x: '<mark>Glucose is much lower inside cells than in plasma (fasting plasma glucose in humans is under <b>5.56 mmol/L</b>), yet it does <b>not enter by simple diffusion</b>: it is too polar.</mark> It uses carriers (facilitated diffusion, met in Physiology).' },
         { k: 'cards', items: [
           { title: 'Insulin-independent transport', blocks: [{ k: 'p', x: 'Carrier-mediated uptake that does <b>not need insulin</b>: in <b>hepatocytes, erythrocytes and the brain</b>.' }] },
           { title: 'Insulin-dependent transport', blocks: [{ k: 'p', x: 'In <b>skeletal muscle and adipose tissue</b>.' }] },
@@ -64,7 +64,7 @@ export const biochemistryGlycolysis: Hb1Lesson = {
       title: 'Glycolysis: what and where',
       kicker: 'Splitting sugar',
       blocks: [
-        { k: 'p', x: '<b>Glycolysis</b> (Greek <i>glykys</i>, sweet, + <i>lysis</i>, splitting) is a <b>universal pathway</b> in living cells, worked out completely by <b>1940</b>. It is called the <b>Embden–Meyerhof (EM) pathway</b> after two biochemists who contributed most to it. It turns <b>one glucose into two pyruvate</b>, with a net gain of <b>2 ATP and 2 NADH</b>. Its wide occurrence suggests it is one of the most <b>ancient</b> pathways.' },
+        { k: 'p', x: '<mark><b>Glycolysis</b> (Greek <i>glykys</i>, sweet, + <i>lysis</i>, splitting) is a <b>universal pathway</b> in living cells, worked out completely by <b>1940</b>.</mark> It is called the <b>Embden–Meyerhof (EM) pathway</b> after two biochemists who contributed most to it. It turns <b>one glucose into two pyruvate</b>, with a net gain of <b>2 ATP and 2 NADH</b>. Its wide occurrence suggests it is one of the most <b>ancient</b> pathways.' },
         { k: 'ul', items: [
           'Occurs in <b>all cells</b>; its enzymes are in the <b>cytosol</b>.',
           'Works <b>without oxygen (anaerobic)</b>, ending in <b>lactate</b>, or <b>with oxygen (aerobic)</b>, ending in pyruvate, which is oxidised to CO<sub>2</sub> and H<sub>2</sub>O.',
@@ -83,7 +83,7 @@ export const biochemistryGlycolysis: Hb1Lesson = {
       title: 'The preparatory phase: steps 1–5',
       kicker: 'Spending 2 ATP',
       blocks: [
-        { k: 'p', x: 'The first five steps use energy to turn glucose into <b>two three-carbon sugar phosphates</b>.' },
+        { k: 'p', x: '<mark>The first five steps use energy to turn glucose into <b>two three-carbon sugar phosphates</b>.</mark>' },
         ostxBio('figure-07-02-01-04d4.jpg', 1000, 281, 'The first half of glycolysis: two ATP are used to phosphorylate glucose, which is then split into two three-carbon molecules.', 'Note the two ATP-using steps (hexokinase, phosphofructokinase) and the split by aldolase into dihydroxyacetone phosphate and glyceraldehyde 3-phosphate, which the isomerase interconverts.'),
         { k: 'step', n: '1', title: 'Hexokinase / glucokinase', blocks: [
           { k: 'p', x: '<b>Glucose + ATP → glucose 6-phosphate + ADP.</b> The first <b>priming</b> step: <b>irreversible</b>, needs <b>ATP and Mg<sup>2+</sup></b> (the substrate is the <b>Mg–ATP complex</b>; uncomplexed ATP is a potent competitive inhibitor). The C6 hydroxyl oxygen of glucose attacks the terminal phosphorus of ATP; a phosphoanhydride bond is cleaved and a lower-energy phosphate ester formed, so the reaction is <b>highly spontaneous</b>. The enzyme changes shape a lot when it binds glucose.' },
@@ -106,7 +106,7 @@ export const biochemistryGlycolysis: Hb1Lesson = {
       title: 'The pay-off phase: steps 6–10',
       kicker: 'Making 4 ATP and 2 NADH',
       blocks: [
-        { k: 'p', x: 'Each of the two glyceraldehyde 3-phosphates now goes through steps 6–10, so everything below happens <b>twice per glucose</b>.' },
+        { k: 'p', x: '<mark>Each of the two glyceraldehyde 3-phosphates now goes through steps 6–10, so everything below happens <b>twice per glucose</b>.</mark>' },
         ostxBio('figure-07-02-02-2a4f.jpg', 1000, 420, 'The second half of glycolysis: phosphorylation without ATP, then two ATP-producing steps; it yields two NADH and four ATP per glucose.', 'Find the two substrate-level phosphorylations (phosphoglycerate kinase and pyruvate kinase) and the one oxidation (glyceraldehyde 3-phosphate dehydrogenase, which makes NADH).'),
         { k: 'step', n: '6', title: 'Glyceraldehyde 3-phosphate dehydrogenase', blocks: [{ k: 'p', x: '<b>Glyceraldehyde 3-phosphate + NAD<sup>+</sup> + P<sub>i</sub> → 1,3-bisphosphoglycerate + NADH + H<sup>+</sup>.</b> Adds inorganic phosphate, oxidises the sugar, makes <b>NADH</b> and a <b>high-energy</b> compound. Inhibited by <b>iodoacetate</b> and <b>arsenate</b>. Aerobically, the 2 NADH go to the electron transport chain and make <b>6 ATP (2 × 3)</b> by oxidative phosphorylation (the lecture’s older P/O value).' }] },
         { k: 'step', n: '7', title: 'Phosphoglycerate kinase', blocks: [{ k: 'p', x: '<b>1,3-Bisphosphoglycerate + ADP → 3-phosphoglycerate + ATP.</b> <b>Substrate-level phosphorylation</b>: ATP made directly from a substrate, without the electron transport chain. <b>Reversible</b> (one ~P bond broken, another made, so ΔG is small): a <b>rare reversible kinase</b>. The enzyme undergoes a substrate-induced change of shape, like hexokinase.' }] },
@@ -138,7 +138,7 @@ export const biochemistryGlycolysis: Hb1Lesson = {
       title: 'Regulation of glycolysis and glucose homeostasis',
       kicker: 'Three control points and two hormones',
       blocks: [
-        { k: 'p', x: 'Most reactions of glycolysis are reversible. The three <b>irreversible</b> ones, catalysed by <b>hexokinase (glucokinase), phosphofructokinase</b> and <b>pyruvate kinase</b>, are where glycolysis is regulated, and where gluconeogenesis must use other enzymes to go backwards.' },
+        { k: 'p', x: 'Most reactions of glycolysis are reversible. <mark>The three <b>irreversible</b> ones, catalysed by <b>hexokinase (glucokinase), phosphofructokinase</b> and <b>pyruvate kinase</b>, are where glycolysis is regulated, and where gluconeogenesis must use other enzymes to go backwards.</mark>' },
         ostxBio('figure-07-07-02-09c3.jpg', 1000, 632, 'Glycolysis is regulated mainly at three steps: hexokinase, phosphofructokinase and pyruvate kinase.', 'Match each control point with its signals: product inhibition of hexokinase by glucose 6-phosphate; PFK slowed by ATP and citrate and sped by AMP; pyruvate kinase slowed by ATP and sped by fructose 1,6-bisphosphate (feed-forward).'),
         { k: 'table', head: ['Enzyme', 'Inhibited by', 'Activated by'], rows: [
           { c: ['<b>Hexokinase</b>', '<b>Glucose 6-phosphate</b> (product inhibition, so G6P does not pile up)', '—'] },
@@ -168,7 +168,7 @@ export const biochemistryGlycolysis: Hb1Lesson = {
           { c: ['Features', 'Very high blood sugar, generalised body wasting; fatal untreated', 'High blood sugar; thirst, frequent urination, weight loss, hunger, tiredness, slow-healing sores'] },
           { c: ['Treatment', '<b>Insulin for life</b>: IV if very ill, confused or comatose; subcutaneous for maintenance', 'Lifestyle, then drugs'] },
         ] },
-        { k: 'term', name: 'Neonatal diabetes', def: 'Diagnosed within <b>6 months of birth</b>; transient or permanent. Up to <b>60%</b> of permanent cases have a mutation in <b>potassium channel genes</b> that stops insulin production.' },
+        { k: 'term', name: 'Neonatal diabetes', def: '<mark>Diagnosed within <b>6 months of birth</b>; transient or permanent.</mark> Up to <b>60%</b> of permanent cases have a mutation in <b>potassium channel genes</b> that stops insulin production.' },
         { k: 'table', head: ['Laboratory diagnosis', 'Fasting glucose (mmol/L)'], rows: [
           { c: ['Normal', '<b>below 6.1</b>'] },
           { c: ['Impaired fasting glycaemia', '<b>6.1 to below 7.0</b>'] },

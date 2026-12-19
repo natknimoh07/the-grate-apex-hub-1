@@ -21,7 +21,7 @@ export const biolchemCarbohydrates: Hb1Lesson = {
       title: 'Carbohydrates and the diet',
       kicker: 'Polyhydroxy aldehydes and ketones',
       blocks: [
-        { k: 'p', x: 'Plants make carbohydrates by <b>photosynthesis</b>; they are animals’ main energy source, giving about <b>4 kcal per gram</b>. A healthy diet has <b>complex carbohydrates</b> (starch from cereals, potatoes, bread, yams and cassava; cellulose as <b>dietary fibre</b>) and few simple sugars, since much <b>sucrose</b> promotes <b>obesity and tooth decay</b>. Recommended: <b>45–65%</b> of calories from carbohydrate, <b>no more than 10%</b> as sucrose.' },
+        { k: 'p', x: '<mark>Plants make carbohydrates by <b>photosynthesis</b>; they are animals’ main energy source, giving about <b>4 kcal per gram</b>.</mark> A healthy diet has <b>complex carbohydrates</b> (starch from cereals, potatoes, bread, yams and cassava; cellulose as <b>dietary fibre</b>) and few simple sugars, since much <b>sucrose</b> promotes <b>obesity and tooth decay</b>. Recommended: <b>45–65%</b> of calories from carbohydrate, <b>no more than 10%</b> as sucrose.' },
         { k: 'term', name: 'Carbohydrates', def: '<b>Polyhydroxy aldehydes or ketones</b> and their derivatives (hemiacetals, hemiketals, acetals, ketals), general formula <b>C<sub>x</sub>(H<sub>2</sub>O)<sub>y</sub></b>. The main stored energy and the metabolic precursors of nearly all other biomolecules.' },
         { k: 'table', head: ['Class', 'Size'], rows: [
           { c: ['<b>Monosaccharides</b>', 'One sugar unit, (CH<sub>2</sub>O)<sub>n</sub> with n = 3–7'] },
@@ -43,7 +43,7 @@ export const biolchemCarbohydrates: Hb1Lesson = {
           'Each sugar also has its own name and a <b>D- or L-</b> configuration (e.g. D-glucose).',
         ] },
         ostxBio('figure-03-02-03.jpg', 756, 900, 'Pentoses and hexoses exist in equilibrium between straight-chain and ring forms; ring closure creates α and β forms.', 'The new chiral carbon (the anomeric carbon) gives the α and β anomers.'),
-        { k: 'p', x: 'In solution, sugars of 5 or more carbons form <b>rings</b>: an alcohol reacting with an aldehyde gives a <b>hemiacetal</b>; with a ketone, a <b>hemiketal</b>. The carbonyl carbon becomes the <b>anomeric carbon</b>, giving <b>α and β anomers</b>.' },
+        { k: 'p', x: '<mark>In solution, sugars of 5 or more carbons form <b>rings</b>: an alcohol reacting with an aldehyde gives a <b>hemiacetal</b>; with a ketone, a <b>hemiketal</b>.</mark> The carbonyl carbon becomes the <b>anomeric carbon</b>, giving <b>α and β anomers</b>.' },
         { k: 'table', head: ['Derivative', 'How formed / example'], rows: [
           { c: ['<b>Sugar acids</b>', '<b>Oxidation</b> of the sugar (gluconic, glucuronic acid)'] },
           { c: ['<b>Sugar alcohols</b>', '<b>Reduction</b> of the carbonyl (sorbitol, glycerol)'] },
@@ -76,7 +76,7 @@ export const biolchemCarbohydrates: Hb1Lesson = {
           { c: ['Isomaltose', 'Glc <b>α1→6</b> Glc', 'Branch-point unit of starch and glycogen'] },
         ] },
         { k: 'box', title: 'Lactose intolerance', tone: 'red', blocks: [{ k: 'p', x: 'Without <b>lactase</b>, lactose stays in the gut: cramps and <b>diarrhoea</b> (possibly dehydration), and gut bacteria ferment it to organic acids and CO<sub>2</sub>. Avoid milk products or take <b>lactase tablets</b> with dairy food.' }] },
-        { k: 'p', x: '<b>Sucrose</b> is water-soluble and easily transported in plants; high concentrations give a high <b>osmotic pressure</b> that stops microbes (a preservative). As “<b>empty calories</b>” (no vitamins or minerals), high intake is linked to <b>dental caries, obesity, diabetes, fatty liver (NAFLD) and cardiovascular disease</b>. Oligosaccharides also appear in many drugs.' },
+        { k: 'p', x: '<mark><b>Sucrose</b> is water-soluble and easily transported in plants; high concentrations give a high <b>osmotic pressure</b> that stops microbes (a preservative).</mark> As “<b>empty calories</b>” (no vitamins or minerals), high intake is linked to <b>dental caries, obesity, diabetes, fatty liver (NAFLD) and cardiovascular disease</b>. Oligosaccharides also appear in many drugs.' },
       ],
     },
     {
@@ -84,7 +84,7 @@ export const biolchemCarbohydrates: Hb1Lesson = {
       title: 'Polysaccharides',
       kicker: 'Storage and structure',
       blocks: [
-        { k: 'p', x: '<b>Homopolysaccharides</b> (homoglycans) contain one kind of sugar: <b>glucans</b> (glucose), mannans (mannose), arabinans (arabinose), galacturonans (galacturonic acid). <b>Heteropolysaccharides</b> (heteroglycans) contain more than one kind.' },
+        { k: 'p', x: '<mark><b>Homopolysaccharides</b> (homoglycans) contain one kind of sugar: <b>glucans</b> (glucose), mannans (mannose), arabinans (arabinose), galacturonans (galacturonic acid).</mark> <b>Heteropolysaccharides</b> (heteroglycans) contain more than one kind.' },
         ostxBio('figure-03-02-06.jpg', 548, 900, 'Starch: amylose is unbranched α(1→4) glucose; amylopectin adds α(1→6) branches.', 'Branches give many ends for fast release of glucose.'),
         { k: 'table', head: ['Polysaccharide', 'Structure', 'Role'], rows: [
           { c: ['<b>Starch</b>', '<b>10–30% amylose</b> (unbranched α1→4, a <b>helix</b>) + <b>70–90% amylopectin</b> (α1→4 with <b>α1→6</b> branches every ~24–30 residues)', 'Plant energy store. Iodine slips into the amylose helix: <b>blue-black</b>'] },

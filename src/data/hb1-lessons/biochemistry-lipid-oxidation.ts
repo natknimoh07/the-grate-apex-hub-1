@@ -40,7 +40,7 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
         { k: 'h', x: 'Fatty acids', l: 3 },
         { k: 'p', x: 'Fatty acids are <b>amphipathic</b>: a polar carboxyl group and a non-polar hydrocarbon tail. There are over 100 kinds, varying in <b>chain length</b> (short, medium, long), <b>degree of unsaturation</b> (saturated, mono- or polyunsaturated), <b>position of double bonds</b> (ω-3, ω-6) and oxygenated groups.' },
         { k: 'term', name: 'Δ (delta) numbering', def: 'Counts from the <b>carboxyl carbon (C1)</b>. <b>18:1 Δ9</b> = oleic acid: 18 carbons, one double bond between C9 and C10.' },
-        { k: 'term', name: 'ω (omega) numbering', def: 'Counts from the <b>methyl end</b> of the chain. ω-3 fatty acids are promoted as health-giving.' },
+        { k: 'term', name: 'ω (omega) numbering', def: '<mark>Counts from the <b>methyl end</b> of the chain. ω-3 fatty acids are promoted as health-giving.</mark>' },
         { k: 'table', head: ['Symbol', 'Trivial name', 'Systematic name'], rows: [
           { c: ['16:0', '<b>Palmitic</b>', 'Hexadecanoic'] },
           { c: ['16:1 (Δ9)', 'Palmitoleic', 'cis-9-Hexadecenoic'] },
@@ -69,7 +69,7 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
           'In tissues, <b>lipoprotein lipase</b> hydrolyses chylomicrons and lipoproteins so fatty acids can enter adipocytes or liver cells.',
         ] },
         { k: 'h', x: 'Stored fat', l: 3 },
-        { k: 'p', x: 'TAG in adipose cells is released on demand by <b>hormone-sensitive lipase</b>. <b>Glucagon and adrenaline</b> bind seven-pass (G protein-coupled) receptors on the adipocyte, raising <b>cAMP</b> (adenylyl cyclase), which activates the lipase. Free fatty acids travel in the blood (on albumin) and enter muscle by diffusion. <b>Glycerol</b> goes to the liver, becomes DHAP and enters glycolysis or gluconeogenesis.' },
+        { k: 'p', x: '<mark>TAG in adipose cells is released on demand by <b>hormone-sensitive lipase</b>.</mark> <b>Glucagon and adrenaline</b> bind seven-pass (G protein-coupled) receptors on the adipocyte, raising <b>cAMP</b> (adenylyl cyclase), which activates the lipase. Free fatty acids travel in the blood (on albumin) and enter muscle by diffusion. <b>Glycerol</b> goes to the liver, becomes DHAP and enters glycolysis or gluconeogenesis.' },
         ostx('2516-lipid-metabolism.jpg', 1000, 1020, 'Lipid metabolism: glycerol and fatty acids follow different pathways.', 'Split the triglyceride in two: glycerol joins glycolysis as DHAP (and can make glucose), while fatty acids are cut into acetyl CoA by β-oxidation and burned in the Krebs cycle, or made into ketone bodies in the liver.'),
         { k: 'h', x: 'Carnitine: the way into the mitochondrion', l: 3 },
         { k: 'p', x: 'Long-chain fatty acids are first <b>activated</b> to acyl CoA in the cytosol, but acyl CoA cannot cross the inner membrane. It is carried by <b>carnitine</b> in three steps:' },
@@ -83,7 +83,7 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
       title: 'β-Oxidation',
       kicker: 'Two carbons at a time',
       blocks: [
-        { k: 'p', x: 'The pathway is called <b>β-oxidation</b> because oxidation occurs at the <b>β-carbon (C3)</b>. It splits a long fatty acid into <b>acetyl CoA</b> units, which enter the TCA cycle. Fatty acids are classed as <b>short (C4), medium (C6–C12), long (C12–C20)</b> and <b>very long (over C20)</b>.' },
+        { k: 'p', x: '<mark>The pathway is called <b>β-oxidation</b> because oxidation occurs at the <b>β-carbon (C3)</b>.</mark> It splits a long fatty acid into <b>acetyl CoA</b> units, which enter the TCA cycle. Fatty acids are classed as <b>short (C4), medium (C6–C12), long (C12–C20)</b> and <b>very long (over C20)</b>.' },
         { k: 'h', x: 'Activation', l: 3 },
         { k: 'p', x: '<b>Acyl CoA synthetases (thiokinases)</b> of the ER and outer mitochondrial membrane, specific for different chain lengths, esterify the fatty acid to CoA in an ATP-dependent two-step reaction: <b>fatty acid + CoA + ATP → acyl CoA + AMP + PP<sub>i</sub></b>. <b>Pyrophosphatase</b> splits PP<sub>i</sub> to 2 P<sub>i</sub> (ΔG°′ −33.6 kJ/mol), pulling the reaction forward. Because ATP goes to AMP, activation costs <b>2 ATP equivalents</b>.' },
         { k: 'h', x: 'The four reactions (one turn)', l: 3 },
@@ -111,7 +111,7 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
           { c: ['Malate dehydrogenase', '8 NADH', '24', '20'] },
           { c: ['<b>Total</b>', '', '<b>131</b>', '<b>108</b>'] },
         ] },
-        { k: 'p', x: 'Subtract the <b>2 ATP</b> spent activating palmitate to palmitoyl CoA: <b>108 − 2 = 106 ATP</b> (new values), or 129 with the old values. The 8 acetyl CoA alone give <b>80 ATP</b> (8 × 10). Gram for gram this is far more than glucose, which is why fat is the body’s main energy store.' },
+        { k: 'p', x: '<mark>Subtract the <b>2 ATP</b> spent activating palmitate to palmitoyl CoA: <b>108 − 2 = 106 ATP</b> (new values), or 129 with the old values.</mark> The 8 acetyl CoA alone give <b>80 ATP</b> (8 × 10). Gram for gram this is far more than glucose, which is why fat is the body’s main energy store.' },
       ],
     },
     {
@@ -132,7 +132,7 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
         ] },
         { k: 'h', x: 'Very long and branched chains: peroxisomes', l: 3 },
         { k: 'p', x: 'Chains too long or complex for mitochondria, such as <b>very-long-chain and branched fatty acids</b> and some prostaglandins and leukotrienes, are first oxidised in <b>peroxisomes</b>, until octanoyl CoA, which then finishes in mitochondria. <b>Phytanic acid</b> (from chlorophyll) has a methyl branch on its β-carbon, so it first needs <b>α-oxidation</b> by α-hydroxylase (losing one carbon as CO<sub>2</sub>) to <b>pristanic acid</b>, which then undergoes β-oxidation (6 cycles) to isobutyryl CoA, propionyl CoA and acetyl CoA.' },
-        { k: 'term', name: 'Refsum’s disease', def: 'A rare <b>autosomal recessive</b> disorder in which <b>phytanic acid</b> accumulates, probably from a defect of <b>α-hydroxylase</b>. Nerve and retinal damage, spastic movements, bone and skin changes. Treated by avoiding <b>chlorophyll-containing foods</b>, including meat from plant-eating animals.' },
+        { k: 'term', name: 'Refsum’s disease', def: '<mark>A rare <b>autosomal recessive</b> disorder in which <b>phytanic acid</b> accumulates, probably from a defect of <b>α-hydroxylase</b>.</mark> Nerve and retinal damage, spastic movements, bone and skin changes. Treated by avoiding <b>chlorophyll-containing foods</b>, including meat from plant-eating animals.' },
       ],
     },
     {
@@ -140,7 +140,7 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
       title: 'Control of fatty acid oxidation',
       kicker: 'Malonyl CoA guards the door',
       blocks: [
-        { k: 'p', x: 'Control is exerted mainly at <b>entry into the mitochondrion</b>. <b>Malonyl CoA</b>, the first intermediate of fatty acid <b>synthesis</b>, made from acetyl CoA by <b>acetyl CoA carboxylase (ACC)</b>, <b>inhibits CPT I</b>, so fat is not burned while it is being made.' },
+        { k: 'p', x: 'Control is exerted mainly at <b>entry into the mitochondrion</b>. <mark><b>Malonyl CoA</b>, the first intermediate of fatty acid <b>synthesis</b>, made from acetyl CoA by <b>acetyl CoA carboxylase (ACC)</b>, <b>inhibits CPT I</b>, so fat is <i>not</i> burned while it is being made.</mark>' },
         { k: 'step', n: '1', title: 'Low energy', blocks: [{ k: 'p', x: 'When ATP is low, AMP is high and allosterically activates <b>AMP-activated protein kinase (AMPK)</b>, the cell’s energy sensor.' }] },
         { k: 'step', n: '2', title: 'ACC switched off', blocks: [{ k: 'p', x: 'AMPK <b>phosphorylates and inhibits ACC</b>, so malonyl CoA falls.' }] },
         { k: 'step', n: '3', title: 'CPT I freed', blocks: [{ k: 'p', x: 'CPT I becomes more active, fatty acids enter the mitochondria, and their oxidation supplies acetyl CoA for the Krebs cycle and ATP.' }] },
@@ -152,7 +152,7 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
       title: 'Ketone bodies',
       kicker: 'Fuel for the brain in starvation',
       blocks: [
-        { k: 'p', x: 'In fasting or carbohydrate starvation, liver <b>oxaloacetate is drawn off for gluconeogenesis</b>, so acetyl CoA from β-oxidation cannot enter the Krebs cycle. Liver mitochondria convert it into <b>ketone bodies</b>: <b>acetoacetate</b> and <b>β-hydroxybutyrate</b>, plus <b>acetone</b>, a breakdown product of acetoacetate.' },
+        { k: 'p', x: '<mark>In fasting or carbohydrate starvation, liver <b>oxaloacetate is drawn off for gluconeogenesis</b>, so acetyl CoA from β-oxidation cannot enter the Krebs cycle.</mark> Liver mitochondria convert it into <b>ketone bodies</b>: <b>acetoacetate</b> and <b>β-hydroxybutyrate</b>, plus <b>acetone</b>, a breakdown product of acetoacetate.' },
         ostx('2514-ketogenesis.jpg', 1000, 286, 'Ketogenesis: excess acetyl CoA in liver mitochondria is turned into ketone bodies.', 'Two acetyl CoA join to acetoacetyl CoA, then HMG-CoA, which splits to acetoacetate; acetoacetate is reduced to β-hydroxybutyrate or loses CO₂ to become acetone, the sweet smell on a ketotic patient’s breath.'),
         { k: 'ul', items: [
           'The <b>brain uses nearly 70%</b> of the body’s glucose. Free fatty acids <b>cannot cross the blood–brain barrier</b>, and the brain has low capacity to oxidise them, but it can use ketone bodies.',

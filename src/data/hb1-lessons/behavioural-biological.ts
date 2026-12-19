@@ -23,7 +23,7 @@ export const behaviouralBiological: Hb1Lesson = {
       title: 'Behaviour is biological',
       kicker: 'Every thought is also a brain event',
       blocks: [
-        { k: 'p', x: 'The lecture’s goal: understand how <b>genes and brain activity</b> are the source of attitudes and behaviour. Every psychological experience, every idea, mood and urge, is <b>simultaneously biological</b>; “to think, feel or act without a body would be like running without legs.” The body is made of cells that communicate; the brain processes that information and builds our experience of sights, sounds, meanings, memories, pain and passion.' },
+        { k: 'p', x: '<mark>The lecture’s goal: understand how <b>genes and brain activity</b> are the source of attitudes and behaviour.</mark> Every psychological experience, every idea, mood and urge, is <b>simultaneously biological</b>; “to think, feel or act without a body would be like running without legs.” The body is made of cells that communicate; the brain processes that information and builds our experience of sights, sounds, meanings, memories, pain and passion.' },
         { k: 'h', x: 'The nervous system', l: 3 },
         { k: 'p', x: 'The nervous system is <b>never at rest</b> (even in sleep it regulates the body); it controls emotions, movements, thinking and behaviour.' },
         { k: 'table', head: ['Division', 'Parts and role'], rows: [
@@ -51,7 +51,7 @@ export const behaviouralBiological: Hb1Lesson = {
           { c: ['<b>Axon terminals</b>', 'Branches at the end of the axon, opposite another neuron’s dendrites'] },
         ] },
         ostx('1206-the-neuron.jpg', 825, 552, 'A neuron: dendrites, cell body, axon with myelin sheath, and axon terminals.', 'Messages enter at the dendrites and leave at the terminals.'),
-        { k: 'p', x: 'The <b>synapse</b> is the gap between the axon terminal of one neuron and the dendrite of the next. The neuron releases <b>neurotransmitters</b> across it; they bind receptors like keys in locks and either <b>excite</b> or <b>inhibit</b> the next neuron.' },
+        { k: 'p', x: '<mark>The <b>synapse</b> is the gap between the axon terminal of one neuron and the dendrite of the next.</mark> The neuron releases <b>neurotransmitters</b> across it; they bind receptors like keys in locks and either <b>excite</b> or <b>inhibit</b> the next neuron.' },
         ostx('1225-chemical-synapse.jpg', 1000, 925, 'A chemical synapse: neurotransmitter released from the terminal crosses the cleft to receptors.', 'Drugs that block or mimic these transmitters change behaviour.'),
         { k: 'table', head: ['Neurotransmitter', 'Role', 'Too little / too much'], rows: [
           { c: ['<b>Acetylcholine</b>', 'Movement, memory, muscle action', 'Too little: paralysis, <b>Alzheimer’s disease</b>'] },
@@ -91,7 +91,7 @@ export const behaviouralBiological: Hb1Lesson = {
           { c: ['<b>Cerebral cortex</b>', 'Outer layer (“bark”): conscious thinking, planning, reasoning, language, interpreting the senses, abstract and future thought'] },
         ] },
         { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The slides list the thalamus in the limbic system and call the cerebrum the “inner layer” of the forebrain. Most texts treat the thalamus as part of the <b>diencephalon</b> that relays to the limbic system, and the <b>cerebrum</b> as the whole of the two hemispheres, with the cortex as their outer grey layer. Also, the cerebellum lies behind the <b>brain stem</b>, not the spinal cord.' }] },
-        { k: 'p', x: 'The cerebrum has two <b>hemispheres</b>, joined by the <b>corpus callosum</b>; deep grooves mark the <b>lobes</b>. The two hemispheres are rough mirror images that complement each other.' },
+        { k: 'p', x: '<mark>The cerebrum has two <b>hemispheres</b>, joined by the <b>corpus callosum</b>; deep grooves mark the <b>lobes</b>.</mark> The two hemispheres are rough mirror images that complement each other.' },
         { k: 'table', head: ['Lobe', 'Function'], rows: [
           { c: ['<b>Frontal</b>', '<b>Organisation, planning, creative thinking</b> (and personality, movement)'] },
           { c: ['<b>Parietal</b>', 'Body senses (touch, pain, position) from all over the body'] },
@@ -124,7 +124,7 @@ export const behaviouralBiological: Hb1Lesson = {
           { c: ['<b>Pituitary</b>', 'Many, including growth hormone', 'The <b>master gland</b>: controls growth and other glands (e.g. triggers the sex glands, which then affect brain and behaviour)'] },
         ] },
         { k: 'box', title: 'Neurotransmitter or hormone?', tone: 'formula', blocks: [{ k: 'p', x: 'The same chemical can be both. Released <b>right beside</b> the target cell it is a <b>neurotransmitter</b>; released into the <b>blood</b> it is a <b>hormone</b>. <b>Norepinephrine</b> is a hormone from the adrenal medulla and a neurotransmitter from sympathetic neurons.' }] },
-        { k: 'p', x: '<b>Heredity</b> is the genetic transmission of characteristics from parents to offspring; <b>genes</b> are its basic units. In the <b>nature–nurture</b> debate, nature is inherited biology and nurture is family, culture, education and experience. <b>Twin studies</b> separate them: twins raised together share an environment, but only <b>identical</b> twins share all their genes, so if identical twins are more alike on a trait than fraternal twins, genes probably contribute. Genes are not destiny: even when the code cannot be changed, the <b>environment</b> in which genes act can be.' },
+        { k: 'p', x: '<mark><b>Heredity</b> is the genetic transmission of characteristics from parents to offspring; <b>genes</b> are its basic units.</mark> In the <b>nature–nurture</b> debate, nature is inherited biology and nurture is family, culture, education and experience. <b>Twin studies</b> separate them: twins raised together share an environment, but only <b>identical</b> twins share all their genes, so if identical twins are more alike on a trait than fraternal twins, genes probably contribute. Genes are not destiny: even when the code cannot be changed, the <b>environment</b> in which genes act can be.' },
         { k: 'box', title: 'Implications for health care (Beauchaine et al., 2008)', tone: 'life', blocks: [{ k: 'ul', items: ['Markers of <b>biological vulnerability</b> identify those at greatest risk of psychopathology.', 'Individual differences in neurobiological traits <b>affect treatment response</b>.', 'Biology guides <b>new treatments</b> for conditions such as addiction and depression.', 'Application: right-hemisphere damage may impair spatial skills and recognising faces and emotion; frontal-lobe stroke may change planning, judgement and personality.'] }] },
       ],
     },

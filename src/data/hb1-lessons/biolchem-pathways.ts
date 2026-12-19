@@ -21,7 +21,7 @@ export const biolchemPathways: Hb1Lesson = {
       title: 'Metabolic pathways and their principles',
       kicker: 'Sequences of enzyme reactions',
       blocks: [
-        { k: 'term', name: 'Metabolic pathway', def: 'A series of connected <b>enzyme-catalysed reactions</b> that make a specific product. Metabolism has <b>over 2000 reactions</b>, each with its own enzyme; the enzymes’ substrates are <b>metabolites</b>.' },
+        { k: 'term', name: 'Metabolic pathway', def: 'A series of connected <b>enzyme-catalysed reactions</b> that make a specific product. <mark>Metabolism has <b>over 2000 reactions</b>, each with its own enzyme; the enzymes’ substrates are <b>metabolites</b>.</mark>' },
         ostxBio('figure-06-01-03.jpg', 800, 255, 'Anabolic pathways use energy to build larger molecules; catabolic pathways release energy by breaking them down.', 'Both are chains of enzyme-catalysed steps.'),
         { k: 'table', head: ['How pathway enzymes are arranged', 'How intermediates move'], rows: [
           { c: ['<b>Physically separate</b> (soluble)', 'Intermediates <b>diffuse</b> from one active site to the next'] },

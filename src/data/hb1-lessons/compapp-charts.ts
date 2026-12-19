@@ -21,7 +21,7 @@ export const compappCharts: Hb1Lesson = {
       title: 'Charts and their parts',
       kicker: 'A picture of numeric data',
       blocks: [
-        { k: 'p', x: 'A <b>chart</b> (graph) is a picture of numeric data that sums up its essence and shows patterns and trends at a glance. Excel builds a chart from the data you select (the slides’ version used the <b>Chart Wizard</b>; now the <b>Insert</b> tab), following rules about how the data is laid out: the data’s <b>orientation</b> decides which cells become the <b>category axis</b> (labels along the bottom, the x-axis) and which become the <b>legend</b> labels. Usually this comes out right; if not, change it yourself.' },
+        { k: 'p', x: '<mark>A <b>chart</b> (graph) is a picture of numeric data that sums up its essence and shows patterns and trends at a glance.</mark> Excel builds a chart from the data you select (the slides’ version used the <b>Chart Wizard</b>; now the <b>Insert</b> tab), following rules about how the data is laid out: the data’s <b>orientation</b> decides which cells become the <b>category axis</b> (labels along the bottom, the x-axis) and which become the <b>legend</b> labels. Usually this comes out right; if not, change it yourself.' },
         { k: 'p', x: 'A chart may be <b>embedded</b> in a worksheet or sit on its own <b>chart sheet</b>. Either way it is <b>linked</b> to its data and updates automatically when the data changes.' },
         { k: 'table', head: ['Term', 'Meaning'], rows: [
           { c: ['<b>Data series</b>', 'A collection of related data points (one row or column of values)'] },
@@ -42,7 +42,7 @@ export const compappCharts: Hb1Lesson = {
       title: 'Chart types and when to use them',
       kicker: '14 standard types, each with sub-types',
       blocks: [
-        { k: 'p', x: 'Excel (in the slides’ version) has <b>14 standard chart types</b>, each with sub-types, many in <b>3-D</b> for visual depth and impact.' },
+        { k: 'p', x: '<mark>Excel (in the slides’ version) has <b>14 standard chart types</b>, each with sub-types, many in <b>3-D</b> for visual depth and impact.</mark>' },
         { k: 'table', head: ['Type', 'Best for', 'Sub-types'], rows: [
           { c: ['<b>Column</b>', 'Changes over time and comparisons among items; categories on the horizontal axis, values vertical', 'Clustered (compare values across categories); stacked (each item’s contribution to the total, emphasises the total); 100% stacked (percentage each contributes, for three or more series); 3-D versions; cylinder, cone and pyramid (the same comparisons with those shapes)'] },
           { c: ['<b>Line</b>', 'Continuous data and <b>trends at equal intervals</b> (days, months, quarters, years); categories evenly spaced along the horizontal axis', 'Line and line with markers (no markers if many categories or approximate values); stacked line (trend of each value’s contribution); 100% stacked line (trend of each percentage); 3-D line (each series as a ribbon)'] },
@@ -63,7 +63,7 @@ export const compappCharts: Hb1Lesson = {
       kicker: 'Insert → Charts, or F11',
       blocks: [
         { k: 'step', n: '1', title: 'Creating a chart', blocks: [{ k: 'ul', items: ['Select the data, <b>including</b> the row and column headings you want as category and legend labels.', '<b>Insert → Charts</b>: open the chart type and click a sub-type.', 'With the chart selected, add or change the chart title, axis titles, legend and data labels (the slides’ <b>Layout → Labels</b>; now the <b>+</b> Chart Elements button or Chart Design → Add Chart Element).'] }] },
-        { k: 'p', x: '<b>Automatic chart</b>: select data in a layout Excel understands and press <b>F11</b> (a new chart sheet) or <b>Alt + F1</b> (an embedded chart). The default type is the <b>2-D clustered column</b>.' },
+        { k: 'p', x: '<mark><b>Automatic chart</b>: select data in a layout Excel understands and press <b>F11</b> (a new chart sheet) or <b>Alt + F1</b> (an embedded chart).</mark> The default type is the <b>2-D clustered column</b>.' },
         { k: 'box', title: 'Excel’s layout rules', tone: 'formula', blocks: [{ k: 'ul', items: [
           'The <b>category (x) axis runs along the longer side</b> of the selection. Square or wider than tall: category labels are in the <b>top row</b>; taller than wide: in the <b>left column</b>.',
           'Labels along the <b>shorter side</b> become legend titles for each series; with only one series, that label becomes the <b>chart title</b>.',
@@ -84,7 +84,7 @@ export const compappCharts: Hb1Lesson = {
           { c: ['On <b>another</b> column', 'Sort &amp; Filter → <b>Custom Sort</b> → Sort by: e.g. column M (SWA) → Order: <b>Largest to Smallest</b> (Z to A) for order of merit → OK'] },
           { c: ['On <b>two or more</b> columns', 'Custom Sort → first key (Sort by CSM 201, A to Z) → <b>Add Level</b> → <b>Then by</b> CSM 203, Z to A: records tied on CSM 201 are then ordered by CSM 203 (descending CSM 203 <b>within</b> ascending CSM 201)'] },
         ] },
-        { k: 'p', x: '<b>Filtering</b> displays only the rows that meet your criteria (the conditions limiting which records appear); the others are hidden, not deleted. You can then copy, find, edit, format, chart and print just those rows. Filters may combine several columns. <b>AutoFilter</b> filters by a <b>list of values</b>, by <b>format</b> (cell colour, font colour, icon) or by <b>criteria</b>, but only one of these kinds per column at a time (cell colour or a list of numbers, not both).' },
+        { k: 'p', x: '<mark><b>Filtering</b> displays only the rows that meet your criteria (the conditions limiting which records appear); the others are hidden, not deleted.</mark> You can then copy, find, edit, format, chart and print just those rows. Filters may combine several columns. <b>AutoFilter</b> filters by a <b>list of values</b>, by <b>format</b> (cell colour, font colour, icon) or by <b>criteria</b>, but only one of these kinds per column at a time (cell colour or a list of numbers, not both).' },
         { k: 'step', n: '2', title: 'Example: students who failed CSM 203', blocks: [{ k: 'ul', items: ['Select the <b>heading row</b> just above the first record (otherwise the filter will not apply properly).', 'Home → Editing → Sort &amp; Filter → <b>Filter</b>: drop-down arrows appear in the headings.', 'Click the arrow on the CSM 203 heading → <b>Number Filters → Less Than</b>.', 'Enter <b>40</b> (the pass mark) → OK: only rows with a mark below 40 remain.', 'Clear the filter (or click Filter again) to show all rows.'] }] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Charts are linked to their data: embedded or on a chart sheet; both saved with the workbook.',

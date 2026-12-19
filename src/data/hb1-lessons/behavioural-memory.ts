@@ -21,7 +21,7 @@ export const behaviouralMemory: Hb1Lesson = {
       title: 'What memory is: encoding, storage, retrieval',
       kicker: 'The phenomenon of memory',
       blocks: [
-        { k: 'p', x: '<b>Memory</b> is learning that has lasted over time — information that has been <b>stored</b> and can be <b>retrieved</b>. Memories are not fixed recordings: they <b>change</b> as they are stored and recalled.', lede: 1 },
+        { k: 'p', x: '<mark><b>Memory</b> is learning that has lasted over time — information that has been <b>stored</b> and can be <b>retrieved</b>.</mark> Memories are not fixed recordings: they <b>change</b> as they are stored and recalled.', lede: 1 },
         { k: 'step', n: '1', title: 'Encoding', blocks: [{ k: 'p', x: 'Changing information into a form the nervous system can process. To remember the treble-clef spaces F, A, C, E you might hold a mental picture of the letters (a <b>visual code</b>) or remember the word “face” (a <b>semantic code</b>, using meaning).' }] },
         { k: 'step', n: '2', title: 'Storage', blocks: [{ k: 'p', x: 'Keeping information over time — for seconds or much longer. How much is stored depends on the effort put into encoding and how important it is.' }] },
         { k: 'step', n: '3', title: 'Retrieval', blocks: [{ k: 'p', x: 'Getting stored information back. How easy it is depends on how well it was encoded and stored.' }] },
@@ -39,7 +39,7 @@ export const behaviouralMemory: Hb1Lesson = {
           { c: ['<b>Long-term memory</b>', 'Extended periods', 'Limitless; kept by elaborative rehearsal; retrieval can suffer interference'] },
         ] },
         { k: 'h', x: 'Sensory memory', l: 3 },
-        { k: 'p', x: '<b>Sperling (1960)</b> flashed a 3 × 4 grid of letters and numbers for a twentieth of a second. People usually reported only 4–5 items — but when a tone after the flash told them which row to report, they could give most of any row. So the whole image had been held briefly; it simply faded before it could all be read out.' },
+        { k: 'p', x: '<mark><b>Sperling (1960)</b> flashed a 3 × 4 grid of letters and numbers for a twentieth of a second.</mark> People usually reported only 4–5 items — but when a tone after the flash told them which row to report, they could give most of any row. So the whole image had been held briefly; it simply faded before it could all be read out.' },
         { k: 'p', x: 'Sensory memory <b>stops you being overwhelmed</b>, gives you <b>decision time</b>, and makes the world feel <b>continuous and stable</b>: iconic memory smooths images, and echoic memory lets you replay sounds long enough to recognise words.' },
         { k: 'h', x: 'Short-term (working) memory', l: 3 },
         { k: 'ul', items: [
@@ -68,7 +68,7 @@ export const behaviouralMemory: Hb1Lesson = {
           '<b>Recall</b> — reconstructing learned material yourself (an essay question).',
           '<b>Relearning</b> — learning again faster than someone of similar ability, because of earlier learning (a childhood poem).',
         ] },
-        { k: 'p', x: 'Recall is <b>reconstructive</b>: memories may be altered by experience, attitudes and inference. <b>Confabulation</b> fills gaps with “memories” never stored; <b>schemas</b> — expectations built from past experience — shape what we reconstruct. <b>Eidetic memory</b> is remembering visual information very accurately after a short exposure. <b>State-dependent</b> recall is easier in the same physiological or emotional state, or setting, as at encoding.' },
+        { k: 'p', x: '<mark>Recall is <b>reconstructive</b>: memories may be altered by experience, attitudes and inference.</mark> <b>Confabulation</b> fills gaps with “memories” never stored; <b>schemas</b> — expectations built from past experience — shape what we reconstruct. <b>Eidetic memory</b> is remembering visual information very accurately after a short exposure. <b>State-dependent</b> recall is easier in the same physiological or emotional state, or setting, as at encoding.' },
         { k: 'h', x: 'Forgetting', l: 3 },
         { k: 'table', head: ['Cause', 'What happens'], rows: [
           { c: ['Encoding failure', 'What was never encoded can never be retrieved — through inattention (absent-mindedness) or with age'] },
@@ -91,7 +91,7 @@ export const behaviouralMemory: Hb1Lesson = {
           '<b>Hippocampus and amygdala</b> — declarative memories; the hippocampus for long-term memory.',
           '<b>Thalamus</b> — processing sensory information.',
         ] },
-        { k: 'p', x: 'Irreversible conditions that impair memory include <b>Alzheimer’s disease</b>, <b>dementia</b> (impaired memory, reasoning and judgement) and <b>amnesia</b>. Amnesia can follow a blow to the head, brain damage, drugs or severe psychological stress.' },
+        { k: 'p', x: '<mark>Irreversible conditions that impair memory include <b>Alzheimer’s disease</b>, <b>dementia</b> (impaired memory, reasoning and judgement) and <b>amnesia</b>.</mark> Amnesia can follow a blow to the head, brain damage, drugs or severe psychological stress.' },
         { k: 'table', head: ['Type of amnesia', 'Meaning'], rows: [
           { c: ['Retrograde', 'Cannot recall past information'] },
           { c: ['Anterograde', 'Cannot hold on to new information'] },
@@ -132,7 +132,7 @@ export const behaviouralMemory: Hb1Lesson = {
           { c: ['Sternberg (1985), triarchic', 'Analytical, creative and practical thinking'] },
           { c: ['Emotional intelligence', 'Perceiving and expressing emotions, using them in thinking, understanding them, and regulating them for growth'] },
         ] },
-        { k: 'p', x: 'An <b>intelligence test</b> measures mental aptitudes and compares them with other people’s using numerical scores. <b>Achievement tests</b> show what you have learned; <b>aptitude tests</b> predict what you will be able to learn. <b>Alfred Binet</b>, with Theodore Simon, built the first useful test; today’s include the <b>Stanford–Binet</b> scale and the <b>Wechsler</b> tests — WAIS-R for adults, WISC-III for ages 6–16 and WPPSI-R for ages 4–6½.' },
+        { k: 'p', x: '<mark>An <b>intelligence test</b> measures mental aptitudes and compares them with other people’s using numerical scores.</mark> <b>Achievement tests</b> show what you have learned; <b>aptitude tests</b> predict what you will be able to learn. <b>Alfred Binet</b>, with Theodore Simon, built the first useful test; today’s include the <b>Stanford–Binet</b> scale and the <b>Wechsler</b> tests — WAIS-R for adults, WISC-III for ages 6–16 and WPPSI-R for ages 4–6½.' },
       ],
     },
   ],

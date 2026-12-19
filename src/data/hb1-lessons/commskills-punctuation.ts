@@ -21,7 +21,7 @@ export const commskillsPunctuation: Hb1Lesson = {
       title: 'Punctuation and the end marks',
       kicker: 'Where a sentence stops',
       blocks: [
-        { k: 'term', name: 'Punctuation', def: '<b>Non-alphabetical symbols</b> used in writing for <b>clarity and comprehension</b>: they show where a sentence pauses or stops, asks, lists or quotes. <b>Capitalisation</b> also helps clarity but is a separate convention, <b>not</b> a punctuation mark.' },
+        { k: 'term', name: 'Punctuation', def: '<b>Non-alphabetical symbols</b> used in writing for <b>clarity and comprehension</b>: they show where a sentence pauses or stops, asks, lists or quotes. <mark><b>Capitalisation</b> also helps clarity but is a separate convention, <b>not</b> a punctuation mark.</mark>' },
         { k: 'p', x: 'The <b>thirteen marks</b>: period (full stop) <b>.</b>, question mark <b>?</b>, exclamation mark <b>!</b>, comma <b>,</b>, semicolon <b>;</b>, colon <b>:</b>, hyphen <b>-</b>, dash <b>—</b>, apostrophe <b>’</b>, quotation marks <b>“ ”</b>, parentheses <b>( )</b>, brackets <b>[ ]</b> and underlining.' },
         { k: 'p', x: 'Every sentence closes with one of three <b>end marks</b>, which tell the reader to stop.' },
         { k: 'table', head: ['End mark', 'Uses', 'Examples'], rows: [
@@ -55,7 +55,7 @@ export const commskillsPunctuation: Hb1Lesson = {
           { c: ['10. To set off <b>appositives</b>', 'My father, a great cook, makes the best fried rice in town.'] },
           { c: ['Also: after an <b>introductory phrase or clause</b>', 'After checking my knee pads, I started off.'] },
         ] },
-        { k: 'p', x: '<b>Two tests</b> (textbook): adjectives are of equal rank if you could put <i>and</i> between them or swap them (cold and salty water ✓, so a comma; “three old men” ✗, no comma). The comma before <i>and</i> in a list (the <b>Oxford or serial comma</b>) is optional in British writing but prevents ambiguity: “I thank my parents, Ama and God” vs “my parents, Ama, and God”.' },
+        { k: 'p', x: '<mark><b>Two tests</b> (textbook): adjectives are of equal rank if you could put <i>and</i> between them or swap them (cold and salty water ✓, so a comma; “three old men” ✗, no comma).</mark> The comma before <i>and</i> in a list (the <b>Oxford or serial comma</b>) is optional in British writing but prevents ambiguity: “I thank my parents, Ama and God” vs “my parents, Ama, and God”.' },
         { k: 'table', head: ['Do NOT use a comma', 'Wrong', 'Right'], rows: [
           { c: ['Between <b>subject and verb</b>', 'We, requested that the road be resurfaced.', 'We requested that…'] },
           { c: ['Before an <b>indirect quotation</b>', 'The candidate stated that, he was against taxation.', 'stated that he was…'] },
@@ -83,7 +83,7 @@ export const commskillsPunctuation: Hb1Lesson = {
           { c: ['Between a <b>verb</b> and its object', 'He liked to see: TV plays, movies, and sitcoms.', 'He liked to see TV plays, movies and sitcoms.'] },
           { c: ['After <b>such as</b>', 'activities, such as: swimming, dancing…', 'activities such as swimming, dancing…'] },
         ] },
-        { k: 'term', name: 'Semicolon', def: 'A stronger break than a comma, weaker than a full stop, used <b>only between elements of equal rank</b>: entirely a mark of <b>coordination</b>.' },
+        { k: 'term', name: 'Semicolon', def: '<mark>A stronger break than a comma, weaker than a full stop, used <b>only between elements of equal rank</b>: entirely a mark of <b>coordination</b>.</mark>' },
         { k: 'ul', items: [
           'Between independent clauses <b>without</b> a conjunction: “If you make people think they’re thinking, they’ll love you<b>;</b> if you really make them think, they’ll hate you.” (Marquis)',
           'Before a <b>conjunctive adverb</b> joining clauses (also, anyhow, besides, consequently, furthermore, <b>however</b>, moreover, otherwise, <b>therefore</b>, thus), with a comma after it: “This job is not simple<b>;</b> however, it’s exciting and rewarding.”',
@@ -100,7 +100,7 @@ export const commskillsPunctuation: Hb1Lesson = {
       kicker: 'Joining, breaking, omitting',
       blocks: [
         { k: 'term', name: 'Hyphen -', def: 'A short mark <b>within a word</b>: joins compound words (fast-moving, sister-in-law, half-asleep, X-ray, know-it-all), numbers from twenty-one to ninety-nine (forty-seven) and fractions (three-fourths), and splits a word at the <b>end of a line</b>, at a syllable break (knowl-edge, ste-nog-ra-pher).' },
-        { k: 'p', x: 'Textbook point: hyphenate a compound adjective <b>before</b> a noun but not after: “a <b>well-known</b> surgeon” but “the surgeon is well known”; never after <i>-ly</i> adverbs (“a highly skilled nurse”). Prefixes take hyphens before capitals (anti-Nkrumah) and to avoid confusion (re-cover vs recover).' },
+        { k: 'p', x: '<mark>Textbook point: hyphenate a compound adjective <b>before</b> a noun but not after: “a <b>well-known</b> surgeon” but “the surgeon is well known”; never after <i>-ly</i> adverbs (“a highly skilled nurse”).</mark> Prefixes take hyphens before capitals (anti-Nkrumah) and to avoid confusion (re-cover vs recover).' },
         { k: 'table', head: ['Line-end division', 'Rule', 'Example'], rows: [
           { c: ['Never', 'A one-syllable word or a contraction', 'strength, laughed, can’t'] },
           { c: ['Never', 'At a syllable with a silent vowel', 'climbed, yelled'] },
@@ -140,7 +140,7 @@ export const commskillsPunctuation: Hb1Lesson = {
         { k: 'p', x: '<b>Underlining</b> (in handwriting) or <b>italics</b> (in print) mark the titles of <b>complete, stand-alone works</b>: plays (<i>The Wiz</i>), books (<i>Exploring an Ocean Tide Pool</i>), newspapers, magazines, television programmes (<i>Pinky and the Brain</i>), films (<i>The Prince of Egypt</i>) and CDs. Typed work uses italics instead of underlining.' },
         { k: 'p', x: '<b>Quotation marks</b> set off a speaker’s <b>exact words</b> (The Hen replied, “My axe is sick.”) and the titles of <b>shorter works</b>: songs (“America the Beautiful”), poems, short stories (“McBroom Tells the Truth”), essays, chapters (“Water, Water Everywhere”) and articles. Put commas and full stops <b>inside</b> the closing mark (the American rule taught here; British style places them inside only if they belong to the quotation). Reported speech takes none: She said that she was tired.' },
         { k: 'p', x: 'Past-question pattern: “The enlightened nurse said<b>,</b> “If you don’t plan for your wellness, you are doing so for your sickness.”” A reporting verb is followed by a <b>comma</b>, then the quotation with a capital letter. Not a semicolon, not a full stop, not nothing.' },
-        { k: 'term', name: 'Ellipsis …', def: 'Three spaced dots showing words <b>left out</b> of a quotation (Nkrumah said: “Our independence is meaningless…”) or that a list continues (“There are 16 regions in Ghana: Oti, Ashanti, Bono, Central, Northern…”).' },
+        { k: 'term', name: 'Ellipsis …', def: '<mark>Three spaced dots showing words <b>left out</b> of a quotation (Nkrumah said: “Our independence is meaningless…”) or that a list continues (“There are 16 regions in Ghana: Oti, Ashanti, Bono, Central, Northern…”).</mark>' },
         { k: 'p', x: '<b>Parentheses ( )</b> enclose extra information the sentence could do without (The drug (paracetamol) was given). <b>Square brackets [ ]</b> mark words <b>you</b> add inside someone else’s quotation: “He [the surgeon] refused,” and <b>[sic]</b> shows an error was in the original.' },
         { k: 'table', head: ['Capitalise', 'Example'], rows: [
           { c: ['First word of a sentence, always', 'The ward is full.'] },

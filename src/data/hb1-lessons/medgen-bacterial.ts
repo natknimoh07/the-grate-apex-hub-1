@@ -23,7 +23,7 @@ export const medgenBacterial: Hb1Lesson = {
       title: 'Horizontal gene transfer',
       kicker: 'Transformation, conjugation, transduction',
       blocks: [
-        { k: 'p', x: 'Bacteria are <b>haploid</b> and divide by <b>binary fission</b>, yet they gain new genes from other cells in three ways. All need the host’s <b>Rec proteins</b> (above all <b>RecA</b>) to recombine incoming DNA, so <b>rec⁻</b> strains cannot keep new genes.' },
+        { k: 'p', x: '<mark>Bacteria are <b>haploid</b> and divide by <b>binary fission</b>, yet they gain new genes from other cells in three ways.</mark> All need the host’s <b>Rec proteins</b> (above all <b>RecA</b>) to recombine incoming DNA, so <b>rec⁻</b> strains cannot keep new genes.' },
         ostxMicro('m11-06-hgt.jpg', 900, 422, 'The three routes of horizontal gene transfer: transformation (naked DNA taken up), transduction (DNA carried by a phage) and conjugation (DNA passed through a pilus bridge).', 'All end in recombination into the recipient chromosome.'),
         { k: 'h', x: 'Transformation', l: 3 },
         { k: 'ul', items: [
@@ -55,7 +55,7 @@ export const medgenBacterial: Hb1Lesson = {
       title: 'Plasmids and cloning vectors',
       kicker: 'Tools of genetic engineering',
       blocks: [
-        { k: 'p', x: '<b>Plasmids</b> are small, usually circular, double-stranded, <b>extrachromosomal</b> DNAs that replicate on their own, found in <b>Bacteria, Archaea and Eukarya</b>. They may carry <b>antibiotic resistance</b> (R plasmids), virulence genes, unusual metabolism (the <b>Ti plasmid</b> of <i>Agrobacterium tumefaciens</i>, used to engineer plants) or transfer functions (F).' },
+        { k: 'p', x: '<mark><b>Plasmids</b> are small, usually circular, double-stranded, <b>extrachromosomal</b> DNAs that replicate on their own, found in <b>Bacteria, Archaea and Eukarya</b>.</mark> They may carry <b>antibiotic resistance</b> (R plasmids), virulence genes, unusual metabolism (the <b>Ti plasmid</b> of <i>Agrobacterium tumefaciens</i>, used to engineer plants) or transfer functions (F).' },
         { k: 'table', head: ['Term / vector', 'Facts'], rows: [
           { c: ['<b>pBR322</b>', 'The classic cloning plasmid: origin of replication + <b>ampicillin</b> and <b>tetracycline</b> resistance genes; inserts detected by <b>insertional inactivation</b>'] },
           { c: ['<b>pSC101</b>', 'Used in the <b>first recombinant DNA experiment</b> (1973: Cohen, Boyer, Chang, Helling)'] },
@@ -102,7 +102,7 @@ export const medgenBacterial: Hb1Lesson = {
       title: 'Model phages',
       kicker: 'Lambda, T4, T7, ΦX174, MS2',
       blocks: [
-        { k: 'p', x: '<b>Lambda (λ)</b>, a temperate phage of <i>E. coli</i>: linear dsDNA in the virion with single-stranded “<b>sticky ends</b>” (<b>cos</b> sites) that pair to <b>circularise</b> it after injection. Its switch region has promoters <b>P<sub>RM</sub></b> and <b>P<sub>R</sub></b> and operators <b>O<sub>R</sub>1, O<sub>R</sub>2, O<sub>R</sub>3</b> (gene order cI – O<sub>R</sub>3 – O<sub>R</sub>2 – O<sub>R</sub>1 – cro).' },
+        { k: 'p', x: '<mark><b>Lambda (λ)</b>, a temperate phage of <i>E. coli</i>: linear dsDNA in the virion with single-stranded “<b>sticky ends</b>” (<b>cos</b> sites) that pair to <b>circularise</b> it after injection.</mark> Its switch region has promoters <b>P<sub>RM</sub></b> and <b>P<sub>R</sub></b> and operators <b>O<sub>R</sub>1, O<sub>R</sub>2, O<sub>R</sub>3</b> (gene order cI – O<sub>R</sub>3 – O<sub>R</sub>2 – O<sub>R</sub>1 – cro).' },
         { k: 'table', head: ['λ gene', 'Role'], rows: [
           { c: ['<b>cI</b> (repressor)', 'Binds O<sub>R</sub>1 and O<sub>R</sub>2 (highest affinity): <b>blocks P<sub>R</sub></b> (lytic genes off) and <b>activates P<sub>RM</sub></b> (its own synthesis): maintains <b>lysogeny</b>; the only protein made in a lysogen'] },
           { c: ['<b>cro</b>', 'Binds the same operators with the reverse preference (<b>O<sub>R</sub>3</b> first), shutting off P<sub>RM</sub>: drives the <b>lytic</b> path. A repressor only, no activation'] },

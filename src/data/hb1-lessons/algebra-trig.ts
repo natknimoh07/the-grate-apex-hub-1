@@ -22,7 +22,7 @@ export const algebraTrig: Hb1Lesson = {
       title: 'Angles and the trigonometric ratios',
       kicker: 'Sides and angles of right triangles',
       blocks: [
-        { k: 'p', x: '<b>Trigonometry</b> studies how the angles and sides of triangles are related, especially the <b>ratios of the sides</b> of a right-angled triangle. Angles measured <b>anticlockwise are positive</b>; clockwise are negative. The ratios depend only on the acute angle, because right triangles with the same acute angles are <b>similar</b>; that makes them functions of the angle: the <b>trigonometric functions</b>.' },
+        { k: 'p', x: '<mark><b>Trigonometry</b> studies how the angles and sides of triangles are related, especially the <b>ratios of the sides</b> of a right-angled triangle.</mark> Angles measured <b>anticlockwise are positive</b>; clockwise are negative. The ratios depend only on the acute angle, because right triangles with the same acute angles are <b>similar</b>; that makes them functions of the angle: the <b>trigonometric functions</b>.' },
         { k: 'table', head: ['Angle', 'Size'], rows: [
           { c: ['Acute', 'Less than 90°'] },
           { c: ['Right', 'Exactly 90°'] },
@@ -38,7 +38,7 @@ export const algebraTrig: Hb1Lesson = {
       title: 'Degrees and radians',
       kicker: 'π rad = 180°',
       blocks: [
-        { k: 'p', x: 'From R/π = D/180°: <b>θ° = (θ/180) × π rad</b>, and <b>x rad = (x/π) × 180°</b>. One radian is the angle at the centre of a circle cut off by an arc equal to the radius (≈ 57.3°).' },
+        { k: 'p', x: '<mark>From R/π = D/180°: <b>θ° = (θ/180) × π rad</b>, and <b>x rad = (x/π) × 180°</b>.</mark> One radian is the angle at the centre of a circle cut off by an arc equal to the radius (≈ 57.3°).' },
         { k: 'table', head: ['Degrees', '30°', '45°', '60°', '90°', '180°', '270°', '360°'], rows: [
           { c: ['Radians', 'π/6', 'π/4', 'π/3', 'π/2', 'π', '3π/2', '2π'] },
         ] },
@@ -59,7 +59,7 @@ export const algebraTrig: Hb1Lesson = {
           { c: ['cos θ', '1', '√3/2', '1/√2', '1/2', '0'] },
           { c: ['tan θ', '0', '1/√3', '1', '√3', 'Undefined (sin 90/cos 90 = 1/0)'] },
         ] },
-        { k: 'p', x: '<b>Complementary angles</b> (x + y = 90°): sin x = cos y and cos x = sin y, so sin 30° = cos 60° = ½ and sin 60° = cos 30° = √3/2. So sin 90° = 1, tan 45° = 1, cos 60° = ½ (trial).' },
+        { k: 'p', x: '<mark><b>Complementary angles</b> (x + y = 90°): sin x = cos y and cos x = sin y, so sin 30° = cos 60° = ½ and sin 60° = cos 30° = √3/2.</mark> So sin 90° = 1, tan 45° = 1, cos 60° = ½ (trial).' },
         { k: 'box', title: 'Strictly speaking: angles beyond 90° (the CAST rule)', tone: 'gold', blocks: [{ k: 'p', x: 'For any angle, measure from the positive x-axis. The ratio that is <b>positive</b> in each quadrant: 0–90° <b>All</b>; 90–180° <b>Sin</b>; 180–270° <b>Tan</b>; 270–360° <b>Cos</b>. The reference angle α gives the rest: sin(180° − α) = sin α; cos(180° − α) = −cos α; sin(180° + α) = −sin α; cos(360° − α) = cos α. So an equation like sin θ = k has <b>two</b> solutions in 0–360°: α and 180° − α (for k &gt; 0), or 180° + α and 360° − α (for k &lt; 0).' }] },
       ],
     },

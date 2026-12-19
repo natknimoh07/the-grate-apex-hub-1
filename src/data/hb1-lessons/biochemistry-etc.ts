@@ -24,7 +24,7 @@ export const biochemistryEtc: Hb1Lesson = {
       title: 'Energy, ATP and redox potential',
       kicker: 'Why electrons can do work',
       blocks: [
-        { k: 'p', x: 'Cellular respiration breaks energy-rich molecules down to <b>CO<sub>2</sub> and water</b> and captures their energy. The C–H bonds of food are “burned” with O<sub>2</sub>; the energy ends up as ATP and heat. By the <b>first law of thermodynamics</b>, energy is neither created nor destroyed, only transferred and transformed (chemical, electrical, mechanical, light, heat).' },
+        { k: 'p', x: 'Cellular respiration breaks energy-rich molecules down to <b>CO<sub>2</sub> and water</b> and captures their energy. The C–H bonds of food are “burned” with O<sub>2</sub>; the energy ends up as ATP and heat. <mark>By the <b>first law of thermodynamics</b>, energy is neither created nor destroyed, only transferred and transformed (chemical, electrical, mechanical, light, heat).</mark>' },
         { k: 'ul', items: [
           '<b>Explain</b> how the energy of electrons from glucose becomes chemical energy in ATP.',
           '<b>Explain</b> the role of oxygen in respiration.',
@@ -66,7 +66,7 @@ export const biochemistryEtc: Hb1Lesson = {
           { c: ['<b>Intermembrane space</b>', 'Composition similar to the cytosol; where the protons are pumped'] },
         ] },
         { k: 'h', x: 'Getting cytosolic NADH in', l: 3 },
-        { k: 'p', x: 'The inner membrane is <b>impermeable to NADH and FADH<sub>2</sub></b>, so the electrons of NADH made in glycolysis must be <b>shuttled</b> in.' },
+        { k: 'p', x: '<mark>The inner membrane is <b>impermeable to NADH and FADH<sub>2</sub></b>, so the electrons of NADH made in glycolysis must be <b>shuttled</b> in.</mark>' },
         { k: 'cards', items: [
           { title: 'Malate–aspartate shuttle (efficient)', blocks: [{ k: 'p', x: 'Cytosolic NADH reduces oxaloacetate to <b>malate</b>, which enters the matrix and is oxidised back to oxaloacetate, making <b>NADH inside</b>; oxaloacetate returns as aspartate (exchanged with α-ketoglutarate). The electrons enter at Complex I: <b>about 2.5 ATP</b> per NADH. Liver, heart, kidney.' }] },
           { title: 'Glycerol 3-phosphate shuttle (inefficient)', blocks: [{ k: 'p', x: 'NADH reduces DHAP to <b>glycerol 3-phosphate</b>, which gives its electrons to an <b>FAD</b> enzyme on the inner membrane, making FADH<sub>2</sub>; the electrons go to <b>CoQ, bypassing Complex I</b>: only <b>about 1.5 ATP</b> (the lecture: 2). Muscle and brain.' }] },
@@ -79,7 +79,7 @@ export const biochemistryEtc: Hb1Lesson = {
       title: 'The four complexes',
       kicker: 'Electrons downhill, protons out',
       blocks: [
-        { k: 'p', x: 'The <b>electron transport chain</b> is a chain of protein complexes in the <b>inner mitochondrial membrane</b> that carries electrons from NADH and FADH<sub>2</sub> to O<sub>2</sub>, each acceptor having greater electron affinity than its donor, and uses the energy to <b>pump H<sup>+</sup> into the intermembrane space</b>. It works <b>only with O<sub>2</sub></b>. Each complex contains several proteins with <b>Fe–S, haem or copper</b> prosthetic groups; <b>Complexes I, III and IV are proton pumps</b>.' },
+        { k: 'p', x: 'The <b>electron transport chain</b> is a chain of protein complexes in the <b>inner mitochondrial membrane</b> that carries electrons from NADH and FADH<sub>2</sub> to O<sub>2</sub>, each acceptor having greater electron affinity than its donor, and uses the energy to <b>pump H<sup>+</sup> into the intermembrane space</b>. It works <b>only with O<sub>2</sub></b>. <mark>Each complex contains several proteins with <b>Fe–S, haem or copper</b> prosthetic groups; <b>Complexes I, III and IV are proton pumps</b>.</mark>' },
         ostxBio('figure-07-04-01.jpg', 544, 462, 'The electron transport chain: complexes in the inner mitochondrial membrane pass electrons to oxygen and pump protons out of the matrix.', 'Follow the electrons from NADH (Complex I) or FADH₂ (Complex II) to ubiquinone (Q), Complex III, cytochrome c and Complex IV, where they reduce O₂ to water. At I, III and IV, protons are pushed from the matrix into the intermembrane space.'),
         { k: 'table', head: ['Complex', 'Name', 'Proteins', 'Prosthetic groups', 'H⁺ pumped per 2 e⁻'], rows: [
           { c: ['<b>I</b>', '<b>NADH dehydrogenase</b> (NADH–CoQ reductase)', '<b>46</b> (lecture also: more than 30, 850 kDa)', '<b>FMN</b>, 9 Fe–S centres', '<b>4</b>'] },
@@ -101,7 +101,7 @@ export const biochemistryEtc: Hb1Lesson = {
       title: 'ATP synthase and the chemiosmotic theory',
       kicker: 'A proton-driven motor',
       blocks: [
-        { k: 'p', x: 'Pumping builds up H<sup>+</sup> in the intermembrane space, like water behind a dam. <b>ATP synthase</b> in the inner membrane is the <b>only channel permeable to H<sup>+</sup></b>; as protons flow back through it down their gradient, its shape changes and it bonds P<sub>i</sub> to ADP. The pumping is powered by electron flow, not by ATP: using ATP to make ATP would gain nothing.' },
+        { k: 'p', x: 'Pumping builds up H<sup>+</sup> in the intermembrane space, like water behind a dam. <mark><b>ATP synthase</b> in the inner membrane is the <b>only channel permeable to H<sup>+</sup></b>; as protons flow back through it down their gradient, its shape changes and it bonds P<sub>i</sub> to ADP.</mark> The pumping is powered by electron flow, not by ATP: using ATP to make ATP would gain nothing.' },
         ostxBio('figure-07-04-02.jpg', 469, 575, 'ATP synthase: a molecular machine that uses the flow of H⁺ to make ATP from ADP and Pi.', 'The membrane part (F₀) is a rotor turned by protons flowing through it; the knob in the matrix (F₁) contains the catalytic sites, which change shape as the rotor turns and squeeze ADP and Pi together into ATP.'),
         { k: 'box', title: 'Mitchell’s chemiosmotic theory', tone: 'gold', blocks: [{ k: 'p', x: 'Electron transport drives H<sup>+</sup> from the matrix into the intermembrane space. The matrix becomes <b>alkaline</b> (pH rises) and <b>negatively charged</b>: an <b>electrochemical proton gradient</b> (the <b>proton-motive force</b>). The favourable flow of protons back down this gradient, through ATP synthase, drives ATP synthesis. So the coupling of electron transport to ATP synthesis is <b>indirect</b>, through the gradient, and needs an <b>intact inner membrane impermeable to H<sup>+</sup></b>.' }] },
         ostxBio('figure-07-04-03.jpg', 725, 504, 'Oxidative phosphorylation: the pH gradient made by electron transport is used by ATP synthase to make ATP.', 'Compare the H⁺ density on the two sides of the membrane: high in the intermembrane space, low in the matrix. That difference in concentration and charge is the stored energy.'),
@@ -133,7 +133,7 @@ export const biochemistryEtc: Hb1Lesson = {
           { c: ['<b>ATP/ADP antiporter</b>', '<b>Atractyloside</b> (ADP becomes limiting)'] },
         ] },
         { k: 'h', x: 'Uncouplers', l: 3 },
-        { k: 'p', x: 'Uncouplers are <b>hydrophobic molecules with a dissociable proton</b> that carry H<sup>+</sup> back across the inner membrane, <b>dissipating the gradient</b> without passing through ATP synthase. Electron transport continues (even speeds up), NADH and O<sub>2</sub> are consumed, but <b>no ATP is made: the energy is released as heat</b>.' },
+        { k: 'p', x: '<mark>Uncouplers are <b>hydrophobic molecules with a dissociable proton</b> that carry H<sup>+</sup> back across the inner membrane, <b>dissipating the gradient</b> without passing through ATP synthase.</mark> Electron transport continues (even speeds up), NADH and O<sub>2</sub> are consumed, but <b>no ATP is made: the energy is released as heat</b>.' },
         { k: 'ul', items: [
           'Chemical: <b>2,4-dinitrophenol (DNP)</b>, dicoumarol, CCCP, high-dose <b>salicylate</b> (aspirin poisoning causes fever), and <b>CaCl<sub>2</sub></b> (Ca<sup>2+</sup> dissipates the electrical part of the gradient). Valinomycin (a K<sup>+</sup> ionophore) also disturbs it.',
           'Biological: <b>thermogenin</b> (UCP1) in <b>brown adipose tissue</b> of newborns and hibernating mammals: <b>non-shivering thermogenesis</b>, heat instead of ATP.',
@@ -147,7 +147,7 @@ export const biochemistryEtc: Hb1Lesson = {
       title: 'Mitochondrial inheritance and disease',
       kicker: 'Passed down from the mother',
       blocks: [
-        { k: 'p', x: 'Mitochondria carry their own <b>DNA</b>, which codes for some ETC and ATP synthase components and some mitochondrial tRNAs. Mitochondrial traits are therefore inherited in a <b>non-Mendelian</b> way:' },
+        { k: 'p', x: '<mark>Mitochondria carry their own <b>DNA</b>, which codes for some ETC and ATP synthase components and some mitochondrial tRNAs.</mark> Mitochondrial traits are therefore inherited in a <b>non-Mendelian</b> way:' },
         { k: 'ul', items: [
           'Inherited <b>only maternally</b>: only the mother contributes mitochondria to the embryo.',
           'Both males and females can be affected; <b>all children of an affected mother</b> are affected, and an affected father passes it to none.',

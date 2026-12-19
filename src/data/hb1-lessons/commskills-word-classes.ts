@@ -22,7 +22,7 @@ export const commskillsWordClasses: Hb1Lesson = {
       title: 'Nine classes and three tests',
       kicker: 'Form, position, function',
       blocks: [
-        { k: 'p', x: 'Every English sentence is built from <b>nine</b> word classes (parts of speech): <b>nouns, verbs, adjectives, adverbs</b>, <b>prepositions, pronouns, conjunctions, determiners</b> and <b>interjections</b>. They fall into two groups.' },
+        { k: 'p', x: '<mark>Every English sentence is built from <b>nine</b> word classes (parts of speech): <b>nouns, verbs, adjectives, adverbs</b>, <b>prepositions, pronouns, conjunctions, determiners</b> and <b>interjections</b>.</mark> They fall into two groups.' },
         { k: 'cards', items: [
           { title: 'Lexical (open class)', blocks: [{ k: 'p', x: 'Nouns, verbs, adjectives, adverbs. They carry <b>meaning on their own</b> (“hospital”, “run”, “green”) and are <b>open</b>: new members join all the time (“to google”, “selfie”). Many have typical suffixes.' }] },
           { title: 'Non-lexical (closed class)', blocks: [{ k: 'p', x: 'Prepositions, pronouns, conjunctions, determiners, interjections. They get their meaning mainly from the words around them, are <b>closed</b> (English almost never gains a new preposition) and have <b>no identifying suffixes</b>, so you recognise them by position and function only. They are the grammatical “glue”.' }] },
@@ -64,7 +64,7 @@ export const commskillsWordClasses: Hb1Lesson = {
           { c: ['Plural ending in s', 'add <b>’</b> only', 'the players’ ball'] },
           { c: ['Plural not ending in s', 'add <b>’s</b>', 'the children’s ball, the women’s ward'] },
         ] },
-        { k: 'p', x: '<b>Position.</b> Common nouns usually follow a <b>determiner</b> (a, an, the, his, her). Proper nouns normally take none, unless a following clause narrows them down: “She is <b>the</b> Ama I met yesterday.”' },
+        { k: 'p', x: '<b>Position.</b> Common nouns usually follow a <b>determiner</b> (a, an, the, his, her). <mark>Proper nouns normally take none, unless a following clause narrows them down: “She is <b>the</b> Ama I met yesterday.”</mark>' },
         { k: 'table', head: ['Function', 'Where and what', 'Example'], rows: [
           { c: ['<b>Subject</b>', 'Before the main verb; agrees with it in number and person. Can be an agent (Esi writes slowly), possessor or recipient (Kwasi has a car), place (Rooms are always stuffy), time (Yesterday was his birthday) or event (Parties are always lovely). Noun phrases, noun clauses and pronouns can be subjects too.', '<b>Kwame</b> goes to school (S V A)'] },
           { c: ['<b>Object</b>', 'After a transitive verb: the thing affected (The man beats his wife), a location (Kofi climbed the mountain) or a result (Mummy prepared rice). Indirect object usually before the direct one, or after <i>to/for</i>.', 'Kofi gave <b>Mary</b> (IO) <b>the book</b> (DO) = Kofi gave the book to Mary'] },
@@ -78,7 +78,7 @@ export const commskillsWordClasses: Hb1Lesson = {
       title: 'Verbs',
       kicker: 'Lexical class 2',
       blocks: [
-        { k: 'term', name: 'Verb', def: 'A word expressing an <b>action</b> (She sweeps the compound every day), a <b>state</b> (He is a good man; The woman looks beautiful) or a <b>process</b> (Babies grow). It usually follows the subject and begins the predicate: “The chairman <b>tabled</b> the motion.”' },
+        { k: 'term', name: 'Verb', def: '<mark>A word expressing an <b>action</b> (She sweeps the compound every day), a <b>state</b> (He is a good man; The woman looks beautiful) or a <b>process</b> (Babies grow).</mark> It usually follows the subject and begins the predicate: “The chairman <b>tabled</b> the motion.”' },
         { k: 'table', head: ['Form', 'How', 'Example'], rows: [
           { c: ['<b>Bare form</b>', 'No change; with I, we, you, they and plural subjects', 'I eat; the woman and her son eat'] },
           { c: ['<b>Simple present</b>', 'Add -s, -es or -ies with a third person singular subject. Used for now, habits, universal truths, a timetabled future, and vivid storytelling', 'Esi carries the bag; Water boils at 100 °C'] },
@@ -105,7 +105,7 @@ export const commskillsWordClasses: Hb1Lesson = {
       kicker: 'Lexical classes 3 and 4',
       blocks: [
         { k: 'term', name: 'Adjective', def: 'Describes (modifies) a <b>noun</b> or pronoun. Typical suffixes: <b>-ic</b> (romantic), <b>-ful</b> (faithful), <b>-al</b> (logical), <b>-ous</b> (famous), <b>-ive</b> (attractive); also -able, -less, -y.' },
-        { k: 'p', x: '<b>Degrees.</b> Positive (big), <b>comparative</b> for two (Esi is <b>bigger</b> than Ama), <b>superlative</b> for three or more (Esi is the <b>biggest</b> of them all). Long adjectives use <i>more/most</i> (more beautiful); irregular: good, better, best; bad, worse, worst. Never double them (“more better”).' },
+        { k: 'p', x: '<b>Degrees.</b> <mark>Positive (big), <b>comparative</b> for two (Esi is <b>bigger</b> than Ama), <b>superlative</b> for three or more (Esi is the <b>biggest</b> of them all).</mark> Long adjectives use <i>more/most</i> (more beautiful); irregular: good, better, best; bad, worse, worst. Never double them (“more better”).' },
         { k: 'table', head: ['Position', 'Where', 'Example'], rows: [
           { c: ['<b>Attributive</b>', 'Between a determiner and its noun', 'A <b>hardworking</b> player was on their team'] },
           { c: ['<b>Predicative</b>', 'In the predicate: after a linking verb, or after an object (SVOC)', 'He is <b>hardworking</b>; My daughter made me <b>proud</b>'] },
@@ -153,7 +153,7 @@ export const commskillsWordClasses: Hb1Lesson = {
         { k: 'term', name: 'Determiner', def: '“Those little words that precede and modify nouns” (Afreh, 2006): they always come before a noun and “mark” it. They <b>specify</b> (<b>the</b> cat is mine), show <b>possession</b> (<b>her</b> book) or <b>quantity</b> (<b>many</b> books, <b>a bit of</b> sugar).' },
         { k: 'p', x: 'Kinds of determiner: <b>articles</b> (a, an, the), <b>demonstratives</b> (this book), <b>possessives</b> (my, your, his, her, its, our, their), <b>quantifiers</b> (some, any, many, much, few, each, every), <b>numerals</b> (two, first). The test: a determiner needs a noun after it; a pronoun stands alone. <i>That</i> book (determiner) vs <i>That</i> is mine (pronoun).' },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The original notes give “<i>That was hers</i>” for possession and “<i>How many books are they?</i>” for quantity. In “That was hers”, <i>hers</i> stands alone, so it is a possessive <b>pronoun</b>; the determiner form is “That was <b>her</b> book”. The quantity example should read “How many books are <b>there</b>?”.' }] },
-        { k: 'term', name: 'Conjunction', def: 'Joins similar units: words, phrases or clauses (The boy <b>and</b> the girl; The girl is good <b>but</b> the boy is naughty), shows contrast (but, yet) or marks subordination (because, while, if, since).' },
+        { k: 'term', name: 'Conjunction', def: '<mark>Joins similar units: words, phrases or clauses (The boy <b>and</b> the girl; The girl is good <b>but</b> the boy is naughty), shows contrast (but, yet) or marks subordination (because, while, if, since).</mark>' },
         { k: 'table', head: ['Kind', 'Members', 'Example'], rows: [
           { c: ['<b>Coordinating</b> (FANBOYS)', 'for, and, nor, but, or, yet, so', 'I was tired, <b>so</b> I slept'] },
           { c: ['<b>Correlative</b> (pairs)', 'either…or, neither…nor, both…and, not only…but also', '<b>Neither</b> the boy <b>nor</b> his brothers grasp Spanish'] },

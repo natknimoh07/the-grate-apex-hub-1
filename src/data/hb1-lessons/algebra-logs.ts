@@ -22,7 +22,7 @@ export const algebraLogs: Hb1Lesson = {
       title: 'What a logarithm is',
       kicker: 'The power you need',
       blocks: [
-        { k: 'term', name: 'Logarithm', def: 'log<sub>a</sub> b is the <b>power</b> to which the base a must be raised to give b: <b>log<sub>a</sub> b = c ⇔ b = a<sup>c</sup></b>, provided a &gt; 0, <b>a ≠ 1</b> and <b>b &gt; 0</b>. Example: log₂ 16 = 4 because 2⁴ = 16.' },
+        { k: 'term', name: 'Logarithm', def: '<mark>log<sub>a</sub> b is the <b>power</b> to which the base a must be raised to give b: <b>log<sub>a</sub> b = c ⇔ b = a<sup>c</sup></b>, provided a &gt; 0, <b>a ≠ 1</b> and <b>b &gt; 0</b>.</mark> Example: log₂ 16 = 4 because 2⁴ = 16.' },
         { k: 'p', x: 'The base may be <b>any positive number except 1</b>. The <b>logarithm of a negative number (or 0) does not exist</b> (no real power of a positive base gives one). If no base is written, the base is <b>10</b> (the common logarithm); <b>ln</b> means base <b>e</b> ≈ 2.718 (the natural logarithm).' },
         { k: 'table', head: ['Law', 'Statement', 'Slide example'], rows: [
           { c: ['1 Product', 'log<sub>a</sub> x + log<sub>a</sub> y = log<sub>a</sub>(xy)', 'log₂ 3 + log₂ 4 = log₂ 12'] },
@@ -64,7 +64,7 @@ export const algebraLogs: Hb1Lesson = {
       title: 'Exponential equations',
       kicker: 'The unknown is in the power',
       blocks: [
-        { k: 'p', x: 'An <b>exponential equation</b> has the variable in an exponent. Two methods:' },
+        { k: 'p', x: '<mark>An <b>exponential equation</b> has the variable in an exponent.</mark> Two methods:' },
         { k: 'step', n: '2', title: 'Method 1: write both sides with the same base', blocks: [
           { k: 'p', x: 'If b<sup>x</sup> = b<sup>y</sup> (b &gt; 0, b ≠ 1) then <b>x = y</b>. 2<sup>2x</sup> = 2⁴ gives 2x = 4, x = 2.' },
           { k: 'ul', items: [
@@ -91,8 +91,8 @@ export const algebraLogs: Hb1Lesson = {
       title: 'Quadratic equations, revisited',
       kicker: 'Factorise, complete the square, formula',
       blocks: [
-        { k: 'p', x: 'Factorising writes ax² + bx + c as (x − h)(x − k), h and k being the roots. To split the middle term, find two numbers with product ac and sum b: x² + 8x + 12 = x² + 6x + 2x + 12 = x(x + 6) + 2(x + 6) = (x + 2)(x + 6), so <b>x = −2 or −6</b>.' },
-        { k: 'step', n: '4', title: 'Completing the square: the five steps', blocks: [{ k: 'ul', items: [
+        { k: 'p', x: 'Factorising writes ax² + bx + c as (x − h)(x − k), h and k being the roots. <mark>To split the middle term, find two numbers with product ac and sum b: x² + 8x + 12 = x² + 6x + 2x + 12 = x(x + 6) + 2(x + 6) = (x + 2)(x + 6), so <b>x = −2 or −6</b>.</mark>' },
+        { k: 'step', n: '4', title: 'Completing the square: the five steps', blocks: [{ k: 'ul', ol: 1, items: [
           'Divide by a so x² has coefficient 1.',
           'Put variable terms on one side, the constant on the other.',
           'Add (half the x coefficient)² to both sides.',
@@ -113,7 +113,7 @@ export const algebraLogs: Hb1Lesson = {
       title: 'The graph of a quadratic (past papers)',
       kicker: 'Beyond the slides: parabolas',
       blocks: [
-        { k: 'p', x: 'The past papers ask about <b>graphs</b> of y = ax² + bx + c. The graph is a <b>parabola</b>: it opens <b>up</b> (a minimum) if a &gt; 0 and <b>down</b> (a maximum) if a &lt; 0. It is symmetric about its <b>axis of symmetry</b>, through the <b>vertex</b>.' },
+        { k: 'p', x: 'The past papers ask about <b>graphs</b> of y = ax² + bx + c. <mark>The graph is a <b>parabola</b>: it opens <b>up</b> (a minimum) if a &gt; 0 and <b>down</b> (a maximum) if a &lt; 0.</mark> It is symmetric about its <b>axis of symmetry</b>, through the <b>vertex</b>.' },
         { k: 'table', head: ['Form', 'Shows', 'Example'], rows: [
           { c: ['Standard y = ax² + bx + c', 'y-intercept c; axis x = −b/2a', '5x² + 3x: minimum at x = −0.3, value −0.45'] },
           { c: ['Vertex y = a(x − h)² + k', 'Vertex (h, k); axis x = h; max or min value k', 'Axis x = 2, minimum −4: y = (x − 2)² − 4'] },

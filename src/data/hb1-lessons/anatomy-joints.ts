@@ -24,7 +24,7 @@ export const anatomyJoints: Hb1Lesson = {
       kicker: 'Where bones meet, and why structure decides movement',
       blocks: [
         { k: 'term', name: 'Joint (articulation, arthrosis)', def: 'A region where <b>bones articulate</b> (meet). The <b>structure of a joint determines its range of movement</b>.' },
-        { k: 'p', x: 'Joints let a rigid skeleton have some <b>flexibility</b> while still <b>resisting crushing, tearing and other forces</b>. There is a trade-off running through this whole lecture: the more a joint moves, the less stable it is. A skull suture hardly moves and almost never dislocates; the shoulder moves in every direction and is the most commonly dislocated joint.' },
+        { k: 'p', x: '<mark>Joints let a rigid skeleton have some <b>flexibility</b> while still <b>resisting crushing, tearing and other forces</b>.</mark> There is a trade-off running through this whole lecture: the more a joint moves, the less stable it is. A skull suture hardly moves and almost never dislocates; the shoulder moves in every direction and is the most commonly dislocated joint.' },
         { k: 'ul', items: [
           '<b>Describe</b> the two systems for classifying joints.',
           '<b>Describe</b> fibrous joints, their three types and an example of each.',
@@ -47,7 +47,7 @@ export const anatomyJoints: Hb1Lesson = {
       title: 'Two ways to classify joints',
       kicker: 'By how much they move, and by what holds them together',
       blocks: [
-        { k: 'p', x: 'Joints are classified by <b>function</b> (the degree of movement) or by <b>structure</b> (the tissue that separates or joins the bones). Learn both and how they line up.' },
+        { k: 'p', x: '<mark>Joints are classified by <b>function</b> (the degree of movement) or by <b>structure</b> (the tissue that separates or joins the bones).</mark> Learn both and how they line up.' },
         { k: 'table', head: ['Functional class', 'Movement', 'Where common', 'Examples (slides)'], rows: [
           { c: ['<b>Synarthrosis</b>', '<b>Immovable</b>', 'Axial skeleton', 'Sutures; <b>synchondroses</b> in young children; gomphosis'] },
           { c: ['<b>Amphiarthrosis</b>', '<b>Slightly movable</b>', 'Axial skeleton', '<b>Symphyses</b>; <b>syndesmoses</b> (e.g. radius and ulna)'] },
@@ -69,7 +69,7 @@ export const anatomyJoints: Hb1Lesson = {
       title: 'Fibrous joints',
       kicker: 'Sutures, syndesmoses and gomphoses',
       blocks: [
-        { k: 'p', x: 'In fibrous joints the bones are connected by <b>tough fibrous tissue</b>; there is <b>no joint cavity</b>, and most are <b>immovable or only very slightly movable</b>.' },
+        { k: 'p', x: '<mark>In fibrous joints the bones are connected by <b>tough fibrous tissue</b>; there is <b>no joint cavity</b>, and most are <b>immovable or only very slightly movable</b>.</mark>' },
         { k: 'cards', items: [
           { title: 'Suture', blocks: [{ k: 'p', x: 'Very short interconnecting fibres; the bone edges <b>interlock</b>. Found <b>only in the skull</b>. They allow limited movement until about <b>20 years</b> of age, then become fixed and immobile.' }] },
           { title: 'Syndesmosis (“ligament”)', blocks: [{ k: 'p', x: 'Bones held by a <b>sheet of fibrous tissue</b>, either a <b>ligament</b> or an <b>interosseous membrane</b>; the fibres are longer than in sutures, so a little movement is possible. Examples: <b>middle radio-ulnar</b> and <b>tibiofibular</b> joints, the <b>inferior tibiofibular</b> joint, the <b>tympanostapedial</b> joint.' }] },
@@ -109,7 +109,7 @@ export const anatomyJoints: Hb1Lesson = {
         { k: 'step', n: '5', title: 'Nerves and blood vessels', blocks: [{ k: 'p', x: 'See the blood supply section below.' }] },
         { k: 'step', n: '6', title: 'Ligaments', blocks: [{ k: 'p', x: '<b>Intracapsular</b> ligaments lie within the capsule (e.g. the <b>cruciate ligaments</b> of the knee); <b>extracapsular</b> ligaments lie outside it (e.g. the <b>patellar</b> and <b>collateral</b> ligaments).' }] },
         { k: 'h', x: 'Bursae and tendon sheaths', l: 3 },
-        { k: 'p', x: 'Both contain synovial fluid and often go with synovial joints. A <b>bursa</b> (“purse”) is a <b>closed fibrous sac lined with synovial membrane</b>, found where ligaments, muscles, skin, tendons or bones rub together; it reduces friction, cushions muscles and helps tendons slide over bone. A <b>tendon sheath</b> is a <b>tubular bursa</b> wrapped round a tendon where it passes under ligaments and retinacula or through osseofibrous tunnels (wrist, ankle), protecting it from abrasion.' },
+        { k: 'p', x: 'Both contain synovial fluid and often go with synovial joints. A <b>bursa</b> (“purse”) is a <b>closed fibrous sac lined with synovial membrane</b>, found where ligaments, muscles, skin, tendons or bones rub together; it reduces friction, cushions muscles and helps tendons slide over bone. <mark>A <b>tendon sheath</b> is a <b>tubular bursa</b> wrapped round a tendon where it passes under ligaments and retinacula or through osseofibrous tunnels (wrist, ankle), protecting it from abrasion.</mark>' },
         ostx('908-bursa.jpg', 1000, 802, 'Bursae around the knee: subcutaneous prepatellar, suprapatellar and subcutaneous infrapatellar bursae, with the infrapatellar fat pad.', 'Inflamed prepatellar bursa = housemaid’s knee; infrapatellar = clergyman’s knee.'),
         { k: 'box', title: 'Bursitis by occupation', tone: 'life', blocks: [{ k: 'ul', items: ['<b>Housemaid’s knee</b>: prepatellar bursitis (kneeling forward to scrub).', '<b>Clergyman’s knee</b>: infrapatellar bursitis (kneeling upright).', '<b>Student’s elbow</b>: olecranon bursitis (leaning on the elbows).'] }] },
       ],
@@ -119,7 +119,7 @@ export const anatomyJoints: Hb1Lesson = {
       title: 'Classifying synovial joints',
       kicker: 'By number of axes and by shape',
       blocks: [
-        { k: 'p', x: 'Synovial joints are described by (a) the <b>number of axes</b> (range of motion), (b) the <b>shape of the articular surfaces</b> and (c) the <b>movements</b> possible.' },
+        { k: 'p', x: '<mark>Synovial joints are described by (a) the <b>number of axes</b> (range of motion), (b) the <b>shape of the articular surfaces</b> and (c) the <b>movements</b> possible.</mark>' },
         { k: 'table', head: ['Axes', 'Movement', 'Joint shapes'], rows: [
           { c: ['<b>Nonaxial</b>', 'No angular motion; <b>slipping (gliding) only</b>', 'Plane'] },
           { c: ['<b>Uniaxial (monaxial)</b>', 'One plane around one axis', 'Hinge (flexion/extension); pivot (rotation)'] },
@@ -147,7 +147,7 @@ export const anatomyJoints: Hb1Lesson = {
       title: 'Blood and nerve supply, movement and stability',
       kicker: 'Hilton’s law and what keeps a joint in place',
       blocks: [
-        { k: 'p', x: 'Joints get blood from <b>articular arteries</b> arising from vessels around the joint, which form <b>periarticular arterial anastomoses</b>. <b>Articular cartilage is avascular</b>; the <b>fibrous capsule and ligaments</b> have a <b>poor</b> blood supply; the <b>synovial membrane</b> has a <b>rich</b> one, including the <b>circulus vasculosus</b> (circulus articularis vasculosus) around the edge of the cartilage.' },
+        { k: 'p', x: '<mark>Joints get blood from <b>articular arteries</b> arising from vessels around the joint, which form <b>periarticular arterial anastomoses</b>.</mark> <b>Articular cartilage is avascular</b>; the <b>fibrous capsule and ligaments</b> have a <b>poor</b> blood supply; the <b>synovial membrane</b> has a <b>rich</b> one, including the <b>circulus vasculosus</b> (circulus articularis vasculosus) around the edge of the cartilage.' },
         { k: 'box', title: 'Hilton’s law', tone: 'formula', blocks: [{ k: 'p', x: 'The <b>nerves crossing a joint</b> supply the <b>muscles acting on it</b>, the <b>skin over it</b> and the <b>joint itself</b>. This is why hip disease can be felt as knee pain: the obturator and femoral nerves supply both joints.' }] },
         { k: 'h', x: 'Types of movement', l: 3 },
         { k: 'table', head: ['Type', 'What it is', 'Includes'], rows: [
@@ -234,7 +234,7 @@ export const anatomyJoints: Hb1Lesson = {
         ] },
         { k: 'box', title: 'PRICE for sprains and strains', tone: 'life', blocks: [{ k: 'p', x: 'The slide asks “PRICE?”: <b>P</b>rotection, <b>R</b>est, <b>I</b>ce, <b>C</b>ompression, <b>E</b>levation, the first-aid steps for soft-tissue injury.' }] },
         { k: 'h', x: 'Arthritis', l: 3 },
-        { k: 'p', x: '<b>Arthritis</b> is acute or chronic joint inflammation, often with pain and structural damage; a form of <b>rheumatism</b> with swollen, stiff, painful joints. The commonest types are <b>rheumatoid arthritis, gouty arthritis and osteoarthritis</b>. (<b>Septic arthritis</b>, infection of a joint, is an emergency.)' },
+        { k: 'p', x: '<mark><b>Arthritis</b> is acute or chronic joint inflammation, often with pain and structural damage; a form of <b>rheumatism</b> with swollen, stiff, painful joints.</mark> The commonest types are <b>rheumatoid arthritis, gouty arthritis and osteoarthritis</b>. (<b>Septic arthritis</b>, infection of a joint, is an emergency.)' },
         { k: 'table', head: ['', 'Osteoarthritis', 'Rheumatoid arthritis', 'Gout'], rows: [
           { c: ['Nature', '<b>Degenerative</b>: articular cartilage wears away', '<b>Autoimmune</b>, systemic, inflammatory', '<b>Monosodium urate crystals</b> precipitate in the joint space'] },
           { c: ['What happens', 'Bones rub together; <b>osteophytes</b> (bone spurs) form; loss of dexterity', 'Synovitis and <b>pannus</b> formation, destroying cartilage, subchondral bone and soft tissue', 'Very painful; may immobilise the joint. Serum uric acid <b>above 6.8 mg/dL</b>'] },

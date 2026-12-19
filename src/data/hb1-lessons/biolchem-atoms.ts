@@ -21,7 +21,7 @@ export const biolchemAtoms: Hb1Lesson = {
       title: 'From Democritus to the quantum atom',
       kicker: 'Atomic theories and models',
       blocks: [
-        { k: 'p', x: 'About <b>500 BC Democritus</b> proposed that matter is made of particles, <b>atoms</b>; <b>Aristotle</b> held that matter is continuous (“hyle”). <b>John Dalton</b> gave the first scientific atomic theory, built on the <b>law of definite proportions</b> (Proust) and the <b>law of conservation of mass</b> (Lavoisier).' },
+        { k: 'p', x: '<mark>About <b>500 BC Democritus</b> proposed that matter is made of particles, <b>atoms</b>; <b>Aristotle</b> held that matter is continuous (“hyle”).</mark> <b>John Dalton</b> gave the first scientific atomic theory, built on the <b>law of definite proportions</b> (Proust) and the <b>law of conservation of mass</b> (Lavoisier).' },
         { k: 'table', head: ['Dalton’s postulate', 'What we now know'], rows: [
           { c: ['Elements are made of tiny <b>indivisible</b> atoms', 'Atoms contain <b>protons, neutrons and electrons</b>'] },
           { c: ['Atoms can be neither <b>created nor destroyed</b>', 'New atoms form in <b>radioactivity and fusion</b>'] },
@@ -84,7 +84,7 @@ export const biolchemAtoms: Hb1Lesson = {
       title: 'The periodic table',
       kicker: 'Groups, periods and blocks',
       blocks: [
-        { k: 'p', x: 'Elements are arranged by <b>atomic number</b>, which reflects the <b>periodicity of their electronic structure</b>. <b>Mendeleev</b> (Russian chemist) laid out the first successful periodic table.' },
+        { k: 'p', x: '<mark>Elements are arranged by <b>atomic number</b>, which reflects the <b>periodicity of their electronic structure</b>.</mark> <b>Mendeleev</b> (Russian chemist) laid out the first successful periodic table.' },
         { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'Mendeleev (1869) actually ordered elements by <b>atomic mass</b>, leaving gaps for undiscovered elements. Ordering by <b>atomic number</b> came from <b>Moseley</b> (1913); that is the modern table.' }] },
         { k: 'table', head: ['Feature', 'Meaning'], rows: [
           { c: ['<b>Group</b> (vertical)', 'Same number of <b>valence electrons</b> (usually equal to the main group number): e.g. Li [He] 2s¹, Na [Ne] 3s¹, K [Ar] 4s¹. Similar elements form “<b>families</b>” (alkali metals Li, Na, K; halogens F, Cl, Br, I); group 4 (C, Si…) is not a true family. 8 main groups'] },
@@ -124,7 +124,7 @@ export const biolchemAtoms: Hb1Lesson = {
           'Period 2 dips: B −27, C −122, <b>N about 0</b> kJ/mol (half-filled p is stable).',
           'Adding a <b>second</b> electron is uphill: O + e⁻ → O⁻ −141 kJ/mol, but O⁻ + e⁻ → O²⁻ <b>+798</b> kJ/mol (against the negative charge).',
         ] }] },
-        { k: 'p', x: '<b>Electronegativity</b> depends mainly on <b>atomic radius</b> (smaller = more electronegative). Unlike electron affinity, which is measured directly on isolated gaseous atoms, it is measured indirectly on a comparative, <b>unitless</b> scale (<b>Pauling</b>): highest <b>fluorine 4.0</b>, lowest <b>francium 0.7</b>. Halogens are the most electronegative, alkali metals the least.' },
+        { k: 'p', x: '<mark><b>Electronegativity</b> depends mainly on <b>atomic radius</b> (smaller = more electronegative).</mark> Unlike electron affinity, which is measured directly on isolated gaseous atoms, it is measured indirectly on a comparative, <b>unitless</b> scale (<b>Pauling</b>): highest <b>fluorine 4.0</b>, lowest <b>francium 0.7</b>. Halogens are the most electronegative, alkali metals the least.' },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Dalton wrong on indivisibility, creation and isotopes. Thomson plum pudding (cathode rays); Rutherford nucleus (gold foil); Bohr orbits (H spectrum); Schrödinger orbitals.',
           'de Broglie duality; Heisenberg uncertainty; ψ² = probability; orbital ≈ 95% region.',

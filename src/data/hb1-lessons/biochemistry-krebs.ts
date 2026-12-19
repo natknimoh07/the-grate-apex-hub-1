@@ -46,7 +46,7 @@ export const biochemistryKrebs: Hb1Lesson = {
       title: 'The link: pyruvate to acetyl CoA',
       kicker: 'The pyruvate dehydrogenase complex',
       blocks: [
-        { k: 'p', x: 'Pyruvate made in the cytosol is <b>translocated into the mitochondrion</b> and <b>oxidatively decarboxylated</b> to <b>acetyl CoA</b>, releasing CO<sub>2</sub> and making NADH. The reaction is <b>irreversible</b>, which is why acetyl CoA (and so fatty acids) cannot be turned back into glucose in humans.' },
+        { k: 'p', x: '<mark>Pyruvate made in the cytosol is <b>translocated into the mitochondrion</b> and <b>oxidatively decarboxylated</b> to <b>acetyl CoA</b>, releasing CO<sub>2</sub> and making NADH.</mark> The reaction is <b>irreversible</b>, which is why acetyl CoA (and so fatty acids) cannot be turned back into glucose in humans.' },
         ostxBio('figure-07-03-01-a059.jpg', 544, 450, 'Pyruvate is converted to acetyl CoA by a multi-enzyme complex in the mitochondrial matrix, releasing CO₂ and making NADH.', 'Three things happen to the three-carbon pyruvate: one carbon leaves as CO₂, the remaining two-carbon acetyl group is oxidised (electrons go to NAD⁺), and it is attached to coenzyme A.'),
         { k: 'table', head: ['Enzyme of the complex', 'Cofactor'], rows: [
           { c: ['E1 <b>Pyruvate dehydrogenase</b>', '<b>TPP</b> (thiamine pyrophosphate)'] },
@@ -99,7 +99,7 @@ export const biochemistryKrebs: Hb1Lesson = {
           { c: ['Malate dehydrogenase', '1 NADH', '2.5'] },
           { c: ['<b>Total per acetyl CoA</b>', '', '<b>10 ATP</b>'] },
         ] },
-        { k: 'p', x: 'Only about <b>10%</b> of the cycle’s energy is captured directly (the one GTP): one turn makes <b>no ATP directly</b> beyond that GTP. The rest is carried as NADH and FADH<sub>2</sub> to the electron transport chain.' },
+        { k: 'p', x: '<mark>Only about <b>10%</b> of the cycle’s energy is captured directly (the one GTP): one turn makes <b>no ATP directly</b> beyond that GTP.</mark> The rest is carried as NADH and FADH<sub>2</sub> to the electron transport chain.' },
         { k: 'box', title: 'The lecture’s assignment: one glucose, fully oxidised', tone: 'formula', blocks: [{ k: 'ul', items: [
           'Glycolysis: 2 ATP + 2 NADH (2 × 2.5 = 5, or 3 if shuttled as FADH<sub>2</sub>) = <b>5–7</b>.',
           'Pyruvate dehydrogenase: 2 NADH = <b>5</b>.',
@@ -122,7 +122,7 @@ export const biochemistryKrebs: Hb1Lesson = {
           { title: 'Malonate', blocks: [{ k: 'p', x: 'A <b>strong competitive inhibitor of succinate dehydrogenase</b> (it looks like succinate). Succinate accumulates and respiration is blocked, since no FADH<sub>2</sub> reaches the respiratory chain.' }] },
           { title: 'Arsenite', blocks: [{ k: 'p', x: 'Binds the lipoic acid of pyruvate and α-ketoglutarate dehydrogenase (textbook example).' }] },
         ] },
-        { k: 'p', x: 'Fluoride (which inhibits enolase in glycolysis) does <b>not</b> inhibit the TCA cycle.' },
+        { k: 'p', x: '<mark>Fluoride (which inhibits enolase in glycolysis) does <b>not</b> inhibit the TCA cycle.</mark>' },
       ],
     },
     {
@@ -135,7 +135,7 @@ export const biochemistryKrebs: Hb1Lesson = {
         { k: 'step', n: '2', title: 'Inhibition by accumulating products', blocks: [{ k: 'p', x: 'For example citrate inhibits citrate synthase, and succinyl CoA inhibits α-ketoglutarate dehydrogenase.' }] },
         { k: 'step', n: '3', title: 'Allosteric feedback by energy charge', blocks: [{ k: 'p', x: 'A <b>high NADH/NAD<sup>+</sup> ratio</b> (and high ATP) inhibits the three key enzymes: <b>citrate synthase, isocitrate dehydrogenase and α-ketoglutarate dehydrogenase</b>. <b>ADP</b> activates citrate synthase and isocitrate dehydrogenase, and <b>Ca<sup>2+</sup></b> (released in muscle contraction) activates isocitrate and α-ketoglutarate dehydrogenase, so rising Ca<sup>2+</sup> and falling ATP in exercise speed the cycle up.' }] },
         { k: 'h', x: 'Control of the pyruvate dehydrogenase complex', l: 3 },
-        { k: 'p', x: 'PDH is switched off by <b>phosphorylation</b> (PDH kinase, activated by high acetyl CoA, NADH and ATP) and on by <b>dephosphorylation</b> (PDH phosphatase). In <b>PDH phosphatase deficiency</b> the complex stays phosphorylated and inactive, glucose ends as lactic acid, and <b>lactic acidosis</b> disrupts tissue function, especially in the <b>CNS</b>.' },
+        { k: 'p', x: '<mark>PDH is switched off by <b>phosphorylation</b> (PDH kinase, activated by high acetyl CoA, NADH and ATP) and on by <b>dephosphorylation</b> (PDH phosphatase).</mark> In <b>PDH phosphatase deficiency</b> the complex stays phosphorylated and inactive, glucose ends as lactic acid, and <b>lactic acidosis</b> disrupts tissue function, especially in the <b>CNS</b>.' },
       ],
     },
     {
@@ -143,7 +143,7 @@ export const biochemistryKrebs: Hb1Lesson = {
       title: 'An amphibolic cycle and anaplerotic reactions',
       kicker: 'Breaking down and building up',
       blocks: [
-        { k: 'p', x: 'The cycle is <b>amphibolic</b>: it serves both <b>catabolism</b> (oxidising fuel) and <b>anabolism</b> (supplying building blocks).' },
+        { k: 'p', x: '<mark>The cycle is <b>amphibolic</b>: it serves both <b>catabolism</b> (oxidising fuel) and <b>anabolism</b> (supplying building blocks).</mark>' },
         { k: 'table', head: ['Intermediate', 'Drawn off to make'], rows: [
           { c: ['Citrate', 'Fatty acids and cholesterol (exported as citrate, split to acetyl CoA)'] },
           { c: ['α-Ketoglutarate', '<b>Glutamate</b> (and other amino acids by transamination)'] },

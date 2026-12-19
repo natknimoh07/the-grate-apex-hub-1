@@ -24,7 +24,7 @@ export const cellstructMembrane: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'The <b>plasma membrane</b> separates the cell from its surroundings: a <b>phospholipid bilayer</b> with associated lipids and proteins. Every organelle has its own <b>biomembrane</b> of the same basic bilayer, with its own set of proteins. Biomembranes always form <b>closed</b> compartments (a lumen inside) and control movement in and out. The <b>cytoplasm</b> is everything outside the nucleus; the <b>cytosol</b> is its watery part outside all organelles.' },
         ostxMicro('m03-04-eukplasmem.jpg', 900, 494, 'The plasma membrane: a phospholipid bilayer with cholesterol, embedded and attached proteins, and glycoproteins and glycolipids facing outward.', 'Sugars are only on the outer (extracellular) face.'),
-        { k: 'term', name: 'Fluid mosaic model', def: 'A membrane is a <b>fluid</b> lipid bilayer in which a <b>mosaic</b> of different proteins is embedded or attached, moving within it.' },
+        { k: 'term', name: 'Fluid mosaic model', def: '<mark>A membrane is a <b>fluid</b> lipid bilayer in which a <b>mosaic</b> of different proteins is embedded or attached, moving within it.</mark>' },
         { k: 'table', head: ['Component', 'Facts'], rows: [
           { c: ['<b>Phospholipids</b> (~75% of membrane lipid)', 'The most abundant lipid. <b>Amphipathic</b>: a <b>hydrophilic</b> phosphate head and two <b>hydrophobic</b> fatty acid tails. In phosphoglycerides, two OH groups of <b>glycerol</b> are esterified to fatty acids and the third to <b>phosphate</b>. Heads face water on both sides; tails meet in the middle'] },
           { c: ['<b>Cholesterol</b>', 'A steroid between the phospholipids of animal membranes; buffers fluidity (below)'] },
@@ -64,7 +64,7 @@ export const cellstructMembrane: Hb1Lesson = {
           '<b>Macromolecules</b> cannot cross; they use <b>vesicular transport</b> (endocytosis, exocytosis).',
         ] }] },
         ostxMicro('m03-04-endocytos.jpg', 900, 462, 'Vesicular transport into the cell: (a) phagocytosis of large particles, (b) pinocytosis of fluid, (c) receptor-mediated endocytosis of a specific ligand.', 'Each pinches off a piece of membrane as a vesicle.'),
-        { k: 'p', x: '<b>Gradients</b>: the membrane keeps a <b>concentration gradient</b> (more O<sub>2</sub> and Na<sup>+</sup> outside; more CO<sub>2</sub> and K<sup>+</sup> inside) and an <b>electrical gradient</b> (the <b>membrane potential</b>). Substances move down their concentration gradient and towards the oppositely charged side; for ions the two combine as an <b>electrochemical gradient</b>.' },
+        { k: 'p', x: '<mark><b>Gradients</b>: the membrane keeps a <b>concentration gradient</b> (more O<sub>2</sub> and Na<sup>+</sup> outside; more CO<sub>2</sub> and K<sup>+</sup> inside) and an <b>electrical gradient</b> (the <b>membrane potential</b>).</mark> Substances move down their concentration gradient and towards the oppositely charged side; for ions the two combine as an <b>electrochemical gradient</b>.' },
       ],
     },
     {
@@ -96,7 +96,7 @@ export const cellstructMembrane: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'Under centrifugal force, a particle’s rate of sedimentation depends on its <b>size, density and shape</b>. The <b>pellet</b> is what settles at the bottom; the <b>supernatant</b> is the liquid above.' },
         { k: 'h', x: 'Differential centrifugation (by size)', l: 3 },
-        { k: 'p', x: 'The homogenate is spun repeatedly at <b>increasing g-force and time</b>; after each spin the supernatant is poured off and spun faster, so <b>successively smaller</b> parts pellet. Larger particles sediment faster.' },
+        { k: 'p', x: '<mark>The homogenate is spun repeatedly at <b>increasing g-force and time</b>; after each spin the supernatant is poured off and spun faster, so <b>successively smaller</b> parts pellet.</mark> Larger particles sediment faster.' },
         { k: 'table', head: ['Spin', 'Pellet'], rows: [
           { c: ['<b>1000 × g, 10 min</b>', '<b>Unbroken cells and nuclei</b>'] },
           { c: ['<b>10 000 × g, 20 min</b>', '<b>Mitochondria, lysosomes, microbodies</b> (peroxisomes)'] },
@@ -120,7 +120,7 @@ export const cellstructMembrane: Hb1Lesson = {
       kicker: 'Spectrophotometry, autoradiography, chromatography',
       blocks: [
         { k: 'h', x: 'Spectrophotometry', l: 3 },
-        { k: 'p', x: 'A spectrophotometer = a <b>spectrometer</b> (gives light of a chosen wavelength) + a <b>photometer</b> (measures its intensity), with the sample in a <b>cuvette</b> between them; the signal goes to a display (galvanometer). If a colour is linked to concentration, <b>light absorbed at the right wavelength measures concentration</b>. Haemoglobin looks red because it absorbs <b>blue and green</b> strongly; the absorbance of blue-green light is proportional to haemoglobin concentration. Colorimeters work the same way.' },
+        { k: 'p', x: '<mark>A spectrophotometer = a <b>spectrometer</b> (gives light of a chosen wavelength) + a <b>photometer</b> (measures its intensity), with the sample in a <b>cuvette</b> between them; the signal goes to a display (galvanometer).</mark> If a colour is linked to concentration, <b>light absorbed at the right wavelength measures concentration</b>. Haemoglobin looks red because it absorbs <b>blue and green</b> strongly; the absorbance of blue-green light is proportional to haemoglobin concentration. Colorimeters work the same way.' },
         { k: 'h', x: 'Autoradiography', l: 3 },
         { k: 'p', x: 'Shows <b>where a radioactive label is</b> in a tissue, cell, organelle or molecule; very sensitive, and quantitative with a densitometer. Common isotopes: <b>³H (tritium), ¹⁴C, ³²P, ⁴⁵Ca, ³⁵S</b>. E.g. incubate tissue with radioactive <b>amino acids</b> to find sites of <b>protein synthesis</b>.' },
         { k: 'step', n: '1', title: 'Label', blocks: [{ k: 'p', x: 'Incubate the tissue with the radioactive precursor; it is built into cell parts. Section it.' }] },

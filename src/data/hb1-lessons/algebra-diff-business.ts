@@ -20,7 +20,7 @@ export const algebraDiffBusiness: Hb1Lesson = {
       title: 'The business functions',
       kicker: 'What one more unit changes',
       blocks: [
-        { k: 'p', x: '<b>Marginal analysis</b> studies how much a dependent quantity (cost, revenue, profit) changes when an independent one (units produced, price) changes by a small amount, usually <b>one unit</b>. That change is the derivative.' },
+        { k: 'p', x: '<mark><b>Marginal analysis</b> studies how much a dependent quantity (cost, revenue, profit) changes when an independent one (units produced, price) changes by a small amount, usually <b>one unit</b>.</mark> That change is the derivative.' },
         { k: 'table', head: ['Function', 'Formula', 'Meaning'], rows: [
           { c: ['Price–demand P(x)', 'given', 'The price at which exactly x units are bought'] },
           { c: ['Cost C(x)', 'ax + b (or a polynomial)', '<b>Total cost = variable cost + fixed cost</b>; b is the fixed cost'] },

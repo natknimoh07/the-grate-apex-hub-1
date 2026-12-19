@@ -22,7 +22,7 @@ export const biochemistryPracUrinalysis: Hb1Lesson = {
       title: 'Body fluids and urine',
       kicker: 'What urine is made of',
       blocks: [
-        { k: 'p', x: '<b>Body fluids (biofluids)</b> lie inside and outside cells; the adult body is about <b>50–60% water</b>. They contain electrolytes, metabolites and proteins in amounts that depend on where they are, and they are essential for physiology and homeostasis. Examples: amniotic fluid, aqueous humour, breast milk, bile, CSF, plasma, saliva, pericardial, peritoneal and pleural fluid, semen, synovial fluid, sweat, tears and <b>urine</b>.' },
+        { k: 'p', x: '<mark><b>Body fluids (biofluids)</b> lie inside and outside cells; the adult body is about <b>50–60% water</b>.</mark> They contain electrolytes, metabolites and proteins in amounts that depend on where they are, and they are essential for physiology and homeostasis. Examples: amniotic fluid, aqueous humour, breast milk, bile, CSF, plasma, saliva, pericardial, peritoneal and pleural fluid, semen, synovial fluid, sweat, tears and <b>urine</b>.' },
         { k: 'p', x: '<b>Urine</b> is a waste product of metabolism formed by the kidneys; a healthy adult makes about <b>1.4 L a day</b>, depending on health. It is <b>95% water and 5% solutes</b> (mainly urea, then chloride, sodium, potassium, creatinine and others), and its make-up varies with <b>diet, physical activity, metabolism, medicines and disease</b>.' },
         { k: 'p', x: '<b>Urinalysis</b> is the complete examination of urine, used to <b>screen</b> general health, <b>diagnose</b> disease, <b>monitor</b> disease progress, and monitor how well treatment works or its complications. It has three parts: <b>physical</b>, <b>chemical</b> and <b>microscopic</b> examination.' },
         { k: 'table', head: ['Sample type', 'Use'], rows: [
@@ -57,7 +57,7 @@ export const biochemistryPracUrinalysis: Hb1Lesson = {
       title: 'Chemical examination: the dipstick',
       kicker: 'Ten pads, ten chemical reactions',
       blocks: [
-        { k: 'p', x: 'Chemical changes can show disease <b>early</b>. Dipping the strip starts a reaction on each pad; after the stated time, each colour is compared with the <b>reference chart</b>.' },
+        { k: 'p', x: 'Chemical changes can show disease <b>early</b>. <mark>Dipping the strip starts a reaction on each pad; after the stated time, each colour is compared with the <b>reference chart</b>.</mark>' },
         { k: 'table', head: ['Pad', 'Principle', 'Meaning and limits'], rows: [
           { c: ['<b>pH</b> (5–8.5)', 'Double indicator: <b>methyl red + bromothymol blue</b> (orange → yellow → green)', 'Shows the kidney’s ability to keep plasma pH normal; adult urine is pH <b>5–8</b>. A high-protein diet makes it more acidic; heavy bacterial growth makes it alkaline (urea → ammonia). Test <b>fresh</b> urine and read quickly'] },
           { c: ['<b>Specific gravity</b> (1.000–1.030)', 'Reflects solutes from small ions to proteins', '<b>1.005–1.030</b> on a random sample is normal if kidney function is normal'] },
@@ -82,7 +82,7 @@ export const biochemistryPracUrinalysis: Hb1Lesson = {
         { k: 'step', n: '1', title: 'Record the sample', blocks: [{ k: 'p', x: 'Note the kind of urine sample.' }] },
         { k: 'step', n: '2', title: 'Physical examination', blocks: [{ k: 'p', x: 'Record clarity, colour and odour.' }] },
         { k: 'step', n: '3', title: 'Dipstick', blocks: [{ k: 'p', x: 'Dip the strip in the urine; run it along the rim of the container as you withdraw it to drain excess urine; hold it beside the container and compare each pad with the chart at the time the maker states; write down the results.' }] },
-        { k: 'p', x: 'The <b>report</b> has five parts: <b>title, aim, procedure, results</b> and <b>clinical significance</b>.' },
+        { k: 'p', x: '<mark>The <b>report</b> has five parts: <b>title, aim, procedure, results</b> and <b>clinical significance</b>.</mark>' },
       ],
     },
   ],

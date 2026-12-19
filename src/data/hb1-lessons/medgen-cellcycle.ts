@@ -29,7 +29,7 @@ export const medgenCellCycle: Hb1Lesson = {
           { c: ['<b>M</b>', '<b>Mitosis</b> (prophase, prometaphase, metaphase, anaphase, telophase) then <b>cytokinesis</b>'] },
           { c: ['<b>G0</b>', 'A resting state entered from G1; cells <b>can re-enter G1</b> when stimulated. Neurons and cardiac muscle stay permanently (mammalian <b>nerve cells</b> have the longest interphase). Cancer cells escape G0 and keep cycling'] },
         ] },
-        { k: 'p', x: 'Division is needed for <b>growth, repair and regeneration</b> (wound healing) and asexual reproduction. Of roughly 22 000 human genes, about <b>600</b> act directly in mitosis.' },
+        { k: 'p', x: '<mark>Division is needed for <b>growth, repair and regeneration</b> (wound healing) and asexual reproduction.</mark> Of roughly 22 000 human genes, about <b>600</b> act directly in mitosis.' },
       ],
     },
     {
@@ -37,7 +37,7 @@ export const medgenCellCycle: Hb1Lesson = {
       title: 'Controlling the cycle',
       kicker: 'Cyclins, MPF and checkpoints',
       blocks: [
-        { k: 'p', x: 'Progress is driven by <b>cyclin-dependent kinases (CDKs)</b>, active only when bound to <b>cyclins</b>, whose levels rise and fall. Cyclins were found in <b>sea urchin</b> embryos; the machinery was worked out in <b>yeasts</b> (fission yeast <i>S. pombe</i>, budding yeast). Different cyclins peak in G1, G1/S, S and M, so cyclins accumulate across all of interphase.' },
+        { k: 'p', x: '<mark>Progress is driven by <b>cyclin-dependent kinases (CDKs)</b>, active only when bound to <b>cyclins</b>, whose levels rise and fall.</mark> Cyclins were found in <b>sea urchin</b> embryos; the machinery was worked out in <b>yeasts</b> (fission yeast <i>S. pombe</i>, budding yeast). Different cyclins peak in G1, G1/S, S and M, so cyclins accumulate across all of interphase.' },
         ostxBio('figure-10-03-03-prev.jpg', 481, 900, 'A Cdk becomes active when it binds its cyclin and is correctly phosphorylated; it then phosphorylates target proteins.', 'Cyclin levels set when each Cdk works.'),
         { k: 'box', title: 'MPF (maturation/M-phase promoting factor)', tone: 'formula', blocks: [{ k: 'ul', items: [
           'MPF = <b>cyclin B + Cdc2 (CDK1)</b>, also called M-CDK.',
@@ -59,7 +59,7 @@ export const medgenCellCycle: Hb1Lesson = {
           { c: ['<b>ATM</b>', 'Kinase sensing <b>double-strand breaks</b>; a tumour suppressor that enforces arrest (e.g. stops centriole separation)'] },
           { c: ['<b>EGF</b>', 'Small single-chain growth factor; binds receptor tyrosine kinases and pushes cells through G1'] },
         ] },
-        { k: 'p', x: 'Clinical note: mature red cells have no nucleus and do not divide; a circulating nucleated or dividing red cell can signal a red-cell malignancy or dysplasia.' },
+        { k: 'p', x: 'Clinical note: mature red cells have no nucleus and do <i>not</i> divide; a circulating nucleated or dividing red cell can signal a red-cell malignancy or dysplasia.' },
       ],
     },
     {
@@ -88,7 +88,7 @@ export const medgenCellCycle: Hb1Lesson = {
       kicker: 'One replication, two divisions',
       blocks: [
         ostxBio('figure-11-01-05.jpg', 642, 900, 'Meiosis in a cell with 2n = 4: meiosis I separates homologues, meiosis II separates sister chromatids, giving four haploid cells.', 'DNA is copied only once, before meiosis I.'),
-        { k: 'p', x: 'Meiosis makes <b>haploid</b> gametes or spores from a diploid germ cell: <b>one round of DNA replication followed by two divisions</b> (not two replications).' },
+        { k: 'p', x: '<mark>Meiosis makes <b>haploid</b> gametes or spores from a diploid germ cell: <b>one round of DNA replication followed by two divisions</b> (not two replications).</mark>' },
         { k: 'table', head: ['Prophase I stage', 'Events'], rows: [
           { c: ['<b>Leptotene</b>', 'Chromosomes begin condensing: long thin threads'] },
           { c: ['<b>Zygotene</b>', '<b>Synapsis</b> of homologues by the <b>synaptonemal complex</b>, forming <b>bivalents</b> (tetrads: four chromatids). Each pair is one paternal + one maternal chromosome (<b>Montgomery, 1901</b>)'] },
@@ -128,7 +128,7 @@ export const medgenCellCycle: Hb1Lesson = {
           { c: ['Meiosis II', '→ 4 equal <b>spermatids</b> → sperm (spermiogenesis)', 'Arrests at <b>metaphase II</b>; completed only at <b>fertilisation</b>: ovum + <b>second polar body</b>'] },
           { c: ['Result', '<b>4 functional</b> gametes', '<b>1 egg</b> + up to 3 polar bodies'] },
         ] },
-        { k: 'p', x: 'The unequal divisions give the egg nearly all the cytoplasm (mitochondria, mRNAs, nutrients) for early development; sperm are built for <b>numbers and motility</b>.' },
+        { k: 'p', x: '<mark>The unequal divisions give the egg nearly all the cytoplasm (mitochondria, mRNAs, nutrients) for early development; sperm are built for <b>numbers and motility</b>.</mark>' },
         ostxBio('figure-11-01-06.jpg', 900, 831, 'Mitosis and meiosis compared: both follow one DNA replication, but meiosis has two divisions and gives four haploid cells.', 'Mitotic products are identical; meiotic products differ.'),
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'G1 → S → G2 → M; interphase ~90%; G0 can re-enter G1; neurons stay in G0.',

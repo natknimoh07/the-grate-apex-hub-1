@@ -21,7 +21,7 @@ export const algebraFunctions: Hb1Lesson = {
       title: 'Functions, domain and range',
       kicker: 'One input, exactly one output',
       blocks: [
-        { k: 'term', name: 'Function f : X → Y', def: 'A rule that assigns to each element x of a set X <b>one and only one</b> element f(x) of a set Y. X is the <b>domain</b>, Y the <b>co-domain</b>, f(x) the <b>image</b> of x. A function can also be seen as a set of ordered pairs {(a, b) : a ∈ A, b ∈ B}.' },
+        { k: 'term', name: 'Function f : X → Y', def: 'A rule that assigns to each element x of a set X <b>one and only one</b> element f(x) of a set Y. <mark>X is the <b>domain</b>, Y the <b>co-domain</b>, f(x) the <b>image</b> of x.</mark> A function can also be seen as a set of ordered pairs {(a, b) : a ∈ A, b ∈ B}.' },
         { k: 'p', x: 'Some elements of Y may be nobody’s image. The <b>range</b> is the set of all images; it is a <b>subset of the co-domain</b> (equal to it only if every element of Y is an image).' },
         { k: 'step', n: '1', title: 'Slide examples, worked', blocks: [{ k: 'ul', items: [
           'f(x) = 2x + 3: f(0) = <b>3</b>, f(1) = <b>5</b>, f(−3) = <b>−3</b>, f(a) = <b>2a + 3</b>.',
@@ -46,7 +46,7 @@ export const algebraFunctions: Hb1Lesson = {
       kicker: 'Where f(x) is heading',
       blocks: [
         { k: 'p', x: 'Both branches of calculus (differential and integral) rest on the <b>limit</b>. “x → a” describes f(x) for x <b>close to</b> a. For f(x) = 2x + 3, x = 1.9, 1.99, 1.999 give 6.8, 6.98, 6.998 (rising towards 7) and x = 2.1, 2.01, 2.001 give 7.2, 7.02, 7.002 (falling towards 7). So <b>lim<sub>x→2</sub> (2x + 3) = 7</b>: “as x tends to 2, f(x) tends to 7”.' },
-        { k: 'p', x: '<b>One-sided limits</b>: lim<sub>x→a⁻</sub> f(x) approaches from the left, lim<sub>x→a⁺</sub> f(x) from the right. <b>lim<sub>x→a</sub> f(x) = L exactly when both one-sided limits equal L</b>. If they differ, the limit does not exist. The limit does not depend on whether f(a) is defined, nor on its value.' },
+        { k: 'p', x: '<mark><b>One-sided limits</b>: lim<sub>x→a⁻</sub> f(x) approaches from the left, lim<sub>x→a⁺</sub> f(x) from the right.</mark> <b>lim<sub>x→a</sub> f(x) = L exactly when both one-sided limits equal L</b>. If they differ, the limit does not exist. The limit does not depend on whether f(a) is defined, nor on its value.' },
         { k: 'table', head: ['Limit theorem (a, c, n real)', 'Statement'], rows: [
           { c: ['1, 2', 'lim c = c; lim x = a'] },
           { c: ['3', 'lim c f(x) = c lim f(x)'] },
@@ -86,7 +86,7 @@ export const algebraFunctions: Hb1Lesson = {
       title: 'Infinite limits and limits at infinity',
       kicker: 'Blowing up, and the long run',
       blocks: [
-        { k: 'p', x: 'As x → 0, xⁿ → 0, so <b>1/xⁿ grows without bound</b>: 1/x² is 100 at x = ±0.1 and 1 000 000 at x = ±0.001. The values approach no number, so the limit does not exist; we write lim<sub>x→0</sub> 1/x² = ∞ to say <b>how</b> it fails. ∞ is not a number.' },
+        { k: 'p', x: '<mark>As x → 0, xⁿ → 0, so <b>1/xⁿ grows without bound</b>: 1/x² is 100 at x = ±0.1 and 1 000 000 at x = ±0.001.</mark> The values approach no number, so the limit does <i>not</i> exist; we write lim<sub>x→0</sub> 1/x² = ∞ to say <b>how</b> it fails. ∞ is not a number.' },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The 1/x² table lists a value 1 000 000 under x = 0; f(0) is <b>undefined</b> (division by zero). The value belongs to x = ±0.001.' }] },
         { k: 'box', title: 'At infinity', tone: 'formula', blocks: [{ k: 'ul', items: [
           'lim<sub>x→∞</sub> 1/xⁿ = 0 for n &gt; 0; lim<sub>x→∞</sub> xⁿ does not exist (grows without bound).',
@@ -100,7 +100,7 @@ export const algebraFunctions: Hb1Lesson = {
       title: 'Trigonometric limits',
       kicker: 'sin x / x → 1 (x in radians)',
       blocks: [
-        { k: 'p', x: 'For x in <b>radians</b>, sin x/x is 0.84 at x = 1, 0.96 at 0.5, 0.998 at 0.1 and 0.99998 at 0.01: <b>lim<sub>x→0</sub> sin x/x = 1</b>. Also lim cos x = 1, lim sin x = 0, lim tan x = 0 and lim tan x/x = 1 as x → 0.' },
+        { k: 'p', x: '<mark>For x in <b>radians</b>, sin x/x is 0.84 at x = 1, 0.96 at 0.5, 0.998 at 0.1 and 0.99998 at 0.01: <b>lim<sub>x→0</sub> sin x/x = 1</b>.</mark> Also lim cos x = 1, lim sin x = 0, lim tan x = 0 and lim tan x/x = 1 as x → 0.' },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'Item 5 in the list reads “lim cos x/x = 0”. As printed that is false (cos x/x blows up near 0). The standard result is <b>lim<sub>x→0</sub> (1 − cos x)/x = 0</b>, which is probably what was meant.' }] },
         { k: 'step', n: '6', title: 'Every example, worked', blocks: [{ k: 'ul', items: [
           'tan x/x = (sin x/x)(1/cos x) → 1 × 1 = <b>1</b>.',
@@ -116,7 +116,7 @@ export const algebraFunctions: Hb1Lesson = {
       title: 'Calculus and continuity',
       kicker: 'No holes, gaps or jumps',
       blocks: [
-        { k: 'p', x: '<b>Calculus</b> is the mathematics of <b>change</b>: <b>differential</b> calculus studies rates of change and slopes of curves; <b>integral</b> calculus studies accumulation and areas under curves. The <b>fundamental theorem</b>: if f is continuous on (a, b) and F′ = f there, then ∫ₐᵇ f(x) dx = F(b) − F(a), and d/dx ∫ₐˣ f(t) dt = f(x). Differentiation and integration <b>undo</b> each other.' },
+        { k: 'p', x: '<mark><b>Calculus</b> is the mathematics of <b>change</b>: <b>differential</b> calculus studies rates of change and slopes of curves; <b>integral</b> calculus studies accumulation and areas under curves.</mark> The <b>fundamental theorem</b>: if f is continuous on (a, b) and F′ = f there, then ∫ₐᵇ f(x) dx = F(b) − F(a), and d/dx ∫ₐˣ f(t) dt = f(x). Differentiation and integration <b>undo</b> each other.' },
         { k: 'term', name: 'Continuity at x = a', def: 'f is continuous at a if <b>(1) f(a) is defined, (2) lim<sub>x→a</sub> f(x) exists, and (3) f(a) = lim<sub>x→a</sub> f(x)</b>: the graph can be drawn through a without lifting the pencil. A hole, gap or jump makes it discontinuous. Continuous on (a, b) means continuous at every point of it.' },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The third condition is printed “f(a) = lim f(a)”; it should be <b>f(a) = lim<sub>x→a</sub> f(x)</b>.' }] },
         { k: 'table', head: ['Function', 'Continuous'], rows: [

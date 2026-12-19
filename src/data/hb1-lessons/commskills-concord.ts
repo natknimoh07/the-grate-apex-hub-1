@@ -22,7 +22,7 @@ export const commskillsConcord: Hb1Lesson = {
       title: 'What concord is',
       kicker: '“Can two walk together, except they agree?”',
       blocks: [
-        { k: 'term', name: 'Concord', def: '<b>Agreement</b> between two related units of a sentence in <b>number</b> (singular/plural), <b>person</b> (1st, 2nd, 3rd) and <b>gender</b> (masculine, feminine, neuter). As Amos 3:3 puts it, two cannot walk together unless they agree.' },
+        { k: 'term', name: 'Concord', def: '<mark><b>Agreement</b> between two related units of a sentence in <b>number</b> (singular/plural), <b>person</b> (1st, 2nd, 3rd) and <b>gender</b> (masculine, feminine, neuter).</mark> As Amos 3:3 puts it, two cannot walk together unless they agree.' },
         { k: 'p', x: 'Gender example: “The <b>headmaster</b>, who knew what must be done…, asked the PTA to rally behind <b>him</b>”: the noun and its pronoun agree in gender.' },
         { k: 'table', head: ['Sentence (correction)', 'Type of concord'], rows: [
           { c: ['One of the <b>alumnae</b> told the students that <b>she</b> would support them.', 'Noun–pronoun (gender)'] },
@@ -59,7 +59,7 @@ export const commskillsConcord: Hb1Lesson = {
           { c: ['Statistics <b>show</b> that divorce is common.', 'Plural', 'Pieces of data'] },
           { c: ['Politics <b>is</b> a dirty game / The politics in Ghana and Nigeria <b>are</b> different.', 'Singular / plural', 'Activity in general / two sets of practices'] },
         ] },
-        { k: 'p', x: '<b>Plural in form</b>: news, statistics, physics, ethics, economics, mathematics, politics, mechanics, electronics, aerodynamics, thermodynamics, aesthetics, acoustics, athletics, aerobics, calisthenics, pragmatics, tactics; diseases measles, mumps, rickets; billiards, molasses, tidings, whereabouts, barracks, gallows, series. <b>News, measles, mumps</b> and <b>mathematics</b> are almost always singular (“The news <b>is</b> bad”; “Measles <b>is</b> infectious”). <b>Zero-plural</b> nouns look the same in both numbers: sheep, salmon, grouse, aircraft, species, series (“This species <b>is</b>… / These species <b>are</b>…”). <i>Information</i> and <i>furniture</i> are better described as <b>non-count</b>: always singular (“The information <b>is</b> useful”).' },
+        { k: 'p', x: '<b>Plural in form</b>: news, statistics, physics, ethics, economics, mathematics, politics, mechanics, electronics, aerodynamics, thermodynamics, aesthetics, acoustics, athletics, aerobics, calisthenics, pragmatics, tactics; diseases measles, mumps, rickets; billiards, molasses, tidings, whereabouts, barracks, gallows, series. <mark><b>News, measles, mumps</b> and <b>mathematics</b> are almost always singular (“The news <b>is</b> bad”; “Measles <b>is</b> infectious”).</mark> <b>Zero-plural</b> nouns look the same in both numbers: sheep, salmon, grouse, aircraft, species, series (“This species <b>is</b>… / These species <b>are</b>…”). <i>Information</i> and <i>furniture</i> are better described as <b>non-count</b>: always singular (“The information <b>is</b> useful”).' },
         { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The original notes say these nouns are “often said to always take singular verbs” but that context decides. That is right for <i>statistics, politics, economics, acoustics, tactics</i>; for <i>news, measles, mumps, calculus</i> a plural verb is wrong in modern English.' }] },
       ],
     },
@@ -76,7 +76,7 @@ export const commskillsConcord: Hb1Lesson = {
           'Only the <b>subject</b> affects the verb; objects and phrases in between do not.',
         ] },
         { k: 'box', title: 'The two rules', tone: 'formula', blocks: [{ k: 'p', x: '<b>SS : SV</b>, a singular subject takes a singular verb: “The doctor <b>acts</b> professionally.” <b>PS : PV</b>, a plural subject takes a plural verb: “Serious students <b>admire</b> disciplined teachers.”' }] },
-        { k: 'p', x: 'Subjects can be noun phrases (The students are brilliant), pronouns (They understand <i>summum bonum</i>), <b>nominal adjectives</b> (The rich <b>are</b>… = rich people, plural) and <b>nominal clauses</b> (What he said <b>is</b> true: singular).' },
+        { k: 'p', x: '<mark>Subjects can be noun phrases (The students are brilliant), pronouns (They understand <i>summum bonum</i>), <b>nominal adjectives</b> (The rich <b>are</b>… = rich people, plural) and <b>nominal clauses</b> (What he said <b>is</b> true: singular).</mark>' },
         { k: 'p', x: '<b>The opposite s.</b> On a <b>noun</b>, -s marks <b>plural</b> (books); on a <b>verb</b>, -s marks <b>singular</b> (prays, sings, counsels). So a correct present-tense pair has exactly <b>one</b> s: “The student visit<b>s</b>” or “The student<b>s</b> visit”. Two s’s (“The students visits”) or none (“The student visit”) is a disagreement.' },
         { k: 'box', title: '“God bless you” or “God blesses you”?', tone: 'gold', blocks: [{ k: 'p', x: '“God bless you” is not a statement but a <b>wish</b> (the subjunctive, = may God bless you), so it uses the bare verb. As a plain statement of fact, a singular subject needs the -s: “God blesses those who…”. Other fixed subjunctives: “Long live the Republic”, “Heaven help us”, and the mandative subjunctive “The doctor insists that he <b>rest</b>.”' }] },
         { k: 'p', x: '<b>Causes of concord errors</b>: ignorance of the rules; over-generalising a rule (missing its exceptions); forgetfulness when many words separate subject and verb; confusing grammatical and pragmatic number; incomplete application and carelessness; not knowing irregular forms (phenomenon/phenomena). <b>The cure</b>: find the subject and verb, ignore every word in between, match the verb to the subject.' },
@@ -87,7 +87,7 @@ export const commskillsConcord: Hb1Lesson = {
       title: 'Joined subjects',
       kicker: 'and, either…or, as well as',
       blocks: [
-        { k: 'p', x: 'Two subjects joined by <b>and</b> are normally plural (Kofi and Ama <b>are</b> here). But when the joined words make <b>one unit</b>, the verb is singular:' },
+        { k: 'p', x: '<mark>Two subjects joined by <b>and</b> are normally plural (Kofi and Ama <b>are</b> here).</mark> But when the joined words make <b>one unit</b>, the verb is singular:' },
         { k: 'table', head: ['Singular “and” subject', 'Example'], rows: [
           { c: ['One <b>dish</b>', 'Rice and soup with elephant meat <b>is</b> delicious.'] },
           { c: ['The <b>name</b> of one entity', 'Heaven and Haven Company Limited <b>deals</b> in building materials.'] },
@@ -109,7 +109,7 @@ export const commskillsConcord: Hb1Lesson = {
       blocks: [
         { k: 'p', x: '<b>Relative clauses</b> (introduced by who, which, that, whom, whose). Steps: find the clause → the relative pronoun → its <b>antecedent</b> → the antecedent’s number → the pronoun takes the same number → the verb matches. <b>SSS</b>: singular antecedent, pronoun, verb. <b>PPP</b>: all plural.' },
         { k: 'box', title: 'One of the … who …', tone: 'formula', blocks: [{ k: 'p', x: '“<b>One</b> of the <b>students</b> who <b>read</b> IT <b>is</b> here.” The antecedent of <i>who</i> is <b>students</b> (plural), so <i>read</i>; the main subject is <b>One</b> (singular), so <i>is</i>. Exception: “the <b>only</b> one of the students who <b>reads</b> IT” (antecedent = the one).' }] },
-        { k: 'p', x: '<b>Complex subjects</b>: (D) + (Pm1) + <b>H</b> + (Pm2) = determiner, pre-modifiers, <b>headword</b>, post-modifiers. Only the headword decides the verb. “The newly elected first female <b>Vice Chancellor</b> of KNUST, who is a Professor in pharmaceutical sciences, <b>relates</b> well with all manner of people.” Steps: find the subject phrase → its headword → the headword’s number → the verb. A simple subject is one word (Mathematics is…); a complex one has more (The <b>students</b> from Togo <b>are</b> friendly).' },
+        { k: 'p', x: '<mark><b>Complex subjects</b>: (D) + (Pm1) + <b>H</b> + (Pm2) = determiner, pre-modifiers, <b>headword</b>, post-modifiers.</mark> Only the headword decides the verb. “The newly elected first female <b>Vice Chancellor</b> of KNUST, who is a Professor in pharmaceutical sciences, <b>relates</b> well with all manner of people.” Steps: find the subject phrase → its headword → the headword’s number → the verb. A simple subject is one word (Mathematics is…); a complex one has more (The <b>students</b> from Togo <b>are</b> friendly).' },
         { k: 'table', head: ['Special subject', 'Verb', 'Example'], rows: [
           { c: ['<b>A number of</b> (= several)', 'Plural', 'A number of the students <b>know</b> their rights,'] },
           { c: ['<b>The number of</b> (headword = number)', 'Singular', '…but the number of those who do not <b>is</b> alarming.'] },

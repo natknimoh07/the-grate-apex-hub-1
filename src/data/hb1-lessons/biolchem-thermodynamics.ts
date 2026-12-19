@@ -23,7 +23,7 @@ export const biolchemThermodynamics: Hb1Lesson = {
       kicker: 'The universe = system + surroundings',
       blocks: [
         { k: 'p', x: 'By the end of this lecture you should be able to explain the <b>rate and order</b> of a reaction, the <b>laws of thermodynamics and free energy</b>, and what makes <b>ATP a high-energy compound</b>.' },
-        { k: 'p', x: '<b>Thermodynamics</b> deals with how energy is <b>transformed</b> and whether a reaction is <b>spontaneous</b> (will happen by itself). Applied to living things it is called <b>bioenergetics</b>. Every energy change happens in a “<b>universe</b>” made of the <b>system</b> (the matter we are studying, e.g. the reactions in a cell) and its <b>surroundings</b> (everything else).' },
+        { k: 'p', x: '<mark><b>Thermodynamics</b> deals with how energy is <b>transformed</b> and whether a reaction is <b>spontaneous</b> (will happen by itself).</mark> Applied to living things it is called <b>bioenergetics</b>. Every energy change happens in a “<b>universe</b>” made of the <b>system</b> (the matter we are studying, e.g. the reactions in a cell) and its <b>surroundings</b> (everything else).' },
         { k: 'table', head: ['Type of system', 'What crosses the boundary', 'Slide example'], rows: [
           { c: ['<b>Open</b>', '<b>Matter and energy</b>', 'An uncovered beaker of hot water (steam leaves, heat leaves)'] },
           { c: ['<b>Closed</b>', '<b>Energy only</b>', 'Cold water in a corked bottle from the fridge (it warms up, but no water escapes)'] },
@@ -51,7 +51,7 @@ export const biolchemThermodynamics: Hb1Lesson = {
       title: 'The first law and enthalpy',
       kicker: 'Energy is conserved',
       blocks: [
-        { k: 'p', x: 'The <b>first law</b>, the <b>law of conservation of energy</b>: energy can be <b>neither created nor destroyed</b>, only changed from one form to another. So the <b>total energy of the universe stays constant</b>. Cells cannot make energy; they can only convert it, e.g. the chemical energy of glucose into ATP, heat and work.' },
+        { k: 'p', x: '<mark>The <b>first law</b>, the <b>law of conservation of energy</b>: energy can be <b>neither created nor destroyed</b>, only changed from one form to another.</mark> So the <b>total energy of the universe stays constant</b>. Cells cannot make energy; they can only convert it, e.g. the chemical energy of glucose into ATP, heat and work.' },
         { k: 'box', title: 'The first law as an equation', tone: 'formula', blocks: [{ k: 'ul', items: [
           '<b>ΔU = Q − W</b>, or <b>Q = ΔU + W</b>',
           'ΔU = change in <b>internal energy</b>; Q = <b>heat supplied</b> to the system; W = <b>work</b> done by or on the system.',
@@ -86,7 +86,7 @@ export const biolchemThermodynamics: Hb1Lesson = {
           { c: ['<b>Physical state</b>', 'Solids are the most rigid; particles in liquids and especially gases move freely', 'Entropy increases: <b>solid &lt; liquid &lt; gas</b>; gases have the highest'] },
         ] },
         { k: 'h', x: 'Standard molar entropy', l: 3 },
-        { k: 'p', x: 'The <b>standard molar entropy</b> (S°) is the entropy of <b>one mole</b> of a pure substance at <b>298 K (25 °C)</b> and <b>101.3 kPa</b>. For a reaction A → B: <b>ΔS° = S°<sub>products</sub> − S°<sub>reactants</sub></b>. Entropy is an <b>extensive</b> property, so each standard entropy is <b>multiplied by its coefficient</b> in the balanced equation.' },
+        { k: 'p', x: '<mark>The <b>standard molar entropy</b> (S°) is the entropy of <b>one mole</b> of a pure substance at <b>298 K (25 °C)</b> and <b>101.3 kPa</b>.</mark> For a reaction A → B: <b>ΔS° = S°<sub>products</sub> − S°<sub>reactants</sub></b>. Entropy is an <b>extensive</b> property, so each standard entropy is <b>multiplied by its coefficient</b> in the balanced equation.' },
         { k: 'box', title: 'Worked example', tone: 'formula', blocks: [{ k: 'ul', items: [
           'N<sub>2</sub>O<sub>4</sub> → 2NO<sub>2</sub>; S° of N<sub>2</sub>O<sub>4</sub> = 200 J K<sup>−1</sup> mol<sup>−1</sup>, NO<sub>2</sub> = 300 J K<sup>−1</sup> mol<sup>−1</sup>.',
           'ΔS° = 2(300) − 200 = 600 − 200 = <b>+400 J K<sup>−1</sup> mol<sup>−1</sup></b>.',
@@ -99,7 +99,7 @@ export const biolchemThermodynamics: Hb1Lesson = {
       title: 'Gibbs free energy',
       kicker: 'Will the reaction go?',
       blocks: [
-        { k: 'p', x: '<b>Free energy (G)</b> is the energy cells use to stay alive: the energy <b>available to do work</b> at <b>constant temperature and pressure</b> (isothermal and isobaric conditions). Its change, <b>ΔG</b>, combines the heat change and the entropy change and tells us whether a reaction can happen by itself.' },
+        { k: 'p', x: '<mark><b>Free energy (G)</b> is the energy cells use to stay alive: the energy <b>available to do work</b> at <b>constant temperature and pressure</b> (isothermal and isobaric conditions).</mark> Its change, <b>ΔG</b>, combines the heat change and the entropy change and tells us whether a reaction can happen by itself.' },
         ostxBio('figure-06-03-03.jpg', 1000, 368, 'Exergonic and endergonic reactions: how free energy changes from reactants to products.', 'Exergonic: the products sit lower than the reactants (ΔG negative, energy released). Endergonic: they sit higher (ΔG positive, energy must be put in).'),
         { k: 'table', head: ['ΔG', 'Name', 'Meaning'], rows: [
           { c: ['<b>Negative</b>', '<b>Exergonic</b>', 'The forward reaction is <b>spontaneous</b> (thermodynamically feasible)'] },
@@ -131,7 +131,7 @@ export const biolchemThermodynamics: Hb1Lesson = {
       kicker: 'ATP links energy release to energy use',
       blocks: [
         { k: 'p', x: 'A <b>coupled reaction</b> links an <b>exergonic</b> reaction to an <b>endergonic</b> one: the free energy released by the first drives the second, which could not go on its own. Two features are typical: a <b>large negative ΔG</b> for the driving reaction, and a <b>common intermediate</b> shared by the two reactions. Because ΔG values add, the overall ΔG of the pair is negative.' },
-        { k: 'p', x: '<b>ATP</b> is the main link between exergonic and endergonic reactions: <b>ATP + H<sub>2</sub>O → ADP + P<sub>i</sub>, ΔG = −7.3 kcal/mol</b> (about −30.5 kJ/mol). Because its hydrolysis releases so much free energy, ATP is called an <b>energy-rich (high-energy) compound</b>; it has a high <b>phosphate group transfer potential</b>.' },
+        { k: 'p', x: '<mark><b>ATP</b> is the main link between exergonic and endergonic reactions: <b>ATP + H<sub>2</sub>O → ADP + P<sub>i</sub>, ΔG = −7.3 kcal/mol</b> (about −30.5 kJ/mol).</mark> Because its hydrolysis releases so much free energy, ATP is called an <b>energy-rich (high-energy) compound</b>; it has a high <b>phosphate group transfer potential</b>.' },
         ostxBio('figure-06-04-01.jpg', 469, 277, 'ATP: adenine, ribose and a chain of three phosphate groups.', 'The two bonds joining the outer phosphates are phosphoanhydride bonds; hydrolysing them releases the energy cells use.'),
         { k: 'p', x: 'Other phosphorylated compounds have a group transfer potential <b>above or below</b> ATP’s: <b>glucose 1-phosphate</b> is a <b>low-energy</b> compound; <b>phosphoenolpyruvate (PEP)</b> is a <b>super high-energy</b> compound. ATP sits <b>in between</b>, so it acts as the <b>intermediate</b>: there is no enzyme to transfer a phosphate <b>directly</b> from a high-energy compound to a low-energy one.' },
         { k: 'table', head: ['Reaction', 'ΔG (kcal/mol)'], rows: [
@@ -177,7 +177,7 @@ export const biolchemThermodynamics: Hb1Lesson = {
           'The slide says bond strain destabilises ATP “but the internal energy released during hydrolysis keeps it stable”. The clearer point is that the strain <b>destabilises ATP relative to its products</b>; ATP is still <b>kinetically</b> stable in the cell (it does not split without an enzyme), which is why it can store and carry energy.',
           'Under “stabilisation of products of hydrolysis” the slide writes ADP + P<sub>i</sub> = ATP + H<sub>2</sub>O. Hydrolysis runs the other way: <b>ATP + H<sub>2</sub>O → ADP + P<sub>i</sub></b>; the slide’s equation is the reverse reaction, which is unfavourable for the reasons above.',
         ] }] },
-        { k: 'p', x: '<b>Magnesium</b>: in cells most ATP is bound to <b>Mg<sup>2+</sup></b>: Mg<sup>2+</sup> + ATP<sup>4−</sup> → [MgATP]<sup>2−</sup>. The metal ion shields some of the negative charges, so the <b>electrostatic repulsion is reduced</b> and hydrolysis of MgATP releases <b>less</b> free energy (its −ΔG is smaller).' },
+        { k: 'p', x: '<mark><b>Magnesium</b>: in cells most ATP is bound to <b>Mg<sup>2+</sup></b>: Mg<sup>2+</sup> + ATP<sup>4−</sup> → [MgATP]<sup>2−</sup>.</mark> The metal ion shields some of the negative charges, so the <b>electrostatic repulsion is reduced</b> and hydrolysis of MgATP releases <b>less</b> free energy (its −ΔG is smaller).' },
         { k: 'box', title: 'What ATP and related triphosphates are used for', tone: 'formula', blocks: [{ k: 'ul', items: [
           '<b>Synthesis of macromolecules</b> (proteins, nucleic acids, polysaccharides).',
           '<b>Muscular contraction</b> in animals.',
@@ -190,7 +190,7 @@ export const biolchemThermodynamics: Hb1Lesson = {
       title: 'Rate of reaction and the rate law',
       kicker: 'How fast, and how it depends on concentration',
       blocks: [
-        { k: 'p', x: '<b>Kinetics</b> deals with the <b>rate</b> and <b>mechanism</b> of reactions. The rate is how fast or slowly a reaction happens. For A → B it can be measured as the rate at which <b>B appears</b> or <b>A disappears</b>: rate = <b>d[B]/dt</b> = <b>−d[A]/dt</b> (the minus sign because [A] falls).' },
+        { k: 'p', x: '<b>Kinetics</b> deals with the <b>rate</b> and <b>mechanism</b> of reactions. The rate is how fast or slowly a reaction happens. <mark>For A → B it can be measured as the rate at which <b>B appears</b> or <b>A disappears</b>: rate = <b>d[B]/dt</b> = <b>−d[A]/dt</b> (the minus sign because [A] falls).</mark>' },
         { k: 'p', x: 'With <b>stoichiometry</b>, divide by the coefficients so the rate is the same whichever species you follow. For A → 2B, B forms twice as fast as A disappears, so rate = −d[A]/dt = <frac><n>1</n><d>2</d></frac> d[B]/dt.' },
         { k: 'p', x: 'In practice we follow a <b>property</b> of a reactant or product that changes as the reaction goes (colour, absorbance, pressure, pH, conductivity), and analyse the products or remaining reactants at suitable time intervals. <i>Reading assignment</i>: find out the methods used to measure the concentrations of reactants or products.' },
         { k: 'table', head: ['Factor affecting rate', 'Why'], rows: [
@@ -239,7 +239,7 @@ export const biolchemThermodynamics: Hb1Lesson = {
           'Rearranged: ln [A]<sub>t</sub> = −k<sub>1</sub>t + ln [A]<sub>0</sub>, a straight line of ln [A] against t with gradient −k<sub>1</sub>. In base-10 logs: <b>log [A]<sub>t</sub> = −k<sub>1</sub>t/2.303 + log [A]<sub>0</sub></b> … (2)',
         ] },
         { k: 'h', x: 'Half-life', l: 3 },
-        { k: 'p', x: 'The <b>half-life (t<sub>½</sub>)</b> is the time for <b>half</b> of the reactant to be used up. Put [A]<sub>t</sub> = ½[A]<sub>0</sub> into equation (1): ln ½ = −kt<sub>½</sub>, so <b>t<sub>½</sub> = ln 2 / k = 0.693 / k</b> … (3). For a first-order reaction the half-life <b>does not depend on the starting concentration</b>: it takes the same time to go from 0.8 to 0.4 M as from 0.4 to 0.2 M.' },
+        { k: 'p', x: '<mark>The <b>half-life (t<sub>½</sub>)</b> is the time for <b>half</b> of the reactant to be used up.</mark> Put [A]<sub>t</sub> = ½[A]<sub>0</sub> into equation (1): ln ½ = −kt<sub>½</sub>, so <b>t<sub>½</sub> = ln 2 / k = 0.693 / k</b> … (3). For a first-order reaction the half-life <b>does not depend on the starting concentration</b>: it takes the same time to go from 0.8 to 0.4 M as from 0.4 to 0.2 M.' },
         { k: 'box', title: 'Home assignment (worked)', tone: 'formula', blocks: [{ k: 'ul', items: [
           'A first-order reaction has t<sub>½</sub> = 500 s and [A]<sub>0</sub> = 0.8 M. From (3): k = 0.693 ÷ 500 = <b>1.386 × 10<sup>−3</sup> s<sup>−1</sup></b>.',
           'After 1600 s, from (1): [A] = 0.8 × e<sup>−(1.386 × 10<sup>−3</sup> × 1600)</sup> = 0.8 × e<sup>−2.218</sup> ≈ <b>0.087 M</b> (1600 s is 3.2 half-lives).',
@@ -252,7 +252,7 @@ export const biolchemThermodynamics: Hb1Lesson = {
       title: 'Radioactive decay and carbon-14 dating',
       kicker: 'A natural first-order process',
       blocks: [
-        { k: 'p', x: '<b>Radioactive decay</b> is a <b>spontaneous</b> process that happens at a <b>fixed rate characteristic of the isotope</b>. It always follows an <b>exponential law (first order)</b>: the number of decays at any moment is proportional to the number of radioactive atoms (N) present. Each decay removes one atom of the isotope (except where isotopes decay in a series, one radioactive isotope into another), so a plot of atoms remaining against time is an <b>exponential curve</b>; plotted as a logarithm it is a straight line with a <b>negative slope</b>.' },
+        { k: 'p', x: '<mark><b>Radioactive decay</b> is a <b>spontaneous</b> process that happens at a <b>fixed rate characteristic of the isotope</b>.</mark> It always follows an <b>exponential law (first order)</b>: the number of decays at any moment is proportional to the number of radioactive atoms (N) present. Each decay removes one atom of the isotope (except where isotopes decay in a series, one radioactive isotope into another), so a plot of atoms remaining against time is an <b>exponential curve</b>; plotted as a logarithm it is a straight line with a <b>negative slope</b>.' },
         { k: 'box', title: 'Decay equations', tone: 'formula', blocks: [{ k: 'ul', items: [
           '<b>−dN/dt = λN</b>, where <b>λ</b> is the <b>decay constant</b>: the <b>fraction of the isotope decaying per unit time</b>, a unique property of each isotope.',
           'Integrated: <b>ln(N<sub>t</sub>/N<sub>0</sub>) = −λt</b> … (4); N<sub>t</sub> = atoms at time t, N<sub>0</sub> = atoms at the start.',

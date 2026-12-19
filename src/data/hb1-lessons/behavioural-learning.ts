@@ -20,7 +20,7 @@ export const behaviouralLearning: Hb1Lesson = {
       kicker: 'Learning outcomes',
       blocks: [
         { k: 'p', x: '<b>Learning</b> is a process in which <b>behaviour and knowledge change as a result of experience, study or practice</b>. A seamstress who can make dresses at the end of training, or a nurse who can set an IV line, has learned — and we know it because we can see it in their <b>performance</b>. The change is <b>relatively permanent</b>.', lede: 1 },
-        { k: 'p', x: 'At its heart, learning is about noticing <b>how events are related</b>. Fear of the dentist (linked with pain), joy at going home (linked with mother’s cooking), fear of dogs after a bite: each is an association formed by <b>conditioning</b>.' },
+        { k: 'p', x: '<mark>At its heart, learning is about noticing <b>how events are related</b>.</mark> Fear of the dentist (linked with pain), joy at going home (linked with mother’s cooking), fear of dogs after a bite: each is an association formed by <b>conditioning</b>.' },
         { k: 'ul', items: ['Understand what learning is and the principles behind it.', 'Know the basic forms of learning, and classical and operant conditioning.', 'Apply learning principles in practice — including in the hospital.'] },
       ],
     },
@@ -71,7 +71,7 @@ export const behaviouralLearning: Hb1Lesson = {
       title: 'Classical conditioning',
       kicker: 'Learning by association',
       blocks: [
-        { k: 'p', x: 'In <b>classical conditioning</b>, two stimuli that occur together become linked, so one of them gains the power to call up a learned response.', lede: 1 },
+        { k: 'p', x: '<mark>In <b>classical conditioning</b>, two stimuli that occur together become linked, so one of them gains the power to call up a learned response.</mark>', lede: 1 },
         { k: 'table', head: ['Term', 'Meaning', 'Example'], rows: [
           { c: ['Unconditioned stimulus (US)', 'Triggers a response with no learning', 'Food'] },
           { c: ['Unconditioned response (UR)', 'Automatic, unlearned response', 'Salivating at food; blinking'] },
@@ -79,7 +79,7 @@ export const behaviouralLearning: Hb1Lesson = {
           { c: ['Conditioned response (CR)', 'The learned response', 'Salivating at the bell; hunger at mealtimes'] },
         ] },
         { k: 'h', x: 'Pavlov’s dogs', l: 3 },
-        { k: 'p', x: 'Pavlov found this by accident while studying digestion. Food (US) made a dog salivate (UR); a bell alone (a <b>neutral stimulus</b>) did not. The bell was then rung together with the food for several trials. Afterwards the bell <b>alone</b> made the dog salivate: the bell had become a <b>CS</b> and the salivation a <b>CR</b>.' },
+        { k: 'p', x: 'Pavlov found this by accident while studying digestion. Food (US) made a dog salivate (UR); a bell alone (a <b>neutral stimulus</b>) did <i>not</i>. The bell was then rung together with the food for several trials. Afterwards the bell <b>alone</b> made the dog salivate: the bell had become a <b>CS</b> and the salivation a <b>CR</b>.' },
         { k: 'h', x: 'The principles', l: 3 },
         { k: 'ul', items: [
           '<b>Acquisition:</b> learning builds over several pairings, rises fast, then levels off. It is strongest when the CS comes <b>about half a second before</b> the US (<b>forward</b> conditioning), and the more pairings, the stronger. US before CS is <b>backward</b> conditioning; both together is <b>simultaneous</b> conditioning (longer and weaker).',
@@ -108,8 +108,8 @@ export const behaviouralLearning: Hb1Lesson = {
       title: 'Operant conditioning',
       kicker: 'Learning from consequences',
       blocks: [
-        { k: 'p', x: 'In <b>operant (instrumental) conditioning</b>, a person or animal <b>does something</b> and learns from the <b>outcome</b>. Students study and get good grades, so they study harder; a child cries and gets what it wants, so it cries again.', lede: 1 },
-        { k: 'p', x: '<b>Thorndike’s law of effect:</b> responses followed by good outcomes are repeated; those followed by bad outcomes are not. In the lecture’s <b>Skinner box</b> example, a cat that accidentally presses the lever opening the trapdoor to food presses it faster each time.' },
+        { k: 'p', x: '<mark>In <b>operant (instrumental) conditioning</b>, a person or animal <b>does something</b> and learns from the <b>outcome</b>.</mark> Students study and get good grades, so they study harder; a child cries and gets what it wants, so it cries again.', lede: 1 },
+        { k: 'p', x: '<b>Thorndike’s law of effect:</b> responses followed by good outcomes are repeated; those followed by bad outcomes are <i>not</i>. In the lecture’s <b>Skinner box</b> example, a cat that accidentally presses the lever opening the trapdoor to food presses it faster each time.' },
         { k: 'table', head: ['', 'Something is added', 'Something is removed'], rows: [
           { c: ['<b>Increases</b> behaviour (reinforcement)', '<b>Positive reinforcement</b> — praise, pay rise, promotion, good grades', '<b>Negative reinforcement</b> — curfew lifted, a shock or beating stops, daily aspirin prevents illness'] },
           { c: ['<b>Decreases</b> behaviour (punishment)', '<b>Positive punishment</b> — a beating or shock for doing wrong', '<b>Negative punishment</b> — an allowance taken away for not doing chores'] },

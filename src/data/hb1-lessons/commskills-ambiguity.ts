@@ -28,7 +28,7 @@ export const commskillsAmbiguity: Hb1Lesson = {
           { title: 'Unintentional ambiguity', blocks: [{ k: 'p', x: 'The <b>unconscious</b> use of ambiguous expressions: being unclear or inexact without meaning to. This is the kind good writers remove, and the subject of the rest of this lesson.' }] },
         ] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The deck names the poem “Ode <b>to</b> a Grecian Urn”; Keats’s title is “Ode <b>on</b> a Grecian Urn” (1819).' }] },
-        { k: 'p', x: 'There are <b>two types</b>: <b>lexical</b> (the confusion is in a single word) and <b>structural</b> (the confusion is in how the words are put together).' },
+        { k: 'p', x: '<mark>There are <b>two types</b>: <b>lexical</b> (the confusion is in a single word) and <b>structural</b> (the confusion is in how the words are put together).</mark>' },
       ],
     },
     {
@@ -36,7 +36,7 @@ export const commskillsAmbiguity: Hb1Lesson = {
       title: 'Lexical ambiguity',
       kicker: 'The word itself',
       blocks: [
-        { k: 'p', x: '<b>Lexical ambiguity</b> lies at the level of the lexical items (words) of the language. It has two causes.' },
+        { k: 'p', x: '<mark><b>Lexical ambiguity</b> lies at the level of the lexical items (words) of the language.</mark> It has two causes.' },
         { k: 'table', head: ['', 'Phonological ambiguity', 'Semantic ambiguity'], rows: [
           { c: ['Caused by', '<b>Homophones</b>', '<b>Homonyms</b>'] },
           { c: ['Spelling', 'Different', 'Same'] },
@@ -57,7 +57,7 @@ export const commskillsAmbiguity: Hb1Lesson = {
       title: 'Structural ambiguity: six sources',
       kicker: 'Clear words, unclear arrangement',
       blocks: [
-        { k: 'p', x: '<b>Structural ambiguity</b> comes from putting words together into phrases, clauses or sentences: each word is clear, but the arrangement allows two grammatical readings. It is <b>ambiguity in syntax</b> (syntactic ambiguity).' },
+        { k: 'p', x: '<mark><b>Structural ambiguity</b> comes from putting words together into phrases, clauses or sentences: each word is clear, but the arrangement allows two grammatical readings.</mark> It is <b>ambiguity in syntax</b> (syntactic ambiguity).' },
         { k: 'step', n: 'A', title: 'Wrong or careless ordering of words', blocks: [{ k: 'p', x: '“The minister decided to appoint a panel of independent doctors to examine his deputy <b>on August 31</b>.” The phrase gives the time of an event, but which: the <b>deciding</b>, the <b>appointing</b> or the <b>examining</b>? Move it next to its verb: “On August 31 the minister decided…” or “…to examine his deputy, on August 31, a panel…”.' }] },
         { k: 'step', n: 'B', title: 'Unclear modification', blocks: [{ k: 'ul', items: [
           '“The Vice-Chancellor has refused to enter <b>dirty</b> students’ halls”: dirty halls, or halls of dirty students?',
@@ -81,7 +81,7 @@ export const commskillsAmbiguity: Hb1Lesson = {
       title: 'Misrelated constructions',
       kicker: 'Dangling openers',
       blocks: [
-        { k: 'term', name: 'Misrelated construction', def: 'A modifier attached to a construction it is <b>not supposed to qualify</b> (also called a dangling modifier or participle).' },
+        { k: 'term', name: 'Misrelated construction', def: '<mark>A modifier attached to a construction it is <b>not supposed to qualify</b> (also called a dangling modifier or participle).</mark>' },
         { k: 'ul', items: [
           '“<b>Having been written</b>, Leslie posted the letter” (Leslie was written?).',
           '“<b>When sufficiently cooked</b>, the next step is to add pepper and salt” (the step is cooked?).',

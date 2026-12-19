@@ -23,7 +23,7 @@ export const physiologyHomeostasis: Hb1Lesson = {
       title: 'What homeostasis is',
       kicker: 'A steady inside in a changing world',
       blocks: [
-        { k: 'p', x: '<b>Homeostasis</b> is the maintenance of a <b>constant, or relatively stable, internal environment</b> in the face of a changing external environment. You can walk from an air-conditioned room into the midday sun, skip lunch or run for a bus, and your blood temperature, glucose, pH and salt barely move.' },
+        { k: 'p', x: '<mark><b>Homeostasis</b> is the maintenance of a <b>constant, or relatively stable, internal environment</b> in the face of a changing external environment.</mark> You can walk from an air-conditioned room into the midday sun, skip lunch or run for a bus, and your blood temperature, glucose, pH and salt barely move.' },
         { k: 'ul', items: [
           '<b>Outline</b> the principles of homeostasis and the variables it protects.',
           '<b>Name</b> the components of a control system and the strategies the body uses.',
@@ -58,7 +58,7 @@ export const physiologyHomeostasis: Hb1Lesson = {
       title: 'Homeostatic control systems',
       kicker: 'Sensor, control centre, effector',
       blocks: [
-        { k: 'p', x: '<b>Homeostatic control systems</b> are body components that generate <b>compensatory regulatory responses</b> to keep the internal environment stable. They are under <b>nervous and endocrine control</b>, and have three components:' },
+        { k: 'p', x: '<mark><b>Homeostatic control systems</b> are body components that generate <b>compensatory regulatory responses</b> to keep the internal environment stable.</mark> They are under <b>nervous and endocrine control</b>, and have three components:' },
         { k: 'step', n: '1', title: 'Detector (sensor, receptor)', blocks: [{ k: 'p', x: 'Monitors the variable and detects a change from the set point; sends information along an <b>afferent</b> pathway. E.g. thermoreceptors in the skin and hypothalamus.' }] },
         { k: 'step', n: '2', title: 'Integrating (control) centre', blocks: [{ k: 'p', x: 'Compares the input with the <b>set point</b> and decides the response; sends commands along an <b>efferent</b> pathway. E.g. the hypothalamus.' }] },
         { k: 'step', n: '3', title: 'Effector', blocks: [{ k: 'p', x: 'A muscle or gland that carries out the response, which feeds back on the variable. E.g. sweat glands and skin blood vessels.' }] },
@@ -72,7 +72,7 @@ export const physiologyHomeostasis: Hb1Lesson = {
       title: 'Negative feedback',
       kicker: 'The engine of homeostasis',
       blocks: [
-        { k: 'p', x: 'In <b>negative feedback</b>, a change in a controlled variable triggers a response that <b>opposes the change</b>. Homeostasis works <b>primarily</b> on this principle. Negative feedback is <b>inhibitory</b>, it <b>maintains equilibrium</b>, and when it is disrupted the results can be harmful.' },
+        { k: 'p', x: 'In <b>negative feedback</b>, a change in a controlled variable triggers a response that <b>opposes the change</b>. Homeostasis works <b>primarily</b> on this principle. <mark>Negative feedback is <b>inhibitory</b>, it <b>maintains equilibrium</b>, and when it is disrupted the results can be harmful.</mark>' },
         { k: 'h', x: 'Example: body temperature', l: 3 },
         { k: 'cards', items: [
           { title: 'Temperature rises above 37 °C', blocks: [{ k: 'p', x: 'Thermoreceptors signal the <b>hypothalamus</b>, which sends commands to the effectors: skin blood vessels <b>dilate</b> and sweat glands <b>secrete</b>. Heat is lost and temperature falls back toward normal.' }] },
@@ -90,7 +90,7 @@ export const physiologyHomeostasis: Hb1Lesson = {
       title: 'Positive feedback and feedforward',
       kicker: 'Amplifying and anticipating',
       blocks: [
-        { k: 'p', x: 'In <b>positive feedback</b>, a change in a controlled variable triggers a response that <b>amplifies the change</b>. It is <b>stimulatory</b>, moves the variable <b>further from the set point</b>, and brings about <b>disequilibrium</b>, so it is <b>not involved in homeostasis</b> itself. It is used to finish a process quickly, and at times it makes negative feedback more efficient.' },
+        { k: 'p', x: '<mark>In <b>positive feedback</b>, a change in a controlled variable triggers a response that <b>amplifies the change</b>.</mark> It is <b>stimulatory</b>, moves the variable <b>further from the set point</b>, and brings about <b>disequilibrium</b>, so it is <b>not involved in homeostasis</b> itself. It is used to finish a process quickly, and at times it makes negative feedback more efficient.' },
         ostx('106-pregnancy-positive-feedback.jpg', 948, 914, 'Childbirth driven by positive feedback: stretching of the cervix releases oxytocin, which strengthens contractions.', 'Each turn of the loop makes the next stronger: the head stretches the cervix, nerve signals make the posterior pituitary release oxytocin, contractions push the head harder against the cervix. The loop only ends when the baby is born and the stretch stops.'),
         { k: 'p', x: 'The lecture’s second example is the <b>milk let-down reflex</b>: suckling stimulates nerve endings in the nipple and areola; neural pathways carry the stimulus to the <b>hypothalamus</b>; the hypothalamus makes <b>oxytocin</b>, released by the <b>posterior pituitary</b>; oxytocin makes the mammary lobules contract, and milk flows. More suckling, more oxytocin, more milk.' },
         { k: 'h', x: 'Feedforward control', l: 3 },
@@ -121,7 +121,7 @@ export const physiologyHomeostasis: Hb1Lesson = {
       title: 'Signal transduction',
       kicker: 'From a message outside to a response inside',
       blocks: [
-        { k: 'p', x: '<b>Signal transduction</b> (cell signalling) is a <b>cascade of processes that converts an extracellular stimulus into an intracellular response</b>, adapting the cell to its changing environment. The cell converts one kind of signal into another, usually through an ordered sequence of biochemical reactions called the <b>transduction pathway</b>.' },
+        { k: 'p', x: '<mark><b>Signal transduction</b> (cell signalling) is a <b>cascade of processes that converts an extracellular stimulus into an intracellular response</b>, adapting the cell to its changing environment.</mark> The cell converts one kind of signal into another, usually through an ordered sequence of biochemical reactions called the <b>transduction pathway</b>.' },
         { k: 'p', x: 'It matters because it controls the body’s normal physiological balance, and because many diseases (<b>diabetes, heart disease, autoimmunity and cancer</b>) arise from defective signalling pathways. That also makes signalling pathways promising <b>drug targets</b>.' },
         { k: 'h', x: 'The four stages', l: 3 },
         { k: 'step', n: '1', title: 'Reception (recognition)', blocks: [{ k: 'p', x: 'The cell detects an external signal through interaction between a <b>messenger</b> (the first messenger, or ligand) and a <b>receptor</b>.' }] },
@@ -144,7 +144,7 @@ export const physiologyHomeostasis: Hb1Lesson = {
       title: 'Receptors: intracellular and cell-surface',
       kicker: 'Where the message is received',
       blocks: [
-        { k: 'p', x: 'Receptors are <b>specific</b>, are <b>subject to physiological regulation</b> (their numbers and sensitivity change), and may be <b>intracellular</b> or <b>membrane-bound</b>. Which kind a messenger uses depends on whether it can cross the membrane.' },
+        { k: 'p', x: '<mark>Receptors are <b>specific</b>, are <b>subject to physiological regulation</b> (their numbers and sensitivity change), and may be <b>intracellular</b> or <b>membrane-bound</b>.</mark> Which kind a messenger uses depends on whether it can cross the membrane.' },
         { k: 'h', x: 'Intracellular receptors', l: 3 },
         { k: 'p', x: 'These are <b>cytoplasmic or nuclear</b>. The ligand must <b>cross the cell membrane</b> (so it is <b>lipid-soluble</b>) and bind the receptor inside. The ligand–receptor complex moves to the nucleus, binds a region of the <b>DNA</b> (the hormone response element) and changes <b>gene transcription</b>.' },
         { k: 'p', x: 'Receptors that are solely intracellular are those for <b>steroid hormones, thyroid hormones, retinoic acid, vitamin D<sub>3</sub> derivatives</b> and <b>NO</b>. (The NO–receptor complex is different: it makes a second messenger, <b>cGMP</b>, inside the cell.)' },
@@ -172,7 +172,7 @@ export const physiologyHomeostasis: Hb1Lesson = {
       title: 'G protein-coupled receptors and G proteins',
       kicker: 'The commonest relay',
       blocks: [
-        { k: 'p', x: '<b>GPCRs</b> are transmembrane proteins that wind <b>seven times</b> back and forth through the membrane. Their <b>ligand-binding site faces outside</b> and their effector site extends into the cytosol. Ligand binding activates a <b>G protein</b> associated with the cytoplasmic C-terminal, and the G protein couples the receptor to <b>ion channels or membrane-bound enzymes</b>.' },
+        { k: 'p', x: '<mark><b>GPCRs</b> are transmembrane proteins that wind <b>seven times</b> back and forth through the membrane.</mark> Their <b>ligand-binding site faces outside</b> and their effector site extends into the cytosol. Ligand binding activates a <b>G protein</b> associated with the cytoplasmic C-terminal, and the G protein couples the receptor to <b>ion channels or membrane-bound enzymes</b>.' },
         ostx('1804-binding-of-water-soluble-hormones.jpg', 965, 731, 'A water-soluble hormone binds a surface receptor; a G protein activates adenylyl cyclase, which makes cAMP, which activates protein kinase A.', 'The hormone never enters: the message is passed inward by a relay. Follow it: hormone → receptor → G protein (GDP swapped for GTP) → adenylyl cyclase → ATP converted to cAMP → protein kinase A → phosphorylated target proteins.'),
         { k: 'h', x: 'The G protein cycle', l: 3 },
         { k: 'step', n: '1', title: 'Inactive', blocks: [{ k: 'p', x: 'The G protein (guanine nucleotide-binding protein) has <b>α, β and γ subunits</b> with <b>GDP bound to α</b>. The <b>βγ anchors it to the membrane</b>. It is not normally bound to the receptor but floats free on the cytoplasmic side.' }] },
@@ -192,7 +192,7 @@ export const physiologyHomeostasis: Hb1Lesson = {
       title: 'Second messengers and amplification',
       kicker: 'cAMP, cGMP, IP₃ and DAG, Ca²⁺',
       blocks: [
-        { k: 'p', x: '<b>Second messengers</b> are molecules that relay the signal from receptors on the cell surface to targets in the cytosol and nucleus. The lecture lists three major classes: <b>cyclic nucleotides</b> (cAMP, cGMP), <b>IP<sub>3</sub> and DAG</b>, and <b>calcium ions</b>.' },
+        { k: 'p', x: '<mark><b>Second messengers</b> are molecules that relay the signal from receptors on the cell surface to targets in the cytosol and nucleus.</mark> The lecture lists three major classes: <b>cyclic nucleotides</b> (cAMP, cGMP), <b>IP<sub>3</sub> and DAG</b>, and <b>calcium ions</b>.' },
         { k: 'table', head: ['Messenger', 'Made from / by', 'Acts on', 'Ended by'], rows: [
           { c: ['<b>cAMP</b>', 'ATP, by <b>adenylyl cyclase</b> (activated by a G protein)', '<b>Protein kinase A (PKA)</b>, which phosphorylates target proteins; and gene transcription', '<b>cAMP-phosphodiesterase</b> → 5′-AMP'] },
           { c: ['<b>cGMP</b>', 'GTP, by <b>guanylyl cyclase</b>', '<b>Protein kinase G (PKG)</b>; it is the messenger for <b>ANP and NO</b>', '<b>cGMP-phosphodiesterase</b> → 5′-GMP'] },

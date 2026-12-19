@@ -21,7 +21,7 @@ export const medgenHistory: Hb1Lesson = {
       title: 'What genetics is',
       kicker: 'Heredity and variation',
       blocks: [
-        { k: 'term', name: 'Genetics', def: 'The study of <b>heredity and variation</b>: why offspring resemble their parents and why individuals differ. It is central to biology, medicine, agriculture and biotechnology. The name was given by <b>William Bateson in 1905</b>, from the Greek for “to generate”.' },
+        { k: 'term', name: 'Genetics', def: '<mark>The study of <b>heredity and variation</b>: why offspring resemble their parents and why individuals differ.</mark> It is central to biology, medicine, agriculture and biotechnology. The name was given by <b>William Bateson in 1905</b>, from the Greek for “to generate”.' },
         { k: 'table', head: ['Branch', 'What it does'], rows: [
           { c: ['<b>Classical (Mendelian, transmission) genetics</b>', 'The principles by which traits pass from parents to offspring. Its method is <b>forward genetics</b>: find or create mutant organisms by their phenotype, work out the mode of inheritance and interactions with other mutants, identify the mutated gene, then link the phenotype to its biochemistry'] },
           { c: ['<b>Population genetics</b>', 'Genetic variation within populations, modelling how gene and allele frequencies change over space and time; many genes are <b>polymorphic</b> (exist as several alleles)'] },
@@ -48,7 +48,7 @@ export const medgenHistory: Hb1Lesson = {
           { c: ['<b>Renaissance</b> (1600–1800)', '<b>Preformationism</b> (~1600s): the organism is already formed in the sex cell — <b>spermists</b> said in the sperm, <b>ovists</b> in the egg. <b>Epigenesis</b> (~1700s): the body develops from unformed material'] },
           { c: ['<b>1800s</b>', 'A more <b>reductionist</b> science: <b>Dalton’s atomic theory</b>, <b>Schleiden and Schwann’s cell theory</b> (1839). Mid-century: <b>Darwin and Wallace</b> on evolution, <b>Lamarck</b> on acquired heritable traits, <b>Mendel</b> on transmission'] },
         ] },
-        { k: 'p', x: 'All of this rested on <b>observation and philosophy, not experiment</b>, but it laid the ground for modern genetics.' },
+        { k: 'p', x: '<mark>All of this rested on <b>observation and philosophy, not experiment</b>, but it laid the ground for modern genetics.</mark>' },
       ],
     },
     {
@@ -56,7 +56,7 @@ export const medgenHistory: Hb1Lesson = {
       title: 'Mendel and the rediscovery',
       kicker: 'The father of genetics',
       blocks: [
-        { k: 'p', x: '<b>Gregor Mendel</b> (1822–1884) crossed pea plants, <b>recorded the results systematically</b>, reasoned about the nature of the hereditary material, and proposed that discrete “<b>Elementen</b>” (particles of inheritance, today’s genes) are passed on. He presented his work to the Brünn Society for Natural History in <b>1865</b> and published it in <b>1866</b> (Brünn is now Brno, Czech Republic). His laws: <b>segregation</b> and <b>independent assortment</b>, with traits inherited as discrete units.' },
+        { k: 'p', x: '<b>Gregor Mendel</b> (1822–1884) crossed pea plants, <b>recorded the results systematically</b>, reasoned about the nature of the hereditary material, and proposed that discrete “<b>Elementen</b>” (particles of inheritance, today’s genes) are passed on. <mark>He presented his work to the Brünn Society for Natural History in <b>1865</b> and published it in <b>1866</b> (Brünn is now Brno, Czech Republic).</mark> His laws: <b>segregation</b> and <b>independent assortment</b>, with traits inherited as discrete units.' },
         { k: 'ul', items: [
           'Each parent contributes one factor for each trait.',
           'The two factors of a pair separate when gametes form.',
@@ -85,7 +85,7 @@ export const medgenHistory: Hb1Lesson = {
           { c: ['1958–9', 'Crick', 'The <b>central dogma</b>: DNA → RNA → protein'] },
           { c: ['1961–1966', 'Nirenberg, Khorana and others', 'The <b>genetic code</b> cracked'] },
         ] },
-        { k: 'p', x: '1970–1990 brought <b>recombinant DNA technology</b> (restriction enzymes, DNA cloning, DNA sequencing) and early genomics, laying the foundation for genome projects. The <b>Human Genome Project</b> (1990–2003) mapped the whole of human DNA. Today’s genomics and epigenomics use <b>next-generation sequencing</b>, the study of <b>epigenetic regulation</b>, <b>CRISPR–Cas9</b> gene editing (Clustered Regularly Interspaced Short Palindromic Repeats) and synthetic biology; in medicine, genetic testing, targeted therapies, gene therapy and cancer treatment. Genetics has moved from observation to precision science, and its future depends on ethical as well as technical advances.' },
+        { k: 'p', x: '<mark>1970–1990 brought <b>recombinant DNA technology</b> (restriction enzymes, DNA cloning, DNA sequencing) and early genomics, laying the foundation for genome projects.</mark> The <b>Human Genome Project</b> (1990–2003) mapped the whole of human DNA. Today’s genomics and epigenomics use <b>next-generation sequencing</b>, the study of <b>epigenetic regulation</b>, <b>CRISPR–Cas9</b> gene editing (Clustered Regularly Interspaced Short Palindromic Repeats) and synthetic biology; in medicine, genetic testing, targeted therapies, gene therapy and cancer treatment. Genetics has moved from observation to precision science, and its future depends on ethical as well as technical advances.' },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The two decks date DNA’s discovery differently: one says <b>1869, Friedrich Miescher</b>; the timeline says “<b>1889 Johann Miescher</b> isolates DNA from salmon sperm”. Friedrich Miescher first isolated nuclein in 1869 (and later studied salmon sperm). The timeline also has “1877 Fleming visualized chromosomes” beside “1882 … Walther Flemming”; Flemming described chromosomes in dividing cells around 1879–1882.' }] },
       ],
     },

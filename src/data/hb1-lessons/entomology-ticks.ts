@@ -20,7 +20,7 @@ export const entomologyTicks: Hb1Lesson = {
       title: 'Ticks at a glance',
       kicker: 'Arachnids, not insects',
       blocks: [
-        { k: 'p', x: 'Ticks are <b>arachnids</b> (with spiders, scorpions and mites): <b>obligatory ectoparasites</b> that live on blood (<b>haematophagy</b>). After mosquitoes they are the <b>second most important vectors</b> of human infection in the world, and the leading vectors of animal disease. There are two families.' },
+        { k: 'p', x: '<mark>Ticks are <b>arachnids</b> (with spiders, scorpions and mites): <b>obligatory ectoparasites</b> that live on blood (<b>haematophagy</b>).</mark> After mosquitoes they are the <b>second most important vectors</b> of human infection in the world, and the leading vectors of animal disease. There are two families.' },
         { k: 'table', head: ['Feature', 'Hard ticks (Ixodidae)', 'Soft ticks (Argasidae)'], rows: [
           { c: ['Scutum (dorsal shield)', '<b>Present</b> (small in the female, covers the male)', '<b>Absent</b>; leathery, wrinkled body'] },
           { c: ['Capitulum (mouthparts)', '<b>Anterior</b>, visible from above', '<b>Ventral</b>, hidden under the hood'] },
@@ -57,7 +57,7 @@ export const entomologyTicks: Hb1Lesson = {
           { c: ['Dorsum', 'Hard chitinous <b>scutum</b>: <b>large in males</b> (whole back), small in females (so the female can swell); <b>festoons</b> (rectangular folds) on the hind margin; some have “eye spots”'] },
           { c: ['Ventral', 'Sclerotised plates; <b>spiracles (stigmata)</b> behind the 4th legs, varying in number and position'] },
         ] },
-        { k: 'p', x: '<b>Identification</b> uses the adult scutum: its <b>markings and colour</b>, <b>shape</b>, and whether <b>eye spots</b> are present.' },
+        { k: 'p', x: '<mark><b>Identification</b> uses the adult scutum: its <b>markings and colour</b>, <b>shape</b>, and whether <b>eye spots</b> are present.</mark>' },
         { k: 'box', title: 'Habits', tone: 'life', blocks: [{ k: 'ul', items: ['Bites are <b>painless</b>, so ticks go unnoticed.', 'Thrive where <b>humidity is high</b>; often cluster in tight clumps.', 'Find hosts by <b>body odour</b>, and sense changes in <b>temperature</b> and air currents.', 'Blood loss can be serious in animals.'] }] },
       ],
     },
@@ -105,7 +105,7 @@ export const entomologyTicks: Hb1Lesson = {
           { c: ['<i>Rhipicephalus</i>', 'Rocky Mountain spotted fever, boutonneuse fever'] },
         ] },
         { k: 'h', x: 'African tick bite fever: a case', l: 3 },
-        { k: 'p', x: 'A 69-year-old man returns to France from 6 days on farms in <b>Zimbabwe</b> with fever, <b>several eschars</b> on one leg, headache, cough, nausea, chills and back pain, and <b>lymphangitis</b> with swollen nodes in that leg. This is <b>African tick bite fever</b> (<i>Rickettsia africae</i>, carried by <i>Amblyomma</i> ticks), mainly a travellers’ disease.' },
+        { k: 'p', x: '<mark>A 69-year-old man returns to France from 6 days on farms in <b>Zimbabwe</b> with fever, <b>several eschars</b> on one leg, headache, cough, nausea, chills and back pain, and <b>lymphangitis</b> with swollen nodes in that leg.</mark> This is <b>African tick bite fever</b> (<i>Rickettsia africae</i>, carried by <i>Amblyomma</i> ticks), mainly a travellers’ disease.' },
         { k: 'table', head: ['Aspect', 'Features'], rows: [
           { c: ['Onset', '<b>1–2 weeks</b> after the bite'] },
           { c: ['Signs', '<b>Eschar</b> (black-crusted sore where the hypostome went in; a strong clue to a tick disease); rash in about half, starting at wrists and ankles; <b>enlarged nodes near the eschar</b> (bacteria spread through lymphatics); fever, headache, nausea, malaise, vomiting, abdominal pain'] },
@@ -128,7 +128,7 @@ export const entomologyTicks: Hb1Lesson = {
           { c: ['Other', '4 pairs of legs; eyes may be on the side margins; <b>coxal glands</b> open between coxae 1 and 2; obvious anus'] },
           { c: ['Inside', 'Midgut with many branched diverticula: takes up to <b>8× its weight</b> in blood; coxal glands get rid of excess water and salts; <b>Gené’s organ</b> coats the eggs in waterproof wax'] },
         ] },
-        { k: 'p', x: '<b>Life cycle</b>: the female lays 200–300 eggs at a time in cracks and crevices where rodents, birds and other animals rest → <b>6-legged larva</b> → <b>8-legged nymph</b> → <b>4–8 nymphal instars</b>, each needing at least one blood meal → adult. Egg to adult takes <b>6–12 months</b>; adults live 5–14 years. Short attachments to many hosts.' },
+        { k: 'p', x: '<b>Life cycle</b>: the female lays 200–300 eggs at a time in cracks and crevices where rodents, birds and other animals rest → <b>6-legged larva</b> → <b>8-legged nymph</b> → <b>4–8 nymphal instars</b>, each needing at least one blood meal → adult. <mark>Egg to adult takes <b>6–12 months</b>; adults live 5–14 years.</mark> Short attachments to many hosts.' },
         { k: 'cards', items: [
           { title: 'Tick-borne relapsing fever', blocks: [{ k: 'p', x: 'Spirochaete <b>Borrelia duttoni</b>, transmitted by the <b>Ornithodoros moubata</b> complex; reservoirs: rodents, squirrels and domestic animals. Ornithodoros passes it <b>transovarially</b>, so the tick itself is a reservoir.' }] },
           { title: 'Q fever', blocks: [{ k: 'p', x: 'The deck: caused by a rickettsia and caught by consuming contaminated <b>milk and food</b> from livestock.' }] },

@@ -20,7 +20,7 @@ export const algebraDiffEq: Hb1Lesson = {
       title: 'Differential equations',
       kicker: 'An equation with a derivative in it',
       blocks: [
-        { k: 'p', x: 'A <b>differential equation</b> contains an unknown function and one or more of its derivatives: dy/dx = xy, d²y/dx² + dy/dx = 4x², d²y/dx² = −ax. Its <b>order</b> is that of the highest derivative (the first is first order, the others second order).' },
+        { k: 'p', x: '<mark>A <b>differential equation</b> contains an unknown function and one or more of its derivatives: dy/dx = xy, d²y/dx² + dy/dx = 4x², d²y/dx² = −ax.</mark> Its <b>order</b> is that of the highest derivative (the first is first order, the others second order).' },
         { k: 'p', x: 'A <b>general solution</b> satisfies the equation and contains an arbitrary constant. Given extra information (<b>initial conditions</b>), the constant is found and the result is a <b>particular solution</b>.' },
         { k: 'box', title: 'Separation of variables', tone: 'formula', blocks: [{ k: 'p', x: 'An equation dy/dx = f(x)g(y), or f(x)/g(y), is <b>separable</b>: move all the y’s to one side with dy and the x’s to the other with dx, then integrate both sides: ∫ dy/g(y) = ∫ f(x) dx + c. Example: dy/dx = xᵃyᵇ.' }] },
         { k: 'step', n: '1', title: 'General solutions, worked', blocks: [{ k: 'ul', items: [
@@ -48,7 +48,7 @@ export const algebraDiffEq: Hb1Lesson = {
       title: 'Partial derivatives',
       kicker: 'Change one variable, hold the other still',
       blocks: [
-        { k: 'p', x: 'z = f(x, y) is a function of <b>two independent variables</b>; its domain is every pair (x, y) for which it is defined. f(x, y) = 2x² − 3y³ gives f(2, 1) = <b>5</b>, f(−1, 2) = <b>−22</b>, f(1, −2) = <b>26</b>, f(2, 3) = <b>−73</b>. Cost C(x, y) = 0.97x + 0.89y (x tennis balls, y volleyballs): domain x, y ≥ 0 (whole numbers); C(250, 700) = <b>865.50</b>, the cost of making 250 tennis balls and 700 volleyballs.' },
+        { k: 'p', x: '<mark>z = f(x, y) is a function of <b>two independent variables</b>; its domain is every pair (x, y) for which it is defined. f(x, y) = 2x² − 3y³ gives f(2, 1) = <b>5</b>, f(−1, 2) = <b>−22</b>, f(1, −2) = <b>26</b>, f(2, 3) = <b>−73</b>.</mark> Cost C(x, y) = 0.97x + 0.89y (x tennis balls, y volleyballs): domain x, y ≥ 0 (whole numbers); C(250, 700) = <b>865.50</b>, the cost of making 250 tennis balls and 700 volleyballs.' },
         { k: 'box', title: 'Definition', tone: 'formula', blocks: [{ k: 'p', x: '<b>fₓ = ∂f/∂x = lim [f(x + h, y) − f(x, y)]/h</b>: differentiate in x, treating y as a <b>constant</b>. <b>f<sub>y</sub> = ∂f/∂y = lim [f(x, y + h) − f(x, y)]/h</b>: differentiate in y, treating x as constant.' }] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The definition of the y-derivative is labelled ∂f/∂x on the slide; it is <b>∂f/∂y</b>. The deck also writes “Coff-Douglas” for the <b>Cobb–Douglas</b> production function.' }] },
         { k: 'step', n: '4', title: 'Worked', blocks: [{ k: 'ul', items: [
@@ -69,7 +69,7 @@ export const algebraDiffEq: Hb1Lesson = {
           'S = 3x + 2y³: Sₓ(2, 6) = <b>3</b>, S<sub>y</sub>(2, 6) = 6y² = <b>216</b>.',
           'f = x² + y² − 8x + 2y + 7: fₓ = 2x − 8 = 0 and f<sub>y</sub> = 2y + 2 = 0 at <b>(4, −1)</b>.',
         ] }] },
-        { k: 'p', x: 'The <b>Cobb–Douglas production function</b> Q(L, K) = A Lᵃ Kᵇ links output to labour L and capital K. <b>Qₗ</b> (∂Q/∂L) is the <b>marginal productivity of labour</b>; <b>Q<sub>K</sub></b> the <b>marginal productivity of capital</b>. To compare spending, estimate the change as fₓΔx (labour) and f<sub>y</sub>Δy (capital).' },
+        { k: 'p', x: '<mark>The <b>Cobb–Douglas production function</b> Q(L, K) = A Lᵃ Kᵇ links output to labour L and capital K.</mark> <b>Qₗ</b> (∂Q/∂L) is the <b>marginal productivity of labour</b>; <b>Q<sub>K</sub></b> the <b>marginal productivity of capital</b>. To compare spending, estimate the change as fₓΔx (labour) and f<sub>y</sub>Δy (capital).' },
         { k: 'step', n: '7', title: 'Worked', blocks: [{ k: 'ul', items: [
           'f = 4x<sup>0.75</sup>y<sup>0.25</sup>: realistic domain x ≥ 0, y ≥ 0; f(50, 60) ≈ <b>209</b> units from 50 of labour and 60 of capital.',
           'f = 1.64x<sup>0.64</sup>y<sup>0.4</sup>: fₓ = 1.0496x<sup>−0.36</sup>y<sup>0.4</sup>, f<sub>y</sub> = 0.656x<sup>0.64</sup>y<sup>−0.6</sup>; fₓ(100, 18) ≈ <b>0.64</b> (thousand gallons per extra hundred labour hours), f<sub>y</sub>(110, 20) ≈ <b>2.20</b> (per extra thousand of capital).',

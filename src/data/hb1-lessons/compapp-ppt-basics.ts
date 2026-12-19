@@ -22,7 +22,7 @@ export const compappPptBasics: Hb1Lesson = {
       kicker: 'Ideas into slides',
       blocks: [
         { k: 'p', x: '<b>Microsoft PowerPoint</b> is a <b>presentation program</b> for turning ideas into professional, convincing presentations, from annual sales figures for a large audience to a personal slide show of a trip. Start it: <b>Start</b> → search “PowerPoint” → click its icon (or a desktop icon).' },
-        { k: 'p', x: 'PowerPoint opens in <b>Backstage view</b> (also File → New), offering a <b>Blank Presentation</b> (selected by default) or a <b>template</b>. For a template: File → New → pick one → choose a <b>colour scheme</b> → <b>Create</b>. A new presentation starts with a <b>Title Slide</b> layout.' },
+        { k: 'p', x: '<mark>PowerPoint opens in <b>Backstage view</b> (also File → New), offering a <b>Blank Presentation</b> (selected by default) or a <b>template</b>.</mark> For a template: File → New → pick one → choose a <b>colour scheme</b> → <b>Create</b>. A new presentation starts with a <b>Title Slide</b> layout.' },
         { k: 'table', head: ['Screen part', 'Role'], rows: [
           { c: ['Quick Access toolbar', 'Save, Undo, Redo and other favourite commands, top left (customisable)'] },
           { c: ['Ribbon and tabs', 'File, Home, Insert, Design, Transitions, Animations, Slide Show, Review, View'] },
@@ -37,7 +37,7 @@ export const compappPptBasics: Hb1Lesson = {
       title: 'Slides, layouts and views',
       kicker: 'Placeholders hold the content',
       blocks: [
-        { k: 'p', x: '<b>Placeholders</b> are areas of a slide with <b>dotted borders</b> that can hold text, pictures, charts and more. Some show <b>placeholder text</b> to replace and small <b>icons</b> (Insert Picture, Chart, SmartArt, Table, Video) to click. Placeholder text and icons disappear as soon as you type or insert. A <b>slide layout</b> arranges the placeholders; each has a name (e.g. <b>Title and Content</b>) and a thumbnail showing the arrangement.' },
+        { k: 'p', x: '<b>Placeholders</b> are areas of a slide with <b>dotted borders</b> that can hold text, pictures, charts and more. <mark>Some show <b>placeholder text</b> to replace and small <b>icons</b> (Insert Picture, Chart, SmartArt, Table, Video) to click.</mark> Placeholder text and icons disappear as soon as you type or insert. A <b>slide layout</b> arranges the placeholders; each has a name (e.g. <b>Title and Content</b>) and a thumbnail showing the arrangement.' },
         { k: 'table', head: ['Task', 'How'], rows: [
           { c: ['Insert a slide', 'Home → Slides → <b>New Slide</b> → choose a layout; it appears in the slide pane and the slides tab'] },
           { c: ['Change a slide’s layout', 'Select the slide → Home → <b>Layout</b> → choose one'] },
@@ -57,7 +57,7 @@ export const compappPptBasics: Hb1Lesson = {
       title: 'Saving and file formats',
       kicker: 'Save As first, then Save',
       blocks: [
-        { k: 'p', x: 'The first time, use <b>Save As</b> (File → Save As → location → file type → name → Save); after that <b>Save</b> (File → Save, or Ctrl + S) keeps the same name and place.' },
+        { k: 'p', x: '<mark>The first time, use <b>Save As</b> (File → Save As → location → file type → name → Save); after that <b>Save</b> (File → Save, or Ctrl + S) keeps the same name and place.</mark>' },
         { k: 'table', head: ['Format', 'Use'], rows: [
           { c: ['<b>.pptx</b> PowerPoint Presentation', 'The default for PowerPoint 2007 and later'] },
           { c: ['<b>.pptm</b> Macro-Enabled Presentation', 'Supports macros'] },
@@ -83,8 +83,8 @@ export const compappPptBasics: Hb1Lesson = {
           { c: ['Text Shadow', 'Adds a drop shadow'] },
           { c: ['Change Case', 'Sentence case, lowercase, UPPERCASE, Capitalize Each Word, tOGGLE cASE, without retyping'] },
         ] },
-        { k: 'p', x: '<b>Alignment</b> (Home → Paragraph): <b>Align Left</b>, <b>Center</b> (equal distance from left and right), <b>Align Right</b>, <b>Justify</b> (lines up with both margins). It aligns text within its <b>placeholder or text box</b>, not across the slide.' },
-        { k: 'p', x: 'A <b>theme</b> is a predefined combination of <b>colours, fonts and effects</b>; the default is the <b>Office Theme</b>. Design → Themes → hover for a live preview (the name appears) → click to apply. Applying a theme <b>before</b> typing means text will not move later; typing some text first lets the live preview show how your own text will look. Fonts you changed by hand do <b>not</b> change with a new theme. You can modify a theme’s colours, fonts and effects (making a custom theme) and save it.' },
+        { k: 'p', x: '<mark><b>Alignment</b> (Home → Paragraph): <b>Align Left</b>, <b>Center</b> (equal distance from left and right), <b>Align Right</b>, <b>Justify</b> (lines up with both margins).</mark> It aligns text within its <b>placeholder or text box</b>, not across the slide.' },
+        { k: 'p', x: 'A <b>theme</b> is a predefined combination of <b>colours, fonts and effects</b>; the default is the <b>Office Theme</b>. Design → Themes → hover for a live preview (the name appears) → click to apply. Applying a theme <b>before</b> typing means text will <i>not</i> move later; typing some text first lets the live preview show how your own text will look. Fonts you changed by hand do <b>not</b> change with a new theme. You can modify a theme’s colours, fonts and effects (making a custom theme) and save it.' },
         { k: 'p', x: '<b>Background styles</b> (Design → Background Styles, or Format Background) are fill variations based on the theme colours, so they differ from theme to theme (Urban’s are not Apex’s) and update when the theme changes. <b>Format Background</b> opens a pane for your own colours, gradients or pictures.' },
         { k: 'p', x: '<b>Text boxes</b> place text anywhere, outside the layout’s placeholders: Insert → <b>Text Box</b> → click and drag to the width. <b>Move</b>: point at the border until the pointer is a cross with arrows, drag. <b>Resize</b>: drag a square side handle or a round corner handle. <b>Rotate</b>: drag the circular arrow at the top.' },
         { k: 'p', x: '<b>Moving text</b>: Copy then Paste at the insertion point, or select and <b>drag and drop</b> it (a small box under the pointer shows text is being moved).' },
@@ -95,7 +95,7 @@ export const compappPptBasics: Hb1Lesson = {
       title: 'Lists and tables',
       kicker: 'Organising information on a slide',
       blocks: [
-        { k: 'p', x: '<b>Bulleted and numbered lists</b> emphasise points and are easier for an audience to read than paragraphs. In a <b>content placeholder</b>, text is a bulleted list by default: click (the insertion point sits right of the bullet), type (long lines wrap), press <b>Enter</b> for the next bullet. A content placeholder can also insert tables, charts, SmartArt, pictures, clip art and media.' },
+        { k: 'p', x: '<mark><b>Bulleted and numbered lists</b> emphasise points and are easier for an audience to read than paragraphs.</mark> In a <b>content placeholder</b>, text is a bulleted list by default: click (the insertion point sits right of the bullet), type (long lines wrap), press <b>Enter</b> for the next bullet. A content placeholder can also insert tables, charts, SmartArt, pictures, clip art and media.' },
         { k: 'table', head: ['Task', 'How'], rows: [
           { c: ['Another bullet style', 'Select the list → arrow by <b>Bullets</b> (Home → Paragraph) → choose'] },
           { c: ['A picture as a bullet', 'Bullets → <b>Bullets and Numbering</b> → <b>Picture</b> → choose (or Import your own) → OK'] },

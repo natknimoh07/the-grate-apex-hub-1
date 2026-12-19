@@ -23,7 +23,7 @@ export const bmcCarboxylicAcids: Hb1Lesson = {
       title: 'The carboxyl group',
       kicker: 'RCOOH',
       blocks: [
-        { k: 'p', x: 'A <b>carboxylic acid</b> has an <b>acyl group (RCO–)</b> joined to a <b>hydroxyl (–OH)</b>: the <b>carboxyl group</b>, written –COOH or –CO<sub>2</sub>H. With an alkyl group it is an <b>aliphatic</b> acid; with an aryl group, an <b>aromatic</b> acid.', lede: 1 },
+        { k: 'p', x: '<mark>A <b>carboxylic acid</b> has an <b>acyl group (RCO–)</b> joined to a <b>hydroxyl (–OH)</b>: the <b>carboxyl group</b>, written –COOH or –CO<sub>2</sub>H.</mark> With an alkyl group it is an <b>aliphatic</b> acid; with an aryl group, an <b>aromatic</b> acid.', lede: 1 },
         { k: 'p', x: 'Carboxylic acids are the starting materials for the <b>acyl derivatives</b> — esters, amides and acid chlorides — and are common in nature from the oxidation of aldehydes and alcohols in metabolism: <b>acetic acid</b> in vinegar, <b>butanoic acid</b> in rancid butter, and the long-chain acids released when fats break down. Drugs such as <b>salicylic acid</b> and <b>acetylsalicylic acid</b> (aspirin) carry the group.' },
       ],
     },
@@ -52,7 +52,7 @@ export const bmcCarboxylicAcids: Hb1Lesson = {
       title: 'Physical properties',
       kicker: 'Dimers',
       blocks: [
-        { k: 'p', x: 'Two carboxylic acid molecules hold each other by <b>two hydrogen bonds</b>, forming a <b>dimer</b>. That is why acids boil <b>higher than similar alcohols</b> (acetic acid boils at <b>118 °C</b>) and why they dissolve even in fairly non-polar solvents such as chloroform — as dimers.', lede: 1 },
+        { k: 'p', x: '<mark>Two carboxylic acid molecules hold each other by <b>two hydrogen bonds</b>, forming a <b>dimer</b>.</mark> That is why acids boil <b>higher than similar alcohols</b> (acetic acid boils at <b>118 °C</b>) and why they dissolve even in fairly non-polar solvents such as chloroform — as dimers.', lede: 1 },
         { k: 'ul', items: [
           '<b>Solubility in water</b> falls as the chain grows: up to <b>4 carbons</b> they mix completely with water. They are more soluble in alcohol.',
           '<b>Melting points:</b> aliphatic acids with <b>more than 8 carbons</b> are solids. <b>Cis double bonds lower</b> the melting point, because the kinks stop the chains packing. Among the 18-carbon acids: stearic acid (saturated) <b>72 °C</b>, oleic (one cis bond) <b>16 °C</b>, linoleic (two cis bonds) <b>−5 °C</b>.',
@@ -66,7 +66,7 @@ export const bmcCarboxylicAcids: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'Carboxylic acids are more acidic than alcohols and acetylene. The full order in the lecture: <b>CH<sub>4</sub> &lt; NH<sub>3</sub> &lt; HC≡CH &lt; ROH &lt; H<sub>2</sub>O &lt; H<sub>2</sub>CO<sub>3</sub> &lt; RCOOH &lt; HF</b>.', lede: 1 },
         { k: 'p', x: 'They react with active metals (RCOOH + Na → RCOO<sup>−</sup>Na<sup>+</sup> + H<sub>2</sub>) and with bases: NaOH removes the proton to form a <b>salt</b>, and a strong acid such as HCl turns the salt back into the acid. Being stronger than carbonic acid, they also release <b>CO<sub>2</sub> from NaHCO<sub>3</sub></b>.' },
-        { k: 'p', x: 'Salts are odourless solids; the <b>Na<sup>+</sup>, K<sup>+</sup>, Li<sup>+</sup> and NH<sub>4</sub><sup>+</sup></b> salts dissolve in water but not in non-polar solvents (hexane, dichloromethane). <b>Soap</b> is the soluble sodium salt of a long-chain fatty acid.' },
+        { k: 'p', x: '<mark>Salts are odourless solids; the <b>Na<sup>+</sup>, K<sup>+</sup>, Li<sup>+</sup> and NH<sub>4</sub><sup>+</sup></b> salts dissolve in water but not in non-polar solvents (hexane, dichloromethane).</mark> <b>Soap</b> is the soluble sodium salt of a long-chain fatty acid.' },
         { k: 'h', x: 'Substituents change acidity', l: 3 },
         { k: 'p', x: 'For substituted benzoic acids (K<sub>a</sub> × 10<sup>−5</sup>): p-aminobenzoic 1.4 &lt; p-hydroxybenzoic 2.6 &lt; p-methoxybenzoic 3.3 &lt; p-toluic 4.2 &lt; benzoic 6.3 &lt; p-chlorobenzoic 10.3 &lt; <b>p-nitrobenzoic 36.0</b>. Electron-donating groups (–NH<sub>2</sub>, –OH, –OCH<sub>3</sub>, –CH<sub>3</sub>) weaken the acid; electron-withdrawing groups (–Cl, –NO<sub>2</sub>) strengthen it by stabilising the carboxylate ion.' },
       ],
@@ -82,7 +82,7 @@ export const bmcCarboxylicAcids: Hb1Lesson = {
           '<b>Oxidising an alkylbenzene</b> with hot KMnO<sub>4</sub> or chromic acid: toluene or ethylbenzene → <b>benzoic acid</b>; p-xylene → terephthalic acid. This gives aromatic acids only.',
           'From the acid derivatives.',
         ] },
-        { k: 'p', x: '<b>Reduction:</b> LiAlH<sub>4</sub>, then H<sup>+</sup>, reduces RCOOH to a <b>primary alcohol</b>, RCH<sub>2</sub>OH (octanoic acid → 1-octanol).', lede: 1 },
+        { k: 'p', x: '<mark><b>Reduction:</b> LiAlH<sub>4</sub>, then H<sup>+</sup>, reduces RCOOH to a <b>primary alcohol</b>, RCH<sub>2</sub>OH (octanoic acid → 1-octanol).</mark>', lede: 1 },
       ],
     },
   ],
@@ -138,7 +138,7 @@ export const bmcAcidDerivatives: Hb1Lesson = {
           { c: ['–OR′', 'Ester', 'RCOOR′'] },
           { c: ['–NH<sub>2</sub>', 'Amide', 'RCONH<sub>2</sub>'] },
         ] },
-        { k: 'p', x: 'They react by <b>nucleophilic acyl substitution</b>: a nucleophile adds to the acyl carbon and the old group leaves. The better that group is at leaving, the more reactive the derivative.' },
+        { k: 'p', x: '<mark>They react by <b>nucleophilic acyl substitution</b>: a nucleophile adds to the acyl carbon and the old group leaves.</mark> The better that group is at leaving, the more reactive the derivative.' },
         { k: 'box', title: 'Reactivity order', tone: 'formula', blocks: [{ k: 'p', x: '<b>Acid chloride &gt; acid anhydride &gt; ester &gt; amide.</b> All can be made from the acid, and the less reactive ones (esters, amides) are readily made from the more reactive ones (chlorides, anhydrides) — never the reverse.' }] },
       ],
     },
@@ -147,7 +147,7 @@ export const bmcAcidDerivatives: Hb1Lesson = {
       title: 'Acid chlorides and anhydrides',
       kicker: 'The activated forms',
       blocks: [
-        { k: 'p', x: 'An <b>acid chloride</b> is an <b>activated</b> carboxylic acid: chloride is a good leaving group, so it undergoes acyl substitution easily. It is made by treating the acid with <b>thionyl chloride (SOCl<sub>2</sub>)</b>, or PCl<sub>3</sub> or PCl<sub>5</sub>: RCOOH → RCOCl.', lede: 1 },
+        { k: 'p', x: '<mark>An <b>acid chloride</b> is an <b>activated</b> carboxylic acid: chloride is a good leaving group, so it undergoes acyl substitution easily.</mark> It is made by treating the acid with <b>thionyl chloride (SOCl<sub>2</sub>)</b>, or PCl<sub>3</sub> or PCl<sub>5</sub>: RCOOH → RCOCl.', lede: 1 },
         { k: 'p', x: 'An <b>acid anhydride</b> can be made directly by heating the acid to about <b>200 °C</b> with an acid catalyst, which removes water between two molecules — good for <b>acetic anhydride</b> and for five- or six-membered ring anhydrides, such as the one from <b>phthalic acid</b>.' },
       ],
     },
@@ -160,7 +160,7 @@ export const bmcAcidDerivatives: Hb1Lesson = {
           { title: 'Direct: Fischer esterification', blocks: [{ k: 'p', x: 'Acid + alcohol, with an <b>acid catalyst</b> (the alcohol is a weak nucleophile) → ester + water. <b>Every step is reversible</b>, so the reaction reaches equilibrium and often does not favour the ester. Push it on by using an <b>excess of the alcohol or acid</b>, or by <b>removing a product</b>.' }] },
           { title: 'Indirect: via the acid chloride', blocks: [{ k: 'p', x: 'Convert the acid to the acid chloride first (PCl<sub>3</sub> or SOCl<sub>2</sub>), then add the alcohol: the alcohol adds to the carbonyl, chloride leaves, and a proton is lost. Good yield, and <b>not reversible</b>.' }] },
         ] },
-        { k: 'p', x: 'Esters typically have a pleasant, <b>fruity smell</b> and are only slightly polar (from the alkanes lecture).' },
+        { k: 'p', x: '<mark>Esters typically have a pleasant, <b>fruity smell</b> and are only slightly polar (from the alkanes lecture).</mark>' },
       ],
     },
     {
@@ -169,7 +169,7 @@ export const bmcAcidDerivatives: Hb1Lesson = {
       kicker: 'Usually made indirectly',
       blocks: [
         { k: 'p', x: 'Mixing a carboxylic acid with <b>ammonia</b> simply gives an <b>ammonium salt</b> (RCOO<sup>−</sup>NH<sub>4</sub><sup>+</sup>): the base takes the acid’s proton. With an <b>amine</b> the same kind of salt forms, but heating it <b>above 100 °C</b> drives off water (as steam) and gives the amide.', lede: 1 },
-        { k: 'p', x: 'The reliable route is <b>indirect</b>: make the <b>acid chloride</b>, then add ammonia or an amine. A base — <b>NaOH or pyridine</b> — is added to remove the HCl by-product. 3-Methylbutanoic acid → its acid chloride (PCl<sub>3</sub>) → the amide (NH<sub>3</sub>).' },
+        { k: 'p', x: '<mark>The reliable route is <b>indirect</b>: make the <b>acid chloride</b>, then add ammonia or an amine.</mark> A base — <b>NaOH or pyridine</b> — is added to remove the HCl by-product. 3-Methylbutanoic acid → its acid chloride (PCl<sub>3</sub>) → the amide (NH<sub>3</sub>).' },
       ],
     },
   ],

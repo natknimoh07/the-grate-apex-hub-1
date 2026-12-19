@@ -22,7 +22,7 @@ export const entomologySandfliesScabies: Hb1Lesson = {
       title: 'Phlebotomine sandflies',
       kicker: 'The only vectors of Leishmania',
       blocks: [
-        { k: 'p', x: 'Order Diptera → suborder Nematocera → family <b>Psychodidae</b> → subfamily <b>Phlebotominae</b>. Of about <b>700 species</b>, only about <b>90 bite humans</b>. They are the <b>only vectors of Leishmania</b>, and also carry <b>sandfly fever</b> (a virus), <b>Carrion’s disease</b> (Bartonella bacilliformis) and vesicular stomatitis virus.' },
+        { k: 'p', x: '<mark>Order Diptera → suborder Nematocera → family <b>Psychodidae</b> → subfamily <b>Phlebotominae</b>.</mark> Of about <b>700 species</b>, only about <b>90 bite humans</b>. They are the <b>only vectors of Leishmania</b>, and also carry <b>sandfly fever</b> (a virus), <b>Carrion’s disease</b> (Bartonella bacilliformis) and vesicular stomatitis virus.' },
         { k: 'table', head: ['Old World genera', 'New World genera'], rows: [
           { c: ['<b>Phlebotomus</b> (the vector), Sergentomyia, Chinius', '<b>Lutzomyia</b> (the vector), Brumptomyia, Warileya'] },
         ] },
@@ -52,7 +52,7 @@ export const entomologySandfliesScabies: Hb1Lesson = {
         { k: 'step', n: '1', title: 'Bite', blocks: [{ k: 'p', x: 'An infected sandfly injects <b>promastigotes</b> into the skin.' }] },
         { k: 'step', n: '2', title: 'In man', blocks: [{ k: 'p', x: 'They lose the flagellum, become <b>amastigotes</b> inside macrophages and other reticuloendothelial cells, multiply until the cell bursts and infect more cells (in visceral disease, destroying liver and spleen).' }] },
         { k: 'step', n: '3', title: 'In the fly', blocks: [{ k: 'p', x: 'A sandfly feeding on an infected person takes up amastigotes, which become <b>promastigotes</b>, multiply by <b>binary fission</b> in the <b>midgut</b> and move to the <b>proboscis</b>.' }] },
-        { k: 'p', x: 'Leishmaniasis is a <b>zoonosis</b> affecting about <b>12 million</b> people in <b>88 countries</b>; in Ghana cases are reported around <b>Ho</b> (3–4% reported, 12–32% suspected; Kweku et al., 2011).' },
+        { k: 'p', x: '<mark>Leishmaniasis is a <b>zoonosis</b> affecting about <b>12 million</b> people in <b>88 countries</b>; in Ghana cases are reported around <b>Ho</b> (3–4% reported, 12–32% suspected; Kweku et al., 2011).</mark>' },
         { k: 'table', head: ['Disease', 'Species', 'World / vector', 'Clinical picture'], rows: [
           { c: ['<b>Cutaneous</b> (Oriental sore)', '<b>L. tropica</b> (also L. major, L. aethiopica, L. infantum); New World <b>L. mexicana</b> (chiclero ulcer, bay sore)', 'Old World, Phlebotomus (New World, Lutzomyia); reservoirs dogs, foxes, rodents', 'After 2–8 weeks a red itchy papule at the bite enlarges and <b>ulcerates</b>; crusted, exuding; heals in months with a <b>disfiguring scar</b>'] },
           { c: ['<b>Mucocutaneous</b> (espundia)', '<b>L. braziliensis</b>', 'New World (Central and South America), <b>Lutzomyia</b>; dogs', 'Skin lesion, then spread by lymphatics to the <b>nose, palate, pharynx and lips</b>, destroying mucosa: severe facial mutilation, even loss of speech; responds poorly to treatment'] },
@@ -72,7 +72,7 @@ export const entomologySandfliesScabies: Hb1Lesson = {
       title: 'The scabies mite: Sarcoptes scabiei',
       kicker: 'An arachnid that lives in the skin',
       blocks: [
-        { k: 'p', x: '<i>Sarcoptes scabiei</i> is a <b>permanent ectoparasite</b> that burrows in the epidermis, found worldwide, causing <b>scabies</b> (acariasis, “Norwegian itch”). It is an <b>arachnid</b> (subclass Acari), so unlike an insect it has <b>no wings, no antennae, no compound eyes</b> and <b>four pairs of legs</b>. Its body is the <b>idiosoma</b> (prosoma and opisthosoma fused) with a false head, the <b>capitulum</b>, bearing sensory <b>pedipalps</b>, cutting <b>chelicerae</b> and the hypostome, but no mandibles, maxillae or hypopharynx.' },
+        { k: 'p', x: '<mark><i>Sarcoptes scabiei</i> is a <b>permanent ectoparasite</b> that burrows in the epidermis, found worldwide, causing <b>scabies</b> (acariasis, “Norwegian itch”).</mark> It is an <b>arachnid</b> (subclass Acari), so unlike an insect it has <b>no wings, no antennae, no compound eyes</b> and <b>four pairs of legs</b>. Its body is the <b>idiosoma</b> (prosoma and opisthosoma fused) with a false head, the <b>capitulum</b>, bearing sensory <b>pedipalps</b>, cutting <b>chelicerae</b> and the hypostome, but no mandibles, maxillae or hypopharynx.' },
         { k: 'table', head: ['Feature', 'Adult mite'], rows: [
           { c: ['Size and shape', '<b>0.3–0.5 mm</b>, barely visible; whitish, oval, flat below and convex above'] },
           { c: ['Cuticle', 'Soft, with wavy parallel striations and <b>backward-pointing spines</b> that act as a ratchet in the burrow'] },

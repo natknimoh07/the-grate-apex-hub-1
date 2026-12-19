@@ -30,7 +30,7 @@ export const cellstructMicroscopy: Hb1Lesson = {
           { c: ['Ångström (Å)', '10<sup>−10</sup> m = 0.1 nm', 'Atoms and bonds (older unit)'] },
         ] },
         { k: 'h', x: 'Simple microscopes', l: 3 },
-        { k: 'p', x: 'There are two kinds of light microscope: <b>simple</b> and <b>compound</b>. A <b>simple microscope has only one lens</b>, e.g. a magnifying glass or a <b>loupe</b> (a small magnifier with no handle, its lens in an opaque cylinder or a folding case). Modern ones are hand-held, for field work and quick looks.' },
+        { k: 'p', x: '<mark>There are two kinds of light microscope: <b>simple</b> and <b>compound</b>.</mark> A <b>simple microscope has only one lens</b>, e.g. a magnifying glass or a <b>loupe</b> (a small magnifier with no handle, its lens in an opaque cylinder or a folding case). Modern ones are hand-held, for field work and quick looks.' },
         ostxMicro('m02-02-hooke.jpg', 900, 552, 'Robert Hooke’s compound microscope (a) and his drawing of cork (b), from Micrographia (1665).', 'Hooke saw the empty walls of dead cork cells and named them “cells”.'),
         { k: 'cards', items: [
           { title: 'Antonie van Leeuwenhoek (1632–1723)', blocks: [{ k: 'p', x: 'Ground his own tiny, powerful <b>single-lens (simple)</b> microscopes and was the first to see living microorganisms (bacteria, protozoa), his “<b>animalcules</b>”.' }] },
@@ -75,7 +75,7 @@ export const cellstructMicroscopy: Hb1Lesson = {
           { c: ['Coarse / fine focus', 'Coarse for rough focusing at low power; fine for sharp focus, especially at high power'] },
           { c: ['Illuminator, rheostat', 'Light source and its brightness control'] },
         ] },
-        { k: 'p', x: '<b>Light path</b>: source → condenser (diaphragm) → specimen → objective → eyepiece → eye. <b>Total magnification = objective × eyepiece</b> (40× × 10× = 400×).' },
+        { k: 'p', x: '<mark><b>Light path</b>: source → condenser (diaphragm) → specimen → objective → eyepiece → eye.</mark> <b>Total magnification = objective × eyepiece</b> (40× × 10× = 400×).' },
       ],
     },
     {
@@ -84,7 +84,7 @@ export const cellstructMicroscopy: Hb1Lesson = {
       kicker: 'Bigger is not always better',
       blocks: [
         { k: 'p', x: 'A microscope has two separate jobs: <b>magnification</b> (enlargement) and <b>resolution</b> (showing two close objects as separate). They depend on each other: <b>enlarging without more detail is of little use</b>.' },
-        { k: 'term', name: 'Magnification', def: 'The ratio of the size of the final image to the size of the specimen; it depends on the <b>focal lengths</b> of the lenses and how they are arranged. Ordinary glass compound microscopes: <b>25×–1500×</b>; with oil immersion, about <b>2000×</b> is still useful.' },
+        { k: 'term', name: 'Magnification', def: '<mark>The ratio of the size of the final image to the size of the specimen; it depends on the <b>focal lengths</b> of the lenses and how they are arranged.</mark> Ordinary glass compound microscopes: <b>25×–1500×</b>; with oil immersion, about <b>2000×</b> is still useful.' },
         { k: 'term', name: 'Empty magnification', def: 'Magnifying beyond about <b>2000×</b> in a light microscope: the image gets bigger but <b>no new detail</b> appears, because resolution has reached its limit.' },
         { k: 'term', name: 'Parfocal', def: 'Objectives that <b>stay in focus when you switch power</b> (e.g. from 10× to 40×), needing only a touch of the fine focus.' },
         { k: 'term', name: 'Working distance', def: 'The gap between the objective lens and the specimen. It is long at low power and <b>shrinks as magnification rises</b>; oil-immersion lenses almost <b>touch</b> the slide (through a film of oil). So always <b>start with the lowest-power objective</b> and raise the power carefully, to avoid crushing the slide or scratching the lens.' },
@@ -95,7 +95,7 @@ export const cellstructMicroscopy: Hb1Lesson = {
       title: 'Resolution and numerical aperture',
       kicker: 'NA = n sin U; r = 0.61λ/NA',
       blocks: [
-        { k: 'p', x: '<b>Resolution (resolving power)</b> is how fine a detail a lens shows. Two small objects far apart are seen as two; moved closer, a point comes where they blur into one. Only a lens with <b>better resolving power</b> can separate them again; more magnification cannot.' },
+        { k: 'p', x: '<mark><b>Resolution (resolving power)</b> is how fine a detail a lens shows.</mark> Two small objects far apart are seen as two; moved closer, a point comes where they blur into one. Only a lens with <b>better resolving power</b> can separate them again; more magnification cannot.' },
         { k: 'h', x: '1. Numerical aperture (NA)', l: 3 },
         { k: 'p', x: 'Fine detail <b>diffracts</b> light; the finer the detail, the wider the angle. The more of these diffracted rays a lens collects, the better it resolves. Its light-collecting capacity is the <b>numerical aperture</b>:' },
         { k: 'box', title: 'NA = n sin U', tone: 'formula', blocks: [{ k: 'ul', items: [

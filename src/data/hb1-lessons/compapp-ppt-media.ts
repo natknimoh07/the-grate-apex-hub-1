@@ -21,7 +21,7 @@ export const compappPptMedia: Hb1Lesson = {
       title: 'Pictures',
       kicker: 'Showing, not just telling',
       blocks: [
-        { k: 'p', x: 'Some information is clearer as <b>multimedia</b> (pictures, clip art, sound, video) than as text. Pictures and clip art can be inserted from the <b>Ribbon</b> or from the icons in a <b>content placeholder</b>; either way the image lands centred in the selected placeholder.' },
+        { k: 'p', x: '<mark>Some information is clearer as <b>multimedia</b> (pictures, clip art, sound, video) than as text.</mark> Pictures and clip art can be inserted from the <b>Ribbon</b> or from the icons in a <b>content placeholder</b>; either way the image lands centred in the selected placeholder.' },
         { k: 'step', n: '1', title: 'Insert a picture from the Ribbon', blocks: [{ k: 'p', x: '<b>Insert</b> tab → <b>Pictures</b> (Illustrations group; called Insert Picture in older versions) → the Insert Picture dialog → find and select the file → <b>Insert</b>.' }] },
         { k: 'table', head: ['To', 'Do this', 'Why it matters'], rows: [
           { c: ['Resize in proportion', 'Drag a <b>corner</b> sizing handle (the pointer becomes a two-headed arrow/cross)', 'Height and width change together, so the picture is not distorted'] },
@@ -47,7 +47,7 @@ export const compappPptMedia: Hb1Lesson = {
       title: 'SmartArt',
       kicker: 'Text as a diagram',
       blocks: [
-        { k: 'p', x: '<b>SmartArt</b> builds designer-quality diagrams from text, and can <b>convert an existing bulleted list</b> into a diagram (Home → Convert to SmartArt). Insert one with <b>Insert → SmartArt</b> (Illustrations group) → choose a category, then a layout → <b>OK</b>; type into the Text pane or the shapes.' },
+        { k: 'p', x: '<mark><b>SmartArt</b> builds designer-quality diagrams from text, and can <b>convert an existing bulleted list</b> into a diagram (Home → Convert to SmartArt).</mark> Insert one with <b>Insert → SmartArt</b> (Illustrations group) → choose a category, then a layout → <b>OK</b>; type into the Text pane or the shapes.' },
         { k: 'table', head: ['SmartArt category', 'Shows'], rows: [
           { c: ['List', 'Items in no particular order'] },
           { c: ['Process', 'Steps in sequence (e.g. glycolysis stages)'] },
@@ -65,7 +65,7 @@ export const compappPptMedia: Hb1Lesson = {
       title: 'Aligning, grouping and ordering objects',
       kicker: 'Neat slides without guesswork',
       blocks: [
-        { k: 'p', x: 'Pictures, shapes and text boxes are all <b>objects</b>. Dragging them into line by eye is slow and inexact, so use the <b>Arrange</b> group on the Format tab. To select several objects, drag a <b>selection box</b> around them (or Shift/Ctrl + click); every one shows sizing handles and the Format tab appears.' },
+        { k: 'p', x: '<mark>Pictures, shapes and text boxes are all <b>objects</b>.</mark> Dragging them into line by eye is slow and inexact, so use the <b>Arrange</b> group on the Format tab. To select several objects, drag a <b>selection box</b> around them (or Shift/Ctrl + click); every one shows sizing handles and the Format tab appears.' },
         { k: 'p', x: '<b>Align</b> has six basic options: <b>Align Left, Align Center, Align Right</b> (horizontal) and <b>Align Top, Align Middle, Align Bottom</b> (vertical). What they line up against depends on the setting in the same menu:' },
         { k: 'cards', items: [
           { title: 'Align Selected Objects', blocks: [{ k: 'p', x: 'Lines the objects up with <b>each other</b>: Align Top moves them to the top of the highest one.' }] },
@@ -88,7 +88,7 @@ export const compappPptMedia: Hb1Lesson = {
       kicker: 'Video and audio on a slide',
       blocks: [
         { k: 'p', x: '<b>Insert a movie</b>: select the slide → <b>Insert</b> → arrow on <b>Video</b> (Movie in 2007), Media group → <b>Video on My PC</b> / Movie from File → choose the file → Insert (OK). In a content placeholder, the <b>Insert Media Clip</b> (video) icon does the same. The video’s tools tabs appear. Choose when it plays: <b>Automatically</b> (as soon as the slide appears in Slide Show) or <b>When Clicked</b>. Resize with the sizing handles as for a picture; select it and press <b>Delete</b> to remove it.' },
-        { k: 'p', x: '<b>Insert sound</b>: from a file, the clip organizer (older versions) or a CD track. Select the slide → Insert → arrow on <b>Audio</b> (Sound) → <b>Audio on My PC</b> → choose → Insert; a <b>sound icon</b> appears and you choose Automatically or When Clicked. You decide whether music plays on one slide or right through the show.' },
+        { k: 'p', x: '<mark><b>Insert sound</b>: from a file, the clip organizer (older versions) or a CD track.</mark> Select the slide → Insert → arrow on <b>Audio</b> (Sound) → <b>Audio on My PC</b> → choose → Insert; a <b>sound icon</b> appears and you choose Automatically or When Clicked. You decide whether music plays on one slide or right through the show.' },
         { k: 'table', head: ['Audio Tools option (Playback)', 'Does'], rows: [
           { c: ['<b>Preview / Play</b>', 'Listen before the show'] },
           { c: ['<b>Volume</b>', 'Low, medium, high or mute'] },

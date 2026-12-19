@@ -33,7 +33,7 @@ export const anatomyMuscleTissue: Hb1Lesson = {
           { c: ['<b>Cardiac</b>', 'Yes', 'Involuntary', '<b>Autorhythmic</b> (built-in pacemaker)'] },
           { c: ['<b>Smooth</b>', '<b>No</b>', 'Involuntary', 'Walls of hollow organs and vessels; arrector pili'] },
         ] },
-        { k: 'p', x: 'Striations appear where actin and myosin are lined up in register in <b>sarcomeres</b>. Smooth muscle has the same proteins but <b>not arranged in sarcomeres</b> (they run obliquely to dense bodies), so it has no cross-striations. Involuntary muscle can start contracting on its own and is also stimulated by <b>autonomic nerves, some hormones and local metabolites</b>.' },
+        { k: 'p', x: '<mark>Striations appear where actin and myosin are lined up in register in <b>sarcomeres</b>.</mark> Smooth muscle has the same proteins but <b>not arranged in sarcomeres</b> (they run obliquely to dense bodies), so it has no cross-striations. Involuntary muscle can start contracting on its own and is also stimulated by <b>autonomic nerves, some hormones and local metabolites</b>.' },
       ],
     },
     {
@@ -53,7 +53,7 @@ export const anatomyMuscleTissue: Hb1Lesson = {
         ostx('1022-muscle-fibers-small.jpg', 801, 642, 'A skeletal muscle fibre: sarcolemma, myofibrils, sarcoplasmic reticulum, T tubules and peripheral nuclei.', 'Each myofibril is wrapped in SR; T tubules dive in between.'),
         ostx('1023-t-tubule.jpg', 577, 368, 'A T tubule between two terminal cisternae of the SR: a triad.', 'The T tubule brings the signal; the cisternae release the calcium.'),
         { k: 'h', x: 'The sarcomere', l: 3 },
-        { k: 'p', x: 'Myofibrils are made of <b>actin, myosin, titin</b> and other proteins organised into <b>sarcomeres</b>, repeating units from one <b>Z disc</b> to the next. In the overlap region <b>six thin filaments surround each thick filament</b>. Contraction is the thick and thin filaments <b>sliding</b> over each other.' },
+        { k: 'p', x: '<mark>Myofibrils are made of <b>actin, myosin, titin</b> and other proteins organised into <b>sarcomeres</b>, repeating units from one <b>Z disc</b> to the next.</mark> In the overlap region <b>six thin filaments surround each thick filament</b>. Contraction is the thick and thin filaments <b>sliding</b> over each other.' },
         { k: 'table', head: ['Band', 'Contains', 'In contraction'], rows: [
           { c: ['<b>Z disc</b>', 'Disc of protein anchoring the thin filaments; the <b>boundary</b> of the sarcomere', 'Z discs move closer'] },
           { c: ['<b>I band</b> (light)', '<b>Thin filaments only</b>; bisected by the Z disc', '<b>Shortens</b>'] },
@@ -83,7 +83,7 @@ export const anatomyMuscleTissue: Hb1Lesson = {
           { c: ['<b>Epimysium</b>', 'The <b>whole muscle</b>; the main vessels and nerves enter through it'] },
         ] },
         ostx('1007-muscle-fibes-large.jpg', 1000, 1033, 'A skeletal muscle with its epimysium, fascicles wrapped in perimysium, and fibres wrapped in endomysium.', 'Same pattern as a nerve: endo-, peri-, epi-.'),
-        { k: 'p', x: 'The sheaths are continuous with <b>tendons</b>, which attach muscle to bone; a flat tendon is an <b>aponeurosis</b>. <b>Fascia</b>, dense connective tissue lining the body wall and limbs, holds muscle groups together; subcutaneous tissue separates muscle from skin. Skeletal muscle is mostly attached to bone, occasionally to skin (muscles of facial expression), and is found in the <b>tongue, pharynx and upper oesophagus</b>. It moves the body, keeps posture, stabilises joints and generates heat.' },
+        { k: 'p', x: '<mark>The sheaths are continuous with <b>tendons</b>, which attach muscle to bone; a flat tendon is an <b>aponeurosis</b>.</mark> <b>Fascia</b>, dense connective tissue lining the body wall and limbs, holds muscle groups together; subcutaneous tissue separates muscle from skin. Skeletal muscle is mostly attached to bone, occasionally to skin (muscles of facial expression), and is found in the <b>tongue, pharynx and upper oesophagus</b>. It moves the body, keeps posture, stabilises joints and generates heat.' },
         { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The slide calls the epimysium “dense regular” connective tissue. Histology texts (e.g. Ross) describe it as <b>dense irregular</b> connective tissue, continuous with the tendon (which is the dense regular part).' }] },
         { k: 'table', head: ['', 'Red (type I, slow oxidative)', 'White (type IIb, fast glycolytic)', 'Intermediate (type IIa, fast oxidative-glycolytic)'], rows: [
           { c: ['Size and colour', 'Small, red', 'Large, pale pink', 'Intermediate'] },
@@ -131,7 +131,7 @@ export const anatomyMuscleTissue: Hb1Lesson = {
       title: 'The neuromuscular junction, contraction and rigor',
       kicker: 'From nerve impulse to pull',
       blocks: [
-        { k: 'p', x: 'At the <b>neuromuscular (myoneural) junction</b>, the axon terminal lies over the <b>motor end plate</b> of the fibre, separated by the <b>synaptic cleft</b>.' },
+        { k: 'p', x: '<mark>At the <b>neuromuscular (myoneural) junction</b>, the axon terminal lies over the <b>motor end plate</b> of the fibre, separated by the <b>synaptic cleft</b>.</mark>' },
         { k: 'step', n: '1', title: 'Ca²⁺ enters', blocks: [{ k: 'p', x: 'The action potential opens <b>voltage-gated Ca<sup>2+</sup> channels</b> in the presynaptic terminal.' }] },
         { k: 'step', n: '2', title: 'ACh released', blocks: [{ k: 'p', x: 'Ca<sup>2+</sup> makes vesicles release <b>acetylcholine</b>.' }] },
         { k: 'step', n: '3', title: 'ACh binds', blocks: [{ k: 'p', x: 'ACh binds <b>ligand-gated Na<sup>+</sup> channels</b> (nicotinic receptors) on the end plate.' }] },
@@ -151,7 +151,7 @@ export const anatomyMuscleTissue: Hb1Lesson = {
       title: 'Disorders of muscle',
       kicker: 'Genes, autoimmunity, toxins and drugs',
       blocks: [
-        { k: 'p', x: 'Muscle has few disorders: <b>heart muscle is the exception</b>; skeletal muscle is remarkably resistant to infection; smooth muscle problems mostly come from external irritants.' },
+        { k: 'p', x: '<mark>Muscle has few disorders: <b>heart muscle is the exception</b>; skeletal muscle is remarkably resistant to infection; smooth muscle problems mostly come from external irritants.</mark>' },
         { k: 'table', head: ['Disorder', 'Key facts'], rows: [
           { c: ['<b>Muscular dystrophy</b>', 'Inherited muscle-destroying diseases; muscles degenerate and are replaced by fat and connective tissue'] },
           { c: ['<b>Duchenne muscular dystrophy</b>', '<b>X-linked recessive</b>; no <b>dystrophin</b> (an actin-binding protein); boys; fibres replaced by fat and fibrous tissue, can involve the heart; death usually before 20'] },

@@ -24,7 +24,7 @@ export const physiologyBlood: Hb1Lesson = {
       title: 'Blood and plasma',
       kicker: 'The liquid tissue',
       blocks: [
-        { k: 'p', x: 'Blood is the body’s only <b>liquid tissue</b>, and that is its point: it reaches every cell, fast. Everything it does is either <b>transport</b> (O<sub>2</sub>, CO<sub>2</sub>, nutrients, hormones, heat, wastes) or <b>defence</b> (against infection, and against leaks by clotting).' },
+        { k: 'p', x: '<mark>Blood is the body’s only <b>liquid tissue</b>, and that is its point: it reaches every cell, fast.</mark> Everything it does is either <b>transport</b> (O<sub>2</sub>, CO<sub>2</sub>, nutrients, hormones, heat, wastes) or <b>defence</b> (against infection, and against leaks by clotting).' },
         { k: 'ul', items: [
           '<b>Describe</b> the composition of blood and the roles of the plasma proteins.',
           '<b>Describe</b> red cells, their indices, their production and what they need.',
@@ -54,7 +54,7 @@ export const physiologyBlood: Hb1Lesson = {
       title: 'Red blood cells',
       kicker: 'A bag of haemoglobin',
       blocks: [
-        { k: 'p', x: 'The <b>erythrocyte</b> is a specialist stripped bare: <b>no nucleus</b> and <b>no mitochondria</b>, just a membrane full of <b>haemoglobin</b>. Without mitochondria it cannot use the O<sub>2</sub> it carries; it makes ATP by glycolysis.' },
+        { k: 'p', x: '<mark>The <b>erythrocyte</b> is a specialist stripped bare: <b>no nucleus</b> and <b>no mitochondria</b>, just a membrane full of <b>haemoglobin</b>.</mark> Without mitochondria it cannot use the O<sub>2</sub> it carries; it makes ATP by glycolysis.' },
         { k: 'ul', items: [
           '<b>Biconcave disc</b>: a high surface-area-to-volume ratio for gas exchange, and flexible enough to fold through capillaries narrower than itself.',
           'With no nucleus it cannot repair itself: it lives about <b>120 days</b>. As it ages it loses its ATP-making capacity, becomes <b>fragile</b>, and <b>lyses</b> passing through small spaces, especially the <b>spleen</b>; the fragments are phagocytosed by macrophages and Kupffer cells in the spleen, liver and bone marrow.',
@@ -103,7 +103,7 @@ export const physiologyBlood: Hb1Lesson = {
           { c: ['<b>Intrinsic factor</b> (gastric parietal cells)', 'Binds B<sub>12</sub>, protects it from enzymes and makes it absorbable', '<b>Pernicious anaemia</b> (atrophic gastric mucosa), even with enough B<sub>12</sub> in the diet'] },
           { c: ['<b>Iron</b>', 'Part of haem', '<b>Microcytic, hypochromic</b> anaemia: small, pale cells'] },
         ] },
-        { k: 'p', x: 'The liver stores B<sub>12</sub> for <b>a year or more</b>, so a deficient diet takes a long time to cause anaemia.' },
+        { k: 'p', x: '<mark>The liver stores B<sub>12</sub> for <b>a year or more</b>, so a deficient diet takes a long time to cause anaemia.</mark>' },
         { k: 'h', x: 'Iron', l: 3 },
         { k: 'ul', items: [
           'Total body iron is about <b>4 g</b>: <b>65%</b> in haemoglobin, <b>4%</b> in myoglobin, <b>5–30% stored in the liver</b> (as <b>ferritin</b> and insoluble <b>haemosiderin</b>), and a little in cytochrome oxidase and catalase.',
@@ -127,7 +127,7 @@ export const physiologyBlood: Hb1Lesson = {
           { c: ['<b>Excessive destruction</b> (haemolytic)', 'Fragile red cells that haemolyse easily: hereditary spherocytosis, sickle cell disease (HbS), thalassaemias; also malaria and incompatible transfusion (reticulocytes rise as the marrow compensates)'] },
         ] },
         { k: 'p', x: 'Effects of anaemia: <b>blood viscosity falls</b>, so resistance to flow falls (helped by vasodilatation after tissue hypoxia); <b>venous return and cardiac output rise</b>, increasing the heart’s workload; <b>pulse and respiratory rate rise</b>; and the direct and derived indices (MCH, MCV, MCHC) change. Severe chronic anaemia can therefore strain the heart into failure.' },
-        { k: 'term', name: 'Polycythaemia', def: 'Too many red cells. <b>Secondary</b> polycythaemia is a response to low tissue O<sub>2</sub> through EPO: <b>cardiac failure</b>, cardiac disease with a <b>right-to-left shunt</b>, physiological at <b>high altitude</b>, or an EPO-secreting <b>tumour</b>. <b>Polycythaemia rubra vera</b> is abnormal production of red <b>and white</b> cells by the marrow. Either way the blood is thicker, flow is slower, and the risk of clotting rises.' },
+        { k: 'term', name: 'Polycythaemia', def: 'Too many red cells. <mark><b>Secondary</b> polycythaemia is a response to low tissue O<sub>2</sub> through EPO: <b>cardiac failure</b>, cardiac disease with a <b>right-to-left shunt</b>, physiological at <b>high altitude</b>, or an EPO-secreting <b>tumour</b>.</mark> <b>Polycythaemia rubra vera</b> is abnormal production of red <b>and white</b> cells by the marrow. Either way the blood is thicker, flow is slower, and the risk of clotting rises.' },
       ],
     },
     {
@@ -136,7 +136,7 @@ export const physiologyBlood: Hb1Lesson = {
       kicker: 'The defence force',
       blocks: [
         { k: 'p', x: 'There are far fewer white cells than red: <b>4000–11 000/µL</b>. Below that range is <b>leukopenia</b> (poor defence against infection); above it, <b>leukocytosis</b>. For white cells, blood is the road, not the workplace: they leave the vessels to work in the tissues.' },
-        { k: 'p', x: '<b>Granulocytes</b> are named by how their granules stain: <b>neutral</b> → neutrophils, <b>acid</b> → eosinophils, <b>basic</b> → basophils; they deal mainly with <b>inflammatory and allergic reactions</b>. <b>Lymphocytes</b> are made partly in the marrow, more in the <b>lymph nodes, thymus and spleen</b>; <b>monocytes</b> in the bone marrow. White cells defend by <b>phagocytosis</b> and by <b>antibodies and sensitised lymphocytes</b>.' },
+        { k: 'p', x: '<mark><b>Granulocytes</b> are named by how their granules stain: <b>neutral</b> → neutrophils, <b>acid</b> → eosinophils, <b>basic</b> → basophils; they deal mainly with <b>inflammatory and allergic reactions</b>.</mark> <b>Lymphocytes</b> are made partly in the marrow, more in the <b>lymph nodes, thymus and spleen</b>; <b>monocytes</b> in the bone marrow. White cells defend by <b>phagocytosis</b> and by <b>antibodies and sensitised lymphocytes</b>.' },
         ostx('1906-emigration.jpg', 1000, 1254, 'White cells leaving a capillary: margination, diapedesis and chemotaxis toward an injury.', 'Watch them squeeze out between the endothelial cells (diapedesis) and crawl up the trail of chemicals released at the injury (chemotaxis), then engulf the bacteria.'),
         { k: 'table', head: ['Cell', 'Role', 'Rises in'], rows: [
           { c: ['<b>Neutrophils</b> (most numerous)', 'First responders; <b>phagocytose</b> bacteria; dead neutrophils form <b>pus</b>. Half-life in blood only about <b>6 hours</b>, so the marrow makes huge numbers daily; most end in the gut and are lost', 'Acute bacterial infection'] },
@@ -161,7 +161,7 @@ export const physiologyBlood: Hb1Lesson = {
       title: 'Blood groups and transfusion',
       kicker: 'ABO and Rhesus',
       blocks: [
-        { k: 'p', x: 'Red cells carry many membrane antigens (<b>agglutinogens</b>); the most important are <b>A and B</b>, which define groups A, B, AB and O. Plasma carries the antibodies (<b>agglutinins</b>, mainly <b>IgM</b>). You never carry the antibody against your own antigen; in the ABO system you carry the other ones from early infancy, without any exposure.' },
+        { k: 'p', x: '<mark>Red cells carry many membrane antigens (<b>agglutinogens</b>); the most important are <b>A and B</b>, which define groups A, B, AB and O.</mark> Plasma carries the antibodies (<b>agglutinins</b>, mainly <b>IgM</b>). You never carry the antibody against your own antigen; in the ABO system you carry the other ones from early infancy, without any exposure.' },
         ostx('1913-abo-blood-groups.jpg', 1000, 768, 'The ABO blood groups: antigens on the red cells, antibodies in the plasma, and safe donors in an emergency.', 'Read each column top to bottom: type A has A antigen and anti-B; B has B antigen and anti-A; AB has both antigens and no antibodies (universal recipient); O has no antigens and both antibodies (universal donor).'),
         { k: 'table', head: ['Group', 'Antigen on cells', 'Antibody in plasma', 'Can receive'], rows: [
           { c: ['<b>A</b>', 'A', 'Anti-B', 'A, O'] },
@@ -185,7 +185,7 @@ export const physiologyBlood: Hb1Lesson = {
       title: 'Haemostasis and the clotting cascade',
       kicker: 'Stopping the bleeding',
       blocks: [
-        { k: 'p', x: '<b>Haemostasis</b> is the stopping of bleeding, in three overlapping steps. Healthy endothelium is actively <b>non-stick</b>: clotting starts only when the lining is broken. The mechanisms work best on bleeding from <b>arterioles, capillaries and venules</b>; <b>venous</b> bleeding usually stops because the pressure is low, but bleeding from <b>bigger arteries</b> cannot be stopped easily. Clotting is always balanced by anticlotting mechanisms to prevent intravascular coagulation.' },
+        { k: 'p', x: '<b>Haemostasis</b> is the stopping of bleeding, in three overlapping steps. Healthy endothelium is actively <b>non-stick</b>: clotting starts only when the lining is broken. <mark>The mechanisms work best on bleeding from <b>arterioles, capillaries and venules</b>; <b>venous</b> bleeding usually stops because the pressure is low, but bleeding from <b>bigger arteries</b> cannot be stopped easily.</mark> Clotting is always balanced by anticlotting mechanisms to prevent intravascular coagulation.' },
         { k: 'step', n: '1', title: 'Vascular spasm', blocks: [{ k: 'p', x: '<b>Local vasoconstriction</b> of the injured vessel cuts flow at once, even before a plug forms; <b>serotonin</b> and the vasoconstrictors make the endothelial surfaces stick together.' }] },
         { k: 'step', n: '2', title: 'Platelet plug', blocks: [{ k: 'p', x: 'Platelets (fragments of giant <b>megakaryocytes</b> of the marrow) aggregate at the injury. The stimuli: <b>collagen</b> fibres of the vessel; <b>ADP</b> secreted from platelet granules; <b>thromboxane A<sub>2</sub></b>, made from <b>arachidonic acid</b> in platelets (blocked by aspirin); <b>von Willebrand factor</b> (from endothelial cells and platelets), which binds collagen and forms a bridge to the platelets; <b>thrombin</b>; and <b>platelet-activating factor</b> from endothelial cells. <b>Prostacyclin</b> from healthy vessel wall <b>inhibits</b> aggregation, keeping the plug to the injured spot.' }] },
         { k: 'step', n: '3', title: 'Coagulation', blocks: [{ k: 'p', x: '<b>Fibrinogen</b> is converted to <b>fibrin</b> monomers, which polymerise into a tough, insoluble network around the platelets. It entangles the blood cells and <b>contracts</b>, squeezing out serum and leaving a clot that dries to a scab, which stops blood loss and keeps bacteria out. Normal clotting takes place <b>within about 5 minutes</b>.' }] },
@@ -202,7 +202,7 @@ export const physiologyBlood: Hb1Lesson = {
           { c: ['<b>Extrinsic</b>', '<b>Tissue factor</b> (tissue thromboplastin), a protein extrinsic to blood, from crushed or injured tissue', 'VII', '<b>Faster</b>: a fibrin clot forms rapidly'] },
           { c: ['<b>Common</b>', 'Both converge on <b>factor X</b>', 'X (+ V) → <b>prothrombin (II) → thrombin</b> → <b>fibrinogen (I) → fibrin</b>; <b>XIII</b> cross-links (stabilises) fibrin', '—'] },
         ] },
-        { k: 'p', x: '<b>Ca<sup>2+</sup> (factor IV)</b> is needed at several steps: citrate, oxalate and EDTA keep blood samples liquid by <b>binding calcium</b>. Without <b>factor XIII</b>, fibrin forms but the clot is not stable.' },
+        { k: 'p', x: '<b>Ca<sup>2+</sup> (factor IV)</b> is needed at several steps: citrate, oxalate and EDTA keep blood samples liquid by <b>binding calcium</b>. Without <b>factor XIII</b>, fibrin forms but the clot is <i>not</i> stable.' },
         { k: 'box', title: 'Why big arteries keep bleeding', tone: 'life', blocks: [{ k: 'p', x: 'In a deep cut to a large artery, the <b>high arterial pressure overwhelms</b> spasm, plug and clot. Direct pressure is needed until a surgeon closes the vessel.' }] },
       ],
     },

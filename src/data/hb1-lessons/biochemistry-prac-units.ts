@@ -22,7 +22,7 @@ export const biochemistryPracUnits: Hb1Lesson = {
       title: 'Why units matter',
       kicker: 'A number without a unit means nothing',
       blocks: [
-        { k: 'p', x: 'A lab result takes effort and money to produce, yet it reaches the doctor as just a number. Without its <b>unit</b> the number cannot be understood or compared, and careless use of units causes errors between health workers that put <b>patients at risk</b>.' },
+        { k: 'p', x: 'A lab result takes effort and money to produce, yet it reaches the doctor as just a number. <mark>Without its <b>unit</b> the number cannot be understood or compared, and careless use of units causes errors between health workers that put <b>patients at risk</b>.</mark>' },
         { k: 'box', title: 'The haemoglobin example', tone: 'red', blocks: [{ k: 'p', x: 'A haemoglobin of “25” is meaningless. As <b>25 g/L</b> the patient is severely <b>anaemic</b>; as <b>25 g/dL</b> the patient is <b>polycythaemic</b>. (Normal: men 13.8–17.2 g/dL = 138–172 g/L; women 12.1–15.1 g/dL = 121–151 g/L.)' }] },
         { k: 'p', x: 'Reporting everything in the same units also makes calculations such as <b>osmolarity</b> and <b>electrolyte balance</b> easier and avoids confusion between laboratories, which is why <b>SI (Système International) units</b> are recommended.' },
         { k: 'ul', items: [
@@ -38,7 +38,7 @@ export const biochemistryPracUnits: Hb1Lesson = {
       kicker: 'Base, derived and permitted units',
       blocks: [
         { k: 'p', x: 'A <b>unit</b> is the smallest standardised measure of a quantity. There are <b>seven base quantities</b>, each with a base unit (length, metre; mass, kilogram; time, second; electric current, ampere; temperature, kelvin; <b>amount of substance, mole</b>; luminous intensity, candela). Base quantities combine into <b>derived quantities</b>, such as <b>substance concentration</b> (mol/L). Some <b>non-SI units</b> are permitted: hours, minutes, electronvolts, inches.' },
-        { k: 'p', x: 'To keep numbers between about <b>0.1 and 999</b>, units take <b>SI prefixes</b>: <b>milli (m) = 10<sup>−3</sup></b>, <b>micro (µ) = 10<sup>−6</sup></b>, <b>nano (n) = 10<sup>−9</sup></b>. So one quantity can have several units: substance concentration may be mol/L, mmol/L, µmol/L or nmol/L.' },
+        { k: 'p', x: '<mark>To keep numbers between about <b>0.1 and 999</b>, units take <b>SI prefixes</b>: <b>milli (m) = 10<sup>−3</sup></b>, <b>micro (µ) = 10<sup>−6</sup></b>, <b>nano (n) = 10<sup>−9</sup></b>.</mark> So one quantity can have several units: substance concentration may be mol/L, mmol/L, µmol/L or nmol/L.' },
         { k: 'p', x: 'A <b>concentration</b> is the amount of a substance in a mixture, so its unit always has a part for <b>quantity</b> (grams, equivalents or moles, or mg, mEq, mmol) and a part for <b>volume</b> (litres, millilitres, or decilitres = 100 mL).' },
       ],
     },
@@ -78,7 +78,7 @@ export const biochemistryPracUnits: Hb1Lesson = {
         { k: 'step', n: '1', title: 'From a solid', blocks: [{ k: 'p', x: 'Weigh the sample → transfer it to a beaker → measure the diluent → mix solute and diluent → stir gently to dissolve → transfer to a <b>volumetric flask</b> (and make up to the mark) or a storage bottle.' }] },
         { k: 'p', x: '<b>Example:</b> CuSO<sub>4</sub>·5H<sub>2</sub>O has a molar mass of <b>250 g/mol</b>, so 250 g in 1 L = <b>1 M</b>, 25.0 g in 1 L = <b>0.1 M</b>, and 2.50 g in 1 L = <b>0.01 M</b>.' },
         { k: 'step', n: '2', title: 'From a liquid', blocks: [{ k: 'p', x: 'Get the stock bottle → pour the needed volume into a beaker → measure the diluent → mix → stir gently → transfer to a volumetric flask or storage bottle. For a volume-percent solution, measure the solute volume and add solvent to the total volume.' }] },
-        { k: 'p', x: 'For a liquid stock, note from the label its <b>density</b> (g/cm<sup>3</sup> = g/mL), <b>specific gravity</b>, <b>percentage purity</b> (by mass) and <b>molar mass</b>. Since volume = mass ÷ density, the volume of a <b>pure</b> liquid holding one mole is <b>molar mass ÷ density</b> (g/mol ÷ g/mL = mL/mol); for an impure stock divide again by the purity fraction.' },
+        { k: 'p', x: '<mark>For a liquid stock, note from the label its <b>density</b> (g/cm<sup>3</sup> = g/mL), <b>specific gravity</b>, <b>percentage purity</b> (by mass) and <b>molar mass</b>.</mark> Since volume = mass ÷ density, the volume of a <b>pure</b> liquid holding one mole is <b>molar mass ÷ density</b> (g/mol ÷ g/mL = mL/mol); for an impure stock divide again by the purity fraction.' },
         { k: 'box', title: 'Concentrated HCl', tone: 'formula', blocks: [
           { k: 'p', x: 'HCl: molar mass <b>36.5 g/mol</b>, density <b>1.2 g/mL</b>. If it were 100% pure, 36.5 ÷ 1.2 = <b>30.4 mL</b> in 1 L would give 1 M (about 30 mL for 1 M, 3.0 mL for 0.1 M, 0.3 mL for 0.01 M).' },
           { k: 'p', x: 'The bottle is only <b>38%</b> pure, so the volume for 1 M is (36.5 ÷ 1.2) × (100 ÷ 38) = <b>80.0 mL</b> made up to 1 L.' },
@@ -90,7 +90,7 @@ export const biochemistryPracUnits: Hb1Lesson = {
       title: 'Dilutions: parallel and serial',
       kicker: 'C1V1 = C2V2',
       blocks: [
-        { k: 'p', x: 'The <b>dilution factor (DF)</b> = C<sub>1</sub> ÷ C<sub>2</sub> = V<sub>2</sub> ÷ V<sub>1</sub>, where V<sub>2</sub> is the volume of diluted solution you want and V<sub>1</sub> the volume of the more concentrated solution you mix with solvent. So <b>V<sub>1</sub> = V<sub>2</sub> ÷ DF</b>, and the solvent added is V<sub>2</sub> − V<sub>1</sub>.' },
+        { k: 'p', x: '<mark>The <b>dilution factor (DF)</b> = C<sub>1</sub> ÷ C<sub>2</sub> = V<sub>2</sub> ÷ V<sub>1</sub>, where V<sub>2</sub> is the volume of diluted solution you want and V<sub>1</sub> the volume of the more concentrated solution you mix with solvent.</mark> So <b>V<sub>1</sub> = V<sub>2</sub> ÷ DF</b>, and the solvent added is V<sub>2</sub> − V<sub>1</sub>.' },
         { k: 'cards', items: [
           { title: 'Parallel dilution', blocks: [{ k: 'p', x: 'Each dilution is made <b>directly from the stock</b>, using its own V<sub>1</sub>. An error in one tube does not pass to the others.' }] },
           { title: 'Serial dilution', blocks: [{ k: 'p', x: 'Each dilution is made from the <b>previous</b> one: stock → 1 in 10 → 1 in 100 → 1 in 1000 → 1 in 10 000. For 10 mL per tube: 1 mL of the previous solution + 9 mL of diluent each time. Errors carry forward.' }] },

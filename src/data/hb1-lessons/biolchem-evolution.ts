@@ -27,7 +27,7 @@ export const biolchemEvolution: Hb1Lesson = {
           { c: ['<b>Replication</b>', 'Ensures <b>continuity</b> (no extinction); genetic information passes down the generations'] },
           { c: ['<b>Mutation</b>', 'Lets offspring <b>change</b> under natural selection, to compete for matter and energy in a changing environment'] },
         ] },
-        { k: 'p', x: 'Life distinguishes entities with biological processes (signalling, self-sustaining) from those whose functions have <b>ceased</b> (dead) or that <b>never had them</b> (inanimate). Another definition: organisms maintain <b>homeostasis</b>, are made of <b>cells</b>, carry out <b>metabolism</b>, <b>grow</b>, <b>adapt</b>, <b>respond to stimuli</b> and <b>reproduce</b>. Life forms: animals, plants, protists, fungi, bacteria and archaea.' },
+        { k: 'p', x: 'Life distinguishes entities with biological processes (signalling, self-sustaining) from those whose functions have <b>ceased</b> (dead) or that <b>never had them</b> (inanimate). <mark>Another definition: organisms maintain <b>homeostasis</b>, are made of <b>cells</b>, carry out <b>metabolism</b>, <b>grow</b>, <b>adapt</b>, <b>respond to stimuli</b> and <b>reproduce</b>.</mark> Life forms: animals, plants, protists, fungi, bacteria and archaea.' },
         { k: 'cards', items: [
           { title: 'Living systems', blocks: [{ k: 'p', x: '<b>Open, self-organising</b> systems that interact with their environment, maintained by flows of <b>information, energy and matter</b>; a general living-systems theory tries to map principles common to all of them.' }] },
           { title: 'Gaia hypothesis', blocks: [{ k: 'p', x: '<b>James Lovelock</b>: organisms and their inorganic surroundings form one <b>synergistic, self-regulating</b> system that keeps Earth habitable (temperature, ocean salinity, atmospheric O<sub>2</sub>, liquid water).' }] },
@@ -47,7 +47,7 @@ export const biolchemEvolution: Hb1Lesson = {
         ] },
         { k: 'box', title: 'Evidence offered for panspermia', tone: 'life', blocks: [{ k: 'ul', items: ['Bacteria survive space (UV, proton bombardment, cold) and can stay dormant for long periods.', 'Meteorites contain <b>amino acids</b> (left-handed), carbon and possibly bacteria, protected inside rock.', 'About 7.5% of rocks thrown off Mars reach Earth (100 to 16 000+ years in transit); early Mars was arguably a safer place for life.'] }] },
         { k: 'h', x: 'Spontaneous generation (abiogenesis)', l: 3 },
-        { k: 'p', x: 'The idea that life arises <b>from non-living matter</b>: <b>Aristotle</b> (384–322 BC) thought organisms emerged from soil, straw or refuse; supported by <b>van Helmont</b> (1577–1644), <b>John Needham</b> (1713–1781) and <b>Félix Pouchet</b> (1859). Leeuwenhoek’s microscope (1675) opened the question for microbes. The opposite view, <b>biogenesis</b> (life only from life), was summed up by <b>Virchow</b> (1858).' },
+        { k: 'p', x: 'The idea that life arises <b>from non-living matter</b>: <b>Aristotle</b> (384–322 BC) thought organisms emerged from soil, straw or refuse; supported by <b>van Helmont</b> (1577–1644), <b>John Needham</b> (1713–1781) and <b>Félix Pouchet</b> (1859). Leeuwenhoek’s microscope (1675) opened the question for microbes. <mark>The opposite view, <b>biogenesis</b> (life only from life), was summed up by <b>Virchow</b> (1858).</mark>' },
         { k: 'table', head: ['Scientist', 'Experiment', 'Result'], rows: [
           { c: ['<b>Francesco Redi</b> (1626–1697)', 'Meat in open jars, sealed jars, and jars covered with <b>gauze</b>', 'Maggots only on uncovered meat (eggs on the gauze, none on the meat): maggots come from <b>flies</b>. The first blow to spontaneous generation'] },
           { c: ['<b>Lazzaro Spallanzani</b> (1729–1799)', 'Boiled broth, then <b>sealed</b> the flask at once', 'No microbes grew. Critics said the sealed flask lacked the air (“vital force”) needed'] },
@@ -71,10 +71,10 @@ export const biolchemEvolution: Hb1Lesson = {
         ] },
         { k: 'box', title: 'Chemical vs biological evolution', tone: 'recall', blocks: [
           { k: 'p', x: '<b>Chemical evolution</b>: simple molecules → complex organic molecules. <b>Biological evolution</b>: complex organic molecules → a self-sustaining, self-replicating system. The steps:' },
-          { k: 'ul', items: ['Form <b>monomers</b> (sugars, amino acids, bases) from CH<sub>4</sub>, NH<sub>3</sub>, H<sub>2</sub>O.', '<b>Polymerise</b> them into proteins and nucleic acids; aggregate into <b>protocells</b>.', 'Develop <b>reproductive machinery</b> so offspring inherit all the parent’s metabolic abilities.'] },
+          { k: 'ul', ol: 1, items: ['Form <b>monomers</b> (sugars, amino acids, bases) from CH<sub>4</sub>, NH<sub>3</sub>, H<sub>2</sub>O.', '<b>Polymerise</b> them into proteins and nucleic acids; aggregate into <b>protocells</b>.', 'Develop <b>reproductive machinery</b> so offspring inherit all the parent’s metabolic abilities.'] },
         ] },
         { k: 'h', x: 'The primordial (prebiotic) soup', l: 3 },
-        { k: 'p', x: 'With <b>no oxygen</b>, the new compounds escaped oxidation, were washed by <b>rain</b> into the oceans and built up into a “<b>primordial soup</b>” from which life began, at least 4 billion years ago. The first organisms were pictured as <b>heterotrophs</b> feeding on the soup, later becoming <b>autotrophs</b> by mutation; newer evidence suggests the first organisms may have been autotrophs.' },
+        { k: 'p', x: '<mark>With <b>no oxygen</b>, the new compounds escaped oxidation, were washed by <b>rain</b> into the oceans and built up into a “<b>primordial soup</b>” from which life began, at least 4 billion years ago.</mark> The first organisms were pictured as <b>heterotrophs</b> feeding on the soup, later becoming <b>autotrophs</b> by mutation; newer evidence suggests the first organisms may have been autotrophs.' },
         { k: 'step', n: '1', title: 'Miller–Urey experiment', blocks: [{ k: 'p', x: 'Chemist <b>Stanley Miller</b> and physicist <b>Harold Urey</b> circulated <b>CH<sub>4</sub>, NH<sub>3</sub>, H<sub>2</sub>O and H<sub>2</sub></b> (no O<sub>2</sub>) past <b>electric sparks</b> (lightning), with boiling water and a condenser. After a week the water held <b>amino acids</b>. Other energy sources (UV, heat, shock waves) also work.' }] },
         { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The deck dates Miller–Urey to 1950 and Oparin and Haldane to 1920. The experiment was done in <b>1952</b> (published 1953); Oparin published in <b>1924</b> and Haldane in <b>1929</b>. Spark experiments produced a good number of amino acids, not literally all 20.' }] },
         { k: 'table', head: ['Monomer', 'Prebiotic route'], rows: [
@@ -90,7 +90,7 @@ export const biolchemEvolution: Hb1Lesson = {
       title: 'Polymers, protocells and metabolism',
       kicker: 'From soup to cells',
       blocks: [
-        { k: 'p', x: 'Joining monomers releases water (glucose + glucose ⇌ disaccharide + H<sub>2</sub>O): the forward reaction is <b>condensation</b>, the back reaction <b>hydrolysis</b>. In a watery soup hydrolysis is favoured, so how did polymers form?' },
+        { k: 'p', x: '<mark>Joining monomers releases water (glucose + glucose ⇌ disaccharide + H<sub>2</sub>O): the forward reaction is <b>condensation</b>, the back reaction <b>hydrolysis</b>.</mark> In a watery soup hydrolysis is favoured, so how did polymers form?' },
         { k: 'box', title: 'Condensing agents', tone: 'formula', blocks: [{ k: 'ul', items: [
           'Condensation is favoured if the water is removed by <b>evaporation</b> or taken up by a <b>condensing agent</b>.',
           'The agent forms a <b>high-energy, more reactive intermediate</b>, shifting equilibrium towards condensation even in water.',

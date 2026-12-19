@@ -22,7 +22,7 @@ export const biochemistryPracLabSkills: Hb1Lesson = {
       title: 'Getting results you can trust',
       kicker: 'Repeatability, reproducibility, accuracy, precision',
       blocks: [
-        { k: 'p', x: '<b>Basic laboratory skills</b> are the skills you need to survive in the biochemistry lab. Everything you measure is judged by four ideas, and in the practical class the measurement you will make most often is a <b>volume, with a pipette</b>.' },
+        { k: 'p', x: '<mark><b>Basic laboratory skills</b> are the skills you need to survive in the biochemistry lab.</mark> Everything you measure is judged by four ideas, and in the practical class the measurement you will make most often is a <b>volume, with a pipette</b>.' },
         { k: 'table', head: ['Term', 'Meaning'], rows: [
           { c: ['<b>Repeatability</b>', 'Agreement between results obtained by the <b>same observer</b>, under the <b>same conditions</b>, with the <b>same instruments</b>, at the <b>same place</b>'] },
           { c: ['<b>Reproducibility</b>', 'Agreement between results of experiments by <b>different people</b>, under <b>different conditions</b>, at <b>different places</b>'] },
@@ -37,7 +37,7 @@ export const biochemistryPracLabSkills: Hb1Lesson = {
       title: 'Pipettes and their accessories',
       kicker: 'The pipette is the tool; pipetting is the skill',
       blocks: [
-        { k: 'p', x: 'A <b>pipette</b> is the instrument; <b>pipetting</b> is the technique of using it to draw up (aspirate) and deliver (dispense) an exact volume. A good pipette in careless hands still gives bad results.' },
+        { k: 'p', x: '<mark>A <b>pipette</b> is the instrument; <b>pipetting</b> is the technique of using it to draw up (aspirate) and deliver (dispense) an exact volume.</mark> A good pipette in careless hands still gives bad results.' },
         { k: 'table', head: ['Type', 'Description'], rows: [
           { c: ['<b>Glass (graduated) pipette</b>', 'A marked glass tube, filled with a <b>pipette filler</b>, never by mouth'] },
           { c: ['<b>Variable (micro) pipette</b>', 'An adjustable air-displacement pipette for microlitre volumes; <b>single-channel</b> or <b>multichannel</b> (several tips at once, for plates)'] },
@@ -51,7 +51,7 @@ export const biochemistryPracLabSkills: Hb1Lesson = {
       title: 'Forward and reverse pipetting',
       kicker: 'Two ways to push the plunger',
       blocks: [
-        { k: 'p', x: 'A micropipette plunger has two stops: the <b>first stop</b> (the set volume) and the <b>second stop</b> (blow-out).' },
+        { k: 'p', x: '<mark>A micropipette plunger has two stops: the <b>first stop</b> (the set volume) and the <b>second stop</b> (blow-out).</mark>' },
         { k: 'step', n: '1', title: 'Forward pipetting', blocks: [{ k: 'p', x: 'Press to the <b>first</b> stop, dip the tip and release slowly to draw up the liquid; dispense by pressing to the first stop, then to the <b>second</b> stop to blow out the last drop. The standard method for <b>aqueous</b> solutions such as buffers.' }] },
         { k: 'step', n: '2', title: 'Reverse pipetting', blocks: [{ k: 'p', x: 'Press to the <b>second</b> stop, then release to draw up more than the set volume; dispense by pressing only to the <b>first</b> stop, leaving the extra liquid in the tip to be discarded. Better for <b>viscous, foaming or volatile</b> liquids (glycerol, serum, detergents) and very small volumes, but it wastes some sample.' }] },
         { k: 'box', title: 'Sources of error in pipetting', tone: 'red', blocks: [{ k: 'ul', items: [
@@ -67,7 +67,7 @@ export const biochemistryPracLabSkills: Hb1Lesson = {
       title: 'Validating a pipette',
       kicker: 'Percentage accuracy and percentage precision',
       blocks: [
-        { k: 'p', x: 'A pipette is checked by <b>weighing</b> the water it delivers: 1 g of water is about 1 mL (1000 µL), so each mass converts to a volume.' },
+        { k: 'p', x: '<mark>A pipette is checked by <b>weighing</b> the water it delivers: 1 g of water is about 1 mL (1000 µL), so each mass converts to a volume.</mark>' },
         { k: 'step', n: '1', title: 'Protocol', blocks: [{ k: 'ul', items: [
           'Weigh a beaker and <b>tare</b> (zero) the balance.',
           'Set the pipette to its <b>maximum volume</b>.',

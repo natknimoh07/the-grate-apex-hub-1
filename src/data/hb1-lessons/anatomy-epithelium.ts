@@ -24,7 +24,7 @@ export const anatomyEpithelium: Hb1Lesson = {
       title: 'Tissues and the epithelium',
       kicker: 'The covering tissue of the body',
       blocks: [
-        { k: 'term', name: 'Tissue', def: 'A group of <b>closely associated cells</b> that perform <b>similar functions</b> and are <b>related in structure</b>.' },
+        { k: 'term', name: 'Tissue', def: '<mark>A group of <b>closely associated cells</b> that perform <b>similar functions</b> and are <b>related in structure</b>.</mark>' },
         { k: 'table', head: ['Basic tissue', 'Main role'], rows: [
           { c: ['<b>Epithelium</b>', 'Covering'] },
           { c: ['<b>Connective tissue</b>', 'Support'] },
@@ -55,7 +55,7 @@ export const anatomyEpithelium: Hb1Lesson = {
       title: 'The basement membrane',
       kicker: 'The non-cellular sheet under every epithelium',
       blocks: [
-        { k: 'p', x: 'A <b>non-cellular, protein- and polysaccharide-rich layer</b> that separates the basal surface of the epithelium from the underlying connective tissue. It anchors the epithelium and in some places acts as a <b>selective permeable interface</b> (as in the kidney glomerulus).' },
+        { k: 'p', x: '<mark>A <b>non-cellular, protein- and polysaccharide-rich layer</b> that separates the basal surface of the epithelium from the underlying connective tissue.</mark> It anchors the epithelium and in some places acts as a <b>selective permeable interface</b> (as in the kidney glomerulus).' },
         { k: 'table', head: ['Layer', 'Made by / contains', 'Notes'], rows: [
           { c: ['<b>Basal lamina</b>: lamina lucida (rara)', 'Electron-lucent, rich in polysaccharide', 'Sometimes considered an <b>artefact</b> of tissue preparation'] },
           { c: ['<b>Basal lamina</b>: lamina densa', '<b>Type IV collagen</b> and <b>laminin</b>', 'Made by the epithelial cells; site of attachment'] },
@@ -77,7 +77,7 @@ export const anatomyEpithelium: Hb1Lesson = {
           { c: ['<b>Gap junction</b>', 'Two <b>connexons</b>, each of <b>six connexins</b>', 'A channel that <b>electrically couples</b> cells; passes molecules under about <b>1500 Da</b>', 'Cardiac muscle; uterine smooth muscle before birth; electrical synapses'] },
         ] },
         ostx('402-types-of-cell-junctions-new.jpg', 857, 1000, 'Cell junctions: (a) tight junction, (b) gap junction, (c) desmosome and hemidesmosome (anchoring junctions).', 'Tight junctions near the apex seal; gap junctions are pores; desmosomes are rivets.'),
-        { k: 'p', x: 'The <b>junctional complex</b> seen near the apex of many epithelia is, from the top down, the <b>tight junction</b>, the <b>adherens junction</b> and a <b>desmosome</b>. Gap junctions allow neighbouring cells to communicate fast: heart muscle must beat in synchrony and the uterus must contract together in labour. As <b>electrical synapses</b> in the nervous system they are <b>faster than chemical synapses</b> but <b>bidirectional</b>.' },
+        { k: 'p', x: '<mark>The <b>junctional complex</b> seen near the apex of many epithelia is, from the top down, the <b>tight junction</b>, the <b>adherens junction</b> and a <b>desmosome</b>.</mark> Gap junctions allow neighbouring cells to communicate fast: heart muscle must beat in synchrony and the uterus must contract together in labour. As <b>electrical synapses</b> in the nervous system they are <b>faster than chemical synapses</b> but <b>bidirectional</b>.' },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The slide says desmosomes “allow H<sub>2</sub>O and ions to flow between cells”. Desmosomes are <b>spot anchors</b>, not seals, so fluid can pass <b>around</b> them between cells; they are not channels. Ions pass <b>through</b> cells only at <b>gap junctions</b>.' }] },
       ],
     },
@@ -86,7 +86,7 @@ export const anatomyEpithelium: Hb1Lesson = {
       title: 'Classifying epithelia and their surfaces',
       kicker: 'Layers, shape and specialisations',
       blocks: [
-        { k: 'p', x: 'Epithelia are named by <b>thickness</b> (number of layers), <b>shape</b> of the cells and the <b>presence or absence of surface specialisations</b>. Stratified epithelia are named by the shape of the cells at the <b>apical surface</b>.' },
+        { k: 'p', x: '<mark>Epithelia are named by <b>thickness</b> (number of layers), <b>shape</b> of the cells and the <b>presence or absence of surface specialisations</b>.</mark> Stratified epithelia are named by the shape of the cells at the <b>apical surface</b>.' },
         { k: 'table', head: ['Term', 'Meaning', 'Suits'], rows: [
           { c: ['<b>Simple</b>', 'One cell layer', 'Diffusion, absorption, secretion'] },
           { c: ['<b>Stratified</b>', 'More than one layer', '<b>Protection</b>'] },
@@ -146,7 +146,7 @@ export const anatomyEpithelium: Hb1Lesson = {
       title: 'Stratified epithelia',
       kicker: 'Many layers: protection',
       blocks: [
-        { k: 'p', x: '<b>Stratified squamous</b> is the <b>thickest</b> epithelium. Its basal cells are cuboidal or columnar and <b>metabolically active</b> (they divide); the surface cells are flattened. It protects against <b>abrasion, water loss, UV radiation and microbes</b>.' },
+        { k: 'p', x: '<mark><b>Stratified squamous</b> is the <b>thickest</b> epithelium.</mark> Its basal cells are cuboidal or columnar and <b>metabolically active</b> (they divide); the surface cells are flattened. It protects against <b>abrasion, water loss, UV radiation and microbes</b>.' },
         { k: 'table', head: ['Stratified squamous', 'Surface', 'Locations'], rows: [
           { c: ['<b>Keratinised</b>', '<b>Dry</b> surfaces with wear and tear; surface cells <b>dead</b>, without nuclei or cytoplasm; <b>waterproof</b>', '<b>Epidermis</b> (thickest on palms and soles), <b>gingiva</b>, <b>hard palate</b>, <b>filiform papillae</b> of the tongue'] },
           { c: ['<b>Non-keratinised</b>', '<b>Wet</b> surfaces with wear, kept from drying; surface cells keep their nuclei', '<b>Oesophagus</b>, <b>mouth</b>, <b>anus</b>, <b>vagina</b>, <b>ectocervix</b>, urethra (distal part); cornea'] },
@@ -167,7 +167,7 @@ export const anatomyEpithelium: Hb1Lesson = {
       title: 'Glands',
       kicker: 'Epithelium that makes and secretes',
       blocks: [
-        { k: 'term', name: 'Gland', def: 'A cell or group of cells that <b>synthesises substances</b>: hormones into the blood (<b>endocrine</b>, ductless) or products into body cavities or onto the surface (<b>exocrine</b>, with ducts). Glands form when <b>epithelium invaginates into connective tissue</b>.' },
+        { k: 'term', name: 'Gland', def: '<mark>A cell or group of cells that <b>synthesises substances</b>: hormones into the blood (<b>endocrine</b>, ductless) or products into body cavities or onto the surface (<b>exocrine</b>, with ducts).</mark> Glands form when <b>epithelium invaginates into connective tissue</b>.' },
         { k: 'p', x: 'Products are mostly aqueous. A protein product is made on the <b>rough ER</b>, packed into <b>secretory granules by the Golgi</b> and released by <b>exocytosis</b>. The <b>pancreas, ovaries and testes</b> are <b>mixed</b> glands with both exocrine and endocrine tissue.' },
         { k: 'h', x: 'Exocrine glands are classified by', l: 3 },
         { k: 'ul', items: ['Number of cells', 'Type of duct system', 'Shape of the secretory unit', 'Type of secretion', 'Mode of secretion'] },
@@ -208,7 +208,7 @@ export const anatomyEpithelium: Hb1Lesson = {
         ] },
         ostx('405-modes-of-secretion-by-glands-updated.jpg', 983, 1000, '(a) Merocrine, (b) apocrine and (c) holocrine secretion.', 'Holo- = whole cell lost; apo- = top lost; mero- = only the product leaves.'),
         { k: 'h', x: 'Endocrine glands', l: 3 },
-        { k: 'p', x: '<b>Ductless</b> glands release <b>hormones</b> into the extracellular space; the hormones enter the blood and reach their target organs. Examples: <b>pituitary, thyroid, parathyroid, adrenal and pineal</b>. Many organs are not purely endocrine but contain hormone-secreting cells: hypothalamus, thymus, pancreas, ovaries, testes, kidneys, stomach, liver, small intestine, skin, heart, adipose tissue and placenta. The secretory cells are arranged in <b>cords</b>, <b>follicles</b> (e.g. thyroid), <b>clumps</b> (e.g. pancreatic islets) or <b>plates</b>.' },
+        { k: 'p', x: '<b>Ductless</b> glands release <b>hormones</b> into the extracellular space; the hormones enter the blood and reach their target organs. Examples: <b>pituitary, thyroid, parathyroid, adrenal and pineal</b>. Many organs are <i>not</i> purely endocrine but contain hormone-secreting cells: hypothalamus, thymus, pancreas, ovaries, testes, kidneys, stomach, liver, small intestine, skin, heart, adipose tissue and placenta. <mark>The secretory cells are arranged in <b>cords</b>, <b>follicles</b> (e.g. thyroid), <b>clumps</b> (e.g. pancreatic islets) or <b>plates</b>.</mark>' },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Epithelium: cellular, tightly joined, polar, on a basement membrane, avascular, regenerative.',
           'Basement membrane: lamina lucida + lamina densa (IV, laminin) + reticular lamina (III).',
@@ -225,7 +225,7 @@ export const anatomyEpithelium: Hb1Lesson = {
       title: 'Preparing tissue, and diseases of epithelium',
       kicker: 'From the 2026 basic tissues deck',
       blocks: [
-        { k: 'p', x: 'A <b>tissue</b> is a group of cells of similar embryonic origin specialised for particular functions; an <b>organ</b> is two or more tissues working together. <b>Histology</b> is the study of tissues. A <b>pathologist</b> is a doctor who examines cells and tissues for changes that point to disease; a <b>biopsy</b> removes living tissue for microscopy, while an <b>autopsy</b> examines the body after death.' },
+        { k: 'p', x: '<mark>A <b>tissue</b> is a group of cells of similar embryonic origin specialised for particular functions; an <b>organ</b> is two or more tissues working together.</mark> <b>Histology</b> is the study of tissues. A <b>pathologist</b> is a doctor who examines cells and tissues for changes that point to disease; a <b>biopsy</b> removes living tissue for microscopy, while an <b>autopsy</b> examines the body after death.' },
         { k: 'h', x: 'How a slide is made', l: 3 },
         { k: 'p', x: 'Fresh tissue is colourless, soft and moist and shows little, so it is processed in seven steps that keep the cells looking as they did in life:' },
         { k: 'step', n: '1', title: 'Fixation', blocks: [{ k: 'p', x: 'Stops the tissue in its state at death and stops its own enzymes digesting it. Routine fixatives: <b>10% neutral buffered formaldehyde</b> (formalin) or <b>3% phosphate-buffered glutaraldehyde</b>.' }] },

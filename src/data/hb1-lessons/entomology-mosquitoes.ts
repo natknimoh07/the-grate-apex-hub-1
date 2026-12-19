@@ -27,7 +27,7 @@ export const entomologyMosquitoes: Hb1Lesson = {
           { c: ['<b>Brachycera</b> (“short-horned”)', 'Short', 'Horseflies, deer flies'] },
           { c: ['<b>Cyclorrhapha</b>', '<b>Aristate</b> (with a bristle)', 'Houseflies, tsetse, blowflies'] },
         ] },
-        { k: 'p', x: 'The suborders are separated by the <b>antennae and maxillary palps</b> and by how the adult <b>leaves the pupa</b>: through a <b>longitudinal split</b> or through a <b>circular lid</b> (Cyclorrhapha, “circular seam”).' },
+        { k: 'p', x: '<mark>The suborders are separated by the <b>antennae and maxillary palps</b> and by how the adult <b>leaves the pupa</b>: through a <b>longitudinal split</b> or through a <b>circular lid</b> (Cyclorrhapha, “circular seam”).</mark>' },
         { k: 'p', x: 'Mosquitoes are the family <b>Culicidae</b>, with three subfamilies: <b>Toxorhynchitinae</b> (large, non-biting; their larvae eat other larvae), <b>Anophelinae</b> (Anopheles) and <b>Culicinae</b> (Culex, Aedes, Mansonia, Haemagogus, Sabethes); <b>37 genera</b> in all.' },
       ],
     },
@@ -36,7 +36,7 @@ export const entomologyMosquitoes: Hb1Lesson = {
       title: 'Morphology and mouthparts',
       kicker: 'A fragile, scaly blood-feeder',
       blocks: [
-        { k: 'p', x: 'Mosquitoes are <b>fragile</b> (about 2–10 mm), with a conspicuous <b>forward-projecting proboscis</b>, a <b>fringe of scales</b> on the back margin of the wings and scales over the body and legs.' },
+        { k: 'p', x: '<mark>Mosquitoes are <b>fragile</b> (about 2–10 mm), with a conspicuous <b>forward-projecting proboscis</b>, a <b>fringe of scales</b> on the back margin of the wings and scales over the body and legs.</mark>' },
         { k: 'table', head: ['Region', 'Function', 'Features'], rows: [
           { c: ['<b>Head</b>', 'Senses and feeding', 'Globular; kidney-shaped <b>compound eyes</b>; segmented antennae (<b>pilose</b>, sparsely haired, in females; <b>plumose</b>, feathery, in males); <b>maxillary palps</b>; proboscis'] },
           { c: ['<b>Thorax</b>', 'Locomotion', 'Humped and scaly; long narrow wings folded like closed scissors; long thin delicate legs; halteres'] },
@@ -57,7 +57,7 @@ export const entomologyMosquitoes: Hb1Lesson = {
       title: 'Life cycle',
       kicker: 'Egg, larva and pupa in water; adult in the air',
       blocks: [
-        { k: 'p', x: 'The female mates <b>once</b> and is inseminated once; she stores the sperm for life. Blood feeding, egg maturation and egg laying make the <b>gonotrophic cycle</b>, repeated through her life.' },
+        { k: 'p', x: '<mark>The female mates <b>once</b> and is inseminated once; she stores the sperm for life.</mark> Blood feeding, egg maturation and egg laying make the <b>gonotrophic cycle</b>, repeated through her life.' },
         { k: 'table', head: ['Abdominal state', 'Appearance'], rows: [
           { c: ['<b>Unfed</b>', 'Thin abdomen'] },
           { c: ['<b>Blood-fed</b>', 'Large and <b>red</b>'] },
@@ -78,7 +78,7 @@ export const entomologyMosquitoes: Hb1Lesson = {
       title: 'Adult behaviour',
       kicker: 'Who they bite, when and where',
       blocks: [
-        { k: 'p', x: 'Females find hosts by <b>body odour, heat and carbon dioxide</b>.' },
+        { k: 'p', x: '<mark>Females find hosts by <b>body odour, heat and carbon dioxide</b>.</mark>' },
         { k: 'table', head: ['Term', 'Meaning'], rows: [
           { c: ['<b>Anthropophagic / anthropophilic</b>', 'Feeds on / prefers <b>humans</b>'] },
           { c: ['<b>Zoophilic</b> / <b>ornithophilic</b>', 'Prefers animals / birds'] },
@@ -102,7 +102,7 @@ export const entomologyMosquitoes: Hb1Lesson = {
           { c: ['<b>Community</b>', 'Improved house design; diverting mosquitoes to animals (<b>zooprophylaxis</b>); <b>space spraying</b> and <b>indoor residual spraying</b> (the gold standard); preventing breeding (source reduction, larvicides, habitat change, impoundment)'] },
           { c: ['<b>Immature stages</b>', '<b>Biological</b>: predators (larvivorous fish), pathogens (<b>Bacillus thuringiensis</b>, a microbial insecticide). <b>Genetic</b>: altering the genes. <b>Physical</b>: habitat change. <b>Chemical</b>: contact poisons, fumigants, spraying oils, juvenile and moulting hormones'] },
         ] },
-        { k: 'p', x: 'Malaria control rests on four pillars: <b>individual protection</b>, <b>vector control</b>, <b>social participation</b> and <b>anti-plasmodial measures</b> (diagnosis and drugs).' },
+        { k: 'p', x: '<mark>Malaria control rests on four pillars: <b>individual protection</b>, <b>vector control</b>, <b>social participation</b> and <b>anti-plasmodial measures</b> (diagnosis and drugs).</mark>' },
         { k: 'p', x: '<b>WHOPES</b> (the WHO Pesticide Evaluation Scheme) recommends four classes for adult control by <b>IRS</b> and <b>ITNs</b>. Overuse in farming and public health has caused <b>insecticide resistance</b>, and new insecticides are slow and expensive to develop.' },
         { k: 'table', head: ['Class', 'Example', 'Residual life', 'Notes'], rows: [
           { c: ['<b>Pyrethroids</b>', 'From <b>chrysanthemum</b> flowers (natural pyrethrum) and synthetic analogues (permethrin, deltamethrin)', '3–6 months (synthetic)', 'Rapid <b>knock-down</b>; low human toxicity; the <b>preferred</b> choice, used on <b>LLINs</b> and for IRS'] },

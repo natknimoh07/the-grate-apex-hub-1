@@ -21,7 +21,7 @@ export const commskillsSentence: Hb1Lesson = {
       title: 'What a sentence is',
       kicker: 'Subject + predicate',
       blocks: [
-        { k: 'term', name: 'Sentence', def: 'A group of words expressing a <b>complete thought</b>, made of a <b>subject</b> (who or what it is about) and a <b>predicate</b> (what is said about the subject, built round a <b>finite verb</b>): <b>Kofi</b> | <b>is my friend</b>.' },
+        { k: 'term', name: 'Sentence', def: '<mark>A group of words expressing a <b>complete thought</b>, made of a <b>subject</b> (who or what it is about) and a <b>predicate</b> (what is said about the subject, built round a <b>finite verb</b>): <b>Kofi</b> | <b>is my friend</b>.</mark>' },
         { k: 'p', x: 'Sentences are classified in two <b>independent</b> ways: by <b>structure</b> (how many clauses, and how they are joined) and by <b>function</b> (what they do: state, ask, command, exclaim). Any structure can in principle do any job.' },
         { k: 'cards', items: [
           { title: 'Phrase', blocks: [{ k: 'p', x: 'A group of words <b>without</b> a subject–finite verb pair: <i>the tired nurse</i>, <i>in the ward</i>, <i>to examine the patient</i>.' }] },
@@ -70,9 +70,9 @@ export const commskillsSentence: Hb1Lesson = {
           { c: ['<b>Complex</b>', '1', '1+', '<b>When he came</b>, we had already eaten.'] },
           { c: ['<b>Compound-complex</b>', '2+', '1+', 'Kofi played his drum this morning <b>but</b> Ama didn’t dance <b>because Charles was not there</b>.'] },
         ] },
-        { k: 'p', x: '<b>Simple</b>: one independent clause, one main idea, even with a <b>compound subject</b> or verb: “The houses and the cars were damaged”; “The teacher or his student pays for the book”; “The students always go to church.”' },
+        { k: 'p', x: '<mark><b>Simple</b>: one independent clause, one main idea, even with a <b>compound subject</b> or verb: “The houses and the cars were damaged”; “The teacher or his student pays for the book”; “The students always go to church.”</mark>' },
         { k: 'p', x: '<b>Compound</b>: two or more independent clauses joined as equals by a coordinating conjunction (and, but, or, nor, for, so, yet), a semicolon, or a comma <b>with</b> a conjunction: “John bought the book and (he) paid for it”; “He neither swept the compound nor washed the car.” Each part could stand alone.' },
-        { k: 'p', x: '<b>Complex</b>: one main clause plus one or more dependent clauses introduced by a subordinating conjunction (because, since, although, until, so that, while, if, when) or a relative word (who, which, where): “<b>Since you are the father</b>, give him some advice.” To combine two simple sentences, make one subordinate: “English is not our mother tongue. English has become the most important language in Ghana.” → “<b>Although</b> English is not our mother tongue, it has gradually become the most important language in Ghana.”' },
+        { k: 'p', x: '<b>Complex</b>: one main clause plus one or more dependent clauses introduced by a subordinating conjunction (because, since, although, until, so that, while, if, when) or a relative word (who, which, where): “<b>Since you are the father</b>, give him some advice.” To combine two simple sentences, make one subordinate: “English is <i>not</i> our mother tongue. English has become the most important language in Ghana.” → “<b>Although</b> English is not our mother tongue, it has gradually become the most important language in Ghana.”' },
         { k: 'p', x: '<b>Compound-complex</b>: both at once: “Students have cleaned up the beaches, <b>and</b> they have planted flowers in the parks <b>so that the shores will look inviting</b>.” In “…but every time she took a step, she might have fallen over her shoe lace, which dragged from her unlaced shoe”, <i>but</i> links main clauses and <i>every time…</i> and <i>which…</i> are dependent.' },
         { k: 'box', title: 'Signal words', tone: 'recall', blocks: [{ k: 'p', x: '<b>Coordinators</b> (and, but, or, nor) → compound. <b>Subordinators and relatives</b> (because, when, since, while, although, if, who, which, where) → complex. Both → compound-complex. Count subject–finite verb pairs, then ask which can stand alone.' }] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The original example “The students always go church” lacks a preposition: “go <b>to</b> church”. Later, “Mondays follows Sunday” should be “<b>Monday</b> follows Sunday”, and “Laugh again or I punish you” reads better as “or I <b>will</b> punish you”.' }] },
@@ -83,7 +83,7 @@ export const commskillsSentence: Hb1Lesson = {
       title: 'Declarative and interrogative sentences',
       kicker: 'Statements and questions',
       blocks: [
-        { k: 'term', name: 'Declarative', def: 'Makes a <b>statement</b>: a fact, opinion or judgement, true or false (Monday follows Sunday / Two and two are three), positive or negative (Kwame likes / dislikes Alice). Structure <b>SV(O)(C)(A)</b>, ends with a full stop: The boy snores noisily (SVA); The girl is clever (SVC).' },
+        { k: 'term', name: 'Declarative', def: '<mark>Makes a <b>statement</b>: a fact, opinion or judgement, true or false (Monday follows Sunday / Two and two are three), positive or negative (Kwame likes / dislikes Alice).</mark> Structure <b>SV(O)(C)(A)</b>, ends with a full stop: The boy snores noisily (SVA); The girl is clever (SVC).' },
         { k: 'ul', items: [
           '<b>No visible subject</b>: “Good to see you” (= It is good…), “Serves you right”, “John bought the wallet and (he) paid for it.”',
           '<b>Inversion after a fronted negative adverbial</b> (scarcely, hardly, barely, rarely, seldom, never, not only): the auxiliary comes before the subject, with <b>do</b> added if there is none. “I scarcely visit my hometown” → “<b>Scarcely do I</b> visit my hometown” (*Scarcely I visit ✗). “Hardly can I imagine…”; “Barely <b>had he</b> entered his car <b>when</b> the robbers attacked”; “Rarely do my brothers quarrel”; “Seldom does my sister accommodate visitors.”',
@@ -109,7 +109,7 @@ export const commskillsSentence: Hb1Lesson = {
           '<b>First and third person</b>: with <b>Let</b>: Let us keep off the grass; Let me rest; Let them pay their dues.',
           'Negative: <b>Don’t</b> + verb: Don’t go out in that dress.',
         ] },
-        { k: 'term', name: 'Exclamatory', def: 'Expresses <b>surprise, emotion or strong feeling</b>, ending with an exclamation mark: What a fantastic goal! (What + noun phrase); How tall she is! (How + adjective); You are fantastic!; Aren’t these girls beautiful! (question shape, exclamatory function).' },
+        { k: 'term', name: 'Exclamatory', def: '<mark>Expresses <b>surprise, emotion or strong feeling</b>, ending with an exclamation mark: What a fantastic goal!</mark> (What + noun phrase); How tall she is! (How + adjective); You are fantastic!; Aren’t these girls beautiful! (question shape, exclamatory function).' },
         { k: 'table', head: ['Type', 'Structure', 'Ends', 'Example'], rows: [
           { c: ['Declarative', 'SV(O)(C)(A)', '.', 'The girl is clever.'] },
           { c: ['Interrogative', 'VS(O)(C)(A)', '?', 'Will she come?'] },

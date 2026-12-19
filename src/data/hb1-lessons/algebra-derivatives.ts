@@ -21,7 +21,7 @@ export const algebraDerivatives: Hb1Lesson = {
       title: 'What the derivative is',
       kicker: 'The gradient of a curve at a point',
       blocks: [
-        { k: 'p', x: 'Take two points on y = f(x): A at x and B at x + h. The chord AB has gradient Δy/Δx = [f(x + h) − f(x)]/h. As B slides towards A (h → 0), the chord turns into the <b>tangent at A</b>. The limit, if it exists, is the <b>derivative</b>: <b>dy/dx = f′(x) = lim<sub>h→0</sub> [f(x + h) − f(x)]/h</b>. At a point: f′(a) = lim<sub>x→a</sub> [f(x) − f(a)]/(x − a). Finding it this way is <b>differentiating from first principles</b>.' },
+        { k: 'p', x: 'Take two points on y = f(x): A at x and B at x + h. The chord AB has gradient Δy/Δx = [f(x + h) − f(x)]/h. As B slides towards A (h → 0), the chord turns into the <b>tangent at A</b>. <mark>The limit, if it exists, is the <b>derivative</b>: <b>dy/dx = f′(x) = lim<sub>h→0</sub> [f(x + h) − f(x)]/h</b>.</mark> At a point: f′(a) = lim<sub>x→a</sub> [f(x) − f(a)]/(x − a). Finding it this way is <b>differentiating from first principles</b>.' },
         { k: 'box', title: 'Three meanings of dy/dx', tone: 'recall', blocks: [{ k: 'ul', items: ['The <b>rate of change</b> of y caused by a change in x.', 'The <b>instantaneous</b> rate of change at x.', 'The <b>gradient function</b>: the slope of the curve (of its tangent) at each point.'] }] },
         { k: 'step', n: '1', title: 'First principles, worked', blocks: [{ k: 'ul', items: [
           'x²: [(x + h)² − x²]/h = (2xh + h²)/h = 2x + h → <b>2x</b>.',
@@ -138,7 +138,7 @@ export const algebraDerivatives: Hb1Lesson = {
       title: 'Implicit, higher-order and parametric differentiation',
       kicker: 'When y is not on its own',
       blocks: [
-        { k: 'p', x: 'An <b>implicit</b> equation (x² + y² = 3xy, xy⁴ + y² − xy + 3x² − 5 = 0) cannot easily be solved for y. Differentiate <b>term by term</b>, treating y as a function of x, then make dy/dx the subject. d/dx(y) = y′; d/dx(y²) = 2y y′; d/dx(2y³) = 6y² y′; in general d/dx f(y) = f′(y) y′. Treat x²y, xy as <b>products</b> and x/y as quotients.' },
+        { k: 'p', x: '<mark>An <b>implicit</b> equation (x² + y² = 3xy, xy⁴ + y² − xy + 3x² − 5 = 0) cannot easily be solved for y.</mark> Differentiate <b>term by term</b>, treating y as a function of x, then make dy/dx the subject. d/dx(y) = y′; d/dx(y²) = 2y y′; d/dx(2y³) = 6y² y′; in general d/dx f(y) = f′(y) y′. Treat x²y, xy as <b>products</b> and x/y as quotients.' },
         { k: 'step', n: '8', title: 'Implicit, worked', blocks: [{ k: 'ul', items: [
           'y³ − 4x² − 7 = 0: 3y²y′ = 8x, <b>y′ = 8x/(3y²)</b>.',
           'x<sup>1/3</sup> + y<sup>1/3</sup> = 10: <b>y′ = −(y/x)<sup>2/3</sup></b>.',

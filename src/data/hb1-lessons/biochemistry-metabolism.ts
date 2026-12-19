@@ -34,7 +34,7 @@ export const biochemistryMetabolism: Hb1Lesson = {
           '<b>Use</b> Gibbs free energy to predict whether a reaction is spontaneous.',
           '<b>Explain</b> what makes ATP an energy currency.',
         ] },
-        { k: 'p', x: 'The word was coined in <b>1903</b> by the German chemist <b>Carl Neuberg</b>, from the Greek <i>bios</i>, life.' },
+        { k: 'p', x: '<mark>The word was coined in <b>1903</b> by the German chemist <b>Carl Neuberg</b>, from the Greek <i>bios</i>, life.</mark>' },
         { k: 'table', head: ['Year', 'Scientist', 'Landmark'], rows: [
           { c: ['1773', 'Rouelle', 'Isolated urea from urine'] },
           { c: ['1785', 'Lavoisier', 'Oxidation of foodstuffs'] },
@@ -64,7 +64,7 @@ export const biochemistryMetabolism: Hb1Lesson = {
           '<b>Synthesis</b> of macromolecules and other biomolecules from simple precursors.',
           '<b>Active transport</b> of molecules and ions across membranes.',
         ] },
-        { k: 'p', x: '<b>Metabolism</b> is the sum of the chemical changes that convert food nutrients into energy and into the complex products of cells: the entire network of reactions that sustains life. Hundreds of enzyme reactions are organised into <b>discrete pathways</b>, in which substrates become products through many specific <b>intermediates</b> (<b>metabolites</b>: the small molecules in the breakdown or synthesis of biopolymers). These reactions let organisms grow, reproduce, maintain their structures and respond to their environment.' },
+        { k: 'p', x: '<mark><b>Metabolism</b> is the sum of the chemical changes that convert food nutrients into energy and into the complex products of cells: the entire network of reactions that sustains life.</mark> Hundreds of enzyme reactions are organised into <b>discrete pathways</b>, in which substrates become products through many specific <b>intermediates</b> (<b>metabolites</b>: the small molecules in the breakdown or synthesis of biopolymers). These reactions let organisms grow, reproduce, maintain their structures and respond to their environment.' },
         { k: 'ul', items: [
           '<b>Enzymes</b> are crucial: they let organisms drive desirable reactions that need energy and would not happen by themselves, by coupling them to ones that release energy.',
           'The <b>metabolic rate</b> influences how much food an organism needs.',
@@ -101,7 +101,7 @@ export const biochemistryMetabolism: Hb1Lesson = {
         { k: 'p', x: '<b>Anabolism is powered by catabolism</b>. It runs in three stages: production of small, simple <b>precursors</b>; <b>activation</b> of the precursors to reactive forms using ATP; and <b>assembly</b> into complex molecules.' },
         { k: 'h', x: 'The stages of energy extraction from food', l: 3 },
         ostx('2502-catabolic-reactions.jpg', 1000, 919, 'Catabolic reactions: proteins, lipids and polysaccharides are broken into building blocks, then into acetyl CoA, then oxidised.', 'Three stages: (1) large molecules become their building blocks (amino acids, fatty acids and glycerol, glucose); (2) these become acetyl CoA; (3) acetyl CoA is oxidised in the Krebs cycle and electron transport chain, which make most of the ATP.'),
-        { k: 'p', x: 'Pathways that serve both, such as the <b>citric acid cycle</b>, are <b>amphibolic</b>. A genetic defect in one enzyme of a pathway is an <b>inborn error of metabolism</b> (for example the galactosaemias), and disordered metabolism underlies conditions such as diabetes, obesity and the metabolic syndrome.' },
+        { k: 'p', x: '<mark>Pathways that serve both, such as the <b>citric acid cycle</b>, are <b>amphibolic</b>.</mark> A genetic defect in one enzyme of a pathway is an <b>inborn error of metabolism</b> (for example the galactosaemias), and disordered metabolism underlies conditions such as diabetes, obesity and the metabolic syndrome.' },
         { k: 'p', x: 'Every reaction is enzyme-mediated, so metabolism goes wrong for three reasons: a <b>genetic defect</b> in an enzyme (an inborn error), a <b>dietary deficiency</b>, or a <b>disease</b>. Clinically, enzyme or hormone defects cause metabolic disorders such as <b>diabetes mellitus</b> and the inherited metabolic diseases, and abnormal metabolism contributes to <b>obesity</b> and <b>cardiovascular disease</b>.' },
         { k: 'box', title: 'Oxidation and reduction', tone: 'formula', blocks: [{ k: 'p', x: 'Redox reactions move <b>electrons</b> from one molecule to another: <b>oxidation is loss</b> of electrons, <b>reduction is gain</b> (OIL RIG). The carriers are <b>NAD<sup>+</sup>, NADP<sup>+</sup> and FAD</b>; catabolism reduces NAD<sup>+</sup> and FAD to NADH and FADH<sub>2</sub>, whose electrons later make ATP, while NADPH supplies electrons for biosynthesis.' }] },
       ],
@@ -111,7 +111,7 @@ export const biochemistryMetabolism: Hb1Lesson = {
       title: 'A common set of pathways',
       kicker: 'One chemistry for all life',
       blocks: [
-        { k: 'p', x: 'There are more than <b>10 million species</b> on Earth, with specialised cells and tissues, yet their biochemistry is strikingly similar: similar chemical composition, similar cell components and similar metabolic routes. This is evidence that <b>all life descended from a common ancestor</b>, though there is also significant diversity.' },
+        { k: 'p', x: 'There are more than <b>10 million species</b> on Earth, with specialised cells and tissues, yet their biochemistry is strikingly similar: similar chemical composition, similar cell components and similar metabolic routes. <mark>This is evidence that <b>all life descended from a common ancestor</b>, though there is also significant diversity.</mark>' },
         { k: 'p', x: 'Organisms share these common themes:' },
         { k: 'ul', items: [
           'They maintain specific internal concentrations of <b>ions, metabolites and enzymes</b>.',
@@ -143,7 +143,7 @@ export const biochemistryMetabolism: Hb1Lesson = {
         { k: 'box', title: 'Two decks, two examples', tone: 'red', blocks: [{ k: 'p', x: 'The 2023 deck gives serine synthesis as the linear example and fatty acid synthesis as the spiral one; the 2026 deck uses <b>glycolysis</b> (linear) and <b>β-oxidation</b> (spiral), and lists fatty acid synthesis as a separate-enzyme pathway. Both spiral examples are correct. In humans fatty acid synthase is in fact a <b>multienzyme complex</b> on one chain, so the 2023 placing is the textbook one.' }] },
         { k: 'p', x: '<b>Compartmentation</b>: pathways run in particular parts of the cell (glycolysis in the cytosol, the citric acid cycle in the mitochondria), which improves efficiency and control.' },
         { k: 'h', x: 'Design principles', l: 3 },
-        { k: 'p', x: 'Pathways are highly organised and regulated; their <b>irreversible steps are the main control points</b>; they are linked through <b>common intermediates</b>; and energy is used efficiently by <b>coupling</b> reactions.' },
+        { k: 'p', x: '<mark>Pathways are highly organised and regulated; their <b>irreversible steps are the main control points</b>; they are linked through <b>common intermediates</b>; and energy is used efficiently by <b>coupling</b> reactions.</mark>' },
         { k: 'h', x: 'Why proceed in discrete steps?', l: 3 },
         { k: 'ul', items: [
           '<b>Enzyme specificity</b> defines the route.',
@@ -172,7 +172,7 @@ export const biochemistryMetabolism: Hb1Lesson = {
       title: 'Gibbs free energy and energy currencies',
       kicker: 'Will it run on its own?',
       blocks: [
-        { k: 'p', x: '<b>Gibbs free energy (G)</b> is the maximal amount of useful energy a reaction can give at constant temperature and pressure: the <b>net driving force</b> of a reaction. It predicts the direction a reaction will proceed spontaneously.' },
+        { k: 'p', x: '<mark><b>Gibbs free energy (G)</b> is the maximal amount of useful energy a reaction can give at constant temperature and pressure: the <b>net driving force</b> of a reaction.</mark> It predicts the direction a reaction will proceed spontaneously.' },
         { k: 'box', title: 'The equation', tone: 'formula', blocks: [{ k: 'p', x: '<b>ΔG = ΔH − TΔS</b>: ΔH = enthalpy change, T = absolute temperature, ΔS = entropy change.' }] },
         ostxBio('figure-06-03-03.jpg', 1000, 368, 'Exergonic and endergonic reactions: changes in free energy.', 'In an exergonic reaction the products sit lower than the reactants (ΔG negative: energy released); in an endergonic reaction they sit higher (ΔG positive: energy must be supplied).'),
         { k: 'table', head: ['ΔG', 'Reaction is', 'Proceeds'], rows: [

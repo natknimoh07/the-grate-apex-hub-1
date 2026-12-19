@@ -43,7 +43,7 @@ export const medgenMendel: Hb1Lesson = {
           { title: 'Law of segregation', blocks: [{ k: 'p', x: 'The two alleles of a gene <b>separate</b> into different gametes, so each gamete carries one. Predicts the <b>3 : 1</b> phenotypic and <b>1 : 2 : 1</b> genotypic F2 ratios.' }] },
           { title: 'Law of independent assortment', blocks: [{ k: 'p', x: 'Alleles of <b>different genes</b> (on different chromosomes) segregate independently. Predicts the dihybrid <b>9 : 3 : 3 : 1</b>.' }] },
         ] },
-        { k: 'p', x: 'The <b>law of dominance</b> (one allele masks the other in a heterozygote) is often counted as a third principle. Terms: <b>gene</b> and <b>alleles</b>; <b>homozygous</b> (AA, aa) and <b>heterozygous</b> (Aa); <b>genotype</b> (alleles) and <b>phenotype</b> (appearance).' },
+        { k: 'p', x: '<mark>The <b>law of dominance</b> (one allele masks the other in a heterozygote) is often counted as a third principle.</mark> Terms: <b>gene</b> and <b>alleles</b>; <b>homozygous</b> (AA, aa) and <b>heterozygous</b> (Aa); <b>genotype</b> (alleles) and <b>phenotype</b> (appearance).' },
       ],
     },
     {
@@ -100,7 +100,7 @@ export const medgenMendel: Hb1Lesson = {
           { c: ['Dominant and recessive interaction', '<b>13 : 3</b>'] },
         ] },
         ostxBio('figure-12-03-05.jpg', 759, 900, 'Recessive epistasis in mice: two copies of the recessive “c” allele give an albino coat whatever the agouti gene carries, giving 9 : 3 : 4.', 'One gene must work before the other can show.'),
-        { k: 'p', x: '<b>Budgie colours</b> (Y_B_ green, yyB_ blue, Y_bb yellow, yybb white) are an example of <b>epistasis</b>. <b>Complementation</b> is different: combining two recessive mutants of <b>different genes</b> restores the wild type, showing they are in different genes.' },
+        { k: 'p', x: '<mark><b>Budgie colours</b> (Y_B_ green, yyB_ blue, Y_bb yellow, yybb white) are an example of <b>epistasis</b>.</mark> <b>Complementation</b> is different: combining two recessive mutants of <b>different genes</b> restores the wild type, showing they are in different genes.' },
         { k: 'box', title: 'Lethal alleles', tone: 'red', blocks: [{ k: 'p', x: 'The mouse <b>yellow</b> allele A<sup>Y</sup> is dominant for colour but <b>homozygous lethal</b>: A<sup>Y</sup>a × A<sup>Y</sup>a gives <b>2 yellow : 1 agouti</b> survivors, not 3 : 1.' }] },
         { k: 'p', x: '<b>Polygenic (quantitative) traits</b> (height, skin colour, yield) depend on the small <b>additive</b> effects of many genes plus environment, giving <b>continuous</b> variation and a bell-shaped distribution, not discrete classes.' },
         { k: 'table', head: ['Term', 'Meaning'], rows: [
@@ -124,7 +124,7 @@ export const medgenMendel: Hb1Lesson = {
           { c: ['<b>X-linked recessive</b>', 'Mostly <b>males</b> (hemizygous); <b>no father-to-son</b> transmission; daughters of affected men are carriers', '<b>Haemophilia</b> (Queen Victoria’s descendants), colour blindness, DMD'] },
           { c: ['<b>X-linked dominant</b>', 'Both sexes, often more females; affected fathers pass it to <b>all daughters, no sons</b>', '<b>Aicardi syndrome</b>, vitamin-D-resistant rickets'] },
         ] },
-        { k: 'p', x: '<b>Nail–patella syndrome</b> is autosomal <b>dominant</b> (often misclassed as recessive). Harmful <b>dominant</b> alleles are rarer in populations than recessive ones, because every carrier is exposed to selection, while recessive alleles hide in carriers.' },
+        { k: 'p', x: '<mark><b>Nail–patella syndrome</b> is autosomal <b>dominant</b> (often misclassed as recessive).</mark> Harmful <b>dominant</b> alleles are rarer in populations than recessive ones, because every carrier is exposed to selection, while recessive alleles hide in carriers.' },
         { k: 'h', x: 'Linkage', l: 3 },
         ostxBio('figure-13-01-02.jpg', 685, 900, 'Unlinked genes on different chromosomes assort independently; linked genes on one chromosome travel together unless crossing over separates them.', 'Linkage is the main exception to independent assortment.'),
         { k: 'ul', items: [

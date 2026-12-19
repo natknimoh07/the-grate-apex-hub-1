@@ -21,7 +21,7 @@ export const compappFormatting: Hb1Lesson = {
       title: 'Automatic formats and the Format Painter',
       kicker: 'Format a whole table in one go',
       blocks: [
-        { k: 'p', x: '<b>AutoFormat</b> (in modern Excel, <b>Format as Table</b>) suits tables with labels down the left column and across the top row and totals in the bottom row or right column. A preset format sets <b>numbers, borders, font, pattern, alignment, column width and row height</b>; you can choose which elements to apply.' },
+        { k: 'p', x: '<mark><b>AutoFormat</b> (in modern Excel, <b>Format as Table</b>) suits tables with labels down the left column and across the top row and totals in the bottom row or right column.</mark> A preset format sets <b>numbers, borders, font, pattern, alignment, column width and row height</b>; you can choose which elements to apply.' },
         { k: 'step', n: '1', title: 'Format as Table', blocks: [{ k: 'ul', items: ['Select the range.', '<b>Home → Styles → Format as Table</b> and pick a style (hover to preview).', 'Confirm the range in the dialog; tick <b>My table has headers</b> if the top row holds headings, so they are treated differently.', 'OK. <b>Undo</b> (Ctrl + Z) returns the previous look.'] }] },
         { k: 'p', x: 'The <b>Format Painter</b> (Home → Clipboard, the paintbrush) copies <b>every</b> format of the selected cells (number, text, background, borders) to others: select the source, click Format Painter, then click or drag over the destination. <b>Double-click</b> it to paint several places in turn; click it again or press <b>Esc</b> to stop.' },
       ],
@@ -46,7 +46,7 @@ export const compappFormatting: Hb1Lesson = {
           { c: ['Wrap long text', '<b>Wrap Text</b> button, or Format Cells → Alignment → Wrap text: the text becomes a paragraph and the row grows taller'] },
         ] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The slide calls the Horizontal option “Merge Across Selection”; in Excel it is <b>Center Across Selection</b> (it centres the text over the selected cells without merging them). “Merge Across” is a separate Merge &amp; Center option that merges each row separately.' }] },
-        { k: 'p', x: '<b>Joining text</b> with <b>&amp;</b>: if B12 holds “Final sales for ” and C12 holds 1999, =B12&amp;TEXT(C12,"####") gives <b>Final sales for 1999</b>. TEXT turns the number into text in a chosen format; quotation marks mark text. (Leave a space at the end of B12, or join " " in between, or the words run together.)' },
+        { k: 'p', x: '<mark><b>Joining text</b> with <b>&amp;</b>: if B12 holds “Final sales for ” and C12 holds 1999, =B12&amp;TEXT(C12,"####") gives <b>Final sales for 1999</b>.</mark> TEXT turns the number into text in a chosen format; quotation marks mark text. (Leave a space at the end of B12, or join " " in between, or the words run together.)' },
       ],
     },
     {
@@ -54,7 +54,7 @@ export const compappFormatting: Hb1Lesson = {
       title: 'Number formats',
       kicker: 'Change the look, not the value',
       blocks: [
-        { k: 'p', x: 'In the <b>General</b> format Excel formats some entries for you: $12.95 shows in Currency format; 15% shows as 15% but is <b>0.15</b> in the formula bar. A number format changes only the <b>appearance</b>: the cell still holds the full value, which calculations use and the formula bar shows, so a cell displayed with fewer decimals may look rounded while it is not.' },
+        { k: 'p', x: '<mark>In the <b>General</b> format Excel formats some entries for you: $12.95 shows in Currency format; 15% shows as 15% but is <b>0.15</b> in the formula bar.</mark> A number format changes only the <b>appearance</b>: the cell still holds the full value, which calculations use and the formula bar shows, so a cell displayed with fewer decimals may look rounded while it is <i>not</i>.' },
         { k: 'p', x: 'Apply formats from <b>Home → Number</b> (the list, or the Currency, Percent and Comma buttons), or <b>Format Cells → Number</b> (pick a category; for Number, Currency, Accounting, Percentage or Scientific choose decimal places, the 1000 separator, negative-number style or currency symbol; for Date, Time, Fraction or Special choose a type). The dialog box launcher at the corner of the Number group opens them all.' },
         { k: 'table', head: ['Shortcut', 'Format'], rows: [
           { c: ['Ctrl + Shift + ~', 'General'] },
@@ -83,7 +83,7 @@ export const compappFormatting: Hb1Lesson = {
       title: 'Columns, hiding and grouped sheets',
       kicker: 'Widths and visibility',
       blocks: [
-        { k: 'p', x: 'A column too narrow for a number, date or time shows <b>#</b> signs. Widen it with the mouse: select the column(s), point at the separator to the <b>right</b> of the heading (the pointer becomes a two-headed arrow) and drag; a box shows the width. <b>Double-click</b> the separator to fit the widest entry. From the menu: <b>Home → Cells → Format</b> → <b>Column Width</b> (type a width), <b>AutoFit Column Width</b>, or <b>Default Width</b>. Row heights work the same way.' },
+        { k: 'p', x: 'A column too narrow for a number, date or time shows <b>#</b> signs. Widen it with the mouse: select the column(s), point at the separator to the <b>right</b> of the heading (the pointer becomes a two-headed arrow) and drag; a box shows the width. <b>Double-click</b> the separator to fit the widest entry. <mark>From the menu: <b>Home → Cells → Format</b> → <b>Column Width</b> (type a width), <b>AutoFit Column Width</b>, or <b>Default Width</b>.</mark> Row heights work the same way.' },
         { k: 'p', x: '<b>Hiding</b> keeps confidential data off the screen and the printout (e.g. a Gender column). With the mouse, drag the separator to the right of the column leftwards past the one on its left. To unhide, point just right of the hidden column’s separator until the pointer is a two-headed arrow <b>with a gap</b>, and drag right. With the menu: select, <b>Home → Format → Hide &amp; Unhide → Hide Columns</b>; to unhide, select columns on <b>both sides</b> of the hidden one, then Hide &amp; Unhide → <b>Unhide Columns</b>.' },
         { k: 'p', x: '<b>Grouping sheets</b>: formatting (and naming ranges) on the active sheet then passes to the <b>same cells</b> on every sheet in the group. Adjacent sheets: click the first tab, <b>Shift-click</b> the last. Non-adjacent: <b>Ctrl-click</b> each. The title bar shows <b>[Group]</b>. To ungroup, click a single sheet’s tab.' },
         { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'While sheets are grouped, <b>anything</b> you type also goes into every grouped sheet, not just formatting. Ungroup before entering sheet-specific data.' }] },

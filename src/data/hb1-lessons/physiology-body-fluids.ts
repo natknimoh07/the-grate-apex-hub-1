@@ -32,7 +32,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
           '<b>Describe</b> every mechanism that moves substances across it.',
         ] },
         { k: 'h', x: 'What changes the TBW', l: 3 },
-        { k: 'p', x: 'TBW is usually quoted as a percentage of body weight. It is not the same in everyone; four things change it:' },
+        { k: 'p', x: 'TBW is usually quoted as a percentage of body weight. It is <i>not</i> the same in everyone; four things change it:' },
         { k: 'table', head: ['Factor', 'Effect on TBW (% of body weight)'], rows: [
           { c: ['<b>Age</b>', 'Falls with age: ≈ <b>73%</b> in infants, ≈ <b>60%</b> in adults, as low as <b>45%</b> in old age'] },
           { c: ['<b>Obesity</b>', 'Inversely related to body fat: adipose tissue is the <b>least hydrated</b> tissue in the body'] },
@@ -43,7 +43,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
         { k: 'box', title: 'The constant that explains the rest', tone: 'gold', blocks: [
           { k: 'p', x: 'The water content of <b>fat-free tissue (“lean body mass”) is remarkably constant at 73%</b>. Fat holds almost none. So the differences between people in TBW are really differences in how much fat they carry. An infant has little fat and lots of water; an older adult has lost muscle and gained fat.' },
         ] },
-        { k: 'term', name: 'Worked example', def: 'A 70 kg adult man with TBW 60% of body weight holds about 0.6 × 70 = <b>42 L</b> of water (1 kg of water ≈ 1 L).' },
+        { k: 'term', name: 'Worked example', def: '<mark>A 70 kg adult man with TBW 60% of body weight holds about 0.6 × 70 = <b>42 L</b> of water (1 kg of water ≈ 1 L).</mark>' },
       ],
     },
     {
@@ -51,7 +51,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
       title: 'Daily water balance',
       kicker: 'In must equal out',
       blocks: [
-        { k: 'p', x: 'The body keeps its water content remarkably steady: TBW is estimated to vary by <b>less than 1% over 24 hours</b>. It does so by matching <b>water intake</b> to <b>water loss</b>; in the steady state, <b>intake = loss</b>.' },
+        { k: 'p', x: '<mark>The body keeps its water content remarkably steady: TBW is estimated to vary by <b>less than 1% over 24 hours</b>.</mark> It does so by matching <b>water intake</b> to <b>water loss</b>; in the steady state, <b>intake = loss</b>.' },
         { k: 'cards', items: [
           { title: 'Water input', blocks: [{ k: 'ul', items: [
             'Drinking (≈ 1500 ml/day)',
@@ -87,7 +87,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
       title: 'Body fluid compartments',
       kicker: 'Where the water lives',
       blocks: [
-        { k: 'p', x: 'TBW is divided between two major compartments separated by <b>cell membranes</b>: the fluid inside cells (<b>intracellular fluid, ICF</b>) and the fluid outside them (<b>extracellular fluid, ECF</b>).' },
+        { k: 'p', x: '<mark>TBW is divided between two major compartments separated by <b>cell membranes</b>: the fluid inside cells (<b>intracellular fluid, ICF</b>) and the fluid outside them (<b>extracellular fluid, ECF</b>).</mark>' },
         ostx('2702-fluid-compartments-icf-ecf.jpg', 677, 456, 'The fluid compartments: intracellular fluid inside cells; interstitial fluid and plasma outside them.', 'Cell membranes separate the ICF from the interstitial fluid, and the capillary wall separates interstitial fluid from plasma. Water crosses both freely, but ions and proteins do not, which is why each compartment keeps its own composition.'),
         { k: 'table', head: ['Compartment', 'Share', 'Body weight', 'In a 70 kg man'], rows: [
           { c: ['<b>ICF</b>', '2/3 of TBW', '≈ 40%', '≈ 28 L'] },
@@ -171,7 +171,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
           { c: ['<b>Blood volume</b>', 'Red cells tagged with <sup>32</sup>P, <sup>55,59</sup>Fe or <sup>51</sup>Cr, injected IV and diluted; or from the plasma volume and haematocrit'] },
         ] },
         { k: 'h', x: 'Blood volume', l: 3 },
-        { k: 'p', x: 'Blood makes up about <b>6–8% of body weight</b> in a healthy adult (about <b>5 L</b>). It contains both ECF (plasma) and ICF (the fluid inside red cells). If you know the plasma volume and the <b>haematocrit</b> (the fraction of blood volume that is red cells):' },
+        { k: 'p', x: '<mark>Blood makes up about <b>6–8% of body weight</b> in a healthy adult (about <b>5 L</b>).</mark> It contains both ECF (plasma) and ICF (the fluid inside red cells). If you know the plasma volume and the <b>haematocrit</b> (the fraction of blood volume that is red cells):' },
         { k: 'box', title: 'Blood volume from the haematocrit', tone: 'formula', blocks: [
           { k: 'p', x: '<b>Total blood volume = plasma volume ÷ (1 − haematocrit)</b>' },
           { k: 'p', x: 'Plasma volume 3 L, haematocrit 0.40: 3 ÷ (1 − 0.40) = 3 ÷ 0.6 = <b>5 L</b>.' },
@@ -186,7 +186,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
       title: 'The plasma membrane: lipids',
       kicker: 'The wall around every cell',
       blocks: [
-        { k: 'p', x: 'The <b>cell membrane</b> (plasma membrane, plasmalemma or “phospholipid bilayer”) is a <b>semipermeable lipid bilayer</b> that encloses the cell contents. It:' },
+        { k: 'p', x: '<mark>The <b>cell membrane</b> (plasma membrane, plasmalemma or “phospholipid bilayer”) is a <b>semipermeable lipid bilayer</b> that encloses the cell contents.</mark> It:' },
         { k: 'ul', items: [
           'Is the attachment point for the intracellular <b>cytoskeleton</b>.',
           'Is a <b>highly selective barrier</b> that regulates what enters and leaves the cell.',
@@ -220,7 +220,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
       kicker: 'The fluid mosaic',
       blocks: [
         ostx('0303-lipid-bilayer-with-various-components.jpg', 875, 400, 'The fluid mosaic: integral and peripheral proteins, cholesterol, glycoproteins and glycolipids in the bilayer.', 'Find each part the lecture names: integral proteins crossing the bilayer, a peripheral protein sitting on its surface, cholesterol among the tails, and the sugar chains of glycoproteins and glycolipids, all on the outer face only.'),
-        { k: 'p', x: 'The proteins float in the lipid “sea” like tiles in a mosaic that can move: the <b>fluid mosaic model</b>. They fall into two categories:' },
+        { k: 'p', x: '<mark>The proteins float in the lipid “sea” like tiles in a mosaic that can move: the <b>fluid mosaic model</b>.</mark> They fall into two categories:' },
         { k: 'cards', items: [
           { title: 'Integral proteins', blocks: [{ k: 'p', x: 'Attached to the bilayer lipids by their <b>hydrophobic portions</b>. <b>Transmembrane</b> proteins span the whole membrane, with hydrophilic ends exposed on both sides; <b>monotopic</b> proteins are embedded in one side only.' }] },
           { title: 'Peripheral proteins', blocks: [{ k: 'p', x: '<b>Not embedded</b> in the bilayer; they sit on the surface, held by <b>ionic and hydrogen bonds</b> to lipid heads and integral proteins, and can be removed with <b>high-salt or alkaline</b> solutions.' }] },
@@ -257,7 +257,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
       title: 'Membrane transport and diffusion',
       kicker: 'Passive movement down a gradient',
       blocks: [
-        { k: 'p', x: '<b>Membrane transport</b> is the set of mechanisms that move solutes across a cell membrane, a <b>semi-permeable</b> barrier between the inside and outside of the cell. Whether a particle can cross depends on two properties: its <b>solubility in lipid</b> and its <b>size</b>. Transport is governed by two basic processes: <b>diffusion (passive transport)</b> and <b>active transport</b>.' },
+        { k: 'p', x: '<mark><b>Membrane transport</b> is the set of mechanisms that move solutes across a cell membrane, a <b>semi-permeable</b> barrier between the inside and outside of the cell.</mark> Whether a particle can cross depends on two properties: its <b>solubility in lipid</b> and its <b>size</b>. Transport is governed by two basic processes: <b>diffusion (passive transport)</b> and <b>active transport</b>.' },
         { k: 'h', x: 'Diffusion', l: 3 },
         { k: 'p', x: '<b>Diffusion</b> is the random thermal motion of molecules that results in a <b>net flux toward lower concentration</b> until equilibrium is reached. No energy is needed beyond the molecules’ own heat. The <b>time to reach equilibrium is proportional to the square of the distance</b>: double the distance and diffusion takes four times as long. That is why diffusion works across a membrane or a capillary wall but is useless over centimetres, and why the body needs a circulation.' },
         { k: 'p', x: 'Diffusion across membranes is either <b>simple</b> or <b>facilitated</b>.' },
@@ -290,7 +290,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
       title: 'Facilitated diffusion',
       kicker: 'Downhill, with a carrier',
       blocks: [
-        { k: 'p', x: 'Molecules such as <b>glucose and amino acids</b> are too big and too polar to cross the bilayer, yet cells take them up fast. They use <b>facilitated diffusion</b>:' },
+        { k: 'p', x: '<mark>Molecules such as <b>glucose and amino acids</b> are too big and too polar to cross the bilayer, yet cells take them up fast.</mark> They use <b>facilitated diffusion</b>:' },
         { k: 'ul', items: [
           'Net flux is still <b>down the electrochemical gradient</b>, as in simple diffusion.',
           'It needs a <b>membrane carrier</b> that spans the membrane.',
@@ -318,7 +318,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'In <b>active transport</b>, substances move <b>against their electrochemical gradient</b>. It needs a <b>carrier protein</b> and <b>energy</b>, and it shows all the characteristics of carrier-mediated transport (saturation, specificity, competition, inhibition). There are two types.' },
         { k: 'h', x: 'Primary active transport', l: 3 },
-        { k: 'p', x: 'Uses metabolic energy directly, as <b>ATP</b>: the carrier is itself an ATPase. Examples: <b>Na<sup>+</sup>–K<sup>+</sup>-ATPase</b>, <b>Ca<sup>2+</sup>-ATPase</b> and <b>H<sup>+</sup>–K<sup>+</sup>-ATPase</b> (the gastric proton pump).' },
+        { k: 'p', x: '<mark>Uses metabolic energy directly, as <b>ATP</b>: the carrier is itself an ATPase.</mark> Examples: <b>Na<sup>+</sup>–K<sup>+</sup>-ATPase</b>, <b>Ca<sup>2+</sup>-ATPase</b> and <b>H<sup>+</sup>–K<sup>+</sup>-ATPase</b> (the gastric proton pump).' },
         ostx('0308-sodium-potassium-pump.jpg', 1000, 475, 'The sodium–potassium pump: ATP-powered, it moves Na⁺ out of the cell and K⁺ in.', 'Follow one cycle: three Na⁺ bind inside, ATP phosphorylates the pump, it flips and releases Na⁺ outside; two K⁺ bind outside, the phosphate leaves, and the pump flips back to release K⁺ inside. Both ions go uphill.'),
         { k: 'p', x: 'Each cycle of the Na<sup>+</sup>–K<sup>+</sup> pump moves <b>3 Na<sup>+</sup> out and 2 K<sup>+</sup> in</b> for one ATP. This keeps Na<sup>+</sup> high outside and K<sup>+</sup> high inside (the table in section 3), makes the inside slightly negative, and controls cell volume.' },
         { k: 'h', x: 'Secondary active transport', l: 3 },
@@ -353,7 +353,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
         { k: 'p', x: 'Materials packaged in vesicles are secreted when the <b>vesicle membrane fuses with the plasma membrane</b>. It <b>requires energy</b> and <b>requires Ca<sup>2+</sup></b>. It expels waste and secretes products such as <b>digestive enzymes, neurotransmitters and hormones</b>.' },
         ostx('0310-exocytosis.jpg', 544, 612, 'Exocytosis: a vesicle fuses with the plasma membrane and releases its contents outside.', 'The vesicle membrane becomes part of the plasma membrane as it opens, so exocytosis also adds membrane to the cell surface, while endocytosis removes it.'),
         { k: 'h', x: 'Caveolae', l: 3 },
-        { k: 'p', x: '<b>Caveolae</b> (“little caves”) are small flask-shaped invaginations of the plasma membrane of mammalian cells, important for <b>signal transduction</b> and <b>uptake of macromolecules</b>. Their formation depends on the protein <b>caveolin</b>: without it, no caveolae can be seen. They are thought to be sites of endocytosis, and uptake of molecules by caveolae is called <b>potocytosis</b>.' },
+        { k: 'p', x: '<mark><b>Caveolae</b> (“little caves”) are small flask-shaped invaginations of the plasma membrane of mammalian cells, important for <b>signal transduction</b> and <b>uptake of macromolecules</b>.</mark> Their formation depends on the protein <b>caveolin</b>: without it, no caveolae can be seen. They are thought to be sites of endocytosis, and uptake of molecules by caveolae is called <b>potocytosis</b>.' },
       ],
     },
     {
@@ -372,7 +372,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
         ostx('0346-concentration-of-solutions.jpg', 460, 238, 'Red blood cells in hypertonic, isotonic and hypotonic solutions.', 'In the hypertonic solution water leaves the cells and they shrink (crenate); in the isotonic one they keep their shape; in the hypotonic one water rushes in and they swell and may burst (haemolysis). That is why IV fluids such as 0.9% saline are isotonic.'),
         { k: 'p', x: 'Water crosses cell membranes rapidly through transmembrane proteins with water channels, the <b>aquaporins</b>. (In the kidney collecting duct, ADH inserts aquaporins to save water.)' },
         { k: 'h', x: 'Filtration', l: 3 },
-        { k: 'p', x: '<b>Filtration</b> is the forcing of fluid through a membrane or barrier by a <b>difference in pressure</b> on its two sides. The amount filtered is proportional to the <b>pressure difference</b>, the <b>surface area</b> and the <b>permeability</b> of the membrane. Blood pressure filters plasma out of capillaries into the interstitial fluid, and out of the glomerulus into the kidney tubule.' },
+        { k: 'p', x: '<mark><b>Filtration</b> is the forcing of fluid through a membrane or barrier by a <b>difference in pressure</b> on its two sides.</mark> The amount filtered is proportional to the <b>pressure difference</b>, the <b>surface area</b> and the <b>permeability</b> of the membrane. Blood pressure filters plasma out of capillaries into the interstitial fluid, and out of the glomerulus into the kidney tubule.' },
         ostx('2108-capillary-exchangen.jpg', 1000, 466, 'Capillary exchange: filtration at the arterial end and reabsorption at the venous end.', 'At the arterial end, blood (hydrostatic) pressure is higher than the osmotic pull of plasma proteins, so fluid is filtered out. At the venous end the balance reverses and most fluid returns. This is filtration and osmosis working against each other.'),
         { k: 'box', title: 'All the ways across, in one line each', tone: 'gold', blocks: [{ k: 'ul', items: [
           '<b>Simple diffusion</b>: down gradient, through lipid, no protein, no energy.',

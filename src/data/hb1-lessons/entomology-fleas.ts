@@ -20,7 +20,7 @@ export const entomologyFleas: Hb1Lesson = {
       title: 'What a flea is',
       kicker: 'Order Siphonaptera',
       blocks: [
-        { k: 'p', x: '<b>Siphonaptera</b> — from the Greek <i>siphon</i> + <i>apteron</i>, “the sucking wingless insects” — are small, <b>laterally flattened</b> (side to side), <b>wingless</b> insects with <b>large hind legs</b> for spectacular jumps. They are parasites of birds and mammals.', lede: 1 },
+        { k: 'p', x: '<mark><b>Siphonaptera</b> — from the Greek <i>siphon</i> + <i>apteron</i>, “the sucking wingless insects” — are small, <b>laterally flattened</b> (side to side), <b>wingless</b> insects with <b>large hind legs</b> for spectacular jumps.</mark> They are parasites of birds and mammals.', lede: 1 },
         { k: 'ul', items: [
           'All adults have <b>piercing and sucking</b> mouthparts and feed on <b>blood</b>; females need blood to lay eggs.',
           'An <b>angular, pointed head</b> and a telescoped, compressed thorax.',
@@ -51,7 +51,7 @@ export const entomologyFleas: Hb1Lesson = {
       title: 'The jigger flea and tungiasis',
       kicker: 'Tunga penetrans',
       blocks: [
-        { k: 'p', x: '<b>Tunga penetrans</b>, the jigger (chigger) flea, came from South America in the 17th century and is widespread in tropical Africa. It is very small (<b>under 1 mm</b>), with a compressed thorax, upturned rear and long serrated mouthparts, and <b>no genal or pronotal combs</b> and few bristles.', lede: 1 },
+        { k: 'p', x: '<mark><b>Tunga penetrans</b>, the jigger (chigger) flea, came from South America in the 17th century and is widespread in tropical Africa.</mark> It is very small (<b>under 1 mm</b>), with a compressed thorax, upturned rear and long serrated mouthparts, and <b>no genal or pronotal combs</b> and few bristles.', lede: 1 },
         { k: 'p', x: 'Males and newly emerged females feed like other fleas. After mating, the <b>female</b> — the infective stage — burrows <b>permanently</b> into soft skin, especially <b>between the toes and under the toenails</b>, leaving only the tip of her abdomen open to breathe, defecate and release eggs. The condition is <b>tungiasis</b>.' },
         { k: 'p', x: 'Her abdomen swells with eggs to the size of a <b>small pea (about 6 mm) in 8–10 days</b> — growth without a moult called <b>neosomy</b>, also seen in the sticktight hen flea and in ticks. Over 7–10 days she sheds <b>150–200 eggs</b>, which fall to the ground, and then dies in place.' },
         { k: 'h', x: 'Where jiggers live', l: 3 },

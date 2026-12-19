@@ -22,7 +22,7 @@ export const compappFunctions: Hb1Lesson = {
       title: 'Functions and arguments',
       kicker: 'Formulas Excel has already written',
       blocks: [
-        { k: 'p', x: 'A <b>built-in (predefined) function</b> is a formula the Excel developers have already defined, so you need not write it. Totalling A1:A1000 by hand means =A1+A2+…+A1000; with a function it is <b>=SUM(A1:A1000)</b>. Without functions, Excel would hardly be better than a calculator.' },
+        { k: 'p', x: '<mark>A <b>built-in (predefined) function</b> is a formula the Excel developers have already defined, so you need not write it.</mark> Totalling A1:A1000 by hand means =A1+A2+…+A1000; with a function it is <b>=SUM(A1:A1000)</b>. Without functions, Excel would hardly be better than a calculator.' },
         { k: 'p', x: 'Why use a function such as <b>PMT</b> instead of writing the loan formula yourself? The loan equation has many complex terms; you would likely make <b>typing errors</b>; Excel calculates a built-in function <b>faster</b> than your own formula; and it takes <b>fewer keystrokes</b>.' },
         { k: 'table', head: ['Part', 'Rule'], rows: [
           { c: ['Name', 'Comes right after the = sign (the = is needed only once, before the first function in the cell)'] },
@@ -46,8 +46,8 @@ export const compappFunctions: Hb1Lesson = {
       kicker: 'Insert Function guides you',
       blocks: [
         { k: 'p', x: 'Type a function straight into a cell, or use <b>Insert Function</b> (the fx button), which avoids spelling problems (AVG, AVE or AVERAGE?) and explains every function and argument.' },
-        { k: 'step', n: '1', title: 'Insert Function, step by step', blocks: [{ k: 'ul', items: ['Select the cell (or place the insertion point in the formula bar).', '<b>Formulas → Insert Function</b> (or the fx button): the Insert Function dialog opens.', 'Choose a <b>category</b>; its functions are listed.', 'Pick the function and read its description at the bottom.', 'OK: the <b>Function Arguments</b> dialog opens with a box per argument; type the values or select cells.', 'The result shows at the bottom of the dialog as you fill it; <b>OK</b> inserts it (Cancel abandons it).'] }] },
-        { k: 'p', x: '<b>SUM( )</b> is the most used function: =SUM(B10:B20) totals B10 to B20 inclusive. The <b>AutoSum</b> button (Σ) enters SUM and proposes the range <b>above</b> (or to the left); drag a different range if it guessed wrong, then Enter. In A13, AutoSum gives =SUM(A1:A12). Select a block of numbers <b>plus the empty row below and column to the right</b> and AutoSum fills all the totals at once. Its arrow offers <b>Average, Count, Max, Min</b> and more. The <b>status bar</b> shows the sum of any selected range.' },
+        { k: 'step', n: '1', title: 'Insert Function, step by step', blocks: [{ k: 'ul', ol: 1, items: ['Select the cell (or place the insertion point in the formula bar).', '<b>Formulas → Insert Function</b> (or the fx button): the Insert Function dialog opens.', 'Choose a <b>category</b>; its functions are listed.', 'Pick the function and read its description at the bottom.', 'OK: the <b>Function Arguments</b> dialog opens with a box per argument; type the values or select cells.', 'The result shows at the bottom of the dialog as you fill it; <b>OK</b> inserts it (Cancel abandons it).'] }] },
+        { k: 'p', x: '<mark><b>SUM( )</b> is the most used function: =SUM(B10:B20) totals B10 to B20 inclusive.</mark> The <b>AutoSum</b> button (Σ) enters SUM and proposes the range <b>above</b> (or to the left); drag a different range if it guessed wrong, then Enter. In A13, AutoSum gives =SUM(A1:A12). Select a block of numbers <b>plus the empty row below and column to the right</b> and AutoSum fills all the totals at once. Its arrow offers <b>Average, Count, Max, Min</b> and more. The <b>status bar</b> shows the sum of any selected range.' },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The AutoSum slide shows “=SUM(A1:12)”; it should read <b>=SUM(A1:A12)</b>.' }] },
         { k: 'p', x: '<b>Categories</b>: Excel 2007 has more than 477 functions, grouped as compatibility, cube, database, date and time, engineering, financial, information, logical, lookup and reference, maths and trigonometry, statistical, text, user-defined (add-ins) and web. (The slide says “twelve” but lists fourteen.)' },
       ],
@@ -81,7 +81,7 @@ export const compappFunctions: Hb1Lesson = {
       title: 'Maths, trigonometric and statistical functions',
       kicker: 'The foundation of worksheet calculation',
       blocks: [
-        { k: 'p', x: 'Trig functions work in <b>radians</b>: radians = degrees × π/180 and degrees = radians × 180/π, or use RADIANS( ) and DEGREES( ). (The slide takes π as 22/7; Excel’s PI( ) is exact to 15 digits, so use that.)' },
+        { k: 'p', x: '<mark>Trig functions work in <b>radians</b>: radians = degrees × π/180 and degrees = radians × 180/π, or use RADIANS( ) and DEGREES( ).</mark> (The slide takes π as 22/7; Excel’s PI( ) is exact to 15 digits, so use that.)' },
         { k: 'table', head: ['Function', 'Does', 'Example → result'], rows: [
           { c: ['ABS', 'Absolute value', 'ABS(−4.5) → 4.5'] },
           { c: ['ACOS, ASIN, ATAN, ATAN2', 'Inverse cosine, sine, tangent (ATAN2 from x and y)', 'ATAN2(10,5)'] },
@@ -151,7 +151,7 @@ export const compappFunctions: Hb1Lesson = {
           { c: ['REPLACE, SUBSTITUTE, REPT', 'Replace characters by position; substitute new text for old; repeat text'] },
           { c: ['VALUE', 'Text to a number'] },
         ] },
-        { k: 'p', x: 'Financial functions handle loans, investments and <b>annuities</b> (a periodic series of equal payments: a mortgage, a car loan, a pension fund).' },
+        { k: 'p', x: '<mark>Financial functions handle loans, investments and <b>annuities</b> (a periodic series of equal payments: a mortgage, a car loan, a pension fund).</mark>' },
         { k: 'table', head: ['Argument', 'Meaning'], rows: [
           { c: ['<b>pv</b> present value', 'What future amounts are worth now, discounted at the rate: the amount to invest today'] },
           { c: ['<b>nper</b>', 'Number of payment periods: a 5-year loan paid monthly has 60'] },
@@ -181,7 +181,7 @@ export const compappFunctions: Hb1Lesson = {
       title: 'Logical and lookup functions',
       kicker: 'Decisions inside a formula',
       blocks: [
-        { k: 'p', x: 'A <b>logical test</b> is a question with a TRUE or FALSE answer (FALSE = 0, TRUE = 1). Logical functions build conditions into a model.' },
+        { k: 'p', x: '<mark>A <b>logical test</b> is a question with a TRUE or FALSE answer (FALSE = 0, TRUE = 1).</mark> Logical functions build conditions into a model.' },
         { k: 'table', head: ['Function', 'Does', 'Example (C1 = 10, D1 = 16, E1 = 20)'], rows: [
           { c: ['FALSE( ), TRUE( )', 'Always FALSE / TRUE; no arguments; make a formula self-documenting', '=IF(A3=10,"A3 is equal to 10",FALSE())'] },
           { c: ['NOT(logical)', 'Reverses TRUE and FALSE', 'With C1 = 5: C1 &gt; D1 is FALSE, NOT(C1 &gt; D1) is TRUE'] },

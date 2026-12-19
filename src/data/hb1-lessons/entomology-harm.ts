@@ -19,7 +19,7 @@ export const entomologyHarm: Hb1Lesson = {
       title: 'Kinds of harm',
       kicker: 'Direct harm and disease transmission',
       blocks: [
-        { k: 'p', x: 'Arthropods harm people in two broad ways. Most of this course is about the second — <b>transmitting disease</b>, mechanically or biologically. This lecture is about the first: <b>direct harm</b> to the host.', lede: 1 },
+        { k: 'p', x: 'Arthropods harm people in two broad ways. <mark>Most of this course is about the second — <b>transmitting disease</b>, mechanically or biologically.</mark> This lecture is about the first: <b>direct harm</b> to the host.', lede: 1 },
         { k: 'ul', ol: 1, items: [
           '<b>Nuisance</b> and annoyance.',
           '<b>Invasion of host tissues</b> and accidental injury.',
@@ -35,7 +35,7 @@ export const entomologyHarm: Hb1Lesson = {
       title: 'Nuisance and tissue invasion',
       kicker: 'Too many, or too close',
       blocks: [
-        { k: 'p', x: 'Nuisance comes mostly from <b>high densities</b> rather than real hazard. Blood-feeders — <b>mosquitoes, fleas, lice, bugs, ticks and mites</b> — are the main culprits. In people they cut tourism, outdoor activity and land values; in livestock they cause stress, blood loss (even death) and lower production.', lede: 1 },
+        { k: 'p', x: 'Nuisance comes mostly from <b>high densities</b> rather than real hazard. <mark>Blood-feeders — <b>mosquitoes, fleas, lice, bugs, ticks and mites</b> — are the main culprits.</mark> In people they cut tourism, outdoor activity and land values; in livestock they cause stress, blood loss (even death) and lower production.', lede: 1 },
         { k: 'p', x: '<b>Lachrymal feeders</b> drink the moisture of the eyes, nose and mouth: eye-moths (Pyralidae, Geometridae, Noctuidae) and muscid flies such as <i>Hydrotaea</i>, which also take lymph or blood from fresh wounds.' },
         { k: 'p', x: 'Some arthropods <b>invade tissues</b>, usually as immature stages — from under the skin to the lungs and intestines. <b>Myiasis</b> (fly larvae in tissues) is the most widespread form. Mites invade too: <b>scabies mites</b>, follicle mites, nasal mites and lung mites.' },
       ],
@@ -46,7 +46,7 @@ export const entomologyHarm: Hb1Lesson = {
       kicker: 'Saliva and airborne allergens',
       blocks: [
         { k: 'p', x: 'The saliva of ectoparasites is a cocktail that helps them feed and pass on pathogens: <b>anticoagulants, vasodilators, pain inhibitors and immunosuppressants</b> (which stop macrophages making the molecules that kill pathogens). Its antigens cause allergic reactions — though long-term exposure to bites can end in <b>no skin reaction</b> at all.', lede: 1 },
-        { k: 'p', x: 'Repeated exposure to arthropod <b>allergens</b> (mostly proteins) in shed cuticle, faeces, saliva and dead bodies causes excessive immune reactions, many of them <b>airborne</b> — rhinitis and asthma, even in entomologists working with insect cultures. Mites in stored products cause “<b>baker’s itch</b>” or “<b>grocer’s itch</b>”; <b>house-dust mites</b> cause house-dust allergy, the most widespread of all.' },
+        { k: 'p', x: 'Repeated exposure to arthropod <b>allergens</b> (mostly proteins) in shed cuticle, faeces, saliva and dead bodies causes excessive immune reactions, many of them <b>airborne</b> — rhinitis and asthma, even in entomologists working with insect cultures. <mark>Mites in stored products cause “<b>baker’s itch</b>” or “<b>grocer’s itch</b>”; <b>house-dust mites</b> cause house-dust allergy, the most widespread of all.</mark>' },
       ],
     },
     {
@@ -54,7 +54,7 @@ export const entomologyHarm: Hb1Lesson = {
       title: 'Stings and venoms',
       kicker: 'Bees, wasps, ants and scorpions',
       blocks: [
-        { k: 'p', x: 'The best-known venomous insects are the social <b>Hymenoptera</b> — bees, wasps and ants — which sting to defend the nest. The sting is a <b>modified ovipositor</b>.', lede: 1 },
+        { k: 'p', x: '<mark>The best-known venomous insects are the social <b>Hymenoptera</b> — bees, wasps and ants — which sting to defend the nest.</mark> The sting is a <b>modified ovipositor</b>.', lede: 1 },
         { k: 'table', head: ['Sting', 'How it is used'], rows: [
           { c: ['Honey bee', '<b>Barbed</b>, used once — sting and venom sac stay in the wound'] },
           { c: ['Wasps and ants', '<b>Smooth</b>, used repeatedly; some ants spray venom into the wound'] },
@@ -88,7 +88,7 @@ export const entomologyHarm: Hb1Lesson = {
           '<b>Urticating hairs</b> of caterpillars (and some beetle larvae): hollow spines with venom glands or irritant setae that stay active long after shedding — burning skin, breathing problems if inhaled, a sore mouth and throat if swallowed. Some, like <i>Lonomia</i>, contain anticoagulants that cause skin bleeding.',
           'Adult moths can cause dermatitis, asthma, and feed on tears and blood.',
         ] },
-        { k: 'p', x: '<b>How long it hurts:</b> a few hours after a Hymenoptera sting, a few days after urtication, a few weeks with ulcerated blisters. The most serious outcome is always <b>anaphylaxis</b>.' },
+        { k: 'p', x: '<mark><b>How long it hurts:</b> a few hours after a Hymenoptera sting, a few days after urtication, a few weeks with ulcerated blisters.</mark> The most serious outcome is always <b>anaphylaxis</b>.' },
       ],
     },
     {
@@ -97,7 +97,7 @@ export const entomologyHarm: Hb1Lesson = {
       kicker: 'When the harm is in the mind',
       blocks: [
         { k: 'p', x: 'Spiders and insects provoke fear and panic in some people (<b>entomophobia</b>).', lede: 1 },
-        { k: 'p', x: 'In <b>delusory parasitosis</b> a person wrongly believes they are being bitten or infested. The persistent “bites” and rashes are psychological; an obsessive-compulsive sensation of insects crawling, biting and burrowing brings chronic itching, mental anguish and self-harm. Sufferers seem otherwise normal, so it is hard to diagnose — food and skin allergies, drug misuse, diabetes, hepatitis and real infestations can mimic it — and it may have a genetic basis or be drug-induced.' },
+        { k: 'p', x: '<mark>In <b>delusory parasitosis</b> a person wrongly believes they are being bitten or infested.</mark> The persistent “bites” and rashes are psychological; an obsessive-compulsive sensation of insects crawling, biting and burrowing brings chronic itching, mental anguish and self-harm. Sufferers seem otherwise normal, so it is hard to diagnose — food and skin allergies, drug misuse, diabetes, hepatitis and real infestations can mimic it — and it may have a genetic basis or be drug-induced.' },
       ],
     },
   ],

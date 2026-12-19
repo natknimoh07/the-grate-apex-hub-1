@@ -24,7 +24,7 @@ export const entomologyIntroduction: Hb1Lesson = {
       title: 'What medical entomology is',
       kicker: 'Insects, arachnids and human disease',
       blocks: [
-        { k: 'term', name: 'Medical entomology', def: 'The science of the relationship of <b>insects, arachnids and other arthropods</b> to the <b>causation</b> of disease in man, or to the <b>transmission</b> of the organisms that cause it.' },
+        { k: 'term', name: 'Medical entomology', def: '<mark>The science of the relationship of <b>insects, arachnids and other arthropods</b> to the <b>causation</b> of disease in man, or to the <b>transmission</b> of the organisms that cause it.</mark>' },
         { k: 'p', x: 'An arthropod may be the <b>causal agent</b> itself (e.g. <b>mites</b> in scabies), an <b>intermediate host</b> (e.g. beetles) or a <b>vector</b> (e.g. mosquitoes). Most of the world’s worst infections are vector-borne: malaria, filariasis, onchocerciasis, sleeping sickness, dengue, yellow fever, plague, typhus. The field draws on bacteriology, virology, parasitology and chemistry.' },
         { k: 'p', x: 'Health workers need to know a vector’s <b>adult longevity, feeding behaviour, seasonal abundance</b> and <b>preference for human blood</b>, and its taxonomy, biology and ecology, in order to <b>devise control</b>, <b>break transmission</b> and understand the <b>epidemiology</b>. With that you can advise, raise public awareness, research, monitor and reduce insect populations and keep areas insect-free.' },
         { k: 'cards', items: [
@@ -48,7 +48,7 @@ export const entomologyIntroduction: Hb1Lesson = {
           { c: ['<b>Envenomisation and allergy</b>', 'Toxins in saliva, venom, body fluids and faeces; stings (bees, wasps), bites (spiders, ticks, ants). Venoms cause <b>neurotoxicity</b> and <b>necrosis</b>. Hymenoptera (bees, wasps, ants); Lepidoptera (<b>urticating hairs</b>); Coleoptera (<b>blister beetles</b>, <b>cantharidin</b>); centipedes bite; millipede fluids burn. Risks: <b>anaphylaxis</b>, asthma'] },
         ] },
         { k: 'h', x: 'B · Arthropods as vectors', l: 3 },
-        { k: 'p', x: 'An insect is a <b>vector</b> when it carries pathogens or parasites from one animal or person to another.' },
+        { k: 'p', x: '<mark>An insect is a <b>vector</b> when it carries pathogens or parasites from one animal or person to another.</mark>' },
         { k: 'table', head: ['Transmission', 'What happens in the vector', 'Example'], rows: [
           { c: ['<b>Mechanical</b>', '<b>No</b> development or multiplication; transfer is accidental and the pathogen does not depend on that insect', 'Houseflies, cockroaches carrying enteric bacteria'] },
           { c: ['<b>Cyclopropagative</b> (biological)', 'Cyclical <b>change and multiplication</b>', '<b>Plasmodium</b> in mosquitoes; trypanosomes in tsetse'] },
@@ -79,7 +79,7 @@ export const entomologyIntroduction: Hb1Lesson = {
           { c: ['Breathing', 'Tracheae', 'Book lungs or tracheae (spiracles)'] },
         ] },
         ostxBio('figure-28-04-06.jpg', 716, 407, 'The basic anatomy of an insect: head, thorax and abdomen with digestive, respiratory (tracheal), circulatory and nervous systems.', 'Six legs on the thorax; spiracles along the abdomen.'),
-        { k: 'p', x: 'Insects owe their success to a <b>short life cycle</b> (fast adaptation), <b>flight</b>, <b>small size</b>, <b>high reproductive capacity</b> and <b>sophisticated senses</b>.' },
+        { k: 'p', x: '<mark>Insects owe their success to a <b>short life cycle</b> (fast adaptation), <b>flight</b>, <b>small size</b>, <b>high reproductive capacity</b> and <b>sophisticated senses</b>.</mark>' },
         { k: 'table', head: ['Order', 'Examples', 'Importance'], rows: [
           { c: ['<b>Diptera</b> (two-winged flies)', 'Mosquitoes, blackflies, sandflies, tsetse, houseflies', 'Malaria, filariasis, onchocerciasis, sleeping sickness, leishmaniasis'] },
           { c: ['<b>Anoplura</b> (Phthiraptera)', 'Sucking lice', 'Epidemic typhus, relapsing fever, trench fever'] },
@@ -95,7 +95,7 @@ export const entomologyIntroduction: Hb1Lesson = {
       title: 'Growth and metamorphosis',
       kicker: 'Complete or incomplete',
       blocks: [
-        { k: 'p', x: 'Only immature stages grow; adults do not. The rigid cuticle is shed periodically by <b>ecdysis (moulting)</b>, under hormones (<b>ecdysone</b>, <b>juvenile hormone</b>): moulting fluid digests the old cuticle, which splits along the ecdysial line and is shed as the <b>exuviae</b>. The insect then swallows air or water to expand the soft new cuticle before it hardens.' },
+        { k: 'p', x: 'Only immature stages grow; adults do <i>not</i>. The rigid cuticle is shed periodically by <b>ecdysis (moulting)</b>, under hormones (<b>ecdysone</b>, <b>juvenile hormone</b>): moulting fluid digests the old cuticle, which splits along the ecdysial line and is shed as the <b>exuviae</b>. The insect then swallows air or water to expand the soft new cuticle before it hardens.' },
         { k: 'table', head: ['Term', 'Meaning'], rows: [
           { c: ['<b>Instar</b>', 'Each stage between moults (most larvae have 3–4)'] },
           { c: ['<b>Stadium</b>', 'The time spent in one instar'] },
@@ -133,7 +133,7 @@ export const entomologyIntroduction: Hb1Lesson = {
       title: 'Adaptations for parasitism',
       kicker: 'Morphological, behavioural and physiological',
       blocks: [
-        { k: 'p', x: 'Parasitic arthropods injure hosts by <b>biting, stinging or burrowing</b>, and are <b>endoparasites</b> (in the body) or <b>ectoparasites</b> (on the surface), as immatures or adults. Their success comes from <b>morphological</b>, <b>behavioural</b> and <b>physiological</b> adaptations that let them feed on blood, cling to hosts and reach new ones.' },
+        { k: 'p', x: '<mark>Parasitic arthropods injure hosts by <b>biting, stinging or burrowing</b>, and are <b>endoparasites</b> (in the body) or <b>ectoparasites</b> (on the surface), as immatures or adults.</mark> Their success comes from <b>morphological</b>, <b>behavioural</b> and <b>physiological</b> adaptations that let them feed on blood, cling to hosts and reach new ones.' },
         { k: 'table', head: ['Morphological feature', 'Adaptation'], rows: [
           { c: ['<b>Body shape</b>', 'Flattened <b>laterally</b> (fleas) or <b>dorsoventrally</b> (ticks, bed bugs, lice): moving through hair, hiding in cracks, resisting grooming'] },
           { c: ['<b>Mouthparts</b>', '<b>Chewing</b> (on skin, hair, scales); <b>styletiform piercing–sucking</b> straight from capillaries (<b>solenophages</b>: mosquitoes, bed bugs, kissing bugs, sucking lice); <b>lacerating</b>, feeding from a pool of blood (<b>telmophages</b>: blackflies, biting midges, horse and deer flies); <b>sponging</b> (houseflies)'] },

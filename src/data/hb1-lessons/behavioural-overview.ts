@@ -22,8 +22,8 @@ export const behaviouralOverview: Hb1Lesson = {
       title: 'What psychology is (and is not)',
       kicker: 'The scientific study of behaviour and mental processes',
       blocks: [
-        { k: 'p', x: 'The course goal is to appreciate the basic tenets of psychology and the research methods it uses. Start by clearing away four <b>misconceptions</b>: psychologists <b>cannot read minds</b>; psychology is <b>not just common sense</b> (it tests ideas with evidence); <b>not all psychologists are therapists</b>; and psychology is <b>not psychiatry</b> (psychiatrists are medical doctors who can prescribe; most psychologists are not).' },
-        { k: 'term', name: 'Psychology', def: 'From the Greek <i>psyche</i> (soul, spirit, mind) and <i>logos</i> (word, study). From about 1900 to 1920 it was defined as the study of behaviour; today it is the <b>scientific study of behaviour and mental processes</b> (Kalat, 2011).' },
+        { k: 'p', x: 'The course goal is to appreciate the basic tenets of psychology and the research methods it uses. Start by clearing away four <b>misconceptions</b>: psychologists <b>cannot read minds</b>; psychology is <b>not just common sense</b> (it tests ideas with evidence); <b>not all psychologists are therapists</b>; and psychology is <b>not psychiatry</b> (psychiatrists are medical doctors who can prescribe; most psychologists are <i>not</i>).' },
+        { k: 'term', name: 'Psychology', def: 'From the Greek <i>psyche</i> (soul, spirit, mind) and <i>logos</i> (word, study). <mark>From about 1900 to 1920 it was defined as the study of behaviour; today it is the <b>scientific study of behaviour and mental processes</b> (Kalat, 2011).</mark>' },
         { k: 'p', x: 'Its topics include sensation and perception, learning and memory, hunger and thirst, sleep, attention, child development and mental disorders.' },
         { k: 'h', x: 'Three philosophical issues', l: 3 },
         { k: 'table', head: ['Issue', 'The question'], rows: [
@@ -72,7 +72,7 @@ export const behaviouralOverview: Hb1Lesson = {
           { c: ['<b>Biological</b>', '—', 'Physical and chemical changes in the body'] },
           { c: ['<b>Sociocultural</b>', '—', 'The <b>newest</b> approach: cultural and ethnic similarities and differences'] },
         ] },
-        { k: 'p', x: '<b>Recent trends</b>: psychology now spans simple sensory processes to community change; <b>basic</b> and <b>applied</b> research; growing fields are <b>neuroscience, evolutionary, positive and health psychology</b>.' },
+        { k: 'p', x: '<mark><b>Recent trends</b>: psychology now spans simple sensory processes to community change; <b>basic</b> and <b>applied</b> research; growing fields are <b>neuroscience, evolutionary, positive and health psychology</b>.</mark>' },
         { k: 'table', head: ['Specialist', 'Works on'], rows: [
           { c: ['<b>Biopsychologist</b>', 'Drug effects; behaviour explained by nervous system activity'] },
           { c: ['<b>Clinical</b>', 'Emotional, interpersonal and mental problems'] },
@@ -108,7 +108,7 @@ export const behaviouralOverview: Hb1Lesson = {
       title: 'Research methods',
       kicker: 'Experiments show cause; other methods show association',
       blocks: [
-        { k: 'term', name: 'Experiment', def: 'A controlled study in which the investigator <b>manipulates</b> one or more factors (<b>independent variables</b>) to observe the effect on a behaviour or mental process (the <b>dependent variable</b>) (Myers, 2005). It is the only method that establishes <b>cause and effect</b>.' },
+        { k: 'term', name: 'Experiment', def: '<mark>A controlled study in which the investigator <b>manipulates</b> one or more factors (<b>independent variables</b>) to observe the effect on a behaviour or mental process (the <b>dependent variable</b>) (Myers, 2005).</mark> It is the only method that establishes <b>cause and effect</b>.' },
         { k: 'table', head: ['Term', 'Meaning'], rows: [
           { c: ['<b>Independent variable</b>', 'The factor manipulated'] },
           { c: ['<b>Dependent variable</b>', 'The outcome measured'] },

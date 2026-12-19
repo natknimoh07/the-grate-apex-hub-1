@@ -22,7 +22,7 @@ export const entomologyTsetseMidges: Hb1Lesson = {
       title: 'The tsetse fly',
       kicker: 'Genus Glossina, tropical Africa only',
       blocks: [
-        { k: 'p', x: 'Tsetse flies (<b>Glossina</b>, family Glossinidae, suborder Cyclorrhapha) live only in <b>tropical Africa</b> and transmit <b>African trypanosomiasis</b> of humans (sleeping sickness, fatal untreated, south of the Sahara; the lesson’s figure is 20 000–25 000 deaths a year, now far fewer thanks to control) and of animals (<b>nagana</b>). Unusually, <b>both sexes</b> suck blood, so every fly is a potential vector.' },
+        { k: 'p', x: 'Tsetse flies (<b>Glossina</b>, family Glossinidae, suborder Cyclorrhapha) live only in <b>tropical Africa</b> and transmit <b>African trypanosomiasis</b> of humans (sleeping sickness, fatal untreated, south of the Sahara; the lesson’s figure is 20 000–25 000 deaths a year, now far fewer thanks to control) and of animals (<b>nagana</b>). <mark>Unusually, <b>both sexes</b> suck blood, so every fly is a potential vector.</mark>' },
         { k: 'table', head: ['Feature', 'Tsetse'], rows: [
           { c: ['Size', 'Robust, <b>6–15 mm</b>'] },
           { c: ['Proboscis', '<b>Forward-pointing</b>'] },
@@ -68,7 +68,7 @@ export const entomologyTsetseMidges: Hb1Lesson = {
       title: 'Biting midges (Culicoides)',
       kicker: 'The “no-see-ums”',
       blocks: [
-        { k: 'p', x: 'Order Diptera → suborder Nematocera → family <b>Ceratopogonidae</b>; genera <b>Culicoides</b>, Leptoconops, Lasiohelea (e.g. <i>C. milnei</i>, <i>C. grahamii</i>). The <b>smallest man-biting insects</b> (1.5–3 mm), they bite campers, fishermen, hunters, gardeners, pets, livestock and wildlife.' },
+        { k: 'p', x: '<mark>Order Diptera → suborder Nematocera → family <b>Ceratopogonidae</b>; genera <b>Culicoides</b>, Leptoconops, Lasiohelea (e.g. <i>C. milnei</i>, <i>C. grahamii</i>).</mark> The <b>smallest man-biting insects</b> (1.5–3 mm), they bite campers, fishermen, hunters, gardeners, pets, livestock and wildlife.' },
         { k: 'table', head: ['Part', 'Features'], rows: [
           { c: ['Head', 'Small, with bead-like many-segmented (15) antennae, plumose or pilose; prominent eyes; inconspicuous <b>dagger-like</b> mouthparts like a blackfly'] },
           { c: ['Thorax', '<b>Humeral pits</b>; short legs; short broad wings with <b>dark and white patches</b>, <b>crossed</b> over the back at rest'] },

@@ -23,7 +23,7 @@ export const biochemistryPracBloodTubes: Hb1Lesson = {
       kicker: 'Pre-analytical, analytical and post-analytical',
       blocks: [
         { k: 'p', x: 'A laboratory result is only as good as the sample. Errors can creep in <b>before</b> the analysis (pre-analytical: the wrong patient, tube or handling), <b>during</b> it (analytical) and <b>after</b> it (post-analytical: reporting). Getting each stage right means the <b>right person</b>, the <b>right specimen</b> in the <b>right tube</b>, the <b>tests required</b>, and results <b>delivered to the right clinician</b>.' },
-        { k: 'p', x: 'Blood is collected in three ways: <b>capillary sampling</b>, <b>arterial sampling</b> and <b>venepuncture</b>.' },
+        { k: 'p', x: '<mark>Blood is collected in three ways: <b>capillary sampling</b>, <b>arterial sampling</b> and <b>venepuncture</b>.</mark>' },
       ],
     },
     {
@@ -37,7 +37,7 @@ export const biochemistryPracBloodTubes: Hb1Lesson = {
           { c: ['<b>Venous</b>', 'The <b>commonest</b>; most routine tests', 'Veins of the <b>antecubital fossa</b> (elbow pit); also the back of the hand, femoral and jugular veins'] },
         ] },
         { k: 'step', n: '1', title: 'Capillary blood', blocks: [{ k: 'p', x: 'Choose the <b>least used finger</b>, clean with an alcohol swab, puncture <b>across the grain</b> of the skin (so the drop forms rather than running along the ridges), and transfer the blood to the strip.' }] },
-        { k: 'p', x: 'In the antecubital fossa the veins are used in this order: <b>median cubital</b> (large, well anchored, away from nerves and the artery), then <b>cephalic</b>, then <b>basilic</b> (close to the brachial artery and median nerve). Arterial and venous sampling need the same kit: tourniquet, vacutainer or syringe and needle, alcohol swabs and a bandage.' },
+        { k: 'p', x: '<mark>In the antecubital fossa the veins are used in this order: <b>median cubital</b> (large, well anchored, away from nerves and the artery), then <b>cephalic</b>, then <b>basilic</b> (close to the brachial artery and median nerve).</mark> Arterial and venous sampling need the same kit: tourniquet, vacutainer or syringe and needle, alcohol swabs and a bandage.' },
       ],
     },
     {
@@ -75,7 +75,7 @@ export const biochemistryPracBloodTubes: Hb1Lesson = {
           { c: ['<b>Plain</b> (red)', 'None', 'Blood clots naturally', '<b>Toxicology</b>, <b>serology</b>'] },
           { c: ['<b>Serum separator (SST)</b> (gold/yellow)', '<b>Clot activator + separating gel</b>', 'Gel sits between clot and serum after spinning', '<b>Chemistry</b>, immunology, serology'] },
         ] },
-        { k: 'p', x: '<b>Oxalates</b>: <b>potassium oxalate</b> (2 mg/mL) <b>shrinks</b> red cells (about 8% lower PCV), so it is used for chemistry but not PCV or ESR; <b>ammonium oxalate</b> (2 mg/mL) <b>swells</b> them, and is also not used for PCV or ESR. Every anticoagulant tube must be <b>mixed thoroughly</b> with the blood.' },
+        { k: 'p', x: '<mark><b>Oxalates</b>: <b>potassium oxalate</b> (2 mg/mL) <b>shrinks</b> red cells (about 8% lower PCV), so it is used for chemistry but not PCV or ESR; <b>ammonium oxalate</b> (2 mg/mL) <b>swells</b> them, and is also not used for PCV or ESR.</mark> Every anticoagulant tube must be <b>mixed thoroughly</b> with the blood.' },
         { k: 'box', title: 'Order of draw', tone: 'recall', blocks: [{ k: 'p', x: 'The deck shows it as a picture. The usual order is: <b>blood cultures</b> → <b>citrate</b> (light blue) → <b>serum</b> tubes (red, gold) → <b>heparin</b> (green) → <b>EDTA</b> (lavender) → <b>fluoride–oxalate</b> (grey). It stops additives carrying over: EDTA in a serum tube, for instance, binds calcium and falsely raises potassium.' }] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The deck calls heparin “highly acidic” as the reason for the blue colour on smears; the blue background comes from heparin’s strongly <b>negative (anionic)</b> charge binding the stain. Heparin is used for <b>plasma chemistry and blood gases</b>; blood for transfusion is collected into citrate-based bags (below).' }] },
       ],

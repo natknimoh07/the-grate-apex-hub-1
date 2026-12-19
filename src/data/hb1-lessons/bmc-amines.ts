@@ -20,7 +20,7 @@ export const bmcAmines: Hb1Lesson = {
       title: 'Amines: organic ammonia',
       kicker: 'The –NH₂ family',
       blocks: [
-        { k: 'p', x: 'Ammonia, NH<sub>3</sub>, is inorganic. Its nitrogen is trivalent and <b>sp<sup>3</sup> hybridised</b>, with a <b>lone pair</b> that makes it <b>basic</b> and a <b>nucleophile</b>. Replace one, two or all three of its hydrogens with organic groups — aliphatic, aromatic or cyclic — and you have an <b>amine</b>: N–H bonds become N–C bonds, but the lone pair stays. So amines are still basic and nucleophilic.', lede: 1 },
+        { k: 'p', x: 'Ammonia, NH<sub>3</sub>, is inorganic. <mark>Its nitrogen is trivalent and <b>sp<sup>3</sup> hybridised</b>, with a <b>lone pair</b> that makes it <b>basic</b> and a <b>nucleophile</b>.</mark> Replace one, two or all three of its hydrogens with organic groups — aliphatic, aromatic or cyclic — and you have an <b>amine</b>: N–H bonds become N–C bonds, but the lone pair stays. So amines are still basic and nucleophilic.', lede: 1 },
         { k: 'ul', items: [
           '<b>Recognise</b> the –NH<sub>2</sub> functional group and <b>classify</b> amines.',
           '<b>Name</b> amines, including heterocyclic amines.',
@@ -40,7 +40,7 @@ export const bmcAmines: Hb1Lesson = {
           { c: ['Tertiary (3°)', 'All three', '(CH<sub>3</sub>)<sub>3</sub>N'] },
         ] },
         { k: 'box', title: 'Not the same as alcohols', tone: 'trap', blocks: [{ k: 'p', x: 'An amine’s class counts the groups on the <b>nitrogen</b>; an alcohol’s or alkyl halide’s counts the groups on the <b>carbon</b>.' }] },
-        { k: 'p', x: '2° and 3° amines can also be <b>symmetrical</b> (identical groups) or <b>unsymmetrical</b>; a primary amine has only one group, so the idea does not apply. <b>Alkylamines</b> have N on an alkyl group; <b>arylamines</b> on an aryl group. If the nitrogen is part of a ring with carbon, the amine is <b>heterocyclic</b>.' },
+        { k: 'p', x: '<mark>2° and 3° amines can also be <b>symmetrical</b> (identical groups) or <b>unsymmetrical</b>; a primary amine has only one group, so the idea does <i>not</i> apply.</mark> <b>Alkylamines</b> have N on an alkyl group; <b>arylamines</b> on an aryl group. If the nitrogen is part of a ring with carbon, the amine is <b>heterocyclic</b>.' },
         { k: 'h', x: 'Naming primary alkylamines', l: 3 },
         { k: 'ul', items: [
           'Like alcohols: replace the alkane’s -e with <b>-amine</b> (propanamine, cyclopentanamine).',
@@ -63,7 +63,7 @@ export const bmcAmines: Hb1Lesson = {
         ] },
         { k: 'p', x: 'So for simple alkylamines in water, <b>2° &gt; 1° &gt; 3°</b>, all stronger than ammonia. A <b>stronger base has the lower pK<sub>b</sub></b> — and the <b>higher pK<sub>a</sub></b> (of its conjugate acid). Why 3° is not the strongest is left as the lecture’s assignment.' },
         { k: 'h', x: 'Absorption of drugs', l: 3 },
-        { k: 'p', x: 'Most drugs are weak acids, bases, salts or amphoteric, so in water they exist partly <b>ionised</b> and partly <b>un-ionised</b>, depending on the drug’s <b>pK<sub>a</sub></b> and the <b>pH</b> around it. The three compartments that matter are the <b>stomach (pH 1)</b>, <b>intestine (pH 6–8)</b> and <b>plasma (pH 7.4)</b>.' },
+        { k: 'p', x: '<mark>Most drugs are weak acids, bases, salts or amphoteric, so in water they exist partly <b>ionised</b> and partly <b>un-ionised</b>, depending on the drug’s <b>pK<sub>a</sub></b> and the <b>pH</b> around it.</mark> The three compartments that matter are the <b>stomach (pH 1)</b>, <b>intestine (pH 6–8)</b> and <b>plasma (pH 7.4)</b>.' },
         { k: 'p', x: 'The <b>un-ionised</b> form is lipid-soluble and crosses cell membranes easily; the <b>ionised</b> form crosses with difficulty. So weakly basic drugs with pK<sub>a</sub> above 7.4 are absorbed well in the <b>small intestine</b>, where much more of them is un-ionised than in the acid stomach.' },
       ],
     },
@@ -72,7 +72,7 @@ export const bmcAmines: Hb1Lesson = {
       title: 'Heterocyclic amines and reactions',
       kicker: 'Life chemistry',
       blocks: [
-        { k: 'p', x: '<b>Heterocyclic compounds</b> have rings containing more than one kind of atom — carbon plus one or more of O, N or S. They are bound up with life: <b>thiamine, folic acid, nucleic acids, haemoglobin and chlorophyll</b>. Many medicines are amines too.', lede: 1 },
+        { k: 'p', x: '<mark><b>Heterocyclic compounds</b> have rings containing more than one kind of atom — carbon plus one or more of O, N or S.</mark> They are bound up with life: <b>thiamine, folic acid, nucleic acids, haemoglobin and chlorophyll</b>. Many medicines are amines too.', lede: 1 },
         { k: 'p', x: 'Being nucleophiles, amines react with the common electrophiles:' },
         { k: 'table', head: ['Electrophile', 'Type of reaction'], rows: [
           { c: ['Alkyl halides', 'Nucleophilic substitution'] },

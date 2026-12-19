@@ -21,7 +21,7 @@ export const statsData: Hb1Lesson = {
       kicker: 'Primary or secondary',
       blocks: [
         { k: 'term', name: 'Data', def: 'The <b>recorded observations or measurements</b> obtained from individuals, objects or events during a study or experiment: the <b>raw material</b> of all statistical work. Data are quantitative or qualitative, and are discussed in terms of <b>variables</b>.' },
-        { k: 'p', x: 'Data for an investigation are either <b>already available</b> or <b>must be collected</b>, so there are <b>two</b> basic sources.' },
+        { k: 'p', x: '<mark>Data for an investigation are either <b>already available</b> or <b>must be collected</b>, so there are <b>two</b> basic sources.</mark>' },
         { k: 'cards', items: [
           { title: 'Primary data', blocks: [{ k: 'p', x: '<b>Original</b> data observed or collected <b>first-hand</b> from the subjects of interest: data that <b>must be collected</b>.' }] },
           { title: 'Secondary data', blocks: [{ k: 'p', x: '<b>Already compiled</b> data, usually gathered by someone else for another purpose, and reused.' }] },
@@ -54,7 +54,7 @@ export const statsData: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'Planning before collection is essential. Five questions should have answers first:' },
         { k: 'ul', items: ['<b>How</b> are the data collected?', '<b>When</b> are they collected?', '<b>Who</b> is responsible for collecting and recording them? (accountability)', '<b>Where</b> are the collected data stored?', '<b>How do we ensure</b> the data are correct? (quality)'] },
-        { k: 'p', x: 'Every method has advantages and disadvantages, and <b>no single method can fully measure</b> the variable of interest: the statistician chooses the best one for the investigation. The <b>four</b> main methods:' },
+        { k: 'p', x: '<mark>Every method has advantages and disadvantages, and <b>no single method can fully measure</b> the variable of interest: the statistician chooses the best one for the investigation.</mark> The <b>four</b> main methods:' },
         { k: 'table', head: ['Method', 'How the data are obtained'], rows: [
           { c: ['<b>Interviews</b>', 'Spoken questions from a data collector, who can clarify and probe'] },
           { c: ['<b>Self-administered questionnaire</b>', 'Respondents read and answer the questions <b>on their own</b>'] },
@@ -70,7 +70,7 @@ export const statsData: Hb1Lesson = {
       kicker: 'A poor questionnaire gives wrong conclusions',
       blocks: [
         { k: 'term', name: 'Questionnaire', def: 'A <b>structured research tool</b> made of a series of questions that collects information about people’s opinions, behaviours, experiences or characteristics. It is sent to respondents, who read it and <b>answer on their own</b>.' },
-        { k: 'p', x: '<b>Three types</b>: <b>structured</b> (fixed questions in a fixed order, set answer options), <b>semi-structured</b> (fixed questions plus open ones) and <b>unstructured</b> (open-ended, answered freely).' },
+        { k: 'p', x: '<mark><b>Three types</b>: <b>structured</b> (fixed questions in a fixed order, set answer options), <b>semi-structured</b> (fixed questions plus open ones) and <b>unstructured</b> (open-ended, answered freely).</mark>' },
         { k: 'step', n: '1', title: 'Design the instrument', blocks: [{ k: 'p', x: 'Keep it <b>short</b>; questions <b>clear and simple</b>; avoid questions that <b>test memory</b> or are <b>personal, offensive or leading</b>; arrange them in a <b>logical sequence</b>.' }] },
         { k: 'step', n: '2', title: 'Pretest in a pilot survey', blocks: [{ k: 'p', x: 'Try it on a <b>small group</b> before the main survey, to check the questions are clear; it also gives early data for planning.' }] },
         { k: 'step', n: '3', title: 'Edit the results', blocks: [{ k: 'p', x: 'Review completed questionnaires to reduce errors; computer tools flag <b>outliers</b> (unusual responses), which often come from mistakes or false information.' }] },
@@ -101,7 +101,7 @@ export const statsData: Hb1Lesson = {
           { c: ['<b>8</b> Data handling', 'Collection, editing, storage and organisation'] },
           { c: ['<b>9</b> Interpretation and presentation', 'A simple report: design, terms of reference, findings in tables and charts, clear interpretation, recommendations'] },
         ] },
-        { k: 'p', x: 'Every profession has a <b>code of ethics</b>, and it governs research too. The <b>six</b> duties in data collection:' },
+        { k: 'p', x: '<mark>Every profession has a <b>code of ethics</b>, and it governs research too.</mark> The <b>six</b> duties in data collection:' },
         { k: 'ul', items: ['<b>Seek consent</b>.', '<b>Avoid bias</b>: your own preferences must not skew results.', '<b>Maintain confidentiality</b> and respect privacy.', 'Use <b>appropriate research methodology</b>.', '<b>Avoid using data for discriminatory or unethical purposes</b>.', 'Use <b>appropriate language</b> for respondents.'] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Two sources: primary (collect it: costly, slow, specific) and secondary (compiled: cheap, broad, trends).',

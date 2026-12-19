@@ -21,7 +21,7 @@ export const medgenChromosomes: Hb1Lesson = {
       title: 'Packing DNA into chromosomes',
       kicker: 'From 2 metres to a few micrometres',
       blocks: [
-        { k: 'p', x: 'A human <b>haploid genome</b> holds about <b>3 pg of DNA</b> (about <b>3.2 billion base pairs</b>): a figure often tested. In <b>prokaryotes</b> DNA is not enclosed by an envelope but condensed in the <b>nucleoid</b> (not to be confused with a <b>nucleosome</b>, the eukaryotic packing unit, or a <b>viroid</b>, an infectious naked RNA of plants).' },
+        { k: 'p', x: 'A human <b>haploid genome</b> holds about <b>3 pg of DNA</b> (about <b>3.2 billion base pairs</b>): a figure often tested. In <b>prokaryotes</b> DNA is <i>not</i> enclosed by an envelope but condensed in the <b>nucleoid</b> (not to be confused with a <b>nucleosome</b>, the eukaryotic packing unit, or a <b>viroid</b>, an infectious naked RNA of plants).' },
         ostxBio('figure-14-02-07.jpg', 544, 875, 'Levels of compaction of eukaryotic DNA: double helix, nucleosomes (beads on a string), the 30 nm fibre, loops, and the metaphase chromosome.', 'Each level folds the one before.'),
         { k: 'step', n: '1', title: 'Nucleosome (10 nm)', blocks: [{ k: 'p', x: 'The basic repeating unit: about <b>147 bp</b> of DNA wrapped about <b>1.65–2 turns</b> round a <b>histone octamer</b>: “beads on a string”.' }] },
         { k: 'step', n: '2', title: '30 nm fibre', blocks: [{ k: 'p', x: 'The string coils or zigzags, stabilised by the linker histone <b>H1</b>.' }] },
@@ -32,7 +32,7 @@ export const medgenChromosomes: Hb1Lesson = {
           { c: ['<b>H2A, H2B, H3, H4</b>', '<b>Core</b>: two of each form the octamer (fixed 2:2:2:2)', '<b>H3 and H4</b> are the most conserved and <b>arginine-rich</b>'] },
           { c: ['<b>H1</b>', '<b>Linker</b> histone on the DNA between nucleosomes; builds the 30 nm fibre', '<b>Lysine-richest</b>, most variable; <b>not part of the core particle</b>'] },
         ] },
-        { k: 'p', x: '<b>Histones</b> are small, conserved, <b>basic</b> proteins (rich in <b>lysine and arginine</b>) that bind DNA’s phosphate backbone; most are made in <b>S phase</b> to package new DNA. <b>Non-histone (acidic) proteins</b> (transcription factors, HMG proteins, scaffold proteins) differ: histones generally <b>repress</b> genes, non-histones often <b>activate</b> them; non-histones are made <b>throughout the cycle</b> and vary much more between species and tissues.' },
+        { k: 'p', x: '<mark><b>Histones</b> are small, conserved, <b>basic</b> proteins (rich in <b>lysine and arginine</b>) that bind DNA’s phosphate backbone; most are made in <b>S phase</b> to package new DNA.</mark> <b>Non-histone (acidic) proteins</b> (transcription factors, HMG proteins, scaffold proteins) differ: histones generally <b>repress</b> genes, non-histones often <b>activate</b> them; non-histones are made <b>throughout the cycle</b> and vary much more between species and tissues.' },
       ],
     },
     {
@@ -62,7 +62,7 @@ export const medgenChromosomes: Hb1Lesson = {
       title: 'Chromosome landmarks',
       kicker: 'Centromeres, telomeres, satellites',
       blocks: [
-        { k: 'p', x: 'A metaphase chromosome is two <b>sister chromatids</b> joined at the <b>centromere</b> (primary constriction), which divides each into a short arm <b>p</b> (petit) and a long arm <b>q</b>.' },
+        { k: 'p', x: '<mark>A metaphase chromosome is two <b>sister chromatids</b> joined at the <b>centromere</b> (primary constriction), which divides each into a short arm <b>p</b> (petit) and a long arm <b>q</b>.</mark>' },
         { k: 'table', head: ['Type', 'Centromere', 'Arms'], rows: [
           { c: ['<b>Metacentric</b>', 'Central', 'p ≈ q'] },
           { c: ['<b>Submetacentric</b>', 'Off centre', 'Unequal, both visible'] },
@@ -86,7 +86,7 @@ export const medgenChromosomes: Hb1Lesson = {
       title: 'The human karyotype',
       kicker: 'Groups, bands and notation',
       blocks: [
-        { k: 'p', x: '<b>Tjio and Levan</b> (1956) established that the normal human number is <b>46</b> (not 48 as believed before). The 22 autosome pairs and X and Y are placed in <b>seven Denver groups</b> by size and centromere position:' },
+        { k: 'p', x: '<mark><b>Tjio and Levan</b> (1956) established that the normal human number is <b>46</b> (not 48 as believed before).</mark> The 22 autosome pairs and X and Y are placed in <b>seven Denver groups</b> by size and centromere position:' },
         { k: 'table', head: ['Group', 'Chromosomes', 'Description'], rows: [
           { c: ['<b>A</b>', '1–3', 'Largest; metacentric/submetacentric (<b>1 is the largest</b>)'] },
           { c: ['<b>B</b>', '4–5', 'Large, <b>submetacentric</b> (longest submetacentrics)'] },
@@ -132,7 +132,7 @@ export const medgenChromosomes: Hb1Lesson = {
           { c: ['<b>Alu repeats</b>', '~300 bp <b>SINEs</b>: the <b>most abundant</b> human repeat family (over a million copies, over 10% of DNA)'] },
           { c: ['<b>Transposons</b>', '“Jumping genes” that insert in new places: a major source of <b>genetic variability</b>'] },
         ] },
-        { k: 'p', x: 'A <b>karyotype</b> is the chromosome set (number, size, shape) of a species or person, shown as an ordered <b>karyogram</b>; an <b>idiogram</b> is a diagram of the banding pattern. Each species has its own karyotype. Karyotyping detects <b>numerical and structural</b> aberrations, helps study evolutionary relationships, and links to disease.' },
+        { k: 'p', x: '<mark>A <b>karyotype</b> is the chromosome set (number, size, shape) of a species or person, shown as an ordered <b>karyogram</b>; an <b>idiogram</b> is a diagram of the banding pattern.</mark> Each species has its own karyotype. Karyotyping detects <b>numerical and structural</b> aberrations, helps study evolutionary relationships, and links to disease.' },
         { k: 'ul', items: [
           '<b>Colchicine</b> arrests cells at <b>metaphase</b> for karyotyping by disrupting the spindle (affecting centrioles, spindle and centromere function together).',
           '<b>FISH</b> uses <b>fluorescent DNA probes</b> on chromosomes or interphase nuclei to find specific genes, <b>microdeletions</b>, translocations and aneuploidies quickly and sensitively.',
@@ -164,7 +164,7 @@ export const medgenChromosomes: Hb1Lesson = {
           { c: ['Replicates in early S phase; acetylated', 'Replicates in late S phase; non-acetylated'] },
           { c: ['No heteropycnosis; little affected by temperature, sex or age', 'Shows <b>heteropycnosis</b>; more affected by temperature, sex and age'] },
         ] },
-        { k: 'p', x: '<b>Constitutive</b> heterochromatin is in all cells at all stages, permanently inactive, highly repetitive, condensed throughout and never transcribed (around centromeres, at telomeres, in C bands). <b>Facultative</b> heterochromatin forms during development, is condensed only at times and transcribed when dispersed — for example the inactivated X chromosome in females.' },
+        { k: 'p', x: '<mark><b>Constitutive</b> heterochromatin is in all cells at all stages, permanently inactive, highly repetitive, condensed throughout and never transcribed (around centromeres, at telomeres, in C bands).</mark> <b>Facultative</b> heterochromatin forms during development, is condensed only at times and transcribed when dispersed — for example the inactivated X chromosome in females.' },
         { k: 'p', x: 'Chromosomes are self-duplicating “<b>hereditary vehicles</b>” carrying the information to grow, thrive and reproduce, invisible in a non-dividing nucleus. Their size and number are constant for a species. Parts: <b>chromonemata</b> (threads, the chromatids early in condensation), <b>chromomeres</b> (bead-like tightly folded DNA, clearest in polytene chromosomes, not seen at metaphase), <b>sister and non-sister chromatids</b>, the <b>primary constriction</b> with the centromere and its cup-like <b>kinetochore</b> (0.20–0.25 µm) where spindle microtubules attach, the <b>secondary constriction</b> (the NOR, with the 5.8S, 18S and 28S rRNA genes; in humans on chromosomes <b>13, 14, 15, 21 and 22</b>), <b>satellites</b> (knobs beyond a distal secondary constriction, joined by a thin filament) and <b>telomeres</b>.' },
         { k: 'ul', items: [
           'By centromere number: <b>acentric</b> (none), <b>monocentric</b> (one), <b>dicentric</b> (two), <b>polycentric</b> (more than two), <b>diffuse</b> (indistinct).',

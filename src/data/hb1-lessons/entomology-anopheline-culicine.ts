@@ -22,7 +22,7 @@ export const entomologyAnophelineCulicine: Hb1Lesson = {
       title: 'Anopheles: the African malaria mosquito',
       kicker: 'Subfamily Anophelinae',
       blocks: [
-        { k: 'p', x: 'Order Diptera → family Culicidae → subfamily <b>Anophelinae</b> (3 genera, e.g. <b>Anopheles</b>). The main African vectors are <b>An. gambiae</b> and <b>An. funestus</b>. Like all mosquitoes they are holometabolous, and the female mates once.' },
+        { k: 'p', x: '<mark>Order Diptera → family Culicidae → subfamily <b>Anophelinae</b> (3 genera, e.g. <b>Anopheles</b>).</mark> The main African vectors are <b>An. gambiae</b> and <b>An. funestus</b>. Like all mosquitoes they are holometabolous, and the female mates once.' },
         { k: 'table', head: ['Stage', 'Anopheles features'], rows: [
           { c: ['<b>Eggs</b>', '<b>50–200</b>, brown or black, <b>boat-shaped</b> with <b>lateral air-filled floats</b>, laid <b>singly</b> on water; hatch in 2–3 days (2–3 weeks in the cold)'] },
           { c: ['<b>Larvae</b>', 'Dark sclerotised head; <b>palmate (float) hairs</b> on abdominal segments 1–7; <b>tergal plates</b> on 1–8; spiracles on segment 8 but <b>no siphon</b>, so they lie <b>parallel</b> to the surface; filter feeders; 4 instars in about 7 days (tropics) or 14 (temperate)'] },
@@ -38,7 +38,7 @@ export const entomologyAnophelineCulicine: Hb1Lesson = {
       title: 'Malaria',
       kicker: 'The king of diseases',
       blocks: [
-        { k: 'p', x: 'Malaria is <b>number one</b> in morbidity and mortality in Africa; about <b>90%</b> occurs in Africa and Asia (WHO 2016). The slides give about <b>200 million cases</b> and <b>2 million deaths</b> a year, <b>63.5%</b> in children under five (WHO now estimates roughly 600 000 deaths a year). It holds back national development through poverty, low productivity, illness and death.' },
+        { k: 'p', x: '<mark>Malaria is <b>number one</b> in morbidity and mortality in Africa; about <b>90%</b> occurs in Africa and Asia (WHO 2016).</mark> The slides give about <b>200 million cases</b> and <b>2 million deaths</b> a year, <b>63.5%</b> in children under five (WHO now estimates roughly 600 000 deaths a year). It holds back national development through poverty, low productivity, illness and death.' },
         { k: 'table', head: ['Endemicity', 'Meaning'], rows: [
           { c: ['<b>Endemic</b> (stable)', 'Occurs regularly in an area'] },
           { c: ['<b>Hyperendemic</b>', 'Constantly present at high incidence'] },
@@ -71,7 +71,7 @@ export const entomologyAnophelineCulicine: Hb1Lesson = {
       title: 'Lymphatic filariasis and malaria control',
       kicker: 'Elephantiasis and periodicity',
       blocks: [
-        { k: 'p', x: 'Lymphatic filariasis (elephantiasis) is caused by nematodes: <b>Wuchereria bancrofti</b>, <b>Brugia malayi</b> and <b>B. timori</b>. It affects about <b>120 million</b> people, of whom about <b>40 million</b> are disfigured. Adult worms live in the <b>lymphatics</b> for <b>10–18 years</b>, block lymph flow and release <b>sheathed microfilariae</b> into the blood.' },
+        { k: 'p', x: '<mark>Lymphatic filariasis (elephantiasis) is caused by nematodes: <b>Wuchereria bancrofti</b>, <b>Brugia malayi</b> and <b>B. timori</b>.</mark> It affects about <b>120 million</b> people, of whom about <b>40 million</b> are disfigured. Adult worms live in the <b>lymphatics</b> for <b>10–18 years</b>, block lymph flow and release <b>sheathed microfilariae</b> into the blood.' },
         { k: 'p', x: 'A mosquito picks up microfilariae; in it they go to the <b>thoracic muscles</b>, moult <b>twice</b> into infective larvae, move to the <b>labella</b> (proboscis tip) and enter a new host at the next bite: <b>cyclodevelopmental</b> transmission (no multiplication).' },
         { k: 'term', name: 'Periodicity', def: 'The 24-hour rise and fall in the number of microfilariae in the peripheral blood: a rhythm of the parasite set by the host’s <b>circadian rhythm</b> (changes in venous–arterial oxygen tension and body temperature). Forms are nocturnal periodic, nocturnal subperiodic, diurnal periodic, diurnal subperiodic and non-periodic. This is why night blood films are taken for W. bancrofti.' },
         { k: 'cards', items: [
@@ -86,7 +86,7 @@ export const entomologyAnophelineCulicine: Hb1Lesson = {
       title: 'Culicine mosquitoes',
       kicker: 'Culex, Aedes and Mansonia',
       blocks: [
-        { k: 'p', x: 'Subfamily <b>Culicinae</b>: <b>38 genera</b> (Culex, Aedes, Mansonia, Sabethes, Haemagogus); they transmit <b>yellow fever, filariasis and other arboviruses</b>.' },
+        { k: 'p', x: '<mark>Subfamily <b>Culicinae</b>: <b>38 genera</b> (Culex, Aedes, Mansonia, Sabethes, Haemagogus); they transmit <b>yellow fever, filariasis and other arboviruses</b>.</mark>' },
         { k: 'table', head: ['Stage', 'Culicine features'], rows: [
           { c: ['<b>Eggs</b>', '<b>No floats</b>. Laid singly (<b>Aedes</b>), as a <b>raft</b> of eggs standing side by side (<b>Culex</b>), or in sticky masses under leaves (<b>Mansonia</b>)'] },
           { c: ['<b>Larvae</b>', 'All have a <b>siphon</b> and <b>hang head-down at an angle</b>; <b>no tergal plates, no palmate hairs</b>. Mansonia pushes its sclerotised siphon into water plants for air'] },
@@ -113,7 +113,7 @@ export const entomologyAnophelineCulicine: Hb1Lesson = {
       title: 'Arboviruses and yellow fever',
       kicker: 'Arthropod-borne viruses',
       blocks: [
-        { k: 'p', x: '<b>Arboviruses</b> pass naturally between vertebrates and blood-feeding arthropods by bites. The virus multiplies in the host (<b>viraemic</b> blood); in the vector there is an <b>eclipse phase</b>, then the progeny escape into the haemocoel and are amplified before reaching the saliva. Vector shares: <b>mosquitoes 72%</b>, <b>ixodid ticks 18.2%</b>, sandflies 4.9%, Culicoides 2.3%; among mosquitoes <b>Culex > Aedes > Anopheles > Mansonia</b>. Over 109 arboviruses develop obligatorily in vectors and about 402 others pass mechanically.' },
+        { k: 'p', x: '<b>Arboviruses</b> pass naturally between vertebrates and blood-feeding arthropods by bites. <mark>The virus multiplies in the host (<b>viraemic</b> blood); in the vector there is an <b>eclipse phase</b>, then the progeny escape into the haemocoel and are amplified before reaching the saliva.</mark> Vector shares: <b>mosquitoes 72%</b>, <b>ixodid ticks 18.2%</b>, sandflies 4.9%, Culicoides 2.3%; among mosquitoes <b>Culex > Aedes > Anopheles > Mansonia</b>. Over 109 arboviruses develop obligatorily in vectors and about 402 others pass mechanically.' },
         { k: 'p', x: 'Examples: <b>chikungunya</b> (East Africa), <b>o’nyong-nyong</b> (spread by <b>Anopheles</b>), Venezuelan, Eastern and Japanese encephalitis viruses, <b>Zika</b>, yellow fever and dengue.' },
         { k: 'h', x: 'Yellow fever', l: 3 },
         { k: 'p', x: 'A <b>flavivirus</b> causing acute viral <b>haemorrhagic</b> disease; a <b>zoonosis</b> of forest (cercopithecid) monkeys in Africa and Central and South America.' },

@@ -27,7 +27,7 @@ export const anatomyNervousTissue: Hb1Lesson = {
           { k: 'p', x: 'Kwaku, a third-year optometry student, sat with his <b>legs crossed for 3 hours</b> in an examination and afterwards felt <b>pins and needles</b> in his legs. What caused it, and what is it called?' },
           { k: 'p', x: '<b>Answer:</b> pressure on a nerve where it runs superficially (for crossed legs, typically the <b>common fibular (peroneal) nerve</b> at the neck of the fibula) and on its small blood vessels briefly stops the nerve conducting normally. When the pressure is released, the recovering fibres fire abnormally, giving tingling: <b>paraesthesia</b> (the limb “falling asleep”, a transient <b>compression neuropathy</b>). This lecture explains the parts involved: axons, myelin, the connective-tissue sheaths and their blood supply.' },
         ] },
-        { k: 'p', x: 'The nervous system lets the body <b>react to continuous changes</b> in its internal and external environments, and <b>controls and integrates</b> body activities such as circulation and respiration.' },
+        { k: 'p', x: '<mark>The nervous system lets the body <b>react to continuous changes</b> in its internal and external environments, and <b>controls and integrates</b> body activities such as circulation and respiration.</mark>' },
         { k: 'ul', items: [
           '<b>Explain</b> the components of the nervous system.',
           '<b>Describe</b> a neuron and classify neurons.',
@@ -75,7 +75,7 @@ export const anatomyNervousTissue: Hb1Lesson = {
           { c: ['<b>Cell bodies</b>', '<b>Nuclei</b>', '<b>Ganglia</b> (along peripheral nerves)'] },
           { c: ['<b>Processes (axons)</b>', '<b>Tracts</b>', '<b>Nerves</b>'] },
         ] },
-        { k: 'p', x: 'A <b>nerve impulse</b> is an <b>electrochemical change</b> passed from neuron to neuron and to cells outside the nervous system.' },
+        { k: 'p', x: '<mark>A <b>nerve impulse</b> is an <b>electrochemical change</b> passed from neuron to neuron and to cells outside the nervous system.</mark>' },
       ],
     },
     {
@@ -98,7 +98,7 @@ export const anatomyNervousTissue: Hb1Lesson = {
           { c: ['<b>Golgi type II</b>', '<b>Short</b>', 'To cells in the <b>immediate vicinity</b>', '<b>Interneurons</b> of the cortex or spinal cord'] },
         ] },
         { k: 'h', x: 'Synapses', l: 3 },
-        { k: 'p', x: 'A <b>synapse</b> is the site of functional contact of a neuron with another neuron, an effector cell or a sensory receptor cell. Signals cross in <b>one direction</b>: the <b>presynaptic neuron</b> conducts towards the synapse and holds the <b>synaptic vesicles</b> (membrane sacs of neurotransmitter); the <b>postsynaptic neuron</b> carries activity away; the <b>synaptic cleft</b> is the gap between their membranes. A synapse between a neuron and a muscle cell is a <b>neuromuscular junction</b>.' },
+        { k: 'p', x: '<mark>A <b>synapse</b> is the site of functional contact of a neuron with another neuron, an effector cell or a sensory receptor cell.</mark> Signals cross in <b>one direction</b>: the <b>presynaptic neuron</b> conducts towards the synapse and holds the <b>synaptic vesicles</b> (membrane sacs of neurotransmitter); the <b>postsynaptic neuron</b> carries activity away; the <b>synaptic cleft</b> is the gap between their membranes. A synapse between a neuron and a muscle cell is a <b>neuromuscular junction</b>.' },
         ostx('1225-chemical-synapse.jpg', 1000, 925, 'A chemical synapse: vesicles in the presynaptic terminal, the synaptic cleft and receptors on the postsynaptic membrane.', 'Vesicles only on one side: that is why conduction is one-way.'),
         { k: 'table', head: ['Synapse', 'Between', 'Frequency'], rows: [
           { c: ['<b>Axodendritic</b>', 'Axon terminal → dendrite', '<b>Most common</b>'] },
@@ -151,7 +151,7 @@ export const anatomyNervousTissue: Hb1Lesson = {
       title: 'Myelin, grey and white matter, and the cortex',
       kicker: 'Insulation and organisation',
       blocks: [
-        { k: 'term', name: 'Myelin', def: '<b>Multilayered lipid and protein</b> wrapped around certain axons by <b>oligodendrocytes (CNS)</b> and <b>Schwann cells (PNS)</b>. It <b>insulates</b>, preventing current leaking from the axon, and <b>increases conduction speed</b>.' },
+        { k: 'term', name: 'Myelin', def: '<mark><b>Multilayered lipid and protein</b> wrapped around certain axons by <b>oligodendrocytes (CNS)</b> and <b>Schwann cells (PNS)</b>.</mark> It <b>insulates</b>, preventing current leaking from the axon, and <b>increases conduction speed</b>.' },
         { k: 'ul', items: [
           'Myelin surrounds <b>thicker</b> axons; <b>thin axons are unmyelinated</b> and conduct more slowly.',
           'The sheath is <b>not continuous</b>: the gaps between segments are the <b>nodes of Ranvier</b>, where the impulse jumps (saltatory conduction).',
@@ -197,7 +197,7 @@ export const anatomyNervousTissue: Hb1Lesson = {
           'A <b>thick basal lamina</b>.',
           'Enveloping <b>astrocyte foot processes</b>.',
         ] },
-        { k: 'p', x: 'Only <b>selected substances</b> (amino acids, amines and sugars) are carried across the endothelial cells. The barrier protects neurons from toxins and fluctuating blood chemistry, but it also keeps out many drugs, which matters when treating brain infections and tumours.' },
+        { k: 'p', x: '<mark>Only <b>selected substances</b> (amino acids, amines and sugars) are carried across the endothelial cells.</mark> The barrier protects neurons from toxins and fluctuating blood chemistry, but it also keeps out many drugs, which matters when treating brain infections and tumours.' },
       ],
     },
     {
@@ -205,7 +205,7 @@ export const anatomyNervousTissue: Hb1Lesson = {
       title: 'Plasticity, injury and regeneration',
       kicker: 'Why a cut finger nerve can recover and a cut spinal cord cannot',
       blocks: [
-        { k: 'p', x: 'The nervous system shows <b>plasticity</b>, the ability to change with experience: <b>sprouting new dendrites</b>, <b>making new proteins</b> and <b>changing synaptic contacts</b>. It keeps maturing through childhood as axons <b>myelinate and thicken</b>. But mammalian neurons have <b>very limited powers of regeneration</b>.' },
+        { k: 'p', x: '<mark>The nervous system shows <b>plasticity</b>, the ability to change with experience: <b>sprouting new dendrites</b>, <b>making new proteins</b> and <b>changing synaptic contacts</b>.</mark> It keeps maturing through childhood as axons <b>myelinate and thicken</b>. But mammalian neurons have <b>very limited powers of regeneration</b>.' },
         { k: 'cards', items: [
           { title: 'CNS: little or no repair', blocks: [{ k: 'p', x: 'Even with the cell body intact, a severed CNS axon cannot regrow. <b>Astrocytes form scar tissue</b> that blocks growth across the damage and <b>release chemicals that inhibit regrowth</b>; there is no neurolemma.' }] },
           { title: 'PNS: repair is possible', blocks: [{ k: 'p', x: 'Axons with a <b>neurolemma</b> may regrow if the <b>cell body is intact</b>, the <b>Schwann cells work</b> and <b>scar tissue does not form too fast</b>.' }] },

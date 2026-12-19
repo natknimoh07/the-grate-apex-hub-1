@@ -23,7 +23,7 @@ export const biochemistryFructoseGalactose: Hb1Lesson = {
       title: 'Fructose: sources and absorption',
       kicker: 'Fruit sugar',
       blocks: [
-        { k: 'p', x: '<b>Fructose</b> is one of the three dietary monosaccharides (with glucose and galactose). It is a <b>6-carbon polyhydroxyketone</b>, an <b>isomer of glucose</b>, and makes up about <b>20%</b> of our carbohydrate intake.' },
+        { k: 'p', x: '<mark><b>Fructose</b> is one of the three dietary monosaccharides (with glucose and galactose).</mark> It is a <b>6-carbon polyhydroxyketone</b>, an <b>isomer of glucose</b>, and makes up about <b>20%</b> of our carbohydrate intake.' },
         { k: 'ul', items: [
           '<b>Describe</b> how fructose is absorbed and metabolised, and why it is metabolised faster than glucose.',
           '<b>Explain</b> the polyol pathway and its role in diabetic complications.',
@@ -45,7 +45,7 @@ export const biochemistryFructoseGalactose: Hb1Lesson = {
       title: 'Fructolysis',
       kicker: 'A fast lane past PFK',
       blocks: [
-        { k: 'p', x: '<b>Fructolysis</b> is the metabolism of dietary fructose. Unlike glucose, which is used all over the body, fructose is metabolised <b>almost entirely in the liver</b>. Its products are directed to <b>liver glycogen</b> and <b>de novo lipogenesis</b> (fatty acids, triglycerides), even though it shares many intermediates with glycolysis.' },
+        { k: 'p', x: '<mark><b>Fructolysis</b> is the metabolism of dietary fructose.</mark> Unlike glucose, which is used all over the body, fructose is metabolised <b>almost entirely in the liver</b>. Its products are directed to <b>liver glycogen</b> and <b>de novo lipogenesis</b> (fatty acids, triglycerides), even though it shares many intermediates with glycolysis.' },
         { k: 'step', n: '1', title: 'Fructokinase', blocks: [{ k: 'p', x: 'Fructose is phosphorylated to <b>fructose 1-phosphate</b> by <b>fructokinase</b> (found in liver, kidney and intestine), which traps it in the liver. Almost all fructose in the human liver goes this way. Hexokinase can make fructose 6-phosphate, but its affinity for fructose is low, so that route is minor.' }] },
         { k: 'step', n: '2', title: 'Aldolase B', blocks: [{ k: 'p', x: '<b>Fructose 1-phosphate aldolase (aldolase B)</b> splits fructose 1-phosphate into <b>dihydroxyacetone phosphate (DHAP)</b> and <b>glyceraldehyde</b>.' }] },
         { k: 'step', n: '3', title: 'Into the main pathways', blocks: [{ k: 'ul', items: [
@@ -71,7 +71,7 @@ export const biochemistryFructoseGalactose: Hb1Lesson = {
         ] },
         { k: 'h', x: 'The sorbitol pathway in diabetes', l: 3 },
         { k: 'p', x: 'In hyperglycaemia, lots of glucose enters cells that do not need insulin. The lens, retina, nerve cells and kidney have <b>high aldose reductase</b> activity and plenty of NADPH, so they convert glucose to sorbitol rapidly. But their <b>sorbitol dehydrogenase is low or absent</b>, so sorbitol is not turned into fructose. Sorbitol <b>cannot cross the cell membrane</b> and accumulates; being hydrophilic, it draws water in osmotically and the cells swell.' },
-        { k: 'p', x: 'Sorbitol accumulation is believed to cause many diabetic complications: <b>cataract, peripheral neuropathy, nephropathy</b>; most of them may share this common mechanism.' },
+        { k: 'p', x: '<mark>Sorbitol accumulation is believed to cause many diabetic complications: <b>cataract, peripheral neuropathy, nephropathy</b>; most of them may share this common mechanism.</mark>' },
       ],
     },
     {
@@ -88,7 +88,7 @@ export const biochemistryFructoseGalactose: Hb1Lesson = {
           { c: ['Treatment', '<b>None needed</b>', '<b>Fructose-free diet</b>: good prognosis if kept to'] },
         ] },
         { k: 'h', x: 'Too much fructose', l: 3 },
-        { k: 'p', x: 'Even in healthy people, a large fructose load is phosphorylated quickly by fructokinase, but <b>aldolase B is relatively slow</b>, so fructose 1-phosphate builds up and ties up inorganic phosphate: <b>sequestering of phosphate</b>. With less P<sub>i</sub>, the liver makes less ATP from ADP, and accumulated ADP and AMP are broken down to <b>uric acid</b>. High fructose intake over a long time is therefore linked with raised blood uric acid and <b>gout</b>.' },
+        { k: 'p', x: 'Even in healthy people, a large fructose load is phosphorylated quickly by fructokinase, but <b>aldolase B is relatively slow</b>, so fructose 1-phosphate builds up and ties up inorganic phosphate: <b>sequestering of phosphate</b>. <mark>With less P<sub>i</sub>, the liver makes less ATP from ADP, and accumulated ADP and AMP are broken down to <b>uric acid</b>.</mark> High fructose intake over a long time is therefore linked with raised blood uric acid and <b>gout</b>.' },
       ],
     },
     {
@@ -96,7 +96,7 @@ export const biochemistryFructoseGalactose: Hb1Lesson = {
       title: 'Galactose metabolism',
       kicker: 'From milk sugar to glucose',
       blocks: [
-        { k: 'p', x: 'The main dietary source of galactose is <b>lactose</b> (milk and milk products), which <b>lactase</b> (β-galactosidase) of the intestinal mucosa splits into galactose and glucose. Galactose is also in sugar beet, gums and mucilages, and is made in the body from the lysosomal breakdown of <b>glycoproteins and glycolipids</b> (it is part of them). Like fructose, its entry into cells is <b>not insulin-dependent</b>.' },
+        { k: 'p', x: '<mark>The main dietary source of galactose is <b>lactose</b> (milk and milk products), which <b>lactase</b> (β-galactosidase) of the intestinal mucosa splits into galactose and glucose.</mark> Galactose is also in sugar beet, gums and mucilages, and is made in the body from the lysosomal breakdown of <b>glycoproteins and glycolipids</b> (it is part of them). Like fructose, its entry into cells is <b>not insulin-dependent</b>.' },
         { k: 'p', x: 'The <b>only</b> way to catabolise galactose is to convert it to glucose: a <b>slow</b> process that happens <b>only in the liver</b>. The liver’s ability to do it can be used as a <b>liver function test</b>.' },
         { k: 'step', n: '1', title: 'Galactokinase', blocks: [{ k: 'p', x: '<b>Galactose + ATP → galactose 1-phosphate + ADP</b> (Mg<sup>2+</sup>).' }] },
         { k: 'step', n: '2', title: 'Galactose 1-phosphate uridyltransferase', blocks: [{ k: 'p', x: 'Galactose 1-phosphate swaps with the glucose 1-phosphate of <b>UDP-glucose</b>, giving <b>UDP-galactose</b> and freeing <b>glucose 1-phosphate</b>.' }] },
@@ -116,7 +116,7 @@ export const biochemistryFructoseGalactose: Hb1Lesson = {
           { c: ['Main features', '<b>Cataracts</b> in the first weeks or months of life', 'Weight loss in infants, <b>hepatosplenomegaly, jaundice, mental retardation</b>; in severe cases cataract, aminoaciduria, albuminuria'] },
           { c: ['Diagnosis and treatment', '—', 'Measure the transferase in <b>erythrocytes</b>; a diet free of <b>galactose and lactose</b>'] },
         ] },
-        { k: 'p', x: 'Why cataract? Excess galactose is diverted by <b>aldose reductase</b> (in lens, nervous tissue and seminal vesicles) into <b>galactitol</b>, a route that is insignificant normally. Like sorbitol, galactitol <b>cannot leave the lens</b>, so water follows it in and the lens is damaged osmotically.' },
+        { k: 'p', x: 'Why cataract? <mark>Excess galactose is diverted by <b>aldose reductase</b> (in lens, nervous tissue and seminal vesicles) into <b>galactitol</b>, a route that is insignificant normally.</mark> Like sorbitol, galactitol <b>cannot leave the lens</b>, so water follows it in and the lens is damaged osmotically.' },
         { k: 'box', title: 'Pattern to remember', tone: 'recall', blocks: [{ k: 'p', x: 'Block at the <b>first</b> enzyme (fructokinase, galactokinase) → the sugar just leaks into urine or turns into a polyol (mild). Block at the <b>second</b> enzyme (aldolase B, uridyltransferase) → a phosphorylated sugar is trapped in cells (severe, liver damage).' }] },
       ],
     },

@@ -22,7 +22,7 @@ export const medgenSex: Hb1Lesson = {
       title: 'Sex determination',
       kicker: 'X, Y and SRY',
       blocks: [
-        { k: 'p', x: 'Humans have <b>22 pairs of autosomes + 1 pair of sex chromosomes</b>: <b>46,XX</b> female, <b>46,XY</b> male; 23 come from each parent. The egg always carries an X, so the <b>father’s sperm</b> (X or Y) decides the child’s sex: the human system is <b>heterogametic male</b> (XX–XY).' },
+        { k: 'p', x: '<mark>Humans have <b>22 pairs of autosomes + 1 pair of sex chromosomes</b>: <b>46,XX</b> female, <b>46,XY</b> male; 23 come from each parent.</mark> The egg always carries an X, so the <b>father’s sperm</b> (X or Y) decides the child’s sex: the human system is <b>heterogametic male</b> (XX–XY).' },
         { k: 'step', n: '1', title: 'SRY', blocks: [{ k: 'p', x: '<b>SRY</b> (sex-determining region of the Y) near the tip of <b>Yp</b>, beside the pseudoautosomal region, encodes an <b>HMG-box transcription factor</b> made in the genital ridge.' }] },
         { k: 'step', n: '2', title: 'SOX9', blocks: [{ k: 'p', x: 'SRY switches on <b>SOX9</b>, which turns the bipotential gonad into a <b>testis</b>.' }] },
         { k: 'step', n: '3', title: 'Testis hormones', blocks: [{ k: 'p', x: 'The testis makes <b>testosterone</b> (develops the Wolffian ducts) and <b>anti-Müllerian hormone</b> (removes the Müllerian ducts). Without SRY/SOX9, the gonad becomes an <b>ovary</b> (the default).' }] },
@@ -46,7 +46,7 @@ export const medgenSex: Hb1Lesson = {
       kicker: 'X-linked, Y-linked, sex-limited',
       blocks: [
         ostxBio('figure-12-02-09.jpg', 725, 729, 'X-linked inheritance of eye colour in Drosophila: a red-eyed male crossed with a white-eyed female gives red-eyed daughters and white-eyed sons.', 'Sons get their only X from the mother.'),
-        { k: 'p', x: 'Sex-linked genes lie on the sex chromosomes, nearly always the gene-rich <b>X</b>. Classic examples are recessive, so they are far commoner in <b>hemizygous males</b>.' },
+        { k: 'p', x: 'Sex-linked genes lie on the sex chromosomes, nearly always the gene-rich <b>X</b>. <mark>Classic examples are recessive, so they are far commoner in <b>hemizygous males</b>.</mark>' },
         { k: 'table', head: ['Pattern', 'Rules', 'Examples'], rows: [
           { c: ['<b>X-linked recessive</b>', 'Affected male → all daughters carriers, no sons affected. Carrier mother → half her sons affected, half her daughters carriers', '<b>Haemophilia A (factor VIII) and B (IX)</b>, red–green <b>colour blindness</b>, <b>Duchenne muscular dystrophy</b>'] },
           { c: ['<b>X-linked dominant</b>', '<b>More common in females</b> (two X chances); affected fathers → all daughters', '<b>X-linked hypophosphataemic rickets</b>'] },
@@ -74,7 +74,7 @@ export const medgenSex: Hb1Lesson = {
           { c: ['<b>XYY</b>', '47,XYY', 'Tall; normal sexual development and usually normal fertility (old links to aggression are not supported)'] },
           { c: ['<b>Triple X</b>', '47,XXX', 'Usually normal females, tall, sometimes mild learning problems; <b>two Barr bodies</b>'] },
         ] },
-        { k: 'p', x: 'Sex-chromosome aneuploidies are <b>more common</b> overall in live births than autosomal ones, because most autosomal trisomies (other than 21, 18, 13) die before birth.' },
+        { k: 'p', x: '<mark>Sex-chromosome aneuploidies are <b>more common</b> overall in live births than autosomal ones, because most autosomal trisomies (other than 21, 18, 13) die before birth.</mark>' },
         { k: 'table', head: ['Syndrome', 'Cause', 'Features'], rows: [
           { c: ['<b>Down</b>', '<b>Trisomy 21</b>, mostly maternal nondisjunction; risk rises with <b>maternal age</b>', 'Intellectual disability, typical face, <b>single palmar crease</b>, <b>heart defects</b>; males usually infertile; shorter life expectancy; all populations'] },
           { c: ['<b>Edwards</b>', '<b>Trisomy 18</b>', '<b>Clenched fists with overlapping fingers</b>, <b>rocker-bottom feet</b>, heart defects; most die in the first year'] },
@@ -98,7 +98,7 @@ export const medgenSex: Hb1Lesson = {
       title: 'Blood groups',
       kicker: 'ABO and Rh',
       blocks: [
-        { k: 'p', x: 'ABO is one autosomal gene (<b>chromosome 9</b>) with three main alleles: <b>I<sup>A</sup> and I<sup>B</sup> codominant</b>, both <b>dominant to i</b>.' },
+        { k: 'p', x: '<mark>ABO is one autosomal gene (<b>chromosome 9</b>) with three main alleles: <b>I<sup>A</sup> and I<sup>B</sup> codominant</b>, both <b>dominant to i</b>.</mark>' },
         { k: 'table', head: ['Genotype', 'Group', 'Red-cell antigen', 'Plasma antibodies'], rows: [
           { c: ['I<sup>A</sup>I<sup>A</sup>, I<sup>A</sup>i', '<b>A</b>', 'A', 'Anti-B'] },
           { c: ['I<sup>B</sup>I<sup>B</sup>, I<sup>B</sup>i', '<b>B</b>', 'B', 'Anti-A'] },

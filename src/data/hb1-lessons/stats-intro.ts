@@ -27,7 +27,7 @@ export const statsIntro: Hb1Lesson = {
           'Random variables and the discrete and continuous distributions (lessons 5–6).',
         ] }] },
         { k: 'term', name: 'Statistics', def: 'A scientific method of <b>collecting, compiling, analysing, presenting, publishing and disseminating</b> numerical facts (data) in order to make <b>informed decisions</b>.' },
-        { k: 'p', x: 'Statisticians <b>design</b> experiments and surveys, <b>collect and manage</b> data, choose the best method of <b>analysis and inference</b>, and <b>measure how good</b> an inference is. Anyone in the field needs its basic concepts and also its <b>strengths and limitations</b>. Major users: <b>government, businesses, researchers, health professionals, economists and policy makers</b>.' },
+        { k: 'p', x: '<mark>Statisticians <b>design</b> experiments and surveys, <b>collect and manage</b> data, choose the best method of <b>analysis and inference</b>, and <b>measure how good</b> an inference is.</mark> Anyone in the field needs its basic concepts and also its <b>strengths and limitations</b>. Major users: <b>government, businesses, researchers, health professionals, economists and policy makers</b>.' },
         { k: 'table', head: ['Everyday application', 'How statistics is used'], rows: [
           { c: ['<b>Investment decisions</b>', 'Financial planners study recent trends in stock-market prices before investing'] },
           { c: ['<b>Opinion polls</b>', 'Politicians use poll data to shape legislation and plan campaigns around their chances of winning'] },
@@ -82,7 +82,7 @@ export const statsIntro: Hb1Lesson = {
           { c: ['<b>Qualitative</b> (categorical, attribute)', '<b>Nominal</b>', 'Categories with <b>no order</b>', 'Gender, blood group, religion, sickle-cell status'] },
           { c: ['', '<b>Ordinal</b>', 'Categories with a <b>natural order</b>', 'Cancer stage I–IV, disease severity low/medium/high'] },
         ] },
-        { k: 'p', x: '<b>Measurement</b> is applying mathematics to things or events in a meaningful, consistent way. The <b>scale of measurement</b> sets how much information the data contain and which summaries and analyses are appropriate.' },
+        { k: 'p', x: '<mark><b>Measurement</b> is applying mathematics to things or events in a meaningful, consistent way.</mark> The <b>scale of measurement</b> sets how much information the data contain and which summaries and analyses are appropriate.' },
         { k: 'table', head: ['Scale', 'Order', 'Equal intervals', 'True zero', 'Examples'], rows: [
           { c: ['<b>Nominal</b>: names or labels only', '—', '—', '—', 'Blood group; type of treatment (surgery, medication, therapy); gender; marital status (single, married, divorced); employment status (employed, unemployed). Arithmetic is <b>inappropriate</b>'] },
           { c: ['<b>Ordinal</b>: nominal plus ranking', '✓', '—', '—', 'Severity of injury (fatal, serious, minor, no injury); taste of food (good, moderate, bad); academic performance (excellent, very good, poor); cancer stage I–IV. Arithmetic still makes no sense'] },

@@ -33,7 +33,7 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
           { c: ['Cortex', 'Follicles at all stages in a cellular stroma'] },
           { c: ['Medulla', 'Central loose connective tissue with large contorted <b>vessels</b>, lymphatics, nerves, a few interstitial cells and androgen-secreting <b>hilar cells</b>. The cortex–medulla boundary is indistinct'] },
         ] },
-        { k: 'p', x: '<b>Oestrogens</b> drive growth and maturation of the internal and external sex organs and the <b>female secondary sex characteristics</b> at puberty, and promote <b>breast development</b>. <b>Progesterone</b> prepares the <b>uterus for pregnancy</b> and the breast for <b>lactation</b> (lobular proliferation).' },
+        { k: 'p', x: '<mark><b>Oestrogens</b> drive growth and maturation of the internal and external sex organs and the <b>female secondary sex characteristics</b> at puberty, and promote <b>breast development</b>.</mark> <b>Progesterone</b> prepares the <b>uterus for pregnancy</b> and the breast for <b>lactation</b> (lobular proliferation).' },
         { k: 'box', title: 'Clinical: ovarian tumours', tone: 'life', blocks: [{ k: 'p', x: 'Over <b>70%</b> of ovarian cancers arise from the <b>surface epithelium</b>, perhaps from its repeated disruption and repair at each ovulation. Of the teratomas (germ-cell tumours), the <b>immature teratoma</b> is the malignant, fast-growing one; mature (dermoid) teratomas are benign.' }] },
       ],
     },
@@ -42,7 +42,7 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
       title: 'Ovarian follicles',
       kicker: 'From primordial to Graafian',
       blocks: [
-        { k: 'p', x: 'Each follicle holds <b>one oocyte</b> and provides its microenvironment; its size shows how far the oocyte has developed. Oogonia multiply by mitosis in <b>fetal life</b>; the oocytes present at birth are arrested in the <b>first meiotic division</b>. Of the <b>600 000–800 000 primary oocytes</b> at birth most are lost by <b>atresia</b> (from as early as the fifth fetal month); a woman releases only about <b>400 mature ova</b>. The first ovulation usually comes a year or more after menarche; then normally <b>one</b> oocyte matures per cycle (more than one may give multiple zygotes, i.e. non-identical twins).' },
+        { k: 'p', x: 'Each follicle holds <b>one oocyte</b> and provides its microenvironment; its size shows how far the oocyte has developed. Oogonia multiply by mitosis in <b>fetal life</b>; the oocytes present at birth are arrested in the <b>first meiotic division</b>. <mark>Of the <b>600 000–800 000 primary oocytes</b> at birth most are lost by <b>atresia</b> (from as early as the fifth fetal month); a woman releases only about <b>400 mature ova</b>.</mark> The first ovulation usually comes a year or more after menarche; then normally <b>one</b> oocyte matures per cycle (more than one may give multiple zygotes, i.e. non-identical twins).' },
         ostxBio('figure-43-03-06.jpg', 544, 594, 'Oogenesis: oogonium, primary oocyte arrested in meiosis I, secondary oocyte and polar bodies.', 'Meiosis I finishes just before ovulation; meiosis II only if a sperm enters.'),
         { k: 'table', head: ['Stage', 'Follicle cells', 'Other features'], rows: [
           { c: ['<b>Primordial</b>', '<b>One layer of squamous</b> cells', 'Earliest stage; appear in the <b>3rd fetal month</b>; just under the tunica albuginea; large oocyte with a big nucleus and prominent nucleolus'] },
@@ -63,7 +63,7 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
       title: 'Ovulation, corpus luteum and atresia',
       kicker: 'What happens to the follicle after the egg leaves',
       blocks: [
-        { k: 'p', x: '<b>Ovulation</b> is triggered by the <b>LH surge</b>: the secondary oocyte with its corona radiata leaves the ruptured follicle. A little blood clots in the old antrum, forming the <b>corpus haemorrhagicum</b>; macrophages clear it, and under <b>oestrogens, prolactin, LH, hCG and IGF-I and II</b> it becomes the <b>corpus luteum</b>.' },
+        { k: 'p', x: '<mark><b>Ovulation</b> is triggered by the <b>LH surge</b>: the secondary oocyte with its corona radiata leaves the ruptured follicle.</mark> A little blood clots in the old antrum, forming the <b>corpus haemorrhagicum</b>; macrophages clear it, and under <b>oestrogens, prolactin, LH, hCG and IGF-I and II</b> it becomes the <b>corpus luteum</b>.' },
         { k: 'p', x: 'In <b>luteinisation</b>, granulosa and theca interna cells become large, lipid-filled, steroid-secreting <b>granulosa lutein</b> and <b>theca lutein cells</b>, and vessels from the theca interna invade. The corpus luteum secretes <b>progesterone</b> (its main hormone), <b>oestrogen</b>, <b>relaxin</b> and <b>inhibin</b>.' },
         { k: 'table', head: ['Hormone', 'Action (slides)'], rows: [
           { c: ['<b>Progesterone</b>', 'Prepares the endometrium; suppresses LH (via LHRH)'] },
@@ -93,7 +93,7 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
           { c: ['<b>Isthmus</b>', '2.5–3 cm', 'Narrow, straight, thicker-walled'] },
           { c: ['<b>Intramural (interstitial)</b>', '1 cm', 'In the uterine wall; opens at the superolateral angle'] },
         ] },
-        { k: 'p', x: 'Blood: medial two-thirds from the <b>uterine artery</b> (internal iliac), lateral third from the <b>ovarian artery</b> (aorta); veins to the pampiniform plexus and uterine veins. The wall has a <b>mucosa</b>, a <b>muscularis</b> (ill-defined inner circular and outer longitudinal smooth muscle whose rhythmic contraction moves the embryo) and a <b>serosa</b>.' },
+        { k: 'p', x: 'Blood: medial two-thirds from the <b>uterine artery</b> (internal iliac), lateral third from the <b>ovarian artery</b> (aorta); veins to the pampiniform plexus and uterine veins. <mark>The wall has a <b>mucosa</b>, a <b>muscularis</b> (ill-defined inner circular and outer longitudinal smooth muscle whose rhythmic contraction moves the embryo) and a <b>serosa</b>.</mark>' },
         { k: 'table', head: ['Mucosal cell', 'Role', 'Hormone effect'], rows: [
           { c: ['<b>Ciliated cells</b>', 'Cilia beat towards the uterus, moving the oocyte or embryo', '<b>Oestrogen</b> increases cilia and their beat; most numerous in the <b>follicular</b> phase'] },
           { c: ['<b>Peg (secretory) cells</b>', 'Nutrient-rich fluid for sperm and the pre-implantation embryo', '<b>Progesterone</b> increases them; predominate in the <b>luteal</b> phase'] },
@@ -130,7 +130,7 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
           { c: ['<b>Stratum functionalis</b>', 'Thick superficial layer, <b>shed each month</b> and rebuilt', '<b>Spiral (coiled) arteries</b>, which change through the cycle'] },
           { c: ['<b>Stratum basalis</b>', 'About 1 mm; <b>kept</b> at menstruation; its gland bases regenerate the epithelium', '<b>Straight arteries</b>, which do not change'] },
         ] },
-        { k: 'p', x: 'Arterial route: <b>internal iliac → uterine artery → arcuate arteries</b> (in the myometrium) <b>→ radial arteries → straight</b> (basal layer) and <b>spiral</b> (functional layer) arteries.' },
+        { k: 'p', x: '<mark>Arterial route: <b>internal iliac → uterine artery → arcuate arteries</b> (in the myometrium) <b>→ radial arteries → straight</b> (basal layer) and <b>spiral</b> (functional layer) arteries.</mark>' },
         ostx('2917-size-of-uterus-throughout-pregnancy-02.jpg', 750, 1000, 'The uterus grows throughout pregnancy, its fundus reaching the xiphoid region near term.', 'After delivery it involutes back almost to its non-pregnant size.'),
       ],
     },
@@ -145,7 +145,7 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
           { c: ['<b>Secretory (luteal)</b>', '<b>15/16–28</b>', '<b>Progesterone</b>', 'Endometrium thickens with oedema and secretion; glands <b>coil</b> and fill with glycogen-rich secretion (glycogen first at the base of the cells); coiled arteries lengthen into the surface; ends <b>6–7 mm</b>. Early (15–18, LH+1–4: glands), mid (19–23, LH+5–9: stroma), late (24–28, LH+10–14)'] },
         ] },
         ostx('figure-28-02-07.jpg', 585, 1000, 'Hormone levels, follicle development and the endometrium through the ovarian and menstrual cycles.', 'Follicular/proliferative before the LH surge; luteal/secretory after.'),
-        { k: 'p', x: 'The <b>ovarian cycle</b> runs alongside: the <b>follicular phase</b> (FSH grows follicles, days 1–13), <b>ovulation</b> (LH surge, day 14) and the <b>luteal phase</b> (corpus luteum, days 15–28). In an <b>anovulatory</b> cycle no follicle ovulates, so no corpus luteum forms, the endometrium stays proliferative under oestrogen alone, and bleeding is irregular.' },
+        { k: 'p', x: '<mark>The <b>ovarian cycle</b> runs alongside: the <b>follicular phase</b> (FSH grows follicles, days 1–13), <b>ovulation</b> (LH surge, day 14) and the <b>luteal phase</b> (corpus luteum, days 15–28).</mark> In an <b>anovulatory</b> cycle no follicle ovulates, so no corpus luteum forms, the endometrium stays proliferative under oestrogen alone, and bleeding is irregular.' },
         { k: 'box', title: 'Review answers', tone: 'recall', blocks: [{ k: 'ul', items: ['A recognised phase of the cycle: the <b>follicular phase</b>.', 'In the proliferative phase <b>the epithelium is renewed</b> (oedema and coiled glands belong to the secretory phase).', 'The basal layer is supplied by <b>straight arteries</b> and is not shed.'] }] },
         { k: 'h', x: 'Cycle calculations', l: 3 },
         { k: 'box', title: 'The rules', tone: 'formula', blocks: [{ k: 'ul', items: [
@@ -176,7 +176,7 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
           { c: ['Secretions', 'Branched glands; about a <b>10-fold</b> increase at ovulation, <b>thin</b> and watery, easing sperm entry; in pregnancy <b>thick and viscous</b>, blocking sperm and microbes. Controlled by oestrogen and progesterone'] },
           { c: ['Birth', '<b>Relaxin</b> lyses collagen so the cervix softens and dilates'] },
         ] },
-        { k: 'p', x: 'The <b>vagina</b> is a distensible fibromuscular canal about <b>10 cm</b> long from the vestibule to the cervix, directed up and back, in front of the rectum (separated by the rectovaginal septum). It carries menstrual flow, receives the penis and forms the lower birth canal. Around the cervix it forms the <b>fornices</b>; the <b>posterior fornix</b> is the deepest, is covered by the peritoneum of the <b>rectouterine pouch (of Douglas)</b>, and acts as a reservoir for semen.' },
+        { k: 'p', x: '<mark>The <b>vagina</b> is a distensible fibromuscular canal about <b>10 cm</b> long from the vestibule to the cervix, directed up and back, in front of the rectum (separated by the rectovaginal septum).</mark> It carries menstrual flow, receives the penis and forms the lower birth canal. Around the cervix it forms the <b>fornices</b>; the <b>posterior fornix</b> is the deepest, is covered by the peritoneum of the <b>rectouterine pouch (of Douglas)</b>, and acts as a reservoir for semen.' },
         { k: 'table', head: ['Coat', 'Structure'], rows: [
           { c: ['<b>Mucosa</b>', '<b>Non-keratinised stratified squamous</b> epithelium on a fibroelastic lamina propria (vascular deep down); <b>no glands</b>, so lubrication is by <b>cervical mucus</b> (and Bartholin’s glands at the orifice). Oestrogen makes the cells store <b>glycogen</b> (most at ovulation); bacteria turn it into <b>lactic acid</b>, keeping <b>pH 3.5–4.0</b> against pathogens'] },
           { c: ['<b>Muscularis</b>', 'Irregular smooth muscle (inner circular, outer longitudinal) with elastic fibres; a skeletal muscle sphincter at the orifice'] },
@@ -205,7 +205,7 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
       title: 'The breast (mammary gland)',
       kicker: 'A modified sweat gland',
       blocks: [
-        { k: 'p', x: 'The breast is a <b>modified sweat (apocrine) gland</b> in the <b>superficial fascia</b> over <b>pectoralis major and serratus anterior</b>, from the <b>2nd to 6th ribs</b> and from the sternal edge to the <b>midaxillary line</b>. Loose tissue, the <b>retromammary space</b>, lets it move over pectoralis major. It weighs <b>150–225 g</b> (non-lactating) and may exceed <b>500 g</b> in lactation. Its job is <b>lactation</b>.' },
+        { k: 'p', x: '<mark>The breast is a <b>modified sweat (apocrine) gland</b> in the <b>superficial fascia</b> over <b>pectoralis major and serratus anterior</b>, from the <b>2nd to 6th ribs</b> and from the sternal edge to the <b>midaxillary line</b>.</mark> Loose tissue, the <b>retromammary space</b>, lets it move over pectoralis major. It weighs <b>150–225 g</b> (non-lactating) and may exceed <b>500 g</b> in lactation. Its job is <b>lactation</b>.' },
         { k: 'ul', items: [
           '<b>15–20 lobes</b> separated by fibrous septa; each drains by a <b>lactiferous duct</b> that widens into a <b>lactiferous sinus</b> (milk reservoir) and opens on the <b>nipple</b>.',
           '<b>Suspensory (Cooper’s) ligaments</b> run from the dermis through the breast; they hold up the young breast and with age let it droop.',
