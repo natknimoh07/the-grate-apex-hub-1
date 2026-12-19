@@ -124,7 +124,7 @@ export const commskillsAmbiguity: Hb1Lesson = {
           'Frequency adverbs before the main verb.',
           'Give every pronoun one clear antecedent; repeat the noun if needed.',
           'Make an opening phrase describe the subject that follows it.',
-          'Avoid “not … because” unless the meaning is obvious; reorder it.',
+          '<mark>Avoid “not … because” unless the meaning is obvious; reorder it.</mark>',
           'Read the sentence as a stranger would: can it mean anything else?',
         ] }] },
       ],

@@ -29,7 +29,7 @@ export const biochemistryKrebs: Hb1Lesson = {
           '<b>Describe</b> how pyruvate becomes acetyl CoA, and the pyruvate dehydrogenase complex.',
           '<b>List</b> the eight reactions of the cycle with their enzymes and products.',
           '<b>Calculate</b> the ATP yield and <b>explain</b> the cycle’s regulation.',
-          '<b>Explain</b> why the cycle is amphibolic and what anaplerotic reactions do.',
+          '<mark><b>Explain</b> why the cycle is amphibolic and what anaplerotic reactions do.</mark>',
         ] },
         { k: 'ul', items: [
           'It is the <b>central</b> pathway connecting almost all others, and the <b>final oxidative pathway</b> for carbohydrate, protein and fat.',
@@ -74,7 +74,7 @@ export const biochemistryKrebs: Hb1Lesson = {
       kicker: 'Round the cycle',
       blocks: [
         ostxBio('figure-07-03-02-a978.jpg', 800, 884, 'The citric acid cycle: acetyl CoA joins oxaloacetate to make citrate, which is oxidised back to oxaloacetate, releasing two CO₂.', 'Track the carbons: 2 (acetyl) + 4 (oxaloacetate) = 6 (citrate); two CO₂ leave at isocitrate and α-ketoglutarate dehydrogenase (6 → 5 → 4), and the four-carbon acids are rearranged back into oxaloacetate.'),
-        { k: 'step', n: '1', title: 'Citrate synthase (condensation)', blocks: [{ k: 'p', x: '<b>Acetyl CoA + oxaloacetate (C4) → citrate (C6)</b> + CoA. Irreversible; the entry point of the cycle.' }] },
+        { k: 'step', n: '1', title: 'Citrate synthase (condensation)', blocks: [{ k: 'p', x: '<mark><b>Acetyl CoA + oxaloacetate (C4) → citrate (C6)</b> + CoA.</mark> Irreversible; the entry point of the cycle.' }] },
         { k: 'step', n: '2', title: 'Aconitase (isomerisation)', blocks: [{ k: 'p', x: '<b>Citrate → isocitrate</b> by dehydration then rehydration through <b>cis-aconitate</b>, moving the OH group so it can be oxidised.' }] },
         { k: 'step', n: '3', title: 'Isocitrate dehydrogenase', blocks: [{ k: 'p', x: '<b>Isocitrate → α-ketoglutarate (C5) + CO<sub>2</sub></b>, making the <b>first NADH</b>; an oxidative decarboxylation through the enzyme-bound intermediate <b>oxalosuccinate</b>. A key regulatory step.' }] },
         { k: 'step', n: '4', title: 'α-Ketoglutarate dehydrogenase complex', blocks: [{ k: 'p', x: '<b>α-Ketoglutarate → succinyl CoA (C4) + CO<sub>2</sub></b>: the <b>second oxidative decarboxylation</b>, making the <b>second NADH</b>. The complex is almost identical to pyruvate dehydrogenase in structure and mechanism and uses the same <b>5 coenzymes</b> (TPP, CoA-SH, lipoic acid, NAD<sup>+</sup>, FAD). The lecture lists its enzymes as transsuccinylase, α-ketoglutarate dehydrogenase and dihydrolipoyl dehydrogenase (textbooks number α-KG dehydrogenase as E1 and the transsuccinylase as E2).' }] },

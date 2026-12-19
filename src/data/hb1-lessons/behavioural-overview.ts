@@ -47,7 +47,7 @@ export const behaviouralOverview: Hb1Lesson = {
           { c: ['<b>John B. Watson</b>', 'Founder of <b>behaviourism</b>: study observable, measurable behaviour, not mental processes'] },
         ] },
         { k: 'cards', items: [
-          { title: 'Pseudo-psychologies (false systems)', blocks: [{ k: 'ul', items: ['<b>Palmistry</b>: lines on the hand reveal personality and the future', '<b>Phrenology</b>: the shape of the skull reveals traits', '<b>Graphology</b>: handwriting reveals traits', '<b>Astrology</b>: star and planet positions at birth decide personality'] }] },
+          { title: 'Pseudo-psychologies (false systems)', blocks: [{ k: 'ul', items: ['<mark><b>Palmistry</b>: lines on the hand reveal personality and the future</mark>', '<b>Phrenology</b>: the shape of the skull reveals traits', '<b>Graphology</b>: handwriting reveals traits', '<b>Astrology</b>: star and planet positions at birth decide personality'] }] },
           { title: 'Parapsychology', blocks: [{ k: 'ul', items: ['<b>Telepathy</b>: mind-to-mind communication without the senses', '<b>Clairvoyance</b>: knowing hidden objects or distant events', '<b>Precognition</b>: knowing future events that cannot be inferred', '<b>Psychokinesis</b>: mind over matter', '<b>Reincarnation</b>: rebirth of the soul after death'] }] },
         ] },
       ],
@@ -94,7 +94,7 @@ export const behaviouralOverview: Hb1Lesson = {
       kicker: 'Systematic, measurable, repeatable',
       blocks: [
         { k: 'p', x: 'The scientific method is a <b>systematic approach to knowledge</b> based on careful collection of evidence, accurate description and measurement, precise definition, controlled observation and <b>repeatable (replicable)</b> results (Leary, 2004).' },
-        { k: 'step', n: '1', title: 'Make observations', blocks: [{ k: 'p', x: 'Suzanne notices some managers have less work stress than others.' }] },
+        { k: 'step', n: '1', title: 'Make observations', blocks: [{ k: 'p', x: '<mark>Suzanne notices some managers have less work stress than others.</mark>' }] },
         { k: 'step', n: '2', title: 'Define the problem', blocks: [{ k: 'p', x: 'Using an <b>operational definition</b> that turns an abstract idea into something testable: how do high- and low-stress managers differ?' }] },
         { k: 'step', n: '3', title: 'Propose a hypothesis', blocks: [{ k: 'p', x: 'A <b>tentative explanation</b> (educated guess): having control over difficult tasks reduces stress.' }] },
         { k: 'step', n: '4', title: 'Gather evidence / test', blocks: [{ k: 'p', x: 'An experiment: one group solves hard problems at a forced pace, another sets its own pace, and stress is measured.' }] },

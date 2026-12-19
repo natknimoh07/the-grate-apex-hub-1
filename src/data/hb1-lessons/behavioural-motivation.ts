@@ -59,7 +59,7 @@ export const behaviouralMotivation: Hb1Lesson = {
           { c: ['Examples', 'Playing games, reading, listening to music', 'Working for money; studying to get an A; behaving to avoid a scolding'] },
           { c: ['Durability', 'The only path to <b>sustainable, long-term</b> motivation', 'Can become internalised, usually only with some intrinsic factors present'] },
         ] },
-        { k: 'box', title: 'The four sources of intrinsic motivation', tone: 'formula', blocks: [{ k: 'ul', items: ['<b>Autonomy</b>: control over your own life and activities', '<b>Mastery</b>: getting better at what you do', '<b>Relatedness</b>: feeling connected to others', '<b>Purpose</b>: being part of something greater than yourself'] }] },
+        { k: 'box', title: 'The four sources of intrinsic motivation', tone: 'formula', blocks: [{ k: 'ul', items: ['<mark><b>Autonomy</b>: control over your own life and activities</mark>', '<b>Mastery</b>: getting better at what you do', '<b>Relatedness</b>: feeling connected to others', '<b>Purpose</b>: being part of something greater than yourself'] }] },
         { k: 'table', head: ['Motive', 'Origin', 'Examples'], rows: [
           { c: ['<b>Biological</b>', '<b>Bodily needs</b>, mostly essential to survival; shared by everyone', 'Hunger, thirst, temperature, sleep, rest'] },
           { c: ['<b>Social</b>', '<b>Social experience</b> and learning; unlimited in number, varying in strength between people', 'Achievement, affiliation, autonomy, dominance, order (we all need to eat, but not everyone needs neatness)'] },

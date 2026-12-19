@@ -128,7 +128,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
       title: 'What water does for you',
       kicker: 'Functions of water',
       blocks: [
-        { k: 'p', x: 'The functions of water in the body are vital; we cannot function without it. Water:' },
+        { k: 'p', x: '<mark>The functions of water in the body are vital; we cannot function without it.</mark> Water:' },
         { k: 'ul', items: [
           '<b>Transports</b> nutrients and oxygen into cells (blood plasma is mostly water).',
           '<b>Moisturises the air</b> in the lungs, so gas exchange happens across a wet surface.',

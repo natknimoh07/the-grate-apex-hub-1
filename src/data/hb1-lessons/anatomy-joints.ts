@@ -92,7 +92,7 @@ export const anatomyJoints: Hb1Lesson = {
           { c: ['Examples', '<b>Epiphyseal (growth) plate</b> between epiphysis and diaphysis; <b>1st sternocostal</b> joint; <b>costochondral</b> joints', '<b>Pubic symphysis</b>; <b>manubriosternal</b> joint (sternal angle); joints between <b>vertebral bodies</b> (intervertebral discs)'] },
         ] },
         ostx('906-cartilaginous-joints.jpg', 1000, 474, 'Cartilaginous joints: (a) hyaline cartilage of the epiphyseal plate and the first rib–sternum joint (synchondroses); (b) the fibrocartilage of the pubic symphysis and intervertebral discs (symphyses).', 'Hyaline = primary = temporary; fibrocartilage = secondary = midline.'),
-        { k: 'box', title: 'Memory hook', tone: 'recall', blocks: [{ k: 'p', x: '<b>Sym-PHY-sis</b> is in the <b>midline</b> and made of <b>fibro</b>cartilage (think: <b>f</b>ibro = <b>f</b>ixed in the middle). <b>Synchondrosis</b>: <i>chondr-</i> = cartilage, the growth plate kind.' }] },
+        { k: 'box', title: 'Memory hook', tone: 'recall', blocks: [{ k: 'p', x: '<mark><b>Sym-PHY-sis</b> is in the <b>midline</b> and made of <b>fibro</b>cartilage (think: <b>f</b>ibro = <b>f</b>ixed in the middle).</mark> <b>Synchondrosis</b>: <i>chondr-</i> = cartilage, the growth plate kind.' }] },
       ],
     },
     {
@@ -174,7 +174,7 @@ export const anatomyJoints: Hb1Lesson = {
       title: 'The main joints of the limbs',
       kicker: 'From the 2026 joints deck',
       blocks: [
-        { k: 'p', x: 'The 2026 version of the lecture (“Joints of the body 2026”) adds the five big limb joints. For each, learn its type, ligaments, what keeps it stable, how it moves and how it is injured.' },
+        { k: 'p', x: '<mark>The 2026 version of the lecture (“Joints of the body 2026”) adds the five big limb joints.</mark> For each, learn its type, ligaments, what keeps it stable, how it moves and how it is injured.' },
         { k: 'h', x: 'Shoulder (glenohumeral) joint — ball and socket', l: 3 },
         { k: 'ul', items: [
           'A large humeral head in a <b>shallow glenoid cavity</b> (a <b>1 : 4</b> mismatch), deepened by the fibrocartilaginous <b>glenoid labrum</b>, with a <b>lax capsule</b>: very mobile but unstable. Movements: flexion, extension, abduction, adduction, internal and external rotation, circumduction.',

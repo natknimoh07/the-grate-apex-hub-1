@@ -47,7 +47,7 @@ export const algebraDerivatives: Hb1Lesson = {
           { c: ['<b>Quotient</b>', '(f/g)′ = <b>(f′g − fg′)/g²</b>, g ≠ 0'] },
         ] },
         { k: 'step', n: '2', title: 'Product rule, worked', blocks: [{ k: 'ul', items: [
-          '3x³(x⁴ + 2): 9x²(x⁴ + 2) + 3x³(4x³) = <b>21x⁶ + 18x²</b>.',
+          '<mark>3x³(x⁴ + 2): 9x²(x⁴ + 2) + 3x³(4x³) = <b>21x⁶ + 18x²</b>.</mark>',
           '(2x² + 4x + 5)(5x − 4): (4x + 4)(5x − 4) + 5(2x² + 4x + 5) = <b>30x² + 24x + 9</b>.',
           '√x(3x³ − 4x² + 8) = 3x<sup>7/2</sup> − 4x<sup>5/2</sup> + 8x<sup>1/2</sup>: <b>(21/2)x<sup>5/2</sup> − 10x<sup>3/2</sup> + 4x<sup>−1/2</sup></b>.',
           '(6x<sup>4/3</sup> + 2x)(3x<sup>5/3</sup> + 4x − 1): (8x<sup>1/3</sup> + 2)(3x<sup>5/3</sup> + 4x − 1) + (6x<sup>4/3</sup> + 2x)(5x<sup>2/3</sup> + 4) = <b>54x² + 16x<sup>5/3</sup> + 56x<sup>4/3</sup> − 8x<sup>1/3</sup> + 16x − 2</b>.',
@@ -68,7 +68,7 @@ export const algebraDerivatives: Hb1Lesson = {
       title: 'Differentiability and continuity',
       kicker: 'Corners and vertical tangents',
       blocks: [
-        { k: 'p', x: 'f(x) = |x| at 0: [f(h) − f(0)]/h = |h|/h is −1 from the left and +1 from the right, so the limit (and f′(0)) <b>does not exist</b>: |x| has a <b>corner</b> at 0. f(x) = x<sup>1/3</sup> has f′(x) = 1/(3x<sup>2/3</sup>), which is undefined at 0: a <b>vertical tangent</b>.' },
+        { k: 'p', x: '<mark>f(x) = |x| at 0: [f(h) − f(0)]/h = |h|/h is −1 from the left and +1 from the right, so the limit (and f′(0)) <b>does not exist</b>: |x| has a <b>corner</b> at 0. f(x) = x<sup>1/3</sup> has f′(x) = 1/(3x<sup>2/3</sup>), which is undefined at 0: a <b>vertical tangent</b>.</mark>' },
         { k: 'box', title: 'Theorem: differentiable ⇒ continuous', tone: 'formula', blocks: [{ k: 'p', x: 'If f′(a) exists, then lim [f(x) − f(a)] = lim {[f(x) − f(a)]/(x − a)} × lim (x − a) = f′(a) × 0 = 0, so lim<sub>x→a</sub> f(x) = f(a). <b>Differentiability always implies continuity; continuity does not imply differentiability.</b>' }] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The slide concludes that |x| and x<sup>1/3</sup> fail “because the function is discontinuous”. Both are in fact <b>continuous</b> at 0; they are the standard examples of continuous functions that are <b>not differentiable</b> (a corner and a vertical tangent), exactly as the remark that follows says.' }] },
       ],
@@ -80,7 +80,7 @@ export const algebraDerivatives: Hb1Lesson = {
       blocks: [
         { k: 'box', title: 'Chain rule and generalised power rule', tone: 'formula', blocks: [{ k: 'ul', items: ['If y = f(u) and u = g(x): <b>dy/dx = (dy/du)(du/dx)</b>.', 'For y = [u(x)]ⁿ: <b>dy/dx = n uⁿ⁻¹ u′</b>; for (ax + b)ⁿ: n(ax + b)ⁿ⁻¹ × a.'] }] },
         { k: 'step', n: '4', title: 'Worked', blocks: [{ k: 'ul', items: [
-          '(5x³ + 3x)⁴ → <b>4(5x³ + 3x)³(15x² + 3)</b>; (x² + 1)¹⁵ → <b>30x(x² + 1)¹⁴</b>.',
+          '<mark>(5x³ + 3x)⁴ → <b>4(5x³ + 3x)³(15x² + 3)</b>; (x² + 1)¹⁵ → <b>30x(x² + 1)¹⁴</b>.</mark>',
           '∛(2x − 4) = (2x − 4)<sup>1/3</sup> → <b>(2/3)(2x − 4)<sup>−2/3</sup></b>; 5/(2x − 3)² = 5(2x − 3)⁻² → <b>−20/(2x − 3)³</b>.',
           '(x + 3)⁵ → 5(x + 3)⁴; (2x² − 5x)⁴ → <b>4(2x² − 5x)³(4x − 5)</b>.',
           '(x² + 2)⁵ → 10x(x² + 2)⁴; (3x⁴ − 5)⁷ → <b>84x³(3x⁴ − 5)⁶</b>; (2x − 5)⁻⁴ → <b>−8(2x − 5)⁻⁵</b>; (3x + 4)⁵ → 15(3x + 4)⁴; (3x² − 1)⁵ → 30x(3x² − 1)⁴.',
@@ -92,7 +92,7 @@ export const algebraDerivatives: Hb1Lesson = {
       title: 'Logarithms and exponentials',
       kicker: 'ln x → 1/x; eˣ → eˣ',
       blocks: [
-        { k: 'p', x: 'ln x = logₑ x (e ≈ 2.718), defined for x &gt; 0 (ln |x| for x ≠ 0). Properties: ln xy = ln x + ln y; ln(x/y) = ln x − ln y; ln xʸ = y ln x; ln 1 = 0; ln e = 1; e<sup>ln x</sup> = x; ln eˣ = x.' },
+        { k: 'p', x: '<mark>ln x = logₑ x (e ≈ 2.718), defined for x &gt; 0 (ln |x| for x ≠ 0).</mark> Properties: ln xy = ln x + ln y; ln(x/y) = ln x − ln y; ln xʸ = y ln x; ln 1 = 0; ln e = 1; e<sup>ln x</sup> = x; ln eˣ = x.' },
         { k: 'table', head: ['Function', 'Derivative'], rows: [
           { c: ['ln x', '1/x'] },
           { c: ['ln f(x)', '<b>f′(x)/f(x)</b>'] },
@@ -125,7 +125,7 @@ export const algebraDerivatives: Hb1Lesson = {
           { c: ['cos x', '−sin x', 'cosec x', '−cosec x cot x'] },
           { c: ['tan x', 'sec²x', 'cot x', '−cosec²x'] },
         ] },
-        { k: 'p', x: 'With the chain rule: sin f(x) → f′(x) cos f(x); cos f(x) → −f′(x) sin f(x); sinⁿx → n sinⁿ⁻¹x cos x; cosⁿx → −n cosⁿ⁻¹x sin x. (tan x at π/4: sec²(π/4) = 2.)' },
+        { k: 'p', x: '<mark>With the chain rule: sin f(x) → f′(x) cos f(x); cos f(x) → −f′(x) sin f(x); sinⁿx → n sinⁿ⁻¹x cos x; cosⁿx → −n cosⁿ⁻¹x sin x.</mark> (tan x at π/4: sec²(π/4) = 2.)' },
         { k: 'step', n: '7', title: 'Worked', blocks: [{ k: 'ul', items: [
           'sin x² → 2x cos x²; sin(x² − 3x + 1) → (2x − 3) cos(x² − 3x + 1); cos(2x³ + x² − 1) → −(6x² + 2x) sin(2x³ + x² − 1); cos 4x³ → −12x² sin 4x³; sin(3x² + 1) → 6x cos(3x² + 1); tan 6x² → <b>12x sec² 6x²</b>.',
           'tan²x → 2 tan x sec²x; 2cos²(x² + 1) → <b>−8x cos(x² + 1) sin(x² + 1)</b> (= −4x sin(2x² + 2)); sin³x → 3 sin²x cos x; 3tan⁴x → 12 tan³x sec²x.',

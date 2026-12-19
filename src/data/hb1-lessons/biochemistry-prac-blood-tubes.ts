@@ -45,7 +45,7 @@ export const biochemistryPracBloodTubes: Hb1Lesson = {
       title: 'Venepuncture step by step',
       kicker: 'Procedure and precautions',
       blocks: [
-        { k: 'step', n: '1', title: 'Prepare', blocks: [{ k: 'p', x: 'Tie a <b>tourniquet</b> on the upper arm; look for and <b>feel</b> the vein; disinfect the site with an alcohol swab and <b>let it dry</b>.' }] },
+        { k: 'step', n: '1', title: 'Prepare', blocks: [{ k: 'p', x: '<mark>Tie a <b>tourniquet</b> on the upper arm; look for and <b>feel</b> the vein; disinfect the site with an alcohol swab and <b>let it dry</b>.</mark>' }] },
         { k: 'step', n: '2', title: 'Draw', blocks: [{ k: 'p', x: 'Insert the needle <b>bevel up</b>; draw the blood the tests need; <b>loosen the tourniquet</b>; withdraw the needle.' }] },
         { k: 'step', n: '3', title: 'Finish', blocks: [{ k: 'p', x: 'Press on the gauze with enough pressure, apply a bandage, and put the blood into the <b>right tube</b>.' }] },
         { k: 'box', title: 'Precautions', tone: 'red', blocks: [{ k: 'ul', items: [
@@ -90,7 +90,7 @@ export const biochemistryPracBloodTubes: Hb1Lesson = {
           { c: ['<b>CPDA-1</b>', 'Citrate, phosphate, dextrose, <b>adenine</b>', '<b>35 days</b>'] },
           { c: ['<b>SAGM</b>', 'Saline, adenine, glucose, mannitol (an additive solution)', 'About 42 days (textbook)'] },
         ] },
-        { k: 'p', x: 'Citrate prevents clotting, dextrose (glucose) feeds the red cells’ glycolysis, phosphate buffers, and adenine helps the cells keep making ATP, which is why adenine lengthens storage.' },
+        { k: 'p', x: '<mark>Citrate prevents clotting, dextrose (glucose) feeds the red cells’ glycolysis, phosphate buffers, and adenine helps the cells keep making ATP, which is why adenine lengthens storage.</mark>' },
       ],
     },
   ],

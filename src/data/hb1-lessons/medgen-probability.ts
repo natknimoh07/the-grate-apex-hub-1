@@ -64,7 +64,7 @@ export const medgenProbability: Hb1Lesson = {
       title: 'Pedigree analysis',
       kicker: 'Inheritance in families',
       blocks: [
-        { k: 'p', x: 'Not every gene shows simple dominance, and in humans designed crosses with many offspring are impossible — but the mode of inheritance can still be worked out from family trees.' },
+        { k: 'p', x: '<mark>Not every gene shows simple dominance, and in humans designed crosses with many offspring are impossible — but the mode of inheritance can still be worked out from family trees.</mark>' },
         { k: 'table', head: ['Symbol', 'Meaning'], rows: [
           { c: ['Circle / square / diamond', 'Female / male / sex unknown'] },
           { c: ['Horizontal line between two symbols', 'Parents (a mating)'] },

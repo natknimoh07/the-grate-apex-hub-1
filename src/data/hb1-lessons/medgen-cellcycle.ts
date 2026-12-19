@@ -67,7 +67,7 @@ export const medgenCellCycle: Hb1Lesson = {
       title: 'Mitosis',
       kicker: 'Two identical nuclei',
       blocks: [
-        { k: 'step', n: '1', title: 'Prophase', blocks: [{ k: 'p', x: 'Chromosomes condense and <b>first become visible</b> (condensation began in G2); spindle forms between the centrosomes as they move apart; <b>nucleolus disappears</b>; envelope starts to break down.' }] },
+        { k: 'step', n: '1', title: 'Prophase', blocks: [{ k: 'p', x: '<mark>Chromosomes condense and <b>first become visible</b> (condensation began in G2); spindle forms between the centrosomes as they move apart; <b>nucleolus disappears</b>; envelope starts to break down.</mark>' }] },
         { k: 'step', n: '2', title: 'Prometaphase', blocks: [{ k: 'p', x: 'Envelope gone; <b>kinetochores</b> form on centromeres and spindle microtubules attach to them.' }] },
         ostxBio('figure-10-02-03.jpg', 544, 398, 'In prometaphase, microtubules from opposite poles attach to the kinetochores of sister chromatids.', 'Kinetochores are attachment sites, not the spindle itself.'),
         { k: 'step', n: '3', title: 'Metaphase', blocks: [{ k: 'p', x: 'Centromeres line up on the <b>metaphase plate</b>, attached to both poles. Condensation is maximal: the stage used for <b>karyotyping</b>.' }] },
@@ -176,7 +176,7 @@ export const medgenCellCycle: Hb1Lesson = {
           { c: ['Meiosis II', 'Each chromosome has one parental and one recombinant chromatid; DNA does not replicate; centromeres divide; four haploid cells result'] },
           { c: ['Significance', 'Forms gametes, keeps chromosome number constant between generations, and creates variation by crossing over'] },
         ] },
-        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The deck dates the cyclin–CDK Nobel Prize to 1992; Hartwell, Hunt and Nurse received it in <b>2001</b>. Its “cyclin dependent kinases” are garbled as “eye dependent kinases”.' }] },
+        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The deck dates the cyclin–CDK Nobel Prize to 1992; Hartwell, Hunt and Nurse received it in <b>2001</b>. <mark>Its “cyclin dependent kinases” are garbled as “eye dependent kinases”.</mark>' }] },
       ],
     },
   ]),

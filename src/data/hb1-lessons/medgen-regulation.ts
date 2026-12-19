@@ -64,7 +64,7 @@ export const medgenRegulation: Hb1Lesson = {
           { c: ['<b>Epigenetic marks</b>', '<b>DNA methylation</b> at CpG islands (silencing); <b>histone modification</b>: acetylation loosens chromatin (on), deacetylation compacts it (off)'] },
         ] },
         ostxBio('figure-16-03-02.jpg', 725, 561, 'Closely packed nucleosomes block transcription factors; modifications that loosen them open the DNA for transcription.', 'Chromatin itself is a level of control.'),
-        { k: 'box', title: 'Britten–Davidson model (1969)', tone: 'recall', blocks: [{ k: 'p', x: 'Proposed coordinated control of batteries of genes by moderately repetitive DNA, at the level of <b>transcription</b>. <b>Sensor genes</b> receive signals; they activate <b>integrator genes</b>, which make small <b>activator RNAs</b>; these bind <b>receptor genes</b> beside <b>producer genes</b> (structural genes) and switch them on.' }] },
+        { k: 'box', title: 'Britten–Davidson model (1969)', tone: 'recall', blocks: [{ k: 'p', x: '<mark>Proposed coordinated control of batteries of genes by moderately repetitive DNA, at the level of <b>transcription</b>.</mark> <b>Sensor genes</b> receive signals; they activate <b>integrator genes</b>, which make small <b>activator RNAs</b>; these bind <b>receptor genes</b> beside <b>producer genes</b> (structural genes) and switch them on.' }] },
       ],
     },
     {
@@ -78,7 +78,7 @@ export const medgenRegulation: Hb1Lesson = {
           { c: ['<b>Mode</b>', 'Most frequent value', 'Can be none, one, or several'] },
         ] },
         { k: 'box', title: 'Worked examples', tone: 'formula', blocks: [{ k: 'ul', items: [
-          '2, 4, 4, 5, 6, 6, 6: median (4th of 7) = <b>5</b>; mode = <b>6</b>.',
+          '<mark>2, 4, 4, 5, 6, 6, 6: median (4th of 7) = <b>5</b>; mode = <b>6</b>.</mark>',
           '2, 3, 4, 5, 7, 8: median = (4 + 5)/2 = <b>4.5</b>. Always <b>sort first</b>.',
           '4, 5, 6: mean 5, median 5, <b>no mode</b>.',
           'Geometric mean of 2 and 8 = √(2 × 8) = √16 = <b>4</b>.',
@@ -109,7 +109,7 @@ export const medgenRegulation: Hb1Lesson = {
             'The <b>G-test</b> and <b>Wald test</b> also use the χ² distribution.',
           ] },
         ] },
-        { k: 'step', n: '1', title: 'Worked χ²: a monohybrid F2', blocks: [{ k: 'p', x: 'Observed 290 tall : 110 dwarf (n = 400). Expected 3 : 1 = 300 : 100. χ² = (290 − 300)²/300 + (110 − 100)²/100 = 0.33 + 1.00 = <b>1.33</b>. df = 1; the 5% critical value is <b>3.84</b>. 1.33 &lt; 3.84, so p &gt; 0.05: the data <b>fit 3 : 1</b>.' }] },
+        { k: 'step', n: '1', title: 'Worked χ²: a monohybrid F2', blocks: [{ k: 'p', x: 'Observed 290 tall : 110 dwarf (n = 400). <mark>Expected 3 : 1 = 300 : 100. χ² = (290 − 300)²/300 + (110 − 100)²/100 = 0.33 + 1.00 = <b>1.33</b>. df = 1; the 5% critical value is <b>3.84</b>. 1.33 &lt; 3.84, so p &gt; 0.05: the data <b>fit 3 : 1</b>.</mark>' }] },
         { k: 'step', n: '2', title: 'Worked χ²: a dihybrid F2', blocks: [{ k: 'p', x: 'Observed 315 : 108 : 101 : 32 (n = 556). Expected 9 : 3 : 3 : 1 = 312.75 : 104.25 : 104.25 : 34.75. χ² ≈ 0.016 + 0.135 + 0.101 + 0.218 = <b>0.47</b>, df = 3, critical 7.81: an excellent fit (Mendel’s own data).' }] },
         { k: 'cards', items: [
           { title: 'Student’s t-test', blocks: [{ k: 'ul', items: ['By <b>W. S. Gosset</b> (“Student”), <b>Biometrika, 1908</b>, for <b>small samples</b>.', 'Compares two means: <b>independent</b> or <b>paired</b>; also a one-sample test against a set (non-zero) value.', '<b>Parametric</b>: assumes normal data (and equal variances for the classic two-sample test).', 't-distribution shape set by <b>degrees of freedom</b> (from sample size). Outcome: accept or reject H₀ (equal means; difference zero).'] }] },

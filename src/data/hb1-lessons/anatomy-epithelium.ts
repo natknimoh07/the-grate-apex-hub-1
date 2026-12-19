@@ -134,7 +134,7 @@ export const anatomyEpithelium: Hb1Lesson = {
           { c: ['<b>Pseudostratified columnar</b> (non-ciliated, with stereocilia)', 'Absorption, secretion', '<b>Epididymis</b>, <b>vas deferens</b>, ducts of large glands'] },
         ] },
         { k: 'cards', items: [
-          { title: 'Endothelium', blocks: [{ k: 'p', x: 'Simple squamous lining of <b>blood and lymphatic vessels</b> (the <b>endocardium</b> lines the heart chambers).' }] },
+          { title: 'Endothelium', blocks: [{ k: 'p', x: '<mark>Simple squamous lining of <b>blood and lymphatic vessels</b> (the <b>endocardium</b> lines the heart chambers).</mark>' }] },
           { title: 'Mesothelium', blocks: [{ k: 'p', x: 'Simple squamous lining the <b>closed cavities</b> (peritoneal, pleural, pericardial) and covering their viscera: the epithelium of the serous membranes.' }] },
           { title: 'Pseudostratified', blocks: [{ k: 'p', x: 'All cells rest on the basement membrane, but <b>only the tall cells reach the surface</b> and nuclei lie at <b>different heights</b>, giving a false look of layers. It is a <b>simple</b> epithelium, always columnar, and may have goblet cells, cilia or stereocilia.' }] },
         ] },

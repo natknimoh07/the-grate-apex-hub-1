@@ -75,7 +75,7 @@ export const biolchemElements: Hb1Lesson = {
           { c: ['<b>Tetravalency</b>', 'Four bonds per atom'] },
         ] },
         { k: 'cards', items: [
-          { title: 'Silicon', blocks: [{ k: 'p', x: 'A <b>congener</b> of carbon (same group), but larger: two Si atoms cannot get close enough for good orbital overlap, so <b>Si–Si bonds are weak</b>.' }] },
+          { title: 'Silicon', blocks: [{ k: 'p', x: '<mark>A <b>congener</b> of carbon (same group), but larger: two Si atoms cannot get close enough for good orbital overlap, so <b>Si–Si bonds are weak</b>.</mark>' }] },
           { title: 'Boron', blocks: [{ k: 'p', x: 'Only <b>three valence electrons</b>: its compounds are <b>electron-deficient</b> and less stable.' }] },
           { title: 'Nitrogen', blocks: [{ k: 'p', x: 'Five valence electrons leave a <b>lone pair</b> on each bonded N; <b>lone-pair repulsion</b> makes the N–N bond much weaker than C–C.' }] },
         ] },

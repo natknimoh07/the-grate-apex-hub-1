@@ -79,7 +79,7 @@ export const algebraLines: Hb1Lesson = {
       blocks: [
         { k: 'box', title: 'Rules', tone: 'formula', blocks: [{ k: 'ul', items: [
           '<b>Parallel</b>: m₁ = m₂ (2y − x = 1 and 4y = 2x − 8 both have m = ½).',
-          '<b>Perpendicular</b> (meet at 90°): m₁ = −1/m₂, i.e. <b>m₁m₂ = −1</b> (the condition asked for in the trial).',
+          '<mark><b>Perpendicular</b> (meet at 90°): m₁ = −1/m₂, i.e. <b>m₁m₂ = −1</b> (the condition asked for in the trial).</mark>',
           'y = mx + c passes through (0, c); y = mx passes through the <b>origin</b>.',
           '<b>y = c</b>: gradient 0, parallel to the x-axis (perpendicular to the y-axis). <b>x = k</b>: infinite gradient, parallel to the y-axis.',
         ] }] },
@@ -103,7 +103,7 @@ export const algebraLines: Hb1Lesson = {
       kicker: 'From the tangent difference formula',
       blocks: [
         { k: 'p', x: 'If the lines make angles α₁ and α₂ with the x-axis (tan α = m), the angle between them is θ = α₂ − α₁, so tan θ = (tan α₂ − tan α₁)/(1 + tan α₂ tan α₁):' },
-        { k: 'box', title: 'Acute angle', tone: 'formula', blocks: [{ k: 'p', x: '<b>tan θ = (m₂ − m₁)/(1 + m₁m₂)</b> with m₂ &gt; m₁ (or (m₁ − m₂)/(1 + m₁m₂) if m₁ &gt; m₂). Using |(m₂ − m₁)/(1 + m₁m₂)| always gives the acute angle. If 1 + m₁m₂ = 0 the lines are perpendicular.' }] },
+        { k: 'box', title: 'Acute angle', tone: 'formula', blocks: [{ k: 'p', x: '<mark><b>tan θ = (m₂ − m₁)/(1 + m₁m₂)</b> with m₂ &gt; m₁ (or (m₁ − m₂)/(1 + m₁m₂) if m₁ &gt; m₂).</mark> Using |(m₂ − m₁)/(1 + m₁m₂)| always gives the acute angle. If 1 + m₁m₂ = 0 the lines are perpendicular.' }] },
         { k: 'step', n: '7', title: 'Slide examples, worked', blocks: [{ k: 'ul', items: [
           '2x − y = 4 (m = 2) and x − y = 3 (m = 1): tan θ = 1/3, <b>θ ≈ 18.4°</b>.',
           '2x + y = 4 (m = −2) and y − 3x = 0 (m = 3): tan θ = 5/|1 − 6| = 1, <b>θ = 45°</b>.',
@@ -116,7 +116,7 @@ export const algebraLines: Hb1Lesson = {
       title: 'Distance from a point to a line',
       kicker: 'The shortest distance is perpendicular',
       blocks: [
-        { k: 'p', x: 'Derivation: go a distance d from P₁(x₁, y₁) at angle α to reach P₂(x₁ + d cos α, y₁ + d sin α) on ax + by + c = 0. Substituting gives (a cos α + b sin α)d = −(ax₁ + by₁ + c). For the perpendicular direction tan α = b/a, so cos α = ±a/√(a² + b²) and sin α = ±b/√(a² + b²), and a cos α + b sin α = ±√(a² + b²):' },
+        { k: 'p', x: '<mark>Derivation: go a distance d from P₁(x₁, y₁) at angle α to reach P₂(x₁ + d cos α, y₁ + d sin α) on ax + by + c = 0.</mark> Substituting gives (a cos α + b sin α)d = −(ax₁ + by₁ + c). For the perpendicular direction tan α = b/a, so cos α = ±a/√(a² + b²) and sin α = ±b/√(a² + b²), and a cos α + b sin α = ±√(a² + b²):' },
         { k: 'box', title: 'Perpendicular distance', tone: 'formula', blocks: [{ k: 'p', x: '<b>d = (ax₁ + by₁ + c)/√(a² + b²)</b> (take the absolute value for a length). The sign tells the side: positive when P₁ is above the line, negative when below (for b &gt; 0). Two points are on <b>opposite sides</b> when the signs differ.' }] },
         { k: 'step', n: '8', title: 'The slide examples, worked', blocks: [{ k: 'ul', items: [
           'From 2x + 3y − 6 = 0: (1, 3) gives 5/√13 ≈ <b>1.39</b>; (−3, 4) gives <b>0</b> (it is on the line); (4, −2) gives −4/√13, distance ≈ <b>1.11</b> (below the line).',
@@ -131,7 +131,7 @@ export const algebraLines: Hb1Lesson = {
       title: 'The longer trial problems, worked',
       kicker: 'Putting it together',
       blocks: [
-        { k: 'step', n: '9', title: 'Rectangle A(1, 7), B(7, 5), C(6, 2), D(0, 4)', blocks: [{ k: 'p', x: 'Gradients AB = CD = −1/3 and BC = DA = 3: opposite sides parallel, and (−1/3)(3) = −1, so the corners are right angles: a <b>rectangle</b> (AB = CD = √40, BC = DA = √10). Diagonals AC = BD = √50 = <b>5√2</b>; they meet at their common midpoint <b>(7/2, 9/2)</b>.' }] },
+        { k: 'step', n: '9', title: 'Rectangle A(1, 7), B(7, 5), C(6, 2), D(0, 4)', blocks: [{ k: 'p', x: '<mark>Gradients AB = CD = −1/3 and BC = DA = 3: opposite sides parallel, and (−1/3)(3) = −1, so the corners are right angles: a <b>rectangle</b> (AB = CD = √40, BC = DA = √10).</mark> Diagonals AC = BD = √50 = <b>5√2</b>; they meet at their common midpoint <b>(7/2, 9/2)</b>.' }] },
         { k: 'step', n: '10', title: 'Intercepts and areas', blocks: [{ k: 'ul', items: [
           'Read as 3x − 2y + 10 = 0: x-intercept −10/3, y-intercept 5; triangle area ½ × 10/3 × 5 = <b>25/3</b>.',
           '3x − 7y + 4 = 0: intercepts −4/3 and 4/7; area ½ × 4/3 × 4/7 = <b>8/21</b>.',

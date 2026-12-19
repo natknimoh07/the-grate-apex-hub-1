@@ -96,7 +96,7 @@ export const physiologyAns: Hb1Lesson = {
           { c: ['Sympathetic cholinergic effectors (sweat glands, some muscle vessels)', 'Muscarinic'] },
           { c: ['Most sympathetic effectors', '<b>Adrenergic</b>: α1, α2, β1, β2'] },
         ] },
-        { k: 'box', title: 'Check yourself', tone: 'recall', blocks: [{ k: 'p', x: 'Sweating is a sympathetic response, yet atropine (a muscarinic blocker) stops it. Why? The sympathetic fibres to most sweat glands release <b>ACh</b> onto <b>muscarinic</b> receptors.' }] },
+        { k: 'box', title: 'Check yourself', tone: 'recall', blocks: [{ k: 'p', x: '<mark>Sweating is a sympathetic response, yet atropine (a muscarinic blocker) stops it.</mark> Why? The sympathetic fibres to most sweat glands release <b>ACh</b> onto <b>muscarinic</b> receptors.' }] },
       ],
     },
   ],

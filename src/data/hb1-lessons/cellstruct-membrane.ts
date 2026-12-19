@@ -72,7 +72,7 @@ export const cellstructMembrane: Hb1Lesson = {
       title: 'Cell fractionation: breaking cells',
       kicker: 'Homogenisation',
       blocks: [
-        { k: 'p', x: '<b>Cell fractionation</b> studies each part of the cell separately, in three stages: (1) <b>homogenisation</b> (disruption) of cells, usually in a supportive <b>iso-osmotic</b> medium, giving a <b>homogenate</b>; (2) <b>fractionation</b> (separation) of the organelles; (3) <b>analysis</b> of each fraction. Lysis may be physical or by <b>detergents</b>.' },
+        { k: 'p', x: '<b>Cell fractionation</b> studies each part of the cell separately, in three stages: (1) <b>homogenisation</b> (disruption) of cells, usually in a supportive <b>iso-osmotic</b> medium, giving a <b>homogenate</b>; (2) <b>fractionation</b> (separation) of the organelles; (3) <b>analysis</b> of each fraction. <mark>Lysis may be physical or by <b>detergents</b>.</mark>' },
         { k: 'table', head: ['Method', 'How it works', 'Best for'], rows: [
           { c: ['<b>Mechanical</b>: Waring blender, Polytron', 'Rotating blades grind and disperse tissue (the Polytron draws tissue into a shaft with blades; down to 1 ml)', 'Large amounts of tough tissue (<b>liver, muscle</b>)'] },
           { c: ['<b>Liquid homogenisation</b>: Dounce, Potter–Elvehjem', 'Force cells through a <b>narrow gap</b>, shearing membranes. Dounce: <b>glass pestle</b> in a glass tube; Potter–Elvehjem: <b>Teflon pestle</b>. Number and speed of strokes matter', 'The most widely used method for <b>small volumes and cultured cells</b>'] },

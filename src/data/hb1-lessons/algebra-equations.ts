@@ -58,7 +58,7 @@ export const algebraEquations: Hb1Lesson = {
       kicker: 'ax² + bx + c = 0, a ≠ 0',
       blocks: [
         { k: 'step', n: '3', title: 'Factorising', blocks: [
-          { k: 'p', x: 'If ax² + bx + c is a product of two linear factors, set each factor to zero.' },
+          { k: 'p', x: '<mark>If ax² + bx + c is a product of two linear factors, set each factor to zero.</mark>' },
           { k: 'ul', items: [
             'x² − 6x + 5 = −4 → x² − 6x + 9 = 0 → (x − 3)² = 0: <b>x = 3</b> (repeated). Always bring everything to one side first.',
             '2x² = 3x → x(2x − 3) = 0: <b>x = 0 or 3/2</b>. Never divide by x: you would lose the root 0.',

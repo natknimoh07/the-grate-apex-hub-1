@@ -116,7 +116,7 @@ export const behaviouralMemory: Hb1Lesson = {
           '<b>Minimise interference.</b>',
           '<b>Retrieval practice</b> — test yourself.',
         ] },
-        { k: 'box', title: 'For practice', tone: 'life', blocks: [{ k: 'p', x: 'Knowing how memory works helps you give health advice that patients will actually remember, sharpens your own study and job performance, and informs intervention plans.' }] },
+        { k: 'box', title: 'For practice', tone: 'life', blocks: [{ k: 'p', x: '<mark>Knowing how memory works helps you give health advice that patients will actually remember, sharpens your own study and job performance, and informs intervention plans.</mark>' }] },
       ],
     },
     {

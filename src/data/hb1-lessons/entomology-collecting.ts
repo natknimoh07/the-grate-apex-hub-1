@@ -37,7 +37,7 @@ export const entomologyCollecting: Hb1Lesson = {
       title: 'The seven core sampling methods',
       kicker: 'From hand picking to combing',
       blocks: [
-        { k: 'step', n: '1', title: 'Hand picking', blocks: [{ k: 'p', x: 'Simple and effective for <b>large terrestrial insects</b> such as cockroaches (into a bottle with a perforated lid or net for air), and for ectoparasites picked straight off a person: <b>fleas, lice, mites</b>. <b>Forceps</b> help with small or dangerous specimens.' }] },
+        { k: 'step', n: '1', title: 'Hand picking', blocks: [{ k: 'p', x: '<mark>Simple and effective for <b>large terrestrial insects</b> such as cockroaches (into a bottle with a perforated lid or net for air), and for ectoparasites picked straight off a person: <b>fleas, lice, mites</b>.</mark> <b>Forceps</b> help with small or dangerous specimens.' }] },
         { k: 'step', n: '2', title: 'Collecting nets', blocks: [{ k: 'p', x: '<b>Aerial (sweep) nets</b> for flying insects; <b>aquatic nets</b> (and dippers) for insects in ponds and streams.' }] },
         { k: 'step', n: '3', title: 'Aspirator', blocks: [{ k: 'p', x: 'A tube-and-vial device worked by <b>mouth suction</b> (with a gauze filter), for <b>small insects</b> on surfaces: e.g. mosquitoes resting on walls.' }] },
         { k: 'step', n: '4', title: 'Sifters and the Berlese funnel', blocks: [{ k: 'p', x: 'For insects and mites in <b>leaf litter, rotting wood, fungi or shore debris</b>. Shake the material through a sieve (mesh to suit the specimen size) over a <b>white</b> pan or cloth and pick up what falls. In a <b>Berlese funnel</b>, a <b>light bulb</b> above dries and warms the sample on a mesh, driving the animals down the funnel into <b>70% ethanol</b>.' }] },
@@ -66,7 +66,7 @@ export const entomologyCollecting: Hb1Lesson = {
           { c: ['<b>Human landing catch</b>', 'A collector catches mosquitoes landing to bite; the best measure of biting, but <b>controversial</b> because of infection risk'] },
         ] },
         { k: 'h', x: 'Ticks', l: 3 },
-        { k: 'ul', items: ['<b>Blanket drag</b> (a woollen or flannel cloth pulled over vegetation; questing ticks cling to it), and drag samplers using clothes.', '<b>Flagging</b> (cloth on a pole waved over plants) and sweeping.', 'Tick tubes (glass tubes).', '<b>Pyrethrum aerosol spray</b> sampling (knocks ticks off for collection).', 'Inspecting <b>cattle</b> and other hosts directly.'] },
+        { k: 'ul', items: ['<mark><b>Blanket drag</b> (a woollen or flannel cloth pulled over vegetation; questing ticks cling to it), and drag samplers using clothes.</mark>', '<b>Flagging</b> (cloth on a pole waved over plants) and sweeping.', 'Tick tubes (glass tubes).', '<b>Pyrethrum aerosol spray</b> sampling (knocks ticks off for collection).', 'Inspecting <b>cattle</b> and other hosts directly.'] },
       ],
     },
     {
@@ -80,7 +80,7 @@ export const entomologyCollecting: Hb1Lesson = {
         ] },
         { k: 'box', title: 'Pinning adult insects', tone: 'formula', blocks: [{ k: 'ul', items: [
           'An entomological pin goes through the <b>thorax</b> (a housefly: right of the midline), with the data labels lower on the same pin.',
-          'Small insects such as mosquitoes go on a <b>micropin</b> in a strip of polyporus (or card), which is then carried on a larger pin, or into the cork of a specimen tube.',
+          '<mark>Small insects such as mosquitoes go on a <b>micropin</b> in a strip of polyporus (or card), which is then carried on a larger pin, or into the cork of a specimen tube.</mark>',
           'Larger flies such as <b>horseflies and tsetse</b> are wrapped in soft tissue or cotton wool after pinning.',
           'Keep and carry pinned specimens in a <b>cardboard box</b>.',
           '<b>Label</b> with genus and species, and with where, when and by whom collected.',

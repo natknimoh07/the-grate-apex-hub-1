@@ -100,7 +100,7 @@ export const entomologyVectorControl: Hb1Lesson = {
           '<b>Aerial spraying</b> treats large areas quickly, but larvicides and adulticides only reduce numbers <b>temporarily</b>.',
           '<b>Sterile insect technique</b>: mass-rear, sort, and release sterile males that must greatly outnumber wild males; mated wild females have no offspring.',
           '<b>At home:</b> empty, scrub, cover or discard anything holding water; cover water stores tightly.',
-          '<b>Who does it:</b> mosquito control is usually run locally (city or district), using <b>integrated mosquito management (IMM)</b>: several methods combined from knowledge of the local mosquitoes’ biology and life cycle. In an <b>outbreak</b>, killing infected adults quickly (with several methods at once) stops further spread. Some mosquitoes spread viruses (West Nile, dengue, Zika) or malaria; “nuisance” mosquitoes bite but spread nothing.',
+          '<mark><b>Who does it:</b> mosquito control is usually run locally (city or district), using <b>integrated mosquito management (IMM)</b>: several methods combined from knowledge of the local mosquitoes’ biology and life cycle.</mark> In an <b>outbreak</b>, killing infected adults quickly (with several methods at once) stops further spread. Some mosquitoes spread viruses (West Nile, dengue, Zika) or malaria; “nuisance” mosquitoes bite but spread nothing.',
         ] },
       ],
     },

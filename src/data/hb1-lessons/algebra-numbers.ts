@@ -21,7 +21,7 @@ export const algebraNumbers: Hb1Lesson = {
       title: 'Classifying numbers',
       kicker: 'Which sets does a number belong to?',
       blocks: [
-        { k: 'p', x: 'The MATH 157 past papers test number classes, interval notation and inequalities, which none of the lecture decks in the folder teaches. This lesson covers them using standard textbook methods, and works through the past-paper questions.' },
+        { k: 'p', x: '<mark>The MATH 157 past papers test number classes, interval notation and inequalities, which none of the lecture decks in the folder teaches.</mark> This lesson covers them using standard textbook methods, and works through the past-paper questions.' },
         { k: 'table', head: ['Class', 'Members', 'Belongs to'], rows: [
           { c: ['<b>Natural</b> N', '1, 2, 3, …', 'Whole, integers, rationals, reals'] },
           { c: ['<b>Whole</b>', '0, 1, 2, 3, …', 'Integers, rationals, reals'] },
@@ -49,7 +49,7 @@ export const algebraNumbers: Hb1Lesson = {
           { c: ['x &gt; 0', '(0, ∞)', '∞ always takes a round bracket'] },
           { c: ['x ≤ −13 or x ≥ −9', '(−∞, −13] ∪ [−9, ∞)', 'Two pieces joined by ∪'] },
         ] },
-        { k: 'p', x: 'Set-builder form names the rule: {x | −3 ≤ x ≤ 2, x an integer} = {−3, −2, −1, 0, 1, 2}. {1, 2, 3, 4} = {x | 0 &lt; x ≤ 4, x whole}; {11, 12} = {x | 10 &lt; x ≤ 12, x an integer}. Check each end: is it in the list or not?' },
+        { k: 'p', x: '<mark>Set-builder form names the rule: {x | −3 ≤ x ≤ 2, x an integer} = {−3, −2, −1, 0, 1, 2}. {1, 2, 3, 4} = {x | 0 &lt; x ≤ 4, x whole}; {11, 12} = {x | 10 &lt; x ≤ 12, x an integer}.</mark> Check each end: is it in the list or not?' },
       ],
     },
     {

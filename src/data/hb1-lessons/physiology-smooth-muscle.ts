@@ -63,7 +63,7 @@ export const physiologySmoothMuscle: Hb1Lesson = {
           { c: ['Action potentials', 'Typically <b>none</b> when stimulated to contract', 'Yes, often riding on slow waves'] },
           { c: ['Stretch', '—', '<b>Plasticity</b>; <b>contract when stretched (myogenic)</b>'] },
         ] },
-        { k: 'box', title: 'Think of it like this', tone: 'recall', blocks: [{ k: 'p', x: 'Multiunit muscle is like <b>skeletal</b> muscle (each unit needs its own nerve, fine control: focusing the eye). Visceral muscle is like <b>cardiac</b> muscle (cells coupled into one sheet, its own rhythm: waves of peristalsis in the gut).' }] },
+        { k: 'box', title: 'Think of it like this', tone: 'recall', blocks: [{ k: 'p', x: '<mark>Multiunit muscle is like <b>skeletal</b> muscle (each unit needs its own nerve, fine control: focusing the eye).</mark> Visceral muscle is like <b>cardiac</b> muscle (cells coupled into one sheet, its own rhythm: waves of peristalsis in the gut).' }] },
       ],
     },
     {

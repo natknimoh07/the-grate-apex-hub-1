@@ -44,7 +44,7 @@ export const algebraIntApps: Hb1Lesson = {
       title: 'A curve from its gradient function',
       kicker: 'Integrate, then use the point for c',
       blocks: [
-        { k: 'p', x: 'If dy/dx = h(x), then y = ∫ h(x) dx + c; a point on the curve fixes c.' },
+        { k: 'p', x: '<mark>If dy/dx = h(x), then y = ∫ h(x) dx + c; a point on the curve fixes c.</mark>' },
         { k: 'step', n: '4', title: 'Worked', blocks: [{ k: 'ul', items: [
           'dy/dx = 3x² − 1 through (1, 0): y = x³ − x + c, c = 0: <b>y = x³ − x</b>.',
           'dy/dx = 4x² − 3x + 1 through A(1, 0): y = (4/3)x³ − (3/2)x² + x + c, c = −5/6.',

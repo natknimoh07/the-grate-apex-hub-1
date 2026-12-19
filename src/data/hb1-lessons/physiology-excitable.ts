@@ -68,7 +68,7 @@ export const physiologyExcitable: Hb1Lesson = {
           { c: ['<b>Multipolar</b>', 'Many dendrites, <b>only one axon</b>', '<b>Most common: over 99%</b> of human neurons', 'CNS and the efferent PNS: <b>spinal motor neurons, pyramidal neurons, Purkinje cells</b>'] },
         ] },
         { k: 'h', x: 'By neurotransmitter', l: 3 },
-        { k: 'p', x: 'Neurons can also be classified by the chemistry they release: <b>cholinergic</b> (acetylcholine), <b>adrenergic</b> (noradrenaline), <b>peptidergic</b> (peptides), <b>purinergic</b> (ATP and adenosine) and <b>non-adrenergic non-cholinergic (NANC)</b> neurons.' },
+        { k: 'p', x: '<mark>Neurons can also be classified by the chemistry they release: <b>cholinergic</b> (acetylcholine), <b>adrenergic</b> (noradrenaline), <b>peptidergic</b> (peptides), <b>purinergic</b> (ATP and adenosine) and <b>non-adrenergic non-cholinergic (NANC)</b> neurons.</mark>' },
       ],
     },
     {

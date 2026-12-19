@@ -56,7 +56,7 @@ export const commskillsSentence: Hb1Lesson = {
           { c: ['<b>SVOC</b>', 'My daughter made me proud.'] },
           { c: ['<b>SVOA</b>', 'She put the file on the desk.'] },
         ] },
-        { k: 'p', x: 'Past question: “The bible and the cards are in the bag” is <b>SVA</b>. “The bible and the cards” is one compound subject (not SS), “are” is the verb, and “in the bag” is an obligatory adverbial of place: there is no object (nothing is acted on) and no complement (it does not describe the subject). Tell C from A by asking: does it <b>describe</b> the subject (C: is clever) or say <b>where/when</b> (A: is in the bag)?' },
+        { k: 'p', x: 'Past question: “The bible and the cards are in the bag” is <b>SVA</b>. <mark>“The bible and the cards” is one compound subject (not SS), “are” is the verb, and “in the bag” is an obligatory adverbial of place: there is no object (nothing is acted on) and no complement (it does not describe the subject).</mark> Tell C from A by asking: does it <b>describe</b> the subject (C: is clever) or say <b>where/when</b> (A: is in the bag)?' },
       ],
     },
     {

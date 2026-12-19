@@ -76,7 +76,7 @@ export const biolchemAtoms: Hb1Lesson = {
           { c: ['₂₁Sc', '2, 8, 9, 2', '[Ar] 3d¹ 4s²'] },
           { c: ['₂₆Fe', '2, 8, 14, 2', '[Ar] 3d⁶ 4s²'] },
         ] },
-        { k: 'box', title: 'The two exceptions to learn', tone: 'red', blocks: [{ k: 'p', x: '<b>Chromium</b> is [Ar] <b>3d⁵ 4s¹</b> (not 3d⁴ 4s²) and <b>copper</b> is [Ar] <b>3d¹⁰ 4s¹</b> (not 3d⁹ 4s²): a <b>half-filled or completely filled d subshell</b> is extra stable, so one 4s electron moves into 3d.' }] },
+        { k: 'box', title: 'The two exceptions to learn', tone: 'red', blocks: [{ k: 'p', x: '<mark><b>Chromium</b> is [Ar] <b>3d⁵ 4s¹</b> (not 3d⁴ 4s²) and <b>copper</b> is [Ar] <b>3d¹⁰ 4s¹</b> (not 3d⁹ 4s²): a <b>half-filled or completely filled d subshell</b> is extra stable, so one 4s electron moves into 3d.</mark>' }] },
       ],
     },
     {

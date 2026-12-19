@@ -84,7 +84,7 @@ export const algebraTrig: Hb1Lesson = {
         { k: 'step', n: '2', title: 'Ratios without tables', blocks: [{ k: 'ul', items: [
           'sin A = 8/17, A obtuse: the adjacent side is √(17² − 8²) = 15. In the second quadrant cosine and tangent are negative: <b>cos A = −15/17, tan A = −8/15</b>.',
           'sin θ = 5/13: adjacent √(169 − 25) = 12, <b>cos θ = 12/13, tan θ = 5/12</b>.',
-          'Trial: tan θ = 3/4 (a 3-4-5 triangle): <b>sin θ = 3/5, cos θ = 4/5</b>. sin θ = 4/5: <b>tan θ = 4/3, cos θ = 3/5</b>.',
+          '<mark>Trial: tan θ = 3/4 (a 3-4-5 triangle): <b>sin θ = 3/5, cos θ = 4/5</b>. sin θ = 4/5: <b>tan θ = 4/3, cos θ = 3/5</b>.</mark>',
           'Trial: cos 2x = 4/5: cos²x = ½(1 + 4/5) = 9/10, so (for acute x) <b>cos x = 3/√10, sin x = 1/√10, tan x = 1/3</b>.',
           'Past paper: sin α = 3/√10 (first quadrant): cos 2α = 1 − 2sin²α = 1 − 18/10 = <b>−4/5</b>.',
         ] }] },
@@ -102,7 +102,7 @@ export const algebraTrig: Hb1Lesson = {
       kicker: 'Reduce to one ratio, then find every angle',
       blocks: [
         { k: 'p', x: 'Method: use identities to write the equation in <b>one ratio</b> (often a quadratic in sin or cos), solve for that ratio, reject impossible values (|sin|, |cos| ≤ 1; |sec|, |cosec| ≥ 1), then list <b>every angle in the given range</b> using the quadrant rule. For a multiple angle like 2x, widen the range first (0 ≤ x ≤ 360° means 0 ≤ 2x ≤ 720°).' },
-        { k: 'step', n: '4', title: 'Slide example: 3 cos 2θ + sin θ = 1, π ≤ θ ≤ 2π', blocks: [{ k: 'p', x: 'cos 2θ = 1 − 2sin²θ gives 6 sin²θ − sin θ − 2 = 0, (3 sin θ − 2)(2 sin θ + 1) = 0, so sin θ = 2/3 (θ ≈ 42°, 138°) or −½ (θ = 210°, 330°). Only the negative value lies in π to 2π (the third and fourth quadrants): <b>θ = 7π/6 or 11π/6</b>.' }] },
+        { k: 'step', n: '4', title: 'Slide example: 3 cos 2θ + sin θ = 1, π ≤ θ ≤ 2π', blocks: [{ k: 'p', x: '<mark>cos 2θ = 1 − 2sin²θ gives 6 sin²θ − sin θ − 2 = 0, (3 sin θ − 2)(2 sin θ + 1) = 0, so sin θ = 2/3 (θ ≈ 42°, 138°) or −½ (θ = 210°, 330°).</mark> Only the negative value lies in π to 2π (the third and fourth quadrants): <b>θ = 7π/6 or 11π/6</b>.' }] },
         { k: 'step', n: '5', title: 'Trials: 0° to 360°', blocks: [{ k: 'ul', items: [
           '2 cos 2x + 3 cos x − 2 = 0: 4cos²x + 3 cos x − 4 = 0, cos x = (−3 + √73)/8 ≈ 0.693 (the other root −1.44 is impossible): <b>x ≈ 46.1°, 313.9°</b>.',
           'cos 2x = 0.75: 2x = 41.4°, 318.6°, 401.4°, 678.6°, so <b>x ≈ 20.7°, 159.3°, 200.7°, 339.3°</b>.',

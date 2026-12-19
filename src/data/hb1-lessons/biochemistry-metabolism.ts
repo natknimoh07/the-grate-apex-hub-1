@@ -159,7 +159,7 @@ export const biochemistryMetabolism: Hb1Lesson = {
       kicker: 'Controlling the flux',
       blocks: [
         { k: 'ul', items: [
-          'Pathways are regulated so the organism can <b>respond to changing conditions</b>; most regulatory responses act within <b>milliseconds</b>.',
+          '<mark>Pathways are regulated so the organism can <b>respond to changing conditions</b>; most regulatory responses act within <b>milliseconds</b>.</mark>',
           '<b>Most pathways are irreversible</b> under physiological conditions: one or more steps release a lot of free energy.',
           'Pathways are <b>not at equilibrium</b>: material flows steadily through them (<b>flux</b>).',
           'Flux is set by regulated <b>enzymes</b>, usually at the first committed, irreversible step, which can be inhibited (−) or activated (+), for example by the pathway’s end product (<b>feedback inhibition</b>).',

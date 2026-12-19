@@ -23,7 +23,7 @@ export const anatomyEmbryology: Hb1Lesson = {
       title: 'The first three weeks',
       kicker: 'From one cell to three germ layers',
       blocks: [
-        { k: 'p', x: 'Development begins with <b>fertilisation</b>, the union of a sperm and a <b>secondary oocyte</b> in the <b>ampulla</b> of the uterine tube, and runs through <b>cleavage</b>, <b>blastocyst</b> formation and <b>implantation</b> to the laying down of all <b>three germ layers</b> by the end of week 3. Many serious birth defects start in this window, often before a woman knows she is pregnant.' },
+        { k: 'p', x: 'Development begins with <b>fertilisation</b>, the union of a sperm and a <b>secondary oocyte</b> in the <b>ampulla</b> of the uterine tube, and runs through <b>cleavage</b>, <b>blastocyst</b> formation and <b>implantation</b> to the laying down of all <b>three germ layers</b> by the end of week 3. <mark>Many serious birth defects start in this window, often before a woman knows she is pregnant.</mark>' },
         { k: 'table', head: ['When', 'Main event'], rows: [
           { c: ['<b>Day 0–1</b>', 'Fertilisation in the ampulla; zygote'] },
           { c: ['<b>Days 1–4</b>', 'Cleavage: 2-cell, 4-cell, 8-cell (compaction), morula'] },
@@ -107,7 +107,7 @@ export const anatomyEmbryology: Hb1Lesson = {
           'The endometrium reacts with swollen glycogen-rich cells: the <b>decidual reaction</b>.',
         ] },
         { k: 'box', title: 'Clinical: abnormal implantation', tone: 'life', blocks: [{ k: 'ul', items: [
-          'The syncytiotrophoblast makes <b>hCG</b>; by the end of week 2 there is enough for a <b>pregnancy test</b>. The half-paternal embryo escapes rejection through immunosuppressive cytokines and <b>HLA-G</b>.',
+          '<mark>The syncytiotrophoblast makes <b>hCG</b>; by the end of week 2 there is enough for a <b>pregnancy test</b>.</mark> The half-paternal embryo escapes rejection through immunosuppressive cytokines and <b>HLA-G</b>.',
           '<b>Placenta praevia</b>: implantation near the <b>internal os</b>, so the placenta may cover it → severe bleeding.',
           '<b>Ectopic pregnancy</b>: <b>95% in the uterine tube</b> (mostly the ampulla); also ovary, rectouterine pouch, intestine, omentum; the embryo usually dies by month 2 with bleeding and pain.',
           'Reproductive failure is common: by the first missed period only about <b>42%</b> of eggs exposed to sperm are still developing.',

@@ -41,7 +41,7 @@ export const bmcAlkylHalides: Hb1Lesson = {
           { c: ['CHX<sub>3</sub>', 'Haloform', 'CHCl<sub>3</sub>, chloroform'] },
           { c: ['CX<sub>4</sub>', 'Carbon tetrahalide', 'CCl<sub>4</sub>, carbon tetrachloride'] },
         ] },
-        { k: 'box', title: 'Safety', tone: 'trap', blocks: [{ k: 'p', x: 'CH<sub>2</sub>Cl<sub>2</sub>, CHCl<sub>3</sub> and CCl<sub>4</sub> have <b>cumulative toxicity and are carcinogenic</b>: use them only in fume hoods and with great care.' }] },
+        { k: 'box', title: 'Safety', tone: 'trap', blocks: [{ k: 'p', x: '<mark>CH<sub>2</sub>Cl<sub>2</sub>, CHCl<sub>3</sub> and CCl<sub>4</sub> have <b>cumulative toxicity and are carcinogenic</b>: use them only in fume hoods and with great care.</mark>' }] },
       ],
     },
     {

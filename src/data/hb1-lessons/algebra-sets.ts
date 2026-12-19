@@ -94,7 +94,7 @@ export const algebraSets: Hb1Lesson = {
           { c: ['<b>Absolute complement</b> A′, Aᶜ, Ā', 'Elements of the universal set U not in A', 'A = {1, …, 5}, U = {1, …, 10}: Aᶜ = {6, …, 10}'] },
           { c: ['<b>Relative complement</b> A − B = A \\ B', 'In A but not in B (the <b>set difference</b>, the complement of B in A) = A ∩ Bᶜ = A − (A ∩ B)', '{1, 2, 4, 6, 8, 10} \\ {1, 3, 4, 10} = {2, 6, 8}'] },
         ] },
-        { k: 'p', x: 'More differences: {1, 2, 3} \\ {2, 3, 4} = {1} and {2, 3, 4} − {1, 2, 3} = {4} (order matters). R \\ Q = the irrational numbers; Z \\ N = the non-positive integers {0, −1, −2, …}.' },
+        { k: 'p', x: '<mark>More differences: {1, 2, 3} \\ {2, 3, 4} = {1} and {2, 3, 4} − {1, 2, 3} = {4} (order matters).</mark> R \\ Q = the irrational numbers; Z \\ N = the non-positive integers {0, −1, −2, …}.' },
         { k: 'step', n: '3', title: 'Worked example: U = {1, …, 20}', blocks: [{ k: 'p', x: 'A = {2, 4, 6, 8, 10, 12}, B = {1, 3, 5, …, 17} (odd numbers to 17). A ∩ B = <b>∅</b> (no number is both even and odd); A ∪ B = {1, 2, 3, …, 13, 15, 17}; B′ = {2, 4, 6, 8, 10, 12, 14, 16, 18, 19, 20}.' }] },
         { k: 'step', n: '4', title: 'The trial exercise, worked', blocks: [
           { k: 'p', x: 'U = {1, …, 40}; A = {2n} up to 30 = {2, 4, …, 30}; B = {2n + 1} up to 25 with n ∈ N = {3, 5, …, 25}; D = primes below 40 = {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37}.' },
@@ -141,7 +141,7 @@ export const algebraSets: Hb1Lesson = {
           'Three sets: n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C).',
           'Work from the middle out: the triple overlap, then each “two only” region, then each “one only”.',
         ] }] },
-        { k: 'step', n: '6', title: 'Worked example: languages in HB1', blocks: [{ k: 'p', x: '20 students, 16 French, 10 English, everyone at least one. Let x speak both: (16 − x) + x + (10 − x) = 20, so 26 − x = 20 and <b>x = 6</b>. Only French 10, only English 4: <b>14</b> speak only one language.' }] },
+        { k: 'step', n: '6', title: 'Worked example: languages in HB1', blocks: [{ k: 'p', x: '20 students, 16 French, 10 English, everyone at least one. <mark>Let x speak both: (16 − x) + x + (10 − x) = 20, so 26 − x = 20 and <b>x = 6</b>.</mark> Only French 10, only English 4: <b>14</b> speak only one language.' }] },
         { k: 'step', n: '7', title: 'The three-book trial, worked', blocks: [{ k: 'ul', items: [
           '50 students: Mathematics 22, English 22, Life Skills 25; M and E 7, M and L 6, E and L 9; everyone had at least one book (assumed).',
           '<b>All three</b>: 50 = 22 + 22 + 25 − 7 − 6 − 9 + x = 47 + x, so <b>x = 3</b>.',

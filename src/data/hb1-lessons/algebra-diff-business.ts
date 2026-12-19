@@ -39,7 +39,7 @@ export const algebraDiffBusiness: Hb1Lesson = {
       title: 'Least average cost and greatest profit',
       kicker: 'Two key conditions',
       blocks: [
-        { k: 'box', title: 'Least average cost: MC = AC', tone: 'formula', blocks: [{ k: 'p', x: 'AC = C(x)/x, so by the quotient rule (AC)′ = [xC′(x) − C(x)]/x². Setting it to 0 gives xC′(x) = C(x), i.e. <b>C′(x) = C(x)/x</b>: average cost is least where <b>marginal cost equals average cost</b>.' }] },
+        { k: 'box', title: 'Least average cost: MC = AC', tone: 'formula', blocks: [{ k: 'p', x: '<mark>AC = C(x)/x, so by the quotient rule (AC)′ = [xC′(x) − C(x)]/x².</mark> Setting it to 0 gives xC′(x) = C(x), i.e. <b>C′(x) = C(x)/x</b>: average cost is least where <b>marginal cost equals average cost</b>.' }] },
         { k: 'box', title: 'Greatest profit: MR = MC', tone: 'formula', blocks: [{ k: 'p', x: 'π′(x) = R′(x) − C′(x) = 0 gives <b>R′(x) = C′(x)</b>: marginal revenue equals marginal cost. For a maximum, π″ &lt; 0, i.e. <b>R″(x) &lt; C″(x)</b>: marginal revenue must be rising more slowly than marginal cost.' }] },
         { k: 'step', n: '1', title: 'C(x) = 2680 + 2x + 0.001x²', blocks: [{ k: 'ul', items: [
           'Cost of 100 items: 2680 + 200 + 10 = <b>2890</b>.',
@@ -68,7 +68,7 @@ export const algebraDiffBusiness: Hb1Lesson = {
           'C = 16000 + 200x + 4x<sup>3/2</sup>: C ≈ 342 491, AC ≈ 342.49, MC = 200 + 6√x ≈ 389.74; least AC where 2x<sup>3/2</sup> = 16000, <b>x = 400</b>, AC = <b>320</b>.',
           'C = 10000 + 340x − 0.3x² + 0.0001x³: C = 150 000, AC = 150, MC = 40; least AC where 0.0002x³ − 0.3x² − 10000 = 0, <b>x ≈ 1522</b>, AC ≈ <b>121.6</b>.',
         ] }] },
-        { k: 'step', n: '5', title: 'DBS roofing sheets', blocks: [{ k: 'p', x: 'C = 2x² + 15x + 1500, P = −0.3x + 460: R = 460x − 0.3x²; <b>π = −2.3x² + 445x − 1500</b>; <b>MP = −4.6x + 445</b>. MP(60) = <b>169</b>: making the 61st sheet raises weekly profit by about GH¢169. MP(145) = <b>−222</b>: the 146th sheet lowers profit by about GH¢222, so production is past its best level (x ≈ 97).' }] },
+        { k: 'step', n: '5', title: 'DBS roofing sheets', blocks: [{ k: 'p', x: '<mark>C = 2x² + 15x + 1500, P = −0.3x + 460: R = 460x − 0.3x²; <b>π = −2.3x² + 445x − 1500</b>; <b>MP = −4.6x + 445</b>.</mark> MP(60) = <b>169</b>: making the 61st sheet raises weekly profit by about GH¢169. MP(145) = <b>−222</b>: the 146th sheet lowers profit by about GH¢222, so production is past its best level (x ≈ 97).' }] },
         { k: 'step', n: '6', title: 'Revenue and the shoe company', blocks: [{ k: 'ul', items: [
           'R = 0.3x² + 460x: R(110) = <b>GH¢54 230</b>; MR = 0.6x + 460, MR(110) = <b>526</b>: the 111th box adds about GH¢526.',
           'Odike shoes, C = 700√x + 500: AC = 700/√x + 500/x; C(400) = <b>GH¢14 500</b> a day for 400 pairs, AC(400) = <b>GH¢36.25</b> a pair.',

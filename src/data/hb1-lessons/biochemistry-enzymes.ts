@@ -113,7 +113,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
       blocks: [
         { k: 'table', head: ['', 'Lock-and-key model', 'Induced-fit model'], rows: [
           { c: ['Proposed by', '<b>Emil Fischer, 1894</b> (the first model)', '<b>Daniel Koshland, 1958</b>'] },
-          { c: ['Active site', '<b>Rigid</b>, pre-shaped template; the substrate fits like a key in a lock', '<b>Flexible</b>; it is reshaped by the substrate to give a precise fit'] },
+          { c: ['Active site', '<b>Rigid</b>, pre-shaped template; the substrate fits like a key in a lock', '<mark><b>Flexible</b>; it is reshaped by the substrate to give a precise fit</mark>'] },
           { c: ['Explains', 'Specificity', 'Specificity, <b>allosteric modulators</b> and <b>competitive inhibition</b>'] },
           { c: ['Weakness', 'No room for flexibility; fails to explain many facts, especially allosteric effects', '—'] },
         ] },
@@ -149,7 +149,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
           { c: ['<b>Light and radiation</b>', 'UV, β, γ and X-rays inactivate some enzymes by forming <b>peroxides</b>; <b>UV inhibits salivary amylase</b>'] },
           { c: ['<b>Activators</b>', 'Metal ions (Mg<sup>2+</sup>, Mn<sup>2+</sup>, Zn<sup>2+</sup>, Ca<sup>2+</sup>, Co<sup>2+</sup>, Cu<sup>2+</sup>, Na<sup>+</sup>, K<sup>+</sup>) raise activity: by combining with the substrate, forming ES–metal complexes, taking part in the reaction, or changing the enzyme’s shape'] },
         ] },
-        { k: 'box', title: 'Clinical uses of temperature', tone: 'life', blocks: [{ k: 'p', x: '<b>Refrigeration</b> preserves food by slowing bacterial enzymes; some surgery uses <b>induced hypothermia</b> to lower the patient’s metabolic rate. The optimum pH of <b>pepsin</b> is about 2 (stomach) and of <b>trypsin</b> about 8 (small intestine).' }] },
+        { k: 'box', title: 'Clinical uses of temperature', tone: 'life', blocks: [{ k: 'p', x: '<mark><b>Refrigeration</b> preserves food by slowing bacterial enzymes; some surgery uses <b>induced hypothermia</b> to lower the patient’s metabolic rate.</mark> The optimum pH of <b>pepsin</b> is about 2 (stomach) and of <b>trypsin</b> about 8 (small intestine).' }] },
       ],
     },
     {

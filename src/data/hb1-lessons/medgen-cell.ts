@@ -47,7 +47,7 @@ export const medgenCell: Hb1Lesson = {
           'The <b>nucleolus</b> transcribes <b>rRNA</b> and assembles ribosomal subunits.',
           'Nuclear size reflects the cell’s <b>metabolic and synthetic activity</b> (DNA content, transcriptional demand), not simply the number of chromosomes.',
         ] },
-        { k: 'box', title: 'Exam trap: periplasm', tone: 'red', blocks: [{ k: 'p', x: '<b>Periplasm</b> is the space between the inner and outer membranes of <b>Gram-negative bacteria</b>, not the space in the nuclear envelope (that is the <b>perinuclear space</b>).' }] },
+        { k: 'box', title: 'Exam trap: periplasm', tone: 'red', blocks: [{ k: 'p', x: '<mark><b>Periplasm</b> is the space between the inner and outer membranes of <b>Gram-negative bacteria</b>, not the space in the nuclear envelope (that is the <b>perinuclear space</b>).</mark>' }] },
         { k: 'table', head: ['Feature', 'Rough ER', 'Smooth ER'], rows: [
           { c: ['Ribosomes', '<b>Studded</b>', '<b>None</b>'] },
           { c: ['Main jobs', 'Makes <b>secretory, membrane and lysosomal proteins</b>; forms vacuoles and protein bodies', '<b>Lipid and steroid</b> synthesis, <b>drug and toxin detoxification</b>, <b>Ca<sup>2+</sup> storage</b>'] },

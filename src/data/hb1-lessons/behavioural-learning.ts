@@ -30,7 +30,7 @@ export const behaviouralLearning: Hb1Lesson = {
       kicker: 'Process, stages and influences',
       blocks: [
         { k: 'h', x: 'The information-processing model', l: 3 },
-        { k: 'step', n: '1', title: 'Input', blocks: [{ k: 'p', x: 'Information arrives from the environment through the senses.' }] },
+        { k: 'step', n: '1', title: 'Input', blocks: [{ k: 'p', x: '<mark>Information arrives from the environment through the senses.</mark>' }] },
         { k: 'step', n: '2', title: 'Decision-making', blocks: [{ k: 'p', x: 'The input is evaluated and joined to what you already know (“how is this related to what I knew before?”), and a response is chosen.' }] },
         { k: 'step', n: '3', title: 'Output', blocks: [{ k: 'p', x: 'The response is carried out — you do the behaviour.' }] },
         { k: 'step', n: '4', title: 'Feedback', blocks: [{ k: 'p', x: 'Information about how well it went guides the next decision and response.' }] },
@@ -57,7 +57,7 @@ export const behaviouralLearning: Hb1Lesson = {
       blocks: [
         { k: 'table', head: ['Form', 'Meaning', 'Lecture example'], rows: [
           { c: ['Fixed action patterns', 'Ritual, instinctive behaviours of lower animals', 'A fish’s mating dance; a peacock’s display'] },
-          { c: ['<b>Habituation</b> (the simplest form)', 'Learning to ignore a meaningless or repeated stimulus', 'No longer noticing the fan'] },
+          { c: ['<b>Habituation</b> (the simplest form)', '<mark>Learning to ignore a meaningless or repeated stimulus</mark>', 'No longer noticing the fan'] },
           { c: ['Startle response', 'A reflex to a sudden, unexpected loud noise', 'A door banged after a scary film'] },
           { c: ['<b>Sensitisation</b> (opposite of habituation)', 'A stronger reflex after recent strong, noxious stimuli', 'Reacting to a wild dog after being bitten by one'] },
           { c: ['Reversal learning', 'Unlearning old, unproductive habits', '—'] },

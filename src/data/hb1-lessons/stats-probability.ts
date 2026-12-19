@@ -95,7 +95,7 @@ export const statsProbability: Hb1Lesson = {
         ] }] },
         { k: 'step', n: '3', title: 'Worked examples from the slides', blocks: [{ k: 'ul', items: [
           'Bacterial 0.75 (60% need antibiotics), viral 0.25 (30%): P(antibiotics) = 0.45 + 0.075 = 0.525; P(bacterial | antibiotics) = 0.45/0.525 ≈ <b>0.857</b>.',
-          'High-risk 30% (infection 0.4), low-risk 70% (0.2): P(infection) = 0.12 + 0.14 = <b>0.26</b>; P(high-risk | infection) = 0.12/0.26 = 6/13 ≈ <b>0.46</b>.',
+          '<mark>High-risk 30% (infection 0.4), low-risk 70% (0.2): P(infection) = 0.12 + 0.14 = <b>0.26</b>; P(high-risk | infection) = 0.12/0.26 = 6/13 ≈ <b>0.46</b>.</mark>',
           'COVID test, sensitivity 0.95, specificity 0.99, prevalence 0.08: P(D | +) = 0.076/(0.076 + 0.0092) ≈ <b>0.892</b>; P(D | −) = 0.004/(0.004 + 0.9108) ≈ <b>0.004</b>.',
         ] }] },
         { k: 'step', n: '4', title: 'Past-paper patterns', blocks: [{ k: 'ul', items: [
@@ -124,7 +124,7 @@ export const statsProbability: Hb1Lesson = {
           { c: ['<b>Predictive value positive</b>', 'P(D | T), by Bayes', 'a / (a + b)'] },
           { c: ['<b>Predictive value negative</b>', 'P(D̄ | T̄), by Bayes', 'd / (c + d)'] },
         ] },
-        { k: 'box', title: 'Memory hook', tone: 'recall', blocks: [{ k: 'p', x: 'Sensitivity and specificity look <b>down the columns</b> (start from the truth); predictive values look <b>across the rows</b> (start from the result). Sensitivity and specificity belong to the test; predictive values change with <b>prevalence</b>.' }] },
+        { k: 'box', title: 'Memory hook', tone: 'recall', blocks: [{ k: 'p', x: '<mark>Sensitivity and specificity look <b>down the columns</b> (start from the truth); predictive values look <b>across the rows</b> (start from the result).</mark> Sensitivity and specificity belong to the test; predictive values change with <b>prevalence</b>.' }] },
       ],
     },
     {
@@ -140,7 +140,7 @@ export const statsProbability: Hb1Lesson = {
           { c: ['k of n, order irrelevant (<b>combination</b>)', 'ⁿCₖ = n! / [k!(n − k)!] = ⁿPₖ / k!', '3 of 5 surgeons: 10'] },
         ] },
         { k: 'step', n: '5', title: 'Past-paper patterns', blocks: [{ k: 'ul', items: [
-          '<b>Multiplication principle</b>: independent choices multiply. 3 shells × 4 meats × 3 cheeses × 5 salsas = <b>180</b> tacos.',
+          '<mark><b>Multiplication principle</b>: independent choices multiply. 3 shells × 4 meats × 3 cheeses × 5 salsas = <b>180</b> tacos.</mark>',
           '<b>A restricted first place</b>: five-digit numbers from 5, 6, 7, 8, 9, 0 with no repeats: the first digit cannot be 0 (5 ways), then 5 × 4 × 3 × 2: 5 × 120 = <b>600</b>.',
           '<b>Combinations as probability</b>: P = (ways to pick the wanted group) / (ways to pick any group), e.g. ⁶C₂ × ⁵C₂ / ¹¹C₄ for 2 men and 2 women from 6 men and 5 women.',
         ] }] },

@@ -71,7 +71,7 @@ export const algebraMatrices: Hb1Lesson = {
       kicker: 'One number from a square matrix',
       blocks: [
         { k: 'box', title: 'Formulas', tone: 'formula', blocks: [{ k: 'ul', items: [
-          '2 × 2: |[[a, b], [c, d]]| = <b>ad − bc</b>.',
+          '<mark>2 × 2: |[[a, b], [c, d]]| = <b>ad − bc</b>.</mark>',
           '3 × 3 (expand along the top row): |A| = a(ei − fh) − b(di − fg) + c(dh − eg). Signs go + − +.',
         ] }] },
         { k: 'step', n: '3', title: 'Slide examples', blocks: [{ k: 'ul', items: [
@@ -104,7 +104,7 @@ export const algebraMatrices: Hb1Lesson = {
           { c: ['<b>Adjoint</b> adj A', 'The <b>transpose</b> of the matrix of cofactors'] },
           { c: ['<b>Inverse</b> A⁻¹', 'AA⁻¹ = A⁻¹A = I; only square matrices with |A| ≠ 0: <b>A⁻¹ = adj A / |A|</b>'] },
         ] },
-        { k: 'box', title: '2 × 2 inverse', tone: 'formula', blocks: [{ k: 'p', x: '[[a, b], [c, d]]⁻¹ = (1/(ad − bc)) [[d, −b], [−c, a]]: swap the diagonal, negate the other two, divide by the determinant. A = [[1, 6], [4, 5]]: |A| = 5 − 24 = −19, so A⁻¹ = −(1/19)[[5, −6], [−4, 1]] = <b>[[−5/19, 6/19], [4/19, −1/19]]</b>.' }] },
+        { k: 'box', title: '2 × 2 inverse', tone: 'formula', blocks: [{ k: 'p', x: '<mark>[[a, b], [c, d]]⁻¹ = (1/(ad − bc)) [[d, −b], [−c, a]]: swap the diagonal, negate the other two, divide by the determinant.</mark> A = [[1, 6], [4, 5]]: |A| = 5 − 24 = −19, so A⁻¹ = −(1/19)[[5, −6], [−4, 1]] = <b>[[−5/19, 6/19], [4/19, −1/19]]</b>.' }] },
         { k: 'step', n: '5', title: '3 × 3 inverse: A = [[1, 2, 3], [0, 1, 4], [5, 6, 0]]', blocks: [{ k: 'ul', items: [
           'Step 1, determinant: 1(−24) − 2(−20) + 3(−5) = <b>1</b>.',
           'Step 2, cofactors: row 1: −24, 20, −5; row 2: 18, −15, 4; row 3: 5, −4, 1.',

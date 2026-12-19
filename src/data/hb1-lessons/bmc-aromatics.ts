@@ -35,7 +35,7 @@ export const bmcAromatics: Hb1Lesson = {
       kicker: 'Four criteria',
       blocks: [
         { k: 'ul', ol: 1, items: [
-          '<b>Cyclic</b> — each p orbital must overlap with those of its neighbours all round.',
+          '<mark><b>Cyclic</b> — each p orbital must overlap with those of its neighbours all round.</mark>',
           '<b>Planar</b> — so the p orbitals line up and the electrons can delocalise.',
           '<b>Completely conjugated</b> — a p orbital on every ring atom.',
           '<b>Hückel’s rule</b> — the right number of π electrons: <b>4n + 2</b> (2, 6, 10…).',
@@ -71,7 +71,7 @@ export const bmcAromatics: Hb1Lesson = {
       kicker: 'Nomenclature',
       blocks: [
         { k: 'ul', items: [
-          'With benzene as the parent, substituents are prefixes: <b>nitrobenzene, ethoxybenzene, fluorobenzene, butylbenzene</b>.',
+          '<mark>With benzene as the parent, substituents are prefixes: <b>nitrobenzene, ethoxybenzene, fluorobenzene, butylbenzene</b>.</mark>',
           'As a substituent, C<sub>6</sub>H<sub>5</sub>– is <b>phenyl</b>. <b>Benzyl</b> is C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>– (a benzene ring plus one carbon); that carbon is the <b>benzylic</b> carbon, with benzylic hydrogens.',
           'Many common names are kept (e.g. toluene); <b>xylene</b> is benzene with two methyl groups.',
           '<b>Two substituents:</b> lowest numbers, or <b>ortho (1,2), meta (1,3), para (1,4)</b>. If one group gives a special name, name the compound from that parent.',

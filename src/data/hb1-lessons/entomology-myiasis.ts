@@ -21,7 +21,7 @@ export const entomologyMyiasis: Hb1Lesson = {
       kicker: 'Two wings, legless maggots',
       blocks: [
         { k: 'table', head: ['Stage', 'Features'], rows: [
-          { c: ['<b>Adult</b>', '<b>One pair</b> of membranous forewings; hindwings reduced to <b>halteres</b> (balancers); mouthparts a proboscis for <b>sucking fluids</b> (housefly, blowflies) or for <b>piercing and sucking</b> (stable fly, tsetse)'] },
+          { c: ['<b>Adult</b>', '<mark><b>One pair</b> of membranous forewings; hindwings reduced to <b>halteres</b> (balancers)</mark>; mouthparts a proboscis for <b>sucking fluids</b> (housefly, blowflies) or for <b>piercing and sucking</b> (stable fly, tsetse)'] },
           { c: ['<b>Larva (maggot)</b>', '<b>No obvious head</b>, <b>legless</b>, slender, pointed at the front and broadening to the rear (where the posterior spiracles are)'] },
           { c: ['<b>Life cycle (housefly)</b>', 'Holometabolous: egg → larva (3 instars) → pupa → adult. Up to <b>500 eggs</b> in batches of 75–150 over 3–4 days; egg to adult in <b>7–10 days</b>; adults live 15–25 days (up to 2 months), only a couple of days without food; 10–12 generations a year'] },
         ] },

@@ -43,7 +43,7 @@ export const compappExcelStart: Hb1Lesson = {
           { c: ['Start Excel', '<b>Start</b> button on the taskbar → scroll to Excel and click; or <b>double-click</b> the Excel shortcut icon on the desktop'] },
           { c: ['Quit Excel', 'Save your work, then click the <b>Close</b> button on the title bar (this frees memory for other programs)'] },
           { c: ['Edit in the <b>formula bar</b>', 'Select the cell → click in the formula bar where you want → edit'] },
-          { c: ['Edit <b>in the cell</b>', '<b>Double-click</b> the cell (or press F2) → arrow keys to move → change → <b>Enter</b> to keep or <b>Esc</b> to leave it unchanged'] },
+          { c: ['Edit <b>in the cell</b>', '<mark><b>Double-click</b> the cell (or press F2) → arrow keys to move → change → <b>Enter</b> to keep or <b>Esc</b> to leave it unchanged</mark>'] },
         ] },
       ],
     },

@@ -66,7 +66,7 @@ export const biochemistryPracUnits: Hb1Lesson = {
           '40 g of NaOH (molar mass 40 g/mol = 1 mol) made up to 500 mL: 1 ÷ 0.5 = <b>2 M</b>.',
           '40 g of NaOH in 50 kg of solvent: 1 ÷ 50 = <b>0.02 mol/kg</b>.',
         ] }] },
-        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The NaCl example divides by <b>174 g</b> though the question says 176 g (24 ÷ 176 is 13.6%, which still rounds to 14%), and the propanone answer is labelled “% by volume (NaCl)”: it is propanone.' }] },
+        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: '<mark>The NaCl example divides by <b>174 g</b> though the question says 176 g (24 ÷ 176 is 13.6%, which still rounds to 14%), and the propanone answer is labelled “% by volume (NaCl)”: it is propanone.</mark>' }] },
       ],
     },
     {

@@ -44,7 +44,7 @@ export const cellstructMicroscopy: Hb1Lesson = {
       kicker: 'Why a single lens blurs',
       blocks: [
         ostxMicro('m02-01-focal.jpg', 900, 255, 'A prism bends light; a convex lens brings rays to a focal point; a concave lens spreads them.', 'A lens acts like a stack of prisms: how far each ray bends depends on where it hits and on its colour.'),
-        { k: 'p', x: 'Simple microscopes have two built-in optical defects.' },
+        { k: 'p', x: '<mark>Simple microscopes have two built-in optical defects.</mark>' },
         { k: 'table', head: ['', 'Spherical aberration', 'Chromatic aberration'], rows: [
           { c: ['What it is', 'Rays from the specimen are <b>not brought to one focus</b>: rays through the <b>edge (periphery)</b> of a spherical lens are bent more than rays near the axis, so they focus at different points', 'Different <b>wavelengths (colours)</b> are focused at different places (“<b>colour fringing</b>” or purple fringing)'] },
           { c: ['Cause', 'The <b>spherical shape</b> of the lens surface; also light crossing several materials of different refractive index (air, glass) between specimen and objective', '<b>Dispersion</b>: each colour travels at a different speed in glass, as in a prism splitting white light'] },

@@ -136,7 +136,7 @@ export const algebraDiffApps: Hb1Lesson = {
         ] },
         { k: 'step', n: '10', title: 'Worked', blocks: [{ k: 'ul', items: [
           'x = t³ − 2t² + t + 10: average velocity over the first 2 s = (12 − 10)/2 = <b>1 m/s</b>; during the 3rd second (t = 2 to 3) = 22 − 12 = <b>10 m/s</b>; v = 3t² − 4t + 1, average acceleration t = 1 to 3 = (16 − 0)/2 = <b>8 m/s²</b>; at rest at <b>t = ⅓ (x ≈ 10.15 m) and t = 1 (x = 10 m)</b>.',
-          'h = 36t − 4t²: v(2) = <b>20 m/s</b>; top at <b>t = 4.5 s</b> (81 m). h = 27t − 3t²: top at 4.5 s, <b>60.75 m</b>. h = 32t − 8t²: v(1) = 16 m/s, top 32 m at t = 2.',
+          '<mark>h = 36t − 4t²: v(2) = <b>20 m/s</b>; top at <b>t = 4.5 s</b> (81 m). h = 27t − 3t²: top at 4.5 s, <b>60.75 m</b>. h = 32t − 8t²: v(1) = 16 m/s, top 32 m at t = 2.</mark>',
           'x = ⅓t³ − (3/2)t² + 2t: v = (t − 1)(t − 2), at rest at <b>t = 1 and 2</b>; a = 2t − 3: −1 (slowing) then +1 (speeding up the other way).',
           'x = 9t² − 2t³: v(3) = 0, a(3) = <b>−18 m/s²</b>; x(4) = 16 m and v(4) = −24 &lt; 0, so it is moving <b>towards O</b>.',
           'v = bt² + 7t + c with v(0) = 10 and a(1) = 1: <b>c = 10, b = −3</b> (the slide writes the acceleration unit as m s⁻¹; it is m s⁻²).',

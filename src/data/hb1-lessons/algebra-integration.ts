@@ -132,7 +132,7 @@ export const algebraIntegration: Hb1Lesson = {
         ] }] },
         { k: 'step', n: '8', title: 'Exponential integrals, worked', blocks: [{ k: 'ul', items: [
           '∫e<sup>2x</sup> = ½e<sup>2x</sup> + c; ∫(2 − e<sup>2x</sup>) = 2x − ½e<sup>2x</sup> + c; ∫e<sup>2x+3</sup> = ½e<sup>2x+3</sup> + c; ∫e<sup>3x</sup> = ⅓e<sup>3x</sup> + c.',
-          '∫10x e<sup>x²</sup> = <b>5e<sup>x²</sup> + c</b>; ∫(2x + 1)e<sup>2x²+2x</sup> = <b>½e<sup>2x²+2x</sup> + c</b>; ∫x²e<sup>x³</sup> = <b>⅓e<sup>x³</sup> + c</b>.',
+          '<mark>∫10x e<sup>x²</sup> = <b>5e<sup>x²</sup> + c</b>; ∫(2x + 1)e<sup>2x²+2x</sup> = <b>½e<sup>2x²+2x</sup> + c</b>; ∫x²e<sup>x³</sup> = <b>⅓e<sup>x³</sup> + c</b>.</mark>',
         ] }] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           '∫xⁿ = xⁿ⁺¹/(n + 1) + c (n ≠ −1); ∫1/x = ln|x| + c; always add c to indefinite integrals.',

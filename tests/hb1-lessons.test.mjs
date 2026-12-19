@@ -93,22 +93,16 @@ describe('HB1 lessons written in the app', () => {
   });
 });
 
-// Reading marks (owner, 2026-12-19): the same highlight, italic and numbered-step formatting as the HB2 lessons.
+// Reading marks (owner, 2026-12-19): the same highlighted line to remember as the HB2 lessons, in every section.
 describe('reading marks', () => {
-  it('lessons carry at most one balanced highlighted line per section, and most sections have one', () => {
-    let marked = 0;
-    let sections = 0;
+  it('every section of every lesson has exactly one balanced highlighted line', () => {
     for (const lesson of HB1_LOCAL_LESSONS) {
       for (const section of lesson.sections) {
         const text = JSON.stringify(section.blocks);
         const opens = (text.match(/<mark>/g) || []).length;
         assert.equal(opens, (text.match(/<\/mark>/g) || []).length, `${lesson.id}/${section.id}: unbalanced mark`);
-        assert.ok(opens <= 1, `${lesson.id}/${section.id}: more than one highlighted line`);
-        if (text.includes('"illus"') && !section.blocks.some((b) => b.k === 'term')) continue;
-        sections += 1;
-        marked += opens;
+        assert.equal(opens, 1, `${lesson.id}/${section.id}: needs exactly one highlighted line (has ${opens})`);
       }
     }
-    assert.ok(marked / sections > 0.6, `only ${marked} of ${sections} sections have a highlighted line`);
   });
 });

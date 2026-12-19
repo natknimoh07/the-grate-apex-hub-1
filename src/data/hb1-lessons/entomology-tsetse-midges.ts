@@ -54,7 +54,7 @@ export const entomologyTsetseMidges: Hb1Lesson = {
         ostxBio('figure-23-03-03.jpg', 800, 599, 'The life cycle of Trypanosoma brucei in the tsetse fly and in humans.', 'It multiplies in both hosts: cyclopropagative transmission.'),
         { k: 'ul', items: [
           'The fly injects <b>metacyclic trypomastigotes</b> (infective); they become bloodstream trypomastigotes and multiply by <b>binary fission</b> in blood, lymph and CSF.',
-          'A fly ingests them; in its <b>midgut</b> they become <b>procyclic</b> forms and multiply, then <b>epimastigotes</b>, which multiply in the <b>salivary glands</b> and turn into metacyclic forms.',
+          '<mark>A fly ingests them; in its <b>midgut</b> they become <b>procyclic</b> forms and multiply, then <b>epimastigotes</b>, which multiply in the <b>salivary glands</b> and turn into metacyclic forms.</mark>',
         ] },
         { k: 'table', head: ['Stage', 'Features'], rows: [
           { c: ['<b>Early (blood and lymph)</b>', 'Swollen <b>lymph nodes</b> (the earliest sign; behind the neck in gambiense = Winterbottom’s sign), enlarged spleen and liver, oedema, endocrine upsets (sterility, impotence, abortion), sleeplessness, itching, rash, irregular fever'] },

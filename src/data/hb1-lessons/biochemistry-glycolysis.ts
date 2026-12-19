@@ -126,7 +126,7 @@ export const biochemistryGlycolysis: Hb1Lesson = {
       kicker: 'Three ways out',
       blocks: [
         { k: 'table', head: ['Condition', 'Pyruvate becomes', 'Where'], rows: [
-          { c: ['<b>Aerobic</b>', '<b>Acetyl CoA</b>, which enters the citric acid (TCA) cycle', 'Mitochondria'] },
+          { c: ['<b>Aerobic</b>', '<mark><b>Acetyl CoA</b>, which enters the citric acid (TCA) cycle</mark>', 'Mitochondria'] },
           { c: ['<b>Anaerobic</b>', '<b>Lactate</b> (lactate dehydrogenase), regenerating NAD<sup>+</sup>', 'Muscle in heavy exercise, red cells'] },
           { c: ['<b>Anaerobic</b>', '<b>Ethanol</b> (fermentation)', 'Yeast'] },
         ] },

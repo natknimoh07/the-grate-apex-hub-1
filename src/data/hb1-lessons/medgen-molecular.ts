@@ -50,7 +50,7 @@ export const medgenMolecular: Hb1Lesson = {
           { c: ['<b>Telomerase</b>', 'A <b>reverse transcriptase</b> that extends telomeres (end-replication problem); active in stem and <b>cancer</b> cells'] },
         ] },
         { k: 'ul', items: [
-          'Strands are antiparallel, so the <b>leading strand</b> is made continuously and the <b>lagging strand</b> as short <b>Okazaki fragments</b>.',
+          '<mark>Strands are antiparallel, so the <b>leading strand</b> is made continuously and the <b>lagging strand</b> as short <b>Okazaki fragments</b>.</mark>',
           'Replication happens in <b>S phase</b>, not G1. The always-true statement about chromosome replication is that it is <b>semiconservative</b> (it does not “start with Okazaki fragments”: primers come first).',
           '<b>Taq polymerase</b> from <i>Thermus aquaticus</i> works at about 72 °C and survives 90–95 °C, which is why it is used in <b>PCR</b>.',
         ] },

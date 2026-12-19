@@ -26,7 +26,7 @@ export const statsContinuous: Hb1Lesson = {
           'E(X) = (a + b)/2; Var(X) = (b − a)²/12; MGF (e<sup>tb</sup> − e<sup>ta</sup>) / [(b − a)t].',
           'A probability is a <b>length × height</b>: P(c &lt; X &lt; d) = (d − c)/(b − a).',
         ] }] },
-        { k: 'step', n: '1', title: 'Worked example: blood tests, 8:00–9:00', blocks: [{ k: 'p', x: 'X ~ U(0, 60) minutes. Mean <b>30</b>; variance 3600/12 = <b>300</b>; SD ≈ <b>17.32</b>. P(X &gt; 45) = 15/60 = <b>0.25</b>; P(15 &lt; X &lt; 30) = 15/60 = <b>0.25</b>. For U(5, 20) (called to seen): mean 12.5, variance 225/12 = 18.75.' }] },
+        { k: 'step', n: '1', title: 'Worked example: blood tests, 8:00–9:00', blocks: [{ k: 'p', x: 'X ~ U(0, 60) minutes. <mark>Mean <b>30</b>; variance 3600/12 = <b>300</b>; SD ≈ <b>17.32</b>.</mark> P(X &gt; 45) = 15/60 = <b>0.25</b>; P(15 &lt; X &lt; 30) = 15/60 = <b>0.25</b>. For U(5, 20) (called to seen): mean 12.5, variance 225/12 = 18.75.' }] },
       ],
     },
     {
@@ -87,7 +87,7 @@ export const statsContinuous: Hb1Lesson = {
           { c: ['μ ± 2.58σ', '99%', '—'] },
           { c: ['μ ± 3σ', '<b>99.7%</b>', '45–135 mg/dL'] },
         ] },
-        { k: 'p', x: 'Interpretation: within ±2 SD “normal”; 2–3 SD borderline (monitor); beyond 3 SD likely abnormal (investigate). The larger |z|, the more abnormal; compare tail areas with clinical thresholds of 5%, 1% and 0.1%. Outside ±2 SD is 5% (potentially abnormal); outside ±3 SD is 0.3% (likely abnormal).' },
+        { k: 'p', x: '<mark>Interpretation: within ±2 SD “normal”; 2–3 SD borderline (monitor); beyond 3 SD likely abnormal (investigate).</mark> The larger |z|, the more abnormal; compare tail areas with clinical thresholds of 5%, 1% and 0.1%. Outside ±2 SD is 5% (potentially abnormal); outside ±3 SD is 0.3% (likely abnormal).' },
         { k: 'step', n: '4a', title: 'The four-step method', blocks: [{ k: 'ul', ol: 1, items: ['Identify the measurement and its μ and σ.', 'Convert: z = (x − μ)/σ.', 'Look up Φ(z) in the standard normal table: Φ(z) is the share at or below x; 1 − Φ(z) the share above.', 'Interpret clinically against the thresholds. Uses: reference ranges, diagnostic tests, growth (percentile) charts, clinical trials and epidemiological models.'] }] },
         { k: 'step', n: '4', title: 'Worked examples from the slides', blocks: [{ k: 'ul', items: [
           'Test result 1.5 in N(0, 1): P(Z ≥ 1.5) = 1 − 0.9332 = <b>0.0668</b>.',

@@ -66,7 +66,7 @@ export const biochemistryPracAmylase: Hb1Lesson = {
       title: 'Procedure 2: the effect of temperature',
       kicker: '37 °C, ice and boiling',
       blocks: [
-        { k: 'step', n: '1', title: 'Set up five tubes', blocks: [{ k: 'p', x: 'Label them <b>37 °C</b>, <b>100 °C M</b>, <b>100 °C T</b>, <b>0 °C M</b> and <b>0 °C T</b> (M = measured at that temperature; T = transferred to 37 °C afterwards). Put 1 mL starch and 1 mL enzyme in each, and place them at once in a 37 °C bath, an ice bath and a boiling water bath. Leave them for the achromic time.' }] },
+        { k: 'step', n: '1', title: 'Set up five tubes', blocks: [{ k: 'p', x: '<mark>Label them <b>37 °C</b>, <b>100 °C M</b>, <b>100 °C T</b>, <b>0 °C M</b> and <b>0 °C T</b> (M = measured at that temperature; T = transferred to 37 °C afterwards).</mark> Put 1 mL starch and 1 mL enzyme in each, and place them at once in a 37 °C bath, an ice bath and a boiling water bath. Leave them for the achromic time.' }] },
         { k: 'step', n: '2', title: 'Test three tubes', blocks: [{ k: 'p', x: 'Add 2 drops of iodine to <b>37 °C</b>, <b>0 °C M</b> and <b>100 °C M</b>, and record the colours.' }] },
         { k: 'step', n: '3', title: 'Rewarm the other two', blocks: [{ k: 'p', x: 'Move <b>0 °C T</b> and <b>100 °C T</b> to 37 °C for another achromic time, then add 3–5 drops of iodine and record any change.' }] },
         { k: 'table', head: ['Tube', 'Expected colour', 'Inference'], rows: [

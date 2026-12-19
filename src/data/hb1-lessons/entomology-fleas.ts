@@ -41,7 +41,7 @@ export const entomologyFleas: Hb1Lesson = {
       kicker: 'Egg → larva → pupa → adult',
       blocks: [
         { k: 'step', n: '1', title: 'Eggs', blocks: [{ k: 'p', x: 'Laid in the host’s nest or habitat; eggs laid on the host drop off.' }] },
-        { k: 'step', n: '2', title: 'Larvae', blocks: [{ k: 'p', x: 'Minute, slender, whitish and <b>legless</b> (maggot-like), with a small black head, small antennae and <b>13</b> similar segments. Some cut out of the egg with an <b>egg tooth</b>. They develop <b>off the host</b>, avoid light and feed on organic debris; <b>3 instars</b>, 4–10 mm, over <b>10–21 days</b>.' }] },
+        { k: 'step', n: '2', title: 'Larvae', blocks: [{ k: 'p', x: '<mark>Minute, slender, whitish and <b>legless</b> (maggot-like), with a small black head, small antennae and <b>13</b> similar segments.</mark> Some cut out of the egg with an <b>egg tooth</b>. They develop <b>off the host</b>, avoid light and feed on organic debris; <b>3 instars</b>, 4–10 mm, over <b>10–21 days</b>.' }] },
         { k: 'step', n: '3', title: 'Pupa', blocks: [{ k: 'p', x: 'The mature larva spins a sticky <b>silk cocoon</b> (from its salivary or mandibular glands) that soon gets covered in debris — camouflage that also prevents drying out. The pupal period is <b>7–14 days</b>, depending on temperature, but pupae can stay <b>dormant for months</b>, extending the flea’s life.' }] },
         { k: 'step', n: '4', title: 'Adults', blocks: [{ k: 'p', x: 'Emerge only after a stimulus such as host <b>vibration or CO<sub>2</sub></b>. They are very active, move freely on and between hosts, and can survive <b>off the host for long periods</b>.' }] },
       ],
@@ -65,7 +65,7 @@ export const entomologyFleas: Hb1Lesson = {
       title: 'The common fleas (Pulicidae)',
       kicker: 'Pests and disease vectors',
       blocks: [
-        { k: 'p', x: 'Pulicidae is a large, worldwide family. Most species attack both humans and animals but are named after their main host.', lede: 1 },
+        { k: 'p', x: '<mark>Pulicidae is a large, worldwide family.</mark> Most species attack both humans and animals but are named after their main host.', lede: 1 },
         { k: 'table', head: ['Flea', 'Importance'], rows: [
           { c: ['Cat flea (<i>Ctenocephalides felis</i>)', 'The commonest flea in houses'] },
           { c: ['Dog flea (<i>Ctenocephalides canis</i>)', 'Intermediate host of the dog tapeworm'] },

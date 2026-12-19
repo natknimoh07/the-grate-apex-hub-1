@@ -66,7 +66,7 @@ export const entomologyTicks: Hb1Lesson = {
       title: 'Life cycle and how ticks feed',
       kicker: 'Egg → larva → nymph → adult',
       blocks: [
-        { k: 'p', x: 'Development is <b>hemimetabolous</b> (no pupa). Every active stage needs a blood meal to move on; a tick that fails to find a host dies.' },
+        { k: 'p', x: '<mark>Development is <b>hemimetabolous</b> (no pupa).</mark> Every active stage needs a blood meal to move on; a tick that fails to find a host dies.' },
         { k: 'table', head: ['Stage', 'Hard tick'], rows: [
           { c: ['<b>Egg</b>', '1 000–20 000 in a <b>gelatinous mass</b>; laying may last 5 weeks; then the female dies'] },
           { c: ['<b>Larva</b>', 'One instar, <b>6 legs (hexapod)</b>, tiny (“seed tick”); quests, feeds, drops off and moults'] },
@@ -148,7 +148,7 @@ export const entomologyTicks: Hb1Lesson = {
           '<b>Check yourself and pets every 2–3 hours</b>: the shorter the feed, the lower the risk.',
           'Lift crawling ticks off clothes with masking tape; never crush or handle them with bare hands.',
         ] }] },
-        { k: 'step', n: '1', title: 'Grasp', blocks: [{ k: 'p', x: 'Use <b>fine-tipped tweezers (forceps)</b> to grip the tick <b>as close to the skin as possible</b>.' }] },
+        { k: 'step', n: '1', title: 'Grasp', blocks: [{ k: 'p', x: '<mark>Use <b>fine-tipped tweezers (forceps)</b> to grip the tick <b>as close to the skin as possible</b>.</mark>' }] },
         { k: 'step', n: '2', title: 'Pull steadily', blocks: [{ k: 'p', x: 'Pull straight out with a <b>steady</b> motion; do not twist, jerk or squeeze the body. Barbed mouthparts left behind can cause infection.' }] },
         { k: 'step', n: '3', title: 'Clean', blocks: [{ k: 'p', x: 'Wash the bite and your hands with soap and water and apply antiseptic.' }] },
         { k: 'box', title: 'Older methods (now discouraged)', tone: 'red', blocks: [{ k: 'p', x: 'The deck lists heat (a <b>glowing cigarette</b> end), coating with <b>Vaseline or nail varnish</b>, and chloroform or ether. These irritate the tick, which may then <b>inject more saliva</b>; tweezers are the method to use.' }] },

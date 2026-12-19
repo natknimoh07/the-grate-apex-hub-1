@@ -25,7 +25,7 @@ export const algebraSequences: Hb1Lesson = {
           { title: 'Sequence', blocks: [{ k: 'p', x: 'Numbers (<b>terms</b>) in a defined order with a <b>rule</b> for each term: 1, 3, 5, 7, … and 2, 4, 6, 8, … (add 2 each time).' }] },
           { title: 'Series', blocks: [{ k: 'p', x: 'The terms <b>added</b>: 2 + 4 + 6 + 8 + …. <b>Finite</b> if it stops after a number of terms; <b>infinite</b> if it never ends.' }] },
         ] },
-        { k: 'p', x: 'Two kinds are studied: the <b>arithmetic progression</b> (AP, also linear progression or linear sequence: <b>add</b> a constant) and the <b>geometric progression</b> (GP, also exponential progression or sequence: <b>multiply</b> by a constant).' },
+        { k: 'p', x: '<mark>Two kinds are studied: the <b>arithmetic progression</b> (AP, also linear progression or linear sequence: <b>add</b> a constant) and the <b>geometric progression</b> (GP, also exponential progression or sequence: <b>multiply</b> by a constant).</mark>' },
       ],
     },
     {
@@ -34,7 +34,7 @@ export const algebraSequences: Hb1Lesson = {
       kicker: 'Add the common difference d',
       blocks: [
         { k: 'box', title: 'AP formulas', tone: 'formula', blocks: [{ k: 'ul', items: [
-          'nth term: <b>uₙ = a + (n − 1)d</b> (for the last term, l = a + (n − 1)d); a first term, d common difference, n number of terms.',
+          '<mark>nth term: <b>uₙ = a + (n − 1)d</b> (for the last term, l = a + (n − 1)d); a first term, d common difference, n number of terms.</mark>',
           'd = uₙ − uₙ₋₁ = uₙ₊₁ − uₙ; it may be positive or negative.',
           'Sum: <b>Sₙ = (n/2)[2a + (n − 1)d]</b> when a and d are known, or <b>Sₙ = (n/2)(a + l)</b> when a and the last term are known.',
         ] }] },
@@ -80,7 +80,7 @@ export const algebraSequences: Hb1Lesson = {
           'nth term of ½, ¼, ⅛, …: <b>(½)ⁿ</b>.',
           'u₂ = 9 and u₄ = 4: r² = 4/9, <b>r = ±2/3</b>, a = 9/r = <b>±27/2</b> (13.5 with r = 2/3, −13.5 with r = −2/3).',
           'k − 3, 2k − 4, 4k − 3 in GP: (2k − 4)² = (k − 3)(4k − 3) → −16k + 16 = −15k + 9 → <b>k = 7</b>; terms 4, 10, 25 (r = 2.5); S₈ = 4(2.5⁸ − 1)/1.5 ≈ <b>4066.3</b>.',
-          'u₆ = 8u₃ gives r³ = 8, <b>r = 2</b>; u₇ + u₈ = a(64 + 128) = 192, <b>a = 1</b>; terms 5 to 11 = S₁₁ − S₄ = 2047 − 15 = <b>2032</b>.',
+          '<mark>u₆ = 8u₃ gives r³ = 8, <b>r = 2</b>; u₇ + u₈ = a(64 + 128) = 192, <b>a = 1</b>; terms 5 to 11 = S₁₁ − S₄ = 2047 − 15 = <b>2032</b>.</mark>',
         ] }] },
       ],
     },
@@ -112,7 +112,7 @@ export const algebraSequences: Hb1Lesson = {
           'log x + log x² + log x⁴ + log x⁸ + …: = (1 + 2 + 4 + … + 2ⁿ⁻¹) log x = (2ⁿ − 1) log x, so the sum of n terms is <b>2ⁿ − 1</b> times the first term.',
           'If ln a, ln b, ln c are in AP then 2 ln b = ln a + ln c, so <b>b² = ac</b>: a, b, c are in GP.',
         ] }] },
-        { k: 'step', n: '10', title: 'Partial fractions', blocks: [{ k: 'p', x: 'A fraction with a factorised denominator splits into simpler ones. −6x/[(x + 5)(x − 5)] = A/(x + 5) + B/(x − 5) gives −6x = A(x − 5) + B(x + 5). Put x = 5: −30 = 10B, B = −3. Put x = −5: 30 = −10A, A = −3. So it is <b>−3/(x + 5) − 3/(x − 5)</b>. (A repeated factor (x − a)² needs A/(x − a) + B/(x − a)²; a quadratic factor that will not factorise needs (Ax + B) on top.)' }] },
+        { k: 'step', n: '10', title: 'Partial fractions', blocks: [{ k: 'p', x: '<mark>A fraction with a factorised denominator splits into simpler ones. −6x/[(x + 5)(x − 5)] = A/(x + 5) + B/(x − 5) gives −6x = A(x − 5) + B(x + 5).</mark> Put x = 5: −30 = 10B, B = −3. Put x = −5: 30 = −10A, A = −3. So it is <b>−3/(x + 5) − 3/(x − 5)</b>. (A repeated factor (x − a)² needs A/(x − a) + B/(x − a)²; a quadratic factor that will not factorise needs (Ax + B) on top.)' }] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'AP: uₙ = a + (n − 1)d; Sₙ = (n/2)[2a + (n − 1)d] = (n/2)(a + l).',
           'GP: uₙ = arⁿ⁻¹; Sₙ = a(1 − rⁿ)/(1 − r); S∞ = a/(1 − r) only if |r| &lt; 1.',

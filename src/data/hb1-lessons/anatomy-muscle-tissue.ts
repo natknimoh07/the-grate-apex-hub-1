@@ -119,7 +119,7 @@ export const anatomyMuscleTissue: Hb1Lesson = {
         ] }] },
         ostx('1028-smooth-muscle-contraction.jpg', 1000, 207, 'Smooth muscle: filaments attached to dense bodies pull the cell into a shorter, fatter shape.', 'No sarcomeres, so no striations.'),
         { k: 'box', title: 'The lecture’s smooth muscle questions', tone: 'recall', blocks: [{ k: 'ul', items: [
-          'Smooth muscle cells are spindle-shaped, have actin and myosin, have <b>no distinct sarcomeres</b> and are joined by <b>nexuses (gap junctions)</b>; they do <b>not</b> have peripheral nuclei.',
+          '<mark>Smooth muscle cells are spindle-shaped, have actin and myosin, have <b>no distinct sarcomeres</b> and are joined by <b>nexuses (gap junctions)</b>; they do <b>not</b> have peripheral nuclei.</mark>',
           'Smooth muscle fibres have <b>one nucleus</b>, acidophilic cytoplasm and <b>autonomic</b> innervation; no striations, not voluntary.',
           'Typical: slow sustained contraction, rhythmic contraction, autonomic innervation, peristalsis.',
           'Contraction can be induced by <b>parasympathetic nerves, oxytocin, prostaglandins and local stretch</b>, but not by somatic CNS nerves.',
@@ -186,7 +186,7 @@ export const anatomyMuscleTissue: Hb1Lesson = {
         ] },
         { k: 'cards', items: [
           { title: 'Regeneration', blocks: [{ k: 'p', x: 'Dead cells replaced by the <b>same cells</b>; function restored (skin, liver).' }] },
-          { title: 'Fibrosis', blocks: [{ k: 'p', x: 'Replacement by <b>scar (collagen)</b>; holds the organ together but function is lost (healed muscle, TB lung, severe burns). Excess fibrosis = <b>keloid</b>.' }] },
+          { title: 'Fibrosis', blocks: [{ k: 'p', x: '<mark>Replacement by <b>scar (collagen)</b>; holds the organ together but function is lost (healed muscle, TB lung, severe burns).</mark> Excess fibrosis = <b>keloid</b>.' }] },
         ] },
         { k: 'step', n: '1', title: 'Bleeding and inflammation', blocks: [{ k: 'p', x: 'Damaged vessels leak blood; damaged cells and <b>mast cells release histamine</b>, which dilates vessels and raises permeability. Plasma brings antibodies, clotting factors and white cells; a <b>clot</b> forms, then a <b>scab</b>.' }] },
         { k: 'step', n: '2', title: 'Clean-up', blocks: [{ k: 'p', x: '<b>Macrophages</b> clear debris.' }] },

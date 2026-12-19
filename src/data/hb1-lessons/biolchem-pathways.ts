@@ -43,7 +43,7 @@ export const biolchemPathways: Hb1Lesson = {
       kicker: 'A small set of chemistry, used again and again',
       blocks: [
         { k: 'table', head: ['Type', 'What happens', 'Enzymes', 'Example'], rows: [
-          { c: ['<b>1. Oxidation–reduction</b>', 'Electrons (H atoms) removed or added; main source of energy from carbon compounds', 'Oxidoreductases, dehydrogenases', '<b>Succinate → fumarate</b> (citric acid cycle), reducing <b>FAD → FADH<sub>2</sub></b>'] },
+          { c: ['<b>1. Oxidation–reduction</b>', '<mark>Electrons (H atoms) removed or added; main source of energy from carbon compounds</mark>', 'Oxidoreductases, dehydrogenases', '<b>Succinate → fumarate</b> (citric acid cycle), reducing <b>FAD → FADH<sub>2</sub></b>'] },
           { c: ['<b>2. Ligation</b>', 'Bond formation using the free energy of <b>ATP</b> cleavage', 'Ligases, synthetases', 'ATP-dependent C–C bond formation, building larger molecules (e.g. pyruvate carboxylase)'] },
           { c: ['<b>3. Isomerisation</b>', 'Atoms <b>rearranged</b> within a molecule, preparing it for the next step', 'Isomerases, epimerases', '<b>Citrate → isocitrate</b>: the OH moves from a tertiary to a secondary carbon, ready for oxidation and decarboxylation'] },
           { c: ['<b>4. Group transfer</b>', 'A group moved between molecules', 'Transferases (kinases)', '<b>ATP phosphorylates glucose</b> (hexokinase), trapping it in the cell'] },
@@ -58,7 +58,7 @@ export const biolchemPathways: Hb1Lesson = {
       title: 'Controlling metabolism',
       kicker: 'Levels, activity, compartments, hormones',
       blocks: [
-        { k: 'step', n: '1', title: 'Control of enzyme levels', blocks: [{ k: 'p', x: 'Enzyme amounts change with conditions, mainly through their <b>rate of synthesis</b>. Add a usable substrate to bacteria and the enzymes to use it can rise from under one to thousands of molecules per cell: <b>enzyme induction</b>. The classic case is the <b>lac operon</b> of <i>E. coli</i>: lactose (as allolactose) removes the repressor, so the genes for lactose use are transcribed.' }] },
+        { k: 'step', n: '1', title: 'Control of enzyme levels', blocks: [{ k: 'p', x: '<mark>Enzyme amounts change with conditions, mainly through their <b>rate of synthesis</b>.</mark> Add a usable substrate to bacteria and the enzymes to use it can rise from under one to thousands of molecules per cell: <b>enzyme induction</b>. The classic case is the <b>lac operon</b> of <i>E. coli</i>: lactose (as allolactose) removes the repressor, so the genes for lactose use are transcribed.' }] },
         { k: 'step', n: '2', title: 'Control of enzyme activity', blocks: [
           { k: 'p', x: '<b>(a) Reversible binding of ligands</b> (substrates, products, allosteric effectors). Allosteric activators and inhibitors usually act at <b>committed steps</b>, binding regulatory sites and changing subunit interactions to control product formation (e.g. feedback inhibition).' },
           { k: 'p', x: '<b>(b) Covalent modification</b>: mainly <b>phosphorylation</b> of <b>serine, threonine or tyrosine</b>; also <b>adenylation</b> (adding AMP from ATP) and <b>ADP-ribosylation</b> (adding ADP-ribose from NAD<sup>+</sup>).' },

@@ -68,7 +68,7 @@ export const medgenMendel: Hb1Lesson = {
         ] },
         ostxBio('figure-12-03-02.jpg', 725, 638, 'A dihybrid cross for seed colour and texture: the F2 shows 9 : 3 : 3 : 1.', 'Two genes assorting independently.'),
         { k: 'box', title: 'Probability rules', tone: 'formula', blocks: [{ k: 'ul', items: [
-          '<b>Product rule</b>: probability of independent events <b>together</b> = multiply them.',
+          '<mark><b>Product rule</b>: probability of independent events <b>together</b> = multiply them.</mark>',
           '<b>Sum rule</b>: probability of <b>either</b> of mutually exclusive outcomes = add them.',
           'Two carrier parents (Aa × Aa): each child is affected 1/4, unaffected 3/4, independently. Two children alike in phenotype: (3/4)² + (1/4)² = <b>10/16 = 5/8</b>.',
           'Cystic fibrosis carriers with two affected children: the next child still has a <b>1/4</b> risk (each birth is independent).',

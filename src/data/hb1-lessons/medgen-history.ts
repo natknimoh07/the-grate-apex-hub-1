@@ -108,7 +108,7 @@ export const medgenHistory: Hb1Lesson = {
           { c: ['1980–1990', 'First transgenic mouse; first patent on a genetically engineered organism; Huntington’s gene to chromosome 4 (1983); <b>Jeffreys</b>: DNA fingerprinting (1984); cystic fibrosis gene to chromosome 7 (1985); <b>Mullis</b>: <b>PCR</b> (1986); muscular dystrophy gene; human genome project proposed (1987); CF gene cloned (1989); <b>first gene therapy</b> (ADA-SCID, 1990) and the Human Genome Project begins'] },
           { c: ['1993–2003', 'Huntington’s gene identified; FlavrSavr tomato, the first GM food (1994); yeast and E. coli genomes (1997); <i>C. elegans</i>, the first animal genome (1998); chromosome 22, the first human chromosome sequenced (1999); the human Y chromosome (2003)'] },
         ] },
-        { k: 'box', title: 'Darwin’s five theories', tone: 'formula', blocks: [{ k: 'ul', items: ['<b>Evolution</b>: organisms change steadily over time.', '<b>Common descent</b>: different kinds descend from a common ancestor.', '<b>Speciation</b>: species multiply over time.', '<b>Gradualism</b>: evolution happens by gradual change in populations.', '<b>Natural selection</b>: competition among many unique individuals for limited resources leads to differences in survival and reproduction.'] }] },
+        { k: 'box', title: 'Darwin’s five theories', tone: 'formula', blocks: [{ k: 'ul', items: ['<b>Evolution</b>: organisms change steadily over time.', '<b>Common descent</b>: different kinds descend from a common ancestor.', '<b>Speciation</b>: species multiply over time.', '<mark><b>Gradualism</b>: evolution happens by gradual change in populations.</mark>', '<b>Natural selection</b>: competition among many unique individuals for limited resources leads to differences in survival and reproduction.'] }] },
       ],
     },
     {
@@ -126,7 +126,7 @@ export const medgenHistory: Hb1Lesson = {
           { c: ['<b>Genome</b>', 'All the genetic material of an organism'] },
           { c: ['<b>Genotype / phenotype</b>', 'The set of alleles an organism carries / the traits that result from gene expression'] },
         ] },
-        { k: 'p', x: 'Genes are transcribed into RNA and mRNA is translated into protein, helped by tRNA and rRNA; the proteins’ properties set the organism’s traits. The lecture follows a pigment gene through four levels: <b>molecular</b> (a dark allele makes an efficient pigment enzyme, a light allele a poor one), <b>cellular</b> (wing cells make much or little pigment), <b>organismal</b> (dark or light butterflies) and <b>population</b> (dark butterflies are commoner in forest, light ones in open country).' },
+        { k: 'p', x: '<mark>Genes are transcribed into RNA and mRNA is translated into protein, helped by tRNA and rRNA; the proteins’ properties set the organism’s traits.</mark> The lecture follows a pigment gene through four levels: <b>molecular</b> (a dark allele makes an efficient pigment enzyme, a light allele a poor one), <b>cellular</b> (wing cells make much or little pigment), <b>organismal</b> (dark or light butterflies) and <b>population</b> (dark butterflies are commoner in forest, light ones in open country).' },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Genetics = heredity and variation; classical (forward), population and molecular (reverse) genetics; genomics = the whole genome.',
           'Before Mendel: breeding, pangenesis (Hippocrates), blending and acquired traits (Aristotle), preformation vs epigenesis.',

@@ -74,7 +74,7 @@ export const medgenBacterial: Hb1Lesson = {
       blocks: [
         { k: 'ul', items: [
           'Discovered by <b>Frederick Twort (1915)</b> in staphylococci; named “bacteriophage” (bacteria-eater) and established as viruses by <b>Félix d’Hérelle (1917)</b>.',
-          'A tailed phage has a protein <b>capsid (head)</b> and a <b>tail</b> with <b>tail fibres</b> that attach (<b>adsorption</b>) to receptors: <b>LPS, teichoic acid, outer-membrane proteins, flagella or pili</b> (all of these). The tail contracts and <b>injects</b> the genome; the empty capsid stays outside.',
+          '<mark>A tailed phage has a protein <b>capsid (head)</b> and a <b>tail</b> with <b>tail fibres</b> that attach (<b>adsorption</b>) to receptors: <b>LPS, teichoic acid, outer-membrane proteins, flagella or pili</b> (all of these).</mark> The tail contracts and <b>injects</b> the genome; the empty capsid stays outside.',
           'Genomes can be <b>dsDNA</b> (λ, T4, T7), <b>ssDNA</b> (ΦX174, M13), <b>dsRNA</b> (Φ6) or <b>ssRNA</b> (MS2, R17, f2, Qβ).',
           'Phages have no <b>peptidoglycan</b> (that is bacterial). T-even phages (T2, T4, T6) use <b>5-hydroxymethylcytosine</b> instead of cytosine, protecting them from host restriction enzymes.',
         ] },

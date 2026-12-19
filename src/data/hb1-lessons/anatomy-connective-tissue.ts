@@ -70,7 +70,7 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
           { c: ['<b>Resident (fixed)</b>', 'Relatively stable, little movement, permanent', '<b>Fibroblasts and myofibroblasts</b>, fixed macrophages, <b>adipocytes</b>, <b>mast cells</b>, adult stem cells'] },
           { c: ['<b>Wandering (transient)</b>', 'Migrate from the blood in response to stimuli', '<b>Lymphocytes</b>, <b>plasma cells</b>, granulocytes (neutrophils, eosinophils, basophils), some macrophages, monocytes'] },
         ] },
-        { k: 'box', title: 'The suffix rule', tone: 'formula', blocks: [{ k: 'p', x: '<b>-blast</b> = immature, <b>creates</b> matrix (fibroblast, chondroblast, osteoblast). <b>-cyte</b> = mature, <b>maintains</b> matrix (chondrocyte, osteocyte). <b>-clast</b> = <b>breaks down</b> matrix for remodelling (osteoclast, chondroclast).' }] },
+        { k: 'box', title: 'The suffix rule', tone: 'formula', blocks: [{ k: 'p', x: '<mark><b>-blast</b> = immature, <b>creates</b> matrix (fibroblast, chondroblast, osteoblast).</mark> <b>-cyte</b> = mature, <b>maintains</b> matrix (chondrocyte, osteocyte). <b>-clast</b> = <b>breaks down</b> matrix for remodelling (osteoclast, chondroclast).' }] },
         { k: 'table', head: ['Cell', 'Origin and features', 'Function'], rows: [
           { c: ['<b>Fibroblast</b>', '<b>Most abundant</b> CT cell; divides only during <b>wound healing</b>; can become fat cells, chondrocytes or osteoblasts', '<b>Secretes the ECM</b>. Contractile fibroblasts are <b>myofibroblasts</b> (wound contraction)'] },
           { c: ['<b>Plasma cell</b>', 'Small; develops from a <b>B lymphocyte</b>', 'Secretes <b>antibodies</b>'] },
@@ -98,7 +98,7 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
           { title: 'Mesenchyme', blocks: [{ k: 'p', x: 'The embryonic tissue from which <b>all connective tissues</b> come. Stellate or spindle-shaped cells in a <b>semifluid</b> ground substance with sparse fine reticular fibres; in the embryo and fetus.' }] },
           { title: 'Mucous (Wharton’s jelly)', blocks: [{ k: 'p', x: 'Large scattered stellate fibroblasts in a <b>viscous, jelly-like</b> ground substance: the <b>umbilical cord</b>. It contains <b>mesenchymal stem cells</b> that can become osteocytes, chondrocytes, adipocytes and neural-like cells.' }] },
         ] },
-        { k: 'box', title: 'The 80/20 rule', tone: 'formula', blocks: [{ k: 'p', x: '<b>Loose</b>: cells + ground substance (about <b>80%</b>) are more than fibres (20%). <b>Dense</b>: fibres (about <b>80%</b>) are more than cells + ground substance (20%).' }] },
+        { k: 'box', title: 'The 80/20 rule', tone: 'formula', blocks: [{ k: 'p', x: '<mark><b>Loose</b>: cells + ground substance (about <b>80%</b>) are more than fibres (20%).</mark> <b>Dense</b>: fibres (about <b>80%</b>) are more than cells + ground substance (20%).' }] },
         { k: 'table', head: ['Tissue', 'Description', 'Locations', 'Function'], rows: [
           { c: ['<b>Areolar (loose)</b>', 'Most widely distributed; much ground substance, many fibroblasts, few fibres (mainly collagen)', '<b>Lamina propria</b> under epithelia; around small nerves, vessels and muscle fibres; packaging round organs; hypodermis', 'Site of <b>inflammatory and immune reactions</b>'] },
           { c: ['<b>Adipose</b>', 'Adipocytes specialised for fat storage', 'White (yellow): adults, most abundant. Brown: <b>infants</b>; small amounts in adults (axillae, neck, near the kidneys)', 'White makes hormones (<b>leptin, adiponectin, resistin</b>, retinol-binding protein-4); brown <b>generates heat</b>'] },
@@ -261,7 +261,7 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
       title: 'Blood: a fluid connective tissue',
       kicker: 'Cells in a liquid matrix',
       blocks: [
-        { k: 'p', x: 'Blood circulates in the cardiovascular system and delivers nutrients, O<sub>2</sub>, hormones and immune cells, removes waste and CO<sub>2</sub>, and maintains homeostasis. As a connective tissue its <b>cells</b> are erythrocytes, leukocytes and platelets; its <b>matrix</b> is plasma, with <b>fibrinogen</b> as a “potential fibre” (it becomes fibrin in clotting) and water and proteins (albumin, globulins) as ground substance. <b>Serum = plasma minus clotting factors</b>.' },
+        { k: 'p', x: 'Blood circulates in the cardiovascular system and delivers nutrients, O<sub>2</sub>, hormones and immune cells, removes waste and CO<sub>2</sub>, and maintains homeostasis. As a connective tissue its <b>cells</b> are erythrocytes, leukocytes and platelets; its <b>matrix</b> is plasma, with <b>fibrinogen</b> as a “potential fibre” (it becomes fibrin in clotting) and water and proteins (albumin, globulins) as ground substance. <mark><b>Serum = plasma minus clotting factors</b>.</mark>' },
         { k: 'table', head: ['Feature', 'Value'], rows: [
           { c: ['Cells : plasma', 'About <b>45% : 55%</b>; leukocytes + platelets only about <b>1%</b>'] },
           { c: ['Erythrocyte', 'Commonest cell; <b>anucleate</b>, no organelles; biconcave, <b>7.8 µm</b> across, 2.6 µm at the rim, 0.8 µm centre; surface area 140 µm<sup>2</sup>; one-third of its mass is haemoglobin'] },

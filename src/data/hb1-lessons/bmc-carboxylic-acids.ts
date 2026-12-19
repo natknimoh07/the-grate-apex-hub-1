@@ -41,7 +41,7 @@ export const bmcCarboxylicAcids: Hb1Lesson = {
         ] },
         { k: 'ul', items: [
           '<b>IUPAC:</b> the longest chain containing the carboxyl group; drop the alkane’s -e and add <b>-oic acid</b>. The carboxyl carbon is <b>C1</b>: 2-methylpropanoic acid, 2-bromobutanoic acid, trans-3-phenyl-2-propenoic acid (cinnamic acid). In common names, positions are Greek letters.',
-          'Rings: <b>cycloalkanecarboxylic acids</b> (2-isopropylcyclopentanecarboxylic acid); aromatic acids are <b>benzoic acids</b> (o-hydroxybenzoic acid is salicylic acid; o-, m- and p-toluic acids).',
+          '<mark>Rings: <b>cycloalkanecarboxylic acids</b> (2-isopropylcyclopentanecarboxylic acid); aromatic acids are <b>benzoic acids</b> (o-hydroxybenzoic acid is salicylic acid; o-, m- and p-toluic acids).</mark>',
           'Two carboxyl groups: <b>-dioic acid</b>. Common names: oxalic, malonic, succinic, glutaric, adipic, pimelic acids (2 to 7 carbons).',
           'Salts: cation name + acid name with -ic acid changed to <b>-ate</b>: sodium acetate (ethanoate), ammonium butyrate, magnesium propionate.',
         ] },

@@ -57,7 +57,7 @@ export const biolchemLipids: Hb1Lesson = {
         ] },
         { k: 'box', title: 'Why fat is the best store', tone: 'formula', blocks: [{ k: 'ul', items: [
           'Highly reduced carbon: <b>~38 kJ/g</b>, against <b>~17 kJ/g</b> for carbohydrate and protein.',
-          '<b>Hydrophobic</b>, so stored <b>without water</b>; glycogen and proteins are heavily hydrated.',
+          '<mark><b>Hydrophobic</b>, so stored <b>without water</b>; glycogen and proteins are heavily hydrated.</mark>',
           'Good <b>insulation</b> (whales and Arctic mammals use body fat for both warmth and energy).',
         ] }] },
       ],
@@ -85,7 +85,7 @@ export const biolchemLipids: Hb1Lesson = {
           'They help determine <b>tissue specificity</b>, cell–cell recognition and immunity; gangliosides in <b>nerve endings</b> aid impulse transmission.',
           'Missing degradation enzymes cause storage diseases: <b>ganglioside GM2</b> builds up in <b>Tay–Sachs disease</b> (cherry-red spot on the retina, blindness, wasting, death in childhood).',
         ] },
-        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'One slide says “gangliosides are formed when sulphate is esterified at the 3-position of galactose to make a sulphatide”. That describes a <b>sulphatide</b> (a sulphated cerebroside). Gangliosides are defined by <b>sialic acid</b>, not sulphate.' }] },
+        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'One slide says “gangliosides are formed when sulphate is esterified at the 3-position of galactose to make a sulphatide”. That describes a <b>sulphatide</b> (a sulphated cerebroside). <mark>Gangliosides are defined by <b>sialic acid</b>, not sulphate.</mark>' }] },
       ],
     },
     {
@@ -130,7 +130,7 @@ export const biolchemLipids: Hb1Lesson = {
           { c: ['<b>Oxidative</b>', '<b>O<sub>2</sub></b> attacks <b>double bonds</b> of unsaturated fats by free radicals, releasing volatile <b>aldehydes and ketones</b>', '<b>Exclude oxygen</b>, add <b>antioxidants</b>'] },
           { c: ['<b>Microbial</b>', 'Microbial <b>lipases</b> break down fat', '<b>Sterilisation</b>, antimicrobials'] },
         ] },
-        { k: 'p', x: 'Rancidity gives bad odours and flavours (desirable in some cheeses; “warmed-over flavour” in processed meat). Reduce it with <b>antioxidants</b>: natural (<b>polyphenols/flavonoids, vitamin C, vitamin E</b>) or synthetic (<b>BHA, BHT</b>, propyl gallate, ethoxyquin); storage in a <b>cool, dark</b> place with little oxygen (heat and light speed oxidation); antimicrobials.' },
+        { k: 'p', x: '<mark>Rancidity gives bad odours and flavours (desirable in some cheeses; “warmed-over flavour” in processed meat).</mark> Reduce it with <b>antioxidants</b>: natural (<b>polyphenols/flavonoids, vitamin C, vitamin E</b>) or synthetic (<b>BHA, BHT</b>, propyl gallate, ethoxyquin); storage in a <b>cool, dark</b> place with little oxygen (heat and light speed oxidation); antimicrobials.' },
         { k: 'table', head: ['Parameter', 'Definition', 'Tells you'], rows: [
           { c: ['<b>Acid number</b>', 'mg KOH to neutralise the free fatty acids in <b>1 g</b> of fat', 'Extent of <b>rancidity</b>'] },
           { c: ['<b>Iodine number</b>', 'g of iodine absorbed by <b>100 g</b> of fat (adds across double bonds)', 'Degree of <b>unsaturation</b>'] },

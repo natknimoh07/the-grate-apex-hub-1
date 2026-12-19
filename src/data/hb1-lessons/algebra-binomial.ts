@@ -67,7 +67,7 @@ export const algebraBinomial: Hb1Lesson = {
             'A particular biologist cannot serve: ⁹C₄ × ⁷C₃ = 126 × 35 = <b>4410</b>.',
             'A particular pharmacist and a particular biologist must serve: ⁸C₃ × ⁷C₂ = 56 × 21 = <b>1176</b>.',
           ] },
-          { k: 'p', x: 'Answering 8 of 13 questions: no restriction ¹³C₈ = <b>1287</b>; the first 2 compulsory: ¹¹C₆ = <b>462</b>; at least 3 of the first 4: ⁴C₃ × ⁹C₅ + ⁴C₄ × ⁹C₄ = 4(126) + 126 = <b>630</b>.' },
+          { k: 'p', x: '<mark>Answering 8 of 13 questions: no restriction ¹³C₈ = <b>1287</b>; the first 2 compulsory: ¹¹C₆ = <b>462</b>; at least 3 of the first 4: ⁴C₃ × ⁹C₅ + ⁴C₄ × ⁹C₄ = 4(126) + 126 = <b>630</b>.</mark>' },
         ] },
         { k: 'box', title: 'Permutation or combination?', tone: 'recall', blocks: [{ k: 'p', x: 'Ask: does swapping two chosen items give a <b>new</b> outcome? Yes (codes, seats, words, officers) → permutation. No (committees, teams, hands of cards, sets of questions) → combination. Probability with selections: favourable ways ÷ total ways, e.g. 2 men and 2 women from 6 men and 5 women: ⁶C₂ × ⁵C₂ / ¹¹C₄ = 150/330 = 5/11.' }] },
       ],
@@ -83,7 +83,7 @@ export const algebraBinomial: Hb1Lesson = {
           'The <b>(k + 1)th term</b> is T<sub>k+1</sub> = ⁿCₖ aⁿ⁻ᵏ bᵏ: the 4th term uses k = 3.',
           'The coefficients are the rows of <b>Pascal’s triangle</b>: n = 5 gives 1, 5, 10, 10, 5, 1.',
         ] }] },
-        { k: 'step', n: '5', title: 'Slide example: (x + 2y)⁵', blocks: [{ k: 'p', x: '= x⁵ + 5x⁴(2y) + 10x³(2y)² + 10x²(2y)³ + 5x(2y)⁴ + (2y)⁵ = <b>x⁵ + 10x⁴y + 40x³y² + 80x²y³ + 80xy⁴ + 32y⁵</b>.' }] },
+        { k: 'step', n: '5', title: 'Slide example: (x + 2y)⁵', blocks: [{ k: 'p', x: '<mark>= x⁵ + 5x⁴(2y) + 10x³(2y)² + 10x²(2y)³ + 5x(2y)⁴ + (2y)⁵ = <b>x⁵ + 10x⁴y + 40x³y² + 80x²y³ + 80xy⁴ + 32y⁵</b>.</mark>' }] },
         { k: 'step', n: '6', title: 'Trial exercise 3, worked', blocks: [{ k: 'ul', items: [
           '(x − 2y)⁵: as above with signs alternating: <b>x⁵ − 10x⁴y + 40x³y² − 80x²y³ + 80xy⁴ − 32y⁵</b>.',
           '(2x − t)⁶ = <b>64x⁶ − 192x⁵t + 240x⁴t² − 160x³t³ + 60x²t⁴ − 12xt⁵ + t⁶</b>.',
@@ -112,7 +112,7 @@ export const algebraBinomial: Hb1Lesson = {
       blocks: [
         { k: 'box', title: 'For any rational n and −1 &lt; x &lt; 1', tone: 'formula', blocks: [{ k: 'ul', items: [
           '(1 + x)ⁿ = 1 + nx + n(n − 1)x²/2! + n(n − 1)(n − 2)x³/3! + … (an infinite series unless n is a positive integer).',
-          'The first term must be <b>1</b>: write (a + x)ⁿ as <b>aⁿ(1 + x/a)ⁿ</b> first, valid for |x/a| &lt; 1.',
+          '<mark>The first term must be <b>1</b>: write (a + x)ⁿ as <b>aⁿ(1 + x/a)ⁿ</b> first, valid for |x/a| &lt; 1.</mark>',
         ] }] },
         { k: 'step', n: '8', title: 'Worked', blocks: [{ k: 'ul', items: [
           '(1 − x/2)¹⁰: 1 + 10(−x/2) + 45(x²/4) + … = <b>1 − 5x + (45/4)x² + …</b>.',

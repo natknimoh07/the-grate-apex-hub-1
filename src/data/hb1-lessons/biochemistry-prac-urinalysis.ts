@@ -40,7 +40,7 @@ export const biochemistryPracUrinalysis: Hb1Lesson = {
       kicker: 'Volume, colour, clarity, odour',
       blocks: [
         { k: 'table', head: ['Volume', 'Definition', 'Causes'], rows: [
-          { c: ['<b>Normal</b>', '<b>800–2000 mL</b> in 24 hours (with about 2 L intake); proportional to water intake', '—'] },
+          { c: ['<b>Normal</b>', '<mark><b>800–2000 mL</b> in 24 hours (with about 2 L intake); proportional to water intake</mark>', '—'] },
           { c: ['<b>Polyuria</b>', 'Consistently <b>more than 3000 mL</b> per 24 hours', 'Diabetes mellitus, diabetes insipidus'] },
           { c: ['<b>Oliguria</b>', 'Consistently <b>less than 400 mL</b> per 24 hours', 'Dehydration, fasting, heart conditions'] },
           { c: ['<b>Anuria</b>', '<b>Less than 100 mL</b> per 24 hours', 'Extreme dehydration, severe shock, kidney stones'] },

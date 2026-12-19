@@ -43,7 +43,7 @@ export const bmcAlkenes: Hb1Lesson = {
           'Replace the alkane’s <b>-ane</b> with <b>-ene</b>, numbering so the double bond gets the lowest locant: ethene, propene, 2-methyl-2-pentene, cyclohexene.',
           'Several double bonds: <b>-diene, -triene</b> — 1,3-butadiene, 2-methyl-1,3-butadiene, 1,3,5-hexatriene.',
           'With a higher-priority group, the -ene stays in the name: 2-butenoic acid, 3-buten-1-ol.',
-          'Trivial alkenyl group names: <b>methylene</b> (CH<sub>2</sub>=), <b>vinyl</b> (CH<sub>2</sub>=CH–, as in vinyl chloride), <b>allyl</b> (CH<sub>2</sub>=CHCH<sub>2</sub>–, as in allyl bromide).',
+          '<mark>Trivial alkenyl group names: <b>methylene</b> (CH<sub>2</sub>=), <b>vinyl</b> (CH<sub>2</sub>=CH–, as in vinyl chloride), <b>allyl</b> (CH<sub>2</sub>=CHCH<sub>2</sub>–, as in allyl bromide).</mark>',
         ] },
       ],
     },
@@ -134,7 +134,7 @@ export const bmcAlkynes: Hb1Lesson = {
       kicker: 'Nomenclature',
       blocks: [
         { k: 'ul', items: [
-          '<b>IUPAC:</b> the parent is the longest chain <b>containing the triple bond</b>; drop -ane, add <b>-yne</b>, with a locant: CH<sub>3</sub>CH<sub>2</sub>C≡CCH<sub>3</sub> is <b>2-pentyne</b>; HC≡CCH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> is 3-methyl-1-pentyne.',
+          '<mark><b>IUPAC:</b> the parent is the longest chain <b>containing the triple bond</b>; drop -ane, add <b>-yne</b>, with a locant: CH<sub>3</sub>CH<sub>2</sub>C≡CCH<sub>3</sub> is <b>2-pentyne</b>; HC≡CCH(CH<sub>3</sub>)CH<sub>2</sub>CH<sub>3</sub> is 3-methyl-1-pentyne.</mark>',
           '<b>Common names:</b> “alkylacetylene” — 2-pentyne is ethylmethylacetylene; propyne is methylacetylene; phenylethyne is phenylacetylene.',
           '<b>Terminal</b> alkynes have the triple bond at the end of the chain (1-butyne, ethylacetylene); internal ones do not.',
         ] },
@@ -154,7 +154,7 @@ export const bmcAlkynes: Hb1Lesson = {
       title: 'Making alkynes',
       kicker: 'Synthesis',
       blocks: [
-        { k: 'step', n: '1', title: 'Double dehydrohalogenation of a vicinal dihalide', blocks: [{ k: 'p', x: 'An alkene plus X<sub>2</sub> gives a vicinal dihalide; KOH, then NaNH<sub>2</sub> (or 2 KOH with heat), removes two HX to give the alkyne: CH<sub>3</sub>CH=CH<sub>2</sub> → CH<sub>3</sub>CHBrCH<sub>2</sub>Br → CH<sub>3</sub>C≡CH.' }] },
+        { k: 'step', n: '1', title: 'Double dehydrohalogenation of a vicinal dihalide', blocks: [{ k: 'p', x: '<mark>An alkene plus X<sub>2</sub> gives a vicinal dihalide; KOH, then NaNH<sub>2</sub> (or 2 KOH with heat), removes two HX to give the alkyne: CH<sub>3</sub>CH=CH<sub>2</sub> → CH<sub>3</sub>CHBrCH<sub>2</sub>Br → CH<sub>3</sub>C≡CH.</mark>' }] },
         { k: 'step', n: '2', title: 'Coupling a metal acetylide with a primary or methyl halide', blocks: [{ k: 'p', x: 'An S<sub>N</sub>2 reaction: CH<sub>3</sub>C≡C<sup>−</sup>Li<sup>+</sup> + CH<sub>3</sub>CH<sub>2</sub>Br → CH<sub>3</sub>C≡CCH<sub>2</sub>CH<sub>3</sub>. The halide <b>must be 1° or methyl</b>: with a tertiary halide the acetylide acts as a base and <b>E2 elimination</b> wins.' }] },
       ],
     },
@@ -174,7 +174,7 @@ export const bmcAlkynes: Hb1Lesson = {
           { c: ['<b>AgNO<sub>3</sub></b> (terminal only)', 'A silver acetylide <b>precipitate</b> — a test for terminal alkynes'] },
           { c: ['Hot KMnO<sub>4</sub>, or O<sub>3</sub> then Zn/H<sub>2</sub>O', 'Cleavage to carboxylic acids (a terminal ≡CH gives CO<sub>2</sub>)'] },
         ] },
-        { k: 'p', x: 'Few alkynes occur in nature: <b>capillin</b> (fungicidal), <b>ichthyothereol</b> (a convulsant used on Amazonian poison arrows), and the <b>enediynes</b> — nine- or ten-membered rings with two triple bonds separated by a double bond — with powerful antibiotic and anticancer activity (e.g. esperamicin); some are in clinical trials. Alkyne-containing drugs are synthetic.', lede: 1 },
+        { k: 'p', x: 'Few alkynes occur in nature: <b>capillin</b> (fungicidal), <b>ichthyothereol</b> (a convulsant used on Amazonian poison arrows), and the <b>enediynes</b> — nine- or ten-membered rings with two triple bonds separated by a double bond — with powerful antibiotic and anticancer activity (e.g. esperamicin); some are in clinical trials. <mark>Alkyne-containing drugs are synthetic.</mark>', lede: 1 },
       ],
     },
   ],

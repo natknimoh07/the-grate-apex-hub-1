@@ -57,7 +57,7 @@ export const compappPptShow: Hb1Lesson = {
       title: 'Animations',
       kicker: 'Movement on the slide',
       blocks: [
-        { k: 'p', x: 'An <b>animation</b> is movement of <b>text or an object</b> (clip art, shape, picture) <b>on a slide</b>. Used sparingly it draws attention to one point at a time or makes a busy slide easier to follow; too much distracts.' },
+        { k: 'p', x: '<mark>An <b>animation</b> is movement of <b>text or an object</b> (clip art, shape, picture) <b>on a slide</b>.</mark> Used sparingly it draws attention to one point at a time or makes a busy slide easier to follow; too much distracts.' },
         { k: 'table', head: ['Category', 'What the object does', 'Example'], rows: [
           { c: ['<b>Entrance</b>', 'Appears on the slide', 'Fade, Fly In, Appear'] },
           { c: ['<b>Emphasis</b>', 'Draws attention while already there', 'Pulse, Grow/Shrink, Spin'] },
@@ -86,7 +86,7 @@ export const compappPptShow: Hb1Lesson = {
         ] },
         { k: 'p', x: 'A small <b>star (Play Animations) icon</b> appears beside any slide with a transition or animation, in the Slides tab and Slide Sorter view; click it to preview.' },
         { k: 'p', x: 'By default a slide advances <b>on a mouse click</b> (or Enter). For an unattended show, such as a trade-fair booth, set timings: in <b>Slide Sorter</b> view select a slide → Transitions → <b>Advance Slide</b> → tick <b>After</b> (Automatically After) and enter the time → repeat for other slides. For the same transition and timing everywhere, set one slide and click <b>Apply To All</b>.' },
-        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The slides say the advance setting is on the <b>Animations</b> tab; that was PowerPoint 2007. From 2010 on it is in the <b>Timing</b> group of the <b>Transitions</b> tab, as the timing steps on the next slide say. The deck also says there are four views but lists three; the fourth is Reading View (or Notes Page).' }] },
+        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: '<mark>The slides say the advance setting is on the <b>Animations</b> tab; that was PowerPoint 2007.</mark> From 2010 on it is in the <b>Timing</b> group of the <b>Transitions</b> tab, as the timing steps on the next slide say. The deck also says there are four views but lists three; the fourth is Reading View (or Notes Page).' }] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Normal (edit), Slide Sorter (thumbnails, reorder, check), Slide Show (audience view; Esc ends).',
           'Print: printer, settings, range (All, Selection, Current, Custom), slides/handouts/notes/outline, colour, copies.',

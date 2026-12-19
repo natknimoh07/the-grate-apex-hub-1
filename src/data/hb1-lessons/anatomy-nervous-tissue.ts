@@ -113,7 +113,7 @@ export const anatomyNervousTissue: Hb1Lesson = {
       kicker: 'By the number of processes, and by direction',
       blocks: [
         { k: 'table', head: ['Structural class', 'Processes', 'Where', 'Notes'], rows: [
-          { c: ['<b>Multipolar</b>', 'Many dendrites, one axon', 'CNS; motor neurons and interneurons', '<b>Most abundant, about 99%</b>'] },
+          { c: ['<b>Multipolar</b>', 'Many dendrites, one axon', 'CNS; motor neurons and interneurons', '<b><mark>Most abundant, about 99%</mark></b>'] },
           { c: ['<b>Bipolar</b>', 'One dendrite, one axon', 'Special sense organs: <b>inner ear, olfactory epithelium, retina</b>', '<b>Rare</b>; mostly sensory'] },
           { c: ['<b>Unipolar (pseudounipolar)</b>', 'One process splitting into a <b>central</b> (to the CNS) and a <b>peripheral</b> (to the receptors) branch', 'Cell bodies in <b>spinal and cranial nerve ganglia</b>', 'Start as bipolar in development; the <b>sensory neurons of the PNS</b>'] },
         ] },
@@ -143,7 +143,7 @@ export const anatomyNervousTissue: Hb1Lesson = {
         ] },
         ostx('1209-glial-cells-of-the-cns-02.jpg', 825, 637, 'The glial cells of the CNS: astrocytes, oligodendrocytes, microglia and ependymal cells.', 'Astrocyte feet on the capillary; oligodendrocyte processes on several axons.'),
         ostx('1210-glial-cells-of-the-pns.jpg', 790, 494, 'The glial cells of the PNS: satellite cells and Schwann cells.', 'One Schwann cell per segment of one axon.'),
-        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'Microglia make up roughly a tenth of CNS glia, so calling them “least abundant” is debatable; and current evidence is that they come from <b>yolk-sac precursors</b> in the embryo rather than from blood monocytes. Both statements are the slide’s; quote them in the exam.' }] },
+        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: '<mark>Microglia make up roughly a tenth of CNS glia, so calling them “least abundant” is debatable; and current evidence is that they come from <b>yolk-sac precursors</b> in the embryo rather than from blood monocytes.</mark> Both statements are the slide’s; quote them in the exam.' }] },
       ],
     },
     {

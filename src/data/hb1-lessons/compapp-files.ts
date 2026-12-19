@@ -79,7 +79,7 @@ export const compappFiles: Hb1Lesson = {
       title: 'Consolidating data',
       kicker: 'One master sheet from many',
       blocks: [
-        { k: 'p', x: '<b>Consolidation</b> combines data from several sheets (or workbooks) on a master sheet that is easy to update: e.g. January, February and March sales by five salespersons of Batik, Kente and Dumas, totalled for the quarter.' },
+        { k: 'p', x: '<mark><b>Consolidation</b> combines data from several sheets (or workbooks) on a master sheet that is easy to update: e.g. January, February and March sales by five salespersons of Batik, Kente and Dumas, totalled for the quarter.</mark>' },
         { k: 'step', n: '1', title: 'Step by step', blocks: [{ k: 'ul', ol: 1, items: [
           'Select the destination (e.g. A1 on the master sheet).',
           '<b>Data → Data Tools → Consolidate</b>.',

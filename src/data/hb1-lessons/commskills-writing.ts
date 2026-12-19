@@ -111,7 +111,7 @@ export const commskillsWriting: Hb1Lesson = {
       title: 'Spelling rules (Lecture 4)',
       kicker: 'Why English words are spelt as they are',
       blocks: [
-        { k: 'p', x: 'Spelling is combining letters of the alphabet to form a written word. Errors in it are <b>misspellings</b>.' },
+        { k: 'p', x: '<mark>Spelling is combining letters of the alphabet to form a written word.</mark> Errors in it are <b>misspellings</b>.' },
         { k: 'table', head: ['Rule', 'Examples', 'Exceptions'], rows: [
           { c: ['<b>Silent letters</b> are written but not said; some letter groups stand for another sound', 'knife, listen; tough (f), stomach (k)', '—'] },
           { c: ['Break long words into <b>syllables</b> (units of speech sound)', 'wa-ter, ex-tra-or-di-na-ry', '—'] },

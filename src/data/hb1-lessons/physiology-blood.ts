@@ -218,7 +218,7 @@ export const physiologyBlood: Hb1Lesson = {
           '<b>Tissue factor pathway inhibitor (TFPI)</b> inhibits the extrinsic pathway.',
           '<b>Thrombomodulin</b>, made by endothelial cells (except in the brain’s microcirculation), binds thrombin and activates <b>protein C</b>, a natural anticoagulant that inactivates factors V and VIII and also <b>inactivates the inhibitors of tissue plasminogen activator</b>, so it promotes fibrinolysis.',
           '<b>Prostacyclin</b> keeps platelets off healthy lining.',
-          '<b>Fibrinolysis</b>: <b>plasmin (fibrinolysin)</b> dissolves fibrin into <b>fibrin degradation products</b> once the vessel has healed.',
+          '<mark><b>Fibrinolysis</b>: <b>plasmin (fibrinolysin)</b> dissolves fibrin into <b>fibrin degradation products</b> once the vessel has healed.</mark>',
         ] },
         { k: 'table', head: ['Drug', 'Action'], rows: [
           { c: ['<b>Aspirin</b>', 'Reduces <b>thromboxane A<sub>2</sub></b> formation → less platelet aggregation'] },

@@ -56,7 +56,7 @@ export const algebraLogs: Hb1Lesson = {
           { c: ['7', 'aᵐ aⁿ = a<sup>m+n</sup>', '8² × 8⁵ = 8⁷'] },
           { c: ['8', 'aᵐ / aⁿ = a<sup>m−n</sup>', '8⁹ / 8⁵ = 8⁴'] },
         ] },
-        { k: 'p', x: 'Also a⁰ = 1 (a ≠ 0) and a<sup>1/n</sup> = ⁿ√a. Combined: 27<sup>−2/3</sup> = 1/(∛27)² = 1/9; (4²)³ ÷ 4⁴ = 4² = 16; (y<sup>−1/5</sup> · y<sup>1/2</sup>) / y<sup>2/5</sup> = y<sup>−1/5 + 1/2 − 2/5</sup> = y<sup>−1/10</sup>. Note √(x² + 25) does <b>not</b> simplify to x + 5.' },
+        { k: 'p', x: 'Also a⁰ = 1 (a ≠ 0) and a<sup>1/n</sup> = ⁿ√a. <mark>Combined: 27<sup>−2/3</sup> = 1/(∛27)² = 1/9; (4²)³ ÷ 4⁴ = 4² = 16; (y<sup>−1/5</sup> · y<sup>1/2</sup>) / y<sup>2/5</sup> = y<sup>−1/5 + 1/2 − 2/5</sup> = y<sup>−1/10</sup>.</mark> Note √(x² + 25) does <b>not</b> simplify to x + 5.' },
       ],
     },
     {

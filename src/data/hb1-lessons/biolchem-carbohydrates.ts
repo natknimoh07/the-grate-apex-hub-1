@@ -129,7 +129,7 @@ export const biolchemCarbohydrates: Hb1Lesson = {
           'Cₓ(H₂O)ᵧ; 4 kcal/g; mono (1), oligo (2–10), poly (>10).',
           'Aldose/ketose; triose…hexose; -ulose for ketoses; rings: hemiacetal/hemiketal, α/β anomers.',
           'Glucose 3.9–5.5 mmol/L; fructose sweetest ketose; galactosaemia; deoxyribose lacks C-2 O.',
-          'Maltose α1→4, lactose β1→4, sucrose α1→β2 (non-reducing), cellobiose β1→4, isomaltose α1→6.',
+          '<mark>Maltose α1→4, lactose β1→4, sucrose α1→β2 (non-reducing), cellobiose β1→4, isomaltose α1→6.</mark>',
           'Starch (amylose + amylopectin), glycogen (more branched), cellulose β1→4 (indigestible), chitin.',
           'Molisch all; Bial pentose (green); Seliwanoff ketose (cherry red); Benedict/Fehling reducing; Barfoed mono; iodine starch.',
         ] }] },

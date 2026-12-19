@@ -72,7 +72,7 @@ export const cellstructTechniques: Hb1Lesson = {
       kicker: 'TEM and SEM',
       blocks: [
         { k: 'p', x: 'Matter has a <b>wave–particle dual nature</b>, so moving electrons behave as waves whose wavelength shrinks as their speed (accelerating voltage V) rises:' },
-        { k: 'box', title: 'λ = √(1.5/V) nm', tone: 'formula', blocks: [{ k: 'p', x: 'At <b>60 kV</b>, λ ≈ <b>0.005 nm</b>, about 100 000 times shorter than green light. In theory this gives enormous resolution, but in practice it is limited by <b>poor specimen contrast</b> and the <b>imperfect electromagnetic lenses</b> (and by specimen preparation). Real instruments resolve about <b>0.2–0.3 nm</b>.' }] },
+        { k: 'box', title: 'λ = √(1.5/V) nm', tone: 'formula', blocks: [{ k: 'p', x: '<mark>At <b>60 kV</b>, λ ≈ <b>0.005 nm</b>, about 100 000 times shorter than green light.</mark> In theory this gives enormous resolution, but in practice it is limited by <b>poor specimen contrast</b> and the <b>imperfect electromagnetic lenses</b> (and by specimen preparation). Real instruments resolve about <b>0.2–0.3 nm</b>.' }] },
         ostxMicro('m02-03-temvslight.jpg', 802, 678, 'A TEM (left) focuses an electron beam with electromagnets, much as a light microscope (right) focuses light with glass lenses.', 'Same plan: source, condenser, specimen, objective, projector; but magnets, a vacuum and a screen.'),
         { k: 'h', x: 'Transmission electron microscope (TEM)', l: 3 },
         { k: 'ul', items: [
@@ -105,7 +105,7 @@ export const cellstructTechniques: Hb1Lesson = {
       kicker: 'Fix, embed, section, stain',
       blocks: [
         { k: 'step', n: '1', title: 'Fixation', blocks: [
-          { k: 'p', x: 'Rapid <b>killing and preservation</b> of tissue, “the fundamental basis of all histological work”: it prevents <b>autolysis</b> and bacterial or fungal attack, and toughens the tissue for later steps.' },
+          { k: 'p', x: '<mark>Rapid <b>killing and preservation</b> of tissue, “the fundamental basis of all histological work”: it prevents <b>autolysis</b> and bacterial or fungal attack, and toughens the tissue for later steps.</mark>' },
           { k: 'ul', items: [
             '<b>Physical</b>: plunge into <b>liquid nitrogen (−196 °C)</b>, freezing so fast that no damaging <b>ice crystals</b> form; this preserves structure and <b>enzyme activity</b>. But frozen tissue is fixed only while frozen; warmed, it autolyses, so permanent frozen sections must be chemically fixed too.',
             '<b>Chemical</b>: chemicals that stabilise <b>proteins and lipids</b>. Light microscopy: acetic acid, alcohol, acetone, mercuric chloride, chromic acid, <b>formaldehyde</b>. Electron microscopy (no obscuring precipitates): <b>formaldehyde and glutaraldehyde</b> (fix proteins), <b>osmium tetroxide and potassium permanganate</b> (fix lipids).',

@@ -57,7 +57,7 @@ export const compappFunctions: Hb1Lesson = {
       title: 'Date and time functions',
       kicker: 'Dates are serial numbers',
       blocks: [
-        { k: 'p', x: 'January 1, 1900 is serial number 1, January 2 is 2, February 1 is 32. A date-formatted cell displays a date but stores the serial number.' },
+        { k: 'p', x: '<mark>January 1, 1900 is serial number 1, January 2 is 2, February 1 is 32.</mark> A date-formatted cell displays a date but stores the serial number.' },
         { k: 'table', head: ['Function', 'What it does'], rows: [
           { c: ['<b>NOW( )</b>', 'Serial number of the current date <b>and time</b>; no arguments; updates when the sheet is opened or recalculated. At 6:30 pm on 1 Jan 1997: <b>35431.77083</b> (35431 days; 0.77083 = 18.5/24)'] },
           { c: ['<b>TODAY( )</b>', 'Serial number of today’s date only (no time): <b>35431</b> on 1 Jan 1997'] },

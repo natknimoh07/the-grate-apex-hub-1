@@ -95,7 +95,7 @@ export const anatomyIntroduction: Hb1Lesson = {
           { k: 'p', x: 'The slide reads “Galen translates from Arabic into Latin”. Galen was a Greek physician of the <b>2nd century AD</b>, so he translated nothing in the Middle Ages: it was <b>his writings</b> that were translated from Arabic into Latin. Historians also usually date the famous permanent anatomical theatre in Padua to <b>1594</b> and the Salerno school to well before 1235 (the year is close to when dissection there was regulated). For the exam, give the slide’s dates.' },
         ] },
         { k: 'h', x: 'Cadavers, instruments and care', l: 3 },
-        { k: 'p', x: 'The lecture lists three practical topics: <b>cadavers for dissection</b> (how they are procured, treated and stored), the <b>instruments and equipment</b> used in practicals, and <b>care</b> of specimens, instruments and microscopes. In general terms: bodies are donated or legally obtained, <b>embalmed</b> (usually with a formalin-based fixative that preserves the tissue and kills microbes) and kept cool and moist; the dissection kit is scalpel, forceps, scissors, probe and retractors; specimens are kept wet and covered, and microscopes are carried with two hands and cleaned with lens tissue only. Above all, the cadaver is a person who gave their body to your education and is treated with respect.' },
+        { k: 'p', x: '<mark>The lecture lists three practical topics: <b>cadavers for dissection</b> (how they are procured, treated and stored), the <b>instruments and equipment</b> used in practicals, and <b>care</b> of specimens, instruments and microscopes.</mark> In general terms: bodies are donated or legally obtained, <b>embalmed</b> (usually with a formalin-based fixative that preserves the tissue and kills microbes) and kept cool and moist; the dissection kit is scalpel, forceps, scissors, probe and retractors; specimens are kept wet and covered, and microscopes are carried with two hands and cleaned with lens tissue only. Above all, the cadaver is a person who gave their body to your education and is treated with respect.' },
       ],
     },
     {
@@ -179,7 +179,7 @@ export const anatomyIntroduction: Hb1Lesson = {
           { c: ['<b>-tomy</b>', 'cutting into', 'gastrotomy, laparotomy'] },
           { c: ['<b>-um</b>', 'a structure or region', 'epigastrium, hypogastrium'] },
         ] },
-        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The suffix printed as “snosiste” is <b>-stenosis</b> (narrowing), as its examples show; “Gastroma” is not a standard term (a stomach tumour is usually named by type, e.g. gastric carcinoma).' }] },
+        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: '<mark>The suffix printed as “snosiste” is <b>-stenosis</b> (narrowing), as its examples show; “Gastroma” is not a standard term (a stomach tumour is usually named by type, e.g. gastric carcinoma).</mark>' }] },
         { k: 'p', x: '<b>Combining forms</b>: <b>arthr/o</b> joint (arthritis, arthroscopy, arthroplasty, arthrocentesis); <b>carcin/o</b> cancer (carcinoma, carcinogen); <b>cyst/o</b> fluid-filled sac or bladder (cystic, cystitis); <b>cyt/o</b> cell (cytology, cytonecrosis); <b>erythr/o</b> red (erythrocytosis, erythroderma); <b>thromb/o</b> clot (thrombosis, thrombocytopenia); <b>viscer/o</b> internal organ (visceral, visceromegaly).' },
         { k: 'table', head: ['Singular ending', 'Plural', 'Examples'], rows: [
           { c: ['-a', '-ae', 'vertebra → vertebrae; bursa → bursae'] },
@@ -238,7 +238,7 @@ export const anatomyIntroduction: Hb1Lesson = {
       title: 'Terms of movement',
       kicker: 'What joints do',
       blocks: [
-        { k: 'p', x: 'Movements are described in pairs of opposites, starting from the anatomical position. They are the language of the Joints and Muscles lectures, so learn them now.' },
+        { k: 'p', x: '<mark>Movements are described in pairs of opposites, starting from the anatomical position.</mark> They are the language of the Joints and Muscles lectures, so learn them now.' },
         { k: 'table', head: ['Movement', 'Definition (slides)', 'Opposite'], rows: [
           { c: ['<b>Flexion</b>', 'Bending a joint, <b>decreasing the angle</b> between two bones (the fetal position is flexion)', 'Extension'] },
           { c: ['<b>Extension</b>', 'Straightening, <b>increasing the angle</b> (the anatomical position is extension)', 'Flexion'] },
@@ -330,7 +330,7 @@ export const anatomyIntroduction: Hb1Lesson = {
           '<b>Four basic tissues</b> make up the body: <b>epithelium, connective tissue, muscle and nerve tissue</b> (Lectures 5–8).',
           'The body is organised as <b>layers enclosing cavities</b>: <b>skin</b> → <b>subcutaneous tissue (superficial fascia)</b> → <b>deep fascia</b>, which covers the deeper muscles and skeleton. The cavities contain the internal organs, the <b>viscera</b>.',
         ] },
-        { k: 'box', title: 'Anatomical variation', tone: 'gold', blocks: [{ k: 'p', x: 'Human diversity shows as <b>anatomical variation</b>; variation in external form may reflect variation in internal form (e.g. the <b>shape and position of the stomach</b>). Textbooks present the <b>most common pattern</b>, so expect real bodies, and patients, to differ.' }] },
+        { k: 'box', title: 'Anatomical variation', tone: 'gold', blocks: [{ k: 'p', x: '<mark>Human diversity shows as <b>anatomical variation</b>; variation in external form may reflect variation in internal form (e.g. the <b>shape and position of the stomach</b>).</mark> Textbooks present the <b>most common pattern</b>, so expect real bodies, and patients, to differ.' }] },
         { k: 'box', title: 'Colour coding in anatomical diagrams', tone: 'recall', blocks: [{ k: 'ul', items: ['<b>Red</b>: arteries', '<b>Blue</b>: veins', '<b>Yellow</b>: nerves', '<b>Green</b>: lymphatics', '<b>Pinkish brown</b>: muscles', '<b>Creamy yellow</b>: bone', '<b>Sky blue</b>: cartilage'] }] },
       ],
     },

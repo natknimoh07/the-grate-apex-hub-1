@@ -76,7 +76,7 @@ export const behaviouralStress: Hb1Lesson = {
           { title: 'Cognitive and behavioural', blocks: [{ k: 'p', x: 'Alcohol or drug misuse, more smoking, more use of prescribed tranquillisers, irritability and loss of temper, absenteeism, unclear thinking, memory problems and poor judgement, seeing only the negative, constant worry, being unable to relax.' }] },
           { title: 'Emotional', blocks: [{ k: 'p', x: 'Falling performance, frustration, loneliness, too much concern about health, moodiness and withdrawal, unhappiness, an urge to cry (or being unable to), nervous tics, nervous laughter, feelings of rejection and failure.' }] },
         ] },
-        { k: 'box', title: 'Beware', tone: 'trap', blocks: [{ k: 'p', x: 'Not noticing stress does not mean it is absent. Like a land mine, it can wait until it explodes as a heart attack — or cause a slow slide in health and quality of life. Unmanaged stress can end in <b>burnout</b>.' }] },
+        { k: 'box', title: 'Beware', tone: 'trap', blocks: [{ k: 'p', x: '<mark>Not noticing stress does not mean it is absent.</mark> Like a land mine, it can wait until it explodes as a heart attack — or cause a slow slide in health and quality of life. Unmanaged stress can end in <b>burnout</b>.' }] },
       ],
     },
     {
@@ -103,7 +103,7 @@ export const behaviouralStress: Hb1Lesson = {
           { c: ['<b>Accept</b> what you can’t change', 'Stop fighting the inevitable; look for the positives'] },
         ] },
         { k: 'h', x: 'At study and work', l: 3 },
-        { k: 'p', x: 'Use a planner and keep to it flexibly; make prioritised to-do lists; do the hardest work at your peak hours (your <b>bio-clock</b>); break big projects into small steps; <b>avoid procrastination</b>; and share or delegate difficult work. Never use alcohol, drugs or medication to numb stress.' },
+        { k: 'p', x: '<mark>Use a planner and keep to it flexibly; make prioritised to-do lists; do the hardest work at your peak hours (your <b>bio-clock</b>); break big projects into small steps; <b>avoid procrastination</b>; and share or delegate difficult work.</mark> Never use alcohol, drugs or medication to numb stress.' },
       ],
     },
   ],

@@ -47,7 +47,7 @@ export const medgenChromosomes: Hb1Lesson = {
           { c: ['Transcription', '<b>Active</b>', '<b>Inactive</b> (silenced)'] },
         ] },
         { k: 'cards', items: [
-          { title: 'Constitutive heterochromatin', blocks: [{ k: 'p', x: '<b>Permanently</b> condensed in all cells: centromeres, telomeres, <b>satellite DNA</b>; gene-poor and repetitive.' }] },
+          { title: 'Constitutive heterochromatin', blocks: [{ k: 'p', x: '<mark><b>Permanently</b> condensed in all cells: centromeres, telomeres, <b>satellite DNA</b>; gene-poor and repetitive.</mark>' }] },
           { title: 'Facultative heterochromatin', blocks: [{ k: 'p', x: 'Condensed in some cells or times only. Classic case: the <b>inactive X</b> in female cells (<b>Lyon hypothesis</b>, dosage compensation), so a female is functionally hemizygous for most X genes. The inactive X appears as the <b>Barr body</b>.' }] },
         ] },
         { k: 'ul', items: [

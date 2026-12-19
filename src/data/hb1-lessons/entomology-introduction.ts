@@ -95,7 +95,7 @@ export const entomologyIntroduction: Hb1Lesson = {
       title: 'Growth and metamorphosis',
       kicker: 'Complete or incomplete',
       blocks: [
-        { k: 'p', x: 'Only immature stages grow; adults do <i>not</i>. The rigid cuticle is shed periodically by <b>ecdysis (moulting)</b>, under hormones (<b>ecdysone</b>, <b>juvenile hormone</b>): moulting fluid digests the old cuticle, which splits along the ecdysial line and is shed as the <b>exuviae</b>. The insect then swallows air or water to expand the soft new cuticle before it hardens.' },
+        { k: 'p', x: 'Only immature stages grow; adults do <i>not</i>. <mark>The rigid cuticle is shed periodically by <b>ecdysis (moulting)</b>, under hormones (<b>ecdysone</b>, <b>juvenile hormone</b>): moulting fluid digests the old cuticle, which splits along the ecdysial line and is shed as the <b>exuviae</b>.</mark> The insect then swallows air or water to expand the soft new cuticle before it hardens.' },
         { k: 'table', head: ['Term', 'Meaning'], rows: [
           { c: ['<b>Instar</b>', 'Each stage between moults (most larvae have 3–4)'] },
           { c: ['<b>Stadium</b>', 'The time spent in one instar'] },
@@ -118,7 +118,7 @@ export const entomologyIntroduction: Hb1Lesson = {
       kicker: 'Open circulation and air tubes',
       blocks: [
         { k: 'table', head: ['System', 'Key features'], rows: [
-          { c: ['<b>Circulation</b>', '<b>Open</b>: the body cavity (<b>haemocoel</b>) is filled with colourless <b>haemolymph</b> (blood + lymph), which carries nutrients, hormones and wastes, holds phagocytic <b>haemocytes</b>, clots wounds and gives <b>hydraulic pressure</b> (wing expansion, eclosion). The only vessel is the <b>dorsal vessel</b>: a posterior <b>heart</b> with valved <b>ostia</b> and an anterior <b>aorta</b>'] },
+          { c: ['<b>Circulation</b>', '<mark><b>Open</b>: the body cavity (<b>haemocoel</b>) is filled with colourless <b>haemolymph</b> (blood + lymph)</mark>, which carries nutrients, hormones and wastes, holds phagocytic <b>haemocytes</b>, clots wounds and gives <b>hydraulic pressure</b> (wing expansion, eclosion). The only vessel is the <b>dorsal vessel</b>: a posterior <b>heart</b> with valved <b>ostia</b> and an anterior <b>aorta</b>'] },
           { c: ['<b>Respiration</b>', '<b>Tracheal system</b>, no haemoglobin: <b>spiracles</b> (on the thorax and abdominal segments 1–8) → <b>tracheae</b> (with spiral thickenings) → <b>tracheoles</b> that end in the cells. Spiracle valves limit water loss'] },
           { c: ['<b>Nervous</b>', 'Brain from fused head ganglia; a <b>ventral nerve cord</b>; mechanoreceptors, chemoreceptors (antennae, palps), ocelli and compound eyes, humidity and temperature receptors'] },
           { c: ['<b>Digestion</b>', '<b>Foregut</b> (pharynx, oesophagus, <b>crop</b> for storage, proventriculus); <b>midgut</b> (digestion and absorption, lined by the <b>peritrophic membrane</b>); <b>hindgut</b> (ileum, rectum; rectal papillae reabsorb up to 90% of water). Saliva of blood-feeders contains <b>anticoagulants</b> and allergens (the itch of a bite)'] },
