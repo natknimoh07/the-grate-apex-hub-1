@@ -384,6 +384,8 @@ export default function LearnScreen() {
   const DONE_LABEL: Record<string, string> = { daily: 'Daily 10', review: 'Spaced review', pairs: 'Confused pairs', weakest: 'Your weakest 20' };
   const doneNote = [...doneToday].map((id) => DONE_LABEL[id]).join(', ');
   const allStudyTiles: Tile[] = [
+    // First and glowing (owner, 2026-12-19): learners should spot Apex High Yield at once.
+    { id: 'past', icon: 'book', title: 'Apex High Yield', detail: 'Real past papers and predicted papers, sat like the exam.', badge: 'Top pick', featured: true, onPress: () => router.push('/learn/past-questions' as never) },
     {
       id: 'daily', icon: 'reinforce', title: 'Daily 10',
       detail: dailyIds.length === 0 ? 'Finish a lesson and ten mixed questions wait here each day.' : questMarks.daily ? 'Done today on your account.' : 'Ten questions on what is due, from all your courses, mixed.',
@@ -404,7 +406,6 @@ export default function LearnScreen() {
       onPress: () => void openPairs(),
       disabled: pairs.length === 0 || openingPairs,
     },
-    { id: 'drills', icon: 'anatomy', title: 'Anatomy drills', detail: 'Stack the layers, work out what an injury hits, and learn why each part sits where it does.', onPress: () => router.push(routes.anatomyDrills()) },
     { id: 'label', icon: 'image', title: 'Label a diagram', detail: 'A lecture diagram with its labels covered: put each name in its place.', onPress: () => router.push(routes.labelDiagram()) },
     {
       id: 'review', icon: 'reinforce', title: 'Spaced review',
@@ -415,7 +416,6 @@ export default function LearnScreen() {
     },
     { id: 'custom', icon: 'edit', title: 'Custom quiz', detail: 'Choose the lessons, how many questions, a timer and when you see the answers.', onPress: () => router.push(routes.customQuizBuilder()) },
     { id: 'starred', icon: 'star', title: 'Starred questions', detail: 'Questions you starred while practising, to go over again.', onPress: () => router.push('/learn/starred' as never) },
-    { id: 'past', icon: 'book', title: 'Apex High Yield', detail: 'Real past papers and predicted papers, sat like the exam.', onPress: () => router.push('/learn/past-questions' as never) },
     { id: 'scheduled-mocks', icon: 'timer', title: 'Scheduled mock exams', detail: 'Timed one-attempt mocks with set opening times.', onPress: () => router.push(routes.scheduledMocks()) },
     { id: 'planner', icon: 'calendar', title: 'Timetable and plans', detail: 'Your weekly calendar, and a lesson path for your goals.', onPress: () => router.push('/learn/planner' as never) },
     { id: 'mock', icon: 'achievement', title: 'Mock exam', detail: 'A timed paper from the past papers, marked by topic so you know what to revise.', onPress: () => router.push(routes.mockExamBuilder()) },

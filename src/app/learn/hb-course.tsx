@@ -173,6 +173,19 @@ export default function LegacyCourseScreen() {
         </Card>
       ) : null}
 
+      {/* Anatomy drills moved here from the Study page (owner, 2026-12-19). They are written from the
+          HB2 gross anatomy topics, so only the HB2 Anatomy course shows them. */}
+      {course.id === 'hb2-anatomy' && lessons.length ? (
+        <PressableCard onPress={() => router.push(routes.anatomyDrills())} accessibilityRole="button" accessibilityLabel="Anatomy drills. Stack the layers, work out what an injury hits, and learn why each part sits where it does." style={styles.drillCard}>
+          <View style={styles.drillIcon}><Icon name="anatomy" size={22} color={colors.accentText} /></View>
+          <View style={styles.flex}>
+            <Text style={styles.drillTitle}>Anatomy drills</Text>
+            <Text style={styles.summary}>Stack the layers, work out what an injury hits, and learn why each part sits where it does.</Text>
+          </View>
+          <Icon name="chevronRight" size={20} color={colors.textSecondary} />
+        </PressableCard>
+      ) : null}
+
       {lessons.length ? <CoursePracticeModes course={course} lessons={lessons} sets={sets ?? []} /> : null}
 
       <SectionHeader
@@ -386,6 +399,9 @@ function createStyles(colors: ThemeColors) {
     reviewCard: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 16, marginTop: 16 },
     reviewText: { flex: 1, minWidth: 220, gap: 4 },
     reviewTitle: { ...Type.headline, color: colors.text },
+    drillCard: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 16, marginTop: 16 },
+    drillIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accentSubtle },
+    drillTitle: { ...Type.headline, color: colors.text },
     path: { gap: 0 },
     pathRow: { flexDirection: 'row', gap: 14 },
     rail: { width: 34, alignItems: 'center' },
