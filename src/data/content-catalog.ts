@@ -536,8 +536,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "fa-fatty-acid-biosynthesis",
-    path: "content/BIOCHEMISTRY/Fatty Acid Metabolism-20260930T044014Z-1-001.zip",
-    member: "Fatty Acid Metabolism/FATTY ACID BIOSYNTHESIS.pptx",
+    path: "content/BIOCHEMISTRY/FATTY ACID BIOSYNTHESIS.pptx",
     format: "pptx",
     topicId: "fatty-acid-biosynthesis",
     subjectFolder: "BIOCHEMISTRY",
@@ -546,7 +545,7 @@ export const sourceFiles: SourceFile[] = [
     slideCount: 17,
     textStatus: "text",
     duplicateOf: "fatty-acid-original-slides",
-    note: "Identical copy (same file) of fatty-acid-original-slides.",
+    note: "Identical copy (same file) of fatty-acid-original-slides. The copy that sat in the Drive download was deleted on 2026-12-19 (it was byte-for-byte the same), so this entry now points at the one remaining file.",
   },
   {
     id: "frox-intracellular-vs-extracellular-antioxidants-intr",
@@ -918,8 +917,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns22-lockfile-seconsory-continued-5",
-    path: "content/PHYSIOLOGY/CNS 2022-20260930T033429Z-1-001.zip",
-    member: "CNS 2022/._Seconsory Continued 5.pptx",
+    path: "content/PHYSIOLOGY/CNS 2022-20260930T033429Z-1-001/CNS 2022/._Seconsory Continued 5.pptx",
     format: "pptx",
     topicId: "cns-2022",
     subjectFolder: "PHYSIOLOGY",
@@ -930,8 +928,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cvs-circulation-5-ecg",
-    path: "content/PHYSIOLOGY/Cardiovascular Physiology-20260930T020521Z-1-001.zip",
-    member: "Cardiovascular Physiology/CIRCULATION 5  ECG.pptx",
+    path: "content/PHYSIOLOGY/Cardiovascular Physiology-20260930T020521Z-1-001/Cardiovascular Physiology/CIRCULATION 5  ECG.pptx",
     format: "pptx",
     topicId: "cardiovascular-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -942,8 +939,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cvs-circulation-4",
-    path: "content/PHYSIOLOGY/Cardiovascular Physiology-20260930T020521Z-1-001.zip",
-    member: "Cardiovascular Physiology/CIRCULATION 4.ppsx",
+    path: "content/PHYSIOLOGY/Cardiovascular Physiology-20260930T020521Z-1-001/Cardiovascular Physiology/CIRCULATION 4.ppsx",
     format: "ppsx",
     topicId: "cardiovascular-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -954,8 +950,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cvs-circulation-3-homeostais-in-cvs",
-    path: "content/PHYSIOLOGY/Cardiovascular Physiology-20260930T020521Z-1-001.zip",
-    member: "Cardiovascular Physiology/Circulation 3 Homeostais in CVS.pptx",
+    path: "content/PHYSIOLOGY/Cardiovascular Physiology-20260930T020521Z-1-001/Cardiovascular Physiology/Circulation 3 Homeostais in CVS.pptx",
     format: "pptx",
     topicId: "cardiovascular-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -966,8 +961,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cvs-circulation-2-with-slides",
-    path: "content/PHYSIOLOGY/Cardiovascular Physiology-20260930T020521Z-1-001.zip",
-    member: "Cardiovascular Physiology/CIRCULATION 2 with slides.pptm",
+    path: "content/PHYSIOLOGY/Cardiovascular Physiology-20260930T020521Z-1-001/Cardiovascular Physiology/CIRCULATION 2 with slides.pptm",
     format: "pptm",
     topicId: "cardiovascular-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -978,8 +972,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cvs-circulation-1",
-    path: "content/PHYSIOLOGY/Cardiovascular Physiology-20260930T020521Z-1-001.zip",
-    member: "Cardiovascular Physiology/CIRCULATION 1 .pptx",
+    path: "content/PHYSIOLOGY/Cardiovascular Physiology-20260930T020521Z-1-001/Cardiovascular Physiology/CIRCULATION 1 .pptx",
     format: "pptx",
     topicId: "cardiovascular-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -990,8 +983,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-cns-first-lecture-explained",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/CNS First lecture explained.docx",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/CNS First lecture explained.docx",
     format: "docx",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1002,8 +994,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-sensory-physiology-study-guide",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/Sensory_Physiology_Study_Guide.pdf",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/Sensory_Physiology_Study_Guide.pdf",
     format: "pdf",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1015,8 +1006,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-brain-study-guide",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/Brain_Study_Guide.docx",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/Brain_Study_Guide.docx",
     format: "docx",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1027,8 +1017,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-cns-notes-sensory-first-lecture",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/CNS NOTES SENSORY First Lecture.pdf",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/CNS NOTES SENSORY First Lecture.pdf",
     format: "pdf",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1039,8 +1028,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-cns-notes-spinal-cord",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/CNS NOTES SPINAL CORD.ppt",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/CNS NOTES SPINAL CORD.ppt",
     format: "ppt",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1051,8 +1039,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-cns-notes-brain",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/CNS NOTES BRAIN.ppt",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/CNS NOTES BRAIN.ppt",
     format: "ppt",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1063,8 +1050,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-basal-ganglia",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/BASAL GANGLIA.pptx",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/BASAL GANGLIA.pptx",
     format: "pptx",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1075,8 +1061,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-seconsory-continued-5",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/Seconsory Continued 5.pptx",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/Seconsory Continued 5.pptx",
     format: "pptx",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1087,8 +1072,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-cns-notes-motor-1-proper",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/CNS NOTES MOTOR 1  Proper.ppt",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/CNS NOTES MOTOR 1  Proper.ppt",
     format: "ppt",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1099,8 +1083,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-cns-notes-cerebelum",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/CNS NOTES Cerebelum+.ppt",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/CNS NOTES Cerebelum+.ppt",
     format: "ppt",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1111,8 +1094,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "cns-cnn-notes-sensory-second-lecture",
-    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001.zip",
-    member: "Central Nervous System/CNN NOTES SENSORY SECOND LECTURE.pdf",
+    path: "content/PHYSIOLOGY/Central Nervous System-20260930T033341Z-1-001/Central Nervous System/CNN NOTES SENSORY SECOND LECTURE.pdf",
     format: "pdf",
     topicId: "central-nervous-system",
     subjectFolder: "PHYSIOLOGY",
@@ -1123,8 +1105,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "endo-calcium-metabolism",
-    path: "content/PHYSIOLOGY/Endocrinology-20260930T033441Z-1-001.zip",
-    member: "Endocrinology/Calcium metabolism.pdf",
+    path: "content/PHYSIOLOGY/Endocrinology-20260930T033441Z-1-001/Endocrinology/Calcium metabolism.pdf",
     format: "pdf",
     topicId: "endocrinology",
     subjectFolder: "PHYSIOLOGY",
@@ -1135,8 +1116,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "endo-thyroid-hormones-proper-1",
-    path: "content/PHYSIOLOGY/Endocrinology-20260930T033441Z-1-001.zip",
-    member: "Endocrinology/Thyroid Hormones Proper 1.pdf",
+    path: "content/PHYSIOLOGY/Endocrinology-20260930T033441Z-1-001/Endocrinology/Thyroid Hormones Proper 1.pdf",
     format: "pdf",
     topicId: "endocrinology",
     subjectFolder: "PHYSIOLOGY",
@@ -1147,8 +1127,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "endo-adrenals-4",
-    path: "content/PHYSIOLOGY/Endocrinology-20260930T033441Z-1-001.zip",
-    member: "Endocrinology/Adrenals 4.pdf",
+    path: "content/PHYSIOLOGY/Endocrinology-20260930T033441Z-1-001/Endocrinology/Adrenals 4.pdf",
     format: "pdf",
     topicId: "endocrinology",
     subjectFolder: "PHYSIOLOGY",
@@ -1159,8 +1138,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "endo-endocrinology-lecture-proper-1a-3",
-    path: "content/PHYSIOLOGY/Endocrinology-20260930T033441Z-1-001.zip",
-    member: "Endocrinology/Endocrinology Lecture Proper 1A 3.pdf",
+    path: "content/PHYSIOLOGY/Endocrinology-20260930T033441Z-1-001/Endocrinology/Endocrinology Lecture Proper 1A 3.pdf",
     format: "pdf",
     topicId: "endocrinology",
     subjectFolder: "PHYSIOLOGY",
@@ -1171,8 +1149,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "endo-insulin",
-    path: "content/PHYSIOLOGY/Endocrinology-20260930T033441Z-1-001.zip",
-    member: "Endocrinology/insulin.pdf",
+    path: "content/PHYSIOLOGY/Endocrinology-20260930T033441Z-1-001/Endocrinology/insulin.pdf",
     format: "pdf",
     topicId: "endocrinology",
     subjectFolder: "PHYSIOLOGY",
@@ -1183,8 +1160,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "gi-digestive-system",
-    path: "content/PHYSIOLOGY/Gastrointestinal Physiology-20260930T033451Z-1-001.zip",
-    member: "Gastrointestinal Physiology/digestive System.pptx",
+    path: "content/PHYSIOLOGY/Gastrointestinal Physiology-20260930T033451Z-1-001/Gastrointestinal Physiology/digestive System.pptx",
     format: "pptx",
     topicId: "gastrointestinal-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -1195,8 +1171,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "renal-ai-guide",
-    path: "content/PHYSIOLOGY/Renal Physiology-20260930T033507Z-1-001.zip",
-    member: "Renal Physiology/ai guide.pdf",
+    path: "content/PHYSIOLOGY/Renal Physiology-20260930T033507Z-1-001/Renal Physiology/ai guide.pdf",
     format: "pdf",
     topicId: "renal-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -1208,8 +1183,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "renal-renal-system",
-    path: "content/PHYSIOLOGY/Renal Physiology-20260930T033507Z-1-001.zip",
-    member: "Renal Physiology/renal system.pptx",
+    path: "content/PHYSIOLOGY/Renal Physiology-20260930T033507Z-1-001/Renal Physiology/renal system.pptx",
     format: "pptx",
     topicId: "renal-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -1220,8 +1194,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "repro-female-reproductive-system",
-    path: "content/PHYSIOLOGY/Reproductive Physiology-20260930T033513Z-1-001.zip",
-    member: "Reproductive Physiology/female reproductive system.pptx",
+    path: "content/PHYSIOLOGY/Reproductive Physiology-20260930T033513Z-1-001/Reproductive Physiology/female reproductive system.pptx",
     format: "pptx",
     topicId: "reproductive-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -1232,8 +1205,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "repro-male-reproductive-system",
-    path: "content/PHYSIOLOGY/Reproductive Physiology-20260930T033513Z-1-001.zip",
-    member: "Reproductive Physiology/male reproductive system.pptx",
+    path: "content/PHYSIOLOGY/Reproductive Physiology-20260930T033513Z-1-001/Reproductive Physiology/male reproductive system.pptx",
     format: "pptx",
     topicId: "reproductive-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -1244,8 +1216,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "repro-sexual-response",
-    path: "content/PHYSIOLOGY/Reproductive Physiology-20260930T033513Z-1-001.zip",
-    member: "Reproductive Physiology/sexual response.pptx",
+    path: "content/PHYSIOLOGY/Reproductive Physiology-20260930T033513Z-1-001/Reproductive Physiology/sexual response.pptx",
     format: "pptx",
     topicId: "reproductive-physiology",
     subjectFolder: "PHYSIOLOGY",
@@ -1344,8 +1315,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-upper-limbs-updated",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Limbs/upper limbs HB- updated.pptx",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Limbs/upper limbs HB- updated.pptx",
     format: "pptx",
     topicId: "upper-limb",
     subjectFolder: "ANATOMY",
@@ -1356,8 +1326,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-upper-limbs-2024",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Limbs/upper limbs HB- edited 2024 (2).pptx",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Limbs/upper limbs HB- edited 2024 (2).pptx",
     format: "pptx",
     topicId: "upper-limb",
     subjectFolder: "ANATOMY",
@@ -1369,8 +1338,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "grays-anatomy-students-4e",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Textbooks/Gray's Anatomy for Students, 4th Edition.pdf",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Textbooks/Gray_s Anatomy for Students, 4th Edition.pdf",
     format: "pdf",
     topicId: "",
     subjectFolder: "ANATOMY",
@@ -1426,8 +1394,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-cvs-gross-1",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Cardiovascular/Cardiovascular System Gross 1.pptx",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Cardiovascular/Cardiovascular System Gross 1.pptx",
     format: "pptx",
     topicId: "cardiovascular-system-gross",
     subjectFolder: "ANATOMY",
@@ -1438,8 +1405,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-cvs-gross-2-copy",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Cardiovascular/Cardiovascular system Gross 2.ppt",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Cardiovascular/Cardiovascular system Gross 2.ppt",
     format: "ppt",
     topicId: "cardiovascular-system-gross",
     subjectFolder: "ANATOMY",
@@ -1452,8 +1418,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-respiratory-gross",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Respiratory/Respiratory  system 2026 v2.pptx",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Respiratory/Respiratory  system 2026 v2.pptx",
     format: "pptx",
     topicId: "respiratory-system-gross",
     subjectFolder: "ANATOMY",
@@ -1465,8 +1430,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-abdominal-walls",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/GIT/Anterior and Posterior abdominal Walls 2026.pptx",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/GIT/Anterior and Posterior abdominal Walls 2026.pptx",
     format: "pptx",
     topicId: "gastrointestinal-system-gross",
     subjectFolder: "ANATOMY",
@@ -1477,8 +1441,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-gi-tract-organs",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/GIT/GI tract & accessory organs-2026.ppt",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/GIT/GI tract & accessory organs-2026.ppt",
     format: "ppt",
     topicId: "gastrointestinal-system-gross",
     subjectFolder: "ANATOMY",
@@ -1489,8 +1452,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-gi-neurovasculature",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/GIT/Neurovasculature of GI tract-2026.ppt",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/GIT/Neurovasculature of GI tract-2026.ppt",
     format: "ppt",
     topicId: "gastrointestinal-system-gross",
     subjectFolder: "ANATOMY",
@@ -1523,8 +1485,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-git-micro",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Micro/GIT/Microscopic Anatomy GIT.pptx edited. 2024pptx.pptx",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Micro/GIT/Microscopic Anatomy GIT.pptx edited. 2024pptx.pptx",
     format: "pptx",
     topicId: "gastrointestinal-system-micro",
     subjectFolder: "ANATOMY",
@@ -1546,8 +1507,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-urinary-gross",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Urinary/Urinary system-Gross - 2026.pptx",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Urinary/Urinary system-Gross - 2026.pptx",
     format: "pptx",
     topicId: "urinary-system-gross",
     subjectFolder: "ANATOMY",
@@ -1558,8 +1518,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-head-neck",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Head and neck/Head and Neck HB2 June July 2026.pptx",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Head and neck/Head and Neck HB2 June July 2026.pptx",
     format: "pptx",
     topicId: "head-and-neck",
     subjectFolder: "ANATOMY",
@@ -1570,8 +1529,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-cns",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Neuroanatomy/Central Nervous System (2).pptx",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Neuroanatomy/Central Nervous System (2).pptx",
     format: "pptx",
     topicId: "neuroanatomy",
     subjectFolder: "ANATOMY",
@@ -1582,8 +1540,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-meninges",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Neuroanatomy/Meninges of the CNS.pptm",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Neuroanatomy/Meninges of the CNS.pptm",
     format: "pptm",
     topicId: "neuroanatomy",
     subjectFolder: "ANATOMY",
@@ -1595,8 +1552,7 @@ export const sourceFiles: SourceFile[] = [
   },
   {
     id: "anat-neuroscience-steeplechase",
-    path: "content/Anatomy-20261003T001157Z-1-002.zip",
-    member: "Anatomy/Gross/Neuroanatomy/Neuroscience Slides for Steeplechase.pptx",
+    path: "content/Anatomy-20261003T001157Z-1-002/Anatomy/Gross/Neuroanatomy/Neuroscience Slides for Steeplechase.pptx",
     format: "pptx",
     topicId: "neuroanatomy",
     subjectFolder: "ANATOMY",

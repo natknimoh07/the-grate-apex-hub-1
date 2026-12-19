@@ -1,12 +1,16 @@
 const fs = require('fs');
+const path = require('path');
 const JSZip = require('jszip');
 
-async function extractPptx(zipPath, member, outFile) {
-  const zipData = fs.readFileSync(zipPath);
-  const outerZip = await JSZip.loadAsync(zipData);
-  const innerData = await outerZip.file(member)?.async('nodebuffer');
-  if (!innerData) { console.log('Member not found:', member); return; }
-  const innerZip = await JSZip.loadAsync(innerData);
+// The Anatomy lectures sit unpacked in content/Anatomy-20261003T001157Z-1-002/. The Drive download zip they came
+// in was deleted on 2026-12-19 (every file in it was already in this folder), so this reads the files directly.
+// Paths below are relative to that folder, exactly as they were inside the zip.
+const ROOT = path.join(__dirname, '..', 'content', 'Anatomy-20261003T001157Z-1-002');
+
+async function extractPptx(member, outFile) {
+  const file = path.join(ROOT, member);
+  if (!fs.existsSync(file)) { console.log('File not found:', member); return; }
+  const innerZip = await JSZip.loadAsync(fs.readFileSync(file));
   const slideFiles = Object.keys(innerZip.files).filter(f => f.match(/ppt\/slides\/slide\d+\.xml$/));
   slideFiles.sort((a, b) => {
     const na = parseInt(a.match(/\d+/)[0]);
@@ -37,15 +41,21 @@ async function extractPptx(zipPath, member, outFile) {
   console.log('Wrote', outFile, '(' + slideFiles.length + ' slides)');
 }
 
-const ZIP = 'content/Anatomy-20261003T001157Z-1-002.zip';
+// Every file under ROOT, as a path relative to ROOT with forward slashes (the same shape as a zip member).
+function listFiles(dir) {
+  const found = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...listFiles(full));
+    else found.push(path.relative(ROOT, full).split(path.sep).join('/'));
+  }
+  return found;
+}
 
 (async () => {
-  await extractPptx(ZIP, 'Anatomy/Gross/Cardiovascular/Cardiovascular System Gross 1.pptx', 'cvs-gross-1.txt');
-  // Also list ALL files in the ZIP for reference
-  const zipData = fs.readFileSync(ZIP);
-  const outerZip = await JSZip.loadAsync(zipData);
-  const allFiles = Object.keys(outerZip.files)
-    .filter(f => !outerZip.files[f].dir)
+  await extractPptx('Anatomy/Gross/Cardiovascular/Cardiovascular System Gross 1.pptx', 'cvs-gross-1.txt');
+  // Also list ALL slide/PDF files in the folder for reference (the file keeps its old name, anatomy-zip-files.txt)
+  const allFiles = listFiles(ROOT)
     .filter(f => f.endsWith('.pptx') || f.endsWith('.ppt') || f.endsWith('.pptm') || f.endsWith('.pdf'))
     .sort();
   fs.writeFileSync('anatomy-zip-files.txt', allFiles.join('\n'));
