@@ -8,7 +8,7 @@ export const teaching: Teaching = {
       '==Think of the whole system as a disassembly line that turns meals into molecules.==',
     ],
     1: [
-      'The digestive system has two parts. The first is the **gastrointestinal (GI) tract**, a continuous muscular tube about **7 m** long. Food passes through it in order:\n1. Mouth\n2. Pharynx\n3. Oesophagus\n4. Stomach\n5. Small intestine (duodenum, jejunum, ileum)\n6. Large intestine (caecum with appendix, colon, rectum), then the anus.',
+      'The digestive system has two parts. ==The first is the **gastrointestinal (GI) tract**, a continuous muscular tube about **7 m** long.== Food passes through it in order:\n1. Mouth\n2. Pharynx\n3. Oesophagus\n4. Stomach\n5. Small intestine (duodenum, jejunum, ileum)\n6. Large intestine (caecum with appendix, colon, rectum), then the anus.',
       'Strictly speaking, the inside of this tube is *outside* the body, like the hole through a doughnut; food only enters the body when it is absorbed through the wall. The small intestine is where most digestion and absorption happen; the large intestine deals mainly with water and waste.',
       'The second part is the **accessory organs**. Food never passes through most of them; they help from outside:\n- **Teeth and tongue** break up and move food in the mouth.\n- **Salivary glands, liver and pancreas** are exocrine glands that pour secretions into the tract through ducts.\n- The **gallbladder** stores the liver’s bile.',
     ],
@@ -92,7 +92,7 @@ export const teaching: Teaching = {
     1: [
       'Saliva is made by **three pairs of large glands**, plus many small glands in the lining of the mouth:\n- **Parotid**: in front of the ears.\n- **Submandibular**: under the jaw.\n- **Sublingual**: under the tongue.',
       'Each gland is built like a bunch of grapes. The secreting cells form small sacs, the **acini**, which drain into tiny **intercalated ducts**, which join into larger **salivary ducts** that empty into the mouth.',
-      'There are two kinds of acinus:\n- **Serous acini** make a watery fluid containing **salivary amylase**, stored in zymogen granules until needed.\n- **Mucous acini** make **mucin**, which makes saliva slippery.\n\nThe parotid is mainly serous; the submandibular and sublingual glands are mixed, so the mix of glands working decides whether saliva is thin or thick.',
+      'There are two kinds of acinus:\n- **Serous acini** make a watery fluid containing **salivary amylase**, stored in zymogen granules until needed.\n- **Mucous acini** make **mucin**, which makes saliva slippery.\n\n==The parotid is mainly serous; the submandibular and sublingual glands are mixed, so the mix of glands working decides whether saliva is thin or thick.==',
     ],
     2: [
       '==Saliva is made in two stages: the acini make a first fluid, and the ducts then modify it.==',
@@ -110,7 +110,7 @@ export const teaching: Teaching = {
       '==Fear and anxiety make the mouth dry and sticky because the sympathetic system is active and the parasympathetic suppressed.== Drugs that block acetylcholine also cause a dry mouth.',
     ],
     5: [
-      'Gastric juice contains **mucus, HCl, intrinsic factor and enzymes**, and the stomach’s main hormone is **gastrin**. The stomach has a problem: it holds strong acid and protein-digesting enzymes, yet it is made of protein. **Mucus is its main protection.**',
+      '==Gastric juice contains **mucus, HCl, intrinsic factor and enzymes**, and the stomach’s main hormone is **gastrin**.== The stomach has a problem: it holds strong acid and protein-digesting enzymes, yet it is made of protein. **Mucus is its main protection.**',
       'About gastric mucus:\n- It is about **95% water and 5% mucins**, very large glycoproteins that form a sticky gel.\n- **Surface cells** and **mucous neck cells** release it by exocytosis and it coats the whole lining.\n- It is rich in **bicarbonate**: acid diffuses slowly into the thick gel and is neutralised on the way, so the cells beneath sit in a nearly neutral environment.',
       'When the barrier fails, from *Helicobacter pylori*, aspirin and other anti-inflammatory drugs or alcohol, acid and pepsin reach the lining and digest it: a **peptic (gastric) ulcer**.',
     ],
@@ -121,7 +121,7 @@ export const teaching: Teaching = {
     ],
     7: [
       'Besides acid and mucus the stomach secretes three more key things:\n- **Intrinsic factor** (parietal cells): essential for B12 absorption in the ileum. It is driven by the same signals as acid. People can live without stomach acid, but without intrinsic factor they develop **pernicious anaemia** unless B12 is injected.\n- **Pepsinogen and gastric lipase** (chief cells): pepsinogen is stored inactive so it cannot digest its own cell; acid converts it to **pepsin**, and pepsin activates more pepsinogen. Gastric lipase starts fat digestion.\n- **Gastrin** (G cells, deep in the glands, especially the lower stomach).',
-      'Gastrin is released when:\n- the **vagus** is active;\n- **protein products** are in the stomach;\n- the **stomach wall is stretched**.\n\nAll signal that a meal has arrived. Gastrin travels in the blood to **increase acid**, stomach movements, pancreatic juice and bile, preparing the gut for digestion.',
+      'Gastrin is released when:\n- the **vagus** is active;\n- **protein products** are in the stomach;\n- the **stomach wall is stretched**.\n\nAll signal that a meal has arrived. ==Gastrin travels in the blood to **increase acid**, stomach movements, pancreatic juice and bile, preparing the gut for digestion.==',
     ],
   },
   'gastrointestinal-physiology-5': {
@@ -132,7 +132,7 @@ export const teaching: Teaching = {
     ],
     1: [
       'Pancreatic juice has the enzymes that do most digestion in the small intestine, one group for each food type:\n- **Proteases**: trypsin, chymotrypsin, carboxypeptidase, elastase.\n- **Lipases**: pancreatic lipase, phospholipase, cholesterol esterase.\n- **Amylase**: pancreatic amylase digests starch.',
-      'The proteases could digest the pancreas itself, so they are made and released inactive, as **proenzymes** (trypsinogen, chymotrypsinogen, procarboxypeptidase). The pancreas also makes a **trypsin inhibitor** to block any trypsin activated too early.',
+      '==The proteases could digest the pancreas itself, so they are made and released inactive, as **proenzymes** (trypsinogen, chymotrypsinogen, procarboxypeptidase).== The pancreas also makes a **trypsin inhibitor** to block any trypsin activated too early.',
       'Activation happens safely in the duodenum:\n1. **Enterokinase** on the duodenal lining converts trypsinogen to **trypsin**.\n2. Trypsin activates more trypsinogen and the other proteases in a chain reaction.',
       'If activation happens *inside* the pancreas, for example when a gallstone blocks the duct, the pancreas digests itself: **acute pancreatitis**.',
     ],
@@ -222,7 +222,7 @@ export const teaching: Teaching = {
       '==The ENS generates the MMC and motilin triggers it; eating abolishes it at once, through vagovagal reflexes and gastrin, secretin and CCK, and segmentation returns.==',
     ],
     1: [
-      'By the time chyme reaches the large intestine, digestion and nearly all nutrient absorption are complete. The large intestine:\n- **reabsorbs** most remaining water and electrolytes, turning chyme into solid faeces;\n- **absorbs vitamins** made by its bacteria;\n- **stores** faeces until they can be eliminated.\n\nApart from bacterial fermentation, no digestion happens there.',
+      '==By the time chyme reaches the large intestine, digestion and nearly all nutrient absorption are complete.== The large intestine:\n- **reabsorbs** most remaining water and electrolytes, turning chyme into solid faeces;\n- **absorbs vitamins** made by its bacteria;\n- **stores** faeces until they can be eliminated.\n\nApart from bacterial fermentation, no digestion happens there.',
       'It consists of the **caecum** (with the appendix), the **colon** (ascending, transverse, descending, sigmoid), the **rectum** and the **anal canal**.',
       'Its muscle is distinctive. The longitudinal layer is gathered into three ribbon-like bands, the **taeniae coli**. These bands are shorter than the colon itself, so they pucker it into a series of pouches, the **haustra**, which give the colon its wrinkled look. Fat-filled tags, the **epiploic appendages**, hang from the surface.',
     ],
@@ -250,7 +250,7 @@ export const teaching: Teaching = {
       '==Remember the two directions: blood flows in to the central vein, while bile flows out to the bile duct.==',
     ],
     1: [
-      '**Bile** is a greenish-yellow, alkaline liquid; the liver makes up to about **1 L/day** (0.25–1 L). It has two main roles: it helps **digest and absorb fat**, and it is a route for getting rid of unwanted substances.',
+      '==**Bile** is a greenish-yellow, alkaline liquid; the liver makes up to about **1 L/day** (0.25–1 L).== It has two main roles: it helps **digest and absorb fat**, and it is a route for getting rid of unwanted substances.',
       'Bile is mostly water. Its components:\n- **Bile acids**, the most important: the liver makes **cholic acid** and **chenodeoxycholic acid** from cholesterol and attaches them to **glycine or taurine** to form **bile salts**. This makes them more soluble and effective detergents (one side mixes with fat, the other with water), able to coat fat droplets and form micelles.\n- **Cholesterol and phospholipids.**\n- **Bile pigments** (bilirubin, biliverdin), which give bile its colour.\n- **Electrolytes and HCO₃⁻**, plus drugs, toxins and other substances the liver is eliminating.',
       'Bile is made in stages:\n1. **Hepatocytes** secrete the first bile, rich in bile acids and organic substances.\n2. **Bile duct cells** add a watery, bicarbonate-rich fluid.\n3. Between meals much bile is diverted to the **gallbladder**, which stores and concentrates it.',
     ],

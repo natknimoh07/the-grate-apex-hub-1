@@ -41,7 +41,7 @@ export const POLISH: Record<string, SectionPolish> = {
   '1.0': { hl: [1, 0], bold: ['gametes', 'fertilisation', 'reproductive system'] },
   '1.1': {
     teach: {
-      0: 'The male system has **four kinds of part**, each with a clear job:\n- The **primary organs** are the two **testes**, which have a dual function: they make sperm (spermatogenesis) and they make the male sex hormones, mainly testosterone (steroidogenesis).',
+      0: '==The male system has **four kinds of part**, each with a clear job:==\n- The **primary organs** are the two **testes**, which have a dual function: they make sperm (spermatogenesis) and they make the male sex hormones, mainly testosterone (steroidogenesis).',
       1: '- The **ducts** carry sperm from the testes to the outside: the **epididymis**, where sperm mature and are stored, the **ductus (vas) deferens**, which carries them up into the pelvis, the **ejaculatory duct**, and finally the **urethra**, which in males carries both urine and semen.',
       2: '- The **accessory glands**, the seminal vesicles, the prostate and the bulbourethral (Cowper’s) glands, add fluids that mix with the sperm to make semen. These fluids feed the sperm, protect them and help them move.\n- The **external genitalia** are the scrotum, which holds the testes outside the body to keep them cool, and the penis, which delivers semen into the female tract.',
     },

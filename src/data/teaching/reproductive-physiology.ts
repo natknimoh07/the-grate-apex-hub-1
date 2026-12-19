@@ -8,7 +8,7 @@ export const teaching: Teaching = {
       'The reproductive system is the group of organs that makes the gametes, brings them together, and in the female, protects and nourishes the developing baby. The male and female systems are built differently, but they share the same plan: a pair of gonads (testes or ovaries) that make gametes and sex hormones, a set of ducts to carry the gametes, accessory glands, and external genitalia. They are also controlled by the same hormones from the hypothalamus and pituitary.',
     ],
     1: [
-      'The male system has four kinds of part, each with a clear job. The primary organs are the two testes, which have a dual function: they make sperm (spermatogenesis) and they make the male sex hormones, mainly testosterone (steroidogenesis).',
+      '==The male system has four kinds of part, each with a clear job.== The primary organs are the two testes, which have a dual function: they make sperm (spermatogenesis) and they make the male sex hormones, mainly testosterone (steroidogenesis).',
       'The ducts carry sperm from the testes to the outside: the epididymis, where sperm mature and are stored, the ductus (vas) deferens, which carries them up into the pelvis, the ejaculatory duct, and finally the urethra, which in males carries both urine and semen.',
       'The accessory glands, the seminal vesicles, the prostate and the bulbourethral (Cowper’s) glands, add fluids that mix with the sperm to make semen. These fluids feed the sperm, protect them and help them move. The external genitalia are the scrotum, which holds the testes outside the body to keep them cool, and the penis, which delivers semen into the female tract.',
     ],

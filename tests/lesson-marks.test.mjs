@@ -101,3 +101,26 @@ describe('lesson marks', () => {
     assert.doesNotMatch(text, /\*\*|==/, 'no marks in the Ask AI text');
   });
 });
+
+// Owner, 2026-12-19: "now for all hb2 topics" — every HB2 reading section is taught with a highlighted
+// line to remember and bold key words (Physiology and Biochemistry topics were formatted earlier).
+describe('HB2 reading marks', () => {
+it('every HB2 reading section has a highlighted line, and nearly all have bold key words', () => {
+  const bad = [];
+  let all = 0;
+  let noBold = 0;
+  for (const built of builtTopics) {
+    for (const lesson of built.topic.lessons) {
+      lesson.chunks.forEach((chunk, index) => {
+        if (!chunk.teach?.length) return;
+        const text = chunk.teach.join('\n');
+        all += 1;
+        if (!text.includes('**')) noBold += 1;
+        if (!text.includes('==')) bad.push(`${lesson.id} #${index} ${chunk.title}`);
+      });
+    }
+  }
+  assert.deepEqual(bad.slice(0, 10), [], `${bad.length} sections lack a highlight`);
+  assert.ok(noBold / all < 0.05, `${noBold} of ${all} sections have no bold key word`);
+});
+});

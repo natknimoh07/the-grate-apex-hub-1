@@ -59,7 +59,7 @@ export const POLISH: Record<string, SectionPolish> = {
   '5.0': { hl: [0, 2], bold: ['thalassaemias', 'ineffective erythropoiesis', 'malaria'] },
   '5.1': {
     teach: {
-      0: 'Each person has four α-globin genes, two on each copy of chromosome 16, and alpha thalassaemia usually results from deleting some of them. The more genes are lost, the worse the condition.\n- Losing **one** gene causes no illness.\n- Losing **two** gives a mild trait with small red cells but little anaemia.',
+      0: 'Each person has four α-globin genes, two on each copy of chromosome 16, and alpha thalassaemia usually results from deleting some of them. ==The more genes are lost, the worse the condition.==\n- Losing **one** gene causes no illness.\n- Losing **two** gives a mild trait with small red cells but little anaemia.',
       1: '- Losing **three** genes leaves too few α chains, so the surplus β chains group into fours, forming haemoglobin H. HbH holds oxygen too tightly and is unstable, so the cells break down, giving moderate anaemia, an enlarged liver and spleen, and jaundice.\n- Losing **all four** genes means no α chains can be made at all. Before birth the fetus forms Hb Barts from four γ chains, which binds oxygen so tightly it cannot release it to the tissues, so the fetus develops severe swelling, hydrops fetalis, and dies in the womb.',
     },
   },
