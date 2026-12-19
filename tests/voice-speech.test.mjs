@@ -27,3 +27,19 @@ test('heardSomething ignores silence and noise', () => {
   assert.equal(heardSomething(' . '), false);
   assert.equal(heardSomething('what is the vagus nerve'), true);
 });
+
+import { rankVoices } from '../src/lib/voice-speech.ts';
+
+test('the best sounding English voice comes first', () => {
+  const ranked = rankVoices([
+    { name: 'eSpeak English', lang: 'en-GB' },
+    { name: 'Fred', lang: 'en-US' },
+    { name: 'Deutsch', lang: 'de-DE' },
+    { name: 'Google UK English Female', lang: 'en-GB' },
+    { name: 'Microsoft Sonia Online (Natural) - English (United Kingdom)', lang: 'en-GB' },
+  ]);
+  assert.equal(ranked[0].name.startsWith('Microsoft Sonia'), true);
+  assert.equal(ranked[1].name, 'Google UK English Female');
+  assert.equal(ranked.some((v) => v.lang === 'de-DE'), false);
+  assert.equal(ranked[ranked.length - 1].name === 'eSpeak English' || ranked[ranked.length - 1].name === 'Fred', true);
+});

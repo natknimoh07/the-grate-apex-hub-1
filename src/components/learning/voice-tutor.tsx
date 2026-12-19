@@ -14,7 +14,8 @@ import type { AiLesson } from '@/components/learning/ai-study';
 import { askStudyChat } from '@/lib/ai-chat-api';
 import { askLessonTutor, type ChatTurn } from '@/lib/ai-study-api';
 import { friendlyError } from '@/lib/errors';
-import { heardSomething, speechChunks } from '@/lib/voice-speech';
+import { SegmentedControl } from '@/components/ui/segmented-control';
+import { heardSomething, rankVoices, speechChunks } from '@/lib/voice-speech';
 
 // The voice tutor (owner, 2026-12-19: "add an ai voice tutor"; "click a lesson and … there
 // should also be ai tutor"). It costs nothing to run: the browser listens (SpeechRecognition),
@@ -55,9 +56,27 @@ function recognitionClass(): (new () => Recognition) | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
+const VOICE_KEY = 'grateapex_tutor_voice';
+const RATE_KEY = 'grateapex_tutor_rate';
+type Speed = 'slow' | 'normal' | 'fast';
+const SPEED_RATE: Record<Speed, number> = { slow: 0.9, normal: 1, fast: 1.15 };
+
+function saved(key: string): string {
+  try { return window.localStorage.getItem(key) ?? ''; } catch { return ''; }
+}
+function save(key: string, value: string) {
+  try { window.localStorage.setItem(key, value); } catch { /* storage refused: the choice lasts for this visit */ }
+}
+
+/** The learner's chosen voice, else the best sounding English one the browser has. */
 function pickVoice(): SpeechSynthesisVoice | null {
-  const voices = window.speechSynthesis.getVoices();
-  return voices.find((v) => /^en[-_](GH|NG|GB)/i.test(v.lang)) ?? voices.find((v) => /^en/i.test(v.lang)) ?? null;
+  const ranked = rankVoices(window.speechSynthesis.getVoices());
+  const chosen = saved(VOICE_KEY);
+  return ranked.find((v) => v.name === chosen) ?? ranked[0] ?? null;
+}
+
+function niceName(name: string): string {
+  return name.replace(/^Microsoft\s+/i, '').replace(/\s+Online\s*\(Natural\)/i, '').replace(/\s*-\s*English.*$/i, '').replace(/^Google\s+/i, 'Google ');
 }
 
 export function VoiceTutorPanel({ lesson }: { lesson?: AiLesson }) {
@@ -67,6 +86,9 @@ export function VoiceTutorPanel({ lesson }: { lesson?: AiLesson }) {
   const [heard, setHeard] = useState('');
   const [lines, setLines] = useState<TranscriptLine[]>([]);
   const [error, setError] = useState('');
+  const [speed, setSpeed] = useState<Speed>(() => ((saved(RATE_KEY) as Speed) in SPEED_RATE ? (saved(RATE_KEY) as Speed) : 'normal'));
+  const [voiceNames, setVoiceNames] = useState<string[]>([]);
+  const [voiceName, setVoiceName] = useState(() => saved(VOICE_KEY));
   const activeRef = useRef(false);
   const recognitionRef = useRef<Recognition | null>(null);
   const historyRef = useRef<ChatTurn[]>([]);
@@ -137,7 +159,7 @@ export function VoiceTutorPanel({ lesson }: { lesson?: AiLesson }) {
     chunks.forEach((chunk, index) => {
       const utterance = new SpeechSynthesisUtterance(chunk);
       if (voice) { utterance.voice = voice; utterance.lang = voice.lang; } else utterance.lang = 'en-GB';
-      utterance.rate = 1;
+      utterance.rate = SPEED_RATE[(saved(RATE_KEY) as Speed) in SPEED_RATE ? (saved(RATE_KEY) as Speed) : 'normal'];
       if (index === chunks.length - 1) {
         utterance.onend = () => { if (activeRef.current) then(); };
         utterance.onerror = () => { if (activeRef.current) then(); };
@@ -244,6 +266,27 @@ export function VoiceTutorPanel({ lesson }: { lesson?: AiLesson }) {
     if (activeRef.current) listen();
   }
 
+  // Browsers load their voice list a moment after the page opens.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined' || !window.speechSynthesis) return;
+    const load = () => setVoiceNames(rankVoices(window.speechSynthesis.getVoices()).slice(0, 4).map((v) => v.name));
+    load();
+    window.speechSynthesis.addEventListener?.('voiceschanged', load);
+    return () => window.speechSynthesis.removeEventListener?.('voiceschanged', load);
+  }, []);
+
+  const chooseVoice = (name: string) => {
+    save(VOICE_KEY, name);
+    setVoiceName(name);
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const hello = new SpeechSynthesisUtterance('Hi, I am Apex. This is how I sound.');
+    const voice = rankVoices(synth.getVoices()).find((v) => v.name === name);
+    if (voice) { hello.voice = voice; hello.lang = voice.lang; }
+    hello.rate = SPEED_RATE[speed];
+    synth.speak(hello);
+  };
+
   return (
     <View>
       <Card style={styles.hero} tone="primary">
@@ -272,6 +315,24 @@ export function VoiceTutorPanel({ lesson }: { lesson?: AiLesson }) {
             </>
           )}
         </View>
+        {Platform.OS === 'web' && voiceNames.length > 1 ? (
+          <View style={styles.voiceBox}>
+            <Text style={styles.statusText}>Voice (tap to hear it)</Text>
+            <View style={styles.controls}>
+              {voiceNames.map((name) => (
+                <Button key={name} label={niceName(name)} variant={(voiceName || voiceNames[0]) === name ? 'primary' : 'secondary'} onPress={() => chooseVoice(name)} />
+              ))}
+            </View>
+          </View>
+        ) : null}
+        {Platform.OS === 'web' ? (
+          <SegmentedControl
+            label="Speaking speed"
+            value={speed}
+            onChange={(next: Speed) => { setSpeed(next); save(RATE_KEY, next); }}
+            options={[{ value: 'slow', label: 'Slower' }, { value: 'normal', label: 'Normal' }, { value: 'fast', label: 'Faster' }]}
+          />
+        ) : null}
         {error ? <Text style={styles.errorText} accessibilityRole="alert">{error}</Text> : null}
         {Platform.OS !== 'web' ? <Text style={styles.note}>The voice tutor runs in the web app. Open it in your phone’s browser to talk to Apex.</Text> : null}
       </Card>
@@ -307,6 +368,7 @@ function createStyles(colors: ThemeColors) {
     statusDot: { width: 9, height: 9, borderRadius: 5, backgroundColor: colors.textTertiary },
     statusDotLive: { backgroundColor: colors.success },
     statusText: { fontSize: 13, fontWeight: '700', color: colors.text },
+    voiceBox: { gap: 8, marginTop: 4 },
     controls: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginTop: 2 },
     errorText: { fontSize: 13, lineHeight: 19, color: colors.error },
     note: { fontSize: 12, lineHeight: 18, color: colors.textTertiary },
