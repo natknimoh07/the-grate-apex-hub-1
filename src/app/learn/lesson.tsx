@@ -213,6 +213,10 @@ function LessonPlayer({
           setChoosing(false);
           setView('summary');
         }}
+        onTutor={() => {
+          setChoosing(false);
+          setAi('tutor');
+        }}
       />
     );
   }
@@ -525,7 +529,7 @@ function LessonPlayer({
           >
             <Text style={styles.tabText}>4 · Quiz</Text>
           </Interactive>
-          {(['tutor', 'ask', 'aicards', 'questions'] as AiView[]).map((layer) => (
+          {((hasInteractive ? ['ask', 'aicards', 'questions'] : ['tutor', 'ask', 'aicards', 'questions']) as AiView[]).map((layer) => (
             <Interactive
               key={layer}
               accessibilityRole="tab"

@@ -26,6 +26,7 @@ export function LessonStartChoice({
   onLearn,
   onRead,
   onSummary,
+  onTutor,
 }: {
   kicker: string;
   title: string;
@@ -39,6 +40,8 @@ export function LessonStartChoice({
   onLearn: () => void;
   onRead: () => void;
   onSummary: () => void;
+  /** Opens the AI voice tutor, which teaches the lesson out loud. */
+  onTutor?: () => void;
 }) {
   const styles = useThemedStyles(createStyles);
   return (
@@ -70,6 +73,14 @@ export function LessonStartChoice({
           detail="Review the high-yield ideas and key points from the whole lesson at a glance."
           onPress={onSummary}
         />
+        {onTutor ? (
+          <Option
+            icon="sparkle"
+            title="AI voice tutor"
+            detail="Apex teaches the lesson out loud, one idea at a time, and asks you questions. Works in Chrome, Edge and Safari."
+            onPress={onTutor}
+          />
+        ) : null}
       </View>
     </Screen>
   );
