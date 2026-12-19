@@ -98,8 +98,11 @@ export async function moveAlerts({ mainDb, homeDb, uid, budgetMs = 7000, now = D
     await globalRef.set({ questionFlags: true, questionReports: true, done: true, at: new Date() });
   }
 
+  // Only the notes that are not there yet are written (this runs at every start; reading what is already
+  // here costs reads, which are far more plentiful on the free plan than writes).
+  const have = new Set((await homeDb.collection(`users/${uid}/notifications`).list(NOTES_PER_LEARNER * 3)).docs.map((item) => item.id));
   const notes = await mainDb.collection(`users/${uid}/notifications`).orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get();
-  await copyDocs(homeDb, notes.docs.map((item) => ({ path: `users/${uid}/notifications/${item.id}`, fields: item.fields })));
+  await copyDocs(homeDb, notes.docs.filter((item) => !have.has(item.id)).map((item) => ({ path: `users/${uid}/notifications/${item.id}`, fields: item.fields })));
   return { done: true };
 }
 

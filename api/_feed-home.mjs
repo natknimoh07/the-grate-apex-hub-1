@@ -78,7 +78,11 @@ export async function friendsOf(mainDb, uid) {
 export async function writeFeedUser({ mainDb, homeDb, uid }) {
   const username = await usernameOf(mainDb, uid);
   if (!username) throw new FeedHomeError(400, 'Choose a username first.');
-  await homeDb.doc(`feedUsers/${uid}`).set({ username, at: new Date() });
+  // Written only when it is missing or changed: a write at every start used up the free daily writes
+  // (2026-12-19: "Quota exceeded" from feed-token). Reads are far more plentiful.
+  const ref = homeDb.doc(`feedUsers/${uid}`);
+  const existing = await ref.get();
+  if (!existing.exists || existing.data().username !== username) await ref.set({ username, at: new Date() });
   return username;
 }
 
@@ -179,7 +183,10 @@ export async function copyPost({ mainDb, homeDb, postId, friendsCache }) {
   if (!snap.exists || !snap.fields) return null;
   const data = snap.data();
   await copyDocs(homeDb, [{ path: `posts/${postId}`, fields: snap.fields }]);
-  for (const name of ['likes', 'replies', 'views', 'stumpAnswers']) {
+  // The view records (posts/{id}/views) are not copied: a popular post has hundreds, they used up the free
+  // daily writes (2026-12-19), and the post keeps its viewCount. The only cost is that someone who saw a
+  // post before the move can add one more view if they open it again on a device that forgot.
+  for (const name of ['likes', 'replies', 'stumpAnswers']) {
     const page = await mainDb.collection(`posts/${postId}/${name}`).list(SUB_LIMIT);
     await copyDocs(homeDb, page.docs.map((item) => ({ path: `posts/${postId}/${name}/${item.id}`, fields: item.fields })));
   }

@@ -63,14 +63,20 @@ export function feedReady(): Promise<void> {
       // The token call also writes my username where the rules can read it, so it runs on every start.
       const { customToken } = await serverFeed<{ customToken: string }>('feed-token');
       if (grateApex7Auth.currentUser?.uid !== uid) await signInWithCustomToken(grateApex7Auth, customToken);
-      for (let step = 0; step < MOVE_STEPS; step += 1) {
-        const result = await serverFeed<{ done?: boolean }>('feed-move');
-        if (result.done) {
-          lastSync = Date.now();
-          return;
+      // Signed in: the feed works. If the copy of older posts fails (the free daily writes of the project
+      // used up, say) or is not finished, carry on with what is already there and try again soon.
+      try {
+        for (let step = 0; step < MOVE_STEPS; step += 1) {
+          const result = await serverFeed<{ done?: boolean }>('feed-move');
+          if (result.done) {
+            lastSync = Date.now();
+            return;
+          }
         }
+      } catch (error) {
+        console.warn('The feed copy did not finish; carrying on:', error);
       }
-      throw new Error('The feed is still being moved. Try again in a moment.');
+      lastSync = 0;
     })();
     ready = { uid, done };
     done.catch(() => { if (ready?.done === done) ready = null; });

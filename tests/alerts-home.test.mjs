@@ -258,3 +258,17 @@ test('the grate-apex-8 rules keep notes server-made, admins server-copied and ne
   assert.match(rules, /match \/\{document=\*\*\} \{\s+allow read, write: if false;/);
   assert.doesNotMatch(rules, /documents\/follows|documents\/users\/\$\(|documents\/posts/, 'follows, users and posts live in other projects');
 });
+
+test('the bell copy writes only the notes that are not there yet', async () => {
+  const main = fakeProject(mainSeed());
+  const home = fakeProject();
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann' });
+  let created = 0;
+  const original = home.db.createMissing;
+  home.db.createMissing = async (items) => { created += items.length; return original(items); };
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann' });
+  assert.equal(created, 0, 'a second start writes nothing');
+  main.docs.set('users/ann/notifications/n9', { data: { type: 'like', from: 'ben', read: false, createdAt: 9000 }, fields: { __raw: { type: 'like', from: 'ben', read: false, createdAt: 9000 } } });
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann' });
+  assert.equal(created, 1, 'only the new note is written');
+});

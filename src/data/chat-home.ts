@@ -61,11 +61,16 @@ export function chatReady(): Promise<void> {
         const { customToken } = await serverChat<{ customToken: string }>('chat-token');
         await signInWithCustomToken(grateApex6Auth, customToken);
       }
-      for (let step = 0; step < MOVE_STEPS; step += 1) {
-        const result = await serverChat<{ done?: boolean }>('chat-move');
-        if (result.done) return;
+      // Signed in: chats work. If copying older chats fails (the project's free daily writes used up, say)
+      // or is not finished, carry on with what is already there; the next start continues the copy.
+      try {
+        for (let step = 0; step < MOVE_STEPS; step += 1) {
+          const result = await serverChat<{ done?: boolean }>('chat-move');
+          if (result.done) return;
+        }
+      } catch (error) {
+        console.warn('The chat copy did not finish; carrying on:', error);
       }
-      throw new Error('Your chats are still being moved. Try again in a moment.');
     })();
     ready = { uid, done };
     done.catch(() => { if (ready?.done === done) ready = null; });

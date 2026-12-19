@@ -97,13 +97,18 @@ test('the health check names each project, says if it answers, and calls out a u
     { id: 'grate-apex-4', name: 'Battles', job: 'x', account: () => ({ quota: 1 }) },
     { id: 'grate-apex-5', name: 'Online status', job: 'x', account: () => null },
   ];
+  const written = [];
   const open = (account) => ({
     db: {
       doc: () => ({
         get: async () => {
-          if (account.quota) throw new Error('Quota exceeded.');
           if (account.slow) await new Promise((resolve) => setTimeout(resolve, 30));
           return { exists: false };
+        },
+        // A used-up allowance for writes shows only when the check writes too.
+        set: async (data) => {
+          if (account.quota) throw new Error('Quota exceeded.');
+          written.push(data);
         },
       }),
     },
@@ -118,11 +123,12 @@ test('the health check names each project, says if it answers, and calls out a u
   assert.equal(byId['grate-apex-4'].quota, true);
   assert.equal(byId['grate-apex-5'].configured, false);
   assert.ok(!JSON.stringify(report).includes('private_key'), 'no secret ever leaves the server');
+  assert.equal(written.length, 2, 'the two projects that answered were each written to once');
 });
 
 test('a project that never answers is reported as down, not waited for', async () => {
   const project = { id: 'grate-apex-8', name: 'x', job: 'y', account: () => ({ any: 1 }) };
-  const open = () => ({ db: { doc: () => ({ get: () => new Promise(() => {}) }) } });
+  const open = () => ({ db: { doc: () => ({ get: () => new Promise(() => {}), set: async () => {} }) } });
   const result = await probeProject(project, { open, timeoutMs: 50 });
   assert.equal(result.ok, false);
   assert.match(result.error, /did not answer/i);

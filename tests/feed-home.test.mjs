@@ -342,3 +342,38 @@ test('the app asks the server for a friend made later, copies a profile\'s posts
   assert.match(ended, /'chat-friendship'/);
   assert.match(ended, /'feed-friendship'/);
 });
+
+test('the username record is written only when it is missing or changed, and a post\'s view records are not copied', async () => {
+  const main = fakeProject(mainSeed());
+  const home = fakeProject();
+  let writes = 0;
+  const countedSet = home.db.doc;
+  home.db.doc = (path) => {
+    const ref = countedSet(path);
+    const set = ref.set;
+    ref.set = async (...args) => { if (path.startsWith('feedUsers/')) writes += 1; return set(...args); };
+    return ref;
+  };
+  await writeFeedUser({ mainDb: main.db, homeDb: home.db, uid: 'a' });
+  await writeFeedUser({ mainDb: main.db, homeDb: home.db, uid: 'a' });
+  await writeFeedUser({ mainDb: main.db, homeDb: home.db, uid: 'a' });
+  assert.equal(writes, 1, 'three sign-ins, one write');
+  main.docs.set('users/a', { data: { username: 'annie' }, fields: { __raw: { username: 'annie' } } });
+  await writeFeedUser({ mainDb: main.db, homeDb: home.db, uid: 'a' });
+  assert.equal(writes, 2, 'a changed name is written');
+  assert.equal(home.docs.get('feedUsers/a').data.username, 'annie');
+  // Views: the post is copied with its likes and comments but not its hundreds of view records.
+  main.docs.set('posts/p1/views/b', { data: { at: 1 }, fields: { __raw: { at: 1 } } });
+  main.docs.set('posts/p1/views/c', { data: { at: 2 }, fields: { __raw: { at: 2 } } });
+  await copyPost({ mainDb: main.db, homeDb: home.db, postId: 'p1', friendsCache: new Map() });
+  assert.ok(home.docs.has('posts/p1/likes/b'));
+  assert.ok(![...home.docs.keys()].some((key) => key.includes('/views/')), 'no view records copied');
+});
+
+test('the apps carry on when the copy step fails, so a used-up allowance cannot make a feature unusable', () => {
+  for (const file of ['src/data/feed-home.ts', 'src/data/chat-home.ts', 'src/data/alerts-home.ts']) {
+    const source = read(file);
+    assert.match(source, /carrying on|carry on/i, file);
+    assert.doesNotMatch(source, /is still being moved\. Try again/, `${file} must not fail when the copy is slow`);
+  }
+});

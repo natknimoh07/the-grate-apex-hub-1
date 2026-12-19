@@ -612,6 +612,10 @@ The full redesign rationale is in `docs/redesign-notes.md`.
 * Firebase needs a recent sign-in: a password field for email accounts, a Google pop-up for Google accounts in a browser. The installed app cannot open pop-ups, so there (and when a pop-up fails) the learner is asked to sign out, sign in again and delete straight away.
 * Likes and replies on other people's posts need two collection-group indexes (likes.username, replies.authorUid); until they exist those two steps are skipped and the Vercel log has the link to create them.
 
+### Free daily writes of the new projects (2026-12-19)
+
+Each Firebase project on the free plan has its own daily limit (20,000 writes, 50,000 reads; it resets at 08:00 GMT). Vercel's runtime errors on 2026-12-19 showed "Quota exceeded" from `feed-token` and `feed-move` (grate-apex-7). Causes found and fixed: the feed copy wrote every post's view records (hundreds per popular post; they are no longer copied, only the post's `viewCount` is), the sign-in wrote the username record at every start (now only when missing or changed), and the bell copy tried to write the newest 100 notes at every start (now only those not there yet). The three apps (`feed-home.ts`, `chat-home.ts`, `alerts-home.ts`) no longer fail when the copy step fails: they carry on with what is already copied and try again at the next start. Settings → Help → Project health now writes a small test document as well as reading, so a used-up allowance for writes shows as "Quota". Look at Firebase console → the project → Usage when a project misbehaves. When adding a feature on one of these projects, count the writes per learner per day.
+
 ### Admin tools (owner, 2026-12-19)
 
 An admin is an ordinary account whose user id has a document in the main project's `admins` collection (add it in the Firebase console: Document ID = the User UID; any field will do). `useIsAdmin` (`experience-sync.tsx`) reads it; the server checks it again for every admin action (`api/_admin-tools.mjs`, `requireAdmin`). grate-apex-8 keeps a copy for its report rules, refreshed at every sign-in (`alerts-token`). What an admin sees, all under Settings → Help:

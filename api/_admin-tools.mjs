@@ -96,7 +96,13 @@ export async function probeProject(project, { open = (account) => restAdmin(acco
   if (!account) return { id: project.id, name: project.name, job: project.job, configured: false, ok: false, error: 'Its service account is not set in Vercel.' };
   const started = Date.now();
   try {
-    await withTimeout(open(account).db.doc('systemStatus/health').get(), timeoutMs);
+    // A read, and a small write: the free plan's daily limits for writes and reads are separate, and writes
+    // are the ones that run out first (2026-12-19).
+    const ref = open(account).db.doc('systemStatus/health');
+    await withTimeout((async () => {
+      await ref.get();
+      await ref.set({ checkedAt: new Date() });
+    })(), timeoutMs);
     return { id: project.id, name: project.name, job: project.job, configured: true, ok: true, ms: Date.now() - started };
   } catch (error) {
     const message = String(error?.message ?? error).replace(/\s+/g, ' ').slice(0, 200);

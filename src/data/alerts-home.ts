@@ -61,11 +61,16 @@ export function alertsReady(): Promise<void> {
       await grateApex8Auth.authStateReady();
       const { customToken } = await serverAlerts<{ customToken: string }>('alerts-token');
       if (grateApex8Auth.currentUser?.uid !== uid) await signInWithCustomToken(grateApex8Auth, customToken);
-      for (let step = 0; step < MOVE_STEPS; step += 1) {
-        const result = await serverAlerts<{ done?: boolean }>('alerts-move');
-        if (result.done) return;
+      // Signed in: they work. If the copy fails (the project's free daily writes used up, say) or is not
+      // finished, carry on with what is already there; the next start continues it.
+      try {
+        for (let step = 0; step < MOVE_STEPS; step += 1) {
+          const result = await serverAlerts<{ done?: boolean }>('alerts-move');
+          if (result.done) return;
+        }
+      } catch (error) {
+        console.warn('The notification copy did not finish; carrying on:', error);
       }
-      throw new Error('Your notifications are still being moved. Try again in a moment.');
     })();
     ready = { uid, done };
     done.catch(() => { if (ready?.done === done) ready = null; });
