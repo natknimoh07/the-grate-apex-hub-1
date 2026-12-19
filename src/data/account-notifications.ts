@@ -8,7 +8,8 @@ import { collection, doc, limit, onSnapshot, orderBy, query, type QueryDocumentS
 import { useSyncExternalStore } from 'react';
 
 import type { AppNotification } from '@/data/notifications';
-import { auth, db } from '@/lib/firebase';
+import { alertsDb, alertsReady, whenAlertsReady } from '@/data/alerts-home';
+import { auth } from '@/lib/firebase';
 
 export type AccountNotification = AppNotification & { kind: string; from: string; fromName: string | null; read: boolean; docId: string };
 
@@ -72,7 +73,8 @@ export async function markAccountNotificationsRead(ids: readonly string[]) {
   if (!targets.length) return;
   items = items.map((item) => (targets.includes(item) ? { ...item, read: true } : item));
   notify();
-  await Promise.all(targets.map((item) => updateDoc(doc(db, 'users', uid, 'notifications', item.docId), { read: true }).catch(() => {})));
+  await alertsReady().catch(() => undefined);
+  await Promise.all(targets.map((item) => updateDoc(doc(alertsDb, 'users', uid, 'notifications', item.docId), { read: true }).catch(() => {})));
 }
 
 // Live: one listener on my newest 40 notifications, so Firebase sends only new
@@ -91,17 +93,18 @@ function watch(uid: string | null) {
     if (items.length) { items = []; notify(); }
     return;
   }
-  stop = onSnapshot(
-    query(collection(db, 'users', uid, 'notifications'), orderBy('createdAt', 'desc'), limit(40)),
+  const failed = () => {
+    // Offline or signing out: keep the last list and try again shortly.
+    if (watching !== uid) return;
+    stop = null;
+    watching = null;
+    retry = setTimeout(() => watch(auth.currentUser?.uid ?? null), 30_000);
+  };
+  stop = whenAlertsReady(() => onSnapshot(
+    query(collection(alertsDb, 'users', uid, 'notifications'), orderBy('createdAt', 'desc'), limit(40)),
     (snap) => apply(snap.docs),
-    () => {
-      // Offline or signing out: keep the last list and try again shortly.
-      if (watching !== uid) return;
-      stop = null;
-      watching = null;
-      retry = setTimeout(() => watch(auth.currentUser?.uid ?? null), 30_000);
-    }
-  );
+    failed
+  ), failed);
 }
 
 let started = false;

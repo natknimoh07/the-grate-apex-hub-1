@@ -32,6 +32,7 @@ import { cleanMedia, optimized, safeUrl, uploadMedia, uploadVoiceNote } from '@/
 import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
 import { FEED_ON_GRATE_APEX_7, feedDb, feedReady, feedSyncSoon, serverFeed } from '@/data/feed-home';
 import { friendshipEnded } from '@/data/friendship-ended';
+import { ALERTS_ON_GRATE_APEX_8, sendBellNote } from '@/data/alerts-home';
 import { readPresence, watchPresence } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceInteraction } from '@/lib/web-push';
@@ -677,8 +678,11 @@ export async function deleteCommunityPost(postId: string) {
  */
 async function notifyAccount(to: string, me: { uid: string; username: string }, type: 'like' | 'comment' | 'reply', text: string, push: Record<string, string>, id?: string) {
   if (to === me.uid) return;
+  // On grate-apex-8 the server checks the note is real and leaves it (api/_alerts-home.mjs).
   const ref = id ? doc(db, 'users', to, 'notifications', id) : doc(collection(db, 'users', to, 'notifications'));
-  const wrote = await setDoc(ref, { type, from: me.uid, fromName: me.username, ...(text ? { text: text.slice(0, 100) } : {}), read: false, createdAt: Date.now() }).then(() => true, () => false);
+  const wrote = ALERTS_ON_GRATE_APEX_8
+    ? await sendBellNote({ to, type, ...(id ? { id } : {}), ...(text ? { text: text.slice(0, 100) } : {}) })
+    : await setDoc(ref, { type, from: me.uid, fromName: me.username, ...(text ? { text: text.slice(0, 100) } : {}), read: false, createdAt: Date.now() }).then(() => true, () => false);
   if (wrote) void announceInteraction({ ...push, to });
 }
 

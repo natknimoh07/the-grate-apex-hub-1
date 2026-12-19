@@ -7,6 +7,9 @@
 // Settings → Help → Reported questions.
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
+import { adminToken } from './_admin.mjs';
+import { alertsHomeAccount, alertsHomeIsEight } from './_alerts-home.mjs';
+
 const PROJECT = 'grate-apex';
 const KEYS = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'));
 const DESTINATION = 'theapexhub921@gmail.com';
@@ -37,8 +40,12 @@ async function savedReport(uid, questionId, userToken) {
   let qkey = questionId.replace(/\//g, '|').replace(/^\.+$/, '_').slice(0, 300);
   if (/^__.*__$/.test(qkey)) qkey = `q${qkey}`;
   const id = `${qkey}_${uid}`;
-  const response = await fetch(`${FIRESTORE}/questionReports/${encodeURIComponent(id)}`, {
-    headers: { authorization: `Bearer ${userToken}` },
+  // On grate-apex-8 the report is there; the main sign-in cannot open it, so the project's own service
+  // account does (the learner is still checked against the report's own uid below).
+  const home = alertsHomeIsEight() ? alertsHomeAccount() : null;
+  const base = home ? `https://firestore.googleapis.com/v1/projects/${home.project_id}/databases/(default)/documents` : FIRESTORE;
+  const response = await fetch(`${base}/questionReports/${encodeURIComponent(id)}`, {
+    headers: { authorization: `Bearer ${home ? await adminToken(home) : userToken}` },
   });
   if (response.status === 404 || response.status === 403) return null;
   if (!response.ok) return 'unavailable';

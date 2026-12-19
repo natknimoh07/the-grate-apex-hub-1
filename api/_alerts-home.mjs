@@ -1,0 +1,185 @@
+// Bell notifications and question reports in grate-apex-8 (owner, 2026-12-19: "grateapex-8 for bell
+// notifications and question reports").
+//
+// The app uses grate-apex-8 for these only when the Vercel setting EXPO_PUBLIC_ALERTS_HOME is
+// "grate-apex-8" (the app reads it when it is built, this server reads it at run time, so one setting
+// switches both). Until then nothing here runs and they stay in the main project as before.
+//
+// grate-apex-8's rules cannot look at the main project's follows, blocks, usernames or admins list, nor at
+// the feed's likes and comments, so the server does what depends on them (service account, not affected
+// by rules):
+//   alerts-token   a sign-in for grate-apex-8; and whether this learner is an admin (main: admins/{uid}) is
+//                  copied to admins/{uid} here, where the report rules can look at it
+//   alerts-move    copies the learner's bell notes, and (once, shared) every question report and counter
+//   note-send      leaves a bell note for someone: the server checks it matches something that really
+//                  happened (a follow, a like, a comment, friends), that the sender is not blocked, and
+//                  writes the sender's real username
+// Reading and marking bell notes read, sending a question report, the "being checked" counters and an
+// admin closing a report are done by the app straight from firestore.grate-apex-8.rules.
+import { serviceAccount } from './_admin.mjs';
+import { restAdmin } from './_admin-rest.mjs';
+import { feedHomeAccount, feedHomeIsSeven } from './_feed-home.mjs';
+
+export const ALERTS_ACCOUNT_VARIABLES = [
+  'GRATEAPEX_8_SERVICE_ACCOUNT',
+  'GRATEAPEX_8_FIREBASE_SERVICE_ACCOUNT',
+  'GRATE_APEX_8_FIREBASE_SERVICE_ACCOUNT',
+  'GRATE_APEX_8_SERVICE_ACCOUNT',
+];
+export const ALERTS_ACTIONS = new Set(['alerts-token', 'alerts-move', 'note-send']);
+
+/** The service account for grate-apex-8, or null when none of the settings holds a usable key. */
+export function alertsHomeAccount() {
+  for (const variable of ALERTS_ACCOUNT_VARIABLES) {
+    const account = serviceAccount(variable);
+    if (account) return account;
+  }
+  return null;
+}
+
+/** True when bell notifications and question reports are switched to grate-apex-8. */
+export const alertsHomeIsEight = (env = process.env) => String(env.EXPO_PUBLIC_ALERTS_HOME ?? '').trim() === 'grate-apex-8';
+
+export class AlertsHomeError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+const ID = /^[A-Za-z0-9_-]{1,120}$/;
+const POST_ID = /^[A-Za-z0-9]{6,64}$/;
+const NOTE_TYPES = new Set(['like', 'comment', 'reply', 'follow', 'reshare', 'message', 'battle', 'support']);
+const NOTES_PER_LEARNER = 100;
+const COPY_BATCH = 20;
+
+async function copyDocs(homeDb, items) {
+  let created = 0;
+  for (let i = 0; i < items.length; i += COPY_BATCH) created += await homeDb.createMissing(items.slice(i, i + COPY_BATCH));
+  return created;
+}
+
+// ─── Sign-in ─────────────────────────────────────────────────────────────────
+/** Mirrors "is this learner an admin?" from the main project into admins/{uid} here. Returns the answer. */
+export async function syncAdmin({ mainDb, homeDb, uid }) {
+  const isAdmin = (await mainDb.doc(`admins/${uid}`).get()).exists;
+  const ref = homeDb.doc(`admins/${uid}`);
+  const there = (await ref.get()).exists;
+  if (isAdmin && !there) await ref.set({ at: new Date() });
+  else if (!isAdmin && there) await ref.delete();
+  return isAdmin;
+}
+
+// ─── The move ────────────────────────────────────────────────────────────────
+/**
+ * Copies what the app needs from the main project, create-only, in steps:
+ *   shared (once, whoever comes first): every question report and every "being checked" counter;
+ *   mine: my newest bell notes (also run at every start, so notes left by older app versions arrive).
+ */
+export async function moveAlerts({ mainDb, homeDb, uid, budgetMs = 7000, now = Date.now }) {
+  const started = now();
+  const timeUp = () => now() - started > budgetMs;
+
+  const globalRef = homeDb.doc('alertMoves/global');
+  const global = (await globalRef.get()).data?.() ?? {};
+  if (global.done !== true) {
+    for (const name of ['questionFlags', 'questionReports']) {
+      if (global[name]) continue;
+      let token;
+      do {
+        if (timeUp()) return { done: false };
+        const page = await mainDb.collection(name).list(300, token);
+        await copyDocs(homeDb, page.docs.map((item) => ({ path: `${name}/${item.id}`, fields: item.fields })));
+        token = page.nextPageToken ?? undefined;
+      } while (token);
+      global[name] = true;
+      await globalRef.set({ ...global, done: false, at: new Date() });
+    }
+    await globalRef.set({ questionFlags: true, questionReports: true, done: true, at: new Date() });
+  }
+
+  const notes = await mainDb.collection(`users/${uid}/notifications`).orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get();
+  await copyDocs(homeDb, notes.docs.map((item) => ({ path: `users/${uid}/notifications/${item.id}`, fields: item.fields })));
+  return { done: true };
+}
+
+// ─── Bell notes ──────────────────────────────────────────────────────────────
+const usernameOf = async (mainDb, uid) => {
+  const snap = await mainDb.doc(`users/${uid}`).get();
+  return snap.exists ? snap.data().username ?? null : null;
+};
+const exists = async (db, path) => (await db.doc(path).get()).exists;
+const friends = async (mainDb, a, b) => (await exists(mainDb, `follows/${a}_${b}`)) && (await exists(mainDb, `follows/${b}_${a}`));
+
+/**
+ * Does this note match something that happened? (The main project's rules did this by looking the thing
+ * up; the like and comment documents are in the feed's project, `feedDb`.)
+ */
+export async function noteMatchesReality({ mainDb, feedDb, me, to, type, id }) {
+  const part = id.split('_');
+  if (type === 'follow') return id === `follow_${me}` && (await exists(mainDb, `follows/${me}_${to}`));
+  if (type === 'like') {
+    if (part.length !== 3 || part[0] !== 'like' || part[2] !== me || !POST_ID.test(part[1])) return false;
+    const post = await feedDb.doc(`posts/${part[1]}`).get();
+    return post.exists && post.data().authorUid === to && (await exists(feedDb, `posts/${part[1]}/likes/${me}`));
+  }
+  if (type === 'comment' || type === 'reply') {
+    if (part.length !== 3 || part[0] !== type || !POST_ID.test(part[1]) || !ID.test(part[2])) return false;
+    const reply = await feedDb.doc(`posts/${part[1]}/replies/${part[2]}`).get();
+    if (!reply.exists || reply.data().authorUid !== me) return false;
+    if (type === 'comment') {
+      const post = await feedDb.doc(`posts/${part[1]}`).get();
+      return post.exists && post.data().authorUid === to;
+    }
+    const parentId = reply.data().parentId;
+    if (typeof parentId !== 'string' || !ID.test(parentId)) return false;
+    const parent = await feedDb.doc(`posts/${part[1]}/replies/${parentId}`).get();
+    return parent.exists && parent.data().authorUid === to;
+  }
+  if (type === 'reshare' || type === 'message' || type === 'battle') return friends(mainDb, me, to);
+  if (type === 'support') return exists(mainDb, `admins/${me}`);
+  return false;
+}
+
+/** Leaves a bell note for `to`, after checking it. Returns `{ sent: boolean }`; a repeat of the same note is not sent twice. */
+export async function sendNote({ mainDb, homeDb, feedDb, uid, body }) {
+  const to = typeof body?.to === 'string' ? body.to : '';
+  const type = typeof body?.type === 'string' ? body.type : '';
+  if (!ID.test(to) || to === uid || !NOTE_TYPES.has(type)) throw new AlertsHomeError(400, 'Bad request.');
+  const id = typeof body?.id === 'string' && ID.test(body.id) ? body.id : `n${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  if (await exists(mainDb, `blocks/${to}_${uid}`)) return { sent: false };
+  if (!(await noteMatchesReality({ mainDb, feedDb, me: uid, to, type, id }))) throw new AlertsHomeError(403, 'That is not something you can notify about.');
+  const fromName = await usernameOf(mainDb, uid);
+  if (!fromName) throw new AlertsHomeError(400, 'Choose a username first.');
+  const note = { type, from: uid, fromName, read: false, createdAt: new Date() };
+  if (typeof body?.text === 'string' && body.text.trim()) note.text = body.text.trim().slice(0, 100);
+  if (type === 'battle' && typeof body?.battleId === 'string' && /^b[a-z0-9]+$/.test(body.battleId)) note.battleId = body.battleId;
+  try {
+    await homeDb.doc(`users/${to}/notifications/${id}`).set(note, { exists: false });
+  } catch (error) {
+    if (error?.code === 9) return { sent: false }; // the same note is already there
+    throw error;
+  }
+  return { sent: true };
+}
+
+/** The server side of the three actions above: `{ status, body }` for api/battle.mjs. */
+export async function handleAlertsAction({ action, mainAdmin, uid, body, homeAdmin = null, feedAdmin = null }) {
+  const home = homeAdmin ?? (alertsHomeAccount() ? restAdmin(alertsHomeAccount()) : null);
+  if (!home) return { status: 503, body: { error: 'Notifications are not connected on the server yet.', code: 'alerts-home-not-configured' } };
+  const feed = feedAdmin ?? (feedHomeIsSeven() && feedHomeAccount() ? restAdmin(feedHomeAccount()) : mainAdmin);
+  const parts = { mainDb: mainAdmin.db, homeDb: home.db, uid };
+  try {
+    if (action === 'alerts-token') {
+      const admin = await syncAdmin(parts);
+      return { status: 200, body: { customToken: await home.auth.createCustomToken(uid), admin } };
+    }
+    if (action === 'alerts-move') return { status: 200, body: await moveAlerts(parts) };
+    if (action === 'note-send') return { status: 200, body: await sendNote({ ...parts, feedDb: feed.db, body }) };
+    return { status: 400, body: { error: 'Unknown action.' } };
+  } catch (error) {
+    if (error instanceof AlertsHomeError) return { status: error.status, body: { error: error.message } };
+    console.error(`Alerts action ${action} failed:`, error);
+    return { status: 503, body: { error: 'Notifications could not be reached. Try again in a moment.' } };
+  }
+}

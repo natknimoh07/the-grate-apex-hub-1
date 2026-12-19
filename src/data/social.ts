@@ -26,6 +26,7 @@ import { API_BASE } from '@/lib/live-site';
 import { auth, db } from '@/lib/firebase';
 import { feedDb, feedReady } from '@/data/feed-home';
 import { friendshipEnded } from '@/data/friendship-ended';
+import { ALERTS_ON_GRATE_APEX_8, sendBellNote } from '@/data/alerts-home';
 import { readPresenceMany } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceFollow } from '@/lib/web-push';
@@ -355,7 +356,8 @@ export async function sendFriendRequest(targetUserId: string) {
     // Their bell (both apps). Best effort: the follow above is what matters. One note per
     // follower (id follow_<me>, checked by the rules since 2026-11-10), so following and
     // unfollowing again and again can't fill someone's bell.
-    await setDoc(doc(db, 'users', targetUserId, 'notifications', `follow_${me}`), {
+    if (ALERTS_ON_GRATE_APEX_8) await sendBellNote({ to: targetUserId, type: 'follow', id: `follow_${me}` });
+    else await setDoc(doc(db, 'users', targetUserId, 'notifications', `follow_${me}`), {
       type: 'follow', from: me, fromName: myName, read: false, createdAt: Date.now(),
     }).catch(() => undefined);
     // And a push to their phone, if they have alerts on (best effort).

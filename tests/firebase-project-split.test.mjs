@@ -142,7 +142,7 @@ test('league table, settlement and app all stay on grate-apex-3', () => {
 test('battles live in grate-apex-4 and move old records over once', () => {
   const server = read('api/battle.mjs');
   assert.match(server, /const battleAdmin = scheduledMockAdmin \?\? previousBattleAdmin;/);
-  assert.match(server, /firestoreStore\(battleDb, admin\.db, mirrorDb, mover\)/);
+  assert.match(server, /firestoreStore\(battleDb, notificationsDb, mirrorDb, mover\)/); // bell notes go where bell notes live (admin.db until they move to grate-apex-8)
   // Old records come from grate-apex-3 and GrAte Apex Live (server/battle-move.mjs, tested in
   // tests/battle-move.test.mjs); a project that has run out no longer stops the battle.
   assert.match(server, /read\(`battleStats\/\$\{uid\}`, 'stats'\)/);

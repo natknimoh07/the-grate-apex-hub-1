@@ -1,0 +1,98 @@
+// Where bell notifications and question reports live (owner, 2026-12-19: "grateapex-8 for bell
+// notifications and question reports").
+//
+// By default they are in the main project, as always. When the Vercel setting EXPO_PUBLIC_ALERTS_HOME is
+// "grate-apex-8" (and grate-apex-8's web config is set), the app reads and writes them in grate-apex-8
+// instead: the app signs in there with a custom token (`alerts-token`, which also copies "is this learner
+// an admin?" across), and the server copies the learner's newest bell notes, and once for everybody every
+// question report and counter (`alerts-move`).
+//
+// `alertsDb` is what every bell-note and question-report read or write uses. The setting is read when
+// the app is built, so it is one fixed answer for a build (undo it by clearing the setting and
+// redeploying). Leaving a note for someone else goes through the server (`note-send`), which checks it
+// matches something that really happened: grate-apex-8's rules cannot see the follows, likes or comments.
+import { signInWithCustomToken } from 'firebase/auth';
+import type { Firestore, Unsubscribe } from 'firebase/firestore';
+
+import { auth, db } from '@/lib/firebase';
+import { grateApex8Auth, grateApex8Db, grateApex8FirebaseConfigured } from '@/lib/grate-apex-8-firebase';
+import { API_BASE } from '@/lib/live-site';
+
+export const ALERTS_ON_GRATE_APEX_8 = process.env.EXPO_PUBLIC_ALERTS_HOME === 'grate-apex-8' && grateApex8FirebaseConfigured;
+
+/** The Firestore that holds bell notifications, question reports and their counters. */
+export const alertsDb: Firestore = ALERTS_ON_GRATE_APEX_8 ? grateApex8Db : db;
+
+type AlertsAction = 'alerts-token' | 'alerts-move' | 'note-send';
+
+/** A call to the alerts part of /api/battle with the learner's main sign-in. */
+export async function serverAlerts<T = Record<string, unknown>>(action: AlertsAction, body: Record<string, unknown> = {}): Promise<T> {
+  await auth.authStateReady();
+  const token = await auth.currentUser?.getIdToken().catch(() => undefined);
+  if (!token) throw new Error('Please sign in again.');
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}/api/battle`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+      body: JSON.stringify({ action, ...body }),
+    });
+  } catch {
+    throw new Error('No connection. Check your internet and try again.');
+  }
+  const data = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(String(data?.error ?? 'Notifications could not be reached. Try again in a moment.'));
+  return data as T;
+}
+
+const MOVE_STEPS = 30;
+
+let ready: { uid: string; done: Promise<void> } | null = null;
+
+/** Resolves when they can be used: at once on the main project; after sign-in and the copy on grate-apex-8. */
+export function alertsReady(): Promise<void> {
+  if (!ALERTS_ON_GRATE_APEX_8) return Promise.resolve();
+  return (async () => {
+    await auth.authStateReady();
+    const uid = auth.currentUser?.uid;
+    if (!uid) throw new Error('Please sign in again.');
+    if (ready?.uid === uid) return ready.done;
+    const done = (async () => {
+      await grateApex8Auth.authStateReady();
+      const { customToken } = await serverAlerts<{ customToken: string }>('alerts-token');
+      if (grateApex8Auth.currentUser?.uid !== uid) await signInWithCustomToken(grateApex8Auth, customToken);
+      for (let step = 0; step < MOVE_STEPS; step += 1) {
+        const result = await serverAlerts<{ done?: boolean }>('alerts-move');
+        if (result.done) return;
+      }
+      throw new Error('Your notifications are still being moved. Try again in a moment.');
+    })();
+    ready = { uid, done };
+    done.catch(() => { if (ready?.done === done) ready = null; });
+    return done;
+  })();
+}
+
+/** Starts a listener once ready (at once on the main project). The returned function stops it. */
+export function whenAlertsReady(start: () => Unsubscribe, onFail?: (error: unknown) => void): Unsubscribe {
+  if (!ALERTS_ON_GRATE_APEX_8) return start();
+  let stopped = false;
+  let stop: Unsubscribe = () => {};
+  void alertsReady().then(
+    () => { if (!stopped) stop = start(); },
+    (error) => { if (!stopped) onFail?.(error); },
+  );
+  return () => { stopped = true; stop(); };
+}
+
+/**
+ * Leaves a bell note for someone on grate-apex-8, through the server (it checks the note is real and
+ * writes my real username). Returns whether a new note was left. Only used while ALERTS_ON_GRATE_APEX_8.
+ */
+export async function sendBellNote(note: { to: string; type: 'like' | 'comment' | 'reply' | 'follow' | 'reshare' | 'message' | 'battle' | 'support'; id?: string; text?: string; battleId?: string }): Promise<boolean> {
+  try {
+    return (await serverAlerts<{ sent?: boolean }>('note-send', note)).sent === true;
+  } catch {
+    return false;
+  }
+}

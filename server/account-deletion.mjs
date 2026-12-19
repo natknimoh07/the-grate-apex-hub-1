@@ -239,6 +239,18 @@ export async function deleteFromProject({ db, FieldValue, name, username }, uid,
     }
   }
 
+  // Bell notifications and question reports (grate-apex-8): my bell, my admin mark and my own reports.
+  // The public "being checked" counters have no names and stay.
+  if (name === 'grate-apex-8') {
+    await db.recursiveDelete(db.doc(`users/${uid}`));
+    documents += 1;
+    await gone(db.doc(`admins/${uid}`));
+    for (const report of (await db.collection('questionReports').where('uid', '==', uid).get()).docs) {
+      await report.ref.delete();
+      documents += 1;
+    }
+  }
+
   // Online status (grate-apex-5).
   await gone(db.doc(`presence/${uid}`));
 

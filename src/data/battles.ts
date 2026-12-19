@@ -12,6 +12,7 @@
 // they are not tamper-proof; a server referee would be needed for that.
 import { arrayUnion, collection, doc, getDoc, getDocFromServer, getDocs, limit, onSnapshot, query, runTransaction, serverTimestamp, setDoc, where, writeBatch, type Unsubscribe } from 'firebase/firestore';
 
+import { ALERTS_ON_GRATE_APEX_8, sendBellNote } from '@/data/alerts-home';
 import { auth, db } from '@/lib/firebase';
 import { track } from '@/lib/analytics';
 import { announceBattleAccepted } from '@/lib/web-push';
@@ -216,16 +217,20 @@ export async function createBattle(opponent: { userId: string; username: string 
   batch.set(ref, { battlesOut: { ...Object.fromEntries(kept), [id]: entry }, battleTo: arrayUnion(opponent.userId) }, { merge: true });
   // The account bell listens to this collection across devices. Push alerts are
   // sent separately and may be unavailable when notifications are disabled.
-  batch.set(doc(collection(db, 'users', opponent.userId, 'notifications')), {
-    type: 'battle',
-    from: uid,
-    fromName: data.username ?? '',
-    battleId: id,
-    text: `challenged you to a ${course.name} battle`,
-    read: false,
-    createdAt: serverTimestamp(),
-  });
+  if (!ALERTS_ON_GRATE_APEX_8) {
+    batch.set(doc(collection(db, 'users', opponent.userId, 'notifications')), {
+      type: 'battle',
+      from: uid,
+      fromName: data.username ?? '',
+      battleId: id,
+      text: `challenged you to a ${course.name} battle`,
+      read: false,
+      createdAt: serverTimestamp(),
+    });
+  }
   await batch.commit();
+  // On grate-apex-8 the bell note is left by the server, after the challenge is saved.
+  if (ALERTS_ON_GRATE_APEX_8) void sendBellNote({ to: opponent.userId, type: 'battle', battleId: id, text: `challenged you to a ${course.name} battle` });
   track('battle_start', { course: course.id });
   return fromOut(id, uid, data.username ?? null, entry, undefined);
 }

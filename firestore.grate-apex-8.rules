@@ -1,0 +1,97 @@
+rules_version = '2';
+
+// grate-apex-8: bell notifications and question reports (owner, 2026-12-19). Publish this file as the
+// Firestore rules of the grate-apex-8 project (Firestore Database -> Rules).
+//
+// Learners sign in here with a custom token the server makes for their main account (api/_alerts-home.mjs,
+// action alerts-token), so request.auth.uid is the same uid as in the main project. These rules cannot look
+// at the main project's follows, blocks, usernames or admins list, nor at the feed's likes and comments, so:
+//   - a bell note is left by the server (action note-send), which checks it matches something that really
+//     happened and writes the sender's real username; the app can only read, mark read and delete its own;
+//   - admins/{uid} is a copy of the main project's admins list, made by the server at every sign-in, so the
+//     report rules below can tell an admin; nobody can write it from the app.
+// Question reports and their counters work as in the main project: they only look at each other and at
+// admins/{uid}, all in this project.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Bell notes ("X liked your post"): only the recipient can read, mark as read or delete them.
+    match /users/{uid}/notifications/{nid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']);
+      allow create: if false;
+    }
+
+    // "Report this question" (src/data/question-reports.ts): one private report per learner per question
+    // (id <question key>_<uid>). The learner and admins read it; admins close it.
+    match /questionReports/{id} {
+      allow create: if signedIn()
+        && id == request.resource.data.qkey + '_' + request.auth.uid
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['qid', 'qkey', 'uid', 'reason', 'note', 'text', 'where', 'status', 'createdAt'])
+        && request.resource.data.qid is string && request.resource.data.qid.size() > 0 && request.resource.data.qid.size() <= 300
+        && request.resource.data.qkey is string && request.resource.data.qkey.size() > 0 && request.resource.data.qkey.size() <= 300
+        && request.resource.data.reason in ['wrong-answer', 'typo', 'unclear', 'options', 'other']
+        && request.resource.data.note is string && request.resource.data.note.size() <= 500
+        && request.resource.data.text is string && request.resource.data.text.size() <= 600
+        && request.resource.data.where is string && request.resource.data.where.size() <= 120
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time;
+      // resource == null: asking for a report that doesn't exist yet (has this learner reported it?)
+      // returns nothing instead of being refused.
+      allow read: if signedIn()
+        && (resource == null || resource.data.uid == request.auth.uid || isAdmin());
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['open', 'fixed', 'dismissed'];
+      allow delete: if false;
+    }
+
+    // How many learners reported each question (public counts, no names), so a question several learners say
+    // has a wrong answer shows "being checked". A learner can only add one, in the same write as their own
+    // new report; admins set `cleared` after checking the question.
+    match /questionFlags/{qkey} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && !exists(/databases/$(database)/documents/questionReports/$(qkey + '_' + request.auth.uid))
+        && existsAfter(/databases/$(database)/documents/questionReports/$(qkey + '_' + request.auth.uid))
+        && request.resource.data.keys().hasOnly(['qid', 'count', 'wrong', 'cleared', 'updatedAt'])
+        && request.resource.data.qid == getAfter(/databases/$(database)/documents/questionReports/$(qkey + '_' + request.auth.uid)).data.qid
+        && request.resource.data.count == 1
+        && request.resource.data.wrong == (getAfter(/databases/$(database)/documents/questionReports/$(qkey + '_' + request.auth.uid)).data.reason == 'wrong-answer' ? 1 : 0)
+        && request.resource.data.cleared == 0
+        && request.resource.data.updatedAt == request.time;
+      allow update: if signedIn() && (
+        (!exists(/databases/$(database)/documents/questionReports/$(qkey + '_' + request.auth.uid))
+          && existsAfter(/databases/$(database)/documents/questionReports/$(qkey + '_' + request.auth.uid))
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['count', 'wrong', 'updatedAt'])
+          && request.resource.data.count == resource.data.count + 1
+          && request.resource.data.wrong == resource.data.wrong + (getAfter(/databases/$(database)/documents/questionReports/$(qkey + '_' + request.auth.uid)).data.reason == 'wrong-answer' ? 1 : 0)
+          && request.resource.data.updatedAt == request.time)
+        || (isAdmin()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['cleared'])
+          && request.resource.data.cleared is int
+          && request.resource.data.cleared >= 0
+          && request.resource.data.cleared <= resource.data.wrong));
+      allow delete: if false;
+    }
+
+    // Everything else (alertMoves, the server's own notes) is refused to the app.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

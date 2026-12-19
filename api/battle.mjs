@@ -23,6 +23,7 @@ import { battleMover, moveMemory, MOVE_PENDING, withoutMovePending } from '../se
 import { presenceServiceAccount } from './_presence-project.mjs';
 import { CHAT_ACTIONS, handleChatAction } from './_chat-home.mjs';
 import { FEED_ACTIONS, handleFeedAction } from './_feed-home.mjs';
+import { ALERTS_ACTIONS, alertsHomeAccount, alertsHomeIsEight, handleAlertsAction } from './_alerts-home.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -236,6 +237,13 @@ export default async function handler(req, res) {
     return res.status(result.status).json(result.body);
   }
 
+  // Bell notifications and question reports in grate-apex-8 (owner, 2026-12-19): sign-in token, the copy,
+  // and leaving a note for someone (api/_alerts-home.mjs). Used only when EXPO_PUBLIC_ALERTS_HOME is set.
+  if (ALERTS_ACTIONS.has(body.action)) {
+    const result = await handleAlertsAction({ action: body.action, mainAdmin: admin, uid, body });
+    return res.status(result.status).json(result.body);
+  }
+
   if (body.action === 'scheduled-mock') {
     const result = await handleScheduledMock({ admin: scheduledMockAdmin, uid, body });
     return res.status(result.status).json(result.body);
@@ -368,7 +376,9 @@ export default async function handler(req, res) {
     // Battles are no longer copied into grate-apex-3 on every read and write (owner, 2026-12-12):
     // the copies used up that project's daily writes.
     const mirrorDb = null;
-    const store = firestoreStore(battleDb, admin.db, mirrorDb, mover);
+    // A challenge's bell note goes where bell notes live (grate-apex-8 once they moved there).
+    const notificationsDb = alertsHomeIsEight() && alertsHomeAccount() ? restAdmin(alertsHomeAccount()).db : admin.db;
+    const store = firestoreStore(battleDb, notificationsDb, mirrorDb, mover);
     const base = origin(req);
     // Both players' names come from their own profiles, never from what the app sends, and a
     // learner can't challenge someone who has blocked them (2026-11-10 audit).
@@ -444,7 +454,7 @@ export default async function handler(req, res) {
           reason: 'live-battle-firestore-quota-exceeded',
         });
         if (route.battleRoute === 'grate-apex-3') {
-          const retryStore = firestoreStore(appDataBackupAdmin.db, admin.db);
+          const retryStore = firestoreStore(appDataBackupAdmin.db, alertsHomeIsEight() && alertsHomeAccount() ? restAdmin(alertsHomeAccount()).db : admin.db);
           const reply = await handleBattle({ uid, body, store: retryStore, loadBank: (course) => loadBank(base, course) });
           return res.status(200).json({ ...reply, dataProject: 'grate-apex-3' });
         }

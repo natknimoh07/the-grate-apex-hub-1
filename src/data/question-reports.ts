@@ -3,7 +3,8 @@ import { collection, doc, getDoc, getDocs, limit, query, runTransaction, serverT
 import { useEffect, useState } from 'react';
 
 import { questionKey, questionUnderReview, type QuestionFlag, type ReportReason } from '@/data/question-report-rules';
-import { auth, db } from '@/lib/firebase';
+import { alertsDb, alertsReady } from '@/data/alerts-home';
+import { auth } from '@/lib/firebase';
 import { API_BASE } from '@/lib/live-site';
 
 // "Report this question" (owner's request, 2026-10-20). A learner reports a
@@ -55,8 +56,9 @@ export async function reportQuestion(question: { id: string; prompt: string }, r
   const uid = auth.currentUser?.uid;
   if (!uid) throw new Error('Sign in to report a question.');
   const qkey = questionKey(question.id);
-  const reportRef = doc(db, 'questionReports', `${qkey}_${uid}`);
-  const flagRef = doc(db, 'questionFlags', qkey);
+  await alertsReady();
+  const reportRef = doc(alertsDb, 'questionReports', `${qkey}_${uid}`);
+  const flagRef = doc(alertsDb, 'questionFlags', qkey);
   const wrong = reason === 'wrong-answer' ? 1 : 0;
   const report = {
     qid: question.id.slice(0, 300),
@@ -73,7 +75,7 @@ export async function reportQuestion(question: { id: string; prompt: string }, r
     // Only the public counter is read: the learner's own report can't be read before it
     // exists (the rules check its owner, and a missing report has none, so every first
     // report used to be refused). Creating it twice is refused by the rules instead.
-    await runTransaction(db, async (tx) => {
+    await runTransaction(alertsDb, async (tx) => {
       const flag = await tx.get(flagRef);
       tx.set(reportRef, report);
       if (flag.exists()) {
@@ -151,7 +153,7 @@ const listeners = new Set<() => void>();
 
 function loadFlagged(): Promise<Map<string, QuestionFlag>> {
   if (flagged) return flagged;
-  const loading: Promise<Map<string, QuestionFlag>> = getDocs(query(collection(db, 'questionFlags'), where('wrong', '>=', 2), limit(500)))
+  const loading: Promise<Map<string, QuestionFlag>> = alertsReady().then(() => getDocs(query(collection(alertsDb, 'questionFlags'), where('wrong', '>=', 2), limit(500))))
     .then((snap) => {
       const map = new Map<string, QuestionFlag>();
       snap.forEach((item) => {
@@ -183,7 +185,8 @@ export function useQuestionUnderReview(questionId: string, enabled = true): bool
 
 /** Open reports, newest first (admins only; the rules refuse anyone else). */
 export async function listOpenReports(): Promise<QuestionReport[]> {
-  const snap = await getDocs(query(collection(db, 'questionReports'), where('status', '==', 'open'), limit(300)));
+  await alertsReady();
+  const snap = await getDocs(query(collection(alertsDb, 'questionReports'), where('status', '==', 'open'), limit(300)));
   const list: QuestionReport[] = [];
   snap.forEach((item) => {
     const data = item.data() as Omit<QuestionReport, 'id' | 'createdAt'> & { createdAt?: { toMillis?: () => number } };
@@ -197,8 +200,9 @@ export async function listOpenReports(): Promise<QuestionReport[]> {
  * question, so its "being checked" note is cleared until new reports arrive.
  */
 export async function closeReport(report: QuestionReport, status: 'fixed' | 'dismissed'): Promise<void> {
-  await updateDoc(doc(db, 'questionReports', report.id), { status });
-  const flagRef = doc(db, 'questionFlags', report.qkey);
+  await alertsReady();
+  await updateDoc(doc(alertsDb, 'questionReports', report.id), { status });
+  const flagRef = doc(alertsDb, 'questionFlags', report.qkey);
   const flag = await getDoc(flagRef);
   const wrong = (flag.data()?.wrong as number | undefined) ?? 0;
   if (flag.exists()) await updateDoc(flagRef, { cleared: wrong });
