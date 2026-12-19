@@ -9,7 +9,8 @@ import { LESSON_COINS } from '@/data/apex-coins';
 import { ClassAccessCard } from '@/components/learning/class-access-card';
 import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card';
 import { MemoryStateBadge } from '@/components/learning/memory-ui';
-import { Breadcrumbs, BackLink } from '@/components/learning/nav-bits';
+import { Breadcrumbs } from '@/components/learning/nav-bits';
+import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
 import { ReadingLayer } from '@/components/learning/reading-layer';
 import { LessonQuickSummary } from '@/components/learning/quick-summaries';
 import { Button } from '@/components/ui/button';
@@ -466,7 +467,7 @@ function LessonPlayer({
   return (
     <View style={styles.screen}>
       <Screen ref={scrollRef} width="wide">
-        <BackLink fallback={'/learn' as never} />
+        <BackLinkWithTimer fallback={'/learn' as never} />
         <Breadcrumbs
           items={[
             { label: 'Study', href: routes.learn() },
