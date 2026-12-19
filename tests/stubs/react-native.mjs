@@ -6,3 +6,7 @@ export default { Platform, StyleSheet };
 
 // Screen size (navigation-settings.ts asks whether this is a tablet).
 export const Dimensions = { get: () => ({ width: 390, height: 844, scale: 1, fontScale: 1 }) };
+
+// learning-sync.ts listens for the app going to the background when it loads (it saves what is waiting).
+// Tests never leave the foreground, so the listener is never called.
+export const AppState = { currentState: 'active', addEventListener: () => ({ remove() {} }) };
