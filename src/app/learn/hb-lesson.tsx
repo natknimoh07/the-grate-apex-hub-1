@@ -11,7 +11,7 @@ import { LectureSource } from '@/components/learning/lecture-source';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
-import { BackLink } from '@/components/learning/nav-bits';
+import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
 import { AidsPanel, FlashcardsPanel, GlossaryPanel, LessonToolTabs, StepsPanel, type ToolTab, type ToolTabInfo } from '@/components/learning/lesson-tools';
 import { AiFlashcardsPanel, AiQuestionsPanel, AskAiFab, AskAiPanel } from '@/components/learning/ai-study';
 import { legacyToText } from '@/data/ai-study';
@@ -251,7 +251,7 @@ function LegacyLessonScreen() {
   return (
     <View style={styles.screen}>
     <Screen ref={scroll} width="wide">
-      <BackLink fallback={course ? routes.legacyCourse(course.id) : routes.learn()} />
+      <BackLinkWithTimer fallback={course ? routes.legacyCourse(course.id) : routes.learn()} />
       <View style={styles.head}>
         <Text style={styles.icon}>{meta.icon}</Text>
         <View style={styles.flex}>
