@@ -73,6 +73,7 @@ export default async function handler(req, res) {
   if (!process.env.RESEND_API_KEY && !process.env.RESEND_KEY && !process.env.FORMSPREE_FORM_ID) return res.status(503).json({ error: 'Email notifications are not configured.' });
   if (body.kind === 'past-question') return await submitPastQuestion(uid, body, res);
   if (body.kind === 'app-rating') return await submitRating(uid, body, res);
+  if (body.kind === 'content-report') return await submitContentReport(uid, body, res);
   const questionId = clean(body?.questionId, 300);
   const prompt = clean(body?.prompt, 600);
   const reason = clean(body?.reason, 40);
@@ -116,6 +117,28 @@ async function submitPastQuestion(uid, body, res) {
   if (await sendWithResend(subject, details)) return res.status(200).json({ sent: true, via: 'resend' });
   if (await sendWithFormspree(subject, details, { kind: 'past-question' })) return res.status(200).json({ sent: true, via: 'formspree' });
   return res.status(502).json({ error: 'The contribution email could not be sent.' });
+}
+
+// A report of a post, comment or person (owner, 2026-12-19): the report itself is saved in supportTickets
+// (admins read it in Settings → Reports from learners); this emails the team so it is seen the same day.
+// Nothing is saved here.
+async function submitContentReport(uid, body, res) {
+  const type = clean(body.targetType, 20);
+  if (!['post', 'comment', 'user', 'group', 'message'].includes(type)) return res.status(400).json({ error: 'Invalid report.' });
+  const targetId = clean(body.targetId, 200);
+  const reason = clean(body.reason, 300);
+  if (!targetId || !reason) return res.status(400).json({ error: 'Invalid report.' });
+  if (tooSoon(uid)) return res.status(429).json({ error: 'Please wait a minute before sending another report.' });
+  const details = [
+    `Reported ${type}: ${targetId}`,
+    `Reason: ${reason}`,
+    `Reported by: ${clean(body.reporter, 60) || 'a learner'} (account ${uid})`,
+    'Open it in the app: Settings → Help → Reports from learners.',
+  ].join('\n\n');
+  const subject = `Report from a learner: ${type}`;
+  if (await sendWithResend(subject, details)) return res.status(200).json({ sent: true, via: 'resend' });
+  if (await sendWithFormspree(subject, details, { kind: 'content-report', type })) return res.status(200).json({ sent: true, via: 'formspree' });
+  return res.status(502).json({ error: 'The report email could not be sent.' });
 }
 
 // A rating of the app and a suggestion, from the last page of Apex Wrapped (owner,

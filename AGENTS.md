@@ -612,6 +612,20 @@ The full redesign rationale is in `docs/redesign-notes.md`.
 * Firebase needs a recent sign-in: a password field for email accounts, a Google pop-up for Google accounts in a browser. The installed app cannot open pop-ups, so there (and when a pop-up fails) the learner is asked to sign out, sign in again and delete straight away.
 * Likes and replies on other people's posts need two collection-group indexes (likes.username, replies.authorUid); until they exist those two steps are skipped and the Vercel log has the link to create them.
 
+### Admin tools (owner, 2026-12-19)
+
+An admin is an ordinary account whose user id has a document in the main project's `admins` collection (add it in the Firebase console: Document ID = the User UID; any field will do). `useIsAdmin` (`experience-sync.tsx`) reads it; the server checks it again for every admin action (`api/_admin-tools.mjs`, `requireAdmin`). grate-apex-8 keeps a copy for its report rules, refreshed at every sign-in (`alerts-token`). What an admin sees, all under Settings → Help:
+
+* **Reported questions** (`/learn/question-reports`): mark a question's reports Fixed or Not an error.
+* **Reports from learners** (`/learn/learner-reports`, `src/data/admin-tools.ts`): the open `supportTickets` — posts, comments and people learners reported (`reportCommunityContent`) and Help messages — newest first, with what the reported post or comment says. Remove the post or comment, reply (the learner gets "Reply from support" in their bell; `support` notes, left through `sendBellNote` on grate-apex-8), or close. Making a report also emails the team (`api/question-report.mjs`, `kind: 'content-report'`). A comment report's ticket carries `<post id>/<comment id>`; older ones carry the comment id only and can be read but not removed from there.
+* **Project health** (`/learn/admin-health`): `admin-health` asks every Firebase project (its service account is set? does it answer, how fast, a used-up daily allowance called out) and shows the three switches on the server next to this copy of the app ("Mismatch" = changed after this app was built).
+* **Remove post / Remove comment (admin)** buttons on someone else's post and on a comment, in the feed (`post-detail.tsx`, `community-posts-feed.tsx`): `admin-moderate` removes it from the feed's project and the main project and writes `moderationLog/{id}` in the main project (nothing in the app can read it). No rules change.
+* The hidden "brat" theme.
+
+The database rules also let an admin read all `supportTickets`, `momoRequests` and any lesson's content (from the original app); only the first has a screen.
+
+Tests: `tests/admin-tools.test.mjs`.
+
 ### Help and contact
 
 * Explore → Contact us shows the team email and the two WhatsApp help groups (`WHATSAPP_HELP_GROUPS` in `src/lib/contact.ts`).

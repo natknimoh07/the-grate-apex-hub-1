@@ -61,12 +61,14 @@ function short(iso: string) {
  */
 export function PostDetail({
   post, comments, people, ownId, ownName, draft, onDraft, replyingTo, onReply, onCancelReply, onSend, busy, voice, onVoice,
-  onClose, onLike, onReshare, onShare, onReport, onReportComment, onDeleteComment, onDelete,
+  onClose, onLike, onReshare, onShare, onReport, onReportComment, onDeleteComment, onDelete, isAdmin = false, onAdminRemovePost, onAdminRemoveComment,
 }: {
   post: CommunityPost | null; comments: readonly PostComment[]; people: readonly SocialPerson[]; ownId: string | null; ownName: string;
   draft: string; onDraft: (value: string) => void; replyingTo: string | null; onReply: (comment: PostComment) => void; onCancelReply: () => void; onSend: () => void; busy: boolean;
   voice: VoiceClip | null; onVoice: (clip: VoiceClip | null) => void;
   onClose: () => void; onLike: () => void; onReshare: () => void; onShare: () => void; onReport: () => void; onReportComment: (comment: PostComment) => void; onDeleteComment: (comment: PostComment) => void; onDelete: () => void;
+  /** Admins can remove someone else's post or comment (data/admin-tools.ts). */
+  isAdmin?: boolean; onAdminRemovePost?: () => void; onAdminRemoveComment?: (comment: PostComment) => void;
 }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
@@ -118,7 +120,10 @@ export function PostDetail({
       {post.author_id === ownId ? (
         <Interactive onPress={onDelete} accessibilityRole="button" accessibilityLabel="Delete post" style={styles.iconButton}><Icon name="trash" size={19} color={colors.error} /></Interactive>
       ) : (
-        <Interactive onPress={onReport} accessibilityRole="button" accessibilityLabel="Report post" style={styles.iconButton}><Icon name="more" size={20} color={colors.text} /></Interactive>
+        <>
+          {isAdmin && onAdminRemovePost ? <Interactive onPress={onAdminRemovePost} accessibilityRole="button" accessibilityLabel="Remove post (admin)" style={styles.iconButton}><Icon name="trash" size={19} color={colors.error} /></Interactive> : null}
+          <Interactive onPress={onReport} accessibilityRole="button" accessibilityLabel="Report post" style={styles.iconButton}><Icon name="more" size={20} color={colors.text} /></Interactive>
+        </>
       )}
       <Interactive onPress={onClose} accessibilityRole="button" accessibilityLabel="Close post" style={styles.iconButton}><Icon name="close" size={20} color={colors.text} /></Interactive>
     </View>
@@ -280,6 +285,7 @@ export function PostDetail({
           <RailButton icon="comment" label="Comments" count={post.comments} onPress={() => setShowComments(true)} />
           <RailButton icon="repost" label="Repost" count={post.reshares} onPress={onReshare} />
           <RailButton icon="share" label="Share post" onPress={onShare} />
+          {isAdmin && !own && onAdminRemovePost ? <RailButton icon="trash" label="Remove post (admin)" onPress={onAdminRemovePost} /> : null}
           <RailButton icon={own ? 'trash' : 'more'} label={own ? 'Delete post' : 'Report post'} onPress={own ? onDelete : onReport} />
         </View>
       </View>
@@ -313,6 +319,7 @@ export function PostDetail({
             {menu.author_name ? <MenuRow icon="reply" label="Reply" onPress={() => { onReply(menu); setMenu(null); focusInput(); }} /> : null}
             <MenuRow icon="copy" label="Copy" onPress={() => { void globalThis.navigator?.clipboard?.writeText(menu.body).catch(() => {}); setMenu(null); }} />
             {menu.author_id === ownId || post.author_id === ownId ? <MenuRow icon="trash" label="Delete comment" danger onPress={() => { onDeleteComment(menu); setMenu(null); }} /> : null}
+            {isAdmin && onAdminRemoveComment && menu.author_id !== ownId && post.author_id !== ownId ? <MenuRow icon="trash" label="Remove comment (admin)" danger onPress={() => { onAdminRemoveComment(menu); setMenu(null); }} /> : null}
             {menu.author_id !== ownId ? <MenuRow icon="warning" label="Report" danger onPress={() => { onReportComment(menu); setMenu(null); }} /> : null}
           </View>
         ) : null}

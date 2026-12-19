@@ -24,6 +24,7 @@ import { presenceServiceAccount } from './_presence-project.mjs';
 import { CHAT_ACTIONS, handleChatAction } from './_chat-home.mjs';
 import { FEED_ACTIONS, handleFeedAction } from './_feed-home.mjs';
 import { ALERTS_ACTIONS, alertsHomeAccount, alertsHomeIsEight, handleAlertsAction } from './_alerts-home.mjs';
+import { ADMIN_ACTIONS, handleAdminAction } from './_admin-tools.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -241,6 +242,13 @@ export default async function handler(req, res) {
   // and leaving a note for someone (api/_alerts-home.mjs). Used only when EXPO_PUBLIC_ALERTS_HOME is set.
   if (ALERTS_ACTIONS.has(body.action)) {
     const result = await handleAlertsAction({ action: body.action, mainAdmin: admin, uid, body });
+    return res.status(result.status).json(result.body);
+  }
+
+  // Admin tools (owner, 2026-12-19): remove a post or comment, and the project health page. The caller is
+  // checked against the main project's admins list first (api/_admin-tools.mjs).
+  if (ADMIN_ACTIONS.has(body.action)) {
+    const result = await handleAdminAction({ action: body.action, mainAdmin: admin, uid, body });
     return res.status(result.status).json(result.body);
   }
 

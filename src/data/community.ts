@@ -32,6 +32,7 @@ import { cleanMedia, optimized, safeUrl, uploadMedia, uploadVoiceNote } from '@/
 import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
 import { FEED_ON_GRATE_APEX_7, feedDb, feedReady, feedSyncSoon, serverFeed } from '@/data/feed-home';
 import { friendshipEnded } from '@/data/friendship-ended';
+import { emailContentReport } from '@/data/admin-tools';
 import { ALERTS_ON_GRATE_APEX_8, sendBellNote } from '@/data/alerts-home';
 import { readPresence, watchPresence } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
@@ -772,6 +773,8 @@ export async function reportCommunityContent(
     status: 'open',
     createdAt: serverTimestamp(),
   });
+  // The team is emailed too, so a report is seen the same day (best effort: the ticket is already saved).
+  void emailContentReport({ targetType, targetId, reason: reason.slice(0, 300), reporter: me.username });
 }
 
 /**

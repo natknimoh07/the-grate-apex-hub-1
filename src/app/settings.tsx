@@ -521,6 +521,34 @@ export default function SettingsScreen() {
             <Icon name="chevronRight" size={18} color={colors.textTertiary} />
           </Interactive>
         ) : null}
+        {isAdmin ? (
+          <Interactive
+            onPress={() => router.push('/learn/learner-reports' as Href)}
+            accessibilityLabel="Reports from learners"
+            style={({ hovered }) => [styles.optionRow, styles.rowDivider, hovered && styles.rowHover]}
+          >
+            <Icon name="warning" size={18} color={colors.primaryText} />
+            <View style={styles.flex}>
+              <Text style={styles.optionLabel}>Reports from learners</Text>
+              <Text style={styles.optionDescription}>Admins only: posts, comments and people learners reported, and Help messages. Remove, reply or close.</Text>
+            </View>
+            <Icon name="chevronRight" size={18} color={colors.textTertiary} />
+          </Interactive>
+        ) : null}
+        {isAdmin ? (
+          <Interactive
+            onPress={() => router.push('/learn/admin-health' as Href)}
+            accessibilityLabel="Project health"
+            style={({ hovered }) => [styles.optionRow, styles.rowDivider, hovered && styles.rowHover]}
+          >
+            <Icon name="chart" size={18} color={colors.primaryText} />
+            <View style={styles.flex}>
+              <Text style={styles.optionLabel}>Project health</Text>
+              <Text style={styles.optionDescription}>Admins only: which Firebase projects answer, and which switches are on.</Text>
+            </View>
+            <Icon name="chevronRight" size={18} color={colors.textTertiary} />
+          </Interactive>
+        ) : null}
       </SettingsSection>
 
       <SettingsSection title="Offline study">

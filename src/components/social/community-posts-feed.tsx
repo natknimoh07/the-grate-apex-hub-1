@@ -16,6 +16,8 @@ import { Pill } from '@/components/ui/pill';
 import { VideoPlayer } from '@/components/ui/video-player';
 import { routes } from '@/lib/routes';
 import { ReportSheet, type ReportTarget } from '@/components/social/report-sheet';
+import { useIsAdmin } from '@/components/experience/experience-sync';
+import { removeCommentAsAdmin, removePostAsAdmin } from '@/data/admin-tools';
 import { StumpCard, useStumpQuestion } from '@/components/social/stump-card';
 import { PollComposer, PostPoll } from '@/components/social/poll-card';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -69,6 +71,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   const [replyParent, setReplyParent] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
   const [reportTarget, setReportTarget] = useState<ReportTarget | null>(null);
+  const { isAdmin } = useIsAdmin();
   const [hiddenIds, setHiddenIds] = useState<readonly string[]>([]);
   useEffect(() => {
     void AsyncStorage.getItem(HIDDEN_KEY).then((saved) => { if (saved) setHiddenIds(JSON.parse(saved)); }).catch(() => {});
@@ -281,6 +284,33 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
     setReportTarget({ type: targetType, id, label });
   }
 
+  // Admins remove someone else's post or comment through the server (it checks the admin list again).
+  async function adminRemovePost(post: CommunityPost) {
+    const ok = Platform.OS === 'web' ? globalThis.confirm('Remove this post for everyone? It cannot be undone.') : true;
+    if (!ok) return;
+    try {
+      await removePostAsAdmin(post.id);
+      setPosts((all) => all.filter((item) => item.id !== post.id));
+      setSelectedPost((current) => current?.id === post.id ? null : current);
+      setNotice('Post removed.');
+      setError(null);
+    } catch (caught) {
+      setError(getErrorMessage(caught, 'Could not remove this post.'));
+    }
+  }
+
+  async function adminRemoveComment(comment: PostComment) {
+    if (!selectedPost) return;
+    const postId = selectedPost.id;
+    try {
+      await removeCommentAsAdmin(postId, comment.id);
+      setComments((list) => list.filter((item) => item.id !== comment.id));
+      setPosts((all) => all.map((post) => post.id === postId ? { ...post, comments: Math.max(0, post.comments - 1) } : post));
+      setSelectedPost((post) => post?.id === postId ? { ...post, comments: Math.max(0, post.comments - 1) } : post);
+      setNotice('Comment removed.');
+    } catch (caught) { setError(getErrorMessage(caught, 'Could not remove the comment.')); }
+  }
+
   async function deletePost(post: CommunityPost) {
     try {
       await deleteCommunityPost(post.id);
@@ -406,8 +436,11 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
         onReshare={() => { if (selectedPost) void repost(selectedPost); }}
         onShare={() => { if (selectedPost) void sharePost(selectedPost); }}
         onReport={() => { if (selectedPost) report('post', selectedPost.id, `post by ${selectedPost.author_name ? `@${selectedPost.author_name}` : 'a learner'}`); }}
-        onReportComment={(comment) => report('comment', comment.id, `comment by ${comment.author_name ? `@${comment.author_name}` : 'a learner'}`)}
+        onReportComment={(comment) => report('comment', selectedPost ? `${selectedPost.id}/${comment.id}` : comment.id, `comment by ${comment.author_name ? `@${comment.author_name}` : 'a learner'}`)}
         onDeleteComment={(comment) => void removeComment(comment)}
+        isAdmin={isAdmin}
+        onAdminRemovePost={() => { if (selectedPost) void adminRemovePost(selectedPost); }}
+        onAdminRemoveComment={(comment) => void adminRemoveComment(comment)}
         onDelete={() => { if (selectedPost) confirmDeletePost(selectedPost); }}
       />
     </View>
