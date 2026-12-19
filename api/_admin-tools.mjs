@@ -10,7 +10,7 @@
 //
 // Only the server does this, so no rules need changing: the service account is not affected by them.
 import { serviceAccount } from './_admin.mjs';
-import { restAdmin } from './_admin-rest.mjs';
+import { isQuotaError, restAdmin } from './_admin-rest.mjs';
 import { alertsHomeAccount, alertsHomeIsEight } from './_alerts-home.mjs';
 import { chatHomeAccount, chatHomeIsSix } from './_chat-home.mjs';
 import { feedHomeAccount, feedHomeIsSeven } from './_feed-home.mjs';
@@ -28,8 +28,22 @@ export class AdminToolsError extends Error {
 const POST_ID = /^[A-Za-z0-9]{6,64}$/;
 const COMMENT_ID = /^[A-Za-z0-9_-]{1,128}$/;
 
-export async function requireAdmin(mainDb, uid) {
-  if (!(await mainDb.doc(`admins/${uid}`).get()).exists) throw new AdminToolsError(403, 'Admins only.');
+/**
+ * Is this learner an admin? Asked of the main project; when its free daily reads are used up (2026-12-19:
+ * Project health said "could not be done right now") the copy of the admins list in grate-apex-8 (made at
+ * every sign-in, see api/_alerts-home.mjs) answers instead, so admins can still open the admin screens.
+ */
+export async function requireAdmin(mainDb, uid, { copyDb = null } = {}) {
+  let isAdmin;
+  try {
+    isAdmin = (await mainDb.doc(`admins/${uid}`).get()).exists;
+  } catch (error) {
+    if (!isQuotaError(error)) throw error;
+    const db = copyDb ?? (alertsHomeAccount() ? restAdmin(alertsHomeAccount()).db : null);
+    if (!db) throw new AdminToolsError(503, 'The main project has used up its free reads for today, so admin rights cannot be checked. They come back at 08:00 GMT.');
+    isAdmin = (await db.doc(`admins/${uid}`).get()).exists;
+  }
+  if (!isAdmin) throw new AdminToolsError(403, 'Admins only.');
 }
 
 /** Removes a post or a comment. Returns how many copies were removed and whose it was. */
@@ -119,9 +133,9 @@ export async function health({ projects = HEALTH_PROJECTS, open, env = process.e
 }
 
 /** The server side of the two actions: `{ status, body }` for api/battle.mjs. */
-export async function handleAdminAction({ action, mainAdmin, uid, body, feedAdmin, open }) {
+export async function handleAdminAction({ action, mainAdmin, uid, body, feedAdmin, open, copyDb = null }) {
   try {
-    await requireAdmin(mainAdmin.db, uid);
+    await requireAdmin(mainAdmin.db, uid, { copyDb });
     if (action === 'admin-moderate') {
       const feed = feedAdmin === undefined ? (feedHomeIsSeven() && feedHomeAccount() ? restAdmin(feedHomeAccount()) : null) : feedAdmin;
       return { status: 200, body: await moderate({ mainAdmin, feedAdmin: feed, uid, body }) };
@@ -131,6 +145,7 @@ export async function handleAdminAction({ action, mainAdmin, uid, body, feedAdmi
   } catch (error) {
     if (error instanceof AdminToolsError) return { status: error.status, body: { error: error.message } };
     console.error(`Admin action ${action} failed:`, error);
+    if (isQuotaError(error)) return { status: 503, body: { error: 'A project has used up its free daily allowance, so this could not be done. It comes back at 08:00 GMT.' } };
     return { status: 503, body: { error: 'That could not be done right now. Try again in a moment.' } };
   }
 }

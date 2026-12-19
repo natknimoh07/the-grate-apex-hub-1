@@ -20,6 +20,9 @@ class FieldValueSentinel {
     this.value = value;
   }
 }
+/** Did this error come from a project's free daily allowance being used up? (also what the server's REST helper throws) */
+export const isQuotaError = (error) => error?.code === 'RESOURCE_EXHAUSTED' || /RESOURCE_EXHAUSTED|quota exceeded|\b429\b/i.test(String(error?.message ?? error ?? ''));
+
 export const FieldValue = {
   increment: (n) => new FieldValueSentinel('increment', n),
   arrayRemove: (...values) => new FieldValueSentinel('arrayRemove', values),

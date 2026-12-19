@@ -17,7 +17,7 @@
 // Reading and marking bell notes read, sending a question report, the "being checked" counters and an
 // admin closing a report are done by the app straight from firestore.grate-apex-8.rules.
 import { serviceAccount } from './_admin.mjs';
-import { restAdmin } from './_admin-rest.mjs';
+import { isQuotaError, restAdmin } from './_admin-rest.mjs';
 import { feedHomeAccount, feedHomeIsSeven } from './_feed-home.mjs';
 
 export const ALERTS_ACCOUNT_VARIABLES = [
@@ -62,11 +62,24 @@ async function copyDocs(homeDb, items) {
 // ─── Sign-in ─────────────────────────────────────────────────────────────────
 /** Mirrors "is this learner an admin?" from the main project into admins/{uid} here. Returns the answer. */
 export async function syncAdmin({ mainDb, homeDb, uid }) {
-  const isAdmin = (await mainDb.doc(`admins/${uid}`).get()).exists;
   const ref = homeDb.doc(`admins/${uid}`);
   const there = (await ref.get()).exists;
-  if (isAdmin && !there) await ref.set({ at: new Date() });
-  else if (!isAdmin && there) await ref.delete();
+  let isAdmin;
+  try {
+    isAdmin = (await mainDb.doc(`admins/${uid}`).get()).exists;
+  } catch (error) {
+    // The main project's free reads are used up (2026-12-19): keep the copy as it is and sign in anyway.
+    if (!isQuotaError(error)) throw error;
+    console.warn('Admin copy not refreshed (main project quota):', error?.message ?? error);
+    return there;
+  }
+  try {
+    if (isAdmin && !there) await ref.set({ at: new Date() });
+    else if (!isAdmin && there) await ref.delete();
+  } catch (error) {
+    if (!isQuotaError(error)) throw error;
+    console.warn('Admin copy not updated (grate-apex-8 quota):', error?.message ?? error);
+  }
   return isAdmin;
 }
 

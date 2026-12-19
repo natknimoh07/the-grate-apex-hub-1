@@ -23,7 +23,7 @@
 // Everything else (reading the feed, liking, commenting, viewing, deleting, answering a stamp) is done
 // by the app straight from firestore.grate-apex-7.rules.
 import { serviceAccount } from './_admin.mjs';
-import { restAdmin } from './_admin-rest.mjs';
+import { isQuotaError, restAdmin } from './_admin-rest.mjs';
 
 export const FEED_ACCOUNT_VARIABLES = [
   'GRATEAPEX_7_SERVICE_ACCOUNT',
@@ -76,13 +76,29 @@ export async function friendsOf(mainDb, uid) {
 
 // ─── Sign-in ─────────────────────────────────────────────────────────────────
 export async function writeFeedUser({ mainDb, homeDb, uid }) {
-  const username = await usernameOf(mainDb, uid);
-  if (!username) throw new FeedHomeError(400, 'Choose a username first.');
-  // Written only when it is missing or changed: a write at every start used up the free daily writes
-  // (2026-12-19: "Quota exceeded" from feed-token). Reads are far more plentiful.
   const ref = homeDb.doc(`feedUsers/${uid}`);
   const existing = await ref.get();
-  if (!existing.exists || existing.data().username !== username) await ref.set({ username, at: new Date() });
+  let username;
+  try {
+    username = await usernameOf(mainDb, uid);
+  } catch (error) {
+    // The main project's free reads are used up (2026-12-19): sign in with the name already saved here.
+    if (!isQuotaError(error) || !existing.exists || !existing.data().username) throw error;
+    console.warn('Feed username not refreshed (main project quota):', error?.message ?? error);
+    return existing.data().username;
+  }
+  if (!username) throw new FeedHomeError(400, 'Choose a username first.');
+  // Written only when it is missing or changed: a write at every start used up the free daily writes
+  // (2026-12-19: "Quota exceeded" from feed-token). Reads are far more plentiful. If this project's writes
+  // are used up the sign-in still works (reading the feed does not need the name; posting waits).
+  if (!existing.exists || existing.data().username !== username) {
+    try {
+      await ref.set({ username, at: new Date() });
+    } catch (error) {
+      if (!isQuotaError(error)) throw error;
+      console.warn('Feed username not saved (grate-apex-7 quota):', error?.message ?? error);
+    }
+  }
   return username;
 }
 
