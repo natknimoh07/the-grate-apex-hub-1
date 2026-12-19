@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { AiFlashcardsPanel, AiQuestionsPanel, AskAiFab, AskAiPanel } from '@/components/learning/ai-study';
+import { VoiceTutorPanel } from '@/components/learning/voice-tutor';
 import { InteractiveLayer } from '@/components/learning/interactive-layer';
 import { LESSON_COINS } from '@/data/apex-coins';
 import { ClassAccessCard } from '@/components/learning/class-access-card';
@@ -41,7 +42,8 @@ import { useAuth } from '@/hooks/use-auth';
 import { param, routes } from '@/lib/routes';
 
 type View3 = 'learn' | 'read' | 'summary';
-type AiView = 'ask' | 'aicards' | 'questions';
+type AiView = 'ask' | 'aicards' | 'questions' | 'tutor';
+const AI_LABEL: Record<AiView, string> = { tutor: 'AI Tutor', ask: 'Ask AI', aicards: 'AI Flashcards', questions: 'AI Questions' };
 
 // /learn/lesson?lesson=<lesson id>[&layer=learn|read][&restart=1]
 export default function LessonRoute() {
@@ -455,7 +457,7 @@ function LessonPlayer({
 
   const main = ai ? (
     <View style={styles.main}>
-      {ai === 'ask' ? <AskAiPanel lesson={aiLesson} /> : ai === 'questions' ? <AiQuestionsPanel lesson={aiLesson} /> : <AiFlashcardsPanel lesson={aiLesson} />}
+      {ai === 'tutor' ? <VoiceTutorPanel lesson={aiLesson} /> : ai === 'ask' ? <AskAiPanel lesson={aiLesson} /> : ai === 'questions' ? <AiQuestionsPanel lesson={aiLesson} /> : <AiFlashcardsPanel lesson={aiLesson} />}
     </View>
   ) : lessonMain;
 
@@ -523,7 +525,7 @@ function LessonPlayer({
           >
             <Text style={styles.tabText}>4 · Quiz</Text>
           </Interactive>
-          {(['ask', 'aicards', 'questions'] as AiView[]).map((layer) => (
+          {(['tutor', 'ask', 'aicards', 'questions'] as AiView[]).map((layer) => (
             <Interactive
               key={layer}
               accessibilityRole="tab"
@@ -531,7 +533,7 @@ function LessonPlayer({
               onPress={() => openAi(layer)}
               style={({ hovered }) => [styles.tab, ai === layer && styles.tabActive, hovered && styles.tabHover]}
             >
-              <Text style={[styles.tabText, ai === layer && styles.tabTextActive]}>{layer === 'ask' ? 'Ask AI' : layer === 'questions' ? 'AI Questions' : 'AI Flashcards'}</Text>
+              <Text style={[styles.tabText, ai === layer && styles.tabTextActive]}>{AI_LABEL[layer]}</Text>
             </Interactive>
           ))}
         </View>

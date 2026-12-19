@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-19-voice-tutor",
+      "date": "2026-12-19",
+      "title": "New: AI Tutor in every lesson",
+      "points": [
+        "Open any lesson and tap AI Tutor: Apex teaches it out loud, one idea at a time, then asks you a question.",
+        "Works in Chrome, Edge and Safari. Each call is saved under Apex AI → Recent AI chats."
+      ]
+    },
+    {
       "id": "2026-12-19-hb2-reading-marks",
       "date": "2026-12-19",
       "title": "Key points stand out in every Human Biology 2 lesson",

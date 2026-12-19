@@ -14,6 +14,7 @@ import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-bl
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
 import { AidsPanel, FlashcardsPanel, GlossaryPanel, LessonToolTabs, StepsPanel, type ToolTab, type ToolTabInfo } from '@/components/learning/lesson-tools';
 import { AiFlashcardsPanel, AiQuestionsPanel, AskAiFab, AskAiPanel } from '@/components/learning/ai-study';
+import { VoiceTutorPanel } from '@/components/learning/voice-tutor';
 import { legacyToText } from '@/data/ai-study';
 import { cardsFor, glossaryOf } from '@/data/flashcards';
 import { Button } from '@/components/ui/button';
@@ -224,6 +225,7 @@ function LegacyLessonScreen() {
     ...(extras?.mnemonics?.length ? [{ id: 'mnemonics' as const, label: 'Mnemonics', icon: 'sparkle' as const }] : []),
     ...(extras?.facts?.length ? [{ id: 'facts' as const, label: 'Key facts', icon: 'info' as const }] : []),
     ...(extras?.steps?.items?.length ? [{ id: 'steps' as const, label: plainText(extras.steps.title) || 'Steps', icon: 'chart' as const }] : []),
+    { id: 'tutor' as const, label: 'AI Tutor', icon: 'sparkle' as const },
     { id: 'ask' as const, label: 'Ask AI', icon: 'sparkle' as const },
     { id: 'aicards' as const, label: 'AI Flashcards', icon: 'reinforce' as const },
     { id: 'questions' as const, label: 'AI Questions', icon: 'edit' as const },
@@ -240,6 +242,7 @@ function LegacyLessonScreen() {
     )
     : tab === 'cards' ? <FlashcardsPanel cards={cards} aiLesson={aiLesson} />
     : tab === 'glossary' ? <GlossaryPanel glossary={glossary} />
+    : tab === 'tutor' && aiLesson ? <VoiceTutorPanel lesson={aiLesson} />
     : tab === 'ask' && aiLesson ? <AskAiPanel lesson={aiLesson} />
     : tab === 'aicards' && aiLesson ? <AiFlashcardsPanel lesson={aiLesson} />
     : tab === 'questions' && aiLesson ? <AiQuestionsPanel lesson={aiLesson} />
