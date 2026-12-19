@@ -1,5 +1,4 @@
 import { BackLink } from '@/components/learning/nav-bits';
-import { ChristmasGreeting } from '@/components/atmosphere/christmas-greeting';
 import { StreakWidgetCompact } from '@/components/streak-widget';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
@@ -49,10 +48,17 @@ import { useExperience } from '@/hooks/use-experience';
 import { useGreeting } from '@/hooks/use-greeting';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { isHighYieldPromoActive } from '@/data/high-yield-promo';
-import { isChristmasSeasonActive } from '@/data/christmas-season';
 import { param, routes } from '@/lib/routes';
 import { isPreviewHost, wrappedSeason } from '@/data/wrapped-rules';
 import { LIVE_SITE } from '@/lib/live-site';
+
+// The Study tiles in groups, in the order shown (owner, 2026-12-19). Every tile id is in one group.
+const TILE_GROUPS: readonly { label: string; ids: readonly string[] }[] = [
+  { label: 'Start here', ids: ['past', 'daily', 'review', 'weakest'] },
+  { label: 'Quick practice', ids: ['sprint', 'pairs', 'label', 'starred'] },
+  { label: 'Build and rehearse', ids: ['custom', 'spotter', 'mock', 'scheduled-mocks'] },
+  { label: 'Plan and tools', ids: ['planner', 'focus', 'chat'] },
+];
 
 // Learn — the academic workspace: what to do next, every subject, and the
 // topics in progress. All numbers come from the learning engine.
@@ -431,6 +437,12 @@ export default function LearnScreen() {
     { id: 'chat', icon: 'sparkle', title: 'Apex AI', detail: 'Ask the AI anything: concepts, study plans, memory tricks and quizzes.', onPress: () => router.push('/learn/chat' as never) },
   ];
   const studyTiles = allStudyTiles.filter((tile) => !doneToday.has(tile.id));
+  // The tiles in the order a learner meets them (owner, 2026-12-19): exam papers and what is due
+  // today first, then quick drills, then building a quiz and rehearsing the exam, then planning
+  // and help. Each group has a small label; a group with no tiles left today is not drawn.
+  const tileGroups = TILE_GROUPS
+    .map((group) => ({ label: group.label, tiles: group.ids.map((id) => studyTiles.find((tile) => tile.id === id)).filter((tile): tile is Tile => Boolean(tile)) }))
+    .filter((group) => group.tiles.length > 0);
   const reviewCalendar = (
     <Card style={styles.calendarCard}>
       <SectionHeader
@@ -461,7 +473,12 @@ export default function LearnScreen() {
       <DailyQuestCard onStep={questStep} />
       <SectionHeader title="Practise and plan" subtitle="Ways to practise beyond the lessons, and your week." style={styles.hubSection} />
       {doneNote ? <Text style={styles.doneToday}>Done for today: {doneNote}. {doneToday.size === 1 ? 'It comes' : 'They come'} back tomorrow.</Text> : null}
-      <TileGrid columns={4} tiles={studyTiles} />
+      {tileGroups.map((group) => (
+        <View key={group.label} style={styles.tileGroup}>
+          <Text style={styles.tileGroupLabel}>{group.label}</Text>
+          <TileGrid columns={4} tiles={group.tiles} />
+        </View>
+      ))}
       <SectionHeader title="Your progress" subtitle="Your rank, this week and your goals." style={styles.hubSection} />
       {/* This week on the left (wider); rank and goals stacked on the right, matching its height. */}
       <View style={styles.progressRow}>
@@ -557,8 +574,6 @@ export default function LearnScreen() {
           </View>
         </View>
 
-        {isChristmasSeasonActive(now) ? <ChristmasGreeting /> : null}
-
         {browsePanel ? <View style={styles.oBrowse}>{browsePanel}</View> : null}
 
         {studyHub}
@@ -575,7 +590,6 @@ export default function LearnScreen() {
           <StreakWidgetCompact onPress={() => router.push(routes.progress())} />
         </View>
       </View>
-      {isChristmasSeasonActive(now) ? <ChristmasGreeting /> : null}
       <LearningWelcomeAtmosphere>
         <PageHeader
           eyebrow={viewing ? `${viewingOwnClass ? 'My class' : 'Browsing'} · ${viewing.classId} · Semester ${viewing.semester}` : 'Your curriculum'}
@@ -639,6 +653,8 @@ function createStyles(colors: ThemeColors) {
     // A clear pause before each section heading (docs/design-system.md: 24 between sections).
     hubSection: { marginTop: 24, marginBottom: 4 },
     doneToday: { fontSize: 13, color: colors.successText, marginBottom: 6 },
+    tileGroup: { gap: 8, marginTop: 10 },
+    tileGroupLabel: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: colors.textTertiary },
     progressRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, alignItems: 'stretch' },
     progressWide: { flexGrow: 2, flexShrink: 1, flexBasis: 460, minWidth: 0, maxWidth: '100%' },
     progressStack: { flexGrow: 1, flexShrink: 1, flexBasis: 300, minWidth: 0, maxWidth: '100%', gap: 16 },
