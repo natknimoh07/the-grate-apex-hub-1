@@ -177,7 +177,7 @@ export function projectScheduleToCloud(model: MemoryModel, force = false) {
       rows.push(row);
     }
     if (rows.length > 0) void saveCloudReviewItems(rows);
-  }, 4000);
+  }, 20_000); // 20 s: the cloud copy of the review schedule is rebuilt from the answers, so it can wait (2026-12-19, free daily writes)
 }
 
 let activeLearningUserId: string | null | undefined;

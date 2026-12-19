@@ -16,8 +16,12 @@ import {
   writeBatch,
   type Firestore,
   type Unsubscribe,
+  arrayUnion,
+  where,
 } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
+import { AppState } from 'react-native';
+
 
 import {
   appLessonIdsInSharedMap,
@@ -29,6 +33,22 @@ import {
 import { mergeAppLessons } from '@/data/legacy-lessons';
 import { isLegacyLessonId } from '@/data/legacy-ids';
 import { applyUploads, type CloudLedger, cloudLedgerOf, type LedgerUpload } from '@/data/learning/xp-ledger';
+import { liveWritesExhausted, markLiveWritesExhausted, readOverflowAttempts, watchOverflowAttempts, writeOverflowDays } from '@/data/learning-overflow';
+import {
+  ATTEMPT_DAYS,
+  AttemptQueue,
+  type AttemptRow,
+  DAYS_ON_FIRST_LOAD,
+  DAYS_ON_LATER_LOADS,
+  FLUSH_MAX_MS,
+  FLUSH_QUIET_MS,
+  groupByDay,
+  MIGRATED_MARK,
+  MIGRATION_SLACK_MS,
+  mergeById,
+  rowsOfDay,
+  storable,
+} from '@/data/question-attempt-days';
 import { auth, db } from '@/lib/firebase';
 import { activateLearningFailover, ensureAppDataSignIn, getLearnerDataRoute, learnerOnLearningHome, watchLearnerDataRoute } from '@/data/app-data-failover';
 import { isPrimaryFirestoreQuotaError } from '@/data/live-quiz';
@@ -1032,32 +1052,82 @@ function questionAttemptOf(id: string, value: Record<string, any>): CloudQuestio
   };
 }
 
+// Answers are kept a day at a time (data/question-attempt-days.ts): reading a learner's history is a few
+// reads, and a batch of answers is one write. Before this each answer was its own document (a write and a
+// read per answer, 5,000 reads to load), which used up grate-apex-live's free daily allowance.
+let deepLoadNext = true;
+
+async function readAttemptDays(store: LearningStore, userId: string, days: number): Promise<{ rows: AttemptRow[]; migratedAt: number | null; unavailable: boolean }> {
+  try {
+    const [mark, snap] = await Promise.all([
+      getDoc(doc(store.database, store.root, userId, ATTEMPT_DAYS, MIGRATED_MARK)),
+      getDocs(query(collection(store.database, store.root, userId, ATTEMPT_DAYS), orderBy('day', 'desc'), limit(days))),
+    ]);
+    return { rows: snap.docs.flatMap((item) => rowsOfDay(item.data())), migratedAt: mark.exists() ? toMillis(mark.data()?.at) || 1 : null, unavailable: false };
+  } catch (error) {
+    // The rules for the day documents are not published yet: carry on the old way.
+    if ((error as { code?: string })?.code === 'permission-denied') return { rows: [], migratedAt: null, unavailable: true };
+    throw error;
+  }
+}
+
+/** The older one-document-per-answer records (all of them before the move into days; only newer ones after). */
+async function readLegacyAttempts(store: LearningStore, userId: string, after: number | null): Promise<CloudQuestionAttempt[]> {
+  const base = learningSubcollection(store, userId, 'questionAttempts');
+  const snap = await getDocs(
+    after === null
+      ? query(base, orderBy('attemptedAt', 'asc'), limit(QUESTION_ATTEMPT_LIMIT))
+      : query(base, where('attemptedAt', '>', after - MIGRATION_SLACK_MS), orderBy('attemptedAt', 'asc'), limit(500)),
+  );
+  return snap.docs.flatMap((item) => {
+    const attempt = questionAttemptOf(item.id, item.data());
+    return attempt ? [attempt] : [];
+  });
+}
+
+/** Copies the older records into day documents, once (best effort: it is tried again at the next load). */
+async function migrateAttemptsToDays(store: LearningStore, userId: string, rows: readonly CloudQuestionAttempt[]) {
+  try {
+    const groups = [...groupByDay(rows)];
+    for (let i = 0; i < groups.length || i === 0; i += 400) {
+      const batch = writeBatch(store.database);
+      for (const [day, list] of groups.slice(i, i + 400)) {
+        batch.set(doc(store.database, store.root, userId, ATTEMPT_DAYS, day), { day, attempts: arrayUnion(...list.map(storable)), savedAt: serverTimestamp() }, { merge: true });
+      }
+      if (i + 400 >= groups.length) batch.set(doc(store.database, store.root, userId, ATTEMPT_DAYS, MIGRATED_MARK), { at: serverTimestamp() });
+      await batch.commit();
+    }
+  } catch (error) {
+    console.warn('Could not move answers into day documents yet:', error);
+  }
+}
+
 export async function loadCloudQuestionAttempts(): Promise<CloudQuestionAttempt[]> {
   const userId = await getUserId();
   if (!userId) return [];
 
   try {
     const store = await learningStore();
-    const [legacy, stored] = await Promise.all([
+    const deep = deepLoadNext;
+    const days = deep ? DAYS_ON_FIRST_LOAD : DAYS_ON_LATER_LOADS;
+    const [legacyRoot, inDays, overflow] = await Promise.all([
       getDoc(learningRootDoc(store, userId)),
-      getDocs(query(learningSubcollection(store, userId, 'questionAttempts'), orderBy('attemptedAt', 'asc'), limit(QUESTION_ATTEMPT_LIMIT))),
+      readAttemptDays(store, userId, days),
+      readOverflowAttempts(userId, days),
     ]);
-    const byId = new Map<string, CloudQuestionAttempt>();
-    for (const item of legacy.data()?.questionAttempts ?? []) {
+    // Once moved into days, only answers newer than the move (made by an older app version) are read from
+    // the old place; before that, all of them, and then they are moved.
+    const older = await readLegacyAttempts(store, userId, inDays.migratedAt);
+    if (inDays.migratedAt === null && !inDays.unavailable && deep) void migrateAttemptsToDays(store, userId, older);
+    const fromRoot: CloudQuestionAttempt[] = [];
+    for (const item of legacyRoot.data()?.questionAttempts ?? []) {
       if (item?.id && typeof item.id === 'string') {
         const attempt = questionAttemptOf(item.id, item);
-        if (attempt) byId.set(attempt.id, attempt);
+        if (attempt) fromRoot.push(attempt);
       }
     }
-    for (const item of stored.docs) {
-      const attempt = questionAttemptOf(item.id, item.data());
-      if (attempt) byId.set(attempt.id, attempt);
-    }
-    const attempts = [...byId.values()].sort((a, b) => a.attemptedAt - b.attemptedAt).slice(-QUESTION_ATTEMPT_LIMIT);
-    if (store.route !== 'grate-apex-3') {
-      void mirrorLearningSubcollection(userId, 'questionAttempts', attempts.map((attempt) => ({ id: attempt.id, data: attempt as unknown as Record<string, unknown> })));
-    }
-    return attempts;
+    deepLoadNext = false;
+    return mergeById<CloudQuestionAttempt>(fromRoot, older, inDays.rows as CloudQuestionAttempt[], overflow as CloudQuestionAttempt[]).slice(-QUESTION_ATTEMPT_LIMIT);
   } catch (error) {
     const store = await learningStore();
     if (store.route !== 'grate-apex-3' && isPrimaryFirestoreQuotaError(error)) {
@@ -1073,53 +1143,127 @@ export async function loadCloudQuestionAttempts(): Promise<CloudQuestionAttempt[
   }
 }
 
+// Answers wait here a little (a batch is written after a short pause, or when the app is left), so a
+// learner who answers 30 questions causes a write or two, not 30.
+const attemptQueue = new AttemptQueue();
+let quietTimer: ReturnType<typeof setTimeout> | null = null;
+let maxTimer: ReturnType<typeof setTimeout> | null = null;
+let flushing: Promise<void> = Promise.resolve();
+
+function scheduleAttemptFlush() {
+  if (quietTimer) clearTimeout(quietTimer);
+  quietTimer = setTimeout(() => void flushCloudQuestionAttempts(), FLUSH_QUIET_MS);
+  if (!maxTimer) maxTimer = setTimeout(() => void flushCloudQuestionAttempts(), FLUSH_MAX_MS);
+}
+
+/** Queues answers to be saved (see above). Does not wait for the write: the device keeps its own copy. */
 export async function saveCloudQuestionAttempts(attempts: CloudQuestionAttempt[]) {
   if (attempts.length === 0) return;
   const userId = await getUserId();
   if (!userId) return;
+  attemptQueue.add(userId, attempts);
+  scheduleAttemptFlush();
+}
 
-  const save = async (store: LearningStore) => Promise.all(attempts.map(async (attempt) => {
+async function writeDay(store: LearningStore, userId: string, groups: ReadonlyMap<string, readonly AttemptRow[]>) {
+  const batch = writeBatch(store.database);
+  for (const [day, rows] of groups) {
+    batch.set(doc(store.database, store.root, userId, ATTEMPT_DAYS, day), { day, attempts: arrayUnion(...rows.map(storable)), savedAt: serverTimestamp() }, { merge: true });
+  }
+  await batch.commit();
+}
+
+/** The old way, one document per answer: used only until the day documents' rules are published. */
+async function writeEach(store: LearningStore, userId: string, rows: readonly AttemptRow[]) {
+  await Promise.all(rows.map(async (attempt) => {
     const ref = doc(store.database, store.root, userId, 'questionAttempts', attempt.id);
     if ((await getDoc(ref)).exists()) return;
     await setDoc(ref, { ...attempt, savedAt: serverTimestamp() });
   }));
+}
+
+async function saveAttemptRows(userId: string, rows: readonly AttemptRow[]) {
+  const groups = groupByDay(rows);
+  let store = await learningStore();
+  // grate-apex-live said no for lack of writes: until it resets, the answers go to grate-apex-8.
+  if (store.route === 'live' && (await liveWritesExhausted())) {
+    if (await writeOverflowDays(userId, groups)) return;
+  }
   try {
-    let store = await learningStore();
-    try {
-      await save(store);
-    } catch (error) {
-      if (store.route === 'grate-apex-3' || !isPrimaryFirestoreQuotaError(error)) throw error;
-      await activateLearningFailover(store.route === 'main' ? 'main' : 'live');
-      store = await learningStore();
-      await save(store);
-    }
-    if (store.route !== 'grate-apex-3') {
-      void mirrorLearningSubcollection(userId, 'questionAttempts', attempts.map((attempt) => ({ id: attempt.id, data: attempt as unknown as Record<string, unknown> })));
-    }
+    await writeDay(store, userId, groups);
   } catch (error) {
-    console.warn('Could not save question attempts to Firestore:', error);
+    const code = (error as { code?: string })?.code;
+    if (code === 'permission-denied') {
+      await writeEach(store, userId, rows);
+      return;
+    }
+    if (!isPrimaryFirestoreQuotaError(error)) throw error;
+    // Out of writes. A learner still on the main project moves to the learning home as before.
+    if (store.route === 'main') {
+      try {
+        await activateLearningFailover('main');
+        store = await learningStore();
+        await writeDay(store, userId, groups);
+        return;
+      } catch (second) {
+        if (!isPrimaryFirestoreQuotaError(second) && !(second instanceof Error && second.name === 'LearningQuotaError')) throw second;
+      }
+    }
+    await markLiveWritesExhausted();
+    if (await writeOverflowDays(userId, groups)) return;
+    throw error;
   }
 }
+
+/** Writes what is waiting now (also when the app is hidden or closed). Safe to call at any time. */
+export function flushCloudQuestionAttempts(): Promise<void> {
+  if (quietTimer) { clearTimeout(quietTimer); quietTimer = null; }
+  if (maxTimer) { clearTimeout(maxTimer); maxTimer = null; }
+  const run = async () => {
+    const userId = await getUserId();
+    if (!userId) return;
+    const rows = attemptQueue.take(userId);
+    if (rows.length === 0) return;
+    try {
+      await saveAttemptRows(userId, rows);
+    } catch (error) {
+      console.warn('Could not save question attempts to Firestore (kept on this device, tried again soon):', error);
+      attemptQueue.putBack(userId, rows);
+      if (quietTimer) clearTimeout(quietTimer);
+      quietTimer = setTimeout(() => void flushCloudQuestionAttempts(), 5 * 60_000);
+    }
+  };
+  flushing = flushing.then(run, run);
+  return flushing;
+}
+
+// Leaving the app writes what is waiting.
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') void flushCloudQuestionAttempts(); });
+  if (typeof window !== 'undefined') window.addEventListener('pagehide', () => void flushCloudQuestionAttempts());
+}
+AppState.addEventListener('change', (state) => { if (state !== 'active') void flushCloudQuestionAttempts(); });
 
 /** Receives newly saved question attempts from the learner's other devices. */
 export function watchCloudQuestionAttempts(userId: string, onChange: (attempts: CloudQuestionAttempt[]) => void) {
   let active = true;
   let stop: Unsubscribe | null = null;
   let currentRoute: string | null = null;
+  const stopOverflow = watchOverflowAttempts(userId, (rows) => { if (active) onChange(rows as CloudQuestionAttempt[]); });
   const stopRoute = watchLearnerDataRoute(({ learningRoute }) => {
     if (!active || currentRoute === learningRoute) return;
     currentRoute = learningRoute;
     stop?.();
-    void learningStore().then((store) => {
+    void learningStore().then(async (store) => {
       if (!active || currentRoute !== learningRoute) return;
+      // Only once the answers are in day documents (a few reads); before that the load does the work.
+      const mark = await getDoc(doc(store.database, store.root, userId, ATTEMPT_DAYS, MIGRATED_MARK)).catch(() => null);
+      if (!active || currentRoute !== learningRoute || !mark?.exists()) return;
       stop = onSnapshot(
-        query(learningSubcollection(store, userId, 'questionAttempts'), orderBy('attemptedAt', 'asc'), limit(QUESTION_ATTEMPT_LIMIT)),
+        query(collection(store.database, store.root, userId, ATTEMPT_DAYS), orderBy('day', 'desc'), limit(30)),
         (snap) => {
           if (snap.metadata.fromCache) return;
-          onChange(snap.docs.flatMap((item) => {
-            const attempt = questionAttemptOf(item.id, item.data());
-            return attempt ? [attempt] : [];
-          }));
+          onChange(snap.docs.flatMap((item) => rowsOfDay(item.data()) as CloudQuestionAttempt[]));
         },
         (error) => {
           if (isPrimaryFirestoreQuotaError(error)) void activateLearningFailover(learningRoute === 'main' ? 'main' : 'live').catch(() => {});
@@ -1127,7 +1271,7 @@ export function watchCloudQuestionAttempts(userId: string, onChange: (attempts: 
       );
     }).catch(() => {});
   });
-  return () => { active = false; stop?.(); stopRoute(); };
+  return () => { active = false; stop?.(); stopOverflow(); stopRoute(); };
 }
 
 // ─── Review schedule (projection of the memory model) ────────────────
