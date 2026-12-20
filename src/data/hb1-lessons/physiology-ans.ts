@@ -41,7 +41,8 @@ export const physiologyAns: Hb1Lesson = {
           { title: 'Prevertebral (collateral) ganglia', blocks: [{ k: 'p', x: 'Some axons pass through the chain without synapsing, into the abdomen: the <b>celiac, aorticorenal, renal, superior mesenteric</b> and <b>inferior mesenteric</b> ganglia, about halfway between the CNS and the effector.' }] },
           { title: 'Chromaffin cells (adrenal medulla)', blocks: [{ k: 'p', x: 'A third set synapses directly on the adrenal medulla. Its chromaffin cells share the embryonic origin of neural tissue and act as <b>modified postganglionic neurons</b>; their secretions travel in the blood to all sympathetic effectors.' }] },
         ] },
-        { k: 'p', x: '<mark>Because the ganglia lie near the spinal cord, sympathetic preganglionic axons are <b>short</b>.</mark> One may synapse with <b>20 or more</b> postganglionic neurons — <b>divergence</b> — so sympathetic responses are <b>widespread</b>. Preganglionic axons are <b>myelinated</b>; postganglionic axons are <b>unmyelinated</b>. Sympathetic fibres supply the skin (blood vessels and sweat glands), the head, the thoracic viscera and the abdominal and pelvic viscera.' },
+        { k: 'p', x: '<mark>Because the ganglia lie near the spinal cord, sympathetic preganglionic axons are <b>short</b>.</mark> One may synapse with <b>20 or more</b> postganglionic neurons — <b>divergence</b> — so sympathetic responses are <b>widespread</b>. Preganglionic axons are <b>myelinated</b>.' },
+        { k: 'p', x: 'Postganglionic axons are <b>unmyelinated</b>. Sympathetic fibres supply the skin (blood vessels and sweat glands), the head, the thoracic viscera and the abdominal and pelvic viscera.' },
       ],
     },
     {

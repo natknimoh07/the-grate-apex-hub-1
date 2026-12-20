@@ -214,7 +214,8 @@ export const biochemistryEnzymes: Hb1Lesson = {
       title: 'Ribozymes and enzymes at work',
       kicker: 'RNA catalysts and practical uses',
       blocks: [
-        { k: 'p', x: '<mark><b>Ribozymes</b> are RNA molecules that act as biological catalysts: <b>non-protein enzymes</b>.</mark> <b>Altman</b> and co-workers found <b>ribonuclease P</b> in <b>1983</b>; its RNA part alone showed true enzyme activity and obeyed <b>Michaelis–Menten kinetics</b>. RNA adopts tertiary structures as proteins do. The <b>Varkud satellite (VS) ribozyme</b> is the largest known nucleolytic ribozyme.' },
+        { k: 'p', x: '<mark><b>Ribozymes</b> are RNA molecules that act as biological catalysts: <b>non-protein enzymes</b>.</mark> <b>Altman</b> and co-workers found <b>ribonuclease P</b> in <b>1983</b>.' },
+        { k: 'p', x: 'Its RNA part alone showed true enzyme activity and obeyed <b>Michaelis–Menten kinetics</b>. RNA adopts tertiary structures as proteins do. The <b>Varkud satellite (VS) ribozyme</b> is the largest known nucleolytic ribozyme.' },
         { k: 'table', head: ['Use', 'Enzyme → application'], rows: [
           { c: ['<b>Therapy</b>', '<b>Streptokinase / urokinase</b> → remove blood clots; <b>asparaginase</b> → cancer therapy; <b>papain</b> → anti-inflammatory; <b>α<sub>1</sub>-antitrypsin</b> → emphysema'] },
           { c: ['<b>Analysis</b> (measuring substances)', '<b>Urease</b> → urea; <b>cholesterol oxidase</b> → cholesterol; <b>uricase</b> → uric acid; <b>lipase</b> → triacylglycerols; <b>luciferase</b> → bacterial contamination of food; <b>horseradish peroxidase</b> → ELISA'] },

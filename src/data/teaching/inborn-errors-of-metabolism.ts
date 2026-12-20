@@ -93,7 +93,8 @@ export const teaching: Teaching = {
     4: [
       'Lysosomes are the cell’s recycling centres: they contain enzymes that digest worn-out molecules. One of these molecules is ganglioside GM2, a complex lipid found especially in the membranes of nerve cells. It is broken down by the lysosomal enzyme hexosaminidase A.',
       'In Tay-Sachs disease, a mutation in the HEXA gene leaves the lysosomes without hexosaminidase A, although all their other enzymes work. GM2 cannot be digested, so it accumulates inside the lysosomes of nerve cells, which swell with layered deposits and gradually die. The disease is therefore a lysosomal storage disease.',
-      'Affected babies develop normally for a few months, then lose skills they had acquired. Their muscles become weak and floppy at first, later stiff; they have seizures, and their mental abilities deteriorate. Doctors may see a characteristic cherry-red spot at the back of the eye, because the surrounding nerve cells, swollen with lipid, look pale. There is no cure. The disease is autosomal recessive.',
+      'Affected babies develop normally for a few months, then lose skills they had acquired. Their muscles become weak and floppy at first, later stiff.',
+      'They have seizures, and their mental abilities deteriorate. Doctors may see a characteristic cherry-red spot at the back of the eye, because the surrounding nerve cells, swollen with lipid, look pale. There is no cure. The disease is autosomal recessive.',
     ],
     5: [
       'Adenosine deaminase (ADA) is an enzyme of purine breakdown. It converts adenosine and deoxyadenosine into inosine and deoxyinosine, which are broken down further.',

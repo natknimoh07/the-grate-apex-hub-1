@@ -37,7 +37,8 @@ export const medgenCellCycle: Hb1Lesson = {
       title: 'Controlling the cycle',
       kicker: 'Cyclins, MPF and checkpoints',
       blocks: [
-        { k: 'p', x: '<mark>Progress is driven by <b>cyclin-dependent kinases (CDKs)</b>, active only when bound to <b>cyclins</b>, whose levels rise and fall.</mark> Cyclins were found in <b>sea urchin</b> embryos; the machinery was worked out in <b>yeasts</b> (fission yeast <i>S. pombe</i>, budding yeast). Different cyclins peak in G1, G1/S, S and M, so cyclins accumulate across all of interphase.' },
+        { k: 'p', x: '<mark>Progress is driven by <b>cyclin-dependent kinases (CDKs)</b>, active only when bound to <b>cyclins</b>, whose levels rise and fall.</mark> Cyclins were found in <b>sea urchin</b> embryos.' },
+        { k: 'p', x: 'The machinery was worked out in <b>yeasts</b> (fission yeast <i>S. pombe</i>, budding yeast). Different cyclins peak in G1, G1/S, S and M, so cyclins accumulate across all of interphase.' },
         ostxBio('figure-10-03-03-prev.jpg', 481, 900, 'A Cdk becomes active when it binds its cyclin and is correctly phosphorylated; it then phosphorylates target proteins.', 'Cyclin levels set when each Cdk works.'),
         { k: 'box', title: 'MPF (maturation/M-phase promoting factor)', tone: 'formula', blocks: [{ k: 'ul', items: [
           'MPF = <b>cyclin B + Cdc2 (CDK1)</b>, also called M-CDK.',

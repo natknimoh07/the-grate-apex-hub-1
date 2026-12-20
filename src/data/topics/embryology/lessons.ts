@@ -146,7 +146,8 @@ const lesson2: Draft = {
       title: 'Cleavage',
       kind: 'mechanism',
       paragraphs: [
-        'Development aims to turn one cell into a multicellular organism of about 30 trillion cells (slide 33). From the two-cell stage the zygote goes through a series of mitotic divisions. **Cleavage** is this series of divisions that splits the large zygote into many cells of normal size; each daughter cell is a blastomere. Cleavage runs from the zygote, through **compaction**, to the morula, and ends as the blastocyst (blastula) stage begins (slide 36).',
+        'Development aims to turn one cell into a multicellular organism of about 30 trillion cells (slide 33). From the two-cell stage the zygote goes through a series of mitotic divisions. **Cleavage** is this series of divisions that splits the large zygote into many cells of normal size.',
+        'Each daughter cell is a blastomere. Cleavage runs from the zygote, through **compaction**, to the morula, and ends as the blastocyst (blastula) stage begins (slide 36).',
         'Up to the eight-cell stage the blastomeres form a loose clump (slide 37). After the third cleavage they make as much contact with each other as they can, forming a compact ball held together by tight junctions — compaction (slide 38). Compaction separates the blastomeres into inner and outer cells with different roles (slide 39).',
         'Cells then divide about every 12 hours, and up to eight generations of mitosis may happen with no growth of the cytoplasm in between (slide 43). The two-cell stage is shown at about 30 hours and the four-cell stage at about 40 hours (slide 46).',
       ],
@@ -751,7 +752,8 @@ const lesson6: Draft = {
       ],
       paragraphs: [
         'Cytotrophoblast cells in the villi push through the syncytium to the endometrium and join those of neighbouring villi, forming a thin outer cytotrophoblast shell that gradually surrounds the trophoblast and attaches the chorionic sac firmly to the endometrium (slides 238, 239).',
-        'Villi that reach from the chorionic plate to the decidua basalis (the decidual plate, where the placenta will form) are stem or anchoring villi; those branching from their sides are free (terminal) villi, where exchange happens (slide 239). The chorionic cavity enlarges, and by day 19–20 the embryo hangs from its trophoblastic shell by a narrow connecting stalk, the future umbilical cord (slide 241).',
+        'Villi that reach from the chorionic plate to the decidua basalis (the decidual plate, where the placenta will form) are stem or anchoring villi.',
+        'Those branching from their sides are free (terminal) villi, where exchange happens (slide 239). The chorionic cavity enlarges, and by day 19–20 the embryo hangs from its trophoblastic shell by a narrow connecting stalk, the future umbilical cord (slide 241).',
       ],
       terms: [
         { term: 'Tertiary villus', meaning: 'A villus with blood vessels in its mesodermal core.' },
@@ -841,7 +843,8 @@ const lesson6: Draft = {
         ],
       },
       paragraphs: [
-        'The placenta is the site of exchange between maternal and fetal blood. Water, CO₂, waste products and hormones pass from fetus to mother; water, oxygen, nutrients, electrolytes, vitamins, hormones and some antibodies pass from mother to fetus. These antibodies give passive immunity, for example against diphtheria, smallpox and measles (slide 273).',
+        'The placenta is the site of exchange between maternal and fetal blood. Water, CO₂, waste products and hormones pass from fetus to mother.',
+        'Water, oxygen, nutrients, electrolytes, vitamins, hormones and some antibodies pass from mother to fetus. These antibodies give passive immunity, for example against diphtheria, smallpox and measles (slide 273).',
         'It is also a major endocrine organ making steroid and protein hormones: progesterone, oestrogen (mostly oestriol), hCG, human chorionic somatomammotropin (hCS, also called human placental lactogen, hPL), relaxin, leptin and placental growth hormone (slide 274).',
       ],
       sourceRefs: em([269, 270, 271, 273, 274]),

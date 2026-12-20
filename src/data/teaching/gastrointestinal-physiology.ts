@@ -58,7 +58,8 @@ export const teaching: Teaching = {
     0: [
       'The gut handles far more water than we drink. Each day:\n- about **2 L** is drunk;\n- about **7 L** more is secreted into the gut;\n- about **90%** of this is absorbed in the small intestine, most of the rest in the colon;\n- only **50–150 mL** is lost in the faeces.',
       'The gut has no pump for water. ==Water always moves by osmosis, following solutes.== When chyme from the stomach is more concentrated than blood, water enters the duodenum until it matches; when the intestine absorbs solutes, water follows them out.',
-      'The key solute is **sodium**. Intestinal cells pump sodium into the narrow spaces between them, making that fluid slightly concentrated; chloride follows, water follows the salt by osmosis, then flows on into the capillaries. Sugars and amino acids, which carry sodium with them, add to this. That is why diarrhoea, which disrupts salt absorption, causes such rapid water loss.',
+      'The key solute is **sodium**. Intestinal cells pump sodium into the narrow spaces between them, making that fluid slightly concentrated.',
+      'Chloride follows, water follows the salt by osmosis, then flows on into the capillaries. Sugars and amino acids, which carry sodium with them, add to this. That is why diarrhoea, which disrupts salt absorption, causes such rapid water loss.',
     ],
     1: [
       'Sodium is absorbed along the whole small intestine, mostly the upper part. The fluid in the gut has about as much sodium as plasma, yet sodium is still absorbed, because the **sodium pump** on the blood side keeps intracellular sodium low, so sodium keeps flowing in.',

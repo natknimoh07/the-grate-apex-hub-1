@@ -24,7 +24,8 @@ export const biochemistryEtc: Hb1Lesson = {
       title: 'Energy, ATP and redox potential',
       kicker: 'Why electrons can do work',
       blocks: [
-        { k: 'p', x: 'Cellular respiration breaks energy-rich molecules down to <b>CO<sub>2</sub> and water</b> and captures their energy. The C–H bonds of food are “burned” with O<sub>2</sub>; the energy ends up as ATP and heat. <mark>By the <b>first law of thermodynamics</b>, energy is neither created nor destroyed, only transferred and transformed (chemical, electrical, mechanical, light, heat).</mark>' },
+        { k: 'p', x: 'Cellular respiration breaks energy-rich molecules down to <b>CO<sub>2</sub> and water</b> and captures their energy. The C–H bonds of food are “burned” with O<sub>2</sub>.' },
+        { k: 'p', x: 'The energy ends up as ATP and heat. <mark>By the <b>first law of thermodynamics</b>, energy is neither created nor destroyed, only transferred and transformed (chemical, electrical, mechanical, light, heat).</mark>' },
         { k: 'ul', items: [
           '<b>Explain</b> how the energy of electrons from glucose becomes chemical energy in ATP.',
           '<b>Explain</b> the role of oxygen in respiration.',

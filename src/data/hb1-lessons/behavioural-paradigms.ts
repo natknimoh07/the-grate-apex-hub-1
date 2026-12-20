@@ -41,7 +41,8 @@ export const behaviouralParadigms: Hb1Lesson = {
       title: 'The psychodynamic approach',
       kicker: 'Freud and the unconscious',
       blocks: [
-        { k: 'p', x: '<mark>“Psychodynamic” refers to the <b>active forces within the personality</b> that drive behaviour, especially <b>unconscious conflict</b> between its parts.</mark> It includes Freud’s theory and those built on it by <b>Jung, Adler and Erikson</b>. Freud was interested in how the mind could cause <b>physical symptoms</b>; he experimented with <b>hypnosis</b> and, with his friend <b>Josef Breuer</b>, proposed that many <b>neuroses</b> (phobias, paranoia, hysterical paralysis and pain) begin in <b>traumatic childhood events</b> that have since been forgotten.' },
+        { k: 'p', x: '<mark>“Psychodynamic” refers to the <b>active forces within the personality</b> that drive behaviour, especially <b>unconscious conflict</b> between its parts.</mark> It includes Freud’s theory and those built on it by <b>Jung, Adler and Erikson</b>. Freud was interested in how the mind could cause <b>physical symptoms</b>.' },
+        { k: 'p', x: 'He experimented with <b>hypnosis</b> and, with his friend <b>Josef Breuer</b>, proposed that many <b>neuroses</b> (phobias, paranoia, hysterical paralysis and pain) begin in <b>traumatic childhood events</b> that have since been forgotten.' },
         { k: 'ul', items: [
           '<b>Psychic determinism</b>: all behaviour comes from childhood experiences held in the unconscious.',
           'Much behaviour is driven by <b>unconscious thoughts and desires</b>.',
@@ -91,7 +92,8 @@ export const behaviouralParadigms: Hb1Lesson = {
           { c: ['<b>Conditioned response (CR)</b>', 'The learned response to the CS (salivation to the bell)'] },
           { c: ['<b>Stimulus generalisation</b>', 'A weaker CR to stimuli similar to the CS'] },
         ] },
-        { k: 'p', x: 'Classical conditioning led to therapies such as <b>systematic desensitisation</b> for phobias. <b>Operant (instrumental) conditioning</b> was first studied by <b>Edward Thorndike</b>: by his <b>law of effect</b>, behaviour followed by reward is strengthened and behaviour followed by punishment is weakened; Skinner built on it with <b>reinforcement and punishment</b>. <b>Albert Bandura</b> added <b>observational learning</b>: learning by watching and imitating models (vicarious learning). See the Learning lesson for detail.' },
+        { k: 'p', x: 'Classical conditioning led to therapies such as <b>systematic desensitisation</b> for phobias. <b>Operant (instrumental) conditioning</b> was first studied by <b>Edward Thorndike</b>: by his <b>law of effect</b>, behaviour followed by reward is strengthened and behaviour followed by punishment is weakened.' },
+        { k: 'p', x: 'Skinner built on it with <b>reinforcement and punishment</b>. <b>Albert Bandura</b> added <b>observational learning</b>: learning by watching and imitating models (vicarious learning). See the Learning lesson for detail.' },
         { k: 'box', title: 'Evaluation', tone: 'gold', blocks: [{ k: 'ul', items: ['<b>Oversimplified and mechanistic</b>: ignores knowledge, motivation, emotion, cognition and innate factors.', '<b>Reductionist</b>: complex behaviour reduced to stimulus–response.', '<b>Deterministic</b>: behaviour wholly set by the environment.', 'But: its methods are scientific, and its therapies work.'] }] },
       ],
     },

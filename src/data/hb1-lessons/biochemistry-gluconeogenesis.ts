@@ -36,7 +36,8 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
           { c: ['Used by the brain', '<b>About 120 g</b> a day'] },
           { c: ['Stored as glycogen', '<b>About 190 g</b>: enough for about <b>one day</b>'] },
         ] },
-        { k: 'p', x: 'So in a fast longer than about a day, in starvation or in intense exercise, glycogen runs out and glucose must be made. Glucose is the major fuel of the <b>brain, CNS, testes, erythrocytes and kidney medulla</b>; red cells, the renal medulla and the nervous system cannot get energy from fat and depend on glucose as their <b>sole</b> fuel. (Darko’s deck adds that glucose is the only fuel of skeletal muscle in anaerobic conditions.)' },
+        { k: 'p', x: 'So in a fast longer than about a day, in starvation or in intense exercise, glycogen runs out and glucose must be made. Glucose is the major fuel of the <b>brain, CNS, testes, erythrocytes and kidney medulla</b>.' },
+        { k: 'p', x: 'Red cells, the renal medulla and the nervous system cannot get energy from fat and depend on glucose as their <b>sole</b> fuel. (Darko’s deck adds that glucose is the only fuel of skeletal muscle in anaerobic conditions.)' },
         { k: 'ul', items: [
           'Meets the body’s basal glucose need in fasting, and keeps up the <b>citric acid cycle intermediates</b>; essential for survival.',
           '<b>Clears metabolites</b> that would otherwise build up in the blood: <b>lactate, glycerol, propionate</b>.',
@@ -120,7 +121,8 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
           { title: 'Short-term', blocks: [{ k: 'p', x: '<b>Glucagon</b> (released when blood glucose is low) raises cAMP, activating <b>protein kinase A</b>, which phosphorylates and inactivates <b>PFK-2</b>. <b>Fructose 2,6-bisphosphate falls</b>, so PFK-1 slows (less glycolysis) and fructose 1,6-bisphosphatase is freed (more gluconeogenesis). <b>Insulin</b> does the opposite.' }] },
           { title: 'Long-term', blocks: [{ k: 'p', x: 'Glucagon <b>induces</b> synthesis of PEPCK, fructose 1,6-bisphosphatase, glucose 6-phosphatase and some aminotransferases, and <b>represses</b> glucokinase, PFK-1 and pyruvate kinase. Insulin generally opposes these actions.' }] },
         ] },
-        { k: 'p', x: '<i>From the speaker notes:</i> PFK-2 and fructose 2,6-bisphosphatase (FBPase-2) are one <b>bifunctional protein</b>. Phosphorylation by protein kinase A turns on its FBPase-2 activity and turns off PFK-2, breaking down fructose 2,6-bisphosphate; insulin activates a phosphoprotein phosphatase that removes the phosphate and restores PFK-2. Adrenaline acts like glucagon.' },
+        { k: 'p', x: '<i>From the speaker notes:</i> PFK-2 and fructose 2,6-bisphosphatase (FBPase-2) are one <b>bifunctional protein</b>. Phosphorylation by protein kinase A turns on its FBPase-2 activity and turns off PFK-2, breaking down fructose 2,6-bisphosphate.' },
+        { k: 'p', x: 'Insulin activates a phosphoprotein phosphatase that removes the phosphate and restores PFK-2. Adrenaline acts like glucagon.' },
         { k: 'h', x: 'Substrate supply', l: 3 },
         { k: 'ul', items: [
           'More free <b>glucogenic amino acids</b> stimulate gluconeogenesis; important in <b>diabetes mellitus</b> (low insulin), when muscle protein is broken down to supply them.',

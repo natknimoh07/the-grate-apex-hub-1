@@ -152,7 +152,7 @@ export const anatomyEpithelium: Hb1Lesson = {
           { c: ['<b>Non-keratinised</b>', '<b>Wet</b> surfaces with wear, kept from drying; surface cells keep their nuclei', '<b>Oesophagus</b>, <b>mouth</b>, <b>anus</b>, <b>vagina</b>, <b>ectocervix</b>, urethra (distal part); cornea'] },
           { c: ['<b>Parakeratinised</b>', 'Surface cells <b>keep their nuclei</b> but their cytoplasm stains weakly with eosin', 'Parts of the gum and oral cavity'] },
         ] },
-        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The slides list the <b>endocervix</b> under both simple columnar and non-keratinised stratified squamous. The <b>endocervix</b> (canal) is lined by <b>simple columnar</b> mucus-secreting epithelium; the <b>ectocervix</b> (the part projecting into the vagina) is <b>non-keratinised stratified squamous</b>. Their junction is where cervical cancer starts.' }] },
+        { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The slides list the <b>endocervix</b> under both simple columnar and non-keratinised stratified squamous. The <b>endocervix</b> (canal) is lined by <b>simple columnar</b> mucus-secreting epithelium.' }, { k: 'p', x: 'The <b>ectocervix</b> (the part projecting into the vagina) is <b>non-keratinised stratified squamous</b>. Their junction is where cervical cancer starts.' }] },
         { k: 'table', head: ['Epithelium', 'Description', 'Locations'], rows: [
           { c: ['<b>Stratified cuboidal</b>', 'Generally <b>two layers</b> of cube-shaped cells; protection', 'Ducts of <b>mammary</b>, <b>salivary</b> and <b>sweat</b> glands'] },
           { c: ['<b>Stratified columnar</b>', 'About <b>3–4 layers</b>; protection and secretion; <b>rare</b>', 'Part of the <b>male urethra</b>, large ducts of some glands, part of the <b>conjunctiva</b>'] },
@@ -188,7 +188,8 @@ export const anatomyEpithelium: Hb1Lesson = {
           { c: ['Compound tubuloalveolar', '<b>Submandibular gland</b>'] },
         ] },
         { k: 'h', x: 'Ducts and myoepithelial cells', l: 3 },
-        { k: 'p', x: '<b>Intralobular</b> ducts lie inside lobules: <b>intercalated ducts</b> (low cuboidal, paler than the acini) and <b>striated ducts</b> (columnar with <b>basal striations</b>, from folded membrane and mitochondria); both <b>modify the secretion</b>. <b>Interlobular (extralobular)</b> ducts between lobules are simple columnar, stratified columnar or stratified cuboidal. <b>Myoepithelial (basket) cells</b> lie between the basal lamina and the secretory cells, wrap the secretory units like a loose basket, are full of <b>actin</b> and <b>contract to squeeze the secretion</b> into the ducts.' },
+        { k: 'p', x: '<b>Intralobular</b> ducts lie inside lobules: <b>intercalated ducts</b> (low cuboidal, paler than the acini) and <b>striated ducts</b> (columnar with <b>basal striations</b>, from folded membrane and mitochondria).' },
+        { k: 'p', x: 'Both <b>modify the secretion</b>. <b>Interlobular (extralobular)</b> ducts between lobules are simple columnar, stratified columnar or stratified cuboidal. <b>Myoepithelial (basket) cells</b> lie between the basal lamina and the secretory cells, wrap the secretory units like a loose basket, are full of <b>actin</b> and <b>contract to squeeze the secretion</b> into the ducts.' },
       ],
     },
     {

@@ -47,7 +47,8 @@ const lesson1: Draft = {
       kind: 'comparison',
       paragraphs: [
         'In 1883 Elie Metchnikoff showed that cells he called phagocytes (likely monocytes and neutrophils) ingest microbes, and proposed cells as the main effectors — cell-mediated immunity (IN slide 12).',
-        'In 1890 von Behring and Kitasato showed that serum from animals immunised against diphtheria transferred immunity — von Behring won the 1901 Nobel prize. Serum activities were named antitoxin, precipitin and agglutinin; in the 1930s Elvin Kabat isolated the responsible gamma-globulin (immunoglobulin) fraction. Immunity carried by body fluids (humors) was called humoral immunity (IN slides 13–14).',
+        'In 1890 von Behring and Kitasato showed that serum from animals immunised against diphtheria transferred immunity — von Behring won the 1901 Nobel prize. Serum activities were named antitoxin, precipitin and agglutinin.',
+        'In the 1930s Elvin Kabat isolated the responsible gamma-globulin (immunoglobulin) fraction. Immunity carried by body fluids (humors) was called humoral immunity (IN slides 13–14).',
         'Both were right. In the 1940s Merrill Chase transferred immunity to tuberculosis with white cells; in the 1950s the lymphocyte was found to underlie both; Bruce Glick’s chicken experiments showed T lymphocytes (thymus) for cellular immunity and B lymphocytes for humoral immunity (IN slides 15–16).',
         'Later, Miller showed the role of T cells and the thymus, Cooper that B cells secrete antibody, and Steinman that dendritic cells activate T cells (IN slide 22). Bordet, with Ehrlich, von Behring and Kitasato, contributed to soluble factors (IN slide 21).',
       ],

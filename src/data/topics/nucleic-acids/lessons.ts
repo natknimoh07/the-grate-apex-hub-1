@@ -203,7 +203,8 @@ const lesson3: Draft = {
       title: 'Lesch–Nyhan syndrome and ADA deficiency',
       kind: 'clinical',
       paragraphs: [
-        'Lesch–Nyhan syndrome is a deficiency of HGPRT. Hypoxanthine and guanine go to uric acid instead of being salvaged; PRPP accumulates and drives *de novo* purine synthesis up 200-fold, raising blood uric acid. Patients have gout-like symptoms plus spasticity, aggressiveness and self-mutilation — the first neuropsychiatric abnormality traced to a single enzyme (NM slides 45–46).',
+        'Lesch–Nyhan syndrome is a deficiency of HGPRT. Hypoxanthine and guanine go to uric acid instead of being salvaged.',
+        'PRPP accumulates and drives *de novo* purine synthesis up 200-fold, raising blood uric acid. Patients have gout-like symptoms plus spasticity, aggressiveness and self-mutilation — the first neuropsychiatric abnormality traced to a single enzyme (NM slides 45–46).',
         'Adenosine deaminase deficiency causes severe combined immunodeficiency (SCID): it selectively kills both B and T lymphocytes. All known ADA mutants perturb the active site (NM slide 47).',
       ],
       sourceRefs: nm([45, 46, 47]),
@@ -843,7 +844,8 @@ const lesson12: Draft = {
         ],
       },
       paragraphs: [
-        'p53, the product of TP53, is the “guardian of the genome”. Normally it is kept low by ubiquitination and proteasomal breakdown; DNA damage phosphorylates and stabilises it, so it accumulates and switches on genes that halt the cell cycle and start apoptosis. TP53 mutations are common, especially in late tumours and in smoke-, sunlight-, aflatoxin- and HPV-induced cancers (GE slides 104–105).',
+        'p53, the product of TP53, is the “guardian of the genome”. Normally it is kept low by ubiquitination and proteasomal breakdown.',
+        'DNA damage phosphorylates and stabilises it, so it accumulates and switches on genes that halt the cell cycle and start apoptosis. TP53 mutations are common, especially in late tumours and in smoke-, sunlight-, aflatoxin- and HPV-induced cancers (GE slides 104–105).',
       ],
       sourceRefs: ge([94, 99, 103, 104, 105]),
     },
@@ -851,7 +853,8 @@ const lesson12: Draft = {
       title: 'Hallmarks, cell death and treatment',
       kind: 'clinical',
       paragraphs: [
-        'The hallmarks: sustaining proliferative signalling, evading growth suppressors, resisting cell death, enabling replicative immortality, inducing angiogenesis, and activating invasion and metastasis — underlain by genome instability and inflammation; emerging hallmarks are reprogrammed energy metabolism and evading immune destruction (GE slide 100).',
+        'The hallmarks: sustaining proliferative signalling, evading growth suppressors, resisting cell death, enabling replicative immortality, inducing angiogenesis, and activating invasion and metastasis — underlain by genome instability and inflammation.',
+        'Emerging hallmarks are reprogrammed energy metabolism and evading immune destruction (GE slide 100).',
         'Apoptosis is programmed cell death carried out by caspases (targets include lamins, the cytoskeleton and caspase-activated DNase): cells shrink, membranes stay intact and DNA is cut into 180–200 bp pieces. Necrosis is a response to damage: cells swell and burst (GE slides 105, 111–113).',
         'Treatment depends on type, site and grade: surgery, chemotherapy, radiation, hormonal and targeted therapy (e.g. tamoxifen for ER/PR-positive breast cancer, Herceptin for HER2, Gleevec for BCR/ABL), angiogenesis inhibitors, transplant, gene therapy and palliative care (GE slides 108, 115).',
         'CRISPR–Cas9 uses a guide RNA to cut the genome at a chosen site, allowing precise editing; germline use is highly controversial (GE slide 118).',

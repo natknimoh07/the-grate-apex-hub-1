@@ -124,6 +124,20 @@ function labelParagraph(x) {
   return { before: ss.slice(0, i).join(' '), items, after: ss.slice(j).join(' ') };
 }
 
+const MATHF = /^(algebra|stats)-/;
+const CONT = /^(but|and|or|which|whereas|while|because|since|as|yet|nor|although|if|when|so|that|who|whose|where|with|without|then|once|until|unless|though|not|nor)\b/i;
+/** A paragraph with one semicolon joining two long clauses becomes two paragraphs (the semicolon turns into a full stop). */
+function semiSplit(x) {
+  if (MATHF.test(curFile) || (/<mark>|<term|<frac/.test(x) && !balanced(x))) return null;
+  if (!/;/.test(x) || vis(x).length <= 300 || (vis(x).match(/;/g) || []).length !== 1) return null;
+  const parts = splitSemis(x);
+  if (parts.length !== 2) return null;
+  const [a, b] = parts;
+  if (vis(a).length < 110 || vis(b).length < 110 || CONT.test(vis(b)) || /:\s*$/.test(vis(a)) || /[.!?]$/.test(vis(a)) || !balanced(a) || !balanced(b)) return null;
+  if (/\b\d$/.test(vis(a)) || /^[a-z]+\d|^[a-z]\b/.test(vis(b))) return null;
+  return [a + '.', cap(b)];
+}
+
 const MARKERS = /^(However|But|Clinically|This|For example|In |Because|So |Such|These|Therefore|Together|Another|Also|Unlike|Its |Their |If |When |Once |Here|Both|Similarly|Note|Check|Remember)/;
 function split(p) {
   const ss = spans(p);
@@ -195,6 +209,10 @@ for (const f of fs.readdirSync(DIR).sort()) {
     if (!blocks) {
       const sp = semiParagraph(x);
       if (sp) { blocks = [UL(sp)]; kind = 'semis'; totals.semis = (totals.semis ?? 0) + 1; }
+    }
+    if (!blocks) {
+      const sp2 = semiSplit(x);
+      if (sp2) { blocks = [P(sp2[0], lede), P(sp2[1])]; kind = 'twoclause'; totals.twoclause = (totals.twoclause ?? 0) + 1; }
     }
     if (!blocks && vis(x).length > 450) {
       const parts = split(x);

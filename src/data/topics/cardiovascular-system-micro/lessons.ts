@@ -126,7 +126,8 @@ const lesson2: Draft = {
       kind: 'structure',
       paragraphs: [
         'Elastic (conducting) arteries are the large ones: the aorta and its major branches. They smooth out the changes in blood pressure with each heartbeat. Small vessels (**vasa vasorum**) and nerves lie in their adventitia and media (slide 26).',
-        'Their walls have many sheets of elastic lamellae. The intima has endothelium, subendothelial connective tissue and an inconspicuous internal elastic membrane; the media has many layers of smooth muscle separated by elastic lamellae (slide 27). Thick concentric sheets of elastic membrane in the media, the **fenestrated membranes**, give elastic arteries their character, and vasa vasorum supply the wall (slide 31).',
+        'Their walls have many sheets of elastic lamellae. The intima has endothelium, subendothelial connective tissue and an inconspicuous internal elastic membrane.',
+        'The media has many layers of smooth muscle separated by elastic lamellae (slide 27). Thick concentric sheets of elastic membrane in the media, the **fenestrated membranes**, give elastic arteries their character, and vasa vasorum supply the wall (slide 31).',
       ],
       terms: [
         { term: 'Vasa vasorum', meaning: '“Vessels of the vessels”: small vessels supplying the wall of a large vessel.' },
@@ -148,7 +149,8 @@ const lesson2: Draft = {
       title: 'Arterioles and metarterioles',
       kind: 'regulation',
       paragraphs: [
-        'Arterioles (10–100 µm, less than 0.1 mm) are the smallest, terminal arteries and regulate blood pressure. The lumen is narrow; its diameter usually equals the wall thickness (slide 41). The adventitia is scanty, the media has up to two layers of smooth muscle, and the intima is just endothelium, basal lamina and scant connective tissue (slide 43).',
+        'Arterioles (10–100 µm, less than 0.1 mm) are the smallest, terminal arteries and regulate blood pressure. The lumen is narrow.',
+        'Its diameter usually equals the wall thickness (slide 41). The adventitia is scanty, the media has up to two layers of smooth muscle, and the intima is just endothelium, basal lamina and scant connective tissue (slide 43).',
         'Metarterioles (about 8 µm) arise from arterioles and give rise to capillaries. Incomplete rings of smooth muscle surround them, and single smooth muscle cells at the start of capillaries form precapillary sphincters; when these constrict, blood cannot enter the capillary bed (slide 45).',
       ],
       terms: [{ term: 'Precapillary sphincter', meaning: 'A smooth muscle cell around the origin of a capillary that controls flow into it.' }],
@@ -180,7 +182,8 @@ const lesson3: Draft = {
       title: 'What a capillary is',
       kind: 'structure',
       paragraphs: [
-        'Capillaries are about 8–10 µm across and usually less than 1 mm long. They are selectively permeable, exchanging oxygen, carbon dioxide, metabolites, nutrients, wastes, signalling molecules and hormones between blood and tissues (slide 49). They form capillary beds between arterioles and venules; each is a single layer of endothelial cells rolled into a tube, surrounded by a basal lamina and occasional pericytes (slide 50).',
+        'Capillaries are about 8–10 µm across and usually less than 1 mm long. They are selectively permeable, exchanging oxygen, carbon dioxide, metabolites, nutrients, wastes, signalling molecules and hormones between blood and tissues (slide 49). They form capillary beds between arterioles and venules.',
+        'Each is a single layer of endothelial cells rolled into a tube, surrounded by a basal lamina and occasional pericytes (slide 50).',
       ],
       steps: [
         { label: 'Shape', detail: 'Nucleated, polygonal cells with very thin (attenuated) cytoplasm (slide 51).' },
@@ -294,7 +297,8 @@ const lesson4: Draft = {
       kind: 'structure',
       paragraphs: [
         'Large veins are more than 10 mm across, e.g. the superior and inferior venae cavae, subclavian veins and hepatic portal vein. The media is relatively thin and the adventitia relatively thick (slide 81).',
-        'The intima has endothelium, basal lamina, a little subendothelial connective tissue and some smooth muscle; there is no clear border with the media, so it is hard to say which layer muscle near the endothelium belongs to (slide 82). The media is thin, with circular smooth muscle, collagen and some fibroblasts (slide 84). The adventitia, the thickest layer, has collagen, elastic fibres, fibroblasts and longitudinal smooth muscle (slide 86).',
+        'The intima has endothelium, basal lamina, a little subendothelial connective tissue and some smooth muscle.',
+        'There is no clear border with the media, so it is hard to say which layer muscle near the endothelium belongs to (slide 82). The media is thin, with circular smooth muscle, collagen and some fibroblasts (slide 84). The adventitia, the thickest layer, has collagen, elastic fibres, fibroblasts and longitudinal smooth muscle (slide 86).',
       ],
       sourceRefs: cm([81, 82, 84, 86]),
     },

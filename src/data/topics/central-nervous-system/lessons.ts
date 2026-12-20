@@ -1083,7 +1083,8 @@ const lesson9: Draft = {
       title: 'The temporal lobe',
       kind: 'structure',
       paragraphs: [
-        'The temporal lobes let us tell one sound from another and are believed to be involved in short-term memory. The left is mainly verbal memory and language comprehension; the right visual memory, musical ability and identifying visual objects. They rest on the limbic system, the seat of raw emotions (The Brain, slide 9). Emotional memory is here, so a problem can cause déjà vu (slide 6).',
+        'The temporal lobes let us tell one sound from another and are believed to be involved in short-term memory. The left is mainly verbal memory and language comprehension.',
+        'The right visual memory, musical ability and identifying visual objects. They rest on the limbic system, the seat of raw emotions (The Brain, slide 9). Emotional memory is here, so a problem can cause déjà vu (slide 6).',
       ],
       steps: [
         { label: 'Prosopagnosia', detail: 'Difficulty recognising faces.' },
@@ -1098,7 +1099,8 @@ const lesson9: Draft = {
       title: 'The parietal lobe',
       kind: 'structure',
       paragraphs: [
-        'The parietal lobe controls bodily sensation, shape, texture and position, and puts touch sensations together — shape, size, texture and weight — into a three-dimensional knowledge of objects. The right side is involved in directing attention and visuospatial skills; the left in overlearned motor routines and linguistic skills such as reading, writing and naming objects (The Brain, slide 11).',
+        'The parietal lobe controls bodily sensation, shape, texture and position, and puts touch sensations together — shape, size, texture and weight — into a three-dimensional knowledge of objects. The right side is involved in directing attention and visuospatial skills.',
+        'The left in overlearned motor routines and linguistic skills such as reading, writing and naming objects (The Brain, slide 11).',
       ],
       steps: [
         { label: 'Anomia, agraphia, alexia', detail: 'Cannot name objects, find words for writing, or read.' },

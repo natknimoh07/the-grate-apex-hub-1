@@ -653,7 +653,8 @@ const lesson8: Draft = {
         ],
       },
       paragraphs: [
-        'Both are in the bony vestibule with endolymph continuous with the cochlear duct. Their hair cells have stereocilia and one kinocilium embedded in an otolith membrane containing CaCO₃ crystals (otoconia). In linear acceleration the denser crystals lag behind; bending towards the kinocilium excites and away inhibits, changing the firing of VIII (Auditory, slides 62–68).',
+        'Both are in the bony vestibule with endolymph continuous with the cochlear duct. Their hair cells have stereocilia and one kinocilium embedded in an otolith membrane containing CaCO₃ crystals (otoconia). In linear acceleration the denser crystals lag behind.',
+        'Bending towards the kinocilium excites and away inhibits, changing the firing of VIII (Auditory, slides 62–68).',
       ],
       sourceRefs: av([62, 63, 64, 68]),
     },

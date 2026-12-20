@@ -621,7 +621,8 @@ const lesson7: Draft = {
       title: 'Conjugation',
       kind: 'mechanism',
       paragraphs: [
-        '**UDP-glucuronic acid (UDPGA)** is a general conjugating donor. The lecture diagrams show UDP-glucuronosyl transferases (UGTs) joining its glucuronic acid to substrates with oxygen, nitrogen, carboxyl or sulfur groups; the reaction releases UDP. This glucuronidation often makes a molecule more water-soluble and easier to excrete. Bilirubin is one important substrate (slides 6–7).',
+        '**UDP-glucuronic acid (UDPGA)** is a general conjugating donor. The lecture diagrams show UDP-glucuronosyl transferases (UGTs) joining its glucuronic acid to substrates with oxygen, nitrogen, carboxyl or sulfur groups.',
+        'The reaction releases UDP. This glucuronidation often makes a molecule more water-soluble and easier to excrete. Bilirubin is one important substrate (slides 6–7).',
         'In the liver, each of **bilirubin**’s two propionic acid side chains is esterified to the hydroxyl group at C-1 of glucuronic acid, forming water-soluble bilirubin diglucuronide (slide 9).',
         'The enzyme is **UDP-glucuronyl transferase** — also called UDP-glucuronosyl transferase (UGT), “the conjugating enzyme” (slide 5). It sits in the endoplasmic reticulum, and the conjugated **bilirubin** is then excreted into bile (textbook page, slide 5).',
       ],

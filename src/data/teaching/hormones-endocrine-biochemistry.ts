@@ -9,7 +9,8 @@ export const teaching: Teaching = {
     ],
     1: [
       'A hormone is a chemical messenger. It is made by a ductless (endocrine) gland, which releases it not into a duct but into the fluid around its cells, from where it enters the blood. The blood carries it around the body, and it regulates the activity of cells in other tissues and organs. For this reason, endocrine glands have a very rich blood supply.',
-      'Not all hormones come from dedicated endocrine glands. Some organs have both endocrine and exocrine parts: the pancreas makes digestive enzymes, released through ducts, and hormones, released into the blood; the gonads make gametes as well as hormones. Many other organs that are not usually thought of as glands also make hormones: the stomach and small intestine make gut hormones, and the kidney makes erythropoietin and renin.',
+      'Not all hormones come from dedicated endocrine glands. Some organs have both endocrine and exocrine parts: the pancreas makes digestive enzymes, released through ducts, and hormones, released into the blood.',
+      'The gonads make gametes as well as hormones. Many other organs that are not usually thought of as glands also make hormones: the stomach and small intestine make gut hormones, and the kidney makes erythropoietin and renin.',
       'Fat (adipose) tissue is now recognised as an endocrine organ too, although it is usually left out of drawings of the endocrine system. It releases hormones, such as leptin, that affect appetite, metabolism and inflammation, so it helps control the body’s energy balance and contributes to diseases such as type 2 diabetes. White adipose tissue stores energy, while brown adipose tissue burns it to produce heat.',
     ],
     2: [

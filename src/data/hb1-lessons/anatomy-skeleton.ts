@@ -280,7 +280,8 @@ export const anatomySkeleton: Hb1Lesson = {
           'Females have more <b>oblique</b> femurs because of their wider pelvis.',
         ] },
         ostx('810-femur-and-patella.jpg', 639, 1000, 'The femur and patella.', 'Greater trochanter lateral, lesser trochanter medial.'),
-        { k: 'p', x: 'The <b>patella</b> is a triangular <b>sesamoid</b> bone in the <b>quadriceps tendon</b>, about 5 cm across, with a base above and an apex below; its articular surface is divided by a vertical ridge into a <b>larger lateral</b> and smaller medial facet. Laid face down, it tilts towards its own side. It articulates <b>only with the femur</b>.' },
+        { k: 'p', x: 'The <b>patella</b> is a triangular <b>sesamoid</b> bone in the <b>quadriceps tendon</b>, about 5 cm across, with a base above and an apex below.' },
+        { k: 'p', x: 'Its articular surface is divided by a vertical ridge into a <b>larger lateral</b> and smaller medial facet. Laid face down, it tilts towards its own side. It articulates <b>only with the femur</b>.' },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The slide heading “The patella articulates with the femur and tibia” is wrong: the patella articulates with the <b>femur only</b> (the patellofemoral joint). It is joined to the tibial tuberosity by the <b>ligamentum patellae</b>, not by a joint.' }] },
         { k: 'h', x: 'Tibia and fibula', l: 3 },
         { k: 'table', head: ['', 'Tibia (shin bone)', 'Fibula'], rows: [

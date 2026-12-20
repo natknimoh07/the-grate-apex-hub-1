@@ -46,7 +46,8 @@ export const anatomyMaleReproductive: Hb1Lesson = {
       title: 'Spermatogenesis',
       kicker: 'Three phases, about 65–75 days',
       blocks: [
-        { k: 'p', x: '<mark>The germinal epithelium has two cell populations: <b>proliferating spermatogenic (germ) cells</b>, in poorly defined layers between Sertoli cells, and <b>non-proliferating Sertoli (sustentacular) cells</b>.</mark> The most immature germ cells, <b>spermatogonia</b>, rest on the basal lamina; the most mature, <b>spermatids</b>, sit at the apex of Sertoli cells by the lumen. Men make sperm all their lives because a pool of <b>dark type A spermatogonia</b> (stem cells) is always kept in reserve.' },
+        { k: 'p', x: '<mark>The germinal epithelium has two cell populations: <b>proliferating spermatogenic (germ) cells</b>, in poorly defined layers between Sertoli cells, and <b>non-proliferating Sertoli (sustentacular) cells</b>.</mark> The most immature germ cells, <b>spermatogonia</b>, rest on the basal lamina.' },
+        { k: 'p', x: 'The most mature, <b>spermatids</b>, sit at the apex of Sertoli cells by the lumen. Men make sperm all their lives because a pool of <b>dark type A spermatogonia</b> (stem cells) is always kept in reserve.' },
         { k: 'table', head: ['Phase', 'What happens', 'Cells'], rows: [
           { c: ['<b>1 · Spermatocytogenesis</b> (spermatogonial phase)', '<b>Mitosis</b>: spermatogonia → primary spermatocytes', 'Diploid'] },
           { c: ['<b>2 · Meiosis</b> (spermatocyte phase)', 'Reduction division: primary spermatocytes → secondary spermatocytes → <b>spermatids</b>', 'Diploid → haploid'] },

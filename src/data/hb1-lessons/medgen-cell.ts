@@ -54,7 +54,8 @@ export const medgenCell: Hb1Lesson = {
           { c: ['Main jobs', 'Makes <b>secretory, membrane and lysosomal proteins</b>; forms vacuoles and protein bodies', '<b>Lipid and steroid</b> synthesis, <b>drug and toxin detoxification</b>, <b>Ca<sup>2+</sup> storage</b>'] },
           { c: ['Marker enzyme', '—', '<b>Glucose-6-phosphatase</b> (liver): releases free glucose, the last step of glycogenolysis and gluconeogenesis'] },
         ] },
-        { k: 'p', x: 'The ER is continuous with the nuclear envelope and is the hub of the endomembrane system. The <b>Golgi apparatus</b> is a stack of curved cisternae: the <b>cis face</b> receives vesicles from the ER; proteins are modified (<b>glycosylation</b>, sulfation, proteolytic processing), sorted, and leave from the <b>trans face</b> for secretion, the membrane or lysosomes.' },
+        { k: 'p', x: 'The ER is continuous with the nuclear envelope and is the hub of the endomembrane system. The <b>Golgi apparatus</b> is a stack of curved cisternae: the <b>cis face</b> receives vesicles from the ER.' },
+        { k: 'p', x: 'Proteins are modified (<b>glycosylation</b>, sulfation, proteolytic processing), sorted, and leave from the <b>trans face</b> for secretion, the membrane or lysosomes.' },
       ],
     },
     {

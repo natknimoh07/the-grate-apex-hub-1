@@ -68,7 +68,8 @@ export const behaviouralMemory: Hb1Lesson = {
           '<b>Recall</b> — reconstructing learned material yourself (an essay question).',
           '<b>Relearning</b> — learning again faster than someone of similar ability, because of earlier learning (a childhood poem).',
         ] },
-        { k: 'p', x: '<mark>Recall is <b>reconstructive</b>: memories may be altered by experience, attitudes and inference.</mark> <b>Confabulation</b> fills gaps with “memories” never stored; <b>schemas</b> — expectations built from past experience — shape what we reconstruct. <b>Eidetic memory</b> is remembering visual information very accurately after a short exposure. <b>State-dependent</b> recall is easier in the same physiological or emotional state, or setting, as at encoding.' },
+        { k: 'p', x: '<mark>Recall is <b>reconstructive</b>: memories may be altered by experience, attitudes and inference.</mark> <b>Confabulation</b> fills gaps with “memories” never stored.' },
+        { k: 'p', x: '<b>Schemas</b> — expectations built from past experience — shape what we reconstruct. <b>Eidetic memory</b> is remembering visual information very accurately after a short exposure. <b>State-dependent</b> recall is easier in the same physiological or emotional state, or setting, as at encoding.' },
         { k: 'h', x: 'Forgetting', l: 3 },
         { k: 'table', head: ['Cause', 'What happens'], rows: [
           { c: ['Encoding failure', 'What was never encoded can never be retrieved — through inattention (absent-mindedness) or with age'] },

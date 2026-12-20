@@ -12,8 +12,10 @@ export const teaching: Teaching = {
       'Deeper still, the submucosa contains seromucous glands that pour both sticky mucus and watery fluid onto the surface. The watery part moistens the air and lets the cilia beat freely; the mucus floats on top and catches particles. This layer of mucus moved by cilia is called the **mucociliary escalator**.',
     ],
     2: [
-      '==**Respiratory epithelium** contains five types of cell, each with a clear job.== Ciliated columnar cells are the most numerous; each has hundreds of cilia that beat in waves and push the mucus layer upwards towards the pharynx, where it is swallowed or coughed out. Goblet cells are scattered among them and make the mucus. Mucus does more than trap dust: it also dissolves irritant gases such as sulphur dioxide and ozone before they reach the deeper lung, and it keeps the surface moist.',
-      'Three less common cells complete the lining. Brush cells carry a tuft of microvilli and have nerve endings at their bases, so they are thought to sense chemicals in the airway. Small granule or Kulchitsky cells are neuroendocrine cells that release serotonin, calcitonin and bombesin locally to adjust the behaviour of neighbouring cells; they are also the cells from which small cell lung cancer is thought to arise. Basal cells sit on the basement membrane and are the stem cells that replace the others.',
+      '==**Respiratory epithelium** contains five types of cell, each with a clear job.== Ciliated columnar cells are the most numerous.',
+      'Each has hundreds of cilia that beat in waves and push the mucus layer upwards towards the pharynx, where it is swallowed or coughed out. Goblet cells are scattered among them and make the mucus. Mucus does more than trap dust: it also dissolves irritant gases such as sulphur dioxide and ozone before they reach the deeper lung, and it keeps the surface moist.',
+      'Three less common cells complete the lining. Brush cells carry a tuft of microvilli and have nerve endings at their bases, so they are thought to sense chemicals in the airway. Small granule or Kulchitsky cells are neuroendocrine cells that release serotonin, calcitonin and bombesin locally to adjust the behaviour of neighbouring cells.',
+      'They are also the cells from which small cell lung cancer is thought to arise. Basal cells sit on the basement membrane and are the stem cells that replace the others.',
       'The lining responds to irritation. In smokers the number and size of goblet cells increase, so more mucus is made, while cilia are damaged and cleared less well. The result is the familiar morning cough of the smoker. With longer exposure the lining may even change into stratified squamous **epithelium**, a form of **metaplasia** that can be a step towards cancer.',
     ],
     3: [
@@ -58,7 +60,8 @@ export const teaching: Teaching = {
     ],
     3: [
       '==Club **cells**, formerly called **Clara** cells, are dome-shaped cells without cilia that bulge into the lumen of bronchioles.== They take over the protective role of goblet cells in the small airways, where mucus would be harmful. Instead of mucus they secrete a thin, surfactant-like protein coat over the bronchiolar surface that reduces surface tension and helps stop the small airways sticking shut.',
-      'Club cells have several other jobs. Their smooth endoplasmic reticulum contains enzymes that break down inhaled toxins, much like liver cells. They release antimicrobial proteins and cytokines that help defend the airway. They also act as stem cells, dividing to replace damaged ciliated and club cells. Their main secretory protein, CC16, has anti-inflammatory effects; its level falls in the airway fluid and blood of smokers and people with COPD or asthma, so it is being studied as a marker of lung damage.',
+      'Club cells have several other jobs. Their smooth endoplasmic reticulum contains enzymes that break down inhaled toxins, much like liver cells. They release antimicrobial proteins and cytokines that help defend the airway. They also act as stem cells, dividing to replace damaged ciliated and club cells. Their main secretory protein, CC16, has anti-inflammatory effects.',
+      'Its level falls in the airway fluid and blood of smokers and people with COPD or asthma, so it is being studied as a marker of lung damage.',
     ],
   },
   'respiratory-system-micro-4': {

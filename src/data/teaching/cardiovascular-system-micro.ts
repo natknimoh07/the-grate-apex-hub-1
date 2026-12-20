@@ -33,7 +33,8 @@ export const teaching: Teaching = {
       'The wall of the aorta is too thick to be nourished from the lumen alone, so small vessels, the **vasa vasorum**, run into the adventitia and outer media to supply it. Nerves accompany them. Loss of elastic tissue with age or disease makes the aorta stiffer, raises systolic pressure and can lead to aneurysm.',
     ],
     2: [
-      '**Muscular arteries** are the medium-sized vessels that carry blood to individual organs, such as the radial, femoral and coronary arteries; most named **arteries belong to this group**. Their media is dominated by many layers of smooth muscle with relatively little elastic tissue, which lets them change their diameter and so redistribute blood to where it is needed.',
+      '**Muscular arteries** are the medium-sized vessels that carry blood to individual organs, such as the radial, femoral and coronary arteries.',
+      'Most named **arteries belong to this group**. Their media is dominated by many layers of smooth muscle with relatively little elastic tissue, which lets them change their diameter and so redistribute blood to where it is needed.',
       '==The easiest way to recognise a muscular artery in a section is its **internal elastic lamina**: a bright, wavy line between intima and media, wavy because the vessel contracts after death.== Larger muscular arteries also have an external elastic lamina at the outer edge of the media. The adventitia is well developed and carries vasa vasorum.',
       '**Small** arteries are a step down in size. They may still have up to about eight layers of smooth muscle and keep an internal elastic membrane, but the adventitia becomes thin and poorly defined. They grade into arterioles without a sharp boundary.',
     ],
@@ -53,7 +54,8 @@ export const teaching: Teaching = {
       'The type suits the job of the organ. Where tight control is needed, as in the brain, continuous capillaries are used. Where large volumes of fluid or hormones must move quickly, as in endocrine glands, the kidney and the gut, fenestrated capillaries are used. Where whole cells and large proteins must pass, as in the liver, spleen and bone marrow, sinusoids are used.',
     ],
     2: [
-      '==**Continuous capillaries** are the most common type, found in muscle, lung, connective tissue and the central nervous system.== Their endothelial cells are joined by tight junctions, so only small molecules can slip between them; larger molecules must be carried across in vesicles. In the brain the junctions are especially tight and form part of the blood–brain barrier.',
+      '==**Continuous capillaries** are the most common type, found in muscle, lung, connective tissue and the central nervous system.== Their endothelial cells are joined by tight junctions, so only small molecules can slip between them.',
+      'Larger molecules must be carried across in vesicles. In the brain the junctions are especially tight and form part of the blood–brain barrier.',
       '**Pericytes** are contractile cells wrapped around some **continuous capillaries** and sharing their basal lamina. They can narrow the capillary in response to signals such as nitric oxide from the endothelium, support the wall, and help keep new capillaries stable. They can also act as stem cells after injury, giving rise to new smooth muscle or endothelial cells.',
     ],
     3: [
@@ -74,7 +76,8 @@ export const teaching: Teaching = {
     ],
     1: [
       '==Medium veins include most named **veins**, such as the radial, tibial and popliteal veins, and usually travel beside the artery of the same name.== Their intima is endothelium on a thin layer of connective tissue, sometimes with a faint internal elastic membrane. The media is thinner than in the matching artery, with a few layers of circular smooth muscle mixed with collagen and elastic fibres. The adventitia is usually the thickest layer.',
-      'Many **medium** veins contain valves, folds of the intima with a connective tissue core, shaped like pockets that point towards the heart. Blood flowing towards the heart flattens them; blood falling back fills and closes them. Valves are most numerous in the legs, where blood must be lifted against gravity. Contracting leg muscles squeeze the deep veins and the valves ensure the blood can only go up. When valves fail, blood pools, and the superficial veins become swollen and twisted (varicose veins).',
+      'Many **medium** veins contain valves, folds of the intima with a connective tissue core, shaped like pockets that point towards the heart. Blood flowing towards the heart flattens them.',
+      'Blood falling back fills and closes them. Valves are most numerous in the legs, where blood must be lifted against gravity. Contracting leg muscles squeeze the deep veins and the valves ensure the blood can only go up. When valves fail, blood pools, and the superficial veins become swollen and twisted (varicose veins).',
     ],
     2: [
       '==**Large veins** are those over about **10 mm** across, such as the venae cavae, subclavian **veins** and hepatic portal vein.== Their intima is thin and merges with the media without a clear border, so it can be hard to say to which layer the nearest smooth muscle cells belong. The media is thin, with a few circular muscle cells, collagen and fibroblasts.',

@@ -375,7 +375,8 @@ const lesson5: Draft = {
       title: 'The ovary',
       kind: 'structure',
       paragraphs: [
-        'Two almond-shaped ovaries lie on either side of the uterus. Each is covered by simple cuboidal germinal epithelium over a dense capsule, the tunica albuginea. The outer cortex is dense and granular with follicles, each containing an oocyte; the inner medulla is loose connective tissue with vessels, lymphatics and nerves (Female, slides 5–6).',
+        'Two almond-shaped ovaries lie on either side of the uterus. Each is covered by simple cuboidal germinal epithelium over a dense capsule, the tunica albuginea. The outer cortex is dense and granular with follicles, each containing an oocyte.',
+        'The inner medulla is loose connective tissue with vessels, lymphatics and nerves (Female, slides 5–6).',
       ],
       sourceRefs: fe([5, 6]),
     },

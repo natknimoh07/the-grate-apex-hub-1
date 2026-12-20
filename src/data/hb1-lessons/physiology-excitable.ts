@@ -189,7 +189,8 @@ export const physiologyExcitable: Hb1Lesson = {
       title: 'Propagation and conduction speed',
       kicker: 'How the signal travels',
       blocks: [
-        { k: 'p', x: '<mark>Once generated, an AP is <b>conducted along the axon by local current flow</b>.</mark> Positive charge inside the active region spreads to the negative adjacent inactive region; this depolarises it to threshold, generating a new AP. The process repeats down the axon, an AP regenerated at each segment of membrane, so the signal arrives at full size however long the axon.' },
+        { k: 'p', x: '<mark>Once generated, an AP is <b>conducted along the axon by local current flow</b>.</mark> Positive charge inside the active region spreads to the negative adjacent inactive region.' },
+        { k: 'p', x: 'This depolarises it to threshold, generating a new AP. The process repeats down the axon, an AP regenerated at each segment of membrane, so the signal arrives at full size however long the axon.' },
         { k: 'h', x: 'What sets the speed', l: 3 },
         { k: 'table', head: ['Factor', 'Effect', 'Why'], rows: [
           { c: ['<b>Diameter</b>', 'Larger axon → faster', 'Internal resistance is <b>inversely proportional to cross-sectional area</b>, and ion mobility is high in large axons; in unmyelinated axons velocity is proportional to the <b>square root of the diameter</b>'] },

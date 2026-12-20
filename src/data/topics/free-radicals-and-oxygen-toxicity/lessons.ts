@@ -44,7 +44,8 @@ const lesson1: Draft = {
       paragraphs: [
         'A **free radical** is any species capable of independent existence with one or more unpaired electrons — a highly reactive entity with a single unpaired electron in its outer orbit. It is unstable and tries to become stable by accepting or donating an electron (HB slides 5–6; 2026 slide 4).',
         'Two radicals that meet neutralise each other. *But* a radical that reacts with a stable molecule makes a new radical, so radicals drive autocatalytic chain reactions that propagate damage (HB slide 5; Fay slide 7).',
-        'The 2026 lecture speaks of **reactive species** (RS) in general: reactive oxygen, nitrogen, chlorine, bromine, iron and sulphur species. Radical RS carry unpaired electrons and start oxidative chain reactions directly; non-radical RS have none but add to oxidative stress indirectly or by generating radicals. So all oxygen radicals are **ROS**, but *not* all ROS are oxygen radicals: H₂O₂ and peroxynitrite are reactive species that are not free radicals (2026 slides 4, 7).',
+        'The 2026 lecture speaks of **reactive species** (RS) in general: reactive oxygen, nitrogen, chlorine, bromine, iron and sulphur species. Radical RS carry unpaired electrons and start oxidative chain reactions directly.',
+        'Non-radical RS have none but add to oxidative stress indirectly or by generating radicals. So all oxygen radicals are **ROS**, but *not* all ROS are oxygen radicals: H₂O₂ and peroxynitrite are reactive species that are not free radicals (2026 slides 4, 7).',
       ],
       terms: [
         { term: 'Oxygen toxicity', meaning: 'The overall toxic effect of oxidative free radical species at cellular level (HB). The 2026 deck: cell and tissue injury caused by excess oxygen, through oxygen radicals that overwhelm the antioxidant defences.' },
@@ -216,7 +217,8 @@ const lesson2: Draft = {
         { label: 'Haber–Weiss reaction', detail: 'O₂·⁻ + H₂O₂ → O₂ + ·OH + OH⁻, with a metal catalyst.' },
       ],
       paragraphs: [
-        'Transition metals (Fe²⁺, Cu⁺) act as redox catalysts that generate true free radicals from non-radical precursors. The reduced metal (Mⁿ) makes ·OH from **H₂O₂** in the Fenton reaction and is itself oxidised (Mⁿ⁺¹); in the Haber–Weiss reaction **superoxide** reduces it back, giving O₂, so the metal keeps cycling (2026 slide 9).',
+        'Transition metals (Fe²⁺, Cu⁺) act as redox catalysts that generate true free radicals from non-radical precursors. The reduced metal (Mⁿ) makes ·OH from **H₂O₂** in the Fenton reaction and is itself oxidised (Mⁿ⁺¹).',
+        'In the Haber–Weiss reaction **superoxide** reduces it back, giving O₂, so the metal keeps cycling (2026 slide 9).',
         'Each oxygen molecule we breathe is reduced to water by four electrons added one at a time: O₂ → **superoxide** → **hydrogen peroxide** → hydroxyl radical → water. So where there is life there are oxidants (HB slides 37, 69).',
       ],
       sourceRefs: [...hb([20, 37, 69]), ...sg([9, 59])],
@@ -393,7 +395,8 @@ const lesson4: Draft = {
       title: 'What antioxidants are',
       kind: 'definitions',
       paragraphs: [
-        'Antioxidants protect against harmful oxygen-derived radicals. An **antioxidant** is a molecule stable enough to donate an electron to a radical and neutralise it. The body has its own (*in vivo*) antioxidants and we can add more from outside; normally radicals and antioxidants are balanced. Serum antioxidant activity is measured as % inhibition of **lipid peroxidation** in a standard brain homogenate (HB slides 38, 47).',
+        'Antioxidants protect against harmful oxygen-derived radicals. An **antioxidant** is a molecule stable enough to donate an electron to a radical and neutralise it. The body has its own (*in vivo*) antioxidants and we can add more from outside.',
+        'Normally radicals and antioxidants are balanced. Serum antioxidant activity is measured as % inhibition of **lipid peroxidation** in a standard brain homogenate (HB slides 38, 47).',
         'A good **antioxidant** is relatively unreactive as a radical, is repaired rapidly and decays to harmless products. When the balance breaks — more radicals or fewer antioxidants — **oxidative stress** results (HB slide 50).',
         'The 2026 lecture defines an antioxidant more broadly: any substance that delays, prevents or removes **oxidative damage** to a target molecule. Antioxidants help maintain redox balance; they do *not* eliminate **ROS** completely (2026 slides 4, 56).',
       ],

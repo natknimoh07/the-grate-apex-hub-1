@@ -96,7 +96,8 @@ export const teaching: Teaching = {
   'reproductive-physiology-5': {
     0: [
       'The female reproductive system has more jobs than the male: it must make eggs and hormones, receive sperm, provide the site for fertilisation, and then house, feed and finally deliver a growing baby.',
-      'The ovaries are the primary organs: they release mature eggs and make the female sex hormones, oestrogen and progesterone. The uterine (fallopian) tubes connect the ovaries to the uterus; they catch the egg at ovulation, and fertilisation usually takes place inside them. The uterus is a thick-walled muscular organ where a fertilised egg implants and develops. The vagina receives the penis during intercourse, lets menstrual fluid out and forms the birth canal.',
+      'The ovaries are the primary organs: they release mature eggs and make the female sex hormones, oestrogen and progesterone. The uterine (fallopian) tubes connect the ovaries to the uterus.',
+      'They catch the egg at ovulation, and fertilisation usually takes place inside them. The uterus is a thick-walled muscular organ where a fertilised egg implants and develops. The vagina receives the penis during intercourse, lets menstrual fluid out and forms the birth canal.',
       'The external genitalia, the vulva, include the mons pubis, the labia majora and minora, the clitoris and the greater vestibular glands, which secrete lubricating fluid. The mammary glands are also part of the reproductive system: they are present in both sexes but normally develop and produce milk only in women, to feed the baby after birth.',
     ],
     1: [
@@ -107,7 +108,8 @@ export const teaching: Teaching = {
     2: [
       'Egg production, oogenesis, differs from sperm production in one striking way: a woman is born with all the eggs she will ever have, and the process is spread over decades, with long pauses.',
       'It begins before birth. In the fetal ovary, germ cells multiply into oogonia, reaching about 7 million by mid-pregnancy. They then become primary oocytes, which start the first meiotic division and stop partway through it. They stay arrested at this stage for years, until puberty at the earliest and in some cases until the menopause, nearly 50 years later. This long wait may explain why older women have more eggs with chromosome errors.',
-      'Throughout life, oocytes are steadily lost: from about 2 million at birth to about 400,000 at puberty, and only 400–500 are ever ovulated. From puberty, each month a group of follicles starts to grow under FSH; usually one becomes dominant and the rest die. In the dominant follicle, the oocyte completes its first meiotic division just before ovulation. The division is unequal: one cell, the secondary oocyte, keeps nearly all the cytoplasm, which it will need as food for the embryo, while the other is a tiny polar body that degenerates.',
+      'Throughout life, oocytes are steadily lost: from about 2 million at birth to about 400,000 at puberty, and only 400–500 are ever ovulated. From puberty, each month a group of follicles starts to grow under FSH.',
+      'Usually one becomes dominant and the rest die. In the dominant follicle, the oocyte completes its first meiotic division just before ovulation. The division is unequal: one cell, the secondary oocyte, keeps nearly all the cytoplasm, which it will need as food for the embryo, while the other is a tiny polar body that degenerates.',
       'The secondary oocyte then begins the second division and stops again. It completes it only if a sperm enters, producing the mature ovum and a second polar body. If no fertilisation occurs, the oocyte simply degenerates. So, unlike spermatogenesis, which turns one cell into four sperm, oogenesis turns one cell into one egg, with all the resources concentrated in it.',
     ],
     3: [
@@ -131,8 +133,10 @@ export const teaching: Teaching = {
     ],
     1: [
       'The hormones of the ovarian cycle affect not only the uterus but other organs too, and these changes can be used to tell which phase of the cycle a woman is in.',
-      'Before ovulation, under oestrogen, the cervix produces copious, thin, watery, stretchy mucus, like raw egg white. This mucus helps sperm swim through, so it is most welcoming to sperm just at the fertile time; dried on a slide, it forms a fern-like pattern. After ovulation, progesterone makes the mucus thick and sticky, forming a barrier to sperm. The vaginal lining similarly thickens under oestrogen and becomes infiltrated with white cells under progesterone. In the breast, oestrogen makes the ducts grow, and progesterone makes the lobules and alveoli grow, which is why breasts may swell and feel tender before a period.',
-      'Progesterone also raises body temperature slightly, by about half to one degree. So a woman’s resting temperature, taken first thing in the morning, rises after ovulation and stays up until the next period; this is one way of detecting ovulation. Other premenstrual changes, such as fluid retention, tension and headache, are linked to these hormonal shifts.',
+      'Before ovulation, under oestrogen, the cervix produces copious, thin, watery, stretchy mucus, like raw egg white. This mucus helps sperm swim through, so it is most welcoming to sperm just at the fertile time.',
+      'Dried on a slide, it forms a fern-like pattern. After ovulation, progesterone makes the mucus thick and sticky, forming a barrier to sperm. The vaginal lining similarly thickens under oestrogen and becomes infiltrated with white cells under progesterone. In the breast, oestrogen makes the ducts grow, and progesterone makes the lobules and alveoli grow, which is why breasts may swell and feel tender before a period.',
+      'Progesterone also raises body temperature slightly, by about half to one degree. So a woman’s resting temperature, taken first thing in the morning, rises after ovulation and stays up until the next period.',
+      'This is one way of detecting ovulation. Other premenstrual changes, such as fluid retention, tension and headache, are linked to these hormonal shifts.',
     ],
     2: [
       'The menstrual cycle is run by a conversation between the hypothalamus, the pituitary and the ovary. The hypothalamus releases GnRH in pulses, which makes the pituitary release FSH and LH.',
@@ -173,7 +177,8 @@ export const teaching: Teaching = {
   'reproductive-physiology-8': {
     0: [
       'Puberty is the period during which a child becomes sexually mature and able to produce gametes, usually between about 10 and 14 years in girls and 12 and 16 in boys. Its key event is the reawakening of the hypothalamus–pituitary–gonad system.',
-      'Throughout childhood, the hypothalamus releases very little GnRH, so the gonads are quiet. Puberty starts when the hypothalamus begins releasing GnRH in pulses, which drives the pituitary to release LH and FSH, which in turn wake up the ovaries or testes. The switch seems to be a group of hypothalamic neurons that make kisspeptin, acting on its receptor (GPR54); kisspeptin stimulates GnRH release, and the neurons that make it also release other signalling molecules (neurokinin B and dynorphin) that help regulate the process.',
+      'Throughout childhood, the hypothalamus releases very little GnRH, so the gonads are quiet. Puberty starts when the hypothalamus begins releasing GnRH in pulses, which drives the pituitary to release LH and FSH, which in turn wake up the ovaries or testes. The switch seems to be a group of hypothalamic neurons that make kisspeptin, acting on its receptor (GPR54).',
+      'Kisspeptin stimulates GnRH release, and the neurons that make it also release other signalling molecules (neurokinin B and dynorphin) that help regulate the process.',
       'What makes the switch flip at a particular age is not fully understood, but body fat seems to matter: leptin, a hormone made by fat cells, may tell the brain that the body has enough energy stores for reproduction. This would explain why very thin girls and athletes may start their periods late.',
       'The changes follow a typical order. In girls, breast development comes first, then pubic and armpit hair, and the first period (menarche) last. In boys, the testes and penis enlarge first, followed by pubic and armpit hair, muscle growth, deepening of the voice and facial hair. Puberty that starts unusually early (before about 8 in girls or 9 in boys) or late is a reason to look for an underlying cause.',
     ],
@@ -204,7 +209,8 @@ export const teaching: Teaching = {
     1: [
       'After fertilisation, the zygote begins dividing as it is swept along the uterine tube towards the uterus. After two to three days of rapid division, it becomes a solid ball of cells, the morula, which reaches the uterus about four days after fertilisation.',
       'There, fluid collects inside it and it becomes a blastocyst: a hollow ball with two parts. A cluster of cells on one side, the inner cell mass, will become the embryo itself. The outer layer of cells, the trophoblast, will help form the placenta.',
-      'Meanwhile, under the influence of oestrogen and progesterone from the corpus luteum, the uterine lining has become thick, well supplied with blood and rich in nutrients; its cells swell into decidual cells. About a week after fertilisation, the blastocyst attaches to this lining, and the trophoblast at the point of contact forms two layers: an inner cytotrophoblast and an outer syncytiotrophoblast, in which the cell boundaries have broken down. The syncytiotrophoblast digests the lining, so the blastocyst sinks into it, and breaks into the mother’s blood vessels, so finger-like chorionic villi become bathed in maternal blood.',
+      'Meanwhile, under the influence of oestrogen and progesterone from the corpus luteum, the uterine lining has become thick, well supplied with blood and rich in nutrients.',
+      'Its cells swell into decidual cells. About a week after fertilisation, the blastocyst attaches to this lining, and the trophoblast at the point of contact forms two layers: an inner cytotrophoblast and an outer syncytiotrophoblast, in which the cell boundaries have broken down. The syncytiotrophoblast digests the lining, so the blastocyst sinks into it, and breaks into the mother’s blood vessels, so finger-like chorionic villi become bathed in maternal blood.',
       'Fetal blood vessels then grow into these villi, and exchange between mother and fetus begins. Importantly, the villi secrete hCG, which keeps the corpus luteum alive and producing progesterone, so the lining is not shed and menstruation does not occur. hCG is also the hormone detected by pregnancy tests. The placenta is fully formed by the third to fourth month.',
     ],
     2: [
@@ -216,7 +222,8 @@ export const teaching: Teaching = {
     3: [
       'Pregnancy changes almost every gland in the mother’s body, as her body adapts to support the fetus.',
       'The high oestrogen and progesterone from the placenta suppress the release of FSH and LH from the pituitary, so no new follicles develop and ovulation stops during pregnancy. Oestrogen stimulates the thyroid, which may enlarge. The adrenal glands make more aldosterone and cortisol, causing the mother to retain salt and water, which increases her blood volume to supply the placenta.',
-      'In the second half of pregnancy, the mother’s tissues become less sensitive to insulin, partly because of placental hormones, so that more glucose remains in the blood for the fetus; the pancreas responds by making more insulin. In some women it cannot keep up, which causes gestational diabetes. The parathyroid glands enlarge and release more PTH, helping supply the calcium the fetus needs to build its bones.',
+      'In the second half of pregnancy, the mother’s tissues become less sensitive to insulin, partly because of placental hormones, so that more glucose remains in the blood for the fetus.',
+      'The pancreas responds by making more insulin. In some women it cannot keep up, which causes gestational diabetes. The parathyroid glands enlarge and release more PTH, helping supply the calcium the fetus needs to build its bones.',
       'Beyond the glands, the mother’s whole body adjusts: the uterus and breasts enlarge, she gains weight, and her metabolism, blood, heart, breathing, kidneys and gut all change to meet the demands of pregnancy.',
     ],
   },
@@ -246,7 +253,8 @@ export const teaching: Teaching = {
     ],
     4: [
       'A woman who breastfeeds fully, feeding often day and night with little extra food for the baby, usually does not ovulate or menstruate for months. This lactational amenorrhoea is nature’s way of spacing pregnancies.',
-      'The mechanism starts with suckling, which releases β-endorphin in the hypothalamus. This has two effects. Most importantly, it inhibits the pulsatile release of GnRH, so the pituitary does not make the regular LH pulses needed for follicles to develop and ovulate. In addition, it suppresses dopamine, the hormone that normally holds prolactin down, so prolactin rises; high prolactin keeps the milk flowing and also further inhibits GnRH. As feeding becomes less frequent, the suppression weakens and cycles return.',
+      'The mechanism starts with suckling, which releases β-endorphin in the hypothalamus. This has two effects. Most importantly, it inhibits the pulsatile release of GnRH, so the pituitary does not make the regular LH pulses needed for follicles to develop and ovulate. In addition, it suppresses dopamine, the hormone that normally holds prolactin down, so prolactin rises.',
+      'High prolactin keeps the milk flowing and also further inhibits GnRH. As feeding becomes less frequent, the suppression weakens and cycles return.',
       'Milk itself changes over the first week. The first milk, colostrum, is especially rich in protein and in antibodies, mainly IgA, and lactoferrin, which protect the newborn’s gut against infection. It is also rich in fat-soluble vitamins but contains less fat and lactose. Mature milk, which follows, has less protein and antibody but much more lactose and fat, so it provides more energy for growth.',
     ],
   },

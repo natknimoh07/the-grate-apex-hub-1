@@ -37,7 +37,8 @@ export const teaching: Teaching = {
     ],
     6: [
       'The lungs have a natural tendency to collapse, for two reasons:\n- They contain **elastic fibres** that are stretched when the lungs are inflated.\n- The alveoli are lined with a thin film of fluid whose **surface tension** pulls them inwards.\nLeft to themselves, the lungs would shrink like a deflated balloon.',
-      'They do not collapse because they are held against the chest wall. Each lung is covered by a **pleural membrane**, and the chest wall is lined by another; between them is a thin film of fluid in the **pleural space**. The lungs pull inwards, while the chest wall tends to spring outwards. ==These opposing pulls create a slight suction in the pleural space: the intrapleural pressure is normally slightly below atmospheric pressure.== This **negative pressure** holds the lungs stretched against the chest wall, so they follow its movements.',
+      'They do not collapse because they are held against the chest wall. Each lung is covered by a **pleural membrane**, and the chest wall is lined by another.',
+      'Between them is a thin film of fluid in the **pleural space**. The lungs pull inwards, while the chest wall tends to spring outwards. ==These opposing pulls create a slight suction in the pleural space: the intrapleural pressure is normally slightly below atmospheric pressure.== This **negative pressure** holds the lungs stretched against the chest wall, so they follow its movements.',
       'When we breathe in, the chest expands and the **intrapleural pressure** becomes *more* **negative**, pulling the lungs open further. As we breathe out, it returns towards its resting value.',
       'If air gets into the **pleural space**, for example through a stab wound or a ruptured lung:\n1. The suction is lost.\n2. The intrapleural pressure rises to atmospheric.\n3. Nothing holds the lung against the chest wall, and it collapses: this is a **pneumothorax**.',
     ],
@@ -132,7 +133,8 @@ export const teaching: Teaching = {
     ],
     1: [
       '**Haemoglobin** is the protein that carries oxygen in red blood cells:\n- Each molecule is made of **four protein chains**, two **α chains** and two **β chains**.\n- Each chain holds a **haem group**, a ring-shaped molecule with an iron atom at its centre, and it is this iron that binds oxygen.\n==Since there are four haems, each haemoglobin molecule can carry up to four oxygen molecules.==',
-      'The iron in haemoglobin is in the **ferrous (Fe²⁺)** state, and it must stay that way to carry oxygen. When oxygen binds, the iron does *not* lose an electron; oxygen simply attaches loosely and can easily come off again. This is called **oxygenation**, to distinguish it from **oxidation**, which would change the iron to the **ferric (Fe³⁺)** state. If the iron is oxidised, the molecule becomes **methaemoglobin**, which *cannot* carry oxygen.',
+      'The iron in haemoglobin is in the **ferrous (Fe²⁺)** state, and it must stay that way to carry oxygen. When oxygen binds, the iron does *not* lose an electron.',
+      'Oxygen simply attaches loosely and can easily come off again. This is called **oxygenation**, to distinguish it from **oxidation**, which would change the iron to the **ferric (Fe³⁺)** state. If the iron is oxidised, the molecule becomes **methaemoglobin**, which *cannot* carry oxygen.',
       'The oxygen molecules attach one at a time, and the binding and release happen very fast, in about a hundredth of a second. This speed is essential, because red cells spend less than a second in the lung capillaries.',
     ],
     2: [

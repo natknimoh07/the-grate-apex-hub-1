@@ -99,7 +99,7 @@ export const behaviouralBiological: Hb1Lesson = {
           { c: ['<b>Occipital</b>', '<b>Vision</b>: damage causes visual problems'] },
         ] },
         ostx('1306-lobes-of-cerebral-cortexn.jpg', 733, 621, 'The four lobes of the cerebral cortex.', 'Frontal plans, parietal feels, temporal hears, occipital sees.'),
-        { k: 'box', title: 'Split-brain research', tone: 'recall', blocks: [{ k: 'p', x: 'Cutting the corpus callosum reduces the number and severity of <b>grand mal seizures</b>, but the hemispheres can no longer talk to each other. Hold a ball in the <b>right</b> hand (left hemisphere, language) and the patient can <b>name</b> it; in the <b>left</b> hand (right hemisphere) they cannot. This shows <b>lateralisation</b>: each hemisphere has special skills. Patients are otherwise almost unchanged in intelligence, personality and emotion.' }] },
+        { k: 'box', title: 'Split-brain research', tone: 'recall', blocks: [{ k: 'p', x: 'Cutting the corpus callosum reduces the number and severity of <b>grand mal seizures</b>, but the hemispheres can no longer talk to each other. Hold a ball in the <b>right</b> hand (left hemisphere, language) and the patient can <b>name</b> it.' }, { k: 'p', x: 'In the <b>left</b> hand (right hemisphere) they cannot. This shows <b>lateralisation</b>: each hemisphere has special skills. Patients are otherwise almost unchanged in intelligence, personality and emotion.' }] },
         { k: 'table', head: ['Method of studying the brain', 'What it does'], rows: [
           { c: ['<b>Recording (EEG)</b>', 'Records electrical activity: awake, drowsy or asleep'] },
           { c: ['<b>Stimulation</b>', 'Localises function or malfunction'] },

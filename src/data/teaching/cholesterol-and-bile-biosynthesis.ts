@@ -113,7 +113,8 @@ export const teaching: Teaching = {
     0: [
       'The liver converts cholesterol into bile acids, which are then secreted in the bile to help digest fat. Bile acids are more water-soluble than cholesterol, because they carry extra hydroxyl groups and a shortened side chain ending in a charged group.',
       'The first step is the addition of a hydroxyl group at carbon 7 of the ring system, by the enzyme 7α-hydroxylase, using oxygen and NADPH. This produces 7-hydroxycholesterol. This step is the rate-limiting step of bile acid synthesis and the main point at which it is controlled: bile acids returning to the liver inhibit the enzyme, while cholesterol stimulates it.',
-      'From 7-hydroxycholesterol, the pathway divides into two branches, each requiring further hydroxylations (using oxygen and NADPH) and the shortening of the side chain, which releases a three-carbon unit as propionyl-CoA. One branch produces cholyl-CoA, which carries three hydroxyl groups; the other produces chenodeoxycholyl-CoA, which carries two. These are the activated forms of the two primary bile acids, cholic acid and chenodeoxycholic acid.',
+      'From 7-hydroxycholesterol, the pathway divides into two branches, each requiring further hydroxylations (using oxygen and NADPH) and the shortening of the side chain, which releases a three-carbon unit as propionyl-CoA. One branch produces cholyl-CoA, which carries three hydroxyl groups.',
+      'The other produces chenodeoxycholyl-CoA, which carries two. These are the activated forms of the two primary bile acids, cholic acid and chenodeoxycholic acid.',
     ],
     1: [
       'Before bile acids are secreted, the liver joins them to one of two small molecules, the amino acid glycine or taurine (an amino acid derivative containing sulphur). This step, called conjugation, links the carboxyl group at the end of the bile acid’s side chain to the amino group of glycine or taurine by an amide (–CO–NH–) bond.',

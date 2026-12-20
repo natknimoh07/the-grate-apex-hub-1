@@ -65,7 +65,8 @@ export const biochemistryPracGlucose: Hb1Lesson = {
       title: 'Glucometers and HbA1c',
       kicker: 'Today’s glucose, and the last three months',
       blocks: [
-        { k: 'p', x: '<mark><b>Glucometers</b> are used in wards, clinics, emergency rooms and at home for fast results in managing hypo- and hyperglycaemia.</mark> They have two parts: an <b>enzyme reaction</b> and a <b>detector</b>. The enzyme is dried onto a disposable strip; the blood rehydrates it and reacts to form a detectable product, or, in <b>biosensor</b> meters, generates electrons that the meter measures.' },
+        { k: 'p', x: '<mark><b>Glucometers</b> are used in wards, clinics, emergency rooms and at home for fast results in managing hypo- and hyperglycaemia.</mark> They have two parts: an <b>enzyme reaction</b> and a <b>detector</b>. The enzyme is dried onto a disposable strip.' },
+        { k: 'p', x: 'The blood rehydrates it and reacts to form a detectable product, or, in <b>biosensor</b> meters, generates electrons that the meter measures.' },
         { k: 'p', x: '<b>Glycation</b> is the <b>non-enzymatic</b> attachment of a sugar to the amino groups of proteins. Adult haemoglobin is <b>HbA (97%)</b>, HbA<sub>2</sub> (2.5%) and HbF (0.5%); HbA has two α and two β chains. <b>HbA1c</b> forms when glucose condenses with the <b>N-terminal valine of each β-chain</b>, first as an unstable <b>Schiff base</b>, which then rearranges (the Amadori rearrangement, from the textbooks) into a stable form; glycation can also occur on lysines or the α-chain.' },
         { k: 'ul', items: [
           'It is essentially <b>irreversible</b>, so the level depends on the <b>blood glucose</b> and the <b>red-cell lifespan</b>.',

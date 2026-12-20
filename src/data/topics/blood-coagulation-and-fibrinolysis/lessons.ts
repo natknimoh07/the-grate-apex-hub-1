@@ -217,7 +217,8 @@ const lesson3: Draft = {
       title: 'Thrombin (factor IIa)',
       kind: 'structure',
       paragraphs: [
-        'Factor Xa activates prothrombin (factor II) by cleaving it at two places (slides 30–32). Thrombin has a mass of 33.7 kDa and two chains, A and B. Its B chain resembles trypsin, chymotrypsin and elastase; its active-site sequence –Gly-Asp-Ser-Gly-Gly-Pro– marks it as a serine esterase. Thrombin cleaves Arg–Gly bonds (slide 33).',
+        'Factor Xa activates prothrombin (factor II) by cleaving it at two places (slides 30–32). Thrombin has a mass of 33.7 kDa and two chains, A and B. Its B chain resembles trypsin, chymotrypsin and elastase.',
+        'Its active-site sequence –Gly-Asp-Ser-Gly-Gly-Pro– marks it as a serine esterase. Thrombin cleaves Arg–Gly bonds (slide 33).',
       ],
       sourceRefs: ref([30, 31, 32, 33]),
     },
@@ -281,7 +282,8 @@ const lesson3: Draft = {
       title: 'Von Willebrand factor and kallikreins',
       kind: 'overview',
       paragraphs: [
-        'Von Willebrand factor (vWF) is a blood glycoprotein in haemostasis. It binds other proteins — particularly factor VIII — and is important for platelet adhesion to wound sites; it is not an enzyme. It is deficient or defective in von Willebrand disease and involved in other diseases (e.g. thrombotic thrombocytopenic purpura). Its levels rise in many cardiovascular, neoplastic and connective-tissue diseases, and high levels may predict thrombosis (slides 50–52).',
+        'Von Willebrand factor (vWF) is a blood glycoprotein in haemostasis. It binds other proteins — particularly factor VIII — and is important for platelet adhesion to wound sites.',
+        'It is not an enzyme. It is deficient or defective in von Willebrand disease and involved in other diseases (e.g. thrombotic thrombocytopenic purpura). Its levels rise in many cardiovascular, neoplastic and connective-tissue diseases, and high levels may predict thrombosis (slides 50–52).',
         'Kallikreins are a subgroup of serine proteases (appendix, slides 47–49). Plasma kallikrein generates bradykinin, a vasodilator that increases vascular permeability and drives acute inflammation.',
       ],
       sourceRefs: ref([47, 48, 49, 50, 51, 52]),

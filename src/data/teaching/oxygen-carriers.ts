@@ -63,7 +63,8 @@ export const teaching: Teaching = {
     2: [
       'Haemoglobin exists in two main shapes. Deoxyhaemoglobin, without oxygen, has a tense (T) shape, held together by many bonds between the chains: hydrogen bonds, salt bridges (attractions between oppositely charged groups) and other weak forces. The T shape has a low affinity for oxygen. Oxyhaemoglobin has a relaxed (R) shape, in which many of those bonds have been broken; the R shape has a high affinity for oxygen.',
       'The contacts between the chains are of two kinds. The contact between α₁ and β₁ (and α₂ and β₂) is large and changes little: it holds each αβ pair together. The contact between α₁ and β₂ is where the shape change happens. When oxygen binds, the two αβ pairs rotate relative to each other, and at this interface they slide across one another.',
-      'The interface is shaped like interlocking teeth (dovetailed), so it can only exist in two positions. In the T form, a tyrosine on α₁ forms a hydrogen bond with an aspartate on β₂; in the R form, these bonds are broken, and a different pair forms instead, an aspartate on α₁ with an asparagine on β₂. The molecule snaps between the two positions, with no stable halfway state.',
+      'The interface is shaped like interlocking teeth (dovetailed), so it can only exist in two positions. In the T form, a tyrosine on α₁ forms a hydrogen bond with an aspartate on β₂.',
+      'In the R form, these bonds are broken, and a different pair forms instead, an aspartate on α₁ with an asparagine on β₂. The molecule snaps between the two positions, with no stable halfway state.',
       'When oxygen binds to the iron, the iron moves into the plane of the haem, pulling the proximal histidine and its helix with it. This movement is passed on to the interfaces between the chains, breaking the salt bridges that held the T state together and pushing the whole molecule towards the R state.',
     ],
     3: [

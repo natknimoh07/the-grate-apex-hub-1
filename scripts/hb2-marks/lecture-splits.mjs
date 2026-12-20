@@ -3,7 +3,20 @@
 // step of the older topics has no paragraph overrides, so adding a paragraph moves nothing it addresses.
 // node scripts/hb2-marks/lecture-splits.mjs [--apply] [--list]
 import fs from 'node:fs';
-import { plain, split } from './structure-lib.mjs';
+import { plain, split, splitSemis, cap } from './structure-lib.mjs';
+
+const CONT = /^(but|and|or|which|whereas|while|because|since|as|yet|nor|although|if|when|so|that|who|whose|where|with|without|then|once|until|unless|though|not)\b/i;
+const balanced = (t) => (t.match(/\*\*/g) ?? []).length % 2 === 0 && (t.match(/==/g) ?? []).length % 2 === 0 && (t.match(/(?<!\*)\*(?!\*)/g) ?? []).length % 2 === 0;
+/** One semicolon joining two long clauses: two paragraphs, the semicolon becomes a full stop. */
+function semiSplit(p) {
+  if (plain(p).length <= 320 || (plain(p).match(/;/g) ?? []).length !== 1) return null;
+  const parts = splitSemis(p);
+  if (parts.length !== 2) return null;
+  const [a, b] = parts;
+  if (plain(a).length < 100 || plain(b).length < 100 || CONT.test(plain(b)) || /[:.!?]$/.test(plain(a)) || !balanced(a) || !balanced(b)) return null;
+  if (/\b\d$/.test(plain(a)) || /^[a-z]+\d|^[a-z]\b/.test(plain(b))) return null;
+  return [a + '.', cap(b)];
+}
 
 const apply = process.argv.includes('--apply');
 const list = process.argv.includes('--list');
@@ -28,8 +41,8 @@ for (const id of fs.readdirSync('src/data/topics').filter((d) => fs.existsSync(`
     const [, indent, quote, inner, comma] = m;
     if (/\\n(- |\d+\. )/.test(inner)) continue;
     const text = inner.replace(/\\'/g, "'").replace(/\\"/g, '"');
-    if (plain(text).length <= 450 || text.includes('\\')) continue;
-    const parts = split(text);
+    if (text.includes('\\')) continue;
+    const parts = (plain(text).length > 450 ? split(text) : null) ?? semiSplit(text);
     if (!parts || /^\(\d\)|^\(?[a-z]\)/.test(parts[1])) continue;
     const esc = (t) => t.replace(new RegExp(quote, 'g'), '\\' + quote);
     lines[i] = parts.map((t, k) => `${indent}${quote}${esc(t)}${quote}${k === 0 ? ',' : comma}`).join('\n');

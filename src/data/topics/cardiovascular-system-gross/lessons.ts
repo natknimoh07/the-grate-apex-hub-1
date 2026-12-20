@@ -721,7 +721,8 @@ const lesson6: Draft = {
       kind: 'structure',
       paragraphs: [
         'The walls of arteries and veins have three coats (tunics). The **tunica intima** has an innermost endothelium (simple squamous epithelium lining all vessels) and a layer of elastic lamina surrounded by collagenous connective tissue. The **tunica media** is mainly smooth muscle. The **tunica adventitia** (externa) is the outer coat.',
-        'Arteries conduct blood from the heart to the capillary beds and become progressively smaller. The aorta and other major arteries have a very thick elastic layer and are called elastic arteries; this produces elastic recoil of the vessel during diastole. Smaller arteries and arterioles have a thicker smooth muscle layer and are called muscular arteries.',
+        'Arteries conduct blood from the heart to the capillary beds and become progressively smaller. The aorta and other major arteries have a very thick elastic layer and are called elastic arteries.',
+        'This produces elastic recoil of the vessel during diastole. Smaller arteries and arterioles have a thicker smooth muscle layer and are called muscular arteries.',
         'Anastomoses between arteries can be actual (e.g. the labial arteries between the two facial arteries) or potential (e.g. the coronary arteries). In some tissues blood passes from arterioles straight into venules through arteriovenous shunts (metarterioles). An **end artery** is one whose territory has no effective anastomosis, so its blockage causes death of the tissue it supplies.',
       ],
       table: {

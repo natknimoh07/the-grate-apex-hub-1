@@ -42,7 +42,8 @@ const lesson1: Draft = {
       title: 'Gross structure',
       kind: 'structure',
       paragraphs: [
-        'The kidneys are **retroperitoneal**, on the posterior abdominal wall either side of the vertebral column. The left is slightly *higher* because the liver pushes the right one down. They are bean-shaped, convex laterally and concave medially; the renal **hilum** on the concave side lets the renal artery, renal vein and ureter in and out (slides 5–6).',
+        'The kidneys are **retroperitoneal**, on the posterior abdominal wall either side of the vertebral column. The left is slightly *higher* because the liver pushes the right one down. They are bean-shaped, convex laterally and concave medially.',
+        'The renal **hilum** on the concave side lets the renal artery, renal vein and ureter in and out (slides 5–6).',
       ],
       steps: [
         { label: 'Renal capsule', detail: 'Thin fibrous layer keeping the shape of the soft tissue.' },

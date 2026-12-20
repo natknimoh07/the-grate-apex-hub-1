@@ -545,7 +545,8 @@ const lesson5: Draft = {
       title: 'Muscular Parts and Arcuate Ligaments',
       kind: 'structure',
       paragraphs: [
-        'The diaphragm is a dome-shaped musculofibrous septum separating the thoracic from the abdominal cavity, sealing the thoracic outlet. Its convex upper surface is the floor of the thorax; its concave lower surface is the roof of the abdomen. Its peripheral muscle fibres arise from the circumference of the thoracic outlet and insert into a central aponeurosis, the central tendon.',
+        'The diaphragm is a dome-shaped musculofibrous septum separating the thoracic from the abdominal cavity, sealing the thoracic outlet. Its convex upper surface is the floor of the thorax.',
+        'Its concave lower surface is the roof of the abdomen. Its peripheral muscle fibres arise from the circumference of the thoracic outlet and insert into a central aponeurosis, the central tendon.',
         'The muscle fibres have three origins. The sternal part arises by two slips from the back of the xiphoid process. The costal part arises from the inner surfaces of the lower six costal cartilages and ribs, interdigitating with transversus abdominis. The lumbar part arises from the arcuate ligaments and from two muscular **crura** attached to the lumbar vertebrae.',
         'There are three arcuate ligaments. The medial arcuate ligament is a tendinous arch in the fascia over the upper psoas major. The lateral arcuate ligament is a fascial arch over the upper quadratus lumborum. The **median arcuate ligament** is formed by the medial tendinous margins of the two crura meeting in front of the aorta. The right crus is larger and longer than the left; its medial fibres pass up on the left side of the oesophageal hiatus.',
       ],
@@ -838,7 +839,8 @@ const lesson7: Draft = {
       title: 'General Features, Surfaces and Borders',
       kind: 'structure',
       paragraphs: [
-        'The lungs are the vital organs of respiration, one on each side within the pleural cavity, separated by the pericardial sac and the rest of the mediastinum. Lung tissue is light, porous and spongy; it floats in water, crepitates when handled and is highly elastic. The surface is smooth, shining and pinkish in life. The lungs consist of many lobules.',
+        'The lungs are the vital organs of respiration, one on each side within the pleural cavity, separated by the pericardial sac and the rest of the mediastinum. Lung tissue is light, porous and spongy.',
+        'It floats in water, crepitates when handled and is highly elastic. The surface is smooth, shining and pinkish in life. The lungs consist of many lobules.',
         'Each lung is conical, with an apex, a base, three borders (anterior, posterior and inferior) and three surfaces (costal, diaphragmatic and mediastinal). The costal surface contacts the costal pleura; the diaphragmatic surface the diaphragmatic pleura; and the mediastinal surface the mediastinal pleura. The mediastinal surface carries the cardiac impression (notch), the **hilum** and impressions of mediastinal structures.',
       ],
       terms: [

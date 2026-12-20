@@ -97,7 +97,8 @@ export const entomologyHarm: Hb1Lesson = {
       kicker: 'When the harm is in the mind',
       blocks: [
         { k: 'p', x: 'Spiders and insects provoke fear and panic in some people (<b>entomophobia</b>).', lede: 1 },
-        { k: 'p', x: '<mark>In <b>delusory parasitosis</b> a person wrongly believes they are being bitten or infested.</mark> The persistent “bites” and rashes are psychological; an obsessive-compulsive sensation of insects crawling, biting and burrowing brings chronic itching, mental anguish and self-harm. Sufferers seem otherwise normal, so it is hard to diagnose — food and skin allergies, drug misuse, diabetes, hepatitis and real infestations can mimic it — and it may have a genetic basis or be drug-induced.' },
+        { k: 'p', x: '<mark>In <b>delusory parasitosis</b> a person wrongly believes they are being bitten or infested.</mark> The persistent “bites” and rashes are psychological.' },
+        { k: 'p', x: 'An obsessive-compulsive sensation of insects crawling, biting and burrowing brings chronic itching, mental anguish and self-harm. Sufferers seem otherwise normal, so it is hard to diagnose — food and skin allergies, drug misuse, diabetes, hepatitis and real infestations can mimic it — and it may have a genetic basis or be drug-induced.' },
       ],
     },
   ],

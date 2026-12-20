@@ -263,7 +263,8 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
       title: 'Blood: a fluid connective tissue',
       kicker: 'Cells in a liquid matrix',
       blocks: [
-        { k: 'p', x: 'Blood circulates in the cardiovascular system and delivers nutrients, O<sub>2</sub>, hormones and immune cells, removes waste and CO<sub>2</sub>, and maintains homeostasis. As a connective tissue its <b>cells</b> are erythrocytes, leukocytes and platelets; its <b>matrix</b> is plasma, with <b>fibrinogen</b> as a “potential fibre” (it becomes fibrin in clotting) and water and proteins (albumin, globulins) as ground substance. <mark><b>Serum = plasma minus clotting factors</b>.</mark>' },
+        { k: 'p', x: 'Blood circulates in the cardiovascular system and delivers nutrients, O<sub>2</sub>, hormones and immune cells, removes waste and CO<sub>2</sub>, and maintains homeostasis. As a connective tissue its <b>cells</b> are erythrocytes, leukocytes and platelets.' },
+        { k: 'p', x: 'Its <b>matrix</b> is plasma, with <b>fibrinogen</b> as a “potential fibre” (it becomes fibrin in clotting) and water and proteins (albumin, globulins) as ground substance. <mark><b>Serum = plasma minus clotting factors</b>.</mark>' },
         { k: 'table', head: ['Feature', 'Value'], rows: [
           { c: ['Cells : plasma', 'About <b>45% : 55%</b>; leukocytes + platelets only about <b>1%</b>'] },
           { c: ['Erythrocyte', 'Commonest cell; <b>anucleate</b>, no organelles; biconcave, <b>7.8 µm</b> across, 2.6 µm at the rim, 0.8 µm centre; surface area 140 µm<sup>2</sup>; one-third of its mass is haemoglobin'] },

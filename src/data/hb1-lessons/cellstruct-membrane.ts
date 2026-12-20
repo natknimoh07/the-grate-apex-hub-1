@@ -113,7 +113,8 @@ export const cellstructMembrane: Hb1Lesson = {
           { c: ['Examples', 'Endosomes; <b>antibody classes</b> (similar density, different mass)', '<b>Nucleic acids in a CsCl gradient</b>'] },
         ] },
         { k: 'h', x: 'Analytical ultracentrifuge', l: 3 },
-        { k: 'p', x: 'A refinement of preparative centrifuges that <b>measures</b> sedimentation (it needs no standards: it rests on mass and the laws of gravitation). The specimen in sucrose or CsCl is spun in a <b>quartz cell</b> at up to <b>500 000 × g</b>; molecules sediment, leaving a sharp boundary with pure solvent above. Used to characterise small particles and macromolecules such as <b>ribosomes</b>.' },
+        { k: 'p', x: 'A refinement of preparative centrifuges that <b>measures</b> sedimentation (it needs no standards: it rests on mass and the laws of gravitation). The specimen in sucrose or CsCl is spun in a <b>quartz cell</b> at up to <b>500 000 × g</b>.' },
+        { k: 'p', x: 'Molecules sediment, leaving a sharp boundary with pure solvent above. Used to characterise small particles and macromolecules such as <b>ribosomes</b>.' },
       ],
     },
     {
@@ -135,7 +136,8 @@ export const cellstructMembrane: Hb1Lesson = {
         ] }] },
         { k: 'h', x: 'Chromatography', l: 3 },
         { k: 'p', x: 'Separates a mixture by <b>partitioning</b> its parts between a <b>stationary phase</b> and a <b>mobile phase</b>. <b>Partition</b> chromatography: liquid stationary phase; separation by relative <b>solubility</b> in two immiscible solvents (the partition coefficient). <b>Adsorption</b> chromatography: solid stationary phase; separation mainly by <b>electrostatic</b> attraction to it.' },
-        { k: 'p', x: '<b>Paper chromatography</b> (now largely replaced by thin-layer chromatography, TLC): spot the sample about 2 cm from the bottom with a capillary; stand the paper in solvent (water, ethanol, acetone) <b>with the spot above the solvent</b>, in a sealed container. Solvent rises by <b>capillary action</b>, carrying each compound at its own rate (solubility vs attraction to the cellulose).' },
+        { k: 'p', x: '<b>Paper chromatography</b> (now largely replaced by thin-layer chromatography, TLC): spot the sample about 2 cm from the bottom with a capillary.' },
+        { k: 'p', x: 'Stand the paper in solvent (water, ethanol, acetone) <b>with the spot above the solvent</b>, in a sealed container. Solvent rises by <b>capillary action</b>, carrying each compound at its own rate (solubility vs attraction to the cellulose).' },
         { k: 'p', x: 'If two spots overlap, run <b>two-way</b> chromatography: turn the paper 90° and use a second solvent. In a column, the solute with greater affinity for the stationary phase emerges last.' },
         { k: 'box', title: 'Rf value', tone: 'formula', blocks: [
           { k: 'p', x: '<b>Rf = distance moved by the spot ÷ distance moved by the solvent front</b> (both from the origin). It is always between 0 and 1 and is characteristic of a compound under identical conditions.' },

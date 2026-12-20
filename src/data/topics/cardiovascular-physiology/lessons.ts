@@ -1242,7 +1242,8 @@ const lesson8: Draft = {
       paragraphs: [
         'There are right and left coronary arteries: the **right** is larger in **50%** of people, the **left** in **20%**, and they are **equal** in **30%** (slide 27). Their openings stay patent throughout the cardiac cycle. Venous return is through the **coronary sinus** and **anterior cardiac veins**; others drain directly into the chambers.',
         'Flow occurs during **diastole**; in systole the vessels are compressed (slide 27). Coronary **vasodilatation** is caused by ↓O₂, ADP, K⁺, H⁺, lactate, CO₂ and **adenosine**, and reactive hyperaemia occurs; **α-receptor** stimulation constricts the vessels (slide 28).',
-        '**Coronary artery disease** (slide 29): hypoxia from occlusion — at about **75% occlusion**, a “P factor” causes pain. In **angina pectoris**, resting flow is normal but problems appear in exercise; severe, prolonged hypoxia causes **myocardial infarction**. Partial obstruction by atheromatous plaque is aggravated by spasm, thrombus, emboli, haemorrhage and platelet aggregation.',
+        '**Coronary artery disease** (slide 29): hypoxia from occlusion — at about **75% occlusion**, a “P factor” causes pain. In **angina pectoris**, resting flow is normal but problems appear in exercise.',
+        'Severe, prolonged hypoxia causes **myocardial infarction**. Partial obstruction by atheromatous plaque is aggravated by spasm, thrombus, emboli, haemorrhage and platelet aggregation.',
       ],
       notes: [
         { kind: 'clarified', text: 'Slide 27 says the coronary vessels arise “behind the mitral valve cusps”. Guyton: they arise from the aortic sinuses behind the aortic valve cusps.' },
@@ -1267,7 +1268,8 @@ const lesson8: Draft = {
         'Arterial supply from the **coeliac, superior and inferior mesenteric** arteries; drainage via the **hepatic portal vein**, liver, hepatic vein and IVC (slide 34).',
         'The liver’s functional unit is the **acinus**. Blood flows from the **portal triad** (portal vein, hepatic artery, bile duct branches) toward the **central vein**, so the area near the vein is less oxygenated and prone to anoxic damage. Pressures:\n- Portal vein **10 mmHg**.\n- Hepatic vein **5 mmHg**.\n- Hepatic artery **90 mmHg** (slide 35).',
         '- There is extensive **anastomosis** in the mesentery.\n- Flow to **mucosa** exceeds flow to muscle.\n- Flow rises for about **3 h after a meal**.\n- **Metabolic autoregulation** is prominent.\nSympathetic outflow constricts the arteries, diverting blood away in **shock** (which can cause necrosis). The splanchnic bed is a large **venous reservoir** (slide 36).',
-        '**Ascites** (free fluid in the peritoneal cavity): a rise in **hepatic venous pressure** raises sinusoidal hydrostatic pressure; fluid moves into the **space of Disse** and lymph and leaks from the liver surface. Because sinusoids have pores, this fluid is **rich in protein**, and its osmotic pull draws more fluid from the gut and mesentery (slide 37).',
+        '**Ascites** (free fluid in the peritoneal cavity): a rise in **hepatic venous pressure** raises sinusoidal hydrostatic pressure.',
+        'Fluid moves into the **space of Disse** and lymph and leaks from the liver surface. Because sinusoids have pores, this fluid is **rich in protein**, and its osmotic pull draws more fluid from the gut and mesentery (slide 37).',
       ],
       sourceRefs: c4([33, 34, 35, 36, 37]),
     },

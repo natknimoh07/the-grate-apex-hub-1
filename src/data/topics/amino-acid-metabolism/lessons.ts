@@ -216,7 +216,8 @@ const lesson3: Draft = {
       title: 'Transamination',
       kind: 'mechanism',
       paragraphs: [
-        'Transamination transfers an **amino group** from an **amino acid** to a keto acid, forming the corresponding amino acid. Aminotransferases (e.g. AST and ALT) need pyridoxal phosphate (PLP), from vitamin B6, as prosthetic group; PLP carries the amino group, switching between its aldehyde form and pyridoxamine phosphate (AA1 slides 56–57).',
+        'Transamination transfers an **amino group** from an **amino acid** to a keto acid, forming the corresponding amino acid. Aminotransferases (e.g. AST and ALT) need pyridoxal phosphate (PLP), from vitamin B6, as prosthetic group.',
+        'PLP carries the amino group, switching between its aldehyde form and pyridoxamine phosphate (AA1 slides 56–57).',
         'In mammals every α-**amino acid** except lysine and threonine can be transaminated. Proline, with a secondary **amino group**, cannot take part in PLP-dependent reactions (AA1 slide 59; AA3 slide 7).',
         '**Transamination** funnels nitrogen from all amino acids into a few compounds, which are then oxidatively deaminated or have their amino groups converted to urea (AA3 slide 7).',
       ],

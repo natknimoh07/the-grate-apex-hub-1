@@ -94,7 +94,8 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
           { c: ['<b>Isthmus</b>', '2.5–3 cm', 'Narrow, straight, thicker-walled'] },
           { c: ['<b>Intramural (interstitial)</b>', '1 cm', 'In the uterine wall; opens at the superolateral angle'] },
         ] },
-        { k: 'p', x: 'Blood: medial two-thirds from the <b>uterine artery</b> (internal iliac), lateral third from the <b>ovarian artery</b> (aorta); veins to the pampiniform plexus and uterine veins. <mark>The wall has a <b>mucosa</b>, a <b>muscularis</b> (ill-defined inner circular and outer longitudinal smooth muscle whose rhythmic contraction moves the embryo) and a <b>serosa</b>.</mark>' },
+        { k: 'p', x: 'Blood: medial two-thirds from the <b>uterine artery</b> (internal iliac), lateral third from the <b>ovarian artery</b> (aorta).' },
+        { k: 'p', x: 'Veins to the pampiniform plexus and uterine veins. <mark>The wall has a <b>mucosa</b>, a <b>muscularis</b> (ill-defined inner circular and outer longitudinal smooth muscle whose rhythmic contraction moves the embryo) and a <b>serosa</b>.</mark>' },
         { k: 'table', head: ['Mucosal cell', 'Role', 'Hormone effect'], rows: [
           { c: ['<b>Ciliated cells</b>', 'Cilia beat towards the uterus, moving the oocyte or embryo', '<b>Oestrogen</b> increases cilia and their beat; most numerous in the <b>follicular</b> phase'] },
           { c: ['<b>Peg (secretory) cells</b>', 'Nutrient-rich fluid for sperm and the pre-implantation embryo', '<b>Progesterone</b> increases them; predominate in the <b>luteal</b> phase'] },
@@ -108,7 +109,8 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
       title: 'The uterus',
       kicker: 'Parts, position, supports and wall',
       blocks: [
-        { k: 'p', x: 'A hollow, pear-shaped, muscular organ flattened front to back: <b>8 × 5 × 3 cm</b>, <b>30–50 g</b>, cavity about <b>10 mL</b> in a nulliparous woman. Normally <b>anteverted</b> (about 90°: cervix tilted forward on the vagina) and <b>anteflexed</b> (120–170°: body tilted forward on the cervix); this stops it being pushed down the vagina by abdominal pressure. About <b>20%</b> of nulliparous women have a harmless <b>retroverted</b> uterus, and it is often retroverted in older women.' },
+        { k: 'p', x: 'A hollow, pear-shaped, muscular organ flattened front to back: <b>8 × 5 × 3 cm</b>, <b>30–50 g</b>, cavity about <b>10 mL</b> in a nulliparous woman. Normally <b>anteverted</b> (about 90°: cervix tilted forward on the vagina) and <b>anteflexed</b> (120–170°: body tilted forward on the cervix).' },
+        { k: 'p', x: 'This stops it being pushed down the vagina by abdominal pressure. About <b>20%</b> of nulliparous women have a harmless <b>retroverted</b> uterus, and it is often retroverted in older women.' },
         { k: 'table', head: ['Part', 'Description'], rows: [
           { c: ['<b>Fundus</b>', 'Rounded top above the tubal openings; usual site of <b>implantation</b>'] },
           { c: ['<b>Body (corpus)</b>', 'Main part, holding the cavity'] },
@@ -177,7 +179,8 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
           { c: ['Secretions', 'Branched glands; about a <b>10-fold</b> increase at ovulation, <b>thin</b> and watery, easing sperm entry; in pregnancy <b>thick and viscous</b>, blocking sperm and microbes. Controlled by oestrogen and progesterone'] },
           { c: ['Birth', '<b>Relaxin</b> lyses collagen so the cervix softens and dilates'] },
         ] },
-        { k: 'p', x: '<mark>The <b>vagina</b> is a distensible fibromuscular canal about <b>10 cm</b> long from the vestibule to the cervix, directed up and back, in front of the rectum (separated by the rectovaginal septum).</mark> It carries menstrual flow, receives the penis and forms the lower birth canal. Around the cervix it forms the <b>fornices</b>; the <b>posterior fornix</b> is the deepest, is covered by the peritoneum of the <b>rectouterine pouch (of Douglas)</b>, and acts as a reservoir for semen.' },
+        { k: 'p', x: '<mark>The <b>vagina</b> is a distensible fibromuscular canal about <b>10 cm</b> long from the vestibule to the cervix, directed up and back, in front of the rectum (separated by the rectovaginal septum).</mark> It carries menstrual flow, receives the penis and forms the lower birth canal. Around the cervix it forms the <b>fornices</b>.' },
+        { k: 'p', x: 'The <b>posterior fornix</b> is the deepest, is covered by the peritoneum of the <b>rectouterine pouch (of Douglas)</b>, and acts as a reservoir for semen.' },
         { k: 'table', head: ['Coat', 'Structure'], rows: [
           { c: ['<b>Mucosa</b>', '<b>Non-keratinised stratified squamous</b> epithelium on a fibroelastic lamina propria (vascular deep down); <b>no glands</b>, so lubrication is by <b>cervical mucus</b> (and Bartholin’s glands at the orifice). Oestrogen makes the cells store <b>glycogen</b> (most at ovulation); bacteria turn it into <b>lactic acid</b>, keeping <b>pH 3.5–4.0</b> against pathogens'] },
           { c: ['<b>Muscularis</b>', 'Irregular smooth muscle (inner circular, outer longitudinal) with elastic fibres; a skeletal muscle sphincter at the orifice'] },
