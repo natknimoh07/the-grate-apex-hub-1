@@ -180,6 +180,26 @@ export const medgenCellCycle: Hb1Lesson = {
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The deck dates the cyclin–CDK Nobel Prize to 1992; Hartwell, Hunt and Nurse received it in <b>2001</b>. <mark>Its “cyclin dependent kinases” are garbled as “eye dependent kinases”.</mark>' }] },
       ],
     },
+    {
+      id: 'cc-cohesin',
+      title: 'Cohesin, separase and shugoshin',
+      kicker: 'What holds the chromatids together',
+      blocks: [
+        { k: 'p', x: '<mark><b>Cohesin</b> is the protein complex that holds <b>sister chromatids together</b> from S phase until anaphase; the enzyme <b>separase</b> cleaves it, which lets the chromatids separate.</mark> Cohesin is a ring-shaped <b>multi-subunit</b> complex (not a dimer).' },
+        { k: 'ul', ol: 1, items: [
+          'In <b>S phase</b>, cohesin rings are placed around the two new sister DNA molecules.',
+          'Until anaphase, <b>securin</b> keeps separase inactive.',
+          'At the metaphase-to-anaphase transition, securin is destroyed and <b>separase cleaves cohesin</b>, so the chromatids move to opposite poles.',
+        ] },
+        { k: 'h', x: 'Mitosis compared with meiosis', l: 3 },
+        { k: 'ul', items: [
+          'In <b>mitosis</b>, <b>all</b> the cohesin is cleaved at once at anaphase.',
+          'In <b>meiosis I</b>, separase cleaves cohesin only along the <b>chromosome arms</b>, so that the <b>chiasmata resolve</b> and the <b>homologues</b> separate.',
+          '<b>Shugoshin (Sgo1)</b> protects the <b>centromeric cohesin</b> from separase in anaphase I, so the sister chromatids stay together until <b>anaphase II</b>, when the centromeric cohesin is cleaved and the chromatids part.',
+          'In human oocytes, which stay arrested in prophase I for decades, cohesin <b>degrades with age</b>, which helps to explain why the risk of <b>trisomy 21</b> rises with maternal age.',
+        ] },
+      ],
+    },
   ]),
   quiz: [
     ['The correct order of the cell cycle is', 'G1 → S → G2 → M', ['S → G1 → G2 → M', 'G1 → G2 → S → M', 'M → G2 → S → G1'], 'Interphase then M.', 'Phases'],
@@ -223,5 +243,9 @@ export const medgenCellCycle: Hb1Lesson = {
     ['The first meiotic division is also called', 'Heterotypic division', ['Homotypic division', 'Equational division', 'Endomitosis'], 'It is reductional.', 'Meiosis'],
     ['Meiosis occurring just after zygote formation, in lower plants, is', 'Zygotic meiosis', ['Gametic meiosis', 'Sporic meiosis', 'Terminal meiosis'], 'Also called initial meiosis.', 'Meiosis'],
     ['The basket-like arrangement of chromosomes in leptotene is the', 'Bouquet stage', ['Synizetic knot', 'Tetrad stage', 'Chiasma'], 'Some plants form a synizetic knot.', 'Meiosis'],
+    ['Which protein complex holds sister chromatids together before anaphase?', 'Cohesin', ['Condensin', 'Histone H1', 'Kinesin'], 'Cleaved by separase.', 'Cohesin'],
+    ['The enzyme that cleaves cohesin at the start of anaphase is', 'Separase', ['Telomerase', 'Helicase', 'Ligase'], 'Held in check by securin.', 'Cohesin'],
+    ['Which protein protects centromeric cohesin from separase in anaphase I?', 'Shugoshin (Sgo1)', ['Securin (Pds1)', 'Cyclin B (Clb1)', 'Condensin (Smc2)'], 'So sister chromatids stay together until anaphase II.', 'Cohesin'],
+    ['In anaphase I of meiosis, cohesin is cleaved only along the', 'Chromosome arms', ['Centromeres', 'Telomeres', 'Kinetochores'], 'This resolves the chiasmata.', 'Cohesin'],
   ],
 };

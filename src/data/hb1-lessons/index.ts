@@ -121,6 +121,13 @@ import { biolchemLipids } from '@/data/hb1-lessons/biolchem-lipids';
 import { medgenCell } from '@/data/hb1-lessons/medgen-cell';
 import { medgenChromosomes } from '@/data/hb1-lessons/medgen-chromosomes';
 import { medgenCellCycle } from '@/data/hb1-lessons/medgen-cellcycle';
+import { medgenApoptosis } from '@/data/hb1-lessons/medgen-apoptosis';
+import { medgenPrions } from '@/data/hb1-lessons/medgen-prions';
+import { medgenImmuno } from '@/data/hb1-lessons/medgen-immuno';
+import { medgenGenomics } from '@/data/hb1-lessons/medgen-genomics';
+import { medgenRdna } from '@/data/hb1-lessons/medgen-rdna';
+import { medgenCancer } from '@/data/hb1-lessons/medgen-cancer';
+import { medgenMicrodeletion } from '@/data/hb1-lessons/medgen-microdeletion';
 import { medgenMendel } from '@/data/hb1-lessons/medgen-mendel';
 import { medgenSex } from '@/data/hb1-lessons/medgen-sex';
 import { medgenMolecular } from '@/data/hb1-lessons/medgen-molecular';
@@ -214,7 +221,7 @@ export const HB1_LOCAL_LESSONS: Hb1Lesson[] = [
   cellstructMicroscopy, cellstructTechniques, cellstructCell, cellstructOrganelles, cellstructMembrane,
   biolchemElements, biolchemEvolution, biolchemAtoms, biolchemThermodynamics, biolchemBonds, biolchemCarbohydrates, biolchemNucleic, biolchemProteins, biolchemEnzymes, biolchemPathways, biolchemLipids,
 
-  medgenHistory, medgenCell, medgenChromosomes, medgenCellCycle, medgenMendel, medgenProbability, medgenSex, medgenMolecular, medgenBacterial, medgenRegulation,
+  medgenHistory, medgenCell, medgenChromosomes, medgenMicrodeletion, medgenCellCycle, medgenApoptosis, medgenMendel, medgenProbability, medgenSex, medgenMolecular, medgenGenomics, medgenBacterial, medgenRdna, medgenPrions, medgenRegulation, medgenCancer, medgenImmuno,
 
   statsIntro, statsData, statsDescriptive, statsProbability, statsDiscrete, statsContinuous,
 

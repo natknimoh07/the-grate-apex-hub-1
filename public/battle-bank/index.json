@@ -1624,8 +1624,24 @@
   {
    "id": "medgen",
    "name": "Basic Medical Genetics",
-   "total": 5076,
+   "total": 5370,
    "topics": [
+    {
+     "id": "22q11.2",
+     "title": "22q11.2",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 7
+    },
+    {
+     "id": "Antigens",
+     "title": "Antigens",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
+    },
     {
      "id": "Apoptosis & Programmed Cell Death",
      "title": "Apoptosis & Programmed Cell Death",
@@ -1649,6 +1665,22 @@
      "medium": 0,
      "hard": 0,
      "unrated": 4
+    },
+    {
+     "id": "Basics",
+     "title": "Basics",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 39
+    },
+    {
+     "id": "Bcl-2",
+     "title": "Bcl-2",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
     },
     {
      "id": "Before Mendel",
@@ -1683,12 +1715,44 @@
      "unrated": 3
     },
     {
+     "id": "C. elegans",
+     "title": "C. elegans",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 5
+    },
+    {
      "id": "Cancer",
      "title": "Cancer",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 7
+    },
+    {
+     "id": "Caspases",
+     "title": "Caspases",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
+    },
+    {
+     "id": "Causes",
+     "title": "Causes",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 7
+    },
+    {
+     "id": "cDNA",
+     "title": "cDNA",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Cell",
@@ -1721,6 +1785,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 537
+    },
+    {
+     "id": "Cells",
+     "title": "Cells",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 12
     },
     {
      "id": "Centrioles",
@@ -1773,6 +1845,22 @@
     {
      "id": "Chromosomes",
      "title": "Chromosomes",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
+    },
+    {
+     "id": "Classes",
+     "title": "Classes",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 9
+    },
+    {
+     "id": "Cohesin",
+     "title": "Cohesin",
      "easy": 0,
      "medium": 0,
      "hard": 0,
@@ -1843,6 +1931,30 @@
      "unrated": 3
     },
     {
+     "id": "Detecting",
+     "title": "Detecting",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Disease",
+     "title": "Disease",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
+     "id": "Diseases",
+     "title": "Diseases",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 16
+    },
+    {
      "id": "Disorders",
      "title": "Disorders",
      "easy": 0,
@@ -1883,6 +1995,14 @@
      "unrated": 4
     },
     {
+     "id": "Enzymes",
+     "title": "Enzymes",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 10
+    },
+    {
      "id": "Epistasis",
      "title": "Epistasis",
      "easy": 0,
@@ -1907,12 +2027,36 @@
      "unrated": 4
     },
     {
+     "id": "Findings",
+     "title": "Findings",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 9
+    },
+    {
+     "id": "Fingerprinting",
+     "title": "Fingerprinting",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
+    },
+    {
      "id": "Gametogenesis",
      "title": "Gametogenesis",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 2
+    },
+    {
+     "id": "Gel and blotting",
+     "title": "Gel and blotting",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 7
     },
     {
      "id": "Gene Regulation & Biostatistics for Genetics",
@@ -1944,7 +2088,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 1
+     "unrated": 7
     },
     {
      "id": "Genome",
@@ -1953,6 +2097,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 2
+    },
+    {
+     "id": "HGP",
+     "title": "HGP",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 7
     },
     {
      "id": "Histones",
@@ -1965,6 +2117,14 @@
     {
      "id": "History",
      "title": "History",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "HLA",
+     "title": "HLA",
      "easy": 0,
      "medium": 0,
      "hard": 0,
@@ -1992,7 +2152,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 2
+     "unrated": 8
     },
     {
      "id": "Junctions",
@@ -2179,6 +2339,14 @@
      "unrated": 7
     },
     {
+     "id": "Necrosis",
+     "title": "Necrosis",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
      "id": "Notation",
      "title": "Notation",
      "easy": 0,
@@ -2193,6 +2361,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 4
+    },
+    {
+     "id": "Oncogenes",
+     "title": "Oncogenes",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 12
     },
     {
      "id": "Operon",
@@ -2211,12 +2387,36 @@
      "unrated": 2
     },
     {
+     "id": "Organs",
+     "title": "Organs",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 5
+    },
+    {
      "id": "Packing",
      "title": "Packing",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 1
+    },
+    {
+     "id": "Pathways",
+     "title": "Pathways",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 9
+    },
+    {
+     "id": "PCR",
+     "title": "PCR",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 5
     },
     {
      "id": "Pedigrees",
@@ -2296,7 +2496,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 115
+     "unrated": 114
     },
     {
      "id": "Regulation",
@@ -2320,7 +2520,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 2
+     "unrated": 8
     },
     {
      "id": "Replication",
@@ -2328,7 +2528,15 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 6
+     "unrated": 8
+    },
+    {
+     "id": "Resistance",
+     "title": "Resistance",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
     },
     {
      "id": "Ribosomes",
@@ -2337,6 +2545,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 1
+    },
+    {
+     "id": "Roles",
+     "title": "Roles",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Sex determination",
@@ -2363,6 +2579,14 @@
      "unrated": 7
     },
     {
+     "id": "SNPs",
+     "title": "SNPs",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
+    },
+    {
      "id": "Special chromosomes",
      "title": "Special chromosomes",
      "easy": 0,
@@ -2379,12 +2603,28 @@
      "unrated": 7
     },
     {
+     "id": "Structure",
+     "title": "Structure",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 8
+    },
+    {
+     "id": "Suppressors",
+     "title": "Suppressors",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 10
+    },
+    {
      "id": "Syndromes",
      "title": "Syndromes",
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 9
+     "unrated": 22
     },
     {
      "id": "t-test",
@@ -2411,6 +2651,22 @@
      "unrated": 2
     },
     {
+     "id": "Tests",
+     "title": "Tests",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 7
+    },
+    {
+     "id": "The PrP gene",
+     "title": "The PrP gene",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 10
+    },
+    {
      "id": "Timeline",
      "title": "Timeline",
      "easy": 0,
@@ -2427,12 +2683,36 @@
      "unrated": 3
     },
     {
+     "id": "Translation",
+     "title": "Translation",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Transposons",
+     "title": "Transposons",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 9
+    },
+    {
      "id": "Trp",
      "title": "Trp",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 3
+    },
+    {
+     "id": "Uses",
+     "title": "Uses",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 6
     },
     {
      "id": "Variation",
@@ -2443,12 +2723,28 @@
      "unrated": 2
     },
     {
+     "id": "Vectors",
+     "title": "Vectors",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 7
+    },
+    {
      "id": "X-inactivation",
      "title": "X-inactivation",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 5
+    },
+    {
+     "id": "Yeast",
+     "title": "Yeast",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
     },
     {
      "id": "χ²",

@@ -144,6 +144,26 @@ export const medgenMolecular: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'mo-topo',
+      title: 'Topoisomerases and the tRNA anticodon',
+      kicker: 'Two details that are often tested',
+      blocks: [
+        { k: 'p', x: '<mark><b>Topoisomerases</b> change the <b>topology</b> (supercoiling) of DNA by <b>nicking and re-sealing</b> it, so they have both nuclease and ligase activity, and they are needed in both <b>replication and transcription</b>.</mark> The unwinding at a fork or a transcription bubble would otherwise twist the DNA ahead of it into tighter supercoils.' },
+        { k: 'ul', items: [
+          '<b>Topoisomerase I</b> cuts <b>one strand</b> and needs <b>no ATP</b>.',
+          '<b>Topoisomerase II</b> (gyrase in bacteria) cuts <b>both strands</b> and <b>needs ATP</b>.',
+          'Drugs: <b>doxorubicin</b> and etoposide inhibit topoisomerase II, <b>camptothecin</b> inhibits topoisomerase I (several anticancer drugs work this way); <b>ciprofloxacin</b> inhibits <b>bacterial</b> gyrase, not the eukaryotic enzymes.',
+        ] },
+        { k: 'h', x: 'The anticodon', l: 3 },
+        { k: 'ul', items: [
+          'The <b>anticodon</b> is the three-base sequence on a <b>tRNA</b> that pairs with the mRNA <b>codon</b>; tRNA binds the codon by its anticodon.',
+          'Pairing is antiparallel: the codon 5′-AUG-3′ is read by the anticodon 5′-CAU-3′ (so writing the anticodon as 5′ UAC 3′ is wrong). A DNA coding triplet AGT is transcribed to the codon AGU, whose anticodon is read as UCA (written 3′→5′).',
+          '<b>Wobble</b>: the third base of the codon can pair loosely with the <b>first (5′) base of the anticodon</b>, so one tRNA can recognise <b>more than one codon</b>.',
+          'The stop codons <b>UAA, UAG and UGA</b> have <b>no tRNA with a matching anticodon</b>, so elongation ends there.',
+        ] },
+      ],
+    },
   ]),
   quiz: [
     ['The bacterial counterpart of the TATA box is the', 'Pribnow box', ['Shine–Dalgarno sequence', 'Operator', 'Enhancer'], 'The −10 sequence.', 'Gene structure'],
@@ -179,5 +199,9 @@ export const medgenMolecular: Hb1Lesson = {
     ['Kearns–Sayre syndrome is caused by', 'A large mtDNA deletion', ['An mtDNA point mutation', 'Trisomy 21', 'An X-linked deletion'], 'LHON is a point mutation.', 'Cytoplasmic'],
     ['Cytoplasmic inheritance was pioneered by Correns and', 'Ephrussi', ['Morgan', 'Bridges', 'Mendel'], 'Yeast petites.', 'Cytoplasmic'],
     ['The trp operon is', 'Repressible', ['Inducible', 'Positively controlled only', 'Constitutive'], 'Tryptophan is the corepressor.', 'Operons'],
+    ['Topoisomerase I differs from topoisomerase II because it', 'Cuts one strand and needs no ATP', ['Cuts both strands and needs ATP', 'Joins Okazaki fragments only', 'Adds RNA primers to DNA'], 'Type II uses ATP.', 'Replication'],
+    ['Doxorubicin is an anticancer drug that inhibits', 'Topoisomerase II', ['DNA ligase', 'RNA polymerase', 'Telomerase'], 'It blocks re-sealing of the cut DNA.', 'Replication'],
+    ['The three-base sequence of a tRNA that pairs with the mRNA codon is the', 'Anticodon', ['Promoter', 'Operator', 'Start codon'], 'Not a part of mRNA.', 'Translation'],
+    ['One tRNA can recognise more than one codon because of', 'Wobble at the anticodon 5′ base', ['Splicing of the tRNA molecule', 'Methylation of the codon base', 'Frameshift of the mRNA codons'], 'The third codon base pairs loosely.', 'Translation'],
   ],
 };

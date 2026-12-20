@@ -1,0 +1,200 @@
+// Medical Genetics → Recombinant DNA Technology and Genetic Engineering. New lesson (2026-12-20, owner: "if
+// something was mentioned in a past question but was not taught in our lessons, fix them in the lessons"): the
+// course's past questions on recombinant DNA (about 115) had no lesson. Written from Pandey, "Cytology, Genetics
+// and Molecular Genetics" (genetic engineering, PCR, vectors, applications) and the facts the past questions
+// test (restriction enzymes, ligase, vectors, blotting, PCR, cDNA, microarrays, gene therapy).
+// Teaching text in our own words.
+import type { Hb1Lesson } from '@/data/hb1-lessons';
+
+export const medgenRdna: Hb1Lesson = {
+  id: 'medgen-rdna',
+  order: 7.5,
+  title: 'Recombinant DNA Technology and Genetic Engineering',
+  summary:
+    'The tools of genetic engineering: restriction endonucleases and sticky ends, DNA ligase, cloning vectors and hosts, selecting recombinants, gel electrophoresis and blotting, probes, cDNA and reverse transcriptase, PCR with Taq polymerase, RFLP, microarrays, and applications such as human insulin, gene therapy and antisense and RNA interference.',
+  minutes: 38,
+  source: 'Pandey, Cytology, Genetics and Molecular Genetics (Genetic engineering) and the course past questions',
+  quizId: 'mgrd',
+  quizName: 'Quiz · Recombinant DNA Technology (lesson)',
+  pastTopics: ['recombinant-dna'],
+  sections: [
+    {
+      id: 'rd-what',
+      title: 'What genetic engineering is',
+      kicker: 'Cut, join, copy',
+      blocks: [
+        { k: 'p', x: '<mark><b>Genetic engineering</b> breaks a DNA molecule at two chosen places, isolates a segment, and inserts it into another DNA molecule; the new combination is <b>recombinant DNA</b>, so the method is also called <b>recombinant DNA technology</b>.</mark> It works because the genetic code is <b>universal</b>: a gene from any organism can function in any other organism.' },
+        { k: 'ul', items: [
+          '<b>Gene cloning</b> makes many identical copies of a gene. It is possible because bacteria, phages and plasmids replicate normally even with foreign DNA inserted.',
+          '<b>Cohen and Boyer (1972)</b> made the first recombinant DNA by joining an <b>antibiotic-resistance gene</b> to a bacterial <b>plasmid</b> with a restriction enzyme and ligase.',
+          'An organism that carries a foreign gene is a <b>transgenic organism</b> or <b>genetically modified organism (GMO)</b>.',
+        ] },
+        { k: 'p', x: 'Six things are needed: the <b>donor DNA</b>, <b>restriction enzymes</b>, <b>DNA ligase</b>, a <b>vector</b>, a <b>host cell</b> and a way to <b>select and identify</b> the recombinants.' },
+      ],
+    },
+    {
+      id: 'rd-enzymes',
+      title: 'Molecular scissors and glue',
+      kicker: 'Restriction endonucleases and ligase',
+      blocks: [
+        { k: 'p', x: '<mark>A <b>restriction endonuclease</b> recognises a short <b>palindromic</b> sequence of 4 to 6 base pairs in double-stranded DNA and cuts both strands there.</mark> Bacteria use these enzymes against invading phages: the <b>restriction–modification system</b>.' },
+        { k: 'ul', items: [
+          'A <b>palindromic</b> sequence reads the <b>same 5′→3′ on both strands</b>, which is why the enzyme makes a <b>double-stranded</b> break.',
+          'The bacterium protects its own DNA with a <b>methylase</b> that adds <b>methyl groups</b> to the recognition sites, so its own DNA is not cut.',
+          'The first one isolated was <b>HindII</b> (Smith, from <i>Haemophilus influenzae</i>, 1968); <b>HindIII</b> was purified by Smith and Wilcox from the same bacterium. Others: <b>BamHI</b> (<i>Bacillus amyloliquefaciens</i>) and <b>EcoRI</b> (<i>E. coli</i>), which recognises <b>GAATTC</b>.',
+          'The <b>type II</b> enzymes (such as EcoRI) are the most important in genetic engineering.',
+          'A <b>staggered cut</b> leaves short single-stranded <b>sticky (cohesive) ends</b> that pair with any DNA cut by the <b>same enzyme</b>; a <b>blunt cut</b> (by SmaI, for example) leaves no overhang.',
+          'Restriction enzymes are <b>endonucleases</b> (they cut inside the molecule); exonucleases remove nucleotides from the ends.',
+        ] },
+        { k: 'p', x: '<b>DNA ligase</b> <b>permanently seals</b> the sugar–phosphate backbone where fragments with complementary sticky ends meet; the <b>two enzymes needed to make recombinant DNA</b> are therefore an <b>endonuclease and a ligase</b>. Ligase uses <b>NAD⁺</b> as its coenzyme in bacteria, and also seals Okazaki fragments in replication and closes the linear DNA of phage φX174 into a circle.' },
+        { k: 'p', x: 'A bacterium with <b>no restriction endonuclease</b> would be easily infected and lysed by bacteriophages.' },
+      ],
+    },
+    {
+      id: 'rd-vectors',
+      title: 'Vectors and hosts',
+      kicker: 'Carrying the gene into a cell',
+      blocks: [
+        { k: 'p', x: '<mark>A <b>cloning vector</b> is a carrier, such as a <b>plasmid</b>, that moves DNA from a test tube into a living cell and copies it there; because they replicate on their own, vectors are called <b>replicons</b>.</mark>' },
+        { k: 'ul', ol: 1, items: [
+          'An <b>origin of replication (ori)</b> so it can copy itself.',
+          'A <b>selectable marker</b>, for example an antibiotic-resistance gene, to tell recombinants from non-recombinants.',
+          'A <b>single recognition site</b> for the cloning enzyme.',
+        ] },
+        { k: 'table', head: ['Vector', 'Notes'], rows: [
+          { c: ['<b>Plasmid</b>', 'Small circular DNA in the bacterial cytoplasm. <b>pBR322</b> and <b>pUC18</b> (about 2,700 bp) are the best known; pUC was developed in the University of California.'] },
+          { c: ['<b>Bacteriophage</b> (viruses)', 'Phage lambda; <b>EMBL3 and EMBL4</b> are <b>replacement vectors</b>, because a central non-essential part (about 44 kb) of the phage is replaced by foreign DNA. The cauliflower mosaic virus has a narrow host range, so it is little used.'] },
+          { c: ['<b>Cosmid</b>', 'Plasmid with phage cos sites; carries larger inserts'] },
+          { c: ['<b>Artificial chromosomes</b>', '<b>BAC</b> (bacterial) and <b>YAC</b> (yeast) hold very large inserts'] },
+        ] },
+        { k: 'ul', items: [
+          '<b>Host cells</b>: <b>E. coli</b> is favoured because it is easy to culture and divides fast. <b>Yeast</b> is often used for cloning because it is a simple eukaryote that is easily cultured and can process eukaryotic proteins.',
+          '<b>Transformation</b> is the uptake of DNA from the surrounding medium by a bacterium (transfer of DNA from one strain to another). Plasmids are important because they are a vehicle for inserting recombinant DNA into bacteria.',
+          '<b>Selection</b>: bacteria are exposed to an <b>antibiotic</b>, and only those that took up the plasmid with its resistance gene survive.',
+          'Typical order: <b>extract plasmid → cut with endonuclease → join with foreign DNA → transform <i>E. coli</i></b>.',
+        ] },
+      ],
+    },
+    {
+      id: 'rd-gel',
+      title: 'Gel electrophoresis, blotting and probes',
+      kicker: 'Seeing the fragments',
+      blocks: [
+        { k: 'p', x: '<mark><b>Gel electrophoresis</b> separates DNA fragments by <b>size</b>: DNA is negatively charged, so in an electric field it moves through an <b>agarose gel</b> toward the <b>positive electrode (anode)</b>, the small fragments moving faster than the large ones.</mark>' },
+        { k: 'ul', items: [
+          'The gel is stained with <b>ethidium bromide</b>, which makes the DNA fluoresce orange under <b>ultraviolet light</b>.',
+          'Proteins are also separated by electrophoresis; among serum proteins the <b>γ-globulins</b> move slowest.',
+          '<b>Southern blotting</b> (E. M. Southern) transfers <b>DNA</b> fragments from the gel to a membrane, where they are <b>permanently attached</b>, so a probe can find a particular fragment. <b>Northern blotting</b> transfers <b>RNA</b>; <b>Western blotting</b> transfers <b>protein</b>.',
+          'A <b>probe</b> is a short, <b>single-stranded</b> labelled DNA (radioactive or coloured) that binds to its complementary sequence. It need not be made with the same restriction enzyme as the fragments.',
+          '<b>In situ hybridisation</b> uses a probe to locate a gene on a chromosome or in a tissue section.',
+        ] },
+        { k: 'h', x: 'RFLP', l: 3 },
+        { k: 'p', x: '<b>Restriction fragment length polymorphism (RFLP)</b> is the difference in the <b>length of fragments</b> made when different people’s DNA is cut with the same restriction enzyme, because of variation at the cut sites. It is produced by <b>incubating DNA with a restriction endonuclease</b>, and was an early marker in mapping and in DNA fingerprinting.' },
+      ],
+    },
+    {
+      id: 'rd-cdna',
+      title: 'cDNA and gene libraries',
+      kicker: 'Genes without introns',
+      blocks: [
+        { k: 'p', x: '<mark><b>Reverse transcriptase</b> makes <b>complementary DNA (cDNA)</b> from <b>mRNA</b>; since the mRNA has already had its introns removed, the cDNA is shorter and is the gene without introns.</mark> A eukaryotic gene can therefore be made shorter but still functional for bacterial cloning by reconstructing it from its mRNA.' },
+        { k: 'ul', items: [
+          'A <b>genomic library</b> holds fragments of the whole genome; a <b>cDNA library</b> holds copies of the mRNA of one tissue and shows which genes are expressed there.',
+          'Specific DNA fragments of a gene library are held in <b>vectors</b> inside host cells.',
+          'A <b>DNA microarray</b> (descended from Southern blotting) is a chip with thousands of DNA spots; it is used to study <b>how genes are expressed in different tissues</b>, to compare samples and to detect mutations.',
+        ] },
+      ],
+    },
+    {
+      id: 'rd-pcr',
+      title: 'The polymerase chain reaction',
+      kicker: 'Millions of copies in hours',
+      blocks: [
+        { k: 'p', x: '<mark><b>PCR</b> makes <b>millions of exact copies</b> of a chosen DNA segment <b>in vitro</b>, doubling the amount at every cycle.</mark> It was developed by <b>Kary Mullis</b> in the mid-1980s. It needs the template DNA, two synthetic <b>primers</b>, nucleotides, magnesium ions and a <b>heat-stable DNA polymerase</b>.' },
+        { k: 'ul', ol: 1, items: [
+          '<b>Denaturation</b> at about <b>94 °C</b>: the two strands separate.',
+          '<b>Annealing</b> at a lower temperature: each primer pairs with its complementary sequence on a strand.',
+          '<b>Extension</b> at about <b>72 °C</b>: <b>Taq polymerase</b> adds nucleotides to extend each primer.',
+        ] },
+        { k: 'ul', items: [
+          '<b>Taq polymerase</b> comes from <i>Thermus aquaticus</i>, a bacterium living in hot springs. It is <b>thermostable</b>: it works best at 72 °C and is not destroyed at about 90 °C, so it does not need to be added again each cycle.',
+          'The primer for PCR is a short synthetic DNA oligonucleotide (in the cell, DNA replication starts with a short RNA primer).',
+          'PCR can amplify DNA from a hair root, a drop of blood, mummified tissue or a single cell. It is used for diagnosis, forensics and DNA fingerprinting. <b>Mitochondrial DNA</b> analysis is used when the sample is too degraded for nuclear DNA analysis.',
+        ] },
+      ],
+    },
+    {
+      id: 'rd-uses',
+      title: 'Applications of genetic engineering',
+      kicker: 'Insulin, plants, gene therapy',
+      blocks: [
+        { k: 'p', x: '<mark>Genetic engineering is used to make <b>medicines</b> such as human insulin, to give crops <b>resistance to pests</b>, and to treat disease by <b>gene therapy</b> and <b>gene silencing</b>.</mark>' },
+        { k: 'ul', items: [
+          '<b>Human insulin</b>: the genes for the A and B chains were made separately and put into <i>E. coli</i> plasmids (<b>Eli Lilly, 1983</b>); the chains were then joined by disulphide bonds. It is superior to cattle or pig insulin because it has the <b>human sequence</b>, which causes fewer allergic reactions.',
+          '<b>Bt cotton and Bt corn</b> carry <i>cry</i> genes of <i>Bacillus thuringiensis</i> whose protoxin is activated in the alkaline gut of the bollworm.',
+          '<b>Hirudin</b>, an anticoagulant, is made in transgenic rapeseed (<i>Brassica napus</i>).',
+          '<b>Vaccines</b> (for example the hepatitis B vaccine) and a tuberculosis vaccine candidate made as a <b>fusion protein</b>.',
+          'Bioreactors (100 to 1,000 litres) grow the modified cells; <b>downstream processing</b> purifies the product.',
+        ] },
+        { k: 'h', x: 'Gene therapy and gene silencing', l: 3 },
+        { k: 'ul', items: [
+          '<b>Gene therapy</b> inserts a working gene into a patient’s cells. <b>Retroviruses</b> and adenoviruses are used as vectors; ordinary <b>RNA viruses are not suitable</b> unless their RNA is converted to DNA and <b>integrates</b> into the human cell’s DNA.',
+          '<b>Antisense nucleic acids</b> are used when a disease results from <b>over-production of a protein</b>: the antisense molecule pairs with the mRNA and blocks its translation.',
+          '<b>RNA interference (RNAi)</b>: double-stranded RNA is cut into <b>siRNA</b>, which guides cleavage of the matching mRNA and silences the gene; it was used to make plants resistant to a root-knot nematode.',
+          'Patents (<b>biopatents</b>) protect the commercial rights to microorganisms, cell lines, GM organisms and DNA sequences.',
+        ] },
+        { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
+          'Recombinant DNA = cut with a restriction endonuclease (palindromic 4–6 bp site, EcoRI GAATTC, sticky ends) and join with ligase; first made by Cohen and Boyer, 1972.',
+          'Vectors need ori, a selectable marker and one cloning site: plasmids (pBR322, pUC18), phages (EMBL3/4), cosmids, BAC and YAC; hosts E. coli and yeast.',
+          'Gel electrophoresis separates by size toward the anode; ethidium bromide and UV; Southern = DNA, Northern = RNA, Western = protein; probes are single-stranded.',
+          'Reverse transcriptase makes cDNA from mRNA; microarrays measure expression.',
+          'PCR: denature 94 °C, anneal, extend 72 °C with thermostable Taq polymerase (Thermus aquaticus); Mullis.',
+          'Uses: human insulin (Eli Lilly 1983), Bt crops, vaccines, gene therapy, antisense and RNAi.',
+        ] }] },
+      ],
+    },
+  ],
+  quiz: [
+    ['A gene from one organism can work in another organism because', 'All organisms share the same genetic code', ['All organisms have the same genome size', 'All organisms have identical promoters', 'All organisms use the same restriction enzymes'], 'The code is universal.', 'Basics'],
+    ['Recombinant DNA was first made in 1972 by', 'Cohen and Boyer', ['Smith and Wilcox', 'Watson and Crick', 'Mullis and Southern'], 'Using a plasmid and a restriction enzyme.', 'Basics'],
+    ['The organism carrying a foreign gene is called a', 'Transgenic organism', ['Mutant organism', 'Auxotrophic organism', 'Haploid organism'], 'Also a GMO.', 'Basics'],
+    ['Restriction endonucleases recognise sequences that are', 'Palindromic', ['Randomly repeated', 'Single-stranded', 'Always 20 bases long'], 'They read the same 5′→3′ on both strands.', 'Enzymes'],
+    ['Restriction endonucleases recognise sequences of about', '4 to 6 base pairs', ['40 to 60 base pairs', '400 to 600 base pairs', '1 or 2 base pairs'], 'Short palindromes.', 'Enzymes'],
+    ['The restriction enzyme EcoRI recognises the sequence', 'GAATTC', ['GGATCC', 'AAGCTT', 'CCCGGG'], 'It cuts between G and A.', 'Enzymes'],
+    ['HindIII was isolated and purified from the bacterium', 'Haemophilus influenzae', ['Escherichia coli', 'Bacillus amyloliquefaciens', 'Thermus aquaticus'], 'By Smith and Wilcox.', 'Enzymes'],
+    ['Sticky ends are', 'Single-stranded ends that pair with a matching end', ['Blunt ends with no overhang at all on them', 'Ends joined by covalent bonds before cutting', 'Ends made only by the action of exonucleases'], 'Made by a staggered cut.', 'Enzymes'],
+    ['Bacteria protect their own DNA from their restriction enzymes by', 'Methylating the recognition sites', ['Deleting the recognition sites from it', 'Using only blunt cuts in its own DNA', 'Forming a protein coat around the DNA'], 'A methylase adds methyl groups.', 'Enzymes'],
+    ['Which enzyme permanently seals DNA fragments with complementary sticky ends?', 'DNA ligase', ['DNA helicase', 'DNA primase', 'RNA polymerase'], 'It forms phosphodiester bonds.', 'Enzymes'],
+    ['The two enzymes needed to produce recombinant DNA are', 'Endonuclease and ligase', ['Helicase and primase enzymes', 'Polymerase and gyrase enzymes', 'Exonuclease and kinase enzymes'], 'Cut and join.', 'Enzymes'],
+    ['In bacteria, DNA ligase uses as its coenzyme', 'NAD⁺', ['FAD', 'Coenzyme A', 'Biotin'], 'T4 ligase uses ATP.', 'Enzymes'],
+    ['A bacterium with no restriction endonuclease would be', 'Easily infected and lysed by bacteriophages', ['Resistant to all kinds of bacteriophages', 'Unable to grow in any kind of culture', 'Unable to replicate any of its own plasmids'], 'It would lose its defence.', 'Enzymes'],
+    ['A usable cloning vector needs', 'An origin of replication and a marker gene', ['A telomere and a centromere sequence together', 'An operator and a promoter sequence together', 'A poly-A tail and a 5′ cap structure together'], 'Plus a cloning site.', 'Vectors'],
+    ['Vectors are called replicons because they', 'Replicate independently', ['Repair any damaged DNA', 'Replace the host’s genes', 'Respond to the repressors'], 'They carry their own ori.', 'Vectors'],
+    ['pBR322 and pUC18 are examples of', 'Plasmid vectors', ['Phage lambda vectors', 'Cosmid hybrid vectors', 'Viral genome vectors'], 'Modified E. coli plasmids.', 'Vectors'],
+    ['EMBL3 and EMBL4 are called replacement vectors because', 'A non-essential part of the phage is replaced by foreign DNA', ['They are used to replace the host chromosome', 'They are used to replace the restriction enzyme', 'They are used to replace the ligase gene in cells'], 'About 44 kb is removed.', 'Vectors'],
+    ['Yeast is frequently used as a cloning host because it', 'Is a simple eukaryote that is easily cultured', ['Has no cell wall at all in its life cycle', 'Contains no introns in any of its genes', 'Is a prokaryote that contains many plasmids'], 'It can process eukaryotic proteins.', 'Vectors'],
+    ['Bacteria with recombinant plasmids are identified by', 'Exposing them to an antibiotic that kills cells without the plasmid', ['Staining the colonies with ethidium bromide dye', 'Heating the colonies to a temperature of 94 °C', 'Cutting the colonies with the enzyme EcoRI itself'], 'The plasmid carries a resistance gene.', 'Vectors'],
+    ['Transformation in bacteria is the', 'Uptake of DNA from the surroundings', ['Transfer of DNA by a phage only', 'Division of one cell into two cells', 'Mutation of a gene by ionising radiation'], 'DNA moves between strains.', 'Vectors'],
+    ['DNA fragments move toward the', 'Positive electrode (anode)', ['Negative electrode (cathode)', 'Middle of the gel', 'Wells at the top'], 'DNA is negatively charged.', 'Gel and blotting'],
+    ['In an agarose gel, DNA fragments separate according to', 'Size', ['Colour', 'Base sequence', 'Source of the DNA'], 'Small pieces run farthest.', 'Gel and blotting'],
+    ['DNA bands in a gel are made visible by ethidium bromide under', 'Ultraviolet light', ['Infrared light', 'Visible green light', 'Polarised light'], 'They fluoresce orange.', 'Gel and blotting'],
+    ['Southern blotting transfers', 'DNA fragments to a membrane', ['RNA fragments to a membrane', 'Proteins to a membrane', 'Lipids to a membrane'], 'Northern is RNA, Western is protein.', 'Gel and blotting'],
+    ['Northern blotting is used to detect', 'RNA', ['DNA', 'Proteins', 'Lipids'], 'The name is a play on Southern.', 'Gel and blotting'],
+    ['A probe is a short', 'Single-stranded labelled DNA that binds its complement', ['Double-stranded protein that cuts the DNA at sites', 'Enzyme that seals the gaps in the DNA backbone', 'Plasmid that carries a selectable marker gene in it'], 'It identifies a particular fragment.', 'Gel and blotting'],
+    ['RFLPs are produced by', 'Incubating DNA with restriction endonucleases', ['Heating the DNA to 94 °C for a time', 'Adding reverse transcriptase to the mRNA', 'Staining the chromosomes with Giemsa dye'], 'Fragment lengths differ between people.', 'Gel and blotting'],
+    ['Reverse transcriptase is used to make', 'cDNA from mRNA', ['mRNA from DNA', 'Proteins from mRNA', 'DNA from protein'], 'It copies RNA into DNA.', 'cDNA'],
+    ['cDNA is useful for cloning a eukaryotic gene because it', 'Lacks introns', ['Contains all the introns', 'Is made from the whole genome', 'Contains no exons'], 'The mRNA has been spliced.', 'cDNA'],
+    ['A researcher studying how genes are expressed in different tissues would most likely use', 'A DNA microarray assay', ['A karyotype analysis', 'A gel of whole chromosomes', 'A Gram stain'], 'It measures many genes at once.', 'cDNA'],
+    ['The polymerase chain reaction allows us to', 'Make many copies of a DNA segment', ['Cut DNA at specific sites only', 'Seal the breaks in a DNA strand', 'Translate the mRNA into a protein'], 'Doubling at every cycle.', 'PCR'],
+    ['The enzyme used to amplify DNA in PCR is', 'Taq polymerase', ['DNA ligase', 'Reverse transcriptase', 'EcoRI'], 'From Thermus aquaticus.', 'PCR'],
+    ['Taq polymerase is useful in PCR because it', 'Is not destroyed by the heat that separates strands', ['Works only at near-freezing temperatures', 'Cuts DNA at palindromic sequences only', 'Makes its own RNA primers by itself'], 'It is thermostable.', 'PCR'],
+    ['In PCR the double-stranded DNA is separated at about', '94 °C', ['37 °C', '4 °C', '72 °C'], 'The denaturation step.', 'PCR'],
+    ['PCR was developed by', 'Kary Mullis', ['Alec Jeffreys', 'Frederick Sanger', 'Paul Berg'], 'Mid-1980s.', 'PCR'],
+    ['The first human insulin made by genetic engineering was produced by', 'Eli Lilly in E. coli (1983)', ['Cohen and Boyer in yeast (1972)', 'Mullis in a bioreactor (1985)', 'Jeffreys in mice (1984)'], 'A and B chains made separately.', 'Uses'],
+    ['Genetically engineered human insulin is better than animal insulin because it', 'Has the human amino-acid sequence', ['Is taken by mouth instead of by injection', 'Lasts for a whole year after a dose', 'Needs no refrigeration at any time ever'], 'It causes fewer allergic reactions.', 'Uses'],
+    ['Antisense nucleic acids are used to treat diseases caused by', 'Over-production of a specific protein', ['Absence of one specific gene', 'Deletion of part of a chromosome', 'Extra copies of a whole chromosome'], 'They block translation of the mRNA.', 'Uses'],
+    ['RNA viruses are not ideal for gene therapy because', 'Their RNA cannot integrate into human DNA as it is', ['They always kill the host cell they enter', 'They cannot enter the human cells at all', 'They contain far too much DNA to be carried'], 'Retroviruses convert RNA to DNA.', 'Uses'],
+    ['RNA interference silences a gene by means of', 'siRNA that guides cleavage of the mRNA', ['Methylation of the gene promoter region', 'Deletion of the whole gene from the genome', 'Addition of a long poly-A tail to the mRNA'], 'Short interfering RNA.', 'Uses'],
+    ['Bt cotton is resistant to the bollworm because it carries', 'cry genes from Bacillus thuringiensis', ['Genes of Agrobacterium tumefaciens', 'Genes for insulin synthesis', 'Genes of the cauliflower mosaic virus'], 'The toxin is active in the alkaline gut.', 'Uses'],
+  ],
+};
