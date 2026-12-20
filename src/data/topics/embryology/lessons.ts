@@ -599,7 +599,8 @@ const lesson5: Draft = {
       kind: 'structure',
       paragraphs: [
         'Paraxial mesoderm segments, in head-to-tail order, into somitomeres. Somitomeres 1–7, from the head end to the otic vesicle (the future membranous labyrinth of the inner ear), give the mesoderm of the head and neck, which forms all its skeletal muscle (the pharyngeal arches). Somitomeres form the muscles and bones of the face and skull (slides 179, 185).',
-        'The remaining somitomeres condense into blocks, the somites, visible on the back of the embryo between days 20 and 30. There are 42–44 pairs, appearing at different times, so their number is a good guide to the embryo’s age (slide 180): 4 occipital, 8 cervical, 12 thoracic, 5 lumbar, 5 sacral and 8–10 coccygeal. The first occipital and the last 5–7 coccygeal later disappear. The rest give most of the axial skeleton (vertebral column, ribs, sternum, skull base), its muscles and the overlying dermis (slide 186).',
+        'The remaining somitomeres condense into blocks, the somites, visible on the back of the embryo between days 20 and 30. There are 42–44 pairs, appearing at different times, so their number is a good guide to the embryo’s age (slide 180): 4 occipital, 8 cervical, 12 thoracic, 5 lumbar, 5 sacral and 8–10 coccygeal.',
+        'The first occipital and the last 5–7 coccygeal later disappear. The rest give most of the axial skeleton (vertebral column, ribs, sternum, skull base), its muscles and the overlying dermis (slide 186).',
       ],
       table: {
         columns: ['Part of the somite', 'Forms (slide 187)'],
@@ -849,7 +850,8 @@ const lesson6: Draft = {
       title: 'Abnormal placentation',
       kind: 'clinical',
       paragraphs: [
-        '**Placenta previa** is placentation near or over the internal os of the cervix, in about 0.5% of pregnancies. It usually causes painless vaginal bleeding; the placenta tends to be large and may have succenturiate (extra) lobes. Risk factors: multiparity, uterine scarring and abnormalities, fibroids, twins, maternal age over 35, smoking and cocaine use (slide 275). It is graded low-lying (near but not next to the os), marginal (edge next to the os), partial (across part of the os) or complete (over all of it) (slide 276).',
+        '**Placenta previa** is placentation near or over the internal os of the cervix, in about 0.5% of pregnancies. It usually causes painless vaginal bleeding; the placenta tends to be large and may have succenturiate (extra) lobes.',
+        'Risk factors: multiparity, uterine scarring and abnormalities, fibroids, twins, maternal age over 35, smoking and cocaine use (slide 275). It is graded low-lying (near but not next to the os), marginal (edge next to the os), partial (across part of the os) or complete (over all of it) (slide 276).',
         '**Abruptio placentae** is early separation of the placenta after week 24 but before delivery, probably from bleeding into the decidua basalis. Risk factors: smoking, cocaine, hypertension, abdominal trauma, premature rupture of membranes, multiple pregnancy and previous abruption. It causes bleeding, uterine contractions and fetal distress, and may lead to DIC, postpartum haemorrhage and shock (slide 277).',
       ],
       table: {

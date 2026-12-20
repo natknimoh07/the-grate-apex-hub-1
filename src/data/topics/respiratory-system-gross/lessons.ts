@@ -426,7 +426,8 @@ const lesson4: Draft = {
       paragraphs: [
         'Extrinsic muscles: pectoralis major, pectoralis minor, serratus anterior, subclavius and sternocleidomastoid.',
         'The intercostal muscles lie in three layers: the external intercostal (outer layer), the internal intercostal (middle layer) and an inner layer of three muscles — subcostal, **innermost intercostal** and transversus thoracis.',
-        'Two small muscles of the external layer have migrated posteriorly onto the surface of erector spinae: the **serratus posterior** muscles. Each arises from four spinous processes (two in the thorax and two beyond it), inserts into four ribs and is supplied by anterior rami. Serratus posterior superior arises from the lowest two cervical and upper two thoracic spines (C6–T2) and inserts just lateral to the angles of ribs 2–5; the dorsal scapular nerve and vessels run on it, deep to the rhomboids. Serratus posterior inferior arises from the lower two thoracic and upper two lumbar spines (T11–L2) and inserts into the lowest four ribs.',
+        'Two small muscles of the external layer have migrated posteriorly onto the surface of erector spinae: the **serratus posterior** muscles. Each arises from four spinous processes (two in the thorax and two beyond it), inserts into four ribs and is supplied by anterior rami.',
+        'Serratus posterior superior arises from the lowest two cervical and upper two thoracic spines (C6–T2) and inserts just lateral to the angles of ribs 2–5; the dorsal scapular nerve and vessels run on it, deep to the rhomboids. Serratus posterior inferior arises from the lower two thoracic and upper two lumbar spines (T11–L2) and inserts into the lowest four ribs.',
         'The serratus posterior muscles are weak muscles of respiration: the superior elevates the upper ribs (inspiration) and the inferior depresses the lower ribs (expiration).',
       ],
       table: {

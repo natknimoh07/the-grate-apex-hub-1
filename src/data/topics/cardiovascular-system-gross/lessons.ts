@@ -750,7 +750,8 @@ const lesson6: Draft = {
       paragraphs: [
         'Capillaries are the narrowest blood vessels (7–10 µm; a red cell is 6–8 µm) and are the functional unit of the circulation, where nutrients and gases are exchanged between blood and tissues. Their wall is a single layer of endothelium — smooth muscle and connective tissue layers are absent.',
         'Flow through a capillary bed is regulated by pre-capillary sphincters. So the flow through an organ depends on these sphincters together with the resistance (constriction or dilatation) of the small muscular arteries and arterioles.',
-        'There are three types, distinguished by their endothelium. Continuous capillaries have closely joined endothelial cells and are found in muscle, lung, adipose tissue and the CNS (in the CNS they lack intercellular channels, which contributes to the **blood–brain barrier**). Fenestrated capillaries have pores and are found in the kidneys, intestines and endocrine glands. Discontinuous capillaries (sinusoids) have wide gaps between cells and are found in the liver, bone marrow, adrenal medulla and spleen.',
+        'There are three types, distinguished by their endothelium. Continuous capillaries have closely joined endothelial cells and are found in muscle, lung, adipose tissue and the CNS (in the CNS they lack intercellular channels, which contributes to the **blood–brain barrier**).',
+        'Fenestrated capillaries have pores and are found in the kidneys, intestines and endocrine glands. Discontinuous capillaries (sinusoids) have wide gaps between cells and are found in the liver, bone marrow, adrenal medulla and spleen.',
       ],
       table: {
         columns: ['Type', 'Endothelium', 'Found in'],

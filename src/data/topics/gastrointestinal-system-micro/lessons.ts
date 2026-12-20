@@ -438,7 +438,8 @@ const lesson5: Draft = {
       title: 'The large intestine and appendix',
       kind: 'structure',
       paragraphs: [
-        'The large intestine is the caecum, vermiform appendix, colon (ascending, transverse, descending, sigmoid), rectum and anal canal (slide 231). In the caecum and colon the outer longitudinal muscle is gathered into three bands, the **taeniae coli**, with only a very thin sheet between them; the rectum, anal canal and appendix have none. Bundles from the taeniae penetrate the circular layer irregularly, forming sacculations, the **haustra** coli. Small fatty projections of the serosa are the omental appendices (slides 235, 236, 247). The muscle produces segmentation and peristalsis (slide 235).',
+        'The large intestine is the caecum, vermiform appendix, colon (ascending, transverse, descending, sigmoid), rectum and anal canal (slide 231). In the caecum and colon the outer longitudinal muscle is gathered into three bands, the **taeniae coli**, with only a very thin sheet between them; the rectum, anal canal and appendix have none.',
+        'Bundles from the taeniae penetrate the circular layer irregularly, forming sacculations, the **haustra** coli. Small fatty projections of the serosa are the omental appendices (slides 235, 236, 247). The muscle produces segmentation and peristalsis (slide 235).',
         'Goblet cells are more numerous than in the small intestine; their mucus lubricates the increasingly solid contents. Absorptive and goblet cells turn over every 6 days, enteroendocrine cells up to every 4 weeks (slide 239). The submucosa is standard, and there may be an adventitia or serosa (slide 248).',
       ],
       table: {

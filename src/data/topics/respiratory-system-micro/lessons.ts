@@ -225,7 +225,8 @@ const lesson3: Draft = {
       title: 'Bronchioles',
       kind: 'structure',
       paragraphs: [
-        'Bronchioles have no cartilage and no glands but a thick layer of circular smooth muscle. Their epithelium is ciliated pseudostratified columnar in the larger ones, becoming simple ciliated columnar or simple cuboidal in the smallest terminal bronchioles. Goblet cells are present in the largest bronchioles but absent from terminal bronchioles, where club cells take their place; occasional brush and small granule cells occur (slides 23, 50). The wall has three layers: mucosa, muscularis and adventitia (slide 52).',
+        'Bronchioles have no cartilage and no glands but a thick layer of circular smooth muscle. Their epithelium is ciliated pseudostratified columnar in the larger ones, becoming simple ciliated columnar or simple cuboidal in the smallest terminal bronchioles.',
+        'Goblet cells are present in the largest bronchioles but absent from terminal bronchioles, where club cells take their place; occasional brush and small granule cells occur (slides 23, 50). The wall has three layers: mucosa, muscularis and adventitia (slide 52).',
         'Respiratory bronchioles have simple cuboidal epithelium and no glands (slide 25). They are like terminal bronchioles except for alveoli opening from their walls along their length, which is why they belong to the respiratory portion (slide 59).',
       ],
       sourceRefs: rm([23, 25, 50, 52, 59]),
@@ -303,7 +304,8 @@ const lesson4: Draft = {
       title: 'Alveolar macrophages',
       kind: 'definitions',
       paragraphs: [
-        'Alveolar macrophages lie in the interalveolar septa or in the alveoli; tens of millions of monocytes migrate into the lung each day. They remove debris and pathogens from the alveoli and interstitium. They are called dust cells because they eat dust and cigarette particles, and **heart failure cells** because in congestive heart failure they engulf blood that leaks into the alveoli. Apoptosis of septal macrophages contributes to emphysema (slide 65). In H&E sections the alveolar wall shows alveoli, capillaries, flat type I cells, large round type II cells and macrophages (slide 69).',
+        'Alveolar macrophages lie in the interalveolar septa or in the alveoli; tens of millions of monocytes migrate into the lung each day. They remove debris and pathogens from the alveoli and interstitium. They are called dust cells because they eat dust and cigarette particles, and **heart failure cells** because in congestive heart failure they engulf blood that leaks into the alveoli.',
+        'Apoptosis of septal macrophages contributes to emphysema (slide 65). In H&E sections the alveolar wall shows alveoli, capillaries, flat type I cells, large round type II cells and macrophages (slide 69).',
       ],
       terms: [{ term: 'Heart failure cells', meaning: 'Alveolar macrophages full of haemosiderin from blood that leaked into the alveoli in heart failure.' }],
       sourceRefs: rm([65, 69]),
