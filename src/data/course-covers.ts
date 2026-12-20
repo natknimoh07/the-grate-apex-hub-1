@@ -1,6 +1,6 @@
 // Cover pictures for the HB2 courses (owner, 2026-12-20: "new topic cards for anatomy, physiology and
-// biochemistry HB2"). The files are web-sized copies (longest side 720 px) of the pictures in
-// content/topic cards/, kept in public/images/course-covers/. `width` / `height` are the file's own
+// biochemistry HB2"). The files are web-sized copies of the pictures in
+// content/topic cards/ (Physiology at its full size, sharpened; Biochemistry enlarged 2x and sharpened), kept in public/images/course-covers/. `width` / `height` are the file's own
 // size: the card shows the whole picture (never cropped) and fills the rest of its frame with a
 // blurred copy of it.
 //
@@ -12,8 +12,8 @@ export type CourseCover = { src: string; width: number; height: number; alt: str
 
 export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
   'hb2-anatomy': { src: '/images/course-covers/hb2-anatomy.jpg', width: 1080, height: 1080, alt: 'Layers of the human body: lymph vessels, blood vessels and heart, brain and nerves, muscles and the skeleton' },
-  'hb2-physiology': { src: '/images/course-covers/hb2-physiology.jpg', width: 412, height: 720, alt: 'A doctor holding a stethoscope in front of a glowing heartbeat trace' },
-  'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry.jpg', width: 720, height: 480, alt: 'Laboratory glassware filled with coloured liquids' },
+  'hb2-physiology': { src: '/images/course-covers/hb2-physiology.jpg', width: 618, height: 1080, alt: 'A doctor holding a stethoscope in front of a glowing heartbeat trace' },
+  'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry.jpg', width: 1470, height: 980, alt: 'A laboratory bench with flasks of coloured liquid and shelves of bottles' },
 };
 
 export const courseCover = (courseId: string | null | undefined): CourseCover | null => (courseId ? COURSE_COVERS[courseId] ?? null : null);
