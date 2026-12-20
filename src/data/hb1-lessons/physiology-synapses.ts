@@ -189,6 +189,15 @@ export const physiologySynapses: Hb1Lesson = {
         ] },
       ],
     },
+    {
+      id: 'syn-more',
+      title: 'Electrical synapses and the EPSP',
+      kicker: 'What is false and what is true',
+      blocks: [
+        { k: 'p', x: '<mark><b>Electrical synapses</b> (gap junctions) conduct current <b>in both directions</b>, so they are bidirectional, not unidirectional; they are fast and have almost no delay.</mark>', lede: 1 },
+        { k: 'p', x: 'An <b>EPSP</b> is produced by increased conductance to <b>Na<sup>+</sup> and K<sup>+</sup> through the same channel</b>, with the <b>Na<sup>+</sup> effect predominating</b>, so the membrane depolarises a little.' },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -239,5 +248,7 @@ export const physiologySynapses: Hb1Lesson = {
     ['Denervation hypersensitivity develops about', '7–14 days after denervation', ['Within the first hour', 'After about 6–12 months', 'Only after the nerve has regrown'], 'Receptors proliferate and spread; degrading enzymes and uptake are lost.', 'Neuroeffector'],
     ['The junctional cleft at autonomic neuroeffector junctions is', '10–2000 nm wide, depending on the organ', ['Always exactly 20 nm wide', '2–3 nm wide, as at gap junctions', 'About 1 mm wide in every organ'], 'The width varies widely between organs; transmitter acts over a large area.', 'Neuroeffector'],
     ['Released noradrenaline is broken down by', 'MAO and COMT', ['Acetylcholinesterase', 'Butyrylcholinesterase', 'Phospholipase C'], 'VMAT loads it into vesicles; MAO and COMT degrade it.', 'Neuroeffector'],
+    ['Which statement about electrical synapses is false?', 'They are unidirectional', ['They conduct through gap junctions', 'They have almost no synaptic delay', 'They allow ions to pass directly'], 'They are bidirectional.', 'Synapses'],
+    ['An EPSP is typically produced by an increase in the conductance of which ions?', 'Na⁺ and K⁺, with the Na⁺ effect predominating', ['Cl⁻ and K⁺, with the Cl⁻ effect predominating', 'Ca²⁺ only, which then closes the channel', 'K⁺ only, which then hyperpolarises the cell'], 'Net depolarisation.', 'Synapses'],
   ],
 };

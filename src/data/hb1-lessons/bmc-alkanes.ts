@@ -176,6 +176,19 @@ export const bmcAlkanes: Hb1Lesson = {
         { k: 'ul', items: ['Beyond medicine, methane, propane and butane are the main parts of natural gas', 'Crude oil is refined into alkane fractions for fuels and lubricants', 'Burning alkanes releases CO<sub>2</sub>, a greenhouse gas — or carbon monoxide when combustion is incomplete.'] },
       ],
     },
+    {
+      id: 'alk-more',
+      title: 'Counting carbons and spotting isomers',
+      kicker: 'Two checks questions repeat',
+      blocks: [
+        { k: 'p', x: '<mark>To count carbons in a branched name, add the <b>parent chain</b> to the <b>branches</b>: 2,2,4-trimethylpentane has 5 + 3 = <b>8 carbons</b> (it is “isooctane”, the reference fuel for octane rating).</mark>', lede: 1 },
+        { k: 'ul', items: [
+          '<b>Constitutional isomers</b> share a formula but differ in how the atoms connect: <b>2-methylpentane and 2,3-dimethylbutane</b> are both C<sub>6</sub>H<sub>14</sub>.',
+          'Compounds with different carbon counts, such as pentane and hexane, are never isomers.',
+          'Styrene, mentioned in the aromatic lesson, is vinylbenzene (C<sub>6</sub>H<sub>5</sub>–CH=CH<sub>2</sub>), not an alkane.',
+        ] },
+      ],
+    },
   ],
   extras: {
     mnemonics: [
@@ -223,5 +236,8 @@ export const bmcAlkanes: Hb1Lesson = {
     ['Pyrolysis is', 'Breaking large molecules into smaller ones by heat without oxygen', ['Burning an alkane completely in excess oxygen', 'Adding a halogen across a double bond in light', 'Joining small alkenes into a long polymer chain'], 'Pyrolysis: thermal fragmentation in the absence of oxygen; cracking uses heat and a catalyst.', 'Reactions'],
     ['Halothane (CF₃–CHClBr) is used in medicine as', 'An inhaled anaesthetic', ['An oral antibiotic', 'A cough suppressant syrup', 'An antiepileptic drug'], 'Some haloalkanes are anaesthetics; halothane is an inhalation anaesthetic.', 'Alkanes in medicine'],
     ['Petrolatum and mineral oils are used in medicine as', 'Lubricants and emollients', ['Local anaesthetics', 'Antibiotics for skin infections', 'Sources of oxygen'], 'They lubricate medical devices and soften the skin in topical medicines.', 'Alkanes in medicine'],
+    ['How many carbon atoms are in 2,2,4-trimethylpentane?', 'Eight', ['Seven', 'Nine', 'Five'], 'Five in the chain plus three methyls.', 'Naming'],
+    ['Which is a pair of constitutional isomers?', '2-Methylpentane and 2,3-dimethylbutane', ['Pentane and hexane', 'Butane and 2-methylpentane', 'Ethane and 2,2-dimethylbutane'], 'Both are C₆H₁₄ with different connections.', 'Isomers'],
+    ['2,2,4-Trimethylpentane is commonly called', 'Isooctane', ['Neopentane', 'Isobutane', 'Cyclooctane'], 'The 100-point reference for octane rating.', 'Naming'],
   ],
 };

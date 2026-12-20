@@ -94,6 +94,14 @@ export const behaviouralMotivation: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'mot-more',
+      title: 'Arousal needs in everyday life',
+      kicker: 'Applying the arousal theory',
+      blocks: [
+        { k: 'p', x: '<mark>A person with a <b>very high need for arousal</b> is drawn to <b>risky, thrilling activities</b> such as car racing or diving, because ordinary life does not reach their optimum level.</mark> Someone with a low need prefers calm, familiar activities.', lede: 1 },
+      ],
+    },
   ]),
   quiz: [
     ['Motivation is best defined as the force that', 'Initiates, guides and maintains goal-oriented behaviour', ['Stores memories of past rewards', 'Relays sensory information to the cortex', 'Produces hormones in stressful situations'], 'Forces may be biological, social, emotional or cognitive.', 'Definition'],
@@ -125,5 +133,7 @@ export const behaviouralMotivation: Hb1Lesson = {
     ['Evolutionary theory explains motives in terms of', 'Reproductive success', ['External incentives', 'Drive reduction', 'The ideal self-concept'], 'Natural selection favours them.', 'Theories'],
     ['Stereotyped instinctive behaviours performed by all members of a species are', 'Fixed action patterns', ['Conditioned responses', 'Schemas', 'Social motives'], 'Evolutionary (instinct) theory.', 'Theories'],
     ['Tying bonuses to performance applies', 'Incentive theory', ['Drive theory', 'Arousal theory', 'Evolutionary theory'], 'External rewards.', 'Applications'],
+    ['According to arousal theory, a person with very high arousal needs might seek out', 'Risky, thrilling activities', ['Quiet routines that never change at all', 'Long periods of sleep during each day', 'Familiar tasks that carry no risk at all'], 'They seek to raise arousal to their optimum.', 'Arousal'],
+    ['Which is NOT one of the four sources of intrinsic motivation?', 'Compliance', ['Autonomy', 'Mastery', 'Purpose'], 'Compliance with others is extrinsic.', 'Intrinsic motivation'],
   ],
 };

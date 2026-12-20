@@ -176,6 +176,14 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'lox-more',
+      title: 'Peroxisomal β-oxidation',
+      kicker: 'A by-product to remember',
+      blocks: [
+        { k: 'p', x: '<mark><b>Peroxisomal β-oxidation</b> of very-long-chain fatty acids transfers electrons straight to O<sub>2</sub>, so it produces <b>hydrogen peroxide</b> (broken down by catalase) instead of making ATP via the electron transport chain.</mark>', lede: 1 },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -221,5 +229,6 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
     ['Diabetic ketoacidosis occurs mainly in', 'Untreated insulin-dependent diabetes', ['Well-fed healthy adults', 'Glycogen storage disease type V', 'Essential fructosuria (fructokinase)'], 'Fat oxidation rises and acetyl CoA floods into ketone bodies.', 'Ketone bodies'],
     ['Hyperosmolar non-ketotic coma is most typical of', 'Type 2 diabetes with very high glucose', ['Type 1 diabetes with high ketones', 'An insulin overdose with low glucose', 'Prolonged fasting in a healthy adult'], 'Dehydration alone causes unconsciousness.', 'Ketone bodies'],
     ['Severe hypoglycaemia in a diabetic is treated with', 'Glucagon', ['Insulin', 'Bicarbonate', 'Potassium'], 'Glucagon raises blood glucose.', 'Ketone bodies'],
+    ['Which fatty acid oxidation process produces hydrogen peroxide as a by-product?', 'Peroxisomal β-oxidation', ['Mitochondrial β-oxidation', 'α-Oxidation in the cytosol', 'ω-Oxidation in the matrix'], 'Catalase removes it.', 'Peroxisomes'],
   ],
 };

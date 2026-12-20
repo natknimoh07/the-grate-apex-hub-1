@@ -100,6 +100,18 @@ export const physiologyAns: Hb1Lesson = {
         { k: 'box', title: 'Check yourself', tone: 'recall', blocks: [{ k: 'p', x: '<mark>Sweating is a sympathetic response, yet atropine (a muscarinic blocker) stops it.</mark> Why? The sympathetic fibres to most sweat glands release <b>ACh</b> onto <b>muscarinic</b> receptors.' }] },
       ],
     },
+    {
+      id: 'ans-more',
+      title: 'Heart rate, receptors and rest-and-digest',
+      kicker: 'Quick checks',
+      blocks: [
+        { k: 'p', x: '<mark>Sympathetic activation releases <b>norepinephrine</b> onto the SA node (β<sub>1</sub> receptors) and speeds the heart; <b>parasympathetic</b> activation (acetylcholine, vagus) causes <b>bradycardia</b>.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          'The parasympathetic system is especially active during <b>digestion</b> and rest (“rest and digest”).',
+          'The two main classes of <b>adrenoceptors</b> are <b>alpha and beta</b>. <b>Norepinephrine</b> has a higher affinity for <b>alpha</b> receptors than epinephrine does; epinephrine is stronger at beta receptors.',
+        ] },
+      ],
+    },
   ],
   extras: {
     facts: [
@@ -135,5 +147,10 @@ export const physiologyAns: Hb1Lesson = {
     ['What does the adrenal medulla secrete?', 'Adrenaline (epinephrine)', ['Acetylcholine', 'Nitric oxide', 'Vasoactive intestinal peptide'], 'Slide 22.', 'Transmitters'],
     ['The receptors at parasympathetic effectors are', 'Muscarinic ACh receptors', ['Nicotinic ACh receptors', 'α-Adrenergic receptors only', 'β-Adrenergic receptors (β1 and β2)'], 'Slide 23.', 'Receptors'],
     ['Most sympathetic effectors have which receptors?', 'Adrenergic (α1, α2, β1, β2)', ['Muscarinic ACh receptors', 'Nicotinic ACh receptors', 'Opioid peptide receptors'], 'Slide 23.', 'Receptors'],
+    ['Which neurotransmitter is released during sympathetic activation of the SA node?', 'Norepinephrine', ['Acetylcholine', 'Dopamine', 'Serotonin'], 'Raises heart rate.', 'ANS'],
+    ['When the parasympathetic system is activated, there is', 'Bradycardia', ['Tachycardia', 'Bronchodilation', 'Pupil dilation'], 'Vagal slowing.', 'ANS'],
+    ['The parasympathetic system is especially active during', 'Digestion', ['Fight or flight', 'Heavy exercise', 'Fear'], 'Rest and digest.', 'ANS'],
+    ['The two main classes of adrenoceptors are', 'Alpha-adrenergic and beta-adrenergic', ['Muscarinic and nicotinic', 'Cholinergic and dopaminergic', 'Alpha-cholinergic and beta-cholinergic'], 'Muscarinic is cholinergic.', 'ANS'],
+    ['Norepinephrine generally has a higher affinity than epinephrine for which receptor type?', 'Alpha receptors', ['Beta-2 receptors', 'Muscarinic receptors', 'Nicotinic receptors'], 'Epinephrine favours beta.', 'ANS'],
   ],
 };

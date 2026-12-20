@@ -85,6 +85,32 @@ export const bmcCarboxylicAcids: Hb1Lesson = {
         { k: 'p', x: '<mark><b>Reduction:</b> LiAlH<sub>4</sub>, then H<sup>+</sup>, reduces RCOOH to a <b>primary alcohol</b>, RCH<sub>2</sub>OH (octanoic acid → 1-octanol).</mark>', lede: 1 },
       ],
     },
+    {
+      id: 'cxa-more',
+      title: 'Hydroxy and dicarboxylic acids, drugs, and reduction',
+      kicker: 'Families and facts to recognise',
+      blocks: [
+        { k: 'p', x: '<mark>Acids are classed by what else is on the chain: a <b>dicarboxylic acid</b> has two –COOH groups, a <b>hydroxy acid</b> has an –OH as well as the –COOH, and <b>unsubstituted monocarboxylic</b> acids have one –COOH and nothing else.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          '<b>Dicarboxylic:</b> oxalic (C<sub>2</sub>), malonic (C<sub>3</sub>), succinic (C<sub>4</sub>), glutaric (C<sub>5</sub>), adipic (C<sub>6</sub>) and fumaric acid (unsaturated C<sub>4</sub>); phthalic acid is a benzene ring with two adjacent –COOH groups.',
+          '<b>Hydroxy acids:</b> lactic acid (one –OH, one –COOH). Citric acid also has an –OH but three –COOH groups, so it is a hydroxy <i>tri</i>carboxylic acid.',
+          '<b>Unsubstituted monocarboxylic:</b> valeric (C<sub>5</sub>) and caproic (C<sub>6</sub>) acids.',
+          'A molecule with both –OH and –COOH is described as a <b>hydroxy acid</b>.',
+        ] },
+        { k: 'box', title: 'Check this', tone: 'red', blocks: [{ k: 'p', x: 'A bank question pairs citric acid with lactic acid as “both monohydroxy monocarboxylic acids”. Lactic acid is; citric acid has three carboxyl groups. Learn the structures, not that key.' }] },
+        { k: 'h', x: 'Naming and behaviour', l: 3 },
+        { k: 'ul', items: [
+          'Number from the carboxyl carbon, which is always C-1: CH<sub>3</sub>CH<sub>2</sub>CHClCOOH is <b>2-chlorobutanoic acid</b>.',
+          '<b>Solubility falls as the chain lengthens</b>: acetic acid is more soluble than hexanoic acid.',
+          'Among the 18-carbon acids, <b>stearic acid</b> (fully saturated) has the highest melting point, because its straight chains pack tightly; cis double bonds in oleic and linoleic acids kink the chain and disrupt packing.',
+          '<b>Carboxylate salts</b> such as sodium acetate dissolve in water but not in non-polar solvents. A carboxylic acid <b>effervesces with sodium bicarbonate</b>, releasing CO<sub>2</sub>, while an ordinary alcohol does not, because only the acid can protonate bicarbonate.',
+          '<b>Aspirin and ibuprofen</b> both keep a free –COOH group.',
+          'Heating phthalic acid gives <b>phthalic anhydride</b>, losing water. Polyesters such as <b>PET</b> are made from a dicarboxylic acid and a diol.',
+        ] },
+        { k: 'h', x: 'Reduction', l: 3 },
+        { k: 'p', x: 'To reduce a carboxylic acid all the way to a <b>primary alcohol</b>, use <b>LiAlH<sub>4</sub></b>, then aqueous acid workup. It is a very strong hydride donor; weaker hydride reagents are not strong enough.' },
+      ],
+    },
   ],
   extras: {
     facts: [
@@ -110,6 +136,18 @@ export const bmcCarboxylicAcids: Hb1Lesson = {
     ['Which substituted benzoic acid is the strongest acid?', 'p-Nitrobenzoic acid', ['p-Aminobenzoic acid', 'p-Methoxybenzoic acid', 'p-Toluic acid'], 'Slide 27: Ka 36.0 × 10⁻⁵.', 'Acidity'],
     ['Hot KMnO₄ oxidises toluene to', 'Benzoic acid', ['Benzyl alcohol', 'Benzaldehyde', 'Phenol'], 'Slide 23.', 'Synthesis'],
     ['LiAlH₄ followed by acid reduces a carboxylic acid to', 'A primary alcohol', ['A secondary alcohol', 'An aldehyde that stays put', 'An alkane'], 'Slide 28.', 'Reduction'],
+    ['Fumaric acid and succinic acid are both', 'Dicarboxylic acids', ['Monocarboxylic acids', 'Hydroxy acids', 'Amino acids'], 'Each has two –COOH groups.', 'Classes'],
+    ['Oxalic acid and glutaric acid are both', 'Dicarboxylic acids', ['Monohydroxy acids', 'Unsubstituted monocarboxylic acids', 'Fatty acids'], 'Two –COOH groups each.', 'Classes'],
+    ['Valeric acid and caproic acid are both', 'Unsubstituted monocarboxylic acids', ['Substituted dicarboxylic acids', 'Substituted hydroxy acids', 'Substituted amino acids'], 'One –COOH and no other group.', 'Classes'],
+    ['A polyfunctional acid with both –OH and –COOH is characterised as', 'A hydroxy acid', ['An amino acid', 'A keto acid', 'An acid anhydride'], 'Lactic acid is an example.', 'Classes'],
+    ['What is the name of CH₃CH₂CHClCOOH?', '2-Chlorobutanoic acid', ['3-Chlorobutanoic acid', '2-Chlorobutanal', '1-Chlorobutanoic acid'], 'The carboxyl carbon is C-1.', 'Naming'],
+    ['How does the water solubility of carboxylic acids change with chain length?', 'It decreases steadily as the chain gets longer', ['It increases steadily as the chain gets longer', 'It stays the same whatever the chain length', 'It rises to a maximum at ten carbons'], 'The non-polar chain grows.', 'Properties'],
+    ['Which 18-carbon acid has the highest melting point?', 'Stearic acid, because it is fully saturated and packs tightly', ['Oleic acid, because its cis bond adds attraction', 'Linoleic acid, because it has two double bonds', 'Linolenic acid, because it has three double bonds'], 'cis double bonds disrupt packing.', 'Properties'],
+    ['Why does a carboxylic acid effervesce with sodium bicarbonate but an alcohol does not?', 'The acid is acidic enough to protonate bicarbonate, releasing CO₂', ['The alcohol is acidic enough to protonate bicarbonate, releasing CO₂', 'The acid reacts with sodium to release hydrogen gas', 'The alcohol dissolves too well in water to react at all'], 'Only the acid donates H⁺ to HCO₃⁻.', 'Properties'],
+    ['Which reagent reduces a carboxylic acid all the way to a primary alcohol?', 'LiAlH₄, then aqueous acid workup', ['NaBH₄ in ethanol only', 'H₂ with a Lindlar catalyst', 'PCC under anhydrous conditions'], 'LiAlH₄ is a very strong hydride donor.', 'Reactions'],
+    ['Aspirin and ibuprofen both', 'Retain a free –COOH group in their structures', ['Contain an ester linkage but no –COOH group', 'Contain an amide linkage but no –COOH group', 'Are dicarboxylic acids with two –COOH groups'], 'Carboxylic acid drugs.', 'Drugs'],
+    ['Heating phthalic acid with an acid catalyst gives', 'Phthalic anhydride, with loss of water', ['Phthalic acid chloride, with loss of HCl', 'Benzoic acid, with loss of CO₂', 'Phthalamide, with loss of ammonia'], 'The two adjacent –COOH groups lose H₂O.', 'Reactions'],
+    ['Polyesters such as PET are made from', 'A dicarboxylic acid and a diol', ['A monocarboxylic acid and a monoalcohol', 'An amine and an acid chloride', 'Two molecules of an aldehyde'], 'Repeated ester links.', 'Uses'],
   ],
 };
 
@@ -172,6 +210,22 @@ export const bmcAcidDerivatives: Hb1Lesson = {
         { k: 'p', x: '<mark>The reliable route is <b>indirect</b>: make the <b>acid chloride</b>, then add ammonia or an amine.</mark> A base — <b>NaOH or pyridine</b> — is added to remove the HCl by-product. 3-Methylbutanoic acid → its acid chloride (PCl<sub>3</sub>) → the amide (NH<sub>3</sub>).' },
       ],
     },
+    {
+      id: 'acd-more',
+      title: 'Naming esters and making derivatives',
+      kicker: 'Worked names and reagents',
+      blocks: [
+        { k: 'p', x: '<mark>An <b>ester</b> is named as two words: the <b>alkyl group</b> of the alcohol, then the acid name with <b>-oate</b>. CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOCH<sub>3</sub> is <b>methyl butanoate</b>; “butanoate methyl” is an incorrect name.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          '<b>Methyl propanoate</b> (CH<sub>3</sub>CH<sub>2</sub>COOCH<sub>3</sub>) and <b>propyl methanoate</b> (HCOOCH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>) are constitutional isomers: both are C<sub>4</sub>H<sub>8</sub>O<sub>2</sub>.',
+          '<b>Benzyl benzoate</b> can be named phenylmethyl benzoate.',
+          '<b>Saponification</b> is the base-catalysed hydrolysis of an <b>ester</b>, giving a carboxylate salt and an alcohol.',
+          '<b>Acid chlorides</b> are made directly from a carboxylic acid with <b>thionyl chloride</b> (SOCl<sub>2</sub>), or with PCl<sub>3</sub> or PCl<sub>5</sub>.',
+          'Acid chlorides react with ammonia or amines to give <b>amides</b>; a base such as NaOH or pyridine is added to remove the HCl by-product.',
+          'A <b>primary amide</b> is hydrolysed back to the acid only with NaOH and heat, slowly, because the nitrogen lone pair is delocalised into the carbonyl: amides are the <b>least reactive</b> derivatives.',
+        ] },
+      ],
+    },
   ],
   extras: {
     facts: [
@@ -194,5 +248,13 @@ export const bmcAcidDerivatives: Hb1Lesson = {
     ['Why are amides usually made from acid chlorides rather than directly from acids and ammonia?', 'Ammonia and the acid just form an ammonium salt', ['Ammonia does not react with anything at all, even when heated', 'Amides decompose in the presence of acid', 'Acid chlorides are less reactive than acids'], 'Amide slides: “indirect” only.', 'Amides'],
     ['Why is NaOH or pyridine added when an acid chloride reacts with an amine?', 'To remove the HCl by-product', ['To act as the nucleophile instead', 'To turn the amide back into acid', 'To oxidise the amine first'], 'Amides from acid chlorides slide.', 'Amides'],
     ['Which shows the reactivity of acid derivatives correctly?', 'Acid chloride > anhydride > ester > amide', ['Amide > ester > anhydride > acid chloride', 'Ester > amide > acid chloride > anhydride', 'Anhydride > amide > acid chloride > ester'], 'Final slide.', 'Reactivity'],
+    ['What is the correct name for CH₃CH₂CH₂COOCH₃?', 'Methyl butanoate', ['Butyl methanoate', 'Methyl propanoate', 'Butanoic methyl ether'], 'Alkyl group of the alcohol, then the acid + -oate.', 'Ester names'],
+    ['Which is an incorrect name for an ester?', 'Butanoate methyl', ['Methyl butanoate', 'Ethyl acetate', 'Propyl methanoate'], 'The alkyl group is named first.', 'Ester names'],
+    ['Which pair of esters are constitutional isomers?', 'Methyl propanoate and propyl methanoate', ['Methyl acetate and ethyl acetate', 'Methyl butanoate and methyl propanoate', 'Ethyl formate and ethyl acetate'], 'Both are C₄H₈O₂.', 'Ester names'],
+    ['What is the IUPAC name of benzyl benzoate?', 'Phenylmethyl benzoate', ['Benzyl phenylcarboxylate', 'Benzoic benzyl ether', 'Methylphenyl benzoate'], 'Benzyl = phenylmethyl.', 'Ester names'],
+    ['Saponification is the base-catalysed hydrolysis of an', 'Ester, giving a carboxylate salt and an alcohol', ['Amide, giving a carboxylic acid and ammonia', 'Acid chloride, giving an anhydride and HCl', 'Ether, giving two alcohols and water'], 'Soap-making from fats.', 'Reactions'],
+    ['Which reagent makes an acid chloride directly from a carboxylic acid?', 'Thionyl chloride, SOCl₂', ['Sodium chloride, NaCl', 'Hydrochloric acid, HCl', 'Chlorine gas with light'], 'PCl₃ and PCl₅ also work.', 'Reactions'],
+    ['An acid chloride reacting with ammonia or an amine usually needs which extra reagent?', 'A base such as NaOH or pyridine, to remove the HCl by-product', ['A strong acid such as H₂SO₄, to protonate the amine', 'A metal catalyst such as Ni, to add hydrogen', 'An oxidising agent such as KMnO₄, to form the amide'], 'The acid by-product would otherwise protonate the amine.', 'Reactions'],
+    ['Why are amides the least reactive carboxylic acid derivatives?', 'The nitrogen lone pair is delocalised into the carbonyl group', ['The nitrogen atom is too small to leave the carbonyl carbon', 'The carbonyl carbon carries no partial positive charge', 'Amides have no C=O bond for a nucleophile to attack'], 'Resonance stabilises the amide.', 'Reactivity'],
   ],
 };

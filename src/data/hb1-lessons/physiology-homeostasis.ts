@@ -217,6 +217,18 @@ export const physiologyHomeostasis: Hb1Lesson = {
         ] },
       ],
     },
+    {
+      id: 'hom-more',
+      title: 'Positive feedback, receptors and G proteins',
+      kicker: 'Points that questions repeat',
+      blocks: [
+        { k: 'p', x: '<mark>Most hormones are controlled by <b>negative feedback</b>; the <b>LH surge</b> before ovulation is a <b>positive-feedback</b> exception (rising oestrogen drives more LH).</mark>', lede: 1 },
+        { k: 'ul', items: [
+          'The <b>special senses</b> are vision, hearing, balance, taste and smell. <b>Nociception</b> (pain) is a general somatic sense, not a special sense.',
+          '<b>G-protein cycle:</b> the activated receptor makes the G protein swap GDP for <b>GTP on its α subunit</b>, which then <b>dissociates into a free α subunit and a βγ pair</b>; each acts on its own targets until the α GTPase turns GTP back to GDP.',
+        ] },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -264,5 +276,8 @@ export const physiologyHomeostasis: Hb1Lesson = {
     ['IP₃ acts by', 'Releasing Ca²⁺ from the endoplasmic reticulum', ['Activating protein kinase C directly in the membrane', 'Converting ATP into cyclic AMP', 'Opening aquaporin water channels'], 'IP₃ diffuses to ER receptors; DAG with Ca²⁺ activates PKC.', 'Second messengers'],
     ['How many Ca²⁺ ions bind each calmodulin molecule?', 'Four', ['One', 'Two', 'Six'], 'Four Ca²⁺ per calmodulin; the complex triggers secretion, contraction and enzyme activation.', 'Second messengers'],
     ['Amplification in signal transduction means that', 'One messenger molecule can yield about a million products', ['Every receptor binds a million ligand molecules', 'The signal travels a million times faster', 'Each cell has a million different receptors'], 'Each stage multiplies the effect hundreds of times, so a small stimulus gives a large response.', 'Amplification'],
+    ['Which of these is NOT controlled by a negative feedback mechanism?', 'LH surge', ['Blood glucose level', 'Body temperature', 'Plasma osmolarity'], 'Positive feedback of oestrogen.', 'Feedback'],
+    ['Which of these does NOT belong to the special senses?', 'Nociception', ['Vision (sight)', 'Hearing (audition)', 'Taste (gustation)'], 'A general sense.', 'Senses'],
+    ['After GTP loads onto the α subunit, the G protein', 'Dissociates into a separate βγ dimer and α subunit', ['Binds a second receptor at the membrane surface', 'Is degraded at once by the proteasome', 'Closes the ion channel it was attached to'], 'Both parts signal.', 'G proteins'],
   ],
 };

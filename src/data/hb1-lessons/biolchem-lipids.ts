@@ -150,6 +150,18 @@ export const biolchemLipids: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'bcli-more',
+      title: 'Vitamin K forms and antioxidants',
+      kicker: 'Names to recognise',
+      blocks: [
+        { k: 'p', x: '<mark>Vitamin K occurs as <b>K<sub>1</sub> (phylloquinone)</b> from plants, <b>K<sub>2</sub> (menaquinones)</b> from bacteria and <b>K<sub>3</sub> (menadione)</b>, a synthetic form.</mark> “Phyllodione” is not a form of vitamin K.', lede: 1 },
+        { k: 'ul', items: [
+          '<b>Natural antioxidants</b> that delay rancidity: <b>ascorbic acid and tocopherols</b> (vitamin E).',
+          '<b>Synthetic antioxidants</b> used for the same purpose: <b>butylated hydroxyanisole (BHA) and butylated hydroxytoluene (BHT)</b>.',
+        ] },
+      ],
+    },
   ]),
   quiz: [
     ['Lipids are defined by', 'Low water solubility', ['High water solubility', 'Having a peptide bond', 'Containing nitrogen only'], 'Soluble in non-polar solvents.', 'Lipids'],
@@ -186,5 +198,8 @@ export const biolchemLipids: Hb1Lesson = {
     ['The iodine number measures', 'Degree of unsaturation', ['Free fatty acid content', 'Peroxide content', 'Average chain length'], 'Iodine adds to double bonds.', 'Analysis'],
     ['A high saponification number indicates', 'Shorter-chain fatty acids', ['Longer-chain fatty acids', 'Many C=C double bonds', 'Advanced rancidity'], 'More molecules per gram.', 'Analysis'],
     ['The acid number indicates the extent of', 'Rancidity', ['Unsaturation', 'Chain length', 'Sterol content'], 'Free fatty acids.', 'Analysis'],
+    ['Which is NOT a form of vitamin K?', 'Phyllodione', ['Phylloquinone', 'Menaquinone', 'Menadione'], 'K₁, K₂, K₃.', 'Vitamins'],
+    ['Which pair are natural antioxidants that delay rancidity?', 'Ascorbic acid and tocopherols', ['BHA and BHT', 'Menadione and menaquinone', 'Cholesterol and ergosterol'], 'Vitamins C and E.', 'Antioxidants'],
+    ['Which are named as synthetic antioxidants used to delay rancidity?', 'Butylated hydroxyanisole and butylated hydroxytoluene', ['Ascorbic acid and the natural tocopherols', 'Retinol and the beta-carotene plant pigments', 'Lecithin and the cephalin phospholipids'], 'BHA and BHT.', 'Antioxidants'],
   ],
 };

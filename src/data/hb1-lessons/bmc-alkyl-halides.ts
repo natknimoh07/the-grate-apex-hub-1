@@ -94,6 +94,29 @@ export const bmcAlkylHalides: Hb1Lesson = {
         { k: 'box', title: 'Substitution or elimination?', tone: 'formula', blocks: [{ k: 'p', x: 'A <b>stronger base</b> favours E2 over S<sub>N</sub>2: it plucks off a β-hydrogen before it can reach the α-carbon. A <b>bulky base</b> (tert-butoxide) struggles to reach the backside of the α-carbon, so it gives E2 easily and S<sub>N</sub>2 rarely.' }] },
       ],
     },
+    {
+      id: 'rxh-more',
+      title: 'Halogenated compounds in use, and bond trends',
+      kicker: 'Uses, properties and reasoning checks',
+      blocks: [
+        { k: 'p', x: '<mark>Alkyl and aryl halides are everywhere in medicine and industry: <b>chlorofluorocarbons</b> (Freons), <b>polyvinyl chloride</b>, <b>DDT</b> and <b>chloramphenicol</b>.</mark>', lede: 1 },
+        { k: 'table', head: ['Compound', 'What it is, and the point to remember'], rows: [
+          { c: ['<b>CFCs (Freons)</b>', 'Once the standard refrigerants and aerosol propellants; they have <b>fallen out of favour because they deplete the ozone layer</b>'] },
+          { c: ['<b>Vinyl chloride</b>, H<sub>2</sub>C=CHCl', 'The monomer that is polymerised into <b>polyvinyl chloride (PVC)</b>. Rigid PVC and soft, flexible PVC differ in the amount of <b>plasticiser</b> added'] },
+          { c: ['<b>DDT</b>', 'Formed from <b>chlorobenzene and chloral</b> in concentrated H<sub>2</sub>SO<sub>4</sub>. It is a <b>contact poison</b> that disorganises the insect nervous system; it persists in the environment, so its use is restricted'] },
+          { c: ['<b>Chloramphenicol</b>', 'A <b>broad-spectrum bacteriostatic antibiotic</b> that contains chlorine atoms'] },
+        ] },
+        { k: 'h', x: 'Trends in properties', l: 3 },
+        { k: 'ul', items: [
+          'Going <b>down the halogen group</b> (F, Cl, Br, I) the C–X <b>bond length increases and the bond strength decreases</b>, so iodides react fastest and fluorides slowest.',
+          'An alkyl halide boils higher than the alkane of the same carbon number because of its <b>greater molecular weight and polarity</b>.',
+          'Among isomeric alkyl halides, <b>boiling point falls as branching increases</b> (a more compact molecule has less surface contact).',
+          'RX is <b>denser</b> than RH, because the halogen atom is heavy.',
+          'The major way of making alkyl halides is to react an <b>alcohol with HX</b>.',
+          'For S<sub>N</sub>2, the rate law is <b>rate = k[R–X][Nu<sup>–</sup>]</b> (two species in the slow step) and the order of reactivity is 1° &gt; 2° &gt; 3° because bulky groups block the back-side attack. For S<sub>N</sub>1 the most reactive chloride is the tertiary one, <b>2-chloro-2-methylpropane</b>.',
+        ] },
+      ],
+    },
   ],
   extras: {
     facts: [
@@ -123,5 +146,15 @@ export const bmcAlkylHalides: Hb1Lesson = {
     ['Why does isopropyl bromide react faster than isobutyl bromide by SN1?', 'It forms a more stable secondary carbocation', ['It forms a less stable primary carbocation instead', 'It has a stronger carbon–bromine bond', 'It reacts by backside attack instead'], 'Slide 29.', 'SN1 and SN2'],
     ['Which conditions favour E1?', 'Higher temperatures and a stable carbocation', ['Low temperatures and a methyl halide', 'A strong, unhindered nucleophile', 'A primary halide with no heating'], 'Slide 44.', 'Elimination'],
     ['Why does potassium tert-butoxide give mainly elimination?', 'It is bulky, so it removes a β-hydrogen rather than attacking carbon', ['It is a weak base that cannot remove any protons from the substrate at all', 'It forms carbocations very easily', 'It is too small to reach the α-carbon'], 'Slide 45.', 'Elimination'],
+    ['Why have chlorofluorocarbon refrigerants such as Freons fallen out of favour?', 'They deplete the ozone layer', ['They are too flammable to store safely', 'They are too expensive to manufacture', 'They corrode the metal of refrigerators'], 'CFCs release chlorine atoms in the stratosphere.', 'Uses'],
+    ['Vinyl chloride, H₂C=CHCl, is chiefly used to make which polymer?', 'Polyvinyl chloride (PVC)', ['Polyethylene terephthalate (PET)', 'Polystyrene', 'Nylon'], 'PVC is poly(vinyl chloride).', 'Uses'],
+    ['What distinguishes rigid PVC from soft, flexible PVC?', 'The amount of plasticiser in the polymer', ['The type of halogen in the monomer', 'The length of the monomer’s carbon chain', 'Whether the polymer was made in light or in the dark'], 'More plasticiser makes PVC soft.', 'Uses'],
+    ['DDT is made by condensing which two reagents in concentrated H₂SO₄?', 'Chlorobenzene and chloral', ['Chloroform and benzaldehyde', 'Chlorobenzene and chloroform', 'Bromobenzene and chloral'], 'Dichlorodiphenyltrichloroethane.', 'Uses'],
+    ['How does DDT act as an insecticide?', 'As a contact poison that disorganises the insect nervous system', ['As a growth hormone that stops larvae maturing', 'As a gas that removes oxygen from the air', 'As a food additive that starves the insect'], 'It acts on contact.', 'Uses'],
+    ['Chloramphenicol is described in the lecture as', 'A broad-spectrum bacteriostatic antibiotic', ['A narrow-spectrum bactericidal antibiotic', 'An antiviral drug used against herpes', 'An antifungal drug used on the skin'], 'Bacteriostatic: stops bacteria multiplying.', 'Uses'],
+    ['Going down the halogen group, the C–X bond', 'Gets longer and weaker', ['Gets longer and stronger', 'Gets shorter and weaker', 'Gets shorter and stronger'], 'C–I is the longest and weakest, so iodides are the most reactive.', 'Properties'],
+    ['As branching increases in isomeric alkyl halides, the boiling point', 'Decreases', ['Increases', 'Stays exactly the same', 'Rises, then falls to zero'], 'A compact molecule has less surface contact.', 'Properties'],
+    ['Compared with RH, an alkyl halide RX is', 'More dense, since it carries a heavy halogen atom', ['Less dense, since it carries a light halogen atom', 'Equally dense, since both have the same carbon chain', 'Less dense, since halogens are gases at room temperature'], 'Halogens are heavy atoms.', 'Properties'],
+    ['Which alkyl chloride is the most reactive toward the SN1 mechanism?', '2-Chloro-2-methylpropane (tertiary)', ['1-Chlorobutane (primary)', '2-Chlorobutane (secondary)', 'Chloromethane (methyl)'], 'A tertiary carbocation is the most stable.', 'Mechanisms'],
   ],
 };

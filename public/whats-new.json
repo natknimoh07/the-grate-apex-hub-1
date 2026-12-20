@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-20-hb1-gap-fill",
+      "date": "2026-12-20",
+      "title": "HB1 lessons now cover past-question facts",
+      "points": [
+        "Chemistry, Biology, Anatomy, Physiology and more gained short sections for facts exams ask.",
+        "Each has new quiz questions in lesson practice."
+      ]
+    },
+    {
       "id": "2026-12-20-hb2-physiology-2026-papers",
       "date": "2026-12-20",
       "title": "New HB2 Physiology past and predicted papers",

@@ -125,6 +125,19 @@ export const biolchemEvolution: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'bcev-more',
+      title: 'Where organelles and galaxies came from',
+      kicker: 'Two points from the lecture',
+      blocks: [
+        { k: 'p', x: '<mark>According to <b>endosymbiotic theory</b>, <b>mitochondria</b> arose from an <b>engulfed aerobic bacterium</b> and <b>chloroplasts</b> from an <b>engulfed photosynthetic prokaryote</b>.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          'At “Time Begins” (about 10<sup>–43</sup> s) the cosmos undergoes a superfast <b>inflation</b>, expanding enormously, from far smaller than an atom to roughly the size of a grapefruit.',
+          'Later, <b>gravitational forces</b> pulled clouds of gas together to collapse into galaxies of billions of stars.',
+          'The lecture recommends the video “Origin of the Universe 101” by the National Geographic Channel.',
+        ] },
+      ],
+    },
   ]),
   quiz: [
     ['The three defining features of life in the lecture are self-sustenance, replication and', 'Mutation', ['Photosynthesis', 'Locomotion', 'Excretion'], 'Mutation allows selection.', 'Life'],
@@ -157,5 +170,9 @@ export const biolchemEvolution: Hb1Lesson = {
     ['A weakness of Fox’s proteinoid microspheres was', 'Their membranes leaked', ['They could not grow at all', 'They were made of gum arabic', 'They needed oxygen to form'], 'Coacervates used biological materials.', 'First cells'],
     ['The first reductant used in photosynthesis was probably', 'H₂S', ['H₂O', 'CO₂', 'O₂'], 'Later replaced by water.', 'Metabolism'],
     ['Using water in photosynthesis led to the evolution of', 'Aerobic respiration', ['Anaerobic glycolysis', 'Spontaneous generation', 'Chemical evolution'], 'O₂ was then used to oxidise food.', 'Metabolism'],
+    ['According to endosymbiotic theory, mitochondria most likely originated from', 'An engulfed aerobic bacterium', ['An engulfed photosynthetic prokaryote', 'A budding of the nuclear envelope', 'A virus that entered the cell'], 'Chloroplasts came from photosynthetic ones.', 'Origins'],
+    ['According to endosymbiotic theory, chloroplasts most likely originated from', 'An engulfed photosynthetic prokaryote', ['An engulfed aerobic bacterium', 'A folding of the cell membrane', 'A fungal spore'], 'Cyanobacterium-like.', 'Origins'],
+    ['What pulled clouds of gas together to collapse into galaxies?', 'Gravitational forces', ['Magnetic forces', 'Nuclear fission', 'Electrostatic repulsion'], 'Gravity.', 'Origin of the universe'],
+    ['At the very first instant, what is the cosmos doing?', 'Undergoing a superfast inflation, expanding enormously', ['Slowly cooling down into the very first atoms', 'Collapsing back down into a single point again', 'Forming whole galaxies and billions of stars'], 'Inflation.', 'Origin of the universe'],
   ],
 };

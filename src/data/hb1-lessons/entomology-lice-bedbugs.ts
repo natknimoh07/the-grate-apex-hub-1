@@ -129,6 +129,19 @@ export const entomologyLiceBedbugs: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'elib-more',
+      title: 'Bed bug habits and names',
+      kicker: 'Small facts that are asked',
+      blocks: [
+        { k: 'p', x: '<mark>Bed bugs are <b>obligate haematophagous</b> (blood is their only food) and <b>dorsoventrally flattened</b>, which lets them hide in crevices.</mark> They defecate on bedding rather than on clothes because they <b>do not tarry on clothing</b>: they feed on the sleeper and return to their hiding places.', lede: 1 },
+        { k: 'ul', items: [
+          'Old nicknames include <b>mahogany flat</b>, <b>red coat</b>, <b>chinch</b>, <b>wall louse</b> and <b>crimson rambler</b>; “mechanised dandruff” is not one of them.',
+          'Control: besides structure proofing and insecticides, <b>impregnated bed nets</b> are listed as an additional control measure.',
+          'The body louse is wingless as an <b>evolutionary adaptation to its ectoparasitic lifestyle</b>: it never needs to fly between hosts.',
+        ] },
+      ],
+    },
   ],
   quiz: [
     ['How many kinds of lice infest humans?', 'Three', ['One', 'Two', 'Seven'], 'Head, body and pubic lice.', 'Lice'],
@@ -163,5 +176,10 @@ export const entomologyLiceBedbugs: Hb1Lesson = {
     ['Head lice and their eggs on clothing are killed by 5 minutes at temperatures above', '53.5 °C', ['30 °C', '40 °C', '100 °C only'], 'Hot wash and hot dry.', 'Treatment'],
     ['Lindane shampoo for lice is reserved as a last resort because it is', 'Toxic to the nervous system', ['Unable to kill louse eggs', 'Too expensive to buy anywhere', 'Only effective on body lice'], 'Not for infants, pregnancy or seizures.', 'Treatment'],
     ['Spraying a room with insecticide against head lice is', 'Useless', ['The first-line treatment', 'Needed every week', 'Better than shampoo'], 'Lice live on the person.', 'Treatment'],
+    ['How is the bed bug’s feeding habit best classified?', 'Obligate haematophagous', ['Facultative haematophagous', 'Strictly herbivorous', 'Detritus feeding'], 'Blood only.', 'Bed bugs'],
+    ['Why do bed bugs usually defecate on bedding rather than on clothing?', 'They do not tarry on clothes', ['They cannot climb on cotton fibres', 'Clothing is too warm for them to rest on', 'They feed only on clothing at night'], 'They return to hiding after feeding.', 'Bed bugs'],
+    ['Which is NOT a nickname for bed bugs mentioned in the lecture?', 'Mechanised dandruff', ['Mahogany flat', 'Wall louse', 'Red coat'], 'A joke label, not a name.', 'Bed bugs'],
+    ['Why is the body louse wingless?', 'An evolutionary adaptation to its ectoparasitic lifestyle', ['Its wings are removed by grooming each day', 'It has lost wings through insecticide use', 'It never had a winged ancestor'], 'It lives permanently on the host.', 'Lice'],
+    ['Which is listed as an additional bed bug control measure besides structure proofing and insecticides?', 'Impregnated bed nets', ['Releasing predator beetles indoors', 'Draining nearby stagnant water', 'Spraying crops with herbicide'], 'Nets add a barrier.', 'Bed bugs'],
   ],
 };

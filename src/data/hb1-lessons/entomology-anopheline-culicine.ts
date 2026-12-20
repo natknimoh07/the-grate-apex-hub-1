@@ -145,6 +145,14 @@ export const entomologyAnophelineCulicine: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'eanc-more',
+      title: 'Members of the Anopheles gambiae complex',
+      kicker: 'Same name, different habits',
+      blocks: [
+        { k: 'p', x: '<mark>The <b><i>Anopheles gambiae</i> complex</b> is a group of look-alike species that differ in habitat and host: <b><i>An. gambiae</i> s.s.</b> feeds mainly on people in fresh water habitats, <b><i>An. arabiensis</i></b> feeds on <b>both humans and animals</b> and copes with drier areas, and <b><i>An. melas</i></b> and <b><i>An. merus</i></b> breed in <b>brackish water</b> along the coast.</mark>', lede: 1 },
+      ],
+    },
   ]),
   quiz: [
     ['Anopheles eggs are distinguished by their', 'Lateral air-filled floats', ['Arrangement in rafts', 'Sticky rosettes under leaves', 'Mosaic black pattern'], 'Laid singly on water.', 'Anopheles'],
@@ -179,5 +187,7 @@ export const entomologyAnophelineCulicine: Hb1Lesson = {
     ['Passage of virus from an infected female mosquito to her eggs is', 'Transovarial transmission', ['Transstadial transmission', 'Mechanical transmission', 'Cyclodevelopmental transmission'], 'Transstadial: from stage to stage.', 'Yellow fever'],
     ['“Break-bone fever” is', 'Dengue', ['Yellow fever', 'Chikungunya', 'Japanese encephalitis'], 'Severe joint and muscle pain.', 'Arboviruses'],
     ['Japanese encephalitis involves which animal reservoirs?', 'Birds and pigs', ['Monkeys only', 'Rodents only', 'Cattle and goats'], 'About 68 000 cases a year in Asia.', 'Arboviruses'],
+    ['Which member of the An. gambiae complex feeds on both humans and animals?', 'An. arabiensis', ['An. gambiae s.s.', 'An. melas', 'An. funestus'], 'Opportunistic feeder.', 'Gambiae complex'],
+    ['Which Anopheles species is found in coastal zones and breeds in brackish water?', 'Anopheles melas', ['Anopheles arabiensis', 'Anopheles funestus', 'Anopheles gambiae s.s.'], 'West African coast.', 'Gambiae complex'],
   ],
 };

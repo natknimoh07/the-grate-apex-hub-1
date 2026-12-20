@@ -135,6 +135,19 @@ export const biolchemCarbohydrates: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'bcca-more',
+      title: 'Sugar classes, acids and the bacterial wall',
+      kicker: 'Facts that questions repeat',
+      blocks: [
+        { k: 'p', x: '<mark><b>Fructose</b> is a <b>polyhydroxyketone</b> (a ketose); glucose is a polyhydroxyaldehyde (an aldose).</mark>', lede: 1 },
+        { k: 'ul', items: [
+          'Oxidising glucose at <b>carbon-1 only</b> gives gluconic acid, at <b>carbon-6 only</b> glucuronic acid, and at <b>both ends</b> <b>D-glucaric (saccharic) acid</b>.',
+          '<b>Peptidoglycan</b>, the protective bacterial wall, is built of alternating <b>N-acetylglucosamine and N-acetylmuramic acid</b> units, cross-linked by short peptides.',
+          'Carbohydrates can act as <b>cell markers</b> because of the <b>diversity</b> of the molecules and their <b>location</b> on the cell surface.',
+        ] },
+      ],
+    },
   ]),
   quiz: [
     ['One gram of carbohydrate gives about', '4 kcal', ['9 kcal', '7 kcal', '1 kcal'], 'Fat gives about 9.', 'Diet'],
@@ -170,5 +183,9 @@ export const biolchemCarbohydrates: Hb1Lesson = {
     ['In Benedict’s test, copper(II) is reduced to', 'Copper(I)', ['Copper metal', 'Copper(III)', 'Copper sulphate'], 'Brick-red Cu₂O.', 'Tests'],
     ['The chelating agent in Fehling’s solution B is', 'Sodium potassium tartrate', ['Trisodium citrate', 'Anhydrous sodium carbonate', 'Copper(II) acetate'], 'Benedict uses citrate.', 'Tests'],
     ['Barfoed’s test detects', 'Monosaccharides', ['Disaccharides only', 'Polysaccharides', 'Proteins'], 'Copper acetate, fast reaction.', 'Tests'],
+    ['Fructose is a', 'Polyhydroxyketone', ['Polyhydroxyaldehyde', 'Polyhydroxy acid', 'Polyhydroxy amine'], 'A ketose.', 'Monosaccharides'],
+    ['Oxidation of D-glucose at both carbon-1 and carbon-6 gives', 'D-Glucaric acid', ['Gluconic acid', 'Glucuronic acid', 'Glucitol'], 'Saccharic acid.', 'Sugar acids'],
+    ['Which unit builds peptidoglycan together with N-acetylglucosamine?', 'N-Acetylmuramic acid', ['Sialic acid', 'Glucuronic acid', 'Galactosamine'], 'Alternating units.', 'Polysaccharides'],
+    ['Carbohydrates can distinguish one cell from another because of', 'The diversity of the molecules and their location on the surface', ['Their uniform structure across all cell types', 'Their location inside the cell nucleus only', 'Their ability to catalyse reactions at the membrane'], 'Cell recognition.', 'Functions'],
   ],
 };

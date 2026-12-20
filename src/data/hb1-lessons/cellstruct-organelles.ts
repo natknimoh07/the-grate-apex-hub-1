@@ -117,6 +117,20 @@ export const cellstructOrganelles: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'csor-more',
+      title: 'Vacuoles, lysosomes, the rough ER and origins',
+      kicker: 'Short facts that are asked',
+      blocks: [
+        { k: 'p', x: '<mark>A <b>vacuole</b> is a sac-like, membrane-bound structure that stores water (and nutrients and wastes) in the cell.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          '<b>Lysosome</b> vesicles take part in <b>apoptosis</b> as well as in digestion.',
+          'The <b>rough endoplasmic reticulum</b> has ribosomes attached and is a site of protein synthesis; the <b>outer membrane of the nuclear envelope is continuous with it</b>.',
+          'Each <b>centriole</b> is built from <b>nine triplets</b> of microtubules arranged in a ring (“9 clusters of 3”).',
+          'By endosymbiotic theory, mitochondria came from an <b>engulfed aerobic bacterium</b>.',
+        ] },
+      ],
+    },
   ]),
   quiz: [
     ['Microbodies are bounded by', 'A single membrane', ['A double membrane', 'No membrane', 'A cell wall'], 'Unlike mitochondria.', 'Microbodies'],
@@ -152,5 +166,10 @@ export const cellstructOrganelles: Hb1Lesson = {
     ['A microtubule-assembly blocker used in chemotherapy is', 'Vincristine', ['Taxol', 'Catalase', 'Colcemid oil'], 'Also colchicine, nocodazole.', 'Medicine'],
     ['Mallory bodies in alcoholic cirrhosis are made of', 'Keratin filaments', ['Actin filaments', 'Tangles of tau', 'Lipid droplets'], 'Intermediate filaments.', 'Medicine'],
     ['The cytosol is about what percentage water?', '75–90%', ['25–40%', '50–55%', '95–99%'], 'It is 55% of cell volume.', 'Cytosol'],
+    ['Which is a sac-like structure that stores water in the cell?', 'Vacuole', ['Lysosome', 'Ribosome', 'Golgi stack'], 'Large in plant cells.', 'Organelles'],
+    ['Lysosome vesicles actively participate in', 'Apoptosis', ['Protein synthesis', 'Photosynthesis', 'Lipid oxidation'], 'Programmed cell death.', 'Organelles'],
+    ['The outer membrane of the nuclear envelope is continuous with', 'The rough endoplasmic reticulum', ['The Golgi apparatus', 'The plasma membrane', 'The mitochondrial matrix'], 'Shared lumen.', 'Organelles'],
+    ['Which has ribosomes attached and is a site of protein synthesis?', 'Rough endoplasmic reticulum', ['Smooth endoplasmic reticulum', 'Lysosome', 'Peroxisome'], 'Rough = ribosome-studded.', 'Organelles'],
+    ['Each centriole in a centrosome is built from how many microtubule triplets arranged in a ring?', 'Nine', ['Three', 'Six', 'Twelve'], '9 clusters of 3.', 'Organelles'],
   ],
 };

@@ -166,6 +166,14 @@ export const physiologyCardiacMuscle: Hb1Lesson = {
         ] },
       ],
     },
+    {
+      id: 'cdm-more',
+      title: 'Cardiac muscle is not driven by nerves',
+      kicker: 'A common false statement',
+      blocks: [
+        { k: 'p', x: '<mark>Cardiac muscle is <b>myogenic</b>: the heartbeat starts in the SA node, not in a nerve, so it is <b>not neurally stimulated</b>; autonomic nerves only speed or slow it.</mark>', lede: 1 },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -206,5 +214,6 @@ export const physiologyCardiacMuscle: Hb1Lesson = {
     ['In cardiac muscle, maximum developed tension occurs', 'When stretched beyond the resting length', ['At exactly the resting length', 'At lengths shorter than resting', 'Only during tetanic stimulation'], 'Skeletal muscle peaks at resting length; the heart peaks beyond it.', 'Mechanics'],
     ['Preload changes active tension by altering cross-linkages and', 'The sensitivity of troponin C to Ca²⁺', ['The number of nuclei in each cell', 'The speed of the funny current', 'The resting potential of the SA node'], 'Stretch increases both overlap-related cross-bridges and troponin C’s Ca²⁺ sensitivity.', 'Mechanics'],
     ['The Frank–Starling principle states that stroke volume rises when', 'End-diastolic volume increases', ['Heart rate increases', 'Afterload increases', 'End-systolic volume increases'], 'More filling stretches the fibres, so they contract more forcefully.', 'Frank–Starling'],
+    ['Which statement about cardiac muscle is false?', 'They are neurally stimulated', ['They contain intercalated discs', 'They have gap junctions between cells', 'They are striated'], 'The beat is myogenic.', 'Cardiac muscle'],
   ],
 };

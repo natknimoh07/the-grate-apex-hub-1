@@ -140,6 +140,23 @@ export const biolchemEnzymes: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'bcen-more',
+      title: 'Isoenzymes, cofactors and vitamins',
+      kicker: 'Names that questions test',
+      blocks: [
+        { k: 'p', x: '<mark><b>Isoenzymes</b> (isozymes) catalyse the same reaction but differ in structure: mammalian <b>lactate dehydrogenase</b> exists as five tetrameric isoenzymes (A<sub>4</sub>, A<sub>3</sub>B, A<sub>2</sub>B<sub>2</sub>, AB<sub>3</sub>, B<sub>4</sub>).</mark>', lede: 1 },
+        { k: 'ul', items: [
+          '<b>Flavoproteins</b> need <b>flavin</b> (FAD or FMN, made from riboflavin) for the activity of their oxidoreductases.',
+          '<b>Transaminases</b> need <b>pyridoxal phosphate</b>, the active form of vitamin B<sub>6</sub>. The B<sub>6</sub> forms are pyridoxine, pyridoxal and pyridoxamine; “pyridoxone” does not exist.',
+          '<b>Folic acid</b> is built from a pteridine ring, <b>p-aminobenzoic acid</b> and <b>glutamate</b>; aspartate is not part of it.',
+          '<b>Carboxypeptidases C and Y</b> can remove any C-terminal residue, unlike carboxypeptidases A and B, which prefer particular ones.',
+          '<b>Turnover number:</b> carbonic anhydrase and catalase are among the fastest enzymes; at the other end, <b>lysozyme</b> takes about <b>2 seconds</b> to cleave a single substrate bond.',
+          'Phosphorylating glucose to glucose-6-phosphate with <b>hexokinase</b> <b>traps glucose in the cell</b>, since the charged product cannot cross the membrane, so further catabolism can proceed.',
+          'Pancreatic <b>proenzymes</b> (zymogens) include trypsinogen, chymotrypsinogen, procarboxypeptidase and <b>proelastase</b>.',
+        ] },
+      ],
+    },
   ]),
   quiz: [
     ['Glucose is stable on the shelf yet releases a lot of energy when oxidised; this shows it is', 'Favourable but kinetically slow', ['Thermodynamically unfavourable', 'Kinetically fast but endergonic', 'Unable ever to react with oxygen'], 'Enzymes supply the speed.', 'Introduction'],
@@ -176,5 +193,13 @@ export const biolchemEnzymes: Hb1Lesson = {
     ['Allosteric regulators bind at', 'A separate regulatory site', ['The active site only', 'The substrate itself', 'The gene for the enzyme'], 'Instant response.', 'Control'],
     ['Activation of a zymogen by proteolysis is', 'Irreversible', ['Reversible', 'Allosteric', 'Instantaneous and repeatable'], 'E.g. proinsulin → insulin.', 'Control'],
     ['Lactate dehydrogenase exists as how many isozymes?', 'Five', ['Two', 'Four', 'Seven'], 'Tetramers of A and B.', 'Control'],
+    ['Mammalian lactate dehydrogenase exists as five tetrameric forms. These are called', 'Isoenzymes', ['Proenzymes', 'Apoenzymes', 'Holoenzymes'], 'Same reaction, different subunit mixes.', 'Enzyme forms'],
+    ['Flavoproteins require which substance for oxidoreductase activity?', 'Flavin', ['Biotin', 'Pyridoxal phosphate', 'Thiamine pyrophosphate'], 'FAD or FMN.', 'Cofactors'],
+    ['Which is most critical for the function of transaminases?', 'Pyridoxal phosphate', ['Flavin adenine dinucleotide', 'Thiamine pyrophosphate', 'Biotin'], 'From vitamin B₆.', 'Cofactors'],
+    ['Which is NOT a form of vitamin B₆?', 'Pyridoxone', ['Pyridoxine', 'Pyridoxal', 'Pyridoxamine'], 'The three forms.', 'Cofactors'],
+    ['Which is NOT a component of folic acid?', 'Aspartate', ['Pteridine', 'p-Aminobenzoic acid', 'Glutamate'], 'Pteridine + PABA + glutamate.', 'Cofactors'],
+    ['Carboxypeptidases C and Y can act on any C-terminal residue.', 'True', ['False, they act only on aromatic residues', 'False, they act only on basic residues', 'False, they act only on the N-terminus'], 'Unlike A and B.', 'Enzyme specificity'],
+    ['How long does lysozyme take to cleave a single substrate bond?', 'About 2 seconds', ['About 2 microseconds', 'About 2 milliseconds', 'About 2 hours'], 'It is a slow enzyme.', 'Kinetics'],
+    ['What is the purpose of phosphorylating glucose to glucose-6-phosphate with hexokinase?', 'It traps glucose in the cell so further catabolism can proceed', ['It lets glucose leave the cell through transporters', 'It converts glucose directly into glycogen stored', 'It turns glucose into fructose for faster use'], 'Charged product cannot exit.', 'Kinetics'],
   ],
 };

@@ -129,6 +129,22 @@ export const behaviouralLearning: Hb1Lesson = {
         { k: 'ul', items: ['The behaviour may only be suppressed and come back', 'Nothing better replaces it', 'The “punishment” may lose its force or even prove rewarding', 'It can stir fear, anger and frustration that lead to rebellion.'] },
       ],
     },
+    {
+      id: 'lrn-more',
+      title: 'Worked examples: what the scenario is testing',
+      kicker: 'Applying conditioning to everyday cases',
+      blocks: [
+        { k: 'p', x: '<mark>To strengthen the link between the CS and the CR in classical conditioning, the <b>CS must precede the US</b>: the bell comes just before the food, so it can predict it.</mark> Pavlov’s surprise was that his dogs began to <b>salivate before the meat powder was placed in the mouth</b>, at the sight of the food bowl or the assistant.', lede: 1 },
+        { k: 'table', head: ['Scenario', 'What it shows'], rows: [
+          { c: ['A child’s tantrum in the shop is followed by a toy', '<b>Positive reinforcement</b> of the tantrum: you are <b>encouraging more tantrums</b>'] },
+          { c: ['A puppy whines to be let in', 'To <b>extinguish</b> it, <b>ignore the crying</b> and let the puppy in only when it is quiet'] },
+          { c: ['A teacher praises a restless child every time she sits quietly', 'Praise on every occasion is <b>continuous reinforcement</b>. To make the behaviour last, move to an <b>intermittent</b> schedule rather than stopping'] },
+          { c: ['Stickers, five of which buy a prize; poker chips for patients', 'A <b>token economy</b>: tokens are exchanged for rewards'] },
+          { c: ['A student studies hard to avoid failing', 'Avoiding an aversive outcome is <b>negative reinforcement</b>, not punishment'] },
+        ] },
+        { k: 'p', x: '<b>Punishment</b> is the addition of an aversive event (<b>positive punishment</b>) or the removal of something pleasant (<b>negative punishment</b>) that <b>reduces</b> a behaviour; a <b>punisher</b> is any consequence that reduces the occurrence of the behaviour.' },
+      ],
+    },
   ],
   extras: {
     facts: [
@@ -174,5 +190,12 @@ export const behaviouralLearning: Hb1Lesson = {
     ['Guiding behaviour by reinforcing successive approximations is', 'Shaping', ['Extinction', 'Generalisation', 'Habituation'], 'Slide 57: e.g. teaching a dog to sit.', 'Operant conditioning'],
     ['Which is a drawback of punishment named in the lecture?', 'It does not replace the behaviour with a better one', ['It always removes the behaviour for good', 'It strengthens the punished behaviour', 'It works only on animals, not people'], 'Slide 62: punishment has mixed effects.', 'Punishment'],
     ['Farmers feed wolves poisoned mutton; later the smell of sheep makes them flee. The conditioned stimulus is', 'The smell of sheep', ['The poison in the mutton', 'The dizziness and nausea', 'Running away from sheep'], 'Poison is the US, nausea the UR, fleeing the CR.', 'Classical conditioning'],
+    ['To strengthen the connection between the CS and the CR, the CS must', 'Precede the US', ['Follow the US closely', 'Be presented only after the CR', 'Be removed before the US'], 'The CS must predict the US.', 'Classical conditioning'],
+    ['What unusual event occurred in Pavlov’s laboratory?', 'Dogs salivated before the meat powder was placed in their mouths', ['Dogs refused to salivate when meat powder was placed in their mouths', 'Dogs stopped eating when a bell was rung before feeding', 'Dogs barked whenever the laboratory assistant left the room'], 'Conditioning by association.', 'Classical conditioning'],
+    ['If you buy a toy for a niece’s tantrum in a store, you are', 'Encouraging more tantrums', ['Extinguishing the tantrum behaviour', 'Punishing the tantrum behaviour', 'Teaching a new useful behaviour'], 'Positive reinforcement of the tantrum.', 'Operant conditioning'],
+    ['To extinguish a puppy’s crying to be let in, you should', 'Ignore the crying, letting the puppy in when it is quiet', ['Let the puppy in the moment it cries', 'Scold the puppy each time that it cries', 'Let the puppy in only after it cries for an hour'], 'Remove the reinforcement; reinforce quiet.', 'Operant conditioning'],
+    ['Using poker chips to reinforce mental patients for healthy behaviour is an example of using', 'Tokens, in a token economy', ['Punishment, in a time-out programme', 'Extinction, in an ignoring programme', 'Aversive conditioning'], 'Tokens are exchanged for rewards.', 'Operant conditioning'],
+    ['Which best describes punishment?', 'The addition of an aversive event that reduces behaviour', ['The removal of an aversive event that increases behaviour', 'The addition of a pleasant event that increases behaviour', 'The absence of any consequence after the behaviour'], 'Negative reinforcement removes an aversive event instead.', 'Operant conditioning'],
+    ['A punisher can be', 'Any consequence that reduces the occurrence of a behaviour', ['Any consequence that raises the occurrence of a behaviour', 'Only a physical blow delivered after a behaviour', 'Only the removal of a reward that was promised'], 'Defined by its effect.', 'Operant conditioning'],
   ],
 };

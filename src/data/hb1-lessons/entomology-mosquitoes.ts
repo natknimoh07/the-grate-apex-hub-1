@@ -130,6 +130,20 @@ export const entomologyMosquitoes: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'emos-more',
+      title: 'Genera, mating and WHOPES classes',
+      kicker: 'Facts questions repeat',
+      blocks: [
+        { k: 'p', x: '<mark>Mosquito mating itself lasts only <b>a few seconds</b>, and begins with <b>harmonic convergence</b>: the wingbeat tones of male and female synchronise, producing <b>phantom tones</b> (distortion products) that the male’s antennae can detect.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          'The major genera are <b><i>Anopheles</i>, <i>Culex</i>, <i>Aedes</i></b> and <i>Mansonia</i>. <b>Stegomyia</b> is a <b>subgenus</b> of <i>Aedes</i>, not a major genus.',
+          'The four <b>WHOPES</b>-recommended classes are <b>pyrethroids, organochlorines, organophosphates and carbamates</b>. <b>Neonicotinoids</b> are not among them, and glyphosate is a weedkiller, not a mosquito insecticide.',
+          'The classical malaria <b>cold, hot and sweating stages</b> follow the <b>synchronous rupture</b> of infected red blood cells.',
+          'During the <b>gonotrophic cycle</b> the blood-fed female seeks a suitable resting place to digest the meal and mature her eggs, then a suitable habitat to lay them.',
+        ] },
+      ],
+    },
   ],
   quiz: [
     ['Mosquitoes belong to the order', 'Diptera', ['Hemiptera', 'Siphonaptera', 'Hymenoptera'], 'Two-winged flies.', 'Classification'],
@@ -159,5 +173,12 @@ export const entomologyMosquitoes: Hb1Lesson = {
     ['Bendiocarb and propoxur are', 'Carbamates', ['Pyrethroids', 'Organochlorines', 'Mineral oils'], 'Used for IRS.', 'Insecticides'],
     ['Kerosene kills larvae by', 'Entering the tracheae and stopping respiration', ['Acting as a stomach poison when eaten', 'Blocking acetylcholinesterase in nerves', 'Mimicking the juvenile hormone'], 'Mineral insecticides.', 'Insecticides'],
     ['An insecticide that acts when eaten is a', 'Stomach poison', ['Contact insecticide', 'Fumigant', 'Repellent'], 'E.g. Paris green.', 'Insecticides'],
+    ['Roughly how long does mosquito mating itself last?', 'Only a few seconds', ['About thirty minutes', 'Several hours', 'A whole night'], 'It is brief, in flight.', 'Mating'],
+    ['Harmonic convergence in mosquito mating refers to', 'Synchronisation of male and female wingbeat frequencies', ['Male mosquitoes swarming around a marker', 'The female feeding before she mates', 'Both sexes feeding from the same host'], 'Their tones match.', 'Mating'],
+    ['The distortion products made by combined male and female flight tones are', 'Phantom tones', ['Harmonic bands', 'Johnston tones', 'Pheromone traces'], 'Detected by the antennae.', 'Mating'],
+    ['Which is NOT a major mosquito genus listed in the lecture?', 'Stegomyia', ['Anopheles', 'Culex', 'Aedes'], 'Stegomyia is a subgenus of Aedes.', 'Classification'],
+    ['WHOPES-recommended insecticides include all of these EXCEPT', 'Glyphosate', ['Pyrethroids', 'Carbamates', 'Organophosphates'], 'Glyphosate is a herbicide.', 'Control'],
+    ['Which is NOT one of the four insecticide classes WHOPES recommends?', 'Neonicotinoids', ['Organochlorines', 'Pyrethroids', 'Carbamates'], 'The four are pyrethroids, organochlorines, organophosphates and carbamates.', 'Control'],
+    ['The cold, hot and sweating stages of malaria correspond to', 'Synchronous rupture of infected red blood cells', ['Continuous slow release of parasites over days', 'The mosquito’s bite on the skin', 'Development of the parasite inside the mosquito'], 'Paroxysms.', 'Malaria'],
   ],
 };

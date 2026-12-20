@@ -386,6 +386,18 @@ export const physiologyBodyFluids: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'bfl-more',
+      title: 'Reference values to remember',
+      kicker: 'Numbers that questions ask for',
+      blocks: [
+        { k: 'p', x: '<mark>The <b>transcellular fluid</b> compartment (CSF, synovial, pleural, peritoneal, intraocular and digestive fluids) is small: roughly <b>0.5 to 2 litres</b>.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          'The reference interval of <b>plasma osmolarity</b> is about <b>280–295 mOsm/L</b> (often quoted as 280–285 or ~290); the body defends it tightly through ADH and thirst.',
+          'Iron: a <b>menstruating woman loses considerably more iron</b> each day than an adult man, because of the extra menstrual blood loss, so her requirement is higher.',
+        ] },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -444,5 +456,8 @@ export const physiologyBodyFluids: Hb1Lesson = {
     ['A red cell placed in a hypotonic solution will', 'Swell and may burst', ['Shrink and crenate', 'Keep its normal shape', 'Lose all its potassium only'], 'Water moves into the cell, toward the higher solute concentration.', 'Osmosis'],
     ['Water crosses cell membranes rapidly through', 'Aquaporins', ['Caveolae', 'Gap junctions', 'The Na⁺–K⁺ pump'], 'Aquaporins are transmembrane proteins with water channels.', 'Osmosis'],
     ['The amount of fluid filtered is NOT proportional to', 'The number of solute particles', ['The pressure difference', 'The surface area of the membrane', 'The permeability of the membrane'], 'Filtration depends on pressure difference, surface area and permeability; particle number drives osmosis.', 'Filtration'],
+    ['Approximately how large is the transcellular fluid compartment?', '0.5 to 2 litres', ['5 to 8 litres', '12 to 15 litres', '25 to 28 litres'], 'Small and specialised.', 'Body fluids'],
+    ['The reference interval of plasma osmolarity is', '280–285 mOsm/L', ['180–185 mOsm/L', '380–385 mOsm/L', '480–485 mOsm/L'], 'Roughly 280–295 mOsm/L.', 'Body fluids'],
+    ['A menstruating woman and an adult man are compared for average daily iron loss. Which is correct?', 'The woman loses considerably more, because of menstrual loss', ['The man loses considerably more, because of larger body size', 'Both lose the same, since iron is not excreted', 'The woman loses less, since she absorbs more iron'], 'Menstruation.', 'Iron'],
   ],
 };

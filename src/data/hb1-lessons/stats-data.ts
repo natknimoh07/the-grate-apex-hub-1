@@ -111,6 +111,21 @@ export const statsData: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'stdc-more',
+      title: 'Census, study designs and honest analysis',
+      kicker: 'Definitions that questions repeat',
+      blocks: [
+        { k: 'p', x: '<mark>Collecting data from <b>every</b> member of a population is a <b>census</b>; collecting it from part of the population is a sample survey.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          'A <b>cross-sectional study</b> collects data at a <b>single point in time</b> from many different subjects.',
+          'In a <b>double-blind</b> study neither the subject nor the researcher knows who receives which treatment, which protects against bias.',
+          '<b>Ambiguous wording</b> in a survey mainly affects <b>validity</b>: the question may not measure what it was meant to measure.',
+          'Ethical analysis of statistical results requires them to be <b>transparent</b>: methods, assumptions and limits are stated openly.',
+          '<b>Hypothesis</b> is not one of the six IVPPSS terms (individual, variable, population, parameter, sample, statistic).',
+        ] },
+      ],
+    },
   ],
   quiz: [
     ['Data are best described as', 'Recorded observations or measurements', ['Conclusions drawn from a finished study', 'The instruments used to measure things', 'Only the numbers stored on a computer'], 'Raw material of statistics.', 'Sources'],
@@ -138,5 +153,11 @@ export const statsData: Hb1Lesson = {
     ['Collection, editing, storage and organisation is stage', '8, data handling', ['6, available resources', '5, required data', '9, interpretation'], 'Stage 8.', 'Stages'],
     ['How many ethical considerations are listed?', 'Six', ['Four', 'Five', 'Nine'], 'Consent to language.', 'Ethics'],
     ['Keeping patients’ identities out of published results is', 'Confidentiality and privacy', ['Seeking informed consent', 'Avoiding bias in analysis', 'Using appropriate language'], 'Protect identity.', 'Ethics'],
+    ['Collecting data from every single member of a population is called a', 'Census', ['Sample survey', 'Pilot study', 'Cohort study'], 'The whole population.', 'Data collection'],
+    ['Data collected at a single point in time from many different subjects describes', 'A cross-sectional study', ['A longitudinal study', 'A case-control study', 'A randomised trial'], 'A snapshot.', 'Study design'],
+    ['A study in which neither the subject nor the researcher knows the treatment assignment is', 'Double-blind', ['Single-blind', 'Open-label', 'Observational'], 'Protects against bias.', 'Study design'],
+    ['In survey design, ambiguous wording mainly affects', 'Validity', ['Sample size', 'Response rate', 'Population size'], 'The question may measure the wrong thing.', 'Surveys'],
+    ['Ethical analysis of statistical results requires the results to be', 'Transparent', ['Secret until published', 'Always significant', 'Adjusted to fit the hypothesis'], 'Open about methods.', 'Ethics'],
+    ['Which is NOT one of the six IVPPSS terms?', 'Hypothesis', ['Parameter', 'Statistic', 'Variable'], 'The six are individual, variable, population, parameter, sample and statistic.', 'IVPPSS'],
   ],
 };

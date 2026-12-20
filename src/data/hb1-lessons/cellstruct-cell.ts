@@ -90,6 +90,15 @@ export const cellstructCell: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'csce-more',
+      title: 'Size limits and what counts as life',
+      kicker: 'Two reasoning checks',
+      blocks: [
+        { k: 'p', x: '<mark>When a cube-shaped cell’s side doubles from 1 cm to 2 cm, its <b>surface area quadruples</b> (6 → 24 cm²) but its <b>volume grows eightfold</b> (1 → 8 cm³), so the surface-area-to-volume ratio <b>decreases</b>, limiting how efficiently the cell can exchange materials.</mark> This is why cells stay small.', lede: 1 },
+        { k: 'p', x: 'A single bacterium, though unicellular, is fully alive because it shows <b>all the major properties of life</b>. A nucleus is <b>not</b> one of them: bacteria have none.' },
+      ],
+    },
   ]),
   quiz: [
     ['The smallest unit able to carry out all functions of life is the', 'Cell', ['Organelle', 'Molecule', 'Tissue'], 'Basic structural and functional unit.', 'Cell'],
@@ -119,5 +128,8 @@ export const cellstructCell: Hb1Lesson = {
     ['Animals, plants and fungi are made of', 'Eukaryotic cells', ['Prokaryotic cells', 'Archaeal cells', 'Acellular units'], 'They have nuclei.', 'Comparison'],
     ['A feature shared by prokaryotes and eukaryotes is', 'DNA as genetic material', ['A nuclear envelope', 'Histone-bound DNA', 'Membrane-bound organelles'], 'Plus membrane and ribosomes.', 'Comparison'],
     ['The clearest single difference between the two cell types is the', 'Presence of a nucleus', ['Presence of DNA', 'Presence of ribosomes', 'Presence of a membrane'], 'Membrane-bound nucleus.', 'Comparison'],
+    ['As a cube-shaped cell’s side length doubles from 1 cm to 2 cm, its surface area', 'Quadruples', ['Doubles', 'Increases eightfold', 'Stays the same'], '6 cm² → 24 cm².', 'Cell size'],
+    ['As a cell increases in size, its surface-area-to-volume ratio', 'Decreases, limiting exchange efficiency', ['Increases, improving exchange efficiency', 'Stays constant whatever the size', 'Increases until the nucleus divides'], 'Volume grows faster.', 'Cell size'],
+    ['All of these define life EXCEPT', 'Possession of a nucleus', ['Metabolism', 'Reproduction', 'Response to stimuli'], 'Bacteria are alive without one.', 'Life'],
   ],
 };

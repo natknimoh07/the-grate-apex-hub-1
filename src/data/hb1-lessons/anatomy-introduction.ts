@@ -394,6 +394,19 @@ export const anatomyIntroduction: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'anaint-more',
+      title: 'Abdominopelvic regions and surgical openings',
+      kicker: 'Terms that questions use',
+      blocks: [
+        { k: 'p', x: '<mark>Two horizontal and two vertical planes divide the abdominopelvic cavity into <b>nine regions</b>: right hypochondriac, epigastric and left hypochondriac (top); right lumbar, <b>umbilical</b> and left lumbar (middle); right iliac (inguinal), <b>hypogastric (pubic)</b> and left iliac (bottom).</mark> The region directly beneath the umbilical region is therefore the <b>hypogastric</b> region.', lede: 1 },
+        { k: 'ul', items: [
+          'A surgical opening is named from the body part plus <b>-otomy</b>: a <b>thoracotomy</b> opens the chest wall (for example to reach the heart in emergency surgery), a laparotomy opens the abdomen, a craniotomy the skull.',
+          'A <b>ganglion</b> is a cluster of nerve-cell bodies <b>outside</b> the central nervous system; the same kind of cluster inside it is a nucleus.',
+          '<b>Andreas Vesalius</b>, a 16th-century anatomist, corrected many long-standing errors in the texts (largely Galen’s) by insisting on dissection.',
+        ] },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -456,5 +469,9 @@ export const anatomyIntroduction: Hb1Lesson = {
     ['On an AP chest film compared with a PA film the heart looks', 'Larger', ['Smaller', 'Unchanged', 'Displaced left'], 'The heart is further from the film.', 'Imaging'],
     ['MRI should not be used in a patient with', 'A cardiac pacemaker', ['A plaster of Paris cast', 'A urinary catheter', 'An allergy to iodine dye'], 'Metal and battery devices.', 'Imaging'],
     ['To see which brain areas are most active while studying, the best test is', 'PET scan', ['Plain X-ray', 'CT scan', 'Ultrasound'], 'CT shows structure, not activity.', 'Imaging'],
+    ['Which abdominopelvic region lies directly beneath the umbilical region?', 'Hypogastric', ['Epigastric', 'Hypochondriac', 'Lumbar'], 'The pubic region.', 'Regions'],
+    ['A doctor opens the chest wall to reach the heart in emergency surgery. This procedure is a', 'Thoracotomy', ['Laparotomy', 'Craniotomy', 'Tracheostomy'], 'Thorax + -otomy.', 'Terms'],
+    ['A cluster of nerve-cell bodies found outside the central nervous system is a', 'Ganglion', ['Nucleus', 'Tract', 'Nerve'], 'Inside the CNS it is a nucleus.', 'Terms'],
+    ['A 16th-century anatomist corrected many errors in anatomical texts by insisting on dissection. Who was he?', 'Andreas Vesalius', ['Galen of Pergamon', 'Hippocrates of Kos', 'William Harvey'], 'De humani corporis fabrica, 1543.', 'History'],
   ],
 };

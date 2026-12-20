@@ -105,6 +105,14 @@ export const biochemistryPpp: Hb1Lesson = {
         { k: 'box', title: 'G6PD deficiency in pregnancy (2026 deck)', tone: 'life', blocks: [{ k: 'p', x: 'Cells with little reduced glutathione cannot clear peroxides (2 GSH + H<sub>2</sub>O<sub>2</sub> → GSSG + 2 H<sub>2</sub>O), so red cells haemolyse. In pregnancy the deficiency raises the risk of <b>anaemia</b>, <b>spontaneous abortion</b>, <b>low birth-weight</b> babies and <b>neonatal jaundice</b>.' }] },
       ],
     },
+    {
+      id: 'ppp-more',
+      title: 'What lowers reduced glutathione',
+      kicker: 'Causes and non-causes',
+      blocks: [
+        { k: 'p', x: '<mark>Reduced glutathione (GSH) falls when <b>NADPH is short</b> (G6PD deficiency), when <b>oxidative stress</b> or oxidant drugs use it up, and in malnutrition or liver disease; <b>regular moderate exercise</b> is not a cause.</mark>', lede: 1 },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -145,5 +153,6 @@ export const biochemistryPpp: Hb1Lesson = {
     ['Dark, tea-coloured urine in G6PD deficiency is due to', 'Haemoglobin from burst red cells', ['Excess bilirubin from the liver', 'Fructose spilling into urine', 'Myoglobin from damaged muscle'], 'Jaundice, pallor and tiredness also occur.', 'G6PD deficiency'],
     ['The main management of G6PD deficiency is', 'Avoiding oxidative stressors', ['Lifelong insulin injections', 'A strict fructose-free diet', 'Daily aspirin for life'], 'Plus folic acid, iron, oxygen and transfusion if needed.', 'G6PD deficiency'],
     ['A pregnancy outcome linked to G6PD deficiency is', 'Low birth-weight infants', ['Unusually large (macrosomic) babies', 'Gestational diabetes mellitus', 'Neural tube defects in the fetus'], 'Also anaemia, miscarriage and neonatal jaundice.', 'G6PD'],
+    ['Which is NOT listed among the causes of reduced glutathione levels?', 'Regular moderate exercise', ['G6PD enzyme deficiency', 'Oxidative stress on cells', 'Malnutrition and liver disease'], 'Moderate exercise is protective.', 'Glutathione'],
   ],
 };

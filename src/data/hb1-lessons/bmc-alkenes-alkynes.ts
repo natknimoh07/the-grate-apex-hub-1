@@ -77,6 +77,34 @@ export const bmcAlkenes: Hb1Lesson = {
         { k: 'p', x: 'Double and single bonds that alternate are <b>conjugated</b>, and conjugation brings <b>extra stability</b> — in chains (1,3-butadiene) and in rings (1,3-cyclohexadiene). Three conjugated double bonds in a six-membered ring is <b>benzene</b>, which reacts with Br<sub>2</sub> only with a catalyst, and then by <b>substitution, not addition</b> — see the Aromatic Compounds lesson.' },
       ],
     },
+    {
+      id: 'ken-more',
+      title: 'Which alkenes have cis/trans forms, and more reactions',
+      kicker: 'Rules that questions test',
+      blocks: [
+        { k: 'p', x: '<mark>An alkene has <b>cis/trans isomers</b> only when <b>each</b> of the two double-bond carbons carries <b>two different groups</b>.</mark> 2-Hexene (CH<sub>3</sub>–CH=CH–CH<sub>2</sub>CH<sub>2</sub>CH<sub>3</sub>) qualifies; 1-hexene does not, because its terminal =CH<sub>2</sub> has two identical hydrogens.', lede: 1 },
+        { k: 'ul', items: [
+          '<b>2-Pentene and 2-butene</b> are both capable of cis/trans isomerism.',
+          '<b>Rings</b> give cis/trans isomers too, because a ring cannot rotate: a ring needs <b>two substituents on two different ring carbons</b>. 1,2-Dichlorocyclopropane, 1,2-dichlorocyclobutane, 1-bromo-2-chlorocyclopentane and 3,4-dimethylcyclobutene are capable; chlorocyclobutane and 3-methylcyclobutene have one substituent, so they are not.',
+        ] },
+        { k: 'h', x: 'Can cis turn into trans?', l: 3 },
+        { k: 'p', x: 'Yes, but only if the π bond is loosened for a moment: by <b>heat</b>, by <b>ultraviolet light</b>, or with a <b>catalyst</b> (an acid, a free radical or a metal surface). <b>Ozonolysis</b> is not such a mechanism: it cuts the C=C permanently into carbonyl compounds.' },
+        { k: 'h', x: 'Cleaving the double bond', l: 3 },
+        { k: 'table', head: ['Reagent', 'What happens to C=C'], rows: [
+          { c: ['Cold, dilute KMnO<sub>4</sub>', 'Only the π bond reacts: a <b>1,2-diol</b> (a glycol) forms'] },
+          { c: ['Hot, concentrated KMnO<sub>4</sub>', 'The double bond is <b>cleaved completely</b>: ketones and carboxylic acids (a =CH<sub>2</sub> end becomes CO<sub>2</sub>)'] },
+          { c: ['O<sub>3</sub>, then Zn/H<sub>2</sub>O (ozonolysis)', 'Cleaved to <b>aldehydes and ketones</b>'] },
+        ] },
+        { k: 'h', x: 'Other points to know', l: 3 },
+        { k: 'ul', items: [
+          '<b>Markovnikov:</b> HBr adds to propene to give mainly <b>2-bromopropane</b>; 1-bromopropane is the minor product. With peroxides present the radical route reverses the orientation.',
+          '<b>Why alkenes act as nucleophiles:</b> the π electrons are exposed above and below the plane and held loosely, so electrophiles such as H<sup>+</sup> or Br<sub>2</sub> can pull on them.',
+          'The same π electrons are why alkenes dissolve a little better in water than alkanes do: they can interact weakly with water’s δ+ hydrogens.',
+          '<b>Conjugated</b> double bonds alternate with single bonds (CH<sub>2</sub>=CH–CH=CH–CH<sub>3</sub>). A conjugated <b>diene</b> plus an alkene, the <b>dienophile</b>, forms a six-membered ring in one step: the <b>Diels–Alder reaction</b>, a cycloaddition.',
+          '<b>Making an alkene by E2:</b> a bulky base such as potassium tert-butoxide removes the most accessible hydrogen, so 2-bromo-3-methylhexane gives mainly the less substituted 3-methyl-1-hexene.',
+        ] },
+      ],
+    },
   ],
   extras: {
     facts: [
@@ -103,6 +131,16 @@ export const bmcAlkenes: Hb1Lesson = {
     ['Cold, dilute KMnO₄ in base oxidises an alkene to', 'A 1,2-diol (glycol)', ['A carboxylic acid', 'An alkyne', 'An alkyl halide'], 'Hot KMnO₄ instead cleaves it to aldehydes, ketones and acids.', 'Oxidation'],
     ['Why can an alkene have cis and trans isomers but an alkane cannot?', 'The C=C bond cannot rotate', ['The C=C bond rotates very freely', 'Alkenes have no hydrogens', 'Alkanes contain a ring'], 'Lecture, cis/trans isomerism.', 'Isomers'],
     ['CH₂=CH– is called the', 'Vinyl group', ['Allyl group', 'Methylene group', 'Phenyl group'], 'Lecture: trivial names of alkenyl groups.', 'Naming'],
+    ['Which of the following can exist as cis and trans isomers?', '2-Hexene', ['1-Hexene', '2-Methyl-2-butene', 'Propene'], 'Each double-bond carbon of 2-hexene has two different groups.', 'cis/trans'],
+    ['Which is NOT a way for cis and trans alkenes to interconvert?', 'Ozonolysis followed by de-ozonolysis', ['Heating the alkene to a high temperature', 'Shining ultraviolet light on the alkene', 'Adding a catalyst such as a trace of acid'], 'Ozonolysis permanently cleaves the C=C.', 'cis/trans'],
+    ['Which pair is best described as ‘one but not the other capable of cis/trans isomerism’: 3-methylcyclobutene and 3,4-dimethylcyclobutene?', '3,4-Dimethylcyclobutene only', ['3-Methylcyclobutene only', 'Both of them', 'Neither of them'], 'Two substituents on two ring carbons are needed.', 'cis/trans'],
+    ['Chlorocyclobutane and 1,2-dichlorocyclopropane are best characterised as', 'One but not the other capable of cis/trans isomerism', ['Both capable of cis/trans isomerism', 'Neither capable of cis/trans isomerism', 'Both capable of geometric isomerism only when heated'], 'Only the dichloro ring has two substituents.', 'cis/trans'],
+    ['What is the minor product when propene reacts with HBr?', '1-Bromopropane', ['2-Bromopropane', '1,2-Dibromopropane', '2-Bromopropene'], 'Markovnikov: 2-bromopropane is the major product.', 'Addition'],
+    ['Hot, concentrated KMnO₄ with an alkene gives', 'Complete cleavage of the C=C into carbonyl compounds', ['A 1,2-diol with the carbon skeleton unbroken', 'An alkyl halide with the double bond kept', 'Only the cis isomer of the starting alkene'], 'Cold, dilute KMnO₄ stops at the diol.', 'Oxidation'],
+    ['Why do alkenes behave as nucleophiles toward H⁺ and Br₂?', 'Their π electrons are exposed and loosely held', ['Their carbons carry a full positive charge', 'Their σ bonds are weaker than those of alkanes', 'They contain lone pairs on both carbons'], 'The π cloud lies above and below the plane.', 'Reactivity'],
+    ['A conjugated diene plus a dienophile in a cycloaddition describes the', 'Diels–Alder reaction', ['Friedel–Crafts reaction', 'Markovnikov addition', 'Fischer esterification'], 'It builds a six-membered ring in one step.', 'Reactions'],
+    ['In CH₂=CH–CH=CH–CH₃ the double bonds are called conjugated because', 'They alternate with single bonds', ['They sit on the same carbon atom', 'They are separated by two sp³ carbons', 'They form a ring of six carbons'], 'Conjugation means a p orbital on each atom in the run.', 'Reactions'],
+    ['Which alkyl bromide gives 3-methyl-1-hexene as the major product with potassium tert-butoxide?', '2-Bromo-3-methylhexane', ['3-Bromo-3-methylhexane', '1-Bromo-3-methylhexane', '2-Bromo-2-methylhexane'], 'A bulky base removes the more accessible hydrogen (Hofmann product).', 'Elimination'],
   ],
 };
 
@@ -177,6 +215,22 @@ export const bmcAlkynes: Hb1Lesson = {
         { k: 'p', x: 'Few alkynes occur in nature: <b>capillin</b> (fungicidal), <b>ichthyothereol</b> (a convulsant used on Amazonian poison arrows), and the <b>enediynes</b> — nine- or ten-membered rings with two triple bonds separated by a double bond — with powerful antibiotic and anticancer activity (e.g. esperamicin); some are in clinical trials. <mark>Alkyne-containing drugs are synthetic.</mark>', lede: 1 },
       ],
     },
+    {
+      id: 'yne-more',
+      title: 'Alkyne drugs and more reactions',
+      kicker: 'What the lecture and past papers add',
+      blocks: [
+        { k: 'p', x: '<mark>Two <b>synthetic alkyne drugs</b> are named in the lecture: <b>pargyline</b>, an antihypertensive and monoamine oxidase inhibitor, and <b>mestranol</b>, an oestrogen used as a component of <b>oral contraceptives</b>.</mark> A natural alkyne, <b>ichthyothereol</b>, was used in the Amazon as a convulsant on poisoned arrowheads.', lede: 1 },
+        { k: 'ul', items: [
+          '<b>The triple bond:</b> one σ bond plus <b>two π bonds</b>, built from the two <b>unhybridised p orbitals</b> on each sp carbon.',
+          '<b>Terminal</b> alkyne: the triple bond is at the very end of the chain (R–C≡C–H). <b>Internal</b>: it is in the middle. Only a terminal alkyne has the acidic H, so only it gives a precipitate with AgNO<sub>3</sub> (Tollens-type test) and reacts with sodium metal (the alkyne acts as an acid).',
+          '<b>Full hydrogenation</b> (2 equivalents of H<sub>2</sub> over Ni, Pt or Pd) gives the fully saturated <b>alkane</b>.',
+          '<b>Two equivalents of Br<sub>2</sub></b> add twice: a dibromoalkene first, then a tetrabromoalkane. <b>Two equivalents of HCl</b> on propyne (Markovnikov each time) give <b>2,2-dichloropropane</b>, a geminal dihalide.',
+          '<b>Oxidative cleavage</b> of an internal alkyne with hot KMnO<sub>4</sub> (or O<sub>3</sub>, then workup) gives <b>two carboxylic acids</b>, one from each side of the triple bond.',
+          '<b>Alkylating an acetylide</b> (R–C≡C<sup>–</sup> Na<sup>+</sup> + R′X) is an <b>S<sub>N</sub>2</b> reaction, so R′X must be a methyl or primary halide.',
+        ] },
+      ],
+    },
   ],
   extras: {
     facts: [
@@ -201,5 +255,13 @@ export const bmcAlkynes: Hb1Lesson = {
     ['Hydration of 1-butyne (H₂O, H₂SO₄, HgO) gives', '2-Butanone, through an enol', ['1-Butanol, directly', 'Butanoic acid, through an epoxide', 'trans-2-Butene, by reduction'], 'Keto–enol tautomerism, Markovnikov orientation (lecture).', 'Reactions'],
     ['Why must a metal acetylide be coupled with a primary or methyl halide?', 'With tertiary halides E2 elimination wins instead of SN2', ['Primary halides are the only ones that dissolve in liquid ammonia', 'Tertiary halides add across the triple bond', 'Methyl halides make the acetylide more acidic'], 'Lecture, synthesis of alkynes.', 'Synthesis'],
     ['Enediynes found in nature are of interest because they are', 'Powerful antibiotic and anticancer agents', ['Common food flavourings and sweeteners', 'Plant growth hormones from fruit', 'Anaesthetic gases used in surgery'], 'Lecture: alkynes in nature.', 'Alkynes in nature'],
+    ['Which synthetic alkyne drug is used as an antihypertensive?', 'Pargyline', ['Ichthyothereol', 'Mestranol', 'Chloramphenicol'], 'Pargyline is an alkyne-containing monoamine oxidase inhibitor.', 'Alkyne drugs'],
+    ['Mestranol, an alkyne drug named in the lecture, is used as', 'A component of oral contraceptives', ['An antibiotic against bacterial infections', 'An anaesthetic given by inhalation', 'An antihypertensive that inhibits MAO'], 'It is a synthetic oestrogen.', 'Alkyne drugs'],
+    ['How many π bonds are in a C≡C triple bond, and where do their electrons come from?', 'Two, from the two unhybridised p orbitals on each carbon', ['Three, from the three sp hybrid orbitals on each carbon atom of the bond', 'One, from the single p orbital on each carbon', 'Two, from the 2s orbitals on each carbon'], 'Each sp carbon keeps two p orbitals.', 'Triple bond'],
+    ['Full catalytic hydrogenation of an alkyne (2 equivalents of H₂, Ni, Pt or Pd) gives', 'The fully saturated alkane', ['The cis alkene only', 'The trans alkene only', 'A geminal dihalide'], 'An ordinary catalyst does not stop at the alkene.', 'Reactions'],
+    ['Propyne with two equivalents of HCl gives', '2,2-Dichloropropane, a geminal dihalide', ['1,2-Dichloropropane, a vicinal dihalide', '1,1-Dichloropropane, a geminal dihalide', '2-Chloropropene only'], 'Markovnikov addition happens twice at the same carbon.', 'Reactions'],
+    ['Oxidative cleavage of an internal alkyne with hot KMnO₄ gives', 'Two carboxylic acid fragments, one from each side', ['Two aldehydes, one formed from each side of the bond', 'One ketone and one alkane', 'A single diketone with the chain intact'], 'The triple bond is broken completely.', 'Reactions'],
+    ['A terminal alkyne forms a precipitate with AgNO₃. This is', 'A qualitative test that identifies terminal alkynes only', ['A test that identifies every kind of alkyne, internal or terminal alike', 'A test that identifies alkenes as well as alkynes', 'A quantitative test of the alkyne concentration'], 'Only a terminal C–H is acidic enough.', 'Tests'],
+    ['In R–C≡C⁻ Na⁺ + R′X → R–C≡C–R′ + NaX, the mechanism and the limit on R′X are', 'SN2: R′X must be methyl or primary', ['SN1: R′X must be tertiary', 'E2: R′X must be tertiary', 'SN2: R′X must be tertiary'], 'A strong nucleophile attacks from the back; tertiary halides eliminate instead.', 'Reactions'],
   ],
 };

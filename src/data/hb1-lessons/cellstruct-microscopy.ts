@@ -126,6 +126,15 @@ export const cellstructMicroscopy: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'csmi-more',
+      title: 'Resolution and useful magnification',
+      kicker: 'Reading R = 0.61λ/NA',
+      blocks: [
+        { k: 'p', x: '<mark>In R = 0.61λ/NA, a <b>larger numerical aperture</b> makes R <b>smaller</b>, which means <b>better resolution</b> (two close points can be told apart).</mark> <b>Useful magnification</b> is reached when the specimen is enlarged <b>and the fine entities within it are resolved</b>; enlarging further only blurs.', lede: 1 },
+        { k: 'p', x: 'To mount a section, a thin slice of tissue is placed on a slide and a <b>coverslip</b> is placed over it.' },
+      ],
+    },
   ]),
   quiz: [
     ['1 micrometre (µm) equals', '10⁻⁶ m', ['10⁻³ m', '10⁻⁹ m', '10⁻¹⁰ m'], 'One millionth of a metre.', 'Units'],
@@ -158,5 +167,8 @@ export const cellstructMicroscopy: Hb1Lesson = {
     ['A shorter wavelength of light', 'Improves resolution', ['Worsens resolution', 'Has no effect at all', 'Only adds false colour'], 'Smaller λ, smaller r.', 'Resolution'],
     ['The reference wavelength (green light) is about', '560 nm', ['260 nm', '760 nm', '56 nm'], 'The eye is most sensitive to it.', 'Resolution'],
     ['The best resolution of a light microscope is about', '0.2 µm', ['2 nm', '20 µm', '0.2 nm'], '≈ 0.61 × 560 / 1.4.', 'Resolution'],
+    ['According to R = 0.61λ/NA, if NA increases while λ stays the same', 'R decreases, so resolution improves', ['R increases, so resolution improves', 'R decreases, so resolution worsens', 'R stays the same, so nothing changes'], 'Smaller R = finer detail.', 'Resolution'],
+    ['Useful magnification is achieved when', 'The specimen is enlarged and the entities within it are resolved', ['The image is simply made larger than the object', 'The lens has the shortest focal length available', 'The specimen is stained with several dyes'], 'Enlarging without detail is empty magnification.', 'Resolution'],
+    ['After a thin slice of specimen is placed on a slide, what is placed over it?', 'A coverslip', ['A second slide', 'A filter paper', 'A drop of fixative only'], 'Protects and flattens the section.', 'Light microscopy'],
   ],
 };

@@ -82,6 +82,20 @@ export const bmcAldehydes: Hb1Lesson = {
         { k: 'p', x: 'Adding hydrogen across the C=O turns an aldehyde into a <b>primary (1°) alcohol</b> — the reverse of oxidation. Industrially: H<sub>2</sub> with <b>nickel, platinum or palladium</b>. In the laboratory: the hydride reagents <b>NaBH<sub>4</sub></b> and <b>LiAlH<sub>4</sub></b>, sources of H<sup>−</sup>, which attacks the positive carbon; H<sup>+</sup> from dilute acid or water then protonates the oxygen.' },
       ],
     },
+    {
+      id: 'ald-more',
+      title: 'Naming aldehydes and reducing carbonyls',
+      kicker: 'Names and reactions to check',
+      blocks: [
+        { k: 'p', x: '<mark>An aldehyde’s IUPAC name is the alkane name with <b>-e replaced by -al</b>: CH<sub>3</sub>CH<sub>2</sub>CHO is <b>propanal</b> (common name propionaldehyde), and 2-methylbutyraldehyde is <b>2-methylbutanal</b>.</mark> The carbonyl carbon is always C-1.', lede: 1 },
+        { k: 'ul', items: [
+          'The group can be written –CHO or –C(=O)H; more than one of these notations is correct, but never –COH.',
+          'CH<sub>3</sub>–CHCl–CH<sub>2</sub>–CHO is <b>3-chlorobutanal</b>: the chlorine is on C-3, so “2-chlorobutanal” is a wrong name for it.',
+          '<b>Hydrogenation</b> (H<sub>2</sub> with a Ni catalyst) adds H across C=O. Aldehydes give <b>primary</b> alcohols and ketones give secondary alcohols; hydrogenating butanal gives the four-carbon alcohol 1-butanol.',
+          'Aldehydes oxidise readily to acids; ketones resist oxidation.',
+        ] },
+      ],
+    },
   ],
   extras: {
     facts: [
@@ -110,6 +124,11 @@ export const bmcAldehydes: Hb1Lesson = {
     ['Adding an alcohol to an aldehyde first gives a', 'Hemiacetal', ['Hemiketal', 'Carboxylic acid', 'Ester'], 'Slides 102–104.', 'Addition'],
     ['Aromatic aldehydes are less reactive than aliphatic aldehydes because', 'The ring donates electrons by resonance to the carbonyl', ['The ring withdraws all electrons from the carbonyl', 'They have no carbonyl group at all', 'They cannot dissolve in any solvent'], 'Slide 96.', 'Addition'],
     ['Reduction of an aldehyde gives', 'A primary alcohol', ['A secondary alcohol', 'A carboxylic acid', 'A ketone'], 'Slide 105.', 'Reduction'],
+    ['What is the IUPAC name of CH₃CH₂CHO?', 'Propanal', ['Propanone', 'Propanol', 'Propanoic acid'], 'Aldehydes end in -al.', 'Naming'],
+    ['Propionaldehyde has which IUPAC name?', 'Propanal', ['Propanone', 'Ethanal', 'Butanal'], 'Three carbons, aldehyde.', 'Naming'],
+    ['Which pairing of aldehyde names is correct?', '2-Methylbutyraldehyde, 2-methylbutanal', ['Propionaldehyde and ethanal pair', 'Butyraldehyde and propanal pair', 'Formaldehyde and ethanal pair'], 'Common and IUPAC names for the same aldehyde.', 'Naming'],
+    ['Which aldehyde is paired with an incorrect IUPAC name?', '2-Chlorobutanal for CH₃–CHCl–CH₂–CHO', ['Methanal for HCHO', 'Ethanal for CH₃CHO', '3-Chlorobutanal for CH₃–CHCl–CH₂–CHO'], 'The chlorine is on C-3.', 'Naming'],
+    ['Hydrogenating butanal with a metal catalyst gives', 'A four-carbon primary alcohol', ['A four-carbon secondary alcohol', 'A three-carbon primary alcohol', 'A four-carbon carboxylic acid'], 'C=O + H₂ → CH–OH.', 'Reactions'],
   ],
 };
 
@@ -182,6 +201,21 @@ export const bmcKetones: Hb1Lesson = {
         { k: 'p', x: '<b>Reduction</b> — H<sub>2</sub> with Ni, Pt or Pd, or NaBH<sub>4</sub> / LiAlH<sub>4</sub> — turns a ketone into a <b>secondary (2°) alcohol</b>.' },
       ],
     },
+    {
+      id: 'ket-more',
+      title: 'Acetone, hemiacetals and reductive amination',
+      kicker: 'Names, structures and reactions to check',
+      blocks: [
+        { k: 'p', x: '<mark><b>Acetone</b> is also called <b>propanone</b> or <b>dimethyl ketone</b>: a ketone is named by changing -e to -one, or by naming both alkyl groups before “ketone”.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          'Reducing acetone with H<sub>2</sub> and a Ni catalyst gives <b>isopropanol</b>, CH<sub>3</sub>CH(OH)CH<sub>3</sub>: a ketone makes a secondary alcohol.',
+          'Small ketones dissolve in water because the C=O accepts hydrogen bonds; <b>propanone is more soluble than 2-pentanone</b> (the longer chain adds non-polar surface).',
+          'A compound is a ketone when the carbonyl carbon is bonded to two carbons: 3-hydroxy-2-butanone qualifies, since the –OH is only a substituent.',
+          'A <b>hemiacetal</b> has a <b>hydroxy group and an alkoxy group on the same carbon</b>; it forms when an alcohol adds across C=O (the –OR portion bonds to the carbonyl carbon).',
+          '<b>Reductive amination</b> turns an aldehyde or ketone plus an amine into a new amine, through an imine intermediate.',
+        ] },
+      ],
+    },
   ],
   extras: {
     facts: [
@@ -208,5 +242,10 @@ export const bmcKetones: Hb1Lesson = {
     ['Why do ketones react more slowly than aldehydes in nucleophilic addition?', 'Two groups crowd the carbonyl and make its carbon less positive', ['They have no carbonyl group that a nucleophile could attack', 'Their carbonyl carbon is more positive than an aldehyde’s', 'They have only one group on the carbonyl'], 'Slides 94–95.', 'Addition'],
     ['Adding an alcohol to a ketone first gives a', 'Hemiketal', ['Hemiacetal', 'Carboxylic acid', 'Ester'], 'Slides 102–104.', 'Addition'],
     ['Reduction of a ketone gives', 'A secondary alcohol', ['A primary alcohol', 'A carboxylic acid', 'An aldehyde'], 'Slide 105.', 'Reduction'],
+    ['Which are two other acceptable names for acetone?', 'Propanone and dimethyl ketone', ['Propanal and dimethyl aldehyde', 'Propanol and dimethyl carbinol', 'Ethanone and methyl ketone'], 'Three carbons, ketone.', 'Naming'],
+    ['What is produced when acetone is reduced with H₂ and a Ni catalyst?', 'Isopropanol, CH₃–CH(OH)–CH₃', ['Propanal, CH₃CH₂CHO', 'Propanoic acid, CH₃CH₂COOH', 'Propane, CH₃CH₂CH₃'], 'A ketone gives a secondary alcohol.', 'Reactions'],
+    ['Which pair has the first compound more soluble in water than the second?', 'Propanone, 2-pentanone', ['2-Pentanone, propanone', 'Hexanal, ethanal', 'Octanal, propanal'], 'A shorter chain means less non-polar surface.', 'Properties'],
+    ['A hemiacetal has', 'A hydroxy group and an alkoxy group on the same carbon', ['Two alkoxy groups on the same carbon', 'Two hydroxy groups on the same carbon', 'A hydroxy group on one carbon and an alkoxy on the next'], 'Alcohol adds across C=O.', 'Reactions'],
+    ['Reductive amination converts an aldehyde or ketone plus an amine into', 'A new amine, through an imine intermediate', ['A carboxylic acid, through an acid chloride', 'An ester, through a hemiacetal intermediate', 'An alkene, through a carbocation intermediate'], 'Imine formation, then reduction.', 'Reactions'],
   ],
 };

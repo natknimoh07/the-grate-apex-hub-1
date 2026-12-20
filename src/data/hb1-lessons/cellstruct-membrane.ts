@@ -154,6 +154,15 @@ export const cellstructMembrane: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'csme-more',
+      title: 'Radioisotopes and density gradients',
+      kicker: 'Methods details',
+      blocks: [
+        { k: 'p', x: '<mark>Autoradiography uses beta-emitting isotopes such as <b>tritium (<sup>3</sup>H), <sup>14</sup>C, <sup>32</sup>P, <sup>35</sup>S and <sup>125</sup>I</b>; <b>technetium-99m</b> is a medical imaging isotope, not one of them.</mark>', lede: 1 },
+        { k: 'p', x: 'In a <b>sucrose density gradient</b> the layers are arranged <b>heaviest at the bottom and lightest at the top</b>, so organelles separate by density during centrifugation.' },
+      ],
+    },
   ]),
   quiz: [
     ['The most abundant lipid in the plasma membrane is', 'Phospholipid', ['Cholesterol', 'Glycolipid', 'Triglyceride'], 'About 75% of membrane lipid.', 'Membrane'],
@@ -189,5 +198,7 @@ export const cellstructMembrane: Hb1Lesson = {
     ['In autoradiography, the label is revealed as', 'Silver grains', ['Fluorescent dye', 'Coloured spots', 'Gold particles'], 'Ag⁺ reduced to Ag.', 'Analysis'],
     ['In adsorption chromatography the stationary phase is a', 'Solid', ['Liquid', 'Gas', 'Plasma'], 'Partition uses a liquid.', 'Analysis'],
     ['A spot moves 4 cm while the solvent front moves 8 cm. Its Rf is', '0.5', ['2.0', '4.0', '0.25'], 'Rf = 4 / 8.', 'Analysis'],
+    ['Which is NOT a commonly used isotope in autoradiography?', 'Technetium-99m', ['Tritium', 'Carbon-14', 'Phosphorus-32'], 'It is a gamma-imaging isotope.', 'Autoradiography'],
+    ['In a sucrose density gradient, the layers are arranged', 'Heaviest at the bottom, lightest at the top', ['Lightest at the bottom, heaviest at the top', 'Heaviest in the middle, lightest at both ends', 'Randomly, and then mixed by spinning'], 'Organelles settle at their own density.', 'Fractionation'],
   ],
 };

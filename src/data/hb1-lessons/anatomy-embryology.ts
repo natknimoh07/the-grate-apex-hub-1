@@ -210,6 +210,15 @@ export const anatomyEmbryology: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'anaemb-more',
+      title: 'Placental units, villi and IVF concerns',
+      kicker: 'Short facts that questions ask',
+      blocks: [
+        { k: 'p', x: '<mark>The functional unit of the placenta is a <b>villous tree perfused by a single spiral artery</b>, called a <b>placentome</b> (placentone or cotyledon).</mark> <b>Primary villi</b> have a <b>cytotrophoblast core covered by a syncytial layer</b> (the syncytiotrophoblast).', lede: 1 },
+        { k: 'p', x: 'Worries about <b>IVF</b> include the cost, multiple pregnancy, ovarian hyperstimulation and the ethical questions around spare embryos. The fertility of children born by IVF is <b>not</b> a recognised worry.' },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -264,5 +273,8 @@ export const anatomyEmbryology: Hb1Lesson = {
     ['The umbilical cord normally contains', 'Two arteries and one vein', ['One artery and two veins', 'Two arteries and two veins', 'One artery and one vein'], 'Embedded in Wharton’s jelly.', 'Umbilical cord'],
     ['Primordial germ cells arise from the wall of the', 'Yolk sac', ['Amnion', 'Allantois', 'Chorion'], 'They migrate to the gonads.', 'Fetal membranes'],
     ['Polyhydramnios (over 2000 mL) is associated with', 'Maternal diabetes', ['Renal agenesis', 'Post-term pregnancy', 'Placenta accreta'], 'Also anencephaly, oesophageal atresia and twins.', 'Fetal membranes'],
+    ['The functional unit of the placenta, a villous tree perfused by a single spiral artery, is the', 'Placentome', ['Cotyledon of the uterus', 'Decidua basalis', 'Chorionic plate'], 'Also called a placentone.', 'Placenta'],
+    ['Primary villi consist of a cytotrophoblast core covered by', 'A syncytial layer', ['Extra-embryonic mesoderm', 'Fetal blood vessels', 'The decidua capsularis'], 'Syncytiotrophoblast.', 'Placenta'],
+    ['Worries about IVF include all of these EXCEPT', 'Doubtful fertility of children born by IVF', ['Multiple pregnancy', 'Ovarian hyperstimulation', 'Ethical concerns over spare embryos'], 'Not a recognised worry.', 'IVF'],
   ],
 };

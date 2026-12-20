@@ -253,6 +253,15 @@ export const physiologyBlood: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'bld-more',
+      title: 'Antithrombin and inheritance of haemophilia',
+      kicker: 'Two details',
+      blocks: [
+        { k: 'p', x: '<mark><b>Antithrombin III</b> is a natural anticoagulant that inactivates thrombin and the clotting factors <b>IXa, Xa, XIa and XIIa</b>; heparin makes it work much faster.</mark>', lede: 1 },
+        { k: 'p', x: '<b>Haemophilia A and B</b> are <b>X-linked recessive</b>: affected boys inherit the faulty gene from a carrier mother, which explains a family history of excessive bleeding on the mother’s side.' },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -317,5 +326,7 @@ export const physiologyBlood: Hb1Lesson = {
     ['Normal bleeding time (earlobe) is about', '3–6 minutes', ['12 seconds', '5–8 minutes', '20–30 minutes'], 'Clotting time 5–8 min; prothrombin time about 12 s.', 'Clotting tests'],
     ['Factor IX is also called', 'Christmas factor', ['Hageman factor', 'Stuart–Prower factor', 'Labile factor'], 'XII Hageman, X Stuart–Prower, V labile, VII stable, VIII antihaemophilic, XIII fibrin-stabilising.', 'Clotting cascade'],
     ['Kernicterus in haemolytic disease of the newborn is damage to the', 'Basal ganglia', ['Kidney tubules', 'Liver lobules', 'Heart valves'], 'Bilirubin from haemolysis deposits in the basal ganglia.', 'Blood groups'],
+    ['Antithrombin III inactivates which clotting factors?', 'Factors IX, X, XI and XII, and thrombin', ['Factors V, VII and fibrinogen only', 'Factors VIII and prothrombin only', 'Factor XIII and platelets only'], 'Activated forms.', 'Haemostasis'],
+    ['A young male with a maternal family history of excessive bleeding after minor injury most likely has', 'X-linked recessive inheritance', ['Autosomal dominant inheritance', 'Y-linked inheritance', 'Mitochondrial inheritance'], 'Haemophilia.', 'Haemostasis'],
   ],
 };

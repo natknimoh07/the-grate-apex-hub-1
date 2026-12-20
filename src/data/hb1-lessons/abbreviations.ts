@@ -135,6 +135,7 @@ export const SHARED_ABBREVIATIONS: Meanings = {
 /** Meanings by course (the part of the lesson id before the first "-"). */
 export const COURSE_ABBREVIATIONS: Record<string, Meanings> = {
   physiology: {
+    SA: 'sinoatrial',
     Pi: 'inorganic phosphate',
     RMP: 'resting membrane potential',
     AP: 'action potential',
@@ -220,6 +221,9 @@ export const COURSE_ABBREVIATIONS: Record<string, Meanings> = {
     GH: 'growth hormone',
   },
   anatomy: {
+    ART: 'assisted reproductive technology',
+    ICSI: 'intracytoplasmic sperm injection',
+    IVF: 'in vitro fertilisation',
     AP: 'action potential',
     // Micrograph atlas (2026-11-13)
     EM: 'electron microscopy',
@@ -258,6 +262,7 @@ export const COURSE_ABBREVIATIONS: Record<string, Meanings> = {
     SERMs: 'selective oestrogen receptor modulators',
   },
   biolchem: {
+    NMR: 'nuclear magnetic resonance',
     Pi: 'inorganic phosphate',
     IE: 'ionisation energy',
     EA: 'electron affinity',
@@ -400,6 +405,7 @@ export const COURSE_ABBREVIATIONS: Record<string, Meanings> = {
     CDC: 'the US Centers for Disease Control and Prevention',
   },
   behavioural: {
+    APA: 'American Psychological Association',
     CAT: 'computerised axial tomography',
     WAIS: 'Wechsler Adult Intelligence Scale',
     WISC: 'Wechsler Intelligence Scale for Children',
@@ -430,6 +436,13 @@ export const COURSE_ABBREVIATIONS: Record<string, Meanings> = {
     PCC: 'pyridinium chlorochromate',
     PDC: 'pyridinium dichromate',
     HX: 'a hydrogen halide such as HCl or HBr',
+    DDT: 'dichlorodiphenyltrichloroethane',
+    PVC: 'polyvinyl chloride',
+    CFC: 'chlorofluorocarbon',
+    CFCs: 'chlorofluorocarbons',
+    MAO: 'monoamine oxidase',
+    PET: 'polyethylene terephthalate',
+    PAHs: 'polycyclic aromatic hydrocarbons',
     SEM: null,
   },
   // Communication Skills: only the grammar codes (per lesson, below). KNUST, MP, PTA and ID appear in

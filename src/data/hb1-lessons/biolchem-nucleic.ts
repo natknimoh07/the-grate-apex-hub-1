@@ -132,6 +132,19 @@ export const biolchemNucleic: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'bcna-more',
+      title: 'Nucleosides, drug analogues and RNA folds',
+      kicker: 'Names and examples to recognise',
+      blocks: [
+        { k: 'p', x: '<mark>A <b>nucleoside</b> is a base plus a sugar with no phosphate: the nucleoside of adenine is <b>adenosine</b> (adenylate is the nucleotide, AMP).</mark>', lede: 1 },
+        { k: 'ul', items: [
+          '<b>Nucleotide analogues</b> are used as drugs: <b>zidovudine</b> (AZT) is derived from <b>thymidine</b>; others include acyclovir, 5-fluorouracil and 6-mercaptopurine. Thymine itself is 5-methyluracil, so it is a normal base, not an analogue.',
+          'RNA secondary structures include the <b>stem loop</b> (hairpin: a stretch folds back and pairs with itself, leaving an unpaired loop) and the <b>pseudoknot</b> (a loop pairs with bases outside it, making two interlocked stems).',
+          'The purine and pyrimidine <b>bases are relatively stable</b> compounds with aromatic character, while intact nucleic acids react differently from free nucleosides because the ring nitrogens are tied up in the backbone.',
+        ] },
+      ],
+    },
   ]),
   quiz: [
     ['A nucleoside consists of', 'A base and a sugar', ['A base, sugar and phosphate', 'A sugar and a phosphate', 'Two bases and a sugar'], 'No phosphate.', 'Nucleotides'],
@@ -167,5 +180,8 @@ export const biolchemNucleic: Hb1Lesson = {
     ['Deamination of guanine produces', 'Xanthine', ['Hypoxanthine', 'Uric acid directly', 'Cytosine'], 'Adenine gives hypoxanthine.', 'Analogues'],
     ['Deposits of urate salts in joints cause', 'Gout', ['Galactosaemia', 'Lactose intolerance', 'Sickle cell disease'], 'From purine breakdown.', 'Analogues'],
     ['A nucleoside analogue used against HIV is', 'Zidovudine', ['5-Fluorouracil', 'Caffeine', 'Theophylline'], 'AZT.', 'Analogues'],
+    ['The nucleoside form of adenine (base plus ribose, no phosphate) is called', 'Adenosine', ['Adenylate', 'Adenine nucleotide', 'Deoxyadenosine triphosphate'], 'Adenylate is AMP.', 'Nucleosides'],
+    ['Zidovudine is structurally derived from which nucleoside?', 'Thymidine', ['Adenosine', 'Cytidine', 'Guanosine'], 'AZT.', 'Analogues'],
+    ['Secondary structural motifs mentioned in the lecture, besides the helix, include', 'Stem loop and pseudoknot', ['Beta barrel and zinc finger', 'Alpha helix and beta sheet', 'Leucine zipper and helix turn'], 'RNA folds.', 'RNA structure'],
   ],
 };

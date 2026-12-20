@@ -159,6 +159,15 @@ export const entomologyMyiasis: Hb1Lesson = {
         ] },
       ],
     },
+    {
+      id: 'emyi-more',
+      title: 'Houseflies as carriers, and the botfly’s mouthparts',
+      kicker: 'Two details from past papers',
+      blocks: [
+        { k: 'p', x: '<mark>Because they feed on faeces and food in turn, <b>houseflies</b> carry bacteria, viruses, protozoan cysts and <b>helminth eggs</b> — including those of <b><i>Taenia</i> species</b> — on their legs, body hairs and vomit drops.</mark>', lede: 1 },
+        { k: 'p', x: 'The human botfly, <b><i>Dermatobia hominis</i></b>, is unusual because the adult has <b>vestigial mouthparts</b> and does not feed; the larvae do the feeding in the skin.' },
+      ],
+    },
   ],
   quiz: [
     ['In Diptera the hindwings are reduced to', 'Halteres', ['Tegmina', 'Elytra', 'Hemelytra'], 'Balancing organs.', 'Flies'],
@@ -196,5 +205,7 @@ export const entomologyMyiasis: Hb1Lesson = {
     ['Horseflies are linked with which filarial worm?', 'Loa loa', ['Wuchereria bancrofti', 'Onchocerca volvulus', 'Brugia malayi'], 'Also tularaemia and equine infectious anaemia.', 'Vectors'],
     ['A rare, serious complication of Dermatobia hominis in children is', 'Cerebral myiasis', ['Urinary myiasis', 'Enteric myiasis', 'Ophthalmic myiasis'], 'Larvae entering the brain.', 'Myiasis'],
     ['Sarcophaga barbata belongs to the family', 'Sarcophagidae', ['Calliphoridae', 'Oestridae', 'Muscidae'], 'Flesh flies.', 'Myiasis'],
+    ['Which of these can houseflies transmit because of their dirty habits?', 'Taenia species eggs', ['Plasmodium sporozoites in their saliva', 'Trypanosomes in their gut', 'Wuchereria microfilariae in their blood'], 'They carry eggs mechanically.', 'Houseflies'],
+    ['The human botfly, Dermatobia hominis, is unique because', 'The adult has vestigial mouthparts', ['The adult feeds on human blood daily', 'The larva is free-living in soil', 'It has no larval stage at all'], 'The adult does not feed.', 'Botfly'],
   ],
 };

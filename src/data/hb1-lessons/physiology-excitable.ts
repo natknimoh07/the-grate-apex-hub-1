@@ -278,6 +278,14 @@ export const physiologyExcitable: Hb1Lesson = {
         ] },
       ],
     },
+    {
+      id: 'exc-more',
+      title: 'Twitch latent period',
+      kicker: 'One number to remember',
+      blocks: [
+        { k: 'p', x: '<mark>The <b>latent period</b> of a muscle twitch, between the stimulus and the first rise in tension, lasts about <b>2 ms</b>.</mark> It is the time for excitation–contraction coupling to start.', lede: 1 },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -333,5 +341,6 @@ export const physiologyExcitable: Hb1Lesson = {
     ['The receptor (generator) potential is', 'A graded potential', ['An all-or-none action potential', 'A hyperpolarisation of the axon only', 'A refractory period'], 'Stimuli open or close ion channels, giving a graded change that may trigger APs.', 'Sensory receptors'],
     ['The Pacinian corpuscle is an example of a', 'Phasic (rapidly adapting) receptor', ['Tonic (slowly adapting) receptor', 'Nociceptor (pain receptor)', 'Chemoreceptor of the blood'], 'Phasic: touch, odour, temperature, pressure. Tonic: proprioceptors, BP and pain receptors.', 'Sensory receptors'],
     ['Modality is encoded by', 'Labelled lines to specific CNS areas', ['The frequency of action potentials', 'Recruitment of more and more sensory units', 'The strength of the stimulus'], 'Specific fibres carry specific modalities; where they end in the CNS sets the sensation.', 'Sensory receptors'],
+    ['The latent period of a muscle twitch lasts about', '2 ms', ['200 ms', '2 s', '20 s'], 'Before tension begins to rise.', 'Muscle twitch'],
   ],
 };

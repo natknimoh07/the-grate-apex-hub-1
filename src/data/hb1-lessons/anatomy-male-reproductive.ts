@@ -145,6 +145,21 @@ export const anatomyMaleReproductive: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'anamal-more',
+      title: 'Male infertility terms and assisted reproduction',
+      kicker: 'Semen findings and what they mean',
+      blocks: [
+        { k: 'p', x: '<mark>A <b>semen analysis</b> names the fault: <b>azoospermia</b> (no sperm in the ejaculate), <b>oligozoospermia</b> (low numbers), <b>asthenozoospermia</b> (poor motility) and <b>teratozoospermia</b> (abnormal shape).</mark>', lede: 1 },
+        { k: 'ul', items: [
+          '<b>Bilateral vasectomy</b> or <b>bilateral orchidectomy</b> gives <b>azoospermia</b> (ducts blocked, or no testes to make sperm).',
+          '<b>Primary ciliary dyskinesia</b> gives sperm with defective flagella and therefore <b>asthenozoospermia</b> (the sperm tail is a modified cilium).',
+          'For natural conception sperm need adequate <b>number, motility and normal morphology</b>; morphological abnormality is therefore not a requirement but a defect. The largest group of infertile men needing ART has <b>idiopathic</b> (unexplained) infertility.',
+          '<b>Assisted reproductive techniques</b> include intrauterine insemination, <b>IVF</b> and ICSI (injecting one sperm into an egg); masturbation is only how a sample is collected, not an intervention.',
+          'Sterilisation is not recommended to a young person mainly because of its <b>irreversibility</b>.',
+        ] },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -194,5 +209,11 @@ export const anatomyMaleReproductive: Hb1Lesson = {
     ['Fibrinolysin and PSA in semen come from the', 'Prostate', ['Seminal vesicles', 'Bulbourethral glands', 'Epididymis'], 'They liquefy the coagulated semen.', 'Accessory glands'],
     ['The main energy source for sperm in semen is', 'Fructose', ['Glucose', 'Citric acid', 'Sialic acid'], 'From the seminal vesicles.', 'Accessory glands'],
     ['A honeycomb of branched mucosal folds is typical of the', 'Seminal vesicle', ['Prostate', 'Vas deferens', 'Bulbourethral gland'], 'The prostate lacks the honeycomb.', 'Accessory glands'],
+    ['A man had a bilateral vasectomy. His semen analysis will show', 'Azoospermia', ['Asthenozoospermia', 'Teratozoospermia', 'Polyspermia'], 'No sperm in the ejaculate.', 'Infertility'],
+    ['Two years after bilateral orchidectomy, a man’s semen analysis will show', 'Azoospermia', ['Oligozoospermia', 'Normozoospermia', 'Hyperspermia'], 'No testes, no sperm.', 'Infertility'],
+    ['A man with primary ciliary dyskinesia will best be diagnosed with', 'Asthenozoospermia', ['Azoospermia', 'Teratozoospermia', 'Oligozoospermia'], 'Poor motility.', 'Infertility'],
+    ['Which is the greatest cause of male infertility that needs recourse to ART?', 'Idiopathic (unexplained)', ['Obstructive blockage of the ducts', 'Genetic or chromosomal disorders', 'Infective damage to the testes'], 'Most have no known cause.', 'Infertility'],
+    ['Which of these is NOT an intervention for an infertile couple?', 'Masturbation', ['Intrauterine insemination', 'In vitro fertilisation', 'Intracytoplasmic sperm injection'], 'It only provides a sample.', 'Infertility'],
+    ['What is the basis for not recommending sterilisation to a young person?', 'Irreversibility', ['Poor effectiveness', 'High cost', 'Frequent side effects'], 'Choices may change.', 'Contraception'],
   ],
 };

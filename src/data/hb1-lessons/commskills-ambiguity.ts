@@ -129,6 +129,14 @@ export const commskillsAmbiguity: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'amb-more',
+      title: 'Denotation and connotation',
+      kicker: 'Two kinds of word meaning',
+      blocks: [
+        { k: 'p', x: '<mark>A word’s <b>denotation</b> is its literal dictionary meaning; its <b>connotation</b> is the implied or associated meaning, the feelings it carries beyond the definition.</mark> “Home” and “house” denote the same building, but “home” connotes warmth and family.', lede: 1 },
+      ],
+    },
   ],
   quiz: [
     ['The word ambiguity comes from the Greek “ambiguus”, meaning', 'Uncertain', ['Double-sided', 'Hidden meaning', 'Wrong order'], 'Uncertainty in meaning.', 'Basics'],
@@ -155,5 +163,6 @@ export const commskillsAmbiguity: Hb1Lesson = {
     ['“To be frank, he’s very honest” is acceptable because it is', 'A sentence adverbial', ['An absolute construction', 'A homonym', 'A relative clause'], 'Comments on the sentence.', 'Exceptions'],
     ['“Considering his age, he’s very fit” is acceptable because “considering” works as', 'A preposition', ['A main verb', 'An adjective', 'A noun'], 'Fixed linking word.', 'Exceptions'],
     ['“Although only a small girl, my mother expected me to do a lot of work” wrongly suggests that', 'The mother was a small girl', ['The work was very small', 'The speaker was a mother', 'The girl expected work'], 'Misrelated.', 'Exercise'],
+    ['The implied or associated meaning of a word, beyond its literal definition, is its', 'Connotation', ['Denotation', 'Etymology', 'Synonym'], 'Denotation is the literal meaning.', 'Meaning'],
   ],
 };

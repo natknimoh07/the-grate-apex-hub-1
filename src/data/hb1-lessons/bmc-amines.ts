@@ -81,6 +81,20 @@ export const bmcAmines: Hb1Lesson = {
         ] },
       ],
     },
+    {
+      id: 'amn-more',
+      title: 'Diazonium salts and ring atoms in heterocycles',
+      kicker: 'Reactions and definitions to check',
+      blocks: [
+        { k: 'p', x: '<mark>A <b>primary aromatic amine</b> treated with nitrous acid (<b>diazotisation</b>, kept cold) gives a <b>diazonium salt</b>, Ar–N<sub>2</sub><sup>+</sup> X<sup>–</sup>, a very useful intermediate for dyes and for replacing the –NH<sub>2</sub> by –OH, halogen or other groups.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          '<b>Heterocyclic</b> rings contain atoms other than carbon. Besides <b>nitrogen</b>, the ring atom may be <b>oxygen or sulfur</b>.',
+          'Amines behave as <b>nucleophiles</b>, attacking electron-poor centres.',
+          '<b>Aniline</b> is a weaker base than an aliphatic amine because its nitrogen lone pair is delocalised into the ring.',
+          'A <b>primary (1°) amine</b> has only one hydrogen of NH<sub>3</sub> replaced by an alkyl or aryl group, so nitrogen carries one carbon and two hydrogens.',
+        ] },
+      ],
+    },
   ],
   extras: {
     facts: [
@@ -108,5 +122,9 @@ export const bmcAmines: Hb1Lesson = {
     ['Where are weakly basic drugs with pKa above 7.4 absorbed well?', 'In the small intestine', ['In the stomach', 'In the mouth only', 'In the large intestine only'], 'Slide 38.', 'Drugs'],
     ['Which of these is a heterocyclic compound named in the lecture?', 'Folic acid', ['Ethanol', 'Methane', 'Acetone'], 'Slide 39: also thiamine, nucleic acids, haemoglobin, chlorophyll.', 'Heterocyclic amines'],
     ['Amines react with acid chlorides by', 'Nucleophilic acyl substitution', ['Electrophilic addition', 'Free-radical substitution', 'Elimination'], 'Slide 43.', 'Reactions'],
+    ['Diazotisation of a primary aromatic amine with nitrous acid gives a', 'Diazonium salt', ['Nitro compound', 'Amide', 'Quaternary ammonium salt'], 'Ar–N₂⁺ X⁻.', 'Reactions'],
+    ['Besides carbon and nitrogen, which other atoms may be in the ring of a heterocyclic compound?', 'Oxygen and sulfur', ['Only hydrogen and carbon', 'Only the halogens fluorine and chlorine', 'Magnesium and calcium'], 'Furan has O, thiophene has S.', 'Heterocycles'],
+    ['Aniline is a weaker base than an aliphatic amine because', 'Its nitrogen lone pair is delocalised into the ring', ['Its nitrogen lone pair is held in an sp³ orbital on carbon', 'Its nitrogen atom carries no lone pair of electrons', 'Its ring pushes extra electrons onto the nitrogen'], 'Delocalised electrons are less available for H⁺.', 'Basicity'],
+    ['In their important organic reactions, amines behave as', 'Nucleophiles, attacking electron-poor centres', ['Electrophiles, attacking electron-rich centres', 'Free radicals, attacking C–H bonds', 'Oxidising agents, removing electrons'], 'The N lone pair attacks.', 'Reactions'],
   ],
 };

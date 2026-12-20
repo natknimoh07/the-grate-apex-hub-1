@@ -319,6 +319,23 @@ export const anatomySkeleton: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'anaskl-more',
+      title: 'Skull landmarks, sphenoid openings, tarsus and pelvic types',
+      kicker: 'Named features that questions ask about',
+      blocks: [
+        { k: 'p', x: '<mark>The <b>sella turcica</b> (“Turkish saddle”) is the saddle-shaped depression on the upper surface of the <b>sphenoid</b> that houses and guards the <b>pituitary gland</b>: it is the “seat” of the endocrine system.</mark>', lede: 1 },
+        { k: 'ul', items: [
+          'The <b>glabella</b> is the smooth, slightly depressed area on the frontal bone between the eyebrows, just superior to the <b>nasion</b>.',
+          'The sphenoid carries the <b>optic canal</b> (cranial nerve II) and three foramina: <b>rotundum</b> (maxillary nerve), <b>ovale</b> (mandibular nerve) and <b>spinosum</b> (middle meningeal artery).',
+          'There are <b>14 facial bones</b>. The three auditory ossicles in each middle ear are the <b>malleus, incus and stapes</b>.',
+          'A <b>sesamoid bone</b> is shaped like a <b>sesame seed</b> and forms within a tendon under pressure; the patella is the largest.',
+          'The <b>tarsus</b> (seven bones, the posterior half of the foot) corresponds to the <b>carpus</b> of the hand.',
+          'Bone tissue (<b>osseous tissue</b>) is hard and dense and contains lacunae, calcium salts and blood vessels. Bone also makes a hormone, <b>osteocalcin</b>, that helps regulate bone formation.',
+          'Pelvic shapes are classified as <b>gynaecoid, android, anthropoid and platypelloid</b> (the <b>Caldwell–Moloy</b> classification); gynaecoid is the typical female form.',
+        ] },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -387,5 +404,15 @@ export const anatomySkeleton: Hb1Lesson = {
     ['The largest tarsal bone is the', 'Calcaneus', ['Talus', 'Cuboid', 'Navicular'], 'It forms the heel.', 'Lower limb'],
     ['Which is NOT a tarsal bone?', 'Capitate', ['Talus', 'Navicular', 'Cuboid'], 'The capitate is a carpal.', 'Lower limb'],
     ['A Pott’s fracture involves', 'One or both malleoli', ['The femoral neck', 'The tibial tuberosity', 'The calcaneus'], 'Typically from rolling the ankle.', 'Lower limb'],
+    ['Which structure is the ‘seat’ of the endocrine system, supporting the pituitary gland?', 'Sella turcica', ['Foramen magnum', 'Crista galli', 'Mastoid process'], 'Saddle-shaped sphenoid depression.', 'Skull'],
+    ['The smooth depressed area just above the nasion on the frontal bone is the', 'Glabella', ['Sella turcica', 'Mental protuberance', 'Zygomatic arch'], 'Between the eyebrows.', 'Skull'],
+    ['Which canal and three foramina pass through the sphenoid bone?', 'Optic canal, foramen rotundum, foramen ovale and foramen spinosum', ['Optic canal, foramen magnum, jugular foramen and foramen lacerum', 'Carotid canal, foramen rotundum, foramen ovale and stylomastoid foramen', 'Optic canal, mental foramen, foramen ovale and foramen spinosum'], 'Sphenoid openings.', 'Skull'],
+    ['Cranial nerve II passes through which opening?', 'The optic canal', ['The foramen rotundum', 'The foramen ovale', 'The foramen spinosum'], 'Sphenoid.', 'Skull'],
+    ['How many facial bones are there in total?', 'Fourteen', ['Twelve', 'Eight', 'Twenty-two'], '22 skull bones: 8 cranial + 14 facial.', 'Skull'],
+    ['Which three small bones make up the auditory ossicles in each middle ear?', 'Malleus, incus and stapes', ['Malleus, incus and hyoid', 'Stapes, vomer and incus', 'Malleus, stapes and trochlea'], 'Hammer, anvil, stirrup.', 'Skull'],
+    ['A sesamoid bone is best described as shaped like', 'A sesame seed, and forms within a tendon under pressure', ['A saddle, and forms between two long bones', 'A flat plate, and forms within the skull sutures', 'A ring, and forms around a joint capsule'], 'The patella is one.', 'Bone types'],
+    ['The tarsus of the foot corresponds to which part of the hand?', 'The carpus', ['The metacarpus', 'The phalanges', 'The ulna'], 'Homologous regions.', 'Limbs'],
+    ['Which hormone produced by bone tissue helps regulate bone formation?', 'Osteocalcin', ['Calcitonin', 'Parathyroid hormone', 'Calcitriol'], 'Made by osteoblasts.', 'Bone'],
+    ['The classification of bony pelvis shapes (gynaecoid, android, anthropoid, platypelloid) is the', 'Caldwell and Moloy classification', ['Weber and Fechner classification', 'Gray and Hunter classification', 'Colles and Smith classification'], 'Pelvic types.', 'Pelvis'],
   ],
 };

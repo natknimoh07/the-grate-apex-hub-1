@@ -120,6 +120,15 @@ export const biochemistryFructoseGalactose: Hb1Lesson = {
         { k: 'box', title: 'Pattern to remember', tone: 'recall', blocks: [{ k: 'p', x: 'Block at the <b>first</b> enzyme (fructokinase, galactokinase) → the sugar just leaks into urine or turns into a polyol (mild). Block at the <b>second</b> enzyme (aldolase B, uridyltransferase) → a phosphorylated sugar is trapped in cells (severe, liver damage).' }] },
       ],
     },
+    {
+      id: 'frg-more',
+      title: 'Fructose as fuel, and phosphate trapping',
+      kicker: 'Two reminders',
+      blocks: [
+        { k: 'p', x: '<mark><b>Spermatozoa</b> use <b>fructose</b> as their preferred fuel substrate; the seminal vesicles make it and it is present in semen.</mark>', lede: 1 },
+        { k: 'p', x: 'In hereditary fructose intolerance, fructose-1-phosphate accumulates and ties up the cell’s inorganic phosphate (<b>phosphate sequestration</b>), so ATP falls and glycogen breakdown and gluconeogenesis are blocked.' },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -161,5 +170,7 @@ export const biochemistryFructoseGalactose: Hb1Lesson = {
     ['Classical galactosaemia is due to deficiency of', 'Galactose 1-phosphate uridyltransferase', ['Galactokinase', 'Intestinal lactase (β-galactosidase)', 'UDP-galactose 4-epimerase'], 'Autosomal recessive; liver, brain, lens and kidney are damaged.', 'Galactosaemia'],
     ['The main feature of galactokinase deficiency is', 'Cataract in early infancy', ['Severe hypoglycaemia after fruit', 'Gout in adulthood', 'Haemolytic anaemia'], 'Galactitol accumulates in the lens and causes osmotic damage.', 'Galactosaemia'],
     ['Classical galactosaemia is diagnosed by measuring the transferase in', 'Erythrocytes', ['Urine', 'Cerebrospinal fluid', 'Saliva'], 'Treatment is a diet free of galactose and lactose.', 'Galactosaemia'],
+    ['Fructose serves as the preferred fuel for which cell type?', 'Spermatozoa', ['Erythrocytes', 'Neurons', 'Hepatocytes'], 'Made by the seminal vesicles.', 'Fructose'],
+    ['The binding of inorganic phosphate to organic molecules such as fructose 1-phosphate is called', 'Phosphate sequestration', ['Phosphate elimination', 'Substrate-level phosphorylation', 'Oxidative phosphorylation'], 'Depletes free Pi and ATP.', 'Fructose'],
   ],
 };

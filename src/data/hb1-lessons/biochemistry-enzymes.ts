@@ -238,6 +238,19 @@ export const biochemistryEnzymes: Hb1Lesson = {
         ] },
       ],
     },
+    {
+      id: 'enz-more',
+      title: 'Names, nature and activators',
+      kicker: 'History and facts to recall',
+      blocks: [
+        { k: 'p', x: '<mark>The word <b>“enzyme”</b> was suggested in <b>1878</b> by the German physiologist <b>Wilhelm Kühne</b>, from Greek words meaning “in yeast”.</mark> The enzyme complex of yeast that carries out alcoholic fermentation is <b>zymase</b>.', lede: 1 },
+        { k: 'ul', items: [
+          'Enzymes are largely <b>proteinaceous</b> (a few RNAs, the ribozymes, are catalytic).',
+          'Some enzymes need <b>inorganic activators</b>: <b>Zn<sup>2+</sup></b> for <b>carbonic anhydrase</b>, Mg<sup>2+</sup> for kinases.',
+          '<b>Glucokinase</b> has a <b>high K<sub>m</sub> and a high V<sub>max</sub></b> compared with hexokinase, so the liver takes up glucose mainly when blood glucose is high.',
+        ] },
+      ],
+    },
   ]),
   extras: {
     facts: [
@@ -297,5 +310,10 @@ export const biochemistryEnzymes: Hb1Lesson = {
     ['Glycogen phosphorylase is activated by', 'Phosphorylation', ['Proteolytic cleavage', 'Dephosphorylation', 'Gene repression'], 'Covalent modification.', 'Regulation'],
     ['Phosphofructokinase is activated allosterically by', 'AMP', ['ATP', 'Citrate', 'Glucagon'], 'ATP inhibits it.', 'Regulation'],
     ['Cyanide irreversibly inhibits', 'Cytochrome oxidase', ['Acetylcholinesterase', 'HMG-CoA reductase', 'Acetaldehyde dehydrogenase'], 'Complex IV of the respiratory chain.', 'Inhibition'],
+    ['The name ‘enzyme’ was suggested in 1878 by the German physiologist', 'Wilhelm Kühne', ['Eduard Buchner', 'Louis Pasteur', 'Emil Fischer'], 'Buchner showed cell-free fermentation in 1897.', 'History'],
+    ['The enzyme complex involved in alcoholic fermentation is', 'Zymase', ['Lipase', 'Amylase', 'Catalase'], 'Of yeast.', 'History'],
+    ['Enzymes are largely ____ in chemical nature.', 'Proteinaceous', ['Lipid in nature', 'Carbohydrate in nature', 'Nucleotide in nature'], 'Except ribozymes.', 'Nature'],
+    ['Zn²⁺ is an inorganic activator for the enzyme', 'Carbonic anhydrase', ['Hexokinase (glycolysis)', 'Salivary amylase', 'Pepsin (stomach)'], 'A metalloenzyme.', 'Cofactors'],
+    ['Compared with hexokinase, glucokinase has', 'High Km and high Vmax', ['Low Km and low Vmax', 'Low Km and high Vmax', 'High Km and low Vmax'], 'It works at high glucose.', 'Kinetics'],
   ],
 };
