@@ -38,20 +38,22 @@ function addGlowCss() {
  * The glow behind a featured tile; the tile itself stays the same size as the others. Also used for
  * the Question of the Day (`color`: the gold reward accent, `radius`: the card's corner) until it is answered.
  */
-export function Glow({ children, color, radius: cornerRadius, active = true }: { children: ReactNode; color?: string; radius?: number; active?: boolean }) {
+export function Glow({ children, color, radius: cornerRadius, active = true, soft = false }: { children: ReactNode; color?: string; radius?: number; active?: boolean; soft?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const originate = useExperience() === 'originate';
   useEffect(addGlowCss, []);
   const radius = cornerRadius ?? (originate ? ORadius.card : 22);
   const tint = color ?? colors.primary;
+  // `soft`: a faint, wide halo (hex alpha on the colour) instead of the bright one, for the Question of the Day (owner, 2026-12-20: "reduce the intensity").
+  const shadow = soft ? `0px 0px 18px 0px ${tint}40` : `0px 0px 20px 4px ${tint}, 0px 0px 3px 2px ${color ?? colors.primaryBorder}`;
   const glow = Platform.OS === 'web' ? { dataSet: { tileGlow: '1' } } : {};
   return (
     <View style={styles.glowWrap}>
       {active ? <View
         pointerEvents="none"
         {...glow}
-        style={[styles.glow, { borderRadius: radius, boxShadow: `0px 0px 20px 4px ${tint}, 0px 0px 3px 2px ${color ?? colors.primaryBorder}` } as never, Platform.OS !== 'web' && { opacity: 0.7 }]}
+        style={[styles.glow, { borderRadius: radius, boxShadow: shadow } as never, Platform.OS !== 'web' && { opacity: 0.7 }]}
       /> : null}
       {children}
     </View>
