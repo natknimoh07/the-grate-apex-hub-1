@@ -13,10 +13,11 @@ export type CourseCover = { src: string; width: number; height: number; alt: str
 export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
   'hb2-anatomy': { src: '/images/course-covers/hb2-anatomy-v2.jpg', width: 1080, height: 1080, alt: 'Layers of the human body: lymph vessels, blood vessels and heart, brain and nerves, muscles and the skeleton' },
   'hb2-physiology': { src: '/images/course-covers/hb2-physiology-v2.jpg', width: 618, height: 1080, alt: 'A doctor holding a stethoscope in front of a glowing heartbeat trace' },
-  // HB1 Semester 1 (owner, 2026-12-20: "new HB1 topic cards"); Algebra has no picture yet.
+  // HB1 Semester 1 (owner, 2026-12-20: "new HB1 topic cards").
   'bmc': { src: '/images/course-covers/hb1-bmc-v2.jpg', width: 960, height: 480, alt: 'Plastic molecule models over the periodic table' },
   'biolchem': { src: '/images/course-covers/hb1-biolchem-v2.jpg', width: 1472, height: 828, alt: 'A chemistry bench with glassware in front of a periodic table' },
   'cellstruct': { src: '/images/course-covers/hb1-cellstruct-v3.jpg', width: 1246, height: 832, alt: 'Gloved hands placing a tissue sample on a slide with tweezers' },
+  'algebra': { src: '/images/course-covers/hb1-algebra-v2.jpg', width: 944, height: 944, alt: 'A page of printed algebra equations in close-up' },
   'compapp': { src: '/images/course-covers/hb1-compapp-v3.jpg', width: 1205, height: 832, alt: 'The Excel and PowerPoint logos on a starry background' },
   'commskills': { src: '/images/course-covers/hb1-commskills-v2.jpg', width: 736, height: 981, alt: 'English vocabulary and grammar books with a handwritten notebook' },
   'medgen': { src: '/images/course-covers/hb1-medgen-v2.jpg', width: 1472, height: 828, alt: 'A glowing blue DNA double helix' },
