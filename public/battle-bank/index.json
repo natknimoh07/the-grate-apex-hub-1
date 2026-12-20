@@ -1624,7 +1624,7 @@
   {
    "id": "medgen",
    "name": "Basic Medical Genetics",
-   "total": 3038,
+   "total": 4308,
    "topics": [
     {
      "id": "Apoptosis & Programmed Cell Death",
@@ -1632,7 +1632,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 40
+     "unrated": 61
     },
     {
      "id": "Bacterial Genetics & Bacteriophage Biology",
@@ -1640,7 +1640,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 54
+     "unrated": 85
     },
     {
      "id": "Banding",
@@ -1712,7 +1712,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 320
+     "unrated": 391
     },
     {
      "id": "Cell Structure & Organelles",
@@ -1720,7 +1720,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 435
+     "unrated": 495
     },
     {
      "id": "Centrioles",
@@ -1760,7 +1760,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 208
+     "unrated": 435
     },
     {
      "id": "Chromosomal",
@@ -1872,7 +1872,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 33
+     "unrated": 151
     },
     {
      "id": "Dominance",
@@ -1920,7 +1920,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 137
+     "unrated": 285
     },
     {
      "id": "Gene structure",
@@ -1976,7 +1976,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 56
+     "unrated": 89
     },
     {
      "id": "Immunology & Immunoglobulins",
@@ -2104,7 +2104,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 651
+     "unrated": 886
     },
     {
      "id": "Mitochondria",
@@ -2160,7 +2160,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 209
+     "unrated": 423
     },
     {
      "id": "Mutagens",
@@ -2280,7 +2280,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 76
+     "unrated": 81
     },
     {
      "id": "Probability",
@@ -2296,7 +2296,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 61
+     "unrated": 101
     },
     {
      "id": "Regulation",
@@ -2352,7 +2352,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 356
+     "unrated": 423
     },
     {
      "id": "Sex-linkage",

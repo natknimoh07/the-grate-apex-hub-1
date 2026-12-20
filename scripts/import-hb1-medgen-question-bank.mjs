@@ -36,8 +36,9 @@ for (const set of bank.sets) {
 
 // 2. New sets.
 const haveIds = new Set();
-const haveStems = new Set();
-for (const set of bank.sets) for (const q of set.questions) { haveIds.add(q.id); haveStems.add(norm(q.q)); }
+const key = (q, o) => `${norm(q)}||${o.map(norm).sort().join('|')}`;
+const haveKeys = new Set(); // exact repeats only: same wording AND same options
+for (const set of bank.sets) for (const q of set.questions) { haveIds.add(q.id); haveKeys.add(key(q.q, q.o)); }
 let added = 0;
 let skipped = 0;
 for (const incoming of data.sets) {
@@ -49,10 +50,10 @@ for (const incoming of data.sets) {
     throw new Error(`Set ${incoming.id} already exists as "${set.name}"`);
   }
   for (const q of incoming.questions) {
-    if (haveIds.has(q.id) || haveStems.has(norm(q.q))) { skipped++; continue; }
+    if (haveIds.has(q.id) || haveKeys.has(key(q.q, q.o))) { skipped++; continue; }
     set.questions.push(q);
     haveIds.add(q.id);
-    haveStems.add(norm(q.q));
+    haveKeys.add(key(q.q, q.o));
     added++;
   }
 }
