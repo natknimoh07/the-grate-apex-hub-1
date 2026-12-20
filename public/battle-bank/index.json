@@ -1624,7 +1624,7 @@
   {
    "id": "medgen",
    "name": "Basic Medical Genetics",
-   "total": 2000,
+   "total": 3038,
    "topics": [
     {
      "id": "Apoptosis & Programmed Cell Death",
@@ -1632,7 +1632,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 38
+     "unrated": 40
     },
     {
      "id": "Bacterial Genetics & Bacteriophage Biology",
@@ -1712,7 +1712,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 128
+     "unrated": 320
     },
     {
      "id": "Cell Structure & Organelles",
@@ -1760,7 +1760,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 66
+     "unrated": 208
     },
     {
      "id": "Chromosomal",
@@ -1920,7 +1920,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 129
+     "unrated": 137
     },
     {
      "id": "Gene structure",
@@ -2104,7 +2104,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 120
+     "unrated": 651
     },
     {
      "id": "Mitochondria",
@@ -2352,7 +2352,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 193
+     "unrated": 356
     },
     {
      "id": "Sex-linkage",
