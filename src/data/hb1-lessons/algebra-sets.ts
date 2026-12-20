@@ -157,6 +157,14 @@ export const algebraSets: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'alst-more',
+      title: 'The empty set and disjoint sets',
+      kicker: 'Two definitions',
+      blocks: [
+        { k: 'p', x: '<mark>The set with <b>no elements</b> is the <b>empty set</b> (written ∅ or { }); two sets with <b>no elements in common</b> are <b>disjoint</b>, so their intersection is the empty set.</mark>', lede: 1 },
+      ],
+    },
   ],
   quiz: [
     ['The five babies (3.2, 3.7, 1.4, 2.8, 3.3 kg) weigh in total', '14.4 kg', ['13.4 kg', '14.8 kg', '12.9 kg'], 'Add the five.', 'Summation'],
@@ -184,5 +192,7 @@ export const algebraSets: Hb1Lesson = {
     ['20 students, 16 French, 10 English, all at least one: both =', '6', ['4', '10', '14'], '26 − 20.', 'Venn'],
     ['In the three-book problem, how many had all three books?', '3', ['7', '13', '6'], '50 − 47.', 'Venn'],
     ['n(A) = 50, n(B) = 40, n(A ∪ B) = 70: n(A ∩ B) =', '20', ['10', '30', '90'], '50 + 40 − 70.', 'Venn'],
+    ['The set containing no elements is called the', 'Empty set', ['Universal set', 'Singleton set', 'Complement set'], 'Written ∅.', 'Sets'],
+    ['Two sets with no elements in common are said to be', 'Disjoint', ['Equal', 'Equivalent', 'Complementary'], 'Intersection is empty.', 'Sets'],
   ],
 };

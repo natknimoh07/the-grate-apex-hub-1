@@ -116,6 +116,15 @@ export const compappFormulas: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'cpfm-more',
+      title: 'Joining text, order of operations and the status bar',
+      kicker: 'Small points that are asked',
+      blocks: [
+        { k: 'p', x: '<mark>The <b>ampersand (&)</b> is the text concatenation operator: ="Ama"&" Mensah" joins two strings into one.</mark> The order in which Excel works out a formula is the <b>order of operations</b>: brackets, exponents, multiplication and division (left to right), then addition and subtraction, and comparisons such as >= last.', lede: 1 },
+        { k: 'p', x: 'The <b>Indicators</b> on the status bar show the mode of operation (Ready, Enter, Edit) and whether Caps Lock or Num Lock is on.' },
+      ],
+    },
   ],
   quiz: [
     ['A cell holding a formula displays', 'Its result', ['The formula text', 'Nothing until printed', 'Its cell address'], 'The bar shows the formula.', 'Formulas'],
@@ -143,5 +152,8 @@ export const compappFormulas: Hb1Lesson = {
     ['A range name may start with', 'A letter or underscore', ['A digit from 0 to 9', 'A hyphen or dash', 'A space then a letter'], 'Naming rule.', 'Names'],
     ['Which is NOT allowed in a range name?', 'A space', ['An underscore', 'A full stop', 'A digit after a letter'], 'Use _ instead.', 'Names'],
     ['To create several names in one go, use the', 'Name Manager', ['Name box only', 'Status bar', 'Page Setup dialog'], 'Formulas tab.', 'Names'],
+    ['The text concatenation operator used to join two strings into one is the', 'Ampersand (&)', ['Plus sign (+)', 'Comma (,)', 'Colon (:)'], '="A"&"B" gives AB.', 'Formulas'],
+    ['The order in which Excel evaluates a formula’s operations is known as', 'Order of operations', ['Order of entry', 'Order of precedence list', 'Sort order'], 'Brackets first.', 'Formulas'],
+    ['Which of the following displays the mode of operation?', 'Indicators on the status bar', ['The formula bar at the top', 'The ribbon tabs at the top', 'The sheet tabs at the bottom'], 'Ready, Enter, Edit.', 'Excel window'],
   ],
 };

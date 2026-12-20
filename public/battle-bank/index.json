@@ -4413,7 +4413,7 @@
   {
    "id": "algebra",
    "name": "Algebra",
-   "total": 1216,
+   "total": 1224,
    "topics": [
     {
      "id": "Absolute value",
@@ -4725,7 +4725,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 11
+     "unrated": 12
     },
     {
      "id": "Equations & Coordinate Geometry",
@@ -4853,7 +4853,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 12
+     "unrated": 13
     },
     {
      "id": "Functions and Limits",
@@ -5496,6 +5496,14 @@
      "unrated": 4
     },
     {
+     "id": "Sequences",
+     "title": "Sequences",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
      "id": "Sequences & Factorials",
      "title": "Sequences & Factorials",
      "easy": 0,
@@ -5573,7 +5581,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 6
+     "unrated": 8
     },
     {
      "id": "Sets & Indices",
@@ -5710,6 +5718,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 6
+    },
+    {
+     "id": "Trig equations",
+     "title": "Trig equations",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Trig Equations",
@@ -7338,7 +7354,7 @@
   {
    "id": "compapp",
    "name": "Computer Appreciation",
-   "total": 1115,
+   "total": 1122,
    "topics": [
     {
      "id": "Absolute & Mixed References",
@@ -7701,12 +7717,28 @@
      "unrated": 5
     },
     {
+     "id": "Excel window",
+     "title": "Excel window",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
      "id": "File Naming",
      "title": "File Naming",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 5
+    },
+    {
+     "id": "Files",
+     "title": "Files",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Filling",
@@ -7786,7 +7818,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 4
+     "unrated": 6
     },
     {
      "id": "Formulas, Operators & Cell Referencing",
@@ -8323,6 +8355,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 10
+    },
+    {
+     "id": "Slide show",
+     "title": "Slide show",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
     },
     {
      "id": "Slide Views",

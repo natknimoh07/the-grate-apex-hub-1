@@ -142,6 +142,15 @@ export const algebraEquations: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'aleq-more',
+      title: 'Extraneous roots and trigonometric equations as quadratics',
+      kicker: 'Checking answers and substituting',
+      blocks: [
+        { k: 'p', x: '<mark>An <b>extraneous root</b> is a solution that appears during the solving process but <b>does not satisfy the original equation</b>, so every answer from squaring or clearing denominators must be checked.</mark>', lede: 1 },
+        { k: 'p', x: 'A trig equation with both sin and cos can become a quadratic in one function by using sin²θ = 1 − cos²θ. For 1 + cosθ = 2sin²θ this gives 2cos²θ + cosθ − 1 = 0, which factorises as (2cosθ − 1)(cosθ + 1) = 0, so cosθ = ½ or cosθ = −1. For 3sin²x + 2cosx = 2 the same substitution gives 3cos²x − 2cosx − 1 = 0, so cosx = −⅓ or cosx = 1.' },
+      ],
+    },
   ],
   quiz: [
     ['The domain of x in 1/x = 2/(x − 3) is', 'All reals except 0 and 3', ['All reals except −3', 'All reals except 0 only', 'All positive reals only'], 'Denominators cannot be 0.', 'Basics'],
@@ -169,5 +178,9 @@ export const algebraEquations: Hb1Lesson = {
     ['The roots of x³ − 4x² − 9x + 36 = 0 are', '−3, 3 and 4', ['−4, 3 and 9', '3, 4 and 9', '−3, −4 and 3'], 'Group.', 'Cubics'],
     ['The roots of x³ − 7x − 6 = 0 are', '−2, −1 and 3', ['2, 1 and −3', '−3, 1 and 2', '−6, 1 and 7'], 'x = −1 first.', 'Cubics'],
     ['A named formula for cubic roots is', 'Cardano’s formula', ['Pascal’s formula', 'Euler’s formula', 'Newton’s formula'], 'On the slides.', 'Cubics'],
+    ['A solution found while solving that does not satisfy the original equation is called an', 'Extraneous root', ['Double root', 'Complex root', 'Rational root'], 'Always check.', 'Equations'],
+    ['Given 1 + cosθ = 2sin²θ, which quadratic in cosθ results from sin²θ = 1 − cos²θ?', '2cos²θ + cosθ − 1 = 0', ['2cos²θ − cosθ − 1 = 0', '2cos²θ + cosθ + 1 = 0', 'cos²θ + 2cosθ − 1 = 0'], '1 + c = 2 − 2c².', 'Trig equations'],
+    ['Solving (2cosθ − 1)(cosθ + 1) = 0 gives', 'cosθ = ½ or cosθ = −1', ['cosθ = 2 or cosθ = 1', 'cosθ = −½ or cosθ = 1', 'cosθ = ½ or cosθ = 1'], 'Set each factor to zero.', 'Trig equations'],
+    ['Substituting sin²x = 1 − cos²x in 3sin²x + 2cosx = 2 gives 3cos²x − 2cosx − 1 = 0, so', 'cosx = −⅓ or cosx = 1', ['cosx = ⅓ or cosx = −1', 'cosx = −⅓ or cosx = −1', 'cosx = 3 or cosx = −1'], '(3c + 1)(c − 1) = 0.', 'Trig equations'],
   ],
 };

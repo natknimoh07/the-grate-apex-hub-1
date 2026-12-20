@@ -122,6 +122,14 @@ export const algebraSequences: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'alsq-more',
+      title: 'Recursive formulas',
+      kicker: 'Each term from the ones before',
+      blocks: [
+        { k: 'p', x: '<mark>A <b>recursive formula</b> defines each term of a sequence <b>in terms of previous terms</b>, for example a<sub>n</sub> = a<sub>n−1</sub> + d, together with the first term.</mark> An explicit formula gives a<sub>n</sub> straight from n.', lede: 1 },
+      ],
+    },
   ],
   quiz: [
     ['A series is formed when the terms of a sequence are', 'Added', ['Multiplied', 'Reversed', 'Squared'], 'Definition.', 'Basics'],
@@ -149,5 +157,6 @@ export const algebraSequences: Hb1Lesson = {
     ['GH¢30m car at 15% depreciation is sold below GH¢5.5m after', '11 years', ['10 years', '12 years', '6 years'], '0.85ⁿ under 0.1833.', 'Applications'],
     ['−6x/((x + 5)(x − 5)) in partial fractions is', '−3/(x + 5) − 3/(x − 5)', ['3/(x + 5) − 3/(x − 5)', '−3/(x + 5) + 3/(x − 5)', '3/(x + 5) + 3/(x − 5)'], 'x = ±5.', 'Partial fractions'],
     ['The sum of n terms of log x + log x² + log x⁴ + … is the first term times', '2ⁿ − 1', ['2ⁿ', 'n²', '2n − 1'], 'Powers of 2.', 'Partial fractions'],
+    ['A formula that defines each term of a sequence in terms of previous terms is called', 'A recursive formula', ['An explicit formula', 'A closed-form formula', 'A summation formula'], 'Needs the first term too.', 'Sequences'],
   ],
 };

@@ -97,6 +97,14 @@ export const compappPptShow: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'cpps-more',
+      title: 'Presenter view',
+      kicker: 'Seeing your notes while the audience sees the slide',
+      blocks: [
+        { k: 'p', x: '<mark><b>Presenter view</b> lets the presenter see their speaker notes, the next slide and a timer on their own screen while the audience sees only the current slide.</mark> It is also the view for rehearsing with timings while seeing the notes.', lede: 1 },
+      ],
+    },
   ],
   quiz: [
     ['The default PowerPoint view is', 'Normal', ['Slide Sorter', 'Slide Show', 'Reading View'], 'Create and edit.', 'Views'],
@@ -124,5 +132,6 @@ export const compappPptShow: Hb1Lesson = {
     ['By default a slide advances to the next one', 'On a mouse click', ['After 5 seconds', 'After 10 seconds', 'When the audio ends'], 'Or Enter.', 'Advancing'],
     ['Automatic slide timings are most useful for', 'An unattended show', ['Printing handouts', 'Editing in Normal view', 'Saving as PDF'], 'Trade-fair booth.', 'Advancing'],
     ['The timing for automatic advance is entered in the field', 'After', ['On Mouse Click', 'Duration', 'Delay'], 'Advance Slide.', 'Advancing'],
+    ['Which view lets a presenter see notes and upcoming slides while the audience sees only the slide?', 'Presenter view', ['Slide Sorter view', 'Reading view', 'Outline view'], 'Two screens, two views.', 'Slide show'],
   ],
 };

@@ -147,6 +147,14 @@ export const algebraFunctions: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'alfn-more',
+      title: 'Asymptotes',
+      kicker: 'A line a graph approaches',
+      blocks: [
+        { k: 'p', x: '<mark>A line that the graph of a function <b>approaches but never touches</b> is an <b>asymptote</b>: vertical where the denominator is zero, horizontal where the function levels off.</mark>', lede: 1 },
+      ],
+    },
   ],
   quiz: [
     ['In f : X → Y, the set X is the', 'Domain', ['Co-domain', 'Range', 'Image'], 'Inputs.', 'Functions'],
@@ -175,5 +183,6 @@ export const algebraFunctions: Hb1Lesson = {
     ['(x² − 4)/(x − 2) at x = 2 is', 'Discontinuous (undefined)', ['Continuous with value 4', 'Continuous with value 0', 'Continuous with value 2'], 'f(2) not defined.', 'Continuity'],
     ['x + 2 (x ≤ 1), x² + 3 (x > 1) at x = 1 is', 'Discontinuous', ['Continuous', 'Undefined at 1', 'Continuous from the right only'], 'Left 3, right 4.', 'Continuity'],
     ['√(4 − 3x)/(x − 1) is continuous for', 'x ≤ 4/3, x ≠ 1', ['x ≥ 4/3', 'All real x', 'x < 1 only'], 'Root and denominator.', 'Continuity'],
+    ['A line that a function’s graph approaches but never touches is called an', 'Asymptote', ['Intercept', 'Tangent', 'Axis of symmetry'], 'Vertical or horizontal.', 'Functions'],
   ],
 };

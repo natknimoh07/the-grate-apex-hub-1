@@ -97,6 +97,18 @@ export const compappFiles: Hb1Lesson = {
         ] }] },
       ],
     },
+    {
+      id: 'cpfl-more',
+      title: 'File types, AutoRecover and macros',
+      kicker: 'Short facts that questions repeat',
+      blocks: [
+        { k: 'p', x: '<mark>A modern Excel workbook that can store <b>macros</b> is saved with the extension <b>.xlsm</b>; a plain .xlsx file cannot hold them.</mark> Macros record a series of steps so they can be replayed, so they are used to perform <b>repetitive</b> tasks.', lede: 1 },
+        { k: 'ul', items: [
+          '<b>AutoRecover</b> periodically saves a backup copy of the workbook in case of a crash or power failure.',
+          'A presentation saved as <b>PDF</b> (Export) keeps its pages as a fixed, static document that anyone can open.',
+        ] },
+      ],
+    },
   ],
   quiz: [
     ['When Excel starts, the blank workbook is titled', 'Book1', ['Sheet1', 'Workbook', 'Document1'], 'Default name.', 'Workbooks'],
@@ -121,5 +133,8 @@ export const compappFiles: Hb1Lesson = {
     ['Consolidate is found under Data →', 'Data Tools', ['Sort & Filter', 'Get Data', 'Outline'], 'Data tab.', 'Consolidating'],
     ['If the source sheets have identical layouts, consolidate by', 'Position', ['Category', 'Colour', 'Date'], 'Clear Top row / Left column.', 'Consolidating'],
     ['To keep the consolidated total up to date, tick', 'Create links to source data', ['Top row only', 'Left column only', 'Encrypt with Password'], 'Links update.', 'Consolidating'],
+    ['Which file extension identifies a modern Excel workbook that can store macros?', '.xlsm', ['.xlsx', '.xltx', '.csv'], 'Macro-enabled workbook.', 'Files'],
+    ['Which feature periodically saves a backup copy of a workbook in case of a crash?', 'AutoRecover', ['Track Changes', 'Print Preview', 'Freeze Panes'], 'Recovers unsaved work.', 'Files'],
+    ['Macros are used to perform ____ tasks.', 'Repetitive', ['Random', 'One-off', 'Graphical only'], 'Replaying recorded steps.', 'Files'],
   ],
 };
