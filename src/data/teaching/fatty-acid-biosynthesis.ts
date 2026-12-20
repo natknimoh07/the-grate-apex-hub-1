@@ -99,7 +99,7 @@ export const teaching: Teaching = {
       'The cycle then repeats: condensation joins the chain on ACP₁ to the new malonyl group, adding two carbons; then reduction, dehydration and reduction saturate it. Each round lengthens the chain by two carbons: four, six, eight, and so on, up to sixteen.',
     ],
     3: [
-      'Each turn of the cycle follows the same pattern. After two carbons are added, the β-keto group is fully saturated by three activities working in order: the ketoreductase (KR), the dehydratase (DH) and the enoyl reductase (ER). The chain moves between these active sites while attached to the flexible phosphopantetheine arm of the acyl carrier protein, which swings it from one site to the next.',
+      'Each turn of the cycle follows the same pattern.\nAfter two carbons are added, the β-keto group is fully saturated by three activities working in order:\n- The ketoreductase (KR)\n- The dehydratase (DH)\n- The enoyl reductase (ER).\nThe chain moves between these active sites while attached to the flexible phosphopantetheine arm of the acyl carrier protein, which swings it from one site to the next.',
       'When the chain reaches 16 carbons, the cycle stops. In animals, the synthase’s active site cannot accommodate a longer chain, and a final enzyme, the thioesterase (TE), now acts. It breaks the thioester bond holding the chain on the carrier by adding water, releasing free palmitate (a saturated 16-carbon fatty acid) and freeing the carrier for the next round of synthesis.',
       'In bacteria such as *E. coli*, the chain is not released as free palmitate; instead, palmitoyl-ACP is passed directly into the synthesis of membrane lipids such as triglycerides and phospholipids.',
     ],

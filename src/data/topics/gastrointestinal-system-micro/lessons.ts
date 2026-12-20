@@ -34,8 +34,8 @@ const lesson1: Draft = {
       kind: 'structure',
       paragraphs: [
         'The oral cavity contains the tongue, teeth and their supporting structures, and receives the major salivary glands (parotid, submandibular, sublingual) and the minor ones (buccal, labial, lingual, palatine) (slides 5, 6). Tonsils — palatine, tubal, pharyngeal and lingual — guard its back (slide 7).',
-        'It has two parts. The vestibule lies between the teeth and gums and the lips and cheeks; the oral cavity proper lies inside the teeth. They communicate only at the retromolar region. The mouth matters for chewing, tasting, speech and facial expression (slide 8).',
-        'The cavity proper is bounded in front and at the sides by the teeth and gums, above by the palate, and below by the tongue and the mucosa supported by the geniohyoid and mylohyoid muscles. Behind, it opens into the oropharynx through the oropharyngeal isthmus (fauces) (slide 9). Its main structures are the lips, teeth, tongue, oral mucosa and salivary glands (slide 10).',
+        'It has two parts. The **vestibule** lies between the teeth and gums and the lips and cheeks; the oral cavity proper lies inside the teeth. They communicate only at the retromolar region. The mouth matters for chewing, tasting, speech and facial expression (slide 8).',
+        'The cavity proper is bounded in front and at the sides by the teeth and gums, above by the palate, and below by the tongue and the mucosa supported by the geniohyoid and mylohyoid muscles. Behind, it opens into the oropharynx through the oropharyngeal isthmus (**fauces**) (slide 9). Its main structures are the lips, teeth, tongue, oral mucosa and salivary glands (slide 10).',
       ],
       terms: [
         { term: 'Vestibule', meaning: 'The space between the teeth and gums and the lips and cheeks.' },
@@ -109,7 +109,7 @@ const lesson2: Draft = {
       kind: 'structure',
       paragraphs: [
         'The tongue is a muscular organ projecting into the mouth from its floor, built of extrinsic and intrinsic lingual muscles. Its skeletal muscle is mixed with glands (a musculoglandular look), and the fibres run in three planes at right angles, which gives the tongue great flexibility and precision (slide 36).',
-        'The dorsum has an anterior two-thirds and a posterior third separated by the V-shaped sulcus terminalis. At its apex is the foramen caecum, the remnant of the place where the floor of the embryonic pharynx pushed out to form the thyroid gland (slide 37). In front of the sulcus the dorsum is covered by lingual papillae, which with their taste buds make up the specialised mucosa (slide 38).',
+        'The dorsum has an anterior two-thirds and a posterior third separated by the V-shaped **sulcus terminalis**. At its apex is the **foramen caecum**, the remnant of the place where the floor of the embryonic pharynx pushed out to form the thyroid gland (slide 37). In front of the sulcus the dorsum is covered by lingual papillae, which with their taste buds make up the specialised mucosa (slide 38).',
       ],
       terms: [
         { term: 'Sulcus terminalis', meaning: 'The V-shaped groove dividing the anterior two-thirds from the posterior third of the tongue.' },
@@ -137,7 +137,7 @@ const lesson2: Draft = {
       title: 'Taste buds',
       kind: 'structure',
       paragraphs: [
-        'Taste buds are found on fungiform, foliate and circumvallate papillae. They are oval, pale-staining bodies that span the full thickness of the epithelium and open at the surface through a small taste pore (slide 56).',
+        'Taste buds are found on fungiform, foliate and circumvallate papillae. They are oval, pale-staining bodies that span the full thickness of the epithelium and open at the surface through a small **taste pore** (slide 56).',
       ],
       table: {
         columns: ['Cell', 'Features (slides 59–61)'],
@@ -340,8 +340,8 @@ const lesson4: Draft = {
       title: 'Regions of the stomach',
       kind: 'comparison',
       paragraphs: [
-        'Histologically the stomach is divided by the type of gland in its mucosa, not by position: the cardia near the oesophageal opening (cardiac glands), the fundic region — fundus and body, the largest part (fundic or gastric glands) — and the pylorus before the pyloric sphincter (pyloric glands) (slide 166).',
-        'Rugae are folds of mucosa and submucosa. They do not increase the surface area but let the stomach expand as it fills. At higher power the surface is dotted with openings, the gastric pits or foveolae, into which the glands open (slides 168, 169).',
+        'Histologically the stomach is divided by the type of gland in its mucosa, not by position:\n- The cardia near the oesophageal opening (cardiac glands)\n- The fundic region — fundus and body\n- The largest part (fundic or gastric glands) —\n- The pylorus before the pyloric sphincter (pyloric glands) (slide 166).',
+        '**Rugae** are folds of mucosa and submucosa. They do not increase the surface area but let the stomach expand as it fills. At higher power the surface is dotted with openings, the **gastric pits** or foveolae, into which the glands open (slides 168, 169).',
       ],
       table: {
         columns: ['Region', 'Pits and glands', 'Main cells (slides 174–179)'],
@@ -438,7 +438,7 @@ const lesson5: Draft = {
       title: 'The large intestine and appendix',
       kind: 'structure',
       paragraphs: [
-        'The large intestine is the caecum, vermiform appendix, colon (ascending, transverse, descending, sigmoid), rectum and anal canal (slide 231). In the caecum and colon the outer longitudinal muscle is gathered into three bands, the taeniae coli, with only a very thin sheet between them; the rectum, anal canal and appendix have none. Bundles from the taeniae penetrate the circular layer irregularly, forming sacculations, the haustra coli. Small fatty projections of the serosa are the omental appendices (slides 235, 236, 247). The muscle produces segmentation and peristalsis (slide 235).',
+        'The large intestine is the caecum, vermiform appendix, colon (ascending, transverse, descending, sigmoid), rectum and anal canal (slide 231). In the caecum and colon the outer longitudinal muscle is gathered into three bands, the **taeniae coli**, with only a very thin sheet between them; the rectum, anal canal and appendix have none. Bundles from the taeniae penetrate the circular layer irregularly, forming sacculations, the **haustra** coli. Small fatty projections of the serosa are the omental appendices (slides 235, 236, 247). The muscle produces segmentation and peristalsis (slide 235).',
         'Goblet cells are more numerous than in the small intestine; their mucus lubricates the increasingly solid contents. Absorptive and goblet cells turn over every 6 days, enteroendocrine cells up to every 4 weeks (slide 239). The submucosa is standard, and there may be an adventitia or serosa (slide 248).',
       ],
       table: {
@@ -483,7 +483,7 @@ const lesson5: Draft = {
       title: 'Junctions of the tract',
       kind: 'comparison',
       paragraphs: [
-        'The lining changes abruptly at four junctions: gastro-oesophageal, gastroduodenal, ileocaecal and anorectal. Along the tract the epithelium is: oesophagus stratified squamous non-keratinised; stomach simple columnar; small and large intestine simple columnar with a brush border and goblet cells; anal canal stratified squamous non-keratinised; anus stratified squamous keratinised (slides 274, 275).',
+        'The lining changes abruptly at four junctions: gastro-oesophageal, gastroduodenal, ileocaecal and anorectal.\nAlong the tract the epithelium is:\n- Oesophagus stratified squamous non-keratinised\n- Stomach simple columnar\n- Small and large intestine simple columnar with a brush border and goblet cells\n- Anal canal stratified squamous non-keratinised\n- Anus stratified squamous keratinised (slides 274, 275).',
         'At the gastro-oesophageal junction the stratified squamous epithelium changes suddenly to simple columnar mucus-secreting gastric epithelium; oesophageal glands may be seen in the submucosa (slide 276).',
         'At the anorectal junction the simple columnar lining changes to stratified squamous non-keratinised. Rectal glands are shorter and farther apart than in the colon; the muscularis mucosae and glands end near the anal valves; the lamina propria is replaced by dense irregular connective tissue low in the canal. The internal anal sphincter (smooth) gives way lower down to the external anal sphincter (skeletal), with the levator ani outside it (slide 277).',
       ],
@@ -518,7 +518,7 @@ const lesson6: Draft = {
       kind: 'structure',
       paragraphs: [
         'The liver is the largest gland and largest internal organ, about 1.5 kg (2.5% of adult body weight), in the right upper and part of the left upper quadrant, protected by the ribs (slides 283, 284).',
-        'It is wrapped in a fibrous capsule (Glisson’s capsule) covered by visceral peritoneum, except where it touches the diaphragm or other organs. Septa from the capsule divide it into right, left, caudate and quadrate lobes, which are divided further into lobules (slides 284–286).',
+        'It is wrapped in a fibrous capsule (**Glisson’s capsule**) covered by visceral peritoneum, except where it touches the diaphragm or other organs. Septa from the capsule divide it into right, left, caudate and quadrate lobes, which are divided further into lobules (slides 284–286).',
         'The liver develops as an endodermal outgrowth of the foregut at the site of the future duodenum, the hepatic diverticulum, whose cells multiply into hepatocytes arranged in liver cords (slide 287). Hepatocytes are polyhedral (slide 294). Blood leaves through three hepatic veins, formed from sublobular veins that collect from the central veins, and drains into the IVC (slide 300).',
       ],
       terms: [{ term: 'Glisson’s capsule', meaning: 'The fibrous capsule of the liver.' }],
@@ -596,8 +596,8 @@ const lesson6: Draft = {
       title: 'The pancreas',
       kind: 'structure',
       paragraphs: [
-        'The exocrine pancreas is a serous gland of acini. Its ducts start inside the acini as centroacinar cells, then run intercalated ducts → intralobular ducts → interlobular ducts → the main pancreatic duct (of Wirsung). There are no striated ducts, which helps tell it from the parotid (slide 340).',
-        'The endocrine pancreas is the islets of Langerhans, pale clusters among the acini, with α cells, β cells and δ (delta) cells (slide 346). In textbooks α cells make glucagon, β cells insulin and δ cells somatostatin; the acini make digestive enzymes and the ducts add bicarbonate under secretin.',
+        'The exocrine pancreas is a serous gland of acini. Its ducts start inside the acini as **centroacinar cells**, then run intercalated ducts → intralobular ducts → interlobular ducts → the main pancreatic duct (of Wirsung). There are no striated ducts, which helps tell it from the parotid (slide 340).',
+        'The endocrine pancreas is the **islets of Langerhans**, pale clusters among the acini, with α cells, β cells and δ (delta) cells (slide 346). In textbooks α cells make glucagon, β cells insulin and δ cells somatostatin; the acini make digestive enzymes and the ducts add bicarbonate under secretin.',
       ],
       terms: [
         { term: 'Centroacinar cells', meaning: 'Pale duct cells that start the duct system inside a pancreatic acinus.' },

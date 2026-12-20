@@ -26,8 +26,8 @@ const lesson1: Draft = {
       kind: 'overview',
       paragraphs: [
         'Sperm are moved by muscular contractions of the uterus and uterine tubes and by their own swimming. Getting from the cervix to the oviduct takes at least 2–7 hours (slide 2).',
-        'Once they reach the isthmus of the tube, sperm slow down and stop migrating. At ovulation they become active again, attracted by chemicals (chemoattractants) released by the cumulus cells around the oocyte, and swim on to the ampulla (slide 3).',
-        'Thermotaxis: through most of the tube the sperm steer by temperature, because the tube holding the ovulated oocyte is slightly warmer; close to the fertilization site they switch to following the egg’s chemical signal (slide 5).',
+        'Once they reach the isthmus of the tube, sperm slow down and stop migrating. At ovulation they become active again, attracted by chemicals (chemoattractants) released by the cumulus cells around the oocyte, and swim on to the **ampulla** (slide 3).',
+        '**Thermotaxis**: through most of the tube the sperm steer by temperature, because the tube holding the ovulated oocyte is slightly warmer; close to the fertilization site they switch to following the egg’s chemical signal (slide 5).',
       ],
       terms: [
         { term: 'Ampulla', meaning: 'The wide outer part of the uterine tube, the usual site of fertilization.' },
@@ -40,7 +40,7 @@ const lesson1: Draft = {
       title: 'Capacitation and hyperactivation',
       kind: 'mechanism',
       paragraphs: [
-        'Before a spermatozoon can fertilize, it must go through capacitation (with hyperactivation) and the acrosome reaction (slide 6).',
+        'Before a spermatozoon can fertilize, it must go through **capacitation** (with **hyperactivation**) and the acrosome reaction (slide 6).',
         'Capacitation is a period of conditioning in the female reproductive tract, in the uterine tubes, lasting about 7 hours. It depends on contact between the sperm and the mucosal lining of the tube. A glycoprotein coat and seminal plasma proteins are stripped from the plasma membrane over the acrosome. Only capacitated sperm can pass through the corona radiata and go on to the acrosome reaction (slides 8–10).',
         'Hyperactivation is the sperm’s ability to swim faster and more forcefully, which helps it push through the zona pellucida to reach the oocyte (slide 12).',
       ],
@@ -54,7 +54,7 @@ const lesson1: Draft = {
       title: 'The acrosome reaction and the zona pellucida',
       kind: 'mechanism',
       paragraphs: [
-        'The acrosome reaction happens after the sperm binds to the zona pellucida of the secondary oocyte and is triggered by zona proteins. It releases the enzymes needed to get through the zona: acrosin and trypsin(-like enzymes) (slide 13).',
+        'The acrosome reaction happens after the sperm binds to the zona pellucida of the secondary oocyte and is triggered by zona proteins. It releases the enzymes needed to get through the zona: **acrosin** and trypsin(-like enzymes) (slide 13).',
         'The zona pellucida is a glycoprotein covering of the oocyte made of four glycoproteins (slides 18, 23):',
       ],
       table: {
@@ -146,7 +146,7 @@ const lesson2: Draft = {
       title: 'Cleavage',
       kind: 'mechanism',
       paragraphs: [
-        'Development aims to turn one cell into a multicellular organism of about 30 trillion cells (slide 33). From the two-cell stage the zygote goes through a series of mitotic divisions. Cleavage is this series of divisions that splits the large zygote into many cells of normal size; each daughter cell is a blastomere. Cleavage runs from the zygote, through compaction, to the morula, and ends as the blastocyst (blastula) stage begins (slide 36).',
+        'Development aims to turn one cell into a multicellular organism of about 30 trillion cells (slide 33). From the two-cell stage the zygote goes through a series of mitotic divisions. **Cleavage** is this series of divisions that splits the large zygote into many cells of normal size; each daughter cell is a blastomere. Cleavage runs from the zygote, through **compaction**, to the morula, and ends as the blastocyst (blastula) stage begins (slide 36).',
         'Up to the eight-cell stage the blastomeres form a loose clump (slide 37). After the third cleavage they make as much contact with each other as they can, forming a compact ball held together by tight junctions — compaction (slide 38). Compaction separates the blastomeres into inner and outer cells with different roles (slide 39).',
         'Cells then divide about every 12 hours, and up to eight generations of mitosis may happen with no growth of the cytoplasm in between (slide 43). The two-cell stage is shown at about 30 hours and the four-cell stage at about 40 hours (slide 46).',
       ],
@@ -170,8 +170,8 @@ const lesson2: Draft = {
       title: 'The morula',
       kind: 'structure',
       paragraphs: [
-        'About 4 days after fertilization the cells of the compacted embryo divide again to make a 16-cell morula (“mulberry”) (slide 40).',
-        'The inner cells of the morula are the inner cell mass, which forms the embryo proper; the surrounding cells are the outer cell mass, which forms the trophoblast and later helps make the placenta (slide 41).',
+        'About 4 days after fertilization the cells of the compacted embryo divide again to make a 16-cell **morula** (“mulberry”) (slide 40).',
+        'The inner cells of the morula are the **inner cell mass**, which forms the embryo proper; the surrounding cells are the outer cell mass, which forms the **trophoblast** and later helps make the placenta (slide 41).',
       ],
       terms: [
         { term: 'Morula', meaning: 'A solid ball of about 16 blastomeres, about day 4.' },
@@ -298,9 +298,9 @@ const lesson3: Draft = {
       title: 'Day 8: two layers from each part',
       kind: 'structure',
       paragraphs: [
-        'Week 2 is the week of twos: implantation is completed; the trophoblast forms cytotrophoblast and syncytiotrophoblast; the embryoblast forms epiblast and hypoblast; two yolk sacs (primary, then secondary) and two new cavities (amniotic and chorionic) appear; extraembryonic mesoderm forms and splits into somatic and splanchnic layers; the primitive uteroplacental circulation starts; and the connecting stalk and prechordal plate form (slides 87, 115).',
+        'Week 2 is the week of twos:\n- Implantation is completed\n- The trophoblast forms cytotrophoblast and **syncytiotrophoblast**\n- The embryoblast forms epiblast and hypoblast\n- Two yolk sacs (primary, then secondary) and two new cavities (amniotic and chorionic) appear\n- Extraembryonic mesoderm forms and splits into somatic and splanchnic layers\n- The primitive uteroplacental circulation starts\n- The connecting stalk and prechordal plate form (slides 87, 115).',
         'On day 8 the blastocyst is partly embedded in the endometrial stroma. The trophoblast has an inner cytotrophoblast of mononucleated cells and an outer syncytiotrophoblast, a multinucleated zone with no cell boundaries. Mitoses are seen in the cytotrophoblast but not the syncytiotrophoblast: cytotrophoblast cells divide, move into the syncytiotrophoblast, fuse and lose their membranes (slides 88, 89).',
-        'The embryoblast also forms two layers: the hypoblast, small cuboidal cells next to the blastocyst cavity, and the epiblast, tall columnar cells next to the amniotic cavity; together they make a flat disc (slide 90). A small cavity in the epiblast enlarges into the amniotic cavity; epiblast cells next to the cytotrophoblast are amnioblasts and, with the rest of the epiblast, line it (slide 91). Near the implantation site the endometrial stroma is oedematous and very vascular, and its large tortuous glands pour out glycogen and mucus (slide 92).',
+        'The embryoblast also forms two layers: the hypoblast, small cuboidal cells next to the blastocyst cavity, and the epiblast, tall columnar cells next to the amniotic cavity; together they make a flat disc (slide 90). A small cavity in the epiblast enlarges into the amniotic cavity; epiblast cells next to the cytotrophoblast are **amnioblasts** and, with the rest of the epiblast, line it (slide 91). Near the implantation site the endometrial stroma is oedematous and very vascular, and its large tortuous glands pour out glycogen and mucus (slide 92).',
       ],
       notes: [{ kind: 'check', text: 'Slide 90 says “these 4 layers form a flat disc”; the disc is bilaminar — two layers, epiblast and hypoblast.' }],
       terms: [
@@ -314,7 +314,7 @@ const lesson3: Draft = {
       title: 'Day 9: the lacunar stage',
       kind: 'structure',
       paragraphs: [
-        'The blastocyst is more deeply embedded, and a fibrin coagulum closes the hole it made in the surface epithelium (slide 93). At the embryonic pole vacuoles appear in the syncytium and fuse into large lacunae — the lacunar stage (slide 94).',
+        'The blastocyst is more deeply embedded, and a fibrin coagulum closes the hole it made in the surface epithelium (slide 93). At the embryonic pole vacuoles appear in the syncytium and fuse into large **lacunae** — the lacunar stage (slide 94).',
         'At the abembryonic pole flattened cells from the hypoblast form a thin exocoelomic (Heuser’s) membrane lining the inner surface of the cytotrophoblast. With the hypoblast it lines the exocoelomic cavity, the primitive yolk sac (slides 95, 96).',
       ],
       terms: [
@@ -352,7 +352,7 @@ const lesson3: Draft = {
         'The surface defect has usually healed. Sometimes the implantation site bleeds because more blood flows into the lacunae; as this happens near day 28 of the cycle it can be mistaken for a period and throw off the expected delivery date (slide 108).',
         'Cytotrophoblast cells grow locally into the syncytiotrophoblast as cell columns covered by syncytium: these are primary villi (slide 110). The chorionic cavity enlarges as soon as it forms while, at the same time, the hypoblast makes more cells (slide 111).',
         'These hypoblast cells migrate along the inside of the exocoelomic membrane and form a new, much smaller cavity within the old one: the secondary (definitive) yolk sac. Large parts of the primary yolk sac are pinched off as exocoelomic cysts, often found in the chorionic cavity, which expands into a large cavity (slides 112, 113).',
-        'Extraembryonic mesoderm lining the inside of the cytotrophoblast is now the chorionic plate. Mesoderm crosses the chorionic cavity only in the connecting stalk, which becomes the umbilical cord once blood vessels develop (slide 114).',
+        'Extraembryonic mesoderm lining the inside of the cytotrophoblast is now the chorionic plate. Mesoderm crosses the chorionic cavity only in the **connecting stalk**, which becomes the umbilical cord once blood vessels develop (slide 114).',
       ],
       terms: [
         { term: 'Primary villus', meaning: 'A column of cytotrophoblast covered by syncytiotrophoblast.' },
@@ -366,7 +366,7 @@ const lesson3: Draft = {
       kind: 'clinical',
       paragraphs: [
         'The syncytiotrophoblast makes hormones, including human chorionic gonadotropin (hCG). By the end of week 2 there is enough hCG to detect by radioimmunoassay, the basis of pregnancy tests (slide 117).',
-        'Half the embryo’s genome is paternal, so it is a potential foreign graft. It is protected by immunosuppressive cytokines and proteins and by an unusual MHC class IB molecule, HLA-G, that blocks its recognition as foreign. In maternal autoimmune disease such as systemic lupus erythematosus, antibodies may attack and reject the conceptus (slides 117, 118).',
+        'Half the embryo’s genome is paternal, so it is a potential foreign graft. It is protected by immunosuppressive cytokines and proteins and by an unusual MHC class IB molecule, **HLA-G**, that blocks its recognition as foreign. In maternal autoimmune disease such as systemic lupus erythematosus, antibodies may attack and reject the conceptus (slides 117, 118).',
       ],
       table: {
         columns: ['Site', 'What happens (slides 118–121)'],
@@ -393,7 +393,7 @@ const lesson3: Draft = {
       title: 'Hydatidiform mole and reproductive failure',
       kind: 'clinical',
       paragraphs: [
-        'Sometimes the trophoblast develops and forms placental membranes with little or no embryonic tissue: a hydatidiform mole. Moles secrete high levels of hCG and may give benign or malignant tumours (invasive mole, choriocarcinoma) (slide 122).',
+        'Sometimes the trophoblast develops and forms placental membranes with little or no embryonic tissue: a **hydatidiform mole**. Moles secrete high levels of hCG and may give benign or malignant tumours (invasive mole, **choriocarcinoma**) (slide 122).',
         'Mole cells are diploid but their whole genome is paternal: most moles come from fertilization of an oocyte with no nucleus, then duplication of the male chromosomes. So male and female pronuclei, though genetically equivalent, differ in function — paternal genes regulate most of trophoblast development, which proceeds even without a female pronucleus (slide 126).',
       ],
       table: {
@@ -440,7 +440,7 @@ const lesson4: Draft = {
       title: 'Gastrulation',
       kind: 'overview',
       paragraphs: [
-        'Gastrulation is the process that turns the early embryo into a body of many cell and tissue types. It begins the embryonic period (weeks 3–8), uses several kinds of morphogenetic movements and shape changes, and turns the bilaminar disc into a trilaminar one; the embryo is now a gastrula (slide 134).',
+        '**Gastrulation** is the process that turns the early embryo into a body of many cell and tissue types. It begins the embryonic period (weeks 3–8), uses several kinds of morphogenetic movements and shape changes, and turns the bilaminar disc into a trilaminar one; the embryo is now a gastrula (slide 134).',
         'It is the most characteristic event of week 3 and sets up all three germ layers: ectoderm, mesoderm and endoderm (slide 135).',
       ],
       terms: [{ term: 'Gastrulation', meaning: 'Formation of the three germ layers from the epiblast in week 3.' }],
@@ -450,7 +450,7 @@ const lesson4: Draft = {
       title: 'The primitive streak',
       kind: 'structure',
       paragraphs: [
-        'Gastrulation starts with the primitive (Spemann’s) streak, a narrow groove on the surface of the epiblast (slide 137). Its cranial end widens into the primitive (Hensen’s) node: a slightly raised area around the small primitive pit. The pit continues caudally down the midline of the streak as a trough, the primitive groove (slides 138–140).',
+        'Gastrulation starts with the primitive (Spemann’s) streak, a narrow groove on the surface of the epiblast (slide 137). Its cranial end widens into the primitive (Hensen’s) node: a slightly raised area around the small primitive pit. The pit continues caudally down the midline of the streak as a trough, the **primitive groove** (slides 138–140).',
         'The streak defines all the main body axes: cranial–caudal (head–tail), dorsal–ventral (back–belly), medial–lateral and left–right. At this stage the embryo is pear-shaped, broad in front and narrow behind (slide 142).',
       ],
       terms: [
@@ -480,8 +480,8 @@ const lesson4: Draft = {
       title: 'The prechordal plate and the two membranes',
       kind: 'structure',
       paragraphs: [
-        'The prechordal plate is a thickening of endoderm at the cranial end (slide 156). Mesoderm migrating cranially passes either side of it (slide 157). It lies between the tip of the notochord and the oropharyngeal membrane (slide 158), and later matters for induction of the forebrain (slide 159).',
-        'The oropharyngeal membrane at the cranial end is tightly stuck ectoderm and endoderm and marks the future opening of the mouth (slide 160). Intraembryonic mesoderm separates ectoderm from endoderm everywhere except cranially (here; future mouth opening, 4th week) and caudally at the cloacal membrane (future anus, 7th week). The primitive streak shrinks and disappears by the end of week 4 (slide 161).',
+        'The **prechordal plate** is a thickening of endoderm at the cranial end (slide 156). Mesoderm migrating cranially passes either side of it (slide 157). It lies between the tip of the notochord and the **oropharyngeal membrane** (slide 158), and later matters for induction of the forebrain (slide 159).',
+        'The oropharyngeal membrane at the cranial end is tightly stuck ectoderm and endoderm and marks the future opening of the mouth (slide 160). Intraembryonic mesoderm separates ectoderm from endoderm everywhere except cranially (here; future mouth opening, 4th week) and caudally at the **cloacal membrane** (future anus, 7th week). The primitive streak shrinks and disappears by the end of week 4 (slide 161).',
       ],
       notes: [{ kind: 'check', text: 'Slide 161 says the prechordal plate “later becomes” the oropharyngeal membrane, while slides 158 and 160 place the plate between the notochord and the membrane. Textbooks treat them as neighbours: the membrane lies just cranial to the plate.' }],
       terms: [
@@ -536,7 +536,7 @@ const lesson4: Draft = {
       title: 'Teratogens and gastrulation defects',
       kind: 'clinical',
       paragraphs: [
-        'The start of week 3 is very sensitive to teratogens: fate maps for organs such as the eyes and brain can already be drawn, and those cells can be damaged. High doses of alcohol now kill cells in the anterior midline, giving midline craniofacial defects and holoprosencephaly: a small forebrain, the two lateral ventricles often merged into one, and eyes close together (hypotelorism) (slides 197, 198). This stage is 2 weeks after fertilization — about 4 weeks after the last period — so a woman may not yet know she is pregnant and take no precautions (slide 198).',
+        'The start of week 3 is very sensitive to teratogens: fate maps for organs such as the eyes and brain can already be drawn, and those cells can be damaged. High doses of alcohol now kill cells in the anterior midline, giving midline craniofacial defects and **holoprosencephaly**: a small forebrain, the two lateral ventricles often merged into one, and eyes close together (hypotelorism) (slides 197, 198). This stage is 2 weeks after fertilization — about 4 weeks after the last period — so a woman may not yet know she is pregnant and take no precautions (slide 198).',
         'Other teratogens of this period: alcohol, caffeine and tobacco; drugs such as thalidomide, temazepam and forms of retinoic acid (vitamin A); radiation; infections (rubella, herpes); and metabolic problems such as folic acid deficiency and diabetes (slide 204). Endoderm and ectoderm meet at the mouth and anus, which is why the upper rectum is endodermal and the lower rectum ectodermal. After gastrulation, cells of each layer can only become cell types of that layer (slide 204).',
       ],
       table: {
@@ -624,7 +624,7 @@ const lesson5: Draft = {
       kind: 'structure',
       paragraphs: [
         'Intermediate mesoderm forms the urogenital ridge, the source of the kidneys and gonads. In the cervical and upper thoracic regions it forms segmented nephrotomes; further caudally it forms the unsegmented nephrogenic cord (slide 189).',
-        'Lateral plate mesoderm is continuous with the extraembryonic mesoderm and is split by the intraembryonic coelom into a parietal (somatic, somatopleure) layer, continuous with the mesoderm over the amnion and lying against ectoderm, and a visceral (splanchnic, splanchnopleure) layer, continuous with the mesoderm over the yolk sac and lying against endoderm. The coelom forms the pericardial, pleural and peritoneal cavities (slide 189).',
+        'Lateral plate mesoderm is continuous with the extraembryonic mesoderm and is split by the intraembryonic coelom into a parietal (somatic, **somatopleure**) layer, continuous with the mesoderm over the amnion and lying against ectoderm, and a visceral (splanchnic, **splanchnopleure**) layer, continuous with the mesoderm over the yolk sac and lying against endoderm. The coelom forms the pericardial, pleural and peritoneal cavities (slide 189).',
       ],
       table: {
         columns: ['Layer', 'Forms (slide 190)'],
@@ -661,7 +661,7 @@ const lesson5: Draft = {
       title: 'The neural crest',
       kind: 'structure',
       paragraphs: [
-        'As the folds fuse, the cells at their tips — the neural crest cells — are not taken into the tube but break away from the neuroectoderm. They lie at first in the midline between the tube and the surface ectoderm, then form two clusters, one on each side of the tube, dorsolaterally (slide 217). The lecture shows a chart of their many derivatives (slide 218).',
+        'As the folds fuse, the cells at their tips — the **neural crest** cells — are not taken into the tube but break away from the neuroectoderm. They lie at first in the midline between the tube and the surface ectoderm, then form two clusters, one on each side of the tube, dorsolaterally (slide 217). The lecture shows a chart of their many derivatives (slide 218).',
       ],
       table: {
         columns: ['Neural crest derivatives (textbook)'],
@@ -681,7 +681,7 @@ const lesson5: Draft = {
       title: 'Neural tube defects',
       kind: 'clinical',
       paragraphs: [
-        'Neural tube defects (NTDs) occur when the tube fails to close. If the cranial region fails, most of the brain does not form: anencephaly (cranioschisis), from failure of the anterior neuropore. Failure anywhere from the cervical region down gives spina bifida, from failure of the posterior neuropore; the commonest site is lumbosacral. Encephaloceles are skin-covered (slides 219, 220). The suffix -schisis means a cleft or split; aperta means open; occulta means hidden (slide 219).',
+        'Neural tube defects (NTDs) occur when the tube fails to close. If the cranial region fails, most of the brain does not form: **anencephaly** (cranioschisis), from failure of the anterior neuropore. Failure anywhere from the cervical region down gives **spina bifida**, from failure of the posterior neuropore; the commonest site is lumbosacral. Encephaloceles are skin-covered (slides 219, 220). The suffix -schisis means a cleft or split; aperta means open; occulta means hidden (slide 219).',
         'Craniorachischisis (total dysraphism) is failure of the whole tube to close, or any defect spanning the cranium and part of the spine. Rachischisis is anencephaly with a continuous spinal defect involving at least the cervical spine (slide 221).',
       ],
       table: {
@@ -764,7 +764,7 @@ const lesson6: Draft = {
       kind: 'structure',
       paragraphs: [
         'Fetal (extraembryonic) membranes develop from the zygote but are not part of the embryo proper: the chorion, amnion, yolk sac, allantois and umbilical cord (slide 244). The placenta is the organ of nutrient and gas exchange between mother and fetus. From week 9 the fetus’s needs rise, so the placenta enlarges its surface between maternal and fetal parts, and the membranes change as more amniotic fluid is made (slide 245).',
-        'It is a fetomaternal organ: the fetal part comes from the chorionic plate (chorion frondosum) — trophoblast and extraembryonic mesoderm; the maternal part comes from the decidua basalis of the endometrium (slide 246).',
+        'It is a fetomaternal organ: the fetal part comes from the chorionic plate (**chorion frondosum**) — trophoblast and extraembryonic mesoderm; the maternal part comes from the **decidua** basalis of the endometrium (slide 246).',
       ],
       table: {
         columns: ['Part of the decidua', 'Where (slide 247)'],
@@ -790,7 +790,7 @@ const lesson6: Draft = {
       kind: 'structure',
       paragraphs: [
         'By the 2nd month the trophoblast has many secondary and tertiary villi, giving it a radial look. Cytotrophoblast cells keep growing out through the syncytium, spread sideways at the endometrium and meet those of neighbouring villi: a thin trophoblastic shell, interrupted where maternal vessels open into the intervillous spaces (slides 250, 251).',
-        'Maternal blood arrives through the spiral arteries. Cytotrophoblast cells released from the ends of anchoring villi invade the ends of the spiral arteries (endovascular invasion), replacing the endothelium to make hybrid vessels of fetal and maternal cells — an epithelial-to-endothelial transition. This turns narrow, high-resistance arteries into wide, low-resistance ones that deliver more blood to the intervillous spaces (slides 252, 253).',
+        'Maternal blood arrives through the **spiral arteries**. Cytotrophoblast cells released from the ends of anchoring villi invade the ends of the spiral arteries (endovascular invasion), replacing the endothelium to make hybrid vessels of fetal and maternal cells — an epithelial-to-endothelial transition. This turns narrow, high-resistance arteries into wide, low-resistance ones that deliver more blood to the intervillous spaces (slides 252, 253).',
         'Between the chorionic and decidual plates lie the intervillous spaces, filled with maternal blood. Daughter villi arise from the tertiary villi: free villi project into the spaces, anchoring villi attach to the basal plate (slide 254).',
       ],
       keyPoints: [
@@ -809,7 +809,7 @@ const lesson6: Draft = {
       title: 'The placental membrane',
       kind: 'structure',
       paragraphs: [
-        'Before 20 weeks the placental barrier has four layers, from fetal to maternal side: the endothelium of the fetal capillaries, the connective tissue of the villus, the cytotrophoblast and the syncytiotrophoblast (slide 260). From the 4th month these layers thin out to ease exchange: the cytotrophoblast cells disappear and the syncytiotrophoblast becomes very thin (slide 261).',
+        'Before 20 weeks the **placental barrier** has four layers, from fetal to maternal side:\n- The endothelium of the fetal capillaries\n- The connective tissue of the villus\n- The cytotrophoblast\n- The syncytiotrophoblast (slide 260).\nFrom the 4th month these layers thin out to ease exchange: the cytotrophoblast cells disappear and the syncytiotrophoblast becomes very thin (slide 261).',
         'The barrier does not keep out many harmful agents — alcohol, nicotine, viruses, drugs, exogenous hormones (oral contraceptives, oestrogen supplements) and heavy metals — so these should be avoided in pregnancy (slide 264).',
       ],
       terms: [{ term: 'Placental barrier', meaning: 'The tissue between fetal and maternal blood: endothelium, villous connective tissue, cytotrophoblast, syncytiotrophoblast.' }],
@@ -849,8 +849,8 @@ const lesson6: Draft = {
       title: 'Abnormal placentation',
       kind: 'clinical',
       paragraphs: [
-        'Placenta previa is placentation near or over the internal os of the cervix, in about 0.5% of pregnancies. It usually causes painless vaginal bleeding; the placenta tends to be large and may have succenturiate (extra) lobes. Risk factors: multiparity, uterine scarring and abnormalities, fibroids, twins, maternal age over 35, smoking and cocaine use (slide 275). It is graded low-lying (near but not next to the os), marginal (edge next to the os), partial (across part of the os) or complete (over all of it) (slide 276).',
-        'Abruptio placentae is early separation of the placenta after week 24 but before delivery, probably from bleeding into the decidua basalis. Risk factors: smoking, cocaine, hypertension, abdominal trauma, premature rupture of membranes, multiple pregnancy and previous abruption. It causes bleeding, uterine contractions and fetal distress, and may lead to DIC, postpartum haemorrhage and shock (slide 277).',
+        '**Placenta previa** is placentation near or over the internal os of the cervix, in about 0.5% of pregnancies. It usually causes painless vaginal bleeding; the placenta tends to be large and may have succenturiate (extra) lobes. Risk factors: multiparity, uterine scarring and abnormalities, fibroids, twins, maternal age over 35, smoking and cocaine use (slide 275). It is graded low-lying (near but not next to the os), marginal (edge next to the os), partial (across part of the os) or complete (over all of it) (slide 276).',
+        '**Abruptio placentae** is early separation of the placenta after week 24 but before delivery, probably from bleeding into the decidua basalis. Risk factors: smoking, cocaine, hypertension, abdominal trauma, premature rupture of membranes, multiple pregnancy and previous abruption. It causes bleeding, uterine contractions and fetal distress, and may lead to DIC, postpartum haemorrhage and shock (slide 277).',
       ],
       table: {
         columns: ['Abnormal adherence', 'Depth (slide 279)'],
@@ -896,9 +896,9 @@ const lesson7: Draft = {
       title: 'The amnion',
       kind: 'structure',
       paragraphs: [
-        'The amnion is a thin, transparent, tough membrane formed from amnioblasts and extraembryonic somatic mesoderm (slide 282). The oval line where it reflects onto the embryonic ectoderm (the amnio-ectodermal junction) is the primitive umbilical ring (slide 283).',
-        'In week 5 three things pass through the ring: the connecting stalk with the allantois and umbilical vessels (two arteries and one vein); the yolk stalk (vitelline duct) with the vitelline vessels; and a canal joining the intra- and extraembryonic cavities. The yolk sac itself lies in the chorionic cavity between amnion and chorionic plate (slide 284).',
-        'The amniotic cavity then enlarges quickly at the expense of the chorionic cavity. The amnion wraps the connecting stalk and yolk stalk together into the primitive umbilical cord, obliterates the chorionic cavity and fuses with the chorion as the amniochorionic membrane (slide 285). Distally the cord holds the yolk stalk and umbilical vessels; more proximally, some intestinal loops and the allantois remnant (slide 286).',
+        'The amnion is a thin, transparent, tough membrane formed from amnioblasts and extraembryonic somatic mesoderm (slide 282). The oval line where it reflects onto the embryonic ectoderm (the amnio-ectodermal junction) is the **primitive umbilical ring** (slide 283).',
+        'In week 5 three things pass through the ring:\n- The connecting stalk with the allantois and umbilical vessels (two arteries and one vein)\n- The yolk stalk (vitelline duct) with the vitelline vessels\n- A canal joining the intra- and extraembryonic cavities.\nThe yolk sac itself lies in the chorionic cavity between amnion and chorionic plate (slide 284).',
+        'The amniotic cavity then enlarges quickly at the expense of the chorionic cavity. The amnion wraps the connecting stalk and yolk stalk together into the primitive umbilical cord, obliterates the chorionic cavity and fuses with the chorion as the **amniochorionic membrane** (slide 285). Distally the cord holds the yolk stalk and umbilical vessels; more proximally, some intestinal loops and the allantois remnant (slide 286).',
       ],
       keyPoints: [
         'By the end of the 3rd month the amnion touches the chorion and the chorionic cavity is gone; the yolk sac shrinks and is gradually obliterated (slide 287).',
@@ -980,8 +980,8 @@ const lesson7: Draft = {
       title: 'The allantois and urachus',
       kind: 'structure',
       paragraphs: [
-        'The allantois (allantoenteric diverticulum) is vestigial in humans. It appears about day 16 as a small pouch from the caudal yolk sac and grows into the connecting stalk in week 3. After folding it connects to the cloaca, the widened end of the hindgut (slide 304).',
-        'Its remnant, the urachus, runs from the urogenital sinus (future bladder) to the umbilicus and becomes a fibrous cord, the median umbilical ligament (slides 305, 308).',
+        'The allantois (allantoenteric diverticulum) is vestigial in humans. It appears about day 16 as a small pouch from the caudal yolk sac and grows into the connecting stalk in week 3. After folding it connects to the **cloaca**, the widened end of the hindgut (slide 304).',
+        'Its remnant, the **urachus**, runs from the urogenital sinus (future bladder) to the umbilicus and becomes a fibrous cord, the median umbilical ligament (slides 305, 308).',
       ],
       table: {
         columns: ['Functions of the allantois (slide 309)'],

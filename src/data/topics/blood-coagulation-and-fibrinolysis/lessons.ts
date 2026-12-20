@@ -57,7 +57,7 @@ const lesson1: Draft = {
       paragraphs: [
         'The intrinsic pathway starts when factor XII (Hageman factor) contacts an abnormal surface. XIIa — with kallikrein and kininogen — activates XI; XIa activates IX (Christmas factor); IXa, with VIIIa, phospholipid and Ca²⁺, activates X. Factor VIII enhances this step about a thousand-fold (slides 8–9, 55).',
         'The extrinsic pathway starts with trauma: tissue thromboplastin (tissue factor, factor III) and factor VII (activated to VIIa) activate X. Factor VII deficiency is rare but can cause severe bleeding (slides 8, 56).',
-        'Both converge on the common pathway: Xa, with Va, converts prothrombin (II) to thrombin (IIa); thrombin converts fibrinogen (I) to fibrin; XIIIa cross-links the fibrin into a stable clot (slide 8).',
+        'Both converge on the common pathway:\n- Xa, with Va, converts prothrombin (II) to thrombin (IIa)\n- Thrombin converts fibrinogen (I) to fibrin\n- XIIIa cross-links the fibrin into a stable clot (slide 8).',
       ],
       steps: [
         { label: 'Intrinsic: XII → XI → IX → (IXa + VIIIa) → X', detail: 'Triggered by contact with an abnormal surface.' },
@@ -335,7 +335,7 @@ const lesson4: Draft = {
       kind: 'pathway',
       paragraphs: [
         'Plasmin (fibrinolysin) is the proteolytic enzyme that lyses clots. It circulates as its inactive precursor, plasminogen (slide 65 says plasminogen is synthesised in the kidneys). Plasmin is a trypsin-like enzyme that breaks insoluble fibrin into small soluble peptides — fibrin degradation products (FDPs) (slides 65, 68–69). It also degrades factors VIII, V and XIII (slide 72).',
-        'Activators (slide 66): tissue plasminogen activator (TPA) from vascular endothelium, released in greater amounts from damaged arteries and veins; the blood (plasma) activator, from contact between factor XII and the kallikrein system; and urokinase, secreted by the kidneys to prevent clots in the ureters and bladder (it is present in blood and urine, slide 68).',
+        'Activators (slide 66):\n- Tissue plasminogen activator (TPA) from vascular endothelium, released in greater amounts from damaged arteries and veins\n- The blood (plasma) activator, from contact between factor XII and the kallikrein system\n- Urokinase, secreted by the kidneys to prevent clots in the ureters and bladder (it is present in blood and urine, slide 68).',
         'TPA is released at the site of injury and has a high affinity for fibrin. Plasminogen adsorbs to fibrin as it is deposited, so TPA activates plasminogen on the fibrin mesh, and the plasmin formed also binds fibrin tightly (slides 70–71).',
         'Plasmin is held in check by antiplasmins: a rapidly acting antiplasmin and α₂-macroglobulin (slide 73).',
       ],

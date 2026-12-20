@@ -154,7 +154,7 @@ const lesson2: Draft = {
       title: 'Where haem’s atoms come from',
       kind: 'overview',
       paragraphs: [
-        'The labelling studies on slides 14–15 trace every atom: **haem**’s nitrogens come from glycine; 8 of its carbons come from glycine’s α-carbon (none from glycine’s carboxyl carbon, which is lost as CO₂); the other 26 carbons come from acetate, by way of succinyl-CoA.',
+        'The labelling studies on slides 14–15 trace every atom:\n- **Haem**’s nitrogens come from glycine\n- 8 of its carbons come from glycine’s α-carbon (none from glycine’s carboxyl carbon, which is lost as CO₂)\n- The other 26 carbons come from acetate, by way of succinyl-CoA.',
         'Succinyl-CoA is supplied by the TCA cycle in the mitochondria (slide 24).',
       ],
       keyPoints: ['All four nitrogens of **haem** come from glycine.'],
@@ -353,7 +353,7 @@ const lesson4: Draft = {
       paragraphs: [
         'Hemin (trade name Panhematin) is **protoporphyrin IX** containing ferric iron (**haem** B) with a chloride ligand. It is given by intravenous infusion and used to manage porphyria attacks, particularly in acute intermittent porphyria (slides 30–32).',
         'It works by providing negative feedback to the **haem** pathway — just as haem represses **ALA synthase** — so the toxic precursors stop accumulating (slide 39).',
-        'Hematin is similar *but* has a hydroxide in place of the chloride (the names are sometimes used interchangeably). Hematin is the “X factor” that Haemophilus influenzae needs to grow (slide 32).',
+        'Hematin is similar *but* has a hydroxide in place of the chloride (the names are sometimes used interchangeably). Hematin is the “X factor” that *Haemophilus influenzae* needs to grow (slide 32).',
         'The Haem26A appendix lists hemin’s systematic name as chloro[3,7,12,17-tetramethyl-8,13-divinylporphyrin-2,18-dipropanoato(2−)]**iron**(III), formula C₃₄H₃₂ClFeN₄O₄ and molecular mass 651.94 g/mol. It gives CAS 16009-13-5, ATC B06AB01, PubChem CID 5318002, ChemSpider 21160444, UNII 743LRP9S7N and ChEMBL1628226 (slides 38–41).',
         'That appendix also labels the US pregnancy category as C (“risk *not* ruled out”), says it is prescription-*only*, and lists intravenous infusion as the route. Its SMILES and InChI fields are shown as “[show]” without the actual strings (slides 38–41).',
       ],

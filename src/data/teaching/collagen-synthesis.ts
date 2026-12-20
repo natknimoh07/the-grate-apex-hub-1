@@ -8,7 +8,7 @@ export const teaching: Teaching = {
       'A familiar example is keratin, the tough protein of skin, hair and nails in humans, and of fur, hooves, claws and scales in other animals. The most important structural protein in the body, however, is collagen.',
     ],
     1: [
-      'Structural proteins can be divided according to where they work. Some work inside or on the surface of cells: the cytoskeleton, a network of protein filaments that gives cells their shape and allows them to move; proteins of the cell wall in organisms that have one; and proteins that cross the membrane, such as integrins, which connect a cell’s interior to its surroundings.',
+      'Structural proteins can be divided according to where they work.\nSome work inside or on the surface of cells:\n- The cytoskeleton, a network of protein filaments that gives cells their shape and allows them to move\n- Proteins of the cell wall in organisms that have one\n- Proteins that cross the membrane, such as integrins, which connect a cell’s interior to its surroundings.',
       'Others work outside cells, in the extracellular matrix, the material that fills the spaces between cells and holds tissues together. The two main fibrous proteins of the matrix are collagen, which provides strength and resists stretching, and elastin, which provides elasticity, letting tissues stretch and spring back.',
     ],
     2: [

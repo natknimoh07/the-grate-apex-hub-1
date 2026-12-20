@@ -184,7 +184,7 @@ const lesson3: Draft = {
         'PAMP → PRR → adaptors (MyD88/TRIF) → transcription factors (NF-κB/IRF) → cytokines: inflammation, recruitment, fever and signals that hand over to adaptive immunity (IN slide 46).',
         'TLR examples: LPS → TLR4 (with CD14); flagellin → TLR5; CpG DNA → TLR9; peptidoglycan and lipoteichoic acid → TLR2; peptidoglycan fragments → NOD1 and NOD2 in the cytosol (IN slide 50; IF0 slide 31).',
         'Phagocytes also use mannose and scavenger receptors (scavenger receptors bind apoptotic cells via phosphatidylserine) and opsonic receptors — the IgG Fc receptor and complement receptor CR1 (CE slides 30, 35).',
-        'Clinical relevance: PRR agonists act as vaccine adjuvants; excessive PRR signalling drives sepsis and cytokine storm; misdirected recognition may trigger lupus; PRR drugs aid cancer immunotherapy (IN slide 47).',
+        'Clinical relevance:\n- PRR agonists act as vaccine adjuvants\n- Excessive PRR signalling drives sepsis and cytokine storm\n- Misdirected recognition may trigger lupus\n- PRR drugs aid cancer immunotherapy (IN slide 47).',
       ],
       notes: [{ kind: 'check', text: 'CE slide 30 labels teichoic acid as Gram-negative and LPS as Gram-positive, the reverse of IN slide 44. Lessons follow IN slide 44.' }],
       sourceRefs: [...intro([45, 46, 47, 48, 49, 50]), ...ce([28, 30, 34, 35]), ...inf0([28, 31])],
@@ -678,7 +678,7 @@ const lesson9: Draft = {
       paragraphs: [
         'C1q must bind two Fc regions to be activated; an IgG has only one, so at least two IgG molecules must lie close together. IgM is the most efficient activator of the classical pathway (AB slides 11, 48).',
         'Alternative pathway: C3’s unstable thioester bond lets it hydrolyse slowly to C3b, which binds foreign surfaces; host cells’ sialic acid inactivates C3b. C3bBb lasts ~5 minutes unless properdin extends it to ~30. Amplification makes 2 × 10⁶ C3b in 5 minutes. It bypasses C1, C4 and C2 and is slower than the classical pathway (CM slides 22–29; AB slide 52).',
-        'MBL is an acute-phase protein from the liver that binds mannose on Salmonella, Listeria, Neisseria, Cryptococcus and Candida (AB slides 54–55; CM slide 33).',
+        'MBL is an acute-phase protein from the liver that binds mannose on *Salmonella*, Listeria, *Neisseria*, Cryptococcus and *Candida* (AB slides 54–55; CM slide 33).',
       ],
       notes: [{ kind: 'check', text: 'The decks disagree on which C2 fragment stays with C4b (C4b2b in CM slides 12–13 and AB slides 49–50; C4b2a in AB slides 53–56 and CM slide 34). The lesson writes “C4b2”; the fragment name is not quizzed.' }],
       sourceRefs: [...cm([11, 22, 24, 25, 26, 27, 28, 29, 32, 33]), ...ab([47, 48, 49, 51, 52, 54, 55])],
@@ -699,7 +699,7 @@ const lesson9: Draft = {
       title: 'Regulation and its diseases',
       kind: 'clinical',
       paragraphs: [
-        'Fluid-phase regulators: C1 inhibitor (binds C1qrs), C4b-binding protein, factor H (stops factor B binding C3b), factor I (breaks down C3b), and S protein/vitronectin (blocks C5b67 insertion). Membrane regulators: DAF (CD55) and MCP speed convertase decay; homologous restriction factor stops C8/C9 insertion; CD59 (protectin) blocks C9 polymerisation (CM slides 46–47).',
+        'Fluid-phase regulators: C1 inhibitor (binds C1qrs), C4b-binding protein, factor H (stops factor B binding C3b), factor I (breaks down C3b), and S protein/vitronectin (blocks C5b67 insertion).\nMembrane regulators:\n- DAF (CD55) and MCP speed convertase decay\n- Homologous restriction factor stops C8/C9 insertion\n- CD59 (protectin) blocks C9 polymerisation (CM slides 46–47).',
         'Receptors: CR1 (erythrocytes, phagocytes, B cells; immune-complex clearance), CR2 (B cells, follicular DCs), CR3 and CR4 (phagocytes; opsonisation) (CM slide 49).',
       ],
       table: {
@@ -761,7 +761,7 @@ const lesson10: Draft = {
         'Innate: interferons, induced by viral dsRNA, block viral replication, protect uninfected cells and activate NK cells — type I (IFN-α, IFN-β) from infected cells, type II (IFN-γ) from T and NK cells. NK cells kill infected cells early, before antibody, without MHC restriction (IF slide 8; IF0 slide 10).',
         'Adaptive: antibody blocks attachment (polio, mumps, measles, rubella), secretory IgA neutralises at mucosae, and antibody aggregates, opsonises, fixes complement and directs ADCC. CD8⁺ CTLs kill via MHC I; CD4⁺ T cells activate macrophages (IF slide 10).',
         'Evasion: antigenic variation (HIV), influenza haemagglutinin drift (minor) and shift (major), viral cytokine homologues that disrupt interferon, complement and chemokine disruption, and down-regulating MHC (IF slide 11; IF0 slide 18).',
-        'Immunopathology: immune complexes in chronic infection; antibody-dependent enhancement (dengue); CTL damage (chronic hepatitis); molecular mimicry (Coxsackie B cardiomyopathy) (IF0 slides 20–21).',
+        'Immunopathology:\n- Immune complexes in chronic infection\n- Antibody-dependent enhancement (dengue)\n- CTL damage (chronic hepatitis)\n- Molecular mimicry (Coxsackie B cardiomyopathy) (IF0 slides 20–21).',
       ],
       sourceRefs: [...inf([8, 10, 11]), ...inf0([10, 18, 20, 21])],
     },
@@ -770,10 +770,10 @@ const lesson10: Draft = {
       kind: 'comparison',
       paragraphs: [
         'Extracellular bacteria: innate defences are complement (activated by peptidoglycan, LPS or mannose), opsonisation and MAC lysis, and TLR-triggered cytokines. Antibody is the main adaptive defence — neutralising toxins, opsonising and fixing complement; polysaccharides act as T-independent antigens (IF slides 12–13).',
-        'Their evasion: capsules, exotoxins against phagocytes, factor H and C4BP binding, C5a-ase, thick peptidoglycan; antigenic variation (Borrelia, Neisseria pili); IgA proteases (Haemophilus influenzae) (IF slides 14–15; IF0 slide 23).',
+        'Their evasion: capsules, exotoxins against phagocytes, factor H and C4BP binding, C5a-ase, thick peptidoglycan; antigenic variation (*Borrelia*, *Neisseria* pili); IgA proteases (*Haemophilus influenzae*) (IF slides 14–15; IF0 slide 23).',
         'Intracellular bacteria hide in phagocytes, safe from antibody. NK cells (via IL-12/IL-15) make IFN-γ early; CD4⁺ T cells activate macrophages with CD40L and IFN-γ; CD8⁺ CTLs kill cells that escape. Elimination needs cell-mediated immunity (IF slide 16).',
         'TB: Th1 cells release IFN-γ; activated macrophages kill mainly with nitric oxide; exhausted macrophages are killed by CTLs and NK cells and the bacilli re-taken by new macrophages (IF slide 17).',
-        'Their evasion: blocking phagolysosome fusion (M. tuberculosis, Legionella), escaping into the cytosol (Listeria), and inactivating ROS and NO (M. leprae) (IF slide 18).',
+        'Their evasion: blocking phagolysosome fusion (*M. tuberculosis*, Legionella), escaping into the cytosol (Listeria), and inactivating ROS and NO (*M. leprae*) (IF slide 18).',
       ],
       sourceRefs: [...inf([12, 13, 14, 15, 16, 17, 18]), ...inf0([23, 35])],
     },

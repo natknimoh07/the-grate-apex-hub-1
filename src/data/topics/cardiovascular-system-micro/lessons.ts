@@ -24,7 +24,7 @@ const lesson1: Draft = {
       kind: 'overview',
       paragraphs: [
         'The blood vascular system is made of the heart, arteries, veins and capillaries (slide 2). It carries oxygen and nutrients to the tissues, takes carbon dioxide and waste products away from them, and carries hormones from where they are made to their target cells (slide 10).',
-        'The heart is a four-chambered pump of two atria, which receive blood, and two ventricles, which discharge it, inside a fibroserous sac, the pericardium (slide 11). It receives sympathetic nerves from the upper thoracic spinal cord and parasympathetic nerves through the vagus nerves; these change the rate of the heartbeat but do not start it (slide 13).',
+        'The heart is a four-chambered pump of two **atria**, which receive blood, and two ventricles, which discharge it, inside a fibroserous sac, the **pericardium** (slide 11). It receives sympathetic nerves from the upper thoracic spinal cord and parasympathetic nerves through the vagus nerves; these change the rate of the heartbeat but do not start it (slide 13).',
       ],
       terms: [
         { term: 'Pericardium', meaning: 'The fibroserous sac around the heart.' },
@@ -125,8 +125,8 @@ const lesson2: Draft = {
       title: 'Elastic arteries',
       kind: 'structure',
       paragraphs: [
-        'Elastic (conducting) arteries are the large ones: the aorta and its major branches. They smooth out the changes in blood pressure with each heartbeat. Small vessels (vasa vasorum) and nerves lie in their adventitia and media (slide 26).',
-        'Their walls have many sheets of elastic lamellae. The intima has endothelium, subendothelial connective tissue and an inconspicuous internal elastic membrane; the media has many layers of smooth muscle separated by elastic lamellae (slide 27). Thick concentric sheets of elastic membrane in the media, the fenestrated membranes, give elastic arteries their character, and vasa vasorum supply the wall (slide 31).',
+        'Elastic (conducting) arteries are the large ones: the aorta and its major branches. They smooth out the changes in blood pressure with each heartbeat. Small vessels (**vasa vasorum**) and nerves lie in their adventitia and media (slide 26).',
+        'Their walls have many sheets of elastic lamellae. The intima has endothelium, subendothelial connective tissue and an inconspicuous internal elastic membrane; the media has many layers of smooth muscle separated by elastic lamellae (slide 27). Thick concentric sheets of elastic membrane in the media, the **fenestrated membranes**, give elastic arteries their character, and vasa vasorum supply the wall (slide 31).',
       ],
       terms: [
         { term: 'Vasa vasorum', meaning: '“Vessels of the vessels”: small vessels supplying the wall of a large vessel.' },
@@ -138,7 +138,7 @@ const lesson2: Draft = {
       title: 'Muscular and small arteries',
       kind: 'comparison',
       paragraphs: [
-        'Muscular (distributing) arteries carry blood to the organs and include most named arteries; they are medium-sized, smaller than elastic arteries but larger than arterioles (slide 33). Their intima has endothelium and a prominent internal elastic lamina; the media is thick, with layers of smooth muscle; larger ones have an external elastic lamina at the border with the adventitia, which contains vasa vasorum (slide 34). They have more smooth muscle and less elastin in the media than elastic arteries (slide 35).',
+        'Muscular (distributing) arteries carry blood to the organs and include most named arteries; they are medium-sized, smaller than elastic arteries but larger than arterioles (slide 33). Their intima has endothelium and a prominent **internal elastic lamina**; the media is thick, with layers of smooth muscle; larger ones have an external elastic lamina at the border with the adventitia, which contains vasa vasorum (slide 34). They have more smooth muscle and less elastin in the media than elastic arteries (slide 35).',
         'Small arteries may have up to eight layers of smooth muscle in the media; the intima has an internal elastic membrane and ordinary endothelium, and the adventitia is a thin, ill-defined sheath (slide 39).',
       ],
       terms: [{ term: 'Internal elastic lamina', meaning: 'A wavy band of elastic tissue between intima and media, prominent in muscular arteries.' }],
@@ -233,7 +233,7 @@ const lesson3: Draft = {
       title: 'Sinusoids and arteriovenous shunts',
       kind: 'structure',
       paragraphs: [
-        'Sinusoidal (discontinuous) capillaries, in the liver, spleen and bone marrow, are wider and more irregular than other capillaries, and their structure varies from organ to organ (slide 65). In the liver they are associated with Kupffer cells (stellate sinusoidal macrophages) and vitamin A–storing Ito cells (hepatic stellate cells); in the spleen the endothelial cells are spindle-shaped with gaps between them; the basal lamina may be partly or completely absent (slide 66).',
+        'Sinusoidal (discontinuous) capillaries, in the liver, spleen and bone marrow, are wider and more irregular than other capillaries, and their structure varies from organ to organ (slide 65). In the liver they are associated with **Kupffer cells** (stellate sinusoidal macrophages) and vitamin A–storing **Ito cells** (hepatic stellate cells); in the spleen the endothelial cells are spindle-shaped with gaps between them; the basal lamina may be partly or completely absent (slide 66).',
         'Arteriovenous (AV) shunts let blood bypass capillaries by joining arteries directly to veins. They are common in the skin of the fingertips, nose and lips and in the erectile tissue of the penis and clitoris, and they help regulate body temperature at the surface (slide 68).',
       ],
       terms: [

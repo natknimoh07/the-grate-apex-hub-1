@@ -30,7 +30,7 @@ const lesson1: Draft = {
       title: 'The nervous system as a communication network',
       kind: 'overview',
       paragraphs: [
-        'The nervous system is a communication network with three components: a sensory component, an integrative component and a motor component. It is divided into the central and the peripheral nervous system (Sensory I, p. 1).',
+        'The nervous system is a communication network with three components:\n- A sensory component\n- An integrative component\n- A motor component.\nIt is divided into the central and the peripheral nervous system (Sensory I, p. 1).',
         'The CNS gathers information, processes it and perceives it; it organises reflexes and behavioural responses; and it is responsible for learning, cognition, memory, plans to execute voluntary movement, emotions and thought processes (p. 2).',
       ],
       sourceRefs: s1([1, 2]),

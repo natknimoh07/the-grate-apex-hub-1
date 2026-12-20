@@ -441,7 +441,7 @@ const lesson5: Draft = {
       title: 'Releasing palmitate',
       paragraphs: [
         'Slide 12 summarises the cycle using the complex’s activity names: after each round of chain building, the β-keto group is fully saturated by the ketoreductase (KR), dehydratase (DH) and enoyl reductase (ER), acting in sequence. The growing chain is carried between these active sites while attached to the phosphopantetheine prosthetic group of the **acyl carrier protein** (**ACP**).',
-        'When the chain reaches 16 carbons, a thioesterase (TE) releases it. In animal cells, palmitoyl-**ACP** is hydrolysed to free **palmitate** and ACP-SH. The lecture diagram adds that in E. coli, palmitoyl-ACP goes on to triacylglycerol and phospholipid synthesis.',
+        'When the chain reaches 16 carbons, a thioesterase (TE) releases it. In animal cells, palmitoyl-**ACP** is hydrolysed to free **palmitate** and ACP-SH. The lecture diagram adds that in *E. coli*, palmitoyl-ACP goes on to triacylglycerol and phospholipid synthesis.',
       ],
       terms: [
         { term: 'KR', meaning: 'Ketoreductase — reduces the β-keto group.' },

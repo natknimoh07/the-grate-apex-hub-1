@@ -107,7 +107,7 @@ export const POLISH: Record<string, SectionPolish> = {
   '8.2': { hl: [0, 1], bold: ['RNA polymerase II', 'TATA box', 'pre-mRNA', 'cap', 'poly(A) tail', 'splicing', 'rifampicin', 'α-amanitin'] },
   // ── Lesson 9: Translation and the genetic code
   '9.0': { hl: [0, 1], bold: ['aminoacyl-tRNA synthetase', 'charged', 'activated'] },
-  '9.1': { hl: [0, 1], bold: ['A site', 'P site', 'E site', 'initiation', 'elongation', 'termination'] },
+  '9.1': { bold: ['A site', 'P site', 'E site', 'initiation', 'elongation', 'termination'] },
   '9.2': { hl: [1, 1], bold: ['codon', '64', '61', 'degenerate', 'anticodon', 'AUG'] },
   // ── Lesson 10: Gene regulation in bacteria
   '10.0': { hl: [0, 1], bold: ['constitutive', 'negative regulation', 'positive regulation', 'repressor'] },

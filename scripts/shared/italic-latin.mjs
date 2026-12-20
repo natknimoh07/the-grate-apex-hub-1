@@ -3,6 +3,7 @@
 // node scripts/shared/italic-latin.mjs [--apply] [--list]
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const apply = process.argv.includes('--apply');
 const list = process.argv.includes('--list');
@@ -39,6 +40,7 @@ export function italicise(text, mode) {
   return [out, n];
 }
 
+const MAIN = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 const SKIP_KEYS = /(?:title|kicker|cap|note|credit|url|src|alt|id|k|tone|quizName|summary|source|lecture|section|label|name2|tag|n|l|w|h|side|num|lic|real):\s*$/;
 let total = 0;
 const samples = [];
@@ -70,10 +72,12 @@ function processFile(file, mode, region) {
   }
 }
 
-const HB1 = 'src/data/hb1-lessons';
-const SKIP = /^(abbreviations|fractions|index|pictures|practice-ids|bmc-figures|bmc-pictures)\.ts$/;
-for (const f of fs.readdirSync(HB1).sort()) if (f.endsWith('.ts') && !SKIP.test(f) && !/^anatomy-(atlas|reading)/.test(f)) processFile(path.join(HB1, f), 'html', true);
-const T = 'src/data/teaching';
-for (const f of fs.readdirSync(T).sort()) if (f.endsWith('.ts') && f !== 'types.ts' && f !== 'organology.ts') processFile(path.join(T, f), 'marks', false);
-if (list) console.log(samples.join('\n'));
-console.log(JSON.stringify({ italics: total }));
+if (MAIN) {
+  const HB1 = 'src/data/hb1-lessons';
+  const SKIP = /^(abbreviations|fractions|index|pictures|practice-ids|bmc-figures|bmc-pictures)\.ts$/;
+  for (const f of fs.readdirSync(HB1).sort()) if (f.endsWith('.ts') && !SKIP.test(f) && !/^anatomy-(atlas|reading)/.test(f)) processFile(path.join(HB1, f), 'html', true);
+  const T = 'src/data/teaching';
+  for (const f of fs.readdirSync(T).sort()) if (f.endsWith('.ts') && f !== 'types.ts' && f !== 'organology.ts') processFile(path.join(T, f), 'marks', false);
+  if (list) console.log(samples.join('\n'));
+  console.log(JSON.stringify({ italics: total }));
+}

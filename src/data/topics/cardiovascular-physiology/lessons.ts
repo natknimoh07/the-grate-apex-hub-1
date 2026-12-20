@@ -892,7 +892,7 @@ const lesson6: Draft = {
       title: 'Reactive and active hyperaemia',
       kind: 'mechanism',
       paragraphs: [
-        'Slide 13 names two examples of autoregulation without explaining them; slide 14 shows the autoregulation curve (flow against pressure).',
+        'Slide 13 names two examples of autoregulation without explaining them; slide 14 shows the **autoregulation curve** (flow against pressure).',
       ],
       terms: [
         { term: 'Active (functional) hyperaemia', meaning: 'Flow rises in proportion to a tissue’s activity — exercising muscle, the gut after a meal, an active brain region — because the metabolites it makes dilate its arterioles.' },
@@ -1276,7 +1276,7 @@ const lesson8: Draft = {
       kind: 'mechanism',
       paragraphs: [
         'The skin is used for **heat regulation**, has many **anastomoses**, and is **shunted in shock** (slide 39).',
-        '**White reaction**: paleness after stroking the skin, from contraction of **precapillary sphincters**; blood drains from capillaries and small veins; lasts about **15 s** (slide 39).',
+        '**White reaction**:\n- Paleness after stroking the skin, from contraction of **precapillary sphincters**\n- Blood drains from capillaries and small veins\n- Lasts about **15 s** (slide 39).',
       ],
       table: {
         columns: ['Triple response (firmer stroke, slide 40)', 'Cause'],

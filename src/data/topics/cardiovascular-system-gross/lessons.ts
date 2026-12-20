@@ -28,7 +28,7 @@ const lesson1: Draft = {
       paragraphs: [
         'The cardiovascular system (CVS) has three broad functions: transportation (oxygen and carbon dioxide, nutrients and waste products), regulation (carrying hormones) and protection (white blood cells and clotting).',
         'The CVS comprises the heart (cardiac part) and the blood vessels (vascular part): arteries and arterioles, veins and venules, and capillaries. Together they circulate blood around the body.',
-        'The cardiovascular system plus the lymphatic system makes up the circulatory system. The lymphatic system — lymphatic vessels and lymph nodes — returns tissue fluid (lymph) to the venous blood at particular sites. Lymph nodes lie along the pathway so that lymph is cleaned before it enters venous blood.',
+        'The cardiovascular system plus the lymphatic system makes up the **circulatory system**. The lymphatic system — lymphatic vessels and **lymph** nodes — returns tissue fluid (lymph) to the venous blood at particular sites. Lymph nodes lie along the pathway so that lymph is cleaned before it enters venous blood.',
       ],
       terms: [
         { term: 'Circulatory system', meaning: 'The cardiovascular system plus the lymphatic system.' },
@@ -45,9 +45,9 @@ const lesson1: Draft = {
       title: 'The Mediastinum and its Subdivisions',
       kind: 'structure',
       paragraphs: [
-        'The mediastinum (interpleural space) is the space between the right and left pleurae, lying in and near the midline of the chest. It extends from the sternum in front to the vertebral column behind, and from the thoracic inlet above to the thoracic outlet (diaphragm) below. It contains almost all the thoracic viscera except the lungs.',
-        'An imaginary, slightly oblique plane passing backward from the sternal angle to the lower part of the body of the T4 vertebra divides the mediastinum into an upper superior mediastinum and a lower inferior mediastinum.',
-        'The inferior mediastinum is divided by the pericardium into three parts: the anterior mediastinum (in front of the pericardium), the middle mediastinum (the pericardium and its contents) and the posterior mediastinum (behind the pericardium).',
+        'The **mediastinum** (interpleural space) is the space between the right and left pleurae, lying in and near the midline of the chest. It extends from the sternum in front to the vertebral column behind, and from the thoracic inlet above to the thoracic outlet (diaphragm) below. It contains almost all the thoracic viscera except the lungs.',
+        'An imaginary, slightly oblique plane passing backward from the **sternal angle** to the lower part of the body of the T4 vertebra divides the mediastinum into an upper superior mediastinum and a lower inferior mediastinum.',
+        'The inferior mediastinum is divided by the pericardium into three parts:\n- The anterior mediastinum (in front of the pericardium)\n- The middle mediastinum (the pericardium and its contents)\n- The posterior mediastinum (behind the pericardium).',
       ],
       steps: [
         { label: 'Superior mediastinum', detail: 'Above the plane from the sternal angle to the T4/T5 disc.' },
@@ -70,9 +70,9 @@ const lesson1: Draft = {
       title: 'Contents of the Superior Mediastinum',
       kind: 'structure',
       paragraphs: [
-        'The superior mediastinum contains the origins of sternohyoid and sternothyroid and the lower ends of longus colli; the aortic arch with its three branches — the brachiocephalic trunk and the thoracic parts of the left common carotid and left subclavian arteries.',
+        'The superior mediastinum contains the origins of sternohyoid and sternothyroid and the lower ends of longus colli; the aortic arch with its three branches — the **brachiocephalic trunk** and the thoracic parts of the left common carotid and left subclavian arteries.',
         'The right common carotid artery is not listed because it arises from the brachiocephalic trunk in the root of the neck, not from the arch itself.',
-        'It also contains the brachiocephalic veins, the upper half of the superior vena cava, the left highest (superior) intercostal vein, the vagus, cardiac, phrenic and left recurrent laryngeal nerves, the trachea, the oesophagus, the thoracic duct, the remains of the thymus and some lymph nodes.',
+        'It also contains the brachiocephalic veins, the upper half of the superior vena cava, the left highest (superior) intercostal vein, the vagus, cardiac, phrenic and left recurrent laryngeal nerves, the trachea, the oesophagus, the **thoracic duct**, the remains of the thymus and some lymph nodes.',
       ],
       terms: [
         { term: 'Brachiocephalic trunk', meaning: 'First branch of the aortic arch; divides into the right subclavian and right common carotid arteries.' },
@@ -152,9 +152,9 @@ const lesson2: Draft = {
       title: 'Fibrous and Serous Pericardium',
       kind: 'structure',
       paragraphs: [
-        'The pericardial sac occupies the middle mediastinum, and the heart lies within it. The potential space between the heart and the inner wall of the sac is the pericardial cavity.',
-        'The pericardium has two components. The fibrous pericardium is tough connective tissue that surrounds the heart completely; superiorly it fuses with the adventitia of the great vessels, and inferiorly it is firmly attached to the central tendon of the diaphragm. It resists acute expansion of the cavity.',
-        'The serous pericardium is a closed sac within the fibrous pericardium with a parietal and a visceral layer. The visceral layer forms the epicardium of the heart and is reflected around the great vessels to continue as the parietal layer, which lines the fibrous pericardium.',
+        'The pericardial sac occupies the middle mediastinum, and the heart lies within it. The potential space between the heart and the inner wall of the sac is the **pericardial cavity**.',
+        'The pericardium has two components. The **fibrous pericardium** is tough connective tissue that surrounds the heart completely; superiorly it fuses with the adventitia of the great vessels, and inferiorly it is firmly attached to the central tendon of the diaphragm. It resists acute expansion of the cavity.',
+        'The serous pericardium is a closed sac within the fibrous pericardium with a parietal and a visceral layer. The visceral layer forms the **epicardium** of the heart and is reflected around the great vessels to continue as the parietal layer, which lines the fibrous pericardium.',
       ],
       steps: [
         { label: 'Fibrous pericardium', detail: 'Outer tough layer; fused to the great vessels above and the central tendon of the diaphragm below.' },
@@ -178,8 +178,8 @@ const lesson2: Draft = {
       kind: 'structure',
       paragraphs: [
         'The pericardium is a conical fibro-serous sac containing the heart and the roots of the great vessels, placed behind the sternum in the middle mediastinum.',
-        'In front, it is separated from the anterior thoracic wall by the anterior mediastinum and its contents. Thin sternopericardial ligaments attach its anterior surface to the back of the sternum and stabilise the heart.',
-        'Behind, it rests on the posterior mediastinum and its contents: the oesophagus, the descending thoracic aorta, the vagus and splanchnic nerves, the azygos and hemiazygos veins and the sympathetic trunk.',
+        'In front, it is separated from the anterior thoracic wall by the anterior mediastinum and its contents. Thin **sternopericardial ligaments** attach its anterior surface to the back of the sternum and stabilise the heart.',
+        'Behind, it rests on the posterior mediastinum and its contents:\n- The oesophagus\n- The descending thoracic aorta\n- The vagus and splanchnic nerves\n- The azygos and hemiazygos veins\n- The sympathetic trunk.',
         'Laterally it is covered by the mediastinal pleurae and the related surfaces of the lungs. The phrenic nerves, with the pericardiacophrenic arteries and veins, lie on its anterolateral external surface.',
       ],
       terms: [
@@ -198,8 +198,8 @@ const lesson2: Draft = {
       kind: 'mechanism',
       paragraphs: [
         'Where the serous pericardium is reflected around the great vessels, two recesses are formed within the pericardial cavity.',
-        'The attachments and reflections around the veins — the superior and inferior venae cavae and the pulmonary veins — create a cul-de-sac behind the left atrium called the oblique sinus.',
-        'The reflection around the arterial trunks — the ascending aorta and pulmonary trunk — creates the transverse sinus, a passage lying behind these arteries and in front of the veins.',
+        'The attachments and reflections around the veins — the superior and inferior venae cavae and the pulmonary veins — create a cul-de-sac behind the left atrium called the **oblique sinus**.',
+        'The reflection around the arterial trunks — the ascending aorta and pulmonary trunk — creates the **transverse sinus**, a passage lying behind these arteries and in front of the veins.',
       ],
       terms: [
         { term: 'Oblique sinus', meaning: 'Cul-de-sac of the pericardial cavity formed by the reflection around the venae cavae and pulmonary veins.' },
@@ -217,7 +217,7 @@ const lesson2: Draft = {
       paragraphs: [
         'Blood supply: the pericardiacophrenic branch of the internal thoracic artery, musculophrenic branches, bronchial arteries and branches of the thoracic aorta. Venous drainage is to the azygos system.',
         'Nerve supply: the fibrous pericardium and the parietal layer of serous pericardium are supplied by the phrenic nerve, so they are sensitive to pain. The visceral layer is insensitive.',
-        'Clinical conditions include pericardial effusion (fluid in the pericardial cavity), cardiac tamponade (compression of the heart by fluid that the fibrous pericardium will not let expand), pericarditis (acute and chronic), constrictive pericarditis, and pericardiocentesis (drainage of the pericardial cavity).',
+        'Clinical conditions include pericardial effusion (fluid in the pericardial cavity), **cardiac tamponade** (compression of the heart by fluid that the fibrous pericardium will not let expand), pericarditis (acute and chronic), constrictive pericarditis, and **pericardiocentesis** (drainage of the pericardial cavity).',
       ],
       table: {
         columns: ['Layer', 'Nerve supply', 'Pain sensitive?'],
@@ -321,8 +321,8 @@ const lesson3: Draft = {
       kind: 'clinical',
       paragraphs: [
         'The right border extends from the lower border of the right 3rd costal cartilage to the right 6th costal cartilage, just beyond the sternal border. The inferior border runs from the right 6th costal cartilage to the apex in the left 5th intercostal space. The left border extends from the apex upward and to the right to the left 2nd costal cartilage, about 2 cm from the sternal margin.',
-        'The apex lies behind the 5th left intercostal space, 8–9 cm from the mid-sternal line, below the left nipple (not in the adult female). Clinically, this is the normal position of the apex beat.',
-        'The precordium is the area of the chest wall over the heart; percussion over it gives the area of cardiac dullness.',
+        'The apex lies behind the 5th left intercostal space, 8–9 cm from the mid-sternal line, below the left nipple (not in the adult female). Clinically, this is the normal position of the **apex beat**.',
+        'The **precordium** is the area of the chest wall over the heart; percussion over it gives the area of cardiac dullness.',
       ],
       steps: [
         { label: 'Right border', detail: 'Right 3rd costal cartilage → right 6th costal cartilage, just right of the sternum.' },
@@ -345,8 +345,8 @@ const lesson3: Draft = {
       kind: 'structure',
       paragraphs: [
         'The cardiac wall has three layers. The epicardium is the visceral serous pericardium. The myocardium is cardiac muscle — thicker in the ventricles than the atria, and thicker in the left ventricle than the right. The endocardium lines the chambers, is continuous with the endothelium of the vessels and forms parts of the cardiac valves. Inflammation of the endocardium is endocarditis.',
-        'The heart has four chambers: right and left atria above and right and left ventricles below. Each atrium has an ear-shaped extension, the auricle. The atria are separated by the interatrial septum and the ventricles by the interventricular septum. The atrioventricular valves — tricuspid on the right and mitral (bicuspid) on the left — separate atria from ventricles.',
-        'Grooves on the surface mark the partitions between the chambers and carry the vessels that supply the heart wall. The most prominent is the atrioventricular (coronary) sulcus between atria and ventricles. The anterior and posterior interventricular sulci mark the partition between the ventricles.',
+        'The heart has four chambers: right and left atria above and right and left ventricles below. Each atrium has an ear-shaped extension, the **auricle**. The atria are separated by the interatrial septum and the ventricles by the interventricular septum. The atrioventricular valves — tricuspid on the right and mitral (bicuspid) on the left — separate atria from ventricles.',
+        'Grooves on the surface mark the partitions between the chambers and carry the vessels that supply the heart wall. The most prominent is the atrioventricular (coronary) sulcus between atria and ventricles. The anterior and posterior **interventricular sulci** mark the partition between the ventricles.',
       ],
       steps: [
         { label: 'Epicardium', detail: 'Outer layer = visceral serous pericardium.' },
@@ -408,7 +408,7 @@ const lesson4: Draft = {
       figure: 'cardiovascular-system-gross:right-atrium',
       paragraphs: [
         'The right atrium receives systemic blood from the superior and inferior venae cavae and from the coronary sinus. It has a smooth sinus part (where the venae cavae open) and a rough auricular part.',
-        'Internal features: the openings of the SVC, IVC and coronary sinus; the right atrioventricular (tricuspid) opening; the fossa ovalis with its raised margin, the limbus fossae ovalis (annulus ovalis); the crista terminalis; and the musculi pectinati.',
+        'Internal features:\n- The openings of the SVC, IVC and coronary sinus\n- The right atrioventricular (tricuspid) opening\n- The **fossa ovalis** with its raised margin, the limbus fossae ovalis (annulus ovalis)\n- The **crista terminalis**\n- The **musculi pectinati**.',
         'The crista terminalis is a muscular ridge separating the smooth sinus part from the rough auricular part, where the musculi pectinati are found. It corresponds on the outside to the sulcus terminalis.',
       ],
       terms: [
@@ -428,8 +428,8 @@ const lesson4: Draft = {
       kind: 'structure',
       paragraphs: [
         'The right ventricle is triangular and extends from the right atrium to near the apex. It forms much of the sternocostal surface and a small part of the diaphragmatic surface.',
-        'Its posterior wall is the interventricular septum, which bulges into the right ventricle, so its cavity is crescentic (semilunar) on cross-section. Its upper left angle forms a conical pouch, the conus arteriosus (infundibulum), from which the pulmonary trunk arises.',
-        'Trabeculae carneae are muscular columns projecting from the whole inner surface of the ventricle except the conus arteriosus. There are three varieties: ridges attached along their whole length; bridges fixed at both ends but free in the middle; and papillary muscles, attached by their bases with their apices giving origin to the chordae tendineae. The moderator band (septomarginal trabecula) is a bridge in the right ventricle.',
+        'Its posterior wall is the interventricular septum, which bulges into the right ventricle, so its cavity is crescentic (semilunar) on cross-section. Its upper left angle forms a conical pouch, the **conus arteriosus** (infundibulum), from which the pulmonary trunk arises.',
+        '**Trabeculae carneae** are muscular columns projecting from the whole inner surface of the ventricle except the conus arteriosus.\nThere are three varieties:\n- Ridges attached along their whole length\n- Bridges fixed at both ends but free in the middle\n- Papillary muscles, attached by their bases with their apices giving origin to the **chordae tendineae**.\nThe **moderator band** (septomarginal trabecula) is a bridge in the right ventricle.',
       ],
       steps: [
         { label: 'Ridges', detail: 'Attached along their entire length on one side.' },
@@ -483,7 +483,7 @@ const lesson4: Draft = {
       kind: 'structure',
       paragraphs: [
         'Fibrous rings surround the atrioventricular and arterial orifices and are stronger on the left than on the right. The atrioventricular rings give attachment to the muscle fibres of the atria and ventricles and to the mitral and tricuspid valves.',
-        'The left atrioventricular ring is closely connected with the aortic ring. Between these and the right atrioventricular ring lies a mass of fibrous tissue, the trigonum fibrosum (right fibrous trigone), which represents the os cordis found in some animals.',
+        'The left atrioventricular ring is closely connected with the aortic ring. Between these and the right atrioventricular ring lies a mass of fibrous tissue, the **trigonum fibrosum** (right fibrous trigone), which represents the os cordis found in some animals.',
         'The rings around the arterial orifices give attachment to the great vessels and the semilunar valves.',
       ],
       terms: [
@@ -500,7 +500,7 @@ const lesson4: Draft = {
       title: 'Surface Marking of the Valves and Heart Sounds',
       kind: 'clinical',
       paragraphs: [
-        'Anatomical positions: the tricuspid valve lies behind the lower half of the sternum in the midline; the mitral valve lies higher, opposite the left 4th costal cartilage; the aortic and pulmonary valves lie at the left border of the sternum at the level of the 3rd intercostal space and 3rd costal cartilage respectively.',
+        'Anatomical positions:\n- The tricuspid valve lies behind the lower half of the sternum in the midline\n- The mitral valve lies higher, opposite the left 4th costal cartilage\n- The aortic and pulmonary valves lie at the left border of the sternum at the level of the 3rd intercostal space and 3rd costal cartilage respectively.',
         'Heart sounds are produced by valve closure and are described as “lub-dub” (first and second heart sounds); the opening snap of the mitral valve may also be heard. They are heard best not over the valves themselves but where the chamber or vessel beyond each valve is closest to the chest wall — the auscultation areas.',
         'Aortic area: right 2nd intercostal space near the sternum. Pulmonary area: left 2nd intercostal space near the sternum. Mitral area: left 5th intercostal space near the midclavicular line. The tricuspid area is near the lower sternum (see the note below).',
       ],
@@ -566,8 +566,8 @@ const lesson5: Draft = {
       kind: 'pathway',
       paragraphs: [
         'Cardiac muscle has an intrinsic rhythmicity: contractile impulses start at one point and spread through the heart without external stimulation. The conduction system is specialised tissue that generates and distributes these impulses; it is difficult to see grossly.',
-        'Its components are the sinoatrial (SA) node, the atrioventricular (AV) node, the atrioventricular bundle (of His) and the Purkinje fibres.',
-        'The SA node — the pacemaker, firing about 70–80 times per minute — lies in the posterior wall of the right atrium. The AV node lies in the inferior part of the interatrial septum. The AV bundle runs in the membranous part of the interventricular septum and divides into right and left bundle branches in the muscular septum. The Purkinje fibres lie within the ventricular walls.',
+        'Its components are the sinoatrial (SA) node, the atrioventricular (AV) node, the atrioventricular bundle (of His) and the **Purkinje fibres**.',
+        'The **SA node** — the pacemaker, firing about 70–80 times per minute — lies in the posterior wall of the right atrium. The AV node lies in the inferior part of the interatrial septum. The AV bundle runs in the membranous part of the interventricular septum and divides into right and left bundle branches in the muscular septum. The Purkinje fibres lie within the ventricular walls.',
       ],
       steps: [
         { label: 'SA node', detail: 'Pacemaker in the posterior wall of the right atrium (70–80/min).' },
@@ -592,9 +592,9 @@ const lesson5: Draft = {
       kind: 'structure',
       paragraphs: [
         'The main circulatory routes are systemic, caval, portal, pulmonary and coronary. The heart itself is supplied by the right and left coronary arteries, which arise from the aortic sinuses.',
-        'Branches of the right coronary artery: the conus artery, the SA nodal artery, the right marginal artery, the AV nodal artery and the posterior interventricular branch.',
-        'Branches of the left coronary artery: the circumflex branch with its obtuse marginal artery, the SA nodal artery (in about 40%), the anterior interventricular artery and its diagonal branches.',
-        'In about 10% of people the right coronary artery is short, and the posterior interventricular artery is a continuation of the circumflex artery instead.',
+        'Branches of the right coronary artery:\n- The conus artery\n- The SA nodal artery\n- The right marginal artery\n- The AV nodal artery\n- The posterior interventricular branch.',
+        'Branches of the left coronary artery:\n- The circumflex branch with its obtuse marginal artery\n- The SA nodal artery (in about 40%)\n- The **anterior interventricular artery** and its diagonal branches.',
+        'In about 10% of people the right coronary artery is short, and the posterior interventricular artery is a continuation of the **circumflex artery** instead.',
       ],
       table: {
         columns: ['Right coronary artery', 'Left coronary artery'],
@@ -621,8 +621,8 @@ const lesson5: Draft = {
       title: 'Venous Drainage of the Heart',
       kind: 'structure',
       paragraphs: [
-        'The principal vein of the heart is the coronary sinus, lying in the posterior atrioventricular groove and opening into the right atrium. It has five tributaries: the great cardiac vein, the middle cardiac vein, the small cardiac vein, the posterior vein of the left ventricle and the oblique vein of the left atrium.',
-        'Other veins drain directly into the right atrium: the anterior cardiac veins, the venae cordis minimae (smallest cardiac veins) and the right marginal vein.',
+        'The principal vein of the heart is the **coronary sinus**, lying in the posterior atrioventricular groove and opening into the right atrium.\nIt has five tributaries:\n- The great cardiac vein\n- The middle cardiac vein\n- The small cardiac vein\n- The posterior vein of the left ventricle\n- The oblique vein of the left atrium.',
+        'Other veins drain directly into the right atrium:\n- The anterior cardiac veins\n- The **venae cordis minimae** (smallest cardiac veins)\n- The right marginal vein.',
       ],
       steps: [
         { label: 'Great cardiac vein', detail: 'Tributary of the coronary sinus.' },
@@ -645,7 +645,7 @@ const lesson5: Draft = {
       title: 'Clinical Notes',
       kind: 'clinical',
       paragraphs: [
-        'The lecture lists myocardial infarction, angina pectoris, valvular dysfunction, cardiomyopathy, myocardial hypertrophy and cor pulmonale as key clinical conditions.',
+        'The lecture lists **myocardial infarction**, **angina pectoris**, valvular dysfunction, cardiomyopathy, myocardial hypertrophy and **cor pulmonale** as key clinical conditions.',
         'Myocardial infarction is death of heart muscle when a coronary artery is blocked; angina pectoris is chest pain from temporary myocardial ischaemia. Valvular dysfunction includes narrowing (stenosis) and leaking (regurgitation) of valves. Cor pulmonale is right ventricular enlargement and failure caused by lung disease.',
       ],
       terms: [
@@ -701,7 +701,7 @@ const lesson6: Draft = {
       title: 'Organisation of the Vascular System',
       kind: 'overview',
       paragraphs: [
-        'There are three circulatory systems: the pulmonary system, the systemic (caval) system and the portal system.',
+        'There are three circulatory systems:\n- The pulmonary system\n- The systemic (caval) system\n- The portal system.',
         'The blood vessels form a tubular network. Blood leaving the heart passes through arteries, arterioles and capillaries; blood returning from the capillaries passes through venules and veins.',
       ],
       steps: [
@@ -720,9 +720,9 @@ const lesson6: Draft = {
       title: 'The Vessel Wall and Arteries',
       kind: 'structure',
       paragraphs: [
-        'The walls of arteries and veins have three coats (tunics). The tunica intima has an innermost endothelium (simple squamous epithelium lining all vessels) and a layer of elastic lamina surrounded by collagenous connective tissue. The tunica media is mainly smooth muscle. The tunica adventitia (externa) is the outer coat.',
+        'The walls of arteries and veins have three coats (tunics). The **tunica intima** has an innermost endothelium (simple squamous epithelium lining all vessels) and a layer of elastic lamina surrounded by collagenous connective tissue. The **tunica media** is mainly smooth muscle. The **tunica adventitia** (externa) is the outer coat.',
         'Arteries conduct blood from the heart to the capillary beds and become progressively smaller. The aorta and other major arteries have a very thick elastic layer and are called elastic arteries; this produces elastic recoil of the vessel during diastole. Smaller arteries and arterioles have a thicker smooth muscle layer and are called muscular arteries.',
-        'Anastomoses between arteries can be actual (e.g. the labial arteries between the two facial arteries) or potential (e.g. the coronary arteries). In some tissues blood passes from arterioles straight into venules through arteriovenous shunts (metarterioles). An end artery is one whose territory has no effective anastomosis, so its blockage causes death of the tissue it supplies.',
+        'Anastomoses between arteries can be actual (e.g. the labial arteries between the two facial arteries) or potential (e.g. the coronary arteries). In some tissues blood passes from arterioles straight into venules through arteriovenous shunts (metarterioles). An **end artery** is one whose territory has no effective anastomosis, so its blockage causes death of the tissue it supplies.',
       ],
       table: {
         columns: ['Type', 'Wall feature', 'Example / effect'],
@@ -750,7 +750,7 @@ const lesson6: Draft = {
       paragraphs: [
         'Capillaries are the narrowest blood vessels (7–10 µm; a red cell is 6–8 µm) and are the functional unit of the circulation, where nutrients and gases are exchanged between blood and tissues. Their wall is a single layer of endothelium — smooth muscle and connective tissue layers are absent.',
         'Flow through a capillary bed is regulated by pre-capillary sphincters. So the flow through an organ depends on these sphincters together with the resistance (constriction or dilatation) of the small muscular arteries and arterioles.',
-        'There are three types, distinguished by their endothelium. Continuous capillaries have closely joined endothelial cells and are found in muscle, lung, adipose tissue and the CNS (in the CNS they lack intercellular channels, which contributes to the blood–brain barrier). Fenestrated capillaries have pores and are found in the kidneys, intestines and endocrine glands. Discontinuous capillaries (sinusoids) have wide gaps between cells and are found in the liver, bone marrow, adrenal medulla and spleen.',
+        'There are three types, distinguished by their endothelium. Continuous capillaries have closely joined endothelial cells and are found in muscle, lung, adipose tissue and the CNS (in the CNS they lack intercellular channels, which contributes to the **blood–brain barrier**). Fenestrated capillaries have pores and are found in the kidneys, intestines and endocrine glands. Discontinuous capillaries (sinusoids) have wide gaps between cells and are found in the liver, bone marrow, adrenal medulla and spleen.',
       ],
       table: {
         columns: ['Type', 'Endothelium', 'Found in'],
@@ -776,7 +776,7 @@ const lesson6: Draft = {
       kind: 'structure',
       paragraphs: [
         'Veins collect blood from capillaries and return it to the heart. Compared with arteries they generally have thinner walls and wider lumens. They have the same three-layered wall, but no elastic lamina and much less muscle in the tunica media.',
-        'In the limbs the veins are double: superficial veins and deep veins that accompany arteries (venae comitantes). Many veins, e.g. in the limbs and neck, have valves that prevent reflux.',
+        'In the limbs the veins are double: superficial veins and deep veins that accompany arteries (**venae comitantes**). Many veins, e.g. in the limbs and neck, have valves that prevent reflux.',
         'Several arteries are palpable and used clinically to feel the pulse.',
       ],
       terms: [
@@ -830,9 +830,9 @@ const lesson7: Draft = {
       title: 'The Ascending Aorta and the Arch',
       kind: 'structure',
       paragraphs: [
-        'The aorta has four parts: the ascending aorta, the arch of the aorta, the thoracic (descending) aorta and the abdominal aorta.',
-        'The ascending aorta runs from the vestibule of the left ventricle at the level of the left 3rd costal cartilage to the manubriosternal joint (2nd costal cartilage), where it continues as the arch. It is partly enclosed by fibrous and serous pericardium. Its initial expanded part, the aortic sinus (of Valsalva), gives the right and left coronary arteries.',
-        'The arch of the aorta runs from the sternal angle (2nd costal cartilage) to the left side of the body of T4. Its highest point is at the midpoint of the manubrium. It gives three branches — the brachiocephalic trunk, the left common carotid artery and the left subclavian artery. Baroreceptors and chemoreceptors lie in its adventitia.',
+        'The aorta has four parts:\n- The ascending aorta\n- The arch of the aorta\n- The thoracic (descending) aorta\n- The abdominal aorta.',
+        'The ascending aorta runs from the vestibule of the left ventricle at the level of the left 3rd costal cartilage to the manubriosternal joint (2nd costal cartilage), where it continues as the arch. It is partly enclosed by fibrous and serous pericardium. Its initial expanded part, the **aortic sinus** (of Valsalva), gives the right and left coronary arteries.',
+        'The arch of the aorta runs from the sternal angle (2nd costal cartilage) to the left side of the body of T4. Its highest point is at the midpoint of the manubrium. It gives three branches — the brachiocephalic trunk, the left common carotid artery and the left subclavian artery. **Baroreceptors** and chemoreceptors lie in its adventitia.',
       ],
       steps: [
         { label: 'Ascending aorta', detail: 'Left ventricle (left 3rd costal cartilage) → manubriosternal joint; gives the coronary arteries.' },
@@ -854,8 +854,8 @@ const lesson7: Draft = {
       title: 'The Pulmonary Trunk',
       kind: 'structure',
       paragraphs: [
-        'The pulmonary trunk runs from the infundibulum of the right ventricle to its division into right and left pulmonary arteries under the concavity of the aortic arch. It is surrounded by fibrous and serous pericardium.',
-        'The right pulmonary artery is longer and wider than the left. The left pulmonary artery lies in front of the left bronchus and descending aorta, and is connected to the arch by the ligamentum arteriosum.',
+        'The pulmonary trunk runs from the **infundibulum** of the right ventricle to its division into right and left pulmonary arteries under the concavity of the aortic arch. It is surrounded by fibrous and serous pericardium.',
+        'The right pulmonary artery is longer and wider than the left. The left pulmonary artery lies in front of the left bronchus and descending aorta, and is connected to the arch by the **ligamentum arteriosum**.',
         'Pulmonary artery catheterisation is used to monitor cardiorespiratory function. The catheter is introduced through the internal jugular or subclavian vein into the right atrium, through the tricuspid valve and right ventricle into the pulmonary trunk, and then into the right or left pulmonary artery.',
       ],
       steps: [
@@ -879,8 +879,8 @@ const lesson7: Draft = {
       kind: 'structure',
       paragraphs: [
         'The arteries of the trunk come from the aorta. Its thoracic part gives paired branches and unpaired (visceral) branches; its abdominal part gives paired and ventral branches.',
-        'The thoracic (descending) aorta continues from the arch at the body of T4 down to T12, where it passes beneath the median arcuate ligament and continues as the abdominal aorta.',
-        'Its branches are the left and right bronchial arteries, oesophageal and mediastinal branches, the left and right posterior intercostal arteries (3rd–11th spaces) and the left and right subcostal arteries (T12).',
+        'The thoracic (descending) aorta continues from the arch at the body of T4 down to T12, where it passes beneath the **median arcuate ligament** and continues as the abdominal aorta.',
+        'Its branches are the left and right bronchial arteries, oesophageal and mediastinal branches, the left and right **posterior intercostal arteries** (3rd–11th spaces) and the left and right subcostal arteries (T12).',
       ],
       terms: [
         { term: 'Posterior intercostal arteries', meaning: 'Paired branches of the thoracic aorta to the 3rd–11th intercostal spaces.' },
@@ -896,8 +896,8 @@ const lesson7: Draft = {
       kind: 'structure',
       paragraphs: [
         'The abdominal aorta runs on the posterior abdominal wall from the median arcuate ligament at T12 to its bifurcation slightly to the left of L4.',
-        'Ventral (unpaired) branches: the coeliac trunk, the superior mesenteric artery (SMA), the inferior mesenteric artery (IMA) and the median sacral artery.',
-        'Lateral (paired) branches: the inferior phrenic, middle suprarenal, renal, gonadal (ovarian/testicular) and lumbar arteries, with the common iliac arteries as terminal branches. The common iliac artery has no branches until it divides; the internal iliac artery is the artery of the pelvis.',
+        'Ventral (unpaired) branches:\n- The **coeliac trunk**\n- The superior mesenteric artery (SMA)\n- The inferior mesenteric artery (IMA)\n- The median sacral artery.',
+        'Lateral (paired) branches: the inferior phrenic, middle suprarenal, renal, gonadal (ovarian/testicular) and lumbar arteries, with the common iliac arteries as terminal branches. The **common iliac artery** has no branches until it divides; the internal iliac artery is the artery of the pelvis.',
         'Note the relations: the left renal vein crosses in front of the aorta, while the right renal artery passes behind the IVC.',
       ],
       table: {
@@ -924,8 +924,8 @@ const lesson7: Draft = {
       title: 'The Mesenteric Arteries',
       kind: 'structure',
       paragraphs: [
-        'The superior mesenteric artery is the artery of the midgut. It supplies the gut from the entrance of the bile duct to the proximal two-thirds of the transverse colon. It arises from the aorta at the lower border of L1 and lies anterior to the left renal vein, the uncinate process of the pancreas and the 3rd part of the duodenum. Its branches include the ileocolic, right colic and middle colic arteries, linked by the marginal artery.',
-        'The inferior mesenteric artery is the artery of the hindgut. It supplies the gut from the distal third of the transverse colon to the upper part of the anal canal (pectinate/dentate line). It arises at the level of the umbilicus, opposite L3, and gives the left colic artery, the sigmoid arteries and the superior rectal artery.',
+        'The superior mesenteric artery is the artery of the midgut. It supplies the gut from the entrance of the bile duct to the proximal two-thirds of the transverse colon. It arises from the aorta at the lower border of L1 and lies anterior to the left renal vein, the uncinate process of the pancreas and the 3rd part of the duodenum. Its branches include the ileocolic, right colic and middle colic arteries, linked by the **marginal artery**.',
+        'The inferior mesenteric artery is the artery of the hindgut. It supplies the gut from the distal third of the transverse colon to the upper part of the anal canal (pectinate/dentate line). It arises at the level of the umbilicus, opposite L3, and gives the left colic artery, the sigmoid arteries and the **superior rectal artery**.',
         'The portal vein and its tributaries return blood from the gut to the liver; sites where portal and systemic veins meet are the portocaval anastomoses (covered fully in the GIT lessons).',
       ],
       table: {

@@ -50,9 +50,9 @@ const lesson1: Draft = {
       title: 'The Nose and Nasal Cavity',
       kind: 'structure',
       paragraphs: [
-        'The nasal cavity lies inside the nose and joins the pharynx posteriorly. It has two sets of openings: the external nares (nostrils, anterior nasal apertures) in front, and the internal nares (choanae, posterior nasal apertures) opening into the pharynx behind.',
-        'The anterior part just inside the nostril is the vestibule. The nasal septum divides the cavity into right and left halves; the posterior half of the septum is bony (vomer and the perpendicular plate of the ethmoid) and the anterior half is nasal (septal) cartilage.',
-        'Epistaxis is bleeding from the nose. Because the olfactory region lies in the roof of the nasal cavity, nasal conditions that block or inflame it can produce anosmia (loss of smell).',
+        'The nasal cavity lies inside the nose and joins the pharynx posteriorly. It has two sets of openings: the external nares (nostrils, anterior nasal apertures) in front, and the internal nares (**choanae**, posterior nasal apertures) opening into the pharynx behind.',
+        'The anterior part just inside the nostril is the **vestibule**. The **nasal septum** divides the cavity into right and left halves; the posterior half of the septum is bony (vomer and the perpendicular plate of the ethmoid) and the anterior half is nasal (septal) cartilage.',
+        '**Epistaxis** is bleeding from the nose. Because the olfactory region lies in the roof of the nasal cavity, nasal conditions that block or inflame it can produce **anosmia** (loss of smell).',
       ],
       terms: [
         { term: 'Choanae', meaning: 'Posterior nasal apertures, opening from the nasal cavity into the nasopharynx.' },
@@ -74,8 +74,8 @@ const lesson1: Draft = {
         'The pharynx is a fibromuscular tube about 12 cm long. It extends from the base of the skull above to become continuous with the oesophagus below, and in front it communicates with the nose, mouth and larynx. It has three parts: nasopharynx, oropharynx and laryngopharynx.',
         'Its muscular wall consists of three curved sheets — the superior, middle and inferior constrictors — supplemented by stylopharyngeus, palatopharyngeus and salpingopharyngeus.',
         'The nasopharynx extends from the base of the skull to the upper surface of the soft palate (C1 level) and communicates with the nasal cavity through the choanae. Its features are the opening of the auditory tube on the lateral wall, the pharyngeal recess and the pharyngeal tonsil.',
-        'The oropharynx extends from the lower surface of the soft palate to the upper border of the epiglottis (about mid-C3). Its posterior wall is formed by all three constrictors. Anteriorly it communicates with the mouth and is related to the posterior tongue (lingual tonsil and vallecula). Its lateral wall has the palatoglossal and palatopharyngeal arches (pillars of the fauces) with the palatine tonsil between them.',
-        'The laryngopharynx extends from the upper border of the epiglottis to the lower border of the cricoid cartilage (C6). Anteriorly it opens into the larynx (laryngeal inlet, or aditus) with a piriform recess on each side; lower down its anterior wall is the arytenoids and lamina of the cricoid.',
+        'The oropharynx extends from the lower surface of the soft palate to the upper border of the epiglottis (about mid-C3). Its posterior wall is formed by all three constrictors. Anteriorly it communicates with the mouth and is related to the posterior tongue (lingual tonsil and **vallecula**). Its lateral wall has the palatoglossal and palatopharyngeal arches (pillars of the fauces) with the palatine tonsil between them.',
+        'The laryngopharynx extends from the upper border of the epiglottis to the lower border of the cricoid cartilage (C6). Anteriorly it opens into the larynx (laryngeal inlet, or aditus) with a **piriform recess** on each side; lower down its anterior wall is the arytenoids and lamina of the cricoid.',
       ],
       table: {
         columns: ['Part', 'Extent', 'Key features'],
@@ -100,8 +100,8 @@ const lesson1: Draft = {
       title: 'Waldeyer’s Tonsillar Ring',
       kind: 'structure',
       paragraphs: [
-        'Waldeyer’s ring is a ring of lymphoid tissue in the pharynx that acts as a barrier to infection, especially in the first few years of life.',
-        'From superior to inferior it consists of the adenoids (pharyngeal tonsils), the tubal tonsils, the palatine tonsils and the lingual tonsil.',
+        '**Waldeyer’s ring** is a ring of lymphoid tissue in the pharynx that acts as a barrier to infection, especially in the first few years of life.',
+        'From superior to inferior it consists of the **adenoids** (pharyngeal tonsils), the tubal tonsils, the palatine tonsils and the lingual tonsil.',
       ],
       steps: [
         { label: 'Adenoids (pharyngeal tonsil)', detail: 'Roof and back of the nasopharynx.' },
@@ -160,7 +160,7 @@ const lesson2: Draft = {
       title: 'Position of the Larynx',
       kind: 'structure',
       paragraphs: [
-        'The larynx — the organ of voice — lies at the upper part of the air passage, between the trachea and the root of the tongue. It forms a projection in the midline of the neck, the laryngeal prominence (Adam’s apple), and forms the lower part of the anterior wall of the pharynx.',
+        'The larynx — the organ of voice — lies at the upper part of the air passage, between the trachea and the root of the tongue. It forms a projection in the midline of the neck, the **laryngeal prominence** (Adam’s apple), and forms the lower part of the anterior wall of the pharynx.',
         'Its cavity is lined by mucous membrane, and the great vessels of the neck lie on each side. Its vertical extent corresponds to the C4, C5 and C6 vertebrae, but it lies somewhat higher in females and in children.',
       ],
       terms: [
@@ -176,7 +176,7 @@ const lesson2: Draft = {
       kind: 'comparison',
       paragraphs: [
         'Until puberty the male larynx differs little in size from the female. After puberty the female larynx enlarges only slightly, whereas the male larynx enlarges considerably.',
-        'In the male all the cartilages enlarge, the thyroid cartilage becomes prominent in the midline of the neck, and the length of the rima glottidis (the opening between the vocal folds) nearly doubles — which is why the voice deepens.',
+        'In the male all the cartilages enlarge, the thyroid cartilage becomes prominent in the midline of the neck, and the length of the **rima glottidis** (the opening between the vocal folds) nearly doubles — which is why the voice deepens.',
       ],
       terms: [
         { term: 'Rima glottidis', meaning: 'The opening between the vocal folds; nearly doubles in length in the male at puberty.' },
@@ -191,7 +191,7 @@ const lesson2: Draft = {
       kind: 'classification',
       paragraphs: [
         'There are nine laryngeal cartilages — three single and three paired. The single cartilages are the thyroid, cricoid and epiglottis. The paired cartilages are the arytenoid, corniculate and cuneiform.',
-        'The ligaments and membranes are grouped as intrinsic (within the larynx) and extrinsic (joining the larynx to neighbouring structures). Intrinsic: the quadrangular membrane, the cricothyroid ligament and the thyroepiglottic ligament. Extrinsic: the thyrohyoid membrane and the cricotracheal and hyoepiglottic ligaments.',
+        'The ligaments and membranes are grouped as intrinsic (within the larynx) and extrinsic (joining the larynx to neighbouring structures). Intrinsic: the **quadrangular membrane**, the cricothyroid ligament and the thyroepiglottic ligament. Extrinsic: the **thyrohyoid membrane** and the cricotracheal and hyoepiglottic ligaments.',
       ],
       table: {
         columns: ['Group', 'Members'],
@@ -277,7 +277,7 @@ const lesson3: Draft = {
       title: 'Extent and Size',
       kind: 'structure',
       paragraphs: [
-        'The trachea (windpipe) is a cartilaginous and membranous tube. It extends from the lower part of the larynx at C6 to the upper border of T5, where it divides into the two main bronchi at the carina.',
+        'The trachea (windpipe) is a cartilaginous and membranous tube. It extends from the lower part of the larynx at C6 to the upper border of T5, where it divides into the two main bronchi at the **carina**.',
         'It is about 10 cm long and 2–2.5 cm wide from side to side, larger in males than females. In the child the trachea is smaller, more deeply placed and more mobile than in the adult.',
       ],
       terms: [
@@ -292,7 +292,7 @@ const lesson3: Draft = {
       title: 'Relations in the Neck',
       kind: 'structure',
       paragraphs: [
-        'Anteriorly, from above down: the isthmus of the thyroid gland, the inferior thyroid veins, the arteria thyroidea ima (when present), the sternothyroid and sternohyoid muscles, the deep cervical fascia, and the anastomosing branches between the anterior jugular veins.',
+        'Anteriorly, from above down:\n- The isthmus of the thyroid gland\n- The inferior thyroid veins\n- The **arteria thyroidea ima** (when present)\n- The sternothyroid and sternohyoid muscles\n- The deep cervical fascia\n- The anastomosing branches between the anterior jugular veins.',
         'Laterally: the common carotid arteries, the right and left lobes of the thyroid gland, the inferior thyroid arteries and the recurrent laryngeal nerves. Posteriorly: the oesophagus.',
       ],
       table: {
@@ -316,7 +316,7 @@ const lesson3: Draft = {
       title: 'Relations in the Thorax',
       kind: 'structure',
       paragraphs: [
-        'In the thorax the trachea lies in the superior mediastinum. Anteriorly, from before backward: the manubrium sterni, the remains of the thymus, the left brachiocephalic vein, the aortic arch with the brachiocephalic trunk and left common carotid artery, and the deep cardiac plexus.',
+        'In the thorax the trachea lies in the superior mediastinum.\nAnteriorly, from before backward:\n- The manubrium sterni\n- The remains of the thymus\n- The left brachiocephalic vein\n- The aortic arch with the brachiocephalic trunk and left common carotid artery\n- The deep cardiac plexus.',
         'On its right side lie the pleura, the right vagus and the brachiocephalic artery. On its left side lie the left recurrent laryngeal nerve, the aortic arch, and the left common carotid and subclavian arteries.',
       ],
       table: {
@@ -397,8 +397,8 @@ const lesson4: Draft = {
       title: 'Components and Structure of the Thoracic Wall',
       kind: 'structure',
       paragraphs: [
-        'The thorax consists of a wall and a cavity. The thoracic wall includes the thoracic cage (bony thorax), the intercostal spaces, the diaphragm, the skin and subcutaneous tissue, and the breast. The thoracic cavity is divided into the pleural cavities with the lungs and the mediastinum (superior, anterior, middle and posterior).',
-        'The wall is formed posteriorly by the 12 thoracic vertebrae and intervertebral discs, anteriorly by the sternum and costal cartilages, laterally by the ribs and intercostal spaces, superiorly by the suprapleural membrane and inferiorly by the diaphragm. The bony framework is the osteocartilaginous thoracic cage.',
+        'The thorax consists of a wall and a cavity. The thoracic wall includes the **thoracic cage** (bony thorax), the intercostal spaces, the diaphragm, the skin and subcutaneous tissue, and the breast. The thoracic cavity is divided into the pleural cavities with the lungs and the mediastinum (superior, anterior, middle and posterior).',
+        'The wall is formed posteriorly by the 12 thoracic vertebrae and intervertebral discs, anteriorly by the sternum and costal cartilages, laterally by the ribs and intercostal spaces, superiorly by the **suprapleural membrane** and inferiorly by the diaphragm. The bony framework is the osteocartilaginous thoracic cage.',
         'The wall is covered by skin and superficial and deep fascia; the breast lies in the subcutaneous tissue. Its muscles are extrinsic (e.g. those attaching the pectoral girdle and upper limb to the trunk) and intrinsic (e.g. the intercostal muscles).',
       ],
       table: {
@@ -425,8 +425,8 @@ const lesson4: Draft = {
       kind: 'classification',
       paragraphs: [
         'Extrinsic muscles: pectoralis major, pectoralis minor, serratus anterior, subclavius and sternocleidomastoid.',
-        'The intercostal muscles lie in three layers: the external intercostal (outer layer), the internal intercostal (middle layer) and an inner layer of three muscles — subcostal, innermost intercostal and transversus thoracis.',
-        'Two small muscles of the external layer have migrated posteriorly onto the surface of erector spinae: the serratus posterior muscles. Each arises from four spinous processes (two in the thorax and two beyond it), inserts into four ribs and is supplied by anterior rami. Serratus posterior superior arises from the lowest two cervical and upper two thoracic spines (C6–T2) and inserts just lateral to the angles of ribs 2–5; the dorsal scapular nerve and vessels run on it, deep to the rhomboids. Serratus posterior inferior arises from the lower two thoracic and upper two lumbar spines (T11–L2) and inserts into the lowest four ribs.',
+        'The intercostal muscles lie in three layers: the external intercostal (outer layer), the internal intercostal (middle layer) and an inner layer of three muscles — subcostal, **innermost intercostal** and transversus thoracis.',
+        'Two small muscles of the external layer have migrated posteriorly onto the surface of erector spinae: the **serratus posterior** muscles. Each arises from four spinous processes (two in the thorax and two beyond it), inserts into four ribs and is supplied by anterior rami. Serratus posterior superior arises from the lowest two cervical and upper two thoracic spines (C6–T2) and inserts just lateral to the angles of ribs 2–5; the dorsal scapular nerve and vessels run on it, deep to the rhomboids. Serratus posterior inferior arises from the lower two thoracic and upper two lumbar spines (T11–L2) and inserts into the lowest four ribs.',
         'The serratus posterior muscles are weak muscles of respiration: the superior elevates the upper ribs (inspiration) and the inferior depresses the lower ribs (expiration).',
       ],
       table: {
@@ -450,9 +450,9 @@ const lesson4: Draft = {
       title: 'The Thoracic Apertures',
       kind: 'structure',
       paragraphs: [
-        'The superior thoracic aperture (inlet) lies at the root of the neck. It slopes anteroinferiorly because of the obliquity of the first rib, and is bounded by the T1 vertebra, the first pair of ribs and their costal cartilages, and the superior border of the manubrium. Compression of structures passing through it causes thoracic inlet (outlet) syndrome.',
+        'The superior thoracic aperture (inlet) lies at the root of the neck. It slopes anteroinferiorly because of the obliquity of the first rib, and is bounded by the T1 vertebra, the first pair of ribs and their costal cartilages, and the superior border of the manubrium. Compression of structures passing through it causes **thoracic inlet** (outlet) syndrome.',
         'The inferior thoracic aperture (outlet) is the lower opening of the thoracic cavity. It slopes obliquely downward and backward, so the thoracic cavity is much deeper behind than in front. The diaphragm closes it and forms the floor of the thorax; the floor is flatter centrally than at the sides and higher on the right than on the left.',
-        'On the right the dome reaches the upper border of the 5th costal cartilage; on the left only the 6th costal cartilage. From the highest point each side slopes suddenly down to the costal and vertebral attachments (an inverted J-shape), leaving only a narrow space between the diaphragm and the posterior chest wall — the costodiaphragmatic recess. The diaphragm attaches anteriorly at T7 level and posteriorly at T12.',
+        'On the right the dome reaches the upper border of the 5th costal cartilage; on the left only the 6th costal cartilage. From the highest point each side slopes suddenly down to the costal and vertebral attachments (an inverted J-shape), leaving only a narrow space between the diaphragm and the posterior chest wall — the **costodiaphragmatic recess**. The diaphragm attaches anteriorly at T7 level and posteriorly at T12.',
       ],
       table: {
         columns: ['Aperture', 'Boundaries'],
@@ -477,9 +477,9 @@ const lesson4: Draft = {
       kind: 'clinical',
       figure: 'respiratory-system-gross:thoracic-joints',
       paragraphs: [
-        'Between the internal and innermost intercostal muscles lies the neurovascular plane, carrying the intercostal vein, artery and nerve (VAN, from above down) in the costal groove under each rib.',
+        'Between the internal and innermost intercostal muscles lies the **neurovascular plane**, carrying the intercostal vein, artery and nerve (VAN, from above down) in the costal groove under each rib.',
         'For pleural drainage the needle is inserted just above a rib, to avoid the neurovascular bundle running along the lower border of the rib above. An intercostal nerve block is given near the lower border of the rib, where the nerve runs.',
-        'Joints of the thoracic wall: intervertebral joints (symphyses); costovertebral and costotransverse joints (synovial plane); costochondral joints (synchondroses); interchondral joints (synovial); sternocostal joints (synovial plane); the sternoclavicular joint (saddle); and the manubriosternal and xiphisternal joints (synchondroses). Mobility of these joints is essential for the changes in thoracic volume in respiration.',
+        'Joints of the thoracic wall:\n- Intervertebral joints (symphyses)\n- Costovertebral and costotransverse joints (synovial plane)\n- Costochondral joints (synchondroses)\n- Interchondral joints (synovial)\n- Sternocostal joints (synovial plane)\n- The sternoclavicular joint (saddle)\n- The manubriosternal and xiphisternal joints (synchondroses).\nMobility of these joints is essential for the changes in thoracic volume in respiration.',
       ],
       table: {
         columns: ['Joint', 'Type'],
@@ -545,8 +545,8 @@ const lesson5: Draft = {
       kind: 'structure',
       paragraphs: [
         'The diaphragm is a dome-shaped musculofibrous septum separating the thoracic from the abdominal cavity, sealing the thoracic outlet. Its convex upper surface is the floor of the thorax; its concave lower surface is the roof of the abdomen. Its peripheral muscle fibres arise from the circumference of the thoracic outlet and insert into a central aponeurosis, the central tendon.',
-        'The muscle fibres have three origins. The sternal part arises by two slips from the back of the xiphoid process. The costal part arises from the inner surfaces of the lower six costal cartilages and ribs, interdigitating with transversus abdominis. The lumbar part arises from the arcuate ligaments and from two muscular crura attached to the lumbar vertebrae.',
-        'There are three arcuate ligaments. The medial arcuate ligament is a tendinous arch in the fascia over the upper psoas major. The lateral arcuate ligament is a fascial arch over the upper quadratus lumborum. The median arcuate ligament is formed by the medial tendinous margins of the two crura meeting in front of the aorta. The right crus is larger and longer than the left; its medial fibres pass up on the left side of the oesophageal hiatus.',
+        'The muscle fibres have three origins. The sternal part arises by two slips from the back of the xiphoid process. The costal part arises from the inner surfaces of the lower six costal cartilages and ribs, interdigitating with transversus abdominis. The lumbar part arises from the arcuate ligaments and from two muscular **crura** attached to the lumbar vertebrae.',
+        'There are three arcuate ligaments. The medial arcuate ligament is a tendinous arch in the fascia over the upper psoas major. The lateral arcuate ligament is a fascial arch over the upper quadratus lumborum. The **median arcuate ligament** is formed by the medial tendinous margins of the two crura meeting in front of the aorta. The right crus is larger and longer than the left; its medial fibres pass up on the left side of the oesophageal hiatus.',
       ],
       table: {
         columns: ['Arcuate ligament', 'Arches over'],
@@ -571,8 +571,8 @@ const lesson5: Draft = {
       title: 'The Central Tendon',
       kind: 'structure',
       paragraphs: [
-        'The central tendon is a thin but strong aponeurosis near the centre of the vault, lying closer to the front than the back, so the posterior muscle fibres are longer. It lies immediately below the pericardium, with which it is partly blended.',
-        'It is shaped like a trefoil leaf with three leaflets: the right leaflet is the largest, the middle (pointing toward the xiphoid) is next in size, and the left is the smallest.',
+        'The **central tendon** is a thin but strong aponeurosis near the centre of the vault, lying closer to the front than the back, so the posterior muscle fibres are longer. It lies immediately below the pericardium, with which it is partly blended.',
+        'It is shaped like a trefoil leaf with three leaflets:\n- The right leaflet is the largest\n- The middle (pointing toward the xiphoid) is next in size\n- The left is the smallest.',
       ],
       terms: [
         { term: 'Central tendon', meaning: 'Trefoil-shaped aponeurosis forming the centre of the diaphragm, blended with the pericardium.' },
@@ -586,10 +586,10 @@ const lesson5: Draft = {
       title: 'Openings of the Diaphragm',
       kind: 'structure',
       paragraphs: [
-        'There are three large openings and several small ones. The vena caval foramen is the highest, at about T8, at the junction of the right and middle leaflets of the central tendon; it transmits the IVC and branches of the right phrenic nerve.',
+        'There are three large openings and several small ones. The **vena caval foramen** is the highest, at about T8, at the junction of the right and middle leaflets of the central tendon; it transmits the IVC and branches of the right phrenic nerve.',
         'The oesophageal hiatus lies in the muscular part at T10 and transmits the oesophagus, the vagus nerves and small oesophageal arteries.',
-        'The aortic hiatus is the lowest and most posterior large opening, at T12. It transmits the aorta, the azygos vein and the thoracic duct.',
-        'Smaller openings: two in the right crus for the greater and lesser right splanchnic nerves; three in the left crus for the greater and lesser left splanchnic nerves and the hemiazygos vein; the sympathetic trunks usually pass behind the medial arcuate ligaments; and an opening between the sternal and costal parts transmits the superior epigastric artery and some lymphatics.',
+        'The **aortic hiatus** is the lowest and most posterior large opening, at T12. It transmits the aorta, the azygos vein and the thoracic duct.',
+        'Smaller openings:\n- Two in the right crus for the greater and lesser right splanchnic nerves\n- Three in the left crus for the greater and lesser left splanchnic nerves and the hemiazygos vein\n- The sympathetic trunks usually pass behind the medial arcuate ligaments\n- An opening between the sternal and costal parts transmits the superior epigastric artery and some lymphatics.',
       ],
       table: {
         columns: ['Opening', 'Level', 'Transmits'],
@@ -613,8 +613,8 @@ const lesson5: Draft = {
       title: 'Nerve and Blood Supply',
       kind: 'structure',
       paragraphs: [
-        'Motor supply is from the phrenic nerves (C3, C4, C5); each half is supplied by its own phrenic nerve. The lower intercostal nerves give proprioceptive (sensory) supply to the peripheral muscle; proprioception from the central tendon is carried by the phrenic nerve.',
-        'Arteries to the superior surface: the superior phrenic arteries (thoracic aorta), and the musculophrenic and pericardiacophrenic arteries (from the internal thoracic, a branch of the subclavian). Arteries to the inferior surface: the inferior phrenic arteries (abdominal aorta).',
+        'Motor supply is from the phrenic nerves (C3, C4, C5); each half is supplied by its own **phrenic nerve**. The lower intercostal nerves give proprioceptive (sensory) supply to the peripheral muscle; proprioception from the central tendon is carried by the phrenic nerve.',
+        'Arteries to the superior surface:\n- The superior phrenic arteries (thoracic aorta)\n- The musculophrenic and pericardiacophrenic arteries (from the internal thoracic\n- A branch of the subclavian).\nArteries to the inferior surface: the inferior phrenic arteries (abdominal aorta).',
         'Veins: the musculophrenic and pericardiacophrenic veins drain into the internal thoracic vein; the inferior phrenic veins drain to the IVC on the right and to the suprarenal vein on the left.',
       ],
       table: {
@@ -638,8 +638,8 @@ const lesson5: Draft = {
       title: 'Development and Clinical Notes',
       kind: 'clinical',
       paragraphs: [
-        'The diaphragm develops from four sources: the septum transversum (central tendon), the cervical myotomes C3–C5, the pleuroperitoneal membranes, and the dorsal (oesophageal) mesentery.',
-        'Failure of the pleuroperitoneal membrane is the common cause of congenital diaphragmatic hernia (CDH) through the posterolateral Bochdalek foramen. A Morgagni hernia is a retrosternal hernia through a defect between the sternal and costal parts. A hiatus hernia may be sliding or rolling.',
+        'The diaphragm develops from four sources:\n- The septum transversum (central tendon)\n- The cervical myotomes C3–C5\n- The pleuroperitoneal membranes\n- The dorsal (oesophageal) mesentery.',
+        'Failure of the pleuroperitoneal membrane is the common cause of congenital diaphragmatic hernia (CDH) through the posterolateral Bochdalek foramen. A **Morgagni hernia** is a retrosternal hernia through a defect between the sternal and costal parts. A **hiatus hernia** may be sliding or rolling.',
         'Pain from the diaphragm is referred to the shoulder because the phrenic nerve shares C4 with the skin over the shoulder. Other clinical notes: hiccups and diaphragmatic rupture.',
         'Patients with severe dyspnoea are most comfortable sitting up, because the extrinsic muscles attached to the pectoral girdle can act as accessory muscles of respiration and the abdominal viscera no longer push up against the diaphragm as they do when lying flat.',
       ],
@@ -704,8 +704,8 @@ const lesson6: Draft = {
       kind: 'structure',
       paragraphs: [
         'The thoracic cavity has three compartments: two lateral pulmonary (pleural) cavities containing the lungs, and a central mediastinum containing the pericardial sac and heart, the great vessels, trachea, oesophagus, thymus and lymph nodes. The two pleural cavities are completely separated from each other.',
-        'The pleura is a serous membrane, like the peritoneum, that covers the lungs and lines the inner aspect of the thoracic wall, enclosing the pleural sac. The visceral pleura closely covers and adheres to the lung surface; it is continuous with the parietal pleura at the hilum (root) of the lung.',
-        'The parietal pleura has four parts: costal, mediastinal, diaphragmatic and cervical (the cupola or dome). The costal pleura is separated from the inner thoracic wall by the endothoracic fascia. The pleural cavity is the potential space between the two layers (compare the peritoneal cavity).',
+        'The pleura is a serous membrane, like the peritoneum, that covers the lungs and lines the inner aspect of the thoracic wall, enclosing the pleural sac. The **visceral pleura** closely covers and adheres to the lung surface; it is continuous with the **parietal pleura** at the hilum (root) of the lung.',
+        'The parietal pleura has four parts: costal, mediastinal, diaphragmatic and cervical (the cupola or dome). The costal pleura is separated from the inner thoracic wall by the **endothoracic fascia**. The **pleural cavity** is the potential space between the two layers (compare the peritoneal cavity).',
       ],
       steps: [
         { label: 'Costal pleura', detail: 'Lines the ribs and intercostal spaces, on the endothoracic fascia.' },
@@ -731,7 +731,7 @@ const lesson6: Draft = {
       paragraphs: [
         'The cervical pleura rises about 2.5 cm above the clavicle but not beyond the neck of the first rib. From the sternoclavicular joints the two pleurae meet behind the sternum at the level of the 2nd costal cartilage and run down together to the 4th costal cartilage.',
         'From there the right pleura continues vertically, but the left arches out and descends along the lateral border of the sternum (the cardiac notch). Each then turns laterally around the chest wall at the 6th costal cartilage, crosses the midclavicular line at the 8th rib and the midaxillary line at the 10th rib, and crosses the 12th rib horizontally to the lower border of T12.',
-        'Note that each event happens at an even-numbered rib: 2, 4, 6, 8, 10 and 12. Below the medial part of the 12th rib a small triangle of pleura lies in the costovertebral triangle — important because the pleura can be opened there in a posterior approach to the kidney.',
+        'Note that each event happens at an even-numbered rib: 2, 4, 6, 8, 10 and 12. Below the medial part of the 12th rib a small triangle of pleura lies in the **costovertebral triangle** — important because the pleura can be opened there in a posterior approach to the kidney.',
       ],
       steps: [
         { label: '2.5 cm above the clavicle', detail: 'Cervical pleura (cupola).' },
@@ -756,8 +756,8 @@ const lesson6: Draft = {
       title: 'The Costodiaphragmatic Recess and Lines of Reflection',
       kind: 'structure',
       paragraphs: [
-        'In quiet breathing the lungs do not reach as far down as the pleural reflections. Below the lungs, the costal pleura is separated from the diaphragmatic pleura only by a slit, the costodiaphragmatic recess. Excess pleural fluid (pleural effusion) collects here, so it is the site for thoracocentesis.',
-        'Lines of pleural reflection are where the parietal pleura changes direction from one wall to another: the sternal line (costal → mediastinal pleura in front), the vertebral line (costal → mediastinal pleura behind), the costal line (costal → diaphragmatic pleura) and the diaphragmatic line (diaphragmatic → vertebral/mediastinal pleura).',
+        'In quiet breathing the lungs do not reach as far down as the pleural reflections. Below the lungs, the costal pleura is separated from the diaphragmatic pleura only by a slit, the **costodiaphragmatic recess**. Excess pleural fluid (pleural effusion) collects here, so it is the site for **thoracocentesis**.',
+        'Lines of pleural reflection are where the parietal pleura changes direction from one wall to another:\n- The sternal line (costal → mediastinal pleura in front)\n- The vertebral line (costal → mediastinal pleura behind)\n- The costal line (costal → diaphragmatic pleura)\n- The diaphragmatic line (diaphragmatic → vertebral/mediastinal pleura).',
       ],
       table: {
         columns: ['Line of reflection', 'Costal pleura becomes…'],
@@ -782,7 +782,7 @@ const lesson6: Draft = {
       kind: 'clinical',
       paragraphs: [
         'The apex of the lung and the cupola can be injured in the neck, and the pleural cavity can be opened during an abdominal incision near its lower limits.',
-        'Common terms: pneumothorax (air in the pleural cavity), tension pneumothorax, pleural effusion (fluid), haemothorax (blood), pleuritis or pleurisy (inflammation), pleurectomy, lung collapse, thoracotomy and emphysema.',
+        'Common terms: **pneumothorax** (air in the pleural cavity), tension pneumothorax, pleural effusion (fluid), **haemothorax** (blood), pleuritis or **pleurisy** (inflammation), pleurectomy, lung collapse, thoracotomy and emphysema.',
       ],
       terms: [
         { term: 'Pneumothorax', meaning: 'Air in the pleural cavity.' },
@@ -838,7 +838,7 @@ const lesson7: Draft = {
       kind: 'structure',
       paragraphs: [
         'The lungs are the vital organs of respiration, one on each side within the pleural cavity, separated by the pericardial sac and the rest of the mediastinum. Lung tissue is light, porous and spongy; it floats in water, crepitates when handled and is highly elastic. The surface is smooth, shining and pinkish in life. The lungs consist of many lobules.',
-        'Each lung is conical, with an apex, a base, three borders (anterior, posterior and inferior) and three surfaces (costal, diaphragmatic and mediastinal). The costal surface contacts the costal pleura; the diaphragmatic surface the diaphragmatic pleura; and the mediastinal surface the mediastinal pleura. The mediastinal surface carries the cardiac impression (notch), the hilum and impressions of mediastinal structures.',
+        'Each lung is conical, with an apex, a base, three borders (anterior, posterior and inferior) and three surfaces (costal, diaphragmatic and mediastinal). The costal surface contacts the costal pleura; the diaphragmatic surface the diaphragmatic pleura; and the mediastinal surface the mediastinal pleura. The mediastinal surface carries the cardiac impression (notch), the **hilum** and impressions of mediastinal structures.',
       ],
       terms: [
         { term: 'Hilum', meaning: 'Area on the mediastinal surface where structures enter and leave the lung.' },
@@ -854,9 +854,9 @@ const lesson7: Draft = {
       title: 'Lung Roots, Fissures and Lobes',
       kind: 'comparison',
       paragraphs: [
-        'Left lung root: the left pulmonary artery lies superiorly, in the concavity of the aortic arch; the left bronchus lies below it; there are two pulmonary veins, one anterior and one inferior to the bronchus. All are enclosed in the pleural sleeve that extends down as the pulmonary ligament.',
-        'Right lung root: the bronchus and pulmonary artery to the upper lobe lie above the main bronchus and pulmonary artery; the pulmonary arteries lie anterior to their bronchi; and there are two pulmonary veins, one anterior and one inferior to the bronchus.',
-        'The left lung has one fissure (oblique) and two lobes; the right has two fissures (oblique and horizontal) and three lobes. The lingula is the tongue-like projection of the left upper lobe.',
+        'Left lung root: the left pulmonary artery lies superiorly, in the concavity of the aortic arch; the left bronchus lies below it; there are two pulmonary veins, one anterior and one inferior to the bronchus. All are enclosed in the pleural sleeve that extends down as the **pulmonary ligament**.',
+        'Right lung root:\n- The bronchus and pulmonary artery to the upper lobe lie above the main bronchus and pulmonary artery\n- The pulmonary arteries lie anterior to their bronchi\n- There are two pulmonary veins, one anterior and one inferior to the bronchus.',
+        'The left lung has one fissure (oblique) and two lobes; the right has two fissures (oblique and horizontal) and three lobes. The **lingula** is the tongue-like projection of the left upper lobe.',
       ],
       table: {
         columns: ['Feature', 'Right lung', 'Left lung'],
@@ -881,7 +881,7 @@ const lesson7: Draft = {
       title: 'The Main Bronchi',
       kind: 'comparison',
       paragraphs: [
-        'The right main bronchus is wider, shorter and more vertical than the left. It enters the right lung opposite T5. The azygos vein arches over it from behind, and the right pulmonary artery lies first below and then in front of it. It gives off a branch to the upper lobe that arises above the pulmonary artery — the eparterial bronchus. The continuation, the hyparterial bronchus, divides into branches for the middle and lower lobes.',
+        'The right main bronchus is wider, shorter and more vertical than the left. It enters the right lung opposite T5. The azygos vein arches over it from behind, and the right pulmonary artery lies first below and then in front of it. It gives off a branch to the upper lobe that arises above the pulmonary artery — the **eparterial bronchus**. The continuation, the **hyparterial bronchus**, divides into branches for the middle and lower lobes.',
         'The left main bronchus is narrower but longer. It enters the left lung root opposite T6 and passes beneath the aortic arch. It crosses in front of the oesophagus, thoracic duct and descending aorta; the left pulmonary artery lies first above and then in front of it. The left bronchus has no eparterial branch.',
       ],
       table: {
@@ -909,7 +909,7 @@ const lesson7: Draft = {
       kind: 'structure',
       paragraphs: [
         'Segmental bronchi arise from the lobar bronchi; there are 10 on each side. Right lung: upper lobe 3, middle lobe 2, lower lobe 5. Left lung: upper lobe 5 (including the lingula), lower lobe 5.',
-        'A bronchopulmonary segment is the surgical unit of the lung: it is served by a segmental artery and a segmental bronchus and drained by segmental veins, so it can be removed on its own.',
+        'A **bronchopulmonary segment** is the surgical unit of the lung: it is served by a segmental artery and a segmental bronchus and drained by segmental veins, so it can be removed on its own.',
         'The bronchial walls contain smooth muscle; its contraction narrows the airways, as in asthma.',
       ],
       table: {
@@ -934,7 +934,7 @@ const lesson7: Draft = {
       title: 'Blood, Lymph and Nerve Supply',
       kind: 'structure',
       paragraphs: [
-        'The lung tissue itself is supplied by the bronchial arteries — usually three, one for the right and two for the left — supplying from the carina to the bronchioles and the visceral pleura. Bronchial veins from the hilum drain into the azygos vein on the right and the accessory hemiazygos vein on the left.',
+        'The lung tissue itself is supplied by the **bronchial arteries** — usually three, one for the right and two for the left — supplying from the carina to the bronchioles and the visceral pleura. Bronchial veins from the hilum drain into the azygos vein on the right and the accessory hemiazygos vein on the left.',
         'The pulmonary artery divides with the bronchi, so every bronchus is accompanied by a branch of the artery — but these branches supply the alveoli for gas exchange, not the bronchi themselves.',
         'Lymph drains along the lung surface and pulmonary vessels to the bronchopulmonary (hilar) nodes and then to the tracheobronchial nodes: the upper and middle lobes to the superior tracheobronchial nodes and the lower lobe to the inferior tracheobronchial nodes.',
         'Nerve supply comes from the pulmonary plexuses (branches of the thoracic vagus and sympathetic chain, linked to the cardiac plexuses). Vagal afferents from unmyelinated endings in the epithelium carry the cough reflex. Vagal efferents are bronchoconstrictor, vasodilator and secretomotor to mucous glands. Sympathetic preganglionic fibres from T2–T4 relay in the upper thoracic ganglia; sympathetic efferents are bronchodilator and vasoconstrictor.',

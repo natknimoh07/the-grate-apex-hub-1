@@ -63,7 +63,7 @@ const lesson1: Draft = {
       kind: 'classification',
       paragraphs: [
         'Potential cellular sources include:\n- the mitochondria\n- peroxisomes\n- endoplasmic reticulum\n- cytoplasm\n- lysosomes\n- nucleus and DNA (HB slide 7).',
-        'The 2026 deck maps them in one cell (slide 10): the respiratory chain and oxidases in the mitochondrion; cytochrome P450, cytochrome b5 and Ero1p in the endoplasmic reticulum; oxidases in the peroxisome; xanthine oxidase, catecholamines and flavins in the cytoplasm; cyclooxygenase, lipoxygenase and **NADPH oxidase** (Nox4) at the lipid bilayer; an electron transport system in the lysosome; and Fe²⁺ and Cu⁺ driving the **Fenton reaction**.',
+        'The 2026 deck maps them in one cell (slide 10):\n- The respiratory chain and oxidases in the mitochondrion\n- Cytochrome P450, cytochrome b5 and Ero1p in the endoplasmic reticulum\n- Oxidases in the peroxisome\n- Xanthine oxidase, catecholamines and flavins in the cytoplasm\n- Cyclooxygenase, lipoxygenase and **NADPH oxidase** (Nox4) at the lipid bilayer\n- An electron transport system in the lysosome\n- Fe²⁺ and Cu⁺ driving the **Fenton reaction**.',
       ],
       table: {
         columns: ['Internal', 'External'],
@@ -332,7 +332,7 @@ const lesson3: Draft = {
       title: 'What happens to damaged DNA',
       kind: 'mechanism',
       paragraphs: [
-        'Repair itself can fail: **reactive species** damage the polymerases and repair enzymes; damaged polymerases replicate DNA inaccurately; and a rise in intracellular free Ca²⁺ activates nucleases that cleave DNA (2026 slide 17).',
+        'Repair itself can fail:\n- **Reactive species** damage the polymerases and repair enzymes\n- Damaged polymerases replicate DNA inaccurately\n- A rise in intracellular free Ca²⁺ activates nucleases that cleave DNA (2026 slide 17).',
         'The 2026 figure (slide 37) follows one chemically altered base — a cytosine deaminated to uracil, giving a U·G mismatch — down four routes:',
       ],
       steps: [
@@ -392,7 +392,7 @@ const lesson4: Draft = {
       title: 'What antioxidants are',
       kind: 'definitions',
       paragraphs: [
-        'Antioxidants protect against harmful oxygen-derived radicals. An **antioxidant** is a molecule stable enough to donate an electron to a radical and neutralise it. The body has its own (in vivo) antioxidants and we can add more from outside; normally radicals and antioxidants are balanced. Serum antioxidant activity is measured as % inhibition of **lipid peroxidation** in a standard brain homogenate (HB slides 38, 47).',
+        'Antioxidants protect against harmful oxygen-derived radicals. An **antioxidant** is a molecule stable enough to donate an electron to a radical and neutralise it. The body has its own (*in vivo*) antioxidants and we can add more from outside; normally radicals and antioxidants are balanced. Serum antioxidant activity is measured as % inhibition of **lipid peroxidation** in a standard brain homogenate (HB slides 38, 47).',
         'A good **antioxidant** is relatively unreactive as a radical, is repaired rapidly and decays to harmless products. When the balance breaks — more radicals or fewer antioxidants — **oxidative stress** results (HB slide 50).',
         'The 2026 lecture defines an antioxidant more broadly: any substance that delays, prevents or removes **oxidative damage** to a target molecule. Antioxidants help maintain redox balance; they do *not* eliminate **ROS** completely (2026 slides 4, 56).',
       ],
@@ -866,7 +866,7 @@ const lesson7: Draft = {
       title: 'Clinical claims listed by the lecture',
       kind: 'clinical',
       paragraphs: [
-        'The slides list treatment of colds, scurvy, gum disease, acne and other skin infections, bronchitis, Helicobacter pylori stomach ulcers, tuberculosis, dysentery and furunculosis as clinical uses of vitamin C (slide 9).',
+        'The slides list treatment of colds, scurvy, gum disease, acne and other skin infections, bronchitis, *Helicobacter pylori* stomach ulcers, tuberculosis, dysentery and furunculosis as clinical uses of vitamin C (slide 9).',
         'The lecture also reports older claims that fruit- and vegetable-rich diets protect against cancer and that increased vitamin C could control breast-cancer metastasis attributed to free-radical damage (slide 7).',
       ],
       notes: [{ kind: 'check', text: 'These are claims reported by the lecture, not treatment instructions. The slides provide no dose or supporting clinical evidence. Check current clinical evidence before presenting vitamin C as a treatment; NIH ODS notes that routine supplements do not prevent colds for most people.' }],

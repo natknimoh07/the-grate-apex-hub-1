@@ -64,7 +64,7 @@ const lesson1: Draft = {
       title: 'A drug target',
       kind: 'clinical',
       paragraphs: [
-        'Nearly all organisms make purines and pyrimidines de novo, and many also salvage them. Rapidly dividing cells make large amounts, so nucleotide synthesis is a target for anticancer, antibacterial and antiviral drugs; antivirals include zidovudine, lamivudine and valacyclovir (NM slide 9; NA slide 17). The ribose can be used for energy, but purine and pyrimidine rings cannot (NM slide 9).',
+        'Nearly all organisms make purines and pyrimidines *de novo*, and many also salvage them. Rapidly dividing cells make large amounts, so nucleotide synthesis is a target for anticancer, antibacterial and antiviral drugs; antivirals include zidovudine, lamivudine and valacyclovir (NM slide 9; NA slide 17). The ribose can be used for energy, but purine and pyrimidine rings cannot (NM slide 9).',
       ],
       notes: [{ kind: 'annotation', text: 'Speaker notes on these slides were added to the decks and are not quizzed.' }],
       sourceRefs: [...nm([9]), ...na([17]), ...nb([12])],
@@ -164,7 +164,7 @@ const lesson3: Draft = {
       title: 'Salvage',
       kind: 'mechanism',
       paragraphs: [
-        'Free purine bases from nucleic acid breakdown are converted straight back to nucleotides with PRPP. Salvage saves fuel — only one salvage reaction uses ATP, against five steps of de novo synthesis — and leucocytes, brain and bone marrow can make nucleotides only by salvage (NM slides 11, 22, 25).',
+        'Free purine bases from nucleic acid breakdown are converted straight back to nucleotides with PRPP. Salvage saves fuel — only one salvage reaction uses ATP, against five steps of *de novo* synthesis — and leucocytes, brain and bone marrow can make nucleotides only by salvage (NM slides 11, 22, 25).',
       ],
       table: {
         columns: ['Enzyme', 'Reaction'],
@@ -203,7 +203,7 @@ const lesson3: Draft = {
       title: 'Lesch–Nyhan syndrome and ADA deficiency',
       kind: 'clinical',
       paragraphs: [
-        'Lesch–Nyhan syndrome is a deficiency of HGPRT. Hypoxanthine and guanine go to uric acid instead of being salvaged; PRPP accumulates and drives de novo purine synthesis up 200-fold, raising blood uric acid. Patients have gout-like symptoms plus spasticity, aggressiveness and self-mutilation — the first neuropsychiatric abnormality traced to a single enzyme (NM slides 45–46).',
+        'Lesch–Nyhan syndrome is a deficiency of HGPRT. Hypoxanthine and guanine go to uric acid instead of being salvaged; PRPP accumulates and drives *de novo* purine synthesis up 200-fold, raising blood uric acid. Patients have gout-like symptoms plus spasticity, aggressiveness and self-mutilation — the first neuropsychiatric abnormality traced to a single enzyme (NM slides 45–46).',
         'Adenosine deaminase deficiency causes severe combined immunodeficiency (SCID): it selectively kills both B and T lymphocytes. All known ADA mutants perturb the active site (NM slide 47).',
       ],
       sourceRefs: nm([45, 46, 47]),
@@ -262,7 +262,7 @@ const lesson4: Draft = {
       kind: 'regulation',
       paragraphs: [
         'In animals the committed, regulated step is CPS II: UDP and UTP inhibit it; ATP and PRPP activate it. It is also inhibited by glutamine analogues such as azaserine. UMP and CMP competitively inhibit OMP decarboxylase (NM slides 54, 58, 62, 70).',
-        'In bacteria (E. coli) regulation is at ATCase: CTP feedback-inhibits it by lowering its affinity for substrates without changing Vmax, while ATP activates it by competing with CTP for the regulatory sites. ATP signals that energy is available for DNA replication; CTP ensures products are made only when needed (NM slides 60, 62, 68–70).',
+        'In bacteria (*E. coli*) regulation is at ATCase: CTP feedback-inhibits it by lowering its affinity for substrates without changing Vmax, while ATP activates it by competing with CTP for the regulatory sites. ATP signals that energy is available for DNA replication; CTP ensures products are made only when needed (NM slides 60, 62, 68–70).',
         'Treating ATCase with mercurials such as p-hydroxymercuribenzoate removes its allosteric control without loss of catalytic activity; excess mercaptoethanol reverses this (NM slide 65).',
       ],
       sourceRefs: nm([54, 58, 62, 65, 68, 69, 70]),
@@ -405,7 +405,7 @@ const lesson6: Draft = {
       title: 'At the E. coli fork',
       kind: 'pathway',
       paragraphs: [
-        'DNA synthesis needs a template, the four dNTPs with Mg²⁺, and a primer (NA slides 57, 64). E. coli has one replicon (one origin, oriC) (NA slide 71).',
+        'DNA synthesis needs a template, the four dNTPs with Mg²⁺, and a primer (NA slides 57, 64). *E. coli* has one replicon (one origin, oriC) (NA slide 71).',
       ],
       table: {
         columns: ['Protein', 'Job'],
@@ -700,7 +700,7 @@ const lesson10: Draft = {
       title: 'The lac operon',
       kind: 'mechanism',
       paragraphs: [
-        'The lac operon lets E. coli use lactose: inducible and polycistronic. The i gene makes the Lac repressor; the structural genes are lacZ (β-galactosidase, splitting lactose into glucose and galactose), lacY (permease, bringing lactose in) and lacA (thiogalactoside transacetylase) (GE slides 50, 52, 53).',
+        'The lac operon lets *E. coli* use lactose: inducible and polycistronic. The i gene makes the Lac repressor; the structural genes are lacZ (β-galactosidase, splitting lactose into glucose and galactose), lacY (permease, bringing lactose in) and lacA (thiogalactoside transacetylase) (GE slides 50, 52, 53).',
         'Low lactose: the repressor binds the operator and blocks RNA polymerase — no mRNA. High lactose: lactose (allolactose) binds the repressor, changing its shape so it falls off; RNA polymerase transcribes the three genes (GE slides 54–55, 58).',
       ],
       notes: [{ kind: 'check', text: 'GE slide 54 names lactose as the inducer and slide 58 allolactose. Both are kept; which one is not quizzed.' }],
@@ -886,7 +886,7 @@ const lesson13: Draft = {
       paragraphs: [
         'Recombinant DNA technology (Boyer and Cohen, 1973) isolates DNA from different species, cuts and splices it into a vector, and multiplies it in rapidly dividing host cells (RD slide 2).',
         'Restriction enzymes — “molecular scissors” from bacteria, where they cut viral DNA — recognise specific, usually palindromic, sequences and cut there, leaving sticky or blunt ends (RD slide 5).',
-        'General cloning: isolate vector and gene; cut both with the same restriction enzyme; mix and ligate; transform host cells; select transformants with antibiotics (RD slide 7).',
+        'General cloning:\n- Isolate vector and gene\n- Cut both with the same restriction enzyme\n- Mix and ligate\n- Transform host cells\n- Select transformants with antibiotics (RD slide 7).',
       ],
       notes: [{ kind: 'annotation', text: 'Speaker notes on RD slides 5–8 were added to the deck and are not quizzed.' }],
       sourceRefs: rd([2, 5, 7]),
@@ -914,8 +914,8 @@ const lesson13: Draft = {
       title: 'Products',
       kind: 'clinical',
       paragraphs: [
-        'Human insulin: a cDNA copy is made from insulin mRNA, inserted into a plasmid via sticky ends, put into E. coli, and transformed bacteria selected on antibiotic agar (RD slides 16–19).',
-        'Recombinant factors VIII and IX treat haemophilia A and B (X-linked) more safely than pooled blood, which may carry HIV or hepatitis B and C. A Plasmodium falciparum surface antigen made in E. coli is used for malaria vaccine development (RD slide 20).',
+        'Human insulin: a cDNA copy is made from insulin mRNA, inserted into a plasmid via sticky ends, put into *E. coli*, and transformed bacteria selected on antibiotic agar (RD slides 16–19).',
+        'Recombinant factors VIII and IX treat haemophilia A and B (X-linked) more safely than pooled blood, which may carry HIV or hepatitis B and C. A *Plasmodium falciparum* surface antigen made in *E. coli* is used for malaria vaccine development (RD slide 20).',
         'Other products: tissue plasminogen activator, growth hormone, TGF-β, DNase for cystic fibrosis, recombinant vaccines, PDGF for diabetic ulcers, bovine growth hormone. Proteins can be secreted in transgenic animals’ milk using a mammary promoter (β-lactoglobulin) (RD slides 45–47).',
         'Safety: the Recombinant DNA Advisory Committee (1974) set physical and biological containment (RD slide 22).',
       ],
@@ -957,7 +957,7 @@ const lesson14: Draft = {
       kind: 'pathway',
       paragraphs: [
         'PCR amplifies DNA exponentially with DNA polymerase. Only the flanking sequences need to be known to design the two primers (~20–35 nucleotides), which anneal to opposite strands; only DNA between them is copied (RD slide 48).',
-        'Components: template, primers in vast excess, the four dNTPs, and Taq polymerase — a thermostable enzyme from Thermus aquaticus of hot springs (RD slide 50).',
+        'Components: template, primers in vast excess, the four dNTPs, and Taq polymerase — a thermostable enzyme from *Thermus aquaticus* of hot springs (RD slide 50).',
         'Each cycle: denaturation (~95 °C), primer annealing (e.g. ~54 °C), extension (72 °C). Each cycle doubles the target (2ⁿ after n cycles); usually 25–40 cycles (RD slides 51, 53).',
         'Benefits: sensitivity, speed, no radioactivity, works on damaged DNA. Limits: not for long sequences, primer sequences must be known, needs pure samples, no proofreading, and contamination is amplified (RD slides 49, 55).',
         'Gel electrophoresis separates DNA by size — migration is inversely related to size; ethidium bromide stains it under UV (RD slides 58–59).',

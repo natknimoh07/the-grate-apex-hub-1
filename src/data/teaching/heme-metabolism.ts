@@ -23,7 +23,7 @@ export const teaching: Teaching = {
       'Coproporphyrins have the same problem, since each pyrrole still carries two different groups (a methyl and a propionate), so there are also four coproporphyrins. Protoporphyrins carry three different kinds of side chain, which can be arranged in fifteen ways. The ninth of these, protoporphyrin IX, is the one found in haem and in all haem proteins.',
     ],
     4: [
-      'Protoporphyrin IX can be recognised by the positions of its side chains, numbered from 1 to 8 around the ring: methyl groups at 1, 3, 5 and 8; vinyl groups at 2 and 4; and propionate groups at 6 and 7. The two propionates are the longest side chains and carry negative charges; in haemoglobin they point out towards the water, while the rest of the haem is tucked inside the protein.',
+      'Protoporphyrin IX can be recognised by the positions of its side chains, numbered from 1 to 8 around the ring:\n- Methyl groups at 1, 3, 5 and 8\n- Vinyl groups at 2 and 4\n- Propionate groups at 6 and 7.\nThe two propionates are the longest side chains and carry negative charges; in haemoglobin they point out towards the water, while the rest of the haem is tucked inside the protein.',
       'Haem is protoporphyrin IX with an iron atom in its centre: ferroprotoporphyrin IX. The iron binds the four nitrogens of the ring. Iron can form six bonds in all: four in the plane of the ring, and one above and one below it. In haemoglobin, one of these extra positions is held by a histidine from the protein, and the other is where oxygen binds.',
       'The iron can exist in two states: ferrous (Fe²⁺) or ferric (Fe³⁺). Only ferrous iron can bind oxygen. If the iron of haemoglobin is oxidised to the ferric state, the molecule becomes methaemoglobin, which cannot carry oxygen. Red cells contain enzymes that constantly reduce methaemoglobin back to the ferrous form.',
     ],
@@ -41,7 +41,7 @@ export const teaching: Teaching = {
     ],
     2: [
       'In the second step, two molecules of ALA are joined together to make porphobilinogen (PBG), the first molecule in the pathway with a pyrrole ring. The enzyme is ALA dehydratase (also called ALA dehydrase or porphobilinogen synthase).',
-      'The two ALA molecules condense, losing two molecules of water, and their atoms rearrange to form a five-membered pyrrole ring carrying side chains: an acetate, a propionate and an aminomethyl group (which will later form the bridges between pyrroles). Four PBG molecules will eventually make up the porphyrin ring.',
+      'The two ALA molecules condense, losing two molecules of water, and their atoms rearrange to form a five-membered pyrrole ring carrying side chains:\n- An acetate\n- A propionate\n- An aminomethyl group (which will later form the bridges between pyrroles).\nFour PBG molecules will eventually make up the porphyrin ring.',
       'ALA dehydratase works in the cytosol, so ALA must leave the mitochondria. The enzyme needs zinc to work. This is important clinically: lead can displace zinc from the enzyme and block it, which is one of the main effects of lead poisoning.',
     ],
     3: [

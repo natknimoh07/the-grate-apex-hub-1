@@ -72,7 +72,7 @@ export const teaching: Teaching = {
     3: [
       'The cholesterol pathway is not just a route to cholesterol: several of its intermediates are used to make other important molecules, so the pathway serves many purposes.',
       'Geranyl and farnesyl pyrophosphate can be attached to proteins, a process called prenylation. The fatty isoprene chain acts as an anchor, holding the protein to a cell membrane, which is essential for many signalling proteins.',
-      'Farnesyl pyrophosphate, the branch point just before squalene, is also used to make several other compounds: dolichol, which helps add sugar chains to proteins; ubiquinone (coenzyme Q), which carries electrons in the respiratory chain of the mitochondria; and the side chain of haem a, part of the enzyme cytochrome oxidase.',
+      'Farnesyl pyrophosphate, the branch point just before squalene, is also used to make several other compounds:\n- Dolichol, which helps add sugar chains to proteins\n- Ubiquinone (coenzyme Q), which carries electrons in the respiratory chain of the mitochondria\n- The side chain of haem a, part of the enzyme cytochrome oxidase.',
       'Cholesterol itself has different fates in different tissues: in the liver it is converted into bile acids, and in endocrine glands such as the adrenal cortex and the gonads it is converted into steroid hormones. This branching is one reason why blocking the pathway early, with statins, can have effects beyond lowering cholesterol.',
     ],
   },

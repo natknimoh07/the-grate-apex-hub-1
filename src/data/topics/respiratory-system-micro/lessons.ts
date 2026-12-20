@@ -24,7 +24,7 @@ const lesson1: Draft = {
       kind: 'overview',
       paragraphs: [
         'The respiratory organs are the nose (nasal cavity and paranasal sinuses), pharynx, larynx, trachea, bronchi and bronchioles, and lungs (slide 3). The system filters and humidifies air and moves it in and out of the lungs; provides a large surface for gas exchange; helps regulate the pH of body fluids; takes part in vocalisation; helps the olfactory system detect smells; and produces angiotensin-converting enzyme (ACE), which turns angiotensin I into angiotensin II (slide 3).',
-        'Functionally there are two portions: a conducting portion that warms, moistens and filters the inspired air, and a respiratory portion where gases are exchanged between air and blood (slide 4).',
+        'Functionally there are two portions: a **conducting portion** that warms, moistens and filters the inspired air, and a **respiratory portion** where gases are exchanged between air and blood (slide 4).',
       ],
       terms: [
         { term: 'Conducting portion', meaning: 'The airways that carry, warm, moisten and filter air: nose to terminal bronchioles.' },
@@ -134,7 +134,7 @@ const lesson2: Draft = {
         ],
       },
       paragraphs: [
-        'Reinke’s space lies under the epithelium of the true cord: connective tissue with no lymphatics and a poor blood supply (slide 38). The laryngeal ventricle and saccule are lined by respiratory-type columnar epithelium with seromucous glands; the false folds and ventricle add resonance to sounds (slide 41).',
+        '**Reinke’s space** lies under the epithelium of the true cord: connective tissue with no lymphatics and a poor blood supply (slide 38). The laryngeal ventricle and saccule are lined by respiratory-type columnar epithelium with seromucous glands; the false folds and ventricle add resonance to sounds (slide 41).',
       ],
       notes: [{ kind: 'textbook', text: 'The slide asks “Reinke edema?”: swelling of Reinke’s space with fluid, usually in heavy smokers, which makes the voice hoarse and low. Because the space has no lymphatics, fluid that collects there drains away poorly.' }],
       terms: [{ term: 'Reinke’s space', meaning: 'The loose connective tissue under the epithelium of the true vocal fold.' }],
@@ -162,7 +162,7 @@ const lesson2: Draft = {
         { label: 'Adventitia', detail: 'Fibroelastic tissue (slides 14, 43).' },
       ],
       paragraphs: [
-        'The trachealis muscle relaxes in swallowing, letting the oesophagus bulge into the trachea so food passes more easily (slide 43). In a transverse section the lumen is lined by respiratory epithelium, a seromucous gland in the submucosa opens onto the surface by a small duct, and hyaline cartilage with perichondrium lies outside (slide 46).',
+        'The **trachealis** muscle relaxes in swallowing, letting the oesophagus bulge into the trachea so food passes more easily (slide 43). In a transverse section the lumen is lined by respiratory epithelium, a seromucous gland in the submucosa opens onto the surface by a small duct, and hyaline cartilage with perichondrium lies outside (slide 46).',
       ],
       terms: [{ term: 'Trachealis', meaning: 'Smooth muscle joining the open ends of the C-shaped tracheal cartilages at the back.' }],
       sourceRefs: rm([14, 43, 46]),
@@ -291,7 +291,7 @@ const lesson4: Draft = {
         ],
       },
       paragraphs: [
-        'Surfactant lowers surface tension at the air–fluid boundary and stops alveoli collapsing when we breathe out. Under the electron microscope type II cells show multilamellar (lamellar) bodies holding newly made surfactant, processed in the rough ER and Golgi; small multivesicular bodies; short apical microvilli; junctional complexes with type I cells; and prominent reticular fibres around them (slides 66, 67).',
+        '**Surfactant** lowers surface tension at the air–fluid boundary and stops alveoli collapsing when we breathe out. Under the electron microscope type II cells show multilamellar (lamellar) bodies holding newly made surfactant, processed in the rough ER and Golgi; small multivesicular bodies; short apical microvilli; junctional complexes with type I cells; and prominent reticular fibres around them (slides 66, 67).',
       ],
       terms: [
         { term: 'Surfactant', meaning: 'A phospholipid–protein film made by type II cells that lowers alveolar surface tension.' },
@@ -303,7 +303,7 @@ const lesson4: Draft = {
       title: 'Alveolar macrophages',
       kind: 'definitions',
       paragraphs: [
-        'Alveolar macrophages lie in the interalveolar septa or in the alveoli; tens of millions of monocytes migrate into the lung each day. They remove debris and pathogens from the alveoli and interstitium. They are called dust cells because they eat dust and cigarette particles, and heart failure cells because in congestive heart failure they engulf blood that leaks into the alveoli. Apoptosis of septal macrophages contributes to emphysema (slide 65). In H&E sections the alveolar wall shows alveoli, capillaries, flat type I cells, large round type II cells and macrophages (slide 69).',
+        'Alveolar macrophages lie in the interalveolar septa or in the alveoli; tens of millions of monocytes migrate into the lung each day. They remove debris and pathogens from the alveoli and interstitium. They are called dust cells because they eat dust and cigarette particles, and **heart failure cells** because in congestive heart failure they engulf blood that leaks into the alveoli. Apoptosis of septal macrophages contributes to emphysema (slide 65). In H&E sections the alveolar wall shows alveoli, capillaries, flat type I cells, large round type II cells and macrophages (slide 69).',
       ],
       terms: [{ term: 'Heart failure cells', meaning: 'Alveolar macrophages full of haemosiderin from blood that leaked into the alveoli in heart failure.' }],
       sourceRefs: rm([65, 69]),

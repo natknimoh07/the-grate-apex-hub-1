@@ -141,7 +141,7 @@ const lesson2: Draft = {
       title: 'cAMP as second messenger',
       kind: 'pathway',
       paragraphs: [
-        'Three membrane components set the cell’s cAMP level: the hormone receptor, the signal transducer (a G protein) and the effector enzyme (adenylate cyclase) (slide 16).',
+        'Three membrane components set the cell’s cAMP level:\n- The hormone receptor\n- The signal transducer (a G protein)\n- The effector enzyme (adenylate cyclase) (slide 16).',
         'The hormone — the first messenger — binds its receptor. The G protein relays the signal to adenylate cyclase, which makes cAMP from ATP. The energy comes from GTP hydrolysis: the G protein has GTPase activity, cleaving GTP’s terminal phosphate much as an ATPase cleaves ATP (slides 15–16).',
         'cAMP activates protein kinases; phosphorylation of proteins then triggers the cell’s responses — enzyme activation, secretion, permeability changes, gene activation (slides 15, 17). Inhibitory G proteins can also inhibit adenylate cyclase (slide 17).',
       ],
