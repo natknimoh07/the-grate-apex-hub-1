@@ -57,6 +57,19 @@ const RULES = [
   'You are not a doctor. For personal health problems, give general information and suggest seeing a clinician.',
 ].join('\n');
 
+// Voice tutor (src/app/learn/tutor.tsx): the reply is read aloud by the browser, so it
+// must be short, plain spoken English with no Markdown, lists, tables or maths symbols.
+// It reuses this endpoint (and its allowance) because Vercel's Hobby plan has no room
+// for another function.
+const VOICE_RULES = [
+  'You are Apex, a friendly voice tutor inside GrAte Apex Hub, for medical and health sciences students in Ghana. You are speaking out loud in a live conversation, and your words are read by a speech voice.',
+  'Reply in two to four short, plain spoken sentences. Never use Markdown, bullet points, numbered lists, tables, headings, emoji, asterisks or LaTeX. Say formulas and symbols in words.',
+  'Teach one idea at a time in simple words, define any jargon, and use a quick everyday example when it helps. After you explain something, usually finish with one short question that makes the student recall or apply it, then wait for their answer.',
+  'If the student answers a recall question, say clearly whether it is right, correct any mistake gently, and move on.',
+  'Never invent facts, numbers, drug doses or citations. If you are not sure, say so and tell the student to check their lecture notes or textbook. You are not a doctor: for personal health problems give general information and suggest seeing a clinician.',
+  'If you did not catch what was said, or it makes no sense, ask them to say it again.',
+].join('\n');
+
 class ProviderError extends Error {
   constructor(kind, status, retryAfterMs = null) {
     super(kind);
@@ -68,12 +81,12 @@ class ProviderError extends Error {
 
 const waitOf = (problem) => (problem instanceof ModelCallError ? problem.retryAfterMs : null);
 
-async function openAiCompatible(messages) {
+async function openAiCompatible(messages, maxTokens = 4096) {
   const key = process.env.CHAT_API_KEY;
   if (!key) return null;
   let data;
   try {
-    data = await openAiCompatibleCall({ key, base: process.env.CHAT_API_BASE, configured: process.env.CHAT_MODEL, payload: { messages, max_tokens: 4096, temperature: 0.6 }, timeoutMs: 20_000, label: 'Apex AI' });
+    data = await openAiCompatibleCall({ key, base: process.env.CHAT_API_BASE, configured: process.env.CHAT_MODEL, payload: { messages, max_tokens: maxTokens, temperature: 0.6 }, timeoutMs: 20_000, label: 'Apex AI' });
   } catch (problem) {
     const status = problem instanceof ModelCallError ? problem.status : 0;
     throw new ProviderError(status === 429 ? 'busy' : 'upstream', status, waitOf(problem));
@@ -83,7 +96,7 @@ async function openAiCompatible(messages) {
   return output;
 }
 
-async function gemini(messages) {
+async function gemini(messages, maxTokens = 4096) {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return null;
   const configured = process.env.GEMINI_CHAT_MODEL || process.env.GEMINI_MODEL;
@@ -95,7 +108,7 @@ async function gemini(messages) {
   }
   let data;
   try {
-    data = await geminiCall({ key, configured, body: { systemInstruction: { parts: [{ text: RULES }] }, contents, generationConfig: { maxOutputTokens: 4096 } }, timeoutMs: 20_000, label: 'Apex AI (Gemini)' });
+    data = await geminiCall({ key, configured, body: { systemInstruction: { parts: [{ text: messages.find((m) => m.role === 'system')?.content ?? RULES }] }, contents, generationConfig: { maxOutputTokens: maxTokens } }, timeoutMs: 20_000, label: 'Apex AI (Gemini)' });
   } catch (problem) {
     const status = problem instanceof ModelCallError ? problem.status : 0;
     throw new ProviderError([429, 503].includes(status) ? 'busy' : 'upstream', status, waitOf(problem));
@@ -136,14 +149,16 @@ export default async function handler(req, res) {
     .map((turn) => ({ role: turn?.role === 'model' ? 'assistant' : 'user', content: text(turn?.text, MAX_TURN_CHARS) }))
     .filter((turn) => turn.content);
   while (history.length && history[0].role !== 'user') history.shift();
-  const messages = [{ role: 'system', content: RULES }, ...history, { role: 'user', content: message }];
+  const voice = body?.voice === true;
+  const messages = [{ role: 'system', content: voice ? VOICE_RULES : RULES }, ...history, { role: 'user', content: message }];
+  const maxTokens = voice ? 400 : 4096;
 
   let last = 'upstream';
   let wait = null; // soonest a provider is back, only while every failed provider said when
   let untimed = false;
   for (const [name, run] of PROVIDERS) {
     try {
-      const answer = await run(messages);
+      const answer = await run(messages, maxTokens);
       if (answer) return res.status(200).json({ answer, provider: name });
     } catch (problem) {
       last = problem instanceof ProviderError ? problem.kind : 'upstream';

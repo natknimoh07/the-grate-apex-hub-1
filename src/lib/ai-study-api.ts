@@ -32,6 +32,12 @@ export async function askLessonAi(lesson: { title: string; text: string }, quest
   return data.answer;
 }
 
+/** One turn of the lesson voice tutor: a short, plain spoken reply that teaches the lesson in order. */
+export async function askLessonTutor(lesson: { title: string; text: string }, said: string, history: readonly ChatTurn[]): Promise<string> {
+  const data = await call<{ answer: string }>({ mode: 'tutor', lesson, question: said, history: history.slice(-16) });
+  return data.answer;
+}
+
 export async function makeLessonCards(lesson: { title: string; text: string }, count: number, avoid: readonly string[]): Promise<{ front: string; back: string }[]> {
   const data = await call<{ cards: { front: string; back: string }[] }>({ mode: 'flashcards', lesson, count, avoid });
   // Cards are shown as plain text, so any Markdown marks the AI added are taken out.

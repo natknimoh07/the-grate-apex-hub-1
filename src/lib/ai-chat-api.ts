@@ -7,7 +7,8 @@ import { AiError, type ChatTurn } from '@/lib/ai-study-api';
 
 const SERVER = API_BASE;
 
-export async function askStudyChat(message: string, history: readonly ChatTurn[]): Promise<string> {
+/** `voice: true` asks for a short, plain spoken answer (no Markdown) for the voice tutor to read aloud. */
+export async function askStudyChat(message: string, history: readonly ChatTurn[], options: { voice?: boolean } = {}): Promise<string> {
   const token = await auth.currentUser?.getIdToken().catch(() => undefined);
   if (!token) throw new AiError('Sign in to use Apex AI.');
   let response: Response;
@@ -15,7 +16,7 @@ export async function askStudyChat(message: string, history: readonly ChatTurn[]
     response = await fetch(`${SERVER}/api/chat`, {
       method: 'POST',
       headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
-      body: JSON.stringify({ message, history: history.slice(-20) }),
+      body: JSON.stringify({ message, history: history.slice(-20), ...(options.voice ? { voice: true } : {}) }),
     });
   } catch {
     throw new AiError('Could not reach the AI. Check your connection and try again.');
