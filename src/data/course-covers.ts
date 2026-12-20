@@ -1,0 +1,19 @@
+// Cover pictures for the HB2 courses (owner, 2026-12-20: "new topic cards for anatomy, physiology and
+// biochemistry HB2"). The files are web-sized copies (longest side 720 px) of the pictures in
+// content/topic cards/, kept in public/images/course-covers/. `width` / `height` are the file's own
+// size: the card shows the whole picture (never cropped) and fills the rest of its frame with a
+// blurred copy of it.
+//
+// Rights: the Anatomy picture is a historic woodcut (public domain); the Biochemistry photo is
+// marked CC0 in its own metadata (Rawpixel); the Physiology picture was supplied by the owner.
+// The glassware photo "Basic Medical chemistry.jpeg" carries a photographer's watermark and
+// credit, so it is not used.
+export type CourseCover = { src: string; width: number; height: number; alt: string };
+
+export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
+  'hb2-anatomy': { src: '/images/course-covers/hb2-anatomy.jpg', width: 464, height: 720, alt: 'Old woodcut of a standing figure with the blood vessels drawn on the body' },
+  'hb2-physiology': { src: '/images/course-covers/hb2-physiology.jpg', width: 412, height: 720, alt: 'A doctor holding a stethoscope in front of a glowing heartbeat trace' },
+  'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry.jpg', width: 720, height: 480, alt: 'Laboratory glassware filled with coloured liquids' },
+};
+
+export const courseCover = (courseId: string | null | undefined): CourseCover | null => (courseId ? COURSE_COVERS[courseId] ?? null : null);

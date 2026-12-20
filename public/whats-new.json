@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-20-hb2-course-covers",
+      "date": "2026-12-20",
+      "title": "New pictures on the HB2 course cards",
+      "points": [
+        "Anatomy, Physiology and Biochemistry now have their own cover picture on Study and on the course page.",
+        "The whole picture shows on phones and laptops."
+      ]
+    },
+    {
       "id": "2026-12-20-formatting-everywhere",
       "date": "2026-12-20",
       "title": "Easier-to-read lessons in HB1 and HB2",

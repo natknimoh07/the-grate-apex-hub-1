@@ -1,0 +1,37 @@
+// The HB2 course cover pictures (src/data/course-covers.ts): each file exists at the size the
+// card is told, and every cover belongs to a real HB2 course.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import test from 'node:test';
+
+import { COURSE_COVERS } from '../src/data/course-covers.ts';
+import { HB2_COURSES } from '../src/data/hb2-study.ts';
+
+function jpegSize(buffer) {
+  let i = 2;
+  while (i < buffer.length) {
+    assert.equal(buffer[i], 0xff, 'not a JPEG marker');
+    const marker = buffer[i + 1];
+    const length = buffer.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xc3) return { height: buffer.readUInt16BE(i + 5), width: buffer.readUInt16BE(i + 7) };
+    i += 2 + length;
+  }
+  throw new Error('no size in JPEG');
+}
+
+test('every cover is an HB2 course with a real picture of the stated size', () => {
+  const ids = new Set(HB2_COURSES.map((course) => course.id));
+  for (const [id, cover] of Object.entries(COURSE_COVERS)) {
+    assert.ok(ids.has(id), `${id} is not an HB2 course`);
+    const file = new URL(`../public${cover.src}`, import.meta.url);
+    assert.ok(fs.existsSync(file), `${cover.src} is missing`);
+    const bytes = fs.readFileSync(file);
+    assert.ok(bytes.length < 200 * 1024, `${cover.src} is over 200 KB`);
+    assert.deepEqual(jpegSize(bytes), { width: cover.width, height: cover.height }, `${cover.src} is not ${cover.width}x${cover.height}`);
+    assert.ok(cover.alt.length > 10);
+  }
+});
+
+test('Anatomy, Physiology and Biochemistry each have a cover', () => {
+  for (const id of ['hb2-anatomy', 'hb2-physiology', 'hb2-biochemistry']) assert.ok(COURSE_COVERS[id], `${id} has no cover`);
+});

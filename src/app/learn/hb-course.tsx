@@ -9,8 +9,10 @@ import { LectureSource } from '@/components/learning/lecture-source';
 import { SimulationLibrary } from '@/components/learning/simulation-library';
 import { SkeletonAtlas } from '@/components/learning/skeleton-atlas';
 import { TopicGlyph } from '@/components/learning/glyphs';
+import { CourseCoverImage } from '@/components/learning/course-cover';
 import { LegacyCourseTile } from '@/components/learning/legacy-course-tile';
 import { CoursePracticeModes } from '@/components/learning/course-practice-modes';
+import { useLayoutWidth } from '@/components/side-panel-store';
 import { Button } from '@/components/ui/button';
 import { CardGrid } from '@/components/ui/card-grid';
 import { Icon } from '@/components/ui/icon';
@@ -22,6 +24,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { ErrorScreen, LoadingState } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
+import { courseCover } from '@/data/course-covers';
 import { legacyCourse, loadCourseSets, loadLegacyLessons, loadLegacySectionProgress, type LegacyLessonMeta, plainText } from '@/data/legacy-study';
 import { useProgress } from '@/data/progress';
 import { findLesson } from '@/data/curriculum';
@@ -40,6 +43,8 @@ export default function LegacyCourseScreen() {
   const drafts = useQuizDrafts();
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
+  // The cover picture sits beside the course's details on a wide page and above them on a narrow one.
+  const wideHeader = useLayoutWidth() >= 760;
   const params = useLocalSearchParams<{ course?: string | string[]; tab?: string | string[] }>();
   const course = legacyCourse(param(params.course));
   const progress = useProgress();
@@ -83,6 +88,7 @@ export default function LegacyCourseScreen() {
   // HB2 Physiology is built from this app's lessons, which have the simulations.
   const isPhysiology = course.subject === 'physiology';
 
+  const cover = courseCover(course.id);
   const done = lessons.filter((lesson) => completed.has(lesson.id)).length;
   // Topics (HB2): each gets a clear heading in the path — its number, lessons and progress.
   const topics = [...new Set(lessons.map((lesson) => lesson.group).filter((group): group is string => Boolean(group)))];
@@ -110,9 +116,9 @@ export default function LegacyCourseScreen() {
   return (
     <Screen width="content">
       <BackLink fallback={routes.learn()} />
-      <Card style={styles.header}>
-        <LegacyCourseTile course={course} size={64} />
-        <View style={styles.headerText}>
+      <Card style={[styles.header, cover && styles.headerWithCover, cover && wideHeader && styles.headerWithCoverWide]}>
+        {cover ? <CourseCoverImage cover={cover} style={wideHeader ? styles.coverSide : styles.coverBanner} /> : <LegacyCourseTile course={course} size={64} />}
+        <View style={[styles.headerText, cover && styles.headerTextWithCover]}>
           <View style={styles.titleRow}>
             <Text style={styles.title}>{course.name}</Text>
             <Pill label={`${course.classId} · Semester ${course.semester}`} tone="primary" />
@@ -364,6 +370,12 @@ function createStyles(colors: ThemeColors) {
     flex: { flex: 1, minWidth: 0 },
     header: { flexDirection: 'row', flexWrap: 'wrap', gap: 18, padding: 20, marginTop: 8 },
     headerText: { flex: 1, minWidth: 240, gap: 8 },
+    // A course with a cover picture (data/course-covers.ts): the picture is shown whole, beside the text on a wide page, above it on a narrow one.
+    headerWithCover: { padding: 0, gap: 0, overflow: 'hidden', flexDirection: 'column', flexWrap: 'nowrap' },
+    headerWithCoverWide: { flexDirection: 'row' },
+    headerTextWithCover: { flex: 1, minWidth: 0, padding: 20 },
+    coverSide: { width: 230, alignSelf: 'stretch', minHeight: 260 },
+    coverBanner: { width: '100%', height: 220 },
     titleRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 },
     title: { ...Type.title1, color: colors.text },
     desc: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },

@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { CourseCoverImage } from '@/components/learning/course-cover';
 import { LegacyCourseTile } from '@/components/learning/legacy-course-tile';
 import { CardGrid } from '@/components/ui/card-grid';
 import { Icon } from '@/components/ui/icon';
@@ -12,6 +13,7 @@ import { SectionHeader } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
 import type { ClassSelection } from '@/data/class-curriculum';
+import { courseCover } from '@/data/course-covers';
 import { type LegacyCourse, type LegacyLessonMeta, loadLegacyLessonList } from '@/data/legacy-study';
 import { hb2Lessons } from '@/data/hb2-study';
 import { usePastQuestions } from '@/data/past-questions';
@@ -43,26 +45,27 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
     <View style={styles.column}>
       <SectionHeader title="Courses" subtitle={`${selection.classId} · Semester ${selection.semester} · ${courses.length} course${courses.length === 1 ? '' : 's'}`} right={headerRight} style={styles.header} />
       {failed && needsList ? <InlineNotice tone="warning" message="Some lessons could not be loaded. Check your connection, then reopen Study." /> : null}
-      <CardGrid minItemWidth={250} maxColumns={3} gap={12}>
+      <CardGrid minItemWidth={courses.some((course) => courseCover(course.id)) ? 300 : 250} maxColumns={3} gap={12}>
         {courses.map((course) => {
           const own = course.subject ? hb2Lessons(course.id) : (lessons ?? []).filter((lesson) => lesson.course === course.id);
           const loading = !course.subject && lessons === null;
           const done = own.filter((lesson) => completed.has(lesson.id)).length;
           const share = own.length ? done / own.length : 0;
           const next = own.find((lesson) => !completed.has(lesson.id));
-          return (
-            <Card key={course.id} style={styles.card}>
+          const cover = courseCover(course.id);
+          const body = (
+            <View style={cover ? styles.bodyWithCover : styles.body}>
               <Interactive
                 onPress={() => router.push(routes.legacyCourse(course.id))}
                 accessibilityRole="link"
                 accessibilityLabel={`${course.name}. ${loading ? 'Loading lessons' : `${done} of ${own.length} lessons completed`}`}
-                style={({ hovered }) => [styles.main, hovered && styles.hovered]}
+                style={({ hovered }) => [styles.main, cover && styles.mainWithCover, hovered && styles.hovered]}
               >
                 <View style={styles.top}>
-                  <LegacyCourseTile course={course} size={48} />
+                  {cover ? null : <LegacyCourseTile course={course} size={48} />}
                   <View style={styles.flex}>
                     <Text style={styles.name} numberOfLines={2}>{course.name}</Text>
-                    <Text style={styles.desc} numberOfLines={2}>{course.desc}</Text>
+                    <Text style={cover ? styles.descWithCover : styles.desc} numberOfLines={cover ? 4 : 2}>{course.desc}</Text>
                   </View>
                 </View>
                 <View style={styles.stats}>
@@ -95,6 +98,12 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
                   <Text style={[styles.nextTitle, styles.flex]}>Every lesson done</Text>
                 </View>
               ) : null}
+            </View>
+          );
+          return (
+            <Card key={course.id} style={cover ? [styles.card, styles.cardWithCover] : styles.card}>
+              {cover ? <CourseCoverImage cover={cover} style={styles.cover} /> : null}
+              {body}
             </Card>
           );
         })}
@@ -110,6 +119,14 @@ function createStyles(colors: ThemeColors) {
     header: { marginTop: 6 },
     card: { padding: 0, gap: 0, overflow: 'hidden', flexGrow: 1 },
     main: { padding: 16, gap: 16, flexGrow: 1 },
+    // A course with a cover picture (data/course-covers.ts): the picture is a column on the left
+    // that stretches to the card's height and shows the whole picture; the text fills the rest.
+    cardWithCover: { flexDirection: 'row' },
+    cover: { width: '38%', minWidth: 104, maxWidth: 152, alignSelf: 'stretch', minHeight: 190 },
+    body: { flexGrow: 1 },
+    bodyWithCover: { flex: 1, minWidth: 0 },
+    mainWithCover: { padding: 14, gap: 14 },
+    descWithCover: { fontSize: 13, lineHeight: 18, color: colors.textSecondary, marginTop: 2 },
     hovered: { backgroundColor: colors.surfaceMuted },
     top: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     name: { ...Type.title3, color: colors.text },
