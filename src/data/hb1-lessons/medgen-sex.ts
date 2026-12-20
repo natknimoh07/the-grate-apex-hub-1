@@ -45,7 +45,7 @@ export const medgenSex: Hb1Lesson = {
       title: 'Sex-linked inheritance',
       kicker: 'X-linked, Y-linked, sex-limited',
       blocks: [
-        ostxBio('figure-12-02-09.jpg', 725, 729, 'X-linked inheritance of eye colour in Drosophila: a red-eyed male crossed with a white-eyed female gives red-eyed daughters and white-eyed sons.', 'Sons get their only X from the mother.'),
+        ostxBio('figure-12-02-09.jpg', 725, 729, 'X-linked inheritance of eye colour in <i>Drosophila</i>: a red-eyed male crossed with a white-eyed female gives red-eyed daughters and white-eyed sons.', 'Sons get their only X from the mother.'),
         { k: 'p', x: 'Sex-linked genes lie on the sex chromosomes, nearly always the gene-rich <b>X</b>. <mark>Classic examples are recessive, so they are far commoner in <b>hemizygous males</b>.</mark>' },
         { k: 'table', head: ['Pattern', 'Rules', 'Examples'], rows: [
           { c: ['<b>X-linked recessive</b>', 'Affected male → all daughters carriers, no sons affected. Carrier mother → half her sons affected, half her daughters carriers', '<b>Haemophilia A (factor VIII) and B (IX)</b>, red–green <b>colour blindness</b>, <b>Duchenne muscular dystrophy</b>'] },

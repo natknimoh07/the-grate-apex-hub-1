@@ -68,7 +68,7 @@ export const biolchemNucleic: Hb1Lesson = {
           { c: ['<b>Tertiary</b>', 'Folding in 3-D: relaxed, looped or <b>supercoiled</b>; compact enough to fit in cells. The deck lists the helix forms <b>A-, B- and Z-DNA</b> here'] },
           { c: ['<b>Quaternary</b>', 'Interactions with other molecules: <b>chromatin</b> (DNA + histones); the RNAs in ribosomes and spliceosomes'] },
         ] },
-        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'Most textbooks treat A-, B- and Z-DNA as different <b>secondary</b> (helix) forms: <b>B-DNA</b> is the normal right-handed Watson–Crick form in cells; <b>A-DNA</b> is a wider right-handed form in dehydrated conditions; <b>Z-DNA</b> is <b>left-handed</b>.' }] },
+        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'Most textbooks treat A-, B- and Z-DNA as different <b>secondary</b> (helix) forms:' }, { k: 'ul', items: ['<b>B-DNA</b> is the normal right-handed Watson–Crick form in cells', '<b>A-DNA</b> is a wider right-handed form in dehydrated conditions', '<b>Z-DNA</b> is <b>left-handed</b>.'] }] },
         { k: 'box', title: 'Why RNA is less stable than DNA', tone: 'red', blocks: [{ k: 'p', x: 'RNA’s <b>2′-OH</b> attacks the neighbouring phosphate, so <b>alkali hydrolyses RNA</b> to a mixture of 2′- and 3′-nucleotides. DNA has <b>no 2′-OH</b> and resists alkaline hydrolysis, which is probably why DNA became the cell’s permanent genetic archive.' }] },
       ],
     },

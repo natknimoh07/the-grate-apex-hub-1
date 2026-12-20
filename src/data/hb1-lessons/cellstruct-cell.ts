@@ -30,7 +30,8 @@ export const cellstructCell: Hb1Lesson = {
           '<b>The cell is the basic unit of structure and organisation</b> in organisms.',
           '<b>Cells arise only from pre-existing cells</b>, by cell division (no spontaneous generation).',
         ] }] },
-        { k: 'p', x: 'History in brief: Hooke named cells (1665); <b>Schleiden</b> (plants, 1838) and <b>Schwann</b> (animals, 1839) proposed that all organisms are made of cells; <b>Virchow</b> (1855) added <i>omnis cellula e cellula</i>, “every cell from a cell”.' },
+        { k: 'p', x: 'History in brief:' },
+        { k: 'ul', items: ['Hooke named cells (1665)', '<b>Schleiden</b> (plants, 1838) and <b>Schwann</b> (animals, 1839) proposed that all organisms are made of cells', '<b>Virchow</b> (1855) added <i>omnis cellula e cellula</i>, “every cell from a cell”.'] },
         { k: 'table', head: ['General function', 'Meaning'], rows: [
           { c: ['<b>Compartmentalisation</b>', 'Chemical reactions are kept in specialised structures (organelles), so incompatible processes do not interfere'] },
           { c: ['<b>Regulating material flow</b>', 'Controls inflow and outflow of materials across its membrane'] },

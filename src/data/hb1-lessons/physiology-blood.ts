@@ -89,7 +89,8 @@ export const physiologyBlood: Hb1Lesson = {
       title: 'Making red cells',
       kicker: 'Erythropoiesis and its raw materials',
       blocks: [
-        { k: 'p', x: 'Red cell production moves through life: embryonic life in the <b>liver, spleen and lymph nodes</b> (the yolk sac in the earliest weeks), then after birth the <b>bone marrow</b>: <b>all bones until about 5 years</b>; the long bones become fatty by about <b>20 years</b>; after that only the <b>membranous bones</b> (vertebrae, sternum, ribs, pelvis) and the upper ends of the <b>humerus and femur</b>.' },
+        { k: 'p', x: 'Red cell production moves through life:' },
+        { k: 'ul', items: ['Embryonic life in the <b>liver, spleen and lymph nodes</b> (the yolk sac in the earliest weeks), then after birth the <b>bone marrow</b>: <b>all bones until about 5 years</b>', 'The long bones become fatty by about <b>20 years</b>', 'After that only the <b>membranous bones</b> (vertebrae, sternum, ribs, pelvis) and the upper ends of the <b>humerus and femur</b>.'] },
         { k: 'p', x: 'From the common stem cell the line runs: <b>proerythroblast</b> → <b>basophil erythroblast</b> (early normoblast, about 16 h) → <b>polychromatophil erythroblast</b> (about 16 h) → <b>orthochromatic erythroblast</b> (late normoblast, which loses its nucleus) → <b>reticulocyte</b> (1–2 days in the blood) → <b>erythrocyte</b>. A nucleated red cell in the blood is immature.' },
         ostx('1902-hemopoiesis.jpg', 1000, 760, 'Haemopoiesis: a multipotent stem cell gives rise to the myeloid and lymphoid lines and so to every blood cell.', 'Find the red cell branch: myeloid stem cell → proerythroblast → reticulocyte → erythrocyte. The same myeloid line also makes platelets (via megakaryocytes), granulocytes and monocytes; the lymphoid line makes lymphocytes.'),
         { k: 'ul', items: [
@@ -126,7 +127,9 @@ export const physiologyBlood: Hb1Lesson = {
           { c: ['<b>Excessive loss</b>', 'Bleeding, sudden or slow and hidden'] },
           { c: ['<b>Excessive destruction</b> (haemolytic)', 'Fragile red cells that haemolyse easily: hereditary spherocytosis, sickle cell disease (HbS), thalassaemias; also malaria and incompatible transfusion (reticulocytes rise as the marrow compensates)'] },
         ] },
-        { k: 'p', x: 'Effects of anaemia: <b>blood viscosity falls</b>, so resistance to flow falls (helped by vasodilatation after tissue hypoxia); <b>venous return and cardiac output rise</b>, increasing the heart’s workload; <b>pulse and respiratory rate rise</b>; and the direct and derived indices (MCH, MCV, MCHC) change. Severe chronic anaemia can therefore strain the heart into failure.' },
+        { k: 'p', x: 'Effects of anaemia:' },
+        { k: 'ul', items: ['<b>Blood viscosity falls</b>, so resistance to flow falls (helped by vasodilatation after tissue hypoxia)', '<b>Venous return and cardiac output rise</b>, increasing the heart’s workload', '<b>Pulse and respiratory rate rise</b>', 'The direct and derived indices (MCH, MCV, MCHC) change.'] },
+        { k: 'p', x: 'Severe chronic anaemia can therefore strain the heart into failure.' },
         { k: 'term', name: 'Polycythaemia', def: 'Too many red cells. <mark><b>Secondary</b> polycythaemia is a response to low tissue O<sub>2</sub> through EPO: <b>cardiac failure</b>, cardiac disease with a <b>right-to-left shunt</b>, physiological at <b>high altitude</b>, or an EPO-secreting <b>tumour</b>.</mark> <b>Polycythaemia rubra vera</b> is abnormal production of red <b>and white</b> cells by the marrow. Either way the blood is thicker, flow is slower, and the risk of clotting rises.' },
       ],
     },

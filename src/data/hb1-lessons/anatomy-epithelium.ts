@@ -208,7 +208,8 @@ export const anatomyEpithelium: Hb1Lesson = {
         ] },
         ostx('405-modes-of-secretion-by-glands-updated.jpg', 983, 1000, '(a) Merocrine, (b) apocrine and (c) holocrine secretion.', 'Holo- = whole cell lost; apo- = top lost; mero- = only the product leaves.'),
         { k: 'h', x: 'Endocrine glands', l: 3 },
-        { k: 'p', x: '<b>Ductless</b> glands release <b>hormones</b> into the extracellular space; the hormones enter the blood and reach their target organs. Examples: <b>pituitary, thyroid, parathyroid, adrenal and pineal</b>. Many organs are <i>not</i> purely endocrine but contain hormone-secreting cells: hypothalamus, thymus, pancreas, ovaries, testes, kidneys, stomach, liver, small intestine, skin, heart, adipose tissue and placenta. <mark>The secretory cells are arranged in <b>cords</b>, <b>follicles</b> (e.g. thyroid), <b>clumps</b> (e.g. pancreatic islets) or <b>plates</b>.</mark>' },
+        { k: 'p', x: '<b>Ductless</b> glands release <b>hormones</b> into the extracellular space; the hormones enter the blood and reach their target organs. Examples: <b>pituitary, thyroid, parathyroid, adrenal and pineal</b>.' },
+        { k: 'p', x: 'Many organs are <i>not</i> purely endocrine but contain hormone-secreting cells: hypothalamus, thymus, pancreas, ovaries, testes, kidneys, stomach, liver, small intestine, skin, heart, adipose tissue and placenta. <mark>The secretory cells are arranged in <b>cords</b>, <b>follicles</b> (e.g. thyroid), <b>clumps</b> (e.g. pancreatic islets) or <b>plates</b>.</mark>' },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Epithelium: cellular, tightly joined, polar, on a basement membrane, avascular, regenerative.',
           'Basement membrane: lamina lucida + lamina densa (IV, laminin) + reticular lamina (III).',

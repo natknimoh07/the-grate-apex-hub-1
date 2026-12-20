@@ -72,7 +72,9 @@ export const cellstructMembrane: Hb1Lesson = {
       title: 'Cell fractionation: breaking cells',
       kicker: 'Homogenisation',
       blocks: [
-        { k: 'p', x: '<b>Cell fractionation</b> studies each part of the cell separately, in three stages: (1) <b>homogenisation</b> (disruption) of cells, usually in a supportive <b>iso-osmotic</b> medium, giving a <b>homogenate</b>; (2) <b>fractionation</b> (separation) of the organelles; (3) <b>analysis</b> of each fraction. <mark>Lysis may be physical or by <b>detergents</b>.</mark>' },
+        { k: 'p', x: '<b>Cell fractionation</b> studies each part of the cell separately, in three stages:' },
+        { k: 'ul', ol: 1, items: ['<b>Homogenisation</b> (disruption) of cells, usually in a supportive <b>iso-osmotic</b> medium, giving a <b>homogenate</b>', '<b>Fractionation</b> (separation) of the organelles', '<b>Analysis</b> of each fraction.'] },
+        { k: 'p', x: '<mark>Lysis may be physical or by <b>detergents</b>.</mark>' },
         { k: 'table', head: ['Method', 'How it works', 'Best for'], rows: [
           { c: ['<b>Mechanical</b>: Waring blender, Polytron', 'Rotating blades grind and disperse tissue (the Polytron draws tissue into a shaft with blades; down to 1 ml)', 'Large amounts of tough tissue (<b>liver, muscle</b>)'] },
           { c: ['<b>Liquid homogenisation</b>: Dounce, Potter–Elvehjem', 'Force cells through a <b>narrow gap</b>, shearing membranes. Dounce: <b>glass pestle</b> in a glass tube; Potter–Elvehjem: <b>Teflon pestle</b>. Number and speed of strokes matter', 'The most widely used method for <b>small volumes and cultured cells</b>'] },
@@ -120,7 +122,8 @@ export const cellstructMembrane: Hb1Lesson = {
       kicker: 'Spectrophotometry, autoradiography, chromatography',
       blocks: [
         { k: 'h', x: 'Spectrophotometry', l: 3 },
-        { k: 'p', x: '<mark>A spectrophotometer = a <b>spectrometer</b> (gives light of a chosen wavelength) + a <b>photometer</b> (measures its intensity), with the sample in a <b>cuvette</b> between them; the signal goes to a display (galvanometer).</mark> If a colour is linked to concentration, <b>light absorbed at the right wavelength measures concentration</b>. Haemoglobin looks red because it absorbs <b>blue and green</b> strongly; the absorbance of blue-green light is proportional to haemoglobin concentration. Colorimeters work the same way.' },
+        { k: 'p', x: '<mark>A spectrophotometer = a <b>spectrometer</b> (gives light of a chosen wavelength) + a <b>photometer</b> (measures its intensity), with the sample in a <b>cuvette</b> between them; the signal goes to a display (galvanometer).</mark>' },
+        { k: 'p', x: 'If a colour is linked to concentration, <b>light absorbed at the right wavelength measures concentration</b>. Haemoglobin looks red because it absorbs <b>blue and green</b> strongly; the absorbance of blue-green light is proportional to haemoglobin concentration. Colorimeters work the same way.' },
         { k: 'h', x: 'Autoradiography', l: 3 },
         { k: 'p', x: 'Shows <b>where a radioactive label is</b> in a tissue, cell, organelle or molecule; very sensitive, and quantitative with a densitometer. Common isotopes: <b>³H (tritium), ¹⁴C, ³²P, ⁴⁵Ca, ³⁵S</b>. E.g. incubate tissue with radioactive <b>amino acids</b> to find sites of <b>protein synthesis</b>.' },
         { k: 'step', n: '1', title: 'Label', blocks: [{ k: 'p', x: 'Incubate the tissue with the radioactive precursor; it is built into cell parts. Section it.' }] },
@@ -132,7 +135,8 @@ export const cellstructMembrane: Hb1Lesson = {
         ] }] },
         { k: 'h', x: 'Chromatography', l: 3 },
         { k: 'p', x: 'Separates a mixture by <b>partitioning</b> its parts between a <b>stationary phase</b> and a <b>mobile phase</b>. <b>Partition</b> chromatography: liquid stationary phase; separation by relative <b>solubility</b> in two immiscible solvents (the partition coefficient). <b>Adsorption</b> chromatography: solid stationary phase; separation mainly by <b>electrostatic</b> attraction to it.' },
-        { k: 'p', x: '<b>Paper chromatography</b> (now largely replaced by thin-layer chromatography, TLC): spot the sample about 2 cm from the bottom with a capillary; stand the paper in solvent (water, ethanol, acetone) <b>with the spot above the solvent</b>, in a sealed container. Solvent rises by <b>capillary action</b>, carrying each compound at its own rate (solubility vs attraction to the cellulose). If two spots overlap, run <b>two-way</b> chromatography: turn the paper 90° and use a second solvent. In a column, the solute with greater affinity for the stationary phase emerges last.' },
+        { k: 'p', x: '<b>Paper chromatography</b> (now largely replaced by thin-layer chromatography, TLC): spot the sample about 2 cm from the bottom with a capillary; stand the paper in solvent (water, ethanol, acetone) <b>with the spot above the solvent</b>, in a sealed container. Solvent rises by <b>capillary action</b>, carrying each compound at its own rate (solubility vs attraction to the cellulose).' },
+        { k: 'p', x: 'If two spots overlap, run <b>two-way</b> chromatography: turn the paper 90° and use a second solvent. In a column, the solute with greater affinity for the stationary phase emerges last.' },
         { k: 'box', title: 'Rf value', tone: 'formula', blocks: [
           { k: 'p', x: '<b>Rf = distance moved by the spot ÷ distance moved by the solvent front</b> (both from the origin). It is always between 0 and 1 and is characteristic of a compound under identical conditions.' },
           { k: 'step', n: '1', title: 'Worked example', blocks: [{ k: 'p', x: 'Solvent front 10.0 cm; spot centre 3.5 cm from the origin: Rf = 3.5 / 10.0 = <b>0.35</b>.' }] },

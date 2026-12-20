@@ -64,11 +64,11 @@ export const entomologyLiceBedbugs: Hb1Lesson = {
       kicker: 'Typhus, relapsing fever, trench fever',
       blocks: [
         { k: 'table', head: ['Disease', 'Agent', 'How it reaches man', 'Features'], rows: [
-          { c: ['<b>Epidemic (louse-borne) typhus</b>', '<b>Rickettsia prowazekii</b>', 'Rickettsiae multiply in the louse’s <b>midgut cells</b>, which burst; infected <b>faeces</b> dry to a black powder that enters <b>scratch wounds</b> or is <b>inhaled</b> / enters mucous membranes', 'Within 2 weeks: intense headache, fever, chills, cough, rash, confusion, myalgia; huge epidemics in both World Wars; linked to cold and crowding'] },
-          { c: ['<b>Louse-borne relapsing fever</b>', '<b>Borrelia recurrentis</b> (spirochaete)', 'Multiplies in the <b>haemocoel</b>; released only when the louse is <b>crushed</b> on the skin', 'Headache, chills, recurring fever, muscle aches; low mortality; wartime epidemics'] },
-          { c: ['<b>Trench fever</b>', '<b>Bartonella quintana</b> (formerly Rochalimaea / Rickettsia quintana)', 'Infected <b>faeces</b> rubbed into microlesions', 'Not fatal but incapacitating; common in the homeless (54% seropositive in one Paris study)'] },
+          { c: ['<b>Epidemic (louse-borne) typhus</b>', '<b><i>Rickettsia prowazekii</i></b>', 'Rickettsiae multiply in the louse’s <b>midgut cells</b>, which burst; infected <b>faeces</b> dry to a black powder that enters <b>scratch wounds</b> or is <b>inhaled</b> / enters mucous membranes', 'Within 2 weeks: intense headache, fever, chills, cough, rash, confusion, myalgia; huge epidemics in both World Wars; linked to cold and crowding'] },
+          { c: ['<b>Louse-borne relapsing fever</b>', '<b><i>Borrelia recurrentis</i></b> (spirochaete)', 'Multiplies in the <b>haemocoel</b>; released only when the louse is <b>crushed</b> on the skin', 'Headache, chills, recurring fever, muscle aches; low mortality; wartime epidemics'] },
+          { c: ['<b>Trench fever</b>', '<b><i>Bartonella quintana</i></b> (formerly Rochalimaea / <i>Rickettsia quintana</i>)', 'Infected <b>faeces</b> rubbed into microlesions', 'Not fatal but incapacitating; common in the homeless (54% seropositive in one Paris study)'] },
         ] },
-        { k: 'box', title: 'Memory hook', tone: 'recall', blocks: [{ k: 'p', x: 'Louse <b>faeces</b> → typhus and trench fever; louse <b>crushed</b> → relapsing fever (Borrelia stays in the haemocoel, not the gut or saliva).' }] },
+        { k: 'box', title: 'Memory hook', tone: 'recall', blocks: [{ k: 'p', x: 'Louse <b>faeces</b> → typhus and trench fever; louse <b>crushed</b> → relapsing fever (<i>Borrelia</i> stays in the haemocoel, not the gut or saliva).' }] },
         { k: 'cards', items: [
           { title: 'Head louse', blocks: [{ k: 'p', x: 'Lays <b>6–8 eggs a day</b> cemented to scalp hair, hatching in 7–10 days; about 300 in a lifetime; 3 nymphal instars. Spread by head contact and shared combs, brushes and hats. <b>No disease</b>: the complaint is itch, with possible secondary infection.' }] },
           { title: 'Pubic (crab) louse', blocks: [{ k: 'p', x: 'Smallest (<b>1–2 mm</b>), broad and squat, little division between thorax and abdomen; slender first legs, <b>massive claws</b> on the 2nd and 3rd; sluggish. About 200 eggs, hatching in 8 days, on coarse <b>genital and perianal</b> hair (avoids the dense scalp); prefers humidity. Spread by <b>sexual contact</b> (“papillons d’amour”); no disease; may spread to thighs, chest, beard, eyelashes (<b>pediculosis pubis / phthiriasis</b>).' }] },
@@ -93,7 +93,7 @@ export const entomologyLiceBedbugs: Hb1Lesson = {
       title: 'Bed bugs',
       kicker: 'Red coats, mahogany flats, wall lice',
       blocks: [
-        { k: 'p', x: '<mark>Order <b>Hemiptera</b> (true bugs, the largest exopterygote order), family <b>Cimicidae</b>: <b>Cimex lectularius</b> (temperate, cosmopolitan) and <b>Cimex hemipterus</b> (tropical).</mark> They are <b>temporary ectoparasites</b> of man (occasionally birds, bats and rodents) and <b>obligate blood-feeders</b>.' },
+        { k: 'p', x: '<mark>Order <b>Hemiptera</b> (true bugs, the largest exopterygote order), family <b>Cimicidae</b>: <b><i>Cimex</i> lectularius</b> (temperate, cosmopolitan) and <b><i>Cimex</i> hemipterus</b> (tropical).</mark> They are <b>temporary ectoparasites</b> of man (occasionally birds, bats and rodents) and <b>obligate blood-feeders</b>.' },
         { k: 'table', head: ['Feature', 'Description'], rows: [
           { c: ['Body', 'Oval, <b>flattened dorsoventrally</b>, short, broad and squat; pale yellow-brown unfed, <b>mahogany</b> when fed'] },
           { c: ['Head', 'Short, broad, with prominent <b>lateral compound eyes</b>, <b>4-segmented antennae</b> and a <b>3-segmented proboscis</b> folded under the body'] },
@@ -123,9 +123,9 @@ export const entomologyLiceBedbugs: Hb1Lesson = {
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Anoplura (sucking, narrow head) vs Mallophaga (biting, broad head).',
           'Head, body and pubic lice; only the body louse is a vector.',
-          'Typhus (R. prowazekii, faeces), relapsing fever (B. recurrentis, crushed louse), trench fever (B. quintana, faeces).',
+          'Typhus (<i>R. prowazekii</i>, faeces), relapsing fever (<i>B. recurrentis</i>, crushed louse), trench fever (<i>B. quintana</i>, faeces).',
           'Nits within 0.6 cm of the scalp suggest active infestation; treat twice, 1–2 weeks apart.',
-          'Bed bugs: Cimex lectularius / hemipterus; 5 nymphal instars, each needs blood; adults starve over 500 days; traumatic insemination; not vectors.',
+          'Bed bugs: <i>Cimex</i> lectularius / hemipterus; 5 nymphal instars, each needs blood; adults starve over 500 days; traumatic insemination; not vectors.',
         ] }] },
       ],
     },

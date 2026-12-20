@@ -59,7 +59,7 @@ export const entomologyCollecting: Hb1Lesson = {
         ] },
         { k: 'h', x: 'Winged adults (mosquitoes, sandflies, tsetse, blackflies)', l: 3 },
         { k: 'table', head: ['Method', 'How it works'], rows: [
-          { c: ['<b>Light traps</b> / <b>CDC miniature light trap</b>', 'Light attracts them (e.g. Culex); the CDC version is small, battery-powered and portable'] },
+          { c: ['<b>Light traps</b> / <b>CDC miniature light trap</b>', 'Light attracts them (e.g. <i>Culex</i>); the CDC version is small, battery-powered and portable'] },
           { c: ['<b>Gravid traps</b>', 'Water with an attractant lures <b>egg-ready females</b>'] },
           { c: ['<b>Backpack aspirators</b>', 'A motorised fan sucks resting mosquitoes off vegetation and walls'] },
           { c: ['<b>Resting boxes</b>', 'Dark sheltered boxes placed where mosquitoes rest'] },

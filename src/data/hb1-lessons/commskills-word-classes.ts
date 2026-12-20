@@ -49,7 +49,8 @@ export const commskillsWordClasses: Hb1Lesson = {
           { c: ['-hood', 'womanhood, childhood, neighbourhood'] },
           { c: ['also -ment, -ity, -ance/-ence, -ship', 'treatment, immunity, resistance, friendship'] },
         ] },
-        { k: 'p', x: '<b>Kinds of noun</b> (textbook): <b>proper</b> (Ama, KNUST: capital letter) vs <b>common</b> (girl, university); <b>concrete</b> (stone) vs <b>abstract</b> (fear); <b>count</b> (one bed, two beds) vs <b>non-count</b> (water, advice, information: no plural, no <i>a/an</i>); <b>collective</b> (team, committee, family).' },
+        { k: 'p', x: '<b>Kinds of noun</b> (textbook):' },
+        { k: 'ul', items: ['<b>Proper</b> (Ama, KNUST: capital letter) vs <b>common</b> (girl, university)', '<b>Concrete</b> (stone) vs <b>abstract</b> (fear)', '<b>Count</b> (one bed, two beds) vs <b>non-count</b> (water, advice, information: no plural, no <i>a/an</i>)', '<b>Collective</b> (team, committee, family).'] },
         { k: 'step', n: '1', title: 'Plurals', blocks: [{ k: 'ul', items: [
           'Most count nouns add <b>-s</b>: book → books, dog → dogs.',
           'Consonant + <b>y</b>: drop y, add <b>-ies</b>: lady → ladies, country → countries, baby → babies, pantry → pantries (but vowel + y just adds -s: boy → boys).',
@@ -90,7 +91,8 @@ export const commskillsWordClasses: Hb1Lesson = {
           { title: 'Primary auxiliaries', blocks: [{ k: 'p', x: 'All forms of <b>be, have, do</b>. They help (is singing, has eaten, did not go) but can also be main verbs (She <b>has</b> a car).' }] },
           { title: 'Modal auxiliaries', blocks: [{ k: 'p', x: '<b>can/could, may/might, shall/should, will/would, must, need, dare, ought to, used to</b>. Followed by a bare infinitive; never take -s (she can, not she cans).' }] },
         ] },
-        { k: 'p', x: 'Auxiliaries let a verb express: <b>tense-aspect</b> (I am singing, I was singing, I have eaten, I had eaten); <b>mood</b> through modals: possibility (It <b>might</b> rain), ability (I <b>can</b> swim), necessity (You <b>must</b> rest), suggestion or obligation (You <b>should</b> rest); and <b>voice</b>: active, where the subject is the doer (She ate the food), or passive, where the subject is the target (The food was eaten by her).' },
+        { k: 'p', x: 'Auxiliaries let a verb express:' },
+        { k: 'ul', items: ['<b>Tense-aspect</b> (I am singing, I was singing, I have eaten, I had eaten)', '<b>Mood</b> through modals: possibility (It <b>might</b> rain), ability (I <b>can</b> swim), necessity (You <b>must</b> rest), suggestion or obligation (You <b>should</b> rest)', '<b>Voice</b>: active, where the subject is the doer (She ate the food), or passive, where the subject is the target (The food was eaten by her).'] },
         { k: 'cards', items: [
           { title: 'Finite verb', blocks: [{ k: 'p', x: 'Shows <b>tense</b> (present or past) and has a <b>subject it agrees with</b>: She <b>reads</b> a lot; The men <b>walk</b> every morning. Every complete sentence needs one.' }] },
           { title: 'Non-finite verb', blocks: [{ k: 'p', x: 'Shows no tense and may have no subject. Four forms: <b>to-infinitive</b> (to cook), <b>bare infinitive</b> (cook, after a modal or <i>let/make</i>), <b>past participle</b> (cooked, eaten), <b>-ing participle</b> (cooking).' }] },

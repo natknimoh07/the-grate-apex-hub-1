@@ -29,7 +29,9 @@ export const biochemistryPracLabSkills: Hb1Lesson = {
           { c: ['<b>Accuracy</b>', 'How close a measurement, calculation or specification is to the <b>true (correct) value</b>'] },
           { c: ['<b>Precision</b>', 'How close <b>two or more measurements are to each other</b>'] },
         ] },
-        { k: 'p', x: 'Accuracy and precision are independent. Picture shots at a target: shots scattered all over and away from the centre are <b>low accuracy, low precision</b>; shots clustered tightly but off-centre are <b>low accuracy, high precision</b>; shots spread around the centre are <b>high accuracy, low precision</b>; a tight cluster on the centre is <b>high accuracy, high precision</b>, the goal. A precise but inaccurate result usually means a <b>systematic error</b> (a badly calibrated pipette), while poor precision means <b>random error</b> (inconsistent technique).' },
+        { k: 'p', x: 'Accuracy and precision are independent. Picture shots at a target:' },
+        { k: 'ul', items: ['Shots scattered all over and away from the centre are <b>low accuracy, low precision</b>', 'Shots clustered tightly but off-centre are <b>low accuracy, high precision</b>', 'Shots spread around the centre are <b>high accuracy, low precision</b>', 'A tight cluster on the centre is <b>high accuracy, high precision</b>, the goal.'] },
+        { k: 'p', x: 'A precise but inaccurate result usually means a <b>systematic error</b> (a badly calibrated pipette), while poor precision means <b>random error</b> (inconsistent technique).' },
       ],
     },
     {

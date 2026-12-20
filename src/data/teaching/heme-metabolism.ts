@@ -96,7 +96,7 @@ export const teaching: Teaching = {
     3: [
       'The feedback control of haem synthesis can be used as a treatment. Hemin, haem with ferric iron and a chloride, is available as a drug (Panhematin) and is given by intravenous infusion to treat acute attacks of porphyria, especially acute intermittent porphyria.',
       'In these attacks, the toxic precursors ALA and PBG build up in the liver. The infused hemin is taken up by the liver, where it acts like the body’s own haem: it represses ALA synthase, so less ALA and PBG are made, and their levels fall.',
-      'Hematin is a similar compound in which the chloride is replaced by a hydroxide; the two names are sometimes used interchangeably. Hematin is also the "X factor" that the bacterium Haemophilus influenzae needs to grow, because it cannot make haem itself; that is why it is grown on agar containing blood.',
+      'Hematin is a similar compound in which the chloride is replaced by a hydroxide; the two names are sometimes used interchangeably. Hematin is also the "X factor" that the bacterium *Haemophilus influenzae* needs to grow, because it cannot make haem itself; that is why it is grown on agar containing blood.',
     ],
   },
   'heme-metabolism-5': {

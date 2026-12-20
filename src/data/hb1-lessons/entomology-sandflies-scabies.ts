@@ -22,9 +22,9 @@ export const entomologySandfliesScabies: Hb1Lesson = {
       title: 'Phlebotomine sandflies',
       kicker: 'The only vectors of Leishmania',
       blocks: [
-        { k: 'p', x: '<mark>Order Diptera → suborder Nematocera → family <b>Psychodidae</b> → subfamily <b>Phlebotominae</b>.</mark> Of about <b>700 species</b>, only about <b>90 bite humans</b>. They are the <b>only vectors of Leishmania</b>, and also carry <b>sandfly fever</b> (a virus), <b>Carrion’s disease</b> (Bartonella bacilliformis) and vesicular stomatitis virus.' },
+        { k: 'p', x: '<mark>Order Diptera → suborder Nematocera → family <b>Psychodidae</b> → subfamily <b>Phlebotominae</b>.</mark> Of about <b>700 species</b>, only about <b>90 bite humans</b>. They are the <b>only vectors of <i>Leishmania</i></b>, and also carry <b>sandfly fever</b> (a virus), <b>Carrion’s disease</b> (<i>Bartonella bacilliformis</i>) and vesicular stomatitis virus.' },
         { k: 'table', head: ['Old World genera', 'New World genera'], rows: [
-          { c: ['<b>Phlebotomus</b> (the vector), Sergentomyia, Chinius', '<b>Lutzomyia</b> (the vector), Brumptomyia, Warileya'] },
+          { c: ['<b><i>Phlebotomus</i></b> (the vector), Sergentomyia, Chinius', '<b><i>Lutzomyia</i></b> (the vector), Brumptomyia, Warileya'] },
         ] },
         { k: 'box', title: 'Memory hook', tone: 'recall', blocks: [{ k: 'p', x: '<b>P</b>hlebotomus = <b>P</b>ast (Old World); <b>L</b>utzomyia = <b>L</b>atin America (New World).' }] },
         { k: 'table', head: ['Feature', 'Sandfly'], rows: [
@@ -35,8 +35,9 @@ export const entomologySandfliesScabies: Hb1Lesson = {
           { c: ['Feeding', 'Both sexes take plant sugars; only <b>females</b> take blood (for eggs). <b>Pool feeders</b> (telmophages): they lacerate skin and drink the pool'] },
           { c: ['Biting time', 'Mostly <b>dusk and night</b>, outdoors; by day in dark rooms or shaded vegetation if disturbed'] },
         ] },
-        { k: 'p', x: 'Holometabolous: <b>egg → larva → pupa → adult</b>, but <b>none of the stages lives in water</b>, which separates them from mosquitoes. A female lays <b>30–70 eggs</b> per gonotrophic cycle (one blood meal → one batch) in moist <b>cracks in soil and walls, animal burrows and among tree roots</b>. Eggs hatch in 4–20 days; <b>4 larval instars</b> (20–30 days) scavenge decaying organic matter and may enter diapause; the pupa lasts 6–13 days. Adults rest in rock crevices, caves, rodent burrows and dark humid corners of houses and animal shelters, in savannah and semi-desert, rural to urban. They bite many hosts depending on what is available; in towns <b>humans and dogs</b> (the dog being the reservoir).' },
-        { k: 'box', title: 'Control', tone: 'life', blocks: [{ k: 'p', x: 'Breeding sites are mostly unknown, so <b>larval control is largely impossible</b>. Instead: <b>insecticides against resting adults</b>; personal protection (repellents, clothing, <b>fine-mesh</b> or treated nets); habitat modification; controlling <b>reservoirs</b> (dogs, rodents) and their habitats; biological control with <b>Bacillus sphaericus</b>.' }] },
+        { k: 'p', x: 'Holometabolous: <b>egg → larva → pupa → adult</b>, but <b>none of the stages lives in water</b>, which separates them from mosquitoes. A female lays <b>30–70 eggs</b> per gonotrophic cycle (one blood meal → one batch) in moist <b>cracks in soil and walls, animal burrows and among tree roots</b>.' },
+        { k: 'p', x: 'Eggs hatch in 4–20 days; <b>4 larval instars</b> (20–30 days) scavenge decaying organic matter and may enter diapause; the pupa lasts 6–13 days. Adults rest in rock crevices, caves, rodent burrows and dark humid corners of houses and animal shelters, in savannah and semi-desert, rural to urban. They bite many hosts depending on what is available; in towns <b>humans and dogs</b> (the dog being the reservoir).' },
+        { k: 'box', title: 'Control', tone: 'life', blocks: [{ k: 'p', x: 'Breeding sites are mostly unknown, so <b>larval control is largely impossible</b>. Instead: <b>insecticides against resting adults</b>; personal protection (repellents, clothing, <b>fine-mesh</b> or treated nets); habitat modification; controlling <b>reservoirs</b> (dogs, rodents) and their habitats; biological control with <b><i>Bacillus sphaericus</i></b>.' }] },
       ],
     },
     {
@@ -52,13 +53,13 @@ export const entomologySandfliesScabies: Hb1Lesson = {
         { k: 'step', n: '1', title: 'Bite', blocks: [{ k: 'p', x: 'An infected sandfly injects <b>promastigotes</b> into the skin.' }] },
         { k: 'step', n: '2', title: 'In man', blocks: [{ k: 'p', x: 'They lose the flagellum, become <b>amastigotes</b> inside macrophages and other reticuloendothelial cells, multiply until the cell bursts and infect more cells (in visceral disease, destroying liver and spleen).' }] },
         { k: 'step', n: '3', title: 'In the fly', blocks: [{ k: 'p', x: 'A sandfly feeding on an infected person takes up amastigotes, which become <b>promastigotes</b>, multiply by <b>binary fission</b> in the <b>midgut</b> and move to the <b>proboscis</b>.' }] },
-        { k: 'p', x: '<mark>Leishmaniasis is a <b>zoonosis</b> affecting about <b>12 million</b> people in <b>88 countries</b>; in Ghana cases are reported around <b>Ho</b> (3–4% reported, 12–32% suspected; Kweku et al., 2011).</mark>' },
+        { k: 'p', x: '<mark>Leishmaniasis is a <b>zoonosis</b> affecting about <b>12 million</b> people in <b>88 countries</b>; in Ghana cases are reported around <b>Ho</b> (3–4% reported, 12–32% suspected; Kweku <i>et al.</i>, 2011).</mark>' },
         { k: 'table', head: ['Disease', 'Species', 'World / vector', 'Clinical picture'], rows: [
-          { c: ['<b>Cutaneous</b> (Oriental sore)', '<b>L. tropica</b> (also L. major, L. aethiopica, L. infantum); New World <b>L. mexicana</b> (chiclero ulcer, bay sore)', 'Old World, Phlebotomus (New World, Lutzomyia); reservoirs dogs, foxes, rodents', 'After 2–8 weeks a red itchy papule at the bite enlarges and <b>ulcerates</b>; crusted, exuding; heals in months with a <b>disfiguring scar</b>'] },
-          { c: ['<b>Mucocutaneous</b> (espundia)', '<b>L. braziliensis</b>', 'New World (Central and South America), <b>Lutzomyia</b>; dogs', 'Skin lesion, then spread by lymphatics to the <b>nose, palate, pharynx and lips</b>, destroying mucosa: severe facial mutilation, even loss of speech; responds poorly to treatment'] },
-          { c: ['<b>Visceral</b> (kala-azar, “black fever”)', '<b>L. donovani</b>', 'Africa, Asia, the Americas; Phlebotomus; dogs, foxes, porcupines', 'Weeks to a year’s incubation; fever, diarrhoea, anaemia, malaria-like chills; <b>enlarged liver and spleen</b>, wasting, kidney damage, <b>darkened skin</b>; untreated, death within 1–2 years'] },
+          { c: ['<b>Cutaneous</b> (Oriental sore)', '<b><i>L. tropica</i></b> (also L. major, <i>L. aethiopica</i>, <i>L. infantum</i>); New World <b><i>L. mexicana</i></b> (chiclero ulcer, bay sore)', 'Old World, <i>Phlebotomus</i> (New World, <i>Lutzomyia</i>); reservoirs dogs, foxes, rodents', 'After 2–8 weeks a red itchy papule at the bite enlarges and <b>ulcerates</b>; crusted, exuding; heals in months with a <b>disfiguring scar</b>'] },
+          { c: ['<b>Mucocutaneous</b> (espundia)', '<b><i>L. braziliensis</i></b>', 'New World (Central and South America), <b><i>Lutzomyia</i></b>; dogs', 'Skin lesion, then spread by lymphatics to the <b>nose, palate, pharynx and lips</b>, destroying mucosa: severe facial mutilation, even loss of speech; responds poorly to treatment'] },
+          { c: ['<b>Visceral</b> (kala-azar, “black fever”)', '<b><i>L. donovani</i></b>', 'Africa, Asia, the Americas; <i>Phlebotomus</i>; dogs, foxes, porcupines', 'Weeks to a year’s incubation; fever, diarrhoea, anaemia, malaria-like chills; <b>enlarged liver and spleen</b>, wasting, kidney damage, <b>darkened skin</b>; untreated, death within 1–2 years'] },
         ] },
-        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The original lesson linked the “chiclero ulcer” of chicle-sap workers to L. braziliensis. It is usually caused by <b>L. mexicana</b>, a <b>cutaneous</b> lesion (often of the ear); L. braziliensis causes the mucocutaneous form, espundia.' }] },
+        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The original lesson linked the “chiclero ulcer” of chicle-sap workers to <i>L. braziliensis</i>. It is usually caused by <b><i>L. mexicana</i></b>, a <b>cutaneous</b> lesion (often of the ear); <i>L. braziliensis</i> causes the mucocutaneous form, espundia.' }] },
         { k: 'table', head: ['Diagnosis and treatment', 'Details'], rows: [
           { c: ['<b>Gold standard</b>', '<b>Amastigotes</b> in Giemsa-stained smears of blood and aspirates (bone marrow, spleen, lymph node), or ulcer-edge biopsy for skin disease'] },
           { c: ['Other tests', 'Culture in <b>NNN medium</b> (Novy–MacNeal–Nicolle), which grows promastigotes; animal inoculation; <b>PCR</b>; <b>leishmanin (Montenegro) skin test</b>; ELISA'] },
@@ -96,10 +97,10 @@ export const entomologySandfliesScabies: Hb1Lesson = {
           { c: ['<b>Return</b>', 'Back to school or work 24 h after treatment starts; itching beyond 4 weeks or a new rash means re-treatment'] },
         ] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
-          'Psychodidae, Phlebotominae; Phlebotomus (Old World), Lutzomyia (New World); hairy, V-shaped wings, hopping; no aquatic stages.',
+          'Psychodidae, Phlebotominae; <i>Phlebotomus</i> (Old World), <i>Lutzomyia</i> (New World); hairy, V-shaped wings, hopping; no aquatic stages.',
           'Amastigote (man, no flagellum, in macrophages) vs promastigote (fly, flagellated, infective).',
-          'L. tropica cutaneous; L. braziliensis mucocutaneous; L. donovani visceral (kala-azar). Stibogluconate.',
-          'Sarcoptes: 0.3–0.5 mm, no eyes or tracheae; burrows 2–3 mm/day; six-legged larva; allergic itch at night; treat all contacts.',
+          '<i>L. tropica</i> cutaneous; <i>L. braziliensis</i> mucocutaneous; <i>L. donovani</i> visceral (kala-azar). Stibogluconate.',
+          '<i>Sarcoptes</i>: 0.3–0.5 mm, no eyes or tracheae; burrows 2–3 mm/day; six-legged larva; allergic itch at night; treat all contacts.',
         ] }] },
       ],
     },

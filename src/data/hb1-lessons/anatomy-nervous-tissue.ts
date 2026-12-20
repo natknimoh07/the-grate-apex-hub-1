@@ -98,7 +98,9 @@ export const anatomyNervousTissue: Hb1Lesson = {
           { c: ['<b>Golgi type II</b>', '<b>Short</b>', 'To cells in the <b>immediate vicinity</b>', '<b>Interneurons</b> of the cortex or spinal cord'] },
         ] },
         { k: 'h', x: 'Synapses', l: 3 },
-        { k: 'p', x: '<mark>A <b>synapse</b> is the site of functional contact of a neuron with another neuron, an effector cell or a sensory receptor cell.</mark> Signals cross in <b>one direction</b>: the <b>presynaptic neuron</b> conducts towards the synapse and holds the <b>synaptic vesicles</b> (membrane sacs of neurotransmitter); the <b>postsynaptic neuron</b> carries activity away; the <b>synaptic cleft</b> is the gap between their membranes. A synapse between a neuron and a muscle cell is a <b>neuromuscular junction</b>.' },
+        { k: 'p', x: '<mark>A <b>synapse</b> is the site of functional contact of a neuron with another neuron, an effector cell or a sensory receptor cell.</mark> Signals cross in <b>one direction</b>:' },
+        { k: 'ul', items: ['The <b>presynaptic neuron</b> conducts towards the synapse and holds the <b>synaptic vesicles</b> (membrane sacs of neurotransmitter)', 'The <b>postsynaptic neuron</b> carries activity away', 'The <b>synaptic cleft</b> is the gap between their membranes.'] },
+        { k: 'p', x: 'A synapse between a neuron and a muscle cell is a <b>neuromuscular junction</b>.' },
         ostx('1225-chemical-synapse.jpg', 1000, 925, 'A chemical synapse: vesicles in the presynaptic terminal, the synaptic cleft and receptors on the postsynaptic membrane.', 'Vesicles only on one side: that is why conduction is one-way.'),
         { k: 'table', head: ['Synapse', 'Between', 'Frequency'], rows: [
           { c: ['<b>Axodendritic</b>', 'Axon terminal → dendrite', '<b>Most common</b>'] },

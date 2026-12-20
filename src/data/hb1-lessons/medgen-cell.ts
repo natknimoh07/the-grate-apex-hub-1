@@ -23,7 +23,8 @@ export const medgenCell: Hb1Lesson = {
       kicker: 'Membranes make compartments',
       blocks: [
         ostxBio('figure-04-03-01a.jpg', 519, 587, 'A typical animal cell and its organelles.', 'Each membrane-bound compartment runs its own set of reactions.'),
-        { k: 'p', x: '<mark>Every cell is bounded and divided by <b>membranes</b> into compartments, each specialised for a set of tasks.</mark> A cell’s <b>shape follows its function</b>: the <b>biconcave red cell</b> for gas exchange, the <b>long neuron</b> for conduction, the <b>streamlined sperm</b> for swimming.' },
+        { k: 'p', x: '<mark>Every cell is bounded and divided by <b>membranes</b> into compartments, each specialised for a set of tasks.</mark> A cell’s <b>shape follows its function</b>:' },
+        { k: 'ul', items: ['The <b>biconcave red cell</b> for gas exchange', 'The <b>long neuron</b> for conduction', 'The <b>streamlined sperm</b> for swimming.'] },
         { k: 'box', title: 'Exam trap: the microsome', tone: 'red', blocks: [{ k: 'p', x: 'Complete cells always contain <b>ribosomes</b>. A <b>microsome</b> is <b>not</b> an organelle of the living cell: it is an artificial vesicle made from fragmented ER when cells are <b>homogenised</b> in the laboratory. Exclude it from any list of organelles of an intact cell.' }] },
         { k: 'h', x: 'Plasma membrane and cell surface', l: 3 },
         { k: 'p', x: 'A <b>fluid mosaic</b>: a phospholipid bilayer with proteins, cholesterol and glycolipids.' },

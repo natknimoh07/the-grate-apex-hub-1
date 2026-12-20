@@ -83,7 +83,8 @@ export const compappExcelStart: Hb1Lesson = {
       title: 'AutoComplete, clearing, deleting and inserting',
       kicker: 'Editing the worksheet layout',
       blocks: [
-        { k: 'p', x: '<b>AutoComplete</b>: type the first few letters of an entry already in the <b>same column</b> and Excel offers the rest. <b>Enter</b> accepts it (matching the existing capitals), keep typing to replace it, <b>Backspace</b> deletes it. It works only for text or text-and-number entries (<b>not</b> numbers, dates or times alone), only when the insertion point is at the end of the cell, and not for repeats along a <b>row</b>. Turn it off: <b>File → Options → Advanced → Editing options → Enable AutoComplete for cell values</b>.' },
+        { k: 'p', x: '<b>AutoComplete</b>: type the first few letters of an entry already in the <b>same column</b> and Excel offers the rest. <b>Enter</b> accepts it (matching the existing capitals), keep typing to replace it, <b>Backspace</b> deletes it.' },
+        { k: 'p', x: 'It works only for text or text-and-number entries (<b>not</b> numbers, dates or times alone), only when the insertion point is at the end of the cell, and not for repeats along a <b>row</b>. Turn it off: <b>File → Options → Advanced → Editing options → Enable AutoComplete for cell values</b>.' },
         { k: 'table', head: ['Key', 'Action'], rows: [
           { c: ['Del', 'Clears the selected cell’s contents (like Clear Contents); notes and formats stay'] },
           { c: ['Backspace', 'Activates and clears the formula bar'] },
@@ -108,7 +109,9 @@ export const compappExcelStart: Hb1Lesson = {
           'Dragging the fill handle back up or left <b>inside</b> the selection deletes the data, so drag out past the selection.',
           '<b>Double-click</b> the fill handle to copy a formula down as far as the neighbouring column has data: =A10+B10 in C10 fills C11:C25 if A10:B25 hold numbers.',
         ] },
-        { k: 'p', x: '<b>Series</b>: type a start value and, to set a step, a second value; select both and drag. 2, 4 → 6, 8, 10…; one value with nothing after it copies (2, 2, 2…). Drag <b>down or right to increase</b>, <b>up or left to decrease</b>. <b>Ctrl</b> while dragging two or more cells <b>suppresses</b> the series (it copies instead). Right-drag offers <b>Fill Months</b> or <b>Fill Years</b> (Jan-2000 → Feb-2000… or Jan-2001…).' },
+        { k: 'p', x: '<b>Series</b>:' },
+        { k: 'ul', items: ['Type a start value and, to set a step, a second value', 'Select both and drag. 2, 4 → 6, 8, 10…', 'One value with nothing after it copies (2, 2, 2…).'] },
+        { k: 'p', x: 'Drag <b>down or right to increase</b>, <b>up or left to decrease</b>. <b>Ctrl</b> while dragging two or more cells <b>suppresses</b> the series (it copies instead). Right-drag offers <b>Fill Months</b> or <b>Fill Years</b> (Jan-2000 → Feb-2000… or Jan-2001…).' },
         { k: 'table', head: ['Start with', 'Excel continues'], rows: [
           { c: ['1, 2, 3', '4, 5, 6, …'] },
           { c: ['10:00', '11:00, 12:00, 13:00, …'] },

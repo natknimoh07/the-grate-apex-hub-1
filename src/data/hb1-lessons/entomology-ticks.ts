@@ -30,12 +30,12 @@ export const entomologyTicks: Hb1Lesson = {
           { c: ['Nymphal instars', '<b>One</b>', '<b>Several</b> (4–8)'] },
           { c: ['Eggs', '<b>One</b> big batch (3 000–8 000, up to 20 000), then she dies', '<b>Several</b> small batches (200–300; 400–500 in all)'] },
           { c: ['Lifespan', 'Months to about 3 years', 'Long: <b>5–14 years</b> (up to 10 in the notes)'] },
-          { c: ['Typical diseases', 'Lyme disease, spotted fevers, tick typhus, viral encephalitis', '<b>Relapsing fever</b> (Borrelia duttoni)'] },
+          { c: ['Typical diseases', 'Lyme disease, spotted fevers, tick typhus, viral encephalitis', '<b>Relapsing fever</b> (<i>Borrelia duttoni</i>)'] },
         ] },
         { k: 'box', title: 'Why ticks are such good vectors', tone: 'recall', blocks: [{ k: 'ul', items: ['<b>Persistent</b> blood suckers.', '<b>Slow feeders</b>: days attached to a host that carries them far.', '<b>Heavily sclerotised</b> (tough to crush).', '<b>Few natural enemies</b>.', '<b>Long-lived</b>, and they keep infections for life (often passing them through the egg: <b>transovarial</b> transmission).', '<b>High reproductive potential</b>.'] }] },
         { k: 'box', title: 'Medical importance (deck list)', tone: 'red', blocks: [{ k: 'ul', items: [
           'Rickettsial fevers: tick-borne typhus / <b>Rocky Mountain spotted fever</b>, South African and Kenyan tick typhus, African tick bite fever.',
-          '<b>Lyme disease</b> (Borrelia burgdorferi).',
+          '<b>Lyme disease</b> (<i>Borrelia burgdorferi</i>).',
           'Arboviruses: Colorado tick fever, Russian spring–summer encephalitis, Omsk haemorrhagic fever, Crimean–Congo haemorrhagic fever.',
           '<b>Tick paralysis</b>: acute ascending paralysis from salivary toxin, often fatal (above all in children) unless the tick is found and removed.',
           'Otoacariasis (ticks in the ear), dermatosis (itching, ulcers that can lead to myiasis), envenomation at the bite, and <b>exsanguination</b> (anaemia) in heavily infested animals.',
@@ -90,13 +90,13 @@ export const entomologyTicks: Hb1Lesson = {
       kicker: 'Bacteria, viruses and protozoa',
       blocks: [
         { k: 'table', head: ['Pathogen', 'Disease'], rows: [
-          { c: ['<b>Rickettsia</b> spp.', 'Rocky Mountain spotted fever, African tick bite fever, boutonneuse fever, other rickettsioses'] },
-          { c: ['<b>Borrelia burgdorferi</b>', 'Lyme disease (Ixodes)'] },
-          { c: ['Borrelia spirochaetes', 'Tick-borne relapsing fever (soft ticks)'] },
-          { c: ['Anaplasma phagocytophilum; Ehrlichia', 'Anaplasmosis (granulocytic ehrlichiosis); ehrlichiosis'] },
-          { c: ['Francisella tularensis', 'Tularaemia'] },
+          { c: ['<b><i>Rickettsia</i></b> spp.', 'Rocky Mountain spotted fever, African tick bite fever, boutonneuse fever, other rickettsioses'] },
+          { c: ['<b><i>Borrelia burgdorferi</i></b>', 'Lyme disease (<i>Ixodes</i>)'] },
+          { c: ['<i>Borrelia</i> spirochaetes', 'Tick-borne relapsing fever (soft ticks)'] },
+          { c: ['<i>Anaplasma phagocytophilum</i>; Ehrlichia', 'Anaplasmosis (granulocytic ehrlichiosis); ehrlichiosis'] },
+          { c: ['<i>Francisella tularensis</i>', 'Tularaemia'] },
           { c: ['Viruses', 'Tick-borne encephalitis (TBEV), Colorado tick fever, Crimean–Congo haemorrhagic fever'] },
-          { c: ['Protozoa', '<b>Babesia microti</b> (babesiosis); Cytauxzoon felis (cats)'] },
+          { c: ['Protozoa', '<b><i>Babesia microti</i></b> (babesiosis); <i>Cytauxzoon felis</i> (cats)'] },
         ] },
         { k: 'table', head: ['Three-host genus (slide 17)', 'Diseases it carries'], rows: [
           { c: ['<i>Ixodes</i>', 'Lyme borreliosis, babesiosis, human granulocytic ehrlichiosis'] },
@@ -113,7 +113,7 @@ export const entomologyTicks: Hb1Lesson = {
           { c: ['Diagnosis is hard', 'All spotted fevers look alike (bite, eschar, rash, painful nodes); antibody tests cross-react between rickettsiae; easily <b>mistaken for malaria</b>'] },
         ] },
         { k: 'h', x: 'Ticks in Ghana', l: 3 },
-        { k: 'p', x: 'A national survey (Nimo-Paintsil et al., <i>Parasites & Vectors</i>, 2022) found seven species: <b>Amblyomma variegatum</b> (the vividly coloured tropical bont tick, about 60%), <b>Rhipicephalus sanguineus</b> (the brown dog tick, 21%), other Rhipicephalus, <b>Hyalomma truncatum</b>, H. rufipes, R. evertsi and Rhipicephalus (Boophilus). <b>Rickettsia</b> DNA was in 45.6% of tick pools and <b>Coxiella burnetii</b> in 16.7%.' },
+        { k: 'p', x: 'A national survey (Nimo-Paintsil <i>et al.</i>, <i>Parasites & Vectors</i>, 2022) found seven species: <b><i>Amblyomma variegatum</i></b> (the vividly coloured tropical bont tick, about 60%), <b><i>Rhipicephalus sanguineus</i></b> (the brown dog tick, 21%), other <i>Rhipicephalus</i>, <b><i>Hyalomma truncatum</i></b>, <i>H. rufipes</i>, <i>R. evertsi</i> and <i>Rhipicephalus</i> (<i>Boophilus</i>). <b><i>Rickettsia</i></b> DNA was in 45.6% of tick pools and <b><i>Coxiella burnetii</i></b> in 16.7%.' },
       ],
     },
     {
@@ -121,7 +121,7 @@ export const entomologyTicks: Hb1Lesson = {
       title: 'Soft ticks',
       kicker: 'Family Argasidae: tampans, non-scutate ticks',
       blocks: [
-        { k: 'p', x: 'Examples: <b>Ornithodoros moubata</b> (the African relapsing fever tick, the “tampan”, found only in Africa, living in cracks of mud huts), <b>Argas persicus</b> (fowl tick), <b>Otobius megnini</b> (spinose ear tick). Worldwide.' },
+        { k: 'p', x: 'Examples: <b><i>Ornithodoros</i> moubata</b> (the African relapsing fever tick, the “tampan”, found only in Africa, living in cracks of mud huts), <b><i>Argas</i> persicus</b> (fowl tick), <b><i>Otobius megnini</i></b> (spinose ear tick). Worldwide.' },
         { k: 'table', head: ['Part', 'Features'], rows: [
           { c: ['Body', 'Flat, oval; tough, <b>wrinkled, leathery</b>, granulated; <b>no scutum</b>'] },
           { c: ['Capitulum', '<b>Ventral</b>, set back from the front edge; the body part in front of it is the <b>hood</b>. Leg-like palps, toothed hypostome, chelicerae with sharp tips'] },
@@ -130,10 +130,10 @@ export const entomologyTicks: Hb1Lesson = {
         ] },
         { k: 'p', x: '<b>Life cycle</b>: the female lays 200–300 eggs at a time in cracks and crevices where rodents, birds and other animals rest → <b>6-legged larva</b> → <b>8-legged nymph</b> → <b>4–8 nymphal instars</b>, each needing at least one blood meal → adult. <mark>Egg to adult takes <b>6–12 months</b>; adults live 5–14 years.</mark> Short attachments to many hosts.' },
         { k: 'cards', items: [
-          { title: 'Tick-borne relapsing fever', blocks: [{ k: 'p', x: 'Spirochaete <b>Borrelia duttoni</b>, transmitted by the <b>Ornithodoros moubata</b> complex; reservoirs: rodents, squirrels and domestic animals. Ornithodoros passes it <b>transovarially</b>, so the tick itself is a reservoir.' }] },
+          { title: 'Tick-borne relapsing fever', blocks: [{ k: 'p', x: 'Spirochaete <b><i>Borrelia duttoni</i></b>, transmitted by the <b><i>Ornithodoros</i> moubata</b> complex; reservoirs: rodents, squirrels and domestic animals. <i>Ornithodoros</i> passes it <b>transovarially</b>, so the tick itself is a reservoir.' }] },
           { title: 'Q fever', blocks: [{ k: 'p', x: 'The deck: caused by a rickettsia and caught by consuming contaminated <b>milk and food</b> from livestock.' }] },
         ] },
-        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The Q fever organism, <b>Coxiella burnetii</b>, was once classed with the rickettsiae but is now placed in its own order. People mostly catch it by <b>breathing in dust</b> contaminated by birth products, urine or faeces of livestock; raw milk is a lesser route and ticks spread it mainly among animals. Answer “Coxiella (rickettsia-like), from livestock” and you are safe both ways.' }] },
+        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The Q fever organism, <b><i>Coxiella burnetii</i></b>, was once classed with the rickettsiae but is now placed in its own order. People mostly catch it by <b>breathing in dust</b> contaminated by birth products, urine or faeces of livestock; raw milk is a lesser route and ticks spread it mainly among animals. Answer “<i>Coxiella</i> (rickettsia-like), from livestock” and you are safe both ways.' }] },
       ],
     },
     {
@@ -156,14 +156,14 @@ export const entomologyTicks: Hb1Lesson = {
           'Clearing bush and cultivating land (removes questing vegetation and changes the soil).',
           '<b>Acaricides</b> on livestock and in the environment (e.g. <b>amitraz</b>, deltamethrin), with environmental costs.',
           '<b>Residual sprays</b> in houses, nests and burrows (soft ticks in huts).',
-          '<b>Tail tags</b> on cattle carrying Amblyomma’s attraction–aggregation pheromone plus an acaricide (about 99% control in Zimbabwe).',
+          '<b>Tail tags</b> on cattle carrying <i>Amblyomma</i>’s attraction–aggregation pheromone plus an acaricide (about 99% control in Zimbabwe).',
         ] }] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Hard (Ixodidae): scutum, anterior capitulum, days-long single meals, one nymph, one huge egg batch.',
           'Soft (Argasidae): no scutum, ventral capitulum, short night meals, 4–8 nymphs, many small batches, long life.',
           'Larva 6 legs, nymph 8; one-, two- or three-host cycles (three-host most important).',
           'Haller’s organ on leg 1; cement, immunosuppressants, anticoagulant.',
-          'Ornithodoros moubata → Borrelia duttoni relapsing fever. Remove with tweezers close to the skin.',
+          '<i>Ornithodoros</i> moubata → <i>Borrelia duttoni</i> relapsing fever. Remove with tweezers close to the skin.',
         ] }] },
       ],
     },

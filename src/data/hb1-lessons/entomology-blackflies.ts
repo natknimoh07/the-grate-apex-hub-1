@@ -20,7 +20,7 @@ export const entomologyBlackflies: Hb1Lesson = {
       title: 'The adult blackfly',
       kicker: 'Order Diptera · Nematocera · Simuliidae',
       blocks: [
-        { k: 'p', x: 'Blackflies belong to the family <b>Simuliidae</b> (12 genera), for example <b>Simulium damnosum</b>. <mark>Adults are small (about <b>1.5 mm</b>), stout, <b>hump-backed</b> and black, yellow or grey.</mark>', lede: 1 },
+        { k: 'p', x: 'Blackflies belong to the family <b>Simuliidae</b> (12 genera), for example <b><i>Simulium damnosum</i></b>. <mark>Adults are small (about <b>1.5 mm</b>), stout, <b>hump-backed</b> and black, yellow or grey.</mark>', lede: 1 },
         { k: 'table', head: ['Part', 'Features'], rows: [
           { c: ['Head', 'Short, stout, cigar-shaped antennae of 8–9 segments; large eyes — <b>females dichoptic</b> (eyes apart), <b>males holoptic</b> (eyes meet); toothed, dagger-like maxillae and mandibles; 5-segmented palps hang down'] },
           { c: ['Thorax', 'The hump is a well-developed mesothorax with flat-lying hairs; short stout legs; wings short, clear, without scales or hairs, <b>crossed like closed scissors</b> at rest'] },
@@ -47,7 +47,7 @@ export const entomologyBlackflies: Hb1Lesson = {
       kicker: 'Bites and river blindness',
       blocks: [
         { k: 'p', x: 'Relentless, painful bites cause swelling, itching (pruritus) for days and allergic reactions; people cannot go outside, so work and leisure suffer. <b>Black fly fever</b> brings headache, nausea, swollen lymph nodes, aching joints and dermatitis. Animals can die of <b>toxaemia</b> from inhaling flies.', lede: 1 },
-        { k: 'p', x: '<mark><b>Onchocerciasis</b> — river blindness, Roble’s disease — is caused by the filarial worm <b>Onchocerca volvulus</b>, and <b>blackflies are its only vector</b>.</mark>' },
+        { k: 'p', x: '<mark><b>Onchocerciasis</b> — river blindness, Roble’s disease — is caused by the filarial worm <b><i>Onchocerca volvulus</i></b>, and <b>blackflies are its only vector</b>.</mark>' },
         { k: 'cards', items: [
           { title: 'In the fly', blocks: [{ k: 'p', x: 'Microfilariae taken in with blood go from the stomach to the <b>thoracic muscles</b>, moult twice, then move to the head and proboscis to reach a new host — in <b>6–13 days</b>.' }] },
           { title: 'In man', blocks: [{ k: 'p', x: 'Adult worms lie coiled in <b>subcutaneous nodules</b>, producing <b>700–1000 microfilariae a day</b>. Microfilariae sit in the peripheral tissues by day, where day-biting flies pick them up. Adults live <b>15 years</b> and produce microfilariae for 9; microfilariae live 2 years.' }] },
@@ -64,7 +64,7 @@ export const entomologyBlackflies: Hb1Lesson = {
           '<b>Personal protection against adults:</b> repellents such as <b>DEET</b>, long sleeves and trousers by day, face nets under wide-brimmed hats, <b>permethrin-treated</b> clothing, sprays round houses, and screens in good repair.',
           '<b>Larvae are the most vulnerable stage:</b> larvicides (organophosphates, organochlorines) and spraying vegetation.',
         ] },
-        { k: 'p', x: 'The <b>Onchocerciasis Control Programme (OCP)</b> sprayed larvicide <b>upstream</b> along 20,000 km of waterways — in Ghana the Pra, Pru, Offin, Bui and Volta — using <b>Abate</b> (an organophosphate) and <b>Bacillus thuringiensis</b>, with aerial larviciding in the north and centre, in 7–11 West African countries. Because adult worms live 15 years in man, it ran <b>20 years (1975–1995)</b>.', lede: 1 },
+        { k: 'p', x: 'The <b>Onchocerciasis Control Programme (OCP)</b> sprayed larvicide <b>upstream</b> along 20,000 km of waterways — in Ghana the Pra, Pru, Offin, Bui and Volta — using <b>Abate</b> (an organophosphate) and <b><i>Bacillus thuringiensis</i></b>, with aerial larviciding in the north and centre, in 7–11 West African countries. Because adult worms live 15 years in man, it ran <b>20 years (1975–1995)</b>.', lede: 1 },
         { k: 'p', x: '<mark>Since then over <b>100 million ivermectin</b> tablets have been given in Ghana (one tablet per person); over 30 million people are protected, 1.5 million have recovered and 2.5 million hectares are free for farming.</mark> The <b>African Programme for Onchocerciasis Control (APOC, 1995)</b> set up <b>community-directed treatment with ivermectin (CDTi)</b> in 20 African countries with 80% of the world’s disease. The aim is elimination, not just control: the disease harms health, social life and productivity, and keeps people poor.' },
       ],
     },
@@ -72,12 +72,12 @@ export const entomologyBlackflies: Hb1Lesson = {
   extras: {
     facts: [
       { h: 'Key points to remember', lines: [
-        'Simuliidae (Simulium damnosum): small, hump-backed; females dichoptic, males holoptic; wings crossed like scissors at rest.',
+        'Simuliidae (<i>Simulium damnosum</i>): small, hump-backed; females dichoptic, males holoptic; wings crossed like scissors at rest.',
         'Only females bite (pool feeders); males take nectar.',
         'Need swift, aerated streams. Eggs 150–800, communal sites; larvae filter-feed with cephalic fans, hook circlet, anal gills; pupa in slipper-shaped cocoon facing downstream.',
         'Adults bite by day, fly 60–200 km, live 2 weeks–3 months.',
-        'Onchocerca volvulus: only vector blackflies; 6–13 days in the fly; adults 15 years in man; 2nd cause of blindness; skin snip in saline.',
-        'OCP 1975–1995 (Abate, B. thuringiensis upstream); ivermectin; APOC (1995) CDTi in 20 countries.',
+        '<i>Onchocerca volvulus</i>: only vector blackflies; 6–13 days in the fly; adults 15 years in man; 2nd cause of blindness; skin snip in saline.',
+        'OCP 1975–1995 (Abate, <i>B. thuringiensis</i> upstream); ivermectin; APOC (1995) CDTi in 20 countries.',
       ] },
     ],
   },

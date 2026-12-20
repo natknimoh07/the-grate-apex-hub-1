@@ -112,7 +112,7 @@ export const behaviouralParadigms: Hb1Lesson = {
         { k: 'p', x: '<mark>For Maslow, the main cause of psychopathology is <b>failure to satisfy fundamental needs</b>; a lower level must be largely met before the next motivates.</mark>' },
         { k: 'cards', items: [
           { title: 'Rogers’ person-centred approach', blocks: [{ k: 'p', x: 'Centred on the <b>self-concept</b>. When the self-concept matches the <b>ideal self</b>, self-esteem is high; a big mismatch (incongruence) causes distress. People can solve their own problems given the right conditions: <b>empathy</b>, <b>unconditional positive regard</b> and <b>congruence (genuineness)</b>.' }] },
-          { title: 'Evaluation', blocks: [{ k: 'ul', items: ['A collection of diverse theories with shared principles, made by people optimistic about human potential, not one comprehensive theory (Wilson et al., 1996)', 'Hard to test empirically', 'Rogers’ core conditions are arguably what any good health worker does anyway'] }] },
+          { title: 'Evaluation', blocks: [{ k: 'ul', items: ['A collection of diverse theories with shared principles, made by people optimistic about human potential, not one comprehensive theory (Wilson <i>et al.</i>, 1996)', 'Hard to test empirically', 'Rogers’ core conditions are arguably what any good health worker does anyway'] }] },
         ] },
       ],
     },

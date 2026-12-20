@@ -113,7 +113,9 @@ export const algebraEquations: Hb1Lesson = {
         { k: 'term', name: 'Zero of P(x)', def: '<mark>a is a zero of P(x) (a root of P(x) = 0) if <b>P(a) = 0</b>; then <b>(x − a) is a factor</b>.</mark> If P(−a) = 0, then (x + a) is a factor. This is the <b>factor theorem</b>.' },
         { k: 'box', title: 'Strictly speaking: the remainder theorem', tone: 'gold', blocks: [{ k: 'p', x: 'Dividing P(x) by (x − a) leaves remainder <b>P(a)</b>; by (ax − b) it leaves <b>P(b/a)</b>. So 4x³ − 3x + 5 ÷ (2x − 3) leaves 4(27/8) − 9/2 + 5 = 14, without dividing. The factor theorem is the case remainder = 0.' }] },
         { k: 'p', x: '<b>Long division</b>: write dividend and divisor in <b>descending powers</b>, inserting <b>0</b> for every missing power, then divide the leading terms, multiply back, subtract and bring down, as in number long division.' },
-        { k: 'p', x: '<b>Synthetic division</b> by x − a: list the coefficients (zeros for missing powers); solve x − a = 0 for a; bring down the first coefficient; multiply by a and add to the next; repeat to the constant. The last number is the <b>remainder</b>; the others are the <b>quotient’s coefficients</b>, one degree lower. For a divisor like 2x − 3, use a = 3/2 and then <b>halve</b> the quotient.' },
+        { k: 'p', x: '<b>Synthetic division</b> by x − a:' },
+        { k: 'ul', items: ['List the coefficients (zeros for missing powers)', 'Solve x − a = 0 for a', 'Bring down the first coefficient', 'Multiply by a and add to the next', 'Repeat to the constant.'] },
+        { k: 'p', x: 'The last number is the <b>remainder</b>; the others are the <b>quotient’s coefficients</b>, one degree lower. For a divisor like 2x − 3, use a = 3/2 and then <b>halve</b> the quotient.' },
         { k: 'step', n: '7', title: 'The four divisions, worked', blocks: [{ k: 'ul', items: [
           '(4x³ − 3x + 5) ÷ (2x − 3) = <b>2x² + 3x + 3, remainder 14</b>.',
           '(9x³ + 6x² − 30) ÷ (3x − 4) = <b>3x² + 6x + 8, remainder 2</b>.',

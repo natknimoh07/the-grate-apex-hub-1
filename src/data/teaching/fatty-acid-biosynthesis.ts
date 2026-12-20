@@ -101,7 +101,7 @@ export const teaching: Teaching = {
     3: [
       'Each turn of the cycle follows the same pattern. After two carbons are added, the β-keto group is fully saturated by three activities working in order: the ketoreductase (KR), the dehydratase (DH) and the enoyl reductase (ER). The chain moves between these active sites while attached to the flexible phosphopantetheine arm of the acyl carrier protein, which swings it from one site to the next.',
       'When the chain reaches 16 carbons, the cycle stops. In animals, the synthase’s active site cannot accommodate a longer chain, and a final enzyme, the thioesterase (TE), now acts. It breaks the thioester bond holding the chain on the carrier by adding water, releasing free palmitate (a saturated 16-carbon fatty acid) and freeing the carrier for the next round of synthesis.',
-      'In bacteria such as E. coli, the chain is not released as free palmitate; instead, palmitoyl-ACP is passed directly into the synthesis of membrane lipids such as triglycerides and phospholipids.',
+      'In bacteria such as *E. coli*, the chain is not released as free palmitate; instead, palmitoyl-ACP is passed directly into the synthesis of membrane lipids such as triglycerides and phospholipids.',
     ],
     4: [
       'It is useful to be able to add up what is needed to make one molecule of palmitate. The chain is started by one acetyl group (from acetyl-CoA), which provides two carbons. The remaining fourteen carbons come from seven malonyl-CoA, two carbons each. So seven turns of the cycle are needed: the first worked example (acetyl to butyryl, four carbons), then six more turns to reach sixteen.',

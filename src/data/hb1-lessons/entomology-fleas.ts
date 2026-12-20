@@ -51,13 +51,14 @@ export const entomologyFleas: Hb1Lesson = {
       title: 'The jigger flea and tungiasis',
       kicker: 'Tunga penetrans',
       blocks: [
-        { k: 'p', x: '<mark><b>Tunga penetrans</b>, the jigger (chigger) flea, came from South America in the 17th century and is widespread in tropical Africa.</mark> It is very small (<b>under 1 mm</b>), with a compressed thorax, upturned rear and long serrated mouthparts, and <b>no genal or pronotal combs</b> and few bristles.', lede: 1 },
+        { k: 'p', x: '<mark><b><i>Tunga penetrans</i></b>, the jigger (chigger) flea, came from South America in the 17th century and is widespread in tropical Africa.</mark> It is very small (<b>under 1 mm</b>), with a compressed thorax, upturned rear and long serrated mouthparts, and <b>no genal or pronotal combs</b> and few bristles.', lede: 1 },
         { k: 'p', x: 'Males and newly emerged females feed like other fleas. After mating, the <b>female</b> — the infective stage — burrows <b>permanently</b> into soft skin, especially <b>between the toes and under the toenails</b>, leaving only the tip of her abdomen open to breathe, defecate and release eggs. The condition is <b>tungiasis</b>.' },
         { k: 'p', x: 'Her abdomen swells with eggs to the size of a <b>small pea (about 6 mm) in 8–10 days</b> — growth without a moult called <b>neosomy</b>, also seen in the sticktight hen flea and in ticks. Over 7–10 days she sheds <b>150–200 eggs</b>, which fall to the ground, and then dies in place.' },
         { k: 'h', x: 'Where jiggers live', l: 3 },
         { k: 'p', x: 'In sand <b>2–5 cm deep</b> — the surface is too hot for larvae and deeper sand has too little oxygen — on beaches, farms and stables, and in cracks, furniture and house walls. Reservoirs are <b>pigs and cattle</b> in rural areas and <b>dogs, cats and rats</b> in poor urban areas. Infestations drop in the <b>wet season</b>.' },
         { k: 'h', x: 'Effects and treatment', l: 3 },
-        { k: 'p', x: 'Irritation begins as the female grows: inflammation, itching, ulcers and secondary bacterial infection (Staphylococcus, Streptococcus). Lesions on the feet range from painless to extremely painful; heavy infestation gives clusters of nodules with a <b>honeycomb</b> look. <b>Tetanus</b> and <b>gangrene</b> can follow, even amputation of toes. <b>Treatment:</b> remove the jigger with sterile forceps or a needle, clean with alcohol, dress the wound antiseptically, and give antibiotics if needed.' },
+        { k: 'p', x: 'Irritation begins as the female grows: inflammation, itching, ulcers and secondary bacterial infection (<i>Staphylococcus</i>, <i>Streptococcus</i>). Lesions on the feet range from painless to extremely painful; heavy infestation gives clusters of nodules with a <b>honeycomb</b> look.' },
+        { k: 'p', x: '<b>Tetanus</b> and <b>gangrene</b> can follow, even amputation of toes. <b>Treatment:</b> remove the jigger with sterile forceps or a needle, clean with alcohol, dress the wound antiseptically, and give antibiotics if needed.' },
       ],
     },
     {
@@ -89,7 +90,7 @@ export const entomologyFleas: Hb1Lesson = {
       { h: 'Key points to remember', lines: [
         'Siphonaptera: wingless, laterally flattened, jumping blood-suckers; females need blood to lay eggs.',
         'Larvae legless, off the host, eat debris (3 instars, 10–21 days); pupa in silk cocoon 7–14 days, dormant for months; adults emerge on vibration or CO₂.',
-        'Tunga penetrans: <1 mm; mated female burrows between toes/under nails; swells to 6 mm (neosomy); 150–200 eggs; tetanus, gangrene.',
+        '<i>Tunga penetrans</i>: <1 mm; mated female burrows between toes/under nails; swells to 6 mm (neosomy); 150–200 eggs; tetanus, gangrene.',
         'Jiggers live 2–5 cm deep in sand; reservoirs pigs, cattle, dogs, cats, rats; fewer in the wet season.',
         'Rat flea: plague and murine typhus. Dog flea: dog tapeworm. Rabbit flea: myxomatosis.',
       ] },

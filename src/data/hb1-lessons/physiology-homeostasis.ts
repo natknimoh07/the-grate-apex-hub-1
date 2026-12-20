@@ -92,7 +92,9 @@ export const physiologyHomeostasis: Hb1Lesson = {
       blocks: [
         { k: 'p', x: '<mark>In <b>positive feedback</b>, a change in a controlled variable triggers a response that <b>amplifies the change</b>.</mark> It is <b>stimulatory</b>, moves the variable <b>further from the set point</b>, and brings about <b>disequilibrium</b>, so it is <b>not involved in homeostasis</b> itself. It is used to finish a process quickly, and at times it makes negative feedback more efficient.' },
         ostx('106-pregnancy-positive-feedback.jpg', 948, 914, 'Childbirth driven by positive feedback: stretching of the cervix releases oxytocin, which strengthens contractions.', 'Each turn of the loop makes the next stronger: the head stretches the cervix, nerve signals make the posterior pituitary release oxytocin, contractions push the head harder against the cervix. The loop only ends when the baby is born and the stretch stops.'),
-        { k: 'p', x: 'The lecture’s second example is the <b>milk let-down reflex</b>: suckling stimulates nerve endings in the nipple and areola; neural pathways carry the stimulus to the <b>hypothalamus</b>; the hypothalamus makes <b>oxytocin</b>, released by the <b>posterior pituitary</b>; oxytocin makes the mammary lobules contract, and milk flows. More suckling, more oxytocin, more milk.' },
+        { k: 'p', x: 'The lecture’s second example is the <b>milk let-down reflex</b>:' },
+        { k: 'ul', items: ['Suckling stimulates nerve endings in the nipple and areola', 'Neural pathways carry the stimulus to the <b>hypothalamus</b>', 'The hypothalamus makes <b>oxytocin</b>, released by the <b>posterior pituitary</b>', 'Oxytocin makes the mammary lobules contract, and milk flows.'] },
+        { k: 'p', x: 'More suckling, more oxytocin, more milk.' },
         { k: 'h', x: 'Feedforward control', l: 3 },
         { k: 'p', x: '<b>Feedforward control</b> is a response <b>in anticipation</b> of a change. The disturbance is suppressed before it can affect the system’s essential variables. It:' },
         { k: 'ul', items: [

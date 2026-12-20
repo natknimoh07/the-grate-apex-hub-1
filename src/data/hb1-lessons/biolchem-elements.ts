@@ -29,7 +29,7 @@ export const biolchemElements: Hb1Lesson = {
           { k: 'ul', items: ['2 He → <sup>8</sup>Be', 'He + Be → <sup>12</sup>C', 'He + C → <sup>16</sup>O'] },
           { k: 'p', x: 'The <b>largest atom fusion can make is iron (Fe)</b>. Heavier atoms form when Fe nuclei <b>capture neutrons</b> during the explosion of a star (supernova). Even-numbered elements come from mainstream fusion, odd ones from side-stream reactions.' },
         ] },
-        { k: 'step', n: '3', title: 'Artificial (laboratory) synthesis', blocks: [{ k: 'p', x: 'Elements beyond atomic number 92 (the <b>transuranium</b> elements) are made by firing high-energy particles from <b>cyclotrons</b> at target nuclei. <b>Seaborg et al. (1950)</b> made <b>californium</b> by firing helium nuclei (alpha particles) at <b>curium-242</b>.' }] },
+        { k: 'step', n: '3', title: 'Artificial (laboratory) synthesis', blocks: [{ k: 'p', x: 'Elements beyond atomic number 92 (the <b>transuranium</b> elements) are made by firing high-energy particles from <b>cyclotrons</b> at target nuclei. <b>Seaborg <i>et al.</i> (1950)</b> made <b>californium</b> by firing helium nuclei (alpha particles) at <b>curium-242</b>.' }] },
         { k: 'box', title: 'Oddo–Harkins rule', tone: 'recall', blocks: [{ k: 'p', x: 'Elements with <b>even atomic numbers are far more abundant</b> than their odd-numbered neighbours (the deck notes exceptions such as H and Be).' }] },
       ],
     },

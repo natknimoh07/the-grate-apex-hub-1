@@ -90,7 +90,8 @@ export const behaviouralPersonality: Hb1Lesson = {
           { c: ['<b>Carl Jung</b>', 'A <b>personal unconscious</b> and a <b>collective unconscious</b> shared by all humans, holding <b>archetypes</b>. We are driven by future goals too. The <b>persona</b> is the public “mask”.'] },
         ] },
         { k: 'h', x: 'Humanistic theory', l: 3 },
-        { k: 'p', x: 'Humanists stress personal growth and peak experiences: you are largely the product of your choices. <b>Abraham Maslow</b> proposed a <b>hierarchy of needs</b> leading to <b>self-actualisation</b>, the continuous search for fulfilment. <mark><b>Carl Rogers</b> put the <b>self-concept</b> at the centre: when it is positive we act positively; when it falls far short of the ideal self we are unhappy.</mark> <b>Conditions of worth</b> limit how we value ourselves; <b>unconditional positive regard</b>, genuineness and empathy help people grow.' },
+        { k: 'p', x: 'Humanists stress personal growth and peak experiences: you are largely the product of your choices. <b>Abraham Maslow</b> proposed a <b>hierarchy of needs</b> leading to <b>self-actualisation</b>, the continuous search for fulfilment.' },
+        { k: 'p', x: '<mark><b>Carl Rogers</b> put the <b>self-concept</b> at the centre: when it is positive we act positively; when it falls far short of the ideal self we are unhappy.</mark> <b>Conditions of worth</b> limit how we value ourselves; <b>unconditional positive regard</b>, genuineness and empathy help people grow.' },
       ],
     },
     {

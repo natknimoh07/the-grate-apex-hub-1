@@ -36,7 +36,8 @@ export const medgenProbability: Hb1Lesson = {
       title: 'The binomial theorem',
       kicker: 'Two outcomes, many trials',
       blocks: [
-        { k: 'p', x: '<mark>When each of several trials has two possible outcomes (boy or girl), <b>(a + b)ⁿ = 1</b>, where a and b are the two probabilities and n the number of trials.</mark> Expanding it gives every combination: (a + b)² = a² + 2ab + b²; (a + b)³ = a³ + 3a²b + 3ab² + b³; (a + b)⁴ = a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴; (a + b)⁵ = a⁵ + 5a⁴b + 10a³b² + 10a²b³ + 5ab⁴ + b⁵.' },
+        { k: 'p', x: '<mark>When each of several trials has two possible outcomes (boy or girl), <b>(a + b)ⁿ = 1</b>, where a and b are the two probabilities and n the number of trials.</mark> Expanding it gives every combination:' },
+        { k: 'ul', items: ['(a + b)² = a² + 2ab + b²', '(a + b)³ = a³ + 3a²b + 3ab² + b³', '(a + b)⁴ = a⁴ + 4a³b + 6a²b² + 4ab³ + b⁴', '(a + b)⁵ = a⁵ + 5a⁴b + 10a³b² + 10a²b³ + 5ab⁴ + b⁵.'] },
         { k: 'p', x: 'The coefficients come from <b>Pascal’s triangle</b>, in which every number except the 1s is the sum of the two above it: 1 · 1 1 · 1 2 1 · 1 3 3 1 · 1 4 6 4 1 · 1 5 10 10 5 1 · 1 6 15 20 15 6 1 · 1 7 21 35 35 21 7 1.' },
         { k: 'step', n: '1', title: 'Two boys and two girls in four children', blocks: [{ k: 'p', x: 'a = male = ½, b = female = ½; the term with a²b² in (a + b)⁴ is 6a²b² = 6 × (½)⁴ = 6/16 = <b>3/8</b>.' }] },
         { k: 'step', n: '2', title: 'The general formula', blocks: [{ k: 'p', x: 'p = <b>n! / (s! t!) × aˢ bᵗ</b>, where n = s + t (s times outcome a, t times outcome b). “!” is factorial: 5! = 5 × 4 × 3 × 2 × 1 = 120, and <b>0! = 1</b>.' }] },
@@ -75,7 +76,8 @@ export const medgenProbability: Hb1Lesson = {
           { c: ['Number inside a symbol', 'Several sibs of the same or unknown phenotype'] },
           { c: ['Arrow with p', 'The <b>proband</b>, the person who brought the family to attention (male or female)'] },
         ] },
-        { k: 'p', x: 'The lecture’s <b>albinism</b> pedigree shows a recessive trait: the affected father (I-1) has only unaffected children, so the trait “disappears” (his wife is probably homozygous normal — had she been a carrier, about half would be affected, though three children is too few to be sure). An unaffected son (II-3) has affected children, which a dominant trait could <i>not</i> do; with his wife (II-4) both carriers, about ¼ of their children should be affected, and 2 of 6 are — a small-family deviation. In later generations most unaffected people could be homozygous or heterozygous. Pedigrees give less certainty than designed crosses, but many pedigrees of the same trait give consistent conclusions.' },
+        { k: 'p', x: 'The lecture’s <b>albinism</b> pedigree shows a recessive trait: the affected father (I-1) has only unaffected children, so the trait “disappears” (his wife is probably homozygous normal — had she been a carrier, about half would be affected, though three children is too few to be sure). An unaffected son (II-3) has affected children, which a dominant trait could <i>not</i> do; with his wife (II-4) both carriers, about ¼ of their children should be affected, and 2 of 6 are — a small-family deviation.' },
+        { k: 'p', x: 'In later generations most unaffected people could be homozygous or heterozygous. Pedigrees give less certainty than designed crosses, but many pedigrees of the same trait give consistent conclusions.' },
       ],
     },
     {
@@ -83,7 +85,8 @@ export const medgenProbability: Hb1Lesson = {
       title: 'Mitochondria and their genome',
       kicker: 'Extranuclear inheritance',
       blocks: [
-        { k: 'p', x: '<mark>Mitochondria carry out <b>oxidative phosphorylation</b> (ATP made by electron transfer to oxygen), make acetyl-CoA, run the TCA cycle, β-oxidation and amino acid oxidation, and take part in <b>apoptosis</b>.</mark> A cell has about 100, more where energy needs are higher. Substrates become acetyl-CoA, oxidised in the TCA cycle to CO₂; the energy is caught as NADH and FADH₂, whose electrons pass along the electron transport chain while H⁺ is pumped into the intermembrane space (chemiosmotic theory). The chain: NADH dehydrogenase (<b>complex I</b>), succinate dehydrogenase (<b>II</b>), ubiquinone–cytochrome c oxidoreductase (<b>III</b>), cytochrome oxidase (<b>IV</b>). H⁺ flows back through the <b>F₀</b> pore of ATP synthase and its <b>F₁</b> part makes ATP from ADP + Pi.' },
+        { k: 'p', x: '<mark>Mitochondria carry out <b>oxidative phosphorylation</b> (ATP made by electron transfer to oxygen), make acetyl-CoA, run the TCA cycle, β-oxidation and amino acid oxidation, and take part in <b>apoptosis</b>.</mark> A cell has about 100, more where energy needs are higher.' },
+        { k: 'p', x: 'Substrates become acetyl-CoA, oxidised in the TCA cycle to CO₂; the energy is caught as NADH and FADH₂, whose electrons pass along the electron transport chain while H⁺ is pumped into the intermembrane space (chemiosmotic theory). The chain: NADH dehydrogenase (<b>complex I</b>), succinate dehydrogenase (<b>II</b>), ubiquinone–cytochrome c oxidoreductase (<b>III</b>), cytochrome oxidase (<b>IV</b>). H⁺ flows back through the <b>F₀</b> pore of ATP synthase and its <b>F₁</b> part makes ATP from ADP + Pi.' },
         { k: 'table', head: ['Human mitochondrial genome', 'Detail'], rows: [
           { c: ['Separate from the nucleus', 'Transcribed in the mitochondrial matrix; replicated by its own DNA polymerase (γ)'] },
           { c: ['Structure', 'Several copies per mitochondrion; <b>circular double-stranded DNA</b> (heavy and light strands) of <b>16,569 bp</b>; <b>no histones</b>'] },

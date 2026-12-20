@@ -143,7 +143,8 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
           { title: 'Appositional growth', blocks: [{ k: 'p', x: '“Surface growth”: chondrogenic cells of the perichondrium become chondroblasts and add new matrix on the outside.' }] },
           { title: 'Interstitial growth', blocks: [{ k: 'p', x: '“Internal growth”: chondrocytes in their lacunae divide and make matrix; only early in cartilage formation, in articular cartilage and in epiphyseal plates.' }] },
         ] },
-        { k: 'p', x: 'Cartilage stops growing in the <b>late teens</b>, so it regenerates poorly in adults (avascular, immobile chondrocytes, little proliferation); repair uses perichondral grafts, cell transplants, artificial matrices and growth factors. Hyaline cartilage is the most prone to ageing (osteoarthritis). Calcium phosphate may precipitate in the matrix: <b>calcification</b> is a normal stage of bone growth in a child but a sign of ageing in an adult, and <b>calcified cartilage is not bone</b>. Tumours: <b>chondroma</b> (benign), <b>chondrosarcoma</b> (malignant).' },
+        { k: 'p', x: 'Cartilage stops growing in the <b>late teens</b>, so it regenerates poorly in adults (avascular, immobile chondrocytes, little proliferation); repair uses perichondral grafts, cell transplants, artificial matrices and growth factors. Hyaline cartilage is the most prone to ageing (osteoarthritis).' },
+        { k: 'p', x: 'Calcium phosphate may precipitate in the matrix: <b>calcification</b> is a normal stage of bone growth in a child but a sign of ageing in an adult, and <b>calcified cartilage is not bone</b>. Tumours: <b>chondroma</b> (benign), <b>chondrosarcoma</b> (malignant).' },
       ],
     },
     {

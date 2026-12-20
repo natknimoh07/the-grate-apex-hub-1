@@ -45,7 +45,7 @@ export const biochemistryFructoseGalactose: Hb1Lesson = {
       title: 'Fructolysis',
       kicker: 'A fast lane past PFK',
       blocks: [
-        { k: 'p', x: '<mark><b>Fructolysis</b> is the metabolism of dietary fructose.</mark> Unlike glucose, which is used all over the body, fructose is metabolised <b>almost entirely in the liver</b>. Its products are directed to <b>liver glycogen</b> and <b>de novo lipogenesis</b> (fatty acids, triglycerides), even though it shares many intermediates with glycolysis.' },
+        { k: 'p', x: '<mark><b>Fructolysis</b> is the metabolism of dietary fructose.</mark> Unlike glucose, which is used all over the body, fructose is metabolised <b>almost entirely in the liver</b>. Its products are directed to <b>liver glycogen</b> and <b><i>de novo</i> lipogenesis</b> (fatty acids, triglycerides), even though it shares many intermediates with glycolysis.' },
         { k: 'step', n: '1', title: 'Fructokinase', blocks: [{ k: 'p', x: 'Fructose is phosphorylated to <b>fructose 1-phosphate</b> by <b>fructokinase</b> (found in liver, kidney and intestine), which traps it in the liver. Almost all fructose in the human liver goes this way. Hexokinase can make fructose 6-phosphate, but its affinity for fructose is low, so that route is minor.' }] },
         { k: 'step', n: '2', title: 'Aldolase B', blocks: [{ k: 'p', x: '<b>Fructose 1-phosphate aldolase (aldolase B)</b> splits fructose 1-phosphate into <b>dihydroxyacetone phosphate (DHAP)</b> and <b>glyceraldehyde</b>.' }] },
         { k: 'step', n: '3', title: 'Into the main pathways', blocks: [{ k: 'ul', items: [

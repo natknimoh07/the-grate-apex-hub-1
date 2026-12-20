@@ -21,7 +21,8 @@ export const biolchemLipids: Hb1Lesson = {
       title: 'Lipids and fatty acids',
       kicker: 'Insoluble in water, soluble in non-polar solvents',
       blocks: [
-        { k: 'p', x: '<mark><b>Lipids</b> are a varied group of compounds related to fatty acids, containing C, H, O and sometimes P, N, S, and defined by <b>low solubility in water</b> and <b>high solubility in non-polar solvents</b>.</mark> Their most crucial job is building <b>membranes</b>; others are <b>energy storage</b>, communication, insulation and protection. Largely hydrocarbon, they are <b>highly reduced</b> carbon and yield much energy when oxidised. They are <b>hydrophobic</b> (only non-polar groups) or <b>amphipathic</b> (polar and non-polar parts).' },
+        { k: 'p', x: '<mark><b>Lipids</b> are a varied group of compounds related to fatty acids, containing C, H, O and sometimes P, N, S, and defined by <b>low solubility in water</b> and <b>high solubility in non-polar solvents</b>.</mark>' },
+        { k: 'p', x: 'Their most crucial job is building <b>membranes</b>; others are <b>energy storage</b>, communication, insulation and protection. Largely hydrocarbon, they are <b>highly reduced</b> carbon and yield much energy when oxidised. They are <b>hydrophobic</b> (only non-polar groups) or <b>amphipathic</b> (polar and non-polar parts).' },
         { k: 'table', head: ['Class', 'What it is', 'Examples'], rows: [
           { c: ['<b>Simple</b>', 'Esters of fatty acids with alcohols', '<b>True fats</b> (with glycerol); <b>waxes</b> (with a long-chain monohydric alcohol)'] },
           { c: ['<b>Compound</b>', 'Esters with an <b>extra group</b>: phosphate, carbohydrate, sulphate or protein', 'Phospholipids, glycolipids, lipoproteins'] },
@@ -130,7 +131,8 @@ export const biolchemLipids: Hb1Lesson = {
           { c: ['<b>Oxidative</b>', '<b>O<sub>2</sub></b> attacks <b>double bonds</b> of unsaturated fats by free radicals, releasing volatile <b>aldehydes and ketones</b>', '<b>Exclude oxygen</b>, add <b>antioxidants</b>'] },
           { c: ['<b>Microbial</b>', 'Microbial <b>lipases</b> break down fat', '<b>Sterilisation</b>, antimicrobials'] },
         ] },
-        { k: 'p', x: '<mark>Rancidity gives bad odours and flavours (desirable in some cheeses; “warmed-over flavour” in processed meat).</mark> Reduce it with <b>antioxidants</b>: natural (<b>polyphenols/flavonoids, vitamin C, vitamin E</b>) or synthetic (<b>BHA, BHT</b>, propyl gallate, ethoxyquin); storage in a <b>cool, dark</b> place with little oxygen (heat and light speed oxidation); antimicrobials.' },
+        { k: 'p', x: '<mark>Rancidity gives bad odours and flavours (desirable in some cheeses; “warmed-over flavour” in processed meat).</mark> Reduce it with <b>antioxidants</b>:' },
+        { k: 'ul', items: ['Natural (<b>polyphenols/flavonoids, vitamin C, vitamin E</b>) or synthetic (<b>BHA, BHT</b>, propyl gallate, ethoxyquin)', 'Storage in a <b>cool, dark</b> place with little oxygen (heat and light speed oxidation)', 'Antimicrobials.'] },
         { k: 'table', head: ['Parameter', 'Definition', 'Tells you'], rows: [
           { c: ['<b>Acid number</b>', 'mg KOH to neutralise the free fatty acids in <b>1 g</b> of fat', 'Extent of <b>rancidity</b>'] },
           { c: ['<b>Iodine number</b>', 'g of iodine absorbed by <b>100 g</b> of fat (adds across double bonds)', 'Degree of <b>unsaturation</b>'] },

@@ -70,7 +70,9 @@ export const compappCharts: Hb1Lesson = {
           'If the cells Excel would use as category labels hold <b>numbers</b> (not text or dates), it treats them as another <b>data series</b> and numbers the categories 1, 2, 3… instead.',
         ] }] },
         { k: 'p', x: 'Changing a worksheet value <b>updates the chart</b> automatically. You only need to redefine the chart when its <b>data range grows or shrinks</b> (values added or removed) or when inserted or deleted rows and columns move the ranges. (A chart copied as a <b>picture</b> does not update.) An embedded chart or chart sheet is <b>saved with its workbook</b>.' },
-        { k: 'p', x: '<b>Printing</b>: size the chart through Page Setup (margins), or in print preview drag the margin lines; zoom with the magnifying glass; for a chart sheet the Chart tab offers <b>Use full page</b>. Print from the preview, or File → Print (<b>Ctrl + P</b>) as for a worksheet; select an embedded chart first to print only the chart.' },
+        { k: 'p', x: '<b>Printing</b>:' },
+        { k: 'ul', items: ['Size the chart through Page Setup (margins), or in print preview drag the margin lines', 'Zoom with the magnifying glass', 'For a chart sheet the Chart tab offers <b>Use full page</b>.'] },
+        { k: 'p', x: 'Print from the preview, or File → Print (<b>Ctrl + P</b>) as for a worksheet; select an embedded chart first to print only the chart.' },
       ],
     },
     {

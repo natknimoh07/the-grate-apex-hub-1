@@ -95,7 +95,9 @@ export const anatomyIntroduction: Hb1Lesson = {
           { k: 'p', x: 'The slide reads “Galen translates from Arabic into Latin”. Galen was a Greek physician of the <b>2nd century AD</b>, so he translated nothing in the Middle Ages: it was <b>his writings</b> that were translated from Arabic into Latin. Historians also usually date the famous permanent anatomical theatre in Padua to <b>1594</b> and the Salerno school to well before 1235 (the year is close to when dissection there was regulated). For the exam, give the slide’s dates.' },
         ] },
         { k: 'h', x: 'Cadavers, instruments and care', l: 3 },
-        { k: 'p', x: '<mark>The lecture lists three practical topics: <b>cadavers for dissection</b> (how they are procured, treated and stored), the <b>instruments and equipment</b> used in practicals, and <b>care</b> of specimens, instruments and microscopes.</mark> In general terms: bodies are donated or legally obtained, <b>embalmed</b> (usually with a formalin-based fixative that preserves the tissue and kills microbes) and kept cool and moist; the dissection kit is scalpel, forceps, scissors, probe and retractors; specimens are kept wet and covered, and microscopes are carried with two hands and cleaned with lens tissue only. Above all, the cadaver is a person who gave their body to your education and is treated with respect.' },
+        { k: 'p', x: '<mark>The lecture lists three practical topics: <b>cadavers for dissection</b> (how they are procured, treated and stored), the <b>instruments and equipment</b> used in practicals, and <b>care</b> of specimens, instruments and microscopes.</mark> In general terms:' },
+        { k: 'ul', items: ['Bodies are donated or legally obtained, <b>embalmed</b> (usually with a formalin-based fixative that preserves the tissue and kills microbes) and kept cool and moist', 'The dissection kit is scalpel, forceps, scissors, probe and retractors', 'Specimens are kept wet and covered, and microscopes are carried with two hands and cleaned with lens tissue only.'] },
+        { k: 'p', x: 'Above all, the cadaver is a person who gave their body to your education and is treated with respect.' },
       ],
     },
     {
@@ -180,7 +182,8 @@ export const anatomyIntroduction: Hb1Lesson = {
           { c: ['<b>-um</b>', 'a structure or region', 'epigastrium, hypogastrium'] },
         ] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: '<mark>The suffix printed as “snosiste” is <b>-stenosis</b> (narrowing), as its examples show; “Gastroma” is not a standard term (a stomach tumour is usually named by type, e.g. gastric carcinoma).</mark>' }] },
-        { k: 'p', x: '<b>Combining forms</b>: <b>arthr/o</b> joint (arthritis, arthroscopy, arthroplasty, arthrocentesis); <b>carcin/o</b> cancer (carcinoma, carcinogen); <b>cyst/o</b> fluid-filled sac or bladder (cystic, cystitis); <b>cyt/o</b> cell (cytology, cytonecrosis); <b>erythr/o</b> red (erythrocytosis, erythroderma); <b>thromb/o</b> clot (thrombosis, thrombocytopenia); <b>viscer/o</b> internal organ (visceral, visceromegaly).' },
+        { k: 'p', x: '<b>Combining forms</b>:' },
+        { k: 'ul', items: ['<b>Arthr/o</b> joint (arthritis, arthroscopy, arthroplasty, arthrocentesis)', '<b>Carcin/o</b> cancer (carcinoma, carcinogen)', '<b>Cyst/o</b> fluid-filled sac or bladder (cystic, cystitis)', '<b>Cyt/o</b> cell (cytology, cytonecrosis)', '<b>Erythr/o</b> red (erythrocytosis, erythroderma)', '<b>Thromb/o</b> clot (thrombosis, thrombocytopenia)', '<b>Viscer/o</b> internal organ (visceral, visceromegaly).'] },
         { k: 'table', head: ['Singular ending', 'Plural', 'Examples'], rows: [
           { c: ['-a', '-ae', 'vertebra → vertebrae; bursa → bursae'] },
           { c: ['-ix', '-ices', 'appendix → appendices'] },
@@ -230,7 +233,7 @@ export const anatomyIntroduction: Hb1Lesson = {
           { c: ['<b>Ipsilateral</b> / <b>Contralateral</b>', 'Same side / opposite side', 'The right kidney is ipsilateral to the liver and contralateral to the spleen'] },
         ] },
         ostx('108-directional-terms.jpg', 985, 1000, 'Paired directional terms applied to the body.', 'Proximal and distal belong to the limbs; superior and inferior to the trunk.'),
-        { k: 'box', title: 'The slides’ laterality example', tone: 'recall', blocks: [{ k: 'p', x: 'The slide pictures the <b>spleen</b>, the <b>left kidney</b> and the <b>right kidney</b>: the kidneys are <b>bilateral</b>, the spleen is <b>unilateral</b>; the spleen and the left kidney are <b>ipsilateral</b>; the spleen and the right kidney are <b>contralateral</b>.' }] },
+        { k: 'box', title: 'The slides’ laterality example', tone: 'recall', blocks: [{ k: 'p', x: 'The slide pictures the <b>spleen</b>, the <b>left kidney</b> and the <b>right kidney</b>:' }, { k: 'ul', items: ['The kidneys are <b>bilateral</b>, the spleen is <b>unilateral</b>', 'The spleen and the left kidney are <b>ipsilateral</b>', 'The spleen and the right kidney are <b>contralateral</b>.'] }] },
       ],
     },
     {
@@ -257,7 +260,7 @@ export const anatomyIntroduction: Hb1Lesson = {
         ] },
         ostx('911-body-movements-page1.jpg', 844, 1000, 'Flexion and extension, abduction and adduction, circumduction and rotation.', 'Flexion and extension are in the sagittal plane; abduction and adduction in the coronal plane.'),
         ostx('911-body-movements-page2.jpg', 926, 1000, 'Supination and pronation, dorsiflexion and plantar flexion, inversion and eversion, protraction and retraction, elevation and depression, and opposition.', 'In supination the radius and ulna lie parallel; in pronation the radius crosses over the ulna.'),
-        { k: 'box', title: 'The range-of-motion exercise', tone: 'recall', blocks: [{ k: 'p', x: 'The slide’s drill names the movement in each picture: hip abduction, adduction and flexion; knee extension; ankle plantarflexion and dorsiflexion; wrist extension, hyperextension and flexion; forearm supination and pronation; shoulder circumduction, elevation and rotation; jaw protraction. Practise by doing each one yourself.' }] },
+        { k: 'box', title: 'The range-of-motion exercise', tone: 'recall', blocks: [{ k: 'p', x: 'The slide’s drill names the movement in each picture:' }, { k: 'ul', items: ['Hip abduction, adduction and flexion', 'Knee extension', 'Ankle plantarflexion and dorsiflexion', 'Wrist extension, hyperextension and flexion', 'Forearm supination and pronation', 'Shoulder circumduction, elevation and rotation', 'Jaw protraction.'] }, { k: 'p', x: 'Practise by doing each one yourself.' }] },
       ],
     },
     {

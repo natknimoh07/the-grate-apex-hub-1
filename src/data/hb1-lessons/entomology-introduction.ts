@@ -51,8 +51,8 @@ export const entomologyIntroduction: Hb1Lesson = {
         { k: 'p', x: '<mark>An insect is a <b>vector</b> when it carries pathogens or parasites from one animal or person to another.</mark>' },
         { k: 'table', head: ['Transmission', 'What happens in the vector', 'Example'], rows: [
           { c: ['<b>Mechanical</b>', '<b>No</b> development or multiplication; transfer is accidental and the pathogen does not depend on that insect', 'Houseflies, cockroaches carrying enteric bacteria'] },
-          { c: ['<b>Cyclopropagative</b> (biological)', 'Cyclical <b>change and multiplication</b>', '<b>Plasmodium</b> in mosquitoes; trypanosomes in tsetse'] },
-          { c: ['<b>Cyclodevelopmental</b>', 'Cyclical change (development) but <b>no multiplication</b>', '<b>Filarial worms</b>: Onchocerca in blackflies'] },
+          { c: ['<b>Cyclopropagative</b> (biological)', 'Cyclical <b>change and multiplication</b>', '<b><i>Plasmodium</i></b> in mosquitoes; trypanosomes in tsetse'] },
+          { c: ['<b>Cyclodevelopmental</b>', 'Cyclical change (development) but <b>no multiplication</b>', '<b>Filarial worms</b>: <i>Onchocerca</i> in blackflies'] },
           { c: ['<b>Propagative</b>', '<b>Multiplication only</b>, no cyclical change', '<b>Plague</b> bacteria in fleas; <b>yellow fever</b> virus in mosquitoes'] },
         ] },
         { k: 'p', x: 'In obligate (cyclical) transmission the vector is essential to the pathogen’s life cycle; the agent travels mainly in the <b>haemolymph</b>; the vector rarely gets ill; the relationship lasts the vector’s life; vectors widen the pathogen’s range, bridge species and act as <b>reservoirs</b> through bad seasons. An <b>intermediate host</b> carries a pathogen for part of its life cycle but not to sexual maturity.' },
@@ -143,7 +143,7 @@ export const entomologyIntroduction: Hb1Lesson = {
           { c: ['<b>Integument</b>', 'Fine setae on ants, flies and cockroaches pick up bacteria and parasite eggs'] },
         ] },
         { k: 'cards', items: [
-          { title: 'Behavioural adaptations', blocks: [{ k: 'ul', items: ['<b>Synanthropy</b>: wild species living close to and benefiting from people (flies, cockroaches, bed bugs, fleas, ants).', '<b>Regurgitation</b>: houseflies (Musca) cannot eat solids without vomiting enzyme-rich saliva onto food; cockroaches can regurgitate <i>Vibrio cholerae</i>.', '<b>Defecation while feeding</b>: filth flies (breeding in dung, food waste, garbage: houseflies, bottle flies) and cockroaches.'] }] },
+          { title: 'Behavioural adaptations', blocks: [{ k: 'ul', items: ['<b>Synanthropy</b>: wild species living close to and benefiting from people (flies, cockroaches, bed bugs, fleas, ants).', '<b>Regurgitation</b>: houseflies (<i>Musca</i>) cannot eat solids without vomiting enzyme-rich saliva onto food; cockroaches can regurgitate <i>Vibrio cholerae</i>.', '<b>Defecation while feeding</b>: filth flies (breeding in dung, food waste, garbage: houseflies, bottle flies) and cockroaches.'] }] },
           { title: 'Physiological adaptations', blocks: [{ k: 'ul', items: ['<b>Exoenzymes</b> released outside the body to digest food.', '<b>Anticoagulants</b> in saliva keep blood liquid in the gut.', 'Hormonal control of growth, moulting and <b>diapause</b> (dormancy in bad seasons).'] }] },
         ] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
@@ -152,7 +152,7 @@ export const entomologyIntroduction: Hb1Lesson = {
           'Insects 6 legs, 3 parts, antennae, wings; arachnids 8 legs, 2 parts, none.',
           'Incomplete (egg, nymph, adult: lice, bugs, cockroaches) vs complete (egg, larva, pupa, adult: mosquitoes, flies, fleas).',
           'Open circulation (haemolymph, dorsal vessel); tracheae and spiracles; Malpighian tubules.',
-          'Solenophages (vessel feeders) vs telmophages (pool feeders); lice 10–20, fleas 50, Triatoma 2900 receptors.',
+          'Solenophages (vessel feeders) vs telmophages (pool feeders); lice 10–20, fleas 50, <i>Triatoma</i> 2900 receptors.',
         ] }] },
       ],
     },

@@ -42,7 +42,8 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
       title: 'Ovarian follicles',
       kicker: 'From primordial to Graafian',
       blocks: [
-        { k: 'p', x: 'Each follicle holds <b>one oocyte</b> and provides its microenvironment; its size shows how far the oocyte has developed. Oogonia multiply by mitosis in <b>fetal life</b>; the oocytes present at birth are arrested in the <b>first meiotic division</b>. <mark>Of the <b>600 000–800 000 primary oocytes</b> at birth most are lost by <b>atresia</b> (from as early as the fifth fetal month); a woman releases only about <b>400 mature ova</b>.</mark> The first ovulation usually comes a year or more after menarche; then normally <b>one</b> oocyte matures per cycle (more than one may give multiple zygotes, i.e. non-identical twins).' },
+        { k: 'p', x: 'Each follicle holds <b>one oocyte</b> and provides its microenvironment; its size shows how far the oocyte has developed. Oogonia multiply by mitosis in <b>fetal life</b>; the oocytes present at birth are arrested in the <b>first meiotic division</b>.' },
+        { k: 'p', x: '<mark>Of the <b>600 000–800 000 primary oocytes</b> at birth most are lost by <b>atresia</b> (from as early as the fifth fetal month); a woman releases only about <b>400 mature ova</b>.</mark> The first ovulation usually comes a year or more after menarche; then normally <b>one</b> oocyte matures per cycle (more than one may give multiple zygotes, i.e. non-identical twins).' },
         ostxBio('figure-43-03-06.jpg', 544, 594, 'Oogenesis: oogonium, primary oocyte arrested in meiosis I, secondary oocyte and polar bodies.', 'Meiosis I finishes just before ovulation; meiosis II only if a sperm enters.'),
         { k: 'table', head: ['Stage', 'Follicle cells', 'Other features'], rows: [
           { c: ['<b>Primordial</b>', '<b>One layer of squamous</b> cells', 'Earliest stage; appear in the <b>3rd fetal month</b>; just under the tunica albuginea; large oocyte with a big nucleus and prominent nucleolus'] },
@@ -52,7 +53,7 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
           { c: ['<b>Mature (Graafian)</b>', 'Granulosa lines a large antrum; the <b>cumulus oophorus</b> projects in, and its innermost cells round the oocyte form the <b>corona radiata</b>', 'Grows from 0.2 mm to <b>10 mm or more</b>; contains the <b>secondary oocyte</b>'] },
         ] },
         { k: 'cards', items: [
-          { title: 'Zona pellucida', blocks: [{ k: 'p', x: 'Glycoprotein coat between oocyte and follicle cells, of four proteins: <b>ZP3</b> binds the sperm and triggers the <b>acrosome reaction</b>; <b>ZP2</b> is the secondary sperm-binding protein; <b>ZP1</b> cross-links ZP2 and ZP3; <b>ZP4</b> function unknown. After fertilisation the ovum releases <b>ovastacin</b>, which cleaves ZP2 so no more sperm bind.' }] },
+          { title: 'Zona pellucida', blocks: [{ k: 'p', x: 'Glycoprotein coat between oocyte and follicle cells, of four proteins:' }, { k: 'ul', items: ['<b>ZP3</b> binds the sperm and triggers the <b>acrosome reaction</b>', '<b>ZP2</b> is the secondary sperm-binding protein', '<b>ZP1</b> cross-links ZP2 and ZP3', '<b>ZP4</b> function unknown.'] }, { k: 'p', x: 'After fertilisation the ovum releases <b>ovastacin</b>, which cleaves ZP2 so no more sperm bind.' }] },
           { title: 'Theca folliculi', blocks: [{ k: 'p', x: '<b>Theca interna</b>: highly vascular cuboidal secretory cells with many <b>LH receptors</b>; they make <b>androgens</b>, which granulosa cells turn into oestrogen. <b>Theca externa</b>: outer connective tissue with smooth muscle and collagen.' }] },
         ] },
         { k: 'box', title: 'Review answer', tone: 'recall', blocks: [{ k: 'p', x: 'True of secondary follicles: their continued maturation <b>requires FSH</b>. (They do contain liquor folliculi and a theca externa, have several granulosa layers, and hold a <b>primary</b> oocyte until just before ovulation.)' }] },
@@ -161,7 +162,7 @@ export const anatomyFemaleReproductive: Hb1Lesson = {
           { c: ['28-day cycle, LMP 11 May', 'Ovulation day 14 = <b>24 May</b>; fertile <b>21–27 May</b>; next period <b>8 June</b>'] },
           { c: ['30-day cycle, LMP 4 June', 'Follicular phase 16 days → ovulation day 16 = <b>19 June</b>; fertile <b>16–22 June</b>; next period <b>4 July</b>'] },
         ] },
-        { k: 'box', title: 'Check these slides', tone: 'red', blocks: [{ k: 'p', x: 'The slides’ worked answers slip in places: one gives cycle day 15 for LMP 29 May and today 4 June (it is <b>day 7</b>); the 28-day example puts ovulation on 24 <b>June</b> (it is 24 <b>May</b>, or 21 June in the following cycle); and the formula “NMP = LMP + cycle − 1” gives the <b>last day of the cycle</b>, not the first day of the next period. Use the rules above.' }] },
+        { k: 'box', title: 'Check these slides', tone: 'red', blocks: [{ k: 'p', x: 'The slides’ worked answers slip in places:' }, { k: 'ul', items: ['One gives cycle day 15 for LMP 29 May and today 4 June (it is <b>day 7</b>)', 'The 28-day example puts ovulation on 24 <b>June</b> (it is 24 <b>May</b>, or 21 June in the following cycle)', 'The formula “NMP = LMP + cycle − 1” gives the <b>last day of the cycle</b>, not the first day of the next period.'] }, { k: 'p', x: 'Use the rules above.' }] },
       ],
     },
     {

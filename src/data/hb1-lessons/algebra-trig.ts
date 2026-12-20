@@ -60,7 +60,7 @@ export const algebraTrig: Hb1Lesson = {
           { c: ['tan θ', '0', '1/√3', '1', '√3', 'Undefined (sin 90/cos 90 = 1/0)'] },
         ] },
         { k: 'p', x: '<mark><b>Complementary angles</b> (x + y = 90°): sin x = cos y and cos x = sin y, so sin 30° = cos 60° = ½ and sin 60° = cos 30° = √3/2.</mark> So sin 90° = 1, tan 45° = 1, cos 60° = ½ (trial).' },
-        { k: 'box', title: 'Strictly speaking: angles beyond 90° (the CAST rule)', tone: 'gold', blocks: [{ k: 'p', x: 'For any angle, measure from the positive x-axis. The ratio that is <b>positive</b> in each quadrant: 0–90° <b>All</b>; 90–180° <b>Sin</b>; 180–270° <b>Tan</b>; 270–360° <b>Cos</b>. The reference angle α gives the rest: sin(180° − α) = sin α; cos(180° − α) = −cos α; sin(180° + α) = −sin α; cos(360° − α) = cos α. So an equation like sin θ = k has <b>two</b> solutions in 0–360°: α and 180° − α (for k &gt; 0), or 180° + α and 360° − α (for k &lt; 0).' }] },
+        { k: 'box', title: 'Strictly speaking: angles beyond 90° (the CAST rule)', tone: 'gold', blocks: [{ k: 'p', x: 'For any angle, measure from the positive x-axis. The ratio that is <b>positive</b> in each quadrant: 0–90° <b>All</b>; 90–180° <b>Sin</b>; 180–270° <b>Tan</b>; 270–360° <b>Cos</b>. The reference angle α gives the rest:' }, { k: 'ul', items: ['Sin(180° − α) = sin α', 'Cos(180° − α) = −cos α', 'Sin(180° + α) = −sin α', 'Cos(360° − α) = cos α.'] }, { k: 'p', x: 'So an equation like sin θ = k has <b>two</b> solutions in 0–360°: α and 180° − α (for k &gt; 0), or 180° + α and 360° − α (for k &lt; 0).' }] },
       ],
     },
     {

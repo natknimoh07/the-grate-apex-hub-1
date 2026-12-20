@@ -91,7 +91,9 @@ export const commskillsPunctuation: Hb1Lesson = {
           'Between list items that contain commas (textbook): “Accra, Ghana<b>;</b> Lagos, Nigeria<b>;</b> and Lomé, Togo.”',
         ] },
         { k: 'box', title: 'No period, no semicolon', tone: 'formula', blocks: [{ k: 'p', x: 'Use a semicolon only where a full stop would also be correct. “Inasmuch as Joe has a fiery temper<b>;</b> we must be careful” is wrong (the first part is not independent: use a comma). A semicolon is not a mark of introduction (“Dear Sir;” ✗, use a colon or comma) or of summary (“Answering the phone, typing, filing<b>;</b> these were my duties” ✗, use a <b>dash</b>).' }] },
-        { k: 'p', x: 'Past-question pattern: “Obinim boarded the plane for Ho ___ the plane took off on time.” Two independent clauses with no conjunction: a <b>semicolon</b> (or a full stop) is the standard answer; a comma makes a comma splice; nothing makes a run-on. (One answer sheet marks the colon, which fits only if the second clause explains the first.)' },
+        { k: 'p', x: 'Past-question pattern:' },
+        { k: 'ul', items: ['“Obinim boarded the plane for Ho ___ the plane took off on time.” Two independent clauses with no conjunction: a <b>semicolon</b> (or a full stop) is the standard answer', 'A comma makes a comma splice', 'Nothing makes a run-on.'] },
+        { k: 'p', x: '(One answer sheet marks the colon, which fits only if the second clause explains the first.)' },
       ],
     },
     {

@@ -43,7 +43,9 @@ export const biolchemBonds: Hb1Lesson = {
         ] },
         { k: 'p', x: 'A <b>double bond</b> = 1 σ + 1 π; a <b>triple bond</b> = 1 σ + 2 π. Ethane has only σ bonds; ethene has a C=C (σ + π).' },
         { k: 'h', x: 'Dative (coordinate) covalent bond', l: 3 },
-        { k: 'p', x: 'Both shared electrons come from <b>one</b> atom (a <b>lone pair</b> donor) into an empty orbital of the acceptor: NH<sub>3</sub> + H<sup>+</sup> → <b>NH<sub>4</sub><sup>+</sup></b>; H<sub>2</sub>O + H<sup>+</sup> → <b>H<sub>3</sub>O<sup>+</sup></b>; NH<sub>3</sub> + BF<sub>3</sub> → H<sub>3</sub>N→BF<sub>3</sub> (N donates, B accepts). In <b>haemoglobin</b>, the Fe<sup>2+</sup> of haem is held by dative bonds from the nitrogens of the pyrrole rings.' },
+        { k: 'p', x: 'Both shared electrons come from <b>one</b> atom (a <b>lone pair</b> donor) into an empty orbital of the acceptor:' },
+        { k: 'ul', items: ['NH<sub>3</sub> + H<sup>+</sup> → <b>NH<sub>4</sub><sup>+</sup></b>', 'H<sub>2</sub>O + H<sup>+</sup> → <b>H<sub>3</sub>O<sup>+</sup></b>', 'NH<sub>3</sub> + BF<sub>3</sub> → H<sub>3</sub>N→BF<sub>3</sub> (N donates, B accepts).'] },
+        { k: 'p', x: 'In <b>haemoglobin</b>, the Fe<sup>2+</sup> of haem is held by dative bonds from the nitrogens of the pyrrole rings.' },
       ],
     },
     {

@@ -28,7 +28,7 @@ export const entomologyMosquitoes: Hb1Lesson = {
           { c: ['<b>Cyclorrhapha</b>', '<b>Aristate</b> (with a bristle)', 'Houseflies, tsetse, blowflies'] },
         ] },
         { k: 'p', x: '<mark>The suborders are separated by the <b>antennae and maxillary palps</b> and by how the adult <b>leaves the pupa</b>: through a <b>longitudinal split</b> or through a <b>circular lid</b> (Cyclorrhapha, “circular seam”).</mark>' },
-        { k: 'p', x: 'Mosquitoes are the family <b>Culicidae</b>, with three subfamilies: <b>Toxorhynchitinae</b> (large, non-biting; their larvae eat other larvae), <b>Anophelinae</b> (Anopheles) and <b>Culicinae</b> (Culex, Aedes, Mansonia, Haemagogus, Sabethes); <b>37 genera</b> in all.' },
+        { k: 'p', x: 'Mosquitoes are the family <b>Culicidae</b>, with three subfamilies: <b>Toxorhynchitinae</b> (large, non-biting; their larvae eat other larvae), <b>Anophelinae</b> (<i>Anopheles</i>) and <b>Culicinae</b> (<i>Culex</i>, <i>Aedes</i>, <i>Mansonia</i>, Haemagogus, Sabethes); <b>37 genera</b> in all.' },
       ],
     },
     {
@@ -100,7 +100,7 @@ export const entomologyMosquitoes: Hb1Lesson = {
         { k: 'table', head: ['Level', 'Measures'], rows: [
           { c: ['<b>Personal</b>', '<b>Repellents</b> (where, when and how to use), protective clothing, insecticide vaporisers, <b>mosquito nets</b> (ITNs, <b>LLINs</b>), insecticide-treated fabrics, insect-proof housing'] },
           { c: ['<b>Community</b>', 'Improved house design; diverting mosquitoes to animals (<b>zooprophylaxis</b>); <b>space spraying</b> and <b>indoor residual spraying</b> (the gold standard); preventing breeding (source reduction, larvicides, habitat change, impoundment)'] },
-          { c: ['<b>Immature stages</b>', '<b>Biological</b>: predators (larvivorous fish), pathogens (<b>Bacillus thuringiensis</b>, a microbial insecticide). <b>Genetic</b>: altering the genes. <b>Physical</b>: habitat change. <b>Chemical</b>: contact poisons, fumigants, spraying oils, juvenile and moulting hormones'] },
+          { c: ['<b>Immature stages</b>', '<b>Biological</b>: predators (larvivorous fish), pathogens (<b><i>Bacillus thuringiensis</i></b>, a microbial insecticide). <b>Genetic</b>: altering the genes. <b>Physical</b>: habitat change. <b>Chemical</b>: contact poisons, fumigants, spraying oils, juvenile and moulting hormones'] },
         ] },
         { k: 'p', x: '<mark>Malaria control rests on four pillars: <b>individual protection</b>, <b>vector control</b>, <b>social participation</b> and <b>anti-plasmodial measures</b> (diagnosis and drugs).</mark>' },
         { k: 'p', x: '<b>WHOPES</b> (the WHO Pesticide Evaluation Scheme) recommends four classes for adult control by <b>IRS</b> and <b>ITNs</b>. Overuse in farming and public health has caused <b>insecticide resistance</b>, and new insecticides are slow and expensive to develop.' },
@@ -125,7 +125,7 @@ export const entomologyMosquitoes: Hb1Lesson = {
           'Culicidae: Toxorhynchitinae, Anophelinae, Culicinae.',
           'Proboscis: labium (sheath), labrum, maxillae, mandibles, hypopharynx (saliva).',
           'Gonotrophic cycle: unfed → blood-fed (red) → half-gravid → gravid (white).',
-          'An. gambiae: anthropophagic, endophagic, endophilic. Ae. aegypti: exophagic, exophilic, day-biting.',
+          'An. gambiae: anthropophagic, endophagic, endophilic. <i>Ae. aegypti</i>: exophagic, exophilic, day-biting.',
           'Four classes: pyrethroids (LLINs), organochlorines (DDT, 6–12 months), organophosphates (Abate), carbamates (bendiocarb).',
         ] }] },
       ],

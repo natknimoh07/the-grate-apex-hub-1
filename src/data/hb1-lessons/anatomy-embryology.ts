@@ -74,7 +74,8 @@ export const anatomyEmbryology: Hb1Lesson = {
           { c: ['Blastocyst', 'About <b>4–5 days</b>, in the uterine cavity'] },
         ] },
         ostx('2903-preembryonic-cleavages-02.jpg', 1000, 877, 'Cleavage: zygote, 2-, 4- and 8-cell stages, morula and blastocyst.', 'Cells get smaller with each division; the total size does not change.'),
-        { k: 'p', x: 'After the third cleavage, blastomeres flatten against each other and are sealed by tight junctions: <b>compaction</b>, which separates <b>inner</b> from <b>outer</b> cells. In the morula the <b>inner cell mass (embryoblast)</b> will form the embryo proper and the <b>outer cell mass</b> forms the <b>trophoblast</b>, the future placenta. Fluid then seeps in to form a cavity, the <b>blastocoel</b>: the embryo is now a <b>blastocyst</b>, with the inner cell mass at the <b>embryonic pole</b>. Initial attachment to the uterine epithelium uses <b>L-selectin</b> on the trophoblast.' },
+        { k: 'p', x: 'After the third cleavage, blastomeres flatten against each other and are sealed by tight junctions: <b>compaction</b>, which separates <b>inner</b> from <b>outer</b> cells. In the morula the <b>inner cell mass (embryoblast)</b> will form the embryo proper and the <b>outer cell mass</b> forms the <b>trophoblast</b>, the future placenta.' },
+        { k: 'p', x: 'Fluid then seeps in to form a cavity, the <b>blastocoel</b>: the embryo is now a <b>blastocyst</b>, with the inner cell mass at the <b>embryonic pole</b>. Initial attachment to the uterine epithelium uses <b>L-selectin</b> on the trophoblast.' },
         { k: 'h', x: 'Twins', l: 3 },
         { k: 'table', head: ['', 'Monozygotic (identical)', 'Dizygotic (fraternal)'], rows: [
           { c: ['Origin', '<b>One</b> oocyte, one sperm; the embryo splits', '<b>Two</b> oocytes, two sperm'] },
@@ -153,7 +154,8 @@ export const anatomyEmbryology: Hb1Lesson = {
       title: 'Neurulation and neural tube defects',
       kicker: 'Days 18 to 28',
       blocks: [
-        { k: 'p', x: '<mark>The <b>notochord induces</b> the overlying ectoderm to become <b>neuroectoderm</b>, the <b>neural plate</b>, by <b>day 18</b>.</mark> Its edges rise as <b>neural folds</b> around a <b>neural groove</b>, then fuse in the midline, starting in the <b>cervical region (about the 5th somite)</b> and zipping both ways, to form the <b>neural tube</b>. The <b>anterior neuropore closes on day 25</b> and the <b>posterior neuropore on day 28</b>. Cells at the crests of the folds, the <b>neural crest</b>, break away to lie in two clusters beside the tube.' },
+        { k: 'p', x: '<mark>The <b>notochord induces</b> the overlying ectoderm to become <b>neuroectoderm</b>, the <b>neural plate</b>, by <b>day 18</b>.</mark> Its edges rise as <b>neural folds</b> around a <b>neural groove</b>, then fuse in the midline, starting in the <b>cervical region (about the 5th somite)</b> and zipping both ways, to form the <b>neural tube</b>.' },
+        { k: 'p', x: 'The <b>anterior neuropore closes on day 25</b> and the <b>posterior neuropore on day 28</b>. Cells at the crests of the folds, the <b>neural crest</b>, break away to lie in two clusters beside the tube.' },
         ostx('2912-neurulation-02.jpg', 866, 1000, 'Neurulation: neural plate, neural folds and groove, neural tube and neural crest cells.', 'Failure to close at either end gives the neural tube defects.'),
         { k: 'p', x: 'The wide <b>cranial</b> part of the tube becomes the <b>brain</b>, the narrow <b>caudal</b> part the <b>spinal cord</b>; its lumen becomes the <b>ventricles</b> and the <b>central canal</b>. Body folding then turns the flat disc into a tube-within-a-tube.' },
         ostx('2913-embryonic-folding.jpg', 1000, 916, 'Embryonic folding converts the flat disc into a cylindrical body with the gut inside.', 'Folding happens in week 4, after neurulation starts.'),
@@ -172,7 +174,8 @@ export const anatomyEmbryology: Hb1Lesson = {
       title: 'The placenta and fetal membranes',
       kicker: 'Chorion, decidua, amnion, yolk sac and cord',
       blocks: [
-        { k: 'p', x: 'The <b>fetal membranes</b> (chorion, amnion, yolk sac, allantois, umbilical cord) come from the zygote but form no part of the embryo. <b>Villi</b> develop in three stages: <b>primary</b> (cytotrophoblast core in syncytium, end of week 2), <b>secondary</b> (mesoderm core) and <b>tertiary</b> (blood vessels in the core, end of week 3). <mark>The villous vessels join the embryo’s circulation, so when the heart starts beating in <b>week 4</b> the placenta is ready.</mark> A <b>cytotrophoblastic shell</b> anchors the sac; <b>stem (anchoring)</b> villi reach the decidua; <b>free (terminal)</b> villi branch from them and do the exchange.' },
+        { k: 'p', x: 'The <b>fetal membranes</b> (chorion, amnion, yolk sac, allantois, umbilical cord) come from the zygote but form no part of the embryo. <b>Villi</b> develop in three stages: <b>primary</b> (cytotrophoblast core in syncytium, end of week 2), <b>secondary</b> (mesoderm core) and <b>tertiary</b> (blood vessels in the core, end of week 3).' },
+        { k: 'p', x: '<mark>The villous vessels join the embryo’s circulation, so when the heart starts beating in <b>week 4</b> the placenta is ready.</mark> A <b>cytotrophoblastic shell</b> anchors the sac; <b>stem (anchoring)</b> villi reach the decidua; <b>free (terminal)</b> villi branch from them and do the exchange.' },
         { k: 'table', head: ['Decidua', 'Position'], rows: [
           { c: ['<b>Decidua basalis</b>', 'Under the embryo, where the <b>chorion frondosum</b> attaches: the <b>maternal part</b> of the placenta'] },
           { c: ['<b>Decidua capsularis</b>', 'Over the embryo, facing the cavity; its villi regress (<b>chorion laeve</b>, smooth chorion)'] },

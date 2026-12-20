@@ -22,7 +22,8 @@ export const behaviouralOverview: Hb1Lesson = {
       title: 'What psychology is (and is not)',
       kicker: 'The scientific study of behaviour and mental processes',
       blocks: [
-        { k: 'p', x: 'The course goal is to appreciate the basic tenets of psychology and the research methods it uses. Start by clearing away four <b>misconceptions</b>: psychologists <b>cannot read minds</b>; psychology is <b>not just common sense</b> (it tests ideas with evidence); <b>not all psychologists are therapists</b>; and psychology is <b>not psychiatry</b> (psychiatrists are medical doctors who can prescribe; most psychologists are <i>not</i>).' },
+        { k: 'p', x: 'The course goal is to appreciate the basic tenets of psychology and the research methods it uses. Start by clearing away four <b>misconceptions</b>:' },
+        { k: 'ul', items: ['Psychologists <b>cannot read minds</b>', 'Psychology is <b>not just common sense</b> (it tests ideas with evidence)', '<b>Not all psychologists are therapists</b>', 'Psychology is <b>not psychiatry</b> (psychiatrists are medical doctors who can prescribe; most psychologists are <i>not</i>).'] },
         { k: 'term', name: 'Psychology', def: 'From the Greek <i>psyche</i> (soul, spirit, mind) and <i>logos</i> (word, study). <mark>From about 1900 to 1920 it was defined as the study of behaviour; today it is the <b>scientific study of behaviour and mental processes</b> (Kalat, 2011).</mark>' },
         { k: 'p', x: 'Its topics include sensation and perception, learning and memory, hunger and thirst, sleep, attention, child development and mental disorders.' },
         { k: 'h', x: 'Three philosophical issues', l: 3 },

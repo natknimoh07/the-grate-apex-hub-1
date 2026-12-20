@@ -22,7 +22,7 @@ export const entomologyTsetseMidges: Hb1Lesson = {
       title: 'The tsetse fly',
       kicker: 'Genus Glossina, tropical Africa only',
       blocks: [
-        { k: 'p', x: 'Tsetse flies (<b>Glossina</b>, family Glossinidae, suborder Cyclorrhapha) live only in <b>tropical Africa</b> and transmit <b>African trypanosomiasis</b> of humans (sleeping sickness, fatal untreated, south of the Sahara; the lesson’s figure is 20 000–25 000 deaths a year, now far fewer thanks to control) and of animals (<b>nagana</b>). <mark>Unusually, <b>both sexes</b> suck blood, so every fly is a potential vector.</mark>' },
+        { k: 'p', x: 'Tsetse flies (<b><i>Glossina</i></b>, family Glossinidae, suborder Cyclorrhapha) live only in <b>tropical Africa</b> and transmit <b>African trypanosomiasis</b> of humans (sleeping sickness, fatal untreated, south of the Sahara; the lesson’s figure is 20 000–25 000 deaths a year, now far fewer thanks to control) and of animals (<b>nagana</b>). <mark>Unusually, <b>both sexes</b> suck blood, so every fly is a potential vector.</mark>' },
         { k: 'table', head: ['Feature', 'Tsetse'], rows: [
           { c: ['Size', 'Robust, <b>6–15 mm</b>'] },
           { c: ['Proboscis', '<b>Forward-pointing</b>'] },
@@ -30,9 +30,9 @@ export const entomologyTsetseMidges: Hb1Lesson = {
           { c: ['Species', 'About <b>30</b>; only <b>9</b> (palpalis and morsitans groups) carry sleeping sickness'] },
         ] },
         { k: 'table', head: ['Subgenus (group)', 'Habitat'], rows: [
-          { c: ['<b>Austenia</b> (G. fusca group)', '<b>Forest</b>; not a sleeping sickness vector'] },
-          { c: ['<b>Nemorhina</b> (G. palpalis group)', '<b>Riverine</b> and lakeside; gambiense disease'] },
-          { c: ['<b>Glossina</b> (G. morsitans group)', '<b>Savannah</b>; rhodesiense disease and nagana'] },
+          { c: ['<b>Austenia</b> (<i>G. fusca</i> group)', '<b>Forest</b>; not a sleeping sickness vector'] },
+          { c: ['<b>Nemorhina</b> (<i>G. palpalis</i> group)', '<b>Riverine</b> and lakeside; gambiense disease'] },
+          { c: ['<b><i>Glossina</i></b> (<i>G. morsitans</i> group)', '<b>Savannah</b>; rhodesiense disease and nagana'] },
         ] },
         { k: 'h', x: 'Adenotrophic viviparity', l: 3 },
         { k: 'step', n: '1', title: 'One mating', blocks: [{ k: 'p', x: 'The female mates once and stays fertile for life.' }] },
@@ -48,10 +48,10 @@ export const entomologyTsetseMidges: Hb1Lesson = {
       kicker: 'Sleeping sickness and nagana',
       blocks: [
         { k: 'table', head: ['Disease', 'Parasites'], rows: [
-          { c: ['<b>Human (sleeping sickness)</b>', '<b>Trypanosoma brucei gambiense</b> (West and Central Africa, chronic) and <b>T. b. rhodesiense</b> (East Africa, acute; reservoirs cattle and wild ungulates)'] },
-          { c: ['<b>Animal (nagana)</b>', '<b>T. congolense</b> (the commonest in cattle and small ruminants), T. vivax, <b>T. b. brucei</b> (does not infect humans), <b>T. simiae</b> (virulent in pigs)'] },
+          { c: ['<b>Human (sleeping sickness)</b>', '<b><i>Trypanosoma brucei</i> gambiense</b> (West and Central Africa, chronic) and <b>T. b. rhodesiense</b> (East Africa, acute; reservoirs cattle and wild ungulates)'] },
+          { c: ['<b>Animal (nagana)</b>', '<b><i>T. congolense</i></b> (the commonest in cattle and small ruminants), <i>T. vivax</i>, <b>T. b. brucei</b> (does not infect humans), <b><i>T. simiae</i></b> (virulent in pigs)'] },
         ] },
-        ostxBio('figure-23-03-03.jpg', 800, 599, 'The life cycle of Trypanosoma brucei in the tsetse fly and in humans.', 'It multiplies in both hosts: cyclopropagative transmission.'),
+        ostxBio('figure-23-03-03.jpg', 800, 599, 'The life cycle of <i>Trypanosoma brucei</i> in the tsetse fly and in humans.', 'It multiplies in both hosts: cyclopropagative transmission.'),
         { k: 'ul', items: [
           'The fly injects <b>metacyclic trypomastigotes</b> (infective); they become bloodstream trypomastigotes and multiply by <b>binary fission</b> in blood, lymph and CSF.',
           '<mark>A fly ingests them; in its <b>midgut</b> they become <b>procyclic</b> forms and multiply, then <b>epimastigotes</b>, which multiply in the <b>salivary glands</b> and turn into metacyclic forms.</mark>',
@@ -68,7 +68,7 @@ export const entomologyTsetseMidges: Hb1Lesson = {
       title: 'Biting midges (Culicoides)',
       kicker: 'The “no-see-ums”',
       blocks: [
-        { k: 'p', x: '<mark>Order Diptera → suborder Nematocera → family <b>Ceratopogonidae</b>; genera <b>Culicoides</b>, Leptoconops, Lasiohelea (e.g. <i>C. milnei</i>, <i>C. grahamii</i>).</mark> The <b>smallest man-biting insects</b> (1.5–3 mm), they bite campers, fishermen, hunters, gardeners, pets, livestock and wildlife.' },
+        { k: 'p', x: '<mark>Order Diptera → suborder Nematocera → family <b>Ceratopogonidae</b>; genera <b><i>Culicoides</i></b>, Leptoconops, Lasiohelea (e.g. <i>C. milnei</i>, <i>C. grahamii</i>).</mark> The <b>smallest man-biting insects</b> (1.5–3 mm), they bite campers, fishermen, hunters, gardeners, pets, livestock and wildlife.' },
         { k: 'table', head: ['Part', 'Features'], rows: [
           { c: ['Head', 'Small, with bead-like many-segmented (15) antennae, plumose or pilose; prominent eyes; inconspicuous <b>dagger-like</b> mouthparts like a blackfly'] },
           { c: ['Thorax', '<b>Humeral pits</b>; short legs; short broad wings with <b>dark and white patches</b>, <b>crossed</b> over the back at rest'] },
@@ -85,11 +85,11 @@ export const entomologyTsetseMidges: Hb1Lesson = {
           { title: 'Control', blocks: [{ k: 'ul', items: ['Breeding sites (fresh and salt marshes, wet coasts) are diffuse: reducing them is laborious and often impractical; draining or filling land.', 'Organochlorines (dieldrin, DDT) on breeding sites.', 'Personal protection: repellents, <b>fine-mesh screens</b>.', 'Traps and treated targets baited with CO<sub>2</sub>.'] }] },
         ] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
-          'Glossina: both sexes bite; hatchet cell; scissor-folded wings; fusca (forest), palpalis (river), morsitans (savannah).',
+          '<i>Glossina</i>: both sexes bite; hatchet cell; scissor-folded wings; fusca (forest), palpalis (river), morsitans (savannah).',
           'Adenotrophic viviparity: one larva every 9 days; pupa 30 days.',
-          'T. b. gambiense / rhodesiense (man); T. congolense, vivax, brucei, simiae (animals).',
+          'T. b. gambiense / rhodesiense (man); <i>T. congolense</i>, vivax, brucei, simiae (animals).',
           'Early lymph nodes → late sleep, coma. Control: traps, targets, cattle, SIT.',
-          'Culicoides (Ceratopogonidae): 1.5–3 mm, humeral pits, spotted wings; eel-like larvae; Mansonella perstans and streptocerca.',
+          '<i>Culicoides</i> (Ceratopogonidae): 1.5–3 mm, humeral pits, spotted wings; eel-like larvae; <i>Mansonella perstans</i> and streptocerca.',
         ] }] },
       ],
     },

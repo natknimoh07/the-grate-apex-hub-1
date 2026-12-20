@@ -41,7 +41,8 @@ export const biochemistryPracCarbohydrates: Hb1Lesson = {
       title: 'Reducing and non-reducing sugars',
       kicker: 'Is the anomeric carbon free?',
       blocks: [
-        { k: 'p', x: 'If the oxygen on a sugar’s <b>anomeric carbon</b> (the former carbonyl carbon) is <b>not attached</b> to another structure, the ring can open to a free aldehyde or ketone that donates electrons: the sugar is a <b>reducing sugar</b>. <b>All monosaccharides</b> are reducing. <mark><b>Lactose</b> and <b>maltose</b> keep one free anomeric carbon and are reducing; in <b>sucrose</b> both anomeric carbons are tied up in the bond, so it is <b>non-reducing</b> and does <i>not</i> react with Benedict’s solution.</mark> Polysaccharides such as <b>starch</b> are effectively non-reducing.' },
+        { k: 'p', x: 'If the oxygen on a sugar’s <b>anomeric carbon</b> (the former carbonyl carbon) is <b>not attached</b> to another structure, the ring can open to a free aldehyde or ketone that donates electrons: the sugar is a <b>reducing sugar</b>. <b>All monosaccharides</b> are reducing.' },
+        { k: 'p', x: '<mark><b>Lactose</b> and <b>maltose</b> keep one free anomeric carbon and are reducing; in <b>sucrose</b> both anomeric carbons are tied up in the bond, so it is <b>non-reducing</b> and does <i>not</i> react with Benedict’s solution.</mark> Polysaccharides such as <b>starch</b> are effectively non-reducing.' },
         { k: 'box', title: 'Clinical significance', tone: 'life', blocks: [{ k: 'ul', items: [
           '<b>Diabetes mellitus</b>: blood glucose concentration.',
           '<b>Seizures</b>: blood glucose is checked for hyper- or hypoglycaemia.',
@@ -66,7 +67,9 @@ export const biochemistryPracCarbohydrates: Hb1Lesson = {
         ] },
         { k: 'step', n: '3', title: 'Barfoed’s test: monosaccharide or disaccharide?', blocks: [
           { k: 'p', x: '<b>Principle</b>: also a copper reduction, but in <b>acid</b> (cupric acetate and sodium acetate in weak acetic acid), where sugars reduce copper less vigorously. <b>Monosaccharides</b> reduce Cu<sup>2+</sup> on boiling within a few minutes; <b>disaccharides do not</b>. Prolonged boiling may hydrolyse a disaccharide and give a slight positive.' },
-          { k: 'p', x: '<b>Method</b>: add 1 mL Barfoed’s reagent, mix and put all tubes in boiling water; note the minutes until a <b>red Cu<sub>2</sub>O precipitate</b> appears, removing each positive tube; after 10 minutes remove the rest, let them stand and look for any precipitate. Record in a table.' },
+          { k: 'p', x: '<b>Method</b>:' },
+          { k: 'ul', items: ['Add 1 mL Barfoed’s reagent, mix and put all tubes in boiling water', 'Note the minutes until a <b>red Cu<sub>2</sub>O precipitate</b> appears, removing each positive tube', 'After 10 minutes remove the rest, let them stand and look for any precipitate.'] },
+          { k: 'p', x: 'Record in a table.' },
         ] },
         { k: 'step', n: '4', title: 'Seliwanoff’s test: ketose or aldose?', blocks: [
           { k: 'p', x: '<b>Principle</b>: <b>ketoses form furfurals faster than aldoses</b> in hot acid; the furfural reacts with resorcinol in the reagent. The <b>rate</b> of colour formation distinguishes <b>fructose</b> from <b>glucose</b>.' },
