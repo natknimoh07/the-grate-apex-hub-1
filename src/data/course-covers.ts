@@ -13,6 +13,14 @@ export type CourseCover = { src: string; width: number; height: number; alt: str
 export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
   'hb2-anatomy': { src: '/images/course-covers/hb2-anatomy-v2.jpg', width: 1080, height: 1080, alt: 'Layers of the human body: lymph vessels, blood vessels and heart, brain and nerves, muscles and the skeleton' },
   'hb2-physiology': { src: '/images/course-covers/hb2-physiology-v2.jpg', width: 618, height: 1080, alt: 'A doctor holding a stethoscope in front of a glowing heartbeat trace' },
+  // HB1 Semester 1 (owner, 2026-12-20: "new HB1 topic cards"); Algebra has no picture yet.
+  'bmc': { src: '/images/course-covers/hb1-bmc-v2.jpg', width: 960, height: 480, alt: 'Plastic molecule models over the periodic table' },
+  'biolchem': { src: '/images/course-covers/hb1-biolchem-v2.jpg', width: 1472, height: 828, alt: 'A chemistry bench with glassware in front of a periodic table' },
+  'cellstruct': { src: '/images/course-covers/hb1-cellstruct-v2.jpg', width: 1094, height: 730, alt: 'Gloved hands placing a tissue sample on a slide with tweezers' },
+  'compapp': { src: '/images/course-covers/hb1-compapp-v2.jpg', width: 1200, height: 828, alt: 'The Excel and PowerPoint logos on a starry background' },
+  'commskills': { src: '/images/course-covers/hb1-commskills-v2.jpg', width: 736, height: 981, alt: 'English vocabulary and grammar books with a handwritten notebook' },
+  'medgen': { src: '/images/course-covers/hb1-medgen-v2.jpg', width: 1472, height: 828, alt: 'A glowing blue DNA double helix' },
+  'stats': { src: '/images/course-covers/hb1-stats-v2.jpg', width: 1242, height: 1240, alt: 'Handwritten normal distribution curves and a table of areas' },
   'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry-v2.jpg', width: 1470, height: 980, alt: 'A laboratory bench with flasks of coloured liquid and shelves of bottles' },
 };
 

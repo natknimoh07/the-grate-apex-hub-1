@@ -40,6 +40,8 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
   }, []);
   const completed = useMemo(() => new Set(progress.completedLessons), [progress.completedLessons]);
   const needsList = courses.some((course) => !course.subject);
+  // When some courses have a cover picture, the others get a poster in their own colour, so the cards stay the same size.
+  const anyCover = courses.some((course) => courseCover(course.id));
   // The picture frame: square on a phone, a little taller on a laptop, so a tall picture shows whole
   // without making the card taller than the screen.
   const wide = useWindowDimensions().width >= 700;
@@ -49,7 +51,7 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
     <View style={styles.column}>
       <SectionHeader title="Courses" subtitle={`${selection.classId} · Semester ${selection.semester} · ${courses.length} course${courses.length === 1 ? '' : 's'}`} right={headerRight} style={styles.header} />
       {failed && needsList ? <InlineNotice tone="warning" message="Some lessons could not be loaded. Check your connection, then reopen Study." /> : null}
-      <CardGrid minItemWidth={courses.some((course) => courseCover(course.id)) ? 300 : 250} maxColumns={3} gap={12}>
+      <CardGrid minItemWidth={anyCover ? 300 : 250} maxColumns={3} gap={12}>
         {courses.map((course) => {
           const own = course.subject ? hb2Lessons(course.id) : (lessons ?? []).filter((lesson) => lesson.course === course.id);
           const loading = !course.subject && lessons === null;
@@ -66,10 +68,10 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
                 style={({ hovered }) => [styles.main, hovered && styles.hovered]}
               >
                 <View style={styles.top}>
-                  {cover ? null : <LegacyCourseTile course={course} size={48} />}
+                  {anyCover ? null : <LegacyCourseTile course={course} size={48} />}
                   <View style={styles.flex}>
                     <Text style={styles.name} numberOfLines={2}>{course.name}</Text>
-                    <Text style={cover ? styles.descWithCover : styles.desc} numberOfLines={cover ? 3 : 2}>{course.desc}</Text>
+                    <Text style={anyCover ? styles.descWithCover : styles.desc} numberOfLines={anyCover ? 3 : 2}>{course.desc}</Text>
                   </View>
                 </View>
                 <View style={styles.stats}>
@@ -106,13 +108,19 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
           );
           return (
             <Card key={course.id} style={styles.card}>
-              {cover ? (
+              {anyCover ? (
                 <Interactive
                   onPress={() => router.push(routes.legacyCourse(course.id))}
                   accessibilityRole="link"
                   accessibilityLabel={`Open ${course.name}`}
                 >
-                  <CourseCoverImage cover={cover} style={[styles.poster, poster]} />
+                  {cover ? (
+                    <CourseCoverImage cover={cover} style={[styles.poster, poster]} />
+                  ) : (
+                    <View style={[styles.poster, poster, styles.posterPlain, { backgroundColor: course.gradient[1] }]} aria-hidden>
+                      <LegacyCourseTile course={course} size={96} />
+                    </View>
+                  )}
                   <View style={[styles.accentLine, { backgroundColor: course.gradient[0] }]} aria-hidden />
                 </Interactive>
               ) : null}
@@ -135,6 +143,7 @@ function createStyles(colors: ThemeColors) {
     // A course with a cover picture (data/course-covers.ts) is a poster card: the whole picture on top
     // (never cropped; a blurred copy fills what it leaves), the details below.
     poster: { width: '100%' },
+    posterPlain: { alignItems: 'center', justifyContent: 'center' },
     accentLine: { height: 3 },
     body: { flexGrow: 1 },
     descWithCover: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 2 },

@@ -6,6 +6,7 @@ import test from 'node:test';
 
 import { COURSE_COVERS } from '../src/data/course-covers.ts';
 import { HB2_COURSES } from '../src/data/hb2-study.ts';
+import { LEGACY_COURSES } from '../src/data/legacy-study.ts';
 
 function jpegSize(buffer) {
   let i = 2;
@@ -19,10 +20,10 @@ function jpegSize(buffer) {
   throw new Error('no size in JPEG');
 }
 
-test('every cover is an HB2 course with a real picture of the stated size', () => {
-  const ids = new Set(HB2_COURSES.map((course) => course.id));
+test('every cover belongs to a real course and has a real picture of the stated size', () => {
+  const ids = new Set([...HB2_COURSES, ...LEGACY_COURSES].map((course) => course.id));
   for (const [id, cover] of Object.entries(COURSE_COVERS)) {
-    assert.ok(ids.has(id), `${id} is not an HB2 course`);
+    assert.ok(ids.has(id), `${id} is not a course`);
     const file = new URL(`../public${cover.src}`, import.meta.url);
     assert.ok(fs.existsSync(file), `${cover.src} is missing`);
     const bytes = fs.readFileSync(file);
@@ -32,6 +33,6 @@ test('every cover is an HB2 course with a real picture of the stated size', () =
   }
 });
 
-test('Anatomy, Physiology and Biochemistry each have a cover', () => {
-  for (const id of ['hb2-anatomy', 'hb2-physiology', 'hb2-biochemistry']) assert.ok(COURSE_COVERS[id], `${id} has no cover`);
+test('the HB2 courses and seven HB1 Semester 1 courses each have a cover', () => {
+  for (const id of ['hb2-anatomy', 'hb2-physiology', 'hb2-biochemistry', 'bmc', 'biolchem', 'cellstruct', 'compapp', 'commskills', 'medgen', 'stats']) assert.ok(COURSE_COVERS[id], `${id} has no cover`);
 });
