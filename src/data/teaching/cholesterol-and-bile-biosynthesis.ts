@@ -50,6 +50,7 @@ export const teaching: Teaching = {
       'The second stage is a single, crucial reaction. HMG-CoA reductase reduces HMG-CoA to mevalonate, using two molecules of NADPH as the source of electrons. The thioester group, which held the molecule on coenzyme A, is reduced all the way to an alcohol, and coenzyme A is released. Mevalonate gives the whole pathway its name.',
       'This reaction is the committed and rate-limiting step of cholesterol synthesis. "Committed" means that once mevalonate is made, it has no other major fate than to continue along the pathway. "Rate-limiting" means it is the slowest step, which sets the pace for the whole pathway.',
       'Because of this, HMG-CoA reductase is where the cell controls how much cholesterol it makes, and it is also the target of the most widely used cholesterol-lowering drugs, the statins, which inhibit it. The next lesson but one explains the many ways in which this enzyme is regulated.',
+      'The statin drugs act on exactly this step. Lovastatin, simvastatin and atorvastatin resemble mevalonate or HMG-CoA closely enough to sit in the active site of HMG-CoA reductase, and they are competitive inhibitors, so less cholesterol is made and the liver takes more LDL from the blood. This is why statins are used to manage atherosclerosis and high blood cholesterol. As a rough guide to plasma values, a total cholesterol below about 5.2 mmol/L is desirable, values above about 6.2 mmol/L are high, and a value below about 3.5 mmol/L is low, the opposite of hypercholesterolaemia.',
     ],
   },
   'cholesterol-and-bile-biosynthesis-3': {
@@ -74,6 +75,7 @@ export const teaching: Teaching = {
       'Geranyl and farnesyl pyrophosphate can be attached to proteins, a process called prenylation. The fatty isoprene chain acts as an anchor, holding the protein to a cell membrane, which is essential for many signalling proteins.',
       'Farnesyl pyrophosphate, the branch point just before squalene, is also used to make several other compounds:\n- Dolichol, which helps add sugar chains to proteins\n- Ubiquinone (coenzyme Q), which carries electrons in the respiratory chain of the mitochondria\n- The side chain of haem a, part of the enzyme cytochrome oxidase.',
       'Cholesterol itself has different fates in different tissues: in the liver it is converted into bile acids, and in endocrine glands such as the adrenal cortex and the gonads it is converted into steroid hormones. This branching is one reason why blocking the pathway early, with statins, can have effects beyond lowering cholesterol.',
+      'It helps to know what cholesterol does not give rise to. Cholesterol is the parent of the steroid hormones (cortisol, aldosterone, oestrogen, progesterone, testosterone), of the bile acids and, in the skin, of vitamin D. Cholecystokinin is not on that list: it is a peptide hormone made of amino acids by cells of the small intestine, so it is built on the ribosome, not from the sterol nucleus.',
     ],
   },
   'cholesterol-and-bile-biosynthesis-4': {
