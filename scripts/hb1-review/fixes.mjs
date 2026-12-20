@@ -29,6 +29,7 @@ export const FIXES = {
     { id: 'gbqkwd', q: 'Which equation describes a parabola that opens downwards with its vertex at (h, k), to the right of the y-axis and above the x-axis? (a, h and k are positive real numbers.)', why: 'referred to a graph that is not in the app' },
   ],
   biolchem: [
+    { id: '1e8xtjk', a: 3, e: 'Trypsinogen, pepsinogen and proelastase are all inactive precursors (proenzymes or zymogens) of digestive enzymes. Fibrinogen is a clotting protein that thrombin converts to fibrin; it is not the precursor of an enzyme.', why: 'the key said proelastase, but proelastase is a proenzyme; the one that is not is fibrinogen' },
     { id: 'bcel25', q: 'Boron compounds such as BF₃ are electron-deficient and reactive because a boron atom has', e: 'Boron has only three valence electrons, so in its compounds it ends up with six electrons around it, short of a full octet. It is electron-deficient, which makes its compounds reactive. (Five valence electrons is nitrogen; a full octet would make it stable.)', why: 'a learner reported the answer as wrong; the key (three valence electrons) is right, but “unstable” was vague and the explanation was one word, so the wording and explanation now say why' },
     { id: 'lntah', q: 'Select the correct ground-state electronic configuration of an atom from the list below.', why: 'reported unclear: the stem did not say it means the ground state of a neutral atom (the key, (Ne) 3s², is magnesium)' },
     { id: '15v94ik', e: 'Note: n glucose units joined by dehydration synthesis make n − 1 bonds, and each bond loses one H2O. Five glucose units (5 × C6H12O6 = C30H60O30) are joined by 4 bonds, so 4 H2O (−8 H, −4 O) are lost, giving C30H52O26. The 5 is the number of glucose units; the 4 is the number of bonds.', why: 'reported: “they said 5 and the question explained for 4”; the key is right, the explanation now says why 4 water molecules are lost' },
@@ -68,6 +69,11 @@ export const FIXES = {
     { id: 'fss214', o: { 1: 'X-linked recessive' }, why: 'option text was garbled (NX-linked)' },
     { id: '1g0ata1', o: { 1: 'All' }, why: 'option text was garbled (AII)' },
     { id: 'wuoshd', o: { 2: '7/16' }, a: 2, e: 'Each child escapes CF with probability 3/4 and PKU with 3/4, so has neither with 9/16. The chance of CF or PKU (or both) is 1 − 9/16 = 7/16.', why: 'the keyed 1/2 is not the right probability; the correct 7/16 was not among the options' },
+  ],
+  bmc: [
+    { id: '1kjhaa7', a: 0, e: 'Benzaldehyde, C6H5CHO, has 7 carbons (6 in the ring and 1 in the CHO group). Acetophenone, C6H5COCH3, has 8 and benzophenone has 13.', why: 'the key said acetophenone, which has 8 carbons; benzaldehyde has 7' },
+    { id: '2wd41d', o: { 2: 'Both hydroxy acids (citric acid has three –COOH groups)' }, e: 'Note on this question: lactic acid is a monohydroxy monocarboxylic acid, but citric acid has one –OH and three –COOH groups, so it is a hydroxy tricarboxylic acid. The only statement true of both is that they are hydroxy acids.', why: 'citric acid is not monocarboxylic' },
+    { id: '1je59wp', o: { 1: 'Both C3 acids with a second oxygen function' }, e: 'Glyceric acid (2,3-dihydroxypropanoic acid) and pyruvic acid (2-oxopropanoic acid) are both 3-carbon acids with an extra oxygen function: hydroxy in glyceric, keto in pyruvic.', why: 'pyruvic acid is a keto acid, not a hydroxy acid' },
   ],
 };
 
