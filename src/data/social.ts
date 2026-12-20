@@ -19,6 +19,8 @@ import {
 
 import { subscribeToLearningAuthChanges } from '@/data/learning-sync';
 import { rankSuggestions, relationshipOf } from '@/data/friend-suggestions';
+import { friendWeeklyXp } from '@/data/friend-weekly-xp';
+import { weekKey } from '@/data/leagues';
 import { rankAndFilterCandidates, tokenizeWords } from '@/data/social-search';
 import type { AppNotification } from '@/data/notifications';
 import { chooseUsername } from '@/lib/accounts';
@@ -198,7 +200,7 @@ function toPerson(uid: string, relationship: Relationship, friendshipId: string 
     avatarUrl: profile.avatar_url || profile.photo || null,
     relationship,
     totalXp: typeof score.xp === 'number' ? score.xp : null,
-    weeklyXp: null, // not stored by either app
+    weeklyXp: friendWeeklyXp(profile.league, weekKey()), // from their league entry (data/friend-weekly-xp.ts)
     streak: friendStudyStreak(score),
     since,
     isOnline: onlineNow(mergePresence(profile, data?.presence)),

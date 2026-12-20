@@ -1,10 +1,9 @@
 import { BackLink } from '@/components/learning/nav-bits';
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
-import { PersonAvatar, PersonLink } from '@/components/social/profile-card';
+import { PersonLink } from '@/components/social/profile-card';
 import { NotificationBell } from '@/components/notifications';
 import { CardGrid } from '@/components/ui/card-grid';
 import { Icon, type IconName } from '@/components/ui/icon';
@@ -19,12 +18,11 @@ import { RecentMessagesCard } from '@/components/social/recent-messages-card';
 import { FollowRequestsCard } from '@/components/social/follow-requests-card';
 import { LearningWeekCard } from '@/components/learning/learning-week-card';
 import { Type, type ThemeColors } from '@/constants/theme';
-import { addDays, startOfDay } from '@/data/learning/time';
+import { startOfDay } from '@/data/learning/time';
 import { useLearning } from '@/data/learning/use-learning';
 import { findLesson, getTopic } from '@/data/curriculum';
-import { type FriendActivity, personName, type SocialPerson, useSocial } from '@/data/social';
-import { loadFriendStreak } from '@/data/friend-streak-store';
-import { RESTORE_COST } from '@/data/learning/streak-rules';
+import { type FriendActivity, personName, useSocial } from '@/data/social';
+import { myXpInWeek, weekKey } from '@/data/leagues';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // The voice tutor remains the only Connect feature still in development.
@@ -44,40 +42,8 @@ const QUICK_ACTIONS: { label: string; detail: string; icon: IconName; href: stri
 
 // Social — the academic community. Your own week is real; classmate
 // features wait for real connections (nothing here is a fake person).
-// Friend streaks: days in a row you and each friend both stumped each other (data/friend-streaks.ts).
-function FriendStreaksCard({ friends }: { friends: SocialPerson[] }) {
-  const styles = useThemedStyles(createStyles);
-  const [streaks, setStreaks] = useState<Record<string, number>>({});
-  const ids = friends.slice(0, 12).map((friend) => friend.userId).join(',');
-  useEffect(() => {
-    let live = true;
-    const list = ids ? ids.split(',') : [];
-    void Promise.all(list.map(async (uid) => [uid, (await loadFriendStreak(uid).catch(() => null))?.streak ?? 0] as const)).then((pairs) => {
-      if (live) setStreaks(Object.fromEntries(pairs));
-    });
-    return () => { live = false; };
-  }, [ids]);
-  const ordered = [...friends.slice(0, 12)].sort((a, b) => (streaks[b.userId] ?? 0) - (streaks[a.userId] ?? 0));
-  return (
-    <Card style={styles.card}>
-      <View style={styles.cardHeader}>
-        <Text style={styles.cardTitle}>Friend streaks</Text>
-        <Pill label="Real stats" tone="success" />
-      </View>
-      {ordered.length ? ordered.map((friend) => {
-        const streak = streaks[friend.userId] ?? 0;
-        return (
-          <View key={friend.userId} style={styles.friendStreakRow}>
-            <PersonAvatar uid={friend.userId} uri={friend.avatarUrl} name={personName(friend)} size={36} ring={streak ? 'gold' : 'subtle'} />
-            <PersonLink uid={friend.userId} label={personName(friend)} style={styles.boardNameBox}><Text style={styles.boardName} numberOfLines={1}>{personName(friend)}</Text></PersonLink>
-            <Text style={styles.boardXp}>{streak} day{streak === 1 ? '' : 's'}</Text>
-          </View>
-        );
-      }) : <Text style={styles.note}>Add friends and stamp each other with a question every day to start a friend streak.</Text>}
-      <Text style={styles.note}>A friend streak grows each day you both send each other a message. A missed day ends it at midnight, unless you cover it with a streak freeze or restore it for {RESTORE_COST} Apex Coins (open the chat).</Text>
-    </Card>
-  );
-}
+// Friend streaks have no card here (owner, 2026-12-20): a streak shows as a badge beside the
+// chat in Messages (components/social/friend-streak-badge.tsx).
 
 export default function SocialScreen() {
   const styles = useThemedStyles(createStyles);
@@ -89,8 +55,9 @@ export default function SocialScreen() {
   const { progress, now } = useLearning();
 
   const today = startOfDay(now);
-  const weekStart = addDays(today, -6);
-  const xpThisWeek = progress.xpLedger.filter((entry) => entry.at >= weekStart).reduce((sum, entry) => sum + entry.amount, 0);
+  // The same week as the league (Monday to Monday), from the account's XP ledger, so it matches
+  // the league card and your friends' figures (data/friend-weekly-xp.ts).
+  const xpThisWeek = myXpInWeek(weekKey(now), progress.xpLedger);
 
   const activityCard = (
     <Card style={styles.card}>
@@ -121,9 +88,9 @@ export default function SocialScreen() {
   // Weekly XP among you and your friends (friends' figures come from the
   // server; yours from your own ledger).
   const board = [
-    { id: 'me', name: 'You', uri: null as string | null, xp: xpThisWeek, me: true },
-    ...friends.map((friend) => ({ id: friend.userId, name: personName(friend), uri: friend.avatarUrl, xp: friend.weeklyXp ?? 0, me: false })),
-  ].sort((a, b) => b.xp - a.xp);
+    { id: 'me', name: 'You', uri: null as string | null, xp: xpThisWeek as number | null, me: true },
+    ...friends.map((friend) => ({ id: friend.userId, name: personName(friend), uri: friend.avatarUrl, xp: friend.weeklyXp, me: false })),
+  ].sort((a, b) => (b.xp ?? -1) - (a.xp ?? -1));
 
   const circle = (
     <PressableCard onPress={() => router.push('/social/friends')} accessibilityLabel="Open Friends" style={styles.card}>
@@ -138,7 +105,7 @@ export default function SocialScreen() {
             <View key={entry.id} style={styles.boardRow}>
               <Text style={styles.boardPlace}>{index + 1}</Text>
               <PersonLink uid={entry.me ? null : entry.id} label={entry.name} style={styles.boardNameBox}><Text style={[styles.boardName, entry.me && styles.boardMe]} numberOfLines={1}>{entry.name}</Text></PersonLink>
-              <Text style={styles.boardXp}>{entry.xp} XP</Text>
+              <Text style={styles.boardXp}>{entry.xp === null ? '—' : `${entry.xp.toLocaleString()} XP`}</Text>
             </View>
           ))}
         </View>
@@ -153,8 +120,6 @@ export default function SocialScreen() {
       )}
     </PressableCard>
   );
-
-  const friendStreaks = <FriendStreaksCard friends={friends} />;
 
   const soon = (
     <Card style={styles.card} tone="outline">
@@ -206,7 +171,6 @@ export default function SocialScreen() {
         side={
           <View style={styles.column}>
             {circle}
-            {friendStreaks}
             {soon}
           </View>
         }
@@ -256,7 +220,6 @@ function createStyles(colors: ThemeColors) {
     quickTile: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 },
     quickIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle },
     quickTitle: { ...Type.headline, color: colors.text },
-    friendStreakRow: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingVertical: 5 },
     soonIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: colors.primarySubtle, alignItems: 'center', justifyContent: 'center' },
     soonTitle: { fontSize: 14, fontWeight: '800', color: colors.text },
     board: { gap: 8 },
