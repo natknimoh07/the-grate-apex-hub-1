@@ -11,9 +11,9 @@
 export type CourseCover = { src: string; width: number; height: number; alt: string };
 
 export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
-  'hb2-anatomy': { src: '/images/course-covers/hb2-anatomy.jpg', width: 1080, height: 1080, alt: 'Layers of the human body: lymph vessels, blood vessels and heart, brain and nerves, muscles and the skeleton' },
-  'hb2-physiology': { src: '/images/course-covers/hb2-physiology.jpg', width: 618, height: 1080, alt: 'A doctor holding a stethoscope in front of a glowing heartbeat trace' },
-  'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry.jpg', width: 1470, height: 980, alt: 'A laboratory bench with flasks of coloured liquid and shelves of bottles' },
+  'hb2-anatomy': { src: '/images/course-covers/hb2-anatomy-v2.jpg', width: 1080, height: 1080, alt: 'Layers of the human body: lymph vessels, blood vessels and heart, brain and nerves, muscles and the skeleton' },
+  'hb2-physiology': { src: '/images/course-covers/hb2-physiology-v2.jpg', width: 618, height: 1080, alt: 'A doctor holding a stethoscope in front of a glowing heartbeat trace' },
+  'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry-v2.jpg', width: 1470, height: 980, alt: 'A laboratory bench with flasks of coloured liquid and shelves of bottles' },
 };
 
 export const courseCover = (courseId: string | null | undefined): CourseCover | null => (courseId ? COURSE_COVERS[courseId] ?? null : null);
