@@ -143,7 +143,7 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
         { k: 'p', x: 'Control is exerted mainly at <b>entry into the mitochondrion</b>. <mark><b>Malonyl CoA</b>, the first intermediate of fatty acid <b>synthesis</b>, made from acetyl CoA by <b>acetyl CoA carboxylase (ACC)</b>, <b>inhibits CPT I</b>, so fat is <i>not</i> burned while it is being made.</mark>' },
         { k: 'step', n: '1', title: 'Low energy', blocks: [{ k: 'p', x: 'When ATP is low, AMP is high and allosterically activates <b>AMP-activated protein kinase (AMPK)</b>, the cell’s energy sensor.' }] },
         { k: 'step', n: '2', title: 'ACC switched off', blocks: [{ k: 'p', x: 'AMPK <b>phosphorylates and inhibits ACC</b>, so malonyl CoA falls.' }] },
-        { k: 'step', n: '3', title: 'CPT I freed', blocks: [{ k: 'p', x: 'CPT I becomes more active, fatty acids enter the mitochondria, and their oxidation supplies acetyl CoA for the Krebs cycle and ATP.' }] },
+        { k: 'step', n: '3', title: 'CPT I freed', blocks: [{ k: 'p', x: '<b>CPT I</b> becomes more active, fatty acids enter the mitochondria, and their oxidation supplies acetyl CoA for the Krebs cycle and ATP.' }] },
         { k: 'p', x: 'Insulin activates ACC (more malonyl CoA, less oxidation); glucagon and adrenaline do the opposite. In the liver, a fatty acid can either be oxidised or be <b>esterified</b> into TAG (especially when glycerol 3-phosphate is high), and the supply of free fatty acids from adipose tissue largely sets the rate of ketogenesis.' },
       ],
     },

@@ -85,7 +85,7 @@ export const behaviouralMemory: Hb1Lesson = {
       title: 'Memory, the brain and amnesia',
       kicker: 'Where memories live',
       blocks: [
-        { k: 'p', x: 'Learning may change the structure of nerve cells, or their molecules and chemistry. Different structures handle different memories:', lede: 1 },
+        { k: 'p', x: '<b>Learning</b> may change the structure of nerve cells, or their molecules and chemistry. Different structures handle different memories:', lede: 1 },
         { k: 'ul', items: [
           '<b>Striatum</b> — forming procedural memories.',
           '<b>Hippocampus and amygdala</b> — declarative memories; the hippocampus for long-term memory.',

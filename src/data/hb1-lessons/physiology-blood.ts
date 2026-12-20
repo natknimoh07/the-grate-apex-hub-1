@@ -129,7 +129,7 @@ export const physiologyBlood: Hb1Lesson = {
         ] },
         { k: 'p', x: 'Effects of anaemia:' },
         { k: 'ul', items: ['<b>Blood viscosity falls</b>, so resistance to flow falls (helped by vasodilatation after tissue hypoxia)', '<b>Venous return and cardiac output rise</b>, increasing the heart’s workload', '<b>Pulse and respiratory rate rise</b>', 'The direct and derived indices (MCH, MCV, MCHC) change.'] },
-        { k: 'p', x: 'Severe chronic anaemia can therefore strain the heart into failure.' },
+        { k: 'p', x: '<b>Severe chronic anaemia</b> can therefore strain the heart into failure.' },
         { k: 'term', name: 'Polycythaemia', def: 'Too many red cells. <mark><b>Secondary</b> polycythaemia is a response to low tissue O<sub>2</sub> through EPO: <b>cardiac failure</b>, cardiac disease with a <b>right-to-left shunt</b>, physiological at <b>high altitude</b>, or an EPO-secreting <b>tumour</b>.</mark> <b>Polycythaemia rubra vera</b> is abnormal production of red <b>and white</b> cells by the marrow. Either way the blood is thicker, flow is slower, and the risk of clotting rises.' },
       ],
     },

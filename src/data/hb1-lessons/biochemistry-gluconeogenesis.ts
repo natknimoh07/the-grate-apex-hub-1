@@ -41,7 +41,7 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
           'Meets the body’s basal glucose need in fasting, and keeps up the <b>citric acid cycle intermediates</b>; essential for survival.',
           '<b>Clears metabolites</b> that would otherwise build up in the blood: <b>lactate, glycerol, propionate</b>.',
         ] },
-        { k: 'box', title: 'Check the decks', tone: 'red', blocks: [{ k: 'p', x: 'Darko’s deck says gluconeogenesis produces “about 1 kg of glucose daily”. Textbooks give a much smaller figure for a fasting adult (well under 200 g a day, in line with the 160 g requirement above). Use the lecture’s figure if asked, but be aware of the difference.' }] },
+        { k: 'box', title: 'Check the decks', tone: 'red', blocks: [{ k: 'p', x: 'Darko’s deck says gluconeogenesis produces “about <b>1 kg</b> of glucose daily”. Textbooks give a much smaller figure for a fasting adult (well under <b>200 g</b> a day, in line with the <b>160 g</b> requirement above). Use the lecture’s figure if asked, but be aware of the difference.' }] },
         { k: 'h', x: 'Where it happens', l: 3 },
         { k: 'p', x: 'The <b>liver</b> is the major site; the <b>kidney cortex</b> is secondary (about <b>1/10</b> of the liver’s capacity), and the <b>intestinal mucosa</b> also has the enzymes. Together they keep blood glucose up so the brain and muscle can take what they need.' },
       ],
@@ -78,7 +78,7 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
           { c: ['Phosphoglycerate kinase (reverse)', '2 ATP'] },
           { c: ['Glyceraldehyde 3-phosphate dehydrogenase (reverse)', '2 NADH'] },
         ] },
-        { k: 'p', x: '<i>From the speaker notes:</i> inside cells the overall ΔG of glycolysis is at least −63 kJ/mol and that of gluconeogenesis −16 kJ/mol, so both are essentially irreversible in the cell.' },
+        { k: 'p', x: '<i>From the speaker notes:</i> inside cells the overall ΔG of glycolysis is at least −<b>63 kJ/mol</b> and that of gluconeogenesis −<b>16 kJ/mol</b>, so both are essentially irreversible in the cell.' },
       ],
     },
     {

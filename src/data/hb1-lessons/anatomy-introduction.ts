@@ -241,7 +241,7 @@ export const anatomyIntroduction: Hb1Lesson = {
       title: 'Terms of movement',
       kicker: 'What joints do',
       blocks: [
-        { k: 'p', x: '<mark>Movements are described in pairs of opposites, starting from the anatomical position.</mark> They are the language of the Joints and Muscles lectures, so learn them now.' },
+        { k: 'p', x: '<mark><b>Movements</b> are described in pairs of opposites, starting from the anatomical position.</mark> They are the language of the Joints and Muscles lectures, so learn them now.' },
         { k: 'table', head: ['Movement', 'Definition (slides)', 'Opposite'], rows: [
           { c: ['<b>Flexion</b>', 'Bending a joint, <b>decreasing the angle</b> between two bones (the fetal position is flexion)', 'Extension'] },
           { c: ['<b>Extension</b>', 'Straightening, <b>increasing the angle</b> (the anatomical position is extension)', 'Flexion'] },
@@ -367,7 +367,7 @@ export const anatomyIntroduction: Hb1Lesson = {
       title: 'Imaging in more detail',
       kicker: '2025 deck',
       blocks: [
-        { k: 'p', x: 'Imaging (radiology) lets doctors screen for, diagnose and monitor disease by seeing inside the living body. The main methods are X-rays, CT, MRI, ultrasound and nuclear medicine (PET, SPECT, bone scans, sentinel lymph node mapping).' },
+        { k: 'p', x: '<b>Imaging (radiology)</b> lets doctors screen for, diagnose and monitor disease by seeing inside the living body. The main methods are X-rays, CT, MRI, ultrasound and nuclear medicine (PET, SPECT, bone scans, sentinel lymph node mapping).' },
         { k: 'table', head: ['Method', 'Points from the deck'], rows: [
           { c: ['<b>Plain X-ray</b>', 'X-rays are very short-wavelength electromagnetic waves and are a <b>carcinogen</b>. Best for bones and abnormal dense things (some tumours, TB nodules). Dense tissue absorbs more and looks <b>white</b>; air-filled lung (or the trachea) looks <b>dark</b>. Special forms: low-dose <b>digital mammography</b> (breast cancer), <b>panoramic</b> dental films, <b>DEXA</b> bone densitometry (mineral density, e.g. in osteoporosis) and <b>fluoroscopy</b> (real-time moving X-ray pictures).'] },
           { c: ['<b>PA chest film</b>', 'The commonest imaging test. The film is against the front of the chest, so the heart is <b>not magnified</b> and its size can be judged; the scapulae lie at the edges, the clavicles over the lung fields, and the gastric fundus gas bubble shows.'] },

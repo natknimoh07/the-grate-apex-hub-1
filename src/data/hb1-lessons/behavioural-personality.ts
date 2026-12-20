@@ -42,8 +42,8 @@ export const behaviouralPersonality: Hb1Lesson = {
       blocks: [
         { k: 'p', x: '<mark>Psychodynamic theories hold that many actions come from <b>hidden, unconscious</b> thoughts, needs and emotions.</mark> In Sigmund Freud’s psychoanalytic theory, unconscious motives, guilty secrets and conflicts between desire and duty have more power than our conscious intentions. They show in art, dreams, jokes, accidents and slips of the tongue (“Freudian slips”).', lede: 1 },
         { k: 'cards', items: [
-          { title: 'Id', blocks: [{ k: 'p', x: 'Present at birth; innate instincts and urges; selfish, irrational, impulsive and totally unconscious. Runs on the <b>pleasure principle</b>. Holds two instincts: <b>Eros</b>, the life instinct (energy: <b>libido</b>), and <b>Thanatos</b>, the death instinct (aggressive, destructive urges).' }] },
-          { title: 'Ego', blocks: [{ k: 'p', x: 'The “<b>executive</b>”: directs the id’s energy and referees between instinct and society. Runs on the <b>reality principle</b>; conscious and unconscious; delays action until it is practical; thinks, plans and decides.' }] },
+          { title: 'Id', blocks: [{ k: 'ul', items: ['Present at birth', 'Innate instincts and urges', 'Selfish, irrational, impulsive and totally unconscious.'] }, { k: 'p', x: 'Runs on the <b>pleasure principle</b>. Holds two instincts: <b>Eros</b>, the life instinct (energy: <b>libido</b>), and <b>Thanatos</b>, the death instinct (aggressive, destructive urges).' }] },
+          { title: 'Ego', blocks: [{ k: 'p', x: 'The “<b>executive</b>”: directs the id’s energy and referees between instinct and society.' }, { k: 'ul', items: ['Runs on the <b>reality principle</b>', 'Conscious and unconscious', 'Delays action until it is practical', 'Thinks, plans and decides.'] }] },
           { title: 'Superego', blocks: [{ k: 'p', x: 'The judge or censor. Its <b>conscience</b> (morality and parental authority, the moral principle) punishes with guilt; its <b>ego ideal</b> (what parents approved of) rewards with pride.' }] },
         ] },
         { k: 'p', x: 'These are mental processes, not physical structures. Attracted to an acquaintance, the id says “go for it”, the superego says “never think that again”, and the ego might begin friendship and courtship to reduce the tension. Id impulses barely held in check cause <b>neurotic anxiety</b>; threats from the superego cause <b>moral anxiety</b>.' },
@@ -114,7 +114,9 @@ export const behaviouralPersonality: Hb1Lesson = {
         ] },
         { k: 'p', x: 'The <b>Five Factor Model</b> was formulated by Robert McCrae and Paul Costa (1999).' },
         { k: 'h', x: 'Social-cognitive and behaviourist views', l: 3 },
-        { k: 'p', x: '<b>Albert Bandura</b>: we learn by observing and modelling others, and behaviour comes from the interaction of the person and their social context — <b>reciprocal determinism</b>. People choose environments that then shape them; personality shapes how we interpret events; and how we treat people shapes how they treat us. The <b>behaviourist</b> view sees personality as a collection of learned behaviour patterns, formed by reinforcement and punishment.' },
+        { k: 'p', x: '<b>Albert Bandura</b>: we learn by observing and modelling others, and behaviour comes from the interaction of the person and their social context — <b>reciprocal determinism</b>.' },
+        { k: 'ul', items: ['People choose environments that then shape them', 'Personality shapes how we interpret events', 'How we treat people shapes how they treat us.'] },
+        { k: 'p', x: 'The <b>behaviourist</b> view sees personality as a collection of learned behaviour patterns, formed by reinforcement and punishment.' },
         { k: 'h', x: 'Assessing personality', l: 3 },
         { k: 'ul', items: [
           'Personal interviews and direct observation.',

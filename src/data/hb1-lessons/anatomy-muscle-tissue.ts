@@ -192,7 +192,7 @@ export const anatomyMuscleTissue: Hb1Lesson = {
         { k: 'step', n: '1', title: 'Bleeding and inflammation', blocks: [{ k: 'p', x: 'Damaged vessels leak blood; damaged cells and <b>mast cells release histamine</b>, which dilates vessels and raises permeability. Plasma brings antibodies, clotting factors and white cells; a <b>clot</b> forms, then a <b>scab</b>.' }] },
         { k: 'step', n: '2', title: 'Clean-up', blocks: [{ k: 'p', x: '<b>Macrophages</b> clear debris.' }] },
         { k: 'step', n: '3', title: 'Fibroblastic phase (day 3–4 to 2 weeks)', blocks: [{ k: 'p', x: 'New capillaries grow in; <b>fibroblasts</b> lay down collagen: <b>granulation tissue</b>.' }] },
-        { k: 'step', n: '4', title: 'Epithelial regeneration and remodelling', blocks: [{ k: 'p', x: 'Surface epithelium multiplies under the scab; the scab falls off; epithelium regenerates while the connective tissue forms only <b>scar</b>. <b>Remodelling may last 2 years</b>.' }] },
+        { k: 'step', n: '4', title: 'Epithelial regeneration and remodelling', blocks: [{ k: 'ul', items: ['Surface epithelium multiplies under the scab', 'The scab falls off', 'Epithelium regenerates while the connective tissue forms only <b>scar</b>.'] }, { k: 'p', x: '<b>Remodelling may last 2 years</b>.' }] },
         ostx('417-tissue-repair.jpg', 1000, 487, 'Wound repair: clot, macrophages and fibroblasts, granulation tissue and scar.', 'Collagen laid down at random makes the scar.'),
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Skeletal: long, multinucleate, peripheral nuclei, striated, voluntary; triads at the A–I junction.',

@@ -59,7 +59,7 @@ export const medgenCellCycle: Hb1Lesson = {
           { c: ['<b>ATM</b>', 'Kinase sensing <b>double-strand breaks</b>; a tumour suppressor that enforces arrest (e.g. stops centriole separation)'] },
           { c: ['<b>EGF</b>', 'Small single-chain growth factor; binds receptor tyrosine kinases and pushes cells through G1'] },
         ] },
-        { k: 'p', x: 'Clinical note: mature red cells have no nucleus and do <i>not</i> divide; a circulating nucleated or dividing red cell can signal a red-cell malignancy or dysplasia.' },
+        { k: 'p', x: '<b>Clinical note:</b> mature red cells have no nucleus and do <i>not</i> divide; a circulating nucleated or dividing red cell can signal a red-cell malignancy or dysplasia.' },
       ],
     },
     {

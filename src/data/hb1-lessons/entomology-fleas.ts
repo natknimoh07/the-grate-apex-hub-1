@@ -66,7 +66,7 @@ export const entomologyFleas: Hb1Lesson = {
       title: 'The common fleas (Pulicidae)',
       kicker: 'Pests and disease vectors',
       blocks: [
-        { k: 'p', x: '<mark>Pulicidae is a large, worldwide family.</mark> Most species attack both humans and animals but are named after their main host.', lede: 1 },
+        { k: 'p', x: '<mark><b>Pulicidae</b> is a large, worldwide family.</mark> Most species attack both humans and animals but are named after their main host.', lede: 1 },
         { k: 'table', head: ['Flea', 'Importance'], rows: [
           { c: ['Cat flea (<i>Ctenocephalides felis</i>)', 'The commonest flea in houses'] },
           { c: ['Dog flea (<i>Ctenocephalides canis</i>)', 'Intermediate host of the dog tapeworm'] },

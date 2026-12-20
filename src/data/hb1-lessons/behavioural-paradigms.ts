@@ -24,7 +24,8 @@ export const behaviouralParadigms: Hb1Lesson = {
       kicker: 'Different lenses on the same behaviour',
       blocks: [
         { k: 'term', name: 'Approach (paradigm)', def: 'A perspective with certain beliefs about people and how they function. Several theories can sit within one approach, sharing its assumptions.' },
-        { k: 'p', x: '<mark>There are many approaches because behaviour has many causes: <b>biological, psychological and social</b>.</mark> Take a patient who will not take their tablets. A psychodynamic view looks for unconscious conflict; a behaviourist looks at rewards and punishments; a humanist at how the patient sees themselves; a cognitive psychologist at their beliefs about the drug; a biologist at side effects; the biopsychosocial model at all of these together.' },
+        { k: 'p', x: '<mark>There are many approaches because behaviour has many causes: <b>biological, psychological and social</b>.</mark> Take a patient who will not take their tablets.' },
+        { k: 'ul', items: ['A psychodynamic view looks for unconscious conflict', 'A behaviourist looks at rewards and punishments', 'A humanist at how the patient sees themselves', 'A cognitive psychologist at their beliefs about the drug', 'A biologist at side effects', 'The biopsychosocial model at all of these together.'] },
         { k: 'table', head: ['Approach', 'Founder(s)', 'Core idea'], rows: [
           { c: ['<b>Psychodynamic</b>', 'Sigmund Freud; Jung, Adler, Erikson', 'The <b>unconscious</b> and childhood conflict'] },
           { c: ['<b>Behaviourist</b>', 'J. B. Watson; Pavlov, Thorndike, Skinner', 'All behaviour is <b>learned</b> from the environment'] },

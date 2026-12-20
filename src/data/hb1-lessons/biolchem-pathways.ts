@@ -65,7 +65,7 @@ export const biolchemPathways: Hb1Lesson = {
         ] },
         { k: 'step', n: '3', title: 'Compartmentation', blocks: [{ k: 'p', x: 'Enzymes of one process sit together:' }, { k: 'ul', items: ['<b>RNA polymerases in the nucleus</b>', '<b>Electron transport and oxidative phosphorylation in mitochondria</b>', 'Glycolysis in the cytosol.'] }, { k: 'p', x: 'Because membranes are <b>selectively permeable</b>, they control the passage of intermediates between compartments.' }] },
         { k: 'step', n: '4', title: 'Hormonal regulation', blocks: [
-          { k: 'p', x: 'Hormones are made by specialised cells and carried in blood to distant targets. Two kinds of response:' },
+          { k: 'p', x: '<b>Hormones</b> are made by specialised cells and carried in blood to distant targets. Two kinds of response:' },
           { k: 'ul', items: [
             '<b>Steroid hormones</b> (e.g. <b>oestrogen</b>) enter the cell, bind an <b>intracellular receptor</b>; the complex moves to the <b>nucleus</b>, binds DNA and <b>activates or represses genes</b> (slow, changes enzyme amounts).',
             '<b>Non-steroid hormones</b> (first messengers) bind <b>plasma-membrane receptors</b> and trigger <b>second messengers</b>. <b>Glucagon</b> → its receptor → <b>cAMP</b> → protein kinase cascade → <b>glycogen breakdown</b> (fast, changes enzyme activity).',

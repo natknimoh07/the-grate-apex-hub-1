@@ -98,6 +98,16 @@ function semiParagraph(x) {
   return { intro: '', items: items.map(cap), ordered: false };
 }
 
+/** One sentence of three or more semicolon clauses (no colon): every clause becomes a bullet. */
+function semiSentence(s) {
+  if (s.includes('<mark>') || /:\s/.test(vis(s)) || vis(s).length > 800 || /^(algebra-|stats-|commskills-|behavioural-biological)/.test(curFile)) return null;
+  const items = splitSemis(s);
+  if (items.some((i) => (i.match(/“/g) || []).length !== (i.match(/”/g) || []).length)) return null;
+  if (items.length < 3 || items.length > 8 || items.some((i) => vis(i).length < 14) || !items.every(balanced)) return null;
+  items[items.length - 1] = items[items.length - 1].replace(/^(and|or)\s+/i, '');
+  return { intro: '', items: items.map(cap), ordered: false, semi: true };
+}
+
 /** Three or more consecutive "Label: text." sentences: one bullet each, the label in bold. */
 function labelParagraph(x) {
   if (x.includes('<mark>')) return null;
@@ -131,11 +141,13 @@ function split(p) {
   return balanced(a) && balanced(b) ? [a, b] : null;
 }
 
-const totals = { bullets: 0, numbered: 0, splits: 0 };
+let curFile = '';
+const totals = { bullets: 0, numbered: 0, splits: 0, semis: 0, labels: 0 };
 const log = [];
 for (const f of fs.readdirSync(DIR).sort()) {
   if (!f.endsWith('.ts') || SKIP.test(f)) continue;
   const file = path.join(DIR, f);
+  curFile = f;
   let text = fs.readFileSync(file, 'utf8');
   const crlf = text.includes('\r\n');
   if (crlf) text = text.replace(/\r\n/g, '\n');
@@ -161,14 +173,14 @@ for (const f of fs.readdirSync(DIR).sort()) {
     const ss = spans(x);
     for (let k = 0; k < ss.length && !blocks; k++) {
       const s = x.slice(ss[k][0], ss[k][1]);
-      const r = enumSentence(s) ?? bulletSentence(s);
+      const r = enumSentence(s) ?? bulletSentence(s) ?? semiSentence(s);
       if (!r) continue;
       const before = x.slice(0, ss[k][0]).trim();
       const after = x.slice(ss[k][1]).trim();
       const introP = [before, r.intro].filter(Boolean).join(' ');
       if (!balanced(introP) || (after && !balanced(after))) continue;
-      blocks = [P(introP, lede), UL(r), ...(after ? [P(after)] : [])];
-      kind = r.ordered ? 'numbered' : 'bullets';
+      blocks = [...(introP ? [P(introP, lede)] : []), UL(r), ...(after ? [P(after)] : [])];
+      kind = r.ordered ? 'numbered' : r.semi ? 'semis' : 'bullets';
       totals[kind] += 1;
     }
     if (!blocks) {

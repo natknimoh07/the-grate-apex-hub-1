@@ -64,7 +64,7 @@ export const medgenRegulation: Hb1Lesson = {
           { c: ['<b>Epigenetic marks</b>', '<b>DNA methylation</b> at CpG islands (silencing); <b>histone modification</b>: acetylation loosens chromatin (on), deacetylation compacts it (off)'] },
         ] },
         ostxBio('figure-16-03-02.jpg', 725, 561, 'Closely packed nucleosomes block transcription factors; modifications that loosen them open the DNA for transcription.', 'Chromatin itself is a level of control.'),
-        { k: 'box', title: 'Britten–Davidson model (1969)', tone: 'recall', blocks: [{ k: 'p', x: '<mark>Proposed coordinated control of batteries of genes by moderately repetitive DNA, at the level of <b>transcription</b>.</mark> <b>Sensor genes</b> receive signals; they activate <b>integrator genes</b>, which make small <b>activator RNAs</b>; these bind <b>receptor genes</b> beside <b>producer genes</b> (structural genes) and switch them on.' }] },
+        { k: 'box', title: 'Britten–Davidson model (1969)', tone: 'recall', blocks: [{ k: 'p', x: '<mark>Proposed coordinated control of batteries of genes by moderately repetitive DNA, at the level of <b>transcription</b>.</mark>' }, { k: 'ul', items: ['<b>Sensor genes</b> receive signals', 'They activate <b>integrator genes</b>, which make small <b>activator RNAs</b>', 'These bind <b>receptor genes</b> beside <b>producer genes</b> (structural genes) and switch them on.'] }] },
       ],
     },
     {

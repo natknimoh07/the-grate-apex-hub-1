@@ -123,7 +123,7 @@ export const cellstructTechniques: Hb1Lesson = {
             { c: ['Knife', '<b>Steel</b> razor', '<b>Glass or diamond</b> (ultramicrotome)'] },
             { c: ['Mounted on', 'Glass slide', '<b>Copper grid</b>'] },
           ] },
-          { k: 'p', x: 'Frozen specimens are cut in a microtome kept in a freezer at about −20 °C (a cryostat).' },
+          { k: 'p', x: '<b>Frozen specimens</b> are cut in a microtome kept in a freezer at about −20 °C (a cryostat).' },
         ] },
         { k: 'step', n: '4', title: 'Staining for light microscopy', blocks: [
           { k: 'p', x: 'Sections are almost transparent, so they are stained, mostly with aromatic <b>dyes from the textile industry</b>. Some (toluidine blue) colour everything; specific stains work by <b>charge</b>:' },

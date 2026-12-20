@@ -147,7 +147,8 @@ export const anatomyJoints: Hb1Lesson = {
       title: 'Blood and nerve supply, movement and stability',
       kicker: 'Hilton’s law and what keeps a joint in place',
       blocks: [
-        { k: 'p', x: '<mark>Joints get blood from <b>articular arteries</b> arising from vessels around the joint, which form <b>periarticular arterial anastomoses</b>.</mark> <b>Articular cartilage is avascular</b>; the <b>fibrous capsule and ligaments</b> have a <b>poor</b> blood supply; the <b>synovial membrane</b> has a <b>rich</b> one, including the <b>circulus vasculosus</b> (circulus articularis vasculosus) around the edge of the cartilage.' },
+        { k: 'p', x: '<mark>Joints get blood from <b>articular arteries</b> arising from vessels around the joint, which form <b>periarticular arterial anastomoses</b>.</mark>' },
+        { k: 'ul', items: ['<b>Articular cartilage is avascular</b>', 'The <b>fibrous capsule and ligaments</b> have a <b>poor</b> blood supply', 'The <b>synovial membrane</b> has a <b>rich</b> one, including the <b>circulus vasculosus</b> (circulus articularis vasculosus) around the edge of the cartilage.'] },
         { k: 'box', title: 'Hilton’s law', tone: 'formula', blocks: [{ k: 'p', x: 'The <b>nerves crossing a joint</b> supply the <b>muscles acting on it</b>, the <b>skin over it</b> and the <b>joint itself</b>. This is why hip disease can be felt as knee pain: the obturator and femoral nerves supply both joints.' }] },
         { k: 'h', x: 'Types of movement', l: 3 },
         { k: 'table', head: ['Type', 'What it is', 'Includes'], rows: [

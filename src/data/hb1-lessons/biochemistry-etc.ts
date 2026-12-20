@@ -59,7 +59,7 @@ export const biochemistryEtc: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'A mitochondrion has a <b>double membrane</b>:' },
         { k: 'ul', items: ['An outer membrane', 'A highly folded <b>inner membrane</b> (the <b>cristae</b>)', 'The <b>intermembrane space</b> between them', 'The <b>matrix</b> inside.'] },
-        { k: 'p', x: 'Muscle mitochondria have more cristae than liver mitochondria: more surface for the ETC to meet a higher energy demand.' },
+        { k: 'p', x: '<b>Muscle mitochondria</b> have more cristae than liver mitochondria: more surface for the ETC to meet a higher energy demand.' },
         { k: 'table', head: ['Compartment', 'Features and functions'], rows: [
           { c: ['<b>Outer membrane</b>', '<b>Freely permeable</b> to small molecules and ions (porins, 10 000 Da limit); phospholipid synthesis; fatty acid desaturation and elongation'] },
           { c: ['<b>Inner membrane</b>', 'Protein-rich (<b>4 : 1</b> protein : lipid), <b>impermeable</b>; holds the <b>ETC, ATP synthase</b> and transporters'] },

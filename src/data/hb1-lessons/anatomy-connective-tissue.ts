@@ -138,7 +138,8 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
         ] },
         { k: 'p', x: 'In hyaline cartilage the <b>territorial matrix</b> round each isogenous group is poor in collagen but rich in proteoglycan, so it stains <b>more deeply</b> than the interterritorial matrix. Fibrocartilage has a <b>sparse blood supply</b>; hyaline and elastic cartilage have none. Elastic fibres show with <b>Verhoeff’s stain</b>.' },
         { k: 'h', x: 'Perichondrium and growth', l: 3 },
-        { k: 'p', x: 'The <b>perichondrium</b> is dense irregular connective tissue around hyaline (except articular) and elastic cartilage, with an outer <b>fibrous</b> layer and an inner <b>cellular</b> (chondrogenic) layer. Its vessels nourish the cartilage by diffusion; it supplies <b>new chondrocytes</b> for growth and repair; and it acts like a <b>girdle</b> resisting outward expansion under pressure.' },
+        { k: 'p', x: 'The <b>perichondrium</b> is dense irregular connective tissue around hyaline (except articular) and elastic cartilage, with an outer <b>fibrous</b> layer and an inner <b>cellular</b> (chondrogenic) layer.' },
+        { k: 'ul', items: ['Its vessels nourish the cartilage by diffusion', 'It supplies <b>new chondrocytes</b> for growth and repair', 'It acts like a <b>girdle</b> resisting outward expansion under pressure.'] },
         { k: 'cards', items: [
           { title: 'Appositional growth', blocks: [{ k: 'p', x: '“Surface growth”: chondrogenic cells of the perichondrium become chondroblasts and add new matrix on the outside.' }] },
           { title: 'Interstitial growth', blocks: [{ k: 'p', x: '“Internal growth”: chondrocytes in their lacunae divide and make matrix; only early in cartilage formation, in articular cartilage and in epiphyseal plates.' }] },

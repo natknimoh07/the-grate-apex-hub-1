@@ -70,7 +70,7 @@ export const entomologyLiceBedbugs: Hb1Lesson = {
         ] },
         { k: 'box', title: 'Memory hook', tone: 'recall', blocks: [{ k: 'p', x: 'Louse <b>faeces</b> → typhus and trench fever; louse <b>crushed</b> → relapsing fever (<i>Borrelia</i> stays in the haemocoel, not the gut or saliva).' }] },
         { k: 'cards', items: [
-          { title: 'Head louse', blocks: [{ k: 'p', x: 'Lays <b>6–8 eggs a day</b> cemented to scalp hair, hatching in 7–10 days; about 300 in a lifetime; 3 nymphal instars. Spread by head contact and shared combs, brushes and hats. <b>No disease</b>: the complaint is itch, with possible secondary infection.' }] },
+          { title: 'Head louse', blocks: [{ k: 'ul', items: ['Lays <b>6–8 eggs a day</b> cemented to scalp hair, hatching in 7–10 days', 'About 300 in a lifetime', '3 nymphal instars.'] }, { k: 'p', x: 'Spread by head contact and shared combs, brushes and hats. <b>No disease</b>: the complaint is itch, with possible secondary infection.' }] },
           { title: 'Pubic (crab) louse', blocks: [{ k: 'p', x: 'Smallest (<b>1–2 mm</b>), broad and squat, little division between thorax and abdomen; slender first legs, <b>massive claws</b> on the 2nd and 3rd; sluggish. About 200 eggs, hatching in 8 days, on coarse <b>genital and perianal</b> hair (avoids the dense scalp); prefers humidity. Spread by <b>sexual contact</b> (“papillons d’amour”); no disease; may spread to thighs, chest, beard, eyelashes (<b>pediculosis pubis / phthiriasis</b>).' }] },
         ] },
         { k: 'table', head: ['Diagnosis', 'How'], rows: [

@@ -210,7 +210,8 @@ export const physiologyHomeostasis: Hb1Lesson = {
         { k: 'h', x: 'Calcium', l: 3 },
         { k: 'p', x: 'Ca<sup>2+</sup> is probably the <b>most widely used intracellular messenger</b>. Its two depots are the <b>extracellular fluid</b> and the <b>endoplasmic reticulum</b> (the <b>sarcoplasmic reticulum</b> in skeletal muscle). It enters the cytosol through Ca<sup>2+</sup> channels and binds <b>calmodulin</b>, <b>four Ca<sup>2+</sup> per calmodulin</b>. The Ca<sup>2+</sup>–calmodulin complex triggers <b>secretion, contraction and enzyme activation</b>.' },
         { k: 'h', x: 'Amplification', l: 3 },
-        { k: 'p', x: 'The first signal sets off a <b>cascade</b>: at each stage more molecules take part, and each stage can amplify the effect <b>hundreds of times</b>. The net result is that <b>one messenger molecule can cause the production of a million products</b>, so a small stimulus produces a large response. One adrenaline molecule activates many G proteins; each adenylyl cyclase makes many cAMP; each PKA phosphorylates many enzymes.' },
+        { k: 'p', x: 'The first signal sets off a <b>cascade</b>: at each stage more molecules take part, and each stage can amplify the effect <b>hundreds of times</b>. The net result is that <b>one messenger molecule can cause the production of a million products</b>, so a small stimulus produces a large response.' },
+        { k: 'ul', items: ['One adrenaline molecule activates many G proteins', 'Each adenylyl cyclase makes many cAMP', 'Each PKA phosphorylates many enzymes.'] },
         { k: 'box', title: 'Worked example', tone: 'formula', blocks: [
           { k: 'p', x: 'If each of four stages amplifies 100-fold: 1 × 100 × 100 × 100 × 100 = <b>10<sup>8</sup></b> product molecules from one hormone molecule. Even three stages give a million (10<sup>6</sup>).' },
         ] },

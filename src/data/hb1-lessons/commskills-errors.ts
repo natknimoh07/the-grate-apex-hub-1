@@ -22,7 +22,7 @@ export const commskillsErrors: Hb1Lesson = {
       kicker: 'Looks like a sentence, is not one',
       blocks: [
         { k: 'term', name: 'Sentence fragment', def: '<mark>A phrase or dependent clause <b>punctuated like a sentence</b> (capital letter, full stop) that does <b>not express a complete thought</b>.</mark> A true sentence needs a <b>subject</b>, a <b>finite verb</b> and a <b>complete thought</b>; a fragment lacks at least one.' },
-        { k: 'p', x: 'Fragments leave you waiting: “When I was going home.” “By the coconut tree.” “Whenever I am waiting for an important phone call.” “At the end of the movie, when the battle began.” “Although I had never played soccer before.”' },
+        { k: 'p', x: '<b>Fragments leave you waiting:</b> “When I was going home.” “By the coconut tree.” “Whenever I am waiting for an important phone call.” “At the end of the movie, when the battle began.” “Although I had never played soccer before.”' },
         { k: 'table', head: ['Type', 'Fragment', 'Revised'], rows: [
           { c: ['<b>Dependent-word</b>: begins with after, until, when, although, because, if, since…', 'After I cashed my paycheck. I treated myself to dinner. / I won’t leave the house. Until I hear from you.', 'After I cashed my paycheck, I treated myself to dinner. / I won’t leave the house until I hear from you.'] },
           { c: ['<b>-ing</b>: an -ing word near the start, no subject or full verb', 'Boatemaa walked all over the neighbourhood yesterday. Trying to find her dog.', '…yesterday trying to find her dog. (or: She was trying to find her dog.)'] },

@@ -117,7 +117,7 @@ export const medgenChromosomes: Hb1Lesson = {
           '<b>Ploidy</b> = the number of <b>complete chromosome sets</b> (haploid 1, diploid 2, triploid 3), not the number of chromosomes or amount of DNA. <b>Euploidy</b> = normal multiples; <b>aneuploidy</b> = gain or loss of single chromosomes; both change gene dosage.',
           'A <b>complete hydatidiform mole</b> has only <b>paternal</b> chromosomes: usually <b>46,XX</b> (an empty egg fertilised by one sperm, which duplicates); 46,XY (two sperm) is less common.',
         ] }] },
-        { k: 'box', title: 'DNA content in spermatogenesis', tone: 'formula', blocks: [{ k: 'p', x: 'DNA is copied in S phase before meiosis, so a <b>primary spermatocyte</b> (still diploid in chromosome number) holds <b>4n</b> DNA, the most of the lineage; a <b>secondary spermatocyte</b> has 2n; <b>spermatids and sperm</b> 1n. The same logic: a somatic cell is 2n in G1 and 4n from late S to mitosis.' }] },
+        { k: 'box', title: 'DNA content in spermatogenesis', tone: 'formula', blocks: [{ k: 'ul', items: ['DNA is copied in S phase before meiosis, so a <b>primary spermatocyte</b> (still diploid in chromosome number) holds <b>4n</b> DNA, the most of the lineage', 'A <b>secondary spermatocyte</b> has 2n', '<b>Spermatids and sperm</b> 1n.'] }, { k: 'p', x: 'The same logic: a somatic cell is 2n in G1 and 4n from late S to mitosis.' }] },
       ],
     },
     {

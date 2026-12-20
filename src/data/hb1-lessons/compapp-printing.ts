@@ -59,7 +59,9 @@ export const compappPrinting: Hb1Lesson = {
       kicker: 'Text on every page',
       blocks: [
         { k: 'p', x: 'Headers and footers put a title, date, page number or any text at the top or bottom of <b>every</b> printed page, in any font, style and size. By default Excel uses <b>none</b>. <mark>Open Page Setup → <b>Header/Footer</b>: a sample of the current one shows; pick a <b>predefined</b> one from the Header or Footer drop-down lists, or click <b>Custom Header</b> / <b>Custom Footer</b>.</mark>' },
-        { k: 'p', x: 'The Header and Footer dialogs are identical apart from their titles, with <b>three sections</b>: left, centre and right-aligned. Click a section and type, or click a <b>code button</b> (page number, total pages, date, time, file name, sheet name, picture) to insert a code. From the keyboard, <b>Alt + L, C or R</b> jumps to the left, centre or right section; Tab moves between buttons and Enter presses one; <b>Alt + Enter</b> starts a new line. OK to finish.' },
+        { k: 'p', x: 'The Header and Footer dialogs are identical apart from their titles, with <b>three sections</b>: left, centre and right-aligned. Click a section and type, or click a <b>code button</b> (page number, total pages, date, time, file name, sheet name, picture) to insert a code.' },
+        { k: 'ul', items: ['From the keyboard, <b>Alt + L, C or R</b> jumps to the left, centre or right section', 'Tab moves between buttons and Enter presses one', '<b>Alt + Enter</b> starts a new line.'] },
+        { k: 'p', x: 'OK to finish.' },
       ],
     },
     {
@@ -69,9 +71,11 @@ export const compappPrinting: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'Excel prints the whole worksheet unless you set a <b>print area</b>, which may hold several ranges. <b>Page Layout → Print Area → Set Print Area</b>, or Page Setup → Sheet tab → click in <b>Print area</b> and select the range (use <b>Collapse Dialog</b> to see the sheet and Expand to return); for more areas type a <b>comma</b> and select the next, in the order to print; OK.' },
         { k: 'p', x: '<mark>Excel marks the area with <b>dashed lines</b> (which also show automatic and manual page breaks) and creates a named range called <b>Print_Area</b>.</mark> To remove it, delete the entry in the Print area box, or <b>Print Area → Clear Print Area</b>.' },
-        { k: 'p', x: 'A <b>page break</b> marks where one printed page ends and the next begins. <b>Manual breaks</b> override automatic ones (which then reposition). For a <b>vertical</b> break (sides only) put the active cell in <b>row 1</b>, in the column to the right of where the break goes; for a <b>horizontal</b> break (top and bottom only) put it in <b>column A</b>, in the row below the break; then right-click → <b>Insert Page Break</b> (or Page Layout → Breaks).' },
+        { k: 'p', x: 'A <b>page break</b> marks where one printed page ends and the next begins. <b>Manual breaks</b> override automatic ones (which then reposition).' },
+        { k: 'ul', items: ['For a <b>vertical</b> break (sides only) put the active cell in <b>row 1</b>, in the column to the right of where the break goes', 'For a <b>horizontal</b> break (top and bottom only) put it in <b>column A</b>, in the row below the break', 'Then right-click → <b>Insert Page Break</b> (or Page Layout → Breaks).'] },
         { k: 'p', x: 'A manual break stays until removed: put the active cell just below or right of it → Breaks → <b>Remove Page Break</b>; select the whole sheet → <b>Reset All Page Breaks</b> to remove all at once.' },
-        { k: 'p', x: '<b>Print preview</b> (File → Print) shows miniature pages. <b>Zoom</b> in by clicking the zoom button or clicking with the magnifying glass, again to zoom out; <b>Next</b> and <b>Previous</b> change pages (greyed when there are none); print straight from the preview, open <b>Page Setup</b> from it, and press <b>Esc</b> to return to the worksheet.' },
+        { k: 'p', x: '<b>Print preview</b> (File → Print) shows miniature pages.' },
+        { k: 'ul', items: ['<b>Zoom</b> in by clicking the zoom button or clicking with the magnifying glass, again to zoom out', '<b>Next</b> and <b>Previous</b> change pages (greyed when there are none)', 'Print straight from the preview, open <b>Page Setup</b> from it, and press <b>Esc</b> to return to the worksheet.'] },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Select → check breaks → printer → Page Setup → preview → print.',
           'Page Setup tabs: Page (size, orientation, scaling), Margins (centre), Header/Footer, Sheet (print area, titles, gridlines, headings, order).',

@@ -23,7 +23,8 @@ export const compappFunctions: Hb1Lesson = {
       kicker: 'Formulas Excel has already written',
       blocks: [
         { k: 'p', x: '<mark>A <b>built-in (predefined) function</b> is a formula the Excel developers have already defined, so you need not write it.</mark> Totalling A1:A1000 by hand means =A1+A2+…+A1000; with a function it is <b>=SUM(A1:A1000)</b>. Without functions, Excel would hardly be better than a calculator.' },
-        { k: 'p', x: 'Why use a function such as <b>PMT</b> instead of writing the loan formula yourself? The loan equation has many complex terms; you would likely make <b>typing errors</b>; Excel calculates a built-in function <b>faster</b> than your own formula; and it takes <b>fewer keystrokes</b>.' },
+        { k: 'p', x: 'Why use a function such as <b>PMT</b> instead of writing the loan formula yourself?' },
+        { k: 'ul', items: ['The loan equation has many complex terms', 'You would likely make <b>typing errors</b>', 'Excel calculates a built-in function <b>faster</b> than your own formula', 'It takes <b>fewer keystrokes</b>.'] },
         { k: 'table', head: ['Part', 'Rule'], rows: [
           { c: ['Name', 'Comes right after the = sign (the = is needed only once, before the first function in the cell)'] },
           { c: ['<b>Arguments</b>', 'The data the function works on, in <b>brackets</b>, separated by <b>commas</b>: a constant (100), a reference (B10:B20) or another function (a <b>nested</b> function)'] },

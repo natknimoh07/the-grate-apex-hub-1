@@ -32,7 +32,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
           '<b>Describe</b> every mechanism that moves substances across it.',
         ] },
         { k: 'h', x: 'What changes the TBW', l: 3 },
-        { k: 'p', x: 'TBW is usually quoted as a percentage of body weight. It is <i>not</i> the same in everyone; four things change it:' },
+        { k: 'p', x: '<b>TBW</b> is usually quoted as a percentage of body weight. It is <i>not</i> the same in everyone; four things change it:' },
         { k: 'table', head: ['Factor', 'Effect on TBW (% of body weight)'], rows: [
           { c: ['<b>Age</b>', 'Falls with age: ≈ <b>73%</b> in infants, ≈ <b>60%</b> in adults, as low as <b>45%</b> in old age'] },
           { c: ['<b>Obesity</b>', 'Inversely related to body fat: adipose tissue is the <b>least hydrated</b> tissue in the body'] },
@@ -274,7 +274,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
           { k: 'p', x: '<b>J = −D A (dc/dx)</b>. The diffusive flux J is <b>directly proportional</b> to the <b>concentration difference</b>, the <b>surface area</b> (A) and the <b>diffusion coefficient</b> (D), and <b>inversely proportional to the membrane thickness</b> (dx).' },
           { k: 'p', x: '<b>D ∝ P / √mw</b>: D depends on the membrane’s permeability (P) to the substance and falls with the square root of its molecular weight (mw). The law applies to <b>steady state</b> systems; the negative sign cancels the negative gradient, since flux runs down the gradient.' },
         ] },
-        { k: 'p', x: 'Fick’s law explains a lot of disease: emphysema destroys lung surface area, and pulmonary oedema thickens the barrier; both cut the diffusion of oxygen.' },
+        { k: 'p', x: '<b>Fick’s law</b> explains a lot of disease: emphysema destroys lung surface area, and pulmonary oedema thickens the barrier; both cut the diffusion of oxygen.' },
         { k: 'h', x: 'Ionic diffusion through channels', l: 3 },
         { k: 'p', x: 'Ions are charged, so they are <b>relatively insoluble in lipid</b>. They diffuse through <b>protein channels</b>: hydrophilic pores that run across the bilayer. Channels may be <b>selectively permeable</b> to certain ions, and may be <b>opened or closed by gates</b>:' },
         { k: 'table', head: ['Gated channel', 'Opens when'], rows: [
@@ -308,7 +308,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
           { c: ['<b>Inhibition</b>', 'Substances <b>not structurally related</b> can block transport; e.g. the Na<sup>+</sup>–K<sup>+</sup>-ATPase pump is inhibited by <b>digoxin</b>'] },
         ] },
         { k: 'box', title: 'Exam favourite', tone: 'recall', blocks: [
-          { k: 'p', x: 'Simple diffusion rises in a straight line with concentration; carrier-mediated transport curves and flattens (saturation). If a graph levels off, it is carrier-mediated.' },
+          { k: 'p', x: '<b>Simple diffusion</b> rises in a straight line with concentration; carrier-mediated transport curves and flattens (saturation). If a graph levels off, it is carrier-mediated.' },
         ] },
       ],
     },

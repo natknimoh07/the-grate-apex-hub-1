@@ -125,7 +125,7 @@ export const bmcAlkynes: Hb1Lesson = {
       blocks: [
         { k: 'p', x: '<b>Alkynes</b> have a carbon–carbon <b>triple bond</b> and the general formula <b>C<sub>n</sub>H<sub>2n−2</sub></b>. The simplest is <b>ethyne (acetylene)</b>, C<sub>2</sub>H<sub>2</sub>, H–C≡C–H.', lede: 1 },
         { k: 'p', x: '<mark>A carbon with only two bonding partners needs only two hybrid orbitals: the 2s mixes with one 2p to give two <b>sp</b> orbitals pointing <b>180°</b> apart, so the molecule is <b>linear</b>.</mark> Two p orbitals are left on each carbon; they overlap to give <b>two π bonds</b> on top of the σ bond — the triple bond. A linear alkyne cannot have cis/trans isomers.' },
-        { k: 'p', x: 'Alkynes are weakly or non-polar, cannot hydrogen-bond, have relatively low melting and boiling points, and do not dissolve in water.' },
+        { k: 'p', x: '<b>Alkynes</b> are weakly or non-polar, cannot hydrogen-bond, have relatively low melting and boiling points, and do not dissolve in water.' },
       ],
     },
     {

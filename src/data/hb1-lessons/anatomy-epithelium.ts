@@ -45,7 +45,7 @@ export const anatomyEpithelium: Hb1Lesson = {
           { title: 'Polarity', blocks: [{ k: 'p', x: 'An <b>apical</b> surface faces a free surface or a lumen (and may carry cilia or microvilli); a <b>basal</b> surface sits on the <b>basement membrane</b>.' }] },
           { title: 'Free surface + basement membrane', blocks: [{ k: 'p', x: 'Every epithelium <b>always has a free surface</b> and <b>sits on a basement membrane</b> over connective tissue (the lamina propria).' }] },
           { title: 'Avascular but innervated', blocks: [{ k: 'p', x: 'No blood vessels: nutrients diffuse from vessels in the <b>underlying connective tissue</b>. Nerve endings do enter it.' }] },
-          { title: 'Regenerative', blocks: [{ k: 'p', x: 'Lost cells are replaced quickly by division, which suits surfaces exposed to wear.' }] },
+          { title: 'Regenerative', blocks: [{ k: 'p', x: '<b>Lost cells</b> are replaced quickly by division, which suits surfaces exposed to wear.' }] },
         ] },
         { k: 'box', title: 'Exam tip', tone: 'recall', blocks: [{ k: 'p', x: 'The self-assessment asks for <b>six characteristics</b>: cellularity, tight adhesion (junctions), polarity, a free surface on a basement membrane, avascular but innervated, and regeneration.' }] },
       ],
@@ -228,7 +228,7 @@ export const anatomyEpithelium: Hb1Lesson = {
       blocks: [
         { k: 'p', x: '<mark>A <b>tissue</b> is a group of cells of similar embryonic origin specialised for particular functions; an <b>organ</b> is two or more tissues working together.</mark> <b>Histology</b> is the study of tissues. A <b>pathologist</b> is a doctor who examines cells and tissues for changes that point to disease; a <b>biopsy</b> removes living tissue for microscopy, while an <b>autopsy</b> examines the body after death.' },
         { k: 'h', x: 'How a slide is made', l: 3 },
-        { k: 'p', x: 'Fresh tissue is colourless, soft and moist and shows little, so it is processed in seven steps that keep the cells looking as they did in life:' },
+        { k: 'p', x: '<b>Fresh tissue</b> is colourless, soft and moist and shows little, so it is processed in seven steps that keep the cells looking as they did in life:' },
         { k: 'step', n: '1', title: 'Fixation', blocks: [{ k: 'p', x: 'Stops the tissue in its state at death and stops its own enzymes digesting it. Routine fixatives: <b>10% neutral buffered formaldehyde</b> (formalin) or <b>3% phosphate-buffered glutaraldehyde</b>.' }] },
         { k: 'step', n: '2', title: 'Dehydration', blocks: [{ k: 'p', x: 'Rising concentrations of <b>ethanol</b> until all the water is replaced by absolute ethanol.' }] },
         { k: 'step', n: '3', title: 'Clearing', blocks: [{ k: 'p', x: 'Several changes of <b>xylol (xylene) or chloroform</b> replace the ethanol (these mix with wax; ethanol does not).' }] },

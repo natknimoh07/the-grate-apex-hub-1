@@ -175,7 +175,8 @@ export const anatomyEmbryology: Hb1Lesson = {
       kicker: 'Chorion, decidua, amnion, yolk sac and cord',
       blocks: [
         { k: 'p', x: 'The <b>fetal membranes</b> (chorion, amnion, yolk sac, allantois, umbilical cord) come from the zygote but form no part of the embryo. <b>Villi</b> develop in three stages: <b>primary</b> (cytotrophoblast core in syncytium, end of week 2), <b>secondary</b> (mesoderm core) and <b>tertiary</b> (blood vessels in the core, end of week 3).' },
-        { k: 'p', x: '<mark>The villous vessels join the embryo’s circulation, so when the heart starts beating in <b>week 4</b> the placenta is ready.</mark> A <b>cytotrophoblastic shell</b> anchors the sac; <b>stem (anchoring)</b> villi reach the decidua; <b>free (terminal)</b> villi branch from them and do the exchange.' },
+        { k: 'p', x: '<mark>The villous vessels join the embryo’s circulation, so when the heart starts beating in <b>week 4</b> the placenta is ready.</mark>' },
+        { k: 'ul', items: ['A <b>cytotrophoblastic shell</b> anchors the sac', '<b>Stem (anchoring)</b> villi reach the decidua', '<b>Free (terminal)</b> villi branch from them and do the exchange.'] },
         { k: 'table', head: ['Decidua', 'Position'], rows: [
           { c: ['<b>Decidua basalis</b>', 'Under the embryo, where the <b>chorion frondosum</b> attaches: the <b>maternal part</b> of the placenta'] },
           { c: ['<b>Decidua capsularis</b>', 'Over the embryo, facing the cavity; its villi regress (<b>chorion laeve</b>, smooth chorion)'] },
