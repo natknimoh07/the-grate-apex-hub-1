@@ -160,9 +160,7 @@ export default function SocialScreen() {
         sideWidth={width >= 1180 ? 380 : 340}
         main={
           <View style={styles.column}>
-            {activityCard}
-            <WeeklyChallengeCard />
-            <LearningWeekCard />
+            {circle}
             <LeagueCard />
             <BattlesCard />
             <StudyGamesCard />
@@ -170,7 +168,9 @@ export default function SocialScreen() {
         }
         side={
           <View style={styles.column}>
-            {circle}
+            {activityCard}
+            <WeeklyChallengeCard />
+            <LearningWeekCard />
             {soon}
           </View>
         }
