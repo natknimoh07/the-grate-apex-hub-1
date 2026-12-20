@@ -113,7 +113,7 @@ export const cellstructTechniques: Hb1Lesson = {
         ] },
         { k: 'step', n: '2', title: 'Dehydration and embedding', blocks: [
           { k: 'p', x: 'Water must go: in the EM it would destroy the <b>vacuum</b>, and soft tissue must be supported to be cut. <b>Dehydrate</b> through increasing ethanol (e.g. 70% → 90% → absolute), <b>clear</b> with a wax solvent (<b>xylene</b>), then <b>infiltrate</b> with molten <b>paraffin wax</b>. For EM, use <b>epoxy resin</b> (e.g. <b>Araldite</b>) with propylene oxide in place of xylene, then bake to polymerise.' },
-          { k: 'p', x: 'Thick plant sections can simply be sandwiched in <b>raw carrot</b> or unripe pawpaw; wax allows thinner sections; resin is rigid enough for <b>ultrathin</b> EM sections.' },
+          { k: 'ul', items: ['Thick plant sections can simply be sandwiched in <b>raw carrot</b> or unripe pawpaw', 'Wax allows thinner sections', 'Resin is rigid enough for <b>ultrathin</b> EM sections.'] },
         ] },
         { k: 'step', n: '3', title: 'Sectioning', blocks: [
           { k: 'p', x: 'Electrons penetrate poorly: a thick specimen scatters them all and gives a poor, low-contrast image. A <b>microtome</b> (specimen holder, sharp edge, thickness control) cuts sections:' },

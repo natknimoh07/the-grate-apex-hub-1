@@ -29,7 +29,7 @@ export const statsDescriptive: Hb1Lesson = {
           { c: ['<b>Mode</b>', 'The <b>most frequent</b> value (there may be several, or none)', 'Most common disease; the only one that works for categories'] },
         ] },
         { k: 'step', n: '1', title: 'Worked example: systolic BP of 7 patients', blocks: [{ k: 'p', x: '118, 120, 122, 125, 130, 130, 140 mmHg. <b>Mean</b> = 885 / 7 = <b>126.4</b>. <b>Median</b>: n = 7 is odd, so the 4th value, <b>125</b>. <b>Mode</b>: 130 appears twice, so <b>130</b>. The typical systolic BP is about 126 mmHg.' }] },
-        { k: 'box', title: 'Which one to report', tone: 'gold', blocks: [{ k: 'p', x: 'The mean uses every value but is <b>pulled by outliers</b>; the <b>median resists outliers</b>, so it suits skewed data such as length of hospital stay; the mode is <b>unaffected</b> by extremes and is the only choice for categories.' }] },
+        { k: 'box', title: 'Which one to report', tone: 'gold', blocks: [{ k: 'ul', items: ['The mean uses every value but is <b>pulled by outliers</b>', 'The <b>median resists outliers</b>, so it suits skewed data such as length of hospital stay', 'The mode is <b>unaffected</b> by extremes and is the only choice for categories.'] }] },
       ],
     },
     {

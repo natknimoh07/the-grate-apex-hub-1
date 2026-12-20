@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIR = 'src/data/hb1-lessons';
-const SKIP = /^(abbreviations|fractions|index|pictures|practice-ids|bmc-figures|bmc-pictures|anatomy-reading-micrographs|anatomy-atlas-.*)\.ts$/;
+const SKIP = /^(bmc-[a-z0-9-]+|abbreviations|fractions|index|pictures|practice-ids|bmc-figures|bmc-pictures|anatomy-reading-micrographs|anatomy-atlas-.*)\.ts$/;
 const apply = process.argv.includes('--apply');
 const list = process.argv.includes('--list');
 const vis = (s) => s.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, 'x');
@@ -89,6 +89,29 @@ function enumSentence(s) {
   return { intro, items: items.map(cap), ordered: true };
 }
 
+/** A whole paragraph that is one sentence of semicolon clauses (no colon): every clause becomes a bullet. */
+function semiParagraph(x) {
+  if (x.includes('<mark>') || /:\s/.test(vis(x)) || spans(x).length !== 1 || vis(x).length > 700) return null;
+  const items = splitSemis(x);
+  if (items.length < 3 || items.length > 6 || items.some((i) => vis(i).length < 20) || !items.every(balanced)) return null;
+  items[items.length - 1] = items[items.length - 1].replace(/^(and|or)\s+/i, '');
+  return { intro: '', items: items.map(cap), ordered: false };
+}
+
+/** Three or more consecutive "Label: text." sentences: one bullet each, the label in bold. */
+function labelParagraph(x) {
+  if (x.includes('<mark>')) return null;
+  const ss = spans(x).map(([a, b]) => x.slice(a, b));
+  const isLabel = (s) => /^[A-Z][A-Za-z’ ,\/-]{2,38}:\s/.test(s) && balanced(s);
+  let i = 0;
+  while (i < ss.length && !isLabel(ss[i])) i++;
+  let j = i;
+  while (j < ss.length && isLabel(ss[j])) j++;
+  if (j - i < 3) return null;
+  const items = ss.slice(i, j).map((s) => s.replace(/^([^:]+:)/, '<b>$1</b>'));
+  return { before: ss.slice(0, i).join(' '), items, after: ss.slice(j).join(' ') };
+}
+
 const MARKERS = /^(However|But|Clinically|This|For example|In |Because|So |Such|These|Therefore|Together|Another|Also|Unlike|Its |Their |If |When |Once |Here|Both|Similarly|Note|Check|Remember)/;
 function split(p) {
   const ss = spans(p);
@@ -147,6 +170,17 @@ for (const f of fs.readdirSync(DIR).sort()) {
       blocks = [P(introP, lede), UL(r), ...(after ? [P(after)] : [])];
       kind = r.ordered ? 'numbered' : 'bullets';
       totals[kind] += 1;
+    }
+    if (!blocks) {
+      const lp = labelParagraph(x);
+      if (lp && !(lp.after && !balanced(lp.after)) && !(lp.before && !balanced(lp.before))) {
+        blocks = [...(lp.before ? [P(lp.before, lede)] : []), UL({ items: lp.items, ordered: false }), ...(lp.after ? [P(lp.after)] : [])];
+        kind = 'labels'; totals.labels = (totals.labels ?? 0) + 1;
+      }
+    }
+    if (!blocks) {
+      const sp = semiParagraph(x);
+      if (sp) { blocks = [UL(sp)]; kind = 'semis'; totals.semis = (totals.semis ?? 0) + 1; }
     }
     if (!blocks && vis(x).length > 450) {
       const parts = split(x);

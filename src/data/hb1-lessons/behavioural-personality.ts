@@ -75,7 +75,7 @@ export const behaviouralPersonality: Hb1Lesson = {
           { c: ['Latency', '6 to puberty', 'Not really a stage: development is “on hold”'] },
           { c: ['Genital', 'Puberty on', 'Old conflicts reawaken; ends in mature capacity for love'] },
         ] },
-        { k: 'box', title: 'Criticisms', tone: 'trap', blocks: [{ k: 'p', x: 'Freud overemphasised sexuality; his ideas are almost impossible to test scientifically; and latency as a sexless, unimportant period is hard to believe.' }] },
+        { k: 'box', title: 'Criticisms', tone: 'trap', blocks: [{ k: 'ul', items: ['Freud overemphasised sexuality', 'His ideas are almost impossible to test scientifically', 'Latency as a sexless, unimportant period is hard to believe.'] }] },
       ],
     },
     {

@@ -46,7 +46,7 @@ export const biochemistryPracBloodTubes: Hb1Lesson = {
       kicker: 'Procedure and precautions',
       blocks: [
         { k: 'step', n: '1', title: 'Prepare', blocks: [{ k: 'p', x: '<mark>Tie a <b>tourniquet</b> on the upper arm; look for and <b>feel</b> the vein; disinfect the site with an alcohol swab and <b>let it dry</b>.</mark>' }] },
-        { k: 'step', n: '2', title: 'Draw', blocks: [{ k: 'p', x: 'Insert the needle <b>bevel up</b>; draw the blood the tests need; <b>loosen the tourniquet</b>; withdraw the needle.' }] },
+        { k: 'step', n: '2', title: 'Draw', blocks: [{ k: 'ul', items: ['Insert the needle <b>bevel up</b>', 'Draw the blood the tests need', '<b>Loosen the tourniquet</b>', 'Withdraw the needle.'] }] },
         { k: 'step', n: '3', title: 'Finish', blocks: [{ k: 'p', x: 'Press on the gauze with enough pressure, apply a bandage, and put the blood into the <b>right tube</b>.' }] },
         { k: 'box', title: 'Precautions', tone: 'red', blocks: [{ k: 'ul', items: [
           'Clean and disinfect the site properly.',

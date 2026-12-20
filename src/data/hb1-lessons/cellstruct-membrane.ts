@@ -128,7 +128,7 @@ export const cellstructMembrane: Hb1Lesson = {
         { k: 'p', x: 'Shows <b>where a radioactive label is</b> in a tissue, cell, organelle or molecule; very sensitive, and quantitative with a densitometer. Common isotopes: <b>³H (tritium), ¹⁴C, ³²P, ⁴⁵Ca, ³⁵S</b>. E.g. incubate tissue with radioactive <b>amino acids</b> to find sites of <b>protein synthesis</b>.' },
         { k: 'step', n: '1', title: 'Label', blocks: [{ k: 'p', x: 'Incubate the tissue with the radioactive precursor; it is built into cell parts. Section it.' }] },
         { k: 'step', n: '2', title: 'Expose', blocks: [{ k: 'p', x: 'Cover with photographic emulsion. <b>Beta particles</b> from the isotope activate nearby <b>silver halide</b> crystals, and Ag<sup>+</sup> is reduced to black <b>silver</b>.' }] },
-        { k: 'step', n: '3', title: 'Develop and fix', blocks: [{ k: 'p', x: 'Fixer washes away unexposed crystals; <b>silver grains</b> mark the sites of the label; view under the microscope.' }] },
+        { k: 'step', n: '3', title: 'Develop and fix', blocks: [{ k: 'ul', items: ['Fixer washes away unexposed crystals', '<b>Silver grains</b> mark the sites of the label', 'View under the microscope.'] }] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'ul', items: [
           'The deck says sensitivity is improved by exposing at “70 °C”. It should be <b>−70 °C</b> (low temperature, with pre-flashed film).',
           'The deck calls a <b>barium meal</b> “an isotope of barium”. A barium meal is <b>barium sulfate</b>, a non-radioactive <b>contrast medium</b> that shows the gut on X-ray; it is not autoradiography.',

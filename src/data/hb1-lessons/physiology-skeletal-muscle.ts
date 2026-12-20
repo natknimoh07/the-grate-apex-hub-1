@@ -56,7 +56,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
           { c: ['Muscle fibre (one cell)', '<b>Endomysium</b>'] },
           { c: ['Myofibril (inside the fibre)', '— made of <b>myofilaments</b>: thick and thin'] },
         ] },
-        { k: 'box', title: 'Memory aid', tone: 'recall', blocks: [{ k: 'p', x: '<b>Epi</b> = upon (outside everything); <b>peri</b> = around (the bundle); <b>endo</b> = within (each cell).' }] },
+        { k: 'box', title: 'Memory aid', tone: 'recall', blocks: [{ k: 'ul', items: ['<b>Epi</b> = upon (outside everything)', '<b>Peri</b> = around (the bundle)', '<b>Endo</b> = within (each cell).'] }] },
         { k: 'h', x: 'The skeletal muscle fibre', l: 3 },
         ostx('1022-muscle-fibers-small.jpg', 801, 642, 'A skeletal muscle fibre: sarcolemma, peripheral nuclei, myofibrils, sarcoplasmic reticulum and the bands of the sarcomere.', 'The nuclei sit at the edge under the sarcolemma, because the centre is packed with myofibrils. The sarcoplasmic reticulum wraps each myofibril like a lace sleeve: that is the calcium store.'),
         { k: 'ul', items: [
@@ -184,7 +184,7 @@ export const physiologySkeletalMuscle: Hb1Lesson = {
           'Respiration is <b>much slower</b> but makes ATP <b>continuously and efficiently</b>; fibres using it fatigue slowly.',
           '<b>All the systems are active at all times</b>; one dominates depending on the intensity and duration of exercise.',
         ] },
-        { k: 'box', title: 'Apply it', tone: 'life', blocks: [{ k: 'p', x: 'A 100 m sprint (about 10 s) runs on stored ATP and creatine phosphate; a 400 m on glycolysis (the burn of lactic acid); a marathon on aerobic respiration of glucose and fat.' }] },
+        { k: 'box', title: 'Apply it', tone: 'life', blocks: [{ k: 'ul', items: ['A 100 m sprint (about 10 s) runs on stored ATP and creatine phosphate', 'A 400 m on glycolysis (the burn of lactic acid)', 'A marathon on aerobic respiration of glucose and fat.'] }] },
       ],
     },
     {
