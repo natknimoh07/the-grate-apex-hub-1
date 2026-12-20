@@ -76,6 +76,8 @@ export default function LearnScreen() {
   const querySelection = makeClassSelection(param(params.viewClass), Number(param(params.viewSemester)));
   const viewing = querySelection ?? ownSelection;
   const viewingOwnClass = sameClassSelection(viewing, ownSelection);
+  // Whether today's Question of the Day is still unanswered; null until it has been looked up, and then kept for the visit.
+  const [qotdOpen, setQotdOpen] = useState<boolean | null>(null);
   const [browseOpen, setBrowseOpen] = useState(Boolean(querySelection && !viewingOwnClass));
   const { progress, inputs, memory, attempts, now } = useLearning();
   const season = wrappedSeason(now);
@@ -453,13 +455,15 @@ export default function LearnScreen() {
       <ReviewCalendar memory={memory} attempts={attempts} now={now} />
     </Card>
   );
+  const qotd = <QuestionOfTheDay onReady={(open) => setQotdOpen((was) => (was === null ? open : was))} />;
   const studyHub = (
     <View style={styles.column}>
       {wrappedCard}
       {viewingOwnClass ? <PaperMockCard classId={ownSelection?.classId} now={now} /> : null}
-      {/* Courses across the page, then the Question of the Day (owner, 2026-10-31: a new arrangement). */}
+      {/* An unanswered Question of the Day comes first, with its glow, so it is seen before the tall course cards (owner, 2026-12-20); once answered it sits under them. */}
+      {qotdOpen !== false ? qotd : null}
       <LegacyCourseList courses={legacyCourses} selection={viewing as ClassSelection} headerRight={originate && !browseOpen ? <Button label="Other classes" variant="ghost" size="sm" onPress={() => setBrowseOpen(true)} /> : undefined} />
-      <QuestionOfTheDay />
+      {qotdOpen === false ? qotd : null}
       {ownSelection && viewingOwnClass ? (
         <ExamCountdownCard
           lessonsLeft={currentCompletion.total - currentCompletion.completed}

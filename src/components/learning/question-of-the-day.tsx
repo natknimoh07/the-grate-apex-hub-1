@@ -7,6 +7,7 @@ import { QuestionCard } from '@/components/question-card';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card } from '@/components/ui/interactive';
+import { Glow } from '@/components/ui/tile-grid';
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { Pill } from '@/components/ui/pill';
 import { Type, type ThemeColors } from '@/constants/theme';
@@ -28,7 +29,8 @@ import { awardXp } from '@/data/progress';
 // class tally — see data/qotd.ts.
 type Status = 'loading' | 'open' | 'saved' | 'elsewhere' | 'not-saved' | 'local';
 
-export function QuestionOfTheDay() {
+/** `onReady` is told once, when today's answer has been looked up, whether the question is still open (the Study page puts an unanswered one above the courses). */
+export function QuestionOfTheDay({ onReady }: { onReady?: (open: boolean) => void } = {}) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const experience = useExperience();
@@ -64,6 +66,7 @@ export function QuestionOfTheDay() {
       }
       if (!alive) return;
       const answered = local ? findQotdQuestion(local.questionId) : null;
+      onReady?.(!(local && answered) && !cloud);
       if (local && answered) {
         setAnsweredId(answered.id);
         setAnswer(local.pick);
@@ -129,8 +132,9 @@ export function QuestionOfTheDay() {
   );
   const question_ = <QuestionCard question={question} value={answer} onChange={status === 'open' ? setAnswer : () => undefined} revealed={revealed} shuffleSeed={day} compact />;
 
-  return (
-    <Card style={styles.card}>
+  // A gold glow keeps pulsing until today's question is answered (owner, 2026-12-20), so nobody scrolls past it.
+  const card = (
+    <Card style={[styles.card, status === 'open' && !revealed && { borderColor: colors.accent, borderWidth: 1.5 }]}>
       {wide ? null : details}
       <View style={wide ? styles.wideRow : undefined}>
         <View style={wide ? styles.wideQuestion : undefined}>{question_}</View>
@@ -144,6 +148,8 @@ export function QuestionOfTheDay() {
       {wide ? null : after()}
     </Card>
   );
+  // The wrapper stays when the glow goes, so answering does not rebuild the question.
+  return <Glow active={status === 'open' && !revealed} color={colors.accent} radius={originate ? 12 : 22}>{card}</Glow>;
 
   function after() {
     return revealed ? (

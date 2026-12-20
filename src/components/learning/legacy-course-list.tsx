@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
 import { CourseCoverImage } from '@/components/learning/course-cover';
 import { LegacyCourseTile } from '@/components/learning/legacy-course-tile';
@@ -40,6 +40,10 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
   }, []);
   const completed = useMemo(() => new Set(progress.completedLessons), [progress.completedLessons]);
   const needsList = courses.some((course) => !course.subject);
+  // The picture frame: square on a phone, a little taller on a laptop, so a tall picture shows whole
+  // without making the card taller than the screen.
+  const wide = useWindowDimensions().width >= 700;
+  const poster = wide ? { aspectRatio: 0.92, maxHeight: 460 } : { aspectRatio: 1 };
 
   return (
     <View style={styles.column}>
@@ -54,18 +58,18 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
           const next = own.find((lesson) => !completed.has(lesson.id));
           const cover = courseCover(course.id);
           const body = (
-            <View style={cover ? styles.bodyWithCover : styles.body}>
+            <View style={styles.body}>
               <Interactive
                 onPress={() => router.push(routes.legacyCourse(course.id))}
                 accessibilityRole="link"
                 accessibilityLabel={`${course.name}. ${loading ? 'Loading lessons' : `${done} of ${own.length} lessons completed`}`}
-                style={({ hovered }) => [styles.main, cover && styles.mainWithCover, hovered && styles.hovered]}
+                style={({ hovered }) => [styles.main, hovered && styles.hovered]}
               >
                 <View style={styles.top}>
                   {cover ? null : <LegacyCourseTile course={course} size={48} />}
                   <View style={styles.flex}>
                     <Text style={styles.name} numberOfLines={2}>{course.name}</Text>
-                    <Text style={cover ? styles.descWithCover : styles.desc} numberOfLines={cover ? 4 : 2}>{course.desc}</Text>
+                    <Text style={cover ? styles.descWithCover : styles.desc} numberOfLines={cover ? 3 : 2}>{course.desc}</Text>
                   </View>
                 </View>
                 <View style={styles.stats}>
@@ -101,8 +105,17 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
             </View>
           );
           return (
-            <Card key={course.id} style={cover ? [styles.card, styles.cardWithCover] : styles.card}>
-              {cover ? <CourseCoverImage cover={cover} style={styles.cover} /> : null}
+            <Card key={course.id} style={styles.card}>
+              {cover ? (
+                <Interactive
+                  onPress={() => router.push(routes.legacyCourse(course.id))}
+                  accessibilityRole="link"
+                  accessibilityLabel={`Open ${course.name}`}
+                >
+                  <CourseCoverImage cover={cover} style={[styles.poster, poster]} />
+                  <View style={[styles.accentLine, { backgroundColor: course.gradient[0] }]} aria-hidden />
+                </Interactive>
+              ) : null}
               {body}
             </Card>
           );
@@ -119,14 +132,12 @@ function createStyles(colors: ThemeColors) {
     header: { marginTop: 6 },
     card: { padding: 0, gap: 0, overflow: 'hidden', flexGrow: 1 },
     main: { padding: 16, gap: 16, flexGrow: 1 },
-    // A course with a cover picture (data/course-covers.ts): the picture is a column on the left
-    // that stretches to the card's height and shows the whole picture; the text fills the rest.
-    cardWithCover: { flexDirection: 'row' },
-    cover: { width: '38%', minWidth: 104, maxWidth: 152, alignSelf: 'stretch', minHeight: 190 },
+    // A course with a cover picture (data/course-covers.ts) is a poster card: the whole picture on top
+    // (never cropped; a blurred copy fills what it leaves), the details below.
+    poster: { width: '100%' },
+    accentLine: { height: 3 },
     body: { flexGrow: 1 },
-    bodyWithCover: { flex: 1, minWidth: 0 },
-    mainWithCover: { padding: 14, gap: 14 },
-    descWithCover: { fontSize: 13, lineHeight: 18, color: colors.textSecondary, marginTop: 2 },
+    descWithCover: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 2 },
     hovered: { backgroundColor: colors.surfaceMuted },
     top: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     name: { ...Type.title3, color: colors.text },
