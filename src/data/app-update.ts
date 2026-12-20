@@ -23,9 +23,11 @@ export type AppUpdate = {
   version: string | null;
   /** A check is running (Settings → Check now). */
   checking: boolean;
+  /** "Update now" was pressed and the page is about to reload. */
+  applying: boolean;
 };
 
-let state: AppUpdate = { ready: false, notes: [], version: null, checking: false };
+let state: AppUpdate = { ready: false, notes: [], version: null, checking: false, applying: false };
 const listeners = new Set<() => void>();
 
 export function setAppUpdate(next: Partial<AppUpdate>) {
@@ -113,7 +115,23 @@ export function recoverFromMissingPiece(): boolean {
   return true;
 }
 
+// Replacing the saved pages must never be able to hold the reload back: a slow connection or a busy
+// cache (the service worker saving files at the same time) left "Update now" doing nothing (owner,
+// 2026-12-20). After this long the page reloads anyway; the service worker serves the live page first.
+const APPLY_WAIT_MS = 4000;
+const APPLY_RESET_MS = 10_000;
+let applying = false;
+
 /** Installs the new version: the page loads again from the live site. Only the learner's "Update now" calls this. */
 export function applyAppUpdate() {
-  if (Platform.OS === 'web' && typeof window !== 'undefined') void replaceSavedPages().finally(() => window.location.reload());
+  if (Platform.OS !== 'web' || typeof window === 'undefined' || applying) return;
+  applying = true;
+  setAppUpdate({ applying: true });
+  // If the reload is somehow refused, the button works again.
+  setTimeout(() => {
+    applying = false;
+    setAppUpdate({ applying: false });
+  }, APPLY_RESET_MS);
+  const waited = new Promise<void>((resolve) => setTimeout(resolve, APPLY_WAIT_MS));
+  void Promise.race([replaceSavedPages(), waited]).finally(() => window.location.reload());
 }

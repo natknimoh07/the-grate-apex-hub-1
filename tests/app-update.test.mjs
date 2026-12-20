@@ -46,7 +46,7 @@ describe('what is new in each update', () => {
     // The worker (public/sw.js) answers a page load with its saved copy first and refreshes it only for
     // the next load, so a bare reload kept the old version and the same popup (owner, 2026-12-05).
     const store = read('src/data/app-update.ts');
-    assert.match(store, /replaceSavedPages\(\)\.finally\(\(\) => window\.location\.reload\(\)\)/, 'the reload waits for the saved pages to be replaced');
+    assert.match(store, /Promise\.race\(\[replaceSavedPages\(\), waited\]\)\.finally\(\(\) => window\.location\.reload\(\)\)/, 'the reload waits for the saved pages to be replaced, but never longer than APPLY_WAIT_MS');
     assert.match(store, /name\.startsWith\('grateapex-pwa-'\)/, 'only the app cache is touched');
     assert.doesNotMatch(store, /grateapex-offline/, 'offline study material is never deleted');
     assert.match(store, /cache: 'no-store'/, 'the replacement comes from the network, not the browser cache');
@@ -104,11 +104,12 @@ describe('what is new in each update', () => {
     const watcher = read('src/components/app-update-watcher.tsx');
     assert.doesNotMatch(watcher, /location\.reload/, 'the watcher must offer the update, not reload');
     assert.match(watcher, /onPress=\{applyAppUpdate\}/, '"Update now" installs it');
+    assert.match(watcher, /loading=\{update\.applying\}/, 'the button shows that it is working');
     assert.match(watcher, /label="Later"/);
     const store = read('src/data/app-update.ts');
     assert.equal(store.match(/location\.reload/g)?.length, 1, 'only applyAppUpdate reloads');
     // (\r?\n: files checked out on Windows have CRLF line endings.)
-    assert.match(store, /export function applyAppUpdate\(\) \{\r?\n[^\n]*location\.reload\(\)/);
+    assert.match(store, /export function applyAppUpdate\(\) \{[\s\S]*?location\.reload\(\)/);
     // A new service worker only asks for a check.
     const html = read('src/app/+html.tsx');
     const onChange = html.slice(html.indexOf('const onControllerChange'), html.indexOf('const checkForUpdate'));

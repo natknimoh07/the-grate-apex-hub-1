@@ -155,7 +155,7 @@ function UpdateSheet({ visible, onLater }: { visible: boolean; onLater: () => vo
       footer={
         <View style={styles.footer}>
           <Button label="Later" variant="ghost" onPress={onLater} />
-          <Button label="Update now" onPress={applyAppUpdate} />
+          <Button label={update.applying ? 'Updating…' : 'Update now'} loading={update.applying} onPress={applyAppUpdate} />
         </View>
       }
     >
@@ -214,7 +214,7 @@ export function AppUpdatesRow() {
               : 'The app never restarts by itself for an update: when a new version is out, you choose when to install it.'}
         </Text>
         <View style={styles.rowActions}>
-          {update.ready ? <Button label="Update now" size="sm" onPress={applyAppUpdate} /> : web ? <Button label={update.checking ? 'Checking…' : 'Check now'} size="sm" variant="secondary" disabled={update.checking} onPress={requestUpdateCheck} /> : null}
+          {update.ready ? <Button label={update.applying ? 'Updating…' : 'Update now'} size="sm" loading={update.applying} onPress={applyAppUpdate} /> : web ? <Button label={update.checking ? 'Checking…' : 'Check now'} size="sm" variant="secondary" disabled={update.checking} onPress={requestUpdateCheck} /> : null}
           <Button label="What’s new" size="sm" variant="ghost" onPress={() => setHistory(true)} />
         </View>
       </View>
