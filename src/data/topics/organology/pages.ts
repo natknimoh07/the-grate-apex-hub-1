@@ -551,7 +551,7 @@ export const LESSON_PAGES: Record<1 | 2 | 3 | 4 | 5, Page[]> = {
       slides: [46],
       lecture: ['Three coats: urinary, cardiovascular, male reproductive and female reproductive systems.'],
       teach: [
-        'Four systems follow the basic three-coat plan: the **urinary** passages, the **cardiovascular** system, and the male and female **reproductive** tracts. Their tubes carry urine, blood, sperm or eggs; none of them has to digest or absorb food, so they do without the separate submucosa that the gut needs.',
+        'Four systems follow the basic three-coat plan:\n- The **urinary** passages\n- The **cardiovascular** system\n- The male and female **reproductive** tracts.\nTheir tubes carry urine, blood, sperm or eggs; none of them has to digest or absorb food, so they do without the separate submucosa that the gut needs.',
         '==The **three coats** have different names in different systems, but the plan is the same.== In blood vessels they are the **tunica intima**, **tunica media** and **tunica adventitia**. In the heart, the hollow organ of the cardiovascular system, they are the endocardium, myocardium and epicardium. In the ureter, bladder, uterine tube and ductus deferens they are a mucosa, a muscularis and an adventitia or serosa.',
         'What changes from organ to organ is the detail inside each coat. The ureter has a lining that stretches; the uterine tube has a lining thrown into delicate branching folds; the ductus deferens has an enormously thick muscularis. Those details are how you tell them apart under the microscope.',
       ],
@@ -694,9 +694,9 @@ export const LESSON_PAGES: Record<1 | 2 | 3 | 4 | 5, Page[]> = {
       slides: [54],
       lecture: ['Varied coats: respiratory system.'],
       teach: [
-        'The airways do not follow one fixed plan. Their wall changes as they branch, so the lecture lists the **respiratory** **system** as having **varied** **coats**. The changes follow one rule: an airway must stay open while air moves in and out, and the larger the airway, the more support it needs.',
+        'The airways do not follow one fixed plan. Their wall changes as they branch, so the lecture lists the **respiratory** **system** as having **varied** **coats**.\nThe changes follow one rule:\n- An airway must stay open while air moves in and out\n- The larger the airway\n- The more support it needs.',
         '==The trachea and main bronchi have a mucosa with **respiratory epithelium** (pseudostratified ciliated columnar, with goblet cells), a submucosa with mucous and serous glands, a layer of **hyaline cartilage** and an adventitia.== Inside the lungs the bronchi keep their glands, but their cartilage breaks up into plates, and a layer of smooth muscle appears between the mucosa and the submucosa.',
-        'In the bronchioles the cartilage and glands disappear altogether: the wall is just a folded mucosa, a relatively thick layer of smooth muscle and a thin outer connective tissue. So the number of coats depends on which part of the tree you are looking at, another example of function deciding the wall.',
+        'In the bronchioles the cartilage and glands disappear altogether:\n- The wall is just a folded mucosa\n- A relatively thick layer of smooth muscle\n- A thin outer connective tissue.\nSo the number of coats depends on which part of the tree you are looking at, another example of function deciding the wall.',
       ],
       table: {
         columns: ['Airway', 'Cartilage', 'Glands', 'Smooth muscle'],
@@ -768,7 +768,7 @@ export const LESSON_PAGES: Record<1 | 2 | 3 | 4 | 5, Page[]> = {
       lecture: ['The last pictures of the lecture (slides 58 to 74) have no labels: practice in naming the organ and counting its coats.'],
       teach: [
         '==The last part of the lecture is a run of unlabelled pictures.== For each one, work through the same three questions in order. Is it compact or hollow? If it is hollow, which system does it belong to? So how many **coats** should it have, and what is special about them?',
-        'To decide compact or hollow, look for a lumen. Then look at the lining that faces the lumen: stratified squamous cells suggest the oesophagus; tall columnar cells with glands or villi suggest the stomach or intestine; a thick, many-layered stretchy lining suggests a urinary **organ**; ciliated cells with goblet cells suggest an airway; a single flat layer suggests a blood vessel.',
+        'To decide compact or hollow, look for a lumen.\nThen look at the lining that faces the lumen:\n- Stratified squamous cells suggest the oesophagus\n- Tall columnar cells with glands or villi suggest the stomach or intestine\n- A thick, many-layered stretchy lining suggests a urinary **organ**\n- Ciliated cells with goblet cells suggest an airway\n- A single flat layer suggests a blood vessel.',
         'Then read the wall outwards. A submucosa with glands or lymphoid nodules points to the gut. Cartilage points to the trachea or a bronchus. A very thick muscularis around a tiny lumen points to the ductus deferens. Finally, the outer coat, serosa or adventitia, tells you whether the organ hangs in a cavity or is fixed to its surroundings.',
       ],
       table: {
@@ -902,7 +902,7 @@ export const LESSON_PAGES: Record<1 | 2 | 3 | 4 | 5, Page[]> = {
       coatCount: 'Three layers: endocardium, myocardium, epicardium',
       organ: 'Organ: the **heart**, a three-dimensional drawing from the front, with the aorta, the pulmonary trunk and the coronary vessels on its surface.',
       coats: '==Number of coats: **three layers — endocardium (lining the chambers), myocardium (cardiac muscle) and epicardium (the visceral layer of serous pericardium on its surface)**.==',
-      why: 'Why: the heart is the hollow organ of the cardiovascular system, a three-coat system. Its layers match those of a vessel: the endocardium is continuous with the tunica intima, the myocardium corresponds to the media but is cardiac muscle, and the epicardium is a serosa because the heart sits in the pericardial cavity.',
+      why: 'Why: the heart is the hollow organ of the cardiovascular system, a three-coat system.\nIts layers match those of a vessel:\n- The endocardium is continuous with the tunica intima\n- The myocardium corresponds to the media but is cardiac muscle\n- The epicardium is a serosa because the heart sits in the pericardial cavity.',
       caption: 'The heart from the front, with the great vessels and the coronary vessels (slide 65).',
       note: 'Notice the coronary vessels running on the surface of the heart. They lie in the epicardium, the heart’s outer layer.',
       lecture: 'Unlabelled picture (slide 65).',
@@ -1016,7 +1016,7 @@ export const LESSON_PAGES: Record<1 | 2 | 3 | 4 | 5, Page[]> = {
       organName: 'Trachea',
       organType: 'Tubular (hollow) organ',
       coatCount: 'Four: mucosa, submucosa, cartilage, adventitia',
-      organ: 'Organ: the **trachea**, part of its wall. From the lumen on the right: a respiratory epithelium, a lamina propria and submucosa with glands, a wide band of pale purple hyaline cartilage, and an outer adventitia.',
+      organ: 'Organ: the **trachea**, part of its wall.\nFrom the lumen on the right:\n- A respiratory epithelium\n- A lamina propria and submucosa with glands\n- A wide band of pale purple hyaline cartilage\n- An outer adventitia.',
       coats: '==Number of coats: **four — mucosa, submucosa, cartilage (a C-shaped ring) and adventitia**.==',
       why: 'Why: the cartilage ring holds the trachea open against the fall in pressure when we breathe in, and the mucus from its glands and goblet cells, moved by the cilia, keeps the airway clean.',
       caption: 'The tracheal wall: respiratory epithelium, submucosa, thick hyaline cartilage and adventitia (slide 71).',
