@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIR = 'src/data/hb1-lessons';
-const SKIP = /^(bmc-[a-z0-9-]+|abbreviations|fractions|index|pictures|practice-ids|bmc-figures|bmc-pictures|anatomy-reading-micrographs|anatomy-atlas-.*)\.ts$/;
+const SKIP = process.env.BMC ? /^(?!bmc-(?!figures|pictures))/ : /^(bmc-[a-z0-9-]+|abbreviations|fractions|index|pictures|practice-ids|bmc-figures|bmc-pictures|anatomy-reading-micrographs|anatomy-atlas-.*)\.ts$/;
 const apply = process.argv.includes('--apply');
 const list = process.argv.includes('--list');
 const vis = (s) => s.replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, 'x');
@@ -100,11 +100,13 @@ function semiParagraph(x) {
 
 /** One sentence of three or more semicolon clauses (no colon): every clause becomes a bullet. */
 function semiSentence(s) {
-  if (s.includes('<mark>') || /:\s/.test(vis(s)) || vis(s).length > 800 || /^(algebra-|stats-|commskills-|behavioural-biological)/.test(curFile)) return null;
+  if (s.includes('<mark>') || /:\s/.test(vis(s)) || vis(s).length > 800 || /^behavioural-biological/.test(curFile)) return null;
   const items = splitSemis(s);
+  if (/^(algebra-|stats-)/.test(curFile) && items.some((i) => !/^[A-Z][a-z]{2,}/.test(i) || /[=→∈⊂∪∩≈<>]|&[lg]t;/.test(vis(i)))) return null;
   if (items.some((i) => (i.match(/“/g) || []).length !== (i.match(/”/g) || []).length)) return null;
   if (items.length < 3 || items.length > 8 || items.some((i) => vis(i).length < 14) || !items.every(balanced)) return null;
   items[items.length - 1] = items[items.length - 1].replace(/^(and|or)\s+/i, '');
+  if (items.every((i) => /^\(\d\)\s/.test(i))) return { intro: '', items: items.map((i) => cap(i.replace(/^\(\d\)\s+/, ''))), ordered: true, semi: true };
   return { intro: '', items: items.map(cap), ordered: false, semi: true };
 }
 

@@ -87,7 +87,7 @@ export const statsContinuous: Hb1Lesson = {
           { c: ['μ ± 2.58σ', '99%', '—'] },
           { c: ['μ ± 3σ', '<b>99.7%</b>', '45–135 mg/dL'] },
         ] },
-        { k: 'p', x: '<mark>Interpretation: within ±2 SD “normal”; 2–3 SD borderline (monitor); beyond 3 SD likely abnormal (investigate).</mark> The larger |z|, the more abnormal; compare tail areas with clinical thresholds of 5%, 1% and 0.1%. Outside ±2 SD is 5% (potentially abnormal); outside ±3 SD is 0.3% (likely abnormal).' },
+        { k: 'p', x: '<mark><b>Interpretation:</b> within ±2 SD “normal”; 2–3 SD borderline (monitor); beyond 3 SD likely abnormal (investigate).</mark> The larger |z|, the more abnormal; compare tail areas with clinical thresholds of 5%, 1% and 0.1%. Outside ±2 SD is 5% (potentially abnormal); outside ±3 SD is 0.3% (likely abnormal).' },
         { k: 'step', n: '4a', title: 'The four-step method', blocks: [{ k: 'ul', ol: 1, items: ['Identify the measurement and its μ and σ.', 'Convert: z = (x − μ)/σ.', 'Look up Φ(z) in the standard normal table: Φ(z) is the share at or below x; 1 − Φ(z) the share above.', 'Interpret clinically against the thresholds. Uses: reference ranges, diagnostic tests, growth (percentile) charts, clinical trials and epidemiological models.'] }] },
         { k: 'step', n: '4', title: 'Worked examples from the slides', blocks: [{ k: 'ul', items: [
           'Test result 1.5 in N(0, 1): P(Z ≥ 1.5) = 1 − 0.9332 = <b>0.0668</b>.',

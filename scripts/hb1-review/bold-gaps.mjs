@@ -24,6 +24,7 @@ const vis = (s) => s.replace(/<[^>]+>/g, '');
 function boldIt(raw) {
   if (/<b>|<term|<frac|<n>|<d>/.test(raw)) return null;
   const v = vis(raw);
+  if (curMath && /[=→∈⊂∪∩≈]|&[lg]t;|\^/.test(raw)) return null;
   if (v.length < 60 || /Check this|Check:|Note on this|report it|If you know|\\[^'"]/.test(raw)) return null;
   const toks = splitTags(raw);
   // first text token
@@ -56,11 +57,13 @@ function boldIt(raw) {
   return null;
 }
 
+let curMath = false;
 const totals = { checked: 0, bolded: 0 };
 const log = [];
 for (const f of fs.readdirSync(DIR).sort()) {
-  if (!f.endsWith('.ts') || SKIP.test(f) || MATH.test(f)) continue;
+  if (!f.endsWith('.ts') || SKIP.test(f) ) continue;
   const file = path.join(DIR, f);
+  curMath = MATH.test(f);
   let text = fs.readFileSync(file, 'utf8');
   const crlf = text.includes('\r\n');
   if (crlf) text = text.replace(/\r\n/g, '\n');

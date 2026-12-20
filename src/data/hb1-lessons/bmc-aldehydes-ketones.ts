@@ -74,7 +74,7 @@ export const bmcAldehydes: Hb1Lesson = {
         { k: 'p', x: 'The electron-poor carbonyl carbon attracts <b>nucleophiles</b> — negatively charged (:Nu<sup>−</sup>) or neutral (:Nu). They can attack from either face of the flat group, and the carbon ends up <b>sp<sup>3</sup></b>, a particularly stable state.', lede: 1 },
         { k: 'cards', items: [
           { title: 'Basic (or neutral) conditions — 2 steps', blocks: [{ k: 'p', x: '(1) OH<sup>−</sup> adds to the carbonyl carbon; (2) the oxygen is protonated. Addition is direct because OH<sup>−</sup> is a stronger nucleophile than water.' }] },
-          { title: 'Acidic conditions — 3 steps', blocks: [{ k: 'p', x: '(1) <b>Protonation</b> of the carbonyl oxygen, making the carbon even more electron-poor; (2) <b>addition</b> of the weak nucleophile (water); (3) <b>deprotonation</b>.' }] },
+          { title: 'Acidic conditions — 3 steps', blocks: [{ k: 'ul', ol: 1, items: ['<b>Protonation</b> of the carbonyl oxygen, making the carbon even more electron-poor', '<b>Addition</b> of the weak nucleophile (water)', '<b>Deprotonation</b>.'] }] },
         ] },
         { k: 'p', x: '<mark>Adding <b>H–Y</b> (Y electronegative) across C=O gives an <b>adduct</b>, formed reversibly.</mark> With alcohols, aldehydes give <b>hemiacetals</b> and then <b>acetals</b>.' },
         { k: 'p', x: '<b>Aldehydes are more reactive than ketones</b>: they carry only one large group, so the transition state is less crowded; and with fewer alkyl groups to stabilise it, their carbonyl carbon is more positive. <b>Aromatic aldehydes</b> are less reactive than aliphatic ones, because the ring donates electrons by resonance.' },

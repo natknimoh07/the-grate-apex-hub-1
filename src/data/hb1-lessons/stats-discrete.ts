@@ -90,7 +90,7 @@ export const statsDiscrete: Hb1Lesson = {
       kicker: 'Counts per unit of time or space',
       blocks: [
         { k: 'p', x: 'A <b>Poisson process</b> counts events in a unit of <b>time, area or volume</b>. Assumptions: occurrences in different intervals are <b>random and independent</b>; events are <b>rare</b> (more than one in a tiny interval is negligible, yet any number is possible); probability is <b>proportional to the interval length</b>; the <b>mean equals the variance</b>.' },
-        { k: 'p', x: 'Examples: patients arriving at an emergency department, industrial accidents, radioactive particles emitted, typing errors per page, insurance claims, road repairs per kilometre, telephone calls per minute.' },
+        { k: 'p', x: '<b>Examples:</b> patients arriving at an emergency department, industrial accidents, radioactive particles emitted, typing errors per page, insurance claims, road repairs per kilometre, telephone calls per minute.' },
         { k: 'box', title: 'X ~ P(μ)', tone: 'formula', blocks: [{ k: 'p', x: 'P(X = x) = μˣe<sup>−μ</sup> / x!, x = 0, 1, 2, …; <b>E(X) = Var(X) = μ</b>. Scale μ with the interval: 4 per minute is 8 per two minutes.' }] },
         { k: 'step', n: '7', title: 'Worked example: 4 arrivals per minute', blocks: [{ k: 'ul', items: [
           'None in a minute: e⁻⁴ ≈ <b>0.0183</b>.',

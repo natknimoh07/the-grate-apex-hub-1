@@ -52,7 +52,7 @@ export const statsData: Hb1Lesson = {
       title: 'Planning and collection methods',
       kicker: 'Decide before you collect',
       blocks: [
-        { k: 'p', x: 'Planning before collection is essential. Five questions should have answers first:' },
+        { k: 'p', x: '<b>Planning before collection</b> is essential. Five questions should have answers first:' },
         { k: 'ul', items: ['<b>How</b> are the data collected?', '<b>When</b> are they collected?', '<b>Who</b> is responsible for collecting and recording them? (accountability)', '<b>Where</b> are the collected data stored?', '<b>How do we ensure</b> the data are correct? (quality)'] },
         { k: 'p', x: '<mark>Every method has advantages and disadvantages, and <b>no single method can fully measure</b> the variable of interest: the statistician chooses the best one for the investigation.</mark> The <b>four</b> main methods:' },
         { k: 'table', head: ['Method', 'How the data are obtained'], rows: [
