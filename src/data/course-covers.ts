@@ -4,14 +4,14 @@
 // size: the card shows the whole picture (never cropped) and fills the rest of its frame with a
 // blurred copy of it.
 //
-// Rights: the Anatomy picture is a historic woodcut (public domain); the Biochemistry photo is
+// Rights: the Anatomy picture was supplied by the owner (2026-12-20, a 360 px original enlarged 3x and sharpened); the Biochemistry photo is
 // marked CC0 in its own metadata (Rawpixel); the Physiology picture was supplied by the owner.
 // The glassware photo "Basic Medical chemistry.jpeg" carries a photographer's watermark and
 // credit, so it is not used.
 export type CourseCover = { src: string; width: number; height: number; alt: string };
 
 export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
-  'hb2-anatomy': { src: '/images/course-covers/hb2-anatomy.jpg', width: 464, height: 720, alt: 'Old woodcut of a standing figure with the blood vessels drawn on the body' },
+  'hb2-anatomy': { src: '/images/course-covers/hb2-anatomy.jpg', width: 1080, height: 1080, alt: 'Layers of the human body: lymph vessels, blood vessels and heart, brain and nerves, muscles and the skeleton' },
   'hb2-physiology': { src: '/images/course-covers/hb2-physiology.jpg', width: 412, height: 720, alt: 'A doctor holding a stethoscope in front of a glowing heartbeat trace' },
   'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry.jpg', width: 720, height: 480, alt: 'Laboratory glassware filled with coloured liquids' },
 };
