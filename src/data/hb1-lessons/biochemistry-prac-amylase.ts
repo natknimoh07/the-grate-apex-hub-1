@@ -48,7 +48,7 @@ export const biochemistryPracAmylase: Hb1Lesson = {
           { c: ['Duration of action', 'About <b>15 minutes</b>'] },
         ] },
         { k: 'p', x: 'Starch has two parts: <b>amylose</b> (20–30%), a straight chain of glucose joined by <b>α-1,4</b> bonds, and <b>amylopectin</b> (70–80%), branched, with α-1,4 bonds in the chains and <b>α-1,6</b> bonds at the branch points. Amylase hydrolyses <b>only α-1,4</b> bonds, so it digests <b>starch and glycogen</b> but not <b>cellulose</b>, whose glucose units are joined by <b>β-1,4</b> bonds.' },
-        { k: 'box', title: 'Reading the iodine colour', tone: 'formula', blocks: [{ k: 'p', x: 'Iodine fits inside the coils of long starch chains:' }, { k: 'ul', items: ['<b>Starch → blue-black</b>', '<b>Amylodextrin/erythrodextrin → violet to red-brown</b>', '<b>Achrodextrin and maltose → no colour change</b> (the brown-yellow of iodine itself).'] }, { k: 'p', x: 'So the colour tells you how far digestion has gone.' }] },
+        { k: 'box', title: 'Reading the iodine colour', tone: 'formula', blocks: [{ k: 'p', x: '<b>Iodine</b> fits inside the coils of long starch chains:' }, { k: 'ul', items: ['<b>Starch → blue-black</b>', '<b>Amylodextrin/erythrodextrin → violet to red-brown</b>', '<b>Achrodextrin and maltose → no colour change</b> (the brown-yellow of iodine itself).'] }, { k: 'p', x: 'So the <b>colour</b> tells you how far digestion has gone.' }] },
       ],
     },
     {

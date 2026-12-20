@@ -90,7 +90,7 @@ export const bmcStereochemistry: Hb1Lesson = {
       kicker: 'More terms',
       blocks: [
         { k: 'p', x: '<mark>A <b>racemic mixture (modification)</b> contains equal amounts of two enantiomers.</mark> Their rotations cancel, so it is optically inactive. The prefix <b>(±)</b> marks it: (±)-lactic acid, (±)-2-methyl-1-butanol.', lede: 1 },
-        { k: 'p', x: 'Slides 34–36 present the next three ideas as diagrams; the definitions below are the standard ones.' },
+        { k: 'p', x: 'Slides 34–36 <b>present</b> the next three ideas as diagrams; the definitions below are the standard ones.' },
         { k: 'ul', items: [
           '<b>Configuration</b> is the actual 3D arrangement of the groups around a chiral centre, written <b>(R)</b> or <b>(S)</b>. Older names use <b>D-</b> and <b>L-</b> (as in D- and L-citrulline). Neither label tells you the direction of rotation.',
           '<b>Diastereoisomers</b> are stereoisomers that are <b>not mirror images</b> of each other. They arise when a molecule has two or more chiral centres, and, unlike enantiomers, they have different physical properties.',

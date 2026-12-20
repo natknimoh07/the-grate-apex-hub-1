@@ -110,7 +110,7 @@ export const physiologyExcitable: Hb1Lesson = {
         { k: 'step', n: '1', title: 'Unequal ion distribution', blocks: [{ k: 'p', x: 'K<sup>+</sup>, Na<sup>+</sup>, Cl<sup>−</sup> and large intracellular anions (proteins, phosphates) are unequally distributed across the membrane.' }] },
         { k: 'step', n: '2', title: 'Membrane permeability', blocks: [{ k: 'p', x: 'The membrane’s permeability (<b>conductance</b>) to those ions through specific channels.' }] },
         { k: 'step', n: '3', title: 'Electrogenic pumps', blocks: [{ k: 'p', x: 'Pumps such as the <b>Na<sup>+</sup>/K<sup>+</sup>-ATPase</b> and Ca<sup>2+</sup> pumps maintain the concentrations.' }] },
-        { k: 'p', x: 'Two transport proteins are mainly responsible:' },
+        { k: 'p', x: 'Two <b>transport</b> proteins are mainly responsible:' },
         { k: 'cards', items: [
           { title: 'K⁺ leak channels: about 80%', blocks: [{ k: 'p', x: 'At rest the membrane is <b>50–75 times more permeable to K<sup>+</sup> than to Na<sup>+</sup></b>. <b>K<sup>+</sup> movement is the prime determinant of the RMP.</b>' }] },
           { title: 'Na⁺/K⁺-ATPase: about 20%', blocks: [{ k: 'p', x: '<b>Directly</b> (electrogenic: 3 Na<sup>+</sup> out for 2 K<sup>+</sup> in leaves the inside more negative) and <b>indirectly</b> (by creating the concentration gradients).' }] },
@@ -228,7 +228,7 @@ export const physiologyExcitable: Hb1Lesson = {
       kicker: 'How the world becomes signals',
       blocks: [
         { k: 'p', x: '<mark><b>Sensory physiology</b> is how the body perceives and interacts with stimuli.</mark> It has four components:' },
-        { k: 'step', n: '1', title: 'Reception', blocks: [{ k: 'p', x: 'The receptor absorbs the energy of a stimulus.' }] },
+        { k: 'step', n: '1', title: 'Reception', blocks: [{ k: 'p', x: 'The <b>receptor</b> absorbs the energy of a stimulus.' }] },
         { k: 'step', n: '2', title: 'Transduction', blocks: [{ k: 'p', x: 'Stimulus energy is converted into a membrane potential: a <b>receptor potential</b> (or <b>generator potential</b>, which fires an AP).' }] },
         { k: 'step', n: '3', title: 'Transmission', blocks: [{ k: 'p', x: 'Receptor potentials are carried <b>to the CNS</b> as APs.' }] },
         { k: 'step', n: '4', title: 'Integration', blocks: [{ k: 'p', x: 'The CNS processes the <b>frequency</b> of the APs: sensory information is coded as AP frequency.' }] },

@@ -23,7 +23,7 @@ export const behaviouralMemory: Hb1Lesson = {
       blocks: [
         { k: 'p', x: '<mark><b>Memory</b> is learning that has lasted over time — information that has been <b>stored</b> and can be <b>retrieved</b>.</mark> Memories are not fixed recordings: they <b>change</b> as they are stored and recalled.', lede: 1 },
         { k: 'step', n: '1', title: 'Encoding', blocks: [{ k: 'p', x: 'Changing information into a form the nervous system can process. To remember the treble-clef spaces F, A, C, E you might hold a mental picture of the letters (a <b>visual code</b>) or remember the word “face” (a <b>semantic code</b>, using meaning).' }] },
-        { k: 'step', n: '2', title: 'Storage', blocks: [{ k: 'p', x: 'Keeping information over time — for seconds or much longer. How much is stored depends on the effort put into encoding and how important it is.' }] },
+        { k: 'step', n: '2', title: 'Storage', blocks: [{ k: 'p', x: 'Keeping information over time — for <b>seconds</b> or much longer. How much is stored depends on the effort put into encoding and how important it is.' }] },
         { k: 'step', n: '3', title: 'Retrieval', blocks: [{ k: 'p', x: 'Getting stored information back. How easy it is depends on how well it was encoded and stored.' }] },
       ],
     },
@@ -32,7 +32,7 @@ export const behaviouralMemory: Hb1Lesson = {
       title: 'The three stages of memory',
       kicker: 'Atkinson and Shiffrin (1968)',
       blocks: [
-        { k: 'p', x: 'Richard Atkinson and Richard Shiffrin’s information-processing model passes information through three stores, each holding it longer than the last.', lede: 1 },
+        { k: 'p', x: 'Richard Atkinson and Richard Shiffrin’s information-processing <b>model</b> passes information through three stores, each holding it longer than the last.', lede: 1 },
         { k: 'table', head: ['Stage', 'How long', 'Capacity and key facts'], rows: [
           { c: ['<b>Sensory memory</b>', 'Iconic (visual): up to 1 s; echoic (sound): 1–2 s', 'An exact record of incoming information; kept only if you pay attention, otherwise it decays'] },
           { c: ['<b>Short-term (working) memory</b>', 'A little under 20 s, no more than 30 s, without rehearsal', '7 ± 2 items (Miller); kept going by maintenance rehearsal; chunking fits more in'] },
@@ -125,7 +125,7 @@ export const behaviouralMemory: Hb1Lesson = {
       title: 'Intelligence and its tests',
       kicker: 'Views of intelligence',
       blocks: [
-        { k: 'p', x: 'Most see intelligence as the ability to acquire new ideas and behaviour and to adapt to new situations; others define it as whatever makes you do well on intelligence tests and in school.', lede: 1 },
+        { k: 'p', x: 'Most see intelligence as the ability to acquire new ideas and <b>behaviour</b> and to adapt to new situations; others define it as whatever makes you do well on intelligence tests and in school.', lede: 1 },
         { k: 'table', head: ['Theory', 'Claim'], rows: [
           { c: ['Spearman (1904), two-factor', '<b>g</b> — general intelligence for complex mental work; <b>s</b> — specific abilities such as verbal or maths skill'] },
           { c: ['Thurstone (1938)', 'No general g; <b>seven primary mental abilities</b>: verbal comprehension, numerical ability, spatial relations, perceptual speed, word fluency, memory, inductive reasoning'] },

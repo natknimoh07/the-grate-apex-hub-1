@@ -73,7 +73,7 @@ export const physiologySmoothMuscle: Hb1Lesson = {
       blocks: [
         { k: 'p', x: '<mark>Contraction is started by anything that <b>raises intracellular Ca<sup>2+</sup></b>.</mark> Smooth muscle has <b>relatively few voltage-gated Na<sup>+</sup> channels</b>, so its action potential is carried mainly by <b>Ca<sup>2+</sup> flowing in</b>.' },
         { k: 'h', x: 'Three ways to raise Ca²⁺', l: 3 },
-        { k: 'step', n: '1', title: 'Voltage-gated (L-type) Ca²⁺ channels', blocks: [{ k: 'p', x: 'Depolarisation of the sarcolemma opens them (VOCC).' }] },
+        { k: 'step', n: '1', title: 'Voltage-gated (L-type) Ca²⁺ channels', blocks: [{ k: 'p', x: 'Depolarisation of the <b>sarcolemma</b> opens them (VOCC).' }] },
         { k: 'step', n: '2', title: 'Calcium-induced calcium influx', blocks: [{ k: 'p', x: 'Ca<sup>2+</sup> that has entered triggers further Ca<sup>2+</sup> entry and release.' }] },
         { k: 'step', n: '3', title: 'Receptor-mediated mobilisation', blocks: [{ k: 'ul', items: [
           '<b>Ligand-gated Ca<sup>2+</sup> channels</b> (LOCC): receptor occupancy opens sarcolemmal channels and Ca<sup>2+</sup> flows in from the ECF.',

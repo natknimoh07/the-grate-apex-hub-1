@@ -133,7 +133,7 @@ export const entomologyTicks: Hb1Lesson = {
           { title: 'Tick-borne relapsing fever', blocks: [{ k: 'p', x: 'Spirochaete <b><i>Borrelia duttoni</i></b>, transmitted by the <b><i>Ornithodoros</i> moubata</b> complex; reservoirs: rodents, squirrels and domestic animals. <i>Ornithodoros</i> passes it <b>transovarially</b>, so the tick itself is a reservoir.' }] },
           { title: 'Q fever', blocks: [{ k: 'p', x: 'The deck: caused by a rickettsia and caught by consuming contaminated <b>milk and food</b> from livestock.' }] },
         ] },
-        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The Q fever organism, <b><i>Coxiella burnetii</i></b>, was once classed with the rickettsiae but is now placed in its own order. People mostly catch it by <b>breathing in dust</b> contaminated by birth products, urine or faeces of livestock.' }, { k: 'p', x: 'Raw milk is a lesser route and ticks spread it mainly among animals. Answer “<i>Coxiella</i> (rickettsia-like), from livestock” and you are safe both ways.' }] },
+        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The Q fever organism, <b><i>Coxiella burnetii</i></b>, was once classed with the rickettsiae but is now placed in its own order. People mostly catch it by <b>breathing in dust</b> contaminated by birth products, urine or faeces of livestock.' }, { k: 'p', x: 'Raw milk is a lesser route and ticks <b>spread</b> it mainly among animals. Answer “<i>Coxiella</i> (rickettsia-like), from livestock” and you are safe both ways.' }] },
       ],
     },
     {

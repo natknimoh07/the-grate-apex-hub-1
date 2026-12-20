@@ -99,7 +99,7 @@ export const behaviouralOverview: Hb1Lesson = {
         { k: 'step', n: '2', title: 'Define the problem', blocks: [{ k: 'p', x: 'Using an <b>operational definition</b> that turns an abstract idea into something testable: how do high- and low-stress managers differ?' }] },
         { k: 'step', n: '3', title: 'Propose a hypothesis', blocks: [{ k: 'p', x: 'A <b>tentative explanation</b> (educated guess): having control over difficult tasks reduces stress.' }] },
         { k: 'step', n: '4', title: 'Gather evidence / test', blocks: [{ k: 'p', x: 'An experiment: one group solves hard problems at a forced pace, another sets its own pace, and <b>stress</b> is measured.' }] },
-        { k: 'step', n: '5', title: 'Analyse the data', blocks: [{ k: 'p', x: 'Statistics show whether the groups differ.' }] },
+        { k: 'step', n: '5', title: 'Analyse the data', blocks: [{ k: 'p', x: '<b>Statistics</b> show whether the groups differ.' }] },
         { k: 'step', n: '6', title: 'Publish results', blocks: [{ k: 'p', x: 'In peer-reviewed journals (here the <i>Journal of Clinical Psychology</i>), so others can check and repeat.' }] },
         { k: 'step', n: '7', title: 'Build theory', blocks: [{ k: 'p', x: 'A <b>theory</b> summarises observations, explains them and guides further research; it is tentative and can be <b>disproven</b> by new evidence (e.g. the cholesterol theory of heart disease).' }] },
       ],

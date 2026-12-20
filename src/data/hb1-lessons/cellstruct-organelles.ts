@@ -46,7 +46,7 @@ export const cellstructOrganelles: Hb1Lesson = {
         { k: 'step', n: '1', title: 'Primary lysosome', blocks: [{ k: 'p', x: 'Buds as a <b>coated vesicle</b> from the <b>trans cisternae of the Golgi</b>.' }] },
         { k: 'step', n: '2', title: 'Acidification', blocks: [{ k: 'p', x: 'An <b>H<sup>+</sup>-ATPase</b> in the membrane pumps protons in until the inside reaches about <b>pH 5.0</b>, which activates the enzymes.' }] },
         { k: 'step', n: '3', title: 'Secondary lysosome', blocks: [{ k: 'p', x: 'A primary lysosome fuses with an <b>endosome</b> (from receptor-mediated endocytosis) or a <b>phagosome</b> (from phagocytosis); the contents are digested and the small products are absorbed into the cytosol.' }] },
-        { k: 'step', n: '4', title: 'Residual body', blocks: [{ k: 'p', x: 'Indigestible material stays behind and can accumulate in the cell.' }] },
+        { k: 'step', n: '4', title: 'Residual body', blocks: [{ k: 'p', x: 'Indigestible material stays <b>behind</b> and can accumulate in the cell.' }] },
         { k: 'table', head: ['Term', 'Meaning'], rows: [
           { c: ['<b>Heterophagy</b>', 'Digestion of material from <b>outside</b> the cell'] },
           { c: ['<b>Autophagy</b>', 'Digestion of the cell’s <b>own</b> worn-out parts (mitochondria, ribosomes): recycling'] },

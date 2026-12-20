@@ -234,7 +234,7 @@ export const anatomyEpithelium: Hb1Lesson = {
         { k: 'step', n: '2', title: 'Dehydration', blocks: [{ k: 'p', x: 'Rising concentrations of <b>ethanol</b> until all the water is replaced by absolute ethanol.' }] },
         { k: 'step', n: '3', title: 'Clearing', blocks: [{ k: 'p', x: 'Several changes of <b>xylol (xylene) or chloroform</b> replace the ethanol (these mix with wax; ethanol does not).' }] },
         { k: 'step', n: '4', title: 'Infiltration', blocks: [{ k: 'p', x: 'Several changes of warm <b>paraffin wax</b> soak into the tissue.' }] },
-        { k: 'step', n: '5', title: 'Embedding', blocks: [{ k: 'p', x: 'The tissue is set in a block of melted paraffin.' }] },
+        { k: 'step', n: '5', title: 'Embedding', blocks: [{ k: 'p', x: 'The tissue is set in a <b>block</b> of melted paraffin.' }] },
         { k: 'step', n: '6', title: 'Sectioning', blocks: [{ k: 'p', x: 'Excess wax is trimmed and a <b>microtome</b> cuts slices about <b>5 µm</b> thick, thin enough for light to pass; they are floated on warm water, picked up on glass slides and dried.' }] },
         { k: 'step', n: '7', title: 'Staining', blocks: [{ k: 'p', x: 'Most cell parts have similar refractive indices and look transparent, so coloured dyes that bind different components (e.g. haematoxylin and eosin) give <b>contrast</b>.' }] },
         { k: 'box', title: 'Glands: points the 2026 deck adds', tone: 'gold', blocks: [{ k: 'ul', items: [

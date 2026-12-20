@@ -55,7 +55,7 @@ export const bmcAmines: Hb1Lesson = {
       title: 'Basicity, and why it matters for drugs',
       kicker: 'Ionised or not',
       blocks: [
-        { k: 'p', x: 'Amines are weak (Lewis) bases. The lecture’s data:', lede: 1 },
+        { k: 'p', x: 'Amines are weak (Lewis) <b>bases</b>. The lecture’s data:', lede: 1 },
         { k: 'table', head: ['', 'NH<sub>3</sub>', 'CH<sub>3</sub>NH<sub>2</sub> (1°)', 'CH<sub>3</sub>NHCH<sub>3</sub> (2°)', '(CH<sub>3</sub>)<sub>3</sub>N (3°)'], rows: [
           { c: ['pK<sub>b</sub>', '4.74', '3.34', '3.27', '4.19'] },
           { c: ['pK<sub>a</sub>', '9.26', '10.66', '10.73', '9.81'] },
@@ -73,7 +73,7 @@ export const bmcAmines: Hb1Lesson = {
       kicker: 'Life chemistry',
       blocks: [
         { k: 'p', x: '<mark><b>Heterocyclic compounds</b> have rings containing more than one kind of atom — carbon plus one or more of O, N or S.</mark> They are bound up with life: <b>thiamine, folic acid, nucleic acids, haemoglobin and chlorophyll</b>. Many medicines are amines too.', lede: 1 },
-        { k: 'p', x: 'Being nucleophiles, amines react with the common electrophiles:' },
+        { k: 'p', x: 'Being <b>nucleophiles</b>, amines react with the common electrophiles:' },
         { k: 'table', head: ['Electrophile', 'Type of reaction'], rows: [
           { c: ['Alkyl halides', 'Nucleophilic substitution'] },
           { c: ['Aldehydes and ketones', 'Nucleophilic addition'] },

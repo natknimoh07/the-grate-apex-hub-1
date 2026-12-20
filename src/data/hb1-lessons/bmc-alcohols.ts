@@ -29,7 +29,7 @@ export const bmcAlcohols: Hb1Lesson = {
           { c: ['CH<sub>3</sub>CH(OH)CH<sub>2</sub>CH<sub>3</sub> — 2-butanol (sec-butyl alcohol)', '2°'] },
           { c: ['(CH<sub>3</sub>)<sub>3</sub>COH — 2-methyl-2-propanol (tert-butyl alcohol)', '3°'] },
         ] },
-        { k: 'p', x: 'Same formula, three classes: classification depends on how the atoms are connected, not on the formula.' },
+        { k: 'p', x: 'Same <b>formula</b>, three classes: classification depends on how the atoms are connected, not on the formula.' },
         { k: 'h', x: 'Naming', l: 3 },
         { k: 'ul', items: [
           '<b>IUPAC:</b> the parent is the longest chain containing the –OH; replace the final -e with <b>-ol</b>; number to give the –OH the lowest number; two –OH groups make a <b>-diol</b>; other substituents go in alphabetical order. 1-pentanol, 5-chloro-2-methyl-2-pentanol, 7-methyl-3,5-octanediol, 4,4-dimethyl-1-cyclohexanol. CH<sub>3</sub>CH<sub>2</sub>OH is <b>ethanol</b>.',

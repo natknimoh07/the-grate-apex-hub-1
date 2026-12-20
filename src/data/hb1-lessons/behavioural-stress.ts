@@ -63,7 +63,7 @@ export const behaviouralStress: Hb1Lesson = {
           { c: ['Internally generated', 'Wanting everyone’s love and admiration, to be competent at all times, and events always to go your way'] },
         ] },
         { k: 'p', x: 'Nobody is exempt, but people differ: what stresses one person energises another. <mark><b>Personality type</b> affects how we react, and negative emotions — <b>anger, resentment, hostility, irritability, unforgiveness</b> — predispose to stress-related illness, including heart problems.</mark>', lede: 1 },
-        { k: 'box', title: 'Know your triggers', tone: 'recall', blocks: [{ k: 'p', x: 'Keep a log of each stressful episode: when and where, what you were doing and with whom, how you felt and what you thought, and what you then did. It shows your triggers and how you operate under pressure.' }] },
+        { k: 'box', title: 'Know your triggers', tone: 'recall', blocks: [{ k: 'p', x: 'Keep a log of each stressful episode: when and where, what you were doing and with whom, how you felt and what you <b>thought</b>, and what you then did. It shows your triggers and how you operate under pressure.' }] },
       ],
     },
     {
@@ -74,7 +74,7 @@ export const behaviouralStress: Hb1Lesson = {
         { k: 'cards', items: [
           { title: 'Physical', blocks: [{ k: 'p', x: 'Neck and lower-back pain, headache or migraine, pounding <b>heart</b>, chest pain, rapid breathing, sweating, nausea and dizziness, frequent colds and infections, sleeping too little or too much, eating compulsively or not at all, weight change, tiredness, skin rashes, hair loss, diarrhoea or indigestion, erectile dysfunction or menstrual irregularities, <b>blood</b> and hormonal changes.' }] },
           { title: 'Cognitive and behavioural', blocks: [{ k: 'p', x: '<b>Alcohol</b> or drug misuse, more smoking, more use of prescribed tranquillisers, irritability and loss of temper, absenteeism, unclear thinking, memory problems and poor judgement, seeing only the negative, constant worry, being unable to relax.' }] },
-          { title: 'Emotional', blocks: [{ k: 'p', x: 'Falling performance, frustration, loneliness, too much concern about health, moodiness and withdrawal, unhappiness, an urge to cry (or being unable to), nervous tics, nervous laughter, feelings of rejection and failure.' }] },
+          { title: 'Emotional', blocks: [{ k: 'p', x: 'Falling performance, frustration, loneliness, too much concern about health, moodiness and withdrawal, unhappiness, an urge to cry (or being unable to), nervous tics, nervous laughter, feelings of rejection and <b>failure</b>.' }] },
         ] },
         { k: 'box', title: 'Beware', tone: 'trap', blocks: [{ k: 'p', x: '<mark>Not noticing stress does not mean it is absent.</mark> Like a land mine, it can wait until it explodes as a heart attack — or cause a slow slide in health and quality of life. Unmanaged stress can end in <b>burnout</b>.' }] },
       ],

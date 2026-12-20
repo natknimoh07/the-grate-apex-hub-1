@@ -205,7 +205,7 @@ export const compappFunctions: Hb1Lesson = {
           ] },
         ] },
         { k: 'step', n: '4', title: 'Exercise 2, worked: the grades', blocks: [
-          { k: 'p', x: 'Mid-semester marks (out of 100) in C, exams (out of 100) in D, rows 6–20; scale them to 30 and 70.' },
+          { k: 'p', x: 'Mid-semester marks (out of 100) in C, exams (out of 100) in D, rows 6–20; <b>scale</b> them to 30 and 70.' },
           { k: 'ul', items: [
             'Final (E6): <b>=C6*30/100 + D6*70/100</b>. The first student: 19.5 + 54.6 = 74.1.',
             'Grade (F6), using a common KNUST-style scale (the slide gives none): <b>=IF(E6&gt;=70,"A",IF(E6&gt;=60,"B",IF(E6&gt;=50,"C",IF(E6&gt;=40,"D","F"))))</b>.',

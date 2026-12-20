@@ -28,8 +28,8 @@ export const commskillsWriting: Hb1Lesson = {
         { k: 'term', name: 'Paragraph', def: '<mark>A group of sentences developing <b>one main idea</b>.</mark> The <b>topic sentence</b> states that main idea (usually first); the other sentences support it with explanation, examples and evidence; a closing sentence may round it off.' },
         { k: 'cards', items: [
           { title: 'Unity', blocks: [{ k: 'p', x: 'Every sentence serves the main idea in the <b>topic sentence</b>; anything off the point is cut.' }] },
-          { title: 'Coherence', blocks: [{ k: 'p', x: 'Sentences follow a logical order and are linked by transitions (first, however, for example, therefore, in conclusion) and by pronouns and repeated key words.' }] },
-          { title: 'Development', blocks: [{ k: 'p', x: 'Enough detail (facts, examples, reasons) to make the main idea convincing.' }] },
+          { title: 'Coherence', blocks: [{ k: 'p', x: 'Sentences follow a logical <b>order</b> and are linked by transitions (first, however, for example, therefore, in conclusion) and by pronouns and repeated key words.' }] },
+          { title: 'Development', blocks: [{ k: 'p', x: 'Enough detail (facts, <b>examples</b>, reasons) to make the main idea convincing.' }] },
         ] },
         { k: 'table', head: ['Paragraph type', 'Purpose', 'Signs'], rows: [
           { c: ['<b>Descriptive</b>', 'Paints a picture of a person, place or thing', 'Appeals to the <b>five senses</b> (sight, sound, smell, taste, touch); vivid adjectives'] },

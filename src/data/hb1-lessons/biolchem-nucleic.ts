@@ -21,7 +21,7 @@ export const biolchemNucleic: Hb1Lesson = {
       title: 'Nucleotides',
       kicker: 'Base + sugar + phosphate',
       blocks: [
-        { k: 'p', x: 'Nucleotides take part in nearly every biochemical process:' },
+        { k: 'p', x: '<b>Nucleotides</b> take part in nearly every biochemical process:' },
         { k: 'ul', items: [
           '<b>Monomers of nucleic acids</b>: storing and expressing genetic information.',
           '<b>Energy currency</b>: nucleoside triphosphates, above all <b>ATP</b>, are made by energy-releasing pathways and drive energy-requiring ones; ATP/ADP levels regulate many pathways.',
@@ -61,7 +61,7 @@ export const biolchemNucleic: Hb1Lesson = {
           'Single-stranded RNA has no such constraint; <b>double-stranded RNA</b> (some viral genomes) obeys the rules with <b>A = U</b>.',
           'Modified bases (e.g. <b>N6-methyl-dA, 5-methyl-dC</b>) count as their parents; many <b>tRNA</b> bases are modified.',
         ] }] },
-        { k: 'p', x: 'Each H-bond between paired bases is weak, but summed over millions of pairs (together with base stacking) they stabilise the helix.' },
+        { k: 'p', x: 'Each H-bond between paired <b>bases</b> is weak, but summed over millions of pairs (together with base stacking) they stabilise the helix.' },
         { k: 'table', head: ['Level', 'What it is'], rows: [
           { c: ['<b>Primary</b>', 'The sequence of a single chain: deoxyriboses linked by <b>3′–5′ phosphodiester</b> bridges'] },
           { c: ['<b>Secondary</b>', 'The <b>double helix</b>: bases in the centre, sugar–phosphate backbones outside; strands <b>complementary</b> (not identical) by Chargaff pairing'] },

@@ -22,7 +22,7 @@ export const biolchemElements: Hb1Lesson = {
       kicker: 'Big Bang, stars, laboratories',
       blocks: [
         { k: 'p', x: 'All living cells are complex, organised structures built from the elements of nature. A <b>living cell</b> is an active cell with organised structures responsible for its function. <mark>An <b>element</b> is a substance whose atoms all have the <b>same number of protons</b> (atomic number).</mark> Cells are the building blocks of organisms; in biochemistry, <b>atoms are the building blocks</b>.' },
-        { k: 'p', x: 'Elements are thought to come from three processes:' },
+        { k: 'p', x: '<b>Elements</b> are thought to come from three processes:' },
         { k: 'step', n: '1', title: 'The Big Bang', blocks: [{ k: 'p', x: 'An infinitely hot, dense ball of primordial matter exploded billions of years ago. Only <b>hydrogen and helium</b> formed; there were no stars or light. Gravity pulled the gas clouds together until they collapsed into <b>galaxies</b> of billions of stars.' }] },
         { k: 'step', n: '2', title: 'Fusion in stars (stellar hypothesis)', blocks: [
           { k: 'p', x: 'All elements other than H and He were made in the <b>cores of stars</b> and released when stars exploded. Fusion needs very <b>high temperatures and concentrations</b> to overcome the <b>electrostatic repulsion</b> between positive nuclei. Fusing helium nuclei (twice the charge of hydrogen) needs about <b>20 × 10<sup>6</sup> K</b>.' },

@@ -113,7 +113,7 @@ export const biochemistryMetabolism: Hb1Lesson = {
       kicker: 'One chemistry for all life',
       blocks: [
         { k: 'p', x: 'There are more than <b>10 million species</b> on Earth, with specialised cells and tissues, yet their biochemistry is strikingly similar: similar chemical composition, similar cell components and similar metabolic routes. <mark>This is evidence that <b>all life descended from a common ancestor</b>, though there is also significant diversity.</mark>' },
-        { k: 'p', x: 'Organisms share these common themes:' },
+        { k: 'p', x: 'Organisms share these <b>common</b> themes:' },
         { k: 'ul', items: [
           'They maintain specific internal concentrations of <b>ions, metabolites and enzymes</b>.',
           '<b>Cell membranes</b> are the physical barrier that separates cell components from the environment.',
@@ -134,7 +134,7 @@ export const biochemistryMetabolism: Hb1Lesson = {
           { c: ['<b>Multienzyme complex</b>', 'Enzymes clustered together, passing intermediates directly (<b>channelling</b>): faster, with little loss', 'Pyruvate dehydrogenase complex, fatty acid synthase'] },
           { c: ['<b>Membrane-bound system</b>', 'Enzymes <b>integral</b> (embedded) or <b>peripheral</b> (attached) to a membrane, for signalling, transport or metabolism', 'Receptor tyrosine kinases (signalling), ATPases (transport), cytochrome P450 (metabolism), the electron transport chain'] },
         ] },
-        { k: 'p', x: 'A pathway is a series of enzyme-catalysed reactions in which the product of one becomes the substrate of the next, each step with its own enzyme. Pathways come in four shapes:' },
+        { k: 'p', x: 'A <b>pathway</b> is a series of enzyme-catalysed reactions in which the product of one becomes the substrate of the next, each step with its own enzyme. Pathways come in four shapes:' },
         { k: 'table', head: ['Shape', 'What happens', 'Example'], rows: [
           { c: ['<b>Linear</b>', 'The product of each reaction is the substrate of the next', '<b>Biosynthesis of serine</b> (and glycolysis)'] },
           { c: ['<b>Cyclic</b> (closed loop)', 'The intermediates are <b>regenerated</b> each turn', '<b>Citric acid cycle</b>'] },

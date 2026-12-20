@@ -59,7 +59,7 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
         ] },
         { k: 'step', n: '2–7', title: 'PEP → fructose 1,6-bisphosphate', blocks: [{ k: 'p', x: 'Glycolysis in reverse, with the same enzymes: PEP → 2-phosphoglycerate → 3-phosphoglycerate → 1,3-bisphosphoglycerate → glyceraldehyde 3-phosphate (+ DHAP) → fructose 1,6-bisphosphate. <b>1 ATP and 1 NADH + H<sup>+</sup></b> are used per three-carbon unit.' }] },
         { k: 'step', n: '8', title: 'Fructose 1,6-bisphosphate → fructose 6-phosphate (bypasses PFK)', blocks: [{ k: 'p', x: '<b>Fructose 1,6-bisphosphatase</b>, which needs <b>Mg<sup>2+</sup></b>. It is <b>absent in smooth and heart muscle</b>, and it is a <b>regulatory</b> enzyme of gluconeogenesis.' }] },
-        { k: 'step', n: '9', title: 'Fructose 6-phosphate → glucose 6-phosphate', blocks: [{ k: 'p', x: 'Simply the reverse of the glycolytic isomerase step.' }] },
+        { k: 'step', n: '9', title: 'Fructose 6-phosphate → glucose 6-phosphate', blocks: [{ k: 'p', x: 'Simply the <b>reverse</b> of the glycolytic isomerase step.' }] },
         { k: 'step', n: '10', title: 'Glucose 6-phosphate → glucose (bypasses hexokinase)', blocks: [{ k: 'p', x: '<b>Glucose 6-phosphatase</b>. Whether a tissue has it decides whether it can <b>release glucose into the blood</b>: present mainly in <b>liver and kidney</b>, <b>absent in muscle, brain and adipose tissue</b>.' }] },
         { k: 'box', title: 'The four key enzymes', tone: 'gold', blocks: [{ k: 'p', x: '<b>Pyruvate carboxylase, PEPCK, fructose 1,6-bisphosphatase, glucose 6-phosphatase</b>. They are found almost only in the <b>liver, kidney and intestinal mucosa</b>, which is why gluconeogenesis happens only there.' }] },
       ],

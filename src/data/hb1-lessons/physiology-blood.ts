@@ -89,7 +89,7 @@ export const physiologyBlood: Hb1Lesson = {
       title: 'Making red cells',
       kicker: 'Erythropoiesis and its raw materials',
       blocks: [
-        { k: 'p', x: 'Red cell production moves through life:' },
+        { k: 'p', x: 'Red cell <b>production</b> moves through life:' },
         { k: 'ul', items: ['Embryonic life in the <b>liver, spleen and lymph nodes</b> (the yolk sac in the earliest weeks), then after birth the <b>bone marrow</b>: <b>all bones until about 5 years</b>', 'The long bones become fatty by about <b>20 years</b>', 'After that only the <b>membranous bones</b> (vertebrae, sternum, ribs, pelvis) and the upper ends of the <b>humerus and femur</b>.'] },
         { k: 'p', x: 'From the common stem cell the line runs: <b>proerythroblast</b> → <b>basophil erythroblast</b> (early normoblast, about 16 h) → <b>polychromatophil erythroblast</b> (about 16 h) → <b>orthochromatic erythroblast</b> (late normoblast, which loses its nucleus) → <b>reticulocyte</b> (1–2 days in the blood) → <b>erythrocyte</b>. A nucleated red cell in the blood is immature.' },
         ostx('1902-hemopoiesis.jpg', 1000, 760, 'Haemopoiesis: a multipotent stem cell gives rise to the myeloid and lymphoid lines and so to every blood cell.', 'Find the red cell branch: myeloid stem cell → proerythroblast → reticulocyte → erythrocyte. The same myeloid line also makes platelets (via megakaryocytes), granulocytes and monocytes; the lymphoid line makes lymphocytes.'),

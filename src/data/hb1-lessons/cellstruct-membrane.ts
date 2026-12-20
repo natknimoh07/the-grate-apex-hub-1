@@ -127,7 +127,7 @@ export const cellstructMembrane: Hb1Lesson = {
         { k: 'p', x: 'If a colour is linked to concentration, <b>light absorbed at the right wavelength measures concentration</b>. Haemoglobin looks red because it absorbs <b>blue and green</b> strongly; the absorbance of blue-green light is proportional to haemoglobin concentration. Colorimeters work the same way.' },
         { k: 'h', x: 'Autoradiography', l: 3 },
         { k: 'p', x: 'Shows <b>where a radioactive label is</b> in a tissue, cell, organelle or molecule; very sensitive, and quantitative with a densitometer. Common isotopes: <b>³H (tritium), ¹⁴C, ³²P, ⁴⁵Ca, ³⁵S</b>. E.g. incubate tissue with radioactive <b>amino acids</b> to find sites of <b>protein synthesis</b>.' },
-        { k: 'step', n: '1', title: 'Label', blocks: [{ k: 'p', x: 'Incubate the tissue with the radioactive precursor; it is built into cell parts. Section it.' }] },
+        { k: 'step', n: '1', title: 'Label', blocks: [{ k: 'p', x: 'Incubate the tissue with the radioactive precursor; it is built into cell parts. <b>Section</b> it.' }] },
         { k: 'step', n: '2', title: 'Expose', blocks: [{ k: 'p', x: 'Cover with photographic emulsion. <b>Beta particles</b> from the isotope activate nearby <b>silver halide</b> crystals, and Ag<sup>+</sup> is reduced to black <b>silver</b>.' }] },
         { k: 'step', n: '3', title: 'Develop and fix', blocks: [{ k: 'ul', items: ['Fixer washes away unexposed crystals', '<b>Silver grains</b> mark the sites of the label', 'View under the microscope.'] }] },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'ul', items: [

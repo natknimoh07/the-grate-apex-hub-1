@@ -97,7 +97,7 @@ export const anatomyIntroduction: Hb1Lesson = {
         { k: 'h', x: 'Cadavers, instruments and care', l: 3 },
         { k: 'p', x: '<mark>The lecture lists three practical topics: <b>cadavers for dissection</b> (how they are procured, treated and stored), the <b>instruments and equipment</b> used in practicals, and <b>care</b> of specimens, instruments and microscopes.</mark> In general terms:' },
         { k: 'ul', items: ['Bodies are donated or legally obtained, <b>embalmed</b> (usually with a formalin-based fixative that preserves the tissue and kills microbes) and kept cool and moist', 'The dissection kit is scalpel, forceps, scissors, probe and retractors', 'Specimens are kept wet and covered, and microscopes are carried with two hands and cleaned with lens tissue only.'] },
-        { k: 'p', x: 'Above all, the cadaver is a person who gave their body to your education and is treated with respect.' },
+        { k: 'p', x: 'Above all, the cadaver is a <b>person</b> who gave their body to your education and is treated with respect.' },
       ],
     },
     {
@@ -260,7 +260,7 @@ export const anatomyIntroduction: Hb1Lesson = {
         ] },
         ostx('911-body-movements-page1.jpg', 844, 1000, 'Flexion and extension, abduction and adduction, circumduction and rotation.', 'Flexion and extension are in the sagittal plane; abduction and adduction in the coronal plane.'),
         ostx('911-body-movements-page2.jpg', 926, 1000, 'Supination and pronation, dorsiflexion and plantar flexion, inversion and eversion, protraction and retraction, elevation and depression, and opposition.', 'In supination the radius and ulna lie parallel; in pronation the radius crosses over the ulna.'),
-        { k: 'box', title: 'The range-of-motion exercise', tone: 'recall', blocks: [{ k: 'p', x: 'The slide’s drill names the movement in each picture:' }, { k: 'ul', items: ['Hip abduction, adduction and flexion', 'Knee extension', 'Ankle plantarflexion and dorsiflexion', 'Wrist extension, hyperextension and flexion', 'Forearm supination and pronation', 'Shoulder circumduction, elevation and rotation', 'Jaw protraction.'] }, { k: 'p', x: 'Practise by doing each one yourself.' }] },
+        { k: 'box', title: 'The range-of-motion exercise', tone: 'recall', blocks: [{ k: 'p', x: 'The slide’s drill names the <b>movement</b> in each picture:' }, { k: 'ul', items: ['Hip abduction, adduction and flexion', 'Knee extension', 'Ankle plantarflexion and dorsiflexion', 'Wrist extension, hyperextension and flexion', 'Forearm supination and pronation', 'Shoulder circumduction, elevation and rotation', 'Jaw protraction.'] }, { k: 'p', x: 'Practise by doing each one yourself.' }] },
       ],
     },
     {

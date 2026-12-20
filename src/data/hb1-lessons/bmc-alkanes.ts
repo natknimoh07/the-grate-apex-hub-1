@@ -64,7 +64,7 @@ export const bmcAlkanes: Hb1Lesson = {
         { k: 'h', x: 'Primary, secondary and tertiary carbons', l: 3 },
         { k: 'p', x: 'A carbon is classified by how many <b>other carbons</b> it is bonded to:' },
         { k: 'ul', items: ['<b>Primary (1°)</b> — one', '<b>Secondary (2°)</b> — two', '<b>Tertiary (3°)</b> — three.'] },
-        { k: 'p', x: 'Hydrogens take the class of the carbon they sit on (1°, 2° or 3° hydrogens).' },
+        { k: 'p', x: 'Hydrogens take the <b>class</b> of the carbon they sit on (1°, 2° or 3° hydrogens).' },
         { k: 'cards', items: [
           { title: 'Butane, CH₃CH₂CH₂CH₃', blocks: [{ k: 'p', x: 'The two end carbons are <b>primary</b>; the two middle carbons are <b>secondary</b>. Tertiary: <b>0</b>.' }] },
           { title: 'Isobutane, CH(CH₃)₃', blocks: [{ k: 'p', x: 'Three CH<sub>3</sub> groups are <b>primary</b>; the central carbon, bonded to three carbons, is <b>tertiary</b>. Secondary: <b>0</b>.' }] },
@@ -77,7 +77,7 @@ export const bmcAlkanes: Hb1Lesson = {
       kicker: 'Same formula, different molecules',
       blocks: [
         { k: 'p', x: '<mark><b>Constitutional (structural) isomers</b> are different compounds with the <b>same molecular formula</b>.</mark> Butane and isobutane are both C<sub>4</sub>H<sub>10</sub>, but in butane the four carbons form one chain, while in isobutane three carbons hang off a central one. Different connections make different compounds, with different properties.', lede: 1 },
-        { k: 'p', x: 'The number of isomers grows quickly with chain length. To find them, draw the longest possible chain, then shorten it by one carbon at a time and place the spare carbons as branches in every new way.' },
+        { k: 'p', x: 'The number of <b>isomers</b> grows quickly with chain length. To find them, draw the longest possible chain, then shorten it by one carbon at a time and place the spare carbons as branches in every new way.' },
         { k: 'table', head: ['Formula', 'Isomers'], rows: [
           { c: ['C<sub>4</sub>H<sub>10</sub>', '2 — butane (n-butane) and isobutane'] },
           { c: ['C<sub>5</sub>H<sub>12</sub>', '3 — a chain of 5 (n-pentane), a chain of 4 with one branch (isopentane), a chain of 3 with two branches (neopentane)'] },
@@ -97,7 +97,7 @@ export const bmcAlkanes: Hb1Lesson = {
           { c: ['4', 'but', '9', 'non'] },
           { c: ['5', 'pent', '10', 'dec'] },
         ] },
-        { k: 'p', x: 'The lecture’s table continues: 11 undec, 12 dodec, 13 tridec, 14 tetradec, 15 pentadec, 16 hexadec, 17 heptadec, 18 octadec, 19 nonadec, 20 eicos.' },
+        { k: 'p', x: 'The lecture’s <b>table</b> continues: 11 undec, 12 dodec, 13 tridec, 14 tetradec, 15 pentadec, 16 hexadec, 17 heptadec, 18 octadec, 19 nonadec, 20 eicos.' },
         { k: 'h', x: '1. The common system', l: 3 },
         { k: 'p', x: 'Best for small molecules. Count all the carbons, add the root to <b>-ane</b>, then mark the shape: an unbranched chain takes <b>n-</b> (normal), as in <b>n-butane</b>; branched chains take set prefixes, as in <b>isobutane</b> and <b>neopentane</b>.' },
         { k: 'h', x: '2. The systematic (IUPAC) system', l: 3 },

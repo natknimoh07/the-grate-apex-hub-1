@@ -27,7 +27,7 @@ export const commskillsWordClasses: Hb1Lesson = {
           { title: 'Lexical (open class)', blocks: [{ k: 'p', x: 'Nouns, verbs, adjectives, adverbs. They carry <b>meaning on their own</b> (“hospital”, “run”, “green”) and are <b>open</b>: new members join all the time (“to google”, “selfie”). Many have typical suffixes.' }] },
           { title: 'Non-lexical (closed class)', blocks: [{ k: 'p', x: 'Prepositions, pronouns, conjunctions, determiners, interjections. They get their meaning mainly from the words around them, are <b>closed</b> (English almost never gains a new preposition) and have <b>no identifying suffixes</b>, so you recognise them by position and function only. They are the grammatical “glue”.' }] },
         ] },
-        { k: 'p', x: 'Three tests decide a word’s class:' },
+        { k: 'p', x: 'Three <b>tests</b> decide a word’s class:' },
         { k: 'table', head: ['Test', 'Asks', 'Example'], rows: [
           { c: ['<b>Form</b>', 'What shape can it take? What endings or changes (-s, -ed, -er)?', '<i>walks, walked, walking</i> → verb forms'] },
           { c: ['<b>Position</b>', 'Which words does it occur with, and where in the sentence?', 'after <i>the</i> → probably a noun'] },

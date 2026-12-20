@@ -46,7 +46,7 @@ export const anatomyEmbryology: Hb1Lesson = {
           { c: ['<b>Acrosome reaction</b>', 'After binding the <b>zona pellucida</b> (induced by <b>ZP3</b>): release of <b>acrosin</b> and trypsin-like enzymes to digest a path through the zona'] },
         ] },
         { k: 'p', x: 'Of <b>200–300 million</b> sperm deposited, only <b>300–500</b> reach the ampulla and <b>one</b> fertilises; the others help break down the corona and zona.' },
-        { k: 'step', n: '1', title: 'Penetration of the corona radiata', blocks: [{ k: 'p', x: 'Capacitated sperm pass freely between the corona cells.' }] },
+        { k: 'step', n: '1', title: 'Penetration of the corona radiata', blocks: [{ k: 'p', x: 'Capacitated <b>sperm</b> pass freely between the corona cells.' }] },
         { k: 'step', n: '2', title: 'Penetration of the zona pellucida', blocks: [{ k: 'p', x: '<b>ZP3</b> binds the sperm and triggers the acrosome reaction; <b>acrosin</b> lets it through to the oocyte membrane.' }] },
         { k: 'step', n: '3', title: 'Fusion of the membranes', blocks: [{ k: 'p', x: 'Adhesion via oocyte <b>integrins</b> and sperm <b>disintegrins</b>; fusion via sperm <b>fertilin</b> with oocyte <b>CD9</b> and integrins. Head and tail enter; the sperm’s membrane stays on the oocyte surface.' }] },
         ostx('2901-sperm-fertilization.jpg', 1000, 690, 'Sperm penetrate the corona radiata and zona pellucida; one fuses with the oocyte membrane.', 'After fusion, cortical granules block entry of other sperm.'),

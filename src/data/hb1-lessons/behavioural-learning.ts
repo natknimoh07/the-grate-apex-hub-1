@@ -30,9 +30,9 @@ export const behaviouralLearning: Hb1Lesson = {
       kicker: 'Process, stages and influences',
       blocks: [
         { k: 'h', x: 'The information-processing model', l: 3 },
-        { k: 'step', n: '1', title: 'Input', blocks: [{ k: 'p', x: '<mark>Information arrives from the environment through the senses.</mark>' }] },
+        { k: 'step', n: '1', title: 'Input', blocks: [{ k: 'p', x: '<mark>Information arrives from the <b>environment</b> through the senses.</mark>' }] },
         { k: 'step', n: '2', title: 'Decision-making', blocks: [{ k: 'p', x: 'The input is evaluated and joined to what you already know (“how is this related to what I knew before?”), and a response is chosen.' }] },
-        { k: 'step', n: '3', title: 'Output', blocks: [{ k: 'p', x: 'The response is carried out — you do the behaviour.' }] },
+        { k: 'step', n: '3', title: 'Output', blocks: [{ k: 'p', x: 'The response is carried out — you do the <b>behaviour</b>.' }] },
         { k: 'step', n: '4', title: 'Feedback', blocks: [{ k: 'p', x: 'Information about how well it went guides the next decision and response.' }] },
         { k: 'h', x: 'The three stages of learning a skill', l: 3 },
         { k: 'table', head: ['Stage', 'What it looks like'], rows: [
@@ -125,7 +125,7 @@ export const behaviouralLearning: Hb1Lesson = {
         ] },
         { k: 'p', x: '<b>Shaping</b> guides behaviour step by step by reinforcing <b>successive approximations</b> — teaching a dog to sit, or circus animals their tricks. <b>Behaviour modification</b> applies operant techniques to obesity, smoking, alcoholism, delinquency, aggression and anorexia nervosa.' },
         { k: 'h', x: 'Is punishment good or bad?', l: 3 },
-        { k: 'p', x: 'Punishment can deter, but it has mixed effects:' },
+        { k: 'p', x: '<b>Punishment</b> can deter, but it has mixed effects:' },
         { k: 'ul', items: ['The behaviour may only be suppressed and come back', 'Nothing better replaces it', 'The “punishment” may lose its force or even prove rewarding', 'It can stir fear, anger and frustration that lead to rebellion.'] },
       ],
     },

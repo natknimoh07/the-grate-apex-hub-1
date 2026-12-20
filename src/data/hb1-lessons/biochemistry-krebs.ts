@@ -130,9 +130,9 @@ export const biochemistryKrebs: Hb1Lesson = {
       title: 'Regulation of the cycle',
       kicker: 'Supply, products and energy charge',
       blocks: [
-        { k: 'p', x: 'Three factors control the rate:' },
+        { k: 'p', x: 'Three <b>factors</b> control the rate:' },
         { k: 'step', n: '1', title: 'Availability of substrate', blocks: [{ k: 'p', x: '<b>Acetyl CoA</b> and <b>oxaloacetate</b>.' }] },
-        { k: 'step', n: '2', title: 'Inhibition by accumulating products', blocks: [{ k: 'p', x: 'For example citrate inhibits citrate synthase, and succinyl CoA inhibits α-ketoglutarate dehydrogenase.' }] },
+        { k: 'step', n: '2', title: 'Inhibition by accumulating products', blocks: [{ k: 'p', x: 'For example <b>citrate</b> inhibits citrate synthase, and succinyl CoA inhibits α-ketoglutarate dehydrogenase.' }] },
         { k: 'step', n: '3', title: 'Allosteric feedback by energy charge', blocks: [{ k: 'p', x: 'A <b>high NADH/NAD<sup>+</sup> ratio</b> (and high ATP) inhibits the three key enzymes: <b>citrate synthase, isocitrate dehydrogenase and α-ketoglutarate dehydrogenase</b>. <b>ADP</b> activates citrate synthase and isocitrate dehydrogenase, and <b>Ca<sup>2+</sup></b> (released in muscle contraction) activates isocitrate and α-ketoglutarate dehydrogenase, so rising Ca<sup>2+</sup> and falling ATP in exercise speed the cycle up.' }] },
         { k: 'h', x: 'Control of the pyruvate dehydrogenase complex', l: 3 },
         { k: 'p', x: '<mark>PDH is switched off by <b>phosphorylation</b> (PDH kinase, activated by high acetyl CoA, NADH and ATP) and on by <b>dephosphorylation</b> (PDH phosphatase).</mark> In <b>PDH phosphatase deficiency</b> the complex stays phosphorylated and inactive, glucose ends as lactic acid, and <b>lactic acidosis</b> disrupts tissue function, especially in the <b>CNS</b>.' },

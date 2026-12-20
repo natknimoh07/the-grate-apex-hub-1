@@ -162,7 +162,7 @@ export const anatomyJoints: Hb1Lesson = {
         { k: 'ul', items: ['<b>Elevation</b>, lifting a part superiorly', '<b>Depression</b>, moving it inferiorly', '<b>Protraction</b> and <b>retraction</b>, non-angular movement anteriorly and posteriorly', '<b>Opposition</b>, the thumb moves across the palm to touch the tips of the other fingers', '<b>Inversion</b> and <b>eversion</b>, turning the sole medially and laterally', '<b>Dorsiflexion</b>, lifting the foot so its upper surface approaches the shin', '<b>Plantar flexion</b>, depressing the foot and elevating the heel.'] },
         { k: 'p', x: 'In <b>pronation</b> the radius rotates over the ulna (palm faces posteriorly); in <b>supination</b> the radius and ulna are parallel (palm faces anteriorly).' },
         { k: 'h', x: 'Stability of synovial joints', l: 3 },
-        { k: 'p', x: 'Stability depends chiefly on three things. This explains why some joints dislocate more easily than others and underlies how joint injuries are treated.' },
+        { k: 'p', x: 'Stability depends chiefly on three things. This explains why some <b>joints</b> dislocate more easily than others and underlies how joint injuries are treated.' },
         { k: 'cards', items: [
           { title: '1 · Shape and size of the surfaces', blocks: [{ k: 'p', x: 'A deep socket holds the bone: the <b>hip</b> (deep acetabulum) is very stable; the <b>shoulder</b> (shallow glenoid) is not.' }] },
           { title: '2 · Number and position of ligaments', blocks: [{ k: 'p', x: 'The knee’s <b>collateral</b> and <b>cruciate ligaments</b> hold it together where the bone shapes alone could not.' }] },
@@ -178,7 +178,7 @@ export const anatomyJoints: Hb1Lesson = {
       title: 'The main joints of the limbs',
       kicker: 'From the 2026 joints deck',
       blocks: [
-        { k: 'p', x: '<mark>The 2026 version of the lecture (“Joints of the body 2026”) adds the five big limb joints.</mark> For each, learn its type, ligaments, what keeps it stable, how it moves and how it is injured.' },
+        { k: 'p', x: '<mark>The 2026 version of the lecture (“<b>Joints</b> of the body 2026”) adds the five big limb joints.</mark> For each, learn its type, ligaments, what keeps it stable, how it moves and how it is injured.' },
         { k: 'h', x: 'Shoulder (glenohumeral) joint — ball and socket', l: 3 },
         { k: 'ul', items: [
           'A large humeral head in a <b>shallow glenoid cavity</b> (a <b>1 : 4</b> mismatch), deepened by the fibrocartilaginous <b>glenoid labrum</b>, with a <b>lax capsule</b>: very mobile but unstable. Movements: flexion, extension, abduction, adduction, internal and external rotation, circumduction.',

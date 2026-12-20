@@ -55,7 +55,7 @@ export const commskillsErrors: Hb1Lesson = {
           { c: ['3. <b>Semicolon</b>', 'The bus stopped suddenly; I found myself in an old man’s lap.'] },
           { c: ['4. <b>Subordinating conjunction</b> (one main, one dependent idea)', 'When the bus stopped suddenly, I found myself in an old man’s lap.'] },
         ] },
-        { k: 'p', x: 'All four on “Akosua cleans her kitchen every week she shines every pot and pan”: “…every week. She shines…” / “…every week, and she shines…” / “…every week; she shines…” / “When Akosua cleans her kitchen every week, she shines every pot and pan.”' },
+        { k: 'p', x: 'All four on “Akosua cleans her kitchen <b>every</b> week she shines every pot and pan”: “…every week. She shines…” / “…every week, and she shines…” / “…every week; she shines…” / “When Akosua cleans her kitchen every week, she shines every pot and pan.”' },
         { k: 'box', title: 'The conjunctive-adverb trap', tone: 'red', blocks: [{ k: 'p', x: '<b>However, therefore, moreover, consequently, otherwise, then</b> are adverbs, not conjunctions, so a comma before them is still a splice: “The ward was full, however we admitted him” ✗. Use “The ward was full<b>;</b> however<b>,</b> we admitted him” or a full stop.' }] },
       ],
     },
