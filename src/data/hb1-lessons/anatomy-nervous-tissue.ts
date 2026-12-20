@@ -192,7 +192,7 @@ export const anatomyNervousTissue: Hb1Lesson = {
         ] },
         { k: 'box', title: 'Memory hook', tone: 'recall', blocks: [{ k: 'p', x: '<b>Endo</b> = within (each fibre), <b>peri</b> = around (each bundle), <b>epi</b> = upon (the whole nerve). The same pattern repeats in muscle: endomysium, perimysium, epimysium.' }] },
         { k: 'h', x: 'The blood–brain barrier (BBB)', l: 3 },
-        { k: 'p', x: 'Brain and spinal cord capillaries keep the general circulation away from the neurons. Four features make the barrier:' },
+        { k: 'p', x: 'Brain and spinal cord capillaries keep the general circulation <b>away from</b> the <b>neurons</b>. Four features make the barrier:' },
         { k: 'ul', items: [
           'Capillaries <b>lack fenestrations</b>.',
           '<b>Abundant tight junctions</b> between endothelial cells.',

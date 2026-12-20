@@ -20,7 +20,7 @@ export const bmcStereochemistry: Hb1Lesson = {
       title: 'By the end of this lecture, you will be able to…',
       kicker: 'Learning objectives',
       blocks: [
-        { k: 'p', x: '<mark>Two molecules can contain exactly the same atoms, joined in exactly the same order, and still be different — one a medicine, the other inactive or even harmful.</mark> Stereochemistry explains how.', lede: 1 },
+        { k: 'p', x: '<mark>Two molecules can contain exactly the same atoms, joined in exactly the <b>same order</b>, and still be different — one a medicine, the other inactive or even harmful.</mark> Stereochemistry explains how.', lede: 1 },
         { k: 'ul', items: [
           '<b>Outline and describe</b> the different types of isomerism.',
           '<b>Define</b> stereochemistry.',

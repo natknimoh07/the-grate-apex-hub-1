@@ -88,7 +88,7 @@ export const bmcAlkylHalides: Hb1Lesson = {
         { k: 'p', x: '<mark>In <b>elimination</b>, H and X are removed from <b>adjacent</b> carbons and a C=C forms — e.g. (CH<sub>3</sub>)<sub>3</sub>CBr → (CH<sub>3</sub>)<sub>2</sub>C=CH<sub>2</sub> + HBr.</mark> To draw the products: find the α carbon (bearing X), find every β carbon with an H, remove X and H, and draw the π bond.', lede: 1 },
         { k: 'cards', items: [
           { title: 'E1', blocks: [{ k: 'p', x: 'Two steps, starting like S<sub>N</sub>1: slow ionisation to a carbocation, then a base removes a proton. Favoured by the same things as S<sub>N</sub>1 — polar protic solvents, stable carbocations, branched chains, good leaving groups, no good base — and by <b>higher temperatures</b>. E1 and S<sub>N</sub>1 compete.' }] },
-          { title: 'E2', blocks: [{ k: 'p', x: 'One step, like S<sub>N</sub>2: the base removes the β-hydrogen as the leaving group departs and the double bond forms, with no intermediate.' }] },
+          { title: 'E2', blocks: [{ k: 'p', x: 'One step, like S<sub>N</sub>2: the base removes the β-hydrogen as the <b>leaving group</b> departs and the <b>double bond</b> forms, with no intermediate.' }] },
         ] },
         { k: 'p', x: 'Common bases: hydroxide and the <b>alkoxides</b> — NaOH, KOH, sodium methoxide, sodium ethoxide, potassium <b>tert-butoxide</b>.' },
         { k: 'box', title: 'Substitution or elimination?', tone: 'formula', blocks: [{ k: 'p', x: 'A <b>stronger base</b> favours E2 over S<sub>N</sub>2: it plucks off a β-hydrogen before it can reach the α-carbon. A <b>bulky base</b> (tert-butoxide) struggles to reach the backside of the α-carbon, so it gives E2 easily and S<sub>N</sub>2 rarely.' }] },

@@ -223,7 +223,7 @@ export const biochemistryEnzymes: Hb1Lesson = {
           { c: ['<b>Industry</b>', '<b>Rennin</b> → cheese; <b>glucose isomerase</b> → high-fructose syrup; <b>α-amylase</b> → starch to glucose; <b>proteases</b> → washing powder'] },
         ] },
         { k: 'h', x: 'Enzymes in disease diagnosis', l: 3 },
-        { k: 'p', x: 'Enzymes leak from damaged cells into the blood, so raised plasma levels point to the damaged organ:' },
+        { k: 'p', x: '<b>Enzymes</b> leak from damaged cells into the <b>blood</b>, so raised plasma levels point to the damaged organ:' },
         { k: 'table', head: ['Enzyme', 'Raised in'], rows: [
           { c: ['<b>Amylase</b>', '<b>Acute pancreatitis</b>'] },
           { c: ['<b>Alanine transaminase (ALT)</b>', '<b>Liver disease</b> (hepatitis)'] },

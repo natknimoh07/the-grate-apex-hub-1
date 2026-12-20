@@ -236,7 +236,7 @@ export const anatomyEpithelium: Hb1Lesson = {
         { k: 'step', n: '4', title: 'Infiltration', blocks: [{ k: 'p', x: 'Several changes of warm <b>paraffin wax</b> soak into the tissue.' }] },
         { k: 'step', n: '5', title: 'Embedding', blocks: [{ k: 'p', x: 'The tissue is set in a block of melted paraffin.' }] },
         { k: 'step', n: '6', title: 'Sectioning', blocks: [{ k: 'p', x: 'Excess wax is trimmed and a <b>microtome</b> cuts slices about <b>5 µm</b> thick, thin enough for light to pass; they are floated on warm water, picked up on glass slides and dried.' }] },
-        { k: 'step', n: '7', title: 'Staining', blocks: [{ k: 'p', x: 'Most cell parts have similar refractive indices and look transparent, so coloured dyes that bind different components (e.g. haematoxylin and eosin) give contrast.' }] },
+        { k: 'step', n: '7', title: 'Staining', blocks: [{ k: 'p', x: 'Most cell parts have similar refractive indices and look transparent, so coloured dyes that bind different components (e.g. haematoxylin and eosin) give <b>contrast</b>.' }] },
         { k: 'box', title: 'Glands: points the 2026 deck adds', tone: 'gold', blocks: [{ k: 'ul', items: [
           '<b>Serous</b> glands make watery, protein- and enzyme-rich fluid (purely serous: <b>parotid</b>); <b>mucous</b> glands make viscous glycoprotein (mucus); <b>seromucous</b>: submandibular (more serous than mucous) and sublingual (more mucous than serous).',
           'A <b>serous demilune</b> is a crescent of serous cells capping a mucous acinus in a mixed gland; it is thought to be an <b>artefact of fixation</b> (swelling mucous cells push the serous cells aside).',

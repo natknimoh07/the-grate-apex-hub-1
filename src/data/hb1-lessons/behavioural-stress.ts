@@ -42,7 +42,7 @@ export const behaviouralStress: Hb1Lesson = {
       blocks: [
         { k: 'p', x: '<mark><b>Stress</b> is a state of <b>imbalance</b> caused by an actual or perceived gap between the demands of the environment (<b>stressors</b>) and your capacity to cope — the “wear and tear” of daily challenges.</mark> Hans Selye borrowed the word from engineering, where it means the force that distorts or deforms an object.', lede: 1 },
         { k: 'step', n: '1', title: 'Fight or flight', blocks: [{ k: 'p', x: 'Sensing danger — real or imagined — the body’s defences switch on rapidly and automatically.' }] },
-        { k: 'step', n: '2', title: 'Recovery', blocks: [{ k: 'p', x: 'When the danger passes, the nervous system calms the body: heart rate slows, blood pressure falls, balance returns.' }] },
+        { k: 'step', n: '2', title: 'Recovery', blocks: [{ k: 'p', x: 'When the danger passes, the nervous system calms the body: heart rate slows, <b>blood</b> pressure falls, <b>balance</b> returns.' }] },
         { k: 'step', n: '3', title: 'The problem', blocks: [{ k: 'p', x: 'The body barely tells real threats from daily hassles. An argument or a traffic jam can trigger the same response; switched on again and again, it leads to serious health problems.' }] },
         { k: 'p', x: 'Not all stress is bad: <b>eustress</b> protects, gives energy in emergencies and motivates; <b>distress</b> harms. Prolonged stress produces the <b>general adaptation syndrome (GAS)</b>: a shrunken thymus, enlarged adrenal glands, weight loss and gastric ulcers.' },
       ],
@@ -72,8 +72,8 @@ export const behaviouralStress: Hb1Lesson = {
       kicker: 'How do I know I am stressed?',
       blocks: [
         { k: 'cards', items: [
-          { title: 'Physical', blocks: [{ k: 'p', x: 'Neck and lower-back pain, headache or migraine, pounding heart, chest pain, rapid breathing, sweating, nausea and dizziness, frequent colds and infections, sleeping too little or too much, eating compulsively or not at all, weight change, tiredness, skin rashes, hair loss, diarrhoea or indigestion, erectile dysfunction or menstrual irregularities, blood and hormonal changes.' }] },
-          { title: 'Cognitive and behavioural', blocks: [{ k: 'p', x: 'Alcohol or drug misuse, more smoking, more use of prescribed tranquillisers, irritability and loss of temper, absenteeism, unclear thinking, memory problems and poor judgement, seeing only the negative, constant worry, being unable to relax.' }] },
+          { title: 'Physical', blocks: [{ k: 'p', x: 'Neck and lower-back pain, headache or migraine, pounding <b>heart</b>, chest pain, rapid breathing, sweating, nausea and dizziness, frequent colds and infections, sleeping too little or too much, eating compulsively or not at all, weight change, tiredness, skin rashes, hair loss, diarrhoea or indigestion, erectile dysfunction or menstrual irregularities, <b>blood</b> and hormonal changes.' }] },
+          { title: 'Cognitive and behavioural', blocks: [{ k: 'p', x: '<b>Alcohol</b> or drug misuse, more smoking, more use of prescribed tranquillisers, irritability and loss of temper, absenteeism, unclear thinking, memory problems and poor judgement, seeing only the negative, constant worry, being unable to relax.' }] },
           { title: 'Emotional', blocks: [{ k: 'p', x: 'Falling performance, frustration, loneliness, too much concern about health, moodiness and withdrawal, unhappiness, an urge to cry (or being unable to), nervous tics, nervous laughter, feelings of rejection and failure.' }] },
         ] },
         { k: 'box', title: 'Beware', tone: 'trap', blocks: [{ k: 'p', x: '<mark>Not noticing stress does not mean it is absent.</mark> Like a land mine, it can wait until it explodes as a heart attack — or cause a slow slide in health and quality of life. Unmanaged stress can end in <b>burnout</b>.' }] },

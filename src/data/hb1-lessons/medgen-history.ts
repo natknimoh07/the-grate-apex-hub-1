@@ -87,7 +87,7 @@ export const medgenHistory: Hb1Lesson = {
         ] },
         { k: 'p', x: '<mark>1970–1990 brought <b>recombinant DNA technology</b> (restriction enzymes, DNA cloning, DNA sequencing) and early genomics, laying the foundation for genome projects.</mark> The <b>Human Genome Project</b> (1990–2003) mapped the whole of human DNA.' },
         { k: 'p', x: 'Today’s genomics and epigenomics use <b>next-generation sequencing</b>, the study of <b>epigenetic regulation</b>, <b>CRISPR–Cas9</b> gene editing (Clustered Regularly Interspaced Short Palindromic Repeats) and synthetic biology.' },
-        { k: 'p', x: 'In medicine, genetic testing, targeted therapies, gene therapy and cancer treatment. Genetics has moved from observation to precision science, and its future depends on ethical as well as technical advances.' },
+        { k: 'p', x: 'In medicine, genetic testing, targeted therapies, gene therapy and cancer treatment. <b>Genetics</b> has moved from observation to precision science, and its future depends on ethical as well as technical advances.' },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The two decks date DNA’s discovery differently: one says <b>1869, Friedrich Miescher</b>; the timeline says “<b>1889 Johann Miescher</b> isolates DNA from salmon sperm”. Friedrich Miescher first isolated nuclein in 1869 (and later studied salmon sperm). The timeline also has “1877 Fleming visualized chromosomes” beside “1882 … Walther Flemming”; Flemming described chromosomes in dividing cells around 1879–1882.' }] },
       ],
     },

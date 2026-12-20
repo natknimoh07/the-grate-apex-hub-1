@@ -139,7 +139,7 @@ export const compappFunctions: Hb1Lesson = {
       title: 'Text and financial functions',
       kicker: 'Strings, loans and annuities',
       blocks: [
-        { k: 'p', x: 'Text functions cut, join and convert text: pull out parts of long strings, or turn numbers and dates into text (which may spill past the cell instead of showing #####) to build titles and labels.' },
+        { k: 'p', x: 'Text functions cut, join and convert text: pull out parts of long strings, or turn <b>numbers</b> and dates into text (which may spill past the cell instead of showing #####) to build titles and labels.' },
         { k: 'table', head: ['Text function', 'Does'], rows: [
           { c: ['CHAR, CODE', 'Character for a code number; code of the first character'] },
           { c: ['CLEAN, TRIM', 'Removes non-printable characters; removes extra spaces (keeps single spaces between words)'] },

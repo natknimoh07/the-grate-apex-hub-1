@@ -35,7 +35,7 @@ export const entomologyTsetseMidges: Hb1Lesson = {
           { c: ['<b><i>Glossina</i></b> (<i>G. morsitans</i> group)', '<b>Savannah</b>; rhodesiense disease and nagana'] },
         ] },
         { k: 'h', x: 'Adenotrophic viviparity', l: 3 },
-        { k: 'step', n: '1', title: 'One mating', blocks: [{ k: 'p', x: 'The female mates once and stays fertile for life.' }] },
+        { k: 'step', n: '1', title: 'One mating', blocks: [{ k: 'p', x: 'The <b>female</b> mates once and stays fertile for life.' }] },
         { k: 'step', n: '2', title: 'One larva in the uterus', blocks: [{ k: 'p', x: 'After 7–9 days a single egg passes to the uterus; the larva hatches there (about 4 days), is fed by <b>milk glands</b>, moults twice and fills her abdomen.' }] },
         { k: 'step', n: '3', title: 'Larviposition', blocks: [{ k: 'p', x: 'About every <b>9 days</b> (7–11) she drops a <b>third-instar larva</b> (3–8.5 mm, two black posterior knobs) on the ground; it burrows <b>1.5–2 cm</b> and forms a <b>puparium</b>.' }] },
         { k: 'step', n: '4', title: 'Emergence', blocks: [{ k: 'p', x: 'The adult emerges after about <b>30 days</b> and lays her first larva 12–14 days later: about <b>50 days</b> from one generation to the next.' }] },

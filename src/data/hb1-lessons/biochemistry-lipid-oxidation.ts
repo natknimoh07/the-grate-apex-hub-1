@@ -92,7 +92,7 @@ export const biochemistryLipidOxidation: Hb1Lesson = {
         { k: 'step', n: '2', title: 'Hydration: enoyl CoA hydratase', blocks: [{ k: 'p', x: 'Adds water across the double bond, giving <b>L-3-hydroxyacyl CoA</b>. (The slide says this step “yields 1 NADH”; in fact no NADH is made here: the NADH comes from step 3.)' }] },
         { k: 'step', n: '3', title: 'Second dehydrogenation: β-hydroxyacyl CoA dehydrogenase', blocks: [{ k: 'p', x: 'Oxidises the alcohol to a <b>ketone</b> (β-ketoacyl CoA), using <b>NAD<sup>+</sup></b> → <b>NADH</b>.' }] },
         { k: 'step', n: '4', title: 'Thiolysis: β-ketoacyl CoA thiolase', blocks: [{ k: 'p', x: 'A new CoA splits the molecule, releasing <b>one acetyl CoA</b> and an acyl CoA <b>two carbons shorter</b>, which goes round again. Odd-chain fatty acids end with one <b>propionyl CoA</b>.' }] },
-        { k: 'box', title: 'Memory aid: Oxidise, Hydrate, Oxidise, Split', tone: 'recall', blocks: [{ k: 'p', x: 'FAD in the first oxidation, NAD<sup>+</sup> in the second: the same pattern as succinate → fumarate → malate → oxaloacetate in the Krebs cycle.' }] },
+        { k: 'box', title: 'Memory aid: Oxidise, Hydrate, Oxidise, Split', tone: 'recall', blocks: [{ k: 'p', x: 'FAD in the first <b>oxidation</b>, NAD<sup>+</sup> in the second: the same pattern as succinate → fumarate → malate → oxaloacetate in the <b>Krebs cycle</b>.' }] },
       ],
     },
     {

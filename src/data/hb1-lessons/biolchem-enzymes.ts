@@ -119,7 +119,7 @@ export const biolchemEnzymes: Hb1Lesson = {
       kicker: 'From equilibrium to allostery',
       blocks: [
         { k: 'step', n: '1', title: 'Approach to equilibrium', blocks: [{ k: 'p', x: '<mark>As product builds up the reverse reaction speeds up until [P]/[S] = <b>Keq</b>.</mark> Enzymes <b>do not change the equilibrium</b> (thermodynamics), only how fast it is reached. Some enzymes are also inhibited by their products (<b>feedback inhibition</b>).' }] },
-        { k: 'step', n: '2', title: 'Substrate and cofactor supply', blocks: [{ k: 'p', x: 'Rate rises with [S] until the enzyme saturates. Cofactors help the active site donate or accept electrons, lowering the energy barrier.' }] },
+        { k: 'step', n: '2', title: 'Substrate and cofactor supply', blocks: [{ k: 'p', x: 'Rate rises with [S] until the enzyme saturates. <b>Cofactors</b> help the <b>active site</b> donate or accept electrons, lowering the energy barrier.' }] },
         { k: 'step', n: '3', title: 'Gene expression', blocks: [{ k: 'p', x: '<b>Induction</b> (switching synthesis on) and <b>repression</b> (switching off) change how much enzyme there is: minutes in bacteria, hours or longer in eukaryotes.' }] },
         { k: 'step', n: '4', title: 'Covalent modification', blocks: [{ k: 'p', x: 'Reversible attachment of a group, typically <b>phosphorylation</b>, switches an enzyme on or off.' }] },
         { k: 'step', n: '5', title: 'Allosteric regulation', blocks: [{ k: 'p', x: '<b>Effectors</b> (often unlike the substrate) bind reversibly at a site <b>other than the active site</b> to activate or inhibit; the response is <b>almost instantaneous</b>.' }] },

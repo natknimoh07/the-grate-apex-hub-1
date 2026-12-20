@@ -122,7 +122,7 @@ export const biochemistryGluconeogenesis: Hb1Lesson = {
           { title: 'Long-term', blocks: [{ k: 'p', x: 'Glucagon <b>induces</b> synthesis of PEPCK, fructose 1,6-bisphosphatase, glucose 6-phosphatase and some aminotransferases, and <b>represses</b> glucokinase, PFK-1 and pyruvate kinase. Insulin generally opposes these actions.' }] },
         ] },
         { k: 'p', x: '<i>From the speaker notes:</i> PFK-2 and fructose 2,6-bisphosphatase (FBPase-2) are one <b>bifunctional protein</b>. Phosphorylation by protein kinase A turns on its FBPase-2 activity and turns off PFK-2, breaking down fructose 2,6-bisphosphate.' },
-        { k: 'p', x: 'Insulin activates a phosphoprotein phosphatase that removes the phosphate and restores PFK-2. Adrenaline acts like glucagon.' },
+        { k: 'p', x: '<b>Insulin</b> activates a phosphoprotein phosphatase that removes the phosphate and restores PFK-2. Adrenaline acts like <b>glucagon</b>.' },
         { k: 'h', x: 'Substrate supply', l: 3 },
         { k: 'ul', items: [
           'More free <b>glucogenic amino acids</b> stimulate gluconeogenesis; important in <b>diabetes mellitus</b> (low insulin), when muscle protein is broken down to supply them.',

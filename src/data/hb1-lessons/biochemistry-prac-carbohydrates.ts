@@ -86,7 +86,7 @@ export const biochemistryPracCarbohydrates: Hb1Lesson = {
           { c: ['<b>Seliwanoff’s</b>', 'Ketose vs aldose', 'Rapid cherry-red colour'] },
           { c: ['<b>Bial’s</b>', 'Pentose vs hexose', 'Blue (pentose); brown/grey (hexose)'] },
         ] },
-        { k: 'box', title: 'Working out an unknown', tone: 'recall', blocks: [{ k: 'p', x: 'Run the tests in order: Molisch positive → a carbohydrate. Benedict’s negative → non-reducing (sucrose or starch; iodine would separate them). Benedict’s positive → reducing; then Barfoed’s quickly positive → a monosaccharide, slow or negative → a reducing disaccharide (lactose, maltose). Among monosaccharides, Seliwanoff’s fast cherry-red → fructose; Bial’s blue → a pentose (ribose, xylose).' }] },
+        { k: 'box', title: 'Working out an unknown', tone: 'recall', blocks: [{ k: 'p', x: 'Run the tests in order: Molisch positive → a carbohydrate. Benedict’s negative → non-reducing (sucrose or starch; iodine would separate them). Benedict’s positive → reducing; then Barfoed’s quickly positive → a monosaccharide, slow or negative → a reducing disaccharide (lactose, maltose). Among <b>monosaccharides</b>, Seliwanoff’s fast cherry-red → <b>fructose</b>; Bial’s blue → a pentose (ribose, xylose).' }] },
       ],
     },
   ],

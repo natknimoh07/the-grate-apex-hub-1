@@ -25,7 +25,7 @@ export const behaviouralOverview: Hb1Lesson = {
         { k: 'p', x: 'The course goal is to appreciate the basic tenets of psychology and the research methods it uses. Start by clearing away four <b>misconceptions</b>:' },
         { k: 'ul', items: ['Psychologists <b>cannot read minds</b>', 'Psychology is <b>not just common sense</b> (it tests ideas with evidence)', '<b>Not all psychologists are therapists</b>', 'Psychology is <b>not psychiatry</b> (psychiatrists are medical doctors who can prescribe; most psychologists are <i>not</i>).'] },
         { k: 'term', name: 'Psychology', def: 'From the Greek <i>psyche</i> (soul, spirit, mind) and <i>logos</i> (word, study). <mark>From about 1900 to 1920 it was defined as the study of behaviour; today it is the <b>scientific study of behaviour and mental processes</b> (Kalat, 2011).</mark>' },
-        { k: 'p', x: 'Its topics include sensation and perception, learning and memory, hunger and thirst, sleep, attention, child development and mental disorders.' },
+        { k: 'p', x: 'Its topics include sensation and perception, <b>learning</b> and memory, hunger and thirst, sleep, attention, child development and mental disorders.' },
         { k: 'h', x: 'Three philosophical issues', l: 3 },
         { k: 'table', head: ['Issue', 'The question'], rows: [
           { c: ['<b>Free will vs determinism</b>', 'Is behaviour the result of independent decisions, or of observable, measurable causes?'] },
@@ -95,10 +95,10 @@ export const behaviouralOverview: Hb1Lesson = {
       kicker: 'Systematic, measurable, repeatable',
       blocks: [
         { k: 'p', x: 'The scientific method is a <b>systematic approach to knowledge</b> based on careful collection of evidence, accurate description and measurement, precise definition, controlled observation and <b>repeatable (replicable)</b> results (Leary, 2004).' },
-        { k: 'step', n: '1', title: 'Make observations', blocks: [{ k: 'p', x: '<mark>Suzanne notices some managers have less work stress than others.</mark>' }] },
+        { k: 'step', n: '1', title: 'Make observations', blocks: [{ k: 'p', x: '<mark>Suzanne notices some managers have less work <b>stress</b> than others.</mark>' }] },
         { k: 'step', n: '2', title: 'Define the problem', blocks: [{ k: 'p', x: 'Using an <b>operational definition</b> that turns an abstract idea into something testable: how do high- and low-stress managers differ?' }] },
         { k: 'step', n: '3', title: 'Propose a hypothesis', blocks: [{ k: 'p', x: 'A <b>tentative explanation</b> (educated guess): having control over difficult tasks reduces stress.' }] },
-        { k: 'step', n: '4', title: 'Gather evidence / test', blocks: [{ k: 'p', x: 'An experiment: one group solves hard problems at a forced pace, another sets its own pace, and stress is measured.' }] },
+        { k: 'step', n: '4', title: 'Gather evidence / test', blocks: [{ k: 'p', x: 'An experiment: one group solves hard problems at a forced pace, another sets its own pace, and <b>stress</b> is measured.' }] },
         { k: 'step', n: '5', title: 'Analyse the data', blocks: [{ k: 'p', x: 'Statistics show whether the groups differ.' }] },
         { k: 'step', n: '6', title: 'Publish results', blocks: [{ k: 'p', x: 'In peer-reviewed journals (here the <i>Journal of Clinical Psychology</i>), so others can check and repeat.' }] },
         { k: 'step', n: '7', title: 'Build theory', blocks: [{ k: 'p', x: 'A <b>theory</b> summarises observations, explains them and guides further research; it is tentative and can be <b>disproven</b> by new evidence (e.g. the cholesterol theory of heart disease).' }] },

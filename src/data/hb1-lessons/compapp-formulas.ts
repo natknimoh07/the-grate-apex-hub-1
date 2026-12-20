@@ -53,7 +53,7 @@ export const compappFormulas: Hb1Lesson = {
           'Type the $ signs, or put the cursor on the reference and press <b>F4</b>: each press cycles <b>A10 → $A$10 → A$10 → $A10 → A10</b>.',
           '=$A4*B$3 has two mixed references: $A4 keeps column A, B$3 keeps row 3. One such formula can fill a whole multiplication table across and down.',
         ] }] },
-        { k: 'box', title: 'Circular references', tone: 'red', blocks: [{ k: 'p', x: 'A formula in D3 of =(D1+D2+D3)/3 uses its own cell, so its result keeps changing. =(+B4−B3)/B2 is circular if placed in B2, B3 or B4. The slides say circular addressing is “not permitted in Excel” (Lotus would not complain).' }, { k: 'p', x: 'Strictly, modern Excel <b>warns</b> you and shows 0, and allows it only if you switch on iterative calculation. Avoid it unless you mean it.' }] },
+        { k: 'box', title: 'Circular references', tone: 'red', blocks: [{ k: 'p', x: 'A <b>formula</b> in D3 of =(D1+D2+D3)/3 uses its own cell, so its result keeps changing. =(+B4−B3)/B2 is <b>circular</b> if placed in B2, B3 or B4. The slides say circular addressing is “not permitted in Excel” (Lotus would not complain).' }, { k: 'p', x: 'Strictly, modern Excel <b>warns</b> you and shows 0, and allows it only if you switch on iterative calculation. Avoid it unless you mean it.' }] },
         { k: 'p', x: '<b>Other sheets</b>: add the sheet name and <b>!</b>: <b>Sheet5!A10</b>, CSM1!A10; a name with spaces needs single quotes: <b>’CSM 1’!A10</b>. A <b>3-D reference</b> covers the same range on several sheets: =SUM(Sheet1:Sheet4!$D$1:$D$10) adds D1:D10 on each of Sheets 1–4 for a grand total.' },
       ],
     },

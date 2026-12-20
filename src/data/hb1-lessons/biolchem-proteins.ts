@@ -69,7 +69,7 @@ export const biolchemProteins: Hb1Lesson = {
         { k: 'box', title: 'The ninhydrin reaction', tone: 'formula', blocks: [{ k: 'p', x: '<b>Ninhydrin</b> (triketohydrindene hydrate), a strong oxidant, <b>oxidatively deaminates</b> the α-amino group, giving an aldehyde, <b>NH<sub>3</sub>, CO<sub>2</sub></b> and hydrindantin. The NH<sub>3</sub> joins hydrindantin and another ninhydrin to form <b>Ruhemann’s purple</b>, measured at <b>570 nm</b> (CO<sub>2</sub> release can also be measured).' }] },
         { k: 'p', x: '<b>Spectra</b>:' },
         { k: 'ul', items: ['No amino acid absorbs visible light', 'All absorb infrared', 'Only the <b>aromatic</b> ones, <b>Phe, Tyr and Trp</b>, absorb UV strongly <b>above 250 nm</b> (the basis of protein absorbance at 280 nm).'] },
-        { k: 'p', x: 'They also fluoresce weakly, and Trp phosphoresces, useful for studying protein structure.' },
+        { k: 'p', x: 'They also fluoresce weakly, and Trp phosphoresces, useful for studying <b>protein</b> structure.' },
         { k: 'p', x: '<mark><b>Chromatography</b> separates amino acids by <b>partition</b> between two phases (solid–liquid, liquid–liquid, gas–liquid; the ratio of concentrations is the <b>partition coefficient</b>) or by <b>charge</b>.</mark> Methods: ion exchange, GC, LC, HPLC.' },
         { k: 'term', name: 'Ion-exchange chromatography', def: 'A charged resin swaps its own ions for charged solutes. <b>Positively</b> charged resins bind negative solutes: <b>anion exchangers</b>. <b>Negatively</b> charged resins bind positive solutes: <b>cation exchangers</b>.' },
       ],

@@ -86,7 +86,7 @@ export const bmcAromatics: Hb1Lesson = {
       kicker: 'Substitution, not addition',
       blocks: [
         { k: 'p', x: '<mark>The typical reaction of benzene is <b>substitution at a ring carbon</b>: an electrophile E<sup>+</sup> replaces an H, and the aromatic ring survives.</mark> (Adding across the ring would destroy its special stability.) Halogens, nitro, sulfonyl, alkyl and acyl groups can all be put on this way.', lede: 1 },
-        { k: 'step', n: '1', title: 'Make the electrophile', blocks: [{ k: 'p', x: 'Often with a catalyst — benzene reacts with Br<sub>2</sub> only in the presence of one.' }] },
+        { k: 'step', n: '1', title: 'Make the electrophile', blocks: [{ k: 'p', x: 'Often with a catalyst — <b>benzene</b> reacts with Br<sub>2</sub> only in the presence of one.' }] },
         { k: 'step', n: '2', title: 'The π electrons attack E⁺', blocks: [{ k: 'p', x: 'A new bond forms and a resonance-stabilised cation results. This is the <b>slow, rate-determining step</b>.' }] },
         { k: 'step', n: '3', title: 'A base removes H⁺', blocks: [{ k: 'p', x: 'The aromatic ring is restored.' }] },
         { k: 'cards', items: [

@@ -42,7 +42,7 @@ export const medgenProbability: Hb1Lesson = {
         { k: 'step', n: '1', title: 'Two boys and two girls in four children', blocks: [{ k: 'p', x: 'a = male = ½, b = female = ½; the term with a²b² in (a + b)⁴ is 6a²b² = 6 × (½)⁴ = 6/16 = <b>3/8</b>.' }] },
         { k: 'step', n: '2', title: 'The general formula', blocks: [{ k: 'p', x: 'p = <b>n! / (s! t!) × aˢ bᵗ</b>, where n = s + t (s times outcome a, t times outcome b). “!” is factorial: 5! = 5 × 4 × 3 × 2 × 1 = 120, and <b>0! = 1</b>.' }] },
         { k: 'step', n: '3', title: 'Five boys and two girls in seven children', blocks: [{ k: 'p', x: '7! / (5! 2!) = 21, so p = 21 × (½)⁷ = <b>21/128</b>.' }] },
-        { k: 'p', x: 'The binomial theorem is also used for polygenic traits and population equilibrium.' },
+        { k: 'p', x: 'The binomial theorem is also used for polygenic traits and <b>population</b> equilibrium.' },
       ],
     },
     {

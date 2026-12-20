@@ -181,7 +181,7 @@ export const biochemistryMetabolism: Hb1Lesson = {
           { c: ['<b>Positive</b> and large', '<b>Endergonic</b> (endothermic), <b>not spontaneous</b>', 'In the <b>reverse</b> direction (needs energy to go forward)'] },
           { c: ['<b>Zero</b>', 'At <b>equilibrium</b>', 'No net change'] },
         ] },
-        { k: 'p', x: 'Note: “spontaneous” means thermodynamically possible, not fast; enzymes make spontaneous reactions fast. Strictly, exothermic and endothermic describe ΔH (heat), and exergonic and endergonic describe ΔG.' },
+        { k: 'p', x: 'Note: “<b>spontaneous</b>” means thermodynamically possible, not fast; <b>enzymes</b> make spontaneous reactions fast. Strictly, exothermic and endothermic describe ΔH (heat), and exergonic and endergonic describe ΔG.' },
         { k: 'h', x: 'Energy currencies', l: 3 },
         { k: 'p', x: '<b>Energy currencies</b> (ATP above all; also GTP, UTP, creatine phosphate) are activated molecules with <b>high-energy bonds</b> that release a lot of energy on hydrolysis. The phosphoanhydride bonds of ATP are “high-energy” because of:' },
         { k: 'ul', items: [

@@ -62,7 +62,7 @@ export const commskillsPunctuation: Hb1Lesson = {
           { c: ['To join two independent clauses alone (<b>comma splice</b>)', 'The foreman told me to be there early, I told him I couldn’t.', 'early. I told him… / early; I told him… / early, but I told him…'] },
           { c: ['In place of an omitted <b>that</b>', 'Frank said, he would come to see me.', 'Frank said (that) he would come to see me.'] },
         ] },
-        { k: 'box', title: 'Golden rule: when in doubt, leave it out', tone: 'recall', blocks: [{ k: 'p', x: 'Add a comma only if it improves clarity. Overloaded: “After the play, Martha and I went home, by taxicab, because we wanted, at all cost, to avoid subway crowds.” Better: “After the play Martha and I took a taxi home to avoid the subway crowds.”' }] },
+        { k: 'box', title: 'Golden rule: when in doubt, leave it out', tone: 'recall', blocks: [{ k: 'p', x: 'Add a <b>comma</b> only if it improves clarity. Overloaded: “After the play, Martha and I went home, by taxicab, because we wanted, at all cost, to avoid subway crowds.” Better: “After the play Martha and I took a taxi home to avoid the subway crowds.”' }] },
         { k: 'p', x: 'Commas also change meaning in <b>relative clauses</b>: “My brother <b>who lives in Tamale</b> is a nurse” (I have several brothers; this one) vs “My brother<b>,</b> who lives in Tamale<b>,</b> is a nurse” (I have one brother; extra information).' },
       ],
     },

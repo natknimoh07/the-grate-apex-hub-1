@@ -21,7 +21,7 @@ export const bmcAlkanes: Hb1Lesson = {
       kicker: 'Learning objectives',
       blocks: [
         { k: 'p', x: 'Organic chemistry is the study of <b>carbon and its compounds</b>. Most of the carbon comes from the fossil fuels — <b>petroleum, natural gas and coal</b>. <mark>About <b>7 million</b> organic compounds are known, about <b>90%</b> of all known substances, and over <b>50,000</b> new ones are made every year.</mark>', lede: 1 },
-        { k: 'p', x: 'Almost every drug you will meet is an organic molecule, so the habits you build here — counting carbons, spotting the functional group, naming the chain — are the habits you will use to read drug structures later.' },
+        { k: 'p', x: 'Almost every drug you will meet is an organic molecule, so the habits you build here — counting carbons, spotting the <b>functional group</b>, naming the chain — are the habits you will use to read drug structures later.' },
         { k: 'h', x: 'Exit learning outcomes', l: 3 },
         { k: 'ul', items: [
           '<b>Classify</b> organic compounds into homologous series.',
@@ -102,7 +102,7 @@ export const bmcAlkanes: Hb1Lesson = {
         { k: 'p', x: 'Best for small molecules. Count all the carbons, add the root to <b>-ane</b>, then mark the shape: an unbranched chain takes <b>n-</b> (normal), as in <b>n-butane</b>; branched chains take set prefixes, as in <b>isobutane</b> and <b>neopentane</b>.' },
         { k: 'h', x: '2. The systematic (IUPAC) system', l: 3 },
         { k: 'step', n: '1', title: 'Find the longest continuous chain', blocks: [{ k: 'p', x: 'Its root plus <b>-ane</b> is the parent name. If two chains are equally long, choose the one with <b>more substituents</b>.' }] },
-        { k: 'step', n: '2', title: 'Number from the end nearest the first branch', blocks: [{ k: 'p', x: 'If both ends give the same numbers, give the lower number to the substituent that comes first in the alphabet.' }] },
+        { k: 'step', n: '2', title: 'Number from the end nearest the first branch', blocks: [{ k: 'p', x: 'If both ends give the same <b>numbers</b>, give the lower number to the substituent that comes first in the alphabet.' }] },
         { k: 'step', n: '3', title: 'Name the substituents as alkyl groups', blocks: [{ k: 'p', x: 'Carbons not in the chain are named with the root plus <b>-yl</b> (methyl, ethyl, propyl…), each with its carbon number as a locator. Propane has both 1° and 2° hydrogens, so removing each gives a different group — <b>propyl</b> and <b>isopropyl</b>.' }] },
         { k: 'step', n: '4', title: 'Put substituents in alphabetical order', blocks: [{ k: 'p', x: 'Use <b>di-, tri-, tetra-</b> for repeats; these counting prefixes do not count when alphabetising. Example: <b>3-ethyl-2,6-dimethylheptane</b> (e before m).' }] },
         { k: 'box', title: 'Worked example from the lecture', tone: 'formula', blocks: [{ k: 'p', x: 'Two seven-carbon chains are possible; the one with <b>four</b> substituents beats the one with three, giving <b>3,3,5-trimethyl-4-propylheptane</b>.' }] },

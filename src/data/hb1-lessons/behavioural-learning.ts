@@ -40,7 +40,7 @@ export const behaviouralLearning: Hb1Lesson = {
           { c: ['Associative', 'Practising the timing; fewer, more consistent errors'] },
           { c: ['Autonomous', 'Smooth and seemingly effortless; “automatic”, so attention is free for other things'] },
         ] },
-        { k: 'p', x: 'The lecture’s example is learning to drive: instructions on gears and steering (cognitive), comparing it with riding a bicycle (associative), and finally driving “without thinking” (autonomous).' },
+        { k: 'p', x: 'The lecture’s example is <b>learning</b> to drive: instructions on gears and steering (<b>cognitive</b>), comparing it with riding a bicycle (associative), and finally driving “without thinking” (autonomous).' },
         { k: 'h', x: 'What influences learning', l: 3 },
         { k: 'ul', items: [
           '<b>Readiness</b> — physiological and psychological ability and willingness to learn.',

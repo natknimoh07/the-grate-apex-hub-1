@@ -27,7 +27,7 @@ export const commskillsWriting: Hb1Lesson = {
       blocks: [
         { k: 'term', name: 'Paragraph', def: '<mark>A group of sentences developing <b>one main idea</b>.</mark> The <b>topic sentence</b> states that main idea (usually first); the other sentences support it with explanation, examples and evidence; a closing sentence may round it off.' },
         { k: 'cards', items: [
-          { title: 'Unity', blocks: [{ k: 'p', x: 'Every sentence serves the main idea in the topic sentence; anything off the point is cut.' }] },
+          { title: 'Unity', blocks: [{ k: 'p', x: 'Every sentence serves the main idea in the <b>topic sentence</b>; anything off the point is cut.' }] },
           { title: 'Coherence', blocks: [{ k: 'p', x: 'Sentences follow a logical order and are linked by transitions (first, however, for example, therefore, in conclusion) and by pronouns and repeated key words.' }] },
           { title: 'Development', blocks: [{ k: 'p', x: 'Enough detail (facts, examples, reasons) to make the main idea convincing.' }] },
         ] },
@@ -71,7 +71,7 @@ export const commskillsWriting: Hb1Lesson = {
         { k: 'h', x: 'When to start a new paragraph', l: 3 },
         { k: 'ul', items: ['When you move from one major point to another.', 'When you move the reader to another time or place.', 'When you begin a new step in a process.', 'When you want to emphasise an important idea.', 'Each time a new person speaks in dialogue.', 'To mark the end of the introduction and the start of the conclusion.'] },
         { k: 'cards', items: [
-          { title: 'Unity', blocks: [{ k: 'p', x: 'Every sentence supports the central idea directly or indirectly; a sentence not tied to it is meaningless there.' }] },
+          { title: 'Unity', blocks: [{ k: 'p', x: 'Every sentence supports the central idea <b>directly</b> or indirectly; a sentence not tied to it is meaningless there.' }] },
           { title: 'Coherence (cohesion)', blocks: [{ k: 'p', x: 'Not a “forest of sentences” but a <b>chain</b> held by a thread: details ordered by space, time, importance or logic, joined by pronouns, repeated key words, <b>synonyms</b> and transitions.' }] },
           { title: 'Completeness', blocks: [{ k: 'p', x: 'The idea is fully developed — not <b>under-developed</b>, not <b>over-developed</b> (repeating itself), and not <b>wrongly developed</b> (a different idea from the one stated).' }] },
         ] },

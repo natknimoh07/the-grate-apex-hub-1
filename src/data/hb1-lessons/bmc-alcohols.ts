@@ -48,7 +48,7 @@ export const bmcAlcohols: Hb1Lesson = {
           { c: ['Solubility', 'Under about 4 carbons: soluble in water (they hydrogen-bond with it); over 4: insoluble, as the chain behaves like a hydrocarbon. Branched chains are more soluble (tert-butyl &gt; n-butyl alcohol)'] },
           { c: ['Density', 'Liquid alcohols are about <b>0.8 g/mL</b> — lighter than water'] },
         ] },
-        { k: 'p', x: 'So propanol boils higher than propane and dissolves in water, but n-hexanol does <i>not</i> dissolve: as R grows, ROH behaves more like the hydrocarbon.' },
+        { k: 'p', x: 'So propanol boils higher than propane and dissolves in <b>water</b>, but n-hexanol does <i>not</i> dissolve: as R grows, ROH behaves more like the hydrocarbon.' },
       ],
     },
     {

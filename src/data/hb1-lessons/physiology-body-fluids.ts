@@ -128,7 +128,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
       title: 'What water does for you',
       kicker: 'Functions of water',
       blocks: [
-        { k: 'p', x: '<mark>The functions of water in the body are vital; we cannot function without it.</mark> Water:' },
+        { k: 'p', x: '<mark>The functions of <b>water</b> in the body are vital; we cannot function without it.</mark> Water:' },
         { k: 'ul', items: [
           '<b>Transports</b> nutrients and oxygen into cells (blood plasma is mostly water).',
           '<b>Moisturises the air</b> in the lungs, so gas exchange happens across a wet surface.',
@@ -325,7 +325,7 @@ export const physiologyBodyFluids: Hb1Lesson = {
         { k: 'h', x: 'Secondary active transport', l: 3 },
         { k: 'p', x: 'Here a transporter <b>couples the downhill movement of an ion</b> (usually Na<sup>+</sup>) to the <b>uphill movement of another molecule</b>. The energy is used <b>indirectly</b>: it comes from the <b>ion gradient</b>, not from ATP hydrolysis. Because the primary pump made that gradient, secondary transport is <b>coupled to primary active transport</b>. Examples: <b>Na<sup>+</sup>–glucose</b> co-transport and <b>Na<sup>+</sup>–amino acid</b> co-transport (in the gut and kidney tubules).' },
         { k: 'box', title: 'Why poisoning the pump stops glucose absorption', tone: 'life', blocks: [
-          { k: 'p', x: 'Block the Na<sup>+</sup>–K<sup>+</sup> pump and Na<sup>+</sup> builds up inside the cell. With no Na<sup>+</sup> gradient, the Na<sup>+</sup>–glucose co-transporter has nothing to drive it, so glucose uptake stops too, though it never used ATP itself.' },
+          { k: 'p', x: 'Block the Na<sup>+</sup>–K<sup>+</sup> pump and Na<sup>+</sup> builds up inside the cell. With no Na<sup>+</sup> gradient, the Na<sup>+</sup>–<b>glucose</b> co-transporter has nothing to drive it, so glucose uptake stops too, though it never used ATP itself.' },
         ] },
         { k: 'h', x: 'Uniport, symport and antiport', l: 3 },
         { k: 'table', head: ['Transporter', 'Moves', 'Example'], rows: [

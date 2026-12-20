@@ -31,7 +31,7 @@ export const bmcAlkenes: Hb1Lesson = {
           { c: ['C=C (alkene)', 'sp<sup>2</sup> (2s + two 2p), one p left over', 'Trigonal planar, 120°', 'One σ + one π'] },
         ] },
         { k: 'p', x: 'A carbon in a double bond has only three bonding partners, so it needs only three hybrid orbitals. The left-over p orbitals on the two carbons overlap sideways to make the <b>π bond</b>, above and below the plane of the molecule. Those <b>exposed π electrons</b> attract electron-seeking reagents, so alkenes react by <b>addition</b>: a reagent adds across the double bond and no atoms are lost.' },
-        { k: 'p', x: 'The π electrons interact slightly with water, so alkenes are a little more soluble than alkanes, though still non-polar; their boiling points are otherwise much like their parent alkanes’.' },
+        { k: 'p', x: 'The π electrons interact slightly with water, so <b>alkenes</b> are a little more soluble than alkanes, though still <b>non-polar</b>; their boiling points are otherwise much like their parent alkanes’.' },
       ],
     },
     {

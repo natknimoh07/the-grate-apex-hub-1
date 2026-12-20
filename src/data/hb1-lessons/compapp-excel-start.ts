@@ -75,7 +75,7 @@ export const compappExcelStart: Hb1Lesson = {
           { c: ['mmmm d, yyyy', 'July 8, 1997', '[h]:mm:ss', '21:45:15 (hours past 24)'] },
         ] },
         { k: 'p', x: 'With a 12-hour clock, type a space then <b>A, AM, P or PM</b> (upper or lower case).' },
-        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'Excel counts 1/1/1900 as day 1 and wrongly treats 1900 as a leap year (a bug kept from Lotus 1-2-3 for compatibility), so serial numbers from March 1900 on are one more than the true day count. Whether 7/8/97 means 8 July or 7 August depends on the computer’s regional settings.' }] },
+        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: '<b>Excel</b> counts 1/1/1900 as day 1 and wrongly treats 1900 as a leap year (a bug kept from Lotus 1-2-3 for compatibility), so <b>serial numbers</b> from March 1900 on are one more than the true day count. Whether 7/8/97 means 8 July or 7 August depends on the computer’s regional settings.' }] },
       ],
     },
     {

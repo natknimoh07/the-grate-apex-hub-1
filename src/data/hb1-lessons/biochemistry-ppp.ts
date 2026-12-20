@@ -70,7 +70,7 @@ export const biochemistryPpp: Hb1Lesson = {
           'When NADPH is used up in reductive biosynthesis, the <b>NADP<sup>+</sup></b> concentration rises and stimulates the pathway to replace it.',
           'The <b>non-oxidative</b> reactions are readily reversible and are controlled by the <b>availability of substrates</b>: their direction shifts with each tissue’s needs.',
         ] },
-        { k: 'p', x: '<mark>The pathway is therefore busiest in tissues that make a lot of fat or steroid (liver, adipose tissue, adrenal cortex, lactating breast) and in red cells, which need NADPH to protect themselves from oxidation.</mark>' },
+        { k: 'p', x: '<mark>The pathway is therefore busiest in tissues that make a lot of fat or steroid (liver, adipose tissue, adrenal cortex, lactating breast) and in red cells, which need <b>NADPH</b> to protect themselves from <b>oxidation</b>.</mark>' },
       ],
     },
     {

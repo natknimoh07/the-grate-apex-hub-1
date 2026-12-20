@@ -79,8 +79,8 @@ export const biochemistryPracUrinalysis: Hb1Lesson = {
       kicker: 'Doing the practical',
       blocks: [
         { k: 'p', x: '<b>Microscopy</b> of the spun sediment shows the <b>formed elements</b>: red and white cells, epithelial cells, <b>casts</b> (cylinders moulded in the tubules: hyaline, granular, red-cell, white-cell), <b>crystals</b> (oxalate, urate, phosphate), bacteria, yeasts and parasites (e.g. <i>Trichomonas</i>, <i>Schistosoma haematobium</i> eggs).' },
-        { k: 'step', n: '1', title: 'Record the sample', blocks: [{ k: 'p', x: 'Note the kind of urine sample.' }] },
-        { k: 'step', n: '2', title: 'Physical examination', blocks: [{ k: 'p', x: 'Record clarity, colour and odour.' }] },
+        { k: 'step', n: '1', title: 'Record the sample', blocks: [{ k: 'p', x: 'Note the kind of <b>urine</b> sample.' }] },
+        { k: 'step', n: '2', title: 'Physical examination', blocks: [{ k: 'p', x: 'Record <b>clarity</b>, colour and odour.' }] },
         { k: 'step', n: '3', title: 'Dipstick', blocks: [{ k: 'ul', items: ['Dip the strip in the urine', 'Run it along the rim of the container as you withdraw it to drain excess urine', 'Hold it beside the container and compare each pad with the chart at the time the maker states', 'Write down the results.'] }] },
         { k: 'p', x: '<mark>The <b>report</b> has five parts: <b>title, aim, procedure, results</b> and <b>clinical significance</b>.</mark>' },
       ],

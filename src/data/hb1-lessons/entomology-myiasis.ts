@@ -62,7 +62,7 @@ export const entomologyMyiasis: Hb1Lesson = {
         { k: 'p', x: '<b><i>Auchmeromyia senegalensis</i></b> (<i>A. luteola</i>; a calliphorid, one of the “yellow bottle flies”), Africa south of the Sahara. Its larva is an <b>obligate blood-sucking ectoparasite</b> that attaches only briefly to feed: atypical myiasis.' },
         { k: 'step', n: '1', title: 'Eggs', blocks: [{ k: 'p', x: 'Laid singly, in batches of about 50 (up to 300 in all), on <b>dry sandy floors of mud (adobe) huts</b>; hatch in 1–3 days.' }] },
         { k: 'step', n: '2', title: 'Larvae', blocks: [{ k: 'p', x: 'Hide in <b>floor cracks</b> by day. At <b>night</b> they cut the skin of people sleeping on the floor with strong <b>mouth hooks</b> and suck blood for 15–20 minutes, 4–5 times a week, then drop off. 3 instars over 3 weeks to 3 months.' }] },
-        { k: 'step', n: '3', title: 'Pupa', blocks: [{ k: 'p', x: 'In cracks, in a puparium; adults emerge in 9–16 days.' }] },
+        { k: 'step', n: '3', title: 'Pupa', blocks: [{ k: 'p', x: 'In cracks, in a puparium; <b>adults</b> emerge in 9–16 days.' }] },
         { k: 'p', x: '<mark><b>Importance</b>: no disease is transmitted, but bites are <b>painful and burning</b>, leave scars, and repeated night bites <b>disturb sleep</b>.</mark> Sleeping off the floor (on a raised bed) prevents it.' },
       ],
     },
@@ -146,7 +146,7 @@ export const entomologyMyiasis: Hb1Lesson = {
           { c: ['<b>Cockroach</b>', 'Winged crawlers in warm, moist, dark places', 'Contact with food and objects', 'Allergic reactions, <b>dysentery</b>', 'Chemicals, natural predators such as birds'] },
           { c: ['<b>Horsefly</b>', 'Winged, 5–30 mm; warm climates', 'Biting and blood-sucking', 'Itchy swellings, <b>equine infectious anaemia virus</b>, <b>Loa loa</b>, <b>tularaemia</b> (rabbit fever)', 'Chemicals, skin protection'] },
         ] },
-        { k: 'p', x: 'The deck sets a group task: list the features of insects that help mechanical transmission (for example hairy legs and bodies, sponging mouthparts, feeding on both filth and food, vomiting and defecating while feeding, interrupted blood meals on several hosts).' },
+        { k: 'p', x: 'The deck sets a group task: list the features of insects that help <b>mechanical transmission</b> (for example hairy legs and bodies, sponging mouthparts, feeding on both filth and food, vomiting and defecating while feeding, interrupted <b>blood</b> meals on several hosts).' },
         { k: 'box', title: 'Check this slide', tone: 'red', blocks: [{ k: 'p', x: 'The vectors deck gives the housefly as <b>1–5 mm</b> (houseflies are about 6–7 mm), the cockroach as <b>3–8 cm</b> (the cockroach deck says 1–5 cm), and describes fleas as having four legs (insects have <b>six</b>: three pairs). Its “rickettsia typhoid” means rickettsial (murine) typhus, not typhoid fever.' }] },
         { k: 'h', x: 'Myiasis in this deck', l: 3 },
         { k: 'ul', items: [

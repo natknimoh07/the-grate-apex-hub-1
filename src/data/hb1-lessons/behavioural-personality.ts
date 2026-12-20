@@ -83,7 +83,7 @@ export const behaviouralPersonality: Hb1Lesson = {
       title: 'Neo-Freudians and humanistic theories',
       kicker: 'Revising Freud',
       blocks: [
-        { k: 'p', x: 'Neo-Freudians — Karen Horney, Anna Freud, Otto Rank, Erich Fromm — kept Freud’s broad picture but revised parts; Alfred Adler, Harry Sullivan and Carl Jung broke away more completely.', lede: 1 },
+        { k: 'p', x: 'Neo-Freudians — <b>Karen Horney</b>, Anna Freud, Otto Rank, Erich Fromm — kept Freud’s broad picture but revised parts; <b>Alfred Adler</b>, Harry Sullivan and Carl Jung broke away more completely.', lede: 1 },
         { k: 'table', head: ['Theorist', 'Key idea'], rows: [
           { c: ['<b>Alfred Adler</b>', 'We are social, not instinct-driven. The driving force is a <b>striving for superiority</b>, fuelled by feelings of <b>inferiority</b>; our way of compensating forms a <b>style of life</b> by about age 5. The <b>creative self</b>: we build our personalities through choices.'] },
           { c: ['<b>Karen Horney</b>', '<b>Basic anxiety</b> from feeling isolated and helpless in a hostile world. Health is a balance of moving <b>towards, away from and against</b> others; problems come from overusing one.'] },

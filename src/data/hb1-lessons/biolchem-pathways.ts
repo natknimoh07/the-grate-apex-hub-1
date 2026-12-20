@@ -63,7 +63,7 @@ export const biolchemPathways: Hb1Lesson = {
           { k: 'p', x: '<b>(a) Reversible binding of ligands</b> (substrates, products, allosteric effectors). Allosteric activators and inhibitors usually act at <b>committed steps</b>, binding regulatory sites and changing subunit interactions to control product formation (e.g. feedback inhibition).' },
           { k: 'p', x: '<b>(b) Covalent modification</b>: mainly <b>phosphorylation</b> of <b>serine, threonine or tyrosine</b>; also <b>adenylation</b> (adding AMP from ATP) and <b>ADP-ribosylation</b> (adding ADP-ribose from NAD<sup>+</sup>).' },
         ] },
-        { k: 'step', n: '3', title: 'Compartmentation', blocks: [{ k: 'p', x: 'Enzymes of one process sit together:' }, { k: 'ul', items: ['<b>RNA polymerases in the nucleus</b>', '<b>Electron transport and oxidative phosphorylation in mitochondria</b>', 'Glycolysis in the cytosol.'] }, { k: 'p', x: 'Because membranes are <b>selectively permeable</b>, they control the passage of intermediates between compartments.' }] },
+        { k: 'step', n: '3', title: 'Compartmentation', blocks: [{ k: 'p', x: '<b>Enzymes</b> of one process sit together:' }, { k: 'ul', items: ['<b>RNA polymerases in the nucleus</b>', '<b>Electron transport and oxidative phosphorylation in mitochondria</b>', 'Glycolysis in the cytosol.'] }, { k: 'p', x: 'Because membranes are <b>selectively permeable</b>, they control the passage of intermediates between compartments.' }] },
         { k: 'step', n: '4', title: 'Hormonal regulation', blocks: [
           { k: 'p', x: '<b>Hormones</b> are made by specialised cells and carried in blood to distant targets. Two kinds of response:' },
           { k: 'ul', items: [

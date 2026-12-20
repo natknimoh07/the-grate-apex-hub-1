@@ -36,7 +36,7 @@ export const compappPrinting: Hb1Lesson = {
           { c: ['<b>Header/Footer</b>', 'Predefined or custom headers and footers on every page'] },
           { c: ['<b>Sheet</b>', 'Print area, print titles, page order; print gridlines, comments, black and white, row and column headings, draft quality'] },
         ] },
-        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'Modern Excel’s “Normal” margins are 0.75 inch top and bottom and 0.7 inch left and right; the slides describe an older version’s defaults. The method is the same.' }] },
+        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'Modern Excel’s “Normal” <b>margins</b> are 0.75 inch top and bottom and 0.7 inch left and right; the slides describe an older version’s defaults. The method is the same.' }] },
       ],
     },
     {

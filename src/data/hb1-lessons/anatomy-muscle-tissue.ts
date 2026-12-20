@@ -136,7 +136,7 @@ export const anatomyMuscleTissue: Hb1Lesson = {
         { k: 'step', n: '1', title: 'Ca²⁺ enters', blocks: [{ k: 'p', x: 'The action potential opens <b>voltage-gated Ca<sup>2+</sup> channels</b> in the presynaptic terminal.' }] },
         { k: 'step', n: '2', title: 'ACh released', blocks: [{ k: 'p', x: 'Ca<sup>2+</sup> makes vesicles release <b>acetylcholine</b>.' }] },
         { k: 'step', n: '3', title: 'ACh binds', blocks: [{ k: 'p', x: 'ACh binds <b>ligand-gated Na<sup>+</sup> channels</b> (nicotinic receptors) on the end plate.' }] },
-        { k: 'step', n: '4', title: 'Muscle action potential', blocks: [{ k: 'p', x: 'Na<sup>+</sup> enters and an action potential spreads along the sarcolemma and down the T tubules; the SR releases Ca<sup>2+</sup>, which binds troponin.' }] },
+        { k: 'step', n: '4', title: 'Muscle action potential', blocks: [{ k: 'p', x: 'Na<sup>+</sup> enters and an action potential spreads along the <b>sarcolemma</b> and down the T tubules; the SR releases Ca<sup>2+</sup>, which binds <b>troponin</b>.' }] },
         { k: 'step', n: '5', title: 'ACh destroyed', blocks: [{ k: 'p', x: '<b>Acetylcholinesterase</b> in the cleft breaks down the remaining ACh so the contraction is not prolonged.' }] },
         ostx('1009-motor-end-plate-and-innervation.jpg', 1000, 1743, 'The neuromuscular junction: axon terminal, synaptic cleft and motor end plate with ACh receptors.', 'Every step from Ca²⁺ entry to ACh breakdown is a drug or disease target.'),
         { k: 'table', head: ['Contraction', 'Sarcomeres', 'Muscle length', 'Example'], rows: [

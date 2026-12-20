@@ -86,7 +86,7 @@ export const physiologySynapses: Hb1Lesson = {
         ] },
         { k: 'h', x: 'Presynaptic inhibition', l: 3 },
         { k: 'p', x: '<mark><b>Presynaptic inhibition</b> is <b>axo-axonal</b>: a <b>third neuron</b> synapses on the terminal of a stimulatory presynaptic neuron and inhibits it <b>before</b> it releases transmitter.</mark> It adjusts synaptic strength and prevents excessive release.' },
-        { k: 'step', n: '1', title: 'The third neuron fires', blocks: [{ k: 'p', x: 'It releases a transmitter onto the presynaptic terminal.' }] },
+        { k: 'step', n: '1', title: 'The third neuron fires', blocks: [{ k: 'p', x: 'It releases a transmitter onto the <b>presynaptic</b> terminal.' }] },
         { k: 'step', n: '2', title: 'Ca²⁺ entry falls', blocks: [{ k: 'p', x: 'The transmitter <b>inhibits voltage-gated Ca<sup>2+</sup> channels</b> on that terminal, so less Ca<sup>2+</sup> enters during its AP.' }] },
         { k: 'step', n: '3', title: 'Less transmitter', blocks: [{ k: 'p', x: 'Less Ca<sup>2+</sup> → <b>fewer vesicles released</b> → a smaller response in the postsynaptic cell.' }] },
         { k: 'p', x: 'Some transmitters also raise <b>Cl<sup>−</sup> conductance</b> (e.g. through <b>GABA<sub>A</sub></b> receptors: fast IPSPs) or open <b>K<sup>+</sup> channels</b> (through <b>GABA<sub>B</sub></b> receptors: slower, longer IPSPs).' },

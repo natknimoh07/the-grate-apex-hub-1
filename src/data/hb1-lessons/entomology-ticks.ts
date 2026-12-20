@@ -150,7 +150,7 @@ export const entomologyTicks: Hb1Lesson = {
         ] }] },
         { k: 'step', n: '1', title: 'Grasp', blocks: [{ k: 'p', x: '<mark>Use <b>fine-tipped tweezers (forceps)</b> to grip the tick <b>as close to the skin as possible</b>.</mark>' }] },
         { k: 'step', n: '2', title: 'Pull steadily', blocks: [{ k: 'p', x: 'Pull straight out with a <b>steady</b> motion; do not twist, jerk or squeeze the body. Barbed mouthparts left behind can cause infection.' }] },
-        { k: 'step', n: '3', title: 'Clean', blocks: [{ k: 'p', x: 'Wash the bite and your hands with soap and water and apply antiseptic.' }] },
+        { k: 'step', n: '3', title: 'Clean', blocks: [{ k: 'p', x: 'Wash the bite and your hands with soap and <b>water</b> and apply antiseptic.' }] },
         { k: 'box', title: 'Older methods (now discouraged)', tone: 'red', blocks: [{ k: 'p', x: 'The deck lists heat (a <b>glowing cigarette</b> end), coating with <b>Vaseline or nail varnish</b>, and chloroform or ether. These irritate the tick, which may then <b>inject more saliva</b>; tweezers are the method to use.' }] },
         { k: 'box', title: 'Community measures', tone: 'life', blocks: [{ k: 'ul', items: [
           'Clearing bush and cultivating land (removes questing vegetation and changes the soil).',

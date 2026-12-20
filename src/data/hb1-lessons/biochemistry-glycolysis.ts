@@ -146,7 +146,7 @@ export const biochemistryGlycolysis: Hb1Lesson = {
           { c: ['<b>Phosphofructokinase</b> (the most important: the rate-limiting, committed step; allosteric)', '<b>ATP, citrate, H<sup>+</sup></b> (low pH)', '<b>Fructose 2,6-bisphosphate, ADP, AMP, P<sub>i</sub></b>'] },
           { c: ['<b>Pyruvate kinase</b>', '<b>ATP</b>', '<b>Fructose 1,6-bisphosphate</b>'] },
         ] },
-        { k: 'box', title: 'The logic', tone: 'recall', blocks: [{ k: 'p', x: 'Plenty of energy (ATP, citrate) → slow down. Energy running low (AMP, ADP, P<sub>i</sub>) → speed up. Acid (H<sup>+</sup>) from lactate in hard exercise → slow down, protecting the cell.' }] },
+        { k: 'box', title: 'The logic', tone: 'recall', blocks: [{ k: 'p', x: 'Plenty of energy (ATP, citrate) → slow down. Energy running low (AMP, ADP, P<sub>i</sub>) → speed up. Acid (H<sup>+</sup>) from <b>lactate</b> in hard exercise → slow down, protecting the cell.' }] },
         { k: 'h', x: 'Insulin and glucagon', l: 3 },
         { k: 'ul', items: [
           'Pancreatic <b>β cells</b> sense blood glucose: they secrete <b>insulin</b> when it is high and stop when it is low.',

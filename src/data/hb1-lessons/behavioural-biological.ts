@@ -107,7 +107,7 @@ export const behaviouralBiological: Hb1Lesson = {
           { c: ['<b>Accidents</b>', 'Brain injuries can change personality (e.g. frontal damage)'] },
           { c: ['<b>Imaging</b>', '<b>CAT</b>: injuries and deterioration; <b>PET</b>: which areas are active during a task; <b>MRI</b>: structure and activity'] },
         ] },
-        { k: 'box', title: 'Critical thinking', tone: 'life', blocks: [{ k: 'p', x: 'If someone behaves differently after a head injury, can we assume brain damage caused it? Not with certainty: the stress of the accident, pain, medication and how others treat them could also change behaviour. Brain damage is likely but other causes must be ruled out.' }] },
+        { k: 'box', title: 'Critical thinking', tone: 'life', blocks: [{ k: 'p', x: 'If someone behaves differently after a head injury, can we assume <b>brain</b> damage caused it? Not with certainty: the <b>stress</b> of the accident, pain, medication and how others treat them could also change behaviour. Brain damage is likely but other causes must be ruled out.' }] },
       ],
     },
     {

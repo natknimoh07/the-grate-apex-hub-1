@@ -106,7 +106,7 @@ export const physiologyExcitable: Hb1Lesson = {
         ] },
         ostx('1220-resting-membrane-potential.jpg', 1000, 483, 'Measuring the resting membrane potential: one electrode inside the cell, a reference outside.', 'The voltmeter compares inside with outside. The inside reads about −70 mV because a thin layer of negative charge sits on the inner face of the membrane and positive charge on the outer face.'),
         { k: 'h', x: 'What generates it', l: 3 },
-        { k: 'p', x: 'Three factors determine the membrane potential:' },
+        { k: 'p', x: 'Three factors determine the <b>membrane potential</b>:' },
         { k: 'step', n: '1', title: 'Unequal ion distribution', blocks: [{ k: 'p', x: 'K<sup>+</sup>, Na<sup>+</sup>, Cl<sup>−</sup> and large intracellular anions (proteins, phosphates) are unequally distributed across the membrane.' }] },
         { k: 'step', n: '2', title: 'Membrane permeability', blocks: [{ k: 'p', x: 'The membrane’s permeability (<b>conductance</b>) to those ions through specific channels.' }] },
         { k: 'step', n: '3', title: 'Electrogenic pumps', blocks: [{ k: 'p', x: 'Pumps such as the <b>Na<sup>+</sup>/K<sup>+</sup>-ATPase</b> and Ca<sup>2+</sup> pumps maintain the concentrations.' }] },
@@ -120,7 +120,7 @@ export const physiologyExcitable: Hb1Lesson = {
         { k: 'p', x: 'Picture a cell permeable to K<sup>+</sup> only. K<sup>+</sup> is high inside, so it diffuses <b>out</b> down its <b>concentration gradient</b>, leaving negative anions (A<sup>−</sup>) behind. The inside becomes negative, and that negative charge pulls K<sup>+</sup> back in (<b>electrical gradient</b>). At about <b>−90 mV</b> the two forces balance: there is no net movement. The membrane potential at which there is no net movement of an ion is that ion’s <b>equilibrium potential</b>.' },
         { k: 'box', title: 'The Nernst equation', tone: 'formula', blocks: [
           { k: 'p', x: '<b>E<sub>X</sub> = (RT / z<sub>X</sub>F) · ln([X]<sub>o</sub> / [X]<sub>i</sub>)</b>; at body temperature, about <b>61.5/z · log<sub>10</sub>([X]<sub>o</sub>/[X]<sub>i</sub>) mV</b>.' },
-          { k: 'p', x: 'E<sub>X</sub> = equilibrium potential of ion X; [X]<sub>o</sub>, [X]<sub>i</sub> = concentrations outside and inside; z<sub>X</sub> = valence; R = gas constant; T = absolute temperature; F = Faraday’s constant.' },
+          { k: 'p', x: 'E<sub>X</sub> = <b>equilibrium potential</b> of ion X; [X]<sub>o</sub>, [X]<sub>i</sub> = concentrations outside and inside; z<sub>X</sub> = valence; R = gas constant; T = <b>absolute</b> temperature; F = Faraday’s constant.' },
         ] },
         { k: 'table', head: ['Ion', 'Equilibrium potential'], rows: [
           { c: ['K<sup>+</sup>', '<b>−90 mV</b>'] },
@@ -190,7 +190,7 @@ export const physiologyExcitable: Hb1Lesson = {
       kicker: 'How the signal travels',
       blocks: [
         { k: 'p', x: '<mark>Once generated, an AP is <b>conducted along the axon by local current flow</b>.</mark> Positive charge inside the active region spreads to the negative adjacent inactive region.' },
-        { k: 'p', x: 'This depolarises it to threshold, generating a new AP. The process repeats down the axon, an AP regenerated at each segment of membrane, so the signal arrives at full size however long the axon.' },
+        { k: 'p', x: 'This depolarises it to <b>threshold</b>, generating a new AP. The process repeats down the axon, an AP regenerated at each segment of membrane, so the signal arrives at full size however long the axon.' },
         { k: 'h', x: 'What sets the speed', l: 3 },
         { k: 'table', head: ['Factor', 'Effect', 'Why'], rows: [
           { c: ['<b>Diameter</b>', 'Larger axon → faster', 'Internal resistance is <b>inversely proportional to cross-sectional area</b>, and ion mobility is high in large axons; in unmyelinated axons velocity is proportional to the <b>square root of the diameter</b>'] },
@@ -202,7 +202,7 @@ export const physiologyExcitable: Hb1Lesson = {
           { title: 'Continuous (regular) conduction', blocks: [{ k: 'p', x: 'In <b>unmyelinated</b> axons: a sequential spread of APs along every patch of membrane, <b>as a wave</b>.' }] },
           { title: 'Saltatory conduction', blocks: [{ k: 'p', x: 'In <b>myelinated</b> axons: depolarisation occurs <b>only at the nodes of Ranvier</b>, where membrane resistance is low. Depolarisation at one node raises the next node to threshold, so APs <b>“hop”</b> from node to node. It is <b>faster</b> and <b>saves energy</b> by reducing the work of the Na<sup>+</sup>–K<sup>+</sup> pumps.' }] },
         ] },
-        { k: 'box', title: 'Why demyelination hurts', tone: 'life', blocks: [{ k: 'p', x: 'In multiple sclerosis the CNS myelin (made by oligodendrocytes) is destroyed. Current leaks out between nodes, the next node may not reach threshold, and conduction slows or fails: weakness, numbness and visual loss.' }] },
+        { k: 'box', title: 'Why demyelination hurts', tone: 'life', blocks: [{ k: 'p', x: 'In multiple sclerosis the CNS myelin (made by <b>oligodendrocytes</b>) is destroyed. Current leaks out between nodes, the next node may not reach <b>threshold</b>, and conduction slows or fails: weakness, numbness and visual loss.' }] },
       ],
     },
     {
@@ -230,7 +230,7 @@ export const physiologyExcitable: Hb1Lesson = {
         { k: 'p', x: '<mark><b>Sensory physiology</b> is how the body perceives and interacts with stimuli.</mark> It has four components:' },
         { k: 'step', n: '1', title: 'Reception', blocks: [{ k: 'p', x: 'The receptor absorbs the energy of a stimulus.' }] },
         { k: 'step', n: '2', title: 'Transduction', blocks: [{ k: 'p', x: 'Stimulus energy is converted into a membrane potential: a <b>receptor potential</b> (or <b>generator potential</b>, which fires an AP).' }] },
-        { k: 'step', n: '3', title: 'Transmission', blocks: [{ k: 'p', x: 'Receptor potentials are carried to the CNS as APs.' }] },
+        { k: 'step', n: '3', title: 'Transmission', blocks: [{ k: 'p', x: 'Receptor potentials are carried <b>to the CNS</b> as APs.' }] },
         { k: 'step', n: '4', title: 'Integration', blocks: [{ k: 'p', x: 'The CNS processes the <b>frequency</b> of the APs: sensory information is coded as AP frequency.' }] },
         { k: 'p', x: 'A <b>sensory receptor</b> recognises a stimulus in the internal or external environment and converts it into a receptor (generator) potential by <b>sensory transduction</b>. It may be a <b>free nerve ending</b>, a specialised part of a sensory neuron, a <b>whole cell</b> associated with a neuron ending, or a <b>group of such cells</b>.' },
         ostx('1401-receptor-types.jpg', 1000, 496, 'Types of sensory receptor: free nerve endings, encapsulated endings and specialised receptor cells.', 'Free endings are bare dendrites (pain, temperature); encapsulated endings have a connective-tissue capsule (touch, pressure); specialised receptor cells, such as photoreceptors, pass their signal on to a separate neuron.'),

@@ -120,7 +120,7 @@ export const biochemistryKrebs: Hb1Lesson = {
             'Fluorocitrate <b>binds tightly to aconitase</b>, halting the cycle (citrate accumulates).',
           ] }] },
           { title: 'Malonate', blocks: [{ k: 'p', x: 'A <b>strong competitive inhibitor of succinate dehydrogenase</b> (it looks like succinate). Succinate accumulates and respiration is blocked, since no FADH<sub>2</sub> reaches the respiratory chain.' }] },
-          { title: 'Arsenite', blocks: [{ k: 'p', x: 'Binds the lipoic acid of pyruvate and α-ketoglutarate dehydrogenase (textbook example).' }] },
+          { title: 'Arsenite', blocks: [{ k: 'p', x: 'Binds the <b>lipoic acid</b> of pyruvate and α-ketoglutarate dehydrogenase (textbook example).' }] },
         ] },
         { k: 'p', x: '<mark>Fluoride (which inhibits enolase in glycolysis) does <b>not</b> inhibit the TCA cycle.</mark>' },
       ],

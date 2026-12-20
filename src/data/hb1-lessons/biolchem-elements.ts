@@ -79,7 +79,7 @@ export const biolchemElements: Hb1Lesson = {
           { title: 'Boron', blocks: [{ k: 'p', x: 'Only <b>three valence electrons</b>: its compounds are <b>electron-deficient</b> and less stable.' }] },
           { title: 'Nitrogen', blocks: [{ k: 'p', x: 'Five valence electrons leave a <b>lone pair</b> on each bonded N; <b>lone-pair repulsion</b> makes the N–N bond much weaker than C–C.' }] },
         ] },
-        { k: 'p', x: 'Si, N and B can all form three or more bonds and short chains, but none matches carbon. (Read on: valency, electronegativity and the octet rule, covered in Lectures 3 and 4.)' },
+        { k: 'p', x: 'Si, N and B can all form three or more bonds and short chains, but none matches <b>carbon</b>. (Read on: valency, electronegativity and the octet rule, covered in Lectures 3 and 4.)' },
         { k: 'box', title: 'Lesson summary', tone: 'recall', blocks: [{ k: 'ul', items: [
           'Big Bang → H and He; stars fuse up to Fe; heavier by neutron capture in supernovae; >92 made in cyclotrons (californium from curium-242).',
           'Even atomic numbers more abundant (Oddo–Harkins).',

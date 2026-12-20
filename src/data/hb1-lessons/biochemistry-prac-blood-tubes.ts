@@ -90,7 +90,7 @@ export const biochemistryPracBloodTubes: Hb1Lesson = {
           { c: ['<b>CPDA-1</b>', 'Citrate, phosphate, dextrose, <b>adenine</b>', '<b>35 days</b>'] },
           { c: ['<b>SAGM</b>', 'Saline, adenine, glucose, mannitol (an additive solution)', 'About 42 days (textbook)'] },
         ] },
-        { k: 'p', x: '<mark>Citrate prevents clotting, dextrose (glucose) feeds the red cells’ glycolysis, phosphate buffers, and adenine helps the cells keep making ATP, which is why adenine lengthens storage.</mark>' },
+        { k: 'p', x: '<mark><b>Citrate</b> prevents clotting, dextrose (glucose) feeds the red cells’ <b>glycolysis</b>, phosphate buffers, and adenine helps the cells keep making ATP, which is why adenine lengthens storage.</mark>' },
       ],
     },
   ],

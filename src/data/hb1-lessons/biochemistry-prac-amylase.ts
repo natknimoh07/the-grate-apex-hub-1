@@ -23,7 +23,7 @@ export const biochemistryPracAmylase: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'The practical has two aims: to find the <b>achromic point</b> of an enzyme, and to study the <b>effect of temperature</b> on <b>salivary amylase</b>.' },
         { k: 'p', x: '<mark><b>Enzymes</b> are biological catalysts, mostly proteins (<b>ribozymes</b> are catalytic nucleic acids), that speed up the body’s reactions by <b>lowering the activation energy</b>.</mark> By composition they are <b>simple</b> (protein only) or <b>complex</b> (protein plus a cofactor).' },
-        { k: 'p', x: 'By mechanism they are oxidoreductases, transferases, hydrolases, lyases, isomerases and ligases. They work in digestion, respiration, metabolism, muscle and nerve function, and DNA reactions.' },
+        { k: 'p', x: 'By mechanism they are oxidoreductases, transferases, hydrolases, lyases, isomerases and ligases. They work in digestion, respiration, <b>metabolism</b>, muscle and nerve <b>function</b>, and DNA reactions.' },
         { k: 'p', x: '<b>Diagnostic enzymes</b> help diagnosis and prognosis. Because each is <b>specific for its substrate</b>, its activity can be measured even among many other proteins. Disease damages tissue to a degree that depends on how long and how severe it is, and the damaged tissue <b>releases its own enzymes into the blood</b>, raising their activity in body fluids.' },
         { k: 'table', head: ['Clinical use', 'Example'], rows: [
           { c: ['<b>Biomarkers</b>', '<b>Creatine kinase</b> for muscle weakness and injury'] },

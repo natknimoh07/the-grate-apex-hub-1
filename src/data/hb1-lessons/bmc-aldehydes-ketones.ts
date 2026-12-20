@@ -73,7 +73,7 @@ export const bmcAldehydes: Hb1Lesson = {
       blocks: [
         { k: 'p', x: 'The electron-poor carbonyl carbon attracts <b>nucleophiles</b> — negatively charged (:Nu<sup>−</sup>) or neutral (:Nu). They can attack from either face of the flat group, and the carbon ends up <b>sp<sup>3</sup></b>, a particularly stable state.', lede: 1 },
         { k: 'cards', items: [
-          { title: 'Basic (or neutral) conditions — 2 steps', blocks: [{ k: 'p', x: '(1) OH<sup>−</sup> adds to the carbonyl carbon; (2) the oxygen is protonated. Addition is direct because OH<sup>−</sup> is a stronger nucleophile than water.' }] },
+          { title: 'Basic (or neutral) conditions — 2 steps', blocks: [{ k: 'p', x: '(1) OH<sup>−</sup> adds to the carbonyl carbon; (2) the oxygen is protonated. <b>Addition</b> is direct because OH<sup>−</sup> is a stronger nucleophile than <b>water</b>.' }] },
           { title: 'Acidic conditions — 3 steps', blocks: [{ k: 'ul', ol: 1, items: ['<b>Protonation</b> of the carbonyl oxygen, making the carbon even more electron-poor', '<b>Addition</b> of the weak nucleophile (water)', '<b>Deprotonation</b>.'] }] },
         ] },
         { k: 'p', x: '<mark>Adding <b>H–Y</b> (Y electronegative) across C=O gives an <b>adduct</b>, formed reversibly.</mark> With alcohols, aldehydes give <b>hemiacetals</b> and then <b>acetals</b>.' },

@@ -81,7 +81,7 @@ export const anatomyIntroduction: Hb1Lesson = {
       title: 'A short history of anatomy',
       kicker: 'From Alexandria to the anatomical theatre',
       blocks: [
-        { k: 'p', x: 'The slides give a timeline. Learn it as a story: the Greeks dissected, the knowledge was saved and translated by Islamic scholars, came back to Europe in Latin, and medical schools then made public dissection the centre of teaching.' },
+        { k: 'p', x: 'The slides give a timeline. Learn it as a story: the Greeks dissected, the knowledge was saved and translated by <b>Islamic scholars</b>, came back to Europe in <b>Latin</b>, and medical schools then made public dissection the centre of teaching.' },
         { k: 'table', head: ['When', 'What happened (as on the slides)'], rows: [
           { c: ['<b>275 BC</b>', '<b>Alexandria</b>: <b>Herophilus</b> dissects human bodies (often called the father of anatomy).'] },
           { c: ['<b>600–1100</b>', 'Knowledge of Greek anatomy is transferred to Western Europe; <b>Islamic scholars</b> translate Greek anatomical treatises into <b>Arabic</b>.'] },

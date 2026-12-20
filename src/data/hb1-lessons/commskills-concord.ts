@@ -62,7 +62,7 @@ export const commskillsConcord: Hb1Lesson = {
         { k: 'p', x: '<b>Plural in form</b>:' },
         { k: 'ul', items: ['News, statistics, physics, ethics, economics, mathematics, politics, mechanics, electronics, aerodynamics, thermodynamics, aesthetics, acoustics, athletics, aerobics, calisthenics, pragmatics, tactics', 'Diseases measles, mumps, rickets', 'Billiards, molasses, tidings, whereabouts, barracks, gallows, series.'] },
         { k: 'p', x: '<mark><b>News, measles, mumps</b> and <b>mathematics</b> are almost always singular (“The news <b>is</b> bad”; “Measles <b>is</b> infectious”).</mark> <b>Zero-plural</b> nouns look the same in both numbers: sheep, salmon, grouse, aircraft, species, series (“This species <b>is</b>… / These species <b>are</b>…”). <i>Information</i> and <i>furniture</i> are better described as <b>non-count</b>: always singular (“The information <b>is</b> useful”).' },
-        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The original notes say these nouns are “often said to always take singular verbs” but that context decides. That is right for <i>statistics, politics, economics, acoustics, tactics</i>; for <i>news, measles, mumps, calculus</i> a plural verb is wrong in modern English.' }] },
+        { k: 'box', title: 'Strictly speaking', tone: 'gold', blocks: [{ k: 'p', x: 'The original notes say these nouns are “often said to always take <b>singular</b> verbs” but that context decides. That is right for <i>statistics, politics, economics, acoustics, tactics</i>; for <i>news, measles, mumps, calculus</i> a <b>plural</b> verb is wrong in modern English.' }] },
       ],
     },
     {

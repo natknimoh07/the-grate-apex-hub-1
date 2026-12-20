@@ -141,8 +141,8 @@ export const anatomyConnectiveTissue: Hb1Lesson = {
         { k: 'p', x: 'The <b>perichondrium</b> is dense irregular connective tissue around hyaline (except articular) and elastic cartilage, with an outer <b>fibrous</b> layer and an inner <b>cellular</b> (chondrogenic) layer.' },
         { k: 'ul', items: ['Its vessels nourish the cartilage by diffusion', 'It supplies <b>new chondrocytes</b> for growth and repair', 'It acts like a <b>girdle</b> resisting outward expansion under pressure.'] },
         { k: 'cards', items: [
-          { title: 'Appositional growth', blocks: [{ k: 'p', x: '“Surface growth”: chondrogenic cells of the perichondrium become chondroblasts and add new matrix on the outside.' }] },
-          { title: 'Interstitial growth', blocks: [{ k: 'p', x: '“Internal growth”: chondrocytes in their lacunae divide and make matrix; only early in cartilage formation, in articular cartilage and in epiphyseal plates.' }] },
+          { title: 'Appositional growth', blocks: [{ k: 'p', x: '“Surface growth”: <b>chondrogenic cells</b> of the <b>perichondrium</b> become chondroblasts and add new matrix on the outside.' }] },
+          { title: 'Interstitial growth', blocks: [{ k: 'p', x: '“Internal growth”: <b>chondrocytes</b> in their lacunae divide and make matrix; only early in cartilage formation, in <b>articular cartilage</b> and in epiphyseal plates.' }] },
         ] },
         { k: 'p', x: 'Cartilage stops growing in the <b>late teens</b>, so it regenerates poorly in adults (avascular, immobile chondrocytes, little proliferation); repair uses perichondral grafts, cell transplants, artificial matrices and growth factors. Hyaline cartilage is the most prone to ageing (osteoarthritis).' },
         { k: 'p', x: 'Calcium phosphate may precipitate in the matrix: <b>calcification</b> is a normal stage of bone growth in a child but a sign of ageing in an adult, and <b>calcified cartilage is not bone</b>. Tumours: <b>chondroma</b> (benign), <b>chondrosarcoma</b> (malignant).' },
