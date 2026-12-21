@@ -412,4 +412,10 @@ describe('reports 2026-12-06 to 2026-12-11', () => {
     const aspartate = typedFor('amino-acid-metabolism:s7-2-4', 'It donates a nitrogen', 'Why is aspartate made from oxaloacetate useful to the urea cycle?');
     assert.ok(aspartate && typedAnswerMatches('donates nitrogen', aspartate) && typedAnswerMatches('it provides the second nitrogen', aspartate));
   });
+  it('the Jan, Mar fill question says what is selected and what is asked (2026-12-21 report)', () => {
+    const q = bank('compapp').find((x) => x.id === 'cpst24');
+    assert.match(q.q, /two cells/);
+    assert.match(q.q, /next three cells/);
+    assert.equal(q.o[q.a], 'May, Jul, Sep');
+  });
 });

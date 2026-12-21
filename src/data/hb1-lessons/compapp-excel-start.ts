@@ -159,7 +159,7 @@ export const compappExcelStart: Hb1Lesson = {
     ['Ctrl + D fills the active cell from the cell', 'Above', ['To the left', 'Below', 'To the right'], 'Ctrl + R from the left.', 'Filling'],
     ['Double-clicking the fill handle of a formula', 'Copies it down the column', ['Deletes the formula entirely', 'Opens the Fill Series dialog', 'Hides the fill handle'], 'Automatic fill down.', 'Filling'],
     ['Holding Ctrl while dragging two selected numbers', 'Copies, not extends', ['Extends a growth series', 'Deletes the selected cells', 'Creates a line chart'], 'Suppresses AutoFill.', 'Filling'],
-    ['Starting “Jan, Mar” and dragging gives', 'May, Jul, Sep', ['Apr, May, Jun', 'May, Jul, Aug', 'Feb, Apr, Jun'], 'Two-month step.', 'Filling'],
+    ['Select the two cells “Jan” and “Mar”, then drag the fill handle. The next three cells contain', 'May, Jul, Sep', ['Apr, May, Jun', 'May, Jul, Aug', 'Feb, Apr, Jun'], 'Excel reads the two selected cells as a series that steps by two months (Jan, Mar), so it continues May, Jul, Sep.', 'Filling'],
     ['In Fill → Series, the Growth type', 'Multiplies by the step', ['Adds the step value each time', 'Repeats the first value', 'Adds one day each time'], 'Linear adds.', 'Filling'],
     ['A custom list may contain', 'Text (with or without numbers)', ['Only plain numbers', 'Only calendar dates', 'Formulas and functions'], 'Numbers must be text.', 'Filling'],
   ],
