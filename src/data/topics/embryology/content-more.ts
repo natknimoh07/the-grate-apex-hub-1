@@ -168,6 +168,7 @@ export const lessons: CLesson[] = [
         teach: [
           'Each cycle, FSH recruits a group of primordial follicles to grow. In a primary follicle the oocyte enlarges, the follicular cells become cuboidal granulosa cells and the glycoprotein zona pellucida appears around the oocyte. In a secondary follicle the granulosa cells form several layers, the surrounding stroma forms the theca interna (which makes androgens under LH) and theca externa, and fluid-filled spaces appear and join to form the antrum. The granulosa cells convert the androgens into oestradiol under FSH, the two-cell mechanism.',
           'The mature (Graafian) follicle is large enough to bulge from the ovarian surface. Its oocyte sits on a mound of granulosa cells, the cumulus oophorus, and the cells touching the zona pellucida form the corona radiata. Usually only a single follicle becomes dominant in a cycle, while the others undergo atresia; this selection is made by the rising oestradiol and inhibin, which lower FSH below what the weaker follicles need. A Graafian follicle contains a single oocyte, not several.',
+          'The follicles are named by what surrounds the oocyte. A primary follicle with a single layer of cuboidal follicular cells is a unilaminar primary follicle; once the granulosa cells have formed several layers, with a zona pellucida and the theca beginning to form, it is a multilaminar primary follicle, which becomes a secondary follicle when the antrum appears.',
         ],
         table: {
           columns: ['Stage', 'Key features'],
@@ -296,13 +297,31 @@ export const lessons: CLesson[] = [
         ],
         teach: [
           'The placenta makes large amounts of oestrogens, chiefly oestriol. It cannot make them alone: the fetal adrenal gland and liver make the precursors (DHEA sulphate) and the placenta converts them, so oestriol is a sign of fetal as well as placental health. Oestrogens enlarge the uterus and breasts, grow the duct system of the breasts, increase uterine blood flow and loosen the pelvic ligaments.',
-          'Human chorionic somatomammotropin, hCS (also called human placental lactogen), is made by the syncytiotrophoblast in amounts proportional to placental size. It has actions like prolactin and growth hormone: it prepares the breasts for lactation but is not the main initiator of breast development, and it is an insulin antagonist, making the mother more resistant to insulin so that more glucose and free fatty acids reach the fetus. Relaxin from the corpus luteum and placenta softens the pelvic ligaments and the cervix. Placental growth hormone replaces maternal growth hormone in the second half of pregnancy.',
+          'Human chorionic somatomammotropin, hCS (also called human placental lactogen), is made by the syncytiotrophoblast in amounts proportional to placental size. It has actions like prolactin and growth hormone: it prepares the breasts for lactation but is not the main initiator of breast development, and it is an insulin antagonist, making the mother more resistant to insulin so that more glucose and free fatty acids reach the fetus; it also mobilises maternal fat and promotes fetal growth, and is also known as human placental lactogen (hPL). Relaxin from the corpus luteum and placenta softens the pelvic ligaments and the cervix. Placental growth hormone replaces maternal growth hormone in the second half of pregnancy.',
         ],
         pages: [[G, [1051, 1052]]],
         questions: [
           ['Placental oestrogens are mostly', 'Oestriol', ['Oestradiol', 'Testosterone', 'Oestrone only'], 'Made from fetal adrenal precursors.'],
           ['Human chorionic somatomammotropin (hCS)', 'Is an insulin antagonist that increases the glucose available to the fetus', ['Is the main hormone that maintains the corpus luteum', 'Triggers the onset of labour', 'Is a pituitary hormone released by suckling'], 'A growth-hormone-like, prolactin-like hormone.'],
           ['Which structure makes the precursors that the placenta converts to oestriol?', 'The fetal adrenal gland', ['The maternal ovary', 'The maternal thyroid', 'The corpus luteum'], 'The fetoplacental unit.'],
+        ],
+      },
+      {
+        title: 'Amniotic fluid',
+        kind: 'overview',
+        facts: [
+          'Amniotic fluid cushions the fetus, lets it move, prevents adhesions and keeps the temperature even.',
+          'It is swallowed and passed back as urine; the swallowing and breathing movements help lung and gut development.',
+          'Too little (oligohydramnios) is linked to lung hypoplasia and limb deformities; too much (polyhydramnios) to swallowing defects.',
+        ],
+        teach: [
+          'The fetus floats in the amniotic fluid inside the amniotic sac. The fluid protects it from blows, allows free movement so that the muscles and bones develop normally, stops the amnion from sticking to the fetus, helps to keep an even temperature and allows symmetrical growth of the fetus; it also gives a source of fluid and, in labour, helps to dilate the cervix. It does not exist to prevent dehydration of the fetus, as the fetus is not a body that dries out.',
+          'The fluid is made at first from the maternal plasma, and later mostly from the fetal urine; it is removed by swallowing, about 400 ml a day, and then absorbed in the fetal gut. A normal volume at term is about 800 to 1,000 ml. Too little fluid (oligohydramnios, under 400 ml) points to a failure of the fetal kidneys and produces pulmonary hypoplasia and limb defects, because the fetus is compressed; too much fluid (polyhydramnios, over 2,000 ml) suggests that the fetus cannot swallow, as in oesophageal atresia.',
+        ],
+        questions: [
+          ['The functions of amniotic fluid include all of these EXCEPT', 'Prevention of fetal dehydration', ['Cushioning the fetus against blows and pressure', 'Allowing free movement of the fetus in the sac', 'Preventing adhesion of the amnion to the fetal skin'], 'The fetus is not at risk of drying out.'],
+          ['Oligohydramnios is associated with', 'Pulmonary hypoplasia and limb defects', ['Oesophageal atresia of the fetus', 'Larger than normal lungs for dates', 'Spina bifida of the lumbar spine'], 'The fetus is compressed.'],
+          ['After the early weeks, amniotic fluid is made mostly from', 'Fetal urine', ['Maternal plasma', 'Fetal bile', 'Fetal sweat'], 'And is removed by swallowing.'],
         ],
       },
       {

@@ -138,6 +138,24 @@ export const lessonsB: CLesson[] = [
         ],
       },
       {
+        title: 'Sensory receptors of the skin',
+        kind: 'structure',
+        facts: [
+          'Pacinian (lamellated) corpuscles detect pressure and vibration and lie deep in the dermis and hypodermis.',
+          'Meissner corpuscles in the dermal papillae detect light touch; Merkel cells detect sustained touch; free nerve endings detect pain and temperature.',
+          'The Pacinian corpuscle looks like a cut onion.',
+        ],
+        teach: [
+          'The skin is a large sensory organ. Free nerve endings in the epidermis and upper dermis respond to pain and temperature; Merkel cells at the base of the epidermis detect sustained light touch; Meissner corpuscles, which lie in the dermal papillae of thick, hairless skin, detect light touch. Deep in the dermis, mostly its reticular layer and the hypodermis, lie the Pacinian corpuscles, which detect pressure and vibration.',
+          'A Pacinian (lamellated) corpuscle is large, oval and easy to recognise in a section: it has a pale central axon surrounded by many concentric layers of flattened supporting cells and collagen, with the appearance of the cut surface of an onion, enclosed in a connective tissue capsule. The structure in a histological section of skin that has this onion-like appearance is therefore the Pacinian corpuscle.',
+        ],
+        questions: [
+          ['Which structure of the skin has an onion-like appearance in a section?', 'Pacinian (lamellated) corpuscle', ['Meissner corpuscle of the papilla', 'Merkel cell of the basal layer', 'Hair follicle with its sheath'], 'Concentric lamellae.'],
+          ['Pacinian corpuscles are found mainly in the', 'Reticular layer of the dermis and the hypodermis', ['Stratum corneum of the thick epidermis', 'Stratum basale of the thin epidermis', 'Dermal papillae of the thick skin of the palms'], 'They detect pressure and vibration.'],
+          ['Light touch is detected in the dermal papillae by', 'Meissner corpuscles', ['Pacinian corpuscles', 'Ruffini endings', 'Free nerve endings of the epidermis'], 'Thick skin.'],
+        ],
+      },
+      {
         title: 'The dermis, hair and skin glands',
         kind: 'structure',
         facts: [
@@ -261,6 +279,26 @@ export const lessonsB: CLesson[] = [
         ],
       },
       {
+        title: 'The pituitary, parathyroid and pineal glands',
+        kind: 'structure',
+        facts: [
+          'The pars distalis of the pituitary has acidophils, basophils and chromophobes; the pars nervosa holds axons and pituicytes.',
+          'The parathyroid has chief cells that make parathyroid hormone and fewer, larger eosinophilic oxyphil cells.',
+          'The pineal gland makes melatonin and contains calcified “brain sand”.',
+        ],
+        teach: [
+          'The anterior pituitary (adenohypophysis) is a gland of cords of cells separated by capillaries. Its main part, the pars distalis, contains acidophils, which stain red with the acid dye (the somatotrophs, which make growth hormone, and the lactotrophs, which make prolactin), basophils, which stain blue (the gonadotrophs, thyrotrophs and corticotrophs), and chromophobes, which stain poorly because they have little hormone stored and are resting or degranulated cells. It is therefore not correct to say that somatotrophs are chromophobes: they are acidophils. The posterior lobe, the pars nervosa, is not a gland of epithelial cells but contains the unmyelinated axons of hypothalamic neurons that store oxytocin and ADH in swellings, the Herring bodies, with supporting cells called pituicytes.',
+          'The parathyroid glands lie on the back of the thyroid. Most of their cells are small chief (principal) cells, which make parathyroid hormone, with a pale cytoplasm; the minority cells, which appear from puberty and increase with age, are the oxyphil cells, larger cells with strongly eosinophilic cytoplasm packed with mitochondria. The pineal gland is a small outgrowth of the roof of the diencephalon made of pinealocytes that secrete melatonin, with calcified concretions known as brain sand (corpora arenacea).',
+        ],
+        terms: [['Chromophobe', 'A pituitary cell that stains poorly because it has little stored hormone.'], ['Oxyphil cell', 'The large eosinophilic cell of the parathyroid, rich in mitochondria.']],
+        questions: [
+          ['The pars distalis of the pituitary gland contains', 'Acidophils, basophils and chromophobes', ['Pituicytes and Herring bodies, as in the posterior lobe', 'Follicles filled with colloid, as in the thyroid', 'Chief cells and oxyphil cells, as in the parathyroid'], 'The pars nervosa has the pituicytes.'],
+          ['Which statement about the cells of the pituitary is NOT correct?', 'Somatotrophs are chromophobes', ['Corticotrophs are basophils of the pars distalis', 'Lactotrophs make prolactin in the anterior lobe', 'Pituicytes are found in the posterior lobe, the pars nervosa'], 'Somatotrophs are acidophils.'],
+          ['The minority cells of the parathyroid gland with eosinophilic cytoplasm are the', 'Oxyphil cells', ['Chief cells', 'Parafollicular cells', 'Pinealocytes'], 'Rich in mitochondria.'],
+          ['The pineal gland secretes', 'Melatonin', ['Parathyroid hormone', 'Calcitonin', 'Oxytocin'], 'Brain sand is calcified.'],
+        ],
+      },
+      {
         title: 'The kidney',
         kind: 'structure',
         facts: [
@@ -270,7 +308,7 @@ export const lessonsB: CLesson[] = [
         ],
         teach: [
           'The kidney has a cortex and a medulla. The cortex contains the renal corpuscles, the proximal and distal convoluted tubules and cortical collecting ducts; in the corpuscle, a glomerulus of fenestrated capillaries is enclosed by Bowman’s capsule, whose visceral layer is made of podocytes. These have foot processes with filtration slits between them, which with the basement membrane and endothelium form the filtration barrier. The macula densa is a group of dense distal tubule cells that touches the vascular pole of the glomerulus and senses the sodium chloride in the tubular fluid.',
-          'The medulla is formed of pyramids containing the straight parts of the tubules, the thin and thick limbs of the loops of Henle, and the collecting ducts, which open at the papillae. Podocytes, filtration slits and the macula densa are therefore not found in the medulla. The kidney is well endowed with a very rich blood supply, receiving about a fifth of the cardiac output, and has little connective tissue; the connective tissue is mostly a delicate interstitium and a capsule.',
+          'The medulla is formed of pyramids containing the straight parts of the tubules, the thin and thick limbs of the loops of Henle, and the collecting ducts, which open at the papillae. Podocytes, filtration slits and the macula densa are therefore not found in the medulla. The kidney is also an endocrine organ: erythropoietin is made by the interstitial cells of the peritubular capillary bed of the cortex, in response to a low oxygen level in the blood. The kidney is well endowed with a very rich blood supply, receiving about a fifth of the cardiac output, and has little connective tissue; the connective tissue is mostly a delicate interstitium and a capsule.',
         ],
         pages: [[GR, [378, 383, 385]]],
         note: 'Gray’s Anatomy for Students describes the kidney’s cortex and medulla and the course of its arteries, and explains the connection between the nephron and the vessels, which are the basis for understanding why the renal corpuscles are in the cortex.',

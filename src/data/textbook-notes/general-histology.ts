@@ -24,14 +24,14 @@ export const notes: TextbookNotes = {
   },
   "histology-5": {
     "0": "Gray’s Anatomy for Students describes the skin in its introduction to the body systems, as the covering that protects, regulates temperature and senses the environment, and distinguishes the thin epidermis from the thicker dermis with its glands and hair follicles.",
-    "1": "Gray’s Anatomy for Students mentions the skin appendages, hair, nails and glands in its introduction and the role of the sweat glands in temperature control, which helps to relate their structure to their function.",
-    "2": "Gray’s Anatomy for Students places the thymus in the superior mediastinum, large in the child, and says it shrinks after puberty, which fits its histology and shows why it is easier to see in a child than in an adult.",
-    "3": "Gray’s Anatomy for Students describes the lymphatic system as a drainage system that returns fluid to the blood and as part of the defences, with the lymph nodes placed along the vessels, and notes the importance of lymph node enlargement in clinical examination."
+    "2": "Gray’s Anatomy for Students mentions the skin appendages, hair, nails and glands in its introduction and the role of the sweat glands in temperature control, which helps to relate their structure to their function.",
+    "3": "Gray’s Anatomy for Students places the thymus in the superior mediastinum, large in the child, and says it shrinks after puberty, which fits its histology and shows why it is easier to see in a child than in an adult.",
+    "4": "Gray’s Anatomy for Students describes the lymphatic system as a drainage system that returns fluid to the blood and as part of the defences, with the lymph nodes placed along the vessels, and notes the importance of lymph node enlargement in clinical examination."
   },
   "histology-6": {
     "0": "Gray’s Anatomy for Students describes the position of the thyroid in the neck, its lobes and isthmus and its blood supply, and mentions that the gland makes thyroid hormones and calcitonin, which connects the position with the structure described by the histologist.",
     "1": "Gray’s Anatomy for Students describes the adrenal glands in the posterior abdominal wall, with their cortex and medulla, and mentions that the medulla is a part of the sympathetic nervous system, directly innervated by preganglionic fibres, which fits its histology as a modified ganglion.",
-    "2": "Gray’s Anatomy for Students describes the kidney’s cortex and medulla and the course of its arteries, and explains the connection between the nephron and the vessels, which are the basis for understanding why the renal corpuscles are in the cortex."
+    "3": "Gray’s Anatomy for Students describes the kidney’s cortex and medulla and the course of its arteries, and explains the connection between the nephron and the vessels, which are the basis for understanding why the renal corpuscles are in the cortex."
   },
   "histology-7": {
     "0": "Gray’s Anatomy for Students describes the testis, epididymis and spermatic cord in the perineum and pelvis chapters, with the course of the ducts and the accessory glands, and explains why the testis sits in the scrotum, outside the abdomen.",
