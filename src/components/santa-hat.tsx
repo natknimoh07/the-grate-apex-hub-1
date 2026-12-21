@@ -1,4 +1,7 @@
+import { View } from 'react-native';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Stop } from 'react-native-svg';
+
+import { santaHatOn } from '@/data/seasonal-logo';
 
 // A Santa hat drawn in SVG to sit on the GRATEAPEX mark (owner, 2026-12-21). Its
 // coordinates are in the mark's own picture space (617 × 495): the hat covers
@@ -22,7 +25,7 @@ const TUFTS = Array.from({ length: 11 }, (_, i) => {
   return { x: POMPOM.x + Math.cos(a) * 28, y: POMPOM.y + Math.sin(a) * 28 };
 });
 
-export function SantaHat({ width, height }: { width: number; height: number }) {
+export function SantaHat({ width, height }: { width: number | string; height: number | string }) {
   return (
     <Svg
       width={width}
@@ -86,5 +89,28 @@ export function SantaHat({ width, height }: { width: number; height: number }) {
         <Circle cx={POMPOM.x} cy={POMPOM.y} r={30} fill="url(#santaFur)" />
       </G>
     </Svg>
+  );
+}
+
+// On the intro screen the full logo picture (assets/images/grateapex-logo.png, 1024 × 1024)
+// is shown instead of the mark; its mark sits at the same size, 9 px in and 202 px down from
+// the top, so the hat goes at that spot as a share of the picture. Draws nothing outside
+// the Christmas dates.
+export function IntroSantaHat() {
+  if (!santaHatOn()) return null;
+  const pct = (n: number) => `${(n / 1024) * 100}%` as const;
+  return (
+    <View
+      pointerEvents="none"
+      style={{
+        position: 'absolute',
+        left: pct(9 + HAT_BOX.x),
+        top: pct(202 + HAT_BOX.y),
+        width: pct(HAT_BOX.width),
+        height: pct(HAT_BOX.height),
+      }}
+    >
+      <SantaHat width="100%" height="100%" />
+    </View>
   );
 }

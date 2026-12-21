@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { Animated as RNAnimated, Easing as RNEasing, StyleSheet, View } from 'react-native';
 import Animated, { Keyframe, Easing, useReducedMotion } from 'react-native-reanimated';
 
+import { IntroSantaHat } from '@/components/santa-hat';
+
 import classes from './animated-icon.module.css';
 const DURATION = 300;
 const INTRO_DURATION_MS = 3000;
@@ -102,6 +104,7 @@ export function AnimatedSplashOverlay({ appReady }: AnimatedSplashOverlayProps) 
             source={require('@/assets/images/grateapex-logo.png')}
             contentFit="contain"
           />
+          <IntroSantaHat />
         </RNAnimated.View>
         {!reduceMotion && (
         <RNAnimated.View
