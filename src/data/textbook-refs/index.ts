@@ -30,11 +30,13 @@ import { textbookPages as reproductivePhysiology } from '@/data/textbook-refs/re
 import { textbookPages as respiratoryPhysiology } from '@/data/textbook-refs/respiratory-physiology';
 import { textbookPages as respiratorySystemGross } from '@/data/textbook-refs/respiratory-system-gross';
 import { textbookPages as specialSenses } from '@/data/textbook-refs/special-senses';
+import { textbookPages as metabolismAndTemperature } from '@/data/textbook-refs/metabolism-and-temperature';
 import { textbookPages as upperLimb } from '@/data/textbook-refs/upper-limb';
 import { textbookPages as urinarySystemGross } from '@/data/textbook-refs/urinary-system-gross';
 import { textbookPages as cardiovascularSystemMicro } from '@/data/textbook-refs/cardiovascular-system-micro';
 import { textbookPages as respiratorySystemMicro } from '@/data/textbook-refs/respiratory-system-micro';
-import { textbookPages as embryology } from '@/data/textbook-refs/embryology';
+import { textbookPages as embryologyLectures } from '@/data/textbook-refs/embryology';
+import { textbookPages as embryologyMore } from '@/data/textbook-refs/embryology-more';
 import { textbookPages as gastrointestinalSystemMicro } from '@/data/textbook-refs/gastrointestinal-system-micro';
 
 const byTopic: Record<string, TextbookPages> = {
@@ -60,11 +62,12 @@ const byTopic: Record<string, TextbookPages> = {
   "respiratory-physiology": respiratoryPhysiology,
   "respiratory-system-gross": respiratorySystemGross,
   "special-senses": specialSenses,
+  "metabolism-and-temperature": metabolismAndTemperature,
   "upper-limb": upperLimb,
   "urinary-system-gross": urinarySystemGross,
   "cardiovascular-system-micro": cardiovascularSystemMicro,
   "respiratory-system-micro": respiratorySystemMicro,
-  "embryology": embryology,
+  "embryology": { ...embryologyLectures, ...embryologyMore },
   "gastrointestinal-system-micro": gastrointestinalSystemMicro,
 };
 

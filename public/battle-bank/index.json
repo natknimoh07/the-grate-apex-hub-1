@@ -4,7 +4,7 @@
   {
    "id": "hb2-anatomy",
    "name": "Anatomy",
-   "total": 3533,
+   "total": 3584,
    "topics": [
     {
      "id": "organology",
@@ -97,7 +97,7 @@
     {
      "id": "embryology",
      "title": "Early Embryology",
-     "easy": 155,
+     "easy": 206,
      "medium": 35,
      "hard": 0,
      "unrated": 556
@@ -123,7 +123,7 @@
   {
    "id": "hb2-physiology",
    "name": "Physiology",
-   "total": 6311,
+   "total": 6362,
    "topics": [
     {
      "id": "cardiovascular-physiology",
@@ -190,20 +190,20 @@
      "unrated": 52
     },
     {
+     "id": "metabolism-and-temperature",
+     "title": "Metabolism and Body Temperature",
+     "easy": 51,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 36
+    },
+    {
      "id": "blood",
      "title": "Blood",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 4
-    },
-    {
-     "id": "metabolism-and-temperature",
-     "title": "Metabolism and Body Temperature",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 36
     },
     {
      "id": "other",

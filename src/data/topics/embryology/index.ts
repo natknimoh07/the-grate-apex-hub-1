@@ -5,9 +5,14 @@
 //   questions.ts   — the quiz bank (with Assertion–Reason questions)
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { compactLessons } from '@/data/topics/compact';
+import { lessons as moreSpecs } from '@/data/topics/embryology/content-more';
 import { lessons } from '@/data/topics/embryology/lessons';
 import { questions } from '@/data/topics/embryology/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/embryology/sources';
+
+// Lessons 8 onwards are written from the textbooks (content-more.ts), because the lecture deck stops at week 3.
+const more = compactLessons(TOPIC_ID, 8, moreSpecs, [{ sourceId: 'guyton-hall-14e' }]);
 
 export const embryology = buildTopic({
   id: TOPIC_ID,
@@ -21,8 +26,8 @@ export const embryology = buildTopic({
   source: 'Lecture: Fertilization, Cleavage, 1–3 Weeks (HB2)',
   sourceFileIds: contentTopics.find((topic) => topic.id === TOPIC_ID)?.sourceFileIds ?? [],
   contentVersion: 1,
-  concepts,
-  lessons,
-  questions,
+  concepts: { ...concepts, ...more.concepts },
+  lessons: [...lessons, ...more.lessons],
+  questions: [...questions, ...more.questions],
   discrepancies,
 });

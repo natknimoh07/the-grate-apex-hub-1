@@ -62,6 +62,16 @@ export function lessonLectures(lesson: Pick<Lesson, 'sourceRefs' | 'chunks'>): {
     if (number !== undefined && !entry.numbers.includes(number)) entry.numbers.push(number);
     byFile.set(file.id, entry);
   }
+  if (byFile.size === 0) {
+    // A lesson written from textbooks only (no lecture deck in the folder): the textbook is its source.
+    for (const ref of lectureRefs(lesson)) {
+      const cited = getSourceFile(ref.sourceId);
+      if (!cited || cited.role !== 'reference') continue;
+      const entry = byFile.get(cited.id) ?? { file: cited, numbers: [] };
+      if (ref.page !== undefined && !entry.numbers.includes(ref.page)) entry.numbers.push(ref.page);
+      byFile.set(cited.id, entry);
+    }
+  }
   return Array.from(byFile.values());
 }
 

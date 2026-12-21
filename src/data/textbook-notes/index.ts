@@ -31,11 +31,13 @@ import { notes as reproductivePhysiology } from '@/data/textbook-notes/reproduct
 import { notes as respiratoryPhysiology } from '@/data/textbook-notes/respiratory-physiology';
 import { notes as respiratorySystemGross } from '@/data/textbook-notes/respiratory-system-gross';
 import { notes as specialSenses } from '@/data/textbook-notes/special-senses';
+import { notes as metabolismAndTemperature } from '@/data/textbook-notes/metabolism-and-temperature';
 import { notes as upperLimb } from '@/data/textbook-notes/upper-limb';
 import { notes as urinarySystemGross } from '@/data/textbook-notes/urinary-system-gross';
 import { notes as cardiovascularSystemMicro } from '@/data/textbook-notes/cardiovascular-system-micro';
 import { notes as respiratorySystemMicro } from '@/data/textbook-notes/respiratory-system-micro';
-import { notes as embryology } from '@/data/textbook-notes/embryology';
+import { notes as embryologyLectures } from '@/data/textbook-notes/embryology';
+import { notes as embryologyMore } from '@/data/textbook-notes/embryology-more';
 import { notes as gastrointestinalSystemMicro } from '@/data/textbook-notes/gastrointestinal-system-micro';
 
 const byTopic: Record<string, TextbookNotes> = {
@@ -61,11 +63,12 @@ const byTopic: Record<string, TextbookNotes> = {
   'respiratory-physiology': respiratoryPhysiology,
   'respiratory-system-gross': respiratorySystemGross,
   'special-senses': specialSenses,
+  'metabolism-and-temperature': metabolismAndTemperature,
   'upper-limb': upperLimb,
   'urinary-system-gross': urinarySystemGross,
   'cardiovascular-system-micro': cardiovascularSystemMicro,
   'respiratory-system-micro': respiratorySystemMicro,
-  embryology,
+  embryology: { ...embryologyLectures, ...embryologyMore },
   'gastrointestinal-system-micro': gastrointestinalSystemMicro,
 };
 

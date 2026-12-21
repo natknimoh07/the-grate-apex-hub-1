@@ -34,10 +34,12 @@ import { teaching as renalPhysiology } from '@/data/teaching/renal-physiology';
 import { teaching as reproductivePhysiology } from '@/data/teaching/reproductive-physiology';
 import { teaching as respiratoryPhysiology } from '@/data/teaching/respiratory-physiology';
 import { teaching as respiratorySystemMicro } from '@/data/teaching/respiratory-system-micro';
-import { teaching as embryology } from '@/data/teaching/embryology';
+import { teaching as embryologyLectures } from '@/data/teaching/embryology';
+import { teaching as embryologyMore } from '@/data/teaching/embryology-more';
 import { teaching as gastrointestinalSystemMicro } from '@/data/teaching/gastrointestinal-system-micro';
 import { teaching as respiratorySystemGross } from '@/data/teaching/respiratory-system-gross';
 import { teaching as specialSenses } from '@/data/teaching/special-senses';
+import { teaching as metabolismAndTemperature } from '@/data/teaching/metabolism-and-temperature';
 import { teaching as upperLimb } from '@/data/teaching/upper-limb';
 import { teaching as urinarySystemGross } from '@/data/teaching/urinary-system-gross';
 
@@ -69,9 +71,10 @@ const byTopic: Record<string, Teaching> = {
   'respiratory-physiology': respiratoryPhysiology,
   'respiratory-system-gross': respiratorySystemGross,
   'respiratory-system-micro': respiratorySystemMicro,
-  embryology,
+  embryology: { ...embryologyLectures, ...embryologyMore },
   'gastrointestinal-system-micro': gastrointestinalSystemMicro,
   'special-senses': specialSenses,
+  'metabolism-and-temperature': metabolismAndTemperature,
   'upper-limb': upperLimb,
   'urinary-system-gross': urinarySystemGross,
 };

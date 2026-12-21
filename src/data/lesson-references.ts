@@ -81,6 +81,10 @@ export function lessonReferences(lesson: Lesson): ReferenceGroup[] {
 
   const groups: ReferenceGroup[] = [];
 
+  if (!lectures.size && books.size) {
+    groups.push({ heading: 'Lecture material', items: [{ text: 'No lecture deck was provided for this lesson: it is written from the textbooks listed below.' }] });
+  }
+
   if (lectures.size) {
     groups.push({
       heading: 'Lecture material',

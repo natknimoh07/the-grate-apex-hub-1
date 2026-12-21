@@ -28,6 +28,7 @@ import { renalPhysiology } from '@/data/topics/renal-physiology';
 import { gastrointestinalPhysiology } from '@/data/topics/gastrointestinal-physiology';
 import { reproductivePhysiology } from '@/data/topics/reproductive-physiology';
 import { specialSenses } from '@/data/topics/special-senses';
+import { metabolismAndTemperature } from '@/data/topics/metabolism-and-temperature';
 import { freeRadicals } from '@/data/topics/free-radicals-and-oxygen-toxicity';
 import { aminoAcidMetabolism } from '@/data/topics/amino-acid-metabolism';
 import { nucleicAcids } from '@/data/topics/nucleic-acids';
@@ -39,4 +40,4 @@ import { embryology } from '@/data/topics/embryology';
 import { gastrointestinalMicro } from '@/data/topics/gastrointestinal-system-micro';
 
 // Anatomy topics are in HB2 Gross Anatomy course order (Organology first: owner, 2026-11-12).
-export const builtTopics: BuiltTopic[] = [fattyAcidBiosynthesis, cholesterolAndBileBiosynthesis, hemeMetabolism, oxygenCarriers, bloodCoagulation, hormones, inbornErrors, collagenAndElastin, freeRadicals, aminoAcidMetabolism, nucleicAcids, immunology, cardiovascularPhysiology, respiratoryPhysiology, centralNervousSystem, endocrinology, gastrointestinalPhysiology, renalPhysiology, reproductivePhysiology, specialSenses, organology, cardiovascularGross, respiratoryGross, gastrointestinalGross, urinaryGross, upperLimb, headAndNeck, neuroanatomy, cardiovascularMicro, respiratoryMicro, gastrointestinalMicro, embryology];
+export const builtTopics: BuiltTopic[] = [fattyAcidBiosynthesis, cholesterolAndBileBiosynthesis, hemeMetabolism, oxygenCarriers, bloodCoagulation, hormones, inbornErrors, collagenAndElastin, freeRadicals, aminoAcidMetabolism, nucleicAcids, immunology, cardiovascularPhysiology, respiratoryPhysiology, centralNervousSystem, endocrinology, gastrointestinalPhysiology, renalPhysiology, reproductivePhysiology, specialSenses, metabolismAndTemperature, organology, cardiovascularGross, respiratoryGross, gastrointestinalGross, urinaryGross, upperLimb, headAndNeck, neuroanatomy, cardiovascularMicro, respiratoryMicro, gastrointestinalMicro, embryology];
