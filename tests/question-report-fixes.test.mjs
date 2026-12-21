@@ -412,4 +412,16 @@ describe('reports 2026-12-06 to 2026-12-11', () => {
     const aspartate = typedFor('amino-acid-metabolism:s7-2-4', 'It donates a nitrogen', 'Why is aspartate made from oxaloacetate useful to the urea cycle?');
     assert.ok(aspartate && typedAnswerMatches('donates nitrogen', aspartate) && typedAnswerMatches('it provides the second nitrogen', aspartate));
   });
+  it('the Jan, Mar fill question says what is selected and what is asked (2026-12-21 report)', () => {
+    const q = bank('compapp').find((x) => x.id === 'cpst24');
+    assert.match(q.q, /two cells/);
+    assert.match(q.q, /next three cells/);
+    assert.equal(q.o[q.a], 'May, Jul, Sep');
+  });
+  it('2026-12-19 reports: aldehyde/ketone statements are all true; right ventricle EDV has a combined answer', () => {
+    const a = bank('bmc').find((x) => x.id === 'm1w0v3');
+    assert.equal(a.o[a.a], 'All three statements are true');
+    const v = bank('hb2-physiology').find((x) => x.id === '8c9d16');
+    assert.match(v.o[v.a], /exercise and greater during inspiration/);
+  });
 });
