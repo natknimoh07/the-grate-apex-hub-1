@@ -7,7 +7,7 @@ import { PersonLink } from '@/components/social/profile-card';
 import { NotificationBell } from '@/components/notifications';
 import { CardGrid } from '@/components/ui/card-grid';
 import { Icon, type IconName } from '@/components/ui/icon';
-import { Card, PressableCard } from '@/components/ui/interactive';
+import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { Columns, PageHeader, Screen } from '@/components/ui/screen';
 import { WeeklyChallengeCard } from '@/components/social/connect-challenges';
@@ -92,12 +92,15 @@ export default function SocialScreen() {
     ...friends.map((friend) => ({ id: friend.userId, name: personName(friend), uri: friend.avatarUrl, xp: friend.weeklyXp, me: false })),
   ].sort((a, b) => (b.xp ?? -1) - (a.xp ?? -1));
 
+  // Only the header (and the empty message) open Friends: the names below are links of their own,
+  // and a button inside a button is invalid on the web.
+  const openFriends = () => router.push('/social/friends');
   const circle = (
-    <PressableCard onPress={() => router.push('/social/friends')} accessibilityLabel="Open Friends" style={styles.card}>
-      <View style={styles.cardHeader}>
+    <Card style={styles.card}>
+      <Interactive onPress={openFriends} accessibilityLabel="Open Friends" style={styles.cardHeader}>
         <Text style={styles.cardTitle}>Study circle</Text>
         {requests.length ? <Pill label={`${requests.length} request${requests.length === 1 ? '' : 's'}`} tone="gold" /> : <Icon name="chevronRight" size={18} color={colors.textTertiary} />}
-      </View>
+      </Interactive>
       {friends.length > 0 ? (
         <View style={styles.board}>
           <Text style={styles.boardLabel}>THIS WEEK</Text>
@@ -110,15 +113,15 @@ export default function SocialScreen() {
           ))}
         </View>
       ) : (
-        <View style={styles.circleRow}>
+        <Interactive onPress={openFriends} accessibilityLabel="Find classmates" style={styles.circleRow}>
           <Icon name="social" size={26} color={colors.primaryText} />
           <View style={styles.flex}>
             <Text style={styles.circleText}>{social.status === 'loading' ? 'Loading your friends…' : 'No friends yet'}</Text>
             <Text style={styles.note}>Find classmates by username and compare weekly XP.</Text>
           </View>
-        </View>
+        </Interactive>
       )}
-    </PressableCard>
+    </Card>
   );
 
   const soon = (

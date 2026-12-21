@@ -99,7 +99,8 @@ export function RecentMessagesCard() {
           <View style={styles.people}>
             {startWith.map((friend) => (
               <Interactive key={friend.userId} onPress={() => openChat(friend.userId, personName(friend))} accessibilityRole="button" accessibilityLabel={`Message ${personName(friend)}`} style={styles.person}>
-                <PersonAvatar uid={friend.userId} uri={friend.avatarUrl} name={personName(friend)} size={48} ring="subtle" status={friend.isOnline ? 'online' : null} />
+                {/* uid null: a plain picture, because the whole tile is already a button (a button inside a button is invalid on the web) */}
+                <PersonAvatar uid={null} uri={friend.avatarUrl} name={personName(friend)} size={48} ring="subtle" status={friend.isOnline ? 'online' : null} />
                 <Text style={styles.personName} numberOfLines={1}>{personName(friend)}</Text>
               </Interactive>
             ))}
