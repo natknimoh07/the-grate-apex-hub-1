@@ -418,4 +418,10 @@ describe('reports 2026-12-06 to 2026-12-11', () => {
     assert.match(q.q, /next three cells/);
     assert.equal(q.o[q.a], 'May, Jul, Sep');
   });
+  it('2026-12-19 reports: aldehyde/ketone statements are all true; right ventricle EDV has a combined answer', () => {
+    const a = bank('bmc').find((x) => x.id === 'm1w0v3');
+    assert.equal(a.o[a.a], 'All three statements are true');
+    const v = bank('hb2-physiology').find((x) => x.id === '8c9d16');
+    assert.match(v.o[v.a], /exercise and greater during inspiration/);
+  });
 });
