@@ -68,7 +68,7 @@ export const PAST_QUESTION_LESSONS: Record<string, Record<string, string>> = {
   },
   'hb2-biochemistry': {
     "amino-acid-metabolism-1": '595dfc a952f1 11aa90 8c3d50 5d54fa 6777c8 7fdf85 ab79dd f30535 45f28a f93bd1 f8263a d0fd17 921673 646298 2f948a bb31c8 342e0f 9e6058 88d7e5 d479ae',
-    "amino-acid-metabolism-2": '6d245c dd7dae ccea74 1268ff d03d1b 557bb4 c6e5ae 39aa59 35f526 9881b0 466b89 3916de f90da5 2845b5 d5d38f f619bc c016ed 957a36 2aed11 440803 6e7c85 9414b5 7b5f16 08fad5 5c8efb 21e33e af7cf8 972bdf 039b21 b5c60a e3ad8f 7e59e2 5d3b5e 60af34 333c02 0e4531 cd7ac6 f6f249 cee2a5 611e14 f357f4',
+    "amino-acid-metabolism-2": '6d245c dd7dae ccea74 1268ff d03d1b 557bb4 c6e5ae 39aa59 35f526 9881b0 466b89 3916de f90da5 2845b5 d5d38f f619bc c016ed 957a36 2aed11 440803 6e7c85 9414b5 7b5f16 08fad5 5c8efb 21e33e af7cf8 972bdf 039b21 b5c60a e3ad8f 7e59e2 5d3b5e 60af34 333c02 0e4531 cd7ac6 f6f249 cee2a5 611e14 f357f4 62dd64',
     "amino-acid-metabolism-3": '001289 e82ecf 383292 f4f51a 7bb635 745af7 32ad44 29e0ea 82d305 61d802 e45f25 239882 7175c5 ce6b60 5cbe9c 7f83ed 7fe94c b348ff c486d5 ec0e41',
     "amino-acid-metabolism-4": '8240b8 b4dfe0 fdaafc 0ef64d 22d02b f07287 bc3022 c4288a ea1123',
     "amino-acid-metabolism-5": 'edaf69 f771a6 59344a 38d2d0 b404c7 1a224f d33dc9 c3e2b8 18389d 4e1538 fedbf7 6ccb41 78bd72 ae0d17 51f8b7 883683 01f607 7a0413',
@@ -152,6 +152,9 @@ export const PAST_QUESTION_LESSONS: Record<string, Record<string, string>> = {
     "oxygen-carriers-3": 'a3ffec ce33fa a36c58 8473b1 44a520 c79ba5 4ef3d9 b5903f ea6473 c08d37 426213 926f62 3dbf7f e170de a1ea16 935131 6b6d15 cae930 f0a45e',
     "oxygen-carriers-4": '1c25cd 1b6073 7ba086 d21a26 e1607e 8e8b12 7c68b3 7dc5bf 41c419 0370f3 a39598 1ee9ab 83e1e5',
     "oxygen-carriers-5": 'd20553 00ea3a b51c1e fe3639 f65a2a e61c44 11b3b5 00329e d4b10d a9da2b 9ad54e 22004d c05c8a a254f7 50268a bf40a1 9da021 dfa020 70f904 1bb641 fe315c 0dbcab 060b0f 98279c 5f9c51 2551bc 013f52 00a8aa 2dc515 a82c30 f0e196 94eb52 1c87d2 dd49a1 7851f5 ad2876 359282 58bd27 8c9184',
+    "vitamin-a-and-vision-1": '9244db 3667dc 00a996 b91295 ef0a0c',
+    "vitamin-a-and-vision-2": 'eeb900 e1eba7 a318e7 0a3a2a 3a6651 8d4806 50cae2 32699f 8d152c ddee6b 835a2f 2c6cd3 dddf52 8fb594 47530f e7db25 b8cd61 95ddb9 7a779d aa2eb5 8c9c29 ba2c67 8fcebd 071983',
+    "vitamin-a-and-vision-3": '3c29d9 36e84c 62cc4f a72152 706c73 23f3db f35972 b9f202 3fab55 4ce563 f1a4de c72b4f b80eb0 0f54b8 03dc99 e9efc8 ebacfa cdb6fe ef69f6 efbf38 baf8f0 26f7a9 636370 8e6d1f 4e8c48 ccf801 8810d7 ca98fc 90f421 534d33 48e35d f4e9f3 7912e3 f287c2 fd4df4 eba7f8 91dfbb b4beb2 553ad1 67b0bd 727241 00dd65 372dcf f64e6a 84bd83 abd2b3 f97a49 baef74 c3473d 7d6b70 fa3296 833230 dc4c02',
   },
   'hb2-physiology': {
     "cardiovascular-physiology-1": 'a591e7 82e7be 1c1eb6 403961 cf2350 a06b8a 985cdd 62c90f 46e778 dd96c4 6d68b5 bec01f 6147b8 602c60 4b2a24 fdf81d 6b1116 e3b2f8 a4e4bd e48f8d 88fd4b 6a3d29 6a81f0 19a821 6687e7 e5c272 784eb7 0c0a18 6006a8 213bc9 f67616 483155 f6524f f29883 f4ca6c 1e98c1 d57d07',

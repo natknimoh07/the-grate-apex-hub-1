@@ -218,7 +218,7 @@
   {
    "id": "hb2-biochemistry",
    "name": "Biochemistry",
-   "total": 8321,
+   "total": 8361,
    "topics": [
     {
      "id": "fatty-acid-biosynthesis",
@@ -317,20 +317,20 @@
      "unrated": 114
     },
     {
+     "id": "vitamin-a-and-vision",
+     "title": "Vitamin A and Vision",
+     "easy": 40,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 82
+    },
+    {
      "id": "fructose-and-galactose",
      "title": "Fructose and Galactose Metabolism",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 1
-    },
-    {
-     "id": "vitamin-a-and-vision",
-     "title": "Vitamin A and Vision",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 82
     }
    ]
   },

@@ -1791,6 +1791,23 @@ export const contentTopics: ContentTopic[] = [
     ],
   },
   {
+    id: "vitamin-a-and-vision",
+    title: "Vitamin A and Vision",
+    subject: "biochemistry",
+    courseId: "biochemistry-lectures",
+    folderSubject: "BIOCHEMISTRY",
+    zip: "Textbooks",
+    sourceFileIds: ["guyton-hall-14e", "lehninger-biochemistry"],
+    status: "published",
+    emoji: "👁️",
+    note: "HB2 vitamin A and vision, written from the course textbooks; the folder holds no lecture deck for it (owner, 2026-12-20).",
+    outline: [
+      { title: "Vitamin A: Forms, Absorption and Metabolism", points: [], sourceRefs: [{ sourceId: "guyton-hall-14e" }] },
+      { title: "Rhodopsin and the Visual Cycle", points: [], sourceRefs: [{ sourceId: "guyton-hall-14e" }] },
+      { title: "Phototransduction: from Light to Nerve Impulse", points: [], sourceRefs: [{ sourceId: "guyton-hall-14e" }] },
+    ],
+  },
+  {
     id: "immunology",
     title: "Immunology",
     subject: "biochemistry",
