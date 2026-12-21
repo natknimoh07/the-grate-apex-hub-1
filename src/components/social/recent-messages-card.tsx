@@ -59,7 +59,12 @@ export function RecentMessagesCard() {
           <Text style={styles.title}>Messages</Text>
           {unread ? <View style={styles.badge}><Text style={styles.badgeText}>{unread} new</Text></View> : null}
         </View>
-        {friends.length ? <Button label="New message" size="sm" icon={<Icon name="plus" size={15} color={colors.onPrimary} />} onPress={() => router.push('/social/messages' as Href)} /> : null}
+        {/* Shortcuts live here (they used to be two separate tiles under this card): the quiet ones first, the main action last. */}
+        <View style={styles.headActions}>
+          <Button label="Find classmates" size="sm" variant="secondary" icon={<Icon name="profile" size={15} color={colors.text} />} onPress={() => router.push('/social/friends' as Href)} />
+          <Button label="Study groups" size="sm" variant="secondary" icon={<Icon name="social" size={15} color={colors.text} />} onPress={() => router.push('/social/groups' as Href)} />
+          {friends.length ? <Button label="New message" size="sm" icon={<Icon name="plus" size={15} color={colors.onPrimary} />} onPress={() => router.push('/social/messages' as Href)} /> : null}
+        </View>
       </View>
 
       {chats === null ? <Text style={styles.note}>Loading your chats…</Text> : null}
@@ -112,10 +117,11 @@ export function RecentMessagesCard() {
         <View style={styles.empty}>
           <Text style={styles.emptyTitle}>{social.status === 'loading' ? 'Loading your friends…' : 'Make friends to start messaging'}</Text>
           <Text style={styles.note}>Follow classmates; when they follow you back you can message each other, share notes and battle.</Text>
-          <View style={styles.actions}>
-            <Button label="Find classmates" icon={<Icon name="profile" size={15} color={colors.onPrimary} />} onPress={() => router.push('/social/friends' as Href)} />
-            {social.people.some((person) => person.relationship === 'incoming') ? <Button label="Follow back requests" variant="secondary" onPress={() => router.push('/social/friends' as Href)} /> : null}
-          </View>
+          {social.people.some((person) => person.relationship === 'incoming') ? (
+            <View style={styles.actions}>
+              <Button label="Follow back requests" variant="secondary" onPress={() => router.push('/social/friends' as Href)} />
+            </View>
+          ) : null}
         </View>
       ) : null}
 
@@ -132,7 +138,8 @@ export function RecentMessagesCard() {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     card: { gap: 12 },
-    head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+    head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
+    headActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
     titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     title: { ...Type.title3, color: colors.text },
     badge: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: colors.primary },

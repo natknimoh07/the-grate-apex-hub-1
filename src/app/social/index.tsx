@@ -5,9 +5,8 @@ import { Text } from '@/components/ui/text';
 
 import { PersonLink } from '@/components/social/profile-card';
 import { NotificationBell } from '@/components/notifications';
-import { CardGrid } from '@/components/ui/card-grid';
-import { Icon, type IconName } from '@/components/ui/icon';
-import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
+import { Icon } from '@/components/ui/icon';
+import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { Columns, PageHeader, Screen } from '@/components/ui/screen';
 import { WeeklyChallengeCard } from '@/components/social/connect-challenges';
@@ -24,16 +23,6 @@ import { findLesson, getTopic } from '@/data/curriculum';
 import { type FriendActivity, personName, useSocial } from '@/data/social';
 import { myXpInWeek, weekKey } from '@/data/leagues';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-
-// Shortcuts under Messages: evenly spaced tiles (they wrap on phones).
-const QUICK_ACTIONS: { label: string; detail: string; icon: IconName; href: string }[] = [
-  { label: 'Study groups', detail: 'Join or start a group and discuss topics together.', icon: 'social', href: '/social/groups' },
-  // Table conferences card hidden for now (owner request, 2026-10-12). The
-  // screen (/social/conferences) and data/conferences.ts are kept; put this
-  // line back to show the card again.
-  // { label: 'Table conferences', detail: 'Plan a study session with friends.', icon: 'connection', href: '/social/conferences' },
-  { label: 'Find classmates', detail: 'Search by username or name and follow.', icon: 'profile', href: '/social/friends' },
-];
 
 // Social — the academic community. Your own week is real; classmate
 // features wait for real connections (nothing here is a fake person).
@@ -124,19 +113,9 @@ export default function SocialScreen() {
       <BackLink fallback={'/' as never} />
       <PageHeader title="Connect" subtitle="Find classmates, message friends and study together." right={<NotificationBell />} />
       <FollowRequestsCard />
-      <RecentMessagesCard />
-      <CardGrid minItemWidth={240} maxColumns={2} style={styles.quickActions}>
-        {QUICK_ACTIONS.map((item) => (
-          <PressableCard key={item.label} onPress={() => router.push(item.href as never)} accessibilityLabel={item.label} style={styles.quickTile}>
-            <View style={styles.quickIcon}><Icon name={item.icon} size={18} color={colors.primaryText} /></View>
-            <View style={styles.flex}>
-              <Text style={styles.quickTitle}>{item.label}</Text>
-              <Text style={styles.note} numberOfLines={2}>{item.detail}</Text>
-            </View>
-            <Icon name="chevronRight" size={16} color={colors.textTertiary} />
-          </PressableCard>
-        ))}
-      </CardGrid>
+      <View style={styles.messages}>
+        <RecentMessagesCard />
+      </View>
       <Columns
         sideWidth={width >= 1180 ? 380 : 340}
         main={
@@ -195,10 +174,7 @@ function createStyles(colors: ThemeColors) {
     zone: { height: '100%', borderRadius: 4 },
     circleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 14 },
     circleText: { fontSize: 14, fontWeight: '700', color: colors.text },
-    quickActions: { marginTop: 16, marginBottom: 18 },
-    quickTile: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 },
-    quickIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle },
-    quickTitle: { ...Type.headline, color: colors.text },
+    messages: { marginTop: 16, marginBottom: 18 },
     board: { gap: 8 },
     activityList: { gap: 10 },
     activityRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
