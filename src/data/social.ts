@@ -19,8 +19,8 @@ import {
 
 import { subscribeToLearningAuthChanges } from '@/data/learning-sync';
 import { rankSuggestions, relationshipOf } from '@/data/friend-suggestions';
-import { friendWeeklyXp } from '@/data/friend-weekly-xp';
-import { weekKey } from '@/data/leagues';
+import { freshestWeeklyXp, friendWeeklyXp } from '@/data/friend-weekly-xp';
+import { readLeagueTable, weekKey } from '@/data/leagues';
 import { rankAndFilterCandidates, tokenizeWords } from '@/data/social-search';
 import type { AppNotification } from '@/data/notifications';
 import { chooseUsername } from '@/lib/accounts';
@@ -44,6 +44,8 @@ export type SocialPerson = {
   relationship: Relationship;
   totalXp: number | null;
   weeklyXp: number | null;
+  /** The league tier on their profile when it was read (to find their row in the live league table). */
+  leagueTier?: number | null;
   streak: number | null;
   since: number | null;
   isOnline: boolean;
@@ -201,6 +203,7 @@ function toPerson(uid: string, relationship: Relationship, friendshipId: string 
     relationship,
     totalXp: typeof score.xp === 'number' ? score.xp : null,
     weeklyXp: friendWeeklyXp(profile.league, weekKey()), // from their league entry (data/friend-weekly-xp.ts)
+    leagueTier: typeof profile.league?.tier === 'number' ? profile.league.tier : null,
     streak: friendStudyStreak(score),
     since,
     isOnline: onlineNow(mergePresence(profile, data?.presence)),
@@ -290,6 +293,31 @@ export async function refreshFriendPresence() {
   ]);
   if (!online.size) return;
   setState({ people: state.people.map((person) => (online.has(person.userId) ? { ...person, isOnline: online.get(person.userId)! } : person)) });
+}
+
+// Friends' XP for the week, refreshed when Connect opens (owner, 2026-12-21: friends had earned XP
+// but Connect still showed 0). The friends list is read once when the app starts, so those figures
+// were frozen at that moment. The live league tables hold the newest figure: one read per tier your
+// friends are in (a handful at most), at most every 2 minutes.
+const WEEKLY_REFRESH_MS = 2 * 60_000;
+let weeklyReadAt = 0;
+
+export async function refreshFriendWeeklyXp() {
+  const uid = state.userId;
+  if (!uid || state.status !== 'ready' || Date.now() - weeklyReadAt < WEEKLY_REFRESH_MS) return;
+  const friends = state.people.filter((person) => person.relationship === 'friends');
+  const tiers = [...new Set(friends.flatMap((person) => (typeof person.leagueTier === 'number' ? [person.leagueTier] : [])))];
+  if (!tiers.length) return;
+  weeklyReadAt = Date.now();
+  const week = weekKey();
+  const tables = await Promise.all(tiers.map((tier) => readLeagueTable(week, tier)));
+  if (state.userId !== uid) return;
+  const row = new Map(tables.flat().map((item) => [item.userId, item.weeklyXp]));
+  if (!row.size) { weeklyReadAt = 0; return; } // nothing came back: try again at the next visit
+  setState({ people: state.people.map((person) => {
+    const next = freshestWeeklyXp(person.weeklyXp, row.get(person.userId));
+    return next === person.weeklyXp ? person : { ...person, weeklyXp: next };
+  }) });
 }
 
 function startFor(userId: string | null) {

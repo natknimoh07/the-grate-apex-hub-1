@@ -31,3 +31,12 @@ test('odd values never produce negative or non-number XP', () => {
   assert.equal(friendWeeklyXp({ xpWeek: WEEK, weeklyXp: -5 }, WEEK), 0);
   assert.equal(friendWeeklyXp({ xpWeek: WEEK, weeklyXp: 'lots' }, WEEK), 0);
 });
+
+test('freshestWeeklyXp: the live table row wins when it is higher, the profile figure stays otherwise', async () => {
+  const { freshestWeeklyXp } = await import('../src/data/friend-weekly-xp.ts');
+  assert.equal(freshestWeeklyXp(0, 240), 240);
+  assert.equal(freshestWeeklyXp(null, 90), 90);
+  assert.equal(freshestWeeklyXp(300, 240), 300);
+  assert.equal(freshestWeeklyXp(null, undefined), null);
+  assert.equal(freshestWeeklyXp(120, undefined), 120);
+});

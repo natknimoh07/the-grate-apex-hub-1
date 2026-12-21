@@ -23,3 +23,14 @@ export function friendWeeklyXp(league: LeagueLike, week: string): number | null 
   if (league.xpWeek === undefined && league.week === week) return count(league.weeklyXp) ?? 0;
   return typeof league.week === 'string' || typeof league.xpWeek === 'string' ? 0 : null;
 }
+
+/**
+ * The best figure for a friend's week: what their profile said when the app opened, or the live
+ * league table's row (written by their own app seconds after their XP changes), whichever is
+ * higher. A week's XP only grows, so the higher figure is the newer one. With no row in the
+ * table, what the profile said stays.
+ */
+export function freshestWeeklyXp(known: number | null, tableRow: number | undefined): number | null {
+  if (typeof tableRow !== 'number' || !Number.isFinite(tableRow)) return known;
+  return Math.max(known ?? 0, Math.max(0, Math.round(tableRow)));
+}

@@ -154,6 +154,25 @@ export function watchLeagueTable(week: string, tier: number, onRows: (rows: Leag
   };
 }
 
+/**
+ * One look at a tier's shared table (a single read), from the project leagues live in now.
+ * Used by Connect to refresh friends' XP for the week: the table is written by each learner's
+ * own app a few seconds after their XP changes, so it is fresher than the profile copy that was
+ * read when the app opened. Returns [] when it cannot be read.
+ */
+export async function readLeagueTable(week: string, tier: number): Promise<LeagueRow[]> {
+  try {
+    const me = auth.currentUser?.uid ?? '';
+    const route = await getLeagueDataRoute().catch(() => 'main' as const);
+    const targetDb = route === 'grate-apex-3' ? grateApex3Db : route === 'live' ? liveQuizDb : db;
+    if (route !== 'main') await ensureAppDataSignIn();
+    const snap = await getDoc(doc(targetDb, 'leagueTables', leagueTableId(week, tier)));
+    return tableRows(snap.data(), me);
+  } catch {
+    return [];
+  }
+}
+
 /** Rows from the live table replace the server's for the same learner; the rest are kept. */
 export function mergeTableRows(base: readonly LeagueRow[], live: readonly LeagueRow[]): LeagueRow[] {
   const byId = new Map(base.map((row) => [row.userId, row]));

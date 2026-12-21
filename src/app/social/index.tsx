@@ -1,5 +1,6 @@
 import { BackLink } from '@/components/learning/nav-bits';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
@@ -20,7 +21,7 @@ import { Type, type ThemeColors } from '@/constants/theme';
 import { startOfDay } from '@/data/learning/time';
 import { useLearning } from '@/data/learning/use-learning';
 import { findLesson, getTopic } from '@/data/curriculum';
-import { type FriendActivity, personName, useSocial } from '@/data/social';
+import { type FriendActivity, personName, refreshFriendWeeklyXp, useSocial } from '@/data/social';
 import { myXpInWeek, weekKey } from '@/data/leagues';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
@@ -34,6 +35,8 @@ export default function SocialScreen() {
   const colors = useTheme();
   const { width } = useWindowDimensions();
   const social = useSocial();
+  // Friends' XP for the week is looked up again each time Connect opens (at most every 2 minutes).
+  useFocusEffect(useCallback(() => { void refreshFriendWeeklyXp(); }, [social.status]));
   const friends = social.people.filter((person) => person.relationship === 'friends');
   const requests = social.people.filter((person) => person.relationship === 'incoming');
   const { progress, now } = useLearning();
