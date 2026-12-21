@@ -28,7 +28,8 @@ import { teaching as hemeMetabolism } from '@/data/teaching/heme-metabolism';
 import { teaching as hormonesEndocrineBiochemistry } from '@/data/teaching/hormones-endocrine-biochemistry';
 import { teaching as immunologyLectures } from '@/data/teaching/immunology';
 import { teaching as immunologyMore } from '@/data/teaching/immunology-more';
-import { teaching as inbornErrorsOfMetabolism } from '@/data/teaching/inborn-errors-of-metabolism';
+import { teaching as inbornLectures } from '@/data/teaching/inborn-errors-of-metabolism';
+import { teaching as inbornMore } from '@/data/teaching/inborn-errors-of-metabolism-more';
 import { teaching as neuroanatomy } from '@/data/teaching/neuroanatomy';
 import { teaching as nucleicAcids } from '@/data/teaching/nucleic-acids';
 import { teaching as organology } from '@/data/teaching/organology';
@@ -68,7 +69,7 @@ const byTopic: Record<string, Teaching> = {
   'heme-metabolism': hemeMetabolism,
   'hormones-endocrine-biochemistry': hormonesEndocrineBiochemistry,
   'immunology': { ...immunologyLectures, ...immunologyMore },
-  'inborn-errors-of-metabolism': inbornErrorsOfMetabolism,
+  'inborn-errors-of-metabolism': { ...inbornLectures, ...inbornMore },
   'neuroanatomy': neuroanatomy,
   'nucleic-acids': nucleicAcids,
   organology,

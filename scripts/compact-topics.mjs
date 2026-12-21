@@ -15,6 +15,7 @@ const TOPICS = [
   { id: 'vitamin-a-and-vision', first: 1, module: '@/data/topics/vitamin-a-and-vision/content', stem: 'vitamin-a-and-vision' },
   { id: 'endocrinology', first: 8, module: '@/data/topics/endocrinology/content-more', stem: 'endocrinology-more' },
   { id: 'central-nervous-system', first: 10, module: '@/data/topics/central-nervous-system/content-more', stem: 'central-nervous-system-more' },
+  { id: 'inborn-errors-of-metabolism', first: 7, module: '@/data/topics/inborn-errors-of-metabolism/content-more', stem: 'inborn-errors-of-metabolism-more' },
 ];
 
 const { compactLessons } = await import('@/data/topics/compact');

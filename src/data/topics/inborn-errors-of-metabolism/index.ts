@@ -6,6 +6,8 @@
 import { sectionQuestions } from '@/data/topics/inborn-errors-of-metabolism/section-questions';
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { compactLessons } from '@/data/topics/compact';
+import { lessons as moreSpecs } from '@/data/topics/inborn-errors-of-metabolism/content-more';
 import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/inborn-errors-of-metabolism/polish';
 import { assertionReasonQuestions } from '@/data/topics/inborn-errors-of-metabolism/assertion-reason';
@@ -19,6 +21,9 @@ import {
   TOPIC_ID,
 } from '@/data/topics/inborn-errors-of-metabolism/sources';
 
+// Lesson 7 is written from Guyton and Hall (content-more.ts): the lecture does not cover it.
+const more = compactLessons(TOPIC_ID, 7, moreSpecs, [{ sourceId: 'guyton-hall-14e' }]);
+
 const built = buildTopic({
   id: TOPIC_ID,
   subject: 'biochemistry',
@@ -31,9 +36,9 @@ const built = buildTopic({
   sourceFileIds:
     contentTopics.find((topic) => topic.id === TOPIC_ID)?.sourceFileIds ?? [],
   contentVersion: 1,
-  concepts,
-  lessons,
-  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions, ...lessonQuestions],
+  concepts: { ...concepts, ...more.concepts },
+  lessons: [...lessons, ...more.lessons],
+  questions: [...questions, ...assertionReasonQuestions, ...sectionQuestions, ...lessonQuestions, ...more.questions],
   discrepancies,
   diagrams,
 });

@@ -39,6 +39,7 @@ import { notes as upperLimb } from '@/data/textbook-notes/upper-limb';
 import { notes as urinarySystemGross } from '@/data/textbook-notes/urinary-system-gross';
 import { notes as cardiovascularSystemMicro } from '@/data/textbook-notes/cardiovascular-system-micro';
 import { notes as respiratorySystemMicro } from '@/data/textbook-notes/respiratory-system-micro';
+import { notes as inbornMore } from '@/data/textbook-notes/inborn-errors-of-metabolism-more';
 import { notes as vitaminAAndVision } from '@/data/textbook-notes/vitamin-a-and-vision';
 import { notes as generalAnatomy } from '@/data/textbook-notes/general-anatomy';
 import { notes as generalHistology } from '@/data/textbook-notes/general-histology';
@@ -71,6 +72,7 @@ const byTopic: Record<string, TextbookNotes> = {
   'respiratory-system-gross': respiratorySystemGross,
   histology: generalHistology,
   'vitamin-a-and-vision': vitaminAAndVision,
+  'inborn-errors-of-metabolism': inbornMore,
   'general-anatomy': generalAnatomy,
   'special-senses': specialSenses,
   'metabolism-and-temperature': metabolismAndTemperature,

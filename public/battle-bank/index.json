@@ -218,7 +218,7 @@
   {
    "id": "hb2-biochemistry",
    "name": "Biochemistry",
-   "total": 8361,
+   "total": 8375,
    "topics": [
     {
      "id": "fatty-acid-biosynthesis",
@@ -271,7 +271,7 @@
     {
      "id": "inborn-errors-of-metabolism",
      "title": "Inborn Errors of Metabolism",
-     "easy": 494,
+     "easy": 508,
      "medium": 51,
      "hard": 0,
      "unrated": 23
