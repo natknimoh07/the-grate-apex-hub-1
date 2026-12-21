@@ -5,12 +5,17 @@
 //   questions.ts    — the topic question bank (quiz layer)
 import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
+import { compactLessons } from '@/data/topics/compact';
+import { lessons as moreSpecs } from '@/data/topics/endocrinology/content-more';
 import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/endocrinology/polish';
 import { lessons } from '@/data/topics/endocrinology/lessons';
 import { questions } from '@/data/topics/endocrinology/questions';
 import { lessonQuestions } from '@/data/topics/endocrinology/lesson-questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/endocrinology/sources';
+
+// Lesson 8 is written from Guyton and Hall (content-more.ts): the lecture decks do not cover it.
+const more = compactLessons(TOPIC_ID, 8, moreSpecs, [{ sourceId: 'guyton-hall-14e' }]);
 
 const built = buildTopic({
   id: TOPIC_ID,
@@ -22,9 +27,9 @@ const built = buildTopic({
   source: 'Lectures: Endocrinology, Thyroid, Adrenals, Endocrine Pancreas, Calcium Metabolism',
   sourceFileIds: contentTopics.find((topic) => topic.id === TOPIC_ID)?.sourceFileIds ?? [],
   contentVersion: 2, // 2: a simulation in every lesson
-  concepts,
-  lessons,
-  questions: [...questions, ...lessonQuestions],
+  concepts: { ...concepts, ...more.concepts },
+  lessons: [...lessons, ...more.lessons],
+  questions: [...questions, ...lessonQuestions, ...more.questions],
   discrepancies,
   diagrams: [],
 });

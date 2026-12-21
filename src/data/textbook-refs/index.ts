@@ -12,9 +12,11 @@ import { textbookPages as aminoAcidMetabolism } from '@/data/textbook-refs/amino
 import { textbookPages as bloodCoagulationAndFibrinolysis } from '@/data/textbook-refs/blood-coagulation-and-fibrinolysis';
 import { textbookPages as cardiovascularPhysiology } from '@/data/textbook-refs/cardiovascular-physiology';
 import { textbookPages as cardiovascularSystemGross } from '@/data/textbook-refs/cardiovascular-system-gross';
-import { textbookPages as centralNervousSystem } from '@/data/textbook-refs/central-nervous-system';
+import { textbookPages as centralNervousSystemLectures } from '@/data/textbook-refs/central-nervous-system';
+import { textbookPages as centralNervousSystemMore } from '@/data/textbook-refs/central-nervous-system-more';
 import { textbookPages as collagenSynthesis } from '@/data/textbook-refs/collagen-synthesis';
-import { textbookPages as endocrinology } from '@/data/textbook-refs/endocrinology';
+import { textbookPages as endocrinologyLectures } from '@/data/textbook-refs/endocrinology';
+import { textbookPages as endocrinologyMore } from '@/data/textbook-refs/endocrinology-more';
 import { textbookPages as freeRadicalsAndOxygenToxicity } from '@/data/textbook-refs/free-radicals-and-oxygen-toxicity';
 import { textbookPages as gastrointestinalPhysiology } from '@/data/textbook-refs/gastrointestinal-physiology';
 import { textbookPages as gastrointestinalSystemGross } from '@/data/textbook-refs/gastrointestinal-system-gross';
@@ -49,9 +51,9 @@ const byTopic: Record<string, TextbookPages> = {
   "blood-coagulation-and-fibrinolysis": bloodCoagulationAndFibrinolysis,
   "cardiovascular-physiology": cardiovascularPhysiology,
   "cardiovascular-system-gross": cardiovascularSystemGross,
-  "central-nervous-system": centralNervousSystem,
+  "central-nervous-system": { ...centralNervousSystemLectures, ...centralNervousSystemMore },
   "collagen-synthesis": collagenSynthesis,
-  "endocrinology": endocrinology,
+  "endocrinology": { ...endocrinologyLectures, ...endocrinologyMore },
   "free-radicals-and-oxygen-toxicity": freeRadicalsAndOxygenToxicity,
   "gastrointestinal-physiology": gastrointestinalPhysiology,
   "gastrointestinal-system-gross": gastrointestinalSystemGross,

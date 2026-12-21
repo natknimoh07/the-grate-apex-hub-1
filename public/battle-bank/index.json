@@ -123,7 +123,7 @@
   {
    "id": "hb2-physiology",
    "name": "Physiology",
-   "total": 6362,
+   "total": 6387,
    "topics": [
     {
      "id": "cardiovascular-physiology",
@@ -144,7 +144,7 @@
     {
      "id": "central-nervous-system",
      "title": "Central Nervous System",
-     "easy": 594,
+     "easy": 607,
      "medium": 0,
      "hard": 0,
      "unrated": 35
@@ -152,7 +152,7 @@
     {
      "id": "endocrinology",
      "title": "Endocrinology",
-     "easy": 386,
+     "easy": 398,
      "medium": 0,
      "hard": 0,
      "unrated": 58

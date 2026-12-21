@@ -13,10 +13,12 @@ import { teaching as bloodCoagulationAndFibrinolysis } from '@/data/teaching/blo
 import { teaching as cardiovascularPhysiology } from '@/data/teaching/cardiovascular-physiology';
 import { teaching as cardiovascularSystemMicro } from '@/data/teaching/cardiovascular-system-micro';
 import { teaching as cardiovascularSystemGross } from '@/data/teaching/cardiovascular-system-gross';
-import { teaching as centralNervousSystem } from '@/data/teaching/central-nervous-system';
+import { teaching as centralNervousSystemLectures } from '@/data/teaching/central-nervous-system';
+import { teaching as centralNervousSystemMore } from '@/data/teaching/central-nervous-system-more';
 import { teaching as cholesterolAndBileBiosynthesis } from '@/data/teaching/cholesterol-and-bile-biosynthesis';
 import { teaching as collagenSynthesis } from '@/data/teaching/collagen-synthesis';
-import { teaching as endocrinology } from '@/data/teaching/endocrinology';
+import { teaching as endocrinologyLectures } from '@/data/teaching/endocrinology';
+import { teaching as endocrinologyMore } from '@/data/teaching/endocrinology-more';
 import { teaching as fattyAcidBiosynthesis } from '@/data/teaching/fatty-acid-biosynthesis';
 import { teaching as freeRadicalsAndOxygenToxicity } from '@/data/teaching/free-radicals-and-oxygen-toxicity';
 import { teaching as gastrointestinalPhysiology } from '@/data/teaching/gastrointestinal-physiology';
@@ -54,10 +56,10 @@ const byTopic: Record<string, Teaching> = {
   'cardiovascular-physiology': cardiovascularPhysiology,
   'cardiovascular-system-gross': cardiovascularSystemGross,
   'cardiovascular-system-micro': cardiovascularSystemMicro,
-  'central-nervous-system': centralNervousSystem,
+  'central-nervous-system': { ...centralNervousSystemLectures, ...centralNervousSystemMore },
   'cholesterol-and-bile-biosynthesis': cholesterolAndBileBiosynthesis,
   'collagen-synthesis': collagenSynthesis,
-  'endocrinology': endocrinology,
+  'endocrinology': { ...endocrinologyLectures, ...endocrinologyMore },
   'fatty-acid-biosynthesis': fattyAcidBiosynthesis,
   'free-radicals-and-oxygen-toxicity': freeRadicalsAndOxygenToxicity,
   'gastrointestinal-physiology': gastrointestinalPhysiology,

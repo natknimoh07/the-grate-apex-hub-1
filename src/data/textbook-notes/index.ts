@@ -13,9 +13,11 @@ import { notes as aminoAcidMetabolism } from '@/data/textbook-notes/amino-acid-m
 import { notes as bloodCoagulationAndFibrinolysis } from '@/data/textbook-notes/blood-coagulation-and-fibrinolysis';
 import { notes as cardiovascularPhysiology } from '@/data/textbook-notes/cardiovascular-physiology';
 import { notes as cardiovascularSystemGross } from '@/data/textbook-notes/cardiovascular-system-gross';
-import { notes as centralNervousSystem } from '@/data/textbook-notes/central-nervous-system';
+import { notes as centralNervousSystemLectures } from '@/data/textbook-notes/central-nervous-system';
+import { notes as centralNervousSystemMore } from '@/data/textbook-notes/central-nervous-system-more';
 import { notes as collagenSynthesis } from '@/data/textbook-notes/collagen-synthesis';
-import { notes as endocrinology } from '@/data/textbook-notes/endocrinology';
+import { notes as endocrinologyLectures } from '@/data/textbook-notes/endocrinology';
+import { notes as endocrinologyMore } from '@/data/textbook-notes/endocrinology-more';
 import { notes as freeRadicalsAndOxygenToxicity } from '@/data/textbook-notes/free-radicals-and-oxygen-toxicity';
 import { notes as gastrointestinalPhysiology } from '@/data/textbook-notes/gastrointestinal-physiology';
 import { notes as gastrointestinalSystemGross } from '@/data/textbook-notes/gastrointestinal-system-gross';
@@ -50,9 +52,9 @@ const byTopic: Record<string, TextbookNotes> = {
   'blood-coagulation-and-fibrinolysis': bloodCoagulationAndFibrinolysis,
   'cardiovascular-physiology': cardiovascularPhysiology,
   'cardiovascular-system-gross': cardiovascularSystemGross,
-  'central-nervous-system': centralNervousSystem,
+  'central-nervous-system': { ...centralNervousSystemLectures, ...centralNervousSystemMore },
   'collagen-synthesis': collagenSynthesis,
-  'endocrinology': endocrinology,
+  'endocrinology': { ...endocrinologyLectures, ...endocrinologyMore },
   'free-radicals-and-oxygen-toxicity': freeRadicalsAndOxygenToxicity,
   'gastrointestinal-physiology': gastrointestinalPhysiology,
   'gastrointestinal-system-gross': gastrointestinalSystemGross,
