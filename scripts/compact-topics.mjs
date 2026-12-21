@@ -8,6 +8,7 @@ import { writeFileSync } from 'node:fs';
 const TOPICS = [
   { id: 'metabolism-and-temperature', first: 1, module: '@/data/topics/metabolism-and-temperature/content', stem: 'metabolism-and-temperature' },
   { id: 'embryology', first: 8, module: '@/data/topics/embryology/content-more', stem: 'embryology-more' },
+  { id: 'embryology', first: 12, module: '@/data/topics/embryology/content-systems', stem: 'embryology-systems' },
 ];
 
 const { compactLessons } = await import('@/data/topics/compact');

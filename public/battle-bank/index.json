@@ -4,7 +4,7 @@
   {
    "id": "hb2-anatomy",
    "name": "Anatomy",
-   "total": 3584,
+   "total": 3635,
    "topics": [
     {
      "id": "organology",
@@ -97,7 +97,7 @@
     {
      "id": "embryology",
      "title": "Early Embryology",
-     "easy": 206,
+     "easy": 257,
      "medium": 35,
      "hard": 0,
      "unrated": 556

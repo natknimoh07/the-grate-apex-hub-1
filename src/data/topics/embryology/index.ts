@@ -7,12 +7,19 @@ import { contentTopics } from '@/data/content-catalog';
 import { buildTopic } from '@/data/topics/build';
 import { compactLessons } from '@/data/topics/compact';
 import { lessons as moreSpecs } from '@/data/topics/embryology/content-more';
+import { lessons as systemSpecs } from '@/data/topics/embryology/content-systems';
 import { lessons } from '@/data/topics/embryology/lessons';
 import { questions } from '@/data/topics/embryology/questions';
 import { concepts, discrepancies, TOPIC_ID } from '@/data/topics/embryology/sources';
 
 // Lessons 8 onwards are written from the textbooks (content-more.ts), because the lecture deck stops at week 3.
-const more = compactLessons(TOPIC_ID, 8, moreSpecs, [{ sourceId: 'guyton-hall-14e' }]);
+const gametes = compactLessons(TOPIC_ID, 8, moreSpecs, [{ sourceId: 'guyton-hall-14e' }]);
+const systems = compactLessons(TOPIC_ID, 12, systemSpecs, [{ sourceId: 'grays-anatomy-students-4e' }]);
+const more = {
+  concepts: { ...gametes.concepts, ...systems.concepts },
+  lessons: [...gametes.lessons, ...systems.lessons],
+  questions: [...gametes.questions, ...systems.questions],
+};
 
 export const embryology = buildTopic({
   id: TOPIC_ID,

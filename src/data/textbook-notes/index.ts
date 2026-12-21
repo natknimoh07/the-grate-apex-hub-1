@@ -38,6 +38,7 @@ import { notes as cardiovascularSystemMicro } from '@/data/textbook-notes/cardio
 import { notes as respiratorySystemMicro } from '@/data/textbook-notes/respiratory-system-micro';
 import { notes as embryologyLectures } from '@/data/textbook-notes/embryology';
 import { notes as embryologyMore } from '@/data/textbook-notes/embryology-more';
+import { notes as embryologySystems } from '@/data/textbook-notes/embryology-systems';
 import { notes as gastrointestinalSystemMicro } from '@/data/textbook-notes/gastrointestinal-system-micro';
 
 const byTopic: Record<string, TextbookNotes> = {
@@ -68,7 +69,7 @@ const byTopic: Record<string, TextbookNotes> = {
   'urinary-system-gross': urinarySystemGross,
   'cardiovascular-system-micro': cardiovascularSystemMicro,
   'respiratory-system-micro': respiratorySystemMicro,
-  embryology: { ...embryologyLectures, ...embryologyMore },
+  embryology: { ...embryologyLectures, ...embryologyMore, ...embryologySystems },
   'gastrointestinal-system-micro': gastrointestinalSystemMicro,
 };
 

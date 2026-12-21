@@ -36,6 +36,7 @@ import { teaching as respiratoryPhysiology } from '@/data/teaching/respiratory-p
 import { teaching as respiratorySystemMicro } from '@/data/teaching/respiratory-system-micro';
 import { teaching as embryologyLectures } from '@/data/teaching/embryology';
 import { teaching as embryologyMore } from '@/data/teaching/embryology-more';
+import { teaching as embryologySystems } from '@/data/teaching/embryology-systems';
 import { teaching as gastrointestinalSystemMicro } from '@/data/teaching/gastrointestinal-system-micro';
 import { teaching as respiratorySystemGross } from '@/data/teaching/respiratory-system-gross';
 import { teaching as specialSenses } from '@/data/teaching/special-senses';
@@ -71,7 +72,7 @@ const byTopic: Record<string, Teaching> = {
   'respiratory-physiology': respiratoryPhysiology,
   'respiratory-system-gross': respiratorySystemGross,
   'respiratory-system-micro': respiratorySystemMicro,
-  embryology: { ...embryologyLectures, ...embryologyMore },
+  embryology: { ...embryologyLectures, ...embryologyMore, ...embryologySystems },
   'gastrointestinal-system-micro': gastrointestinalSystemMicro,
   'special-senses': specialSenses,
   'metabolism-and-temperature': metabolismAndTemperature,

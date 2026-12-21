@@ -37,6 +37,7 @@ import { textbookPages as cardiovascularSystemMicro } from '@/data/textbook-refs
 import { textbookPages as respiratorySystemMicro } from '@/data/textbook-refs/respiratory-system-micro';
 import { textbookPages as embryologyLectures } from '@/data/textbook-refs/embryology';
 import { textbookPages as embryologyMore } from '@/data/textbook-refs/embryology-more';
+import { textbookPages as embryologySystems } from '@/data/textbook-refs/embryology-systems';
 import { textbookPages as gastrointestinalSystemMicro } from '@/data/textbook-refs/gastrointestinal-system-micro';
 
 const byTopic: Record<string, TextbookPages> = {
@@ -67,7 +68,7 @@ const byTopic: Record<string, TextbookPages> = {
   "urinary-system-gross": urinarySystemGross,
   "cardiovascular-system-micro": cardiovascularSystemMicro,
   "respiratory-system-micro": respiratorySystemMicro,
-  "embryology": { ...embryologyLectures, ...embryologyMore },
+  "embryology": { ...embryologyLectures, ...embryologyMore, ...embryologySystems },
   "gastrointestinal-system-micro": gastrointestinalSystemMicro,
 };
 
