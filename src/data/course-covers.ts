@@ -22,10 +22,11 @@ export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
   'commskills': { src: '/images/course-covers/hb1-commskills-v2.jpg', width: 736, height: 981, alt: 'English vocabulary and grammar books with a handwritten notebook' },
   'medgen': { src: '/images/course-covers/hb1-medgen-v2.jpg', width: 1472, height: 828, alt: 'A glowing blue DNA double helix' },
   'stats': { src: '/images/course-covers/hb1-stats-v2.jpg', width: 1242, height: 1240, alt: 'Handwritten normal distribution curves and a table of areas' },
-  // HB1 Semester 2 (owner, 2026-12-21); Behavioural Science has no picture yet.
+  // HB1 Semester 2 (owner, 2026-12-21).
   'anatomy': { src: '/images/course-covers/hb1-anatomy-v1.jpg', width: 564, height: 1002, alt: 'A collage of old anatomical plates: the torso with its organs, a heart, a brain, an ear and a spine' },
   'physiology': { src: '/images/course-covers/hb1-physiology-v1.jpg', width: 720, height: 1280, alt: 'A glowing transparent human figure half under water, ringed by heart, brain and DNA symbols' },
   'biochemistry': { src: '/images/course-covers/hb1-biochemistry-v1.jpg', width: 736, height: 1053, alt: 'A hand-drawn DNA helix with flowers, flasks, molecules and safety goggles' },
+  'behavioural': { src: '/images/course-covers/hb1-behavioural-v1.jpg', width: 1470, height: 980, alt: 'An illustrated thinking head made of puzzle pieces, holding up the last green piece' },
   'entomology': { src: '/images/course-covers/hb1-entomology-v1.jpg', width: 736, height: 736, alt: 'Trays of pinned beetles and other insect specimens' },
   'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry-v2.jpg', width: 1470, height: 980, alt: 'A laboratory bench with flasks of coloured liquid and shelves of bottles' },
 };
