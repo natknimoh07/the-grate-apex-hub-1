@@ -9,6 +9,9 @@ const TOPICS = [
   { id: 'metabolism-and-temperature', first: 1, module: '@/data/topics/metabolism-and-temperature/content', stem: 'metabolism-and-temperature' },
   { id: 'embryology', first: 8, module: '@/data/topics/embryology/content-more', stem: 'embryology-more' },
   { id: 'embryology', first: 12, module: '@/data/topics/embryology/content-systems', stem: 'embryology-systems' },
+  { id: 'histology', first: 1, module: '@/data/topics/general-histology/content', stem: 'general-histology' },
+  { id: 'general-anatomy', first: 1, module: '@/data/topics/general-anatomy/content', stem: 'general-anatomy' },
+  { id: 'immunology', first: 11, module: '@/data/topics/immunology/content-more', stem: 'immunology-more' },
 ];
 
 const { compactLessons } = await import('@/data/topics/compact');

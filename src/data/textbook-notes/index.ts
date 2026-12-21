@@ -21,7 +21,8 @@ import { notes as gastrointestinalPhysiology } from '@/data/textbook-notes/gastr
 import { notes as gastrointestinalSystemGross } from '@/data/textbook-notes/gastrointestinal-system-gross';
 import { notes as headAndNeck } from '@/data/textbook-notes/head-and-neck';
 import { notes as hormonesEndocrineBiochemistry } from '@/data/textbook-notes/hormones-endocrine-biochemistry';
-import { notes as immunology } from '@/data/textbook-notes/immunology';
+import { notes as immunologyLectures } from '@/data/textbook-notes/immunology';
+import { notes as immunologyMore } from '@/data/textbook-notes/immunology-more';
 import { notes as neuroanatomy } from '@/data/textbook-notes/neuroanatomy';
 import { notes as nucleicAcids } from '@/data/textbook-notes/nucleic-acids';
 import { notes as organology } from '@/data/textbook-notes/organology';
@@ -36,6 +37,8 @@ import { notes as upperLimb } from '@/data/textbook-notes/upper-limb';
 import { notes as urinarySystemGross } from '@/data/textbook-notes/urinary-system-gross';
 import { notes as cardiovascularSystemMicro } from '@/data/textbook-notes/cardiovascular-system-micro';
 import { notes as respiratorySystemMicro } from '@/data/textbook-notes/respiratory-system-micro';
+import { notes as generalAnatomy } from '@/data/textbook-notes/general-anatomy';
+import { notes as generalHistology } from '@/data/textbook-notes/general-histology';
 import { notes as embryologyLectures } from '@/data/textbook-notes/embryology';
 import { notes as embryologyMore } from '@/data/textbook-notes/embryology-more';
 import { notes as embryologySystems } from '@/data/textbook-notes/embryology-systems';
@@ -54,7 +57,7 @@ const byTopic: Record<string, TextbookNotes> = {
   'gastrointestinal-system-gross': gastrointestinalSystemGross,
   'head-and-neck': headAndNeck,
   'hormones-endocrine-biochemistry': hormonesEndocrineBiochemistry,
-  'immunology': immunology,
+  'immunology': { ...immunologyLectures, ...immunologyMore },
   'neuroanatomy': neuroanatomy,
   'nucleic-acids': nucleicAcids,
   organology,
@@ -63,6 +66,8 @@ const byTopic: Record<string, TextbookNotes> = {
   'reproductive-physiology': reproductivePhysiology,
   'respiratory-physiology': respiratoryPhysiology,
   'respiratory-system-gross': respiratorySystemGross,
+  histology: generalHistology,
+  'general-anatomy': generalAnatomy,
   'special-senses': specialSenses,
   'metabolism-and-temperature': metabolismAndTemperature,
   'upper-limb': upperLimb,

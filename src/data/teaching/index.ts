@@ -24,7 +24,8 @@ import { teaching as gastrointestinalSystemGross } from '@/data/teaching/gastroi
 import { teaching as headAndNeck } from '@/data/teaching/head-and-neck';
 import { teaching as hemeMetabolism } from '@/data/teaching/heme-metabolism';
 import { teaching as hormonesEndocrineBiochemistry } from '@/data/teaching/hormones-endocrine-biochemistry';
-import { teaching as immunology } from '@/data/teaching/immunology';
+import { teaching as immunologyLectures } from '@/data/teaching/immunology';
+import { teaching as immunologyMore } from '@/data/teaching/immunology-more';
 import { teaching as inbornErrorsOfMetabolism } from '@/data/teaching/inborn-errors-of-metabolism';
 import { teaching as neuroanatomy } from '@/data/teaching/neuroanatomy';
 import { teaching as nucleicAcids } from '@/data/teaching/nucleic-acids';
@@ -34,6 +35,8 @@ import { teaching as renalPhysiology } from '@/data/teaching/renal-physiology';
 import { teaching as reproductivePhysiology } from '@/data/teaching/reproductive-physiology';
 import { teaching as respiratoryPhysiology } from '@/data/teaching/respiratory-physiology';
 import { teaching as respiratorySystemMicro } from '@/data/teaching/respiratory-system-micro';
+import { teaching as generalAnatomy } from '@/data/teaching/general-anatomy';
+import { teaching as generalHistology } from '@/data/teaching/general-histology';
 import { teaching as embryologyLectures } from '@/data/teaching/embryology';
 import { teaching as embryologyMore } from '@/data/teaching/embryology-more';
 import { teaching as embryologySystems } from '@/data/teaching/embryology-systems';
@@ -61,7 +64,7 @@ const byTopic: Record<string, Teaching> = {
   'head-and-neck': headAndNeck,
   'heme-metabolism': hemeMetabolism,
   'hormones-endocrine-biochemistry': hormonesEndocrineBiochemistry,
-  'immunology': immunology,
+  'immunology': { ...immunologyLectures, ...immunologyMore },
   'inborn-errors-of-metabolism': inbornErrorsOfMetabolism,
   'neuroanatomy': neuroanatomy,
   'nucleic-acids': nucleicAcids,
@@ -74,6 +77,8 @@ const byTopic: Record<string, Teaching> = {
   'respiratory-system-micro': respiratorySystemMicro,
   embryology: { ...embryologyLectures, ...embryologyMore, ...embryologySystems },
   'gastrointestinal-system-micro': gastrointestinalSystemMicro,
+  histology: generalHistology,
+  'general-anatomy': generalAnatomy,
   'special-senses': specialSenses,
   'metabolism-and-temperature': metabolismAndTemperature,
   'upper-limb': upperLimb,

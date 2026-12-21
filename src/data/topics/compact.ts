@@ -60,9 +60,17 @@ export type CLesson = {
 function marked(section: CSection): string[] {
   const text = [...section.teach];
   if (!text.join('\n').includes('==')) {
-    const first = text[0];
-    const stop = first.search(/[.!?](\s|$)/);
-    if (stop > 30) text[0] = `==${first.slice(0, stop + 1)}==${first.slice(stop + 1)}`;
+    // The first sentence of the first paragraph that has at least 30 characters.
+    for (let i = 0; i < text.length; i += 1) {
+      const sentence = /[^.!?]{30,}?[.!?](?=\s|$)/.exec(text[i]);
+      if (sentence) {
+        const lead = sentence[0].length - sentence[0].trimStart().length;
+        const start = sentence.index + lead;
+        const end = sentence.index + sentence[0].length;
+        text[i] = `${text[i].slice(0, start)}==${text[i].slice(start, end)}==${text[i].slice(end)}`;
+        break;
+      }
+    }
   }
   if (!text.join('\n').includes('**')) {
     for (const [term] of section.terms ?? []) {
@@ -70,6 +78,15 @@ function marked(section: CSection): string[] {
       for (let i = 0; i < text.length; i += 1) {
         if (re.test(text[i])) { text[i] = text[i].replace(re, '**$1**'); break; }
       }
+    }
+  }
+  if (!text.join('\n').includes('**')) {
+    // No term was found in the text: bold the longest word of the section title that the text uses.
+    const words = section.title.split(/[^A-Za-zÀ-ÿ’-]+/).filter((w) => w.length >= 6).sort((x, y) => y.length - x.length);
+    for (const word of words) {
+      const re = new RegExp(`(?<![*=\\w])(${word})(?![*\\w])`, 'i');
+      const at = text.findIndex((t) => re.test(t));
+      if (at >= 0) { text[at] = text[at].replace(re, '**$1**'); break; }
     }
   }
   return text;

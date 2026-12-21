@@ -2,12 +2,21 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+<<<<<<< HEAD
       "id": "2026-12-21-hb1-sem2-covers",
       "date": "2026-12-21",
       "title": "New pictures on HB1 second-semester cards",
       "points": [
         "Anatomy, Physiology, Biochemistry and Entomology now have a cover picture on Study and on their course page.",
         "Behavioural Science keeps a coloured card until its picture is added."
+=======
+      "id": "2026-12-21-hb2-new-lessons",
+      "date": "2026-12-21",
+      "title": "New HB2 lessons from past-paper topics",
+      "points": [
+        "New topics: General Histology, General Anatomy and Metabolism and Body Temperature.",
+        "Embryology adds gametes, placental hormones, IVF, heart, gut and urogenital development.",
+        "Immunology adds hypersensitivity and allergy."
       ]
     },
     {
@@ -32,7 +41,8 @@
       "date": "2026-12-20",
       "title": "New pictures on the HB1 course cards",
       "points": [
-        "All eight HB1 first-semester courses now have a cover picture on Study and on their course page."
+        "Seven HB1 first-semester courses now have a cover picture on Study and on their course page.",
+        "Algebra keeps a coloured card until its picture is added."
       ]
     },
     {

@@ -20,7 +20,8 @@ import { textbookPages as gastrointestinalPhysiology } from '@/data/textbook-ref
 import { textbookPages as gastrointestinalSystemGross } from '@/data/textbook-refs/gastrointestinal-system-gross';
 import { textbookPages as headAndNeck } from '@/data/textbook-refs/head-and-neck';
 import { textbookPages as hormonesEndocrineBiochemistry } from '@/data/textbook-refs/hormones-endocrine-biochemistry';
-import { textbookPages as immunology } from '@/data/textbook-refs/immunology';
+import { textbookPages as immunologyLectures } from '@/data/textbook-refs/immunology';
+import { textbookPages as immunologyMore } from '@/data/textbook-refs/immunology-more';
 import { textbookPages as neuroanatomy } from '@/data/textbook-refs/neuroanatomy';
 import { textbookPages as nucleicAcids } from '@/data/textbook-refs/nucleic-acids';
 import { textbookPages as organology } from '@/data/textbook-refs/organology';
@@ -35,6 +36,8 @@ import { textbookPages as upperLimb } from '@/data/textbook-refs/upper-limb';
 import { textbookPages as urinarySystemGross } from '@/data/textbook-refs/urinary-system-gross';
 import { textbookPages as cardiovascularSystemMicro } from '@/data/textbook-refs/cardiovascular-system-micro';
 import { textbookPages as respiratorySystemMicro } from '@/data/textbook-refs/respiratory-system-micro';
+import { textbookPages as generalAnatomy } from '@/data/textbook-refs/general-anatomy';
+import { textbookPages as generalHistology } from '@/data/textbook-refs/general-histology';
 import { textbookPages as embryologyLectures } from '@/data/textbook-refs/embryology';
 import { textbookPages as embryologyMore } from '@/data/textbook-refs/embryology-more';
 import { textbookPages as embryologySystems } from '@/data/textbook-refs/embryology-systems';
@@ -53,7 +56,7 @@ const byTopic: Record<string, TextbookPages> = {
   "gastrointestinal-system-gross": gastrointestinalSystemGross,
   "head-and-neck": headAndNeck,
   "hormones-endocrine-biochemistry": hormonesEndocrineBiochemistry,
-  "immunology": immunology,
+  "immunology": { ...immunologyLectures, ...immunologyMore },
   "neuroanatomy": neuroanatomy,
   "nucleic-acids": nucleicAcids,
   organology,
@@ -62,6 +65,8 @@ const byTopic: Record<string, TextbookPages> = {
   "reproductive-physiology": reproductivePhysiology,
   "respiratory-physiology": respiratoryPhysiology,
   "respiratory-system-gross": respiratorySystemGross,
+  "histology": generalHistology,
+  "general-anatomy": generalAnatomy,
   "special-senses": specialSenses,
   "metabolism-and-temperature": metabolismAndTemperature,
   "upper-limb": upperLimb,

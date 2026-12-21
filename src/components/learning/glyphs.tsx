@@ -93,6 +93,8 @@ const TOPIC_PICTURES: readonly [RegExp, string][] = [
   // Organology: how organs are built, taught from microscope slides of organ walls.
   [/organology/i, '🔬'],
   [/metabolism|temperature/i, '🌡️'],
+  [/histolog/i, '🔬'],
+  [/general anatomy/i, '🦴'],
   [/cardio|heart/i, '🫀'],
   [/respirat|lung|thora/i, '🫁'],
   [/gastro|digest|abdom|\bgi\b/i, '🍽️'],

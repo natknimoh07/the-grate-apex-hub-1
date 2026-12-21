@@ -4,7 +4,7 @@
   {
    "id": "hb2-anatomy",
    "name": "Anatomy",
-   "total": 3635,
+   "total": 3789,
    "topics": [
     {
      "id": "organology",
@@ -13,6 +13,14 @@
      "medium": 3,
      "hard": 0,
      "unrated": 20
+    },
+    {
+     "id": "general-anatomy",
+     "title": "General Anatomy",
+     "easy": 63,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 299
     },
     {
      "id": "cardiovascular-system-gross",
@@ -71,6 +79,14 @@
      "unrated": 0
     },
     {
+     "id": "histology",
+     "title": "General Histology",
+     "easy": 91,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 530
+    },
+    {
      "id": "cardiovascular-system-micro",
      "title": "Cardiovascular System (Micro)",
      "easy": 94,
@@ -101,22 +117,6 @@
      "medium": 35,
      "hard": 0,
      "unrated": 556
-    },
-    {
-     "id": "general-anatomy",
-     "title": "General Anatomy: Bones, Joints and Body Systems",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 299
-    },
-    {
-     "id": "histology",
-     "title": "Histology: Tissues and Other Organs",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 530
     }
    ]
   },
@@ -218,7 +218,7 @@
   {
    "id": "hb2-biochemistry",
    "name": "Biochemistry",
-   "total": 8307,
+   "total": 8321,
    "topics": [
     {
      "id": "fatty-acid-biosynthesis",
@@ -311,7 +311,7 @@
     {
      "id": "immunology",
      "title": "Immunology",
-     "easy": 773,
+     "easy": 787,
      "medium": 0,
      "hard": 0,
      "unrated": 114
