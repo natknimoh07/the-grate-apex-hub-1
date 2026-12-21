@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-21-connect-league-scroll",
+      "date": "2026-12-21",
+      "title": "Connect: scrolling league and tidier page",
+      "points": [
+        "The league list now shows everyone in your league, and scrolls so you can see below the top 30.",
+        "Your learning this week now sits just under the league."
+      ]
+    },
+    {
       "id": "2026-12-21-hb1-lookalike-notes",
       "date": "2026-12-21",
       "title": "Notes on the look-alike micrograph pairs",

@@ -1,6 +1,6 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { PersonAvatar } from '@/components/social/profile-card';
 import { VerifiedBadge } from '@/components/ui/verified-badge';
@@ -108,8 +108,9 @@ export function LeagueCard() {
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {view?.settling ? <Text style={styles.rules}>{`Last week's results are being finalised for everyone (by 10:00 at the latest). You will then move to the league your place earned. This week started on Monday at 00:00: your ${(view.thisWeekXp ?? 0).toLocaleString()} XP since then counts for this week.`}</Text> : null}
       <Text style={styles.rules}>Top 20% move up a league, the bottom 20% move down. Earn XP this week to climb.</Text>
-      <View style={styles.list}>
-        {rows.slice(0, 30).map((row, index) => {
+      {/* Everyone in the league, in a list that scrolls by itself so a big league never makes the card endless. */}
+      <ScrollView style={styles.listScroll} contentContainerStyle={styles.list} nestedScrollEnabled showsVerticalScrollIndicator>
+        {rows.map((row, index) => {
           const position = index + 1;
           const zone = outcomeFor(position, size, row.weeklyXp);
           return (
@@ -129,7 +130,7 @@ export function LeagueCard() {
             </Interactive>
           );
         })}
-      </View>
+      </ScrollView>
     </Card>
   );
 }
@@ -147,6 +148,7 @@ function createStyles(colors: ThemeColors) {
     prevText: { fontSize: 13, lineHeight: 19, color: colors.text },
     rules: { fontSize: 12.5, color: colors.textTertiary },
     error: { fontSize: 13, color: colors.error },
+    listScroll: { maxHeight: 480 },
     list: { gap: 4 },
     row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 12 },
     rowMe: { backgroundColor: colors.primarySubtle },

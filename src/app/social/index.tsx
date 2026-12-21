@@ -25,11 +25,6 @@ import { type FriendActivity, personName, useSocial } from '@/data/social';
 import { myXpInWeek, weekKey } from '@/data/leagues';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
-// The voice tutor remains the only Connect feature still in development.
-const comingSoon: { id: string; icon: IconName; title: string; description: string }[] = [
-  { id: 'tutor', icon: 'sparkle', title: 'AI tutor and GrAte Apex Hub voice', description: 'Open the voice study preview from Study. Lecture-file grounding is still in development.' },
-];
-
 // Shortcuts under Messages: evenly spaced tiles (they wrap on phones).
 const QUICK_ACTIONS: { label: string; detail: string; icon: IconName; href: string }[] = [
   { label: 'Study groups', detail: 'Join or start a group and discuss topics together.', icon: 'social', href: '/social/groups' },
@@ -124,23 +119,6 @@ export default function SocialScreen() {
     </Card>
   );
 
-  const soon = (
-    <Card style={styles.card} tone="outline">
-      <Text style={styles.cardTitle}>Coming next</Text>
-      {comingSoon.map((item) => (
-        <View key={item.id} style={styles.soonRow}>
-          <View style={styles.soonIcon}>
-            <Icon name={item.icon} size={18} color={colors.primaryText} />
-          </View>
-          <View style={styles.flex}>
-            <Text style={styles.soonTitle}>{item.title}</Text>
-            <Text style={styles.note}>{item.description}</Text>
-          </View>
-        </View>
-      ))}
-    </Card>
-  );
-
   return (
     <Screen width="content">
       <BackLink fallback={'/' as never} />
@@ -165,6 +143,7 @@ export default function SocialScreen() {
           <View style={styles.column}>
             {circle}
             <LeagueCard />
+            <LearningWeekCard />
             <BattlesCard />
             <StudyGamesCard />
           </View>
@@ -173,8 +152,6 @@ export default function SocialScreen() {
           <View style={styles.column}>
             {activityCard}
             <WeeklyChallengeCard />
-            <LearningWeekCard />
-            {soon}
           </View>
         }
       />
@@ -218,13 +195,10 @@ function createStyles(colors: ThemeColors) {
     zone: { height: '100%', borderRadius: 4 },
     circleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 14 },
     circleText: { fontSize: 14, fontWeight: '700', color: colors.text },
-    soonRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
     quickActions: { marginTop: 16, marginBottom: 18 },
     quickTile: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 },
     quickIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle },
     quickTitle: { ...Type.headline, color: colors.text },
-    soonIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: colors.primarySubtle, alignItems: 'center', justifyContent: 'center' },
-    soonTitle: { fontSize: 14, fontWeight: '800', color: colors.text },
     board: { gap: 8 },
     activityList: { gap: 10 },
     activityRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
