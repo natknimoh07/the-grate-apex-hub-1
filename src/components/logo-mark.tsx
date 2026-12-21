@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Image, Platform, Pressable, StyleSheet, View } from 'react-native';
 
+import { SantaHat, HAT_BOX } from '@/components/santa-hat';
+import { santaHatOn } from '@/data/seasonal-logo';
 import { useTheme } from '@/hooks/use-theme';
 
 // The GRATEAPEX mark (G, A, cap, gold swoosh and star) from the logo.
@@ -8,7 +10,9 @@ import { useTheme } from '@/hooks/use-theme';
 // It lights up (gold glow) while pointed at on web, or pressed on phones.
 
 // Size of the cut-out images (assets/images/grateapex-mark-*.png).
-const ASPECT_RATIO = 617 / 495;
+const MARK_W = 617;
+const MARK_H = 495;
+const ASPECT_RATIO = MARK_W / MARK_H;
 
 type LogoMarkProps = {
   height?: number;
@@ -17,6 +21,8 @@ type LogoMarkProps = {
 export function LogoMark({ height = 32 }: LogoMarkProps) {
   const colors = useTheme();
   const [lit, setLit] = useState(false);
+  // The Santa hat is only worn from 21 Dec 2026 to 3 Jan 2027 (data/seasonal-logo.ts).
+  const hat = santaHatOn();
 
   const displayHeight = height * 1.2;
   const size = { width: displayHeight * ASPECT_RATIO, height: displayHeight };
@@ -42,6 +48,24 @@ export function LogoMark({ height = 32 }: LogoMarkProps) {
           style={[styles.layer, size]}
           resizeMode="contain"
         />
+        {hat ? (
+          <View
+            pointerEvents="none"
+            style={[
+              styles.layer,
+              {
+                top: (HAT_BOX.y / MARK_H) * size.height,
+                width: (HAT_BOX.width / MARK_W) * size.width,
+                height: (HAT_BOX.height / MARK_H) * size.height,
+              },
+            ]}
+          >
+            <SantaHat
+              width={(HAT_BOX.width / MARK_W) * size.width}
+              height={(HAT_BOX.height / MARK_H) * size.height}
+            />
+          </View>
+        ) : null}
       </View>
     </Pressable>
   );
