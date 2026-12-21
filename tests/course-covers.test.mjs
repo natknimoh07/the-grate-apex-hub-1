@@ -33,6 +33,6 @@ test('every cover belongs to a real course and has a real picture of the stated 
   }
 });
 
-test('the HB2 courses and all eight HB1 Semester 1 courses each have a cover', () => {
-  for (const id of ['hb2-anatomy', 'hb2-physiology', 'hb2-biochemistry', 'algebra', 'bmc', 'biolchem', 'cellstruct', 'compapp', 'commskills', 'medgen', 'stats']) assert.ok(COURSE_COVERS[id], `${id} has no cover`);
+test('the HB2 courses, all eight HB1 Semester 1 courses and four HB1 Semester 2 courses each have a cover', () => {
+  for (const id of ['hb2-anatomy', 'hb2-physiology', 'hb2-biochemistry', 'anatomy', 'physiology', 'biochemistry', 'entomology', 'algebra', 'bmc', 'biolchem', 'cellstruct', 'compapp', 'commskills', 'medgen', 'stats']) assert.ok(COURSE_COVERS[id], `${id} has no cover`);
 });
