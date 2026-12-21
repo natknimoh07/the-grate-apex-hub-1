@@ -1,3 +1,5 @@
+**HB2 Physiology past-question batch 11** (2026-12-20): the 2026 Cardiovascular topic test (25) and Digestive mid-semester paper (39), `scripts/import-hb2-physiology-past-questions-11.mjs`. Sets `s7`/`s8` (past) and `p1`/`p2` (predicted papers, the same questions with the same ids, so topic and lesson practice ask each once). CVS 1-20 were already in `s3` and are reused; `e7fe3a` gained an “A, C and D” option.
+
 **HB2 Physiology past-question batch 5** (2026-12-09): 56 readable Digestive and Renal questions from the April 2024 continuous assessment were added to hb2-physiology.json, sorted to GI, renal and respiratory topics, and linked to lesson practice and the battle bank. One repeated vitamin question was omitted, and three malformed questions were left out. Questions with faulty options carry a Note on this question: explanation.\n\n# GRATEAPEX — Codex Project Instructions
 
 ## Project overview

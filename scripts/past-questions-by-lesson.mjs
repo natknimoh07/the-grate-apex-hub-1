@@ -25,6 +25,17 @@ const MIN_PER_LESSON = 5; // a lesson with fewer is topped up with its topic's b
 // so the word matcher cannot always choose the correct lesson. Keep the explicit assignments
 // here so regenerating the lesson practice map preserves their intended lesson destinations.
 const LESSON_OVERRIDES = {
+  'hb2-physiology': {
+    '17cecc': 'cardiovascular-physiology-3',
+    'd751a4': 'cardiovascular-physiology-5',
+    'bd1192': 'central-nervous-system-9',
+    '2c41ad': 'gastrointestinal-physiology-7',
+    'c16606': 'gastrointestinal-physiology-5',
+    'c61b0b': 'gastrointestinal-physiology-5',
+    'c2c33b': 'gastrointestinal-physiology-2',
+    '250179': 'gastrointestinal-physiology-1',
+    'bbe2e3': 'gastrointestinal-physiology-3',
+  },
   'hb2-biochemistry': {
     '85eb45': 'inborn-errors-of-metabolism-1',
     'd0fd17': 'amino-acid-metabolism-1',

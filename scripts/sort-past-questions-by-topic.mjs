@@ -109,6 +109,9 @@ const DECISIVE = {
 const OVERRIDES = {
   'hb2-biochemistry': {},
   'hb2-physiology': {
+    // 2026 papers: the anal sphincter, defecation and myenteric questions and vitamin C absorption are GI; the CSF ones are CNS.
+    '143bb1': 'gastrointestinal-physiology', '1e9f00': 'gastrointestinal-physiology', '06d5f0': 'gastrointestinal-physiology', bbe2e3: 'gastrointestinal-physiology',
+    bd1192: 'central-nervous-system', e7cbee: 'central-nervous-system',
     b33a47: 'endocrinology', '3af051': 'endocrinology', '6de97c': 'endocrinology', '13fa1e': 'endocrinology',
     '1a0c77': 'reproductive-physiology', '44e7a2': 'reproductive-physiology', '0824c7': 'reproductive-physiology', '0c36da': 'reproductive-physiology', '22e107': 'reproductive-physiology', fb6896: 'reproductive-physiology', '26acfa': 'reproductive-physiology', f6c59c: 'reproductive-physiology',
     '8ade28': 'respiratory-physiology', '2dac95': 'respiratory-physiology', '6049fb': 'respiratory-physiology',

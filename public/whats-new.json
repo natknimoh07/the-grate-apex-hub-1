@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-20-hb2-physiology-2026-papers",
+      "date": "2026-12-20",
+      "title": "New HB2 Physiology past and predicted papers",
+      "points": [
+        "The 2026 CVS topic test (25) and GIT mid-semester (39), answered and explained.",
+        "Sit them in Apex High Yield as past papers or predicted papers.",
+        "They are also in topic practice and lesson practice."
+      ]
+    },
+    {
       "id": "2026-12-20-connect-circle-xp",
       "date": "2026-12-20",
       "title": "Study circle shows real weekly XP",
