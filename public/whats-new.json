@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-21-hb1-micrograph-notes",
+      "date": "2026-12-21",
+      "title": "Notes on every anatomy micrograph",
+      "points": [
+        "Each micrograph page now has how to identify it, what to look out for and anatomical notes.",
+        "Tap Reveal on a picture to read them after you have made your guess."
+      ]
+    },
+    {
       "id": "2026-12-20-hb1-course-covers",
       "date": "2026-12-20",
       "title": "New pictures on the HB1 course cards",

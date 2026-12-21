@@ -106,6 +106,8 @@ export const SHARED_ABBREVIATIONS: Meanings = {
   EGF: 'epidermal growth factor',
   IGF: 'insulin-like growth factor',
   FSH: 'follicle-stimulating hormone',
+  ACTH: 'adrenocorticotrophic hormone',
+  TSH: 'thyroid-stimulating hormone',
   LH: 'luteinising hormone',
   GnRH: 'gonadotrophin-releasing hormone',
   LHRH: 'luteinising hormone-releasing hormone',

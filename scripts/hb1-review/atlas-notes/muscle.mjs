@@ -1,0 +1,153 @@
+// Atlas notes for "Muscle Atlas" (anatomy-06a): see atlas-notes/epithelium-simple.mjs for the format.
+export const concepts = {
+  muscleTypes: {
+    f: ['<b>Skeletal:</b> long, cylindrical, unbranched fibres with cross-striations and many peripheral nuclei.', '<b>Cardiac:</b> branched, striated cells with one or two central nuclei and intercalated discs.', '<b>Smooth:</b> spindle cells with one central cigar-shaped nucleus and no striations.'],
+    l: ['The position of the nucleus is the quickest clue: edge (skeletal), centre (cardiac and smooth).', 'Striations: yes in skeletal and cardiac, no in smooth muscle.'],
+    a: ['Skeletal muscle is voluntary; cardiac and smooth muscle are involuntary.', 'Satellite cells allow limited repair in skeletal muscle; cardiac muscle cannot regenerate; smooth muscle can divide.'],
+  },
+  skeletalFibre: {
+    f: ['<b>Long, unbranched, cylindrical fibres</b> running parallel with clear <b>cross-striations</b> (A and I bands).', '<b>Many flattened nuclei at the edge</b> of each fibre, just under the sarcolemma.', 'Thin endomysium between fibres with capillaries.'],
+    l: ['The nuclei are at the edge, not in the centre: this separates skeletal from cardiac muscle.', 'Striations are best seen in longitudinal section; in cross-section the fibres look like pink polygons with dots.', 'Fibres may look wavy if the muscle was contracted.'],
+    a: ['A skeletal muscle fibre is a syncytium formed by fusion of myoblasts; it is 10 to 100 µm across and may be many centimetres long.', 'Satellite cells under the basal lamina repair damaged fibres.', 'Fibres are voluntary and run to a tendon.'],
+  },
+  skeletalDraw: {
+    f: ['The drawing runs from tendon and muscle to <b>fascicles, fibres and myofibrils</b> with the sarcomere’s bands.', 'A satellite cell lies under the basal lamina.'],
+    l: ['Follow the levels in order: muscle, fascicle, fibre, myofibril, sarcomere.'],
+    a: ['Each level has its own sheath: epimysium, perimysium, endomysium.'],
+  },
+  sheaths: {
+    f: ['<b>Epimysium</b> wraps the whole muscle; <b>perimysium</b> wraps each fascicle; <b>endomysium</b> wraps each fibre.', 'The sheaths merge with the tendon.'],
+    l: ['The prefixes tell the size: epi (on top of the whole), peri (around a bundle), endo (inside, around each fibre).'],
+    a: ['Vessels and nerves travel in the perimysium and reach each fibre through the endomysium.', 'Deep fascia lies outside the epimysium.'],
+  },
+  skeletalBasic: {
+    f: ['Deep <b>fascia</b> covers the muscle, then epimysium, fascicles in perimysium and fibres in endomysium.', 'The tendon is continuous with the periosteum.'],
+    l: ['Do not confuse fascia (outside the muscle) with epimysium (the muscle’s own sheath).'],
+    a: ['The tendon transmits force to the bone through Sharpey’s fibres.'],
+  },
+  cardiac: {
+    f: ['<b>Branching striated cells</b> forming a network.', '<b>One (sometimes two) central, oval nuclei</b> in each cell, often with a pale halo around the nucleus.', '<b>Intercalated discs</b>: dark, step-like lines across the fibre at the cell ends.'],
+    l: ['Intercalated discs are the key; they are easy to miss in H&E unless you look for dark lines across the fibres.', 'Branching is only obvious in longitudinal section.', 'Do not mistake the pale perinuclear halo for a vacuole: it holds glycogen and mitochondria.'],
+    a: ['Cardiac muscle makes up the myocardium and contracts rhythmically without nervous input (autorhythmicity).', 'Discs have desmosomes and fascia adherens (strength) and gap junctions (electrical coupling).', 'Cardiac cells use many mitochondria (about 40% of the volume) and cannot go without oxygen; a blocked artery kills cells (infarct) and a scar forms.'],
+  },
+  cardiacDraw: {
+    f: ['Short, branched cells with central nuclei, <b>intercalated discs</b>, many mitochondria and capillaries between them.'],
+    l: ['Discs are at the ends of cells, not on the sides.'],
+    a: ['Cardiac fibres are joined into a functional syncytium so the whole heart chamber contracts as one unit.'],
+  },
+  cardiacTwo: {
+    f: ['<b>Longitudinal (left):</b> branching fibres with central nuclei. <b>Cross-section (right):</b> round profiles with central nuclei and a clear space round some nuclei.'],
+    l: ['A cross-section shows only some cells with a nucleus: the cut misses the nucleus in others.', 'Compare the size: cardiac fibres (about 15 µm) are thinner than skeletal fibres (about 50 µm).'],
+    a: ['The pale halo in cross-section is the perinuclear zone of glycogen and organelles.'],
+  },
+  intercalated: {
+    f: ['<b>Intercalated discs</b> are dark, step-like lines across the cell.', 'Transverse parts have <b>fascia adherens and desmosomes</b>; longitudinal parts have <b>gap junctions</b>.'],
+    l: ['The disc has a stair shape: transverse steps and longitudinal risers.'],
+    a: ['Gap junctions let ions pass so that the action potential spreads from cell to cell.', 'Desmosomes keep the cells together during contraction.'],
+  },
+  smooth: {
+    f: ['<b>Spindle-shaped cells</b> with <b>one central, cigar-shaped nucleus</b> and no striations.', 'Cells are packed in sheets and overlap, with thin tips next to thick middles of neighbours.', 'Cytoplasm is smooth, uniformly pink.'],
+    l: ['Cut across, the cells look like round profiles of different sizes and only some show a nucleus.', 'In a contracted cell the nucleus looks wavy or corkscrew-shaped.', 'Do not mistake smooth muscle for dense regular connective tissue: the nuclei are fatter and the cytoplasm is pinker.'],
+    a: ['Smooth muscle is found in the walls of hollow organs and vessels; it is controlled by the autonomic nervous system and hormones.', 'It contracts slowly but can stay contracted for long (latch state).', 'It can divide and make collagen; in pregnancy the uterine muscle both grows (hypertrophy) and divides.'],
+  },
+  smoothLong: {
+    f: ['Overlapping spindle cells with <b>elongated, cigar-shaped central nuclei</b>.', 'No striations anywhere along the cells.'],
+    l: ['Wavy nuclei suggest the cells are contracted.', 'Only the centre of a cell has a nucleus: where the section cuts the tapered end there is none.'],
+    a: ['Filaments are anchored by dense bodies, not Z discs.'],
+  },
+  fibreParts: {
+    f: ['The <b>sarcolemma</b> (cell membrane), <b>sarcoplasm</b> and <b>myofibrils</b>; a satellite cell sits on the surface.'],
+    l: ['The sarcolemma and the basal lamina together are often called the muscle fibre’s coat.'],
+    a: ['Sarcoplasm = cytoplasm; sarcoplasmic reticulum = smooth endoplasmic reticulum that stores calcium.'],
+  },
+  triad: {
+    f: ['A <b>T tubule</b> (infolding of the sarcolemma) lies between two <b>terminal cisternae</b> of the sarcoplasmic reticulum: this forms the <b>triad</b>.', 'Mitochondria and thick and thin filaments lie between the triads.'],
+    l: ['In skeletal muscle the triads sit at the junction of A and I bands; in cardiac muscle they sit at the Z line and are called diads.'],
+    a: ['The action potential spreads down the T tubule and opens calcium release channels in the sarcoplasmic reticulum, which starts contraction.'],
+  },
+  sarcomere: {
+    f: ['A <b>sarcomere</b> runs from <b>Z disc to Z disc</b> with the <b>M line</b> in the middle.', 'The <b>A band</b> is dark (thick filaments); the <b>I band</b> is light (thin filaments only); the <b>H zone</b> is the middle of the A band with only thick filaments.'],
+    l: ['In contraction the I band and H zone shorten and the A band stays the same.', 'Remember: A is for Anisotropic (dark), I for Isotropic (light).'],
+    a: ['The sarcomere is the unit of contraction; about 2.5 µm long at rest.', 'Actin (thin) is anchored at the Z disc; myosin (thick) is anchored at the M line and by titin.', 'Sliding filament model: the myosin heads pull the actin towards the M line.'],
+  },
+  sarcomereProteins: {
+    f: ['Labels: I band, A band, H zone, M line and Z lines with <b>actin, myosin, titin, desmin, nebulin, C protein</b> and M creatine kinase.', '<b>Titin</b> anchors myosin to the Z line; <b>nebulin</b> runs along actin; <b>desmin</b> links Z lines of neighbouring myofibrils.'],
+    l: ['Match each protein with its job: titin (spring and anchor), nebulin (length of actin), desmin (links myofibrils), alpha-actinin (Z line).'],
+    a: ['Mutations in titin and dystrophin cause muscle disease (dystrophin deficiency causes Duchenne muscular dystrophy).'],
+  },
+  fibreToSarcomere: {
+    f: ['The drawing goes from fibre to myofibril to sarcomere, contracted and relaxed.', 'During contraction the I band and H zone shorten while the A band stays the same.'],
+    l: ['Compare the relaxed and contracted sarcomere: only the I band and H zone change.'],
+    a: ['Contraction needs calcium (from the sarcoplasmic reticulum) and ATP.'],
+  },
+  skeletalCross: {
+    f: ['<b>Fascicles of polygonal fibres</b> with <b>peripheral nuclei</b>; <b>perimysium</b> lies between fascicles.', 'Fibres are round to polygonal and about the same size; each has dots (myofibrils) in its pink cytoplasm.'],
+    l: ['In cross-section the fibres do not show striations.', 'Do not confuse cross-cut skeletal muscle with cross-cut smooth muscle: skeletal fibres are larger and have the nucleus at the edge.'],
+    a: ['Fibres of the same motor unit are scattered, not grouped; disease often groups them (fibre type grouping).'],
+  },
+  tongueDraw: {
+    f: ['A core of <b>skeletal muscle</b> covered by stratified squamous epithelium.'],
+    l: ['The tongue muscle fibres run in several directions, so you see long, cross and oblique profiles together.'],
+    a: ['The tongue has intrinsic muscles (inside) and extrinsic muscles (from outside); all are skeletal.'],
+  },
+  threePlanes: {
+    f: ['Skeletal muscle fibres cut <b>lengthways</b> (striated ribbons), <b>across</b> (round or polygonal profiles) and <b>obliquely</b> in the same field.'],
+    l: ['Check the three planes: the same fibres look different in each plane.'],
+    a: ['This happens in the tongue, where bundles run at right angles to each other.'],
+  },
+  smoothDraw: {
+    f: ['<b>Spindle cells</b> with central cigar-shaped nuclei in long section; <b>round profiles</b> of different sizes in cross-section.'],
+    l: ['Only the thick middle of a cell shows a nucleus in a cross-cut; the rest are anucleate profiles.'],
+    a: ['Smooth muscle cells are 20 to 500 µm long (the uterus in pregnancy is the longest).'],
+  },
+  skeletalVsCardiac: {
+    f: ['<b>Skeletal:</b> long parallel fibres, peripheral nuclei, no branching or discs.', '<b>Cardiac:</b> branching fibres, central nuclei and intercalated discs.'],
+    l: ['Nucleus position and discs separate them; both are striated.'],
+    a: ['Skeletal muscle is multinucleate; cardiac muscle cells are single cells joined end to end.'],
+  },
+  smoothGut: {
+    f: ['<b>Glands above</b> and a <b>thick layer of smooth muscle below</b>.', 'The muscle has two layers (circular and longitudinal) cut in different planes.'],
+    l: ['The inner layer is circular and the outer layer is longitudinal: one looks like cross-sections and the other like long sections.'],
+    a: ['The muscularis externa makes peristalsis; the myenteric plexus lies between its two layers.'],
+  },
+  cardiacLowCheck: {
+    f: ['<b>Branching fibres</b> in a dense network with central nuclei.'],
+    l: ['Look for intercalated discs to be sure.', 'This identification is uncertain on its page.'],
+    a: ['Cardiac fibres are packed with capillaries, so a lot of pale spaces between fibres are vessels.'],
+  },
+};
+
+export const pages = {
+  'x-ct132': 'muscleTypes',
+  'x-ct134': 'skeletalDraw',
+  'x-ct135': 'skeletalFibre',
+  'x-ct137': 'sheaths',
+  'x-ct138': 'skeletalBasic',
+  'x-ct150': 'cardiac',
+  'x-ct151': 'cardiacDraw',
+  'x-ct153': 'cardiacTwo',
+  'x-ct154': 'intercalated',
+  'x-ct159': 'smooth',
+  'x-ct161': 'smoothLong',
+  'x-ct162': 'fibreParts',
+  'x-ct163': 'triad',
+  'x-ct163-2': 'triad',
+  'x-ct166': 'sarcomere',
+  'x-ct166-2': 'sarcomere',
+  'x-ct170': 'fibreToSarcomere',
+  'x-mu039': 'sarcomere',
+  'x-mu039-2': 'sarcomereProteins',
+  'x-p4-703': 'skeletalFibre',
+  'x-p4-702': 'cardiacDraw',
+  'x-p4-706': 'cardiacDraw',
+  'x-p4-701': 'cardiac',
+  'x-p4-88': 'cardiacLowCheck',
+  'x-p4-86': 'skeletalCross',
+  'x-p4-704': 'tongueDraw',
+  'x-p4-705': 'threePlanes',
+  'x-p4-707': 'smoothDraw',
+  'x-p4-M67A': 'smoothDraw',
+  'x-p4-M67B': 'smoothDraw',
+  'x-p4-M68': 'skeletalVsCardiac',
+  'x-p4-8': 'smoothGut',
+};
