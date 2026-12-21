@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 
 import { ScrollViewStyleReset } from 'expo-router/html';
 
+import { SANTA_HAT_FROM, SANTA_HAT_UNTIL } from '../data/seasonal-logo';
+
 // Cloudflare Web Analytics site token (from Cloudflare → Web Analytics → Manage site).
 const CLOUDFLARE_ANALYTICS_TOKEN = '22253656d6494b80b7316cd83abdadad';
 
@@ -44,6 +46,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
         <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icons/grateapex-192-v2.png" />
         <link rel="apple-touch-icon" href="/icons/grateapex-192-v2.png" />
+        <script dangerouslySetInnerHTML={{ __html: christmasIcon }} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="GrAte Apex Hub" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -172,6 +175,19 @@ function TitleSync() {
 // to update. (A "Repair the app" button was removed, owner 2026-11-04: learners are not the
 // developers, and a slow connection is not something to repair.)
 // The app calls window.__grateapexBooted() once it runs (app/_layout.tsx).
+// The Christmas tab and home-screen icon (owner, 2026-12-21): the same Santa hat as the logo, only on
+// the dates in data/seasonal-logo.ts, checked here in the browser so it ends by itself.
+const christmasIcon = `
+(function () {
+  var d = new Date();
+  var p = function (n) { return (n < 10 ? "0" : "") + n; };
+  var day = d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  if (day < "${SANTA_HAT_FROM}" || day > "${SANTA_HAT_UNTIL}") return;
+  var links = document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]');
+  for (var i = 0; i < links.length; i++) links[i].setAttribute("href", "/icons/grateapex-192-xmas.png");
+})();
+`;
+
 const bootWatch = `
 (function () {
   var started = false;
