@@ -31,4 +31,7 @@ export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
   'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry-v2.jpg', width: 1470, height: 980, alt: 'A laboratory bench with flasks of coloured liquid and shelves of bottles' },
 };
 
+/** The picture on the "Anatomy drills" button of the HB2 Anatomy course page: the old woodcut figure that was the course card before 2026-12-20 (owner's request, 2026-12-21). */
+export const ANATOMY_DRILLS_COVER: CourseCover = { src: '/images/course-covers/anatomy-drills-v1.jpg', width: 464, height: 720, alt: 'Old woodcut of a standing figure with the blood vessels drawn on the body' };
+
 export const courseCover = (courseId: string | null | undefined): CourseCover | null => (courseId ? COURSE_COVERS[courseId] ?? null : null);

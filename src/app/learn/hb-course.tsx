@@ -24,7 +24,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { ErrorScreen, LoadingState } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
-import { courseCover } from '@/data/course-covers';
+import { ANATOMY_DRILLS_COVER, courseCover } from '@/data/course-covers';
 import { legacyCourse, loadCourseSets, loadLegacyLessons, loadLegacySectionProgress, type LegacyLessonMeta, plainText } from '@/data/legacy-study';
 import { useProgress } from '@/data/progress';
 import { findLesson } from '@/data/curriculum';
@@ -183,7 +183,7 @@ export default function LegacyCourseScreen() {
           HB2 gross anatomy topics, so only the HB2 Anatomy course shows them. */}
       {course.id === 'hb2-anatomy' && lessons.length ? (
         <PressableCard onPress={() => router.push(routes.anatomyDrills())} accessibilityRole="button" accessibilityLabel="Anatomy drills. Stack the layers, work out what an injury hits, and learn why each part sits where it does." style={styles.drillCard}>
-          <View style={styles.drillIcon}><Icon name="anatomy" size={22} color={colors.accentText} /></View>
+          <CourseCoverImage cover={ANATOMY_DRILLS_COVER} style={styles.drillPicture} />
           <View style={styles.flex}>
             <Text style={styles.drillTitle}>Anatomy drills</Text>
             <Text style={styles.summary}>Stack the layers, work out what an injury hits, and learn why each part sits where it does.</Text>
@@ -412,7 +412,8 @@ function createStyles(colors: ThemeColors) {
     reviewText: { flex: 1, minWidth: 220, gap: 4 },
     reviewTitle: { ...Type.headline, color: colors.text },
     drillCard: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 16, marginTop: 16 },
-    drillIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accentSubtle },
+    // The woodcut figure, shown whole (aspect ratio of the file: 464 x 720).
+    drillPicture: { width: 62, height: 96, borderRadius: 10 },
     drillTitle: { ...Type.headline, color: colors.text },
     path: { gap: 0 },
     pathRow: { flexDirection: 'row', gap: 14 },

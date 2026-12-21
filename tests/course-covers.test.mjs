@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 
-import { COURSE_COVERS } from '../src/data/course-covers.ts';
+import { ANATOMY_DRILLS_COVER, COURSE_COVERS } from '../src/data/course-covers.ts';
 import { HB2_COURSES } from '../src/data/hb2-study.ts';
 import { LEGACY_COURSES } from '../src/data/legacy-study.ts';
 
@@ -22,8 +22,8 @@ function jpegSize(buffer) {
 
 test('every cover belongs to a real course and has a real picture of the stated size', () => {
   const ids = new Set([...HB2_COURSES, ...LEGACY_COURSES].map((course) => course.id));
-  for (const [id, cover] of Object.entries(COURSE_COVERS)) {
-    assert.ok(ids.has(id), `${id} is not a course`);
+  for (const [id, cover] of [...Object.entries(COURSE_COVERS), ['anatomy-drills', ANATOMY_DRILLS_COVER]]) {
+    if (id !== 'anatomy-drills') assert.ok(ids.has(id), `${id} is not a course`);
     const file = new URL(`../public${cover.src}`, import.meta.url);
     assert.ok(fs.existsSync(file), `${cover.src} is missing`);
     const bytes = fs.readFileSync(file);
