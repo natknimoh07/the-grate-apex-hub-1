@@ -325,6 +325,25 @@ export const lessonsA: CLesson[] = [
         ],
       },
       {
+        title: 'Teeth, dentine and enamel',
+        kind: 'structure',
+        facts: [
+          'Enamel is made by ameloblasts, which are lost when the tooth erupts; dentine is made by odontoblasts, which survive.',
+          'Odontoblasts keep making dentine throughout life, so dentine is replaceable.',
+          'The pulp holds the vessels and nerves of the tooth.',
+        ],
+        teach: [
+          'A tooth is built of three hard tissues around a soft pulp. Enamel, the hardest tissue of the body, is made of calcium hydroxyapatite crystals laid down by ameloblasts, epithelial cells that are lost when the tooth erupts, so enamel cannot be replaced once it is worn or damaged. Dentine forms the bulk of the tooth and is like bone, but without osteocytes: the odontoblasts that make it lie at the edge of the pulp and send long processes into canals in the dentine.',
+          'Because the odontoblasts stay alive, dentine can be replaced throughout the life of the tooth: new odontoblasts differentiate from pulp cells when the old ones are lost, and the cells go on laying down secondary dentine slowly and make tertiary dentine in response to injury. The pulp in the centre is loose connective tissue with blood vessels and nerves, which enter through the apical foramen; the cementum covers the root and is attached to the bone by the periodontal ligament.',
+        ],
+        terms: [['Odontoblast', 'The cell that makes dentine and lines the pulp cavity.'], ['Ameloblast', 'The enamel-forming cell, lost at eruption.']],
+        questions: [
+          ['Dentine can be replaced throughout the life of the tooth because', 'New odontoblasts differentiate from pulp cells', ['Ameloblasts keep making it after eruption', 'Osteoblasts migrate into it from the jaw', 'Enamel turns into dentine with time'], 'The odontoblasts remain alive.'],
+          ['Enamel is made by', 'Ameloblasts', ['Odontoblasts', 'Cementoblasts', 'Osteoblasts'], 'They are lost at eruption.'],
+          ['The soft tissue in the centre of a tooth is the', 'Pulp', ['Cementum', 'Periodontal ligament', 'Enamel organ'], 'With vessels and nerves.'],
+        ],
+      },
+      {
         title: 'Ossification and bone growth',
         kind: 'pathway',
         facts: [

@@ -19,7 +19,8 @@ export const notes: TextbookNotes = {
   "general-anatomy-4": {
     "0": "Gray’s Anatomy for Students describes the pelvic girdle and the differences between the male and female pelvis, with measurements of the pelvic inlet and outlet which are important in childbirth.",
     "1": "Gray’s Anatomy for Students describes the bones of the lower limb, with the femoral neck and the trochanters, the patella as a sesamoid bone in the quadriceps tendon, and the malleoli of the tibia and fibula that form the ankle mortise, together with the clinical points on fractures of the femoral neck and the ankle.",
-    "2": "Gray’s Anatomy for Students describes the bones of the foot, grouped as tarsals, metatarsals and phalanges, and the arches of the foot, and compares them with the bones of the hand, which helps to see the foot as a weight-bearing version of the hand."
+    "2": "Gray’s Anatomy for Students describes the bones of the pectoral girdle and arm in its upper limb chapter, with the clavicle as the strut that holds the shoulder away from the chest and the scapula as a mobile base for the arm, and points out that the axillary nerve winds round the surgical neck, so that its fracture can injure the nerve.",
+    "3": "Gray’s Anatomy for Students describes the bones of the foot, grouped as tarsals, metatarsals and phalanges, and the arches of the foot, and compares them with the bones of the hand, which helps to see the foot as a weight-bearing version of the hand."
   },
   "general-anatomy-5": {
     "0": "Gray’s Anatomy for Students classifies joints into fibrous, cartilaginous and synovial types and gives examples of each, and describes the sutures as fibrous joints that fuse in later life, which helps to relate the structure of a joint to the amount of movement it allows.",

@@ -105,6 +105,14 @@ export const textbookPages: TextbookPages = {
       [
         "grays-anatomy-students-4e",
         [
+          13
+        ]
+      ]
+    ],
+    "3": [
+      [
+        "grays-anatomy-students-4e",
+        [
           615,
           621
         ]

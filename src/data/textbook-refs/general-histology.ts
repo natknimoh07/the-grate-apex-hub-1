@@ -82,7 +82,7 @@ export const textbookPages: TextbookPages = {
         ]
       ]
     ],
-    "3": [
+    "4": [
       [
         "grays-anatomy-students-4e",
         [

@@ -349,6 +349,28 @@ export const lessons: CLesson[] = [
         ],
       },
       {
+        title: 'The shoulder girdle and the bones of the upper limb',
+        kind: 'structure',
+        facts: [
+          'The clavicle and scapula form the pectoral girdle; the humerus, radius and ulna are the long bones of the arm and forearm.',
+          'The side of a scapula is known from its concave costal surface (facing forward), the spine behind and the glenoid cavity and acromion pointing laterally.',
+          'The surgical neck of the humerus is in contact with the axillary nerve; the carpus has eight bones.',
+        ],
+        teach: [
+          'The pectoral (shoulder) girdle is made of the clavicle in front and the scapula behind. The clavicle is an S-shaped bone that joins the sternum at the sternoclavicular joint, which is the only bony attachment of the upper limb to the axial skeleton. The scapula is a flat triangular bone lying on the back of the chest; it has a spine on its back, which ends laterally in the acromion, a coracoid process and the glenoid cavity, a shallow socket for the head of the humerus. To tell which side a scapula belongs to, hold it with the concave (costal) surface forward, the spine behind, and the glenoid cavity and acromion pointing outwards (laterally); the supraspinous fossa lies above the spine and the infraspinous fossa below it.',
+          'The humerus is the bone of the arm, with a head, an anatomical neck, greater and lesser tubercles, and just below them the surgical neck, a common site of fracture that lies next to the axillary nerve, so a fall onto the shoulder can tear the nerve and break the neck of the humerus together. The radius lies on the thumb side of the forearm and the ulna on the little-finger side; the ulna has the olecranon, which forms the point of the elbow. The wrist, the carpus, has eight bones in two rows: scaphoid, lunate, triquetral and pisiform proximally, and trapezium, trapezoid, capitate and hamate distally. The cuboid is not a carpal but a tarsal bone of the foot, and the ankle is formed by the talus and other tarsal bones, not by the metatarsals.',
+        ],
+        terms: [['Surgical neck', 'The part of the humerus below the tubercles, near the axillary nerve.'], ['Glenoid cavity', 'The socket of the scapula for the head of the humerus.']],
+        pages: [[GR, [13]]],
+        note: 'Gray’s Anatomy for Students describes the bones of the pectoral girdle and arm in its upper limb chapter, with the clavicle as the strut that holds the shoulder away from the chest and the scapula as a mobile base for the arm, and points out that the axillary nerve winds round the surgical neck, so that its fracture can injure the nerve.',
+        questions: [
+          ['All the following are carpal bones EXCEPT the', 'Cuboid', ['Triquetral', 'Scaphoid', 'Capitate'], 'The cuboid is a tarsal bone.'],
+          ['A fracture of the surgical neck of the humerus can injure the', 'Axillary nerve', ['Radial nerve in the spiral groove', 'Ulnar nerve at the elbow', 'Median nerve at the wrist'], 'It winds round the neck.'],
+          ['The only bony attachment of the upper limb to the axial skeleton is at the', 'Sternoclavicular joint', ['Acromioclavicular joint', 'Glenohumeral joint', 'Costovertebral joint'], 'Through the clavicle.'],
+          ['The scapula can be sided by holding it with the', 'Concave costal surface forward and the glenoid cavity pointing laterally', ['Convex surface forward and the spine in front', 'Glenoid cavity pointing medially towards the spine', 'Acromion pointing medially behind the vertebrae'], 'The spine is behind.'],
+        ],
+      },
+      {
         title: 'The carpus, tarsus, thumb and great toe',
         kind: 'comparison',
         facts: [
