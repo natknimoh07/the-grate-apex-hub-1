@@ -288,6 +288,22 @@ export function daysBetween(earlier, later) {
   return n(later) - n(earlier);
 }
 
+/** Quiet hours (local hours, e.g. 22 to 7 wraps past midnight): true when `hour` falls inside them. Equal hours mean none. */
+export function inQuietHours(hour, from, to) {
+  if (!Number.isInteger(from) || !Number.isInteger(to) || from === to) return false;
+  return from < to ? hour >= from && hour < to : hour >= from || hour < to;
+}
+
+/**
+ * The slots kept when a learner asks for at most `max` reminders a day: 4 all, 3 without the weakest 20,
+ * 2 the Daily 10 and the evening one, 1 only the Daily 10. (The evening slot carries the streak warning.)
+ */
+export function slotAllowedByLimit(slot, max) {
+  const n = Number.isInteger(max) && max >= 1 && max <= 4 ? max : 4;
+  const kept = { 1: ['morning'], 2: ['morning', 'evening'], 3: ['morning', 'midday', 'evening'], 4: ['morning', 'midday', 'afternoon', 'evening'] }[n];
+  return kept.includes(slot);
+}
+
 /** Which slot this local hour is, or null. `evening` is 20 unless the learner chose another hour. */
 export function slotAtHour(hour, wantedEvening) {
   const evening = Number.isInteger(wantedEvening) && wantedEvening >= 0 && wantedEvening <= 23 ? wantedEvening : SLOT_HOURS.evening;

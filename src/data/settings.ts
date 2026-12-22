@@ -35,6 +35,16 @@ export type NotificationCategory =
   | 'announcements' | 'socialEngagement' | 'battles' | 'league' | 'weeklySummary';
 export type NotificationPreferences = Record<NotificationCategory, boolean>;
 
+/**
+ * How often and when the daily reminders may arrive (owner, 2026-12-22): quiet hours (local hours; no
+ * reminder is sent in them) and how many reminders a day at most (1 to 4). Saved in the account's
+ * notification preferences, where the reminder server reads them (api/_push-logic.mjs).
+ */
+export type ReminderLimits = { quietFrom: number; quietTo: number; perDay: number };
+export const DEFAULT_REMINDER_LIMITS: ReminderLimits = { quietFrom: 22, quietTo: 7, perDay: 4 };
+const hourOr = (value: unknown, fallback: number) => (Number.isInteger(value) && (value as number) >= 0 && (value as number) <= 23 ? (value as number) : fallback);
+const perDayOr = (value: unknown, fallback: number) => (Number.isInteger(value) && (value as number) >= 1 && (value as number) <= 4 ? (value as number) : fallback);
+
 const defaultNotificationPreferences: NotificationPreferences = {
   friendActivity: true,
   friendRequests: true,
@@ -76,6 +86,7 @@ type SettingsData = {
   /** Show and send read receipts (blue ticks) in messages. */
   readReceipts: boolean;
   answerBounceEnabled: boolean;
+  reminderLimits: ReminderLimits;
   /** Hour of the day (0-23, this device's time) for the streak reminder; null = the default evening window. */
   streakReminderHour: number | null;
   /** The original app's theme (The Originals; Hybrid when its family is 'originals'). */
@@ -110,6 +121,7 @@ const defaultSettings: SettingsData = {
   onlineStatusV2: true,
   readReceipts: true,
   answerBounceEnabled: true,
+  reminderLimits: DEFAULT_REMINDER_LIMITS,
   streakReminderHour: null,
   legacyTheme: 'dark', // the original app's default
   themeFamily: null,
@@ -207,6 +219,7 @@ async function loadSettings() {
       onlineStatusV2: true,
       readReceipts: data?.readReceipts !== false,
       answerBounceEnabled: data?.answerBounceEnabled !== false,
+      reminderLimits: { quietFrom: hourOr(data?.reminderLimits?.quietFrom, 22), quietTo: hourOr(data?.reminderLimits?.quietTo, 7), perDay: perDayOr(data?.reminderLimits?.perDay, 4) },
       streakReminderHour: Number.isInteger(data?.streakReminderHour) && data.streakReminderHour >= 0 && data.streakReminderHour <= 23 ? data.streakReminderHour : null,
       legacyTheme: isLegacyThemeId(data?.legacyTheme) ? data.legacyTheme : defaultSettings.legacyTheme,
       // (Before 2026-10-10 only Hybrid had a family: 'originals' meant legacy.)
@@ -253,6 +266,9 @@ async function saveSettings() {
             notification_preferences: {
               pushEnabled: settings.pushNotificationsEnabled,
               answerBounceEnabled: settings.answerBounceEnabled,
+              quietFrom: settings.reminderLimits.quietFrom,
+              quietTo: settings.reminderLimits.quietTo,
+              maxPerDay: settings.reminderLimits.perDay,
               ...settings.notifications,
             },
             privacy_preferences: {
@@ -379,6 +395,11 @@ export async function syncSettingsFromAccount(userId: string) {
         typeof notifications?.answerBounceEnabled === 'boolean'
           ? notifications.answerBounceEnabled
           : settings.answerBounceEnabled,
+      reminderLimits: {
+        quietFrom: hourOr(notifications?.quietFrom, settings.reminderLimits.quietFrom),
+        quietTo: hourOr(notifications?.quietTo, settings.reminderLimits.quietTo),
+        perDay: perDayOr(notifications?.maxPerDay, settings.reminderLimits.perDay),
+      },
     };
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
     if (typeof data.navigation_auto_hide === 'boolean') {
@@ -498,6 +519,24 @@ export function useAnswerBouncePreference(): boolean {
 export async function setAnswerBouncePreference(enabled: boolean) {
   await ensureSettingsLoaded();
   settings = { ...settings, answerBounceEnabled: enabled };
+  notify();
+  await saveSettings();
+}
+
+export function useReminderLimits(): ReminderLimits {
+  return useSyncExternalStore(subscribe, () => settings.reminderLimits, () => defaultSettings.reminderLimits);
+}
+
+export async function setReminderLimits(change: Partial<ReminderLimits>) {
+  await ensureSettingsLoaded();
+  settings = {
+    ...settings,
+    reminderLimits: {
+      quietFrom: hourOr(change.quietFrom, settings.reminderLimits.quietFrom),
+      quietTo: hourOr(change.quietTo, settings.reminderLimits.quietTo),
+      perDay: perDayOr(change.perDay, settings.reminderLimits.perDay),
+    },
+  };
   notify();
   await saveSettings();
 }

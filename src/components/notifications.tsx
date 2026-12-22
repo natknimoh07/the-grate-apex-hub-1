@@ -19,6 +19,7 @@ import { useNotificationPreferences, usePushNotificationsPreference } from '@/da
 import { markSocialNotificationsRead, readSocialNotificationIds, socialAppNotifications, useSocial } from '@/data/social';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { clearAppBadge, showDeviceNotification } from '@/lib/device-notifications';
+import { apexChime } from '@/lib/feedback';
 import { markAppSeenToday, registerWebPush } from '@/lib/web-push';
 import { useMessageNotifications } from '@/data/message-notifications';
 import { markAccountNotificationsRead, useAccountNotifications } from '@/data/account-notifications';
@@ -199,6 +200,7 @@ export function DeviceNotificationBridge() {
     const away = document.visibilityState !== 'visible';
     const quiet = Date.now() - APP_STARTED < STARTUP_QUIET_MS;
     let changed = false;
+    let chime = false;
     for (const item of items) {
       if (read.has(item.id) || known.has(item.id)) continue;
       known.add(item.id);
@@ -206,11 +208,16 @@ export function DeviceNotificationBridge() {
       if (quiet) continue; // still loading after start-up: not new
       if (away) {
         if (enabled && !SERVER_PUSHED.some((prefix) => item.id.startsWith(prefix))) void showDeviceNotification(item);
-      } else if (item.id.startsWith('msg:') && pathname !== '/social/message') {
-        // On screen: a short toast for new messages (not while already in that chat).
-        queueMicrotask(() => setToast(item));
+      } else {
+        chime = true;
+        if (item.id.startsWith('msg:') && pathname !== '/social/message') {
+          // On screen: a short toast for new messages (not while already in that chat).
+          queueMicrotask(() => setToast(item));
+        }
       }
     }
+    // One GrAte Apex chime for everything new that arrived while the app is open.
+    if (chime) apexChime();
     if (changed) saveSeen(known);
   }, [items, read, enabled, pathname]);
 

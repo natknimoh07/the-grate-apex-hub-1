@@ -7,7 +7,7 @@ import {
   dayNumber, liveStampStreak, nextStampStreak, QUEST_COUNT, QUEST_IDS, questRows, questSetFor, stampDayXp, stampMilestoneXp,
 } from '../src/data/learning/quest-rules.ts';
 import {
-  daysBetween, SLOT_HOURS, slotAtHour, slotHoursToCheck, slotMessage,
+  daysBetween, inQuietHours, SLOT_HOURS, slotAllowedByLimit, slotAtHour, slotHoursToCheck, slotMessage,
 } from '../api/_push-logic.mjs';
 
 const all = () => true;
@@ -153,6 +153,50 @@ describe('Each reminder has its own switch', () => {
     assert.ok(manifest.shortcuts.length <= 4);
     const study = readFileSync(new URL('../src/app/learn/index.tsx', import.meta.url), 'utf8');
     assert.match(study, /param\(params\.open\) !== 'weakest'/);
+  });
+});
+
+describe('Quiet hours, the daily limit and the notification sound', () => {
+  it('quiet hours can wrap past midnight, and equal hours mean none', () => {
+    assert.equal(inQuietHours(23, 22, 7), true);
+    assert.equal(inQuietHours(3, 22, 7), true);
+    assert.equal(inQuietHours(8, 22, 7), false);
+    assert.equal(inQuietHours(7, 22, 7), false);
+    assert.equal(inQuietHours(8, 8, 9), true);
+    assert.equal(inQuietHours(13, 8, 9), false);
+    assert.equal(inQuietHours(8, 5, 5), false);
+    assert.equal(inQuietHours(8, undefined, undefined), false);
+  });
+
+  it('keeps the most useful slots when a learner wants fewer a day', () => {
+    const slots = ['morning', 'midday', 'afternoon', 'evening'];
+    const kept = (max) => slots.filter((slot) => slotAllowedByLimit(slot, max));
+    assert.deepEqual(kept(4), slots);
+    assert.deepEqual(kept(undefined), slots, 'no choice means all four');
+    assert.deepEqual(kept(3), ['morning', 'midday', 'evening']);
+    assert.deepEqual(kept(2), ['morning', 'evening']);
+    assert.deepEqual(kept(1), ['morning']);
+    assert.ok(kept(3).length <= 3 && kept(2).length <= 2 && kept(1).length <= 1);
+  });
+
+  it('is saved in the notification preferences the server reads, and Settings can change it', () => {
+    const settings = readFileSync(new URL('../src/data/settings.ts', import.meta.url), 'utf8');
+    for (const key of ['quietFrom', 'quietTo', 'maxPerDay']) assert.ok(settings.includes(key + ':'), key + ' is saved');
+    const screen = readFileSync(new URL('../src/app/settings.tsx', import.meta.url), 'utf8');
+    assert.match(screen, /Quiet hours/);
+    assert.match(screen, /Reminders a day/);
+    const handler = readFileSync(new URL('../api/reminders.mjs', import.meta.url), 'utf8');
+    assert.match(handler, /inQuietHours\(hour, limits\.quietFrom, limits\.quietTo\)/);
+    assert.match(handler, /slotAllowedByLimit\(slot, limits\.maxPerDay\)/);
+  });
+
+  it('has its own chime in the app and its own buzz outside it', () => {
+    const feedback = readFileSync(new URL('../src/lib/feedback.ts', import.meta.url), 'utf8');
+    assert.match(feedback, /export function apexChime/);
+    const bell = readFileSync(new URL('../src/components/notifications.tsx', import.meta.url), 'utf8');
+    assert.match(bell, /apexChime\(\)/);
+    const worker = readFileSync(new URL('../public/sw.js', import.meta.url), 'utf8');
+    assert.match(worker, /vibrate: APEX_VIBRATION/);
   });
 });
 

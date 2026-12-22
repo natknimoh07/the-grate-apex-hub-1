@@ -130,6 +130,21 @@ export function wrongFeedback() {
 }
 
 /**
+ * GrAte Apex's own notification sound (owner, 2026-12-22): three rising notes with a soft top, easy to
+ * tell from a phone's default ping. Played when a new alert arrives while the app is open (the sound of
+ * an alert that arrives with the app closed belongs to the phone: a web app cannot choose it, so those
+ * carry GrAte Apex's vibration pattern instead, APEX_VIBRATION in public/sw.js).
+ */
+export function apexChime() {
+  play([
+    { from: 659, at: 0, length: 0.1, volume: 0.05, wave: 'sine' },
+    { from: 880, at: 0.1, length: 0.1, volume: 0.05, wave: 'sine' },
+    { from: 1319, at: 0.2, length: 0.3, volume: 0.06, wave: 'triangle' },
+  ]);
+  vibrate([60, 40, 60, 40, 160]);
+}
+
+/**
  * Gets the sound ready while the learner is tapping (browsers only allow sound
  * that a tap started), so the focus timer's alarm can ring later, even in a
  * background tab.

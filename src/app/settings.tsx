@@ -37,6 +37,8 @@ import {
   useAppearancePreference,
   usePushNotificationsPreference,
   useStreakReminderHour,
+  useReminderLimits,
+  setReminderLimits,
   setStreakReminderHour,
   useAnswerBouncePreference,
   useNotificationPreferences,
@@ -123,6 +125,7 @@ export default function SettingsScreen() {
   const privacy = usePrivacyPreferences();
   const pushNotificationsEnabled = usePushNotificationsPreference();
   const streakReminderHour = useStreakReminderHour();
+  const reminderLimits = useReminderLimits();
   const answerBounceEnabled = useAnswerBouncePreference();
   const feedbackPrefs = useFeedbackPrefs();
   const notificationPreferences = useNotificationPreferences();
@@ -483,6 +486,34 @@ export default function SettingsScreen() {
           <Button label="−" variant="secondary" size="sm" onPress={() => void changeStreakHour(((streakReminderHour ?? 18) + 23) % 24)} />
           <Button label="+" variant="secondary" size="sm" onPress={() => void changeStreakHour(((streakReminderHour ?? 17) + 1) % 24)} />
           {streakReminderHour !== null ? <Button label="Default" variant="ghost" size="sm" onPress={() => void changeStreakHour(null)} /> : null}
+        </View>
+        <View style={styles.optionRow}>
+          <View style={styles.flex}>
+            <Text style={styles.optionLabel}>Quiet hours</Text>
+            <Text style={styles.optionDescription}>
+              {reminderLimits.quietFrom === reminderLimits.quietTo ? 'Off: reminders can arrive at any of their times.' : `No reminders from ${formatHour(reminderLimits.quietFrom)} to ${formatHour(reminderLimits.quietTo)}.`}
+            </Text>
+          </View>
+          <Button label="Start −" variant="secondary" size="sm" onPress={() => void setReminderLimits({ quietFrom: (reminderLimits.quietFrom + 23) % 24 })} />
+          <Button label="Start +" variant="secondary" size="sm" onPress={() => void setReminderLimits({ quietFrom: (reminderLimits.quietFrom + 1) % 24 })} />
+        </View>
+        <View style={styles.optionRow}>
+          <View style={styles.flex}>
+            <Text style={styles.optionLabel}>Quiet hours end</Text>
+            <Text style={styles.optionDescription}>The hour from which reminders may arrive again.</Text>
+          </View>
+          <Button label="End −" variant="secondary" size="sm" onPress={() => void setReminderLimits({ quietTo: (reminderLimits.quietTo + 23) % 24 })} />
+          <Button label="End +" variant="secondary" size="sm" onPress={() => void setReminderLimits({ quietTo: (reminderLimits.quietTo + 1) % 24 })} />
+        </View>
+        <View style={styles.optionRow}>
+          <View style={styles.flex}>
+            <Text style={styles.optionLabel}>Reminders a day</Text>
+            <Text style={styles.optionDescription}>
+              {`At most ${reminderLimits.perDay} a day (Daily 10, review, weakest 20, streak or stamp). ${reminderLimits.perDay < 4 ? 'The most useful ones are kept.' : ''}`}
+            </Text>
+          </View>
+          <Button label="−" variant="secondary" size="sm" onPress={() => void setReminderLimits({ perDay: Math.max(1, reminderLimits.perDay - 1) })} />
+          <Button label="+" variant="secondary" size="sm" onPress={() => void setReminderLimits({ perDay: Math.min(4, reminderLimits.perDay + 1) })} />
         </View>
       </SettingsSection>
 

@@ -278,6 +278,7 @@ async function syncBadge() {
 
 // Push from the server (api/push.mjs): new messages while the app is closed or in the background.
 // When the app is open on screen it shows its own toast, so no system alert then.
+const APEX_VIBRATION = [90, 60, 90, 60, 90, 60, 320];
 self.addEventListener('push', (event) => {
   let data = {};
   try { data = event.data ? event.data.json() : {}; } catch { data = { body: event.data ? event.data.text() : '' }; }
@@ -299,6 +300,8 @@ self.addEventListener('push', (event) => {
       icon: '/icons/grateapex-192-v2.png',
       // The small monochrome mark Android shows in the status bar.
       badge: '/icons/badge-flame.png',
+      // GrAte Apex's own buzz (a web app cannot choose the phone's alert sound): short-short-short-long.
+      vibrate: APEX_VIBRATION,
       image: data.image || undefined,
       tag: data.tag || undefined,
       renotify: Boolean(data.tag),

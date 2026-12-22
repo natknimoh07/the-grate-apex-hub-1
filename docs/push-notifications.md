@@ -74,3 +74,8 @@ does not. If it fails, update `api/_push-logic.mjs` to match.
   differ by a few hours around the weekend.
 * Scores and battle results are written by each player's own app (as before), so the push says
   what the stored results say; it does not make them tamper-proof.
+
+## The learner's own limits, and the sound (2026-12-22)
+
+* Settings → Notifications → **Quiet hours** (default 22:00–07:00; equal hours mean none) and **Reminders a day** (1–4, default 4) are saved in the account's notification preferences (`quietFrom`, `quietTo`, `maxPerDay`). The hourly run skips a slot inside the quiet hours (`inQuietHours`) and keeps only the most useful slots for a smaller number (`slotAllowedByLimit`: 3 drops the weakest 20, 2 keeps Daily 10 and the evening one, 1 keeps the Daily 10). Each reminder also has its own switch.
+* **Sound:** a web app cannot choose the phone's alert sound. Alerts that arrive with the app closed carry GrAte Apex's own buzz (`APEX_VIBRATION` in `public/sw.js`); while the app is open a new alert plays GrAte Apex's own chime (`apexChime` in `src/lib/feedback.ts`, follows Settings → Sounds). A real custom sound outside the app, and a home-screen widget, need a new native Android build (the Trusted Web Activity project in `GRATEAPEX-signing\\package\\source`).

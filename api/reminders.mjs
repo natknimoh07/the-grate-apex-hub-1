@@ -35,7 +35,7 @@
 import webpush from 'web-push';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
-import { inReminderHours, isSundayLocal, leagueNudge, leagueWeek, localDay, localWeekStart, mergeDevices, pushAddress, REVIEW_MIN_DUE, reviewDueCount, SLOT_AWAY_DAYS, slotAtHour, slotHoursToCheck, slotMessage, streakAtRisk, weeklySummary } from './_push-logic.mjs';
+import { inQuietHours, inReminderHours, isSundayLocal, leagueNudge, leagueWeek, localDay, localWeekStart, mergeDevices, pushAddress, REVIEW_MIN_DUE, reviewDueCount, SLOT_AWAY_DAYS, slotAllowedByLimit, slotAtHour, slotHoursToCheck, slotMessage, streakAtRisk, weeklySummary } from './_push-logic.mjs';
 
 // The live site: notification pictures must be full addresses.
 const SITE = 'https://grateapex.vercel.app';
@@ -409,7 +409,11 @@ async function slotsJob(token, now, { via, force, dry, noSend }) {
     if (noSend) continue;
     const { key, hour } = localDay(now, tz);
     const slot = slotAtHour(hour, typeof devices[0].hour === 'number' ? devices[0].hour : undefined);
-    if (slot) pending.push({ item, user, tz, today: key, slot });
+    if (!slot) continue;
+    // The learner's own limits (Settings → Notifications): quiet hours and reminders a day.
+    const limits = user?.preferences?.notification_preferences ?? {};
+    if (inQuietHours(hour, limits.quietFrom, limits.quietTo) || !slotAllowedByLimit(slot, limits.maxPerDay)) continue;
+    pending.push({ item, user, tz, today: key, slot });
   }
   // Review counts are read only for those in the midday slot.
   const midday = pending.filter((entry) => entry.slot === 'midday');
