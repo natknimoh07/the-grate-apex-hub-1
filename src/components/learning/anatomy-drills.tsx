@@ -7,12 +7,14 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AiQuestionButton } from '@/components/learning/ai-study';
+import { CourseCoverImage } from '@/components/learning/course-cover';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { lessonToText } from '@/data/ai-study';
+import { ANATOMY_DRILLS_COVER } from '@/data/course-covers';
 import type { TopicDrills, WhyCard } from '@/data/anatomy-drills';
 import { findLesson } from '@/data/curriculum';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -63,9 +65,8 @@ function LaunchRow({ icon, title, detail, count, onPress, compact }: { icon: Ico
       accessibilityLabel={`${title}: ${count}`}
       style={({ hovered }) => [styles.launch, hovered && styles.launchHover]}
     >
-      <View style={styles.launchIcon}>
-        <Icon name={icon} size={18} color={colors.primaryText} />
-      </View>
+      {/* The woodcut anatomy figure on every drill button (owner, 2026-12-22), shown whole. */}
+      <CourseCoverImage cover={ANATOMY_DRILLS_COVER} style={styles.launchPicture} />
       <View style={styles.flex}>
         <Text style={styles.launchTitle}>{title}</Text>
         {!compact ? <Text style={styles.muted}>{detail}</Text> : null}
@@ -150,7 +151,8 @@ function createStyles(colors: ThemeColors) {
     launchersCompact: { gap: 4 },
     launch: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     launchHover: { borderColor: colors.primaryBorder },
-    launchIcon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceMuted },
+    // The woodcut figure on each drill button, shown whole (aspect ratio of the file: 464 x 720).
+    launchPicture: { width: 38, height: 59, borderRadius: 8 },
     launchTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
     count: { fontSize: 13, fontWeight: '700', color: colors.textSecondary },
     muted: { fontSize: 12.5, lineHeight: 18, color: colors.textSecondary },
