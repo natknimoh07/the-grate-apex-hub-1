@@ -1,6 +1,7 @@
 import { type Href, router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
+import { CourseCoverImage } from '@/components/learning/course-cover';
 import { BackLink } from '@/components/learning/nav-bits';
 import { Button } from '@/components/ui/button';
 import { CardGrid } from '@/components/ui/card-grid';
@@ -29,6 +30,8 @@ function GameCard({ game, index }: { game: StudyGame; index: number }) {
   const multiplayer = game.tags.some((tag) => /multiplayer/i.test(tag));
   return (
     <Card style={styles.card}>
+      {/* The game's picture, shown whole, above its coloured title block (owner, 2026-12-22). */}
+      <CourseCoverImage cover={game.cover} style={styles.picture} />
       <View style={[styles.cover, { backgroundColor: game.loadingColor }]}>
         <View style={styles.coverTop}>
           <Text style={[styles.genre, { color: game.accent }]}>{game.genre.toUpperCase()}</Text>
@@ -138,7 +141,8 @@ function createStyles(colors: ThemeColors) {
     grid: { marginTop: 20 },
 
     card: { flexGrow: 1, padding: 0, overflow: 'hidden' },
-    cover: { minHeight: 176, padding: 18, justifyContent: 'space-between', gap: 18 },
+    picture: { width: '100%', aspectRatio: 1, maxHeight: 340 },
+    cover: { minHeight: 150, padding: 18, justifyContent: 'space-between', gap: 18 },
     coverTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 },
     genre: { ...Type.overline },
     number: { ...Type.display, ...Type.numeral, fontSize: 40, lineHeight: 42, color: ON_COVER_FAINT },

@@ -2,6 +2,8 @@
 // public/game-builds/<id>/. Add a game here and it appears on the Games page
 // (/games, opened from the Games button in Explore and Connect).
 
+import type { CourseCover } from '@/data/course-covers';
+
 export type StudyGame = {
   id: string;
   title: string;
@@ -20,6 +22,8 @@ export type StudyGame = {
   genre: string;
   /** Games page: the cover's highlight colour (readable on loadingColor). */
   accent: string;
+  /** Games page: the picture at the top of the game's card, shown whole (public/images/games/). */
+  cover: CourseCover;
   /** Games page: "Play this when…", for the quick guide under the games. */
   bestFor: string;
   /** Games page: three short "how it works" steps. */
@@ -39,6 +43,7 @@ export const STUDY_GAMES: readonly StudyGame[] = [
     loadingColor: '#14101e',
     connectText: 'Race your classmates to unscramble medical terms in a live room, or play solo.',
     genre: 'Word game',
+    cover: { src: '/images/games/med-term-scramble-v1.jpg', width: 736, height: 981, alt: 'A Scrabble board full of words beside a score sheet' },
     accent: '#FDC00A',
     bestFor: 'You want to drill medical terminology, alone or against classmates.',
     steps: ['Read the clinical clue', 'Unscramble the term before time runs out', 'Keep your streak going or race friends live'],
@@ -54,6 +59,7 @@ export const STUDY_GAMES: readonly StudyGame[] = [
     tags: ['6 shifts', '3D ward', 'Nursing skills', 'Single player'],
     loadingColor: '#1144C3',
     genre: 'Ward simulation',
+    cover: { src: '/images/games/golden-hour-v1.jpg', width: 735, height: 490, alt: 'Nurses hurrying a patient bed down a hospital corridor' },
     accent: '#FFD95C',
     bestFor: 'You want to practise bedside clinical and nursing skills in order.',
     steps: ['Learn the skill', 'Drill it against the clock', 'Prove it at the bedside on a night shift'],
@@ -69,6 +75,7 @@ export const STUDY_GAMES: readonly StudyGame[] = [
     tags: ['70 pathways', '634 steps', 'Learn mode', 'Single player'],
     loadingColor: '#0d1215',
     genre: 'Puzzle',
+    cover: { src: '/images/games/pathway-lab-v1.jpg', width: 736, height: 735, alt: 'Handwritten notes on pyruvate oxidation, oxidative phosphorylation and carbohydrate metabolism' },
     accent: '#5FCB7E',
     bestFor: 'You are learning a pathway and want to know every enzyme and step.',
     steps: ['Learn a pathway step by step', 'Drag the missing enzymes and molecules into place', 'Earn stars and replay the steps you miss'],
