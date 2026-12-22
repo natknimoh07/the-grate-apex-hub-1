@@ -5332,7 +5332,7 @@
         },
         {
           "id": "d4b10d",
-          "q": "New approaches to therapy of sickle cell disease include: Activation of HbF synthesis using hydroxyurea, 5-azacytidine, decytabine",
+          "q": "New approaches to therapy of sickle cell disease include: Activation of HbF synthesis using hydroxyurea, 5-azacytidine, decitabine",
           "o": [
             "True",
             "False"
@@ -6208,7 +6208,7 @@
         },
         {
           "id": "0370f3",
-          "q": "The oxygen dissociation curves for myoglobin and haemoglobin show that: The P₅₀ of haemoglobin is 26 torrs",
+          "q": "The oxygen dissociation curves for myoglobin and haemoglobin show that: The P₅₀ of haemoglobin is 26 torr",
           "o": [
             "True",
             "False"
@@ -6220,7 +6220,7 @@
         },
         {
           "id": "a39598",
-          "q": "The oxygen dissociation curves for myoglobin and haemoglobin show that: The P₅₀ of myoglobin is 16 torrs",
+          "q": "The oxygen dissociation curves for myoglobin and haemoglobin show that: The P₅₀ of myoglobin is 16 torr",
           "o": [
             "True",
             "False"
@@ -7225,7 +7225,7 @@
         },
         {
           "id": "bafb03",
-          "q": "The following is true about cAMP: cAMP acts both intracellularly and extracelluarly to activate and deactivate protein kinases",
+          "q": "The following is true about cAMP: cAMP acts both intracellularly and extracellularly to activate and deactivate protein kinases",
           "o": [
             "True",
             "False"
@@ -15076,12 +15076,12 @@
       "questions": [
         {
           "id": "05ec2d",
-          "q": "Determine the enzyme that is competitively inhibited by statin drugs A. HMGCoA Reductase B. AMP activated kinase C. AMPK kinase D. HMGCoA Reductase phosphatase E. PKA",
+          "q": "Determine the enzyme that is competitively inhibited by statin drugs A. HMG-CoA Reductase B. AMP activated kinase C. AMPK kinase D. HMG-CoA Reductase phosphatase E. PKA",
           "o": [
-            "HMGCoA Reductase",
+            "HMG-CoA Reductase",
             "AMP activated kinase",
             "AMPK kinase",
-            "HMGCoA Reductase phosphatase",
+            "HMG-CoA Reductase phosphatase",
             "PKA"
           ],
           "a": 0,
@@ -15091,12 +15091,12 @@
         },
         {
           "id": "307385",
-          "q": "Which of these enzymes deactivate HMGCoA Reductase A. HMGCoA Reductase B. AMP activated kinase C. AMPK kinase D. HMGCoA Reductase phosphatase E. PKA",
+          "q": "Which of these enzymes deactivate HMG-CoA Reductase A. HMG-CoA Reductase B. AMP activated kinase C. AMPK kinase D. HMG-CoA Reductase phosphatase E. PKA",
           "o": [
-            "HMGCoA Reductase",
+            "HMG-CoA Reductase",
             "AMP activated kinase",
             "AMPK kinase",
-            "HMGCoA Reductase phosphatase",
+            "HMG-CoA Reductase phosphatase",
             "PKA"
           ],
           "a": 1,
@@ -15106,12 +15106,12 @@
         },
         {
           "id": "4407ac",
-          "q": "Which enzyme activates AMP activated kinase A. HMGCoA Reductase B. AMP activated kinase C. AMPK kinase D. HMGCoA Reductase phosphatase E. PKA",
+          "q": "Which enzyme activates AMP activated kinase A. HMG-CoA Reductase B. AMP activated kinase C. AMPK kinase D. HMG-CoA Reductase phosphatase E. PKA",
           "o": [
-            "HMGCoA Reductase",
+            "HMG-CoA Reductase",
             "AMP activated kinase",
             "AMPK kinase",
-            "HMGCoA Reductase phosphatase",
+            "HMG-CoA Reductase phosphatase",
             "PKA"
           ],
           "a": 2,
@@ -15121,12 +15121,12 @@
         },
         {
           "id": "3aa226",
-          "q": "If PPI-1a deactivated HMGCoA Reductase, by what enzyme is PPI-1 activated A. HMGCoA Reductase B. AMP activated kinase C. AMPK kinase D. HMGCoA Reductase phosphatase E. PKA",
+          "q": "If PPI-1a deactivated HMG-CoA Reductase, by what enzyme is PPI-1 activated A. HMG-CoA Reductase B. AMP activated kinase C. AMPK kinase D. HMG-CoA Reductase phosphatase E. PKA",
           "o": [
-            "HMGCoA Reductase",
+            "HMG-CoA Reductase",
             "AMP activated kinase",
             "AMPK kinase",
-            "HMGCoA Reductase phosphatase",
+            "HMG-CoA Reductase phosphatase",
             "PKA"
           ],
           "a": 4,
@@ -15136,12 +15136,12 @@
         },
         {
           "id": "7acea9",
-          "q": "cAMP indirectly deactivates HMGCoA Reductase, through which protein is this effect mediated A. HMGCoA Reductase B. AMP activated kinase C. AMPK kinase D. HMGCoA Reductase phosphatase E. PKA",
+          "q": "cAMP indirectly deactivates HMG-CoA Reductase, through which protein is this effect mediated A. HMG-CoA Reductase B. AMP activated kinase C. AMPK kinase D. HMG-CoA Reductase phosphatase E. PKA",
           "o": [
-            "HMGCoA Reductase",
+            "HMG-CoA Reductase",
             "AMP activated kinase",
             "AMPK kinase",
-            "HMGCoA Reductase phosphatase",
+            "HMG-CoA Reductase phosphatase",
             "PKA"
           ],
           "a": 3,
@@ -15151,12 +15151,12 @@
         },
         {
           "id": "3dfd08",
-          "q": "Determine which of these clinical presentations may indicate hypercholesterolaemia A. Plasma cholesterol level higher than 7.0mmol/l B. Low bile salts and acids C. Unable to absorb dietary fat D. HMGCoA Reductase is deficient E. Patient may not suffer from heart attack",
+          "q": "Determine which of these clinical presentations may indicate hypercholesterolaemia A. Plasma cholesterol level higher than 7.0mmol/l B. Low bile salts and acids C. Unable to absorb dietary fat D. HMG-CoA Reductase is deficient E. Patient may not suffer from heart attack",
           "o": [
             "Plasma cholesterol level higher than 7.0mmol/l",
             "Low bile salts and acids",
             "Unable to absorb dietary fat",
-            "HMGCoA Reductase is deficient",
+            "HMG-CoA Reductase is deficient",
             "Patient may not suffer from heart attack"
           ],
           "a": 0,
@@ -15166,12 +15166,12 @@
         },
         {
           "id": "02156e",
-          "q": "Low emulsification may lead to one of these clinical presentations A. Plasma cholesterol level higher than 7.0mmol/l B. Low bile salts and acids C. Unable to absorb dietary fat D. HMGCoA Reductase is deficient E. Patient may not suffer from heart attack",
+          "q": "Low emulsification may lead to one of these clinical presentations A. Plasma cholesterol level higher than 7.0mmol/l B. Low bile salts and acids C. Unable to absorb dietary fat D. HMG-CoA Reductase is deficient E. Patient may not suffer from heart attack",
           "o": [
             "Plasma cholesterol level higher than 7.0mmol/l",
             "Low bile salts and acids",
             "Unable to absorb dietary fat",
-            "HMGCoA Reductase is deficient",
+            "HMG-CoA Reductase is deficient",
             "Patient may not suffer from heart attack"
           ],
           "a": 2,
@@ -15181,12 +15181,12 @@
         },
         {
           "id": "a374f1",
-          "q": "Besides congenital enzyme deficiency which of these conditions could result in hypocholesterolaemia A. Plasma cholesterol level higher than 7.0mmol/l B. Low bile salts and acids C. Unable to absorb dietary fat D. HMGCoA Reductase is deficient E. Patient may not suffer from heart attack",
+          "q": "Besides congenital enzyme deficiency which of these conditions could result in hypocholesterolaemia A. Plasma cholesterol level higher than 7.0mmol/l B. Low bile salts and acids C. Unable to absorb dietary fat D. HMG-CoA Reductase is deficient E. Patient may not suffer from heart attack",
           "o": [
             "Plasma cholesterol level higher than 7.0mmol/l",
             "Low bile salts and acids",
             "Unable to absorb dietary fat",
-            "HMGCoA Reductase is deficient",
+            "HMG-CoA Reductase is deficient",
             "Patient may not suffer from heart attack"
           ],
           "a": 2,
@@ -15466,10 +15466,10 @@
         },
         {
           "id": "214744",
-          "q": "Which of the following is likely to be associated with lipid peroxidation? A. Intermittent generation of OH* can combine with O2 to give only alkoxyl radicals B. Hydroxyl radicals during lipid peroxidation can generate peroxyl moities to give rise to alkoxyl radicals C. Free radicals reactions during lipid peroxidation can combine with nearby saturated fatty acids D. Hydroxyl radicals during lipid peroxidation can combine with O2 to give peroxyl radicals capable of abstracting H* and forming peroxides E. Alkoxyl radicals can fragment by β-scission to release superoxides",
+          "q": "Which of the following is likely to be associated with lipid peroxidation? A. Intermittent generation of OH* can combine with O2 to give only alkoxyl radicals B. Hydroxyl radicals during lipid peroxidation can generate peroxyl moieties to give rise to alkoxyl radicals C. Free radicals reactions during lipid peroxidation can combine with nearby saturated fatty acids D. Hydroxyl radicals during lipid peroxidation can combine with O2 to give peroxyl radicals capable of abstracting H* and forming peroxides E. Alkoxyl radicals can fragment by β-scission to release superoxides",
           "o": [
             "Intermittent generation of OH* can combine with O2 to give only alkoxyl radicals",
-            "Hydroxyl radicals during lipid peroxidation can generate peroxyl moities to give rise",
+            "Hydroxyl radicals during lipid peroxidation can generate peroxyl moieties to give rise",
             "Free radicals reactions during lipid peroxidation can combine with nearby saturated",
             "Hydroxyl radicals during lipid peroxidation can combine with O2 to give peroxyl",
             "Alkoxyl radicals can fragment by β-scission to release superoxides"

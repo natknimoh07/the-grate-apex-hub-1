@@ -4,7 +4,7 @@
   {
    "id": "hb2-anatomy",
    "name": "Anatomy",
-   "total": 3808,
+   "total": 3807,
    "topics": [
     {
      "id": "organology",
@@ -84,7 +84,7 @@
      "easy": 101,
      "medium": 0,
      "hard": 0,
-     "unrated": 530
+     "unrated": 529
     },
     {
      "id": "cardiovascular-system-micro",
@@ -1696,7 +1696,7 @@
   {
    "id": "medgen",
    "name": "Basic Medical Genetics",
-   "total": 5370,
+   "total": 5366,
    "topics": [
     {
      "id": "22q11.2",
@@ -1856,7 +1856,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 537
+     "unrated": 536
     },
     {
      "id": "Cells",
@@ -2136,7 +2136,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 378
+     "unrated": 377
     },
     {
      "id": "Gene structure",
@@ -2640,7 +2640,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 484
+     "unrated": 482
     },
     {
      "id": "Sex-linkage",
@@ -10975,7 +10975,7 @@
   {
    "id": "anatomy",
    "name": "Anatomy",
-   "total": 2638,
+   "total": 2634,
    "topics": [
     {
      "id": "A Brief History of Anatomy",
@@ -11623,7 +11623,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 12
+     "unrated": 11
     },
     {
      "id": "External Genitalia",
@@ -12567,7 +12567,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 13
+     "unrated": 12
     },
     {
      "id": "Spermatogenesis",
@@ -12783,7 +12783,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 8
+     "unrated": 7
     },
     {
      "id": "Umbilical cord",
@@ -12863,7 +12863,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 14
+     "unrated": 13
     },
     {
      "id": "Vagina",
