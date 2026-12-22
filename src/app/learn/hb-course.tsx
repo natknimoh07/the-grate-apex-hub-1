@@ -183,12 +183,21 @@ export default function LegacyCourseScreen() {
           HB2 gross anatomy topics, so only the HB2 Anatomy course shows them. */}
       {course.id === 'hb2-anatomy' && lessons.length ? (
         <PressableCard onPress={() => router.push(routes.anatomyDrills())} accessibilityRole="button" accessibilityLabel="Anatomy drills. Stack the layers, work out what an injury hits, and learn why each part sits where it does." style={styles.drillCard}>
-          <CourseCoverImage cover={ANATOMY_DRILLS_COVER} style={styles.drillPicture} />
-          <View style={styles.flex}>
+          {/* The woodcut figure, big and whole, down the left side of the card (owner, 2026-12-22). */}
+          <CourseCoverImage cover={ANATOMY_DRILLS_COVER} style={[styles.drillPicture, { width: wideHeader ? 190 : 118 }]} />
+          <View style={styles.drillBody}>
             <Text style={styles.drillTitle}>Anatomy drills</Text>
             <Text style={styles.summary}>Stack the layers, work out what an injury hits, and learn why each part sits where it does.</Text>
+            <View style={styles.drillPills}>
+              <Pill label="Stack the layers" tone="primary" />
+              <Pill label="What gets hit?" tone="primary" />
+              <Pill label="Why is it there?" tone="primary" />
+            </View>
+            <View style={styles.drillOpen}>
+              <Text style={styles.drillOpenText}>Open the drills</Text>
+              <Icon name="arrowRight" size={16} color={colors.primaryText} />
+            </View>
           </View>
-          <Icon name="chevronRight" size={20} color={colors.textSecondary} />
         </PressableCard>
       ) : null}
 
@@ -411,9 +420,14 @@ function createStyles(colors: ThemeColors) {
     reviewCard: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: 16, marginTop: 16 },
     reviewText: { flex: 1, minWidth: 220, gap: 4 },
     reviewTitle: { ...Type.headline, color: colors.text },
-    drillCard: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 16, marginTop: 16 },
+    // The Anatomy drills card: the woodcut figure fills the left side, the text sits on the right.
+    drillCard: { flexDirection: 'row', alignItems: 'stretch', gap: 0, padding: 0, overflow: 'hidden', marginTop: 16 },
     // The woodcut figure, shown whole (aspect ratio of the file: 464 x 720).
-    drillPicture: { width: 62, height: 96, borderRadius: 10 },
+    drillPicture: { alignSelf: 'stretch', minHeight: 230 },
+    drillBody: { flex: 1, minWidth: 0, padding: 18, gap: 10, justifyContent: 'center' },
+    drillPills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+    drillOpen: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 2 },
+    drillOpenText: { fontSize: 13.5, fontWeight: '700', color: colors.primaryText },
     drillTitle: { ...Type.headline, color: colors.text },
     path: { gap: 0 },
     pathRow: { flexDirection: 'row', gap: 14 },
