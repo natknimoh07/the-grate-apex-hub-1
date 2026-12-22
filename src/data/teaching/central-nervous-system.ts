@@ -30,7 +30,7 @@ export const teaching: Teaching = {
     ],
     5: [
       'If a stimulus is held steady, many receptors gradually respond less, firing fewer action potentials over time even though the stimulus has not changed. This is called adaptation. It is why we soon stop noticing our clothes against our skin, or a smell in a room.',
-      'Receptors differ greatly in how fast they adapt, and this suits their function. Rapidly adapting (phasic) receptors fire when a stimulus starts or changes, then fall silent. Touch receptors and smell receptors adapt quickly; they are good at detecting change and movement, such as something brushing against the skin.',
+      'Receptors differ greatly in how fast they adapt, and this suits their function. Rapidly adapting (phasic) receptors fire when a stimulus starts or changes, then fall silent. Touch receptors and smell receptors adapt quickly; they are good at detecting change and movement, such as something brushing against the skin. Touch is also not equally sharp everywhere, because receptors are unevenly spread: the lips and fingertips have very many and are the most sensitive, whereas the back of the neck and the back of the calf have few and are the least sensitive.',
       'Slowly adapting (tonic) receptors keep firing as long as the stimulus lasts, so they report the continuing state of things. This is essential for receptors that monitor conditions the body must control constantly, such as the stretch receptors that detect blood pressure and lung inflation. If these adapted quickly, the brain would lose track of the blood pressure. Some temperature and pain receptors also adapt slowly; pain receptors adapting little makes sense, because pain warns of continuing damage.',
     ],
     6: [

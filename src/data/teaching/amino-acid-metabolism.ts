@@ -4,7 +4,7 @@ export const teaching: Teaching = {
   'amino-acid-metabolism-1': {
     0: [
       'Proteins are built from smaller units called amino acids, joined in long chains. Every amino acid has the same basic design. At its centre is a carbon atom, the α-carbon, which has four different things attached to it, arranged in a tetrahedron: an amino group (–NH₂), a carboxyl group (–COOH), a hydrogen atom and a side chain, written R. The amino and carboxyl groups give amino acids their name. The side chain is what makes each amino acid different: it can be as small as a hydrogen atom or a large ring structure.',
-      'Because the α-carbon has four different groups attached, it is chiral: like our left and right hands, the molecule can exist in two mirror-image forms that cannot be superimposed, called L and D (or, in the newer naming system, S and R). The only exception is glycine, whose side chain is a hydrogen, so two of its groups are the same. Proteins in living things are made almost entirely of the L forms.',
+      'Because the α-carbon has four different groups attached, it is chiral: like our left and right hands, the molecule can exist in two mirror-image forms that cannot be superimposed, called L and D (or, in the newer naming system, S and R). The only exception is glycine, whose side chain is a hydrogen, so two of its groups are the same and it is optically inactive (achiral). Proteins in living things are made almost entirely of the L forms.',
       'Hundreds of amino acids exist in nature, but only a small number are used to build proteins. Twenty are common in proteins, and a few more (22 in total) are coded for by the genetic code.',
     ],
     1: [

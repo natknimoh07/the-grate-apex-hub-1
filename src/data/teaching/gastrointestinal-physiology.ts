@@ -108,7 +108,7 @@ export const teaching: Teaching = {
     4: [
       'Salivation is controlled **entirely by nerves**; no hormone is involved. It is a reflex: mouth receptors signal the **salivatory nuclei** in the brainstem, which signal the glands. **Taste** is the strongest trigger (sour most of all), but touch, smell, sight and even the thought of food work too.',
       'Both divisions of the autonomic system stimulate the salivary glands, but differently:\n- **Parasympathetic** (facial VII and glossopharyngeal IX): **large amounts of watery saliva**, and dilated gland blood vessels to supply the fluid. Transmitter **acetylcholine**, working by raising Ca²⁺ (via IP₃).\n- **Sympathetic**: a **small amount of thick, protein-rich saliva**, through **noradrenaline** and cyclic AMP.',
-      '==Fear and anxiety make the mouth dry and sticky because the sympathetic system is active and the parasympathetic suppressed.== Drugs that block acetylcholine also cause a dry mouth.',
+      '==Fear and anxiety make the mouth dry and sticky because the sympathetic system is active and the parasympathetic suppressed.== Drugs that block acetylcholine also cause a dry mouth. Salivary secretion is therefore inhibited by **cholinolytics** (anticholinergic drugs such as atropine) and by **adrenomimetic** drugs and catecholamines, which leave only a scanty, thick saliva.',
     ],
     5: [
       '==Gastric juice contains **mucus, HCl, intrinsic factor and enzymes**, and the stomach’s main hormone is **gastrin**.== The stomach has a problem: it holds strong acid and protein-digesting enzymes, yet it is made of protein. **Mucus is its main protection.**',
