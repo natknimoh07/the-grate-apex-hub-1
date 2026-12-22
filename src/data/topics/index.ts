@@ -4,6 +4,7 @@
 // data/topics/build.ts, add it below, and set its status to 'published'
 // in data/content-catalog.ts. Topics that only have source material stay
 // listed in the catalog until then.
+import { applyPastFacts } from '@/data/past-facts';
 import { bloodCoagulation } from '@/data/topics/blood-coagulation-and-fibrinolysis';
 import type { BuiltTopic } from '@/data/topics/build';
 import { cardiovascularGross } from '@/data/topics/cardiovascular-system-gross';
@@ -44,3 +45,5 @@ import { gastrointestinalMicro } from '@/data/topics/gastrointestinal-system-mic
 
 // Anatomy topics are in HB2 Gross Anatomy course order (Organology first: owner, 2026-11-12).
 export const builtTopics: BuiltTopic[] = [fattyAcidBiosynthesis, cholesterolAndBileBiosynthesis, hemeMetabolism, oxygenCarriers, bloodCoagulation, hormones, inbornErrors, collagenAndElastin, freeRadicals, aminoAcidMetabolism, nucleicAcids, immunology, vitaminAAndVision, cardiovascularPhysiology, respiratoryPhysiology, centralNervousSystem, endocrinology, gastrointestinalPhysiology, renalPhysiology, reproductivePhysiology, specialSenses, metabolismAndTemperature, organology, generalAnatomy, cardiovascularGross, respiratoryGross, gastrointestinalGross, urinaryGross, upperLimb, headAndNeck, neuroanatomy, generalHistology, cardiovascularMicro, respiratoryMicro, gastrointestinalMicro, embryology];
+
+applyPastFacts(builtTopics);

@@ -36,6 +36,7 @@ export function lessonToText(lesson: Lesson): string {
   }
   if (lesson.summary?.length) out.push('', 'Key points to remember:', ...lesson.summary.map((item) => `- ${item}`));
   if (lesson.highYield?.length) out.push('', 'High-yield:', ...lesson.highYield.map((item) => `- ${item}`));
+  if (lesson.pastFacts?.length) out.push('', 'Asked in past papers:', ...lesson.pastFacts.map((item) => `- ${item}`));
   if (lesson.confusions?.length) out.push('', 'Common confusions:', ...lesson.confusions.map((item) => `- ${item.confusion} → ${item.clarification}`));
   return clip(out.filter((line, i, all) => line !== '' || all[i - 1] !== '').join('\n').trim());
 }

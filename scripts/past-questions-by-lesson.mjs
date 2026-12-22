@@ -15,6 +15,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { lessonToText } from '@/data/ai-study';
 import { getSubjectTopics } from '@/data/curriculum';
 import { plainText } from '@/data/legacy-questions';
+import { PAST_FACTS, PAST_SKIPS, pastFactQuestionIds } from '@/data/past-facts';
 
 const COURSES = { anatomy: 'hb2-anatomy', biochemistry: 'hb2-biochemistry', physiology: 'hb2-physiology' };
 const MIN_COVERAGE = 0.2; // share of a question's key words (by weight) that its lesson must contain
@@ -26,6 +27,11 @@ const MIN_PER_LESSON = 5; // a lesson with fewer is topped up with its topic's b
 const KEEP_COVERAGE = 0.15;
 const TOPUP_COVERAGE = 0.15;
 const gaps = {};
+
+// "Asked in past papers" statements (src/data/past-facts/) teach a question's idea in one named lesson, so
+// that lesson gets the question.
+const FACT_LESSON = new Map();
+for (const [lessonId, facts] of Object.entries(PAST_FACTS)) for (const fact of facts) for (const id of pastFactQuestionIds(fact)) FACT_LESSON.set(id, lessonId);
 
 // These newly imported questions have short stems or repeat a lecture's exact terminology,
 // so the word matcher cannot always choose the correct lesson. Keep the explicit assignments
@@ -139,7 +145,8 @@ for (const [subject, course] of Object.entries(COURSES)) {
       if (candidates.length === 0) continue;
       pool.push({ id: q.id, topic: q.tp, words: [...new Set(tokens(`${plainText(q.q)} ${(q.o ?? []).map(plainText).join(' ')} ${plainText(q.e ?? '')}`))] });
       let best;
-      const override = LESSON_OVERRIDES[course]?.[q.id];
+      const factLesson = FACT_LESSON.get(q.id);
+      const override = LESSON_OVERRIDES[course]?.[q.id] ?? (candidates.some((doc) => doc.lesson === factLesson) ? factLesson : undefined);
       const earlier = existingLessonByCourseAndQuestion.get(`${course}:${q.id}`);
       const words = [...new Set(tokens(`${plainText(q.q)} ${(q.o ?? []).map(plainText).join(' ')} ${plainText(q.e ?? '')}`))];
       const weight = words.reduce((sum, w) => sum + idf(w), 0);
@@ -219,7 +226,7 @@ for (const [course, lessons] of Object.entries(out)) {
 const NL = String.fromCharCode(10);
 for (const [course, list] of Object.entries(gaps)) {
   const given = new Set(Object.values(out[course] ?? {}).flat());
-  gaps[course] = list.filter((item) => !given.has(item.id));
+  gaps[course] = list.filter((item) => !given.has(item.id)).map((item) => (PAST_SKIPS[item.id] ? { ...item, skipped: PAST_SKIPS[item.id] } : item));
 }
 writeFileSync('docs/past-question-lesson-gaps.json', JSON.stringify({ about: 'Past questions that no lesson of their topic covers well (scripts/past-questions-by-lesson.mjs). They stay in By topic and the custom quiz; a lesson should be updated to teach each concept (AGENTS.md, "When new past questions are added").', gaps }, null, 1));
 const courses = Object.entries(out)

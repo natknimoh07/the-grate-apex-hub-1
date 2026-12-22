@@ -458,6 +458,7 @@ export type Lesson = {
   summary?: string[]; // layer 2: "Key points to remember"
   highYield?: string[]; // layer 2: high-yield points for revision
   confusions?: LessonConfusion[]; // layer 2: common confusions
+  pastFacts?: string[]; // "Asked in past papers": ideas past exams ask that the lecture text does not state (data/past-facts/)
 };
 
 // A published topic: lessons + question bank, built from a draft in

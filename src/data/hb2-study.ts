@@ -128,6 +128,7 @@ export function lessonBody(lesson: Lesson): { sections: LocalSection[]; extras?:
   const facts: { h: string; lines: string[] }[] = [];
   if (lesson.summary?.length) facts.push({ h: 'Key points to remember', lines: lesson.summary.map(escape) });
   if (lesson.highYield?.length) facts.push({ h: 'High-yield for revision', lines: lesson.highYield.map(escape) });
+  if (lesson.pastFacts?.length) facts.push({ h: 'Asked in past papers', lines: lesson.pastFacts.map(escape) });
   if (lesson.confusions?.length) facts.push({ h: 'Common confusions', lines: lesson.confusions.map((item) => `<b>${escape(item.confusion)}</b> — ${escape(item.clarification)}`) });
   return { sections: lesson.chunks.map((chunk, index) => sectionOf(chunk, index, lesson)), extras: facts.length ? { facts } : undefined };
 }

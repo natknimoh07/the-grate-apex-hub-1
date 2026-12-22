@@ -67,6 +67,18 @@ export function ReadingLayer({ lesson }: { lesson: Lesson }) {
         </Card>
       ) : null}
 
+      {lesson.pastFacts && lesson.pastFacts.length > 0 ? (
+        <Card style={styles.pastFacts}>
+          <Text style={styles.sectionKicker}>ASKED IN PAST PAPERS</Text>
+          {lesson.pastFacts.map((point, index) => (
+            <View key={index} style={styles.bulletRow}>
+              <View style={styles.bulletDot} />
+              <Text style={styles.bulletText}>{point}</Text>
+            </View>
+          ))}
+        </Card>
+      ) : null}
+
       {lesson.confusions && lesson.confusions.length > 0 ? (
         <Card style={styles.confusions}>
           <Text style={styles.sectionKicker}>COMMON CONFUSIONS</Text>
@@ -297,6 +309,7 @@ function createStyles(colors: ThemeColors) {
     textbookPages: { fontSize: 12, color: colors.textSecondary, fontStyle: 'italic' },
     highYield: { borderColor: colors.accent, gap: 4 },
     highYieldTitle: { fontSize: 11, fontWeight: '800', letterSpacing: 1.1, color: colors.accentText },
+    pastFacts: { gap: 6 },
     confusions: { gap: 12 },
     confusion: { gap: 3, paddingVertical: 4 },
     confusionWrong: { fontSize: 14, lineHeight: 20, color: colors.error, fontWeight: '600' },
