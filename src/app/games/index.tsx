@@ -30,7 +30,7 @@ function GameCard({ game, index }: { game: StudyGame; index: number }) {
   const multiplayer = game.tags.some((tag) => /multiplayer/i.test(tag));
   return (
     <Card style={styles.card}>
-      {/* The game's picture, shown whole, above its coloured title block (owner, 2026-12-22). */}
+      {/* The game's picture, filling its frame (edges cropped), above its coloured title block (owner, 2026-12-22). */}
       <CourseCoverImage cover={game.cover} style={styles.picture} />
       <View style={[styles.cover, { backgroundColor: game.loadingColor }]}>
         <View style={styles.coverTop}>

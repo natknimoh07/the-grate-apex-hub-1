@@ -1,8 +1,8 @@
 // Cover pictures for the HB2 courses (owner, 2026-12-20: "new topic cards for anatomy, physiology and
 // biochemistry HB2"). The files are web-sized copies of the pictures in
 // content/topic cards/ (Physiology at its full size, sharpened; Biochemistry enlarged 2x and sharpened), kept in public/images/course-covers/. `width` / `height` are the file's own
-// size: the card shows the whole picture (never cropped) and fills the rest of its frame with a
-// blurred copy of it.
+// size: the card draws the picture in an SVG with that viewBox, filling its frame and cropping the
+// edges of a tall or wide picture (owner, 2026-12-22; no blurred border).
 //
 // Rights: the Anatomy picture was supplied by the owner (2026-12-20, a 360 px original enlarged 3x and sharpened); the Biochemistry photo is
 // marked CC0 in its own metadata (Rawpixel); the Physiology picture was supplied by the owner.

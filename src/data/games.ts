@@ -22,7 +22,7 @@ export type StudyGame = {
   genre: string;
   /** Games page: the cover's highlight colour (readable on loadingColor). */
   accent: string;
-  /** Games page: the picture at the top of the game's card, shown whole (public/images/games/). */
+  /** Games page: the picture at the top of the game's card, filling its frame (public/images/games/). */
   cover: CourseCover;
   /** Games page: "Play this when…", for the quick guide under the games. */
   bestFor: string;

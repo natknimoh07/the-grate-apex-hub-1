@@ -379,7 +379,7 @@ function createStyles(colors: ThemeColors) {
     flex: { flex: 1, minWidth: 0 },
     header: { flexDirection: 'row', flexWrap: 'wrap', gap: 18, padding: 20, marginTop: 8 },
     headerText: { flex: 1, minWidth: 240, gap: 8 },
-    // A course with a cover picture (data/course-covers.ts): the picture is shown whole, beside the text on a wide page, above it on a narrow one.
+    // A course with a cover picture (data/course-covers.ts): the picture fills its frame (edges cropped), beside the text on a wide page, above it on a narrow one.
     headerWithCover: { padding: 0, gap: 0, overflow: 'hidden', flexDirection: 'column', flexWrap: 'nowrap' },
     headerWithCoverWide: { flexDirection: 'row' },
     headerTextWithCover: { flex: 1, minWidth: 0, padding: 20 },

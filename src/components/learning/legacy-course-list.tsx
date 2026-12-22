@@ -141,7 +141,7 @@ function createStyles(colors: ThemeColors) {
     card: { padding: 0, gap: 0, overflow: 'hidden', flexGrow: 1 },
     main: { padding: 16, gap: 16, flexGrow: 1 },
     // A course with a cover picture (data/course-covers.ts) is a poster card: the whole picture on top
-    // (never cropped; a blurred copy fills what it leaves), the details below.
+    // (it fills the frame; the edges of a tall or wide picture are cropped), the details below.
     poster: { width: '100%' },
     posterPlain: { alignItems: 'center', justifyContent: 'center' },
     accentLine: { height: 3 },
