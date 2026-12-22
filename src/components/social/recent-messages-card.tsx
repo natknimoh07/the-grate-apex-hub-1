@@ -11,7 +11,11 @@ import { VerifiedBadge } from '@/components/ui/verified-badge';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { listMyConversations, type ConversationSummary } from '@/data/community';
 import { personName, refreshFriendPresence, useSocial } from '@/data/social';
+import { useLayoutWidth } from '@/components/side-panel-store';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+
+// Below this width the three shortcuts no longer fit on one line: the two quiet ones share a row, the main one gets its own.
+const PHONE_WIDTH = 560;
 
 const openChat = (friendId: string, name: string) =>
   router.push({ pathname: '/social/message', params: { friend: friendId, name } } as never);
@@ -32,6 +36,7 @@ export function RecentMessagesCard() {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const social = useSocial();
+  const narrow = useLayoutWidth() < PHONE_WIDTH;
   const friends = social.people.filter((person) => person.relationship === 'friends');
   const [chats, setChats] = useState<ConversationSummary[] | null>(null);
 
@@ -53,17 +58,17 @@ export function RecentMessagesCard() {
 
   return (
     <Card style={styles.card}>
-      <View style={styles.head}>
+      <View style={[styles.head, narrow && styles.headNarrow]}>
         <View style={styles.titleRow}>
           <Icon name="mail" size={20} color={colors.primaryText} />
           <Text style={styles.title}>Messages</Text>
           {unread ? <View style={styles.badge}><Text style={styles.badgeText}>{unread} new</Text></View> : null}
         </View>
         {/* Shortcuts live here (they used to be two separate tiles under this card): the quiet ones first, the main action last. */}
-        <View style={styles.headActions}>
-          <Button label="Find classmates" size="sm" variant="secondary" icon={<Icon name="profile" size={15} color={colors.text} />} onPress={() => router.push('/social/friends' as Href)} />
-          <Button label="Study groups" size="sm" variant="secondary" icon={<Icon name="social" size={15} color={colors.text} />} onPress={() => router.push('/social/groups' as Href)} />
-          {friends.length ? <Button label="New message" size="sm" icon={<Icon name="plus" size={15} color={colors.onPrimary} />} onPress={() => router.push('/social/messages' as Href)} /> : null}
+        <View style={[styles.headActions, narrow && styles.headActionsNarrow]}>
+          <Button label="Find classmates" size="sm" variant="secondary" style={narrow ? styles.shareRow : undefined} icon={<Icon name="profile" size={15} color={colors.text} />} onPress={() => router.push('/social/friends' as Href)} />
+          <Button label="Study groups" size="sm" variant="secondary" style={narrow ? styles.shareRow : undefined} icon={<Icon name="social" size={15} color={colors.text} />} onPress={() => router.push('/social/groups' as Href)} />
+          {friends.length ? <Button label="New message" size="sm" style={narrow ? styles.fullRow : undefined} icon={<Icon name="plus" size={15} color={colors.onPrimary} />} onPress={() => router.push('/social/messages' as Href)} /> : null}
         </View>
       </View>
 
@@ -139,7 +144,11 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     card: { gap: 12 },
     head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-    headActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
+    headActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, maxWidth: '100%' },
+    headNarrow: { flexDirection: 'column', alignItems: 'stretch' },
+    headActionsNarrow: { alignSelf: 'stretch' },
+    shareRow: { flexGrow: 1, flexBasis: 0, minWidth: 130 },
+    fullRow: { flexBasis: '100%' },
     titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     title: { ...Type.title3, color: colors.text },
     badge: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: colors.primary },
