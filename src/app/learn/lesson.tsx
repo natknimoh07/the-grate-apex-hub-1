@@ -29,6 +29,7 @@ import { lessonToText } from '@/data/ai-study';
 import { hb2LessonById } from '@/data/hb2-study';
 import { LessonStartChoice } from '@/components/learning/lesson-start-choice';
 import { LectureSource } from '@/components/learning/lecture-source';
+import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { lessonLectureLabel } from '@/data/lesson-lecture';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { beginLesson, finishLesson, type LessonFinish } from '@/data/learning/actions';
@@ -188,6 +189,7 @@ function LessonPlayer({
         title={lesson.title}
         description={lesson.description}
         source={lessonLectureLabel(lesson)}
+        lessonId={lesson.id}
         steps={lesson.interactive?.length ?? 0}
         sections={lesson.chunks.length}
         completed={completed}
@@ -488,7 +490,8 @@ function LessonPlayer({
           {lesson.title}
         </Text>
         <Text style={styles.description}>{lesson.description}</Text>
-        <LectureSource text={lessonLectureLabel(lesson)} style={styles.lectureSource} />
+        <LectureSource text={lessonLectureLabel(lesson)} lessonId={lesson.id} style={styles.lectureSource} />
+        <PastBuiltIntro lessonId={lesson.id} />
         <View style={styles.headerPills}>
           {completed ? <Pill label="Completed" tone="success" /> : null}
           {lesson.estimatedMinutes ? <Pill label={`~${lesson.estimatedMinutes} min`} /> : null}

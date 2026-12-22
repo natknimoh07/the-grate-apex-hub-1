@@ -2,6 +2,7 @@ import { type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { LectureSource } from '@/components/learning/lecture-source';
+import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { BackLink } from '@/components/learning/nav-bits';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { PressableCard } from '@/components/ui/interactive';
@@ -19,6 +20,7 @@ export function LessonStartChoice({
   title,
   description,
   source,
+  lessonId,
   steps,
   sections,
   completed,
@@ -33,6 +35,8 @@ export function LessonStartChoice({
   description?: string;
   /** The lecture slides the lesson was built from (data/lesson-lecture.ts). */
   source?: string | null;
+  /** The lesson's id, so a lesson built on past questions says so (data/past-built.ts). */
+  lessonId?: string | null;
   steps: number;
   sections: number;
   completed: boolean;
@@ -51,7 +55,8 @@ export function LessonStartChoice({
         <Text style={styles.kicker}>{kicker}</Text>
         <Text style={styles.title} accessibilityRole="header">{title}</Text>
         {description ? <Text style={styles.description}>{description}</Text> : null}
-        <LectureSource text={source} style={styles.source} />
+        <LectureSource text={source} lessonId={lessonId} style={styles.source} />
+        <PastBuiltIntro lessonId={lessonId} />
       </View>
       <Text style={styles.question}>How do you want to study this lesson?</Text>
       <View style={styles.options}>

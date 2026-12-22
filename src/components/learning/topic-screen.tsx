@@ -228,7 +228,7 @@ function LessonRow({ lesson, now }: { lesson: LessonProgress; now: number }) {
           <Text style={styles.lessonDescription} numberOfLines={2}>
             {lesson.lesson.description}
           </Text>
-          <LectureSource text={lessonLectureLabel(lesson.lesson)} lines={2} />
+          <LectureSource text={lessonLectureLabel(lesson.lesson)} lessonId={lesson.lesson.id} lines={2} />
           <View style={styles.lessonPills}>
             <Pill label={LESSON_STATUS_LABEL[lesson.status]} tone={tone} />
             {lesson.bestQuizPercent !== null ? <Pill label={`Best quiz ${lesson.bestQuizPercent}%`} /> : null}

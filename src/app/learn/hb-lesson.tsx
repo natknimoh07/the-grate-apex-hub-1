@@ -8,6 +8,7 @@ import { useLayoutWidth } from '@/components/side-panel-store';
 import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card';
 import { LessonReferences } from '@/components/learning/lesson-references';
 import { LectureSource } from '@/components/learning/lecture-source';
+import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
@@ -260,7 +261,8 @@ function LegacyLessonScreen() {
         <View style={styles.flex}>
           <Text style={styles.title}>{meta.title}</Text>
           {meta.sub ? <Text style={styles.sub}>{meta.sub}</Text> : null}
-          <LectureSource text={meta.lecture} style={styles.lecture} />
+          <LectureSource text={meta.lecture} lessonId={meta.id} style={styles.lecture} />
+          <PastBuiltIntro lessonId={meta.id} source={meta.lecture} />
         </View>
         {done ? <Pill label="Completed" tone="success" /> : <Pill label={`${Math.min(readCount, total)}/${total} sections`} tone="primary" />}
       </View>

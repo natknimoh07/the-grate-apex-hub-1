@@ -94,3 +94,9 @@ export function lessonLectureLabel(lesson: Pick<Lesson, 'id' | 'sourceRefs' | 'c
   labels.set(lesson.id, label);
   return label;
 }
+
+/** True when a lesson cites no lecture deck, only textbooks (the lessons written from past-question gaps, 2026-12-22). */
+export function lessonIsTextbookOnly(lesson: Pick<Lesson, 'sourceRefs' | 'chunks'>): boolean {
+  const lectures = lessonLectures(lesson);
+  return lectures.length > 0 && lectures.every((entry) => entry.file.role === 'reference');
+}

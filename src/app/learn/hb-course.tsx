@@ -322,7 +322,7 @@ export default function LegacyCourseScreen() {
                       <Pill label={isDone ? 'Completed' : started ? 'In progress' : 'Not started'} tone={isDone ? 'success' : started ? 'primary' : 'neutral'} />
                     </View>
                   </View>
-                  <LectureSource text={lesson.lecture} lines={2} />
+                  <LectureSource text={lesson.lecture} lessonId={lesson.id} lines={2} />
                   {lesson.summary ? <Text style={styles.summary} numberOfLines={3}>{plainText(lesson.summary)}</Text> : null}
                   <View style={styles.progressRow}>
                     <ProgressBar value={lesson.sections.length ? read / lesson.sections.length : 0} height={5} style={styles.flex} label={`${lesson.title} sections read`} />
