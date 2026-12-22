@@ -20,6 +20,10 @@
       "schedule": "0 18 * * *"
     },
     {
+      "path": "/api/reminders?job=slots&via=vercel",
+      "schedule": "30 17 * * *"
+    },
+    {
       "path": "/api/leagues",
       "schedule": "0 0 * * 1"
     },

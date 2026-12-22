@@ -12,7 +12,7 @@ import {
   confusedPairs,
   dailyMixConcepts,
   dailyMixIds,
-  dailyQuest,
+  questRows,
   pairDrillIds,
 } from '../src/data/learning/daily-practice.ts';
 import { chipDone, labelChips, labelFits } from '../src/data/learning/label-it.ts';
@@ -144,10 +144,11 @@ describe('Confused pairs', () => {
 });
 
 describe('Daily quest and sprints', () => {
-  it('is complete only when all three steps are done', () => {
-    assert.equal(dailyQuest({ daily: true, label: true, study: false }).complete, false);
-    assert.equal(dailyQuest({ daily: true, label: true, study: true }).complete, true);
-    assert.equal(dailyQuest({ daily: false, label: false, study: false }).steps.length, 3);
+  it('is complete only when every quest of the day is done', () => {
+    const set = ['daily', 'review', 'weakest', 'label', 'lesson'];
+    assert.equal(questRows(set, ['daily', 'review']).complete, false);
+    assert.equal(questRows(set, set).complete, true);
+    assert.equal(questRows(set, []).rows.length, 5);
   });
 
   it('keeps the best sprint', () => {

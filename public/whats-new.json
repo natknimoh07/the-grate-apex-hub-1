@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-22-five-quests-and-reminders",
+      "date": "2026-12-22",
+      "title": "Five daily quests and gentler reminders",
+      "points": [
+        "Today's quest now has five separate quests, and each one you finish pays 5 Apex Coins.",
+        "Reminders now come through the day, at most four, and skip what you have already done.",
+        "Stamp a friend every day: each day in a row earns more XP."
+      ]
+    },
+    {
       "id": "2026-12-22-practice-flashcards-no-repeats",
       "date": "2026-12-22",
       "title": "Better practice, flashcards and no repeats",

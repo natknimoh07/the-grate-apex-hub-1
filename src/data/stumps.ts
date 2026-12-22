@@ -21,6 +21,7 @@
 // A direct chat has only the two of you, so answers there stay chat messages.
 // Until the new rules are published, saving falls back to the old public way
 // (a reply / a group message), and older answers are still read from there.
+import { recordFriendStamp } from '@/data/stamp-streak';
 import { collection, doc, getDoc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, type Unsubscribe, where } from 'firebase/firestore';
 
 import { sendChatMessage } from '@/data/chat';
@@ -219,6 +220,8 @@ export async function sendStump(question: ChoiceQuestion, note: string, targets:
   if (!result.feed && !result.friends && !result.groups) throw new Error('The question could not be sent. Check your connection and try again.');
   track('stamp_sent', { feed: result.feed, friends: result.friends, groups: result.groups });
   void recordFeatureUse('stumps');
+  // A stamp that reached a friend counts for the stamp streak and the daily quest (data/stamp-streak.ts).
+  if (result.friends > 0) void recordFriendStamp().catch(() => undefined);
   return result;
 }
 

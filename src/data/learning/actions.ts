@@ -172,7 +172,7 @@ export async function finishLesson(lessonId: string, via: 'lesson' | 'mastery-ch
 
   const session = getLessonSession(lessonId);
   if (session) saveLessonSession({ ...session, phase: 'complete' });
-  void markQuest('study').catch(() => undefined);
+  void markQuest('lesson').catch(() => undefined);
 
   const milestones: MilestoneAward[] = [];
   if (awarded) {
@@ -293,8 +293,15 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
     xp = { lines: [], gained: 0, penalty: 0, net: 0, multiplier: 1 };
   }
 
-  // Daily quest: a finished lesson, quiz, review or sprint ticks "study".
-  void markQuest('study').catch(() => undefined);
+  // Daily quest (2026-12-22): each way of studying is its own quest. The Daily 10 is ticked when its
+  // claim is made (completeDailyQuiz), so it is not ticked here.
+  const examKind = submission.customQuiz?.exam?.kind;
+  const quest = examKind === 'daily' || examKind === 'pairs' ? null
+    : examKind === 'sprint' ? 'sprint'
+    : examKind === 'weakest' ? 'weakest'
+    : submission.kind === 'review' ? 'review'
+    : answered.length > 0 && submission.kind !== 'apex' ? 'quiz' : null;
+  if (quest) void markQuest(quest).catch(() => undefined);
 
   const attempt = await recordQuizAttempt({
     id: submission.attemptId,

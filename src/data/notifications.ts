@@ -41,11 +41,32 @@ type Inputs = {
   now: number;
   /** A review was done today: the "reinforcement is ready" reminder stops for the day. */
   reviewedToday?: boolean;
+  /**
+   * Today's quest state (owner, 2026-12-22): the bell asks "have you done your Daily 10 / weakest 20 /
+   * stamped a friend?" while they are undone, from the hour each one is first asked about.
+   */
+  quest?: { dailyDone: boolean; dailyPossible: boolean; weakestDone: boolean; weakestLeft: number | null; stampDone: boolean };
 };
 
-export function buildNotifications({ memory, events, streak, lastActivityDate, xp, now, reviewedToday = false }: Inputs): AppNotification[] {
+/** The local hours from which the bell asks about each daily habit, matching the server's reminder slots. */
+export const QUEST_ASK_FROM = { daily: 8, weakest: 15, stamp: 17 } as const;
+
+export function buildNotifications({ memory, events, streak, lastActivityDate, xp, now, reviewedToday = false, quest }: Inputs): AppNotification[] {
   const items: AppNotification[] = [];
   const today = startOfDay(now);
+  const hour = new Date(now).getHours();
+  if (quest) {
+    const day = dayKey(now);
+    if (!quest.dailyDone && quest.dailyPossible && hour >= QUEST_ASK_FROM.daily) {
+      items.push({ id: `quest-daily-${day}`, group: 'learning', title: 'Have you done your Daily 10 today?', body: 'Ten mixed questions on what you are about to forget. Takes about three minutes.', at: today + QUEST_ASK_FROM.daily * 3_600_000, href: '/learn?open=daily' as Href, icon: 'reinforce', tone: 'primary' });
+    }
+    if (!quest.weakestDone && (quest.weakestLeft ?? 0) > 0 && hour >= QUEST_ASK_FROM.weakest) {
+      items.push({ id: `quest-weakest-${day}`, group: 'learning', title: 'Have you practised your weakest 20?', body: 'The questions you miss most are waiting. A few minutes now makes them stick.', at: today + QUEST_ASK_FROM.weakest * 3_600_000, href: routes.learn(), icon: 'challenge', tone: 'warning' });
+    }
+    if (!quest.stampDone && hour >= QUEST_ASK_FROM.stamp) {
+      items.push({ id: `quest-stamp-${day}`, group: 'learning', title: 'Have you stamped a friend today?', body: 'Send a friend a question. Stamp every day for more XP each time.', at: today + QUEST_ASK_FROM.stamp * 3_600_000, href: '/social' as Href, icon: 'sparkle', tone: 'gold' });
+    }
+  }
   const concepts = Array.from(memory.concepts.values()).filter((concept) => concept.dueAt !== null);
   const dueToday = concepts.filter((concept) => concept.dueAt! <= endOfDay(now));
   const overdue = dueToday.filter((concept) => concept.dueAt! < today);

@@ -28,6 +28,8 @@ import { saveSynced, syncedValue } from '@/data/account-sync';
 import { readClassSelection } from '@/data/class-curriculum';
 import { activeTimetable, examReminders } from '@/data/exam-timetable-rules';
 import { useAuth } from '@/hooks/use-auth';
+import { useQuestMarks } from '@/data/daily-quest';
+import { useStampStreak } from '@/data/stamp-streak';
 
 type Filter = 'all' | 'learning' | 'updates';
 
@@ -36,6 +38,12 @@ export function useNotifications() {
   const startOfToday = startOfDay(now);
   const reviewedToday = useMemo(() => attempts.some((item) => item.mode === 'review' && item.attemptedAt >= startOfToday), [attempts, startOfToday]);
   const events = useLearningEvents();
+  const questMarks = useQuestMarks();
+  const stampToday = useStampStreak().stampedToday;
+  const quest = useMemo(
+    () => ({ dailyDone: questMarks.daily, dailyPossible: memory.concepts.size > 0, weakestDone: questMarks.weakest, weakestLeft: questMarks.weakestLeft, stampDone: stampToday || questMarks.stamp }),
+    [questMarks, stampToday, memory]
+  );
   const localRead = useReadNotifications();
   const preferences = useNotificationPreferences();
   const social = useSocial();
@@ -66,9 +74,10 @@ export function useNotifications() {
           xp: progress.xp,
           now,
           reviewedToday,
+          quest,
         }),
       ].filter((item) => preferences[preferenceFor(item)]).sort((a, b) => b.at - a.at),
-    [exams, messages, promotions, account, social.notifications, memory, events, progress.streak, progress.lastActivityDate, progress.xp, now, reviewedToday, preferences]
+    [exams, messages, promotions, account, social.notifications, memory, events, progress.streak, progress.lastActivityDate, progress.xp, now, reviewedToday, quest, preferences]
   );
   const read = useMemo(() => new Set([...localRead, ...readSocialNotificationIds(social.notifications), ...account.filter((item) => item.read).map((item) => item.id)]), [localRead, social.notifications, account]);
   const unread = items.filter((item) => !read.has(item.id)).length;
@@ -97,7 +106,7 @@ const STARTUP_QUIET_MS = 15_000;
 const APP_STARTED = Date.now();
 // These come to the device from the server (api/push.mjs) even with the app
 // closed, so the app does not alert them a second time.
-const SERVER_PUSHED = ['msg:', 'acct:', 'social:', 'inapp:', 'league:'];
+const SERVER_PUSHED = ['msg:', 'acct:', 'social:', 'inapp:', 'league:', 'quest-'];
 
 function loadSeen(): Set<string> {
   try {

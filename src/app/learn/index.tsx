@@ -36,6 +36,7 @@ import { prepareWeakest, useWeakestDoneToday, weakestCount } from '@/data/exam-p
 import { bestSprint, dailyMixPool, myConfusedPairs, preparePairDrill, useQuestMarks } from '@/data/daily-practice';
 import { useQuizHistory } from '@/data/quiz-history';
 import { DailyQuestCard } from '@/components/learning/daily-quest-card';
+import type { QuestId } from '@/data/learning/quest-rules';
 import { ApexHighYieldBeacon } from '@/components/learning/apex-high-yield-beacon';
 import { getNextActions } from '@/data/learning/next-action';
 import { studiedLessonIds } from '@/data/learning/selection';
@@ -77,7 +78,7 @@ export default function LearnScreen() {
   const viewing = querySelection ?? ownSelection;
   const viewingOwnClass = sameClassSelection(viewing, ownSelection);
   const [browseOpen, setBrowseOpen] = useState(Boolean(querySelection && !viewingOwnClass));
-  const { progress, inputs, memory, attempts, now } = useLearning();
+  const { progress, inputs, memory, attempts, now, historyReady } = useLearning();
   const season = wrappedSeason(now);
   // In a pull request's preview the card shows at once, so the owner can see it before Dec 16.
   const previewHost = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.hostname : null;
@@ -372,11 +373,19 @@ export default function LearnScreen() {
     openedFromLink.current = true;
     router.replace(routes.exam({ kind: 'daily' }, dailyIds));
   }, [params.open, dailyIds]));
-  function questStep(step: 'daily' | 'label' | 'study') {
+  // Today's quest rows (owner, 2026-12-22): each quest opens its own thing.
+  function questStep(step: QuestId) {
     if (step === 'daily') openDaily();
+    else if (step === 'review') router.push(routes.review({ focus: overall.due > 0 ? 'due' : 'mixed' }));
+    else if (step === 'weakest') void openWeakest();
     else if (step === 'label') router.push(routes.labelDiagram());
-    else router.push(lessonAction ? lessonAction.href : routes.exam({ kind: 'sprint' }));
+    else if (step === 'lesson') router.push(lessonAction ? lessonAction.href : routes.learn());
+    else if (step === 'quiz') router.push(routes.customQuizBuilder());
+    else if (step === 'sprint') router.push(routes.exam({ kind: 'sprint' }));
+    else router.push('/social' as never);
   }
+  // Which quests are possible today (used once, to pick the day's five).
+  const questCanDo = (id: QuestId) => id === 'daily' ? dailyIds.length > 0 : id === 'review' ? overall.due > 0 : id === 'weakest' ? weakest > 0 : id === 'sprint' ? overall.counts.tracked > 0 : true;
   // Done for today (owner, 2026-10-31: "for one day it is enough"): the Daily 10, a spaced
   // review, the confused pairs and the weakest 20 leave the tiles once finished today and
   // come back tomorrow. A note under the heading says what is done.
@@ -471,7 +480,7 @@ export default function LearnScreen() {
           onWeakest={weakest > 0 ? () => void openWeakest() : undefined}
         />
       ) : null}
-      <DailyQuestCard onStep={questStep} />
+      <DailyQuestCard onStep={questStep} canDo={questCanDo} ready={historyReady} weakestLeft={weakest} />
       <SectionHeader title="Practise and plan" subtitle="Ways to practise beyond the lessons, and your week." style={styles.hubSection} />
       {doneNote ? <Text style={styles.doneToday}>Done for today: {doneNote}. {doneToday.size === 1 ? 'It comes' : 'They come'} back tomorrow.</Text> : null}
       {tileGroups.map((group) => (

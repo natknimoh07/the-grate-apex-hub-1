@@ -9,8 +9,10 @@ honour each learner's switches in Settings → Notifications.
 | Follow, like, comment | `api/push.mjs` | right after the action | Friend requests / Social engagement |
 | **Battle challenge** ("@x challenged you") | `api/push.mjs`, `kind: 'battle'` | when the challenge is sent | Battles |
 | **Battle result** (won / lost / drawn / declined / "played your battle") | `api/push.mjs`, `kind: 'battle-result'` | when the other player finishes or declines | Battles |
-| **Streak at risk** ("Your 5-day streak is at risk") | `api/reminders.mjs` (Vercel Cron) | every day, in the learner's 15:00–21:00 | Streak reminders |
-| **Review due** ("12 topics are ready to review") | `api/reminders.mjs` (Vercel Cron) | daily, 15:00–21:00 local, when at least 5 topics are due, they have not studied today, no streak reminder is needed, and not two days in a row | Learning reminders |
+| **Daily 10** ("Have you done your Daily 10?") | `api/reminders.mjs?job=slots` (GitHub Actions, every hour) | 08:00 the learner's time, if not done today | Learning reminders |
+| **Spaced review** ("7 topics are due for review") | same | 13:00, if 3 or more topics are due and the review is not done today | Learning reminders |
+| **Your weakest 20** | same | 17:00, if not done today and there are weak questions | Learning reminders |
+| **Streak at risk** ("Your 5-day streak is at risk") or **Stamp a friend** | same | 20:00 (or the learner's own reminder hour): the streak first, otherwise the stamp, unless stamped today | Streak / Learning reminders |
 | **League standing** (promotion zone / close to dropping / XP to promotion) | `api/reminders.mjs` (Vercel Cron) | Sundays, same run | League |
 | **Weekly summary** ("1,240 XP · 86 questions answered · 5-day streak") | `api/reminders.mjs` (Vercel Cron) | Sundays: once a week, in the learner's own Sunday 15:00–21:00, only if they studied that week | Weekly summary |
 
@@ -24,10 +26,14 @@ runs on a schedule and reads every learner's data with a Firebase **service acco
 2. Vercel → Settings → Environment Variables, add (then redeploy):
    * `FIREBASE_SERVICE_ACCOUNT` = the whole JSON file (or that JSON in base64)
    * `CRON_SECRET` = any long random text (Vercel sends it to the cron itself)
-3. `vercel.json` already schedules `/api/reminders` daily at 18:00 UTC (Vercel's free plan runs a
-   cron once a day, within about an hour of that time). Change the time in `vercel.json` to suit
-   your learners; streak reminders only go out when it is 15:00–21:00 where the learner is, so a
-   learner far from the cron's time zone may miss that day's reminder.
+3. **The day's reminders run every hour from GitHub Actions** (`.github/workflows/reminders.yml`),
+   because Vercel's free plan runs a cron only once a day. Add the repo secret **`CRON_SECRET`**
+   (GitHub → the repo → Settings → Secrets and variables → Actions → New repository secret; the same
+   text as `CRON_SECRET` in Vercel). Test it from the Actions tab (Reminders → Run workflow) or with
+   `curl -H "Authorization: Bearer <CRON_SECRET>" "https://grateapex.vercel.app/api/reminders?job=slots&dry=1"`.
+   `vercel.json` still runs `/api/reminders` daily at 18:00 UTC (league nudge and weekly summary on
+   Sundays, and the list of learners' time zones) and, as a fallback, the 17:00 slot at 17:30 UTC,
+   which does nothing while the hourly run is working.
 
 Keep the service account private: it can read and write the whole database. Never put it in the app.
 

@@ -1,0 +1,156 @@
+// Today's quest, the stamp streak and the day's reminder slots (owner, 2026-12-22). Run with: npm test
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { describe, it } from 'node:test';
+
+import {
+  dayNumber, liveStampStreak, nextStampStreak, QUEST_COUNT, QUEST_IDS, questRows, questSetFor, stampDayXp, stampMilestoneXp,
+} from '../src/data/learning/quest-rules.ts';
+import {
+  daysBetween, SLOT_HOURS, slotAtHour, slotHoursToCheck, slotMessage,
+} from '../api/_push-logic.mjs';
+
+const all = () => true;
+
+describe('Today\'s five quests', () => {
+  it('shows five separate quests, never an "or"', () => {
+    for (let d = 0; d < 20; d += 1) {
+      const day = new Date(Date.UTC(2026, 11, 1 + d)).toISOString().slice(0, 10);
+      const set = questSetFor(day, all);
+      assert.equal(set.length, QUEST_COUNT);
+      assert.equal(new Set(set).size, QUEST_COUNT);
+      assert.deepEqual(set.slice(0, 3), ['daily', 'review', 'weakest'], 'the three daily habits come first');
+      for (const id of set) assert.ok(QUEST_IDS.includes(id));
+    }
+  });
+
+  it('never shows all eight, and lets each of the other five take turns', () => {
+    const seen = new Map();
+    for (let d = 0; d < 5; d += 1) {
+      const day = new Date(Date.UTC(2026, 11, 1 + d)).toISOString().slice(0, 10);
+      for (const id of questSetFor(day, all).slice(3)) seen.set(id, (seen.get(id) ?? 0) + 1);
+    }
+    assert.deepEqual([...seen.keys()].sort(), ['label', 'lesson', 'quiz', 'sprint', 'stamp']);
+    for (const count of seen.values()) assert.equal(count, 2, 'each turn-taker appears two days in five');
+  });
+
+  it('is the same for the whole day and replaces a quest that cannot be done', () => {
+    assert.deepEqual(questSetFor('2026-12-22', all), questSetFor('2026-12-22', all));
+    const noReview = questSetFor('2026-12-22', (id) => id !== 'review');
+    assert.ok(!noReview.includes('review'));
+    assert.equal(noReview.length, QUEST_COUNT);
+  });
+
+  it('counts the done quests', () => {
+    const set = questSetFor('2026-12-22', all);
+    const rows = questRows(set, [set[0], set[4]]);
+    assert.equal(rows.doneCount, 2);
+    assert.equal(rows.complete, false);
+    assert.ok(dayNumber('2026-12-22') > 0);
+  });
+});
+
+describe('Stamp-a-friend streak', () => {
+  it('grows day by day, does not count the same day twice and starts again after a missed day', () => {
+    let streak = nextStampStreak(null, '2026-12-22');
+    assert.equal(streak.count, 1);
+    assert.equal(nextStampStreak(streak, '2026-12-22'), streak);
+    streak = nextStampStreak(streak, '2026-12-23');
+    streak = nextStampStreak(streak, '2026-12-24');
+    assert.equal(streak.count, 3);
+    assert.equal(streak.start, '2026-12-22');
+    assert.equal(nextStampStreak(streak, '2026-12-26').count, 1);
+    assert.equal(liveStampStreak(streak, '2026-12-25'), 3, 'yesterday still counts');
+    assert.equal(liveStampStreak(streak, '2026-12-26'), 0, 'a whole day missed ends it');
+    assert.equal(nextStampStreak({ last: '2026-12-31', count: 4, start: '2026-12-28' }, '2027-01-01').count, 5, 'across the new year');
+  });
+
+  it('pays more the longer it goes and tops out', () => {
+    assert.deepEqual([1, 2, 3, 4, 5, 6, 40].map(stampDayXp), [10, 15, 20, 25, 30, 30, 30]);
+    assert.equal(stampMilestoneXp(7), 50);
+    assert.equal(stampMilestoneXp(8), 0);
+  });
+});
+
+describe('The day\'s reminder slots', () => {
+  const base = { today: '2026-12-22', lastActivityDate: '2026-12-22', streak: 4, synced: {}, due: 0, now: Date.parse('2026-12-22T20:10:00Z'), tz: 0 };
+
+  it('has four slots at the owner\'s hours, and the learner\'s own evening hour', () => {
+    assert.deepEqual(Object.values(SLOT_HOURS), [8, 13, 17, 20]);
+    assert.equal(slotAtHour(8), 'morning');
+    assert.equal(slotAtHour(13), 'midday');
+    assert.equal(slotAtHour(17), 'afternoon');
+    assert.equal(slotAtHour(20), 'evening');
+    assert.equal(slotAtHour(21), null);
+    assert.equal(slotAtHour(21, 21), 'evening');
+    assert.equal(slotAtHour(20, 21), null);
+    assert.ok(slotHoursToCheck([21]).has(21));
+  });
+
+  it('asks about each habit once, in its own slot, and skips what is done', () => {
+    const morning = slotMessage('morning', base);
+    assert.match(morning.title, /Daily 10/);
+    assert.equal(slotMessage('morning', { ...base, synced: { quests: { day: base.today, done: ['daily'] } } }), null);
+    // yesterday's ticks do not count today
+    assert.ok(slotMessage('morning', { ...base, synced: { quests: { day: '2026-12-21', done: ['daily'] } } }));
+
+    assert.equal(slotMessage('midday', { ...base, due: 2 }), null, 'too little due');
+    assert.match(slotMessage('midday', { ...base, due: 7 }).title, /7 topics/);
+    assert.equal(slotMessage('midday', { ...base, due: 7, synced: { quests: { day: base.today, done: ['review'] } } }), null);
+
+    assert.match(slotMessage('afternoon', base).title, /weakest 20/);
+    assert.equal(slotMessage('afternoon', { ...base, synced: { quests: { day: base.today, done: [], weakestLeft: 0 } } }), null, 'nothing weak to practise');
+    assert.equal(slotMessage('afternoon', { ...base, synced: { quests: { day: base.today, done: ['weakest'] } } }), null);
+  });
+
+  it('evening: the streak first, then the stamp, and nothing once stamped', () => {
+    const atRisk = slotMessage('evening', { ...base, lastActivityDate: '2026-12-21' });
+    assert.match(atRisk.title, /4-day streak is at risk/);
+    assert.equal(atRisk.kind, 'streakReminders');
+    const stamp = slotMessage('evening', base);
+    assert.match(stamp.title, /stamped a friend/);
+    assert.match(slotMessage('evening', { ...base, synced: { stampStreak: { last: '2026-12-21', count: 3, start: '2026-12-19' } } }).body, /3-day stamp streak/);
+    assert.equal(slotMessage('evening', { ...base, synced: { stampStreak: { last: '2026-12-22', count: 3, start: '2026-12-20' } } }), null);
+    assert.equal(slotMessage('evening', { ...base, synced: { quests: { day: base.today, done: ['stamp'] } } }), null);
+  });
+
+  it('sends at most four a day and never more than one per slot', () => {
+    const slots = ['morning', 'midday', 'afternoon', 'evening'];
+    const sent = slots.map((slot) => slotMessage(slot, { ...base, lastActivityDate: '2026-12-21', due: 9 })).filter(Boolean);
+    assert.ok(sent.length <= 4);
+    assert.equal(new Set(sent.map((message) => message.tag)).size, sent.length, 'every reminder has its own tag');
+  });
+
+  it('eases off for learners who are away and stops after two weeks', () => {
+    const away = { ...base, lastActivityDate: '2026-12-17', due: 9 }; // 5 days
+    assert.equal(slotMessage('morning', away), null);
+    assert.equal(slotMessage('midday', away), null);
+    assert.equal(slotMessage('afternoon', away), null);
+    const evenDay = slotMessage('evening', { ...away, today: '2026-12-22' });
+    const oddDay = slotMessage('evening', { ...away, today: '2026-12-23' });
+    assert.ok(Boolean(evenDay) !== Boolean(oddDay), 'only every other day');
+    assert.equal(slotMessage('evening', { ...base, lastActivityDate: '2026-12-01' }), null);
+    assert.equal(daysBetween('2026-12-20', '2026-12-22'), 2);
+  });
+});
+
+describe('The hourly runner', () => {
+  it('is set up: GitHub Actions every hour, Vercel fallback, no more daily streak or review run', () => {
+    const workflow = readFileSync(new URL('../.github/workflows/reminders.yml', import.meta.url), 'utf8');
+    assert.match(workflow, /cron: '\d+ \* \* \* \*'/);
+    assert.match(workflow, /job=slots/);
+    assert.match(workflow, /secrets\.CRON_SECRET/);
+    const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+    assert.ok(vercel.crons.some((cron) => cron.path === '/api/reminders?job=slots&via=vercel'));
+    const handler = readFileSync(new URL('../api/reminders.mjs', import.meta.url), 'utf8');
+    assert.match(handler, /const runStreak = only === 'streak'/);
+    assert.match(handler, /const runReview = only === 'review'/);
+  });
+
+  it('coins for a quest are one more kind in the rules and the code', () => {
+    const rules = readFileSync(new URL('../firestore.grate-apex.rules', import.meta.url), 'utf8');
+    assert.match(rules, /e\.kind == 'quest' && e\.amount == 5/);
+    const coins = readFileSync(new URL('../src/data/apex-coins.ts', import.meta.url), 'utf8');
+    assert.match(coins, /awardQuestCoins/);
+  });
+});

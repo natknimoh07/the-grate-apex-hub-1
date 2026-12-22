@@ -3,17 +3,40 @@
 import { doc, getDoc, getDocFromServer, runTransaction, serverTimestamp } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 
+import { saveSynced, syncedValue } from '@/data/account-sync';
+import { awardQuestCoins } from '@/data/apex-coins';
+import { isQuestId, QUEST_IDS, type QuestId, questSetFor } from '@/data/learning/quest-rules';
 import { localDay } from '@/data/learning/weakest';
 import { getAuthenticatedLearningUserId, readLearningCache, subscribeToLearningAuthChanges, writeLearningCache } from '@/data/learning-sync';
 import { db } from '@/lib/firebase';
 
 // ── Daily quest marks ───────────────────────────────────────────────
 
-export type QuestMarks = { day: string; daily: boolean; label: boolean; study: boolean };
+// `daily` and `label` (and the old `study`) live in the account's dailyQuests record, whose shape the
+// published rules fix; every quest's tick, today's five and the weakest-20 count are also kept in
+// progress/{uid}.synced.quests, which the reminder server reads to skip what is already done.
+export type QuestMarks = {
+  day: string;
+  daily: boolean;
+  label: boolean;
+  study: boolean;
+  review: boolean;
+  weakest: boolean;
+  lesson: boolean;
+  quiz: boolean;
+  sprint: boolean;
+  stamp: boolean;
+  /** Today's five quests, fixed when the day's first screen worked them out (null until then). */
+  set: QuestId[] | null;
+  /** How many weakest questions the learner had when last looked at (null when not known). */
+  weakestLeft: number | null;
+};
+const QUESTS_SYNCED = 'quests';
+export type SyncedQuests = { day: string; done: QuestId[]; set: QuestId[] | null; weakestLeft: number | null };
 const QUEST_KEY = 'grateapex_daily_quest';
 /** How long finishing the Daily 10 waits for the server before it asks the learner to try again. */
 const DAILY_CLAIM_WAIT_MS = 12_000;
-const fresh = (): QuestMarks => ({ day: localDay(), daily: false, label: false, study: false });
+const fresh = (): QuestMarks => ({ day: localDay(), daily: false, label: false, study: false, review: false, weakest: false, lesson: false, quiz: false, sprint: false, stamp: false, set: null, weakestLeft: null });
 let marks: QuestMarks | null = null;
 let loadedForUser: string | null | undefined;
 let loading: Promise<void> | undefined;
@@ -31,12 +54,48 @@ function notify() {
 function mergeMarks(value: Partial<QuestMarks>) {
   if (value.day !== localDay()) return;
   const now = current();
+  const set = Array.isArray(value.set) ? value.set.filter(isQuestId) : null;
   marks = {
     ...now,
     daily: now.daily || value.daily === true,
     label: now.label || value.label === true,
     study: now.study || value.study === true,
+    review: now.review || value.review === true,
+    weakest: now.weakest || value.weakest === true,
+    lesson: now.lesson || value.lesson === true,
+    quiz: now.quiz || value.quiz === true,
+    sprint: now.sprint || value.sprint === true,
+    stamp: now.stamp || value.stamp === true,
+    // The first set made for the day (here or on another device) stays.
+    set: now.set ?? (set && set.length > 0 ? set : null),
+    weakestLeft: typeof value.weakestLeft === 'number' ? value.weakestLeft : now.weakestLeft,
   };
+}
+
+/** Which quests are ticked, as a list. */
+export const doneQuests = (value: QuestMarks): QuestId[] => QUEST_IDS.filter((id) => value[id]);
+
+/** The account's copy: every tick, today's five and the weakest count (see the reminder server). */
+function saveQuestsToAccount() {
+  const now = current();
+  saveSynced(QUESTS_SYNCED, { day: now.day, done: doneQuests(now), set: now.set, weakestLeft: now.weakestLeft } satisfies SyncedQuests);
+}
+
+async function saveQuestsLocally() {
+  await writeLearningCache(QUEST_KEY, JSON.stringify(current())).catch(() => undefined);
+}
+
+const coinsPaid = new Set<string>();
+/** Pays the coins for every finished quest that is one of today's five (a quest is paid once; the coin log says so). */
+function payQuestCoins() {
+  const now = current();
+  if (!now.set) return;
+  for (const id of now.set) {
+    const key = `${now.day}_${id}`;
+    if (!now[id] || coinsPaid.has(key)) continue;
+    coinsPaid.add(key);
+    void awardQuestCoins(now.day, id).catch(() => coinsPaid.delete(key));
+  }
 }
 
 async function load(): Promise<void> {
@@ -62,8 +121,19 @@ async function load(): Promise<void> {
       } catch {
         // The on-device copy remains usable offline; quiz starts still check the account transaction.
       }
+      try {
+        const synced = await syncedValue<Partial<SyncedQuests>>(QUESTS_SYNCED);
+        if (synced && synced.day === localDay() && (await getAuthenticatedLearningUserId()) === userId) {
+          const done = new Set((synced.done ?? []).filter(isQuestId));
+          mergeMarks({ day: synced.day, set: synced.set ?? null, weakestLeft: synced.weakestLeft ?? null, ...Object.fromEntries([...done].map((id) => [id, true])) } as Partial<QuestMarks>);
+          await saveQuestsLocally();
+        }
+      } catch {
+        // Offline: the device copy is used.
+      }
       void sendPendingClaim().catch(() => undefined);
     }
+    payQuestCoins();
   })().finally(() => {
     if (loadedForUser === userId) loading = undefined;
     notify();
@@ -131,7 +201,9 @@ async function tickDailyLocally(day: string) {
   if (day !== localDay()) return;
   marks = { ...current(), daily: true };
   notify();
-  await writeLearningCache(QUEST_KEY, JSON.stringify(marks)).catch(() => undefined);
+  await saveQuestsLocally();
+  saveQuestsToAccount();
+  payQuestCoins();
 }
 
 /** Sends a Daily 10 claim that could not reach the server when the learner finished (offline, free reads used up, rules not published yet). */
@@ -169,15 +241,22 @@ export async function completeDailyQuiz(sessionId: string, day = localDay()) {
   await tickDailyLocally(day);
 }
 
-/** Ticks one of today's quest steps, merging it into the account's daily record. */
-export async function markQuest(step: 'label' | 'study', day = localDay()) {
+/**
+ * Ticks one of today's quests (all eight can be ticked whatever today's five are: the reminders use it
+ * to know what is done). A tick is kept on the device and in the account's synced record; "label" also
+ * goes into the account's daily record, as before. Coins are paid when the quest is one of today's five.
+ */
+export async function markQuest(step: QuestId, day = localDay()) {
   await load();
   const now = current();
   if (day === localDay() && !now[step]) {
     marks = { ...now, [step]: true };
     notify();
-    await writeLearningCache(QUEST_KEY, JSON.stringify(marks)).catch(() => undefined);
+    await saveQuestsLocally();
+    saveQuestsToAccount();
+    payQuestCoins();
   }
+  if (step !== 'label') return;
 
   const userId = await getAuthenticatedLearningUserId();
   if (!userId) return;
@@ -186,12 +265,12 @@ export async function markQuest(step: 'label' | 'study', day = localDay()) {
       const ref = questRef(userId, day);
       const snapshot = await transaction.get(ref);
       const saved = snapshot.data();
-      if (saved?.[step] === true) return;
+      if (saved?.label === true) return;
       transaction.set(ref, {
         day,
         daily: saved?.daily === true,
-        label: saved?.label === true || step === 'label',
-        study: saved?.study === true || step === 'study',
+        label: true,
+        study: saved?.study === true,
         dailySessionId: typeof saved?.dailySessionId === 'string' ? saved.dailySessionId : '',
         dailyCompletedAt: saved?.dailyCompletedAt ?? null,
       });
@@ -199,6 +278,29 @@ export async function markQuest(step: 'label' | 'study', day = localDay()) {
   } catch (error) {
     console.warn('Could not sync daily quest progress:', error);
   }
+}
+
+/** Fixes today's five quests the first time a screen can say which ones are possible (the account's copy wins). */
+export async function ensureQuestSet(canDo: (id: QuestId) => boolean): Promise<void> {
+  await load();
+  const now = current();
+  if (now.set && now.set.length > 0) return;
+  const set = questSetFor(now.day, (id) => now[id] || canDo(id));
+  if (set.length === 0) return;
+  marks = { ...now, set };
+  notify();
+  await saveQuestsLocally();
+  saveQuestsToAccount();
+  payQuestCoins();
+}
+
+/** Remembers how many weakest questions there are, so the reminders do not mention an empty set. */
+export function noteWeakestLeft(count: number) {
+  const now = current();
+  if (now.weakestLeft === count) return;
+  marks = { ...now, weakestLeft: count };
+  void saveQuestsLocally();
+  saveQuestsToAccount();
 }
 
 export function useQuestMarks(): QuestMarks {
@@ -215,6 +317,7 @@ export function useQuestMarks(): QuestMarks {
 }
 
 subscribeToLearningAuthChanges(() => {
+  coinsPaid.clear();
   marks = fresh();
   loadedForUser = undefined;
   loading = undefined;

@@ -7,14 +7,15 @@
 //   one topic at a time).
 // - Confused pairs: the two answers a learner keeps mixing up (picked A when it
 //   was B), and a drill that asks both side by side.
-// - Daily quest: three small things a day, with a reward once all are done.
+// - Daily quest: five small things a day, each with Apex Coins, and XP once all are done.
 import type { ConceptMemory, QuestionMemory } from '@/data/learning/memory';
 
 export const DAILY_MIX_SIZE = 10;
 export const SPRINT_SECONDS = 120;
 export const SPRINT_POOL = 40;
 export const PAIR_DRILL_SIZE = 12;
-export const DAILY_QUEST_XP = 25;
+export * from '@/data/learning/quest-rules';
+export { QUEST_ALL_XP as DAILY_QUEST_XP } from '@/data/learning/quest-rules';
 
 // ── Daily 10 ────────────────────────────────────────────────────────
 
@@ -160,17 +161,7 @@ export function pairDrillIds(pairs: readonly ConfusedPair[], bank: readonly Dril
 
 // ── Daily quest ─────────────────────────────────────────────────────
 
-export type QuestStep = { id: 'daily' | 'label' | 'study'; label: string; done: boolean };
-
-/** Today's three steps. */
-export function dailyQuest(done: { daily: boolean; label: boolean; study: boolean }): { steps: QuestStep[]; complete: boolean } {
-  const steps: QuestStep[] = [
-    { id: 'daily', label: 'Finish your Daily 10', done: done.daily },
-    { id: 'label', label: 'Label a diagram', done: done.label },
-    { id: 'study', label: 'Finish a lesson, quiz or 2-minute sprint', done: done.study },
-  ];
-  return { steps, complete: steps.every((step) => step.done) };
-}
+// Five separate quests a day, each paying Apex Coins: see learning/quest-rules.ts.
 
 /** The best score in earlier sprints (correct answers in two minutes). */
 export function bestSprint(scores: readonly number[]): number | null {

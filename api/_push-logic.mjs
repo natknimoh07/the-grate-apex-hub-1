@@ -255,3 +255,126 @@ export function leagueNudge(rows, uid, tier) {
   }
   return null;
 }
+
+// ── The day's four reminder slots (owner, 2026-12-22) ─────────────────
+//
+// "Notifications should be sent throughout the day at various times but not too disturbing."
+// Every learner gets at most four reminders a day, in their own local time, each about one thing:
+//
+//   08:00  Daily 10          "Have you done your Daily 10?"
+//   13:00  Spaced review     "N topics are due. Have you done your spaced review?"
+//   17:00  Your weakest 20   "Have you practised your weakest 20?"
+//   20:00  Streak at risk, or "Have you stamped a friend today?" (a learner's own reminder hour, if
+//          they chose one in Settings, replaces 20:00)
+//
+// A slot is skipped when its habit is already done today (the app writes the ticks to
+// progress/{uid}.synced.quests), when the learner switched that kind off, or when nothing is waiting.
+// Learners away for 3 to 14 days get only the evening slot, and only every other day; after 14 days
+// nothing. No one is left out and nothing is sent twice: each slot is its own hour, and a run is
+// hourly (GitHub Actions, .github/workflows/reminders.yml).
+
+export const SLOT_HOURS = { morning: 8, midday: 13, afternoon: 17, evening: 20 };
+/** A review reminder is worth sending when at least this many topics are due. */
+export const SLOT_REVIEW_MIN_DUE = 3;
+/** Past this many days away, the daily reminders stop. */
+export const SLOT_AWAY_DAYS = 14;
+
+/** Whole days between two 'YYYY-MM-DD' days (later minus earlier). */
+export function daysBetween(earlier, later) {
+  const n = (day) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day));
+    return m ? Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86_400_000) : NaN;
+  };
+  return n(later) - n(earlier);
+}
+
+/** Which slot this local hour is, or null. `evening` is 20 unless the learner chose another hour. */
+export function slotAtHour(hour, wantedEvening) {
+  const evening = Number.isInteger(wantedEvening) && wantedEvening >= 0 && wantedEvening <= 23 ? wantedEvening : SLOT_HOURS.evening;
+  if (hour === SLOT_HOURS.morning) return 'morning';
+  if (hour === SLOT_HOURS.midday) return 'midday';
+  if (hour === SLOT_HOURS.afternoon) return 'afternoon';
+  if (hour === evening) return 'evening';
+  return null;
+}
+
+/** The local hours that need a pass at this moment, so a run can stop at once when none of the learners' zones fits. */
+export function slotHoursToCheck(extraEveningHours = []) {
+  return new Set([...Object.values(SLOT_HOURS), ...extraEveningHours.filter((h) => Number.isInteger(h) && h >= 0 && h <= 23)]);
+}
+
+/**
+ * The ticks the app saved for today (progress/{uid}.synced.quests), or empty ones when they are from another day.
+ * `weakestLeft` is null when the app has not said how many weakest questions there are.
+ */
+export function questTicks(synced, today) {
+  const quests = synced?.quests;
+  if (!quests || quests.day !== today) return { done: new Set(), weakestLeft: null };
+  const done = new Set(Array.isArray(quests.done) ? quests.done.filter((id) => typeof id === 'string') : []);
+  return { done, weakestLeft: typeof quests.weakestLeft === 'number' ? quests.weakestLeft : null };
+}
+
+/**
+ * The reminder for one learner in one slot, or null. `facts`:
+ *   today, lastActivityDate, streak, synced (progress.synced), due (review topics due),
+ *   preferencesOff: { learning, streak } (true when the learner turned that kind off).
+ * Returns { title, body, tag, href, kind: 'learningReminders' | 'streakReminders', image?, actions? }.
+ */
+export function slotMessage(slot, { today, lastActivityDate, streak, synced, due = 0, now = Date.now(), tz = 0 }) {
+  const away = typeof lastActivityDate === 'string' ? daysBetween(lastActivityDate, today) : Infinity;
+  if (!(away <= SLOT_AWAY_DAYS)) return null;
+  // Away for 3+ days: only the evening reminder, every other day.
+  if (away >= 3 && (slot !== 'evening' || Math.floor(Date.parse(`${today}T00:00:00Z`) / 86_400_000) % 2 !== 0)) return null;
+  const { done, weakestLeft } = questTicks(synced, today);
+  const tag = `slot:${slot}:${today}`;
+
+  if (slot === 'morning') {
+    if (done.has('daily')) return null;
+    return {
+      title: 'Have you done your Daily 10?',
+      body: 'Ten mixed questions, about three minutes. A good way to start the day.',
+      tag, kind: 'learningReminders', href: '/learn?open=daily&from=push',
+      actions: [{ action: 'daily', title: 'Start Daily 10', href: '/learn?open=daily&from=push' }],
+    };
+  }
+  if (slot === 'midday') {
+    if (done.has('review') || due < SLOT_REVIEW_MIN_DUE) return null;
+    return {
+      title: `${due} topics are due for review`,
+      body: 'Have you done your spaced review? A few minutes now helps you remember them.',
+      tag, kind: 'learningReminders', href: '/learn/review?focus=due&from=push', image: 'review',
+      actions: [{ action: 'review', title: 'Review now', href: '/learn/review?focus=due&from=push' }],
+    };
+  }
+  if (slot === 'afternoon') {
+    if (done.has('weakest') || weakestLeft === 0) return null;
+    return {
+      title: 'Have you practised your weakest 20?',
+      body: 'The questions you miss most are waiting for you. Twenty questions, then you are done for the day.',
+      tag, kind: 'learningReminders', href: '/learn?from=push',
+      actions: [{ action: 'weakest', title: 'Open Study', href: '/learn?from=push' }],
+    };
+  }
+  // evening: the streak first, then the stamp
+  if (streakAtRisk(streak, lastActivityDate, now, tz)) {
+    return {
+      title: `Your ${streak}-day streak is at risk`,
+      body: 'Complete a lesson today to keep it going.',
+      tag: `streak:${today}`, kind: 'streakReminders', href: '/learn?from=push', image: 'streak',
+      actions: [
+        { action: 'study', title: 'Continue lesson', href: '/learn?from=push' },
+        { action: 'daily', title: 'Daily 10', href: '/learn?open=daily&from=push' },
+      ],
+    };
+  }
+  if (done.has('stamp')) return null;
+  const stamp = synced?.stampStreak;
+  const alive = stamp && typeof stamp.count === 'number' && (stamp.last === today || stamp.last === localDay(now - 86_400_000, tz).key);
+  if (stamp && stamp.last === today) return null;
+  return {
+    title: 'Have you stamped a friend today?',
+    body: alive ? `Keep your ${stamp.count}-day stamp streak going: today's stamp is worth more XP.` : 'Send a friend a question. Stamp every day and each stamp earns more XP.',
+    tag, kind: 'learningReminders', href: '/social?from=push',
+    actions: [{ action: 'stamp', title: 'Open Connect', href: '/social?from=push' }],
+  };
+}

@@ -3,6 +3,7 @@ import { collection, doc, getDoc, getDocs, limit, query, runTransaction, serverT
 
 import { auth, db } from '@/lib/firebase';
 import { canRestore, RESTORE_COST } from '@/data/learning/streak-rules';
+import { QUEST_COINS } from '@/data/learning/quest-rules';
 import { dayKey } from '@/data/learning/time';
 import { restoreLostStreak, streakProtection } from '@/data/progress';
 import { announceGift } from '@/lib/web-push';
@@ -16,11 +17,11 @@ export const LESSON_COINS = 10;
 // Every coin that comes in is written with an entry in users/{uid}/coinLog/{kind}_{ref},
 // in the same transaction. The rules (firestore.grate-apex.rules → coinLog) let the balance go up
 // only by a logged amount, once per entry, and only for something real: a lesson
-// completed (+10), an Apex Challenge played (+10), a topic finished (+5), a friend's
-// gift claimed, or a refund of an earlier payment. Spending writes a 'spend' entry, so
+// completed (+10), an Apex Challenge played (+10), a topic finished (+5), a daily quest
+// finished (+5, once per quest per day), a friend's gift claimed, or a refund of an earlier payment. Spending writes a 'spend' entry, so
 // a refund can only give back what was really paid. Until those rules are published the
 // old rules refuse coinLog, so each step falls back to the plain balance update.
-type CoinKind = 'lesson' | 'apex' | 'topic' | 'gift' | 'refund' | 'spend';
+type CoinKind = 'lesson' | 'apex' | 'topic' | 'quest' | 'gift' | 'refund' | 'spend';
 
 // ─── "+10 Apex Coins" ──────────────────────────────────────────────────
 // Coins earned (lessons, Apex Challenges, topics) are announced here; the floating
@@ -34,7 +35,7 @@ export function onCoinsGained(listener: (gain: CoinGain) => void) {
 function announceGain(gain: CoinGain) {
   gainListeners.forEach((listener) => listener(gain));
 }
-const GAIN_LABEL: Partial<Record<CoinKind, string>> = { lesson: 'Lesson completed', apex: 'Apex Challenge', topic: 'Topic finished' };
+const GAIN_LABEL: Partial<Record<CoinKind, string>> = { lesson: 'Lesson completed', apex: 'Apex Challenge', topic: 'Topic finished', quest: 'Quest completed' };
 const isRefused = (error: unknown) => (error as { code?: string })?.code === 'permission-denied';
 
 /**
@@ -76,6 +77,11 @@ async function creditOnce(kind: CoinKind, ref: string, amount: number, extra?: (
       return balance;
     });
   }
+}
+
+/** +5 Apex Coins for finishing one of today's quests, once per quest per day (the coin log entry is quest_<day>_<quest>). */
+export async function awardQuestCoins(day: string, quest: string): Promise<number | null> {
+  return credit('quest', `${day}_${quest}`, QUEST_COINS);
 }
 
 /**
