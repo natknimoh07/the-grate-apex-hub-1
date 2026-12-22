@@ -114,3 +114,49 @@ describe('embryology lecture pictures (data/embryology-pictures.ts)', () => {
     }
   });
 });
+
+describe('lecture-deck pictures (data/hb2-deck-pictures.ts)', () => {
+  it('sit on real sections, exist, name their slide and carry their own note', async () => {
+    const { HB2_DECK_PICTURES } = await import('@/data/hb2-deck-pictures');
+    checkSections(HB2_DECK_PICTURES, 'HB2_DECK_PICTURES');
+    const notes = new Set();
+    let count = 0;
+    for (const sections of Object.values(HB2_DECK_PICTURES)) {
+      for (const items of Object.values(sections)) {
+        for (const item of items) {
+          count++;
+          assert.ok(existsSync(new URL(`../public${item.src}`, import.meta.url)), `missing public${item.src}`);
+          assert.ok(item.slide > 0 && /^Lecture slide \d+, /.test(item.credit), `${item.src}: credit`);
+          assert.ok(item.caption.length > 15, `${item.src}: caption`);
+          assert.ok(item.note.length > 150 && item.note.includes('Look for:'), `${item.src}: note`);
+          assert.ok(!notes.has(item.note), `${item.src}: note repeated`);
+          notes.add(item.note);
+        }
+      }
+    }
+    assert.ok(count >= 150, `only ${count} deck pictures`);
+  });
+
+  it('reach the reader: the merged slide pictures keep the micrographs and the deck pictures of one section', async () => {
+    const { SLIDE_PICTURES } = await import('@/data/slide-pictures');
+    const resp = SLIDE_PICTURES['respiratory-system-micro-1']['Respiratory epithelium'];
+    assert.ok(resp.some((p) => p.src.startsWith('/figures/hb1-micro/')), 'atlas micrographs kept');
+    assert.ok(resp.some((p) => p.src.startsWith('/figures/respiratory-system-micro/')), 'deck pictures added');
+  });
+
+  it('every micro and embryology lesson now has pictures in most of its sections', async () => {
+    const wanted = { 'cardiovascular-system-micro': 0.7, 'respiratory-system-micro': 0.7, embryology: 0.3 };
+    for (const [topicId, share] of Object.entries(wanted)) {
+      const { topic } = builtTopics.find((t) => t.topic.id === topicId);
+      let withPicture = 0;
+      let total = 0;
+      for (const lesson of topic.lessons) {
+        lesson.chunks.forEach((chunk, index) => {
+          total++;
+          if (illustrationsFor(lesson.id, chunk.title, index + 1).length) withPicture++;
+        });
+      }
+      assert.ok(withPicture / total >= share, `${topicId}: ${withPicture}/${total} sections have a picture`);
+    }
+  });
+});

@@ -124,12 +124,22 @@ export const ANATOMY_OPENSTAX: Record<string, Record<string, Illustration[]>> = 
         'The elbow joint in a section from the side (a), and its ligaments from the side (b) and from the inside (c).',
         'The humerus meets the ulna at the trochlea (the hinge that allows bending) and the radius at the capitulum. The capsule is strengthened at the sides by two collateral ligaments: the radial collateral ligament on the lateral side, and the ulnar collateral ligament on the medial side. The annular ligament is a ring that holds the head of the radius against the ulna while it turns. In the section, notice the olecranon bursa and the fat pads.'),
     ],
+    'Radioulnar Joints, the TFCC and the Radiocarpal Joint': [
+      pic('806-hand-and-wrist.jpg', 1000, 805,
+        'The bones of the wrist and hand, seen from the front.',
+        'Look at the proximal row of carpal bones. The radiocarpal joint is the joint between the lower end of the radius and the scaphoid and lunate, which is why a fall on the outstretched hand most often injures the scaphoid and the radius. The ulna does not reach the carpus directly: the articular disc of the triangular fibrocartilage complex lies between the ulna and the carpal bones. Find the bones you would feel when you press on the wrist, and keep their positions in mind for the snuffbox.'),
+    ],
   },
   'head-and-neck-3': {
     'Bony Orbit and its Openings': [
       pic('704-skull-01.jpg', 1000, 846,
         'The skull from the front, with the orbit and its openings named.',
         'Each orbit is a pyramid made by seven bones: the frontal, maxilla, zygomatic, sphenoid, ethmoid, lacrimal and palatine. Its openings carry the structures that serve the eye. The optic canal passes the optic nerve and the ophthalmic artery, the superior orbital fissure passes the nerves to the eye muscles, and the inferior orbital fissure lies below it. The supraorbital foramen (above the orbit) and the infraorbital foramen (below it) pass the nerves of the forehead and the cheek.'),
+    ],
+    'Lacrimal Apparatus and the Eye': [
+      pic('1413-structure-of-the-eye.jpg', 1000, 571,
+        'The eye in section: cornea, lens, chambers, retina and optic nerve.',
+        'Tears are made by the lacrimal gland and spread across the front of this eye, then drained by the lacrimal puncta at the medial corner. The picture shows the structure those tears protect: the transparent cornea at the front, the lens behind the pupil, the fluid-filled chambers, and the retina at the back, which sends signals to the brain along the optic nerve. The orbit and its muscles hold and move this eyeball.'),
     ],
   },
   'head-and-neck-5': {
@@ -299,6 +309,224 @@ export const ANATOMY_OPENSTAX: Record<string, Record<string, Illustration[]>> = 
       pic('911-body-movements-page1.jpg', 844, 1000,
         'The common movements at synovial joints.',
         'Flexion decreases the angle at a joint and extension increases it; the head and neck, the shoulder, the vertebral column and the knee all show them. Abduction moves a limb away from the midline, adduction brings it back, and circumduction draws a circle. Rotation turns a part around its long axis, and can be medial or lateral. Name the joint, then the movement.'),
+    ],
+  },
+  // Embryology lessons 8–15, 17 and 18 (owner, 2026-12-22: "finish 100%"): no lecture deck for these, so the
+  // OpenStax figures already on disk are used, each placed where the section's own idea is drawn. Where a picture
+  // shows the adult result of a development (heart valves, colon, lungs), the note says so.
+  'embryology-8': {
+    'The seminiferous tubule, Sertoli cells and Leydig cells': [
+      pic('figure-28-01-03.jpg', 743, 686,
+        'A testis cut open: its lobules of coiled seminiferous tubules and the ducts that drain them.',
+        'Follow the sperm\u2019s route out. The testis is divided into lobules by septa that run in from the tough tunica albuginea, and each lobule is packed with seminiferous tubules, the coiled tubes where sperm are made. The tubules join the straight tubules, then the rete testis, then the efferent ductules, and reach the head of the epididymis, which wraps around the testis and carries on as the ductus deferens. The Leydig cells sit between the tubules, so they do not appear as separate structures here.'),
+    ],
+    'Spermiogenesis and the control of spermatogenesis': [
+      pic('figure-28-01-05.jpg', 727, 198,
+        'A finished spermatozoon: head, mid-piece, tail and end piece.',
+        'Spermiogenesis is the reshaping you see here. The head holds the nucleus (the haploid DNA) with the acrosome, the cap of enzymes, over its front. The mid-piece is packed with mitochondria, the energy supply, and the long tail is a flagellum built around an axial filament that drives the swimming. Nearly all the cytoplasm has been shed, which is why the cell is so light and streamlined.'),
+      pic('figure-28-01-07.jpg', 1000, 672,
+        'The hypothalamus\u2013pituitary\u2013testis loop that controls testosterone and sperm production.',
+        'Read the numbers in order. GnRH from the hypothalamus makes the pituitary release LH and FSH. LH acts on the Leydig cells, which release testosterone; FSH acts on the Sertoli cells, which release androgen-binding protein (keeping testosterone high inside the tubule) and inhibin. The two negative-feedback arrows are the point: inhibin switches off FSH, and testosterone switches off GnRH and LH, so the system holds itself steady.'),
+    ],
+  },
+  'embryology-9': {
+    'Oogenesis before birth': [
+      pic('figure-28-02-03.jpg', 690, 578,
+        'Oogenesis: the three arrests and the polar bodies.',
+        'The horizontal lines divide time. Before birth the oogonium divides by mitosis and the primary oocyte begins meiosis I, then stops in prophase I. After puberty one oocyte a cycle resumes meiosis I and stops again at metaphase II as a secondary oocyte; the first polar body is cast off. Only if a sperm enters does meiosis II finish, giving the mature ovum and a second polar body. The three small cells are polar bodies: they carry chromosomes but almost no cytoplasm, which is how the ovum keeps its size.'),
+    ],
+    'Follicle development': [
+      pic('figure-28-02-07.jpg', 585, 1000,
+        'Follicle stages, the ovarian and uterine cycles and the hormone levels across 28 days.',
+        'Start at the top: primordial, primary, secondary and tertiary follicles, with many lost to atresia and one selected each cycle. Under it the ovarian cycle runs left to right, follicular phase to ovulation at day 14, and the uterine cycle sits beneath it so you can line the two up. The bottom graphs show the cause: a rise in oestrogen from the growing follicle, then a surge of LH (and FSH) that triggers ovulation.'),
+    ],
+    'The corpus luteum': [
+      pic('figure-28-02-07.jpg', 585, 1000,
+        'The luteal phase: corpus luteum, corpus albicans and the progesterone peak.',
+        'Now read only the right half, after day 14. The ruptured follicle becomes the corpus luteum, which grows until about day 21 and then shrinks to the corpus albicans, a scar, if no pregnancy follows. The hormone graph shows why: progesterone peaks with the corpus luteum, and oestrogen rises again a little. The thick, glandular secretory phase of the uterus is built under that progesterone, which is the tissue the embryo will need if it implants.'),
+    ],
+  },
+  'embryology-10': {
+    'Implantation and the decidual reaction': [
+      pic('2905-implantation.jpg', 799, 1000,
+        'Implantation in three steps, and the usual site on the uterine wall.',
+        'Step 1: the blastocyst attaches to the uterine lining and digests its way in. Step 2: the endometrium grows over it and shuts the surface behind it, so the embryo ends up buried in the wall. Step 3 shows the embryo growing inside the endometrium. The box at the bottom right marks the commonest site, the posterior wall of the body of the uterus (purple), in front and side views; a site low in the uterus or in the tube is where problems start.'),
+    ],
+    'hCG and progesterone': [
+      pic('2919-hormones-initiating-labor-02.jpg', 1000, 561,
+        'Hormone levels through the 40 weeks of pregnancy.',
+        'Find hCG first: it rises very steeply from about week 4, peaks near week 10 and then falls to a low plateau. That early peak is what keeps the corpus luteum making progesterone until the placenta can take over. The progesterone and oestrogen curves start low and climb for the whole pregnancy, which shows the placenta becoming the main hormone factory.'),
+    ],
+    'Oestrogens, hCS and relaxin': [
+      pic('2917-size-of-uterus-throughout-pregnancy-02.jpg', 750, 1000,
+        'How far the uterus reaches at the end of each trimester.',
+        'The three shaded areas show the uterus growing up out of the pelvis: it is still a pelvic organ at the end of the first trimester, reaches about the navel by the end of the second and fills the upper abdomen at term. Oestrogens drive this growth of the muscle wall, and the same rising oestrogen is also behind the enlargement of the breasts and the other changes of pregnancy.'),
+    ],
+    'Birth and the delivery of the placenta': [
+      pic('2920-stages-of-childbirth-02.jpg', 703, 1100,
+        'The three stages of labour: dilation, delivery of the baby, delivery of the placenta.',
+        'Stage 1 is the cervix opening from closed to more than 10 cm across. Stage 2 is the delivery itself, in the four steps shown: the head, rotation and the anterior shoulder, the posterior shoulder, then the body and cord. Stage 3, bottom row, is the placenta separating from the wall and being expelled with the membranes. The picture is a good way to remember the order, because a question may ask which stage each event belongs to.'),
+    ],
+  },
+  'embryology-11': {
+    'Semen analysis: the terms': [
+      pic('figure-28-01-05.jpg', 727, 198,
+        'A normal spermatozoon, the shape a semen analysis compares each sperm with.',
+        'Morphology means shape, and this is the reference shape: an oval head with the acrosome cap, a short mid-piece full of mitochondria and one long straight tail. A sperm with a double head, a bent tail or a missing mid-piece would be counted as abnormal. Count and motility are judged on the same sample: how many sperm there are and what fraction swim well, which depends on the tail and the mitochondria shown here.'),
+    ],
+  },
+  'embryology-12': {
+    'Septation of the atria and ventricles': [
+      pic('2011-heart-valves.jpg', 1000, 798,
+        'The four heart valves seen from above: the finished result of septation.',
+        'This is the adult heart with the atria removed, so the four valves can be seen in one plane. The two atrioventricular valves (tricuspid on the right, bicuspid or mitral on the left) are the openings that were the common atrioventricular canal before the endocardial cushions divided it. The aortic and pulmonary valves sit in front, where the single outflow tract was divided into two vessels. A fault in any of these partitions is a congenital septal or valve defect.'),
+    ],
+  },
+  'embryology-13': {
+    'The primitive gut and its rotation': [
+      pic('2420-large-intestine.jpg', 633, 427,
+        'The large intestine in its final position, framing the small intestine.',
+        'Use this as the answer to the question \u201cwhere did the gut end up?\u201d. The caecum with the appendix is low on the right, the ascending colon runs up the right side, the transverse colon crosses the top and the descending colon runs down the left. That arrangement exists because the midgut loop turned anticlockwise, seen from the front, so the caecum finished on the right. If the turn is incomplete or goes the wrong way the colon and caecum sit in the wrong place, which is malrotation.'),
+    ],
+    'The pancreas, liver and gallbladder': [
+      pic('2425-gallbladder.jpg', 787, 641,
+        'The liver, gallbladder and the bile ducts that join them to the duodenum.',
+        'The bile ducts all grow from the foregut diverticulum, the liver bud, and keep their connection to the gut. The right and left hepatic ducts drain the liver and join as the common hepatic duct. The cystic duct runs to the gallbladder, a side-branch that stores bile, and where it meets the common hepatic duct the common bile duct begins and carries bile down to the duodenum. The gallbladder and cystic duct start as a small bud from the bile duct, and that is why the cystic duct joins it from the side.'),
+    ],
+  },
+  'embryology-14': {
+    'The pharyngeal arches and the tongue and thyroid': [
+      pic('2306-the-larynx.jpg', 1000, 922,
+        'The larynx and hyoid, with the cartilages made from the pharyngeal arches.',
+        'The skeleton of the neck here comes from the pharyngeal arches. The hyoid bone at the top is built from the second and third arches. The thyroid and cricoid cartilages below it come from the fourth to sixth arches, which is why the nerves of those arches, the branches of the vagus, supply the larynx. The tongue and thyroid gland both start in the floor of the pharynx and move down the neck, and the thyroid gland ends in front of the larynx, below the hyoid, with a thin thyroglossal track behind it that normally disappears.'),
+    ],
+    'Lung development and surfactant': [
+      pic('2312-gross-anatomy-of-the-lungs.jpg', 1000, 688,
+        'The two lungs with the trachea and the branching bronchi.',
+        'The bronchial tree here is the product of the lung bud branching again and again: the bud gives the trachea and two primary bronchi, the primary bronchi divide into three lobar bronchi on the right and two on the left, and those give the segmental bronchi. The count of lobes (three and two) follows the count of branches at that level. What the picture cannot show is the air sacs at the ends of the tree, which mature last and need surfactant before a baby born early can breathe.'),
+    ],
+  },
+  'embryology-15': {
+    'The kidney and the bladder': [
+      pic('2608-kidney-position-in-abdomen.jpg', 1000, 739,
+        'The adult kidneys beside the vertebral column, with the ureters running down to the pelvis.',
+        'The kidneys here lie high, at about T12 to L3, but they started their development in the pelvis. They moved up (ascended) as the body grew, taking their blood supply from higher arteries as they went, and the ureters grew longer. A kidney that stops on the way is a pelvic kidney, and kidneys that are joined across the midline at the lower poles, caught under the inferior mesenteric artery, make a horseshoe kidney. Check both against the position shown.'),
+    ],
+    'Descent of the testis': [
+      pic('figure-28-01-03.jpg', 743, 686,
+        'The testis in its scrotum with the spermatic cord running up into the inguinal canal.',
+        'The testis does not begin here. It forms inside the abdomen and travels down through the inguinal canal to the scrotum, pulling its vessels and the ductus deferens behind it, and these make the spermatic cord at the top of the picture. A sleeve of peritoneum goes with it and becomes the tunica vaginalis around the testis. If that connection stays open, or the testis stops on the way, you get an inguinal hernia or an undescended testis.'),
+    ],
+  },
+  'embryology-17': {
+    'Making sperm: the lecture\u2019s details': [
+      pic('figure-28-01-03.jpg', 743, 686,
+        'Where spermatogenesis happens: inside the coiled seminiferous tubules of each lobule.',
+        'Every step of this lecture section takes place inside one of the coiled tubules drawn in the lobules here. The stem cells and the cells in meiosis lie in the wall of the tubule, and the finished sperm move into the centre and are swept on toward the rete testis. Only after the epididymis, shown wrapped around the testis, are they stored, still not able to fertilize until capacitation in the female tract.'),
+    ],
+    'Making eggs: two arrests and the age effect': [
+      pic('figure-28-02-03.jpg', 690, 578,
+        'The two arrests of the oocyte, shown with red, amber and green lights.',
+        'The traffic lights mark where the oocyte is stopped. Red: prophase I, from before birth until ovulation, which can be decades. Red again: metaphase II, until a sperm enters. Green: meiosis completes immediately after the sperm penetrates the oocyte. The first long arrest is why age matters: an oocyte that has waited for years has had much longer to collect errors in chromosome separation.'),
+    ],
+    'The fertilization checkpoints': [
+      pic('2901-sperm-fertilization.jpg', 1000, 690,
+        'Sperm reach the oocyte through the corona radiata and then the zona pellucida.',
+        'Count the barriers the sperm must pass in order: first the layer of corona radiata cells, then the zona pellucida, then the oocyte\u2019s own membrane. Each is a checkpoint, and an unexplained-infertility case may fail at any of them even when the sperm have arrived. The acrosome enzymes released at the zona are what let the sperm through; if the acrosome is missing or does not react, the sperm stays outside.'),
+    ],
+  },
+  'embryology-18': {
+    'Week 1: from zygote to blastocyst': [
+      pic('2903-preembryonic-cleavages-02.jpg', 1000, 877,
+        'The first week: the zygote divides into smaller and smaller cells, then forms a blastocyst.',
+        'Read the stages as a sequence in time: zygote, two cells, four cells, the solid ball called the morula and then the blastocyst, a hollow ball with a cluster of cells at one side. The cells get smaller at every division, because there is no growth between cleavages and the whole mass stays about the size of the zygote. In the blastocyst the inner cell mass will become the embryo and the outer layer will form the placenta.'),
+    ],
+    'A receptive endometrium and the three stages of implantation': [
+      pic('2905-implantation.jpg', 799, 1000,
+        'Attachment, burial and growth of the embryo in the endometrium.',
+        'The lecture\u2019s three stages of implantation are apposition, adhesion and invasion, and they map onto the first two panels here: the blastocyst settles on the lining, attaches, and then digests its way in as the endometrium closes over it. The need for a receptive endometrium is why the timing matters, since the lining is ready only for a few days in the cycle. The posterior wall of the uterus, shown at the bottom right, is where this usually occurs.'),
+    ],
+    'The week of twos': [
+      pic('2907-embroyonic-disc-amniotic-cavity-yolk-sac-02.jpg', 1000, 690,
+        'The bilaminar disc with the amniotic cavity above it and the yolk sac below.',
+        'The \u201cweek of twos\u201d is the second week, when everything comes in pairs. The disc has two layers (epiblast and hypoblast), there are two cavities (the amniotic cavity next to the epiblast and the yolk sac next to the hypoblast), and the trophoblast is also in two layers. Name each pair as you look at the picture, and then place the embryo between the two cavities.'),
+    ],
+    'Clinical notes: hCG, out-of-phase development and superfecundation': [
+      pic('2919-hormones-initiating-labor-02.jpg', 1000, 561,
+        'hCG rising ahead of the other pregnancy hormones.',
+        'The clinical point is the timing of hCG. It is made by the trophoblast and is the first hormone to rise steeply, from about week 4 of this graph, long before oestrogen and progesterone. That is why pregnancy tests detect it, and why a level that rises more slowly than it should is a clue that the pregnancy is not developing normally.'),
+    ],
+  },
+  'cardiovascular-system-micro-4': {
+    'Venules and small veins': [
+      pic('2108-capillary-exchangen.jpg', 1000, 466,
+        'A capillary from its arterial end to its venous end, with the direction of fluid movement.',
+        'Venules begin where this picture ends. Fluid leaves the capillary at the arterial end, where pressure pushes it out, and most of it is drawn back at the venous end. The postcapillary venule that follows has the loosest junctions between its endothelial cells of the whole microvasculature, so this is where white cells leave the blood during inflammation, and where leaking fluid collects as oedema. That is why a swelling forms around an inflamed area.'),
+    ],
+    'Atypical blood vessels': [
+      pic('2014ab-coronary-blood-vessels.jpg', 1000, 918,
+        'The coronary arteries and cardiac veins on the surface of the heart, in front and behind.',
+        'These are the first of the atypical vessels in the lecture: medium-sized muscular arteries that arise from the proximal ascending aorta and run on the surface of the heart. The right coronary, the left coronary with its anterior interventricular and circumflex branches, and the marginal and posterior interventricular arteries are all visible. Their walls are thicker than those of comparable limb arteries, and a narrowing here by atherosclerosis starves the heart muscle of oxygen. The veins in blue drain to the coronary sinus on the back of the heart.'),
+      pic('1315-brain-sinuses.jpg', 1000, 758,
+        'The dural venous sinuses of the cranial cavity, in a side view of the head.',
+        'The dural venous sinuses are the lecture\u2019s second atypical example: broad channels between the layers of dura mater, lined with endothelium and with no smooth muscle in their walls. In the picture the superior and inferior sagittal sinuses run along the top and the straight sinus joins them at the confluence of sinuses. The blood then moves through the transverse and sigmoid sinuses to the jugular vein. The arrows show the direction of flow.'),
+    ],
+  },
+  'head-and-neck-6': {
+    'The External Ear': [
+      pic('1404-the-structures-of-the-ear.jpg', 1000, 639,
+        'The three parts of the ear in section, with the external ear on the left.',
+        'The external ear is the left third of the picture: the auricle collects sound and the external ear canal carries it to the tympanic membrane (eardrum), which is where the external ear ends. The brackets under the picture mark the three parts, and the sound has to cross all of them in order. Everything to the right of the eardrum is in the temporal bone, which is why an infection of the middle ear can spread to the structures around it.'),
+    ],
+    'The Middle Ear': [
+      pic('1404-the-structures-of-the-ear.jpg', 1000, 639,
+        'The tympanic cavity with the three ear bones, the oval and round windows and the Eustachian tube.',
+        'Follow the vibration across the middle bracket: the tympanic membrane moves the malleus, which moves the incus, which moves the stapes, and the stapes pushes on the oval window of the inner ear. The round window below it lets the fluid of the cochlea move. The Eustachian tube (the auditory tube) runs from the cavity down to the nasopharynx, and it is the route by which a throat infection reaches the middle ear.'),
+    ],
+    'The Inner Ear and Development of the Ear': [
+      pic('1406-cochlea.jpg', 1000, 483,
+        'A section across the cochlea, with the organ of Corti and the spiral ganglion.',
+        'The cochlea is a tube coiled like a snail, and this is a slice through one turn. It has three channels: the scala vestibuli above, the scala tympani below and the cochlear duct between them. The organ of Corti sits on the basilar membrane inside the cochlear duct, under the tectorial membrane, and its hair cells turn vibration into nerve signals. Those travel through the spiral ganglion into the cochlear branch of cranial nerve VIII.'),
+    ],
+  },
+  'head-and-neck-8': {
+    'Oculomotor, Trochlear and Abducent Nerves': [
+      pic('1412-extraocular-muscles.jpg', 1000, 385,
+        'The six muscles that move the eye, in side and front views, with the trochlea.',
+        'These three nerves supply the muscles drawn here. The abducent nerve (VI) supplies only the lateral rectus. The trochlear nerve (IV) supplies only the superior oblique, whose tendon turns through the trochlea at the top inner corner. The oculomotor nerve (III) supplies the rest: superior, inferior and medial rectus and the inferior oblique, as well as the muscle that lifts the eyelid. The red arrows in the right-hand picture show how each muscle pulls the eye.'),
+    ],
+  },
+  'head-and-neck-9': {
+    'Vestibulocochlear and Glossopharyngeal Nerves': [
+      pic('1404-the-structures-of-the-ear.jpg', 1000, 639,
+        'The vestibular and cochlear nerves leaving the inner ear.',
+        'The vestibulocochlear nerve is shown on the right of the picture in yellow, as two bundles. The cochlear nerve comes from the cochlea and carries hearing. The vestibular nerve comes from the vestibule and the semicircular canals and carries balance. The two join into one nerve that crosses the internal acoustic meatus on its way to the brainstem. Damage to this nerve therefore gives deafness, tinnitus and vertigo together.'),
+    ],
+  },
+  'head-and-neck-10': {
+    'Functions and Cartilages': [
+      pic('2306-the-larynx.jpg', 1000, 922,
+        'The cartilages of the larynx from the front (top) and from the right (below).',
+        'Find the three large single cartilages first: the epiglottis at the top, the thyroid cartilage with its laryngeal prominence (the Adam\u2019s apple) and the ring-shaped cricoid cartilage at the bottom, which sits on the first tracheal ring. The smaller paired arytenoid, corniculate and cuneiform cartilages are visible only in the side view. The arytenoids matter most: the vocal folds attach to them, and the muscles that rotate them open and close the glottis.'),
+    ],
+  },
+  'neuroanatomy-5': {
+    'The Basal Nuclei': [
+      pic('1308-frontal-section-basal-nuclei.jpg', 684, 535,
+        'A frontal section through the brain showing the basal nuclei.',
+        'Locate the nuclei next to the lateral ventricles. The caudate nucleus lies against the wall of the ventricle, the putamen is outside it, and the globus pallidus is medial to the putamen. The caudate and putamen together make the striatum; the putamen and globus pallidus together make the lentiform nucleus. The white band between them, the internal capsule, carries the fibres that go to and from the cortex, which is why a stroke there is so damaging.'),
+    ],
+  },
+  'neuroanatomy-8': {
+    'Arachnoid and Pia Mater': [
+      pic('1316-meningeal-layersn.jpg', 949, 515,
+        'The meninges in a frontal section through the top of the head.',
+        'Read the layers from outside to inside: bone, dura mater (the two layers with the superior sagittal sinus between them), a thin subdural space, the arachnoid mater, the subarachnoid space crossed by arachnoid trabeculae, and the pia mater, which follows the surface of the brain into every sulcus. The arachnoid granulation (villus) pushes into the sagittal sinus; that is where cerebrospinal fluid returns to the blood.'),
+    ],
+    'Meningeal Spaces and Cisterns': [
+      pic('1317-cfs-circulation.jpg', 1000, 651,
+        'The path of cerebrospinal fluid from the choroid plexus to the venous sinus.',
+        'The subarachnoid space is the blue space around the brain, and the fluid in it is made in the ventricles. Follow the arrows: choroid plexus in the lateral ventricle, through the interventricular foramen to the third ventricle, down the cerebral aqueduct to the fourth ventricle, out through the median and lateral apertures into the subarachnoid space, around the brain and the cord, and back into the superior sagittal sinus through the arachnoid granulations. Where the space is wide at the base of the brain it forms the cisterns.'),
     ],
   },
 };

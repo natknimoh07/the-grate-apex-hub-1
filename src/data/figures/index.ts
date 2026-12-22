@@ -8,6 +8,7 @@
 // public/figures/<topic>/, describe its spots in the topic file, list it
 // below, then set `figure` on a reading section and/or questions.
 import { figures as bloodCoagulation } from '@/data/figures/blood-coagulation-and-fibrinolysis';
+import { PIN_NOTES } from '@/data/figures/pin-notes';
 import { figures as cardiovascular } from '@/data/figures/cardiovascular-physiology';
 import { figures as cholesterol } from '@/data/figures/cholesterol-and-bile-biosynthesis';
 import { figures as collagen } from '@/data/figures/collagen-synthesis';
@@ -69,6 +70,18 @@ const lectureFigures: LessonFigure[] = [
   ...grossPracticalFigures,
 ];
 
+/**
+ * Gives a pin that has no note one sentence of the lecture that names its part (data/figures/pin-notes.ts, made by
+ * scripts/figure-pin-notes.mjs from the lesson's own lecture text; a spot's own note always wins).
+ */
+export function withPinNotes(figure: LessonFigure): LessonFigure {
+  if (figure.spots.every((spot) => spot.note || !PIN_NOTES[`${figure.id}#${spot.id}`])) return figure;
+  return {
+    ...figure,
+    spots: figure.spots.map((spot) => (spot.note || !PIN_NOTES[`${figure.id}#${spot.id}`] ? spot : { ...spot, note: PIN_NOTES[`${figure.id}#${spot.id}`] })),
+  };
+}
+
 /** Adds the extra covers (data/figures/covers.ts) so no printed label gives an answer away. */
 function withCovers(figure: LessonFigure): LessonFigure {
   const masks = figureMasks[figure.id];
@@ -100,7 +113,7 @@ export function withCaption(figure: LessonFigure): LessonFigure {
   };
 }
 
-export const allFigures: LessonFigure[] = lectureFigures.map(withCovers).map(withCaption);
+export const allFigures: LessonFigure[] = lectureFigures.map(withCovers).map(withCaption).map(withPinNotes);
 
 const byId = new Map(allFigures.map((figure) => [figure.id, figure]));
 

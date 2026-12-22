@@ -332,7 +332,7 @@ export const ILLUSTRATIONS: Record<string, Record<string, Illustration[]>> = {
     "Fertilisation": [pic('2901-sperm-fertilization.jpg', 1000, 690, "Fertilisation: sperm cross the corona radiata and zona pellucida before one fuses with the oocyte.")],
   },
   'reproductive-physiology-10': {
-    "Endocrine factors in labour": [pic('2919-hormones-initiating-labor-02.jpg', 1000, 561, "The positive feedback loop of labour.")],
+    "Endocrine factors in labour": [pic('2919-hormones-initiating-labor-02.jpg', 1000, 561, "Hormone levels through pregnancy: hCG early, oestrogens and progesterone rising to term, the background to labour.")],
     "Mechanical factors and delivery": [pic('2920-stages-of-childbirth-02.jpg', 703, 1100, "The stages of childbirth.")],
   },
   'special-senses-1': {

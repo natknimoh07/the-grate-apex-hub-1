@@ -11,6 +11,7 @@
 // shows as plain text.
 import { EMBRYOLOGY_PICTURES } from '@/data/embryology-pictures';
 import { GI_SLIDE_PICTURES } from '@/data/gi-slide-pictures';
+import { HB2_DECK_PICTURES } from '@/data/hb2-deck-pictures';
 import { HB2_MICRO_PICTURES } from '@/data/hb2-micro-pictures';
 import { LECTURE_PICTURES } from '@/data/lecture-pictures';
 import type { Illustration } from '@/data/illustrations';
@@ -70,8 +71,7 @@ const SIZES: Record<number, [number, number]> = {
   74: [1024, 768],
 };
 
-/** lesson id → reading-section title → its slide picture. */
-export const SLIDE_PICTURES: Record<string, Record<string, Illustration[]>> = { ...GI_SLIDE_PICTURES, ...LECTURE_PICTURES, ...HB2_MICRO_PICTURES, ...EMBRYOLOGY_PICTURES, ...Object.fromEntries(
+const BASE_SLIDE_PICTURES: Record<string, Record<string, Illustration[]>> = { ...GI_SLIDE_PICTURES, ...LECTURE_PICTURES, ...HB2_MICRO_PICTURES, ...EMBRYOLOGY_PICTURES, ...Object.fromEntries(
   ([1, 2, 3, 4, 5] as const).map((n) => [
     lessonIdOf(n),
     Object.fromEntries(
@@ -93,3 +93,20 @@ export const SLIDE_PICTURES: Record<string, Record<string, Illustration[]>> = { 
     ),
   ]),
 ) };
+
+type PictureMap = Record<string, Record<string, Illustration[]>>;
+
+/** Joins picture maps; a section that two maps both fill keeps the pictures of both, in order. */
+function mergePictures(...maps: PictureMap[]): PictureMap {
+  const out: PictureMap = {};
+  for (const map of maps) {
+    for (const [lesson, sections] of Object.entries(map)) {
+      const target = (out[lesson] ??= {});
+      for (const [section, pictures] of Object.entries(sections)) target[section] = [...(target[section] ?? []), ...pictures];
+    }
+  }
+  return out;
+}
+
+/** lesson id → reading-section title → its slide pictures. */
+export const SLIDE_PICTURES: PictureMap = mergePictures(BASE_SLIDE_PICTURES, HB2_DECK_PICTURES);

@@ -103,9 +103,23 @@ function wrongOptions(item: GrossAtlasImage, correct: string): string[] {
   return computeWrongOptions(item, correct);
 }
 
+/**
+ * Pictures looked at and found unfit for a question (owner, 2026-12-22: "review the 1,001 atlas questions"): they show
+ * something that is not the course's anatomy. They stay in the manifest (their licence audit is kept) but are not asked.
+ * Add an id here, with the reason, when a report or a review finds another.
+ */
+export const ATLAS_BLOCKED: Record<string, string> = {
+  bb6a51be85553dfb27: 'a letter of the Meitei script, not anatomy',
+  b46f287d89b5ea799f: 'an adjustable gastric band, a surgical device on the stomach, not the course stomach',
+  '09923d89ef9a8c2727': 'worms being removed from a bile duct: parasitology, not the biliary anatomy asked',
+  '9cbad3b6dcd0f16d89': 'a research map of islet density, not a course picture',
+  '75ab8de317c48615d4': 'a computational mesh made from MRI, not a course picture',
+  ec256cdcfdcb995715: 'bronchopulmonary segments as bare letters with no key: it cannot teach or be answered',
+};
+
 /** Atlas reference questions for one system, built from the rights-audited Commons manifest. */
 export function grossAtlasQuestionsFor<K extends string>(system: GrossSystem): QuestionDraft<K>[] {
-  return grossAtlasImages.filter((item) => item.system === system).map((item) => {
+  return grossAtlasImages.filter((item) => item.system === system && !ATLAS_BLOCKED[item.id]).map((item) => {
     const broad = BROAD.has(item.conceptId);
     return mcq<K>(
       `gross-atlas-${item.id}`,
