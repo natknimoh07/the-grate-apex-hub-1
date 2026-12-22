@@ -65,7 +65,7 @@ export type ExploreAnnouncement = {
 export type ExploreGuideEntry = { title: string; detail: string; status: 'available' | 'limited' | 'coming-soon' };
 export type ExploreTeamMember = { name: string; role: string; icon: 'sparkle' | 'profile' };
 export const EXPLORE_TEAM: readonly ExploreTeamMember[] = [
-  { name: 'Gracious Annor Afriyie', role: 'Co-founder', icon: 'sparkle' },
+  { name: 'GrA', role: 'Co-founder', icon: 'sparkle' },
   { name: 'Evans Agalega', role: 'Co-founder', icon: 'sparkle' },
   { name: 'OrigiNate', role: 'Co-developer / Technical officer', icon: 'profile' },
   { name: 'sticky fingers', role: 'Co-developer / Technical officer', icon: 'profile' },
