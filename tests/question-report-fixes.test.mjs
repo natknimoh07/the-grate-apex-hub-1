@@ -424,4 +424,13 @@ describe('reports 2026-12-06 to 2026-12-11', () => {
     const v = bank('hb2-physiology').find((x) => x.id === '8c9d16');
     assert.match(v.o[v.a], /exercise and greater during inspiration/);
   });
+  it('plain text alignment typed answer accepts "left" (2026-12-21 report)', () => {
+    const q = bank('compapp').find((x) => x.id === '1wn7bjk');
+    assert.equal(q.o[q.a], 'Left-aligned');
+    let found = null;
+    for (let i = 0; i < 400 && !found; i++) found = buildPractice([q], { course: 'compapp' }, 1, `seed-${i}`).find((x) => x.id.endsWith(':type'));
+    assert.ok(found, 'a typed version is made');
+    for (const input of ['left', 'Left-aligned', 'left aligned', 'to the left']) assert.ok(typedAnswerMatches(input, found.accept), input);
+    assert.ok(!typedAnswerMatches('right', found.accept));
+  });
 });
