@@ -92,6 +92,9 @@ export function preferenceFor(item: AppNotification) {
   if (item.id.startsWith('social:')) return 'friendRequests' as const;
   if (item.group === 'updates') return 'announcements' as const;
   if (item.id.startsWith('streak-')) return 'streakReminders' as const;
+  if (item.id.startsWith('quest-daily-')) return 'dailyTenReminders' as const;
+  if (item.id.startsWith('quest-weakest-')) return 'weakestReminders' as const;
+  if (item.id.startsWith('quest-stamp-')) return 'stampReminders' as const;
   return 'learningReminders' as const;
 }
 

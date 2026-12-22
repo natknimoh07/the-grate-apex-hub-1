@@ -134,6 +134,28 @@ describe('The day\'s reminder slots', () => {
   });
 });
 
+describe('Each reminder has its own switch', () => {
+  it('names a switch for every slot reminder, and Settings and the bell know them', () => {
+    const base = { today: '2026-12-22', lastActivityDate: '2026-12-22', streak: 4, synced: {}, due: 9, now: Date.parse('2026-12-22T20:10:00Z'), tz: 0 };
+    const prefs = ['morning', 'midday', 'afternoon', 'evening'].map((slot) => slotMessage(slot, base).pref);
+    assert.deepEqual(prefs, ['dailyTenReminders', 'reviewReminders', 'weakestReminders', 'stampReminders']);
+    const settings = readFileSync(new URL('../src/data/settings.ts', import.meta.url), 'utf8');
+    const screen = readFileSync(new URL('../src/app/settings.tsx', import.meta.url), 'utf8');
+    for (const key of prefs) {
+      assert.ok(settings.includes(key + ': true'), key + ' has a default');
+      assert.ok(screen.includes("key: '" + key + "'"), key + ' has a Settings switch');
+    }
+  });
+
+  it('the Weakest 20 icon shortcut and reminder open it', () => {
+    const manifest = JSON.parse(readFileSync(new URL('../public/manifest.webmanifest', import.meta.url), 'utf8'));
+    assert.ok(manifest.shortcuts.some((shortcut) => shortcut.url.includes('open=weakest')));
+    assert.ok(manifest.shortcuts.length <= 4);
+    const study = readFileSync(new URL('../src/app/learn/index.tsx', import.meta.url), 'utf8');
+    assert.match(study, /param\(params\.open\) !== 'weakest'/);
+  });
+});
+
 describe('The hourly runner', () => {
   it('is set up: GitHub Actions every hour, Vercel fallback, no more daily streak or review run', () => {
     const workflow = readFileSync(new URL('../.github/workflows/reminders.yml', import.meta.url), 'utf8');

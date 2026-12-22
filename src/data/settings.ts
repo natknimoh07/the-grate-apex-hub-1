@@ -31,6 +31,7 @@ export type MessagingPermission = 'everyone' | 'friends';
 export type NotificationCategory =
   | 'friendActivity' | 'friendRequests' | 'messages' | 'groupActivity'
   | 'studyReminders' | 'learningReminders' | 'goalReminders' | 'streakReminders'
+  | 'dailyTenReminders' | 'reviewReminders' | 'weakestReminders' | 'stampReminders'
   | 'announcements' | 'socialEngagement' | 'battles' | 'league' | 'weeklySummary';
 export type NotificationPreferences = Record<NotificationCategory, boolean>;
 
@@ -43,6 +44,10 @@ const defaultNotificationPreferences: NotificationPreferences = {
   learningReminders: true,
   goalReminders: true,
   streakReminders: true,
+  dailyTenReminders: true,
+  reviewReminders: true,
+  weakestReminders: true,
+  stampReminders: true,
   announcements: true,
   socialEngagement: true,
   battles: true,

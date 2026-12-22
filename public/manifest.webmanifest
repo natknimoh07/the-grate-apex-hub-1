@@ -42,6 +42,19 @@
       ]
     },
     {
+      "name": "Practise your weakest 20",
+      "short_name": "Weakest 20",
+      "description": "The questions you miss most",
+      "url": "/learn?open=weakest&from=shortcut",
+      "icons": [
+        {
+          "src": "/icons/shortcut-review.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
       "name": "Review what is due",
       "short_name": "Review",
       "description": "Spaced review of what you are about to forget",

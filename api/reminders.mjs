@@ -124,8 +124,8 @@ async function leagueMembers(token, week, tier) {
 
 // ── Sending ───────────────────────────────────────────────────────────
 /** Devices to alert for this learner, or [] when they switched this kind off. */
-function devicesFor(user, preference) {
-  if (user?.preferences?.notification_preferences?.[preference] === false) return [];
+function devicesFor(user, ...preferences) {
+  if (preferences.some((preference) => user?.preferences?.notification_preferences?.[preference] === false)) return [];
   return (Array.isArray(user?.webPush) ? user.webPush : [])
     .filter((device) => device && pushAddress(device.endpoint) && device.keys?.p256dh && device.keys?.auth)
     .slice(0, 5);
@@ -424,9 +424,9 @@ async function slotsJob(token, now, { via, force, dry, noSend }) {
       due: slot === 'midday' ? reviewDueCount(schedules.get(item.id)?.reviewSchedule, now) : 0,
     });
     if (!message) continue;
-    const devices = devicesFor(user, message.kind);
+    const devices = devicesFor(user, message.kind, message.pref);
     if (!devices.length) continue;
-    const { kind, image, ...rest } = message;
+    const { kind, pref, image, ...rest } = message;
     jobs.push({ devices, payload: { ...rest, ...(image ? { image: `${SITE}/images/push/${image}.png` } : {}) } });
   }
   if (!dry) await writeSlotState(token, { ...stamp, zones: [...seenZones], extraHours: [...seenHours] });

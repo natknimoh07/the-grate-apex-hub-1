@@ -373,6 +373,14 @@ export default function LearnScreen() {
     openedFromLink.current = true;
     router.replace(routes.exam({ kind: 'daily' }, dailyIds));
   }, [params.open, dailyIds]));
+  // /learn?open=weakest (the icon's "Weakest 20" shortcut and the afternoon reminder): start it once, while Study is on screen.
+  const openedWeakestFromLink = useRef(false);
+  useFocusEffect(useCallback(() => {
+    if (openedWeakestFromLink.current || param(params.open) !== 'weakest' || weakest === 0 || weakestDone) return;
+    openedWeakestFromLink.current = true;
+    void openWeakest();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- started once per link
+  }, [params.open, weakest, weakestDone]));
   // Today's quest rows (owner, 2026-12-22): each quest opens its own thing.
   function questStep(step: QuestId) {
     if (step === 'daily') openDaily();
