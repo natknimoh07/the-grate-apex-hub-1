@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-22-anatomy-pictures",
+      "date": "2026-12-22",
+      "title": "More pictures in anatomy lessons",
+      "points": [
+        "General anatomy, histology, microanatomy and embryology lessons now show labelled pictures, each with a note on what to look for.",
+        "Micrographs of real tissue now appear in the histology and microanatomy lessons.",
+        "In quiz diagrams, the part being asked about is now circled in red with the rest of the picture dimmed."
+      ]
+    },
+    {
       "id": "2026-12-22-five-quests-and-reminders",
       "date": "2026-12-22",
       "title": "Five daily quests and gentler reminders",

@@ -13,10 +13,12 @@
 // the Read tab (reading-layer.tsx) and on HB2 lesson pages (hb2-study.ts).
 // tests/illustrations.test.mjs checks every picture and section exists.
 
+import { ANATOMY_OPENSTAX } from '@/data/anatomy-openstax';
 import { CADAVER_ILLUSTRATIONS, CADAVER_NOTES } from '@/data/cadaver-photos';
 import { ILLUSTRATION_NOTES } from '@/data/illustration-notes';
 import { SLIDE_PICTURES } from '@/data/slide-pictures';
 import { grossAtlasImages } from '@/data/figures/gross-atlas-manifest';
+import { GROSS_ATLAS_PLAN } from '@/data/figures/gross-atlas-plan';
 
 export type Illustration = {
   src: string; // path under public/
@@ -496,30 +498,31 @@ export function illustrationsFor(lessonId: string, sectionTitle: string, section
   // then lecture-slide pictures (data/slide-pictures.ts, which carry their own notes).
   const items = [
     ...(ILLUSTRATIONS[lessonId]?.[sectionTitle] ?? []),
+    ...(ANATOMY_OPENSTAX[lessonId]?.[sectionTitle] ?? []),
     ...(CADAVER_ILLUSTRATIONS[lessonId]?.[sectionTitle] ?? []),
     ...(SLIDE_PICTURES[lessonId]?.[sectionTitle] ?? []),
   ];
   if (sectionNumber) {
-    const words = new Set(sectionTitle.toLowerCase().split(/[^a-z]+/).filter((word) => word.length > 3));
-    const matches = grossAtlasImages
-      .filter((image) => image.lessonId === lessonId)
-      .map((image) => ({ image, score: image.objective.toLowerCase().split(/[^a-z]+/).filter((word) => word.length > 3 && words.has(word)).length }))
-      .filter(({ score }) => score > 0)
-      .sort((a, b) => b.score - a.score || a.image.title.localeCompare(b.image.title));
-    const selected = matches.length ? [matches[(sectionNumber - 1) % matches.length].image] : [];
-    // A Wikimedia Commons reference picture (data/figures/gross-atlas-manifest.ts), one per matching section.
-    const atlas = selected.map((image): Illustration => ({
+    // A Wikimedia Commons reference picture (data/figures/gross-atlas-manifest.ts), placed by hand
+    // (data/figures/gross-atlas-plan.ts, owner 2026-12-22): it used to be picked by word overlap with the
+    // section title, which put unrelated pictures (a gastric band on the stomach) and one shared note on 71
+    // sections. Now each placed picture has been looked at and has its own note.
+    const placed = GROSS_ATLAS_PLAN[lessonId]?.[sectionTitle] ?? [];
+    for (const { id, note } of placed) {
+      const image = grossAtlasImages.find((candidate) => candidate.id === id);
+      if (!image) continue;
+      items.push({
         src: image.image,
         width: image.width,
         height: image.height,
         caption: image.caption === image.objective ? `${image.objective}.` : `${image.caption}. Course objective: ${image.objective}.`,
-        note: 'Find each structure this section names. Where the picture has printed labels, cover them and name the parts first, then check. It is a reference view, so the unlabelled practice is in the dissection photos and lecture diagrams.',
-        credit: `${image.author} · ${image.license} · Wikimedia Commons`,
+        note,
+        credit: `${image.author} \u00b7 ${image.license} \u00b7 Wikimedia Commons`,
         sourceUrl: image.sourceUrl,
         licenseUrl: image.licenseUrl,
         realSpecimen: image.realSpecimen,
-      }));
-    items.push(...atlas);
+      });
+    }
   }
   return items.map((item, index) => ({
     ...item,

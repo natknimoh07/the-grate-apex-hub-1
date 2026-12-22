@@ -12,7 +12,7 @@
 //   QuestionImage   a plain picture with a question (past papers' diagrams).
 import { LIVE_SITE } from '@/lib/live-site';
 import { Image } from 'expo-image';
-import Svg, { Line } from 'react-native-svg';
+import Svg, { Circle, Path } from 'react-native-svg';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Linking, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -191,42 +191,39 @@ function Bubble({ spot, text }: { spot: FigureSpot; text: string }) {
 
 type PinTone = 'idle' | 'selected' | 'done' | 'wrong';
 
-/** Recolours the diagram's leader line for the part a quiz question asks about. */
-function TargetMark({ spot }: { spot: FigureSpot }) {
-  const leader = leaderLineFor(spot);
+/**
+ * Marks the part a quiz question asks about (owner, 2026-12-22: the red line "does not work").
+ * The old straight red line from the covered label to the pin was a guess: it rarely followed
+ * the slide's own curved leader line, and parts with no covered label got no mark at all.
+ * Now every part gets the same mark: the rest of the picture is dimmed a little (a spotlight)
+ * and a red ring with a crosshair sits on the part. It is drawn in the picture's own pixel
+ * shape, so the ring is round at any size, and it needs no label box.
+ */
+function TargetMark({ spot, figure }: { spot: FigureSpot; figure: LessonFigure }) {
+  const w = figure.width;
+  const h = figure.height;
+  const big = Math.max(w, h);
+  const cx = spot.x * w;
+  const cy = spot.y * h;
+  const ring = big * 0.034; // the ring
+  const light = big * 0.085; // the clear spotlight around it
+  const dim = `M0 0H${w}V${h}H0Z M${cx - light} ${cy}a${light} ${light} 0 1 0 ${light * 2} 0a${light} ${light} 0 1 0 ${-light * 2} 0Z`;
+  const tick = ring * 0.55;
+  const stroke = big * 0.0058;
   return (
-    <Svg pointerEvents="none" width="100%" height="100%" viewBox="0 0 1000 1000" preserveAspectRatio="none" style={StyleSheet.absoluteFill}>
-      {leader ? <>
-        <Line x1={leader.x} y1={leader.y} x2={spot.x * 1000} y2={spot.y * 1000} stroke="#FFFFFF" strokeWidth={11} strokeLinecap="round" />
-        <Line x1={leader.x} y1={leader.y} x2={spot.x * 1000} y2={spot.y * 1000} stroke="#D5222A" strokeWidth={6} strokeLinecap="round" />
-      </> : null}
+    <Svg pointerEvents="none" width="100%" height="100%" viewBox={`0 0 ${w} ${h}`} style={StyleSheet.absoluteFill}>
+      <Path d={dim} fill="#0B1220" fillOpacity={0.34} fillRule="evenodd" />
+      <Circle cx={cx} cy={cy} r={ring} fill="none" stroke="#FFFFFF" strokeWidth={big * 0.011} />
+      <Circle cx={cx} cy={cy} r={ring} fill="none" stroke="#D5222A" strokeWidth={stroke} />
+      <Path
+        d={`M${cx - ring - tick} ${cy}H${cx - ring * 0.55}M${cx + ring * 0.55} ${cy}H${cx + ring + tick}M${cx} ${cy - ring - tick}V${cy - ring * 0.55}M${cx} ${cy + ring * 0.55}V${cy + ring + tick}`}
+        stroke="#D5222A"
+        strokeWidth={stroke}
+        strokeLinecap="round"
+      />
+      <Circle cx={cx} cy={cy} r={big * 0.0042} fill="#D5222A" />
     </Svg>
   );
-}
-
-/** Find the closest edge of the covered printed label, where its leader line begins. */
-function leaderLineFor(spot: FigureSpot): { x: number; y: number } | null {
-  if (!spot.boxes?.length) return null;
-  const px = spot.x * 1000;
-  const py = spot.y * 1000;
-  let nearest: { x: number; y: number; distance: number } | null = null;
-  for (const [x, y, width, height] of spot.boxes) {
-    const left = x * 1000;
-    const top = y * 1000;
-    const right = (x + width) * 1000;
-    const bottom = (y + height) * 1000;
-    const candidates = [
-      { x: Math.max(left, Math.min(right, px)), y: top },
-      { x: Math.max(left, Math.min(right, px)), y: bottom },
-      { x: left, y: Math.max(top, Math.min(bottom, py)) },
-      { x: right, y: Math.max(top, Math.min(bottom, py)) },
-    ];
-    for (const point of candidates) {
-      const distance = (point.x - px) ** 2 + (point.y - py) ** 2;
-      if (!nearest || distance < nearest.distance) nearest = { ...point, distance };
-    }
-  }
-  return nearest ? { x: nearest.x, y: nearest.y } : null;
 }
 
 function Pin({ spot, number, tone, onPress, label }: { spot: FigureSpot; number: string; tone: PinTone; onPress?: () => void; label: string }) {
@@ -547,7 +544,7 @@ export function QuestionFigure({ figure: ref, revealed, onReady }: { figure: { i
       <Canvas figure={figure} maxHeight={questionHeight} onReady={onReady} label={`${figure.title} — ${kindOf(figure).toLowerCase()}${target ? ', one part marked' : ''}`}>
         <Masks figure={figure} />
         {figure.spots.filter((spot) => !(revealed && spot.id === target?.id)).map((spot) => <Covers key={spot.id} spot={spot} />)}
-        {target ? <TargetMark spot={target} /> : null}
+        {target ? <TargetMark spot={target} figure={figure} /> : null}
       </Canvas>
       {/* A dissection photo must carry its credit wherever it is shown, quizzes included. */}
       <FigureCredit figure={figure} />

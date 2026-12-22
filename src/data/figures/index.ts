@@ -83,7 +83,24 @@ function withCovers(figure: LessonFigure): LessonFigure {
   };
 }
 
-export const allFigures: LessonFigure[] = lectureFigures.map(withCovers);
+/**
+ * A caption that only says "From lecture slide 11." tells a learner nothing (owner, 2026-12-22: the picture
+ * notes must be self-explanatory). It is replaced by what the diagram is, how many parts are marked and how to
+ * use it. The names of the parts are never listed: the caption is also shown in "Test yourself", where the
+ * printed labels are covered. Captions that already say something are kept.
+ */
+export function withCaption(figure: LessonFigure): LessonFigure {
+  const bare = /^From lecture slide (\d+)\.?$/.exec(figure.caption ?? '');
+  if (!bare) return figure;
+  const parts = figure.spots.length;
+  const marked = parts === 1 ? 'One part is' : `${parts} parts are`;
+  return {
+    ...figure,
+    caption: `${figure.title}. ${marked} marked on this diagram from lecture slide ${bare[1]}: tap a number to see its name and what it is. In Test yourself the printed labels are covered, so say each name first and then check it.`,
+  };
+}
+
+export const allFigures: LessonFigure[] = lectureFigures.map(withCovers).map(withCaption);
 
 const byId = new Map(allFigures.map((figure) => [figure.id, figure]));
 
