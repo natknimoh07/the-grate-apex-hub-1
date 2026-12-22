@@ -29,7 +29,8 @@ import { pastCourseForSubject } from '@/data/past-question-topics';
 import { pastCourseOf, pastQuestionsFor, usePastQuestions } from '@/data/past-questions';
 import { useProgress } from '@/data/progress';
 import { deleteQuizDraft, getQuizDraft, type QuizDraft, saveQuizDraft } from '@/data/quiz-drafts';
-import { ensureQuestionHistoryLoaded } from '@/data/question-history';
+import { ensureQuestionHistoryLoaded, getQuestionHistory } from '@/data/question-history';
+import { baseIdsOf, drawFromPool, loadSeenPools, markSeen, missedBaseIds, poolState, rotationNote, savePoolState } from '@/data/question-rotation';
 import { type AttemptKind, type CustomQuizSettings, ensureQuizHistoryLoaded, getQuizHistory } from '@/data/quiz-history';
 import { createLearningRecordId } from '@/data/learning-sync';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -341,6 +342,19 @@ function draftKey(plan: QuizPlan, practiceIds?: string[]): string {
   return `${plan.kind}:${plan.lessonId ?? plan.topicId ?? ''}`;
 }
 
+// "No repeats until the set is finished" (owner, 2026-12-22): the pool a quiz draws from, or null where repeating
+// is the point (Daily 10, confused pairs, weakest 20, sprint, wrong-answer practice, lesson and topic quizzes, the
+// timetabled paper mocks).
+function rotationKey(plan: QuizPlan, practiceIds?: string[]): string | null {
+  const exam = plan.customQuiz?.exam;
+  if (exam?.kind === 'mock') return exam.paper ? null : `mock:${exam.bank}`;
+  if (exam?.kind === 'spotter') return `spotter:${exam.subject}`;
+  if (exam?.kind === 'drill') return `drill:${exam.topic}:${exam.drill}`;
+  if (exam) return null;
+  if (plan.kind === 'practice' && plan.customQuiz) return draftKey(plan, practiceIds);
+  return null;
+}
+
 function QuizScreen({
   query,
   continueSaved,
@@ -382,6 +396,8 @@ function QuizScreen({
   const [saved, setSaved] = useState<QuizDraft | null>(null);
   const [initial, setInitial] = useState<SessionProgress | undefined>(undefined);
   const [loadingSaved, setLoadingSaved] = useState(true);
+  const [rotationText, setRotationText] = useState<string | null>(null);
+  const rotation = useRef<{ key: string; poolIds: string[]; marked: Set<string> } | null>(null);
   const key = plan ? draftKey(plan, practiceIds) : '';
   // The latest state, so it can be saved when the learner leaves, and a flag to stop saving once the quiz is submitted.
   const latest = useRef<SessionProgress | null>(null);
@@ -415,8 +431,22 @@ function QuizScreen({
     return strict ? saving : saving.catch((problem) => console.warn('Could not save quiz progress:', problem));
   }
 
+  // Every question answered is remembered, so it is not offered again until the set is finished.
+  function rememberAnswered(state: SessionProgress) {
+    const track = rotation.current;
+    if (!track) return;
+    const fresh: string[] = [];
+    for (const id of [...Object.keys(state.answers), ...state.checked, ...state.timedOut]) {
+      if (track.marked.has(id)) continue;
+      track.marked.add(id);
+      fresh.push(...baseIdsOf(id, track.poolIds));
+    }
+    if (fresh.length) markSeen(track.key, fresh);
+  }
+
   function onProgress(state: SessionProgress) {
     latest.current = state;
+    rememberAnswered(state);
     if (finished.current) return;
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => void writeDraft(state), 800);
@@ -454,6 +484,8 @@ function QuizScreen({
       timedOut: kept(draft.timedOut),
       elapsed: draft.elapsed ?? 0,
     });
+    const poolName = plan ? rotationKey(plan, practiceIds) : null;
+    rotation.current = poolName ? { key: poolName, poolIds: questions.map((question) => question.id), marked: new Set(Object.keys(answers)) } : null;
     setItems(questions.map((question) => ({ question })));
   }
 
@@ -532,7 +564,27 @@ function QuizScreen({
         exam?.kind === 'sprint' || plan.kind === 'topic'
           ? { ...plan.request, filters: { ...plan.request.filters, studiedLessons: studiedLessonIds(progress.completedLessons, memoryNow) } }
           : plan.request;
-      const selected = selectQuestions({ ...request, seed: nextSeed, now, recentIds: previous?.questionIds }, memoryNow);
+      let drawn = request;
+      const poolName = rotationKey(plan, practiceIds);
+      rotation.current = null;
+      setRotationText(null);
+      if (poolName && request.scope.kind === 'questions') {
+        await loadSeenPools();
+        const ids = request.scope.questionIds;
+        const missed = missedBaseIds(getQuestionHistory());
+        const draw = drawFromPool({
+          pool: ids.map((id) => ({ id })),
+          size: request.size !== undefined && request.size < ids.length ? request.size : Infinity,
+          state: poolState(poolName),
+          seed: nextSeed,
+          missed: (id) => missed.has(id),
+        });
+        if (draw.next.round !== (poolState(poolName)?.round ?? 1)) savePoolState(poolName, draw.next);
+        drawn = { ...request, scope: { kind: 'questions', questionIds: draw.picked.map((entry) => entry.id) }, size: draw.picked.length };
+        rotation.current = { key: poolName, poolIds: ids, marked: new Set() };
+        setRotationText(rotationNote(draw));
+      }
+      const selected = selectQuestions({ ...drawn, seed: nextSeed, now, recentIds: drawn === request ? previous?.questionIds : undefined }, memoryNow);
       if (selected.length === 0) {
         setError(
           plan.kind === 'topic'
@@ -653,6 +705,7 @@ function QuizScreen({
             <Text style={styles.sessionTitle} numberOfLines={2}>
               {plan.title}
             </Text>
+            {rotationText ? <Text style={styles.rotationNote}>{rotationText}</Text> : null}
           </View>
         }
       />
@@ -794,5 +847,6 @@ function createStyles(colors: ThemeColors) {
     startRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 10, marginTop: 10 },
     sessionHeader: { gap: 6, marginBottom: 14 },
     sessionTitle: { fontSize: 20, fontWeight: '800', color: colors.text },
+    rotationNote: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 4 },
   });
 }

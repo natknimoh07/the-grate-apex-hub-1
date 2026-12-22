@@ -5,7 +5,7 @@ import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'rea
 
 import { useTabBarClearance } from '@/components/floating-tab-bar';
 import { closeSidePanel, openSidePanel, updateSidePanel, useSidePanel, useSidePanelAvailable } from '@/components/side-panel';
-import { type FlashcardLabels, FlashcardsPanel } from '@/components/learning/lesson-tools';
+import { FlashcardsPanel } from '@/components/learning/lesson-tools';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
@@ -339,22 +339,18 @@ export function AiQuestionButton({ lesson, focus, question, label, title, hint }
   );
 }
 
-// ── AI Flashcards ───────────────────────────────────────────────────
-
-const AI_LABELS: FlashcardLabels = {
-  title: 'AI flashcards',
-  intro: 'Cards the AI wrote from this lesson. Answer in your head, flip, then rate how it went. Cards you rate come back on a spaced schedule, like Anki.',
-  front: 'QUESTION',
-  back: 'ANSWER',
-  hint: 'Think of the answer first, then tap to flip.',
-};
+// ── Flashcards: the lesson's own cards, and cards the learner asks the AI for ──
 
 const COUNTS = [5, 10, 15];
 
-export function AiFlashcardsPanel({ lesson }: { lesson: AiLesson }) {
+/**
+ * The lesson's one Flashcards tab (owner, 2026-12-22): the ready-made deck first, and at the bottom a box to
+ * make your own cards with the AI (saved on this device with the deck; more can be added again and again).
+ */
+export function LessonFlashcards({ cards, lesson }: { cards: readonly Flashcard[]; lesson: AiLesson | null }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
-  const [cards, setCards] = useState<Flashcard[] | null>(null);
+  const [mine, setMine] = useState<Flashcard[]>([]);
   const [count, setCount] = useState(10);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -366,30 +362,31 @@ export function AiFlashcardsPanel({ lesson }: { lesson: AiLesson }) {
     return () => { alive.current = false; };
   }, []);
 
+  const lessonId = lesson?.id;
   useEffect(() => {
+    if (!lessonId) return;
     let live = true;
-    AsyncStorage.getItem(AI_CARDS_KEY(lesson.id))
-      .then((saved) => { if (live) setCards(parseSavedCards(saved)); })
-      .catch(() => { if (live) setCards([]); });
+    AsyncStorage.getItem(AI_CARDS_KEY(lessonId))
+      .then((saved) => { if (live) setMine(parseSavedCards(saved)); })
+      .catch(() => undefined);
     return () => { live = false; };
-  }, [lesson.id]);
+  }, [lessonId]);
 
-  async function generate(addTo: Flashcard[]) {
-    if (busyRef.current) return;
+  async function generate() {
+    if (!lesson || busyRef.current) return;
     busyRef.current = true;
     setBusy(true);
     setError(null);
     setNote(null);
     try {
-      const made = await makeLessonCards(lesson, count, addTo.map((card) => card.front));
-      const fresh = aiCards(lesson.id, made);
-      const all = mergeCards(addTo, fresh);
+      const made = await makeLessonCards(lesson, count, [...cards, ...mine].map((card) => card.front));
+      const all = mergeCards(mine, aiCards(lesson.id, made));
       if (!alive.current) return;
-      if (all.length === addTo.length) {
+      if (all.length === mine.length) {
         setNote('The AI only came back with cards you already have. Try again for different ones.');
         return;
       }
-      setCards(all);
+      setMine(all);
       void AsyncStorage.setItem(AI_CARDS_KEY(lesson.id), JSON.stringify(all)).catch(() => {});
     } catch (problem) {
       if (alive.current) setError(problemText(problem));
@@ -399,57 +396,36 @@ export function AiFlashcardsPanel({ lesson }: { lesson: AiLesson }) {
     }
   }
 
-  function startOver() {
-    setCards([]);
+  function removeMine() {
+    if (!lesson) return;
+    setMine([]);
     setNote(null);
     setError(null);
     void AsyncStorage.removeItem(AI_CARDS_KEY(lesson.id)).catch(() => {});
   }
 
-  if (cards === null) {
-    return (
-      <View style={styles.panel}>
-        <Text style={styles.panelTitle}>AI flashcards</Text>
-        <Text style={styles.panelText}>Loading your cards…</Text>
+  const generator = lesson ? (
+    <Card tone="muted" style={styles.more}>
+      <Text style={styles.moreTitle}>{mine.length > 0 ? `${mine.length} cards made by the AI for you` : 'Want cards of your own?'}</Text>
+      <Text style={styles.panelText}>
+        {mine.length > 0
+          ? 'They are in the deck above. Not satisfied? Ask for more, as many as you like.'
+          : `The AI reads “${lesson.title}” and writes new question-and-answer cards. They join the deck above. AI can make mistakes, so check anything that looks wrong against your notes.`}
+      </Text>
+      <View style={styles.pickerRow}>
+        <Text style={styles.pickerLabel}>Cards to make</Text>
+        <SegmentedControl label="Cards to make" options={COUNTS.map((value) => ({ value: String(value), label: String(value) }))} value={String(count)} onChange={(value) => setCount(Number(value))} style={styles.picker} />
       </View>
-    );
-  }
-
-  const picker = (
-    <View style={styles.pickerRow}>
-      <Text style={styles.pickerLabel}>Cards to make</Text>
-      <SegmentedControl label="Cards to make" options={COUNTS.map((value) => ({ value: String(value), label: String(value) }))} value={String(count)} onChange={(value) => setCount(Number(value))} style={styles.picker} />
-    </View>
-  );
-
-  if (cards.length === 0) {
-    return (
-      <View style={styles.panel}>
-        <Text style={styles.panelTitle}>AI flashcards</Text>
-        <Text style={styles.panelText}>The AI reads “{lesson.title}” and writes question-and-answer cards for you. Then you study them with spaced repetition. AI can make mistakes, so check anything that looks wrong against your notes.</Text>
-        {picker}
-        {error ? <InlineNotice tone="error" message={error} /> : null}
-        {note ? <InlineNotice tone="info" message={note} /> : null}
-        <Button label={busy ? 'Writing your cards…' : 'Make flashcards'} icon={<Icon name="sparkle" size={16} color={colors.onPrimary} />} onPress={() => void generate([])} loading={busy} disabled={busy} />
+      {error ? <InlineNotice tone="error" message={error} /> : null}
+      {note ? <InlineNotice tone="info" message={note} /> : null}
+      <View style={styles.moreActions}>
+        <Button label={busy ? 'Writing your cards…' : mine.length > 0 ? 'Make more cards' : 'Make my own flashcards'} variant={mine.length > 0 ? 'secondary' : 'primary'} icon={<Icon name="sparkle" size={16} color={mine.length > 0 ? colors.text : colors.onPrimary} />} onPress={() => void generate()} loading={busy} disabled={busy} />
+        {mine.length > 0 ? <Button label="Delete my cards" variant="ghost" icon={<Icon name="trash" size={16} color={colors.textSecondary} />} onPress={removeMine} disabled={busy} /> : null}
       </View>
-    );
-  }
+    </Card>
+  ) : null;
 
-  return (
-    <View style={styles.panel}>
-      <FlashcardsPanel cards={cards} labels={AI_LABELS} aiLesson={lesson} />
-      <Card tone="muted" style={styles.more}>
-        <Text style={styles.moreTitle}>{cards.length} AI card{cards.length === 1 ? '' : 's'} for this lesson</Text>
-        {picker}
-        {error ? <InlineNotice tone="error" message={error} /> : null}
-        {note ? <InlineNotice tone="info" message={note} /> : null}
-        <View style={styles.moreActions}>
-          <Button label={busy ? 'Writing…' : 'Add more cards'} variant="secondary" icon={<Icon name="plus" size={16} color={colors.text} />} onPress={() => void generate(cards)} loading={busy} disabled={busy} />
-          <Button label="Delete these cards" variant="ghost" icon={<Icon name="trash" size={16} color={colors.textSecondary} />} onPress={startOver} disabled={busy} />
-        </View>
-      </Card>
-    </View>
-  );
+  return <FlashcardsPanel cards={[...cards, ...mine]} aiLesson={lesson} footer={generator} />;
 }
 
 // ── AI Questions ────────────────────────────────────────────────────

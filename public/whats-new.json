@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-22-practice-flashcards-no-repeats",
+      "date": "2026-12-22",
+      "title": "Better practice, flashcards and no repeats",
+      "points": [
+        "After a lesson, practise with app questions, past questions or both, and pick how many.",
+        "Flashcards: 30+ per lesson, with pictures. Tap right or wrong, then review all or only the ones you missed.",
+        "Question sets and past papers: pick how many. The app remembers your answers and only gives new questions."
+      ]
+    },
+    {
       "id": "2026-12-22-built-from-past-questions",
       "date": "2026-12-22",
       "title": "Lessons built from past questions are marked",

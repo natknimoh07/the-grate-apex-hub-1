@@ -3,7 +3,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
-import { AiFlashcardsPanel, AiQuestionsPanel, AskAiFab, AskAiPanel } from '@/components/learning/ai-study';
+import { AskAiFab, AskAiPanel, LessonFlashcards } from '@/components/learning/ai-study';
+import { glossaryOf } from '@/data/flashcards';
+import { buildLessonDeck, deckQuestionsFrom } from '@/data/lesson-cards';
+import { lessonBody } from '@/data/hb2-study';
 import { VoiceTutorPanel } from '@/components/learning/voice-tutor';
 import { InteractiveLayer } from '@/components/learning/interactive-layer';
 import { LESSON_COINS } from '@/data/apex-coins';
@@ -43,8 +46,8 @@ import { useAuth } from '@/hooks/use-auth';
 import { param, routes } from '@/lib/routes';
 
 type View3 = 'learn' | 'read' | 'summary';
-type AiView = 'ask' | 'aicards' | 'questions' | 'tutor';
-const AI_LABEL: Record<AiView, string> = { tutor: 'AI Tutor', ask: 'Ask AI', aicards: 'AI Flashcards', questions: 'AI Questions' };
+type AiView = 'ask' | 'cards' | 'tutor';
+const AI_LABEL: Record<AiView, string> = { tutor: 'AI Tutor', ask: 'Ask AI', cards: 'Flashcards' };
 
 // /learn/lesson?lesson=<lesson id>[&layer=learn|read][&restart=1]
 export default function LessonRoute() {
@@ -332,6 +335,9 @@ function LessonPlayer({
   );
 
   const aiLesson = { id: lesson.id, title: lesson.title, text: lessonToText(lesson) };
+  // The lesson's flashcards (data/lesson-cards.ts), with the AI's extra cards under them.
+  // Built only while the Flashcards tab is open (it reads the whole lesson).
+  const deck = ai === 'cards' ? (() => { const body = lessonBody(lesson); return buildLessonDeck({ lessonId: lesson.id, ...body, glossary: glossaryOf(body.sections), questions: deckQuestionsFrom(getLessonQuizBank(lesson.id)) }); })() : [];
   const lessonMain = (
     <View style={styles.main}>
       {error ? <InlineNotice tone="error" title="SOMETHING WENT WRONG" message={error} /> : null}
@@ -463,7 +469,7 @@ function LessonPlayer({
 
   const main = ai ? (
     <View style={styles.main}>
-      {ai === 'tutor' ? <VoiceTutorPanel lesson={aiLesson} /> : ai === 'ask' ? <AskAiPanel lesson={aiLesson} /> : ai === 'questions' ? <AiQuestionsPanel lesson={aiLesson} /> : <AiFlashcardsPanel lesson={aiLesson} />}
+      {ai === 'tutor' ? <VoiceTutorPanel lesson={aiLesson} /> : ai === 'ask' ? <AskAiPanel lesson={aiLesson} /> : <LessonFlashcards cards={deck} lesson={aiLesson} />}
     </View>
   ) : lessonMain;
 
@@ -532,7 +538,7 @@ function LessonPlayer({
           >
             <Text style={styles.tabText}>4 · Quiz</Text>
           </Interactive>
-          {((hasInteractive ? ['ask', 'aicards', 'questions'] : ['tutor', 'ask', 'aicards', 'questions']) as AiView[]).map((layer) => (
+          {((hasInteractive ? ['ask', 'cards'] : ['tutor', 'ask', 'cards']) as AiView[]).map((layer) => (
             <Interactive
               key={layer}
               accessibilityRole="tab"

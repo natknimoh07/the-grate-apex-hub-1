@@ -42,6 +42,7 @@ import { bankSubject, examTitle, scoreByTopic, SUBJECT_NAME } from '@/data/exam-
 import { canStump } from '@/data/stumps';
 import { type AttemptKind, type QuizAttempt, useQuizHistory } from '@/data/quiz-history';
 import { useRotatingCompliment, useRotatingRemark } from '@/hooks/use-learning-remark';
+import { longestRun, recapCheer } from '@/data/learning/cheers';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
 
@@ -239,6 +240,10 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
     .filter((item): item is ConceptMemory => Boolean(item));
   const returnsTomorrow = weakMemories.filter((item) => item.dueAt !== null && item.dueAt - now < 36 * 3600 * 1000).length;
 
+  // The best run of right answers, in the order the questions were asked (owner, 2026-12-22: appreciate the effort).
+  const wrongSet = new Set(attempt.wrongQuestionIds);
+  const bestRun = longestRun(attempt.questionIds.map((id) => !wrongSet.has(id) && (attempt.answers ? attempt.answers[id] !== undefined : true)));
+  const recap = recapCheer({ right: attempt.score, total: attempt.answered || attempt.total, longest: bestRun });
   const remark = useRotatingRemark(attempt.id, attempt.percentage, conceptStatus.weak.length);
   const pace = useRotatingCompliment(attempt.id, topicLabel, attempt.percentage, validTime ? attempt.timeSeconds : null);
 
@@ -340,6 +345,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
       <Card style={styles.card}>
         <Text style={styles.kicker}>YOUR LEARNING REMARK</Text>
         <Text style={styles.body}>{remark || 'Analysing your performance…'}</Text>
+        <Text style={styles.body}>{recap.title} {recap.text}</Text>
         <View style={styles.divider} />
         <Text style={styles.kicker}>YOUR PACE</Text>
         <Text style={styles.body}>{pace}</Text>

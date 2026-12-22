@@ -1,5 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useEffect, useMemo, useState } from 'react';
+import { Image } from 'expo-image';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { AiExplain } from '@/components/learning/ai-explain';
@@ -8,10 +9,14 @@ import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
+import { ProgressBar } from '@/components/ui/progress-bar';
+import { CheerBanner } from '@/components/learning/cheer-banner';
+import { uriOf } from '@/components/learning/illustration';
 import { Text, TextInput } from '@/components/ui/text';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import type { AiLessonText } from '@/data/ai-context';
-import { cardCounts, type CardState, type Flashcard, nextLabel, rateCard, type Rating, studyQueue } from '@/data/flashcards';
+import { cardCounts, type CardImage, type CardState, type Flashcard, nextLabel, rateCard, studyQueue } from '@/data/flashcards';
+import { type Cheer, currentRun, longestRun, recapCheer, streakCheer } from '@/data/learning/cheers';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { saveSynced, syncedValue } from '@/data/account-sync';
 
@@ -129,26 +134,39 @@ const plain = (value: string) => value.replace(/<[^>]+>/g, '').trim();
 // Event-time helpers (kept outside the component: rendering itself stays pure).
 const timeNow = () => Date.now();
 const shuffled = <T,>(list: readonly T[]) => [...list].sort(() => Math.random() - 0.5);
-type Mode = 'study' | 'quick' | 'all' | 'missed';
-type Session = { mode: Mode; queue: Flashcard[]; index: number; flipped: boolean; reviewed: number };
-
-const RATINGS: { id: Rating; label: string; tone: 'error' | 'warning' | 'primary' | 'success' }[] = [
-  { id: 'again', label: 'Again', tone: 'error' },
-  { id: 'hard', label: 'Hard', tone: 'warning' },
-  { id: 'good', label: 'Good', tone: 'primary' },
-  { id: 'easy', label: 'Easy', tone: 'success' },
-];
+// study: what is due, with its schedule;  quick/all: no schedule change;  missed: cards last marked wrong;
+// review: a second look at the cards of the round just finished (all of them, or only the ones missed).
+type Mode = 'study' | 'quick' | 'all' | 'missed' | 'review';
+type Session = { mode: Mode; queue: Flashcard[]; index: number; flipped: boolean; scheduled: boolean; results: Record<string, boolean>; order: boolean[]; cheer: Cheer | null; cheers: number };
 
 export type FlashcardLabels = { title: string; intro: string; front: string; back: string; hint: string };
 const TERM_LABELS: FlashcardLabels = {
   title: 'Flashcards',
-  intro: 'Spaced repetition like Anki. See the term, say the meaning out loud, flip, then tell it how it went: Again, Hard, Good or Easy. The easier a card is, the longer it waits before it comes back.',
-  front: 'TERM',
-  back: 'MEANING',
-  hint: 'Say the meaning out loud, then tap to flip.',
+  intro: 'See the card, say the answer out loud, flip, then tap whether you got it right. Cards you miss come back sooner; cards you know wait longer.',
+  front: 'QUESTION',
+  back: 'ANSWER',
+  hint: 'Say the answer out loud, then tap to flip.',
 };
 
-export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson }: { cards: readonly Flashcard[]; labels?: FlashcardLabels; /** Shows "Ask AI about this card" once a card is flipped. */ aiLesson?: AiLessonText | null }) {
+const CARD_KIND: Record<NonNullable<Flashcard['kind']>, string> = {
+  term: 'KEY WORD', blank: 'FILL IN THE BLANK', key: 'KEY POINT', table: 'RECALL', fact: 'RECALL', step: 'PROCESS', picture: 'PICTURE', question: 'QUESTION',
+};
+
+function CardPicture({ image }: { image: CardImage }) {
+  const styles = useThemedStyles(createStyles);
+  return (
+    <View style={[styles.cardPicture, { aspectRatio: image.w / image.h }]}>
+      <Image source={{ uri: uriOf(image.src) }} style={StyleSheet.absoluteFill} contentFit="contain" transition={150} accessibilityIgnoresInvertColors accessibilityLabel="Picture to name" />
+    </View>
+  );
+}
+
+export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer }: {
+  cards: readonly Flashcard[];
+  labels?: FlashcardLabels;
+  /** Shows "Ask AI about this card" once a card is flipped. */ aiLesson?: AiLessonText | null;
+  /** Under the choices (the lesson's "make your own cards" box). */ footer?: ReactNode;
+}) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const [states, setStates] = useState<Record<string, CardState>>({});
@@ -174,24 +192,26 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson }: { car
   const missed = useMemo(() => cards.filter((card) => states[card.id]?.last === 'again'), [cards, states]);
   const studyNow = useMemo(() => studyQueue(cards, states, now), [cards, states, now]);
 
+  function begin(mode: Mode, queue: Flashcard[], scheduled: boolean) {
+    if (queue.length) setSession({ mode, queue, index: 0, flipped: false, scheduled, results: {}, order: [], cheer: null, cheers: 0 });
+  }
   function start(mode: Mode) {
     const at = timeNow();
     setNow(at);
-    const queue = mode === 'study' ? studyQueue(cards, states, at)
-      : mode === 'quick' ? shuffled(cards).slice(0, 5)
-      : mode === 'missed' ? missed
-      : [...cards];
-    if (queue.length) setSession({ mode, queue, index: 0, flipped: false, reviewed: 0 });
+    if (mode === 'study') begin(mode, studyQueue(cards, states, at), true);
+    else if (mode === 'quick') begin(mode, shuffled(cards).slice(0, 5), false);
+    else if (mode === 'missed') begin(mode, missed, true);
+    else begin(mode, shuffled(cards), false);
   }
 
-  function rate(rating: Rating) {
+  /** Right or wrong: right is "Good" on the schedule, wrong is "Again" (it comes back in minutes). */
+  function answer(right: boolean) {
     if (!session) return;
     const card = session.queue[session.index];
     const at = timeNow();
-    const scheduled = session.mode === 'study' || session.mode === 'missed';
     let queue = session.queue;
-    if (scheduled) {
-      const next = rateCard(states[card.id], rating, at);
+    if (session.scheduled) {
+      const next = rateCard(states[card.id], right ? 'good' : 'again', at);
       const all = { ...states, [card.id]: next };
       setStates(all);
       void AsyncStorage.setItem(STORE, JSON.stringify(all)).catch(() => {});
@@ -199,8 +219,15 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson }: { car
       // Like Anki: a card still in learning comes back later in this session.
       if (next.learning && next.due - at <= 20 * 60_000) queue = [...queue, card];
     }
+    const order = [...session.order, right];
+    const run = currentRun(order);
+    const cheer = right ? streakCheer(run, session.cheers) : null;
     setNow(at);
-    setSession({ ...session, queue, index: session.index + 1, flipped: false, reviewed: session.reviewed + 1 });
+    setSession({
+      ...session, queue, index: session.index + 1, flipped: false, order,
+      results: { ...session.results, [card.id]: right && session.results[card.id] !== false },
+      cheer: cheer ?? (right ? session.cheer : null), cheers: session.cheers + (cheer ? 1 : 0),
+    });
   }
 
   if (!cards.length) {
@@ -208,18 +235,30 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson }: { car
       <View style={styles.panel}>
         <Text style={styles.panelTitle}>Flashcards</Text>
         <Text style={styles.panelText}>This lesson has no key words to make cards from yet.</Text>
+        {footer}
       </View>
     );
   }
 
+  // The end of a deck: how it went, then review everything or only what was missed.
   if (session && session.index >= session.queue.length) {
+    const seen = [...new Map(session.queue.map((card) => [card.id, card])).values()];
+    const wrong = seen.filter((card) => session.results[card.id] === false);
+    const right = seen.length - wrong.length;
+    const recap = recapCheer({ right, total: seen.length, longest: longestRun(session.order) });
     return (
       <View style={styles.panel}>
         <Card style={styles.doneCard}>
           <Icon name="check" size={28} color={colors.successText} strokeWidth={2.6} />
-          <Text style={styles.panelTitle}>Done for now</Text>
-          <Text style={styles.panelText}>{session.reviewed} card{session.reviewed === 1 ? '' : 's'} {session.mode === 'study' || session.mode === 'missed' ? 'reviewed. They’ll come back when they’re due.' : 'gone through. Your schedule hasn’t changed.'}</Text>
-          <Button label="Back to flashcards" onPress={() => { setNow(timeNow()); setSession(null); }} />
+          <Text style={styles.panelTitle}>{recap.title}</Text>
+          <Text style={[styles.panelText, styles.centered]}>{recap.text}</Text>
+          <Text style={styles.score}>{right} right · {wrong.length} missed</Text>
+          <Text style={[styles.panelText, styles.centered]}>{session.scheduled ? 'Cards you missed come back soon; the ones you knew wait longer.' : 'Your schedule has not changed.'}</Text>
+          <View style={styles.endActions}>
+            {wrong.length > 0 ? <Button label={`Review the ${wrong.length} I missed`} onPress={() => begin('review', shuffled(wrong), false)} /> : null}
+            <Button label={`Review all ${seen.length} cards`} variant={wrong.length > 0 ? 'secondary' : 'primary'} onPress={() => begin('review', shuffled(seen), false)} />
+            <Button label="Done" variant="ghost" onPress={() => { setNow(timeNow()); setSession(null); }} />
+          </View>
         </Card>
       </View>
     );
@@ -227,37 +266,39 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson }: { car
 
   if (session) {
     const card = session.queue[session.index];
-    const scheduled = session.mode === 'study' || session.mode === 'missed';
     const at = now;
     return (
       <View style={styles.panel}>
         <View style={styles.sessionHead}>
-          <Text style={styles.sessionCount}>Card {session.index + 1} of {session.queue.length}</Text>
+          <Text style={styles.sessionCount}>Card {session.index + 1} of {session.queue.length}{session.mode === 'review' ? ' · review' : ''}</Text>
           <Button label="End" variant="ghost" size="sm" onPress={() => { setNow(timeNow()); setSession(null); }} />
         </View>
+        <ProgressBar value={session.queue.length ? session.index / session.queue.length : 0} height={5} label="Cards done" />
+        <CheerBanner cheer={session.cheer} />
         <PressableCard onPress={() => setSession({ ...session, flipped: !session.flipped })} accessibilityLabel={session.flipped ? 'Card back. Tap to see the front' : 'Card front. Tap to flip'} style={styles.flashcard}>
-          <Text style={styles.cardSide}>{session.flipped ? labels.back : labels.front}</Text>
-          <Text style={session.flipped ? styles.cardBack : styles.cardFront}>{session.flipped ? card.back : card.front}</Text>
+          <Text style={styles.cardSide}>{session.flipped ? labels.back : (card.kind ? CARD_KIND[card.kind] : labels.front)}</Text>
+          {card.from && !session.flipped ? <Text style={styles.cardFrom} numberOfLines={1}>{card.from}</Text> : null}
+          {card.image ? <CardPicture image={card.image} /> : null}
+          <Text style={session.flipped ? styles.cardBack : card.kind === 'blank' || card.kind === 'question' || (card.front.length > 90) ? styles.cardFrontLong : styles.cardFront}>{session.flipped ? card.back : card.front}</Text>
+          {session.flipped && card.image?.credit ? <Text style={styles.cardHint}>Picture: {card.image.credit}</Text> : null}
           {!session.flipped ? <Text style={styles.cardHint}>{labels.hint}</Text> : null}
         </PressableCard>
         {session.flipped && aiLesson ? (
           <AiExplain key={`${card.id}:${session.index}`} item={{ kind: 'card', prompt: plain(card.front), correct: plain(card.back) }} getLesson={() => Promise.resolve(aiLesson)} />
         ) : null}
         {session.flipped ? (
-          scheduled ? (
-            <View style={styles.ratings}>
-              {RATINGS.map((rating) => (
-                <Interactive key={rating.id} onPress={() => rate(rating.id)} accessibilityRole="button" accessibilityLabel={`${rating.label}, next in ${nextLabel(states[card.id], rating.id, at)}`} style={[styles.rating, { borderColor: rating.tone === 'error' ? colors.errorBorder : rating.tone === 'warning' ? colors.warningBorder : rating.tone === 'success' ? colors.successBorder : colors.primaryBorder }]}>
-                  <Text style={styles.ratingLabel}>{rating.label}</Text>
-                  <Text style={styles.ratingNext}>{nextLabel(states[card.id], rating.id, at)}</Text>
-                </Interactive>
-              ))}
-            </View>
-          ) : (
-            <View style={styles.ratings}>
-              <Button label="Next card" trailing="→" onPress={() => rate('good')} />
-            </View>
-          )
+          <View style={styles.ratings}>
+            <Interactive onPress={() => answer(false)} accessibilityRole="button" accessibilityLabel={`I missed it${session.scheduled ? `, back in ${nextLabel(states[card.id], 'again', at)}` : ''}`} style={[styles.verdict, { borderColor: colors.errorBorder }]}>
+              <Icon name="close" size={20} color={colors.error} strokeWidth={2.6} />
+              <Text style={styles.ratingLabel}>I missed it</Text>
+              {session.scheduled ? <Text style={styles.ratingNext}>back in {nextLabel(states[card.id], 'again', at)}</Text> : null}
+            </Interactive>
+            <Interactive onPress={() => answer(true)} accessibilityRole="button" accessibilityLabel={`I got it right${session.scheduled ? `, next in ${nextLabel(states[card.id], 'good', at)}` : ''}`} style={[styles.verdict, { borderColor: colors.successBorder }]}>
+              <Icon name="check" size={20} color={colors.successText} strokeWidth={2.6} />
+              <Text style={styles.ratingLabel}>I got it right</Text>
+              {session.scheduled ? <Text style={styles.ratingNext}>next in {nextLabel(states[card.id], 'good', at)}</Text> : null}
+            </Interactive>
+          </View>
         ) : (
           <Button label="Flip" variant="secondary" onPress={() => setSession({ ...session, flipped: true })} />
         )}
@@ -265,11 +306,12 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson }: { car
     );
   }
 
-  const options: { mode: Mode; title: string; detail: string; icon: IconName; count?: number; disabled?: boolean }[] = [
+  const pictures = cards.filter((card) => card.image).length;
+  const options: { mode: Mode; title: string; detail: string; icon: IconName; disabled?: boolean }[] = [
     { mode: 'study', title: `Study now (${studyNow.length})`, detail: `${counts.fresh} new · ${counts.learning} learning · ${counts.due} to review`, icon: 'reinforce', disabled: studyNow.length === 0 },
     { mode: 'quick', title: 'Quick recall check', detail: '5 random cards, a minute or less. Doesn’t change your schedule.', icon: 'timer' },
-    { mode: 'all', title: `All cards (${cards.length})`, detail: 'Go through every card in this set. Doesn’t change your schedule.', icon: 'grid' },
-    { mode: 'missed', title: `Missed (${missed.length})`, detail: 'Cards you rated Again last time.', icon: 'close', disabled: missed.length === 0 },
+    { mode: 'all', title: `All cards (${cards.length})`, detail: `Go through every card in this set${pictures ? `, ${pictures} with pictures` : ''}. Doesn’t change your schedule.`, icon: 'grid' },
+    { mode: 'missed', title: `Missed (${missed.length})`, detail: 'Cards you marked wrong last time.', icon: 'close', disabled: missed.length === 0 },
   ];
   return (
     <View style={styles.panel}>
@@ -286,6 +328,7 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson }: { car
         </PressableCard>
       ))}
       {counts.due === 0 && counts.fresh === 0 && counts.learning === 0 ? <Pill label="All caught up" tone="success" /> : null}
+      {footer}
     </View>
   );
 }
@@ -330,6 +373,13 @@ function createStyles(colors: ThemeColors) {
     cardFront: { ...Type.title1, color: colors.text, textAlign: 'center' },
     cardBack: { fontSize: 17, lineHeight: 26, color: colors.text, textAlign: 'center' },
     cardHint: { fontSize: 13, color: colors.textTertiary, textAlign: 'center' },
+    cardFrom: { fontSize: 12.5, color: colors.textTertiary, textAlign: 'center' },
+    cardFrontLong: { fontSize: 18, lineHeight: 27, fontWeight: '600', color: colors.text, textAlign: 'center' },
+    cardPicture: { width: '100%', maxWidth: 520, maxHeight: 340, borderRadius: 10, overflow: 'hidden', backgroundColor: colors.surfaceSunken },
+    verdict: { minWidth: 140, flexGrow: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, paddingHorizontal: 12, borderRadius: 14, borderWidth: 1.5, backgroundColor: colors.surface },
+    centered: { textAlign: 'center' },
+    score: { ...Type.headline, color: colors.text },
+    endActions: { alignSelf: 'stretch', gap: 8, marginTop: 6 },
     ratings: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center' },
     rating: { minWidth: 92, flexGrow: 1, alignItems: 'center', gap: 2, paddingVertical: 12, borderRadius: 14, borderWidth: 1.5, backgroundColor: colors.surface },
     ratingLabel: { fontSize: 15, fontWeight: '800', color: colors.text },

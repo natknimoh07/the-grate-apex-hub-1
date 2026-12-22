@@ -58,3 +58,38 @@ test('a lesson practice sits the chosen number, or all of its questions', () => 
   assert.equal(modeSettings(parsePracticeMode(from('course=anatomy&lesson=anatomy-01'))).count, Infinity);
   assert.equal(modeSettings(parsePracticeMode(from('course=anatomy&lesson=anatomy-01&lcount=35'))).count, Infinity);
 });
+
+test('a lesson practice can be limited to the app’s questions or the past questions', async () => {
+  const { lessonPracticeKey, lessonSourceTest } = await import('../src/data/practice-modes.ts');
+  const both = parsePracticeMode(from('lesson=l1'));
+  const app = parsePracticeMode(from('lesson=l1&lsrc=app&lcount=20'));
+  const past = parsePracticeMode(from('lesson=l1&lsrc=past'));
+  assert.equal(both.source, undefined);
+  assert.equal(app.source, 'app');
+  assert.equal(modeSettings(app).count, 20);
+  assert.equal(past.source, 'past');
+  assert.notEqual(modeSettings(app).key, modeSettings(past).key);
+  assert.equal(lessonPracticeKey('l1'), 'l1');
+  assert.equal(lessonSourceTest('past')({ past: true }), true);
+  assert.equal(lessonSourceTest('past')({}), false);
+  assert.equal(lessonSourceTest('app')({ past: true }), false);
+  assert.equal(lessonSourceTest(undefined)({ past: true }), true);
+});
+
+test('a question set or paper can be sat in part, and each pool remembers what was answered', async () => {
+  const { rotationPool, SET_COUNTS } = await import('../src/data/practice-modes.ts');
+  assert.ok(SET_COUNTS.includes(30));
+  assert.equal(modeSettings(parsePracticeMode(from('set=q1'))).count, 30);
+  assert.equal(modeSettings(parsePracticeMode(from('set=q1&scount=50'))).count, 50);
+  assert.equal(modeSettings(parsePracticeMode(from('set=q1&scount=all'))).count, Infinity);
+  assert.equal(modeSettings(parsePracticeMode(from('set=q1&exam=1&scount=20'))).count, 20);
+  assert.equal(modeSettings(parsePracticeMode(from('set=q1&exam=1'))).count, Infinity);
+  assert.equal(modeSettings(parsePracticeMode(from('set=q1&scount=7'))).count, 30, 'an unlisted number falls back');
+  // A set and the same set sat as a paper share one pool, so a question answered in one is not asked in the other.
+  assert.equal(rotationPool(parsePracticeMode(from('set=q1'))), rotationPool(parsePracticeMode(from('set=q1&exam=1'))));
+  assert.equal(rotationPool(parsePracticeMode(from('ptopic=t1'))), 'topic:t1');
+  // Reviews and fixed mock papers repeat on purpose.
+  assert.equal(rotationPool(parsePracticeMode(from('review=due'))), null);
+  assert.equal(rotationPool(parsePracticeMode(from('mock=2'))), null);
+  assert.equal(rotationPool(parsePracticeMode(from('prepost=pre'))), null);
+});

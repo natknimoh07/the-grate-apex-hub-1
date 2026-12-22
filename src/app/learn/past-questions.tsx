@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -15,10 +15,12 @@ import { readClassSelection } from '@/data/class-curriculum';
 import { HB2_COURSES, type LocalCourse } from '@/data/hb2-study';
 import { LEGACY_COURSES, type LegacyCourse, loadCourseSets, loadLegacyBank } from '@/data/legacy-study';
 import { PAST_TOPICS } from '@/data/past-question-topics';
-import { PAST_TOPIC_COUNTS, setKind } from '@/data/practice-modes';
+import { PAST_TOPIC_COUNTS, SET_COUNTS, setKind } from '@/data/practice-modes';
+import { loadSeenPools, poolState } from '@/data/question-rotation';
+import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-import { routes } from '@/lib/routes';
+import { param, routes } from '@/lib/routes';
 import { findPractice, resumeHref, resumeLabel, useQuizDrafts } from '@/hooks/use-quiz-drafts';
 
 type Paper = { id: string; name: string; count: number; kind: 'past' | 'predicted' };
@@ -81,7 +83,28 @@ async function orderPapers(course: Course, papers: Paper[]): Promise<Paper[]> {
 // /learn/past-questions — the past question bank: real past papers (and the
 // predicted papers) from each course's question bank, sat as an exam with the
 // answers at the end. Your own class comes first; other semesters are a tap away.
+/** The tab a course is on (the subject page's "Past questions" opens the page for its own course). */
+function tabOfCourse(courseId: string): Tab | null {
+  for (const tab of ['hb1s1', 'hb1s2', 'hb2s1'] as Tab[]) if (tabCourses(tab).some((course) => course.id === courseId)) return tab;
+  return null;
+}
+
+/** "12 of 700 answered", from what the app remembers on this device and account (data/question-rotation.ts). */
+function answeredNote(courseId: string, pool: string, total: number): string | null {
+  const done = poolState(`${courseId}:${pool}`)?.seen.length ?? 0;
+  return done > 0 ? `${Math.min(done, total).toLocaleString()} of ${total.toLocaleString()} answered` : null;
+}
+
 export default function PastQuestionsScreen() {
+  const params = useLocalSearchParams<Record<string, string | string[]>>();
+  const onlyCourse = param(params.course) ?? null;
+  const startTab = onlyCourse ? tabOfCourse(onlyCourse) : null;
+  const [, setRemembered] = useState(0);
+  useEffect(() => {
+    let live = true;
+    void loadSeenPools().then(() => { if (live) setRemembered((value) => value + 1); });
+    return () => { live = false; };
+  }, []);
   const drafts = useQuizDrafts();
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
@@ -89,12 +112,16 @@ export default function PastQuestionsScreen() {
   const own = readClassSelection(session?.user.user_metadata);
 
   // Default to the learner's own class/semester tab.
-  const defaultTab: Tab = own?.classId === 'HB2' ? 'hb2s1' : own?.classId === 'HB1' && own.semester === 2 ? 'hb1s2' : 'hb1s1';
+  const defaultTab: Tab = startTab ?? (own?.classId === 'HB2' ? 'hb2s1' : own?.classId === 'HB1' && own.semester === 2 ? 'hb1s2' : 'hb1s1');
   const [tab, setTab] = useState<Tab>(defaultTab);
   const [list, setList] = useState<CoursePapers[] | null>(null);
   // Past questions are sorted by topic too: HB2 (scripts/sort-past-questions-by-topic.mjs)
   // and HB1 (scripts/sort-hb1-past-questions-by-topic.mjs).
-  const [view, setView] = useState<View_>('paper');
+  const [view, setView] = useState<View_>(param(params.view) === 'paper' ? 'paper' : onlyCourse ? 'topic' : 'paper');
+  // A whole paper or only some of it (0 = all of what is left).
+  const [paperCount, setPaperCount] = useState(0);
+  const [showAll, setShowAll] = useState(false);
+  const only = showAll ? null : onlyCourse;
   // "By topic": how many questions to sit (0 = all; some topics have about 400).
   const [topicCount, setTopicCount] = useState(30);
   const byTopic = view === 'topic';
@@ -104,19 +131,19 @@ export default function PastQuestionsScreen() {
     if (!byTopic) return;
     let live = true;
     queueMicrotask(() => { if (live) setTopicList(null); });
-    Promise.all(tabCourses(tab).map((course) => loadCourseTopics(course).catch(() => ({ course, topics: [] })))).then((result) => {
+    Promise.all(tabCourses(tab).filter((course) => !only || course.id === only).map((course) => loadCourseTopics(course).catch(() => ({ course, topics: [] })))).then((result) => {
       if (live) setTopicList(result);
     });
     return () => {
       live = false;
     };
-  }, [byTopic, tab]);
+  }, [byTopic, tab, only]);
 
   useEffect(() => {
     let live = true;
     queueMicrotask(() => { if (live) setList(null); });
     Promise.all(
-      tabCourses(tab).map((course) =>
+      tabCourses(tab).filter((course) => !only || course.id === only).map((course) =>
         loadCourseSets(course.id)
           .then((sets) => orderPapers(course, sets.filter((set) => setKind(set.name) !== 'quiz' && setKind(set.name) !== 'test').map((set) => ({ ...set, kind: setKind(set.name) as 'past' | 'predicted' }))))
           .then((papers) => ({ course, papers }))
@@ -125,7 +152,7 @@ export default function PastQuestionsScreen() {
     ).then((result) => { if (live) setList(result); });
     return () => { live = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [tab, own?.classId, own?.semester]);
+  }, [tab, only, own?.classId, own?.semester]);
 
   const total = (list ?? []).reduce((sum, item) => sum + item.papers.length, 0);
   const questions = (list ?? []).reduce((sum, item) => sum + item.papers.reduce((s, paper) => s + paper.count, 0), 0);
@@ -140,6 +167,13 @@ export default function PastQuestionsScreen() {
     <Screen width="content">
       <BackLink fallback={routes.learn()} />
       <PageHeader eyebrow="Study" title="Apex High Yield" subtitle="Real past papers and predicted papers from your courses. Sit one as an exam: the answers are shown at the end, like the real paper." />
+      {onlyCourse && !showAll ? (
+        <View style={styles.onlyRow}>
+          <Text style={styles.summary}>Showing {tabCourses(tab).find((course) => course.id === onlyCourse)?.name ?? 'this course'} only.</Text>
+          <Button label="Show every course" variant="ghost" size="sm" onPress={() => setShowAll(true)} />
+        </View>
+      ) : null}
+      <Text style={styles.remember}>The app remembers every question you answer, on this device and your account. Stop whenever you like: next time you only get new questions from the same paper or topic, until you have been through them all. Then a new round starts, with the ones you missed first.</Text>
       <View style={styles.switch}>
         <SegmentedControl label="Class and semester" options={tabOptions} value={tab} onChange={(value) => setTab(value as Tab)} />
       </View>
@@ -184,7 +218,7 @@ export default function PastQuestionsScreen() {
                       <Interactive key={topic.id} onPress={() => router.push(saved ? resumeHref(saved) : routes.legacyPractice({ course: course.id, pastTopic: topic.id, pastTopicCount: topicCount }))} accessibilityRole="button" accessibilityLabel={`${topic.title}, ${topic.count} past questions`} style={({ hovered }) => [styles.paper, hovered && styles.paperHover]}>
                         <Icon name="book" size={16} color={colors.accentText} />
                         <Text style={styles.paperName}>{topic.title}</Text>
-                        <Text style={styles.meta}>{saved ? `Resume · ${resumeLabel(saved)}` : topicCount && topicCount < topic.count ? `${topicCount} of ${topic.count} questions` : `${topic.count} questions`}</Text>
+                        <Text style={styles.meta}>{saved ? `Resume · ${resumeLabel(saved)}` : answeredNote(course.id, `topic:${topic.id}`, topic.count) ?? (topicCount && topicCount < topic.count ? `${topicCount} of ${topic.count} questions` : `${topic.count} questions`)}</Text>
                         <Icon name="chevronRight" size={16} color={colors.textTertiary} />
                       </Interactive>
                     );
@@ -195,7 +229,19 @@ export default function PastQuestionsScreen() {
           </>
         )
       ) : null}
-      {byTopic ? null : list === null ? <LoadingState label="Loading the papers…" /> : <Text style={styles.summary}>{total} papers · {questions.toLocaleString()} questions</Text>}
+      {byTopic ? null : list === null ? <LoadingState label="Loading the papers…" /> : (
+        <>
+          <Text style={styles.summary}>{total} papers · {questions.toLocaleString()} questions</Text>
+          <View style={styles.switch}>
+            <SegmentedControl
+              label="How many questions from a paper?"
+              options={[...SET_COUNTS.map((count) => ({ value: String(count), label: String(count) })), { value: '0', label: 'All' }]}
+              value={String(paperCount)}
+              onChange={(value) => setPaperCount(Number(value))}
+            />
+          </View>
+        </>
+      )}
       <View style={[styles.list, byTopic && styles.hidden]}>
         {(list ?? []).filter((item) => item.papers.length > 0).map(({ course, papers }) => (
           <Card key={course.id} style={styles.course}>
@@ -215,10 +261,10 @@ export default function PastQuestionsScreen() {
               return (
               <View key={paper.id} style={styles.paperRow}>
               {heading}
-              <Interactive onPress={() => router.push(saved ? resumeHref(saved) : routes.legacyPractice({ course: course.id, set: paper.id, exam: true }))} accessibilityRole="button" accessibilityLabel={`${paper.name}, ${paper.count} questions`} style={({ hovered }) => [styles.paper, hovered && styles.paperHover]}>
+              <Interactive onPress={() => router.push(saved ? resumeHref(saved) : routes.legacyPractice({ course: course.id, set: paper.id, exam: true, setCount: paperCount || undefined }))} accessibilityRole="button" accessibilityLabel={`${paper.name}, ${paper.count} questions`} style={({ hovered }) => [styles.paper, hovered && styles.paperHover]}>
                 <Icon name={paper.kind === 'predicted' ? 'achievement' : 'book'} size={16} color={colors.accentText} />
                 <Text style={styles.paperName}>{paper.name}</Text>
-                <Text style={styles.meta}>{saved ? `Resume · ${resumeLabel(saved)}` : `${paper.count} questions`}</Text>
+                <Text style={styles.meta}>{saved ? `Resume · ${resumeLabel(saved)}` : answeredNote(course.id, `set:${paper.id}`, paper.count) ?? `${paper.count} questions`}</Text>
                 <Icon name="chevronRight" size={16} color={colors.textTertiary} />
               </Interactive>
               </View>
@@ -236,6 +282,8 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, minWidth: 0 },
     switch: { maxWidth: 560, marginBottom: 12 },
+    onlyRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 4 },
+    remember: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginBottom: 12, maxWidth: 680 },
     summary: { fontSize: 13.5, color: colors.textSecondary, marginBottom: 10 },
     list: { gap: 14 },
     hidden: { display: 'none' },

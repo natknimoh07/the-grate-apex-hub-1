@@ -20,6 +20,12 @@ const COURSES = { anatomy: 'hb2-anatomy', biochemistry: 'hb2-biochemistry', phys
 const MIN_COVERAGE = 0.2; // share of a question's key words (by weight) that its lesson must contain
 const MIN_MARGIN = 1.05; // the best lesson must beat the second best by this factor
 const MIN_PER_LESSON = 5; // a lesson with fewer is topped up with its topic's best matching questions
+// Strict (owner, 2026-12-22: "practice questions for a lesson should only be based on that lesson"): an earlier
+// assignment is kept only while the lesson really covers the question, and a top-up takes only questions the
+// lesson covers. What no lesson covers is listed in docs/past-question-lesson-gaps.json, to be taught.
+const KEEP_COVERAGE = 0.15;
+const TOPUP_COVERAGE = 0.15;
+const gaps = {};
 
 // These newly imported questions have short stems or repeat a lecture's exact terminology,
 // so the word matcher cannot always choose the correct lesson. Keep the explicit assignments
@@ -133,20 +139,30 @@ for (const [subject, course] of Object.entries(COURSES)) {
       if (candidates.length === 0) continue;
       pool.push({ id: q.id, topic: q.tp, words: [...new Set(tokens(`${plainText(q.q)} ${(q.o ?? []).map(plainText).join(' ')} ${plainText(q.e ?? '')}`))] });
       let best;
-      const forcedLesson = LESSON_OVERRIDES[course]?.[q.id] ?? existingLessonByCourseAndQuestion.get(`${course}:${q.id}`);
-      if (forcedLesson) {
-        best = candidates.find((doc) => doc.lesson === forcedLesson);
-        if (!best) throw new Error(`Invalid lesson override for ${q.id}: ${forcedLesson}`);
+      const override = LESSON_OVERRIDES[course]?.[q.id];
+      const earlier = existingLessonByCourseAndQuestion.get(`${course}:${q.id}`);
+      const words = [...new Set(tokens(`${plainText(q.q)} ${(q.o ?? []).map(plainText).join(' ')} ${plainText(q.e ?? '')}`))];
+      const weight = words.reduce((sum, w) => sum + idf(w), 0);
+      const scored = weight === 0 ? [] : candidates
+        .map((doc) => ({ doc, score: words.reduce((sum, w) => sum + (doc.counts.has(w) ? idf(w) * Math.min(1, 0.5 + Math.log(1 + doc.counts.get(w)) / 4) : 0), 0) / weight }))
+        .sort((a, b) => b.score - a.score);
+      const scoreOf = (lesson) => scored.find((item) => item.doc.lesson === lesson)?.score ?? 0;
+      if (override) {
+        best = candidates.find((doc) => doc.lesson === override);
+        if (!best) throw new Error(`Invalid lesson override for ${q.id}: ${override}`);
+      } else if (earlier && candidates.some((doc) => doc.lesson === earlier) && scoreOf(earlier) >= KEEP_COVERAGE && scoreOf(earlier) * 1.25 >= (scored[0]?.score ?? 0)) {
+        best = candidates.find((doc) => doc.lesson === earlier);
+      } else if (scored.length === 0) {
+        (gaps[course] ??= []).push({ id: q.id, topic: q.tp, why: 'no usable words' });
+        continue;
       } else if (candidates.length === 1) {
+        if (scored[0].score < KEEP_COVERAGE) { (gaps[course] ??= []).push({ id: q.id, topic: q.tp, best: scored[0].doc.lesson, coverage: Math.round(scored[0].score * 100) / 100 }); continue; }
         best = candidates[0];
       } else {
-        const words = [...new Set(tokens(`${plainText(q.q)} ${(q.o ?? []).map(plainText).join(' ')} ${plainText(q.e ?? '')}`))];
-        const weight = words.reduce((sum, w) => sum + idf(w), 0);
-        if (weight === 0) continue;
-        const scored = candidates
-          .map((doc) => ({ doc, score: words.reduce((sum, w) => sum + (doc.counts.has(w) ? idf(w) * Math.min(1, 0.5 + Math.log(1 + doc.counts.get(w)) / 4) : 0), 0) / weight }))
-          .sort((a, b) => b.score - a.score);
-        if (scored[0].score < MIN_COVERAGE || (scored[1] && scored[0].score < scored[1].score * MIN_MARGIN)) continue;
+        if (scored[0].score < MIN_COVERAGE || (scored[1] && scored[0].score < scored[1].score * MIN_MARGIN)) {
+          (gaps[course] ??= []).push({ id: q.id, topic: q.tp, best: scored[0].doc.lesson, coverage: Math.round(scored[0].score * 100) / 100 });
+          continue;
+        }
         best = scored[0].doc;
       }
       ((out[course] ??= {})[best.lesson] ??= []).push(q.id);
@@ -177,9 +193,9 @@ for (const [subject, course] of Object.entries(COURSES)) {
     for (const { entry } of ranked) {
       if (countOf(doc.lesson) >= target) break;
       if (owner.get(entry.id) === doc.lesson) continue;
-      if (existingLessonByCourseAndQuestion.has(`${course}:${entry.id}`)) continue; // preserve an established lesson assignment
+      if (lessonScore(doc, entry) < TOPUP_COVERAGE) break; // ranked best first: the rest do not cover this lesson either
       const from = owner.get(entry.id);
-      if (from && countOf(from) <= Math.max(target, 1)) continue; // do not drain a lesson that is itself small
+      if (from && lessonScore(docs.find((d) => d.lesson === from), entry) * 1.3 >= lessonScore(doc, entry)) continue; // keep it with the lesson that covers it at least as well
       giveTo(doc, entry);
     }
   }
@@ -201,6 +217,11 @@ for (const [course, lessons] of Object.entries(out)) {
 }
 
 const NL = String.fromCharCode(10);
+for (const [course, list] of Object.entries(gaps)) {
+  const given = new Set(Object.values(out[course] ?? {}).flat());
+  gaps[course] = list.filter((item) => !given.has(item.id));
+}
+writeFileSync('docs/past-question-lesson-gaps.json', JSON.stringify({ about: 'Past questions that no lesson of their topic covers well (scripts/past-questions-by-lesson.mjs). They stay in By topic and the custom quiz; a lesson should be updated to teach each concept (AGENTS.md, "When new past questions are added").', gaps }, null, 1));
 const courses = Object.entries(out)
   .sort(([x], [y]) => x.localeCompare(y))
   .map(([course, lessons]) => {

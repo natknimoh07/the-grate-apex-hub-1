@@ -22,6 +22,8 @@ import { judgeAnswerWithAi, needsAiJudge } from '@/data/ai-judge';
 import { recordAnswer } from '@/data/learning/actions';
 import type { SelectionReason } from '@/data/learning/selection';
 import { formatDuration, secondsSince } from '@/data/learning/time';
+import { CheerBanner } from '@/components/learning/cheer-banner';
+import { type Cheer, currentRun, streakCheer } from '@/data/learning/cheers';
 import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
 import { useThemedStyles } from '@/hooks/use-theme';
@@ -137,6 +139,8 @@ export function QuestionSession({
   const [submitting, setSubmitting] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [judging, setJudging] = useState(false);
+  // Right answers in a row, checked one by one: a short cheer at 3, 5, 10 … (data/learning/cheers.ts).
+  const [run, setRun] = useState<{ results: boolean[]; cheer: Cheer | null; cheers: number }>({ results: [], cheer: null, cheers: 0 });
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { if (exitRequest > 0) setLeaveConfirming(true); }, [exitRequest]);
   const [startedAt] = useState(() => Date.now() - (initial?.elapsed ?? 0) * 1000);
@@ -288,6 +292,11 @@ export function QuestionSession({
       setJudging(false);
     }
     const correct = isAnswerCorrect(question, answer);
+    setRun((previous) => {
+      const results = [...previous.results, correct];
+      const earned = correct ? streakCheer(currentRun(results), previous.cheers) : null;
+      return { results, cheer: earned ? { ...earned } : previous.cheer, cheers: previous.cheers + (earned ? 1 : 0) };
+    });
     setChecked((previous) => new Set(previous).add(question.id));
     setRecorded((previous) => new Set(previous).add(question.id));
     try {
@@ -513,6 +522,7 @@ export function QuestionSession({
           {showReasons && current.reason && REASON_LABEL[current.reason] ? (
             <Pill label={REASON_LABEL[current.reason]!.label} tone={REASON_LABEL[current.reason]!.tone} style={styles.reason} />
           ) : null}
+          <CheerBanner cheer={run.cheer} />
           <QuestionCard
             key={question.id}
             question={question}

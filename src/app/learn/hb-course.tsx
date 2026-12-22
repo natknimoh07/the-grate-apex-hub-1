@@ -1,4 +1,4 @@
-import { findLessonPractice, findPractice, resumeHref, resumeLabel, useQuizDrafts } from '@/hooks/use-quiz-drafts';
+import { findLessonPractice, resumeHref, resumeLabel, useQuizDrafts } from '@/hooks/use-quiz-drafts';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { usePastQuestions } from '@/data/past-questions';
@@ -12,9 +12,9 @@ import { TopicGlyph } from '@/components/learning/glyphs';
 import { CourseCoverImage } from '@/components/learning/course-cover';
 import { LegacyCourseTile } from '@/components/learning/legacy-course-tile';
 import { CoursePracticeModes } from '@/components/learning/course-practice-modes';
+import { QuestionSetsSheet } from '@/components/learning/question-sets-sheet';
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { Button } from '@/components/ui/button';
-import { CardGrid } from '@/components/ui/card-grid';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
@@ -56,6 +56,7 @@ export default function LegacyCourseScreen() {
   const review = useMemo(() => (course && !course.subject ? legacyReviewFor(course.id, legacyQuestionMemory(history), now) : null), [course, history, now]);
   const [lessons, setLessons] = useState<LegacyLessonMeta[] | null>(null);
   const [sets, setSets] = useState<{ id: string; name: string; count: number }[] | null>(null);
+  const [setsOpen, setSetsOpen] = useState(false);
   const [sectionsRead, setSectionsRead] = useState<Record<string, number>>({});
   const [error, setError] = useState<string | null>(null);
   // Anatomy also has the 3D skeleton atlas and HB2 Physiology the lesson simulations, each on its own tab:
@@ -357,14 +358,8 @@ export default function LegacyCourseScreen() {
       {sets?.length ? (
         <>
           <SectionHeader title="Question sets" subtitle={course.subject ? 'Practise each topic’s questions in mixed types.' : 'The course’s quizzes and past questions, as in the original app.'} style={styles.section} />
-          <CardGrid minItemWidth={180} maxColumns={3} gap={10}>
-            {sets.map((set) => (
-              <Interactive key={set.id} onPress={() => { const saved = findPractice(drafts, course.id, set.id); router.push(saved ? resumeHref(saved) : routes.legacyPractice({ course: course.id, set: set.id })); }} accessibilityRole="button" style={({ hovered }) => [styles.set, hovered && styles.setHover]}>
-                <Text style={styles.setName}>{set.name}</Text>
-                <Text style={styles.metaSoft}>{findPractice(drafts, course.id, set.id) ? `Resume · ${resumeLabel(findPractice(drafts, course.id, set.id)!)}` : `${set.count} questions`}</Text>
-              </Interactive>
-            ))}
-          </CardGrid>
+          <Button label={`Open the question sets (${sets.length})`} variant="secondary" onPress={() => setSetsOpen(true)} />
+          <QuestionSetsSheet visible={setsOpen} onClose={() => setSetsOpen(false)} courseId={course.id} sets={sets} />
         </>
       ) : null}
         </>
@@ -379,7 +374,7 @@ function createStyles(colors: ThemeColors) {
     flex: { flex: 1, minWidth: 0 },
     header: { flexDirection: 'row', flexWrap: 'wrap', gap: 18, padding: 20, marginTop: 8 },
     headerText: { flex: 1, minWidth: 240, gap: 8 },
-    // A course with a cover picture (data/course-covers.ts): the picture fills its frame (edges cropped), beside the text on a wide page, above it on a narrow one.
+    // A course with a cover picture (data/course-covers.ts): the picture is shown whole, beside the text on a wide page, above it on a narrow one.
     headerWithCover: { padding: 0, gap: 0, overflow: 'hidden', flexDirection: 'column', flexWrap: 'nowrap' },
     headerWithCoverWide: { flexDirection: 'row' },
     headerTextWithCover: { flex: 1, minWidth: 0, padding: 20 },

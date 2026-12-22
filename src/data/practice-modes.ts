@@ -12,12 +12,20 @@
 // Pure, for tests.
 import { APEX } from '@/data/learning/apex';
 
+/** After a lesson (owner, 2026-12-22): practise only the questions GrateApex wrote for it, only the past exam questions on it, or both (no value). */
+export type LessonPracticeSource = 'app' | 'past';
+/** Is a question one the learner asked for? Past exam questions are marked `past`; everything else was written for the lesson. */
+export const lessonSourceTest = (source?: LessonPracticeSource) => (question: { past?: boolean }) =>
+  source === 'past' ? question.past === true : source === 'app' ? question.past !== true : true;
+/** The saved-practice key of a lesson: one unfinished practice for each choice of questions. */
+export const lessonPracticeKey = (lessonId: string, source?: LessonPracticeSource) => (source ? `${lessonId}~${source}` : lessonId);
+
 /** `topics`: past-question topics (`tp`) of the course (Study → Custom quiz, owner 2026-11-04). */
 export type CustomSettings = { lessons: string[]; sets: string[]; topics?: string[]; count: number; seconds?: number; feedback: 'instant' | 'submit' };
 export type PracticeMode =
   | { kind: 'practice' }
-  | { kind: 'lesson'; lessonId: string; count?: number }
-  | { kind: 'set'; setId: string; exam: boolean }
+  | { kind: 'lesson'; lessonId: string; count?: number; source?: LessonPracticeSource }
+  | { kind: 'set'; setId: string; exam: boolean; count?: number }
   | { kind: 'pastTopic'; topicId: string; count?: number }
   | { kind: 'apex' }
   | { kind: 'review'; which: 'due' | 'missed' }
@@ -35,7 +43,9 @@ export const PREPOST_SIZE = 10;
 export const CUSTOM_COUNTS = [10, 20, 30, 50] as const;
 export const CUSTOM_SECONDS = [0, 10, 20, 30] as const;
 /** "By topic" past questions: how many to sit (0 in the picker = all of them). */
-export const PAST_TOPIC_COUNTS = [20, 30, 50] as const;
+export const PAST_TOPIC_COUNTS = [10, 20, 30, 50, 100] as const;
+/** A question set or past paper: how many to sit (owner, 2026-12-22); none = the whole set (a paper) or 30 (practice). */
+export const SET_COUNTS = [10, 20, 30, 50, 100] as const;
 /** After a lesson: how many of its practice questions to sit (owner, 2026-12-07); no number = all of them. */
 export const LESSON_PRACTICE_COUNTS = [10, 20, 30, 40, 50] as const;
 
@@ -75,9 +85,17 @@ export function parsePracticeMode(get: (key: string) => string | undefined): Pra
   }
   if (lesson) {
     const count = Number(get('lcount'));
-    return { kind: 'lesson', lessonId: lesson, ...((LESSON_PRACTICE_COUNTS as readonly number[]).includes(count) ? { count } : {}) };
+    const source = get('lsrc');
+    return {
+      kind: 'lesson', lessonId: lesson,
+      ...((LESSON_PRACTICE_COUNTS as readonly number[]).includes(count) ? { count } : {}),
+      ...(source === 'app' || source === 'past' ? { source } : {}),
+    };
   }
-  if (set) return { kind: 'set', setId: set, exam: get('exam') === '1' };
+  if (set) {
+    const count = get('scount') === 'all' ? Infinity : Number(get('scount'));
+    return { kind: 'set', setId: set, exam: get('exam') === '1', ...(count === Infinity || (SET_COUNTS as readonly number[]).includes(count) ? { count } : {}) };
+  }
   return { kind: 'practice' };
 }
 
@@ -106,11 +124,32 @@ export function modeSettings(mode: PracticeMode): ModeSettings {
     case 'custom': return { count: mode.custom.count, feedback: mode.custom.feedback, seconds: mode.custom.seconds, variants: true, fixed: false, xp: 'practice', key: 'custom' };
     case 'review': return { count: 20, feedback: 'instant', variants: true, fixed: false, xp: 'practice', key: `review-${mode.which}` };
     case 'set': return mode.exam
-      ? { count: Infinity, feedback: 'submit', variants: false, fixed: false, xp: 'practice', key: `paper-${mode.setId}` }
-      : { count: 30, feedback: 'instant', variants: true, fixed: false, xp: 'practice', key: mode.setId };
+      ? { count: mode.count ?? Infinity, feedback: 'submit', variants: false, fixed: false, xp: 'practice', key: `paper-${mode.setId}` }
+      : { count: mode.count ?? 30, feedback: 'instant', variants: true, fixed: false, xp: 'practice', key: mode.setId };
     case 'pastTopic': return { count: mode.count ?? Infinity, feedback: 'submit', variants: false, fixed: false, xp: 'practice', key: `topic-${mode.topicId}` };
-    case 'lesson': return { count: mode.count ?? Infinity, feedback: 'instant', variants: true, fixed: false, xp: 'practice', key: mode.lessonId };
+    case 'lesson': return { count: mode.count ?? Infinity, feedback: 'instant', variants: true, fixed: false, xp: 'practice', key: lessonPracticeKey(mode.lessonId, mode.source) };
     default: return { count: 20, feedback: 'instant', variants: true, fixed: false, xp: 'practice', key: 'all' };
+  }
+}
+
+/**
+ * The pool of questions a mode draws from, for "no repeats until the set is finished" (owner, 2026-12-22), or
+ * null where repeating is the point (reviews, fixed mock papers, the pre/post test, the HB1 paper mock).
+ * A set and the same set sat as a paper share one pool.
+ */
+export function rotationPool(mode: PracticeMode): string | null {
+  switch (mode.kind) {
+    case 'set': return `set:${mode.setId}`;
+    case 'pastTopic': return `topic:${mode.topicId}`;
+    case 'lesson': return `lesson:${lessonPracticeKey(mode.lessonId, mode.source)}`;
+    case 'custom': {
+      const { lessons, sets, topics } = mode.custom;
+      return `custom:${[...lessons].sort().join(',')}|${[...sets].sort().join(',')}|${[...(topics ?? [])].sort().join(',')}`;
+    }
+    case 'practice': return 'all';
+    case 'drill': return 'drill';
+    case 'apex': return 'apex';
+    default: return null;
   }
 }
 

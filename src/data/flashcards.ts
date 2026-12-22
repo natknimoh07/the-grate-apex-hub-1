@@ -8,7 +8,19 @@ import { parseRich, plainText } from '@/data/legacy-questions';
 
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
 export type CardState = { due: number; interval: number; ease: number; reps: number; lapses: number; learning: boolean; last: Rating };
-export type Flashcard = { id: string; front: string; back: string };
+/** A picture on a card (owner, 2026-12-22: cards are not only text, above all in anatomy). */
+export type CardImage = { src: string; w: number; h: number; credit?: string };
+export type Flashcard = {
+  id: string;
+  front: string;
+  back: string;
+  /** What the card is: a key word, a fill-in-the-blank, a table fact, a picture… (data/lesson-cards.ts). */
+  kind?: 'term' | 'blank' | 'key' | 'table' | 'fact' | 'step' | 'picture' | 'question';
+  /** The section it comes from, shown small above the front. */
+  from?: string;
+  /** A picture shown on the front (name it, then flip). */
+  image?: CardImage;
+};
 
 const MIN = 60_000;
 const DAY = 86_400_000;

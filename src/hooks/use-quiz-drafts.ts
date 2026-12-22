@@ -12,7 +12,9 @@ export function useQuizDrafts(): QuizDraft[] {
 
 /** The unfinished practice for one lesson of an original course, if there is one. */
 export function findLessonPractice(drafts: QuizDraft[], courseId: string, lessonId: string): QuizDraft | undefined {
-  return drafts.find((draft) => draft.key === `hb:${courseId}:${lessonId}`);
+  // A practice on only the app's questions, or only the past questions, is saved under its own key.
+  const keys = [`hb:${courseId}:${lessonId}`, `hb:${courseId}:${lessonId}~app`, `hb:${courseId}:${lessonId}~past`];
+  return drafts.find((draft) => keys.includes(draft.key));
 }
 
 /** The unfinished practice of an original course by its practice key (e.g. `paper-<set id>`, `mock2`, `custom`, `drill`). */

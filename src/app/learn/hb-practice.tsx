@@ -21,7 +21,9 @@ import { XP_RULES } from '@/data/learning/xp-rules';
 import { HB1_PAPER_MOCKS, PAPER_MOCK_MINUTES, pickHb1PaperMock } from '@/data/paper-mock-rules';
 import { bankHasAll, bankQuestions, buildPractice, legacyCourse, lessonQuestionTest, loadLegacyBank, loadLegacyLessonList, toQuestion } from '@/data/legacy-study';
 import { shuffleSeeded } from '@/data/legacy-questions';
-import { modeSettings, modeTitle, parsePracticeMode } from '@/data/practice-modes';
+import { lessonSourceTest, modeSettings, modeTitle, parsePracticeMode, rotationPool } from '@/data/practice-modes';
+import { baseIdsOf, drawFromPool, loadSeenPools, markSeen, missedBaseIds, poolState, recallDraw, rememberDraw, rotationNote, savePoolState } from '@/data/question-rotation';
+import { getQuestionHistory } from '@/data/question-history';
 import { pastTopicTitle } from '@/data/past-question-topics';
 import { loadPastQuestions } from '@/data/past-questions';
 import { loadPrePost, percentOf, savePrePost } from '@/data/prepost';
@@ -72,6 +74,9 @@ function LegacyPracticeAttempt() {
   const [reviewing, setReviewing] = useState<{ round: number; questions: Question[] } | null>(null);
   const [apexStats, setApexStats] = useState<ApexStats | null>(null);
   const [apexXp, setApexXp] = useState<number | null>(null);
+  // "Pick up where you left off": which questions of this set you have already answered (data/question-rotation.ts).
+  const [rotationText, setRotationText] = useState<string | null>(null);
+  const rotation = useRef<{ key: string; poolIds: string[]; marked: Set<string> } | null>(null);
   // Apex Challenge: the arena intro, then 3 · 2 · 1 · GO, then the run (as on the Apex Challenge screen).
   const [apexPhase, setApexPhase] = useState<'intro' | 'countdown' | 'run'>(apex ? 'intro' : 'run');
   const [count, setCount] = useState<number>(APEX.countdownSeconds);
@@ -94,6 +99,30 @@ function LegacyPracticeAttempt() {
       // The pre-test's questions are left out of the post-test.
       const before = practice.kind === 'prepost' && practice.phase === 'post' ? new Set((await loadPrePost(course.id)).pre?.ids ?? []) : null;
       const take = (size: number) => (settings.count === Infinity ? size : Math.min(settings.count, size));
+      // Questions you have not answered yet come first; when a whole set has been answered, a new round starts with the missed ones.
+      const poolName = !reviewIds && !before ? rotationPool(practice) : null;
+      const rotateKey = poolName ? `${course.id}:${poolName}` : null;
+      const rotate = async <T,>(pool: readonly T[], size: number, idOf: (item: T) => string): Promise<T[] | null> => {
+        if (!rotateKey) return null;
+        await loadSeenPools();
+        const asked = size >= pool.length ? Infinity : size;
+        const recalled = await recallDraw(seed);
+        const wanted = recalled ? new Set(recalled) : null;
+        const kept = wanted ? pool.filter((item) => wanted.has(idOf(item))) : [];
+        rotation.current = { key: rotateKey, poolIds: pool.map(idOf), marked: new Set() };
+        if (kept.length) {
+          setRotationText('Carrying on with the questions you were given. The app remembers every question you answer.');
+          return kept;
+        }
+        const missed = missedBaseIds(getQuestionHistory());
+        const wrapped = pool.map((item) => ({ id: idOf(item), item }));
+        const draw = drawFromPool({ pool: wrapped, size: asked, state: poolState(rotateKey), seed, missed: (id) => missed.has(id) });
+        if (draw.next.round !== (poolState(rotateKey)?.round ?? 1)) savePoolState(rotateKey, draw.next);
+        const picked = draw.picked.map((entry) => entry.item);
+        await rememberDraw(seed, draw.picked.map((entry) => entry.id));
+        setRotationText(rotationNote(draw));
+        return picked;
+      };
       // HB2 with a past-question set from the supplementary bank: skip to the legacy bank path.
       const isHb2SupplSet = course.subject && setId && !hb2Sets(course.id).find((s) => s.id === setId);
       if (course.subject && !isHb2SupplSet && practice.kind !== 'pastTopic') {
@@ -103,7 +132,7 @@ function LegacyPracticeAttempt() {
         const all = sets.flatMap((item) => item.questions);
         const set = setId ? sets.find((item) => item.id === setId) : undefined;
         let source: Question[] = all;
-        if (lessonId) source = getLessonQuizBank(lessonId);
+        if (lessonId) source = getLessonQuizBank(lessonId).filter(lessonSourceTest(practice.kind === 'lesson' ? practice.source : undefined));
         else if (set) source = set.questions;
         else if (practice.kind === 'custom') {
           const chosen = [...practice.custom.lessons.flatMap((id) => getLessonQuizBank(id)), ...sets.filter((item) => practice.custom.sets.includes(item.id)).flatMap((item) => item.questions)];
@@ -114,7 +143,11 @@ function LegacyPracticeAttempt() {
         if (!live) return;
         if (source.length === 0) return fail('There are no questions here yet.');
         setTitle(modeTitle(practice, course.name, { lesson: lessonId ? hb2LessonById(lessonId)?.lesson.title : undefined, set: set?.name }));
-        setQuestions(settings.variants ? buildLocalPractice(source, take(source.length), seed) : shuffleSeeded(source, seed).slice(0, take(source.length)));
+        const rotated = await rotate(source, take(source.length), (question) => question.id);
+        if (!live) return;
+        const chosen = rotated ?? source;
+        const size = rotated ? rotated.length : take(source.length);
+        setQuestions(settings.variants ? buildLocalPractice(chosen, size, seed) : shuffleSeeded(chosen, seed).slice(0, size));
         return;
       }
       const [saved, lessons] = await Promise.all([loadLegacyBank(course.id), lessonId || practice.kind === 'custom' ? loadLegacyLessonList() : Promise.resolve([])]);
@@ -130,7 +163,8 @@ function LegacyPracticeAttempt() {
       const set = setId ? bank.sets.find((item) => item.id === setId) : undefined;
       if (lessonId) {
         // Lessons written in the app also practise the course's past questions on their topic.
-        source = all.filter(lessonQuestionTest(lesson ?? {}));
+        const wanted = practice.kind === 'lesson' ? practice.source : undefined;
+        source = all.filter(lessonQuestionTest(lesson ?? {})).filter((q) => (wanted === 'past' ? q.tp !== undefined : wanted === 'app' ? q.tp === undefined : true));
       } else if (setId) {
         source = all.filter((q) => q.set === setId);
       } else if (practice.kind === 'pastTopic') {
@@ -162,11 +196,14 @@ function LegacyPracticeAttempt() {
       if (apex) source = source.filter((q) => q.kind !== 'input' && q.o?.length > 1 && q.a >= 0 && !q.img);
       if (source.length === 0) return fail(reviewIds ? 'Nothing to review here right now — well done.' : 'There are no questions here yet.');
       setTitle(modeTitle(practice, course.name, { lesson: lesson?.title, set: set?.name, topic: practice.kind === 'pastTopic' ? pastTopicTitle(course.id, practice.topicId) : undefined }));
-      const size = take(source.length);
+      const rotated = await rotate(source, take(source.length), (q) => `legacy:${course.id}:${q.id}`);
+      if (!live) return;
+      const chosen = rotated ?? source;
+      const size = rotated ? rotated.length : take(source.length);
       setQuestions(
         settings.variants
-          ? buildPractice(source, { course: course.id, lessonId }, size, seed)
-          : shuffleSeeded(source, seed).slice(0, size).map((q) => toQuestion(q, { course: course.id, lessonId, concept: q.t || q.setName || 'General' }))
+          ? buildPractice(chosen, { course: course.id, lessonId }, size, seed)
+          : shuffleSeeded(chosen, seed).slice(0, size).map((q) => toQuestion(q, { course: course.id, lessonId, concept: q.t || q.setName || 'General' }))
       );
     })().catch((problem) => fail(friendlyError(problem, 'The questions could not be loaded.')));
     return () => { live = false; };
@@ -263,8 +300,22 @@ function LegacyPracticeAttempt() {
     router.replace(routes.legacyCourse(course!.id));
   }
 
+  // Every question answered (or timed out) is remembered, so it is not offered again until the set is finished.
+  function rememberAnswered(ids: Iterable<string>) {
+    const track = rotation.current;
+    if (!track) return;
+    const fresh: string[] = [];
+    for (const id of ids) {
+      if (track.marked.has(id)) continue;
+      track.marked.add(id);
+      fresh.push(...baseIdsOf(id, track.poolIds));
+    }
+    if (fresh.length) markSeen(track.key, fresh);
+  }
+
   function onProgress(state: SessionProgress) {
     latest.current = state;
+    rememberAnswered([...Object.keys(state.answers), ...state.checked, ...state.timedOut]);
     if (finished.current) return;
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => void writeDraft(state), 800);
@@ -338,6 +389,7 @@ function LegacyPracticeAttempt() {
         questions={questions}
         seed={seed}
         onDone={(stats) => {
+          rememberAnswered(Object.keys(stats.answers));
           setApexStats(stats);
           void awardApexXp(stats);
         }}
@@ -491,7 +543,7 @@ function LegacyPracticeAttempt() {
         sessionId={`hb:${seed}${reviewing ? `:r${reviewing.round}` : ''}`}
         seed={reviewing ? `${seed}:r${reviewing.round}` : seed}
         initial={reviewing ? undefined : initial}
-        onProgress={apex || reviewing ? undefined : onProgress}
+        onProgress={reviewing ? undefined : apex ? undefined : onProgress}
         onSaveExit={apex || reviewing || !draftKey ? undefined : saveAndExit}
         onSubmit={submit}
         submitLabel="Finish"
@@ -501,6 +553,7 @@ function LegacyPracticeAttempt() {
             <BackLink fallback={routes.legacyCourse(course.id)} />
             <Text style={styles.title} numberOfLines={2}>{reviewing ? `${title} · mistakes` : title}</Text>
             <Text style={styles.sub}>{reviewing ? `${reviewing.questions.length} question${reviewing.questions.length === 1 ? '' : 's'} you missed, ${mode === 'submit' ? 'answers at the end' : 'answers shown as you go'}` : [questionCountLabel(questions), settings.seconds ? `${settings.seconds} seconds a question` : null, mode === 'submit' ? 'answers at the end, like the real paper' : 'answers after each question', settings.variants ? 'multiple choice, typing, true/false and matching' : null].filter(Boolean).join(' · ')}</Text>
+            {rotationText && !reviewing ? <Text style={styles.note}>{rotationText}</Text> : null}
           </View>
         }
       />
@@ -523,6 +576,7 @@ function createStyles(colors: ThemeColors) {
     apexActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 8 },
     title: { ...Type.title2, color: colors.text },
     sub: { fontSize: 13, color: colors.textSecondary },
+    note: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 6 },
     result: { alignItems: 'center', gap: 10, padding: 28, marginTop: 20 },
     resultEmoji: { fontSize: 46 },
     resultScore: { ...Type.display, color: colors.text },

@@ -13,18 +13,19 @@ import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
-import { AidsPanel, FlashcardsPanel, GlossaryPanel, LessonToolTabs, StepsPanel, type ToolTab, type ToolTabInfo } from '@/components/learning/lesson-tools';
-import { AiFlashcardsPanel, AiQuestionsPanel, AskAiFab, AskAiPanel } from '@/components/learning/ai-study';
+import { AidsPanel, GlossaryPanel, LessonToolTabs, StepsPanel, type ToolTab, type ToolTabInfo } from '@/components/learning/lesson-tools';
+import { AskAiFab, AskAiPanel, LessonFlashcards } from '@/components/learning/ai-study';
+import { LessonPracticePanel, type PracticeChoice } from '@/components/learning/lesson-practice-panel';
 import { VoiceTutorPanel } from '@/components/learning/voice-tutor';
 import { legacyToText } from '@/data/ai-study';
-import { cardsFor, glossaryOf } from '@/data/flashcards';
+import { glossaryOf } from '@/data/flashcards';
+import { buildLessonDeck, type DeckQuestion } from '@/data/lesson-cards';
+import { lessonDeckQuestions } from '@/data/lesson-practice-counts';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { ProgressBar } from '@/components/ui/progress-bar';
-import { SegmentedControl } from '@/components/ui/segmented-control';
-import { LESSON_PRACTICE_COUNTS } from '@/data/practice-modes';
 import { Screen } from '@/components/ui/screen';
 import { Sheet } from '@/components/ui/sheet';
 import { ErrorScreen, LoadingState } from '@/components/ui/state-views';
@@ -77,12 +78,15 @@ function LegacyLessonScreen() {
   const [error, setError] = useState<string | null>(null);
   const [term, setTerm] = useState<{ word: string; meaning: string } | null>(null);
   const [finished, setFinished] = useState<{ xp: number } | null>(null);
-  // How many of the lesson's practice questions to sit after finishing: 10 … 50 or all (owner, 2026-12-07).
-  const [practiceCount, setPracticeCount] = useState<string>('all');
+  // The lesson's own questions, turned into flashcards too (they join the deck once loaded).
+  const [deckQuestions, setDeckQuestions] = useState<DeckQuestion[]>([]);
   const [tab, setTab] = useState<ToolTab>(() => (param(params.tab) === 'cards' ? 'cards' : param(params.tab) === 'glossary' ? 'glossary' : 'read'));
   // The lesson's study tools (data/flashcards.ts): its key words as a glossary and flashcards.
   const glossary = useMemo(() => (body ? glossaryOf(body.sections) : []), [body]);
-  const cards = useMemo(() => (lessonId ? cardsFor(lessonId, glossary) : []), [lessonId, glossary]);
+  const cards = useMemo(
+    () => (lessonId && body ? buildLessonDeck({ lessonId, sections: body.sections, extras: body.extras, glossary, questions: deckQuestions }) : []),
+    [lessonId, body, glossary, deckQuestions]
+  );
   // What Ask AI and AI Flashcards read: this lesson's own text.
   const aiLesson = useMemo(() => (body && meta ? { id: meta.id, title: meta.title, text: legacyToText(meta.title, body.sections, body.extras) } : null), [body, meta]);
 
@@ -105,6 +109,15 @@ function LegacyLessonScreen() {
     // The section param only picks the starting section.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessonId]);
+
+  useEffect(() => {
+    if (!meta) return;
+    let live = true;
+    lessonDeckQuestions({ id: meta.id, course: meta.course, subject: meta.subject, qids: meta.qids })
+      .then((found) => { if (live) setDeckQuestions(found); })
+      .catch(() => undefined);
+    return () => { live = false; };
+  }, [meta]);
 
   if (!lessonId) return <ErrorScreen title="No lesson chosen" message="Open a lesson from Study." primary={{ label: 'Back to Study', onPress: () => router.replace(routes.learn()) }} />;
   if (error) return <ErrorScreen title="Lesson unavailable" message={error} primary={{ label: 'Back to Study', onPress: () => router.replace(routes.learn()) }} />;
@@ -149,23 +162,12 @@ function LegacyLessonScreen() {
   }
 
   const savedPractice = course ? findLessonPractice(drafts, course.id, meta.id) : undefined;
-  // Only sizes smaller than the lesson's own question count are offered, then "All".
-  const countOptions = [
-    ...LESSON_PRACTICE_COUNTS.filter((n) => n < questions).map((n) => ({ value: String(n), label: String(n) })),
-    { value: 'all', label: 'All' },
-  ];
-  const chosenCount = countOptions.some((option) => option.value === practiceCount) && practiceCount !== 'all' ? Number(practiceCount) : undefined;
-  const practiceTotal = chosenCount ?? questions;
-  const showCountPicker = questions > 10 && Boolean(course) && !savedPractice;
   // Built when pressed: its `attempt` stamp must be new each time, or the open practice page shows the old run.
-  const startPractice = () => { if (course) router.push(savedPractice ? resumeHref(savedPractice) : routes.legacyPractice({ course: course.id, lesson: meta.id, lessonCount: chosenCount })); };
-  const practiceLabel = savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : `Practice · ${practiceTotal} question${practiceTotal === 1 ? '' : 's'}`;
-  const countPicker = (
-    <View style={styles.countPicker}>
-      <Text style={styles.finishedText}>How many practice questions do you want to answer?</Text>
-      <SegmentedControl label="Number of practice questions" options={countOptions} value={countOptions.some((option) => option.value === practiceCount) ? practiceCount : 'all'} onChange={setPracticeCount} />
-    </View>
-  );
+  const startPractice = (choice: PracticeChoice = {}) => { if (course) router.push(routes.legacyPractice({ course: course.id, lesson: meta.id, lessonCount: choice.count, lessonSource: choice.source })); };
+  const resumePractice = () => { if (savedPractice) router.push(resumeHref(savedPractice)); };
+  const practicePanel = course ? (
+    <LessonPracticePanel lesson={{ id: meta.id, course: meta.course, subject: meta.subject, qids: meta.qids }} aiLesson={aiLesson} resumeLabel={savedPractice ? resumeLabel(savedPractice) : undefined} onStart={startPractice} onResume={resumePractice} />
+  ) : null;
 
   const outline = (
     <>
@@ -194,9 +196,10 @@ function LegacyLessonScreen() {
       <Text style={styles.finishedEmoji}>🎉</Text>
       <Text style={styles.finishedTitle}>Lesson completed</Text>
       <Text style={styles.finishedText}>{finished.xp > 0 ? `+${finished.xp} XP · +${LESSON_COINS} Apex Coins · ${meta.title}` : `${meta.title} — already completed earlier.`}</Text>
-      {showCountPicker ? countPicker : null}
+      <Text style={styles.finishedText}>What next? Test yourself, or drill the key points on flashcards.</Text>
       <View style={styles.finishedActions}>
-        {questions > 0 && course ? <Button label={practiceLabel} onPress={startPractice} /> : null}
+        {course ? <Button label={savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : 'Practice questions'} onPress={() => { if (savedPractice) resumePractice(); else { setFinished(null); setTab('practice'); scroll.current?.scrollTo({ y: 0, animated: false }); } }} /> : null}
+        <Button label={cards.length ? `Flashcards (${cards.length})` : 'Flashcards'} variant="secondary" onPress={() => { setFinished(null); setTab('cards'); scroll.current?.scrollTo({ y: 0, animated: false }); }} />
         {meta.subject ? <Button label="Learn by answering" variant="secondary" onPress={() => router.push(routes.lesson(meta.id, { layer: 'learn' }))} /> : null}
         <Button label="Back to the course" variant="secondary" onPress={() => router.push(course ? routes.legacyCourse(course.id) : routes.learn())} />
       </View>
@@ -221,32 +224,21 @@ function LegacyLessonScreen() {
   const extras = body.extras;
   const tabs: ToolTabInfo[] = [
     { id: 'read', label: 'Read', icon: 'book' },
-    ...(cards.length ? [{ id: 'cards' as const, label: `Flashcards (${cards.length})`, icon: 'reinforce' as const }] : []),
+    { id: 'cards' as const, label: cards.length ? `Flashcards (${cards.length})` : 'Flashcards', icon: 'reinforce' as const },
     ...(glossary.length ? [{ id: 'glossary' as const, label: 'Glossary', icon: 'lesson' as const }] : []),
     ...(extras?.mnemonics?.length ? [{ id: 'mnemonics' as const, label: 'Mnemonics', icon: 'sparkle' as const }] : []),
     ...(extras?.facts?.length ? [{ id: 'facts' as const, label: 'Key facts', icon: 'info' as const }] : []),
     ...(extras?.steps?.items?.length ? [{ id: 'steps' as const, label: plainText(extras.steps.title) || 'Steps', icon: 'chart' as const }] : []),
     { id: 'tutor' as const, label: 'AI Tutor', icon: 'sparkle' as const },
     { id: 'ask' as const, label: 'Ask AI', icon: 'sparkle' as const },
-    { id: 'aicards' as const, label: 'AI Flashcards', icon: 'reinforce' as const },
-    { id: 'questions' as const, label: 'AI Questions', icon: 'edit' as const },
-    ...(questions > 0 && course ? [{ id: 'practice' as const, label: `Practice (${questions})`, icon: 'edit' as const }] : []),
+    ...(course ? [{ id: 'practice' as const, label: 'Practice', icon: 'edit' as const }] : []),
   ];
   const panel =
-    tab === 'practice' ? (
-      <Card style={styles.practicePanel}>
-        <Text style={styles.finishedTitle}>Practice this lesson</Text>
-        <Text style={styles.finishedText}>{questions} questions from the bank are ready for this lesson.</Text>
-        {countPicker}
-        <Button label={practiceLabel} onPress={startPractice} />
-      </Card>
-    )
-    : tab === 'cards' ? <FlashcardsPanel cards={cards} aiLesson={aiLesson} />
+    tab === 'practice' ? practicePanel
+    : tab === 'cards' ? <LessonFlashcards cards={cards} lesson={aiLesson} />
     : tab === 'glossary' ? <GlossaryPanel glossary={glossary} />
     : tab === 'tutor' && aiLesson ? <VoiceTutorPanel lesson={aiLesson} />
     : tab === 'ask' && aiLesson ? <AskAiPanel lesson={aiLesson} />
-    : tab === 'aicards' && aiLesson ? <AiFlashcardsPanel lesson={aiLesson} />
-    : tab === 'questions' && aiLesson ? <AiQuestionsPanel lesson={aiLesson} />
     : tab === 'mnemonics' && extras?.mnemonics ? <AidsPanel title="Mnemonics" intro="Memory hooks for this lesson." groups={extras.mnemonics} />
     : tab === 'facts' && extras?.facts ? <AidsPanel title="Key facts" intro="The points to remember from this lesson." groups={extras.facts} />
     : tab === 'steps' && extras?.steps ? <StepsPanel steps={extras.steps} />
@@ -285,11 +277,6 @@ function LegacyLessonScreen() {
       {/* The Apex Explained video that matches this lesson, if there is one. */}
       <LessonVideoCard lessonId={meta.id} />
       <LessonToolTabs tabs={tabs} active={tab} onChange={(next) => {
-        // Nothing to choose (10 questions or fewer, or an unfinished practice to resume): go straight in.
-        if (next === 'practice' && !showCountPicker) {
-          if (course) startPractice();
-          return;
-        }
         setTab(next);
         scroll.current?.scrollTo({ y: 0, animated: false });
       }} />

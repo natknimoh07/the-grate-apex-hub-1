@@ -1,0 +1,2321 @@
+{
+ "about": "Past questions that no lesson of their topic covers well (scripts/past-questions-by-lesson.mjs). They stay in By topic and the custom quiz; a lesson should be updated to teach each concept (AGENTS.md, \"When new past questions are added\").",
+ "gaps": {
+  "hb2-anatomy": [
+   {
+    "id": "4a42aa",
+    "topic": "embryology",
+    "best": "embryology-4",
+    "coverage": 0.87
+   },
+   {
+    "id": "5f37b9",
+    "topic": "embryology",
+    "best": "embryology-3",
+    "coverage": 0.7
+   },
+   {
+    "id": "dcaf22",
+    "topic": "embryology",
+    "best": "embryology-16",
+    "coverage": 0.16
+   },
+   {
+    "id": "f5fdab",
+    "topic": "embryology",
+    "best": "embryology-6",
+    "coverage": 0.19
+   },
+   {
+    "id": "264b04",
+    "topic": "embryology",
+    "best": "embryology-2",
+    "coverage": 0.19
+   },
+   {
+    "id": "bd7a32",
+    "topic": "embryology",
+    "best": "embryology-8",
+    "coverage": 0.18
+   },
+   {
+    "id": "e47036",
+    "topic": "embryology",
+    "best": "embryology-10",
+    "coverage": 0.13
+   },
+   {
+    "id": "6940b7",
+    "topic": "embryology",
+    "best": "embryology-5",
+    "coverage": 0.6
+   },
+   {
+    "id": "c2655e",
+    "topic": "embryology",
+    "best": "embryology-7",
+    "coverage": 0.62
+   },
+   {
+    "id": "f4d473",
+    "topic": "embryology",
+    "best": "embryology-17",
+    "coverage": 0.64
+   },
+   {
+    "id": "be1099",
+    "topic": "embryology",
+    "best": "embryology-17",
+    "coverage": 0.68
+   },
+   {
+    "id": "f4c965",
+    "topic": "embryology",
+    "best": "embryology-17",
+    "coverage": 0.66
+   },
+   {
+    "id": "212977",
+    "topic": "embryology",
+    "best": "embryology-17",
+    "coverage": 0.59
+   },
+   {
+    "id": "bc7804",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-2",
+    "coverage": 0.12
+   },
+   {
+    "id": "27e5a0",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.18
+   },
+   {
+    "id": "dcbd65",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.18
+   },
+   {
+    "id": "06fbc9",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.16
+   },
+   {
+    "id": "d22459",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.11
+   },
+   {
+    "id": "ff96a6",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.1
+   },
+   {
+    "id": "7b76f0",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.32
+   },
+   {
+    "id": "32bf0a",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.18
+   },
+   {
+    "id": "0bff06",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.11
+   },
+   {
+    "id": "06764b",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.19
+   },
+   {
+    "id": "b9258d",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.13
+   },
+   {
+    "id": "6012ff",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.19
+   },
+   {
+    "id": "c07729",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.28
+   },
+   {
+    "id": "b629e7",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.14
+   },
+   {
+    "id": "00ba3e",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.15
+   },
+   {
+    "id": "983f96",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.18
+   },
+   {
+    "id": "ba96c3",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.19
+   },
+   {
+    "id": "897d3d",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.15
+   },
+   {
+    "id": "e426a6",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.14
+   },
+   {
+    "id": "74a1bb",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.18
+   },
+   {
+    "id": "6544ed",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.11
+   },
+   {
+    "id": "a7f031",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.2
+   },
+   {
+    "id": "3314bf",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.15
+   },
+   {
+    "id": "cffcd8",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.16
+   },
+   {
+    "id": "279f17",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.19
+   },
+   {
+    "id": "ef3e32",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.17
+   },
+   {
+    "id": "c1310b",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.13
+   },
+   {
+    "id": "665bdb",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.16
+   },
+   {
+    "id": "de63c3",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.14
+   },
+   {
+    "id": "86a0ec",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.16
+   },
+   {
+    "id": "019f54",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.16
+   },
+   {
+    "id": "4d2964",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.17
+   },
+   {
+    "id": "121fad",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.16
+   },
+   {
+    "id": "6395b9",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.13
+   },
+   {
+    "id": "5a437e",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.19
+   },
+   {
+    "id": "9c826e",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.18
+   },
+   {
+    "id": "79f2ad",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.18
+   },
+   {
+    "id": "9811ea",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.18
+   },
+   {
+    "id": "85ea73",
+    "topic": "histology",
+    "best": "histology-4",
+    "coverage": 0.69
+   },
+   {
+    "id": "1e75dc",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.16
+   },
+   {
+    "id": "fa67c0",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.11
+   },
+   {
+    "id": "e6f4d0",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.18
+   },
+   {
+    "id": "6cdbfd",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.16
+   },
+   {
+    "id": "6aaa65",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.19
+   },
+   {
+    "id": "c20d80",
+    "topic": "upper-limb",
+    "best": "upper-limb-1",
+    "coverage": 0.18
+   },
+   {
+    "id": "ad0cbd",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-4",
+    "coverage": 0.29
+   },
+   {
+    "id": "156a07",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-4",
+    "coverage": 0.29
+   },
+   {
+    "id": "ed3aee",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-4",
+    "coverage": 0.55
+   },
+   {
+    "id": "3d371f",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.61
+   },
+   {
+    "id": "2eb61f",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.17
+   },
+   {
+    "id": "31c12e",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-2",
+    "coverage": 0.24
+   },
+   {
+    "id": "483ddd",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-2",
+    "coverage": 0.88
+   },
+   {
+    "id": "aead75",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.18
+   },
+   {
+    "id": "a1a39f",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-4",
+    "coverage": 0.23
+   },
+   {
+    "id": "da8843",
+    "topic": "upper-limb",
+    "best": "upper-limb-1",
+    "coverage": 0.18
+   },
+   {
+    "id": "3be104",
+    "topic": "upper-limb",
+    "best": "upper-limb-1",
+    "coverage": 0.18
+   },
+   {
+    "id": "b6b7ba",
+    "topic": "upper-limb",
+    "best": "upper-limb-1",
+    "coverage": 0.18
+   },
+   {
+    "id": "065724",
+    "topic": "upper-limb",
+    "best": "upper-limb-1",
+    "coverage": 0.18
+   },
+   {
+    "id": "ffb9e9",
+    "topic": "upper-limb",
+    "best": "upper-limb-1",
+    "coverage": 0.18
+   },
+   {
+    "id": "c86e48",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.14
+   },
+   {
+    "id": "b82d73",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.15
+   },
+   {
+    "id": "f59874",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.18
+   },
+   {
+    "id": "4f85f7",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.19
+   },
+   {
+    "id": "f35463",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.18
+   },
+   {
+    "id": "a82123",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.16
+   },
+   {
+    "id": "7c9294",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.19
+   },
+   {
+    "id": "957f2f",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.16
+   },
+   {
+    "id": "c86581",
+    "topic": "histology",
+    "best": "histology-4",
+    "coverage": 0.16
+   },
+   {
+    "id": "374152",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.19
+   },
+   {
+    "id": "5ee07a",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.19
+   },
+   {
+    "id": "e41705",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.14
+   },
+   {
+    "id": "3a08e1",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.13
+   },
+   {
+    "id": "cf16b1",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.15
+   },
+   {
+    "id": "985618",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.19
+   },
+   {
+    "id": "9be734",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.14
+   },
+   {
+    "id": "7c2ce3",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-4",
+    "coverage": 0.16
+   },
+   {
+    "id": "354d1a",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.11
+   },
+   {
+    "id": "86724c",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.16
+   },
+   {
+    "id": "d8cda2",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.1
+   },
+   {
+    "id": "e47f55",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.17
+   },
+   {
+    "id": "74dc02",
+    "topic": "embryology",
+    "best": "embryology-11",
+    "coverage": 0.27
+   },
+   {
+    "id": "33a05d",
+    "topic": "embryology",
+    "best": "embryology-11",
+    "coverage": 0.17
+   },
+   {
+    "id": "9e3c7c",
+    "topic": "embryology",
+    "best": "embryology-4",
+    "coverage": 0.42
+   },
+   {
+    "id": "70d0b8",
+    "topic": "embryology",
+    "best": "embryology-7",
+    "coverage": 0.66
+   },
+   {
+    "id": "ed5c22",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.05
+   },
+   {
+    "id": "69090a",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.05
+   },
+   {
+    "id": "f16a5e",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.05
+   },
+   {
+    "id": "e6e02b",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.12
+   },
+   {
+    "id": "0dfc48",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.05
+   },
+   {
+    "id": "2f12d8",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-3",
+    "coverage": 0.3
+   },
+   {
+    "id": "a4b1e4",
+    "topic": "upper-limb",
+    "best": "upper-limb-2",
+    "coverage": 0.15
+   },
+   {
+    "id": "3bdc58",
+    "topic": "upper-limb",
+    "best": "upper-limb-1",
+    "coverage": 0.17
+   },
+   {
+    "id": "14e6bf",
+    "topic": "upper-limb",
+    "best": "upper-limb-2",
+    "coverage": 0.15
+   },
+   {
+    "id": "07d474",
+    "topic": "upper-limb",
+    "best": "upper-limb-2",
+    "coverage": 0.12
+   },
+   {
+    "id": "ffdaaa",
+    "topic": "upper-limb",
+    "best": "upper-limb-1",
+    "coverage": 0.15
+   },
+   {
+    "id": "602c7b",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.27
+   },
+   {
+    "id": "08f048",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.13
+   },
+   {
+    "id": "0ddd3c",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.16
+   },
+   {
+    "id": "c44845",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.18
+   },
+   {
+    "id": "c2f633",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.14
+   },
+   {
+    "id": "8b10b3",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.09
+   },
+   {
+    "id": "433c38",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.13
+   },
+   {
+    "id": "0e8a19",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.14
+   },
+   {
+    "id": "00ed56",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.15
+   },
+   {
+    "id": "4e451b",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.15
+   },
+   {
+    "id": "23f13a",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.12
+   },
+   {
+    "id": "de4f64",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.2
+   },
+   {
+    "id": "c5abf2",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.15
+   },
+   {
+    "id": "03d21d",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-5",
+    "coverage": 0.18
+   },
+   {
+    "id": "564e14",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-1",
+    "coverage": 0.13
+   },
+   {
+    "id": "6622c9",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-1",
+    "coverage": 0.17
+   },
+   {
+    "id": "628124",
+    "topic": "general-anatomy",
+    "best": "general-anatomy-2",
+    "coverage": 0.14
+   },
+   {
+    "id": "3d97c5",
+    "topic": "embryology",
+    "best": "embryology-12",
+    "coverage": 0.23
+   },
+   {
+    "id": "a9dacd",
+    "topic": "embryology",
+    "best": "embryology-13",
+    "coverage": 0.18
+   },
+   {
+    "id": "8a6b7f",
+    "topic": "embryology",
+    "best": "embryology-2",
+    "coverage": 0.19
+   },
+   {
+    "id": "5ec799",
+    "topic": "embryology",
+    "best": "embryology-2",
+    "coverage": 0.15
+   },
+   {
+    "id": "bbfb26",
+    "topic": "embryology",
+    "best": "embryology-12",
+    "coverage": 0.17
+   },
+   {
+    "id": "cdac84",
+    "topic": "embryology",
+    "best": "embryology-10",
+    "coverage": 0.16
+   },
+   {
+    "id": "9a5cc0",
+    "topic": "embryology",
+    "best": "embryology-17",
+    "coverage": 0.36
+   },
+   {
+    "id": "a19ebe",
+    "topic": "embryology",
+    "best": "embryology-11",
+    "coverage": 0.2
+   },
+   {
+    "id": "6b59e5",
+    "topic": "respiratory-system-micro",
+    "best": "respiratory-system-micro-1",
+    "coverage": 0.17
+   },
+   {
+    "id": "741d9f",
+    "topic": "respiratory-system-micro",
+    "best": "respiratory-system-micro-1",
+    "coverage": 0.19
+   },
+   {
+    "id": "84626d",
+    "topic": "respiratory-system-micro",
+    "best": "respiratory-system-micro-2",
+    "coverage": 0.18
+   },
+   {
+    "id": "7c1824",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.06
+   },
+   {
+    "id": "9228bd",
+    "topic": "respiratory-system-micro",
+    "best": "respiratory-system-micro-1",
+    "coverage": 0.26
+   },
+   {
+    "id": "92061e",
+    "topic": "gastrointestinal-system-gross",
+    "best": "gastrointestinal-system-gross-5",
+    "coverage": 0.23
+   },
+   {
+    "id": "6e4045",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.12
+   },
+   {
+    "id": "eef28f",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.19
+   },
+   {
+    "id": "19bb3a",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.19
+   },
+   {
+    "id": "8722d0",
+    "topic": "respiratory-system-micro",
+    "best": "respiratory-system-micro-3",
+    "coverage": 0.93
+   },
+   {
+    "id": "5daf08",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.18
+   },
+   {
+    "id": "b08258",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.17
+   },
+   {
+    "id": "8ef30f",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.13
+   },
+   {
+    "id": "3025f6",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.19
+   },
+   {
+    "id": "26318a",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.14
+   },
+   {
+    "id": "859a1f",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.07
+   },
+   {
+    "id": "860925",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.15
+   },
+   {
+    "id": "5f7315",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.07
+   },
+   {
+    "id": "1914e1",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.14
+   },
+   {
+    "id": "497a0c",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.13
+   },
+   {
+    "id": "fc098e",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.29
+   },
+   {
+    "id": "9e559f",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.15
+   },
+   {
+    "id": "263664",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.13
+   },
+   {
+    "id": "4b7512",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.17
+   },
+   {
+    "id": "1ee7cb",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.13
+   },
+   {
+    "id": "6d89dc",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.18
+   },
+   {
+    "id": "65e2b7",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.09
+   },
+   {
+    "id": "20b7b6",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.16
+   },
+   {
+    "id": "770b44",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.09
+   },
+   {
+    "id": "b19a26",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.2
+   },
+   {
+    "id": "7f495e",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.14
+   },
+   {
+    "id": "a26f7d",
+    "topic": "embryology",
+    "best": "embryology-3",
+    "coverage": 0.28
+   },
+   {
+    "id": "257733",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.2
+   },
+   {
+    "id": "988384",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.19
+   },
+   {
+    "id": "c2772a",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.11
+   },
+   {
+    "id": "cab260",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.18
+   },
+   {
+    "id": "9e60ce",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.2
+   },
+   {
+    "id": "5b3129",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.13
+   },
+   {
+    "id": "835ded",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.11
+   },
+   {
+    "id": "673fb3",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.18
+   },
+   {
+    "id": "eea478",
+    "topic": "histology",
+    "best": "histology-4",
+    "coverage": 0.09
+   },
+   {
+    "id": "72bcb0",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.08
+   },
+   {
+    "id": "c128da",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.08
+   },
+   {
+    "id": "57227d",
+    "topic": "histology",
+    "best": "histology-4",
+    "coverage": 0.1
+   },
+   {
+    "id": "4aa498",
+    "topic": "histology",
+    "best": "histology-4",
+    "coverage": 0.07
+   },
+   {
+    "id": "eb6d73",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.1
+   },
+   {
+    "id": "fb5832",
+    "topic": "histology",
+    "best": "histology-4",
+    "coverage": 0.11
+   },
+   {
+    "id": "ded928",
+    "topic": "histology",
+    "best": "histology-4",
+    "coverage": 0.08
+   },
+   {
+    "id": "c1d49e",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.18
+   },
+   {
+    "id": "09b472",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.15
+   },
+   {
+    "id": "da41ce",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.17
+   },
+   {
+    "id": "a37152",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.18
+   },
+   {
+    "id": "59a0b0",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.18
+   },
+   {
+    "id": "c1a482",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.08
+   },
+   {
+    "id": "71a16e",
+    "topic": "histology",
+    "best": "histology-2",
+    "coverage": 0.11
+   },
+   {
+    "id": "3da37b",
+    "topic": "histology",
+    "best": "histology-4",
+    "coverage": 0.06
+   },
+   {
+    "id": "50830d",
+    "topic": "histology",
+    "best": "histology-4",
+    "coverage": 0.05
+   },
+   {
+    "id": "a52a79",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.07
+   },
+   {
+    "id": "a98ecc",
+    "topic": "histology",
+    "best": "histology-4",
+    "coverage": 0.06
+   },
+   {
+    "id": "59b896",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.18
+   },
+   {
+    "id": "1885f3",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.16
+   },
+   {
+    "id": "2bf471",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.16
+   },
+   {
+    "id": "753ea3",
+    "topic": "histology",
+    "best": "histology-6",
+    "coverage": 0.19
+   },
+   {
+    "id": "b5aebb",
+    "topic": "histology",
+    "best": "histology-3",
+    "coverage": 0.1
+   }
+  ],
+  "hb2-biochemistry": [
+   {
+    "id": "dc33e5",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-4",
+    "coverage": 0.46
+   },
+   {
+    "id": "1673f2",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-4",
+    "coverage": 0.98
+   },
+   {
+    "id": "0e8244",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-2",
+    "coverage": 0.58
+   },
+   {
+    "id": "65a211",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-2",
+    "coverage": 0.61
+   },
+   {
+    "id": "24b8cf",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-2",
+    "coverage": 0.55
+   },
+   {
+    "id": "ca0d84",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-2",
+    "coverage": 0.49
+   },
+   {
+    "id": "c2eb4c",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-3",
+    "coverage": 0.44
+   },
+   {
+    "id": "317498",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-3",
+    "coverage": 0.4
+   },
+   {
+    "id": "9bb3ac",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-5",
+    "coverage": 0.85
+   },
+   {
+    "id": "35a40a",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-3",
+    "coverage": 0.8
+   },
+   {
+    "id": "4a89b5",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-5",
+    "coverage": 0.64
+   },
+   {
+    "id": "07e775",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-5",
+    "coverage": 0.4
+   },
+   {
+    "id": "d765e3",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-3",
+    "coverage": 0.47
+   },
+   {
+    "id": "3a3471",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-3",
+    "coverage": 0.78
+   },
+   {
+    "id": "1ca783",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-4",
+    "coverage": 0.18
+   },
+   {
+    "id": "151ce5",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-5",
+    "coverage": 0.37
+   },
+   {
+    "id": "6e4058",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-4",
+    "coverage": 0.13
+   },
+   {
+    "id": "dcadd0",
+    "topic": "collagen-synthesis",
+    "best": "collagen-synthesis-3",
+    "coverage": 0.26
+   },
+   {
+    "id": "7f5d21",
+    "topic": "heme-metabolism",
+    "best": "heme-metabolism-5",
+    "coverage": 0.35
+   },
+   {
+    "id": "7751a0",
+    "topic": "heme-metabolism",
+    "best": "heme-metabolism-3",
+    "coverage": 0.6
+   },
+   {
+    "id": "809be8",
+    "topic": "heme-metabolism",
+    "best": "heme-metabolism-5",
+    "coverage": 0.45
+   },
+   {
+    "id": "eb0fd7",
+    "topic": "heme-metabolism",
+    "best": "heme-metabolism-5",
+    "coverage": 0.44
+   },
+   {
+    "id": "a267bc",
+    "topic": "heme-metabolism",
+    "best": "heme-metabolism-3",
+    "coverage": 0.67
+   },
+   {
+    "id": "81ee25",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-5",
+    "coverage": 0.12
+   },
+   {
+    "id": "b1fe3b",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-5",
+    "coverage": 0.1
+   },
+   {
+    "id": "682768",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-1",
+    "coverage": 0
+   },
+   {
+    "id": "854ed5",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-5",
+    "coverage": 0.06
+   },
+   {
+    "id": "098978",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-5",
+    "coverage": 0.17
+   },
+   {
+    "id": "1e5258",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-5",
+    "coverage": 0.1
+   },
+   {
+    "id": "cc3ba2",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-1",
+    "coverage": 0.13
+   },
+   {
+    "id": "a864da",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-5",
+    "coverage": 0.08
+   },
+   {
+    "id": "cda49c",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-1",
+    "coverage": 0
+   },
+   {
+    "id": "e22fc1",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-4",
+    "coverage": 0.14
+   },
+   {
+    "id": "9eff89",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-3",
+    "coverage": 0.24
+   },
+   {
+    "id": "d6f5c0",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-4",
+    "coverage": 0.16
+   },
+   {
+    "id": "59b856",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-5",
+    "coverage": 0.13
+   },
+   {
+    "id": "5669bf",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-2",
+    "coverage": 0.69
+   },
+   {
+    "id": "de1405",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-2",
+    "coverage": 0.77
+   },
+   {
+    "id": "167dc8",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-2",
+    "coverage": 0.59
+   },
+   {
+    "id": "791ea1",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-1",
+    "coverage": 0.79
+   },
+   {
+    "id": "1c7477",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-1",
+    "coverage": 0.35
+   },
+   {
+    "id": "3c0f7d",
+    "topic": "hormones-endocrine-biochemistry",
+    "best": "hormones-endocrine-biochemistry-1",
+    "coverage": 0.59
+   },
+   {
+    "id": "0aa16f",
+    "topic": "hormones-endocrine-biochemistry",
+    "best": "hormones-endocrine-biochemistry-1",
+    "coverage": 0.64
+   },
+   {
+    "id": "91f55d",
+    "topic": "hormones-endocrine-biochemistry",
+    "best": "hormones-endocrine-biochemistry-1",
+    "coverage": 0.6
+   },
+   {
+    "id": "f93011",
+    "topic": "hormones-endocrine-biochemistry",
+    "best": "hormones-endocrine-biochemistry-3",
+    "coverage": 0.32
+   },
+   {
+    "id": "b25f57",
+    "topic": "hormones-endocrine-biochemistry",
+    "best": "hormones-endocrine-biochemistry-3",
+    "coverage": 0.43
+   },
+   {
+    "id": "93003c",
+    "topic": "hormones-endocrine-biochemistry",
+    "best": "hormones-endocrine-biochemistry-1",
+    "coverage": 0.59
+   },
+   {
+    "id": "e659d4",
+    "topic": "hormones-endocrine-biochemistry",
+    "best": "hormones-endocrine-biochemistry-1",
+    "coverage": 0.15
+   },
+   {
+    "id": "02495a",
+    "topic": "hormones-endocrine-biochemistry",
+    "best": "hormones-endocrine-biochemistry-1",
+    "coverage": 0.12
+   },
+   {
+    "id": "0a04ff",
+    "topic": "immunology",
+    "best": "immunology-4",
+    "coverage": 0.37
+   },
+   {
+    "id": "5816bd",
+    "topic": "immunology",
+    "best": "immunology-7",
+    "coverage": 0.14
+   },
+   {
+    "id": "dc613f",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-2",
+    "coverage": 0.15
+   },
+   {
+    "id": "0862ef",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-3",
+    "coverage": 0.17
+   },
+   {
+    "id": "4b345c",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-2",
+    "coverage": 0.81
+   },
+   {
+    "id": "1d955d",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-2",
+    "coverage": 0.54
+   },
+   {
+    "id": "725d67",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-8",
+    "coverage": 0.42
+   },
+   {
+    "id": "072f95",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-7",
+    "coverage": 0.95
+   },
+   {
+    "id": "15861c",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-2",
+    "coverage": 0.98
+   },
+   {
+    "id": "eff27d",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-4",
+    "coverage": 0.48
+   },
+   {
+    "id": "bfd071",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-3",
+    "coverage": 0.92
+   },
+   {
+    "id": "a32718",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-7",
+    "coverage": 0.8
+   },
+   {
+    "id": "bddff0",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-8",
+    "coverage": 0.76
+   },
+   {
+    "id": "128ea3",
+    "topic": "amino-acid-metabolism",
+    "best": "amino-acid-metabolism-7",
+    "coverage": 0.57
+   },
+   {
+    "id": "ee2fb3",
+    "topic": "fatty-acid-biosynthesis",
+    "best": "fatty-acid-biosynthesis-2",
+    "coverage": 0.19
+   },
+   {
+    "id": "1697e4",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-2",
+    "coverage": 0.12
+   },
+   {
+    "id": "9d7051",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-4",
+    "coverage": 0.17
+   },
+   {
+    "id": "b62c81",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-4",
+    "coverage": 0.18
+   },
+   {
+    "id": "de0763",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-2",
+    "coverage": 0.16
+   },
+   {
+    "id": "adef5a",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-2",
+    "coverage": 0.09
+   },
+   {
+    "id": "8c85fc",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-5",
+    "coverage": 0.15
+   },
+   {
+    "id": "c8109e",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-5",
+    "coverage": 0.15
+   },
+   {
+    "id": "16e508",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-4",
+    "coverage": 0.18
+   },
+   {
+    "id": "32229b",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-4",
+    "coverage": 0.16
+   },
+   {
+    "id": "9a0646",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-2",
+    "coverage": 0.12
+   },
+   {
+    "id": "0f73b2",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-2",
+    "coverage": 0.13
+   },
+   {
+    "id": "42190d",
+    "topic": "cholesterol-and-bile-biosynthesis",
+    "best": "cholesterol-and-bile-biosynthesis-2",
+    "coverage": 0.07
+   },
+   {
+    "id": "0233bc",
+    "topic": "oxygen-carriers",
+    "best": "oxygen-carriers-4",
+    "coverage": 0.14
+   }
+  ],
+  "hb2-physiology": [
+   {
+    "id": "dd1753",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-5",
+    "coverage": 0.55
+   },
+   {
+    "id": "bccd05",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-8",
+    "coverage": 0.49
+   },
+   {
+    "id": "bd8611",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-1",
+    "coverage": 0.77
+   },
+   {
+    "id": "47972c",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-6",
+    "coverage": 0.67
+   },
+   {
+    "id": "7268a3",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-1",
+    "coverage": 0.48
+   },
+   {
+    "id": "72bc41",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-4",
+    "coverage": 0.53
+   },
+   {
+    "id": "6818b6",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-6",
+    "coverage": 0.41
+   },
+   {
+    "id": "93d0de",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-1",
+    "coverage": 0.48
+   },
+   {
+    "id": "9ff135",
+    "topic": "endocrinology",
+    "best": "endocrinology-7",
+    "coverage": 0.28
+   },
+   {
+    "id": "9c3d05",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-6",
+    "coverage": 0.55
+   },
+   {
+    "id": "3af051",
+    "topic": "endocrinology",
+    "best": "endocrinology-3",
+    "coverage": 0.15
+   },
+   {
+    "id": "1a0c77",
+    "topic": "reproductive-physiology",
+    "best": "reproductive-physiology-4",
+    "coverage": 0.18
+   },
+   {
+    "id": "4e27e0",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-4",
+    "coverage": 0.36
+   },
+   {
+    "id": "5a0bc3",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-9",
+    "coverage": 0.64
+   },
+   {
+    "id": "39f608",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-1",
+    "coverage": 0.17
+   },
+   {
+    "id": "2ce979",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-8",
+    "coverage": 0.18
+   },
+   {
+    "id": "741f32",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-1",
+    "coverage": 0.61
+   },
+   {
+    "id": "8ade28",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-9",
+    "coverage": 0.23
+   },
+   {
+    "id": "fc49a6",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-6",
+    "coverage": 0.17
+   },
+   {
+    "id": "ad5668",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-4",
+    "coverage": 0.58
+   },
+   {
+    "id": "7f8ec4",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-1",
+    "coverage": 0.15
+   },
+   {
+    "id": "6a2c18",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-9",
+    "coverage": 0.17
+   },
+   {
+    "id": "3740e3",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-1",
+    "coverage": 0.54
+   },
+   {
+    "id": "aa27b6",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-9",
+    "coverage": 0.35
+   },
+   {
+    "id": "e77e98",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-7",
+    "coverage": 0.47
+   },
+   {
+    "id": "24947c",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-1",
+    "coverage": 0.58
+   },
+   {
+    "id": "3fb360",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-8",
+    "coverage": 0.91
+   },
+   {
+    "id": "bfdbe2",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-6",
+    "coverage": 0.66
+   },
+   {
+    "id": "745b12",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-9",
+    "coverage": 0.69
+   },
+   {
+    "id": "9d1ee6",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-3",
+    "coverage": 0.5
+   },
+   {
+    "id": "b995cc",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-1",
+    "coverage": 0.47
+   },
+   {
+    "id": "a6ea44",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-8",
+    "coverage": 0.78
+   },
+   {
+    "id": "ec4224",
+    "topic": "respiratory-physiology",
+    "best": "respiratory-physiology-9",
+    "coverage": 0.42
+   },
+   {
+    "id": "48a6ae",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-2",
+    "coverage": 0.8
+   },
+   {
+    "id": "47785c",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-9",
+    "coverage": 0.6
+   },
+   {
+    "id": "c311a8",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-3",
+    "coverage": 0.4
+   },
+   {
+    "id": "a6ea4b",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-8",
+    "coverage": 0.78
+   },
+   {
+    "id": "077032",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-2",
+    "coverage": 0.84
+   },
+   {
+    "id": "303435",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-8",
+    "coverage": 0.46
+   },
+   {
+    "id": "fd9754",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-4",
+    "coverage": 0.54
+   },
+   {
+    "id": "0b2fe8",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-2",
+    "coverage": 0.92
+   },
+   {
+    "id": "4f17d1",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-1",
+    "coverage": 0.72
+   },
+   {
+    "id": "e066fd",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-2",
+    "coverage": 0.86
+   },
+   {
+    "id": "852acd",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-6",
+    "coverage": 0.78
+   },
+   {
+    "id": "64044b",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-1",
+    "coverage": 0.45
+   },
+   {
+    "id": "45fa4b",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-1",
+    "coverage": 0.96
+   },
+   {
+    "id": "1f3ef5",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-5",
+    "coverage": 0.45
+   },
+   {
+    "id": "780ca2",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-3",
+    "coverage": 0.9
+   },
+   {
+    "id": "d3cdd2",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-7",
+    "coverage": 0.55
+   },
+   {
+    "id": "dae201",
+    "topic": "cardiovascular-physiology",
+    "best": "cardiovascular-physiology-9",
+    "coverage": 0.31
+   },
+   {
+    "id": "acdba9",
+    "topic": "central-nervous-system",
+    "best": "central-nervous-system-8",
+    "coverage": 0.13
+   },
+   {
+    "id": "a3b104",
+    "topic": "central-nervous-system",
+    "best": "central-nervous-system-9",
+    "coverage": 0.14
+   },
+   {
+    "id": "94b30c",
+    "topic": "central-nervous-system",
+    "best": "central-nervous-system-4",
+    "coverage": 0.17
+   },
+   {
+    "id": "64a120",
+    "topic": "central-nervous-system",
+    "best": "central-nervous-system-9",
+    "coverage": 0.18
+   },
+   {
+    "id": "6e33ce",
+    "topic": "central-nervous-system",
+    "best": "central-nervous-system-9",
+    "coverage": 0.19
+   },
+   {
+    "id": "b8155b",
+    "topic": "metabolism-and-temperature",
+    "best": "metabolism-and-temperature-3",
+    "coverage": 0.17
+   },
+   {
+    "id": "786156",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-2",
+    "coverage": 0.54
+   },
+   {
+    "id": "0a172c",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-2",
+    "coverage": 0.38
+   },
+   {
+    "id": "012717",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-8",
+    "coverage": 0.49
+   },
+   {
+    "id": "0e978e",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-7",
+    "coverage": 0.49
+   },
+   {
+    "id": "732214",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-7",
+    "coverage": 0.69
+   },
+   {
+    "id": "7f121a",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-3",
+    "coverage": 0.52
+   },
+   {
+    "id": "ada07a",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-4",
+    "coverage": 0.42
+   },
+   {
+    "id": "291eb0",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-4",
+    "coverage": 0.45
+   },
+   {
+    "id": "152bde",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-9",
+    "coverage": 0.2
+   },
+   {
+    "id": "8f726f",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-7",
+    "coverage": 0.35
+   },
+   {
+    "id": "0519a1",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-7",
+    "coverage": 0.39
+   },
+   {
+    "id": "69696e",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-2",
+    "coverage": 0.41
+   },
+   {
+    "id": "ed494b",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-5",
+    "coverage": 0.27
+   },
+   {
+    "id": "c54722",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-5",
+    "coverage": 0.32
+   },
+   {
+    "id": "601ef6",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-8",
+    "coverage": 0.16
+   },
+   {
+    "id": "c07001",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-5",
+    "coverage": 0.6
+   },
+   {
+    "id": "6c5d47",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-4",
+    "coverage": 0.6
+   },
+   {
+    "id": "0abc6f",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-1",
+    "coverage": 0.53
+   },
+   {
+    "id": "5db497",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-4",
+    "coverage": 0.74
+   },
+   {
+    "id": "182c02",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-1",
+    "coverage": 0.53
+   },
+   {
+    "id": "4458fa",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-1",
+    "coverage": 0.57
+   },
+   {
+    "id": "9c5ede",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-2",
+    "coverage": 0.26
+   },
+   {
+    "id": "fde222",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-2",
+    "coverage": 0.32
+   },
+   {
+    "id": "608a0e",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-3",
+    "coverage": 0.2
+   },
+   {
+    "id": "21b8e4",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-5",
+    "coverage": 0.67
+   },
+   {
+    "id": "3b343d",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-5",
+    "coverage": 0.55
+   },
+   {
+    "id": "398c9f",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-3",
+    "coverage": 0.57
+   },
+   {
+    "id": "55ac93",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-3",
+    "coverage": 0.94
+   },
+   {
+    "id": "9e1be2",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-3",
+    "coverage": 0.69
+   },
+   {
+    "id": "8b25d9",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-7",
+    "coverage": 0.19
+   },
+   {
+    "id": "81e32d",
+    "topic": "metabolism-and-temperature",
+    "best": "metabolism-and-temperature-3",
+    "coverage": 0.4
+   },
+   {
+    "id": "d86d53",
+    "topic": "special-senses",
+    "best": "special-senses-2",
+    "coverage": 0.42
+   },
+   {
+    "id": "a6fedd",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-6",
+    "coverage": 0.75
+   },
+   {
+    "id": "00d39d",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-3",
+    "coverage": 0.49
+   },
+   {
+    "id": "33aae9",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-4",
+    "coverage": 0.38
+   },
+   {
+    "id": "8d1638",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-4",
+    "coverage": 0.75
+   },
+   {
+    "id": "526edf",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-2",
+    "coverage": 0.33
+   },
+   {
+    "id": "8d2ca2",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-3",
+    "coverage": 0.54
+   },
+   {
+    "id": "f0bba9",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-4",
+    "coverage": 0.6
+   },
+   {
+    "id": "44e567",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-4",
+    "coverage": 0.31
+   },
+   {
+    "id": "9dd4b6",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-4",
+    "coverage": 0.61
+   },
+   {
+    "id": "933fbb",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-2",
+    "coverage": 0.72
+   },
+   {
+    "id": "bcb207",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-1",
+    "coverage": 0.76
+   },
+   {
+    "id": "4bdd6c",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-7",
+    "coverage": 0.66
+   },
+   {
+    "id": "dfac2b",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-9",
+    "coverage": 0.54
+   },
+   {
+    "id": "9b55ed",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-1",
+    "coverage": 0.77
+   },
+   {
+    "id": "9dc0d3",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-5",
+    "coverage": 0.68
+   },
+   {
+    "id": "cd8317",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-1",
+    "coverage": 0.62
+   },
+   {
+    "id": "458701",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-5",
+    "coverage": 0.51
+   },
+   {
+    "id": "e189e5",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-2",
+    "coverage": 0.58
+   },
+   {
+    "id": "a7b289",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-1",
+    "coverage": 0.59
+   },
+   {
+    "id": "cda5ad",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-3",
+    "coverage": 0.63
+   },
+   {
+    "id": "440e07",
+    "topic": "gastrointestinal-physiology",
+    "best": "gastrointestinal-physiology-3",
+    "coverage": 0.43
+   },
+   {
+    "id": "d54b3d",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-3",
+    "coverage": 0.6
+   },
+   {
+    "id": "b65313",
+    "topic": "renal-physiology",
+    "best": "renal-physiology-1",
+    "coverage": 0.69
+   }
+  ]
+ }
+}

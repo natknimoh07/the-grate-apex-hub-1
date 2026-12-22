@@ -62,6 +62,7 @@ async function load(): Promise<void> {
       } catch {
         // The on-device copy remains usable offline; quiz starts still check the account transaction.
       }
+      void sendPendingClaim().catch(() => undefined);
     }
   })().finally(() => {
     if (loadedForUser === userId) loading = undefined;
@@ -83,25 +84,26 @@ export async function checkDailyQuizAvailable(): Promise<void> {
   const userId = await getAuthenticatedLearningUserId();
   if (!userId) throw new Error('Sign in to start the Daily 10.');
   const day = localDay();
-  const snapshot = await getDocFromServer(questRef(userId, day));
-  if (snapshot.data()?.daily === true) {
+  if (current().daily) throw new Error('The Daily 10 is already complete today on this account.');
+  // When the account cannot be reached (offline, free reads used up) the learner may still start; the
+  // finish step checks again and keeps the result on the device if it still cannot be sent.
+  const snapshot = await getDocFromServer(questRef(userId, day)).catch(() => null);
+  if (snapshot?.data()?.daily === true) {
     throw new Error('The Daily 10 is already complete today on this account.');
   }
 }
 
-/** Complete the Daily 10 once per account and day, with the decision made in a transaction. */
-export async function completeDailyQuiz(sessionId: string, day = localDay()) {
-  const userId = await getAuthenticatedLearningUserId();
-  if (!userId) throw new Error('Sign in to finish the Daily 10.');
-  // The claim needs the server, so on a slow or absent connection it used to hold the results back
-  // with no end. It now gives up after DAILY_CLAIM_WAIT_MS with a clear message; trying again with the
-  // same session is safe (the saved session id matches, so it is not counted twice).
+const ALREADY_DONE = 'The Daily 10 was already completed today on this account.';
+const PENDING_KEY = 'grateapex_daily_claim_pending';
+
+/** The one-per-account claim, decided in a transaction. Throws ALREADY_DONE when another session won. */
+async function claimOnServer(userId: string, sessionId: string, day: string) {
+  // The claim needs the server, so on a slow or absent connection it must not hold the results back
+  // with no end: it gives up after DAILY_CLAIM_WAIT_MS. Trying again with the same session is safe
+  // (the saved session id matches, so it is not counted twice).
   let timer: ReturnType<typeof setTimeout> | undefined;
   const tooSlow = new Promise<never>((_, reject) => {
-    timer = setTimeout(
-      () => reject(new Error('Could not reach the server to finish the Daily 10. Check your connection and try again; your answers are kept.')),
-      DAILY_CLAIM_WAIT_MS
-    );
+    timer = setTimeout(() => reject(new Error('Could not reach the server to finish the Daily 10.')), DAILY_CLAIM_WAIT_MS);
   });
   await Promise.race([
     runTransaction(db, async (transaction) => {
@@ -110,7 +112,7 @@ export async function completeDailyQuiz(sessionId: string, day = localDay()) {
       const saved = snapshot.data();
       if (saved?.daily === true) {
         if (saved.dailySessionId === sessionId) return;
-        throw new Error('The Daily 10 was already completed today on this account.');
+        throw new Error(ALREADY_DONE);
       }
       transaction.set(ref, {
         day,
@@ -123,11 +125,48 @@ export async function completeDailyQuiz(sessionId: string, day = localDay()) {
     }),
     tooSlow,
   ]).finally(() => clearTimeout(timer));
-  if (day === localDay()) {
-    marks = { ...current(), daily: true };
-    notify();
-    await writeLearningCache(QUEST_KEY, JSON.stringify(marks)).catch(() => undefined);
+}
+
+async function tickDailyLocally(day: string) {
+  if (day !== localDay()) return;
+  marks = { ...current(), daily: true };
+  notify();
+  await writeLearningCache(QUEST_KEY, JSON.stringify(marks)).catch(() => undefined);
+}
+
+/** Sends a Daily 10 claim that could not reach the server when the learner finished (offline, free reads used up, rules not published yet). */
+async function sendPendingClaim() {
+  const userId = await getAuthenticatedLearningUserId();
+  if (!userId) return;
+  const raw = await readLearningCache(PENDING_KEY).catch(() => null);
+  const pending = raw ? (JSON.parse(raw) as { day?: string; sessionId?: string }) : null;
+  if (!pending?.day || !pending.sessionId) return;
+  try {
+    await claimOnServer(userId, pending.sessionId, pending.day);
+  } catch (error) {
+    // Another device already finished it: nothing left to send. Anything else: try again next time.
+    if (!(error instanceof Error && error.message === ALREADY_DONE)) return;
   }
+  await writeLearningCache(PENDING_KEY, '').catch(() => undefined);
+}
+
+/**
+ * Complete the Daily 10 once per account and day. The account's transaction is the rule when it can be
+ * reached; when it cannot (offline, Firebase's free allowance used up) the learner still finishes — the
+ * tick is kept on this device and sent later (owner, 2026-12-22: "could not be saved, but answers and
+ * progress are kept"). Only "another device already finished it" stops a session.
+ */
+export async function completeDailyQuiz(sessionId: string, day = localDay()) {
+  const userId = await getAuthenticatedLearningUserId();
+  if (!userId) throw new Error('Sign in to finish the Daily 10.');
+  try {
+    await claimOnServer(userId, sessionId, day);
+  } catch (error) {
+    if (error instanceof Error && error.message === ALREADY_DONE) throw error;
+    console.warn('Daily 10 will be sent to the account later:', error);
+    await writeLearningCache(PENDING_KEY, JSON.stringify({ day, sessionId })).catch(() => undefined);
+  }
+  await tickDailyLocally(day);
 }
 
 /** Ticks one of today's quest steps, merging it into the account's daily record. */

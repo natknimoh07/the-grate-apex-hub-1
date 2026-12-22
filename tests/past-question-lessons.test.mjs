@@ -28,19 +28,23 @@ test('every mapped past question exists, is on its lesson’s topic, and has one
   assert.ok(owner.size > 1500, `only ${owner.size} past questions were given a lesson`);
 });
 
-test('every lesson whose topic has past questions practises some of them', () => {
+// Strict (owner, 2026-12-22): a lesson practises only past questions it really covers, so a lesson may have none.
+// But no past question may go unaccounted for: each is either given to a lesson or listed, with the
+// lesson that came closest, in docs/past-question-lesson-gaps.json, to be taught (scripts/past-questions-by-lesson.mjs).
+test('every past question on a topic with lessons is given to a lesson or listed as a gap', () => {
   const subjects = { anatomy: 'hb2-anatomy', biochemistry: 'hb2-biochemistry', physiology: 'hb2-physiology' };
+  const gaps = JSON.parse(readFileSync('docs/past-question-lesson-gaps.json', 'utf8')).gaps;
   for (const [subject, course] of Object.entries(subjects)) {
     const bank = JSON.parse(readFileSync(`public/curriculum/${course}.json`, 'utf8'));
-    const perTopic = new Map();
-    for (const q of bank.sets.flatMap((set) => set.questions)) if (q.tp) perTopic.set(q.tp, (perTopic.get(q.tp) ?? new Set()).add(q.id));
-    for (const topic of getSubjectTopics(subject)) {
-      const have = perTopic.get(topic.id)?.size ?? 0;
-      if (have < topic.lessons.length) continue; // too few questions to give every lesson one
-      for (const lesson of topic.lessons) {
-        const count = (PAST_QUESTION_LESSONS[course]?.[lesson.id] ?? '').split(' ').filter(Boolean).length;
-        assert.ok(count > 0, `${lesson.id} has no past questions although its topic has ${have}`);
-      }
+    const given = new Set(Object.values(PAST_QUESTION_LESSONS[course] ?? {}).flatMap((ids) => ids.split(' ')));
+    const listed = new Set((gaps[course] ?? []).map((item) => item.id));
+    const topicIds = new Set(getSubjectTopics(subject).map((topic) => topic.id));
+    const seen = new Set();
+    for (const q of bank.sets.flatMap((set) => set.questions)) {
+      if (!topicIds.has(q.tp) || seen.has(q.id)) continue;
+      seen.add(q.id);
+      assert.ok(given.has(q.id) || listed.has(q.id), `${course} question ${q.id} (${q.tp}) is neither in a lesson nor in the gap list`);
+      assert.ok(!(given.has(q.id) && listed.has(q.id)), `${q.id} is both given to a lesson and listed as a gap`);
     }
   }
 });
