@@ -26,8 +26,8 @@ const lesson1: Draft = {
       title: 'Divisions of the Nervous System',
       kind: 'classification',
       paragraphs: [
-        'The nervous system lets the body react to continuous changes in its internal and external environment, and controls and integrates activities such as circulation and respiration.',
-        'Structurally it has a central nervous system (brain and spinal cord) and a peripheral nervous system (cranial and spinal nerves and their ganglia). Functionally it has a somatic nervous system — supplying skeletal muscle (efferent) and carrying sensory information (afferent) — and an autonomic nervous system controlling cardiac muscle, smooth muscle and glands (with afferent and efferent pathways). Both central and peripheral parts contain somatic and autonomic components.',
+        'The nervous system lets the body react to continuous changes in its internal and external environment, and controls and integrates activities such as **circulation** and **respiration**.',
+        'Structurally it has a **central nervous system** (brain and spinal cord) and a **peripheral nervous system** (cranial and spinal nerves and their ganglia). Functionally it has a somatic nervous system — supplying skeletal muscle (**efferent**) and carrying sensory information (**afferent**) — and an autonomic nervous system controlling cardiac muscle, smooth muscle and glands (with afferent and efferent pathways). Both central and peripheral parts contain somatic and autonomic components.',
       ],
       table: {
         columns: ['Division', 'Parts / role'],
@@ -43,7 +43,7 @@ const lesson1: Draft = {
         { term: 'Somatic nervous system', meaning: 'Supplies skeletal muscle and carries sensory information.' },
       ],
       keyPoints: [
-        'Structural: CNS vs PNS. Functional: somatic vs autonomic.',
+        '**Structural**: CNS vs PNS. **Functional**: somatic vs autonomic.',
       ],
       sourceRefs: men([2, 3, 4, 7]),
     },
@@ -51,9 +51,9 @@ const lesson1: Draft = {
       title: 'Parts of the Brain',
       kind: 'structure',
       paragraphs: [
-        'The CNS is the brain and spinal cord. The brain has a forebrain — two cerebral hemispheres (telencephalon) with the lateral ventricles, and the diencephalon (thalamus, hypothalamus and third ventricle); a midbrain between forebrain and hindbrain, containing the cerebral aqueduct; and a hindbrain — pons, medulla oblongata and cerebellum.',
-        'The cerebrum lies above the floor of the anterior and middle cranial fossae and the tentorium cerebelli. Its medial surface, against the falx cerebri, is flat; its superolateral surface is convex like the skull; its inferior surface is irregular. The two hemispheres are joined by the corpus callosum.',
-        'All surfaces are covered by a cortex of grey matter thrown into gyri and sulci, which maximises the surface area that fits in the skull. Inside are the basal nuclei and thalamus.',
+        'The CNS is the brain and spinal cord. The brain has:\n- A forebrain — two cerebral hemispheres (telencephalon) with the lateral ventricles, and the diencephalon (thalamus, hypothalamus and third ventricle).\n- A midbrain between forebrain and hindbrain, containing the cerebral aqueduct.\n- A hindbrain — pons, medulla oblongata and cerebellum.',
+        'The cerebrum lies above the floor of the anterior and middle cranial fossae and the tentorium cerebelli. Its medial surface, against the falx cerebri, is flat; its **superolateral surface** is convex like the skull; its **inferior surface** is irregular. The two hemispheres are joined by the corpus callosum.',
+        'All surfaces are covered by a **cortex** of grey matter thrown into gyri and sulci, which maximises the surface area that fits in the skull. Inside are the basal nuclei and thalamus.',
       ],
       steps: [
         { label: 'Forebrain', detail: 'Cerebral hemispheres + diencephalon (lateral and third ventricles).' },
@@ -73,9 +73,9 @@ const lesson1: Draft = {
       title: 'Lobes and Main Sulci',
       kind: 'structure',
       paragraphs: [
-        'The dominant hemisphere is slightly larger. Larger sulci divide each hemisphere into lobes named after the overlying bones: frontal, parietal, occipital and temporal. The main sulci are the central sulcus (of Rolando), the lateral sulcus (fissure of Sylvius) and the parieto-occipital sulcus.',
-        'The frontal lobe lies in front of the central sulcus and above the lateral sulcus. The parietal lobe lies between the central and parieto-occipital sulci, above the lateral sulcus. The temporal lobe lies below the lateral sulcus. The occipital lobe lies behind the parieto-occipital sulcus.',
-        'The lateral sulcus has two short rami (anterior and ascending) and a long posterior ramus; these divide the inferior frontal gyrus into orbital, triangular and opercular parts. The parts of the frontal, parietal and temporal lobes bordering the lateral sulcus form the opercula, which cover the insula.',
+        'The **dominant hemisphere** is slightly larger. Larger sulci divide each hemisphere into lobes named after the overlying bones: frontal, parietal, occipital and temporal. The main sulci are:\n- The **central sulcus** (of Rolando)\n- The **lateral sulcus** (fissure of Sylvius)\n- The parieto-occipital sulcus.',
+        'The **frontal lobe** lies in front of the central sulcus and above the lateral sulcus. The **parietal lobe** lies between the central and parieto-occipital sulci, above the lateral sulcus. The **temporal lobe** lies below the lateral sulcus. The **occipital lobe** lies behind the parieto-occipital sulcus.',
+        'The lateral sulcus has two short rami (anterior and ascending) and a long **posterior ramus**; these divide the inferior frontal gyrus into orbital, triangular and opercular parts. The parts of the frontal, parietal and temporal lobes bordering the lateral sulcus form the opercula, which cover the insula.',
       ],
       table: {
         columns: ['Lobe', 'Position'],
@@ -100,9 +100,9 @@ const lesson1: Draft = {
       title: 'Gyri and Sulci of Each Surface',
       kind: 'structure',
       paragraphs: [
-        'Superolateral surface. Frontal lobe: four gyri — precentral, superior, middle and inferior frontal — separated by the precentral, superior frontal and inferior frontal sulci. Parietal lobe: the intraparietal sulcus divides it into superior and inferior parietal lobules; the ends of the lateral sulcus and superior temporal sulcus that turn up into the inferior lobule are capped by the supramarginal and angular gyri respectively. Occipital lobe: separated by an imaginary line from the parieto-occipital sulcus to the pre-occipital notch. Temporal lobe: superior, middle and inferior temporal gyri, separated by the superior and inferior temporal sulci.',
-        'Medial surface: lies against the falx cerebri in the longitudinal fissure; below the falx the hemispheres are joined by the corpus callosum. Above the callosum lie the cingulate gyrus and sulcus, the medial frontal gyrus, the paracentral lobule (around the end of the central sulcus) and the precuneus. Behind lie the parieto-occipital sulcus, the cuneus, the calcarine sulcus and the lingual gyrus.',
-        'Inferior surface: the orbital surface has the gyrus rectus with the olfactory bulb and tract lateral to it (in the olfactory sulcus) and orbital gyri. Behind, the temporal lobe merges with the occipital lobe: the occipitotemporal gyrus, the occipitotemporal sulcus laterally, the collateral sulcus medially and the parahippocampal gyrus, which curves forward as the uncus.',
+        '**Superolateral surface**:\n- **Frontal lobe**: four gyri — **precentral**, superior, middle and **inferior frontal** — separated by the precentral, superior frontal and inferior frontal sulci.\n- **Parietal lobe**: the intraparietal sulcus divides it into superior and inferior parietal lobules; the ends of the lateral sulcus and superior temporal sulcus that turn up into the inferior lobule are capped by the **supramarginal** and **angular gyri** respectively.\n- **Occipital lobe**: separated by an imaginary line from the parieto-occipital sulcus to the **pre-occipital notch**.\n- **Temporal lobe**: superior, middle and **inferior temporal gyri**, separated by the superior and inferior temporal sulci.',
+        'Medial surface: lies against the falx cerebri in the **longitudinal fissure**; below the falx the hemispheres are joined by the corpus callosum. Above the callosum lie:\n- The cingulate gyrus and sulcus\n- The medial frontal gyrus\n- The paracentral lobule (around the end of the central sulcus)\n- The precuneus.\nBehind lie the parieto-occipital sulcus, the cuneus, the calcarine sulcus and the lingual gyrus.',
+        'Inferior surface: the orbital surface has the **gyrus rectus** with the **olfactory bulb and tract** lateral to it (in the **olfactory sulcus**) and orbital gyri. Behind, the temporal lobe merges with the occipital lobe:\n- The **occipitotemporal gyrus**\n- The **occipitotemporal sulcus** laterally\n- The **collateral sulcus** medially\n- The parahippocampal gyrus, which curves forward as the uncus.',
       ],
       terms: [
         { term: 'Angular gyrus', meaning: 'Gyrus capping the end of the superior temporal sulcus in the inferior parietal lobule.' },
@@ -154,11 +154,11 @@ const lesson2: Draft = {
       title: 'Functional Areas of the Cortex',
       kind: 'structure',
       paragraphs: [
-        'Different cortical areas are functionally specialised, and Brodmann numbered them. Primary motor area: 4. Motor speech (Broca): 44 and 45. Primary auditory area: 41 and 42. Primary visual area: 17.',
-        'Frontal lobe: the precentral area (precentral gyrus and the back of the superior, middle and inferior frontal gyri) has a posterior primary motor area (4) — voluntary movement of the opposite side and bilateral movement of the extraocular muscles — and an anterior premotor (secondary motor) area (6, 8, 44, 45). The frontal eye field controls voluntary eye movement. The prefrontal area is concerned with personality. Broca’s motor speech area (44, 45) in the inferior frontal gyrus forms words.',
-        'Parietal lobe: the postcentral gyrus is the primary somesthetic (sensory) area, with secondary and association somesthetic areas that let us distinguish sensory modalities, e.g. stereognosis and vibration sense.',
-        'Occipital lobe: the primary visual cortex (17, where the macula is represented), the secondary visual cortex (recognising what is seen) and the occipital eye field (eye movement reflexes).',
-        'Temporal lobe: the primary auditory area (41, 42), the secondary auditory area (interpreting sounds) and the sensory speech area of Wernicke (understanding spoken and written language). Other areas: taste, vestibular and insular cortex.',
+        'Different cortical areas are functionally specialised, and **Brodmann** numbered them:\n- **Primary motor area**: 4.\n- **Motor speech (Broca)**: 44 and 45.\n- **Primary auditory area**: 41 and 42.\n- **Primary visual area**: 17.',
+        'Frontal lobe: the **precentral area** (precentral gyrus and the back of the superior, middle and inferior frontal gyri) has a posterior primary motor area (4) — voluntary movement of the opposite side and bilateral movement of the extraocular muscles — and an anterior **premotor (secondary motor) area** (6, 8, 44, 45). The frontal eye field controls voluntary eye movement. The prefrontal area is concerned with personality. **Broca’s motor speech area** (44, 45) in the inferior frontal gyrus forms words.',
+        'Parietal lobe: the **postcentral gyrus** is the **primary somesthetic (sensory) area**, with secondary and association somesthetic areas that let us distinguish sensory modalities, e.g. stereognosis and **vibration sense**.',
+        'Occipital lobe: the primary visual cortex (17, where the macula is represented), the **secondary visual cortex** (recognising what is seen) and the occipital eye field (eye movement reflexes).',
+        'Temporal lobe: the primary auditory area (41, 42), the **secondary auditory area** (interpreting sounds) and the **sensory speech area of Wernicke** (understanding spoken and written language). Other areas: taste, vestibular and insular cortex.',
       ],
       table: {
         columns: ['Area', 'Brodmann', 'Lobe'],
@@ -177,7 +177,7 @@ const lesson2: Draft = {
         { term: 'Stereognosis', meaning: 'Recognising objects by touch.' },
       ],
       keyPoints: [
-        'Area 4 motor; 17 visual; 41/42 auditory; 44/45 Broca.',
+        'Area **4** motor; **17** visual; **41/42** auditory; **44/45** Broca.',
       ],
       notes: [{ kind: 'textbook', text: 'Brodmann areas 3, 1 and 2 for the postcentral gyrus are from Gray’s; the slides name the area without numbers.' }],
       sourceRefs: [...cns([20, 21, 22, 23, 24, 25, 26]), ...GRAYS],
@@ -186,9 +186,9 @@ const lesson2: Draft = {
       title: 'Lesions of the Cerebral Cortex',
       kind: 'clinical',
       paragraphs: [
-        'Primary motor cortex: paralysis of the opposite side, Jacksonian epileptic seizures and muscle spasticity. Frontal eye field: both eyes deviate toward the side of the lesion. Broca’s area: expressive aphasia. Wernicke’s area: receptive aphasia. Both speech areas: global aphasia. Dominant angular gyrus: alexia (cannot read) or agraphia (cannot write).',
-        'Prefrontal cortex: loss of initiative and judgement, emotional changes (especially euphoria) and personality change — the patient no longer conforms to accepted social behaviour and becomes careless of dress and appearance. Frontal leukotomy and lobectomy have been used to reduce emotional responses in obsessive states and intractable terminal pain.',
-        'Somesthetic cortex: inability to judge degrees of sensation (temperature, weight) or localise touch accurately. Visual cortex: loss of the opposite half of the visual field (contralateral hemianopia). Agnosia is failure to recognise objects despite intact senses.',
+        '- **Primary motor cortex**: paralysis of the opposite side, **Jacksonian epileptic seizures** and muscle spasticity.\n- **Frontal eye field**: both eyes deviate toward the side of the lesion.\n- **Broca’s area**: expressive aphasia.\n- **Wernicke’s area**: receptive aphasia.\n- **Both speech areas**: global aphasia.\n- **Dominant angular gyrus**: alexia (cannot read) or agraphia (cannot write).',
+        'Prefrontal cortex: loss of initiative and judgement, emotional changes (especially **euphoria**) and **personality change** — the patient no longer conforms to accepted social behaviour and becomes careless of dress and appearance. Frontal leukotomy and **lobectomy** have been used to reduce emotional responses in obsessive states and intractable terminal pain.',
+        '- **Somesthetic cortex**: inability to judge degrees of sensation (temperature, weight) or localise touch accurately.\n- **Visual cortex**: loss of the opposite half of the visual field (contralateral hemianopia).\nAgnosia is failure to recognise objects despite intact senses.',
       ],
       table: {
         columns: ['Lesion', 'Effect'],
@@ -208,7 +208,7 @@ const lesson2: Draft = {
         { term: 'Agnosia', meaning: 'Inability to recognise objects despite intact sensation.' },
       ],
       keyPoints: [
-        'Broca = expressive; Wernicke = receptive; both = global.',
+        '**Broca** = expressive; **Wernicke** = receptive; both = **global**.',
       ],
       notes: [{ kind: 'clarified', text: 'Slide 27 calls Wernicke’s area a “motor” speech area; slide 25 and Gray’s describe it as the sensory speech area, which fits the receptive aphasia it produces.' }],
       sourceRefs: [...cns([25, 27, 28, 29]), ...GRAYS],
@@ -217,7 +217,7 @@ const lesson2: Draft = {
       title: 'White Matter',
       kind: 'classification',
       paragraphs: [
-        'The white matter of the hemisphere is made of nerve fibres in three groups. Commissural fibres join the two hemispheres, e.g. the corpus callosum. Association fibres stay in one hemisphere, linking different parts of it. Projection fibres connect the cortex with subcortical nuclei, the brainstem and spinal cord, e.g. the internal capsule and corticospinal tract.',
+        'The white matter of the hemisphere is made of nerve fibres in **three groups**:\n- **Commissural fibres** join the two hemispheres, e.g. the corpus callosum.\n- **Association fibres** stay in one hemisphere, linking different parts of it.\n- **Projection fibres** connect the cortex with subcortical nuclei, the brainstem and spinal cord, e.g. the internal capsule and corticospinal tract.',
         'The lecture asks what happens if the corpus callosum is absent or cut: the two hemispheres can no longer share information directly (a “split brain”).',
       ],
       table: {
@@ -281,7 +281,7 @@ const lesson3: Draft = {
       kind: 'structure',
       paragraphs: [
         'The diencephalon consists of the third ventricle, thalamus, subthalamus, epithalamus, metathalamus and hypothalamus.',
-        'Relations: inferiorly — the optic chiasma, optic tract, infundibulum with tuber cinereum, and mammillary bodies; superiorly — the fornix and the tela choroidea and choroid plexus of the third ventricle; laterally — the internal capsule, which separates it from the lentiform nucleus; medially — the lateral wall of the third ventricle, where the two sides often touch at the interthalamic adhesion.',
+        'Relations:\n- **Inferiorly** — the optic chiasma, optic tract, infundibulum with tuber cinereum, and mammillary bodies.\n- **Superiorly** — the fornix and the **tela choroidea** and choroid plexus of the third ventricle.\n- **Laterally** — the internal capsule, which separates it from the lentiform nucleus.\n- **Medially** — the lateral wall of the third ventricle, where the two sides often touch at the interthalamic adhesion.',
       ],
       terms: [
         { term: 'Interthalamic adhesion', meaning: 'Massa intermedia joining the two thalami across the third ventricle.' },
@@ -295,10 +295,10 @@ const lesson3: Draft = {
       title: 'The Thalamus',
       kind: 'structure',
       paragraphs: [
-        'The thalamus (“inner chamber”) is a large egg-shaped mass of grey matter on each side of the upper third ventricle — the largest part of the diencephalon, about 4 cm long and 1.5 cm broad. In some people the two thalami are joined by the interthalamic adhesion (massa intermedia).',
-        'It is a relay and integrating centre for sensory and motor information going to the cortex, basal ganglia, hypothalamus and brainstem, with reciprocal thalamocortical and corticothalamic connections. All sensory information except smell reaches the thalamic nuclei. It also has roles in consciousness (with the reticular activating system), the sleep–wake cycle, emotion and memory.',
-        'Its narrow anterior end forms the back of the interventricular foramen; its expanded posterior end, the pulvinar, overhangs the superior colliculus, with the medial and lateral geniculate bodies beneath it. Surfaces: superior — caudate nucleus, stria terminalis, thalamostriate vein, lateral ventricle, choroid plexus and fornix; inferior — hypothalamic sulcus, hypothalamus, subthalamus and midbrain tegmentum; medial — third ventricle, stria medullaris and interthalamic adhesion; lateral — posterior limb of the internal capsule.',
-        'Nuclei: relay nuclei send specific information (visual, auditory, somatosensory, motor) to discrete cortical areas; association nuclei receive mostly from the cortex and project back to association areas; non-specific nuclei project diffusely and serve consciousness and attention. The ventral posterolateral (VPL) nucleus receives the dorsal column and spinothalamic pathways; the ventral posteromedial (VPM) nucleus receives the trigeminothalamic tract from the head. The ventral lateral and ventral anterior nuclei relay basal ganglia and cerebellar input to the motor cortex. The anterior nucleus (memory) receives the mammillothalamic tract and projects to the cingulate cortex; the dorsomedial nucleus (emotion) links the hypothalamus, olfactory cortex and amygdala with the prefrontal cortex.',
+        'The thalamus (“inner chamber”) is a large egg-shaped mass of grey matter on each side of the upper third ventricle — the largest part of the diencephalon, about **4 cm** long and **1.5 cm** broad. In some people the two thalami are joined by the **interthalamic adhesion (massa intermedia)**.',
+        'It is a **relay and integrating centre** for sensory and motor information going to the cortex, basal ganglia, hypothalamus and brainstem, with reciprocal **thalamocortical** and **corticothalamic** connections. All sensory information *except* **smell** reaches the thalamic nuclei. It also has roles in consciousness (with the reticular activating system), the sleep–wake cycle, emotion and memory.',
+        'Its narrow anterior end forms the back of the interventricular foramen; its expanded posterior end, the pulvinar, overhangs the **superior colliculus**, with the medial and lateral geniculate bodies beneath it. Surfaces:\n- **Superior** — caudate nucleus, stria terminalis, thalamostriate vein, lateral ventricle, choroid plexus and fornix.\n- **Inferior** — hypothalamic sulcus, hypothalamus, subthalamus and midbrain tegmentum.\n- **Medial** — third ventricle, stria medullaris and interthalamic adhesion.\n- **Lateral** — **posterior limb of the internal capsule**.',
+        'Nuclei:\n- **Relay nuclei** send specific information (visual, auditory, somatosensory, motor) to discrete cortical areas.\n- **Association nuclei** receive mostly from the cortex and project back to association areas.\n- **Non-specific nuclei** project diffusely and serve consciousness and attention.\nThe **ventral posterolateral (VPL)** nucleus receives the **dorsal column** and **spinothalamic** pathways; the **ventral posteromedial (VPM)** nucleus receives the **trigeminothalamic tract** from the head. The ventral lateral and **ventral anterior** nuclei relay basal ganglia and cerebellar input to the motor cortex. The anterior nucleus (memory) receives the **mammillothalamic tract** and projects to the cingulate cortex; the dorsomedial nucleus (emotion) links the hypothalamus, olfactory cortex and amygdala with the prefrontal cortex.',
       ],
       table: {
         columns: ['Nucleus', 'Input', 'Role'],
@@ -316,7 +316,7 @@ const lesson3: Draft = {
         { term: 'VPM nucleus', meaning: 'Thalamic relay for sensation from the head.' },
       ],
       keyPoints: [
-        'All senses except smell relay in the thalamus.',
+        'All senses *except* smell relay in the thalamus.',
       ],
       sourceRefs: cns([34, 35, 36, 37, 38, 42, 43, 46]),
     },
@@ -324,16 +324,16 @@ const lesson3: Draft = {
       title: 'Thalamic Lesions',
       kind: 'clinical',
       paragraphs: [
-        'Thalamic lesions can alter consciousness and alertness, affective behaviour, memory, motor activity, somatic sensation, vision, and perception (hallucinations), depending on the nuclei involved. Most are ischaemic. Damage to the VPL and VPM nuclei removes all forms of sensation — touch, localisation, discrimination and joint sense — from the opposite side of the body.',
+        'Thalamic lesions can alter consciousness and alertness, affective behaviour, memory, motor activity, somatic sensation, vision, and perception (hallucinations), depending on the nuclei involved. Most are **ischaemic**. Damage to the VPL and **VPM** nuclei removes all forms of sensation — touch, localisation, discrimination and joint sense — from the opposite side of the body.',
         'The intralaminar nuclei relay pain to the cortex; cauterising them has been used to relieve intractable pain in terminal cancer.',
-        'The thalamic hand is the abnormal posture of the hand opposite a thalamic lesion: the forearm pronated, wrist flexed, metacarpophalangeal joints flexed and interphalangeal joints extended, fingers possibly abducted and the thumb abducted or pressed into the palm.',
+        'The thalamic hand is the abnormal posture of the hand opposite a thalamic lesion:\n- The forearm **pronated**\n- Wrist **flexed**\n- **Metacarpophalangeal** joints flexed and **interphalangeal** joints extended\n- Fingers possibly abducted and the thumb abducted or pressed into the palm.',
       ],
       terms: [
         { term: 'Thalamic hand', meaning: 'Pronated forearm, flexed wrist and MCP joints, extended IP joints opposite a thalamic lesion.' },
         { term: 'Intralaminar nuclei', meaning: 'Thalamic nuclei relaying pain to the cortex.' },
       ],
       keyPoints: [
-        'VPL/VPM damage → loss of all sensation on the opposite side.',
+        '**VPL/VPM** damage → loss of all sensation on the *opposite* side.',
       ],
       sourceRefs: cns([47, 48, 49]),
     },
@@ -341,8 +341,8 @@ const lesson3: Draft = {
       title: 'Epithalamus and Metathalamus',
       kind: 'structure',
       paragraphs: [
-        'The epithalamus lies at the back of the third ventricle. It contains the habenular nuclei (emotional responses to smells) and the pineal gland. The pineal’s function in humans is not fully known, but it shows a circadian rhythm, contains melatonin and serotonin, and in animals influences the pituitary, islets, parathyroids, adrenals and gonads. Histologically it has pinealocytes, glial cells and calcified “brain sand”.',
-        'The metathalamus is the medial and lateral geniculate bodies under the pulvinar. The medial geniculate body, connected to the inferior colliculus, relays hearing: lateral lemniscus → medial geniculate body → auditory radiation → primary auditory cortex (transverse temporal gyrus). The lateral geniculate body receives most optic tract fibres and relays vision: optic tract → lateral geniculate body → optic radiation → visual (striate) cortex.',
+        'The epithalamus lies at the back of the third ventricle. It contains the habenular nuclei (emotional responses to smells) and the pineal gland. The pineal’s function in humans is not fully known, but it shows a **circadian rhythm**, contains melatonin and serotonin, and in animals influences the pituitary, islets, parathyroids, adrenals and gonads. Histologically it has pinealocytes, glial cells and calcified “brain sand”.',
+        'The metathalamus is the medial and lateral geniculate bodies under the pulvinar:\n- The medial geniculate body, connected to the inferior colliculus, relays **hearing**: lateral lemniscus → medial geniculate body → auditory radiation → primary auditory cortex (transverse temporal gyrus).\n- The lateral geniculate body receives most optic tract fibres and relays **vision**: optic tract → lateral geniculate body → optic radiation → visual (striate) cortex.',
       ],
       table: {
         columns: ['Body', 'Pathway', 'Destination'],
@@ -357,7 +357,7 @@ const lesson3: Draft = {
         { term: 'Medial geniculate body', meaning: 'Thalamic relay for hearing.' },
       ],
       keyPoints: [
-        'Medial = Music (hearing); Lateral = Light (vision).',
+        '**Medial** = Music (hearing); **Lateral** = Light (vision).',
       ],
       sourceRefs: cns([50, 72, 73]),
     },
@@ -403,16 +403,16 @@ const lesson4: Draft = {
       title: 'Boundaries, Functions and Nuclei',
       kind: 'structure',
       paragraphs: [
-        'The hypothalamus lies below the hypothalamic sulcus, from the optic chiasma to the mammillary bodies. Boundaries: anterior — lamina terminalis and anterior commissure; posterior — tegmentum of the midbrain; inferior — the floor of the third ventricle (optic chiasma, infundibulum, tuber cinereum, mammillary bodies); superior — thalamus; lateral — internal capsule; medial — third ventricle.',
-        'It controls and integrates the autonomic and endocrine systems and maintains homeostasis — body temperature, eating and drinking, body fluid, sexual behaviour and emotion. It receives information from the body through nerves, the bloodstream and the CSF.',
-        'A parasagittal plane through the columns of the fornix and the mammillothalamic tract divides it into medial and lateral zones. Medial zone nuclei (front to back): preoptic, anterior, part of suprachiasmatic, paraventricular, dorsomedial, ventromedial, infundibular (arcuate) and posterior. Lateral zone: part of the preoptic and suprachiasmatic, supraoptic, lateral, tuberomammillary and lateral tuberal nuclei. The preoptic, suprachiasmatic and mammillary nuclei overlap both zones.',
+        'The hypothalamus lies below the hypothalamic sulcus, from the optic chiasma to the mammillary bodies. Boundaries:\n- **Anterior** — lamina terminalis and anterior commissure.\n- **Posterior** — tegmentum of the midbrain.\n- **Inferior** — the floor of the third ventricle (optic chiasma, infundibulum, tuber cinereum, mammillary bodies).\n- **Superior** — thalamus.\n- **Lateral** — internal capsule.\n- **Medial** — third ventricle.',
+        'It controls and integrates the **autonomic** and endocrine systems and maintains homeostasis — body temperature, eating and drinking, body fluid, sexual behaviour and emotion. It receives information from the body through nerves, the bloodstream and the **CSF**.',
+        'A **parasagittal plane** through the columns of the fornix and the mammillothalamic tract divides it into medial and lateral zones. **Medial zone** nuclei (front to back): preoptic, anterior, part of suprachiasmatic, paraventricular, dorsomedial, ventromedial, infundibular (arcuate) and posterior. Lateral zone: part of the preoptic and suprachiasmatic, supraoptic, lateral, tuberomammillary and lateral tuberal nuclei. The preoptic, suprachiasmatic and mammillary nuclei overlap both zones.',
       ],
       terms: [
         { term: 'Hypothalamic sulcus', meaning: 'Groove separating the thalamus above from the hypothalamus below.' },
         { term: 'Tuber cinereum', meaning: 'Grey floor of the third ventricle from which the infundibulum descends.' },
       ],
       keyPoints: [
-        'Fornix columns and mammillothalamic tract divide medial from lateral zones.',
+        '**Fornix columns** and mammillothalamic tract divide medial from lateral zones.',
       ],
       sourceRefs: cns([51, 52, 53, 54, 58, 59]),
     },
@@ -420,11 +420,11 @@ const lesson4: Draft = {
       title: 'Functional Regions and Lesions',
       kind: 'mechanism',
       paragraphs: [
-        'Autonomic: the anterior hypothalamus excites the parasympathetic system (a lesion leaves unopposed sympathetic activity); the posterior hypothalamus excites the sympathetic system (a lesion leaves unopposed parasympathetic activity).',
-        'Temperature: the anterior nucleus loses heat and maintains temperature — destruction causes hyperthermia. The posterior nucleus produces and conserves heat — destruction causes hypothermia.',
-        'Water balance: ADH (made by the supraoptic and paraventricular nuclei) controls water excretion by the kidneys.',
-        'Food intake: the ventromedial nucleus is the satiety centre — bilateral destruction causes hyperphagia, obesity and savage behaviour. The lateral nucleus is the feeding centre — destruction causes starvation and emaciation.',
-        'Hypothalamic lesions may cause genital hypoplasia or atrophy, diabetes insipidus, obesity or wasting, sleep disturbance, irregular fever and adiposogenital dystrophy.',
+        '**Autonomic**: the anterior hypothalamus excites the parasympathetic system (a lesion leaves unopposed sympathetic activity); the posterior hypothalamus excites the sympathetic system (a lesion leaves unopposed parasympathetic activity).',
+        '**Temperature**: the anterior nucleus loses heat and maintains temperature — destruction causes hyperthermia. The posterior nucleus produces and conserves heat — destruction causes hypothermia.',
+        '**Water balance**: **ADH** (made by the supraoptic and paraventricular nuclei) controls water excretion by the kidneys.',
+        '**Food intake**: the ventromedial nucleus is the satiety centre — bilateral destruction causes hyperphagia, obesity and savage behaviour. The lateral nucleus is the feeding centre — destruction causes starvation and emaciation.',
+        'Hypothalamic lesions may cause:\n- Genital hypoplasia or atrophy\n- **Diabetes insipidus**\n- Obesity or wasting\n- Sleep disturbance\n- Irregular fever\n- **Adiposogenital dystrophy**.',
       ],
       table: {
         columns: ['Region', 'Function', 'Lesion'],
@@ -441,7 +441,7 @@ const lesson4: Draft = {
         { term: 'Diabetes insipidus', meaning: 'Loss of ADH causing large volumes of dilute urine.' },
       ],
       keyPoints: [
-        'Anterior lesion → hyperthermia; posterior lesion → hypothermia.',
+        '**Anterior** lesion → hyperthermia; **posterior** lesion → hypothermia.',
       ],
       notes: [{ kind: 'clarified', text: 'Slide 66 says the paraventricular nucleus makes ADH; slide 70 and Gray’s say both the supraoptic and paraventricular nuclei do (the supraoptic mainly). Questions use “supraoptic and paraventricular”.' }],
       sourceRefs: [...cns([65, 66, 67, 70]), ...GRAYS],
@@ -450,10 +450,10 @@ const lesson4: Draft = {
       title: 'The Pituitary Gland',
       kind: 'structure',
       paragraphs: [
-        'The pituitary (hypophysis cerebri) sits in the sella turcica of the sphenoid, bounded laterally by the cavernous sinuses, and is connected to the hypothalamus by the infundibulum.',
+        'The pituitary (**hypophysis cerebri**) sits in the sella turcica of the sphenoid, bounded laterally by the cavernous sinuses, and is connected to the hypothalamus by the infundibulum.',
         'The adenohypophysis (pars distalis or anterior lobe, pars tuberalis and pars intermedia) develops from Rathke’s pouch, an ectodermal outpouching of the primitive mouth. The neurohypophysis (pars nervosa or posterior lobe and infundibulum, continuous with the median eminence) develops from the diencephalon.',
-        'The pars distalis makes, stores and releases growth hormone, ACTH, LH, FSH, prolactin and TSH.',
-        'Two connections link it to the hypothalamus. (1) Neurons of the supraoptic and paraventricular nuclei send axons through the hypothalamo-hypophyseal tract to the pars nervosa, releasing ADH and oxytocin into the blood. (2) Hypothalamic neurons release peptide hormones into the median eminence, which travel through the hypophyseal portal system (long and short portal vessels) to the anterior lobe.',
+        'The **pars distalis** makes, stores and releases growth hormone, ACTH, LH, FSH, prolactin and TSH.',
+        'Two connections link it to the hypothalamus. (1) Neurons of the supraoptic and paraventricular nuclei send axons through the hypothalamo-hypophyseal tract to the **pars nervosa**, releasing ADH and oxytocin into the blood. (2) Hypothalamic neurons release peptide hormones into the median eminence, which travel through the **hypophyseal portal system** (long and short portal vessels) to the anterior lobe.',
       ],
       table: {
         columns: ['Part', 'Origin', 'Hormones'],
@@ -468,7 +468,7 @@ const lesson4: Draft = {
         { term: 'Hypothalamo-hypophyseal tract', meaning: 'Axons from supraoptic and paraventricular nuclei to the posterior pituitary.' },
       ],
       keyPoints: [
-        'Posterior pituitary is neural (releases ADH, oxytocin); anterior is glandular (portal control).',
+        'Posterior pituitary is neural (releases ADH, oxytocin); **anterior** is glandular (**portal** control).',
       ],
       sourceRefs: cns([68, 69, 70, 71]),
     },
@@ -514,9 +514,9 @@ const lesson5: Draft = {
       title: 'The Basal Nuclei',
       kind: 'structure',
       paragraphs: [
-        'The basal nuclei (basal ganglia) are masses of grey matter inside each cerebral hemisphere: the caudate nucleus, lentiform nucleus (putamen and globus pallidus), amygdala and claustrum. They control posture and voluntary movement of the opposite side of the body. The caudate and lentiform nuclei together form the corpus striatum.',
-        'The caudate nucleus is a C-shaped mass lateral to the thalamus, forming the lateral wall and floor of the lateral ventricle and separated from the lentiform nucleus by the anterior limb of the internal capsule. Its large head (connected to the putamen) lies in front of the interventricular foramen in the lateral wall of the lateral ventricle; its body forms part of the floor of the body of the ventricle; its long tail lies in the roof of the temporal horn and ends at the amygdaloid nucleus.',
-        'Functions in summary: caudate — plans movement; putamen — performs movement; globus pallidus — polishes movement; subthalamic nucleus — prevents excess movement; substantia nigra — promotes movement (dopamine).',
+        'The basal nuclei (basal ganglia) are masses of grey matter inside each cerebral hemisphere: the caudate nucleus, lentiform nucleus (putamen and globus pallidus), amygdala and claustrum. They control posture and voluntary movement of the *opposite* side of the body. The caudate and lentiform nuclei together form the corpus striatum.',
+        'The caudate nucleus is a C-shaped mass lateral to the thalamus, forming the lateral wall and floor of the lateral ventricle and separated from the lentiform nucleus by the anterior limb of the internal capsule. Its large head (connected to the putamen) lies in front of the interventricular foramen in the lateral wall of the lateral ventricle; its body forms part of the floor of the body of the ventricle; its long tail lies in the roof of the temporal horn and ends at the **amygdaloid nucleus**.',
+        'Functions in summary:\n- **Caudate** — plans movement.\n- **Putamen** — performs movement.\n- **Globus pallidus** — polishes movement.\n- **Subthalamic nucleus** — prevents excess movement.\n- **Substantia nigra** — promotes movement (dopamine).',
       ],
       table: {
         columns: ['Nucleus', 'Role (lecture summary)'],
@@ -533,7 +533,7 @@ const lesson5: Draft = {
         { term: 'Corpus striatum', meaning: 'Caudate + lentiform nuclei.' },
       ],
       keyPoints: [
-        'Basal nuclei affect movement on the opposite side.',
+        'Basal nuclei affect movement on the *opposite* side.',
       ],
       notes: [{ kind: 'textbook', text: 'Slide 75 asks “What is the corpus striatum?”; the answer (caudate + lentiform nuclei) is from Gray’s.' }],
       sourceRefs: [...cns([74, 75, 76, 79, 80, 81]), ...GRAYS],
@@ -543,9 +543,9 @@ const lesson5: Draft = {
       kind: 'structure',
       figure: 'neuroanatomy:brain-arteries',
       paragraphs: [
-        'The brain is supplied by the two internal carotid and two vertebral arteries, which run in the subarachnoid space and anastomose at the base of the brain as the circle of Willis.',
-        'Intracranial branches of the internal carotid artery: ophthalmic, (anterior) choroidal, anterior cerebral, middle cerebral and posterior communicating arteries.',
-        'Branches of the vertebral artery: meningeal, posterior spinal, anterior spinal, posterior inferior cerebellar and medullary arteries. The two vertebrals unite as the basilar artery, which gives pontine, labyrinthine, anterior inferior cerebellar and superior cerebellar arteries and ends as the posterior cerebral arteries.',
+        'The brain is supplied by the two **internal carotid** and two vertebral arteries, which run in the subarachnoid space and anastomose at the base of the brain as the circle of Willis.',
+        'Intracranial branches of the internal carotid artery:\n- **Ophthalmic**\n- **(Anterior) choroidal**\n- **Anterior cerebral**\n- **Middle cerebral**\n- **Posterior communicating** arteries.',
+        'Branches of the vertebral artery: meningeal, posterior spinal, anterior spinal, **posterior inferior cerebellar** and medullary arteries. The two vertebrals unite as the basilar artery, which gives pontine, labyrinthine, **anterior inferior cerebellar** and **superior cerebellar** arteries and ends as the posterior cerebral arteries.',
         'The circle of Willis lies in the interpeduncular fossa and is formed by the anterior communicating, anterior cerebral, internal carotid, posterior communicating, posterior cerebral and basilar arteries.',
       ],
       table: {
@@ -561,7 +561,7 @@ const lesson5: Draft = {
         { term: 'Basilar artery', meaning: 'Formed by the union of the two vertebral arteries.' },
       ],
       keyPoints: [
-        'PICA from the vertebral; AICA and superior cerebellar from the basilar.',
+        '**PICA** from the vertebral; **AICA** and superior cerebellar from the basilar.',
       ],
       notes: [{ kind: 'clarified', text: 'Slide 87 lists a “posterior cerebella artery” among basilar branches; the terminal branches of the basilar are the posterior cerebral arteries (as in slide 88 and Gray’s).' }],
       sourceRefs: [...cns([82, 83, 86, 87, 88, 89]), ...GRAYS],
@@ -570,16 +570,16 @@ const lesson5: Draft = {
       title: 'Cerebral Lesions of Vascular Origin',
       kind: 'clinical',
       paragraphs: [
-        'Neurons stop working after about 1 minute of total arrest of cerebral blood flow, and irreversible damage occurs within about 4 minutes. Normal flow is 50–60 ml per 100 g of brain per minute. Cerebral blood flow is not controlled by nerves but by CO₂, O₂ and H⁺.',
-        'Causes of altered flow: postural hypotension, shock, changes in blood viscosity (polycythaemia vera), carotid sinus syndrome, coronary heart disease and atheroma. Vascular blockage: embolism (thrombus or fat) and aneurysms. Intracranial haemorrhage may be extradural, subdural, subarachnoid or intracerebral.',
+        'Neurons stop working after about **1 minute** of total arrest of cerebral blood flow, and irreversible damage occurs within about **4 minutes**. Normal flow is **50–60 ml per 100 g** of brain per minute. Cerebral blood flow is *not* controlled by nerves but by **CO₂**, **O₂** and **H⁺**.',
+        'Causes of altered flow: postural hypotension, shock, changes in blood viscosity (**polycythaemia vera**), **carotid sinus syndrome**, coronary heart disease and atheroma. Vascular blockage: **embolism** (thrombus or fat) and aneurysms. Intracranial haemorrhage may be extradural, subdural, subarachnoid or intracerebral.',
       ],
       terms: [
         { term: 'Embolism', meaning: 'Blockage of a vessel by a travelling clot or fat globule.' },
         { term: 'Aneurysm', meaning: 'Abnormal dilatation of an artery wall.' },
       ],
       keyPoints: [
-        'Irreversible neuronal damage within ~4 minutes of no flow.',
-        'Cerebral flow is regulated chemically (CO₂, O₂, H⁺).',
+        'Irreversible neuronal damage within **~4 minutes** of no flow.',
+        'Cerebral flow is regulated **chemically** (CO₂, O₂, H⁺).',
       ],
       sourceRefs: cns([90, 91]),
     },
@@ -625,9 +625,9 @@ const lesson6: Draft = {
       kind: 'structure',
       paragraphs: [
         'The brain is covered by three connective tissue membranes that protect and support it: the dura mater (pachymeninx) and the leptomeninges — the arachnoid mater and pia mater.',
-        'The dura mater (“tough mother”) is thick, dense, inelastic and outermost. It has two closely united layers that split in places to enclose the venous sinuses.',
-        'The endosteal layer is the periosteum of the inner skull. It continues with the outer periosteum at the margins of all foramina and with the sutural ligaments, and is not continuous with the spinal dura.',
-        'The meningeal layer (dura proper) is a dense, strong fibrous membrane that continues through the foramen magnum as the spinal dura. It gives tubular sheaths to the cranial nerves, which fuse with their epineurium outside the skull, and forms four septa that divide the cranial cavity into freely communicating spaces and restrict movement of the brain during acceleration and deceleration.',
+        'The dura mater (“tough mother”) is thick, dense, inelastic and outermost. It has **two closely united layers** that split in places to enclose the **venous sinuses**.',
+        'The endosteal layer is the periosteum of the inner skull. It continues with the outer periosteum at the margins of all foramina and with the **sutural ligaments**, and is *not* continuous with the spinal dura.',
+        'The meningeal layer (dura proper) is a dense, strong fibrous membrane that continues through the foramen magnum as the spinal dura. It gives tubular sheaths to the cranial nerves, which fuse with their **epineurium** outside the skull, and forms **four septa** that divide the cranial cavity into freely communicating spaces and restrict movement of the brain during acceleration and deceleration.',
       ],
       terms: [
         { term: 'Leptomeninges', meaning: 'The arachnoid and pia mater together.' },
@@ -635,7 +635,7 @@ const lesson6: Draft = {
         { term: 'Meningeal layer', meaning: 'Inner dural layer, continuous with the spinal dura, forming the dural folds.' },
       ],
       keyPoints: [
-        'Only the meningeal layer continues into the spinal canal.',
+        '*Only* the meningeal layer continues into the spinal canal.',
       ],
       sourceRefs: men([12, 14, 15, 17, 19]),
     },
@@ -643,10 +643,10 @@ const lesson6: Draft = {
       title: 'The Dural Folds',
       kind: 'structure',
       paragraphs: [
-        'The falx cerebri is sickle-shaped and lies in the longitudinal fissure between the cerebral hemispheres. It is narrow in front, attached to the internal frontal crest and crista galli, and broad behind, attached to the tentorium. Its upper convex border holds the superior sagittal sinus, its lower concave border the inferior sagittal sinus, and its junction with the tentorium the straight sinus.',
-        'The tentorium cerebelli is a tent-shaped fold forming the roof of the posterior cranial fossa. It supports the occipital lobes and separates them from the cerebellum below. In front it has a gap, the tentorial notch, for the midbrain. Its free anterior border attaches to the anterior clinoid processes; its attached border to the posterior clinoid processes and encloses the superior petrosal and transverse sinuses. Its upper surface carries the straight sinus. (“Supratentorial” and “infratentorial” describe structures above and below it.)',
-        'The falx cerebelli is a small sickle-shaped fold below the tentorium between the cerebellar hemispheres, attached to the internal occipital crest; its fixed posterior margin contains the occipital sinus.',
-        'The diaphragma sellae is a small circular horizontal fold forming the roof of the hypophyseal fossa (sella turcica), with a central opening for the pituitary stalk.',
+        'The falx cerebri is sickle-shaped and lies in the longitudinal fissure between the cerebral hemispheres. It is narrow in front, attached to the **internal frontal crest** and crista galli, and broad behind, attached to the tentorium. Its upper convex border holds the superior sagittal sinus, its lower concave border the inferior sagittal sinus, and its junction with the tentorium the straight sinus.',
+        'The tentorium cerebelli is a tent-shaped fold forming the roof of the posterior cranial fossa. It supports the occipital lobes and separates them from the cerebellum below. In front it has a gap, the tentorial notch, for the midbrain. Its free anterior border attaches to the anterior clinoid processes; its attached border to the posterior clinoid processes and encloses the **superior petrosal** and **transverse sinuses**. Its upper surface carries the straight sinus. (“Supratentorial” and “infratentorial” describe structures above and below it.)',
+        'The falx cerebelli is a small sickle-shaped fold below the tentorium between the cerebellar hemispheres, attached to the **internal occipital crest**; its fixed posterior margin contains the occipital sinus.',
+        'The diaphragma sellae is a small circular horizontal fold forming the roof of the **hypophyseal fossa** (sella turcica), with a central opening for the pituitary stalk.',
       ],
       table: {
         columns: ['Fold', 'Position', 'Sinuses'],
@@ -664,7 +664,7 @@ const lesson6: Draft = {
         { term: 'Diaphragma sellae', meaning: 'Dural roof of the pituitary fossa.' },
       ],
       keyPoints: [
-        'Straight sinus lies where the falx cerebri meets the tentorium.',
+        'Straight sinus lies where the falx cerebri meets the **tentorium**.',
       ],
       notes: [{ kind: 'clarified', text: 'Slide 28 places the falx cerebelli “between the two hemispheres of the cerebrum”; it lies between the cerebellar hemispheres (Gray’s), as the rest of that slide shows.' }],
       sourceRefs: [...men([17, 20, 25, 26, 28, 29]), ...GRAYS],
@@ -673,7 +673,7 @@ const lesson6: Draft = {
       title: 'Nerve and Arterial Supply of the Dura',
       kind: 'structure',
       paragraphs: [
-        'Nerves: the anterior cranial fossa dura by the ophthalmic nerve; the middle fossa by the maxillary and mandibular nerves; the posterior fossa by the vagus, hypoglossal and C1–C3 spinal nerves. So the dura is supplied by branches of the trigeminal, vagus and cervical nerves — sensory to the dura and autonomic to its vessels.',
+        'Nerves:\n- The anterior cranial fossa dura by the **ophthalmic nerve**.\n- The **middle fossa** by the maxillary and **mandibular nerves**.\n- The **posterior fossa** by the vagus, **hypoglossal** and **C1–C3** spinal nerves.\nSo the dura is supplied by branches of the trigeminal, vagus and cervical nerves — **sensory** to the dura and **autonomic** to its vessels.',
         'Arteries: the outer layer is richly vascular, while the inner fibrous layer needs little blood. Meningeal branches come from the internal carotid, maxillary, ascending pharyngeal, occipital and vertebral arteries; the most important is the middle meningeal artery.',
       ],
       table: {
@@ -732,10 +732,10 @@ const lesson7: Draft = {
       title: 'The Major Sinuses',
       kind: 'pathway',
       paragraphs: [
-        'The dural venous sinuses receive blood from the cerebral veins and CSF from the subarachnoid space through the arachnoid villi, and drain into the internal jugular vein. They have no valves and no muscle, have thick walls lined by endothelium, and connect with the diploic and scalp veins through emissary veins.',
-        'The superior sagittal sinus runs in the upper fixed border of the falx cerebri from the foramen caecum to the internal occipital protuberance, where it usually turns (to the right) into the transverse sinus; the dilatation here is the confluence of sinuses. It receives the superior cerebral veins.',
-        'The inferior sagittal sinus runs in the lower free border of the falx, receiving veins from the medial hemisphere, and joins the great cerebral vein at the tentorium to form the straight sinus. The straight sinus lies at the junction of the falx and tentorium and usually continues as the left transverse sinus.',
-        'The paired transverse sinuses begin at the internal occipital protuberance and run in the attached margin of the tentorium, receiving the superior petrosal sinuses, inferior cerebral and cerebellar veins and diploic veins, and drain into the sigmoid sinuses. Each sigmoid sinus grooves the mastoid part of the temporal bone behind the mastoid antrum and passes through the jugular foramen to become the internal jugular vein. The occipital sinus runs in the attached margin of the falx cerebelli from near the foramen magnum (communicating with the vertebral veins) to the confluence.',
+        'The dural venous sinuses receive blood from the **cerebral veins** and **CSF** from the subarachnoid space through the arachnoid villi, and drain into the internal jugular vein. They have *no* valves and *no* muscle, have thick walls lined by endothelium, and connect with the diploic and scalp veins through emissary veins.',
+        'The superior sagittal sinus runs in the upper fixed border of the falx cerebri from the **foramen caecum** to the internal occipital protuberance, where it usually turns (to the right) into the transverse sinus; the dilatation here is the **confluence of sinuses**. It receives the superior cerebral veins.',
+        'The inferior sagittal sinus runs in the lower free border of the falx, receiving veins from the medial hemisphere, and joins the great cerebral vein at the tentorium to form the straight sinus. The straight sinus lies at the junction of the falx and tentorium and usually continues as the **left transverse sinus**.',
+        'The paired **transverse sinuses** begin at the internal occipital protuberance and run in the attached margin of the tentorium, receiving the superior petrosal sinuses, inferior cerebral and cerebellar veins and diploic veins, and drain into the **sigmoid sinuses**. Each sigmoid sinus grooves the mastoid part of the temporal bone behind the **mastoid antrum** and passes through the jugular foramen to become the internal jugular vein. The occipital sinus runs in the attached margin of the falx cerebelli from near the foramen magnum (communicating with the vertebral veins) to the confluence.',
       ],
       steps: [
         { label: 'Superior sagittal sinus', detail: 'Upper border of the falx cerebri → confluence → (usually right) transverse sinus.' },
@@ -750,8 +750,8 @@ const lesson7: Draft = {
         { term: 'Emissary veins', meaning: 'Valveless veins linking sinuses to scalp veins.' },
       ],
       keyPoints: [
-        'Sinuses are valveless and muscleless; they drain to the internal jugular vein.',
-        'Mastoid infection can reach the sigmoid sinus.',
+        'Sinuses are **valveless** and **muscleless**; they drain to the internal jugular vein.',
+        '**Mastoid infection** can reach the sigmoid sinus.',
       ],
       sourceRefs: men([35, 36, 38, 40, 42, 44, 45]),
     },
@@ -759,11 +759,11 @@ const lesson7: Draft = {
       title: 'The Cavernous Sinus',
       kind: 'structure',
       paragraphs: [
-        'The cavernous sinuses lie on each side of the body of the sphenoid, about 2 cm long and 1 cm wide. Relations: above — optic tract and internal carotid artery; below — foramen lacerum and the junction of the body and greater wing of the sphenoid; in front — superior orbital fissure and orbital apex; behind — apex of the petrous temporal; medially — pituitary and sphenoidal air sinus; laterally — temporal lobe.',
-        'In the lateral wall, from above down: the oculomotor nerve, trochlear nerve, ophthalmic nerve, maxillary nerve and the trigeminal ganglion. Passing through the sinus: the internal carotid artery with its venous and sympathetic plexuses, and the abducent nerve.',
-        'Tributaries: from the orbit — the superior and inferior ophthalmic veins and central vein of the retina; from the brain — the superficial middle cerebral and inferior cerebral veins; from the meninges — the sphenoparietal sinus and sometimes the middle meningeal vein.',
+        'The cavernous sinuses lie on each side of the body of the sphenoid, about **2 cm** long and **1 cm** wide. Relations:\n- **Above** — optic tract and internal carotid artery.\n- **Below** — foramen lacerum and the junction of the body and greater wing of the sphenoid.\n- **In front** — superior orbital fissure and orbital apex.\n- **Behind** — apex of the petrous temporal.\n- **Medially** — pituitary and sphenoidal air sinus.\n- **Laterally** — temporal lobe.',
+        'In the **lateral wall**, from above down: the **oculomotor nerve**, **trochlear nerve**, **ophthalmic nerve**, **maxillary nerve** and the **trigeminal ganglion**. Passing **through the sinus**: the internal carotid artery with its venous and sympathetic plexuses, and the **abducent nerve**.',
+        'Tributaries:\n- From the **orbit** — the superior and inferior ophthalmic veins and central vein of the retina.\n- From the **brain** — the superficial middle cerebral and inferior cerebral veins.\n- From the **meninges** — the sphenoparietal sinus and sometimes the middle meningeal vein.',
         'Drainage: to the transverse sinus via the superior petrosal sinus; to the internal jugular vein via the inferior petrosal sinus; and to the pterygoid venous plexus via emissary veins. The two cavernous sinuses communicate through the anterior and posterior intercavernous sinuses. Pulsations of the internal carotid and gravity help expel blood. The superior petrosal sinus drains to the transverse sinus and the inferior petrosal sinus to the internal jugular vein.',
-        'Because so many nerves run in or through it, a cavernous sinus lesion (e.g. thrombosis or an internal carotid aneurysm) causes multiple deficits: the abducent nerve, lying free in the sinus, is often affected first (medial squint), together with III, IV, V1 and V2 in the wall.',
+        'Because so many nerves run in or through it, a cavernous sinus lesion (e.g. **thrombosis** or an **internal carotid aneurysm**) causes multiple deficits: the abducent nerve, lying free in the sinus, is often affected first (**medial squint**), together with III, IV, V1 and V2 in the wall.',
       ],
       table: {
         columns: ['Position', 'Structures'],
@@ -777,7 +777,7 @@ const lesson7: Draft = {
         { term: 'Intercavernous sinuses', meaning: 'Channels joining the two cavernous sinuses.' },
       ],
       keyPoints: [
-        'CN VI runs through the sinus beside the ICA → first nerve hit by an ICA aneurysm.',
+        '**CN VI** runs through the sinus beside the **ICA** → first nerve hit by an ICA aneurysm.',
       ],
       notes: [{ kind: 'lecturer', text: 'The GRAT case on slide 10 (cavernous ICA aneurysm with medial squint, constricted pupil and cheek numbness) tests exactly these relations.' }],
       sourceRefs: men([10, 46, 47, 48, 51, 52]),
@@ -824,8 +824,8 @@ const lesson8: Draft = {
       title: 'Arachnoid and Pia Mater',
       kind: 'structure',
       paragraphs: [
-        'The arachnoid mater (“spider-like”) is a delicate, non-vascular membrane between the dura and pia, covered on both surfaces by flattened mesothelial cells. Arachnoid villi project into the venous sinuses, especially the superior sagittal sinus; aggregations of them are arachnoid granulations. They are where CSF passes one way from the subarachnoid space into the venous blood.',
-        'The pia mater (“tender mother”) is a delicate, vascular layer closely covering the brain down into the deepest sulci. It adheres to the end-feet of astrocytes (the pial–glial membrane), extends over the cranial nerves to fuse with their epineurium, and accompanies arteries entering the brain (the perivascular, or Virchow–Robin, space). It forms the tela choroidea in the roofs of the third and fourth ventricles, which with ependyma forms the choroid plexus in all the ventricles.',
+        'The arachnoid mater (“spider-like”) is a delicate, **non-vascular** membrane between the dura and pia, covered on both surfaces by flattened **mesothelial cells**. Arachnoid villi project into the venous sinuses, especially the superior sagittal sinus; aggregations of them are arachnoid granulations. They are where CSF passes *one way* from the subarachnoid space into the venous blood.',
+        'The pia mater (“tender mother”) is a delicate, **vascular** layer closely covering the brain down into the deepest sulci. It adheres to the end-feet of astrocytes (the **pial–glial membrane**), extends over the cranial nerves to fuse with their epineurium, and accompanies arteries entering the brain (the **perivascular**, or **Virchow–Robin**, space). It forms the tela choroidea in the roofs of the third and fourth ventricles, which with ependyma forms the choroid plexus in all the ventricles.',
       ],
       terms: [
         { term: 'Arachnoid granulations', meaning: 'Clusters of arachnoid villi where CSF drains into the venous sinuses.' },
@@ -841,9 +841,9 @@ const lesson8: Draft = {
       title: 'Meningeal Spaces and Cisterns',
       kind: 'structure',
       paragraphs: [
-        'The cranial epidural space is a potential space between the dura and the skull, containing the meningeal arteries and veins. The subdural space is a potential space between the dura and arachnoid, crossed by the cerebral (bridging) veins to the superior sagittal sinus — tearing them causes a subdural haematoma.',
-        'The subarachnoid space, between the arachnoid and pia, contains CSF and surrounds the brain and spinal cord; in adults it extends below the conus medullaris to S2 as the lumbar cistern. The cerebral arteries and veins cross it, so their rupture causes subarachnoid haemorrhage.',
-        'Subarachnoid cisterns are local dilatations of the space named after the structures they overlie. The cerebellopontine angle cistern receives CSF from the fourth ventricle through the lateral foramina (of Luschka) and contains CN VII and VIII. The cerebellomedullary cistern (cisterna magna), between the cerebellum and the back of the medulla, receives CSF through the median foramen (of Magendie) and can be tapped (suboccipital puncture). The pontine cistern, between the clivus and the front of the pons and medulla, contains the basilar artery with its pontine and labyrinthine branches and CN V–XII. The interpeduncular cistern, between the dorsum sellae and the cerebral peduncles, contains the end of the basilar artery (posterior circle of Willis), the pituitary stalk and CN III and IV. The ambient cistern links the superior and interpeduncular cisterns and contains CN IV; the superior (quadrigeminal) cistern overlies the midbrain tectum between the splenium of the corpus callosum and the cerebellum.',
+        'The cranial **epidural space** is a potential space between the dura and the skull, containing the meningeal arteries and veins. The subdural space is a potential space between the dura and arachnoid, crossed by the cerebral (**bridging**) veins to the superior sagittal sinus — tearing them causes a subdural haematoma.',
+        'The subarachnoid space, between the arachnoid and pia, contains CSF and surrounds the brain and spinal cord; in adults it extends below the **conus medullaris** to **S2** as the lumbar cistern. The cerebral arteries and veins cross it, so their rupture causes subarachnoid haemorrhage.',
+        'Subarachnoid cisterns are local dilatations of the space named after the structures they overlie:\n- The cerebellopontine angle cistern receives CSF from the fourth ventricle through the **lateral foramina (of Luschka)** and contains CN VII and VIII.\n- The **cerebellomedullary cistern (cisterna magna)**, between the cerebellum and the back of the medulla, receives CSF through the **median foramen (of Magendie)** and can be tapped (suboccipital puncture).\n- The pontine cistern, between the clivus and the front of the pons and medulla, contains the basilar artery with its pontine and labyrinthine branches and CN V–XII.\n- The interpeduncular cistern, between the dorsum sellae and the cerebral peduncles, contains the end of the basilar artery (posterior circle of Willis), the pituitary stalk and CN III and IV.\n- The ambient cistern links the superior and interpeduncular cisterns and contains CN IV.\n- The superior (quadrigeminal) cistern overlies the midbrain tectum between the splenium of the corpus callosum and the cerebellum.',
       ],
       table: {
         columns: ['Cistern', 'Key contents / feature'],
@@ -870,7 +870,7 @@ const lesson8: Draft = {
       title: 'Intracranial Haemorrhage and Meningitis',
       kind: 'clinical',
       paragraphs: [
-        'An epidural (extradural) haematoma follows trauma or skull fracture that tears a meningeal artery (classically the middle meningeal). Blood fills the potential epidural space, compresses the brain locally and can push brain across the free edge of the tentorium (transtentorial herniation) or under the falx (subfalcine herniation), changing consciousness, breathing, blood pressure, movement and the pupils.',
+        'An epidural (extradural) haematoma follows trauma or skull fracture that tears a meningeal artery (classically the **middle meningeal**). Blood fills the potential epidural space, compresses the brain locally and can push brain across the free edge of the tentorium (transtentorial herniation) or under the falx (subfalcine herniation), changing consciousness, breathing, blood pressure, movement and the pupils.',
         'A subdural haematoma follows severe head trauma that tears bridging veins crossing to the dural sinuses, especially the superior sagittal sinus. Proteins in the clot draw in fluid, so it can enlarge, and there may be bleeding into the brain itself (intracerebral haematoma).',
         'Meningitis is inflammation of the leptomeninges (arachnoid and pia): a child with sudden severe headache, fever, vomiting and a stiff, painful neck most likely has inflamed leptomeninges.',
       ],
@@ -888,7 +888,7 @@ const lesson8: Draft = {
         { term: 'Transtentorial herniation', meaning: 'Brain pushed across the free edge of the tentorium.' },
       ],
       keyPoints: [
-        'Epidural = arterial; subdural = venous (bridging veins).',
+        '**Epidural** = arterial; **subdural** = venous (bridging veins).',
         'Meningitis involves the leptomeninges.',
       ],
       sourceRefs: men([11, 56, 57, 67, 70]),

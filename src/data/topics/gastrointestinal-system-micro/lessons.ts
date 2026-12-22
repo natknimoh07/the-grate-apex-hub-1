@@ -24,8 +24,8 @@ const lesson1: Draft = {
       title: 'The digestive system',
       kind: 'overview',
       paragraphs: [
-        'The digestive system is the alimentary canal — mouth, pharynx, oesophagus, stomach, small intestine and large intestine — with its accessory organs: tongue, teeth, salivary glands, pancreas, liver and gallbladder (slide 3).',
-        'It moves water and food along the canal, secretes enzymes and hormones, digests and absorbs nutrients, and eliminates what cannot be digested. The alimentary mucosa is the surface through which substances enter the body; its jobs are secretion, absorption, acting as a barrier, and immune protection (slide 4).',
+        'The digestive system is the **alimentary canal** — mouth, pharynx, oesophagus, stomach, small intestine and large intestine — with its **accessory organs**: tongue, teeth, salivary glands, pancreas, liver and gallbladder (slide 3).',
+        'It moves water and food along the canal, secretes enzymes and hormones, digests and absorbs nutrients, and eliminates what cannot be digested. The **alimentary mucosa** is the surface through which substances enter the body; its jobs are:\n- **Secretion**\n- **Absorption**\n- Acting as a **barrier**\n- **Immune protection** (slide 4).',
       ],
       sourceRefs: gm([3, 4]),
     },
@@ -33,9 +33,9 @@ const lesson1: Draft = {
       title: 'The oral cavity',
       kind: 'structure',
       paragraphs: [
-        'The oral cavity contains the tongue, teeth and their supporting structures, and receives the major salivary glands (parotid, submandibular, sublingual) and the minor ones (buccal, labial, lingual, palatine) (slides 5, 6). Tonsils — palatine, tubal, pharyngeal and lingual — guard its back (slide 7).',
-        'It has two parts. The vestibule lies between the teeth and gums and the lips and cheeks; the oral cavity proper lies inside the teeth. They communicate only at the retromolar region. The mouth matters for chewing, tasting, speech and facial expression (slide 8).',
-        'The cavity proper is bounded in front and at the sides by the teeth and gums, above by the palate, and below by the tongue and the mucosa supported by the geniohyoid and mylohyoid muscles. Behind, it opens into the oropharynx through the oropharyngeal isthmus (fauces) (slide 9). Its main structures are the lips, teeth, tongue, oral mucosa and salivary glands (slide 10).',
+        'The oral cavity contains the tongue, teeth and their supporting structures, and receives the major salivary glands (**parotid**, **submandibular**, **sublingual**) and the minor ones (buccal, labial, lingual, palatine) (slides 5, 6). Tonsils — palatine, tubal, pharyngeal and lingual — guard its back (slide 7).',
+        'It has two parts:\n- The **vestibule** lies between the teeth and gums and the lips and cheeks.\n- The **oral cavity proper** lies inside the teeth.\nThey communicate only at the **retromolar region**. The mouth matters for chewing, tasting, speech and facial expression (slide 8).',
+        'The cavity proper is bounded in front and at the sides by the teeth and gums, above by the palate, and below by the tongue and the mucosa supported by the geniohyoid and mylohyoid muscles. Behind, it opens into the oropharynx through the **oropharyngeal isthmus** (fauces) (slide 9). Its main structures are the lips, teeth, tongue, oral mucosa and salivary glands (slide 10).',
       ],
       terms: [
         { term: 'Vestibule', meaning: 'The space between the teeth and gums and the lips and cheeks.' },
@@ -46,7 +46,7 @@ const lesson1: Draft = {
     {
       title: 'Oral mucosa',
       kind: 'classification',
-      paragraphs: ['The oral cavity is lined by a mucous membrane of stratified squamous epithelium (keratinised or not), a lamina propria and, in places, a submucosa (slide 15). There are three types (slides 16, 17):'],
+      paragraphs: ['The oral cavity is lined by a mucous membrane of **stratified squamous epithelium** (keratinised or not), a **lamina propria** and, in places, a **submucosa** (slide 15). There are **three types** (slides 16, 17):'],
       table: {
         columns: ['Type', 'Epithelium and features', 'Where'],
         rows: [
@@ -56,8 +56,8 @@ const lesson1: Draft = {
         ],
       },
       keyPoints: [
-        'Fordyce spots (granules) are sebaceous glands with no hair follicle, sometimes found in the submucosa beside the corner of the mouth and in the cheeks opposite the molars (slide 19).',
-        'Orthokeratinised: flat surface squames that stain bright pink with eosin and have no nuclei. Parakeratinised: the surface stains for keratin but keeps shrunken (pyknotic) nuclei, cytoplasm less eosinophilic, keratohyalin granules fewer; most common in the gingiva. Parakeratinisation of the skin can go with diseases such as psoriasis (slides 20, 23, 24).',
+        '**Fordyce spots** (granules) are **sebaceous glands** with *no* hair follicle, sometimes found in the submucosa beside the corner of the mouth and in the cheeks opposite the molars (slide 19).',
+        '**Orthokeratinised**: flat surface squames that stain bright pink with eosin and have *no* nuclei. **Parakeratinised**: the surface stains for keratin but keeps shrunken (**pyknotic**) nuclei, cytoplasm less eosinophilic, keratohyalin granules fewer; most common in the **gingiva**. Parakeratinisation of the skin can go with diseases such as psoriasis (slides 20, 23, 24).',
       ],
       terms: [
         { term: 'Parakeratinised', meaning: 'Keratinised epithelium whose surface cells keep their shrunken nuclei.' },
@@ -69,7 +69,7 @@ const lesson1: Draft = {
       title: 'The lip',
       kind: 'structure',
       paragraphs: [
-        'The upper and lower lips surround the mouth opening and have a muscular core of orbicularis oris (skeletal muscle), giving the mobility needed for eating, speech and other communication. The upper lip is separated from the cheek by the nasolabial groove and the lower lip from the chin by the labiomental groove. The lips meet at the labial commissures; the philtrum is the groove between the nose and the upper lip’s vermilion border; labial frenula are bands of tissue in the vestibule (slides 11–13, 26).',
+        'The upper and lower lips surround the mouth opening and have a muscular core of **orbicularis oris** (skeletal muscle), giving the mobility needed for eating, speech and other communication.\n- The upper lip is separated from the cheek by the **nasolabial groove** and the lower lip from the chin by the **labiomental groove**.\n- The lips meet at the **labial commissures**.\n- The **philtrum** is the groove between the nose and the upper lip’s vermilion border.\n- **Labial frenula** are bands of tissue in the vestibule (slides 11–13, 26).',
       ],
       table: {
         columns: ['Surface', 'Features (slides 28–30)'],
@@ -79,7 +79,7 @@ const lesson1: Draft = {
           ['Outer surface', 'Thin skin (epidermis and dermis) with sweat glands and many hair follicles with sebaceous glands'],
         ],
       },
-      keyPoints: ['Epithelial pegs project into the connective tissue in both skin and mucosa; the core is skeletal muscle mixed with fibroelastic connective tissue, and the mucocutaneous junction separates inner and outer lip (slides 30–32).'],
+      keyPoints: ['**Epithelial pegs** project into the connective tissue in both skin and mucosa; the core is skeletal muscle mixed with fibroelastic connective tissue, and the **mucocutaneous junction** separates inner and outer lip (slides 30–32).'],
       terms: [{ term: 'Vermilion zone', meaning: 'The red part of the lip between skin and oral mucosa.' }],
       sourceRefs: gm([11, 12, 13, 26, 27, 28, 29, 30, 31]),
     },
@@ -108,8 +108,8 @@ const lesson2: Draft = {
       title: 'The tongue',
       kind: 'structure',
       paragraphs: [
-        'The tongue is a muscular organ projecting into the mouth from its floor, built of extrinsic and intrinsic lingual muscles. Its skeletal muscle is mixed with glands (a musculoglandular look), and the fibres run in three planes at right angles, which gives the tongue great flexibility and precision (slide 36).',
-        'The dorsum has an anterior two-thirds and a posterior third separated by the V-shaped sulcus terminalis. At its apex is the foramen caecum, the remnant of the place where the floor of the embryonic pharynx pushed out to form the thyroid gland (slide 37). In front of the sulcus the dorsum is covered by lingual papillae, which with their taste buds make up the specialised mucosa (slide 38).',
+        'The tongue is a muscular organ projecting into the mouth from its floor, built of **extrinsic** and **intrinsic lingual muscles**. Its skeletal muscle is mixed with glands (a **musculoglandular** look), and the fibres run in **three planes** at right angles, which gives the tongue great flexibility and precision (slide 36).',
+        'The dorsum has:\n- An **anterior two-thirds** and a **posterior third** separated by the V-shaped **sulcus terminalis**.\n- At its apex is the **foramen caecum**, the remnant of the place where the floor of the embryonic pharynx pushed out to form the thyroid gland (slide 37).\n- In front of the sulcus the dorsum is covered by **lingual papillae**, which with their taste buds make up the **specialised mucosa** (slide 38).',
       ],
       terms: [
         { term: 'Sulcus terminalis', meaning: 'The V-shaped groove dividing the anterior two-thirds from the posterior third of the tongue.' },
@@ -129,7 +129,7 @@ const lesson2: Draft = {
           ['Foliate', 'Shallow longitudinal furrows on the lateral edge of the anterior two-thirds', 'Their taste buds degenerate soon after the second year'],
         ],
       },
-      paragraphs: ['The lecture sets an assignment: for each papilla give its location, shape, function and where its taste buds lie (slide 68).'],
+      paragraphs: ['The lecture sets an assignment: for each papilla give its:\n- **Location**\n- **Shape**\n- **Function**\n- Where its **taste buds** lie (slide 68).'],
       terms: [{ term: 'Von Ebner’s glands', meaning: 'Serous lingual glands that flush the moats of circumvallate papillae.' }],
       sourceRefs: gm([38, 44, 46, 48, 53, 68]),
     },
@@ -137,7 +137,7 @@ const lesson2: Draft = {
       title: 'Taste buds',
       kind: 'structure',
       paragraphs: [
-        'Taste buds are found on fungiform, foliate and circumvallate papillae. They are oval, pale-staining bodies that span the full thickness of the epithelium and open at the surface through a small taste pore (slide 56).',
+        'Taste buds are found on **fungiform**, **foliate** and **circumvallate** papillae. They are oval, pale-staining bodies that span the full thickness of the epithelium and open at the surface through a small **taste pore** (slide 56).',
       ],
       table: {
         columns: ['Cell', 'Features (slides 59–61)'],
@@ -153,7 +153,7 @@ const lesson2: Draft = {
     {
       title: 'How the five tastes are detected',
       kind: 'mechanism',
-      paragraphs: ['Taste cells respond to five basic tastes: sweet, salty, bitter, sour and umami. Salty and sour work through ion channels; bitter, sweet and umami through G protein–coupled receptors coded by the T1R and T2R genes (slide 63).'],
+      paragraphs: ['Taste cells respond to five basic tastes: **sweet**, **salty**, **bitter**, **sour** and **umami**. Salty and sour work through **ion channels**; bitter, sweet and umami through **G protein–coupled receptors** coded by the **T1R** and **T2R** genes (slide 63).'],
       table: {
         columns: ['Taste', 'Mechanism (slides 64–67)'],
         rows: [
@@ -193,7 +193,7 @@ const lesson3: Draft = {
       title: 'The tooth',
       kind: 'structure',
       paragraphs: [
-        'Teeth sit in the maxilla and mandible. Each has a crown above the gum, a root buried in the alveolus, and a neck where they meet. A core of specialised connective tissue, the pulp, is covered by three calcified tissues: dentin (the most abundant), enamel and cementum (slide 70).',
+        'Teeth sit in the maxilla and mandible. Each has a **crown** above the gum, a **root** buried in the alveolus, and a neck where they meet. A core of specialised connective tissue, the **pulp**, is covered by three calcified tissues:\n- **Dentin** (the most abundant)\n- **Enamel**\n- **Cementum** (slide 70).',
       ],
       table: {
         columns: ['Tissue', 'Made by', 'Features (slides 71–78)'],
@@ -205,9 +205,9 @@ const lesson3: Draft = {
         ],
       },
       keyPoints: [
-        'Acid from bacteria can decalcify enamel, the start of dental caries; fluoride in water, toothpaste and mouthwash reduces caries. The enamel organ comes from the ectoderm of the mouth, starting as a horseshoe-shaped band of proliferating epithelium (slide 73).',
-        'Visible enamel above the gum is the clinical crown; the whole enamel-covered part is the anatomical crown (slide 71).',
-        'The way a tooth is held in its socket allows slight natural movement, which is the basis of orthodontics to straighten teeth and correct malocclusion (slide 79).',
+        'Acid from bacteria can decalcify enamel, the start of **dental caries**; **fluoride** in water, toothpaste and mouthwash reduces caries. The **enamel organ** comes from the **ectoderm** of the mouth, starting as a horseshoe-shaped band of proliferating epithelium (slide 73).',
+        'Visible enamel above the gum is the **clinical crown**; the whole enamel-covered part is the **anatomical crown** (slide 71).',
+        'The way a tooth is held in its socket allows slight natural movement, which is the basis of **orthodontics** to straighten teeth and correct **malocclusion** (slide 79).',
       ],
       notes: [{ kind: 'check', text: 'Slide 76 gives cementum as 45–50% mineral; slide 77 says 65%. Ross & Pawlina give 45–50%.' }],
       terms: [
@@ -221,8 +221,8 @@ const lesson3: Draft = {
       title: 'How a salivary gland is built',
       kind: 'structure',
       paragraphs: [
-        'Many small intrinsic glands moisten the mouth; the large extrinsic glands — parotid, submandibular and sublingual — pour saliva through ducts in large amounts, intermittently, under nervous stimulation set off by thermal, mechanical, chemical or smell stimuli (slides 81–83).',
-        'Serous cells make a watery secretion with proteins, electrolytes, salivary amylase and lysozyme. Mucous cells make mucin, which becomes mucus when hydrated. In H&E sections mucous acini often have a cap of serous cells, the serous demilunes, now thought to be an artefact of traditional fixation (slide 84). The slide asks you to look up xerostomia (dry mouth).',
+        'Many small intrinsic glands moisten the mouth; the large extrinsic glands — **parotid**, **submandibular** and **sublingual** — pour saliva through ducts in large amounts, intermittently, under nervous stimulation set off by thermal, mechanical, chemical or smell stimuli (slides 81–83).',
+        '**Serous cells** make a watery secretion with proteins, electrolytes, salivary amylase and lysozyme. **Mucous cells** make mucin, which becomes mucus when hydrated. In H&E sections mucous acini often have a cap of serous cells, the **serous demilunes**, now thought to be an *artefact* of traditional fixation (slide 84). The slide asks you to look up **xerostomia** (dry mouth).',
       ],
       table: {
         columns: ['Duct', 'Features (slides 86, 87)'],
@@ -233,10 +233,10 @@ const lesson3: Draft = {
         ],
       },
       keyPoints: [
-        'The acinus with its intercalated and striated ducts is the salivon, the functional unit (slide 87).',
-        'Myoepithelial cells lie between the basement membrane and the acinar and intercalated duct cells and contract to squeeze out the secretion (slide 88).',
-        'Serous glands have well-developed intercalated and striated ducts that modify the secretion; mucous glands, whose secretion is not modified, have poor intercalated ducts and no striated ducts (slides 86, 114).',
-        'Minor salivary glands lie in the oral submucosa and open directly by short ducts; they are named by site: buccal, labial, lingual, palatine (slide 115).',
+        'The acinus with its intercalated and striated ducts is the **salivon**, the functional unit (slide 87).',
+        '**Myoepithelial cells** lie between the basement membrane and the acinar and intercalated duct cells and contract to squeeze out the secretion (slide 88).',
+        '**Serous glands** have well-developed intercalated and striated ducts that modify the secretion; **mucous glands**, whose secretion is *not* modified, have poor intercalated ducts and *no* striated ducts (slides 86, 114).',
+        '**Minor salivary glands** lie in the oral submucosa and open directly by short ducts; they are named by site: buccal, labial, lingual, palatine (slide 115).',
       ],
       terms: [
         { term: 'Serous demilune', meaning: 'A cap of serous cells on a mucous acinus in routine sections.' },
@@ -257,16 +257,16 @@ const lesson3: Draft = {
         ],
       },
       paragraphs: [
-        'All three are paired, compound tubuloalveolar glands with a fibrous capsule. In the parotid, septa from the capsule divide it into lobules and carry blood vessels, fat cells and interlobular ducts (slides 90, 92, 98, 105, 106).',
+        'All three are paired, **compound tubuloalveolar glands** with a **fibrous capsule**. In the parotid, septa from the capsule divide it into lobules and carry blood vessels, fat cells and **interlobular ducts** (slides 90, 92, 98, 105, 106).',
       ],
-      keyPoints: ['Pleomorphic adenoma is a benign salivary tumour: 85% in the parotid, 5% in the submandibular and 10% in the minor glands (slide 91).'],
+      keyPoints: ['**Pleomorphic adenoma** is a benign salivary tumour: **85%** in the parotid, **5%** in the submandibular and **10%** in the minor glands (slide 91).'],
       sourceRefs: gm([89, 90, 91, 92, 96, 97, 98, 102, 104, 105, 106]),
     },
     {
       title: 'The tonsillar ring',
       kind: 'structure',
       paragraphs: [
-        'Tonsils are clusters of lymphatic nodules around the back openings of the mouth and nose. Six of them form Waldeyer’s ring of immune protection at the shared entrance to the digestive and respiratory tracts (slides 116–119).',
+        'Tonsils are clusters of lymphatic nodules around the back openings of the mouth and nose. **Six** of them form **Waldeyer’s ring** of immune protection at the shared entrance to the digestive and respiratory tracts (slides 116–119).',
       ],
       table: {
         columns: ['Tonsil', 'Where (slides 120–123)'],
@@ -304,7 +304,7 @@ const lesson4: Draft = {
     {
       title: 'The four coats',
       kind: 'structure',
-      paragraphs: ['After the mouth, the tube is the oesophagus, stomach, small intestine and large intestine, all built on the same plan of four coats (slides 127, 129):'],
+      paragraphs: ['After the mouth, the tube is the oesophagus, stomach, small intestine and large intestine, all built on the same plan of **four coats** (slides 127, 129):'],
       table: {
         columns: ['Coat', 'Make-up'],
         rows: [
@@ -325,12 +325,12 @@ const lesson4: Draft = {
       title: 'The oesophagus',
       kind: 'structure',
       paragraphs: [
-        'The oesophagus is a muscular tube 25–30 cm long joining the pharynx to the stomach. It starts at the lower border of the cricoid cartilage, passes through the neck and mediastinum, pierces the diaphragm at T10 and enters the stomach at T11 (slide 158).',
-        'Its lining is stratified squamous non-keratinised epithelium (slide 275). Its submucosa has mucous oesophageal glands proper, seen even near the gastro-oesophageal junction (slide 276). In textbooks, the muscularis externa is skeletal in the upper third, mixed in the middle third and smooth in the lower third, and the oesophagus has an adventitia except for its short abdominal part, which has a serosa.',
+        'The oesophagus is a muscular tube **25–30 cm** long joining the pharynx to the stomach. It starts at the lower border of the **cricoid cartilage**, passes through the neck and mediastinum, pierces the diaphragm at **T10** and enters the stomach at **T11** (slide 158).',
+        'Its lining is **stratified squamous non-keratinised** epithelium (slide 275). Its submucosa has mucous **oesophageal glands proper**, seen even near the gastro-oesophageal junction (slide 276). In textbooks, the muscularis externa is:\n- **Skeletal** in the upper third.\n- **Mixed** in the middle third.\n- **Smooth** in the lower third.\nThe oesophagus has an **adventitia** except for its short abdominal part, which has a **serosa**.',
       ],
       keyPoints: [
-        'The lecture asks you to read about achalasia, failure of the lower oesophageal sphincter to relax (slide 149).',
-        'Review question (slide 164): which is NOT true of the oesophagus — its upper quarter has skeletal muscle; its lower half has no skeletal muscle; it has numerous mucous glands; its muscularis mucosae is poorly defined? In textbooks the muscularis mucosae is a distinct, well-developed layer, so the last statement is the false one.',
+        'The lecture asks you to read about **achalasia**, failure of the **lower oesophageal sphincter** to relax (slide 149).',
+        'Review question (slide 164): which is *NOT* true of the oesophagus — its upper quarter has skeletal muscle; its lower half has no skeletal muscle; it has numerous mucous glands; its muscularis mucosae is poorly defined? In textbooks the **muscularis mucosae** is a distinct, well-developed layer, so the last statement is the false one.',
       ],
       notes: [{ kind: 'textbook', text: 'The muscle distribution and adventitia are from Ross & Pawlina; the lecture shows them only on micrographs.' }],
       terms: [{ term: 'Achalasia', meaning: 'Failure of the lower oesophageal sphincter to relax, so food cannot pass easily into the stomach.' }],
@@ -340,8 +340,8 @@ const lesson4: Draft = {
       title: 'Regions of the stomach',
       kind: 'comparison',
       paragraphs: [
-        'Histologically the stomach is divided by the type of gland in its mucosa, not by position: the cardia near the oesophageal opening (cardiac glands), the fundic region — fundus and body, the largest part (fundic or gastric glands) — and the pylorus before the pyloric sphincter (pyloric glands) (slide 166).',
-        'Rugae are folds of mucosa and submucosa. They do not increase the surface area but let the stomach expand as it fills. At higher power the surface is dotted with openings, the gastric pits or foveolae, into which the glands open (slides 168, 169).',
+        'Histologically the stomach is divided by the type of gland in its mucosa, *not* by position:\n- The **cardia** near the oesophageal opening (cardiac glands).\n- The **fundic region** — fundus and body, the largest part (fundic or **gastric glands**).\n- The **pylorus** before the pyloric sphincter (pyloric glands) (slide 166).',
+        '**Rugae** are folds of mucosa and submucosa. They do *not* increase the surface area but let the stomach expand as it fills. At higher power the surface is dotted with openings, the **gastric pits** or **foveolae**, into which the glands open (slides 168, 169).',
       ],
       table: {
         columns: ['Region', 'Pits and glands', 'Main cells (slides 174–179)'],
@@ -403,9 +403,9 @@ const lesson5: Draft = {
       title: 'The small intestine',
       kind: 'structure',
       paragraphs: [
-        'The small intestine is the main site of absorption and the longest part of the tract, about 6 m (5–8 m), from the pylorus to the ileocaecal junction: duodenum about 25 cm, jejunum 2.5 m (two-fifths) and ileum 3.5 m (three-fifths) (slides 182, 183).',
-        'Villi are finger-like folds of epithelium and lamina propria that cover the whole inner surface; they become fewer from duodenum to ileum and have no glands in their lamina propria. Their epithelial cells carry microvilli, seen as a striated (brush) border, which further increase the absorptive surface. Plicae circulares are larger folds of mucosa and submucosa (slides 187, 188, 196, 202).',
-        'The muscularis externa has inner circular and outer longitudinal smooth muscle with Auerbach’s plexus between, producing segmentation and peristalsis (slide 216).',
+        'The small intestine is the main site of absorption and the longest part of the tract, about **6 m** (5–8 m), from the pylorus to the ileocaecal junction:\n- **Duodenum**: about 25 cm\n- **Jejunum**: 2.5 m (two-fifths)\n- **Ileum**: 3.5 m (three-fifths) (slides 182, 183).',
+        '**Villi** are finger-like folds of epithelium and lamina propria that cover the whole inner surface; they become fewer from duodenum to ileum and have *no* glands in their lamina propria. Their epithelial cells carry **microvilli**, seen as a **striated (brush) border**, which further increase the absorptive surface. **Plicae circulares** are larger folds of mucosa and submucosa (slides 187, 188, 196, 202).',
+        'The muscularis externa has inner circular and outer longitudinal smooth muscle with **Auerbach’s plexus** between, producing segmentation and peristalsis (slide 216).',
       ],
       terms: [
         { term: 'Villus', meaning: 'A finger-like fold of epithelium and lamina propria.' },
@@ -427,7 +427,7 @@ const lesson5: Draft = {
           ['Peyer’s patches', 'Absent', 'Absent', 'Present'],
         ],
       },
-      paragraphs: ['Brunner’s glands are branched tubuloalveolar mucous glands in the submucosa of the duodenum. They secrete alkaline glycoproteins and bicarbonate, which neutralise acid chyme from the stomach and give the right pH for pancreatic enzymes (slides 213, 215).'],
+      paragraphs: ['**Brunner’s glands** are branched **tubuloalveolar mucous glands** in the submucosa of the duodenum. They secrete alkaline glycoproteins and **bicarbonate**, which neutralise acid chyme from the stomach and give the right pH for pancreatic enzymes (slides 213, 215).'],
       terms: [
         { term: 'Brunner’s glands', meaning: 'Duodenal submucosal glands secreting alkaline mucus.' },
         { term: 'Peyer’s patches', meaning: 'Aggregated lymphoid nodules in the ileum.' },
@@ -438,8 +438,8 @@ const lesson5: Draft = {
       title: 'The large intestine and appendix',
       kind: 'structure',
       paragraphs: [
-        'The large intestine is the caecum, vermiform appendix, colon (ascending, transverse, descending, sigmoid), rectum and anal canal (slide 231). In the caecum and colon the outer longitudinal muscle is gathered into three bands, the taeniae coli, with only a very thin sheet between them; the rectum, anal canal and appendix have none. Bundles from the taeniae penetrate the circular layer irregularly, forming sacculations, the haustra coli. Small fatty projections of the serosa are the omental appendices (slides 235, 236, 247). The muscle produces segmentation and peristalsis (slide 235).',
-        'Goblet cells are more numerous than in the small intestine; their mucus lubricates the increasingly solid contents. Absorptive and goblet cells turn over every 6 days, enteroendocrine cells up to every 4 weeks (slide 239). The submucosa is standard, and there may be an adventitia or serosa (slide 248).',
+        'The large intestine is:\n- The **caecum**\n- The **vermiform appendix**\n- The **colon** (ascending, transverse, descending, sigmoid)\n- The **rectum**\n- The **anal canal** (slide 231).\nIn the caecum and colon the outer longitudinal muscle is gathered into **three bands**, the **taeniae coli**, with only a very thin sheet between them; the rectum, anal canal and appendix have *none*. Bundles from the taeniae penetrate the circular layer irregularly, forming sacculations, the **haustra coli**. Small fatty projections of the serosa are the **omental appendices** (slides 235, 236, 247). The muscle produces segmentation and peristalsis (slide 235).',
+        '**Goblet cells** are more numerous than in the small intestine; their mucus lubricates the increasingly solid contents. Absorptive and goblet cells turn over every **6 days**, enteroendocrine cells up to every **4 weeks** (slide 239). The submucosa is standard, and there may be an adventitia or serosa (slide 248).',
       ],
       table: {
         columns: ['Special layer', 'Features (slides 244–246)'],
@@ -450,8 +450,8 @@ const lesson5: Draft = {
         ],
       },
       keyPoints: [
-        'The appendix has a uniform layer of longitudinal muscle (no taeniae) and, most characteristically, a ring of lymphatic nodules round its circumference. In many adults its structure is lost and replaced by fibrous scar; thick mucus or stool entering from the caecum may cause appendicitis (slides 255, 257).',
-        'The caecum is a blind pouch just beyond the ileocaecal valve, with the appendix as its finger-like extension; its histology is like the colon (slide 259).',
+        'The **appendix** has a uniform layer of longitudinal muscle (*no* taeniae) and, most characteristically, a **ring of lymphatic nodules** round its circumference. In many adults its structure is lost and replaced by **fibrous scar**; thick mucus or stool entering from the caecum may cause **appendicitis** (slides 255, 257).',
+        'The **caecum** is a blind pouch just beyond the **ileocaecal valve**, with the appendix as its finger-like extension; its histology is like the colon (slide 259).',
       ],
       terms: [
         { term: 'Taeniae coli', meaning: 'Three bands of longitudinal muscle on the caecum and colon.' },
@@ -463,8 +463,8 @@ const lesson5: Draft = {
       title: 'The rectum and anal canal',
       kind: 'structure',
       paragraphs: [
-        'The rectum is the dilated end of the canal, 10–15 cm long. Its mucosa is like the colon’s, with many goblet-cell-rich glands, and it has an adventitia. It is recognised by 3–4 semilunar transverse rectal folds (Houston’s valves), formed by the inner circular muscle, which support the weight of faeces and stop it pressing on the anus and causing an urge to defecate. The circular muscle thickens to form the internal anal sphincter (slides 260–263). Its features: no taeniae coli, no ring of lymphatic nodules, and transverse rectal folds (slide 265).',
-        'The anal canal, about 4 cm long, runs from the upper surface of the pelvic diaphragm to the anus, where its lining continues with the skin (slide 271).',
+        'The rectum is the dilated end of the canal, **10–15 cm** long. Its mucosa is like the colon’s, with many goblet-cell-rich glands, and it has an **adventitia**. It is recognised by **3–4** semilunar **transverse rectal folds** (**Houston’s valves**), formed by the inner circular muscle, which support the weight of faeces and stop it pressing on the anus and causing an urge to defecate. The circular muscle thickens to form the **internal anal sphincter** (slides 260–263). Its features:\n- *No* taeniae coli\n- *No* ring of lymphatic nodules\n- Transverse rectal folds (slide 265).',
+        'The anal canal, about **4 cm** long, runs from the upper surface of the **pelvic diaphragm** to the **anus**, where its lining continues with the skin (slide 271).',
       ],
       table: {
         columns: ['Zone', 'Lining (slide 267)'],
@@ -475,7 +475,7 @@ const lesson5: Draft = {
         ],
       },
       keyPoints: [
-        'Anal glands reach into the submucosa and even the muscularis externa. Around the anus are large apocrine circumanal glands that secrete an oily fluid; there are a few sebaceous glands distally but no sweat glands (slides 267, 273).',
+        '**Anal glands** reach into the submucosa and even the muscularis externa. Around the anus are large apocrine **circumanal glands** that secrete an oily fluid; there are a few **sebaceous glands** distally but *no* sweat glands (slides 267, 273).',
       ],
       sourceRefs: gm([254, 260, 261, 262, 263, 265, 266, 267, 268, 271, 273]),
     },
@@ -483,9 +483,9 @@ const lesson5: Draft = {
       title: 'Junctions of the tract',
       kind: 'comparison',
       paragraphs: [
-        'The lining changes abruptly at four junctions: gastro-oesophageal, gastroduodenal, ileocaecal and anorectal. Along the tract the epithelium is: oesophagus stratified squamous non-keratinised; stomach simple columnar; small and large intestine simple columnar with a brush border and goblet cells; anal canal stratified squamous non-keratinised; anus stratified squamous keratinised (slides 274, 275).',
-        'At the gastro-oesophageal junction the stratified squamous epithelium changes suddenly to simple columnar mucus-secreting gastric epithelium; oesophageal glands may be seen in the submucosa (slide 276).',
-        'At the anorectal junction the simple columnar lining changes to stratified squamous non-keratinised. Rectal glands are shorter and farther apart than in the colon; the muscularis mucosae and glands end near the anal valves; the lamina propria is replaced by dense irregular connective tissue low in the canal. The internal anal sphincter (smooth) gives way lower down to the external anal sphincter (skeletal), with the levator ani outside it (slide 277).',
+        'The lining changes abruptly at **four junctions**: gastro-oesophageal, gastroduodenal, ileocaecal and anorectal. Along the tract the epithelium is:\n- **Oesophagus**: stratified squamous non-keratinised\n- **Stomach**: simple columnar\n- **Small and large intestine**: simple columnar with a brush border and goblet cells\n- **Anal canal**: stratified squamous non-keratinised\n- **Anus**: stratified squamous keratinised (slides 274, 275).',
+        'At the **gastro-oesophageal junction** the stratified squamous epithelium changes *suddenly* to simple columnar mucus-secreting gastric epithelium; **oesophageal glands** may be seen in the submucosa (slide 276).',
+        'At the **anorectal junction** the simple columnar lining changes to stratified squamous non-keratinised. Rectal glands are shorter and farther apart than in the colon; the muscularis mucosae and glands end near the anal valves; the lamina propria is replaced by dense irregular connective tissue low in the canal. The **internal anal sphincter** (smooth) gives way lower down to the **external anal sphincter** (skeletal), with the **levator ani** outside it (slide 277).',
       ],
       sourceRefs: gm([274, 275, 276, 277, 278]),
     },
@@ -517,9 +517,9 @@ const lesson6: Draft = {
       title: 'The liver',
       kind: 'structure',
       paragraphs: [
-        'The liver is the largest gland and largest internal organ, about 1.5 kg (2.5% of adult body weight), in the right upper and part of the left upper quadrant, protected by the ribs (slides 283, 284).',
-        'It is wrapped in a fibrous capsule (Glisson’s capsule) covered by visceral peritoneum, except where it touches the diaphragm or other organs. Septa from the capsule divide it into right, left, caudate and quadrate lobes, which are divided further into lobules (slides 284–286).',
-        'The liver develops as an endodermal outgrowth of the foregut at the site of the future duodenum, the hepatic diverticulum, whose cells multiply into hepatocytes arranged in liver cords (slide 287). Hepatocytes are polyhedral (slide 294). Blood leaves through three hepatic veins, formed from sublobular veins that collect from the central veins, and drains into the IVC (slide 300).',
+        'The liver is the largest gland and largest internal organ, about **1.5 kg** (2.5% of adult body weight), in the right upper and part of the left upper quadrant, protected by the ribs (slides 283, 284).',
+        'It is wrapped in a fibrous capsule (**Glisson’s capsule**) covered by **visceral peritoneum**, except where it touches the diaphragm or other organs. Septa from the capsule divide it into right, left, caudate and quadrate lobes, which are divided further into **lobules** (slides 284–286).',
+        'The liver develops as an **endodermal** outgrowth of the **foregut** at the site of the future duodenum, the **hepatic diverticulum**, whose cells multiply into **hepatocytes** arranged in liver cords (slide 287). Hepatocytes are polyhedral (slide 294). Blood leaves through **three hepatic veins**, formed from sublobular veins that collect from the central veins, and drains into the **IVC** (slide 300).',
       ],
       terms: [{ term: 'Glisson’s capsule', meaning: 'The fibrous capsule of the liver.' }],
       sourceRefs: gm([283, 284, 285, 286, 287, 294, 300]),
@@ -535,7 +535,7 @@ const lesson6: Draft = {
           ['Liver acinus (of Rappaport)', 'Diamond (lozenge); long axis between 2 central veins, short axis between 2 portal areas', 'Blood flow and its zones; explains patterns of damage, regeneration and toxicity'],
         ],
       },
-      paragraphs: ['A periportal space (of Mall) between the portal canal and the outermost hepatocytes is where lymph forms in the liver (slide 297).'],
+      paragraphs: ['A **periportal space (of Mall)** between the portal canal and the outermost hepatocytes is where **lymph** forms in the liver (slide 297).'],
       steps: [
         { label: 'Zone 1 (periportal)', detail: 'Closest to the portal triad (periphery of the classic lobule); richest blood supply. First to receive oxygen, nutrients and toxins, first to change after bile duct blockage, last to die when circulation fails and first to regenerate (slides 302, 320, 321).' },
         { label: 'Zone 2 (intermediate)', detail: 'Between the two (slide 302).' },
@@ -550,7 +550,7 @@ const lesson6: Draft = {
     {
       title: 'The biliary tree',
       kind: 'pathway',
-      paragraphs: ['Bile flows towards the periphery of the classic lobule, opposite to the blood (slide 323). The pathway (slide 322):'],
+      paragraphs: ['**Bile** flows towards the periphery of the classic lobule, *opposite* to the blood (slide 323). The pathway (slide 322):'],
       steps: [
         { label: 'Bile canaliculi', detail: 'Expanded spaces between neighbouring hepatocytes that take the first flow of bile to the edge of the lobule (slide 324).' },
         { label: 'Canals of Hering', detail: 'Bile ductules of modified hepatocytes and low cuboidal cholangiocytes; their cells can regenerate liver cells and duct cells, and even half the liver removed can grow back to 1.5 kg (slide 324).' },
@@ -572,14 +572,14 @@ const lesson6: Draft = {
           ['Jaundice (icterus)', 'Excess blood bilirubin with yellow skin and sclera; hereditary, or from haemolysis (haemolytic), liver dysfunction, or blocked bile passages (obstructive)'],
         ],
       },
-      paragraphs: ['Hepatitis is inflammation of the liver, usually viral but sometimes toxic (slide 327).'],
+      paragraphs: ['**Hepatitis** is inflammation of the liver, usually **viral** but sometimes toxic (slide 327).'],
       sourceRefs: gm([327, 328]),
     },
     {
       title: 'The gallbladder',
       kind: 'structure',
       paragraphs: [
-        'The gallbladder holds about 50 ml and concentrates and stores bile. Cholecystokinin from endocrine cells of the small intestine makes it contract and release bile into the duodenum (slide 330).',
+        'The gallbladder holds about **50 ml** and concentrates and stores bile. **Cholecystokinin** from endocrine cells of the small intestine makes it contract and release bile into the duodenum (slide 330).',
       ],
       table: {
         columns: ['Layer', 'Features (slide 333)'],
@@ -596,8 +596,8 @@ const lesson6: Draft = {
       title: 'The pancreas',
       kind: 'structure',
       paragraphs: [
-        'The exocrine pancreas is a serous gland of acini. Its ducts start inside the acini as centroacinar cells, then run intercalated ducts → intralobular ducts → interlobular ducts → the main pancreatic duct (of Wirsung). There are no striated ducts, which helps tell it from the parotid (slide 340).',
-        'The endocrine pancreas is the islets of Langerhans, pale clusters among the acini, with α cells, β cells and δ (delta) cells (slide 346). In textbooks α cells make glucagon, β cells insulin and δ cells somatostatin; the acini make digestive enzymes and the ducts add bicarbonate under secretin.',
+        'The exocrine pancreas is a serous gland of acini. Its ducts start inside the acini as **centroacinar cells**, then run **intercalated ducts** → intralobular ducts → interlobular ducts → the **main pancreatic duct (of Wirsung)**. There are *no* striated ducts, which helps tell it from the parotid (slide 340).',
+        'The **endocrine pancreas** is the **islets of Langerhans**, pale clusters among the acini, with **α cells**, **β cells** and **δ (delta) cells** (slide 346). In textbooks α cells make **glucagon**, β cells **insulin** and δ cells **somatostatin**; the acini make digestive enzymes and the ducts add bicarbonate under secretin.',
       ],
       terms: [
         { term: 'Centroacinar cells', meaning: 'Pale duct cells that start the duct system inside a pancreatic acinus.' },

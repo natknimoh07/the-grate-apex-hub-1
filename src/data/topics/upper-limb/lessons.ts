@@ -24,8 +24,8 @@ const lesson1: Draft = {
       title: 'Bones of the Shoulder Girdle and Arm',
       kind: 'structure',
       paragraphs: [
-        'The skeleton of the upper limb begins with the pectoral girdle, composed of the clavicle anteriorly and the scapula posteriorly (slide 5). The clavicle is an S-shaped bone that functions as a rigid strut, holding the upper limb away from the thoracic wall to allow maximal freedom of movement (slides 6, 7).',
-        'Biomechanically, the clavicle is thinnest and undergoes transition between its medial and lateral curvatures at the middle third. Consequently, the junction between the medial two-thirds and lateral third is the most common site of fracture in the human body (slides 8, 9).',
+        'The skeleton of the upper limb begins with the pectoral girdle, composed of the clavicle anteriorly and the scapula posteriorly (slide 5). The clavicle is an S-shaped bone that functions as a **rigid strut**, holding the upper limb away from the thoracic wall to allow maximal freedom of movement (slides 6, 7).',
+        'Biomechanically, the clavicle is thinnest and undergoes transition between its medial and lateral curvatures at the **middle third**. Consequently, the junction between the medial two-thirds and lateral third is the **most common site of fracture** in the human body (slides 8, 9).',
         'The humerus forms the skeleton of the arm. Its proximal head articulates with the shallow glenoid fossa of the scapula. The surgical neck lies immediately inferior to the greater and lesser tubercles, representing a frequent site of fracture and putting the axillary nerve at risk (slides 10, 11).'
       ],
       steps: [
@@ -38,8 +38,8 @@ const lesson1: Draft = {
         { term: 'Surgical neck', meaning: 'Constriction of the humerus distal to the tubercles, frequent site of fracture.' }
       ],
       keyPoints: [
-        'The clavicle transmits forces from the upper limb to the axial skeleton.',
-        'The middle third of the clavicle is the commonest fracture site due to bone thinness and curvature change.'
+        'The **clavicle** transmits forces from the upper limb to the **axial skeleton**.',
+        'The **middle third** of the clavicle is the commonest fracture site due to bone thinness and curvature change.'
       ],
       notes: [
         { kind: 'clarified', text: 'Slide 9 notes the middle third as the most frequent fracture site; Gray’s specifies the junction of the medial two-thirds and lateral third.' }
@@ -50,9 +50,9 @@ const lesson1: Draft = {
       title: 'Bones of the Forearm and Wrist',
       kind: 'structure',
       paragraphs: [
-        'The forearm skeleton consists of two parallel long bones: the radius laterally and the ulna medially (slide 12). The axis of rotation during pronosupination runs from the radial head proximally through the ulnar fovea distally, with the distal radius rotating around the distal ulna (slide 14).',
-        'The radial head is offset by approximately 15° from the neck, conferring vital valgus stability to the elbow during movement (slides 15, 16). At the wrist, the expanded distal radius bears approximately 80% of axial load, articulating with the scaphoid and lunate bones (slide 17).',
-        'The proximal ulna features the olecranon and the coronoid process, which together form the greater sigmoid (trochlear) notch (slide 19). The coronoid process serves as an essential anterior bony buttress, preventing posterior subluxation of the elbow joint (slide 22).'
+        'The forearm skeleton consists of two parallel long bones: the radius laterally and the ulna medially (slide 12). The axis of rotation during **pronosupination** runs from the **radial head** proximally through the ulnar fovea distally, with the distal radius rotating around the distal ulna (slide 14).',
+        'The radial head is offset by approximately **15°** from the neck, conferring vital **valgus stability** to the elbow during movement (slides 15, 16). At the wrist, the expanded **distal radius** bears approximately 80% of **axial load**, articulating with the scaphoid and lunate bones (slide 17).',
+        'The proximal ulna features the olecranon and the coronoid process, which together form the **greater sigmoid** (trochlear) **notch** (slide 19). The coronoid process serves as an essential **anterior bony buttress**, preventing **posterior subluxation** of the elbow joint (slide 22).'
       ],
       steps: [
         { label: 'Radius', detail: 'Lateral forearm bone; its distal end carries 80% of wrist load and articulates with scaphoid and lunate (slides 14–17).' },
@@ -71,8 +71,8 @@ const lesson1: Draft = {
         ]
       },
       keyPoints: [
-        'Distal radius bears 80% of axial load; the ulna is separated from the carpus by the TFCC.',
-        'Coronoid process fractures destabilize the elbow and permit recurrent posterior dislocation.'
+        '**Distal radius** bears **80%** of axial load; the ulna is separated from the carpus by the TFCC.',
+        '**Coronoid process** fractures destabilize the elbow and permit recurrent **posterior dislocation**.'
       ],
       sourceRefs: ul([14, 15, 17, 19, 22, 23, 26])
     },
@@ -80,11 +80,11 @@ const lesson1: Draft = {
       title: 'Embryology of the Limb Bud and Patterning Axes',
       kind: 'pathway',
       paragraphs: [
-        'Limb development initiates in the late 3rd to early 4th week of gestation as paired outgrowths from the lateral plate mesoderm (slide 28). The somatic mesoderm produces the mesenchymal core of the limb bud, covered by an ectodermal cap.',
-        'Limb outgrowth and digit specification depend upon three strictly coordinated morphogenetic signaling axes (slide 29):',
-        '1. Proximodistal axis: The apical ectodermal ridge (AER) at the distal tip maintains underlying undifferentiated mesenchymal cells in the Progress Zone (PZ) in a state of rapid proliferation, driving longitudinal elongation (slide 29).',
-        '2. Anteroposterior axis: Regulated by the zone of polarizing activity (ZPA), a cluster of mesenchymal cells on the posterior limb margin that secretes Sonic Hedgehog (Shh) to pattern thumb-to-little finger identity (slide 29).',
-        '3. Dorsoventral axis: Controlled by ectodermal signaling that defines the dorsal surface (extensor) versus the ventral surface (flexor/palmar).'
+        'Limb development initiates in the late **3rd** to early **4th week** of gestation as paired outgrowths from the lateral plate mesoderm (slide 28). The **somatic mesoderm** produces the mesenchymal core of the limb bud, covered by an ectodermal cap.',
+        'Limb outgrowth and digit specification depend upon **three** strictly coordinated **morphogenetic signaling axes** (slide 29):',
+        '1. **Proximodistal axis**: The apical ectodermal ridge (AER) at the distal tip maintains underlying undifferentiated mesenchymal cells in the Progress Zone (**PZ**) in a state of rapid proliferation, driving longitudinal elongation (slide 29).',
+        '2. **Anteroposterior axis**: Regulated by the zone of polarizing activity (ZPA), a cluster of mesenchymal cells on the **posterior limb margin** that secretes Sonic Hedgehog (**Shh**) to pattern thumb-to-little finger identity (slide 29).',
+        '3. **Dorsoventral axis**: Controlled by **ectodermal signaling** that defines the dorsal surface (**extensor**) versus the ventral surface (**flexor**/palmar).'
       ],
       steps: [
         { label: 'Week 3–4', detail: 'Mesenchymal cells from lateral plate mesoderm aggregate to form the initial limb bud (slide 28).' },
@@ -98,8 +98,8 @@ const lesson1: Draft = {
         { term: 'Progress Zone', meaning: 'Sub-ridge mesenchyme characterized by high proliferative capacity.' }
       ],
       keyPoints: [
-        'AER drives proximodistal outgrowth; its disruption causes limb truncation.',
-        'ZPA drives anteroposterior patterning; ectopic ZPA transplantation results in mirror-image polydactyly.'
+        '**AER** drives proximodistal outgrowth; its disruption causes **limb truncation**.',
+        '**ZPA** drives anteroposterior patterning; ectopic ZPA transplantation results in **mirror-image polydactyly**.'
       ],
       sourceRefs: ul([28, 29])
     },
@@ -107,10 +107,10 @@ const lesson1: Draft = {
       title: 'Endochondral Ossification and Growth Plate Biology',
       kind: 'mechanism',
       paragraphs: [
-        'By the 6th embryonic week, mesenchymal condensation forms a hyaline cartilage model (anlage) of the future long bone (slides 30–32). At the centre of the diaphysis, chondrocytes hypertrophy, secrete alkaline phosphatase, and calcify the surrounding matrix (slides 33–36).',
-        'Vascular invasion brings osteoblasts that deposit osteoid (primarily type I collagen) over the calcified cartilage scaffolding, creating the primary ossification centre (slides 35–37). Secondary ossification centres appear in the epiphyses postnatally (slide 49).',
-        'Between the epiphysis and metaphysis lies the physis (growth plate), organized into four distinct histologic zones: reserve (resting) zone, proliferative zone, hypertrophic zone, and zone of provisional calcification/metaphysis (slides 40–43).',
-        'The hypertrophic zone is mechanically the weakest region of the physis, making it the site of fracture propagation in Salter-Harris type I injuries and the focus of matrix failure in rickets (slides 45–47). Achondroplasia results from defective chondrocyte proliferation in the proliferative zone (slide 57).'
+        'By the **6th embryonic week**, **mesenchymal condensation** forms a hyaline cartilage model (**anlage**) of the future long bone (slides 30–32). At the centre of the diaphysis, **chondrocytes** hypertrophy, secrete alkaline phosphatase, and calcify the surrounding matrix (slides 33–36).',
+        'Vascular invasion brings osteoblasts that deposit **osteoid** (primarily **type I collagen**) over the calcified cartilage scaffolding, creating the primary ossification centre (slides 35–37). Secondary ossification centres appear in the epiphyses postnatally (slide 49).',
+        'Between the epiphysis and metaphysis lies the physis (growth plate), organized into **four** distinct histologic zones:\n1. **Reserve** (resting) zone.\n2. **Proliferative** zone.\n3. **Hypertrophic** zone.\n4. **Zone of provisional calcification**/metaphysis (slides 40–43).',
+        'The hypertrophic zone is mechanically the weakest region of the physis, making it the site of fracture propagation in **Salter-Harris type I** injuries and the focus of matrix failure in rickets (slides 45–47). Achondroplasia results from defective **chondrocyte proliferation** in the proliferative zone (slide 57).'
       ],
       steps: [
         { label: 'Reserve zone', detail: 'Resting chondrocytes with low mitotic rate; stores lipids and glycogen (slide 41).' },
@@ -124,8 +124,8 @@ const lesson1: Draft = {
         { term: 'Endochondral ossification', meaning: 'Formation of bone within a pre-existing hyaline cartilage template.' }
       ],
       keyPoints: [
-        'The primary ossification centre develops diaphyseally prior to birth; secondary centres appear postnatally in epiphyses.',
-        'The hypertrophic zone is the weakest structural zone, predisposing to growth plate fractures.'
+        'The **primary ossification centre** develops diaphyseally *prior* to birth; **secondary centres** appear postnatally in epiphyses.',
+        'The **hypertrophic zone** is the weakest structural zone, predisposing to **growth plate fractures**.'
       ],
       sourceRefs: ul([30, 31, 35, 41, 42, 43, 47, 49, 57])
     }
@@ -159,9 +159,9 @@ const lesson2: Draft = {
       title: 'Articulations of the Pectoral Girdle',
       kind: 'structure',
       paragraphs: [
-        'The upper limb is connected to the axial skeleton exclusively via the sternoclavicular (SC) joint (slide 68). The SC joint is a saddle synovial joint that functions functionally as a multiaxial ball-and-socket articulation (slide 71).',
-        'Stability at the SC joint is provided by a dense fibrocartilaginous intra-articular disc that divides the joint into two cavities, alongside the costoclavicular ligament, anterior and posterior sternoclavicular ligaments, and interclavicular ligament (slide 68).',
-        'The acromioclavicular (AC) joint is a plane synovial joint between the lateral clavicle and the acromion (slide 69). While the acromioclavicular ligament resists horizontal displacement, the strong coracoclavicular ligament (comprising the medial conoid and lateral trapezoid ligaments) provides primary vertical stability, suspending the scapula from the clavicle (slide 69).'
+        'The upper limb is connected to the axial skeleton exclusively via the sternoclavicular (**SC**) joint (slide 68). The SC joint is a saddle synovial joint that functions functionally as a **multiaxial ball-and-socket** articulation (slide 71).',
+        'Stability at the SC joint is provided by:\n- A dense fibrocartilaginous **intra-articular disc** that divides the joint into two cavities.\n- Alongside the costoclavicular ligament, anterior and posterior sternoclavicular ligaments, and interclavicular ligament (slide 68).',
+        'The acromioclavicular (**AC**) joint is a plane synovial joint between the lateral clavicle and the acromion (slide 69). While the acromioclavicular ligament resists **horizontal** displacement, the strong coracoclavicular ligament (comprising the medial conoid and lateral trapezoid ligaments) provides primary **vertical stability**, suspending the scapula from the clavicle (slide 69).'
       ],
       steps: [
         { label: 'Sternoclavicular joint', detail: 'Saddle joint with an internal disc; resists clavicular displacement via the costoclavicular ligament (slide 68).' },
@@ -172,8 +172,8 @@ const lesson2: Draft = {
         { term: 'Coracoclavicular ligament', meaning: 'Conoid and trapezoid ligaments anchoring the clavicle to the coracoid process.' }
       ],
       keyPoints: [
-        'The SC joint is the only skeletal link between the upper extremity and trunk.',
-        'AC joint vertical stability depends on the coracoclavicular ligament (conoid and trapezoid).'
+        'The **SC joint** is the *only* skeletal link between the upper extremity and trunk.',
+        '**AC joint** vertical stability depends on the **coracoclavicular ligament** (conoid and trapezoid).'
       ],
       sourceRefs: ul([68, 69, 71])
     },
@@ -181,10 +181,10 @@ const lesson2: Draft = {
       title: 'The Glenohumeral Joint and Stability',
       kind: 'mechanism',
       paragraphs: [
-        'The glenohumeral (shoulder) joint is a multiaxial ball-and-socket synovial joint characterized by high mobility and low intrinsic bony constraint (slides 72, 73). The shallow glenoid fossa accommodates only one-third of the large spherical humeral head (slide 77).',
-        'Joint stability is achieved through a coordinated combination of static and dynamic stabilizers (slides 73, 74):',
-        '• Static stabilizers include the glenoid labrum (a fibrocartilaginous rim that deepens the glenoid socket by 50%), the fibrous joint capsule, the glenohumeral ligaments (superior, middle, inferior), and negative intra-articular pressure (slide 74).',
-        '• Dynamic stabilizers comprise the rotator cuff muscles (supraspinatus, infraspinatus, teres minor, subscapularis) and the long head of the biceps brachii tendon (slides 73, 85). Active contraction compresses the humeral head into the glenoid cavity (concavity-compression mechanism).'
+        'The glenohumeral (shoulder) joint is a **multiaxial** ball-and-socket synovial joint characterized by **high mobility** and **low intrinsic bony constraint** (slides 72, 73). The shallow glenoid fossa accommodates only **one-third** of the large spherical humeral head (slide 77).',
+        'Joint stability is achieved through a coordinated combination of **static** and **dynamic stabilizers** (slides 73, 74):',
+        '• Static stabilizers include:\n- The glenoid labrum (a fibrocartilaginous rim that deepens the glenoid socket by **50%**).\n- The fibrous joint capsule.\n- The **glenohumeral ligaments** (superior, middle, inferior).\n- **Negative intra-articular pressure** (slide 74).',
+        '• Dynamic stabilizers comprise the rotator cuff muscles (**supraspinatus**, **infraspinatus**, **teres minor**, **subscapularis**) and the long head of the **biceps brachii** tendon (slides 73, 85). Active contraction compresses the humeral head into the glenoid cavity (**concavity-compression mechanism**).'
       ],
       steps: [
         { label: 'Glenoid labrum', detail: 'Fibrocartilaginous ring that deepens the shallow glenoid socket (slide 74).' },
@@ -196,8 +196,8 @@ const lesson2: Draft = {
         { term: 'IGHL', meaning: 'Inferior glenohumeral ligament complex, primary hammock stabilizing the abducted shoulder.' }
       ],
       keyPoints: [
-        'The shoulder sacrifices bony congruence for extensive range of motion.',
-        'Dynamic stability is provided by the rotator cuff via concavity-compression.'
+        'The shoulder sacrifices **bony congruence** for extensive **range of motion**.',
+        'Dynamic stability is provided by the **rotator cuff** via **concavity-compression**.'
       ],
       sourceRefs: ul([72, 73, 74, 77, 85])
     },
@@ -205,9 +205,9 @@ const lesson2: Draft = {
       title: 'Shoulder Dislocation and Labral Injuries',
       kind: 'clinical',
       paragraphs: [
-        'The glenohumeral joint is the most frequently dislocated large joint in the body, with over 95% of dislocations occurring in an anterior (subcoracoid) direction (slide 76). Anterior dislocation typically occurs when a force is applied to an abducted, externally rotated, and extended arm.',
-        'In anterior dislocation, the humeral head avulses the anterior-inferior glenoid labrum and attached anterior band of the IGHL, producing a Bankart lesion (slide 76).',
-        'Simultaneously, the posterolateral humeral head impacts the hard anterior glenoid rim, creating a compression fracture known as a Hill-Sachs lesion (slide 76). The axillary nerve, which winds tightly around the surgical neck of the humerus, is at direct risk of neuropraxia or traction injury.'
+        'The glenohumeral joint is the most frequently dislocated large joint in the body, with over **95%** of dislocations occurring in an anterior (**subcoracoid**) direction (slide 76). Anterior dislocation typically occurs when a force is applied to an **abducted**, **externally rotated**, and **extended** arm.',
+        'In anterior dislocation, the humeral head avulses the **anterior-inferior glenoid labrum** and attached anterior band of the **IGHL**, producing a Bankart lesion (slide 76).',
+        'Simultaneously, the **posterolateral humeral head** impacts the hard **anterior glenoid rim**, creating a compression fracture known as a **Hill-Sachs lesion** (slide 76). The axillary nerve, which winds tightly around the surgical neck of the humerus, is at direct risk of **neuropraxia** or traction injury.'
       ],
       steps: [
         { label: 'Injury mechanism', detail: 'Forceful abduction, external rotation, and extension levers the humeral head anteriorly (slide 76).' },
@@ -220,8 +220,8 @@ const lesson2: Draft = {
         { term: 'Hill-Sachs lesion', meaning: 'Compression fracture of the posterolateral humeral head against the anterior glenoid rim.' }
       ],
       keyPoints: [
-        'Anterior shoulder dislocation is the most common form; Bankart and Hill-Sachs lesions frequently co-occur.',
-        'Always assess axillary nerve sensory integrity over the regimental badge area before and after reduction.'
+        '**Anterior shoulder dislocation** is the most common form; **Bankart** and Hill-Sachs lesions frequently co-occur.',
+        'Always assess **axillary nerve** sensory integrity over the **regimental badge area** before and after reduction.'
       ],
       sourceRefs: ul([74, 76, 77])
     },
@@ -229,9 +229,9 @@ const lesson2: Draft = {
       title: 'The Elbow Joint, Collateral Ligaments and Carrying Angle',
       kind: 'structure',
       paragraphs: [
-        'The elbow is a compound trochlear hinge synovial joint composed of the humeroulnar, humeroradial, and proximal radioulnar articulations within a single joint capsule (slide 79).',
-        'Medial stability is governed by the medial collateral ligament (MCL) complex. Its anterior bundle is the primary restraint to valgus stress from 20° to 120° of elbow flexion (slide 82). The lateral collateral ligament (LCL) complex includes the lateral ulnar collateral ligament (LUCL), which prevents posterolateral rotatory instability (slide 83).',
-        'In the anatomical position with the elbow fully extended and supinated, the forearm angles laterally relative to the arm, forming the carrying angle (typically 10–15° in males and 15–20° in females) (slide 130). An increased angle is cubitus valgus; a decreased angle is cubitus varus (gunstock deformity).'
+        'The elbow is a compound **trochlear hinge** synovial joint composed of the **humeroulnar**, **humeroradial**, and **proximal radioulnar** articulations within a **single joint capsule** (slide 79).',
+        '- **Medial stability** is governed by the medial collateral ligament (**MCL**) complex. Its anterior bundle is the primary restraint to valgus stress from **20° to 120°** of elbow flexion (slide 82).\n- The lateral collateral ligament (**LCL**) complex includes the lateral ulnar collateral ligament (**LUCL**), which prevents posterolateral rotatory instability (slide 83).',
+        'In the anatomical position with the elbow fully extended and supinated, the forearm angles laterally relative to the arm, forming the carrying angle (typically 10–15° in males and 15–20° in females) (slide 130). An increased angle is cubitus valgus; a decreased angle is cubitus varus (**gunstock deformity**).'
       ],
       steps: [
         { label: 'MCL anterior bundle', detail: 'Originates on medial epicondyle and inserts on sublime tubercle; primary restraint to valgus stress (slide 82).' },
@@ -244,8 +244,8 @@ const lesson2: Draft = {
         { term: 'LUCL', meaning: 'Lateral ulnar collateral ligament resisting posterolateral rotatory instability.' }
       ],
       keyPoints: [
-        'The anterior bundle of the MCL is the primary restraint against valgus stress.',
-        'The carrying angle averages 10–15° in men and 15–20° in women.'
+        'The **anterior bundle** of the **MCL** is the primary restraint against valgus stress.',
+        'The **carrying angle** averages **10–15°** in men and 15–20° in women.'
       ],
       sourceRefs: ul([79, 81, 82, 83, 130])
     },
@@ -253,9 +253,9 @@ const lesson2: Draft = {
       title: 'Radioulnar Joints, the TFCC and the Radiocarpal Joint',
       kind: 'structure',
       paragraphs: [
-        'Forearm pronation and supination occur at the proximal and distal radioulnar joints (PRUJ and DRUJ), which function synchronously as a bicentric pivot articulation (slides 87, 88).',
-        'At the DRUJ, the head of the ulna articulates with the ulnar notch of the distal radius. The primary stabilizer is the Triangular Fibrocartilage Complex (TFCC), a fibrocartilaginous disc anchored to the ulnar fovea at the base of the styloid process (slides 88, 89). The TFCC cushions the ulnocarpal joint and transmits 20% of wrist axial load.',
-        'The radiocarpal (wrist) joint is a condyloid synovial articulation where the distal articular surface of the radius and the TFCC articulate with the scaphoid, lunate, and triquetrum (slide 92). The distal ulna does not articulate directly with carpal bones.'
+        'Forearm pronation and supination occur at the proximal and distal radioulnar joints (**PRUJ** and **DRUJ**), which function synchronously as a **bicentric pivot** articulation (slides 87, 88).',
+        'At the DRUJ, the head of the ulna articulates with the **ulnar notch** of the distal radius. The primary stabilizer is the Triangular Fibrocartilage Complex (TFCC), a fibrocartilaginous disc anchored to the **ulnar fovea** at the base of the styloid process (slides 88, 89). The TFCC cushions the **ulnocarpal joint** and transmits **20%** of wrist axial load.',
+        'The radiocarpal (wrist) joint is a **condyloid synovial** articulation where the distal articular surface of the radius and the TFCC articulate with the scaphoid, lunate, and triquetrum (slide 92). The distal ulna does *not* articulate directly with carpal bones.'
       ],
       steps: [
         { label: 'PRUJ', detail: 'Pivot joint; radial head rotates within the annular ligament and radial notch of ulna (slide 87).' },
@@ -268,8 +268,8 @@ const lesson2: Draft = {
         { term: 'TFCC', meaning: 'Triangular fibrocartilage complex, principal stabilizer of the DRUJ.' }
       ],
       keyPoints: [
-        'The TFCC anchors to the ulnar fovea, stabilizing the DRUJ.',
-        'The ulna does not articulate directly with carpal bones; it is separated by the TFCC.'
+        'The **TFCC** anchors to the **ulnar fovea**, stabilizing the DRUJ.',
+        'The **ulna** does *not* articulate directly with carpal bones; it is separated by the **TFCC**.'
       ],
       sourceRefs: ul([87, 88, 89, 92])
     }
@@ -302,10 +302,10 @@ const lesson3: Draft = {
       title: 'Muscles of the Pectoral Region and Shoulder Girdle',
       kind: 'structure',
       paragraphs: [
-        'The pectoral region forms the anterior muscular wall of the axilla and comprises pectoralis major, pectoralis minor, and subclavius (slides 95–99).',
-        'Pectoralis major has two heads: a clavicular head (from medial half of clavicle) and a sternocostal head (from sternum and costal cartilages 1–6). It inserts into the lateral lip of the bicipital groove of the humerus (slides 97, 99). Innervation is provided by both the lateral pectoral nerve (C5–C7) and medial pectoral nerve (C8–T1). The muscle is a powerful adductor and medial rotator of the humerus; its clavicular head flexes the extended arm.',
-        'Pectoralis minor arises from ribs 3–5 and inserts on the medial border of the coracoid process, innervated by the medial pectoral nerve (slide 97). It stabilizes the scapula and serves as the key landmark dividing the axillary artery into three parts (slides 97, 202).',
-        'Serratus anterior arises from the upper 8 ribs and inserts on the costal surface of the medial scapular border (slide 101). Innervated by the long thoracic nerve of Bell (C5–C7), it protracts the scapula and rotates the glenoid cavity upward during arm abduction above 90°. Damage to the long thoracic nerve causes medial winging of the scapula (slide 101).'
+        'The pectoral region forms the **anterior muscular wall** of the axilla and comprises pectoralis major, pectoralis minor, and subclavius (slides 95–99).',
+        'Pectoralis major has two heads:\n- A clavicular head (from medial half of clavicle).\n- A sternocostal head (from sternum and **costal cartilages 1–6**).\nIt inserts into the lateral lip of the bicipital groove of the humerus (slides 97, 99). Innervation is provided by both the lateral pectoral nerve (C5–C7) and medial pectoral nerve (**C8–T1**). The muscle is a powerful **adductor** and **medial rotator** of the humerus; its clavicular head flexes the extended arm.',
+        'Pectoralis minor arises from **ribs 3–5** and inserts on the medial border of the coracoid process, innervated by the medial pectoral nerve (slide 97). It stabilizes the scapula and serves as the key landmark dividing the axillary artery into three parts (slides 97, 202).',
+        'Serratus anterior arises from the **upper 8 ribs** and inserts on the **costal surface** of the medial scapular border (slide 101). Innervated by the **long thoracic nerve of Bell** (C5–C7), it **protracts** the scapula and rotates the glenoid cavity upward during arm abduction above **90°**. Damage to the long thoracic nerve causes **medial winging** of the scapula (slide 101).'
       ],
       steps: [
         { label: 'Pectoralis major', detail: 'Clavicular and sternocostal heads; lateral and medial pectoral nerves; adducts and medially rotates humerus (slides 97, 99).' },
@@ -318,8 +318,8 @@ const lesson3: Draft = {
         { term: 'Long thoracic nerve', meaning: 'Arises from C5–C7 nerve roots; travels superficially down the lateral thoracic wall.' }
       ],
       keyPoints: [
-        'Pectoralis major receives dual innervation from both lateral and medial pectoral nerves.',
-        'Serratus anterior upwardly rotates the scapula for abduction above 90°; long thoracic nerve injury results in scapular winging.'
+        '**Pectoralis major** receives **dual innervation** from both lateral and medial pectoral nerves.',
+        '**Serratus anterior** upwardly rotates the scapula for abduction above **90°**; long thoracic nerve injury results in scapular winging.'
       ],
       sourceRefs: ul([95, 97, 99, 101])
     },
@@ -327,11 +327,11 @@ const lesson3: Draft = {
       title: 'The Rotator Cuff (SITS)',
       kind: 'mechanism',
       paragraphs: [
-        'The rotator cuff is formed by four intrinsic scapulohumeral muscles whose tendons blend with the fibrous capsule of the glenohumeral joint (slide 106). The muscles are remembered by the acronym SITS: Supraspinatus, Infraspinatus, Teres minor, and Subscapularis (slides 106–110).',
-        '• Supraspinatus arises from the supraspinous fossa and inserts on the superior facet of the greater tubercle. Innervated by the suprascapular nerve (C5, C6), it initiates the first 15° of arm abduction before deltoid takes over (slide 109). It is the most commonly torn rotator cuff tendon.',
-        '• Infraspinatus arises from the infraspinous fossa and inserts on the middle facet of the greater tubercle. Innervated by the suprascapular nerve, it laterally rotates the humerus (slide 110).',
-        '• Teres minor arises from the lateral border of the scapula and inserts on the inferior facet of the greater tubercle. Innervated by the axillary nerve (C5, C6), it assists infraspinatus in lateral rotation (slides 110, 112).',
-        '• Subscapularis arises from the subscapular fossa on the anterior scapula and inserts on the lesser tubercle of the humerus. Innervated by upper and lower subscapular nerves (C5, C6), it is the primary medial rotator of the humerus (slide 108).'
+        'The rotator cuff is formed by four intrinsic **scapulohumeral muscles** whose tendons blend with the fibrous capsule of the glenohumeral joint (slide 106). The muscles are remembered by the acronym SITS: Supraspinatus, Infraspinatus, Teres minor, and Subscapularis (slides 106–110).',
+        '• Supraspinatus arises from the **supraspinous fossa** and inserts on the **superior facet** of the greater tubercle. Innervated by the suprascapular nerve (**C5, C6**), it **initiates** the first 15° of arm abduction before deltoid takes over (slide 109). It is the most commonly torn rotator cuff tendon.',
+        '• Infraspinatus arises from the **infraspinous fossa** and inserts on the **middle facet** of the greater tubercle. Innervated by the suprascapular nerve, it **laterally rotates** the humerus (slide 110).',
+        '• Teres minor arises from the **lateral border** of the scapula and inserts on the **inferior facet** of the greater tubercle. Innervated by the axillary nerve (C5, C6), it assists infraspinatus in lateral rotation (slides 110, 112).',
+        '• Subscapularis arises from the **subscapular fossa** on the anterior scapula and inserts on the lesser tubercle of the humerus. Innervated by upper and lower subscapular nerves (C5, C6), it is the **primary medial rotator** of the humerus (slide 108).'
       ],
       table: {
         columns: ['Muscle', 'Origin & Insertion', 'Innervation', 'Primary Action'],
@@ -347,8 +347,8 @@ const lesson3: Draft = {
         { term: 'Suprascapular nerve', meaning: 'Arises from superior trunk of brachial plexus, passes through suprascapular notch.' }
       ],
       keyPoints: [
-        'Supraspinatus initiates abduction (0–15°); deltoid continues abduction to 90°.',
-        'Subscapularis is the only rotator cuff muscle inserting on the lesser tubercle and mediating medial rotation.'
+        '**Supraspinatus** initiates abduction (**0–15°**); deltoid continues abduction to 90°.',
+        '**Subscapularis** is the *only* rotator cuff muscle inserting on the **lesser tubercle** and mediating medial rotation.'
       ],
       sourceRefs: ul([106, 108, 109, 110])
     },
@@ -357,10 +357,10 @@ const lesson3: Draft = {
       kind: 'structure',
       figure: 'upper-limb:axillary-spaces',
       paragraphs: [
-        'The arrangement of muscles crossing from the scapula to the humerus creates three distinct surgical spaces in the posterior scapular and axillary regions (slides 112–117):',
-        '• Quadrangular space: Bounded superiorly by teres minor (subscapularis anteriorly), inferiorly by teres major, medially by the long head of triceps brachii, and laterally by the surgical neck of the humerus (slides 112, 115). It transmits the axillary nerve and posterior circumflex humeral vessels.',
+        'The arrangement of muscles crossing from the scapula to the humerus creates **three** distinct **surgical spaces** in the posterior scapular and axillary regions (slides 112–117):',
+        '• Quadrangular space: Bounded superiorly by teres minor (subscapularis anteriorly), inferiorly by teres major, medially by the long head of **triceps brachii**, and laterally by the surgical neck of the humerus (slides 112, 115). It transmits the axillary nerve and posterior circumflex humeral vessels.',
         '• Upper triangular space: Bounded superiorly by teres minor, inferiorly by teres major, and laterally by the long head of triceps brachii (slide 114). It transmits the circumflex scapular artery (branch of the subscapular artery).',
-        '• Triangular interval (lower triangular space): Bounded superiorly by teres major, medially by the long head of triceps brachii, and laterally by the lateral head of triceps (or humeral shaft) (slide 117). It transmits the radial nerve and profunda brachii artery into the posterior arm compartment.'
+        '• Triangular interval (lower triangular space): Bounded superiorly by teres major, medially by the long head of triceps brachii, and laterally by the lateral head of triceps (or humeral shaft) (slide 117). It transmits the radial nerve and profunda brachii artery into the **posterior arm compartment**.'
       ],
       steps: [
         { label: 'Quadrangular space', detail: 'Teres minor, teres major, triceps long head, humeral surgical neck; contains axillary nerve and posterior circumflex humeral artery (slides 112, 115).' },
@@ -372,8 +372,8 @@ const lesson3: Draft = {
         { term: 'Triangular interval', meaning: 'Passageway transmitting radial nerve and profunda brachii artery to radial groove.' }
       ],
       keyPoints: [
-        'Axillary nerve and posterior circumflex humeral vessels pass through the quadrangular space.',
-        'The radial nerve and profunda brachii artery exit the axilla via the triangular interval.'
+        '**Axillary nerve** and **posterior circumflex humeral vessels** pass through the quadrangular space.',
+        'The **radial nerve** and **profunda brachii artery** exit the axilla via the triangular interval.'
       ],
       sourceRefs: ul([112, 114, 115, 116, 117])
     }
@@ -406,11 +406,11 @@ const lesson4: Draft = {
       title: 'Anterior Compartment of the Arm',
       kind: 'structure',
       paragraphs: [
-        'The arm is divided into anterior (flexor) and posterior (extensor) compartments by the humerus and medial and lateral intermuscular septa (slides 121, 122).',
-        'The anterior compartment contains three muscles innervated by the musculocutaneous nerve (C5–C7) (slides 118, 123):',
-        '• Biceps brachii: Consists of a short head (originating from the tip of the coracoid process) and a long head (originating from the supraglenoid tubercle, with an intracapsular tendon) (slide 124). It inserts into the radial tuberosity and sends the bicipital aponeurosis into the deep fascia of the forearm. It is the most powerful supinator of the flexed forearm and a potent elbow flexor (slides 124, 125).',
-        '• Coracobrachialis: Arises from the coracoid process and inserts onto the medial border of the humeral shaft (slide 126). It is pierced by the musculocutaneous nerve and acts to flex and adduct the arm.',
-        '• Brachialis: Arises from the distal half of the anterior humerus and inserts onto the coronoid process and ulnar tuberosity (slide 127). It is the workhorse flexor of the elbow, generating powerful flexion regardless of forearm pronation or supination (slide 127).'
+        'The arm is divided into anterior (**flexor**) and posterior (**extensor**) compartments by the humerus and medial and lateral intermuscular septa (slides 121, 122).',
+        'The anterior compartment contains **three muscles** innervated by the musculocutaneous nerve (C5–C7) (slides 118, 123):',
+        '• **Biceps brachii**: Consists of a short head (originating from the tip of the coracoid process) and a long head (originating from the supraglenoid tubercle, with an **intracapsular tendon**) (slide 124). It inserts into the **radial tuberosity** and sends the bicipital aponeurosis into the deep fascia of the forearm. It is the most powerful supinator of the **flexed forearm** and a potent elbow flexor (slides 124, 125).',
+        '• **Coracobrachialis**: Arises from the coracoid process and inserts onto the **medial border** of the humeral shaft (slide 126). It is **pierced** by the musculocutaneous nerve and acts to flex and adduct the arm.',
+        '• **Brachialis**: Arises from the distal half of the anterior humerus and inserts onto the coronoid process and **ulnar tuberosity** (slide 127). It is the workhorse flexor of the elbow, generating powerful flexion **regardless** of forearm pronation or supination (slide 127).'
       ],
       steps: [
         { label: 'Biceps brachii', detail: 'Short head (coracoid) + long head (supraglenoid); inserts on radial tuberosity; powerful supinator and flexor (slides 124, 125).' },
@@ -422,8 +422,8 @@ const lesson4: Draft = {
         { term: 'Bicipital aponeurosis', meaning: 'Fibrous expansion of biceps tendon passing medially over the brachial artery and median nerve.' }
       ],
       keyPoints: [
-        'Biceps brachii supinates the flexed forearm; brachialis is the primary flexor in all rotational positions.',
-        'The musculocutaneous nerve pierces coracobrachialis and terminates as the lateral cutaneous nerve of the forearm.'
+        '**Biceps brachii** supinates the flexed forearm; **brachialis** is the primary flexor in *all* rotational positions.',
+        'The **musculocutaneous nerve** pierces **coracobrachialis** and terminates as the lateral cutaneous nerve of the forearm.'
       ],
       sourceRefs: ul([118, 123, 124, 126, 127])
     },
@@ -431,12 +431,12 @@ const lesson4: Draft = {
       title: 'Posterior Compartment of the Arm',
       kind: 'structure',
       paragraphs: [
-        'The posterior compartment of the arm is occupied primarily by the triceps brachii muscle, innervated by the radial nerve (C6–C8) (slides 128, 129).',
-        'Triceps brachii has three heads of origin:',
-        '• Long head: Arises from the infraglenoid tubercle of the scapula. Because it crosses the glenohumeral joint, it assists in adduction and extension of the arm in addition to stabilizing the abducted shoulder (slide 128).',
-        '• Lateral head: Arises from the posterior humerus superior to the radial groove (slide 128).',
-        '• Medial head: Arises from the extensive posterior surface of the humerus inferior to the radial groove (slide 128).',
-        'All three heads converge onto a common tendon that inserts onto the proximal olecranon process of the ulna, acting as the primary extensor of the elbow joint (slides 128, 129).'
+        'The posterior compartment of the arm is occupied primarily by the triceps brachii muscle, innervated by the radial nerve (**C6–C8**) (slides 128, 129).',
+        'Triceps brachii has **three heads** of origin:',
+        '• **Long head**: Arises from the infraglenoid tubercle of the scapula. Because it crosses the **glenohumeral joint**, it assists in adduction and extension of the arm in addition to stabilizing the abducted shoulder (slide 128).',
+        '• **Lateral head**: Arises from the posterior humerus **superior** to the radial groove (slide 128).',
+        '• **Medial head**: Arises from the extensive posterior surface of the humerus **inferior** to the radial groove (slide 128).',
+        'All three heads converge onto a common tendon that inserts onto the proximal **olecranon process** of the ulna, acting as the **primary extensor** of the elbow joint (slides 128, 129).'
       ],
       steps: [
         { label: 'Long head', detail: 'Originates from infraglenoid tubercle; crosses shoulder and elbow joints (slide 128).' },
@@ -449,8 +449,8 @@ const lesson4: Draft = {
         { term: 'Radial groove', meaning: 'Spiral groove on posterior humerus carrying radial nerve and profunda brachii artery.' }
       ],
       keyPoints: [
-        'Triceps brachii is innervated by the radial nerve and inserts on the olecranon process.',
-        'The long head of triceps crosses both shoulder and elbow joints, helping prevent inferior humeral displacement.'
+        '**Triceps brachii** is innervated by the **radial nerve** and inserts on the olecranon process.',
+        'The **long head of triceps** crosses both shoulder and elbow joints, helping prevent **inferior humeral displacement**.'
       ],
       sourceRefs: ul([128, 129])
     },
@@ -459,15 +459,15 @@ const lesson4: Draft = {
       kind: 'structure',
       figure: 'upper-limb:cubital-fossa',
       paragraphs: [
-        'The cubital fossa is a triangular space situated on the anterior aspect of the elbow (slides 131, 134). It is defined by three strict boundaries:',
-        '• Superior border (base): An imaginary horizontal line between the medial and lateral epicondyles of the humerus (slide 134).',
-        '• Medial border: The lateral margin of pronator teres (slide 134).',
-        '• Lateral border: The medial margin of brachioradialis (slide 134).',
-        '• Apex: Formed distally where brachioradialis crosses anterior to pronator teres (slide 134).',
-        '• Floor: Formed proximally by brachialis and distally by supinator (slide 134).',
-        '• Roof: Formed by skin, superficial fascia containing the median cubital vein, and deep fascia reinforced by the bicipital aponeurosis (which separates the superficial vein from the deeper brachial artery) (slides 134, 135).',
+        'The cubital fossa is a triangular space situated on the anterior aspect of the elbow (slides 131, 134). It is defined by **three** strict **boundaries**:',
+        '• **Superior border** (base): An imaginary horizontal line between the medial and lateral epicondyles of the humerus (slide 134).',
+        '• **Medial border**: The lateral margin of pronator teres (slide 134).',
+        '• **Lateral border**: The medial margin of brachioradialis (slide 134).',
+        '• **Apex**: Formed distally where brachioradialis crosses anterior to pronator teres (slide 134).',
+        '• **Floor**: Formed proximally by brachialis and distally by supinator (slide 134).',
+        '• **Roof**: Formed by skin, superficial fascia containing the median cubital vein, and deep fascia reinforced by the bicipital aponeurosis (which separates the superficial vein from the deeper brachial artery) (slides 134, 135).',
         'The four structures within the cubital fossa, ordered from medial to lateral (mnemonic MBBR: Median, Brachial, Biceps, Radial) (slides 134, 135):',
-        '1. Median nerve | 2. Brachial artery and its bifurcation into radial and ulnar arteries | 3. Biceps brachii tendon | 4. Radial nerve (sheltered deep between brachialis and brachioradialis).'
+        '1. Median nerve | 2. Brachial artery and its bifurcation into radial and ulnar arteries | 3. **Biceps brachii tendon** | 4. Radial nerve (sheltered deep between brachialis and brachioradialis).'
       ],
       steps: [
         { label: '1. Median nerve (most medial)', detail: 'Runs medial to the brachial artery, leaving the fossa between the heads of pronator teres (slide 134).' },
@@ -480,8 +480,8 @@ const lesson4: Draft = {
         { term: 'Median cubital vein', meaning: 'Superficial vein in fossa roof commonly used for venipuncture.' }
       ],
       keyPoints: [
-        'Cubital fossa contents from medial to lateral: Median nerve, Brachial artery, Biceps tendon, Radial nerve (MBBR).',
-        'The bicipital aponeurosis protects the brachial artery and median nerve during venipuncture of the median cubital vein.'
+        '**Cubital fossa** contents from medial to lateral: **Median nerve**, Brachial artery, Biceps tendon, Radial nerve (MBBR).',
+        'The **bicipital aponeurosis** protects the **brachial artery** and median nerve during venipuncture of the median cubital vein.'
       ],
       sourceRefs: ul([131, 134, 135, 191])
     }
@@ -515,10 +515,10 @@ const lesson5: Draft = {
       title: 'Anterior Forearm: Flexor-Pronator Compartment',
       kind: 'structure',
       paragraphs: [
-        'The anterior compartment of the forearm contains eight muscles arranged in three layers: superficial (4), intermediate (1), and deep (3) (slides 137, 141).',
-        '• Superficial layer (4): Pronator teres, Flexor carpi radialis (FCR), Palmaris longus, and Flexor carpi ulnaris (FCU). All four arise from a common flexor origin on the medial epicondyle of the humerus (slide 137). FCU is unique in inserting into the pisiform and being innervated by the ulnar nerve (all others by the median nerve) (slides 138, 141).',
-        '• Intermediate layer (1): Flexor digitorum superficialis (FDS). Arises from humeroulnar and radial heads; its four tendons pass through the carpal tunnel, splitting into two slips on the middle phalanges of digits 2–5 to flex the proximal interphalangeal (PIP) joints (slide 140). Innervated by the median nerve.',
-        '• Deep layer (3): Flexor digitorum profundus (FDP), Flexor pollicis longus (FPL), and Pronator quadratus (PQ) (slide 141). FDP tendons pass through the split in FDS tendons to insert on the distal phalanges, flexing the distal interphalangeal (DIP) joints. FDP has dual innervation: medial half (digits 4 & 5) by the ulnar nerve, and lateral half (digits 2 & 3) by the anterior interosseous nerve (AIN). FPL and PQ are supplied entirely by the AIN (slides 141, 196).'
+        'The anterior compartment of the forearm contains **eight muscles** arranged in three layers: superficial (4), intermediate (1), and deep (3) (slides 137, 141).',
+        '• Superficial layer (4): Pronator teres, Flexor carpi radialis (**FCR**), Palmaris longus, and Flexor carpi ulnaris (**FCU**). All four arise from a common flexor origin on the medial epicondyle of the humerus (slide 137). FCU is unique in inserting into the pisiform and being innervated by the ulnar nerve (all others by the median nerve) (slides 138, 141).',
+        '• Intermediate layer (1): Flexor digitorum superficialis (**FDS**). Arises from humeroulnar and radial heads; its four tendons pass through the carpal tunnel, splitting into two slips on the middle phalanges of **digits 2–5** to flex the proximal interphalangeal (**PIP**) joints (slide 140). Innervated by the median nerve.',
+        '• Deep layer (3): Flexor digitorum profundus (**FDP**), Flexor pollicis longus (**FPL**), and Pronator quadratus (**PQ**) (slide 141). FDP tendons pass through the split in FDS tendons to insert on the distal phalanges, flexing the distal interphalangeal (**DIP**) joints. FDP has **dual innervation**:\n- Medial half (**digits 4 & 5**) by the ulnar nerve.\n- Lateral half (**digits 2 & 3**) by the anterior interosseous nerve (**AIN**).\nFPL and PQ are supplied entirely by the AIN (slides 141, 196).'
       ],
       steps: [
         { label: 'Superficial flexors', detail: 'Pronator teres, FCR, Palmaris longus (median nerve) and FCU (ulnar nerve) (slides 137, 138).' },
@@ -531,8 +531,8 @@ const lesson5: Draft = {
         { term: 'AIN', meaning: 'Anterior interosseous nerve; motor branch of median nerve supplying deep forearm flexors.' }
       ],
       keyPoints: [
-        'All anterior forearm muscles are median-innervated except FCU and the medial half of FDP (ulnar nerve).',
-        'FDS flexes PIP joints; FDP flexes DIP joints; AIN integrity is verified by the "OK" sign.'
+        'All anterior forearm muscles are **median-innervated** *except* **FCU** and the medial half of FDP (ulnar nerve).',
+        '**FDS** flexes **PIP** joints; FDP flexes DIP joints; AIN integrity is verified by the "OK" sign.'
       ],
       sourceRefs: ul([137, 138, 140, 141, 196])
     },
@@ -540,11 +540,11 @@ const lesson5: Draft = {
       title: 'Posterior Forearm: Extensor-Supinator Compartment',
       kind: 'structure',
       paragraphs: [
-        'The posterior compartment contains twelve muscles innervated by the radial nerve or its deep motor branch, the posterior interosseous nerve (PIN) (slides 146, 155). Most originate from the common extensor origin on the lateral humeral epicondyle.',
-        'The muscles are grouped into three functional sets (slides 155, 157, 165):',
-        '• Mobile wad of three: Brachioradialis (flexes elbow in mid-pronation; radial nerve), Extensor carpi radialis longus (ECRL; radial nerve), and Extensor carpi radialis brevis (ECRB; deep radial/PIN) (slides 157–160).',
-        '• Superficial extensor layer (4): Extensor digitorum (ED; extends digits at MCP joints), Extensor digiti minimi (EDM; extends little finger), Extensor carpi ulnaris (ECU; extends and adducts wrist), and Anconeus (assists extension and stabilizes ulna) (slides 161–164, 189).',
-        '• Deep extensor layer (5): Supinator (encircles radius; pierced by PIN), Abductor pollicis longus (APL), Extensor pollicis brevis (EPB), Extensor pollicis longus (EPL), and Extensor indicis (EI) (slides 165, 167–172).'
+        'The posterior compartment contains **twelve muscles** innervated by the radial nerve or its deep motor branch, the posterior interosseous nerve (**PIN**) (slides 146, 155). Most originate from the common extensor origin on the lateral humeral epicondyle.',
+        'The muscles are grouped into **three functional sets** (slides 155, 157, 165):',
+        '• **Mobile wad of three**: Brachioradialis (flexes elbow in mid-pronation; radial nerve), Extensor carpi radialis longus (**ECRL**; radial nerve), and Extensor carpi radialis brevis (**ECRB**; deep radial/PIN) (slides 157–160).',
+        '• **Superficial extensor layer** (4):\n- Extensor digitorum (**ED**; extends digits at **MCP joints**).\n- Extensor digiti minimi (**EDM**; extends little finger).\n- Extensor carpi ulnaris (**ECU**; extends and adducts wrist).\n- Anconeus (assists extension and stabilizes ulna) (slides 161–164, 189).',
+        '• **Deep extensor layer** (5):\n- Supinator (encircles radius; **pierced by PIN**).\n- Abductor pollicis longus (**APL**).\n- Extensor pollicis brevis (**EPB**).\n- Extensor pollicis longus (**EPL**).\n- Extensor indicis (**EI**) (slides 165, 167–172).'
       ],
       steps: [
         { label: 'Mobile wad of three', detail: 'Brachioradialis, ECRL, ECRB; originate from lateral supracondylar ridge (slides 157–160).' },
@@ -557,8 +557,8 @@ const lesson5: Draft = {
         { term: 'Mobile wad', meaning: 'Brachioradialis, ECRL, and ECRB along the lateral forearm.' }
       ],
       keyPoints: [
-        'All posterior forearm muscles are innervated by the radial nerve (directly or via PIN).',
-        'The PIN pierces the supinator and supplies the deep extensor group.'
+        'All posterior forearm muscles are innervated by the **radial nerve** (directly or via **PIN**).',
+        'The **PIN** pierces the **supinator** and supplies the deep extensor group.'
       ],
       sourceRefs: ul([155, 157, 161, 162, 165, 167, 168, 169, 170, 172])
     },
@@ -567,18 +567,18 @@ const lesson5: Draft = {
       kind: 'structure',
       figure: 'upper-limb:extensor-compartments',
       paragraphs: [
-        'At the dorsal aspect of the wrist, the extensor retinaculum forms six separate fibro-osseous compartments through which tendons pass lined by synovial sheaths (slide 178):',
-        '• Compartment 1: Abductor pollicis longus (APL) and Extensor pollicis brevis (EPB) — site of De Quervain’s tenosynovitis.',
-        '• Compartment 2: Extensor carpi radialis longus (ECRL) and Extensor carpi radialis brevis (ECRB).',
-        '• Compartment 3: Extensor pollicis longus (EPL) — hooks medially around the dorsal tubercle of the radius (Lister’s tubercle).',
-        '• Compartment 4: Extensor digitorum (ED) and Extensor indicis (EI).',
-        '• Compartment 5: Extensor digiti minimi (EDM).',
-        '• Compartment 6: Extensor carpi ulnaris (ECU).',
+        'At the dorsal aspect of the wrist, the extensor retinaculum forms six separate **fibro-osseous compartments** through which tendons pass lined by synovial sheaths (slide 178):',
+        '• **Compartment 1**: Abductor pollicis longus (APL) and Extensor pollicis brevis (EPB) — site of De Quervain’s tenosynovitis.',
+        '• **Compartment 2**: Extensor carpi radialis longus (ECRL) and Extensor carpi radialis brevis (ECRB).',
+        '• **Compartment 3**: Extensor pollicis longus (EPL) — hooks medially around the **dorsal tubercle** of the radius (Lister’s tubercle).',
+        '• **Compartment 4**: Extensor digitorum (ED) and Extensor indicis (EI).',
+        '• **Compartment 5**: Extensor digiti minimi (EDM).',
+        '• **Compartment 6**: Extensor carpi ulnaris (ECU).',
         'The anatomical snuffbox is a triangular hollow on the posterolateral wrist seen during active thumb extension (slides 179–183):',
-        '• Lateral (anterior) border: Tendons of APL and EPB (Compartment 1).',
-        '• Medial (posterior) border: Tendon of EPL (Compartment 3).',
-        '• Floor: Formed by the scaphoid proximally, trapezium distally, and base of the 1st metacarpal (slide 180).',
-        '• Contents: The radial artery traverses the floor before piercing the first dorsal interosseous muscle (slide 182). Superficial branch of radial nerve and cephalic vein cross the roof. Tenderness in the snuffbox floor strongly suggests a scaphoid fracture (slide 180).'
+        '• **Lateral** (anterior) **border**: Tendons of APL and EPB (Compartment 1).',
+        '• **Medial** (posterior) border: Tendon of EPL (Compartment 3).',
+        '• **Floor**: Formed by the scaphoid proximally, trapezium distally, and base of the 1st metacarpal (slide 180).',
+        '• **Contents**: The radial artery traverses the floor before piercing the first dorsal interosseous muscle (slide 182). Superficial branch of radial nerve and cephalic vein cross the roof. Tenderness in the snuffbox floor strongly suggests a **scaphoid fracture** (slide 180).'
       ],
       steps: [
         { label: 'Compartment 1', detail: 'APL and EPB; forms lateral border of snuffbox; involved in De Quervain’s tenosynovitis (slides 178, 179).' },
@@ -592,8 +592,8 @@ const lesson5: Draft = {
         { term: 'De Quervain’s tenosynovitis', meaning: 'Stenosing tenosynovitis of the first extensor compartment (APL and EPB).' }
       ],
       keyPoints: [
-        'Snuffbox lateral border = APL + EPB (compartment 1); medial border = EPL (compartment 3).',
-        'The radial artery lies in the floor of the snuffbox against the scaphoid bone.'
+        '**Snuffbox** lateral border = **APL + EPB** (compartment 1); medial border = EPL (compartment 3).',
+        'The **radial artery** lies in the floor of the snuffbox against the **scaphoid** bone.'
       ],
       sourceRefs: ul([178, 179, 180, 182, 183])
     }
@@ -627,12 +627,12 @@ const lesson6: Draft = {
       title: 'The Axillary Artery and Scapular Anastomosis',
       kind: 'pathway',
       paragraphs: [
-        'The main arterial stem of the upper limb begins as the subclavian artery, which becomes the axillary artery at the lateral border of the 1st rib (slides 199, 201). The axillary artery terminates at the lower border of teres major, where it continues as the brachial artery (slides 201, 206).',
+        'The main arterial stem of the upper limb begins as the subclavian artery, which becomes the axillary artery at the **lateral border of the 1st rib** (slides 199, 201). The axillary artery terminates at the **lower border of teres major**, where it continues as the brachial artery (slides 201, 206).',
         'The axillary artery is divided into three parts by pectoralis minor (slides 202–204):',
-        '• 1st part (medial/proximal to pectoralis minor): 1 branch — Superior thoracic artery (supplies upper thoracic wall) (slide 202).',
-        '• 2nd part (deep to pectoralis minor): 2 branches — Thoracoacromial artery (gives pectoral, acromial, clavicular, and deltoid branches) and Lateral thoracic artery (runs with long thoracic nerve) (slide 203).',
-        '• 3rd part (lateral/distal to pectoralis minor): 3 branches — Subscapular artery (largest branch, dividing into circumflex scapular and thoracodorsal arteries), Anterior circumflex humeral artery, and Posterior circumflex humeral artery (travels through quadrangular space with axillary nerve) (slide 204).',
-        'The scapular anastomosis creates an extensive network linking branches of the subclavian artery (suprascapular and dorsal scapular arteries) with branches of the third part of the axillary artery (circumflex scapular and thoracodorsal) (slides 204, 210). This permits retrograde collateral perfusion to the arm if the axillary artery is ligated proximal to the subscapular artery.'
+        '• **1st part** (medial/proximal to pectoralis minor): 1 branch — Superior thoracic artery (supplies upper thoracic wall) (slide 202).',
+        '• **2nd part** (deep to pectoralis minor): 2 branches — Thoracoacromial artery (gives **pectoral**, **acromial**, **clavicular**, and **deltoid** branches) and Lateral thoracic artery (runs with **long thoracic nerve**) (slide 203).',
+        '• **3rd part** (lateral/distal to pectoralis minor): 3 branches — Subscapular artery (**largest branch**, dividing into circumflex scapular and thoracodorsal arteries), Anterior circumflex humeral artery, and Posterior circumflex humeral artery (travels through quadrangular space with **axillary nerve**) (slide 204).',
+        'The scapular anastomosis creates an extensive network linking branches of the subclavian artery (suprascapular and dorsal scapular arteries) with branches of the third part of the axillary artery (circumflex scapular and thoracodorsal) (slides 204, 210). This permits **retrograde collateral perfusion** to the arm if the axillary artery is **ligated** proximal to the subscapular artery.'
       ],
       steps: [
         { label: 'Part 1 (1 branch)', detail: 'Superior thoracic artery (slide 202).' },
@@ -645,8 +645,8 @@ const lesson6: Draft = {
         { term: 'Thoracoacromial trunk', meaning: 'Branch of 2nd part of axillary artery giving pectoral, acromial, clavicular, and deltoid twigs.' }
       ],
       keyPoints: [
-        'Pectoralis minor divides the axillary artery: Part 1 has 1 branch, Part 2 has 2 branches, Part 3 has 3 branches.',
-        'The scapular anastomosis protects blood supply to the limb in cases of proximal axillary occlusion.'
+        '**Pectoralis minor** divides the axillary artery: Part 1 has **1** branch, Part 2 has 2 branches, Part 3 has 3 branches.',
+        'The **scapular anastomosis** protects blood supply to the limb in cases of **proximal axillary occlusion**.'
       ],
       sourceRefs: ul([201, 202, 203, 204, 206, 210])
     },
@@ -654,11 +654,11 @@ const lesson6: Draft = {
       title: 'Brachial, Radial and Ulnar Arteries',
       kind: 'pathway',
       paragraphs: [
-        'The brachial artery begins at the lower border of teres major and descends in the medial arm accompanied by the median nerve (slides 206, 220).',
-        'In the proximal arm, it gives off its largest branch, the profunda brachii (deep artery of arm), which travels with the radial nerve into the radial groove (slides 208, 221). It also gives the superior and inferior ulnar collateral arteries, which contribute to the peri-articular anastomosis around the elbow (slides 208, 210).',
-        'In the cubital fossa, opposite the neck of the radius, the brachial artery bifurcates into its terminal branches (slides 211, 215, 225):',
-        '• Radial artery: Passes deep to brachioradialis in the forearm; becomes palpable at the wrist lateral to FCR tendon; enters the anatomical snuffbox, passes between the heads of the 1st dorsal interosseous muscle, and forms the deep palmar arch (slides 215, 217).',
-        '• Ulnar artery: Larger terminal branch; passes deep to pronator teres and joins the ulnar nerve; gives off the common interosseous artery (which splits into anterior and posterior interosseous arteries); enters the palm superficial to the flexor retinaculum to form the superficial palmar arch (slides 211, 225, 227).'
+        'The brachial artery begins at the lower border of teres major and descends in the **medial arm** accompanied by the median nerve (slides 206, 220).',
+        'In the proximal arm, it gives off its largest branch, the profunda brachii (deep artery of arm), which travels with the radial nerve into the radial groove (slides 208, 221). It also gives the **superior** and **inferior ulnar collateral arteries**, which contribute to the **peri-articular anastomosis** around the elbow (slides 208, 210).',
+        'In the cubital fossa, opposite the neck of the radius, the brachial artery **bifurcates** into its terminal branches (slides 211, 215, 225):',
+        '• **Radial artery**: Passes deep to brachioradialis in the forearm; becomes palpable at the wrist lateral to **FCR** tendon; enters the anatomical snuffbox, passes between the heads of the 1st dorsal interosseous muscle, and forms the deep palmar arch (slides 215, 217).',
+        '• **Ulnar artery**: Larger terminal branch; passes deep to pronator teres and joins the ulnar nerve; gives off the common interosseous artery (which splits into anterior and posterior interosseous arteries); enters the palm superficial to the flexor retinaculum to form the superficial palmar arch (slides 211, 225, 227).'
       ],
       steps: [
         { label: 'Profunda brachii', detail: 'Accompanies radial nerve in the spiral groove; supplies posterior compartment (slide 221).' },
@@ -671,8 +671,8 @@ const lesson6: Draft = {
         { term: 'Superficial palmar arch', meaning: 'Arterial arcade formed predominantly by the ulnar artery across the mid-palm.' }
       ],
       keyPoints: [
-        'The brachial artery bifurcates into radial and ulnar arteries in the cubital fossa.',
-        'The radial artery forms the deep palmar arch; the ulnar artery forms the superficial palmar arch.'
+        'The **brachial artery** bifurcates into **radial** and ulnar arteries in the cubital fossa.',
+        'The **radial artery** forms the **deep palmar arch**; the ulnar artery forms the superficial palmar arch.'
       ],
       sourceRefs: ul([206, 208, 211, 215, 217, 220, 221, 225, 227])
     },
@@ -680,10 +680,10 @@ const lesson6: Draft = {
       title: 'Peripheral Nerves: Course, Distribution and Lesions',
       kind: 'mechanism',
       paragraphs: [
-        'The three major nerves supplying the forearm and hand are the median, radial, and ulnar nerves:',
-        '• Median nerve (C5–T1): Descends anteromedially in the arm with the brachial artery without giving motor branches in the arm (slides 220, 230). It traverses the cubital fossa, passes between the heads of pronator teres, and supplies all anterior forearm flexors except FCU and medial FDP (slide 229). It enters the hand through the carpal tunnel, supplying the thenar LOAF muscles (Lumbricals 1 & 2, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis superficial head) and sensation to the lateral 3½ digits. Proximal lesion causes "hand of benediction" when attempting to make a fist; chronic compression causes carpal tunnel syndrome with thenar atrophy.',
-        '• Ulnar nerve (C8–T1): Descends along the medial arm, pierces the medial intermuscular septum, and passes posterior to the medial epicondyle (cubital tunnel) (slide 238). It supplies FCU and the medial half of FDP. It enters the hand through Guyon’s canal, supplying hypothenar muscles, all interossei, adductor pollicis, medial two lumbricals, and sensation to the medial 1½ digits. Injury produces a "claw hand" (Klumpke-like deformity) due to loss of lumbrical flexion of MCP and extension of IP joints.',
-        '• Radial nerve (C5–T1): Traverses the triangular interval and radial groove with profunda brachii (slides 221, 232). It supplies triceps, brachioradialis, and ECRL before dividing into superficial sensory (dorsum of hand) and deep motor (PIN) branches (slides 232, 234). Midshaft humeral fractures injure the radial nerve in the spiral groove, leading to wrist drop (inability to extend wrist and MCP joints).'
+        'The **three major nerves** supplying the forearm and hand are the **median**, **radial**, and **ulnar** nerves:',
+        '• **Median nerve** (**C5–T1**): Descends anteromedially in the arm with the brachial artery without giving motor branches in the arm (slides 220, 230). It traverses the cubital fossa, passes between the heads of pronator teres, and supplies all anterior forearm flexors *except* **FCU** and **medial FDP** (slide 229). It enters the hand through the carpal tunnel, supplying the thenar LOAF muscles (Lumbricals 1 & 2, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis superficial head) and sensation to the **lateral 3½ digits**. Proximal lesion causes "hand of benediction" when attempting to make a fist; chronic compression causes carpal tunnel syndrome with **thenar atrophy**.',
+        '• **Ulnar nerve** (**C8–T1**): Descends along the medial arm, pierces the **medial intermuscular septum**, and passes posterior to the medial epicondyle (**cubital tunnel**) (slide 238). It supplies FCU and the medial half of FDP. It enters the hand through Guyon’s canal, supplying hypothenar muscles, all interossei, adductor pollicis, medial two lumbricals, and sensation to the **medial 1½ digits**. Injury produces a "claw hand" (**Klumpke-like deformity**) due to loss of lumbrical flexion of **MCP** and extension of **IP** joints.',
+        '• **Radial nerve** (C5–T1): Traverses the triangular interval and radial groove with profunda brachii (slides 221, 232). It supplies triceps, brachioradialis, and **ECRL** before dividing into superficial sensory (dorsum of hand) and deep motor (**PIN**) branches (slides 232, 234). **Midshaft humeral fractures** injure the radial nerve in the **spiral groove**, leading to wrist drop (inability to extend wrist and MCP joints).'
       ],
       steps: [
         { label: 'Median nerve', detail: 'Arm transit without branches; carpal tunnel; LOAF hand muscles; sensory to lateral 3½ digits (slides 229, 230).' },
@@ -704,9 +704,9 @@ const lesson6: Draft = {
         { term: 'Carpal tunnel syndrome', meaning: 'Compression of the median nerve within the carpal tunnel beneath the flexor retinaculum.' }
       ],
       keyPoints: [
-        'Radial nerve injury in the spiral groove produces wrist drop with preserved triceps function.',
-        'The ulnar nerve is vulnerable behind the medial epicondyle; injury impairs intrinsic hand fine motor control.',
-        'The median nerve supplies LOAF muscles in the hand and sensation to the lateral 3½ digits.'
+        '**Radial nerve** injury in the **spiral groove** produces wrist drop with preserved triceps function.',
+        'The **ulnar nerve** is vulnerable behind the **medial epicondyle**; injury impairs intrinsic hand fine motor control.',
+        'The **median nerve** supplies **LOAF** muscles in the hand and sensation to the lateral 3½ digits.'
       ],
       sourceRefs: ul([220, 221, 229, 230, 232, 234, 238])
     }
