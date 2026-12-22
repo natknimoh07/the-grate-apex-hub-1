@@ -44,6 +44,7 @@ import { notes as vitaminAAndVision } from '@/data/textbook-notes/vitamin-a-and-
 import { notes as generalAnatomy } from '@/data/textbook-notes/general-anatomy';
 import { notes as generalHistology } from '@/data/textbook-notes/general-histology';
 import { notes as embryologyLectures } from '@/data/textbook-notes/embryology';
+import { notes as embryologyIntro } from '@/data/textbook-notes/embryology-intro';
 import { notes as embryologyMore } from '@/data/textbook-notes/embryology-more';
 import { notes as embryologySystems } from '@/data/textbook-notes/embryology-systems';
 import { notes as gastrointestinalSystemMicro } from '@/data/textbook-notes/gastrointestinal-system-micro';
@@ -80,7 +81,7 @@ const byTopic: Record<string, TextbookNotes> = {
   'urinary-system-gross': urinarySystemGross,
   'cardiovascular-system-micro': cardiovascularSystemMicro,
   'respiratory-system-micro': respiratorySystemMicro,
-  embryology: { ...embryologyLectures, ...embryologyMore, ...embryologySystems },
+  embryology: { ...embryologyLectures, ...embryologyMore, ...embryologyIntro, ...embryologySystems },
   'gastrointestinal-system-micro': gastrointestinalSystemMicro,
 };
 

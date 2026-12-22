@@ -42,6 +42,7 @@ import { teaching as vitaminAAndVision } from '@/data/teaching/vitamin-a-and-vis
 import { teaching as generalAnatomy } from '@/data/teaching/general-anatomy';
 import { teaching as generalHistology } from '@/data/teaching/general-histology';
 import { teaching as embryologyLectures } from '@/data/teaching/embryology';
+import { teaching as embryologyIntro } from '@/data/teaching/embryology-intro';
 import { teaching as embryologyMore } from '@/data/teaching/embryology-more';
 import { teaching as embryologySystems } from '@/data/teaching/embryology-systems';
 import { teaching as gastrointestinalSystemMicro } from '@/data/teaching/gastrointestinal-system-micro';
@@ -79,7 +80,7 @@ const byTopic: Record<string, Teaching> = {
   'respiratory-physiology': respiratoryPhysiology,
   'respiratory-system-gross': respiratorySystemGross,
   'respiratory-system-micro': respiratorySystemMicro,
-  embryology: { ...embryologyLectures, ...embryologyMore, ...embryologySystems },
+  embryology: { ...embryologyLectures, ...embryologyMore, ...embryologyIntro, ...embryologySystems },
   'gastrointestinal-system-micro': gastrointestinalSystemMicro,
   histology: generalHistology,
   'vitamin-a-and-vision': vitaminAAndVision,

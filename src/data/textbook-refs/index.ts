@@ -43,6 +43,7 @@ import { textbookPages as vitaminAAndVision } from '@/data/textbook-refs/vitamin
 import { textbookPages as generalAnatomy } from '@/data/textbook-refs/general-anatomy';
 import { textbookPages as generalHistology } from '@/data/textbook-refs/general-histology';
 import { textbookPages as embryologyLectures } from '@/data/textbook-refs/embryology';
+import { textbookPages as embryologyIntro } from '@/data/textbook-refs/embryology-intro';
 import { textbookPages as embryologyMore } from '@/data/textbook-refs/embryology-more';
 import { textbookPages as embryologySystems } from '@/data/textbook-refs/embryology-systems';
 import { textbookPages as gastrointestinalSystemMicro } from '@/data/textbook-refs/gastrointestinal-system-micro';
@@ -79,7 +80,7 @@ const byTopic: Record<string, TextbookPages> = {
   "urinary-system-gross": urinarySystemGross,
   "cardiovascular-system-micro": cardiovascularSystemMicro,
   "respiratory-system-micro": respiratorySystemMicro,
-  "embryology": { ...embryologyLectures, ...embryologyMore, ...embryologySystems },
+  "embryology": { ...embryologyLectures, ...embryologyMore, ...embryologyIntro, ...embryologySystems },
   "gastrointestinal-system-micro": gastrointestinalSystemMicro,
 };
 

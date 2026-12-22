@@ -9,11 +9,15 @@
 // Reference (clarification only): Langman's Medical Embryology and Moore's The Developing Human
 // for the textbook explanations; OpenStax Anatomy and Physiology (CC BY 4.0) for the pictures.
 import type { SourceDiscrepancy, SourceReference } from '@/data/lesson-types';
-import { slides, type ConceptDraft } from '@/data/topics/build';
+import { pages, slides, type ConceptDraft } from '@/data/topics/build';
 
 export const TOPIC_ID = 'embryology';
 
 export const em = (numbers: number[]): SourceReference[] => slides('anat-embryo-early', numbers);
+
+// The three files added on 2026-12-22 (lessons 16–18): the L1 overview lecture and two lecture summaries (page N = page of the PDF).
+const sumFert = (numbers: number[]): SourceReference[] => pages('anat-embryo-fert-cleavage-summary', numbers);
+const sumGamete = (numbers: number[]): SourceReference[] => pages('anat-embryo-gametogenesis-summary', numbers);
 
 const L = (n: number) => `${TOPIC_ID}-${n}`;
 
@@ -85,6 +89,56 @@ export type ConceptId = keyof typeof concepts;
 const LANGMAN: SourceReference[] = [];
 
 export const discrepancies: SourceDiscrepancy[] = [
+  {
+    id: 'superfecundation-definition',
+    concept: 'What superfecundation means',
+    status: 'resolved',
+    statements: [
+      { text: 'Fertilization summary, p. 3: superfecundation is “a condition where two pregnancies occur in the same uterus, separated by several weeks”.', sourceRefs: sumFert([3]) },
+      { text: 'Langman and Moore: superfecundation is the fertilization of two oocytes of the same cycle by sperm from separate acts of intercourse; a second pregnancy begun while one is already established, weeks apart, is superfetation.', sourceRefs: LANGMAN },
+    ],
+    resolution: { text: 'The summary describes superfetation; learn the textbook definitions of both terms.', sourceRefs: LANGMAN },
+  },
+  {
+    id: 'pronuclei-fuse',
+    concept: 'Whether the pronuclei fuse before the first division',
+    status: 'resolved',
+    statements: [
+      { text: 'Gametogenesis summary, p. 3: male and female pronuclei fuse to restore the diploid (46) state before the first mitotic cleavage.', sourceRefs: sumGamete([3]) },
+      { text: 'Fertilization summary, p. 1: the pronuclei duplicate their DNA separately before combining into a common mitotic spindle. Slide 28 of the main deck: the pronuclei lose their nuclear envelopes and their chromosomes mingle.', sourceRefs: [...sumFert([1]), ...em([28])] },
+    ],
+    resolution: { text: 'The nuclear envelopes break down and the chromosomes join on one spindle; the pronuclei do not make a single nucleus first.', sourceRefs: LANGMAN },
+  },
+  {
+    id: 'hatching-days',
+    concept: 'When the blastocyst hatches',
+    status: 'unresolved',
+    statements: [
+      { text: 'Fertilization summary, p. 2: hatching typically occurs between days 6 and 9 after fertilization.', sourceRefs: sumFert([2]) },
+      { text: 'Langman: the blastocyst hatches about day 5 to 6 and implantation begins about day 6.', sourceRefs: LANGMAN },
+    ],
+    note: 'Hatching must come before attachment, so learn it as just before implantation (about day 5–6); ask the lecturer about “6 to 9”.',
+  },
+  {
+    id: 'oocyte-arrest-length',
+    concept: 'How long the oocyte stays arrested in prophase I',
+    status: 'resolved',
+    statements: [
+      { text: 'Gametogenesis summary, p. 2: prolonged arrest “(up to 35 years)” increases the risk of nondisjunction after age 35.', sourceRefs: sumGamete([2]) },
+      { text: 'Textbooks: oocytes ovulated late in reproductive life have been arrested for 40 years or more; the risk of nondisjunction rises from the mid-thirties.', sourceRefs: LANGMAN },
+    ],
+    resolution: { text: '35 is the age at which the risk starts to rise, not the longest wait.', sourceRefs: LANGMAN },
+  },
+  {
+    id: 'ivf-endometrium-phase',
+    concept: 'Which phase the uterus must be in for an IVF embryo',
+    status: 'resolved',
+    statements: [
+      { text: 'Gametogenesis summary, p. 3: the uterus must be hormonally prepared for the early secretory phase.', sourceRefs: sumGamete([3]) },
+      { text: 'Fertilization summary, p. 2: the endometrium must be in the mid-secretory phase to be receptive.', sourceRefs: sumFert([2]) },
+    ],
+    resolution: { text: 'The receptive (mid-secretory) endometrium must match the age of the embryo; the hormones are timed so that it does.', sourceRefs: LANGMAN },
+  },
   {
     id: 'bilaminar-disc-layers',
     concept: 'How many layers make the flat germ disc of week 2',

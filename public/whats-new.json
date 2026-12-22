@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-22-embryology-intro-lessons",
+      "date": "2026-12-22",
+      "title": "Three new Embryology lessons",
+      "points": [
+        "New: Overview and Introduction, from the first Human Embryology lecture of 2026/2027.",
+        "New: When Fertilization Fails (gametes and a case of unexplained infertility).",
+        "New: The First Two Weeks at a Glance (transport, hatching, implantation). Each lesson has practice questions."
+      ]
+    },
+    {
       "id": "2026-12-22-connect-phone-buttons",
       "date": "2026-12-22",
       "title": "Connect buttons fit on phones",
