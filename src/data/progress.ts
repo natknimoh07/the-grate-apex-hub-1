@@ -825,8 +825,10 @@ export async function completeLesson(lessonId: string, _subject: Subject, xp: nu
   checkFreezeEarned(at);
 
   const key = `lesson:${lessonId}`;
+  const label = findLesson(lessonId)?.lesson.title ?? title ?? 'Lesson';
+  // Friends see it on Connect (data/activity-share.ts); loaded on demand like the coins below.
+  void import('@/data/activity-share').then((share) => share.shareActivity({ k: 'lesson', t: label, at })).catch(() => undefined);
   if (!progress.awardedKeys.includes(key)) {
-    const label = findLesson(lessonId)?.lesson.title ?? title ?? 'Lesson';
     addLedgerEntry({ key, sourceType: 'lesson', sourceId: lessonId, amount: xp, label: `Lesson completed · ${label}`, at });
   }
 

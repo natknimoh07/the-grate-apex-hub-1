@@ -21,7 +21,7 @@ import { Type, type ThemeColors } from '@/constants/theme';
 import { startOfDay } from '@/data/learning/time';
 import { useLearning } from '@/data/learning/use-learning';
 import { findLesson, getTopic } from '@/data/curriculum';
-import { type FriendActivity, personName, refreshFriendWeeklyXp, useSocial } from '@/data/social';
+import { type FriendActivity, personName, refreshFriendActivity, refreshFriendWeeklyXp, useSocial } from '@/data/social';
 import { myXpInWeek, weekKey } from '@/data/leagues';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
@@ -35,8 +35,8 @@ export default function SocialScreen() {
   const colors = useTheme();
   const { width } = useWindowDimensions();
   const social = useSocial();
-  // Friends' XP for the week is looked up again each time Connect opens (at most every 2 minutes).
-  useFocusEffect(useCallback(() => { void refreshFriendWeeklyXp(); }, [social.status]));
+  // Friends' XP for the week (every 2 minutes at most) and their latest milestones (every 10) are looked up each time Connect opens.
+  useFocusEffect(useCallback(() => { void refreshFriendWeeklyXp(); void refreshFriendActivity(); }, [social.status]));
   const friends = social.people.filter((person) => person.relationship === 'friends');
   const requests = social.people.filter((person) => person.relationship === 'incoming');
   const { progress, now } = useLearning();
@@ -142,6 +142,7 @@ export default function SocialScreen() {
 }
 
 function describeActivity(item: FriendActivity) {
+  if (item.subtitle) return item.subtitle; // written when the friend's milestone was read (data/activity-rules.ts)
   if (item.type === 'APEX_CHALLENGE_COMPLETED') return 'took on the Apex Challenge';
   if (item.type === 'TOPIC_COMPLETED') return `finished ${getTopic(item.topicId)?.title ?? 'a topic'}`;
   const title = findLesson(item.lessonId)?.lesson.title;

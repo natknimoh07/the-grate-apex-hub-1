@@ -142,6 +142,7 @@ async function awardTopicMilestone(topicId: string): Promise<MilestoneAward | nu
     label: `Topic completed · ${topic.title}`,
   });
   void logLearningEvent('TOPIC_COMPLETED', { topicId, refId: topicId });
+  void import('@/data/activity-share').then((share) => share.shareActivity({ k: 'topic', t: topic.title })).catch(() => undefined);
   void awardApexCoins('topic_completion', topicId).catch((error) => {
     if (typeof __DEV__ !== 'undefined' && __DEV__) console.warn('Could not award Apex Coins for topic completion.', error);
   });
@@ -373,6 +374,7 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
   // In the background: the coins need the attempt on the server first, and waiting for
   // that (no connection, or the free daily reads used up) kept the results from opening.
   if (attempt.kind === 'apex' && !attempt.practice) {
+    void import('@/data/activity-share').then((share) => share.shareActivity({ k: 'apex', t: getTopic(attempt.topicId ?? '')?.title ?? '' })).catch(() => undefined);
     void (async () => {
       const attemptSynced = await syncQuizAttemptToCloud(attempt);
       if (attemptSynced) await awardApexCoins('apex_challenge', attempt.id);

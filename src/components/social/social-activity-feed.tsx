@@ -302,6 +302,7 @@ function ActivityCard({ item }: { item: FriendActivity }) {
 }
 
 function activityText(item: FriendActivity) {
+  if (item.subtitle) return `${item.subtitle}.`;
   if (item.type === 'APEX_CHALLENGE_COMPLETED') return 'completed the Apex Challenge.';
   if (item.type === 'TOPIC_COMPLETED') return `finished ${getTopic(item.topicId)?.title ?? 'a topic'}.`;
   const lesson = item.lessonId ? findLesson(item.lessonId)?.lesson.title : undefined;

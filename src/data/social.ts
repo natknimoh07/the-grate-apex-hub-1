@@ -5,6 +5,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getCountFromServer,
   getDoc,
@@ -19,6 +20,7 @@ import {
 
 import { subscribeToLearningAuthChanges } from '@/data/learning-sync';
 import { rankSuggestions, relationshipOf } from '@/data/friend-suggestions';
+import { describeRecent, parseRecent } from '@/data/activity-rules';
 import { freshestWeeklyXp, friendWeeklyXp } from '@/data/friend-weekly-xp';
 import { readLeagueTable, weekKey } from '@/data/leagues';
 import { rankAndFilterCandidates, tokenizeWords } from '@/data/social-search';
@@ -239,13 +241,14 @@ async function loadSocial(userId: string, attempt = 0): Promise<void> {
     });
 
     presenceReadAt = Date.now();
+    activityReadAt = Date.now();
     setState({
       status: 'ready',
       error: null,
       username: userData.username || null,
       shareActivity: userData.share_activity !== false,
       people,
-      activity: [],
+      activity: friendActivity(people, (uid) => details.get(uid)?.profile),
       notifications: [],
     });
   } catch (err) {
@@ -293,6 +296,58 @@ export async function refreshFriendPresence() {
   ]);
   if (!online.size) return;
   setState({ people: state.people.map((person) => (online.has(person.userId) ? { ...person, isOnline: online.get(person.userId)! } : person)) });
+}
+
+// Friend activity (owner, 2026-12-21): each friend's latest milestones sit on their own profile
+// (data/activity-rules.ts), which the friends list already reads, so this costs no extra reads.
+// A friend who has switched "Share my activity" off shows nothing.
+const ACTIVITY_TYPE = { lesson: 'LESSON_COMPLETED', topic: 'TOPIC_COMPLETED', apex: 'APEX_CHALLENGE_COMPLETED' } as const;
+
+function friendActivity(people: readonly SocialPerson[], profileOf: (uid: string) => Record<string, any> | undefined): SocialActivity[] {
+  return people
+    .flatMap((person) => {
+      const profile = profileOf(person.userId);
+      if (person.relationship !== 'friends' || !profile || profile.share_activity === false) return [];
+      const name = personName(person);
+      return parseRecent(profile.recentActivity).map((item): SocialActivity => ({
+        id: `${person.userId}:${item.k}:${item.at}`,
+        userId: person.userId,
+        username: person.username,
+        displayName: person.displayName,
+        avatarUrl: person.avatarUrl,
+        type: ACTIVITY_TYPE[item.k],
+        eventType: item.k,
+        name,
+        at: item.at,
+        title: item.t,
+        subtitle: describeRecent(item),
+        xpEarned: 0,
+        occurredAt: item.at,
+      }));
+    })
+    .sort((a, b) => b.at - a.at)
+    .slice(0, 40);
+}
+
+// Looked up again when Connect opens, at most every 10 minutes and for at most 25 friends (the
+// friends list is read once when the app starts, so new milestones would not show until then).
+const ACTIVITY_REFRESH_MS = 10 * 60_000;
+let activityReadAt = 0;
+
+export async function refreshFriendActivity() {
+  const uid = state.userId;
+  if (!uid || state.status !== 'ready' || Date.now() - activityReadAt < ACTIVITY_REFRESH_MS) return;
+  activityReadAt = Date.now();
+  const friends = state.people.filter((person) => person.relationship === 'friends').slice(0, 25);
+  if (!friends.length) return;
+  const snaps = await Promise.all(friends.map((person) => getDoc(doc(db, 'users', person.userId)).catch(() => null)));
+  if (state.userId !== uid) return;
+  const fresh = new Map(friends.flatMap((person, i) => (snaps[i]?.exists() ? [[person.userId, snaps[i]!.data() as Record<string, any>] as const] : [])));
+  if (!fresh.size) { activityReadAt = 0; return; } // nothing came back: try again at the next visit
+  // Friends that could not be read keep what was shown before.
+  const kept = state.activity.filter((item) => !fresh.has(item.userId));
+  const updated = friendActivity(friends, (id) => fresh.get(id));
+  setState({ activity: [...updated, ...kept].sort((a, b) => b.at - a.at).slice(0, 40) });
 }
 
 // Friends' XP for the week, refreshed when Connect opens (owner, 2026-12-21: friends had earned XP
@@ -433,7 +488,7 @@ export async function setUsername(username: string) {
 export async function setShareActivity(share: boolean) {
   const currentUid = auth.currentUser?.uid;
   if (!currentUid) return;
-  await setDoc(doc(db, 'users', currentUid), { share_activity: share }, { merge: true });
+  await setDoc(doc(db, 'users', currentUid), { share_activity: share, ...(share ? {} : { recentActivity: deleteField() }) }, { merge: true }); // switching it off also removes what friends could already see
   setState({ shareActivity: share });
 }
 

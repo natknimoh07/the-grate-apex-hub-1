@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { deleteField, doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 import { LEGACY_STYLE_THEMES } from '@/data/legacy-theme-colors';
 import type { ThemeFamily } from '@/data/theme-portrayal';
@@ -422,7 +422,7 @@ export async function setPrivacyPreference<
   if (key === 'activityVisible') {
     const userId = auth.currentUser?.uid;
     if (userId) {
-      await setDoc(doc(db, 'users', userId), { share_activity: value }, { merge: true }).catch((err) =>
+      await setDoc(doc(db, 'users', userId), { share_activity: value, ...(value ? {} : { recentActivity: deleteField() }) }, { merge: true }).catch((err) =>
         console.warn('Could not sync activity visibility:', err)
       );
     }
