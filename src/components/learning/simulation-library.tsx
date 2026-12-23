@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { ComputerTip } from '@/components/learning/computer-tip';
 import { Icon } from '@/components/ui/icon';
 import { Card } from '@/components/ui/interactive';
 import { List, ListRow } from '@/components/ui/list';
@@ -61,6 +62,7 @@ export function SimulationLibrary({ subject = 'physiology' }: { subject?: Subjec
           {`Read the lesson, then open its simulation: predict, watch, and say why. A few days later, come back and do only the predictions and the challenge. ${finished} of ${total} finished.`}
         </Text>
       </Card>
+      <ComputerTip id="simulations" />
       {due.length ? (
         <View style={styles.group}>
           <SectionHeader title="Come back to these" subtitle="Finished a few days ago: answer the predictions again to keep them" />

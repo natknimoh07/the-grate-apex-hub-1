@@ -13,20 +13,20 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { useBringIntoView } from './use-bring-into-view';
 
 // "Why?" — the learner picks the mechanism. `picked` holds every option tried (indexes
-// into the reason; 0 is the right one). With `retry` a wrong pick is ruled out and the
-// learner tries again (challenges); without it the first pick settles it (predictions).
-export function WhyQuestion({ title, reason, seed, picked, onPick, retry }: { title: string; reason: Reason; seed: string; picked: number[]; onPick: (index: number) => void; retry?: boolean }) {
+// into the reason; 0 is the right one). The first pick settles it. With `redo` (challenges) a
+// wrong pick does not show the right one: the challenge has to be done again.
+export function WhyQuestion({ title, reason, seed, picked, onPick, redo }: { title: string; reason: Reason; seed: string; picked: number[]; onPick: (index: number) => void; redo?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const ref = useBringIntoView(useReducedMotion());
   const order = useMemo(() => stableShuffle(reason.length, `why:${seed}`), [reason, seed]);
-  const settled = picked.includes(0) || (!retry && picked.length > 0);
+  const settled = picked.length > 0;
   return (
     <View ref={ref} style={styles.wrap} accessibilityRole="radiogroup" accessibilityLabel={title}>
       <Text style={styles.title}>{title}</Text>
       {order.map((index) => {
         const tried = picked.includes(index);
-        const right = settled && index === 0;
+        const right = settled && index === 0 && (tried || !redo);
         const wrong = tried && index !== 0;
         return (
           <Interactive
@@ -45,7 +45,6 @@ export function WhyQuestion({ title, reason, seed, picked, onPick, retry }: { ti
           </Interactive>
         );
       })}
-      {picked.length && !settled ? <Text style={styles.note}>Not that one. Look at the picture and the numbers, then try again.</Text> : null}
     </View>
   );
 }
@@ -70,6 +69,5 @@ function createStyles(colors: ThemeColors) {
     row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     text: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 21, fontWeight: '600', color: colors.text },
     strong: { fontWeight: '800' },
-    note: { fontSize: 13, lineHeight: 19, color: colors.textSecondary },
   });
 }

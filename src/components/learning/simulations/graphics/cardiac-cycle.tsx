@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { Circle, G, Line, Path, Rect } from 'react-native-svg';
 
 import { CYCLE_PHASES, phaseAt, type CycleState } from '@/data/simulations/cardiac-cycle';
 import { useTheme } from '@/hooks/use-theme';
@@ -7,22 +7,20 @@ import { useTheme } from '@/hooks/use-theme';
 import { Organ3D } from '../organ-3d';
 import { heartFrame, rounded } from '../organ-frames';
 
+import { Fact, OrganRow, PHONE_W, usePhone } from './phone';
 import { BeatBar, Canvas, Legend, linear, pathOf, StatusRow, type GraphicProps } from './shared';
+import { SvgText } from './svg-text';
 
-const W = 400;
-const H = 310;
-const L = 46;
-const R = 12;
-const BAND = 26; // phase band at the top
-const P_TOP = 44;
-const P_BOTTOM = 190;
-const V_TOP = 214;
-const V_BOTTOM = 296;
+// BAND: the phase band at the top.
+const LAPTOP = { W: 400, H: 310, L: 46, R: 12, BAND: 26, P_TOP: 44, P_BOTTOM: 190, V_TOP: 214, V_BOTTOM: 296 };
+const PHONE = { W: PHONE_W, H: 174, L: 32, R: 8, BAND: 14, P_TOP: 30, P_BOTTOM: 108, V_TOP: 130, V_BOTTOM: 170 };
 
 const SHORT = ['Atrial', 'IVC', 'Ejection', 'IVR', 'Filling'];
 
 export function CardiacCycleGraphic({ state, values, time, reduceMotion }: GraphicProps<CycleState>) {
   const colors = useTheme();
+  const phone = usePhone();
+  const { W, H, L, R, BAND, P_TOP, P_BOTTOM, V_TOP, V_BOTTOM } = phone ? PHONE : LAPTOP;
   const paused = values.paused === 1 || reduceMotion;
   const moment = paused ? state.moment : ((time % state.beat) + state.beat) % state.beat;
   const x = linear([0, state.beat], [L, W - R]);
@@ -48,9 +46,17 @@ export function CardiacCycleGraphic({ state, values, time, reduceMotion }: Graph
     ventricles: ventricularWave,
   });
 
+  const organ = <Organ3D scene="heart" frame={frame} label={`The heart in ${info.name.toLowerCase()}`} />;
   return (
-    <View style={{ gap: 10 }}>
-      <Organ3D scene="heart" frame={frame} label={`The heart in ${info.name.toLowerCase()}`} />
+    <View style={{ gap: phone ? 4 : 10 }}>
+      {phone ? (
+        <OrganRow organ={organ}>
+          {phone === 'small' ? <Fact label={info.name} /> : null}
+          <Fact label="Left ventricle" line={colors.primary} />
+          <Fact label="Aorta" line={colors.textSecondary} dashed />
+          <Fact label="Left atrium" line={colors.accentText} />
+        </OrganRow>
+      ) : organ}
       <Canvas width={W} height={H} label={`One heartbeat at ${Math.round(values.hr)} per minute. Now: ${info.name}.`}>
         {CYCLE_PHASES.map((p, i) => {
           const x0 = x(state.bounds[i]);
@@ -58,7 +64,7 @@ export function CardiacCycleGraphic({ state, values, time, reduceMotion }: Graph
           return (
             <G key={p.name}>
               <Rect x={x0} y={4} width={Math.max(0, x1 - x0)} height={BAND - 6} rx={4} fill={p.systole ? colors.primary : colors.primarySubtle} opacity={i === phase ? 1 : 0.55} />
-              {x1 - x0 > 30 ? (
+              {!phone && x1 - x0 > 30 ? (
                 <SvgText x={(x0 + x1) / 2} y={20} fontSize={11} fontWeight="800" fill={p.systole ? colors.onPrimary : colors.primaryText} textAnchor="middle">
                   {SHORT[i]}
                 </SvgText>
@@ -66,10 +72,10 @@ export function CardiacCycleGraphic({ state, values, time, reduceMotion }: Graph
             </G>
           );
         })}
-        {[0, 40, 80, 120].map((tick) => (
+        {(phone ? [0, 60, 120] : [0, 40, 80, 120]).map((tick) => (
           <G key={tick}>
             <Line x1={L} x2={W - R} y1={yP(tick)} y2={yP(tick)} stroke={colors.border} strokeWidth={1} />
-            <SvgText x={L - 6} y={yP(tick) + 4} fontSize={11} fontWeight="700" fill={colors.textTertiary} textAnchor="end">
+            <SvgText x={L - 6} y={yP(tick) + 4} fontSize={phone ? 12 : 11} fontWeight="700" fill={colors.textTertiary} textAnchor="end">
               {String(tick)}
             </SvgText>
           </G>
@@ -83,35 +89,35 @@ export function CardiacCycleGraphic({ state, values, time, reduceMotion }: Graph
         {[50, 100].map((tick) => (
           <G key={`v${tick}`}>
             <Line x1={L} x2={W - R} y1={yV(tick)} y2={yV(tick)} stroke={colors.border} strokeWidth={1} />
-            <SvgText x={L - 6} y={yV(tick) + 4} fontSize={11} fontWeight="700" fill={colors.textTertiary} textAnchor="end">
+            <SvgText x={L - 6} y={yV(tick) + 4} fontSize={phone ? 12 : 11} fontWeight="700" fill={colors.textTertiary} textAnchor="end">
               {String(tick)}
             </SvgText>
           </G>
         ))}
         <SvgText x={L} y={V_TOP - 6} fontSize={12} fontWeight="800" fill={colors.textSecondary}>
-          Ventricular volume (mL)
+          {phone ? 'Volume (mL)' : 'Ventricular volume (mL)'}
         </SvgText>
         <Path d={volume} stroke={colors.success} strokeWidth={3} fill="none" />
         <Line x1={x(moment)} x2={x(moment)} y1={4} y2={V_BOTTOM} stroke={colors.accent} strokeWidth={2.5} />
         <Circle cx={x(moment)} cy={yP(nearest.lv)} r={5} fill={colors.accent} stroke={colors.surface} strokeWidth={2} />
         <Circle cx={x(moment)} cy={yV(nearest.volume)} r={5} fill={colors.accent} stroke={colors.surface} strokeWidth={2} />
       </Canvas>
-      <Legend
+      {phone ? null : <Legend
         items={[
           { label: 'Left ventricle', color: colors.primary },
           { label: 'Aorta', color: colors.textSecondary, dashed: true },
           { label: 'Left atrium', color: colors.accentText },
           { label: 'Volume', color: colors.success },
         ]}
-      />
-      <StatusRow
+      />}
+      {phone === 'small' ? null : <StatusRow
         title={info.name}
         chips={[
           { label: `Mitral & tricuspid ${info.av ? 'open' : 'shut'}`, on: info.av },
           { label: `Aortic & pulmonary ${info.semilunar ? 'open' : 'shut'}`, on: info.semilunar },
         ]}
-      />
-      <BeatBar systole={state.systole} diastole={state.diastole} />
+      />}
+      {phone === 'small' ? null : <BeatBar systole={state.systole} diastole={state.diastole} />}
     </View>
   );
 }

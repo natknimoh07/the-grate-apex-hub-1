@@ -31,6 +31,9 @@ import { activeTimetable, examReminders } from '@/data/exam-timetable-rules';
 import { useAuth } from '@/hooks/use-auth';
 import { useQuestMarks } from '@/data/daily-quest';
 import { useStampStreak } from '@/data/stamp-streak';
+import { lessonSimulation } from '@/data/simulation-library';
+import { useSimulationRecords } from '@/data/simulation-progress';
+import { dueSimulations } from '@/data/simulations/progress-rules';
 
 type Filter = 'all' | 'learning' | 'updates';
 
@@ -44,6 +47,14 @@ export function useNotifications() {
   const quest = useMemo(
     () => ({ dailyDone: questMarks.daily, dailyPossible: memory.concepts.size > 0, weakestDone: questMarks.weakest, weakestLeft: questMarks.weakestLeft, stampDone: stampToday || questMarks.stamp }),
     [questMarks, stampToday, memory]
+  );
+  const simulationRecords = useSimulationRecords();
+  const simulations = useMemo(
+    () => dueSimulations(simulationRecords, now).flatMap((item) => {
+      const name = lessonSimulation(item.lessonId)?.step.title;
+      return name ? [{ ...item, name }] : [];
+    }),
+    [simulationRecords, now]
   );
   const localRead = useReadNotifications();
   const preferences = useNotificationPreferences();
@@ -76,9 +87,10 @@ export function useNotifications() {
           now,
           reviewedToday,
           quest,
+          simulations,
         }),
       ].filter((item) => preferences[preferenceFor(item)]).sort((a, b) => b.at - a.at),
-    [exams, messages, promotions, account, social.notifications, memory, events, progress.streak, progress.lastActivityDate, progress.xp, now, reviewedToday, quest, preferences]
+    [exams, messages, promotions, account, social.notifications, memory, events, progress.streak, progress.lastActivityDate, progress.xp, now, reviewedToday, quest, simulations, preferences]
   );
   const read = useMemo(() => new Set([...localRead, ...readSocialNotificationIds(social.notifications), ...account.filter((item) => item.read).map((item) => item.id)]), [localRead, social.notifications, account]);
   const unread = items.filter((item) => !read.has(item.id)).length;

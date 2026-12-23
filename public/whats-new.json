@@ -12,6 +12,44 @@
       ]
     },
     {
+      "id": "2026-12-23-clearer-phone-simulations",
+      "date": "2026-12-23",
+      "title": "Clearer simulation pictures on phones",
+      "points": [
+        "13 busy pictures, such as the ECG, heart sounds and spirometry, are redrawn with bigger words and graphs.",
+        "Tap Enlarge under a picture to see the organ large and turn it in 3D."
+      ]
+    },
+    {
+      "id": "2026-12-23-better-on-a-computer",
+      "date": "2026-12-23",
+      "title": "Know what is better on a computer",
+      "points": [
+        "Simulations, the 3D atlas, diagrams and lessons now say what a bigger screen adds.",
+        "The full list is in Explore, under App guide. Sign in with the same account to keep your progress."
+      ]
+    },
+    {
+      "id": "2026-12-23-learn-in-parts-lamla",
+      "date": "2026-12-23",
+      "title": "Learn by answering in parts, and LAMLA mode",
+      "points": [
+        "HB1 and HB2 lessons now teach every section in short parts with questions, ending with exam questions.",
+        "The lesson summary is now LAMLA mode: say the hidden words, then tap to check.",
+        "A half-finished lesson is saved, so you can carry on any time."
+      ]
+    },
+    {
+      "id": "2026-12-23-simulations-finish-properly",
+      "date": "2026-12-23",
+      "title": "Simulations: clearer, and finished properly",
+      "points": [
+        "The tick now comes only when every prediction is right. The ones you missed are asked again.",
+        "A wrong reason in a challenge means doing the challenge again.",
+        "The bell tells you when a simulation is ready to repeat. Organs and labels are easier to see on phones."
+      ]
+    },
+    {
       "id": "2026-12-23-simulations-that-teach",
       "date": "2026-12-23",
       "title": "Physiology simulations improved",

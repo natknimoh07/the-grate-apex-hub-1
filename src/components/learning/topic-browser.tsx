@@ -105,7 +105,7 @@ function createStyles(colors: ThemeColors) {
     noMargin: { marginBottom: 0 },
     flex: { flex: 1, minWidth: 0 },
     search: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-    input: { flex: 1, minWidth: 0, minHeight: 40, fontSize: 15, color: colors.text, ...webStyle({ outlineStyle: 'none' }) },
+    input: { flex: 1, minWidth: 0, minHeight: 40, fontSize: 15, color: colors.text, ...(webStyle({ outlineStyle: 'none' }) as object) },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     chip: { minHeight: 36, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.border },
     chipHover: { backgroundColor: colors.surfaceMuted },

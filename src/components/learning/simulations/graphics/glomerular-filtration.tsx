@@ -10,6 +10,7 @@ import { mix } from './anatomy/cells';
 import { GlomerularTuft, Tube } from './anatomy/kidney';
 import { seeded, useSvgIds } from './anatomy/lungs';
 import { Tag } from './kit';
+import { usePhone } from './phone';
 import { Canvas, type GraphicProps } from './shared';
 
 const W = 400;
@@ -22,6 +23,8 @@ const CY = 156;
 // filtrate leave the capillaries and flow off to the proximal tubule.
 export function GlomerularFiltrationGraphic({ state, time, reduceMotion }: GraphicProps<FiltrationState>) {
   const id = useSvgIds('gf');
+  const phone = usePhone();
+  const letters = phone ? 14 : 10; // on phones the glomerulus has the whole width; the kidneys come with "Enlarge"
   const t = reduceMotion ? 0 : time;
   const rate = state.gfr / 125;
   const rand = seeded(9);
@@ -35,7 +38,7 @@ export function GlomerularFiltrationGraphic({ state, time, reduceMotion }: Graph
   };
   return (
     <View style={{ gap: 10 }}>
-      <Organ3D scene="urinary" frame={organ} label={`The kidneys, filtering ${Math.round(state.gfr)} ml a minute`} />
+      {phone === 'small' ? null : <Organ3D scene="urinary" frame={organ} label={`The kidneys, filtering ${Math.round(state.gfr)} ml a minute`} />}
       <Canvas width={W} height={H} label={`Glomerulus: GFR ${Math.round(state.gfr)} ml/min, net filtration pressure ${state.nfp.toFixed(0)} mmHg. Afferent arteriole ${state.afferent < 0.95 ? 'narrowed' : state.afferent > 1.05 ? 'widened' : 'normal'}. Sympathetic: ${SYMPATHETIC[state.sympathetic]}.`}>
         <Defs>
           <RadialGradient id={id('space')} cx="50%" cy="50%" r="50%">
@@ -63,12 +66,12 @@ export function GlomerularFiltrationGraphic({ state, time, reduceMotion }: Graph
         {[20, 46, 72, 98, 124].map((x, i) => (
           <Circle key={x} cx={x} cy={22 + (i % 2) * 8 + i * 3} r={2.4 + 2 * nerve} fill={mix(A.nerveDark, '#FFF3A8', nerve)} opacity={0.6 + 0.4 * nerve} />
         ))}
-        <Tag x={64} y={70} text="Afferent arteriole" size={10} />
-        <Tag x={340} y={62} text="Efferent arteriole" size={10} />
-        <Tag x={CX} y={CY + 122} text="Bowman's capsule" size={10} />
-        <Tag x={352} y={262} text="To the PCT" size={10} />
-        {state.sympathetic > 0 ? <Tag x={64} y={8} text="Sympathetic nerve" size={10} tone="warning" /> : null}
-        {state.gfr <= 0 ? <Tag x={CX} y={CY} text="Filtration stopped" tone="error" /> : null}
+        <Tag x={phone ? 80 : 64} y={phone ? 78 : 70} text="Afferent arteriole" size={letters} />
+        <Tag x={phone ? 320 : 340} y={phone ? 74 : 62} text="Efferent arteriole" size={letters} />
+        <Tag x={CX} y={CY + 122} text="Bowman's capsule" size={letters} />
+        <Tag x={phone ? 344 : 352} y={phone ? 222 : 262} text="To the PCT" size={letters} />
+        {state.sympathetic > 0 ? <Tag x={phone ? 78 : 64} y={phone ? 13 : 8} text="Sympathetic nerve" size={letters} tone="warning" /> : null}
+        {state.gfr <= 0 ? <Tag x={CX} y={CY} text="Filtration stopped" size={phone ? 14 : 11} tone="error" /> : null}
       </Canvas>
     </View>
   );

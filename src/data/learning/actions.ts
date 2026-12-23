@@ -15,12 +15,7 @@ import {
 } from '@/data/curriculum';
 import type { AttemptMode } from '@/data/learning-sync';
 import { logLearningEvent } from '@/data/learning/events';
-import {
-  getLessonSession,
-  newLessonSession,
-  saveLessonSession,
-  type LessonSession,
-} from '@/data/learning/lesson-sessions';
+import { getLessonSession, saveLessonSession, type LessonSession, openLessonSession } from '@/data/learning/lesson-sessions';
 import type { MemoryModel } from '@/data/learning/memory';
 import type { Confidence } from '@/data/learning/scheduler';
 import { currentMemoryModel } from '@/data/learning/state';
@@ -41,6 +36,7 @@ import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@
 import { type QuestionAttempt, recordQuestionAttempts } from '@/data/question-history';
 import { type AttemptKind, type CustomQuizSettings, type QuizAttempt, recordQuizAttempt, syncQuizAttemptToCloud } from '@/data/quiz-history';
 import type { RecallPrompt } from '@/data/lesson-types';
+import { guidedFor, guidedVersion } from '@/data/guided-lesson';
 import { markQuest } from '@/data/daily-quest';
 
 export function attemptFor(
@@ -111,18 +107,11 @@ export async function recordRecall(recall: RecallPrompt, rating: 'yes' | 'partia
 export async function beginLesson(lessonId: string, options: { restart?: boolean } = {}): Promise<LessonSession | null> {
   const found = findLesson(lessonId);
   if (!found) return null;
-  const existing = getLessonSession(lessonId);
-  const steps = found.lesson.interactive?.length ?? 0;
-  const stale = existing && existing.contentVersion !== found.topic.contentVersion;
-  if (existing && !options.restart && !stale && existing.phase !== 'complete') return existing;
-
-  const session = newLessonSession(lessonId, steps, found.topic.contentVersion);
-  saveLessonSession(session);
-  void logLearningEvent('LESSON_STARTED', {
-    topicId: found.topic.id,
-    lessonId,
-    data: { restart: Boolean(options.restart || existing) },
+  const { session, started } = await openLessonSession(lessonId, guidedFor(lessonId)?.steps ?? [], guidedVersion(found.topic.contentVersion), {
+    restart: options.restart,
+    before: found.lesson.interactive,
   });
+  if (started) void logLearningEvent('LESSON_STARTED', { topicId: found.topic.id, lessonId, data: { restart: Boolean(options.restart) } });
   return session;
 }
 

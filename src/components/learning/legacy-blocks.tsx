@@ -143,7 +143,7 @@ function Figure({ block }: { block: Extract<Block, { k: 'fig' }> }) {
 }
 
 /** A lesson table whose columns share the reading width (data/table-layout.ts); it scrolls sideways only when they cannot fit. */
-function LessonTable({ head, rows }: { head: readonly string[]; rows: readonly { c: readonly string[] }[] }) {
+export function LessonTable({ head, rows }: { head: readonly string[]; rows: readonly { c: readonly string[] }[] }) {
   const styles = useThemedStyles(createStyles);
   const [available, setAvailable] = useState(0);
   const count = Math.max(head.length, ...rows.map((row) => row.c.length));

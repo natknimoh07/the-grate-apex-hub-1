@@ -8,17 +8,39 @@ import type { OrganFrame } from './organ-3d-types';
 // (scripts/sim-stills). Every layer follows the OrganFrame: it is tinted, faded, scaled or
 // turned as the 3D part would be, so the picture changes with the controls. About 50 KB,
 // against 5 MB for the model.
-export function OrganStill({ scene, frame, height }: { scene: string; frame: OrganFrame; height: number }) {
+// `close` (phones): scenes whose working parts fill little of the picture are shown nearer.
+// `fill`: in a narrow box, the middle of the picture fills it and the sides are cut.
+export function OrganStill({ scene, frame, height, close = false, fill = false }: { scene: string; frame: OrganFrame; height: number; close?: boolean; fill?: boolean }) {
   const layers = ORGAN_STILLS[scene];
   if (!layers) return null;
+  const [x, y, zoom] = (close && CLOSER[scene]) || [50, 50, 1];
   return (
-    <div aria-hidden style={{ position: 'relative', height, aspectRatio: `${STILL_SIZE[0]} / ${STILL_SIZE[1]}`, maxWidth: '100%', margin: '0 auto', overflow: 'hidden', isolation: 'isolate', pointerEvents: 'none' }}>
-      {layers.map((layer, index) => (
-        <Layer key={index} src={`/figures/sim-stills/${scene}/${index}.webp`} layer={layer} frame={frame} />
-      ))}
+    <div aria-hidden style={{ position: 'relative', height, aspectRatio: `${STILL_SIZE[0]} / ${STILL_SIZE[1]}`, maxWidth: fill ? undefined : '100%', margin: '0 auto', ...(fill ? { left: '50%', width: Math.round((height * STILL_SIZE[0]) / STILL_SIZE[1]), transform: 'translateX(-50%)' } : null), isolation: 'isolate', pointerEvents: 'none' }}>
+      <div style={{ ...FILL, filter: VIVID, maskImage: SOFT_SIDES, WebkitMaskImage: SOFT_SIDES, transform: zoom === 1 ? undefined : `scale(${zoom}) translate(${50 - x}%, ${50 - y}%)` }}>
+        {layers.map((layer, index) => (
+          <Layer key={index} src={`/figures/sim-stills/${scene}/${index}.webp`} layer={layer} frame={frame} />
+        ))}
+      </div>
     </div>
   );
 }
+
+// The middle of the working parts (% of the picture) and how much nearer to show them.
+const CLOSER: Record<string, [number, number, number]> = {
+  'hearing-pathway': [49, 50, 1.55],
+  'brain-deep': [50, 53, 1.6],
+  smell: [56, 60, 1.6],
+  taste: [54, 58, 1.2],
+  cord: [61, 38, 1.4],
+  breasts: [52, 56, 1.25],
+  eye: [48, 47, 1.3],
+  ear: [46, 52, 1.35],
+  brain: [50, 49, 1.35],
+};
+
+// Pale parts (bone, fat, nerves) stand out from the card. The same filter is on the 3D view (organ.html).
+const SOFT_SIDES = 'linear-gradient(to right, transparent, #000 9%, #000 91%, transparent)'; // no hard cut where bone runs off the picture
+const VIVID = 'brightness(.84) contrast(1.25) saturate(1.45)';
 
 const FILL: CSSProperties = { position: 'absolute', inset: 0, width: '100%', height: '100%' };
 

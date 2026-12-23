@@ -5,6 +5,7 @@ import { LESIONS, REFLEXES, TONES, type MotorState } from '@/data/simulations/mo
 import { Organ3D } from '../organ-3d';
 import { rounded } from '../organ-frames';
 import { Tag } from './kit';
+import { Fact, OrganRow, usePhone } from './phone';
 import { Canvas, type GraphicProps } from './shared';
 
 // The motor pathway on the real anatomy: the left motor cortex, the corticospinal tracts in the
@@ -27,9 +28,23 @@ export function MotorLesionGraphic({ state }: GraphicProps<MotorState>) {
     color: { ...(state.lesion === 3 ? { cordLesion: red } : {}), ...(state.lesion === 4 ? { cordLesionR: red } : {}), ...(state.lesion === 1 ? { precentralL: red } : {}), ...(state.lesion === 2 ? { femoral: red } : {}) },
     glowColor: { precentralL: state.lesion === 1 ? red : '#fff2b0', cs: '#fff2b0', cordLesion: red, cordLesionR: red, femoral: state.lesion === 2 ? red : '#fff2b0', quads: '#ff8a6a' },
   };
+  const phone = usePhone();
+  const organ = <Organ3D scene="motor" frame={frame} height={360} label={`${LESIONS[state.lesion]}, day ${Math.round(state.days)}: strength ${Math.round(state.strength)}%, tone ${TONES[state.tone].toLowerCase()}, knee jerk ${REFLEXES[state.reflex].toLowerCase()}.`} />;
+  if (phone) {
+    return (
+      <OrganRow organ={organ} tall>
+        {state.lesion ? <Fact label="Damaged:" value={LESIONS[state.lesion]} tone="error" /> : null}
+        <Fact label="Right thigh muscle (quadriceps)" />
+        <Fact label="Strength:" value={`${Math.round(state.strength)}%`} tone={state.strength < 60 ? 'error' : 'normal'} />
+        <Fact label="Tone:" value={TONES[state.tone].toLowerCase()} tone={state.tone === 1 ? 'normal' : 'warning'} />
+        <Fact label="Knee jerk:" value={REFLEXES[state.reflex].toLowerCase()} tone={state.reflex === 2 ? 'normal' : 'warning'} />
+        <Fact label="Bulk:" value={`${Math.round(state.bulk)}%`} tone={state.bulk < 85 ? 'error' : 'normal'} />
+      </OrganRow>
+    );
+  }
   return (
     <View style={{ gap: 10 }}>
-      <Organ3D scene="motor" frame={frame} height={360} label={`${LESIONS[state.lesion]}, day ${Math.round(state.days)}: strength ${Math.round(state.strength)}%, tone ${TONES[state.tone].toLowerCase()}, knee jerk ${REFLEXES[state.reflex].toLowerCase()}.`} />
+      {organ}
       <Canvas width={400} height={44} label="Right quadriceps examination.">
         <Tag x={70} y={22} text={`Strength ${Math.round(state.strength)}%`} size={10} tone={state.strength < 60 ? 'error' : 'primary'} />
         <Tag x={170} y={22} text={`Tone: ${TONES[state.tone]}`} size={10} tone={state.tone === 1 ? 'primary' : 'warning'} />

@@ -63,8 +63,11 @@ export function saveChallenge(lessonId: string, id: string, challenges: string[]
 function subscribe(listener: () => void) {
   void load();
   listeners.add(listener);
+  // The bell listens from the start, before the account is known: load again once it is.
+  const unsubscribe = auth.onAuthStateChanged(() => void load());
   return () => {
     listeners.delete(listener);
+    unsubscribe();
   };
 }
 

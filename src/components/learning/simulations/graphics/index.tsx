@@ -1,3 +1,5 @@
+import { useContext } from 'react';
+
 import type { SimulationId } from '@/data/lesson-types';
 import type { BasalState } from '@/data/simulations/basal-ganglia';
 import type { BaroState } from '@/data/simulations/baroreflex';
@@ -144,9 +146,22 @@ import { TasteGraphic } from './taste';
 import type { TasteState } from '@/data/simulations/taste';
 import { SmellGraphic } from './smell';
 import type { SmellState } from '@/data/simulations/smell';
+import { CompactPicture } from '../organ-stage';
+import { LABEL_SIZES } from './label-sizes';
+import { AS_DRAWN, TextBoost } from './svg-text';
 
 // The drawing for each simulation (models: data/simulations/).
-export function SimulationGraphic({ id, ...props }: GraphicProps<SimState> & { id: SimulationId }) {
+// On phones the words are drawn larger, as far as each drawing has room for (label-sizes.ts).
+export function SimulationGraphic(props: GraphicProps<SimState> & { id: SimulationId }) {
+  const small = useContext(CompactPicture);
+  return (
+    <TextBoost.Provider value={small ? LABEL_SIZES[props.id] ?? AS_DRAWN : AS_DRAWN}>
+      <Drawing {...props} />
+    </TextBoost.Provider>
+  );
+}
+
+function Drawing({ id, ...props }: GraphicProps<SimState> & { id: SimulationId }) {
   switch (id) {
     case 'aqueous-humour':
       return <AqueousHumourGraphic {...(props as GraphicProps<AqueousState>)} />;

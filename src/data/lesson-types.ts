@@ -22,6 +22,8 @@
 // clarify or correct within that scope, and are labelled.
 import type { Question } from '@/data/questions';
 
+import type { Illustration } from '@/data/illustrations';
+import type { Block } from '@/data/legacy-study';
 export type SubjectId = 'anatomy' | 'biochemistry' | 'physiology';
 
 // Shown to learners as Easy / Medium / Hard (see difficultyLabel).
@@ -320,6 +322,13 @@ export type InteractiveStep =
       keyPoint?: string;
       sourceRefs?: SourceReference[];
       figures?: string[]; // lecture pictures shown on the card (LessonFigure ids)
+      // Cards built from a reading section (data/learning/guided-parts.ts) also carry:
+      table?: LessonTable;
+      explain?: string[]; // the full textbook explanation, a tap away
+      images?: Illustration[]; // the section's reading pictures
+      asked?: string[]; // "Asked in past papers"
+      confusions?: LessonConfusion[];
+      blocks?: Block[]; // HB1: the lesson page's own blocks (data/learning/guided-hb1.ts)
     }
   | { type: 'ask'; question: Question; reveal?: string[] }
   | { type: 'recall'; recall: RecallPrompt }

@@ -10,6 +10,7 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { CardGrid } from '@/components/ui/card-grid';
 import { Icon } from '@/components/ui/icon';
 import { ExploreFeatureGroups } from '@/components/explore/feature-groups';
+import { BetterOnComputerCard } from '@/components/learning/computer-tip';
 import { FeatureGuideSimulator } from '@/components/explore/feature-guide-simulator';
 import { ApexExplainedSection } from '@/components/explore/apex-explained';
 import { GamesEntry } from '@/components/explore/games-section';
@@ -224,6 +225,8 @@ export default function ExploreScreen() {
       </View>
 
       <PwaInstallCard />
+      <SectionHeader title="Better on a computer" subtitle="Five parts of the app that use a bigger screen well." style={styles.section} />
+      <BetterOnComputerCard />
       <SectionHeader title="Explore by theme" subtitle="Related features are grouped together. Open a theme for details, or try a short interactive walkthrough." style={styles.section} />
       <ExploreFeatureGroups />
       <SectionHeader title="GrAte Apex Hub feature guide" subtitle="A plain-language guide to the app, its systems and the features you can explore." style={styles.section} />

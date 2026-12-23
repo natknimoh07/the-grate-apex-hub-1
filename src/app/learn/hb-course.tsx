@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { BackLink } from '@/components/learning/nav-bits';
 import { LectureSource } from '@/components/learning/lecture-source';
+import { ComputerTip } from '@/components/learning/computer-tip';
 import { SimulationLibrary } from '@/components/learning/simulation-library';
 import { SkeletonAtlas } from '@/components/learning/skeleton-atlas';
 import { TopicGlyph } from '@/components/learning/glyphs';
@@ -157,7 +158,7 @@ export default function LegacyCourseScreen() {
       />
 
       {isAnatomy && tab === 'atlas' ? (
-        <SkeletonAtlas />
+        <><ComputerTip id="atlas" /><SkeletonAtlas /></>
       ) : isPhysiology && tab === 'simulations' ? (
         <SimulationLibrary subject="physiology" />
       ) : tab === 'practice' ? (
@@ -335,14 +336,12 @@ export default function LegacyCourseScreen() {
                   </View>
                   </Interactive>
                     <View style={styles.lessonFoot}>
-                      <Text style={styles.metaSoft}>{lesson.sections.length} sections · ~{lesson.minutes} min</Text>
+                      <Text style={styles.metaSoft}>{lesson.sections.length} sections</Text>
                       <View style={styles.chips}>
-                        {lesson.subject ? (
-                          <Interactive onPress={() => router.push(routes.lesson(lesson.id, { layer: 'learn' }))} accessibilityRole="button" accessibilityLabel={`Learn by answering: ${lesson.title}`} style={styles.answerChip}>
-                            <Icon name="challenge" size={14} color={colors.primaryText} />
-                            <Text style={styles.answerText}>Learn by answering</Text>
-                          </Interactive>
-                        ) : null}
+                        <Interactive onPress={() => router.push(lesson.subject ? routes.lesson(lesson.id, { layer: 'learn' }) : routes.legacyLesson(lesson.id, undefined, 'learn'))} accessibilityRole="button" accessibilityLabel={`Learn by answering: ${lesson.title}`} style={styles.answerChip}>
+                          <Icon name="challenge" size={14} color={colors.primaryText} />
+                          <Text style={styles.answerText}>Learn by answering</Text>
+                        </Interactive>
                         {questions > 0 ? (
                           <Interactive onPress={() => { const saved = findLessonPractice(drafts, course.id, lesson.id); router.push(saved ? resumeHref(saved) : routes.legacyPractice({ course: course.id, lesson: lesson.id })); }} accessibilityRole="button" style={styles.practice}>
                             <Icon name="edit" size={14} color={colors.accentText} />

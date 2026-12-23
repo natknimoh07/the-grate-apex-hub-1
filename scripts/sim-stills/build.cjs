@@ -123,7 +123,14 @@ function capture(fades) {
   }
   await browser.close();
   server.close();
-  const manifest = { ...readManifest(), ...found };
+  // Faint surroundings keep the strength already chosen for the still (it is flat, so it needs
+  // another one than the 3D model): only a new layer takes the model's.
+  const before = readManifest();
+  for (const [id, layers] of Object.entries(found)) for (const layer of layers) {
+    const old = before[id]?.find((item) => item.groups.join('+') === layer.groups.join('+'));
+    if (old && old.base < 1 && layer.base < 1) layer.base = old.base;
+  }
+  const manifest = { ...before, ...found };
   const sorted = Object.fromEntries(Object.keys(SCENES).filter((id) => manifest[id]).map((id) => [id, manifest[id]]));
   fs.writeFileSync(
     MANIFEST,

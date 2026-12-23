@@ -7,6 +7,7 @@ import { type ScrollView, StyleSheet, View } from 'react-native';
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card';
 import { LessonReferences } from '@/components/learning/lesson-references';
+import { ComputerTip } from '@/components/learning/computer-tip';
 import { LectureSource } from '@/components/learning/lecture-source';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
@@ -17,6 +18,8 @@ import { AidsPanel, GlossaryPanel, LessonToolTabs, StepsPanel, type ToolTab, typ
 import { AskAiFab, AskAiPanel, LessonFlashcards } from '@/components/learning/ai-study';
 import { LessonPracticePanel, type PracticeChoice } from '@/components/learning/lesson-practice-panel';
 import { VoiceTutorPanel } from '@/components/learning/voice-tutor';
+import { Hb1Lamla, Hb1Learn } from '@/components/learning/hb1-study';
+import { isHalfway, saveLessonSession, getLessonSession, useLessonSessions } from '@/data/learning/lesson-sessions';
 import { legacyToText } from '@/data/ai-study';
 import { glossaryOf } from '@/data/flashcards';
 import { buildLessonDeck, type DeckQuestion } from '@/data/lesson-cards';
@@ -61,11 +64,13 @@ export default function LegacyLessonRoute() {
   return <LegacyLessonScreen key={param(params.lesson) ?? ''} />;
 }
 
+const tabFrom = (name: string | undefined): ToolTab => (name === 'cards' || name === 'glossary' || name === 'learn' || name === 'lamla' ? name : 'read');
+
 function LegacyLessonScreen() {
   const drafts = useQuizDrafts();
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
-  const params = useLocalSearchParams<{ lesson?: string | string[]; section?: string | string[]; tab?: string | string[] }>();
+  const params = useLocalSearchParams<{ lesson?: string | string[]; section?: string | string[]; tab?: string | string[]; t?: string | string[] }>();
   const lessonId = param(params.lesson);
   // The page's own room (less the Ask AI panel when it is open beside the lesson).
   const wide = useLayoutWidth() >= 1000;
@@ -80,7 +85,16 @@ function LegacyLessonScreen() {
   const [finished, setFinished] = useState<{ xp: number } | null>(null);
   // The lesson's own questions, turned into flashcards too (they join the deck once loaded).
   const [deckQuestions, setDeckQuestions] = useState<DeckQuestion[]>([]);
-  const [tab, setTab] = useState<ToolTab>(() => (param(params.tab) === 'cards' ? 'cards' : param(params.tab) === 'glossary' ? 'glossary' : 'read'));
+  const [tab, setTab] = useState<ToolTab>(() => tabFrom(param(params.tab)));
+  // The page stays mounted: a link that names a tab opens it.
+  const asked = `${param(params.tab) ?? ''}:${param(params.t) ?? ''}`;
+  const [lastAsked, setLastAsked] = useState(asked);
+  if (asked !== lastAsked) {
+    setLastAsked(asked);
+    setTab(tabFrom(param(params.tab)));
+  }
+  const sessions = useLessonSessions();
+  const [completing, setCompleting] = useState(false);
   // The lesson's study tools (data/flashcards.ts): its key words as a glossary and flashcards.
   const glossary = useMemo(() => (body ? glossaryOf(body.sections) : []), [body]);
   const cards = useMemo(
@@ -153,13 +167,42 @@ function LegacyLessonScreen() {
       if (result.awarded) setPendingXpReward({ amount: result.xp, message: `Lesson completed · ${meta!.title}` });
       setFinished({ xp: result.xp });
     } else {
-      const xp = lessonCompletionXp(undefined);
-      const awarded = await completeLesson(meta!.id, 'biochemistry', xp, undefined, meta!.title);
-      if (awarded) setPendingXpReward({ amount: xp, message: `Lesson completed · ${meta!.title}` });
-      setFinished({ xp: awarded ? xp : 0 });
+      await finishHb1();
     }
     scroll.current?.scrollTo({ y: 0, animated: true });
   }
+
+  async function finishHb1() {
+    const xp = lessonCompletionXp(undefined);
+    const awarded = await completeLesson(meta!.id, 'biochemistry', xp, undefined, meta!.title);
+    if (awarded) setPendingXpReward({ amount: xp, message: `Lesson completed · ${meta!.title}` });
+    const session = getLessonSession(meta!.id);
+    if (session) saveLessonSession({ ...session, phase: 'complete' });
+    setFinished({ xp: awarded ? xp : 0 });
+  }
+
+  async function completeFromLearn() {
+    if (completing) return;
+    setCompleting(true);
+    try {
+      await finishHb1();
+      setTab('read');
+      scroll.current?.scrollTo({ y: 0, animated: true });
+    } finally {
+      setCompleting(false);
+    }
+  }
+
+  const openTab = (next: ToolTab) => {
+    setFinished(null);
+    setTab(next);
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  };
+  const openSection = (section: number) => {
+    openTab('read');
+    go(section);
+  };
+  const midway = isHalfway(sessions[meta.id]);
 
   const savedPractice = course ? findLessonPractice(drafts, course.id, meta.id) : undefined;
   // Built when pressed: its `attempt` stamp must be new each time, or the open practice page shows the old run.
@@ -200,7 +243,7 @@ function LegacyLessonScreen() {
       <View style={styles.finishedActions}>
         {course ? <Button label={savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : 'Practice questions'} onPress={() => { if (savedPractice) resumePractice(); else { setFinished(null); setTab('practice'); scroll.current?.scrollTo({ y: 0, animated: false }); } }} /> : null}
         <Button label={cards.length ? `Flashcards (${cards.length})` : 'Flashcards'} variant="secondary" onPress={() => { setFinished(null); setTab('cards'); scroll.current?.scrollTo({ y: 0, animated: false }); }} />
-        {meta.subject ? <Button label="Learn by answering" variant="secondary" onPress={() => router.push(routes.lesson(meta.id, { layer: 'learn' }))} /> : null}
+        <Button label="Learn by answering" variant="secondary" onPress={() => (meta.subject ? router.push(routes.lesson(meta.id, { layer: 'learn' })) : openTab('learn'))} />
         <Button label="Back to the course" variant="secondary" onPress={() => router.push(course ? routes.legacyCourse(course.id) : routes.learn())} />
       </View>
       <StudyAids body={body} />
@@ -224,6 +267,7 @@ function LegacyLessonScreen() {
   const extras = body.extras;
   const tabs: ToolTabInfo[] = [
     { id: 'read', label: 'Read', icon: 'book' },
+    ...(meta.subject ? [] : [{ id: 'learn' as const, label: 'Learn by answering', icon: 'challenge' as const }, { id: 'lamla' as const, label: 'LAMLA mode', icon: 'reinforce' as const }]),
     { id: 'cards' as const, label: cards.length ? `Flashcards (${cards.length})` : 'Flashcards', icon: 'reinforce' as const },
     ...(glossary.length ? [{ id: 'glossary' as const, label: 'Glossary', icon: 'lesson' as const }] : []),
     ...(extras?.mnemonics?.length ? [{ id: 'mnemonics' as const, label: 'Mnemonics', icon: 'sparkle' as const }] : []),
@@ -235,6 +279,8 @@ function LegacyLessonScreen() {
   ];
   const panel =
     tab === 'practice' ? practicePanel
+    : tab === 'learn' && !meta.subject ? <Hb1Learn meta={meta} body={body} aiLesson={aiLesson} completed={done} completing={completing} onComplete={() => void completeFromLearn()} onRead={() => openTab('read')} onLamla={() => openTab('lamla')} onOpenSection={openSection} />
+    : tab === 'lamla' && !meta.subject ? <Hb1Lamla meta={meta} body={body} onOpenSection={openSection} />
     : tab === 'cards' ? <LessonFlashcards cards={cards} lesson={aiLesson} />
     : tab === 'glossary' ? <GlossaryPanel glossary={glossary} />
     : tab === 'tutor' && aiLesson ? <VoiceTutorPanel lesson={aiLesson} />
@@ -258,18 +304,18 @@ function LegacyLessonScreen() {
         </View>
         {done ? <Pill label="Completed" tone="success" /> : <Pill label={`${Math.min(readCount, total)}/${total} sections`} tone="primary" />}
       </View>
-      {meta.subject && !finished ? (
+      {!finished && (meta.subject || tab === 'read') ? (
         // Studying is not just reading (owner, 2026-10-24): the step-by-step version, which
         // starts from the basics and builds up with short questions, is where to begin; the
         // reading below is the full notes to revise from. Same lesson, same progress.
-        <PressableCard onPress={() => router.push(routes.lesson(meta.id, { layer: 'learn' }))} accessibilityLabel="Start here: learn this lesson step by step, from the basics" style={styles.modeCard}>
+        <PressableCard onPress={() => (meta.subject ? router.push(routes.lesson(meta.id, { layer: 'learn' })) : openTab('learn'))} accessibilityLabel="Learn this lesson step by step, from the basics" style={styles.modeCard}>
           <View style={styles.modeIcon}><Icon name="challenge" size={20} color={colors.onPrimary} /></View>
           <View style={styles.flex}>
-            <Text style={styles.modeTitle}>{done ? 'Learn it again step by step' : 'New to this? Start here'}</Text>
+            <Text style={styles.modeTitle}>{midway ? 'Continue where you left off' : done ? 'Learn it again step by step' : 'New to this? Start here'}</Text>
             <Text style={styles.modeText}>Learn this lesson step by step: it starts from the basics, explains the key words in plain language and builds up to the lecture, with short questions as you go. Then read the full notes below to revise.</Text>
           </View>
           <View style={styles.modeGo}>
-            <Text style={styles.modeGoText}>Start</Text>
+            <Text style={styles.modeGoText}>{midway ? 'Continue' : 'Start'}</Text>
             <Icon name="chevronRight" size={16} color={colors.onPrimary} />
           </View>
         </PressableCard>
@@ -280,6 +326,7 @@ function LegacyLessonScreen() {
         setTab(next);
         scroll.current?.scrollTo({ y: 0, animated: false });
       }} />
+      {tab === 'read' && !finished ? <ComputerTip id="lessons" /> : null}
       {wide ? (
         <View style={styles.columns}>
           <View style={styles.main}>{panel}</View>
