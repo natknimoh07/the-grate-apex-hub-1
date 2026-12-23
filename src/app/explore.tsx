@@ -225,7 +225,7 @@ export default function ExploreScreen() {
       </View>
 
       <PwaInstallCard />
-      <SectionHeader title="Better on a computer" subtitle="Four parts of the app that use a bigger screen well." style={styles.section} />
+      <SectionHeader title="Better on a computer" subtitle="Five parts of the app that use a bigger screen well." style={styles.section} />
       <BetterOnComputerCard />
       <SectionHeader title="Explore by theme" subtitle="Related features are grouped together. Open a theme for details, or try a short interactive walkthrough." style={styles.section} />
       <ExploreFeatureGroups />

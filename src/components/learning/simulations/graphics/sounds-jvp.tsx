@@ -7,18 +7,15 @@ import { useTheme } from '@/hooks/use-theme';
 import { Organ3D } from '../organ-3d';
 import { heartFrame, rounded } from '../organ-frames';
 
+import { Fact, OrganRow, PHONE_W, usePhone } from './phone';
 import { Canvas, Legend, linear, pathOf, type GraphicProps } from './shared';
 import { SvgText } from './svg-text';
 
-const W = 400;
-const H = 280;
-const L = 58;
-const R = 12;
-const SOUND_MID = 92; // baseline of the phonocardiogram row
-const JVP_TOP = 150;
-const JVP_BOTTOM = 240;
+// SOUND_MID: the baseline of the phonocardiogram row.
+const LAPTOP = { W: 400, H: 280, L: 58, R: 12, SOUND_MID: 92, JVP_TOP: 150, JVP_BOTTOM: 240 };
+const PHONE = { W: PHONE_W, H: 180, L: 52, R: 8, SOUND_MID: 72, JVP_TOP: 108, JVP_BOTTOM: 160 };
 
-function murmurPath(band: MurmurBand, x: (t: number) => number) {
+function murmurPath(band: MurmurBand, x: (t: number) => number, SOUND_MID: number) {
   const points: string[] = [];
   const n = 30;
   const height = (s: number) => {
@@ -48,13 +45,15 @@ function murmurPath(band: MurmurBand, x: (t: number) => number) {
 
 export function SoundsJvpGraphic({ state, time, reduceMotion }: GraphicProps<SoundsState>) {
   const colors = useTheme();
+  const phone = usePhone();
+  const { W, H, L, R, SOUND_MID, JVP_TOP, JVP_BOTTOM } = phone ? PHONE : LAPTOP;
   const x = linear([0, BEAT], [L, W - R]);
   const yJ = linear([0, 20], [JVP_BOTTOM, JVP_TOP]);
   const moment = ((time % BEAT) + BEAT) % BEAT;
-  const sound = (t: number, label: string, height = 30) => (
+  const sound = (t: number, label: string, height: number, side: 'start' | 'middle' | 'end' = 'middle') => (
     <G key={label}>
       <Rect x={x(t) - 3} y={SOUND_MID - height} width={6} height={height * 2} rx={3} fill={colors.text} />
-      <SvgText x={x(t)} y={SOUND_MID - height - 6} fontSize={12} fontWeight="900" fill={colors.text} textAnchor="middle">
+      <SvgText x={x(t)} y={SOUND_MID - height - 6} fontSize={12} fontWeight="900" fill={colors.text} textAnchor={side}>
         {label}
       </SvgText>
     </G>
@@ -77,16 +76,24 @@ export function SoundsJvpGraphic({ state, time, reduceMotion }: GraphicProps<Sou
     },
   });
 
+  const organ = <Organ3D scene="neck-heart" frame={frame} label="The heart and the jugular veins of the neck, pulsing with each beat" />;
   return (
-    <View style={{ gap: 10 }}>
-      <Organ3D scene="neck-heart" frame={frame} label="The heart and the jugular veins of the neck, pulsing with each beat" />
+    <View style={{ gap: phone ? 4 : 10 }}>
+      {phone ? (
+        <OrganRow organ={organ}>
+          <Fact label="Heart sound" line={colors.text} />
+          <Fact label="Murmur" line={colors.warning} />
+          <Fact label="Jugular venous pulse" line={colors.primary} />
+          <Fact label={`One beat, ${BEAT.toFixed(2)} s`} />
+        </OrganRow>
+      ) : organ}
       <Canvas width={W} height={H} label="Heart sounds, murmur and jugular venous pulse over one beat.">
         <Rect x={x(TIMES.s1)} y={6} width={x(TIMES.a2) - x(TIMES.s1)} height={22} rx={4} fill={colors.primary} />
-        <SvgText x={(x(TIMES.s1) + x(TIMES.a2)) / 2} y={21} fontSize={11} fontWeight="800" fill={colors.onPrimary} textAnchor="middle">
-          Ventricular systole
+        <SvgText x={(x(TIMES.s1) + x(TIMES.a2)) / 2} y={21} fontSize={phone ? 12 : 11} fontWeight="800" fill={colors.onPrimary} textAnchor="middle">
+          {phone ? 'Systole' : 'Ventricular systole'}
         </SvgText>
         <Rect x={x(TIMES.a2)} y={6} width={x(BEAT) - x(TIMES.a2)} height={22} rx={4} fill={colors.primarySubtle} />
-        <SvgText x={(x(TIMES.a2) + x(BEAT)) / 2} y={21} fontSize={11} fontWeight="800" fill={colors.primaryText} textAnchor="middle">
+        <SvgText x={(x(TIMES.a2) + x(BEAT)) / 2} y={21} fontSize={phone ? 12 : 11} fontWeight="800" fill={colors.primaryText} textAnchor="middle">
           Diastole
         </SvgText>
         <SvgText x={8} y={SOUND_MID + 4} fontSize={12} fontWeight="800" fill={colors.textSecondary}>
@@ -94,13 +101,13 @@ export function SoundsJvpGraphic({ state, time, reduceMotion }: GraphicProps<Sou
         </SvgText>
         <Line x1={L} x2={W - R} y1={SOUND_MID} y2={SOUND_MID} stroke={colors.border} strokeWidth={1} />
         {state.murmur.map((band, i) => (
-          <Path key={i} d={murmurPath(band, x)} fill={colors.warning} opacity={0.75} />
+          <Path key={i} d={murmurPath(band, x, SOUND_MID)} fill={colors.warning} opacity={0.75} />
         ))}
-        {sound(TIMES.s1, 'S1', 30)}
+        {sound(TIMES.s1, 'S1', phone ? 24 : 30)}
         {split ? (
           <>
-            {sound(TIMES.a2, 'A2', 24)}
-            {sound(TIMES.a2 + state.split, 'P2', 18)}
+            {sound(TIMES.a2, 'A2', 24, 'end')}
+            {sound(TIMES.a2 + state.split, 'P2', 18, 'start')}
           </>
         ) : (
           sound(TIMES.a2, 'S2', 24)
@@ -120,17 +127,17 @@ export function SoundsJvpGraphic({ state, time, reduceMotion }: GraphicProps<Sou
           );
         })}
         {!reduceMotion ? <Line x1={x(moment)} x2={x(moment)} y1={6} y2={JVP_BOTTOM + 8} stroke={colors.accent} strokeWidth={2.5} /> : null}
-        <SvgText x={W - R} y={H - 12} fontSize={11} fontWeight="700" fill={colors.textTertiary} textAnchor="end">
+        {phone ? null : <SvgText x={W - R} y={H - 12} fontSize={11} fontWeight="700" fill={colors.textTertiary} textAnchor="end">
           {`One beat at 70 /min (${BEAT.toFixed(2)} s)`}
-        </SvgText>
+        </SvgText>}
       </Canvas>
-      <Legend
+      {phone ? null : <Legend
         items={[
           { label: 'Heart sound', color: colors.text },
           { label: 'Murmur', color: colors.warning },
           { label: 'Jugular venous pulse', color: colors.primary },
         ]}
-      />
+      />}
     </View>
   );
 }

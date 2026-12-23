@@ -66,6 +66,11 @@ export type ChoiceQuestion = QuestionBase & {
   answer: number; // index of the correct option
   // Keep the authored option order (True/False, ordered scales).
   fixedOrder?: boolean;
+  // Anatomy drills, "Find it": answered by tapping the picture, so the options (what each tappable part
+  // is) are not listed until it is answered. `refs` are the parts, in the order of `options`.
+  find?: { scene: string; refs: readonly string[] } | { figure: string; refs: readonly string[] };
+  // Spotter, "name the lit part": the part is lit on a 3D model. `refs` are the parts, in the order of `options`.
+  model?: { scene: string; refs: readonly string[] };
 };
 
 export type MultiQuestion = QuestionBase & {
@@ -386,3 +391,10 @@ export function stableShuffle(count: number, seed: string) {
 
   return order;
 }
+
+/** Asked on a drill's own picture, so it makes no sense where that picture is not shown (a share, a stamp). */
+export const needsDrillPicture = (question: Question) => question.type === 'choice' && Boolean(question.find || question.model);
+
+/** The 3D scene a question is asked on, if it is asked on one. */
+export const modelSceneOf = (question: Question): string | null =>
+  question.type !== 'choice' ? null : question.model?.scene ?? (question.find && 'scene' in question.find ? question.find.scene : null);

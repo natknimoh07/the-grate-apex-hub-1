@@ -20,13 +20,14 @@ export function Organ3D({ scene, frame, label, height = 280 }: Organ3DProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const compact = useContext(CompactPicture);
+  const beside = compact === 'beside' || compact === 'beside-tall';
   const { width } = useWindowDimensions();
-  const [asked, setAsked] = useState(width >= 700);
+  const [asked, setAsked] = useState(width >= 700 && !beside);
   const [ready, setReady] = useState(false);
   const ref = useRef<HTMLIFrameElement>(null);
   const message = useMemo(() => JSON.stringify({ type: 'grateapex-organ', ...frame }), [frame]);
   const src = `/sim3d/organ.html?scene=${encodeURIComponent(scene)}`;
-  const tall = compact ? Math.min(height, compact === 'tight' ? 118 : 200) : height;
+  const tall = compact === 'beside' ? Math.min(height, 86) : compact === 'beside-tall' ? 186 : compact ? Math.min(height, compact === 'tight' ? 118 : 200) : height;
   const lit = litParts(frame);
 
   useEffect(() => {
@@ -50,7 +51,7 @@ export function Organ3D({ scene, frame, label, height = 280 }: Organ3DProps) {
   return (
     <View style={styles.wrap}>
       <View style={[styles.box, { height: tall }]} accessible={!asked || !ready} accessibilityRole="image" accessibilityLabel={label}>
-        {asked && ready ? null : <OrganStill scene={scene} frame={frame} height={tall - 2} close={Boolean(compact)} />}
+        {asked && ready ? null : <OrganStill scene={scene} frame={frame} height={tall - 2} close={Boolean(compact)} fill={beside} />}
         {asked ? (
           <iframe
             ref={ref}
@@ -60,15 +61,15 @@ export function Organ3D({ scene, frame, label, height = 280 }: Organ3DProps) {
           />
         ) : null}
         {asked && ready ? null : (
-          <a href="/atlas/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer" style={{ position: 'absolute', right: 6, bottom: 3, fontSize: 9, fontFamily: 'system-ui, sans-serif', color: colors.textTertiary, textDecoration: 'none' }}>
+          <a href="/atlas/ATTRIBUTION.md" target="_blank" rel="noopener noreferrer" style={{ position: 'absolute', right: 6, bottom: 3, fontSize: beside ? 8 : 9, ...(beside ? { right: 3, bottom: 2, padding: '0 3px', borderRadius: 4, backgroundColor: colors.surface } : null), fontFamily: 'system-ui, sans-serif', color: colors.textTertiary, textDecoration: 'none' }}>
             Z-Anatomy, CC BY-SA
           </a>
         )}
       </View>
-      <View style={styles.foot}>
+      {beside ? null : <View style={styles.foot}>
         <Text style={styles.lit}>{lit.length ? `Lit up now: ${lit.join(', ')}` : ' '}</Text>
         {!asked ? <Button label="Turn it in 3D" size="sm" variant="ghost" onPress={() => setAsked(true)} /> : !ready ? <Text style={styles.hint}>Loading the 3D model…</Text> : null}
-      </View>
+      </View>}
     </View>
   );
 }

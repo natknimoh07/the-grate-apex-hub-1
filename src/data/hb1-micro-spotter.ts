@@ -233,6 +233,20 @@ const ROWS: Row[] = [
   ["p4_98", "t", "Compact bone", "Fibrocartilage", "Adipose tissue", "Bone development", "Osteons with a central canal and rings of lamellae; lacunae between them."],
 ];
 
+// The organs that belong to a microanatomy topic; every other micrograph is General Histology.
+// Checked against the lessons that show them by tests/spotter.test.mjs.
+const RESPIRATORY = new Set('bt066 bt072 bt064_2'.split(' '));
+const DIGESTIVE = new Set(
+  'p2_327 bt120_2 bt118 p2_322 p1_84a p1_133a p2_318 p2_318b p2_315 p2_331 p1_125 p2_326 bt044 bt045 p1_130 p2_319 p1_131 p2_362a p2_324 p2_358 p1_142 p2_352 p1_203a p1_203b p2_320a p2_320b'.split(' ')
+);
+
+/** The HB2 topic a micrograph station belongs to ("micro:bt030" → "histology"); null for any other question. */
+export function micrographTopic(questionId: string): string | null {
+  if (!questionId.startsWith('micro:')) return null;
+  const picture = questionId.slice(6);
+  return RESPIRATORY.has(picture) ? 'respiratory-system-micro' : DIGESTIVE.has(picture) ? 'gastrointestinal-system-micro' : 'histology';
+}
+
 let built: ChoiceQuestion[] | null = null;
 
 /** The atlas micrographs as spotter questions, registered so they are found by id (results, weakest 20). */

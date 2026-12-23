@@ -9,7 +9,7 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { canStump, loadStumpQuestion } from '@/data/stumps';
-import type { ChoiceQuestion, Question } from '@/data/questions';
+import { type ChoiceQuestion, needsDrillPicture, type Question } from '@/data/questions';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 /**
@@ -19,7 +19,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 export const stampIdOf = (questionId: string) => questionId.replace(/:(tf|type)$/, '');
 
 /** Only questions a friend can answer: multiple choice, and its bank question must be one too. */
-export const canStampQuestion = (question: Question) => question.type === 'choice' && question.options.length >= 2;
+export const canStampQuestion = (question: Question) => question.type === 'choice' && !needsDrillPicture(question) && question.options.length >= 2;
 
 export function StampQuestionButton({ question }: { question: Question }) {
   const styles = useThemedStyles(createStyles);

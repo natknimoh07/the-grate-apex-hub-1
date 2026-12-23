@@ -5,6 +5,7 @@ import { LESIONS, type TractState } from '@/data/simulations/sensory-tracts';
 import { Organ3D } from '../organ-3d';
 import type { OrganFrame } from '../organ-3d-types';
 import { Tag } from './kit';
+import { Fact, OrganRow, usePhone } from './phone';
 import { Canvas, type GraphicProps } from './shared';
 
 const GREY = '#9b9b9b';
@@ -36,9 +37,27 @@ export function SensoryTractsGraphic({ state }: GraphicProps<TractState>) {
       <Tag x={x} y={90} text={`Movement: ${move ? 'normal' : 'weak'}`} size={10} tone={move ? 'success' : 'error'} />
     </>
   );
+  const phone = usePhone();
+  const organ = <Organ3D key={thalamic ? 'brain' : 'cord'} scene={thalamic ? 'brain-deep' : 'cord'} frame={frame} label={`${LESIONS[state.lesion]}: ${thalamic ? 'the right thalamus is damaged' : 'the spinal cord at T10 with its tracts'}`} />;
+  if (phone) {
+    const leg = (label: string, touch: number, pain: number, move: number) => (
+      <View style={{ marginBottom: 6 }}>
+        <Fact label={label} />
+        <Fact label="Vibration, position:" value={touch ? 'normal' : 'lost'} tone={touch ? 'success' : 'error'} />
+        <Fact label="Pain, temperature:" value={pain ? 'normal' : 'lost'} tone={pain ? 'success' : 'error'} />
+        <Fact label="Movement:" value={move ? 'normal' : 'weak'} tone={move ? 'success' : 'error'} />
+      </View>
+    );
+    return (
+      <OrganRow organ={organ} tall={!thalamic}>
+        {leg('Left leg', state.touchL, state.painL, state.moveL)}
+        {leg('Right leg', state.touchR, state.painR, state.moveR)}
+      </OrganRow>
+    );
+  }
   return (
     <View style={{ gap: 10 }}>
-      <Organ3D key={thalamic ? 'brain' : 'cord'} scene={thalamic ? 'brain-deep' : 'cord'} frame={frame} label={`${LESIONS[state.lesion]}: ${thalamic ? 'the right thalamus is damaged' : 'the spinal cord at T10 with its tracts'}`} />
+      {organ}
       <Canvas width={400} height={104} label={`Left leg: touch ${state.touchL ? 'normal' : 'lost'}, pain ${state.painL ? 'normal' : 'lost'}, movement ${state.moveL ? 'normal' : 'weak'}. Right leg: touch ${state.touchR ? 'normal' : 'lost'}, pain ${state.painR ? 'normal' : 'lost'}, movement ${state.moveR ? 'normal' : 'weak'}.`}>
         {side('Left leg', state.touchL, state.painL, state.moveL, 100)}
         {side('Right leg', state.touchR, state.painR, state.moveR, 300)}

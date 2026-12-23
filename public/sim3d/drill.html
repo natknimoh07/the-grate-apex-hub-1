@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GRATEAPEX — 3D anatomy drill</title>
+  <!--
+    The 3D model of an Anatomy drill (src/components/learning/drill-model.web.tsx).
+    /sim3d/drill.html?scene=<id>&m=<revision> shows public/sim3d/drills/<id>.glb, a small file made
+    from the atlas models by scripts/drill-models/build.mjs (Z-Anatomy, CC BY-SA 4.0,
+    /atlas/ATTRIBUTION.md). The app sends the whole picture it wants and this page moves to it:
+      { type: 'grateapex-drill',
+        tap: [ref] | null,        parts that can be tapped (null: none). '@name' is a named point.
+        picked: [ref],            the learner's choice
+        glow: [ref],              lit red: what was hit, or what is being shown
+        wrong: [ref],             the learner's wrong choice, once checked
+        badges: { ref: text },    a number or letter on a part
+        names: { ref: text },     a name tag on a part
+        gone: [ref],              peeled away
+        hide: [ref],              left out altogether
+        view: { focus, dir, zoom } where to look from, when not the scene's own view
+        solid: [ref],             never faded, though not asked about (to show where you are)
+        good: boolean,            light `glow` green instead of red (a structure found, not an injury)
+        quiet: boolean,           fade everything that is not tapped, lit or named
+        mark: { kind, at } | null the injury: needle, knife, break, block or press
+        colors: { … } }           the app's theme colours
+    It answers { type: 'grateapex-drill-tap', ref }, '…-ready', '…-failed' and '…-moved'.
+    A name is never shown, not even on hover, unless the app asks: that would give answers away.
+  -->
+  <style>
+    html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; }
+    #over { position: absolute; inset: 0; overflow: hidden; pointer-events: none; font: 700 12px/1.2 'IBM Plex Sans', system-ui, sans-serif; }
+    .badge, .name, .pin, .mark { position: absolute; left: 0; top: 0; will-change: transform; }
+    .badge { min-width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 11px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; box-sizing: border-box; padding: 0 4px; background: var(--primary, #2456c9); color: #fff; box-shadow: 0 1px 4px #0005; }
+    .name { padding: 4px 8px; border-radius: 8px; background: var(--surface, #fff); color: var(--text, #16202e); border: 1.5px solid var(--edge, #c2302c); max-width: 190px; box-shadow: 0 2px 8px #0003; white-space: normal; text-align: center; }
+    .name span { display: block; }
+    .pin { width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 0; padding: 0; background: none; pointer-events: auto; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .pin i { width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 3px solid #fff; background: var(--primary, #2456c9); box-shadow: 0 0 0 1.5px var(--primary, #2456c9), 0 2px 6px #0005; }
+    .pin.on i { transform: scale(1.35); }
+    .pin.glow i { background: #e5301c; box-shadow: 0 0 0 2px #e5301c, 0 0 14px 5px #e5301c88; transform: scale(1.3); }
+    .pin.good i { background: #1f8a4c; box-shadow: 0 0 0 2px #1f8a4c; transform: scale(1.3); }
+    .pin.wrong i { background: #d9822b; box-shadow: 0 0 0 1.5px #d9822b; }
+    .pin.still { pointer-events: none; }
+    .mark { width: 0; height: 0; }
+    .mark svg { position: absolute; overflow: visible; filter: drop-shadow(0 1px 2px #0006); animation: arrive .5s cubic-bezier(.2,.8,.3,1) both; }
+    .needle svg, .knife svg { --dx: 60px; --dy: -60px; }
+    .press svg { --dx: 0px; --dy: -26px; }
+    @keyframes arrive { from { transform: translate(var(--dx, 0), var(--dy, 0)) scale(var(--s, 1)); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .mark svg { animation: none; } }
+    #msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 500 13px system-ui, sans-serif; color: #8a8a8a; pointer-events: none; text-align: center; padding: 16px; }
+    #reset { position: absolute; left: 8px; bottom: 8px; border: 1px solid var(--border, #ccd3dd); background: var(--surface, #fff); color: var(--text, #16202e); font: 600 12px 'IBM Plex Sans', system-ui, sans-serif; border-radius: 8px; padding: 7px 10px; cursor: pointer; }
+    #reset[hidden] { display: none; }
+    #credit { position: absolute; right: 8px; bottom: 5px; font: 10px system-ui, sans-serif; color: #8a8f98; }
+    #credit a { color: inherit; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/atlas/vendor/three/build/three.module.min.js",
+      "three/addons/": "/atlas/vendor/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="c" aria-label="3D model"></canvas>
+  <div id="over"></div>
+  <div id="msg">Loading the 3D model…</div>
+  <button id="reset" type="button" hidden>Reset view</button>
+  <div id="credit">Model: <a href="/atlas/ATTRIBUTION.md" target="_blank" rel="noopener">Z-Anatomy, CC BY-SA</a></div>
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+    import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+    import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+    const params = new URLSearchParams(location.search);
+    const id = (params.get('scene') || '').replace(/[^\w-]/g, '');
+    const $ = (name) => document.getElementById(name);
+    const tell = (message) => parent.postMessage(message, location.origin);
+    const fail = (text) => { $('msg').style.display = 'flex'; $('msg').textContent = text; tell({ type: 'grateapex-drill-failed' }); };
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const canvas = $('c');
+
+    let renderer;
+    try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: params.has('still') }); }
+    catch (problem) { fail('This browser cannot show 3D models.'); throw problem; }
+    renderer.setPixelRatio(Math.min(devicePixelRatio, touch ? 1.75 : 2));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    const scene = new THREE.Scene();
+    scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+    const camera = new THREE.PerspectiveCamera(28, 1, 0.005, 30);
+    const light = new THREE.DirectionalLight(0xffffff, 1.7);
+    light.position.set(0.6, 1, 0.6);
+    camera.add(light);
+    scene.add(camera, new THREE.HemisphereLight(0xffffff, 0x554444, 0.55));
+    const controls = new OrbitControls(camera, canvas);
+    controls.enableDamping = !calm;
+    controls.enablePan = false;
+
+    const parts = {}; // id → { mesh, base colour, opacity as modelled, where its label sits }
+    let points = {};
+    let view = {};
+    let want = null;
+    let dirty = true;
+    let moved = false;
+    let ready = false;
+    let looked = 'null';
+
+    // ── The model ─────────────────────────────────────────────────────────────
+    const loader = new GLTFLoader();
+    loader.setMeshoptDecoder(MeshoptDecoder);
+    loader.loadAsync(`/sim3d/drills/${id}.glb?m=${encodeURIComponent(params.get('m') || '1')}`).then((gltf) => {
+      const info = gltf.scene.userData.grateapex || {};
+      view = info.view || {};
+      points = Object.fromEntries(Object.entries(info.points || {}).map(([key, at]) => [key, new THREE.Vector3(...at)]));
+      scene.add(gltf.scene);
+      gltf.scene.updateMatrixWorld(true);
+      gltf.scene.traverse((mesh) => {
+        if (!mesh.isMesh) return;
+        // A part's name is on its mesh, or on the node above it.
+        const key = info.parts[mesh.name] ? mesh.name : mesh.parent && info.parts[mesh.parent.name] ? mesh.parent.name : null;
+        if (!key) return;
+        const spec = info.parts[key];
+        const opacity = spec.context ?? 1;
+        mesh.material = new THREE.MeshPhysicalMaterial({
+          color: spec.color, roughness: 0.55, metalness: 0, clearcoat: opacity < 1 ? 0 : 0.3, clearcoatRoughness: 0.4, envMapIntensity: 0.6,
+          transparent: opacity < 1, opacity, depthWrite: opacity > 0.6, side: THREE.DoubleSide,
+        });
+        mesh.renderOrder = opacity < 1 ? 2 : 1;
+        const box = new THREE.Box3().setFromObject(mesh);
+        parts[key] = { mesh, context: spec.context !== undefined, base: mesh.material.color.clone(), opacity, box, home: mesh.position.clone(), away: 0, now: opacity, label: labelPoint(mesh, spec.labelAt) };
+      });
+      if (!Object.keys(parts).length) return fail('This model could not be read.');
+      frameView();
+      $('msg').style.display = 'none';
+      ready = true;
+      dirty = true;
+      tell({ type: 'grateapex-drill-ready' });
+      window.__drill = { THREE, parts, points, camera, controls, renderer, scene, project, partAt }; // for the build scripts and tests
+    }).catch(() => fail('The 3D model could not load. Check your internet.'));
+
+    /** The place on a part nearest its middle: where its name and number sit. */
+    function labelPoint(mesh, near) {
+      const position = mesh.geometry.attributes.position;
+      const v = new THREE.Vector3();
+      const middle = new THREE.Vector3();
+      const step = Math.max(1, Math.floor(position.count / 400));
+      let n = 0;
+      for (let i = 0; i < position.count; i += step) { middle.add(v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld)); n++; }
+      middle.divideScalar(n);
+      if (near) middle.set(...near);
+      let best = Infinity;
+      const out = middle.clone();
+      for (let i = 0; i < position.count; i += step) {
+        const d = v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld).distanceToSquared(middle);
+        if (d < best) { best = d; out.copy(v); }
+      }
+      return out;
+    }
+
+    function frameView() {
+      const box = new THREE.Box3();
+      const asked = (want && want.view) || {};
+      const known = (list) => (list || []).filter((ref) => (ref.startsWith('@') ? points[ref.slice(1)] : parts[ref]));
+      let refs = known(asked.focus);
+      if (!refs.length) refs = known(view.fit);
+      if (!refs.length) refs = Object.keys(parts).filter((key) => !parts[key].context);
+      for (const ref of refs) { if (ref.startsWith('@')) box.expandByPoint(points[ref.slice(1)]); else box.union(parts[ref].box); }
+      const centre = box.getCenter(new THREE.Vector3());
+      const out = new THREE.Vector3(...(asked.dir || view.dir || [0, 0, 1])).normalize();
+      const side = new THREE.Vector3(0, 1, 0).cross(out).normalize();
+      const up = out.clone().cross(side).normalize();
+      let w = 0, h = 0, d = 0;
+      const c = new THREE.Vector3();
+      for (let i = 0; i < 8; i++) {
+        c.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(centre);
+        w = Math.max(w, Math.abs(c.dot(side))); h = Math.max(h, Math.abs(c.dot(up))); d = Math.max(d, Math.abs(c.dot(out)));
+      }
+      const t = Math.tan((camera.fov * Math.PI) / 360);
+      const distance = (Math.max(h / t, w / (t * camera.aspect)) * 1.08) / (asked.zoom || (asked.focus ? 1 : view.zoom) || 1) + d * 0.8;
+      controls.target.copy(centre);
+      camera.position.copy(centre).addScaledVector(out, distance);
+      controls.minDistance = distance * 0.18;
+      controls.maxDistance = distance * 2.2;
+      camera.near = distance / 60;
+      camera.far = distance * 12;
+      camera.updateProjectionMatrix();
+      controls.update();
+      moved = false;
+      $('reset').hidden = true;
+      dirty = true;
+    }
+    controls.addEventListener('start', () => { moved = true; $('reset').hidden = false; tell({ type: 'grateapex-drill-moved' }); });
+    $('reset').addEventListener('click', frameView);
+
+    // ── What the app asks for ─────────────────────────────────────────────────
+    addEventListener('message', (event) => {
+      if (event.origin !== location.origin) return;
+      let data = event.data;
+      if (typeof data === 'string') { try { data = JSON.parse(data); } catch { return; } }
+      if (!data || data.type !== 'grateapex-drill') return;
+      const look = JSON.stringify(data.view || null);
+      want = data;
+      if (ready && look !== looked) frameView();
+      looked = look;
+      drawOver();
+      dirty = true;
+    });
+    const has = (list, ref) => Boolean(list && list.includes(ref));
+    const RED = new THREE.Color('#ff2a12'), GREEN = new THREE.Color('#1f9d55'), AMBER = new THREE.Color('#e08a1e');
+    let hover = null;
+
+    /** Moves every part a little towards how it should look; returns true while something still moves. */
+    function settle(step) {
+      if (!want) return false;
+      let moving = false;
+      const accent = new THREE.Color((want.colors && want.colors.primary) || '#2456c9');
+      const out = new THREE.Vector3().subVectors(camera.position, controls.target).normalize();
+      for (const [key, part] of Object.entries(parts)) {
+        const lit = has(want.glow, key), wrong = has(want.wrong, key), picked = has(want.picked, key);
+        const busy = has(want.solid, key) || lit || wrong || picked || has(want.tap, key) || (want.names && want.names[key]) || (want.badges && want.badges[key] !== undefined);
+        const gone = has(want.gone, key);
+        let target = part.context ? part.opacity : want.quiet && !busy ? 0.16 : 1;
+        if (part.context && want.quiet && part.opacity > 0.5) target = Math.min(target, 0.55);
+        if (gone) target = 0;
+        const blend = (from, to) => (Math.abs(to - from) < 0.004 || step >= 1 ? to : from + (to - from) * step);
+        const next = blend(part.now, target), away = blend(part.away, gone ? 1 : 0);
+        if (next !== part.now || away !== part.away) moving = true;
+        part.now = next; part.away = away;
+        const m = part.mesh.material;
+        m.opacity = next;
+        const see = next < 0.995;
+        if (m.transparent !== see) { m.transparent = see; m.needsUpdate = true; }
+        m.depthWrite = next > 0.6;
+        part.mesh.visible = next > 0.01 && !has(want.hide, key);
+        part.mesh.renderOrder = see ? 2 : 1;
+        const size = part.box.getSize(new THREE.Vector3()).length();
+        part.mesh.position.copy(part.home).addScaledVector(out, away * size * 0.35);
+        m.color.copy(part.base);
+        m.emissiveIntensity = 0;
+        const glow = lit ? (want.good ? GREEN : RED) : wrong ? AMBER : picked ? accent : key === hover ? accent : null;
+        if (glow) {
+          const amount = key === hover && !lit && !wrong && !picked ? 0.25 : 0.6;
+          m.color.lerp(glow, amount);
+          m.emissive.copy(glow);
+          m.emissiveIntensity = amount * 0.55;
+        }
+      }
+      return moving;
+    }
+
+    // ── Numbers, names, pins and the injury, drawn over the model ─────────────
+    const MARKS = {
+      needle: '<svg width="1" height="1"><path d="M0 0L46-46" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M0 0L46-46" stroke="#5b6675" stroke-width="2.6" stroke-linecap="round"/><path d="M40-52L52-40M46-46L74-74" stroke="#fff" stroke-width="15" stroke-linecap="round"/><path d="M40-52L52-40" stroke="#2f6fd0" stroke-width="5" stroke-linecap="round"/><path d="M48-48L74-74" stroke="#8fc0f0" stroke-width="11" stroke-linecap="round"/></svg>',
+      knife: '<svg width="1" height="1"><path d="M0 0C10-26 26-44 44-58L58-44C44-26 24-10 0 0Z" fill="#dfe5ec" stroke="#56606e" stroke-width="2"/><path d="M48-48L78-78" stroke="#3a2f2a" stroke-width="14" stroke-linecap="round"/></svg>',
+      break: '<svg width="1" height="1"><path d="M-26 6L-13-7L-5 7L5-8L13 6L26-6" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/><path d="M-26 6L-13-7L-5 7L5-8L13 6L26-6" fill="none" stroke="#d5222a" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+      block: '<svg width="1" height="1"><circle r="12" fill="#3b0a12" stroke="#fff" stroke-width="3"/><path d="M-6-6L6 6M6-6L-6 6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+      press: '<svg width="1" height="1"><path d="M0-10V-38M0-8L-9-20M0-8L9-20" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M0-10V-38M0-8L-9-20M0-8L9-20" fill="none" stroke="#d5222a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    };
+    const where = (ref) => (ref.startsWith('@') ? points[ref.slice(1)] : parts[ref] && parts[ref].label);
+    let labels = []; // { element, ref, kind }
+    let markShown = '';
+    function drawOver() {
+      const colors = want.colors || {};
+      const root = document.documentElement.style;
+      for (const [name, value] of Object.entries({ primary: colors.primary, surface: colors.surface, text: colors.text, border: colors.border })) if (value) root.setProperty(`--${name}`, value);
+      const keepMark = want.mark ? JSON.stringify(want.mark) === markShown : false;
+      labels = labels.filter((label) => { if (label.kind === 'mark' && keepMark) return true; label.element.remove(); return false; });
+      const add = (kind, ref, element) => { $('over').appendChild(element); labels.push({ kind, ref, element }); };
+      const pins = new Set([...(want.tap || []), ...(want.glow || []), ...(want.wrong || []), ...(want.picked || [])].filter((ref) => ref.startsWith('@')));
+      for (const ref of pins) {
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        pin.className = `pin${has(want.picked, ref) ? ' on' : ''}${has(want.glow, ref) ? (want.good ? ' good' : ' glow') : ''}${has(want.wrong, ref) ? ' wrong' : ''}${has(want.tap, ref) ? '' : ' still'}`;
+        pin.setAttribute('aria-label', 'A place on the model');
+        pin.innerHTML = '<i></i>';
+        pin.addEventListener('click', () => { if (has(want.tap, ref)) tell({ type: 'grateapex-drill-tap', ref }); });
+        add('pin', ref, pin);
+      }
+      for (const [ref, text] of Object.entries(want.badges || {})) {
+        const badge = document.createElement('div');
+        badge.className = 'badge';
+        badge.textContent = text;
+        add('badge', ref, badge);
+      }
+      for (const [ref, text] of Object.entries(want.names || {})) {
+        const name = document.createElement('div');
+        name.className = 'name';
+        name.style.setProperty('--edge', has(want.wrong, ref) ? '#d9822b' : has(want.glow, ref) ? (want.good ? '#1f8a4c' : '#d5222a') : colors.primary || '#2456c9');
+        name.textContent = text;
+        add('name', ref, name);
+      }
+      if (want.mark && !keepMark && MARKS[want.mark.kind]) {
+        const mark = document.createElement('div');
+        mark.className = `mark ${want.mark.kind}`;
+        mark.innerHTML = MARKS[want.mark.kind];
+        add('mark', want.mark.at, mark);
+      }
+      markShown = want.mark ? JSON.stringify(want.mark) : '';
+    }
+
+    const flat = new THREE.Vector3();
+    function project(at) {
+      flat.copy(at).project(camera);
+      return [(flat.x * 0.5 + 0.5) * canvas.clientWidth, (-flat.y * 0.5 + 0.5) * canvas.clientHeight];
+    }
+    /** Puts every label where its part is now; name tags are nudged apart so none covers another. */
+    function placeLabels() {
+      const taken = [];
+      const W = canvas.clientWidth, H = canvas.clientHeight;
+      const injury = want && want.mark && where(want.mark.at);
+      if (injury) {
+        const [x, y] = project(injury);
+        const [left, top, w, h] = { needle: [0, -76, 76, 76], knife: [0, -80, 80, 80], break: [-28, -10, 56, 20], block: [-14, -14, 28, 28], press: [-12, -42, 24, 42] }[want.mark.kind] || [0, 0, 0, 0];
+        taken.push([x + left, y + top, w, h]);
+      }
+      for (const label of labels) {
+        const at = where(label.ref);
+        if (!at) { label.element.style.display = 'none'; continue; }
+        let [x, y] = project(at);
+        if (label.kind === 'name') {
+          const w = label.element.offsetWidth, h = label.element.offsetHeight;
+          x = Math.min(Math.max(x + 14, 4), W - w - 4);
+          y = Math.min(Math.max(y - h - 12, 4), H - h - 22);
+          for (let tries = 0; tries < 12; tries++) {
+            const hit = taken.find((o) => x < o[0] + o[2] && x + w > o[0] && y < o[1] + o[3] && y + h > o[1]);
+            if (!hit) break;
+            y = hit[1] + hit[3] + 3;
+            if (y + h > H - 4) { y = 4 + tries * 6; x = Math.max(4, hit[0] - w - 6); }
+          }
+          taken.push([x, y, w, h]);
+        }
+        label.element.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+      }
+    }
+
+    // ── Tapping ───────────────────────────────────────────────────────────────
+    const ray = new THREE.Raycaster();
+    const spot = new THREE.Vector2();
+    /** The tappable part under the pointer, or the nearest one within a finger's width (nerves are thin). */
+    function partAt(x, y, reach) {
+      const targets = Object.entries(parts).filter(([key, part]) => has(want && want.tap, key) && part.mesh.visible).map(([, part]) => part.mesh);
+      if (!targets.length) return null;
+      const rings = [0, ...[4, 8, 12, 17].filter((r) => r <= reach)];
+      for (const r of rings) {
+        let best = null;
+        for (let k = 0; k < (r ? 8 : 1); k++) {
+          spot.set(((x + r * Math.cos((k * Math.PI) / 4)) / canvas.clientWidth) * 2 - 1, -((y + r * Math.sin((k * Math.PI) / 4)) / canvas.clientHeight) * 2 + 1);
+          ray.setFromCamera(spot, camera);
+          const hit = ray.intersectObjects(targets, false)[0];
+          if (hit && (!best || hit.distance < best.distance)) best = hit;
+        }
+        if (best) return Object.keys(parts).find((key) => parts[key].mesh === best.object) || null;
+      }
+      return null;
+    }
+    let down = null;
+    canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY, at: performance.now(), id: e.pointerId }; });
+    canvas.addEventListener('pointerup', (e) => {
+      if (!down || e.pointerId !== down.id || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8 || performance.now() - down.at > 700) return;
+      const ref = partAt(e.offsetX, e.offsetY, e.pointerType === 'mouse' ? 8 : 17);
+      if (ref) tell({ type: 'grateapex-drill-tap', ref });
+    });
+    if (!touch) {
+      let waiting = false;
+      canvas.addEventListener('pointermove', (e) => {
+        if (waiting || e.buttons) return;
+        waiting = true;
+        requestAnimationFrame(() => {
+          waiting = false;
+          const ref = partAt(e.offsetX, e.offsetY, 8);
+          canvas.style.cursor = ref ? 'pointer' : 'grab';
+          if (ref !== hover) { hover = ref; dirty = true; }
+        });
+      });
+      canvas.addEventListener('pointerleave', () => { if (hover) { hover = null; dirty = true; } });
+    }
+
+    // ── Drawing: only when something changed ──────────────────────────────────
+    function resize() {
+      const w = canvas.clientWidth, h = canvas.clientHeight, r = renderer.getPixelRatio();
+      if (!w || !h || (canvas.width === Math.floor(w * r) && canvas.height === Math.floor(h * r))) return false;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      if (ready && !moved) frameView();
+      return true;
+    }
+    canvas.addEventListener('webglcontextrestored', () => { dirty = true; });
+    let last = performance.now();
+    renderer.setAnimationLoop((now) => {
+      const step = calm ? 1 : Math.min(1, (now - last) / 140);
+      last = now;
+      let changed = resize() || dirty;
+      if (controls.update()) changed = true;
+      if (!changed || !ready) return;
+      dirty = settle(step);
+      renderer.render(scene, camera);
+      placeLabels();
+    });
+  </script>
+</body>
+</html>

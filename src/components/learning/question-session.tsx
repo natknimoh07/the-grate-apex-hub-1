@@ -3,6 +3,8 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import { Text } from '@/components/ui/text';
 
 import { QuestionCard } from '@/components/question-card';
+import { isDrillQuestionId } from '@/data/anatomy-drills';
+import { DRILL_MODELS, prefetchDrillModel } from '@/components/learning/drill-model';
 import { OwnerPdfExport } from '@/components/learning/owner-pdf-export';
 import { QuestionNote } from '@/components/learning/question-note';
 import { ConfidenceToggle, confidenceNote } from '@/components/learning/confidence-toggle';
@@ -24,7 +26,7 @@ import type { SelectionReason } from '@/data/learning/selection';
 import { formatDuration, secondsSince } from '@/data/learning/time';
 import { CheerBanner } from '@/components/learning/cheer-banner';
 import { type Cheer, currentRun, streakCheer } from '@/data/learning/cheers';
-import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
+import { type Answer, isAnswerComplete, isAnswerCorrect, modelSceneOf, type Question } from '@/data/questions';
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
 import { useThemedStyles } from '@/hooks/use-theme';
 
@@ -65,6 +67,8 @@ const REASON_LABEL: Partial<Record<SelectionReason, { label: string; tone: 'warn
 const AUTO_ADVANCE_CORRECT_MS = 1300;
 // A picture that never reports it has loaded still lets the clock start after this long.
 const PICTURE_WAIT_MS = 25_000;
+// A 3D model is bigger, and a phone asks before opening it.
+const MODEL_WAIT_MS = 60_000;
 // The question squares (side card on computers, strip on phones).
 const DOT_SIZE = 36;
 const DOT_GAP = 6;
@@ -158,18 +162,25 @@ export function QuestionSession({
   // once the picture has loaded, and the next pictures download in the background.
   const [picturesReady, setPicturesReady] = useState<Set<string>>(() => new Set());
   const prefetchedPictureUris = useRef(new Set<string>());
-  const pictureWaiting = Boolean(question && questionPictureUri(question) && !picturesReady.has(question.id));
+  const pictureWaiting = Boolean(question && (questionPictureUri(question) || (DRILL_MODELS && modelSceneOf(question))) && !picturesReady.has(question.id));
+  const pictureWait = question && modelSceneOf(question) ? MODEL_WAIT_MS : PICTURE_WAIT_MS;
   const markPictureReady = (id: string) =>
     setPicturesReady((previous) => (previous.has(id) ? previous : new Set(previous).add(id)));
   useEffect(() => {
     prefetchQuestionPictures(items.slice(index + 1, index + 5).map((item) => item.question), prefetchedPictureUris.current);
-  }, [items, index]);
+    // A timed station's 3D model too, so the next clock does not wait for it.
+    const scene = perQuestionSeconds && picturesReady.size ? items.slice(index + 1, index + 4).map((item) => modelSceneOf(item.question)).find((id) => id && !prefetchedPictureUris.current.has(id)) : null;
+    if (scene) {
+      prefetchedPictureUris.current.add(scene);
+      prefetchDrillModel(scene);
+    }
+  }, [items, index, perQuestionSeconds, picturesReady]);
   // If a picture never reports back, the clock still starts after a while.
   useEffect(() => {
     if (!pictureWaiting || !currentQuestionId) return;
-    const timer = setTimeout(() => markPictureReady(currentQuestionId), PICTURE_WAIT_MS);
+    const timer = setTimeout(() => markPictureReady(currentQuestionId), pictureWait);
     return () => clearTimeout(timer);
-  }, [pictureWaiting, currentQuestionId]);
+  }, [pictureWaiting, currentQuestionId, pictureWait]);
 
   // Phones: keep the current question's square in view in the strip.
   useEffect(() => {
@@ -310,8 +321,9 @@ export function QuestionSession({
         return next;
       });
     }
-    // A lucky guess waits like a wrong answer, so its note can be read.
-    if (correct && confidence[question.id] !== 'guess') {
+    // A lucky guess waits like a wrong answer, so its note can be read; a drill waits so its picture
+    // (the part lighting up, the layers coming off) can be watched.
+    if (correct && confidence[question.id] !== 'guess' && !isDrillQuestionId(question.id)) {
       clearTimer();
       advanceTimer.current = setTimeout(() => go(index + 1), AUTO_ADVANCE_CORRECT_MS);
     }
@@ -514,7 +526,7 @@ export function QuestionSession({
         <>
           {perQuestionSeconds ? (
             <Pill
-              label={timedOut.has(question.id) ? 'Time expired' : pictureWaiting ? 'The clock starts when the picture loads' : `Time left: ${timeLeft ?? perQuestionSeconds}s`}
+              label={timedOut.has(question.id) ? 'Time expired' : pictureWaiting ? 'The clock starts when the picture loads' : `Time left: ${formatDuration(timeLeft ?? perQuestionSeconds)}`}
               tone={timedOut.has(question.id) || (timeLeft !== null && timeLeft <= 5) ? 'warning' : 'primary'}
               style={styles.questionTimer}
             />

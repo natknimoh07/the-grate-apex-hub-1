@@ -10,6 +10,7 @@ export const BETTER_ON_COMPUTER = {
   simulations: { title: 'Physiology simulations', body: 'The picture is larger and stays beside the questions, its labels are easier to read, and the organs open in 3D.' },
   atlas: { title: '3D anatomy atlas', body: 'There is more room for the body, and a mouse makes it easier to turn, zoom and pick small structures.' },
   diagrams: { title: 'Lecture diagrams', body: 'Diagrams are larger, so close pins and small labels are easier to tell apart.' },
+  drills: { title: 'Anatomy drills and Spotter', body: 'The 3D models and diagrams are larger, so small nerves, vessels and joints are easier to see and pick. A picture with small parts says so.' },
   lessons: { title: 'Reading lessons', body: 'Ask AI opens beside the text, pictures sit next to what they explain, and wide tables fit without scrolling sideways.' },
 } as const;
 

@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
 import { DrillLaunchers, WhyCards } from '@/components/learning/anatomy-drills';
+import { ComputerTip } from '@/components/learning/computer-tip';
 import { BackLink } from '@/components/learning/nav-bits';
 import { Interactive } from '@/components/ui/interactive';
 import { PageHeader, Screen, SectionHeader } from '@/components/ui/screen';
@@ -13,8 +14,8 @@ import { useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
 
 // /learn/anatomy-drills[?topic=<topic id>] — learning where things are without
-// reading lists (owner, 2026-10-28): "Stack the layers" and "What gets hit?"
-// (run as quizzes, so answers count for memory and Review) and "Why is it
+// reading lists (owner, 2026-10-28): "Stack the layers", "What gets hit?"
+// and "Find it" (run as quizzes, so answers count for memory and Review) and "Why is it
 // there?" flip cards. Everything is written from the topic's own lessons.
 export default function AnatomyDrillsScreen() {
   const styles = useThemedStyles(createStyles);
@@ -28,7 +29,7 @@ export default function AnatomyDrillsScreen() {
       <PageHeader
         eyebrow="Gross anatomy"
         title="Anatomy drills"
-        subtitle="Reading where things lie is the slow way to learn it. Here you build the order yourself, reason out what an injury would hit, and learn the reason behind each position."
+        subtitle="Reading where things lie is the slow way to learn it. Here you build the order yourself, reason out what an injury would hit, find each part on 3D models and lecture diagrams, and learn the reason behind each position."
       />
       <View style={styles.topics} accessibilityRole="tablist">
         {allDrills.map((item) => {
@@ -47,9 +48,10 @@ export default function AnatomyDrillsScreen() {
         })}
       </View>
       <SectionHeader title={topic?.title ?? 'Drills'} subtitle="Answers count towards your memory of each idea, like any quiz." right={topic ? <Text style={styles.link} onPress={() => router.push(routes.topic(topic.id))}>Open topic</Text> : undefined} />
+      <ComputerTip id="drills" />
       <DrillLaunchers drills={drills} hideWhy />
       <SectionHeader title="Why is it there?" subtitle="Think of the reason first, then reveal it." style={styles.section} />
-      <WhyCards key={drills.topicId} cards={drills.why} />
+      <WhyCards key={drills.topicId} cards={drills.why} topicId={drills.topicId} />
     </Screen>
   );
 }
