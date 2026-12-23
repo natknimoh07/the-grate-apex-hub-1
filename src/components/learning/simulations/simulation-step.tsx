@@ -39,7 +39,10 @@ import { useSimClock } from './use-sim-clock';
 //               tapped without knowing the reason).
 //   Explore   — a situation from the lecture asks for a guess before it shows itself, or
 //               move any control.
-//   Challenge — reach a goal, press "Check my settings", and give the reason.
+//   Challenge — reach a goal, press "Check my settings", and give the reason; a wrong reason
+//               means doing the challenge again.
+// Missed predictions come back at once ("fixing"), and the simulation is finished only when
+// each one has been answered right, with the right reason.
 // Explore and Challenge open once the predictions are answered (now or on an earlier day).
 // With a `lessonId`, what was finished and what was missed is kept (data/simulation-progress.ts).
 // The picture and the number that matters stay in view while the learner answers (SimStage).
@@ -88,6 +91,8 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
   const [why, setWhy] = useState<number[]>([]);
   const [answered, setAnswered] = useState(0);
   const [missed, setMissed] = useState<string[]>([]);
+  const [fixing, setFixing] = useState(false); // answering only the missed predictions again
+  const [round, setRound] = useState(0); // options are shuffled again each time
   const [scenario, setScenario] = useState<string | null>(null);
   const [guess, setGuess] = useState<number | null>(null);
   const [challengeIndex, setChallengeIndex] = useState(0);
@@ -100,12 +105,13 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
   const doneNow = answered >= predictions.length;
   const unlocked = doneNow || Boolean(record?.predicted);
   const reported = useRef(false);
+  const fixedAll = fixing && missed.length === 0;
   useEffect(() => {
-    if (doneNow && !reported.current) {
+    if ((doneNow || fixedAll) && !reported.current) {
       reported.current = true;
       onPredictionsDone();
     }
-  }, [doneNow, onPredictionsDone]);
+  }, [doneNow, fixedAll, onPredictionsDone]);
 
   // Coming back after a few days: straight to the predictions, without the teaching.
   const touched = useRef(false);
@@ -173,8 +179,8 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
     if (!prediction || !canCheck || answer === undefined) return;
     setRevealed(true);
     setRunning(true);
-    // Only the first attempt counts as a checkpoint; replays are practice.
-    if (index >= answered) await onPredict(prediction.question, answer);
+    // Only the first attempt counts as a checkpoint; repeats are practice.
+    if (index >= answered && !fixing) await onPredict(prediction.question, answer);
     const { after } = predictionValues(definition, prediction);
     animateTo(after, () => {
       setRunning(false);
@@ -188,10 +194,10 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
     const id = prediction.question.id;
     const right = reasonRight && isAnswerCorrect(prediction.question, answer);
     const nextMissed = right ? missed.filter((item) => item !== id) : [...missed.filter((item) => item !== id), id];
-    const count = Math.max(answered, index + 1);
+    const count = fixing ? answered : Math.max(answered, index + 1);
     setMissed(nextMissed);
     setAnswered(count);
-    if (lessonId && count >= predictions.length) void savePredictions(lessonId, nextMissed, challengeIds);
+    if (lessonId && (fixing || count >= predictions.length)) void savePredictions(lessonId, nextMissed, challengeIds);
   }
 
   function pickReason(option: number) {
@@ -199,7 +205,19 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
     settle(option === 0);
   }
 
+  // The missed predictions again, the current one last so it is not only copied from the screen.
+  const nextMissedIndex = () => {
+    const at = (id: string) => predictions.findIndex((item) => item.question.id === id);
+    const list = missed.map(at).filter((i) => i >= 0).sort((a, b) => a - b);
+    return list.find((i) => i > index) ?? list[0] ?? 0;
+  };
+  function fixMissed(at: number) {
+    setFixing(true);
+    startPrediction(at);
+  }
+
   function startPrediction(next: number) {
+    setRound((n) => n + 1);
     const { before } = predictionValues(definition, predictions[next]);
     setIndex(next);
     setAnswer(undefined);
@@ -217,7 +235,18 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
     setMode(next);
     setScenario(null);
     setGuess(null);
-    if (next === 'predict') startPrediction(doneNow ? 0 : answered);
+    if (next === 'predict') {
+      const left = !doneNow && !answered && !due && record?.predicted ? record.missed : missed;
+      const first = predictions.findIndex((item) => left.includes(item.question.id));
+      if (first >= 0 && (doneNow || !answered)) {
+        // Answered before with some missed: only those are asked again.
+        setMissed(left);
+        fixMissed(first);
+      } else {
+        setFixing(false);
+        startPrediction(doneNow ? 0 : answered);
+      }
+    }
     else if (next === 'challenge') startChallenge(Math.max(0, challengeIds.findIndex((id) => !record?.solved.includes(id))));
     else {
       if (next === 'learn') setSection('idea');
@@ -230,6 +259,7 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
   function startChallenge(next: number) {
     const item = definition.challenges[next];
     if (!item) return;
+    setRound((n) => n + 1);
     setChallengeIndex(next);
     setChecked(false);
     setWhy([]);
@@ -238,7 +268,7 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
   }
 
   function pickChallengeReason(option: number) {
-    setWhy((tried) => [...tried, option]);
+    setWhy([option]);
     if (option === 0 && challenge && lessonId) void saveChallenge(lessonId, challenge.id, challengeIds);
   }
 
@@ -276,7 +306,7 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
     setRunning(false);
     setValues((current) => ({ ...current, [key]: value }));
     if (mode === 'explore') setScenario(null);
-    if (mode === 'challenge' && !solvedNow) {
+    if (mode === 'challenge' && !solvedNow && !wrongReason) {
       setChecked(false);
       setWhy([]);
     }
@@ -299,6 +329,9 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
       : null;
   const moved = mode === 'explore' && !scenarioInfo ? changedControls(definition, values) : [];
   const goalsMet = challenge ? challenge.goals.every((goal) => goalMet(goal, state.readouts)) : false;
+  const wrongReason = Boolean(challenge && checked && goalsMet && challengeReason && why.length && !why.includes(0));
+  const challengesLeft = challengeIds.filter((id) => !record?.solved.includes(id)).length;
+  const leftToFix = record?.predicted ? record.missed.length : 0;
   const solvedNow = Boolean(challenge && checked && goalsMet && (!challengeReason || why.includes(0)));
 
   const readout = (key: string | undefined) => definition.readouts.find((item) => item.key === key);
@@ -389,12 +422,12 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
                 onChange={setAnswer}
                 revealed={revealed}
                 holdExplanation
-                heading={`PREDICT FIRST · ${index + 1} OF ${predictions.length}`}
-                shuffleSeed={`${shuffleSeed}:${prediction.question.id}`}
+                heading={fixing ? `TRY AGAIN · PREDICTION ${index + 1}` : `PREDICT FIRST · ${index + 1} OF ${predictions.length}`}
+                shuffleSeed={`${shuffleSeed}:${prediction.question.id}${fixing ? `:${round}` : ''}`}
                 keyboard={isWeb && !revealed}
                 reviewNote={null}
               />
-              {revealed && !running && reason ? <WhyQuestion key={prediction.question.id} title="Why did that happen?" reason={reason} seed={prediction.question.id} picked={why} onPick={pickReason} /> : null}
+              {revealed && !running && reason ? <WhyQuestion key={`${prediction.question.id}:${round}`} title="Why did that happen?" reason={reason} seed={`${prediction.question.id}:${round}`} picked={why} onPick={pickReason} /> : null}
               {explained ? (
                 <Appear key={`explained:${prediction.question.id}`}>
                   <View style={styles.result}>
@@ -405,13 +438,13 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
                   <QuestionReportLink question={prediction.question} place="Simulation" />
                 </Appear>
               ) : null}
-              {explained && index === predictions.length - 1 ? (
+              {explained && (fixing || index === predictions.length - 1) ? (
                 <View style={styles.result}>
-                  <Text style={styles.resultLabel}>{missed.length ? 'GO OVER THESE AGAIN' : 'ALL ANSWERED, WITH THE RIGHT REASONS'}</Text>
+                  <Text style={styles.resultLabel}>{missed.length ? 'STILL TO GET RIGHT, WITH THE REASON' : 'ALL RIGHT, WITH THE RIGHT REASONS'}</Text>
                   {missed.map((id) => {
                     const at = predictions.findIndex((item) => item.question.id === id);
                     return at < 0 ? null : (
-                      <Interactive key={id} onPress={() => startPrediction(at)} accessibilityRole="button" style={styles.again}>
+                      <Interactive key={id} onPress={() => fixMissed(at)} accessibilityRole="button" style={styles.again}>
                         <Text style={styles.againText}>{`${at + 1}. ${predictions[at].question.concept}`}</Text>
                       </Interactive>
                     );
@@ -421,8 +454,10 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
               <View style={styles.actions}>
                 {!revealed ? (
                   <Button label="Check and run it" onPress={() => void check()} disabled={!canCheck} shortcut={isWeb && wide ? 'Enter' : undefined} />
-                ) : !explained ? null : index < predictions.length - 1 ? (
+                ) : !explained ? null : !fixing && index < predictions.length - 1 ? (
                   <Button label="Next prediction" trailing="→" onPress={() => startPrediction(index + 1)} />
+                ) : missed.length ? (
+                  <Button label={missed.length === 1 ? 'Try the missed one again' : `Try the ${missed.length} missed again`} trailing="→" onPress={() => fixMissed(nextMissedIndex())} />
                 ) : unlocked ? (
                   revisit && definition.challenges.length ? (
                     <Button label="Now the challenge" trailing="→" onPress={() => openMode('challenge')} />
@@ -521,19 +556,23 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
                 })}
               </View>
               {checked && !goalsMet ? <Text style={styles.body}>Not yet. Look at which goal has no tick, decide what would move it, then change one control.</Text> : null}
-              {checked && goalsMet && challengeReason ? <WhyQuestion title="The settings work. Why?" reason={challengeReason} seed={`${definition.id}:${challenge.id}`} picked={why} onPick={pickChallengeReason} retry /> : null}
+              {checked && goalsMet && challengeReason ? <WhyQuestion key={round} title="The settings work. Why?" reason={challengeReason} seed={`${definition.id}:${challenge.id}:${round}`} picked={why} onPick={pickChallengeReason} redo /> : null}
+              {wrongReason ? <Text style={styles.body}>That is not why, so this try does not count yet. Do the challenge again, and watch what each change does to the picture and the numbers.</Text> : null}
               {solvedNow ? (
                 <View style={styles.success}>
                   <Text style={styles.successTitle}>Challenge complete</Text>
                   <Text style={styles.successText}>{challenge.debrief}</Text>
+                  {!challengesLeft && leftToFix ? <Text style={styles.successText}>{`To finish this simulation, get the ${leftToFix === 1 ? 'missed prediction' : `${leftToFix} missed predictions`} right.`}</Text> : null}
                 </View>
               ) : null}
               <View style={styles.actions}>
-                <Button label="Start again" size="sm" variant="ghost" onPress={() => startChallenge(challengeIndex)} />
+                {wrongReason ? <Button label="Do it again" size="sm" onPress={() => startChallenge(challengeIndex)} /> : <Button label="Start again" size="sm" variant="ghost" onPress={() => startChallenge(challengeIndex)} />}
                 {!(checked && goalsMet) ? (
                   <Button label="Check my settings" size="sm" onPress={() => setChecked(true)} />
                 ) : solvedNow && challengeIndex < definition.challenges.length - 1 ? (
                   <Button label="Next challenge" trailing="→" size="sm" onPress={() => startChallenge(challengeIndex + 1)} />
+                ) : solvedNow && !challengesLeft && leftToFix ? (
+                  <Button label="Try the missed again" trailing="→" size="sm" onPress={() => openMode('predict')} />
                 ) : null}
               </View>
             </View>
@@ -550,7 +589,7 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
               definition={definition}
               values={values}
               onChange={change}
-              lockAll={running || solvedNow}
+              lockAll={running || solvedNow || wrongReason}
               challenge={challenge}
               checkEffect={!running && mode !== 'challenge'}
               show={mode === 'learn' ? (activity ? [activity.control] : undefined) : prediction ? Object.keys(prediction.set) : undefined}

@@ -50,7 +50,7 @@ export function Organ3D({ scene, frame, label, height = 280 }: Organ3DProps) {
   return (
     <View style={styles.wrap}>
       <View style={[styles.box, { height: tall }]} accessible={!asked || !ready} accessibilityRole="image" accessibilityLabel={label}>
-        {asked && ready ? null : <OrganStill scene={scene} frame={frame} height={tall - 2} />}
+        {asked && ready ? null : <OrganStill scene={scene} frame={frame} height={tall - 2} close={Boolean(compact)} />}
         {asked ? (
           <iframe
             ref={ref}

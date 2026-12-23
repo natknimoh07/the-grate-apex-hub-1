@@ -46,12 +46,14 @@ type Inputs = {
    * stamped a friend?" while they are undone, from the hour each one is first asked about.
    */
   quest?: { dailyDone: boolean; dailyPossible: boolean; weakestDone: boolean; weakestLeft: number | null; stampDone: boolean };
+  /** Finished simulations waiting to be repeated, newest first (data/simulations/progress-rules.ts). */
+  simulations?: { lessonId: string; dueAt: number; revisits: number; name: string }[];
 };
 
 /** The local hours from which the bell asks about each daily habit, matching the server's reminder slots. */
 export const QUEST_ASK_FROM = { daily: 8, weakest: 15, stamp: 17 } as const;
 
-export function buildNotifications({ memory, events, streak, lastActivityDate, xp, now, reviewedToday = false, quest }: Inputs): AppNotification[] {
+export function buildNotifications({ memory, events, streak, lastActivityDate, xp, now, reviewedToday = false, quest, simulations = [] }: Inputs): AppNotification[] {
   const items: AppNotification[] = [];
   const today = startOfDay(now);
   const hour = new Date(now).getHours();
@@ -82,6 +84,22 @@ export function buildNotifications({ memory, events, streak, lastActivityDate, x
       href: routes.review({ focus: 'due' }),
       icon: 'reinforce',
       tone: overdue.length ? 'warning' : 'primary',
+    });
+  }
+
+  // One entry for all of them; it is new (unread) only when another simulation comes due.
+  if (simulations.length) {
+    const [latest] = simulations;
+    const more = simulations.length - 1;
+    items.push({
+      id: `sim-due-${latest.lessonId}-${latest.revisits}`,
+      group: 'learning',
+      title: more ? `${simulations.length} simulations are ready to repeat.` : 'A simulation is ready to repeat.',
+      body: `${latest.name}${more ? ` and ${more} more` : ''}: answer the predictions again and see what you still remember.`,
+      at: latest.dueAt,
+      href: more ? routes.simulations() : routes.simulation(latest.lessonId),
+      icon: 'reinforce',
+      tone: 'primary',
     });
   }
 

@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Circle, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { Circle, Path, Rect } from 'react-native-svg';
 
 import { autoregulated, co2Factor, PLATEAU_HIGH, PLATEAU_LOW, type CerebralState } from '@/data/simulations/cerebral-flow';
 import { useTheme } from '@/hooks/use-theme';
@@ -8,6 +8,7 @@ import { Organ3D } from '../organ-3d';
 import { rounded } from '../organ-frames';
 
 import { Axes, Canvas, Legend, linear, pathOf, type GraphicProps } from './shared';
+import { SvgText } from './svg-text';
 
 const W = 400;
 const H = 290;

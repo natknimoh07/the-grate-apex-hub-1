@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { G, Line, Path, Text as SvgText } from 'react-native-svg';
+import { G, Line, Path } from 'react-native-svg';
 
 import { CONDITIONS, FREQS, TYPES, type HearingState } from '@/data/simulations/hearing-loss';
 import { useTheme } from '@/hooks/use-theme';
@@ -8,6 +8,7 @@ import { Organ3D } from '../organ-3d';
 import type { OrganFrame } from '../organ-3d-types';
 import { Caption } from './kit';
 import { Canvas, Legend, type GraphicProps } from './shared';
+import { SvgText } from './svg-text';
 
 const W = 400;
 const H = 210;

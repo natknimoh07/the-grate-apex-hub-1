@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { G, Line, Path, Rect } from 'react-native-svg';
 
 import { BEAT, TIMES, type MurmurBand, type SoundsState } from '@/data/simulations/sounds-jvp';
 import { useTheme } from '@/hooks/use-theme';
@@ -8,6 +8,7 @@ import { Organ3D } from '../organ-3d';
 import { heartFrame, rounded } from '../organ-frames';
 
 import { Canvas, Legend, linear, pathOf, type GraphicProps } from './shared';
+import { SvgText } from './svg-text';
 
 const W = 400;
 const H = 280;

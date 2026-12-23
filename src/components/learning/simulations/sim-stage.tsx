@@ -31,7 +31,7 @@ export function SimStage({ children, compact, large, onLarge, watched, now, befo
     <View style={[styles.wrap, !compact && styles.numberFirst]}>
       <View style={[styles.clip, shown ? { height: shown } : null]}>
         <View onLayout={(event) => setNatural(event.nativeEvent.layout.height)} style={[styles.inner, scale < 1 ? { transform: [{ scale }], transformOrigin: 'top center' } : null]}>
-          <CompactPicture.Provider value={compact && !large ? (tight ? 'tight' : true) : compact}>{children}</CompactPicture.Provider>
+          <CompactPicture.Provider value={compact && !large && tight ? 'tight' : compact}>{children}</CompactPicture.Provider>
         </View>
       </View>
       {watched || compact ? (

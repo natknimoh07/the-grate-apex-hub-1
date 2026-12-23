@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
+import { Circle, Line, Path } from 'react-native-svg';
 
 import type { BasalState } from '@/data/simulations/basal-ganglia';
 import { useTheme } from '@/hooks/use-theme';
@@ -7,6 +7,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { Organ3D } from '../organ-3d';
 import { rounded } from '../organ-frames';
 import { Canvas, Legend, linear, pathOf, type GraphicProps } from './shared';
+import { SvgText } from './svg-text';
 
 const W = 400;
 const H = 150;

@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
@@ -29,19 +29,21 @@ import { getSubjectInfo, getSubjectStatus } from '@/data/subjects';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
+import { usePagePart } from '@/hooks/use-page-part';
 
 // `atlas` (optional): an interactive atlas for the subject. When given, the page gets a
 // Courses | Atlas switch under its title, and the Atlas tab shows it in place of the course list.
 // Opening /learn/anatomy?tab=atlas lands straight on the atlas.
 // `simulations` (optional): the same, as a Courses | Simulations switch (Physiology; ?tab=simulations).
+const SUBJECT_TABS = ['courses', 'atlas', 'simulations'] as const;
+
 export function SubjectScreen({ subject, atlas, simulations }: { subject: SubjectId; atlas?: ReactNode; simulations?: ReactNode }) {
   const styles = useThemedStyles(createStyles);
   const { width } = useWindowDimensions();
   const desktop = isDesktopWidth(width);
   const { user } = useAuth();
   const params = useLocalSearchParams<{ viewClass?: string | string[]; viewSemester?: string | string[]; tab?: string | string[] }>();
-  const startTab = param(params.tab);
-  const [tab, setTab] = useState<'courses' | 'atlas' | 'simulations'>(startTab === 'atlas' || startTab === 'simulations' ? startTab : 'courses');
+  const [tab, setTab] = usePagePart('tab', SUBJECT_TABS, 'courses');
   const showAtlas = Boolean(atlas) && tab === 'atlas';
   const showSimulations = Boolean(simulations) && tab === 'simulations';
   const ownSelection = readClassSelection(user?.user_metadata);

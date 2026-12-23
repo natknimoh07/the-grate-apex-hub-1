@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Circle, G, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
+import { Circle, G, Line, Path, Rect } from 'react-native-svg';
 
 import { CYCLE_PHASES, phaseAt, type CycleState } from '@/data/simulations/cardiac-cycle';
 import { useTheme } from '@/hooks/use-theme';
@@ -8,6 +8,7 @@ import { Organ3D } from '../organ-3d';
 import { heartFrame, rounded } from '../organ-frames';
 
 import { BeatBar, Canvas, Legend, linear, pathOf, StatusRow, type GraphicProps } from './shared';
+import { SvgText } from './svg-text';
 
 const W = 400;
 const H = 310;

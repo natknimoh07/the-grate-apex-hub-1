@@ -12,6 +12,16 @@
       ]
     },
     {
+      "id": "2026-12-23-simulations-finish-properly",
+      "date": "2026-12-23",
+      "title": "Simulations: clearer, and finished properly",
+      "points": [
+        "The tick now comes only when every prediction is right. The ones you missed are asked again.",
+        "A wrong reason in a challenge means doing the challenge again.",
+        "The bell tells you when a simulation is ready to repeat. Organs and labels are easier to see on phones."
+      ]
+    },
+    {
       "id": "2026-12-23-simulations-that-teach",
       "date": "2026-12-23",
       "title": "Physiology simulations improved",

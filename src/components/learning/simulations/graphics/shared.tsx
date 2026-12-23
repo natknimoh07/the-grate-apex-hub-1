@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Svg, { Line, Text as SvgText } from 'react-native-svg';
+import Svg, { Line } from 'react-native-svg';
 
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import type { SimValues } from '@/data/simulations/types';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { SvgText } from './svg-text';
 
 // What every drawing receives.
 export type GraphicProps<S> = {
