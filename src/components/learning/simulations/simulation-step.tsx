@@ -6,6 +6,7 @@ import { AiExplain } from '@/components/learning/ai-explain';
 import { QuestionReportLink } from '@/components/learning/question-report';
 import { explainItem, QuestionCard } from '@/components/question-card';
 import { Button } from '@/components/ui/button';
+import { ComputerTip } from '@/components/learning/computer-tip';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { InlineNotice } from '@/components/ui/state-views';
@@ -359,6 +360,7 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
         {revisit && mode === 'predict' && !doneNow ? <Text style={styles.body}>Welcome back. Answer the predictions again without rereading: what you still remember is what you have learned.</Text> : null}
       </View>
 
+      {mode === 'learn' ? <ComputerTip id="simulations" /> : null}
       <View style={styles.tabs} accessibilityRole="tablist">
         {tabs
           .filter((tab) => tab.shown)

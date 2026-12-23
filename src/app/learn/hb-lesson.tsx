@@ -7,6 +7,7 @@ import { type ScrollView, StyleSheet, View } from 'react-native';
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card';
 import { LessonReferences } from '@/components/learning/lesson-references';
+import { ComputerTip } from '@/components/learning/computer-tip';
 import { LectureSource } from '@/components/learning/lecture-source';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
@@ -280,6 +281,7 @@ function LegacyLessonScreen() {
         setTab(next);
         scroll.current?.scrollTo({ y: 0, animated: false });
       }} />
+      {tab === 'read' && !finished ? <ComputerTip id="lessons" /> : null}
       {wide ? (
         <View style={styles.columns}>
           <View style={styles.main}>{panel}</View>
