@@ -15,6 +15,9 @@ import { LegacyCourseList } from '@/components/learning/legacy-course-list';
 import { legacyCoursesForClass } from '@/data/legacy-study';
 import { LearningWelcomeAtmosphere } from '@/components/learning/learning-welcome-atmosphere';
 import { MemoryDistribution } from '@/components/learning/memory-ui';
+import { countStates } from '@/data/learning/memory';
+import { MEMORY_STATE_ORDER } from '@/data/learning/scheduler';
+import { usePastQuestions } from '@/data/past-questions';
 import { NextActionHero, NextActionList } from '@/components/learning/next-action-card';
 import { PersonalGoalsCard } from '@/components/learning/personal-goals-card';
 import { TimePicker } from '@/components/learning/time-picker';
@@ -37,7 +40,7 @@ import { Type, type ThemeColors } from '@/constants/theme';
 import { CLASS_IDS, classLessonCompletion, classLessonIds, firstIncompleteClassBefore, isClassAhead, makeClassSelection, readAcademicTrial, readClassSelection, sameClassSelection, subjectsForClass, subjectsUpToClass, type ClassSelection } from '@/data/class-curriculum';
 import { contentTopics } from '@/data/content-catalog';
 import { prepareWeakest, useWeakestDoneToday, weakestCount } from '@/data/exam-practice';
-import { bestSprint, dailyMixPool, myConfusedPairs, preparePairDrill, useQuestMarks } from '@/data/daily-practice';
+import { bankCoursesOf, bestSprint, dailyMixPool, myConfusedPairs, preparePairDrill, useQuestMarks } from '@/data/daily-practice';
 import { useQuizHistory } from '@/data/quiz-history';
 import { DailyQuestCard } from '@/components/learning/daily-quest-card';
 import type { QuestId } from '@/data/learning/quest-rules';
@@ -64,7 +67,7 @@ const TILE_GROUPS: readonly { label: string; ids: readonly string[] }[] = [
   { label: 'Start here', ids: ['past', 'daily', 'review', 'weakest'] },
   { label: 'Quick practice', ids: ['sprint', 'pairs', 'label', 'starred'] },
   { label: 'Build and rehearse', ids: ['custom', 'spotter', 'mock', 'scheduled-mocks'] },
-  { label: 'Plan and tools', ids: ['planner', 'focus', 'chat'] },
+  { label: 'Plan and tools', ids: ['readiness', 'planner', 'focus', 'chat'] },
 ];
 
 // Study in three parts (owner asked for a better organised app, 2026-12-23): what to learn, ways to
@@ -88,7 +91,7 @@ export default function LearnScreen() {
   const viewing = querySelection ?? ownSelection;
   const viewingOwnClass = sameClassSelection(viewing, ownSelection);
   const [browseOpen, setBrowseOpen] = useState(Boolean(querySelection && !viewingOwnClass));
-  const { progress, inputs, memory, attempts, now, historyReady } = useLearning();
+  const { progress, inputs, memory, bankIdeas, attempts, now, historyReady } = useLearning();
   const season = wrappedSeason(now);
   // In a pull request's preview the card shows at once, so the owner can see it before Dec 16.
   const previewHost = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.hostname : null;
@@ -102,7 +105,10 @@ export default function LearnScreen() {
   const questMarks = useQuestMarks();
   // Daily 10 and confused pairs use only lessons really studied (owner, 2026-10-29).
   const studied = useMemo(() => studiedLessonIds(progress.completedLessons, memory), [progress.completedLessons, memory]);
-  const dailyIds = useMemo(() => dailyMixPool(memory, studied), [memory, studied]);
+  // HB1 lessons are ideas too: their course banks load first, then their questions can be picked.
+  const banksReady = usePastQuestions(bankCoursesOf(bankIdeas, studied));
+  const dailyIds = useMemo(() => dailyMixPool(memory, studied, banksReady ? bankIdeas : undefined), [memory, studied, bankIdeas, banksReady]);
+  const bankDue = useMemo(() => [...bankIdeas.values()].filter((idea) => idea.due).length, [bankIdeas]);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- recomputed when answers or quizzes change
   const pairs = useMemo(() => myConfusedPairs(), [attempts, quizzes]);
   const sprintBest = useMemo(
@@ -126,6 +132,14 @@ export default function LearnScreen() {
     ? [classStep, ...curriculumActions.filter((action) => action.kind !== 'explore-learn')].sort((a, b) => b.priority - a.priority)
     : curriculumActions;
   const overall = useMemo(() => curriculumProgress(inputs), [inputs]);
+  // Everything waiting for review: HB2 concepts and HB1 lessons together.
+  const dueTotal = overall.due + bankDue;
+  const trackedTotal = overall.counts.tracked + bankIdeas.size;
+  const bankCounts = countStates(bankIdeas.values());
+  const allCounts = { ...overall.counts };
+  for (const state of MEMORY_STATE_ORDER) allCounts[state] += bankCounts[state];
+  allCounts.due = dueTotal;
+  allCounts.tracked = trackedTotal;
   const recent = overall.topics
     .filter((topic) => topic.status !== 'not-started')
     .sort((a, b) => (b.lastRevisedAt ?? 0) - (a.lastRevisedAt ?? 0))
@@ -273,19 +287,19 @@ export default function LearnScreen() {
             <Text style={styles.kicker}>SPACED REVIEW</Text>
           </View>
           <Text style={styles.reviewTitle}>
-            {overall.due > 0 ? `${overall.due} concept${overall.due === 1 ? '' : 's'} due` : 'Nothing due right now'}
+            {dueTotal > 0 ? `${dueTotal} concept${dueTotal === 1 ? '' : 's'} due` : 'Nothing due right now'}
           </Text>
           <Text style={styles.reviewText}>
-            {overall.counts.tracked > 0
+            {trackedTotal > 0
               ? 'Review brings back what you are most likely to forget — weak and due concepts first.'
               : 'Complete a lesson and its concepts will start coming back for review.'}
           </Text>
-          {overall.counts.tracked > 0 ? <MemoryDistribution counts={overall.counts} /> : null}
+          {trackedTotal > 0 ? <MemoryDistribution counts={allCounts} /> : null}
           <Button
-            label={overall.due > 0 ? 'Review now' : 'Practise anyway'}
-            variant={overall.due > 0 ? 'primary' : 'secondary'}
-            onPress={() => router.push(routes.review({ focus: overall.due > 0 ? 'due' : 'mixed' }))}
-            disabled={overall.counts.tracked === 0}
+            label={dueTotal > 0 ? 'Review now' : 'Practise anyway'}
+            variant={dueTotal > 0 ? 'primary' : 'secondary'}
+            onPress={() => router.push(routes.review({ focus: dueTotal > 0 ? 'due' : 'mixed' }))}
+            disabled={trackedTotal === 0}
             fullWidth
           />
         </Card>
@@ -404,7 +418,7 @@ export default function LearnScreen() {
   // Today's quest rows (owner, 2026-12-22): each quest opens its own thing.
   function questStep(step: QuestId) {
     if (step === 'daily') openDaily();
-    else if (step === 'review') router.push(routes.review({ focus: overall.due > 0 ? 'due' : 'mixed' }));
+    else if (step === 'review') router.push(routes.review({ focus: dueTotal > 0 ? 'due' : 'mixed' }));
     else if (step === 'weakest') void openWeakest();
     else if (step === 'label') router.push(routes.labelDiagram());
     else if (step === 'lesson') router.push(lessonAction ? lessonAction.href : routes.learn());
@@ -413,7 +427,7 @@ export default function LearnScreen() {
     else router.push('/social' as never);
   }
   // Which quests are possible today (used once, to pick the day's five).
-  const questCanDo = (id: QuestId) => id === 'daily' ? dailyIds.length > 0 : id === 'review' ? overall.due > 0 : id === 'weakest' ? weakest > 0 : id === 'sprint' ? overall.counts.tracked > 0 : true;
+  const questCanDo = (id: QuestId) => id === 'daily' ? dailyIds.length > 0 : id === 'review' ? dueTotal > 0 : id === 'weakest' ? weakest > 0 : id === 'sprint' ? overall.counts.tracked > 0 : true;
   // Done for today (owner, 2026-10-31: "for one day it is enough"): the Daily 10, a spaced
   // review, the confused pairs and the weakest 20 leave the tiles once finished today and
   // come back tomorrow. A note under the heading says what is done.
@@ -452,10 +466,10 @@ export default function LearnScreen() {
     { id: 'label', icon: 'image', title: 'Label a diagram', detail: 'A lecture diagram with its labels covered: put each name in its place.', onPress: () => router.push(routes.labelDiagram()) },
     {
       id: 'review', icon: 'reinforce', title: 'Spaced review',
-      detail: overall.counts.tracked > 0 ? (overall.due > 0 ? 'What you are most likely to forget comes back first.' : 'Nothing due right now. Practise anyway to stay sharp.') : 'Finish a lesson and its ideas start coming back for review.',
-      badge: overall.due > 0 ? `${overall.due} due` : undefined,
-      onPress: () => router.push(routes.review({ focus: overall.due > 0 ? 'due' : 'mixed' })),
-      disabled: overall.counts.tracked === 0,
+      detail: trackedTotal > 0 ? (dueTotal > 0 ? 'What you are most likely to forget comes back first.' : 'Nothing due right now. Practise anyway to stay sharp.') : 'Finish a lesson and its ideas start coming back for review.',
+      badge: dueTotal > 0 ? `${dueTotal} due` : undefined,
+      onPress: () => router.push(routes.review({ focus: dueTotal > 0 ? 'due' : 'mixed' })),
+      disabled: trackedTotal === 0,
     },
     { id: 'custom', icon: 'edit', title: 'Custom quiz', detail: 'Choose the lessons, how many questions, a timer and when you see the answers.', onPress: () => router.push(routes.customQuizBuilder()) },
     { id: 'starred', icon: 'star', title: 'Starred questions', detail: 'Questions you starred while practising, to go over again.', onPress: () => router.push('/learn/starred' as never) },
@@ -470,6 +484,7 @@ export default function LearnScreen() {
       onPress: () => void openWeakest(),
       disabled: weakest === 0 || openingWeakest,
     },
+    { id: 'readiness', icon: 'chart', title: 'Exam readiness', detail: 'What to study next: often asked in past papers and not yet strong for you.', onPress: () => router.push('/learn/readiness' as never) },
     { id: 'focus', icon: 'timer', title: 'Focus timer', detail: '25 minutes of study, 5 of rest. Focused time counts for your streak.', onPress: () => router.push(routes.focusTimer()) },
     { id: 'chat', icon: 'sparkle', title: 'Apex AI', detail: 'Ask the AI anything: concepts, study plans, memory tricks and quizzes.', onPress: () => router.push('/learn/chat' as never) },
   ];
@@ -517,7 +532,7 @@ export default function LearnScreen() {
         <ExamCountdownCard
           lessonsLeft={currentCompletion.total - currentCompletion.completed}
           lessonsDoneToday={lessonsDoneToday}
-          reviewsDue={overall.due}
+          reviewsDue={dueTotal}
           now={now}
           onContinue={() => router.push(lessonAction ? lessonAction.href : routes.learn())}
           onWeakest={weakest > 0 ? () => void openWeakest() : undefined}

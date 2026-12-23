@@ -32,6 +32,7 @@ import {
   publishedTopics,
 } from '@/data/curriculum';
 import type { DifficultyLevel, SubjectId } from '@/data/lesson-types';
+import { measuredDifficulty } from '@/data/learning/measured-difficulty';
 import type { ConceptMemory, MemoryModel } from '@/data/learning/memory';
 import { isApexEligible, type Question } from '@/data/questions';
 import { DAY_MS } from '@/data/learning/time';
@@ -292,7 +293,8 @@ function weigh(
 
   if (candidate.origin === 'checkpoint') weight *= 0.6;
   if (recent.has(question.id)) weight *= 0.2;
-  weight *= bias[question.difficulty ?? 'introductory'];
+  // How hard it has really proved to be, when enough learners have answered it.
+  weight *= bias[measuredDifficulty(question.id) ?? question.difficulty ?? 'introductory'];
 
   if (strategy === 'targeted' && !(reason === 'missed' || reason === 'due' || reason === 'weak')) {
     weight *= 0.05;

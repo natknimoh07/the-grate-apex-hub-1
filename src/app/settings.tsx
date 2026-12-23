@@ -625,6 +625,20 @@ export default function SettingsScreen() {
         ) : null}
         {isAdmin ? (
           <Interactive
+            onPress={() => router.push('/learn/question-stats' as Href)}
+            accessibilityLabel="Hardest questions"
+            style={({ hovered }) => [styles.optionRow, styles.rowDivider, hovered && styles.rowHover]}
+          >
+            <Icon name="trend" size={18} color={colors.primaryText} />
+            <View style={styles.flex}>
+              <Text style={styles.optionLabel}>Hardest questions</Text>
+              <Text style={styles.optionDescription}>Admins only: questions most learners miss on their first try. Check these answer keys first.</Text>
+            </View>
+            <Icon name="chevronRight" size={18} color={colors.textTertiary} />
+          </Interactive>
+        ) : null}
+        {isAdmin ? (
+          <Interactive
             onPress={() => router.push('/learn/admin-health' as Href)}
             accessibilityLabel="Project health"
             style={({ hovered }) => [styles.optionRow, styles.rowDivider, hovered && styles.rowHover]}

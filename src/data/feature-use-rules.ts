@@ -13,7 +13,7 @@
 
 export const FEATURE_IDS = [
   'lessons', 'practice', 'highYield', 'mock', 'review', 'flashcards', 'apexChallenge', 'daily', 'ai', 'focus',
-  'weakest', 'spotter', 'sprint', 'pairs', 'customQuiz', 'scheduledMock', 'label', 'drills', 'tutor', 'planner',
+  'readiness', 'weakest', 'spotter', 'sprint', 'pairs', 'customQuiz', 'scheduledMock', 'label', 'drills', 'tutor', 'planner',
   'simulations', 'starred', 'battles', 'liveQuiz', 'groups', 'messages', 'stumps', 'stories', 'games', 'goals',
 ] as const;
 
@@ -40,6 +40,7 @@ export const FEATURES: readonly Feature[] = [
   { id: 'daily', name: 'Daily 10', blurb: 'Ten questions a day from what you have studied.', href: '/learn' },
   { id: 'ai', name: 'Apex AI', blurb: 'Ask anything: concepts, memory tricks and quick quizzes.', href: '/learn/chat' },
   { id: 'focus', name: 'Focus timer', blurb: '25 minutes of study, 5 of rest. It keeps your streak.', href: '/learn/focus' },
+  { id: 'readiness', name: 'Exam readiness', blurb: 'How ready you are for each course, and what to study next.', href: '/learn/readiness' },
   { id: 'weakest', name: 'Your weakest 20', blurb: 'The questions you miss most, worst first.', href: '/learn' },
   { id: 'spotter', name: 'Spotter', blurb: 'Timed stations on pictures and 3D models, on the topic you pick.', href: '/learn/spotter' },
   { id: 'sprint', name: '2-minute sprint', blurb: 'As many right answers as you can in two minutes.', href: '/learn/quiz?exam=sprint' },
@@ -91,6 +92,7 @@ const PAGES: Record<string, FeatureId> = {
   '/learn/mocks': 'scheduledMock',
   '/learn/mock-session': 'scheduledMock',
   '/learn/spotter': 'spotter',
+  '/learn/readiness': 'readiness',
   '/learn/review': 'review',
   '/learn/custom-quiz': 'customQuiz',
   '/learn/label': 'label',

@@ -1,5 +1,8 @@
 // Daily 10, 2-minute sprints, confused pairs and the daily quest (2026-10-28):
 // the learner's data fed to the pure rules in data/learning/daily-practice.ts.
+import { askableBankQuestion, bankIdeaQuestionIds, isBankTopic } from '@/data/learning/bank-ideas';
+import type { ConceptMemory } from '@/data/learning/memory';
+import { TYPED_AFTER_RIGHT, typedForm } from '@/data/typed-form';
 import { getQuestion, getTopicQuestions } from '@/data/curriculum';
 import { EXAM_BANKS } from '@/data/exam-practice';
 import {
@@ -9,6 +12,7 @@ import {
   type DrillQuestion,
   type MixUp,
   pairDrillIds,
+  topUpIds,
 } from '@/data/learning/daily-practice';
 import type { MemoryModel } from '@/data/learning/memory';
 import { loadPastQuestions, pastCourseOf } from '@/data/past-questions';
@@ -28,7 +32,11 @@ const askable = (question: Question) => question.usage !== 'learn' && question.r
  * studiedLessonIds() from selection.ts: completed lessons and lessons worked
  * through step by step), and only questions from those lessons.
  */
-export function dailyMixPool(memory: MemoryModel, studied: ReadonlySet<string>): string[] {
+export function dailyMixPool(
+  memory: MemoryModel,
+  studied: ReadonlySet<string>,
+  bankIdeas: ReadonlyMap<string, ConceptMemory> = new Map()
+): string[] {
   const byTopic = new Map<string, Question[]>();
   const topicQuestions = (topicId: string) => {
     let list = byTopic.get(topicId);
@@ -38,12 +46,31 @@ export function dailyMixPool(memory: MemoryModel, studied: ReadonlySet<string>):
     }
     return list;
   };
-  return dailyMixIds(
-    [...memory.concepts.values()].filter((concept) => studied.has(concept.lessonId)),
-    (concept) => topicQuestions(concept.topicId).filter((question) => question.conceptId === concept.conceptId).map((question) => question.id),
+  const ids = dailyMixIds(
+    [...memory.concepts.values(), ...bankIdeas.values()].filter((concept) => studied.has(concept.lessonId)),
+    (concept) =>
+      isBankTopic(concept.topicId)
+        ? bankQuestionIds(concept.lessonId)
+        : topicQuestions(concept.topicId).filter((question) => question.conceptId === concept.conceptId).map((question) => question.id),
     (id) => memory.questions.get(id)
   );
+  const hb1 = [...bankIdeas.values()].filter((idea) => studied.has(idea.lessonId)).sort((a, b) => Number(b.due) - Number(a.due) || b.priority - a.priority);
+  return topUpIds(ids, hb1, (idea) => bankQuestionIds(idea.lessonId), (id) => memory.questions.get(id)).map((id) => spacedForm(id, memory));
 }
+
+/** An HB1 lesson's questions that can be asked here (their course bank must be loaded). */
+export const bankQuestionIds = (lessonId: string) => bankIdeaQuestionIds(lessonId).filter((id) => askableBankQuestion(getQuestion(id)));
+
+/** Right twice in a row already? Then the question is asked for recall: type the answer. */
+export function spacedForm(id: string, memory: MemoryModel): string {
+  if ((memory.questions.get(id)?.correctStreak ?? 0) < TYPED_AFTER_RIGHT) return id;
+  const question = getQuestion(id);
+  return (question && typedForm(question)?.id) || id;
+}
+
+/** The HB1 course banks to load before the learner's HB1 ideas can be asked. */
+export const bankCoursesOf = (bankIdeas: ReadonlyMap<string, ConceptMemory>, studied: ReadonlySet<string>) =>
+  [...new Set([...bankIdeas.values()].filter((idea) => studied.has(idea.lessonId)).map((idea) => idea.topicId.slice('hb1:'.length)))].sort();
 
 const rightOption = (question: Question | undefined) =>
   question?.type === 'choice' ? question.options[question.answer] : undefined;
