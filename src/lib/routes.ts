@@ -56,6 +56,8 @@ export const routes = {
   /** One lesson's simulation on its own page (Physiology → Simulations tab). */
   simulation: (lessonId: string | null | undefined) =>
     valid(lessonId) ? (`/learn/simulation${query({ lesson: lessonId })}` as Href) : fallback('simulation', '/learn'),
+  /** Every Physiology simulation, with the ones to come back to first. */
+  simulations: () => '/learn/physiology?tab=simulations' as Href,
   legacyLesson: (lessonId: string | null | undefined, section?: number, tab?: 'cards' | 'glossary') =>
     valid(lessonId) ? (`/learn/hb-lesson${query({ lesson: lessonId, section, tab })}` as Href) : fallback('legacyLesson', '/learn'),
   legacyPractice: (options: {

@@ -123,7 +123,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "bones"
    ],
-   "base": 0.06
+   "base": 0.18
   }
  ],
  "gut-upper": [
@@ -182,32 +182,32 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "liver"
    ],
-   "base": 0.18
+   "base": 0.27
   },
   {
    "groups": [
     "jejunum"
    ],
-   "base": 0.18
+   "base": 0.27
   },
   {
    "groups": [
     "colon"
    ],
-   "base": 0.18
+   "base": 0.27
   },
   {
    "groups": [
     "colon",
     "sigmoid"
    ],
-   "base": 0.18
+   "base": 0.27
   },
   {
    "groups": [
     "bones"
    ],
-   "base": 0.06
+   "base": 0.18
   }
  ],
  "mouth": [
@@ -255,7 +255,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "bones"
    ],
-   "base": 0.06
+   "base": 0.18
   }
  ],
  "pelvic-colon": [
@@ -394,7 +394,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "bones"
    ],
-   "base": 0.12
+   "base": 0.3
   }
  ],
  "female": [
@@ -509,7 +509,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "bones"
    ],
-   "base": 0.12
+   "base": 0.3
   }
  ],
  "breasts": [
@@ -534,13 +534,13 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "fat"
    ],
-   "base": 0.25
+   "base": 0.38
   },
   {
    "groups": [
     "ligaments"
    ],
-   "base": 0.2
+   "base": 0.3
   }
  ],
  "eye": [
@@ -575,7 +575,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
     "sclera",
     "globe"
    ],
-   "base": 0.22
+   "base": 0.3
   },
   {
    "groups": [
@@ -594,7 +594,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "muscles"
    ],
-   "base": 0.22
+   "base": 0.3
   },
   {
    "groups": [
@@ -613,7 +613,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "vitreous"
    ],
-   "base": 0.08
+   "base": 0.18
   }
  ],
  "visual-pathway": [
@@ -695,14 +695,14 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "brain"
    ],
-   "base": 0.05
+   "base": 0.21
   },
   {
    "groups": [
     "brain",
     "midbrain"
    ],
-   "base": 0.18
+   "base": 0.27
   },
   {
    "groups": [
@@ -710,7 +710,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
     "cnIII",
     "midbrain"
    ],
-   "base": 0.18
+   "base": 0.27
   },
   {
    "groups": [
@@ -719,7 +719,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
     "ew",
     "midbrain"
    ],
-   "base": 0.18
+   "base": 0.27
   }
  ],
  "ear": [
@@ -784,13 +784,13 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "tube"
    ],
-   "base": 0.1
+   "base": 0.27
   },
   {
    "groups": [
     "bone"
    ],
-   "base": 0.1
+   "base": 0.27
   }
  ],
  "hearing-pathway": [
@@ -857,14 +857,14 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "brain"
    ],
-   "base": 0.05
+   "base": 0.21
   },
   {
    "groups": [
     "brain",
     "stem"
    ],
-   "base": 0.15
+   "base": 0.39
   },
   {
    "groups": [
@@ -872,7 +872,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
     "nuclei",
     "stem"
    ],
-   "base": 0.15
+   "base": 0.39
   },
   {
    "groups": [
@@ -880,7 +880,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
     "colliculi",
     "stem"
    ],
-   "base": 0.15
+   "base": 0.39
   }
  ],
  "taste": [
@@ -913,14 +913,14 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "brain"
    ],
-   "base": 0.04
+   "base": 0.2
   },
   {
    "groups": [
     "brain",
     "stem"
    ],
-   "base": 0.12
+   "base": 0.3
   },
   {
    "groups": [
@@ -928,7 +928,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
     "nts",
     "stem"
    ],
-   "base": 0.12
+   "base": 0.3
   }
  ],
  "smell": [
@@ -969,13 +969,13 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "bone"
    ],
-   "base": 0.25
+   "base": 0.38
   },
   {
    "groups": [
     "brain"
    ],
-   "base": 0.04
+   "base": 0.2
   }
  ],
  "endocrine": [
@@ -1064,19 +1064,19 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "brain"
    ],
-   "base": 0.06
+   "base": 0.18
   },
   {
    "groups": [
     "liver"
    ],
-   "base": 0.16
+   "base": 0.39
   },
   {
    "groups": [
     "bones"
    ],
-   "base": 0.05
+   "base": 0.21
   }
  ],
  "endocrine-neck": [
@@ -1136,13 +1136,13 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "brain"
    ],
-   "base": 0.06
+   "base": 0.18
   },
   {
    "groups": [
     "bones"
    ],
-   "base": 0.05
+   "base": 0.21
   }
  ],
  "endocrine-abdomen": [
@@ -1188,13 +1188,13 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "liver"
    ],
-   "base": 0.16
+   "base": 0.39
   },
   {
    "groups": [
     "bones"
    ],
-   "base": 0.05
+   "base": 0.21
   }
  ],
  "adrenals": [
@@ -1240,13 +1240,13 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "liver"
    ],
-   "base": 0.16
+   "base": 0.39
   },
   {
    "groups": [
     "bones"
    ],
-   "base": 0.05
+   "base": 0.21
   }
  ],
  "skeleton": [
@@ -1346,7 +1346,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "bones"
    ],
-   "base": 0.28
+   "base": 0.42
   }
  ],
  "heart": [
@@ -1695,20 +1695,20 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "pleura"
    ],
-   "base": 0.05
+   "base": 0.21
   },
   {
    "groups": [
     "ribs"
    ],
-   "base": 0.14
+   "base": 0.3
   },
   {
    "groups": [
     "ribs",
     "diaphragm"
    ],
-   "base": 0.14,
+   "base": 0.3,
    "mover": "diaphragm",
    "pivot": [
     50,
@@ -1857,14 +1857,14 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "bones"
    ],
-   "base": 0.22
+   "base": 0.3
   },
   {
    "groups": [
     "floor",
     "bones"
    ],
-   "base": 0.22
+   "base": 0.3
   }
  ],
  "lungs-kidneys": [
@@ -2066,7 +2066,7 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "cortex"
    ],
-   "base": 0.018
+   "base": 0.08
   }
  ],
  "cord": [
@@ -2148,19 +2148,19 @@ export const ORGAN_STILLS: Record<string, StillLayer[]> = {
    "groups": [
     "white"
    ],
-   "base": 0.1
+   "base": 0.27
   },
   {
    "groups": [
     "lesion"
    ],
-   "base": 0.1
+   "base": 0.27
   },
   {
    "groups": [
     "lesionR"
    ],
-   "base": 0.1
+   "base": 0.27
   }
  ],
  "knee": [

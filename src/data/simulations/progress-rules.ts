@@ -6,7 +6,7 @@ export type SimulationRecord = {
   predicted: number; // when the predictions were last all answered (0 = not yet)
   missed: string[]; // prediction ids whose answer or reason was wrong last time
   solved: string[]; // challenges finished with the right reason
-  done: number; // when it was first finished: predictions and every challenge (0 = not yet)
+  done: number; // when it was first finished: every prediction right and every challenge (0 = not yet)
   revisits: number; // later rounds of Predict and Challenge
   last: number; // last finished round, for "come back in a few days"
 };
@@ -32,13 +32,16 @@ export function statusOf(record: SimulationRecord | undefined, now: number): Sim
   return now >= next ? 'due' : 'done';
 }
 
-/** All predictions answered: `missed` are the ones to go over again. */
+/**
+ * All predictions answered: `missed` are the ones to go over again. A simulation is finished, and a
+ * later round counted, only once none is missed (owner, 2026-12-23: no tick for wrong answers).
+ */
 export function withPredictions(record: SimulationRecord | undefined, missed: string[], challenges: string[], now: number): SimulationRecord {
   const current = record ?? EMPTY_RECORD;
   const again = statusOf(current, now) === 'due';
   const next = { ...current, predicted: now, missed: [...new Set(missed)] };
   // A due revisit is finished by its predictions; challenges can be repeated as the learner likes.
-  if (again) return { ...next, revisits: current.revisits + 1, last: now };
+  if (again) return next.missed.length ? next : { ...next, revisits: current.revisits + 1, last: now };
   return finish(next, challenges, now);
 }
 
@@ -48,7 +51,7 @@ export function withChallenge(record: SimulationRecord | undefined, id: string, 
 }
 
 function finish(record: SimulationRecord, challenges: string[], now: number): SimulationRecord {
-  if (record.done || !record.predicted || !challenges.every((id) => record.solved.includes(id))) return record;
+  if (record.done || !record.predicted || record.missed.length || !challenges.every((id) => record.solved.includes(id))) return record;
   return { ...record, done: now, last: now };
 }
 
@@ -62,6 +65,14 @@ export function cleanRecords(value: unknown): SimulationRecords {
     out[id] = { predicted: number(raw.predicted), missed: words(raw.missed), solved: words(raw.solved), done: number(raw.done), revisits: number(raw.revisits), last: number(raw.last) };
   }
   return out;
+}
+
+/** The simulations waiting to be repeated, the one that came due last first. */
+export function dueSimulations(records: SimulationRecords, now: number): { lessonId: string; dueAt: number; revisits: number }[] {
+  return Object.entries(records)
+    .filter(([, record]) => statusOf(record, now) === 'due')
+    .map(([lessonId, record]) => ({ lessonId, dueAt: revisitAt(record) ?? now, revisits: record.revisits }))
+    .sort((a, b) => b.dueAt - a.dueAt);
 }
 
 /** Two devices: nothing finished on either is lost; the newer predictions say what was missed. */

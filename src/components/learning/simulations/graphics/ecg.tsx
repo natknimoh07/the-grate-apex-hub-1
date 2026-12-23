@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { G, Line, Path, Text as SvgText } from 'react-native-svg';
+import { G, Line, Path } from 'react-native-svg';
 
 import { STRIP_SECONDS, type EcgState } from '@/data/simulations/ecg';
 import { useTheme } from '@/hooks/use-theme';
@@ -8,6 +8,7 @@ import { Organ3D } from '../organ-3d';
 import { heartFrame, rounded } from '../organ-frames';
 
 import { Canvas, Legend, type GraphicProps } from './shared';
+import { SvgText } from './svg-text';
 
 const MM = 2.5; // px per millimetre of ECG paper
 const LEFT = 12;
