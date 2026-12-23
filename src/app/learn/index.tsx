@@ -1,3 +1,4 @@
+import { ApexAiFab } from '@/components/learning/apex-ai-fab';
 import { BackLink } from '@/components/learning/nav-bits';
 import { StreakWidgetCompact } from '@/components/streak-widget';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -569,6 +570,7 @@ export default function LearnScreen() {
     const next = viewingOwnClass && actions[0]?.kind !== 'explore-learn' ? actions[0] : undefined;
     const name = displayName?.trim();
     return (
+      <>
       <Screen width="wide">
         <View style={styles.oTop}>
           <PageHeader
@@ -596,10 +598,13 @@ export default function LearnScreen() {
 
         {studyHub}
       </Screen>
+      <ApexAiFab />
+      </>
     );
   }
 
   return (
+    <>
     <Screen width="wide">
       <View style={styles.topRow}>
         <BackLink fallback={'/' as never} style={styles.noMargin} />
@@ -654,6 +659,8 @@ export default function LearnScreen() {
         </Card>
       )}
     </Screen>
+    <ApexAiFab />
+    </>
   );
 }
 

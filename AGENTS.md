@@ -551,6 +551,10 @@ The five destinations live in `src/components/nav-items.tsx`, and both shells re
 * **Desktop:** the left rail is `src/components/desktop-sidebar.tsx`. With "Always visible" it is docked; with auto-hide it floats in from the left edge.
 * **Phones and narrow web:** the floating bottom bar is `src/components/floating-tab-bar.tsx`. It auto-hides on scroll down; see `src/components/tab-bar-visibility.tsx`.
 
+* **Back returns on scrolling up** (owner, 2026-12-23): `BackLink` tells the `Screen` around it where it leads (`useRegisterBack`), and `Screen` shows a small round copy in the top left corner once the learner is down the page and scrolls up; scrolling down or reaching the top hides it. `src/components/floating-back.tsx`, rules in `src/data/floating-back-rules.ts`.
+* **Apex AI on Study** (owner, 2026-12-23): `ApexAiFab` stays in the lower right corner of the Study page (not on lesson pages, which have "Ask AI" there).
+* **Study's course pictures** (owner, 2026-12-23): 40% shorter at rest (`src/data/course-card-size.ts`); with a mouse, pointing at one opens it smoothly over what is below (the card takes a negative bottom margin, so the page does not move). `focus: 'top'` on a cover keeps its top part. Tests for all three: `tests/study-cards-and-back.test.mjs`.
+
 Some learning and results routes are intentionally hidden from the main navigation and are reached through the learning flow.
 
 Do not expose hidden routes in the main navigation unless specifically requested.

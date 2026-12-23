@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 
 import { CourseCoverImage } from '@/components/learning/course-cover';
 import { LegacyCourseTile } from '@/components/learning/legacy-course-tile';
@@ -11,8 +12,11 @@ import { InlineNotice } from '@/components/ui/state-views';
 import { ProgressRing } from '@/components/ui/progress-ring';
 import { SectionHeader } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
-import { Type, type ThemeColors } from '@/constants/theme';
+import { canHover, webStyle } from '@/components/ui/web';
+import { CSS_EASE, cssTransition, MOTION } from '@/constants/motion';
+import { elevation, Type, type ThemeColors } from '@/constants/theme';
 import type { ClassSelection } from '@/data/class-curriculum';
+import { hoverGrowth, restHeight } from '@/data/course-card-size';
 import { courseCover } from '@/data/course-covers';
 import { type LegacyCourse, type LegacyLessonMeta, loadLegacyLessonList } from '@/data/legacy-study';
 import { hb2Lessons } from '@/data/hb2-study';
@@ -42,23 +46,32 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
   const needsList = courses.some((course) => !course.subject);
   // When some courses have a cover picture, the others get a poster in their own colour, so the cards stay the same size.
   const anyCover = courses.some((course) => courseCover(course.id));
-  // The picture frame: square on a phone, a little taller on a laptop, so a tall picture shows whole
-  // without making the card taller than the screen.
+  // The picture frame (data/course-card-size.ts): short at rest. With a mouse, pointing at the picture
+  // opens it smoothly to show more of it; the card grows over what is below, so nothing on the page moves,
+  // and it stays open until the pointer leaves the card.
   const wide = useWindowDimensions().width >= 700;
-  const poster = wide ? { aspectRatio: 0.92, maxHeight: 460 } : { aspectRatio: 1 };
+  const [cardWidth, setCardWidth] = useState(0);
+  const [open, setOpen] = useState<number | null>(null);
+  // The last card opened stays on top while it closes.
+  const [raised, setRaised] = useState<number | undefined>(undefined);
+  const reduceMotion = useReducedMotion();
+  const rest = restHeight(cardWidth || 340, wide);
+  const smooth = (properties: string) => webStyle(cssTransition(properties, reduceMotion ? 0 : MOTION.significant, CSS_EASE.standard));
 
   return (
     <View style={styles.column}>
       <SectionHeader title="Courses" subtitle={`${selection.classId} · Semester ${selection.semester} · ${courses.length} course${courses.length === 1 ? '' : 's'}`} right={headerRight} style={styles.header} />
       {failed && needsList ? <InlineNotice tone="warning" message="Some lessons could not be loaded. Check your connection, then reopen Study." /> : null}
-      <CardGrid minItemWidth={anyCover ? 300 : 250} maxColumns={3} gap={12}>
-        {courses.map((course) => {
+      <CardGrid minItemWidth={anyCover ? 300 : 250} maxColumns={3} gap={12} raised={raised}>
+        {courses.map((course, index) => {
           const own = course.subject ? hb2Lessons(course.id) : (lessons ?? []).filter((lesson) => lesson.course === course.id);
           const loading = !course.subject && lessons === null;
           const done = own.filter((lesson) => completed.has(lesson.id)).length;
           const share = own.length ? done / own.length : 0;
           const next = own.find((lesson) => !completed.has(lesson.id));
           const cover = courseCover(course.id);
+          const grow = cover && cardWidth && open === index ? hoverGrowth(cardWidth, wide, cover) : 0;
+          const poster = { height: rest + grow };
           const body = (
             <View style={styles.body}>
               <Interactive
@@ -107,15 +120,23 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
             </View>
           );
           return (
-            <Card key={course.id} style={styles.card}>
+            <View
+              key={course.id}
+              style={[styles.cell, { marginBottom: -grow }, smooth('margin-bottom')]}
+              onLayout={index === 0 ? (event) => setCardWidth(Math.round(event.nativeEvent.layout.width)) : undefined}
+              // react-native-web passes the mouse events through to the page (not in React Native's types).
+              {...{ onMouseLeave: () => setOpen((now) => (now === index ? null : now)) }}
+            >
+            <Card style={[styles.card, smooth('box-shadow, background-color'), grow > 0 && [styles.opened, elevation(colors, 3)]]}>
               {anyCover ? (
+                <View {...(cover ? { onMouseEnter: () => { if (canHover()) { setOpen(index); setRaised(index); } } } : {})}>
                 <Interactive
                   onPress={() => router.push(routes.legacyCourse(course.id))}
                   accessibilityRole="link"
                   accessibilityLabel={`Open ${course.name}`}
                 >
                   {cover ? (
-                    <CourseCoverImage cover={cover} style={[styles.poster, poster]} />
+                    <CourseCoverImage cover={cover} style={[styles.poster, poster, smooth('height')]} />
                   ) : (
                     <View style={[styles.poster, poster, styles.posterPlain, { backgroundColor: course.gradient[1] }]} aria-hidden>
                       <LegacyCourseTile course={course} size={96} />
@@ -123,9 +144,11 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
                   )}
                   <View style={[styles.accentLine, { backgroundColor: course.gradient[0] }]} aria-hidden />
                 </Interactive>
+                </View>
               ) : null}
               {body}
             </Card>
+            </View>
           );
         })}
       </CardGrid>
@@ -136,7 +159,11 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, minWidth: 0 },
-    column: { gap: 12 },
+    // Above the sections that follow, so an opened card in the last row shows over them.
+    column: { gap: 12, zIndex: 1 },
+    cell: { flexGrow: 1 },
+    // Solid while open: Legacy's cards are see-through, and this one lies over others.
+    opened: { backgroundColor: colors.surfaceElevated },
     header: { marginTop: 6 },
     card: { padding: 0, gap: 0, overflow: 'hidden', flexGrow: 1 },
     main: { padding: 16, gap: 16, flexGrow: 1 },
