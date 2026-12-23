@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { Card } from '@/components/ui/interactive';
+import { MarkedText } from '@/components/learning/marked-text';
 import type { Lesson, Topic } from '@/data/lesson-types';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -101,7 +102,7 @@ export function TopicSummaryPage({ topic }: { topic: Topic }) {
                 {points.length ? points.map((point, pointIndex) => (
                   <View key={`${lesson.id}-${pointIndex}`} style={styles.pointRow}>
                     <View style={[styles.dot, { backgroundColor: colors.primaryText }]} />
-                    <Text style={styles.point}>{point}</Text>
+                    <View style={styles.flex}><MarkedText text={point} style={styles.point} /></View>
                   </View>
                 )) : <Text style={styles.fallback}>{lesson.description}</Text>}
               </View>
@@ -128,7 +129,7 @@ function PointGroup({ title, points, featured = false }: { title: string; points
       {points.map((point, index) => (
         <View key={`${title}-${index}`} style={styles.pointRow}>
           <View style={[styles.dot, { backgroundColor: featured ? colors.accentText : colors.primaryText }]} />
-          <Text style={styles.point}>{point}</Text>
+          <View style={styles.flex}><MarkedText text={point} style={styles.point} /></View>
         </View>
       ))}
     </Card>
@@ -146,7 +147,7 @@ function createStyles(colors: ThemeColors) {
     featuredTitle: { color: colors.accentText },
     pointRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 9 },
     dot: { width: 6, height: 6, borderRadius: 3, marginTop: 8 },
-    point: { flex: 1, fontSize: 14, lineHeight: 21, color: colors.textSecondary },
+    point: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },
     topicCard: { gap: 12, marginBottom: 20 },
     topicHeader: { flexDirection: 'row', alignItems: 'center', gap: 10 },
     flex: { flex: 1, minWidth: 0 },
