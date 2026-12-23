@@ -1,9 +1,9 @@
 import { ANDROID_APK_SIZE, ANDROID_APK_URL, inAndroidApp } from '@/lib/android-app';
 import { LIVE_SITE, LIVE_SITE_LABEL } from '@/lib/live-site';
-import { Href, router } from 'expo-router';
+import { Href, router, useLocalSearchParams } from 'expo-router';
 
 import { EXPERIENCE_INFO, EXPERIENCES_ENABLED, isExperience } from '@/data/experience';
-import { type ReactNode, useEffect, useState } from 'react';
+import { createContext, type ReactNode, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Linking, Platform, Share, StyleSheet, Switch, useWindowDimensions, View } from 'react-native';
 import { Text, TextInput } from '@/components/ui/text';
 
@@ -21,7 +21,7 @@ import { Sheet } from '@/components/ui/sheet';
 import { PageHeader, Screen } from '@/components/ui/screen';
 import { webStyle } from '@/components/ui/web';
 import { cssTransition, MOTION } from '@/constants/motion';
-import { elevation, isDesktopWidth, Radius, Type, type ThemeColors } from '@/constants/theme';
+import { isDesktopWidth, Radius, Type, type ThemeColors } from '@/constants/theme';
 import { setTabBarMode, type TabBarMode, useTabBarMode } from '@/data/navigation-settings';
 import {
   type AppearancePreference,
@@ -49,6 +49,10 @@ import {
   syncSettingsFromAccount,
   type NotificationCategory,
 } from '@/data/settings';
+import { SETTINGS_GROUPS, SETTINGS_SECTIONS } from '@/data/settings-sections';
+import { setCardsOff, useCardsOff } from '@/data/feature-cards';
+import { normalise } from '@/data/find-rules';
+import { usePagePart } from '@/hooks/use-page-part';
 import { setDisplayName, useDisplayName } from '@/data/user';
 import { ABOUT_US } from '@/data/about';
 import { EXPLORE_TEAM } from '@/data/explore';
@@ -113,7 +117,21 @@ const notificationOptions: { key: NotificationCategory; label: string; descripti
 
 // Settings are grouped into collapsible sections and opened from the gear
 // on Home, the rail and Profile.
+const SECTION_IDS = ['', ...SETTINGS_SECTIONS.map((section) => section.id)];
+
 export default function SettingsScreen() {
+  // One section is open at a time; /settings?section=<id> opens one directly.
+  const [openId, setOpenId] = usePagePart('section', SECTION_IDS, '');
+  const [filter, setFilter] = useState('');
+  const cardsOff = useCardsOff();
+  const view = useMemo<SettingsViewState>(() => {
+    const typed = normalise(filter).split(' ').filter(Boolean);
+    const matches = SETTINGS_SECTIONS.filter((section) => {
+      const text = ` ${normalise(`${section.title} ${section.detail} ${section.words}`)}`;
+      return (section.id !== 'interface' || EXPERIENCES_ENABLED) && typed.every((word) => text.includes(` ${word}`));
+    });
+    return { openId, toggle: (id) => setOpenId(id === openId ? '' : id), shown: new Set(matches.map((section) => section.id)) };
+  }, [filter, openId, setOpenId]);
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const { width } = useWindowDimensions();
@@ -288,9 +306,31 @@ export default function SettingsScreen() {
   return (
     <Screen width="prose">
       <BackLink fallback={HOME_HREF} />
-      <PageHeader title="Settings" subtitle="Your profile, appearance and navigation." style={styles.header} />
+      <PageHeader title="Settings" subtitle="Your account, how the app looks, and how you study." style={styles.header} />
 
-      <SettingsSection title="Profile">
+      <View style={styles.filterRow}>
+        <Icon name="search" size={18} color={colors.textTertiary} />
+        <TextInput
+          style={styles.filterInput}
+          value={filter}
+          onChangeText={setFilter}
+          placeholder="Search settings"
+          placeholderTextColor={colors.textTertiary}
+          autoCorrect={false}
+          autoCapitalize="none"
+          maxLength={60}
+          accessibilityLabel="Search settings"
+        />
+        {filter ? (
+          <Interactive onPress={() => setFilter('')} accessibilityRole="button" accessibilityLabel="Clear the search" style={styles.filterClear}>
+            <Icon name="close" size={16} color={colors.textSecondary} />
+          </Interactive>
+        ) : null}
+      </View>
+
+      <SettingsView.Provider value={view}>
+      <SettingsGroup title="You">
+      <SettingsSection id="profile">
         <Text style={styles.optionLabel}>Display name</Text>
         <Text style={styles.optionDescription}>{nameSaved && !nameChanged ? 'Saved.' : 'Shown on Feed as "Doc. <name>".'}</Text>
         <View style={styles.nameInputRow}>
@@ -314,93 +354,7 @@ export default function SettingsScreen() {
         </View>
       </SettingsSection>
 
-      {EXPERIENCES_ENABLED ? (
-        <SettingsSection title="Interface">
-          <Text style={styles.optionLabel}>{isExperience(user?.profile?.experience) ? EXPERIENCE_INFO[user.profile.experience].name : 'Not chosen yet'}</Text>
-          <Text style={styles.optionDescription}>Changes how the app looks and is laid out. Your account, progress, friends, messages, achievements, XP and theme stay as they are.</Text>
-          <Button label="Change interface" variant="secondary" size="sm" onPress={() => router.push('/choose-experience?from=settings' as Href)} />
-        </SettingsSection>
-      ) : null}
-
-      <SettingsSection title="Themes">
-        <ThemeGrid desktop={desktop} systemScheme={systemScheme === 'dark' ? 'dark' : 'light'} />
-      </SettingsSection>
-
-      <SettingsSection title="Font size and zoom">
-        <Text style={styles.optionDescription}>Font size changes text while preserving the page layout. Zoom changes the whole web app.</Text>
-        <Text style={styles.optionLabel}>Font size</Text>
-        <View style={styles.zoomOptions}>
-          {([{ value: 'small', label: 'Small' }, { value: 'default', label: 'Default' }, { value: 'large', label: 'Large' }, { value: 'extra_large', label: 'Extra Large' }] as const).map((option) => (
-            <Interactive key={option.value} onPress={() => void setFontSizePreference(option.value as FontSizePreference)} accessibilityRole="radio" accessibilityState={{ checked: fontSize === option.value }} style={[styles.zoomOption, fontSize === option.value && styles.zoomOptionSelected]}>
-              <Text style={[styles.zoomText, fontSize === option.value && styles.zoomTextSelected]}>{option.label}</Text>
-            </Interactive>
-          ))}
-        </View>
-        {Platform.OS === 'web' ? (
-          <View style={styles.zoomOptions}>
-            {([80, 90, 100, 110, 125] as const).map((value) => (
-              <Interactive
-                key={value}
-                onPress={() => void setPageZoomPreference(value)}
-                accessibilityRole="radio"
-                accessibilityState={{ checked: pageZoom === value }}
-                accessibilityLabel={`${value}% app zoom`}
-                style={[styles.zoomOption, pageZoom === value && styles.zoomOptionSelected]}
-              >
-                <Text style={[styles.zoomText, pageZoom === value && styles.zoomTextSelected]}>{value}%</Text>
-              </Interactive>
-            ))}
-          </View>
-        ) : null}
-        {Platform.OS !== 'web' ? <Text style={styles.optionDescription}>App zoom is currently available in the web experience. Native screens continue to respect your device accessibility settings.</Text> : null}
-      </SettingsSection>
-
-      <SettingsSection title="Quiz experience">
-        <View style={styles.optionRow}>
-          <View style={styles.flex}>
-            <Text style={styles.optionLabel}>Bounce after an answer</Text>
-            <Text style={styles.optionDescription}>Show the short feedback bounce when a quiz answer is revealed.</Text>
-          </View>
-          <Switch
-            value={answerBounceEnabled}
-            onValueChange={(enabled) => void setAnswerBouncePreference(enabled)}
-            trackColor={{ false: colors.track, true: colors.primary }}
-            thumbColor={colors.surface}
-            accessibilityLabel="Bounce after a quiz answer"
-          />
-        </View>
-      </SettingsSection>
-
-      <SettingsSection title="Sounds and vibration">
-        <View style={styles.optionRow}>
-          <View style={styles.flex}>
-            <Text style={styles.optionLabel}>Sound effects</Text>
-            <Text style={styles.optionDescription}>A short, quiet chime or low note when you check an answer. Taps are silent. Saved on this device.</Text>
-          </View>
-          <Switch
-            value={feedbackPrefs.sound}
-            onValueChange={(on) => setFeedbackPref('sound', on)}
-            trackColor={{ false: colors.track, true: colors.primary }}
-            thumbColor={colors.surface}
-            accessibilityLabel="Sound effects"
-          />
-        </View>
-        <View style={styles.optionRow}>
-          <View style={styles.flex}>
-            <Text style={styles.optionLabel}>Vibration</Text>
-            <Text style={styles.optionDescription}>A small buzz when you tap and answer, on phones that allow it (most Android phones; iPhones do not let websites vibrate).</Text>
-          </View>
-          <Switch
-            value={feedbackPrefs.vibration}
-            onValueChange={(on) => setFeedbackPref('vibration', on)}
-            trackColor={{ false: colors.track, true: colors.primary }}
-            thumbColor={colors.surface}
-            accessibilityLabel="Vibration"
-          />
-        </View>
-      </SettingsSection>
-
-      <SettingsSection title="Privacy">
+      <SettingsSection id="privacy">
         <PrivacySwitch label="Show my activity to friends" value={privacy.activityVisible} onChange={(value) => void setPrivacyPreference('activityVisible', value)} />
         <PrivacySwitch label="Show when I’m online and last seen" value={privacy.shareOnlineStatus} onChange={(value) => void setPrivacyPreference('shareOnlineStatus', value)} />
         <Text style={styles.optionDescription}>People you message see “Online” or when you were last seen. When this is off you can’t see theirs either. It turns off automatically when you sign out.</Text>
@@ -415,35 +369,22 @@ export default function SettingsScreen() {
         <Text style={styles.optionDescription}>Choosing who can see your profile, who can message you and who can send you friend requests is coming soon. Until then: any signed-in student can see your profile (name, picture, class and points), only friends can message you or add you to a group, and friends-only posts are seen only by your friends.</Text>
       </SettingsSection>
 
-      <SettingsSection title="Navigation">
-        {/* The Originals uses the original app's own setting (autoHideNav on the account). */}
-        {navigationOptions.map((option, index) => {
-          const selected = experience === 'originals' ? (option.value === 'autoHide') === originalAutoHide : tabBarMode === option.value;
-          return (
-            <Interactive
-              key={option.value}
-              onPress={() => {
-                if (experience === 'originals') void updateCurrentProfile({ autoHideNav: option.value === 'autoHide' });
-                // Also this device's own mode (tablets follow it, and other looks use it).
-                void setTabBarMode(option.value);
-              }}
-              accessibilityRole="radio"
-              accessibilityState={{ checked: selected }}
-              accessibilityLabel={`${option.label}. ${option.description}`}
-              style={({ hovered }) => [styles.optionRow, index > 0 && styles.rowDivider, hovered && styles.rowHover]}
-            >
-              <View style={styles.flex}>
-                <Text style={[styles.optionLabel, selected && styles.optionLabelSelected]}>{option.label}</Text>
-                <Text style={styles.optionDescription}>{option.description}</Text>
-              </View>
-              <View style={[styles.radio, selected && styles.radioSelected]}>{selected ? <View style={styles.radioDot} /> : null}</View>
-            </Interactive>
-          );
-        })}
-      </SettingsSection>
-
-      <SettingsSection title="Notifications">
+      <SettingsSection id="notifications">
         {preferenceSyncError ? <Text style={styles.optionDescription}>Your choices are saved on this device. Account sync is unavailable until the preferences database migration is applied.</Text> : null}
+        <View style={styles.optionRow}>
+          <Icon name="sparkle" size={18} color={colors.primaryText} />
+          <View style={styles.flex}>
+            <Text style={styles.optionLabel}>Feature suggestions</Text>
+            <Text style={styles.optionDescription}>When you open the app, a small card shows a feature you are not using. Saved on this device.</Text>
+          </View>
+          <Switch
+            value={!cardsOff}
+            onValueChange={(on) => setCardsOff(!on)}
+            trackColor={{ false: colors.track, true: colors.primary }}
+            thumbColor={colors.surface}
+            accessibilityLabel="Feature suggestions"
+          />
+        </View>
         <Text style={styles.optionDescription}>Choose which updates you want. When device notifications are enabled, new eligible updates can also appear outside the app.</Text>
         <View style={styles.optionRow}>
           <Icon name="bell" size={18} color={colors.primaryText} />
@@ -516,19 +457,131 @@ export default function SettingsScreen() {
           <Button label="+" variant="secondary" size="sm" onPress={() => void setReminderLimits({ perDay: Math.min(4, reminderLimits.perDay + 1) })} />
         </View>
       </SettingsSection>
+      </SettingsGroup>
 
-      <SettingsSection title="Legal">
-        <Interactive onPress={() => router.push('/terms' as Href)} accessibilityRole="link" style={styles.optionRow}>
-          <View style={styles.flex}><Text style={styles.optionLabel}>Terms & Conditions</Text><Text style={styles.optionDescription}>Read the terms that apply to your account.</Text></View>
-          <Icon name="chevronRight" size={18} color={colors.textTertiary} />
-        </Interactive>
-        <Interactive onPress={() => router.push('/privacy' as Href)} accessibilityRole="link" style={[styles.optionRow, styles.rowDivider]}>
-          <View style={styles.flex}><Text style={styles.optionLabel}>Privacy Policy</Text><Text style={styles.optionDescription}>Review how account and learning data are handled.</Text></View>
-          <Icon name="chevronRight" size={18} color={colors.textTertiary} />
-        </Interactive>
+      <SettingsGroup title="Look and layout">
+      {EXPERIENCES_ENABLED ? (
+        <SettingsSection id="interface">
+          <Text style={styles.optionLabel}>{isExperience(user?.profile?.experience) ? EXPERIENCE_INFO[user.profile.experience].name : 'Not chosen yet'}</Text>
+          <Text style={styles.optionDescription}>Changes how the app looks and is laid out. Your account, progress, friends, messages, achievements, XP and theme stay as they are.</Text>
+          <Button label="Change interface" variant="secondary" size="sm" onPress={() => router.push('/choose-experience?from=settings' as Href)} />
+        </SettingsSection>
+      ) : null}
+
+      <SettingsSection id="themes">
+        <ThemeGrid desktop={desktop} systemScheme={systemScheme === 'dark' ? 'dark' : 'light'} />
       </SettingsSection>
 
-      <SettingsSection title="Help">
+      <SettingsSection id="text-size">
+        <Text style={styles.optionDescription}>Font size changes text while preserving the page layout. Zoom changes the whole web app.</Text>
+        <Text style={styles.optionLabel}>Font size</Text>
+        <View style={styles.zoomOptions}>
+          {([{ value: 'small', label: 'Small' }, { value: 'default', label: 'Default' }, { value: 'large', label: 'Large' }, { value: 'extra_large', label: 'Extra Large' }] as const).map((option) => (
+            <Interactive key={option.value} onPress={() => void setFontSizePreference(option.value as FontSizePreference)} accessibilityRole="radio" accessibilityState={{ checked: fontSize === option.value }} style={[styles.zoomOption, fontSize === option.value && styles.zoomOptionSelected]}>
+              <Text style={[styles.zoomText, fontSize === option.value && styles.zoomTextSelected]}>{option.label}</Text>
+            </Interactive>
+          ))}
+        </View>
+        {Platform.OS === 'web' ? (
+          <View style={styles.zoomOptions}>
+            {([80, 90, 100, 110, 125] as const).map((value) => (
+              <Interactive
+                key={value}
+                onPress={() => void setPageZoomPreference(value)}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: pageZoom === value }}
+                accessibilityLabel={`${value}% app zoom`}
+                style={[styles.zoomOption, pageZoom === value && styles.zoomOptionSelected]}
+              >
+                <Text style={[styles.zoomText, pageZoom === value && styles.zoomTextSelected]}>{value}%</Text>
+              </Interactive>
+            ))}
+          </View>
+        ) : null}
+        {Platform.OS !== 'web' ? <Text style={styles.optionDescription}>App zoom is currently available in the web experience. Native screens continue to respect your device accessibility settings.</Text> : null}
+      </SettingsSection>
+
+      <SettingsSection id="navigation">
+        {/* The Originals uses the original app's own setting (autoHideNav on the account). */}
+        {navigationOptions.map((option, index) => {
+          const selected = experience === 'originals' ? (option.value === 'autoHide') === originalAutoHide : tabBarMode === option.value;
+          return (
+            <Interactive
+              key={option.value}
+              onPress={() => {
+                if (experience === 'originals') void updateCurrentProfile({ autoHideNav: option.value === 'autoHide' });
+                // Also this device's own mode (tablets follow it, and other looks use it).
+                void setTabBarMode(option.value);
+              }}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: selected }}
+              accessibilityLabel={`${option.label}. ${option.description}`}
+              style={({ hovered }) => [styles.optionRow, index > 0 && styles.rowDivider, hovered && styles.rowHover]}
+            >
+              <View style={styles.flex}>
+                <Text style={[styles.optionLabel, selected && styles.optionLabelSelected]}>{option.label}</Text>
+                <Text style={styles.optionDescription}>{option.description}</Text>
+              </View>
+              <View style={[styles.radio, selected && styles.radioSelected]}>{selected ? <View style={styles.radioDot} /> : null}</View>
+            </Interactive>
+          );
+        })}
+      </SettingsSection>
+      </SettingsGroup>
+
+      <SettingsGroup title="Studying">
+      <SettingsSection id="quiz">
+        <View style={styles.optionRow}>
+          <View style={styles.flex}>
+            <Text style={styles.optionLabel}>Bounce after an answer</Text>
+            <Text style={styles.optionDescription}>Show the short feedback bounce when a quiz answer is revealed.</Text>
+          </View>
+          <Switch
+            value={answerBounceEnabled}
+            onValueChange={(enabled) => void setAnswerBouncePreference(enabled)}
+            trackColor={{ false: colors.track, true: colors.primary }}
+            thumbColor={colors.surface}
+            accessibilityLabel="Bounce after a quiz answer"
+          />
+        </View>
+      </SettingsSection>
+
+      <SettingsSection id="sounds">
+        <View style={styles.optionRow}>
+          <View style={styles.flex}>
+            <Text style={styles.optionLabel}>Sound effects</Text>
+            <Text style={styles.optionDescription}>A short, quiet chime or low note when you check an answer. Taps are silent. Saved on this device.</Text>
+          </View>
+          <Switch
+            value={feedbackPrefs.sound}
+            onValueChange={(on) => setFeedbackPref('sound', on)}
+            trackColor={{ false: colors.track, true: colors.primary }}
+            thumbColor={colors.surface}
+            accessibilityLabel="Sound effects"
+          />
+        </View>
+        <View style={styles.optionRow}>
+          <View style={styles.flex}>
+            <Text style={styles.optionLabel}>Vibration</Text>
+            <Text style={styles.optionDescription}>A small buzz when you tap and answer, on phones that allow it (most Android phones; iPhones do not let websites vibrate).</Text>
+          </View>
+          <Switch
+            value={feedbackPrefs.vibration}
+            onValueChange={(on) => setFeedbackPref('vibration', on)}
+            trackColor={{ false: colors.track, true: colors.primary }}
+            thumbColor={colors.surface}
+            accessibilityLabel="Vibration"
+          />
+        </View>
+      </SettingsSection>
+
+      <SettingsSection id="offline">
+        <OfflineStudyCard />
+      </SettingsSection>
+      </SettingsGroup>
+
+      <SettingsGroup title="Help and about">
+      <SettingsSection id="help">
         <AppUpdatesRow />
         <Interactive
           onPress={() => router.push(routes.onboarding({ replay: true }))}
@@ -586,11 +639,7 @@ export default function SettingsScreen() {
         ) : null}
       </SettingsSection>
 
-      <SettingsSection title="Offline study">
-        <OfflineStudyCard />
-      </SettingsSection>
-
-      <SettingsSection title="Install on your devices">
+      <SettingsSection id="install">
         <Text style={styles.optionDescription}>Install GrAte Apex Hub from your browser and open it once while online. Lessons and your saved progress remain available on this device offline; new learning activity syncs to your account when you reconnect.</Text>
         <View style={styles.optionRow}>
           <View style={styles.flex}>
@@ -627,13 +676,13 @@ export default function SettingsScreen() {
         </Interactive>
       </SettingsSection>
 
-      <SettingsSection title="Share the app">
+      <SettingsSection id="share">
         <Text style={styles.optionDescription}>Invite a classmate to study with you. After a successful share, earn one 1.5× XP power-up per day for your next lesson or quiz.</Text>
         <Button label={sharingApp ? 'Sharing…' : 'Share GrAte Apex Hub'} variant="secondary" icon={<Icon name="share" size={17} color={colors.text} />} onPress={() => void shareApp()} disabled={sharingApp} />
         {shareNotice ? <Text style={styles.optionDescription} accessibilityLiveRegion="polite">{shareNotice}</Text> : null}
       </SettingsSection>
 
-      <SettingsSection title="About us">
+      <SettingsSection id="about">
         <Text style={styles.optionDescription}>{ABOUT_US}</Text>
         <Text style={[styles.optionLabel, { marginTop: 16 }]}>Meet the team</Text>
         <View>
@@ -649,7 +698,20 @@ export default function SettingsScreen() {
         </View>
       </SettingsSection>
 
-      <SettingsSection title="Account">
+      <SettingsSection id="legal">
+        <Interactive onPress={() => router.push('/terms' as Href)} accessibilityRole="link" style={styles.optionRow}>
+          <View style={styles.flex}><Text style={styles.optionLabel}>Terms & Conditions</Text><Text style={styles.optionDescription}>Read the terms that apply to your account.</Text></View>
+          <Icon name="chevronRight" size={18} color={colors.textTertiary} />
+        </Interactive>
+        <Interactive onPress={() => router.push('/privacy' as Href)} accessibilityRole="link" style={[styles.optionRow, styles.rowDivider]}>
+          <View style={styles.flex}><Text style={styles.optionLabel}>Privacy Policy</Text><Text style={styles.optionDescription}>Review how account and learning data are handled.</Text></View>
+          <Icon name="chevronRight" size={18} color={colors.textTertiary} />
+        </Interactive>
+      </SettingsSection>
+      </SettingsGroup>
+
+      <SettingsGroup title="Account">
+      <SettingsSection id="account">
         {user ? (
           <>
             <View style={styles.optionRow}>
@@ -700,6 +762,9 @@ export default function SettingsScreen() {
           <Button label="Reset all progress" variant="danger" icon={<Icon name="trash" size={16} color="#FFFFFF" />} onPress={() => { setResetProgressError(null); setResetProgressOpen(true); }} />
         </View>
       </SettingsSection>
+      </SettingsGroup>
+      </SettingsView.Provider>
+      {view.shown.size === 0 ? <Text style={styles.optionDescription}>No setting matches “{filter.trim()}”.</Text> : null}
 
       <Sheet visible={deleteOpen} onClose={() => { if (!deleting) closeDelete(); }} title="Delete your account?" subtitle="This action cannot be undone." footer={<View style={styles.confirmActions}><Button label="Cancel" variant="secondary" onPress={closeDelete} disabled={deleting} /><Button label={deleteConfirmation === 'google' ? 'Confirm with Google and delete' : 'Delete account'} variant="danger" onPress={() => void handleDeleteAccount()} loading={deleting} disabled={deleteConfirmation === 'password' && !deletePassword} /> </View>}>
         <Text style={styles.optionDescription}>{FULL_ACCOUNT_DELETION ? 'Your profile, learning progress, XP, quiz and review history, friends, posts, messages and notifications will be permanently erased.' : 'Your sign-in and your private learning progress will be deleted now. Your public profile, username, leaderboard entry and what you shared stay until the GrAte Apex Hub team removes them — email theapexhub921@gmail.com first to ask for that.'}</Text>
@@ -837,12 +902,60 @@ function ThemeGrid({ desktop, systemScheme }: { desktop: boolean; systemScheme: 
   );
 }
 
-// A titled group of settings rows.
-function SettingsSection({ title, children }: { title: string; children: ReactNode }) {
-  const [open, setOpen] = useState(false);
+// Which sections are open and which match the search (data/settings-sections.ts has their names).
+type SettingsViewState = { openId: string; toggle: (id: string) => void; shown: ReadonlySet<string> };
+const SettingsView = createContext<SettingsViewState>({ openId: '', toggle: () => undefined, shown: new Set() });
+
+/** A heading and its sections in one box; gone while none of them matches the search. */
+function SettingsGroup({ title, children }: { title: string; children: ReactNode }) {
+  const { shown } = useContext(SettingsView);
+  const styles = useThemedStyles(createStyles);
+  const sections = SETTINGS_GROUPS.find((group) => group.title === title)?.sections ?? [];
+  if (!sections.some((section) => shown.has(section.id))) return null;
+  return (
+    <View style={styles.group}>
+      <Text style={styles.groupTitle} accessibilityRole="header">{title}</Text>
+      <View style={styles.groupCard}><View style={styles.groupRows}>{children}</View></View>
+    </View>
+  );
+}
+
+/** One section: a row with its icon, name and what it holds; tapping it opens it in place. */
+function SettingsSection({ id, children }: { id: string; children: ReactNode }) {
+  const { openId, toggle, shown } = useContext(SettingsView);
   const colors = useTheme();
   const styles = useThemedStyles(createStyles);
-  return <View style={styles.section}><Interactive onPress={() => setOpen((value) => !value)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.sectionToggle}><View style={styles.sectionTitleRow}><Text style={styles.sectionTitle}>{title}</Text><Text style={styles.sectionCount}>{open ? 'Hide' : 'Show'}</Text><Icon name={open ? 'chevronUp' : 'chevronDown'} size={16} color={colors.textTertiary} /></View></Interactive>{open ? <View style={styles.sectionCard}>{children}</View> : null}</View>;
+  const info = SETTINGS_SECTIONS.find((section) => section.id === id);
+  // Opened by a link (Find anything, Feed's Help): bring it into view.
+  const box = useRef<View>(null);
+  const params = useLocalSearchParams<{ section?: string; t?: string }>();
+  const linked = params.section === id;
+  useEffect(() => {
+    if (!linked || Platform.OS !== 'web') return;
+    const timer = setTimeout(() => (box.current as unknown as HTMLElement | null)?.scrollIntoView?.({ block: 'start' }), 80);
+    return () => clearTimeout(timer);
+  }, [linked, params.t]);
+  if (!info || !shown.has(id)) return null;
+  const open = openId === id;
+  return (
+    <View ref={box} style={styles.section}>
+      <Interactive
+        onPress={() => toggle(id)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={`${info.title}. ${info.detail}`}
+        style={({ hovered }) => [styles.sectionToggle, hovered && styles.rowHover]}
+      >
+        <Icon name={info.icon} size={20} color={open ? colors.primaryText : colors.textSecondary} />
+        <View style={styles.flex}>
+          <Text style={styles.sectionTitle}>{info.title}</Text>
+          <Text style={styles.sectionDetail}>{info.detail}</Text>
+        </View>
+        <Icon name={open ? 'chevronUp' : 'chevronDown'} size={18} color={colors.textTertiary} />
+      </Interactive>
+      {open ? <View style={styles.sectionBody}>{children}</View> : null}
+    </View>
+  );
 }
 
 function createStyles(colors: ThemeColors) {
@@ -850,19 +963,19 @@ function createStyles(colors: ThemeColors) {
     flex: { flex: 1, minWidth: 0 },
     header: { marginTop: 14 },
     pressed: { transform: [{ scale: 0.98 }] },
-    section: { marginBottom: 22 },
-    sectionToggle: { paddingVertical: 8, paddingHorizontal: 4 },
-    sectionTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    sectionTitle: { ...Type.title3, color: colors.text, flex: 1 },
-    sectionCount: { fontSize: 12, color: colors.textTertiary },
-    sectionCard: {
-      backgroundColor: colors.surface,
-      borderRadius: Radius.lg,
-      padding: 16,
-      borderWidth: 1,
-      borderColor: colors.hairline,
-      ...elevation(colors, 1),
-    },
+    filterRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46, paddingLeft: 14, paddingRight: 6, marginBottom: 22, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    filterInput: { flex: 1, minWidth: 0, minHeight: 42, fontSize: 15, color: colors.text, ...webStyle({ outlineStyle: 'none' }) },
+    filterClear: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+    group: { marginBottom: 24 },
+    groupTitle: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: colors.textSecondary, marginBottom: 8, marginLeft: 4 },
+    groupCard: { borderRadius: Radius.lg, borderWidth: 1, borderColor: colors.hairline, backgroundColor: colors.surface, overflow: 'hidden' },
+    // Every section draws a line above itself; the first one's is hidden under the box's own edge.
+    groupRows: { marginTop: -1 },
+    section: { borderTopWidth: 1, borderTopColor: colors.divider },
+    sectionToggle: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 62, paddingVertical: 10, paddingHorizontal: 16 },
+    sectionTitle: { ...Type.headline, color: colors.text },
+    sectionDetail: { fontSize: 13, lineHeight: 18, color: colors.textSecondary, marginTop: 1 },
+    sectionBody: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 18 },
     profileRow: { flexDirection: 'row', alignItems: 'center', gap: 16 },
     editBadge: {
       position: 'absolute',

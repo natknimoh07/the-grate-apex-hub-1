@@ -10,8 +10,10 @@ import { FREEZE_LESSONS, RESTORE_COST, RESTORE_DAYS } from '@/data/learning/stre
 import { StatTile, BackLink } from '@/components/learning/nav-bits';
 import { StreakStatTile } from '@/components/streak-widget';
 import { LevelProgressCard } from '@/components/level-progress';
-import { SubjectGlyph, TopicGlyph } from '@/components/learning/glyphs';
+import { SubjectGlyph } from '@/components/learning/glyphs';
+import { TopicBrowser } from '@/components/learning/topic-browser';
 import { RankProgressCard } from '@/components/rank-progress';
+import { useLayoutWidth } from '@/components/side-panel-store';
 import { Button } from '@/components/ui/button';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
@@ -21,7 +23,7 @@ import { EmptyState } from '@/components/ui/state-views';
 import type { ThemeColors } from '@/constants/theme';
 import { findLesson, getTopic } from '@/data/curriculum';
 import { reviewConsistency } from '@/data/learning/calendar';
-import { curriculumProgress, subjectProgress, TOPIC_STATUS_LABEL } from '@/data/learning/progress-model';
+import { curriculumProgress, subjectProgress } from '@/data/learning/progress-model';
 import { describeAgo } from '@/data/learning/time';
 import { useLearning } from '@/data/learning/use-learning';
 import { formatXp } from '@/data/learning/xp-rules';
@@ -54,6 +56,7 @@ function attemptTitle(attempt: QuizAttempt) {
 export default function ProgressScreen() {
   const styles = useThemedStyles(createStyles);
   const { progress, inputs, quizzes, attempts, now } = useLearning();
+  const phone = useLayoutWidth() < 700;
   const powerups = usePowerups();
   // Single-use power-ups apply automatically; timed boosts (achievement rewards) wait for activation.
   const singleUse = powerups.filter((powerup) => powerup.kind !== 'timed');
@@ -99,8 +102,8 @@ export default function ProgressScreen() {
         <StatTile value={progress.xp.toLocaleString()} label="lifetime XP" />
         <StatTile value={progress.lessonsCompleted} label="lessons completed" />
         <StatTile value={overall.topicsCompleted} label="topics completed" />
-      </View>
-      <View style={styles.statRow}>
+        {/* Two rows of three; on a phone, three rows of two. */}
+        {phone ? null : <View style={styles.statBreak} />}
         <StatTile value={overall.counts.mastered} label="concepts mastered" />
         <StreakStatTile />
         <StatTile value={`${consistency.activeDays}/${consistency.days}`} label="review days" hint="last two weeks" />
@@ -135,35 +138,7 @@ export default function ProgressScreen() {
         })}
       </Card>
 
-      <Card style={styles.card}>
-        <SectionHeader title="Topics" style={styles.noMargin} />
-        {overall.topics.length === 0 ? (
-          <Text style={styles.empty}>No published topics yet.</Text>
-        ) : (
-          overall.topics.map((topic) => (
-            <Interactive
-              key={topic.topic.id}
-              onPress={() => router.push(routes.topic(topic.topic.id))}
-              accessibilityRole="link"
-              style={({ hovered }) => [styles.topicRow, hovered && styles.hover]}
-            >
-              <TopicGlyph title={topic.topic.title} subject={topic.topic.subject} size={38} />
-              <View style={styles.flex}>
-                <View style={styles.rowTop}>
-                  <Text style={styles.topicName} numberOfLines={1}>
-                    {topic.topic.title}
-                  </Text>
-                  <Pill label={TOPIC_STATUS_LABEL[topic.status]} tone={topic.status === 'mastered' ? 'gold' : topic.status === 'completed' ? 'success' : 'neutral'} />
-                </View>
-                <Text style={styles.meta}>
-                  {topic.completed}/{topic.total} lessons · mastery {Math.round(topic.mastery * 100)}% · {topic.due} due
-                  {topic.lastRevisedAt ? ` · revised ${describeAgo(topic.lastRevisedAt, now)}` : ''}
-                </Text>
-              </View>
-            </Interactive>
-          ))
-        )}
-      </Card>
+      <TopicBrowser topics={overall.topics} now={now} />
     </View>
   );
 
@@ -285,6 +260,7 @@ function createStyles(colors: ThemeColors) {
     column: { gap: 14 },
     flex: { flex: 1, minWidth: 0 },
     statRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+    statBreak: { width: '100%', height: 0, marginTop: -10 },
     card: { gap: 10 },
     noMargin: { marginBottom: 0 },
     empty: { fontSize: 13, lineHeight: 19, color: colors.textSecondary },
@@ -296,9 +272,6 @@ function createStyles(colors: ThemeColors) {
     muted: { fontSize: 12, color: colors.textTertiary },
     error: { fontSize: 12, color: colors.error },
     success: { fontSize: 12, color: colors.successText },
-    topicRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingHorizontal: 6, borderRadius: 10 },
-    topicEmoji: { fontSize: 20 },
-    topicName: { flex: 1, fontSize: 14, fontWeight: '700', color: colors.text },
     hover: { backgroundColor: colors.surfaceMuted },
     attemptRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 9, paddingHorizontal: 6, borderRadius: 10 },
     attemptTitle: { fontSize: 14, fontWeight: '700', color: colors.text },

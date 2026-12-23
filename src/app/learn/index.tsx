@@ -1,3 +1,4 @@
+import { ApexAiFab } from '@/components/learning/apex-ai-fab';
 import { BackLink } from '@/components/learning/nav-bits';
 import { StreakWidgetCompact } from '@/components/streak-widget';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -16,6 +17,8 @@ import { LearningWelcomeAtmosphere } from '@/components/learning/learning-welcom
 import { MemoryDistribution } from '@/components/learning/memory-ui';
 import { NextActionHero, NextActionList } from '@/components/learning/next-action-card';
 import { PersonalGoalsCard } from '@/components/learning/personal-goals-card';
+import { TimePicker } from '@/components/learning/time-picker';
+import { FindField } from '@/components/find-field';
 import { QuestionOfTheDay } from '@/components/learning/question-of-the-day';
 import { CardGrid } from '@/components/ui/card-grid';
 import { type Tile, TileGrid } from '@/components/ui/tile-grid';
@@ -29,8 +32,9 @@ import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { Columns, PageHeader, Screen, SectionHeader } from '@/components/ui/screen';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Type, type ThemeColors } from '@/constants/theme';
-import { CLASS_IDS, classLessonCompletion, classLessonIds, firstIncompleteClassBefore, isClassAhead, makeClassSelection, readAcademicTrial, readClassSelection, sameClassSelection, subjectsForClass, type ClassSelection } from '@/data/class-curriculum';
+import { CLASS_IDS, classLessonCompletion, classLessonIds, firstIncompleteClassBefore, isClassAhead, makeClassSelection, readAcademicTrial, readClassSelection, sameClassSelection, subjectsForClass, subjectsUpToClass, type ClassSelection } from '@/data/class-curriculum';
 import { contentTopics } from '@/data/content-catalog';
 import { prepareWeakest, useWeakestDoneToday, weakestCount } from '@/data/exam-practice';
 import { bestSprint, dailyMixPool, myConfusedPairs, preparePairDrill, useQuestMarks } from '@/data/daily-practice';
@@ -46,6 +50,8 @@ import { useDisplayName } from '@/data/user';
 import { getSubjectStatus, getSubjectStatusLabel, subjects } from '@/data/subjects';
 import { useAuth } from '@/hooks/use-auth';
 import { useExperience } from '@/hooks/use-experience';
+import { useClassNextStep } from '@/hooks/use-class-next-step';
+import { usePagePart } from '@/hooks/use-page-part';
 import { useGreeting } from '@/hooks/use-greeting';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { isHighYieldPromoActive } from '@/data/high-yield-promo';
@@ -60,6 +66,10 @@ const TILE_GROUPS: readonly { label: string; ids: readonly string[] }[] = [
   { label: 'Build and rehearse', ids: ['custom', 'spotter', 'mock', 'scheduled-mocks'] },
   { label: 'Plan and tools', ids: ['planner', 'focus', 'chat'] },
 ];
+
+// Study in three parts (owner asked for a better organised app, 2026-12-23): what to learn, ways to
+// practise, and how it is going. Every earlier section is still here, in the owner's order.
+const STUDY_PARTS = ['courses', 'practise', 'progress'] as const;
 
 // Learn — the academic workspace: what to do next, every subject, and the
 // topics in progress. All numbers come from the learning engine.
@@ -100,12 +110,21 @@ export default function LearnScreen() {
     [quizzes]
   );
   const [openingPairs, setOpeningPairs] = useState(false);
+  const [part, setPart] = usePagePart('part', STUDY_PARTS, 'courses');
   const weekStart = new Date(now);
   weekStart.setHours(0, 0, 0, 0);
   weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
   const lessonsThisWeek = Object.values(progress.lessonCompletedAt).filter((at) => at >= weekStart.getTime()).length;
   const reviewsThisWeek = attempts.filter((attempt) => attempt.attemptedAt >= weekStart.getTime()).length;
-  const actions = useMemo(() => getNextActions(inputs), [inputs]);
+  // The next step comes from the learner's own class: HB1's from its own lessons, never an HB2 topic.
+  const ownClassId = ownSelection?.classId;
+  const ownSemester = ownSelection?.semester;
+  const classStep = useClassNextStep(ownClassId, ownSemester, progress);
+  const ownClass = makeClassSelection(ownClassId, ownSemester);
+  const curriculumActions = getNextActions(inputs, ownClass ? { subjects: subjectsUpToClass(ownClass) } : {});
+  const actions = classStep
+    ? [classStep, ...curriculumActions.filter((action) => action.kind !== 'explore-learn')].sort((a, b) => b.priority - a.priority)
+    : curriculumActions;
   const overall = useMemo(() => curriculumProgress(inputs), [inputs]);
   const recent = overall.topics
     .filter((topic) => topic.status !== 'not-started')
@@ -367,20 +386,21 @@ export default function LearnScreen() {
   // button): start today's Daily 10 as soon as its questions are known, once — and only
   // while Study is on screen (it stays mounted as a hidden tab, and must never pull the
   // learner off another tab when the questions finish loading; tests/navigation-redirects).
-  const openedFromLink = useRef(false);
+  const linkKey = param((params as Record<string, string | string[]>).t) ?? 'once';
+  const openedFromLink = useRef<string | null>(null);
   useFocusEffect(useCallback(() => {
-    if (openedFromLink.current || param(params.open) !== 'daily' || dailyIds.length === 0) return;
-    openedFromLink.current = true;
+    if (openedFromLink.current === linkKey || param(params.open) !== 'daily' || dailyIds.length === 0) return;
+    openedFromLink.current = linkKey;
     router.replace(routes.exam({ kind: 'daily' }, dailyIds));
-  }, [params.open, dailyIds]));
+  }, [params.open, dailyIds, linkKey]));
   // /learn?open=weakest (the icon's "Weakest 20" shortcut and the afternoon reminder): start it once, while Study is on screen.
-  const openedWeakestFromLink = useRef(false);
+  const openedWeakestFromLink = useRef<string | null>(null);
   useFocusEffect(useCallback(() => {
-    if (openedWeakestFromLink.current || param(params.open) !== 'weakest' || weakest === 0 || weakestDone) return;
-    openedWeakestFromLink.current = true;
+    if (openedWeakestFromLink.current === linkKey || param(params.open) !== 'weakest' || weakest === 0 || weakestDone) return;
+    openedWeakestFromLink.current = linkKey;
     void openWeakest();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- started once per link
-  }, [params.open, weakest, weakestDone]));
+  }, [params.open, weakest, weakestDone, linkKey]));
   // Today's quest rows (owner, 2026-12-22): each quest opens its own thing.
   function questStep(step: QuestId) {
     if (step === 'daily') openDaily();
@@ -471,8 +491,23 @@ export default function LearnScreen() {
     </Card>
   );
   const qotd = <QuestionOfTheDay />;
+  // What is waiting for today, shown on the Practise part's label.
+  const waiting = tileGroups[0]?.label === 'Start here' ? tileGroups[0].tiles.filter((tile) => tile.badge && tile.id !== 'past').length : 0;
   const studyHub = (
     <View style={styles.column}>
+      <FindField label="Find a topic, lesson or tool" />
+      <SegmentedControl
+        label="Parts of Study"
+        value={part}
+        onChange={setPart}
+        options={[
+          { value: 'courses', label: 'Courses' },
+          { value: 'practise', label: 'Practise', count: waiting },
+          { value: 'progress', label: 'Progress' },
+        ]}
+      />
+      {part === 'courses' ? (
+      <>
       {wrappedCard}
       {viewingOwnClass ? <PaperMockCard classId={ownSelection?.classId} now={now} /> : null}
       {/* The courses come first, then the Question of the Day (owner, 2026-12-20); it glows until it is answered. */}
@@ -489,7 +524,12 @@ export default function LearnScreen() {
         />
       ) : null}
       <DailyQuestCard onStep={questStep} canDo={questCanDo} ready={historyReady} weakestLeft={weakest} />
-      <SectionHeader title="Practise and plan" subtitle="Ways to practise beyond the lessons, and your week." style={styles.hubSection} />
+      </>
+      ) : null}
+      {part === 'practise' ? (
+      <>
+      <TimePicker tiles={studyTiles} />
+      <SectionHeader title="Practise and plan" subtitle="Ways to practise beyond the lessons." style={styles.hubSection} />
       {doneNote ? <Text style={styles.doneToday}>Done for today: {doneNote}. {doneToday.size === 1 ? 'It comes' : 'They come'} back tomorrow.</Text> : null}
       {tileGroups.map((group) => (
         <View key={group.label} style={styles.tileGroup}>
@@ -497,7 +537,16 @@ export default function LearnScreen() {
           <TileGrid columns={4} tiles={group.tiles} />
         </View>
       ))}
-      <SectionHeader title="Your progress" subtitle="Your rank, this week and your goals." style={styles.hubSection} />
+      </>
+      ) : null}
+      {part === 'progress' ? (
+      <>
+      <SectionHeader
+        title="Your progress"
+        subtitle="Your rank, this week and your goals."
+        style={styles.partHeading}
+        right={<Button label="See everything" variant="ghost" size="sm" onPress={() => router.push(routes.progress())} />}
+      />
       {/* This week on the left (wider); rank and goals stacked on the right, matching its height. */}
       <View style={styles.progressRow}>
         <View style={styles.progressWide}><LearningWeekCard /></View>
@@ -507,6 +556,8 @@ export default function LearnScreen() {
         </View>
       </View>
       {reviewCalendar}
+      </>
+      ) : null}
     </View>
   );
 
@@ -569,6 +620,7 @@ export default function LearnScreen() {
     const next = viewingOwnClass && actions[0]?.kind !== 'explore-learn' ? actions[0] : undefined;
     const name = displayName?.trim();
     return (
+      <>
       <Screen width="wide">
         <View style={styles.oTop}>
           <PageHeader
@@ -576,7 +628,7 @@ export default function LearnScreen() {
             title={name ? `${greeting}, ${name}` : greeting}
             subtitle={
               viewingOwnClass
-                ? next ? next.title : 'You are up to date. Pick a course to keep going.'
+                ? next ? next.title : 'Pick a course to keep going.'
                 : `You are previewing ${viewing.classId}, Semester ${viewing.semester}. Your own class does not change.`
             }
             right={<StreakWidgetCompact onPress={() => router.push(routes.progress())} />}
@@ -596,10 +648,13 @@ export default function LearnScreen() {
 
         {studyHub}
       </Screen>
+      <ApexAiFab />
+      </>
     );
   }
 
   return (
+    <>
     <Screen width="wide">
       <View style={styles.topRow}>
         <BackLink fallback={'/' as never} style={styles.noMargin} />
@@ -654,6 +709,8 @@ export default function LearnScreen() {
         </Card>
       )}
     </Screen>
+    <ApexAiFab />
+    </>
   );
 }
 
@@ -670,6 +727,7 @@ function createStyles(colors: ThemeColors) {
     toolGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' },
     // A clear pause before each section heading (docs/design-system.md: 24 between sections).
     hubSection: { marginTop: 24, marginBottom: 4 },
+    partHeading: { marginTop: 4, marginBottom: 0 },
     doneToday: { fontSize: 13, color: colors.successText, marginBottom: 6 },
     tileGroup: { gap: 8, marginTop: 10 },
     tileGroupLabel: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: colors.textTertiary },

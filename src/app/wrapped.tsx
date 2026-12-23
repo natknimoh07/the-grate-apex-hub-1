@@ -18,19 +18,13 @@ import { GlitchText } from '@/components/wrapped/glitch-text';
 import { Type } from '@/constants/theme';
 import { computeMetrics, NO_LEGACY } from '@/data/achievements';
 import { useAchievements, useAchievementStore } from '@/data/achievements-store';
-import { syncedValue } from '@/data/account-sync';
 import { getTopic } from '@/data/curriculum';
-import { useChatListPrefs } from '@/data/chat-list-prefs';
-import { useExamDate } from '@/data/exam-plan';
-import { backfillCounts, combinedCounts, type Feature, FEATURES, rankFeatures, spottableUnused, useFeatureUseTotals } from '@/data/feature-use';
-import { focusTotals, loadFocusLog } from '@/data/focus';
+import { type Feature, FEATURES, spottableUnused } from '@/data/feature-use';
+import { useFeatureStanding } from '@/hooks/use-feature-standing';
 import { useLearning } from '@/data/learning/use-learning';
 import { LEAGUE_TIERS } from '@/data/leagues';
 import { useSocial } from '@/data/social';
 import { legacyCourse } from '@/data/legacy-study';
-import { useStampShortcuts } from '@/data/stamp-shortcuts';
-import { useStarredCountIfLoaded } from '@/data/starred-questions';
-import { useSeenStories } from '@/data/story-views';
 import { badgeSummary, biggestDay, climbLine, focusComparison, focusTime, friendsSummary, leaguesClimbed, RATING_MAX, ratingEmail, ratingRequest, ratingWord, SUGGESTION_MAX } from '@/data/wrapped-extra-rules';
 import { ALTER_EGOS, alterEgo, hourName, MONTHS, studyRhythm, WEEKDAYS } from '@/data/wrapped-persona-rules';
 import { guessChoices, type GuessVerdict, guessVerdict, nameChoices, scoreLine, verdictLine } from '@/data/wrapped-game-rules';
@@ -69,28 +63,6 @@ type PageId =
   | 'intro' | 'study' | 'streak' | 'bigDay' | 'clock' | 'months' | 'focus' | 'topics' | 'badges' | 'league'
   | 'friends' | 'mostUsed' | 'alterEgo' | 'notTried' | 'share' | 'rate';
 
-const FLASHCARDS_KEY = 'grateapex_flashcards';
-
-/** Older use that the tally did not see: focus sessions and scheduled flashcards. */
-function useOlderUse() {
-  const [value, setValue] = useState({ focusSessions: 0, focusMinutes: 0, flashcards: 0 });
-  useEffect(() => {
-    let live = true;
-    void (async () => {
-      const log = await loadFocusLog().catch(() => null);
-      const focusSessions = log ? Object.values(log.sessions ?? {}).reduce((sum, n) => sum + (Number(n) || 0), 0) : 0;
-      const focusMinutes = log ? focusTotals(log, Date.now()).total : 0;
-      const local = await AsyncStorage.getItem(FLASHCARDS_KEY).then((raw) => (raw ? (JSON.parse(raw) as Record<string, unknown>) : {})).catch(() => ({}));
-      const remote = (await syncedValue<Record<string, unknown>>('flashcards').catch(() => undefined)) ?? {};
-      const flashcards = new Set([...Object.keys(local), ...Object.keys(remote)]).size;
-      if (live) setValue({ focusSessions, focusMinutes, flashcards });
-    })();
-    return () => { live = false; };
-  }, []);
-  return value;
-}
-
-
 // Fixed colours: the story is always a dark sky (or gold at the end), whatever theme.
 const INK = '#FFFFFF';
 const INK_MUTED = 'rgba(255,255,255,0.74)';
@@ -116,14 +88,8 @@ export default function WrappedScreen() {
   const { user } = useAuth();
   const { progress, attempts, quizzes, now } = useLearning();
   const { legacy, legacyFor } = useAchievementStore();
-  const { totals, since: tallySince } = useFeatureUseTotals();
+  const { ranked, battles, older, tallySince } = useFeatureStanding();
   const social = useSocial();
-  const older = useOlderUse();
-  const starred = useStarredCountIfLoaded();
-  const seenStories = useSeenStories();
-  const chatList = useChatListPrefs();
-  const stumpShortcuts = useStampShortcuts();
-  const examDate = useExamDate();
   const soundOn = useWrappedSoundOn();
   const [index, setIndex] = useState(0);
   const [showAll, setShowAll] = useState(false);
@@ -140,27 +106,6 @@ export default function WrappedScreen() {
 
   const uid = auth.currentUser?.uid ?? null;
   const legacyStats = uid && legacyFor === uid && legacy ? legacy : NO_LEGACY;
-  const battles = useMemo(() => progress.awardedKeys.filter((key) => key.startsWith('quiz:battle-room:')).length, [progress.awardedKeys]);
-
-  const ranked = useMemo(() => {
-    const backfill = backfillCounts({
-      quizzes,
-      awardKeys: progress.awardedKeys,
-      lessonsCompleted: progress.lessonsCompleted,
-      battles,
-      focusSessions: older.focusSessions,
-      flashcards: older.flashcards,
-      signs: {
-        starred,
-        storiesSeen: seenStories.size,
-        chatIds: [...chatList.pinned, ...chatList.archived, ...Object.keys(chatList.muted)],
-        stumpShortcuts: stumpShortcuts.length,
-        examDateSet: Boolean(examDate.date),
-      },
-    });
-    return rankFeatures(combinedCounts(totals, backfill));
-  }, [quizzes, progress.awardedKeys, progress.lessonsCompleted, battles, older, starred, seenStories, chatList, stumpShortcuts, examDate.date, totals]);
-
   const metrics = useMemo(() => computeMetrics(
     {
       answers: attempts,

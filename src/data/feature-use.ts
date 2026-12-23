@@ -120,5 +120,5 @@ export function useFeatureUseTotals() {
       listeners.delete(setValue);
     };
   }, []);
-  return { totals: tallyTotals(value.tally), ready: value.ready, since: value.tally.since ?? null };
+  return { totals: tallyTotals(value.tally), ready: value.ready, tally: value.tally };
 }

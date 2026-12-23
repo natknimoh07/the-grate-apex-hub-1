@@ -9,6 +9,9 @@ export function webStyle(style: Record<string, unknown>): ViewStyle {
 
 export const isWeb = Platform.OS === 'web';
 
+/** A real mouse or trackpad: touch screens send mouse events after a tap too. */
+export const canHover = () => isWeb && typeof window !== 'undefined' && window.matchMedia?.('(hover: hover) and (pointer: fine)').matches === true;
+
 // ── Keyboard vs pointer modality ─────────────────────────────────────
 // Focus rings are shown for keyboard users only (like :focus-visible),
 // so clicking a card with a mouse does not leave a ring behind.

@@ -17,6 +17,7 @@ import { describeAgo } from '@/data/learning/time';
 import { dueConcepts, weakConcepts } from '@/data/learning/memory';
 import { type LearningInputs, topicProgress, type TopicProgress } from '@/data/learning/progress-model';
 import { XP_RULES } from '@/data/learning/xp-rules';
+import type { SubjectId } from '@/data/lesson-types';
 import { routes } from '@/lib/routes';
 
 export type NextActionKind =
@@ -45,7 +46,7 @@ export type NextAction = {
 
 export function getNextActions(
   input: LearningInputs,
-  scope: { topicId?: string; courseId?: string } = {}
+  scope: { topicId?: string; courseId?: string; /** Only these subjects (the learner's class). */ subjects?: readonly SubjectId[] } = {}
 ): NextAction[] {
   const actions: NextAction[] = [];
   const { now } = input;
@@ -54,7 +55,9 @@ export function getNextActions(
     ? [getTopic(scope.topicId)].filter((topic): topic is NonNullable<typeof topic> => Boolean(topic))
     : scope.courseId
       ? getCourseTopics(scope.courseId)
-      : publishedTopics;
+      : scope.subjects
+        ? publishedTopics.filter((topic) => scope.subjects!.includes(topic.subject))
+        : publishedTopics;
   const progressList: TopicProgress[] = topics.map((topic) => topicProgress(topic, input));
   const inScope = (topicId: string) => topics.some((topic) => topic.id === topicId);
 

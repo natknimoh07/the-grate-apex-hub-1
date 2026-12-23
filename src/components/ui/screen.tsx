@@ -1,5 +1,7 @@
 import { forwardRef, type ReactNode } from 'react';
 import {
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
   ScrollView,
   type StyleProp,
   StyleSheet,
@@ -8,6 +10,7 @@ import {
 } from 'react-native';
 import { Text } from '@/components/ui/text';
 
+import { FloatingBack, FloatingBackProvider, useFloatingBack } from '@/components/floating-back';
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { useTabBarScroll } from '@/components/tab-bar-visibility';
 import {
@@ -47,9 +50,17 @@ export const Screen = forwardRef<
   // The room the page really has (less the Ask AI panel while it is docked open).
   const windowWidth = useLayoutWidth();
   const tabBarScroll = useTabBarScroll();
+  // The page's Back button, back in the corner when the learner scrolls up (components/floating-back.tsx).
+  const back = useFloatingBack();
+  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    tabBarScroll.onScroll(event);
+    back.onScroll(event);
+  };
   return (
+    <FloatingBackProvider value={back.setTarget}>
     <ScrollView
       {...tabBarScroll}
+      onScroll={onScroll}
       ref={ref}
       style={[styles.scroll, background ? { backgroundColor: background } : null]}
       contentContainerStyle={[
@@ -65,6 +76,8 @@ export const Screen = forwardRef<
       {children}
       <View style={styles.bottomSpace} />
     </ScrollView>
+    <FloatingBack target={back.target} visible={back.visible} />
+    </FloatingBackProvider>
   );
 });
 
