@@ -150,7 +150,7 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     body: { gap: 10, minHeight: 360 },
     inputRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingLeft: 14, paddingRight: 6, borderRadius: ORadius.control, borderWidth: 1.5, borderColor: colors.primary, backgroundColor: colors.surface },
-    input: { flex: 1, minWidth: 0, minHeight: 44, fontSize: 16, color: colors.text, ...webStyle({ outlineStyle: 'none' }) },
+    input: { flex: 1, minWidth: 0, minHeight: 44, fontSize: 16, color: colors.text, ...(webStyle({ outlineStyle: 'none' }) as object) },
     clear: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center', borderRadius: ORadius.control },
     heading: { fontSize: 13, fontWeight: '600', color: colors.textSecondary, marginTop: 4 },
     row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 54, paddingVertical: 8, paddingHorizontal: 10, borderRadius: ORadius.control },
