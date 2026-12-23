@@ -83,6 +83,7 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('67f6ba', 'A cell that has differentiated stays in the G0 phase of the cell cycle.'),
   ],
   'medgen-04': [
+    fact('erdw33', 'Neurofibromatosis is autosomal dominant with full penetrance but variable expression, and prenatal diagnosis is possible.'),
     fact('dl58b3', 'When the black and white Andalusian fowls are crossed, all F1 are blue (incomplete dominance), and the F2 gives black, blue and white in the ratio 1:2:1.'),
     fact('18bojkv', 'A plant with the genotype XxYy (a dihybrid) gives an F2 ratio of 9:3:3:1.'),
     fact('4dfe23 f5q42t', 'Atavism is the sudden appearance of an ancestral character. A phenocopy looks like a genetic trait but is caused by the environment, so its genotype is normal, not the same as the true trait.'),
@@ -118,6 +119,10 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('1xj0zlx', 'Aagenaes syndrome is autosomal recessive.'),
   ],
   'medgen-05': [
+    fact('16veoir', 'Red-green colour blindness shows criss-cross inheritance: an affected father passes the X-linked allele to his daughter, a carrier, and she passes it to her son. Blood groups and sickle cell anaemia are autosomal, and hypertrichosis of the ear is Y-linked.'),
+    fact('r4t3e6', 'Dosage compensation (X inactivation) does not apply to the X-linked genes near the pairing segment at the end of the short arm, such as the steroid sulfatase and Xg blood group genes.'),
+    fact('cjnav', 'Trisomy 21 patients have the longest survival of the common trisomies: many reach 60 years, while most babies with trisomy 13 or 18 die within a year.'),
+    fact('5r1k7z', 'Most sex-linked characters, such as colour blindness, are not lethal. Intelligence is influenced by genes and by the environment. Tyrosinosis has harmful effects. A symmetric karyotype is thought primitive and an asymmetric karyotype advanced.'),
     fact('6a0910 78480b 19dyiua a8359e', 'X-linked recessive traits (haemophilia A, red-green colour blindness and Hunter syndrome) pass from an affected grandfather through an unaffected carrier daughter to a grandson. This is called criss-cross inheritance.'),
     fact('9518e6 7cc5ce', 'An affected father with a normal homozygous mother passes his X-linked allele to all his daughters and to none of his sons. Males are hemizygous for X-linked genes, so consanguinity has no genotypic effect on them: they get their X from their mothers.'),
     fact('fdd6d0', 'A vermilion-eyed (X-linked recessive) female crossed with a wild-type male has sons that receive her X chromosome, so 100 percent of the F1 males have vermilion eyes.'),
@@ -175,6 +180,7 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('fbdd6e 1j4tvit', 'The ABO blood group has four phenotypes (A, B, AB and O) from the alleles IA, IB and i. The anti-A and anti-B antibodies of people in groups A and B are mainly IgM, which cannot cross the placenta.'),
   ],
   'medgen-06': [
+    fact('xm23dy', 'Morgan reported the white-eyed mutation in Drosophila (1910). Muller showed that X-rays cause mutations.'),
     fact('1ca7ybu', 'Glucose-6-phosphate dehydrogenase (G6PD) deficiency is an inborn error of metabolism. The gene is on the X chromosome (not an autosome), so it is more common in men, and many people with the deficiency are healthy until a trigger such as certain drugs or fava beans.'),
     fact('49etd4 pofddj j5fo0r', 'A plasmid is a small extrachromosomal DNA, not part of the bacterial genome. Restriction endonucleases work on eukaryotic DNA as well. In the lac operon, lacZ and lacY are needed to use lactose.'),
     fact('81482f 631713 9194d1 722c46 88cccc 570ef3 e55e28 059ed4 47c0de 22c95c 95c584 680a56 1da6d9', 'Heating breaks the hydrogen bonds between the bases in the centre of the double helix, but not the covalent bonds along each strand, so the DNA denatures into two single strands. DNA and RNA both have nucleotides of a phosphate, a sugar and a nitrogen base. Adenine and guanine are double-ringed purines, and cytosine pairs with guanine by complementary base pairing. Chargaff found that purines and pyrimidines, A and T, and G and C are in about equal amounts. Replication is semiconservative: each new molecule has one parental and one new strand, with each strand serving as a template, as the Meselson and Stahl experiment with heavy nitrogen showed.'),
@@ -202,6 +208,8 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('1dn0p0v d3df57 yq24kr o3988b ewx32s 9e828f 376cd6', 'Repair of thymine dimers needs a double-stranded DNA with a second strand as template, so a single-stranded DNA cannot do it. Viruses have a protein capsid and viroids do not. DNA has no sulphur. Transformation is transfer of DNA from one bacterial strain to another, and a deletion removes genes from the genome. A genome with more than the diploid number is polyploid. If the RNA of tobacco mosaic virus is put in a coat of a DNA virus, the progeny are tobacco mosaic virus.'),
   ],
   'medgen-08': [
+    fact('1b3cj5j', 'The variability of a statistic, such as a sample mean, from one sample to another is measured by its standard error. The standard deviation measures the spread of the single observations.'),
+    fact('1v7s2by 19e2m6n', 'The chi-square test was developed by Karl Pearson (1900). It is the most widely used non-parametric test, not a parametric one, because it compares counts.'),
     fact('36751d 336446 b86040 4fc9b8', 'Gene expression in eukaryotes may depend on the position of the gene on the chromosome, the environment and the stage of development. DNA methylation (with histone acetylation) controls transcription, and methylation can silence part or all of a chromosome. Genomic imprinting means the expression of an allele depends on the sex of the parent it came from.'),
     fact('9fe9b6', 'Methylation of DNA may switch off part or all of a chromosome, a control mechanism in eukaryotic cells.'),
     fact('73bf34', 'William Gosset ("Student") published his t-test work in 1908 in Biometrika.'),
@@ -217,6 +225,7 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('1m88uuj', 'The production of lymphocytes in thymic grafts is proportional to the amount of thymic epithelial tissue in the graft.'),
   ],
   'medgen-cancer': [
+    fact('1fi9c8i', 'In hereditary retinoblastoma there may be a deletion in the long arm of chromosome 13 (13q14), where the RB1 tumour-suppressor gene lies.'),
     fact('2c5dc7 a4fcfc 96d32b', 'Tumours can be induced by viruses or carcinogens or occur spontaneously. Cancer develops through multiple mutations in proto-oncogenes, tumour suppressor genes and DNA repair genes, and cancer cells lack gap junctions.'),
     fact('fe6867 d31f50', 'Ewing sarcoma comes from a translocation between chromosomes 11 and 22. Chronic myeloid leukaemia has two abnormal chromosomes, the shortened chromosome 22 (Philadelphia chromosome) and an abnormal 9q+.'),
     fact('08fbb4 e9c218 c53ca5 ee846f', 'Cancer cells arise when genes that control mitosis are changed. Taxol disrupts the mitotic spindle fibres. Mutation of the p53 gene occurs in about 50 percent of all cancers and ras proteins help control the mammalian cell cycle.'),
@@ -276,6 +285,7 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('bd2c0a 7d6218 3dfaef bee1e6 9b26d0', 'Mendel work disproved blending inheritance. The hybrid of two inbred lines that is better than both parents shows heterosis (hybrid vigour). An environmental imitation of a genetic trait is a phenocopy (thalidomide limb defects imitate Roberts syndrome). Nilsson-Ehle proposed the multiple-factor hypothesis for continuous variation, and Reginald Punnett devised the Punnett square.'),
   ],
   'medgen-probability': [
+    fact('71950b', 'The chi-square test compares the observed numbers of each phenotype with the numbers expected from a Mendelian ratio. A t-test compares two means and ANOVA compares several.'),
     fact('31b765 b992ab', 'The chi-square test shows whether observed ratios fit Mendelian expectations, and the sum rule is used for one of several mutually exclusive outcomes (AA or Aa).'),
     fact('53gig', 'The chi-square test of independence is used to test whether two variables are related.'),
     fact('10u7apm u2siej 1i5z27t 1d34mxo 15e507s 1474lsk 1o1flve cus3dk 105i80a 7c0025', 'The chi-square test was developed by Karl Pearson. It needs large numbers of observations, it can be used with discrete distributions such as the Poisson and the binomial, and it is the most used nonparametric test. A value of zero means observed and expected frequencies agree exactly, and a large value means they differ somewhere. Probability of 0.05 or less is taken as a significant difference, and the table values of 0.001, 0.01 and 0.05 are all used in goodness of fit. Any test that uses the chi-square distribution may be called a chi-square test (the Wald test is one).'),
@@ -288,5 +298,8 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
   'medgen-rdna': [
     fact('33aac7', 'Phytohaemagglutinin is added to tissue culture of lymphocytes because it stimulates cell division.'),
     fact('22loca lv7sjb ud50dm', 'Recombinant DNA is also called chimeric DNA. Restriction fragment length polymorphisms (RFLPs) are inherited as simple Mendelian codominant markers. In phage lambda the int gene product enables the crossover between the phage and the host chromosome.'),
+  ],
+  'medgen-07': [
+    fact('1rsm3k2', 'The lambda Cro protein acts only as a repressor. The lambda repressor (cI) and CAP can also act as activators.'),
   ],
 };

@@ -12,6 +12,7 @@ export const HB1_COMPAPP_FACTS: PastFactsByLesson = {
     fact('3kc5bl arvjyk 2g1st9', 'Ctrl + # applies the default date format and Ctrl + @ the default time format; Ctrl + ; enters the current date in a cell.'),
   ],
   'compapp-02': [
+    fact('18ei6wq', 'Excel stores a date as a serial number that counts days: 1 is 1 January 1900. Serial number 777 is 16 February 1902 when counted by the calendar (365 days in 1900, 365 in 1901, and 47 more). Excel itself shows 15 February, because it wrongly counts a 29 February 1900.'),
     fact('11j8iu1', 'A formula can be introduced with an equals sign, plus or minus (Excel adds the equals sign); an asterisk or a hash cannot begin a formula.'),
     fact('18brueq', 'A circular reference is a formula that refers back to the cell it is entered in, for example a formula in cell VII23 that contains VII23.'),
     fact('6r5qf7', 'A defined name must start with a letter or an underscore and cannot contain spaces; its maximum length is 255 characters, not 355.'),

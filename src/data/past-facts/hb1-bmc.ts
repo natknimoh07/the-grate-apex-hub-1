@@ -39,6 +39,8 @@ export const HB1_BMC_FACTS: PastFactsByLesson = {
     fact('h2ri5p', 'Aldehydes are oxidised easily to carboxylic acids, even by mild oxidising agents.'),
   ],
   'bmc-ketones': [
+    fact('qlexl1', 'C4H8O can be two aldehydes (butanal and 2-methylpropanal) or one ketone (butanone), so three aldehydes and ketones share this molecular formula.'),
+    fact('zq4v4i', 'A ketone and an ether can never be at the end of a carbon chain, because the C=O of a ketone and the oxygen of an ether need a carbon on each side. An aldehyde is always at the end, and a primary alcohol has its -OH there.'),
     fact('csoxxa', 'Methylcyclohexanone has three constitutional isomers, because the methyl group can be at carbon 2, 3 or 4 of the ring counted from the carbonyl carbon.'),
     fact('1v3k8py', 'A ketone has one carbonyl group inside the carbon chain, so a compound such as 3-methylpentanone has one ketone functional group.'),
     fact('106eauw', 'A saturated noncyclic 5-carbon ketone has three constitutional isomers: 2-pentanone, 3-pentanone and 3-methyl-2-butanone.'),
@@ -55,6 +57,8 @@ export const HB1_BMC_FACTS: PastFactsByLesson = {
     fact('1je59wp', 'Glyceric acid (2,3-dihydroxypropanoic acid) and pyruvic acid (2-oxopropanoic acid) are both three-carbon acids with a second oxygen-containing group, a hydroxyl in glyceric acid and a ketone in pyruvic acid.'),
   ],
   'bmc-acid-derivatives': [
+    fact('abp10g', 'A saturated ester with four carbons, C4H8O2, has four constitutional isomers: methyl propanoate, ethyl ethanoate, propyl methanoate and isopropyl methanoate. To count them, share the carbons between the acid part and the alcohol part.'),
+    fact('n6r0g5', 'Three carboxylic acids and esters have the molecular formula C3H6O2: propanoic acid, methyl ethanoate and ethyl methanoate.'),
     fact('1gl32hh', 'An ester stands to a carboxylic acid as an ether stands to an alcohol: the hydrogen of the O-H group is replaced by an alkyl or aryl group.'),
     fact('3gayj9', 'Esters have common and IUPAC names: ethyl acetate is ethyl ethanoate, and methyl formate is methyl methanoate. An ester name is two words, the alkyl group first and the acid part (ending -oate) second.'),
     fact('7lbiny 1tebspx', 'Esters have lower boiling points than the carboxylic acids they come from because they cannot form hydrogen-bonded dimers, and many have pleasant, fruity odours. Benzoic acid is homocyclic (an all-carbon ring), and citric acid is a tricarboxylic acid with a hydroxyl group, not a keto acid. An ester and an acid can be constitutional isomers, for example methyl acetate and propanoic acid.'),
