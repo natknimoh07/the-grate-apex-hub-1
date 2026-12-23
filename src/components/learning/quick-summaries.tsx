@@ -1,43 +1,91 @@
+// LAMLA mode: last-minute revision, for one lesson or a whole topic (data/learning/lamla.ts). Each
+// line hides its answer until tapped; sections asked most in past questions come first; then the
+// common confusions and five past questions.
+import { router } from 'expo-router';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/components/ui/text';
-import { Card } from '@/components/ui/interactive';
+
+import { TopicGlyph } from '@/components/learning/glyphs';
+import { LessonTable } from '@/components/learning/legacy-blocks';
 import { MarkedText } from '@/components/learning/marked-text';
-import type { Lesson, Topic } from '@/data/lesson-types';
-import { Type, type ThemeColors } from '@/constants/theme';
-import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { BackLink, Breadcrumbs } from '@/components/learning/nav-bits';
+import { QuestionRound } from '@/components/learning/question-round';
 import { Button } from '@/components/ui/button';
+import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { Screen } from '@/components/ui/screen';
-import { BackLink, Breadcrumbs } from '@/components/learning/nav-bits';
-import { TopicGlyph } from '@/components/learning/glyphs';
-import { ErrorScreen } from '@/components/ui/state-views';
-import { router } from 'expo-router';
+import { Text } from '@/components/ui/text';
+import { Type, type ThemeColors } from '@/constants/theme';
+import { getLessonPastQuestions } from '@/data/curriculum';
+import { buildLamla } from '@/data/learning/lamla';
+import { questionText } from '@/data/learning/section-match';
+import type { Lesson, Topic } from '@/data/lesson-types';
+import { pastCourseForSubject } from '@/data/past-question-topics';
+import { usePastQuestions } from '@/data/past-questions';
+import { useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 
-/** Concise revision view using the key points already authored for each lesson. */
-export function LessonQuickSummary({ lesson }: { lesson: Lesson }) {
+const escapeText = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+/** One lesson in LAMLA mode. `round`: end with five past questions. */
+export function LamlaLesson({ lesson, round = true }: { lesson: Lesson; round?: boolean }) {
   const styles = useThemedStyles(createStyles);
-  const sections = lesson.chunks.filter((chunk) => chunk.keyPoints?.length);
+  const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
+  const [showAll, setShowAll] = useState(false);
+  // The past questions about this lesson (once their course has loaded) decide the order.
+  const lamla = buildLamla(lesson, getLessonPastQuestions(lesson.id).map(questionText));
 
   return (
     <View style={styles.container}>
       <Card tone="primary" style={styles.intro}>
-        <Text style={styles.kicker}>QUICK REVIEW</Text>
-        <Text style={styles.introText}>{lesson.description}</Text>
+        <Text style={styles.kicker}>LAMLA MODE · ABOUT {lamla.minutes} MINUTES</Text>
+        <Text style={styles.introText}>Say each missing part out loud, then tap the line to check.</Text>
+        <Button label={showAll ? 'Cover the answers' : 'Show all answers'} variant="secondary" size="sm" onPress={() => { setShowAll(!showAll); setOpen(new Set()); }} />
       </Card>
 
-      {lesson.highYield?.length ? (
-        <PointGroup title="High-yield points" points={lesson.highYield} featured />
-      ) : null}
-      {lesson.summary?.length ? <PointGroup title="Key points to remember" points={lesson.summary} /> : null}
-
-      {sections.map((section, index) => (
-        <PointGroup key={`${section.title}-${index}`} title={section.title} points={section.keyPoints ?? []} />
+      {lamla.sections.map((section) => (
+        <Card key={section.index} style={styles.group}>
+          <Text style={styles.groupTitle} accessibilityRole="header">{section.title}</Text>
+          {section.asked > 0 ? <Pill label={`${section.asked} past question${section.asked === 1 ? '' : 's'}`} tone="primary" /> : null}
+          {section.points.map((point, i) => {
+            const key = `${section.index}:${i}`;
+            const shown = showAll || open.has(key);
+            return (
+              <Interactive
+                key={key}
+                onPress={() => setOpen((current) => new Set(current).add(key))}
+                accessibilityRole="button"
+                accessibilityLabel={shown ? point.front : `${point.front}. Shows the answer.`}
+                style={[styles.point, shown && styles.pointShown]}
+              >
+                {shown ? (
+                  <>
+                    <MarkedText text={point.full} style={styles.pointText} />
+                    {point.why ? <Text style={styles.why}>Why: {point.why}</Text> : null}
+                  </>
+                ) : (
+                  <Text style={styles.pointText}>{point.front}</Text>
+                )}
+              </Interactive>
+            );
+          })}
+          {section.table ? <LessonTable head={section.table.columns.map(escapeText)} rows={section.table.rows.map((row) => ({ c: row.map(escapeText) }))} /> : null}
+        </Card>
       ))}
 
-      {!lesson.highYield?.length && !lesson.summary?.length && sections.length === 0 ? (
-        <PointGroup title="Lesson overview" points={lesson.objectives?.length ? lesson.objectives : [lesson.description]} />
+      {lamla.confusions.length ? (
+        <Card style={styles.group}>
+          <Text style={styles.groupTitle}>Don’t confuse these</Text>
+          {lamla.confusions.map((item, i) => (
+            <View key={i} style={styles.confusion}>
+              <Text style={styles.wrong}>✗ {item.confusion}</Text>
+              <Text style={styles.pointText}>✓ {item.clarification}</Text>
+            </View>
+          ))}
+        </Card>
       ) : null}
+
+      {round ? <QuestionRound lessonIds={[lesson.id]} /> : null}
     </View>
   );
 }
@@ -50,104 +98,84 @@ export function TopicSummaryLink({ topic }: { topic: Topic }) {
       <View style={styles.topicHeader}>
         <View style={styles.flex}>
           <Text style={styles.kicker}>SHORT ON TIME?</Text>
-          <Text style={styles.topicTitle}>High-yield topic summary</Text>
+          <Text style={styles.topicTitle}>LAMLA mode</Text>
         </View>
         <Pill label={`${topic.lessons.length} lessons`} />
       </View>
-      <Text style={styles.topicDescription}>Review the exam-focused ideas across the topic without scrolling past them to reach your lessons.</Text>
-      <Button label="View high-yield summary" trailing="chevronRight" onPress={() => router.push(routes.topicSummary(topic.id))} />
+      <Text style={styles.topicDescription}>Last-minute revision of the whole topic: cover the answers, test yourself, then five past questions.</Text>
+      <Button label="Open LAMLA mode" trailing="chevronRight" onPress={() => router.push(routes.topicSummary(topic.id))} />
     </Card>
   );
 }
 
-/** Dedicated, readable topic review grouped by lesson. */
+/** A whole topic in LAMLA mode: a lesson opens when tapped, then five past questions from the topic. */
 export function TopicSummaryPage({ topic }: { topic: Topic }) {
   const styles = useThemedStyles(createStyles);
-  const colors = useTheme();
+  const [openLesson, setOpenLesson] = useState<string | null>(null);
+  usePastQuestions([pastCourseForSubject(topic.subject)]);
   return (
     <Screen width="content">
       <BackLink fallback={routes.topic(topic.id)} />
-      <Breadcrumbs items={[{ label: 'Study', href: routes.learn() }, { label: topic.title, href: routes.topic(topic.id) }, { label: 'High-yield summary' }]} style={styles.crumbs} />
+      <Breadcrumbs items={[{ label: 'Study', href: routes.learn() }, { label: topic.title, href: routes.topic(topic.id) }, { label: 'LAMLA mode' }]} style={styles.crumbs} />
 
       <Card tone="primary" style={styles.hero}>
         <View style={styles.heroTop}>
           <TopicGlyph title={topic.title} subject={topic.subject} size={48} />
           <View style={styles.flex}>
-            <Text style={styles.kicker}>QUICK TOPIC REVIEW</Text>
+            <Text style={styles.kicker}>LAMLA MODE</Text>
             <Text style={styles.heroTitle} accessibilityRole="header">{topic.title}</Text>
           </View>
         </View>
-        <Text style={styles.heroDescription}>A concise review of the high-yield ideas from this topic, organized in lesson order. Use it to refresh the big ideas, then open the full lessons for detailed explanations and practice.</Text>
+        <Text style={styles.heroDescription}>Last-minute revision. Open a lesson, say each hidden answer, then check it. Finish with five past questions at the bottom.</Text>
         <Pill label={`${topic.lessons.length} lessons`} />
       </Card>
 
       <View style={styles.topicLessons}>
         {topic.lessons.map((lesson, index) => {
-          // The lesson summary is the fuller exam review. High-yield bullets are
-          // a shorter subset, so use them only when no authored summary exists.
-          const points = lesson.summary?.length
-            ? lesson.summary
-            : lesson.highYield?.length
-              ? lesson.highYield
-              : lesson.chunks.flatMap((chunk) => chunk.keyPoints ?? []);
+          const open = openLesson === lesson.id;
+          const asked = getLessonPastQuestions(lesson.id).length;
           return (
-            <Card key={lesson.id} style={styles.topicLesson}>
-              <View style={styles.lessonHeading}>
-                <View style={[styles.lessonNumber, { backgroundColor: colors.primarySubtle }]}>
-                  <Text style={styles.lessonNumberText}>{index + 1}</Text>
-                </View>
-                <Text style={styles.lessonTitle} accessibilityRole="header">{lesson.title}</Text>
-              </View>
-              <View style={styles.lessonPoints}>
-                {points.length ? points.map((point, pointIndex) => (
-                  <View key={`${lesson.id}-${pointIndex}`} style={styles.pointRow}>
-                    <View style={[styles.dot, { backgroundColor: colors.primaryText }]} />
-                    <View style={styles.flex}><MarkedText text={point} style={styles.point} /></View>
+            <View key={lesson.id} style={styles.topicLessons}>
+              <Card style={styles.topicLesson}>
+                <Interactive onPress={() => setOpenLesson(open ? null : lesson.id)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.lessonHeading}>
+                  <View style={styles.lessonNumber}>
+                    <Text style={styles.lessonNumberText}>{index + 1}</Text>
                   </View>
-                )) : <Text style={styles.fallback}>{lesson.description}</Text>}
-              </View>
-            </Card>
+                  <View style={styles.flex}>
+                    <Text style={styles.lessonTitle}>{lesson.title}</Text>
+                    {asked > 0 ? <Text style={styles.topicDescription}>{asked} past questions</Text> : null}
+                  </View>
+                  <Text style={styles.kicker}>{open ? 'CLOSE' : 'OPEN'}</Text>
+                </Interactive>
+              </Card>
+              {open ? <LamlaLesson lesson={lesson} round={false} /> : null}
+            </View>
           );
         })}
       </View>
 
-      <Card style={styles.endCard}>
-        <Text style={styles.endTitle}>Want the full explanations?</Text>
-        <Text style={styles.topicDescription}>The topic lessons include section-by-section reading, interactive learning and questions.</Text>
+      <QuestionRound lessonIds={topic.lessons.map((lesson) => lesson.id)} />
+      <View style={styles.endCard}>
         <Button label="Back to all lessons" variant="secondary" onPress={() => router.replace(routes.topic(topic.id))} />
-      </Card>
+      </View>
     </Screen>
-  );
-}
-
-function PointGroup({ title, points, featured = false }: { title: string; points: string[]; featured?: boolean }) {
-  const styles = useThemedStyles(createStyles);
-  const colors = useTheme();
-  return (
-    <Card style={styles.group}>
-      <Text style={[styles.groupTitle, featured && styles.featuredTitle]}>{title}</Text>
-      {points.map((point, index) => (
-        <View key={`${title}-${index}`} style={styles.pointRow}>
-          <View style={[styles.dot, { backgroundColor: featured ? colors.accentText : colors.primaryText }]} />
-          <View style={styles.flex}><MarkedText text={point} style={styles.point} /></View>
-        </View>
-      ))}
-    </Card>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     container: { gap: 12 },
-    intro: { gap: 5 },
+    intro: { gap: 8, alignItems: 'flex-start' },
     kicker: { ...Type.overline, color: colors.primaryText },
     introText: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },
-    group: { gap: 10 },
+    group: { gap: 8 },
     groupTitle: { ...Type.title3, color: colors.text },
-    featuredTitle: { color: colors.accentText },
-    pointRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 9 },
-    dot: { width: 6, height: 6, borderRadius: 3, marginTop: 8 },
-    point: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },
+    point: { borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 12, gap: 6 },
+    pointShown: { backgroundColor: colors.surfaceMuted },
+    pointText: { fontSize: 15, lineHeight: 22, color: colors.text, marginBottom: 0 },
+    why: { fontSize: 13.5, lineHeight: 20, color: colors.textSecondary },
+    confusion: { gap: 3, paddingVertical: 4 },
+    wrong: { fontSize: 14, lineHeight: 20, color: colors.error, fontWeight: '600' },
     topicCard: { gap: 12, marginBottom: 20 },
     topicHeader: { flexDirection: 'row', alignItems: 'center', gap: 10 },
     flex: { flex: 1, minWidth: 0 },
@@ -158,15 +186,12 @@ function createStyles(colors: ThemeColors) {
     heroTop: { flexDirection: 'row', alignItems: 'center', gap: 12 },
     heroTitle: { ...Type.title1, color: colors.text, marginTop: 2 },
     heroDescription: { fontSize: 15, lineHeight: 24, color: colors.textSecondary },
-    topicLessons: { gap: 14 },
-    topicLesson: { gap: 14, padding: 18 },
+    topicLessons: { gap: 12, marginBottom: 2 },
+    topicLesson: { padding: 14 },
     lessonHeading: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-    lessonNumber: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+    lessonNumber: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle },
     lessonNumberText: { fontSize: 14, fontWeight: '800', color: colors.primaryText },
-    lessonTitle: { flex: 1, fontSize: 17, lineHeight: 23, fontWeight: '800', color: colors.text },
-    lessonPoints: { gap: 12 },
-    endCard: { gap: 12, marginTop: 18, marginBottom: 18, padding: 18 },
-    endTitle: { ...Type.title3, color: colors.text },
-    fallback: { fontSize: 13, lineHeight: 19, color: colors.textSecondary },
+    lessonTitle: { fontSize: 16, lineHeight: 22, fontWeight: '800', color: colors.text },
+    endCard: { marginTop: 14, marginBottom: 18, alignItems: 'flex-start' },
   });
 }

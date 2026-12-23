@@ -302,6 +302,11 @@ Details and rules: `docs/study-boosts.md`; pure rules checked by `tests/learning
 * HB2 lesson pages recommend the step-by-step version first ("New to this? Start here"); the reading is the notes to revise from.
 * **Lesson order follows the lecture decks** (`tests/lesson-order.test.mjs` for numbered decks). Reorder by changing the `lessons` array only; lesson ids never change, so progress is kept.
 
+## Learn by answering in parts, and LAMLA mode (owner, 2026-12-23)
+
+* **Learn by answering** covers the whole reading (before, the hand-written steps covered about a third). `src/data/learning/guided-parts.ts` (pure; `src/data/guided-lesson.ts` builds it from the curriculum) turns every HB2 lesson into one part per reading section: guess first, the section's facts on small cards (paragraphs, key points, lists, table, terms, pictures, past-paper statements, confusions; the textbook explanation behind "Explain it fully"), questions after the card that teaches them, then a recall. Questions are the lesson's checkpoints (all kept) plus its quiz bank; recalls are the hand-written ones or "what are the main points about …" from the section. Nothing new is written, so **new lessons get parts automatically**: give each section its own quiz questions (a section with none joins the part before it). The finish screen lists skipped parts, the sections to read again, and five past questions (`components/learning/question-round.tsx`). Sessions keep passed positions (`done`); raise `GUIDED_VERSION` when the way parts are built changes. `tests/guided-lessons.test.mjs`.
+* **LAMLA mode** (the old lesson and topic summaries; route `layer=summary` and `/learn/topic-summary` kept): `src/data/learning/lamla.ts` + `components/learning/quick-summaries.tsx`. Per section: the lines that matter with the answer covered, a "why" line from the section's own explanation, past-question count (most examined first), table; then confusions and five past questions. `tests/lamla.test.mjs`. HB1 lessons have neither view yet.
+
 ## Laptop scrolling (2026-10-24)
 
 `src/lib/web-scrolling.ts` (web only, started in `_layout.tsx`): page content ignores the mouse while scrolling (hover redraws caused 200–790 ms freezes), keyboard keys scroll the page without clicking first, and wide windows show a thin scrollbar (`Screen` passes `showsVerticalScrollIndicator` on desktop).

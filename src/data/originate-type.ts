@@ -33,7 +33,7 @@ export function isLabelStyle(style: { fontSize?: number; letterSpacing?: number 
 // Words that stay in capitals inside a sentence-case label.
 const KEEP = new Set([
   'XP', 'AI', 'HB', 'MCQ', 'MCQS', 'SBA', 'SBAS', 'CNS', 'ECG', 'DNA', 'RNA', 'ATP', 'NADPH', 'NADH', 'FAD', 'COA', 'OK', 'ID', 'QOTD',
-  'GA', 'UK', 'US', 'PDF', 'FAQ', 'I', 'II', 'III', 'IV', 'V', 'VI',
+  'GA', 'UK', 'US', 'PDF', 'FAQ', 'LAMLA', 'I', 'II', 'III', 'IV', 'V', 'VI',
 ]);
 
 /** "SPACED REVIEW · FATTY ACID BIOSYNTHESIS" → "Spaced review · Fatty acid biosynthesis". Text with lowercase letters is returned unchanged. */

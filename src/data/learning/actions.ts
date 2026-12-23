@@ -41,6 +41,7 @@ import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@
 import { type QuestionAttempt, recordQuestionAttempts } from '@/data/question-history';
 import { type AttemptKind, type CustomQuizSettings, type QuizAttempt, recordQuizAttempt, syncQuizAttemptToCloud } from '@/data/quiz-history';
 import type { RecallPrompt } from '@/data/lesson-types';
+import { guidedFor, guidedVersion } from '@/data/guided-lesson';
 import { markQuest } from '@/data/daily-quest';
 
 export function attemptFor(
@@ -112,11 +113,12 @@ export async function beginLesson(lessonId: string, options: { restart?: boolean
   const found = findLesson(lessonId);
   if (!found) return null;
   const existing = getLessonSession(lessonId);
-  const steps = found.lesson.interactive?.length ?? 0;
-  const stale = existing && existing.contentVersion !== found.topic.contentVersion;
+  const steps = guidedFor(lessonId)?.steps.length ?? 0;
+  const version = guidedVersion(found.topic.contentVersion);
+  const stale = existing && existing.contentVersion !== version;
   if (existing && !options.restart && !stale && existing.phase !== 'complete') return existing;
 
-  const session = newLessonSession(lessonId, steps, found.topic.contentVersion);
+  const session = newLessonSession(lessonId, steps, version);
   saveLessonSession(session);
   void logLearningEvent('LESSON_STARTED', {
     topicId: found.topic.id,

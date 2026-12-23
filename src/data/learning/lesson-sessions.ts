@@ -28,6 +28,7 @@ export type LessonSession = {
   phase: LessonPhase;
   queue: QueueEntry[];
   position: number; // index into queue
+  done?: number[]; // queue positions passed (parts can be taken in any order)
   firstTryCorrect: number;
   checkpoints: number; // first-try checkpoints answered
   missed: string[]; // concept names missed in the interactive layer

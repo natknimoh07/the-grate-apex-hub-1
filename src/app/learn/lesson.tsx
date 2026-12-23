@@ -16,7 +16,7 @@ import { MemoryStateBadge } from '@/components/learning/memory-ui';
 import { Breadcrumbs } from '@/components/learning/nav-bits';
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
 import { ReadingLayer } from '@/components/learning/reading-layer';
-import { LessonQuickSummary } from '@/components/learning/quick-summaries';
+import { LamlaLesson } from '@/components/learning/quick-summaries';
 import { Button } from '@/components/ui/button';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
@@ -42,6 +42,8 @@ import { useLearning } from '@/data/learning/use-learning';
 import { lessonCompletionXp } from '@/data/learning/xp-rules';
 import { getSubjectInfo } from '@/data/subjects';
 import { useThemedStyles } from '@/hooks/use-theme';
+import { guidedFor, guidedVersion } from '@/data/guided-lesson';
+import { guidedMinutes } from '@/data/learning/guided-parts';
 import { useAuth } from '@/hooks/use-auth';
 import { param, routes } from '@/lib/routes';
 
@@ -100,7 +102,11 @@ function LessonPlayer({
   const lesson = found?.lesson;
   const hasInteractive = (lesson?.interactive?.length ?? 0) > 0;
   const completed = lesson ? progress.completedLessons.includes(lesson.id) : false;
-  const session = lesson ? sessions[lesson.id] : undefined;  const firstOffering = found ? firstClassOffering(found.topic.subject) : null;
+  // "Learn by answering" in parts, one per reading section; a session saved for other steps is not used.
+  const guided = lesson && hasInteractive ? guidedFor(lesson.id) : null;
+  const saved = lesson ? sessions[lesson.id] : undefined;
+  const session = saved && found && saved.contentVersion === guidedVersion(found.topic.contentVersion) ? saved : undefined;
+  const firstOffering = found ? firstClassOffering(found.topic.subject) : null;
   const requiredLevel = ownSelection && firstOffering && isClassAhead(firstOffering, ownSelection) && !trial.active
     ? firstIncompleteClassBefore(firstOffering, ownSelection, progress.lessonCompletedAt)
     : null;
@@ -193,7 +199,8 @@ function LessonPlayer({
         description={lesson.description}
         source={lessonLectureLabel(lesson)}
         lessonId={lesson.id}
-        steps={lesson.interactive?.length ?? 0}
+        parts={guided?.parts.length ?? 0}
+        minutes={guidedMinutes(guided?.steps ?? [])}
         sections={lesson.chunks.length}
         completed={completed}
         back={routes.topic(topic.id)}
@@ -272,17 +279,17 @@ function LessonPlayer({
         {(['learn', 'read', 'summary'] as View3[]).map((layer, i) => {
           const disabled = layer === 'learn' && !hasInteractive;
           const active = view === layer && !ai;
-          const label = layer === 'learn' ? 'Learn interactively' : layer === 'read' ? 'Read & revise' : 'Lesson summary';
+          const label = layer === 'learn' ? 'Learn interactively' : layer === 'read' ? 'Read & revise' : 'LAMLA mode';
           const detail =
             layer === 'learn'
               ? hasInteractive
                 ? session && !completed
                   ? `Step ${Math.min(session.position + 1, session.queue.length)} of ${session.queue.length}`
-                  : `${lesson.interactive!.length} steps`
+                  : `${guided!.parts.length} parts · ~${guidedMinutes(guided!.steps)} min`
                 : 'Not available for this lesson'
               : layer === 'read'
                 ? `${lesson.chunks.length} sections`
-                : `${(lesson.highYield?.length ?? 0) + (lesson.summary?.length ?? 0)} key points`;
+                : 'Last-minute revision';
           return (
             <Interactive
               key={layer}
@@ -374,9 +381,14 @@ function LessonPlayer({
         </View>
       ) : null}
 
-      {view === 'learn' && hasInteractive && session && session.phase !== 'complete' ? (
+      {view === 'learn' && guided && session && session.phase !== 'complete' ? (
         <InteractiveLayer
           aiLesson={aiLesson}
+          guided={guided}
+          completed={completed}
+          completing={completing}
+          onComplete={() => void complete()}
+          onSummary={() => goTo('summary')}
           lesson={lesson}
           session={session}
           onFinished={() => {
@@ -400,7 +412,7 @@ function LessonPlayer({
           {hasInteractive && !completed && session?.phase === 'interactive' ? (
             <InlineNotice
               tone="info"
-              message="You jumped ahead to the reading summary. The interactive steps are still waiting — learning by answering first makes this stick far better."
+              message="You jumped ahead to the reading. The questions are still waiting: learning by answering makes this stick far better."
             />
           ) : null}
           {completed && !finish && concepts.some((item) => item.memory) ? (
@@ -457,7 +469,7 @@ function LessonPlayer({
 
       {view === 'summary' ? (
         <>
-          <LessonQuickSummary lesson={lesson} />
+          <LamlaLesson lesson={lesson} />
           <View style={styles.doneActions}>
             <Button label="Read section by section" variant="secondary" onPress={() => goTo('read')} />
             <Button label="Back to topic" variant="ghost" onPress={() => router.push(routes.topic(topic.id))} />
@@ -526,7 +538,7 @@ function LessonPlayer({
               style={({ hovered }) => [styles.tab, view === layer && !ai && styles.tabActive, hovered && styles.tabHover]}
             >
               <Text style={[styles.tabText, view === layer && !ai && styles.tabTextActive]}>
-                {i + 1} · {layer === 'learn' ? 'Learn' : layer === 'read' ? 'Read' : 'Summary'}
+                {i + 1} · {layer === 'learn' ? 'Learn' : layer === 'read' ? 'Read' : 'LAMLA'}
               </Text>
             </Interactive>
           ))}

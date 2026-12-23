@@ -13,7 +13,7 @@ export default function TopicSummaryRoute() {
   if (!topic) {
     return (
       <ErrorScreen
-        title="Topic summary not found"
+        title="LAMLA mode not found"
         message={topicId ? `There is no published topic called “${topicId}”.` : 'This link does not name a topic.'}
         primary={{ label: 'Go to Study', onPress: () => router.replace(routes.learn()) }}
       />

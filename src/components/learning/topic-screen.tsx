@@ -163,7 +163,7 @@ export function TopicScreen({ topicId }: { topicId: string | undefined }) {
       {action ? <NextActionHero action={action} /> : null}
       <SectionHeader
         title="Lessons"
-        subtitle="Learn interactively, read the summary, then take the quiz. Lessons are never locked."
+        subtitle="Learn by answering, read, or revise in LAMLA mode, then take the quiz. Lessons are never locked."
         style={styles.lessonsHeader}
       />
       {progress.lessons.map((lesson) => (
