@@ -16,7 +16,7 @@ import { chatHomeAccount, chatHomeIsSix } from './_chat-home.mjs';
 import { feedHomeAccount, feedHomeIsSeven } from './_feed-home.mjs';
 import { presenceServiceAccount } from './_presence-project.mjs';
 
-export const ADMIN_ACTIONS = new Set(['admin-moderate', 'admin-health']);
+export const ADMIN_ACTIONS = new Set(['admin-moderate', 'admin-health', 'admin-monitor']);
 
 export class AdminToolsError extends Error {
   constructor(status, message) {
@@ -141,6 +141,8 @@ export async function handleAdminAction({ action, mainAdmin, uid, body, feedAdmi
       return { status: 200, body: await moderate({ mainAdmin, feedAdmin: feed, uid, body }) };
     }
     if (action === 'admin-health') return { status: 200, body: await health({ open }) };
+    // Loaded when asked: _monitor.mjs itself uses this file.
+    if (action === 'admin-monitor') return { status: 200, body: await (await import('./_monitor.mjs')).monitor({ mainDb: mainAdmin.db }) };
     return { status: 400, body: { error: 'Unknown action.' } };
   } catch (error) {
     if (error instanceof AdminToolsError) return { status: error.status, body: { error: error.message } };

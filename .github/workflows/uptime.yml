@@ -1,0 +1,27 @@
+# Is the live app answering? (owner, 2026-12-23). Every 15 minutes; a failed run makes GitHub email
+# whoever last changed the schedule below (GitHub → Settings → Notifications → Actions).
+name: Uptime
+
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: The site, the server functions and sign-in
+        run: |
+          failed=0
+          check() {
+            code=$(curl --silent --output /dev/null --max-time 30 --retry 2 --write-out '%{http_code}' "$2")
+            echo "$1: $code (wanted $3)"
+            [ "$code" = "$3" ] || failed=1
+          }
+          check "Home page" https://grateapex.vercel.app/ 200
+          check "Server functions" https://grateapex.vercel.app/api/crash-report 405
+          check "Sign-in set-up" https://grateapex.vercel.app/__/firebase/init.json 200
+          check "Sign-in page" https://grateapex.vercel.app/__/auth/handler 200
+          exit $failed

@@ -35,6 +35,7 @@
 import webpush from 'web-push';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
+import { warnIfNeeded } from './_monitor.mjs';
 import { inQuietHours, inReminderHours, isSundayLocal, leagueNudge, leagueWeek, localDay, localWeekStart, mergeDevices, pushAddress, REVIEW_MIN_DUE, reviewDueCount, SLOT_AWAY_DAYS, slotAllowedByLimit, slotAtHour, slotHoursToCheck, slotMessage, streakAtRisk, weeklySummary } from './_push-logic.mjs';
 
 // The live site: notification pictures must be full addresses.
@@ -444,6 +445,8 @@ export default async function handler(req, res) {
   const publicKey = process.env.VAPID_PUBLIC_KEY;
   const privateKey = process.env.VAPID_PRIVATE_KEY;
   if (!publicKey || !privateKey) return res.status(503).json({ error: 'Push notifications are not set up.' });
+  // The hourly run also watches the database allowances (a warning email at 70%).
+  if (req.query?.job === 'slots' && req.query?.via !== 'vercel') await warnIfNeeded().catch((error) => console.warn('Allowance check failed:', error));
   const account = serviceAccount();
   if (!account) {
     const raw = process.env.FIREBASE_SERVICE_ACCOUNT;

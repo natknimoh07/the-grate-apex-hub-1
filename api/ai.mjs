@@ -33,6 +33,7 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 import { busyMessage, geminiCall, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
+import { alertAiLimit } from './_alert.mjs';
 import { GRADE_RULES, gradeBlock, parseGrade } from './_grade.mjs';
 import { JUDGE_RULES, judgeBlock, parseJudge } from './_judge.mjs';
 
@@ -366,6 +367,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Unknown request.', code: 'bad-mode' });
   } catch (problem) {
     const reason = problem instanceof Error ? problem.message : '';
+    if (reason === 'busy') await alertAiLimit(problem instanceof ProviderError ? problem.retryAfterMs : null, 'the lesson AI');
     if (reason === 'busy') return res.status(503).json({ error: busyMessage(problem instanceof ProviderError ? problem.retryAfterMs : null), code: 'busy' });
     if (reason === 'blocked') return res.status(422).json({ error: 'The AI could not answer that. Try rewording your question.', code: 'blocked' });
     return res.status(502).json({ error: 'The AI could not answer right now. Please try again.', code: 'upstream' });

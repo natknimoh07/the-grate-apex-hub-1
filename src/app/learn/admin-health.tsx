@@ -11,7 +11,7 @@ import { PageHeader, Screen } from '@/components/ui/screen';
 import { EmptyState, InlineNotice, LoadingState } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
-import { loadHealth, type HealthReport } from '@/data/admin-tools';
+import { loadHealth, loadMonitor, type HealthReport, type MonitorReport } from '@/data/admin-tools';
 import { ALERTS_ON_GRATE_APEX_8 } from '@/data/alerts-home';
 import { CHAT_ON_GRATE_APEX_6 } from '@/data/chat-home';
 import { FEED_ON_GRATE_APEX_7 } from '@/data/feed-home';
@@ -34,10 +34,12 @@ export default function AdminHealthScreen() {
   const [report, setReport] = useState<HealthReport | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [monitor, setMonitor] = useState<MonitorReport | null>(null);
 
   const load = useCallback(() => {
     setBusy(true);
     setError(null);
+    loadMonitor().then(setMonitor).catch(() => setMonitor(null));
     loadHealth()
       .then(setReport)
       .catch((caught) => setError(caught instanceof Error ? caught.message : 'The check could not run.'))
@@ -57,6 +59,7 @@ export default function AdminHealthScreen() {
       ) : (
         <View style={styles.list}>
           {error ? <InlineNotice tone="error" message={error} /> : null}
+          {monitor ? <MonitorCards monitor={monitor} styles={styles} /> : null}
           {report === null && busy ? <LoadingState label="Checking every project…" /> : null}
           {report ? (
             <>
@@ -96,6 +99,34 @@ export default function AdminHealthScreen() {
         </View>
       )}
     </Screen>
+  );
+}
+
+function MonitorCards({ monitor, styles }: { monitor: MonitorReport; styles: ReturnType<typeof createStyles> }) {
+  const shown = (value: number | null | undefined) => (value == null ? 'unknown' : String(value));
+  const { learners, waiting, ai } = monitor;
+  return (
+    <>
+      <Card style={styles.card}>
+        <Text style={styles.title}>Right now</Text>
+        <Text style={styles.label}>Online: {shown(learners.online)}</Text>
+        <Text style={styles.label}>New sign-ups: {shown(learners.newToday)} in 24 hours, {shown(learners.newWeek)} in 7 days ({shown(learners.total)} accounts)</Text>
+        <Text style={styles.label}>Waiting: {shown(waiting.questions)} question reports, {shown(waiting.tickets)} learner reports and messages</Text>
+        <Text style={styles.label}>AI requests left: {ai.error ?? `${shown(ai.left)} of ${shown(ai.limit)} (${ai.model})`}</Text>
+      </Card>
+      <Card style={styles.card}>
+        <Text style={styles.title}>Used since 08:00 GMT</Text>
+        {monitor.database.map((row) => (
+          <View key={row.id} style={styles.row}>
+            <View style={styles.grow}>
+              <Text style={styles.label}>{row.name}</Text>
+              <Text style={styles.sub}>{row.error ?? `${row.reads} of ${monitor.limits.reads} reads · ${row.writes} of ${monitor.limits.writes} writes`}</Text>
+            </View>
+            {row.share == null ? null : <Pill label={`${Math.round(row.share * 100)}%`} tone={row.share >= 0.9 ? 'error' : row.share >= 0.7 ? 'warning' : 'success'} />}
+          </View>
+        ))}
+      </Card>
+    </>
   );
 }
 

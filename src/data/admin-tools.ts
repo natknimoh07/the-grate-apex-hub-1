@@ -9,7 +9,7 @@ import { ALERTS_ON_GRATE_APEX_8, sendBellNote } from '@/data/alerts-home';
 import { auth, db } from '@/lib/firebase';
 import { API_BASE } from '@/lib/live-site';
 
-export type AdminAction = 'admin-moderate' | 'admin-health';
+export type AdminAction = 'admin-moderate' | 'admin-health' | 'admin-monitor';
 
 /** A call to the admin part of /api/battle with the learner's main sign-in. */
 export async function serverAdmin<T = Record<string, unknown>>(action: AdminAction, body: Record<string, unknown> = {}): Promise<T> {
@@ -37,6 +37,15 @@ export const removeCommentAsAdmin = (postId: string, commentId: string) => serve
 export type ProjectHealth = { id: string; name: string; job: string; configured: boolean; ok: boolean; ms?: number; quota?: boolean; error?: string };
 export type HealthReport = { build: { commit: string | null; environment: string | null }; switches: { chats: boolean; feed: boolean; notifications: boolean }; projects: ProjectHealth[] };
 export const loadHealth = () => serverAdmin<HealthReport>('admin-health');
+
+export type MonitorReport = {
+  limits: { reads: number; writes: number };
+  database: { id: string; name: string; reads?: number; writes?: number; share?: number; error?: string }[];
+  ai: { model?: string; left?: number | null; limit?: number | null; error?: string };
+  waiting: { questions: number | null; tickets: number | null };
+  learners: { online: number | null; total: number | null; newToday: number | null; newWeek: number | null };
+};
+export const loadMonitor = () => serverAdmin<MonitorReport>('admin-monitor');
 
 // ─── Reports from learners (supportTickets) ──────────────────────────────────
 export type Ticket = {

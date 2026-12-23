@@ -21,6 +21,7 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 import { busyMessage, geminiCall, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
+import { alertAiLimit } from './_alert.mjs';
 
 const PROJECT = 'grate-apex';
 const KEYS = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'));
@@ -167,6 +168,7 @@ export default async function handler(req, res) {
       else wait = wait == null ? ms : Math.min(wait, ms);
     }
   }
+  if (last === 'busy' && !untimed) await alertAiLimit(wait, 'Apex AI');
   if (last === 'busy') return res.status(503).json({ error: busyMessage(untimed ? null : wait), code: 'busy' });
   if (last === 'blocked') return res.status(422).json({ error: 'The AI could not answer that. Try rewording your message.', code: 'blocked' });
   return res.status(502).json({ error: 'The AI could not answer right now. Please try again.', code: 'upstream' });
