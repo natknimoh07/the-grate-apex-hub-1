@@ -7,6 +7,7 @@ import type { ThemeColors } from '@/constants/theme';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 import { CompactPicture } from '../organ-stage';
+import { useGraphView } from './graph-view';
 
 // The phone layout of the crowded drawings (PHONE_LAYOUTS in label-sizes.ts): the organ is
 // small, beside the facts, and the graph has the full width under them, so nothing has to be
@@ -21,9 +22,19 @@ export function usePhone(): 'small' | 'large' | null {
 /** Graphs on phones are drawn at this width, about one unit to a pixel. */
 export const PHONE_W = 330;
 
+/** The graph's own size: taller where the organ is not taking the room (enlarged, or explained alone). */
+export function useGraphSize<T extends { H: number; B: number }>(laptop: T, phone: T, more = 56): T {
+  const { only } = useGraphView();
+  const size = usePhone();
+  if (!size) return laptop;
+  return size === 'large' || only ? { ...phone, H: phone.H + more, B: phone.B + more } : phone;
+}
+
 export function OrganRow({ organ, tall = false, children }: { organ: ReactNode; tall?: boolean; children: ReactNode }) {
   const styles = useThemedStyles(createStyles);
-  if (usePhone() === 'large' || Platform.OS !== 'web') return <>{organ}<View style={styles.facts}>{children}</View></>;
+  const phone = usePhone();
+  if (useGraphView().only) return <View style={styles.key}>{children}</View>;
+  if (phone === 'large' || Platform.OS !== 'web') return <>{organ}<View style={styles.facts}>{children}</View></>;
   return (
     <View style={styles.row}>
       <View style={tall ? styles.organTall : styles.organ}>
@@ -75,6 +86,7 @@ function createStyles(colors: ThemeColors) {
     organTall: { width: 138 },
     flex: { flex: 1, minWidth: 0 },
     facts: { gap: 3 },
+    key: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 3 },
     fact: { flexDirection: 'row', alignItems: 'center', gap: 7 },
     swatch: { width: 16, height: 0, borderTopWidth: 3 },
     text: { flexShrink: 1, fontSize: 12.5, lineHeight: 17, fontWeight: '700', color: colors.textSecondary },

@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-23-graphs-explained",
+      "date": "2026-12-23",
+      "title": "Physiology graphs, clearer and explained",
+      "points": [
+        "15 simulations have a new step, The graph: what each axis is, why it is there and how to read the line.",
+        "The part being explained lights up. Slide a finger or the mouse along a graph to read any point.",
+        "Graphs are redrawn with clearer axes, units and lines, on phones and computers."
+      ]
+    },
+    {
       "id": "2026-12-23-drills-3d",
       "date": "2026-12-23",
       "title": "Anatomy drills you can see and tap",

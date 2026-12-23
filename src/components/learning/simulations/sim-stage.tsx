@@ -13,13 +13,14 @@ import { CompactPicture } from './organ-stage';
 // (they used to be off the screen). On phones the picture is made small enough to leave
 // room for the question; "Enlarge" shows it full size. `fits`: the drawing has its own small
 // phone layout (label-sizes.ts), so there is more to see even when nothing is cut off.
-export function SimStage({ children, compact, large, onLarge, fits = false, watched, now, before }: { children: ReactNode; compact: boolean; fits?: boolean; large: boolean; onLarge: (large: boolean) => void; watched?: SimReadout; now: Record<string, number>; before: Record<string, number> }) {
+// `whole`: a graph being explained is never shrunk (its words must be read).
+export function SimStage({ children, compact, large, onLarge, fits = false, whole = false, watched, now, before }: { children: ReactNode; compact: boolean; fits?: boolean; whole?: boolean; large: boolean; onLarge: (large: boolean) => void; watched?: SimReadout; now: Record<string, number>; before: Record<string, number> }) {
   const styles = useThemedStyles(createStyles);
   const { height: windowHeight } = useWindowDimensions();
   const [natural, setNatural] = useState(0);
   // Laptops: the whole picture fits the window, with its number above it.
   const limit = compact ? Math.round(Math.min(320, Math.max(180, windowHeight * 0.34))) : Math.max(320, windowHeight - 90);
-  const small = !large;
+  const small = !large && !(whole && compact);
   // Once tight, always tight: the picture must not jump between two sizes.
   const [tight, setTight] = useState(false);
   if (compact && !tight && natural * 0.68 > limit + 4) setTight(true);
@@ -43,7 +44,7 @@ export function SimStage({ children, compact, large, onLarge, fits = false, watc
               <Text style={styles.value}>{from === to || !watched ? to : formatChange(watched, before, now)}</Text>
             </Text>
           ) : <View />}
-          {compact && (large || fits || natural > limit) ? (
+          {compact && (large || fits || (natural > limit && !whole)) ? (
             <Interactive onPress={() => onLarge(!large)} accessibilityRole="button" style={styles.size}>
               <Text style={styles.sizeText}>{large ? 'Make it smaller' : 'Enlarge'}</Text>
             </Interactive>

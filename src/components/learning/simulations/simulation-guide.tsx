@@ -2,8 +2,10 @@
 // understand the physiology simulations — explain them and teach them, add
 // activities"). Shown first, before Predict:
 //   1. The idea      what the physiology is (data/simulations/guides.ts)
-//   2. Reading it    what the picture, each control and each tile mean
-//   3. Try it        three guided runs of the real model, one change each: guess what a
+//   2. The graph     (when there is one) each axis, why it is there, each part of the line, one
+//                    point read, a check (data/simulations/graph-guides.ts, graph-guide.tsx)
+//   3. Reading it    what the picture, each control and each tile mean
+//   4. Try it        three guided runs of the real model, one change each: guess what a
 //                    number will do, watch it happen, say why as a chain, then compare
 //                    (data/simulations/experiments.ts, guide-activities.ts)
 // Experiments are practice: nothing is recorded.
@@ -17,13 +19,15 @@ import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { CONTROL_HINTS } from '@/data/simulations/control-hints';
 import { type GuideActivity, guideActivities } from '@/data/simulations/guide-activities';
+import { GRAPH_GUIDES } from '@/data/simulations/graph-guides';
 import { SIMULATION_GUIDES } from '@/data/simulations/guides';
 import { formatChange, type SimControl, type SimDefinition, type SimValues } from '@/data/simulations/types';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
+import { GraphLesson } from './graph-guide';
 import { Appear } from './sim-why';
 
-export type GuideSection = 'idea' | 'read' | 'try';
+export type GuideSection = 'idea' | 'graph' | 'read' | 'try';
 
 function controlRangeText(control: SimControl) {
   if (control.kind === 'choice') return control.options.map((option) => option.label).join(' · ');
@@ -38,6 +42,7 @@ export function SimulationGuide({
   onSection,
   onActivity,
   onRun,
+  onGraph,
   onDone,
   doneLabel,
 }: {
@@ -49,12 +54,15 @@ export function SimulationGuide({
   onActivity: (activity: GuideActivity | null) => void;
   /** Sets the model to `from`, then moves it smoothly to `to`. */
   onRun: (from: SimValues, to: SimValues) => void;
+  /** The part of the graph being explained, and the settings that show it. */
+  onGraph: (focus: string | null, values: SimValues) => void;
   onDone: () => void;
   doneLabel: string;
 }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const guide = SIMULATION_GUIDES[definition.id];
+  const graph = GRAPH_GUIDES[definition.id];
   const activities = useMemo(() => guideActivities(definition), [definition]);
   const [step, setStep] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
@@ -65,9 +73,10 @@ export function SimulationGuide({
   const activity = activities[step];
   const watched = activity ? definition.readouts.find((readout) => readout.key === activity.readout) : undefined;
   const sections: { id: GuideSection; label: string }[] = [
-    { id: 'idea', label: '1 · The idea' },
-    { id: 'read', label: '2 · Reading the screen' },
-    ...(activities.length ? [{ id: 'try' as const, label: '3 · Try it' }] : []),
+    { id: 'idea', label: 'The idea' },
+    ...(graph ? [{ id: 'graph' as const, label: 'The graph' }] : []),
+    { id: 'read', label: graph ? 'Controls and tiles' : 'Reading the screen' },
+    ...(activities.length ? [{ id: 'try' as const, label: 'Try it' }] : []),
   ];
 
   function startActivity(index: number) {
@@ -92,7 +101,7 @@ export function SimulationGuide({
   return (
     <View style={styles.wrap}>
       <View style={styles.sectionRow}>
-        {sections.map((item) => {
+        {sections.map((item, index) => {
           const on = item.id === section;
           return (
             <Interactive
@@ -105,7 +114,7 @@ export function SimulationGuide({
               accessibilityState={{ selected: on }}
               style={[styles.sectionChip, on && styles.sectionChipOn]}
             >
-              <Text style={[styles.sectionText, on && styles.sectionTextOn]}>{item.label}</Text>
+              <Text style={[styles.sectionText, on && styles.sectionTextOn]}>{`${index + 1} · ${item.label}`}</Text>
             </Interactive>
           );
         })}
@@ -118,10 +127,12 @@ export function SimulationGuide({
             <Text key={paragraph.slice(0, 40)} style={styles.body}>{paragraph}</Text>
           ))}
           <View style={styles.actions}>
-            <Button label="How to read the screen" trailing="→" variant="secondary" size="sm" onPress={() => onSection('read')} />
+            <Button label={graph ? 'How to read the graph' : 'How to read the screen'} trailing="→" variant="secondary" size="sm" onPress={() => onSection(graph ? 'graph' : 'read')} />
           </View>
         </View>
       ) : null}
+
+      {section === 'graph' && graph ? <GraphLesson definition={definition} guide={graph} onShow={onGraph} onDone={() => onSection('read')} /> : null}
 
       {section === 'read' ? (
         <View style={styles.block}>

@@ -7,6 +7,7 @@ import type { ThemeColors } from '@/constants/theme';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 import type { Organ3DProps } from './organ-3d-types';
+import { useGraphView } from './graphics/graph-view';
 import { litParts } from './organ-labels';
 import { CompactPicture } from './organ-stage';
 import { OrganStill } from './organ-still';
@@ -19,6 +20,7 @@ import { OrganStill } from './organ-still';
 export function Organ3D({ scene, frame, label, height = 280 }: Organ3DProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
+  const { only } = useGraphView(); // the graph alone is being explained: hidden, but kept loaded
   const compact = useContext(CompactPicture);
   const beside = compact === 'beside' || compact === 'beside-tall';
   const { width } = useWindowDimensions();
@@ -49,7 +51,7 @@ export function Organ3D({ scene, frame, label, height = 280 }: Organ3DProps) {
   }, [asked]);
 
   return (
-    <View style={styles.wrap}>
+    <View style={[styles.wrap, only && { display: 'none' }]}>
       <View style={[styles.box, { height: tall }]} accessible={!asked || !ready} accessibilityRole="image" accessibilityLabel={label}>
         {asked && ready ? null : <OrganStill scene={scene} frame={frame} height={tall - 2} close={Boolean(compact)} fill={beside} />}
         {asked ? (

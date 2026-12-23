@@ -6,15 +6,12 @@ import { useTheme } from '@/hooks/use-theme';
 
 import { Organ3D } from '../organ-3d';
 import { rounded } from '../organ-frames';
-import { Caption } from './kit';
-import { Axes, Canvas, linear, type GraphicProps } from './shared';
+import { Part } from './graph-view';
+import { Fact, OrganRow, PHONE_W, useGraphSize, usePhone } from './phone';
+import { Axes, Canvas, Legend, Level, linear, ReadOff, type GraphicProps } from './shared';
 
-const W = 400;
-const H = 190;
-const L = 44;
-const R = 14;
-const T = 14;
-const B = 150;
+const LAPTOP = { W: 400, H: 220, L: 40, R: 14, T: 28, B: 180 };
+const PHONE = { W: PHONE_W, H: 178, L: 34, R: 10, T: 26, B: 138 };
 const SPAN = 40; // seconds shown
 
 // A slow wave: a smooth rise to a plateau and back, once per period (0–1).
@@ -25,6 +22,8 @@ const wave = (phase: number) => Math.max(0, Math.sin(Math.PI * Math.min(1, phase
 // cross threshold.
 export function GutMuscleGraphic({ state, time, reduceMotion }: GraphicProps<MuscleState>) {
   const colors = useTheme();
+  const phone = usePhone();
+  const { W, H, L, R, T, B } = useGraphSize(LAPTOP, PHONE);
   const x = linear([0, SPAN], [L, W - R]);
   const y = linear([-70, -10], [B, T]);
   const period = 60 / state.freq;
@@ -44,19 +43,38 @@ export function GutMuscleGraphic({ state, time, reduceMotion }: GraphicProps<Mus
     glow: { [part]: rounded(0.15 + 0.7 * (state.force / 100) * crest, 0.05) },
     glowColor: { [part]: '#ffcf5a' },
   };
+  const organ = <Organ3D scene="gut" frame={frame} height={300} label={`${REGIONS[state.region].label}: ${state.freq} slow waves a minute with ${state.spikes} spikes each; contraction ${Math.round(state.force)}%.`} />;
   return (
-    <View style={{ gap: 10 }}>
-      <Organ3D scene="gut" frame={frame} height={300} label={`${REGIONS[state.region].label}: ${state.freq} slow waves a minute with ${state.spikes} spikes each; contraction ${Math.round(state.force)}%.`} />
-      <Canvas width={W} height={H} label={`Membrane potential: slow waves at ${state.freq} per minute, ${state.spikes} spikes on each.`}>
-        <Axes x={x} y={y} xTicks={[0, 10, 20, 30, 40]} yTicks={[-70, -50, -30, -10]} left={L} right={W - R} top={T} bottom={B} xLabel="Seconds" yLabel="mV" />
-        <Line x1={L} x2={W - R} y1={y(THRESHOLD)} y2={y(THRESHOLD)} stroke={colors.warning} strokeWidth={1.5} strokeDasharray="4 3" />
-        <Caption x={W - R - 2} y={y(THRESHOLD) - 5} text="Threshold" anchor="end" tone="warning" size={10} />
-        <Path d={d} stroke={colors.primary} strokeWidth={2.5} fill="none" />
-        {spikes.map((t) => (
-          <Line key={t} x1={x(t)} x2={x(t)} y1={y(vAt(t))} y2={y(-14)} stroke={colors.error} strokeWidth={1.6} />
-        ))}
+    <View style={{ gap: phone ? 4 : 10 }}>
+      {phone ? (
+        <OrganRow organ={organ}>
+          <Fact label={REGIONS[state.region].label} />
+          <Fact label="Slow waves" line={colors.primary} />
+          <Fact label={state.spikes ? 'Spikes' : 'No spikes'} line={state.spikes ? colors.error : undefined} />
+          <Fact label="Threshold" line={colors.warning} dashed />
+        </OrganRow>
+      ) : organ}
+      <Canvas width={W} height={H} label={`Membrane potential: slow waves at ${state.freq} per minute, ${state.spikes} spikes on each.`} readable>
+        <Axes x={x} y={y} xTicks={[0, 10, 20, 30, 40]} yTicks={[-70, -50, -30, -10]} yText={(v) => `−${-v}`} left={L} right={W - R} top={T} bottom={B} xLabel="Time (s)" yLabel="Membrane potential (mV)" />
+        <Part id="threshold"><Level x1={L} x2={W - R} y={y(THRESHOLD)} color={colors.warning} tone={colors.warningText} text={phone || state.spikes ? undefined : 'Threshold'} /></Part>
+        <Part id="waves quiet"><Path d={d} stroke={colors.primary} strokeWidth={2.6} fill="none" strokeLinejoin="round" /></Part>
+        <Part id="spikes">
+          {spikes.map((t) => (
+            <Line key={t} x1={x(t)} x2={x(t)} y1={y(vAt(t))} y2={y(-14)} stroke={colors.error} strokeWidth={1.6} />
+          ))}
+        </Part>
         <Line x1={x(now)} x2={x(now)} y1={T} y2={B} stroke={colors.accent} strokeWidth={2} />
+        <ReadOff x={x} y={y} left={L} right={W - R} top={T} bottom={B} domain={[0, SPAN]} xText={(v) => `${v.toFixed(1)} s`} series={[{ name: 'Slow wave', color: colors.primary, at: vAt, text: (v) => `−${Math.round(-v)} mV` }]} />
       </Canvas>
+      {phone ? null : (
+        <Legend
+          items={[
+            { label: 'Slow waves', color: colors.primary },
+            ...(state.spikes ? [{ label: 'Spikes', color: colors.error }] : []),
+            { label: 'Threshold', color: colors.warning, dashed: true },
+          ]}
+        />
+      )}
     </View>
   );
 }
