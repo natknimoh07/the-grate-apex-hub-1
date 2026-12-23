@@ -67,7 +67,7 @@ const TILE_GROUPS: readonly { label: string; ids: readonly string[] }[] = [
   { label: 'Start here', ids: ['past', 'daily', 'review', 'weakest'] },
   { label: 'Quick practice', ids: ['sprint', 'pairs', 'label', 'starred'] },
   { label: 'Build and rehearse', ids: ['custom', 'spotter', 'mock', 'scheduled-mocks'] },
-  { label: 'Plan and tools', ids: ['planner', 'focus', 'chat'] },
+  { label: 'Plan and tools', ids: ['readiness', 'planner', 'focus', 'chat'] },
 ];
 
 // Study in three parts (owner asked for a better organised app, 2026-12-23): what to learn, ways to
@@ -484,6 +484,7 @@ export default function LearnScreen() {
       onPress: () => void openWeakest(),
       disabled: weakest === 0 || openingWeakest,
     },
+    { id: 'readiness', icon: 'chart', title: 'Exam readiness', detail: 'What to study next: often asked in past papers and not yet strong for you.', onPress: () => router.push('/learn/readiness' as never) },
     { id: 'focus', icon: 'timer', title: 'Focus timer', detail: '25 minutes of study, 5 of rest. Focused time counts for your streak.', onPress: () => router.push(routes.focusTimer()) },
     { id: 'chat', icon: 'sparkle', title: 'Apex AI', detail: 'Ask the AI anything: concepts, study plans, memory tricks and quizzes.', onPress: () => router.push('/learn/chat' as never) },
   ];

@@ -97,6 +97,7 @@ export default function AppTabs() {
         <Tabs.Screen name="learn/anatomy" options={{ href: null }} />
         <Tabs.Screen name="learn/biochemistry" options={{ href: null }} />
         <Tabs.Screen name="learn/physiology" options={{ href: null }} />
+          <Tabs.Screen name="learn/readiness" options={{ href: null }} />
         <Tabs.Screen name="learn/course" options={{ href: null }} />
         <Tabs.Screen name="learn/fatty-acid-biosynthesis" options={{ href: null }} />
         <Tabs.Screen name="learn/lesson" options={{ href: null }} />
