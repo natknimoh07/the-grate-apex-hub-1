@@ -14,6 +14,7 @@ import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
+import { GENETICS_TOOLS, GeneticsTools } from '@/components/learning/genetics-tools';
 import { WorkedProblems } from '@/components/learning/worked-problems';
 import { problemsFor } from '@/data/worked-problems';
 import { AidsPanel, GlossaryPanel, LessonToolTabs, StepsPanel, type ToolTab, type ToolTabInfo } from '@/components/learning/lesson-tools';
@@ -268,9 +269,10 @@ function LegacyLessonScreen() {
 
   const extras = body.extras;
   const problems = problemsFor(meta.id);
+  const tools = GENETICS_TOOLS[meta.id] ?? [];
   const tabs: ToolTabInfo[] = [
     { id: 'read', label: 'Read', icon: 'book' },
-    ...(problems.length ? [{ id: 'problems' as const, label: 'Worked problems', icon: 'edit' as const }] : []),
+    ...(problems.length || tools.length ? [{ id: 'problems' as const, label: tools.length ? 'Crosses and pedigrees' : 'Worked problems', icon: 'edit' as const }] : []),
     ...(meta.subject ? [] : [{ id: 'learn' as const, label: 'Learn by answering', icon: 'challenge' as const }, { id: 'lamla' as const, label: 'LAMLA mode', icon: 'reinforce' as const }]),
     { id: 'cards' as const, label: cards.length ? `Flashcards (${cards.length})` : 'Flashcards', icon: 'reinforce' as const },
     ...(glossary.length ? [{ id: 'glossary' as const, label: 'Glossary', icon: 'lesson' as const }] : []),
@@ -285,6 +287,7 @@ function LegacyLessonScreen() {
     tab === 'practice' ? practicePanel
     : tab === 'learn' && !meta.subject ? <Hb1Learn meta={meta} body={body} aiLesson={aiLesson} completed={done} completing={completing} onComplete={() => void completeFromLearn()} onRead={() => openTab('read')} onLamla={() => openTab('lamla')} onOpenSection={openSection} />
     : tab === 'lamla' && !meta.subject ? <Hb1Lamla meta={meta} body={body} onOpenSection={openSection} />
+    : tab === 'problems' && tools.length ? <GeneticsTools tools={tools} problems={problems} />
     : tab === 'problems' && problems.length ? <WorkedProblems templates={problems} />
     : tab === 'cards' ? <LessonFlashcards cards={cards} lesson={aiLesson} />
     : tab === 'glossary' ? <GlossaryPanel glossary={glossary} />

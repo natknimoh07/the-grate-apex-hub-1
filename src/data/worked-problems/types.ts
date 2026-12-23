@@ -12,9 +12,11 @@ export type ProblemStep = {
   slips: Slip[];
   /** Decimal places asked for (whole numbers and exact decimals when left out). */
   places?: number;
+  /** Pick one instead of typing: `answer` and the slips are positions in this list. */
+  choices?: readonly string[];
 };
 export type Problem = { text: string; steps: ProblemStep[] };
-export type ProblemTemplate = { id: string; lesson: string; name: string; idea: string; make: (r: Rng) => Problem };
+export type ProblemTemplate = { id: string; lesson: string; also?: readonly string[]; name: string; idea: string; make: (r: Rng) => Problem };
 
 export type Rng = {
   int: (min: number, max: number) => number;
@@ -80,7 +82,7 @@ const tidy = (text: string) =>
     .replace(/\^(\d+)/g, (_, digits: string) => [...digits].map((digit) => UP[Number(digit)]).join(''));
 
 /** Shorthand for a step; slips that happen to equal the answer (or each other) are dropped. */
-export function step(ask: string, answer: number, how: string, slips: [number, string][] = [], more: { unit?: string; places?: number } = {}): ProblemStep {
+export function step(ask: string, answer: number, how: string, slips: [number, string][] = [], more: { unit?: string; places?: number; choices?: readonly string[] } = {}): ProblemStep {
   const value = round(answer, more.places ?? 6);
   const kept: Slip[] = [];
   for (const [n, why] of slips) if (Number.isFinite(n) && !sameNumber(n, value, more.places) && !kept.some((item) => sameNumber(item.value, n, more.places))) kept.push({ value: n, why });

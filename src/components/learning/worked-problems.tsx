@@ -67,8 +67,8 @@ function ProblemCard({ template, seed, onAnother }: { template: ProblemTemplate;
     setSlip(undefined);
     if (all.length === problem.steps.length && all.some((item) => !item.shown)) void markStudyActivity().catch(() => undefined);
   };
-  const check = () => {
-    const value = readNumber(typed);
+  const check = (picked?: number) => {
+    const value = picked ?? readNumber(typed);
     if (value === null) return setNote('Type a number, for example 12, −3, 0.75 or 3/4.');
     const mark = markStep(step, value);
     if (mark.right) {
@@ -92,7 +92,7 @@ function ProblemCard({ template, seed, onAnother }: { template: ProblemTemplate;
           <Icon name={done[index].shown ? 'info' : 'check'} size={18} color={done[index].shown ? colors.textSecondary : colors.success} />
           <View style={styles.flex}>
             <Text style={styles.small}>{item.ask}</Text>
-            <Text style={styles.answer}>{`${show(item.answer)}${item.unit ? ` ${item.unit}` : ''}`}</Text>
+            <Text style={styles.answer}>{item.choices ? item.choices[item.answer] : `${show(item.answer)}${item.unit ? ` ${item.unit}` : ''}`}</Text>
             <Text style={styles.body}>{item.how}</Text>
           </View>
         </View>
@@ -101,12 +101,17 @@ function ProblemCard({ template, seed, onAnother }: { template: ProblemTemplate;
         <View style={styles.step}>
           <Text style={styles.small}>{`Step ${at + 1} of ${problem.steps.length}`}</Text>
           <Text style={styles.ask}>{step.ask}</Text>
+          {step.choices ? (
+            <View style={styles.choices}>
+              {step.choices.map((label, index) => <Button key={label} label={label} size="sm" variant="secondary" onPress={() => check(index)} />)}
+            </View>
+          ) : (
           <View style={styles.row}>
             <TextInput
               key={at}
               value={typed}
               onChangeText={setTyped}
-              onSubmitEditing={check}
+              onSubmitEditing={() => check()}
               placeholder="Your answer"
               placeholderTextColor={colors.textTertiary}
               accessibilityLabel={`Your answer to step ${at + 1}`}
@@ -115,8 +120,9 @@ function ProblemCard({ template, seed, onAnother }: { template: ProblemTemplate;
               style={styles.input}
             />
             {step.unit ? <Text style={styles.body}>{step.unit}</Text> : null}
-            <Button label="Check" size="sm" onPress={check} disabled={!typed.trim()} />
+            <Button label="Check" size="sm" onPress={() => check()} disabled={!typed.trim()} />
           </View>
+          )}
           {note ? <InlineNotice tone="warning" message={note} /> : null}
           <Button label="Show me this step" size="sm" variant="ghost" onPress={() => next(true)} style={styles.left} />
         </View>
@@ -150,6 +156,7 @@ function createStyles(colors: ThemeColors) {
     answer: { ...Type.headline, color: colors.text },
     body: { ...Type.body, color: colors.textSecondary },
     row: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 },
+    choices: { gap: 8, alignItems: 'flex-start' },
     input: { minWidth: 150, flexGrow: 1, maxWidth: 260, minHeight: 46, paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, color: colors.text, fontSize: 17 },
   });
 }
