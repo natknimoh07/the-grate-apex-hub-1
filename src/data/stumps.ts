@@ -32,7 +32,7 @@ import { loadPastQuestions } from '@/data/past-questions';
 import { forgetFriendStreak } from '@/data/friend-streak-store';
 import { sendGroupMessage } from '@/data/group-chat';
 import { getQuestionHistory, recordQuestionAttempts } from '@/data/question-history';
-import { type ChoiceQuestion, type Question, stableShuffle } from '@/data/questions';
+import { type ChoiceQuestion, needsDrillPicture, type Question, stableShuffle } from '@/data/questions';
 import { chatDb, chatReady, whenChatReady } from '@/data/chat-home';
 import { feedDb, feedReady } from '@/data/feed-home';
 import { announceGroupMessage, announceMessage } from '@/lib/web-push';
@@ -45,7 +45,7 @@ export type StumpAnswer = { userId: string; username: string | null; pick: numbe
 
 /** Questions that can be shared: multiple choice with a single right answer. */
 export function canStump(question: Question | undefined | null): question is ChoiceQuestion {
-  return Boolean(question && question.type === 'choice' && !question.find && question.options.length >= 2 && question.options.length <= LETTERS.length);
+  return Boolean(question && question.type === 'choice' && !needsDrillPicture(question) && question.options.length >= 2 && question.options.length <= LETTERS.length);
 }
 
 /** The shared question, or null when it has left the bank or can't be stumped. */

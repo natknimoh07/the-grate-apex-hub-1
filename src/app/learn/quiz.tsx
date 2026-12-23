@@ -21,9 +21,9 @@ import { currentMemoryModel } from '@/data/learning/state';
 import { nowMs } from '@/data/learning/time';
 import { XP_RULES } from '@/data/learning/xp-rules';
 import { isAnswerComplete } from '@/data/questions';
-import { DRILL_SIZE, drillQuestions } from '@/data/anatomy-drills';
+import { drillQuestions } from '@/data/anatomy-drills';
 import { checkDailyQuizAvailable, completeDailyQuiz, markQuest, SPRINT_POOL, SPRINT_SECONDS } from '@/data/daily-practice';
-import { examBanks, examTitle, type ExamSettings, markWeakestDone, mockPool, paperMockQuestions, parseExam, spotterPool, SUBJECT_NAME, bankSubject } from '@/data/exam-practice';
+import { drillLength, examBanks, examTitle, type ExamSettings, markWeakestDone, mockPool, paperMockQuestions, parseExam, examCovers, spotterKey, spotterPool, stationTime } from '@/data/exam-practice';
 import { PAPER_MOCK_APP, PAPER_MOCK_PAST, PAPER_MOCKS } from '@/data/paper-mock-rules';
 import { pastCourseForSubject } from '@/data/past-question-topics';
 import { pastCourseOf, pastQuestionsFor, usePastQuestions } from '@/data/past-questions';
@@ -58,7 +58,7 @@ type QuizPlan = {
 // /learn/quiz?practice=<id,id,…>                 practise specific questions
 // /learn/quiz?custom=1&lessons=<ids>&past=<topic ids>&size=…   custom quiz (past = topics whose HB2 past questions are included)
 // /learn/quiz?exam=mock&bank=<hb2 course>&size=…&minutes=…        mock exam (timed paper from past papers)
-// /learn/quiz?exam=spotter&subject=<subject|all>&size=…&seconds=…  spotter (timed picture stations)
+// /learn/quiz?exam=spotter&subject=<subject|all>&size=…&seconds=…[&topics=<ids>][&stations=3d|pictures]  spotter (timed stations)
 // /learn/quiz?exam=weakest&practice=<ids>                          "Your weakest 20"
 // /learn/quiz?exam=daily&practice=<ids>                            Daily 10 (due questions, courses mixed)
 // /learn/quiz?exam=pairs&practice=<ids>                            confused pairs drill
@@ -152,21 +152,20 @@ function buildPlan(input: {
   // Exam practice (data/exam-practice.ts): a mock exam, a spotter, or "Your weakest 20".
   if (exam?.kind === 'mock' || exam?.kind === 'spotter') {
     const paper = exam.kind === 'mock' ? exam.paper : undefined;
-    const pool = exam.kind === 'mock' ? (paper ? paperMockQuestions(paper, 'preview') : mockPool(exam.bank)) : spotterPool(exam.subject);
+    const pool = exam.kind === 'mock' ? (paper ? paperMockQuestions(paper, 'preview') : mockPool(exam.bank)) : spotterPool(exam);
     if (pool.length === 0) return null;
     const size = Math.min(exam.size, pool.length);
-    const subject = exam.kind === 'mock' ? bankSubject(exam.bank) : undefined;
     const back = paper ? routes.learn() : exam.kind === 'mock' ? routes.mockExamBuilder() : routes.spotterBuilder();
     return {
       kind: 'practice',
       attemptMode: 'practice',
-      title: examTitle(exam, subject ? SUBJECT_NAME[subject] : undefined),
+      title: examTitle(exam, examCovers(exam)),
       subtitle:
         paper
           ? `${size} questions (${PAPER_MOCK_PAST} past, ${PAPER_MOCK_APP} from the app), ${exam.kind === 'mock' ? exam.minutes : 0} minutes. Covers: ${PAPER_MOCKS[paper]?.covers}. See the answers at the end or after each question.`
           : exam.kind === 'mock'
           ? `${size} questions from the past papers, ${exam.minutes} minutes for the whole paper. Choose to see the answers at the end, like the real exam, or after each question. When the time runs out, your answers are handed in, and you get your score in each topic.`
-          : `${size} stations, ${exam.seconds} seconds each. Name what is shown; when a station's time runs out you move on, like the practical exam. The clock starts once the picture has loaded. See the answers at the end or after each station.`,
+          : `${size} stations, ${stationTime(exam.seconds)} each. Name what is shown or tap the part asked for; when a station's time runs out you move on, like the practical exam. The clock starts once the picture or 3D model has loaded. See the answers at the end or after each station.`,
       request: { scope: { kind: 'questions', questionIds: pool.map((question) => question.id) }, strategy: 'random', size },
       backHref: back,
       crumbs: [{ label: exam.kind === 'mock' ? 'Mock exam' : 'Spotter', href: back }],
@@ -194,7 +193,7 @@ function buildPlan(input: {
     const pool = drillQuestions(exam.topic, exam.drill);
     const topic = getTopic(exam.topic);
     if (pool.length === 0 || !topic) return null;
-    const size = Math.min(DRILL_SIZE, pool.length);
+    const size = drillLength(exam.size, pool.length);
     return {
       kind: 'practice',
       attemptMode: 'practice',
@@ -330,8 +329,10 @@ function buildPlan(input: {
 function draftKey(plan: QuizPlan, practiceIds?: string[]): string {
   const exam = plan.customQuiz?.exam;
   if (exam?.kind === 'mock') return `exam:mock:${exam.bank}${exam.paper ? `:${exam.paper}` : ''}`;
-  if (exam?.kind === 'spotter') return `exam:spotter:${exam.subject}`;
+  if (exam?.kind === 'spotter') return `exam:${spotterKey(exam)}`;
   if (exam?.kind === 'weakest') return 'exam:weakest';
+  // Each drill keeps its own place: one topic's unfinished drill is never offered in another's.
+  if (exam?.kind === 'drill') return `exam:drill:${exam.topic}:${exam.drill}`;
   if (exam) return `exam:${exam.kind}`;
   if (plan.kind === 'practice') {
     const ids = plan.customQuiz
@@ -350,7 +351,7 @@ function draftKey(plan: QuizPlan, practiceIds?: string[]): string {
 function rotationKey(plan: QuizPlan, practiceIds?: string[]): string | null {
   const exam = plan.customQuiz?.exam;
   if (exam?.kind === 'mock') return exam.paper ? null : `mock:${exam.bank}`;
-  if (exam?.kind === 'spotter') return `spotter:${exam.subject}`;
+  if (exam?.kind === 'spotter') return spotterKey(exam);
   if (exam?.kind === 'drill') return `drill:${exam.topic}:${exam.drill}`;
   if (exam) return null;
   if (plan.kind === 'practice' && plan.customQuiz) return draftKey(plan, practiceIds);

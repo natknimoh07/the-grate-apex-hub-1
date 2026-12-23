@@ -5,6 +5,7 @@
 //   Stack the layers  each part is numbered as you place it; at the end the layers come off one by one,
 //                     or the route lights up step by step.
 //   Find it           tap the named part. Its options are never listed, so the names do not give it away.
+//   Name the lit part the Spotter's 3D stations: one part is lit, its name is picked from the list.
 // Loaded only when a drill is opened (question-card.tsx). A drill with no honest picture shows none.
 import { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -30,12 +31,13 @@ const listOf = (value: string | readonly string[] | null | undefined): readonly 
 const STEP_MS = 1400;
 const PHONE = 700;
 
-type StageProps = { question: ChoiceQuestion | OrderQuestion; value: Answer | undefined; onChange: (value: Answer) => void; revealed: boolean };
+type StageProps = { question: ChoiceQuestion | OrderQuestion; value: Answer | undefined; onChange: (value: Answer) => void; revealed: boolean; /** The 3D model has loaded (a station's clock starts then). */ onReady?: () => void };
 
-export default function DrillStage({ question, value, onChange, revealed }: StageProps) {
+export default function DrillStage({ question, value, onChange, revealed, onReady }: StageProps) {
   const [, topicId, kind, ...rest] = question.id.split(':');
   const visuals = DRILL_VISUALS[topicId];
-  if (question.type === 'choice' && question.find) return <FindStage question={question} topicId={topicId} value={value} onChange={onChange} revealed={revealed} />;
+  if (question.type === 'choice' && question.find) return <FindStage question={question} topicId={topicId} value={value} onChange={onChange} revealed={revealed} onReady={onReady} />;
+  if (question.type === 'choice' && question.model) return <NameStage question={question} topicId={topicId} value={value} revealed={revealed} onReady={onReady} />;
   const id = rest.join(':');
   if (question.type === 'choice' && kind === 'cases' && visuals?.cases[id]) return <CaseStage question={question} topicId={topicId} visual={visuals.cases[id]} value={value} onChange={onChange} revealed={revealed} />;
   if (question.type === 'order' && kind === 'layers' && visuals?.layers[id]) return <LayerStage question={question} topicId={topicId} visual={visuals.layers[id]} value={value} onChange={onChange} revealed={revealed} />;
@@ -43,7 +45,7 @@ export default function DrillStage({ question, value, onChange, revealed }: Stag
 }
 
 /** Draws a drill's picture, 3D or flat, from one description of what is on it. */
-function Picture({ picture, topicId, state, onTap, hint }: { picture: DrillPicture; topicId: string; state: DrillModelState; onTap?: (ref: string) => void; hint: string }) {
+function Picture({ picture, topicId, state, onTap, onReady, hint }: { picture: DrillPicture; topicId: string; state: DrillModelState; onTap?: (ref: string) => void; onReady?: () => void; hint: string }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const phone = useWindowDimensions().width < PHONE;
@@ -60,7 +62,7 @@ function Picture({ picture, topicId, state, onTap, hint }: { picture: DrillPictu
     const about = DRILL_SCENES[picture.scene];
     small = Boolean(about?.fine);
     if (about?.thickened) note = 'Thin nerves and vessels are drawn thicker than life so you can see them.';
-    body = <DrillModel scene={picture.scene} state={shown} onTap={onTap} />;
+    body = <DrillModel scene={picture.scene} state={shown} onTap={onTap} onReady={onReady} />;
   } else {
     const figure = getFigure(`${topicId}:${picture.figure}`);
     if (!figure) return null;
@@ -126,7 +128,20 @@ function CaseStage({ question, topicId, visual, value, onChange, revealed }: { q
   );
 }
 
-function FindStage({ question, topicId, value, onChange, revealed }: { question: ChoiceQuestion; topicId: string; value: Answer | undefined; onChange: (value: Answer) => void; revealed: boolean }) {
+/** One part of a 3D model to be named: it alone is solid, and green; everything else is faded, so a deep part shows through what covers it. */
+function NameStage({ question, topicId, value, revealed, onReady }: { question: ChoiceQuestion; topicId: string; value: Answer | undefined; revealed: boolean; onReady?: () => void }) {
+  const { scene, refs } = question.model!;
+  const right = refs[question.answer];
+  const wrong = revealed && typeof value === 'number' && value !== question.answer ? [refs[value]] : [];
+  const picture = useMemo<DrillPicture>(() => ({ scene, focus: refs, zoom: 0.85 }), [scene, refs]);
+  const state: DrillModelState = revealed
+    ? { tap: null, glow: [right], good: true, wrong, quiet: true, names: Object.fromEntries([right, ...wrong].map((ref) => [ref, question.options[refs.indexOf(ref)]])) }
+    : { tap: null, glow: [right], good: true, quiet: true };
+  const hint = revealed ? `Green is the part that was marked.${wrong.length ? ' Orange is what you chose.' : ''}` : `The part to name is solid green; everything else is faded. ${TURN}`;
+  return <Picture picture={picture} topicId={topicId} state={state} onReady={onReady} hint={hint} />;
+}
+
+function FindStage({ question, topicId, value, onChange, revealed, onReady }: { question: ChoiceQuestion; topicId: string; value: Answer | undefined; onChange: (value: Answer) => void; revealed: boolean; onReady?: () => void }) {
   const find = question.find!;
   const { refs } = find;
   const chosen = typeof value === 'number' ? value : null;
@@ -144,7 +159,7 @@ function FindStage({ question, topicId, value, onChange, revealed }: { question:
   const hint = revealed
     ? `${scene ? 'Green' : 'The tick'} is the right part.${wrong.length ? ` ${scene ? 'Orange' : 'The cross'} is what you tapped.` : ''}`
     : `${chosen !== null ? 'Marked. Tap another to change it, or check your answer.' : scene ? 'The four parts you can tap are solid; the rest is faded.' : 'Tap the pin whose line points to it.'} ${scene ? TURN : ''}`;
-  return <Picture picture={picture} topicId={topicId} state={state} hint={hint} onTap={(ref) => { if (!revealed && refs.includes(ref)) onChange(refs.indexOf(ref)); }} />;
+  return <Picture picture={picture} topicId={topicId} state={state} hint={hint} onReady={onReady} onTap={(ref) => { if (!revealed && refs.includes(ref)) onChange(refs.indexOf(ref)); }} />;
 }
 
 function LayerStage({ question, topicId, visual, value, onChange, revealed }: { question: OrderQuestion; topicId: string; visual: LayerVisual; value: Answer | undefined; onChange: (value: Answer) => void; revealed: boolean }) {

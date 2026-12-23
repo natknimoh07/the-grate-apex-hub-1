@@ -3,7 +3,7 @@
 // (/learn/quiz?exam=drill…) with 3D models and lecture diagrams (drill-stage.tsx); "Why is it there?" are flip cards here, each
 // with "Ask AI more". Content: src/data/anatomy-drills/.
 import { router } from 'expo-router';
-import { lazy, Suspense, useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState, useSyncExternalStore } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AiQuestionButton } from '@/components/learning/ai-study';
@@ -11,12 +11,15 @@ import { CourseCoverImage } from '@/components/learning/course-cover';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { lessonToText } from '@/data/ai-study';
 import { ANATOMY_DRILLS_COVER } from '@/data/course-covers';
 import { drillQuestions, type TopicDrills, type WhyCard } from '@/data/anatomy-drills';
 import { findLesson } from '@/data/curriculum';
+import { DRILL_SIZES, drillLength } from '@/data/exam-practice-rules';
+import { drillSize, setDrillSize, subscribeDrillSize } from '@/data/drill-size';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 
@@ -26,27 +29,28 @@ const WhyPicture = lazy(() => import('@/components/learning/drill-stage').then((
 /** The four ways in, for one topic (drills page and topic page). */
 export function DrillLaunchers({ drills, compact, hideWhy }: { drills: TopicDrills; compact?: boolean; hideWhy?: boolean }) {
   const styles = useThemedStyles(createStyles);
+  const size = useSyncExternalStore(subscribeDrillSize, drillSize, drillSize);
   const items: { icon: IconName; title: string; detail: string; count: number; onPress: () => void }[] = [
     {
       icon: 'grid',
       title: 'Stack the layers',
       detail: 'Put structures in order — front to back, outside in, along a route.',
       count: drills.layers.length,
-      onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'layers' })),
+      onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'layers', size })),
     },
     {
       icon: 'warning',
       title: 'What gets hit?',
       detail: 'An injury, a needle, a blockage: work out what it reaches or what follows.',
       count: drills.cases.length,
-      onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'cases' })),
+      onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'cases', size })),
     },
     {
       icon: 'search',
       title: 'Find it',
       detail: 'A name is given: tap the part on a 3D model or a lecture diagram, as in a practical exam.',
       count: drillQuestions(drills.topicId, 'find').length,
-      onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'find' })),
+      onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'find', size })),
     },
     {
       icon: 'info',
@@ -58,21 +62,25 @@ export function DrillLaunchers({ drills, compact, hideWhy }: { drills: TopicDril
   ];
   return (
     <View style={[styles.launchers, compact && styles.launchersCompact]}>
+      <View style={styles.size}>
+        <Text style={styles.sizeLabel}>How many questions?</Text>
+        <SegmentedControl label="How many questions?" options={DRILL_SIZES.map((value) => ({ value: String(value), label: value ? String(value) : 'All' }))} value={String(size)} onChange={(value) => setDrillSize(Number(value))} />
+      </View>
       {items.filter((item) => !(hideWhy && item.title === 'Why is it there?')).map((item) => (
-        <LaunchRow key={item.title} icon={item.icon} title={item.title} detail={item.detail} count={item.count} onPress={item.onPress} compact={compact} />
+        <LaunchRow key={item.title} icon={item.icon} title={item.title} detail={item.detail} count={item.count} asks={item.title === 'Why is it there?' ? undefined : drillLength(size, item.count)} onPress={item.onPress} compact={compact} />
       ))}
     </View>
   );
 }
 
-function LaunchRow({ icon, title, detail, count, onPress, compact }: { icon: IconName; title: string; detail: string; count: number; onPress: () => void; compact?: boolean }) {
+function LaunchRow({ icon, title, detail, count, asks, onPress, compact }: { icon: IconName; title: string; detail: string; count: number; asks?: number; onPress: () => void; compact?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   return (
     <Interactive
       onPress={onPress}
       disabled={count === 0}
-      accessibilityLabel={`${title}: ${count}`}
+      accessibilityLabel={asks === undefined ? `${title}: ${count}` : `${title}: ${asks} of ${count} questions`}
       style={({ hovered }) => [styles.launch, hovered && styles.launchHover]}
     >
       {/* The woodcut anatomy figure on every drill button (owner, 2026-12-22), shown whole. */}
@@ -81,7 +89,7 @@ function LaunchRow({ icon, title, detail, count, onPress, compact }: { icon: Ico
         <Text style={styles.launchTitle}>{title}</Text>
         {!compact ? <Text style={styles.muted}>{detail}</Text> : null}
       </View>
-      <Text style={styles.count}>{count}</Text>
+      <Text style={styles.count}>{asks === undefined || asks === count ? count : `${asks} of ${count}`}</Text>
       <Icon name="chevronRight" size={16} color={colors.textTertiary} />
     </Interactive>
   );
@@ -161,6 +169,8 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, minWidth: 0 },
     launchers: { gap: 8 },
+    size: { gap: 6, marginBottom: 4 },
+    sizeLabel: { fontSize: 13, fontWeight: '600', color: colors.text },
     launchersCompact: { gap: 4 },
     launch: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     launchHover: { borderColor: colors.primaryBorder },

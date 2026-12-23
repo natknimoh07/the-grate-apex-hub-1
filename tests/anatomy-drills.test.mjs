@@ -14,7 +14,7 @@ const { getQuestion, getConceptEntry, conceptKey } = await import('@/data/curric
 const { lessonToText } = await import('@/data/ai-study');
 const { DRILL_SCENES } = await import('@/data/anatomy-drills/scenes');
 const { getFigure } = await import('@/data/figures');
-const { examQuery, parseExam } = await import('@/data/exam-practice-rules');
+const { DRILL_SIZES, drillLength, examQuery, parseExam } = await import('@/data/exam-practice-rules');
 
 const STOP = new Set(
   'that this with from into than then them they their there where which while what when your have been were will would could should only also each both most more less very much many some such other about over under after before between because through along does done make made makes kind part parts side sides from first second third lies lying runs running called just like'.split(' ')
@@ -123,9 +123,9 @@ describe('anatomy drills', () => {
     assert.deepEqual(problems, []);
   });
 
-  it('"Find it" is never sent to a friend, who would only see the names', () => {
-    for (const file of ['src/data/stumps.ts', 'src/components/learning/stamp-question-button.tsx']) assert.match(readFileSync(file, 'utf8'), /!question\.find/, file);
-    assert.match(readFileSync('src/components/question-card.tsx', 'utf8'), /question\.find \? null : <ShareQuestionButton/);
+  it('"Find it" and 3D stations are never sent to a friend, who would only see the names', () => {
+    for (const file of ['src/data/stumps.ts', 'src/components/learning/stamp-question-button.tsx']) assert.match(readFileSync(file, 'utf8'), /!needsDrillPicture\(question\)/, file);
+    assert.match(readFileSync('src/components/question-card.tsx', 'utf8'), /needsDrillPicture\(question\) \? null : <ShareQuestionButton/);
   });
 
   it('survive the quiz link', () => {
@@ -133,6 +133,12 @@ describe('anatomy drills', () => {
       const exam = { kind: 'drill', topic: 'upper-limb', drill };
       assert.deepEqual(parseExam((name) => examQuery(exam)[name]?.toString()), exam);
     }
+    for (const size of DRILL_SIZES) {
+      const exam = { kind: 'drill', topic: 'upper-limb', drill: 'find', size };
+      assert.deepEqual(parseExam((name) => examQuery(exam)[name]?.toString()), exam);
+    }
+    assert.equal(parseExam((name) => ({ exam: 'drill', topic: 'upper-limb', drill: 'find', size: '-3' })[name]).size, undefined);
+    assert.deepEqual([undefined, 5, 50, 0].map((size) => drillLength(size, 13)), [10, 5, 13, 13]);
     assert.equal(parseExam((name) => ({ exam: 'drill', topic: '../x', drill: 'cases' })[name]), null);
     assert.equal(parseExam((name) => ({ exam: 'drill', topic: 'upper-limb', drill: 'draw' })[name]), null);
   });

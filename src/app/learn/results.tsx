@@ -2,7 +2,7 @@ import { calibration, confidenceSummary } from '@/data/learning/confidence';
 import { ShareQuizButton } from '@/components/learning/share-outside';
 import { bestSprint } from '@/data/learning/daily-practice';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
@@ -36,9 +36,11 @@ import type { ConceptMemory } from '@/data/learning/memory';
 import { describeDue, formatDuration } from '@/data/learning/time';
 import { useLearning } from '@/data/learning/use-learning';
 import { formatXp, XP_RULES } from '@/data/learning/xp-rules';
-import { type Answer, type ChoiceQuestion, correctAnswerText, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
+import { type Answer, type ChoiceQuestion, correctAnswerText, isAnswerComplete, isAnswerCorrect, modelSceneOf, type Question } from '@/data/questions';
 import { pastCourseOf, usePastQuestions } from '@/data/past-questions';
-import { bankSubject, examTitle, scoreByTopic, SUBJECT_NAME } from '@/data/exam-practice';
+import { examCovers, examTitle, scoreByTopic } from '@/data/exam-practice';
+import { micrographTopic } from '@/data/hb1-micro-spotter';
+import { canDrawModels } from '@/lib/webgl';
 import { canStump } from '@/data/stumps';
 import { type AttemptKind, type QuizAttempt, useQuizHistory } from '@/data/quiz-history';
 import { useRotatingCompliment, useRotatingRemark } from '@/hooks/use-learning-remark';
@@ -49,6 +51,7 @@ import { param, routes } from '@/lib/routes';
 const MAX_TRUSTED_SECONDS = 24 * 60 * 60;
 // How many answer reviews are drawn at first, and how many each "Show more" adds.
 const REVIEW_PAGE = 8;
+const DrillStage = lazy(() => import('@/components/learning/drill-stage'));
 
 const KIND_LABEL: Record<AttemptKind, string> = {
   lesson: 'QUIZ RESULTS',
@@ -165,7 +168,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
         ? 'Apex Challenge'
         : attempt.kind === 'practice'
           ? attempt.customQuiz?.exam
-            ? examTitle(attempt.customQuiz.exam, attempt.customQuiz.exam.kind === 'mock' ? SUBJECT_NAME[bankSubject(attempt.customQuiz.exam.bank) ?? 'anatomy'] : attempt.customQuiz.exam.kind === 'drill' ? getTopic(attempt.customQuiz.exam.topic)?.title : undefined)
+            ? examTitle(attempt.customQuiz.exam, examCovers(attempt.customQuiz.exam))
             : attempt.customQuiz
             ? 'Custom practice'
             : 'Practice'
@@ -269,7 +272,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
   const topicScores = useMemo(
     () =>
       exam && exam.kind !== 'weakest' && exam.kind !== 'pairs' && exam.kind !== 'drill'
-        ? scoreByTopic(rows.map((row) => ({ topic: getTopic(row.question.topicId)?.title ?? row.question.concept, correct: row.correct })))
+        ? scoreByTopic(rows.map((row) => ({ topic: getTopic(row.question.topicId ?? micrographTopic(row.question.id))?.title ?? row.question.concept, correct: row.correct })))
         : [],
     [exam, rows]
   );
@@ -570,6 +573,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
 
 function QuestionReview({ row, index, onStump }: { row: Row; index: number; onStump?: () => void }) {
   const styles = useThemedStyles(createStyles);
+  const [inThreeD, setInThreeD] = useState(false);
   const yourAnswer =
     row.answer === undefined
       ? null
@@ -589,6 +593,15 @@ function QuestionReview({ row, index, onStump }: { row: Row; index: number; onSt
       {row.question.figure ? <QuestionFigure figure={row.question.figure} revealed /> : null}
       {row.question.type === 'choice' && row.question.find && 'figure' in row.question.find ? <QuestionFigure figure={{ id: row.question.find.figure, spot: row.question.find.refs[0] }} revealed /> : null}
       {row.question.image ? <QuestionImage src={row.question.image} label={row.question.prompt} credit={row.question.imageCredit} /> : null}
+      {modelSceneOf(row.question) && canDrawModels() ? (
+        inThreeD ? (
+          <Suspense fallback={null}>
+            <DrillStage question={row.question as ChoiceQuestion} value={row.answer} onChange={() => undefined} revealed />
+          </Suspense>
+        ) : (
+          <Button label="See it on the 3D model" size="sm" variant="secondary" onPress={() => setInThreeD(true)} style={styles.stumpButton} />
+        )
+      ) : null}
       {!row.correct ? (
         <Text style={styles.reviewLine}>
           <Text style={styles.reviewLabel}>Your answer: </Text>

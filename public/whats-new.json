@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-23-spotter-topics",
+      "date": "2026-12-23",
+      "title": "Spotter: your topic, your time, now in 3D",
+      "points": [
+        "Pick the topics you want, such as Cardiovascular System, and any time per station up to 10 minutes.",
+        "New 3D stations: name the green part or tap the part asked for, then see it again in your results.",
+        "Anatomy drills: choose how many questions, from 5 to all of them."
+      ]
+    },
+    {
       "id": "2026-12-23-drills-3d",
       "date": "2026-12-23",
       "title": "Anatomy drills you can see and tap",
