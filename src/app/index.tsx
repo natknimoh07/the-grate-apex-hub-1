@@ -11,6 +11,7 @@ import { CommunityPostsFeed } from '@/components/social/community-posts-feed';
 import { FeedSideRail } from '@/components/social/feed-side-rail';
 import { NotificationBell } from '@/components/notifications';
 import { IconButton } from '@/components/ui/icon-button';
+import { setFindOpen } from '@/components/quick-find-store';
 import { Screen } from '@/components/ui/screen';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { useThemedStyles } from '@/hooks/use-theme';
@@ -29,6 +30,7 @@ export default function HomeScreen() {
           <LogoMark height={30} />
         </View>
         <View style={styles.headerActions}>
+          <IconButton icon="search" label="Find anything" onPress={() => setFindOpen(true)} />
           <NotificationBell />
           <ApexCoinButton />
           <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />

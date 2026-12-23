@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-23-find-anything-and-parts",
+      "date": "2026-12-23",
+      "title": "Find anything, and tidier pages",
+      "points": [
+        "Search every lesson, topic, tool and setting from Study, Explore, Feed or You (Ctrl K on a computer).",
+        "Study is now Courses, Practise and Progress, and can suggest what fits the time you have.",
+        "Explore, Settings, You, My Progress and course pages are easier to find your way around."
+      ]
+    },
+    {
       "id": "2026-12-23-study-cards-apex-ai-back",
       "date": "2026-12-23",
       "title": "Shorter course cards, Apex AI and Back",

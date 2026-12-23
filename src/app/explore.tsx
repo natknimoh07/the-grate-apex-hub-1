@@ -4,6 +4,9 @@ import { useMemo, useState } from 'react';
 import { Linking, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
+import { FindField } from '@/components/find-field';
+import { UpdateNotes } from '@/components/explore/update-notes';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { CardGrid } from '@/components/ui/card-grid';
 import { Icon } from '@/components/ui/icon';
 import { ExploreFeatureGroups } from '@/components/explore/feature-groups';
@@ -21,6 +24,7 @@ import { useProgress } from '@/data/progress';
 import { getRankProgress, LEAGUE_RULES, RANKS } from '@/data/ranks';
 import { CONTACT_EMAIL, openContactEmail, openWhatsAppGroup, WHATSAPP_HELP_GROUPS } from '@/lib/contact';
 import { routes } from '@/lib/routes';
+import { usePagePart } from '@/hooks/use-page-part';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { EXPLORE_TEAM, getExploreAnnouncements, getItemsByCategory, type ExploreAnnouncement, type ExploreItem } from '@/data/explore';
 import { ABOUT_US } from '@/data/about';
@@ -104,9 +108,10 @@ ${item.authors}` : ''}</Text>
 }
 
 function AnnouncementCard({ item }: { item: ExploreAnnouncement }) {
+  const colors = useTheme();
   const styles = useThemedStyles(createStyles);
   const label = item.status === 'available' ? 'Available' : item.status === 'preview' ? 'Preview' : 'Coming soon';
-  return <Card style={styles.announcementCard}><View style={styles.announcementHeader}><Icon name="sparkle" size={18} color="#0A1F5C" /><Pill label={`${new Date(`${item.publishedAt}T00:00:00`).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })} · ${label}`} tone="gold" /></View><Text style={styles.featureTitle}>{item.title}</Text><Text style={styles.featureDescription}>{item.summary}</Text></Card>;
+  return <Card style={styles.announcementCard}><View style={styles.announcementHeader}><Icon name="sparkle" size={18} color={colors.accentText} /><Pill label={`${new Date(`${item.publishedAt}T00:00:00`).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })} · ${label}`} tone="gold" /></View><Text style={styles.featureTitle}>{item.title}</Text><Text style={styles.featureDescription}>{item.summary}</Text></Card>;
 }
 
 // The four first steps, under the welcome (links to the real places).
@@ -117,7 +122,11 @@ const START_HERE: readonly { icon: 'learn' | 'home' | 'social' | 'sparkle'; labe
   { icon: 'sparkle', label: 'Make it yours', detail: 'Interface and theme', href: '/settings' },
 ];
 
+// Explore in four parts (2026-12-23; it was one page about 13 phone screens long). Discovery is still first.
+const EXPLORE_PARTS = ['discover', 'guide', 'new', 'about'] as const;
+
 export default function ExploreScreen() {
+  const [part, setPart] = usePagePart('part', EXPLORE_PARTS, 'discover');
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const weeklySession = useWeeklyExploreSession();
@@ -139,6 +148,23 @@ export default function ExploreScreen() {
       <BackLink fallback={'/' as never} />
       <PageHeader eyebrow="The GrAte Apex Hub guide" title="Explore" subtitle="A friendly guide to studying, connecting and growing with GrAte Apex Hub." />
 
+      <View style={styles.finder}>
+        <FindField />
+        <SegmentedControl
+          label="Parts of Explore"
+          value={part}
+          onChange={setPart}
+          options={[
+            { value: 'discover', label: 'Discover' },
+            { value: 'guide', label: 'App guide' },
+            { value: 'new', label: 'What’s new' },
+            { value: 'about', label: 'About' },
+          ]}
+        />
+      </View>
+
+      {part === 'discover' ? (
+      <>
       {/* Discovery first (owner request): concepts, connections and research; the
           welcome and the simulations follow. */}
 
@@ -161,8 +187,12 @@ export default function ExploreScreen() {
       {research.status === 'loading' ? <Text style={styles.weekNote}>Finding this week’s research…</Text> : null}
       {research.status === 'offline' ? <Text style={styles.weekNote}>This week’s research couldn’t be loaded right now — showing earlier summaries.</Text> : null}
       <CardGrid minItemWidth={280} maxColumns={2}>{research.items.map((item) => <LiveResearchCard key={item.id} item={item} />)}{[...getItemsByCategory('research'), ...weeklyItems.filter((item) => item.category === 'research')].map((item) => <DiscoveryCard key={item.id} item={item} />)}</CardGrid>
+      </>
+      ) : null}
 
-      <View style={[styles.introGrid, styles.section]}>
+      {part === 'guide' ? (
+      <>
+      <View style={styles.introGrid}>
         <Card style={styles.introCard}>
           <View style={styles.introBrand}><Icon name="sparkle" size={22} color={colors.accentText} /><Text style={styles.introLabel}>WELCOME TO GrAte Apex Hub</Text></View>
           <Text style={styles.introTitle}>Learn your way. Rise together.</Text>
@@ -199,10 +229,22 @@ export default function ExploreScreen() {
       <SectionHeader title="GrAte Apex Hub feature guide" subtitle="A plain-language guide to the app, its systems and the features you can explore." style={styles.section} />
       {/* A guided tour of every feature (owner request: a simulation, not a wall of cards). */}
       <FeatureGuideSimulator />
-      <SectionHeader title="What's New" subtitle="Dated product updates, kept separate from medical research." style={styles.section} />
-      <CardGrid minItemWidth={270} maxColumns={2}>{getExploreAnnouncements().map((item) => <AnnouncementCard key={item.id} item={item} />)}</CardGrid>
+      <Journey />
+      </>
+      ) : null}
 
-      <SectionHeader title="About GrAte Apex Hub" subtitle="A learning companion built around your course material and your study circle." style={styles.section} />
+      {part === 'new' ? (
+      <>
+      <SectionHeader title="What’s new" subtitle="The latest changes to the app, newest first." style={styles.firstSection} />
+      <UpdateNotes />
+      <SectionHeader title="Announcements" subtitle="Dated product updates, kept separate from medical research." style={styles.section} />
+      <CardGrid minItemWidth={270} maxColumns={2}>{getExploreAnnouncements().map((item) => <AnnouncementCard key={item.id} item={item} />)}</CardGrid>
+      </>
+      ) : null}
+
+      {part === 'about' ? (
+      <>
+      <SectionHeader title="About GrAte Apex Hub" subtitle="A learning companion built around your course material and your study circle." style={styles.firstSection} />
       <Card style={styles.aboutCard}>
         <Text style={styles.featureDescription}>{ABOUT_US}</Text>
       </Card>
@@ -233,8 +275,8 @@ export default function ExploreScreen() {
           </Interactive>
         ))}
       </Card>
-
-      <Journey />
+      </>
+      ) : null}
     </Screen>
   );
 }
@@ -346,6 +388,7 @@ function createStyles(colors: ThemeColors) {
     flex: { flex: 1, minWidth: 0 },
     section: { marginTop: 34 },
     firstSection: { marginTop: 4 },
+    finder: { gap: 12, marginBottom: 20 },
     weekPill: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginTop: 4, marginBottom: 6 },
     weekNote: { fontSize: 13, color: colors.textSecondary, marginBottom: 8 },
     introGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, alignItems: 'stretch' },

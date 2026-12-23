@@ -19,6 +19,8 @@ import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { IconButton } from '@/components/ui/icon-button';
+import { CardGrid } from '@/components/ui/card-grid';
+import { setFindOpen } from '@/components/quick-find-store';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Columns, PageHeader, Screen, SectionHeader } from '@/components/ui/screen';
 import { webStyle } from '@/components/ui/web';
@@ -262,39 +264,30 @@ export default function ProfileScreen() {
     </Card>
   );
 
+  // The pages that belong to You, straight under your name (2026-12-23; they were at the very bottom).
   const menu = (
-    <View style={[styles.menu, elevation(colors, 1)]}>
-      {menuItems.map((item, index) => (
+    <CardGrid minItemWidth={150} maxColumns={5} gap={10} style={styles.menu}>
+      {menuItems.map((item) => (
         <Interactive
           key={item.label}
           onPress={() => router.push(item.href)}
           accessibilityRole="link"
-          accessibilityLabel={item.label}
-          style={({ hovered }) => [styles.menuItem, index > 0 && styles.menuDivider, hovered && styles.menuHover]}
+          accessibilityLabel={`${item.label}. ${item.detail}`}
+          style={({ hovered }) => [styles.menuItem, hovered && styles.menuHover]}
         >
-          {({ hovered }) => (
-            <>
-              <View style={styles.menuIcon}>
-                <Icon name={item.icon} size={18} color={colors.primaryText} />
-              </View>
-              <View style={styles.flex}>
-                <Text style={styles.menuText}>{item.label}</Text>
-                <Text style={styles.menuDetail}>{item.detail}</Text>
-              </View>
-              <Icon name="chevronRight" size={18} color={hovered ? colors.text : colors.textTertiary} />
-            </>
-          )}
+          <Icon name={item.icon} size={20} color={colors.primaryText} />
+          <Text style={styles.menuText} numberOfLines={1}>{item.label}</Text>
         </Interactive>
       ))}
-    </View>
+    </CardGrid>
   );
 
   return (
     <Screen width="content">
       <BackLink fallback={'/' as never} />
-      <PageHeader title="You" subtitle="Your identity, connections and achievements." right={<IconButton icon="settings" label="Settings" onPress={() => router.push('/settings' as Href)} />} />
+      <PageHeader title="You" subtitle="Your identity, connections and achievements." right={<IconButton icon="search" label="Find anything" onPress={() => setFindOpen(true)} />} />
       {identity}
-      <View style={styles.gap} />
+      {menu}
       <AvatarPicker visible={avatarPickerOpen} onClose={() => setAvatarPickerOpen(false)} />
       {desktop ? (
         <Columns
@@ -303,15 +296,14 @@ export default function ProfileScreen() {
             <View style={styles.column}>
               {statGrid}
               {achievementsCard}
+              <PersonalGoalsCard />
             </View>
           }
           side={
             <View style={styles.column}>
               <RankProgressCard lifetimeXp={progress.xp} />
-              <PersonalGoalsCard />
               {socialConnections}
               {recommendationsCard}
-              {menu}
             </View>
           }
         />
@@ -323,7 +315,6 @@ export default function ProfileScreen() {
           {achievementsCard}
           {socialConnections}
           {recommendationsCard}
-          {menu}
         </View>
       )}
       {user?.uid ? (
@@ -372,7 +363,6 @@ function RecommendedFriendRow({ person }: { person: SocialRecommendation }) {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, minWidth: 0 },
-    gap: { height: 16 },
     column: { gap: 16 },
     pressed: { transform: [{ scale: 0.97 }] },
     identity: {
@@ -476,7 +466,7 @@ function createStyles(colors: ThemeColors) {
       borderColor: colors.hairline,
       ...elevation(colors, 1),
     },
-    statDesktop: { width: '31.8%', flexGrow: 1 },
+    statDesktop: { width: '22%', flexGrow: 1 },
     statMobile: { width: '30%', flexGrow: 1, minWidth: 96 },
     statValue: { ...Type.numeral, fontSize: 22, color: colors.text, marginTop: 4 },
     statLabel: { fontSize: 12, fontWeight: '700', color: colors.textSecondary },
@@ -513,12 +503,9 @@ function createStyles(colors: ThemeColors) {
     achievementMarkEarned: { backgroundColor: colors.accent, borderColor: colors.accent },
     achievementTitle: { fontSize: 12.5, fontWeight: '800', color: colors.text, textAlign: 'center' },
     achievementDetail: { fontSize: 11, lineHeight: 15, color: colors.textTertiary, textAlign: 'center' },
-    menu: { backgroundColor: colors.surface, borderRadius: Radius.lg, borderWidth: 1, borderColor: colors.hairline, overflow: 'hidden' },
-    menuItem: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 13, paddingHorizontal: 14 },
-    menuDivider: { borderTopWidth: 1, borderTopColor: colors.divider },
-    menuHover: { backgroundColor: colors.surfaceMuted },
-    menuIcon: { width: 36, height: 36, borderRadius: 11, backgroundColor: colors.primarySubtle, alignItems: 'center', justifyContent: 'center' },
-    menuText: { fontSize: 15, fontWeight: '700', color: colors.text },
-    menuDetail: { fontSize: 12, color: colors.textTertiary, marginTop: 1 },
+    menu: { marginTop: 12, marginBottom: 16 },
+    menuItem: { flexGrow: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 50, paddingHorizontal: 14, borderRadius: Radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    menuHover: { borderColor: colors.primaryBorder, backgroundColor: colors.surfaceMuted },
+    menuText: { flex: 1, minWidth: 0, fontSize: 14, fontWeight: '700', color: colors.text },
   });
 }

@@ -17,6 +17,8 @@ import { LearningWelcomeAtmosphere } from '@/components/learning/learning-welcom
 import { MemoryDistribution } from '@/components/learning/memory-ui';
 import { NextActionHero, NextActionList } from '@/components/learning/next-action-card';
 import { PersonalGoalsCard } from '@/components/learning/personal-goals-card';
+import { TimePicker } from '@/components/learning/time-picker';
+import { FindField } from '@/components/find-field';
 import { QuestionOfTheDay } from '@/components/learning/question-of-the-day';
 import { CardGrid } from '@/components/ui/card-grid';
 import { type Tile, TileGrid } from '@/components/ui/tile-grid';
@@ -30,6 +32,7 @@ import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { Columns, PageHeader, Screen, SectionHeader } from '@/components/ui/screen';
+import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { CLASS_IDS, classLessonCompletion, classLessonIds, firstIncompleteClassBefore, isClassAhead, makeClassSelection, readAcademicTrial, readClassSelection, sameClassSelection, subjectsForClass, type ClassSelection } from '@/data/class-curriculum';
 import { contentTopics } from '@/data/content-catalog';
@@ -47,6 +50,7 @@ import { useDisplayName } from '@/data/user';
 import { getSubjectStatus, getSubjectStatusLabel, subjects } from '@/data/subjects';
 import { useAuth } from '@/hooks/use-auth';
 import { useExperience } from '@/hooks/use-experience';
+import { usePagePart } from '@/hooks/use-page-part';
 import { useGreeting } from '@/hooks/use-greeting';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { isHighYieldPromoActive } from '@/data/high-yield-promo';
@@ -61,6 +65,10 @@ const TILE_GROUPS: readonly { label: string; ids: readonly string[] }[] = [
   { label: 'Build and rehearse', ids: ['custom', 'spotter', 'mock', 'scheduled-mocks'] },
   { label: 'Plan and tools', ids: ['planner', 'focus', 'chat'] },
 ];
+
+// Study in three parts (owner asked for a better organised app, 2026-12-23): what to learn, ways to
+// practise, and how it is going. Every earlier section is still here, in the owner's order.
+const STUDY_PARTS = ['courses', 'practise', 'progress'] as const;
 
 // Learn — the academic workspace: what to do next, every subject, and the
 // topics in progress. All numbers come from the learning engine.
@@ -101,6 +109,7 @@ export default function LearnScreen() {
     [quizzes]
   );
   const [openingPairs, setOpeningPairs] = useState(false);
+  const [part, setPart] = usePagePart('part', STUDY_PARTS, 'courses');
   const weekStart = new Date(now);
   weekStart.setHours(0, 0, 0, 0);
   weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
@@ -472,8 +481,23 @@ export default function LearnScreen() {
     </Card>
   );
   const qotd = <QuestionOfTheDay />;
+  // What is waiting for today, shown on the Practise part's label.
+  const waiting = tileGroups[0]?.label === 'Start here' ? tileGroups[0].tiles.filter((tile) => tile.badge && tile.id !== 'past').length : 0;
   const studyHub = (
     <View style={styles.column}>
+      <FindField label="Find a topic, lesson or tool" />
+      <SegmentedControl
+        label="Parts of Study"
+        value={part}
+        onChange={setPart}
+        options={[
+          { value: 'courses', label: 'Courses' },
+          { value: 'practise', label: 'Practise', count: waiting },
+          { value: 'progress', label: 'Progress' },
+        ]}
+      />
+      {part === 'courses' ? (
+      <>
       {wrappedCard}
       {viewingOwnClass ? <PaperMockCard classId={ownSelection?.classId} now={now} /> : null}
       {/* The courses come first, then the Question of the Day (owner, 2026-12-20); it glows until it is answered. */}
@@ -490,7 +514,12 @@ export default function LearnScreen() {
         />
       ) : null}
       <DailyQuestCard onStep={questStep} canDo={questCanDo} ready={historyReady} weakestLeft={weakest} />
-      <SectionHeader title="Practise and plan" subtitle="Ways to practise beyond the lessons, and your week." style={styles.hubSection} />
+      </>
+      ) : null}
+      {part === 'practise' ? (
+      <>
+      <TimePicker tiles={studyTiles} />
+      <SectionHeader title="Practise and plan" subtitle="Ways to practise beyond the lessons." style={styles.hubSection} />
       {doneNote ? <Text style={styles.doneToday}>Done for today: {doneNote}. {doneToday.size === 1 ? 'It comes' : 'They come'} back tomorrow.</Text> : null}
       {tileGroups.map((group) => (
         <View key={group.label} style={styles.tileGroup}>
@@ -498,7 +527,16 @@ export default function LearnScreen() {
           <TileGrid columns={4} tiles={group.tiles} />
         </View>
       ))}
-      <SectionHeader title="Your progress" subtitle="Your rank, this week and your goals." style={styles.hubSection} />
+      </>
+      ) : null}
+      {part === 'progress' ? (
+      <>
+      <SectionHeader
+        title="Your progress"
+        subtitle="Your rank, this week and your goals."
+        style={styles.partHeading}
+        right={<Button label="See everything" variant="ghost" size="sm" onPress={() => router.push(routes.progress())} />}
+      />
       {/* This week on the left (wider); rank and goals stacked on the right, matching its height. */}
       <View style={styles.progressRow}>
         <View style={styles.progressWide}><LearningWeekCard /></View>
@@ -508,6 +546,8 @@ export default function LearnScreen() {
         </View>
       </View>
       {reviewCalendar}
+      </>
+      ) : null}
     </View>
   );
 
@@ -677,6 +717,7 @@ function createStyles(colors: ThemeColors) {
     toolGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' },
     // A clear pause before each section heading (docs/design-system.md: 24 between sections).
     hubSection: { marginTop: 24, marginBottom: 4 },
+    partHeading: { marginTop: 4, marginBottom: 0 },
     doneToday: { fontSize: 13, color: colors.successText, marginBottom: 6 },
     tileGroup: { gap: 8, marginTop: 10 },
     tileGroupLabel: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: colors.textTertiary },

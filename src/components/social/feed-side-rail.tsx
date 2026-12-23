@@ -83,8 +83,8 @@ export function FeedSideRail() {
       <View style={styles.footer}>
         <Text style={styles.footerLinks}>
           {[
-            ['About', '/explore'],
-            ['Help', '/settings'],
+            ['About', '/explore?part=about'],
+            ['Help', '/settings?section=help'],
             ['Privacy', '/privacy'],
             ['Terms', '/terms'],
           ].map(([label, href], index) => (
