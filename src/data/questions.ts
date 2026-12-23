@@ -71,6 +71,9 @@ export type ChoiceQuestion = QuestionBase & {
   find?: { scene: string; refs: readonly string[] } | { figure: string; refs: readonly string[] };
   // Spotter, "name the lit part": the part is lit on a 3D model. `refs` are the parts, in the order of `options`.
   model?: { scene: string; refs: readonly string[] };
+  // Micrograph drills (data/micrographs): answered on the picture itself, so the plain option list is not shown for
+  // "Work it out" (clue by clue) and "Tap it" (`part`: what to tap). `pics` are the micrographs it shows.
+  micro?: { drill: 'work' | 'same' | 'tap'; pics: readonly string[]; part?: string };
 };
 
 export type MultiQuestion = QuestionBase & {
@@ -393,7 +396,7 @@ export function stableShuffle(count: number, seed: string) {
 }
 
 /** Asked on a drill's own picture, so it makes no sense where that picture is not shown (a share, a stamp). */
-export const needsDrillPicture = (question: Question) => question.type === 'choice' && Boolean(question.find || question.model);
+export const needsDrillPicture = (question: Question) => question.type === 'choice' && Boolean(question.find || question.model || question.micro);
 
 /** The 3D scene a question is asked on, if it is asked on one. */
 export const modelSceneOf = (question: Question): string | null =>

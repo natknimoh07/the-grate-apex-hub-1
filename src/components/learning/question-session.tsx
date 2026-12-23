@@ -4,6 +4,7 @@ import { Text } from '@/components/ui/text';
 
 import { QuestionCard } from '@/components/question-card';
 import { isDrillQuestionId } from '@/data/anatomy-drills';
+import { isMicrographQuestionId } from '@/data/micrographs';
 import { DRILL_MODELS, prefetchDrillModel } from '@/components/learning/drill-model';
 import { OwnerPdfExport } from '@/components/learning/owner-pdf-export';
 import { QuestionNote } from '@/components/learning/question-note';
@@ -323,10 +324,20 @@ export function QuestionSession({
     }
     // A lucky guess waits like a wrong answer, so its note can be read; a drill waits so its picture
     // (the part lighting up, the layers coming off) can be watched.
-    if (correct && confidence[question.id] !== 'guess' && !isDrillQuestionId(question.id)) {
+    if (correct && confidence[question.id] !== 'guess' && !isDrillQuestionId(question.id) && !isMicrographQuestionId(question.id)) {
       clearTimer();
       advanceTimer.current = setTimeout(() => go(index + 1), AUTO_ADVANCE_CORRECT_MS);
     }
+  }
+
+  // "Work it out": the last clue was changed, so there is no answer until the clues lead somewhere again.
+  function clearAnswer() {
+    if (!question || recorded.has(question.id)) return;
+    setAnswers((previous) => {
+      const next = { ...previous };
+      delete next[question.id];
+      return next;
+    });
   }
 
   function skip() {
@@ -542,6 +553,7 @@ export function QuestionSession({
             onStar={() => void toggleStar(question.id).catch(() => undefined)}
             value={answers[question.id]}
             onChange={select}
+            onClear={clearAnswer}
             revealed={isChecked}
             heading={`QUESTION ${index + 1} OF ${total}`}
             shuffleSeed={`${seed}:${question.id}`}

@@ -25,7 +25,13 @@ export type ExamSettings =
   /** Confused pairs: the answers the learner mixes up, asked side by side. */
   | { kind: 'pairs' }
   /** Anatomy drills (2026-10-28): "Stack the layers", "What gets hit?" or "Find it" (2026-12-23) for one topic; size: how many questions (0 = all, missing = DRILL_SIZE). */
-  | { kind: 'drill'; topic: string; drill: 'layers' | 'cases' | 'find'; size?: number };
+  | { kind: 'drill'; topic: string; drill: 'layers' | 'cases' | 'find'; size?: number }
+  /** Micrograph drills (2026-12-23). `scope`: a set (epithelium…), a Microanatomy topic (all its sets) or 'all'; size as above. */
+  | { kind: 'micro'; scope: string; drill: MicroDrill; size?: number };
+
+/** The micrograph drills (data/micrographs/questions.ts). */
+export type MicroDrill = 'name' | 'work' | 'same' | 'tap';
+const MICRO_TITLE: Record<MicroDrill, string> = { name: 'Name it', work: 'Work it out', same: 'Same or not?', tap: 'Tap it' };
 
 export const MOCK_SIZES = [20, 40, 60, 100] as const;
 export const MOCK_MINUTES = [15, 30, 45, 60, 90, 120] as const;
@@ -82,6 +88,13 @@ export function parseExam(get: (name: string) => string | undefined): ExamSettin
     const size = Number(get('size') ?? NaN);
     return { kind: 'drill', topic, drill, ...(Number.isInteger(size) && size >= 0 && size <= 500 ? { size } : {}) };
   }
+  if (kind === 'micro') {
+    const scope = get('scope') ?? '';
+    const drill = get('drill') ?? '';
+    if (!/^[a-z0-9-]+$/.test(scope) || !Object.hasOwn(MICRO_TITLE, drill)) return null;
+    const size = Number(get('size') ?? NaN);
+    return { kind: 'micro', scope, drill: drill as MicroDrill, ...(Number.isInteger(size) && size >= 0 && size <= 500 ? { size } : {}) };
+  }
   if (kind === 'mock') {
     const bank = get('bank') ?? '';
     if (!/^hb2-[a-z]+$/.test(bank)) return null;
@@ -124,6 +137,8 @@ export function examQuery(exam: ExamSettings): Record<string, string | number> {
       };
     case 'drill':
       return { exam: 'drill', topic: exam.topic, drill: exam.drill, ...(exam.size !== undefined ? { size: exam.size } : {}) };
+    case 'micro':
+      return { exam: 'micro', scope: exam.scope, drill: exam.drill, ...(exam.size !== undefined ? { size: exam.size } : {}) };
     case 'weakest':
     case 'daily':
     case 'sprint':
@@ -149,6 +164,8 @@ export function examTitle(exam: ExamSettings, courseName?: string): string {
       return 'Confused pairs';
     case 'drill':
       return `${exam.drill === 'layers' ? 'Stack the layers' : exam.drill === 'find' ? 'Find it' : 'What gets hit?'}${courseName ? ` · ${courseName}` : ''}`;
+    case 'micro':
+      return `${MICRO_TITLE[exam.drill]}${courseName ? ` · ${courseName}` : ''}`;
   }
 }
 

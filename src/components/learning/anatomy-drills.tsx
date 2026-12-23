@@ -18,7 +18,8 @@ import { lessonToText } from '@/data/ai-study';
 import { ANATOMY_DRILLS_COVER } from '@/data/course-covers';
 import { drillQuestions, type TopicDrills, type WhyCard } from '@/data/anatomy-drills';
 import { findLesson } from '@/data/curriculum';
-import { DRILL_SIZES, drillLength } from '@/data/exam-practice-rules';
+import { DRILL_SIZES, drillLength, type MicroDrill } from '@/data/exam-practice-rules';
+import { MICRO_DRILLS, micrographQuestions, microSetsFor } from '@/data/micrographs';
 import { drillSize, setDrillSize, subscribeDrillSize } from '@/data/drill-size';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
@@ -62,10 +63,7 @@ export function DrillLaunchers({ drills, compact, hideWhy }: { drills: TopicDril
   ];
   return (
     <View style={[styles.launchers, compact && styles.launchersCompact]}>
-      <View style={styles.size}>
-        <Text style={styles.sizeLabel}>How many questions?</Text>
-        <SegmentedControl label="How many questions?" options={DRILL_SIZES.map((value) => ({ value: String(value), label: value ? String(value) : 'All' }))} value={String(size)} onChange={(value) => setDrillSize(Number(value))} />
-      </View>
+      <DrillSizePicker />
       {items.filter((item) => !(hideWhy && item.title === 'Why is it there?')).map((item) => (
         <LaunchRow key={item.title} icon={item.icon} title={item.title} detail={item.detail} count={item.count} asks={item.title === 'Why is it there?' ? undefined : drillLength(size, item.count)} onPress={item.onPress} compact={compact} />
       ))}
@@ -73,7 +71,55 @@ export function DrillLaunchers({ drills, compact, hideWhy }: { drills: TopicDril
   );
 }
 
-function LaunchRow({ icon, title, detail, count, asks, onPress, compact }: { icon: IconName; title: string; detail: string; count: number; asks?: number; onPress: () => void; compact?: boolean }) {
+/** How many questions a drill asks (the learner's last choice, shared by every drill). */
+function DrillSizePicker() {
+  const styles = useThemedStyles(createStyles);
+  const size = useSyncExternalStore(subscribeDrillSize, drillSize, drillSize);
+  return (
+    <View style={styles.size}>
+      <Text style={styles.sizeLabel}>How many questions?</Text>
+      <SegmentedControl label="How many questions?" options={DRILL_SIZES.map((value) => ({ value: String(value), label: value ? String(value) : 'All' }))} value={String(size)} onChange={(value) => setDrillSize(Number(value))} />
+    </View>
+  );
+}
+
+const MICRO_ICON: Record<MicroDrill, IconName> = { name: 'image', work: 'search', same: 'grid', tap: 'pin' };
+
+/** The micrograph drills (2026-12-23; data/micrographs). `scope`: a set, a Microanatomy topic or 'all'. */
+export function MicrographLaunchers({ scope, scopes, onScope, compact }: { scope: string; scopes: readonly { id: string; title: string }[]; onScope: (id: string) => void; compact?: boolean }) {
+  const styles = useThemedStyles(createStyles);
+  const size = useSyncExternalStore(subscribeDrillSize, drillSize, drillSize);
+  return (
+    <View style={[styles.launchers, compact && styles.launchersCompact]}>
+      {scopes.length > 1 ? (
+        <View style={styles.scopes} accessibilityRole="tablist">
+          {scopes.map((item) => {
+            const on = item.id === scope;
+            return (
+              <Interactive key={item.id} onPress={() => onScope(item.id)} accessibilityRole="tab" accessibilityState={{ selected: on }} style={({ hovered }) => [styles.scope, on && styles.scopeOn, hovered && !on && styles.scopeHover]}>
+                <Text style={[styles.scopeText, on && styles.scopeTextOn]}>{item.title}</Text>
+              </Interactive>
+            );
+          })}
+        </View>
+      ) : null}
+      <DrillSizePicker />
+      {MICRO_DRILLS.map((drill) => {
+        const count = micrographQuestions(scope, drill.id).length;
+        return <LaunchRow key={drill.id} icon={MICRO_ICON[drill.id]} title={drill.title} detail={drill.detail} count={count} asks={drillLength(size, count)} picture={false} onPress={() => router.push(routes.exam({ kind: 'micro', scope, drill: drill.id, size }))} compact={compact} />;
+      })}
+    </View>
+  );
+}
+
+/** The micrograph drills of one Microanatomy topic (its page): each of its sets, or all of them mixed. */
+export function TopicMicrographs({ topicId }: { topicId: string }) {
+  const sets = microSetsFor(topicId);
+  const [scope, setScope] = useState(topicId);
+  return <MicrographLaunchers compact scope={scope} scopes={sets.length > 1 ? [{ id: topicId, title: 'All mixed' }, ...sets] : []} onScope={setScope} />;
+}
+
+function LaunchRow({ icon, title, detail, count, asks, onPress, compact, picture = true }: { picture?: boolean; icon: IconName; title: string; detail: string; count: number; asks?: number; onPress: () => void; compact?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   return (
@@ -84,7 +130,7 @@ function LaunchRow({ icon, title, detail, count, asks, onPress, compact }: { ico
       style={({ hovered }) => [styles.launch, hovered && styles.launchHover]}
     >
       {/* The woodcut anatomy figure on every drill button (owner, 2026-12-22), shown whole. */}
-      <CourseCoverImage cover={ANATOMY_DRILLS_COVER} style={styles.launchPicture} />
+      {picture ? <CourseCoverImage cover={ANATOMY_DRILLS_COVER} style={styles.launchPicture} /> : <View style={styles.launchIcon}><Icon name={icon} size={18} color={colors.primaryText} /></View>}
       <View style={styles.flex}>
         <Text style={styles.launchTitle}>{title}</Text>
         {!compact ? <Text style={styles.muted}>{detail}</Text> : null}
@@ -169,6 +215,13 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, minWidth: 0 },
     launchers: { gap: 8 },
+    scopes: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 6 },
+    scope: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    scopeOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+    scopeHover: { borderColor: colors.primaryBorder },
+    scopeText: { fontSize: 13, fontWeight: '600', color: colors.text },
+    scopeTextOn: { color: colors.onPrimary },
+    launchIcon: { width: 38, height: 38, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle },
     size: { gap: 6, marginBottom: 4 },
     sizeLabel: { fontSize: 13, fontWeight: '600', color: colors.text },
     launchersCompact: { gap: 4 },

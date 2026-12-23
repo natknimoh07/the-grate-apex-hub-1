@@ -2,6 +2,7 @@
 // "Which organ / tissue is this?" asked on the picture itself. Generated with the atlas lessons
 // (src/data/hb1-lessons/anatomy-atlas-*.ts); pictures that may be misidentified are left out.
 import { registerExtraQuestions } from '@/data/curriculum';
+import { getMicrograph, picturesOf, setOfTissue } from '@/data/micrographs';
 import type { ChoiceQuestion } from '@/data/questions';
 
 // [picture, 'o' organ | 't' tissue, answer, three wrong options, explanation]
@@ -244,15 +245,20 @@ const DIGESTIVE = new Set(
 export function micrographTopic(questionId: string): string | null {
   if (!questionId.startsWith('micro:')) return null;
   const picture = questionId.slice(6);
+  const drill = picturesOf(questionId)[0];
+  if (drill) return setOfTissue(drill.tissue).topicId;
   return RESPIRATORY.has(picture) ? 'respiratory-system-micro' : DIGESTIVE.has(picture) ? 'gastrointestinal-system-micro' : 'histology';
 }
 
 let built: ChoiceQuestion[] | null = null;
 
-/** The atlas micrographs as spotter questions, registered so they are found by id (results, weakest 20). */
+/**
+ * The atlas micrographs asked before the micrograph drills (data/micrographs), which now ask most of them from
+ * clean pictures. The rest are only kept so that old results and weakest 20 still find them: they are no longer drawn.
+ */
 export function hb1MicroSpotterQuestions(): ChoiceQuestion[] {
   if (built) return built;
-  built = ROWS.map(([pic, kind, answer, a, b, c, explanation]) => ({
+  built = ROWS.filter(([pic]) => !getMicrograph(pic)).map(([pic, kind, answer, a, b, c, explanation]) => ({
     id: `micro:${pic}`,
     prompt: kind === 'o' ? 'Which organ is this micrograph from?' : 'Which tissue or structure is shown?',
     concept: answer,

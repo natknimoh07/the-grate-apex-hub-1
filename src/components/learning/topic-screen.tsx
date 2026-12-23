@@ -8,8 +8,9 @@ import { TopicSummaryLink } from '@/components/learning/quick-summaries';
 import { ClassAccessCard } from '@/components/learning/class-access-card';
 import { MemoryDistribution, MemoryStateBadge } from '@/components/learning/memory-ui';
 import { MemoryMap } from '@/components/learning/memory-map';
-import { DrillLaunchers } from '@/components/learning/anatomy-drills';
+import { DrillLaunchers, TopicMicrographs } from '@/components/learning/anatomy-drills';
 import { drillsFor } from '@/data/anatomy-drills';
+import { microSetsFor } from '@/data/micrographs';
 import { Breadcrumbs, StatTile, BackLink } from '@/components/learning/nav-bits';
 import { NextActionHero } from '@/components/learning/next-action-card';
 import { LectureSource } from '@/components/learning/lecture-source';
@@ -111,6 +112,13 @@ export function TopicScreen({ topicId }: { topicId: string | undefined }) {
         <Card style={styles.progressCard}>
           <Text style={styles.cardKicker}>LEARN WHERE THINGS ARE</Text>
           <DrillLaunchers drills={drillsFor(topic.id)!} compact />
+        </Card>
+      ) : null}
+
+      {microSetsFor(topic.id).length ? (
+        <Card style={styles.progressCard}>
+          <Text style={styles.cardKicker}>LEARN TO READ MICROGRAPHS</Text>
+          <TopicMicrographs topicId={topic.id} />
         </Card>
       ) : null}
 

@@ -27,6 +27,7 @@ import { elevation, Type, type ThemeColors } from '@/constants/theme';
 import { difficultyLabel } from '@/data/lesson-types';
 import { useAnswerBouncePreference } from '@/data/settings';
 import { aiLessonForQuestion, courseNameForQuestion } from '@/data/ai-context';
+import { picturesOf } from '@/data/micrographs';
 import type { ExplainItem } from '@/lib/ai-study-api';
 import {
   type Answer,
@@ -48,6 +49,8 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // The 3D model or labelled diagram of an Anatomy drill: only downloaded when a drill is opened.
 const DrillStage = lazy(() => import('@/components/learning/drill-stage'));
+const MicrographStage = lazy(() => import('@/components/learning/micrograph-stage'));
+const MicrographNotes = lazy(() => import('@/components/learning/micrograph-stage').then((module) => ({ default: module.MicrographNotes })));
 
 type QuestionCardProps = {
   question: Question;
@@ -70,6 +73,8 @@ type QuestionCardProps = {
   onPictureReady?: () => void;
   /** The learner marked this answer "Guessing": Explain with AI is offered even when it was right. */
   guessed?: boolean;
+  /** Takes the answer back ("Work it out": a clue is changed after the last one). */
+  onClear?: () => void;
   /** Practice: a lightning "Stamp a friend" button under the answer. */
   stampable?: boolean;
 };
@@ -79,8 +84,11 @@ function choiceOrder(question: Extract<Question, { type: 'choice' | 'multi' }>, 
   return stableShuffle(question.options.length, `${seed}:choices`);
 }
 
+const MICRO_LABEL = { work: 'Clue by clue', same: 'Compare', tap: 'Tap the picture' };
+
 function typeLabel(question: Question) {
   if (question.type === 'choice' && question.find) return 'Tap the picture';
+  if (question.type === 'choice' && question.micro) return MICRO_LABEL[question.micro.drill];
   if (question.type === 'choice' && question.fixedOrder && question.options.length === 2) return 'True or false';
   switch (question.type) {
     case 'choice':
@@ -146,6 +154,7 @@ export function QuestionCard({
   onPictureReady,
   guessed = false,
   stampable = false,
+  onClear,
 }: QuestionCardProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
@@ -153,6 +162,8 @@ export function QuestionCard({
   const answerBounceEnabled = useAnswerBouncePreference();
   const correct = revealed && isAnswerCorrect(question, value);
   const seed = shuffleSeed ?? question.id;
+  // A micrograph of the drills is drawn by its own stage: its clues light up on it once it is answered.
+  const micrograph = question.type === 'choice' && picturesOf(question.id).length ? question : null;
 
   // A chime or a soft "bonk" (and a buzz) the moment an answer is checked; a card
   // that opens already answered (results, looking back) stays quiet.
@@ -207,7 +218,11 @@ export function QuestionCard({
       </Text>
 
       {question.figure ? <QuestionFigure figure={question.figure} revealed={revealed} onReady={onPictureReady} /> : null}
-      {question.image ? <QuestionImage src={question.image} label={question.prompt} credit={question.imageCredit} onReady={onPictureReady} /> : null}
+      {micrograph ? (
+        <Suspense fallback={null}>
+          <MicrographStage question={micrograph} value={value} onChange={onChange} onClear={onClear} revealed={revealed} onReady={onPictureReady} />
+        </Suspense>
+      ) : question.image ? <QuestionImage src={question.image} label={question.prompt} credit={question.imageCredit} onReady={onPictureReady} /> : null}
 
       {question.id.startsWith('drill:') && (question.type === 'choice' || question.type === 'order') ? (
         <Suspense fallback={null}>
@@ -226,7 +241,7 @@ export function QuestionCard({
         </View>
       ) : null}
 
-      {((question.type === 'choice' && !question.find) || question.type === 'multi') && (
+      {((question.type === 'choice' && !question.find && question.micro?.drill !== 'work' && question.micro?.drill !== 'tap') || question.type === 'multi') && (
         <OptionsInput
           question={question}
           value={value}
@@ -320,6 +335,11 @@ export function QuestionCard({
             </Text>
           ) : question.explanation ? (
             <Text style={styles.feedbackText}>{question.explanation}</Text>
+          ) : null}
+          {micrograph ? (
+            <Suspense fallback={null}>
+              <MicrographNotes question={micrograph} value={value} />
+            </Suspense>
           ) : null}
 
           <View style={styles.feedbackFooter}>

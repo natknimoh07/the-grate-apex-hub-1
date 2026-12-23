@@ -40,6 +40,7 @@ import { type Answer, type ChoiceQuestion, correctAnswerText, isAnswerComplete, 
 import { pastCourseOf, usePastQuestions } from '@/data/past-questions';
 import { examCovers, examTitle, scoreByTopic } from '@/data/exam-practice';
 import { micrographTopic } from '@/data/hb1-micro-spotter';
+import { picturesOf } from '@/data/micrographs';
 import { canDrawModels } from '@/lib/webgl';
 import { canStump } from '@/data/stumps';
 import { type AttemptKind, type QuizAttempt, useQuizHistory } from '@/data/quiz-history';
@@ -52,6 +53,7 @@ const MAX_TRUSTED_SECONDS = 24 * 60 * 60;
 // How many answer reviews are drawn at first, and how many each "Show more" adds.
 const REVIEW_PAGE = 8;
 const DrillStage = lazy(() => import('@/components/learning/drill-stage'));
+const MicrographStage = lazy(() => import('@/components/learning/micrograph-stage'));
 
 const KIND_LABEL: Record<AttemptKind, string> = {
   lesson: 'QUIZ RESULTS',
@@ -271,7 +273,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
   const exam = attempt.customQuiz?.exam;
   const topicScores = useMemo(
     () =>
-      exam && exam.kind !== 'weakest' && exam.kind !== 'pairs' && exam.kind !== 'drill'
+      exam && exam.kind !== 'weakest' && exam.kind !== 'pairs' && exam.kind !== 'drill' && exam.kind !== 'micro'
         ? scoreByTopic(rows.map((row) => ({ topic: getTopic(row.question.topicId ?? micrographTopic(row.question.id))?.title ?? row.question.concept, correct: row.correct })))
         : [],
     [exam, rows]
@@ -521,7 +523,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
             fullWidth
           />
         ) : null}
-        <Button label={exam?.kind === 'weakest' || exam?.kind === 'daily' || exam?.kind === 'pairs' ? 'Back to Study' : exam?.kind === 'sprint' ? 'Sprint again' : exam?.kind === 'drill' ? 'Drill again' : exam?.kind === 'mock' ? 'Sit another paper' : exam?.kind === 'spotter' ? 'Another spotter' : attempt.kind === 'review' ? 'Another review' : 'Retake'} variant="secondary" onPress={retake} fullWidth />
+        <Button label={exam?.kind === 'weakest' || exam?.kind === 'daily' || exam?.kind === 'pairs' ? 'Back to Study' : exam?.kind === 'sprint' ? 'Sprint again' : exam?.kind === 'drill' || exam?.kind === 'micro' ? 'Drill again' : exam?.kind === 'mock' ? 'Sit another paper' : exam?.kind === 'spotter' ? 'Another spotter' : attempt.kind === 'review' ? 'Another review' : 'Retake'} variant="secondary" onPress={retake} fullWidth />
         {attempt.questionIds.length > 0 ? (
           <ShareQuizButton
             title={title}
@@ -558,7 +560,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
           ]}
           style={styles.crumbs}
         />
-        <Text style={styles.kindLabel}>{exam?.kind === 'mock' ? 'MOCK EXAM' : exam?.kind === 'spotter' ? 'SPOTTER' : exam?.kind === 'sprint' ? '2-MINUTE SPRINT' : exam?.kind === 'daily' ? 'DAILY 10' : exam?.kind === 'drill' ? 'ANATOMY DRILL' : exam ? 'PRACTICE RESULTS' : attempt.customQuiz ? 'CUSTOM PRACTICE' : KIND_LABEL[attempt.kind]}</Text>
+        <Text style={styles.kindLabel}>{exam?.kind === 'mock' ? 'MOCK EXAM' : exam?.kind === 'spotter' ? 'SPOTTER' : exam?.kind === 'sprint' ? '2-MINUTE SPRINT' : exam?.kind === 'daily' ? 'DAILY 10' : exam?.kind === 'drill' ? 'ANATOMY DRILL' : exam?.kind === 'micro' ? 'MICROGRAPH DRILL' : exam ? 'PRACTICE RESULTS' : attempt.customQuiz ? 'CUSTOM PRACTICE' : KIND_LABEL[attempt.kind]}</Text>
         <Text style={styles.title} accessibilityRole="header">
           {title}
         </Text>
@@ -592,7 +594,11 @@ function QuestionReview({ row, index, onStump }: { row: Row; index: number; onSt
       <Text style={styles.reviewPrompt}>{row.question.prompt}</Text>
       {row.question.figure ? <QuestionFigure figure={row.question.figure} revealed /> : null}
       {row.question.type === 'choice' && row.question.find && 'figure' in row.question.find ? <QuestionFigure figure={{ id: row.question.find.figure, spot: row.question.find.refs[0] }} revealed /> : null}
-      {row.question.image ? <QuestionImage src={row.question.image} label={row.question.prompt} credit={row.question.imageCredit} /> : null}
+      {row.question.type === 'choice' && picturesOf(row.question.id).length ? (
+        <Suspense fallback={null}>
+          <MicrographStage question={row.question} value={row.answer} onChange={() => undefined} revealed />
+        </Suspense>
+      ) : row.question.image ? <QuestionImage src={row.question.image} label={row.question.prompt} credit={row.question.imageCredit} /> : null}
       {modelSceneOf(row.question) && canDrawModels() ? (
         inThreeD ? (
           <Suspense fallback={null}>

@@ -8,7 +8,8 @@ import type { ExamSettings, StationKind } from '@/data/exam-practice-rules';
 import { weakestQuestionIds, localDay } from '@/data/learning/weakest';
 import { PAPER_MOCKS, pickPaperMock } from '@/data/paper-mock-rules';
 import { ensureDrillQuestions, modelStations } from '@/data/anatomy-drills';
-import { hb1MicroSpotterQuestions, micrographTopic } from '@/data/hb1-micro-spotter';
+import { hb1MicroSpotterQuestions } from '@/data/hb1-micro-spotter';
+import { ensureMicrographQuestions, micrographQuestions, scopeTitle } from '@/data/micrographs';
 import type { MemoryModel } from '@/data/learning/memory';
 import type { SubjectId } from '@/data/lesson-types';
 import { PAST_TOPICS, pastCourseForSubject } from '@/data/past-question-topics';
@@ -22,7 +23,8 @@ export type SpotterSettings = Extract<ExamSettings, { kind: 'spotter' }>;
 
 // Anatomy drill questions are found by id like any other (quiz, results, weakest 20).
 ensureDrillQuestions();
-// So are the HB1 atlas micrographs asked in a spotter.
+// So are the micrograph drills, and the atlas micrographs asked before them (kept for old results).
+ensureMicrographQuestions();
 hb1MicroSpotterQuestions();
 
 export const EXAM_SUBJECTS: readonly SubjectId[] = ['anatomy', 'physiology', 'biochemistry'];
@@ -37,7 +39,7 @@ export function examBanks(exam: ExamSettings | null): string[] {
   if (exam.kind === 'mock') return [exam.bank];
   if (exam.kind === 'spotter') return exam.subject === 'all' ? [...EXAM_BANKS] : [pastCourseForSubject(exam.subject)];
   // Daily 10, sprints and anatomy drills ask the app's own questions.
-  if (exam.kind === 'daily' || exam.kind === 'sprint' || exam.kind === 'drill') return [];
+  if (exam.kind === 'daily' || exam.kind === 'sprint' || exam.kind === 'drill' || exam.kind === 'micro') return [];
   return [...EXAM_BANKS];
 }
 
@@ -83,8 +85,8 @@ function subjectStations(subject: SubjectId, models: boolean): Station[] {
     if (models) add(topic.id, '3d', modelStations(topic.id));
   }
   for (const topic of PAST_TOPICS[bank] ?? []) add(topic.id, 'pictures', pastQuestionsFor(bank, topic.id).filter((question) => Boolean(question.image)));
-  // The HB1 micrograph atlas (anatomy): every identified micrograph is a station too.
-  if (subject === 'anatomy') for (const question of hb1MicroSpotterQuestions()) add(micrographTopic(question.id)!, 'pictures', [question]);
+  // The micrographs of the drills: clean pictures only, with no printed answer on them.
+  if (subject === 'anatomy') for (const question of micrographQuestions('all', 'name')) add(question.topicId!, 'pictures', [question]);
   stationsMade.set(key, out);
   return out;
 }
@@ -113,6 +115,7 @@ export function spotterTopics(subject: SubjectId, stations: readonly Station[]):
 export function examCovers(exam: ExamSettings): string | undefined {
   if (exam.kind === 'mock') return SUBJECT_NAME[bankSubject(exam.bank) ?? 'anatomy'];
   if (exam.kind === 'drill') return getTopic(exam.topic)?.title;
+  if (exam.kind === 'micro') return scopeTitle(exam.scope);
   if (exam.kind !== 'spotter' || !exam.topics?.length) return undefined;
   return exam.topics.length > 2 ? `${exam.topics.length} topics` : exam.topics.map((id) => topicName(exam.subject, id)).join(' and ');
 }

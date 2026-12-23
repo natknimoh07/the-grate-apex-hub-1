@@ -179,16 +179,17 @@ export default function LegacyCourseScreen() {
       {/* Anatomy drills moved here from the Study page (owner, 2026-12-19). They are written from the
           HB2 gross anatomy topics, so only the HB2 Anatomy course shows them. */}
       {course.id === 'hb2-anatomy' && lessons.length ? (
-        <PressableCard onPress={() => router.push(routes.anatomyDrills())} accessibilityRole="button" accessibilityLabel="Anatomy drills. Stack the layers, work out what an injury hits, and learn why each part sits where it does." style={styles.drillCard}>
+        <PressableCard onPress={() => router.push(routes.anatomyDrills())} accessibilityRole="button" accessibilityLabel="Anatomy drills. Stack the layers, work out what an injury hits, learn why each part sits where it does, and learn to read micrographs." style={styles.drillCard}>
           {/* The woodcut figure, big and whole, down the left side of the card (owner, 2026-12-22). */}
           <CourseCoverImage cover={ANATOMY_DRILLS_COVER} style={[styles.drillPicture, { width: wideHeader ? 190 : 118 }]} />
           <View style={styles.drillBody}>
             <Text style={styles.drillTitle}>Anatomy drills</Text>
-            <Text style={styles.summary}>Stack the layers, work out what an injury hits, and learn why each part sits where it does.</Text>
+            <Text style={styles.summary}>Stack the layers, work out what an injury hits, learn why each part sits where it does, and learn to read micrographs.</Text>
             <View style={styles.drillPills}>
               <Pill label="Stack the layers" tone="primary" />
               <Pill label="What gets hit?" tone="primary" />
               <Pill label="Why is it there?" tone="primary" />
+              <Pill label="Read micrographs" tone="primary" />
             </View>
             <View style={styles.drillOpen}>
               <Text style={styles.drillOpenText}>Open the drills</Text>
