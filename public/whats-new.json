@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-22-hb1-asked-in-past-papers",
+      "date": "2026-12-22",
+      "title": "HB1 past-paper ideas are now in the lessons",
+      "points": [
+        "HB1 lessons now end with an Asked in past papers box that teaches ideas the exams ask and the slides left out.",
+        "Those past questions now appear in the practice of the lesson that teaches them.",
+        "A few past questions with wrong answer keys were corrected and carry a note."
+      ]
+    },
+    {
       "id": "2026-12-22-embryology-pictures-and-pin-notes",
       "date": "2026-12-22",
       "title": "Embryology pictures and diagram notes",

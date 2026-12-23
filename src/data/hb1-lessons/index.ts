@@ -57,6 +57,7 @@ import { entomologyBlackflies } from '@/data/hb1-lessons/entomology-blackflies';
 import { entomologyFleas } from '@/data/hb1-lessons/entomology-fleas';
 import { entomologyHarm } from '@/data/hb1-lessons/entomology-harm';
 import { entomologyVectorControl } from '@/data/hb1-lessons/entomology-vector-control';
+import { HB1_PAST_FACTS } from '@/data/past-facts/hb1';
 import { HB1_PRACTICE_IDS } from '@/data/hb1-lessons/practice-ids';
 import { withBmcPictures } from '@/data/hb1-lessons/bmc-pictures';
 import { sectionsWithFractions } from '@/data/hb1-lessons/fractions';
@@ -278,7 +279,11 @@ const bodies = new Map<string, LegacyLessonBody>();
 export function hb1LessonBody(lesson: Hb1Lesson): LegacyLessonBody {
   const hit = bodies.get(lesson.id);
   if (hit) return hit;
-  const body = { sections: hb1ReadableSections(lesson), extras: lesson.extras };
+  const sections = [...hb1ReadableSections(lesson)];
+  // "Asked in past papers" (owner, 2026-12-22): ideas past exams ask that the lecture text does not state, as the last section.
+  const facts = HB1_PAST_FACTS[lesson.id];
+  if (facts?.length) sections.push({ id: 'past-papers', title: 'Asked in past papers', kicker: 'ASKED IN PAST PAPERS', blocks: [{ k: 'p', x: 'Past exams ask these points, so know them.', lede: 1 }, { k: 'ul', items: facts.map((fact) => fact.t) }] });
+  const body = { sections, extras: lesson.extras };
   bodies.set(lesson.id, body);
   return body;
 }

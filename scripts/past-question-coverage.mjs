@@ -1,7 +1,8 @@
 // Finds past questions whose key terms are not taught anywhere in the course's lessons (owner, 2026-12-20:
 // "if something was mentioned in a past question but was not taught in our lessons, fix the lessons").
 //
-//   node --import ./tests/register.mjs scripts/past-question-coverage.mjs [course] [--out file.json]
+//   node --import ./tests/register.mjs scripts/past-question-coverage.mjs [course] [--past] [--out file.json]
+//   --past: only questions with a topic (`tp`), i.e. past and predicted papers (HB1 quizzes are left out)
 //
 // For each past or predicted question (bank sets that are not lesson quizzes), the words of its right answer
 // (or, for true/false, of its statement) are looked up in the text of all the course's lessons; a word counts
@@ -20,6 +21,7 @@ const words = (s) => rawWords(s).map(canon);
 const COVERED = 0.7;
 const args = process.argv.slice(2);
 const only = args.find((a) => !a.startsWith('--') && args[args.indexOf(a) - 1] !== '--out');
+const pastOnly = args.includes('--past'); // only questions with a topic (`tp`): past and predicted papers
 const outFile = args.includes('--out') ? args[args.indexOf('--out') + 1] : null;
 
 const { HB1_LOCAL_LESSONS } = await import('@/data/hb1-lessons');
@@ -66,6 +68,7 @@ for (const [course, { docs, file }] of courses) {
     if (set.id.startsWith('ls-')) continue;
     for (const q of set.questions) {
       if (seen.has(q.id)) continue;
+      if (pastOnly && !q.tp) continue;
       seen.add(q.id);
       const right = Array.isArray(q.o) && q.a >= 0 ? plainText(q.o[q.a] ?? '') : '';
       const isTF = /^(true|false)$/i.test(right.trim()) || /^both a and r|^a is true|^a is false/i.test(right.trim());
