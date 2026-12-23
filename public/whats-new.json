@@ -12,6 +12,15 @@
       ]
     },
     {
+      "id": "2026-12-23-lamla-read-first",
+      "date": "2026-12-23",
+      "title": "LAMLA mode: read first, then test",
+      "points": [
+        "Each part now starts with a short explanation and the key lines to read.",
+        "Tap “Now test me” when ready, and “Read it again” whenever you need to."
+      ]
+    },
+    {
       "id": "2026-12-23-spotter-topics",
       "date": "2026-12-23",
       "title": "Spotter: your topic, your time, now in 3D",

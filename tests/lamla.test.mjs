@@ -42,6 +42,19 @@ describe('LAMLA mode', () => {
     }
   });
 
+  it('gives something to read before anything is covered', () => {
+    for (const lesson of lessons) {
+      const lamla = buildLamla(lamlaSourceOf(lesson));
+      assert.ok(lamla.about, lesson.id);
+      for (const section of lamla.sections) {
+        const words = section.intro.join(' ').split(/\s+/).length;
+        assert.ok(words <= 130, `${lesson.id} "${section.title}": ${words} words before the test`);
+      }
+      const bare = lamla.sections.filter((section) => !section.intro.length).length;
+      assert.ok(bare <= lamla.sections.length / 2, `${lesson.id}: ${bare} parts without an explanation`);
+    }
+  });
+
   it('puts the most examined section first', () => {
     const lesson = lessons.find((item) => item.chunks.length > 2);
     const last = lesson.chunks.at(-1);

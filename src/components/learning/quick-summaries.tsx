@@ -1,6 +1,7 @@
 // LAMLA mode: last-minute revision, for one lesson or a whole topic (data/learning/lamla.ts). Each
-// line hides its answer until tapped; sections asked most in past questions come first; then the
-// common confusions and five past questions.
+// section is read first (a short explanation and the lines that matter), then tested: the same lines
+// hide their answers until tapped. Sections asked most in past questions come first; then the common
+// confusions and five past questions.
 import { router } from 'expo-router';
 import { type ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -31,44 +32,76 @@ import { routes } from '@/lib/routes';
 export function LamlaView({ lamla, round }: { lamla: Lamla; round?: ReactNode }) {
   const styles = useThemedStyles(createStyles);
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
-  const [showAll, setShowAll] = useState(false);
+  const [testing, setTesting] = useState<ReadonlySet<number>>(new Set());
+
+  /** Starts (or leaves) a section's test; a new test starts with everything covered again. */
+  const test = (index: number, on: boolean) => {
+    setTesting((current) => {
+      const next = new Set(current);
+      if (on) next.add(index);
+      else next.delete(index);
+      return next;
+    });
+    setOpen((current) => new Set([...current].filter((key) => !key.startsWith(`${index}:`))));
+  };
 
   return (
     <View style={styles.container}>
       <Card tone="primary" style={styles.intro}>
         <Text style={styles.kicker}>LAMLA MODE</Text>
-        <Text style={styles.introText}>Say each missing word out loud, then tap the line to check.</Text>
-        <Button label={showAll ? 'Cover the answers' : 'Show all answers'} variant="secondary" size="sm" onPress={() => { setShowAll(!showAll); setOpen(new Set()); }} />
+        {lamla.about ? <Text style={styles.pointText}>{lamla.about}</Text> : null}
+        <Text style={styles.introText}>Haven’t read this yet? That’s fine. Read a part, then tap “Now test me” and say the missing words.</Text>
       </Card>
 
       {lamla.sections.map((section) => (
         <Card key={section.index} style={styles.group}>
           <Text style={styles.groupTitle} accessibilityRole="header">{section.title}</Text>
           {section.asked > 0 ? <Pill label={`${section.asked} past question${section.asked === 1 ? '' : 's'}`} tone="primary" /> : null}
-          {section.points.map((point, i) => {
-            const key = `${section.index}:${i}`;
-            const shown = showAll || open.has(key);
-            return (
-              <Interactive
-                key={key}
-                onPress={() => setOpen((current) => new Set(current).add(key))}
-                accessibilityRole="button"
-                accessibilityLabel={shown ? stripMarks(point.full) : `${point.front}. Shows the answer.`}
-                style={[styles.point, shown && styles.pointShown]}
-              >
-                {shown ? (
-                  <>
-                    <Text style={styles.answer}>{point.answers.join('  ·  ')}</Text>
+
+          {!testing.has(section.index) ? (
+            <>
+              <Text style={styles.kicker}>1 · READ</Text>
+              {section.intro.map((line, i) => <MarkedText key={i} text={line} style={styles.pointText} />)}
+              {section.points.map((point, i) => (
+                <View key={i} style={styles.line}>
+                  <Text style={styles.bullet}>•</Text>
+                  <View style={styles.flex}>
                     <MarkedText text={point.full} style={styles.pointText} />
                     {point.why ? <Text style={styles.why}>Why: {point.why}</Text> : null}
-                  </>
-                ) : (
-                  <Text style={styles.pointText}>{point.front}</Text>
-                )}
-              </Interactive>
-            );
-          })}
-          {section.tables.map((table, i) => <LessonTable key={i} head={table.head} rows={table.rows} />)}
+                  </View>
+                </View>
+              ))}
+              {section.tables.map((table, i) => <LessonTable key={i} head={table.head} rows={table.rows} />)}
+              {section.points.length ? <Button label="Now test me" onPress={() => test(section.index, true)} /> : null}
+            </>
+          ) : (
+            <>
+              <Text style={styles.kicker}>2 · SAY IT, THEN TAP</Text>
+              {section.points.map((point, i) => {
+                const key = `${section.index}:${i}`;
+                const shown = open.has(key);
+                return (
+                  <Interactive
+                    key={key}
+                    onPress={() => setOpen((current) => new Set(current).add(key))}
+                    accessibilityRole="button"
+                    accessibilityLabel={shown ? stripMarks(point.full) : `${point.front}. Shows the answer.`}
+                    style={[styles.point, shown && styles.pointShown]}
+                  >
+                    {shown ? (
+                      <>
+                        <Text style={styles.answer}>{point.answers.join('  ·  ')}</Text>
+                        <MarkedText text={point.full} style={styles.pointText} />
+                      </>
+                    ) : (
+                      <Text style={styles.pointText}>{point.front}</Text>
+                    )}
+                  </Interactive>
+                );
+              })}
+              <Button label="Read it again" variant="secondary" size="sm" onPress={() => test(section.index, false)} />
+            </>
+          )}
         </Card>
       ))}
 
@@ -113,7 +146,7 @@ export function TopicSummaryLink({ topic }: { topic: Topic }) {
         </View>
         <Pill label={`${topic.lessons.length} lessons`} />
       </View>
-      <Text style={styles.topicDescription}>Last-minute revision of the whole topic: cover the answers, test yourself, then five past questions.</Text>
+      <Text style={styles.topicDescription}>Last-minute revision of the whole topic: read each part, test yourself on it, then five past questions.</Text>
       <Button label="Open LAMLA mode" trailing="chevronRight" onPress={() => router.push(routes.topicSummary(topic.id))} />
     </Card>
   );
@@ -137,7 +170,7 @@ export function TopicSummaryPage({ topic }: { topic: Topic }) {
             <Text style={styles.heroTitle} accessibilityRole="header">{topic.title}</Text>
           </View>
         </View>
-        <Text style={styles.heroDescription}>Last-minute revision. Open a lesson, say each hidden answer, then check it. Finish with five past questions at the bottom.</Text>
+        <Text style={styles.heroDescription}>Last-minute revision. Open a lesson, read each part, then test yourself on it. Finish with five past questions at the bottom.</Text>
         <Pill label={`${topic.lessons.length} lessons`} />
       </Card>
 
@@ -181,6 +214,8 @@ function createStyles(colors: ThemeColors) {
     introText: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },
     group: { gap: 8 },
     groupTitle: { ...Type.title3, color: colors.text },
+    line: { flexDirection: 'row', gap: 8 },
+    bullet: { fontSize: 15, lineHeight: 22, color: colors.primaryText },
     point: { borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 12, gap: 6 },
     pointShown: { backgroundColor: colors.surfaceMuted },
     pointText: { fontSize: 15, lineHeight: 22, color: colors.text, marginBottom: 0 },
