@@ -132,6 +132,21 @@ export const biochemistryEnzymes: Hb1Lesson = {
         ] },
         { k: 'box', title: 'Holo and apo', tone: 'formula', blocks: [{ k: 'p', x: '<b>Apoenzyme</b> (protein alone, inactive) + <b>coenzyme</b> (cofactor) = <b>holoenzyme</b> (active).' }] },
         ostxBio('figure-06-05-06.jpg', 800, 854, 'Vitamins are coenzymes or the precursors of coenzymes.', 'Most water-soluble vitamins are eaten for one reason: the body turns them into coenzymes (thiamine → TPP, riboflavin → FAD, niacin → NAD⁺). That is why a vitamin deficiency shows up as failing enzymes.'),
+        { k: 'h', x: 'Which vitamin becomes which coenzyme', l: 3 },
+        { k: 'table', head: ['Vitamin', 'Coenzyme', 'What it carries', 'An enzyme that needs it'], rows: [
+          { c: ['Thiamine (B<sub>1</sub>)', 'Thiamine pyrophosphate', 'Aldehyde groups', 'Pyruvate dehydrogenase, α-ketoglutarate dehydrogenase, transketolase'] },
+          { c: ['Riboflavin (B<sub>2</sub>)', 'FAD, FMN', 'Electrons and hydrogen', 'Succinate dehydrogenase'] },
+          { c: ['Niacin (B<sub>3</sub>)', 'NAD<sup>+</sup>, NADP<sup>+</sup>', 'Electrons and hydrogen', 'Lactate dehydrogenase'] },
+          { c: ['Pantothenic acid (B<sub>5</sub>)', 'Coenzyme A', 'Acyl groups', 'Pyruvate dehydrogenase'] },
+          { c: ['Pyridoxine (B<sub>6</sub>)', 'Pyridoxal phosphate', 'Amino groups', 'Aminotransferases'] },
+          { c: ['Biotin', 'Biotin', 'CO<sub>2</sub>', 'Pyruvate carboxylase'] },
+        ] },
+        { k: 'p', x: 'This is why <b>heavy drinking</b> harms the α-ketoglutarate and pyruvate dehydrogenases: alcohol lowers thiamine, thiamine pyrophosphate runs short, and pyruvate builds up in the blood.' },
+        { k: 'box', title: 'Mistakes the papers rely on', tone: 'trap', blocks: [{ k: 'ul', items: [
+          'Cofactors are <b>not always</b> inorganic: a coenzyme is an organic one.',
+          'A coenzyme is loosely held. If it is bound tightly, sometimes by a covalent bond, call it a <b>prosthetic group</b>.',
+          'The B vitamins act as cofactors and coenzymes. The <b>holoenzyme</b> is the whole active enzyme, not the vitamin.',
+        ] }] },
       ],
     },
     {

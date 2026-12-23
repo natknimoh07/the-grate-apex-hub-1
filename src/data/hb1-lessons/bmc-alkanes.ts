@@ -82,6 +82,18 @@ export const bmcAlkanes: Hb1Lesson = {
           { c: ['C<sub>4</sub>H<sub>10</sub>', '2 — butane (n-butane) and isobutane'] },
           { c: ['C<sub>5</sub>H<sub>12</sub>', '3 — a chain of 5 (n-pentane), a chain of 4 with one branch (isopentane), a chain of 3 with two branches (neopentane)'] },
         ] },
+        { k: 'h', x: 'Isomer counts the papers ask for', l: 3 },
+        { k: 'p', x: 'The method never changes: fix the functional group, then find every carbon skeleton and every place the group can go. These answers come from drawing them out, so draw them once yourself.' },
+        { k: 'table', head: ['Compound', 'Number', 'Which'], rows: [
+          { c: ['4-carbon aldehyde', '2', 'Butanal, 2-methylpropanal'] },
+          { c: ['5-carbon ketone (no ring)', '3', '2-Pentanone, 3-pentanone, 3-methyl-2-butanone'] },
+          { c: ['6-carbon ketone (no ring)', '6', '2- and 3-Hexanone, 3- and 4-methyl-2-pentanone, 2-methyl-3-pentanone, 3,3-dimethyl-2-butanone'] },
+          { c: ['4-carbon acid', '2', 'Butanoic, 2-methylpropanoic'] },
+          { c: ['4-carbon diacid', '2', 'Butanedioic, methylpropanedioic'] },
+          { c: ['4-carbon ester', '4', 'Methyl propanoate, ethyl ethanoate, propyl and isopropyl methanoate'] },
+          { c: ['Chlorobenzoic acid; methylcyclohexanone', '3 each', '2-, 3- and 4-'] },
+          { c: ['4-carbon monochloroaldehyde', '5', '2-, 3- and 4-Chlorobutanal, 2- and 3-chloro-2-methylpropanal'] },
+        ] },
       ],
     },
     {
