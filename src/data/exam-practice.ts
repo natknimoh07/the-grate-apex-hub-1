@@ -126,7 +126,9 @@ export const weakestCount = (memory: MemoryModel): number =>
 
 /** Loads the past papers (so missed past questions can be asked), then picks the weakest 20. */
 export async function prepareWeakest(memory: MemoryModel): Promise<string[]> {
-  await Promise.allSettled(EXAM_BANKS.map(loadPastQuestions));
+  // HB1 questions come from their own course banks.
+  const missed = [...memory.questions.keys()].map(pastCourseOf).filter((id): id is string => Boolean(id));
+  await Promise.allSettled([...new Set([...EXAM_BANKS, ...missed])].map(loadPastQuestions));
   return weakestPool(memory);
 }
 

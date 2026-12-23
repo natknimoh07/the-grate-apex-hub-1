@@ -12,7 +12,9 @@ import {
   type LessonCompletion,
   type MemoryModel,
   refreshMemoryModel,
+  viewForExam,
 } from '@/data/learning/memory';
+import { examHorizon } from '@/data/learning/exam-horizon';
 import { DAY_MS } from '@/data/learning/time';
 
 // Lesson completions with times. Completions saved before times were
@@ -72,7 +74,22 @@ function latestEventAt(attempts: readonly HistoryAttempt[], completions: readonl
   return latest;
 }
 
+let viewCache: { model: MemoryModel; examAt: number | null; view: MemoryModel } | null = null;
+
+/** The learner's memory model, planned around their exam date when one is set. */
 export function getMemoryModel(
+  attempts: readonly HistoryAttempt[],
+  completions: readonly LessonCompletion[],
+  legacy: readonly LegacySchedule[],
+  now: number
+): MemoryModel {
+  const model = rawMemoryModel(attempts, completions, legacy, now);
+  const examAt = examHorizon();
+  if (!viewCache || viewCache.model !== model || viewCache.examAt !== examAt) viewCache = { model, examAt, view: viewForExam(model, examAt, now) };
+  return viewCache.view;
+}
+
+function rawMemoryModel(
   attempts: readonly HistoryAttempt[],
   completions: readonly LessonCompletion[],
   legacy: readonly LegacySchedule[],
@@ -117,12 +134,13 @@ export function currentMemoryModel(now = Date.now(), excludeSessionId?: string):
   const history = getQuestionHistory();
   const attempts = excludeSessionId ? history.filter((attempt) => attempt.sessionId !== excludeSessionId) : history;
   if (excludeSessionId) {
-    return buildMemoryModel({
+    const model = buildMemoryModel({
       attempts,
       completions: completionsFromProgress(progress),
       legacy: getLegacySchedulesSnapshot(),
       now,
     });
+    return viewForExam(model, examHorizon(), now);
   }
   return getMemoryModel(attempts, completionsFromProgress(progress), getLegacySchedulesSnapshot(), now);
 }

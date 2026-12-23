@@ -4,7 +4,7 @@ import type { Question } from '@/data/questions';
 import { NOT_TYPED_STEM, OPEN_WHICH, trueFalseStatement, typedAcceptVariants, wrongIsPartOfAnswer } from '@/data/true-false';
 
 // Other correct answers a learner reported (by question id), e.g. the calculated value behind a rounded answer.
-const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
+export const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
   // 0.61 x 560 / 1.4 = 244 nm, which the bank rounds to 240nm (its own explanation shows 244 nm).
   'legacy:cellstruct:1yhpue3': ['244 nm', '0.244 µm', '0.24 µm'],
   // Reported 2026-11-05: the answer is the prefix n- (normal); "n", "n-" and "normal" mean the same.

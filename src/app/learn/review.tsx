@@ -1,4 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
+import { bankCoursesOf, bankQuestionIds, dailyMixIds, spacedForm } from '@/data/daily-practice';
+import { isBankTopic } from '@/data/learning/bank-ideas';
+import { usePastQuestions } from '@/data/past-questions';
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
@@ -12,10 +15,13 @@ import { Screen } from '@/components/ui/screen';
 import { EmptyState, InlineNotice } from '@/components/ui/state-views';
 import { setPendingXpReward } from '@/components/xp-toast';
 import type { ThemeColors } from '@/constants/theme';
-import { conceptKey, findLesson, getCourseInfo, getTopic, isTrackableConcept } from '@/data/curriculum';
+import { conceptKey, findLesson,
+  getQuestion,
+  getQuestionsByIds, getCourseInfo, getTopic, isTrackableConcept } from '@/data/curriculum';
 import { logSessionStart, submitQuiz } from '@/data/learning/actions';
 import { type ConceptMemory, countStates } from '@/data/learning/memory';
-import { selectQuestions, type SelectionFilters, type SelectionStrategy, studiedLessonIds } from '@/data/learning/selection';
+import { seededShuffle,
+  selectQuestions, type SelectionFilters, type SelectionStrategy, studiedLessonIds } from '@/data/learning/selection';
 import { useProgress } from '@/data/progress';
 import { currentMemoryModel } from '@/data/learning/state';
 import { describeAgo, describeDue, nowMs } from '@/data/learning/time';
@@ -69,7 +75,7 @@ function ReviewScreen({
   initialSize: number;
 }) {
   const styles = useThemedStyles(createStyles);
-  const { memory, now } = useLearning();
+  const { memory, bankIdeas, now } = useLearning();
   // Review asks only about lessons the learner has studied (completed, or worked through).
   const { completedLessons } = useProgress();
   const studied = useMemo(() => studiedLessonIds(completedLessons, memory), [completedLessons, memory]);
@@ -99,7 +105,14 @@ function ReviewScreen({
         ? `${course.title} course`
         : 'Everything you have learned';
 
-  const concepts: ConceptMemory[] = useMemo(
+  // A review of everything also covers HB1 lessons (learning/bank-ideas.ts).
+  const everything = !topicId && !courseId && !lessonId;
+  const hb1: ConceptMemory[] = useMemo(
+    () => (everything ? [...bankIdeas.values()].filter((idea) => studied.has(idea.lessonId)) : []),
+    [bankIdeas, studied, everything]
+  );
+  const banksReady = usePastQuestions(bankCoursesOf(bankIdeas, studied));
+  const hb2: ConceptMemory[] = useMemo(
     () =>
       Array.from(memory.concepts.values()).filter((concept) => {
         if (!studied.has(concept.lessonId)) return false;
@@ -110,6 +123,7 @@ function ReviewScreen({
       }),
     [memory, studied, lessonKeys, topic, course]
   );
+  const concepts = useMemo(() => [...hb2, ...hb1], [hb2, hb1]);
   const counts = countStates(concepts);
   const weak = concepts.filter((concept) => concept.state === 'struggling' || concept.lastResult === 'incorrect');
   const overdue = concepts.filter((concept) => concept.dueAt !== null && concept.dueAt < now - 24 * 3600 * 1000);
@@ -132,17 +146,34 @@ function ReviewScreen({
       if (focus === 'due') filters.due = true;
       if (focus === 'weak') filters.weak = true;
       const strategy: SelectionStrategy = focus === 'mixed' ? 'weighted' : 'targeted';
-      const selected = selectQuestions(
+      const model = currentMemoryModel(time);
+      // HB1's share of the session follows where the most urgent ideas are.
+      const hb1Wanted = hb1.filter((idea) => (focus === 'due' ? idea.due : focus === 'weak' ? idea.state === 'struggling' || idea.lastResult === 'incorrect' : true));
+      const hb2Wanted = hb2.filter((concept) => (focus === 'due' ? concept.due : focus === 'weak' ? concept.state === 'struggling' || concept.lastResult === 'incorrect' : true));
+      const share = [...hb1Wanted, ...hb2Wanted].sort((a, b) => b.priority - a.priority).slice(0, size).filter((item) => isBankTopic(item.topicId)).length;
+      const hb1Ids = dailyMixIds(
+        [...hb1Wanted].sort((a, b) => b.priority - a.priority),
+        (idea) => bankQuestionIds(idea.lessonId),
+        (id) => model.questions.get(id),
+        hb2Wanted.length === 0 ? size : share
+      );
+      const fromHb2 = size - hb1Ids.length > 0 ? selectQuestions(
         {
           scope: { kind: 'review', topicId: topic?.id, courseId: course?.id },
           filters,
           strategy,
-          size,
+          size: size - hb1Ids.length,
           seed: nextSeed,
           now: time,
         },
-        currentMemoryModel(time)
-      );
+        model
+      ) : [];
+      const fromHb1 = getQuestionsByIds(hb1Ids).map((question) => ({ question, reason: 'due' as const }));
+      // Right twice in a row already: asked for recall (data/typed-form.ts).
+      const selected = seededShuffle([...fromHb2, ...fromHb1], `${nextSeed}:mix`).map((item) => ({
+        ...item,
+        question: getQuestion(spacedForm(item.question.id, model)) ?? item.question,
+      }));
       if (selected.length === 0) {
         setError(
           focus === 'due'
@@ -311,7 +342,7 @@ function ReviewScreen({
 
           <View style={styles.startRow}>
             <Button label="Back" variant="ghost" onPress={() => router.back()} />
-            <Button label="Start review" trailing="→" size="lg" onPress={() => void start()} loading={starting} />
+            <Button label="Start review" trailing="→" size="lg" onPress={() => void start()} loading={starting || !banksReady} />
           </View>
         </>
       )}

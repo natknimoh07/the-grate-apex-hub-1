@@ -3,6 +3,7 @@ import { useEffect, useSyncExternalStore } from 'react';
 
 import { progressField, saveProgressField } from '@/data/account-sync';
 import { useAuth } from '@/hooks/use-auth';
+import { setExamHorizon } from '@/data/learning/exam-horizon';
 import { auth } from '@/lib/firebase';
 
 // The learner's exam date (owner, 2026-10-25), shown as a countdown with a daily
@@ -26,6 +27,8 @@ const listeners = new Set<() => void>();
 
 function emit(next: State) {
   state = next;
+  // Reviews are planned to fit before the exam (learning/exam-horizon.ts).
+  setExamHorizon(next.date ? new Date(`${next.date}T08:00:00`).getTime() : null);
   listeners.forEach((listener) => listener());
 }
 

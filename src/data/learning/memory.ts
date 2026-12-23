@@ -14,8 +14,11 @@ import {
   getConceptEntry,
   getQuestion,
   isTrackableConcept,
+  pastCountForConcept,
 } from '@/data/curriculum';
 import type { DifficultyLevel } from '@/data/lesson-types';
+import { beforeExam, examWeight } from '@/data/learning/exam-horizon';
+import { baseQuestionId } from '@/data/learning/question-ids';
 import {
   applyAnswer,
   applyLearned,
@@ -159,13 +162,14 @@ export function extendMemoryModel(
       if (lessonId) studiedLessons.add(lessonId);
     }
 
-    const previousQuestion = questions.get(attempt.questionId);
+    const questionId = baseQuestionId(attempt.questionId);
+    const previousQuestion = questions.get(questionId);
     const correctStreak = attempt.correct ? (previousQuestion?.correctStreak ?? 0) + 1 : 0;
     const seenIn = previousQuestion?.seenIn.includes(attempt.mode)
       ? previousQuestion.seenIn
       : [...(previousQuestion?.seenIn ?? []), attempt.mode];
-    questions.set(attempt.questionId, {
-      questionId: attempt.questionId,
+    questions.set(questionId, {
+      questionId,
       attempts: (previousQuestion?.attempts ?? 0) + 1,
       correct: (previousQuestion?.correct ?? 0) + (attempt.correct ? 1 : 0),
       lastSeenAt: attempt.attemptedAt,
@@ -258,13 +262,14 @@ export function buildMemoryModel(input: {
     const question = getQuestion(attempt.questionId);
 
     // Question-level memory (also for questions whose concept is gone).
-    const previous = questions.get(attempt.questionId);
+    const questionId = baseQuestionId(attempt.questionId);
+    const previous = questions.get(questionId);
     const correctStreak = attempt.correct ? (previous?.correctStreak ?? 0) + 1 : 0;
     const seenIn = previous?.seenIn.includes(attempt.mode)
       ? previous.seenIn
       : [...(previous?.seenIn ?? []), attempt.mode];
-    questions.set(attempt.questionId, {
-      questionId: attempt.questionId,
+    questions.set(questionId, {
+      questionId,
       attempts: (previous?.attempts ?? 0) + 1,
       correct: (previous?.correct ?? 0) + (attempt.correct ? 1 : 0),
       lastSeenAt: attempt.attemptedAt,
@@ -322,6 +327,22 @@ export function buildMemoryModel(input: {
   }
 
   return { concepts, questions, studiedLessons: studied, computedAt: now };
+}
+
+/**
+ * The model as screens use it: with an exam ahead, reviews are pulled in so there
+ * is one before it (learning/exam-horizon.ts), and ideas the past papers ask often
+ * come first. The stored model is not changed.
+ */
+export function viewForExam(model: MemoryModel, examAt: number | null, now: number): MemoryModel {
+  const concepts = new Map<string, ConceptMemory>();
+  for (const [key, concept] of model.concepts) {
+    const record = beforeExam(concept, examAt, now);
+    const due = (model.studiedLessons?.has(concept.lessonId) ?? concept.learnedAt !== null) && isDue(record, now);
+    const priority = reviewPriority(record, now) + examWeight(pastCountForConcept(key));
+    concepts.set(key, { ...record, due, priority });
+  }
+  return { ...model, concepts };
 }
 
 // ─── Selectors over a model ──────────────────────────────────────────
