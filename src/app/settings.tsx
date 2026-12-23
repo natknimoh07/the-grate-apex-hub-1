@@ -964,7 +964,7 @@ function createStyles(colors: ThemeColors) {
     header: { marginTop: 14 },
     pressed: { transform: [{ scale: 0.98 }] },
     filterRow: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 46, paddingLeft: 14, paddingRight: 6, marginBottom: 22, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-    filterInput: { flex: 1, minWidth: 0, minHeight: 42, fontSize: 15, color: colors.text, ...webStyle({ outlineStyle: 'none' }) },
+    filterInput: { flex: 1, minWidth: 0, minHeight: 42, fontSize: 15, color: colors.text, ...(webStyle({ outlineStyle: 'none' }) as object) },
     filterClear: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
     group: { marginBottom: 24 },
     groupTitle: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: colors.textSecondary, marginBottom: 8, marginLeft: 4 },
