@@ -14,7 +14,7 @@
     {
       "id": "2026-12-23-simulations-that-teach",
       "date": "2026-12-23",
-      "title": "Physiology simulations now ask you why",
+      "title": "Physiology simulations improved",
       "points": [
         "Every simulation has three new experiments, and asks for the reason after each prediction and challenge.",
         "The picture and the main number stay in view while you answer, and phones show the organ straight away.",
@@ -28,6 +28,36 @@
       "points": [
         "Upper limb, head and neck, brain and general anatomy lessons now show a lecture picture in every section.",
         "Each picture has a note on what to look for, from its own labels."
+      ]
+    },
+    {
+      "id": "2026-12-23-feature-cards",
+      "date": "2026-12-23",
+      "title": "A new feature to try each time you open",
+      "points": [
+        "When you open the app, a small card shows a feature you are not using. Settings can switch it off.",
+        "HB1 learners now see their own next lesson at the top of Study.",
+        "New learners get two first steps on Feed, and course pictures are shorter on phones."
+      ]
+    },
+    {
+      "id": "2026-12-23-find-anything-and-parts",
+      "date": "2026-12-23",
+      "title": "Find anything, and tidier pages",
+      "points": [
+        "Search every lesson, topic, tool and setting from Study, Explore, Feed or You (Ctrl K on a computer).",
+        "Study is now Courses, Practise and Progress, and can suggest what fits the time you have.",
+        "Explore, Settings, You, My Progress and course pages are easier to find your way around."
+      ]
+    },
+    {
+      "id": "2026-12-23-study-cards-apex-ai-back",
+      "date": "2026-12-23",
+      "title": "Shorter course cards, Apex AI and Back",
+      "points": [
+        "Course pictures on Study are shorter; on a computer, point at one and it opens smoothly to show more.",
+        "Apex AI is now always one tap away in the lower right corner of Study.",
+        "On long pages, scroll up a little and a small Back button returns at the top left."
       ]
     },
     {

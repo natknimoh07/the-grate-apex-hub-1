@@ -34,13 +34,17 @@ export function LeagueCard() {
   const [error, setError] = useState<string | null>(null);
   const ledger = useProgress().xpLedger;
 
+  const [busy, setBusy] = useState(false);
   const refresh = useCallback(async (fresh = false) => {
+    setBusy(true);
     try {
       setView(await loadLeague({ fresh }));
       setError(null);
     } catch (problem) {
       // A calm note, never a server message; the card keeps the league saved on the account.
       setError(leagueNotice(problem));
+    } finally {
+      setBusy(false);
     }
   }, []);
   useFocusEffect(useCallback(() => { void refresh(); }, [refresh]));
@@ -95,7 +99,7 @@ export function LeagueCard() {
         <View style={styles.flex}>
           <SectionHeader title={tier ? `${tier.name} League` : 'Your league'} subtitle={view ? (view.settling ? `Last week's final table · ${size} learner${size === 1 ? '' : 's'}` : `${size} learner${size === 1 ? '' : 's'} · ends in ${days}d ${hours}h`) : error ? 'Updating your table…' : 'Loading…'} style={styles.noMargin} />
         </View>
-        <Button label="Refresh" variant="ghost" size="sm" onPress={() => void refresh(true)} />
+        {error ? null : <Button label="Refresh" variant="ghost" size="sm" onPress={() => void refresh(true)} />}
       </View>
       {view?.prev && prevTier ? (
         <View style={[styles.prev, view.prev.outcome === 'promoted' ? styles.prevUp : view.prev.outcome === 'relegated' ? styles.prevDown : null]}>
@@ -105,7 +109,13 @@ export function LeagueCard() {
           </Text>
         </View>
       ) : null}
-      {error ? <Text style={styles.error}>{error}</Text> : null}
+      {error ? (
+        <View style={styles.notice} accessibilityLiveRegion="polite">
+          <Icon name="info" size={18} color={colors.textSecondary} />
+          <Text style={styles.noticeText}>{error}</Text>
+          <Button label="Try again" variant="secondary" size="sm" loading={busy} onPress={() => void refresh(true)} />
+        </View>
+      ) : null}
       {view?.settling ? <Text style={styles.rules}>{`Last week's results are being finalised for everyone (by 10:00 at the latest). You will then move to the league your place earned. This week started on Monday at 00:00: your ${(view.thisWeekXp ?? 0).toLocaleString()} XP since then counts for this week.`}</Text> : null}
       <Text style={styles.rules}>Top 20% move up a league, the bottom 20% move down. Earn XP this week to climb.</Text>
       {/* Everyone in the league, in a list that scrolls by itself so a big league never makes the card endless. */}
@@ -147,7 +157,9 @@ function createStyles(colors: ThemeColors) {
     prevDown: { backgroundColor: colors.errorSubtle },
     prevText: { fontSize: 13, lineHeight: 19, color: colors.text },
     rules: { fontSize: 12.5, color: colors.textTertiary },
-    error: { fontSize: 13, color: colors.error },
+    // Calm, not red: nothing is lost and it tries again by itself (owner, 2026-12-23).
+    notice: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10, padding: 12, borderRadius: 10, backgroundColor: colors.surfaceMuted },
+    noticeText: { flex: 1, minWidth: 180, fontSize: 13, lineHeight: 19, color: colors.textSecondary },
     listScroll: { maxHeight: 480 },
     list: { gap: 4 },
     row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, paddingHorizontal: 10, borderRadius: 12 },

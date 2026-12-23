@@ -20,12 +20,15 @@ export function CardGrid({
   minItemWidth = 260,
   maxColumns = 4,
   gap = 12,
+  raised,
   style,
 }: {
   children: ReactNode;
   minItemWidth?: number;
   maxColumns?: number;
   gap?: number;
+  /** The index of a card that may reach over its neighbours (e.g. one that grows on hover). */
+  raised?: number;
   style?: StyleProp<ViewStyle>;
 }) {
   const windowWidth = useLayoutWidth();
@@ -42,8 +45,8 @@ export function CardGrid({
       }}
     >
       {rows(items, perRow).map((row, r) => (
-        <View key={r} style={[styles.row, { gap }]}>
-          {row.map((item, i) => <View key={isValidElement(item) && item.key != null ? item.key : i} style={styles.slot}>{item}</View>)}
+        <View key={r} style={[styles.row, { gap }, raised !== undefined && Math.floor(raised / perRow) === r && styles.raised]}>
+          {row.map((item, i) => <View key={isValidElement(item) && item.key != null ? item.key : i} style={[styles.slot, raised === r * perRow + i && styles.raised]}>{item}</View>)}
           {Array.from({ length: perRow - row.length }, (_, i) => <View key={`empty${i}`} style={styles.slot} />)}
         </View>
       ))}
@@ -54,4 +57,5 @@ export function CardGrid({
 const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'stretch' },
   slot: { flex: 1, minWidth: 0 },
+  raised: { zIndex: 1 },
 });

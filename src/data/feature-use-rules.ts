@@ -35,7 +35,7 @@ export const FEATURES: readonly Feature[] = [
   { id: 'highYield', name: 'Apex High Yield', blurb: 'Real past papers and predicted papers, sat like the exam.', href: '/learn/past-questions' },
   { id: 'mock', name: 'Mock exams', blurb: 'A timed paper, marked by topic so you know what to revise.', href: '/learn/mock-exam' },
   { id: 'review', name: 'Spaced review', blurb: 'What you are most likely to forget comes back first.', href: '/learn/review' },
-  { id: 'flashcards', name: 'Flashcards', blurb: 'Cards that come back just before you would forget them.', href: '/learn/flashcards' },
+  { id: 'flashcards', name: 'Flashcards', blurb: 'Open a lesson and choose Flashcards: cards come back just before you would forget them.', href: '/learn' },
   { id: 'apexChallenge', name: 'Apex Challenge', blurb: 'Ten seconds a question. How far can you go?', href: '/learn/apex' },
   { id: 'daily', name: 'Daily 10', blurb: 'Ten questions a day from what you have studied.', href: '/learn' },
   { id: 'ai', name: 'Apex AI', blurb: 'Ask anything: concepts, memory tricks and quick quizzes.', href: '/learn/chat' },

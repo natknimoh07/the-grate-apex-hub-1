@@ -32,8 +32,11 @@ import { useNow } from '@/data/learning/use-learning';
 import { legacyQuestionMemory, legacyReviewFor } from '@/data/legacy-review';
 import { useQuestionHistory } from '@/data/question-history';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { usePagePart } from '@/hooks/use-page-part';
 import { param, routes } from '@/lib/routes';
 import { friendlyError } from '@/lib/errors';
+
+const COURSE_TABS = ['lessons', 'practice', 'atlas', 'simulations'] as const;
 
 // /learn/hb-course?course=<id> — one of the original app's HB1 courses, in
 // this app's layout: its lessons as a path in order, each with its sections,
@@ -44,7 +47,10 @@ export default function LegacyCourseScreen() {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   // The cover picture sits beside the course's details on a wide page and above them on a narrow one.
-  const wideHeader = useLayoutWidth() >= 760;
+  const layoutWidth = useLayoutWidth();
+  const wideHeader = layoutWidth >= 760;
+  // Shorter on a phone (owner, 2026-12-23), so the lessons start on the first screen.
+  const bannerHeight = Math.round(Math.min(200, Math.max(120, layoutWidth * 0.34)));
   const params = useLocalSearchParams<{ course?: string | string[]; tab?: string | string[] }>();
   const course = legacyCourse(param(params.course));
   const progress = useProgress();
@@ -60,9 +66,8 @@ export default function LegacyCourseScreen() {
   const [sectionsRead, setSectionsRead] = useState<Record<string, number>>({});
   const [error, setError] = useState<string | null>(null);
   // Anatomy also has the 3D skeleton atlas and HB2 Physiology the lesson simulations, each on its own tab:
-  // add &tab=atlas or &tab=simulations to the address to open it directly.
-  const startTab = param(params.tab);
-  const [tab, setTab] = useState<'lessons' | 'atlas' | 'simulations'>(startTab === 'atlas' || startTab === 'simulations' ? startTab : 'lessons');
+  // add &tab=practice, &tab=atlas or &tab=simulations to the address to open it directly.
+  const [tab, setTab] = usePagePart('tab', COURSE_TABS, 'lessons');
 
   useEffect(() => {
     if (!course) return;
@@ -118,7 +123,7 @@ export default function LegacyCourseScreen() {
     <Screen width="content">
       <BackLink fallback={routes.learn()} />
       <Card style={[styles.header, cover && styles.headerWithCover, cover && wideHeader && styles.headerWithCoverWide]}>
-        {cover ? <CourseCoverImage cover={cover} style={wideHeader ? styles.coverSide : styles.coverBanner} /> : <LegacyCourseTile course={course} size={64} />}
+        {cover ? <CourseCoverImage cover={cover} style={wideHeader ? styles.coverSide : [styles.coverBanner, { height: bannerHeight }]} /> : <LegacyCourseTile course={course} size={64} />}
         <View style={[styles.headerText, cover && styles.headerTextWithCover]}>
           <View style={styles.titleRow}>
             <Text style={styles.title}>{course.name}</Text>
@@ -136,36 +141,26 @@ export default function LegacyCourseScreen() {
         </View>
       </Card>
 
-      {isAnatomy ? (
-        <SegmentedControl
-          label="Anatomy sections"
-          value={tab}
-          onChange={setTab}
-          options={[
-            { value: 'lessons', label: 'Lessons' },
-            { value: 'atlas', label: 'Atlas' },
-          ]}
-          style={styles.tabs}
-        />
-      ) : null}
-      {isPhysiology ? (
-        <SegmentedControl
-          label="Physiology sections"
-          value={tab}
-          onChange={setTab}
-          options={[
-            { value: 'lessons', label: 'Lessons' },
-            { value: 'simulations', label: 'Simulations' },
-          ]}
-          style={styles.tabs}
-        />
-      ) : null}
+      {/* Lessons first, practice one tap away (2026-12-23: practice used to push the topics down the page).
+          Anatomy also has the 3D atlas and HB2 Physiology the lesson simulations. */}
+      <SegmentedControl
+        label={`${course.name} sections`}
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: 'lessons' as const, label: byTopic ? 'Topics' : 'Lessons' },
+          ...(lessons.length ? [{ value: 'practice' as const, label: 'Practice', count: review?.due.length }] : []),
+          ...(isAnatomy ? [{ value: 'atlas' as const, label: 'Atlas' }] : []),
+          ...(isPhysiology ? [{ value: 'simulations' as const, label: 'Simulations' }] : []),
+        ]}
+        style={styles.tabs}
+      />
 
       {isAnatomy && tab === 'atlas' ? (
         <SkeletonAtlas />
       ) : isPhysiology && tab === 'simulations' ? (
         <SimulationLibrary subject="physiology" />
-      ) : (
+      ) : tab === 'practice' ? (
         <>
       {review && review.tracked > 0 ? (
         <Card style={styles.reviewCard}>
@@ -203,11 +198,20 @@ export default function LegacyCourseScreen() {
       ) : null}
 
       {lessons.length ? <CoursePracticeModes course={course} lessons={lessons} sets={sets ?? []} /> : null}
-
+      {sets?.length ? (
+        <>
+          <SectionHeader title="Question sets" subtitle={course.subject ? 'Practise each topic’s questions in mixed types.' : 'The course’s quizzes and past questions, as in the original app.'} style={styles.section} />
+          <Button label={`Open the question sets (${sets.length})`} variant="secondary" onPress={() => setSetsOpen(true)} />
+          <QuestionSetsSheet visible={setsOpen} onClose={() => setSetsOpen(false)} courseId={course.id} sets={sets} />
+        </>
+      ) : null}
+        </>
+      ) : (
+        <>
       <SectionHeader
         title={byTopic ? 'Topics' : 'Lessons'}
         subtitle={lessons.length ? (byTopic ? `${topics.length} topics in order · tap one to see its lessons · ${done}/${lessons.length} lessons completed` : `${lessons.length} lessons in order · ${done} completed`) : undefined}
-        style={styles.section}
+        style={styles.firstSection}
       />
       {lessons.length === 0 ? (
         <Card tone="insight" style={styles.empty}>
@@ -353,13 +357,6 @@ export default function LegacyCourseScreen() {
         })}
       </View>
 
-      {sets?.length ? (
-        <>
-          <SectionHeader title="Question sets" subtitle={course.subject ? 'Practise each topic’s questions in mixed types.' : 'The course’s quizzes and past questions, as in the original app.'} style={styles.section} />
-          <Button label={`Open the question sets (${sets.length})`} variant="secondary" onPress={() => setSetsOpen(true)} />
-          <QuestionSetsSheet visible={setsOpen} onClose={() => setSetsOpen(false)} courseId={course.id} sets={sets} />
-        </>
-      ) : null}
         </>
       )}
     </Screen>
@@ -368,7 +365,7 @@ export default function LegacyCourseScreen() {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    tabs: { marginBottom: 16 },
+    tabs: { marginTop: 16, marginBottom: 16 },
     flex: { flex: 1, minWidth: 0 },
     header: { flexDirection: 'row', flexWrap: 'wrap', gap: 18, padding: 20, marginTop: 8 },
     headerText: { flex: 1, minWidth: 240, gap: 8 },
@@ -377,7 +374,7 @@ function createStyles(colors: ThemeColors) {
     headerWithCoverWide: { flexDirection: 'row' },
     headerTextWithCover: { flex: 1, minWidth: 0, padding: 20 },
     coverSide: { width: 230, alignSelf: 'stretch', minHeight: 260 },
-    coverBanner: { width: '100%', height: 220 },
+    coverBanner: { width: '100%' },
     titleRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 },
     title: { ...Type.title1, color: colors.text },
     desc: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },
@@ -386,6 +383,7 @@ function createStyles(colors: ThemeColors) {
     metaSoft: { fontSize: 12.5, color: colors.textTertiary },
     actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 4, flexShrink: 1, maxWidth: '100%' },
     section: { marginTop: 28 },
+    firstSection: { marginTop: 8 },
     topicHead: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 14, paddingHorizontal: 16, marginBottom: 10, borderRadius: 18, backgroundColor: colors.surfaceMuted, borderWidth: 1, borderColor: colors.border },
     topicHeadGap: { marginTop: 22 },
     topicHover: { borderColor: colors.primaryBorder },

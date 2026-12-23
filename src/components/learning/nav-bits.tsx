@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Text } from '@/components/ui/text';
 
+import { useRegisterBack } from '@/components/floating-back';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { elevation, Radius, Type, type ThemeColors } from '@/constants/theme';
@@ -16,6 +17,8 @@ export function BackLink({ fallback, label = 'Back', style }: { fallback: Href; 
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const { goBack } = useBackNavigation();
+  // A small copy comes back in the corner when the learner scrolls up (components/floating-back.tsx).
+  useRegisterBack(() => goBack(fallback), label);
   return (
     <Interactive
       onPress={() => goBack(fallback)}

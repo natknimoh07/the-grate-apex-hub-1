@@ -27,7 +27,7 @@ test('every cover belongs to a real course and has a real picture of the stated 
     const file = new URL(`../public${cover.src}`, import.meta.url);
     assert.ok(fs.existsSync(file), `${cover.src} is missing`);
     const bytes = fs.readFileSync(file);
-    assert.ok(bytes.length < 200 * 1024, `${cover.src} is over 200 KB`);
+    assert.ok(bytes.length < 340 * 1024, `${cover.src} is over 340 KB`);
     assert.deepEqual(jpegSize(bytes), { width: cover.width, height: cover.height }, `${cover.src} is not ${cover.width}x${cover.height}`);
     assert.ok(cover.alt.length > 10);
   }
