@@ -31,6 +31,7 @@ import { classLessonCompletion, firstClassOffering, firstIncompleteClassBefore, 
 import { lessonToText } from '@/data/ai-study';
 import { hb2LessonById } from '@/data/hb2-study';
 import { LessonStartChoice } from '@/components/learning/lesson-start-choice';
+import { ComputerTip } from '@/components/learning/computer-tip';
 import { LectureSource } from '@/components/learning/lecture-source';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { lessonLectureLabel } from '@/data/lesson-lecture';
@@ -575,6 +576,7 @@ function LessonPlayer({
           ))}
         </View>
 
+        {view === 'read' && !ai ? <ComputerTip id="lessons" /> : null}
         <Columns main={main} side={outline} sideWidth={320} />
       </Screen>
       {view === 'read' && !ai ? <AskAiFab lesson={aiLesson} /> : null}

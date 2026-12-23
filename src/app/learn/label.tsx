@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 
+import { ComputerTip } from '@/components/learning/computer-tip';
 import { FigureExplorerBody } from '@/components/learning/figure-view';
 import { BackLink } from '@/components/learning/nav-bits';
 import { Button } from '@/components/ui/button';
@@ -39,6 +40,7 @@ export default function LabelDiagramScreen() {
     <Screen width="learning">
       <BackLink fallback={'/learn' as never} />
       <PageHeader eyebrow="Study" title="Label a diagram" subtitle="The labels are covered. Pick a name, then tap the pin it belongs to. Diagrams come from the lessons you have studied." />
+      <ComputerTip id="diagrams" />
       {figure ? (
         <Card style={styles.card}>
           <View style={styles.head}>

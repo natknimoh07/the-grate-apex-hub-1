@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { BackLink } from '@/components/learning/nav-bits';
 import { LectureSource } from '@/components/learning/lecture-source';
+import { ComputerTip } from '@/components/learning/computer-tip';
 import { SimulationLibrary } from '@/components/learning/simulation-library';
 import { SkeletonAtlas } from '@/components/learning/skeleton-atlas';
 import { TopicGlyph } from '@/components/learning/glyphs';
@@ -157,7 +158,7 @@ export default function LegacyCourseScreen() {
       />
 
       {isAnatomy && tab === 'atlas' ? (
-        <SkeletonAtlas />
+        <><ComputerTip id="atlas" /><SkeletonAtlas /></>
       ) : isPhysiology && tab === 'simulations' ? (
         <SimulationLibrary subject="physiology" />
       ) : tab === 'practice' ? (
