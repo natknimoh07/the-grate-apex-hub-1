@@ -284,6 +284,17 @@ The interactive layer has a fourth step type, `simulate` (`SimulationStep` in `s
 * **Checks**: `tests/simulations.test.mjs` — every prediction's marked answer must match what the model shows, every scenario stays in range, and every challenge is unsolved at its start and solvable with its unlocked controls. `tests/simulation-guides.test.mjs` (experiments, stills), `tests/simulation-reasons.test.mjs` (reasons, hints), `tests/simulation-progress.test.mjs`, and `tests/simulation-reference.test.mjs` (71 textbook or lecture values the models must stay near).
 * Adding a simulation: write the model, its drawing, register both, then add a `simulate()` step with predictions to the topic; write its guide, three experiments, reasons and hints (the tests list what is missing). Bump the topic's `contentVersion` when steps are added, so half-finished lesson sessions restart cleanly.
 
+## Learning engine: seven improvements (owner, 2026-12-23: "do all 7")
+
+* **HB1 counts** (`data/learning/bank-ideas.ts`): each HB1 lesson is one idea (`hb1:<lessonId>`), fed by every answer to its practice questions and by finishing it; same scheduler as HB2 concepts. In Daily 10 (topped up to 10 from the same lessons), Spaced review of everything, the due counts and "Your weakest 20" (`pastCourseOf` now names any course bank). HB1 bank questions carry `reviewEligible: false`, so HB1 uses `askableBankQuestion`, never that flag.
+* **Past questions count** (`data/past-question-concepts.ts`): each HB2 past question in a lesson is linked to that lesson's idea (`conceptKeyForItem`).
+* **Generated indexes:** rerun `node --import ./tests/register.mjs scripts/learning-index.mjs` (writes `past-question-concepts.ts` and `hb1-ideas.ts`) after adding past questions, changing lessons, `past-questions-by-lesson.mjs` or `lesson-sets.mjs`.
+* **Exam date** (`learning/exam-horizon.ts`): with a date set, a review is never later than halfway from the last one to the exam; often-examined ideas rank higher. History is not changed.
+* **Exam readiness** (`/learn/readiness`, `learning/readiness.ts`): per lesson, past-question count against mastery; "Study these next", readiness by course, and 7-day retention (`learning/retention.ts`).
+* **Question totals** (`api/_question-stats.mjs`, `data/question-stats.ts`): anonymous first-try right/total per question and retention checks, `questionStats/{course}` in grate-apex-8, written only by the server (no rules). Sent about every 15 new answers (or daily). 20+ answers: under 40% right is "hard", 85%+ "easy", which replaces the written difficulty in selection. Admins: Settings → Help → Hardest questions (`/learn/question-stats`).
+* **Typed recall** (`data/typed-form.ts`): right twice in a row, Daily 10 and Spaced review ask a short answer typed (`<id>:type`, resolved by `getQuestion`). `:type` and `:tf` count as the same question in memory (`learning/question-ids.ts`).
+* `tests/learning-engine.test.mjs`.
+
 ## Study boosts (owner, 2026-10-28: "implement everything")
 
 Details and rules: `docs/study-boosts.md`; pure rules checked by `tests/learning-boosts.test.mjs`.

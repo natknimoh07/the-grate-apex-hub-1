@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { bankCoursesOf, bankQuestionIds, dailyMixIds, spacedForm } from '@/data/daily-practice';
+import { bankCoursesOf, bankQuestionIds, dailyMixIds, spacedForm, topUpIds } from '@/data/daily-practice';
 import { isBankTopic } from '@/data/learning/bank-ideas';
 import { usePastQuestions } from '@/data/past-questions';
 import { useMemo, useState } from 'react';
@@ -151,12 +151,10 @@ function ReviewScreen({
       const hb1Wanted = hb1.filter((idea) => (focus === 'due' ? idea.due : focus === 'weak' ? idea.state === 'struggling' || idea.lastResult === 'incorrect' : true));
       const hb2Wanted = hb2.filter((concept) => (focus === 'due' ? concept.due : focus === 'weak' ? concept.state === 'struggling' || concept.lastResult === 'incorrect' : true));
       const share = [...hb1Wanted, ...hb2Wanted].sort((a, b) => b.priority - a.priority).slice(0, size).filter((item) => isBankTopic(item.topicId)).length;
-      const hb1Ids = dailyMixIds(
-        [...hb1Wanted].sort((a, b) => b.priority - a.priority),
-        (idea) => bankQuestionIds(idea.lessonId),
-        (id) => model.questions.get(id),
-        hb2Wanted.length === 0 ? size : share
-      );
+      const ranked = [...hb1Wanted].sort((a, b) => b.priority - a.priority);
+      const hb1Size = hb2Wanted.length === 0 ? size : share;
+      const oneEach = dailyMixIds(ranked, (idea) => bankQuestionIds(idea.lessonId), (id) => model.questions.get(id), hb1Size);
+      const hb1Ids = topUpIds(oneEach, ranked, (idea) => bankQuestionIds(idea.lessonId), (id) => model.questions.get(id), hb1Size);
       const fromHb2 = size - hb1Ids.length > 0 ? selectQuestions(
         {
           scope: { kind: 'review', topicId: topic?.id, courseId: course?.id },

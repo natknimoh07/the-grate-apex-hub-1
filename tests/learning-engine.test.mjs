@@ -2,6 +2,7 @@
 // count, reviews fit before the exam, typed recall, readiness, retention and
 // anonymous question totals.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { builtTopics } from '@/data/topics';
@@ -9,8 +10,9 @@ import { conceptKeyForItem, getConceptEntry, getQuestion, getQuestionsByIds, get
 import { HB1_LOCAL_LESSONS } from '@/data/hb1-lessons';
 import { HB1_PRACTICE_IDS } from '@/data/hb1-lessons/practice-ids';
 import { HB1_IDEAS } from '@/data/hb1-ideas';
-import { bankIdeaQuestionIds, buildBankIdeas } from '@/data/learning/bank-ideas';
-import { dailyMixIds } from '@/data/learning/daily-practice';
+import { askableBankQuestion, bankIdeaQuestionIds, buildBankIdeas } from '@/data/learning/bank-ideas';
+import { toQuestion } from '@/data/legacy-questions';
+import { dailyMixIds, topUpIds } from '@/data/learning/daily-practice';
 import { beforeExam } from '@/data/learning/exam-horizon';
 import { buildMemoryModel, extendMemoryModel, viewForExam } from '@/data/learning/memory';
 import { lessonWeight, readinessPercent, studyNext } from '@/data/learning/readiness';
@@ -81,6 +83,17 @@ test('HB1: answers and finishing a lesson make it an idea that falls due', () =>
   // Daily 10 takes one of its questions, the missed one first.
   const picked = dailyMixIds([wrong], () => ids, (id) => (id === ids[2] ? { lastCorrect: false } : undefined), 10);
   assert.deepEqual(picked, [ids[2]]);
+  // Two lessons still make a full Daily 10, at most five new questions from each.
+  const filled = topUpIds(picked, [wrong], () => ids, () => undefined);
+  assert.equal(filled.length, 6);
+  assert.equal(new Set(filled).size, 6);
+});
+
+test('HB1: the real bank questions of a lesson can be asked', () => {
+  const bank = JSON.parse(readFileSync('public/curriculum/bmc.json', 'utf8'));
+  const loaded = new Map(bank.sets.flatMap((set) => set.questions).map((q) => [`legacy:bmc:${q.id}`, toQuestion(q, { course: 'bmc', concept: 'c' })]));
+  const ids = bankIdeaQuestionIds('bmc-alkanes');
+  assert.equal(ids.filter((id) => askableBankQuestion(loaded.get(id))).length, ids.length);
 });
 
 test('a question asked true/false or typed is the same question in memory, and extending equals rebuilding', () => {

@@ -19,6 +19,13 @@ export function bankIdeaQuestionIds(lessonId: string): string[] {
   return idea ? (HB1_PRACTICE_IDS[lessonId] ?? []).map((id) => `legacy:${idea[0]}:${id}`) : [];
 }
 
+/**
+ * Can a loaded HB1 question be asked in Daily 10 and Spaced review? The bank marks every
+ * original question `reviewEligible: false` (that flag keeps them out of the HB2 concept
+ * review), so it is not looked at here.
+ */
+export const askableBankQuestion = (question: { usage?: string } | undefined) => Boolean(question && question.usage !== 'learn');
+
 let lessonByQuestion: Map<string, string> | null = null;
 /** The HB1 lesson a question belongs to, whatever form it was asked in. */
 export function bankLessonOf(questionId: string): string | undefined {

@@ -1,6 +1,6 @@
 // Daily 10, 2-minute sprints, confused pairs and the daily quest (2026-10-28):
 // the learner's data fed to the pure rules in data/learning/daily-practice.ts.
-import { bankIdeaQuestionIds, isBankTopic } from '@/data/learning/bank-ideas';
+import { askableBankQuestion, bankIdeaQuestionIds, isBankTopic } from '@/data/learning/bank-ideas';
 import type { ConceptMemory } from '@/data/learning/memory';
 import { TYPED_AFTER_RIGHT, typedForm } from '@/data/typed-form';
 import { getQuestion, getTopicQuestions } from '@/data/curriculum';
@@ -12,6 +12,7 @@ import {
   type DrillQuestion,
   type MixUp,
   pairDrillIds,
+  topUpIds,
 } from '@/data/learning/daily-practice';
 import type { MemoryModel } from '@/data/learning/memory';
 import { loadPastQuestions, pastCourseOf } from '@/data/past-questions';
@@ -53,15 +54,12 @@ export function dailyMixPool(
         : topicQuestions(concept.topicId).filter((question) => question.conceptId === concept.conceptId).map((question) => question.id),
     (id) => memory.questions.get(id)
   );
-  return ids.map((id) => spacedForm(id, memory));
+  const hb1 = [...bankIdeas.values()].filter((idea) => studied.has(idea.lessonId)).sort((a, b) => Number(b.due) - Number(a.due) || b.priority - a.priority);
+  return topUpIds(ids, hb1, (idea) => bankQuestionIds(idea.lessonId), (id) => memory.questions.get(id)).map((id) => spacedForm(id, memory));
 }
 
 /** An HB1 lesson's questions that can be asked here (their course bank must be loaded). */
-export const bankQuestionIds = (lessonId: string) =>
-  bankIdeaQuestionIds(lessonId).filter((id) => {
-    const question = getQuestion(id);
-    return Boolean(question && askable(question) && !question.image);
-  });
+export const bankQuestionIds = (lessonId: string) => bankIdeaQuestionIds(lessonId).filter((id) => askableBankQuestion(getQuestion(id)));
 
 /** Right twice in a row already? Then the question is asked for recall: type the answer. */
 export function spacedForm(id: string, memory: MemoryModel): string {
