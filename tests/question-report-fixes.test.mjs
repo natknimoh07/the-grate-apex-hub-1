@@ -424,4 +424,10 @@ describe('reports 2026-12-06 to 2026-12-11', () => {
     const v = bank('hb2-physiology').find((x) => x.id === '8c9d16');
     assert.match(v.o[v.a], /exercise and greater during inspiration/);
   });
+  it('2026-12-23 reports: distal arteries question has a combined answer; capsular pressure asks for the value', async () => {
+    const q = bank('hb2-physiology').find((x) => x.id === '973998');
+    assert.equal(q.o[q.a], 'A, C and D are all correct.');
+    const fs = await import('node:fs');
+    assert.match(fs.readFileSync('src/data/topics/renal-physiology/lesson-questions-2.ts', 'utf8'), /approximate value of the capsular hydrostatic pressure/);
+  });
 });
