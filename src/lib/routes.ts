@@ -59,7 +59,7 @@ export const routes = {
   /** Every Physiology simulation, with the ones to come back to first. */
   simulations: () => '/learn/physiology?tab=simulations' as Href,
   legacyLesson: (lessonId: string | null | undefined, section?: number, tab?: 'cards' | 'glossary' | 'learn' | 'lamla') =>
-    valid(lessonId) ? (`/learn/hb-lesson${query({ lesson: lessonId, section, tab })}` as Href) : fallback('legacyLesson', '/learn'),
+    valid(lessonId) ? (`/learn/hb-lesson${query({ lesson: lessonId, section, tab, t: tab === 'learn' ? Date.now() : undefined })}` as Href) : fallback('legacyLesson', '/learn'),
   legacyPractice: (options: {
     course: string; lesson?: string; lessonCount?: number; lessonSource?: 'app' | 'past'; set?: string; setCount?: number | 'all'; pastTopic?: string; pastTopicCount?: number; apex?: boolean; review?: 'due' | 'missed';
     exam?: boolean; mock?: number; paper?: string; drill?: boolean; prepost?: 'pre' | 'post';
@@ -85,9 +85,11 @@ export const routes = {
   topicSummary: (topicId: string | null | undefined) =>
     valid(topicId) ? (`/learn/topic-summary${query({ topic: topicId })}` as Href) : fallback('topicSummary', '/learn'),
 
+  // A "learn" link carries `t` so it always opens: the tab keeps the last page mounted, and the same
+  // address again did nothing. The new page resumes from the saved place.
   lesson: (lessonId: string | null | undefined, options: { layer?: 'learn' | 'read' | 'summary'; restart?: boolean } = {}) =>
     valid(lessonId)
-      ? (`/learn/lesson${query({ lesson: lessonId, layer: options.layer, restart: options.restart ? 1 : undefined, t: options.restart ? Date.now() : undefined })}` as Href)
+      ? (`/learn/lesson${query({ lesson: lessonId, layer: options.layer, restart: options.restart ? 1 : undefined, t: options.restart || options.layer === 'learn' ? Date.now() : undefined })}` as Href)
       : fallback('lesson', '/learn'),
 
   lessonQuiz: (lessonId: string | null | undefined, options: { masteryCheck?: boolean } = {}) =>
