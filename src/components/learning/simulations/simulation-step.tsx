@@ -26,6 +26,7 @@ import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 import { SimulationGraphic } from './graphics';
+import { PHONE_LAYOUTS } from './graphics/label-sizes';
 import { SimControls } from './sim-controls';
 import { SimStage } from './sim-stage';
 import { Appear, WhyQuestion } from './sim-why';
@@ -389,7 +390,7 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
 
       <View style={wide ? styles.columns : styles.column}>
         <View style={wide ? styles.pictureSide : reading || large ? null : styles.pictureTop}>
-          <SimStage compact={!wide} large={large} onLarge={setLarge} watched={watched} now={state.readouts} before={baseline.readouts}>
+          <SimStage compact={!wide} fits={PHONE_LAYOUTS.has(step.sim)} large={large} onLarge={setLarge} watched={watched} now={state.readouts} before={baseline.readouts}>
             <SimulationGraphic id={step.sim} state={state} baseline={baseline} values={values} time={time} reduceMotion={reduceMotion} />
           </SimStage>
         </View>

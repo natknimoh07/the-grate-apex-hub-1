@@ -6,18 +6,17 @@ import { useTheme } from '@/hooks/use-theme';
 
 import { Organ3D } from '../organ-3d';
 import { rounded } from '../organ-frames';
-import { Tag } from './kit';
+import { Caption, Tag } from './kit';
+import { Fact, OrganRow, PHONE_W, usePhone } from './phone';
 import { Axes, Canvas, Legend, linear, pathOf, type GraphicProps } from './shared';
 
-const W = 400;
-const H = 256;
-const L = 44;
-const R = 14;
-const T = 24;
-const B = 196;
+const LAPTOP = { W: 400, H: 256, L: 44, R: 14, T: 24, B: 196 };
+const PHONE = { W: PHONE_W, H: 176, L: 32, R: 10, T: 25, B: 138 };
 
 export function PainGateGraphic({ state, baseline }: GraphicProps<PainState>) {
   const colors = useTheme();
+  const phone = usePhone();
+  const { W, H, L, R, T, B } = phone ? PHONE : LAPTOP;
   const x = linear([0, SPAN], [L, W - R]);
   const y = linear([0, 100], [B, T]);
   const clampY = (v: number) => y(Math.min(100, v));
@@ -34,11 +33,20 @@ export function PainGateGraphic({ state, baseline }: GraphicProps<PainState>) {
     glowColor: { dorsal: '#9fd0ff', st: '#ff5a3a' },
   };
 
+  const cord = <Organ3D scene="cord" frame={organ} label={`The spinal cord: ${Math.round(open * 100)}% of the pain signal passes the dorsal horn`} />;
   return (
-    <View style={{ gap: 10 }}>
-      <Organ3D scene="cord" frame={organ} label={`The spinal cord: ${Math.round(open * 100)}% of the pain signal passes the dorsal horn`} />
+    <View style={{ gap: phone ? 4 : 10 }}>
+      {phone ? (
+        <OrganRow organ={cord}>
+          <Fact label="Getting through:" value={`${Math.round(open * 100)}%`} tone={open < 0.999 ? 'success' : 'error'} />
+          <Fact label="Fast pain (Aδ)" line={colors.primary} />
+          <Fact label="Slow pain (C)" line={colors.warning} />
+          {changed ? <Fact label="Total before" line={colors.textTertiary} dashed /> : null}
+        </OrganRow>
+      ) : cord}
       <Canvas width={W} height={H} label={`${state.t.toFixed(1)} s after the injury: fast pain ${Math.round(state.fast)}, slow pain ${Math.round(state.slow)}; ${Math.round(open * 100)}% of the pain signal gets through.`}>
-        <Axes x={x} y={y} xTicks={[0, 5, 10, 15, 20]} yTicks={[0, 50, 100]} left={L} right={W - R} top={T} bottom={B} xLabel="Seconds after the injury" yLabel="Pain felt" />
+        <Axes x={x} y={y} xTicks={[0, 5, 10, 15, 20]} yTicks={[0, 50, 100]} left={L} right={W - R} top={T} bottom={B} xLabel="Seconds after the injury" yLabel={phone ? undefined : 'Pain felt'} />
+        {phone ? <Caption x={4} y={11} text="Pain felt" /> : null}
         {changed ? <Path d={pathOf(total(baseline), x, y)} stroke={colors.textTertiary} strokeWidth={2} strokeDasharray="5 4" fill="none" /> : null}
         <Path d={pathOf(state.fastTrace.map(([t, v]) => [t, Math.min(100, v)]), x, y)} stroke={colors.primary} strokeWidth={3} fill="none" />
         <Path d={pathOf(state.slowTrace.map(([t, v]) => [t, Math.min(100, v)]), x, y)} stroke={colors.warning} strokeWidth={3} fill="none" />
@@ -46,15 +54,15 @@ export function PainGateGraphic({ state, baseline }: GraphicProps<PainState>) {
         <Circle cx={cursor} cy={clampY(state.fast)} r={6} fill={colors.primary} stroke={colors.surface} strokeWidth={2} />
         <Circle cx={cursor} cy={clampY(state.slow)} r={6} fill={colors.warning} stroke={colors.surface} strokeWidth={2} />
 
-        <Tag x={W / 2} y={B + 44} text={`Pain signal getting through: ${Math.round(open * 100)}%${state.factor < 0.999 ? ' (turned down)' : ''}`} size={10} tone={open < 0.999 ? 'success' : 'error'} />
+        {phone ? null : <Tag x={W / 2} y={B + 44} text={`Pain signal getting through: ${Math.round(open * 100)}%${state.factor < 0.999 ? ' (turned down)' : ''}`} size={10} tone={open < 0.999 ? 'success' : 'error'} />}
       </Canvas>
-      <Legend
+      {phone ? null : <Legend
         items={[
           { label: 'Fast pain (Aδ)', color: colors.primary },
           { label: 'Slow pain (C, substance P)', color: colors.warning },
           ...(changed ? [{ label: 'Total before', color: colors.textTertiary, dashed: true }] : []),
         ]}
-      />
+      />}
     </View>
   );
 }

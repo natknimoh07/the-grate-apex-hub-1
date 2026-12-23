@@ -9,12 +9,13 @@ import type { OrganFrame } from './organ-3d-types';
 // turned as the 3D part would be, so the picture changes with the controls. About 50 KB,
 // against 5 MB for the model.
 // `close` (phones): scenes whose working parts fill little of the picture are shown nearer.
-export function OrganStill({ scene, frame, height, close = false }: { scene: string; frame: OrganFrame; height: number; close?: boolean }) {
+// `fill`: in a narrow box, the middle of the picture fills it and the sides are cut.
+export function OrganStill({ scene, frame, height, close = false, fill = false }: { scene: string; frame: OrganFrame; height: number; close?: boolean; fill?: boolean }) {
   const layers = ORGAN_STILLS[scene];
   if (!layers) return null;
   const [x, y, zoom] = (close && CLOSER[scene]) || [50, 50, 1];
   return (
-    <div aria-hidden style={{ position: 'relative', height, aspectRatio: `${STILL_SIZE[0]} / ${STILL_SIZE[1]}`, maxWidth: '100%', margin: '0 auto', isolation: 'isolate', pointerEvents: 'none' }}>
+    <div aria-hidden style={{ position: 'relative', height, aspectRatio: `${STILL_SIZE[0]} / ${STILL_SIZE[1]}`, maxWidth: fill ? undefined : '100%', margin: '0 auto', ...(fill ? { left: '50%', width: Math.round((height * STILL_SIZE[0]) / STILL_SIZE[1]), transform: 'translateX(-50%)' } : null), isolation: 'isolate', pointerEvents: 'none' }}>
       <div style={{ ...FILL, filter: VIVID, maskImage: SOFT_SIDES, WebkitMaskImage: SOFT_SIDES, transform: zoom === 1 ? undefined : `scale(${zoom}) translate(${50 - x}%, ${50 - y}%)` }}>
         {layers.map((layer, index) => (
           <Layer key={index} src={`/figures/sim-stills/${scene}/${index}.webp`} layer={layer} frame={frame} />

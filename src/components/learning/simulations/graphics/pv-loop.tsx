@@ -7,18 +7,17 @@ import { useTheme } from '@/hooks/use-theme';
 import { Organ3D } from '../organ-3d';
 import { heartFrame, rounded } from '../organ-frames';
 
+import { Fact, OrganRow, PHONE_W, usePhone } from './phone';
 import { along, Axes, BeatBar, Canvas, Legend, linear, locate, pathOf, StatusRow, type GraphicProps } from './shared';
 import { SvgText } from './svg-text';
 
-const W = 400;
-const H = 300;
-const L = 48;
-const R = 14;
-const T = 34;
-const B = 254;
+const LAPTOP = { W: 400, H: 300, L: 48, R: 14, T: 34, B: 254 };
+const PHONE = { W: PHONE_W, H: 182, L: 34, R: 14, T: 40, B: 144 };
 
 export function PvLoopGraphic({ state, baseline, time, reduceMotion }: GraphicProps<PvState>) {
   const colors = useTheme();
+  const phone = usePhone();
+  const { W, H, L, R, T, B } = phone ? PHONE : LAPTOP;
   const x = linear([0, 200], [L, W - R]);
   const y = linear([0, 160], [B, T]);
   const loopPath = (s: PvState) =>
@@ -42,11 +41,21 @@ export function PvLoopGraphic({ state, baseline, time, reduceMotion }: GraphicPr
   const bracketY = T - 14;
   const frame = heartFrame({ lv: rounded((dv - state.esv) / Math.max(1, state.edv - state.esv)), pressure: rounded(Math.min(1, dp / 140)), la: dv >= state.edv - 2 ? 0 : 1 });
 
+  const organ = <Organ3D scene="heart" frame={frame} label={`The heart: left ventricle at ${Math.round(dv)} mL and ${Math.round(dp)} mmHg`} />;
   return (
-    <View style={{ gap: 10 }}>
-      <Organ3D scene="heart" frame={frame} label={`The heart: left ventricle at ${Math.round(dv)} mL and ${Math.round(dp)} mmHg`} />
+    <View style={{ gap: phone ? 4 : 10 }}>
+      {phone ? (
+        <OrganRow organ={organ}>
+          {phone === 'small' && !reduceMotion ? <Fact label={segment.phase} /> : null}
+          <Fact label="This beat" line={colors.primary} />
+          {loopPath(baseline) !== loopPath(state) ? <Fact label="Before" line={colors.textTertiary} dashed /> : null}
+          <Fact label="Contractility line" line={colors.accentText} dashed />
+          <Fact label="Filling curve" line={colors.borderStrong} />
+        </OrganRow>
+      ) : organ}
       <Canvas width={W} height={H} label={`Pressure–volume loop. Stroke volume ${Math.round(state.sv)} mL.`}>
-        <Axes x={x} y={y} xTicks={[0, 50, 100, 150, 200]} yTicks={[0, 40, 80, 120, 160]} left={L} right={W - R} top={T} bottom={B} xLabel="Left ventricular volume (mL)" yLabel="Pressure (mmHg)" />
+        <Axes x={x} y={y} xTicks={[0, 50, 100, 150, 200]} yTicks={phone ? [0, 80, 160] : [0, 40, 80, 120, 160]} left={L} right={W - R} top={T} bottom={B} xLabel="Left ventricular volume (mL)" yLabel={phone ? undefined : 'Pressure (mmHg)'} />
+        {phone ? <SvgText x={4} y={11} fontSize={12} fontWeight="800" fill={colors.textSecondary}>Pressure (mmHg)</SvgText> : null}
         <Path d={filling} stroke={colors.borderStrong} strokeWidth={2} fill="none" />
         <Line x1={x(10)} y1={y(0)} x2={x(vTop)} y2={y(state.ees * (vTop - 10))} stroke={colors.accentText} strokeWidth={2} strokeDasharray="2 4" strokeLinecap="round" />
         <Path d={loopPath(baseline)} stroke={colors.textTertiary} strokeWidth={1.8} strokeDasharray="5 4" fill="none" />
@@ -64,15 +73,15 @@ export function PvLoopGraphic({ state, baseline, time, reduceMotion }: GraphicPr
         ) : null}
         {!reduceMotion ? <Circle cx={x(dv)} cy={y(Math.min(160, dp))} r={7} fill={colors.accent} stroke={colors.surface} strokeWidth={2.5} /> : null}
       </Canvas>
-      <Legend
+      {phone ? null : <Legend
         items={[
           { label: 'This beat', color: colors.primary },
           { label: 'Before', color: colors.textTertiary, dashed: true },
           { label: 'Contractility line', color: colors.accentText, dashed: true },
           { label: 'Filling curve', color: colors.borderStrong },
         ]}
-      />
-      {!reduceMotion ? (
+      />}
+      {!reduceMotion && phone !== 'small' ? (
         <StatusRow
           title={segment.phase}
           chips={[
@@ -81,7 +90,7 @@ export function PvLoopGraphic({ state, baseline, time, reduceMotion }: GraphicPr
           ]}
         />
       ) : null}
-      <BeatBar systole={state.systole} diastole={state.diastole} cursor={reduceMotion ? undefined : timeInBeat(t, state)} />
+      {phone === 'small' ? null : <BeatBar systole={state.systole} diastole={state.diastole} cursor={reduceMotion ? undefined : timeInBeat(t, state)} />}
     </View>
   );
 }
