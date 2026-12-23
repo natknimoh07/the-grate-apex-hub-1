@@ -8,6 +8,7 @@ import { ApexHighYieldBeacon } from '@/components/learning/apex-high-yield-beaco
 import { LogoMark } from '@/components/logo-mark';
 import { SocialActivityFeed } from '@/components/social/social-activity-feed';
 import { CommunityPostsFeed } from '@/components/social/community-posts-feed';
+import { FeedWelcome } from '@/components/social/feed-welcome';
 import { FeedSideRail } from '@/components/social/feed-side-rail';
 import { NotificationBell } from '@/components/notifications';
 import { IconButton } from '@/components/ui/icon-button';
@@ -38,6 +39,7 @@ export default function HomeScreen() {
       </View>
 
       <ContinueWhereYouLeftOff />
+      <FeedWelcome />
 
       {/* Feed is people's posts: stories and community posts only. Rank is in
           You, "Your week" in Study, personal goals in Study and You. */}

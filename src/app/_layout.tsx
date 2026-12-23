@@ -12,6 +12,7 @@ import AppTabs from '@/components/app-tabs';
 import { AppUpdateWatcher } from '@/components/app-update-watcher';
 import { ProfileCardHost } from '@/components/social/profile-card';
 import { LeaguePromotionWatcher } from '@/components/league-promotion';
+import { LaunchCard } from '@/components/launch-card';
 import { NotificationPrompt } from '@/components/notification-prompt';
 import { CoinGainFloat } from '@/components/coin-gain-float';
 import { CoinGiftSync } from '@/components/coin-gift-sync';
@@ -283,6 +284,7 @@ export default function TabLayout() {
               <PageLoadingNotice />
               <ProfileCardHost />
               <LeaguePromotionWatcher />
+              <LaunchCard />
               <NotificationPrompt />
               <FirstTimeTips />
               <FeatureUseWatcher />

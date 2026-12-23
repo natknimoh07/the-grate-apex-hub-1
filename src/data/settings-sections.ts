@@ -18,7 +18,7 @@ export const SETTINGS_GROUPS: readonly { title: string; sections: readonly Setti
     sections: [
       { id: 'profile', title: 'Profile', icon: 'profile', detail: 'The name others see', words: 'display name change edit' },
       { id: 'privacy', title: 'Privacy', icon: 'lock', detail: 'Activity, online status, read receipts, blocked people', words: 'last seen blue ticks discoverable hide block unblock' },
-      { id: 'notifications', title: 'Notifications', icon: 'bell', detail: 'What reaches you, how often and quiet hours', words: 'reminders push alerts sound daily limit' },
+      { id: 'notifications', title: 'Notifications', icon: 'bell', detail: 'What reaches you, how often and quiet hours', words: 'reminders push alerts sound daily limit pop-up popup card feature suggestions' },
     ],
   },
   {

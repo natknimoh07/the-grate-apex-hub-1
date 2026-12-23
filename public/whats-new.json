@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-23-feature-cards",
+      "date": "2026-12-23",
+      "title": "A new feature to try each time you open",
+      "points": [
+        "When you open the app, a small card shows a feature you are not using. Settings can switch it off.",
+        "HB1 learners now see their own next lesson at the top of Study.",
+        "New learners get two first steps on Feed, and course pictures are shorter on phones."
+      ]
+    },
+    {
       "id": "2026-12-23-find-anything-and-parts",
       "date": "2026-12-23",
       "title": "Find anything, and tidier pages",

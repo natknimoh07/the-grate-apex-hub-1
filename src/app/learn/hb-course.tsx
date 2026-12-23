@@ -47,7 +47,10 @@ export default function LegacyCourseScreen() {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   // The cover picture sits beside the course's details on a wide page and above them on a narrow one.
-  const wideHeader = useLayoutWidth() >= 760;
+  const layoutWidth = useLayoutWidth();
+  const wideHeader = layoutWidth >= 760;
+  // Shorter on a phone (owner, 2026-12-23), so the lessons start on the first screen.
+  const bannerHeight = Math.round(Math.min(200, Math.max(120, layoutWidth * 0.34)));
   const params = useLocalSearchParams<{ course?: string | string[]; tab?: string | string[] }>();
   const course = legacyCourse(param(params.course));
   const progress = useProgress();
@@ -120,7 +123,7 @@ export default function LegacyCourseScreen() {
     <Screen width="content">
       <BackLink fallback={routes.learn()} />
       <Card style={[styles.header, cover && styles.headerWithCover, cover && wideHeader && styles.headerWithCoverWide]}>
-        {cover ? <CourseCoverImage cover={cover} style={wideHeader ? styles.coverSide : styles.coverBanner} /> : <LegacyCourseTile course={course} size={64} />}
+        {cover ? <CourseCoverImage cover={cover} style={wideHeader ? styles.coverSide : [styles.coverBanner, { height: bannerHeight }]} /> : <LegacyCourseTile course={course} size={64} />}
         <View style={[styles.headerText, cover && styles.headerTextWithCover]}>
           <View style={styles.titleRow}>
             <Text style={styles.title}>{course.name}</Text>
@@ -373,7 +376,7 @@ function createStyles(colors: ThemeColors) {
     headerWithCoverWide: { flexDirection: 'row' },
     headerTextWithCover: { flex: 1, minWidth: 0, padding: 20 },
     coverSide: { width: 230, alignSelf: 'stretch', minHeight: 260 },
-    coverBanner: { width: '100%', height: 220 },
+    coverBanner: { width: '100%' },
     titleRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10 },
     title: { ...Type.title1, color: colors.text },
     desc: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },

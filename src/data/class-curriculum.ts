@@ -64,6 +64,16 @@ export function subjectsForClass(selection: ClassSelection): SubjectId[] {
   return [];
 }
 
+/** The subjects of a class and of every class before it: what this learner may be told to study next. */
+export function subjectsUpToClass(selection: ClassSelection): SubjectId[] {
+  const reached: SubjectId[] = [];
+  for (let position = 0; position <= classPosition(selection); position += 1) {
+    const at = classSelectionAt(position);
+    if (at) reached.push(...subjectsForClass(at).filter((subject) => !reached.includes(subject)));
+  }
+  return reached;
+}
+
 export function firstClassOffering(subject: SubjectId): ClassSelection | null {
   for (let position = 0; position < CLASS_IDS.length * SEMESTERS.length; position += 1) {
     const selection = classSelectionAt(position);

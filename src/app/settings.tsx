@@ -50,6 +50,7 @@ import {
   type NotificationCategory,
 } from '@/data/settings';
 import { SETTINGS_GROUPS, SETTINGS_SECTIONS } from '@/data/settings-sections';
+import { setCardsOff, useCardsOff } from '@/data/feature-cards';
 import { normalise } from '@/data/find-rules';
 import { usePagePart } from '@/hooks/use-page-part';
 import { setDisplayName, useDisplayName } from '@/data/user';
@@ -122,6 +123,7 @@ export default function SettingsScreen() {
   // One section is open at a time; /settings?section=<id> opens one directly.
   const [openId, setOpenId] = usePagePart('section', SECTION_IDS, '');
   const [filter, setFilter] = useState('');
+  const cardsOff = useCardsOff();
   const view = useMemo<SettingsViewState>(() => {
     const typed = normalise(filter).split(' ').filter(Boolean);
     const matches = SETTINGS_SECTIONS.filter((section) => {
@@ -369,6 +371,20 @@ export default function SettingsScreen() {
 
       <SettingsSection id="notifications">
         {preferenceSyncError ? <Text style={styles.optionDescription}>Your choices are saved on this device. Account sync is unavailable until the preferences database migration is applied.</Text> : null}
+        <View style={styles.optionRow}>
+          <Icon name="sparkle" size={18} color={colors.primaryText} />
+          <View style={styles.flex}>
+            <Text style={styles.optionLabel}>Feature suggestions</Text>
+            <Text style={styles.optionDescription}>When you open the app, a small card shows a feature you are not using. Saved on this device.</Text>
+          </View>
+          <Switch
+            value={!cardsOff}
+            onValueChange={(on) => setCardsOff(!on)}
+            trackColor={{ false: colors.track, true: colors.primary }}
+            thumbColor={colors.surface}
+            accessibilityLabel="Feature suggestions"
+          />
+        </View>
         <Text style={styles.optionDescription}>Choose which updates you want. When device notifications are enabled, new eligible updates can also appear outside the app.</Text>
         <View style={styles.optionRow}>
           <Icon name="bell" size={18} color={colors.primaryText} />

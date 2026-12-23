@@ -34,7 +34,7 @@ import { ProgressBar } from '@/components/ui/progress-bar';
 import { Columns, PageHeader, Screen, SectionHeader } from '@/components/ui/screen';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Type, type ThemeColors } from '@/constants/theme';
-import { CLASS_IDS, classLessonCompletion, classLessonIds, firstIncompleteClassBefore, isClassAhead, makeClassSelection, readAcademicTrial, readClassSelection, sameClassSelection, subjectsForClass, type ClassSelection } from '@/data/class-curriculum';
+import { CLASS_IDS, classLessonCompletion, classLessonIds, firstIncompleteClassBefore, isClassAhead, makeClassSelection, readAcademicTrial, readClassSelection, sameClassSelection, subjectsForClass, subjectsUpToClass, type ClassSelection } from '@/data/class-curriculum';
 import { contentTopics } from '@/data/content-catalog';
 import { prepareWeakest, useWeakestDoneToday, weakestCount } from '@/data/exam-practice';
 import { bestSprint, dailyMixPool, myConfusedPairs, preparePairDrill, useQuestMarks } from '@/data/daily-practice';
@@ -50,6 +50,7 @@ import { useDisplayName } from '@/data/user';
 import { getSubjectStatus, getSubjectStatusLabel, subjects } from '@/data/subjects';
 import { useAuth } from '@/hooks/use-auth';
 import { useExperience } from '@/hooks/use-experience';
+import { useClassNextStep } from '@/hooks/use-class-next-step';
 import { usePagePart } from '@/hooks/use-page-part';
 import { useGreeting } from '@/hooks/use-greeting';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -115,7 +116,15 @@ export default function LearnScreen() {
   weekStart.setDate(weekStart.getDate() - ((weekStart.getDay() + 6) % 7));
   const lessonsThisWeek = Object.values(progress.lessonCompletedAt).filter((at) => at >= weekStart.getTime()).length;
   const reviewsThisWeek = attempts.filter((attempt) => attempt.attemptedAt >= weekStart.getTime()).length;
-  const actions = useMemo(() => getNextActions(inputs), [inputs]);
+  // The next step comes from the learner's own class: HB1's from its own lessons, never an HB2 topic.
+  const ownClassId = ownSelection?.classId;
+  const ownSemester = ownSelection?.semester;
+  const classStep = useClassNextStep(ownClassId, ownSemester, progress);
+  const ownClass = makeClassSelection(ownClassId, ownSemester);
+  const curriculumActions = getNextActions(inputs, ownClass ? { subjects: subjectsUpToClass(ownClass) } : {});
+  const actions = classStep
+    ? [classStep, ...curriculumActions.filter((action) => action.kind !== 'explore-learn')].sort((a, b) => b.priority - a.priority)
+    : curriculumActions;
   const overall = useMemo(() => curriculumProgress(inputs), [inputs]);
   const recent = overall.topics
     .filter((topic) => topic.status !== 'not-started')
@@ -377,20 +386,21 @@ export default function LearnScreen() {
   // button): start today's Daily 10 as soon as its questions are known, once — and only
   // while Study is on screen (it stays mounted as a hidden tab, and must never pull the
   // learner off another tab when the questions finish loading; tests/navigation-redirects).
-  const openedFromLink = useRef(false);
+  const linkKey = param((params as Record<string, string | string[]>).t) ?? 'once';
+  const openedFromLink = useRef<string | null>(null);
   useFocusEffect(useCallback(() => {
-    if (openedFromLink.current || param(params.open) !== 'daily' || dailyIds.length === 0) return;
-    openedFromLink.current = true;
+    if (openedFromLink.current === linkKey || param(params.open) !== 'daily' || dailyIds.length === 0) return;
+    openedFromLink.current = linkKey;
     router.replace(routes.exam({ kind: 'daily' }, dailyIds));
-  }, [params.open, dailyIds]));
+  }, [params.open, dailyIds, linkKey]));
   // /learn?open=weakest (the icon's "Weakest 20" shortcut and the afternoon reminder): start it once, while Study is on screen.
-  const openedWeakestFromLink = useRef(false);
+  const openedWeakestFromLink = useRef<string | null>(null);
   useFocusEffect(useCallback(() => {
-    if (openedWeakestFromLink.current || param(params.open) !== 'weakest' || weakest === 0 || weakestDone) return;
-    openedWeakestFromLink.current = true;
+    if (openedWeakestFromLink.current === linkKey || param(params.open) !== 'weakest' || weakest === 0 || weakestDone) return;
+    openedWeakestFromLink.current = linkKey;
     void openWeakest();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- started once per link
-  }, [params.open, weakest, weakestDone]));
+  }, [params.open, weakest, weakestDone, linkKey]));
   // Today's quest rows (owner, 2026-12-22): each quest opens its own thing.
   function questStep(step: QuestId) {
     if (step === 'daily') openDaily();
@@ -618,7 +628,7 @@ export default function LearnScreen() {
             title={name ? `${greeting}, ${name}` : greeting}
             subtitle={
               viewingOwnClass
-                ? next ? next.title : 'You are up to date. Pick a course to keep going.'
+                ? next ? next.title : 'Pick a course to keep going.'
                 : `You are previewing ${viewing.classId}, Semester ${viewing.semester}. Your own class does not change.`
             }
             right={<StreakWidgetCompact onPress={() => router.push(routes.progress())} />}
