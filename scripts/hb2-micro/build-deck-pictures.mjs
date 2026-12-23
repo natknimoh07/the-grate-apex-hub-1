@@ -15,18 +15,23 @@ import { execFileSync } from 'node:child_process';
 import { PLAN as CVS_PLAN } from './deck-plan-cvs.mjs';
 import { PLAN as RESP_PLAN } from './deck-plan-resp.mjs';
 import { PLAN as EMB_PLAN } from './deck-plan-emb.mjs';
+import { PLAN as GROSS_PLAN } from './deck-plan-gross.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const DECK_ROOT = process.env.DECK_ROOT;
-if (!DECK_ROOT) throw new Error('Set DECK_ROOT to the folder holding the unzipped decks (cvm, rsm, emb).');
+if (!DECK_ROOT) throw new Error('Set DECK_ROOT to the folder holding the unzipped decks (cvm, rsm, emb, hn, ulu, cns, men).');
 
 const DECKS = {
   cvm: { topic: 'cardiovascular-system-micro', name: 'Cardiovascular System (Micro) lecture' },
   rsm: { topic: 'respiratory-system-micro', name: 'Respiratory System II: Histology lecture' },
   emb: { topic: 'embryology', name: 'Fertilization, Cleavage and Weeks 1–3 lecture' },
+  hn: { topic: 'head-and-neck', name: 'Head and Neck lecture' },
+  ulu: { topic: 'upper-limb', name: 'Upper Limb lecture' },
+  cns: { topic: 'neuroanatomy', name: 'Central Nervous System lecture' },
+  men: { topic: 'neuroanatomy', name: 'Meninges of the CNS lecture', prefix: 'men-' },
 };
 
-const PLAN = [...CVS_PLAN, ...RESP_PLAN, ...EMB_PLAN];
+const PLAN = [...CVS_PLAN, ...RESP_PLAN, ...EMB_PLAN, ...GROSS_PLAN];
 
 const listFile = path.join(root, 'scripts/hb2-micro/.convert-list.txt');
 const jobs = [];
@@ -34,9 +39,15 @@ const out = {};
 for (const p of PLAN) {
   const deck = DECKS[p.deck];
   const base = path.basename(p.file, path.extname(p.file));
-  const rel = `/figures/${deck.topic}/s${p.slide}-${base}.jpg`;
-  const src = path.join(DECK_ROOT, p.deck, 'x/ppt/media', p.file);
-  if (!fs.existsSync(src)) throw new Error('Missing picture ' + src);
+  const rel = `/figures/${deck.topic}/${deck.prefix ?? ''}s${p.slide}-${base}.jpg`;
+  const mediaDir = path.join(DECK_ROOT, p.deck, 'x/ppt/media');
+  let src = path.join(mediaDir, p.file);
+  if (!fs.existsSync(src)) {
+    // the plan may give the wrong extension: find the picture by its base name
+    const hit = fs.readdirSync(mediaDir).find((f) => path.basename(f, path.extname(f)) === base);
+    if (!hit) throw new Error('Missing picture ' + src);
+    src = path.join(mediaDir, hit);
+  }
   jobs.push({ src, dst: path.join(root, 'public', rel), rel, p });
 }
 fs.writeFileSync(listFile, jobs.map((j) => `${j.src}|${j.dst}`).join('\n'));

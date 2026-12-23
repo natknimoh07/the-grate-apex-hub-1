@@ -1831,5 +1831,629 @@ export const HB2_DECK_PICTURES: Record<string, Record<string, Illustration[]>> =
     "slide": 325
    }
   ]
+ },
+ "upper-limb-1": {
+  "Embryology of the Limb Bud and Patterning Axes": [
+   {
+    "src": "/figures/upper-limb/s29-image23.jpg",
+    "width": 536,
+    "height": 386,
+    "caption": "The signalling regions of the limb bud: the apical ectodermal ridge, the progress zone and the zone of polarizing activity.",
+    "credit": "Lecture slide 29, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: a limb bud in outline with its three signalling regions named. The apical ectodermal ridge (AER) is the thickened ectoderm at the tip and keeps the limb growing; the progress zone is the band of dividing mesenchyme just under it and gives the outgrowth from shoulder to fingertips (proximodistal axis); the zone of polarizing activity (ZPA) at the back (posterior) edge sets the thumb-to-little-finger direction. Look for: the AER along the distal edge; the progress zone beneath it; the ZPA marked at the posterior base; the arrow for the anterior side.",
+    "slide": 29
+   },
+   {
+    "src": "/figures/upper-limb/s28-image21.jpg",
+    "width": 691,
+    "height": 304,
+    "caption": "Three human embryos showing the limb buds growing from small swellings into limbs.",
+    "credit": "Lecture slide 28, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: three embryos side by side, from the earliest on the left to the oldest on the right. The slide says the limb buds appear in the third week from the lateral plate mesenchyme and nearby somites, and that the forelimbs come one to two days before the hindlimbs. Look for: the small paddle-like bud on the body wall of the first embryo; how the bud lengthens in the second; the shaped arm with a hand plate in the third.",
+    "slide": 28
+   }
+  ]
+ },
+ "upper-limb-2": {
+  "Shoulder Dislocation and Labral Injuries": [
+   {
+    "src": "/figures/upper-limb/s74-image52.jpg",
+    "width": 848,
+    "height": 564,
+    "caption": "The glenoid cavity seen from the side with the labrum, glenohumeral ligaments and rotator cuff muscles named.",
+    "credit": "Lecture slide 74, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: the socket (glenoid) of the shoulder with the humerus removed, so the static restraints can be named. The slide lists them as the glenohumeral ligaments, the glenoid labrum, the capsule, the shape and tilt of the socket and the suction pressure inside the joint. Look for: the rim of labrum running all the way round the socket; the superior, middle and inferior glenohumeral ligaments in front; the long head of biceps starting at the top of the socket; the subscapularis, supraspinatus, infraspinatus and teres minor around it.",
+    "slide": 74
+   },
+   {
+    "src": "/figures/upper-limb/s76-image56.jpg",
+    "width": 320,
+    "height": 313,
+    "caption": "A shoulder X-ray with circles for the normal position of the humeral head and the anterior and posterior positions.",
+    "credit": "Lecture slide 76, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: a plain X-ray of the shoulder under the slide heading \"Shoulder dislocation\", with a red circle marked Normal where the humeral head sits in the socket and green circles marked Anterior and Posterior either side of it. Use it to link the words to the picture: an anterior dislocation puts the head in front of the socket and a posterior one behind it. Look for: the Normal circle over the socket; the two green circles at the sides; the dense white bone of the head against the darker soft tissue.",
+    "slide": 76
+   }
+  ]
+ },
+ "upper-limb-4": {
+  "Posterior Compartment of the Arm": [
+   {
+    "src": "/figures/upper-limb/s128-image103.jpg",
+    "width": 960,
+    "height": 720,
+    "caption": "Triceps brachii drawn with its three heads, and its origin, insertion and action on the slide.",
+    "credit": "Lecture slide 128, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: the triceps on the back of the arm with the slide text beside it. The long head comes from the infraglenoid tubercle of the scapula, the lateral head from the upper part of the back of the humerus and the medial head from the lower part; all three insert on the upper surface of the olecranon of the ulna. It is the powerful extensor of the forearm and is supplied by the radial nerve. Look for: the long head passing down from the scapula; the lateral head on the outer side; the single tendon ending at the olecranon.",
+    "slide": 128
+   }
+  ],
+  "The Cubital Fossa: Boundaries, Floor, Roof and Contents": [
+   {
+    "src": "/figures/upper-limb/s134-image112.jpg",
+    "width": 405,
+    "height": 391,
+    "caption": "The front of the elbow with the brachial artery, median nerve and the veins that cross the cubital fossa.",
+    "credit": "Lecture slide 134, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: the cubital fossa at the front of the elbow, with the superficial veins and the structures lying deeper. The slide gives its boundaries: brachioradialis on the lateral side, pronator teres on the medial side, a line between the epicondyles above, brachialis and supinator as the floor, and the deep fascia, bicipital aponeurosis, superficial fascia and skin as the roof. Look for: the brachial artery with the median nerve on its medial side; the basilic and cephalic veins; the median cubital vein joining them across the roof.",
+    "slide": 134
+   },
+   {
+    "src": "/figures/upper-limb/s135-image113.jpg",
+    "width": 268,
+    "height": 406,
+    "caption": "The cubital fossa with the bicipital aponeurosis (lacertus fibrosus) covering the brachial artery and median nerve.",
+    "credit": "Lecture slide 135, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: the muscles that form the fossa with the median nerve and brachial artery running down its middle and a strip of aponeurosis passing over them. The slide notes that the bicipital aponeurosis (lacertus fibrosus) protects the brachial artery and the median nerve during venipuncture of the median cubital vein, and that it can be a site of compression. Look for: the lacertus fibrosus sweeping medially from the biceps tendon; pronator teres at the medial edge; the median nerve lying medial to the brachial artery.",
+    "slide": 135
+   }
+  ]
+ },
+ "upper-limb-5": {
+  "Anterior Forearm: Flexor-Pronator Compartment": [
+   {
+    "src": "/figures/upper-limb/s140-image114.jpg",
+    "width": 847,
+    "height": 850,
+    "caption": "The superficial flexor-pronator muscles on the front of the forearm, named, beside the deeper flexor digitorum superficialis.",
+    "credit": "Lecture slide 140, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: the front of the forearm in two views. On the left the superficial layer is named from the lateral side to the medial side: pronator teres, flexor carpi radialis, palmaris longus and flexor carpi ulnaris. On the right the middle layer, flexor digitorum superficialis, is shown after the superficial muscles are removed. Look for: the four superficial muscles fanning out from the common flexor origin at the medial epicondyle; their tendons crossing the wrist; flexor digitorum superficialis lying deep to them.",
+    "slide": 140
+   }
+  ],
+  "Posterior Forearm: Extensor-Supinator Compartment": [
+   {
+    "src": "/figures/upper-limb/s150-image123.jpg",
+    "width": 960,
+    "height": 720,
+    "caption": "The superficial group of the extensor-supinator compartment, listed beside a labelled drawing.",
+    "credit": "Lecture slide 150, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: the back of the forearm with the superficial extensors named and the list of muscles beside it: brachioradialis, extensor carpi radialis longus and brevis, extensor digitorum, extensor digiti minimi, extensor carpi ulnaris and anconeus. The slide states their common origin from the supracondylar ridge and lateral epicondyle of the humerus and that, except brachioradialis and anconeus, they extend the tendons of the hand. Look for: brachioradialis on the lateral edge; extensor digitorum in the middle; extensor carpi ulnaris on the medial edge.",
+    "slide": 150
+   },
+   {
+    "src": "/figures/upper-limb/s153-image126.jpg",
+    "width": 960,
+    "height": 720,
+    "caption": "The deep group of the extensor-supinator compartment: supinator and the thumb and index finger muscles.",
+    "credit": "Lecture slide 153, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: the deep layer of the back of the forearm with the list of its muscles beside it: supinator, abductor pollicis longus, extensor pollicis brevis, extensor pollicis longus and extensor indicis. The slide says all except the supinator arise from the posterior surfaces of the radius, ulna and interosseous membrane and pass into the thumb and fingers. Look for: supinator wrapping the upper radius; abductor pollicis longus and extensor pollicis brevis running together to the thumb; extensor indicis ending at the index finger.",
+    "slide": 153
+   }
+  ]
+ },
+ "upper-limb-6": {
+  "The Axillary Artery and Scapular Anastomosis": [
+   {
+    "src": "/figures/upper-limb/s219-image164.jpg",
+    "width": 524,
+    "height": 395,
+    "caption": "The axillary artery in three parts divided by pectoralis minor, with the branches of each part.",
+    "credit": "Lecture slide 219, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: the axillary artery drawn behind the pectoralis minor muscle, which divides it into three segments. The slide lists them: the first segment has one branch (superior thoracic artery), the second has two (thoraco-acromial and lateral thoracic) and the third has three (subscapular, anterior and posterior circumflex humeral). The subscapular artery gives the circumflex scapular and thoracodorsal arteries, which join the scapular anastomosis. Look for: the three coloured rings around the branches; pectoralis minor crossing the middle of the vessel; the subscapular artery at the lower end.",
+    "slide": 219
+   }
+  ],
+  "Brachial, Radial and Ulnar Arteries": [
+   {
+    "src": "/figures/upper-limb/s224-image167.jpg",
+    "width": 345,
+    "height": 387,
+    "caption": "The main arteries of the upper limb from axillary to the palmar arches.",
+    "credit": "Lecture slide 224, Upper Limb lecture",
+    "sourceUrl": "",
+    "note": "Shows: the arterial tree of the whole limb in one line drawing. The axillary artery continues as the brachial artery, which gives the profunda brachii and the superior and inferior ulnar collateral arteries; at the elbow it divides into the radial and ulnar arteries; the ulnar artery gives the common interosseous artery; and the two vessels join in the superficial and deep palmar arches, which give the digital arteries. Look for: the single brachial trunk in the arm; the split into radial and ulnar below the elbow; the two palmar arches in the hand.",
+    "slide": 224
+   }
+  ]
+ },
+ "head-and-neck-1": {
+  "The Head and Neck in Outline": [
+   {
+    "src": "/figures/head-and-neck/s4-image5.jpg",
+    "width": 305,
+    "height": 300,
+    "caption": "The head in side view with its sense organs marked: touch, sight, smell, taste and hearing.",
+    "credit": "Lecture slide 4, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: a side view of the head with the organs of the special senses marked where they sit. Use it as the outline of the region: the skin (touch), the eye in the orbit (sight), the nasal cavity (smell), the mouth (taste) and the ear (hearing) all belong to the head and neck, together with the brain, the airway and the upper digestive tract that later lessons take apart. Look for: the orbit in the upper face; the shaded roof of the nasal cavity for smell; the mouth floor for taste; the ear behind the jaw.",
+    "slide": 4
+   }
+  ],
+  "Cervical Fascia and the Carotid Sheath": [
+   {
+    "src": "/figures/head-and-neck/s14-image10.jpg",
+    "width": 430,
+    "height": 250,
+    "caption": "A horizontal section of the neck showing the layers of deep cervical fascia and the carotid sheath.",
+    "credit": "Lecture slide 14, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: a slice through the neck with the fascia named from the outside in: the superficial cervical fascia under the skin, then the deep cervical fascia in three layers, the investing layer round the whole neck, the pretracheal layer round the trachea, oesophagus and thyroid, and the prevertebral layer round the spine and its muscles. The carotid sheath is the tube at each side. Look for: the trachea and oesophagus at the centre; the carotid sheath beside them; the prevertebral layer in front of the vertebral column.",
+    "slide": 14
+   },
+   {
+    "src": "/figures/head-and-neck/s13-image9.jpg",
+    "width": 676,
+    "height": 773,
+    "caption": "The same neck section with the fascial planes and spaces numbered, including the retropharyngeal space.",
+    "credit": "Lecture slide 13, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: another horizontal section through the neck, this time with the superficial fascia, the deep (investing) fascia, the pretracheal fascia, the carotid sheath and the prevertebral fascia all labelled, and the space behind the pharynx marked as the retropharyngeal space. The numbered key at the bottom names the structures cut across. Look for: the carotid sheath holding the common carotid artery, internal jugular vein and vagus nerve; the thin fascial planes that separate the muscles; the retropharyngeal space in front of the prevertebral layer.",
+    "slide": 13
+   }
+  ],
+  "The Posterior Triangle and the Cervical Plexus": [
+   {
+    "src": "/figures/head-and-neck/s48-image20.jpg",
+    "width": 323,
+    "height": 305,
+    "caption": "The cervical plexus formed from C1 to C4 with its cutaneous, muscular and phrenic branches.",
+    "credit": "Lecture slide 48, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the branches of the cervical plexus drawn as nerves coming from the roots C1 to C5. The cutaneous branches that appear at the back of the sternocleidomastoid into the posterior triangle are the lesser occipital, great auricular, transverse cervical and supraclavicular nerves; the ansa cervicalis (with fibres travelling with the hypoglossal nerve) supplies the strap muscles; and the phrenic nerve (C3, 4, 5) runs down to the diaphragm. Look for: the roots at the top; the four cutaneous nerves fanning out on the left; the phrenic nerve at the lower end.",
+    "slide": 48
+   }
+  ]
+ },
+ "head-and-neck-2": {
+  "The Five Layers of the Scalp": [
+   {
+    "src": "/figures/head-and-neck/s57-image24.jpg",
+    "width": 624,
+    "height": 444,
+    "caption": "A coronal section through the scalp, skull and meninges with every layer named.",
+    "credit": "Lecture slide 57, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the scalp in coronal section from the skin down to the brain. The five scalp layers are skin, connective tissue, aponeurosis (epicranial or galeal), loose areolar tissue and pericranium, which spells SCALP; below the pericranium come the outer table, diploe and inner table of the skull, then the meninges and the venous sinuses. Look for: the first three layers pressed together as one unit; the loose areolar layer between aponeurosis and pericranium, which the slide calls the dangerous layer; the emissary vein crossing the bone.",
+    "slide": 57
+   },
+   {
+    "src": "/figures/head-and-neck/s56-image23.jpg",
+    "width": 500,
+    "height": 294,
+    "caption": "A drawing of the scalp in section: skin, superficial fascia, epicranial aponeurosis, loose areolar tissue and pericranium.",
+    "credit": "Lecture slide 56, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the same layers in a simpler section with the five scalp layers and the skull named. The first three layers (skin, connective tissue and aponeurosis) are held tightly together and move as one when the scalp slides; loose areolar tissue lets that unit move over the pericranium, which is why a wound in it can spread widely and why the slide says the first three layers must be sutured together. Look for: the hair follicles in the skin; the thin band of aponeurosis; the wide gap of loose tissue beneath it.",
+    "slide": 56
+   }
+  ],
+  "Nerves and Arteries of the Scalp": [
+   {
+    "src": "/figures/head-and-neck/s68-image53.jpg",
+    "width": 575,
+    "height": 372,
+    "caption": "The scalp from above: sensory nerves on one side and arteries on the other.",
+    "credit": "Lecture slide 68, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the top of the head with the nerves of the scalp on the left and the arteries on the right. The front is supplied by the supratrochlear and supraorbital branches of the trigeminal nerve and the same-named arteries; the side by the zygomaticotemporal and auriculotemporal nerves with the superficial temporal artery; the back by the lesser and greater occipital nerves with the posterior auricular and occipital arteries. Look for: matching pairs of nerve and artery names from the front to the back; the ear marking the side.",
+    "slide": 68
+   }
+  ],
+  "The Face and its Muscles": [
+   {
+    "src": "/figures/head-and-neck/s60-image27.jpg",
+    "width": 624,
+    "height": 619,
+    "caption": "The muscles of the scalp and face in side view, each named.",
+    "credit": "Lecture slide 60, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the muscles of facial expression in side view, with the epicranial aponeurosis spread over the top of the head. The occipitofrontalis has a frontal belly and an occipital belly joined by the aponeurosis; around the eye is orbicularis oculi; around the mouth are orbicularis oris, levator labii superioris, zygomaticus major and minor, risorius, depressor anguli oris and mentalis; platysma lies over the neck. Look for: the green aponeurosis over the scalp; the rings of muscle round the eye and mouth; the muscles fanning towards the corner of the mouth.",
+    "slide": 60
+   }
+  ]
+ },
+ "head-and-neck-3": {
+  "Vessels of the Orbit": [
+   {
+    "src": "/figures/head-and-neck/s103-image62.jpg",
+    "width": 575,
+    "height": 342,
+    "caption": "The ophthalmic artery from the internal carotid, with the central retinal and ciliary arteries to the eye.",
+    "credit": "Lecture slide 103, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: a sagittal view of the orbit with the arterial supply of the eye. The ophthalmic artery comes off the internal carotid artery and enters the orbit with the optic nerve; it gives the central retinal artery, which pierces the optic nerve to supply the retina, and the posterior ciliary arteries, which supply the choroid. Look for: the internal carotid at the left; the ophthalmic artery running forward below the optic nerve; the central retinal artery entering the nerve; the ciliary branches reaching the eyeball.",
+    "slide": 103
+   },
+   {
+    "src": "/figures/head-and-neck/s123-image71.jpg",
+    "width": 300,
+    "height": 240,
+    "caption": "The veins of the orbit draining to the cavernous sinus, the face and the pterygoid plexus.",
+    "credit": "Lecture slide 123, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the superior and inferior ophthalmic veins running back through the orbit. The superior ophthalmic vein joins the supraorbital and angular veins in front and ends in the cavernous sinus; the inferior ophthalmic vein drains to the cavernous sinus and also to the pterygoid plexus; the vortex veins bring blood out of the eyeball. Look for: the angular vein at the inner corner of the eye; the cavernous sinus at the back; the pterygoid plexus below, which connects the orbit with the face, the reason infection can pass from the face into the skull.",
+    "slide": 123
+   }
+  ]
+ },
+ "head-and-neck-4": {
+  "Position, Walls and Openings": [
+   {
+    "src": "/figures/head-and-neck/s146-image81.jpg",
+    "width": 960,
+    "height": 644,
+    "caption": "The boundaries of the pterygopalatine fossa: pterygomaxillary fissure, sphenoid, pterygoid process and palatine bone.",
+    "credit": "Lecture slide 146, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: a side view of the skull with the walls of the pterygopalatine fossa named. The fissure at the front is the pterygomaxillary fissure (laterally, leading to the infratemporal fossa); above it lies the greater wing of the sphenoid; behind is the pterygoid process; medially is the perpendicular plate of the palatine bone; below is the pyramidal process of the palatine bone; in front is the posterior surface of the maxilla. Look for: the six labels forming a box around a small gap.",
+    "slide": 146
+   },
+   {
+    "src": "/figures/head-and-neck/s149-image83.jpg",
+    "width": 960,
+    "height": 527,
+    "caption": "The openings of the pterygopalatine fossa: foramen rotundum, pterygoid canal, sphenopalatine foramen, palatovaginal canal and the greater palatine canal.",
+    "credit": "Lecture slide 149, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the openings through which the fossa connects with its neighbours. Foramen rotundum leads back to the middle cranial fossa; the pterygoid canal also leads to the middle cranial fossa; the sphenopalatine foramen leads medially to the nasal cavity; the inferior orbital fissure leads forward to the orbit; the pterygomaxillary fissure leads laterally to the infratemporal fossa; the palatovaginal canal leads to the nasopharynx and the palatine canal to the roof of the oral cavity. Look for: the yellow channels running out from the fossa in every direction.",
+    "slide": 149
+   }
+  ],
+  "Contents and Clinical Importance": [
+   {
+    "src": "/figures/head-and-neck/s163-image87.jpg",
+    "width": 832,
+    "height": 621,
+    "caption": "The contents of the pterygopalatine fossa: the maxillary nerve and its branches, the ganglion and the maxillary artery.",
+    "credit": "Lecture slide 163, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the trigeminal ganglion with the maxillary nerve leaving through foramen rotundum into the fossa, where it gives the zygomatic, infraorbital, posterior superior alveolar, nasopalatine, greater and lesser palatine and pharyngeal branches. The pterygopalatine ganglion hangs from the nerve, and the nerve of the pterygoid canal (the Vidian nerve) joins it; the third part of the maxillary artery gives branches with the same names. Look for: the foramen rotundum at the back; the ganglion in the middle; the branches fanning forwards, up into the orbit and down to the palate.",
+    "slide": 163
+   }
+  ]
+ },
+ "head-and-neck-5": {
+  "Blood Supply and Epistaxis": [
+   {
+    "src": "/figures/head-and-neck/s212-image113.jpg",
+    "width": 720,
+    "height": 942,
+    "caption": "The lateral wall of the nose with its arteries (red) and veins (blue).",
+    "credit": "Lecture slide 212, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the inside of the nasal cavity seen from the side with the bone and the nasal arteries drawn on it. The nose is supplied by branches of both the internal and external carotid arteries: the sphenopalatine artery to the back of the septum and lateral wall, the anterior and posterior ethmoidal arteries from the ophthalmic artery to the roof, and facial artery branches at the front. These anastomose on the septum in Kiesselbach's area, the usual source of nosebleeds. Look for: the red vessels running forward and upward; the blue veins accompanying them; the crowding of vessels low on the front of the septum.",
+    "slide": 212
+   }
+  ]
+ },
+ "head-and-neck-7": {
+  "Muscles of the Tongue": [
+   {
+    "src": "/figures/head-and-neck/s368-image182.jpg",
+    "width": 505,
+    "height": 290,
+    "caption": "The tongue in cross-section with its four intrinsic muscles named.",
+    "credit": "Lecture slide 368, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: a cut across the tongue with the intrinsic muscles labelled: the superior longitudinal muscle on the top, the inferior longitudinal muscle underneath, and the transverse and vertical muscles in between, all divided at the midline by the fibrous septum. These muscles change the shape of the tongue (shorten, lengthen, curl and flatten it); the extrinsic muscles (genioglossus, hyoglossus, styloglossus, palatoglossus) move it. Look for: the thin longitudinal layers on the surface; the horizontal transverse fibres; the vertical fibres crossing them; the midline septum.",
+    "slide": 368
+   }
+  ],
+  "The Salivary Glands and Saliva": [
+   {
+    "src": "/figures/head-and-neck/s378-image187.jpg",
+    "width": 299,
+    "height": 281,
+    "caption": "The three major salivary glands: parotid, submandibular and sublingual, with the accessory parotid gland and duct.",
+    "credit": "Lecture slide 378, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the head in side view with the glands and the ducts that carry saliva into the mouth. The parotid gland (largest) lies in front of the ear and its duct crosses the cheek to open opposite the upper second molar; the submandibular gland lies under the jaw; the sublingual gland lies under the tongue; the accessory parotid gland sits on the duct. A salivary gland stone is marked in the duct. Look for: the parotid duct running forward over the masseter; the two smaller glands low in the floor of the mouth.",
+    "slide": 378
+   },
+   {
+    "src": "/figures/head-and-neck/s386-image190.jpg",
+    "width": 493,
+    "height": 334,
+    "caption": "The parotid, submandibular and sublingual glands with their ducts opening into the mouth.",
+    "credit": "Lecture slide 386, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the same glands in a picture with the cheek and jaw cut away. The parotid gland and its duct, the submandibular gland with the submandibular duct and the sublingual gland are labelled; the parotid is the largest, the submandibular is next and the sublingual the smallest. The submandibular and sublingual ducts open on the floor of the mouth beside the frenulum of the tongue. Look for: the parotid beside the ear; the long submandibular duct under the tongue; the sublingual gland lying on the floor of the mouth.",
+    "slide": 386
+   }
+  ],
+  "Secretomotor Supply": [
+   {
+    "src": "/figures/head-and-neck/s385-image189.jpg",
+    "width": 850,
+    "height": 345,
+    "caption": "The parasympathetic (secretomotor) pathways to the parotid, submandibular and sublingual glands.",
+    "credit": "Lecture slide 385, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: a diagram of the brainstem with the nerves that make the glands secrete. The superior salivatory nucleus sends fibres in the facial nerve, which leave as the chorda tympani, join the lingual nerve and relay in the submandibular ganglion before reaching the submandibular and sublingual glands. The inferior salivatory nucleus sends fibres in the glossopharyngeal nerve, through the lesser petrosal nerve to the otic ganglion, and on to the parotid gland. Look for: the two nuclei in the brainstem; the chorda tympani on the left; the lesser petrosal nerve and otic ganglion on the right.",
+    "slide": 385
+   }
+  ]
+ },
+ "head-and-neck-8": {
+  "Olfactory and Optic Nerves": [
+   {
+    "src": "/figures/head-and-neck/s168-image90.jpg",
+    "width": 960,
+    "height": 683,
+    "caption": "The olfactory nerves passing through the cribriform plate to the olfactory bulb and tract.",
+    "credit": "Lecture slide 168, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the nasal cavity in sagittal section with the nerves of the lateral wall and septum. At the top, the olfactory nerves are the fine fibres passing through the cribriform plate of the ethmoid bone to reach the olfactory bulb, from which the olfactory tract runs back into the brain; below them are the branches of the maxillary nerve and the pterygopalatine ganglion. Look for: the cribriform plate forming the roof of the nose; the olfactory bulb sitting above it; the thread-like olfactory nerves crossing the plate.",
+    "slide": 168
+   },
+   {
+    "src": "/figures/head-and-neck/s398-image192.jpg",
+    "width": 735,
+    "height": 960,
+    "caption": "The visual pathway from the eyes through the optic chiasma to the lateral geniculate body and the occipital cortex.",
+    "credit": "Lecture slide 398, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the optic nerves from both eyes crossing at the optic chiasma, continuing as the optic tracts to the lateral geniculate body, and then fanning out as the optic radiation to the visual cortex in the occipital lobe. Branches leave towards the pretectal nucleus and the superior colliculus for the pupillary light reflex and for eye movements, linking to the oculomotor nucleus. Look for: the crossing point of the fibres from the inner halves of each retina; the geniculate body in the middle; the occipital lobe at the lower end.",
+    "slide": 398
+   }
+  ]
+ },
+ "head-and-neck-9": {
+  "Vagus, Accessory and Hypoglossal Nerves": [
+   {
+    "src": "/figures/head-and-neck/s372-image184.jpg",
+    "width": 602,
+    "height": 352,
+    "caption": "The motor and sensory nerves of the tongue, including the vagus and hypoglossal nerves.",
+    "credit": "Lecture slide 372, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the tongue from above with its nerve supply. On the motor side, palatoglossus is supplied by the vagus (CN X) through the pharyngeal plexus and all the other muscles of the tongue by the hypoglossal nerve (CN XII). On the sensory side the front two thirds carry general sensation by the lingual nerve (CN V3) and taste by the chorda tympani (CN VII), and the back third carries both by the glossopharyngeal nerve (CN IX); the internal laryngeal branch of the vagus serves the root. Look for: the two colour halves for motor and sensory nerves.",
+    "slide": 372
+   }
+  ]
+ },
+ "head-and-neck-10": {
+  "Muscles, Blood Supply, Lymph and Nerves": [
+   {
+    "src": "/figures/head-and-neck/s466-image208.jpg",
+    "width": 440,
+    "height": 583,
+    "caption": "The arteries of the larynx: superior and inferior laryngeal arteries and the cricothyroid branch from the thyroid arteries.",
+    "credit": "Lecture slide 466, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the larynx and thyroid cartilage with the vessels beside them. The superior laryngeal artery arises from the superior thyroid artery (a branch of the external carotid) and enters with the internal laryngeal nerve; the cricothyroid branch crosses the front of the cricothyroid membrane; the inferior laryngeal artery arises from the inferior thyroid artery (thyrocervical trunk from the subclavian). Look for: the carotid arteries on the left; the superior thyroid artery curving to the larynx; the thyrocervical trunk below.",
+    "slide": 466
+   },
+   {
+    "src": "/figures/head-and-neck/s469-image210.jpg",
+    "width": 472,
+    "height": 473,
+    "caption": "The lymph nodes of the neck: jugular groups and the nodes in front of the larynx and thyroid.",
+    "credit": "Lecture slide 469, Head and Neck lecture",
+    "sourceUrl": "",
+    "note": "Shows: the deep cervical lymph nodes along the internal jugular vein, divided into superior, middle and inferior jugular groups, with the thyrohyoid nodes and the Delphian node in front of the larynx. Lymph from the larynx drains to these nodes: the part above the vocal folds drains to the upper deep cervical nodes and the part below them to the lower nodes. Look for: the chain of nodes beside the blue internal jugular vein; the small prelaryngeal (Delphian) node in the midline.",
+    "slide": 469
+   }
+  ]
+ },
+ "neuroanatomy-1": {
+  "Parts of the Brain": [
+   {
+    "src": "/figures/neuroanatomy/s3-image1.jpg",
+    "width": 800,
+    "height": 796,
+    "caption": "The brain in side view coloured into forebrain, midbrain and hindbrain.",
+    "credit": "Lecture slide 3, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: a side view of the brain with its three primary parts labelled. The forebrain (prosencephalon) is the largest, with the cerebral hemispheres and diencephalon; the midbrain (mesencephalon) is the short part between it and the hindbrain; the hindbrain (rhombencephalon) is the cerebellum, pons and medulla at the back and bottom. Look for: the pink cerebrum covering the front and top; the midbrain as a small central stalk; the cerebellum tucked underneath the back of the cerebrum.",
+    "slide": 3
+   }
+  ],
+  "Gyri and Sulci of Each Surface": [
+   {
+    "src": "/figures/neuroanatomy/s15-image11.jpg",
+    "width": 947,
+    "height": 684,
+    "caption": "The lateral surface of the brain with the temporal gyri named.",
+    "credit": "Lecture slide 15, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: the side of the cerebral hemisphere with the temporal lobe's gyri named from top to bottom: the superior, middle and inferior temporal gyri, separated by the superior and inferior temporal sulci, with the lateral sulcus above and the preoccipital notch at the lower back. Look for: three parallel gyri running front to back below the lateral sulcus; the temporal pole at the front; the preoccipital notch marking the border with the occipital lobe.",
+    "slide": 15
+   },
+   {
+    "src": "/figures/neuroanatomy/s16-image12.jpg",
+    "width": 730,
+    "height": 547,
+    "caption": "The medial surface of the brain with the gyri named: cingulate, paracentral, precuneus, cuneus and lingual.",
+    "credit": "Lecture slide 16, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: the inner (medial) face of the hemisphere. Names on the picture: the superior frontal gyrus on the upper edge, the paracentral lobule where the frontal and parietal lobes meet, the precuneus behind it, the cuneus and lingual gyrus of the occipital lobe, the cingulate gyrus around the corpus callosum and the subcallosal area in front. Look for: the cingulate gyrus following the curve of the callosum; the cuneus above the calcarine region and the lingual gyrus below it.",
+    "slide": 16
+   }
+  ]
+ },
+ "neuroanatomy-2": {
+  "Lesions of the Cerebral Cortex": [
+   {
+    "src": "/figures/neuroanatomy/s22-image17.jpg",
+    "width": 960,
+    "height": 539,
+    "caption": "The functional areas of the frontal lobe: primary motor cortex, premotor cortex, frontal eye field, Broca's area and prefrontal cortex.",
+    "credit": "Lecture slide 22, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: the left frontal lobe with its functional areas, which tell what a lesion there does. The primary motor cortex in front of the central sulcus makes voluntary movement, the premotor and supplementary motor areas plan it, the frontal eye field turns the eyes, Broca's area produces speech and the prefrontal cortex handles planning, behaviour and personality. Look for: the central sulcus as the back border; Broca's area near the lateral sulcus; the large prefrontal area at the front.",
+    "slide": 22
+   },
+   {
+    "src": "/figures/neuroanatomy/s24-image20.jpg",
+    "width": 871,
+    "height": 479,
+    "caption": "The cortical areas of the hemisphere: motor, somatosensory, auditory, visual, speech and association areas.",
+    "credit": "Lecture slide 24, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: a side view of the hemisphere coloured by function, with the frontal association area, motor cortex, somatosensory association area, parietal lobe, speech areas, taste, smell, hearing and visual areas, and the temporal and occipital lobes. A lesion causes the loss of whatever its area did: for example damage to the visual area causes blindness in the opposite field and damage to the speech areas causes aphasia. Look for: the motor and sensory strips either side of the central sulcus; the auditory area in the upper temporal lobe; the visual area at the back.",
+    "slide": 24
+   }
+  ],
+  "White Matter": [
+   {
+    "src": "/figures/neuroanatomy/s30-image22.jpg",
+    "width": 580,
+    "height": 397,
+    "caption": "Cerebral white matter: association, commissural and projection fibres on a coronal section.",
+    "credit": "Lecture slide 30, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: a coronal slice through the cerebrum with the three types of white-matter fibre labelled. Association fibres join areas within the same hemisphere; commissural fibres join the two hemispheres (the corpus callosum is the largest); projection fibres run between the cortex and the lower brain and spinal cord, forming the corona radiata and the internal capsule and crossing at the decussation of the pyramids. Look for: the grey cortex at the outside; the white matter in the middle; the fibres funnelling downwards to the brainstem.",
+    "slide": 30
+   }
+  ]
+ },
+ "neuroanatomy-3": {
+  "The Thalamus": [
+   {
+    "src": "/figures/neuroanatomy/s38-image29.jpg",
+    "width": 673,
+    "height": 392,
+    "caption": "The thalamus in relation to the caudate nucleus, lentiform nucleus, internal capsule and amygdaloid body.",
+    "credit": "Lecture slide 38, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: a diagram of the deep nuclei in one hemisphere, seen from the left side. The thalamus sits in the middle, with the pulvinar at its back and the medial and lateral geniculate bodies below it; the caudate nucleus arches over it with its head, body and tail; the lentiform nucleus lies outside it, separated by the internal capsule; the amygdaloid body lies at the tail of the caudate. Look for: the pulvinar and geniculate bodies marking the back of the thalamus; the caudate curving round it; the cleft for the internal capsule between them.",
+    "slide": 38
+   },
+   {
+    "src": "/figures/neuroanatomy/s44-image35.jpg",
+    "width": 841,
+    "height": 737,
+    "caption": "The thalamic nuclei shown in colour on a lateral view of the hemisphere.",
+    "credit": "Lecture slide 44, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: the thalamus divided into its main nuclear groups, each shown in its own colour and projecting to a region of the cortex. Names include the anterior, dorsomedial, ventral anterior, ventral lateral, ventral posterolateral and ventral posteromedial nuclei, the pulvinar, and the medial and lateral geniculate nuclei. Look for: the matching colours on the thalamus and on the cortex it connects with; the geniculate nuclei at the back for hearing and vision.",
+    "slide": 44
+   }
+  ],
+  "Thalamic Lesions": [
+   {
+    "src": "/figures/neuroanatomy/s49-image37.jpg",
+    "width": 225,
+    "height": 225,
+    "caption": "The thalamic hand: the posture of the hand opposite a thalamic lesion.",
+    "credit": "Lecture slide 49, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: a hand held in the abnormal posture of a thalamic lesion, with the slide's list beside it. The contralateral forearm is pronated, the wrist flexed, the metacarpophalangeal joints flexed and the interphalangeal joints extended; the fingers may be abducted and the thumb abducted or pushed into the palm. Look for: the flexed wrist and knuckles with straight finger joints; remember the hand is on the side opposite the lesion.",
+    "slide": 49
+   }
+  ],
+  "Epithalamus and Metathalamus": [
+   {
+    "src": "/figures/neuroanatomy/s50-image38.jpg",
+    "width": 602,
+    "height": 343,
+    "caption": "The diencephalon in sagittal section: the thalamus, hypothalamus and epithalamus.",
+    "credit": "Lecture slide 50, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: a midline section of the brain with the three parts of the diencephalon marked: the thalamus (M) as the large central mass, the hypothalamus (O) below it and the epithalamus (N) at the back on the posterior wall of the third ventricle. The slide says the epithalamus consists of the habenular nucleus (emotional responses to smell), the pineal gland and the posterior commissure. Look for: the epithalamus as a small structure at the back; the pineal gland on it; the hypothalamus close to the pituitary below.",
+    "slide": 50
+   }
+  ]
+ },
+ "neuroanatomy-4": {
+  "Boundaries, Functions and Nuclei": [
+   {
+    "src": "/figures/neuroanatomy/s51-image40.jpg",
+    "width": 718,
+    "height": 534,
+    "caption": "The hypothalamus in sagittal section with its nuclei named.",
+    "credit": "Lecture slide 51, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: the hypothalamus under the thalamus with its nuclei named in the zones from front to back. The anterior group includes the preoptic, supraoptic, paraventricular and suprachiasmatic nuclei; the middle group includes the dorsomedial, ventromedial and arcuate nuclei; the posterior group includes the mammillary body and the posterior hypothalamic nucleus. Look for: the optic chiasma at the front boundary; the infundibulum leading to the pituitary; the mammillary body at the back.",
+    "slide": 51
+   },
+   {
+    "src": "/figures/neuroanatomy/s62-image50.jpg",
+    "width": 625,
+    "height": 445,
+    "caption": "The hypothalamic nuclei on a sagittal view with the fornix and the mammillothalamic tract.",
+    "credit": "Lecture slide 62, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: the hypothalamus labelled with the lateral nucleus, the preoptic nucleus, the suprachiasmatic and supraoptic nuclei, the ventromedial, infundibular and tuberomammillary nuclei, and the mammillary body, with the fornix curving above it and the mammillothalamic tract rising to the thalamus. Look for: the fornix arching down into the mammillary body; the nuclei along the floor of the third ventricle from front to back.",
+    "slide": 62
+   }
+  ],
+  "Functional Regions and Lesions": [
+   {
+    "src": "/figures/neuroanatomy/s64-image52.jpg",
+    "width": 641,
+    "height": 402,
+    "caption": "The major hypothalamic nuclei with their functions and the effects of damaging them.",
+    "credit": "Lecture slide 64, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: the hypothalamus in cut view with a key giving what each nucleus does. For example the paraventricular and supraoptic nuclei make ADH and oxytocin, the anterior nucleus controls heat loss, the posterior nucleus controls heat conservation, the lateral nucleus drives hunger (destroying it causes weight loss), the ventromedial nucleus is the satiety centre (destroying it causes obesity), the suprachiasmatic nucleus sets the body clock and the mammillary body takes part in memory. Look for: the pairs of opposite functions; the nucleus names beside each coloured area.",
+    "slide": 64
+   }
+  ]
+ },
+ "neuroanatomy-5": {
+  "Cerebral Lesions of Vascular Origin": [
+   {
+    "src": "/figures/neuroanatomy/s85-image66.jpg",
+    "width": 843,
+    "height": 436,
+    "caption": "The territories of the anterior, middle and posterior cerebral arteries on a coronal section and the brain surfaces.",
+    "credit": "Lecture slide 85, Central Nervous System lecture",
+    "sourceUrl": "",
+    "note": "Shows: the blood supply of the brain in coronal section with the territories coloured. The anterior cerebral artery supplies the medial surface and the upper edge, the middle cerebral artery supplies most of the lateral surface and the deep structures, and the posterior cerebral artery supplies the occipital lobe and the lower temporal lobe; the carotid and vertebral arteries feed them from the circle of Willis. A stroke affects the area its artery supplies. Look for: the three colours on the coronal slice; the side views of the brain beside it; the carotid artery at the base.",
+    "slide": 85
+   }
+  ]
+ },
+ "neuroanatomy-6": {
+  "Nerve and Arterial Supply of the Dura": [
+   {
+    "src": "/figures/neuroanatomy/men-s33-image26.jpg",
+    "width": 500,
+    "height": 338,
+    "caption": "The meningeal arteries on the inner surface of the skull, with the middle meningeal artery and its branches.",
+    "credit": "Lecture slide 33, Meninges of the CNS lecture",
+    "sourceUrl": "",
+    "note": "Shows: the dura's arterial supply seen from the side, with the arteries named. The slide says the dura is supplied by meningeal branches of the internal carotid, maxillary, ascending pharyngeal, occipital and vertebral arteries, and that the most important is the middle meningeal artery, a branch of the maxillary artery that enters through the foramen spinosum and divides into frontal and parietal branches. Look for: the branches fanning over the side of the skull; the maxillary artery below; the thin pterion region where a fracture can tear the artery.",
+    "slide": 33
+   }
+  ]
+ },
+ "neuroanatomy-8": {
+  "Intracranial Haemorrhage and Meningitis": [
+   {
+    "src": "/figures/neuroanatomy/men-s15-image9.jpg",
+    "width": 960,
+    "height": 640,
+    "caption": "The layers between the scalp and the brain: periosteal dura, meningeal dura, arachnoid, subarachnoid space and pia mater.",
+    "credit": "Lecture slide 15, Meninges of the CNS lecture",
+    "sourceUrl": "",
+    "note": "Shows: the layers over the brain in order from the scalp inwards: scalp, skull, periosteal dura, meningeal dura, arachnoid mater, subarachnoid space, pia mater and cerebral cortex. Intracranial haemorrhages are named by the space they fill: epidural (between skull and dura), subdural (between dura and arachnoid) and subarachnoid (between arachnoid and pia); meningitis is inflammation of the leptomeninges, the arachnoid and pia, with infection in the subarachnoid space. Look for: the three colours for the three spaces; the cerebral cortex below the pia.",
+    "slide": 15
+   }
+  ]
  }
 };

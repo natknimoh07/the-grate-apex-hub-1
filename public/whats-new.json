@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-23-gross-anatomy-pictures",
+      "date": "2026-12-23",
+      "title": "A picture in every gross anatomy section",
+      "points": [
+        "Upper limb, head and neck, brain and general anatomy lessons now show a lecture picture in every section.",
+        "Each picture has a note on what to look for, from its own labels."
+      ]
+    },
+    {
       "id": "2026-12-22-hb1-asked-in-past-papers",
       "date": "2026-12-22",
       "title": "HB1 past-paper ideas are now in the lessons",

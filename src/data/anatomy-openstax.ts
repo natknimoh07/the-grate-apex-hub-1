@@ -299,6 +299,11 @@ export const ANATOMY_OPENSTAX: Record<string, Record<string, Illustration[]>> = 
         'The six kinds of synovial joint, each with an example on the skeleton.',
         'Synovial joints are classed by the shape of the surfaces and the movement they give. Pivot (atlas and axis) turns. Hinge (elbow) bends in one plane. Saddle (the thumb) moves in two planes. Plane (between the tarsal bones) glides. Condyloid (the wrist) bends and moves side to side. Ball-and-socket (hip, shoulder) moves in every direction.'),
     ],
+    'The muscular system and inflammations': [
+      pic('1007-muscle-fibes-large.jpg', 1000, 1033,
+        'A skeletal muscle taken apart: the whole muscle, a fascicle, a muscle fibre and a myofibril.',
+        'Read it from the top down, like zooming in. The whole skeletal muscle is wrapped in epimysium; inside it, bundles called fascicles are each wrapped in perimysium; inside a fascicle, each muscle fibre (one long cell with its membrane, the sarcolemma) is wrapped in endomysium; inside the fibre, the myofibrils do the contracting. The wrappings join at the ends to form the tendon that pulls on the bone, which is why a muscle moves a joint. Look for: the three connective-tissue wrappings; the small satellite cell beside a fibre; the myofibrils in the cut end of the fibre.'),
+    ],
     'The synovial joint': [
       pic('907-synovial-joints.jpg', 884, 1000,
         'The parts of a typical synovial joint in section.',

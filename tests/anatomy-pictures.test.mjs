@@ -160,3 +160,33 @@ describe('lecture-deck pictures (data/hb2-deck-pictures.ts)', () => {
     }
   });
 });
+
+describe('gross anatomy: every reading section has a picture', () => {
+  it('own drawings exist and are credited', async () => {
+    const { ANATOMY_OWN_DRAWINGS } = await import('@/data/anatomy-own-drawings');
+    checkSections(ANATOMY_OWN_DRAWINGS, 'ANATOMY_OWN_DRAWINGS');
+    for (const sections of Object.values(ANATOMY_OWN_DRAWINGS)) {
+      for (const items of Object.values(sections)) {
+        for (const item of items) {
+          assert.ok(existsSync(new URL(`../public${item.src}`, import.meta.url)), `missing public${item.src}`);
+          assert.match(item.credit, /GrAte Apex drawing/);
+          assert.ok(item.note.length > 150 && item.note.includes('Look for:'), `${item.src}: note`);
+        }
+      }
+    }
+  });
+
+  it('upper limb, head and neck, neuroanatomy and general anatomy have a picture in nearly every section', () => {
+    const wanted = { 'general-anatomy': 1, 'upper-limb': 1, 'head-and-neck': 1, neuroanatomy: 1 };
+    for (const [topicId, share] of Object.entries(wanted)) {
+      const { topic } = builtTopics.find((t) => t.topic.id === topicId);
+      const missing = [];
+      for (const lesson of topic.lessons) {
+        lesson.chunks.forEach((chunk, index) => {
+          if (!illustrationsFor(lesson.id, chunk.title, index + 1).length) missing.push(`${lesson.id} §${index + 1} ${chunk.title}`);
+        });
+      }
+      assert.ok(missing.length === 0 || share < 1, `${topicId}: no picture in ${missing.join('; ')}`);
+    }
+  });
+});
