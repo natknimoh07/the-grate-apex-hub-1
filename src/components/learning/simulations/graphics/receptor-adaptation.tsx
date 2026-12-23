@@ -1,5 +1,5 @@
 import { View } from 'react-native';
-import { Circle, Ellipse, Line, Path, Rect } from 'react-native-svg';
+import { Circle, Ellipse, Line, Path } from 'react-native-svg';
 
 import { frequencyFrom, RECEPTORS, SPAN, THRESHOLD, type AdaptationState } from '@/data/simulations/receptor-adaptation';
 import { useTheme } from '@/hooks/use-theme';
@@ -8,13 +8,14 @@ import { Anatomy as A } from '@/constants/theme';
 
 import { mix } from './anatomy/cells';
 import { Tube } from './anatomy/kidney';
+import { Part, useGraphView } from './graph-view';
 import { Tag } from './kit';
-import { Fact, OrganRow, PHONE_W, usePhone } from './phone';
-import { Axes, Canvas, Legend, linear, pathOf, type GraphicProps } from './shared';
+import { Fact, OrganRow, PHONE_W, useGraphSize, usePhone } from './phone';
+import { Axes, Canvas, Legend, Level, linear, pathOf, ReadOff, valueAt, type GraphicProps } from './shared';
 import { SvgText } from './svg-text';
 
-const LAPTOP = { W: 400, H: 300, L: 44, R: 14, T: 30, B: 190, SPIKE_TOP: 238, SPIKE_BOTTOM: 260 };
-const PHONE = { W: PHONE_W, H: 178, L: 28, R: 10, T: 20, B: 96, SPIKE_TOP: 142, SPIKE_BOTTOM: 154 };
+const LAPTOP = { W: 400, H: 306, L: 40, R: 14, T: 46, B: 190, SPIKE_TOP: 228, SPIKE_BOTTOM: 252 };
+const PHONE = { W: PHONE_W, H: 189, L: 28, R: 10, T: 26, B: 94, SPIKE_TOP: 127, SPIKE_BOTTOM: 141 };
 
 // Impulse times over the trace, from the firing rate at each moment.
 function spikeTimes(trace: [number, number][]) {
@@ -92,7 +93,11 @@ function ReceptorPicture({ state, time, small = false }: { state: AdaptationStat
 export function ReceptorAdaptationGraphic({ state, baseline, time, reduceMotion }: GraphicProps<AdaptationState>) {
   const colors = useTheme();
   const phone = usePhone();
-  const { W, H, L, R, T, B, SPIKE_TOP, SPIKE_BOTTOM } = phone ? PHONE : LAPTOP;
+  const size = useGraphSize(LAPTOP, PHONE);
+  const { W, H, L, R, T, B } = size;
+  const more = B - (phone ? PHONE : LAPTOP).B; // extra room (enlarged)
+  const [SPIKE_TOP, SPIKE_BOTTOM] = [size.SPIKE_TOP + more, size.SPIKE_BOTTOM + more];
+  const { only } = useGraphView();
   const x = linear([0, SPAN], [L, W - R]);
   const y = linear([0, 32], [B, T]);
   const spikes = spikeTimes(state.trace);
@@ -108,36 +113,28 @@ export function ReceptorAdaptationGraphic({ state, baseline, time, reduceMotion 
           <Fact label={RECEPTORS[state.receptor]} />
           <Fact label={`${Math.round(state.frequency)} impulses a second`} />
           {changed ? <Fact label="Before" line={colors.textTertiary} dashed /> : null}
-          <Fact label="Threshold to fire" line={colors.warning} dashed />
         </OrganRow>
-      ) : picture}
-      <Canvas width={W} height={H} label={`${RECEPTORS[state.receptor]}. After ${state.t.toFixed(1)} s the generator potential is ${state.generator.toFixed(1)} mV and the fibre fires ${Math.round(state.frequency)} times a second.`}>
-        <SvgText x={phone ? 4 : L} y={phone ? 11 : 18} fontSize={12} fontWeight="800" fill={colors.textSecondary}>
-          {phone ? 'Generator potential (mV)' : `${RECEPTORS[state.receptor]} · stimulus ${Math.round(state.strength)}%, held steady`}
-        </SvgText>
-        <Axes x={x} y={y} xTicks={[0, 2, 4, 6, 8, 10]} yTicks={phone ? [0, 15, 30] : [0, 10, 20, 30]} left={L} right={W - R} top={T} bottom={B} yLabel={phone ? undefined : 'Generator potential (mV)'} />
-        <Line x1={L} x2={W - R} y1={y(THRESHOLD)} y2={y(THRESHOLD)} stroke={colors.warning} strokeWidth={2} strokeDasharray="6 4" />
-        {phone ? null : <SvgText x={W - R - 4} y={y(THRESHOLD) - 6} fontSize={11} fontWeight="800" fill={colors.warningText} textAnchor="end">
-          Threshold
+      ) : only ? null : picture}
+      <Canvas width={W} height={H} label={`${RECEPTORS[state.receptor]}. After ${state.t.toFixed(1)} s the generator potential is ${state.generator.toFixed(1)} mV and the fibre fires ${Math.round(state.frequency)} times a second.`} readable>
+        {phone ? null : <SvgText x={4} y={15} fontSize={12} fontWeight="700" fill={colors.textTertiary}>
+          {`${RECEPTORS[state.receptor]} · stimulus ${Math.round(state.strength)}%, held steady`}
         </SvgText>}
-        {changed ? <Path d={pathOf(baseline.trace, x, y)} stroke={colors.textTertiary} strokeWidth={2} strokeDasharray="5 4" fill="none" /> : null}
-        <Path d={pathOf(state.trace, x, y)} stroke={colors.primary} strokeWidth={3} fill="none" />
+        <Axes x={x} y={y} xTicks={[]} yTicks={phone ? [0, 15, 30] : [0, 10, 20, 30]} xId="" left={L} right={W - R} top={T} bottom={B} yLabel="Generator potential (mV)" />
+        <Part id="threshold"><Level x1={L} x2={W - R} y={y(THRESHOLD)} color={colors.warning} tone={colors.warningText} text="Threshold to fire" /></Part>
+        <Part id="curve tonic">
+          {changed ? <Path d={pathOf(baseline.trace, x, y)} stroke={colors.textTertiary} strokeWidth={2} strokeDasharray="5 4" fill="none" /> : null}
+          <Path d={pathOf(state.trace, x, y)} stroke={colors.primary} strokeWidth={3} fill="none" strokeLinejoin="round" />
+        </Part>
+        <Axes x={x} y={linear([0, 1], [SPIKE_BOTTOM + 4, SPIKE_TOP - 4])} xTicks={[0, 2, 4, 6, 8, 10]} yTicks={[]} yId="y2" left={L} right={W - R} top={SPIKE_TOP - 4} bottom={SPIKE_BOTTOM + 4} yLabel="Impulses in the nerve fibre (one line each)" xLabel="Time since the stimulus began (s)" />
+        <Part id="impulses tonic"><Path d={spikePath} stroke={colors.text} strokeWidth={1.2} /></Part>
         <Line x1={cursor} x2={cursor} y1={T} y2={SPIKE_BOTTOM + 4} stroke={colors.accent} strokeWidth={2} />
-        <Circle cx={cursor} cy={y(state.generator)} r={7} fill={colors.accent} stroke={colors.surface} strokeWidth={2.5} />
-        <Rect x={L} y={SPIKE_TOP - 4} width={W - R - L} height={SPIKE_BOTTOM - SPIKE_TOP + 8} rx={6} fill={colors.surfaceMuted} />
-        <Path d={spikePath} stroke={colors.text} strokeWidth={1.2} />
-        <SvgText x={L} y={SPIKE_TOP - (phone ? 8 : 10)} fontSize={phone ? 12 : 11} fontWeight="800" fill={colors.textSecondary}>
-          {phone ? 'Impulses in the nerve fibre' : 'Action potentials in the nerve fibre'}
-        </SvgText>
-        <SvgText x={(L + W - R) / 2} y={H - (phone ? 6 : 10)} fontSize={12} fontWeight="800" fill={colors.textSecondary} textAnchor="middle">
-          {phone ? 'Seconds since the stimulus began' : 'Time since the stimulus began (s)'}
-        </SvgText>
+        <Circle cx={cursor} cy={y(state.generator)} r={6} fill={colors.accent} stroke={colors.surface} strokeWidth={2.5} />
+        <ReadOff x={x} y={y} left={L} right={W - R} top={T} bottom={SPIKE_BOTTOM} domain={[0, SPAN]} xText={(v) => `${v.toFixed(1)} s: ${Math.round(frequencyFrom(valueAt(state.trace, v)))} impulses a second`} series={[{ name: 'Potential', color: colors.primary, at: (v) => valueAt(state.trace, v), text: (v) => `${v.toFixed(1)} mV` }]} />
       </Canvas>
       {phone ? null : <Legend
         items={[
           { label: 'Generator potential', color: colors.primary },
           ...(changed ? [{ label: 'Before', color: colors.textTertiary, dashed: true }] : []),
-          { label: 'Firing needs the threshold', color: colors.warning, dashed: true },
         ]}
       />}
     </View>

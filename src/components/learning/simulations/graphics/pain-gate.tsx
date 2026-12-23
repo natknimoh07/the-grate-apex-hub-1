@@ -6,17 +6,19 @@ import { useTheme } from '@/hooks/use-theme';
 
 import { Organ3D } from '../organ-3d';
 import { rounded } from '../organ-frames';
-import { Caption, Tag } from './kit';
-import { Fact, OrganRow, PHONE_W, usePhone } from './phone';
-import { Axes, Canvas, Legend, linear, pathOf, type GraphicProps } from './shared';
+import { Part, useGraphView } from './graph-view';
+import { Tag } from './kit';
+import { Fact, OrganRow, PHONE_W, useGraphSize, usePhone } from './phone';
+import { Axes, Canvas, Legend, linear, pathOf, ReadOff, valueAt, type GraphicProps } from './shared';
 
-const LAPTOP = { W: 400, H: 256, L: 44, R: 14, T: 24, B: 196 };
-const PHONE = { W: PHONE_W, H: 176, L: 32, R: 10, T: 25, B: 138 };
+const LAPTOP = { W: 400, H: 256, L: 40, R: 14, T: 28, B: 190 };
+const PHONE = { W: PHONE_W, H: 180, L: 32, R: 10, T: 28, B: 140 };
 
 export function PainGateGraphic({ state, baseline }: GraphicProps<PainState>) {
   const colors = useTheme();
   const phone = usePhone();
-  const { W, H, L, R, T, B } = phone ? PHONE : LAPTOP;
+  const { W, H, L, R, T, B } = useGraphSize(LAPTOP, PHONE);
+  const { only } = useGraphView();
   const x = linear([0, SPAN], [L, W - R]);
   const y = linear([0, 100], [B, T]);
   const clampY = (v: number) => y(Math.min(100, v));
@@ -44,17 +46,22 @@ export function PainGateGraphic({ state, baseline }: GraphicProps<PainState>) {
           {changed ? <Fact label="Total before" line={colors.textTertiary} dashed /> : null}
         </OrganRow>
       ) : cord}
-      <Canvas width={W} height={H} label={`${state.t.toFixed(1)} s after the injury: fast pain ${Math.round(state.fast)}, slow pain ${Math.round(state.slow)}; ${Math.round(open * 100)}% of the pain signal gets through.`}>
-        <Axes x={x} y={y} xTicks={[0, 5, 10, 15, 20]} yTicks={[0, 50, 100]} left={L} right={W - R} top={T} bottom={B} xLabel="Seconds after the injury" yLabel={phone ? undefined : 'Pain felt'} />
-        {phone ? <Caption x={4} y={11} text="Pain felt" /> : null}
+      <Canvas width={W} height={H} label={`${state.t.toFixed(1)} s after the injury: fast pain ${Math.round(state.fast)}, slow pain ${Math.round(state.slow)}; ${Math.round(open * 100)}% of the pain signal gets through.`} readable>
+        <Axes x={x} y={y} xTicks={[0, 5, 10, 15, 20]} yTicks={[0, 50, 100]} left={L} right={W - R} top={T} bottom={B} xLabel="Seconds after the injury" yLabel="Pain felt (0 to 100)" />
+        <Part id="gate">
         {changed ? <Path d={pathOf(total(baseline), x, y)} stroke={colors.textTertiary} strokeWidth={2} strokeDasharray="5 4" fill="none" /> : null}
-        <Path d={pathOf(state.fastTrace.map(([t, v]) => [t, Math.min(100, v)]), x, y)} stroke={colors.primary} strokeWidth={3} fill="none" />
-        <Path d={pathOf(state.slowTrace.map(([t, v]) => [t, Math.min(100, v)]), x, y)} stroke={colors.warning} strokeWidth={3} fill="none" />
+        </Part>
+        <Part id="fast gate"><Path d={pathOf(state.fastTrace.map(([t, v]) => [t, Math.min(100, v)]), x, y)} stroke={colors.primary} strokeWidth={3} fill="none" /></Part>
+        <Part id="slow gate"><Path d={pathOf(state.slowTrace.map(([t, v]) => [t, Math.min(100, v)]), x, y)} stroke={colors.warning} strokeWidth={3} fill="none" /></Part>
         <Line x1={cursor} x2={cursor} y1={T} y2={B} stroke={colors.accent} strokeWidth={2} />
         <Circle cx={cursor} cy={clampY(state.fast)} r={6} fill={colors.primary} stroke={colors.surface} strokeWidth={2} />
         <Circle cx={cursor} cy={clampY(state.slow)} r={6} fill={colors.warning} stroke={colors.surface} strokeWidth={2} />
 
-        {phone ? null : <Tag x={W / 2} y={B + 44} text={`Pain signal getting through: ${Math.round(open * 100)}%${state.factor < 0.999 ? ' (turned down)' : ''}`} size={10} tone={open < 0.999 ? 'success' : 'error'} />}
+        {phone || only ? null : <Tag x={W / 2} y={B + 52} text={`Pain signal getting through: ${Math.round(open * 100)}%${state.factor < 0.999 ? ' (turned down)' : ''}`} size={10} tone={open < 0.999 ? 'success' : 'error'} />}
+        <ReadOff x={x} y={y} left={L} right={W - R} top={T} bottom={B} domain={[0, SPAN]} xText={(v) => `${v.toFixed(1)} s`} series={[
+          { name: 'Fast pain', color: colors.primary, at: (v) => Math.min(100, valueAt(state.fastTrace, v)), text: (v) => String(Math.round(v)) },
+          { name: 'Slow pain', color: colors.warning, at: (v) => Math.min(100, valueAt(state.slowTrace, v)), text: (v) => String(Math.round(v)) },
+        ]} />
       </Canvas>
       {phone ? null : <Legend
         items={[

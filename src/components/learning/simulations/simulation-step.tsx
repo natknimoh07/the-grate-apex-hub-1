@@ -17,6 +17,7 @@ import { aiLessonForQuestion } from '@/data/ai-context';
 import type { SimulationStep } from '@/data/lesson-types';
 import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
 import { saveChallenge, savePredictions, useSimulationRecords } from '@/data/simulation-progress';
+import { GRAPH_GUIDES } from '@/data/simulations/graph-guides';
 import { getSimulation, predictionValues } from '@/data/simulations';
 import { CHANGE_OPTIONS, changedControls, changeOf, coreReadouts, type GuideActivity, scenarioReadout } from '@/data/simulations/guide-activities';
 import { statusOf } from '@/data/simulations/progress-rules';
@@ -25,7 +26,9 @@ import { formatChange, formatReadout, goalMet, type SimDefinition, type SimReado
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
+import { GraphHelp } from './graph-guide';
 import { SimulationGraphic } from './graphics';
+import { GraphView } from './graphics/graph-view';
 import { PHONE_LAYOUTS } from './graphics/label-sizes';
 import { SimControls } from './sim-controls';
 import { SimStage } from './sim-stage';
@@ -85,6 +88,7 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
   const wide = cardWidth >= WIDE;
   const [mode, setMode] = useState<Mode>('learn');
   const [section, setSection] = useState<GuideSection>('idea');
+  const [graphPart, setGraphPart] = useState<string | null>(null); // the part of the graph being explained
   const [activity, setActivity] = useState<GuideActivity | null>(null);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<Answer | undefined>(undefined);
@@ -320,7 +324,19 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
     touched.current = true;
     setSection(next);
     if (next !== 'try') setActivity(null);
-  }, []);
+    if (next === 'idea' || next === 'read') {
+      setValues(definition.initial);
+      setBaselineValues(definition.initial);
+    }
+  }, [definition]);
+  // The graph is explained at the settings that show the part; "before" stays at normal.
+  const onGraph = useCallback((focus: string | null, next: SimValues) => {
+    if (tween.current !== null) cancelAnimationFrame(tween.current);
+    setRunning(false);
+    setGraphPart(focus);
+    setValues(next);
+    setBaselineValues(definition.initial);
+  }, [definition]);
 
   const scenarioInfo = definition.scenarios.find((item) => item.id === scenario);
   const scenarioWatch = scenarioInfo ? scenarioReadout(definition, definition.initial, scenarioInfo.values) : undefined;
@@ -342,7 +358,9 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
     : prediction ? readout(prediction.watch)
     : challenge ? readout((challenge.goals.find((goal) => !goalMet(goal, baseline.readouts)) ?? challenge.goals[0])?.readout)
     : scenarioWatch ?? definition.readouts.find((item) => item.primary && !item.hidden);
-  const reading = mode === 'learn' && section !== 'try';
+  const reading = mode === 'learn' && section !== 'try' && section !== 'graph';
+  const graph = GRAPH_GUIDES[definition.id];
+  const graphView = useMemo(() => ({ only: mode === 'learn' && section === 'graph', focus: mode === 'learn' && section === 'graph' ? graphPart : null }), [mode, section, graphPart]);
   const tiles = <ReadoutTiles definition={definition} watched={watched?.key} now={state.readouts} before={baseline.readouts} />;
 
   const tabs: { mode: Mode; label: string; shown: boolean }[] = [
@@ -390,8 +408,10 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
 
       <View style={wide ? styles.columns : styles.column}>
         <View style={wide ? styles.pictureSide : reading || large ? null : styles.pictureTop}>
-          <SimStage compact={!wide} fits={PHONE_LAYOUTS.has(step.sim)} large={large} onLarge={setLarge} watched={watched} now={state.readouts} before={baseline.readouts}>
-            <SimulationGraphic id={step.sim} state={state} baseline={baseline} values={values} time={time} reduceMotion={reduceMotion} />
+          <SimStage compact={!wide} fits={PHONE_LAYOUTS.has(step.sim) && !graphView.only} whole={graphView.only} large={large} onLarge={setLarge} watched={watched} now={state.readouts} before={baseline.readouts}>
+            <GraphView.Provider value={graphView}>
+              <SimulationGraphic id={step.sim} state={state} baseline={baseline} values={values} time={time} reduceMotion={reduceMotion} />
+            </GraphView.Provider>
           </SimStage>
         </View>
 
@@ -403,6 +423,7 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
               section={section}
               onSection={onSection}
               onActivity={setActivity}
+              onGraph={onGraph}
               onRun={(from, to) => {
                 setBaselineValues(from);
                 setValues(from);
@@ -587,7 +608,7 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
             : state.notes.map((note) => <InlineNotice key={note} tone="info" message={note} />)}
 
           {/* While a question waits, only the question: the controls would be locked anyway. */}
-          {mode === 'predict' && !explained ? null : reading ? null : (
+          {mode === 'predict' && !explained ? null : reading || graphView.only ? null : (
             <SimControls
               definition={definition}
               values={values}
@@ -599,7 +620,8 @@ function SimulationBody({ definition, step, shuffleSeed, onPredict, onPrediction
             />
           )}
 
-          {reading ? null : tiles}
+          {reading || graphView.only ? null : tiles}
+          {graph && mode !== 'learn' && !running ? <GraphHelp guide={graph} readouts={state.readouts} values={values} /> : null}
           <Text style={styles.note}>{definition.modelNote}</Text>
         </View>
       </View>

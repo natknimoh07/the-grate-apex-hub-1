@@ -1,17 +1,18 @@
 import { View } from 'react-native';
-import { Circle, Line, Path } from 'react-native-svg';
+import { Circle, Path, Rect } from 'react-native-svg';
 
 import { PEOPLE, POSTURES, type SpiroState } from '@/data/simulations/spirometry';
 import { useTheme } from '@/hooks/use-theme';
 
 import { Organ3D } from '../organ-3d';
 import { chestFrame, rounded } from '../organ-frames';
-import { Caption, Tag } from './kit';
-import { Fact, OrganRow, PHONE_W, usePhone } from './phone';
-import { Axes, Canvas, linear, pathOf, type GraphicProps } from './shared';
+import { Part, Spotlight } from './graph-view';
+import { Tag } from './kit';
+import { Fact, OrganRow, PHONE_W, useGraphSize, usePhone } from './phone';
+import { Axes, Canvas, Level, linear, pathOf, ReadOff, valueAt, type GraphicProps } from './shared';
 
-const LAPTOP = { W: 400, H: 300, L: 60, R: 390, T: 30, B: 250 };
-const PHONE = { W: PHONE_W, H: 172, L: 40, R: 322, T: 18, B: 134 };
+const LAPTOP = { W: 400, H: 300, L: 46, R: 390, T: 34, B: 252 };
+const PHONE = { W: PHONE_W, H: 178, L: 40, R: 322, T: 26, B: 138 };
 
 // Lung volume over time: three tidal breaths, a maximal breath in, a
 // maximal breath out, then back to quiet breathing.
@@ -28,7 +29,7 @@ function trace(s: SpiroState): [number, number][] {
 export function SpirometryGraphic({ state, baseline, time, reduceMotion }: GraphicProps<SpiroState>) {
   const colors = useTheme();
   const phone = usePhone();
-  const { W, H, L, R, T, B } = phone ? PHONE : LAPTOP;
+  const { W, H, L, R, T, B } = useGraphSize(LAPTOP, PHONE);
   const x = linear([0, 12], [L, R]);
   const y = linear([0, 7500], [B, T]);
   const changed = baseline.person !== state.person || baseline.posture !== state.posture || baseline.tv !== state.tv;
@@ -59,15 +60,20 @@ export function SpirometryGraphic({ state, baseline, time, reduceMotion }: Graph
           {changed ? <Fact label="Before" line={colors.textTertiary} dashed /> : null}
         </OrganRow>
       ) : organ}
-      <Canvas width={W} height={H} label={`${PEOPLE[state.person]}, ${POSTURES[state.posture].toLowerCase()}: vital capacity ${Math.round(state.readouts.vc)} ml; total lung capacity ${Math.round(tlc)} ml.`}>
-        <Axes x={x} y={y} xTicks={[0, 4, 8, 12]} yTicks={[0, 2000, 4000, 6000]} left={L} right={R} top={T} bottom={B} xLabel="Time (s)" />
-        <Caption x={phone ? 4 : L} y={T - 6} text="Lung volume (ml)" tone="tertiary" size={phone ? 12 : 10} />
+      <Canvas width={W} height={H} label={`${PEOPLE[state.person]}, ${POSTURES[state.posture].toLowerCase()}: vital capacity ${Math.round(state.readouts.vc)} ml; total lung capacity ${Math.round(tlc)} ml.`} readable>
+        <Axes x={x} y={y} xTicks={[0, 4, 8, 12]} yTicks={[0, 2000, 4000, 6000]} left={L} right={R} top={T} bottom={B} xLabel="Time (s)" yLabel="Air in the lungs (ml)" />
+        <Spotlight id="residual"><Rect x={L} y={y(state.rv)} width={R - L} height={B - y(state.rv)} fill={colors.warningSubtle} /></Spotlight>
+        <Spotlight id="tidal"><Rect x={x(0)} y={y(state.erv + state.rv + state.tv)} width={x(6) - x(0)} height={y(0) - y(state.tv)} fill={colors.accent} opacity={0.35} /></Spotlight>
+        <Spotlight id="in"><Rect x={x(6)} y={y(tlc)} width={x(7) - x(6)} height={y(0) - y(state.irv + state.tv)} fill={colors.accent} opacity={0.35} /></Spotlight>
+        <Spotlight id="vital"><Rect x={x(7)} y={y(tlc)} width={x(8.5) - x(7)} height={y(0) - y(state.readouts.vc)} fill={colors.accent} opacity={0.35} /></Spotlight>
+        <Part id="tidal in vital residual">
         {changed ? <Path d={pathOf(trace(baseline), x, y)} stroke={colors.textTertiary} strokeWidth={2} strokeDasharray="5 4" fill="none" /> : null}
-        <Path d={pathOf(pts, x, y)} stroke={colors.primary} strokeWidth={2.5} fill="none" />
-        <Line x1={L} x2={R} y1={y(state.rv)} y2={y(state.rv)} stroke={colors.textTertiary} strokeDasharray="3 3" />
-        <Caption x={L + 4} y={y(state.rv) + 13} text="Residual volume" tone="tertiary" size={phone ? 12 : 10} />
+        <Path d={pathOf(pts, x, y)} stroke={colors.primary} strokeWidth={2.6} fill="none" strokeLinejoin="round" />
+        <Level x1={L} x2={R} y={y(state.rv)} color={colors.textTertiary} tone={colors.textSecondary} text="Residual volume" above={false} />
+        </Part>
         <Circle cx={x(tc)} cy={y(vol)} r={5} fill={colors.primary} stroke={colors.surface} strokeWidth={2} />
         {phone ? null : <Tag x={R - 70} y={T + 8} text={`${Math.round(vol)} ml in the lungs`} size={10} />}
+        <ReadOff x={x} y={y} left={L} right={R} top={T} bottom={B} domain={[0, 12]} xText={(v) => `${v.toFixed(1)} s`} series={[{ name: 'Lungs', color: colors.primary, at: (v) => valueAt(pts, v), text: (v) => `${Math.round(v)} ml` }]} />
       </Canvas>
     </View>
   );

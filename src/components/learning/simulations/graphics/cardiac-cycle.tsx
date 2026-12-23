@@ -7,20 +7,24 @@ import { useTheme } from '@/hooks/use-theme';
 import { Organ3D } from '../organ-3d';
 import { heartFrame, rounded } from '../organ-frames';
 
-import { Fact, OrganRow, PHONE_W, usePhone } from './phone';
-import { BeatBar, Canvas, Legend, linear, pathOf, StatusRow, type GraphicProps } from './shared';
+import { Part, Spotlight } from './graph-view';
+import { Fact, OrganRow, PHONE_W, useGraphSize, usePhone } from './phone';
+import { Axes, BeatBar, Canvas, Legend, linear, pathOf, ReadOff, StatusRow, valueAt, type GraphicProps } from './shared';
 import { SvgText } from './svg-text';
 
 // BAND: the phase band at the top.
-const LAPTOP = { W: 400, H: 310, L: 46, R: 12, BAND: 26, P_TOP: 44, P_BOTTOM: 190, V_TOP: 214, V_BOTTOM: 296 };
-const PHONE = { W: PHONE_W, H: 174, L: 32, R: 8, BAND: 14, P_TOP: 30, P_BOTTOM: 108, V_TOP: 130, V_BOTTOM: 170 };
+const LAPTOP = { W: 400, H: 336, L: 40, R: 12, BAND: 26, P_TOP: 48, P_BOTTOM: 186, B: 0, V_TOP: 220, V_BOTTOM: 296 };
+const PHONE = { W: PHONE_W, H: 196, L: 32, R: 8, BAND: 14, P_TOP: 37, P_BOTTOM: 105, B: 0, V_TOP: 134, V_BOTTOM: 174 };
 
 const SHORT = ['Atrial', 'IVC', 'Ejection', 'IVR', 'Filling'];
 
 export function CardiacCycleGraphic({ state, values, time, reduceMotion }: GraphicProps<CycleState>) {
   const colors = useTheme();
   const phone = usePhone();
-  const { W, H, L, R, BAND, P_TOP, P_BOTTOM, V_TOP, V_BOTTOM } = phone ? PHONE : LAPTOP;
+  const size = useGraphSize(LAPTOP, PHONE, 80);
+  const { W, H, L, R, BAND, P_TOP } = size;
+  const more = size.B; // extra room (enlarged): shared by the two graphs
+  const [P_BOTTOM, V_TOP, V_BOTTOM] = [size.P_BOTTOM + more * 0.65, size.V_TOP + more * 0.65, size.V_BOTTOM + more];
   const paused = values.paused === 1 || reduceMotion;
   const moment = paused ? state.moment : ((time % state.beat) + state.beat) % state.beat;
   const x = linear([0, state.beat], [L, W - R]);
@@ -30,6 +34,10 @@ export function CardiacCycleGraphic({ state, values, time, reduceMotion }: Graph
   const info = CYCLE_PHASES[phase];
   const series = (key: 'lv' | 'ao' | 'la') => pathOf(state.samples.map((s) => [s.t, s[key]] as [number, number]), x, yP);
   const volume = pathOf(state.samples.map((s) => [s.t, s.volume] as [number, number]), x, yV);
+  const at = (key: 'lv' | 'ao' | 'la' | 'volume') => (t: number) => valueAt(state.samples.map((s) => [s.t, s[key]] as [number, number]), t);
+  const step = state.beat > 0.9 ? 0.2 : 0.1;
+  const times = Array.from({ length: Math.floor(state.beat / step + 0.02) + 1 }, (_, i) => Math.round(i * step * 10) / 10);
+  const mmHg = (v: number) => `${Math.round(v)} mmHg`;
   const active = (window: { start: number; end: number }) =>
     window.start <= window.end ? moment >= window.start && moment < window.end : moment >= window.start || moment < window.end;
   const nearest = state.samples.reduce((best, s) => (Math.abs(s.t - moment) < Math.abs(best.t - moment) ? s : best), state.samples[0]);
@@ -57,13 +65,13 @@ export function CardiacCycleGraphic({ state, values, time, reduceMotion }: Graph
           <Fact label="Left atrium" line={colors.accentText} />
         </OrganRow>
       ) : organ}
-      <Canvas width={W} height={H} label={`One heartbeat at ${Math.round(values.hr)} per minute. Now: ${info.name}.`}>
-        {CYCLE_PHASES.map((p, i) => {
+      <Canvas width={W} height={H} label={`One heartbeat at ${Math.round(values.hr)} per minute. Now: ${info.name}.`} readable>
+        <Part id="phases ventricle aorta atrium volume valves">{CYCLE_PHASES.map((p, i) => {
           const x0 = x(state.bounds[i]);
           const x1 = x(state.bounds[i + 1]);
           return (
             <G key={p.name}>
-              <Rect x={x0} y={4} width={Math.max(0, x1 - x0)} height={BAND - 6} rx={4} fill={p.systole ? colors.primary : colors.primarySubtle} opacity={i === phase ? 1 : 0.55} />
+              <Rect x={x0 + 1} y={4} width={Math.max(0, x1 - x0 - 2)} height={BAND - 6} rx={4} fill={p.systole ? colors.primary : colors.primarySubtle} opacity={i === phase ? 1 : 0.55} />
               {!phone && x1 - x0 > 30 ? (
                 <SvgText x={(x0 + x1) / 2} y={20} fontSize={11} fontWeight="800" fill={p.systole ? colors.onPrimary : colors.primaryText} textAnchor="middle">
                   {SHORT[i]}
@@ -71,36 +79,33 @@ export function CardiacCycleGraphic({ state, values, time, reduceMotion }: Graph
               ) : null}
             </G>
           );
-        })}
-        {(phone ? [0, 60, 120] : [0, 40, 80, 120]).map((tick) => (
-          <G key={tick}>
-            <Line x1={L} x2={W - R} y1={yP(tick)} y2={yP(tick)} stroke={colors.border} strokeWidth={1} />
-            <SvgText x={L - 6} y={yP(tick) + 4} fontSize={phone ? 12 : 11} fontWeight="700" fill={colors.textTertiary} textAnchor="end">
-              {String(tick)}
-            </SvgText>
-          </G>
-        ))}
-        <SvgText x={L} y={P_TOP - 6} fontSize={12} fontWeight="800" fill={colors.textSecondary}>
-          Pressure (mmHg)
-        </SvgText>
-        <Path d={series('ao')} stroke={colors.textSecondary} strokeWidth={2} fill="none" strokeDasharray="6 3" />
-        <Path d={series('la')} stroke={colors.accentText} strokeWidth={2} fill="none" />
-        <Path d={series('lv')} stroke={colors.primary} strokeWidth={3} fill="none" />
-        {[50, 100].map((tick) => (
-          <G key={`v${tick}`}>
-            <Line x1={L} x2={W - R} y1={yV(tick)} y2={yV(tick)} stroke={colors.border} strokeWidth={1} />
-            <SvgText x={L - 6} y={yV(tick) + 4} fontSize={phone ? 12 : 11} fontWeight="700" fill={colors.textTertiary} textAnchor="end">
-              {String(tick)}
-            </SvgText>
-          </G>
-        ))}
-        <SvgText x={L} y={V_TOP - 6} fontSize={12} fontWeight="800" fill={colors.textSecondary}>
-          {phone ? 'Volume (mL)' : 'Ventricular volume (mL)'}
-        </SvgText>
-        <Path d={volume} stroke={colors.success} strokeWidth={3} fill="none" />
+        })}</Part>
+        <Axes x={x} y={yP} xTicks={[]} yTicks={phone ? [0, 60, 120] : [0, 40, 80, 120]} yLabel="Pressure (mmHg)" xId="" left={L} right={W - R} top={P_TOP} bottom={P_BOTTOM} />
+        <Axes x={x} y={yV} xTicks={times} yTicks={[50, 100]} xText={(t) => (phone && t === times[times.length - 1] ? `${t} s` : String(t))} xLabel={phone ? undefined : 'Time in the beat (s)'} yLabel="Ventricular volume (mL)" yId="y2" left={L} right={W - R} top={V_TOP} bottom={V_BOTTOM} />
+        <Part id="aorta"><Path d={series('ao')} stroke={colors.textSecondary} strokeWidth={2} fill="none" strokeDasharray="6 3" /></Part>
+        <Part id="atrium"><Path d={series('la')} stroke={colors.accentText} strokeWidth={2} fill="none" /></Part>
+        <Part id="ventricle"><Path d={series('lv')} stroke={colors.primary} strokeWidth={2.6} fill="none" strokeLinejoin="round" /></Part>
+        <Part id="volume"><Path d={volume} stroke={colors.success} strokeWidth={2.6} fill="none" strokeLinejoin="round" /></Part>
+        <Spotlight id="valves">
+          <Path d={series('lv')} stroke={colors.primary} strokeWidth={2.6} fill="none" />
+          <Path d={series('ao')} stroke={colors.textSecondary} strokeWidth={2} fill="none" strokeDasharray="6 3" />
+          <Path d={series('la')} stroke={colors.accentText} strokeWidth={2} fill="none" />
+          {state.bounds.slice(1, 5).map((t, i) => (
+            <G key={t}>
+              <Line x1={x(t)} x2={x(t)} y1={P_TOP} y2={V_BOTTOM} stroke={colors.text} strokeWidth={1.2} strokeDasharray="3 3" />
+              <Circle cx={x(t)} cy={yP(at(i === 1 || i === 2 ? 'ao' : 'la')(t))} r={7} fill="none" stroke={colors.accentText} strokeWidth={3} />
+            </G>
+          ))}
+        </Spotlight>
         <Line x1={x(moment)} x2={x(moment)} y1={4} y2={V_BOTTOM} stroke={colors.accent} strokeWidth={2.5} />
         <Circle cx={x(moment)} cy={yP(nearest.lv)} r={5} fill={colors.accent} stroke={colors.surface} strokeWidth={2} />
         <Circle cx={x(moment)} cy={yV(nearest.volume)} r={5} fill={colors.accent} stroke={colors.surface} strokeWidth={2} />
+        <ReadOff x={x} y={yP} left={L} right={W - R} top={P_TOP} bottom={V_BOTTOM} domain={[0, state.beat]} xText={(t) => `${t.toFixed(2)} s: ${CYCLE_PHASES[phaseAt(t, state.bounds)].name}`} series={[
+          { name: 'Left ventricle', color: colors.primary, at: at('lv'), text: mmHg },
+          { name: 'Aorta', color: colors.textSecondary, at: at('ao'), text: mmHg },
+          { name: 'Left atrium', color: colors.accentText, at: at('la'), text: mmHg },
+          { name: 'Volume', color: colors.success, at: at('volume'), text: (v) => `${Math.round(v)} mL`, y: yV },
+        ]} />
       </Canvas>
       {phone ? null : <Legend
         items={[
