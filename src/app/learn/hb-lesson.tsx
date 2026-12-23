@@ -70,7 +70,7 @@ function LegacyLessonScreen() {
   const drafts = useQuizDrafts();
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
-  const params = useLocalSearchParams<{ lesson?: string | string[]; section?: string | string[]; tab?: string | string[] }>();
+  const params = useLocalSearchParams<{ lesson?: string | string[]; section?: string | string[]; tab?: string | string[]; t?: string | string[] }>();
   const lessonId = param(params.lesson);
   // The page's own room (less the Ask AI panel when it is open beside the lesson).
   const wide = useLayoutWidth() >= 1000;
@@ -87,11 +87,11 @@ function LegacyLessonScreen() {
   const [deckQuestions, setDeckQuestions] = useState<DeckQuestion[]>([]);
   const [tab, setTab] = useState<ToolTab>(() => tabFrom(param(params.tab)));
   // The page stays mounted: a link that names a tab opens it.
-  const asked = param(params.tab);
+  const asked = `${param(params.tab) ?? ''}:${param(params.t) ?? ''}`;
   const [lastAsked, setLastAsked] = useState(asked);
   if (asked !== lastAsked) {
     setLastAsked(asked);
-    setTab(tabFrom(asked));
+    setTab(tabFrom(param(params.tab)));
   }
   const sessions = useLessonSessions();
   const [completing, setCompleting] = useState(false);

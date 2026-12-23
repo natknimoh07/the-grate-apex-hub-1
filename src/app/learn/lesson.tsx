@@ -249,6 +249,10 @@ function LessonPlayer({
       openReader();
       return;
     }
+    // Never an empty page: start the steps if there are none to show.
+    if (next === 'learn' && lesson && (!session || session.phase === 'complete')) {
+      void beginLesson(lesson.id).catch((problem) => console.warn('Could not start lesson session:', problem));
+    }
     setView(next);
     scrollTop();
   }
