@@ -67,7 +67,7 @@ export type ExploreTeamMember = { name: string; role: string; icon: 'sparkle' | 
 export const EXPLORE_TEAM: readonly ExploreTeamMember[] = [
   { name: 'GrA', role: 'Co-founder', icon: 'sparkle' },
   { name: 'Evans Agalega', role: 'Co-founder', icon: 'sparkle' },
-  { name: 'OrigiNate', role: 'Co-developer / Technical officer', icon: 'profile' },
+  { name: 'OrigiNate', role: 'CTO & Lead Developer', icon: 'profile' },
   { name: 'sticky fingers', role: 'Co-developer / Technical officer', icon: 'profile' },
   { name: 'Kwame Twumasi', role: 'Co-developer / Technical officer', icon: 'profile' },
   { name: 'retr0', role: 'Gameplay director', icon: 'profile' },
