@@ -7,6 +7,8 @@ import {
   writeLearningCache,
 } from '@/data/learning-sync';
 import { saveSynced, syncedValue } from '@/data/account-sync';
+import type { InteractiveStep } from '@/data/lesson-types';
+import { fitSession, stepKey } from '@/data/learning/resume';
 
 // Resume state for lessons in progress, so a learner who leaves halfway
 // never loses their place: which layer they are in, the position in the
@@ -29,6 +31,7 @@ export type LessonSession = {
   queue: QueueEntry[];
   position: number; // index into queue
   done?: number[]; // queue positions passed (parts can be taken in any order)
+  keys?: string[]; // which step each place is (data/learning/resume.ts); dropped once complete
   firstTryCorrect: number;
   checkpoints: number; // first-try checkpoints answered
   missed: string[]; // concept names missed in the interactive layer
@@ -123,7 +126,9 @@ export function getLessonSession(lessonId: string): LessonSession | undefined {
 }
 
 export function saveLessonSession(session: LessonSession) {
-  sessions = { ...sessions, [session.lessonId]: { ...session, updatedAt: Date.now() } };
+  const { keys, ...rest } = session;
+  // A finished lesson needs no step keys (the synced record stays small).
+  sessions = { ...sessions, [session.lessonId]: { ...(session.phase === 'complete' ? rest : session), updatedAt: Date.now() } };
   notify();
   persistSoon();
 }
@@ -146,6 +151,33 @@ export async function resetLessonSessions() {
   notify();
   await writeLearningCache(STORAGE_KEY, JSON.stringify(sessions));
 }
+
+/**
+ * The lesson's saved session on these steps, or a new one. Waits for the saved sessions to load first
+ * (opening a lesson straight after a refresh used to start it again over the saved place).
+ */
+export async function openLessonSession(
+  lessonId: string,
+  steps: readonly InteractiveStep[],
+  version: number,
+  options: { restart?: boolean; before?: readonly InteractiveStep[] } = {}
+): Promise<{ session: LessonSession; started: boolean }> {
+  // The device's copy loads first; the account's copy is not waited for longer than this.
+  await Promise.race([ensureLessonSessionsLoaded(), new Promise((resolve) => setTimeout(resolve, 4000))]);
+  const existing = getLessonSession(lessonId);
+  if (existing && !options.restart && existing.phase !== 'complete') {
+    const session = fitSession(existing, steps, options.before);
+    if (session !== existing) saveLessonSession(session);
+    return { session, started: false };
+  }
+  const session = { ...newLessonSession(lessonId, steps.length, version), keys: steps.map(stepKey) };
+  saveLessonSession(session);
+  return { session, started: true };
+}
+
+/** True when a lesson was left half-way. */
+export const isHalfway = (session: LessonSession | undefined) =>
+  Boolean(session && session.phase === 'interactive' && (session.position > 0 || (session.done?.length ?? 0) > 0));
 
 export function newLessonSession(lessonId: string, stepCount: number, contentVersion: number): LessonSession {
   const now = Date.now();

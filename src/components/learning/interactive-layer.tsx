@@ -1,5 +1,4 @@
-import { router } from 'expo-router';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text, TextInput } from '@/components/ui/text';
 import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
@@ -9,8 +8,8 @@ import { FigureExplorer } from '@/components/learning/figure-view';
 import { IllustrationFigure } from '@/components/learning/illustration';
 import { LessonTable } from '@/components/learning/legacy-blocks';
 import { MarkedText } from '@/components/learning/marked-text';
-import { QuestionRound } from '@/components/learning/question-round';
 import { SimulationStepView } from '@/components/learning/simulations/simulation-step';
+import { LegacyBlocks } from '@/components/learning/legacy-blocks';
 import { PathwaySteps } from '@/components/pathway-steps';
 import { QuestionCard } from '@/components/question-card';
 import { Button } from '@/components/ui/button';
@@ -20,18 +19,14 @@ import { ProgressBar } from '@/components/ui/progress-bar';
 import { InlineNotice } from '@/components/ui/state-views';
 import { isWeb } from '@/components/ui/web';
 import type { ThemeColors } from '@/constants/theme';
-import { lessonToText } from '@/data/ai-study';
-import type { InteractiveStep, Lesson, LessonTerm } from '@/data/lesson-types';
+import type { InteractiveStep, LessonTerm } from '@/data/lesson-types';
 import { recordAnswer, recordRecall } from '@/data/learning/actions';
-import { type GuidedLesson, type GuidedPart, guidedMinutes, partOfStep } from '@/data/learning/guided-parts';
-import { hb2LessonById } from '@/data/hb2-study';
-import { keyWordsFor } from '@/data/key-words';
+import { type GuidedLesson, type GuidedPart, partOfStep } from '@/data/learning/guided-parts';
 import { type LessonSession, saveLessonSession } from '@/data/learning/lesson-sessions';
 import { type Answer, correctAnswerOf, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { gradeRecallWithAi, type RecallGrade } from '@/lib/ai-study-api';
-import { routes } from '@/lib/routes';
 
 // Layer 1 of a lesson: learn by thinking and doing.
 //
@@ -64,9 +59,21 @@ export function InteractiveLayer({
   completing,
   onComplete,
   onSummary,
+  startTerms,
+  gradeText,
+  onOpenSection,
+  round,
 }: {
-  lesson: Lesson;
+  lesson: { id: string; title: string; description: string };
   session: LessonSession;
+  /** Words shown with the big idea before the first step. */
+  startTerms: LessonTerm[];
+  /** The lesson as text, for the AI to mark a recall against. */
+  gradeText: () => string;
+  /** Opens a reading section (0-based). */
+  onOpenSection: (section: number) => void;
+  /** The past-question round shown once every part is done. */
+  round: ReactNode;
   /** The lesson's parts and their steps; the session's queue points into these. */
   guided: GuidedLesson;
   completed: boolean;
@@ -192,7 +199,7 @@ export function InteractiveLayer({
     setGradeError(null);
     try {
       const result = await gradeRecallWithAi(
-        { title: lesson.title, text: lessonToText(lesson) },
+        { title: lesson.title, text: gradeText() },
         { prompt: step.recall.prompt, model: step.recall.answer, answer: typed.trim() }
       );
       setGrade(result);
@@ -245,7 +252,6 @@ export function InteractiveLayer({
     const weak = [...new Set(queue.filter((item) => item.retry).map((item) => partOfStep(parts, item.step)))]
       .map((index) => parts[index])
       .filter(Boolean);
-    const sectioned = Boolean(hb2LessonById(lesson.id));
     return (
       <View style={styles.finished}>
         <Card style={styles.summary}>
@@ -268,7 +274,7 @@ export function InteractiveLayer({
                   label={part.title}
                   variant="secondary"
                   trailing="→"
-                  onPress={() => router.push(sectioned ? routes.legacyLesson(lesson.id, part.sections[0] + 1) : routes.lesson(lesson.id, { layer: 'read' }))}
+                  onPress={() => onOpenSection(part.sections[0])}
                 />
               ))}
             </View>
@@ -277,7 +283,7 @@ export function InteractiveLayer({
           ) : null}
         </Card>
 
-        {skipped.length === 0 ? <QuestionRound lessonIds={[lesson.id]} /> : null}
+        {skipped.length === 0 ? round : null}
 
         <Card style={styles.summary}>
           {!completed && skipped.length === 0 ? (
@@ -375,14 +381,13 @@ export function InteractiveLayer({
                 <Interactive key={part.from} onPress={() => openPart(part)} accessibilityRole="button" style={[styles.partRow, i === currentPart && styles.partRowActive]}>
                   <Text style={styles.partMark}>{partDone(part) ? '✓' : i + 1}</Text>
                   <Text style={[styles.partName, styles.flex]}>{part.title}</Text>
-                  <Text style={styles.partTime}>~{guidedMinutes(steps.slice(part.from, part.to))} min</Text>
                 </Interactive>
               ))
             : null}
         </Card>
       ) : null}
 
-      {position === 0 ? <StartSimple lesson={lesson} styles={styles} /> : null}
+      {position === 0 ? <StartSimple description={lesson.description} words={startTerms} styles={styles} /> : null}
 
       <Animated.View key={`${position}`} entering={reduceMotion ? undefined : FadeInDown.duration(220)}>
         {step?.type === 'learn' ? <LearnCard step={step} styles={styles} /> : null}
@@ -551,13 +556,12 @@ const VERDICT_LABEL = { yes: 'Well recalled', partial: 'Partly there', no: 'Not 
  * meanings, and what the learner will be able to do. Shown above step 1 rather than
  * as a step, so lessons already in progress keep their place.
  */
-function StartSimple({ lesson, styles }: { lesson: Lesson; styles: ReturnType<typeof createStyles> }) {
-  const words = starterTerms(lesson);
+function StartSimple({ description, words, styles }: { description: string; words: LessonTerm[]; styles: ReturnType<typeof createStyles> }) {
   return (
     <Card tone="insight" style={styles.learnCard}>
       <Text style={styles.kicker}>START SIMPLE · NO BACKGROUND NEEDED</Text>
       <Text style={styles.learnTitle}>The big idea</Text>
-      <Text style={styles.body}>{lesson.description}</Text>
+      <Text style={styles.body}>{description}</Text>
       {words.length ? (
         <>
           <Text style={styles.simpleHeading}>Words you will meet</Text>
@@ -576,24 +580,6 @@ function StartSimple({ lesson, styles }: { lesson: Lesson; styles: ReturnType<ty
   );
 }
 
-/** The lesson's key words with their plain meanings, in the order they come up (at most six). */
-function starterTerms(lesson: Lesson): LessonTerm[] {
-  const seen = new Set<string>();
-  const out: LessonTerm[] = [];
-  const add = (terms: readonly LessonTerm[] | undefined) => {
-    for (const term of terms ?? []) {
-      const key = term.term.trim().toLowerCase();
-      if (!key || seen.has(key) || out.length >= 6) continue;
-      seen.add(key);
-      out.push(term);
-    }
-  };
-  for (const step of lesson.interactive ?? []) if (step.type === 'learn') add(step.terms);
-  for (const chunk of lesson.chunks) add(chunk.terms);
-  if (!out.length) add(keyWordsFor(lesson.id)); // lessons that name none themselves (data/key-words/)
-  return out;
-}
-
 const escapeText = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'learn' }>; styles: ReturnType<typeof createStyles> }) {
@@ -602,6 +588,7 @@ function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'l
     <Card style={styles.learnCard}>
       <Text style={styles.kicker}>LEARN</Text>
       <Text style={styles.learnTitle}>{step.title}</Text>
+      {step.blocks ? <LegacyBlocks blocks={step.blocks} /> : null}
       {step.body.map((paragraph, index) => (
         <MarkedText key={index} text={paragraph} style={styles.body} />
       ))}
@@ -696,7 +683,6 @@ function createStyles(colors: ThemeColors) {
     partRowActive: { backgroundColor: colors.primarySubtle },
     partMark: { width: 22, textAlign: 'center', fontSize: 13, fontWeight: '800', color: colors.textSecondary },
     partName: { fontSize: 14, color: colors.text },
-    partTime: { fontSize: 12, color: colors.textTertiary },
     extra: { gap: 6, marginTop: 8 },
     wrong: { fontSize: 14, lineHeight: 20, color: colors.error, fontWeight: '600' },
     summaryTitle: { fontSize: 21, fontWeight: '800', color: colors.text },

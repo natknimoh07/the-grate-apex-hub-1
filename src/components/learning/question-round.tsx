@@ -1,7 +1,7 @@
 // A short round on one lesson (or topic): five past exam questions, one at a time, then what was missed
-// and which reading sections to go back to. Ends "Learn by answering" and LAMLA mode. Past questions
-// come first; where a lesson has fewer than five, its own quiz questions fill the round (and the
-// heading says so).
+// and which reading sections to go back to. Ends "Learn by answering" and LAMLA mode, in HB1 and HB2.
+// Past questions come first; where there are fewer than five, the lesson's own quiz questions fill the
+// round (and the heading says so).
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -23,26 +23,45 @@ import { routes } from '@/lib/routes';
 
 const ROUND = 5;
 
-function pick(lessonIds: readonly string[], seed: string): Question[] {
-  const past = seededShuffle(lessonIds.flatMap(getLessonPastQuestions), seed).slice(0, ROUND);
-  if (past.length === ROUND) return past;
-  const own = lessonIds.flatMap((id) => getLessonQuestions(id).filter((question) => question.usage !== 'learn' && !question.figure));
-  return [...past, ...seededShuffle(own, seed).slice(0, ROUND - past.length)];
+/** A reading section to go back to. */
+export type RoundSection = { key: string; title: string; open: () => void };
+
+function pick(past: readonly Question[], own: readonly Question[], seed: string): Question[] {
+  const first = seededShuffle(past, seed).slice(0, ROUND);
+  return [...first, ...seededShuffle(own, seed).slice(0, ROUND - first.length)];
 }
 
-export function QuestionRound({ lessonIds }: { lessonIds: readonly string[] }) {
+/** The round for HB2 lessons, from the curriculum. */
+export function Hb2QuestionRound({ lessonIds }: { lessonIds: readonly string[] }) {
+  function sectionOf(item: Question): RoundSection | null {
+    const lesson = findLesson(item.lessonId)?.lesson ?? findLesson(lessonIds.find((id) => getLessonPastQuestions(id).some((q) => q.id === item.id)))?.lesson;
+    if (!lesson?.chunks.length) return null;
+    const section = sectionMatcher(lesson.chunks).best(questionText(item)).index;
+    const open = () => router.push(hb2LessonById(lesson.id) ? routes.legacyLesson(lesson.id, section + 1) : routes.lesson(lesson.id, { layer: 'read' }));
+    return { key: `${lesson.id}:${section}`, title: lesson.chunks[section].title, open };
+  }
+  return (
+    <QuestionRound
+      past={lessonIds.flatMap(getLessonPastQuestions)}
+      own={lessonIds.flatMap((id) => getLessonQuestions(id).filter((question) => question.usage !== 'learn' && !question.figure))}
+      sectionOf={sectionOf}
+    />
+  );
+}
+
+export function QuestionRound({ past, own, sectionOf }: { past: readonly Question[]; own: readonly Question[]; sectionOf: (question: Question) => RoundSection | null }) {
   const styles = useThemedStyles(createStyles);
   const [run, setRun] = useState<{ seed: string; questions: Question[] } | null>(null);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<Answer | undefined>(undefined);
   const [revealed, setRevealed] = useState(false);
   const [missed, setMissed] = useState<Question[]>([]);
-  const pastCount = lessonIds.reduce((total, id) => total + getLessonPastQuestions(id).length, 0);
+  const pastCount = past.length;
   const title = pastCount >= ROUND ? '5 past exam questions' : pastCount > 0 ? '5 exam-style questions' : '5 questions to finish';
 
   function start() {
     const seed = `round:${Date.now()}`;
-    setRun({ seed, questions: pick(lessonIds, seed) });
+    setRun({ seed, questions: pick(past, own, seed) });
     setIndex(0);
     setAnswer(undefined);
     setRevealed(false);
@@ -64,12 +83,10 @@ export function QuestionRound({ lessonIds }: { lessonIds: readonly string[] }) {
   const question = run.questions[index];
   if (!question) {
     // Sections to go back to, from the questions missed.
-    const weak = new Map<string, { lessonId: string; section: number; title: string; sectioned: boolean }>();
+    const weak = new Map<string, RoundSection>();
     for (const item of missed) {
-      const lesson = findLesson(item.lessonId)?.lesson ?? findLesson(lessonIds.find((id) => getLessonPastQuestions(id).some((q) => q.id === item.id)))?.lesson;
-      if (!lesson?.chunks.length) continue;
-      const section = sectionMatcher(lesson.chunks).best(questionText(item)).index;
-      weak.set(`${lesson.id}:${section}`, { lessonId: lesson.id, section, title: lesson.chunks[section].title, sectioned: Boolean(hb2LessonById(lesson.id)) });
+      const section = sectionOf(item);
+      if (section) weak.set(section.key, section);
     }
     return (
       <Card style={styles.card}>
@@ -80,13 +97,7 @@ export function QuestionRound({ lessonIds }: { lessonIds: readonly string[] }) {
           <>
             <Text style={styles.body}>You missed some. Read these sections again:</Text>
             {[...weak.values()].map((item) => (
-              <Button
-                key={`${item.lessonId}:${item.section}`}
-                label={item.title}
-                variant="secondary"
-                trailing="→"
-                onPress={() => router.push(item.sectioned ? routes.legacyLesson(item.lessonId, item.section + 1) : routes.lesson(item.lessonId, { layer: 'read' }))}
-              />
+              <Button key={item.key} label={item.title} variant="secondary" trailing="→" onPress={item.open} />
             ))}
           </>
         ) : (

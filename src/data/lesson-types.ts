@@ -23,6 +23,7 @@
 import type { Question } from '@/data/questions';
 
 import type { Illustration } from '@/data/illustrations';
+import type { Block } from '@/data/legacy-study';
 export type SubjectId = 'anatomy' | 'biochemistry' | 'physiology';
 
 // Shown to learners as Easy / Medium / Hard (see difficultyLabel).
@@ -327,6 +328,7 @@ export type InteractiveStep =
       images?: Illustration[]; // the section's reading pictures
       asked?: string[]; // "Asked in past papers"
       confusions?: LessonConfusion[];
+      blocks?: Block[]; // HB1: the lesson page's own blocks (data/learning/guided-hb1.ts)
     }
   | { type: 'ask'; question: Question; reveal?: string[] }
   | { type: 'recall'; recall: RecallPrompt }

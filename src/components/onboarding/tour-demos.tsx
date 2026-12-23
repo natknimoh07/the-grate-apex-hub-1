@@ -222,7 +222,7 @@ export function LearnDemo({ done, onDone }: DemoProps) {
           : null}
         {depth === 3 && topic
           ? topic.lessons.slice(0, 3).map((lesson, index) => (
-              <DemoRow key={lesson.id} left={<Text style={styles.lessonNumber}>{index + 1}</Text>} title={lesson.title} meta={`~${lesson.estimatedMinutes ?? 8} min`} />
+              <DemoRow key={lesson.id} left={<Text style={styles.lessonNumber}>{index + 1}</Text>} title={lesson.title} meta="" />
             ))
           : null}
       </View>

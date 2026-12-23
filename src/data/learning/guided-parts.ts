@@ -34,8 +34,8 @@ export type GuidedLesson = { steps: InteractiveStep[]; parts: GuidedPart[] };
 type Learn = Extract<InteractiveStep, { type: 'learn' }>;
 type Ask = Extract<InteractiveStep, { type: 'ask' }>;
 
-const CARD_WORDS = 90;
-const wordCount = (text: string) => stripMarks(text).split(/\s+/).filter(Boolean).length;
+export const CARD_WORDS = 90;
+export const wordCount = (text: string) => stripMarks(text).split(/\s+/).filter(Boolean).length;
 
 /** The paragraphs of a section's facts, packed into small cards. */
 function packed(units: readonly string[]): string[][] {
@@ -132,35 +132,115 @@ function chooseQuestions(authored: Ask[], bank: Question[], facts: string, targe
   return chosen;
 }
 
+/** One reading section, ready to be made into a part. */
+export type SectionInput = {
+  title: string;
+  cards: Learn[];
+  /** The words of each card, to put each question after the card that teaches it. */
+  cardTexts: string[];
+  /** Hand-written checkpoints (all kept) and the question bank. */
+  authored: Ask[];
+  bank: Question[];
+  /** Hand-written recalls; without any, one is made from `points`. */
+  recalls: InteractiveStep[];
+  points: string[];
+  sourceRefs?: RecallPrompt['sourceRefs'];
+};
+
+type About = { topicId: string; lessonId: string; title: string; description: string; concept?: string; conceptId?: string };
+
 /** "Say it in your own words" for a part that has no hand-written recall. */
-function recallFor(topicId: string, lesson: Lesson, chunks: LessonChunk[], at: number, questions: Ask[]): RecallPrompt {
-  const points = chunks.flatMap((chunk) => {
-    if (chunk.keyPoints?.length) return chunk.keyPoints;
-    const highlight = highlightOf(chunk);
-    // The first sentence or list of each paragraph.
-    const leads = (chunk.paragraphs ?? chunk.teach ?? []).map((text) => {
-      const [first] = markSegments(text);
-      if (!first) return '';
-      return first.kind === 'list' ? first.items.join('; ') : (first.text.split(/(?<=[.!?])\s+/)[0] ?? '');
-    });
-    return [...(highlight ? [highlight] : []), ...leads];
-  });
-  const answer = [...new Set(points.map((point) => stripMarks(point).trim()).filter(Boolean))].slice(0, 5);
+function recallFor(about: About, sections: SectionInput[], at: number, questions: Ask[]): RecallPrompt {
+  const answer = [...new Set(sections.flatMap((section) => section.points).map((point) => stripMarks(point).trim()).filter(Boolean))].slice(0, 5);
   const source = questions[0]?.question;
-  const title = chunks.map((chunk) => chunk.title).join(' and ');
+  const title = sections.map((section) => section.title).join(' and ');
   return {
-    id: `${topicId}:guided-${lesson.id}-${at + 1}`,
+    id: `${about.topicId}:guided-${about.lessonId}-${at + 1}`,
     prompt: `Without looking back: what are the main points about “${title}”?`,
-    answer: answer.length ? answer : [lesson.description],
-    concept: source?.concept ?? lesson.concepts[0]?.name ?? lesson.title,
-    conceptId: source?.conceptId ?? lesson.concepts[0]?.id,
-    topicId,
-    lessonId: lesson.id,
-    sourceRefs: chunks[0]?.sourceRefs,
+    answer: answer.length ? answer : [about.description],
+    concept: source?.concept ?? about.concept ?? about.title,
+    conceptId: source?.conceptId ?? about.conceptId,
+    topicId: about.topicId,
+    lessonId: about.lessonId,
+    sourceRefs: sections[0]?.sourceRefs,
   };
 }
 
-/** A lesson's parts. `bank` is its quiz bank without past questions (they have their own round at the end). */
+/** Sections made into parts: guess first, then the cards with their questions, then recall. */
+export function assemble(about: About, input: SectionInput[], simulations: InteractiveStep[] = []): GuidedLesson {
+  // Sections with a question start a part; one without joins the part before it (or the first part).
+  const has = (i: number) => input[i].authored.length + input[i].bank.length > 0;
+  const groups: number[][] = [];
+  input.forEach((_, i) => {
+    if (has(i) || !groups.length) {
+      if (groups.length === 1 && groups[0].every((j) => !has(j))) groups[0].push(i);
+      else groups.push([i]);
+    } else groups[groups.length - 1].push(i);
+  });
+
+  const steps: InteractiveStep[] = [];
+  const parts: GuidedPart[] = [];
+  groups.forEach((sections, partIndex) => {
+    const from = steps.length;
+    const members = sections.map((i) => input[i]);
+    const cards = members.flatMap((section) => section.cards);
+    const texts = members.flatMap((section) => section.cardTexts);
+    const checkpoints = members.flatMap((section) => section.authored);
+    const target = Math.max(3, Math.min(6, cards.length + 1));
+    const questions = chooseQuestions(checkpoints, members.flatMap((section) => section.bank), texts.join(' '), target);
+
+    // Guess first: a hand-written checkpoint if there is one, else a plain multiple-choice question.
+    const openerAt = checkpoints.length ? 0 : Math.max(0, questions.findIndex((step) => step.question.type === 'choice' && !isDiagram(step.question) && !isAssertion(step.question)));
+    const [opener] = questions.splice(openerAt, 1);
+    if (opener) steps.push(opener);
+
+    // Each question follows the card that teaches it, at most two in a row where there are cards to spare.
+    const cardWords = texts.map((text) => new Set(contentWords(text)));
+    const after: Ask[][] = cards.map(() => []);
+    for (const step of questions) {
+      const words = contentWords(questionText(step.question));
+      let best = 0;
+      let bestScore = -Infinity;
+      cardWords.forEach((set, i) => {
+        const score = words.filter((word) => set.has(word)).length - (after[i].length >= 2 ? 1000 : 0);
+        if (score > bestScore) {
+          bestScore = score;
+          best = i;
+        }
+      });
+      after[best].push(step);
+    }
+    cards.forEach((card, i) => {
+      steps.push(card);
+      steps.push(...after[i]);
+    });
+
+    if (partIndex === groups.length - 1) steps.push(...simulations);
+
+    const written = members.flatMap((section) => section.recalls);
+    if (written.length) steps.push(...written);
+    else steps.push({ type: 'recall', recall: recallFor(about, members, sections[0], opener ? [opener, ...questions] : questions) });
+
+    const first = members[0].title;
+    parts.push({ title: sections.length > 1 ? `${first} and ${sections.length - 1} more` : first, sections, from, to: steps.length });
+  });
+  return { steps, parts };
+}
+
+/** What a section of an HB2 lesson says in a few lines (for its recall). */
+function pointsOf(chunk: LessonChunk): string[] {
+  if (chunk.keyPoints?.length) return chunk.keyPoints;
+  const highlight = highlightOf(chunk);
+  // The first sentence or list of each paragraph.
+  const leads = (chunk.paragraphs ?? chunk.teach ?? []).map((text) => {
+    const [first] = markSegments(text);
+    if (!first) return '';
+    return first.kind === 'list' ? first.items.join('; ') : (first.text.split(/(?<=[.!?])\s+/)[0] ?? '');
+  });
+  return [...(highlight ? [highlight] : []), ...leads];
+}
+
+/** An HB2 lesson's parts. `bank` is its quiz bank without past questions (they have their own round at the end). */
 export function guidedLesson(topicId: string, lesson: Lesson, bank: readonly Question[]): GuidedLesson {
   const chunks = lesson.chunks;
   if (!chunks.length) return { steps: lesson.interactive ?? [], parts: [] };
@@ -180,76 +260,23 @@ export function guidedLesson(topicId: string, lesson: Lesson, bank: readonly Que
   );
   const asked = at(lesson.pastFacts ?? [], (text) => text);
   const confusions = at(lesson.confusions ?? [], (item) => `${item.confusion} ${item.clarification}`);
-  const simulations = old.filter((step) => step.type === 'simulate');
 
-  // Sections with a question start a part; one without joins the part before it (or the first part).
-  const groups: number[][] = [];
-  chunks.forEach((_, i) => {
-    if (authored[i].length + banked[i].length > 0 || !groups.length) {
-      if (groups.length === 1 && groups[0].every((j) => authored[j].length + banked[j].length === 0)) groups[0].push(i);
-      else groups.push([i]);
-    } else groups[groups.length - 1].push(i);
+  const input: SectionInput[] = chunks.map((chunk, i) => {
+    const cards = sectionCards(lesson, chunk, i, asked[i], confusions[i]);
+    return {
+      title: chunk.title,
+      cards,
+      cardTexts: cards.map((card) => [card.title, ...card.body, ...(card.table?.rows.flat() ?? []), ...(card.terms?.flatMap((t) => [t.term, t.meaning]) ?? [])].join(' ')),
+      authored: authored[i],
+      bank: banked[i],
+      recalls: recalls[i],
+      points: pointsOf(chunk),
+      sourceRefs: chunk.sourceRefs,
+    };
   });
-
-  const steps: InteractiveStep[] = [];
-  const parts: GuidedPart[] = [];
-  groups.forEach((sections, partIndex) => {
-    const from = steps.length;
-    const cards = sections.flatMap((i) => sectionCards(lesson, chunks[i], i, asked[i], confusions[i]));
-    const pool = sections.flatMap((i) => banked[i]);
-    const checkpoints = sections.flatMap((i) => authored[i]);
-    const target = Math.max(3, Math.min(6, cards.length + 1));
-    const facts = cards.flatMap((card) => [...card.body, ...(card.table ? card.table.rows.flat() : [])]).join(' ');
-    const questions = chooseQuestions(checkpoints, pool, facts, target);
-
-    // Guess first: a hand-written checkpoint if there is one, else a plain multiple-choice question.
-    const openerAt = checkpoints.length ? 0 : Math.max(0, questions.findIndex((step) => step.question.type === 'choice' && !isDiagram(step.question) && !isAssertion(step.question)));
-    const [opener] = questions.splice(openerAt, 1);
-    if (opener) steps.push(opener);
-
-    // Each question follows the card that teaches it, at most two in a row where there are cards to spare.
-    const cardWords = cards.map((card) => new Set(contentWords([card.title, ...card.body, ...(card.table?.rows.flat() ?? []), ...(card.terms?.flatMap((t) => [t.term, t.meaning]) ?? [])].join(' '))));
-    const after: Ask[][] = cards.map(() => []);
-    for (const step of questions) {
-      const words = contentWords(questionText(step.question));
-      let best = 0;
-      let bestScore = -1;
-      cardWords.forEach((set, i) => {
-        const score = words.filter((word) => set.has(word)).length - (after[i].length >= 2 ? 1000 : 0);
-        if (score > bestScore) {
-          bestScore = score;
-          best = i;
-        }
-      });
-      after[best].push(step);
-    }
-    cards.forEach((card, i) => {
-      steps.push(card);
-      steps.push(...after[i]);
-    });
-
-    if (partIndex === groups.length - 1) steps.push(...simulations);
-
-    const written = sections.flatMap((i) => recalls[i]);
-    if (written.length) steps.push(...written);
-    else steps.push({ type: 'recall', recall: recallFor(topicId, lesson, sections.map((i) => chunks[i]), sections[0], opener ? [opener, ...questions] : questions) });
-
-    const first = chunks[sections[0]].title;
-    parts.push({ title: sections.length > 1 ? `${first} and ${sections.length - 1} more` : first, sections, from, to: steps.length });
-  });
-  return { steps, parts };
+  const concept = lesson.concepts[0];
+  return assemble({ topicId, lessonId: lesson.id, title: lesson.title, description: lesson.description, concept: concept?.name, conceptId: concept?.id }, input, old.filter((step) => step.type === 'simulate'));
 }
 
 /** Which part a step is in (-1 if none). */
 export const partOfStep = (parts: readonly GuidedPart[], step: number) => parts.findIndex((part) => step >= part.from && step < part.to);
-
-/** A rough time for the parts: reading the cards, then about 40 seconds a question and a minute a recall. */
-export function guidedMinutes(steps: readonly InteractiveStep[]): number {
-  const seconds = steps.reduce((total, step) => {
-    if (step.type === 'learn') return total + Math.max(15, wordCount(step.body.join(' ')) / 3);
-    if (step.type === 'ask') return total + 40;
-    if (step.type === 'recall') return total + 60;
-    return total + 240;
-  }, 0);
-  return Math.max(1, Math.round(seconds / 60));
-}

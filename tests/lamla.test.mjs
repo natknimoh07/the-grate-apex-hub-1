@@ -3,20 +3,34 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 const { builtTopics } = await import('@/data/topics');
-const { buildLamla, cover } = await import('@/data/learning/lamla');
+const { buildLamla, cover, lamlaSourceOf } = await import('@/data/learning/lamla');
 
 const lessons = builtTopics.flatMap(({ topic }) => topic.lessons);
 
 describe('LAMLA mode', () => {
   it('covers the answer in a line', () => {
-    assert.equal(cover('GFR = Kf × NFP'), 'GFR = _____');
-    assert.equal(cover('“De-” means removal: **dehydratase** removes water.'), '“De-” means removal: _____');
-    assert.equal(cover('The **liver** stores **glycogen** between meals.'), 'The _____ stores _____ between meals.');
+    assert.deepEqual(cover('GFR = Kf × NFP').answers, ['NFP']);
+    assert.equal(cover('“De-” means removal: **dehydratase** removes water.').front, '“De-” means removal: _____ removes water.');
+    const line = cover('The liver stores **glycogen** between meals.');
+    assert.deepEqual(line, { front: 'The liver stores _____ between meals.', answers: ['glycogen'] });
+    // Counts written with a space are one number.
+    assert.deepEqual(cover('The white cell count is normally 4000–11 000 per microlitre of blood.').answers, ['4000–11 000']);
+  });
+
+  it('never hides most of a line, and leaves out slide numbers', () => {
+    for (const lesson of lessons) {
+      for (const section of buildLamla(lamlaSourceOf(lesson)).sections) {
+        for (const point of section.points) {
+          assert.ok(!/\bslide\b/i.test(point.full), `${lesson.id}: ${point.full}`);
+          for (const answer of point.answers) assert.ok(answer.length <= 60, `${lesson.id}: hides "${answer}"`);
+        }
+      }
+    }
   });
 
   it('every section of every lesson has lines to test, and every line hides something', () => {
     for (const lesson of lessons) {
-      const lamla = buildLamla(lesson);
+      const lamla = buildLamla(lamlaSourceOf(lesson));
       assert.equal(lamla.sections.length, lesson.chunks.length, lesson.id);
       for (const section of lamla.sections) {
         assert.ok(section.points.length, `${lesson.id} "${section.title}" has no line`);
@@ -32,6 +46,6 @@ describe('LAMLA mode', () => {
     const lesson = lessons.find((item) => item.chunks.length > 2);
     const last = lesson.chunks.at(-1);
     const text = [last.title, ...(last.paragraphs ?? [])].join(' ');
-    assert.equal(buildLamla(lesson, [text, text]).sections[0].index, lesson.chunks.length - 1);
+    assert.equal(buildLamla(lamlaSourceOf(lesson), [text, text]).sections[0].index, lesson.chunks.length - 1);
   });
 });

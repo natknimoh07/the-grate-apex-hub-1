@@ -42,8 +42,11 @@ import { useLearning } from '@/data/learning/use-learning';
 import { lessonCompletionXp } from '@/data/learning/xp-rules';
 import { getSubjectInfo } from '@/data/subjects';
 import { useThemedStyles } from '@/hooks/use-theme';
-import { guidedFor, guidedVersion } from '@/data/guided-lesson';
-import { guidedMinutes } from '@/data/learning/guided-parts';
+import { guidedFor } from '@/data/guided-lesson';
+import { starterTerms } from '@/data/learning/start-terms';
+import { fits } from '@/data/learning/resume';
+import { isHalfway } from '@/data/learning/lesson-sessions';
+import { Hb2QuestionRound } from '@/components/learning/question-round';
 import { useAuth } from '@/hooks/use-auth';
 import { param, routes } from '@/lib/routes';
 
@@ -105,7 +108,7 @@ function LessonPlayer({
   // "Learn by answering" in parts, one per reading section; a session saved for other steps is not used.
   const guided = lesson && hasInteractive ? guidedFor(lesson.id) : null;
   const saved = lesson ? sessions[lesson.id] : undefined;
-  const session = saved && found && saved.contentVersion === guidedVersion(found.topic.contentVersion) ? saved : undefined;
+  const session = saved && guided && (saved.phase === 'complete' || fits(saved, guided.steps)) ? saved : undefined;
   const firstOffering = found ? firstClassOffering(found.topic.subject) : null;
   const requiredLevel = ownSelection && firstOffering && isClassAhead(firstOffering, ownSelection) && !trial.active
     ? firstIncompleteClassBefore(firstOffering, ownSelection, progress.lessonCompletedAt)
@@ -139,7 +142,10 @@ function LessonPlayer({
     void (async () => {
       try {
         if (!completed || restart || requestedLayer === 'learn') {
-          const started = await beginLesson(lesson.id, { restart: restart || (completed && requestedLayer === 'learn') });
+          // A half-finished run is kept; only "Restart", or a run already finished, starts again.
+          const started = await beginLesson(lesson.id, { restart: restart || (completed && saved?.phase === 'reading') });
+          // So that a refresh does not restart it a second time.
+          if (restart) router.setParams({ restart: undefined, t: undefined });
           if (!cancelled && started && !requestedLayer && started.phase === 'reading') setView('read');
         }
       } catch (problem) {
@@ -190,7 +196,7 @@ function LessonPlayer({
   const resumed = !completed && session && session.phase === 'interactive' && session.position > 0 && view === 'learn';
 
   // Part-way through the steps: carry on without asking.
-  const midway = !completed && session?.phase === 'interactive' && session.position > 0;
+  const midway = !completed && isHalfway(saved);
   if (choosing && !midway) {
     return (
       <LessonStartChoice
@@ -200,13 +206,12 @@ function LessonPlayer({
         source={lessonLectureLabel(lesson)}
         lessonId={lesson.id}
         parts={guided?.parts.length ?? 0}
-        minutes={guidedMinutes(guided?.steps ?? [])}
         sections={lesson.chunks.length}
         completed={completed}
         back={routes.topic(topic.id)}
         onLearn={() => {
           if (completed) {
-            router.replace(routes.lesson(lesson.id, { layer: 'learn', restart: true }));
+            router.replace(routes.lesson(lesson.id, { layer: 'learn' }));
             return;
           }
           setChoosing(false);
@@ -285,7 +290,7 @@ function LessonPlayer({
               ? hasInteractive
                 ? session && !completed
                   ? `Step ${Math.min(session.position + 1, session.queue.length)} of ${session.queue.length}`
-                  : `${guided!.parts.length} parts · ~${guidedMinutes(guided!.steps)} min`
+                  : `${guided!.parts.length} parts`
                 : 'Not available for this lesson'
               : layer === 'read'
                 ? `${lesson.chunks.length} sections`
@@ -293,7 +298,7 @@ function LessonPlayer({
           return (
             <Interactive
               key={layer}
-              onPress={() => (layer === 'learn' && completed ? router.push(routes.lesson(lesson.id, { layer: 'learn', restart: true })) : goTo(layer))}
+              onPress={() => (layer === 'learn' && completed ? router.push(routes.lesson(lesson.id, { layer: 'learn' })) : goTo(layer))}
               disabled={disabled}
               accessibilityRole="tab"
               accessibilityState={{ selected: active }}
@@ -389,6 +394,10 @@ function LessonPlayer({
           completing={completing}
           onComplete={() => void complete()}
           onSummary={() => goTo('summary')}
+          startTerms={starterTerms(lesson)}
+          gradeText={() => lessonToText(lesson)}
+          onOpenSection={(section) => (sectioned ? router.push(routes.legacyLesson(lesson.id, section + 1)) : goTo('read'))}
+          round={<Hb2QuestionRound lessonIds={[lesson.id]} />}
           lesson={lesson}
           session={session}
           onFinished={() => {
@@ -512,7 +521,6 @@ function LessonPlayer({
         <PastBuiltIntro lessonId={lesson.id} />
         <View style={styles.headerPills}>
           {completed ? <Pill label="Completed" tone="success" /> : null}
-          {lesson.estimatedMinutes ? <Pill label={`~${lesson.estimatedMinutes} min`} /> : null}
           <Pill label={`${concepts.length} concepts`} />
         </View>
 

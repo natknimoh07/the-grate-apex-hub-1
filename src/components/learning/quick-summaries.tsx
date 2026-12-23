@@ -2,22 +2,24 @@
 // line hides its answer until tapped; sections asked most in past questions come first; then the
 // common confusions and five past questions.
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { TopicGlyph } from '@/components/learning/glyphs';
 import { LessonTable } from '@/components/learning/legacy-blocks';
 import { MarkedText } from '@/components/learning/marked-text';
 import { BackLink, Breadcrumbs } from '@/components/learning/nav-bits';
-import { QuestionRound } from '@/components/learning/question-round';
+import { Hb2QuestionRound } from '@/components/learning/question-round';
 import { Button } from '@/components/ui/button';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
-import { getLessonPastQuestions } from '@/data/curriculum';
-import { buildLamla } from '@/data/learning/lamla';
+import { getLessonPastQuestions, getLessonQuestions } from '@/data/curriculum';
+import { buildLamla, type Lamla, lamlaSourceOf } from '@/data/learning/lamla';
+import { stripMarks } from '@/data/lesson-marks';
+import type { Question } from '@/data/questions';
 import { questionText } from '@/data/learning/section-match';
 import type { Lesson, Topic } from '@/data/lesson-types';
 import { pastCourseForSubject } from '@/data/past-question-topics';
@@ -25,21 +27,17 @@ import { usePastQuestions } from '@/data/past-questions';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 
-const escapeText = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-/** One lesson in LAMLA mode. `round`: end with five past questions. */
-export function LamlaLesson({ lesson, round = true }: { lesson: Lesson; round?: boolean }) {
+/** LAMLA mode for any lesson. `round` ends it (five past questions). */
+export function LamlaView({ lamla, round }: { lamla: Lamla; round?: ReactNode }) {
   const styles = useThemedStyles(createStyles);
   const [open, setOpen] = useState<ReadonlySet<string>>(new Set());
   const [showAll, setShowAll] = useState(false);
-  // The past questions about this lesson (once their course has loaded) decide the order.
-  const lamla = buildLamla(lesson, getLessonPastQuestions(lesson.id).map(questionText));
 
   return (
     <View style={styles.container}>
       <Card tone="primary" style={styles.intro}>
-        <Text style={styles.kicker}>LAMLA MODE · ABOUT {lamla.minutes} MINUTES</Text>
-        <Text style={styles.introText}>Say each missing part out loud, then tap the line to check.</Text>
+        <Text style={styles.kicker}>LAMLA MODE</Text>
+        <Text style={styles.introText}>Say each missing word out loud, then tap the line to check.</Text>
         <Button label={showAll ? 'Cover the answers' : 'Show all answers'} variant="secondary" size="sm" onPress={() => { setShowAll(!showAll); setOpen(new Set()); }} />
       </Card>
 
@@ -55,11 +53,12 @@ export function LamlaLesson({ lesson, round = true }: { lesson: Lesson; round?: 
                 key={key}
                 onPress={() => setOpen((current) => new Set(current).add(key))}
                 accessibilityRole="button"
-                accessibilityLabel={shown ? point.front : `${point.front}. Shows the answer.`}
+                accessibilityLabel={shown ? stripMarks(point.full) : `${point.front}. Shows the answer.`}
                 style={[styles.point, shown && styles.pointShown]}
               >
                 {shown ? (
                   <>
+                    <Text style={styles.answer}>{point.answers.join('  ·  ')}</Text>
                     <MarkedText text={point.full} style={styles.pointText} />
                     {point.why ? <Text style={styles.why}>Why: {point.why}</Text> : null}
                   </>
@@ -69,7 +68,7 @@ export function LamlaLesson({ lesson, round = true }: { lesson: Lesson; round?: 
               </Interactive>
             );
           })}
-          {section.table ? <LessonTable head={section.table.columns.map(escapeText)} rows={section.table.rows.map((row) => ({ c: row.map(escapeText) }))} /> : null}
+          {section.tables.map((table, i) => <LessonTable key={i} head={table.head} rows={table.rows} />)}
         </Card>
       ))}
 
@@ -85,9 +84,21 @@ export function LamlaLesson({ lesson, round = true }: { lesson: Lesson; round?: 
         </Card>
       ) : null}
 
-      {round ? <QuestionRound lessonIds={[lesson.id]} /> : null}
+      {round}
     </View>
   );
+}
+
+/** The short right answers of some questions: words worth covering. */
+export const shortAnswers = (questions: readonly Question[]) =>
+  questions.flatMap((question) => (question.type === 'choice' ? [question.options[question.answer]] : question.type === 'type' ? [question.accept[0]] : []));
+
+/** One HB2 lesson in LAMLA mode. `round`: end with five past questions. */
+export function LamlaLesson({ lesson, round = true }: { lesson: Lesson; round?: boolean }) {
+  // The past questions about this lesson (once their course has loaded) decide the order.
+  const past = getLessonPastQuestions(lesson.id);
+  const lamla = buildLamla(lamlaSourceOf(lesson), past.map(questionText), shortAnswers([...getLessonQuestions(lesson.id), ...past]));
+  return <LamlaView lamla={lamla} round={round ? <Hb2QuestionRound lessonIds={[lesson.id]} /> : null} />;
 }
 
 /** Compact entry point on the topic page; keeps the lesson list visible. */
@@ -154,7 +165,7 @@ export function TopicSummaryPage({ topic }: { topic: Topic }) {
         })}
       </View>
 
-      <QuestionRound lessonIds={topic.lessons.map((lesson) => lesson.id)} />
+      <Hb2QuestionRound lessonIds={topic.lessons.map((lesson) => lesson.id)} />
       <View style={styles.endCard}>
         <Button label="Back to all lessons" variant="secondary" onPress={() => router.replace(routes.topic(topic.id))} />
       </View>
@@ -173,6 +184,7 @@ function createStyles(colors: ThemeColors) {
     point: { borderWidth: 1, borderColor: colors.border, borderRadius: 10, padding: 12, gap: 6 },
     pointShown: { backgroundColor: colors.surfaceMuted },
     pointText: { fontSize: 15, lineHeight: 22, color: colors.text, marginBottom: 0 },
+    answer: { fontSize: 15, fontWeight: '800', color: colors.primaryText },
     why: { fontSize: 13.5, lineHeight: 20, color: colors.textSecondary },
     confusion: { gap: 3, paddingVertical: 4 },
     wrong: { fontSize: 14, lineHeight: 20, color: colors.error, fontWeight: '600' },

@@ -15,12 +15,7 @@ import {
 } from '@/data/curriculum';
 import type { AttemptMode } from '@/data/learning-sync';
 import { logLearningEvent } from '@/data/learning/events';
-import {
-  getLessonSession,
-  newLessonSession,
-  saveLessonSession,
-  type LessonSession,
-} from '@/data/learning/lesson-sessions';
+import { getLessonSession, saveLessonSession, type LessonSession, openLessonSession } from '@/data/learning/lesson-sessions';
 import type { MemoryModel } from '@/data/learning/memory';
 import type { Confidence } from '@/data/learning/scheduler';
 import { currentMemoryModel } from '@/data/learning/state';
@@ -112,19 +107,11 @@ export async function recordRecall(recall: RecallPrompt, rating: 'yes' | 'partia
 export async function beginLesson(lessonId: string, options: { restart?: boolean } = {}): Promise<LessonSession | null> {
   const found = findLesson(lessonId);
   if (!found) return null;
-  const existing = getLessonSession(lessonId);
-  const steps = guidedFor(lessonId)?.steps.length ?? 0;
-  const version = guidedVersion(found.topic.contentVersion);
-  const stale = existing && existing.contentVersion !== version;
-  if (existing && !options.restart && !stale && existing.phase !== 'complete') return existing;
-
-  const session = newLessonSession(lessonId, steps, version);
-  saveLessonSession(session);
-  void logLearningEvent('LESSON_STARTED', {
-    topicId: found.topic.id,
-    lessonId,
-    data: { restart: Boolean(options.restart || existing) },
+  const { session, started } = await openLessonSession(lessonId, guidedFor(lessonId)?.steps ?? [], guidedVersion(found.topic.contentVersion), {
+    restart: options.restart,
+    before: found.lesson.interactive,
   });
+  if (started) void logLearningEvent('LESSON_STARTED', { topicId: found.topic.id, lessonId, data: { restart: Boolean(options.restart) } });
   return session;
 }
 

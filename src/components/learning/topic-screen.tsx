@@ -234,7 +234,6 @@ function LessonRow({ lesson, now }: { lesson: LessonProgress; now: number }) {
             {lesson.bestQuizPercent !== null ? <Pill label={`Best quiz ${lesson.bestQuizPercent}%`} /> : null}
             {lesson.due > 0 ? <Pill label={`${lesson.due} due`} tone="warning" /> : null}
             {lesson.counts.struggling > 0 ? <Pill label={`${lesson.counts.struggling} struggling`} tone="error" /> : null}
-            {lesson.lesson.estimatedMinutes ? <Pill label={`~${lesson.lesson.estimatedMinutes} min`} /> : null}
           </View>
           {lesson.lastRevisedAt ? (
             <Text style={styles.lessonMeta}>Last practised {describeAgo(lesson.lastRevisedAt, now)}</Text>
