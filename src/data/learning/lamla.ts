@@ -1,6 +1,7 @@
 // LAMLA mode: the last-minute revision view of a lesson (owner, 2026-12-23; it replaces the lesson
-// summary). For each section: the few lines that matter, each with its key words covered ("say it,
-// then tap"), one line of why, how often the section's ideas appear in past questions (most examined
+// summary). It is for someone who has not read the lesson (owner), so each section is read first — a
+// short explanation and the few lines that matter, in full, with why — and only then tested, the same
+// lines with their key words covered ("say it, then tap"). Also how often the section's ideas appear in past questions (most examined
 // first) and its tables; then the common confusions. Every line is the lesson's own text. Pure, for
 // tests (tests/lamla.test.mjs).
 import { markSegments, stripMarks } from '@/data/lesson-marks';
@@ -21,12 +22,22 @@ export type LamlaPoint = {
 /** A table as the lesson pages draw it (cells in the lesson markup). */
 export type LamlaTable = { head: string[]; rows: { c: string[] }[] };
 
-export type LamlaSection = { index: number; title: string; asked: number; points: LamlaPoint[]; tables: LamlaTable[] };
+export type LamlaSection = {
+  index: number;
+  title: string;
+  asked: number;
+  /** A short explanation to read before anything is covered (with its marks). */
+  intro: string[];
+  points: LamlaPoint[];
+  tables: LamlaTable[];
+};
 
-export type Lamla = { sections: LamlaSection[]; confusions: NonNullable<Lesson['confusions']> };
+export type Lamla = { about: string; sections: LamlaSection[]; confusions: NonNullable<Lesson['confusions']> };
 
 /** What LAMLA mode reads from a lesson, HB1 or HB2. Text carries the marks of data/lesson-marks.ts. */
 export type LamlaSource = {
+  /** The lesson's big idea, in a sentence or two. */
+  about: string;
   sections: { title: string; highlights: string[]; keyPoints: string[]; paragraphs: string[]; explain: string[]; tables: LamlaTable[] }[];
   /** The lesson's own revision lines, not yet put with a section. */
   listed: string[];
@@ -46,6 +57,7 @@ export const boldWords = (texts: readonly string[]) =>
 
 export function lamlaSourceOf(lesson: Lesson): LamlaSource {
   return {
+    about: lesson.description,
     sections: lesson.chunks.map((chunk) => ({
       title: chunk.title,
       highlights: [...[...(chunk.teach ?? []), ...(chunk.paragraphs ?? [])].join(' ').matchAll(/==([^=]+)==/g)].map((match) => match[1]).slice(0, 1),
@@ -168,6 +180,27 @@ function whyFor(point: string, explain: readonly string[]): string | undefined {
   return best;
 }
 
+/** About a minute's reading at most, for all the parts that make a section. */
+const INTRO_WORDS = 70;
+const INTRO_SENTENCES = 3;
+
+/** The opening of the section's explanation: whole sentences in their own order, so it reads as a story. */
+function introOf(explain: readonly string[]): string[] {
+  const intro: string[] = [];
+  let words = 0;
+  for (const sentence of explain.flatMap(sentences)) {
+    const line = tidy(sentence);
+    const plain = stripMarks(line).trim();
+    if (plain.length < 30 || /[:?]$/.test(plain) || NOT_A_FACT.test(plain) || intro.includes(line)) continue;
+    const length = plain.split(/\s+/).length;
+    if (intro.length && words + length > INTRO_WORDS) break;
+    intro.push(line);
+    words += length;
+    if (intro.length >= INTRO_SENTENCES) break;
+  }
+  return intro;
+}
+
 export function buildLamla(source: LamlaSource, pastTexts: readonly string[] = [], answers: readonly string[] = []): Lamla {
   const input = source.sections;
   const matcher = sectionMatcher(input.map((section) => ({ title: section.title, paragraphs: section.explain, keyPoints: [...section.paragraphs, ...section.keyPoints] })));
@@ -189,6 +222,7 @@ export function buildLamla(source: LamlaSource, pastTexts: readonly string[] = [
       const line = tidy(raw);
       if (usable(line) && lines.length < MOST_POINTS && !lines.some((other) => same(other, line))) lines.push(line);
     };
+    const whys = new Set<string>();
     listed[index].slice(0, 4).forEach(add);
     section.highlights.forEach(add);
     section.keyPoints.forEach(add);
@@ -202,10 +236,17 @@ export function buildLamla(source: LamlaSource, pastTexts: readonly string[] = [
       index,
       title: section.title,
       asked: asked[index],
-      points: lines.map((full) => ({ full, ...cover(full, terms, rarity), why: whyFor(full, section.explain) })),
+      intro: introOf(section.explain),
+      // The same "why" is given once.
+      points: lines.map((full) => {
+        const why = whyFor(full, section.explain);
+        const said = why !== undefined && whys.has(why);
+        if (why) whys.add(why);
+        return { full, ...cover(full, terms, rarity), why: said ? undefined : why };
+      }),
       tables: section.tables,
     };
   });
   sections.sort((a, b) => b.asked - a.asked || a.index - b.index);
-  return { sections: sections.filter((section) => section.points.length || section.tables.length), confusions: source.confusions };
+  return { about: source.about, sections: sections.filter((section) => section.points.length || section.tables.length), confusions: source.confusions };
 }

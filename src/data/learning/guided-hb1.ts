@@ -101,6 +101,7 @@ export function guidedHb1(lesson: Hb1Study, questions: readonly Question[]): Gui
 
 export function lamlaSourceHb1(lesson: Hb1Study): LamlaSource {
   return {
+    about: lesson.description,
     sections: lesson.sections.map((section) => {
       const blocks = flatten(section.blocks);
       const texts = blocks.flatMap(textsOf).map(toMarks);
