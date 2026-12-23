@@ -163,7 +163,7 @@ export function TopicScreen({ topicId }: { topicId: string | undefined }) {
       {action ? <NextActionHero action={action} /> : null}
       <SectionHeader
         title="Lessons"
-        subtitle="Learn interactively, read the summary, then take the quiz. Lessons are never locked."
+        subtitle="Learn by answering, read, or revise in LAMLA mode, then take the quiz. Lessons are never locked."
         style={styles.lessonsHeader}
       />
       {progress.lessons.map((lesson) => (
@@ -234,7 +234,6 @@ function LessonRow({ lesson, now }: { lesson: LessonProgress; now: number }) {
             {lesson.bestQuizPercent !== null ? <Pill label={`Best quiz ${lesson.bestQuizPercent}%`} /> : null}
             {lesson.due > 0 ? <Pill label={`${lesson.due} due`} tone="warning" /> : null}
             {lesson.counts.struggling > 0 ? <Pill label={`${lesson.counts.struggling} struggling`} tone="error" /> : null}
-            {lesson.lesson.estimatedMinutes ? <Pill label={`~${lesson.lesson.estimatedMinutes} min`} /> : null}
           </View>
           {lesson.lastRevisedAt ? (
             <Text style={styles.lessonMeta}>Last practised {describeAgo(lesson.lastRevisedAt, now)}</Text>

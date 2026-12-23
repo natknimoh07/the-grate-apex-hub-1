@@ -11,6 +11,16 @@
       ]
     },
     {
+      "id": "2026-12-23-learn-in-parts-lamla",
+      "date": "2026-12-23",
+      "title": "Learn by answering in parts, and LAMLA mode",
+      "points": [
+        "HB1 and HB2 lessons now teach every section in short parts with questions, ending with exam questions.",
+        "The lesson summary is now LAMLA mode: say the hidden words, then tap to check.",
+        "A half-finished lesson is saved, so you can carry on any time."
+      ]
+    },
+    {
       "id": "2026-12-23-simulations-finish-properly",
       "date": "2026-12-23",
       "title": "Simulations: clearer, and finished properly",

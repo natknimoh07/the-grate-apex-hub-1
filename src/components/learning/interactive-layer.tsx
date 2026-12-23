@@ -1,24 +1,27 @@
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text, TextInput } from '@/components/ui/text';
 import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
 
 import { type AiLesson, ExplainSimplyButton } from '@/components/learning/ai-study';
 import { FigureExplorer } from '@/components/learning/figure-view';
+import { IllustrationFigure } from '@/components/learning/illustration';
+import { LessonTable } from '@/components/learning/legacy-blocks';
+import { MarkedText } from '@/components/learning/marked-text';
 import { SimulationStepView } from '@/components/learning/simulations/simulation-step';
+import { LegacyBlocks } from '@/components/learning/legacy-blocks';
 import { PathwaySteps } from '@/components/pathway-steps';
 import { QuestionCard } from '@/components/question-card';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
-import { Card } from '@/components/ui/interactive';
+import { Card, Interactive } from '@/components/ui/interactive';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { InlineNotice } from '@/components/ui/state-views';
 import { isWeb } from '@/components/ui/web';
 import type { ThemeColors } from '@/constants/theme';
-import { lessonToText } from '@/data/ai-study';
-import type { InteractiveStep, Lesson, LessonTerm } from '@/data/lesson-types';
+import type { InteractiveStep, LessonTerm } from '@/data/lesson-types';
 import { recordAnswer, recordRecall } from '@/data/learning/actions';
-import { keyWordsFor } from '@/data/key-words';
+import { type GuidedLesson, type GuidedPart, partOfStep } from '@/data/learning/guided-parts';
 import { type LessonSession, saveLessonSession } from '@/data/learning/lesson-sessions';
 import { type Answer, correctAnswerOf, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
@@ -26,6 +29,10 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { gradeRecallWithAi, type RecallGrade } from '@/lib/ai-study-api';
 
 // Layer 1 of a lesson: learn by thinking and doing.
+//
+// The lesson is split into short parts, one per reading section (data/learning/guided-parts.ts). The
+// part list at the top lets the learner jump to any part; skipped parts are listed at the end, with
+// the parts to read again and a five-question past-exam round.
 //
 // One step at a time. 'learn' cards teach a small piece; 'ask' steps make
 // the learner retrieve / predict / reason BEFORE the explanation is shown;
@@ -47,9 +54,33 @@ export function InteractiveLayer({
   session,
   onFinished,
   aiLesson,
+  guided,
+  completed,
+  completing,
+  onComplete,
+  onSummary,
+  startTerms,
+  gradeText,
+  onOpenSection,
+  round,
 }: {
-  lesson: Lesson;
+  lesson: { id: string; title: string; description: string };
   session: LessonSession;
+  /** Words shown with the big idea before the first step. */
+  startTerms: LessonTerm[];
+  /** The lesson as text, for the AI to mark a recall against. */
+  gradeText: () => string;
+  /** Opens a reading section (0-based). */
+  onOpenSection: (section: number) => void;
+  /** The past-question round shown once every part is done. */
+  round: ReactNode;
+  /** The lesson's parts and their steps; the session's queue points into these. */
+  guided: GuidedLesson;
+  completed: boolean;
+  completing: boolean;
+  onComplete: () => void;
+  /** Opens LAMLA mode (the last-minute revision view). */
+  onSummary: () => void;
   onFinished: () => void;
   /** The lesson as text for the AI: adds "Explain it more simply" to the learn steps. */
   aiLesson?: AiLesson;
@@ -59,7 +90,7 @@ export function InteractiveLayer({
   const reduceMotion = useReducedMotion();
   // Phones: the step's buttons stack full width (a row ran off the screen, hiding some).
   const narrow = useWindowDimensions().width < 520;
-  const steps = lesson.interactive ?? [];
+  const { steps, parts } = guided;
   const [answer, setAnswer] = useState<Answer | undefined>(undefined);
   const [revealed, setRevealed] = useState(false);
   const [recallShown, setRecallShown] = useState(false);
@@ -70,21 +101,31 @@ export function InteractiveLayer({
   const [gradeError, setGradeError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [simReady, setSimReady] = useState(false);
-  // How many steps back the learner is looking (0 = the current step).
-  const [back, setBack] = useState(0);
+  // The earlier step the learner is looking back at (null = the current step).
+  const [peek, setPeek] = useState<number | null>(null);
+  const [showParts, setShowParts] = useState(false);
 
   const { queue, position } = session;
   const finished = position >= queue.length;
   const entry = finished ? null : queue[position];
   const step: InteractiveStep | undefined = entry ? steps[entry.step] : undefined;
-  const lookingBack = back > 0 && !finished;
-  const pastEntry = lookingBack ? queue[position - back] : null;
+  // Queue positions already passed (parts can be taken in any order).
+  const done = new Set(session.done ?? Array.from({ length: position }, (_, i) => i));
+  const lookingBack = peek !== null && !finished;
+  const pastEntry = lookingBack ? queue[peek] : null;
   const pastStep: InteractiveStep | undefined = pastEntry ? steps[pastEntry.step] : undefined;
-  const previous = () => setBack((value) => Math.min(position, value + 1));
-  const next = () => setBack((value) => Math.max(0, value - 1));
+  const earlier = [...done].filter((p) => p < (peek ?? position)).sort((x, y) => y - x)[0];
+  const previous = () => setPeek(earlier ?? peek);
+  const next = () => {
+    const later = [...done].filter((p) => p > (peek ?? 0)).sort((x, y) => x - y)[0];
+    setPeek(later === undefined || ((peek ?? 0) < position && later >= position) ? null : later);
+  };
   const sessionId = `lesson:${lesson.id}:${session.startedAt}`;
+  const currentPart = entry ? partOfStep(parts, entry.step) : -1;
+  const partDone = (part: GuidedPart) => Array.from({ length: part.to - part.from }, (_, i) => part.from + i).every((p) => done.has(p));
+  const skipped = parts.filter((part) => !partDone(part));
 
-  function advance(patch: Partial<LessonSession> = {}) {
+  function clearStep() {
     setAnswer(undefined);
     setRevealed(false);
     setRecallShown(false);
@@ -92,7 +133,28 @@ export function InteractiveLayer({
     setGrade(null);
     setGradeError(null);
     setSimReady(false);
-    saveLessonSession({ ...session, ...patch, position: session.position + 1 });
+  }
+
+  function advance(patch: Partial<LessonSession> = {}) {
+    clearStep();
+    const passed = new Set(done).add(position);
+    const length = (patch.queue ?? session.queue).length;
+    let nextPosition = position + 1;
+    while (nextPosition < length && passed.has(nextPosition)) nextPosition += 1;
+    saveLessonSession({ ...session, ...patch, done: [...passed], position: nextPosition });
+  }
+
+  // A part from the list: go to its first step not yet done, or look back at it if it is finished.
+  function openPart(part: GuidedPart) {
+    setShowParts(false);
+    for (let p = part.from; p < part.to; p += 1) {
+      if (done.has(p)) continue;
+      clearStep();
+      setPeek(null);
+      saveLessonSession({ ...session, done: [...done], position: p });
+      return;
+    }
+    setPeek(part.from);
   }
 
   // A prediction in a simulation step: a first-try checkpoint (no retry
@@ -137,7 +199,7 @@ export function InteractiveLayer({
     setGradeError(null);
     try {
       const result = await gradeRecallWithAi(
-        { title: lesson.title, text: lessonToText(lesson) },
+        { title: lesson.title, text: gradeText() },
         { prompt: step.recall.prompt, model: step.recall.answer, answer: typed.trim() }
       );
       setGrade(result);
@@ -186,42 +248,59 @@ export function InteractiveLayer({
   );
 
   if (finished) {
-    const checkpoints = steps.reduce(
-      (count, item) => count + (item.type === 'ask' ? 1 : item.type === 'simulate' ? item.predictions.length : 0),
-      0
-    );
+    // Parts with a checkpoint that was missed first time (they were queued again).
+    const weak = [...new Set(queue.filter((item) => item.retry).map((item) => partOfStep(parts, item.step)))]
+      .map((index) => parts[index])
+      .filter(Boolean);
     return (
-      <Card style={styles.summary}>
-        <Text style={styles.kicker}>INTERACTIVE LESSON COMPLETE</Text>
-        <Text style={styles.summaryTitle}>You worked it out — now consolidate it.</Text>
-        {checkpoints > 0 ? (
-          <Text style={styles.body}>
-            {session.firstTryCorrect} of {checkpoints} checkpoint{checkpoints === 1 ? '' : 's'} right on the first try.
-          </Text>
-        ) : null}
-        {session.missed.length > 0 ? (
-          <View style={styles.revisit}>
-            <Text style={styles.revisitTitle}>COMING BACK IN REVIEW</Text>
-            {session.missed.map((concept) => (
-              <Text key={concept} style={styles.revisitItem}>
-                • {concept}
-              </Text>
-            ))}
-          </View>
-        ) : (
-          <Text style={styles.body}>No weak spots this time.</Text>
-        )}
-        <Text style={styles.body}>Next: the reading summary — the structured version to revise from.</Text>
-        <Button label="Continue to the reading summary" trailing="→" onPress={onFinished} />
-      </Card>
+      <View style={styles.finished}>
+        <Card style={styles.summary}>
+          <Text style={styles.kicker}>{skipped.length ? 'ALMOST THERE' : 'ALL PARTS COMPLETE'}</Text>
+          <Text style={styles.summaryTitle}>{skipped.length ? `${skipped.length} part${skipped.length === 1 ? '' : 's'} still to do` : 'You worked through the whole lesson.'}</Text>
+          {session.checkpoints > 0 ? (
+            <Text style={styles.body}>
+              {session.firstTryCorrect} of {session.checkpoints} question{session.checkpoints === 1 ? '' : 's'} right on the first try.
+            </Text>
+          ) : null}
+          {skipped.map((part) => (
+            <Button key={part.from} label={`Do: ${part.title}`} trailing="→" onPress={() => openPart(part)} />
+          ))}
+          {weak.length > 0 ? (
+            <View style={styles.revisit}>
+              <Text style={styles.revisitTitle}>READ THESE SECTIONS AGAIN</Text>
+              {weak.map((part) => (
+                <Button
+                  key={part.from}
+                  label={part.title}
+                  variant="secondary"
+                  trailing="→"
+                  onPress={() => onOpenSection(part.sections[0])}
+                />
+              ))}
+            </View>
+          ) : skipped.length === 0 ? (
+            <Text style={styles.body}>No weak parts this time.</Text>
+          ) : null}
+        </Card>
+
+        {skipped.length === 0 ? round : null}
+
+        <Card style={styles.summary}>
+          {!completed && skipped.length === 0 ? (
+            <Button label="Complete lesson" variant="gold" size="lg" loading={completing} onPress={onComplete} />
+          ) : null}
+          <Button label="LAMLA mode (quick revision)" variant="secondary" onPress={onSummary} />
+          <Button label="Read section by section" variant="ghost" onPress={onFinished} />
+        </Card>
+      </View>
     );
   }
 
   const progressValue = queue.length ? position / queue.length : 0;
   const stepLabel = lookingBack
-    ? `Step ${position - back + 1} of ${queue.length} · looking back`
+    ? `Step ${peek + 1} of ${queue.length} · looking back`
     : entry?.retry ? 'One more try' : `Step ${Math.min(position + 1, queue.length)} of ${queue.length}`;
-  const previousButton = position - back > 0 ? (
+  const previousButton = earlier !== undefined ? (
     <Button label="Previous" variant="secondary" icon={<Icon name="chevronLeft" size={16} color={colors.text} strokeWidth={2.2} />} onPress={previous} />
   ) : null;
 
@@ -232,7 +311,7 @@ export function InteractiveLayer({
           <ProgressBar value={progressValue} style={styles.flex} label="Interactive lesson progress" />
           <Text style={styles.progressText}>{stepLabel}</Text>
         </View>
-        <Animated.View key={`back:${position - back}`} entering={reduceMotion ? undefined : FadeInDown.duration(220)}>
+        <Animated.View key={`back:${peek}`} entering={reduceMotion ? undefined : FadeInDown.duration(220)}>
           {pastStep.type === 'learn' ? <LearnCard step={pastStep} styles={styles} /> : null}
           {pastStep.type === 'ask' ? (
             <>
@@ -269,7 +348,7 @@ export function InteractiveLayer({
         </Animated.View>
         <View style={[styles.actions, narrow && styles.actionsNarrow]}>
           {previousButton}
-          <Button label={back === 1 ? 'Back to where I was' : 'Next'} trailing="→" onPress={next} shortcut={isWeb ? 'Enter' : undefined} />
+          <Button label="Next" trailing="→" onPress={next} shortcut={isWeb ? 'Enter' : undefined} />
         </View>
       </View>
     );
@@ -282,7 +361,33 @@ export function InteractiveLayer({
         <Text style={styles.progressText}>{stepLabel}</Text>
       </View>
 
-      {position === 0 ? <StartSimple lesson={lesson} styles={styles} /> : null}
+      {currentPart >= 0 ? (
+        <Card style={styles.partCard}>
+          <Interactive
+            onPress={() => setShowParts(!showParts)}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: showParts }}
+            accessibilityLabel={`Part ${currentPart + 1} of ${parts.length}: ${parts[currentPart].title}. Shows all parts.`}
+            style={styles.partHead}
+          >
+            <View style={styles.flex}>
+              <Text style={styles.partCount}>PART {currentPart + 1} OF {parts.length}</Text>
+              <Text style={styles.partTitle}>{parts[currentPart].title}</Text>
+            </View>
+            <Text style={styles.partToggle}>{showParts ? 'Hide' : 'All parts'}</Text>
+          </Interactive>
+          {showParts
+            ? parts.map((part, i) => (
+                <Interactive key={part.from} onPress={() => openPart(part)} accessibilityRole="button" style={[styles.partRow, i === currentPart && styles.partRowActive]}>
+                  <Text style={styles.partMark}>{partDone(part) ? '✓' : i + 1}</Text>
+                  <Text style={[styles.partName, styles.flex]}>{part.title}</Text>
+                </Interactive>
+              ))
+            : null}
+        </Card>
+      ) : null}
+
+      {position === 0 ? <StartSimple description={lesson.description} words={startTerms} styles={styles} /> : null}
 
       <Animated.View key={`${position}`} entering={reduceMotion ? undefined : FadeInDown.duration(220)}>
         {step?.type === 'learn' ? <LearnCard step={step} styles={styles} /> : null}
@@ -451,13 +556,12 @@ const VERDICT_LABEL = { yes: 'Well recalled', partial: 'Partly there', no: 'Not 
  * meanings, and what the learner will be able to do. Shown above step 1 rather than
  * as a step, so lessons already in progress keep their place.
  */
-function StartSimple({ lesson, styles }: { lesson: Lesson; styles: ReturnType<typeof createStyles> }) {
-  const words = starterTerms(lesson);
+function StartSimple({ description, words, styles }: { description: string; words: LessonTerm[]; styles: ReturnType<typeof createStyles> }) {
   return (
     <Card tone="insight" style={styles.learnCard}>
       <Text style={styles.kicker}>START SIMPLE · NO BACKGROUND NEEDED</Text>
       <Text style={styles.learnTitle}>The big idea</Text>
-      <Text style={styles.body}>{lesson.description}</Text>
+      <Text style={styles.body}>{description}</Text>
       {words.length ? (
         <>
           <Text style={styles.simpleHeading}>Words you will meet</Text>
@@ -476,36 +580,22 @@ function StartSimple({ lesson, styles }: { lesson: Lesson; styles: ReturnType<ty
   );
 }
 
-/** The lesson's key words with their plain meanings, in the order they come up (at most six). */
-function starterTerms(lesson: Lesson): LessonTerm[] {
-  const seen = new Set<string>();
-  const out: LessonTerm[] = [];
-  const add = (terms: readonly LessonTerm[] | undefined) => {
-    for (const term of terms ?? []) {
-      const key = term.term.trim().toLowerCase();
-      if (!key || seen.has(key) || out.length >= 6) continue;
-      seen.add(key);
-      out.push(term);
-    }
-  };
-  for (const step of lesson.interactive ?? []) if (step.type === 'learn') add(step.terms);
-  for (const chunk of lesson.chunks) add(chunk.terms);
-  if (!out.length) add(keyWordsFor(lesson.id)); // lessons that name none themselves (data/key-words/)
-  return out;
-}
+const escapeText = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'learn' }>; styles: ReturnType<typeof createStyles> }) {
+  const [open, setOpen] = useState(false);
   return (
     <Card style={styles.learnCard}>
       <Text style={styles.kicker}>LEARN</Text>
       <Text style={styles.learnTitle}>{step.title}</Text>
+      {step.blocks ? <LegacyBlocks blocks={step.blocks} /> : null}
       {step.body.map((paragraph, index) => (
-        <Text key={index} style={styles.body}>
-          {paragraph}
-        </Text>
+        <MarkedText key={index} text={paragraph} style={styles.body} />
       ))}
+      {step.images?.map((item) => <IllustrationFigure key={item.src} item={item} />)}
       {step.steps ? <PathwaySteps steps={step.steps} /> : null}
       {step.figures?.map((id) => <FigureExplorer key={id} figureId={id} />)}
+      {step.table ? <LessonTable head={step.table.columns.map(escapeText)} rows={step.table.rows.map((row) => ({ c: row.map(escapeText) }))} /> : null}
       {step.terms ? (
         <View style={styles.terms}>
           {step.terms.map((term) => (
@@ -520,6 +610,29 @@ function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'l
         <View style={styles.keyPoint}>
           <Text style={styles.keyPointText}>★ {step.keyPoint}</Text>
         </View>
+      ) : null}
+      {step.asked?.length ? (
+        <View style={styles.extra}>
+          <Text style={styles.modelTitle}>ASKED IN PAST PAPERS</Text>
+          {step.asked.map((point, index) => <Text key={index} style={styles.modelPoint}>• {point}</Text>)}
+        </View>
+      ) : null}
+      {step.confusions?.length ? (
+        <View style={styles.extra}>
+          <Text style={styles.modelTitle}>DON’T CONFUSE THESE</Text>
+          {step.confusions.map((item, index) => (
+            <View key={index}>
+              <Text style={styles.wrong}>✗ {item.confusion}</Text>
+              <Text style={styles.modelPoint}>✓ {item.clarification}</Text>
+            </View>
+          ))}
+        </View>
+      ) : null}
+      {step.explain?.length ? (
+        <>
+          <Button label={open ? 'Hide the full explanation' : 'Explain it fully'} variant="ghost" size="sm" onPress={() => setOpen(!open)} />
+          {open ? step.explain.map((paragraph, index) => <MarkedText key={index} text={paragraph} style={styles.body} />) : null}
+        </>
       ) : null}
     </Card>
   );
@@ -560,8 +673,20 @@ function createStyles(colors: ThemeColors) {
     // Stacked, main action on top (it is the last button in the row).
     actionsNarrow: { flexDirection: 'column-reverse', alignItems: 'stretch' },
     summary: { gap: 10 },
+    finished: { gap: 14 },
+    partCard: { marginBottom: 14, gap: 6 },
+    partHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    partCount: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.primaryText },
+    partTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
+    partToggle: { fontSize: 13, fontWeight: '700', color: colors.primaryText },
+    partRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, paddingHorizontal: 8, borderRadius: 10 },
+    partRowActive: { backgroundColor: colors.primarySubtle },
+    partMark: { width: 22, textAlign: 'center', fontSize: 13, fontWeight: '800', color: colors.textSecondary },
+    partName: { fontSize: 14, color: colors.text },
+    extra: { gap: 6, marginTop: 8 },
+    wrong: { fontSize: 14, lineHeight: 20, color: colors.error, fontWeight: '600' },
     summaryTitle: { fontSize: 21, fontWeight: '800', color: colors.text },
-    revisit: { backgroundColor: colors.primarySubtle, borderRadius: 14, padding: 14 },
+    revisit: { backgroundColor: colors.primarySubtle, borderRadius: 14, padding: 14, gap: 8 },
     revisitTitle: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.primaryText, marginBottom: 6 },
     revisitItem: { fontSize: 14, lineHeight: 21, color: colors.text },
   });

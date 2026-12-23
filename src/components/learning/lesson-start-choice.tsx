@@ -21,7 +21,7 @@ export function LessonStartChoice({
   description,
   source,
   lessonId,
-  steps,
+  parts,
   sections,
   completed,
   back,
@@ -37,7 +37,7 @@ export function LessonStartChoice({
   source?: string | null;
   /** The lesson's id, so a lesson built on past questions says so (data/past-built.ts). */
   lessonId?: string | null;
-  steps: number;
+  parts: number;
   sections: number;
   completed: boolean;
   back: Href;
@@ -63,7 +63,7 @@ export function LessonStartChoice({
         <Option
           icon="challenge"
           title="Learn by answering"
-          detail={`${steps} steps: short explanations with questions as you go.${completed ? '' : ' Best the first time.'}`}
+          detail={`${parts} short part${parts === 1 ? '' : 's'}: the facts with questions as you go.${completed ? '' : ' Best the first time.'}`}
           onPress={onLearn}
         />
         <Option
@@ -74,8 +74,8 @@ export function LessonStartChoice({
         />
         <Option
           icon="xp"
-          title="Lesson summary"
-          detail="Review the high-yield ideas and key points from the whole lesson at a glance."
+          title="LAMLA mode"
+          detail="Last-minute revision: hide the answers and test yourself, most-examined first."
           onPress={onSummary}
         />
         {onTutor ? (
