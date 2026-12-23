@@ -9,7 +9,7 @@ import { ALERTS_ON_GRATE_APEX_8, sendBellNote } from '@/data/alerts-home';
 import { auth, db } from '@/lib/firebase';
 import { API_BASE } from '@/lib/live-site';
 
-export type AdminAction = 'admin-moderate' | 'admin-health';
+export type AdminAction = 'admin-moderate' | 'admin-health' | 'stats-hard';
 
 /** A call to the admin part of /api/battle with the learner's main sign-in. */
 export async function serverAdmin<T = Record<string, unknown>>(action: AdminAction, body: Record<string, unknown> = {}): Promise<T> {
@@ -37,6 +37,12 @@ export const removeCommentAsAdmin = (postId: string, commentId: string) => serve
 export type ProjectHealth = { id: string; name: string; job: string; configured: boolean; ok: boolean; ms?: number; quota?: boolean; error?: string };
 export type HealthReport = { build: { commit: string | null; environment: string | null }; switches: { chats: boolean; feed: boolean; notifications: boolean }; projects: ProjectHealth[] };
 export const loadHealth = () => serverAdmin<HealthReport>('admin-health');
+
+export type HardQuestions = {
+  configured: boolean;
+  courses: { course: string; answered: number; kept: number; checked: number; hard: { id: string; right: number; total: number }[] }[];
+};
+export const loadHardQuestions = (courses: string[]) => serverAdmin<HardQuestions>('stats-hard', { courses });
 
 // ─── Reports from learners (supportTickets) ──────────────────────────────────
 export type Ticket = {

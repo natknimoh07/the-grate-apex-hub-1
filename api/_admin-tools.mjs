@@ -9,6 +9,7 @@
 //                   (chats, feed, notifications) this server has on
 //
 // Only the server does this, so no rules need changing: the service account is not affected by them.
+import { statsReport } from './_question-stats.mjs';
 import { serviceAccount } from './_admin.mjs';
 import { isQuotaError, restAdmin } from './_admin-rest.mjs';
 import { alertsHomeAccount, alertsHomeIsEight } from './_alerts-home.mjs';
@@ -16,7 +17,7 @@ import { chatHomeAccount, chatHomeIsSix } from './_chat-home.mjs';
 import { feedHomeAccount, feedHomeIsSeven } from './_feed-home.mjs';
 import { presenceServiceAccount } from './_presence-project.mjs';
 
-export const ADMIN_ACTIONS = new Set(['admin-moderate', 'admin-health']);
+export const ADMIN_ACTIONS = new Set(['admin-moderate', 'admin-health', 'stats-hard']);
 
 export class AdminToolsError extends Error {
   constructor(status, message) {
@@ -133,13 +134,14 @@ export async function health({ projects = HEALTH_PROJECTS, open, env = process.e
 }
 
 /** The server side of the two actions: `{ status, body }` for api/battle.mjs. */
-export async function handleAdminAction({ action, mainAdmin, uid, body, feedAdmin, open, copyDb = null }) {
+export async function handleAdminAction({ action, mainAdmin, uid, body, feedAdmin, open, copyDb = null, statsAdmin }) {
   try {
     await requireAdmin(mainAdmin.db, uid, { copyDb });
     if (action === 'admin-moderate') {
       const feed = feedAdmin === undefined ? (feedHomeIsSeven() && feedHomeAccount() ? restAdmin(feedHomeAccount()) : null) : feedAdmin;
       return { status: 200, body: await moderate({ mainAdmin, feedAdmin: feed, uid, body }) };
     }
+    if (action === 'stats-hard') return { status: 200, body: await statsReport({ statsAdmin, courses: Array.isArray(body.courses) ? body.courses.map(String) : [] }) };
     if (action === 'admin-health') return { status: 200, body: await health({ open }) };
     return { status: 400, body: { error: 'Unknown action.' } };
   } catch (error) {

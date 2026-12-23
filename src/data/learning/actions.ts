@@ -35,6 +35,7 @@ import { awardXp, completeLesson, getProgressSnapshot, hasAward, type XpSourceTy
 import { awardApexCoins } from '@/data/apex-coins';
 import { consumePowerup, grantPowerup, returnPowerup } from '@/data/learning/powerups';
 import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
+import { noteForStats } from '@/data/question-stats';
 import { getQuestionHistory, type QuestionAttempt, recordQuestionAttempts } from '@/data/question-history';
 import { type AttemptKind, type CustomQuizSettings, type QuizAttempt, recordQuizAttempt, syncQuizAttemptToCloud } from '@/data/quiz-history';
 import type { RecallPrompt } from '@/data/lesson-types';
@@ -65,6 +66,14 @@ export function attemptFor(
   };
 }
 
+/** Records answers and notes them for the anonymous question totals (data/question-stats.ts). */
+function recordAndCount(attempts: Parameters<typeof recordQuestionAttempts>[0]) {
+  const before = getQuestionHistory();
+  const done = recordQuestionAttempts(attempts);
+  void noteForStats(attempts, before);
+  return done;
+}
+
 /** The wrong option picked in a multiple-choice question (for confused pairs). */
 function chosenOption(question: Question, answer: Answer | undefined): string | undefined {
   if (question.type !== 'choice' || typeof answer !== 'number') return undefined;
@@ -80,7 +89,7 @@ export async function recordAnswer(
   confidence?: Confidence
 ) {
   const correct = isAnswerCorrect(question, answer);
-  await recordQuestionAttempts([attemptFor(question, correct, mode, sessionId, Date.now(), { answer, confidence })]);
+  await recordAndCount([attemptFor(question, correct, mode, sessionId, Date.now(), { answer, confidence })]);
   touchClock();
   return correct;
 }
@@ -238,7 +247,7 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
   const pending = questions.filter(
     (question) => !submission.recordedIds.has(question.id) && isAnswerComplete(question, answers[question.id])
   );
-  await recordQuestionAttempts(
+  await recordAndCount(
     pending.map((question) =>
       attemptFor(question, isAnswerCorrect(question, answers[question.id]), submission.mode, sessionId, at, {
         answer: answers[question.id],
