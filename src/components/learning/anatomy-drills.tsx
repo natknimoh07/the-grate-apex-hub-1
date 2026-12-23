@@ -1,9 +1,9 @@
 // Anatomy drills (2026-10-28): learning where things are without reading
-// lists. "Stack the layers" and "What gets hit?" run in the quiz engine
-// (/learn/quiz?exam=drill…); "Why is it there?" are flip cards here, each
+// lists. "Stack the layers", "What gets hit?" and "Find it" run in the quiz engine
+// (/learn/quiz?exam=drill…) with 3D models and lecture diagrams (drill-stage.tsx); "Why is it there?" are flip cards here, each
 // with "Ask AI more". Content: src/data/anatomy-drills/.
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AiQuestionButton } from '@/components/learning/ai-study';
@@ -15,12 +15,15 @@ import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { lessonToText } from '@/data/ai-study';
 import { ANATOMY_DRILLS_COVER } from '@/data/course-covers';
-import type { TopicDrills, WhyCard } from '@/data/anatomy-drills';
+import { drillQuestions, type TopicDrills, type WhyCard } from '@/data/anatomy-drills';
 import { findLesson } from '@/data/curriculum';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 
-/** The three ways in, for one topic (drills page and topic page). */
+// The picture behind a reason (3D model or lecture diagram): only downloaded when a card is turned over.
+const WhyPicture = lazy(() => import('@/components/learning/drill-stage').then((module) => ({ default: module.WhyPicture })));
+
+/** The four ways in, for one topic (drills page and topic page). */
 export function DrillLaunchers({ drills, compact, hideWhy }: { drills: TopicDrills; compact?: boolean; hideWhy?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const items: { icon: IconName; title: string; detail: string; count: number; onPress: () => void }[] = [
@@ -37,6 +40,13 @@ export function DrillLaunchers({ drills, compact, hideWhy }: { drills: TopicDril
       detail: 'An injury, a needle, a blockage: work out what it reaches or what follows.',
       count: drills.cases.length,
       onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'cases' })),
+    },
+    {
+      icon: 'search',
+      title: 'Find it',
+      detail: 'A name is given: tap the part on a 3D model or a lecture diagram, as in a practical exam.',
+      count: drillQuestions(drills.topicId, 'find').length,
+      onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'find' })),
     },
     {
       icon: 'info',
@@ -78,7 +88,7 @@ function LaunchRow({ icon, title, detail, count, onPress, compact }: { icon: Ico
 }
 
 /** "Why is it there?": one card at a time — think of the reason, then reveal it. */
-export function WhyCards({ cards }: { cards: readonly WhyCard[] }) {
+export function WhyCards({ cards, topicId }: { cards: readonly WhyCard[]; topicId: string }) {
   const styles = useThemedStyles(createStyles);
   const [index, setIndex] = useState(0);
   const [shown, setShown] = useState(false);
@@ -115,6 +125,9 @@ export function WhyCards({ cards }: { cards: readonly WhyCard[] }) {
           <View style={styles.answer}>
             <Text style={styles.answerText}>{card.answer}</Text>
           </View>
+          <Suspense fallback={null}>
+            <WhyPicture key={card.id} topicId={topicId} id={card.id} />
+          </Suspense>
           <View style={styles.row}>
             <Button label="I knew it" size="sm" onPress={() => rate(true)} />
             <Button label="Not yet" size="sm" variant="secondary" onPress={() => rate(false)} />

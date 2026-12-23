@@ -66,6 +66,9 @@ export type ChoiceQuestion = QuestionBase & {
   answer: number; // index of the correct option
   // Keep the authored option order (True/False, ordered scales).
   fixedOrder?: boolean;
+  // Anatomy drills, "Find it": answered by tapping the picture, so the options (what each tappable part
+  // is) are not listed until it is answered. `refs` are the parts, in the order of `options`.
+  find?: { scene: string; refs: readonly string[] } | { figure: string; refs: readonly string[] };
 };
 
 export type MultiQuestion = QuestionBase & {

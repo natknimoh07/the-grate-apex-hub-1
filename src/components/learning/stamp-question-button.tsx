@@ -19,7 +19,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 export const stampIdOf = (questionId: string) => questionId.replace(/:(tf|type)$/, '');
 
 /** Only questions a friend can answer: multiple choice, and its bank question must be one too. */
-export const canStampQuestion = (question: Question) => question.type === 'choice' && question.options.length >= 2;
+export const canStampQuestion = (question: Question) => question.type === 'choice' && !question.find && question.options.length >= 2;
 
 export function StampQuestionButton({ question }: { question: Question }) {
   const styles = useThemedStyles(createStyles);

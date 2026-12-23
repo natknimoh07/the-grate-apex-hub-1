@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-23-drills-3d",
+      "date": "2026-12-23",
+      "title": "Anatomy drills you can see and tap",
+      "points": [
+        "What gets hit? and Stack the layers now show 3D models and lecture diagrams you can tap.",
+        "New drill, Find it: a name is given and you tap the part, as in a practical exam.",
+        "They work on phones; a drill with small parts tells you it is easier on a computer."
+      ]
+    },
+    {
       "id": "2026-12-23-simulations-that-teach",
       "date": "2026-12-23",
       "title": "Physiology simulations improved",

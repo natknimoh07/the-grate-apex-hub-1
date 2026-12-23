@@ -202,6 +202,8 @@ function buildPlan(input: {
       subtitle:
         exam.drill === 'layers'
           ? `Put the structures in order — front to back, outside in, or along a route — as your lecture lists them. ${size} of ${pool.length} from ${topic.title}.`
+          : exam.drill === 'find'
+          ? `Tap the named part on a 3D model or a lecture diagram, as in a practical exam. ${size} of ${pool.length} from ${topic.title}.`
           : `Short cases: an injury, a needle, a blockage. Work out what is hit or what follows, from where things lie. ${size} of ${pool.length} from ${topic.title}.`,
       request: { scope: { kind: 'questions', questionIds: pool.map((question) => question.id) }, strategy: 'random', size },
       backHref: routes.anatomyDrills(exam.topic),

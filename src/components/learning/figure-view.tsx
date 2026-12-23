@@ -552,6 +552,39 @@ export function QuestionFigure({ figure: ref, revealed, onReady }: { figure: { i
   );
 }
 
+export type BoardPin = { spot: string; text: string; tone: 'idle' | 'selected' | 'done' | 'wrong'; onPress?: () => void; label: string };
+
+/**
+ * A lecture diagram for an Anatomy drill (components/learning/drill-stage.tsx): every printed label is
+ * covered except the ones listed, and only the drill's own parts have pins.
+ */
+export function FigureBoard({ figure, pins, uncovered }: { figure: LessonFigure; pins: readonly BoardPin[]; uncovered: readonly string[] }) {
+  const styles = useThemedStyles(createStyles);
+  const questionHeight = useWindowDimensions().width >= 900 ? 420 : 340;
+  return (
+    <View style={styles.questionFigure}>
+      <Canvas figure={figure} maxHeight={questionHeight} label={`${figure.title} — ${kindOf(figure).toLowerCase()}, labels covered`}>
+        <Masks figure={figure} />
+        {figure.spots.filter((spot) => !uncovered.includes(spot.id)).map((spot) => <Covers key={spot.id} spot={spot} />)}
+        {pins.map((pin) => {
+          const spot = figure.spots.find((item) => item.id === pin.spot);
+          return spot ? <Pin key={pin.spot} spot={spot} number={pin.text} tone={pin.tone} onPress={pin.onPress} label={pin.label} /> : null;
+        })}
+      </Canvas>
+      <FigureCredit figure={figure} />
+    </View>
+  );
+}
+
+/** The gap in pixels between a diagram's two closest pins when it is drawn `width` wide. */
+export function closestPins(figure: LessonFigure, spots: readonly string[], width: number): number {
+  const at = figure.spots.filter((spot) => spots.includes(spot.id));
+  const height = (width * figure.height) / figure.width;
+  let least = Infinity;
+  at.forEach((a, i) => at.slice(i + 1).forEach((b) => { least = Math.min(least, Math.hypot((a.x - b.x) * width, (a.y - b.y) * height)); }));
+  return least;
+}
+
 const PIN = 21;
 
 function createStyles(colors: ThemeColors) {

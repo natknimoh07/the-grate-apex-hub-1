@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import { Text } from '@/components/ui/text';
 
 import { QuestionCard } from '@/components/question-card';
+import { isDrillQuestionId } from '@/data/anatomy-drills';
 import { OwnerPdfExport } from '@/components/learning/owner-pdf-export';
 import { QuestionNote } from '@/components/learning/question-note';
 import { ConfidenceToggle, confidenceNote } from '@/components/learning/confidence-toggle';
@@ -310,8 +311,9 @@ export function QuestionSession({
         return next;
       });
     }
-    // A lucky guess waits like a wrong answer, so its note can be read.
-    if (correct && confidence[question.id] !== 'guess') {
+    // A lucky guess waits like a wrong answer, so its note can be read; a drill waits so its picture
+    // (the part lighting up, the layers coming off) can be watched.
+    if (correct && confidence[question.id] !== 'guess' && !isDrillQuestionId(question.id)) {
       clearTimer();
       advanceTimer.current = setTimeout(() => go(index + 1), AUTO_ADVANCE_CORRECT_MS);
     }

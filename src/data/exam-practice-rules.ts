@@ -18,8 +18,8 @@ export type ExamSettings =
   | { kind: 'sprint' }
   /** Confused pairs: the answers the learner mixes up, asked side by side. */
   | { kind: 'pairs' }
-  /** Anatomy drills (2026-10-28): "Stack the layers" or "What gets hit?" for one topic. */
-  | { kind: 'drill'; topic: string; drill: 'layers' | 'cases' };
+  /** Anatomy drills (2026-10-28): "Stack the layers", "What gets hit?" or "Find it" (2026-12-23) for one topic. */
+  | { kind: 'drill'; topic: string; drill: 'layers' | 'cases' | 'find' };
 
 export const MOCK_SIZES = [20, 40, 60, 100] as const;
 export const MOCK_MINUTES = [15, 30, 45, 60, 90, 120] as const;
@@ -42,7 +42,7 @@ export function parseExam(get: (name: string) => string | undefined): ExamSettin
   if (kind === 'drill') {
     const topic = get('topic') ?? '';
     const drill = get('drill');
-    if (!/^[a-z0-9-]+$/.test(topic) || (drill !== 'layers' && drill !== 'cases')) return null;
+    if (!/^[a-z0-9-]+$/.test(topic) || (drill !== 'layers' && drill !== 'cases' && drill !== 'find')) return null;
     return { kind: 'drill', topic, drill };
   }
   if (kind === 'mock') {
@@ -99,7 +99,7 @@ export function examTitle(exam: ExamSettings, courseName?: string): string {
     case 'pairs':
       return 'Confused pairs';
     case 'drill':
-      return `${exam.drill === 'layers' ? 'Stack the layers' : 'What gets hit?'}${courseName ? ` · ${courseName}` : ''}`;
+      return `${exam.drill === 'layers' ? 'Stack the layers' : exam.drill === 'find' ? 'Find it' : 'What gets hit?'}${courseName ? ` · ${courseName}` : ''}`;
   }
 }
 

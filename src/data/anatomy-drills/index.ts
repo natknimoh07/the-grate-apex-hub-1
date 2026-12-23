@@ -6,17 +6,24 @@
 // engine, results, retakes and spaced repetition find them by id. Each is tied
 // to the lesson concept its words match best, so answers feed that concept's
 // memory. Why cards are flip cards (components/learning/anatomy-drills.tsx).
-import { findLesson, getTopic, isTrackableConcept, registerExtraQuestions } from '@/data/curriculum';
+//
+// "Find it" (2026-12-23) asks the learner to tap a named part: on a lecture diagram (the parts of the
+// topic's own "what is the marked part?" questions) or on a 3D model (finds.ts, generated). The pictures
+// themselves are in visuals/ and scenes.ts, shown by components/learning/drill-stage.tsx.
+import { findLesson, getTopic, getTopicQuestions, isTrackableConcept, registerExtraQuestions } from '@/data/curriculum';
+import { getFigure } from '@/data/figures';
 import type { Lesson } from '@/data/lesson-types';
 import type { ChoiceQuestion, OrderQuestion, Question } from '@/data/questions';
 
 import { drills as cardiovascular } from './cardiovascular-system-gross';
 import { drills as gastrointestinal } from './gastrointestinal-system-gross';
+import { MODEL_FINDS } from './finds';
 import { drills as headAndNeck } from './head-and-neck';
 import { drills as neuroanatomy } from './neuroanatomy';
 import { drills as generalAnatomy } from './general-anatomy';
 import { drills as organology } from './organology';
 import { drills as respiratory } from './respiratory-system-gross';
+import { DRILL_SCENES } from './scenes';
 import type { HitCase, LayerDrill, TopicDrills, WhyCard } from './types';
 import { drills as upperLimb } from './upper-limb';
 import { drills as urinary } from './urinary-system-gross';
@@ -29,7 +36,7 @@ export const allDrills: readonly TopicDrills[] = [organology, generalAnatomy, ca
 export const drillsFor = (topicId: string | undefined | null): TopicDrills | undefined =>
   allDrills.find((item) => item.topicId === topicId);
 
-export type DrillKind = 'layers' | 'cases';
+export type DrillKind = 'layers' | 'cases' | 'find';
 /** Questions per drill run. */
 export const DRILL_SIZE = 8;
 export const drillQuestionId = (topicId: string, kind: DrillKind, id: string) => `drill:${topicId}:${kind}:${id}`;
@@ -62,7 +69,7 @@ export function conceptFor(lesson: Lesson, text: string) {
   return best;
 }
 
-function base(topicId: string, kind: DrillKind, item: LayerDrill | HitCase, text: string) {
+function base(topicId: string, kind: DrillKind, item: { id: string; lessonId: string; conceptId?: string }, text: string) {
   const lesson = findLesson(item.lessonId)?.lesson;
   const topic = getTopic(topicId);
   const concept = lesson ? (lesson.concepts.find((concept) => concept.id === item.conceptId) ?? conceptFor(lesson, text)) : undefined;
@@ -105,17 +112,78 @@ export function caseQuestion(topicId: string, item: HitCase): ChoiceQuestion {
   };
 }
 
-let built: { all: Question[]; byTopic: Map<string, { layers: Question[]; cases: Question[] }> } | null = null;
+// Two pins closer than this (a share of the picture's width) cannot be told apart by a finger.
+const PIN_GAP = 0.05;
+/** At most this many parts are asked from one diagram, so the 3D models are not drowned out. */
+const FINDS_PER_FIGURE = 4;
+
+/** "Find it" on the topic's lecture diagrams: its marked-part questions turned round (tap the named part). */
+function figureFinds(topicId: string): ChoiceQuestion[] {
+  const out: ChoiceQuestion[] = [];
+  const perFigure = new Map<string, number>();
+  const seen = new Set<string>();
+  for (const question of getTopicQuestions(topicId)) {
+    if (question.type !== 'choice' || !question.figure?.spot) continue;
+    const figure = getFigure(question.figure.id);
+    const made = perFigure.get(question.figure.id) ?? 0;
+    if (!figure || made >= FINDS_PER_FIGURE || seen.has(`${figure.id}:${question.figure.spot}`)) continue;
+    const spots = question.options.map((label) => figure.spots.filter((spot) => spot.label === label));
+    if (spots.length !== 4 || spots.some((list) => list.length !== 1)) continue; // a label used twice has two right pins
+    const pins = spots.map((list) => list[0]);
+    if (pins[question.answer].id !== question.figure.spot) continue;
+    const shape = figure.height / figure.width;
+    if (pins.some((a, i) => pins.some((b, j) => j > i && Math.hypot(a.x - b.x, (a.y - b.y) * shape) < PIN_GAP))) continue;
+    seen.add(`${figure.id}:${question.figure.spot}`);
+    perFigure.set(figure.id, made + 1);
+    const { figure: _picture, takeaway: _takeaway, ...rest } = question;
+    const name = question.options[question.answer];
+    out.push({
+      ...rest,
+      id: drillQuestionId(topicId, 'find', `${figure.id.slice(figure.id.indexOf(':') + 1)}:${question.figure.spot}`),
+      topicId,
+      usage: 'quiz',
+      reviewEligible: false,
+      prompt: `Find it: ${name}`,
+      objective: undefined,
+      label: 'Find it',
+      find: { figure: figure.id, refs: pins.map((pin) => pin.id) },
+    });
+  }
+  return out;
+}
+
+/** "Find it" on the 3D models. */
+function modelFinds(topicId: string): ChoiceQuestion[] {
+  return (MODEL_FINDS[topicId] ?? []).map(([scene, refs, lessonId, line]) => {
+    const names = refs.map((ref) => DRILL_SCENES[scene].parts[ref]);
+    return {
+      ...base(topicId, 'find', { id: `${scene}:${refs[0]}`, lessonId }, `${names[0]} ${line}`),
+      type: 'choice',
+      prompt: `Find it: ${names[0]}`,
+      options: names,
+      answer: 0,
+      explanation: line || `This is where it lies: ${names[0]}.`,
+      reviewEligible: false,
+      skill: 'terminology',
+      label: 'Find it',
+      find: { scene, refs },
+    };
+  });
+}
+
+type Built = Record<DrillKind, Question[]>;
+let built: { all: Question[]; byTopic: Map<string, Built> } | null = null;
 
 function build() {
   if (built) return built;
-  const byTopic = new Map<string, { layers: Question[]; cases: Question[] }>();
+  const byTopic = new Map<string, Built>();
   const all: Question[] = [];
   for (const topic of allDrills) {
     const layers = topic.layers.map((item) => layerQuestion(topic.topicId, item));
     const cases = topic.cases.map((item) => caseQuestion(topic.topicId, item));
-    byTopic.set(topic.topicId, { layers, cases });
-    all.push(...layers, ...cases);
+    const find = [...modelFinds(topic.topicId), ...figureFinds(topic.topicId)];
+    byTopic.set(topic.topicId, { layers, cases, find });
+    all.push(...layers, ...cases, ...find);
   }
   registerExtraQuestions(all);
   built = { all, byTopic };

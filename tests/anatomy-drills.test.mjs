@@ -5,12 +5,15 @@
 // - layers have distinct items; cases have three distinct wrong answers
 // - every drill question is tied to a concept of its lesson
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 const { allDrills, drillQuestions, ensureDrillQuestions } = await import('@/data/anatomy-drills');
 const { builtTopics } = await import('@/data/topics');
 const { getQuestion, getConceptEntry, conceptKey } = await import('@/data/curriculum');
 const { lessonToText } = await import('@/data/ai-study');
+const { DRILL_SCENES } = await import('@/data/anatomy-drills/scenes');
+const { getFigure } = await import('@/data/figures');
 const { examQuery, parseExam } = await import('@/data/exam-practice-rules');
 
 const STOP = new Set(
@@ -82,9 +85,9 @@ describe('anatomy drills', () => {
   it('become quiz questions tied to a concept of their lesson', () => {
     ensureDrillQuestions();
     for (const drills of allDrills) {
-      for (const kind of ['layers', 'cases']) {
+      for (const kind of ['layers', 'cases', 'find']) {
         const questions = drillQuestions(drills.topicId, kind);
-        assert.equal(questions.length, drills[kind].length);
+        if (kind !== 'find') assert.equal(questions.length, drills[kind].length);
         for (const question of questions) {
           assert.equal(getQuestion(question.id), question, `${question.id}: not registered`);
           const entry = getConceptEntry(conceptKey(drills.topicId, question.conceptId));
@@ -95,9 +98,41 @@ describe('anatomy drills', () => {
     }
   });
 
+  it('have a "Find it" for every topic, answered on a real picture', () => {
+    const problems = [];
+    for (const drills of allDrills) {
+      const questions = drillQuestions(drills.topicId, 'find');
+      assert.ok(questions.length >= 8, `${drills.topicId}: only ${questions.length} to find`);
+      const text = norm(builtTopics.find(({ topic }) => topic.id === drills.topicId).topic.lessons.map(lessonToText).join(' '));
+      for (const question of questions) {
+        assert.equal(getQuestion(question.id), question);
+        if (new Set(question.options).size !== 4 || question.find.refs.length !== 4) problems.push(`${question.id}: options`);
+        // The name asked for must not be readable on the card before it is answered.
+        if (question.figure || question.image) problems.push(`${question.id}: its picture would give it away`);
+        if ('figure' in question.find) {
+          const figure = getFigure(question.find.figure);
+          if (!question.find.refs.every((ref, i) => figure.spots.find((spot) => spot.id === ref)?.label === question.options[i])) problems.push(`${question.id}: pins`);
+        } else {
+          const scene = DRILL_SCENES[question.find.scene];
+          if (!question.find.refs.every((ref, i) => scene.parts[ref] === question.options[i])) problems.push(`${question.id}: parts`);
+          const missing = keyWords(question.options[0].replace(/\(.*?\)/g, '')).filter((word) => !text.includes(word));
+          if (missing.length) problems.push(`${question.id}: its lessons never say ${missing.join(', ')}`);
+        }
+      }
+    }
+    assert.deepEqual(problems, []);
+  });
+
+  it('"Find it" is never sent to a friend, who would only see the names', () => {
+    for (const file of ['src/data/stumps.ts', 'src/components/learning/stamp-question-button.tsx']) assert.match(readFileSync(file, 'utf8'), /!question\.find/, file);
+    assert.match(readFileSync('src/components/question-card.tsx', 'utf8'), /question\.find \? null : <ShareQuestionButton/);
+  });
+
   it('survive the quiz link', () => {
-    const exam = { kind: 'drill', topic: 'upper-limb', drill: 'cases' };
-    assert.deepEqual(parseExam((name) => examQuery(exam)[name]?.toString()), exam);
+    for (const drill of ['layers', 'cases', 'find']) {
+      const exam = { kind: 'drill', topic: 'upper-limb', drill };
+      assert.deepEqual(parseExam((name) => examQuery(exam)[name]?.toString()), exam);
+    }
     assert.equal(parseExam((name) => ({ exam: 'drill', topic: '../x', drill: 'cases' })[name]), null);
     assert.equal(parseExam((name) => ({ exam: 'drill', topic: 'upper-limb', drill: 'draw' })[name]), null);
   });

@@ -1,7 +1,7 @@
 import { MemoryHookBox } from '@/components/learning/memory-hook';
 import { ShareQuestionButton } from '@/components/learning/share-outside';
 import { conceptKey } from '@/data/curriculum';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text, TextInput } from '@/components/ui/text';
 import Animated, {
@@ -45,6 +45,9 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 // when it will come back. Used by lesson checkpoints, the Lesson Quiz,
 // Review and the Apex Challenge (compact).
 
+// The 3D model or labelled diagram of an Anatomy drill: only downloaded when a drill is opened.
+const DrillStage = lazy(() => import('@/components/learning/drill-stage'));
+
 type QuestionCardProps = {
   question: Question;
   /** Shows a star in the corner; `onStar` toggles it. */
@@ -76,6 +79,7 @@ function choiceOrder(question: Extract<Question, { type: 'choice' | 'multi' }>, 
 }
 
 function typeLabel(question: Question) {
+  if (question.type === 'choice' && question.find) return 'Tap the picture';
   if (question.type === 'choice' && question.fixedOrder && question.options.length === 2) return 'True or false';
   switch (question.type) {
     case 'choice':
@@ -204,6 +208,12 @@ export function QuestionCard({
       {question.figure ? <QuestionFigure figure={question.figure} revealed={revealed} onReady={onPictureReady} /> : null}
       {question.image ? <QuestionImage src={question.image} label={question.prompt} credit={question.imageCredit} onReady={onPictureReady} /> : null}
 
+      {question.id.startsWith('drill:') && (question.type === 'choice' || question.type === 'order') ? (
+        <Suspense fallback={null}>
+          <DrillStage question={question} value={value} onChange={onChange} revealed={revealed} />
+        </Suspense>
+      ) : null}
+
       {showMeta && !compact ? (
         <View style={styles.meta}>
           <Pill label={typeLabel(question)} />
@@ -215,7 +225,7 @@ export function QuestionCard({
         </View>
       ) : null}
 
-      {(question.type === 'choice' || question.type === 'multi') && (
+      {((question.type === 'choice' && !question.find) || question.type === 'multi') && (
         <OptionsInput
           question={question}
           value={value}
@@ -320,7 +330,8 @@ export function QuestionCard({
             <MemoryHookBox key={`hook:${question.id}`} conceptKey={conceptKey(question.topicId, question.conceptId)} concept={question.concept} />
           ) : null}
           {stampable && canStampQuestion(question) ? <StampQuestionButton key={`stamp:${question.id}`} question={question} /> : null}
-          <ShareQuestionButton key={`share:${question.id}`} question={question} />
+          {/* "Find it" is answered on its picture: a friend would only see the names. */}
+          {question.type === 'choice' && question.find ? null : <ShareQuestionButton key={`share:${question.id}`} question={question} />}
           <AiExplain key={question.id} item={{ ...explainItem(question, value), ...(correct ? { picked: null } : {}) }} getLesson={() => aiLessonForQuestion(question)} />
           <QuestionReportLink key={`report:${question.id}`} question={question} place={courseNameForQuestion(question) ?? 'Quiz'} />
         </View>
