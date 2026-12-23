@@ -69,6 +69,8 @@ function each(where: readonly [string, string], ...tissues: string[]) {
 const taughtIn = (tissue: string) => TAUGHT_IN[tissue] ?? TAUGHT_IN[setOfTissue(tissue).id];
 
 const lower = (text: string) => text[0].toLowerCase() + text.slice(1);
+/** The same inside a sentence: "simple cuboidal epithelium: …". */
+const inSentence = (tissue: string) => (tissue === 'leydig' ? describeTissue(tissue) : lower(describeTissue(tissue)));
 /** "Simple cuboidal epithelium: one row of …". */
 export const describeTissue = (tissue: string) => `${TISSUES[tissue].name}: ${TISSUES[tissue].shows}.`;
 
@@ -132,7 +134,7 @@ function sameQuestion(a: Micrograph, b: Micrograph): ChoiceQuestion {
     fixedOrder: true,
     explanation: same
       ? `Both are the same. ${describeTissue(first.tissue)} Two slides rarely look alike, so go by these signs and not by the colours.`
-      : `They are different. The first is ${describeTissue(first.tissue)} The second is ${describeTissue(second.tissue)}`,
+      : `They are different. The first is ${inSentence(first.tissue)} The second is ${inSentence(second.tissue)}`,
     skill: 'application',
     label: 'Same or not?',
     micro: { drill: 'same', pics: [first.id, second.id] },
@@ -150,7 +152,7 @@ function tapQuestions(picture: Micrograph): ChoiceQuestion[] {
     options: [...marks.map((other) => PARTS[other.part].name), ANOTHER_PART],
     answer: index,
     fixedOrder: true,
-    explanation: `${PARTS[mark.part].tell} The picture is ${describeTissue(picture.tissue)}`,
+    explanation: `${PARTS[mark.part].tell} The picture is ${inSentence(picture.tissue)}`,
     skill: 'recall',
     label: 'Tap it',
     micro: { drill: 'tap', pics: [picture.id], part: mark.part },
