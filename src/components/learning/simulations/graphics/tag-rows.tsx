@@ -1,10 +1,17 @@
+import { useContext } from 'react';
+
+import { CompactPicture } from '../organ-stage';
 import { Tag } from './kit';
 import { Canvas } from './shared';
 
 export type TagItem = { text: string; tone?: 'primary' | 'error' | 'success' | 'warning' };
 
 // Name tags laid out in centred rows under a 3D organ: the values the picture shows, in words.
-export function TagRows({ items, width = 400, size = 10, label }: { items: TagItem[]; width?: number; size?: number; label: string }) {
+export function TagRows({ items, width: full = 400, size: wanted = 10, label }: { items: TagItem[]; width?: number; size?: number; label: string }) {
+  // On phones: fewer tags in a row, in larger letters.
+  const compact = useContext(CompactPicture);
+  const width = compact ? Math.min(full, 330) : full;
+  const size = compact ? Math.max(wanted, 11) : wanted;
   const gap = 8;
   const rowH = size + 16;
   const w = (t: string) => t.length * size * 0.56 + 12;

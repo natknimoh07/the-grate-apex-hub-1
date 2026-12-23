@@ -77,5 +77,5 @@ export const phototransduction: SimDefinition<PhotoState> = {
     },
   ],
   modelNote:
-    'Simplified teaching model. The dark current, the cascade from rhodopsin to cGMP, the −30 and −90 mV potentials, glutamate release, rods versus cones and vitamin A are from the lecture (Visual System, slides 43–61, 83). The light scale and sensitivities are illustrative.',
+    'Simplified teaching model. The dark current, the cascade from rhodopsin to cGMP, the −30 and −90 mV potentials, glutamate release, rods versus cones and vitamin A are from the lecture (Visual System, slides 43–61, 83). Many textbooks give about −40 mV in the dark and −70 mV in the light. The light scale and sensitivities are illustrative.',
 };

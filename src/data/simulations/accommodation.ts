@@ -47,7 +47,7 @@ export const accommodation: SimDefinition<AccommodationState> = {
   id: 'accommodation',
   name: 'Focusing the eye',
   controls: [
-    { kind: 'slider', key: 'distance', label: 'Object distance', unit: 'cm', min: 10, max: 600, step: 10 },
+    { kind: 'slider', key: 'distance', label: 'Object distance', unit: 'cm', min: 10, max: 600, step: 5 },
     { kind: 'choice', key: 'eye', label: 'Eye', options: EYES.map((label, value) => ({ value, label })) },
     { kind: 'choice', key: 'glasses', label: 'Glasses', options: GLASSES.map((label, value) => ({ value, label })) },
     { kind: 'slider', key: 'age', label: 'Age', unit: 'years', min: 10, max: 70, step: 5 },
@@ -64,9 +64,9 @@ export const accommodation: SimDefinition<AccommodationState> = {
   model,
   scenarios: [
     { id: 'far', label: 'Looking far', values: START, caption: 'Ciliary muscle relaxed, zonules tight, lens thin.' },
-    { id: 'near', label: 'Reading at 25 cm', values: { ...START, distance: 30 }, caption: 'The lens rounds up to add power.' },
+    { id: 'near', label: 'Reading at 25 cm', values: { ...START, distance: 25 }, caption: 'The lens rounds up to add power.' },
     { id: 'myopia', label: 'Myopia', values: { ...START, eye: 1 }, caption: 'Distant objects focus in front of the retina.' },
-    { id: 'presbyopia', label: 'Presbyopia', values: { ...START, distance: 30, age: 60 }, caption: 'Too little accommodation left for reading.' },
+    { id: 'presbyopia', label: 'Presbyopia', values: { ...START, distance: 25, age: 60 }, caption: 'Too little accommodation left for reading.' },
   ],
   challenges: [
     {

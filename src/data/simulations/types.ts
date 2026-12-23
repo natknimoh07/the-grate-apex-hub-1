@@ -105,6 +105,14 @@ export function formatReadout(readout: SimReadout, all: Record<string, number>):
   return readout.unit ? `${fixed} ${readout.unit}` : fixed;
 }
 
+/** "0.5 → 4.1 mL/min": what a readout went from and to, its unit said once. */
+export function formatChange(readout: SimReadout, before: Record<string, number>, after: Record<string, number>): string {
+  const from = formatReadout(readout, before);
+  const to = formatReadout(readout, after);
+  const unit = readout.text || !readout.unit ? '' : ` ${readout.unit}`;
+  return `${unit && from.endsWith(unit) ? from.slice(0, -unit.length) : from} → ${to}`;
+}
+
 export function goalMet(goal: SimGoal, readouts: Record<string, number>): boolean {
   const value = readouts[goal.readout];
   if (value === undefined) return false;

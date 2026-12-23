@@ -60,6 +60,7 @@ type QuestionCardProps = {
   keyboard?: boolean; // 1–9 / A–Z select options (web)
   reviewNote?: string | null; // e.g. "This concept comes back for review tomorrow."
   compact?: boolean; // Apex: minimal chrome
+  holdExplanation?: boolean; // simulations: only say right or wrong; they ask "why?" and then explain themselves
   showMeta?: boolean; // difficulty / type chips
   /** Called once the question's picture (diagram or past-paper picture) has loaded. */
   onPictureReady?: () => void;
@@ -135,6 +136,7 @@ export function QuestionCard({
   keyboard = false,
   reviewNote,
   compact = false,
+  holdExplanation = false,
   showMeta = false,
   onPictureReady,
   guessed = false,
@@ -256,7 +258,15 @@ export function QuestionCard({
         />
       )}
 
-      {revealed && !compact && (
+      {revealed && !compact && holdExplanation ? (
+        <View style={[styles.feedback, correct ? styles.feedbackCorrect : styles.feedbackIncorrect]} accessibilityLiveRegion="polite">
+          <Text style={[styles.feedbackTitle, correct ? styles.feedbackTitleCorrect : styles.feedbackTitleIncorrect]}>
+            {correct ? 'Correct.' : `Not quite. The answer: ${correctAnswerText(question)}`}
+          </Text>
+        </View>
+      ) : null}
+
+      {revealed && !compact && !holdExplanation && (
         <View
           style={[styles.feedback, correct ? styles.feedbackCorrect : styles.feedbackIncorrect]}
           accessibilityLiveRegion="polite"

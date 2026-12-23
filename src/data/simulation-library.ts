@@ -4,7 +4,7 @@ import { findLesson, publishedTopics } from '@/data/curriculum';
 import type { Lesson, SimulationStep, SubjectId, Topic } from '@/data/lesson-types';
 import { getSimulation } from '@/data/simulations';
 
-export type SimulationEntry = { lesson: Lesson; step: SimulationStep; name: string };
+export type SimulationEntry = { lesson: Lesson; step: SimulationStep; name: string; challenges: number };
 export type SimulationGroup = { topic: Topic; items: SimulationEntry[] };
 
 function stepOf(lesson: Lesson): SimulationStep | undefined {
@@ -19,7 +19,7 @@ export function simulationLibrary(subject: SubjectId): SimulationGroup[] {
       items: topic.lessons.flatMap((lesson) => {
         const step = stepOf(lesson);
         const definition = step ? getSimulation(step.sim) : undefined;
-        return step && definition ? [{ lesson, step, name: step.title || definition.name }] : [];
+        return step && definition ? [{ lesson, step, name: step.title || definition.name, challenges: definition.challenges.length }] : [];
       }),
     }))
     .filter((group) => group.items.length > 0);

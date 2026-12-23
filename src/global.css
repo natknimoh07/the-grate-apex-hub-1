@@ -22,3 +22,8 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+
+/* Words inside drawings (SVG) have no font of their own, so browsers drew them in Times. */
+svg text {
+  font-family: 'IBM Plex Sans', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}

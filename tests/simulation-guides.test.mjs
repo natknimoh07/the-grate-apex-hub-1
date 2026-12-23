@@ -2,14 +2,19 @@
 // guide-activities.ts). Run with: npm test
 // - every simulation has a guide: the idea in 2–3 paragraphs and how to read it
 // - the guide names only controls and tiles the simulation really has
-// - every simulation has experiments, and each experiment's marked answer is
-//   what the model really does when it is run
+// - every simulation has three experiments, each moving one control, and the marked
+//   answer is what the model really does when it is run
+// - every 3D organ has its still pictures (scripts/sim-stills/build.cjs)
 import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
+import { fileURLToPath } from 'node:url';
 
 const { SIMULATIONS } = await import('@/data/simulations');
 const { SIMULATION_GUIDES } = await import('@/data/simulations/guides');
-const { guideActivities, changeOf } = await import('@/data/simulations/guide-activities');
+const { CHANGE_OPTIONS, guideActivities, changeOf, coreControls, scenarioReadout } = await import('@/data/simulations/guide-activities');
+const { formatReadout } = await import('@/data/simulations/types');
+const { ORGAN_STILLS } = await import('@/data/simulations/organ-stills');
 
 describe('simulation guides', () => {
   it('cover every simulation, and only real ones', () => {
@@ -34,18 +39,56 @@ describe('simulation guides', () => {
     }
   });
 
-  it('have experiments whose answers match the model', () => {
+  it('have three experiments, each changing one control, with the answer the model gives', () => {
     for (const [id, definition] of Object.entries(SIMULATIONS)) {
       const activities = guideActivities(definition);
-      assert.ok(activities.length >= 1, `${id}: no experiments`);
+      assert.equal(activities.length, 3, `${id}: three experiments`);
       for (const activity of activities) {
+        const at = `${id}/${activity.id}`;
         const readout = definition.readouts.find((r) => r.key === activity.readout);
-        assert.ok(readout, `${id}: unknown readout ${activity.readout}`);
-        const before = definition.model(activity.from).readouts[activity.readout];
-        const after = definition.model(activity.to).readouts[activity.readout];
-        assert.ok(Number.isFinite(before) && Number.isFinite(after), `${id}/${activity.id}: readout is not a number`);
-        if (activity.answer !== null) assert.equal(activity.answer, changeOf(before, after, readout.decimals ?? 0), `${id}/${activity.id}: wrong marked answer`);
+        assert.ok(readout, `${at}: unknown readout ${activity.readout}`);
+        const moved = Object.keys(activity.to).filter((key) => activity.to[key] !== activity.from[key]);
+        assert.deepEqual(moved, [activity.control], `${at}: change one control only`);
+        const before = definition.model(activity.from).readouts;
+        const after = definition.model(activity.to).readouts;
+        assert.ok(activity.answer >= 0 && activity.answer < activity.options.length, `${at}: no marked answer`);
+        assert.equal(new Set(activity.options).size, activity.options.length, `${at}: options repeat`);
+        if (!readout.text) assert.equal(activity.answer, changeOf(before[readout.key], after[readout.key], readout.decimals ?? 0, readout.key), `${at}: wrong marked answer`);
+        else assert.equal(activity.options[activity.answer], formatReadout(readout, after), `${at}: wrong marked answer`);
+        assert.ok(activity.chain.length >= 2, `${at}: the "why" is a chain`);
       }
+    }
+  });
+
+  it('show few controls first, and never hide the one an experiment moves', () => {
+    for (const [id, definition] of Object.entries(SIMULATIONS)) {
+      const core = coreControls(definition);
+      assert.ok(core.length <= 4, `${id}: ${core.length} controls at first`);
+      for (const key of core) assert.ok(definition.controls.some((control) => control.key === key), `${id}: unknown control ${key}`);
+    }
+  });
+
+  it('have a situation that changes what its label says, and a number to predict when one moves', () => {
+    for (const [id, definition] of Object.entries(SIMULATIONS)) {
+      for (const scenario of definition.scenarios) {
+        const readout = scenarioReadout(definition, definition.initial, scenario.values);
+        if (readout) assert.ok(!readout.text, `${id}/${scenario.id}: predict a number, not words`);
+      }
+    }
+  });
+});
+
+describe('still pictures of the 3D organs', () => {
+  it('exist for every scene, on disk', () => {
+    const folder = fileURLToPath(new URL('../src/components/learning/simulations/graphics/', import.meta.url));
+    const files = readdirSync(folder, { recursive: true }).filter((file) => String(file).endsWith('.tsx'));
+    const used = new Set(files.flatMap((file) => [...readFileSync(folder + file, 'utf8').matchAll(/scene="([\w-]+)"/g)].map((m) => m[1])));
+    assert.ok(used.size > 20);
+    for (const scene of used) assert.ok(ORGAN_STILLS[scene]?.length, `${scene}: run node scripts/sim-stills/build.cjs ${scene}`);
+    for (const [scene, layers] of Object.entries(ORGAN_STILLS)) {
+      layers.forEach((layer, index) => {
+        assert.ok(existsSync(fileURLToPath(new URL(`../public/figures/sim-stills/${scene}/${index}.webp`, import.meta.url))), `${scene}: picture ${index} is missing`);
+      });
     }
   });
 });

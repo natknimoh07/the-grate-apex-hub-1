@@ -327,6 +327,7 @@ export function InteractiveLayer({
           <SimulationStepView
             step={step}
             shuffleSeed={`${lesson.id}:${entry.step}`}
+            lessonId={lesson.id}
             onPredict={predicted}
             onPredictionsDone={() => setSimReady(true)}
           />

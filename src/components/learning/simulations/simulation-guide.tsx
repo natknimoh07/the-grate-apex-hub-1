@@ -3,9 +3,9 @@
 // activities"). Shown first, before Predict:
 //   1. The idea      what the physiology is (data/simulations/guides.ts)
 //   2. Reading it    what the picture, each control and each tile mean
-//   3. Experiments   small guided runs of the real model: guess what a
-//                    number will do, then watch it happen
-//                    (data/simulations/guide-activities.ts)
+//   3. Try it        three guided runs of the real model, one change each: guess what a
+//                    number will do, watch it happen, say why as a chain, then compare
+//                    (data/simulations/experiments.ts, guide-activities.ts)
 // Experiments are practice: nothing is recorded.
 import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -15,12 +15,15 @@ import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
-import { CHANGE_OPTIONS, guideActivities, type ChangeAnswer } from '@/data/simulations/guide-activities';
+import { CONTROL_HINTS } from '@/data/simulations/control-hints';
+import { type GuideActivity, guideActivities } from '@/data/simulations/guide-activities';
 import { SIMULATION_GUIDES } from '@/data/simulations/guides';
-import { formatReadout, type SimControl, type SimDefinition, type SimValues } from '@/data/simulations/types';
+import { formatChange, type SimControl, type SimDefinition, type SimValues } from '@/data/simulations/types';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
-type Section = 'idea' | 'read' | 'try';
+import { Appear } from './sim-why';
+
+export type GuideSection = 'idea' | 'read' | 'try';
 
 function controlRangeText(control: SimControl) {
   if (control.kind === 'choice') return control.options.map((option) => option.label).join(' · ');
@@ -31,12 +34,19 @@ function controlRangeText(control: SimControl) {
 export function SimulationGuide({
   definition,
   running,
+  section,
+  onSection,
+  onActivity,
   onRun,
   onDone,
   doneLabel,
 }: {
   definition: SimDefinition;
   running: boolean;
+  section: GuideSection;
+  onSection: (section: GuideSection) => void;
+  /** The experiment on screen, so the page can keep its number and its control in view. */
+  onActivity: (activity: GuideActivity | null) => void;
   /** Sets the model to `from`, then moves it smoothly to `to`. */
   onRun: (from: SimValues, to: SimValues) => void;
   onDone: () => void;
@@ -46,15 +56,15 @@ export function SimulationGuide({
   const colors = useTheme();
   const guide = SIMULATION_GUIDES[definition.id];
   const activities = useMemo(() => guideActivities(definition), [definition]);
-  const [section, setSection] = useState<Section>('idea');
   const [step, setStep] = useState(0);
-  const [picked, setPicked] = useState<ChangeAnswer | null>(null);
+  const [picked, setPicked] = useState<number | null>(null);
   const [ran, setRan] = useState(false);
+  const [chainShown, setChainShown] = useState(false);
   const [score, setScore] = useState(0);
 
   const activity = activities[step];
   const watched = activity ? definition.readouts.find((readout) => readout.key === activity.readout) : undefined;
-  const sections: { id: Section; label: string }[] = [
+  const sections: { id: GuideSection; label: string }[] = [
     { id: 'idea', label: '1 · The idea' },
     { id: 'read', label: '2 · Reading the screen' },
     ...(activities.length ? [{ id: 'try' as const, label: '3 · Try it' }] : []),
@@ -64,16 +74,17 @@ export function SimulationGuide({
     setStep(index);
     setPicked(null);
     setRan(false);
+    setChainShown(false);
+    if (index === 0) setScore(0);
     const next = activities[index];
+    onActivity(next ?? null);
     if (next) onRun(next.from, next.from);
   }
 
-  function run(answer: ChangeAnswer | null) {
+  function run(answer: number) {
     if (!activity) return;
-    if (answer !== null) {
-      setPicked(answer);
-      if (answer === activity.answer) setScore((value) => value + 1);
-    }
+    setPicked(answer);
+    if (answer === activity.answer) setScore((value) => value + 1);
     setRan(true);
     onRun(activity.from, activity.to);
   }
@@ -87,7 +98,7 @@ export function SimulationGuide({
             <Interactive
               key={item.id}
               onPress={() => {
-                setSection(item.id);
+                onSection(item.id);
                 if (item.id === 'try') startActivity(step);
               }}
               accessibilityRole="button"
@@ -107,7 +118,7 @@ export function SimulationGuide({
             <Text key={paragraph.slice(0, 40)} style={styles.body}>{paragraph}</Text>
           ))}
           <View style={styles.actions}>
-            <Button label="How to read the screen" trailing="→" variant="secondary" size="sm" onPress={() => setSection('read')} />
+            <Button label="How to read the screen" trailing="→" variant="secondary" size="sm" onPress={() => onSection('read')} />
           </View>
         </View>
       ) : null}
@@ -122,13 +133,13 @@ export function SimulationGuide({
               <Icon name="chevronRight" size={14} color={colors.primaryText} />
               <View style={styles.itemText}>
                 <Text style={styles.itemTitle}>{control.label}</Text>
-                <Text style={styles.itemBody}>{controlRangeText(control)}{control.hint ? ` — ${control.hint}` : ''}</Text>
+                <Text style={styles.itemBody}>{`${control.hint ?? CONTROL_HINTS[definition.id]?.[control.key] ?? ''} (${controlRangeText(control)})`.trim()}</Text>
               </View>
             </View>
           ))}
           <Text style={styles.subhead}>The number tiles (what the body does)</Text>
           <Text style={styles.itemBody}>
-            Each tile under the picture is a result of the model. The highlighted ones matter most. Under a number, “↑ +3” or “↓ 3” is the change from where you started, so you can see what your move did.
+            Each tile is a result of the model. The highlighted ones matter most. “↑ +3” or “↓ 3” under a number is the change from where you started.
           </Text>
           <View style={styles.readoutList}>
             {definition.readouts
@@ -141,7 +152,7 @@ export function SimulationGuide({
           </View>
           <View style={styles.actions}>
             {activities.length ? (
-              <Button label="Try the experiments" trailing="→" variant="secondary" size="sm" onPress={() => { setSection('try'); startActivity(0); }} />
+              <Button label="Try the experiments" trailing="→" variant="secondary" size="sm" onPress={() => { onSection('try'); startActivity(0); }} />
             ) : (
               <Button label={doneLabel} trailing="→" size="sm" onPress={onDone} />
             )}
@@ -151,56 +162,74 @@ export function SimulationGuide({
 
       {section === 'try' && activity ? (
         <View style={styles.block}>
-          <Text style={styles.kicker}>{`${activity.title.toUpperCase()} · ${step + 1} OF ${activities.length}`}</Text>
+          <Text style={styles.kicker}>{`EXPERIMENT ${step + 1} OF ${activities.length}`}</Text>
+          {activity.scene ? <Text style={styles.itemBody}>{`Set up first: ${activity.scene}`}</Text> : null}
           <Text style={styles.body}>{activity.instruction}</Text>
-          <Text style={styles.question}>{activity.answer === null ? `Watch ${watched?.label ?? 'the result'}.` : `First, guess: ${activity.question}`}</Text>
-          {activity.answer !== null ? (
-            <View style={styles.options}>
-              {CHANGE_OPTIONS.map((label, index) => {
-                const chosen = picked === index;
-                const right = ran && index === activity.answer;
-                const wrong = ran && chosen && index !== activity.answer;
-                return (
-                  <Interactive
-                    key={label}
-                    disabled={ran}
-                    dimDisabled={false}
-                    onPress={() => run(index as ChangeAnswer)}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: chosen, disabled: ran }}
-                    style={[styles.option, chosen && styles.optionOn, right && styles.optionRight, wrong && styles.optionWrong]}
-                  >
-                    <Text style={[styles.optionText, (right || wrong) && styles.optionTextStrong]}>{label}</Text>
-                  </Interactive>
-                );
-              })}
-            </View>
-          ) : !ran ? (
-            <View style={styles.actions}>
-              <Button label="Run it" size="sm" onPress={() => run(null)} />
-            </View>
-          ) : null}
+          <Text style={styles.question}>{activity.question}</Text>
+          <Text style={styles.itemBody}>Say your answer and the reason aloud, then tap.</Text>
+          <View style={styles.options}>
+            {activity.options.map((label, index) => {
+              const chosen = picked === index;
+              const right = ran && index === activity.answer;
+              const wrong = ran && chosen && index !== activity.answer;
+              return (
+                <Interactive
+                  key={label}
+                  disabled={ran}
+                  dimDisabled={false}
+                  onPress={() => run(index)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: chosen, disabled: ran }}
+                  style={[styles.option, chosen && styles.optionOn, right && styles.optionRight, wrong && styles.optionWrong]}
+                >
+                  <Text style={[styles.optionText, (right || wrong) && styles.optionTextStrong]}>{label}</Text>
+                </Interactive>
+              );
+            })}
+          </View>
           {ran && watched ? (
             <View style={styles.result}>
-              <Text style={styles.resultLabel}>{running ? 'RUNNING THE MODEL… WATCH THE PICTURE' : activity.answer === null ? 'WHAT HAPPENED' : picked === activity.answer ? 'RIGHT — HERE IS WHAT HAPPENED' : 'NOT QUITE — HERE IS WHAT HAPPENED'}</Text>
+              <Text style={styles.resultLabel}>{running ? 'RUNNING THE MODEL… WATCH THE PICTURE' : picked === activity.answer ? 'RIGHT' : 'NOT QUITE'}</Text>
               <Text style={styles.resultText}>
-                {`${watched.label}: ${formatReadout(watched, { ...definition.model(activity.from).readouts })} → ${formatReadout(watched, { ...definition.model(activity.to).readouts })}`}
+                {`${watched.label}: ${formatChange(watched, definition.model(activity.from).readouts, definition.model(activity.to).readouts)}`}
               </Text>
-              <Text style={styles.itemBody}>Look at the picture and the other tiles too: what else changed, and why?</Text>
             </View>
           ) : null}
-          {ran && !running ? (
-            <View style={styles.actions}>
-              <Button label="Watch it again" size="sm" variant="ghost" onPress={() => onRun(activity.from, activity.to)} />
-              {step < activities.length - 1 ? (
-                <Button label="Next experiment" trailing="→" size="sm" variant="secondary" onPress={() => startActivity(step + 1)} />
-              ) : (
-                <Button label={doneLabel} trailing="→" size="sm" onPress={onDone} />
-              )}
-            </View>
+          {ran && !running && !chainShown ? (
+            <>
+              <Appear>
+                <Text style={styles.question}>Now say why, as a chain: what changed first, and what did that lead to?</Text>
+              </Appear>
+              <View style={styles.actions}>
+                <Button label="Watch it again" size="sm" variant="ghost" onPress={() => onRun(activity.from, activity.to)} />
+                <Button label="Compare with the chain" size="sm" onPress={() => setChainShown(true)} />
+              </View>
+            </>
           ) : null}
-          {step === activities.length - 1 && ran && !running && activities.some((item) => item.answer !== null) ? (
-            <Text style={styles.itemBody}>{`You guessed ${score} of ${activities.filter((item) => item.answer !== null).length} right. Experiments are practice — nothing is recorded.`}</Text>
+          {chainShown ? (
+            <Appear>
+            <View style={styles.chain}>
+              {activity.chain.map((link, index) => (
+                <View key={link} style={styles.link}>
+                  <Text style={styles.linkMark}>{index === 0 ? '•' : '↓'}</Text>
+                  <Text style={[styles.linkText, index === activity.chain.length - 1 && styles.linkLast]}>{link}</Text>
+                </View>
+              ))}
+            </View>
+            </Appear>
+          ) : null}
+          {chainShown && !running ? (
+            <>
+              {step === activities.length - 1 ? <Text style={styles.itemBody}>{`You guessed ${score} of ${activities.length} right. Experiments are practice: nothing is recorded.`}</Text> : null}
+              <View style={styles.actions}>
+                <Button label="Watch it again" size="sm" variant="ghost" onPress={() => onRun(activity.from, activity.to)} />
+                {step < activities.length - 1 ? (
+                  <Button label="Next experiment" trailing="→" size="sm" onPress={() => startActivity(step + 1)} />
+                ) : (
+                  <Button label={doneLabel} trailing="→" size="sm" onPress={onDone} />
+                )}
+              </View>
+            </>
           ) : null}
         </View>
       ) : null}
@@ -240,6 +269,11 @@ function createStyles(colors: ThemeColors) {
     result: { backgroundColor: colors.primarySubtle, borderRadius: 12, padding: 12, gap: 4 },
     resultLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.primaryText },
     resultText: { fontSize: 15, lineHeight: 22, fontWeight: '800', color: colors.text },
+    chain: { gap: 6, borderLeftWidth: 3, borderLeftColor: colors.primary, paddingLeft: 12, paddingVertical: 4 },
+    link: { flexDirection: 'row', gap: 8 },
+    linkMark: { width: 14, fontSize: 15, lineHeight: 22, fontWeight: '900', color: colors.primaryText },
+    linkText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 22, color: colors.text },
+    linkLast: { fontWeight: '800' },
     actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 8 },
   });
 }

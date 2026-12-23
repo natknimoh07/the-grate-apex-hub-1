@@ -1,99 +1,126 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
-import { QuestionCard } from '@/components/question-card';
+import { AiExplain } from '@/components/learning/ai-explain';
+import { QuestionReportLink } from '@/components/learning/question-report';
+import { explainItem, QuestionCard } from '@/components/question-card';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { InlineNotice } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
-import { isWeb } from '@/components/ui/web';
+import { isWeb, webStyle } from '@/components/ui/web';
 import type { ThemeColors } from '@/constants/theme';
+import { aiLessonForQuestion } from '@/data/ai-context';
 import type { SimulationStep } from '@/data/lesson-types';
-import { type Answer, isAnswerComplete, type Question } from '@/data/questions';
+import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
+import { saveChallenge, savePredictions, useSimulationRecords } from '@/data/simulation-progress';
 import { getSimulation, predictionValues } from '@/data/simulations';
-import { formatReadout, goalMet, type SimDefinition, type SimReadout, type SimValues } from '@/data/simulations/types';
+import { CHANGE_OPTIONS, changedControls, changeOf, coreReadouts, type GuideActivity, scenarioReadout } from '@/data/simulations/guide-activities';
+import { statusOf } from '@/data/simulations/progress-rules';
+import { CHALLENGE_REASONS, PREDICTION_REASONS } from '@/data/simulations/reasons';
+import { formatChange, formatReadout, goalMet, type SimDefinition, type SimReadout, type SimValues } from '@/data/simulations/types';
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 import { SimulationGraphic } from './graphics';
 import { SimControls } from './sim-controls';
-import { SimulationGuide } from './simulation-guide';
+import { SimStage } from './sim-stage';
+import { Appear, WhyQuestion } from './sim-why';
+import { type GuideSection, SimulationGuide } from './simulation-guide';
 import { useSimClock } from './use-sim-clock';
 
 // A "simulate" step of the interactive layer:
-//   Learn     — opens first: the idea in plain words, how to read the
-//               screen, and guided experiments on the model (practice;
-//               owner, 2026-10-31: "explain it to the learner and teach it").
-//   Predict   — answer a checkpoint first; the model then runs the change
-//               and shows the result next to your answer.
-//   Explore   — situations from the lecture, or move any control.
-//   Challenge — reach a goal with some controls locked.
-// Explore and Challenge open once the predictions are answered.
+//   Learn     — opens first: the idea in plain words, how to read the screen, and three
+//               guided experiments (practice).
+//   Predict   — answer a checkpoint first; the model then runs the change; then "why did
+//               that happen?"; only then the explanation (owner, 2026-12-23: learners
+//               tapped without knowing the reason).
+//   Explore   — a situation from the lecture asks for a guess before it shows itself, or
+//               move any control.
+//   Challenge — reach a goal, press "Check my settings", and give the reason.
+// Explore and Challenge open once the predictions are answered (now or on an earlier day).
+// With a `lessonId`, what was finished and what was missed is kept (data/simulation-progress.ts).
+// The picture and the number that matters stay in view while the learner answers (SimStage).
 
 type Mode = 'learn' | 'predict' | 'explore' | 'challenge';
 
 const TWEEN_MS = 1300;
+const WIDE = 860; // two columns from this card width
 
-export function SimulationStepView({
-  step,
-  shuffleSeed,
-  onPredict,
-  onPredictionsDone,
-}: {
+type StepProps = {
   step: SimulationStep;
   shuffleSeed: string;
   onPredict: (question: Question, answer: Answer) => Promise<void> | void;
   onPredictionsDone: () => void;
-}) {
-  const definition = getSimulation(step.sim);
+  /** Keep this lesson's simulation progress. Left out when only looking back. */
+  lessonId?: string;
+};
+
+export function SimulationStepView(props: StepProps) {
+  const definition = getSimulation(props.step.sim);
   if (!definition) {
     return <InlineNotice tone="warning" message="This simulation is not available in this version of the app." />;
   }
-  return <SimulationBody definition={definition} step={step} shuffleSeed={shuffleSeed} onPredict={onPredict} onPredictionsDone={onPredictionsDone} />;
+  return <SimulationBody definition={definition} {...props} />;
 }
 
-function SimulationBody({
-  definition,
-  step,
-  shuffleSeed,
-  onPredict,
-  onPredictionsDone,
-}: {
-  definition: SimDefinition;
-  step: SimulationStep;
-  shuffleSeed: string;
-  onPredict: (question: Question, answer: Answer) => Promise<void> | void;
-  onPredictionsDone: () => void;
-}) {
+function SimulationBody({ definition, step, shuffleSeed, onPredict, onPredictionsDone, lessonId }: StepProps & { definition: SimDefinition }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const reduceMotion = useReducedMotion();
   const predictions = step.predictions;
   const hasPredictions = predictions.length > 0;
+  const records = useSimulationRecords();
+  const record = lessonId ? records[lessonId] : undefined;
+  const challengeIds = useMemo(() => definition.challenges.map((item) => item.id), [definition]);
 
+  const [cardWidth, setCardWidth] = useState(0);
+  const wide = cardWidth >= WIDE;
   const [mode, setMode] = useState<Mode>('learn');
+  const [section, setSection] = useState<GuideSection>('idea');
+  const [activity, setActivity] = useState<GuideActivity | null>(null);
   const [index, setIndex] = useState(0);
   const [answer, setAnswer] = useState<Answer | undefined>(undefined);
   const [revealed, setRevealed] = useState(false);
   const [running, setRunning] = useState(false);
-  const [answered, setAnswered] = useState(hasPredictions ? 0 : predictions.length);
-  const [scenario, setScenario] = useState<string>(definition.scenarios[0]?.id ?? 'custom');
+  const [why, setWhy] = useState<number[]>([]);
+  const [answered, setAnswered] = useState(0);
+  const [missed, setMissed] = useState<string[]>([]);
+  const [scenario, setScenario] = useState<string | null>(null);
+  const [guess, setGuess] = useState<number | null>(null);
   const [challengeIndex, setChallengeIndex] = useState(0);
+  const [checked, setChecked] = useState(false);
 
-  const firstValues = hasPredictions ? predictionValues(definition, predictions[0]).before : definition.initial;
-  const [values, setValues] = useState<SimValues>(firstValues);
-  const [baselineValues, setBaselineValues] = useState<SimValues>(firstValues);
+  const [large, setLarge] = useState(false);
+  const [values, setValues] = useState<SimValues>(definition.initial);
+  const [baselineValues, setBaselineValues] = useState<SimValues>(definition.initial);
 
-  const unlocked = answered >= predictions.length;
+  const doneNow = answered >= predictions.length;
+  const unlocked = doneNow || Boolean(record?.predicted);
   const reported = useRef(false);
   useEffect(() => {
-    if (unlocked && !reported.current) {
+    if (doneNow && !reported.current) {
       reported.current = true;
       onPredictionsDone();
     }
-  }, [unlocked, onPredictionsDone]);
+  }, [doneNow, onPredictionsDone]);
+
+  // Coming back after a few days: straight to the predictions, without the teaching.
+  const touched = useRef(false);
+  const [revisit, setRevisit] = useState(false);
+  const [openedAt] = useState(() => Date.now());
+  const due = statusOf(record, openedAt) === 'due';
+  useEffect(() => {
+    if (!due || touched.current || !hasPredictions) return;
+    touched.current = true;
+    const { before } = predictionValues(definition, predictions[0]);
+    setRevisit(true);
+    setMode('predict');
+    setValues(before);
+    setBaselineValues(before);
+  }, [due, hasPredictions, definition, predictions]);
 
   // Smoothly move the controls to new values (instantly under reduced motion).
   const tween = useRef<number | null>(null);
@@ -136,8 +163,11 @@ function SimulationBody({
   const time = useSimClock(animating);
 
   const prediction = mode === 'predict' ? predictions[index] : undefined;
+  const reason = prediction ? PREDICTION_REASONS[definition.id]?.[prediction.question.id.split(':')[1] ?? ''] : undefined;
   const challenge = mode === 'challenge' ? definition.challenges[challengeIndex] : undefined;
+  const challengeReason = challenge ? CHALLENGE_REASONS[definition.id]?.[challenge.id] : undefined;
   const canCheck = Boolean(prediction && !revealed && !running && isAnswerComplete(prediction.question, answer));
+  const explained = revealed && !running && (!reason || why.length > 0);
 
   async function check() {
     if (!prediction || !canCheck || answer === undefined) return;
@@ -148,8 +178,25 @@ function SimulationBody({
     const { after } = predictionValues(definition, prediction);
     animateTo(after, () => {
       setRunning(false);
-      setAnswered((count) => Math.max(count, index + 1));
+      if (!reason) settle(true);
     });
+  }
+
+  // The prediction and its reason are both given: note what to go over again.
+  function settle(reasonRight: boolean) {
+    if (!prediction || answer === undefined) return;
+    const id = prediction.question.id;
+    const right = reasonRight && isAnswerCorrect(prediction.question, answer);
+    const nextMissed = right ? missed.filter((item) => item !== id) : [...missed.filter((item) => item !== id), id];
+    const count = Math.max(answered, index + 1);
+    setMissed(nextMissed);
+    setAnswered(count);
+    if (lessonId && count >= predictions.length) void savePredictions(lessonId, nextMissed, challengeIds);
+  }
+
+  function pickReason(option: number) {
+    setWhy([option]);
+    settle(option === 0);
   }
 
   function startPrediction(next: number) {
@@ -157,27 +204,26 @@ function SimulationBody({
     setIndex(next);
     setAnswer(undefined);
     setRevealed(false);
+    setWhy([]);
     setValues(before);
     setBaselineValues(before);
   }
 
   function openMode(next: Mode) {
     if (next !== 'predict' && next !== 'learn' && !unlocked) return;
+    touched.current = true;
     if (tween.current !== null) cancelAnimationFrame(tween.current);
     setRunning(false);
     setMode(next);
-    if (next === 'learn') {
+    setScenario(null);
+    setGuess(null);
+    if (next === 'predict') startPrediction(doneNow ? 0 : answered);
+    else if (next === 'challenge') startChallenge(Math.max(0, challengeIds.findIndex((id) => !record?.solved.includes(id))));
+    else {
+      if (next === 'learn') setSection('idea');
+      setActivity(null);
       setValues(definition.initial);
       setBaselineValues(definition.initial);
-    } else if (next === 'predict') {
-      startPrediction(0);
-    } else if (next === 'explore') {
-      const first = definition.scenarios[0];
-      setScenario(first?.id ?? 'custom');
-      setValues(first?.values ?? definition.initial);
-      setBaselineValues(definition.initial);
-    } else {
-      startChallenge(0);
     }
   }
 
@@ -185,21 +231,85 @@ function SimulationBody({
     const item = definition.challenges[next];
     if (!item) return;
     setChallengeIndex(next);
+    setChecked(false);
+    setWhy([]);
     setValues(item.start);
     setBaselineValues(item.start);
   }
 
-  function change(key: string, value: number) {
+  function pickChallengeReason(option: number) {
+    setWhy((tried) => [...tried, option]);
+    if (option === 0 && challenge && lessonId) void saveChallenge(lessonId, challenge.id, challengeIds);
+  }
+
+  // Explore: a situation starts from normal and waits for a guess.
+  function openScenario(id: string) {
+    const item = definition.scenarios.find((entry) => entry.id === id);
+    if (!item) return;
     if (tween.current !== null) cancelAnimationFrame(tween.current);
+    setRunning(false);
+    setScenario(id);
+    setGuess(null);
+    setValues(definition.initial);
+    setBaselineValues(definition.initial);
+  }
+
+  function runScenario(pick: number) {
+    if (!scenarioInfo) return;
+    setGuess(pick);
+    setRunning(true);
+    animateFrom(definition.initial, scenarioInfo.values, () => setRunning(false));
+  }
+
+  function backToNormal() {
+    if (tween.current !== null) cancelAnimationFrame(tween.current);
+    setRunning(false);
+    setScenario(null);
+    setGuess(null);
+    setValues(definition.initial);
+    setBaselineValues(definition.initial);
+  }
+
+  function change(key: string, value: number) {
+    touched.current = true;
+    if (tween.current !== null) cancelAnimationFrame(tween.current);
+    setRunning(false);
     setValues((current) => ({ ...current, [key]: value }));
-    if (mode === 'explore') setScenario('custom');
+    if (mode === 'explore') setScenario(null);
+    if (mode === 'challenge' && !solvedNow) {
+      setChecked(false);
+      setWhy([]);
+    }
   }
 
   useKeyboardShortcuts({ Enter: () => void check() }, mode === 'predict' && canCheck, ['Enter']);
 
+  const onSection = useCallback((next: GuideSection) => {
+    touched.current = true;
+    setSection(next);
+    if (next !== 'try') setActivity(null);
+  }, []);
+
   const scenarioInfo = definition.scenarios.find((item) => item.id === scenario);
+  const scenarioWatch = scenarioInfo ? scenarioReadout(definition, definition.initial, scenarioInfo.values) : undefined;
+  const isNormal = Boolean(scenarioInfo && changedControls(definition, scenarioInfo.values).length === 0);
+  const scenarioAnswer =
+    scenarioInfo && scenarioWatch
+      ? changeOf(definition.model(definition.initial).readouts[scenarioWatch.key], definition.model(scenarioInfo.values).readouts[scenarioWatch.key], scenarioWatch.decimals ?? 0, scenarioWatch.key)
+      : null;
+  const moved = mode === 'explore' && !scenarioInfo ? changedControls(definition, values) : [];
   const goalsMet = challenge ? challenge.goals.every((goal) => goalMet(goal, state.readouts)) : false;
-  const watched = prediction ? definition.readouts.find((readout) => readout.key === prediction.watch) : undefined;
+  const solvedNow = Boolean(challenge && checked && goalsMet && (!challengeReason || why.includes(0)));
+
+  const readout = (key: string | undefined) => definition.readouts.find((item) => item.key === key);
+  const watched =
+    mode === 'learn' ? (section === 'try' ? readout(activity?.readout) : undefined)
+    : prediction ? readout(prediction.watch)
+    : challenge ? readout((challenge.goals.find((goal) => !goalMet(goal, baseline.readouts)) ?? challenge.goals[0])?.readout)
+    : scenarioWatch ?? definition.readouts.find((item) => item.primary && !item.hidden);
+  const reading = mode === 'learn' && section !== 'try';
+  const tiles = <ReadoutTiles definition={definition} watched={watched?.key} now={state.readouts} before={baseline.readouts} />;
+
   const tabs: { mode: Mode; label: string; shown: boolean }[] = [
     { mode: 'learn', label: 'Learn', shown: true },
     { mode: 'predict', label: 'Predict', shown: hasPredictions },
@@ -209,10 +319,11 @@ function SimulationBody({
 
   return (
     <Card style={styles.card}>
-      <View>
+      <View onLayout={(event) => setCardWidth(event.nativeEvent.layout.width)}>
         <Text style={styles.kicker}>{`SIMULATE · ${definition.name.toUpperCase()}`}</Text>
         <Text style={styles.title}>{step.title}</Text>
-        <Text style={styles.body}>{step.intro}</Text>
+        {mode === 'learn' ? <Text style={styles.body}>{step.intro}</Text> : null}
+        {revisit && mode === 'predict' && !doneNow ? <Text style={styles.body}>Welcome back. Answer the predictions again without rereading: what you still remember is what you have learned.</Text> : null}
       </View>
 
       <View style={styles.tabs} accessibilityRole="tablist">
@@ -233,154 +344,238 @@ function SimulationBody({
                 style={[styles.tab, selected && styles.tabOn]}
               >
                 <View style={styles.tabInner}>
-                  {locked ? <Icon name="lock" size={12} color={colors.textTertiary} /> : null}
-                  <Text style={[styles.tabText, selected && styles.tabTextOn, locked && styles.tabTextLocked]}>{tab.label}</Text>
+                  {locked ? <Icon name="lock" size={11} color={colors.textTertiary} /> : null}
+                  <Text numberOfLines={1} style={[styles.tabText, selected && styles.tabTextOn, locked && styles.tabTextLocked]}>{tab.label}</Text>
                 </View>
               </Interactive>
             );
           })}
       </View>
 
-      {mode === 'learn' ? (
-        <SimulationGuide
-          definition={definition}
-          running={running}
-          onRun={(from, to) => {
-            setBaselineValues(from);
-            setValues(from);
-            if (from === to) return;
-            setRunning(true);
-            // Start from `from` on the next frame so the move is visible.
-            requestAnimationFrame(() => animateFrom(from, to, () => setRunning(false)));
-          }}
-          onDone={() => openMode(hasPredictions ? 'predict' : 'explore')}
-          doneLabel={hasPredictions ? 'Now make your predictions' : 'Explore it yourself'}
-        />
-      ) : null}
-
-      {prediction ? (
-        <View style={styles.panel}>
-          <QuestionCard
-            question={prediction.question}
-            value={answer}
-            onChange={setAnswer}
-            revealed={revealed}
-            heading={`PREDICT FIRST · ${index + 1} OF ${predictions.length}`}
-            shuffleSeed={`${shuffleSeed}:${prediction.question.id}`}
-            keyboard={isWeb && !revealed}
-            reviewNote={null}
-          />
-          {revealed && watched ? (
-            <View style={styles.result}>
-              <Text style={styles.resultLabel}>{running ? 'RUNNING THE MODEL…' : 'WHAT THE MODEL SHOWS'}</Text>
-              <Text style={styles.resultText}>
-                {`${watched.label}: ${formatReadout(watched, baseline.readouts)} → ${formatReadout(watched, state.readouts)}`}
-              </Text>
-            </View>
-          ) : null}
-          <View style={styles.actions}>
-            {!revealed ? (
-              <Button label="Check and run it" onPress={() => void check()} disabled={!canCheck} shortcut={isWeb ? 'Enter' : undefined} />
-            ) : running ? null : index < predictions.length - 1 ? (
-              <Button label="Next prediction" trailing="→" variant="secondary" onPress={() => startPrediction(index + 1)} />
-            ) : (
-              <Button label="Explore it yourself" trailing="→" variant="secondary" onPress={() => openMode('explore')} />
-            )}
-          </View>
+      <View style={wide ? styles.columns : styles.column}>
+        <View style={wide ? styles.pictureSide : reading || large ? null : styles.pictureTop}>
+          <SimStage compact={!wide} large={large} onLarge={setLarge} watched={watched} now={state.readouts} before={baseline.readouts}>
+            <SimulationGraphic id={step.sim} state={state} baseline={baseline} values={values} time={time} reduceMotion={reduceMotion} />
+          </SimStage>
         </View>
-      ) : null}
 
-      {mode === 'explore' ? (
-        <View style={styles.panel}>
-          <Text style={styles.kicker}>TRY A SITUATION FROM THE LECTURE, OR MOVE ANY CONTROL</Text>
-          <View style={styles.chips}>
-            {definition.scenarios.map((item) => {
-              const selected = item.id === scenario;
-              return (
-                <Interactive
-                  key={item.id}
-                  onPress={() => {
-                    setScenario(item.id);
-                    animateTo(item.values);
-                  }}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected }}
-                  style={[styles.chip, selected && styles.chipOn]}
-                >
-                  <Text style={[styles.chipText, selected && styles.chipTextOn]}>{item.label}</Text>
-                </Interactive>
-              );
-            })}
-          </View>
-          <Text style={styles.body}>{scenarioInfo ? scenarioInfo.caption : 'Your own settings. Faded marks show the starting point.'}</Text>
-        </View>
-      ) : null}
-
-      {challenge ? (
-        <View style={styles.panel}>
-          {definition.challenges.length > 1 ? (
-            <View style={styles.chips}>
-              {definition.challenges.map((item, i) => {
-                const selected = i === challengeIndex;
-                return (
-                  <Interactive key={item.id} onPress={() => startChallenge(i)} accessibilityState={{ selected }} style={[styles.chip, selected && styles.chipOn]}>
-                    <Text style={[styles.chipText, selected && styles.chipTextOn]}>{`${i + 1} · ${item.label}`}</Text>
-                  </Interactive>
-                );
-              })}
-            </View>
+        <View style={wide ? styles.workSide : styles.work}>
+          {mode === 'learn' ? (
+            <SimulationGuide
+              definition={definition}
+              running={running}
+              section={section}
+              onSection={onSection}
+              onActivity={setActivity}
+              onRun={(from, to) => {
+                setBaselineValues(from);
+                setValues(from);
+                if (from === to) return;
+                setRunning(true);
+                // Start from `from` on the next frame so the move is visible.
+                requestAnimationFrame(() => animateFrom(from, to, () => setRunning(false)));
+              }}
+              onDone={() => openMode(hasPredictions ? 'predict' : 'explore')}
+              doneLabel={hasPredictions ? 'Now make your predictions' : 'Explore it yourself'}
+            />
           ) : null}
-          <Text style={styles.question}>{challenge.prompt}</Text>
-          {challenge.rules.map((rule) => (
-            <Text key={rule} style={styles.rule}>{`• ${rule}`}</Text>
-          ))}
-          <View style={styles.goals}>
-            {challenge.goals.map((goal) => {
-              const met = goalMet(goal, state.readouts);
-              return (
-                <View key={goal.label} style={styles.goal}>
-                  <View style={[styles.goalMark, met && styles.goalMarkOn]}>{met ? <Icon name="check" size={13} color={colors.onPrimary} /> : null}</View>
-                  <Text style={[styles.goalText, met && styles.goalTextOn]}>{goal.label}</Text>
+
+          {prediction ? (
+            <View style={styles.panel}>
+              {!revealed ? <Text style={styles.body}>Say your answer and the reason aloud, then tap.</Text> : null}
+              <QuestionCard
+                question={prediction.question}
+                value={answer}
+                onChange={setAnswer}
+                revealed={revealed}
+                holdExplanation
+                heading={`PREDICT FIRST · ${index + 1} OF ${predictions.length}`}
+                shuffleSeed={`${shuffleSeed}:${prediction.question.id}`}
+                keyboard={isWeb && !revealed}
+                reviewNote={null}
+              />
+              {revealed && !running && reason ? <WhyQuestion key={prediction.question.id} title="Why did that happen?" reason={reason} seed={prediction.question.id} picked={why} onPick={pickReason} /> : null}
+              {explained ? (
+                <Appear key={`explained:${prediction.question.id}`}>
+                  <View style={styles.result}>
+                    <Text style={styles.resultLabel}>{!reason || why[0] === 0 ? 'HOW IT WORKS' : 'NOT THAT REASON — HOW IT WORKS'}</Text>
+                    <Text style={styles.explanation}>{prediction.question.explanation}</Text>
+                  </View>
+                  <AiExplain item={explainItem(prediction.question, answer)} getLesson={() => aiLessonForQuestion(prediction.question)} />
+                  <QuestionReportLink question={prediction.question} place="Simulation" />
+                </Appear>
+              ) : null}
+              {explained && index === predictions.length - 1 ? (
+                <View style={styles.result}>
+                  <Text style={styles.resultLabel}>{missed.length ? 'GO OVER THESE AGAIN' : 'ALL ANSWERED, WITH THE RIGHT REASONS'}</Text>
+                  {missed.map((id) => {
+                    const at = predictions.findIndex((item) => item.question.id === id);
+                    return at < 0 ? null : (
+                      <Interactive key={id} onPress={() => startPrediction(at)} accessibilityRole="button" style={styles.again}>
+                        <Text style={styles.againText}>{`${at + 1}. ${predictions[at].question.concept}`}</Text>
+                      </Interactive>
+                    );
+                  })}
                 </View>
-              );
-            })}
-          </View>
-          {goalsMet ? (
-            <View style={styles.success}>
-              <Text style={styles.successTitle}>Challenge complete</Text>
-              <Text style={styles.successText}>{challenge.debrief}</Text>
+              ) : null}
+              <View style={styles.actions}>
+                {!revealed ? (
+                  <Button label="Check and run it" onPress={() => void check()} disabled={!canCheck} shortcut={isWeb && wide ? 'Enter' : undefined} />
+                ) : !explained ? null : index < predictions.length - 1 ? (
+                  <Button label="Next prediction" trailing="→" onPress={() => startPrediction(index + 1)} />
+                ) : unlocked ? (
+                  revisit && definition.challenges.length ? (
+                    <Button label="Now the challenge" trailing="→" onPress={() => openMode('challenge')} />
+                  ) : (
+                    <Button label="Explore it yourself" trailing="→" onPress={() => openMode('explore')} />
+                  )
+                ) : null}
+              </View>
             </View>
           ) : null}
-          <View style={styles.actions}>
-            <Button label="Start again" size="sm" variant="ghost" onPress={() => startChallenge(challengeIndex)} />
-          </View>
+
+          {mode === 'explore' ? (
+            <View style={styles.panel}>
+              <Text style={styles.kicker}>PICK A SITUATION, OR CHANGE ONE CONTROL AT A TIME</Text>
+              <View style={styles.chips}>
+                {definition.scenarios.map((item) => {
+                  const selected = item.id === scenario;
+                  return (
+                    <Interactive key={item.id} onPress={() => openScenario(item.id)} accessibilityRole="button" accessibilityState={{ selected }} style={[styles.chip, selected && styles.chipOn]}>
+                      <Text style={[styles.chipText, selected && styles.chipTextOn]}>{item.label}</Text>
+                    </Interactive>
+                  );
+                })}
+              </View>
+              {scenarioInfo && !isNormal && guess === null ? (
+                scenarioWatch ? (
+                  <>
+                    <Text style={styles.question}>{`Before you look: from normal, what will “${scenarioWatch.label}” do in “${scenarioInfo.label}”?`}</Text>
+                    <View style={styles.chips}>
+                      {CHANGE_OPTIONS.map((label, option) => (
+                        <Interactive key={label} onPress={() => runScenario(option)} accessibilityRole="button" style={styles.chip}>
+                          <Text style={styles.chipText}>{label}</Text>
+                        </Interactive>
+                      ))}
+                    </View>
+                  </>
+                ) : (
+                  <>
+                    <Text style={styles.question}>{`Before you look: say what you expect in “${scenarioInfo.label}”, and why.`}</Text>
+                    <View style={styles.actions}>
+                      <Button label="Show me" size="sm" onPress={() => runScenario(0)} />
+                    </View>
+                  </>
+                )
+              ) : null}
+              {scenarioInfo && (isNormal || (guess !== null && !running)) ? (
+                <>
+                  {!isNormal && scenarioWatch && scenarioAnswer !== null ? (
+                    <Text style={styles.question}>
+                      {`${guess === scenarioAnswer ? 'Right' : 'Not quite'}: ${scenarioWatch.label} goes ${formatChange(scenarioWatch, baseline.readouts, state.readouts)}`}
+                    </Text>
+                  ) : null}
+                  <Text style={styles.body}>{scenarioInfo.caption}</Text>
+                </>
+              ) : null}
+              {!scenarioInfo && moved.length === 0 ? <Text style={styles.body}>Everything is at normal. Before you move a control, say what you expect.</Text> : null}
+              {moved.length === 1 ? <Text style={styles.body}>{`Only “${moved[0].label}” is changed. Say it as a chain: ${moved[0].label} changed, so … , so … .`}</Text> : null}
+              {moved.length > 1 ? <InlineNotice tone="warning" message={`${moved.length} things are changed at once (${moved.map((control) => control.label).join(', ')}), so you cannot tell which one did what. Go back to normal and change one.`} /> : null}
+              {moved.length || (scenarioInfo && guess !== null && !running) ? (
+                <View style={styles.actions}>
+                  <Button label="Back to normal" size="sm" variant="secondary" onPress={backToNormal} />
+                </View>
+              ) : null}
+            </View>
+          ) : null}
+
+          {challenge ? (
+            <View style={styles.panel}>
+              {definition.challenges.length > 1 ? (
+                <View style={styles.chips}>
+                  {definition.challenges.map((item, i) => {
+                    const selected = i === challengeIndex;
+                    const done = record?.solved.includes(item.id);
+                    return (
+                      <Interactive key={item.id} onPress={() => startChallenge(i)} accessibilityState={{ selected }} style={[styles.chip, styles.chipRow, selected && styles.chipOn]}>
+                        {done ? <Icon name="check" size={13} color={colors.success} strokeWidth={2.6} /> : null}
+                        <Text style={[styles.chipText, selected && styles.chipTextOn]}>{`${i + 1} · ${item.label}`}</Text>
+                      </Interactive>
+                    );
+                  })}
+                </View>
+              ) : null}
+              <Text style={styles.question}>{challenge.prompt}</Text>
+              {challenge.rules.map((rule) => (
+                <Text key={rule} style={styles.rule}>{`• ${rule}`}</Text>
+              ))}
+              <View style={styles.goals}>
+                {challenge.goals.map((goal) => {
+                  const met = checked && goalMet(goal, state.readouts);
+                  return (
+                    <View key={goal.label} style={styles.goal}>
+                      <View style={[styles.goalMark, met && styles.goalMarkOn]}>{met ? <Icon name="check" size={13} color={colors.onPrimary} /> : null}</View>
+                      <Text style={[styles.goalText, met && styles.goalTextOn]}>{goal.label}</Text>
+                    </View>
+                  );
+                })}
+              </View>
+              {checked && !goalsMet ? <Text style={styles.body}>Not yet. Look at which goal has no tick, decide what would move it, then change one control.</Text> : null}
+              {checked && goalsMet && challengeReason ? <WhyQuestion title="The settings work. Why?" reason={challengeReason} seed={`${definition.id}:${challenge.id}`} picked={why} onPick={pickChallengeReason} retry /> : null}
+              {solvedNow ? (
+                <View style={styles.success}>
+                  <Text style={styles.successTitle}>Challenge complete</Text>
+                  <Text style={styles.successText}>{challenge.debrief}</Text>
+                </View>
+              ) : null}
+              <View style={styles.actions}>
+                <Button label="Start again" size="sm" variant="ghost" onPress={() => startChallenge(challengeIndex)} />
+                {!(checked && goalsMet) ? (
+                  <Button label="Check my settings" size="sm" onPress={() => setChecked(true)} />
+                ) : solvedNow && challengeIndex < definition.challenges.length - 1 ? (
+                  <Button label="Next challenge" trailing="→" size="sm" onPress={() => startChallenge(challengeIndex + 1)} />
+                ) : null}
+              </View>
+            </View>
+          ) : null}
+
+          {/* The model's remarks explain what happened, so they wait for the learner's own reason. */}
+          {(prediction && !explained) || (challenge && checked && goalsMet && !solvedNow) || (mode === 'explore' && scenarioInfo && !isNormal && guess === null)
+            ? null
+            : state.notes.map((note) => <InlineNotice key={note} tone="info" message={note} />)}
+
+          {/* While a question waits, only the question: the controls would be locked anyway. */}
+          {mode === 'predict' && !explained ? null : reading ? null : (
+            <SimControls
+              definition={definition}
+              values={values}
+              onChange={change}
+              lockAll={running || solvedNow}
+              challenge={challenge}
+              checkEffect={!running && mode !== 'challenge'}
+              show={mode === 'learn' ? (activity ? [activity.control] : undefined) : prediction ? Object.keys(prediction.set) : undefined}
+            />
+          )}
+
+          {reading ? null : tiles}
+          <Text style={styles.note}>{definition.modelNote}</Text>
         </View>
-      ) : null}
-
-      <SimulationGraphic id={step.sim} state={state} baseline={baseline} values={values} time={time} reduceMotion={reduceMotion} />
-
-      {state.notes.map((note) => (
-        <InlineNotice key={note} tone="warning" message={note} />
-      ))}
-
-      <ReadoutTiles readouts={definition.readouts} now={state.readouts} before={baseline.readouts} />
-
-      <SimControls controls={definition.controls} values={values} onChange={change} lockAll={mode === 'predict' && (!revealed || running)} challenge={challenge} />
-
-      {mode === 'learn' ? <Text style={styles.note}>You can also move any control yourself while you learn — nothing here is recorded.</Text> : null}
-      {mode === 'predict' && !revealed ? <Text style={styles.note}>Answer first — the controls unlock once the model has run.</Text> : null}
-      <Text style={styles.note}>{definition.modelNote}</Text>
+      </View>
     </Card>
   );
 }
 
-function ReadoutTiles({ readouts, now, before }: { readouts: SimReadout[]; now: Record<string, number>; before: Record<string, number> }) {
+// The numbers: the highlighted ones and the one being watched first, the rest on request.
+function ReadoutTiles({ definition, watched, now, before }: { definition: SimDefinition; watched?: string; now: Record<string, number>; before: Record<string, number> }) {
   const styles = useThemedStyles(createStyles);
+  const [all, setAll] = useState(false);
+  const shown: SimReadout[] = definition.readouts.filter((readout) => !readout.hidden);
+  const core = useMemo(() => coreReadouts(definition), [definition]);
+  const first = all ? shown : shown.filter((readout) => core.includes(readout.key) || readout.key === watched);
   return (
-    <View style={styles.tiles}>
-      {readouts
-        .filter((readout) => !readout.hidden)
-        .map((readout) => {
+    <View style={styles.tileWrap}>
+      <View style={styles.tiles}>
+        {first.map((readout) => {
           const value = now[readout.key] ?? 0;
           const was = before[readout.key] ?? 0;
           const decimals = readout.decimals ?? 0;
@@ -395,6 +590,8 @@ function ReadoutTiles({ readouts, now, before }: { readouts: SimReadout[]; now: 
             </View>
           );
         })}
+      </View>
+      {core.length < shown.length ? <Button label={all ? 'Fewer numbers' : `More numbers (${shown.length - first.length})`} size="sm" variant="ghost" onPress={() => setAll((value) => !value)} /> : null}
     </View>
   );
 }
@@ -406,21 +603,30 @@ function createStyles(colors: ThemeColors) {
     title: { fontSize: 21, fontWeight: '800', lineHeight: 28, color: colors.text, marginBottom: 6 },
     body: { fontSize: 15, lineHeight: 23, color: colors.textSecondary },
     tabs: { flexDirection: 'row', backgroundColor: colors.surfaceSunken, borderRadius: 14, padding: 4, gap: 4 },
-    tab: { flex: 1, borderRadius: 10, paddingVertical: 9, alignItems: 'center' },
+    tab: { flexGrow: 1, borderRadius: 10, paddingVertical: 10, paddingHorizontal: 4, alignItems: 'center' },
     tabOn: { backgroundColor: colors.surface },
-    tabInner: { flexDirection: 'row', alignItems: 'center', gap: 5 },
-    tabText: { fontSize: 14, fontWeight: '800', color: colors.textSecondary },
+    tabInner: { flexDirection: 'row', alignItems: 'center', gap: 3 },
+    tabText: { fontSize: 13.5, fontWeight: '800', color: colors.textSecondary },
     tabTextOn: { color: colors.primaryText },
     tabTextLocked: { color: colors.textTertiary },
+    columns: { flexDirection: 'row', alignItems: 'flex-start', gap: 20 },
+    column: { gap: 12 },
+    pictureSide: { flex: 1, minWidth: 0, gap: 12, ...webStyle({ position: 'sticky', top: 12 }) },
+    pictureTop: { ...webStyle({ position: 'sticky', top: 0 }), zIndex: 5 },
+    workSide: { flex: 1, minWidth: 0, gap: 14 },
+    work: { gap: 14 },
     panel: { backgroundColor: colors.surfaceMuted, borderRadius: 16, padding: 14, gap: 10 },
     question: { fontSize: 16, lineHeight: 23, fontWeight: '800', color: colors.text },
     rule: { fontSize: 14, lineHeight: 20, color: colors.textSecondary },
     actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 8 },
     result: { backgroundColor: colors.primarySubtle, borderRadius: 12, padding: 12, gap: 4 },
     resultLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.primaryText },
-    resultText: { fontSize: 15, lineHeight: 22, fontWeight: '800', color: colors.text },
+    again: { paddingVertical: 6 },
+    againText: { fontSize: 15, lineHeight: 21, fontWeight: '700', color: colors.primaryText },
+    explanation: { fontSize: 15, lineHeight: 23, color: colors.text },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    chip: { borderRadius: 999, borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface, paddingVertical: 7, paddingHorizontal: 13 },
+    chip: { borderRadius: 999, borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface, paddingVertical: 9, paddingHorizontal: 14 },
+    chipRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     chipOn: { borderColor: colors.primary, backgroundColor: colors.primarySubtle },
     chipText: { fontSize: 13, fontWeight: '800', color: colors.textSecondary },
     chipTextOn: { color: colors.primaryText },
@@ -433,6 +639,7 @@ function createStyles(colors: ThemeColors) {
     success: { backgroundColor: colors.successSubtle, borderColor: colors.successBorder, borderWidth: 1, borderRadius: 12, padding: 12, gap: 4 },
     successTitle: { fontSize: 15, fontWeight: '900', color: colors.successText },
     successText: { fontSize: 14, lineHeight: 21, color: colors.text },
+    tileWrap: { gap: 4, alignItems: 'stretch' },
     tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     tile: { flexGrow: 1, flexBasis: 124, minWidth: 0, backgroundColor: colors.surfaceMuted, borderRadius: 14, paddingVertical: 10, paddingHorizontal: 12, gap: 2 },
     tilePrimary: { backgroundColor: colors.primarySubtle },

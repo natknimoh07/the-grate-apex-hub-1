@@ -29,7 +29,7 @@ function model(values: Record<string, number>): TransitState {
   if (meal && place === 0 && time >= 3) notes.push('Fat reaching the small intestine slows gastric emptying: the meal is still in the stomach.');
   if (stress) notes.push('Sympathetic activity reduces secretion and motility: everything moves more slowly.');
   return {
-    readouts: { place, process: place, absorbed, total },
+    readouts: { place, process: place, absorbed, total, hours: time },
     notes,
     place,
     absorbed,
@@ -54,23 +54,24 @@ export const gutTransit: SimDefinition<TransitState> = {
     { key: 'process', label: 'What is happening', noDelta: true, text: (v) => PROCESSES[v] ?? '' },
     { key: 'absorbed', label: 'Nutrients absorbed', unit: '%', primary: true },
     { key: 'total', label: 'Mouth to anus', unit: 'h' },
+    { key: 'hours', label: 'Hours after eating', unit: 'h', hidden: true },
   ],
   model,
   scenarios: [
     { id: 'stomach', label: 'In the stomach', values: START, caption: 'Stored, mixed with acid and pepsin and ground into chyme.' },
     { id: 'small', label: 'In the small intestine', values: { ...START, time: 6 }, caption: 'Enzymes from the pancreas and brush border finish digestion; nutrients are absorbed.' },
     { id: 'colon', label: 'In the colon', values: { ...START, time: 20 }, caption: 'Water and electrolytes are absorbed and faeces formed.' },
-    { id: 'fibre', label: 'High-fibre diet', values: { ...START, time: 30, fibre: 1 }, caption: 'Fibre strengthens colonic contractions: the residue passes sooner.' },
+    { id: 'fibre', label: 'High-fibre diet, 30 hours later', values: { ...START, time: 30, fibre: 1 }, caption: 'Fibre strengthens colonic contractions: the residue passes sooner.' },
   ],
   challenges: [
     {
       id: 'absorbed',
       label: 'Finish absorbing',
       prompt: 'Find the earliest time at which the meal has been fully absorbed (at least 95%) after a fatty meal.',
-      rules: ['The meal is fixed.'],
+      rules: ['Only the time can change.'],
       start: { time: 2, meal: 1, fibre: 0, stress: 0 },
-      locked: ['meal'],
-      goals: [{ readout: 'absorbed', atLeast: 95, label: 'At least 95% absorbed' }],
+      locked: ['meal', 'fibre', 'stress'],
+      goals: [{ readout: 'absorbed', atLeast: 95, label: 'At least 95% absorbed' }, { readout: 'hours', atMost: 11, label: 'No more than an hour after it finished' }],
       debrief: 'Absorption happens almost entirely in the small intestine, after the stomach has emptied — and fat delays that emptying.',
     },
   ],

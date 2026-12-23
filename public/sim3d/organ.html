@@ -192,6 +192,8 @@
       controls.update();
       msg.style.display = 'none';
       ready = true;
+      parent.postMessage({ type: 'grateapex-organ-ready' }, location.origin); // the app then hides its still picture
+      window.__organ = { THREE, renderer, scene, camera, groups, keep, spec: scene3 }; // for scripts/sim-stills
     }).catch(() => { msg.textContent = 'The 3D model could not load.'; });
 
     let ready = false;
@@ -241,12 +243,21 @@
         renderer.setSize(w, h, false);
         camera.aspect = w / Math.max(1, h);
         camera.updateProjectionMatrix();
+        return true;
       }
+      return false;
     }
+    // Draw only when something changed (the learner turns it, or the app moves it):
+    // drawing the same picture 60 times a second heats phones and slows the page.
+    let applied = null;
+    let drawn = false;
+    canvas.addEventListener('webglcontextrestored', () => { drawn = false; });
     renderer.setAnimationLoop(() => {
-      resize();
-      if (ready && frame) apply(frame);
-      controls.update();
+      let changed = resize();
+      if (ready && frame !== applied) { apply(frame); applied = frame; changed = true; }
+      if (controls.update()) changed = true;
+      if (!changed && drawn) return;
+      drawn = ready;
       renderer.render(scene, camera);
     });
   </script>
