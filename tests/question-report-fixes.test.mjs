@@ -424,4 +424,11 @@ describe('reports 2026-12-06 to 2026-12-11', () => {
     const v = bank('hb2-physiology').find((x) => x.id === '8c9d16');
     assert.match(v.o[v.a], /exercise and greater during inspiration/);
   });
+  it('2026-12-22/23 reports: distal arteries has a combined answer; capsular pressure asks for the value', () => {
+    const d = bank('hb2-physiology').find((x) => x.id === '973998');
+    assert.match(d.o[d.a], /smooth muscle.*mean pressure.*pulse pressure/);
+    assert.match(d.e, /^Note on this question:/);
+    const src = readFileSync(new URL('../src/data/topics/renal-physiology/lesson-questions-2.ts', import.meta.url), 'utf8');
+    assert.match(src, /What is the value of the capsular hydrostatic pressure\?/);
+  });
 });

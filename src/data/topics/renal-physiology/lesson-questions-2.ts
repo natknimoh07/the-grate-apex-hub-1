@@ -17,7 +17,7 @@ export const lessonQuestions2: Q[] = [
   // ─── S2 Net filtration pressure ────────────────────────────────────
   mcq('lq2-2-1', 'nfp', 'What is the glomerular capillary hydrostatic pressure?', 'About 55 mmHg', ['About 15 mmHg', 'About 30 mmHg', 'About 10 mmHg'], { explanation: 'The efferent arteriole is narrower.' }),
   mcq('lq2-2-2', 'nfp', 'What is the blood colloid osmotic pressure?', 'About 30 mmHg', ['About 55 mmHg', 'About 15 mmHg', 'About 10 mmHg'], { explanation: 'It pulls water back into the capillary.' }),
-  mcq('lq2-2-3', 'nfp', 'What is the capsular hydrostatic pressure?', 'About 15 mmHg', ['About 55 mmHg', 'About 30 mmHg', 'About 45 mmHg'], { explanation: 'It resists filtration.' }),
+  mcq('lq2-2-3', 'nfp', 'What is the value of the capsular hydrostatic pressure?', 'About 15 mmHg', ['About 55 mmHg', 'About 30 mmHg', 'About 45 mmHg'], { explanation: 'It resists filtration.' }),
   mcq('lq2-2-4', 'nfp', 'What is the net filtration pressure?', 'About 10 mmHg', ['About 40 mmHg', 'About 70 mmHg', 'About 0 mmHg'], { explanation: '55 − (30 + 15).' }),
   mcq('lq2-2-5', 'nfp', 'What happens if the ureter is blocked?', 'Capsule pressure rises and filtration can stop', ['Filtration rises', 'Colloid pressure falls under normal resting conditions', 'Nothing'], { explanation: 'The opposing force increases.' }),
   mcq('lq2-2-6', 'nfp', 'What does a fall in blood pressure do to filtration?', 'Lowers the pushing force and filtration', ['Raises filtration', 'No effect', 'Raises colloid pressure in healthy adults'], { explanation: 'Slide text.' }),

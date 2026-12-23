@@ -825,6 +825,17 @@ Do not make destructive Git operations unless explicitly requested.
 * **Content is not invented:** lessons and questions come only from the lecture files and past papers the owner provided (see "Course content rules"); answer keys that were wrong are corrected with a "Note on this question:" explanation, never silently.
 * **Report back plainly:** say what changed, in beginner-friendly words, what was checked (and how), and anything left undone. When the owner says "send me a comment so I know you understand", do the work and report a concrete before/after from the real content.
 
+## Nightly review: merge last night's fixes first (owner, 2026-12-23)
+
+The nightly Apex Hub review (a scheduled session that reads question reports and crash reports in the theapexhub921 mailbox and opens a pull request on a branch named `review/YYYY-MM-DD`) works like this:
+
+1. **Before reading any mail or starting new work**, merge the earlier review fixes into `master`: list the open pull requests whose branch starts with `review/` (`gh api 'repos/natknimoh07/the-grate-apex-hub-1/pulls?state=open&per_page=100'`), oldest first. For each one, merge it only if it has no merge conflict and its checks are not failing (`gh api repos/natknimoh07/the-grate-apex-hub-1/pulls/<n>` for `mergeable`, and the head commit's check runs and statuses). Use `gh api -X PUT repos/natknimoh07/the-grate-apex-hub-1/pulls/<n>/merge -f merge_method=merge`. If an older branch has a conflict with `master`, merge `master` into that branch first (never rewrite history), push it, and merge when it is clean.
+2. A review pull request that is red for a reason its own diff caused, or that cannot be merged cleanly, is **not** merged: leave it open and say so in the first line of the run's summary and in the notification.
+3. Only review pull requests are merged this way. Any other open pull request is left alone.
+4. Then start the night's work from the updated `master` on a new `review/YYYY-MM-DD` branch, and open a new pull request as before. The new pull request is never merged by the session that made it; the next night's session does that.
+5. The summary says which earlier pull requests were merged (with links) and which were left open and why.
+6. The "do not push directly to the default branch" rule in the nightly prompt still holds: the only change to `master` is merging a reviewed `review/*` pull request as described here.
+
 ## Working style
 
 The project owner prefers working one clear step at a time.
