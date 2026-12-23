@@ -41,7 +41,7 @@ export const FEATURES: readonly Feature[] = [
   { id: 'ai', name: 'Apex AI', blurb: 'Ask anything: concepts, memory tricks and quick quizzes.', href: '/learn/chat' },
   { id: 'focus', name: 'Focus timer', blurb: '25 minutes of study, 5 of rest. It keeps your streak.', href: '/learn/focus' },
   { id: 'weakest', name: 'Your weakest 20', blurb: 'The questions you miss most, worst first.', href: '/learn' },
-  { id: 'spotter', name: 'Spotter', blurb: 'Timed picture stations, like a practical.', href: '/learn/spotter' },
+  { id: 'spotter', name: 'Spotter', blurb: 'Timed stations on pictures and 3D models, on the topic you pick.', href: '/learn/spotter' },
   { id: 'sprint', name: '2-minute sprint', blurb: 'As many right answers as you can in two minutes.', href: '/learn/quiz?exam=sprint' },
   { id: 'pairs', name: 'Confused pairs', blurb: 'Terms you mix up, drilled side by side.', href: '/learn' },
   { id: 'customQuiz', name: 'Custom quiz', blurb: 'Pick the lessons, the number of questions and a timer.', href: '/learn/custom-quiz' },

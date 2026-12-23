@@ -37,8 +37,6 @@ export const drillsFor = (topicId: string | undefined | null): TopicDrills | und
   allDrills.find((item) => item.topicId === topicId);
 
 export type DrillKind = 'layers' | 'cases' | 'find';
-/** Questions per drill run. */
-export const DRILL_SIZE = 8;
 export const drillQuestionId = (topicId: string, kind: DrillKind, id: string) => `drill:${topicId}:${kind}:${id}`;
 
 // Words too common in anatomy to tell concepts apart.
@@ -171,7 +169,25 @@ function modelFinds(topicId: string): ChoiceQuestion[] {
   });
 }
 
-type Built = Record<DrillKind, Question[]>;
+/**
+ * "Name the lit part" on the same models, for the Spotter (2026-12-23): the part of each "Find it" lit up,
+ * to be named from the same four.
+ */
+const nameStation = (topicId: string, find: ChoiceQuestion): ChoiceQuestion => {
+  const { find: on, ...rest } = find;
+  return {
+    ...rest,
+    id: find.id.replace(`drill:${topicId}:find:`, `drill:${topicId}:name:`),
+    prompt: 'Name the green part.',
+    label: '3D station',
+    model: on as { scene: string; refs: readonly string[] },
+  };
+};
+
+/** Parts too thin or too deep to be named from a still view (looked at one by one): they are always the "tap it" kind. */
+const TAP_ONLY = new Set(['heart-valves:mitral', 'larynx:inferiorThyroid', 'larynx:vagus', 'elbow:medianNerve', 'elbow:radialNerve', 'limb-nerves:musculocutaneous', 'sinuses:meningeal']);
+
+type Built = Record<DrillKind, Question[]> & { stations: ChoiceQuestion[] };
 let built: { all: Question[]; byTopic: Map<string, Built> } | null = null;
 
 function build() {
@@ -181,9 +197,15 @@ function build() {
   for (const topic of allDrills) {
     const layers = topic.layers.map((item) => layerQuestion(topic.topicId, item));
     const cases = topic.cases.map((item) => caseQuestion(topic.topicId, item));
-    const find = [...modelFinds(topic.topicId), ...figureFinds(topic.topicId)];
-    byTopic.set(topic.topicId, { layers, cases, find });
-    all.push(...layers, ...cases, ...find);
+    const models = modelFinds(topic.topicId);
+    const find = [...models, ...figureFinds(topic.topicId)];
+    // Each part is one station: named or tapped, in turn, so one station never answers another.
+    const stations = models.map((question, i) => {
+      const on = question.find as { scene: string; refs: readonly string[] };
+      return i % 2 || TAP_ONLY.has(`${on.scene}:${on.refs[question.answer]}`) ? question : nameStation(topic.topicId, question);
+    });
+    byTopic.set(topic.topicId, { layers, cases, find, stations });
+    all.push(...layers, ...cases, ...find, ...stations.filter((question) => question.model));
   }
   registerExtraQuestions(all);
   built = { all, byTopic };
@@ -198,6 +220,11 @@ export function ensureDrillQuestions(): readonly Question[] {
 /** A topic's drill questions of one kind. */
 export function drillQuestions(topicId: string, kind: DrillKind): Question[] {
   return build().byTopic.get(topicId)?.[kind] ?? [];
+}
+
+/** A topic's 3D stations for the Spotter: about half name the green part, half tap the named part. */
+export function modelStations(topicId: string): ChoiceQuestion[] {
+  return build().byTopic.get(topicId)?.stations ?? [];
 }
 
 /** Whether a question id belongs to a drill. */

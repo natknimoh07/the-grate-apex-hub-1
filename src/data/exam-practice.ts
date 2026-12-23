@@ -3,19 +3,22 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 
-import { getQuestion, getTopicQuestions, publishedTopics } from '@/data/curriculum';
-import type { ExamSettings } from '@/data/exam-practice-rules';
+import { getQuestion, getTopic, getTopicQuestions, publishedTopics } from '@/data/curriculum';
+import type { ExamSettings, StationKind } from '@/data/exam-practice-rules';
 import { weakestQuestionIds, localDay } from '@/data/learning/weakest';
 import { PAPER_MOCKS, pickPaperMock } from '@/data/paper-mock-rules';
-import { ensureDrillQuestions } from '@/data/anatomy-drills';
-import { hb1MicroSpotterQuestions } from '@/data/hb1-micro-spotter';
+import { ensureDrillQuestions, modelStations } from '@/data/anatomy-drills';
+import { hb1MicroSpotterQuestions, micrographTopic } from '@/data/hb1-micro-spotter';
 import type { MemoryModel } from '@/data/learning/memory';
 import type { SubjectId } from '@/data/lesson-types';
-import { pastCourseForSubject } from '@/data/past-question-topics';
+import { PAST_TOPICS, pastCourseForSubject } from '@/data/past-question-topics';
 import { allPastQuestions, loadPastQuestions, pastCourseOf, pastQuestionsFor } from '@/data/past-questions';
 import type { Question } from '@/data/questions';
+import { canDrawModels } from '@/lib/webgl';
 
 export * from '@/data/exam-practice-rules';
+
+export type SpotterSettings = Extract<ExamSettings, { kind: 'spotter' }>;
 
 // Anatomy drill questions are found by id like any other (quiz, results, weakest 20).
 ensureDrillQuestions();
@@ -50,21 +53,68 @@ export function paperMockQuestions(paperId: string, seed: string): Question[] {
   return pickPaperMock(past, app, seed);
 }
 
+export type Station = { question: Question; topicId: string; kind: StationKind };
+
+const stationsMade = new Map<string, Station[]>();
+
 /**
- * A spotter's stations: questions asked on a picture — the lecture diagrams'
- * "what is the marked part?" questions and past-paper questions with a picture.
+ * A subject's spotter stations: the lecture diagrams' "what is the marked part?" questions, organology's
+ * "name the organ" pictures, past-paper questions with a picture, the HB1 micrographs, and (where the
+ * device can draw them) parts on the Anatomy drills' 3D models.
  */
-export function spotterPool(subject: SubjectId | 'all'): Question[] {
-  const subjects = subject === 'all' ? EXAM_SUBJECTS : [subject];
-  const diagrams = publishedTopics
-    .filter((topic) => subjects.includes(topic.subject))
-    .flatMap((topic) => getTopicQuestions(topic.id))
-    .filter((question) => question.figure?.spot && question.type === 'choice');
-  const pictures = subjects.flatMap((item) => allPastQuestions(pastCourseForSubject(item))).filter((question) => Boolean(question.image));
-  // The HB1 micrograph atlas (anatomy): every identified micrograph is a station too.
-  const micrographs = subjects.includes('anatomy') ? hb1MicroSpotterQuestions() : [];
+function subjectStations(subject: SubjectId, models: boolean): Station[] {
+  const bank = pastCourseForSubject(subject);
+  const past = allPastQuestions(bank);
+  const key = `${subject}:${models}:${past.length}`;
+  const made = stationsMade.get(key);
+  if (made) return made;
   const seen = new Set<string>();
-  return [...diagrams, ...pictures, ...micrographs].filter((question) => (seen.has(question.id) ? false : (seen.add(question.id), true)));
+  const out: Station[] = [];
+  const add = (topicId: string, kind: StationKind, questions: readonly Question[]) => {
+    for (const question of questions) {
+      if (seen.has(question.id)) continue;
+      seen.add(question.id);
+      out.push({ question, topicId, kind });
+    }
+  };
+  for (const topic of publishedTopics) {
+    if (topic.subject !== subject) continue;
+    add(topic.id, 'pictures', getTopicQuestions(topic.id).filter((question) => question.type === 'choice' && (question.figure?.spot || (question.usage !== 'learn' && question.image && /^Name the /.test(question.prompt)))));
+    if (models) add(topic.id, '3d', modelStations(topic.id));
+  }
+  for (const topic of PAST_TOPICS[bank] ?? []) add(topic.id, 'pictures', pastQuestionsFor(bank, topic.id).filter((question) => Boolean(question.image)));
+  // The HB1 micrograph atlas (anatomy): every identified micrograph is a station too.
+  if (subject === 'anatomy') for (const question of hb1MicroSpotterQuestions()) add(micrographTopic(question.id)!, 'pictures', [question]);
+  stationsMade.set(key, out);
+  return out;
+}
+
+/** The stations of a spotter with these settings; `models`: whether this device can draw the 3D ones. */
+export function spotterStations(exam: Pick<SpotterSettings, 'subject' | 'topics' | 'stations'>, models = canDrawModels()): Station[] {
+  return (exam.subject === 'all' ? EXAM_SUBJECTS : [exam.subject])
+    .flatMap((subject) => subjectStations(subject, models))
+    .filter((station) => (!exam.topics?.length || exam.topics.includes(station.topicId)) && (!exam.stations || station.kind === exam.stations));
+}
+
+export const spotterPool = (exam: Pick<SpotterSettings, 'subject' | 'topics' | 'stations'>): Question[] => spotterStations(exam).map((station) => station.question);
+
+const topicName = (subject: SubjectId | 'all', id: string) =>
+  getTopic(id)?.title ?? (subject === 'all' ? undefined : PAST_TOPICS[pastCourseForSubject(subject)]?.find((topic) => topic.id === id)?.title) ?? id;
+
+/** The topics of a subject that have stations, in course order, with how many. */
+export function spotterTopics(subject: SubjectId, stations: readonly Station[]): { id: string; title: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const station of stations) counts.set(station.topicId, (counts.get(station.topicId) ?? 0) + 1);
+  const order = [...publishedTopics.filter((topic) => topic.subject === subject).map((topic) => topic.id), ...(PAST_TOPICS[pastCourseForSubject(subject)] ?? []).map((topic) => topic.id)];
+  return [...new Set(order)].filter((id) => counts.has(id)).map((id) => ({ id, title: topicName(subject, id), count: counts.get(id)! }));
+}
+
+/** What an exam covers, for its title: the subject, or the topics picked. */
+export function examCovers(exam: ExamSettings): string | undefined {
+  if (exam.kind === 'mock') return SUBJECT_NAME[bankSubject(exam.bank) ?? 'anatomy'];
+  if (exam.kind === 'drill') return getTopic(exam.topic)?.title;
+  if (exam.kind !== 'spotter' || !exam.topics?.length) return undefined;
+  return exam.topics.length > 2 ? `${exam.topics.length} topics` : exam.topics.map((id) => topicName(exam.subject, id)).join(' and ');
 }
 
 /** "Your weakest 20": the most-missed questions the app can still show. */

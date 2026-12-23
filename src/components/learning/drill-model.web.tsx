@@ -15,21 +15,29 @@ import type { DrillModelProps } from './drill-model-types';
 
 export const DRILL_MODELS = true;
 let saidYes = false;
+const PHONE = 700;
 
 const megabytes = (kb: number) => (kb >= 950 ? `${(kb / 1024).toFixed(1)} MB` : `${Math.max(50, Math.round(kb / 50) * 50)} KB`);
 
-export function DrillModel({ scene, state, onTap }: DrillModelProps) {
+/** Downloads a coming station's model, so its clock starts at once. On phones only after the learner has opened one. */
+export function prefetchDrillModel(scene: string) {
+  if (!DRILL_SCENES[scene] || !(saidYes || window.innerWidth >= PHONE)) return;
+  void fetch(`/sim3d/drills/${scene}.glb?m=${encodeURIComponent(DRILL_MODEL_REVISION)}`).then((answer) => answer.blob()).catch(() => undefined);
+}
+
+export function DrillModel({ scene, state, onTap, onReady }: DrillModelProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const { width } = useWindowDimensions();
   const about = DRILL_SCENES[scene];
-  const [asked, setAsked] = useState(() => saidYes || width >= 700);
+  const [asked, setAsked] = useState(() => saidYes || width >= PHONE);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const frame = useRef<HTMLIFrameElement>(null);
   const tapped = useRef(onTap);
-  useEffect(() => { tapped.current = onTap; });
+  const loaded = useRef(onReady);
+  useEffect(() => { tapped.current = onTap; loaded.current = onReady; });
   const message = useMemo(
     () => JSON.stringify({ type: 'grateapex-drill', ...state, colors: { primary: colors.primary, surface: colors.surface, text: colors.text, border: colors.border } }),
     [state, colors]
@@ -44,7 +52,7 @@ export function DrillModel({ scene, state, onTap }: DrillModelProps) {
     const listen = (event: MessageEvent) => {
       if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return;
       const type = event.data?.type;
-      if (type === 'grateapex-drill-ready') setReady(true);
+      if (type === 'grateapex-drill-ready') { setReady(true); loaded.current?.(); }
       else if (type === 'grateapex-drill-failed') setFailed(true);
       else if (type === 'grateapex-drill-tap' && typeof event.data.ref === 'string') tapped.current?.(event.data.ref);
     };
@@ -63,7 +71,7 @@ export function DrillModel({ scene, state, onTap }: DrillModelProps) {
     );
   }
   return (
-    <View style={[styles.box, { height: width >= 700 ? 380 : 300 }]}>
+    <View style={[styles.box, { height: width >= PHONE ? 380 : 300 }]}>
       <iframe
         key={attempt}
         ref={frame}

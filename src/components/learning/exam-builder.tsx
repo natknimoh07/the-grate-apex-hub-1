@@ -24,6 +24,9 @@ export type BuilderChoice<T extends string> = {
   onChange: (value: T) => void;
 };
 
+/** A choice with its own controls instead of one row of segments. */
+export type BuilderBlock = { label: string; hint?: string; body: ReactNode };
+
 export function ExamBuilder({
   eyebrow,
   title,
@@ -42,7 +45,7 @@ export function ExamBuilder({
   subtitle: string;
   ready: boolean;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any -- each choice has its own value type
-  choices: BuilderChoice<any>[];
+  choices: (BuilderChoice<any> | BuilderBlock)[];
   summary: string;
   available: number;
   emptyMessage: string;
@@ -63,7 +66,7 @@ export function ExamBuilder({
             <View key={choice.label} style={styles.choice}>
               <Text style={styles.label}>{choice.label}</Text>
               {choice.hint ? <Text style={styles.hint}>{choice.hint}</Text> : null}
-              <SegmentedControl label={choice.label} options={choice.options} value={choice.value} onChange={choice.onChange} />
+              {'body' in choice ? choice.body : <SegmentedControl label={choice.label} options={choice.options} value={choice.value} onChange={choice.onChange} />}
             </View>
           ))}
           {children}

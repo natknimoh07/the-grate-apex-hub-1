@@ -462,7 +462,7 @@ export default function LearnScreen() {
     { id: 'scheduled-mocks', icon: 'timer', title: 'Scheduled mock exams', detail: 'Timed one-attempt mocks with set opening times.', onPress: () => router.push(routes.scheduledMocks()) },
     { id: 'planner', icon: 'calendar', title: 'Timetable and plans', detail: 'Your weekly calendar, and a lesson path for your goals.', onPress: () => router.push('/learn/planner' as never) },
     { id: 'mock', icon: 'achievement', title: 'Mock exam', detail: 'A timed paper from the past papers, marked by topic so you know what to revise.', onPress: () => router.push(routes.mockExamBuilder()) },
-    { id: 'spotter', icon: 'image', title: 'Spotter', detail: 'Timed picture stations, like a practical: name what is marked, then move on.', onPress: () => router.push(routes.spotterBuilder()) },
+    { id: 'spotter', icon: 'image', title: 'Spotter', detail: 'Timed stations on pictures and 3D models, like a practical. Pick the topic and the time.', onPress: () => router.push(routes.spotterBuilder()) },
     {
       id: 'weakest', icon: 'trend', title: 'Your weakest 20',
       detail: weakest === 0 ? 'Questions you get wrong will gather here. Get one right twice and it leaves.' : weakestDone ? 'Done today. They come back tomorrow, or go again now.' : 'The questions you miss most, worst first. A few minutes a day.',

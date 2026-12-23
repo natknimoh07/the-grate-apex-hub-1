@@ -18,4 +18,4 @@ export type DrillModelState = {
   view?: Pick<DrillView, 'focus' | 'dir' | 'zoom'>;
 };
 
-export type DrillModelProps = { scene: string; state: DrillModelState; onTap?: (ref: string) => void };
+export type DrillModelProps = { scene: string; state: DrillModelState; onTap?: (ref: string) => void; /** The model has loaded and can be seen. */ onReady?: () => void };

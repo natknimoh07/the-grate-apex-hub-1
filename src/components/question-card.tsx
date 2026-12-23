@@ -35,6 +35,7 @@ import {
   isAnswerCorrect,
   type Question,
   stableShuffle,
+  needsDrillPicture,
 } from '@/data/questions';
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -210,7 +211,7 @@ export function QuestionCard({
 
       {question.id.startsWith('drill:') && (question.type === 'choice' || question.type === 'order') ? (
         <Suspense fallback={null}>
-          <DrillStage question={question} value={value} onChange={onChange} revealed={revealed} />
+          <DrillStage question={question} value={value} onChange={onChange} revealed={revealed} onReady={onPictureReady} />
         </Suspense>
       ) : null}
 
@@ -331,7 +332,7 @@ export function QuestionCard({
           ) : null}
           {stampable && canStampQuestion(question) ? <StampQuestionButton key={`stamp:${question.id}`} question={question} /> : null}
           {/* "Find it" is answered on its picture: a friend would only see the names. */}
-          {question.type === 'choice' && question.find ? null : <ShareQuestionButton key={`share:${question.id}`} question={question} />}
+          {needsDrillPicture(question) ? null : <ShareQuestionButton key={`share:${question.id}`} question={question} />}
           <AiExplain key={question.id} item={{ ...explainItem(question, value), ...(correct ? { picked: null } : {}) }} getLesson={() => aiLessonForQuestion(question)} />
           <QuestionReportLink key={`report:${question.id}`} question={question} place={courseNameForQuestion(question) ?? 'Quiz'} />
         </View>
