@@ -30,6 +30,8 @@ export const XP_RULES = {
   questionOfTheDay: { correct: 15, answered: 5 },
   // 3D atlas quiz ("name the highlighted structure"). Practice, so no penalty.
   atlasQuiz: { completion: 10, bonusAt90: 10, bonusAt75: 5 },
+  // Pathway Lab and Med Term Scramble (Games): each level once, the liver challenge once, and the first scramble of the day.
+  studyGames: { level: 10, liver: 20, daily: 10 },
   labelDiagram: { completion: 10, bonusAt90: 20, bonusAt75: 10 },
   // AI Questions in a lesson (owner, 2026-11-04): finishing a set of 5, 10, 15 or 20 pays that
   // many XP. The AI writes new sets endlessly, so a lesson pays for at most 3 sets a day.

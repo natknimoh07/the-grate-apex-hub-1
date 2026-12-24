@@ -181,7 +181,7 @@ function Invite({ room, uid, busy, error, act, styles }: Shared) {
       {error ? <Text style={styles.error}>{error}</Text> : null}
       <View style={styles.actions}>
         {iAmChallenger ? (
-          <Button label="Withdraw challenge" variant="ghost" loading={busy === 'decline'} onPress={() => void act('decline', () => declineRace(room.id))} />
+          <Button label="Withdraw challenge" onDark variant="ghost" loading={busy === 'decline'} onPress={() => void act('decline', () => declineRace(room.id))} />
         ) : (
           <>
             <Button label="Accept & join room" variant="apex" size="lg" loading={busy === 'accept'} onPress={() => void act('accept', async () => {
@@ -189,7 +189,7 @@ function Invite({ room, uid, busy, error, act, styles }: Shared) {
               void announceRace('race-accepted', room.id, them.uid);
               return next;
             })} />
-            <Button label="Decline" variant="ghost" loading={busy === 'decline'} onPress={() => void act('decline', () => declineRace(room.id))} />
+            <Button label="Decline" onDark variant="ghost" loading={busy === 'decline'} onPress={() => void act('decline', () => declineRace(room.id))} />
           </>
         )}
       </View>
@@ -210,7 +210,7 @@ function Lobby({ room, uid, busy, error, act, styles }: Shared) {
       {error ? <Text style={styles.error}>{error}</Text> : null}
       <View style={styles.actions}>
         {!iAmReady ? <Button label="I'm ready" variant="apex" size="lg" trailing="⚔" loading={busy === 'ready'} onPress={() => void act('ready', () => readyRace(room.id))} /> : null}
-        <Button label="Leave room" variant="ghost" loading={busy === 'leave'} onPress={() => void act('leave', async () => {
+        <Button label="Leave room" onDark variant="ghost" loading={busy === 'leave'} onPress={() => void act('leave', async () => {
           await leaveRace(room.id);
           router.replace('/social');
         })} />
@@ -355,16 +355,16 @@ function Play({ room, uid, act, apply, styles }: Shared) {
       </View>
       {problem ? <Text style={styles.error}>{problem}</Text> : null}
       <View style={styles.playActions}>
-        <Button label="Skip (0 XP)" variant="secondary" disabled={Boolean(feedback)} onPress={() => void pick('skip')} />
+        <Button label="Skip (0 XP)" onDark variant="secondary" disabled={Boolean(feedback)} onPress={() => void pick('skip')} />
         {leaving ? (
           <>
             <Text style={styles.muted}>Leave? You finish with {mine.score} XP.</Text>
             <Button label="Leave battle" variant="danger" size="sm" onPress={() => void act('leave', async () => {
               await leaveRace(room.id);
             })} />
-            <Button label="Keep playing" variant="ghost" size="sm" onPress={() => setLeaving(false)} />
+            <Button label="Keep playing" onDark variant="ghost" size="sm" onPress={() => setLeaving(false)} />
           </>
-        ) : <Button label="Leave" variant="ghost" size="sm" onPress={() => setLeaving(true)} />}
+        ) : <Button label="Leave" onDark variant="ghost" size="sm" onPress={() => setLeaving(true)} />}
       </View>
       {Platform.OS === 'web' ? <Text style={styles.hint}>Keys: 1–{question.options.length} or A–{LETTERS[question.options.length - 1]} to answer · S to skip</Text> : null}
     </Arena>
@@ -473,8 +473,8 @@ function Results({ room, uid, busy, error, act, styles }: Shared) {
         ) : (
           <Button label="Rematch" variant="apex" size="lg" trailing="⚔" loading={busy === 'rematch'} onPress={() => void rematch()} />
         )}
-        <Button label={review ? 'Hide answers' : 'See the answers'} variant="secondary" onPress={() => setReview((open) => !open)} />
-        <Button label="Back to Connect" variant="ghost" onPress={() => router.replace('/social')} />
+        <Button label={review ? 'Hide answers' : 'See the answers'} onDark variant="secondary" onPress={() => setReview((open) => !open)} />
+        <Button label="Back to Connect" onDark variant="ghost" onPress={() => router.replace('/social')} />
       </View>
       {review ? (
         <View style={styles.review}>
@@ -516,7 +516,7 @@ function Closed({ room, uid, busy, error, act, styles }: Shared) {
             void announceRace('race', next.id, them.uid);
             router.replace({ pathname: '/social/battle', params: { room: next.id } } as never);
           })} />
-          <Button label="Back to Connect" variant="ghost" onPress={() => router.replace('/social')} />
+          <Button label="Back to Connect" onDark variant="ghost" onPress={() => router.replace('/social')} />
         </View>
       </View>
     </Arena>

@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
@@ -34,6 +34,9 @@ import { friendlyError } from '@/lib/errors';
 // questions and a difficulty. A battle is a live room refereed by the server
 // (components/social/battle-room.tsx, data/battle-rooms.ts). Battles from before then
 // (each played in your own time) are kept under "Earlier".
+/** Every class can race on medical terms (questions from Med Term Scramble). */
+const MEDICAL_TERMS = { id: 'med-terms', name: 'Medical terms' };
+
 export function BattlesCard() {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
@@ -63,6 +66,16 @@ export function BattlesCard() {
   const refreshRooms = useRef<(() => void) | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // `/social?battle=<course id>`: straight to a new battle on that course (Med Term Scramble's race button).
+  const { battle: wanted } = useLocalSearchParams<{ battle?: string }>();
+  useEffect(() => {
+    if (!wanted) return;
+    setCourseKey(`hb:${wanted}`);
+    setPicking(true);
+    setOpen(true);
+    router.setParams({ battle: '' });
+  }, [wanted]);
 
   // Live only while Connect is on screen: the listeners follow every opponent's
   // profile, and Connect stays open in the background once visited.
@@ -128,7 +141,7 @@ export function BattlesCard() {
   // Courses to battle on: the learner's class courses, else HB2's three (this app's own topics).
   const courses = useMemo(() => {
     const mine = legacyCoursesForClass(readClassSelection(user?.user_metadata));
-    return (mine.length ? mine : HB2_COURSES).map((course) => ({ kind: 'hb' as const, id: course.id, name: course.name }));
+    return [...(mine.length ? mine : HB2_COURSES), MEDICAL_TERMS].map((course) => ({ kind: 'hb' as const, id: course.id, name: course.name }));
   }, [user?.user_metadata]);
 
   const defaultPeople = useMemo(() => {

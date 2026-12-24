@@ -143,7 +143,7 @@ export function ApexDone({ title, stats, xp, onAgain, onLeave }: { title: string
       </View>
       <View style={styles.actions}>
         <Button label="Run again" variant="apex" trailing="⚡" onPress={onAgain} />
-        <Button label="Leave the arena" variant="ghost" onPress={onLeave} />
+        <Button label="Leave the arena" onDark variant="ghost" onPress={onLeave} />
       </View>
     </Arena>
   );

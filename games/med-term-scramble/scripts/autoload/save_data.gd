@@ -30,6 +30,12 @@ var profile: Dictionary:
 func _ready() -> void:
 	data = _defaults()
 	_merge(data, _read())
+	# the category's spelling changed
+	var cc: Dictionary = stats["category_correct"]
+	if cc.has("Hematology"):
+		cc["Haematology"] = int(cc.get("Haematology", 0)) + int(cc["Hematology"])
+		cc.erase("Hematology")
+	AppLink.progress_received.connect(_take_in)
 	if String(profile.get("id", "")) == "":
 		profile["id"] = "p" + str(randi() % 900000 + 100000) + str(Time.get_ticks_usec() % 1000)
 	save()
@@ -44,6 +50,11 @@ func _defaults() -> Dictionary:
 		"achievements": {},
 		"settings": {"sfx": true, "music": true, "volume": 0.8, "music_volume": 0.4, "theme": "auto", "reduced_motion": false},
 		"leaderboard": [],
+		"stars": {},       # "<pack>:<level>" -> best stars of the word-part levels
+		"repairs": {},     # missed TERM -> {due, step, at}: comes back after 1, 3, 7, 21 days
+		"recent": [],      # terms asked lately, newest first
+		"owner": "",      # the account this copy belongs to
+		"epoch": 0,        # when progress was last reset
 	}
 
 
@@ -75,6 +86,7 @@ func _write() -> void:
 
 func save() -> void:
 	_write()
+	AppLink.progress_changed()
 	changed.emit()
 
 
@@ -122,13 +134,21 @@ func record_round(s: Dictionary) -> Dictionary:
 	var round_correct := 0
 	var round_wrong := 0
 	for r in results:
+		var term := String(r.get("term", ""))
+		if GameData.by_word.has(term):
+			if bool(r.get("correct", false)):
+				AppLink.right(data["repairs"], term)
+			else:
+				AppLink.missed(data["repairs"], term)
+			data["recent"].erase(term)
+			data["recent"].push_front(term)
 		stats["questions"] = int(stats["questions"]) + 1
 		round_wrong += int(r.get("wrong_tries", 0))
 		if bool(r.get("correct", false)):
 			round_correct += 1
 			var t := float(r.get("time", 0.0))
 			stats["total_time"] = float(stats["total_time"]) + t
-			if float(stats["fastest"]) <= 0.0 or t < float(stats["fastest"]):
+			if s.get("mode", "") != "parts" and (float(stats["fastest"]) <= 0.0 or t < float(stats["fastest"])):
 				stats["fastest"] = t
 			var cc: Dictionary = stats["category_correct"]
 			var cat := String(r.get("category", ""))
@@ -142,6 +162,11 @@ func record_round(s: Dictionary) -> Dictionary:
 	if not results.is_empty():
 		stats["games"] = int(stats["games"]) + 1
 
+	if data["recent"].size() > 30:
+		data["recent"].resize(30)
+	var star_key := "%s:%s" % [s.get("pack", ""), s.get("level", "")]
+	if String(s.get("pack", "")) != "":
+		data["stars"][star_key] = maxi(pack_stars(s["pack"], s["level"]), int(s["stars"]))
 	var score := int(s.get("score", 0))
 	var xp_gained := 0
 	if not results.is_empty():
@@ -169,6 +194,10 @@ func record_round(s: Dictionary) -> Dictionary:
 
 	var new_rank: int = rank_info(int(data["xp"]))["index"]
 	save()
+	if String(s.get("pack", "")) != "":
+		AppLink.round_done(star_key, String(s["mode_title"]))
+	elif results.size() >= 5 and round_correct >= 3:
+		AppLink.round_done("day:" + AppLink.day(), "first round of the day")
 	return {"xp_gained": xp_gained, "xp": int(data["xp"]), "old_rank": old_rank, "new_rank": new_rank,
 		"rank_up": new_rank > old_rank, "new_achievements": new_achievements}
 
@@ -190,9 +219,70 @@ func _achievement_met(a: Dictionary, r: Dictionary) -> bool:
 	return false
 
 
+func pack_stars(pack: String, level: String) -> int:
+	return int(data["stars"].get("%s:%s" % [pack, level], 0))
+
+
+## Missed terms waiting to be asked again today.
+func due_terms() -> Array:
+	return AppLink.due(data["repairs"]).filter(func(t): return GameData.by_word.has(t))
+
+
+## What the learner's account keeps (see AppLink).
+func shared_progress() -> Dictionary:
+	var n := {"xp": int(data["xp"])}
+	for k in data["stars"].keys():
+		n["s:" + String(k)] = int(data["stars"][k])
+	for k in data["achievements"].keys():
+		n["a:" + String(k)] = 1
+	return {"epoch": data["epoch"], "numbers": n, "repairs": data["repairs"]}
+
+
+func _take_in(p: Dictionary) -> void:
+	var epoch := float(p.get("epoch", 0))
+	# another learner on this browser starts from their own account, not from the last one's stars
+	var owner := String(p.get("owner", ""))
+	if owner != "" and owner != String(data["owner"]):
+		if String(data["owner"]) != "":
+			_clear()
+			data["epoch"] = epoch
+		data["owner"] = owner
+		_write()
+	AppLink.progress_changed()   # the account may lack what was done here
+	if epoch < float(data["epoch"]):
+		return
+	var before := JSON.stringify(shared_progress())
+	if epoch > float(data["epoch"]):
+		_clear()
+		data["epoch"] = epoch
+	var n: Dictionary = p.get("numbers", {})
+	for k in n.keys():
+		var key := String(k)
+		if key == "xp":
+			data["xp"] = maxi(int(n[k]), int(data["xp"]))
+		elif key.begins_with("s:"):
+			data["stars"][key.substr(2)] = maxi(int(n[k]), int(data["stars"].get(key.substr(2), 0)))
+		elif key.begins_with("a:") and not data["achievements"].has(key.substr(2)):
+			data["achievements"][key.substr(2)] = Time.get_date_string_from_system()
+	AppLink.merge_repairs(data["repairs"], p.get("repairs", {}))
+	if JSON.stringify(shared_progress()) == before:
+		return
+	save()
+	if Router.current_name in ["menu", "packs"]:
+		Router.go(Router.current_name, Router.current_params)
+
+
 func reset_progress() -> void:
+	_clear()
+	data["epoch"] = AppLink.now_ms()
+	save()
+
+
+func _clear() -> void:
 	data["xp"] = 0
 	data["stats"] = _default_stats()
 	data["achievements"] = {}
 	data["leaderboard"] = []
-	save()
+	data["stars"] = {}
+	data["repairs"] = {}
+	data["recent"] = []

@@ -16,7 +16,7 @@ func build() -> void:
 	head.add_child(UI.eyebrow("Competitive medical terminology"))
 	head.add_child(UI.title("Med Term", 60))
 	head.add_child(_logo_tiles())
-	head.add_child(UI.label("Unscramble medical terms against the clock. Build streaks, climb the ranks, challenge friends.", 17, "muted"))
+	head.add_child(UI.label("Unscramble medical terms against the clock, or build them from their parts. Climb the ranks, challenge friends.", 17, "muted"))
 
 	# Profile card
 	var info := SaveData.rank_info(int(SaveData.data["xp"]))
@@ -33,6 +33,12 @@ func build() -> void:
 	var next_txt := "Max rank reached" if int(info["next"]) < 0 else "%d / %d XP to next rank" % [int(SaveData.data["xp"]), int(info["next"])]
 	pc.add_child(UI.label(next_txt, 13, "muted", "mono"))
 
+	var due := SaveData.due_terms().size()
+	if due > 0:
+		var again := UI.button("%d missed term%s to meet again" % [due, "" if due == 1 else "s"], "accent", 54)
+		again.pressed.connect(func(): Router.go("parts", {"mix": true}))
+		content.add_child(again)
+
 	var play := UI.button("Single player", "primary", 64)
 	play.add_theme_font_size_override("font_size", 22)
 	play.pressed.connect(func(): Router.go("modes"))
@@ -45,10 +51,11 @@ func build() -> void:
 	grid.add_theme_constant_override("v_separation", 12)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_child(grid)
-	var items := [["Multiplayer", "multi", "accent"], ["Practice", "setup", "ghost"], ["Progress", "progress", "ghost"], ["Settings", "settings", "ghost"]]
+	var items := [["Multiplayer", "multi", "accent"], ["Word parts", "packs", "ghost"], ["Practice", "setup", "ghost"], ["Progress", "progress", "ghost"], ["Settings", "settings", "ghost"]]
 	for it in items:
 		var b := UI.button(String(it[0]), String(it[2]), 54)
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		b.add_theme_font_size_override("font_size", 16)
 		var target := String(it[1])
 		if target == "setup":
 			b.pressed.connect(func(): Router.go("setup", {"mode": "practice"}))

@@ -28,6 +28,8 @@ type ButtonProps = {
   style?: StyleProp<ViewStyle>;
   accessibilityLabel?: string;
   accessibilityHint?: string;
+  /** On a page that is dark in every theme (the battle and Apex arena): light words and border. */
+  onDark?: boolean;
   shortcut?: string; // keyboard hint shown on web, e.g. "Enter"
 };
 
@@ -48,6 +50,7 @@ export function Button({
   style,
   accessibilityLabel,
   accessibilityHint,
+  onDark,
   shortcut,
 }: ButtonProps) {
   const styles = useThemedStyles(createStyles);
@@ -59,12 +62,15 @@ export function Button({
         ? '#0A1F5C'
         : variant === 'danger'
           ? '#FFFFFF'
-          : colors.text;
+          : onDark
+            ? colors.apexText
+            : colors.text;
   const trailingIcon = trailing ? (TRAILING_ICONS[trailing] ?? (trailing as IconName)) : null;
   const iconSize = size === 'sm' ? 15 : size === 'lg' ? 19 : 17;
   const filled = variant === 'primary' || variant === 'gold' || variant === 'apex' || variant === 'danger';
   const inactive = Boolean(disabled) && !loading;
-  const labelColor = inactive ? colors.textTertiary : textColor;
+  const dark = Boolean(onDark) && !filled;
+  const labelColor = inactive ? (dark ? colors.apexMuted : colors.textTertiary) : textColor;
 
   // The original app's pill buttons (ui.tsx): a soft gradient of the button's
   // colour, fully rounded. The Originals uses them for every button; Hybrid for
@@ -86,7 +92,7 @@ export function Button({
   // Originate (docs/design-system.md): solid fills, radius 10, no sheen,
   // shadow or lift. Hover darkens the fill (or border); a press settles in.
   const originate = experience === 'originate';
-  const legacyLabel = originals && !filled ? { color: inactive ? colors.textTertiary : colors.textSecondary } : null;
+  const legacyLabel = originals && !filled && !dark ? { color: inactive ? colors.textTertiary : colors.textSecondary } : null;
 
   return (
     <Interactive
@@ -110,6 +116,8 @@ export function Button({
         hovered && !inactive && originate && (variant === 'gold' || variant === 'apex' || variant === 'danger') && styles.o_filledHover,
         hovered && filled && !inactive && !originals && !originate && styles.lift,
         pillStyle,
+        dark && (variant === 'secondary' ? styles.darkSecondary : styles.darkGhost),
+        hovered && dark && !inactive && styles.darkHover,
         // The original's TouchableOpacity: a press only dims the button.
         pressed && (originals ? styles.pillPressed : originate ? styles.o_pressed : styles.pressed),
         style,
@@ -178,6 +186,9 @@ function createStyles(colors: ThemeColors) {
     ghostHover: { backgroundColor: colors.surfaceMuted },
     gold: { backgroundColor: colors.accent },
     goldHover: { boxShadow: 'inset 0px 1px 0px rgba(255,255,255,0.3), 0px 8px 22px rgba(253, 192, 10, 0.35)' } as ViewStyle,
+    darkGhost: { backgroundColor: 'transparent' },
+    darkSecondary: { backgroundColor: 'transparent', borderColor: colors.apexMuted },
+    darkHover: { backgroundColor: colors.apexSurface },
     danger: { backgroundColor: colors.error },
     dangerHover: { opacity: 0.94 },
     apex: { backgroundColor: '#FDC00A' },

@@ -13,6 +13,14 @@ func build() -> void:
 	content.add_child(UI.title("Multiplayer"))
 	content.add_child(UI.label("Everyone gets the same scrambles at the same time. Fastest accurate solver wins.", 16, "muted"))
 
+	if AppLink.inside:
+		var ac := UI.card(content, 10, "eosin")
+		ac.add_child(UI.label("Race a friend for XP", 22, "fg", "display"))
+		ac.add_child(UI.label("Challenge someone you follow in GrAte Apex Battles, on these same terms. They get an alert.", 15, "muted"))
+		var race := UI.button("Open Battles", "accent", 48)
+		race.pressed.connect(func(): AppLink.send({"type": "open", "page": "battles"}))
+		ac.add_child(race)
+
 	var nc := UI.card(content, 10)
 	nc.add_child(UI.label("YOUR NAME", 13, "muted", "mono"))
 	name_edit = UI.line_edit(SaveData.player_name(), "Display name")

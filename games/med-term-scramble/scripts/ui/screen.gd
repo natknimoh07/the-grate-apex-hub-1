@@ -96,6 +96,25 @@ func build() -> void:
 	pass
 
 
+## Keeps `c` (a Start button) in view at the bottom while the rest of the screen scrolls.
+func bottom_bar(c: Control) -> void:
+	var bar := PanelContainer.new()
+	bar.add_theme_stylebox_override("panel", Style.box(Style.c("bg"), Style.c("line"), 0, 0, Vector4(16, 10, 16, 14)))
+	bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	add_child(bar)
+	var holder := MarginContainer.new()
+	bar.add_child(holder)
+	holder.add_child(c)
+	var fit := func():
+		var side := int(maxf(0.0, (size.x - MAX_WIDTH) / 2.0))
+		holder.add_theme_constant_override("margin_left", side)
+		holder.add_theme_constant_override("margin_right", side)
+	resized.connect(fit)
+	fit.call()
+	scroll.offset_bottom = -(c.get_combined_minimum_size().y + 24.0)
+
+
 func top_bar(back_text: String = "‹ Menu", back_target: String = "menu") -> HBoxContainer:
 	var row := UI.hbox(10)
 	content.add_child(row)

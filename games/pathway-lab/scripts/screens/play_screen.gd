@@ -777,7 +777,7 @@ func _attempt(i: int, piece: Dictionary) -> void:
 	else:
 		Audio.play("wrong")
 		_explain(piece)
-		_say("bad", "That piece does not fit this gap. Read its explanation and try another.")
+		_say("bad", "That piece belongs to another pathway. Read about it, then try again." if r.home_of(piece) < 0 else "That piece does not fit this gap. Read its explanation and try another.")
 		UI.float_text(self, "-15", at, "bad")
 		if _cells.has(i):
 			UI.shake(_cells[i])

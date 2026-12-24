@@ -131,7 +131,7 @@ export default function GamesScreen() {
       <Card tone="muted" style={styles.note}>
         <Icon name="info" size={18} color={colors.textSecondary} />
         <Text style={styles.noteText}>
-          Progress is saved in this browser. Games you have opened also work offline.
+          Pathway Lab and Med Term Scramble keep your stars on your account. Golden Hour saves in this browser. Games you have opened also work offline.
         </Text>
       </Card>
     </Screen>

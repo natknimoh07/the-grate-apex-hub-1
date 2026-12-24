@@ -19,7 +19,7 @@ func build() -> void:
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_child(grid)
 	_stat(grid, "%d / %d" % [done, total], "Pathways complete")
-	_stat(grid, "%d / %d" % [SaveData.stars_total(), total * 6], "Stars")
+	_stat(grid, "%d / %d" % [SaveData.stars_total(), PD.stars_possible(PD.pathways)], "Stars")
 	_stat(grid, str(studied), "Studied")
 	_stat(grid, "%d (best %d)" % [SaveData.daily_streak(), int(SaveData.data["daily"]["best_streak"])], "Daily streak")
 
@@ -30,7 +30,7 @@ func build() -> void:
 		var d := list.filter(func(p): return SaveData.completed(String(p["id"]))).size()
 		var st := 0
 		for p in list:
-			st += SaveData.stars(String(p["id"]), "fill") + SaveData.stars(String(p["id"]), "arrange")
+			st += SaveData.stars_of(p)
 		var row := UI.hbox(10)
 		sc.add_child(row)
 		row.add_child(UI.label(subj, 16, "fg", "bold"))
@@ -49,7 +49,7 @@ func build() -> void:
 		var row := UI.hbox(10)
 		rc.add_child(row)
 		row.add_child(UI.marker("e", 12, Style.accent_for(PD.color(p))))
-		row.add_child(UI.label("%s · %s" % [p["name"], "Fill" if it["mode"] == "fill" else "Arrange"], 15, "fg"))
+		row.add_child(UI.label("%s · %s" % [p["name"], PD.MODES[it["mode"]]["title"]], 15, "fg"))
 		row.add_child(UI.stars(int(it["stars"]), 14))
 		row.add_child(UI.label(str(int(it["score"])), 14, "muted", "mono", false))
 

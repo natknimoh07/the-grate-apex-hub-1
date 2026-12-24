@@ -34,19 +34,19 @@ export const STUDY_GAMES: readonly StudyGame[] = [
   {
     id: 'med-term-scramble',
     title: 'Med Term Scramble',
-    tagline: 'Unscramble medical terms against the clock.',
+    tagline: 'Unscramble medical terms, or build them from their parts.',
     description:
-      'Solve scrambled medical terms from a clinical clue before time runs out. Build streaks, try Medical Rush and Case Mode, and challenge classmates in live multiplayer rooms.',
+      'Solve scrambled terms from a clinical clue before time runs out, with Medical Rush, Case Mode and live rooms. Now with Word Parts: learn what each part means, build terms from the parts, read new ones, then name what the patient has. Terms you miss come back.',
     href: '/games/med-term-scramble',
     buildPath: '/game-builds/med-term-scramble/play.html',
-    tags: ['112 terms', '14 subjects', 'Single player', 'Multiplayer'],
+    tags: ['309 terms', '12 word-part packs', 'Earns XP', 'Single player', 'Multiplayer'],
     loadingColor: '#14101e',
     connectText: 'Race your classmates to unscramble medical terms in a live room, or play solo.',
     genre: 'Word game',
     cover: { src: '/images/games/med-term-scramble-v1.jpg', width: 736, height: 981, alt: 'A Scrabble board full of words beside a score sheet' },
     accent: '#FDC00A',
     bestFor: 'You want to drill medical terminology, alone or against classmates.',
-    steps: ['Read the clinical clue', 'Unscramble the term before time runs out', 'Keep your streak going or race friends live'],
+    steps: ['Learn the word parts: hypo, glyc, aemia', 'Build terms, or unscramble them against the clock', 'Climb the ranks or race friends live'],
   },
   {
     id: 'golden-hour',
@@ -67,18 +67,18 @@ export const STUDY_GAMES: readonly StudyGame[] = [
   {
     id: 'pathway-lab',
     title: 'Pathway Lab',
-    tagline: 'Put the pathways back together, one enzyme at a time.',
+    tagline: 'Build a pathway, run it, then find what broke.',
     description:
-      '70 pathways from biochemistry, physiology, anatomy and immunology. Learn a pathway step by step, then drag the missing enzymes and molecules into place or put the shuffled steps back in order. Combos, stars, a daily pathway and practice on the steps you miss.',
+      '73 pathways from biochemistry, physiology, anatomy and immunology. Learn one step by step, fill in what is missing or put the steps back in order. On 15 of them, also run the pathway to count its energy, and find the broken enzyme from the patient. Steps you miss come back.',
     href: '/games/pathway-lab',
     buildPath: '/game-builds/pathway-lab/play.html',
-    tags: ['70 pathways', '634 steps', 'Learn mode', 'Single player'],
+    tags: ['73 pathways', 'Run it and Fix it', 'Earns XP', 'Single player'],
     loadingColor: '#0d1215',
     genre: 'Puzzle',
     cover: { src: '/images/games/pathway-lab-v1.jpg', width: 736, height: 735, alt: 'Handwritten notes on pyruvate oxidation, oxidative phosphorylation and carbohydrate metabolism' },
     accent: '#5FCB7E',
-    bestFor: 'You are learning a pathway and want to know every enzyme and step.',
-    steps: ['Learn a pathway step by step', 'Drag the missing enzymes and molecules into place', 'Earn stars and replay the steps you miss'],
+    bestFor: 'You are learning a pathway and want to understand it, not only name it.',
+    steps: ['Learn a pathway, then fill in what is missing', 'Run it: energy, meals and fasting', 'Fix it: find the broken step from the patient'],
   },
 ];
 
