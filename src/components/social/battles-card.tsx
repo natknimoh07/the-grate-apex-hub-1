@@ -2,6 +2,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { CourseCoverImage } from '@/components/learning/course-cover';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -10,12 +11,13 @@ import { Pill } from '@/components/ui/pill';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Sheet } from '@/components/ui/sheet';
 import { Text, TextInput } from '@/components/ui/text';
-import { Type, type ThemeColors } from '@/constants/theme';
+import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { acceptBattle, type Battle, battleRecord, battleStatus, type BattleStatus, declineBattle, watchBattles } from '@/data/battles';
 import { available, BATTLE_RULES, type BankCourse, type BattleCount, type BattleDifficulty, DIFFICULTY_OPTIONS, difficultyName, tierFor } from '@/data/battle-race-rules';
 import { acceptRace, createRace, declineRace, loadBattleIndex, raceView, seedBattleBlockListToLive, type RaceRoom, type RaceStats, serverNow, watchMyRaces } from '@/data/battle-rooms';
 import { announceBattleResult, announceRace } from '@/lib/web-push';
 import { readClassSelection } from '@/data/class-curriculum';
+import { BATTLE_COVER } from '@/data/course-covers';
 import { locallyBlockedLearners } from '@/data/community';
 import { HB2_COURSES } from '@/data/hb2-study';
 import { legacyCoursesForClass } from '@/data/legacy-study';
@@ -213,8 +215,9 @@ export function BattlesCard() {
   return (
     <>
       <PressableCard onPress={() => setOpen(true)} accessibilityLabel="Battles" style={styles.entry}>
-        <View style={styles.entryIcon}>{originals ? <Text style={styles.emoji}>⚔️</Text> : <Icon name="challenge" size={22} color={colors.accentText} />}</View>
-        <View style={styles.flex}>
+        {/* Laid out and sized like the Games card (owner, 2026-12-24). */}
+        <CourseCoverImage cover={BATTLE_COVER} style={styles.cover} />
+        <View style={styles.entryBody}>
           <Text style={styles.entryTitle}>Battles</Text>
           <Text style={styles.entryText}>Race a friend through the same questions, live. Most XP wins.</Text>
         </View>
@@ -477,9 +480,9 @@ const OPEN = new Set<BattleStatus>(['incoming-challenge', 'waiting-for-you', 'wa
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, minWidth: 0 },
-    entry: { flexDirection: 'row', alignItems: 'center', gap: 14, borderColor: colors.accent + '66' },
-    entryIcon: { width: 44, height: 44, borderRadius: 14, backgroundColor: colors.accentSubtle, alignItems: 'center', justifyContent: 'center' },
-    emoji: { fontSize: 24 },
+    entry: { flexDirection: 'row', alignItems: 'center', gap: 14, flexWrap: 'wrap', borderColor: colors.accent + '66' },
+    cover: { width: 120, height: 72, borderRadius: Radius.sm },
+    entryBody: { flex: 1, minWidth: 140 },
     entryTitle: { ...Type.headline, color: colors.text },
     entryText: { fontSize: 13, color: colors.textSecondary, marginTop: 2 },
     stats: { flexDirection: 'row', justifyContent: 'space-between', padding: 16, borderRadius: 16, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surfaceMuted, marginBottom: 14 },

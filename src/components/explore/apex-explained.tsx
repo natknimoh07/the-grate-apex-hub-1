@@ -2,14 +2,16 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { CourseCoverImage } from '@/components/learning/course-cover';
 import { CardGrid } from '@/components/ui/card-grid';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { Text } from '@/components/ui/text';
 import { YoutubePlayer } from '@/components/ui/youtube-player';
-import { Type, type ThemeColors } from '@/constants/theme';
+import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { type ApexSubjectId, type ApexVideo, APEX_VIDEOS, chapterSeconds, thumbnailUrl, videosBySubject } from '@/data/apex-explained';
+import { APEX_EXPLAINED_COVER } from '@/data/course-covers';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // Explore → Apex Explained. Three taps: the Apex Explained button, then a subject,
@@ -70,8 +72,9 @@ export function ApexExplainedSection({ style }: { style?: object }) {
         accessibilityHint={open ? 'Hides the subjects' : 'Shows the subjects'}
         style={styles.entry}
       >
-        <View style={styles.entryIcon}><Icon name="play" size={18} color={colors.onPrimary} filled /></View>
-        <View style={styles.flex}>
+        {/* Laid out and sized like the Games card (owner, 2026-12-24). */}
+        <CourseCoverImage cover={APEX_EXPLAINED_COVER} style={styles.cover} />
+        <View style={styles.entryBody}>
           <View style={styles.titleRow}>
             <Text style={styles.entryTitle}>Apex Explained</Text>
             <Pill label={`${APEX_VIDEOS.length} videos`} tone="gold" />
@@ -118,9 +121,9 @@ export function ApexExplainedSection({ style }: { style?: object }) {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    flex: { flex: 1, minWidth: 180, gap: 3 },
-    entry: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-    entryIcon: { width: 42, height: 42, borderRadius: 13, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+    entry: { flexDirection: 'row', alignItems: 'center', gap: 14, flexWrap: 'wrap' },
+    cover: { width: 120, height: 72, borderRadius: Radius.sm },
+    entryBody: { flex: 1, minWidth: 140, gap: 3 },
     titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
     entryTitle: { ...Type.title3, color: colors.text },
     entryText: { fontSize: 13.5, lineHeight: 19, color: colors.textSecondary },
