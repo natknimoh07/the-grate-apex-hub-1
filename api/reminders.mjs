@@ -20,6 +20,12 @@
 // attempts are read from grate-apex-live, where learners' records are, and from the main project for learners who
 // have not moved yet (_learning-home.mjs; needs LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT).
 //
+// WHEN THE MAIN PROJECT IS OUT OF FREE READS (429, most afternoons; owner, 2026-12-24) the slots still go out:
+// what was sent (systemStatus/pushSlots) is kept in grate-apex-8, with a copy of each learner's devices and switches
+// (reminderCopies/{uid}, server only: no rule opens it), renewed by every run that can read the main project and
+// used for at most two days (COPY_KEEPS_MS). Quest ticks are not copied, so on such a run a learner may be asked about
+// a habit already done. Without grate-apex-8's account in Vercel everything stays in the main project, as before.
+//
 // Scheduled pushes that no learner's app can send for itself, because the
 // app is closed when they are due (the streak and review jobs below are the earlier, once-a-day versions):
 //  - STREAK: "your N-day streak is at risk" for learners whose last lesson was
@@ -38,6 +44,7 @@
 import webpush from 'web-push';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
+import { alertsHomeAccount } from './_alerts-home.mjs';
 import { learningPlaces, newestRecord } from './_learning-home.mjs';
 import { slotClock, inQuietHours, inReminderHours, isSundayLocal, leagueNudge, leagueWeek, localDay, localWeekStart, mergeDevices, dueSlot, openSlotKeys, pushAddress, REVIEW_MIN_DUE, recentSlotKeys, reviewDueCount, SLOT_AWAY_DAYS, slotAllowedByLimit, slotKey, slotMessage, streakAtRisk, weeklySummary } from './_push-logic.mjs';
 
@@ -47,6 +54,18 @@ const SITE = 'https://grateapex.vercel.app';
 const PROJECT = 'grate-apex';
 const DB = `projects/${PROJECT}/databases/(default)/documents`;
 const MAX_PUSHES = 2000; // a safety stop for one run
+const COPY_KEEPS_MS = 2 * 86_400_000; // how old the copy of devices and switches may be when it is used
+
+/** A read that was refused; `db` and `status` say where and why. */
+class ReadError extends Error {
+  constructor(what, status, db) {
+    super(`Could not read ${what} (${status}).`);
+    this.status = status;
+    this.db = db;
+  }
+}
+/** The main project has no free reads left (429) or is down: the slots can go on from the copies in grate-apex-8. */
+const mainIsOut = (problem) => problem instanceof ReadError && problem.db === DB && (problem.status === 429 || problem.status >= 500);
 
 function plain(value) {
   if (!value || typeof value !== 'object') return undefined;
@@ -76,7 +95,7 @@ async function getMany(token, collection, ids, fields, db = DB) {
       method: 'POST',
       body: JSON.stringify({ documents: ids.slice(i, i + 100).map((id) => `${db}/${collection}/${id}`), mask: { fieldPaths: fields } }),
     }, db);
-    if (!response.ok) throw new Error(`Could not read ${collection} (${response.status}).`);
+    if (!response.ok) throw new ReadError(collection, response.status, db);
     for (const row of await response.json()) if (row.found) out.set(idOf(row.found), fieldsOf(row.found));
   }
   return out;
@@ -107,7 +126,7 @@ async function activeLearners(places, since, fields) {
         },
       }),
     }, place.db);
-    if (!response.ok) throw new Error(`Could not read active learners from ${place.name} (${response.status}).`);
+    if (!response.ok) throw new ReadError(`active learners from ${place.name}`, response.status, place.db);
     return (await response.json()).filter((row) => row.document).map((row) => ({ ...fieldsOf(row.document), id: idOf(row.document), place }));
   }));
   const byId = new Map();
@@ -349,13 +368,93 @@ async function leagueJob(token, now) {
 // ── The day's slots ───────────────────────────────────────────────────
 const STATE_PATH = '/systemStatus/pushSlots';
 
+/** Where the slots keep their own records: grate-apex-8 (`own`), or the main project when its account is not set. */
+async function slotsHome(mainToken) {
+  const account = alertsHomeAccount();
+  if (!account) return { db: DB, token: mainToken, own: false };
+  return { db: `projects/${account.project_id || 'grate-apex-8'}/databases/(default)/documents`, token: await adminToken(account), own: true };
+}
+
 /** What the last runs wrote down. A read that fails stops the run: sending without it could send a reminder twice. */
-async function readSlotState(token) {
-  const response = await api(token, STATE_PATH);
-  if (response.status === 404) return { state: {}, version: null };
-  if (!response.ok) throw new Error(`Could not read the reminders already sent (${response.status}).`);
-  const doc = await response.json();
-  return { state: fieldsOf(doc), version: doc.updateTime ?? null };
+async function readSlotState(home, mainToken) {
+  const read = async (token, db) => {
+    const response = await api(token, STATE_PATH, {}, db);
+    if (response.status === 404) return { state: {}, version: null };
+    if (!response.ok) throw new ReadError('the reminders already sent', response.status, db);
+    const doc = await response.json();
+    return { state: fieldsOf(doc), version: doc.updateTime ?? null };
+  };
+  const found = await read(home.token, home.db);
+  // The first run in grate-apex-8 starts from what the main project wrote down before.
+  if (home.own && found.version === null) return { state: (await read(mainToken, DB)).state, version: null };
+  return found;
+}
+
+// ── The copy of devices and switches in grate-apex-8 ──────────────────
+/** What a reminder needs to know about a learner, as text (always in the same order, so it can be compared). */
+const copyOf = (user) => JSON.stringify({
+  webPush: (Array.isArray(user.webPush) ? user.webPush : []).map((device) => ({
+    endpoint: device?.endpoint, keys: { p256dh: device?.keys?.p256dh, auth: device?.keys?.auth }, tz: device?.tz, hour: device?.hour,
+  })),
+  prefs: Object.fromEntries(Object.entries(user.preferences?.notification_preferences ?? {}).sort(([a], [b]) => (a < b ? -1 : 1))),
+});
+
+/** Writes the copies that changed. True when every one is up to date; a failure never stops the reminders. */
+async function saveCopies(home, users) {
+  try {
+    const old = await getMany(home.token, 'reminderCopies', [...users.keys()], ['data'], home.db);
+    const changed = [...users].map(([id, user]) => [id, copyOf(user)]).filter(([id, data]) => old.get(id)?.data !== data);
+    for (let i = 0; i < changed.length; i += 200) {
+      const writes = changed.slice(i, i + 200).map(([id, data]) => ({ update: { name: `${home.db}/reminderCopies/${id}`, fields: { data: { stringValue: data } } } }));
+      const response = await api(home.token, ':commit', { method: 'POST', body: JSON.stringify({ writes }) }, home.db);
+      if (!response.ok) throw new Error(`refused (${response.status})`);
+    }
+    return true;
+  } catch (problem) {
+    console.warn(`Reminder copies not saved: ${problem?.message ?? problem}`);
+    return false;
+  }
+}
+
+async function readCopies(home, ids) {
+  const copies = await getMany(home.token, 'reminderCopies', ids, ['data'], home.db);
+  return new Map([...copies].map(([id, { data }]) => {
+    const { webPush, prefs } = JSON.parse(data);
+    return [id, { webPush, preferences: { notification_preferences: prefs } }];
+  }));
+}
+
+/**
+ * Learners active in the last two weeks with their devices and switches. When the main project cannot be read, the
+ * records come from grate-apex-live alone and the devices from the copy (`mainOut`). Learners whose records are still
+ * in the main project have not opened the app since 2026-12-13, so leaving them out of such a run loses little.
+ */
+async function slotLearners(token, places, home, state, now, dry) {
+  const since = localDay(now - (SLOT_AWAY_DAYS + 1) * 86_400_000, 0).key;
+  const fields = ['streak', 'lastActivityDate'];
+  try {
+    const candidates = await activeLearners(places, since, fields);
+    const users = await usersWithDevices(token, candidates.map((item) => item.id), ['webPush', 'preferences.notification_preferences']);
+    const copied = home.own && !dry && (await saveCopies(home, users));
+    return { candidates, users, mainOut: false, copied };
+  } catch (problem) {
+    const others = places.filter((place) => place.db !== DB);
+    if (!home.own || !others.length || !mainIsOut(problem)) throw problem;
+    if (!(now - Number(state.copiedAt) <= COPY_KEEPS_MS)) throw new Error(`${problem.message} There is no recent copy of the devices.`);
+    const candidates = await activeLearners(others, since, fields);
+    return { candidates, users: await readCopies(home, candidates.map((item) => item.id)), mainOut: true, copied: false };
+  }
+}
+
+/** The quest ticks, kept only in the main project: none when it cannot be read. */
+async function questTicks(token, ids, home, mainOut) {
+  if (mainOut) return new Map();
+  try {
+    return await getMany(token, 'progress', ids, ['synced.quests', 'synced.stampStreak']);
+  } catch (problem) {
+    if (!home.own || !mainIsOut(problem)) throw problem;
+    return new Map();
+  }
 }
 
 const fieldValue = (value) =>
@@ -365,12 +464,12 @@ const fieldValue = (value) =>
  * Saves part of the state. With `version` it saves only over the state that was read: false means another run
  * saved first (or the database refused), so this run must look again before it sends anything.
  */
-async function writeSlotState(token, patch, version) {
+async function writeSlotState(home, patch, version) {
   const mask = Object.keys(patch).map((field) => `updateMask.fieldPaths=${encodeURIComponent(field)}`).join('&');
   const only = version === undefined ? '' : version ? `&currentDocument.updateTime=${encodeURIComponent(version)}` : '&currentDocument.exists=false';
   const fields = Object.fromEntries(Object.entries(patch).map(([key, value]) => [key, fieldValue(value)]));
   try {
-    return (await api(token, `${STATE_PATH}?${mask}${only}`, { method: 'PATCH', body: JSON.stringify({ fields }) })).ok;
+    return (await api(home.token, `${STATE_PATH}?${mask}${only}`, { method: 'PATCH', body: JSON.stringify({ fields }) }, home.db)).ok;
   } catch {
     return false;
   }
@@ -381,13 +480,13 @@ const zonesIn = (state) => (Array.isArray(state.zones) && state.zones.length ? s
 const hoursIn = (state) => (Array.isArray(state.extraHours) ? state.extraHours.map(Number) : []);
 
 async function slotsJob(token, places, now, { via, force, dry, noSend }) {
-  let { state, version } = await readSlotState(token);
+  const home = await slotsHome(token);
+  let { state, version } = await readSlotState(home, token);
   const sent = new Set(force ? [] : keysIn(state));
   // One read is all an hour with nothing to send costs.
   if (!noSend && !openSlotKeys(now, zonesIn(state), hoursIn(state)).some((key) => !sent.has(key))) return { skipped: 'nothing to send at this hour', jobs: [] };
 
-  const candidates = await activeLearners(places, localDay(now - (SLOT_AWAY_DAYS + 1) * 86_400_000, 0).key, ['streak', 'lastActivityDate']);
-  const users = await usersWithDevices(token, candidates.map((item) => item.id), ['webPush', 'preferences.notification_preferences']);
+  const { candidates, users, mainOut, copied } = await slotLearners(token, places, home, state, now, dry);
   const seenZones = new Set();
   const seenHours = new Set();
   const pending = [];
@@ -409,16 +508,18 @@ async function slotsJob(token, places, now, { via, force, dry, noSend }) {
     if (inQuietHours(hour, limits.quietFrom, limits.quietTo) || !slotAllowedByLimit(due.slot, limits.maxPerDay)) continue;
     pending.push({ item, user, tz, today, slot: due.slot, key });
   }
-  const seen = { zones: [...seenZones], extraHours: [...seenHours] };
+  const seen = { zones: [...seenZones], extraHours: [...seenHours], ...(copied ? { copiedAt: now } : {}) };
+  const info = { checked: candidates.length, zones: seen.zones, ...(mainOut ? { mainOut } : {}) };
   if (noSend) {
-    if (!dry) await writeSlotState(token, seen);
-    return { checked: candidates.length, zones: seen.zones, jobs: [] };
+    // The first record made here also takes over what was already sent.
+    if (!dry) await writeSlotState(home, version === null ? { ...seen, sentSlots: keysIn(state) } : seen, version === null ? null : undefined);
+    return { ...info, jobs: [] };
   }
 
-  // The quest ticks stay in the main project; review counts are read only for those in the midday slot.
+  // The quest ticks are in the main project; review counts are read only for those in the midday slot.
   const midday = pending.filter((entry) => entry.slot === 'midday');
   const [ticks, schedules] = await Promise.all([
-    getMany(token, 'progress', pending.map((entry) => entry.item.id), ['synced.quests', 'synced.stampStreak']),
+    questTicks(token, pending.map((entry) => entry.item.id), home, mainOut),
     reviewSchedules(places, midday.map((entry) => entry.item)),
   ]);
   let jobs = [];
@@ -442,14 +543,14 @@ async function slotsJob(token, places, now, { via, force, dry, noSend }) {
   const open = openSlotKeys(now, [...zonesIn(state), ...seen.zones], [...hoursIn(state), ...seen.extraHours]);
   for (let attempt = 0; !dry; attempt++) {
     const stamp = { ...seen, sentSlots: recentSlotKeys([...new Set([...keysIn(state), ...open])], now), lastRunAt: now, lastRunBy: via || 'github' };
-    if (await writeSlotState(token, stamp, version)) break;
+    if (await writeSlotState(home, stamp, version)) break;
     if (attempt === 2) throw new Error('Could not write down the reminders, so none were sent.');
-    ({ state, version } = await readSlotState(token));
+    ({ state, version } = await readSlotState(home, token));
     const taken = new Set(keysIn(state));
     if (!force) jobs = jobs.filter((job) => !taken.has(job.slot));
     if (!jobs.length) return { skipped: 'another run sent these', jobs: [] };
   }
-  return { checked: candidates.length, zones: seen.zones, jobs };
+  return { ...info, jobs };
 }
 
 export default async function handler(req, res) {
