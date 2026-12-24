@@ -430,3 +430,20 @@ export function slotMessage(slot, { today, lastActivityDate, streak, synced, due
     actions: [{ action: 'stamp', title: 'Open Connect', href: '/social?from=push' }],
   };
 }
+
+/**
+ * The phone alert for a congratulation (owner, 2026-12-24), built from the bell note already saved for
+ * the friend, never from what the caller sends. Null unless the note is the sender's own new `cheer`
+ * (`created` is the database's own time for it, so an old note cannot be announced again).
+ */
+export function cheerPush({ note, id, sender, created, now = Date.now() }) {
+  if (!note || note.type !== 'cheer' || note.from !== sender || !String(id).startsWith(`cheer_${sender}_`)) return null;
+  if (!(now - created < 2 * 60_000)) return null;
+  const name = typeof note.fromName === 'string' && note.fromName ? `@${note.fromName}` : 'A friend';
+  return {
+    title: `${name} congratulated you 🎉`,
+    body: String(note.text ?? '').slice(0, 100),
+    tag: String(id),
+    href: `/social/person?user=${encodeURIComponent(sender)}`,
+  };
+}

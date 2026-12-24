@@ -2,6 +2,14 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-24-congratulation-alerts",
+      "date": "2026-12-24",
+      "title": "Congratulations reach your phone",
+      "points": [
+        "When a friend congratulates you, you now get a notification even if the app is closed."
+      ]
+    },
+    {
       "id": "2026-12-24-anatomy-picture-pages",
       "date": "2026-12-24",
       "title": "Anatomy pictures, one page at a time",

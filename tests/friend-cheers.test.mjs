@@ -3,6 +3,7 @@ import { test } from 'node:test';
 
 import { addMilestoneKey, cheerNoteId, CHEERS, cheerText, isMajor, lessonCountMilestone, levelMilestone, MILESTONE_KEYS_KEPT, parseRecent, slugKey, streakMilestone } from '../src/data/activity-rules.ts';
 import { noteMatchesReality } from '../api/_alerts-home.mjs';
+import { cheerPush } from '../api/_push-logic.mjs';
 
 test('only the milestones the owner listed can be congratulated', () => {
   for (const k of ['topic', 'streak', 'league', 'level', 'lessons']) assert.equal(isMajor({ k, m: 'a-1' }), true, k);
@@ -62,4 +63,16 @@ test('the server only leaves a congratulation between friends for a milestone th
   assert.equal(await ok('ama', 'cheer_me_level-10'), false); // no such milestone
   assert.equal(await ok('ama', 'cheer_someoneelse_level-5'), false);
   assert.equal(await ok('kofi', 'cheer_me_level-5'), false); // not friends (kofi does not follow back)
+});
+
+test('a phone alert is sent only for the sender’s own new congratulation', () => {
+  const now = Date.now();
+  const note = { type: 'cheer', from: 'me', fromName: 'kofi', text: '🎉 Congratulations on reaching Level 5!' };
+  const make = (extra = {}) => cheerPush({ note, id: 'cheer_me_level-5', sender: 'me', created: now - 1000, now, ...extra });
+  assert.equal(make().title, '@kofi congratulated you 🎉');
+  assert.equal(make().body, note.text);
+  assert.equal(make({ created: now - 10 * 60_000 }), null);
+  assert.equal(make({ sender: 'someone' }), null);
+  assert.equal(make({ note: { ...note, type: 'message' } }), null);
+  assert.equal(make({ note: null }), null);
 });
