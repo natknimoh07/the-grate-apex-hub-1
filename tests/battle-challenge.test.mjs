@@ -53,4 +53,10 @@ test('a page is frozen only after a popup has had time to close', () => {
   const tabs = readFileSync(new URL('../src/components/app-tabs.web.tsx', import.meta.url), 'utf8');
   assert.match(tabs, /<Freeze freeze=\{!focused && left\}>/);
   assert.match(tabs, /FREEZE_AFTER_MS = MOTION\.standard \+ 250/);
+  // Until it freezes, the page just left is out of sight, and the new one never fades in over it (2026-12-24).
+  assert.match(tabs, /!focused && styles\.left/);
+  assert.match(tabs, /left: \{ opacity: 0, \.\.\.webStyle\(\{ visibility: 'hidden' \}\) \}/);
+  assert.doesNotMatch(tabs.match(/const PAGE_ENTER = .*/)[0], /opacity/);
+  // Going back to a page does not play its entrances again.
+  assert.match(readFileSync(new URL('../src/components/ui/ui-css.ts', import.meta.url), 'utf8'), /addEventListener\('animationend'/);
 });

@@ -29,6 +29,8 @@ export const UI_CSS = `
 }
 `;
 
+const ENTRANCES = ['gaEnter', 'gaPop'];
+
 let added = false;
 export function installUiCss() {
   if (added || Platform.OS !== 'web' || typeof document === 'undefined') return;
@@ -37,4 +39,9 @@ export function installUiCss() {
   tag.setAttribute('data-grateapex', 'ui');
   tag.textContent = UI_CSS;
   document.head.appendChild(tag);
+  // An entrance plays once. Browsers start an animation again whenever something hidden is shown, so
+  // going back to a page faded all its content in again from blank (owner, 2026-12-24).
+  document.addEventListener('animationend', (event) => {
+    if (ENTRANCES.includes(event.animationName) && event.target instanceof HTMLElement) event.target.style.animationName = 'none';
+  });
 }

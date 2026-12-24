@@ -18,6 +18,11 @@ describe('earned coins', () => {
     assert.equal(readFileSync(new URL('../server/coin-catalog.mjs', import.meta.url), 'utf8'), await coinCatalog());
   });
 
+  it('pays for the sign language lessons too', async () => {
+    const { SIGN_LESSONS } = await import('@/data/sign-language');
+    for (const lesson of SIGN_LESSONS) assert.ok(COIN_LESSONS.includes(lesson.id), lesson.id);
+  });
+
   it('pays a real lesson once', async () => {
     const admin = main();
     assert.deepEqual((await earn(admin, 'lesson', COIN_LESSONS[0])).body, { balance: 15 });

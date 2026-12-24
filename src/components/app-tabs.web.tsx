@@ -1,7 +1,7 @@
 import Tabs from 'expo-router/js-tabs';
 import { Freeze } from 'react-freeze';
 import { CrashBoundary } from '@/components/crash-boundary';
-import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { type Href, router, useGlobalSearchParams, useIsFocused, useSegments } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -21,7 +21,7 @@ import { SidePanelHost } from '@/components/side-panel';
 import { SidebarResizeHandle } from '@/components/sidebar-resize';
 import { useTabBarLocked } from '@/components/tab-bar-visibility';
 import { useTabBarMode } from '@/data/navigation-settings';
-import { useExperience } from '@/hooks/use-experience';
+import { useExperience } from '@/hooks/use-experience';
 import { pageHistoryRouter } from '@/lib/page-history';
 
 /**
@@ -57,14 +57,16 @@ function FreezeWhenBlurred({ children }: { children: ReactNode }) {
       setLeft(false);
     };
   }, [focused]);
-  // A page that comes on screen rises in softly. One short browser animation of transform and opacity
-  // (no JavaScript per frame, no re-render), and none with reduced motion.
-  useEffect(() => {
+  // A page that comes on screen slides up a little: one short browser animation of transform only
+  // (no JavaScript per frame, no re-render), and none with reduced motion. It never fades in: pages
+  // have no background of their own, so a see-through page showed the one before it, or a blank frame.
+  // A layout effect, so it starts with the page's first frame.
+  useLayoutEffect(() => {
     if (!focused || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
     (page.current as unknown as HTMLElement | null)?.animate?.(PAGE_ENTER, { duration: MOTION.standard, easing: CSS_EASE.standard });
   }, [focused]);
   return (
-    <View ref={page} style={styles.page}>
+    <View ref={page} style={[styles.page, !focused && styles.left]}>
       <Freeze freeze={!focused && left}>
         <CrashBoundary>{children}</CrashBoundary>
       </Freeze>
@@ -74,7 +76,7 @@ function FreezeWhenBlurred({ children }: { children: ReactNode }) {
 
 /** Longer than a popup takes to close (components/ui/sheet.tsx). */
 const FREEZE_AFTER_MS = MOTION.standard + 250;
-const PAGE_ENTER = [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }];
+const PAGE_ENTER = [{ transform: 'translateY(6px)' }, { transform: 'none' }];
 
 export default function AppTabs() {
   const segments = useSegments();
@@ -206,6 +208,10 @@ export default function AppTabs() {
 const styles = StyleSheet.create({
   shell: { flex: 1, overflow: 'hidden' },
   page: { flex: 1, minWidth: 0 },
+  // Out of sight the moment it is left, though it freezes a little later (FREEZE_AFTER_MS). Popups are
+  // drawn outside the page, so they still close properly. See-through as well: a part that sets its own
+  // visibility (floating-back.tsx) would still show in a page that is only hidden.
+  left: { opacity: 0, ...webStyle({ visibility: 'hidden' }) },
   content: { flex: 1, zIndex: 1, ...webStyle(cssTransition('padding-left', MOTION.standard)) },
   scene: { backgroundColor: 'transparent' },
   row: { flexDirection: 'row' },
