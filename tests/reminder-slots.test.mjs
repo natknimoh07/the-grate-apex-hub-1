@@ -23,6 +23,7 @@ const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, private
 Object.assign(process.env, {
   CRON_SECRET: 'test', VAPID_PUBLIC_KEY: 'x', VAPID_PRIVATE_KEY: 'x',
   FIREBASE_SERVICE_ACCOUNT: JSON.stringify({ client_email: 'test@example.com', private_key: privateKey }),
+  GRATEAPEX_8_SERVICE_ACCOUNT: JSON.stringify({ project_id: 'grate-apex-8', client_email: 'eight@example.com', private_key: privateKey }),
   LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT: JSON.stringify({ project_id: 'grate-apex-live', client_email: 'live@example.com', private_key: privateKey }),
 });
 
@@ -35,11 +36,13 @@ const encode = (value) =>
   : { mapValue: { fields: Object.fromEntries(Object.entries(value).map(([key, item]) => [key, encode(item)])) } };
 const fieldsFor = (data) => encode(data).mapValue.fields;
 
-let docs; // path → plain data in the main project; 'live:' in front for grate-apex-live
-let state; // { fields, version } of systemStatus/pushSlots
+let docs; // path → plain data in the main project; 'live:' in front for grate-apex-live, 'eight:' for grate-apex-8
+let state; // { fields, version } of systemStatus/pushSlots in grate-apex-8 (the main project when that is not set up)
+let mainState; // what the main project wrote down before the slots moved to grate-apex-8
+let commits; // how many copies of devices were written, each time
 let sent; // titles, in order
 let calls;
-let hooks; // { read, query, live, write }: a status to answer with instead, or a function run first
+let hooks; // { read, query, live, write, main, ticks }: a status to answer with instead, or a function run first (`main` refuses every read there)
 
 const device = (id, extra = {}) => ({ endpoint: `https://fcm.googleapis.com/${id}`, keys: { p256dh: 'p', auth: 'a' }, ...extra });
 /**
@@ -56,6 +59,8 @@ function learner(id, { tz = 0, hour, lastActivityDate = '2026-12-23', prefs = {}
 beforeEach(() => {
   docs = new Map();
   state = null;
+  mainState = null;
+  commits = [];
   sent = [];
   calls = 0;
   hooks = {};
@@ -70,14 +75,19 @@ const answer = (status, body) => ({ ok: status < 300, status, json: async () => 
 const hooked = (kind) => (typeof hooks[kind] === 'function' ? hooks[kind]() : hooks[kind]);
 globalThis.fetch = async (url, init = {}) => {
   const address = new URL(String(url));
-  if (address.hostname === 'oauth2.googleapis.com') return answer(200, { access_token: decodeJwt(init.body.get('assertion')).iss.startsWith('live') ? 'live-token' : 'token' });
+  if (address.hostname === 'oauth2.googleapis.com') return answer(200, { access_token: { live: 'live-token', eight: 'eight-token' }[decodeJwt(init.body.get('assertion')).iss.split('@')[0]] ?? 'token' });
   assert.equal(address.hostname, 'firestore.googleapis.com');
   calls += 1;
   const project = address.pathname.split('/')[3];
-  const live = project === 'grate-apex-live' ? 'live:' : '';
-  assert.equal(init.headers.authorization, `Bearer ${live ? 'live-token' : 'token'}`, 'each project is read with its own account');
+  const live = { 'grate-apex-live': 'live:', 'grate-apex-8': 'eight:', 'grate-apex': '' }[project];
+  assert.equal(init.headers.authorization, `Bearer ${live ? live.replace(':', '-token') : 'token'}`, 'each project is read with its own account');
   const name = (path) => `projects/${project}/databases/(default)/documents/${path}`;
+  if (!live && init.method !== 'PATCH' && hooked('main')) return answer(hooked('main'), {});
   if (address.pathname.endsWith('/systemStatus/pushSlots')) {
+    if (!live && process.env.GRATEAPEX_8_SERVICE_ACCOUNT) {
+      assert.notEqual(init.method, 'PATCH', 'the main project is no longer written to');
+      return mainState ? answer(200, { name: name('systemStatus/pushSlots'), fields: fieldsFor(mainState), updateTime: 'main' }) : answer(404, {});
+    }
     if (init.method !== 'PATCH') {
       const status = hooked('read');
       if (status) return answer(status, {});
@@ -103,7 +113,15 @@ globalThis.fetch = async (url, init = {}) => {
       .filter(([path, data]) => path.startsWith(prefix) && !path.slice(prefix.length).includes('/') && data[field.fieldPath] >= since)
       .map(([path, data]) => ({ document: { name: name(path.replace('live:', '')), fields: fieldsFor(Object.fromEntries(Object.entries(data).filter(([key]) => wanted.includes(key)))) } })));
   }
+  if (address.pathname.endsWith(':commit')) {
+    assert.equal(live, 'eight:');
+    const { writes } = JSON.parse(init.body);
+    commits.push(writes.length);
+    for (const { update } of writes) docs.set(`eight:${update.name.split('/documents/')[1]}`, { data: update.fields.data.stringValue });
+    return answer(200, {});
+  }
   if (address.pathname.endsWith(':batchGet')) {
+    if (hooks.ticks && JSON.parse(init.body).documents[0].includes('/progress/')) return answer(hooks.ticks, {});
     return answer(200, JSON.parse(init.body).documents.map((full) => {
       const path = full.split('/documents/')[1];
       return docs.has(live + path) ? { found: { name: full, fields: fieldsFor(docs.get(live + path)) } } : { missing: full };
@@ -280,6 +298,100 @@ test('quest ticks are still read from the main project', async () => {
   docs.get('progress/ama').synced = { quests: { day: '2026-12-24', done: ['daily'] } };
   await run('2026-12-24T08:35:00Z');
   assert.deepEqual(sent, []);
+});
+
+// 2026-12-24: the 17:00 run failed because the main project had no free reads left.
+test('with the main project out of reads, reminders still go out from the copy in grate-apex-8', async () => {
+  learner('ama', { streak: 5, lastActivityDate: '2026-12-24' });
+  learner('kofi', { streak: 3 });
+  learner('esi', { prefs: { learningReminders: false } });
+  learner('yaw', { moved: false });
+  await run('2026-12-24T08:35:00Z');
+  assert.equal(sent.length, 3, 'Esi switched these off');
+  assert.deepEqual(commits, [4]);
+  sent.length = 0;
+  hooks = { main: 429 };
+  const report = await run('2026-12-24T17:55:00Z', { via: 'vercel-17' });
+  assert.equal(report.status, 200);
+  assert.equal(report.slots.mainOut, true);
+  assert.deepEqual(sent.sort(), ['ama: Have you practised your weakest 20?', 'kofi: Have you practised your weakest 20?']);
+  await run('2026-12-24T18:10:00Z');
+  hooks = {};
+  await run('2026-12-24T18:40:00Z');
+  assert.equal(sent.length, 2, 'sent once, also when the main project is back');
+  sent.length = 0;
+  hooks = { main: 429 };
+  await run('2026-12-24T20:05:00Z');
+  assert.deepEqual(sent.sort(), ['ama: Have you stamped a friend today?', 'kofi: Your 3-day streak is at risk']);
+});
+
+test('the copy is written only when something changed, and an old one is not used', async () => {
+  learner('ama');
+  learner('kofi');
+  await run('2026-12-24T08:35:00Z');
+  await run('2026-12-24T13:05:00Z');
+  assert.deepEqual(commits, [2]);
+  docs.get('users/ama').preferences.notification_preferences.learningReminders = false;
+  await run('2026-12-24T17:05:00Z');
+  assert.deepEqual(commits, [2, 1]);
+  sent.length = 0;
+  hooks = { main: 429 };
+  await run('2026-12-25T08:35:00Z');
+  assert.deepEqual(sent, ['kofi: Have you done your Daily 10?'], 'the switch Ama turned off is respected');
+  assert.equal((await run('2026-12-26T20:05:00Z')).status, 500, 'more than two days old');
+  assert.equal(sent.length, 1);
+});
+
+test('without a copy, or when grate-apex-live is also out, nothing is sent and nothing is ticked off', async () => {
+  learner('ama');
+  mainState = { sentSlots: [] };
+  hooks = { main: 429 };
+  assert.equal((await run('2026-12-24T08:35:00Z')).status, 500, 'nothing known yet');
+  assert.equal(state, null);
+  hooks = {};
+  await run('2026-12-24T08:40:00Z');
+  hooks = { main: 429, live: 429 };
+  assert.equal((await run('2026-12-24T13:05:00Z')).status, 500);
+  hooks = { main: 403 };
+  assert.equal((await run('2026-12-24T17:05:00Z')).status, 500, 'a refused key is a fault to fix, not a day without reads');
+  assert.equal(sent.length, 1);
+});
+
+test('the reads running out half-way, at the quest ticks, does not stop the run', async () => {
+  learner('ama');
+  hooks = { ticks: 429 };
+  assert.equal((await run('2026-12-24T08:35:00Z')).status, 200);
+  assert.equal(sent.length, 1);
+});
+
+test('what the main project had sent is taken over, by a slot run or by the daily run', async () => {
+  for (const job of ['slots', undefined]) {
+    state = null;
+    learner('ama');
+    mainState = { sentSlots: ['2026-12-24|0|17'], zones: [0] };
+    await run('2026-12-24T18:05:00Z', { job });
+    await run('2026-12-24T18:10:00Z');
+    assert.deepEqual(sent, []);
+    await run('2026-12-24T20:05:00Z');
+    assert.equal(sent.length, 1);
+    sent.length = 0;
+  }
+});
+
+test('without grate-apex-8 set up everything stays in the main project', async () => {
+  const kept = process.env.GRATEAPEX_8_SERVICE_ACCOUNT;
+  delete process.env.GRATEAPEX_8_SERVICE_ACCOUNT;
+  try {
+    learner('ama');
+    await run('2026-12-24T08:35:00Z');
+    await run('2026-12-24T09:05:00Z');
+    assert.equal(sent.length, 1);
+    assert.deepEqual(commits, []);
+    hooks = { main: 429 };
+    assert.equal((await run('2026-12-24T13:05:00Z')).status, 500);
+  } finally {
+    process.env.GRATEAPEX_8_SERVICE_ACCOUNT = kept;
+  }
 });
 
 test('Sunday\'s summary counts the week in grate-apex-live', async () => {

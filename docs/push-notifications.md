@@ -25,6 +25,13 @@ runs on a schedule and reads every learner's data with a Firebase **service acco
 `progress/{uid}` only for learners who have not moved; the newer study day wins (`api/_learning-home.mjs`). It needs
 `LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT` in Vercel (already set). Quest ticks, devices and switches stay in the main project.
 
+**When the main project is out of free reads** (2026-12-24: most afternoons) the day's reminders still go out. What was sent
+is written to `systemStatus/pushSlots` in `grate-apex-8`, next to a copy of each active learner's devices and switches
+(`reminderCopies/{uid}`; only the server can open it, deleting an account removes it). Every run that can read the main project renews the copy; a run
+that gets a 429 or 5xx there uses it if it is at most two days old, and its log line says `"mainOut":true`. On such a run the
+quest ticks are not known, so a learner may be asked about something already done, and a switch changed since the last copy
+counts from the next one. The Sunday league nudge and weekly summary still need the main project.
+
 ## One-time setup for streak and league reminders
 
 1. Firebase console → Project settings → Service accounts → **Generate new private key** (a JSON file).
