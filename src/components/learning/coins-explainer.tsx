@@ -59,7 +59,7 @@ export function CoinsExplainerSheet({ visible, onClose }: { visible: boolean; on
       </View>
       <View style={styles.block}>
         <Text style={styles.heading}>Coins and XP</Text>
-        <Text style={styles.line}>XP is your score: it raises your level and your league place. Coins are your savings: you keep them to protect a streak or to share. Spending coins never takes XP away.</Text>
+        <Text style={styles.line}>XP is your score. Coins are savings: spending them never takes XP away.</Text>
       </View>
     </Sheet>
   );

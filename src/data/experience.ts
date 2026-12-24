@@ -18,9 +18,9 @@ export type ExperienceId = (typeof EXPERIENCES)[number];
 export const EXPERIENCE_INFO: Record<ExperienceId, { name: string; summary: string }> = {
   originals: {
     name: 'Legacy',
-    summary: 'The original GrAte Apex Hub, as it was: its colours, emoji, fonts, glass panels, gradient background and navigation — with every new feature inside it.',
+    summary: 'The original look, with its colours, glass panels and navigation.',
   },
-  originate: { name: 'OrigiNate', summary: 'The new GrAte Apex Hub design: its themes, layouts, icons and sidebar, in a clean, simple style.' },
+  originate: { name: 'OrigiNate', summary: 'The new design: clean, calm and simple.' },
 };
 
 /** The default experience: shown until a learner chooses, and preselected in the chooser (OrigiNate since 2026-11-03, owner). */

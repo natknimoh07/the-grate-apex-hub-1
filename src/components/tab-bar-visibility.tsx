@@ -14,6 +14,8 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useSyncExternalStore, type ReactNode } from 'react';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 
+import { type FabScroll, nextFabCompact } from '@/data/fab-rules';
+
 // Below this offset the bar is always shown (top of the page).
 const TOP_ZONE = 48;
 // Ignore tiny jitters; only a deliberate scroll changes the state.
@@ -24,12 +26,32 @@ let pageAtBottom = false;
 // A screen that takes over the whole window (the atlas in full screen) locks the bar away, whatever the
 // Auto-hide setting says. Unlike `hidden` it is not changed by scrolling.
 let locked = false;
+// The floating AI button is an icon while the learner scrolls down (data/fab-rules.ts).
+let fabCompact = false;
 const listeners = new Set<() => void>();
 
 function setHidden(next: boolean) {
   if (hidden === next) return;
   hidden = next;
   listeners.forEach((listener) => listener());
+}
+
+function setFabCompact(next: boolean) {
+  if (fabCompact === next) return;
+  fabCompact = next;
+  listeners.forEach((listener) => listener());
+}
+
+/** True while the floating AI button should be just its icon. */
+export function useFabCompact() {
+  return useSyncExternalStore(
+    (listener) => {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    () => fabCompact,
+    () => false
+  );
 }
 
 export function showTabBar() {
@@ -98,6 +120,7 @@ export function useTabBarScroll() {
   const contentHeight = useRef(0);
   const viewportHeight = useRef(0);
   const isFocused = useRef(false);
+  const fab = useRef<FabScroll>({ y: 0, compact: false });
 
   // Only the active screen updates the shared state. Inactive tabs can stay
   // mounted and must not overwrite the active page's scroll position.
@@ -111,6 +134,8 @@ export function useTabBarScroll() {
             lastY.current + viewportHeight.current >= contentHeight.current - 32)
       );
       showTabBar();
+      fab.current = { ...fab.current, compact: false };
+      setFabCompact(false);
       return () => {
         isFocused.current = false;
         setPageAtBottom(false);
@@ -126,6 +151,8 @@ export function useTabBarScroll() {
         const y = contentOffset.y;
         const atEnd = y + layoutMeasurement.height >= contentSize.height - 32;
         setPageAtBottom(atEnd);
+        fab.current = nextFabCompact(fab.current, y, contentSize.height - layoutMeasurement.height);
+        setFabCompact(fab.current.compact);
         const dy = y - lastY.current;
         if (y < TOP_ZONE || atEnd) {
           setHidden(false);

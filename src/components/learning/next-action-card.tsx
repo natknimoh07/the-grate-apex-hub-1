@@ -8,7 +8,9 @@ import { Icon, type IconName } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { List, ListRow } from '@/components/ui/list';
 import { webStyle } from '@/components/ui/web';
-import { elevation, Radius, Type, type ThemeColors } from '@/constants/theme';
+import { ProgressBar } from '@/components/ui/progress-bar';
+import { useLayoutWidth } from '@/components/side-panel-store';
+import { elevation, Radius, TABLET_BREAKPOINT, Type, type ThemeColors } from '@/constants/theme';
 import type { NextAction } from '@/data/learning/next-action';
 import { useExperience } from '@/hooks/use-experience';
 import { useResolvedColorScheme, useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -16,10 +18,10 @@ import { useResolvedColorScheme, useTheme, useThemedStyles } from '@/hooks/use-t
 const KIND_LABEL: Record<NextAction['kind'], string> = {
   'resume-lesson': 'Continue where you left off',
   'review-weak': 'Needs attention',
-  'review-due': 'Reinforcement ready',
+  'review-due': 'Time to review',
   'take-quiz': 'Check your understanding',
   'retake-quiz': 'Try again',
-  'start-lesson': 'Ready for the next lesson?',
+  'start-lesson': 'Up next',
   'next-topic': 'Start a topic',
   apex: 'Apex Challenge',
   'explore-learn': 'Get started',
@@ -54,6 +56,37 @@ function NextActionPlain({ action }: { action: NextAction }) {
       <Text style={styles.plainTitle}>{action.title}</Text>
       <Text style={styles.plainDetail}>{action.detail}</Text>
       <Button label={action.cta} onPress={() => router.push(action.href)} style={styles.plainButton} />
+    </Card>
+  );
+}
+
+/**
+ * Study's "Up next" (Originate): the brightest card on the page, with the one thing to do, and how far the
+ * learner's class is (`done` of `total` lessons, real numbers) under it.
+ */
+export function NextStepCard({ action, done, total }: { action: NextAction; done: number; total: number }) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
+  const wide = useLayoutWidth() >= TABLET_BREAKPOINT;
+  return (
+    <Card tone="primary" style={styles.step}>
+      <View style={[styles.stepRow, wide && styles.stepRowWide]}>
+        <View style={styles.stepHead}>
+          <View style={styles.stepIcon}><Icon name={KIND_ICON[action.kind]} size={22} color={colors.onPrimary} filled={action.kind === 'resume-lesson'} /></View>
+          <View style={styles.rowText}>
+            <Text style={styles.stepKind}>{KIND_LABEL[action.kind]}</Text>
+            <Text style={styles.stepTitle} accessibilityRole="header">{action.title}</Text>
+            <Text style={styles.stepDetail} numberOfLines={2}>{action.detail}</Text>
+          </View>
+        </View>
+        <Button label={action.cta} trailing="arrowRight" size="lg" fullWidth={!wide} onPress={() => router.push(action.href)} />
+      </View>
+      {total > 0 ? (
+        <View style={styles.stepProgress}>
+          <ProgressBar value={done / total} height={6} style={styles.rowText} label="Lessons completed in your class" />
+          <Text style={styles.stepCount}>{done} of {total} lessons</Text>
+        </View>
+      ) : null}
     </Card>
   );
 }
@@ -147,6 +180,16 @@ function createStyles(colors: ThemeColors) {
     plainTitle: { ...Type.title3, color: colors.text },
     plainDetail: { ...Type.callout, color: colors.textSecondary, maxWidth: 560 },
     plainButton: { marginTop: 12, alignSelf: 'flex-start' },
+    step: { gap: 16, padding: 18 },
+    stepRow: { gap: 16 },
+    stepRowWide: { flexDirection: 'row', alignItems: 'center' },
+    stepHead: { flexDirection: 'row', alignItems: 'center', gap: 14, flexGrow: 1, flexShrink: 1, minWidth: 0 },
+    stepIcon: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary },
+    stepKind: { fontSize: 12.5, lineHeight: 17, fontWeight: '600', color: colors.primaryText },
+    stepTitle: { ...Type.title3, fontSize: 19, letterSpacing: -0.2, color: colors.text },
+    stepDetail: { fontSize: 13.5, lineHeight: 19, color: colors.textSecondary, marginTop: 1 },
+    stepProgress: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+    stepCount: { fontSize: 12.5, lineHeight: 17, fontWeight: '600', color: colors.textSecondary, fontVariant: ['tabular-nums'] },
     hero: {
       borderRadius: Radius.xl,
       padding: 24,

@@ -79,7 +79,7 @@ export function GiftBoostSheet({ visible, onClose, boostId }: { visible: boolean
       visible={visible}
       onClose={() => { if (!busy) onClose(); }}
       title="Gift a boost"
-      subtitle={`Give one of your XP boosts to a friend. It leaves your boosts and arrives in theirs. Up to ${BOOST_GIFTS_PER_FRIEND_PER_DAY} a day per friend.`}
+      subtitle={`It moves from your boosts to theirs. Up to ${BOOST_GIFTS_PER_FRIEND_PER_DAY} a day per friend.`}
       footer={
         <View style={styles.actions}>
           <Button label="Close" variant="ghost" onPress={onClose} disabled={busy} />
@@ -101,7 +101,7 @@ export function GiftBoostSheet({ visible, onClose, boostId }: { visible: boolean
           ))}
         </View>
       ) : (
-        <Text style={styles.detail}>You have no boosts to give right now. Complete achievement levels, lessons and quizzes to earn them.</Text>
+        <Text style={styles.detail}>No boosts to give yet. Earn them from lessons, quizzes and achievements.</Text>
       )}
 
       <Text style={styles.label}>FRIEND</Text>
@@ -115,7 +115,7 @@ export function GiftBoostSheet({ visible, onClose, boostId }: { visible: boolean
           ))}
         </View>
       ) : (
-        <Text style={styles.detail}>Add friends in Connect first: you can gift boosts to people you follow who follow you back.</Text>
+        <Text style={styles.detail}>Add friends in Connect first. You need to follow each other.</Text>
       )}
 
       {message ? <Text style={[styles.message, !message.ok && styles.error]} accessibilityRole="alert">{message.text}</Text> : null}

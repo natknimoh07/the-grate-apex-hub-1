@@ -445,7 +445,7 @@ export function InteractiveLayer({
             <Text style={styles.learnTitle}>{step.recall.prompt}</Text>
             {!recallShown ? (
               <>
-                <Text style={styles.body}>Type your answer in your own words. The AI marks it against your lecture slides, then you compare it with the model answer.</Text>
+                <Text style={styles.body}>Answer in your own words. The AI marks it against your slides.</Text>
                 <TextInput
                   value={typed}
                   onChangeText={setTyped}
@@ -576,7 +576,7 @@ function StartSimple({ description, words, styles }: { description: string; word
           </View>
         </>
       ) : null}
-      <Text style={styles.body}>We start with the basics and build up one small step at a time. When a question comes before the explanation, just give it your best guess: being wrong is part of learning, and nothing is lost.</Text>
+      <Text style={styles.body}>Small steps, from the basics. If a question comes first, just guess: nothing is lost.</Text>
     </Card>
   );
 }

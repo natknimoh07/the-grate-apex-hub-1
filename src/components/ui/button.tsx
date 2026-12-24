@@ -83,8 +83,8 @@ export function Button({
         originals && inactive && styles.pillOff,
       ]
     : null;
-  // Originate (docs/design-system.md): solid fills, radius 8, no sheen,
-  // shadow or lift. Hover darkens the fill (or border); a press dims it.
+  // Originate (docs/design-system.md): solid fills, radius 10, no sheen,
+  // shadow or lift. Hover darkens the fill (or border); a press settles in.
   const originate = experience === 'originate';
   const legacyLabel = originals && !filled ? { color: inactive ? colors.textTertiary : colors.textSecondary } : null;
 
@@ -204,7 +204,7 @@ function createStyles(colors: ThemeColors) {
     o_secondary: { backgroundColor: 'transparent', borderColor: colors.borderStrong, boxShadow: 'none' } as ViewStyle,
     o_secondaryHover: { backgroundColor: colors.surfaceMuted, borderColor: colors.borderStrong },
     o_filledHover: { boxShadow: 'none', opacity: 1, ...webStyle({ filter: 'brightness(0.95)' }) } as ViewStyle,
-    o_pressed: { opacity: 0.85 },
+    o_pressed: { transform: [{ scale: 0.97 }] },
     o_label: { fontWeight: '600', letterSpacing: 0 },
     pill: { borderRadius: 999 },
     pill_sm: { minHeight: 0, paddingVertical: 9, paddingHorizontal: 16 },

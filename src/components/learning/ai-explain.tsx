@@ -142,7 +142,7 @@ export function AiExplain({
           <Button label="Ask" size="sm" onPress={followUp} loading={busy} disabled={busy || !draft.trim()} />
         </View>
       ) : null}
-      <Text style={styles.note}>AI can make mistakes. Check important points against your lecture notes. Saved in Learn → Apex AI → Recent AI chats.</Text>
+      <Text style={styles.note}>AI can make mistakes: check your lecture notes. Saved in Apex AI.</Text>
     </Card>
   );
 }

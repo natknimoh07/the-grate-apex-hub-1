@@ -183,7 +183,7 @@ function UpdateSheet({ visible, onLater }: { visible: boolean; onLater: () => vo
       }
     >
       <WhatsNewList notes={update.notes} />
-      <Text style={styles.small}>Updating restarts the app, which takes a few seconds. Finish any quiz first so you keep your place.</Text>
+      <Text style={styles.small}>The app restarts in a few seconds. Finish any quiz first.</Text>
     </Sheet>
   );
 }

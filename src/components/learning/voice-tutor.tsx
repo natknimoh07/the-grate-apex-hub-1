@@ -337,7 +337,7 @@ export function VoiceTutorPanel({ lesson }: { lesson?: AiLesson }) {
         {Platform.OS !== 'web' ? <Text style={styles.note}>The voice tutor runs in the web app. Open it in your phone’s browser to talk to Apex.</Text> : null}
       </Card>
 
-      <SectionHeader title="Conversation notes" subtitle="What you and Apex say appears here. When the call ends it is saved to your AI chats, where only you can see it." style={styles.section} />
+      <SectionHeader title="Conversation notes" subtitle="Saved to your AI chats when the call ends. Only you can see it." style={styles.section} />
       {savedNote ? <Text style={styles.note}>{savedNote}</Text> : null}
       {lines.length ? (
         <View style={styles.transcriptList}>

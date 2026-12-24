@@ -214,7 +214,7 @@ export default function LegacyCourseScreen() {
         <>
       <SectionHeader
         title={byTopic ? 'Topics' : 'Lessons'}
-        subtitle={lessons.length ? (byTopic ? `${topics.length} topics in order · tap one to see its lessons · ${done}/${lessons.length} lessons completed` : `${lessons.length} lessons in order · ${done} completed`) : undefined}
+        subtitle={lessons.length ? (byTopic ? `${done} of ${lessons.length} lessons done` : `${lessons.length} lessons in order · ${done} completed`) : undefined}
         style={styles.firstSection}
       />
       {lessons.length === 0 ? (

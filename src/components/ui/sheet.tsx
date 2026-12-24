@@ -119,7 +119,7 @@ function createStyles(colors: ThemeColors) {
     panelMobile: { width: '100%', borderTopLeftRadius: 28, borderTopRightRadius: 28, borderBottomWidth: 0 },
     originateDesktop: { borderRadius: ORadius.overlay, borderColor: colors.border },
     originateMobile: { borderTopLeftRadius: ORadius.overlay, borderTopRightRadius: ORadius.overlay, borderColor: colors.border },
-    handle: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: colors.borderStrong, marginTop: 10 },
+    handle: { alignSelf: 'center', width: 36, height: 5, borderRadius: 3, backgroundColor: colors.borderStrong, marginTop: 10 },
     header: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingHorizontal: 22, paddingTop: 16, paddingBottom: 6 },
     headerText: { flex: 1, minWidth: 0, paddingTop: 4 },
     title: { ...Type.title3, color: colors.text },

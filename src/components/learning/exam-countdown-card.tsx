@@ -87,7 +87,7 @@ export function ExamCountdownCard({
   } else if (plan?.phase === 'revise') {
     rows.push(
       reviewRow,
-      <ListRow key="mock" title="Sit a mock exam" detail="A timed paper from the past papers, marked by topic so you know what to revise." onPress={() => router.push(routes.mockExamBuilder())} />,
+      <ListRow key="mock" title="Sit a mock exam" detail="A timed past paper, marked by topic." onPress={() => router.push(routes.mockExamBuilder())} />,
     );
     if (onWeakest) rows.push(<ListRow key="weakest" title="Your weakest 20" detail="The questions you miss most, worst first." onPress={onWeakest} />);
     if (lessonsLeft > 0) rows.push(<ListRow key="left" title={`${lessonsLeft} ${lessonsLeft === 1 ? 'lesson' : 'lessons'} not finished`} detail="Revision days: go over these only if there is time." onPress={onContinue} />);

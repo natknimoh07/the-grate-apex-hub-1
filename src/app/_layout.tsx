@@ -40,6 +40,7 @@ import { warmPagesSoon } from '@/lib/warm-pages';
 import { installPageLoadWatch } from '@/lib/page-loads';
 import { PageLoadingNotice } from '@/components/page-loading-notice';
 import { installWebScrolling } from '@/lib/web-scrolling';
+import { installUiCss } from '@/components/ui/ui-css';
 import { installCrashReporting } from '@/lib/crash-report';
 import { useHomeUnderneath } from '@/lib/home-underneath';
 import { FirstTimeTips } from '@/components/first-time-tips';
@@ -49,6 +50,8 @@ import { FeatureUseWatcher } from '@/components/feature-use-watcher';
 // A page script that is slow or stalls is retried and shown as "Opening…" (lib/page-loads.ts).
 // Installed before any page is opened.
 installPageLoadWatch();
+// Glass, entrances and the loading shimmer (components/ui/ui-css.ts).
+installUiCss();
 
 SplashScreen.preventAutoHideAsync();
 

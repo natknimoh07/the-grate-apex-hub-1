@@ -24,7 +24,7 @@ export function RelatedLessons({ lesson }: { lesson: Lesson }) {
   return (
     <Card style={styles.card}>
       <Text style={styles.kicker}>LINKS TO YOUR OTHER COURSES</Text>
-      <Text style={styles.muted}>The same ideas come up elsewhere. Seeing them from another course helps them stick.</Text>
+      <Text style={styles.muted}>The same ideas in your other courses.</Text>
       {related.map((item) => (
         <View key={item.id} style={styles.row}>
           <Interactive

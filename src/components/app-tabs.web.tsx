@@ -1,7 +1,7 @@
 import Tabs from 'expo-router/js-tabs';
 import { Freeze } from 'react-freeze';
 import { CrashBoundary } from '@/components/crash-boundary';
-import type { ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 import { type Href, router, useGlobalSearchParams, useIsFocused, useSegments } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -15,7 +15,7 @@ import { FloatingTabBar } from '@/components/floating-tab-bar';
 import { hidesBottomBar, isSetupRoute, NAV_ITEMS } from '@/components/nav-items';
 import { PageTitle } from '@/components/page-title';
 import { webStyle } from '@/components/ui/web';
-import { cssTransition, MOTION } from '@/constants/motion';
+import { CSS_EASE, cssTransition, MOTION } from '@/constants/motion';
 import { DESKTOP_BREAKPOINT } from '@/constants/theme';
 import { SidePanelHost } from '@/components/side-panel';
 import { SidebarResizeHandle } from '@/components/sidebar-resize';
@@ -44,12 +44,23 @@ const NAV_PATHS = Object.fromEntries(NAV_ITEMS.map((item) => [item.route, item.p
  */
 function FreezeWhenBlurred({ children }: { children: ReactNode }) {
   const focused = useIsFocused();
+  const page = useRef<View>(null);
+  // A page that comes on screen rises in softly. One short browser animation of transform and opacity
+  // (no JavaScript per frame, no re-render), and none with reduced motion.
+  useEffect(() => {
+    if (!focused || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    (page.current as unknown as HTMLElement | null)?.animate?.(PAGE_ENTER, { duration: MOTION.standard, easing: CSS_EASE.standard });
+  }, [focused]);
   return (
-    <Freeze freeze={!focused}>
-      <CrashBoundary>{children}</CrashBoundary>
-    </Freeze>
+    <View ref={page} style={styles.page}>
+      <Freeze freeze={!focused}>
+        <CrashBoundary>{children}</CrashBoundary>
+      </Freeze>
+    </View>
   );
 }
+
+const PAGE_ENTER = [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }];
 
 export default function AppTabs() {
   const segments = useSegments();
@@ -173,6 +184,7 @@ export default function AppTabs() {
 
 const styles = StyleSheet.create({
   shell: { flex: 1, overflow: 'hidden' },
+  page: { flex: 1, minWidth: 0 },
   content: { flex: 1, zIndex: 1, ...webStyle(cssTransition('padding-left', MOTION.standard)) },
   scene: { backgroundColor: 'transparent' },
   row: { flexDirection: 'row' },

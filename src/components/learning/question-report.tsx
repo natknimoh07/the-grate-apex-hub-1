@@ -91,7 +91,7 @@ export function QuestionReportLink({ question, place }: { question: { id: string
         visible={open}
         onClose={close}
         title="Report this question"
-        subtitle="What is wrong with it? Your report is saved privately and emailed to the content team."
+        subtitle="What is wrong? Only the content team sees your report."
         footer={
           <View>
             {error ? (
@@ -144,7 +144,7 @@ export function UnderReviewNote({ questionId }: { questionId: string }) {
   return (
     <View style={styles.review} accessibilityRole="alert">
       <Icon name="flag" size={15} color={colors.warningStrong} filled />
-      <Text style={styles.reviewText}>Being checked: several learners think the marked answer may be wrong. Check it against your notes.</Text>
+      <Text style={styles.reviewText}>Being checked: the marked answer may be wrong. Check your notes.</Text>
     </View>
   );
 }

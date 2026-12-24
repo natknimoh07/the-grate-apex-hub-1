@@ -82,7 +82,7 @@ export default function GamesScreen() {
       <PageHeader
         eyebrow="Study games"
         title="Games"
-        subtitle="Study games for a quick break that still counts. Pick one, play a round, and come back to your lessons sharper."
+        subtitle="Study games for a quick break that still counts."
       />
 
       <View style={styles.facts}>
@@ -124,7 +124,7 @@ export default function GamesScreen() {
       <Card tone="muted" style={styles.note}>
         <Icon name="info" size={18} color={colors.textSecondary} />
         <Text style={styles.noteText}>
-          Pathway Lab and Med Term Scramble keep your stars on your account, on every device. Golden Hour saves its progress in this browser. Once you have opened a game it also plays without a connection.
+          Pathway Lab and Med Term Scramble keep your stars on your account. Golden Hour saves in this browser. Games you have opened also work offline.
         </Text>
       </Card>
     </Screen>

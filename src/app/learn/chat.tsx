@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { router } from 'expo-router';
 
 import { Button } from '@/components/ui/button';
 import { MarkdownMessage } from '@/components/chat/markdown-message';
@@ -211,7 +212,7 @@ export default function StudyChatScreen() {
   return (
     <Screen width="content">
       <BackLink fallback={'/learn' as never} />
-      <PageHeader eyebrow="Learn" title="Apex AI" subtitle="Ask anything: concepts, study plans, memory tricks, quizzes. Your AI chats from lessons, explanations and the voice tutor are saved below too. AI can make mistakes, so check exam details against your notes." />
+      <PageHeader eyebrow="Learn" title="Apex AI" subtitle="Ask anything you are studying. AI can make mistakes, so check exam details against your notes." />
 
       {about ? (
         <Card tone="muted" style={styles.about}>
@@ -257,7 +258,7 @@ export default function StudyChatScreen() {
           {failed ? <Button label="Retry" variant="secondary" size="sm" icon={<Icon name="send" size={15} color={colors.text} />} onPress={retry} disabled={busy} /> : null}
         </View>
       ) : null}
-      {saveFailed ? <InlineNotice tone="error" message="This chat could not be saved to your account. Check your connection; it will stay on this screen until you leave it." /> : null}
+      {saveFailed ? <InlineNotice tone="error" message="This chat could not be saved. Check your connection; it stays here until you leave." /> : null}
 
       {continuing ? (
         <View style={styles.composer}>
@@ -274,11 +275,13 @@ export default function StudyChatScreen() {
           <Button label="Send" icon={<Icon name="send" size={16} color={colors.onPrimary} />} onPress={() => void send(draft)} loading={busy} disabled={busy || !draft.trim()} />
         </View>
       ) : (
-        <Text style={styles.hint}>This is the transcript of a voice tutor call. Start a new call from Voice tutor, or a new Apex AI chat here.</Text>
+        <Text style={styles.hint}>This is what was said in a voice tutor call.</Text>
       )}
       {turns.length > 0 ? <Button label="New chat" variant="ghost" size="sm" onPress={newChat} disabled={busy} /> : null}
+      {/* The other way to talk to Apex (Study no longer has a tile that led here; owner, 2026-12-23). */}
+      <Button label="Talk out loud with the voice tutor" variant="ghost" size="sm" icon={<Icon name="mic" size={16} color={colors.primaryText} />} onPress={() => router.push('/learn/tutor' as never)} style={styles.voice} />
 
-      <SectionHeader title="Recent AI chats" subtitle="Apex AI chats, Ask AI in lessons, explanations and voice tutor calls. Saved to your account; only you can see them." style={styles.section} />
+      <SectionHeader title="Recent AI chats" subtitle="Saved to your account. Only you can see them." style={styles.section} />
       <SegmentedControl options={FILTERS} value={filter} onChange={setFilter} label="Show" />
       {past === null ? (
         <Text style={styles.hint}>Loading your chats…</Text>
@@ -318,7 +321,7 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     about: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12 },
     aboutText: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text },
-    chips: { gap: 8 },
+    chips: { gap: 8, marginBottom: 12 },
     chip: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 11, paddingHorizontal: 14, borderRadius: Radius.md, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     chipHover: { borderColor: colors.primaryBorder },
     chipText: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text },
@@ -330,6 +333,7 @@ function createStyles(colors: ThemeColors) {
     message: { fontSize: 14.5, lineHeight: 22, color: colors.text },
     hint: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },
     composer: { gap: 10, marginTop: 14 },
+    voice: { alignSelf: 'center', marginTop: 6 },
     input: { minHeight: 74, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: Radius.md, backgroundColor: colors.surfaceSunken, padding: 12, color: colors.text, fontSize: 14.5, textAlignVertical: 'top' },
     problem: { gap: 10 },
     section: { marginTop: 30 },

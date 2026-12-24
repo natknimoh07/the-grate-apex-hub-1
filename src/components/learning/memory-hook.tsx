@@ -101,7 +101,7 @@ export function MemoryHookBox({ conceptKey, concept }: { conceptKey: string; con
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    box: { gap: 6, marginTop: 8, padding: 10, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    box: { width: '100%', gap: 6, marginTop: 8, padding: 10, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     label: { fontSize: 11, fontWeight: '800', letterSpacing: 0.8, color: colors.textTertiary },
     hook: { fontSize: 14, lineHeight: 20, color: colors.text, fontStyle: 'italic' },
     input: { minHeight: 60, padding: 8, borderRadius: 6, borderWidth: 1, borderColor: colors.border, color: colors.text, fontSize: 14, backgroundColor: colors.surfaceSunken, textAlignVertical: 'top' },

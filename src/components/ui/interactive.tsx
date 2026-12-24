@@ -176,7 +176,7 @@ export function PressableCard({
         experienceCard(styles, experience, tone),
         // The original app's Hover: gold border and a 1px lift; a press dims it.
         hovered && (originals ? styles.legacyHovered : originate ? styles.originateHovered : styles.hovered),
-        hovered && lift && !originals && !originate && styles.lifted,
+        hovered && lift && originate && styles.originateLifted,
         pressed && (originals ? styles.legacyPressed : originate ? styles.originatePressed : styles.pressed),
         style,
       ]}
@@ -192,9 +192,9 @@ type CardStyles = ReturnType<typeof createStyles>;
 // (ui.tsx: card colour, 1px border, radius 22, no shadow); tones keep their
 // meaning through the border only. Hybrid: the same glass, blurred, on this
 // app's elevation.
-// Originate (docs/design-system.md): a flat surface with one 1px border,
-// radius 12, no shadow. Tinted tones keep their fill; hover only darkens the
-// border and a press dims the card — no lift.
+// Originate (docs/design-system.md): a flat surface with one 1px border and
+// radius 16. A card that can be pressed answers: it rises a little under the
+// mouse and settles under a finger.
 function experienceCard(styles: CardStyles, experience: ExperienceId, tone: CardTone) {
   if (experience === 'originate') return [styles.originate, styles[`o_${tone}` as const]];
   return [styles.legacyPanel, tone === 'primary' || tone === 'insight' ? styles.legacyPrimary : tone === 'reward' ? styles.legacyReward : tone === 'outline' ? styles.legacyOutline : null];
@@ -221,7 +221,6 @@ function createStyles(colors: ThemeColors) {
       ...webStyle(cssTransition('transform, box-shadow, border-color, background-color', MOTION.standard)),
     },
     hovered: { borderColor: colors.primaryBorder },
-    lifted: { transform: [{ translateY: -2 }], ...elevation(colors, 2) },
     pressed: { transform: [{ translateY: 0 }, { scale: 0.99 }] },
 
     originate: { borderRadius: ORadius.card, padding: OSpace.lg, borderColor: colors.border, boxShadow: 'none' } as ViewStyle,
@@ -232,8 +231,9 @@ function createStyles(colors: ThemeColors) {
     o_insight: { backgroundColor: colors.infoSubtle, borderColor: 'transparent' },
     o_reward: { backgroundColor: colors.accentSubtle, borderColor: 'transparent' },
     o_outline: { backgroundColor: 'transparent', borderColor: colors.border, borderStyle: 'solid' },
-    originateHovered: { borderColor: colors.borderStrong },
-    originatePressed: { opacity: 0.88 },
+    originateHovered: { borderColor: colors.primaryBorder },
+    originateLifted: { transform: [{ translateY: -2 }], ...elevation(colors, 1) },
+    originatePressed: { transform: [{ translateY: 0 }, { scale: 0.985 }], boxShadow: 'none' } as ViewStyle,
 
     legacyPanel: { backgroundColor: colors.surface, borderColor: colors.border, borderRadius: 22, boxShadow: 'none' } as ViewStyle,
     legacyPrimary: { borderColor: colors.primary },

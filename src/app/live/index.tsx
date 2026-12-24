@@ -52,7 +52,7 @@ function JoinLiveQuiz() {
       <View style={styles.hero}>
         <Text style={styles.kicker}>GRATEAPEX LIVE</Text>
         <Text style={styles.title}>Learn together. Rise together.</Text>
-        <Text style={styles.lead}>Enter the code from your host, answer live questions and see where you rank after every round.</Text>
+        <Text style={styles.lead}>Enter the code from your host and play live.</Text>
       </View>
       <Card style={styles.joinCard}>
         <Text style={styles.cardTitle}>Join a live quiz</Text>

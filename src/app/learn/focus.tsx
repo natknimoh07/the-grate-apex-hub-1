@@ -64,7 +64,7 @@ export default function FocusTimerScreen() {
   return (
     <Screen width="content">
       <BackLink fallback={routes.learn()} />
-      <PageHeader eyebrow="Study" title="Focus timer" subtitle="Study in focused blocks with short breaks. Focused minutes count for your streak and your focus goals." />
+      <PageHeader eyebrow="Study" title="Focus timer" subtitle="Study in blocks with short breaks. Minutes count for your streak." />
       <Card style={styles.card}>
         {!started ? (
           <SegmentedControl label="Focus and break length" options={FOCUS_PRESETS.map((item) => ({ value: item.id, label: item.label }))} value={state.preset} onChange={chooseFocusPreset} />
@@ -102,7 +102,7 @@ export default function FocusTimerScreen() {
           <View style={styles.flex}>
             <Text style={styles.noticeTitle}>{running ? 'Running in the background' : 'Runs in the background'}</Text>
             <Text style={styles.small}>
-              You can leave this page, open your notes or switch tabs: the timer keeps going, and an alarm rings when the time is up. Keep GrAte Apex open (and your volume up) to hear it.
+              The timer keeps going on other pages. Keep the app open and your volume up to hear the alarm.
             </Text>
           </View>
         </View>

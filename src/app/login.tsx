@@ -436,7 +436,7 @@ function LoginScreen() {
                   {slowAccount ? (
                     <>
                       <Text style={styles.waitingText}>
-                        You are signed in, but your account is taking longer than usual to load. The connection may be slow, or our server is busy right now. It keeps trying on its own.
+                        You are signed in, but your account is slow to load. It keeps trying on its own.
                       </Text>
                       <Button label="Sign out" variant="ghost" onPress={() => void signOut(auth)} style={styles.secondaryAction} />
                     </>
@@ -448,7 +448,7 @@ function LoginScreen() {
                     <View style={styles.success}>
                       <Icon name="check" size={18} color={colors.successText} strokeWidth={2.6} />
                       <Text style={styles.successText}>
-                        Your password has been changed. You can now sign in with your new password.
+                        Password changed. Sign in with your new password.
                       </Text>
                     </View>
                     <Button label="Return to Sign In" size="lg" fullWidth onPress={() => switchMode('signIn')} />
@@ -785,9 +785,9 @@ type LoginStyles = ReturnType<typeof createStyles>;
 // Desktop: the brand side of the split screen.
 function BrandPanel({ styles, colors }: { styles: LoginStyles; colors: ThemeColors }) {
   const points: { icon: IconName; title: string; text: string }[] = [
-    { icon: 'learn', title: 'Every course in your class', text: 'Lessons section by section, practice in four question types and spaced review that brings concepts back before you forget.' },
-    { icon: 'social', title: 'A community of students', text: 'Stories and posts, profiles, followers, study groups and messages with your classmates.' },
-    { icon: 'challenge', title: 'Compete and level up', text: 'Timed Apex Challenges, leagues, achievements, XP and themes you unlock as you grow.' },
+    { icon: 'learn', title: 'Every course in your class', text: 'Short lessons, real practice, and review before you forget.' },
+    { icon: 'social', title: 'A community of students', text: 'Posts, study groups and messages with your classmates.' },
+    { icon: 'challenge', title: 'Compete and level up', text: 'Timed challenges, leagues, XP and themes to unlock.' },
   ];
   return (
     <View style={styles.brandPanel}>

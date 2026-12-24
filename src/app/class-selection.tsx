@@ -102,7 +102,7 @@ export default function ClassSelectionScreen() {
 
         <View style={styles.note}>
           <Text style={styles.noteTitle}>Your choice is permanent</Text>
-          <Text style={styles.noteText}>You can browse subjects from other classes in Study; that preview will not change your selected class. To fix a mistake later, ask an administrator.</Text>
+          <Text style={styles.noteText}>You can still look at other classes in Study. To change your class later, ask an administrator.</Text>
         </View>
 
         {error ? <Text style={[styles.error, { color: colors.error }]} accessibilityRole="alert">{error}</Text> : null}
