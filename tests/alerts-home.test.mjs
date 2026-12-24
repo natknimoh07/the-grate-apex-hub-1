@@ -308,3 +308,13 @@ test('the bell copy reads the main project at most every half hour, and then onl
   assert.ok(home.docs.has('users/ann/notifications/n4'), 'the newer note arrives');
   assert.ok(home.docs.get('alertMoves/ann').data.newest instanceof Date);
 });
+
+test('a bell whose notes were all copied before the marker existed is read whole only once', async () => {
+  const main = fakeProject();
+  const note = { type: 'like', from: 'ben', read: false, createdAt: 3000 };
+  main.docs.set('users/ann/notifications/n1', { data: note, fields: { __raw: note } });
+  const home = fakeProject();
+  home.docs.set('users/ann/notifications/n1', { data: note, fields: { __raw: note } });
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now: () => Date.parse('2026-12-24T09:00:00Z') });
+  assert.equal(home.docs.get('alertMoves/ann').data.newest?.getTime(), 3000, 'the marker is at the newest note, though nothing was copied');
+});

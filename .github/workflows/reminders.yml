@@ -1,20 +1,22 @@
 # Sends the day's reminders (owner, 2026-12-22): Daily 10 at 08:00, spaced review at 13:00,
 # weakest 20 at 17:00, streak or "stamp a friend" at 20:00, each in the learner's own time.
 #
-# Vercel's free plan can run a cron only once a day, so this free GitHub schedule calls the
-# reminders function every hour (see api/reminders.mjs, job=slots). The function does almost nothing
-# in an hour when nobody is at a slot, so it costs next to nothing.
+# Vercel runs the four slots at their hours in Ghana time (vercel.json). This free GitHub schedule is the
+# catch-up, and serves learners in other time zones. GitHub does NOT keep to its schedule: on 2026-12-22/23 it
+# started this only 3 or 4 times a day. So it is asked twice an hour, a late run sends a slot that was missed
+# (up to 3 hours late), and the function writes down what it sends, so nothing goes out twice. A run with
+# nothing to send costs one database read.
 #
 # ONE-TIME SETUP: GitHub repo → Settings → Secrets and variables → Actions → New repository secret,
 # name CRON_SECRET, value the same text as CRON_SECRET in Vercel. Until then this run fails (red ✗)
-# and Vercel's own once-a-day fallback sends only the 17:00 reminder.
+# and only Vercel's own four runs send reminders.
 #
-# GitHub may start a scheduled run a few minutes late; the minute below is off the hour on purpose.
+# The minutes below are off the hour on purpose (GitHub is busiest on the hour).
 name: Reminders
 
 on:
   schedule:
-    - cron: '7 * * * *'
+    - cron: '7,37 * * * *'
   workflow_dispatch:
 
 jobs:

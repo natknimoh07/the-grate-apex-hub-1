@@ -270,8 +270,8 @@ export function leagueNudge(rows, uid, tier) {
 // A slot is skipped when its habit is already done today (the app writes the ticks to
 // progress/{uid}.synced.quests), when the learner switched that kind off, or when nothing is waiting.
 // Learners away for 3 to 14 days get only the evening slot, and only every other day; after 14 days
-// nothing. No one is left out and nothing is sent twice: each slot is its own hour, and a run is
-// hourly (GitHub Actions, .github/workflows/reminders.yml).
+// nothing. No one is left out and nothing is sent twice: a run writes down the slots it sends (slotKey)
+// before sending them, and a late run still sends a slot that was missed (dueSlot).
 
 export const SLOT_HOURS = { morning: 8, midday: 13, afternoon: 17, evening: 20 };
 /** A review reminder is worth sending when at least this many topics are due. */
@@ -314,9 +314,44 @@ export function slotAtHour(hour, wantedEvening) {
   return null;
 }
 
-/** The local hours that need a pass at this moment, so a run can stop at once when none of the learners' zones fits. */
-export function slotHoursToCheck(extraEveningHours = []) {
-  return new Set([...Object.values(SLOT_HOURS), ...extraEveningHours.filter((h) => Number.isInteger(h) && h >= 0 && h <= 23)]);
+// A run is not always on time: GitHub started its "hourly" run only 3 or 4 times a day (2026-12-22/23), so
+// nearly every slot was missed and not one reminder went out. A late run now sends the slot that was missed,
+// up to SLOT_GRACE_HOURS after its hour and never later than SLOT_LATEST_HOUR (unless the slot itself is later).
+export const SLOT_GRACE_HOURS = 3;
+export const SLOT_LATEST_HOUR = 21;
+
+/** The last local hour at which the slot that starts at `start` may still be sent. */
+const slotEnds = (start) => Math.max(start, Math.min(start + SLOT_GRACE_HOURS, SLOT_LATEST_HOUR));
+
+/**
+ * The slot to send at this local hour, or null: the newest one that has started and is still worth sending.
+ * An older slot is never sent after a newer one, so a late run brings one reminder, not two. `start` is the
+ * slot's own hour (its name in slotKey).
+ */
+export function dueSlot(hour, wantedEvening) {
+  for (let start = hour; start >= 0; start--) {
+    const slot = slotAtHour(start, wantedEvening);
+    if (slot) return hour <= slotEnds(start) ? { slot, start } : null;
+  }
+  return null;
+}
+
+/** One slot of one local day in one time zone: what a run writes down before sending, so no other run sends it again. */
+export const slotKey = (day, tz, start) => `${day}|${tz}|${start}`;
+
+/** Every slot that could be sent right now to learners in these time zones (`extraHours`: evening hours learners chose). */
+export function openSlotKeys(now, zones, extraHours = []) {
+  const starts = [...new Set([...Object.values(SLOT_HOURS), ...extraHours.filter((h) => Number.isInteger(h) && h >= 0 && h <= 23)])];
+  return [...new Set(zones)].flatMap((tz) => {
+    const { key, hour } = localDay(now, tz);
+    return starts.filter((start) => start <= hour && hour <= slotEnds(start)).map((start) => slotKey(key, tz, start));
+  });
+}
+
+/** The keys worth keeping: older days can never be sent again. */
+export function recentSlotKeys(keys, now) {
+  const oldest = localDay(now - 2 * 86_400_000, 0).key;
+  return keys.filter((key) => typeof key === 'string' && key.slice(0, 10) >= oldest);
 }
 
 /**

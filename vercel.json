@@ -20,8 +20,20 @@
       "schedule": "0 18 * * *"
     },
     {
-      "path": "/api/reminders?job=slots&via=vercel",
-      "schedule": "30 17 * * *"
+      "path": "/api/reminders?job=slots&via=vercel-8",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/reminders?job=slots&via=vercel-13",
+      "schedule": "0 13 * * *"
+    },
+    {
+      "path": "/api/reminders?job=slots&via=vercel-17",
+      "schedule": "0 17 * * *"
+    },
+    {
+      "path": "/api/reminders?job=slots&via=vercel-20",
+      "schedule": "0 20 * * *"
     },
     {
       "path": "/api/leagues",

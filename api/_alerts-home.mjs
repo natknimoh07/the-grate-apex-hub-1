@@ -130,15 +130,17 @@ export async function moveAlerts({ mainDb, homeDb, uid, budgetMs = 7000, now = D
   const newest = millisOf(marker.newest);
   const mainNotes = mainDb.collection(`users/${uid}/notifications`);
   let fresh;
+  let looked; // every note read there, so the marker moves on even when all of them were here already
   if (newest) {
-    fresh = (await mainNotes.where('createdAt', '>', new Date(newest)).orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get()).docs;
+    looked = fresh = (await mainNotes.where('createdAt', '>', new Date(newest)).orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get()).docs;
   } else {
     // First time: only the notes that are not here yet are written (reads here are plentiful, writes are not).
     const have = new Set((await homeDb.collection(`users/${uid}/notifications`).list(NOTES_PER_LEARNER * 3)).docs.map((item) => item.id));
-    fresh = (await mainNotes.orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get()).docs.filter((item) => !have.has(item.id));
+    looked = (await mainNotes.orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get()).docs;
+    fresh = looked.filter((item) => !have.has(item.id));
   }
   await copyDocs(homeDb, fresh.map((item) => ({ path: `users/${uid}/notifications/${item.id}`, fields: item.fields })));
-  const latest = fresh.reduce((most, item) => Math.max(most, millisOf(item.data().createdAt)), newest);
+  const latest = looked.reduce((most, item) => Math.max(most, millisOf(item.data().createdAt)), newest);
   try {
     await markerRef.set({ checkedAt: new Date(now()), newest: latest ? new Date(latest) : null });
   } catch (error) {
