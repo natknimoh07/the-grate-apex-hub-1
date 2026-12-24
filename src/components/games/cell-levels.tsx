@@ -22,7 +22,7 @@ import { type Feedback, Tray } from './game-parts';
 export type Finish = (result: { stars: number; missed: number[] }) => void;
 const seed = () => Math.floor(Math.random() * 1e9);
 
-function Count({ done, total, misses }: { done: number; total: number; misses: number }) {
+export function Count({ done, total, misses }: { done: number; total: number; misses: number }) {
   const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.count}>
@@ -272,7 +272,7 @@ export function FixLevel({ board, onDone }: { board: Board; onDone: Finish }) {
 
 // ── One liver, from dinner to starvation ────────────────────────────
 
-function Choices({ options, answer, picked, onPick }: { options: string[]; answer: string; picked: string | null; onPick: (option: string) => void }) {
+export function Choices({ options, answer, picked, onPick }: { options: string[]; answer: string; picked: string | null; onPick: (option: string) => void }) {
   const styles = useThemedStyles(createStyles);
   return (
     <View style={styles.choices}>

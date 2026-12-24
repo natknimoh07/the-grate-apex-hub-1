@@ -110,7 +110,14 @@ export function deal(board: Board, part: Part, all: readonly Board[], rng: Rng):
     const pool = shuffled(strangersFor(board, all), rng).sort((a, b) => Number(b.alike) - Number(a.alike));
     cards.push(...pool.slice(0, 2).map(({ label, from }) => ({ label, from, cell: null })));
   }
-  return shuffled(cards, rng);
+  const dealt = shuffled(cards, rng);
+  // The last card always belongs: with no place left, a stranger would give itself away.
+  const last = dealt.length - 1;
+  if (dealt[last].cell === null) {
+    const swap = dealt.findIndex((card) => card.cell !== null);
+    [dealt[last], dealt[swap]] = [dealt[swap], dealt[last]];
+  }
+  return dealt;
 }
 
 export const starsFor = (misses: number) => (misses === 0 ? 3 : misses <= 2 ? 2 : 1);

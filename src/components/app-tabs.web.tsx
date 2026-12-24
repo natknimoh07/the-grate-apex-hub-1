@@ -146,6 +146,11 @@ export default function AppTabs() {
           <Tabs.Screen name="games/golden-hour" options={{ href: null }} />
           <Tabs.Screen name="games/pathway-lab" options={{ href: null }} />
           <Tabs.Screen name="games/run-the-cell" options={{ href: null }} />
+          <Tabs.Screen name="games/med-term-builder" options={{ href: null }} />
+          <Tabs.Screen name="games/run-the-cell-map" options={{ href: null }} />
+          <Tabs.Screen name="games/run-the-cell-play" options={{ href: null }} />
+          <Tabs.Screen name="games/med-term-builder-pack" options={{ href: null }} />
+          <Tabs.Screen name="games/med-term-builder-play" options={{ href: null }} />
           <Tabs.Screen name="learn/anatomy" options={{ href: null }} />
           <Tabs.Screen name="learn/biochemistry" options={{ href: null }} />
           <Tabs.Screen name="learn/physiology" options={{ href: null }} />

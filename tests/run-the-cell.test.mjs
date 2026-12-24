@@ -100,3 +100,7 @@ describe('Run the Cell', () => {
     assert.deepEqual(R.cleanRecords({ stars: { x: 9, y: 2 }, repairs: { z: null } }), { stars: { y: 2 }, repairs: {} });
   });
 });
+
+test('the last card dealt always belongs on the map', () => {
+  for (const board of FULL_MAPS) for (let seed = 1; seed < 40; seed += 1) assert.notEqual(deal(board, 'steps', FULL_MAPS, makeRng(seed)).at(-1).cell, null, board.id);
+});

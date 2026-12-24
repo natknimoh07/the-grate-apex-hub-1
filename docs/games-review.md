@@ -1,6 +1,6 @@
 # Pathway Lab and Med Term Scramble: review and proposal (2026-12-24)
 
-Both were played in a phone-sized browser and their Godot sources read. Nothing in the games has been changed yet.
+Both were played in a phone-sized browser and their Godot sources read. **Status:** both are rebuilt inside the app as Run the Cell and Med Term Builder (see “Games built in the app” in `AGENTS.md`). Not built: branches drawn on a map, and coins (they need new database rules).
 
 ## Pathway Lab
 Good: 70 pathways, Learn it first, weak steps remembered, clean layout.

@@ -22,8 +22,10 @@ import { join } from 'node:path';
 
 import { getSubjectTopics, getTopicQuestions } from '@/data/curriculum';
 import { HB2_COURSES } from '@/data/hb2-study';
+import { battleQuestions, TERM_PACKS } from '@/data/med-term-builder';
 import { plainText } from '@/data/legacy-questions';
 import { OTHER_PAST_TOPIC, PAST_TOPICS } from '@/data/past-question-topics';
+import { makeRng } from '@/data/worked-problems/types';
 
 const ROOT = new URL('../', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const OUT = join(ROOT, 'public/battle-bank');
@@ -155,6 +157,11 @@ export function buildBattleBanks() {
     files[id] = { id, name: source.name, questions: all };
     courses.push(summary(id, source.name, all, sorted));
   }
+
+  // Medical terms, from Med Term Builder (src/data/med-term-builder): open to every class.
+  const terms = battleQuestions(makeRng);
+  files['med-terms'] = { id: 'med-terms', name: 'Medical terms', questions: terms };
+  courses.push(summary('med-terms', 'Medical terms', terms, new Map(TERM_PACKS.map((pack) => [pack.id, pack.title]))));
 
   return { index: { version: 1, courses }, files };
 }

@@ -32,21 +32,20 @@ export type StudyGame = {
 
 export const STUDY_GAMES: readonly StudyGame[] = [
   {
-    id: 'med-term-scramble',
-    title: 'Med Term Scramble',
-    tagline: 'Unscramble medical terms against the clock.',
+    id: 'med-term-builder',
+    title: 'Med Term Builder',
+    tagline: 'Build medical terms from their parts, then use them on a patient.',
     description:
-      'Solve scrambled medical terms from a clinical clue before time runs out. Build streaks, try Medical Rush and Case Mode, and challenge classmates in live multiplayer rooms.',
-    href: '/games/med-term-scramble',
-    buildPath: '/game-builds/med-term-scramble/play.html',
-    tags: ['112 terms', '14 subjects', 'Single player', 'Multiplayer'],
+      'The new Med Term Scramble. Learn what each part means, put the parts together, read terms you have never met, then name what the patient has. Every term comes from your lessons, missed ones come back, and you can race a friend.',
+    href: '/games/med-term-builder',
+    tags: ['226 terms', '12 packs', 'Earns XP', 'Race a friend'],
     loadingColor: '#14101e',
-    connectText: 'Race your classmates to unscramble medical terms in a live room, or play solo.',
+    connectText: 'Learn medical terms from their parts, then race a friend on them.',
     genre: 'Word game',
     cover: { src: '/images/games/med-term-scramble-v1.jpg', width: 736, height: 981, alt: 'A Scrabble board full of words beside a score sheet' },
     accent: '#FDC00A',
-    bestFor: 'You want to drill medical terminology, alone or against classmates.',
-    steps: ['Read the clinical clue', 'Unscramble the term before time runs out', 'Keep your streak going or race friends live'],
+    bestFor: 'Long medical words look like a foreign language to you.',
+    steps: ['Meet the parts: hypo, glyc, aemia', 'Build terms, then read new ones', 'Name what the patient has'],
   },
   {
     id: 'golden-hour',
@@ -80,6 +79,25 @@ export const STUDY_GAMES: readonly StudyGame[] = [
     steps: ['Build the pathway, card by card', 'Run it: energy, meals and fasting', 'Fix it: find the broken step from the patient'],
   },
 ];
+
+/** The first Med Term Scramble (Godot). It stays playable from Med Term Builder until the owner retires it. */
+export const OLD_MED_TERM_SCRAMBLE: StudyGame = {
+  id: 'med-term-scramble',
+  title: 'Med Term Scramble',
+  tagline: 'Unscramble medical terms against the clock.',
+  description:
+    'Solve scrambled medical terms from a clinical clue before time runs out. Build streaks, try Medical Rush and Case Mode, and challenge classmates in live multiplayer rooms.',
+  href: '/games/med-term-scramble',
+  buildPath: '/game-builds/med-term-scramble/play.html',
+  tags: ['112 terms', '14 subjects', 'Single player', 'Multiplayer'],
+  loadingColor: '#14101e',
+  connectText: 'Race your classmates to unscramble medical terms in a live room, or play solo.',
+  genre: 'Word game',
+  cover: { src: '/images/games/med-term-scramble-v1.jpg', width: 736, height: 981, alt: 'A Scrabble board full of words beside a score sheet' },
+  accent: '#FDC00A',
+  bestFor: 'You want to drill medical terminology, alone or against classmates.',
+  steps: ['Read the clinical clue', 'Unscramble the term before time runs out', 'Keep your streak going or race friends live'],
+};
 
 /** The first Pathway Lab (Godot). It stays playable from Run the Cell until the owner retires it. */
 export const OLD_PATHWAY_LAB: StudyGame = {

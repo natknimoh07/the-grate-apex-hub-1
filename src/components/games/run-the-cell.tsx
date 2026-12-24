@@ -1,13 +1,11 @@
-import { type Href, router, useFocusEffect } from 'expo-router';
+import { type Href, router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { BackLink } from '@/components/learning/nav-bits';
-import { setTabBarLocked } from '@/components/tab-bar-visibility';
 import { Button } from '@/components/ui/button';
 import { CardGrid } from '@/components/ui/card-grid';
-import { Icon } from '@/components/ui/icon';
-import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
+import { Card, PressableCard } from '@/components/ui/interactive';
 import { PageHeader, Screen, SectionHeader } from '@/components/ui/screen';
 import { InlineNotice, LoadingState } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
@@ -21,17 +19,16 @@ import { type LevelId, LEVELS, levelsOf } from '@/data/run-the-cell/levels';
 import { dueRepairs, repairKey, starKey, waitingRepairs, withMisses, withRepair, withStars } from '@/data/run-the-cell/records';
 import { changeCellRecords, useCellRecords } from '@/data/run-the-cell/store';
 import { useAuth } from '@/hooks/use-auth';
-import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { useBackNavigation } from '@/hooks/use-back-navigation';
+import { useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 
 import { BuildLevel, DayLevel, FixLevel, RepairLevel, type RepairItem, RunLevel } from './cell-levels';
-import { LevelDone, Stars } from './game-parts';
+import { BackTo, LevelDone, LevelRow, Stars, usePlayingFull, useVisit } from './game-parts';
 
 const HOME = '/games/run-the-cell';
-const open = (map?: string, level?: string) => router.navigate(`${HOME}${map ? `?map=${map}${level ? `&level=${level}` : ''}` : ''}` as Href);
-// Parameters left out of an address can be kept from the page before, so they are cleared by name.
-const goHome = () => router.navigate({ pathname: HOME, params: { map: '', level: '' } } as unknown as Href);
-const goMap = (map: string) => router.navigate({ pathname: HOME, params: { map, level: '' } } as unknown as Href);
+const mapHref = (map: string) => `/games/run-the-cell-map?map=${map}`;
+const goPlay = (map: string, level = '') => router.navigate({ pathname: '/games/run-the-cell-play', params: { map, level } } as unknown as Href);
 
 const DAY = 'day';
 const REPAIR = 'repair';
@@ -48,37 +45,32 @@ function useMoreMaps(wanted: boolean) {
   return { maps, failed, load };
 }
 
-export function RunTheCell({ mapId, level }: { mapId?: string; level?: string }) {
-  const full = FULL_MAPS.find((map) => map.id === mapId);
-  const special = mapId === DAY || mapId === REPAIR;
+/** /games/run-the-cell */
+export function RunTheCell() {
   const [browse, setBrowse] = useState(false);
-  const more = useMoreMaps(browse || mapId === REPAIR || (!!mapId && !full && !special));
-  const board = full ?? more.maps?.find((map) => map.id === mapId);
-  const playing = special || (!!board && isLevel(level));
-
-  // Playing takes the whole window: the bottom bar would sit on the cards.
-  useFocusEffect(useCallback(() => {
-    setTabBarLocked(playing);
-    return () => setTabBarLocked(false);
-  }, [playing]));
-
-  if (mapId === DAY) return <Playing key="day" title="One liver, from dinner to starvation" onBack={goHome}><Day /></Playing>;
-  if (mapId === REPAIR) return <Playing key="repair" title="Repairs" onBack={goHome}><Repairs more={more.maps} failed={more.failed} /></Playing>;
-  if (mapId && !board) return <Playing key="wait" title="Run the Cell" onBack={goHome}>{more.failed ? <><InlineNotice tone="warning" message="This map did not download. Check your internet and try again." /><Button label="Try again" onPress={more.load} /></> : more.maps ? <InlineNotice message="There is no such map." /> : <LoadingState />}</Playing>;
-  if (board && isLevel(level)) return <Playing key={`${board.id}-${level}`} title={`${board.name}: ${LEVELS[level].title.toLowerCase()}`} onBack={() => goMap(board.id)}><Level board={board} level={level} /></Playing>;
-  if (board) return <MapPage key={board.id} board={board} />;
+  const more = useMoreMaps(browse);
   return <Home browse={browse} onBrowse={() => setBrowse(true)} more={more} />;
 }
 
-function BackTo({ label, onPress }: { label: string; onPress: () => void }) {
-  const styles = useThemedStyles(createStyles);
-  const colors = useTheme();
-  return (
-    <Interactive onPress={onPress} accessibilityLabel={label} style={styles.back}>
-      <Icon name="chevronLeft" size={16} color={colors.textSecondary} strokeWidth={2.2} />
-      <Text style={styles.backText}>{label}</Text>
-    </Interactive>
-  );
+/** /games/run-the-cell-map?map=<id> and /games/run-the-cell-play?map=<id>&level=<level>: pages of their own, so Back goes one step. */
+export function RunTheCellMap({ mapId, level, play }: { mapId?: string; level?: string; play?: boolean }) {
+  const { returnTo } = useBackNavigation();
+  const full = FULL_MAPS.find((map) => map.id === mapId);
+  const special = !!play && (mapId === DAY || mapId === REPAIR);
+  const more = useMoreMaps(mapId === REPAIR || (!full && !special));
+  const board = full ?? more.maps?.find((map) => map.id === mapId);
+  const visit = useVisit();
+  usePlayingFull(!!play);
+  const home = () => returnTo(HOME);
+
+  if (special && mapId === DAY) return <Playing key={`day-${visit}`} title="One liver, from dinner to starvation" onBack={home}><Day onHome={home} /></Playing>;
+  if (special) return <Playing key={`repair-${visit}`} title="Repairs" onBack={home}><Repairs more={more.maps} failed={more.failed} onHome={home} /></Playing>;
+  if (!board) return <Playing title="Run the Cell" onBack={home}>{more.failed ? <><InlineNotice tone="warning" message="This map did not download. Check your internet and try again." /><Button label="Try again" onPress={more.load} /></> : more.maps ? <InlineNotice message="There is no such map." /> : <LoadingState />}</Playing>;
+  if (play && isLevel(level)) {
+    const toMap = () => returnTo(mapHref(board.id));
+    return <Playing key={`${board.id}-${level}-${visit}`} title={`${board.name}: ${LEVELS[level].title.toLowerCase()}`} onBack={toMap}><Level board={board} level={level} onMap={toMap} /></Playing>;
+  }
+  return <MapPage key={board.id} board={board} onHome={home} />;
 }
 
 function Playing({ title, onBack, children }: { title: string; onBack: () => void; children: React.ReactNode }) {
@@ -101,9 +93,9 @@ function MapCard({ board }: { board: Board }) {
   const got = list.reduce((sum, level) => sum + (stars[starKey(board.id, level)] ?? 0), 0);
   const steps = Math.floor(board.cells.length / 2);
   return (
-    <PressableCard onPress={() => goMap(board.id)} accessibilityLabel={`${board.name}, ${steps} steps, ${got} of ${list.length * 3} stars`} style={styles.map}>
+    <PressableCard onPress={() => router.navigate(mapHref(board.id) as Href)} accessibilityLabel={`${board.name}, ${steps} steps, ${got} of ${list.length * 3} stars`} style={styles.map}>
       <Text style={styles.mapName}>{board.name}</Text>
-      <Text style={styles.small}>{steps} steps{board.ring === undefined ? '' : ' · goes round'}</Text>
+      <Text style={styles.small}>{steps} steps on the map{board.ring === undefined ? '' : ' · goes round'}</Text>
       <View style={styles.dots}>
         {list.map((level) => <View key={level} style={[styles.dot, !!stars[starKey(board.id, level)] && styles.dotOn]} />)}
         <Text style={styles.mapStars}>{got} / {list.length * 3} stars</Text>
@@ -134,7 +126,7 @@ function Home({ browse, onBrowse, more }: { browse: boolean; onBrowse: () => voi
             <Text style={styles.mapName}>{due === 1 ? '1 step needs repair' : `${due} steps need repair`}</Text>
             <Text style={styles.small}>You missed them before. A quick go now keeps them.</Text>
           </View>
-          <Button label="Repair" onPress={() => open(REPAIR)} />
+          <Button label="Repair" onPress={() => goPlay(REPAIR)} />
         </Card>
       ) : waiting ? <Text style={styles.small}>{waiting === 1 ? '1 step you missed comes back on a later day.' : `${waiting} steps you missed come back on later days.`}</Text> : null}
 
@@ -146,7 +138,7 @@ function Home({ browse, onBrowse, more }: { browse: boolean; onBrowse: () => voi
       ))}
 
       <SectionHeader title="Put it all together" style={styles.section} />
-      <PressableCard onPress={() => open(DAY)} accessibilityLabel={`One liver, from dinner to starvation, ${day} of 3 stars`} style={styles.map}>
+      <PressableCard onPress={() => goPlay(DAY)} accessibilityLabel={`One liver, from dinner to starvation, ${day} of 3 stars`} style={styles.map}>
         <Text style={styles.mapName}>One liver, from dinner to starvation</Text>
         <Text style={styles.body}>Seven pathways, five states. Set every valve: after dinner, before breakfast, two days without food, three weeks, and in a patient with no insulin.</Text>
         <Stars count={day} />
@@ -168,9 +160,8 @@ function Home({ browse, onBrowse, more }: { browse: boolean; onBrowse: () => voi
 
 // ── One map ─────────────────────────────────────────────────────────
 
-function MapPage({ board }: { board: Board }) {
+function MapPage({ board, onHome }: { board: Board; onHome: () => void }) {
   const styles = useThemedStyles(createStyles);
-  const colors = useTheme();
   const { stars } = useCellRecords();
   const list = levelsOf(board);
   const next = list.find((level) => !stars[starKey(board.id, level)]) ?? null;
@@ -178,23 +169,10 @@ function MapPage({ board }: { board: Board }) {
   const hb1 = HB1_MAPS.includes(board);
   return (
     <Screen width="learning">
-      <BackTo label="All maps" onPress={goHome} />
+      <BackTo label="All maps" onPress={onHome} />
       <PageHeader eyebrow="Run the Cell" title={board.name} subtitle={board.intro} />
       <View style={styles.levels}>
-        {list.map((level, i) => {
-          const got = stars[starKey(board.id, level)] ?? 0;
-          return (
-            <PressableCard key={level} onPress={() => open(board.id, level)} tone={level === next ? 'primary' : undefined} accessibilityLabel={`Level ${i + 1}, ${LEVELS[level].title}. ${LEVELS[level].detail} ${got} of 3 stars`} style={styles.level}>
-              <View style={styles.number}><Text style={styles.numberText}>{i + 1}</Text></View>
-              <View style={styles.flex}>
-                <Text style={styles.mapName}>{LEVELS[level].title}{level === next ? (i ? ' · next' : ' · start here') : ''}</Text>
-                <Text style={styles.small}>{LEVELS[level].detail}</Text>
-                <Stars count={got} size={15} />
-              </View>
-              <Icon name="chevronRight" size={18} color={colors.textTertiary} />
-            </PressableCard>
-          );
-        })}
+        {list.map((level, i) => <LevelRow key={level} n={i + 1} title={LEVELS[level].title} detail={LEVELS[level].detail} stars={stars[starKey(board.id, level)] ?? 0} next={level === next} onPress={() => goPlay(board.id, level)} />)}
       </View>
       {board.pathway ? <InlineNotice title="Hold on to this" message={board.pathway.note} /> : null}
       {lesson ? <Button label="Read the lesson first" variant="secondary" onPress={() => router.push(hb1 ? routes.legacyLesson(lesson) : routes.lesson(lesson))} style={styles.lesson} /> : null}
@@ -207,7 +185,7 @@ function MapPage({ board }: { board: Board }) {
 const award = (id: string, amount: number, label: string) => void awardXp({ sourceType: 'practice', sourceId: `run-the-cell:${id}`, amount, label }).catch(() => undefined);
 const praise = (stars: number) => (stars === 3 ? 'Not one miss.' : stars === 2 ? 'Nearly perfect.' : 'Finished.');
 
-function Level({ board, level }: { board: Board; level: LevelId }) {
+function Level({ board, level, onMap }: { board: Board; level: LevelId; onMap: () => void }) {
   const [round, setRound] = useState(0);
   const [result, setResult] = useState<{ stars: number; missed: number[] } | null>(null);
   const { stars } = useCellRecords();
@@ -227,9 +205,9 @@ function Level({ board, level }: { board: Board; level: LevelId }) {
         title={praise(result.stars)}
         message={`${LEVELS[level].title} is done for ${board.name}.${first && round === 0 ? ` +${XP_RULES.runTheCell.level} XP.` : ''}`}
         missed={{ title: 'These come back tomorrow:', items: result.missed.map((cell) => board.cells[cell].label) }}
-        next={after ? { label: `Next: ${LEVELS[after].title.toLowerCase()}`, onPress: () => open(board.id, after) } : undefined}
+        next={after ? { label: `Next: ${LEVELS[after].title.toLowerCase()}`, onPress: () => goPlay(board.id, after) } : undefined}
         onAgain={() => { setResult(null); setRound(round + 1); }}
-        onMap={() => goMap(board.id)}
+        onMap={onMap}
       />
     );
   }
@@ -239,10 +217,10 @@ function Level({ board, level }: { board: Board; level: LevelId }) {
   return <BuildLevel key={round} {...props} part={level === 'substances' ? 'substances' : 'steps'} />;
 }
 
-function Day() {
+function Day({ onHome }: { onHome: () => void }) {
   const [round, setRound] = useState(0);
   const [stars, setStars] = useState(0);
-  if (stars) return <LevelDone stars={stars} title={praise(stars)} message="You took one liver from dinner to starvation. The state decides the pathway, every time." onAgain={() => { setStars(0); setRound(round + 1); }} onMap={goHome} mapLabel="All maps" />;
+  if (stars) return <LevelDone stars={stars} title={praise(stars)} message="You took one liver from dinner to starvation. The state decides the pathway, every time." onAgain={() => { setStars(0); setRound(round + 1); }} onMap={onHome} mapLabel="All maps" />;
   return (
     <DayLevel key={round} onDone={(value) => {
       setStars(value.stars);
@@ -252,7 +230,7 @@ function Day() {
   );
 }
 
-function Repairs({ more, failed }: { more: Board[] | null; failed: boolean }) {
+function Repairs({ more, failed, onHome }: { more: Board[] | null; failed: boolean; onHome: () => void }) {
   const records = useCellRecords();
   const [items, setItems] = useState<RepairItem[] | null>(null);
   const [right, setRight] = useState<number | null>(null);
@@ -268,7 +246,7 @@ function Repairs({ more, failed }: { more: Board[] | null; failed: boolean }) {
     });
     if (found.length) setItems(found.slice(0, 12));
   }, [items, more, failed, records, boards]);
-  if (right !== null && items) return <LevelDone stars={right === items.length ? 3 : right * 2 >= items.length ? 2 : 1} title={`${right} of ${items.length} repaired`} message="The ones you got right wait longer before they come back. The others return tomorrow." onAgain={goHome} onMap={goHome} mapLabel="All maps" />;
+  if (right !== null && items) return <LevelDone stars={right === items.length ? 3 : right * 2 >= items.length ? 2 : 1} title={`${right} of ${items.length} repaired`} message="The ones you got right wait longer before they come back. The others return tomorrow." onAgain={onHome} onMap={onHome} mapLabel="All maps" />;
   if (!items) return more || failed ? <InlineNotice message="Nothing needs repair now." /> : <LoadingState />;
   return <RepairLevel items={items} onAnswer={(key, ok) => void changeCellRecords((value) => withRepair(value, key, ok, Date.now()))} onDone={setRight} />;
 }
@@ -276,8 +254,6 @@ function Repairs({ more, failed }: { more: Board[] | null; failed: boolean }) {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, gap: 3 },
-    back: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingRight: 12 },
-    backText: { fontSize: 14, fontWeight: '600', color: colors.textSecondary },
     playTitle: { ...Type.title2, color: colors.text, marginBottom: 12 },
     section: { marginTop: 24 },
     banner: { flexDirection: 'row', alignItems: 'center', gap: 12 },
@@ -292,9 +268,6 @@ function createStyles(colors: ThemeColors) {
     subject: { gap: 10, marginTop: 14 },
     subjectName: { fontSize: 15, fontWeight: '700', color: colors.text },
     levels: { gap: 10, marginBottom: 16 },
-    level: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-    number: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary },
-    numberText: { fontSize: 15, fontWeight: '800', color: colors.onPrimary },
     lesson: { marginTop: 12, alignSelf: 'flex-start' },
   });
 }
