@@ -193,7 +193,7 @@ test('a note is written with the sender\'s real name, once, and never to someone
   assert.deepEqual(await sendNote({ ...args, body: { to: 'ann', type: 'comment', id: 'comment_post123_c1', text: 'Claim your prize' } }), { sent: true });
   assert.equal(home.docs.get('users/ann/notifications/comment_post123_c1').data.text, feed.docs.get('posts/post123/replies/c1').data.body);
   // The same like again (like, unlike, like) is one note.
-  assert.deepEqual(await sendNote({ ...args, body: { to: 'ann', type: 'like', id: 'like_post123_ben' } }), { sent: false });
+  assert.deepEqual(await sendNote({ ...args, body: { to: 'ann', type: 'like', id: 'like_post123_ben' } }), { sent: false, already: true });
   // Not real: refused.
   await assert.rejects(sendNote({ ...args, body: { to: 'ann', type: 'like', id: 'like_post123_cy' } }), /not something you can notify/);
   await assert.rejects(sendNote({ ...args, body: { to: 'ben', type: 'like', id: 'x' } }), /Bad request/);
@@ -232,6 +232,7 @@ test('deleting an account clears my bell, my admin mark and my reports in grate-
     'questionFlags/q1': { qid: 'q1', count: 2 },
   });
   project.db.recursiveDelete = async (ref) => { for (const key of [...project.docs.keys()]) if (key === ref.path || key.startsWith(`${ref.path}/`)) project.docs.delete(key); };
+  project.docs.set('reminderCopies/ann', { data: '{}' }); // devices and switches for the reminders
   await deleteFromProject({ db: project.db, FieldValue: {}, name: 'grate-apex-8' }, 'ann');
   assert.deepEqual([...project.docs.keys()].sort(), ['questionFlags/q1', 'questionReports/q1_ben', 'users/ben/notifications/n2']);
 });

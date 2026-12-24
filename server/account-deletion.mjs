@@ -245,6 +245,7 @@ export async function deleteFromProject({ db, FieldValue, name, username }, uid,
     await db.recursiveDelete(db.doc(`users/${uid}`));
     documents += 1;
     await gone(db.doc(`admins/${uid}`));
+    await gone(db.doc(`reminderCopies/${uid}`)); // devices and switches the reminders use when the main project is out of reads
     await db.recursiveDelete(db.doc(`learningOverflow/${uid}`)); // answers saved here while grate-apex-live was out of writes
     for (const report of (await db.collection('questionReports').where('uid', '==', uid).get()).docs) {
       await report.ref.delete();

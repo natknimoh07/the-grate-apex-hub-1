@@ -9,6 +9,7 @@ import { Text } from '@/components/ui/text';
 import { type ThemeColors } from '@/constants/theme';
 import { claimIncomingCoins } from '@/data/apex-coins';
 import { claimIncomingBoosts, describeGiftBoost } from '@/data/boost-gifts';
+import { deliverWaitingCheers } from '@/data/cheers';
 import { personName, useSocial } from '@/data/social';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -40,6 +41,7 @@ export function CoinGiftSync() {
       return person ? personName(person) : 'A friend';
     };
     async function collect() {
+      void deliverWaitingCheers(); // congratulations that could not be sent earlier (data/cheers.ts)
       const found: Arrival[] = [];
       await claimIncomingCoins((gift) => found.push({ key: `c:${gift.from}:${Date.now()}:${found.length}`, from: nameOf(gift.from), what: `${gift.amount.toLocaleString()} Apex Coins`, kind: 'coins' }));
       const boosts = await claimIncomingBoosts();

@@ -163,9 +163,13 @@ export default function AppTabs() {
           <Tabs.Screen name="social/battle" options={{ href: null }} />
           <Tabs.Screen name="learn/hb-course" options={{ href: null }} />
           <Tabs.Screen name="learn/sign-language" options={{ href: null }} />
+          <Tabs.Screen name="learn/sign-lesson" options={{ href: null }} />
+          <Tabs.Screen name="learn/lesson-videos" options={{ href: null }} />
           <Tabs.Screen name="learn/hb-lesson" options={{ href: null }} />
           <Tabs.Screen name="learn/hb-practice" options={{ href: null }} />
           <Tabs.Screen name="explore/discovery" options={{ href: null }} />
+          <Tabs.Screen name="explore/videos" options={{ href: null }} />
+          <Tabs.Screen name="explore/watch" options={{ href: null }} />
           <Tabs.Screen name="games/index" options={{ href: null }} />
           <Tabs.Screen name="games/med-term-scramble" options={{ href: null }} />
           <Tabs.Screen name="games/golden-hour" options={{ href: null }} />

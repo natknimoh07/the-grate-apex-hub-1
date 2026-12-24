@@ -134,8 +134,14 @@ export const routes = {
   scheduledMocks: () => '/learn/mocks' as Href,
   scheduledMock: (mockId: string) => `/learn/mock-session${query({ mock: /^[a-z0-9-]+$/.test(mockId) ? mockId : undefined })}` as Href,
   spotterBuilder: () => '/learn/spotter' as Href,
-  /** Ghanaian Sign Language, HB1 (data/sign-language.ts): a semester's list, or one lesson open. */
-  signLanguage: (semester: 1 | 2, lessonId?: string) => `/learn/sign-language${query({ semester, lesson: lessonId })}` as Href,
+  /** Ghanaian Sign Language, HB1 (data/sign-language.ts): a semester's list, and one lesson's own page. */
+  signLanguage: (semester: 1 | 2) => `/learn/sign-language${query({ semester })}` as Href,
+  signLesson: (lessonId: string) => `/learn/sign-lesson${query({ lesson: lessonId })}` as Href,
+  /** The video library (data/video-library.ts) and one video's own page. */
+  videos: (tab?: 'ours' | 'teachers') => `/explore/videos${query({ tab })}` as Href,
+  /** A lesson's own videos page. With a video it starts playing; without one the first waits for a tap. */
+  lessonVideos: (lessonId: string, videoId?: string) => `/learn/lesson-videos${query({ lesson: lessonId, v: videoId })}` as Href,
+  watch: (videoId: string) => `/explore/watch${query({ v: videoId })}` as Href,
   focusTimer: () => '/learn/focus' as Href,
   /** "Label a diagram": a lecture diagram to label (2026-10-28). */
   labelDiagram: () => '/learn/label' as Href,
