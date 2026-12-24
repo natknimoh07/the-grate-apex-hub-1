@@ -63,7 +63,7 @@ export function BattleIntro({ course, topics, me, opponent, questions, seconds, 
       </View>
       <View style={styles.actions}>
         <Button label="Start the battle" variant="apex" size="lg" trailing="⚔" onPress={onStart} />
-        <Button label="Not now" variant="ghost" onPress={() => router.back()} />
+        <Button label="Not now" onDark variant="ghost" onPress={() => router.back()} />
       </View>
     </Arena>
   );
