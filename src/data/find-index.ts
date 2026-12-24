@@ -6,6 +6,7 @@ import { findLesson } from '@/data/curriculum';
 import type { FindItem } from '@/data/find-rules';
 import { hb2Lessons } from '@/data/hb2-study';
 import { legacyCoursesForClass, loadLegacyLessonList } from '@/data/legacy-study';
+import { signCourseLessons, signLanguageCourses } from '@/data/sign-language';
 
 export async function loadStudyItems(selection: ClassSelection | null | undefined): Promise<FindItem[]> {
   const courses = legacyCoursesForClass(selection);
@@ -26,6 +27,17 @@ export async function loadStudyItems(selection: ClassSelection | null | undefine
         detail: lesson.group ? `${course.name} · ${lesson.group}` : course.name,
         href: `/learn/hb-lesson?lesson=${encodeURIComponent(lesson.id)}`,
         words: lesson.sections.map((section) => section.title).join(' '),
+      });
+    }
+  }
+  for (const course of signLanguageCourses(selection)) {
+    const lessons = signCourseLessons(course.id) ?? [];
+    items.push({ id: `course-${course.id}`, kind: 'course', title: course.name, detail: `${lessons.length} lessons`, href: `/learn/sign-language?semester=${course.semester}`, icon: 'course', words: 'GSL GhSL deaf signs' });
+    for (const lesson of lessons) {
+      items.push({
+        id: `lesson-${lesson.id}`, kind: 'lesson', title: lesson.title, icon: 'lesson', detail: course.name,
+        href: `/learn/sign-language?semester=${course.semester}&lesson=${lesson.id}`,
+        words: lesson.videos.flatMap((video) => video.words ?? []).join(' '),
       });
     }
   }

@@ -29,7 +29,7 @@ const VERSION_FILE = /\/_expo\/static\/js\/web\/(?:entry|__[a-z0-9-]+)-[a-f0-9]+
 const versionOf = (names: Iterable<string>) => [...new Set(names)].sort().join('|') || null;
 const EVERY_MS = 5 * 60_000;
 /** Pages where a popup would interrupt: only the chip there. */
-const BUSY = /^\/(learn\/(quiz|lesson|hb-lesson|hb-practice|review|apex|mock-exam|spotter|label|simulation)|social\/battle|games\/|onboarding|login)/;
+const BUSY = /^\/(learn\/(quiz|lesson|sign-language|hb-lesson|hb-practice|review|apex|mock-exam|spotter|label|simulation)|social\/battle|games\/|onboarding|login)/;
 const LATER_KEY = 'grateapex_update_later';
 
 function runningEntry() {

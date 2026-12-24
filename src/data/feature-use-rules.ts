@@ -100,6 +100,7 @@ const PAGES: Record<string, FeatureId> = {
   '/learn/chat': 'ai',
   '/learn/tutor': 'tutor',
   '/learn/focus': 'focus',
+  '/learn/sign-language': 'lessons',
   '/learn/planner': 'planner',
   '/learn/simulation': 'simulations',
   '/learn/starred': 'starred',

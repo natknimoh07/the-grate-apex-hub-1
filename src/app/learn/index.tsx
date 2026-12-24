@@ -13,6 +13,7 @@ import { PaperMockCard } from '@/components/learning/paper-mock-card';
 import { ExamTimetableButton } from '@/components/learning/exam-timetable';
 import { LegacyCourseList } from '@/components/learning/legacy-course-list';
 import { legacyCoursesForClass } from '@/data/legacy-study';
+import { signLanguageCourses } from '@/data/sign-language';
 import { LearningWelcomeAtmosphere } from '@/components/learning/learning-welcome-atmosphere';
 import { MemoryDistribution } from '@/components/learning/memory-ui';
 import { countStates } from '@/data/learning/memory';
@@ -520,7 +521,7 @@ export default function LearnScreen() {
       {wrappedCard}
       {viewingOwnClass ? <PaperMockCard classId={ownSelection?.classId} now={now} /> : null}
       {/* The courses come first, then the Question of the Day (owner, 2026-12-20); it glows until it is answered. */}
-      <LegacyCourseList courses={legacyCourses} selection={viewing as ClassSelection} headerRight={originate && !browseOpen ? <Button label="Other classes" variant="ghost" size="sm" onPress={() => setBrowseOpen(true)} /> : undefined} />
+      <LegacyCourseList courses={[...legacyCourses, ...signLanguageCourses(viewing)]} selection={viewing as ClassSelection} headerRight={originate && !browseOpen ? <Button label="Other classes" variant="ghost" size="sm" onPress={() => setBrowseOpen(true)} /> : undefined} />
       {qotd}
       {ownSelection && viewingOwnClass ? (
         <ExamCountdownCard

@@ -110,7 +110,7 @@ export function chapterSeconds(at: string): number {
 
 /** The in-app player address (YouTube's privacy-friendly embed, no related videos from other channels). `start`/`end` are seconds. */
 export const embedUrl = (id: string, start = 0, end = 0) =>
-  `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&autoplay=1${start > 0 ? `&start=${Math.floor(start)}` : ''}${end > 0 ? `&end=${Math.floor(end)}` : ''}`;
+  `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1&autoplay=1&enablejsapi=1${start > 0 ? `&start=${Math.floor(start)}` : ''}${end > 0 ? `&end=${Math.floor(end)}` : ''}`;
 export const watchUrl = (id: string, start = 0) => `https://www.youtube.com/watch?v=${id}${start > 0 ? `&t=${Math.floor(start)}s` : ''}`;
 export const thumbnailUrl = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 

@@ -22,6 +22,7 @@ import { type LegacyCourse, type LegacyLessonMeta, loadLegacyLessonList } from '
 import { hb2Lessons } from '@/data/hb2-study';
 import { usePastQuestions } from '@/data/past-questions';
 import { useProgress } from '@/data/progress';
+import { signCourseLessons } from '@/data/sign-language';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 
@@ -64,8 +65,11 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
       {failed && needsList ? <InlineNotice tone="warning" message="Some lessons could not be loaded. Check your connection, then reopen Study." /> : null}
       <CardGrid minItemWidth={anyCover ? 300 : 250} maxColumns={3} gap={12} raised={raised}>
         {courses.map((course, index) => {
-          const own = course.subject ? hb2Lessons(course.id) : (lessons ?? []).filter((lesson) => lesson.course === course.id);
-          const loading = !course.subject && lessons === null;
+          // Ghanaian Sign Language is video lessons on its own page (data/sign-language.ts).
+          const signs = signCourseLessons(course.id);
+          const courseHref = signs ? routes.signLanguage(course.semester) : routes.legacyCourse(course.id);
+          const own: readonly { id: string; title: string }[] = signs ? signs : course.subject ? hb2Lessons(course.id) : (lessons ?? []).filter((lesson) => lesson.course === course.id);
+          const loading = !signs && !course.subject && lessons === null;
           const done = own.filter((lesson) => completed.has(lesson.id)).length;
           const share = own.length ? done / own.length : 0;
           const next = own.find((lesson) => !completed.has(lesson.id));
@@ -75,7 +79,7 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
           const body = (
             <View style={styles.body}>
               <Interactive
-                onPress={() => router.push(routes.legacyCourse(course.id))}
+                onPress={() => router.push(courseHref)}
                 accessibilityRole="link"
                 accessibilityLabel={`${course.name}. ${loading ? 'Loading lessons' : `${done} of ${own.length} lessons completed`}`}
                 style={({ hovered }) => [styles.main, hovered && styles.hovered]}
@@ -100,7 +104,7 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
               </Interactive>
               {next ? (
                 <Interactive
-                  onPress={() => router.push(course.subject ? routes.lesson(next.id) : routes.legacyLesson(next.id))}
+                  onPress={() => router.push(signs ? routes.signLanguage(course.semester, next.id) : course.subject ? routes.lesson(next.id) : routes.legacyLesson(next.id))}
                   accessibilityRole="link"
                   accessibilityLabel={`Up next in ${course.name}: ${next.title}`}
                   style={({ hovered }) => [styles.next, hovered && styles.hovered]}
@@ -131,7 +135,7 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
               {anyCover ? (
                 <View {...(cover ? { onMouseEnter: () => { if (canHover()) { setOpen(index); setRaised(index); } } } : {})}>
                 <Interactive
-                  onPress={() => router.push(routes.legacyCourse(course.id))}
+                  onPress={() => router.push(courseHref)}
                   accessibilityRole="link"
                   accessibilityLabel={`Open ${course.name}`}
                 >

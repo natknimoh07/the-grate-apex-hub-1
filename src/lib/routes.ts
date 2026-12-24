@@ -134,6 +134,8 @@ export const routes = {
   scheduledMocks: () => '/learn/mocks' as Href,
   scheduledMock: (mockId: string) => `/learn/mock-session${query({ mock: /^[a-z0-9-]+$/.test(mockId) ? mockId : undefined })}` as Href,
   spotterBuilder: () => '/learn/spotter' as Href,
+  /** Ghanaian Sign Language, HB1 (data/sign-language.ts): a semester's list, or one lesson open. */
+  signLanguage: (semester: 1 | 2, lessonId?: string) => `/learn/sign-language${query({ semester, lesson: lessonId })}` as Href,
   focusTimer: () => '/learn/focus' as Href,
   /** "Label a diagram": a lecture diagram to label (2026-10-28). */
   labelDiagram: () => '/learn/label' as Href,
