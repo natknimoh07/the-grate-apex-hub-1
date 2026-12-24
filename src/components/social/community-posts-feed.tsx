@@ -34,8 +34,8 @@ import { PostDetail, type PostComment } from '@/components/social/post-detail';
 import { MediaCarousel, postMedia } from '@/components/social/media-carousel';
 import { discardVoiceClip, VoiceClipRecorder, type VoiceClip } from '@/components/social/voice-clip';
 import { VoiceNotePlayer } from '@/components/social/voice-note';
-import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-import { latestWins } from '@/lib/latest-wins';
+import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { latestWins } from '@/lib/latest-wins';
 import { useOpenLink } from '@/hooks/use-open-link';
 
 

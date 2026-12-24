@@ -32,7 +32,7 @@ import { getRankProgress } from '@/data/ranks';
 import { useAvatarUrl, useDisplayName } from '@/data/user';
 import { getRecommendedFriends, personName, sendFriendRequest, useSocial, type SocialRecommendation, getPublicProfile } from '@/data/social';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-import { friendlyError } from '@/lib/errors';
+import { friendlyError } from '@/lib/errors';
 import { routes } from '@/lib/routes';
 
 type MenuItem = { icon: IconName; label: string; detail: string; href: Href };

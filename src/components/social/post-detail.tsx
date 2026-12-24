@@ -24,7 +24,7 @@ import { isDesktopWidth, Radius, Type, type ThemeColors } from '@/constants/them
 import { type CommunityPost, displayBody } from '@/data/community';
 import { personName, type SocialPerson } from '@/data/social';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-import { routes } from '@/lib/routes';
+import { routes } from '@/lib/routes';
 import { useCloseOnBack } from '@/lib/close-on-back';
 
 export type PostComment = {

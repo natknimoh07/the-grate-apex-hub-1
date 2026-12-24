@@ -11,7 +11,7 @@ import { STORY_BACKGROUNDS, listStoryViewers, recordStoryView, type CommunitySto
 import { useSocial } from '@/data/social';
 import { replyToStory, STORY_REACTIONS, STORY_REPLY_MAX } from '@/data/story-replies';
 import { markStorySeen } from '@/data/story-views';
-import { poster } from '@/lib/media-urls';
+import { poster } from '@/lib/media-urls';
 import { useCloseOnBack } from '@/lib/close-on-back';
 
 // The full-screen story viewer, built to behave like Instagram:

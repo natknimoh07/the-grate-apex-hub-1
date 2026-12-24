@@ -33,7 +33,7 @@ import { useQuestMarks } from '@/data/daily-quest';
 import { useStampStreak } from '@/data/stamp-streak';
 import { lessonSimulation } from '@/data/simulation-library';
 import { useSimulationRecords } from '@/data/simulation-progress';
-import { dueSimulations } from '@/data/simulations/progress-rules';
+import { dueSimulations } from '@/data/simulations/progress-rules';
 import { freshLink } from '@/lib/routes';
 
 type Filter = 'all' | 'learning' | 'updates';

@@ -14,7 +14,7 @@ import { Type, type ThemeColors } from '@/constants/theme';
 import { readClassSelection } from '@/data/class-curriculum';
 import { FIXED_ITEMS, findItems, type FindItem, KIND_LABEL, SUGGESTED_IDS } from '@/data/find-rules';
 import { useAuth } from '@/hooks/use-auth';
-import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { freshLink } from '@/lib/routes';
 
 const SUGGESTED = SUGGESTED_IDS.map((id) => FIXED_ITEMS.find((item) => item.id === id)).filter((item): item is FindItem => Boolean(item));

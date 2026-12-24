@@ -38,7 +38,7 @@ import { auth } from '@/lib/firebase';
 import { API_BASE, LIVE_SITE } from '@/lib/live-site';
 import { shareCardOutside, shareNotice } from '@/lib/share-card';
 import { drawWrappedPicture } from '@/lib/wrapped-share-image';
-import { playWrappedEffect, setWrappedSound, soundAvailable, startWrappedMusic, stopWrappedMusic, useWrappedSoundOn } from '@/lib/wrapped-sound';
+import { playWrappedEffect, setWrappedSound, soundAvailable, startWrappedMusic, stopWrappedMusic, useWrappedSoundOn } from '@/lib/wrapped-sound';
 import { freshLink } from '@/lib/routes';
 
 // /wrapped — Apex Wrapped (owner, 2026-12-12): the learner's year as story pages, the

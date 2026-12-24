@@ -21,7 +21,7 @@ import { personName, refreshSocial, type FriendActivity, useSocial } from '@/dat
 import { useAvatarUrl, useDisplayName } from '@/data/user';
 import { type ThemeColors, Type } from '@/constants/theme';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-import { friendlyError } from '@/lib/errors';
+import { friendlyError } from '@/lib/errors';
 import { useOpenLink } from '@/hooks/use-open-link';
 
 /** Feed built only from friend profiles and activity. */

@@ -4,7 +4,7 @@ import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-n
 import { Avatar } from '@/components/ui/avatar';
 import { IconButton } from '@/components/ui/icon-button';
 import { Interactive } from '@/components/ui/interactive';
-import { Text } from '@/components/ui/text';
+import { Text } from '@/components/ui/text';
 import { useCloseOnBack } from '@/lib/close-on-back';
 
 type AvatarProps = ComponentProps<typeof Avatar>;
