@@ -139,6 +139,8 @@ export const routes = {
   signLesson: (lessonId: string) => `/learn/sign-lesson${query({ lesson: lessonId })}` as Href,
   /** The video library (data/video-library.ts) and one video's own page. */
   videos: (tab?: 'ours' | 'teachers') => `/explore/videos${query({ tab })}` as Href,
+  /** A lesson's own videos page. With a video it starts playing; without one the first waits for a tap. */
+  lessonVideos: (lessonId: string, videoId?: string) => `/learn/lesson-videos${query({ lesson: lessonId, v: videoId })}` as Href,
   watch: (videoId: string) => `/explore/watch${query({ v: videoId })}` as Href,
   focusTimer: () => '/learn/focus' as Href,
   /** "Label a diagram": a lecture diagram to label (2026-10-28). */

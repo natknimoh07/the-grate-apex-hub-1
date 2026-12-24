@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { VideoCard } from '@/components/explore/video-card';
@@ -15,8 +15,8 @@ import { YoutubePlayer } from '@/components/ui/youtube-player';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { APEX_SUBJECTS, chapterSeconds, watchUrl } from '@/data/apex-explained';
 import { findLesson } from '@/data/curriculum';
-import { loadLegacyLessonList } from '@/data/legacy-study';
 import { type LibraryVideo, libraryVideo, ownerOf, watchNext } from '@/data/video-library';
+import { useHb1Titles } from '@/hooks/use-hb1-titles';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
 
@@ -26,21 +26,6 @@ export default function WatchRoute() {
   const video = libraryVideo(param(useLocalSearchParams<{ v?: string | string[] }>().v));
   if (!video) return <ErrorScreen title="Video not found" message="This video is not in the app any more." primary={{ label: 'See all videos', onPress: () => router.replace(routes.videos()) }} />;
   return <WatchScreen key={video.id} video={video} />;
-}
-
-/** The names of a video's HB1 lessons. HB2 names are in the app; HB1's list is the one Study already reads. */
-function useHb1Titles(ids: readonly string[]) {
-  const [titles, setTitles] = useState<Record<string, string>>({});
-  const wanted = ids.join();
-  useEffect(() => {
-    if (!wanted) return;
-    let live = true;
-    loadLegacyLessonList()
-      .then((list) => { if (live) setTitles(Object.fromEntries(list.filter((lesson) => wanted.split(',').includes(lesson.id)).map((lesson) => [lesson.id, lesson.title]))); })
-      .catch(() => undefined);
-    return () => { live = false; };
-  }, [wanted]);
-  return titles;
 }
 
 function WatchScreen({ video }: { video: LibraryVideo }) {

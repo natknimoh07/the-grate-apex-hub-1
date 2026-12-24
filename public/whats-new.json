@@ -10,6 +10,15 @@
       ]
     },
     {
+      "id": "2026-12-24-lesson-videos-page",
+      "date": "2026-12-24",
+      "title": "A new look for lesson videos",
+      "points": [
+        "Each lesson has a Watch section with one video picked for it.",
+        "Tap it to open the lesson's own videos page, with every video that matches."
+      ]
+    },
+    {
       "id": "2026-12-24-more-teachers",
       "date": "2026-12-24",
       "title": "545 more videos from seven teachers",

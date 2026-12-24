@@ -41,8 +41,7 @@ import { ComputerTip } from '@/components/learning/computer-tip';
 import { LectureSource } from '@/components/learning/lecture-source';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { lessonLectureLabel } from '@/data/lesson-lecture';
-import { ChannelVideos } from '@/components/learning/channel-videos';
-import { LessonVideoCard } from '@/components/learning/lesson-video';
+import { LessonVideos } from '@/components/learning/lesson-videos';
 import { beginLesson, finishLesson, type LessonFinish } from '@/data/learning/actions';
 import { saveLessonSession, useLessonSessions } from '@/data/learning/lesson-sessions';
 import { describeDue } from '@/data/learning/time';
@@ -369,9 +368,8 @@ function LessonPlayer({
     <View style={styles.main}>
       {error ? <InlineNotice tone="error" title="Something went wrong" message={error} /> : null}
 
-      {/* The Apex Explained video (or part of it) that matches this lesson, if there is one. */}
-      <LessonVideoCard lessonId={lesson.id} />
-      <ChannelVideos lessonId={lesson.id} />
+      {/* One video for this lesson, if there is one; it opens the lesson's videos page. */}
+      <LessonVideos lessonId={lesson.id} />
 
       {(finish?.awarded || (completed && finish)) ? (
         <Card style={styles.doneCard}>

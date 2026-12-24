@@ -232,6 +232,7 @@ test('deleting an account clears my bell, my admin mark and my reports in grate-
     'questionFlags/q1': { qid: 'q1', count: 2 },
   });
   project.db.recursiveDelete = async (ref) => { for (const key of [...project.docs.keys()]) if (key === ref.path || key.startsWith(`${ref.path}/`)) project.docs.delete(key); };
+  project.docs.set('reminderCopies/ann', { data: '{}' }); // devices and switches for the reminders
   await deleteFromProject({ db: project.db, FieldValue: {}, name: 'grate-apex-8' }, 'ann');
   assert.deepEqual([...project.docs.keys()].sort(), ['questionFlags/q1', 'questionReports/q1_ben', 'users/ben/notifications/n2']);
 });

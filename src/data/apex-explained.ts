@@ -123,8 +123,8 @@ export function videosBySubject(videos: readonly ApexVideo[] = APEX_VIDEOS) {
 }
 
 // ─── Videos inside Study lessons ───────────────────────────────────────────
-// A lesson that matches a video (or part of one) shows a "Watch this part" card
-// (src/components/learning/lesson-video.tsx). Each part plays from `start` to `end`
+// A lesson that matches a video (or part of one) plays that part on its videos page
+// (src/components/learning/lesson-videos.tsx, src/app/learn/lesson-videos.tsx). Each part plays from `start` to `end`
 // (m:ss); a part with no `end` plays to the end of the video. Times come from the
 // chapters in the video's YouTube description.
 
