@@ -19,6 +19,9 @@ func build() -> void:
 
 	var top := UI.hbox(8)
 	content.add_child(top)
+	var how := UI.button("How to play", "ghost", 38)
+	how.pressed.connect(func(): HowTo.open(self))
+	top.add_child(how)
 	top.add_child(UI.spacer())
 	var prog := UI.button("Progress", "ghost", 38)
 	prog.pressed.connect(func(): Router.go("progress"))
@@ -77,6 +80,10 @@ func _columns() -> void:
 	if _grid:
 		var w := column_width()
 		_grid.columns = 3 if w >= 980 else (2 if w >= 600 else 1)
+
+
+func _enter_tree() -> void:
+	HowTo.first_time.call_deferred(self)
 
 
 func _progress_strip() -> void:

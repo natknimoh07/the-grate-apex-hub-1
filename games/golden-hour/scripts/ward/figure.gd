@@ -1,43 +1,50 @@
 class_name Figure
 extends Node3D
-## A stylised 3D person: head with a face, hair, neck, torso, arms (upper arm, forearm, hand) and
-## legs (thigh, shin, foot). Joints are solved every frame with two-bone IK, so poses are described
-## by where the hands and feet should be. Animated procedurally: breathing, blinking, idle sway,
-## nods, head shakes and gestures (clutching the chest, the tripod position for breathlessness...).
+## A person in the ward: a skinned human model (assets/people/<model>.glb, built by
+## scripts/games/golden-hour-art/build_people.py) whose bones are placed every frame from a pose.
+## Poses say how the body leans and where the hands and feet should be; two-bone IK does the rest,
+## with that person's own bone lengths, so nothing stretches. Breathing, blinking, idle sway, nods,
+## head shakes and gestures (clutching the chest, leaning forward to breathe...) are worked out in code.
 ## The figure faces +Z with its feet at the origin. Its right side is -X.
 
-const OUTLINE := Color("#10202a")
-const UPPER_ARM := 0.29
-const FOREARM := 0.26
-const THIGH := 0.45
-const SHIN := 0.44
+const FOLDER := "res://assets/people/"
+## model -> [clothes normal map, shoes, hair, eyebrows]
+const PEOPLE := {
+	"amoah": ["male_casualsuit06_n", "", "", "eyebrow004"],
+	"kwame": ["male_casualsuit06_n", "shoes01", "", "eyebrow006"],
+	"esi": ["female_casualsuit01_n", "shoes05", "ponytail01", "eyebrow010"],
+	"yaw": ["male_casualsuit06_n", "shoes06", "", "eyebrow006"],
+	"rebecca": ["female_elegantsuit01_n", "shoes03", "", "eyebrow010"],
+}
+const BONES := ["hips", "spine", "chest", "neck", "head", "clav_l", "clav_r", "upper_l", "upper_r", "fore_l", "fore_r",
+	"hand_l", "hand_r", "thigh_l", "thigh_r", "shin_l", "shin_r", "foot_l", "foot_r", "toes_l", "toes_r"]
+const PARENT := {"spine": "hips", "chest": "spine", "neck": "chest", "head": "neck", "clav_l": "chest", "clav_r": "chest",
+	"upper_l": "clav_l", "upper_r": "clav_r", "fore_l": "upper_l", "fore_r": "upper_r", "hand_l": "fore_l", "hand_r": "fore_r",
+	"thigh_l": "hips", "thigh_r": "hips", "shin_l": "thigh_l", "shin_r": "thigh_r", "foot_l": "shin_l", "foot_r": "shin_r",
+	"toes_l": "foot_l", "toes_r": "foot_r"}
+const SEAT := 0.105          ## from the hip joint down to the seat
 
-var skin := Color("#8a5a3c")
-var outfit := Color("#3B6FE0")
-var trousers := Color("#2f3b52")
-var shoes := Color("#1d2430")
-var hair_color := Color("#1a1a1a")
-var hair_style := "short"     ## short, bun, receding
-var dress := false            ## nurse's dress instead of trousers
-var nurse_cap := false
-var bandage_ankle := false
-var pose := "stand"           ## stand, clutch_chest, sit_ankle, tripod, lie
+var model := "kwame"
+var pose := "stand"           ## stand, clutch_chest, sit, sit_ankle, tripod, lie
 var mood := "neutral"         ## neutral, happy, worried, pain
 var breath_rate := 16.0
 var breath_depth := 1.0
 var sweat := false
-## Lying pose: where the hands rest (figure-local coordinates).
-var lie_hand_r := Vector3(-0.30, 0.86, 0.19)
-var lie_hand_l := Vector3(0.06, 1.10, 0.20)
+var bandage_ankle := false
+## Turn the eyes and head towards this point (world space), when it is not too far round.
+var look_at_point: Variant = null
 
 var joints: Dictionary = {}   ## last solved joint positions (figure-local)
 
-var _parts: Dictionary = {}
-var _head: Node3D
-var _eyes: Array = []
-var _brows: Array = []
-var _mouth: Array = []
-var _sweat_drops: Array = []
+var _skel: Skeleton3D
+var _bone: Dictionary = {}    ## name -> index
+var _rest_b: Dictionary = {}  ## name -> rest basis (skeleton space)
+var _rest_p: Dictionary = {}  ## name -> rest position
+var _turn: Dictionary = {}    ## name -> how far the bone is turned from rest (Basis)
+var _at: Dictionary = {}      ## name -> where the bone starts now
+var _info: Dictionary = {}    ## points on the skin at rest
+var _faces: Array = []        ## [mesh, {shape: index}]
+var _wear: Array = []
 var _t := 0.0
 var _seed := 0.0
 var _next_blink := 2.0
@@ -51,10 +58,11 @@ var _push_off := Vector3.ZERO
 var _push_vel := Vector3.ZERO
 var _head_rot := Vector3.ZERO
 var _head_vel := Vector3.ZERO
+var _shape: Dictionary = {}   ## face shapes, eased
 var _posed := false
 
 static var _mats: Dictionary = {}
-static var _outline: StandardMaterial3D
+static var _all_info: Dictionary = {}
 
 
 func _ready() -> void:
@@ -64,139 +72,128 @@ func _ready() -> void:
 	update_pose(0.0)
 
 
-# ------------------------------------------------------------------ materials and meshes
+# ------------------------------------------------------------------ building
 
-static func mat(color: Color, outline: bool = true) -> StandardMaterial3D:
-	var key := "%s|%s" % [color.to_html(), outline]
+static func _tex(name: String) -> Texture2D:
+	return load(FOLDER + name + ".webp")
+
+
+## The materials are shared between every person who wears the same thing.
+static func _material(part: String, who: String, wet: bool) -> StandardMaterial3D:
+	var look: Array = PEOPLE[who]
+	var key := "%s|%s|%s" % [part, who, wet]
 	if _mats.has(key):
 		return _mats[key]
-	if _outline == null:
-		_outline = StandardMaterial3D.new()
-		_outline.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-		_outline.albedo_color = OUTLINE
-		_outline.cull_mode = BaseMaterial3D.CULL_FRONT
-		_outline.grow = true
-		_outline.grow_amount = 0.012
 	var m := StandardMaterial3D.new()
-	m.albedo_color = color
-	m.roughness = 1.0
-	m.metallic_specular = 0.0
-	if outline:
-		m.next_pass = _outline
+	m.roughness = 0.85
+	m.metallic_specular = 0.3
+	match part:
+		"skin", "skin_body":
+			m.albedo_texture = _tex(who + "_skin")
+			m.normal_enabled = true
+			m.normal_texture = _tex(who + "_skin_n")
+			m.normal_scale = 0.7
+			m.roughness = 0.34 if wet else 0.56
+			m.metallic_specular = 0.55 if wet else 0.42
+			m.rim_enabled = true           # light catching the edge of the face, as skin does
+			m.rim = 0.12
+			m.rim_tint = 0.7
+		"cloth":
+			m.albedo_texture = _tex(who + "_cloth")
+			m.normal_enabled = true
+			m.normal_texture = _tex(look[0])
+			m.roughness = 0.95
+			m.metallic_specular = 0.15
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		"shoes":
+			m.albedo_texture = _tex(look[1])
+			m.roughness = 0.5
+		"eyes":
+			m.albedo_texture = _tex("eye")
+			m.roughness = 0.12
+			m.metallic_specular = 0.6
+		"brows", "lashes":
+			m.albedo_texture = _tex(look[3] if part == "brows" else "lashes")
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		"teeth":
+			m.albedo_color = Color("#d9cfc0")
+			m.roughness = 0.35
+		"hair":
+			m.albedo_texture = _tex(look[2])
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+			m.alpha_scissor_threshold = 0.45
+			m.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
+			m.cull_mode = BaseMaterial3D.CULL_DISABLED
+			m.roughness = 0.6
+		"bun":
+			m.albedo_color = Color("#17120f")
+			m.roughness = 0.7
+		_:
+			m.albedo_color = Color("#f2f4f6")
 	_mats[key] = m
 	return m
 
 
-func _mesh(name: String, mesh: Mesh, color: Color, parent: Node3D = null, outline: bool = true) -> MeshInstance3D:
-	var mi := MeshInstance3D.new()
-	mi.mesh = mesh
-	mi.material_override = mat(color, outline)
-	(parent if parent else self).add_child(mi)
-	if name != "":
-		_parts[name] = mi
-	return mi
-
-
-func _capsule(name: String, radius: float, length: float, color: Color) -> MeshInstance3D:
-	var c := CapsuleMesh.new()
-	c.radius = radius
-	c.height = length + radius * 2.0
-	c.radial_segments = 14
-	c.rings = 6
-	return _mesh(name, c, color)
-
-
-static func _sphere(r: float) -> SphereMesh:
-	var s := SphereMesh.new()
-	s.radius = r
-	s.height = r * 2.0
-	s.radial_segments = 18
-	s.rings = 10
-	return s
-
-
-static func _box(w: float, h: float, d: float) -> BoxMesh:
-	var b := BoxMesh.new()
-	b.size = Vector3(w, h, d)
-	return b
-
-
 func _build() -> void:
-	var limb_bottom := skin if dress else trousers
-	# torso, shoulders, neck
-	_capsule("torso", 0.15, 0.40, outfit)
-	_capsule("shoulders", 0.075, 0.30, outfit)
-	_capsule("neck", 0.045, 0.08, skin)
-	if dress:
-		var skirt := CylinderMesh.new()
-		skirt.top_radius = 0.17
-		skirt.bottom_radius = 0.23
-		skirt.height = 0.42
-		_mesh("skirt", skirt, outfit)
-	# arms: short sleeve, upper arm, forearm, hand
-	for s in ["l", "r"]:
-		_capsule("sleeve_" + s, 0.062, 0.12, outfit)
-		_capsule("upper_" + s, 0.05, UPPER_ARM, skin)
-		_capsule("fore_" + s, 0.045, FOREARM, skin)
-		var hand := _mesh("hand_" + s, _sphere(0.05), skin)
-		hand.scale = Vector3(0.8, 1.15, 0.6)
-		_capsule("thigh_" + s, 0.075, THIGH, limb_bottom)
-		_capsule("shin_" + s, 0.06, SHIN, limb_bottom)
-		_mesh("foot_" + s, _box(0.1, 0.07, 0.22), Color("#f4f4f4") if dress else shoes)
+	if _all_info.is_empty():
+		_all_info = JSON.parse_string(FileAccess.get_file_as_string(FOLDER + "people.json"))
+	for k in _all_info[model]:
+		var a: Array = _all_info[model][k]
+		_info[k] = Vector3(a[0], a[1], a[2])
+	var body: Node3D = (load(FOLDER + model + ".glb") as PackedScene).instantiate()
+	add_child(body)
+	_skel = body.find_children("*", "Skeleton3D", true, false)[0]
+	for b in BONES:
+		var i := _skel.find_bone(b)
+		_bone[b] = i
+		var r := _skel.get_bone_global_rest(i)
+		_rest_b[b] = r.basis.orthonormalized()
+		_rest_p[b] = r.origin
+		_turn[b] = Basis()
+		_at[b] = r.origin
+	for n in body.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = n
+		var part := String(mi.name)
+		for i in mi.mesh.get_surface_count():
+			mi.set_surface_override_material(i, _material(part, model, sweat and part == "skin"))
+		if part in ["brows", "lashes", "eyes", "teeth"]:
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mi.extra_cull_margin = 0.5
+		var shapes := {}
+		for s in ["blink", "open", "smile", "worry", "pain", "breath"]:
+			var at := mi.find_blend_shape_by_name(s)
+			if at >= 0:
+				shapes[s] = at
+		if not shapes.is_empty():
+			_faces.append([mi, shapes])
 	if bandage_ankle:
-		var b := CylinderMesh.new()
-		b.top_radius = 0.07
-		b.bottom_radius = 0.07
-		b.height = 0.1
-		_mesh("bandage", b, Color("#ffffff"))
-	# head and face
-	_head = Node3D.new()
-	add_child(_head)
-	var head := _mesh("head", _sphere(0.115), skin, _head)
-	head.scale = Vector3(1.0, 1.12, 1.02)
-	for x in [-0.115, 0.115]:
-		_mesh("", _sphere(0.026), skin, _head).position = Vector3(x, 0.0, -0.005)
-	for x in [-0.042, 0.042]:
-		var white := _mesh("", _sphere(0.022), Color.WHITE, _head, false)
-		white.position = Vector3(x, 0.02, 0.098)
-		white.scale = Vector3(1.0, 1.0, 0.5)
-		var pupil := _mesh("", _sphere(0.012), Color("#1b1b1b"), white, false)
-		pupil.position = Vector3(0, 0, 0.018)
-		pupil.scale = Vector3(1.0, 1.0, 2.0)
-		_eyes.append(white)
-		var brow := _mesh("", _box(0.045, 0.009, 0.01), hair_color.darkened(0.2), _head, false)
-		brow.position = Vector3(x, 0.056, 0.104)
-		_brows.append(brow)
-	var nose := _mesh("", _sphere(0.019), skin.darkened(0.08), _head, false)
-	nose.position = Vector3(0, -0.012, 0.118)
-	for i in 3:
-		var m := _mesh("", _box(0.026 if i == 1 else 0.022, 0.008, 0.01), Color("#5a2420"), _head, false)
-		_mouth.append(m)
-	# hair
-	if hair_style == "receding":
-		var h := _mesh("hair", _sphere(0.121), hair_color, _head)
-		h.position = Vector3(0, 0.0, -0.04)
-		h.scale = Vector3(1.04, 0.95, 0.9)
-	else:
-		var h := _mesh("hair", _sphere(0.121), hair_color, _head)
-		h.position = Vector3(0, 0.035, -0.012)
-		h.scale = Vector3(1.04, 0.78, 1.06)
-		if hair_style == "bun":
-			_mesh("bun", _sphere(0.055), hair_color, _head).position = Vector3(0, 0.06, -0.12)
-	if nurse_cap:
-		var cap := _mesh("cap", _box(0.13, 0.05, 0.085), Color.WHITE, _head)
-		cap.position = Vector3(0, 0.125, 0.02)
-		cap.rotation.x = -0.25
-		var c1 := _mesh("", _box(0.03, 0.01, 0.002), Color("#d23a3a"), cap, false)
-		c1.position = Vector3(0, 0, 0.044)
-		var c2 := _mesh("", _box(0.01, 0.03, 0.002), Color("#d23a3a"), cap, false)
-		c2.position = Vector3(0, 0, 0.044)
-	if sweat:
-		for i in 2:
-			var d := _mesh("", _sphere(0.012), Color("#a9dcff"), _head, false)
-			d.position = Vector3(-0.05 + i * 0.1, 0.07, 0.09)
-			d.scale = Vector3(0.8, 1.3, 0.8)
-			_sweat_drops.append(d)
+		_add_bandage()
+
+
+## A crepe bandage, wound round the right ankle.
+func _add_bandage() -> void:
+	var hold := BoneAttachment3D.new()
+	hold.bone_name = "shin_r"
+	_skel.add_child(hold)
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color("#e6dcc6")
+	m.roughness = 1.0
+	var from: Vector3 = _rest_p["foot_r"]
+	var up := ((_rest_p["shin_r"] as Vector3) - from).normalized()
+	var undo := Transform3D(_rest_b["shin_r"], _rest_p["shin_r"]).affine_inverse()
+	for i in 6:
+		var ring := MeshInstance3D.new()
+		var t := TorusMesh.new()
+		t.inner_radius = 0.034
+		t.outer_radius = 0.063 + i * 0.0012
+		t.rings = 24
+		t.ring_segments = 8
+		ring.mesh = t
+		ring.material_override = m
+		var tilt := Basis(Vector3.RIGHT, 0.12 if i % 2 else -0.12)
+		ring.transform = undo * Transform3D(tilt.scaled(Vector3(1.0, 1.4, 1.1)), from + up * (0.012 + i * 0.019) + Vector3(0, 0, -0.012))
+		hold.add_child(ring)
 
 
 # ------------------------------------------------------------------ public
@@ -220,29 +217,43 @@ func talk(seconds: float = 1.5) -> void:
 	_talk = seconds
 
 
+## Where a point on the resting skin is now, moved with one bone (figure-local).
+func on_body(point: Vector3, bone: String) -> Vector3:
+	return (_at[bone] as Vector3) + (_turn[bone] as Basis) * (point - (_rest_p[bone] as Vector3))
+
+
 ## A point on the body in world space (for gold dots, tools and camera views).
 func anchor(name: String) -> Vector3:
 	var p: Vector3
+	var out := Vector3(0, 0, 0.055)
 	match name:
-		"head": p = joints["head"] + Vector3(0, 0.02, 0.14)
-		"forehead": p = joints["head"] + Vector3(0, 0.08, 0.12)
-		"mouth": p = joints["head"] + Vector3(0, -0.05, 0.15)
-		"chest": p = joints["chest"] + Vector3(0, -0.12, 0.2)
-		"upper_arm": p = (joints["sh_r"] + joints["el_r"]) * 0.5 + Vector3(0, 0, 0.08)
-		"forearm": p = (joints["el_r"] + joints["wr_r"]) * 0.5 + Vector3(0, 0, 0.07)
-		"wrist": p = joints["wr_r"] + Vector3(0, 0, 0.07)
-		"hand": p = joints["wr_r"] + (joints["wr_r"] - joints["el_r"]).normalized() * 0.06 + Vector3(0, 0, 0.07)
-		"finger": p = joints["wr_r"] + (joints["wr_r"] - joints["el_r"]).normalized() * 0.1 + Vector3(0, 0, 0.06)
-		"shoulder": p = joints["sh_r"] + Vector3(-0.04, -0.05, 0.09)
+		"head": p = on_body((_info["eyes"] as Vector3) + Vector3(0, -0.02, 0.03), "head")
+		"forehead": p = on_body(_info["forehead"], "head")
+		"mouth": p = on_body(_info["mouth"], "head")
+		"chest": p = on_body(_info["chest"], "chest")
+		"upper_arm": p = (joints["sh_r"] + joints["el_r"]) * 0.5 + out
+		"forearm": p = (joints["el_r"] + joints["wr_r"]) * 0.5 + out * 0.9
+		"wrist": p = joints["wr_r"] + out * 0.7
+		"hand": p = (joints["wr_r"] as Vector3).lerp(on_body(_info["finger_r"], "hand_r"), 0.45) + out * 0.7
+		"finger": p = on_body(_info["finger_r"], "hand_r") + Vector3(0, 0, 0.012)
+		"shoulder": p = (joints["sh_r"] as Vector3).lerp(joints["el_r"], 0.18) + Vector3(-0.03, 0, 0.05)
 		"feet": p = (joints["an_l"] + joints["an_r"]) * 0.5 + Vector3(0, 0.05, 0.22)
 		_: p = joints.get("chest", Vector3.ZERO)
 	return to_global(p)
 
 
-# ------------------------------------------------------------------ animation
+# ------------------------------------------------------------------ bones
 
-func _process(delta: float) -> void:
-	update_pose(delta)
+## Put a bone where its parent carries it, turned by `turn` from rest.
+func _place(b: String, turn: Basis) -> void:
+	var p: String = PARENT[b]
+	_at[b] = (_at[p] as Vector3) + (_turn[p] as Basis) * ((_rest_p[b] as Vector3) - (_rest_p[p] as Vector3))
+	_turn[b] = turn
+
+
+static func _frame(dir: Vector3, side: Vector3) -> Basis:
+	var s := (side - dir * side.dot(dir)).normalized()
+	return Basis(dir, s, dir.cross(s))
 
 
 static func _ik(root: Vector3, target: Vector3, l1: float, l2: float, pole: Vector3) -> Array:
@@ -255,7 +266,46 @@ static func _ik(root: Vector3, target: Vector3, l1: float, l2: float, pole: Vect
 	if p.length() < 0.001:
 		p = Vector3.FORWARD - dir * Vector3.FORWARD.dot(dir)
 	p = p.normalized()
-	return [root + dir * a + p * h, root + dir * dist]
+	return [root + dir * a + p * h, root + dir * dist, p]
+
+
+## Bend an arm or a leg so that its end reaches `target`; the elbow or knee points towards `pole`.
+func _limb(upper: String, lower: String, end: String, target: Vector3, pole: Vector3, rest_pole: Vector3) -> void:
+	_place(upper, Basis())
+	var a: Vector3 = _rest_p[upper]
+	var b: Vector3 = _rest_p[lower]
+	var c: Vector3 = _rest_p[end]
+	var l1 := a.distance_to(b)
+	var l2 := b.distance_to(c)
+	var s := _ik(_at[upper], target, l1, l2, pole)
+	var mid: Vector3 = s[0]
+	# the hinge of the joint: at rest and now
+	var rest_hinge := (c - a).normalized().cross(rest_pole).normalized()
+	var hinge := ((s[1] as Vector3) - (_at[upper] as Vector3)).normalized().cross(s[2]).normalized()
+	_turn[upper] = _frame((mid - (_at[upper] as Vector3)).normalized(), hinge) * _frame((b - a).normalized(), rest_hinge).transposed()
+	_place(lower, Basis())
+	_turn[lower] = _frame(((s[1] as Vector3) - mid).normalized(), hinge) * _frame((c - b).normalized(), rest_hinge).transposed()
+
+
+## Turn a hand so the palm faces `palm` and the fingers point along `along`; the forearm takes half the twist.
+func _hand(side: String, palm: Vector3, along: Vector3) -> void:
+	var h := "hand_" + side
+	var f := "fore_" + side
+	_place(h, Basis())
+	var rest_dir := ((_info["finger_" + side] as Vector3) - (_rest_p[h] as Vector3)).normalized()
+	var want := _frame(along.normalized(), palm) * _frame(rest_dir, _info["palm_" + side]).transposed()
+	var arm := ((_at[h] as Vector3) - (_at[f] as Vector3)).normalized()
+	var q := (want * (_turn[f] as Basis).transposed()).get_rotation_quaternion()
+	var twist := Quaternion(arm.x * arm.dot(Vector3(q.x, q.y, q.z)), arm.y * arm.dot(Vector3(q.x, q.y, q.z)), arm.z * arm.dot(Vector3(q.x, q.y, q.z)), q.w)
+	if twist.length_squared() > 0.0001:
+		_turn[f] = Basis(Quaternion.IDENTITY.slerp(twist.normalized(), 0.5)) * (_turn[f] as Basis)
+	_turn[h] = want
+
+
+# ------------------------------------------------------------------ animation
+
+func _process(delta: float) -> void:
+	update_pose(delta)
 
 
 func update_pose(delta: float) -> void:
@@ -273,218 +323,232 @@ func update_pose(delta: float) -> void:
 		var pr := Motion.spring_frame(_push_off, _push_vel, Vector3.ZERO, 9.0, 0.35, delta)
 		_push_off = (pr[0] as Vector3).limit_length(0.08)
 		_push_vel = pr[1]
-	var po := _push_off
-	var sway := 0.0 if calm else sin(t * 0.9) * 0.012
+	var sway := 0.0 if calm else sin(t * 0.9)
 
-	var pelvis := Vector3(sway, 0.95, 0)
-	var chest := Vector3(sway * 1.5, 1.42 + br * 0.006, 0)
+	# how the trunk leans (degrees forward: hips, lower back, chest), and where the hips are
+	var hips: Vector3 = _rest_p["hips"]
+	var lean := Vector3(0, 0, 0)
+	var roll := sway * 0.006
 	var head_tilt := Vector3.ZERO  # x = nod down, y = turn, z = roll
-	var feet := [Vector3(0.1, 0.07, 0), Vector3(-0.1, 0.07, 0)]   # left, right
-	var knee_pole := [Vector3(0, 0, 1), Vector3(0, 0, 1)]
-	var hands := [Vector3(0.25, 0.93, 0.04), Vector3(-0.25, 0.93, 0.04)]
-	var elbow_pole := [Vector3(0.4, 0, -1), Vector3(-0.4, 0, -1)]
-	var shoulder_lift := 0.0
-	var hip_y := 0.92
-
+	var shrug := 0.0
+	var lying := pose == "lie"
+	var sitting := pose in ["sit", "sit_ankle", "tripod"]
+	var hip_y: float = (_rest_p["thigh_r"] as Vector3).y
+	if sitting:
+		hips.y += 0.42 + SEAT - hip_y
+		hips.z = -0.02
 	match pose:
 		"stand":
-			var swing := 0.0 if calm else sin(t * 0.9) * 0.015
-			hands = [Vector3(0.25, 0.93, 0.04 + swing), Vector3(-0.25, 0.93, 0.04 - swing)]
-			head_tilt = Vector3(0, sin(t * 0.35) * 0.15, 0)
+			head_tilt = Vector3(0.02, sin(t * 0.35) * 0.12, 0)
+			hips.x += sway * 0.006
 		"clutch_chest":
-			chest = Vector3(sway, 1.39 + br * 0.008, 0.06)
-			hands = [Vector3(0.05, 1.27, 0.19), Vector3(-0.02, 1.31, 0.18)]
-			elbow_pole = [Vector3(1, -1, 0), Vector3(-1, -1, 0)]
-			head_tilt = Vector3(0.1, 0, sin(t * 1.3) * 0.05)
-			feet = [Vector3(0.11, 0.07, 0.03), Vector3(-0.11, 0.07, -0.02)]
-			pelvis.y = 0.93
-		"sit_ankle", "tripod", "sit":
-			hip_y = 0.5
-			pelvis = Vector3(0, 0.52, -0.02)
-			feet = [Vector3(0.13, 0.07, 0.46), Vector3(-0.13, 0.07, 0.47)]
-			knee_pole = [Vector3(0, 1, 1), Vector3(0, 1, 1)]
-			if pose == "tripod":
-				# leaning forward, hands braced on knees, shoulders up: working hard to breathe
-				chest = Vector3(0, 0.93 + br * 0.012, 0.2)
-				shoulder_lift = 0.035 + br * 0.01
-				hands = [Vector3(0.14, 0.56, 0.38), Vector3(-0.14, 0.56, 0.38)]
-				elbow_pole = [Vector3(1, 0, -0.3), Vector3(-1, 0, -0.3)]
-				head_tilt = Vector3(-0.15, 0, 0)
-			elif pose == "sit":
-				# upright, a little breathless: hands on the thighs, shoulders rising with each breath
-				chest = Vector3(0, 0.98 + br * 0.01, 0.06)
-				shoulder_lift = 0.012 + br * 0.008
-				hands = [Vector3(0.15, 0.6, 0.3), Vector3(-0.15, 0.6, 0.3)]
-				elbow_pole = [Vector3(1, 0, -0.5), Vector3(-1, 0, -0.5)]
-				head_tilt = Vector3(0, sin(t * 0.4) * 0.2, 0)
-			else:
-				chest = Vector3(0, 0.98 + br * 0.005, 0.03)
-				hands = [Vector3(-0.03, 0.58, 0.42), Vector3(-0.12, 0.57, 0.38)]
-				elbow_pole = [Vector3(1, -0.5, -0.4), Vector3(-1, -0.5, -0.4)]
-				head_tilt = Vector3(0.12, 0.25, 0)
+			lean = Vector3(5, 10, 9)
+			hips.z -= 0.03
+			hips.y -= 0.012
+			head_tilt = Vector3(0.2, 0.05, sin(t * 1.3) * 0.04)
+			shrug = 0.12
+		"sit":
+			# upright, a little breathless: hands on the thighs, shoulders rising with each breath
+			lean = Vector3(-6, 6, 8)
+			shrug = 0.05 + br * 0.05
+			head_tilt = Vector3(0.02, sin(t * 0.4) * 0.16, 0)
+		"sit_ankle":
+			lean = Vector3(4, 14, 16)
+			head_tilt = Vector3(0.3, -0.12, 0)
+		"tripod":
+			# leaning forward, hands braced on knees, shoulders up: working hard to breathe
+			lean = Vector3(14, 14, 10)
+			shrug = 0.2 + br * 0.07
+			head_tilt = Vector3(-0.05, 0, 0)
 		"lie":
-			chest = Vector3(0, 1.42, 0.01 + br * 0.012)
-			feet = [Vector3(0.1, 0.03, 0.0), Vector3(-0.1, 0.03, 0.0)]
-			hands = [lie_hand_l, lie_hand_r]
-			elbow_pole = [Vector3(1, 0, 0.3), Vector3(-1, 0, 0.6)]
-			head_tilt = Vector3(-0.1, -0.35, 0)
-
-	# the upper body carries the push; the hips follow a little, hands resting on the body ride along
-	chest += po
-	pelvis += po * 0.3
-	match pose:
-		"clutch_chest":
-			hands = [hands[0] + po, hands[1] + po]
-		"lie":
-			hands = [hands[0] + po, hands[1] + po * 0.4]
-	# the head lags behind the body (whiplash), so a push makes it nod the other way
-	head_tilt.x += clampf(-_push_vel.z * 0.5, -0.25, 0.25)
+			lean = Vector3(0, 0, 0)
+			head_tilt = Vector3(0.24, -0.42, 0)   # up on the pillow, turned to the nurse
+	# the upper body carries the push; a hand's width at the shoulders
+	var po := _push_off
+	lean += Vector3(20, 40, 40) * po.z
+	roll -= po.x * 0.8
+	hips += po * (0.25 if not lying else 0.5)
+	head_tilt.x += clampf(-_push_vel.z * 0.5, -0.25, 0.25)   # the head lags behind the body (whiplash)
+	if look_at_point is Vector3 and _posed:
+		var d := to_local(look_at_point) - (joints["head"] as Vector3)
+		if d.z > 0.15:
+			head_tilt.y = clampf(atan2(d.x, d.z), -0.75, 0.75)
+			head_tilt.x = clampf(-atan2(d.y, Vector2(d.x, d.z).length()), -0.25, 0.4)
 
 	# reactions
 	if _react != "":
 		_react_t += delta
 		var k := clampf(1.0 - _react_t / 1.1, 0.0, 1.0)
 		if _react == "yes":
-			head_tilt.x += sin(_react_t * 14.0) * 0.22 * k
+			head_tilt.x += sin(_react_t * 14.0) * 0.18 * k
 		elif _react == "no":
-			head_tilt.y += sin(_react_t * 16.0) * 0.3 * k
+			head_tilt.y += sin(_react_t * 16.0) * 0.26 * k
 		if _react_t > 1.1:
 			_react = ""
 
-	var neck := chest + Vector3(0, 0.07, 0)
-	var head := neck + Vector3(0, 0.15, 0.0)
-	if pose == "lie":
-		head = Vector3(0, 1.63, 0.08) + po * 0.6
-	var sh_l := chest + Vector3(0.19, -0.02 + shoulder_lift, 0)
-	var sh_r := chest + Vector3(-0.19, -0.02 + shoulder_lift, 0)
-	var hip_l := Vector3(pelvis.x + 0.09, hip_y, pelvis.z)
-	var hip_r := Vector3(pelvis.x - 0.09, hip_y, pelvis.z)
-	var arm_l := _ik(sh_l, hands[0], UPPER_ARM, FOREARM, elbow_pole[0])
-	var arm_r := _ik(sh_r, hands[1], UPPER_ARM, FOREARM, elbow_pole[1])
-	var leg_l := _ik(hip_l, feet[0], THIGH, SHIN, knee_pole[0])
-	var leg_r := _ik(hip_r, feet[1], THIGH, SHIN, knee_pole[1])
-	joints = {"pelvis": pelvis, "chest": chest, "neck": neck, "head": head, "sh_l": sh_l, "sh_r": sh_r,
-		"el_l": arm_l[0], "wr_l": arm_l[1], "el_r": arm_r[0], "wr_r": arm_r[1],
-		"hip_l": hip_l, "hip_r": hip_r, "kn_l": leg_l[0], "an_l": leg_l[1], "kn_r": leg_r[0], "an_r": leg_r[1]}
-
-	_seg("torso", pelvis + Vector3(0, 0.02, 0), chest - Vector3(0, 0.02, 0), Vector3(1.12, 1, 0.72))
-	_seg("shoulders", sh_r, sh_l, Vector3.ONE)
-	_seg("neck", chest + Vector3(0, 0.04, 0), head - Vector3(0, 0.09, 0), Vector3.ONE)
-	if _parts.has("skirt"):
-		_seg("skirt", pelvis + Vector3(0, 0.05, 0), pelvis - Vector3(0, 0.37, 0), Vector3.ONE)
-	for side in ["l", "r"]:
-		var sh: Vector3 = joints["sh_" + side]
-		var el: Vector3 = joints["el_" + side]
-		var wr: Vector3 = joints["wr_" + side]
-		_seg("upper_" + side, sh, el, Vector3.ONE)
-		_seg("sleeve_" + side, sh, sh.lerp(el, 0.45), Vector3.ONE)
-		_seg("fore_" + side, el, wr, Vector3.ONE)
-		var hand: MeshInstance3D = _parts["hand_" + side]
-		var dir := (wr - el).normalized()
-		hand.position = wr + dir * 0.05
-		hand.basis = _basis_along(dir, Vector3(0.8, 1.15, 0.6))
-		var hip: Vector3 = joints["hip_" + side]
-		var kn: Vector3 = joints["kn_" + side]
-		var an: Vector3 = joints["an_" + side]
-		_seg("thigh_" + side, hip, kn, Vector3.ONE)
-		_seg("shin_" + side, kn, an, Vector3.ONE)
-		var foot: MeshInstance3D = _parts["foot_" + side]
-		foot.position = an + Vector3(0, -0.03, 0.06)
-		foot.basis = Basis()
-		if side == "r" and _parts.has("bandage"):
-			_parts["bandage"].position = an + Vector3(0, 0.03, 0)
-
-	# head, face
-	_head.position = head
+	# trunk
+	_at["hips"] = hips
+	var bend := deg_to_rad(lean.x)
+	_turn["hips"] = Basis(Vector3.BACK, roll) * Basis(Vector3.RIGHT, bend)
+	bend += deg_to_rad(lean.y)
+	_place("spine", Basis(Vector3.BACK, roll * 2.0) * Basis(Vector3.RIGHT, bend))
+	bend += deg_to_rad(lean.z)
+	_place("chest", Basis(Vector3.BACK, roll) * Basis(Vector3.RIGHT, bend))
 	# the head turns with weight: it accelerates and settles instead of snapping to a new angle
 	if not _posed or calm:
 		_head_rot = head_tilt
 		_head_vel = Vector3.ZERO
 	elif delta > 0.0:
-		var hr := Motion.spring_frame(_head_rot, _head_vel, head_tilt, 24.0, 0.75, delta)
+		var hr := Motion.spring_frame(_head_rot, _head_vel, head_tilt, 16.0, 0.85, delta)
 		_head_rot = hr[0]
 		_head_vel = hr[1]
-	_head.rotation = _head_rot
-	_posed = true
+	var head := Basis.from_euler(_head_rot)
+	_place("neck", Basis((_turn["chest"] as Basis).get_rotation_quaternion().slerp(head.get_rotation_quaternion(), 0.45)))
+	_place("head", head)
+
+	# legs first: hands may rest on them
+	for s in ["l", "r"]:
+		var x := 1.0 if s == "l" else -1.0
+		var ankle: Vector3 = _rest_p["foot_" + s]
+		var pole := Vector3(0.12 * x, 0, 1)
+		var foot := Basis()
+		if sitting:
+			ankle = Vector3(x * (0.115 if pose != "sit_ankle" or s == "l" else 0.10), ankle.y, 0.40)
+			pole = Vector3(0.25 * x, 1, 0.6)
+			if pose == "sit_ankle" and s == "r":
+				ankle.z = 0.56        # the hurt foot is held out in front, off its sole
+				ankle.y += 0.035
+				foot = Basis(Vector3.RIGHT, -0.3)
+			elif pose == "sit" and s == "l":
+				ankle.z = 0.34
+		elif lying:
+			ankle += Vector3(x * -0.035, 0, 0)
+			foot = Basis(Vector3.UP, x * 0.35) * Basis(Vector3.RIGHT, 0.45)
+		elif pose == "clutch_chest":
+			ankle += Vector3(x * 0.02, 0, 0.06 if s == "l" else -0.05)
+		_limb("thigh_" + s, "shin_" + s, "foot_" + s, ankle, pole, Vector3(0, 0, 1))
+		_place("foot_" + s, foot)
+		_place("toes_" + s, foot)
+
+	# arms
+	for s in ["l", "r"]:
+		var x := 1.0 if s == "l" else -1.0
+		_place("clav_" + s, (_turn["chest"] as Basis) * Basis(Vector3.BACK, x * shrug))
+		_place("upper_" + s, Basis())
+		var sh: Vector3 = _at["upper_" + s]
+		var hip: Vector3 = _at["thigh_" + s]
+		var kn: Vector3 = _at["shin_" + s]
+		var hand := sh + Vector3(x * 0.07, -0.515, 0.05 + sway * x * 0.008)
+		var pole := Vector3(0.35 * x, 0, -1)
+		var palm := Vector3(-x, 0, -0.15)
+		var along := Vector3(-0.05 * x, -1, 0.12)
+		match pose:
+			"clutch_chest":
+				# one hand flat on the breastbone, the other over it
+				var spot := on_body((_info["chest"] as Vector3) + Vector3(0.02, 0.045 if s == "r" else 0.005, 0), "chest")
+				var out := (_turn["chest"] as Basis) * Vector3(0, 0, 1)
+				along = (_turn["chest"] as Basis) * Vector3(-x, 0.32, 0.0)
+				hand = spot + out * (0.03 if s == "r" else 0.058) - along.normalized() * 0.115
+				palm = -out
+				pole = Vector3(x * 0.55, -1.0, -0.1)
+			"sit":
+				hand = hip.lerp(kn, 0.72) + Vector3(x * 0.012, 0.088, 0)
+				palm = Vector3(0, -1, 0.1)
+				along = Vector3(-0.25 * x, -0.12, 1)
+				pole = Vector3(x, 0.0, -0.7)
+			"tripod":
+				hand = hip.lerp(kn, 0.86) + Vector3(x * 0.02, 0.095, 0)
+				palm = Vector3(0, -1, 0)
+				along = Vector3(-0.3 * x, -0.25, 1)
+				pole = Vector3(x, 0.1, -0.3)
+			"sit_ankle":
+				# holding the hurt leg just below the knee
+				var leg_top: Vector3 = _at["shin_r"]
+				var leg_end: Vector3 = _at["foot_r"]
+				if s == "r":
+					hand = leg_top.lerp(leg_end, 0.02) + Vector3(-0.075, 0.05, -0.06)
+					palm = Vector3(0.8, -0.6, 0)
+					along = Vector3(0.25, -0.35, 1)
+				else:
+					hand = leg_top.lerp(leg_end, 0.10) + Vector3(0.10, 0.045, -0.02)
+					palm = Vector3(-0.8, -0.5, -0.3)
+					along = Vector3(-0.35, -0.5, 1)
+				pole = Vector3(x, -0.1, -0.6)
+			"lie":
+				if s == "r":
+					# straight by his side on the blanket, palm down: the arm the nurse works on
+					hand = sh + Vector3(-0.17, -0.44, -0.045) + po * 0.4
+					palm = Vector3(0.15, 0, -1)
+					along = Vector3(0.05, -1, -0.04)
+					pole = Vector3(-1, 0, -0.1)
+				else:
+					# resting on his belly, riding up and down as he breathes
+					var belly := on_body(_info["belly"], "spine")
+					along = Vector3(-1, -0.1, 0.0)
+					hand = belly + Vector3(0.125, 0.02, 0.032 + br * 0.010)
+					palm = Vector3(0, 0, -1)
+					pole = Vector3(1, -0.4, -0.35)
+			"stand":
+				if _talk > 0.0 and s == "r" and not calm:
+					# an open hand while explaining
+					hand = sh + Vector3(-0.05, -0.27, 0.27 + sin(t * 3.1) * 0.02)
+					palm = Vector3(0.6, 0.8, 0)
+					along = Vector3(0.1, 0.25, 1)
+		_limb("upper_" + s, "fore_" + s, "hand_" + s, hand, pole, Vector3(0, 0, -1))
+		_hand(s, palm, along)
+
+	# hand the turns to the skeleton
+	_skel.set_bone_pose_position(_bone["hips"], _at["hips"])
+	for b in BONES:
+		var g: Basis = (_turn[b] as Basis) * (_rest_b[b] as Basis)
+		if b != "hips":
+			var p: String = PARENT[b]
+			g = ((_turn[p] as Basis) * (_rest_b[p] as Basis)).transposed() * g
+		_skel.set_bone_pose_rotation(_bone[b], g.get_rotation_quaternion())
+
+	joints = {"pelvis": _at["hips"], "chest": ((_at["upper_l"] as Vector3) + (_at["upper_r"] as Vector3)) * 0.5, "neck": _at["neck"],
+		"head": on_body((_info["eyes"] as Vector3) - Vector3(0, 0, 0.09), "head")}
+	for s in ["l", "r"]:
+		joints["sh_" + s] = _at["upper_" + s]
+		joints["el_" + s] = _at["fore_" + s]
+		joints["wr_" + s] = _at["hand_" + s]
+		joints["hip_" + s] = _at["thigh_" + s]
+		joints["kn_" + s] = _at["shin_" + s]
+		joints["an_" + s] = _at["foot_" + s]
 	_animate_face(delta, br)
-
-
-func _basis_along(up: Vector3, sc: Vector3) -> Basis:
-	var ref := Vector3(0, 0, 1) if absf(up.dot(Vector3(0, 0, 1))) < 0.95 else Vector3(1, 0, 0)
-	var x := up.cross(ref).normalized()
-	var z := x.cross(up).normalized()
-	return Basis(x * sc.x, up * sc.y, z * sc.z)
-
-
-func _seg(name: String, a: Vector3, b: Vector3, sc: Vector3) -> void:
-	var mi: MeshInstance3D = _parts.get(name)
-	if mi == null:
-		return
-	var d := b - a
-	var len := d.length()
-	if len < 0.0001:
-		return
-	mi.position = (a + b) * 0.5
-	# capsules are built for a fixed bone length; stretch slightly when the gap differs (torso, neck)
-	var mesh_len := 0.0
-	if mi.mesh is CapsuleMesh:
-		var c: CapsuleMesh = mi.mesh
-		mesh_len = c.height - c.radius * 2.0
-	elif mi.mesh is CylinderMesh:
-		mesh_len = (mi.mesh as CylinderMesh).height
-	var stretch := len / mesh_len if mesh_len > 0.0 else 1.0
-	mi.basis = _basis_along(d / len, Vector3(sc.x, sc.y * clampf(stretch, 0.6, 1.6), sc.z))
+	_posed = true
 
 
 func _animate_face(delta: float, br: float) -> void:
-	# blinking
+	# blinking: the lids close and open quickly
 	_next_blink -= delta
 	if _next_blink <= 0.0:
-		_blink = 0.14
+		_blink = 0.2
 		_next_blink = 2.0 + randf() * 3.5
 	_blink = maxf(0.0, _blink - delta)
-	for e in _eyes:
-		(e as MeshInstance3D).scale.y = 0.12 if _blink > 0.0 else 1.0
-	# mouth shape from mood; talking or breathless opens it
-	var side_y := 0.0
-	var side_rot := 0.0
-	var open := 1.0
+	var want := {"smile": 0.12, "worry": 0.0, "pain": 0.0, "open": 0.0}
 	match mood:
-		"happy":
-			side_y = 0.006
-			side_rot = 0.5
+		"happy": want["smile"] = 0.75
 		"worried":
-			side_y = -0.005
-			side_rot = -0.35
+			want["smile"] = 0.0
+			want["worry"] = 0.8
 		"pain":
-			side_y = -0.008
-			side_rot = -0.55
-			open = 1.8
+			want["smile"] = 0.0
+			want["pain"] = 0.75
+			want["worry"] = 0.35
+			want["open"] = 0.12
 	if _talk > 0.0:
 		_talk -= delta
-		open = 1.0 + absf(sin(_t * 18.0)) * 2.4
-	if pose == "tripod":
-		open = 2.2 + br * 0.6
-	elif pose == "sit" and _talk <= 0.0:
-		open = 1.5 + br * 0.4
-	var c: MeshInstance3D = _mouth[1]
-	c.position = Vector3(0, -0.058, 0.106)
-	c.scale = Vector3(1, open, 1)
-	for i in [0, 2]:
-		var s := -1.0 if i == 0 else 1.0
-		var m: MeshInstance3D = _mouth[i]
-		m.position = Vector3(s * 0.022, -0.058 + side_y, 0.103)
-		m.rotation.z = s * side_rot
-	# eyebrows
-	for i in _brows.size():
-		var s := -1.0 if i == 0 else 1.0
-		var b: MeshInstance3D = _brows[i]
-		var r := 0.0
-		if mood == "pain" or mood == "worried":
-			r = -s * 0.35
-		elif mood == "happy":
-			r = s * 0.12
-		b.rotation.z = r
-	for i in _sweat_drops.size():
-		var d: MeshInstance3D = _sweat_drops[i]
-		d.position.y = 0.07 - fmod(_t * 0.05 + i * 0.5, 0.08)
+		want["open"] = 0.12 + 0.3 * absf(sin(_t * 9.0) * sin(_t * 5.3 + 1.0))
+	elif pose == "tripod":
+		want["open"] = 0.35 + br * 0.08
+	elif pose == "sit":
+		want["open"] = 0.2 + br * 0.06
+	for k in want:
+		_shape[k] = lerpf(float(_shape.get(k, want[k])), want[k], 1.0 - exp(-delta * (22.0 if k == "open" else 7.0)))
+	_shape["blink"] = sin(_blink / 0.2 * PI) if _blink > 0.0 else 0.0
+	_shape["breath"] = br * (0.62 if pose == "lie" else 0.4)
+	for f in _faces:
+		var mi: MeshInstance3D = f[0]
+		for s in f[1]:
+			mi.set_blend_shape_value(f[1][s], float(_shape[s]))

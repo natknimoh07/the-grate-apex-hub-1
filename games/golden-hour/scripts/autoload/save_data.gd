@@ -29,7 +29,7 @@ func _defaults() -> Dictionary:
 			ticks.append(false)
 		shifts.append({"learn": false, "drill": false, "prove": false, "check": false, "ticks": ticks, "best_drill": 0})
 	return {"version": 1, "name": "", "shifts": shifts,
-		"settings": {"sfx": true, "music": false, "volume": 0.8, "music_volume": 0.3, "theme": "auto", "reduced_motion": false}}
+		"settings": {"sfx": true, "music": false, "volume": 0.8, "music_volume": 0.3, "theme": "auto", "reduced_motion": false, "seen_help": false}}
 
 
 func _merge(base: Dictionary, incoming: Dictionary) -> void:

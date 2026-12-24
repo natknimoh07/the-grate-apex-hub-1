@@ -216,6 +216,20 @@ func _ready() -> void:
 	# search finds steps too
 	check(PD.search("All", "pyruvate kinase").size() >= 1, "search matches step names")
 	check(PD.search("Anatomy", "").size() == 17, "subject filter")
+	# How to play: every page opens, and every try can be done
+	var help_host := Control.new()
+	add_child(help_host)
+	var help := HowTo.open(help_host)
+	for n in HowToPages.PAGES.size():
+		var try_it: Dictionary = HowToPages.PAGES[n].get("try", {})
+		for part in try_it.get("parts", [try_it["options"][0]] if try_it.has("options") else []):
+			for b in help.find_children("*", "Button", true, false):
+				if (b as Button).text == String(part) and not (b as Button).disabled:
+					b.pressed.emit()
+					break
+		check(try_it.is_empty() or help.solved.has(n), "how to play, page %d can be solved" % (n + 1))
+		help._go(1)
+	check(bool(SaveData.settings["seen_help"]), "how to play closes at the end and is remembered")
 	print("LOGIC DONE steps=%d failures=%d" % [steps, fails])
 	printerr("LOGIC DONE failures=", fails)
 	get_tree().quit(1 if fails > 0 else 0)

@@ -67,7 +67,7 @@ async function request(action: string, body: Record<string, unknown> = {}, timeo
       signal: controller.signal,
     });
     const data = await response.json().catch(() => null) as Record<string, unknown> | null;
-    if (!response.ok || !data) throw new Error(String(data?.error ?? 'The app-data backup could not be reached.'));
+    if (!response.ok || !data) throw Object.assign(new Error(String(data?.error ?? 'The app-data backup could not be reached.')), { code: data?.code });
     return data;
   } finally {
     clearTimeout(timer);
@@ -347,6 +347,12 @@ export async function fetchAppLeagueEntry(): Promise<{ league: Record<string, un
   const main = data.main && typeof data.main === 'object' ? data.main as Record<string, unknown> : null;
   return { league, main, complete: data.complete === true };
 }
+
+/**
+ * XP and earned coins, added by the server (server/xp-bank.mjs, server/coin-bank.mjs; 2026-12-24).
+ * A refusal throws an error whose `code` says why ('not-moved', 'unknown', 'not-yet', 'daily-limit').
+ */
+export const serverReward = (action: 'xp-upload' | 'xp-reset' | 'coin-earn', body: Record<string, unknown> = {}) => request(action, body);
 
 export async function saveAppLeagueFallbackRow(input: {
   week: string;

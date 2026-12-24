@@ -45,7 +45,9 @@ service cloud.firestore {
     // The account-wide XP ledger lives here after the original project's quota is hit.
     match /xpLedgers/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
+      // XP is added by the server (server/xp-bank.mjs, 2026-12-24): the app saves everything else here.
       allow create, update: if signedIn() && request.auth.uid == uid
+        && !(resource == null ? request.resource.data.keys() : request.resource.data.diff(resource.data).affectedKeys()).hasAny(['xp', 'xpEvents', 'xpSeq'])
         && request.resource.data.keys().hasOnly(['xp', 'xpEvents', 'xpSeq', 'streak', 'lastActivityDate', 'streakFreezes', 'freezeWeeks', 'lostStreak', 'lessonProgress', 'reviewSchedule', 'savedAt', 'updatedAt'])
         && (!('lessonProgress' in request.resource.data) || request.resource.data.lessonProgress is map)
         && (!('reviewSchedule' in request.resource.data) || (request.resource.data.reviewSchedule is list && request.resource.data.reviewSchedule.size() <= 2000));

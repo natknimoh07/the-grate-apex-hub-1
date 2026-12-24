@@ -21,6 +21,24 @@
       ]
     },
     {
+      "id": "2026-12-24-fair-xp",
+      "date": "2026-12-24",
+      "title": "Fairer XP, coins and leagues",
+      "points": [
+        "XP and Apex Coins are now checked by our server, so leagues and the leaderboard are fairer.",
+        "Please update: older copies of the app will soon stop saving comments and new XP."
+      ]
+    },
+    {
+      "id": "2026-12-24-games-how-to-play",
+      "date": "2026-12-24",
+      "title": "A real-looking ward, and How to play",
+      "points": [
+        "Golden Hour has new patients, a new Sister Rebecca and a whole new hospital ward.",
+        "All three games now open with a short How to play you can try as you read."
+      ]
+    },
+    {
       "id": "2026-12-24-safer-app",
       "date": "2026-12-24",
       "title": "A safer GrAte Apex",

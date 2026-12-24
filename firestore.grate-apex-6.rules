@@ -45,6 +45,8 @@ service cloud.firestore {
           && (request.resource.data.text.size() >= 1 || 'media' in request.resource.data || 'share' in request.resource.data || 'audio' in request.resource.data || 'doc' in request.resource.data || 'call' in request.resource.data)
           && (!('media' in request.resource.data) || (request.resource.data.media is list && request.resource.data.media.size() <= 3))
           && (!('share' in request.resource.data) || (request.resource.data.share is map && request.resource.data.share.get('text', '').size() <= 300))
+          // A new poll brings no results: only the server counts votes (2026-12-24).
+          && (!('share' in request.resource.data) || !('poll' in request.resource.data.share) || request.resource.data.share.poll.keys().hasOnly(['q', 'opts', 'multi', 'anon']))
           && (!('audio' in request.resource.data) || (request.resource.data.audio is map && request.resource.data.audio.url is string && request.resource.data.audio.url.matches('^https://res\\.cloudinary\\.com/.*') && request.resource.data.audio.d is number && request.resource.data.audio.d <= 120))
           && (!('share' in request.resource.data) || request.resource.data.share.get('kind', '') != 'stump' || request.resource.data.share.get('uid', '') == request.auth.uid)
           && (!('reply' in request.resource.data) || (request.resource.data.reply is map && request.resource.data.reply.get('text', '').size() <= 120))
@@ -100,6 +102,8 @@ service cloud.firestore {
           && (request.resource.data.text.size() >= 1 || ('media' in request.resource.data && request.resource.data.media.size() >= 1) || 'share' in request.resource.data || 'audio' in request.resource.data || 'doc' in request.resource.data || 'call' in request.resource.data)
           && (!('media' in request.resource.data) || (request.resource.data.media is list && request.resource.data.media.size() <= 3))
           && (!('share' in request.resource.data) || (request.resource.data.share is map && request.resource.data.share.get('text', '').size() <= 300))
+          // A new poll brings no results: only the server counts votes (2026-12-24).
+          && (!('share' in request.resource.data) || !('poll' in request.resource.data.share) || request.resource.data.share.poll.keys().hasOnly(['q', 'opts', 'multi', 'anon']))
           && (!('share' in request.resource.data) || request.resource.data.share.get('kind', '') != 'stump' || request.resource.data.share.get('uid', '') == request.auth.uid)
           && (!('audio' in request.resource.data) || (request.resource.data.audio is map && request.resource.data.audio.url is string && request.resource.data.audio.url.matches('^https://res\\.cloudinary\\.com/.*') && request.resource.data.audio.d is number && request.resource.data.audio.d <= 120))
           && (!('doc' in request.resource.data) || (request.resource.data.doc is map && request.resource.data.doc.url is string && request.resource.data.doc.url.matches('^https://res\\.cloudinary\\.com/.*') && request.resource.data.doc.name is string && request.resource.data.doc.name.size() <= 100))

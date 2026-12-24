@@ -126,5 +126,36 @@ func _run() -> void:
 	printerr("check done: ", SaveData.is_done(0, "check"), " rank: ", SaveData.rank())
 	Router.go("home")
 	await _w(0.5)
-	printerr("SMOKE DONE")
-	get_tree().quit()
+	var fails := 0
+	for si in 6:
+		if not SaveData.is_done(si, "prove"):
+			fails += 1
+			printerr("FAIL shift %d played well does not pass Prove" % (si + 1))
+	# how to play: every page opens and every "try it" can be solved
+	var help_host := Control.new()
+	help_host.size = Vector2(420, 780)
+	add_child(help_host)
+	var help := HowTo.open(help_host)
+	for n in HowToPages.PAGES.size():
+		var try_it: Dictionary = HowToPages.PAGES[n].get("try", {})
+		await _w(0.1)
+		var steps: Array = try_it.get("parts", try_it.get("options", []).slice(0, 1))
+		for s in steps:
+			for b in _buttons(help):
+				if b.text == String(s) and not b.disabled:
+					b.emit_signal("pressed")
+					break
+		if try_it.get("kind", "") == "dot":
+			for b in _buttons(help):
+				if b.tooltip_text == String(try_it["ask"]):
+					b.emit_signal("pressed")
+		await _w(0.1)
+		if not try_it.is_empty() and not help.solved.has(n):
+			fails += 1
+			printerr("FAIL how to play page %d cannot be solved" % (n + 1))
+		help._go(1)
+	if not bool(SaveData.settings["seen_help"]):
+		fails += 1
+		printerr("FAIL how to play is not remembered as seen")
+	printerr("SMOKE DONE, failures: ", fails)
+	get_tree().quit(1 if fails else 0)

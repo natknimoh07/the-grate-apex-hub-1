@@ -18,14 +18,14 @@ func _make() -> Ward:
 	add_child(w)
 	w.set_props(Data.ward(4).get("props", []))
 	w.set_process(false)
-	for f in [w.patient] + w._people:
+	for f in [w.patient, w.mentor] + w._people:
 		f.set_process(false)
 	return w
 
 
 func _step(w: Ward, dt: float) -> void:
 	w._process(dt)
-	for f in [w.patient] + w._people:
+	for f in [w.patient, w.mentor] + w._people:
 		if is_instance_valid(f):
 			f.update_pose(dt)
 
@@ -124,21 +124,21 @@ func _go() -> void:
 		last = now
 	check(worst < 0.004, "chest moves smoothly when breathing speeds up (largest step %.4f m)" % worst)
 
-	# nothing sinks: Mr Amoah lies on the mattress, his hand rests on the blanket,
-	# seated patients sit on the seat (thigh radius 0.075)
+	# nothing sinks: Mr Amoah's back, seat and arm rest on the mattress (top at 0.85 m, it gives 2 cm),
+	# and seated patients sit on the seat
 	_step(w2, 1.0 / 60.0)
-	var back_y := p.to_global(p.joints["chest"]).y - 0.108 * 1.15
-	check(back_y >= 0.84, "his back rests on the mattress (%.3f, mattress top 0.85)" % back_y)
-	for k in [1.0, 0.75]:
+	var back_y := p.to_global(p.on_body(p._info["back"], "chest")).y
+	check(back_y >= 0.83 and back_y < 0.90, "his back rests on the mattress (%.3f, mattress top 0.85)" % back_y)
+	for k in [1.0, 0.5]:
 		var at: Vector3 = p.to_global((p.joints["el_r"] as Vector3).lerp(p.joints["wr_r"], k))
-		var bottom := at.y - 0.045 * 1.15
-		check(at.x < -0.22 or bottom >= 1.105, "his forearm lies on top of the blanket, not in it (%.3f at x %.2f, blanket top 1.11)" % [bottom, at.x])
+		check(at.y - 0.036 >= 0.83 and at.y < 0.97, "his forearm lies on the mattress, not in it or above it (%.3f)" % (at.y - 0.036))
 	for f in w2._people:
 		if String((f as Figure).pose).begins_with("sit"):
-			var lowest := INF
-			for s in ["hip_l", "kn_l", "hip_r", "kn_r"]:
-				lowest = minf(lowest, f.to_global(f.joints[s]).y - 0.075)
-			check(lowest >= 0.415, "a seated patient's thighs rest on the seat (%.3f, seat top 0.42)" % lowest)
+			for s in ["hip_l", "hip_r"]:
+				var under: float = f.to_global(f.joints[s]).y - Figure.SEAT
+				check(absf(under - 0.44) < 0.05, "a seated patient sits on the seat (%.3f, seat top 0.42 to 0.46)" % under)
+			for s in ["an_l", "an_r"]:
+				check(f.to_global(f.joints[s]).y > 0.04, "and has the feet on the floor, not in it")
 
 	# a push sways the body and it returns to rest
 	var f0: Figure = w2._people[0]

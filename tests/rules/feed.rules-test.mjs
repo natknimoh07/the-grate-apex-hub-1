@@ -30,7 +30,7 @@ const commit = (headers, writes) => fetch(`${BASE}:commit`, {
   method: 'POST',
   headers,
   body: JSON.stringify({
-    writes: writes.map((w) => ({
+    writes: writes.map((w) => (w.delete ? { delete: `${ROOT}/${w.delete}` } : {
       update: { name: `${ROOT}/${w.path}`, fields: fields(w.data) },
       ...(w.only ? { updateMask: { fieldPaths: w.only } } : {}),
       ...(w.time ? { updateTransforms: w.time.map((fieldPath) => ({ fieldPath, setToServerValue: 'REQUEST_TIME' })) } : {}),
@@ -101,12 +101,15 @@ await check('someone who is not a friend cannot', false, commit(as('dee'), [{ pa
 
 // ── comments
 const reply = { body: 'Nice post', authorUid: 'ben', authorName: 'ben', createdAt: 1 };
-await check('I can comment under my own name', true, commit(as('ben'), [{ path: 'posts/p1/replies/r1', data: reply }, { path: 'posts/p1', data: { ...post, replyCount: 1 }, only: ['replyCount'] }]));
+await check('I can comment under my own name', true, commit(as('ben'), [{ path: 'posts/p1/replies/r1', data: reply }, { path: 'posts/p1', data: { ...post, replyCount: 1, lastReply: 'r1' }, only: ['replyCount', 'lastReply'] }]));
+await check('the comment count cannot move without a comment', false, commit(as('ben'), [{ path: 'posts/p1', data: { ...post, replyCount: 2 }, only: ['replyCount'] }]));
+await check('nor by naming a comment that was already there', false, commit(as('ben'), [{ path: 'posts/p1', data: { ...post, replyCount: 2, lastReply: 'r1' }, only: ['replyCount', 'lastReply'] }]));
+await check('nor go down while the comment stays', false, commit(as('ben'), [{ path: 'posts/p1', data: { ...post, replyCount: 0, lastReply: 'r1' }, only: ['replyCount', 'lastReply'] }]));
 await check('I cannot comment under another name', false, send('PATCH', 'posts/p1/replies/r2', as('ben'), { ...reply, authorName: 'ann' }));
 await check('a blocked learner cannot comment', false, send('PATCH', 'posts/p1/replies/r3', as('cy'), { ...reply, authorUid: 'cy', authorName: 'cy' }));
 await check('a non-friend cannot comment on a friends-only post', false, send('PATCH', 'posts/f1/replies/r4', as('dee'), { ...reply, authorUid: 'dee', authorName: 'dee' }));
 await seed('feedUsers/dee', { username: 'dee' });
-await check('the author deletes a comment on their post', true, send('DELETE', 'posts/p1/replies/r1', as('ann')));
+await check('the author deletes a comment on their post, with the count', true, commit(as('ann'), [{ delete: 'posts/p1/replies/r1' }, { path: 'posts/p1', data: { ...post, replyCount: 0, lastReply: 'r1' }, only: ['replyCount', 'lastReply'] }]));
 
 // ── views
 await check('I count my view once, with the counter', true, commit(as('cy2'), [{ path: 'posts/p1/views/cy2', data: { at: 0 }, time: ['at'] }, { path: 'posts/p1', data: { ...post, viewCount: 1 }, only: ['viewCount'] }]));

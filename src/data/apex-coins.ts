@@ -5,6 +5,7 @@ import { auth, db } from '@/lib/firebase';
 import { canRestore, RESTORE_COST } from '@/data/learning/streak-rules';
 import { QUEST_COINS } from '@/data/learning/quest-rules';
 import { dayKey } from '@/data/learning/time';
+import { serverReward } from '@/data/app-data-failover';
 import { restoreLostStreak, streakProtection } from '@/data/progress';
 import { announceGift } from '@/lib/web-push';
 
@@ -50,9 +51,30 @@ async function credit(kind: CoinKind, ref: string, amount: number, extra?: (tx: 
   return balance;
 }
 
+// Coins that are earned are paid by the server, which checks that the lesson, topic, challenge or quest is
+// real and holds each kind to a daily limit (server/coin-bank.mjs, 2026-12-24).
+const EARNED: readonly CoinKind[] = ['lesson', 'apex', 'topic', 'quest'];
+const SERVER_SAID_NO = ['unknown', 'not-yet', 'daily-limit'];
+const refusal = (error: unknown) => String((error as { code?: unknown })?.code ?? '');
+
+/** The new balance, null when it was paid before, undefined when the server can't be asked (a local preview, no connection). */
+async function earnThroughServer(kind: CoinKind, ref: string): Promise<number | null | undefined> {
+  try {
+    const data = await serverReward('coin-earn', { kind, ref });
+    return typeof data.balance === 'number' ? data.balance : null;
+  } catch (error) {
+    if (SERVER_SAID_NO.includes(refusal(error))) throw error;
+    return undefined;
+  }
+}
+
 async function creditOnce(kind: CoinKind, ref: string, amount: number, extra?: (tx: Transaction, uid: string) => void): Promise<number | null> {
   const user = auth.currentUser;
   if (!user) return null;
+  if (EARNED.includes(kind)) {
+    const paid = await earnThroughServer(kind, ref);
+    if (paid !== undefined) return paid;
+  }
   const entry = `${kind}_${ref}`;
   const userRef = doc(db, 'users', user.uid);
   const logRef = doc(db, 'users', user.uid, 'coinLog', entry);
@@ -223,6 +245,7 @@ export async function catchUpLessonCoins(lessons: readonly { id: string; xp: num
       if (balance !== null) count += 1;
       settled.add(lesson.id);
     } catch (error) {
+      if (refusal(error) === 'unknown') { settled.add(lesson.id); continue; } // a lesson that is no longer in the app
       console.warn('Could not add coins for an earlier lesson:', error);
       break; // offline or refused: the rest are tried at the next sign-in
     }

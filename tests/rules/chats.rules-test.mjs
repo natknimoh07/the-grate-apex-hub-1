@@ -47,6 +47,10 @@ await check('someone else cannot read it', false, send('GET', 'chats/ann_ben', a
 await check('a signed-out visitor cannot read it', false, send('GET', 'chats/ann_ben', as(null)));
 await check('the app cannot create a chat (the server does, after checking friends)', false, send('PATCH', 'chats/ann_cy', as('ann'), { members: ['ann', 'cy'], names: {}, lastText: '', lastAt: 1, lastFrom: 'ann', seen: { ann: 1 } }));
 await check('a member reads messages', true, send('GET', 'chats/ann_ben/messages/m1', as('ben')));
+const poll = { q: 'Tea?', opts: ['a', 'b'], multi: false, anon: false };
+await check('a member sends a poll', true, send('PATCH', 'chats/ann_ben/messages/po1', as('ben'), { from: 'ben', text: '', createdAt: 2, share: { kind: 'poll', text: 'Tea?', poll } }));
+await check('a poll cannot bring its own results', false, send('PATCH', 'chats/ann_ben/messages/po2', as('ben'), { from: 'ben', text: '', createdAt: 2, share: { kind: 'poll', text: 'Tea?', poll: { ...poll, counts: [9, 0], total: 9, v: 1 } } }));
+await check('a group poll cannot either', false, send('PATCH', 'groups/g1/messages/po3', as('ann'), { authorUid: 'ann', authorName: 'ann', text: '', createdAt: 2, share: { kind: 'poll', text: 'Tea?', poll: { ...poll, counts: [9, 0], total: 9, v: 1 } } }));
 await check('a non-member cannot read messages', false, send('GET', 'chats/ann_ben/messages/m1', as('cy')));
 await check('a member sends a message', true, send('PATCH', 'chats/ann_ben/messages/m2', as('ben'), { from: 'ben', text: 'yo', createdAt: 2 }));
 await check('a message must name its real sender', false, send('PATCH', 'chats/ann_ben/messages/m3', as('ben'), { from: 'ann', text: 'fake', createdAt: 3 }));

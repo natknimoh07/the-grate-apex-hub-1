@@ -85,6 +85,41 @@ export function restAdmin(account = serviceAccount()) {
 
   const docUrl = (path) => `${firestoreBase}/${root}/${path}`;
 
+  /** One write that changes only the given fields (dotted names reach inside maps). */
+  function updateWrite(path, changes, precondition) {
+    const fields = {};
+    const mask = [];
+    const transforms = [];
+    for (const [key, value] of Object.entries(changes)) {
+      if (value instanceof FieldValueSentinel) {
+        if (value.kind === 'delete') mask.push(fieldPath(key));
+        else if (value.kind === 'increment') transforms.push({ fieldPath: fieldPath(key), increment: encode(value.value) });
+        else if (value.kind === 'arrayRemove') transforms.push({ fieldPath: fieldPath(key), removeAllFromArray: { values: value.value.map(encode) } });
+      } else {
+        mask.push(fieldPath(key));
+        setPath(fields, key.split('.'), encode(value));
+      }
+    }
+    return {
+      update: { name: `${root}/${path}`, fields },
+      updateMask: { fieldPaths: mask },
+      updateTransforms: transforms,
+      ...(precondition ? { currentDocument: precondition } : {}),
+    };
+  }
+
+  /**
+   * Several writes in one step: all of them happen, or none. Each is { path, data } (the whole
+   * document) or { path, changes } (some fields), with a `precondition` as in set() and update().
+   * A lost race throws code 9. (Coins, 2026-12-24.)
+   */
+  async function commit(items) {
+    const writes = items.map((item) => (item.changes
+      ? updateWrite(item.path, item.changes, item.precondition ?? null)
+      : { update: { name: `${root}/${item.path}`, fields: encode(item.data).mapValue.fields }, ...(item.precondition ? { currentDocument: item.precondition } : {}) }));
+    await call(`${firestoreBase}/${root}:commit`, { method: 'POST', body: { writes } });
+  }
+
   function docRef(path) {
     const parts = path.split('/');
     return {
@@ -114,31 +149,12 @@ export function restAdmin(account = serviceAccount()) {
       async delete() {
         await call(docUrl(path), { method: 'DELETE' });
       },
-      async update(changes) {
-        const fields = {};
-        const mask = [];
-        const transforms = [];
-        for (const [key, value] of Object.entries(changes)) {
-          if (value instanceof FieldValueSentinel) {
-            if (value.kind === 'delete') mask.push(fieldPath(key));
-            else if (value.kind === 'increment') transforms.push({ fieldPath: fieldPath(key), increment: encode(value.value) });
-            else if (value.kind === 'arrayRemove') transforms.push({ fieldPath: fieldPath(key), removeAllFromArray: { values: value.value.map(encode) } });
-          } else {
-            mask.push(fieldPath(key));
-            setPath(fields, key.split('.'), encode(value));
-          }
-        }
-        await call(`${firestoreBase}/${root}:commit`, {
-          method: 'POST',
-          body: {
-            writes: [{
-              update: { name: `${root}/${path}`, fields },
-              updateMask: { fieldPaths: mask },
-              updateTransforms: transforms,
-              currentDocument: { exists: true },
-            }],
-          },
-        });
+      /**
+       * Changes only the given fields. The document must exist, unless `precondition` says otherwise:
+       * { updateTime } (the version that was read), { exists: false } (creates it), null (either way).
+       */
+      async update(changes, precondition = { exists: true }) {
+        await call(`${firestoreBase}/${root}:commit`, { method: 'POST', body: { writes: [updateWrite(path, changes, precondition)] } });
       },
     };
   }
@@ -259,6 +275,7 @@ export function restAdmin(account = serviceAccount()) {
 
   const db = {
     createMissing,
+    commit,
     doc: docRef,
     collection: collectionRef,
     collectionGroup: (id) => ({ where: (field, op, value) => query(root, id, true, field, op, value) }),
