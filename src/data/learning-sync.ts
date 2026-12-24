@@ -52,7 +52,7 @@ import {
   storable,
 } from '@/data/question-attempt-days';
 import { auth, db } from '@/lib/firebase';
-import { activateLearningFailover, ensureAppDataSignIn, getLearnerDataRoute, learnerOnLearningHome, watchLearnerDataRoute } from '@/data/app-data-failover';
+import { activateLearningFailover, ensureAppDataSignIn, getLearnerDataRoute, learnerOnLearningHome, serverReward, watchLearnerDataRoute } from '@/data/app-data-failover';
 import { isPrimaryFirestoreQuotaError } from '@/data/live-quiz';
 import { liveQuizDb, liveQuizFirebaseConfigured } from '@/lib/live-quiz-firebase';
 import { grateApex3Db, grateApex3FirebaseConfigured } from '@/lib/grate-apex-3-firebase';
@@ -352,6 +352,23 @@ async function mirrorXpLedgerToLiveProject(userId: string, ledger: CloudLedger, 
     }
     mirroredXpSeq.set(mirrorKey, currentSeq);
   }));
+}
+
+/**
+ * The server adds the XP (2026-12-24): it holds each reward to what it can be worth. Null when it
+ * can't be asked just now (a local preview, a slow connection): the app then writes the ledger itself,
+ * which the database allows only until the rules of 2026-12-24 are published; after that the entries
+ * wait on the device and are sent again later.
+ */
+async function uploadXpThroughServer(uploads: readonly LedgerUpload[], stats: CloudLearningStats) {
+  if (!uploads.length || !(await learnerOnLearningHome().catch(() => false))) return null;
+  try {
+    const data = await serverReward('xp-upload', { uploads, stats });
+    return { ...cloudLedgerOf(data), duplicates: Array.isArray(data.duplicates) ? data.duplicates.map(String) : [], changed: data.changed === true, scored: data.scored === true };
+  } catch (error) {
+    console.warn('The server could not add the XP just now:', error);
+    return null;
+  }
 }
 
 async function uploadFallbackXpEvents(
@@ -743,7 +760,9 @@ export async function resetCloudLearningProgress() {
         });
       });
       try {
-        await reset();
+        // The server clears the XP (the app may not change it); the app does it itself only where the server can't.
+        const cleared = await serverReward('xp-reset').then(() => true, () => false);
+        if (!cleared) await reset();
       } catch (error) {
         if (backupDb !== liveQuizDb || !isPrimaryFirestoreQuotaError(error)) throw error;
         await activateLearningFailover('live');
@@ -900,6 +919,11 @@ export async function uploadCloudXpEvents(uploads: readonly LedgerUpload[], stat
   if (!userId) return null;
   let fallbackActive = await getLearnerDataRoute().catch(() => 'main' as const) !== 'main';
   let result: CloudLedger & { duplicates: string[]; changed: boolean };
+  const byServer = await uploadXpThroughServer(uploads, stats);
+  if (byServer) {
+    if (byServer.changed && !byServer.scored) void saveLeaderboardSummary(userId, byServer.xp, { ...stats, total_xp: byServer.xp });
+    return { xp: byServer.xp, xpEvents: byServer.xpEvents, xpSeq: byServer.xpSeq, duplicates: byServer.duplicates };
+  }
   if (fallbackActive) {
     try {
       result = await uploadFallbackXpEvents(userId, uploads, stats, floorXp, seed);

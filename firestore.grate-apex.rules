@@ -310,14 +310,9 @@ service cloud.firestore {
     }
 
     // ─── Apex Coins (2026-10-25) ───────────────────────────────────────────────
-    // Coins come in only with an entry in users/{uid}/coinLog/{kind}_{ref}, created once, for
-    // something the rules can check (src/data/apex-coins.ts):
-    //   lesson_<lessonId>  +10  the lesson's completion record exists
-    //   apex_<attemptId>   +10  an Apex Challenge attempt of this learner exists
-    //   topic_<topicId>    +5   the topic's first lesson was completed
-    //   quest_<day>_<quest> +5  one of the daily quests (2026-12-22): the day is today or a day either side and
-    //                           the quest one of the eight; once per quest per day. Like XP, that the quest was
-    //                           really finished is kept by the learner's own app.
+    // Coins come in only with an entry in users/{uid}/coinLog/{kind}_{ref}, created once. Earned coins
+    // (lesson, apex, topic, quest) are paid by the server only, which checks them (server/coin-bank.mjs,
+    // 2026-12-24). The app may write (src/data/apex-coins.ts):
     //   gift_<transferId>  the gift's amount: a pending gift to this learner, claimed in the same step
     //   refund_<ref>       the amount of this learner's earlier payment spend_<ref>
     //   spend_<ref>        written with a payment: the balance goes down by exactly that amount
@@ -337,23 +332,8 @@ service cloud.firestore {
             && !exists(coinLogPath(uid, entry)) && existsAfter(coinLogPath(uid, entry))
             && after == before + getAfter(coinLogPath(uid, entry)).data.amount);
     }
-    function questDayOk(day) {
-      let p = day.split('-');
-      let d = timestamp.date(int(p[0]), int(p[1]), int(p[2]));
-      return d <= request.time + duration.value(1, 'd') && request.time < d + duration.value(3, 'd');
-    }
     function coinEntryOk(uid, e) {
-      return (e.kind == 'lesson' && e.amount == 10
-          && existsAfter(/databases/$(database)/documents/progress/$(uid)/completions/$(e.ref)))
-        || (e.kind == 'apex' && e.amount == 10
-          && existsAfter(/databases/$(database)/documents/progress/$(uid)/attempts/$(e.ref))
-          && getAfter(/databases/$(database)/documents/progress/$(uid)/attempts/$(e.ref)).data.attemptType == 'apex_challenge')
-        || (e.kind == 'topic' && e.amount == 5
-          && existsAfter(/databases/$(database)/documents/progress/$(uid)/completions/$(e.ref + '-1')))
-        || (e.kind == 'quest' && e.amount == 5
-          && e.ref.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}_(daily|review|weakest|label|lesson|quiz|sprint|stamp)$')
-          && questDayOk(e.ref.split('_')[0]))
-        || (e.kind == 'gift'
+      return (e.kind == 'gift'
           && get(/databases/$(database)/documents/coinTransfers/$(e.ref)).data.to == uid
           && get(/databases/$(database)/documents/coinTransfers/$(e.ref)).data.status == 'pending'
           && getAfter(/databases/$(database)/documents/coinTransfers/$(e.ref)).data.status == 'claimed'
@@ -565,6 +545,8 @@ service cloud.firestore {
         && request.resource.data.xp is number
         && request.resource.data.xp >= 0
         && request.resource.data.xp <= 1000000
+        // The XP on the leaderboard is written by the server (server/xp-bank.mjs, 2026-12-24).
+        && request.resource.data.xp == (resource == null ? 0 : resource.data.get('xp', 0))
         && request.resource.data.keys().hasOnly(['username','xp','level','title','streak','streakDay','streakFreezes',
              'answered','accuracy','hall','semester','courseXp','updatedAt']);
       allow delete: if false;
@@ -641,11 +623,14 @@ service cloud.firestore {
           && request.resource.data.get('body', '').size() <= 2000
           && mediaOk(request.resource.data))
         || (postVisible(postId) && (
-            (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount', 'lastActivityAt'])
-            && request.resource.data.replyCount == resource.data.replyCount + 1)
-        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount'])
+            (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount', 'lastActivityAt', 'lastReply'])
+            && request.resource.data.replyCount == resource.data.replyCount + 1
+            // The count moves only with the comment it names, written or removed in the same step (2026-12-24).
+            && !exists(/databases/$(database)/documents/posts/$(postId)/replies/$(request.resource.data.lastReply)) && existsAfter(/databases/$(database)/documents/posts/$(postId)/replies/$(request.resource.data.lastReply)))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount', 'lastReply'])
             && request.resource.data.replyCount == resource.data.replyCount - 1
-            && request.resource.data.replyCount >= 0)
+            && request.resource.data.replyCount >= 0
+            && exists(/databases/$(database)/documents/posts/$(postId)/replies/$(request.resource.data.lastReply)) && !existsAfter(/databases/$(database)/documents/posts/$(postId)/replies/$(request.resource.data.lastReply)))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
             && ((request.resource.data.likeCount == resource.data.get('likeCount', 0) + 1
                  && existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))
@@ -1006,6 +991,8 @@ service cloud.firestore {
           && (request.resource.data.text.size() >= 1 || ('media' in request.resource.data && request.resource.data.media.size() >= 1) || 'share' in request.resource.data || 'audio' in request.resource.data || 'doc' in request.resource.data || 'call' in request.resource.data)
           && (!('media' in request.resource.data) || (request.resource.data.media is list && request.resource.data.media.size() <= 3))
           && (!('share' in request.resource.data) || (request.resource.data.share is map && request.resource.data.share.get('text', '').size() <= 300))
+          // A new poll brings no results: only the server counts votes (2026-12-24).
+          && (!('share' in request.resource.data) || !('poll' in request.resource.data.share) || request.resource.data.share.poll.keys().hasOnly(['q', 'opts', 'multi', 'anon']))
           // A stamp names its sender: only the sender's own uid (2026-10-27 audit).
           && (!('share' in request.resource.data) || request.resource.data.share.get('kind', '') != 'stump' || request.resource.data.share.get('uid', '') == request.auth.uid)
           && (!('audio' in request.resource.data) || (request.resource.data.audio is map && request.resource.data.audio.url is string && request.resource.data.audio.url.matches('^https://res\\.cloudinary\\.com/.*') && request.resource.data.audio.d is number && request.resource.data.audio.d <= 120))
@@ -1108,6 +1095,8 @@ service cloud.firestore {
           && (request.resource.data.text.size() >= 1 || 'media' in request.resource.data || 'share' in request.resource.data || 'audio' in request.resource.data || 'doc' in request.resource.data || 'call' in request.resource.data)
           && (!('media' in request.resource.data) || (request.resource.data.media is list && request.resource.data.media.size() <= 3))
           && (!('share' in request.resource.data) || (request.resource.data.share is map && request.resource.data.share.get('text', '').size() <= 300))
+          // A new poll brings no results: only the server counts votes (2026-12-24).
+          && (!('share' in request.resource.data) || !('poll' in request.resource.data.share) || request.resource.data.share.poll.keys().hasOnly(['q', 'opts', 'multi', 'anon']))
           && (!('audio' in request.resource.data) || (request.resource.data.audio is map && request.resource.data.audio.url is string && request.resource.data.audio.url.matches('^https://res\\.cloudinary\\.com/.*') && request.resource.data.audio.d is number && request.resource.data.audio.d <= 120))
           && (!('share' in request.resource.data) || request.resource.data.share.get('kind', '') != 'stump' || request.resource.data.share.get('uid', '') == request.auth.uid)
           && (!('reply' in request.resource.data) || (request.resource.data.reply is map && request.resource.data.reply.get('text', '').size() <= 120))

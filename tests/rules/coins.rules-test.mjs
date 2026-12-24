@@ -43,11 +43,12 @@ const check = async (name, expected, writes) => { const got = await commit(a, wr
 await check('set own coins to 1,000,000 directly', 'denied', [coinsWrite(a, 1000000)]);
 await check('spend: balance goes down', 'allowed', [coinsWrite(a, 150)]);
 await check('presence-style write, coins untouched', 'allowed', [{ path: `users/${a.uid}`, fields: { isOnline: { booleanValue: true } }, mask: ['isOnline'] }]);
-await check('lesson reward +10 with its completion', 'allowed', [
+// Earned coins are paid by the server only (2026-12-24, server/coin-bank.mjs).
+await check('the app pays itself a lesson reward', 'denied', [
   { path: `progress/${a.uid}/completions/upper-limb-1`, fields: { lessonId: str('upper-limb-1'), completedAt: int(Date.now()), xp: int(50) }, now: ['savedAt'] },
   logWrite(a, 'lesson', 'upper-limb-1', 10), coinsWrite(a, 160, 'lesson_upper-limb-1'),
 ]);
-await check('the same lesson reward again', 'denied', [logWrite(a, 'lesson', 'upper-limb-1', 10), coinsWrite(a, 170, 'lesson_upper-limb-1')]);
+await check('the app pays itself a quest', 'denied', [logWrite(a, 'quest', `${new Date().toISOString().slice(0, 10)}_daily`, 5), coinsWrite(a, 155, `quest_${new Date().toISOString().slice(0, 10)}_daily`)]);
 await check('lesson reward of +500', 'denied', [
   { path: `progress/${a.uid}/completions/upper-limb-2`, fields: { lessonId: str('upper-limb-2'), completedAt: int(Date.now()), xp: int(50) }, now: ['savedAt'] },
   logWrite(a, 'lesson', 'upper-limb-2', 500), coinsWrite(a, 660, 'lesson_upper-limb-2'),
@@ -57,6 +58,7 @@ await check('balance up by more than the entry', 'denied', [
   logWrite(a, 'lesson', 'upper-limb-3', 10), coinsWrite(a, 999, 'lesson_upper-limb-3'),
 ]);
 await check('Apex reward without an Apex attempt', 'denied', [logWrite(a, 'apex', '11111111-1111-1111-1111-111111111111', 10), coinsWrite(a, 170, 'apex_11111111-1111-1111-1111-111111111111')]);
+await fetch(`${BASE}/users/${a.uid}?updateMask.fieldPaths=coins`, { method: 'PATCH', headers: owner, body: JSON.stringify({ fields: { coins: int(160) } }) }); // +10 from the server
 await check('a made-up gift', 'denied', [logWrite(a, 'gift', 'nogift', 500), coinsWrite(a, 660, 'gift_nogift')]);
 await check('a refund with no payment', 'denied', [logWrite(a, 'refund', 'r9', 100), coinsWrite(a, 260, 'refund_r9')]);
 await check('pay 100 (spend entry)', 'allowed', [logWrite(a, 'spend', 'r1', 100), coinsWrite(a, 60, 'spend_r1')]);

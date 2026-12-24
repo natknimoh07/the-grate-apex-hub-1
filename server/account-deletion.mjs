@@ -133,7 +133,7 @@ export async function deleteAccount({ auth, db, FieldValue, otherProjects = [], 
   }
 
   // My own documents (with every subcollection), then the login.
-  for (const path of [`scores/${uid}`, `progress/${uid}`, `pushDevices/${uid}`, `widgetTokens/${uid}`, `users/${uid}`]) await del(db.doc(path));
+  for (const path of [`scores/${uid}`, `progress/${uid}`, `pushDevices/${uid}`, `widgetTokens/${uid}`, `coinDays/${uid}`, `users/${uid}`]) await del(db.doc(path));
   await auth.deleteUser(uid).catch((error) => {
     if (error?.code !== 'auth/user-not-found') throw error; // already gone on a retry
   });

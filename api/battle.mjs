@@ -14,9 +14,11 @@
 // Account notifications remain best-effort in the main project.
 // Questions come from this deployment's public/battle-bank/*.json.
 import { BattleError, handleBattle } from '../server/battle-referee.mjs';
-import { restAdmin } from './_admin-rest.mjs';
+import { isQuotaError, restAdmin } from './_admin-rest.mjs';
 import { serviceAccount } from './_admin.mjs';
 import { handleLiveQuiz } from './_live-quiz.mjs';
+import { handleCoinAction } from '../server/coin-bank.mjs';
+import { checkedLeagueBody, handleXpAction } from '../server/xp-bank.mjs';
 import { activateAppDataFallback, appDataRoute, appLeagueEntry, moveLearningToLive, saveAppLeagueRow } from './_app-data.mjs';
 import { handleScheduledMock } from './_scheduled-mock.mjs';
 import { battleMover, moveMemory, MOVE_PENDING, withoutMovePending } from '../server/battle-move.mjs';
@@ -301,8 +303,22 @@ export default async function handler(req, res) {
     }
   }
 
+  // XP and earned coins are added by the server (owner, 2026-12-24): server/xp-bank.mjs, server/coin-bank.mjs.
+  if (body.action === 'xp-upload' || body.action === 'xp-reset' || body.action === 'coin-earn') {
+    try {
+      const result = body.action === 'coin-earn'
+        ? await handleCoinAction({ mainAdmin: admin, liveAdmin: liveQuizAdmin, uid, body })
+        : await handleXpAction({ action: body.action, mainAdmin: admin, liveAdmin: liveQuizAdmin, uid, body });
+      return res.status(result.status).json(result.body);
+    } catch (error) {
+      if (!isQuotaError(error)) console.error(`${body.action} failed:`, error);
+      return res.status(503).json({ error: 'Your reward could not be saved just now. The app tries again.', code: isQuotaError(error) ? 'quota' : 'failed' });
+    }
+  }
+
   if (body.action === 'save-app-league-row') {
     try {
+      body = await checkedLeagueBody({ liveAdmin: liveQuizAdmin, uid, body });
       const result = await saveAppLeagueRow({ liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin, uid, body: { ...body, username: await realUsername({ mainAdmin: admin, feedAdmin: usernameAdmin(), uid, claimed: body.username }) } });
       return res.status(200).json(result);
     } catch (error) {

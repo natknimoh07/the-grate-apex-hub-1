@@ -106,11 +106,14 @@ service cloud.firestore {
           && request.resource.data.get('body', '').size() <= 2000
           && mediaOk(request.resource.data))
         || (postVisible(postId) && (
-            (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount', 'lastActivityAt'])
-            && request.resource.data.replyCount == resource.data.replyCount + 1)
-        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount'])
+            (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount', 'lastActivityAt', 'lastReply'])
+            && request.resource.data.replyCount == resource.data.replyCount + 1
+            // The count moves only with the comment it names, written or removed in the same step (2026-12-24).
+            && !exists(/databases/$(database)/documents/posts/$(postId)/replies/$(request.resource.data.lastReply)) && existsAfter(/databases/$(database)/documents/posts/$(postId)/replies/$(request.resource.data.lastReply)))
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount', 'lastReply'])
             && request.resource.data.replyCount == resource.data.replyCount - 1
-            && request.resource.data.replyCount >= 0)
+            && request.resource.data.replyCount >= 0
+            && exists(/databases/$(database)/documents/posts/$(postId)/replies/$(request.resource.data.lastReply)) && !existsAfter(/databases/$(database)/documents/posts/$(postId)/replies/$(request.resource.data.lastReply)))
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
             && ((request.resource.data.likeCount == resource.data.get('likeCount', 0) + 1
                  && existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))

@@ -720,6 +720,26 @@ export async function togglePostLike(postId: string): Promise<boolean> {
 }
 
 /**
+ * Saves a comment (or its removal) together with the post's comment count. The post also names the
+ * comment (`lastReply`), so the rules of 2026-12-24 can check that the count moves only with a real
+ * one. The rules before those refuse the extra field: then it is sent without it.
+ */
+async function withCommentCount(postId: string, commentId: string, write: (batch: ReturnType<typeof writeBatch>) => Record<string, unknown>) {
+  const send = (named: boolean) => {
+    const batch = writeBatch(feedDb);
+    const count = write(batch);
+    batch.update(doc(feedDb, 'posts', postId), named ? { ...count, lastReply: commentId } : count);
+    return batch.commit();
+  };
+  try {
+    await send(true);
+  } catch (error) {
+    if ((error as { code?: string })?.code !== 'permission-denied') throw error;
+    await send(false);
+  }
+}
+
+/**
  * A comment, or a reply. A reply names the top-level comment it sits under (parentId)
  * and the person it answers (replyTo). Replies to replies sit under the same top-level comment.
  */
@@ -730,12 +750,12 @@ export async function addPostComment(postId: string, body: string, reply?: { par
   const me = await myUsername();
   await feedReady();
   const voiceMedia = voice ? [{ t: 'audio', url: await uploadVoiceNote(voice.blob), d: Math.max(1, Math.round(voice.seconds)) }] : null;
-  const batch = writeBatch(feedDb);
   const link = reply ? { parentId: reply.parentId.slice(0, 60), replyTo: reply.replyTo ? reply.replyTo.slice(0, 30) : null } : {};
   const commentRef = doc(collection(feedDb, 'posts', postId, 'replies'));
-  batch.set(commentRef, { body: text, authorUid: me.uid, authorName: me.username, createdAt: serverTimestamp(), ...link, ...(voiceMedia ? { media: voiceMedia } : {}) });
-  batch.update(doc(feedDb, 'posts', postId), { replyCount: increment(1), lastActivityAt: serverTimestamp() });
-  await batch.commit();
+  await withCommentCount(postId, commentRef.id, (batch) => {
+    batch.set(commentRef, { body: text, authorUid: me.uid, authorName: me.username, createdAt: serverTimestamp(), ...link, ...(voiceMedia ? { media: voiceMedia } : {}) });
+    return { replyCount: increment(1), lastActivityAt: serverTimestamp() };
+  });
   void notifyAboutComment(postId, commentRef.id, me, text || 'Sent a voice comment', reply?.parentId);
 }
 
@@ -760,10 +780,10 @@ async function notifyAboutComment(postId: string, commentId: string, me: { uid: 
 /** Remove a comment (its writer, or the post's author, under the shared rules). */
 export async function deletePostComment(postId: string, commentId: string) {
   await feedReady();
-  const batch = writeBatch(feedDb);
-  batch.delete(doc(feedDb, 'posts', postId, 'replies', commentId));
-  batch.update(doc(feedDb, 'posts', postId), { replyCount: increment(-1) });
-  await batch.commit();
+  await withCommentCount(postId, commentId, (batch) => {
+    batch.delete(doc(feedDb, 'posts', postId, 'replies', commentId));
+    return { replyCount: increment(-1) };
+  });
 }
 
 /**

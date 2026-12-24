@@ -1,0 +1,97 @@
+// Apex Coins that are earned are paid here, by the server (owner, 2026-12-24). Before, the app wrote
+// its own reward and the rules could only check its shape, so a made-up lesson id also paid.
+//
+//   lesson  +10  a lesson that exists, once ever
+//   apex    +10  an Apex Challenge saved on the account, at least a second a question, once each
+//   topic   +5   a topic that exists, with its lessons done
+//   quest   +5   one of the daily quests, today (a day either side), at most five a day
+//
+// Each kind also has a daily limit. Gifts, spending and refunds stay in the app: the rules can
+// check those completely. The entries are the same as before (users/{uid}/coinLog/{kind}_{ref}).
+import { COIN_LESSONS, COIN_TOPICS } from './coin-catalog.mjs';
+
+export const COIN_AMOUNT = { lesson: 10, apex: 10, topic: 5, quest: 5 };
+export const COIN_DAILY_LIMIT = { lesson: 40, apex: 15, topic: 10, quest: 5 };
+const QUESTS = ['daily', 'review', 'weakest', 'label', 'lesson', 'quiz', 'sprint', 'stamp'];
+const DAY_MS = 86_400_000;
+const lessons = new Set(COIN_LESSONS);
+
+const no = (status, error, code) => ({ status, body: { error, code } });
+const dayOf = (now) => new Date(now).toISOString().slice(0, 10);
+const coinsOf = (data) => Math.max(0, Math.floor(Number(data?.coins ?? data?.apexCoins ?? 0) || 0));
+
+/** Why this reward can't be paid, or null. */
+async function problemWith({ kind, ref, mainAdmin, liveAdmin, uid, now }) {
+  if (kind === 'lesson') {
+    if (lessons.has(ref)) return null;
+    // A lesson added in the database and not in the app's own list.
+    if (/^[a-z0-9-]{1,120}$/.test(ref) && (await mainAdmin.db.doc(`lessons/${ref}`).get()).exists) return null;
+    return no(400, 'That lesson does not exist.', 'unknown');
+  }
+  if (kind === 'quest') {
+    const [day, quest, extra] = ref.split('_');
+    const at = Date.parse(`${day}T00:00:00Z`);
+    if (extra !== undefined || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !QUESTS.includes(quest)) return no(400, 'That quest does not exist.', 'unknown');
+    if (!Number.isFinite(at) || at > now + DAY_MS || now >= at + 3 * DAY_MS) return no(400, 'That quest is not from today.', 'unknown');
+    return null;
+  }
+  if (kind === 'apex') {
+    if (!/^[0-9a-fA-F-]{36}$/.test(ref)) return no(400, 'That challenge does not exist.', 'unknown');
+    for (const [admin, root] of [[liveAdmin, 'xpLedgers'], [mainAdmin, 'progress']]) {
+      const attempt = admin ? (await admin.db.doc(`${root}/${uid}/attempts/${ref}`).get()).data() : null;
+      if (!attempt) continue;
+      const real = attempt.attemptType === 'apex_challenge' && Number(attempt.total) >= 1 && Number(attempt.timeSeconds) >= Number(attempt.total);
+      return real ? null : no(400, 'That is not a finished Apex Challenge.', 'unknown');
+    }
+    return no(409, 'That challenge has not been saved yet.', 'not-yet');
+  }
+  const wanted = Object.hasOwn(COIN_TOPICS, ref) ? COIN_TOPICS[ref] : null;
+  if (!wanted) return no(400, 'That topic does not exist.', 'unknown');
+  const done = new Set();
+  const live = liveAdmin ? (await liveAdmin.db.doc(`xpLedgers/${uid}`).get()).data() : null;
+  Object.keys(live?.lessonProgress ?? {}).forEach((id) => done.add(id));
+  if (wanted.filter((id) => !done.has(id)).length > 1) {
+    const { docs } = await mainAdmin.db.collection(`progress/${uid}/completions`).list(1000);
+    docs.forEach((item) => done.add(item.id));
+  }
+  // The lesson that finished the topic may still be on its way to the account.
+  return wanted.filter((id) => !done.has(id)).length <= 1 ? null : no(409, 'Finish the lessons of this topic first.', 'not-yet');
+}
+
+/** Action coin-earn { kind, ref } → { balance } (null when it was paid before). */
+export async function handleCoinAction({ mainAdmin, liveAdmin, uid, body, now = Date.now() }) {
+  const kind = String(body.kind ?? '');
+  const ref = String(body.ref ?? '');
+  if (!Object.hasOwn(COIN_AMOUNT, kind) || !/^[A-Za-z0-9_-]{1,120}$/.test(ref)) return no(400, 'That reward does not exist.', 'unknown');
+  const { db } = mainAdmin;
+  const entry = `${kind}_${ref}`;
+  const logPath = `users/${uid}/coinLog/${entry}`;
+  if ((await db.doc(logPath).get()).exists) return { status: 200, body: { balance: null } };
+  const problem = await problemWith({ kind, ref, mainAdmin, liveAdmin, uid, now });
+  if (problem) return problem;
+
+  const amount = COIN_AMOUNT[kind];
+  const today = dayOf(now);
+  // Quests are counted by the day they belong to, so tomorrow's can't be taken today as well.
+  const counter = kind === 'quest' ? `quest-${ref.slice(0, 10)}` : kind;
+  for (let attempt = 0; ; attempt++) {
+    const [user, daySnap] = await Promise.all([db.doc(`users/${uid}`).get(), db.doc(`coinDays/${uid}`).get()]);
+    if (!user.exists) return no(404, 'Your profile could not be found.', 'unknown');
+    const saved = daySnap.exists ? daySnap.data() : {};
+    // Quest counts are kept for the days a quest can still be claimed; the rest start again daily.
+    const counts = Object.fromEntries(Object.entries(saved.counts ?? {}).filter(([name]) => (name.startsWith('quest-') ? name.slice(6) >= dayOf(now - 3 * DAY_MS) : saved.day === today)));
+    if ((Number(counts[counter]) || 0) >= COIN_DAILY_LIMIT[kind]) return no(429, 'You have earned the most coins of this kind for today. The rest are added another day.', 'daily-limit');
+    const balance = coinsOf(user.data()) + amount;
+    try {
+      await db.commit([
+        { path: logPath, data: { kind, amount, ref, at: new Date(now) }, precondition: { exists: false } },
+        { path: `users/${uid}`, changes: { coins: balance, coinEntry: entry }, precondition: { updateTime: user.updateTime } },
+        { path: `coinDays/${uid}`, data: { day: today, counts: { ...counts, [counter]: (Number(counts[counter]) || 0) + 1 } }, precondition: daySnap.exists ? { updateTime: daySnap.updateTime } : { exists: false } },
+      ]);
+      return { status: 200, body: { balance } };
+    } catch (error) {
+      if (error?.code !== 9 || attempt >= 4) throw error;
+      if ((await db.doc(logPath).get()).exists) return { status: 200, body: { balance: null } }; // another device was paid
+    }
+  }
+}

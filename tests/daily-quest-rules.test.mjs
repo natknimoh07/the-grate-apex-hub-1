@@ -217,9 +217,11 @@ describe('The reminder runs', () => {
     assert.match(handler, /const runReview = only === 'review'/);
   });
 
-  it('coins for a quest are one more kind in the rules and the code', () => {
+  it('coins for a quest are paid by the server, never by the app itself (2026-12-24)', async () => {
     const rules = readFileSync(new URL('../firestore.grate-apex.rules', import.meta.url), 'utf8');
-    assert.match(rules, /e\.kind == 'quest' && e\.amount == 5/);
+    assert.doesNotMatch(rules, /e\.kind == '(quest|lesson|apex|topic)'/);
+    const { COIN_AMOUNT } = await import('../server/coin-bank.mjs');
+    assert.equal(COIN_AMOUNT.quest, 5);
     const coins = readFileSync(new URL('../src/data/apex-coins.ts', import.meta.url), 'utf8');
     assert.match(coins, /awardQuestCoins/);
   });
