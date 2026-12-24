@@ -4,7 +4,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { Icon } from '@/components/ui/icon';
-import { Interactive } from '@/components/ui/interactive';
+import { Interactive, PressableCard } from '@/components/ui/interactive';
 import { SectionHeader } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
@@ -13,9 +13,10 @@ import { lessonVideosFor } from '@/data/video-library';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 
-// The Watch section of a lesson page: one video on a dark card (owner, 2026-12-24: one video per lesson,
-// the rest behind "Show more"). Both open the lesson's videos page (app/learn/lesson-videos.tsx).
-// The dark card is the same in every theme. Shows nothing for a lesson with no video.
+// The Watch section of a lesson page: one video on a small card, its own picture beside
+// the title (owner, 2026-12-24: one per lesson, the rest behind "Show more"; like the Games card, a little
+// bigger). Both open the lesson's videos page (app/learn/lesson-videos.tsx).
+// Shows nothing for a lesson with no video.
 export function LessonVideos({ lessonId }: { lessonId?: string }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
@@ -37,27 +38,28 @@ export function LessonVideos({ lessonId }: { lessonId?: string }) {
           </Interactive>
         ) : null}
       />
-      <Interactive
+      <PressableCard
         onPress={() => router.push(routes.lessonVideos(lessonId, video.id))}
         accessibilityRole="link"
         accessibilityLabel={`Watch ${video.title}, by ${video.channel ?? 'The GrAte Apex Team'}`}
-        style={({ hovered }) => [styles.card, wide && styles.cardWide, hovered && styles.cardHover]}
+        style={styles.card}
       >
         <View style={[styles.thumb, wide && styles.thumbWide]}>
           <Image source={{ uri: thumbnailUrl(video.id) }} loading="lazy" contentFit="cover" style={StyleSheet.absoluteFill} />
+          <View style={styles.play}><Icon name="play" size={14} color={colors.apexText} filled /></View>
         </View>
-        <View style={[styles.body, wide && styles.bodyWide]}>
-          <View style={wide ? styles.wordsWide : styles.words}>
-            {video.channel ? null : <Text style={styles.ours}>Apex Explained</Text>}
-            <Text style={styles.title} numberOfLines={3}>{video.title}</Text>
-            <Text style={styles.by} numberOfLines={2}>{video.channel ?? (parts.length ? `The part for this lesson: ${parts.map((part) => part.label).join(', ')}` : 'The GrAte Apex Team')}</Text>
-          </View>
+        <View style={styles.words}>
+          {video.channel ? null : <Text style={styles.ours}>Apex Explained</Text>}
+          <Text style={styles.title} numberOfLines={3}>{video.title}</Text>
+          <Text style={styles.by} numberOfLines={2}>{video.channel ?? (parts.length ? `The part for this lesson: ${parts.map((part) => part.label).join(', ')}` : 'The GrAte Apex Team')}</Text>
+        </View>
+        {wide ? (
           <View style={styles.watch}>
-            <Icon name="play" size={14} color={colors.apexBackground} filled />
+            <Icon name="play" size={14} color={colors.onPrimary} filled />
             <Text style={styles.watchText}>Watch</Text>
           </View>
-        </View>
-      </Interactive>
+        ) : null}
+      </PressableCard>
     </View>
   );
 }
@@ -68,19 +70,15 @@ function createStyles(colors: ThemeColors) {
     header: { alignItems: 'center', marginTop: 0, marginBottom: 0 },
     more: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 40 },
     moreText: { fontSize: 14, fontWeight: '600', color: colors.primaryText },
-    card: { borderRadius: 16, overflow: 'hidden', backgroundColor: colors.apexSurface, borderWidth: 1, borderColor: colors.apexSurface },
-    cardWide: { flexDirection: 'row' },
-    cardHover: { borderColor: colors.primary },
-    thumb: { width: '100%', aspectRatio: 16 / 9, backgroundColor: colors.apexBackground },
-    thumbWide: { width: '48%', maxWidth: 380 },
-    body: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
-    bodyWide: { flex: 1, minWidth: 0, flexDirection: 'column', alignItems: 'flex-start', padding: 20 },
+    card: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 12 },
+    thumb: { width: 148, aspectRatio: 16 / 9, borderRadius: 10, overflow: 'hidden', backgroundColor: colors.apexBackground, alignItems: 'center', justifyContent: 'center' },
+    thumbWide: { width: 176 },
+    play: { width: 32, height: 32, borderRadius: 16, backgroundColor: colors.apexSurface, alignItems: 'center', justifyContent: 'center' },
     words: { flex: 1, minWidth: 0, gap: 3 },
-    wordsWide: { flex: 1, alignSelf: 'stretch', gap: 4 },
-    ours: { fontSize: 12.5, fontWeight: '600', color: colors.apexGlow },
-    title: { fontSize: 17, lineHeight: 23, fontWeight: '600', color: colors.apexText },
-    by: { fontSize: 13, lineHeight: 18, color: colors.apexMuted },
-    watch: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingHorizontal: 14, borderRadius: 10, backgroundColor: colors.apexText },
-    watchText: { fontSize: 14, fontWeight: '600', color: colors.apexBackground },
+    ours: { fontSize: 12.5, fontWeight: '600', color: colors.accentText },
+    title: { fontSize: 15.5, lineHeight: 21, fontWeight: '600', color: colors.text },
+    by: { fontSize: 12.5, lineHeight: 17, color: colors.textSecondary },
+    watch: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 40, paddingHorizontal: 16, borderRadius: 10, backgroundColor: colors.primary },
+    watchText: { fontSize: 14, fontWeight: '600', color: colors.onPrimary },
   });
 }
