@@ -395,7 +395,7 @@ function Results({ room, uid, busy, error, act, styles }: Shared) {
   // The XP the server worked out, added to my progress once (the same battle never pays twice).
   useEffect(() => {
     let live = true;
-    void awardXp({ sourceType: 'quiz', sourceId: `battle-room:${room.id}`, amount: earned, label: `XP battle · ${room.course.name}` })
+    void awardXp({ sourceType: 'quiz', sourceId: `battle-room:${room.id}`, amount: earned, label: `XP battle · ${room.course.name}`, countsAsActivity: 'first' })
       .then((xp) => {
         if (!live || xp <= 0) return;
         setPendingXpReward({ amount: xp, message: result === 'win' ? `Battle won · ${room.course.name}` : `XP battle · ${room.course.name}` });

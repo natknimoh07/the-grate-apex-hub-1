@@ -26,7 +26,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { useProgress } from '@/data/progress';
 import { getStreakStatus } from '@/data/progression';
 import { routes } from '@/lib/routes';
-import { triggerStreakCelebration } from '@/components/streak-celebration';
+import { triggerStreakCelebration } from '@/data/streak-celebration';
 import { Interactive } from '@/components/ui/interactive';
 
 // ── Flame illustration ────────────────────────────────────────────────────────

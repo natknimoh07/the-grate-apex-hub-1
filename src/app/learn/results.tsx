@@ -1,6 +1,8 @@
 import { calibration, confidenceSummary } from '@/data/learning/confidence';
 import { ShareQuizButton } from '@/components/learning/share-outside';
 import { bestSprint } from '@/data/learning/daily-practice';
+import { sprintRecordNews } from '@/data/learning/sprint-rules';
+import { useSprintRecord } from '@/data/sprint-record';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -16,13 +18,14 @@ import { Breadcrumbs, StatTile, BackLink } from '@/components/learning/nav-bits'
 import { Button } from '@/components/ui/button';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { AnimatedNumber } from '@/components/ui/animated-number';
+import { Icon } from '@/components/ui/icon';
 import { Pill } from '@/components/ui/pill';
 import { ProgressRing } from '@/components/ui/progress-ring';
 import { Columns, Screen, SectionHeader } from '@/components/ui/screen';
 import { ErrorScreen, InlineNotice, LoadingState } from '@/components/ui/state-views';
 import { takePendingXpReward, type XpReward, XpToast } from '@/components/xp-toast';
 import { Confetti } from '@/components/confetti';
-import { Type, type ThemeColors } from '@/constants/theme';
+import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import {
   conceptKey,
   conceptKeyByName,
@@ -209,10 +212,12 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
   );
   const calibrated = calibration(sureness);
   const quizzes = useQuizHistory();
+  const sprintRecord = useSprintRecord();
   const sprintBest = useMemo(
-    () => bestSprint(quizzes.filter((quiz) => quiz.customQuiz?.exam?.kind === 'sprint').map((quiz) => quiz.score)),
-    [quizzes]
+    () => bestSprint([...quizzes.filter((quiz) => quiz.customQuiz?.exam?.kind === 'sprint').map((quiz) => quiz.score), ...(sprintRecord ? [sprintRecord.best] : [])]),
+    [quizzes, sprintRecord]
   );
+  const recordNews = sprintRecordNews(sprintRecord, attempt.id);
   const accuracy = attempt.answered > 0 ? Math.round((attempt.score / attempt.answered) * 100) : 0;
   const validTime = attempt.timeSeconds >= 0 && attempt.timeSeconds <= MAX_TRUSTED_SECONDS;
 
@@ -306,6 +311,15 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
 
   const main = (
     <View style={styles.column}>
+      {recordNews ? (
+        <View style={styles.record} accessibilityRole="summary" accessibilityLiveRegion="polite">
+          <View style={styles.recordBadge}><Icon name="star" size={24} color={colors.onPrimary} filled /></View>
+          <View style={styles.recordWords}>
+            <Text style={styles.recordTitle}>{recordNews.title}</Text>
+            <Text style={styles.recordText}>{recordNews.text}</Text>
+          </View>
+        </View>
+      ) : null}
       <Card style={styles.hero} tone="elevated">
         <ProgressRing
           value={attempt.percentage / 100}
@@ -642,6 +656,11 @@ function createStyles(colors: ThemeColors) {
     percentage: { ...Type.numeral, fontSize: 32, lineHeight: 36, color: colors.text },
     heroLabel: { ...Type.overline, fontSize: 10, color: colors.textTertiary },
     heroInfo: { flex: 1, minWidth: 200, gap: 4 },
+    record: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: Radius.md, borderWidth: 1, borderColor: colors.successBorder, backgroundColor: colors.successSubtle },
+    recordBadge: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.success },
+    recordWords: { flex: 1, minWidth: 0, gap: 2 },
+    recordTitle: { ...Type.title3, color: colors.successText },
+    recordText: { fontSize: 14.5, lineHeight: 21, color: colors.text },
     heroMessage: { ...Type.title2, color: colors.text },
     heroText: { fontSize: 14, color: colors.textSecondary },
     heroPill: { marginTop: 4 },

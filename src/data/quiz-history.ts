@@ -1,4 +1,4 @@
-import type { ExamSettings } from '@/data/exam-practice-rules';
+import { examQuery, type ExamSettings, parseExam } from '@/data/exam-practice-rules';
 import { useSyncExternalStore } from 'react';
 
 import type { Answer, Question } from '@/data/questions';
@@ -124,6 +124,10 @@ function normalize(item: Record<string, unknown>): QuizAttempt | null {
     wrongQuestionIds: Array.isArray(partial.wrongQuestionIds) ? partial.wrongQuestionIds : [],
     questionIds: Array.isArray(partial.questionIds) ? partial.questionIds : [],
     answers: partial.answers && typeof partial.answers === 'object' ? partial.answers : undefined,
+    // Kept too (2026-12-24): opening the app again used to drop these, so a practice lost its questions and links.
+    ...(partial.confidence && typeof partial.confidence === 'object' ? { confidence: partial.confidence } : {}),
+    ...(Array.isArray(partial.questions) ? { questions: partial.questions } : {}),
+    ...(partial.coursePractice && typeof partial.coursePractice === 'object' ? { coursePractice: partial.coursePractice } : {}),
     feedbackMode: partial.feedbackMode,
     customQuiz,
     practice: Boolean(partial.practice),
@@ -137,7 +141,10 @@ function normalizeCustomQuiz(value: unknown): CustomQuizSettings | undefined {
   const settings = value as Partial<CustomQuizSettings>;
   const lessonIds = Array.isArray(settings.lessonIds) ? settings.lessonIds.filter((id): id is string => typeof id === 'string') : [];
   const pastTopicIds = Array.isArray(settings.pastTopicIds) ? settings.pastTopicIds.filter((id): id is string => typeof id === 'string') : [];
-  if ((!lessonIds.length && !pastTopicIds.length) || !Number.isInteger(settings.size) || !settings.size || settings.size < 1 || settings.size > 50) return undefined;
+  // A sprint, mock exam, spotter or drill has no lessons of its own: `exam` says what it was.
+  const exam = normalizeExam(settings.exam);
+  if (!Number.isInteger(settings.size) || !settings.size || settings.size < 1) return undefined;
+  if (!exam && ((!lessonIds.length && !pastTopicIds.length) || settings.size > 50)) return undefined;
   if (settings.feedback !== 'instant' && settings.feedback !== 'submit') return undefined;
   const secondsPerQuestion = settings.secondsPerQuestion;
   return {
@@ -149,7 +156,18 @@ function normalizeCustomQuiz(value: unknown): CustomQuizSettings | undefined {
       Number.isInteger(secondsPerQuestion) && secondsPerQuestion && secondsPerQuestion >= 5 && secondsPerQuestion <= 120
         ? secondsPerQuestion
         : undefined,
+    ...(exam ? { exam } : {}),
   };
+}
+
+function normalizeExam(value: unknown): ExamSettings | null {
+  if (!value || typeof value !== 'object') return null;
+  try {
+    const query = examQuery(value as ExamSettings);
+    return query ? parseExam((name) => (query[name] === undefined ? undefined : String(query[name]))) : null;
+  } catch {
+    return null;
+  }
 }
 
 async function loadHistory() {

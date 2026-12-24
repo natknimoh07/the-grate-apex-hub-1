@@ -1,11 +1,12 @@
 import { type Href, router } from 'expo-router';
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 
+import { CourseCoverImage } from '@/components/learning/course-cover';
 import { Icon } from '@/components/ui/icon';
 import { PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { Text } from '@/components/ui/text';
-import { Type, type ThemeColors } from '@/constants/theme';
+import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { STUDY_GAMES } from '@/data/games';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { useGameWarmUp } from '@/lib/game-warmup';
@@ -29,13 +30,9 @@ export function GamesEntry({ style }: { style?: StyleProp<ViewStyle> }) {
       accessibilityHint="Opens the Games page"
       style={[styles.entry, style]}
     >
-      {/* Each game's own colour, stacked: a quick read of "there are several games here". */}
-      <View style={styles.stack}>
-        {STUDY_GAMES.slice(0, 3).map((game, index) => (
-          <View key={game.id} style={[styles.chip, { backgroundColor: game.loadingColor, borderColor: colors.surface, marginLeft: index === 0 ? 0 : -14, zIndex: 3 - index }]}>
-            <Text style={[styles.chipText, { color: game.accent }]}>{game.title.charAt(0)}</Text>
-          </View>
-        ))}
+      {/* Small versions of the games' own covers (owner, 2026-12-24). */}
+      <View style={styles.covers}>
+        {STUDY_GAMES.slice(0, 3).map((game) => <CourseCoverImage key={game.id} cover={game.cover} style={styles.cover} />)}
       </View>
       <View style={styles.flex}>
         <View style={styles.titleRow}>
@@ -55,9 +52,8 @@ export function GamesEntry({ style }: { style?: StyleProp<ViewStyle> }) {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     entry: { flexDirection: 'row', alignItems: 'center', gap: 14, flexWrap: 'wrap' },
-    stack: { flexDirection: 'row', alignItems: 'center' },
-    chip: { width: 42, height: 42, borderRadius: 13, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-    chipText: { ...Type.headline, fontWeight: '800' },
+    covers: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+    cover: { width: 54, height: 72, borderRadius: Radius.sm },
     flex: { flex: 1, minWidth: 180, gap: 3 },
     titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
     title: { ...Type.title3, color: colors.text },
