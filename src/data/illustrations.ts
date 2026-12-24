@@ -18,6 +18,7 @@ import { CADAVER_ILLUSTRATIONS, CADAVER_NOTES } from '@/data/cadaver-photos';
 import { ILLUSTRATION_NOTES } from '@/data/illustration-notes';
 import { SLIDE_PICTURES } from '@/data/slide-pictures';
 import { ANATOMY_OWN_DRAWINGS } from '@/data/anatomy-own-drawings';
+import { EMBRYOLOGY_OWN_DRAWINGS } from '@/data/embryology-own-drawings';
 import { grossAtlasImages } from '@/data/figures/gross-atlas-manifest';
 import { GROSS_ATLAS_PLAN } from '@/data/figures/gross-atlas-plan';
 
@@ -502,6 +503,7 @@ export function illustrationsFor(lessonId: string, sectionTitle: string, section
     ...(ANATOMY_OPENSTAX[lessonId]?.[sectionTitle] ?? []),
     ...(CADAVER_ILLUSTRATIONS[lessonId]?.[sectionTitle] ?? []),
     ...(ANATOMY_OWN_DRAWINGS[lessonId]?.[sectionTitle] ?? []),
+    ...(EMBRYOLOGY_OWN_DRAWINGS[lessonId]?.[sectionTitle] ?? []),
     ...(SLIDE_PICTURES[lessonId]?.[sectionTitle] ?? []),
   ];
   if (sectionNumber) {

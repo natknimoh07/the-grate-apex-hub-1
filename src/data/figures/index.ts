@@ -9,6 +9,7 @@
 // below, then set `figure` on a reading section and/or questions.
 import { figures as bloodCoagulation } from '@/data/figures/blood-coagulation-and-fibrinolysis';
 import { PIN_NOTES } from '@/data/figures/pin-notes';
+import { WRITTEN_PIN_NOTES } from '@/data/figures/pin-notes-written';
 import { figures as cardiovascular } from '@/data/figures/cardiovascular-physiology';
 import { figures as cholesterol } from '@/data/figures/cholesterol-and-bile-biosynthesis';
 import { figures as collagen } from '@/data/figures/collagen-synthesis';
@@ -78,10 +79,12 @@ const lectureFigures: LessonFigure[] = [
  * scripts/figure-pin-notes.mjs from the lesson's own lecture text; a spot's own note always wins).
  */
 export function withPinNotes(figure: LessonFigure): LessonFigure {
-  if (figure.spots.every((spot) => spot.note || !PIN_NOTES[`${figure.id}#${spot.id}`])) return figure;
+  // a lecture or lesson sentence first (pin-notes.ts), else the note written from standard anatomy
+  const noteFor = (spot: FigureSpot) => PIN_NOTES[`${figure.id}#${spot.id}`] ?? WRITTEN_PIN_NOTES[spot.label.toLowerCase().replace(/\s+/g, ' ').trim()];
+  if (figure.spots.every((spot) => spot.note || !noteFor(spot))) return figure;
   return {
     ...figure,
-    spots: figure.spots.map((spot) => (spot.note || !PIN_NOTES[`${figure.id}#${spot.id}`] ? spot : { ...spot, note: PIN_NOTES[`${figure.id}#${spot.id}`] })),
+    spots: figure.spots.map((spot) => (spot.note || !noteFor(spot) ? spot : { ...spot, note: noteFor(spot) })),
   };
 }
 

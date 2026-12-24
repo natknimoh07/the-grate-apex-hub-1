@@ -5,6 +5,7 @@ import { FigureExplorer } from '@/components/learning/figure-view';
 import { WithIllustrations } from '@/components/learning/illustration';
 import { LessonReferences } from '@/components/learning/lesson-references';
 import { MarkedText } from '@/components/learning/marked-text';
+import { PicturePages } from '@/components/learning/picture-pages';
 import { RelatedLessons } from '@/components/learning/related-lessons';
 import { PathwaySteps } from '@/components/pathway-steps';
 import { Icon, type IconName } from '@/components/ui/icon';
@@ -48,6 +49,8 @@ export function ReadingLayer({ lesson }: { lesson: Lesson }) {
 
   return (
     <View style={styles.reading}>
+      <PicturePages lesson={lesson} />
+
       {lesson.chunks.map((chunk, index) => (
         <ReadingSection key={`${chunk.title}-${index}`} lessonId={lesson.id} chunk={chunk} index={index} total={lesson.chunks.length} />
       ))}

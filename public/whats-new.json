@@ -11,6 +11,16 @@
       ]
     },
     {
+      "id": "2026-12-24-anatomy-picture-pages",
+      "date": "2026-12-24",
+      "title": "Anatomy pictures, one page at a time",
+      "points": [
+        "Go through a lesson's pictures page by page, each with what to notice.",
+        "Every embryology section now has a drawing.",
+        "Every part on a diagram now has a short note."
+      ]
+    },
+    {
       "id": "2026-12-24-quests-auto-tick",
       "date": "2026-12-24",
       "title": "Daily quests now tick by themselves",
