@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-24-safer-app",
+      "date": "2026-12-24",
+      "title": "A safer GrAte Apex",
+      "points": [
+        "Update now to keep sending Apex Coins to friends: older versions will stop being able to.",
+        "Notifications, likes and league names are better protected against fakes."
+      ]
+    },
+    {
       "id": "2026-12-24-shaded-parts",
       "date": "2026-12-24",
       "title": "The part you are asked about is shaded",
