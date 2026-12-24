@@ -22,6 +22,16 @@
       ]
     },
     {
+      "id": "2026-12-24-fuller-learn-cards",
+      "date": "2026-12-24",
+      "title": "Fuller Learn by answering, clearer quiz buttons",
+      "points": [
+        "Explanations, slide warnings and textbook notes now show on the cards.",
+        "More questions on the key points of each section.",
+        "On phones, Finish is further from Check answer."
+      ]
+    },
+    {
       "id": "2026-12-24-reminders",
       "date": "2026-12-24",
       "title": "Study reminders now arrive",

@@ -324,7 +324,9 @@ export type InteractiveStep =
       figures?: string[]; // lecture pictures shown on the card (LessonFigure ids)
       // Cards built from a reading section (data/learning/guided-parts.ts) also carry:
       table?: LessonTable;
-      explain?: string[]; // the full textbook explanation, a tap away
+      explain?: string[]; // the teaching explanation, shown above the lecture's facts
+      notes?: LessonNote[]; // "Check this slide" and other notes on these facts
+      textbookNote?: string; // what the textbook adds, summarised
       images?: Illustration[]; // the section's reading pictures
       asked?: string[]; // "Asked in past papers"
       confusions?: LessonConfusion[];
