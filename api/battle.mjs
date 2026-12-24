@@ -22,7 +22,8 @@ import { handleScheduledMock } from './_scheduled-mock.mjs';
 import { battleMover, moveMemory, MOVE_PENDING, withoutMovePending } from '../server/battle-move.mjs';
 import { presenceServiceAccount } from './_presence-project.mjs';
 import { CHAT_ACTIONS, handleChatAction } from './_chat-home.mjs';
-import { FEED_ACTIONS, handleFeedAction } from './_feed-home.mjs';
+import { FEED_ACTIONS, feedHomeAccount, handleFeedAction } from './_feed-home.mjs';
+import { realUsername } from './_real-username.mjs';
 import { ALERTS_ACTIONS, alertsHomeAccount, alertsHomeIsEight, handleAlertsAction } from './_alerts-home.mjs';
 import { ADMIN_ACTIONS, handleAdminAction } from './_admin-tools.mjs';
 import { handleStatsAction, STATS_ACTIONS } from './_question-stats.mjs';
@@ -38,10 +39,15 @@ function withoutMirrorAt(value) {
   return clean;
 }
 
-function origin(req) {
-  const host = req.headers['x-forwarded-host'] || req.headers.host;
-  const proto = req.headers['x-forwarded-proto'] || (String(host).startsWith('localhost') ? 'http' : 'https');
-  return host ? `${proto}://${host}` : 'https://grateapex.vercel.app';
+// Where the question bank is fetched from: only this app's own addresses (from Vercel), never
+// whatever host a request claims to be for (security audit, 2026-12-24).
+const LIVE_HOST = 'grateapex.vercel.app';
+const usernameAdmin = () => (feedHomeAccount() ? restAdmin(feedHomeAccount()) : null);
+export function origin(req) {
+  const host = String(req.headers['x-forwarded-host'] || req.headers.host || '');
+  if (/^localhost(:\d+)?$/.test(host) && !process.env.VERCEL) return `http://${host}`;
+  const ours = [LIVE_HOST, process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL];
+  return `https://${host && ours.includes(host) ? host : LIVE_HOST}`;
 }
 
 async function loadBank(base, course) {
@@ -170,7 +176,7 @@ export default async function handler(req, res) {
   // Vercel Hobby's serverless-function limit. Its own handler still verifies the
   // signed-in caller, owner access and scoring independently.
   if (body.action === 'live-quiz') {
-    return handleLiveQuiz({ req, res, admin, liveQuizAdmin, liveQuizBackupAdmin, body });
+    return handleLiveQuiz({ req, res, admin, liveQuizAdmin, liveQuizBackupAdmin, body, tooMany });
   }
 
   let uid;
@@ -297,7 +303,7 @@ export default async function handler(req, res) {
 
   if (body.action === 'save-app-league-row') {
     try {
-      const result = await saveAppLeagueRow({ liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin, uid, body });
+      const result = await saveAppLeagueRow({ liveAdmin: liveQuizAdmin, backupAdmin: appDataBackupAdmin, uid, body: { ...body, username: await realUsername({ mainAdmin: admin, feedAdmin: usernameAdmin(), uid, claimed: body.username }) } });
       return res.status(200).json(result);
     } catch (error) {
       const status = Number(error?.status) || 503;

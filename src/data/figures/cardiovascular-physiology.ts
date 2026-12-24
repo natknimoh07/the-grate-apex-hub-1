@@ -131,7 +131,7 @@ export const fetalCirculation: LessonFigure = {
   sourceRefs: c4([43]),
   spots: [
     { id: 'placenta', label: 'Placenta', x: 0.229, y: 0.364, boxes: [[0.179, 0.136, 0.114, 0.047]] },
-    { id: 'umbilical-cord', label: 'Umbilical cord', x: 0.4, y: 0.584, boxes: [[0.279, 0.714, 0.171, 0.047]] },
+    { id: 'umbilical-cord', label: 'Umbilical cord', x: 0.37, y: 0.52, boxes: [[0.279, 0.714, 0.171, 0.047]] },
     { id: 'umbilical-vein', label: 'Umbilical vein', x: 0.65, y: 0.675, boxes: [[0.457, 0.779, 0.171, 0.047]] },
     { id: 'umbilical-arteries', label: 'Umbilical arteries', x: 0.771, y: 0.844, boxes: [[0.457, 0.864, 0.207, 0.047]] },
     { id: 'ductus-venosus', label: 'Ductus venosus', x: 0.743, y: 0.481, boxes: [[0.429, 0.442, 0.186, 0.047]] },

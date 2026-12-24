@@ -11,6 +11,25 @@
       ]
     },
     {
+      "id": "2026-12-24-safer-app",
+      "date": "2026-12-24",
+      "title": "A safer GrAte Apex",
+      "points": [
+        "Update now to keep sending Apex Coins to friends: older versions will stop being able to.",
+        "Notifications, likes and league names are better protected against fakes."
+      ]
+    },
+    {
+      "id": "2026-12-24-shaded-parts",
+      "date": "2026-12-24",
+      "title": "The part you are asked about is shaded",
+      "points": [
+        "Diagram questions now shade the whole organ, muscle or bone in green on 130 diagrams.",
+        "Thin nerves and vessels keep the arrow or the red label box.",
+        "Pins that sat beside their part, such as some lung segments, are now on it."
+      ]
+    },
+    {
       "id": "2026-12-24-battle-fixes",
       "date": "2026-12-24",
       "title": "Smoother battles and live rooms",

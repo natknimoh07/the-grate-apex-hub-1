@@ -30,6 +30,7 @@ const TOPIC_FILE_DIRS = [
   'key-words',
   'anatomy-drills',
   'figures/pictures',
+  'figures/shapes',
   'figures',
 ];
 

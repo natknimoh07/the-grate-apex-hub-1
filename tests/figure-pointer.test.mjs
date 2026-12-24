@@ -37,11 +37,14 @@ test('a pin that is only beside its printed label is never shown as an arrow on 
 });
 
 test('every shaded part belongs to a diagram, stays inside it, and covers its pin where the pin is on the part', async () => {
-  const { FIGURE_SHAPES } = await import('../src/data/figures/shapes.ts');
-  for (const [id, shapes] of Object.entries(FIGURE_SHAPES)) {
+  const { SHAPES_BY_TOPIC, figureShape } = await import('../src/data/figures/shapes.ts');
+  const traced = Object.entries(SHAPES_BY_TOPIC).flatMap(([topic, figures]) => Object.entries(figures).map(([name, parts]) => [`${topic}:${name}`, parts]));
+  assert.ok(traced.length >= 130);
+  for (const [id, shapes] of traced) {
     const figure = allFigures.find((item) => item.id === id);
     assert.ok(figure, id);
-    for (const [spotId, points] of Object.entries(shapes)) {
+    for (const spotId of Object.keys(shapes)) {
+      const points = figureShape(id, spotId);
       const spot = figure.spots.find((item) => item.id === spotId);
       assert.ok(spot, `${id} ${spotId}`);
       assert.ok(points.length > 3 && points.every(([x, y]) => x >= 0 && x <= 100 && y >= 0 && y <= 100), `${id} ${spotId}`);

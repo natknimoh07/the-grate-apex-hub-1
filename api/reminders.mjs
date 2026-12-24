@@ -11,7 +11,7 @@
 //   ?force=1               send the slots of this hour again, even if they were sent
 //
 // THE DAY'S SLOTS (owner, 2026-12-22): reminders go out through the day in each learner's own time, at most four
-// a day, each about one thing: 08:00 Daily 10, 13:00 spaced review, 17:00 weakest 20, 20:00 streak at risk or
+// a day, each about one thing: 08:30 Daily 10, 13:00 spaced review, 17:00 weakest 20, 20:00 streak at risk or
 // stamp a friend. A slot is skipped when its habit is already done (the app writes the ticks to
 // progress/{uid}.synced.quests), when the learner switched it off, or when nothing is waiting. The rules are in
 // _push-logic.mjs (slotMessage). Reads: the run first reads one small document (systemStatus/pushSlots: the time
@@ -36,7 +36,7 @@
 import webpush from 'web-push';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
-import { inQuietHours, inReminderHours, isSundayLocal, leagueNudge, leagueWeek, localDay, localWeekStart, mergeDevices, dueSlot, openSlotKeys, pushAddress, REVIEW_MIN_DUE, recentSlotKeys, reviewDueCount, SLOT_AWAY_DAYS, slotAllowedByLimit, slotKey, slotMessage, streakAtRisk, weeklySummary } from './_push-logic.mjs';
+import { slotClock, inQuietHours, inReminderHours, isSundayLocal, leagueNudge, leagueWeek, localDay, localWeekStart, mergeDevices, dueSlot, openSlotKeys, pushAddress, REVIEW_MIN_DUE, recentSlotKeys, reviewDueCount, SLOT_AWAY_DAYS, slotAllowedByLimit, slotKey, slotMessage, streakAtRisk, weeklySummary } from './_push-logic.mjs';
 
 // The live site: notification pictures must be full addresses.
 const SITE = 'https://grateapex.vercel.app';
@@ -407,7 +407,7 @@ async function slotsJob(token, now, { via, force, dry, noSend }) {
     if (Number.isInteger(devices[0].hour)) seenHours.add(devices[0].hour);
     if (noSend) continue;
     const { key: today, hour } = localDay(now, tz);
-    const due = dueSlot(hour, typeof devices[0].hour === 'number' ? devices[0].hour : undefined);
+    const due = dueSlot(slotClock(now, tz).hour, typeof devices[0].hour === 'number' ? devices[0].hour : undefined);
     if (!due) continue;
     const key = slotKey(today, tz, due.start);
     if (sent.has(key)) continue;
