@@ -104,7 +104,7 @@ describe('Study game wiring (Med Term Scramble, Golden Hour, Pathway Lab)', () =
   });
   it('every game page is hidden from the navigation tabs', () => {
     for (const file of ['src/components/app-tabs.web.tsx', 'src/components/app-tabs.tsx']) {
-      for (const id of GAME_IDS) {
+      for (const id of [...GAME_IDS, 'run-the-cell']) {
         assert.ok(read(file).includes(`name="games/${id}" options={{ href: null }}`), `${file}: games/${id}`);
       }
     }

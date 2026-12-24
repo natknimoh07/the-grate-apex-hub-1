@@ -124,7 +124,7 @@ export default function GamesScreen() {
       <Card tone="muted" style={styles.note}>
         <Icon name="info" size={18} color={colors.textSecondary} />
         <Text style={styles.noteText}>
-          Each game saves its own progress in this browser. Once you have opened a game it also plays without a connection.
+          Run the Cell keeps your stars on your account, on every device. The other games save their progress in this browser. Once you have opened a game it also plays without a connection.
         </Text>
       </Card>
     </Screen>

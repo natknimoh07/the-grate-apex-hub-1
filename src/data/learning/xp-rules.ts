@@ -30,6 +30,8 @@ export const XP_RULES = {
   questionOfTheDay: { correct: 15, answered: 5 },
   // 3D atlas quiz ("name the highlighted structure"). Practice, so no penalty.
   atlasQuiz: { completion: 10, bonusAt90: 10, bonusAt75: 5 },
+  // Run the Cell (Games): each level of a map pays once, the first time it is finished.
+  runTheCell: { level: 10, day: 20 },
   labelDiagram: { completion: 10, bonusAt90: 20, bonusAt75: 10 },
   // AI Questions in a lesson (owner, 2026-11-04): finishing a set of 5, 10, 15 or 20 pays that
   // many XP. The AI writes new sets endlessly, so a lesson pays for at most 3 sets a day.

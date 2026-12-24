@@ -29,7 +29,8 @@ export function GamePlayer({ game }: { game: StudyGame }) {
   const query = new URLSearchParams({ theme: scheme === 'dark' ? 'dark' : 'light', ...(name ? { name } : {}) }).toString();
   // The live site serves play.html as /play (clean URLs), so ask for /play there
   // and skip the redirect; `npm run web` only knows the real file name.
-  const page = isLocalPreview() ? game.buildPath : game.buildPath.replace(/\.html$/, '');
+  const build = game.buildPath ?? '';
+  const page = isLocalPreview() ? build : build.replace(/\.html$/, '');
   const src = `${page}?${query}`;
   // Settings → Appearance → page zoom scales the whole page; the game is drawn
   // at its own sharpness, so it is set back to 100% (otherwise it is resampled and blurry).

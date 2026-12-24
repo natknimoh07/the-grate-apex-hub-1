@@ -11,8 +11,8 @@ export type StudyGame = {
   description: string;
   /** In-app page that plays the game. */
   href: string;
-  /** Path of the web build's page (inside public/). */
-  buildPath: string;
+  /** Godot games only: path of the web build's page (inside public/). A game without one is a page of the app. */
+  buildPath?: string;
   tags: readonly string[];
   /** The game page's own background (shown while it loads), so the frame never flashes another colour. */
   loadingColor: string;
@@ -65,22 +65,39 @@ export const STUDY_GAMES: readonly StudyGame[] = [
     steps: ['Learn the skill', 'Drill it against the clock', 'Prove it at the bedside on a night shift'],
   },
   {
-    id: 'pathway-lab',
-    title: 'Pathway Lab',
-    tagline: 'Put the pathways back together, one enzyme at a time.',
+    id: 'run-the-cell',
+    title: 'Run the Cell',
+    tagline: 'Build a pathway, run it, then find what broke.',
     description:
-      '70 pathways from biochemistry, physiology, anatomy and immunology. Learn a pathway step by step, then drag the missing enzymes and molecules into place or put the shuffled steps back in order. Combos, stars, a daily pathway and practice on the steps you miss.',
-    href: '/games/pathway-lab',
-    buildPath: '/game-builds/pathway-lab/play.html',
-    tags: ['70 pathways', '634 steps', 'Learn mode', 'Single player'],
+      'The new Pathway Lab. Put every enzyme in its place on a map that really turns, count the ATP, open and close the valves for a meal or a fast, then find the broken step from the patient. Steps you miss come back on later days.',
+    href: '/games/run-the-cell',
+    tags: ['15 full pathways', '56 more maps', 'Earns XP', 'Single player'],
     loadingColor: '#0d1215',
     genre: 'Puzzle',
     cover: { src: '/images/games/pathway-lab-v1.jpg', width: 736, height: 735, alt: 'Handwritten notes on pyruvate oxidation, oxidative phosphorylation and carbohydrate metabolism' },
     accent: '#5FCB7E',
-    bestFor: 'You are learning a pathway and want to know every enzyme and step.',
-    steps: ['Learn a pathway step by step', 'Drag the missing enzymes and molecules into place', 'Earn stars and replay the steps you miss'],
+    bestFor: 'You are learning a pathway and want to understand it, not only name it.',
+    steps: ['Build the pathway, card by card', 'Run it: energy, meals and fasting', 'Fix it: find the broken step from the patient'],
   },
 ];
+
+/** The first Pathway Lab (Godot). It stays playable from Run the Cell until the owner retires it. */
+export const OLD_PATHWAY_LAB: StudyGame = {
+  id: 'pathway-lab',
+  title: 'Pathway Lab',
+  tagline: 'Put the pathways back together, one enzyme at a time.',
+  description:
+    '70 pathways from biochemistry, physiology, anatomy and immunology. Learn a pathway step by step, then drag the missing enzymes and molecules into place or put the shuffled steps back in order. Combos, stars, a daily pathway and practice on the steps you miss.',
+  href: '/games/pathway-lab',
+  buildPath: '/game-builds/pathway-lab/play.html',
+  tags: ['70 pathways', '634 steps', 'Learn mode', 'Single player'],
+  loadingColor: '#0d1215',
+  genre: 'Puzzle',
+  cover: { src: '/images/games/pathway-lab-v1.jpg', width: 736, height: 735, alt: 'Handwritten notes on pyruvate oxidation, oxidative phosphorylation and carbohydrate metabolism' },
+  accent: '#5FCB7E',
+  bestFor: 'You are learning a pathway and want to know every enzyme and step.',
+  steps: ['Learn a pathway step by step', 'Drag the missing enzymes and molecules into place', 'Earn stars and replay the steps you miss'],
+};
 
 /** The live site, used when the native app opens a web game in the browser. */
 export { LIVE_SITE } from '@/lib/live-site';
