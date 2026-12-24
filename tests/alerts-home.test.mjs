@@ -60,7 +60,7 @@ function fakeProject(seed = {}) {
   const collectionOf = (path) => ({
     id: path.split('/').pop(),
     path,
-    where: (field, op, value) => queryOf(path, (data) => data[field] === value),
+    where: (field, op, value) => queryOf(path, (data) => (op === '>' ? millis(data[field]) > millis(value) : data[field] === value)),
     orderBy: (field, dir) => queryOf(path, () => true).orderBy(field, dir),
     list: async (max = 1000) => ({ docs: childrenOf(path).slice(0, max).map(asDoc), nextPageToken: null }),
   });
@@ -139,13 +139,16 @@ test('the admin mark follows the main project at every sign-in', async () => {
 test('the move copies every report and counter once, and my newest bell notes each time', async () => {
   const main = fakeProject(mainSeed());
   const home = fakeProject();
-  assert.deepEqual(await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann' }), { done: true });
+  let clock = Date.parse('2026-12-24T09:00:00Z');
+  const now = () => clock;
+  assert.deepEqual(await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now }), { done: true });
   for (const path of ['questionFlags/q1', 'questionReports/q1_ben', 'users/ann/notifications/n1', 'users/ann/notifications/n2', 'alertMoves/global']) assert.ok(home.docs.has(path), `${path} is copied`);
   assert.deepEqual(home.docs.get('questionFlags/q1').fields, main.docs.get('questionFlags/q1').fields, 'copied exactly');
   // A note left by an older app version arrives at the next start; one already read here stays read.
   home.docs.get('users/ann/notifications/n1').data.read = true;
   main.docs.set('users/ann/notifications/n3', { data: { type: 'comment', from: 'ben', read: false, createdAt: 3000 }, fields: { __raw: { type: 'comment', from: 'ben', read: false, createdAt: 3000 } } });
-  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann' });
+  clock += 31 * 60_000;
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
   assert.ok(home.docs.has('users/ann/notifications/n3'));
   assert.equal(home.docs.get('users/ann/notifications/n1').data.read, true);
   // Nobody else's bell is copied.
@@ -262,13 +265,46 @@ test('the grate-apex-8 rules keep notes server-made, admins server-copied and ne
 test('the bell copy writes only the notes that are not there yet', async () => {
   const main = fakeProject(mainSeed());
   const home = fakeProject();
-  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann' });
+  let clock = Date.parse('2026-12-24T09:00:00Z');
+  const now = () => clock;
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
   let created = 0;
   const original = home.db.createMissing;
   home.db.createMissing = async (items) => { created += items.length; return original(items); };
-  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann' });
+  clock += 31 * 60_000;
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
   assert.equal(created, 0, 'a second start writes nothing');
   main.docs.set('users/ann/notifications/n9', { data: { type: 'like', from: 'ben', read: false, createdAt: 9000 }, fields: { __raw: { type: 'like', from: 'ben', read: false, createdAt: 9000 } } });
-  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann' });
+  clock += 31 * 60_000;
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
   assert.equal(created, 1, 'only the new note is written');
+});
+
+test('the bell copy reads the main project at most every half hour, and then only newer notes (2026-12-23)', async () => {
+  const main = fakeProject(mainSeed());
+  const home = fakeProject();
+  let clock = Date.parse('2026-12-24T09:00:00Z');
+  const now = () => clock;
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
+  let asked = 0;
+  const realCollection = main.db.collection;
+  main.db.collection = (path) => {
+    const collection = realCollection(path);
+    if (!path.endsWith('/notifications')) return collection;
+    return {
+      ...collection,
+      where: (...args) => { asked += 1; return collection.where(...args); },
+      orderBy: (...args) => { asked += 1; return collection.orderBy(...args); },
+    };
+  };
+  clock += 5 * 60_000;
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
+  assert.equal(asked, 0, 'starts within half an hour do not read the main project');
+  main.docs.set('users/ann/notifications/n4', { data: { type: 'like', from: 'ben', read: false, createdAt: 4000 }, fields: { __raw: { type: 'like', from: 'ben', read: false, createdAt: 4000 } } });
+  clock += 30 * 60_000;
+  await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
+  assert.equal(asked, 1, 'one look after half an hour');
+  assert.ok(home.docs.has('users/ann/notifications/n4'), 'the newer note arrives');
+  assert.ok(home.docs.get('alertMoves/ann').data.newest instanceof Date);
 });
