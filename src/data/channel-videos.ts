@@ -7,6 +7,8 @@
 // channel, that embedding is allowed and that it fits the lesson, add it to
 // CHANNEL_VIDEOS, then list its id under the lesson in CHANNEL_LESSON_VIDEOS.
 
+import { lessonVideoFor } from '@/data/apex-explained';
+
 export type ChannelVideo = {
   /** The 11-character YouTube id (the part after "watch?v="). */
   id: string;
@@ -964,3 +966,6 @@ export function channelVideosFor(lessonId?: string): ChannelVideo[] {
   const ids = (lessonId && CHANNEL_LESSON_VIDEOS[lessonId]) || [];
   return ids.flatMap((id) => CHANNEL_VIDEOS.find((video) => video.id === id) ?? []);
 }
+
+/** The ones a lesson shows before "Show more": the best one, or none when it has our own Apex Explained video. */
+export const firstChannelVideos = (lessonId?: string) => (lessonVideoFor(lessonId) ? [] : channelVideosFor(lessonId).slice(0, 1));

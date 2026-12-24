@@ -8,13 +8,11 @@ import { Text } from '@/components/ui/text';
 import { YoutubePlayer } from '@/components/ui/youtube-player';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { watchUrl } from '@/data/apex-explained';
-import { channelVideosFor } from '@/data/channel-videos';
+import { channelVideosFor, firstChannelVideos } from '@/data/channel-videos';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
-/** How many show before "Show more". */
-const FIRST = 2;
-
 // Videos by other YouTube teachers that match a lesson, each credited to its channel.
+// A lesson page shows one video at first (owner, 2026-12-24); the rest open with "Show more".
 // Nothing loads from YouTube until one is tapped. Shows nothing for a lesson with none.
 export function ChannelVideos({ lessonId }: { lessonId?: string }) {
   const styles = useThemedStyles(createStyles);
@@ -23,8 +21,8 @@ export function ChannelVideos({ lessonId }: { lessonId?: string }) {
   const [openId, setOpenId] = useState<string | null>(null);
   const [allFor, setAllFor] = useState<string | undefined>();
   if (!videos.length) return null;
-  // One left over is shown, not hidden behind a button.
-  const shown = allFor === lessonId || videos.length <= FIRST + 1 ? videos : videos.slice(0, FIRST);
+  const shown = allFor === lessonId ? videos : firstChannelVideos(lessonId);
+  const hidden = videos.length - shown.length;
   return (
     <View style={styles.wrap}>
       {shown.map((video) => {
@@ -55,7 +53,7 @@ export function ChannelVideos({ lessonId }: { lessonId?: string }) {
           </View>
         );
       })}
-      {shown.length < videos.length ? <Button label={`Show ${videos.length - shown.length} more videos`} variant="secondary" onPress={() => setAllFor(lessonId)} /> : null}
+      {hidden > 0 ? <Button label={`Show ${hidden} more ${hidden === 1 ? 'video' : 'videos'}`} variant="secondary" onPress={() => setAllFor(lessonId)} /> : null}
     </View>
   );
 }
