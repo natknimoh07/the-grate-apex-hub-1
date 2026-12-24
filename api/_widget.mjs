@@ -10,10 +10,11 @@
 // The widget cannot sign in to Firebase, so it holds a random secret instead: `<uid>.<64 hex>`.
 // Only the SHA-256 of the secret is stored (`widgetTokens/{uid}.hash`, a collection no rule opens,
 // so only this server can read it). The widget sees only what is below: a streak number and
-// quest counts, never names, answers or email. Each widget refresh is two small reads, every ~3 h.
+// quest counts, never names, answers or email. Each widget refresh is three small reads, every ~3 h.
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
+import { learningPlaces, newestRecord } from './_learning-home.mjs';
 import { DB, encode, plain } from './_league-store.mjs';
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -31,8 +32,8 @@ async function bearer() {
   return process.env.FIRESTORE_EMULATOR_HOST ? 'owner' : await adminToken(account);
 }
 
-async function readDoc(token, path, fields = []) {
-  const { url } = base();
+async function readDoc(token, path, fields = [], db = DB) {
+  const url = base().url.replace(DB, db);
   const mask = fields.map((field) => `mask.fieldPaths=${encodeURIComponent(field)}`).join('&');
   const response = await fetch(`${url}/${path}${mask ? `?${mask}` : ''}`, { headers: { authorization: `Bearer ${token}` } });
   if (response.status === 404) return null;
@@ -100,8 +101,10 @@ export async function widgetData(secret, day) {
     const given = Buffer.from(hashOf(secret));
     const stored = Buffer.from(String(saved?.hash ?? ''));
     if (!saved || stored.length !== given.length || !timingSafeEqual(stored, given)) return [401, { error: 'Connect the widget again.', code: 'auth' }];
-    const progress = await readDoc(token, `progress/${uid}`, ['streak', 'lastActivityDate', 'streakFreezes', 'synced.quests']);
-    return [200, widgetFacts(progress ?? {}, day)];
+    // The streak is with the learner's study records (grate-apex-live once moved); the quest ticks stay in main.
+    const records = await Promise.all((await learningPlaces(token)).map((place) =>
+      readDoc(place.token, `${place.root}/${uid}`, ['streak', 'lastActivityDate', 'streakFreezes', ...(place.name === 'main' ? ['synced.quests'] : [])], place.db)));
+    return [200, widgetFacts({ ...newestRecord(records), synced: records.at(-1)?.synced }, day)];
   } catch (error) {
     console.error('Widget data failed:', error);
     return [502, { error: 'Could not read progress.', code: 'upstream' }];
