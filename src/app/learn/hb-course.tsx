@@ -44,7 +44,14 @@ const COURSE_TABS = ['lessons', 'practice', 'atlas', 'simulations'] as const;
 // this app's layout: its lessons as a path in order, each with its sections,
 // reading time and practice questions, plus the course's question sets and an
 // Apex Challenge.
-export default function LegacyCourseScreen() {
+export default function LegacyCourseRoute() {
+  const params = useLocalSearchParams<{ course?: string | string[] }>();
+  // Each course opens fresh. The tab keeps this page mounted, so without the key the last course's
+  // lessons stayed under the new course's name until its own had loaded.
+  return <LegacyCourseScreen key={param(params.course) ?? ''} />;
+}
+
+function LegacyCourseScreen() {
   const drafts = useQuizDrafts();
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
