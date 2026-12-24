@@ -159,5 +159,30 @@ func _go() -> void:
 	var ms := (Time.get_ticks_usec() - t0) / 200.0 / 1000.0
 	check(ms < 2.0, "ward physics costs %.3f ms a frame" % ms)
 
+	# the 3D is as sharp as the screen, and softens only on a device that can't keep up
+	check(SharpView.pixels(Vector2(420, 909), 2.57, 0) == Vector2i(1079, 2336), "a phone's 3D is drawn at the phone's own pixels")
+	var big := SharpView.pixels(Vector2(1387, 780), 2.77, 0)
+	check(big.x * big.y < 3300000 and absf(float(big.x) / big.y - 1387.0 / 780.0) < 0.01, "a very large screen is capped, same shape (%s)" % big)
+	check(SharpView.pixels(Vector2(1567, 780), 0.87, 3) == SharpView.pixels(Vector2(1567, 780), 0.87, 0), "an ordinary computer screen is never softened")
+	var sharp := SharpView.new()
+	sharp.set_process(false)
+	add_child(sharp)
+	sharp.size = Vector2(400, 800)
+	sharp.fit()
+	check(sharp.to_view(Vector2(200, 400)).distance_to(Vector2(sharp.view.size) / 2.0) < 0.01, "a tap in the middle is the middle of the 3D")
+	for i in 600:
+		sharp.watch(1.0 / 60.0)
+	check(sharp.step == 0, "a quick device keeps the sharp picture")
+	sharp.watch(9.0)
+	for i in 120:
+		sharp.watch(1.0 / 60.0)
+	check(sharp.step == 0, "and one long wait does not soften it")
+	for i in 60:
+		sharp.watch(0.08)
+	check(sharp.step >= 1, "a slow one gets a softer picture")
+	for i in 600:
+		sharp.watch(0.2)
+	check(sharp.step == SharpView.STEPS.size() - 1 and sharp.to_view(Vector2(200, 400)).distance_to(Vector2(sharp.view.size) / 2.0) < 0.01, "never below the last step, and taps still land")
+
 	printerr("PHYSICS DONE, failures: ", fails)
 	get_tree().quit(1 if fails > 0 else 0)
