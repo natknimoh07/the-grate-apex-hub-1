@@ -684,7 +684,7 @@ async function notifyAccount(to: string, me: { uid: string; username: string }, 
   const wrote = ALERTS_ON_GRATE_APEX_8
     ? await sendBellNote({ to, type, ...(id ? { id } : {}), ...(text ? { text: text.slice(0, 100) } : {}) })
     : await setDoc(ref, { type, from: me.uid, fromName: me.username, ...(text ? { text: text.slice(0, 100) } : {}), read: false, createdAt: Date.now() }).then(() => true, () => false);
-  if (wrote && Object.keys(push).length) void announceInteraction({ ...push, to });
+  if (wrote) void announceInteraction({ ...push, to });
   return wrote;
 }
 
@@ -695,7 +695,7 @@ async function notifyAccount(to: string, me: { uid: string; username: string }, 
  */
 export async function sendCheerNote(to: string, id: string, text: string): Promise<boolean> {
   const me = await myUsername();
-  return notifyAccount(to, me, 'cheer', text, {}, id);
+  return notifyAccount(to, me, 'cheer', text, { kind: 'cheer', note: id }, id);
 }
 
 /** Like or unlike; returns whether the post is now liked. */
