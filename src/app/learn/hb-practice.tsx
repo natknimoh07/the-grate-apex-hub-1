@@ -23,7 +23,7 @@ import { HB1_PAPER_MOCKS, PAPER_MOCK_MINUTES, pickHb1PaperMock } from '@/data/pa
 import { bankHasAll, bankQuestions, buildPractice, legacyCourse, lessonQuestionTest, loadLegacyBank, loadLegacyLessonList, toQuestion } from '@/data/legacy-study';
 import { shuffleSeeded } from '@/data/legacy-questions';
 import { lessonSourceTest, modeSettings, modeTitle, parsePracticeMode, rotationPool } from '@/data/practice-modes';
-import { baseIdsOf, drawFromPool, loadSeenPools, markSeen, missedBaseIds, poolState, recallDraw, rememberDraw, rotationNote, savePoolState } from '@/data/question-rotation';
+import { baseIdsOf, drawFromPool, inDrawOrder, loadSeenPools, markSeen, missedBaseIds, poolState, recallDraw, rememberDraw, rotationNote, savePoolState } from '@/data/question-rotation';
 import { getQuestionHistory } from '@/data/question-history';
 import { pastTopicTitle } from '@/data/past-question-topics';
 import { loadPastQuestions } from '@/data/past-questions';
@@ -78,6 +78,7 @@ function LegacyPracticeAttempt() {
   // "Pick up where you left off": which questions of this set you have already answered (data/question-rotation.ts).
   const [rotationText, setRotationText] = useState<string | null>(null);
   const rotation = useRef<{ key: string; poolIds: string[]; marked: Set<string> } | null>(null);
+  const dealt = useRef<QuizDraft['draw']>(undefined);
   // Apex Challenge: the arena intro, then 3 · 2 · 1 · GO, then the run (as on the Apex Challenge screen).
   const [apexPhase, setApexPhase] = useState<'intro' | 'countdown' | 'run'>(apex ? 'intro' : 'run');
   const [count, setCount] = useState<number>(APEX.countdownSeconds);
@@ -100,6 +101,8 @@ function LegacyPracticeAttempt() {
       // The pre-test's questions are left out of the post-test.
       const before = practice.kind === 'prepost' && practice.phase === 'post' ? new Set((await loadPrePost(course.id)).pre?.ids ?? []) : null;
       const take = (size: number) => (settings.count === Infinity ? size : Math.min(settings.count, size));
+      // Resuming: the questions dealt when the practice was saved.
+      const resume = param(params.continue) === '1' && !apex ? (await getQuizDraft(`hb:${course.id}:${settings.key}`).catch(() => null))?.draw : undefined;
       // Questions you have not answered yet come first; when a whole set has been answered, a new round starts with the missed ones.
       const poolName = !reviewIds && !before ? rotationPool(practice) : null;
       const rotateKey = poolName ? `${course.id}:${poolName}` : null;
@@ -107,9 +110,8 @@ function LegacyPracticeAttempt() {
         if (!rotateKey) return null;
         await loadSeenPools();
         const asked = size >= pool.length ? Infinity : size;
-        const recalled = await recallDraw(seed);
-        const wanted = recalled ? new Set(recalled) : null;
-        const kept = wanted ? pool.filter((item) => wanted.has(idOf(item))) : [];
+        const recalled = resume?.ids ?? (await recallDraw(seed));
+        const kept = recalled ? inDrawOrder(recalled, pool, idOf) : [];
         rotation.current = { key: rotateKey, poolIds: pool.map(idOf), marked: new Set() };
         if (kept.length) {
           setRotationText('Carrying on where you stopped.');
@@ -146,8 +148,10 @@ function LegacyPracticeAttempt() {
         setTitle(modeTitle(practice, course.name, { lesson: lessonId ? hb2LessonById(lessonId)?.lesson.title : undefined, set: set?.name }));
         const rotated = await rotate(source, take(source.length), (question) => question.id);
         if (!live) return;
-        const chosen = rotated ?? source;
-        const size = rotated ? rotated.length : take(source.length);
+        const again = resume ? inDrawOrder(resume.ids, [...all, ...source], (question) => question.id) : [];
+        const chosen = again.length ? again : (rotated ?? source);
+        const size = again.length ? resume!.size : rotated ? rotated.length : take(source.length);
+        dealt.current = { ids: chosen.map((question) => question.id), size };
         setQuestions(settings.variants ? buildLocalPractice(chosen, size, seed) : shuffleSeeded(chosen, seed).slice(0, size));
         return;
       }
@@ -199,8 +203,10 @@ function LegacyPracticeAttempt() {
       setTitle(modeTitle(practice, course.name, { lesson: lesson?.title, set: set?.name, topic: practice.kind === 'pastTopic' ? pastTopicTitle(course.id, practice.topicId) : undefined }));
       const rotated = await rotate(source, take(source.length), (q) => `legacy:${course.id}:${q.id}`);
       if (!live) return;
-      const chosen = rotated ?? source;
-      const size = rotated ? rotated.length : take(source.length);
+      const again = resume ? inDrawOrder(resume.ids, all, (q) => `legacy:${course.id}:${q.id}`) : [];
+      const chosen = again.length ? again : (rotated ?? source);
+      const size = again.length ? resume!.size : rotated ? rotated.length : take(source.length);
+      dealt.current = { ids: chosen.map((q) => `legacy:${course.id}:${q.id}`), size };
       setQuestions(
         settings.variants
           ? buildPractice(chosen, { course: course.id, lessonId }, size, seed)
@@ -281,6 +287,7 @@ function LegacyPracticeAttempt() {
       seed: current.seed,
       mode: current.mode,
       itemIds: current.items.map((item) => item.question.id),
+      draw: dealt.current,
       index: state.index,
       answers: state.answers,
       checked: state.checked,

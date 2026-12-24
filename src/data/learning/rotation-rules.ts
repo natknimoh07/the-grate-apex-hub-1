@@ -113,3 +113,9 @@ export function rotationNote(draw: Draw<unknown>): string {
   return `You have answered ${draw.answeredBefore.toLocaleString()} of ${draw.total.toLocaleString()} in this set, and these are new. ${after.toLocaleString()} will be left after this. The app remembers, so come back whenever you like.`;
 }
 
+
+/** The listed questions, in the order listed (the order decides how a practice is built). Unknown ids are left out. */
+export function inDrawOrder<T>(ids: readonly string[], pool: readonly T[], idOf: (item: T) => string): T[] {
+  const byId = new Map(pool.map((item) => [idOf(item), item]));
+  return ids.map((id) => byId.get(id)).filter((item): item is T => item !== undefined);
+}
