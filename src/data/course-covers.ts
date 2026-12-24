@@ -14,6 +14,8 @@ export type CourseCover = { src: string; width: number; height: number; alt: str
   /** The part kept when the frame is shorter than the picture; the middle unless said. */
   focus?: 'top' };
 
+const SIGN_LANGUAGE_COVER: CourseCover = { src: '/images/course-covers/hb1-sign-language-v1.jpg', width: 1184, height: 846, alt: 'A chart of drawn hand signs, each with its word' };
+
 export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
   'hb2-anatomy': { src: '/images/course-covers/hb2-anatomy-v2.jpg', width: 1080, height: 1080, alt: 'Layers of the human body: lymph vessels, blood vessels and heart, brain and nerves, muscles and the skeleton' },
   'hb2-physiology': { src: '/images/course-covers/hb2-physiology-v3.jpg', width: 1080, height: 1887, alt: 'A doctor holding a stethoscope in front of a glowing heartbeat trace' },
@@ -32,6 +34,9 @@ export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
   'biochemistry': { src: '/images/course-covers/hb1-biochemistry-v2.jpg', width: 1080, height: 1545, alt: 'A hand-drawn DNA helix with flowers, flasks, molecules and safety goggles' },
   'behavioural': { src: '/images/course-covers/hb1-behavioural-v1.jpg', width: 1470, height: 980, alt: 'An illustrated thinking head made of puzzle pieces, holding up the last green piece' },
   'entomology': { src: '/images/course-covers/hb1-entomology-v2.jpg', width: 1080, height: 1080, alt: 'Trays of pinned beetles and other insect specimens' },
+  // Ghanaian Sign Language, both semesters (owner's picture, 2026-12-24).
+  'gsl1': SIGN_LANGUAGE_COVER,
+  'gsl2': SIGN_LANGUAGE_COVER,
   'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry-v2.jpg', width: 1470, height: 980, alt: 'A laboratory bench with flasks of coloured liquid and shelves of bottles' },
 };
 
