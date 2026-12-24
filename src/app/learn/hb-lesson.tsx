@@ -12,6 +12,7 @@ import { LectureSource } from '@/components/learning/lecture-source';
 import { LessonPicture } from '@/components/learning/lesson-picture';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { PicturePages } from '@/components/learning/picture-pages';
+import { ChannelVideos } from '@/components/learning/channel-videos';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
@@ -351,6 +352,7 @@ function LegacyLessonScreen() {
       ) : null}
       {/* The Apex Explained video that matches this lesson, if there is one. */}
       <LessonVideoCard lessonId={meta.id} />
+      <ChannelVideos lessonId={meta.id} />
       <LessonToolTabs tabs={tabs} active={tab} onChange={(next) => {
         setTab(next);
         scroll.current?.scrollTo({ y: 0, animated: false });

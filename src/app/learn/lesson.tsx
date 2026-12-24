@@ -41,6 +41,7 @@ import { ComputerTip } from '@/components/learning/computer-tip';
 import { LectureSource } from '@/components/learning/lecture-source';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { lessonLectureLabel } from '@/data/lesson-lecture';
+import { ChannelVideos } from '@/components/learning/channel-videos';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { beginLesson, finishLesson, type LessonFinish } from '@/data/learning/actions';
 import { saveLessonSession, useLessonSessions } from '@/data/learning/lesson-sessions';
@@ -370,6 +371,7 @@ function LessonPlayer({
 
       {/* The Apex Explained video (or part of it) that matches this lesson, if there is one. */}
       <LessonVideoCard lessonId={lesson.id} />
+      <ChannelVideos lessonId={lesson.id} />
 
       {(finish?.awarded || (completed && finish)) ? (
         <Card style={styles.doneCard}>
