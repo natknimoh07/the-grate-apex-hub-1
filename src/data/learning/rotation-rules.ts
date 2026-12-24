@@ -107,9 +107,15 @@ export function rotationNote(draw: Draw<unknown>): string {
     return `You have now been through every question in this set. A new round starts, with the ones you missed first. Round ${draw.round}.`;
   }
   if (draw.answeredBefore === 0) {
-    return `${draw.total.toLocaleString()} questions in this set. The app remembers every one you answer, so you can stop any time and come back: you will only see new questions until the set is finished.`;
+    return `${draw.total.toLocaleString()} questions in this set. The app remembers what you answered: you get only new ones until it is finished.`;
   }
   const after = Math.max(0, draw.newBefore - draw.picked.length);
   return `You have answered ${draw.answeredBefore.toLocaleString()} of ${draw.total.toLocaleString()} in this set, and these are new. ${after.toLocaleString()} will be left after this. The app remembers, so come back whenever you like.`;
 }
 
+
+/** The listed questions, in the order listed (the order decides how a practice is built). Unknown ids are left out. */
+export function inDrawOrder<T>(ids: readonly string[], pool: readonly T[], idOf: (item: T) => string): T[] {
+  const byId = new Map(pool.map((item) => [idOf(item), item]));
+  return ids.map((id) => byId.get(id)).filter((item): item is T => item !== undefined);
+}

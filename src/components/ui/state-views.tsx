@@ -5,6 +5,7 @@ import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, w
 
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
+import { isWeb, webData } from '@/components/ui/web';
 import { ORadius, OSpace } from '@/constants/originate';
 import { elevation, Radius, Type, type ThemeColors } from '@/constants/theme';
 import { useExperience } from '@/hooks/use-experience';
@@ -136,18 +137,18 @@ export function LoadingState({ label = 'Loading…' }: { label?: string }) {
   );
 }
 
-// A shimmering placeholder block (static under reduced motion).
-export function Skeleton({
-  width = '100%',
-  height = 14,
-  radius = 8,
-  style,
-}: {
-  width?: DimensionValue;
-  height?: number;
-  radius?: number;
-  style?: StyleProp<ViewStyle>;
-}) {
+type SkeletonProps = { width?: DimensionValue; height?: number; radius?: number; style?: StyleProp<ViewStyle> };
+
+// A shimmering placeholder block (static under reduced motion). On the web the shimmer is CSS (ui-css.ts):
+// while a page loads, JavaScript is busy with the page itself.
+export const Skeleton = isWeb ? WebSkeleton : NativeSkeleton;
+
+function WebSkeleton({ width = '100%', height = 14, radius = 8, style }: SkeletonProps) {
+  const colors = useTheme();
+  return <View {...webData({ shimmer: '1' })} style={[{ width, height, borderRadius: radius, backgroundColor: colors.track }, style]} />;
+}
+
+function NativeSkeleton({ width = '100%', height = 14, radius = 8, style }: SkeletonProps) {
   const colors = useTheme();
   const reduceMotion = useReducedMotion();
   const pulse = useSharedValue(0);

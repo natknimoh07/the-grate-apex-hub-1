@@ -7,7 +7,9 @@ import { Text } from '@/components/ui/text';
 import { useRegisterBack } from '@/components/floating-back';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
-import { elevation, Radius, Type, type ThemeColors } from '@/constants/theme';
+import { webStyle } from '@/components/ui/web';
+import { cssTransition } from '@/constants/motion';
+import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { useBackNavigation } from '@/hooks/use-back-navigation';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
@@ -110,16 +112,17 @@ function createStyles(colors: ThemeColors) {
       flexDirection: 'row',
       alignItems: 'center',
       gap: 4,
+      minHeight: 40,
       backgroundColor: colors.surface,
       borderWidth: 1,
-      borderColor: colors.hairline,
+      borderColor: colors.border,
       borderRadius: 999,
       paddingVertical: 7,
       paddingLeft: 10,
       paddingRight: 14,
       // Room between the button and the page title or text under it.
       marginBottom: 18,
-      ...elevation(colors, 1),
+      ...webStyle(cssTransition('transform, border-color')),
     },
     backHover: { borderColor: colors.primaryBorder },
     backPressed: { transform: [{ scale: 0.97 }] },
@@ -139,8 +142,7 @@ function createStyles(colors: ThemeColors) {
       paddingVertical: 14,
       paddingHorizontal: 14,
       borderWidth: 1,
-      borderColor: colors.hairline,
-      ...elevation(colors, 1),
+      borderColor: colors.border,
     },
     statIcon: {
       width: 30,

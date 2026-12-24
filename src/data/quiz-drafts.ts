@@ -18,6 +18,8 @@ export type QuizDraft = {
   seed: string;
   mode: 'instant' | 'submit';
   itemIds: string[]; // the questions, in order
+  /** HB practice: the questions dealt, in order, and how many were asked for, so a resume (on any device) rebuilds the same practice. */
+  draw?: { ids: string[]; size: number };
   index: number; // the question the learner is on
   answers: Record<string, unknown>;
   checked: string[];

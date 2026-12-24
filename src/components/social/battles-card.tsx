@@ -221,7 +221,7 @@ export function BattlesCard() {
         {yourTurn ? <Pill label={`${yourTurn} your turn`} tone="gold" /> : <Icon name="chevronRight" size={18} color={colors.textTertiary} />}
       </PressableCard>
 
-      <Sheet visible={open} onClose={() => { setOpen(false); setPicking(false); }} title={originals ? '⚔️ Battles' : 'Battles'} subtitle={`A live race through the same questions. Right +${BATTLE_RULES.right} XP, wrong ${BATTLE_RULES.wrong}, skip 0. Most XP wins; level goes to whoever finishes first. Nobody's XP is taken.`}>
+      <Sheet visible={open} onClose={() => { setOpen(false); setPicking(false); }} title={originals ? '⚔️ Battles' : 'Battles'} subtitle={`Race a friend through the same questions. Right +${BATTLE_RULES.right} XP, wrong ${BATTLE_RULES.wrong}. Most XP wins.`}>
         <View style={styles.stats}>
           <View>
             <Text style={styles.statLabel}>BATTLE TIER</Text>
@@ -285,7 +285,7 @@ export function BattlesCard() {
             ) : friendSearch.trim() ? (
               <Text style={styles.muted}>No learners match “{friendSearch.trim()}”.</Text>
             ) : (
-              <Text style={styles.muted}>Search for any classmate or friend by name or username to challenge them.</Text>
+              <Text style={styles.muted}>Search a name or username to challenge them.</Text>
             )}
             <Text style={styles.pickLabel}>On what?</Text>
             <View style={styles.chips}>

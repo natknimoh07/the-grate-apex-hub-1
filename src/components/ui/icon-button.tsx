@@ -31,7 +31,7 @@ export function IconButton({
 }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
-  // Originate: a rounded square (radius 8), and a press dims instead of shrinking.
+  // Originate: a rounded square (radius 10).
   const originate = useExperience() === 'originate';
   return (
     <Interactive

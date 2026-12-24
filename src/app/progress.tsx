@@ -110,7 +110,7 @@ export default function ProgressScreen() {
       </View>
 
       <Card style={styles.card}>
-        <SectionHeader title="Mastery" subtitle="Every concept you have met, by memory state (estimates from your answers)." style={styles.noMargin} />
+        <SectionHeader title="Mastery" subtitle="How well you remember each concept (an estimate)." style={styles.noMargin} />
         {overall.counts.tracked > 0 ? (
           <MemoryDistribution counts={overall.counts} />
         ) : (
@@ -149,7 +149,7 @@ export default function ProgressScreen() {
 
       <Card style={styles.card}>
         <SectionHeader title="Power-ups" subtitle={`${singleUse.length} ready${timedBoosts.length ? ` · ${timedBoosts.length} timed boost${timedBoosts.length === 1 ? '' : 's'} to activate` : ''}`} style={styles.noMargin} />
-        <Text style={styles.meta}>Complete a lesson or quiz to earn a boost. Your strongest stored boost applies automatically to your next lesson or quiz.</Text>
+        <Text style={styles.meta}>Your strongest boost is used on your next lesson or quiz.</Text>
         {singleUse.length > 0 ? (
           <View style={styles.powerupRow}>
             {[1.5, 2, 2.5, 3].map((multiplier) => {
@@ -157,16 +157,16 @@ export default function ProgressScreen() {
               return count > 0 ? <Pill key={multiplier} label={`×${multiplier} · ${count}`} tone="gold" /> : null;
             })}
           </View>
-        ) : <Text style={styles.muted}>Your next completed lesson or quiz will earn your first boost.</Text>}
-        <Text style={styles.meta}>Streak boosts unlock at 7, 15, 30, 60, 90 and 100 days, then 150, 200, 365, 500 and 1,000 days.</Text>
+        ) : <Text style={styles.muted}>Finish a lesson or quiz to earn your first boost.</Text>}
+        <Text style={styles.meta}>Streak boosts come at 7, 15, 30, 60, 90, 100, 150, 200, 365, 500 and 1,000 days.</Text>
         {timedBoosts.length > 0 ? <Button label="Activate timed boosts in Achievements" variant="ghost" size="sm" onPress={() => router.push('/achievements' as Href)} /> : null}
       </Card>
 
       <Card style={styles.card}>
         <SectionHeader title="Apex Coins" subtitle={coinBalance === null ? 'Balance unavailable' : `${coinBalance.toLocaleString()} coins`} style={styles.noMargin} />
-        <Text style={styles.meta}>Earn 5 coins for completing an Apex Challenge and 10 coins when you complete every lesson in a topic.</Text>
+        <Text style={styles.meta}>10 coins for a new lesson or an Apex Challenge, 5 for a whole topic.</Text>
         <Text style={styles.meta}>
-          Streak freezes: {protection.freezes} of {protection.maxFreezes}. Study (a lesson, quiz, review or practice) every day to keep your streak: a whole day with none ends it at midnight. A freeze covers one missed day and is used automatically.
+          Streak freezes: {protection.freezes} of {protection.maxFreezes}. Study every day to keep your streak. A freeze covers one missed day by itself.
         </Text>
         <Text style={styles.meta}>
           {protection.freezeEarnedThisWeek
@@ -247,7 +247,7 @@ export default function ProgressScreen() {
       <Text style={styles.title} accessibilityRole="header">
         My Progress
       </Text>
-      <Text style={styles.subtitle}>What you have learned, what is becoming stable, and what needs work.</Text>
+      <Text style={styles.subtitle}>What you know well, and what needs work.</Text>
       <Columns main={main} side={side} sideWidth={380} />
     </Screen>
   );

@@ -74,7 +74,7 @@ export default function ReadinessScreen() {
 
       <Card style={styles.card}>
         <Text style={styles.heading} accessibilityRole="header">By course</Text>
-        <Text style={styles.note}>An estimate, not a mark. Lessons the papers ask more often count for more.</Text>
+        <Text style={styles.note}>An estimate, not a mark. Often-asked lessons count more.</Text>
         {courses.map(([course, list]) => {
           const percent = readinessPercent(list);
           const started = list.filter((row) => row.state !== 'new').length;

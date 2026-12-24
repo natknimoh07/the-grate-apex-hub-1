@@ -1,9 +1,44 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
+import { isWeb, webStyle } from '@/components/ui/web';
+import { CSS_EASE, cssTransition } from '@/constants/motion';
 import type { ThemeColors } from '@/constants/theme';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+
+const FILL_MS = 600;
+
+// The fill slides in from the left. On the web the browser moves it (a CSS transition of transform), so a
+// page with thirty bars does not run thirty JavaScript animations; phones' native builds use Reanimated.
+function WebFill({ value, color, radius }: { value: number; color: string; radius: number }) {
+  const reduceMotion = useReducedMotion();
+  const [shown, setShown] = useState(reduceMotion ? value : 0);
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setShown(value));
+    return () => cancelAnimationFrame(frame);
+  }, [value]);
+  return (
+    <View
+      style={[
+        { width: '100%', height: '100%', borderRadius: radius, backgroundColor: color, transform: [{ translateX: `${(shown - 1) * 100}%` }] },
+        webStyle(cssTransition('transform, background-color', reduceMotion ? 0 : FILL_MS, CSS_EASE.standard)),
+      ]}
+    />
+  );
+}
+
+function NativeFill({ value, color, radius }: { value: number; color: string; radius: number }) {
+  const reduceMotion = useReducedMotion();
+  const width = useSharedValue(reduceMotion ? value : 0);
+  useEffect(() => {
+    width.value = reduceMotion ? value : withTiming(value, { duration: FILL_MS });
+  }, [value, reduceMotion, width]);
+  const fill = useAnimatedStyle(() => ({ width: `${width.value * 100}%` }));
+  return <Animated.View style={[{ height: '100%', borderRadius: radius, backgroundColor: color }, fill]} />;
+}
+
+const Fill = isWeb ? WebFill : NativeFill;
 
 // A progress bar whose fill animates to its value (instantly when the
 // learner prefers reduced motion).
@@ -22,15 +57,7 @@ export function ProgressBar({
 }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
-  const reduceMotion = useReducedMotion();
   const clamped = Math.max(0, Math.min(1, Number.isFinite(value) ? value : 0));
-  const width = useSharedValue(reduceMotion ? clamped : 0);
-
-  useEffect(() => {
-    width.value = reduceMotion ? clamped : withTiming(clamped, { duration: 600 });
-  }, [clamped, reduceMotion, width]);
-
-  const fill = useAnimatedStyle(() => ({ width: `${width.value * 100}%` }));
 
   return (
     <View
@@ -39,7 +66,7 @@ export function ProgressBar({
       accessibilityLabel={label}
       accessibilityValue={{ min: 0, max: 100, now: Math.round(clamped * 100) }}
     >
-      <Animated.View style={[styles.fill, { borderRadius: height / 2, backgroundColor: color ?? colors.primary }, fill]} />
+      <Fill value={clamped} color={color ?? colors.primary} radius={height / 2} />
     </View>
   );
 }
@@ -82,9 +109,6 @@ function createStyles(colors: ThemeColors) {
     },
     stacked: {
       flexDirection: 'row',
-    },
-    fill: {
-      height: '100%',
     },
   });
 }

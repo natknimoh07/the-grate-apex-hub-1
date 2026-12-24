@@ -9,6 +9,9 @@ export function webStyle(style: Record<string, unknown>): ViewStyle {
 
 export const isWeb = Platform.OS === 'web';
 
+/** `data-…` attributes for the rules in ui-css.ts (react-native-web's `dataSet`, not in React Native's types). */
+export const webData = (dataSet: Record<string, string>) => (isWeb ? ({ dataSet } as object) : {});
+
 /** A real mouse or trackpad: touch screens send mouse events after a tap too. */
 export const canHover = () => isWeb && typeof window !== 'undefined' && window.matchMedia?.('(hover: hover) and (pointer: fine)').matches === true;
 

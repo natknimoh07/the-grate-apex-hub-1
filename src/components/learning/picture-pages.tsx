@@ -1,5 +1,5 @@
 // "Pictures, one page at a time": each picture of an anatomy lesson on its own page, the picture
-// on the right (below on phones) and what to notice beside it. Data: data/picture-pages.ts.
+// on the right (first on phones, as in Organology) and what to notice beside it. Data: data/picture-pages.ts.
 import { useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -70,7 +70,7 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     entry: { alignSelf: 'flex-start', marginVertical: 4 },
     row: { flexDirection: 'row', alignItems: 'flex-start', gap: 24 },
-    column: { gap: 12 },
+    column: { flexDirection: 'column-reverse', gap: 12 },
     words: { flex: 2, minWidth: 0, gap: 10 },
     picture: { flex: 3, minWidth: 0 },
     section: { ...Type.title2, color: colors.text },

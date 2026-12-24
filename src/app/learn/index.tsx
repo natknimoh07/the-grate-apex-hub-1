@@ -19,7 +19,7 @@ import { countStates } from '@/data/learning/memory';
 import { MEMORY_STATE_ORDER } from '@/data/learning/scheduler';
 import { usePastQuestions } from '@/data/past-questions';
 import { useSprintRecord } from '@/data/sprint-record';
-import { NextActionHero, NextActionList } from '@/components/learning/next-action-card';
+import { NextActionHero, NextActionList, NextStepCard } from '@/components/learning/next-action-card';
 import { PersonalGoalsCard } from '@/components/learning/personal-goals-card';
 import { TimePicker } from '@/components/learning/time-picker';
 import { FindField } from '@/components/find-field';
@@ -31,6 +31,7 @@ import { ReviewCalendar } from '@/components/learning/review-calendar';
 import { RankProgressCard } from '@/components/rank-progress';
 import { TopicCard } from '@/components/learning/topic-card';
 import { Button } from '@/components/ui/button';
+import { Enter } from '@/components/ui/enter';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
@@ -68,7 +69,8 @@ const TILE_GROUPS: readonly { label: string; ids: readonly string[] }[] = [
   { label: 'Start here', ids: ['past', 'daily', 'review', 'weakest'] },
   { label: 'Quick practice', ids: ['sprint', 'pairs', 'label', 'starred'] },
   { label: 'Build and rehearse', ids: ['custom', 'spotter', 'mock', 'scheduled-mocks'] },
-  { label: 'Plan and tools', ids: ['readiness', 'planner', 'focus', 'chat'] },
+  // Apex AI is not a tile: its button is always on the page (owner, 2026-12-23).
+  { label: 'Plan and tools', ids: ['readiness', 'planner', 'focus'] },
 ];
 
 // Study in three parts (owner asked for a better organised app, 2026-12-23): what to learn, ways to
@@ -179,7 +181,7 @@ export default function LearnScreen() {
       <View style={styles.tutorCopy}>
         <Text style={styles.tutorEyebrow}>APEX WRAPPED</Text>
         <Text style={styles.tutorTitle}>Your {wrapped.year} on GrAte Apex</Text>
-        <Text style={styles.subjectTagline}>Your lessons, your best streak, the features you use most and the ones still waiting for you.</Text>
+        <Text style={styles.subjectTagline}>Your lessons, streak and favourite features this year.</Text>
       </View>
       <Button label="See your Wrapped" variant="gold" trailing="chevronRight" onPress={() => router.push('/wrapped' as never)} />
     </Card>
@@ -191,20 +193,11 @@ export default function LearnScreen() {
 
       {wrappedCard}
 
-      <Card style={styles.tutorCard} tone="outline">
-        <View style={styles.tutorCopy}>
-          <Text style={styles.tutorEyebrow}>APEX AI</Text>
-          <Text style={styles.tutorTitle}>Ask the AI anything</Text>
-          <Text style={styles.subjectTagline}>Concepts, study plans, memory tricks and quizzes, not tied to one lesson.</Text>
-        </View>
-        <Button label="Open Apex AI" variant="secondary" trailing="chevronRight" onPress={() => router.push('/learn/chat' as never)} />
-      </Card>
-
       <Card style={styles.tutorCard} tone="primary">
         <View style={styles.tutorCopy}>
           <Text style={styles.tutorEyebrow}>VOICE STUDY PREVIEW</Text>
           <Text style={styles.tutorTitle}>Study out loud with GrAte Apex Hub</Text>
-          <Text style={styles.subjectTagline}>Ask a question, explain an idea and practise recall in a voice session.</Text>
+          <Text style={styles.subjectTagline}>Ask, explain and recall by voice.</Text>
         </View>
         <Button label="Open AI tutor" variant="secondary" trailing="chevronRight" onPress={() => router.push('/learn/tutor' as never)} />
       </Card>
@@ -212,7 +205,7 @@ export default function LearnScreen() {
       <ApexHighYieldBeacon
         highlighted={highYieldHighlightActive}
         title="Past papers and predicted papers"
-        description="Choose a course and sit a paper with answers at the end, like the real exam."
+        description="Sit a paper like the real exam."
         actionLabel="Open Apex High Yield"
       />
 
@@ -293,8 +286,8 @@ export default function LearnScreen() {
           </Text>
           <Text style={styles.reviewText}>
             {trackedTotal > 0
-              ? 'Review brings back what you are most likely to forget — weak and due concepts first.'
-              : 'Complete a lesson and its concepts will start coming back for review.'}
+              ? 'What you are most likely to forget comes back first.'
+              : 'Finish a lesson and its ideas come back for review.'}
           </Text>
           {trackedTotal > 0 ? <MemoryDistribution counts={allCounts} /> : null}
           <Button
@@ -317,7 +310,7 @@ export default function LearnScreen() {
             <Text style={styles.kicker}>CUSTOM QUIZ</Text>
           </View>
           <Text style={styles.reviewTitle}>Build your own quiz</Text>
-          <Text style={styles.reviewText}>Pick the lessons, how many questions, feedback after each or at the end, and an optional timer for a drill.</Text>
+          <Text style={styles.reviewText}>Choose the lessons, questions, answers and timer.</Text>
           <Button label="Create a custom quiz" variant="secondary" fullWidth onPress={() => router.push(routes.customQuizBuilder())} />
         </Card>
         <Card style={styles.reviewCard}>
@@ -328,7 +321,7 @@ export default function LearnScreen() {
             <Text style={styles.kicker}>OPTIONAL PLANNING</Text>
           </View>
           <Text style={styles.reviewTitle}>Plan your study week</Text>
-          <Text style={styles.reviewText}>Choose topics for a personal lesson path, set a study goal or add recurring blocks to your timetable.</Text>
+          <Text style={styles.reviewText}>Set goals and add study blocks to your timetable.</Text>
           <Button label="Open study planner" variant="secondary" fullWidth onPress={() => router.push('/learn/planner' as never)} />
         </Card>
         <Card style={styles.reviewCard} tone="outline">
@@ -339,7 +332,7 @@ export default function LearnScreen() {
             <Text style={styles.kicker}>APEX HIGH YIELD</Text>
           </View>
           <Text style={styles.reviewTitle}>Past papers and predicted papers</Text>
-          <Text style={styles.reviewText}>Review questions from your courses, sat like the exam with answers shown at the end.</Text>
+          <Text style={styles.reviewText}>Sat like the exam, with answers at the end.</Text>
         </Card>
         {actions.length > 1 ? (
           <>
@@ -358,7 +351,7 @@ export default function LearnScreen() {
       <Card style={styles.calendarCard}>
         <SectionHeader
           title="Your week"
-          subtitle={`${lessonsThisWeek} lessons · ${reviewsThisWeek} reviews this week · your spaced-review plan`}
+          subtitle={`${lessonsThisWeek} lessons and ${reviewsThisWeek} answers this week`}
           style={styles.calendarHeading}
         />
         <ReviewCalendar memory={memory} attempts={attempts} now={now} />
@@ -444,51 +437,50 @@ export default function LearnScreen() {
   const doneNote = [...doneToday].map((id) => DONE_LABEL[id]).join(', ');
   const allStudyTiles: Tile[] = [
     // First and glowing (owner, 2026-12-19): learners should spot Apex High Yield at once.
-    { id: 'past', icon: 'book', title: 'Apex High Yield', detail: 'Real past papers and predicted papers, sat like the exam.', badge: 'Top pick', featured: true, onPress: () => router.push('/learn/past-questions' as never) },
+    { id: 'past', icon: 'book', title: 'Apex High Yield', detail: 'Past and predicted papers, sat like the exam.', badge: 'Top pick', featured: true, onPress: () => router.push('/learn/past-questions' as never) },
     {
       id: 'daily', icon: 'reinforce', title: 'Daily 10',
-      detail: dailyIds.length === 0 ? 'Finish a lesson and ten mixed questions wait here each day.' : questMarks.daily ? 'Done today on your account.' : 'Ten questions on what is due, from all your courses, mixed.',
+      detail: dailyIds.length === 0 ? 'Finish a lesson to open it.' : questMarks.daily ? 'Done for today.' : 'Ten mixed questions on what is due.',
       badge: dailyIds.length > 0 && !questMarks.daily ? 'Today' : undefined,
       onPress: openDaily,
       disabled: dailyIds.length === 0 || questMarks.daily,
     },
     {
       id: 'sprint', icon: 'timer', title: '2-minute sprint',
-      detail: sprintBest !== null ? `As many as you can in two minutes. Your best: ${sprintBest} right.` : 'As many as you can in two minutes, from the lessons you have studied.',
+      detail: sprintBest !== null ? `Your best: ${sprintBest} right.` : 'As many right as you can in two minutes.',
       onPress: () => router.push(routes.exam({ kind: 'sprint' })),
       disabled: overall.counts.tracked === 0,
     },
     {
       id: 'pairs', icon: 'connection', title: 'Confused pairs',
-      detail: pairs.length === 0 ? 'When you pick one answer for another, the pair is drilled here side by side.' : `You mix up ${pairs[0].terms[0]} and ${pairs[0].terms[1]}${pairs.length > 1 ? `, and ${pairs.length - 1} more` : ''}.`,
+      detail: pairs.length === 0 ? 'Answers you mix up gather here.' : `${pairs[0].terms[0]} or ${pairs[0].terms[1]}?${pairs.length > 1 ? ` And ${pairs.length - 1} more.` : ''}`,
       badge: pairs.length > 0 ? `${pairs.length}` : undefined,
       onPress: () => void openPairs(),
       disabled: pairs.length === 0 || openingPairs,
     },
-    { id: 'label', icon: 'image', title: 'Label a diagram', detail: 'A lecture diagram with its labels covered: put each name in its place.', onPress: () => router.push(routes.labelDiagram()) },
+    { id: 'label', icon: 'image', title: 'Label a diagram', detail: 'Put each name in its place.', onPress: () => router.push(routes.labelDiagram()) },
     {
       id: 'review', icon: 'reinforce', title: 'Spaced review',
-      detail: trackedTotal > 0 ? (dueTotal > 0 ? 'What you are most likely to forget comes back first.' : 'Nothing due right now. Practise anyway to stay sharp.') : 'Finish a lesson and its ideas start coming back for review.',
+      detail: trackedTotal > 0 ? (dueTotal > 0 ? 'What you may forget, first.' : 'Nothing due. Practise anyway.') : 'Finish a lesson to open it.',
       badge: dueTotal > 0 ? `${dueTotal} due` : undefined,
       onPress: () => router.push(routes.review({ focus: dueTotal > 0 ? 'due' : 'mixed' })),
       disabled: trackedTotal === 0,
     },
-    { id: 'custom', icon: 'edit', title: 'Custom quiz', detail: 'Choose the lessons, how many questions, a timer and when you see the answers.', onPress: () => router.push(routes.customQuizBuilder()) },
-    { id: 'starred', icon: 'star', title: 'Starred questions', detail: 'Questions you starred while practising, to go over again.', onPress: () => router.push('/learn/starred' as never) },
-    { id: 'scheduled-mocks', icon: 'timer', title: 'Scheduled mock exams', detail: 'Timed one-attempt mocks with set opening times.', onPress: () => router.push(routes.scheduledMocks()) },
-    { id: 'planner', icon: 'calendar', title: 'Timetable and plans', detail: 'Your weekly calendar, and a lesson path for your goals.', onPress: () => router.push('/learn/planner' as never) },
-    { id: 'mock', icon: 'achievement', title: 'Mock exam', detail: 'A timed paper from the past papers, marked by topic so you know what to revise.', onPress: () => router.push(routes.mockExamBuilder()) },
-    { id: 'spotter', icon: 'image', title: 'Spotter', detail: 'Timed stations on pictures and 3D models, like a practical. Pick the topic and the time.', onPress: () => router.push(routes.spotterBuilder()) },
+    { id: 'custom', icon: 'edit', title: 'Custom quiz', detail: 'Your lessons, your questions, your timer.', onPress: () => router.push(routes.customQuizBuilder()) },
+    { id: 'starred', icon: 'star', title: 'Starred questions', detail: 'The questions you starred.', onPress: () => router.push('/learn/starred' as never) },
+    { id: 'scheduled-mocks', icon: 'timer', title: 'Scheduled mock exams', detail: 'Timed mocks at set times. One attempt.', onPress: () => router.push(routes.scheduledMocks()) },
+    { id: 'planner', icon: 'calendar', title: 'Timetable and plans', detail: 'Your week and your lesson plan.', onPress: () => router.push('/learn/planner' as never) },
+    { id: 'mock', icon: 'achievement', title: 'Mock exam', detail: 'A timed paper, marked by topic.', onPress: () => router.push(routes.mockExamBuilder()) },
+    { id: 'spotter', icon: 'image', title: 'Spotter', detail: 'Timed picture stations, like a practical.', onPress: () => router.push(routes.spotterBuilder()) },
     {
       id: 'weakest', icon: 'trend', title: 'Your weakest 20',
-      detail: weakest === 0 ? 'Questions you get wrong will gather here. Get one right twice and it leaves.' : weakestDone ? 'Done today. They come back tomorrow, or go again now.' : 'The questions you miss most, worst first. A few minutes a day.',
+      detail: weakest === 0 ? 'Questions you miss gather here.' : weakestDone ? 'Done today. Go again if you like.' : 'The questions you miss most.',
       badge: weakest > 0 && !weakestDone ? `${weakest} today` : undefined,
       onPress: () => void openWeakest(),
       disabled: weakest === 0 || openingWeakest,
     },
-    { id: 'readiness', icon: 'chart', title: 'Exam readiness', detail: 'What to study next: often asked in past papers and not yet strong for you.', onPress: () => router.push('/learn/readiness' as never) },
-    { id: 'focus', icon: 'timer', title: 'Focus timer', detail: '25 minutes of study, 5 of rest. Focused time counts for your streak.', onPress: () => router.push(routes.focusTimer()) },
-    { id: 'chat', icon: 'sparkle', title: 'Apex AI', detail: 'Ask the AI anything: concepts, study plans, memory tricks and quizzes.', onPress: () => router.push('/learn/chat' as never) },
+    { id: 'readiness', icon: 'chart', title: 'Exam readiness', detail: 'Often examined, not yet strong for you.', onPress: () => router.push('/learn/readiness' as never) },
+    { id: 'focus', icon: 'timer', title: 'Focus timer', detail: 'Study in blocks, with rests between.', onPress: () => router.push(routes.focusTimer()) },
   ];
   const studyTiles = allStudyTiles.filter((tile) => !doneToday.has(tile.id));
   // The tiles in the order a learner meets them (owner, 2026-12-19): exam papers and what is due
@@ -501,7 +493,7 @@ export default function LearnScreen() {
     <Card style={styles.calendarCard}>
       <SectionHeader
         title="Your week"
-        subtitle={`${lessonsThisWeek} lessons · ${reviewsThisWeek} reviews this week · your spaced-review plan`}
+        subtitle={`${lessonsThisWeek} lessons and ${reviewsThisWeek} answers this week`}
         style={styles.calendarHeading}
       />
       <ReviewCalendar memory={memory} attempts={attempts} now={now} />
@@ -524,7 +516,7 @@ export default function LearnScreen() {
         ]}
       />
       {part === 'courses' ? (
-      <>
+      <Enter key="courses" style={styles.column}>
       {wrappedCard}
       {viewingOwnClass ? <PaperMockCard classId={ownSelection?.classId} now={now} /> : null}
       {/* The courses come first, then the Question of the Day (owner, 2026-12-20); it glows until it is answered. */}
@@ -541,12 +533,12 @@ export default function LearnScreen() {
         />
       ) : null}
       <DailyQuestCard onStep={questStep} canDo={questCanDo} ready={historyReady} weakestLeft={weakest} />
-      </>
+      </Enter>
       ) : null}
       {part === 'practise' ? (
-      <>
+      <Enter key="practise" style={styles.column}>
       <TimePicker tiles={studyTiles} />
-      <SectionHeader title="Practise and plan" subtitle="Ways to practise beyond the lessons." style={styles.hubSection} />
+      <SectionHeader title="Practise and plan" style={styles.hubSection} />
       {doneNote ? <Text style={styles.doneToday}>Done for today: {doneNote}. {doneToday.size === 1 ? 'It comes' : 'They come'} back tomorrow.</Text> : null}
       {tileGroups.map((group) => (
         <View key={group.label} style={styles.tileGroup}>
@@ -554,13 +546,12 @@ export default function LearnScreen() {
           <TileGrid columns={4} tiles={group.tiles} />
         </View>
       ))}
-      </>
+      </Enter>
       ) : null}
       {part === 'progress' ? (
-      <>
+      <Enter key="progress" style={styles.column}>
       <SectionHeader
         title="Your progress"
-        subtitle="Your rank, this week and your goals."
         style={styles.partHeading}
         right={<Button label="See everything" variant="ghost" size="sm" onPress={() => router.push(routes.progress())} />}
       />
@@ -573,7 +564,7 @@ export default function LearnScreen() {
         </View>
       </View>
       {reviewCalendar}
-      </>
+      </Enter>
       ) : null}
     </View>
   );
@@ -582,7 +573,7 @@ export default function LearnScreen() {
     <Card style={styles.browseCard}>
       <SectionHeader
         title="Browse classes"
-        subtitle="Choose a class and semester to preview its subjects. This will not change your selection."
+        subtitle="Look at another class. Yours does not change."
         style={styles.browseHeading}
         right={(
           <View style={styles.browseHeaderActions}>
@@ -645,18 +636,15 @@ export default function LearnScreen() {
             title={name ? `${greeting}, ${name}` : greeting}
             subtitle={
               viewingOwnClass
-                ? next ? next.title : 'Pick a course to keep going.'
-                : `You are previewing ${viewing.classId}, Semester ${viewing.semester}. Your own class does not change.`
+                ? next ? undefined : 'Pick a course to keep going.'
+                : 'Only a preview. Your own class does not change.'
             }
             right={<StreakWidgetCompact onPress={() => router.push(routes.progress())} />}
             style={styles.oHeader}
           />
+          {next ? <NextStepCard action={next} done={currentCompletion.completed} total={currentCompletion.total} /> : null}
           <View style={styles.oActions}>
-            {viewingOwnClass ? (
-              next ? <Button label={next.cta} onPress={() => router.push(next.href)} /> : null
-            ) : (
-              <Button label="Back to my class" onPress={() => showEnvironment(ownSelection ?? viewing)} />
-            )}
+            {viewingOwnClass ? null : <Button label="Back to my class" onPress={() => showEnvironment(ownSelection ?? viewing)} />}
             {timetableButton}
           </View>
         </View>
@@ -687,9 +675,9 @@ export default function LearnScreen() {
           subtitle={
             viewingOwnClass
               ? actions[0]
-                ? `Here’s your next learning step: ${actions[0].title}.`
-                : 'Choose a subject and take your next step in medicine.'
-              : 'Preview another class and semester. Your own selection stays the same.'
+                ? `Next: ${actions[0].title}.`
+                : 'Choose a subject to start.'
+              : 'Only a preview. Your own class does not change.'
           }
           right={compactWelcome ? null : welcomeBadge}
           style={styles.welcomeHeader}
@@ -743,7 +731,7 @@ function createStyles(colors: ThemeColors) {
     section: { marginTop: 20, marginBottom: 0 },
     toolGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 16, alignItems: 'flex-start' },
     // A clear pause before each section heading (docs/design-system.md: 24 between sections).
-    hubSection: { marginTop: 24, marginBottom: 4 },
+    hubSection: { marginTop: 12, marginBottom: 0 },
     partHeading: { marginTop: 4, marginBottom: 0 },
     doneToday: { fontSize: 13, color: colors.successText, marginBottom: 6 },
     tileGroup: { gap: 8, marginTop: 10 },

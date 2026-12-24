@@ -17,11 +17,12 @@ import { AiExplain } from '@/components/learning/ai-explain';
 import { QuestionFigure, QuestionImage } from '@/components/learning/figure-view';
 import { QuestionReportLink, UnderReviewNote } from '@/components/learning/question-report';
 import { canStampQuestion, StampQuestionButton } from '@/components/learning/stamp-question-button';
+import { Enter } from '@/components/ui/enter';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { correctFeedback, wrongFeedback } from '@/lib/feedback';
-import { webStyle } from '@/components/ui/web';
+import { webData, webStyle } from '@/components/ui/web';
 import { SPRING } from '@/constants/motion';
 import { elevation, Type, type ThemeColors } from '@/constants/theme';
 import { difficultyLabel } from '@/data/lesson-types';
@@ -295,6 +296,7 @@ export function QuestionCard({
 
       {revealed && !compact && !holdExplanation && (
         <View
+          {...webData({ enter: 'rise' })}
           style={[styles.feedback, correct ? styles.feedbackCorrect : styles.feedbackIncorrect]}
           accessibilityLiveRegion="polite"
         >
@@ -353,13 +355,16 @@ export function QuestionCard({
             {!correct && reviewNote ? <Text style={styles.reviewNote}>{reviewNote}</Text> : null}
           </View>
 
+          <AiExplain key={question.id} item={{ ...explainItem(question, value), ...(correct ? { picked: null } : {}) }} getLesson={() => aiLessonForQuestion(question)} />
+          {/* The smaller things to do with it, together on one line where they fit. */}
+          <View style={styles.feedbackActions}>
           {question.conceptId && question.topicId ? (
             <MemoryHookBox key={`hook:${question.id}`} conceptKey={conceptKey(question.topicId, question.conceptId)} concept={question.concept} />
           ) : null}
           {stampable && canStampQuestion(question) ? <StampQuestionButton key={`stamp:${question.id}`} question={question} /> : null}
           {/* "Find it" is answered on its picture: a friend would only see the names. */}
           {needsDrillPicture(question) ? null : <ShareQuestionButton key={`share:${question.id}`} question={question} />}
-          <AiExplain key={question.id} item={{ ...explainItem(question, value), ...(correct ? { picked: null } : {}) }} getLesson={() => aiLessonForQuestion(question)} />
+          </View>
           <QuestionReportLink key={`report:${question.id}`} question={question} place={courseNameForQuestion(question) ?? 'Quiz'} />
         </View>
       )}
@@ -431,6 +436,7 @@ function OptionsInput({
             key={answerIndex}
             onPress={() => choose(answerIndex)}
             disabled={revealed}
+            dimDisabled={false}
             accessibilityRole={multi ? 'checkbox' : 'radio'}
             accessibilityState={{ checked: selected, selected }}
             accessibilityLabel={`Option ${String.fromCharCode(65 + displayIndex)}: ${question.options[answerIndex]}`}
@@ -442,6 +448,7 @@ function OptionsInput({
               revealed && isRight && styles.optionRight,
               revealed && selected && !isRight && styles.optionWrong,
               pressed && styles.optionPressed,
+              revealed && !isRight && !selected && styles.optionQuiet,
               revealed && styles.optionStatic,
             ]}
           >
@@ -450,15 +457,20 @@ function OptionsInput({
                 {selected && <Icon name="check" size={14} color={colors.onPrimary} strokeWidth={3} />}
               </View>
             ) : (
-              <View style={[styles.optionBadge, selected && styles.optionBadgeSelected]}>
-                <Text style={[styles.optionBadgeText, selected && styles.optionBadgeTextSelected]}>
-                  {String.fromCharCode(65 + displayIndex)}
-                </Text>
+              // The letter turns into the mark once the answer is checked.
+              <View style={[styles.optionBadge, selected && styles.optionBadgeSelected, revealed && isRight && styles.optionBadgeRight, revealed && selected && !isRight && styles.optionBadgeWrong]}>
+                {revealed && (isRight || selected) ? (
+                  <Enter kind="pop"><Icon name={isRight ? 'check' : 'close'} size={16} color={isRight ? colors.successSubtle : colors.warningSubtle} strokeWidth={3} /></Enter>
+                ) : (
+                  <Text style={[styles.optionBadgeText, selected && styles.optionBadgeTextSelected]}>
+                    {String.fromCharCode(65 + displayIndex)}
+                  </Text>
+                )}
               </View>
             )}
             <Text style={[styles.optionText, selected && styles.optionTextSelected]}>{question.options[answerIndex]}</Text>
-            {revealed && isRight ? <Icon name="check" size={18} color={colors.success} strokeWidth={2.6} style={styles.optionMark} /> : null}
-            {revealed && selected && !isRight ? <Icon name="close" size={16} color={colors.warningStrong} strokeWidth={2.4} style={styles.optionMark} /> : null}
+            {multi && revealed && isRight ? <Icon name="check" size={18} color={colors.success} strokeWidth={2.6} style={styles.optionMark} /> : null}
+            {multi && revealed && selected && !isRight ? <Icon name="close" size={16} color={colors.warningStrong} strokeWidth={2.4} style={styles.optionMark} /> : null}
           </Interactive>
         );
       })}
@@ -502,7 +514,7 @@ function TypeInput({
         onSubmitEditing={onSubmit}
         accessibilityLabel="Your answer"
       />
-      {!revealed ? <Text style={styles.hint}>Spelling, capitals and spaces are forgiven where they don’t change the meaning.</Text> : null}
+      {!revealed ? <Text style={styles.hint}>Small spelling slips are forgiven.</Text> : null}
     </View>
   );
 }
@@ -531,7 +543,7 @@ function OrderInput({
 
   return (
     <View>
-      <Text style={styles.hint}>Tap the items in the correct order. Tap a placed item to remove it.</Text>
+      <Text style={styles.hint}>Tap in order. Tap a placed item to remove it.</Text>
 
       {value.map((itemIndex, position) => {
         const isRight = question.items[itemIndex] === question.items[position];
@@ -546,6 +558,7 @@ function OrderInput({
             ]}
             onPress={() => onChange(value.filter((item) => item !== itemIndex))}
             disabled={revealed}
+            dimDisabled={false}
             accessibilityLabel={`Position ${position + 1}: ${question.items[itemIndex]}. Tap to remove.`}
           >
             <View style={[styles.optionBadge, styles.optionBadgeSelected]}>
@@ -629,8 +642,8 @@ function MatchInput({
     <View>
       <Text style={styles.hint}>
         {matchedCount === question.pairs.length
-          ? 'All pairs matched. Tap a matched item to change it.'
-          : `${matchedCount} of ${question.pairs.length} matched · ${activeLeft !== null ? 'now tap its match on the right' : 'tap an item on the left, then its match on the right'}.`}
+          ? 'All matched. Tap one to change it.'
+          : `${matchedCount} of ${question.pairs.length} matched · ${activeLeft !== null ? 'now tap its match' : 'tap one, then its match'}.`}
       </Text>
 
       <View style={[styles.matchColumns, stacked && styles.matchColumnsStacked]}>
@@ -653,6 +666,7 @@ function MatchInput({
                 ]}
                 onPress={() => chooseLeft(leftIndex)}
                 disabled={revealed}
+                dimDisabled={false}
                 accessibilityState={{ selected, disabled: revealed }}
                 accessibilityLabel={matched ? `${pair.left}, matched with ${question.pairs[rightIndex].right}` : pair.left}
               >
@@ -685,6 +699,7 @@ function MatchInput({
                 ]}
                 onPress={() => chooseRight(rightIndex)}
                 disabled={revealed || activeLeft === null}
+                dimDisabled={!revealed}
                 accessibilityLabel={question.pairs[rightIndex].right}
                 accessibilityState={{ selected: matched, disabled: revealed || activeLeft === null }}
               >
@@ -745,11 +760,11 @@ function createStyles(colors: ThemeColors) {
       marginBottom: 10,
       minHeight: 52,
       backgroundColor: colors.surface,
-      ...webStyle({ transitionProperty: 'border-color, background-color, transform', transitionDuration: '120ms' }),
+      ...webStyle({ transitionProperty: 'border-color, background-color, transform, opacity', transitionDuration: '160ms' }),
     },
     optionCompact: { paddingVertical: 15 },
     optionHover: { borderColor: colors.primaryBorder, backgroundColor: colors.surfaceMuted },
-    optionPressed: { transform: [{ scale: 0.99 }] },
+    optionPressed: { transform: [{ scale: 0.98 }] },
     optionStatic: { ...webStyle({ cursor: 'default' }) },
     optionSelected: { borderColor: colors.primary, backgroundColor: colors.primarySubtle },
     optionRight: { borderColor: colors.success, backgroundColor: colors.successSubtle },
@@ -765,6 +780,10 @@ function createStyles(colors: ThemeColors) {
       marginRight: 12,
     },
     optionBadgeSelected: { backgroundColor: colors.primary, borderColor: colors.primary },
+    optionBadgeRight: { backgroundColor: colors.successText, borderColor: colors.successText },
+    optionBadgeWrong: { backgroundColor: colors.warningStrong, borderColor: colors.warningStrong },
+    // Once checked, the options that do not matter step back.
+    optionQuiet: { opacity: 0.7 },
     optionBadgeText: { fontSize: 13, fontWeight: '800', color: colors.text },
     optionBadgeTextSelected: { color: colors.onPrimary },
     optionText: { flex: 1, fontSize: 15, lineHeight: 21, color: colors.text },
@@ -853,6 +872,7 @@ function createStyles(colors: ThemeColors) {
     feedbackLabel: { fontWeight: '800' },
     feedbackText: { fontSize: 14, color: colors.textSecondary, lineHeight: 21 },
     feedbackFooter: { marginTop: 4, gap: 3 },
+    feedbackActions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', marginHorizontal: -8 },
     conceptText: { fontSize: 12, fontWeight: '700', color: colors.textTertiary },
     reviewNote: { fontSize: 12, fontWeight: '700', color: colors.warningText },
     compactResult: { fontSize: 15, fontWeight: '800', marginTop: 4 },

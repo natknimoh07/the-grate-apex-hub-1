@@ -112,7 +112,7 @@ function BoostPanel() {
   const seconds = Math.floor((remaining % 60000) / 1000);
   return (
     <Card style={styles.boostCard}>
-      <SectionHeader title="Boosts" subtitle="A boost starts working as soon as you get it: it multiplies the XP from lessons and lesson or topic quizzes for up to an hour. One runs at a time; the next starts by itself when it ends." />
+      <SectionHeader title="Boosts" subtitle="More XP from lessons and quizzes, for up to an hour. They run one after another." />
       {remaining > 0 && active ? (
         <View style={styles.activeRow} accessibilityLiveRegion="polite">
           <Pill label={`×${active.multiplier} XP active`} tone="gold" />
@@ -120,7 +120,7 @@ function BoostPanel() {
           {remaining >= MIN_GIFT_SECONDS * 1000 ? <Button label="Gift" size="sm" variant="ghost" onPress={() => setGift({ id: RUNNING_BOOST_ID })} accessibilityLabel="Gift the time left on this boost to a friend" /> : null}
         </View>
       ) : null}
-      {timed.length === 0 && single.length === 0 ? <Text style={styles.muted}>Complete an achievement level to earn a boost. Friends can also gift you theirs.</Text> : null}
+      {timed.length === 0 && single.length === 0 ? <Text style={styles.muted}>Finish an achievement level to earn one, or get one from a friend.</Text> : null}
       {timed.map((item) => (
         <View key={item.id} style={styles.boostRow}>
           <Text style={styles.boostText}>{describeBoost(item)}{item.source === 'gift' ? ' · gift' : ''}</Text>

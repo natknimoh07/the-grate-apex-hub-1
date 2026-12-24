@@ -54,7 +54,7 @@ export function BlockedPeople() {
     <View style={styles.wrap}>
       <Text style={styles.label}>Blocked people</Text>
       <Text style={styles.description}>
-        People you block can’t follow you, comment on or like your posts, see your stories or send you notifications, on any device.
+        They can’t follow you, see your stories, like, comment or notify you.
       </Text>
       {people === null ? null : people.length === 0 ? (
         <Text style={styles.description}>You haven’t blocked anyone.</Text>

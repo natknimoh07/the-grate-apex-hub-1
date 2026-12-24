@@ -117,7 +117,7 @@ export function LeagueCard() {
         </View>
       ) : null}
       {view?.settling ? <Text style={styles.rules}>{`Last week's results are being finalised for everyone (by 10:00 at the latest). You will then move to the league your place earned. This week started on Monday at 00:00: your ${(view.thisWeekXp ?? 0).toLocaleString()} XP since then counts for this week.`}</Text> : null}
-      <Text style={styles.rules}>Top 20% move up a league, the bottom 20% move down. Earn XP this week to climb.</Text>
+      <Text style={styles.rules}>Top 20% move up, bottom 20% move down.</Text>
       {/* Everyone in the league, in a list that scrolls by itself so a big league never makes the card endless. */}
       <ScrollView style={styles.listScroll} contentContainerStyle={styles.list} nestedScrollEnabled showsVerticalScrollIndicator>
         {rows.map((row, index) => {

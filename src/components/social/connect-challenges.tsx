@@ -28,7 +28,7 @@ export function WeeklyChallengeCard() {
   return (
     <Card style={styles.card}>
       <View style={styles.headingRow}>
-        <SectionHeader title="Weekly challenge" subtitle={`Complete ${FREEZE_LESSONS} lessons this week (Monday to Sunday) to earn a streak freeze.`} style={[styles.noMargin, styles.headingText]} />
+        <SectionHeader title="Weekly challenge" subtitle={`Finish ${FREEZE_LESSONS} lessons by Sunday to earn a streak freeze.`} style={[styles.noMargin, styles.headingText]} />
         <Pill label={`${done}/${FREEZE_LESSONS}`} tone={complete ? 'success' : 'neutral'} />
       </View>
       <View style={styles.track}><View style={[styles.trackFill, { width: `${Math.round((done / FREEZE_LESSONS) * 100)}%` }]} /></View>
@@ -174,7 +174,7 @@ export function FriendBattlesCard({ friends }: { friends: readonly SocialPerson[
           </View>;
         })}
       </View> : null}
-      <Text style={styles.muted}>Coming soon: battles need a server referee so neither player can change the result. That part is still being built.</Text>
+      <Text style={styles.muted}>Coming soon. We are still building fair scoring.</Text>
     </Card>
   );
 }

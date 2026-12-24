@@ -127,13 +127,13 @@ export default function PlannerScreen() {
   return (
     <Screen width="content">
       <BackLink fallback={'/learn' as never} />
-      <PageHeader title="Your study planner" subtitle="Your timetable, and an optional study plan built from the course." />
+      <PageHeader title="Your study planner" subtitle="Your timetable and study plan." />
       {!ready ? <Text style={styles.body}>Loading your saved plans…</Text> : null}
       {error && !sheetOpen ? <InlineNotice tone="error" title="Planner issue" message={error} /> : null}
 
       <TimetableCalendar entries={entries} name={displayName} onAdd={(defaults) => openBlock(undefined, defaults)} onSelect={(entry) => openBlock(entry)} />
 
-      <SectionHeader title="Build a study plan" subtitle="Choose topics and a time period. GrAte Apex Hub will make a lesson path from published course material." style={styles.sectionHeader} />
+      <SectionHeader title="Build a study plan" subtitle="Choose topics and dates to get a day-by-day plan." style={styles.sectionHeader} />
 
       <Card style={styles.sectionCard}>
         <Text style={styles.label}>Topics</Text>
@@ -174,7 +174,7 @@ export default function PlannerScreen() {
             </Interactive>
           );})}
         </Card>
-      ) : plan ? <InlineNotice tone="info" title="Your topics are not available yet" message="The plan is saved. Its lesson path will appear when those topics have published lessons." /> : null}
+      ) : plan ? <InlineNotice tone="info" title="Your topics are not available yet" message="Saved. The lessons will show here once those topics have some." /> : null}
 
       <Sheet
         visible={sheetOpen}
@@ -200,7 +200,7 @@ export default function PlannerScreen() {
             {DAYS.map((value) => <Button key={value} label={value} size="sm" variant={day === value ? 'primary' : 'secondary'} onPress={() => setDay(value)} />)}
           </View>
           <Text style={styles.label}>Time</Text>
-          <Text style={styles.muted}>Use 24-hour time. An end time earlier than the start continues into the next day. Matching times means a full 24 hours; 24:00 means midnight at the end of this day.</Text>
+          <Text style={styles.muted}>Use 24-hour time. An earlier end time means the next day; 24:00 is midnight.</Text>
           <View style={styles.inputPair}>
             <TextInput value={start} onChangeText={setStart} placeholder="09:00" keyboardType="numbers-and-punctuation" accessibilityLabel="Start time, 24-hour format" style={[styles.input, styles.timeInput]} />
             <Text style={styles.body}>to</Text>

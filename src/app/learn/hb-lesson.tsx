@@ -35,6 +35,7 @@ import { glossaryOf } from '@/data/flashcards';
 import { buildLessonDeck, type DeckQuestion } from '@/data/lesson-cards';
 import { lessonDeckQuestions } from '@/data/lesson-practice-counts';
 import { Button } from '@/components/ui/button';
+import { Enter } from '@/components/ui/enter';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
@@ -249,10 +250,10 @@ function LegacyLessonScreen() {
 
   const reader = finished ? (
     <Card style={styles.finished}>
-      <Text style={styles.finishedEmoji}>🎉</Text>
+      <Enter kind="pop" style={styles.finishedMark}><Icon name="check" size={32} color={colors.background} strokeWidth={3} /></Enter>
       <Text style={styles.finishedTitle}>Lesson completed</Text>
       <Text style={styles.finishedText}>{finished.xp > 0 ? `+${finished.xp} XP · +${LESSON_COINS} Apex Coins · ${meta.title}` : `${meta.title} — already completed earlier.`}</Text>
-      <Text style={styles.finishedText}>What next? Test yourself, or drill the key points on flashcards.</Text>
+      <Text style={styles.finishedText}>What next?</Text>
       <View style={styles.finishedActions}>
         {course ? <Button label={savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : 'Practice questions'} onPress={() => { if (savedPractice) resumePractice(); else { setFinished(null); setTab('practice'); scroll.current?.scrollTo({ y: 0, animated: false }); } }} /> : null}
         <Button label={cards.length ? `Flashcards (${cards.length})` : 'Flashcards'} variant="secondary" onPress={() => { setFinished(null); setTab('cards'); scroll.current?.scrollTo({ y: 0, animated: false }); }} />
@@ -279,6 +280,8 @@ function LegacyLessonScreen() {
   );
 
   const extras = body.extras;
+  // The panel rises in when the tab or the section changes, never while the learner is inside one.
+  const panelKey = tab === 'read' ? `read:${finished ? 'done' : index}` : tab;
   const problems = problemsFor(meta.id);
   const tools = GENETICS_TOOLS[meta.id] ?? [];
   const pathways = pathwaysFor(meta.id);
@@ -330,15 +333,15 @@ function LegacyLessonScreen() {
         </View>
         {done ? <Pill label="Completed" tone="success" /> : <Pill label={`${Math.min(readCount, total)}/${total} sections`} tone="primary" />}
       </View>
-      {!finished && (meta.subject || tab === 'read') ? (
+      {!finished && tab === 'read' ? (
         // Studying is not just reading (owner, 2026-10-24): the step-by-step version, which
         // starts from the basics and builds up with short questions, is where to begin; the
         // reading below is the full notes to revise from. Same lesson, same progress.
         <PressableCard onPress={() => (meta.subject ? router.push(routes.lesson(meta.id, { layer: 'learn' })) : openTab('learn'))} accessibilityLabel="Learn this lesson step by step, from the basics" style={styles.modeCard}>
           <View style={styles.modeIcon}><Icon name="challenge" size={20} color={colors.onPrimary} /></View>
           <View style={styles.flex}>
-            <Text style={styles.modeTitle}>{midway ? 'Continue where you left off' : done ? 'Learn it again step by step' : 'New to this? Start here'}</Text>
-            <Text style={styles.modeText}>Learn this lesson step by step: it starts from the basics, explains the key words in plain language and builds up to the lecture, with short questions as you go. Then read the full notes below to revise.</Text>
+            <Text style={styles.modeTitle}>{midway ? 'Continue where you left off' : done ? 'Learn it again, step by step' : 'New to this? Start here'}</Text>
+            <Text style={styles.modeText}>Short steps from the basics, with questions as you go.</Text>
           </View>
           <View style={styles.modeGo}>
             <Text style={styles.modeGoText}>{midway ? 'Continue' : 'Start'}</Text>
@@ -355,12 +358,12 @@ function LegacyLessonScreen() {
       {tab === 'read' && !finished ? <ComputerTip id="lessons" /> : null}
       {wide ? (
         <View style={styles.columns}>
-          <View style={styles.main}>{panel}</View>
+          <Enter key={panelKey} style={styles.main}>{panel}</Enter>
           <View style={styles.side}>{tab === 'read' ? outline : null}</View>
         </View>
       ) : (
         <View style={styles.stack}>
-          {panel}
+          <Enter key={panelKey}>{panel}</Enter>
           {tab === 'read' ? outline : null}
         </View>
       )}
@@ -476,7 +479,7 @@ function createStyles(colors: ThemeColors) {
     outlineNum: { fontSize: 10.5, fontWeight: '800', color: colors.textSecondary },
     outlineText: { flex: 1, fontSize: 13, lineHeight: 18, color: colors.text },
     finished: { alignItems: 'center', gap: 10, padding: 26 },
-    finishedEmoji: { fontSize: 44 },
+    finishedMark: { width: 64, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.success },
     finishedTitle: { ...Type.title2, color: colors.text },
     finishedText: { fontSize: 15, color: colors.textSecondary, textAlign: 'center' },
     practicePanel: { alignItems: 'center', gap: 12, padding: 22 },

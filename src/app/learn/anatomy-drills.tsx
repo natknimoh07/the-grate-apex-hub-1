@@ -49,7 +49,7 @@ export default function AnatomyDrillsScreen() {
       <PageHeader
         eyebrow={micro ? 'Microanatomy' : embryo ? 'Embryology' : 'Gross anatomy'}
         title="Anatomy drills"
-        subtitle={micro ? 'Learn the tissue, not the picture. Count the layers, look at the shape and the nuclei, and find what the cells surround: then you can name a slide you have never seen.' : embryo ? 'Embryology is a story told in days and weeks. Here you put the steps in order, learn when each one happens, work out what goes wrong when a step fails, and learn the reason behind it.' : 'Reading where things lie is the slow way to learn it. Here you build the order yourself, reason out what an injury would hit, find each part on 3D models and lecture diagrams, and learn the reason behind each position.'}
+        subtitle={micro ? 'Learn to name a slide you have never seen.' : embryo ? 'What happens when, and what goes wrong.' : 'Learn where things are, and why.'}
       />
       <SegmentedControl
         label="Which anatomy?"

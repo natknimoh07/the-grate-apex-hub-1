@@ -368,7 +368,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
       <ReportSheet target={reportTarget} reporter={displayName || 'a learner'} onClose={() => setReportTarget(null)} onHide={hidePost} onDone={(message) => { setReportTarget(null); setNotice(message); }} />
       <Sheet visible={composeOpen} onClose={() => { setComposeOpen(false); setVisibility('everyone'); }} title="Create a post" subtitle="Share something with the GrAte Apex Hub community.">
         <View style={styles.composeSheet}>
-        <Text style={styles.muted}>Share how you’re feeling, what’s happening in your life, or anything you’d like your friends to know.</Text>
+        <Text style={styles.muted}>Share anything with your friends.</Text>
         <View style={styles.audienceSelector}>
           <Text style={styles.audienceLabel}>Who can see this?</Text>
           <View style={styles.audiencePills}>

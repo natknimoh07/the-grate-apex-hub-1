@@ -8,7 +8,7 @@ export default function TutorScreen() {
   return (
     <Screen width="content">
       <BackLink fallback={'/learn' as never} />
-      <PageHeader eyebrow="Learn together" title="AI voice tutor" subtitle="Talk through a topic, practise recall and ask follow-up questions out loud." />
+      <PageHeader eyebrow="Learn together" title="AI voice tutor" subtitle="Talk through a topic out loud." />
       <VoiceTutorPanel />
     </Screen>
   );

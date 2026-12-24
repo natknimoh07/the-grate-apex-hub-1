@@ -86,7 +86,7 @@ export default function ConferencesScreen() {
 
   return <Screen width="wide">
     <BackLink fallback="/social" />
-    <PageHeader title="Table Conferences" subtitle="Schedule a text-first study session with friends. Voice and video can connect here later." />
+    <PageHeader title="Table Conferences" subtitle="Plan a study session with friends." />
     {/* The deployed rules keep `calls` for the original app's voice calls, so scheduled
         sessions need their own collection and rule before they can be saved. */}
     <InlineNotice tone="info" title="Coming soon" message="Scheduled study sessions are being rebuilt on the shared database. You can’t schedule one yet." />
@@ -111,7 +111,7 @@ export default function ConferencesScreen() {
           })}</View>
           <Button label="Scheduling coming soon" loading={busy} disabled onPress={() => void create()} />
         </Card>
-        <SectionHeader title="Upcoming and recent" subtitle="Only conferences you host, are invited to, or can access through a group appear here." style={styles.section} />
+        <SectionHeader title="Upcoming and recent" subtitle="Sessions you host or are invited to." style={styles.section} />
         {conferences.length ? conferences.map((conf) => <Interactive key={conf.id} onPress={() => void open(conf)} accessibilityRole="button" style={styles.confRow}>
           <View style={styles.flex}><Text style={styles.confTitle}>{conf.name}</Text><Text style={styles.muted}>{conf.topic}</Text><Text style={styles.muted}>{new Date(conf.starts_at).toLocaleString()} · {conf.status}</Text></View>
         </Interactive>) : <Card style={styles.card}><Text style={styles.muted}>No conferences yet. Create one above.</Text></Card>}

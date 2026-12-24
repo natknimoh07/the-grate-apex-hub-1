@@ -91,7 +91,7 @@ export default function StudyGroupsScreen() {
   return (
     <Screen width="wide">
       <BackLink fallback={'/social' as never} />
-      <PageHeader title="Study groups" subtitle="Create your own room, work through assignments and discuss topics with classmates." />
+      <PageHeader title="Study groups" subtitle="Your own room to study and talk with classmates." />
 
       <Card style={styles.form}>
         <Text style={styles.heading}>Create a group</Text>
@@ -130,7 +130,7 @@ export default function StudyGroupsScreen() {
       {!loading && !groups.length && !error ? (
         <Card style={styles.empty}>
           <Icon name="social" size={24} color={colors.primaryText} />
-          <Text style={styles.body}>You are not in a group yet. Start one, then add friends who follow you back.</Text>
+          <Text style={styles.body}>No groups yet. Start one, then add friends who follow you back.</Text>
         </Card>
       ) : null}
       {groups.map((group) => (

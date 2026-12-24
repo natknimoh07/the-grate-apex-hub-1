@@ -39,21 +39,21 @@ export function DrillLaunchers({ drills, compact }: { drills: TopicDrills; compa
   const time = topicId === EMBRYOLOGY;
   const quiz: { icon: IconName; drill: DrillKind; detail: string }[] = time
     ? [
-        { icon: 'grid', drill: 'layers', detail: 'Put the steps of development in the order they happen.' },
-        { icon: 'clock', drill: 'when', detail: 'An event is given: pick when it happens, then see it on a timeline of the pregnancy.' },
-        { icon: 'warning', drill: 'cases', detail: 'One step fails: work out what the baby, or the pregnancy, is left with.' },
+        { icon: 'grid', drill: 'layers', detail: 'Put the steps of development in order.' },
+        { icon: 'clock', drill: 'when', detail: 'Pick when an event happens in the pregnancy.' },
+        { icon: 'warning', drill: 'cases', detail: 'One step fails: work out what follows.' },
       ]
     : [
-        { icon: 'grid', drill: 'layers', detail: 'Put structures in order — front to back, outside in, along a route.' },
-        { icon: 'warning', drill: 'cases', detail: 'An injury, a needle, a blockage: work out what it reaches or what follows.' },
-        { icon: 'search', drill: 'find', detail: 'A name is given: tap the part on a 3D model or a lecture diagram, as in a practical exam.' },
+        { icon: 'grid', drill: 'layers', detail: 'Put structures in the right order.' },
+        { icon: 'warning', drill: 'cases', detail: 'Work out what an injury or blockage does.' },
+        { icon: 'search', drill: 'find', detail: 'Tap the named part on a 3D model or diagram.' },
       ];
   const items: { icon: IconName; title: string; detail: string; count: number; why?: boolean; onPress: () => void }[] = [
     ...quiz.map(({ icon, drill, detail }) => ({ icon, title: drillTitle(topicId, drill), detail, count: drillQuestions(topicId, drill).length, onPress: () => router.push(routes.exam({ kind: 'drill', topic: topicId, drill, size })) })),
     {
       icon: 'info',
       title: whyTitle(topicId),
-      detail: time ? 'The reason behind a step. Reasons stick far better than lists.' : 'The reason behind a position. Reasons stick far better than lists.',
+      detail: time ? 'The reason behind a step.' : 'The reason behind a position.',
       count: drills.why.length,
       why: true,
       onPress: () => router.push(routes.anatomyWhy(topicId)),

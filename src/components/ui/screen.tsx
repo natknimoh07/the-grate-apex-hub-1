@@ -50,14 +50,15 @@ export const Screen = forwardRef<
   // The room the page really has (less the Ask AI panel while it is docked open).
   const windowWidth = useLayoutWidth();
   const tabBarScroll = useTabBarScroll();
-  // The page's Back button, back in the corner when the learner scrolls up (components/floating-back.tsx).
+  // The page's Back button (and a lesson's timer), back in the corners when the learner scrolls up
+  // (components/floating-back.tsx).
   const back = useFloatingBack();
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     tabBarScroll.onScroll(event);
     back.onScroll(event);
   };
   return (
-    <FloatingBackProvider value={back.setTarget}>
+    <FloatingBackProvider value={back.register}>
     <ScrollView
       {...tabBarScroll}
       onScroll={onScroll}
@@ -76,7 +77,7 @@ export const Screen = forwardRef<
       {children}
       <View style={styles.bottomSpace} />
     </ScrollView>
-    <FloatingBack target={back.target} visible={back.visible} />
+    <FloatingBack target={back.target} corner={back.corner} visible={back.visible} />
     </FloatingBackProvider>
   );
 });
@@ -206,11 +207,11 @@ function createStyles(colors: ThemeColors) {
       marginBottom: 12,
     },
     sectionText: { flex: 1, minWidth: 0 },
-    sectionTitle: { ...Type.title3, color: colors.text },
+    sectionTitle: { ...Type.title3, fontSize: 19, letterSpacing: -0.2, color: colors.text },
     sectionSubtitle: { fontSize: 13, color: colors.textSecondary, marginTop: 2, lineHeight: 18 },
     eyebrow: { ...Type.overline, color: colors.textTertiary, marginBottom: 6 },
     contextLine: { fontSize: 13, lineHeight: 18, fontWeight: '500', color: colors.textSecondary, marginBottom: 6 },
-    originateTitle: { fontSize: 26, lineHeight: 32, letterSpacing: -0.3 },
+    originateTitle: { fontSize: 28, lineHeight: 34, letterSpacing: -0.5 },
     originateSubtitle: { marginTop: 6, maxWidth: 640 },
     legacyHeader: { alignItems: 'flex-start', marginBottom: 16 },
     legacyTitle: { fontFamily: undefined, fontSize: 30, lineHeight: undefined, fontWeight: '800', letterSpacing: -0.5 },

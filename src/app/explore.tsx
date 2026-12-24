@@ -155,7 +155,7 @@ export default function ExploreScreen() {
   return (
     <Screen width="wide">
       <BackLink fallback={'/' as never} />
-      <PageHeader eyebrow="The GrAte Apex Hub guide" title="Explore" subtitle="A friendly guide to studying, connecting and growing with GrAte Apex Hub." />
+      <PageHeader eyebrow="The GrAte Apex Hub guide" title="Explore" subtitle="New ideas each week, and how the app works." />
 
       <View style={styles.finder}>
         <FindField />
@@ -186,15 +186,15 @@ export default function ExploreScreen() {
       {weeklySession ? <SectionHeader title={`${upcoming ? 'Next week' : 'This week'} · ${weeklySession.title}`} subtitle={`${weeklySession.summary} Begins ${weekLabel}.`} style={styles.section} /> : null}
 
       <View style={styles.weekPill}><Pill label={`This week · updated ${updated}`} tone="gold" /><Text style={styles.weekNote}>New concepts, connections and research every Monday.</Text></View>
-      <SectionHeader title="Medical concepts" subtitle="Two ideas from your course lessons this week." style={styles.firstSection} />
+      <SectionHeader title="Medical concepts" subtitle="This week’s ideas, mostly from your courses." style={styles.firstSection} />
       <CardGrid minItemWidth={280} maxColumns={2}>{concepts.map((item) => <DiscoveryCard key={item.id} item={item} />)}</CardGrid>
 
-      <SectionHeader title="Connections" subtitle="Follow a mechanism from foundational science to what it can mean in a clinical setting." style={styles.section} />
+      <SectionHeader title="Connections" subtitle="From basic science to the patient." style={styles.section} />
       <CardGrid minItemWidth={280} maxColumns={2}>{connections.map((item) => <DiscoveryCard key={item.id} item={item} />)}</CardGrid>
 
-      <SectionHeader title="Emerging research" subtitle="The newest peer-reviewed reviews and trials on this week’s themes (from Europe PMC), dated and labelled by study design. Research here is supplemental and does not replace course material." style={styles.section} />
+      <SectionHeader title="Emerging research" subtitle="New peer-reviewed studies from Europe PMC. Extra reading, not course material." style={styles.section} />
       {research.status === 'loading' ? <Text style={styles.weekNote}>Finding this week’s research…</Text> : null}
-      {research.status === 'offline' ? <Text style={styles.weekNote}>This week’s research couldn’t be loaded right now — showing earlier summaries.</Text> : null}
+      {research.status === 'offline' ? <Text style={styles.weekNote}>This week’s research did not load. Showing earlier summaries.</Text> : null}
       <CardGrid minItemWidth={280} maxColumns={2}>{sessionResearch.map((item) => <DiscoveryCard key={item.id} item={item} />)}{papers.map((item) => <LiveResearchCard key={item.id} item={item} />)}{earlierResearch.map((item) => <DiscoveryCard key={item.id} item={item} />)}</CardGrid>
       </>
       ) : null}
@@ -205,7 +205,7 @@ export default function ExploreScreen() {
         <Card style={styles.introCard}>
           <View style={styles.introBrand}><Icon name="sparkle" size={22} color={colors.accentText} /><Text style={styles.introLabel}>WELCOME TO GrAte Apex Hub</Text></View>
           <Text style={styles.introTitle}>Learn your way. Rise together.</Text>
-          <Text style={styles.introBody}>Bring your lecture material into focused lessons, practise with fresh questions, and return to concepts when they are due. Feed is your social space for Stories and community posts. Explore explains every feature, shares updates and shows what is coming next.</Text>
+          <Text style={styles.introBody}>Learn from your lectures, practise with questions, and review before you forget.</Text>
           {/* Start here: fills the card to the simulation's height with the four first steps. */}
           <View style={styles.startGrid}>
             {START_HERE.map((item) => (
@@ -235,9 +235,9 @@ export default function ExploreScreen() {
       <PwaInstallCard />
       <SectionHeader title="Better on a computer" subtitle="Five parts of the app that use a bigger screen well." style={styles.section} />
       <BetterOnComputerCard />
-      <SectionHeader title="Explore by theme" subtitle="Related features are grouped together. Open a theme for details, or try a short interactive walkthrough." style={styles.section} />
+      <SectionHeader title="Explore by theme" subtitle="Open a group for details, or try a short walkthrough." style={styles.section} />
       <ExploreFeatureGroups />
-      <SectionHeader title="GrAte Apex Hub feature guide" subtitle="A plain-language guide to the app, its systems and the features you can explore." style={styles.section} />
+      <SectionHeader title="GrAte Apex Hub feature guide" subtitle="How each part of the app works." style={styles.section} />
       {/* A guided tour of every feature (owner request: a simulation, not a wall of cards). */}
       <FeatureGuideSimulator />
       <Journey />
@@ -255,7 +255,7 @@ export default function ExploreScreen() {
 
       {part === 'about' ? (
       <>
-      <SectionHeader title="About GrAte Apex Hub" subtitle="A learning companion built around your course material and your study circle." style={styles.firstSection} />
+      <SectionHeader title="About GrAte Apex Hub" subtitle="Your courses and your study circle in one place." style={styles.firstSection} />
       <Card style={styles.aboutCard}>
         <Text style={styles.featureDescription}>{ABOUT_US}</Text>
       </Card>
@@ -358,7 +358,7 @@ function Journey() {
             </View>
           ))}
         </View>
-        <Text style={styles.ruleText}>Complete a lesson or quiz to earn a boost. Streak milestones and sharing the app also earn boosts. The strongest stored boost applies to your next lesson or quiz; boosts multiply XP gains only.</Text>
+        <Text style={styles.ruleText}>Earn boosts from lessons, quizzes, streaks and sharing. The strongest is used on your next lesson or quiz.</Text>
       </Card>
       <Card style={styles.ruleCard}>
         <View style={styles.ruleHeader}>
@@ -376,7 +376,7 @@ function Journey() {
     <View style={styles.journey}>
       <SectionHeader
         title="The GrAte Apex Hub journey"
-        subtitle="Lifetime XP carries you from Fresher to Immortal — 10,000,000 XP, the original GrAte Apex ranks. Each rank takes about two and a half times the last."
+        subtitle="From Fresher to Immortal (10,000,000 XP). Each rank needs about 2.5 times the last."
         style={styles.section}
       />
       {desktop ? (

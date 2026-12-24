@@ -329,7 +329,7 @@ export function NotificationCenter({ visible, onClose }: { visible: boolean; onC
         ]}
       />
       {groups.length === 0 ? (
-        <EmptyState icon="bell" title="Nothing new" message="Reviews that come due, streak reminders, milestones and new features appear here." />
+        <EmptyState icon="bell" title="Nothing new" message="Reviews, streak reminders and news appear here." />
       ) : (
         groups.map((group) => (
           <View key={group.title} style={styles.group}>

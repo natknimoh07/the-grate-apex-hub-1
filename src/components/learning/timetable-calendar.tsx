@@ -308,7 +308,7 @@ export function TimetableCalendar({ entries, name, onAdd, onSelect }: {
           ) : (
             <View style={styles.phoneEmpty}>
               <Text style={styles.agendaTitle}>Nothing planned for {anchor.toLocaleDateString(undefined, { weekday: 'long' })}.</Text>
-              <Text style={styles.agendaTime}>Tap Add to put a class or study block on this day. It repeats every week.</Text>
+              <Text style={styles.agendaTime}>Tap Add for a class or study block. It repeats weekly.</Text>
             </View>
           )
         ) : (
@@ -354,7 +354,7 @@ export function TimetableCalendar({ entries, name, onAdd, onSelect }: {
         <View style={styles.main}>{grid}</View>
       </View>
       {!wide ? side : null}
-      {entries.length === 0 ? <Text style={styles.empty}>Tap any hour, or Add, to put your first class or study block on the calendar.</Text> : null}
+      {entries.length === 0 ? <Text style={styles.empty}>Tap any hour, or Add, to start your timetable.</Text> : null}
     </Card>
   );
 }

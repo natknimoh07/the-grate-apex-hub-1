@@ -61,7 +61,7 @@ export function Glow({ children, color, radius: cornerRadius, active = true, sof
 }
 
 /**
- * Uniform tiles: every tile has the same layout (icon, title, up to three
+ * Uniform tiles: every tile has the same layout (icon, title, up to two
  * lines, an optional badge) and the same width and height, in every row; an
  * unfinished last row keeps its tiles the same size. `columns` is the most per
  * row; narrower space shows fewer.
@@ -115,7 +115,7 @@ function TileCards({ tiles, columns }: { tiles: readonly Tile[]; columns: number
                 <Text style={styles.title} numberOfLines={1}>{tile.title}</Text>
                 {tile.badge ? <Pill label={tile.badge} tone="gold" /> : null}
               </View>
-              <Text style={styles.detail} numberOfLines={3}>{tile.detail}</Text>
+              <Text style={styles.detail} numberOfLines={2}>{tile.detail}</Text>
             </View>
           </PressableCard>
         );
@@ -138,8 +138,8 @@ function createStyles(colors: ThemeColors) {
     text: { flex: 1, minWidth: 0, gap: 3 },
     head: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 24 },
     title: { ...Type.headline, color: colors.text, flexShrink: 1 },
-    // Room for all three lines on every tile, so every tile is the same height.
-    detail: { fontSize: 13.5, lineHeight: 20, minHeight: 60, color: colors.textSecondary },
+    // Room for both lines on every tile, so every tile is the same height.
+    detail: { fontSize: 13.5, lineHeight: 20, minHeight: 40, color: colors.textSecondary },
 
     // Phones: a square-ish tile, icon above the words.
     compactTile: { flexGrow: 1, padding: 14, gap: 6 },

@@ -1,6 +1,7 @@
 # Originate design system
 
-Status: adopted 2026-10-16. Applies to the **Originate** experience only. The
+Status: adopted 2026-10-16, refreshed 2026-12-23 at the owner's request (glass on floating
+layers, smooth transitions, shorter words). Applies to the **Originate** experience only. The
 Originals and Hybrid are faithful copies of the original app and keep their
 own look (`docs/experiences-architecture.md`).
 
@@ -55,14 +56,22 @@ vignette, doodles or pointer light in Originate.
 
 | Thing | Radius | Border | Shadow |
 | --- | --- | --- | --- |
-| Buttons, inputs, segmented controls, tags | 8 | 1px where needed | none |
-| Cards (when a card is right) | 12 | 1px `border` | none |
-| Sheets, dialogs, menus, toasts | 14 | 1px `border` | one soft shadow — the only shadows in the app |
+| Tags | 6 | 1px where needed | none |
+| Buttons, inputs, segmented controls | 10 | 1px where needed | none (the chosen segment is raised slightly) |
+| Cards (when a card is right) | 16 | 1px `border` | none |
+| Sheets, dialogs, menus, toasts | 22 | 1px `border` | one soft shadow |
+| Floating controls (tab bar, Back, timer, AI button) | round | glass edge | one soft shadow |
 | Avatars, switches, progress tracks | round | — | none |
 
-- No gradients on controls or surfaces. No glass or blur except under the
-  phone tab bar's solid fill (none).
-- Tags (`Pill`) are small rectangles with radius 4, not capsules.
+- No gradients on controls or surfaces.
+- **Glass** (owner, 2026-12-23) only on small layers that float over the page: the
+  phone tab bar, the floating Back and the floating lesson timer (`GlassLayer`).
+  Never on cards, rows or anything holding long text. The tint is the clearest one on
+  which the text still reaches WCAG AA over white and over black
+  (`src/data/glass-rules.ts`); without blur support, or with reduced transparency,
+  it is solid.
+- Tags (`Pill`) are small rectangles with radius 6, not capsules.
+- Control heights: 36 small, 44 normal, 52 large. Anything that floats is at least 44.
 
 ## Spacing
 
@@ -107,7 +116,8 @@ headings or inside coloured squares. No emoji in the interface.
 - **One primary button per screen** (solid blue): the thing the screen is for.
 - Secondary actions: outlined buttons or text links.
 - Labels say what happens: "Start review", "Continue lesson", "Save".
-- Hover darkens the fill or border slightly; press dims. No lift, no glow.
+- Hover: a card you can open rises 2px and its border turns blue; a button darkens.
+  Press: it shrinks a little (cards 0.985, buttons 0.97). No glow.
 
 ## States
 
@@ -123,20 +133,25 @@ Every list and data view designs all five:
 
 ## Motion
 
-Only motion that answers an action: a sheet sliding up, a selected tab
-indicator moving, a progress bar filling after an answer. No page fades, no
-ambient drifting backgrounds, no hover lifts. Everything respects reduced
-motion.
+Short motion that answers an action (owner, 2026-12-23): a sheet sliding up, the
+selected tab's pill moving, a progress bar filling, a page or a part of a page rising in
+(about 220 ms, `<Enter>`), a right answer's mark popping in. On the web it is CSS on
+transform and opacity only, never an endless script-driven loop, and scrolling never
+draws a page again: only crossing a threshold does (`src/data/fab-rules.ts`,
+`floating-back-rules.ts`). No ambient drifting backgrounds. Everything respects
+reduced motion.
 
 ## Writing
 
 Plain, specific and in the learner's words. Say what a thing is or does
 ("3 concepts due for review"), not how it feels ("Reach your peak!"). Buttons
-are verbs. Errors say what happened and how to fix it, without apologising.
+are verbs. A subtitle, tile detail, helper text or empty state is normally one short
+line (owner, 2026-12-23); background goes in a `Disclosure` or a `ClampText`. Never
+shorten away a warning, a privacy fact, a credit or a licence. Errors say what happened and how to fix it, without apologising.
 
 ## Phones
 
-Phones are designed, not shrunk: a docked bottom tab bar (five tabs, active
+Phones are designed, not shrunk: a floating glass tab bar (five tabs, active
 tab in blue, with Study as a raised round button in the middle — the owner's
 choice, since studying is the app's main job), full-width rows instead of grids of cards, the primary
 action within thumb reach, and nothing that only works on hover.
@@ -149,7 +164,8 @@ action within thumb reach, and nothing that only works on hover.
   `src/components/ui/text.tsx`.
 - Primitives that switch to these rules in Originate: `Card`, `PressableCard`,
   `Button`, `IconButton`, `Pill`, `SegmentedControl`, `Sheet`, `PageHeader`,
-  `SectionHeader`, `TileGrid`, `List` / `ListRow` (new), state views.
+  `SectionHeader`, `TileGrid`, `List` / `ListRow`, state views, `GlassLayer`, `Enter`,
+  `Disclosure`, `ClampText`, `AiFab`.
 - Shell: `components/atmosphere/` (plain page) and `floating-tab-bar.tsx`
-  (docked bar on phones and tablets). The desktop sidebar keeps its own design
+  (floating glass bar on phones and tablets). The desktop sidebar keeps its own design
   and is not restyled (owner's choice).

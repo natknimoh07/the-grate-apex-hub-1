@@ -177,7 +177,7 @@ export default function ProfileScreen() {
     <Card style={styles.socialCard}>
       <SectionHeader
         title="Your circle"
-        subtitle="Friends make the GrAte Apex Hub journey more social."
+        subtitle="Study is easier together."
         style={styles.noMargin}
         right={<Text style={styles.cardMeta}>{friends.length} friends</Text>}
       />
@@ -222,7 +222,7 @@ export default function ProfileScreen() {
   const recommendationsCard = (
     <Card style={styles.socialCard}>
       <SectionHeader title="People you may know" right={<Text style={styles.cardMeta}>{recommendations.length} suggestions</Text>} />
-      <Text style={styles.cardMeta}>Classmates and learners connected to your study circle.</Text>
+      <Text style={styles.cardMeta}>People you study with.</Text>
       {recommendations.map((person) => <RecommendedFriendRow key={person.userId} person={person} />)}
       {!recommendations.length ? (
         <Text style={styles.cardMeta}>{social.status === 'ready' ? 'No suggestions yet. Try again as more classmates join GrAte Apex Hub.' : 'Looking for classmates to recommend…'}</Text>
@@ -285,7 +285,7 @@ export default function ProfileScreen() {
   return (
     <Screen width="content">
       <BackLink fallback={'/' as never} />
-      <PageHeader title="You" subtitle="Your identity, connections and achievements." right={<IconButton icon="search" label="Find anything" onPress={() => setFindOpen(true)} />} />
+      <PageHeader title="You" subtitle="Your profile, friends and achievements." right={<IconButton icon="search" label="Find anything" onPress={() => setFindOpen(true)} />} />
       {identity}
       {menu}
       <AvatarPicker visible={avatarPickerOpen} onClose={() => setAvatarPickerOpen(false)} />

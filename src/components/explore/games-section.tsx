@@ -39,7 +39,7 @@ export function GamesEntry({ style }: { style?: StyleProp<ViewStyle> }) {
           <Text style={styles.title}>Games</Text>
           <Pill label={`${STUDY_GAMES.length} games`} tone="gold" />
         </View>
-        <Text style={styles.text} numberOfLines={2}>{list}. Study games for a quick break that still counts.</Text>
+        <Text style={styles.text} numberOfLines={2}>A quick break that still counts: {list}.</Text>
       </View>
       <View style={styles.go}>
         <Icon name="play" size={14} color={colors.onPrimary} filled />

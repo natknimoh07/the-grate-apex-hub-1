@@ -119,7 +119,7 @@ function HistoryContent({ code }: { code?: string }) {
   return (
     <Screen width="learning" contentStyle={styles.page}>
       <BackLink fallback={routes.liveQuizHost()} label="Live Quiz host" />
-      <PageHeader title="Quiz history" eyebrow="GRATEAPEX LIVE" subtitle="Review questions and correct answers from quizzes you have finished." />
+      <PageHeader title="Quiz history" eyebrow="GRATEAPEX LIVE" subtitle="Questions and answers from quizzes you finished." />
       {problem ? <Text style={styles.error}>{problem}</Text> : null}
       {quizzes.length ? quizzes.map((item) => (
         <Card key={item.code} style={styles.historyCard}>
@@ -129,7 +129,7 @@ function HistoryContent({ code }: { code?: string }) {
           </View>
           <Button label="Review answers" size="sm" variant="secondary" onPress={() => router.push(routes.liveQuizHistory(item.code))} />
         </Card>
-      )) : <Card style={styles.emptyCard}><SectionHeader title="No completed quizzes yet" subtitle="When you finish hosting a quiz, it will appear here with its questions and correct answers." /></Card>}
+      )) : <Card style={styles.emptyCard}><SectionHeader title="No completed quizzes yet" subtitle="Quizzes you host appear here with their answers." /></Card>}
     </Screen>
   );
 }
