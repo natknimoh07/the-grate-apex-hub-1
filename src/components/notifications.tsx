@@ -33,7 +33,8 @@ import { useQuestMarks } from '@/data/daily-quest';
 import { useStampStreak } from '@/data/stamp-streak';
 import { lessonSimulation } from '@/data/simulation-library';
 import { useSimulationRecords } from '@/data/simulation-progress';
-import { dueSimulations } from '@/data/simulations/progress-rules';
+import { dueSimulations } from '@/data/simulations/progress-rules';
+import { freshLink } from '@/lib/routes';
 
 type Filter = 'all' | 'learning' | 'updates';
 
@@ -242,7 +243,7 @@ export function DeviceNotificationBridge() {
   if (!toast) return null;
   return (
     <Interactive
-      onPress={() => { const href = toast.href; setToast(null); if (href) router.push(href); }}
+      onPress={() => { const href = toast.href; setToast(null); if (href) router.push(freshLink(String(href))); }}
       accessibilityRole="alert"
       accessibilityLabel={`${toast.title}. ${toast.body}`}
       style={styles.toast}
@@ -302,7 +303,7 @@ export function NotificationCenter({ visible, onClose }: { visible: boolean; onC
     markRead([item.id]);
     if (item.href) {
       onClose();
-      router.push(item.href);
+      router.push(freshLink(String(item.href)));
     }
   }
 

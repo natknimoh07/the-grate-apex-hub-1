@@ -63,7 +63,7 @@ export function buildNotifications({ memory, events, streak, lastActivityDate, x
       items.push({ id: `quest-daily-${day}`, group: 'learning', title: 'Have you done your Daily 10 today?', body: 'Ten mixed questions on what you are about to forget. Takes about three minutes.', at: today + QUEST_ASK_FROM.daily * 3_600_000, href: '/learn?open=daily' as Href, icon: 'reinforce', tone: 'primary' });
     }
     if (!quest.weakestDone && (quest.weakestLeft ?? 0) > 0 && hour >= QUEST_ASK_FROM.weakest) {
-      items.push({ id: `quest-weakest-${day}`, group: 'learning', title: 'Have you practised your weakest 20?', body: 'The questions you miss most are waiting. A few minutes now makes them stick.', at: today + QUEST_ASK_FROM.weakest * 3_600_000, href: routes.learn(), icon: 'challenge', tone: 'warning' });
+      items.push({ id: `quest-weakest-${day}`, group: 'learning', title: 'Have you practised your weakest 20?', body: 'The questions you miss most are waiting. A few minutes now makes them stick.', at: today + QUEST_ASK_FROM.weakest * 3_600_000, href: '/learn?open=weakest' as Href, icon: 'challenge', tone: 'warning' });
     }
     if (!quest.stampDone && hour >= QUEST_ASK_FROM.stamp) {
       items.push({ id: `quest-stamp-${day}`, group: 'learning', title: 'Have you stamped a friend today?', body: 'Send a friend a question. Stamp every day for more XP each time.', at: today + QUEST_ASK_FROM.stamp * 3_600_000, href: '/social' as Href, icon: 'sparkle', tone: 'gold' });

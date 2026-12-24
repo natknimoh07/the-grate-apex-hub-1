@@ -12,7 +12,7 @@ import {
 
 test('every feature is in the catalogue once, with a page to try it', () => {
   assert.deepEqual(FEATURES.map((feature) => feature.id), [...FEATURE_IDS]);
-  for (const feature of FEATURES) assert.match(feature.href, /^\/[a-z]/, feature.id);
+  for (const feature of FEATURES) assert.match(feature.href, /^\/(\?open=)?[a-z]/, feature.id);
 });
 
 test('pages map to features', () => {

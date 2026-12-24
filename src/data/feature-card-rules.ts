@@ -13,16 +13,6 @@ const HB2_ONLY: ReadonlySet<FeatureId> = new Set<FeatureId>(['mock', 'label', 'a
 // Starts from the end of a quiz, so there is no page to open.
 const NO_PAGE: ReadonlySet<FeatureId> = new Set<FeatureId>(['stumps']);
 
-/** Where the card's button opens, when it is not the feature's own page. */
-const OPENS: Partial<Record<FeatureId, string>> = {
-  lessons: '/learn?part=courses',
-  practice: '/learn?part=courses',
-  daily: '/learn?open=daily',
-  weakest: '/learn?open=weakest',
-  pairs: '/learn?part=practise',
-  stories: '/',
-};
-
 export type CardFeature = Feature & { reason: 'never' | 'lapsed' };
 
 export type CardInput = {
@@ -59,7 +49,7 @@ export function cardFeatures(input: CardInput): CardFeature[] {
     return true;
   };
   const opens = (feature: Feature) =>
-    feature.id === 'flashcards' ? `/learn/hb-lesson?lesson=${encodeURIComponent(input.lastLessonId ?? '')}&tab=cards` : OPENS[feature.id] ?? feature.href;
+    feature.id === 'flashcards' ? `/learn/hb-lesson?lesson=${encodeURIComponent(input.lastLessonId ?? '')}&tab=cards` : feature.href;
   const never = spottableUnused(input.unused, tally.since, now).list;
   // Longer ago than a month: by its last counted use, or (used before counting began) once a month has been counted.
   const last = lastUses(tally);

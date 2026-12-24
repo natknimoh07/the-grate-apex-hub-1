@@ -29,12 +29,12 @@ const photoDoc = await peek(`posts/${photo.id}`);
 check('a photo post is uploaded (stand-in, not the real Cloudinary) and saved with its Cloudinary address', uploads.length === 1 && photoDoc?.media?.length === 1 && photoDoc.media[0].t === 'image' && photoDoc.media[0].url.startsWith('https://res.cloudinary.com/'), photoDoc);
 
 await signInAs(b);
-check('liking adds one like (and a like document)', (await community.togglePostLike(post.id)) === true && (await peek(`posts/${post.id}`)).likeCount === 1 && Boolean(await peek(`posts/${post.id}/likes/${b.uid}`)));
+check('liking adds one like (and a like document)', (await community.setPostLike(post.id, true)) === undefined && (await peek(`posts/${post.id}`)).likeCount === 1 && Boolean(await peek(`posts/${post.id}/likes/${b.uid}`)));
 let feed = await community.listCommunityFeed();
 const mine = feed.find((p) => p.id === post.id);
 check('the feed shows the post, its author name and my like', mine?.author_name === a.username && mine.reactions === 1 && mine.my_reaction === 'like', mine);
 check('an original-app post shows its title above the body', feed.find((p) => p.id === 'oldpost1')?.body === 'Exam tips?\n\nHow did you revise anatomy?');
-check('unliking removes it again', (await community.togglePostLike(post.id)) === false && (await peek(`posts/${post.id}`)).likeCount === 0);
+check('unliking removes it again', (await community.setPostLike(post.id, false)) === undefined && (await peek(`posts/${post.id}`)).likeCount === 0);
 await community.addPostComment(post.id, 'Great summary, thanks!');
 const comments = await community.listPostComments(post.id);
 check('a comment is saved as a reply and counted', comments.length === 1 && comments[0].author_name === b.username && (await peek(`posts/${post.id}`)).replyCount === 1, comments);

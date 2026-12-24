@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 import Animated, { Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
@@ -9,11 +9,13 @@ import { MOTION, SPRING } from '@/constants/motion';
 import { ORadius } from '@/constants/originate';
 import { elevation, isDesktopWidth, Radius, Type, type ThemeColors } from '@/constants/theme';
 import { useExperience } from '@/hooks/use-experience';
-import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { useSheetDrag } from '@/hooks/use-sheet-drag';
+import { useCloseOnBack } from '@/lib/close-on-back';
 
 /**
  * One overlay pattern for the whole app:
- *   phones  → a bottom sheet in the thumb zone (drag handle, rounded top)
+ *   phones  → a bottom sheet in the thumb zone (rounded top; pull it down from any part to close)
  *   desktop → a centred dialog
  * Escape (web) and the Android back button close it; so does the scrim.
  */
@@ -43,6 +45,11 @@ export function Sheet({
   const reduceMotion = useReducedMotion();
   const [mounted, setMounted] = useState(visible);
   const progress = useSharedValue(0);
+  const drag = useSharedValue(0);
+  const panel = useRef<View>(null);
+  const scrollY = useRef(0);
+  const dragHandlers = useSheetDrag({ enabled: mounted && visible && !desktop, panel, scrollY, drag, onClose });
+  useCloseOnBack(visible, onClose);
 
   // Mount immediately on open; stay mounted until the exit animation ends.
   if (visible && !mounted) setMounted(true);
@@ -50,6 +57,8 @@ export function Sheet({
   useEffect(() => {
     if (!mounted) return;
     if (visible) {
+      drag.value = 0;
+      scrollY.current = 0;
       progress.value = reduceMotion ? withTiming(1, { duration: MOTION.micro }) : withSpring(1, SPRING.gentle);
     } else {
       const duration = reduceMotion ? MOTION.micro : MOTION.standard;
@@ -62,13 +71,13 @@ export function Sheet({
       const backstop = setTimeout(() => setMounted(false), duration + 150);
       return () => clearTimeout(backstop);
     }
-  }, [visible, mounted, progress, reduceMotion]);
+  }, [visible, mounted, progress, drag, reduceMotion]);
 
-  const scrimStyle = useAnimatedStyle(() => ({ opacity: Math.min(1, progress.value) }));
+  const scrimStyle = useAnimatedStyle(() => ({ opacity: Math.min(1, progress.value) * (1 - Math.min(0.7, drag.value / 700)) }));
   const panelStyle = useAnimatedStyle(() =>
     desktop
       ? { opacity: Math.min(1, progress.value), transform: [{ scale: 0.96 + 0.04 * Math.min(1, progress.value) }] }
-      : { transform: [{ translateY: (1 - progress.value) * Math.min(640, windowHeight) }] }
+      : { transform: [{ translateY: (1 - progress.value) * Math.min(640, windowHeight) + drag.value }] }
   );
 
   if (!mounted) return null;
@@ -80,6 +89,8 @@ export function Sheet({
           <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close" accessibilityRole="button" />
         </Animated.View>
         <Animated.View
+          ref={panel as never}
+          {...dragHandlers}
           accessibilityViewIsModal
           style={[
             styles.panel,
@@ -99,7 +110,7 @@ export function Sheet({
             </View>
             <IconButton icon="close" label="Close" onPress={onClose} size={36} />
           </View>
-          <ScrollView contentContainerStyle={styles.body} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
+          <ScrollView onScroll={(event) => { scrollY.current = event.nativeEvent.contentOffset.y; }} scrollEventThrottle={16} contentContainerStyle={styles.body} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
             {children}
           </ScrollView>
           {footer ? <View style={styles.footer}>{footer}</View> : null}

@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-24-back-and-pull-down",
+      "date": "2026-12-24",
+      "title": "Pull pop-ups down, and a better Back",
+      "points": [
+        "On a phone, pull any pop-up down to close it, from the bar at its top or any part of it.",
+        "Back after a review or questions returns you to where you started them, on the phone’s Back button too.",
+        "“Try it” and “Edit” open the exact thing, likes show at once, and Settings is at the top of You."
+      ]
+    },
+    {
       "id": "2026-12-24-cheers-arrive",
       "date": "2026-12-24",
       "title": "Congratulations reach your friends",

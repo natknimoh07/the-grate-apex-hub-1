@@ -1,4 +1,4 @@
-import { type Href, router, usePathname } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
@@ -25,6 +25,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useCornerCard } from '@/hooks/use-corner-card';
 import { useFeatureStanding } from '@/hooks/use-feature-standing';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { freshLink } from '@/lib/routes';
 
 const SOCIAL: readonly FeatureId[] = ['battles', 'liveQuiz', 'groups', 'messages', 'stories'];
 const iconFor = (id: FeatureId): IconName => (id === 'ai' ? 'sparkle' : id === 'focus' ? 'timer' : id === 'planner' ? 'calendar' : id === 'lessons' ? 'lesson' : SOCIAL.includes(id) ? 'social' : 'reinforce');
@@ -153,7 +154,7 @@ function FeatureCard({ blocked }: { blocked: boolean }) {
           size="sm"
           onPress={() => {
             close();
-            router.push((/[?&](part|open)=/.test(feature.href) ? `${feature.href}&t=${Date.now()}` : feature.href) as Href);
+            router.push(freshLink(feature.href));
           }}
         />
       </View>

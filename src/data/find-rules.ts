@@ -21,13 +21,6 @@ export const KIND_LABEL: Record<FindKind, string> = {
   course: 'Course', topic: 'Topic', lesson: 'Lesson', tool: 'Study tool', page: 'Page', setting: 'Setting',
 };
 
-// Tools that start from Study: where they open. The others use their own page.
-const OPENS: Partial<Record<FeatureId, string>> = {
-  practice: '/learn?part=practise',
-  pairs: '/learn?part=practise',
-  daily: '/learn?part=practise',
-  weakest: '/learn?part=practise',
-};
 // Not a place of its own: "Lessons" is what the lesson results are, and stumps start after a quiz.
 const LEFT_OUT: readonly FeatureId[] = ['lessons', 'stumps', 'stories'];
 const SOCIAL: readonly FeatureId[] = ['battles', 'liveQuiz', 'groups', 'messages'];
@@ -37,7 +30,7 @@ const TOOLS: readonly FindItem[] = FEATURES.filter((feature) => !LEFT_OUT.includ
   kind: 'tool',
   title: feature.name,
   detail: feature.blurb,
-  href: OPENS[feature.id] ?? feature.href,
+  href: feature.href,
   icon: feature.id === 'ai' ? 'sparkle' : SOCIAL.includes(feature.id) ? 'social' : 'reinforce',
   words: feature.id === 'highYield' ? 'past questions past papers exam predicted' : feature.id === 'ai' ? 'chat ask assistant tutor' : feature.id === 'mock' ? 'exam test' : feature.id === 'drills' ? 'micrograph histology slides microanatomy tissue 3d embryology timeline days weeks' : undefined,
 }));

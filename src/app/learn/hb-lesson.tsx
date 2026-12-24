@@ -76,7 +76,7 @@ export default function LegacyLessonRoute() {
   return <LegacyLessonScreen key={param(params.lesson) ?? ''} />;
 }
 
-const tabFrom = (name: string | undefined): ToolTab => (name === 'cards' || name === 'glossary' || name === 'learn' || name === 'lamla' || name === 'problems' || name === 'pathway' || name === 'kinetics' || name === 'identify' ? name : 'read');
+const tabFrom = (name: string | undefined): ToolTab => (name === 'cards' || name === 'practice' || name === 'glossary' || name === 'learn' || name === 'lamla' || name === 'problems' || name === 'pathway' || name === 'kinetics' || name === 'identify' ? name : 'read');
 
 function LegacyLessonScreen() {
   const drafts = useQuizDrafts();
@@ -221,7 +221,8 @@ function LegacyLessonScreen() {
   const savedPractice = course ? findLessonPractice(drafts, course.id, meta.id) : undefined;
   // Built when pressed: its `attempt` stamp must be new each time, or the open practice page shows the old run.
   const startPractice = (choice: PracticeChoice = {}) => { if (course) router.push(routes.legacyPractice({ course: course.id, lesson: meta.id, lessonCount: choice.count, lessonSource: choice.source })); };
-  const resumePractice = () => { if (savedPractice) router.push(resumeHref(savedPractice)); };
+  // Back from the questions returns to the lesson, not to its "Lesson completed" card (owner, 2026-12-24).
+  const resumePractice = () => { if (savedPractice) { setFinished(null); router.push(resumeHref(savedPractice)); } };
   const practicePanel = course ? (
     <LessonPracticePanel lesson={{ id: meta.id, course: meta.course, subject: meta.subject, qids: meta.qids }} aiLesson={aiLesson} resumeLabel={savedPractice ? resumeLabel(savedPractice) : undefined} onStart={startPractice} onResume={resumePractice} />
   ) : null;
@@ -257,7 +258,7 @@ function LegacyLessonScreen() {
       <View style={styles.finishedActions}>
         {course ? <Button label={savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : 'Practice questions'} onPress={() => { if (savedPractice) resumePractice(); else { setFinished(null); setTab('practice'); scroll.current?.scrollTo({ y: 0, animated: false }); } }} /> : null}
         <Button label={cards.length ? `Flashcards (${cards.length})` : 'Flashcards'} variant="secondary" onPress={() => { setFinished(null); setTab('cards'); scroll.current?.scrollTo({ y: 0, animated: false }); }} />
-        <Button label="Learn by answering" variant="secondary" onPress={() => (meta.subject ? router.push(routes.lesson(meta.id, { layer: 'learn' })) : openTab('learn'))} />
+        <Button label="Learn by answering" variant="secondary" onPress={() => { if (meta.subject) { setFinished(null); router.push(routes.lesson(meta.id, { layer: 'learn' })); } else openTab('learn'); }} />
         <Button label="Back to the course" variant="secondary" onPress={() => router.push(course ? routes.legacyCourse(course.id) : routes.learn())} />
       </View>
       <StudyAids body={body} />

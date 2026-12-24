@@ -32,7 +32,8 @@ import { getRankProgress } from '@/data/ranks';
 import { useAvatarUrl, useDisplayName } from '@/data/user';
 import { getRecommendedFriends, personName, sendFriendRequest, useSocial, type SocialRecommendation, getPublicProfile } from '@/data/social';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-import { friendlyError } from '@/lib/errors';
+import { friendlyError } from '@/lib/errors';
+import { routes } from '@/lib/routes';
 
 type MenuItem = { icon: IconName; label: string; detail: string; href: Href };
 
@@ -166,7 +167,7 @@ export default function ProfileScreen() {
           </View>
         </View>
         <View style={styles.identityActions}>
-          <Button label={displayName ? 'Edit name' : 'Set your name'} size="sm" variant="ghost" onPress={() => router.push('/settings' as Href)} />
+          <Button label={displayName ? 'Edit name' : 'Set your name'} size="sm" variant="ghost" onPress={() => router.push(routes.settings('profile', 'name'))} />
           <Button label="Change picture" size="sm" variant="ghost" onPress={() => setAvatarPickerOpen(true)} />
         </View>
       </View>
@@ -285,7 +286,12 @@ export default function ProfileScreen() {
   return (
     <Screen width="content">
       <BackLink fallback={'/' as never} />
-      <PageHeader title="You" subtitle="Your profile, friends and achievements." right={<IconButton icon="search" label="Find anything" onPress={() => setFindOpen(true)} />} />
+      <PageHeader title="You" subtitle="Your profile, friends and achievements." right={(
+        <View style={styles.headerActions}>
+          <IconButton icon="search" label="Find anything" onPress={() => setFindOpen(true)} />
+          <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
+        </View>
+      )} />
       {identity}
       {menu}
       <AvatarPicker visible={avatarPickerOpen} onClose={() => setAvatarPickerOpen(false)} />
@@ -455,6 +461,7 @@ function createStyles(colors: ThemeColors) {
       borderColor: colors.primaryBorder,
     },
     levelBadgeText: { fontSize: 12, fontWeight: '800', color: colors.primaryText },
+    headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     identityActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
     statGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
     stat: {

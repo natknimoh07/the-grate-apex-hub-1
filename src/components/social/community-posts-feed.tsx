@@ -22,7 +22,7 @@ import { StumpCard, useStumpQuestion } from '@/components/social/stump-card';
 import { PollComposer, PostPoll } from '@/components/social/poll-card';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Sheet } from '@/components/ui/sheet';
-import { addPostComment, deletePostComment, createCommunityPost, createPollPost, createVoicePost, deleteCommunityPost, displayBody, listCommunityFeed, listPostsBy, listPostComments, recordPostView, togglePostLike, type CommunityMedia, type CommunityPost } from '@/data/community';
+import { addPostComment, deletePostComment, createCommunityPost, createPollPost, createVoicePost, deleteCommunityPost, displayBody, listCommunityFeed, listPostsBy, listPostComments, recordPostView, setPostLike, type CommunityMedia, type CommunityPost } from '@/data/community';
 import { personName, type SocialPerson, useSocial } from '@/data/social';
 import { useDisplayName } from '@/data/user';
 import { useAuth } from '@/hooks/use-auth';
@@ -34,7 +34,9 @@ import { PostDetail, type PostComment } from '@/components/social/post-detail';
 import { MediaCarousel, postMedia } from '@/components/social/media-carousel';
 import { discardVoiceClip, VoiceClipRecorder, type VoiceClip } from '@/components/social/voice-clip';
 import { VoiceNotePlayer } from '@/components/social/voice-note';
-import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { latestWins } from '@/lib/latest-wins';
+import { useOpenLink } from '@/hooks/use-open-link';
 
 
 // Posts this learner chose "Not interested" for (this device only).
@@ -51,6 +53,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [composeOpen, setComposeOpen] = useState(false);
+  useOpenLink('post', () => { if (showComposer) setComposeOpen(true); });
   const [draft, setDraft] = useState('');
   const [media, setMedia] = useState<CommunityMedia[]>([]);
   const [busy, setBusy] = useState(false);
@@ -185,14 +188,21 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
     finally { setBusy(false); }
   }
 
-  async function like(post: CommunityPost) {
-    try {
-      const liked = await togglePostLike(post.id);
-      setPosts((all) => all.map((item) => item.id === post.id ? { ...item, my_reaction: liked ? 'like' : null, reactions: Math.max(0, item.reactions + (liked ? 1 : -1)) } : item));
-      setSelectedPost((item) => item?.id === post.id ? { ...item, my_reaction: liked ? 'like' : null, reactions: Math.max(0, item.reactions + (liked ? 1 : -1)) } : item);
-    } catch (caught) {
-      setError(getErrorMessage(caught, 'Could not update this reaction.'));
-    }
+  // The heart answers the tap at once and is saved behind it (owner, 2026-12-24); it goes back if the save fails.
+  const showLike = useCallback((id: string, on: boolean) => {
+    const apply = (item: CommunityPost): CommunityPost => (item.id !== id || Boolean(item.my_reaction) === on ? item
+      : { ...item, my_reaction: on ? 'like' : null, reactions: Math.max(0, item.reactions + (on ? 1 : -1)) });
+    setPosts((all) => all.map(apply));
+    setSelectedPost((item) => (item ? apply(item) : item));
+  }, []);
+  const [saveLike] = useState(() => latestWins(setPostLike, (id, saved, caught) => {
+    showLike(id, saved);
+    setError(getErrorMessage(caught, 'Could not update this reaction.'));
+  }));
+  function like(post: CommunityPost) {
+    const on = !post.my_reaction;
+    showLike(post.id, on);
+    void saveLike(post.id, on);
   }
 
   async function sharePost(post: CommunityPost) {

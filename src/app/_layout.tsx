@@ -1,4 +1,6 @@
 import '@/lib/web-guards';
+// Before the router: it takes the phone's Back while a pop-up is open.
+import '@/lib/close-on-back';
 import { rememberReturnTo, takeReturnTo } from '@/lib/return-to';
 import { DarkTheme, DefaultTheme, type Href, ThemeProvider, useRouter, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';

@@ -62,7 +62,7 @@ export async function enableDeviceNotifications(): Promise<DeviceNotificationRes
     id: 'grateapex-notifications-enabled',
     title: 'Notifications are on',
     body: 'GrAte Apex Hub will alert you about the updates you choose.',
-    href: '/settings',
+    href: '/settings?section=notifications',
   });
   return { granted: true };
 }

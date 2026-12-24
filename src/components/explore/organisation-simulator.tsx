@@ -23,7 +23,7 @@ const TABS: Record<string, TabInfo> = {
   '/': { title: 'Feed', detail: 'Stories and posts from everyone. Like, comment, repost, and tap a name to open their profile and follow them.' },
   '/social': { title: 'Connect', detail: 'Find classmates, create study groups, discuss assignments and message accepted friends.' },
   '/learn': { title: 'Study', detail: 'Your class’s courses — lessons section by section, practice in four question types, Apex Challenges, your week and your goals.' },
-  '/explore': { title: 'Explore', detail: 'Learn what each feature does, see announcements and discover what’s being built.' },
+  '/explore': { title: 'Explore', detail: 'Learn what each feature does, see the latest updates and discover what’s being built.' },
   '/profile': { title: 'You', detail: 'Your profile, achievements, progress and settings — including the interface and theme you chose.' },
 };
 

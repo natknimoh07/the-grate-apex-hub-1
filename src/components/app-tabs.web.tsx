@@ -21,7 +21,8 @@ import { SidePanelHost } from '@/components/side-panel';
 import { SidebarResizeHandle } from '@/components/sidebar-resize';
 import { useTabBarLocked } from '@/components/tab-bar-visibility';
 import { useTabBarMode } from '@/data/navigation-settings';
-import { useExperience } from '@/hooks/use-experience';
+import { useExperience } from '@/hooks/use-experience';
+import { pageHistoryRouter } from '@/lib/page-history';
 
 /**
  * Web navigation shell.
@@ -120,7 +121,9 @@ export default function AppTabs() {
         <View style={[styles.tabs, styles.row]}>
         <View style={styles.tabs}>
         <Tabs
-          backBehavior="history"
+          // One entry per visit, in step with the browser's Back (lib/page-history.ts).
+          backBehavior="fullHistory"
+          UNSTABLE_router={pageHistoryRouter}
           // Each page has its own crash screen (components/crash-boundary.tsx); the navigation stays.
           screenLayout={({ children }) => <FreezeWhenBlurred>{children}</FreezeWhenBlurred>}
           tabBar={({ navigation }) =>

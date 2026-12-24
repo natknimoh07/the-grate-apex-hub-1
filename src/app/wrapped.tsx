@@ -38,7 +38,8 @@ import { auth } from '@/lib/firebase';
 import { API_BASE, LIVE_SITE } from '@/lib/live-site';
 import { shareCardOutside, shareNotice } from '@/lib/share-card';
 import { drawWrappedPicture } from '@/lib/wrapped-share-image';
-import { playWrappedEffect, setWrappedSound, soundAvailable, startWrappedMusic, stopWrappedMusic, useWrappedSoundOn } from '@/lib/wrapped-sound';
+import { playWrappedEffect, setWrappedSound, soundAvailable, startWrappedMusic, stopWrappedMusic, useWrappedSoundOn } from '@/lib/wrapped-sound';
+import { freshLink } from '@/lib/routes';
 
 // /wrapped — Apex Wrapped (owner, 2026-12-12): the learner's year as story pages, the
 // features they use most and the ones they have not tried, and a picture to share.
@@ -359,7 +360,7 @@ export default function WrappedScreen() {
   const played = Object.values(results).filter((r): r is { pick: number | string; verdict: GuessVerdict } => Boolean(r) && r !== 'skipped');
   const score = scoreLine(played.filter((r) => r.verdict === 'right').length, played.length);
   const unused = notSpotted.list;
-  const open = (feature: Feature) => router.push(feature.href as Href);
+  const open = (feature: Feature) => router.push(freshLink(feature.href));
   const empty = !hasWrapped(stats);
   const entering = ENTERING[index % ENTERING.length];
   const onGold = page === 'share';

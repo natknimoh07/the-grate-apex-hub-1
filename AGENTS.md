@@ -889,6 +889,14 @@ Do not reset, revert, or overwrite unrelated user changes.
 
 Do not make destructive Git operations unless explicitly requested.
 
+**Back, pop-ups and direct links** (owner, 2026-12-24):
+
+* **One Back.** The app's Back, the phone's and the browser's follow one list of visited pages (`src/lib/page-history.ts`, used by both tab shells with `backBehavior="fullHistory"`; tests in `tests/page-history.test.mjs`). After questions or a review, Back goes to where they were started: open results with `router.replace`, and add any new question page to `QUESTION_PAGES`. Never use `window.history` directly in a page.
+* **Pop-ups** use `Sheet`: on a phone it is pulled down from any part to close (`src/hooks/use-sheet-drag.ts`; a control with its own dragging sets `touch-action: none`). A pop-up built on `Modal` instead calls `useCloseOnBack` so the phone's Back closes it first.
+* **Buttons open the thing itself**, not the page it is on ("Try it", "Edit"): `/learn?open=lesson|practice|flashcards|daily|weakest|pairs`, `/?open=post|story`, `/social?battle=new`, `routes.settings(section)`. Pass such links through `freshLink` so they work twice.
+* **Likes** show at once and are saved behind the tap (`src/lib/latest-wins.ts`).
+* Explore has no Announcements section: updates are only in What's new.
+
 ## Collaborating, Git and deploying (owner rules)
 
 * **Branch and remote:** work on `master`; the remote is `origin` = `github.com/natknimoh07/the-grate-apex-hub-1`. `previous-origin` is an old leftover: never push there.

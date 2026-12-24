@@ -15,6 +15,7 @@ import { isAnswerComplete, isAnswerCorrect } from '@/data/questions';
 import { createLearningRecordId } from '@/data/learning-sync';
 import { claimScheduledMockAttempt, getScheduledMockAttempt, saveScheduledMockAttempt, submitScheduledMockAttempt } from '@/data/scheduled-mock-api';
 import { mockAttemptKey, mockWindowState, SCHEDULED_MOCKS } from '@/data/mock-exams/scheduled-mocks';
+import { useCloseOnBack } from '@/lib/close-on-back';
 import { routes } from '@/lib/routes';
 import { useThemedStyles } from '@/hooks/use-theme';
 
@@ -35,24 +36,16 @@ export default function MockSessionScreen() {
   const [startedAt, setStartedAt] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
-  const allowNavigation = useRef(false);
+  const [leaving, setLeaving] = useState(false);
   const [exitRequest, setExitRequest] = useState(0);
   useEffect(() => {
     if (!progress || saved?.mockEvent?.status !== 'started') return;
     const back = () => { setExitRequest((count) => count + 1); return true; };
     const subscription = BackHandler.addEventListener('hardwareBackPress', back);
-    if (typeof window !== 'undefined') {
-      const onPopState = () => {
-        if (allowNavigation.current) return;
-        setExitRequest((count) => count + 1);
-        window.history.pushState({ scheduledMock: true }, '', window.location.href);
-      };
-      window.history.pushState({ scheduledMock: true }, '', window.location.href);
-      window.addEventListener('popstate', onPopState);
-      return () => { subscription.remove(); window.removeEventListener('popstate', onPopState); };
-    }
     return () => subscription.remove();
   }, [Boolean(progress), saved?.mockEvent?.status]);
+  // The browser's Back asks first too.
+  useCloseOnBack(Boolean(progress) && saved?.mockEvent?.status === 'started' && !leaving, () => setExitRequest((count) => count + 1));
 
   useEffect(() => {
     if (!mock) { setLoading(false); return; }
@@ -152,7 +145,7 @@ export default function MockSessionScreen() {
       const done: QuizDraft = { ...submitting, answers: result.answers, elapsed: result.timeSeconds, savedAt: Date.now(), mockEvent: { status: 'submitted', startedAt: saved.mockEvent.startedAt, attemptId: attempt.id, score: attempt.score } };
       const stored = await submitScheduledMockAttempt(done);
       setSaved(stored ?? done);
-      allowNavigation.current = true;
+      setLeaving(true);
       router.replace(routes.results(stored?.mockEvent?.attemptId ?? attempt.id));
     } catch (problem) {
       console.warn('Could not submit scheduled mock:', problem);

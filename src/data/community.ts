@@ -705,12 +705,14 @@ export async function sendCheerNote(to: string, id: string, text: string): Promi
   return outcome;
 }
 
-/** Like or unlike; returns whether the post is now liked. */
-export async function togglePostLike(postId: string): Promise<boolean> {
+/** Like or unlike a post; one already that way is left alone, so its count stays right. */
+export async function setPostLike(postId: string, on: boolean): Promise<void> {
   const me = await myUsername();
   await feedReady();
   const likeRef = doc(feedDb, 'posts', postId, 'likes', me.uid);
   const liked = (await getDoc(likeRef)).exists();
+  likedPostsOf(me.uid).set(postId, liked);
+  if (liked === on) return;
   const batch = writeBatch(feedDb);
   if (liked) batch.delete(likeRef);
   else batch.set(likeRef, { username: me.username, createdAt: serverTimestamp() });
@@ -723,7 +725,6 @@ export async function togglePostLike(postId: string): Promise<boolean> {
       if (typeof d?.authorUid === 'string') void notifyAccount(d.authorUid, me, 'like', String(d.title || d.body || ''), { kind: 'like', post: postId }, `like_${postId}_${me.uid}`);
     }).catch(() => undefined);
   }
-  return !liked;
 }
 
 /**

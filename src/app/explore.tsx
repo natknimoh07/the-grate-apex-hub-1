@@ -27,7 +27,7 @@ import { CONTACT_EMAIL, openContactEmail, openWhatsAppGroup, WHATSAPP_HELP_GROUP
 import { routes } from '@/lib/routes';
 import { usePagePart } from '@/hooks/use-page-part';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-import { EXPLORE_TEAM, getExploreAnnouncements, getItemsByCategory, type ExploreAnnouncement, type ExploreItem } from '@/data/explore';
+import { EXPLORE_TEAM, getItemsByCategory, type ExploreItem } from '@/data/explore';
 import { ABOUT_US } from '@/data/about';
 import { useWeeklyExploreSession } from '@/data/weekly-explore';
 import { EXPLORE_PER_SECTION, weeklyCoursePicks } from '@/data/weekly-explore-picks';
@@ -108,19 +108,12 @@ ${item.authors}` : ''}</Text>
   );
 }
 
-function AnnouncementCard({ item }: { item: ExploreAnnouncement }) {
-  const colors = useTheme();
-  const styles = useThemedStyles(createStyles);
-  const label = item.status === 'available' ? 'Available' : item.status === 'preview' ? 'Preview' : 'Coming soon';
-  return <Card style={styles.announcementCard}><View style={styles.announcementHeader}><Icon name="sparkle" size={18} color={colors.accentText} /><Pill label={`${new Date(`${item.publishedAt}T00:00:00`).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })} · ${label}`} tone="gold" /></View><Text style={styles.featureTitle}>{item.title}</Text><Text style={styles.featureDescription}>{item.summary}</Text></Card>;
-}
-
 // The four first steps, under the welcome (links to the real places).
 const START_HERE: readonly { icon: 'learn' | 'home' | 'social' | 'sparkle'; label: string; detail: string; href: string }[] = [
-  { icon: 'learn', label: 'Study a lesson', detail: 'Pick up your class curriculum', href: '/learn' },
-  { icon: 'home', label: 'Share a post', detail: 'Stories, photos and videos', href: '/' },
+  { icon: 'learn', label: 'Study a lesson', detail: 'Pick up your class curriculum', href: '/learn?part=courses&open=lesson' },
+  { icon: 'home', label: 'Share a post', detail: 'Stories, photos and videos', href: '/?open=post' },
   { icon: 'social', label: 'Find classmates', detail: 'Follow people and make friends', href: '/social/friends' },
-  { icon: 'sparkle', label: 'Make it yours', detail: 'Interface and theme', href: '/settings' },
+  { icon: 'sparkle', label: 'Make it yours', detail: 'Interface and theme', href: '/settings?section=interface' },
 ];
 
 // Explore in four parts (2026-12-23; it was one page about 13 phone screens long). Discovery is still first.
@@ -248,8 +241,6 @@ export default function ExploreScreen() {
       <>
       <SectionHeader title="What’s new" subtitle="The latest changes to the app, newest first." style={styles.firstSection} />
       <UpdateNotes />
-      <SectionHeader title="Announcements" subtitle="Dated product updates, kept separate from medical research." style={styles.section} />
-      <CardGrid minItemWidth={270} maxColumns={2}>{getExploreAnnouncements().map((item) => <AnnouncementCard key={item.id} item={item} />)}</CardGrid>
       </>
       ) : null}
 

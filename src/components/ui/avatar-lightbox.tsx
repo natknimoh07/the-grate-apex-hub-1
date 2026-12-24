@@ -4,13 +4,15 @@ import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from 'react-n
 import { Avatar } from '@/components/ui/avatar';
 import { IconButton } from '@/components/ui/icon-button';
 import { Interactive } from '@/components/ui/interactive';
-import { Text } from '@/components/ui/text';
+import { Text } from '@/components/ui/text';
+import { useCloseOnBack } from '@/lib/close-on-back';
 
 type AvatarProps = ComponentProps<typeof Avatar>;
 
 /** A profile picture shown large on a dark backdrop. Tap anywhere, press Close or Escape to dismiss. */
 export function AvatarLightbox({ visible, onClose, uri, name }: { visible: boolean; onClose: () => void; uri?: string | null; name?: string | null }) {
   const { width, height } = useWindowDimensions();
+  useCloseOnBack(visible, onClose);
   const size = Math.round(Math.min(width - 48, height - 160, 480));
   return (
     <Modal transparent visible={visible} animationType="fade" onRequestClose={onClose} statusBarTranslucent>

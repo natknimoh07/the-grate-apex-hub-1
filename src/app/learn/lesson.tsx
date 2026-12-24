@@ -145,6 +145,14 @@ function LessonPlayer({
     if (lesson) router.push(routes.legacyLesson(lesson.id));
   };
 
+  // Back from the questions returns to the lesson, not to its "Lesson completed" card (owner, 2026-12-24).
+  const openQuiz = (masteryCheck = false) => {
+    if (!lesson) return;
+    setFinish(null);
+    if (completed && view === 'learn') setChoosing(true);
+    router.push(routes.lessonQuiz(lesson.id, { masteryCheck }));
+  };
+
   // Start (or resume) the lesson session once.
   useEffect(() => {
     if (!lesson || classLocked) return;
@@ -327,7 +335,7 @@ function LessonPlayer({
           );
         })}
         <Interactive
-          onPress={() => router.push(routes.lessonQuiz(lesson.id, { masteryCheck: !completed }))}
+          onPress={() => openQuiz(!completed)}
           disabled={quizSize === 0}
           style={({ hovered }) => [styles.outlineRow, hovered && styles.outlineHover]}
         >
@@ -384,7 +392,7 @@ function LessonPlayer({
             </Text>
           ))}
           <View style={styles.doneActions}>
-            {quizSize > 0 ? <Button label="Take the lesson quiz" trailing="→" onPress={() => router.push(routes.lessonQuiz(lesson.id))} /> : null}
+            {quizSize > 0 ? <Button label="Take the lesson quiz" trailing="→" onPress={() => openQuiz()} /> : null}
             {nextLesson ? (
               <Button label={`Next: ${nextLesson.title}`} variant="secondary" onPress={() => router.push(routes.lesson(nextLesson.id))} />
             ) : null}
@@ -479,7 +487,7 @@ function LessonPlayer({
             </Card>
           ) : !finish ? (
             <View style={styles.doneActions}>
-              {quizSize > 0 ? <Button label="Take the lesson quiz" onPress={() => router.push(routes.lessonQuiz(lesson.id))} /> : null}
+              {quizSize > 0 ? <Button label="Take the lesson quiz" onPress={() => openQuiz()} /> : null}
               {nextLesson ? (
                 <Button label={`Next: ${nextLesson.title}`} variant="secondary" onPress={() => router.push(routes.lesson(nextLesson.id))} />
               ) : null}
@@ -513,7 +521,7 @@ function LessonPlayer({
   }
 
   function openTab(next: LessonTab) {
-    if (next === 'quiz') router.push(routes.lessonQuiz(lesson!.id, { masteryCheck: !completed }));
+    if (next === 'quiz') openQuiz(!completed);
     else if (next === 'ask' || next === 'cards' || next === 'tutor' || next === 'pathway') openAi(next);
     else goTo(next);
   }

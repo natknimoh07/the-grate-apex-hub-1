@@ -67,11 +67,12 @@ export function BattlesCard() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // `/social?battle=<course id>`: straight to a new battle on that course (Med Term Scramble's race button).
+  // `/social?battle=<course id>`: straight to a new battle on that course (Med Term Scramble's race button);
+  // `battle=new` leaves the course to choose.
   const { battle: wanted } = useLocalSearchParams<{ battle?: string }>();
   useEffect(() => {
     if (!wanted) return;
-    setCourseKey(`hb:${wanted}`);
+    if (wanted !== 'new') setCourseKey(`hb:${wanted}`);
     setPicking(true);
     setOpen(true);
     router.setParams({ battle: '' });

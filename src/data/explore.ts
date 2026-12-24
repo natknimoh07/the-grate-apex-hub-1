@@ -54,14 +54,6 @@ export type ExploreItem = {
   };
 };
 
-export type ExploreAnnouncement = {
-  id: string;
-  title: string;
-  summary: string;
-  publishedAt: string;
-  status: 'available' | 'preview' | 'coming-soon';
-};
-
 export type ExploreGuideEntry = { title: string; detail: string; status: 'available' | 'limited' | 'coming-soon' };
 export type ExploreTeamMember = { name: string; role: string; icon: 'sparkle' | 'profile' };
 export const EXPLORE_TEAM: readonly ExploreTeamMember[] = [
@@ -314,11 +306,6 @@ const exploreItems: ExploreItem[] = [
   },
 ];
 
-const announcements: readonly ExploreAnnouncement[] = [
-  { id: 'explore-discovery-restored', title: 'Medical discovery returns to Explore', summary: 'Explore now brings concepts, mechanism-to-clinic connections and carefully qualified research summaries alongside the GrAte Apex Hub feature guide.', publishedAt: '2026-10-05', status: 'preview' },
-  { id: 'community-foundations', title: 'Social learning foundations', summary: 'Posts, groups and friend messaging now share the GrAte Apex Hub community data model. Planning and text-first conference work is joining that foundation.', publishedAt: '2026-10-05', status: 'preview' },
-];
-
 export const EXPLORE_GUIDE: readonly ExploreGuideEntry[] = [
   { title: 'Feed', detail: 'Stories and posts from people: photos, videos and study moments that you can like, comment on and reshare.', status: 'available' },
   { title: 'HB1 courses', detail: 'All 13 HB1 Semester 1 and Semester 2 courses from the original app: lessons read one section at a time with tappable key words, figures and study aids, then practice from the original question banks. Your answers go through the same spaced-review engine as the rest of Study: due questions come back, and wrong ones wait in Fix your mistakes.', status: 'available' },
@@ -377,10 +364,6 @@ export function getItemsByCategory(category: ExploreCategory): ExploreItem[] {
 
 export function getExploreItem(id: string | undefined): ExploreItem | undefined {
   return exploreItems.find((item) => item.id === id);
-}
-
-export function getExploreAnnouncements(): readonly ExploreAnnouncement[] {
-  return announcements;
 }
 
 // "New" highlights recently added GRATEAPEX features only.

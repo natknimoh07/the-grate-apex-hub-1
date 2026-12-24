@@ -49,7 +49,7 @@ export function FeedSideRail() {
             <Text style={styles.sub} numberOfLines={1}>{displayName}</Text>
           </View>
         </Interactive>
-        <Interactive onPress={() => router.push('/settings' as Href)} accessibilityRole="link" style={styles.textButton}>
+        <Interactive onPress={() => router.push(routes.settings('profile', 'name'))} accessibilityRole="link" style={styles.textButton}>
           <Text style={[styles.link, { color: colors.primaryText }]}>Edit</Text>
         </Interactive>
       </View>

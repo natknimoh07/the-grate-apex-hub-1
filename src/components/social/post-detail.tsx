@@ -24,7 +24,8 @@ import { isDesktopWidth, Radius, Type, type ThemeColors } from '@/constants/them
 import { type CommunityPost, displayBody } from '@/data/community';
 import { personName, type SocialPerson } from '@/data/social';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-import { routes } from '@/lib/routes';
+import { routes } from '@/lib/routes';
+import { useCloseOnBack } from '@/lib/close-on-back';
 
 export type PostComment = {
   id: string; author_id: string; author_name?: string | null; body: string; created_at: string;
@@ -74,6 +75,7 @@ export function PostDetail({
   const colors = useTheme();
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
+  useCloseOnBack(true, onClose);
   const input = useRef<RNTextInput>(null);
   const focusInput = useCallback(() => input.current?.focus(), []);
   // Long-press (or tap, on touch screens) a comment for its options, like a message.

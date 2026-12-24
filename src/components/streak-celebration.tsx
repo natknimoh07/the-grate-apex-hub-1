@@ -20,7 +20,8 @@ import { MOTION, SPRING } from '@/constants/motion';
 import { Type, type ThemeColors } from '@/constants/theme';
 import type { StreakCelebrationData } from '@/data/streak-celebration';
 import { useThemedStyles } from '@/hooks/use-theme';
-import { routes } from '@/lib/routes';
+import { routes } from '@/lib/routes';
+import { useCloseOnBack } from '@/lib/close-on-back';
 
 // ── Message copy ───────────────────────────────────────────────────────────────
 
@@ -143,6 +144,7 @@ type Props = {
 export function StreakCelebrationModal({ data, onDismiss }: Props) {
   const styles = useThemedStyles(createStyles);
   const reduced = useReducedMotion();
+  useCloseOnBack(true, onDismiss);
 
   const backdropOpacity = useSharedValue(0);
   const cardOpacity = useSharedValue(0);

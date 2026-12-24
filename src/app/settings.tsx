@@ -154,6 +154,14 @@ export default function SettingsScreen() {
   const savedName = useDisplayName();
   const [nameDraft, setNameDraft] = useState(savedName ?? '');
   const [nameSaved, setNameSaved] = useState(false);
+  // "Edit name" (You, Home): the cursor is already in the box.
+  const nameInput = useRef<{ focus: () => void } | null>(null);
+  const { edit, t: editStamp } = useLocalSearchParams<{ edit?: string; t?: string }>();
+  useEffect(() => {
+    if (edit !== 'name') return;
+    const timer = setTimeout(() => nameInput.current?.focus(), 250);
+    return () => clearTimeout(timer);
+  }, [edit, editStamp]);
 
   // Authentication session.
   const { user } = useAuth();
@@ -336,6 +344,7 @@ export default function SettingsScreen() {
         <Text style={styles.optionDescription}>{nameSaved && !nameChanged ? 'Saved.' : 'Shown on Feed as "Doc. <name>".'}</Text>
         <View style={styles.nameInputRow}>
           <TextInput
+            ref={nameInput as never}
             style={styles.nameInput}
             value={nameDraft}
             onChangeText={(text) => {

@@ -11,7 +11,8 @@ import { STORY_BACKGROUNDS, listStoryViewers, recordStoryView, type CommunitySto
 import { useSocial } from '@/data/social';
 import { replyToStory, STORY_REACTIONS, STORY_REPLY_MAX } from '@/data/story-replies';
 import { markStorySeen } from '@/data/story-views';
-import { poster } from '@/lib/media-urls';
+import { poster } from '@/lib/media-urls';
+import { useCloseOnBack } from '@/lib/close-on-back';
 
 // The full-screen story viewer, built to behave like Instagram:
 //  - one progress bar per story of the person on screen
@@ -60,6 +61,7 @@ export function StoryViewer({
 }) {
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
+  useCloseOnBack(true, onClose);
   // A phone fills the screen; on a wide screen the story is a tall 9:16 card in the middle.
   const wide = width > 560;
   const cardHeight = wide ? Math.min(height - 32, 920) : height;

@@ -32,6 +32,11 @@ function query(params: Record<string, string | number | boolean | undefined | nu
   return parts.length ? `?${parts.join('&')}` : '';
 }
 
+/** A link that opens one thing on a page (`?open=`, `?part=`, `?section=`), made to work again the next time it is pressed. */
+export function freshLink(href: string): Href {
+  return (/[?&](part|section|open|battle)=/.test(href) && !/[?&]t=/.test(href) ? `${href}&t=${Date.now()}` : href) as Href;
+}
+
 export const routes = {
   home: () => '/' as Href,
   onboarding: (options: { replay?: boolean } = {}) => `/onboarding${query({ replay: options.replay ? 1 : undefined })}` as Href,
@@ -39,6 +44,8 @@ export const routes = {
   learn: () => '/learn' as Href,
   learnEnvironment: (selection: { classId: string; semester: number }) =>
     `/learn${query({ viewClass: selection.classId, viewSemester: selection.semester })}` as Href,
+  /** Settings, opened on one section (data/settings-sections.ts). */
+  settings: (section: string, edit?: 'name') => `/settings${query({ section, edit, t: Date.now() })}` as Href,
   progress: () => '/progress' as Href,
   explore: () => '/explore' as Href,
 
@@ -58,7 +65,7 @@ export const routes = {
     valid(lessonId) ? (`/learn/simulation${query({ lesson: lessonId })}` as Href) : fallback('simulation', '/learn'),
   /** Every Physiology simulation, with the ones to come back to first. */
   simulations: () => '/learn/physiology?tab=simulations' as Href,
-  legacyLesson: (lessonId: string | null | undefined, section?: number, tab?: 'cards' | 'glossary' | 'learn' | 'lamla') =>
+  legacyLesson: (lessonId: string | null | undefined, section?: number, tab?: 'cards' | 'glossary' | 'learn' | 'lamla' | 'practice') =>
     valid(lessonId) ? (`/learn/hb-lesson${query({ lesson: lessonId, section, tab, t: tab === 'learn' ? Date.now() : undefined })}` as Href) : fallback('legacyLesson', '/learn'),
   legacyPractice: (options: {
     course: string; lesson?: string; lessonCount?: number; lessonSource?: 'app' | 'past'; set?: string; setCount?: number | 'all'; pastTopic?: string; pastTopicCount?: number; apex?: boolean; review?: 'due' | 'missed';

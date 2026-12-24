@@ -172,7 +172,11 @@ export default function LearnScreen() {
       return;
     }
     setRequestedFuture(null);
-    if (sameClassSelection(selection, ownSelection)) router.replace(routes.learn());
+    if (sameClassSelection(selection, ownSelection)) {
+      // Back to the learner's own class: the class browser has done its job.
+      setBrowseOpen(false);
+      router.replace(routes.learn());
+    }
     else router.replace(routes.learnEnvironment(selection));
   }
 
@@ -369,22 +373,23 @@ export default function LearnScreen() {
   );
 
   // Study, organised in sections (courses, practise and plan, your progress), with uniform tiles.
-  async function openWeakest() {
+  // `go`: a link that opened this page only for this is replaced, so Back returns to where it was pressed.
+  async function openWeakest(go: typeof router.push = router.push) {
     if (openingWeakest) return;
     setOpeningWeakest(true);
     try {
       const ids = await prepareWeakest(memory);
-      if (ids.length > 0) router.push(routes.exam({ kind: 'weakest' }, ids));
+      if (ids.length > 0) go(routes.exam({ kind: 'weakest' }, ids));
     } finally {
       setOpeningWeakest(false);
     }
   }
-  async function openPairs() {
+  async function openPairs(go: typeof router.push = router.push) {
     if (openingPairs) return;
     setOpeningPairs(true);
     try {
       const ids = await preparePairDrill(pairs, studied);
-      if (ids.length > 0) router.push(routes.exam({ kind: 'pairs' }, ids));
+      if (ids.length > 0) go(routes.exam({ kind: 'pairs' }, ids));
     } finally {
       setOpeningPairs(false);
     }
@@ -408,9 +413,31 @@ export default function LearnScreen() {
   useFocusEffect(useCallback(() => {
     if (openedWeakestFromLink.current === linkKey || param(params.open) !== 'weakest' || weakest === 0 || weakestDone) return;
     openedWeakestFromLink.current = linkKey;
-    void openWeakest();
+    void openWeakest(router.replace);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- started once per link
   }, [params.open, weakest, weakestDone, linkKey]));
+  // /learn?open=lesson|practice|flashcards|pairs ("Try it", Find anything, Explore): straight to that thing, once.
+  // What it needs may still be loading; when there is nothing to open, the page's own part shows.
+  const openedItemFromLink = useRef<string | null>(null);
+  const nextLesson = lessonAction?.kind === 'resume-lesson' || lessonAction?.kind === 'start-lesson' || lessonAction?.kind === 'next-topic' ? lessonAction.href : null;
+  const lastLessonId = [...progress.completedLessons].sort((a, b) => (progress.lessonCompletedAt[b] ?? 0) - (progress.lessonCompletedAt[a] ?? 0))[0];
+  useFocusEffect(useCallback(() => {
+    const wanted = param(params.open);
+    if (!wanted || openedItemFromLink.current === linkKey) return;
+    if (wanted === 'pairs' && pairs.length > 0) {
+      openedItemFromLink.current = linkKey;
+      void openPairs(router.replace);
+      return;
+    }
+    // Practice and flashcards are the last finished lesson's; before any is finished, the next lesson comes first.
+    const href = wanted === 'lesson' || ((wanted === 'practice' || wanted === 'flashcards') && !lastLessonId) ? nextLesson
+      : wanted === 'practice' ? routes.legacyLesson(lastLessonId, undefined, 'practice')
+      : wanted === 'flashcards' ? routes.legacyLesson(lastLessonId, undefined, 'cards') : null;
+    if (!href) return;
+    openedItemFromLink.current = linkKey;
+    router.replace(href);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- opened once per link
+  }, [params.open, linkKey, nextLesson, lastLessonId, pairs.length]));
   // Today's quest rows (owner, 2026-12-22): each quest opens its own thing.
   function questStep(step: QuestId) {
     if (step === 'daily') openDaily();

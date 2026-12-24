@@ -13,6 +13,7 @@ import { FloatingTabBar } from '@/components/floating-tab-bar';
 import { hidesBottomBar, NAV_ITEMS } from '@/components/nav-items';
 import { MOTION } from '@/constants/motion';
 import { useExperience } from '@/hooks/use-experience';
+import { pageHistoryRouter } from '@/lib/page-history';
 
 // Navigation for Android and iOS (web has its own app-tabs.web.tsx, which
 // moves these destinations into a left rail on desktop).
@@ -43,7 +44,8 @@ export default function AppTabs() {
       {experience === 'originate' ? <Atmosphere mood={mood} /> : <LegacyBackground lively={mood === 'lively' || mood === 'expressive'} />}
       <Tabs
         // Back (incl. Android back button) returns to the page you came from.
-        backBehavior="history"
+        backBehavior="fullHistory"
+        UNSTABLE_router={pageHistoryRouter}
           // Each page has its own crash screen (components/crash-boundary.tsx); the navigation stays.
           screenLayout={({ children }) => <CrashBoundary>{children}</CrashBoundary>}
         tabBar={({ navigation }) =>

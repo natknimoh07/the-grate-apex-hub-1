@@ -21,7 +21,8 @@ import { personName, refreshSocial, type FriendActivity, useSocial } from '@/dat
 import { useAvatarUrl, useDisplayName } from '@/data/user';
 import { type ThemeColors, Type } from '@/constants/theme';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-import { friendlyError } from '@/lib/errors';
+import { friendlyError } from '@/lib/errors';
+import { useOpenLink } from '@/hooks/use-open-link';
 
 /** Feed built only from friend profiles and activity. */
 export function SocialActivityFeed({ children, showActivity = true }: { children?: ReactNode; showActivity?: boolean }) {
@@ -32,6 +33,7 @@ export function SocialActivityFeed({ children, showActivity = true }: { children
   const avatarUrl = useAvatarUrl();
   const [stories, setStories] = useState<CommunityStory[]>([]);
   const [storyOpen, setStoryOpen] = useState(false);
+  useOpenLink('story', () => setStoryOpen(true));
   const [storyDraft, setStoryDraft] = useState('');
   const [storyMedia, setStoryMedia] = useState<CommunityMedia | undefined>();
   const [storyBusy, setStoryBusy] = useState(false);

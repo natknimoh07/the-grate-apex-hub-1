@@ -1,4 +1,4 @@
-import { type Href, router, useSegments } from 'expo-router';
+import { router, useSegments } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
@@ -14,7 +14,8 @@ import { Type, type ThemeColors } from '@/constants/theme';
 import { readClassSelection } from '@/data/class-curriculum';
 import { FIXED_ITEMS, findItems, type FindItem, KIND_LABEL, SUGGESTED_IDS } from '@/data/find-rules';
 import { useAuth } from '@/hooks/use-auth';
-import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { freshLink } from '@/lib/routes';
 
 const SUGGESTED = SUGGESTED_IDS.map((id) => FIXED_ITEMS.find((item) => item.id === id)).filter((item): item is FindItem => Boolean(item));
 const CLOSED_ON = ['login', 'onboarding', 'privacy', 'terms', 'widget', 'games'];
@@ -82,9 +83,7 @@ function FindBody({ classId, semester }: { classId?: string; semester?: number }
 
   const openItem = (item: FindItem) => {
     setFindOpen(false);
-    // `t`: the same link can be opened again after the learner has moved around that page.
-    const link = /[?&](part|section|open)=/.test(item.href) ? `${item.href}&t=${Date.now()}` : item.href;
-    router.push(link as Href);
+    router.push(freshLink(item.href));
   };
 
   return (
