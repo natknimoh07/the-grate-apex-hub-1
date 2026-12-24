@@ -4,8 +4,9 @@
 //
 // The videos play in YouTube's own player and are credited to the channel. `words` are the
 // signs the teacher lists in the video's own description (never guessed); `more` means the
-// list we could read was cut short. There is no question bank: each lesson is practised with a sheet
-// made from its own signs (data/sign-practice.ts) and the teacher's exercise videos.
+// list we could read was cut short. Questions come from the course book and slides the owner gave
+// (data/sign-questions.ts, data/sign-pictures.ts); practice sheets from the lesson's own signs
+// (data/sign-practice.ts). They are not in a course question bank.
 //
 // Lesson ids are `gsl-<two digits>` so their completions are saved like the other HB1 lessons
 // (data/legacy-ids.ts). Never change an id: progress is kept by it.
@@ -45,7 +46,7 @@ export const SIGN_LESSONS: readonly SignLesson[] = [
   ] },
   { id: 'gsl-09', semester: 1, part: 'Lessons', title: 'Lesson 9: Position and Everyday Words', videos: [{ id: '0o-HdlYJUcQ', length: '14:09', words: list('wait, talk, always, help, idea, stop, on, in, out, under, toilet/washroom, for, because, and, about, after, before, send, call, put, take, give, same/alike, different, dirty, improve, decline, accept') }] },
   { id: 'gsl-10', semester: 1, part: 'Lessons', title: 'Lesson 10', videos: [{ id: 'jQB0ol2hfk0', length: '12:30', words: list('group, can’t, make, with'), more: true }] },
-  // The teacher's own exercises ("GSL Exercise 1 new" to 7). YouTube does not say which lesson each belongs to.
+  // The teacher's own exercises ("GSL Exercise 1 new" to 7). They are matched to the book's exercises by number.
   { id: 'gsl-41', semester: 1, part: 'Exercises', title: 'Exercise 1', videos: [{ id: '2vstsNUxRfs', length: '2:44' }] },
   { id: 'gsl-42', semester: 1, part: 'Exercises', title: 'Exercise 2', videos: [{ id: 'l48_Ahcy7k8', length: '5:03' }] },
   { id: 'gsl-43', semester: 1, part: 'Exercises', title: 'Exercise 3', videos: [{ id: 'QGLYMyaoU88', length: '6:07' }] },

@@ -1,9 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { BackLink } from '@/components/learning/nav-bits';
 import { SignPractice } from '@/components/learning/sign-practice';
+import { SignGallery, SignQuiz } from '@/components/learning/sign-quiz';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
@@ -19,13 +20,15 @@ import { markQuest } from '@/data/daily-quest';
 import { lessonCompletionXp } from '@/data/learning/xp-rules';
 import { completeLesson, useProgress } from '@/data/progress';
 import { SIGN_LANGUAGE_CHANNEL, signLesson, signLessonsOf, type SignLesson } from '@/data/sign-language';
-import { lessonSheet, MIXED_SIZE, mixedSheet, spellingSheet, type SignSheet } from '@/data/sign-practice';
+import { lessonSheet, MIXED_SIZE, mixedSheet, spellingSheet } from '@/data/sign-practice';
+import { DEAFNESS, exerciseQuestions, factCount, factQuestions, mixedPictureQuestions, pictureQuestions, sentenceCount, sentenceQuestions, signRows } from '@/data/sign-questions';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
 
 // /learn/sign-language?semester=1|2[&lesson=gsl-01] — Ghanaian Sign Language, HB1 (data/sign-language.ts):
-// a list of video lessons; the open one shows its video, the signs it teaches, its practice sheets
-// (data/sign-practice.ts) and "I have learned these signs". At the end, a sheet of signs from the lessons done.
+// a list of video lessons; the open one shows its video, the signs it teaches, its questions
+// (data/sign-questions.ts), its practice sheets (data/sign-practice.ts) and "I have learned these signs".
+// At the end, signs from the lessons done, mixed together.
 export default function SignLanguageRoute() {
   const params = useLocalSearchParams<{ semester?: string | string[]; lesson?: string | string[] }>();
   const lesson = signLesson(param(params.lesson));
@@ -40,7 +43,9 @@ function SignLanguageScreen({ semester, first }: { semester: 1 | 2; first: strin
   const [openId, setOpenId] = useState<string | null>(first);
   const lessons = signLessonsOf(semester);
   const done = lessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
-  const mixed = mixedSheet(lessons.filter((lesson) => progress.completedLessons.includes(lesson.id)));
+  const finished = lessons.filter((lesson) => progress.completedLessons.includes(lesson.id));
+  const mixed = mixedSheet(finished);
+  const drawn = finished.filter((lesson) => lesson.part === 'Lessons' && signRows(lesson.id).length).map((lesson) => lesson.id);
   const parts = [...new Set(lessons.map((lesson) => lesson.part))];
 
   return (
@@ -60,6 +65,15 @@ function SignLanguageScreen({ semester, first }: { semester: 1 | 2; first: strin
           <Text style={styles.link}>Videos by {SIGN_LANGUAGE_CHANNEL.teacher}, {SIGN_LANGUAGE_CHANNEL.name} on YouTube</Text>
         </Interactive>
       </Card>
+      {semester === 1 ? (
+        <View style={styles.part}>
+          <SectionHeader title="Deafness and sign language" />
+          <Card style={styles.header}>
+            <Text style={styles.text}>Hearing, hearing loss, Deaf culture and the story of sign language in Ghana.</Text>
+            <Tools tools={[{ id: 'facts', label: `Answer ${factCount(DEAFNESS)} questions`, open: (close) => <SignQuiz make={() => factQuestions(DEAFNESS)} onClose={close} /> }]} />
+          </Card>
+        </View>
+      ) : null}
       {parts.map((part) => (
         <View key={part} style={styles.part}>
           <SectionHeader title={part} />
@@ -78,21 +92,50 @@ function SignLanguageScreen({ semester, first }: { semester: 1 | 2; first: strin
       ))}
       <View style={styles.part}>
         <SectionHeader title="Mixed practice" />
-        {mixed ? (
-          <SheetButton sheet={mixed} size={MIXED_SIZE} label={`Practise ${Math.min(MIXED_SIZE, mixed.items.length)} signs`} />
-        ) : <Text style={styles.text}>Finish a lesson that lists its signs, then practise them here mixed together.</Text>}
+        {mixed || drawn.length ? (
+          <Tools tools={[
+            ...(drawn.length ? [{ id: 'pictures', label: 'Name the signs, mixed', open: (close: () => void) => <SignQuiz make={() => mixedPictureQuestions(drawn)} onClose={close} /> }] : []),
+            ...(mixed ? [{ id: 'sheet', label: `Practise ${Math.min(MIXED_SIZE, mixed.items.length)} signs`, open: (close: () => void) => <SignPractice sheet={mixed} size={MIXED_SIZE} onClose={close} /> }] : []),
+          ]} />
+        ) : <Text style={styles.text}>Finish a lesson, then practise its signs here mixed with the others.</Text>}
       </View>
       {semester === 1 ? <Button label="Go on to Lessons 11 to 20" variant="secondary" style={styles.more} onPress={() => router.push(routes.signLanguage(2))} /> : null}
     </Screen>
   );
 }
 
-/** A button that opens a practice sheet in its place. */
-function SheetButton({ sheet, label, size }: { sheet: SignSheet; label: string; size?: number }) {
+type Tool = { id: string; label: string; open: (close: () => void) => ReactNode };
+
+/** The ways to practise, as buttons; the one that is open takes their place. */
+function Tools({ tools }: { tools: readonly Tool[] }) {
   const styles = useThemedStyles(createStyles);
-  const [open, setOpen] = useState(false);
-  if (open) return <SignPractice sheet={sheet} size={size} onClose={() => setOpen(false)} />;
-  return <Button label={label} size="sm" variant="secondary" style={styles.sheetButton} onPress={() => setOpen(true)} />;
+  const [openId, setOpenId] = useState<string | null>(null);
+  const open = tools.find((tool) => tool.id === openId);
+  if (open) return <>{open.open(() => setOpenId(null))}</>;
+  return (
+    <View style={styles.actions}>
+      {tools.map((tool, index) => <Button key={tool.id} label={tool.label} size="sm" variant={index ? 'secondary' : 'primary'} onPress={() => setOpenId(tool.id)} />)}
+    </View>
+  );
+}
+
+/** What a lesson can be practised with: only what the course book and the video give for it. */
+function lessonTools(lesson: SignLesson): Tool[] {
+  const { id } = lesson;
+  const pictures = signRows(id).length;
+  const exercise = exerciseQuestions(id).length;
+  const sheet = lessonSheet(lesson);
+  const spelling = spellingSheet(lesson);
+  const tools: (Tool | false | null)[] = [
+    exercise > 0 && { id: 'exercise', label: `Answer the ${exercise} questions`, open: (close) => <SignQuiz make={() => exerciseQuestions(id)} onClose={close} /> },
+    pictures > 0 && { id: 'pictures', label: `What is being signed? · ${pictures} pictures`, open: (close) => <SignQuiz make={() => pictureQuestions(id)} onClose={close} /> },
+    pictures > 0 && { id: 'look', label: 'Look at the signs', open: (close) => <SignGallery lessonId={id} onClose={close} /> },
+    sentenceCount(id) > 0 && { id: 'sentences', label: `Read ${sentenceCount(id)} signed sentences`, open: (close) => <SignQuiz make={() => sentenceQuestions(id)} onClose={close} /> },
+    factCount(id) > 0 && { id: 'facts', label: factCount(id) === 1 ? 'One quick question' : `${factCount(id)} quick questions`, open: (close) => <SignQuiz make={() => factQuestions(id)} onClose={close} /> },
+    sheet && { id: 'sheet', label: `Practice sheet · ${sheet.items.length} signs`, open: (close) => <SignPractice sheet={sheet} onClose={close} /> },
+    spelling && { id: 'spelling', label: `Finger-spell ${spelling.items.length} words`, open: (close) => <SignPractice sheet={spelling} onClose={close} /> },
+  ];
+  return tools.filter((tool): tool is Tool => Boolean(tool));
 }
 
 function LessonCard({ lesson, open, done, last, onToggle, onNext }: { lesson: SignLesson; open: boolean; done: boolean; last: boolean; onToggle: () => void; onNext: () => void }) {
@@ -101,9 +144,6 @@ function LessonCard({ lesson, open, done, last, onToggle, onNext }: { lesson: Si
   const [videoId, setVideoId] = useState(lesson.videos[0].id);
   const [saving, setSaving] = useState(false);
   const video = lesson.videos.find((item) => item.id === videoId) ?? lesson.videos[0];
-
-  const sheet = lessonSheet(lesson);
-  const spelling = spellingSheet(lesson);
 
   async function finish() {
     if (saving) return;
@@ -142,11 +182,11 @@ function LessonCard({ lesson, open, done, last, onToggle, onNext }: { lesson: Si
               <View style={styles.words}>{video.words.map((word) => <View key={word} style={styles.word}><Text style={styles.wordText}>{word}</Text></View>)}</View>
             </View>
           ) : null}
-          {sheet ? <SheetButton sheet={sheet} label={`Practice sheet · ${sheet.items.length} signs`} /> : null}
-          {spelling ? <SheetButton sheet={spelling} label={`Finger-spell ${spelling.items.length} words`} /> : null}
+          {lesson.part === 'Exercises' ? <Text style={styles.text}>Play the video, stop it after each sign, and choose what was signed.</Text> : null}
+          <Tools tools={lessonTools(lesson)} />
           <View style={styles.actions}>
-            {done ? <Pill label="Completed" tone="success" /> : <Button label={lesson.part === 'Exercises' ? 'I have done this exercise' : 'I have learned these signs'} size="sm" disabled={saving} onPress={() => void finish()} />}
-            {last ? null : <Button label="Next lesson" size="sm" variant="secondary" onPress={onNext} />}
+            {done ? <Pill label="Completed" tone="success" /> : <Button label={lesson.part === 'Exercises' ? 'I have done this exercise' : 'I have learned these signs'} size="sm" variant="secondary" disabled={saving} onPress={() => void finish()} />}
+            {last ? null : <Button label="Next lesson" size="sm" variant="ghost" onPress={onNext} />}
           </View>
         </View>
       ) : null}
@@ -174,7 +214,6 @@ function createStyles(colors: ThemeColors) {
     body: { gap: 14, padding: 14, paddingTop: 4 },
     // The whole video fits a laptop's window.
     video: { width: '100%', maxWidth: 860 },
-    sheetButton: { alignSelf: 'flex-start' },
     more: { marginTop: 20 },
     wordsBlock: { gap: 8 },
     wordsTitle: { fontSize: 13.5, fontWeight: '700', color: colors.text },
