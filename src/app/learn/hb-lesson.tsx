@@ -9,6 +9,7 @@ import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card'
 import { LessonReferences } from '@/components/learning/lesson-references';
 import { ComputerTip } from '@/components/learning/computer-tip';
 import { LectureSource } from '@/components/learning/lecture-source';
+import { LessonPicture } from '@/components/learning/lesson-picture';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { findLesson } from '@/data/curriculum';
@@ -318,7 +319,7 @@ function LegacyLessonScreen() {
     <Screen ref={scroll} width="wide">
       <BackLinkWithTimer fallback={course ? routes.legacyCourse(course.id) : routes.learn()} />
       <View style={styles.head}>
-        <Text style={styles.icon}>{meta.icon}</Text>
+        {meta.subject ? <Text style={styles.icon}>{meta.icon}</Text> : <LessonPicture lessonId={meta.id} icon={meta.icon} size={64} />}
         <View style={styles.flex}>
           <Text style={styles.title}>{meta.title}</Text>
           {meta.sub ? <Text style={styles.sub}>{meta.sub}</Text> : null}
