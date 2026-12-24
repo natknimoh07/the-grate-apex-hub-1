@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-24-hb1-biochemistry-practice",
+      "date": "2026-12-24",
+      "title": "HB1 and Biochemistry: practise by doing",
+      "points": [
+        "Biochemistry lessons have a Pathways tab: block an enzyme, say what piles up, find the enzyme from a case.",
+        "HB1: worked problems, Punnett squares, pedigrees and Name the arthropod, inside the lessons.",
+        "154 new drawings in HB1 lessons. On a phone, tap a picture to enlarge it."
+      ]
+    },
+    {
       "id": "2026-12-23-graphs-explained",
       "date": "2026-12-23",
       "title": "Physiology graphs, clearer and explained",
