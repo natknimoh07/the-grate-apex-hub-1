@@ -10,6 +10,7 @@ import { LessonReferences } from '@/components/learning/lesson-references';
 import { ComputerTip } from '@/components/learning/computer-tip';
 import { LectureSource } from '@/components/learning/lecture-source';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
+import { PicturePages } from '@/components/learning/picture-pages';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
@@ -260,6 +261,7 @@ function LegacyLessonScreen() {
     <View style={styles.reader}>
       <Text style={styles.crumb}>Section {index + 1} of {total}{section?.kicker ? ` · ${plainText(section.kicker)}` : ''}</Text>
       <Rich x={section?.title ?? ''} style={styles.sectionTitle} />
+      {localLesson ? <PicturePages lesson={localLesson} section={localLesson.chunks[index]?.title} /> : null}
       <TermContext.Provider value={(word, meaning) => setTerm({ word, meaning })}>
         <LegacyBlocks blocks={section?.blocks ?? []} />
       </TermContext.Provider>
