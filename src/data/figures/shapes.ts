@@ -1,28 +1,56 @@
-// The outline of a part, traced by eye over the picture (owner, 2026-12-24: shade the whole structure
-// instead of only pointing at it). Figure id -> spot id -> points as [x, y] percentages of the picture.
-// Only parts with a clear edge: a thin vessel, groove or margin keeps its arrow or red box.
-export const FIGURE_SHAPES: Record<string, Record<string, readonly (readonly [number, number])[]>> = {
-  'cardiovascular-physiology:heart': {
-    'aorta': [[36, 10.5], [31.5, 11.2], [24.8, 16], [20.5, 20.5], [18.2, 27], [18.3, 33.5], [21, 41], [25.5, 46], [30, 48.5], [31, 45], [34.5, 38], [37.5, 31.5], [36.7, 27.5], [38.5, 24.5], [41, 23], [42.5, 25.2], [50, 26], [57.8, 23.8], [56, 17.5], [52, 12.5], [48.2, 10.3]],
-    'pulmonary-artery': [[38.7, 24.5], [36.7, 27.5], [37.7, 31.5], [33.5, 39.5], [36.5, 37], [41.5, 35.7], [46, 36.5], [49.5, 39.5], [51, 43], [52.5, 41.5], [56, 35.5], [60.5, 32], [68, 30.3], [81.7, 31], [82.7, 27.5], [69.5, 25.3], [81, 22], [79.5, 19.3], [72, 20.8], [62, 24.5], [52, 26.3], [43, 25.3]],
-    'right-atrium': [[7.2, 58.5], [8.7, 54], [13, 50.5], [18.5, 47], [22, 48], [27, 52], [29.8, 56.5], [29, 60], [24, 62.3], [19.3, 65.5], [17, 69.5], [13.5, 72.5], [10.5, 74], [8.7, 71], [7.3, 65]],
-    'tricuspid': [[25.7, 61.3], [27, 67], [29, 70.5], [32.5, 73.5], [24, 72.5], [15.5, 70.2], [18.8, 66.3], [21.5, 63.3]],
-    'right-ventricle': [[33, 55], [37, 54.3], [45.5, 54.8], [44.5, 60], [47.5, 66], [52, 73.5], [56.2, 81], [55.8, 84.5], [62.5, 90.5], [62.5, 91.7], [55.5, 92.7], [44, 92], [35, 89.3], [27, 85], [22, 79.5], [18.7, 73.5], [32.5, 75.5], [31, 71], [29, 66], [29.3, 62.5], [32, 60]],
-    'pulmonic-valve': [[32.3, 48.3], [36, 50], [40.3, 48.6], [43.5, 50.3], [47.8, 50], [47, 54], [41.5, 55], [37, 54.3], [33.8, 55], [32.3, 53]],
-    'left-atrium': [[56, 41.5], [58.5, 39.5], [66, 39.2], [71, 41], [75.5, 45], [78, 48.5], [75.5, 50], [66.5, 50], [63, 52], [58, 47], [55.8, 44]],
-    'mitral': [[66.5, 50], [76, 50], [76, 52], [74.7, 56], [74, 60.5], [70.5, 61.5], [67.5, 58], [62.5, 53.2]],
-    'aortic-valve': [[48.5, 56], [53, 54.5], [54.5, 53], [56.5, 54.3], [61.5, 52.8], [62, 56], [58, 57.7], [54, 58], [51.5, 59.7], [49, 58]],
-    'left-ventricle': [[51.5, 59.8], [54, 58], [62.5, 56.3], [68.5, 61], [71, 62.5], [75, 60.5], [75.8, 54.5], [79.5, 60.5], [84, 66], [86.5, 71.5], [89.5, 77], [88.5, 82], [85.5, 87], [84.2, 91.8], [79, 92], [75, 91], [71, 85], [68.5, 79.5], [62, 70.5], [57, 64]],
-  },
-  'cardiovascular-system-gross:heart-anterior': {
-    'superior-vena-cava': [[24.2, 22], [25.5, 18.5], [29, 16.7], [31.5, 18.5], [32, 22], [30.8, 27], [30.6, 33], [31.8, 43.5], [29.5, 42.5], [27, 40.5], [23, 45], [23.4, 33]],
-    'arch-of-aorta': [[32.3, 22], [35.3, 14.8], [39.8, 13], [42.5, 11.2], [46, 11], [50, 14.5], [52.4, 20], [51.8, 23.5], [47.5, 26], [45, 25], [43.5, 23], [41.7, 26], [41, 29.5], [36.5, 25.8]],
-    'ascending-aorta': [[31.3, 25.5], [36, 26], [39, 28.5], [40.7, 32.5], [40.3, 36], [37, 39], [32.7, 43.5], [31.2, 38], [30.7, 31]],
-    'pulmonary-trunk': [[41, 33], [43, 31.7], [48, 31.4], [51.5, 32.7], [51.8, 40.5], [50.5, 42.3], [45, 42.7], [41.3, 42.2]],
-    'left-auricle': [[52, 38], [54, 37.5], [57.5, 39.5], [60.5, 43], [62.7, 48.3], [58, 46.5], [52.2, 43.3]],
-    'right-atrium': [[27.2, 40], [30, 43.2], [34, 43.8], [36.5, 43.4], [38, 45.5], [37.5, 49], [35.2, 55], [31, 60.5], [28.8, 67], [26.5, 74], [25.8, 82], [22.5, 78.5], [20.7, 71], [20.2, 60.5], [21.5, 50], [24, 42.8]],
-    'right-ventricle': [[42.3, 45], [46, 42.7], [51.3, 42.5], [54.2, 48], [55, 55], [55.8, 62], [55, 69], [57, 76], [57, 85], [60, 91], [60, 94.5], [50, 92.5], [44, 87], [38.5, 84.5], [34, 77.5], [34.5, 63], [38, 57], [41, 50]],
-    'left-ventricle': [[61.5, 52], [64, 51.3], [67.5, 59], [70.3, 70], [71.4, 80], [70, 88.5], [67.5, 92.7], [65, 88.5], [67, 82], [65.5, 73], [62.5, 62]],
-    'inferior-vena-cava': [[24.2, 81.3], [27, 83.5], [30.5, 87], [33.8, 88.5], [34, 92], [30.5, 94.2], [27, 93.5], [24.5, 90]],
-  },
+import bloodCoagulationAndFibrinolysis from './shapes/blood-coagulation-and-fibrinolysis';
+import cardiovascularPhysiology from './shapes/cardiovascular-physiology';
+import cardiovascularSystemGross from './shapes/cardiovascular-system-gross';
+import collagenSynthesis from './shapes/collagen-synthesis';
+import gastrointestinalSystemGross from './shapes/gastrointestinal-system-gross';
+import headAndNeck from './shapes/head-and-neck';
+import immunology from './shapes/immunology';
+import neuroanatomy from './shapes/neuroanatomy';
+import respiratorySystemGross from './shapes/respiratory-system-gross';
+import upperLimb from './shapes/upper-limb';
+import urinarySystemGross from './shapes/urinary-system-gross';
+
+/**
+ * The outline of a diagram's part, shaded when a question asks about it (owner, 2026-12-24).
+ * One file per topic in shapes/: diagram → part → "x y x y …" in % of the picture. Traced by eye over a
+ * grid, and only parts with an edge that can be seen; thin nerves, vessels and grooves have none and
+ * keep the arrow or the red label box. To add one: at least 4 points round the edge, and a point about
+ * every 9% along a long straight side (the outline is rounded between points).
+ */
+export const SHAPES_BY_TOPIC: Record<string, Record<string, Record<string, string>>> = {
+  'blood-coagulation-and-fibrinolysis': bloodCoagulationAndFibrinolysis,
+  'cardiovascular-physiology': cardiovascularPhysiology,
+  'cardiovascular-system-gross': cardiovascularSystemGross,
+  'collagen-synthesis': collagenSynthesis,
+  'gastrointestinal-system-gross': gastrointestinalSystemGross,
+  'head-and-neck': headAndNeck,
+  'immunology': immunology,
+  'neuroanatomy': neuroanatomy,
+  'respiratory-system-gross': respiratorySystemGross,
+  'upper-limb': upperLimb,
+  'urinary-system-gross': urinarySystemGross,
 };
+
+export type ShapePoint = readonly [number, number];
+
+/** The part's outline in % of the picture, or null when it has not been traced. */
+export function figureShape(figureId: string, spotId: string): ShapePoint[] | null {
+  const [topic, name] = figureId.split(':');
+  const text = SHAPES_BY_TOPIC[topic]?.[name]?.[spotId];
+  if (!text) return null;
+  const n = text.split(' ').map(Number);
+  return Array.from({ length: n.length / 2 }, (_, i) => [n[i * 2], n[i * 2 + 1]] as const);
+}
+
+/** A closed, gently rounded SVG path through the points, for a picture `w` by `h`. */
+export function shapePath(points: readonly ShapePoint[], w: number, h: number): string {
+  const p = points.map(([x, y]) => [(x * w) / 100, (y * h) / 100]);
+  const at = (i: number) => p[(i + p.length) % p.length];
+  const f = (v: number) => v.toFixed(1);
+  let d = `M${f(p[0][0])} ${f(p[0][1])}`;
+  for (let i = 0; i < p.length; i++) {
+    const [a, b, c, e] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    d += `C${f(b[0] + (c[0] - a[0]) / 7)} ${f(b[1] + (c[1] - a[1]) / 7)} ${f(c[0] - (e[0] - b[0]) / 7)} ${f(c[1] - (e[1] - b[1]) / 7)} ${f(c[0])} ${f(c[1])}`;
+  }
+  return `${d}Z`;
+}

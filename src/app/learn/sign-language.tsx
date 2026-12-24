@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { BackLink } from '@/components/learning/nav-bits';
+import { SignPractice } from '@/components/learning/sign-practice';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
@@ -18,11 +19,13 @@ import { markQuest } from '@/data/daily-quest';
 import { lessonCompletionXp } from '@/data/learning/xp-rules';
 import { completeLesson, useProgress } from '@/data/progress';
 import { SIGN_LANGUAGE_CHANNEL, signLesson, signLessonsOf, type SignLesson } from '@/data/sign-language';
+import { lessonSheet, MIXED_SIZE, mixedSheet, spellingSheet, type SignSheet } from '@/data/sign-practice';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
 
 // /learn/sign-language?semester=1|2[&lesson=gsl-01] — Ghanaian Sign Language, HB1 (data/sign-language.ts):
-// a list of video lessons; the open one shows its video, the signs it teaches and "I have learned these signs".
+// a list of video lessons; the open one shows its video, the signs it teaches, its practice sheets
+// (data/sign-practice.ts) and "I have learned these signs". At the end, a sheet of signs from the lessons done.
 export default function SignLanguageRoute() {
   const params = useLocalSearchParams<{ semester?: string | string[]; lesson?: string | string[] }>();
   const lesson = signLesson(param(params.lesson));
@@ -37,6 +40,7 @@ function SignLanguageScreen({ semester, first }: { semester: 1 | 2; first: strin
   const [openId, setOpenId] = useState<string | null>(first);
   const lessons = signLessonsOf(semester);
   const done = lessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
+  const mixed = mixedSheet(lessons.filter((lesson) => progress.completedLessons.includes(lesson.id)));
   const parts = [...new Set(lessons.map((lesson) => lesson.part))];
 
   return (
@@ -72,9 +76,23 @@ function SignLanguageScreen({ semester, first }: { semester: 1 | 2; first: strin
           ))}
         </View>
       ))}
+      <View style={styles.part}>
+        <SectionHeader title="Mixed practice" />
+        {mixed ? (
+          <SheetButton sheet={mixed} size={MIXED_SIZE} label={`Practise ${Math.min(MIXED_SIZE, mixed.items.length)} signs`} />
+        ) : <Text style={styles.text}>Finish a lesson that lists its signs, then practise them here mixed together.</Text>}
+      </View>
       {semester === 1 ? <Button label="Go on to Lessons 11 to 20" variant="secondary" style={styles.more} onPress={() => router.push(routes.signLanguage(2))} /> : null}
     </Screen>
   );
+}
+
+/** A button that opens a practice sheet in its place. */
+function SheetButton({ sheet, label, size }: { sheet: SignSheet; label: string; size?: number }) {
+  const styles = useThemedStyles(createStyles);
+  const [open, setOpen] = useState(false);
+  if (open) return <SignPractice sheet={sheet} size={size} onClose={() => setOpen(false)} />;
+  return <Button label={label} size="sm" variant="secondary" style={styles.sheetButton} onPress={() => setOpen(true)} />;
 }
 
 function LessonCard({ lesson, open, done, last, onToggle, onNext }: { lesson: SignLesson; open: boolean; done: boolean; last: boolean; onToggle: () => void; onNext: () => void }) {
@@ -83,6 +101,9 @@ function LessonCard({ lesson, open, done, last, onToggle, onNext }: { lesson: Si
   const [videoId, setVideoId] = useState(lesson.videos[0].id);
   const [saving, setSaving] = useState(false);
   const video = lesson.videos.find((item) => item.id === videoId) ?? lesson.videos[0];
+
+  const sheet = lessonSheet(lesson);
+  const spelling = spellingSheet(lesson);
 
   async function finish() {
     if (saving) return;
@@ -119,11 +140,12 @@ function LessonCard({ lesson, open, done, last, onToggle, onNext }: { lesson: Si
             <View style={styles.wordsBlock}>
               <Text style={styles.wordsTitle}>{video.more ? 'Some of the signs in this video' : 'Signs in this video'}</Text>
               <View style={styles.words}>{video.words.map((word) => <View key={word} style={styles.word}><Text style={styles.wordText}>{word}</Text></View>)}</View>
-              <Text style={styles.meta}>Cover the video and try to sign each one.</Text>
             </View>
           ) : null}
+          {sheet ? <SheetButton sheet={sheet} label={`Practice sheet · ${sheet.items.length} signs`} /> : null}
+          {spelling ? <SheetButton sheet={spelling} label={`Finger-spell ${spelling.items.length} words`} /> : null}
           <View style={styles.actions}>
-            {done ? <Pill label="Completed" tone="success" /> : <Button label="I have learned these signs" size="sm" disabled={saving} onPress={() => void finish()} />}
+            {done ? <Pill label="Completed" tone="success" /> : <Button label={lesson.part === 'Exercises' ? 'I have done this exercise' : 'I have learned these signs'} size="sm" disabled={saving} onPress={() => void finish()} />}
             {last ? null : <Button label="Next lesson" size="sm" variant="secondary" onPress={onNext} />}
           </View>
         </View>
@@ -152,6 +174,7 @@ function createStyles(colors: ThemeColors) {
     body: { gap: 14, padding: 14, paddingTop: 4 },
     // The whole video fits a laptop's window.
     video: { width: '100%', maxWidth: 860 },
+    sheetButton: { alignSelf: 'flex-start' },
     more: { marginTop: 20 },
     wordsBlock: { gap: 8 },
     wordsTitle: { fontSize: 13.5, fontWeight: '700', color: colors.text },

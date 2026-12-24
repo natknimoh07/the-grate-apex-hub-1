@@ -32,3 +32,29 @@ it('shows one course card in each HB1 semester only, apart from the courses with
   assert.equal(signCourseLessons('anatomy'), null);
   assert.ok(!LEGACY_COURSES.some((course) => course.id.startsWith('gsl')));
 });
+
+const { lessonSheet, spellingSheet, mixedSheet, drawSheet, MIXED_SIZE } = await import('@/data/sign-practice');
+const byId = (id) => SIGN_LESSONS.find((lesson) => lesson.id === id);
+
+it('practice sheets hold only what the lesson teaches', () => {
+  assert.equal(lessonSheet(byId('gsl-31')).items.length, 26);
+  assert.equal(lessonSheet(byId('gsl-32')).items.length, 30);
+  assert.equal(lessonSheet(byId('gsl-04')), null, 'a lesson with no list has no sheet');
+  for (const lesson of SIGN_LESSONS.filter((item) => item.part === 'Lessons')) {
+    const words = lesson.videos.flatMap((video) => video.words ?? []);
+    assert.deepEqual(lessonSheet(lesson)?.items ?? [], [...new Set(words)]);
+    for (const word of spellingSheet(lesson)?.items ?? []) { assert.match(word, /^[A-Za-z]+$/); assert.ok(words.includes(word)); }
+  }
+  for (const word of spellingSheet(byId('gsl-33')).items) assert.match(word, /^[a-z]+$/);
+});
+
+it('mixed practice uses finished lessons only, without repeats, at most ten signs', () => {
+  assert.equal(mixedSheet([]), null);
+  assert.equal(mixedSheet([byId('gsl-04')]), null);
+  const sheet = mixedSheet([byId('gsl-13'), byId('gsl-14')]);
+  const drawn = drawSheet(sheet.items, MIXED_SIZE);
+  assert.equal(drawn.length, MIXED_SIZE);
+  assert.equal(new Set(drawn).size, MIXED_SIZE);
+  assert.ok(drawn.every((word) => sheet.items.includes(word)));
+  assert.equal(drawSheet(['a', 'b']).length, 2);
+});

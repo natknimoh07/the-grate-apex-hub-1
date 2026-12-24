@@ -4,7 +4,8 @@
 //
 // The videos play in YouTube's own player and are credited to the channel. `words` are the
 // signs the teacher lists in the video's own description (never guessed); `more` means the
-// list we could read was cut short. There is no question bank: the lessons are practised by signing.
+// list we could read was cut short. There is no question bank: each lesson is practised with a sheet
+// made from its own signs (data/sign-practice.ts) and the teacher's exercise videos.
 //
 // Lesson ids are `gsl-<two digits>` so their completions are saved like the other HB1 lessons
 // (data/legacy-ids.ts). Never change an id: progress is kept by it.
@@ -14,7 +15,7 @@ import type { LegacyCourse } from '@/data/legacy-study';
 export const SIGN_LANGUAGE_CHANNEL = { name: 'RichmousClasses', teacher: 'Richard Adade', url: 'https://www.youtube.com/@richmousclasses' } as const;
 
 export type SignVideo = { id: string; length: string; label?: string; about?: string; words?: readonly string[]; more?: true };
-export type SignLesson = { id: string; semester: 1 | 2; part: 'The basics' | 'Lessons'; title: string; videos: readonly SignVideo[] };
+export type SignLesson = { id: string; semester: 1 | 2; part: 'The basics' | 'Lessons' | 'Exercises'; title: string; videos: readonly SignVideo[] };
 
 const list = (words: string) => words.split(',').map((word) => word.trim());
 
@@ -44,6 +45,14 @@ export const SIGN_LESSONS: readonly SignLesson[] = [
   ] },
   { id: 'gsl-09', semester: 1, part: 'Lessons', title: 'Lesson 9: Position and Everyday Words', videos: [{ id: '0o-HdlYJUcQ', length: '14:09', words: list('wait, talk, always, help, idea, stop, on, in, out, under, toilet/washroom, for, because, and, about, after, before, send, call, put, take, give, same/alike, different, dirty, improve, decline, accept') }] },
   { id: 'gsl-10', semester: 1, part: 'Lessons', title: 'Lesson 10', videos: [{ id: 'jQB0ol2hfk0', length: '12:30', words: list('group, can’t, make, with'), more: true }] },
+  // The teacher's own exercises ("GSL Exercise 1 new" to 7). YouTube does not say which lesson each belongs to.
+  { id: 'gsl-41', semester: 1, part: 'Exercises', title: 'Exercise 1', videos: [{ id: '2vstsNUxRfs', length: '2:44' }] },
+  { id: 'gsl-42', semester: 1, part: 'Exercises', title: 'Exercise 2', videos: [{ id: 'l48_Ahcy7k8', length: '5:03' }] },
+  { id: 'gsl-43', semester: 1, part: 'Exercises', title: 'Exercise 3', videos: [{ id: 'QGLYMyaoU88', length: '6:07' }] },
+  { id: 'gsl-44', semester: 1, part: 'Exercises', title: 'Exercise 4', videos: [{ id: '9nSlAVvAgLc', length: '6:55' }] },
+  { id: 'gsl-45', semester: 1, part: 'Exercises', title: 'Exercise 5', videos: [{ id: 'kIVKDssjU5E', length: '6:02' }] },
+  { id: 'gsl-46', semester: 1, part: 'Exercises', title: 'Exercise 6', videos: [{ id: 'EFqBiDAulSM', length: '7:14' }] },
+  { id: 'gsl-47', semester: 1, part: 'Exercises', title: 'Exercise 7', videos: [{ id: 'Joj0ezKqFjw', length: '7:09' }] },
 
   { id: 'gsl-11', semester: 2, part: 'Lessons', title: 'Lesson 11: Thought, Emotions and Ideas I', videos: [{ id: 'N5YY9ZxzqVI', length: '13:17', words: list('afraid, agree, aim/objective, doesn’t matter, analyse, arrogant/proud, attention, boasting, burden, responsibility, compare, conflict, confuse, cry, deceive, disappoint, dream, interest, emotion, jealous, evaluate, forget, experience, funny, foolish, feel, favourite, guess, heart') }] },
   { id: 'gsl-12', semester: 2, part: 'Lessons', title: 'Lesson 12: Thought, Emotions and Ideas II', videos: [{ id: '0Np-SgN12HQ', length: '24:00' }] },
