@@ -16,7 +16,7 @@ var shift_i := 0
 var cfg: Dictionary = {}
 
 var ward: Ward
-var view_box: SubViewportContainer
+var view_box: SharpView
 var hud_tasks: HFlowContainer
 var meter_labels: Dictionary = {}
 var meter_bars: Dictionary = {}
@@ -65,23 +65,12 @@ func _ready() -> void:
 # ================================================================== layout
 
 func _build() -> void:
-	view_box = SubViewportContainer.new()
-	view_box.stretch = true
+	view_box = SharpView.new()
 	view_box.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	view_box.mouse_filter = Control.MOUSE_FILTER_STOP
 	view_box.gui_input.connect(_on_view_input)
 	add_child(view_box)
-	# Phones in a browser draw the page at 2-3x for their sharp screens; the 3D ward is drawn
-	# at half that and scaled up, so it stays smooth.
-	if OS.has_feature("web_android") or OS.has_feature("web_ios"):
-		view_box.stretch_shrink = 2
-	var sv := SubViewport.new()
-	sv.own_world_3d = true
-	sv.msaa_3d = Viewport.MSAA_2X
-	sv.handle_input_locally = false
-	view_box.add_child(sv)
 	ward = Ward.new()
-	sv.add_child(ward)
+	view_box.view.add_child(ward)
 
 	# HUD: back + meters on one row, task chips on the next
 	var hud_col := VBoxContainer.new()
@@ -324,7 +313,7 @@ func _on_view_input(event: InputEvent) -> void:
 			_dragging = false
 			ward.drag_end()
 			if not _moved:
-				var id := ward.pick(mb.position / float(view_box.stretch_shrink))
+				var id := ward.pick(view_box.to_view(mb.position))
 				if id != "":
 					Audio.play("tap")
 					ward.poke(id)

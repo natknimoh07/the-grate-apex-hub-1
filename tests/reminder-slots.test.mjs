@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
 import { after, beforeEach, test } from 'node:test';
 
+import { decodeJwt } from 'jose';
 import webpush from 'web-push';
 
 import { dueSlot, openSlotKeys, recentSlotKeys, slotClock } from '../api/_push-logic.mjs';
@@ -22,6 +23,7 @@ const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048, private
 Object.assign(process.env, {
   CRON_SECRET: 'test', VAPID_PUBLIC_KEY: 'x', VAPID_PRIVATE_KEY: 'x',
   FIREBASE_SERVICE_ACCOUNT: JSON.stringify({ client_email: 'test@example.com', private_key: privateKey }),
+  LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT: JSON.stringify({ project_id: 'grate-apex-live', client_email: 'live@example.com', private_key: privateKey }),
 });
 
 const encode = (value) =>
@@ -33,15 +35,20 @@ const encode = (value) =>
   : { mapValue: { fields: Object.fromEntries(Object.entries(value).map(([key, item]) => [key, encode(item)])) } };
 const fieldsFor = (data) => encode(data).mapValue.fields;
 
-let docs; // path → plain data
+let docs; // path → plain data in the main project; 'live:' in front for grate-apex-live
 let state; // { fields, version } of systemStatus/pushSlots
 let sent; // titles, in order
 let calls;
-let hooks; // { read, query, write }: a status to answer with instead, or a function run first
+let hooks; // { read, query, live, write }: a status to answer with instead, or a function run first
 
 const device = (id, extra = {}) => ({ endpoint: `https://fcm.googleapis.com/${id}`, keys: { p256dh: 'p', auth: 'a' }, ...extra });
-function learner(id, { tz = 0, hour, lastActivityDate = '2026-12-23', prefs = {} } = {}) {
-  docs.set(`progress/${id}`, { streak: 0, lastActivityDate, synced: {} });
+/**
+ * A learner as they are since 2026-12-13: study records in grate-apex-live, and in the main project an old copy that
+ * stopped changing the day they moved. `moved: false` is a learner whose records are still in the main project.
+ */
+function learner(id, { tz = 0, hour, lastActivityDate = '2026-12-23', prefs = {}, streak = 0, moved = true, ...rest } = {}) {
+  if (moved) docs.set(`live:xpLedgers/${id}`, { streak, lastActivityDate, ...rest });
+  docs.set(`progress/${id}`, moved ? { streak: 1, lastActivityDate: '2026-12-13', synced: {} } : { streak, lastActivityDate, synced: {}, ...rest });
   docs.set(`users/${id}`, { preferences: { notification_preferences: prefs } });
   docs.set(`pushDevices/${id}`, { webPush: [device(id, { tz, ...(hour === undefined ? {} : { hour }) })] });
 }
@@ -63,10 +70,13 @@ const answer = (status, body) => ({ ok: status < 300, status, json: async () => 
 const hooked = (kind) => (typeof hooks[kind] === 'function' ? hooks[kind]() : hooks[kind]);
 globalThis.fetch = async (url, init = {}) => {
   const address = new URL(String(url));
-  if (address.hostname === 'oauth2.googleapis.com') return answer(200, { access_token: 'token' });
+  if (address.hostname === 'oauth2.googleapis.com') return answer(200, { access_token: decodeJwt(init.body.get('assertion')).iss.startsWith('live') ? 'live-token' : 'token' });
   assert.equal(address.hostname, 'firestore.googleapis.com');
   calls += 1;
-  const name = (path) => `projects/grate-apex/databases/(default)/documents/${path}`;
+  const project = address.pathname.split('/')[3];
+  const live = project === 'grate-apex-live' ? 'live:' : '';
+  assert.equal(init.headers.authorization, `Bearer ${live ? 'live-token' : 'token'}`, 'each project is read with its own account');
+  const name = (path) => `projects/${project}/databases/(default)/documents/${path}`;
   if (address.pathname.endsWith('/systemStatus/pushSlots')) {
     if (init.method !== 'PATCH') {
       const status = hooked('read');
@@ -82,16 +92,24 @@ globalThis.fetch = async (url, init = {}) => {
     return answer(200, {});
   }
   if (address.pathname.endsWith(':runQuery')) {
-    const status = hooked('query');
+    const status = hooked(live ? 'live' : 'query');
     if (status) return answer(status, {});
-    return answer(200, [...docs].filter(([path]) => path.startsWith('progress/')).map(([path, data]) => ({ document: { name: name(path), fields: fieldsFor(data) } })));
+    const { from: [{ collectionId }], where: { fieldFilter: { field, value } }, select } = JSON.parse(init.body).structuredQuery;
+    const parent = address.pathname.split('/documents')[1].replace(':runQuery', '').replace(/^\//, '');
+    const prefix = `${live}${parent ? `${parent}/` : ''}${collectionId}/`;
+    const since = value.stringValue ?? Number(value.integerValue);
+    const wanted = select.fields.map((item) => item.fieldPath);
+    return answer(200, [...docs]
+      .filter(([path, data]) => path.startsWith(prefix) && !path.slice(prefix.length).includes('/') && data[field.fieldPath] >= since)
+      .map(([path, data]) => ({ document: { name: name(path.replace('live:', '')), fields: fieldsFor(Object.fromEntries(Object.entries(data).filter(([key]) => wanted.includes(key)))) } })));
   }
   if (address.pathname.endsWith(':batchGet')) {
     return answer(200, JSON.parse(init.body).documents.map((full) => {
       const path = full.split('/documents/')[1];
-      return docs.has(path) ? { found: { name: full, fields: fieldsFor(docs.get(path)) } } : { missing: full };
+      return docs.has(live + path) ? { found: { name: full, fields: fieldsFor(docs.get(live + path)) } } : { missing: full };
     }));
   }
+  if (init.method === 'PATCH') return answer(200, {}); // markPush
   throw new Error(`Unexpected request ${address.pathname}`);
 };
 
@@ -188,6 +206,8 @@ test('no free reads or writes left: nothing is sent, and a later run catches up'
   learner('ama');
   hooks.query = 429;
   assert.equal((await run('2026-12-24T08:35:00Z')).status, 500);
+  hooks = { live: 429 };
+  assert.equal((await run('2026-12-24T08:36:00Z')).status, 500, 'nor while grate-apex-live cannot be read');
   hooks = { read: 429 };
   assert.equal((await run('2026-12-24T08:37:00Z')).status, 500);
   hooks = { write: 429 };
@@ -238,4 +258,45 @@ test('the morning reminder waits for 08:30, however early in the hour a run star
   await run('2026-12-24T08:31:00Z');
   await run('2026-12-24T09:20:00Z', { via: 'vercel-8-again' });
   assert.deepEqual(sent.filter((line) => line.startsWith('ama')), ['ama: Have you done your Daily 10?'], 'sent once');
+});
+
+// 2026-12-24: the 13:00 run checked 51 learners and reached none, because it read the main project's old copies.
+test('reminders use the records in grate-apex-live, not the old copies in the main project', async () => {
+  const due = (n) => Array.from({ length: n }, () => ({ dueAt: Date.parse('2026-12-23T00:00:00Z') }));
+  learner('ama', { streak: 5, reviewSchedule: due(4) });
+  docs.get('progress/ama').reviewSchedule = due(40); // the old copy's count must not be used
+  learner('kofi', { streak: 3, reviewSchedule: due(6), moved: false }); // not moved yet
+  docs.set('live:xpLedgers/kofi', { streak: 9, lastActivityDate: '2026-12-11', reviewSchedule: due(30) }); // an early copy
+  learner('esi', { lastActivityDate: '2026-12-01' }); // away for weeks
+  await run('2026-12-24T13:42:00Z');
+  assert.deepEqual(sent.sort(), ['ama: 4 topics are due for review', 'kofi: 6 topics are due for review']);
+  sent.length = 0;
+  await run('2026-12-24T20:05:00Z');
+  assert.deepEqual(sent.sort(), ['ama: Your 5-day streak is at risk', 'kofi: Your 3-day streak is at risk']);
+});
+
+test('quest ticks are still read from the main project', async () => {
+  learner('ama');
+  docs.get('progress/ama').synced = { quests: { day: '2026-12-24', done: ['daily'] } };
+  await run('2026-12-24T08:35:00Z');
+  assert.deepEqual(sent, []);
+});
+
+test('Sunday\'s summary counts the week in grate-apex-live', async () => {
+  learner('ama', { lastActivityDate: '2026-12-27', streak: 6, xp: 900 });
+  docs.get('users/ama').league = { week: '2026-12-21', startXp: 500 };
+  docs.set('live:xpLedgers/ama/attempts/one', { completedAt: Date.parse('2026-12-23T10:00:00Z'), total: 20 });
+  docs.set('live:xpLedgers/ama/attempts/old', { completedAt: Date.parse('2026-12-18T10:00:00Z'), total: 50 });
+  const bodies = [];
+  const keep = webpush.sendNotification;
+  webpush.sendNotification = async (to, payload) => bodies.push(JSON.parse(payload).body);
+  try {
+    assert.equal((await run('2026-12-27T18:00:00Z', { job: 'weekly' })).status, 200);
+  } finally {
+    webpush.sendNotification = keep;
+  }
+  assert.equal(bodies.length, 1);
+  assert.match(bodies[0], /400 XP/);
+  assert.match(bodies[0], /20 questions/);
+  assert.match(bodies[0], /6-day streak/);
 });

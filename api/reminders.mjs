@@ -16,7 +16,9 @@
 // progress/{uid}.synced.quests), when the learner switched it off, or when nothing is waiting. The rules are in
 // _push-logic.mjs (slotMessage). Reads: the run first reads one small document (systemStatus/pushSlots: the time
 // zones learners are in and the slots already sent) and stops at once when nothing is left to send; otherwise it reads only learners
-// active in the last two weeks (a query, not the whole collection).
+// active in the last two weeks (a query, not the whole collection). Study days, streaks, XP, review schedules and
+// attempts are read from grate-apex-live, where learners' records are, and from the main project for learners who
+// have not moved yet (_learning-home.mjs; needs LIVE_QUIZ_FIREBASE_SERVICE_ACCOUNT).
 //
 // Scheduled pushes that no learner's app can send for itself, because the
 // app is closed when they are due (the streak and review jobs below are the earlier, once-a-day versions):
@@ -36,6 +38,7 @@
 import webpush from 'web-push';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
+import { learningPlaces, newestRecord } from './_learning-home.mjs';
 import { slotClock, inQuietHours, inReminderHours, isSundayLocal, leagueNudge, leagueWeek, localDay, localWeekStart, mergeDevices, dueSlot, openSlotKeys, pushAddress, REVIEW_MIN_DUE, recentSlotKeys, reviewDueCount, SLOT_AWAY_DAYS, slotAllowedByLimit, slotKey, slotMessage, streakAtRisk, weeklySummary } from './_push-logic.mjs';
 
 // The live site: notification pictures must be full addresses.
@@ -43,7 +46,6 @@ const SITE = 'https://grateapex.vercel.app';
 
 const PROJECT = 'grate-apex';
 const DB = `projects/${PROJECT}/databases/(default)/documents`;
-const FIRESTORE = `https://firestore.googleapis.com/v1/${DB}`;
 const MAX_PUSHES = 2000; // a safety stop for one run
 
 function plain(value) {
@@ -64,31 +66,16 @@ const idOf = (doc) => String(doc.name).split('/').pop();
 
 // Permission to read everything (service account → short-lived token): api/_admin.mjs.
 
-const api = (token, path, init = {}) => fetch(`${FIRESTORE}${path}`, { ...init, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
-
-/** Every document of a collection, only the named fields, a page at a time. */
-async function listAll(token, collection, fields) {
-  const out = [];
-  let pageToken = '';
-  do {
-    const mask = fields.map((field) => `mask.fieldPaths=${encodeURIComponent(field)}`).join('&');
-    const response = await api(token, `/${collection}?pageSize=300&${mask}${pageToken ? `&pageToken=${encodeURIComponent(pageToken)}` : ''}`);
-    if (!response.ok) throw new Error(`Could not read ${collection} (${response.status}).`);
-    const page = await response.json();
-    out.push(...(page.documents ?? []));
-    pageToken = page.nextPageToken ?? '';
-  } while (pageToken && out.length < 20000);
-  return out;
-}
+const api = (token, path, init = {}, db = DB) => fetch(`https://firestore.googleapis.com/v1/${db}${path}`, { ...init, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
 
 /** Some documents by id (up to 100 per request), as Map<id, fields>. */
-async function getMany(token, collection, ids, fields) {
+async function getMany(token, collection, ids, fields, db = DB) {
   const out = new Map();
   for (let i = 0; i < ids.length; i += 100) {
     const response = await api(token, ':batchGet', {
       method: 'POST',
-      body: JSON.stringify({ documents: ids.slice(i, i + 100).map((id) => `${DB}/${collection}/${id}`), mask: { fieldPaths: fields } }),
-    });
+      body: JSON.stringify({ documents: ids.slice(i, i + 100).map((id) => `${db}/${collection}/${id}`), mask: { fieldPaths: fields } }),
+    }, db);
     if (!response.ok) throw new Error(`Could not read ${collection} (${response.status}).`);
     for (const row of await response.json()) if (row.found) out.set(idOf(row.found), fieldsOf(row.found));
   }
@@ -100,6 +87,39 @@ async function usersWithDevices(token, ids, fields) {
   const [users, devices] = await Promise.all([getMany(token, 'users', ids, fields), getMany(token, 'pushDevices', ids, ['webPush'])]);
   for (const [id, user] of users) user.webPush = mergeDevices(devices.get(id)?.webPush, user.webPush);
   return users;
+}
+
+/**
+ * Learners who studied on or after `since` ('YYYY-MM-DD'), from both places their records can be (api/_learning-home.mjs),
+ * each once with their newest record; `item.place` is where it came from. A query, so only these learners are read.
+ * If either place cannot be read the run fails: half an answer would leave active learners out.
+ */
+async function activeLearners(places, since, fields) {
+  const found = await Promise.all(places.map(async (place) => {
+    const response = await api(place.token, ':runQuery', {
+      method: 'POST',
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: place.root }],
+          where: { fieldFilter: { field: { fieldPath: 'lastActivityDate' }, op: 'GREATER_THAN_OR_EQUAL', value: { stringValue: since } } },
+          select: { fields: fields.map((fieldPath) => ({ fieldPath })) },
+          limit: 10000,
+        },
+      }),
+    }, place.db);
+    if (!response.ok) throw new Error(`Could not read active learners from ${place.name} (${response.status}).`);
+    return (await response.json()).filter((row) => row.document).map((row) => ({ ...fieldsOf(row.document), id: idOf(row.document), place }));
+  }));
+  const byId = new Map();
+  for (const item of found.flat()) byId.set(item.id, newestRecord([byId.get(item.id), item]));
+  return [...byId.values()];
+}
+
+/** The review schedules of these learners (from activeLearners), each from the place their record is, as Map<id, items>. */
+async function reviewSchedules(places, items) {
+  const parts = await Promise.all(places.map((place) =>
+    getMany(place.token, place.root, items.filter((item) => item.place === place).map((item) => item.id), ['reviewSchedule'], place.db)));
+  return new Map(parts.flatMap((part) => [...part].map(([id, data]) => [id, data.reviewSchedule])));
 }
 
 async function leagueMembers(token, week, tier) {
@@ -164,14 +184,11 @@ async function sendAll(jobs, dry) {
 }
 
 // ── The two jobs ──────────────────────────────────────────────────────
-async function streakJob(token, now) {
-  const progress = await listAll(token, 'progress', ['streak', 'lastActivityDate']);
+async function streakJob(token, places, now) {
   // Only learners whose last lesson was within the last few days can have a streak at risk
   // ('YYYY-MM-DD' dates compare correctly as text; 3 days leaves room for every time zone).
   const since = localDay(now - 3 * 86_400_000, 0).key;
-  const candidates = progress
-    .map((doc) => ({ id: idOf(doc), ...fieldsOf(doc) }))
-    .filter((item) => item.streak > 0 && typeof item.lastActivityDate === 'string' && item.lastActivityDate >= since);
+  const candidates = (await activeLearners(places, since, ['streak', 'lastActivityDate'])).filter((item) => item.streak > 0);
   const users = await usersWithDevices(token, candidates.map((item) => item.id), ['webPush', 'preferences.notification_preferences', 'streakPushDay', 'appSeenDay']);
   const jobs = [];
   for (const item of candidates) {
@@ -202,17 +219,14 @@ async function streakJob(token, now) {
   return { candidates: candidates.length, jobs };
 }
 
-/** "N topics are ready to review": from the review schedule the app keeps in progress/{uid}.reviewSchedule. */
-async function reviewJob(token, now) {
-  const progress = await listAll(token, 'progress', ['streak', 'lastActivityDate']);
+/** "N topics are ready to review": from the review schedule the app keeps with the learner's records. */
+async function reviewJob(token, places, now) {
   // Only learners active in the last two weeks (an inactive learner's schedule is just old news).
   const since = localDay(now - 14 * 86_400_000, 0).key;
-  const active = progress
-    .map((doc) => ({ id: idOf(doc), ...fieldsOf(doc) }))
-    .filter((item) => typeof item.lastActivityDate === 'string' && item.lastActivityDate >= since);
+  const active = await activeLearners(places, since, ['streak', 'lastActivityDate']);
   const ids = active.map((item) => item.id);
   const [schedules, users] = await Promise.all([
-    getMany(token, 'progress', ids, ['reviewSchedule']),
+    reviewSchedules(places, active),
     usersWithDevices(token, ids, ['webPush', 'preferences.notification_preferences', 'reviewPushDay', 'appSeenDay']),
   ]);
   const jobs = [];
@@ -228,7 +242,7 @@ async function reviewJob(token, now) {
     if (item.lastActivityDate === key || streakAtRisk(item.streak, item.lastActivityDate, now, tz)) continue;
     if (user?.reviewPushDay === key || user?.reviewPushDay === localDay(now - 86_400_000, tz).key) continue;
     if (user?.appSeenDay === key) continue; // opened the app today: they have seen it there
-    const due = reviewDueCount(schedules.get(item.id)?.reviewSchedule, now);
+    const due = reviewDueCount(schedules.get(item.id), now);
     if (due < REVIEW_MIN_DUE) continue;
     jobs.push({
       devices,
@@ -247,9 +261,9 @@ async function reviewJob(token, now) {
 }
 
 /** Questions a learner answered in quizzes since `sinceMs` (sum of their attempts' sizes), or null if it could not be read. */
-async function questionsSince(token, uid, sinceMs) {
+async function questionsSince({ id, place }, sinceMs) {
   try {
-    const response = await api(token, `/progress/${encodeURIComponent(uid)}:runQuery`, {
+    const response = await api(place.token, `/${place.root}/${encodeURIComponent(id)}:runQuery`, {
       method: 'POST',
       body: JSON.stringify({
         structuredQuery: {
@@ -259,7 +273,7 @@ async function questionsSince(token, uid, sinceMs) {
           limit: 500,
         },
       }),
-    });
+    }, place.db);
     if (!response.ok) return null;
     return (await response.json()).filter((row) => row.document).reduce((sum, row) => sum + (Number(fieldsOf(row.document).total) || 0), 0);
   } catch {
@@ -272,13 +286,10 @@ async function questionsSince(token, uid, sinceMs) {
  * XP: lifetime XP minus this week's league start point, so it is only known for learners whose
  * league entry is for this week (the summary then leaves the XP out rather than guess).
  */
-async function weeklyJob(token, now) {
-  const progress = await listAll(token, 'progress', ['xp', 'streak', 'lastActivityDate']);
+async function weeklyJob(token, places, now) {
   // Only learners who studied in the last 8 days can have something to report ('YYYY-MM-DD' compares as text).
   const since = localDay(now - 8 * 86_400_000, 0).key;
-  const active = progress
-    .map((doc) => ({ id: idOf(doc), ...fieldsOf(doc) }))
-    .filter((item) => typeof item.lastActivityDate === 'string' && item.lastActivityDate >= since);
+  const active = await activeLearners(places, since, ['xp', 'streak', 'lastActivityDate']);
   const users = await usersWithDevices(token, active.map((item) => item.id), ['webPush', 'preferences.notification_preferences', 'weeklyPushWeek', 'league']);
   const ready = [];
   for (const item of active) {
@@ -296,7 +307,7 @@ async function weeklyJob(token, now) {
   const jobs = [];
   for (let i = 0; i < ready.length; i += 25) {
     const group = ready.slice(i, i + 25);
-    const questions = await Promise.all(group.map(({ item, week }) => questionsSince(token, item.id, week.startMs)));
+    const questions = await Promise.all(group.map(({ item, week }) => questionsSince(item, week.startMs)));
     group.forEach(({ item, user, devices, tz, today, week }, index) => {
       const entry = user?.league;
       const trusted = entry && entry.week === week.key && (Number(entry.startXp) > 0 || typeof entry.weeklyXp === 'number');
@@ -365,35 +376,17 @@ async function writeSlotState(token, patch, version) {
   }
 }
 
-/** Learners active in the last two weeks, with what the slots need (a query, so only these are read). */
-async function activeLearners(token, now) {
-  const since = localDay(now - (SLOT_AWAY_DAYS + 1) * 86_400_000, 0).key;
-  const response = await api(token, ':runQuery', {
-    method: 'POST',
-    body: JSON.stringify({
-      structuredQuery: {
-        from: [{ collectionId: 'progress' }],
-        where: { fieldFilter: { field: { fieldPath: 'lastActivityDate' }, op: 'GREATER_THAN_OR_EQUAL', value: { stringValue: since } } },
-        select: { fields: ['streak', 'lastActivityDate', 'synced.quests', 'synced.stampStreak'].map((fieldPath) => ({ fieldPath })) },
-        limit: 10000,
-      },
-    }),
-  });
-  if (!response.ok) throw new Error(`Could not read active learners (${response.status}).`);
-  return (await response.json()).filter((row) => row.document).map((row) => ({ id: idOf(row.document), ...fieldsOf(row.document) }));
-}
-
 const keysIn = (state) => (Array.isArray(state.sentSlots) ? state.sentSlots.filter((key) => typeof key === 'string') : []);
 const zonesIn = (state) => (Array.isArray(state.zones) && state.zones.length ? state.zones.map(Number) : [0]);
 const hoursIn = (state) => (Array.isArray(state.extraHours) ? state.extraHours.map(Number) : []);
 
-async function slotsJob(token, now, { via, force, dry, noSend }) {
+async function slotsJob(token, places, now, { via, force, dry, noSend }) {
   let { state, version } = await readSlotState(token);
   const sent = new Set(force ? [] : keysIn(state));
   // One read is all an hour with nothing to send costs.
   if (!noSend && !openSlotKeys(now, zonesIn(state), hoursIn(state)).some((key) => !sent.has(key))) return { skipped: 'nothing to send at this hour', jobs: [] };
 
-  const candidates = await activeLearners(token, now);
+  const candidates = await activeLearners(places, localDay(now - (SLOT_AWAY_DAYS + 1) * 86_400_000, 0).key, ['streak', 'lastActivityDate']);
   const users = await usersWithDevices(token, candidates.map((item) => item.id), ['webPush', 'preferences.notification_preferences']);
   const seenZones = new Set();
   const seenHours = new Set();
@@ -422,17 +415,20 @@ async function slotsJob(token, now, { via, force, dry, noSend }) {
     return { checked: candidates.length, zones: seen.zones, jobs: [] };
   }
 
-  // Review counts are read only for those in the midday slot.
+  // The quest ticks stay in the main project; review counts are read only for those in the midday slot.
   const midday = pending.filter((entry) => entry.slot === 'midday');
-  const schedules = midday.length ? await getMany(token, 'progress', midday.map((entry) => entry.item.id), ['reviewSchedule']) : new Map();
+  const [ticks, schedules] = await Promise.all([
+    getMany(token, 'progress', pending.map((entry) => entry.item.id), ['synced.quests', 'synced.stampStreak']),
+    reviewSchedules(places, midday.map((entry) => entry.item)),
+  ]);
   let jobs = [];
   for (const { item, user, tz, today, slot, key } of pending) {
     const message = slotMessage(slot, {
       today, tz, now,
       lastActivityDate: item.lastActivityDate,
       streak: Number(item.streak) || 0,
-      synced: item.synced,
-      due: slot === 'midday' ? reviewDueCount(schedules.get(item.id)?.reviewSchedule, now) : 0,
+      synced: ticks.get(item.id)?.synced,
+      due: slot === 'midday' ? reviewDueCount(schedules.get(item.id), now) : 0,
     });
     if (!message) continue;
     const devices = devicesFor(user, message.kind, message.pref);
@@ -483,20 +479,21 @@ export default async function handler(req, res) {
   const report = { dry };
   try {
     const token = await adminToken(account);
+    const places = await learningPlaces(token);
     if (runSlots) {
-      const { jobs, ...info } = await slotsJob(token, now, { via, force: req.query?.force === '1', dry, noSend: false });
+      const { jobs, ...info } = await slotsJob(token, places, now, { via, force: req.query?.force === '1', dry, noSend: false });
       report.slots = { ...info, ...(await sendAll(jobs, dry)) };
     } else if (!only) {
       // The daily Vercel run: keep the list of learners' time zones fresh for the slot runs.
-      const { jobs, ...info } = await slotsJob(token, now, { via: 'vercel', force: true, dry, noSend: true });
+      const { jobs, ...info } = await slotsJob(token, places, now, { via: 'vercel', force: true, dry, noSend: true });
       report.zones = info;
     }
     if (runStreak) {
-      const { candidates, jobs } = await streakJob(token, now);
+      const { candidates, jobs } = await streakJob(token, places, now);
       report.streak = { checked: candidates, ...(await sendAll(jobs, dry)) };
     }
     if (runReview) {
-      const { active, jobs } = await reviewJob(token, now);
+      const { active, jobs } = await reviewJob(token, places, now);
       report.review = { checked: active, ...(await sendAll(jobs, dry)) };
     }
     if (runLeague) {
@@ -504,7 +501,7 @@ export default async function handler(req, res) {
       report.league = { week, members, ...(await sendAll(jobs, dry)) };
     }
     if (runWeekly) {
-      const { active, jobs } = await weeklyJob(token, now);
+      const { active, jobs } = await weeklyJob(token, places, now);
       report.weekly = { checked: active, ...(await sendAll(jobs, dry)) };
     }
   } catch (problem) {
