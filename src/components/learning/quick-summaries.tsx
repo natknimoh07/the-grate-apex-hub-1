@@ -7,6 +7,7 @@ import { type ReactNode, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { TopicGlyph } from '@/components/learning/glyphs';
+import { LessonPicture } from '@/components/learning/lesson-picture';
 import { LessonTable } from '@/components/learning/legacy-blocks';
 import { MarkedText } from '@/components/learning/marked-text';
 import { BackLink, Breadcrumbs } from '@/components/learning/nav-bits';
@@ -182,12 +183,10 @@ export function TopicSummaryPage({ topic }: { topic: Topic }) {
             <View key={lesson.id} style={styles.topicLessons}>
               <Card style={styles.topicLesson}>
                 <Interactive onPress={() => setOpenLesson(open ? null : lesson.id)} accessibilityRole="button" accessibilityState={{ expanded: open }} style={styles.lessonHeading}>
-                  <View style={styles.lessonNumber}>
-                    <Text style={styles.lessonNumberText}>{index + 1}</Text>
-                  </View>
+                  <LessonPicture lessonId={lesson.id} icon={String(index + 1)} size={44} />
                   <View style={styles.flex}>
                     <Text style={styles.lessonTitle}>{lesson.title}</Text>
-                    {asked > 0 ? <Text style={styles.topicDescription}>{asked} past questions</Text> : null}
+                    <Text style={styles.topicDescription}>Lesson {index + 1}{asked > 0 ? ` · ${asked} past questions` : ''}</Text>
                   </View>
                   <Text style={styles.kicker}>{open ? 'CLOSE' : 'OPEN'}</Text>
                 </Interactive>
@@ -236,8 +235,6 @@ function createStyles(colors: ThemeColors) {
     topicLessons: { gap: 12, marginBottom: 2 },
     topicLesson: { padding: 14 },
     lessonHeading: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-    lessonNumber: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle },
-    lessonNumberText: { fontSize: 14, fontWeight: '800', color: colors.primaryText },
     lessonTitle: { fontSize: 16, lineHeight: 22, fontWeight: '800', color: colors.text },
     endCard: { marginTop: 14, marginBottom: 18, alignItems: 'flex-start' },
   });

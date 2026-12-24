@@ -127,6 +127,13 @@ export const behaviouralLearning: Hb1Lesson = {
         { k: 'h', x: 'Is punishment good or bad?', l: 3 },
         { k: 'p', x: '<b>Punishment</b> can deter, but it has mixed effects:' },
         { k: 'ul', items: ['The behaviour may only be suppressed and come back', 'Nothing better replaces it', 'The “punishment” may lose its force or even prove rewarding', 'It can stir fear, anger and frustration that lead to rebellion.'] },
+        { k: 'h', x: 'A three-step way to answer a scenario', l: 3 },
+        { k: 'ul', items: [
+          '<b>Whose behaviour?</b> Find the person whose behaviour changes. When a mother stops nagging because the garage is clean, the behaviour is the <b>cleaning</b>.',
+          '<b>More or less often?</b> More often is reinforcement; less often is punishment.',
+          '<b>Added or taken away?</b> Added is positive; taken away is negative. The nagging was taken away and cleaning increases: <b>negative reinforcement</b>.',
+        ] },
+        { k: 'p', x: 'Timing decides how well it works. A reward works best <b>straight after</b> the behaviour is finished, such as praise once all the dishes are put away. Punishment suppresses behaviour best when it is <b>immediate, consistent and intense</b>. Pay for each piece of work done is a <b>fixed-ratio</b> schedule. In operant conditioning the reinforcer comes <b>after</b> the response; in classical conditioning the unconditioned stimulus comes <b>before</b> it.' },
       ],
     },
     {

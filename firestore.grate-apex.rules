@@ -135,7 +135,7 @@ service cloud.firestore {
           && request.auth.uid != uid
           && !blockedBy(uid)
           && notificationOk(uid, nid)
-          && request.resource.data.type in ['like', 'comment', 'reshare', 'follow', 'reply', 'support', 'message', 'battle']
+          && request.resource.data.type in ['like', 'comment', 'reshare', 'follow', 'reply', 'support', 'message', 'battle', 'cheer']
           && (request.resource.data.fromName ==
               get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
               || (request.resource.data.type == 'support'
@@ -283,6 +283,11 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/posts/$(part[1])/replies/$(part[2])).data.authorUid == me
           && get(/databases/$(database)/documents/posts/$(part[1])/replies/$(get(/databases/$(database)/documents/posts/$(part[1])/replies/$(part[2])).data.parentId)).data.authorUid == uid)
         || (type in ['reshare', 'message', 'battle'] && areFriends(me, uid))
+        // A congratulation: cheer_<me>_<milestone key>, between friends, for a milestone the friend's
+        // own app recorded on their profile (data/activity-rules.ts: milestoneKeys).
+        || (type == 'cheer' && part.size() == 3 && part[0] == 'cheer' && part[1] == me
+          && areFriends(me, uid)
+          && part[2] in get(/databases/$(database)/documents/users/$(uid)).data.get('milestoneKeys', []))
         || (type == 'support' && exists(/databases/$(database)/documents/admins/$(me)));
     }
 

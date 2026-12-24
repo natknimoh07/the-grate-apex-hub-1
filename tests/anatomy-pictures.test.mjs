@@ -164,20 +164,26 @@ describe('lecture-deck pictures (data/hb2-deck-pictures.ts)', () => {
 describe('gross anatomy: every reading section has a picture', () => {
   it('own drawings exist and are credited', async () => {
     const { ANATOMY_OWN_DRAWINGS } = await import('@/data/anatomy-own-drawings');
-    checkSections(ANATOMY_OWN_DRAWINGS, 'ANATOMY_OWN_DRAWINGS');
-    for (const sections of Object.values(ANATOMY_OWN_DRAWINGS)) {
-      for (const items of Object.values(sections)) {
-        for (const item of items) {
-          assert.ok(existsSync(new URL(`../public${item.src}`, import.meta.url)), `missing public${item.src}`);
-          assert.match(item.credit, /GrAte Apex drawing/);
-          assert.ok(item.note.length > 150 && item.note.includes('Look for:'), `${item.src}: note`);
+    const { EMBRYOLOGY_OWN_DRAWINGS } = await import('@/data/embryology-own-drawings');
+    const notes = new Set();
+    for (const [label, map] of Object.entries({ ANATOMY_OWN_DRAWINGS, EMBRYOLOGY_OWN_DRAWINGS })) {
+      checkSections(map, label);
+      for (const sections of Object.values(map)) {
+        for (const items of Object.values(sections)) {
+          for (const item of items) {
+            assert.ok(existsSync(new URL(`../public${item.src}`, import.meta.url)), `missing public${item.src}`);
+            assert.match(item.credit, /GrAte Apex drawing/);
+            assert.ok(item.note.length > 150 && item.note.includes('Look for:'), `${item.src}: note`);
+            assert.ok(!notes.has(item.note), `${item.src}: note repeated`);
+            notes.add(item.note);
+          }
         }
       }
     }
   });
 
-  it('upper limb, head and neck, neuroanatomy and general anatomy have a picture in nearly every section', () => {
-    const wanted = { 'general-anatomy': 1, 'upper-limb': 1, 'head-and-neck': 1, neuroanatomy: 1 };
+  it('upper limb, head and neck, neuroanatomy, general anatomy and embryology have a picture in every section', () => {
+    const wanted = { 'general-anatomy': 1, 'upper-limb': 1, 'head-and-neck': 1, neuroanatomy: 1, embryology: 1 };
     for (const [topicId, share] of Object.entries(wanted)) {
       const { topic } = builtTopics.find((t) => t.topic.id === topicId);
       const missing = [];
@@ -188,5 +194,23 @@ describe('gross anatomy: every reading section has a picture', () => {
       }
       assert.ok(missing.length === 0 || share < 1, `${topicId}: no picture in ${missing.join('; ')}`);
     }
+  });
+});
+
+describe('pictures one page at a time', () => {
+  it('gives every microanatomy, embryology and gross lesson picture its own page with a note', async () => {
+    const { picturePagesFor } = await import('@/data/picture-pages');
+    const { builtTopics } = await import('@/data/topics');
+    const pages = {};
+    for (const { topic } of builtTopics) {
+      if (topic.subject !== 'anatomy') continue;
+      for (const lesson of topic.lessons) {
+        const list = picturePagesFor(lesson);
+        for (const { item, section } of list) assert.ok(item.note && item.src, `${lesson.id} / ${section}: a page needs a picture and a note`);
+        pages[topic.section] = (pages[topic.section] ?? 0) + list.length;
+      }
+    }
+    for (const section of ['Gross Anatomy', 'Microanatomy', 'Embryology']) assert.ok(pages[section] > 20, `${section}: ${pages[section]} pages`);
+    console.log(pages);
   });
 });

@@ -140,6 +140,8 @@ export const routes = {
   /** Micrograph drills (2026-12-23): the Microanatomy half of the drills page, optionally on one set (`epithelium`…) or topic. */
   micrographDrills: (scope?: string | null) => `/learn/anatomy-drills${query({ part: 'micro', set: valid(scope) ? scope : undefined })}` as Href,
   /** Anatomy drills (2026-10-28): layers, cases and why cards, optionally opened on one topic. */
+  /** "Why is it there?" ("Why does it happen?" for Embryology) by itself (owner, 2026-12-24). */
+  anatomyWhy: (topicId: string) => `/learn/anatomy-drills${query({ topic: valid(topicId) ? topicId : undefined, view: 'why' })}` as Href,
   anatomyDrills: (topicId?: string | null) => `/learn/anatomy-drills${query({ topic: valid(topicId) ? topicId : undefined })}` as Href,
 
   results: (attemptId: string | null | undefined) =>

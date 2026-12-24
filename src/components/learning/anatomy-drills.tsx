@@ -32,7 +32,7 @@ const DrillPhoto = lazy(() => import('@/components/learning/drill-after').then((
 export const whyTitle = (topicId: string) => (topicId === EMBRYOLOGY ? 'Why does it happen?' : 'Why is it there?');
 
 /** The four ways in, for one topic (drills page and topic page). */
-export function DrillLaunchers({ drills, compact, hideWhy }: { drills: TopicDrills; compact?: boolean; hideWhy?: boolean }) {
+export function DrillLaunchers({ drills, compact }: { drills: TopicDrills; compact?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const size = useSyncExternalStore(subscribeDrillSize, drillSize, drillSize);
   const topicId = drills.topicId;
@@ -56,13 +56,13 @@ export function DrillLaunchers({ drills, compact, hideWhy }: { drills: TopicDril
       detail: time ? 'The reason behind a step. Reasons stick far better than lists.' : 'The reason behind a position. Reasons stick far better than lists.',
       count: drills.why.length,
       why: true,
-      onPress: () => router.push(routes.anatomyDrills(topicId)),
+      onPress: () => router.push(routes.anatomyWhy(topicId)),
     },
   ];
   return (
     <View style={[styles.launchers, compact && styles.launchersCompact]}>
       <DrillSizePicker />
-      {items.filter((item) => !(hideWhy && item.why)).map((item) => (
+      {items.map((item) => (
         <LaunchRow key={item.title} icon={item.icon} title={item.title} detail={item.detail} count={item.count} asks={item.why ? undefined : drillLength(size, item.count)} onPress={item.onPress} compact={compact} />
       ))}
     </View>

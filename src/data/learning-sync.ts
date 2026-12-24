@@ -32,6 +32,8 @@ import {
 } from '@/data/lesson-completions';
 import { mergeAppLessons } from '@/data/legacy-lessons';
 import { isLegacyLessonId } from '@/data/legacy-ids';
+import { createCacheStore } from '@/data/learning/cache-store';
+import { streakIsCurrent } from '@/data/learning/progress-merge';
 import { applyUploads, type CloudLedger, cloudLedgerOf, type LedgerUpload } from '@/data/learning/xp-ledger';
 import { liveWritesExhausted, markLiveWritesExhausted, readOverflowAttempts, watchOverflowAttempts, writeOverflowDays } from '@/data/learning-overflow';
 import {
@@ -54,6 +56,7 @@ import { activateLearningFailover, ensureAppDataSignIn, getLearnerDataRoute, lea
 import { isPrimaryFirestoreQuotaError } from '@/data/live-quiz';
 import { liveQuizDb, liveQuizFirebaseConfigured } from '@/lib/live-quiz-firebase';
 import { grateApex3Db, grateApex3FirebaseConfigured } from '@/lib/grate-apex-3-firebase';
+import { spareStore } from '@/lib/spare-store';
 
 const LEGACY_CACHE_OWNER_KEY = 'grateapex_learning_cache_owner';
 
@@ -74,6 +77,11 @@ function streakFields(stats: CloudLearningStats) {
   if (stats.freeze_weeks !== undefined) fields.freezeWeeks = stats.freeze_weeks;
   if (stats.lost_streak !== undefined) fields.lostStreak = stats.lost_streak;
   return fields;
+}
+
+/** The summary fields to write: not the streak when another device has studied since (progress-merge.ts). */
+function summaryNames(account: Record<string, unknown> | undefined, stats: CloudLearningStats) {
+  return ['savedAt', 'updatedAt', ...(streakIsCurrent(account?.lastActivityDate, stats.last_activity_date) ? ['streak', 'lastActivityDate', ...Object.keys(streakFields(stats))] : [])];
 }
 
 export type CloudLessonRow = { lessonId: string; completedAt: number | null };
@@ -299,7 +307,7 @@ async function saveFallbackLearningProgress(userId: string, completedLessons: re
     const currentData = current.data() ?? {};
     const lessonProgress = mergeLessonProgress(currentData.lessonProgress, completedLessons);
     transaction.set(ref, { lessonProgress, ...summaryFields(stats), updatedAt: Date.now() }, {
-      mergeFields: ['lessonProgress', 'streak', 'lastActivityDate', 'savedAt', 'updatedAt', ...Object.keys(streakFields(stats))],
+      mergeFields: ['lessonProgress', ...summaryNames(currentData, stats)],
     });
     savedLessonProgress = lessonProgress;
   });
@@ -361,7 +369,7 @@ async function uploadFallbackXpEvents(
     const base = seed && (seed.xpSeq > stored.xpSeq || (seed.xpSeq === stored.xpSeq && seed.xp > stored.xp)) ? seed : stored;
     const next = applyUploads(base, uploads, floorXp);
     if (next.changed) transaction.set(ref, { xp: next.xp, xpEvents: next.xpEvents, xpSeq: next.xpSeq, ...summaryFields(stats), updatedAt: Date.now() }, {
-      mergeFields: ['xp', 'xpEvents', 'xpSeq', 'streak', 'lastActivityDate', 'savedAt', 'updatedAt', ...Object.keys(streakFields(stats))],
+      mergeFields: ['xp', 'xpEvents', 'xpSeq', ...summaryNames(current.data(), stats)],
     });
     return next;
   });
@@ -376,23 +384,27 @@ export async function getAuthenticatedLearningUserId(): Promise<string | null> {
   return getUserId();
 }
 
+// When the browser's storage is full, saves move to its bigger one (data/learning/cache-store.ts).
+const cacheStore = createCacheStore(AsyncStorage, spareStore);
+const LARGEST_RECORD = 'grateapex_question_history'; // up to 5,000 answers
+
 export async function readLearningCache(key: string) {
   const userId = await getUserId();
-  if (!userId) return AsyncStorage.getItem(key);
+  if (!userId) return cacheStore.read(key);
 
   const accountKey = `${key}:${userId}`;
-  const accountValue = await AsyncStorage.getItem(accountKey);
+  const accountValue = await cacheStore.read(accountKey);
   if (accountValue !== null) return accountValue;
 
   const legacyOwner = await AsyncStorage.getItem(LEGACY_CACHE_OWNER_KEY);
   if (legacyOwner && legacyOwner !== userId) return null;
 
   if (!legacyOwner) {
-    await AsyncStorage.setItem(LEGACY_CACHE_OWNER_KEY, userId);
+    await AsyncStorage.setItem(LEGACY_CACHE_OWNER_KEY, userId).catch(() => undefined);
   }
-  const legacyValue = await AsyncStorage.getItem(key);
+  const legacyValue = await cacheStore.read(key);
   if (legacyValue !== null) {
-    await AsyncStorage.setItem(accountKey, legacyValue);
+    await cacheStore.write(accountKey, legacyValue).catch(() => undefined);
   }
   return legacyValue;
 }
@@ -400,7 +412,7 @@ export async function readLearningCache(key: string) {
 export async function writeLearningCache(key: string, value: string) {
   const userId = await getUserId();
   const storageKey = userId ? `${key}:${userId}` : key;
-  await AsyncStorage.setItem(storageKey, value);
+  await cacheStore.write(storageKey, value, userId ? [LARGEST_RECORD, `${LARGEST_RECORD}:${userId}`] : [LARGEST_RECORD]);
 }
 
 export function subscribeToLearningAuthChanges(listener: (userId: string | null) => void) {
@@ -552,8 +564,20 @@ async function fallbackCloudProgress(userId: string): Promise<CloudProgress> {
   };
 }
 
+export type AccountStreak = { day: string | null; streak: number; freezes: number; freezeWeeks: string[]; lost: unknown };
+
+function accountStreakOf(d: Record<string, unknown> | undefined): AccountStreak {
+  return {
+    day: typeof d?.lastActivityDate === 'string' ? d.lastActivityDate : null,
+    streak: Number(d?.streak) || 0,
+    freezes: Number(d?.streakFreezes) || 0,
+    freezeWeeks: Array.isArray(d?.freezeWeeks) ? d.freezeWeeks.filter((week: unknown): week is string => typeof week === 'string') : [],
+    lost: d?.lostStreak ?? null,
+  };
+}
+
 /** Live XP updates after the account-wide quota switch has moved the ledger. */
-export function watchCloudXpLedger(userId: string, onChange: (ledger: CloudLedger, completedLessons: CloudLessonRow[]) => void, onError?: (error: Error) => void) {
+export function watchCloudXpLedger(userId: string, onChange: (ledger: CloudLedger, completedLessons: CloudLessonRow[], streak: AccountStreak) => void, onError?: (error: Error) => void) {
   let active = true;
   let stop: Unsubscribe | null = null;
   let currentProject: 'main' | 'live' | 'grate-apex-3' | null = null;
@@ -567,7 +591,7 @@ export function watchCloudXpLedger(userId: string, onChange: (ledger: CloudLedge
       const data = snapshot.data();
       onChange(route.learningRoute === 'main' ? cloudLedgerOf(data) : cloudLedgerOf(data), route.learningRoute === 'main'
         ? []
-        : lessonProgressRows(data?.lessonProgress));
+        : lessonProgressRows(data?.lessonProgress), accountStreakOf(data));
     }, (error) => {
       if (isPrimaryFirestoreQuotaError(error)) {
         void activateLearningFailover(route.learningRoute === 'main' ? 'main' : 'live').catch((fallbackError) => onError?.(fallbackError instanceof Error ? fallbackError : new Error('Could not switch learning data projects.')));
@@ -899,7 +923,7 @@ export async function uploadCloudXpEvents(uploads: readonly LedgerUpload[], stat
           transaction.set(
             progressDocRef,
             { xp: next.xp, xpEvents: next.xpEvents, xpSeq: next.xpSeq, ...summaryFields(stats) },
-            { mergeFields: ['xp', 'xpEvents', 'xpSeq', 'streak', 'lastActivityDate', 'savedAt', 'updatedAt', ...Object.keys(streakFields(stats))] }
+            { mergeFields: ['xp', 'xpEvents', 'xpSeq', ...summaryNames(current.data(), stats)] }
           );
         }
         return next;

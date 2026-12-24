@@ -48,6 +48,20 @@ export const medgenRegulation: Hb1Lesson = {
           { c: ['Adding the molecule', 'Turns genes on', 'Turns genes off'] },
           { c: ['Extra layer', 'CAP–cAMP positive control', '<b>Attenuation</b>'] },
         ] },
+        { k: 'h', x: 'The lac operon as a two-switch table', l: 3 },
+        { k: 'p', x: 'Nearly every lac question is answered by asking two things: is the <b>repressor</b> off the operator, and is <b>CAP–cAMP</b> on the DNA?' },
+        { k: 'table', head: ['Glucose', 'Lactose', 'Repressor', 'cAMP and CAP', 'Transcription'], rows: [
+          { c: ['Present', 'Absent', 'On the operator', 'Low; CAP off', 'None'] },
+          { c: ['Present', 'Present', 'Released', 'Low; CAP off', 'Very little'] },
+          { c: ['Absent', 'Absent', 'On the operator', 'High; CAP on', 'None'] },
+          { c: ['Absent', 'Present', 'Released', 'High; CAP on', '<b>Strong</b>'] },
+        ] },
+        { k: 'table', head: ['Mutant', 'What is broken', 'Result', 'Cured by a second, normal copy?'], rows: [
+          { c: ['<b>I<sup>−</sup></b>', 'No working repressor', 'Always on (constitutive)', 'Yes: the repressor diffuses (<b>trans</b>)'] },
+          { c: ['<b>O<sup>c</sup></b>', 'Operator the repressor cannot hold', 'Always on', 'No: it affects only its own DNA (<b>cis-dominant</b>)'] },
+          { c: ['<b>I<sup>S</sup></b>', 'Repressor that ignores the inducer', 'Always off', 'No: it blocks both operators'] },
+        ] },
+        { k: 'p', x: 'cAMP does not start transcription by itself: it must bind CAP, and CAP does nothing until cAMP is bound to it.' },
       ],
     },
     {

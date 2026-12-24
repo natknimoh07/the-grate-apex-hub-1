@@ -94,7 +94,7 @@ export function whenAlertsReady(start: () => Unsubscribe, onFail?: (error: unkno
  * Leaves a bell note for someone on grate-apex-8, through the server (it checks the note is real and
  * writes my real username). Returns whether a new note was left. Only used while ALERTS_ON_GRATE_APEX_8.
  */
-export async function sendBellNote(note: { to: string; type: 'like' | 'comment' | 'reply' | 'follow' | 'reshare' | 'message' | 'battle' | 'support'; id?: string; text?: string; battleId?: string }): Promise<boolean> {
+export async function sendBellNote(note: { to: string; type: 'like' | 'comment' | 'reply' | 'follow' | 'reshare' | 'message' | 'battle' | 'cheer' | 'support'; id?: string; text?: string; battleId?: string }): Promise<boolean> {
   try {
     return (await serverAlerts<{ sent?: boolean }>('note-send', note)).sent === true;
   } catch {

@@ -12,6 +12,8 @@ import { Pill } from '@/components/ui/pill';
 import { Columns, PageHeader, Screen } from '@/components/ui/screen';
 import { WeeklyChallengeCard } from '@/components/social/connect-challenges';
 import { LeagueCard } from '@/components/social/league-card';
+import { CheerButton } from '@/components/social/cheer-button';
+import type { ActivityKind } from '@/data/activity-rules';
 import { BattlesCard } from '@/components/social/battles-card';
 import { StudyGamesCard } from '@/components/social/study-games-card';
 import { RecentMessagesCard } from '@/components/social/recent-messages-card';
@@ -55,12 +57,20 @@ export default function SocialScreen() {
       {social.activity.length > 0 ? (
         <View style={styles.activityList}>
           {social.activity.slice(0, 8).map((item) => (
-            <View key={item.id} style={styles.activityRow}>
-              <Icon name={item.type === 'APEX_CHALLENGE_COMPLETED' ? 'challenge' : item.type === 'TOPIC_COMPLETED' ? 'course' : 'lesson'} size={16} color={colors.primaryText} />
-              <Text style={styles.activityText}>
-                <Text style={styles.activityName}>{item.name}</Text> {describeActivity(item)}
-              </Text>
-              <Text style={styles.activityWhen}>{relativeDay(item.at, today)}</Text>
+            <View key={item.id} style={styles.activityItem}>
+              <View style={styles.activityRow}>
+                <Icon name={item.type === 'APEX_CHALLENGE_COMPLETED' ? 'challenge' : item.type === 'TOPIC_COMPLETED' ? 'course' : item.milestoneKey ? 'rank' : 'lesson'} size={16} color={colors.primaryText} />
+                <Text style={styles.activityText}>
+                  <Text style={styles.activityName}>{item.name}</Text> {describeActivity(item)}
+                </Text>
+                <Text style={styles.activityWhen}>{relativeDay(item.at, today)}</Text>
+              </View>
+              {/* A major milestone can be congratulated (data/cheers.ts). */}
+              {item.milestoneKey && item.eventType ? (
+                <View style={styles.activityCheer}>
+                  <CheerButton friendId={item.userId} friendName={item.name} kind={item.eventType as ActivityKind} title={item.title} milestoneKey={item.milestoneKey} />
+                </View>
+              ) : null}
             </View>
           ))}
         </View>
@@ -181,6 +191,8 @@ function createStyles(colors: ThemeColors) {
     messages: { marginTop: 16, marginBottom: 18 },
     board: { gap: 8 },
     activityList: { gap: 10 },
+    activityItem: { gap: 8 },
+    activityCheer: { flexDirection: 'row', paddingLeft: 26 },
     activityRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
     activityText: { flex: 1, minWidth: 0, fontSize: 13.5, lineHeight: 19, color: colors.textSecondary },
     activityName: { fontWeight: '800', color: colors.text },

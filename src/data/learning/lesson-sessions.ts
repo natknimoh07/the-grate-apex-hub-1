@@ -6,7 +6,7 @@ import {
   subscribeToLearningAuthChanges,
   writeLearningCache,
 } from '@/data/learning-sync';
-import { saveSynced, syncedValue } from '@/data/account-sync';
+import { flushSynced, saveSynced, syncedValue } from '@/data/account-sync';
 import type { InteractiveStep } from '@/data/lesson-types';
 import { fitSession, stepKey } from '@/data/learning/resume';
 
@@ -93,15 +93,27 @@ async function load() {
 
 function persistSoon() {
   if (saveTimer) clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    saveTimer = null;
-    void writeLearningCache(STORAGE_KEY, JSON.stringify(sessions)).catch((error) =>
-      console.log('Could not save lesson sessions:', error)
-    );
-    // The most recent 200 clear marks are plenty.
-    cleared = Object.fromEntries(Object.entries(cleared).sort((a, b) => a[1] - b[1]).slice(-200));
-    saveSynced('lessonSessions', { sessions, cleared });
-  }, 300);
+  saveTimer = setTimeout(persistNow, 300);
+}
+
+function persistNow() {
+  if (saveTimer) clearTimeout(saveTimer);
+  saveTimer = null;
+  void writeLearningCache(STORAGE_KEY, JSON.stringify(sessions)).catch((error) =>
+    console.log('Could not save lesson sessions:', error)
+  );
+  // The most recent 200 clear marks are plenty.
+  cleared = Object.fromEntries(Object.entries(cleared).sort((a, b) => a[1] - b[1]).slice(-200));
+  saveSynced('lessonSessions', { sessions, cleared });
+}
+
+// Leaving the app in the middle of a step: the place is saved at once, not 300 ms later.
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'hidden' || !saveTimer) return;
+    persistNow();
+    flushSynced();
+  });
 }
 
 export function ensureLessonSessionsLoaded() {

@@ -15,7 +15,7 @@ import { leavesOf, MICRO_SETS, microSet, type MicroSet, nearestTissues, setOfTis
 
 export const MICRO_DRILLS: readonly { id: MicroDrill; title: string; detail: string }[] = [
   { id: 'name', title: 'Name it', detail: 'See a micrograph and choose what it is. The wrong choices are its look-alikes.' },
-  { id: 'work', title: 'Work it out', detail: 'Answer one clue at a time: layers, shape, nuclei, surface. Wrong tissues drop off until one is left.' },
+  { id: 'work', title: 'Work it out', detail: 'Short questions about one picture: layers, shape, nuclei, surface. Your answers lead you to its name.' },
   { id: 'same', title: 'Same or not?', detail: 'Two pictures side by side: one tissue in two different stains, or two that only look alike?' },
   { id: 'tap', title: 'Tap it', detail: 'Find the goblet cell, the lumen or the basement membrane, and tap it on the picture.' },
 ];
@@ -111,7 +111,7 @@ function workQuestion(picture: Micrograph): ChoiceQuestion {
   return {
     ...base(picture.tissue),
     id: `micro:work:${picture.id}`,
-    prompt: 'What is it? Work it out one clue at a time.',
+    prompt: 'Answer a few short questions about this picture to find out what it is.',
     options: leaves.map((tissue) => TISSUES[tissue].name),
     answer: leaves.indexOf(picture.tissue),
     fixedOrder: true,

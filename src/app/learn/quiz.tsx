@@ -26,6 +26,7 @@ import { comeBack, MICRO_DRILLS, micrographQuestions, scopeTitle } from '@/data/
 import { checkDailyQuizAvailable, completeDailyQuiz, markQuest, SPRINT_POOL, SPRINT_SECONDS } from '@/data/daily-practice';
 import { drillLength, examBanks, examTitle, type ExamSettings, markWeakestDone, mockPool, paperMockQuestions, parseExam, examCovers, spotterKey, spotterPool, stationTime } from '@/data/exam-practice';
 import { PAPER_MOCK_APP, PAPER_MOCK_PAST, PAPER_MOCKS } from '@/data/paper-mock-rules';
+import { loadSprintRecord, noteSprint } from '@/data/sprint-record';
 import { pastCourseForSubject } from '@/data/past-question-topics';
 import { pastCourseOf, pastQuestionsFor, usePastQuestions } from '@/data/past-questions';
 import { useProgress } from '@/data/progress';
@@ -567,6 +568,7 @@ function QuizScreen({
     setError(null);
     try {
       await Promise.all([ensureQuestionHistoryLoaded(), ensureQuizHistoryLoaded()]);
+      if (exam?.kind === 'sprint') void loadSprintRecord(); // the best so far, ready by the end
       const now = nowMs();
       const nextSeed = exam?.kind === 'daily'
         ? `daily:${createLearningRecordId()}`
@@ -690,6 +692,7 @@ function QuizScreen({
       customQuiz: plan.customQuiz,
     });
     if (exam?.kind === 'weakest') void markWeakestDone();
+    if (exam?.kind === 'sprint') await noteSprint(outcome.attempt.id, outcome.attempt.score);
     const extra = outcome.milestones.reduce((sum, item) => sum + item.xp, 0);
     if (outcome.xpApplied !== 0 || extra !== 0) {
       setPendingXpReward({

@@ -14,4 +14,7 @@ export const HB1_STATS_FACTS: PastFactsByLesson = {
   'stats-06': [
     fact('36aznb', 'The standard normal distribution has a mean of 0 and a standard deviation of 1, which is why z-scores can be compared directly.'),
   ],
+  'stats-04': [
+    fact('1ueqtb5', 'The variance of a discrete random variable is E(X²) − [E(X)]²: multiply each value and each squared value by its probability, add, then subtract the square of the mean. With E(X) = 16 and E(X²) = 276 the variance is 276 − 256 = 20.'),
+  ],
 };

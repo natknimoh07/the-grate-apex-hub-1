@@ -8,6 +8,7 @@
 //   section-questions.ts — five questions per reading section
 import { sectionQuestions } from '@/data/topics/free-radicals-and-oxygen-toxicity/section-questions';
 import { contentTopics } from '@/data/content-catalog';
+import { freeRadicalPictures } from '@/data/figures/biochem-pictures';
 import { buildTopic } from '@/data/topics/build';
 import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/free-radicals-and-oxygen-toxicity/polish';
@@ -32,6 +33,7 @@ const built = buildTopic({
   lessons,
   questions: [...questions, ...questions2026, ...questionsVitC, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
+  pictures: freeRadicalPictures,
   diagrams: [],
 });
 

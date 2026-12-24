@@ -44,6 +44,7 @@ import { biochemistryPpp } from '@/data/hb1-lessons/biochemistry-ppp';
 import { biochemistryGlycogen } from '@/data/hb1-lessons/biochemistry-glycogen';
 import { biochemistryEtc } from '@/data/hb1-lessons/biochemistry-etc';
 import { biochemistryLipidOxidation } from '@/data/hb1-lessons/biochemistry-lipid-oxidation';
+import { biochemistryConnects } from '@/data/hb1-lessons/biochemistry-connects';
 import { biochemistryMetabolism } from '@/data/hb1-lessons/biochemistry-metabolism';
 import { biochemistryEnzymes } from '@/data/hb1-lessons/biochemistry-enzymes';
 import { biochemistryPracLabSkills } from '@/data/hb1-lessons/biochemistry-prac-lab-skills';
@@ -60,6 +61,7 @@ import { entomologyVectorControl } from '@/data/hb1-lessons/entomology-vector-co
 import { HB1_PAST_FACTS } from '@/data/past-facts/hb1';
 import { HB1_PRACTICE_IDS } from '@/data/hb1-lessons/practice-ids';
 import { withBmcPictures } from '@/data/hb1-lessons/bmc-pictures';
+import { withDrawnPictures } from '@/data/hb1-lessons/place-pictures';
 import { sectionsWithFractions } from '@/data/hb1-lessons/fractions';
 import { sectionsWithAbbreviations } from '@/data/hb1-lessons/abbreviations';
 import { anatomyIntroduction } from '@/data/hb1-lessons/anatomy-introduction';
@@ -212,7 +214,7 @@ export const HB1_LOCAL_LESSONS: Hb1Lesson[] = [
   behaviouralOverview, behaviouralParadigms, behaviouralBiological, behaviouralMotivation,
   behaviouralLearning, behaviouralMemory, behaviouralPersonality, behaviouralStress,
   physiologyBodyFluids, physiologyHomeostasis, physiologyExcitable, physiologySkeletalMuscle, physiologyCardiacMuscle, physiologySmoothMuscle, physiologySynapses, physiologyAns, physiologyBlood,
-  biochemistryMetabolism, biochemistryEnzymes, biochemistryGlycolysis, biochemistryGluconeogenesis, biochemistryFructoseGalactose, biochemistryKrebs, biochemistryPpp, biochemistryGlycogen, biochemistryEtc, biochemistryLipidOxidation,
+  biochemistryMetabolism, biochemistryEnzymes, biochemistryGlycolysis, biochemistryGluconeogenesis, biochemistryFructoseGalactose, biochemistryKrebs, biochemistryPpp, biochemistryGlycogen, biochemistryEtc, biochemistryLipidOxidation, biochemistryConnects,
   // Biochem practicals (owner, 2026-11-05): their own section on the course path.
   biochemistryPracLabSkills, biochemistryPracUnits, biochemistryPracBloodTubes, biochemistryPracAmylase, biochemistryPracCarbohydrates, biochemistryPracGlucose, biochemistryPracUrinalysis,
   anatomyIntroduction, anatomySkeleton, anatomyJoints, anatomyEpithelium, anatomyConnectiveTissue, anatomyMuscleTissue, anatomyNervousTissue, anatomyFemaleReproductive, anatomyMaleReproductive, anatomyEmbryology,
@@ -232,7 +234,8 @@ export const HB1_LOCAL_LESSONS: Hb1Lesson[] = [
 
   commskillsWordClasses, commskillsAmbiguity, commskillsPunctuation, commskillsConcord, commskillsSentence, commskillsErrors, commskillsWriting,
   // Basic Medical Chemistry pictures (structures, bonds, mechanisms) are placed by bmc-pictures.ts.
-].map(withBmcPictures);
+  // So are the pictures drawn for the other courses (place-pictures.ts).
+].map(withBmcPictures).map(withDrawnPictures);
 
 const courseOf = (lesson: Hb1Lesson) => lesson.id.split('-')[0];
 

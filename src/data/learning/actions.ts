@@ -16,6 +16,7 @@ import {
   isTrackableConcept,
 } from '@/data/curriculum';
 import type { AttemptMode } from '@/data/learning-sync';
+import { slugKey } from '@/data/activity-rules';
 import { logLearningEvent } from '@/data/learning/events';
 import { getLessonSession, saveLessonSession, type LessonSession, openLessonSession } from '@/data/learning/lesson-sessions';
 import type { MemoryModel } from '@/data/learning/memory';
@@ -142,7 +143,7 @@ async function awardTopicMilestone(topicId: string): Promise<MilestoneAward | nu
     label: `Topic completed · ${topic.title}`,
   });
   void logLearningEvent('TOPIC_COMPLETED', { topicId, refId: topicId });
-  void import('@/data/activity-share').then((share) => share.shareActivity({ k: 'topic', t: topic.title })).catch(() => undefined);
+  void import('@/data/activity-share').then((share) => share.shareActivity({ k: 'topic', t: topic.title, m: slugKey('topic', String(topicId)) })).catch(() => undefined);
   void awardApexCoins('topic_completion', topicId).catch((error) => {
     if (typeof __DEV__ !== 'undefined' && __DEV__) console.warn('Could not award Apex Coins for topic completion.', error);
   });

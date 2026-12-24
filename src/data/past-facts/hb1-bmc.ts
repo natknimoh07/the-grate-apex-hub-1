@@ -26,6 +26,8 @@ export const HB1_BMC_FACTS: PastFactsByLesson = {
     fact('1bzdyis 1oveksz', 'Sulfuric acid and nitric acid also form esters with alcohols, losing one water. One alcohol and one sulfuric acid make a sulfate ester, and one alcohol and one nitric acid make a nitrate ester.'),
   ],
   'bmc-aldehydes-ketones': [
+    fact('8s0j7x 1i3el5n', 'Butanal and butanone (2-butanone) are both correct IUPAC names and are constitutional isomers, C₄H₈O. The short formula of an aldehyde is RCHO and that of a ketone is RCOR; both can accept hydrogen bonds from water. The two alcohol molecules freed when an acetal is hydrolysed are the same only if both of its OR groups were the same.'),
+    fact('c1nqdt', 'In naming, an aldehyde group has priority over a ketone group. An alcohol adding across the C=O of an aldehyde gives a hemiacetal, whose carbon carries both an alkoxy and a hydroxy group. 2-Propenal (C₃H₄O) has two hydrogens fewer than propionaldehyde (C₃H₆O).'),
     fact('14kp5iv', 'A saturated 4-carbon aldehyde has two constitutional isomers: butanal and 2-methylpropanal (isobutyraldehyde).'),
     fact('1buh7bh', 'The simplest aldehyde is formaldehyde (1 carbon). The simplest ketone is acetone (3 carbons), because the carbonyl carbon of a ketone must have a carbon on each side.'),
     fact('q8eavx 10p9j4o', 'Aldehydes and ketones have no O-H or N-H bond, so their molecules cannot hydrogen-bond to each other, but the polar C=O group gives dipole-dipole attractions. Their boiling points are therefore higher than those of alkanes of similar mass and lower than those of alcohols.'),
@@ -39,6 +41,11 @@ export const HB1_BMC_FACTS: PastFactsByLesson = {
     fact('h2ri5p', 'Aldehydes are oxidised easily to carboxylic acids, even by mild oxidising agents.'),
   ],
   'bmc-ketones': [
+    fact('hefb8j', '3-Methyl-2-butanone and isopropyl methyl ketone are two names for one compound, C₅H₁₀O. It is a constitutional isomer of 2-pentanone; 3-methyl-2-pentanone is not, because it has one carbon more.'),
+    fact('673q6p 170u0ya', 'The ending of the name gives the functional groups: 3-pentanone has one ketone group, and 3-oxopentanal has two groups, an aldehyde (-al) at C1 and a ketone (oxo) at C3.'),
+    fact('1a47he3', 'Sulphur can take the place of the carbonyl oxygen: a thial (thioaldehyde) and a thione (thioketone) both contain a C=S double bond. A sulfoxide has S=O instead.'),
+    fact('qlexl1', 'C4H8O can be two aldehydes (butanal and 2-methylpropanal) or one ketone (butanone), so three aldehydes and ketones share this molecular formula.'),
+    fact('zq4v4i', 'A ketone and an ether can never be at the end of a carbon chain, because the C=O of a ketone and the oxygen of an ether need a carbon on each side. An aldehyde is always at the end, and a primary alcohol has its -OH there.'),
     fact('csoxxa', 'Methylcyclohexanone has three constitutional isomers, because the methyl group can be at carbon 2, 3 or 4 of the ring counted from the carbonyl carbon.'),
     fact('1v3k8py', 'A ketone has one carbonyl group inside the carbon chain, so a compound such as 3-methylpentanone has one ketone functional group.'),
     fact('106eauw', 'A saturated noncyclic 5-carbon ketone has three constitutional isomers: 2-pentanone, 3-pentanone and 3-methyl-2-butanone.'),
@@ -46,6 +53,7 @@ export const HB1_BMC_FACTS: PastFactsByLesson = {
     fact('1p6gqa8', 'Hydrogenation of a carbonyl group gives an alcohol: butanal gives 1-butanol and 2-butanone gives 2-butanol, so both give a four-carbon alcohol, while diethyl ketone (3-pentanone) has five carbons.'),
   ],
   'bmc-03': [
+    fact('1y5wk5a', 'There are three chlorobenzoic acids: the chlorine can sit ortho, meta or para to the carboxyl group.'),
     fact('s5bkdo', 'Carboxylic acids are weak acids (they ionise only partly in water), and many of the short-chain ones have sharp, unpleasant odours.'),
     fact('my5y4k 1o1ictr', 'A carboxylic acid is made by oxidising a primary alcohol or an aldehyde. Tertiary alcohols are the exception because they have no hydrogen on the carbon bearing the -OH and cannot be oxidised.'),
     fact('bjmdgp', 'The carboxyl group (-COOH) is at the terminal carbon of a carboxylic acid chain, and that carbon is numbered carbon 1.'),
@@ -55,6 +63,9 @@ export const HB1_BMC_FACTS: PastFactsByLesson = {
     fact('1je59wp', 'Glyceric acid (2,3-dihydroxypropanoic acid) and pyruvic acid (2-oxopropanoic acid) are both three-carbon acids with a second oxygen-containing group, a hydroxyl in glyceric acid and a ketone in pyruvic acid.'),
   ],
   'bmc-acid-derivatives': [
+    fact('11cnfg2', 'Methyl propanoate and propyl methanoate are both C₄H₈O₂ but are different compounds: constitutional isomers.'),
+    fact('abp10g', 'A saturated ester with four carbons, C4H8O2, has four constitutional isomers: methyl propanoate, ethyl ethanoate, propyl methanoate and isopropyl methanoate. To count them, share the carbons between the acid part and the alcohol part.'),
+    fact('n6r0g5', 'Three carboxylic acids and esters have the molecular formula C3H6O2: propanoic acid, methyl ethanoate and ethyl methanoate.'),
     fact('1gl32hh', 'An ester stands to a carboxylic acid as an ether stands to an alcohol: the hydrogen of the O-H group is replaced by an alkyl or aryl group.'),
     fact('3gayj9', 'Esters have common and IUPAC names: ethyl acetate is ethyl ethanoate, and methyl formate is methyl methanoate. An ester name is two words, the alkyl group first and the acid part (ending -oate) second.'),
     fact('7lbiny 1tebspx', 'Esters have lower boiling points than the carboxylic acids they come from because they cannot form hydrogen-bonded dimers, and many have pleasant, fruity odours. Benzoic acid is homocyclic (an all-carbon ring), and citric acid is a tricarboxylic acid with a hydroxyl group, not a keto acid. An ester and an acid can be constitutional isomers, for example methyl acetate and propanoic acid.'),

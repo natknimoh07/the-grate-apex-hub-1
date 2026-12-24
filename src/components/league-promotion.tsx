@@ -104,6 +104,8 @@ export function LeaguePromotionWatcher() {
         if (saved.settled) void saveWeeklyLeagueXp(league, username).catch(() => {});
         if (!live || !promotion) return;
         const tier = LEAGUE_TIERS[promotion.tier];
+        // Friends can congratulate this (data/activity-rules.ts); written once per week's promotion.
+        void import('@/data/activity-share').then((share) => share.shareActivity({ k: 'league', t: `${tier.name} League`, m: `league-${promotion.week}-${promotion.tier}`, at: Date.now() })).catch(() => undefined);
         setItems([{
           id: promotion.id,
           group: 'updates',

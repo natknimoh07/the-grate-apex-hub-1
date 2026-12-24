@@ -12,7 +12,7 @@
 //   QuestionImage   a plain picture with a question (past papers' diagrams).
 import { LIVE_SITE } from '@/lib/live-site';
 import { Image } from 'expo-image';
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path, Rect } from 'react-native-svg';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Linking, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -26,6 +26,7 @@ import { elevation, Paper, Radius, Type, type ThemeColors } from '@/constants/th
 import { markQuest } from '@/data/daily-quest';
 import { spotQuestionFor } from '@/data/figure-practice';
 import { getFigure, getSpot } from '@/data/figures';
+import { pinIsAtLabel, pointerFor, zoomOffset } from '@/data/figures/pointer';
 import { getMicrograph } from '@/data/micrographs/pictures';
 import { recordAnswer } from '@/data/learning/actions';
 import { chipDone, labelChips, labelFits } from '@/data/learning/label-it';
@@ -139,15 +140,19 @@ export function QuestionImage({ src, label = 'Diagram for this question', onRead
 }
 
 /** The picture at its own shape, with covers and pins drawn over it. */
-function Canvas({ figure, children, label, maxHeight, onReady }: { figure: LessonFigure; children?: ReactNode; label: string; maxHeight?: number; onReady?: () => void }) {
+const ZOOM = 2.4;
+
+function Canvas({ figure, children, label, maxHeight, onReady, zoomOn }: { figure: LessonFigure; children?: ReactNode; label: string; maxHeight?: number; onReady?: () => void; /** Show the picture larger, around this part. */ zoomOn?: FigureSpot }) {
   const styles = useThemedStyles(createStyles);
   const roomy = useDiagramHeight();
   const height = maxHeight ?? roomy;
   const aspectRatio = figure.width / figure.height;
   return (
     <View style={[styles.canvas, { aspectRatio, maxWidth: Math.min(1100, height * aspectRatio) }]}>
-      <LoadingPicture uri={figureUri(figure.src)} label={label} onReady={onReady} />
-      {children}
+      <View style={[styles.canvasInside, zoomOn && { width: pct(ZOOM), height: pct(ZOOM), left: pct(zoomOffset(zoomOn, ZOOM).left), top: pct(zoomOffset(zoomOn, ZOOM).top) }]}>
+        <LoadingPicture uri={figureUri(figure.src)} label={label} onReady={onReady} />
+        {children}
+      </View>
     </View>
   );
 }
@@ -197,36 +202,40 @@ function Bubble({ spot, text }: { spot: FigureSpot; text: string }) {
 type PinTone = 'idle' | 'selected' | 'done' | 'wrong';
 
 /**
- * Marks the part a quiz question asks about (owner, 2026-12-22: the red line "does not work").
- * The old straight red line from the covered label to the pin was a guess: it rarely followed
- * the slide's own curved leader line, and parts with no covered label got no mark at all.
- * Now every part gets the same mark: the rest of the picture is dimmed a little (a spotlight)
- * and a red ring with a crosshair sits on the part. It is drawn in the picture's own pixel
- * shape, so the ring is round at any size, and it needs no label box.
+ * Marks the part a quiz question asks about (owner, 2026-12-24: "find better ways of highlighting or
+ * pointing to a structure"). An arrow, as in a practical exam: its tip touches the part and nothing is
+ * drawn on the part itself (the ring and crosshair used before covered small structures). The arrow
+ * comes from the side with the most room (data/figures/pointer.ts), and the picture away from the
+ * part is dimmed. Never a line from the covered label: that was a guess (2026-12-22). Where the pin is
+ * only at the printed label (pinIsAtLabel), the covered label gets a red box instead of an arrow.
  */
 function TargetMark({ spot, figure }: { spot: FigureSpot; figure: LessonFigure }) {
   const w = figure.width;
   const h = figure.height;
   const big = Math.max(w, h);
-  const cx = spot.x * w;
-  const cy = spot.y * h;
-  const ring = big * 0.034; // the ring
-  const light = big * 0.085; // the clear spotlight around it
-  const dim = `M0 0H${w}V${h}H0Z M${cx - light} ${cy}a${light} ${light} 0 1 0 ${light * 2} 0a${light} ${light} 0 1 0 ${-light * 2} 0Z`;
-  const tick = ring * 0.55;
-  const stroke = big * 0.0058;
+  if (pinIsAtLabel(spot, figure)) {
+    const pad = big * 0.006;
+    return (
+      <Svg pointerEvents="none" width="100%" height="100%" viewBox={`0 0 ${w} ${h}`} style={StyleSheet.absoluteFill}>
+        {(spot.boxes ?? []).map(([x, y, bw, bh]) => (
+          <Rect key={`${x}-${y}`} x={x * w - pad} y={y * h - pad} width={bw * w + pad * 2} height={bh * h + pad * 2} rx={pad}
+            fill="#D5222A" fillOpacity={0.22} stroke="#D5222A" strokeWidth={big * 0.007} />
+        ))}
+      </Svg>
+    );
+  }
+  const { tip, tail, dx, dy } = pointerFor(spot, figure, big * 0.13);
+  const light = big * 0.13; // the clear area around the part
+  const dim = `M0 0H${w}V${h}H0Z M${tip.x - light} ${tip.y}a${light} ${light} 0 1 0 ${light * 2} 0a${light} ${light} 0 1 0 ${-light * 2} 0Z`;
+  // The arrow's outline: a thin tail widening to a clear head.
+  const head = big * 0.036;
+  const at = (back: number, side: number) => `${tip.x - dx * back - dy * side} ${tip.y - dy * back + dx * side}`;
+  const far = Math.hypot(tip.x - tail.x, tip.y - tail.y);
+  const arrow = `M${at(0, 0)}L${at(head, head * 0.52)}L${at(head * 0.8, head * 0.17)}L${at(far, head * 0.17)}L${at(far, -head * 0.17)}L${at(head * 0.8, -head * 0.17)}L${at(head, -head * 0.52)}Z`;
   return (
     <Svg pointerEvents="none" width="100%" height="100%" viewBox={`0 0 ${w} ${h}`} style={StyleSheet.absoluteFill}>
-      <Path d={dim} fill="#0B1220" fillOpacity={0.34} fillRule="evenodd" />
-      <Circle cx={cx} cy={cy} r={ring} fill="none" stroke="#FFFFFF" strokeWidth={big * 0.011} />
-      <Circle cx={cx} cy={cy} r={ring} fill="none" stroke="#D5222A" strokeWidth={stroke} />
-      <Path
-        d={`M${cx - ring - tick} ${cy}H${cx - ring * 0.55}M${cx + ring * 0.55} ${cy}H${cx + ring + tick}M${cx} ${cy - ring - tick}V${cy - ring * 0.55}M${cx} ${cy + ring * 0.55}V${cy + ring + tick}`}
-        stroke="#D5222A"
-        strokeWidth={stroke}
-        strokeLinecap="round"
-      />
-      <Circle cx={cx} cy={cy} r={big * 0.0042} fill="#D5222A" />
+      <Path d={dim} fill="#0B1220" fillOpacity={0.3} fillRule="evenodd" />
+      <Path d={arrow} fill="#D5222A" stroke="#FFFFFF" strokeWidth={big * 0.005} strokeLinejoin="round" />
     </Svg>
   );
 }
@@ -541,16 +550,26 @@ export function QuestionFigure({ figure: ref, revealed, onReady }: { figure: { i
   const styles = useThemedStyles(createStyles);
   // Laptops and tablets have room for a bigger picture beside the options.
   const questionHeight = useWindowDimensions().width >= 900 ? 400 : QUESTION_MAX_HEIGHT;
+  const [zoomed, setZoomed] = useState<string | null>(null); // the question it was zoomed for
+  const near = zoomed === `${ref.id}:${ref.spot}`;
+  const setNear = (on: boolean) => setZoomed(on ? `${ref.id}:${ref.spot}` : null);
   const figure = getFigure(ref.id);
   if (!figure) return null;
   const target = getSpot(figure, ref.spot);
+  const atLabel = !!target && pinIsAtLabel(target, figure);
   return (
     <View style={styles.questionFigure}>
-      <Canvas figure={figure} maxHeight={questionHeight} onReady={onReady} label={`${figure.title} — ${kindOf(figure).toLowerCase()}${target ? ', one part marked' : ''}`}>
+      <Canvas figure={figure} maxHeight={questionHeight} onReady={onReady} zoomOn={near ? target : undefined} label={`${figure.title} — ${kindOf(figure).toLowerCase()}${target ? ', one part marked' : ''}`}>
         <Masks figure={figure} />
         {figure.spots.filter((spot) => !(revealed && spot.id === target?.id)).map((spot) => <Covers key={spot.id} spot={spot} />)}
         {target ? <TargetMark spot={target} figure={figure} /> : null}
       </Canvas>
+      {atLabel ? <Text style={[styles.muted, styles.follow]}>The red box covers the part’s name. Follow its line to the part. If it has no line, the box is on the part.</Text> : target ? (
+        <View style={styles.zoomRow}>
+          <Button label={near ? 'Show the whole picture' : 'Zoom in on the arrow'} size="sm" variant="secondary" onPress={() => setNear(!near)} />
+          <Text style={styles.muted}>The tip of the arrow touches the part.</Text>
+        </View>
+      ) : null}
       {/* A dissection photo must carry its credit wherever it is shown, quizzes included. */}
       <FigureCredit figure={figure} />
     </View>
@@ -599,6 +618,9 @@ function createStyles(colors: ThemeColors) {
     modes: { minWidth: 300 },
     kicker: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.textTertiary },
     title: { ...Type.headline, color: colors.text },
+    canvasInside: { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%' },
+    follow: { marginTop: 6 },
+    zoomRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 6 },
     canvas: { width: '100%', maxWidth: 1100, alignSelf: 'center', borderRadius: Radius.md, overflow: 'hidden', borderWidth: 1, borderColor: colors.border, backgroundColor: Paper },
     cover: { position: 'absolute', borderRadius: 4, backgroundColor: colors.surfaceSunken, borderWidth: 1, borderColor: colors.borderStrong },
     pinSlot: { position: 'absolute', width: 0, height: 0, alignItems: 'center', justifyContent: 'center', overflow: 'visible' },

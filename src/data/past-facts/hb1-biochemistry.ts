@@ -20,6 +20,7 @@ export const HB1_BIOCHEMISTRY_FACTS: PastFactsByLesson = {
     fact('1and0f7', 'Hormonal control of gluconeogenesis: a rising glucagon : insulin ratio switches gluconeogenesis on; insulin inhibits lipolysis (hormone-sensitive lipase), which cuts the supply of glycerol and fatty acids for gluconeogenesis; and glucagon lowers fructose 2,6-bisphosphate, which releases the inhibition of gluconeogenesis.'),
   ],
   'biochemistry-06': [
+    fact('st17l2', 'The α-ketoglutarate dehydrogenase complex has 3 enzymes and 5 cofactors, like the pyruvate dehydrogenase complex.'),
     fact('133hx7a', 'Pyruvate carboxylase (pyruvate to oxaloacetate) catalyses the classic anaplerotic reaction, which refills the intermediates of the Krebs cycle.'),
     fact('1sfnoa7', 'Substrate-level phosphorylation in the Krebs cycle is catalysed by succinyl-CoA synthetase (synthase), which forms GTP (or ATP) as succinyl-CoA becomes succinate.'),
     fact('1nq8w3i', 'Severe alcoholism lowers thiamine, and thiamine pyrophosphate is a cofactor of α-ketoglutarate dehydrogenase (and pyruvate dehydrogenase), so the enzyme is affected; the reason explains the assertion.'),

@@ -105,6 +105,13 @@ export const biochemistryMetabolism: Hb1Lesson = {
         { k: 'p', x: '<mark>Pathways that serve both, such as the <b>citric acid cycle</b>, are <b>amphibolic</b>.</mark> A genetic defect in one enzyme of a pathway is an <b>inborn error of metabolism</b> (for example the galactosaemias), and disordered metabolism underlies conditions such as diabetes, obesity and the metabolic syndrome.' },
         { k: 'p', x: 'Every reaction is enzyme-mediated, so metabolism goes wrong for three reasons: a <b>genetic defect</b> in an enzyme (an inborn error), a <b>dietary deficiency</b>, or a <b>disease</b>. Clinically, enzyme or hormone defects cause metabolic disorders such as <b>diabetes mellitus</b> and the inherited metabolic diseases, and abnormal metabolism contributes to <b>obesity</b> and <b>cardiovascular disease</b>.' },
         { k: 'box', title: 'Oxidation and reduction', tone: 'formula', blocks: [{ k: 'p', x: 'Redox reactions move <b>electrons</b> from one molecule to another: <b>oxidation is loss</b> of electrons, <b>reduction is gain</b> (OIL RIG). The carriers are <b>NAD<sup>+</sup>, NADP<sup>+</sup> and FAD</b>; catabolism reduces NAD<sup>+</sup> and FAD to NADH and FADH<sub>2</sub>, whose electrons later make ATP, while NADPH supplies electrons for biosynthesis.' }] },
+        { k: 'box', title: 'Assertion and reason: check these before the exam', tone: 'trap', blocks: [{ k: 'ul', items: [
+          '“Pathways are in equilibrium” is <b>false</b>. They are in a <b>steady state</b>: material flows through while each intermediate stays level. A cell at equilibrium is dead.',
+          '“Anabolism produces energy” is <b>false</b>. It uses the energy that catabolism releases.',
+          'The Krebs cycle takes acetyl CoA from carbohydrate, <b>fat and protein</b>, so it does not depend on carbohydrate only.',
+          'The first tricarboxylic acid of the cycle is <b>citrate</b>, not isocitrate.',
+          'For a quick burst of energy the body uses <b>glycogen</b>; fat holds more energy but is released slowly and cannot be used without oxygen.',
+        ] }] },
       ],
     },
     {
