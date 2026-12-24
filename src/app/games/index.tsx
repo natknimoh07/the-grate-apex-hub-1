@@ -1,5 +1,6 @@
 import { type Href, router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { useState } from 'react';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { CourseCoverImage } from '@/components/learning/course-cover';
 import { BackLink } from '@/components/learning/nav-bits';
@@ -12,6 +13,7 @@ import { Pill } from '@/components/ui/pill';
 import { PageHeader, Screen, SectionHeader } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
+import { restHeight } from '@/data/course-card-size';
 import { STUDY_GAMES, type StudyGame } from '@/data/games';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { useGameWarmUp } from '@/lib/game-warmup';
@@ -28,10 +30,15 @@ function GameCard({ game, index }: { game: StudyGame; index: number }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const multiplayer = game.tags.some((tag) => /multiplayer/i.test(tag));
+  // The picture is as tall as a course card's on Study (owner, 2026-12-24).
+  const wide = useWindowDimensions().width >= 700;
+  const [width, setWidth] = useState(0);
   return (
     <Card style={styles.card}>
       {/* The game's picture, filling its frame (edges cropped), above its coloured title block (owner, 2026-12-22). */}
-      <CourseCoverImage cover={game.cover} style={styles.picture} />
+      <View onLayout={(event) => setWidth(Math.round(event.nativeEvent.layout.width))}>
+        <CourseCoverImage cover={game.cover} style={[styles.picture, { height: restHeight(width || 340, wide) }]} />
+      </View>
       <View style={[styles.cover, { backgroundColor: game.loadingColor }]}>
         <View style={styles.coverTop}>
           <Text style={[styles.genre, { color: game.accent }]}>{game.genre.toUpperCase()}</Text>
@@ -141,7 +148,7 @@ function createStyles(colors: ThemeColors) {
     grid: { marginTop: 20 },
 
     card: { flexGrow: 1, padding: 0, overflow: 'hidden' },
-    picture: { width: '100%', aspectRatio: 1, maxHeight: 340 },
+    picture: { width: '100%' },
     cover: { minHeight: 150, padding: 18, justifyContent: 'space-between', gap: 18 },
     coverTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12 },
     genre: { ...Type.overline },
