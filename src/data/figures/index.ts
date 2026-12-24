@@ -31,6 +31,7 @@ import { figures as urinarySystemGrossPictures } from '@/data/figures/pictures/u
 import { figures as upperLimbPictures } from '@/data/figures/pictures/upper-limb';
 import { figures as headAndNeckPictures } from '@/data/figures/pictures/head-and-neck';
 import { figures as neuroanatomyPictures } from '@/data/figures/pictures/neuroanatomy';
+import { figures as biochemDrawn } from '@/data/figures/biochem-drawn';
 import { cadaverFigures } from '@/data/figures/cadaver';
 import { openStaxGrossFigures } from '@/data/figures/openstax-gross';
 import { grossPracticalFigures } from '@/data/figures/gross-practical';
@@ -48,6 +49,8 @@ const lectureFigures: LessonFigure[] = [
   ...hormones,
   ...collagen,
   ...inbornErrors,
+  // Our own teaching diagrams for the Biochemistry topics with no usable lecture diagram.
+  ...biochemDrawn,
   ...rightAtriumFigures,
   ...thoracicJointsFigures,
   ...portalVenousSystemFigures,

@@ -44,6 +44,7 @@ import { biochemistryPpp } from '@/data/hb1-lessons/biochemistry-ppp';
 import { biochemistryGlycogen } from '@/data/hb1-lessons/biochemistry-glycogen';
 import { biochemistryEtc } from '@/data/hb1-lessons/biochemistry-etc';
 import { biochemistryLipidOxidation } from '@/data/hb1-lessons/biochemistry-lipid-oxidation';
+import { biochemistryConnects } from '@/data/hb1-lessons/biochemistry-connects';
 import { biochemistryMetabolism } from '@/data/hb1-lessons/biochemistry-metabolism';
 import { biochemistryEnzymes } from '@/data/hb1-lessons/biochemistry-enzymes';
 import { biochemistryPracLabSkills } from '@/data/hb1-lessons/biochemistry-prac-lab-skills';
@@ -212,7 +213,7 @@ export const HB1_LOCAL_LESSONS: Hb1Lesson[] = [
   behaviouralOverview, behaviouralParadigms, behaviouralBiological, behaviouralMotivation,
   behaviouralLearning, behaviouralMemory, behaviouralPersonality, behaviouralStress,
   physiologyBodyFluids, physiologyHomeostasis, physiologyExcitable, physiologySkeletalMuscle, physiologyCardiacMuscle, physiologySmoothMuscle, physiologySynapses, physiologyAns, physiologyBlood,
-  biochemistryMetabolism, biochemistryEnzymes, biochemistryGlycolysis, biochemistryGluconeogenesis, biochemistryFructoseGalactose, biochemistryKrebs, biochemistryPpp, biochemistryGlycogen, biochemistryEtc, biochemistryLipidOxidation,
+  biochemistryMetabolism, biochemistryEnzymes, biochemistryGlycolysis, biochemistryGluconeogenesis, biochemistryFructoseGalactose, biochemistryKrebs, biochemistryPpp, biochemistryGlycogen, biochemistryEtc, biochemistryLipidOxidation, biochemistryConnects,
   // Biochem practicals (owner, 2026-11-05): their own section on the course path.
   biochemistryPracLabSkills, biochemistryPracUnits, biochemistryPracBloodTubes, biochemistryPracAmylase, biochemistryPracCarbohydrates, biochemistryPracGlucose, biochemistryPracUrinalysis,
   anatomyIntroduction, anatomySkeleton, anatomyJoints, anatomyEpithelium, anatomyConnectiveTissue, anatomyMuscleTissue, anatomyNervousTissue, anatomyFemaleReproductive, anatomyMaleReproductive, anatomyEmbryology,

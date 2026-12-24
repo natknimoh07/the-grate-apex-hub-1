@@ -5,6 +5,7 @@
 //   questions.ts    — the topic question bank (quiz layer)
 import { sectionQuestions } from '@/data/topics/amino-acid-metabolism/section-questions';
 import { contentTopics } from '@/data/content-catalog';
+import { aminoAcidPictures } from '@/data/figures/biochem-pictures';
 import { buildTopic } from '@/data/topics/build';
 import { withPolish } from '@/data/lesson-polish';
 import { polishChunk } from '@/data/topics/amino-acid-metabolism/polish';
@@ -27,6 +28,7 @@ const built = buildTopic({
   lessons,
   questions: [...questions, ...sectionQuestions, ...lessonQuestions],
   discrepancies,
+  pictures: aminoAcidPictures,
   diagrams: [],
 });
 

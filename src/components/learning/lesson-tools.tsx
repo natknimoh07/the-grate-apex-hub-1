@@ -24,7 +24,7 @@ import { saveSynced, syncedValue } from '@/data/account-sync';
 // flashcards with spaced repetition, the glossary, mnemonics, key facts and the
 // lesson's step-by-step process. (The review calendar lives in Study.)
 
-export type ToolTab = 'read' | 'cards' | 'glossary' | 'mnemonics' | 'facts' | 'steps' | 'practice' | 'ask' | 'aicards' | 'questions' | 'tutor' | 'learn' | 'lamla' | 'problems';
+export type ToolTab = 'read' | 'cards' | 'glossary' | 'mnemonics' | 'facts' | 'steps' | 'practice' | 'ask' | 'aicards' | 'questions' | 'tutor' | 'learn' | 'lamla' | 'problems' | 'pathway' | 'kinetics';
 export type ToolTabInfo = { id: ToolTab; label: string; icon: IconName };
 
 export function LessonToolTabs({ tabs, active, onChange }: { tabs: readonly ToolTabInfo[]; active: ToolTab; onChange: (tab: ToolTab) => void }) {

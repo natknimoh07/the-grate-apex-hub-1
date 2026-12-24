@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="680" viewBox="0 0 940 680" role="img"><title>The urea cycle: two steps in the mitochondrion, three in the cytosol</title><rect x="24" y="24" width="892" height="276" rx="18" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="7 6"/>
+<text x="44" y="50.7" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700"><tspan dy="0" font-size="13.5">Mitochondrion</tspan></text>
+<text x="896" y="328.7" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700"><tspan dy="0" font-size="13.5">Cytosol</tspan></text>
+<rect x="70.3" y="133" width="159.4" height="34" rx="9" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.6"/>
+<text x="150" y="155.6" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="16">Ammonia + HCO₃⁻</tspan></text>
+<rect x="338.2" y="133" width="183.6" height="34" rx="9" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.6"/>
+<text x="430" y="155.6" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="16">Carbamoyl phosphate</tspan></text>
+<line x1="229.7" y1="150" x2="326.2" y2="150" stroke="#1f2937" stroke-width="2"/><polygon points="332.2,150 322.2,154.5 322.2,145.5" fill="#1f2937"/><text x="281" y="167.6" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="400"><tspan dy="0" font-size="13">2 ATP</tspan></text>
+<rect x="141.1" y="67" width="253.8" height="34" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+<text x="268" y="88.9" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="14">Carbamoyl phosphate synthetase I</tspan></text>
+<line x1="268" y1="101" x2="268" y2="138" stroke="#047857" stroke-width="2"/><polygon points="268,144 263.5,134 272.5,134" fill="#047857"/>
+<rect x="536.5" y="67" width="167" height="34" rx="9" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+<text x="620" y="89.6" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="16">N-acetylglutamate</tspan></text>
+<line x1="536.5" y1="84" x2="406.9" y2="84" stroke="#6b7280" stroke-width="2"/><polygon points="400.9,84 410.9,79.5 410.9,88.5" fill="#6b7280"/><text x="468.7" y="76.6" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="400"><tspan dy="0" font-size="13">activates</tspan></text>
+<rect x="382" y="233" width="96.1" height="34" rx="9" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.6"/>
+<text x="430" y="255.6" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="16">Citrulline</tspan></text>
+<line x1="430" y1="167" x2="430" y2="221" stroke="#1f2937" stroke-width="2"/><polygon points="430,227 425.5,217 434.5,217" fill="#1f2937"/>
+<rect x="582.3" y="195" width="215.4" height="34" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+<text x="690" y="216.9" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="14">Ornithine transcarbamoylase</tspan></text>
+<line x1="582.3" y1="212" x2="444" y2="212" stroke="#047857" stroke-width="2"/><polygon points="438,212 448,207.5 448,216.5" fill="#047857"/>
+<rect x="350.9" y="373" width="158.2" height="34" rx="9" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.6"/>
+<text x="430" y="395.6" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="16">Argininosuccinate</tspan></text>
+<line x1="430" y1="267" x2="430" y2="361" stroke="#1f2937" stroke-width="2"/><polygon points="430,367 425.5,357 434.5,357" fill="#1f2937"/>
+<rect x="580.8" y="323" width="218.4" height="34" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+<text x="690" y="344.9" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="14">Argininosuccinate synthetase</tspan></text>
+<line x1="580.8" y1="340" x2="444" y2="340" stroke="#047857" stroke-width="2"/><polygon points="438,340 448,335.5 448,344.5" fill="#047857"/>
+<rect x="163.4" y="323" width="103.1" height="34" rx="9" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.6"/>
+<text x="215" y="345.6" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="16">Aspartate</tspan></text>
+<line x1="266.6" y1="340" x2="416" y2="340" stroke="#1f2937" stroke-width="2"/><polygon points="422,340 412,344.5 412,335.5" fill="#1f2937"/>
+<rect x="386.4" y="493" width="87.1" height="34" rx="9" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.6"/>
+<text x="430" y="515.6" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="16">Arginine</tspan></text>
+<line x1="430" y1="407" x2="430" y2="481" stroke="#1f2937" stroke-width="2"/><polygon points="430,487 425.5,477 434.5,477" fill="#1f2937"/>
+<rect x="600.7" y="433" width="178.6" height="34" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+<text x="690" y="454.9" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="14">Argininosuccinate lyase</tspan></text>
+<line x1="600.7" y1="450" x2="444" y2="450" stroke="#047857" stroke-width="2"/><polygon points="438,450 448,445.5 448,454.5" fill="#047857"/>
+<rect x="165.1" y="433" width="99.8" height="34" rx="9" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+<text x="215" y="455.6" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="16">Fumarate</tspan></text>
+<line x1="422" y1="450" x2="276.9" y2="450" stroke="#1f2937" stroke-width="2"/><polygon points="270.9,450 280.9,445.5 280.9,454.5" fill="#1f2937"/>
+<rect x="375" y="623" width="110" height="34" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+<text x="430" y="645.6" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="16">Urea</tspan></text>
+<line x1="430" y1="527" x2="430" y2="611" stroke="#1f2937" stroke-width="2"/><polygon points="430,617 425.5,607 434.5,607" fill="#1f2937"/>
+<rect x="648.6" y="558" width="82.8" height="34" rx="9" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.6"/>
+<text x="690" y="579.9" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="14">Arginase</tspan></text>
+<line x1="648.6" y1="575" x2="444" y2="575" stroke="#047857" stroke-width="2"/><polygon points="438,575 448,570.5 448,579.5" fill="#047857"/>
+<rect x="167.3" y="558" width="95.4" height="34" rx="9" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.6"/>
+<text x="215" y="580.6" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2937" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="16">Ornithine</tspan></text>
+<line x1="422" y1="575" x2="274.7" y2="575" stroke="#1f2937" stroke-width="2"/><polygon points="268.7,575 278.8,570.5 278.8,579.5" fill="#1f2937"/>
+<line x1="167.3" y1="575" x2="80" y2="575" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+<line x1="80" y1="575" x2="80" y2="212" stroke="#2563eb" stroke-width="2" stroke-linecap="round"/>
+<line x1="80" y1="212" x2="416" y2="212" stroke="#2563eb" stroke-width="2"/><polygon points="422,212 412,216.5 412,207.5" fill="#2563eb"/>
+<text x="90" y="266.7" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#2563eb" text-anchor="start" font-weight="400"><tspan dy="0" font-size="13.5">back for the next turn</tspan></text></svg>
