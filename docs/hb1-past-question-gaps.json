@@ -3,73 +3,11 @@
  "gaps": {
   "bmc": [
    {
-    "id": "hefb8j",
-    "topic": "aldehydes-and-ketones",
-    "best": "bmc-alkanes",
-    "coverage": 1
-   },
-   {
-    "id": "1a47he3",
-    "topic": "aldehydes-and-ketones",
-    "best": "bmc-01",
-    "coverage": 0.57
-   },
-   {
-    "id": "8s0j7x",
-    "topic": "aldehydes-and-ketones",
-    "best": "bmc-alkanes",
-    "coverage": 0.52
-   },
-   {
-    "id": "1i3el5n",
-    "topic": "aldehydes-and-ketones",
-    "best": "bmc-alkanes",
-    "coverage": 0.5
-   },
-   {
-    "id": "c1nqdt",
-    "topic": "aldehydes-and-ketones",
-    "best": "bmc-aldehydes-ketones",
-    "coverage": 0.54
-   },
-   {
     "id": "1te2hkg",
     "topic": "aldehydes-and-ketones",
     "best": "bmc-alkanes",
     "coverage": 0.14,
     "skipped": "Its key marks the wood-smoke lachrymator and melanin statements as false, but neither can be checked against the lecture or the course text; only the Benedict test statement is taught (it is in the Aldehydes lesson)."
-   },
-   {
-    "id": "673q6p",
-    "topic": "aldehydes-and-ketones",
-    "best": "bmc-alkanes",
-    "coverage": 0.35
-   },
-   {
-    "id": "170u0ya",
-    "topic": "aldehydes-and-ketones",
-    "best": "bmc-05",
-    "coverage": 0.29
-   },
-   {
-    "id": "11cnfg2",
-    "topic": "carboxylic-acids-and-esters",
-    "best": "bmc-alkanes",
-    "coverage": 0.76
-   },
-   {
-    "id": "1y5wk5a",
-    "topic": "carboxylic-acids-and-esters",
-    "best": "bmc-alkanes",
-    "coverage": 0.74
-   }
-  ],
-  "biochemistry": [
-   {
-    "id": "st17l2",
-    "topic": "enzymes",
-    "best": "biochemistry-02",
-    "coverage": 0.64
    }
   ],
   "anatomy": [
@@ -128,7 +66,7 @@
     "id": "qg7p2y",
     "topic": "sex-determination",
     "best": "medgen-01",
-    "coverage": 0.24,
+    "coverage": 0.25,
     "skipped": "The stem or the key could not be checked: the statements are unreadable, the key contradicts the course text or another question, or the option cannot be identified."
    },
    {
@@ -146,12 +84,6 @@
     "skipped": "The stem or the key could not be checked: the statements are unreadable, the key contradicts the course text or another question, or the option cannot be identified."
    },
    {
-    "id": "etk1bs",
-    "topic": "sex-determination",
-    "best": "medgen-history",
-    "coverage": 1
-   },
-   {
     "id": "nmkkk7",
     "topic": "sex-determination",
     "best": "medgen-history",
@@ -162,7 +94,7 @@
     "id": "1v1ifyk",
     "topic": "sex-determination",
     "best": "medgen-04",
-    "coverage": 0.46,
+    "coverage": 0.45,
     "skipped": "The stem or the key could not be checked: the statements are unreadable, the key contradicts the course text or another question, or the option cannot be identified."
    },
    {
@@ -176,7 +108,7 @@
     "id": "1l5t29u",
     "topic": "mendelian",
     "best": "medgen-02",
-    "coverage": 0.34,
+    "coverage": 0.33,
     "skipped": "The statement is incomplete or cannot be checked against the lecture or course text."
    },
    {
@@ -192,12 +124,6 @@
     "best": "medgen-02",
     "coverage": 0.18,
     "skipped": "The key contradicts the course text or another question, the stem or options were damaged, or the question has no clear subject (\"which is least related\")."
-   },
-   {
-    "id": "13luiow",
-    "topic": "gene-regulation",
-    "best": "medgen-02",
-    "coverage": 0.41
    },
    {
     "id": "15bahuk",
@@ -217,7 +143,7 @@
     "id": "1lp46zs",
     "topic": "recombinant-dna",
     "best": "medgen-history",
-    "coverage": 0.36,
+    "coverage": 0.37,
     "skipped": "The key could not be checked, the options were cut off, or the question has no clear subject."
    },
    {
@@ -226,12 +152,6 @@
     "best": "medgen-history",
     "coverage": 0.45,
     "skipped": "The key could not be checked, the options were cut off, or the question has no clear subject."
-   },
-   {
-    "id": "9ce1c7",
-    "topic": "mendelian",
-    "best": "medgen-05",
-    "coverage": 0.67
    },
    {
     "id": "1b47d7",
@@ -318,6 +238,13 @@
     "skipped": "The question has no clear subject (\"which is least related\"), the key could not be checked against the lecture, or its options depend on a stem that was lost."
    },
    {
+    "id": "68d312",
+    "topic": "chromosomes",
+    "best": "medgen-04",
+    "coverage": 0.55,
+    "skipped": "The question has no clear subject (\"which is least related\"), the key could not be checked against the lecture, or its options depend on a stem that was lost."
+   },
+   {
     "id": "b1b7c1",
     "topic": "dna-structure",
     "best": "medgen-06",
@@ -335,7 +262,7 @@
     "id": "ab80c8",
     "topic": "mendelian",
     "best": "medgen-history",
-    "coverage": 0.56,
+    "coverage": 0.57,
     "skipped": "The question has no clear subject (\"which is least related\") or its only option is \"none of the above\", so there is nothing definite to teach."
    },
    {
@@ -364,12 +291,6 @@
     "best": "medgen-04",
     "coverage": 0.4,
     "skipped": "The key could not be checked against the lecture or course text."
-   },
-   {
-    "id": "68bb20",
-    "topic": "mendelian",
-    "best": "medgen-history",
-    "coverage": 0.57
    }
   ]
  }

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img"><title>Bar graph of the Poisson distribution with mean 4</title><line x1="88.2" y1="286" x2="88.2" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="128.5" y1="286" x2="128.5" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="168.8" y1="286" x2="168.8" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="209.1" y1="286" x2="209.1" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="249.4" y1="286" x2="249.4" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="289.7" y1="286" x2="289.7" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="330" y1="286" x2="330" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="370.3" y1="286" x2="370.3" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="410.6" y1="286" x2="410.6" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="450.9" y1="286" x2="450.9" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="491.2" y1="286" x2="491.2" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="531.5" y1="286" x2="531.5" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="571.8" y1="286" x2="571.8" y2="46" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="60" y1="286" x2="600" y2="286" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="60" y1="236" x2="600" y2="236" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="60" y1="186" x2="600" y2="186" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="60" y1="136" x2="600" y2="136" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="60" y1="86" x2="600" y2="86" stroke="#e5e7eb" stroke-width="1" stroke-linecap="round"/>
+<line x1="60" y1="286" x2="600" y2="286" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="60" y1="286" x2="60" y2="46" stroke="#475569" stroke-width="1.8" stroke-linecap="round"/>
+<text x="88.2" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">0</tspan></text>
+<text x="128.5" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">1</tspan></text>
+<text x="168.8" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">2</tspan></text>
+<text x="209.1" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">3</tspan></text>
+<text x="249.4" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">4</tspan></text>
+<text x="289.7" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">5</tspan></text>
+<text x="330" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">6</tspan></text>
+<text x="370.3" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">7</tspan></text>
+<text x="410.6" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">8</tspan></text>
+<text x="450.9" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">9</tspan></text>
+<text x="491.2" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">10</tspan></text>
+<text x="531.5" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">11</tspan></text>
+<text x="571.8" y="304.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">12</tspan></text>
+<text x="52" y="290.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="end" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">0.00</tspan></text>
+<text x="52" y="240.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="end" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">0.05</tspan></text>
+<text x="52" y="190.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="end" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">0.10</tspan></text>
+<text x="52" y="140.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="end" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">0.15</tspan></text>
+<text x="52" y="90.4" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#6b7280" text-anchor="end" font-weight="400" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="12.5">0.20</tspan></text>
+<text x="330" y="324.7" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="600"><tspan dy="0" font-size="13.5">arrivals in one minute</tspan></text>
+<text x="34" y="32.7" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="600"><tspan dy="0" font-size="13.5">probability</tspan></text>
+<rect x="73.3" y="267.7" width="29.8" height="18.3" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="113.6" y="212.7" width="29.8" height="73.3" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="153.9" y="139.5" width="29.8" height="146.5" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="194.2" y="90.6" width="29.8" height="195.4" rx="2" fill="#6ee7b7" stroke="#047857" stroke-width="1.4"/>
+<rect x="234.5" y="90.6" width="29.8" height="195.4" rx="2" fill="#6ee7b7" stroke="#047857" stroke-width="1.4"/>
+<rect x="274.8" y="129.7" width="29.8" height="156.3" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="315.1" y="181.8" width="29.8" height="104.2" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="355.4" y="226.5" width="29.8" height="59.5" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="395.7" y="256.2" width="29.8" height="29.8" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="436" y="272.8" width="29.8" height="13.2" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="476.3" y="280.7" width="29.8" height="5.3" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="516.6" y="284.1" width="29.8" height="1.9" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<rect x="556.9" y="285.4" width="29.8" height="0.6" rx="2" fill="#93c5fd" stroke="#2563eb" stroke-width="1.4"/>
+<text x="229.3" y="82.7" font-family="Helvetica, Arial, sans-serif" font-size="14.5" fill="#1f2937" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"><tspan dy="0" font-size="14.5">0.195 each</tspan></text></svg>

@@ -8593,7 +8593,7 @@
   {
    "id": "biochemistry",
    "name": "Biochemistry",
-   "total": 1445,
+   "total": 1460,
    "topics": [
     {
      "id": "Achromic point",
@@ -9402,6 +9402,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 6
+    },
+    {
+     "id": "other",
+     "title": "other",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 15
     },
     {
      "id": "Overview",

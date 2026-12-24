@@ -107,7 +107,7 @@ function Ask({ question, options, answer, onDone }: { question: string; options:
         return (
           <Interactive
             key={label}
-            disabled={picked !== null}
+            disabled={picked !== null} dimDisabled={false}
             onPress={() => {
               setPicked(index);
               if (index === answer) correctFeedback();

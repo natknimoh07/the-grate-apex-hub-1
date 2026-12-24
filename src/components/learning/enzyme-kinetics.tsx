@@ -216,7 +216,7 @@ function NameIt() {
           const right = picked !== null && item === kind;
           const wrong = picked === item && !right;
           return (
-            <Interactive key={item} disabled={picked !== null} onPress={() => { setPicked(item); if (item === kind) correctFeedback(); else wrongFeedback(); void markStudyActivity().catch(() => undefined); }} accessibilityRole="button" style={[styles.option, right && styles.right, wrong && styles.wrong]}>
+            <Interactive key={item} disabled={picked !== null} dimDisabled={false} onPress={() => { setPicked(item); if (item === kind) correctFeedback(); else wrongFeedback(); void markStudyActivity().catch(() => undefined); }} accessibilityRole="button" style={[styles.option, right && styles.right, wrong && styles.wrong]}>
               <Text style={styles.optionText}>{right ? '✓ ' : wrong ? '✕ ' : ''}{INHIBITOR_NAMES[item]}</Text>
             </Interactive>
           );

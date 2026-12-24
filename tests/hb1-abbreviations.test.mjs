@@ -21,7 +21,7 @@ const NOT_ABBREVIATIONS = new Set([
   // Names of genes, proteins, receptors and systems that are not short for anything taught
   'ABO', 'AB', 'MYC', 'RAS', 'BLM', 'MT', 'RecA', 'FtsH', 'RuBisCO', 'SOS', 'PRM', 'PR', 'PRE', 'GABAA', 'GABAB', 'PDZ', 'CuA', 'CuB', 'APC', 'WHOPES', 'NNN',
   // Symbols in formulas, fibre and clotting-factor types, sex chromosomes, DNA sequences
-  'RT', 'PK', 'PNa', 'PCl', 'EX', 'ET', 'EP', 'IIa', 'IIb', 'XIIa', 'XIa', 'IXa', 'VIIa', 'XY', 'XX', 'XXX', 'XXY', 'XYY', 'XXXX', 'TATA', 'TATAAT', 'TTAGGG', 'GT', 'AG', 'CA', 'CoASH', 'SH',
+  'RT', 'PK', 'PNa', 'PCl', 'EX', 'ET', 'EP', 'IIa', 'IIb', 'XIIa', 'XIa', 'IXa', 'VIIa', 'XY', 'XX', 'XXX', 'XXY', 'XYY', 'XXXX', 'TATA', 'TATAAT', 'TTAGGG', 'AATT', 'GT', 'AG', 'CA', 'CoASH', 'SH',
   // Words written in capitals, menus and file types
   'OR', 'AND', 'NOT', 'IT', 'TV', 'CDs', 'OK', 'TRUE', 'FALSE', 'NULL', 'NEW', 'LIST', 'EASY', 'AS', 'XLS', 'XLSX', 'XLC', 'XLM', 'TXT', 'WK', 'DB', 'PC', 'GH', 'AM', 'PM', 'MATH', 'PARK', 'NOTATION', 'RELATION', 'ID', 'MP', 'PTA',
 ]);

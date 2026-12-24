@@ -14,9 +14,11 @@ import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
+import { ArthropodPractice } from '@/components/learning/arthropod-practice';
 import { GENETICS_TOOLS, GeneticsTools } from '@/components/learning/genetics-tools';
 import { EnzymeKinetics, KINETICS_LESSONS } from '@/components/learning/enzyme-kinetics';
 import { PathwayPractice } from '@/components/learning/pathway-practice';
+import { hasArthropods } from '@/data/arthropod-id';
 import { pathwaysFor } from '@/data/pathways';
 import { WorkedProblems } from '@/components/learning/worked-problems';
 import { problemsFor } from '@/data/worked-problems';
@@ -70,7 +72,7 @@ export default function LegacyLessonRoute() {
   return <LegacyLessonScreen key={param(params.lesson) ?? ''} />;
 }
 
-const tabFrom = (name: string | undefined): ToolTab => (name === 'cards' || name === 'glossary' || name === 'learn' || name === 'lamla' || name === 'problems' || name === 'pathway' || name === 'kinetics' ? name : 'read');
+const tabFrom = (name: string | undefined): ToolTab => (name === 'cards' || name === 'glossary' || name === 'learn' || name === 'lamla' || name === 'problems' || name === 'pathway' || name === 'kinetics' || name === 'identify' ? name : 'read');
 
 function LegacyLessonScreen() {
   const drafts = useQuizDrafts();
@@ -277,6 +279,7 @@ function LegacyLessonScreen() {
   const tabs: ToolTabInfo[] = [
     { id: 'read', label: 'Read', icon: 'book' },
     ...(problems.length || tools.length ? [{ id: 'problems' as const, label: tools.length ? 'Crosses and pedigrees' : 'Worked problems', icon: 'edit' as const }] : []),
+    ...(hasArthropods(meta.id) ? [{ id: 'identify' as const, label: 'Name the arthropod', icon: 'search' as const }] : []),
     ...(KINETICS_LESSONS.includes(meta.id) ? [{ id: 'kinetics' as const, label: 'Graphs', icon: 'challenge' as const }] : []),
     ...(pathways.length ? [{ id: 'pathway' as const, label: 'Pathways', icon: 'challenge' as const }] : []),
     ...(meta.subject ? [] : [{ id: 'learn' as const, label: 'Learn by answering', icon: 'challenge' as const }, { id: 'lamla' as const, label: 'LAMLA mode', icon: 'reinforce' as const }]),
@@ -293,6 +296,7 @@ function LegacyLessonScreen() {
     tab === 'practice' ? practicePanel
     : tab === 'learn' && !meta.subject ? <Hb1Learn meta={meta} body={body} aiLesson={aiLesson} completed={done} completing={completing} onComplete={() => void completeFromLearn()} onRead={() => openTab('read')} onLamla={() => openTab('lamla')} onOpenSection={openSection} />
     : tab === 'lamla' && !meta.subject ? <Hb1Lamla meta={meta} body={body} onOpenSection={openSection} />
+    : tab === 'identify' && hasArthropods(meta.id) ? <ArthropodPractice lessonId={meta.id} />
     : tab === 'kinetics' && KINETICS_LESSONS.includes(meta.id) ? <EnzymeKinetics />
     : tab === 'pathway' && pathways.length ? <PathwayPractice pathways={pathways} />
     : tab === 'problems' && tools.length ? <GeneticsTools tools={tools} problems={problems} />

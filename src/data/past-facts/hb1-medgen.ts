@@ -2,6 +2,7 @@ import { fact, type PastFactsByLesson } from '@/data/past-facts/types';
 
 export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
   'medgen-01': [
+    fact('1ipcknd', 'Gap junctions join neighbouring cells for electrical coupling and for metabolic cooperation.'),
     fact('xepf5a 1528qp3 1om5aba', 'Cortisone stabilises the lysosomal membrane. Too much lysosomal activity causes gout, arthritis and lung fibrosis, and the lysosomes of leucocytes and monocytes defend against bacteria and viruses.'),
     fact('70t4ra', 'Intermediate filaments are sensitive to proteolysis.'),
     fact('1wc43el', 'In cerebro-hepato-renal (Zellweger) syndrome the liver and kidney cells lack peroxisomes.'),
@@ -14,6 +15,7 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('k7afmt u1mvyd j25oez', 'All human cells carry a complete genome except mature red blood cells, which have lost their nucleus. T and B stem cells come from the yolk sac, foetal liver and bone marrow. Proteins were once thought to be the genes because they have more variety in structure than DNA.'),
   ],
   'medgen-02': [
+    fact('17hp55d', 'G light bands (dull Q bands) are GC-rich, gene-rich, early replicating and rich in SINE (Alu) sequences.'),
     fact('1l576xk', 'Human chromosomes differ in size and in the position of the centromere, and some have small satellites (the acrocentric ones).'),
     fact('iyp86v', 'Histones help to condense DNA in chromosomes and help to regulate genes.'),
     fact('5z5bwu', 'The synaptonemal complex was first described by Moses in 1956 and King proposed in 1970 a hypothesis for how it forms; its structure is tripartite (two lateral elements and a central element), not bipartite.'),
@@ -83,6 +85,7 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('67f6ba', 'A cell that has differentiated stays in the G0 phase of the cell cycle.'),
   ],
   'medgen-04': [
+    fact('ca99c1', 'Genes that lie close together on a chromosome and tend to be inherited together are called linked.'),
     fact('erdw33', 'Neurofibromatosis is autosomal dominant with full penetrance but variable expression, and prenatal diagnosis is possible.'),
     fact('dl58b3', 'When the black and white Andalusian fowls are crossed, all F1 are blue (incomplete dominance), and the F2 gives black, blue and white in the ratio 1:2:1.'),
     fact('18bojkv', 'A plant with the genotype XxYy (a dihybrid) gives an F2 ratio of 9:3:3:1.'),
@@ -119,6 +122,9 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('1xj0zlx', 'Aagenaes syndrome is autosomal recessive.'),
   ],
   'medgen-05': [
+    fact('155rl9q', 'Changes in mitochondrial DNA are linked with Kearns–Sayre syndrome, chronic ophthalmoplegia and Parkinson’s disease.'),
+    fact('704ea1', 'A Y chromosome passes only from father to son, so it traces the male line and cannot be used to study the ancestry of a paternal grandmother.'),
+    fact('e706b7', 'If an affected mother passes a trait to all of her children but an affected father passes it to none, the inheritance is mitochondrial (maternal).'),
     fact('16veoir', 'Red-green colour blindness shows criss-cross inheritance: an affected father passes the X-linked allele to his daughter, a carrier, and she passes it to her son. Blood groups and sickle cell anaemia are autosomal, and hypertrichosis of the ear is Y-linked.'),
     fact('r4t3e6', 'Dosage compensation (X inactivation) does not apply to the X-linked genes near the pairing segment at the end of the short arm, such as the steroid sulfatase and Xg blood group genes.'),
     fact('cjnav', 'Trisomy 21 patients have the longest survival of the common trisomies: many reach 60 years, while most babies with trisomy 13 or 18 die within a year.'),
@@ -238,6 +244,7 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('9e65c3 e1d9b2', 'Pseudogenes are defective copies of genes: they may lack a start codon, carry extra stop signals or lack proper regulatory flanking sequences. Mitochondrial DNA varies faster than nuclear DNA, so saying it varies less is false.'),
   ],
   'medgen-history': [
+    fact('rteqtp bb4978 b2c532 13rqyfo 6a8d9e 68bb20', 'Gregor Mendel was an Augustinian monk at the monastery in Brünn, then in the Austrian Empire; he had become a priest in his twenties. He worked with pea plants, published his paper in 1866 and gave us the idea of dominance. Others had crossed plants before him, and the word phenome came much later.'),
     fact('46945a ae29d6 6c4526 bd582b 1onjwe', 'The ovum is the female and the sperm the male reproductive cell in animals. Systematic observation and experiment gave stronger support to understanding embryonic development, and probability lets researchers predict the expected proportions of offspring genotypes and phenotypes. Animal immunogenetics uses congenic, recombinant and inbred strains.'),
     fact('4cbb1f 29b62e 0a6ad8 98f7c5 d18df0 031d7b 7631d5 df5b54', 'Early humans got practical experience of heredity by breeding animals and saving seeds. The dog was among the first animals domesticated and wheat is a plant tied to early farming. Farmers noticed that crop plants differed in yield, size and colour, and they saved seed from plants with larger or more productive grains to grow plants with the characteristics they wanted.'),
     fact('8d0edc 84b575 503de2 8ca51b', 'Artificial selection is human choice of which organisms breed, based on the traits wanted. Selective breeding means choosing parents with the characteristics desired. A breed is a population of animals selectively bred for particular inherited characteristics, and a crop variety is a cultivated group of plants with distinguishing characteristics.'),
@@ -285,6 +292,8 @@ export const HB1_MEDGEN_FACTS: PastFactsByLesson = {
     fact('bd2c0a 7d6218 3dfaef bee1e6 9b26d0', 'Mendel work disproved blending inheritance. The hybrid of two inbred lines that is better than both parents shows heterosis (hybrid vigour). An environmental imitation of a genetic trait is a phenocopy (thalidomide limb defects imitate Roberts syndrome). Nilsson-Ehle proposed the multiple-factor hypothesis for continuous variation, and Reginald Punnett devised the Punnett square.'),
   ],
   'medgen-probability': [
+    fact('ogud7m q5eaz etk1bs', 'Blood group crosses: AB × AB gives 1 in 4 A, 1 in 2 AB and 1 in 4 B. O × AB gives half A and half B, never O. O × O gives only group O children.'),
+    fact('13luiow', 'The t-test evaluates whether the means of two groups are statistically different from each other.'),
     fact('71950b', 'The chi-square test compares the observed numbers of each phenotype with the numbers expected from a Mendelian ratio. A t-test compares two means and ANOVA compares several.'),
     fact('31b765 b992ab', 'The chi-square test shows whether observed ratios fit Mendelian expectations, and the sum rule is used for one of several mutually exclusive outcomes (AA or Aa).'),
     fact('53gig', 'The chi-square test of independence is used to test whether two variables are related.'),

@@ -61,6 +61,7 @@ import { entomologyVectorControl } from '@/data/hb1-lessons/entomology-vector-co
 import { HB1_PAST_FACTS } from '@/data/past-facts/hb1';
 import { HB1_PRACTICE_IDS } from '@/data/hb1-lessons/practice-ids';
 import { withBmcPictures } from '@/data/hb1-lessons/bmc-pictures';
+import { withDrawnPictures } from '@/data/hb1-lessons/place-pictures';
 import { sectionsWithFractions } from '@/data/hb1-lessons/fractions';
 import { sectionsWithAbbreviations } from '@/data/hb1-lessons/abbreviations';
 import { anatomyIntroduction } from '@/data/hb1-lessons/anatomy-introduction';
@@ -233,7 +234,8 @@ export const HB1_LOCAL_LESSONS: Hb1Lesson[] = [
 
   commskillsWordClasses, commskillsAmbiguity, commskillsPunctuation, commskillsConcord, commskillsSentence, commskillsErrors, commskillsWriting,
   // Basic Medical Chemistry pictures (structures, bonds, mechanisms) are placed by bmc-pictures.ts.
-].map(withBmcPictures);
+  // So are the pictures drawn for the other courses (place-pictures.ts).
+].map(withBmcPictures).map(withDrawnPictures);
 
 const courseOf = (lesson: Hb1Lesson) => lesson.id.split('-')[0];
 
