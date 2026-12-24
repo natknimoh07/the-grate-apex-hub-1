@@ -141,7 +141,7 @@ export const heartInPericardium = dissectionFigure('cardiovascular-system-gross'
   [
     { id: 'superior-vena-cava', label: 'Superior vena cava', x: 0.21, y: 0.23, boxes: [[0.00, 0.13, 0.34, 0.07]] },
     { id: 'ascending-aorta', label: 'Ascending aorta', x: 0.44, y: 0.31, boxes: [[0.36, 0.07, 0.19, 0.10]] },
-    { id: 'pulmonary-trunk', label: 'Pulmonary trunk', x: 0.60, y: 0.23, boxes: [[0.67, 0.06, 0.31, 0.08]] },
+    { id: 'pulmonary-trunk', label: 'Pulmonary trunk', x: 0.525, y: 0.235, boxes: [[0.67, 0.06, 0.31, 0.08]] },
     { id: 'pericardium', label: 'Pericardium', x: 0.77, y: 0.42, boxes: [[0.68, 0.30, 0.24, 0.07], [0.08, 0.40, 0.17, 0.06]] },
     { id: 'heart', label: 'Heart', x: 0.56, y: 0.68, boxes: [[0.47, 0.65, 0.20, 0.12]] },
     { id: 'right-auricle', label: 'Right auricle', x: 0.35, y: 0.52, boxes: [[0.23, 0.50, 0.18, 0.06]] },
@@ -182,7 +182,7 @@ export const mitralValve = dissectionFigure('cardiovascular-system-gross', 'mitr
     { id: 'mitral-valve', label: 'Mitral valve', x: 0.42, y: 0.56, boxes: [[0.06, 0.73, 0.26, 0.08]] },
     { id: 'anterior-mitral-cusp', label: 'Anterior cusp of mitral valve', x: 0.51, y: 0.49 },
     { id: 'posterior-mitral-cusp', label: 'Posterior cusp of mitral valve', x: 0.36, y: 0.55 },
-    { id: 'mitral-orifice', label: 'Mitral orifice', x: 0.47, y: 0.61 },
+    { id: 'mitral-orifice', label: 'Mitral orifice', x: 0.45, y: 0.715 },
     { id: 'left-ventricle', label: 'Left ventricle', x: 0.64, y: 0.73 },
   ]);
 
@@ -228,11 +228,11 @@ export const rightLungSegments = dissectionFigure('respiratory-system-gross', 'r
     { id: 'posterior-segment', label: 'Posterior segment', x: 0.34, y: 0.38, boxes: [[0.02, 0.33, 0.20, 0.09]] },
     { id: 'anterior-segment', label: 'Anterior segment', x: 0.56, y: 0.31, boxes: [[0.84, 0.22, 0.16, 0.10]] },
     { id: 'medial-segment', label: 'Medial segment of middle lobe', x: 0.70, y: 0.53, boxes: [[0.84, 0.48, 0.16, 0.09]] },
-    { id: 'lateral-segment', label: 'Lateral segment of middle lobe', x: 0.70, y: 0.61, boxes: [[0.84, 0.69, 0.16, 0.09]] },
-    { id: 'superior-segment', label: 'Superior segment of lower lobe', x: 0.36, y: 0.66, boxes: [[0.00, 0.47, 0.19, 0.09]] },
+    { id: 'lateral-segment', label: 'Lateral segment of middle lobe', x: 0.57, y: 0.6, boxes: [[0.84, 0.69, 0.16, 0.09]] },
+    { id: 'superior-segment', label: 'Superior segment of lower lobe', x: 0.28, y: 0.51, boxes: [[0.00, 0.47, 0.19, 0.09]] },
     { id: 'basal-posterior-segment', label: 'Posterior basal segment', x: 0.36, y: 0.78, boxes: [[0.00, 0.68, 0.18, 0.11]] },
     { id: 'basal-lateral-segment', label: 'Lateral basal segment', x: 0.49, y: 0.88, boxes: [[0.00, 0.89, 0.18, 0.10]] },
-    { id: 'basal-anterior-segment', label: 'Anterior basal segment', x: 0.62, y: 0.83, boxes: [[0.84, 0.82, 0.16, 0.10]] },
+    { id: 'basal-anterior-segment', label: 'Anterior basal segment', x: 0.57, y: 0.74, boxes: [[0.84, 0.82, 0.16, 0.10]] },
     { id: 'apex', label: 'Apex', x: 0.49, y: 0.06 },
     { id: 'base', label: 'Base', x: 0.51, y: 0.94 },
   ],
@@ -249,11 +249,11 @@ export const leftLungSegments = dissectionFigure('respiratory-system-gross', 'le
     { id: 'anterior-segment', label: 'Anterior segment', x: 0.36, y: 0.34, boxes: [[0.02, 0.30, 0.17, 0.09]] },
     { id: 'superior-lingular-segment', label: 'Superior lingular segment', x: 0.26, y: 0.45, boxes: [[0.00, 0.63, 0.19, 0.11]] },
     { id: 'inferior-lingular-segment', label: 'Inferior lingular segment', x: 0.25, y: 0.68, boxes: [[0.00, 0.81, 0.19, 0.10]] },
-    { id: 'superior-segment', label: 'Superior segment of lower lobe', x: 0.66, y: 0.38, boxes: [[0.84, 0.15, 0.16, 0.10]] },
-    { id: 'basal-anterior-segment', label: 'Anterior basal segment', x: 0.60, y: 0.60, boxes: [[0.83, 0.31, 0.17, 0.10]] },
-    { id: 'basal-lateral-segment', label: 'Lateral basal segment', x: 0.72, y: 0.77, boxes: [[0.84, 0.51, 0.16, 0.10]] },
-    { id: 'basal-posterior-segment', label: 'Posterior basal segment', x: 0.82, y: 0.79, boxes: [[0.84, 0.73, 0.16, 0.10]] },
-    { id: 'apex', label: 'Apex', x: 0.48, y: 0.06 },
+    { id: 'superior-segment', label: 'Superior segment of lower lobe', x: 0.74, y: 0.28, boxes: [[0.84, 0.15, 0.16, 0.10]] },
+    { id: 'basal-anterior-segment', label: 'Anterior basal segment', x: 0.45, y: 0.7, boxes: [[0.83, 0.31, 0.17, 0.10]] },
+    { id: 'basal-lateral-segment', label: 'Lateral basal segment', x: 0.58, y: 0.73, boxes: [[0.84, 0.51, 0.16, 0.10]] },
+    { id: 'basal-posterior-segment', label: 'Posterior basal segment', x: 0.73, y: 0.75, boxes: [[0.84, 0.73, 0.16, 0.10]] },
+    { id: 'apex', label: 'Apex', x: 0.56, y: 0.05 },
     { id: 'base', label: 'Base', x: 0.50, y: 0.94 },
   ],
   [[0.00, 0.10, 0.30, 0.12]]);
@@ -325,9 +325,9 @@ export const pancreasInSitu = dissectionFigure('gastrointestinal-system-gross', 
     { id: 'pancreas', label: 'Pancreas', x: 0.56, y: 0.36, boxes: [[0.42, 0.23, 0.25, 0.08]] },
     { id: 'duodenum', label: 'Duodenum', x: 0.27, y: 0.66, boxes: [[0.15, 0.72, 0.21, 0.09]] },
     { id: 'superior-mesenteric-vein', label: 'Superior mesenteric vein', x: 0.50, y: 0.45, boxes: [[0.07, 0.35, 0.24, 0.11]] },
-    { id: 'stomach', label: 'Stomach', x: 0.48, y: 0.17, boxes: [[0.54, 0.03, 0.22, 0.07]] },
+    { id: 'stomach', label: 'Stomach', x: 0.38, y: 0.1, boxes: [[0.54, 0.03, 0.22, 0.07]] },
     { id: 'spleen', label: 'Spleen', x: 0.91, y: 0.64, boxes: [[0.86, 0.47, 0.14, 0.10]] },
-    { id: 'jejunum', label: 'Jejunum', x: 0.56, y: 0.72, boxes: [[0.49, 0.83, 0.18, 0.09]] },
+    { id: 'jejunum', label: 'Jejunum', x: 0.62, y: 0.64, boxes: [[0.49, 0.83, 0.18, 0.09]] },
     { id: 'left-kidney', label: 'Left kidney', x: 0.79, y: 0.76, boxes: [[0.74, 0.82, 0.18, 0.15]] },
   ]);
 
@@ -337,10 +337,10 @@ export const gallbladderRelations = dissectionFigure('gastrointestinal-system-gr
   [
     { id: 'gallbladder', label: 'Gallbladder', x: 0.34, y: 0.47, boxes: [[0.03, 0.35, 0.25, 0.08]] },
     { id: 'proper-hepatic-artery', label: 'Proper hepatic artery', x: 0.65, y: 0.38, boxes: [[0.64, 0.20, 0.22, 0.08]] },
-    { id: 'common-hepatic-duct', label: 'Common hepatic duct', x: 0.48, y: 0.61, boxes: [[0.19, 0.49, 0.22, 0.09]] },
+    { id: 'common-hepatic-duct', label: 'Common hepatic duct', x: 0.505, y: 0.47, boxes: [[0.19, 0.49, 0.22, 0.09]] },
     { id: 'portal-vein', label: 'Portal vein', x: 0.54, y: 0.47, boxes: [[0.57, 0.11, 0.11, 0.10]] },
     { id: 'common-hepatic-artery', label: 'Common hepatic artery', x: 0.81, y: 0.60, boxes: [[0.83, 0.72, 0.17, 0.16]] },
-    { id: 'liver', label: 'Liver', x: 0.50, y: 0.14, boxes: [[0.30, 0.10, 0.14, 0.10], [0.07, 0.87, 0.17, 0.11]] },
+    { id: 'liver', label: 'Liver', x: 0.275, y: 0.125, boxes: [[0.30, 0.10, 0.14, 0.10], [0.07, 0.87, 0.17, 0.11]] },
     { id: 'stomach', label: 'Stomach', x: 0.78, y: 0.77, boxes: [[0.65, 0.88, 0.33, 0.10]] },
   ]);
 
@@ -348,12 +348,12 @@ export const pancreasDuodenum = dissectionFigure('gastrointestinal-system-gross'
   'Identify the pancreas, duodenum and bile duct',
   'Relate the pancreatic head and ducts to the duodenal C-loop; identify the body and tail toward the spleen.',
   [
-    { id: 'head-of-pancreas', label: 'Head of pancreas', x: 0.61, y: 0.65, boxes: [[0.42, 0.88, 0.16, 0.11]] },
+    { id: 'head-of-pancreas', label: 'Head of pancreas', x: 0.64, y: 0.55, boxes: [[0.42, 0.88, 0.16, 0.11]] },
     { id: 'body-of-pancreas', label: 'Body of pancreas', x: 0.46, y: 0.51, boxes: [[0.38, 0.23, 0.17, 0.12]] },
     { id: 'tail-of-pancreas', label: 'Tail of pancreas', x: 0.15, y: 0.41, boxes: [[0.02, 0.05, 0.18, 0.16]] },
     { id: 'duodenum', label: 'Duodenum', x: 0.79, y: 0.48, boxes: [[0.79, 0.10, 0.18, 0.14]] },
-    { id: 'bile-duct', label: 'Bile duct', x: 0.73, y: 0.49, boxes: [[0.57, 0.09, 0.12, 0.08]] },
-    { id: 'pancreatic-duct', label: 'Pancreatic duct', x: 0.72, y: 0.73, boxes: [[0.60, 0.91, 0.16, 0.09]] },
+    { id: 'bile-duct', label: 'Bile duct', x: 0.725, y: 0.525, boxes: [[0.57, 0.09, 0.12, 0.08]] },
+    { id: 'pancreatic-duct', label: 'Pancreatic duct', x: 0.72, y: 0.62, boxes: [[0.60, 0.91, 0.16, 0.09]] },
   ]);
 
 // ─── Neuroanatomy ───────────────────────────────────────────────────

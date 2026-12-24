@@ -38,8 +38,8 @@ export const connectiveTissue: LessonFigure = {
   sourceRefs: ref([5]),
   spots: [
     { id: 'epithelium', label: "Epithelium", note: "Sits on the basal lamina.", x: 0.4891, y: 0.0597, boxes: [[0.1196, 0, 0.1848, 0.0448]] },
-    { id: 'basal-lamina', label: "Basal lamina", note: "A thin sheet of matrix under the epithelium.", x: 0.5109, y: 0.1493, boxes: [[0.0978, 0.1045, 0.2174, 0.0746]] },
-    { id: 'collagen-fiber', label: "Collagen fibre", note: "Gives tensile strength.", x: 0.6196, y: 0.209, boxes: [[0.7174, 0.1642, 0.2174, 0.0746]] },
+    { id: 'basal-lamina', label: "Basal lamina", note: "A thin sheet of matrix under the epithelium.", x: 0.511, y: 0.192, boxes: [[0.0978, 0.1045, 0.2174, 0.0746]] },
+    { id: 'collagen-fiber', label: "Collagen fibre", note: "Gives tensile strength.", x: 0.63, y: 0.23, boxes: [[0.7174, 0.1642, 0.2174, 0.0746]] },
     { id: 'macrophage', label: "Macrophage", note: "A cell found in connective tissue.", x: 0.3696, y: 0.3134, boxes: [[0.0978, 0.2836, 0.2065, 0.0746]] },
     { id: 'capillary', label: "Capillary", note: "Blood supply.", x: 0.6304, y: 0.4179, boxes: [[0.7174, 0.3731, 0.1413, 0.0746]] },
     { id: 'elastic-fiber', label: "Elastic fibre", note: "Made of elastin; stretches and recoils.", x: 0.663, y: 0.5075, boxes: [[0.7174, 0.4776, 0.1848, 0.0746]] },

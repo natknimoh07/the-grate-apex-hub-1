@@ -26,7 +26,7 @@ import { elevation, Paper, Radius, Type, type ThemeColors } from '@/constants/th
 import { markQuest } from '@/data/daily-quest';
 import { spotQuestionFor } from '@/data/figure-practice';
 import { getFigure, getSpot } from '@/data/figures';
-import { FIGURE_SHAPES } from '@/data/figures/shapes';
+import { figureShape, shapePath } from '@/data/figures/shapes';
 import { pinIsAtLabel, pointerFor, zoomOffset } from '@/data/figures/pointer';
 import { getMicrograph } from '@/data/micrographs/pictures';
 import { recordAnswer } from '@/data/learning/actions';
@@ -215,9 +215,9 @@ function TargetMark({ spot, figure }: { spot: FigureSpot; figure: LessonFigure }
   const w = figure.width;
   const h = figure.height;
   const big = Math.max(w, h);
-  const shape = FIGURE_SHAPES[figure.id]?.[spot.id];
+  const shape = figureShape(figure.id, spot.id);
   if (shape) {
-    const outline = `M${shape.map(([x, y]) => `${(x * w) / 100} ${(y * h) / 100}`).join('L')}Z`;
+    const outline = shapePath(shape, w, h);
     return (
       <Svg pointerEvents="none" width="100%" height="100%" viewBox={`0 0 ${w} ${h}`} style={StyleSheet.absoluteFill}>
         <Path d={`M0 0H${w}V${h}H0Z ${outline}`} fill="#0B1220" fillOpacity={0.35} fillRule="evenodd" />
@@ -569,7 +569,7 @@ export function QuestionFigure({ figure: ref, revealed, onReady }: { figure: { i
   const figure = getFigure(ref.id);
   if (!figure) return null;
   const target = getSpot(figure, ref.spot);
-  const shaded = !!target && !!FIGURE_SHAPES[figure.id]?.[target.id];
+  const shaded = !!target && !!figureShape(figure.id, target.id);
   const atLabel = !!target && pinIsAtLabel(target, figure);
   return (
     <View style={styles.questionFigure}>
