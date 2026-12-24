@@ -5,7 +5,7 @@ import { useTabBarClearance } from '@/components/floating-tab-bar';
 import { FAB, isDesktopWidth } from '@/constants/theme';
 
 // Not over the first-run steps, lessons, quizzes, games, open chats or the full-screen Wrapped.
-const HIDDEN_ON = /^\/(login|onboarding|choose-experience|choose-username|suggested|class-selection|privacy|terms|widget|wrapped|live|games\/|learn\/(quiz|lesson|hb-lesson|hb-practice|review|apex|mock-session|chat|tutor|focus)|social\/(battle|message))/;
+const HIDDEN_ON = /^\/(login|onboarding|choose-experience|choose-username|suggested|class-selection|privacy|terms|widget|wrapped|live|games\/|learn\/(quiz|lesson|sign-lesson|hb-lesson|hb-practice|review|apex|mock-session|chat|tutor|focus)|explore\/watch|social\/(battle|message))/;
 
 /** Where a small card at the bottom goes: always clear of the Apex AI button on Study and of the phone's tab bar. */
 export function useCornerCard() {

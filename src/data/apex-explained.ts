@@ -1,5 +1,5 @@
 // Apex Explained: the GrAte Apex Team's YouTube lessons, shown on the Explore page
-// grouped by subject (src/components/explore/apex-explained.tsx).
+// and in the video library (data/video-library.ts, /explore/videos).
 //
 // Videos stay on YouTube (public, embeddable) and play inside the app: nothing is
 // stored in the app or on Cloudinary. To add a video, add one entry to APEX_VIDEOS
