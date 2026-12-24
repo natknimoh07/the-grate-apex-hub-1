@@ -602,11 +602,15 @@ export function QuestionSession({
               />
             )}
           </View>
+          {/* On phones, ending the quiz sits well below the answer buttons, so one is not tapped for the other. */}
           {!desktop ? (
-            <Button label={submitLabel} variant="ghost" onPress={requestFinish} disabled={submitting || leaving} style={styles.finishLink} />
-          ) : null}
-          {!desktop && onSaveExit ? (
-            <Button label={exitWarning ? 'Leave mock' : 'Save & exit'} variant="ghost" onPress={requestLeave} disabled={submitting} loading={leaving} style={styles.finishLink} />
+            <View style={styles.endBlock}>
+              <Text style={styles.endLabel}>Done for now?</Text>
+              <Button label={submitLabel} variant="secondary" size="sm" onPress={requestFinish} disabled={submitting || leaving} />
+              {onSaveExit ? (
+                <Button label={exitWarning ? 'Leave mock' : 'Save & exit'} variant="ghost" size="sm" onPress={requestLeave} disabled={submitting} loading={leaving} />
+              ) : null}
+            </View>
           ) : null}
         </>
       ) : (
@@ -704,7 +708,8 @@ function createStyles(colors: ThemeColors) {
     reason: { marginBottom: 8 },
     actions: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
     actionsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-    finishLink: { marginTop: 8, alignSelf: 'center' },
+    endBlock: { marginTop: 40, paddingTop: 18, borderTopWidth: 1, borderTopColor: colors.border, alignItems: 'center', gap: 10 },
+    endLabel: { fontSize: 12, fontWeight: '600', color: colors.textTertiary },
     finishCard: { gap: 10 },
     finishTitle: { fontSize: 18, fontWeight: '800', color: colors.text },
     finishText: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },
