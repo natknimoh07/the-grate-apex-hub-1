@@ -35,3 +35,23 @@ test('a pin that is only beside its printed label is never shown as an arrow on 
   assert.equal(at('urinary-system-gross:kidney-internal', 'Medulla'), false);
   assert.equal(at('cardiovascular-physiology:heart', 'Aorta'), false);
 });
+
+test('every shaded part belongs to a diagram, stays inside it, and covers its pin where the pin is on the part', async () => {
+  const { FIGURE_SHAPES } = await import('../src/data/figures/shapes.ts');
+  for (const [id, shapes] of Object.entries(FIGURE_SHAPES)) {
+    const figure = allFigures.find((item) => item.id === id);
+    assert.ok(figure, id);
+    for (const [spotId, points] of Object.entries(shapes)) {
+      const spot = figure.spots.find((item) => item.id === spotId);
+      assert.ok(spot, `${id} ${spotId}`);
+      assert.ok(points.length > 3 && points.every(([x, y]) => x >= 0 && x <= 100 && y >= 0 && y <= 100), `${id} ${spotId}`);
+      if (pinIsAtLabel(spot, figure)) continue;
+      let inside = false;
+      points.forEach(([x1, y1], i) => {
+        const [x2, y2] = points[(i + 1) % points.length];
+        if ((y1 > spot.y * 100) !== (y2 > spot.y * 100) && spot.x * 100 < ((x2 - x1) * (spot.y * 100 - y1)) / (y2 - y1) + x1) inside = !inside;
+      });
+      assert.ok(inside, `${id} ${spotId}: the pin is outside its shape`);
+    }
+  }
+});
