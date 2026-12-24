@@ -207,8 +207,10 @@ describe('The reminder runs', () => {
     assert.match(workflow, /secrets\.CRON_SECRET/);
     const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
     const slotRuns = vercel.crons.filter((cron) => cron.path.startsWith('/api/reminders?job=slots'));
-    assert.deepEqual(slotRuns.map((cron) => Number(cron.schedule.split(' ')[1])), Object.values(SLOT_HOURS), 'one Vercel run at each slot, Ghana time');
-    assert.equal(new Set(slotRuns.map((cron) => cron.path)).size, 4, 'each with its own address');
+    // Vercel may start a run anywhere in its hour, so one before 08:30 sends nothing: the 09:00 run makes sure of the morning.
+    assert.deepEqual(slotRuns.map((cron) => cron.schedule), ['30 8 * * *', '0 9 * * *', '0 13 * * *', '0 17 * * *', '0 20 * * *'], 'a Vercel run at each slot, Ghana time');
+    for (const hour of Object.values(SLOT_HOURS)) assert.ok(slotRuns.some((cron) => Number(cron.schedule.split(' ')[1]) === hour));
+    assert.equal(new Set(slotRuns.map((cron) => cron.path)).size, 5, 'each with its own address');
     for (const cron of vercel.crons) assert.match(cron.schedule, /^\d+ \d+ \* \* [*\d]$/, 'the free plan runs a cron at most once a day');
     const handler = readFileSync(new URL('../api/reminders.mjs', import.meta.url), 'utf8');
     assert.match(handler, /const runStreak = only === 'streak'/);

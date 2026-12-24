@@ -1,6 +1,6 @@
 # Pathway Lab and Med Term Scramble: review and proposal (2026-12-24)
 
-Both were played in a phone-sized browser and their Godot sources read. Nothing in the games has been changed yet.
+Both were played in a phone-sized browser and their Godot sources read. **Status:** the owner chose to improve the two games rather than replace them (2026-12-24): the ideas below were added to Pathway Lab (Run it, Fix it, One liver) and Med Term Scramble (Word Parts) themselves, in Godot. See “The two improved games” in `AGENTS.md`. Not built: branches drawn on a map, and coins (they need new database rules). Med Term Scramble's own rooms are as they were; races on the app's own referee are the Battles course “Medical terms”.
 
 ## Pathway Lab
 Good: 70 pathways, Learn it first, weak steps remembered, clean layout.
@@ -27,7 +27,7 @@ Good: quick, clear rules, explanations after answers, live rooms.
 
 Both: about 36 MB of game engine is downloaded before the first play. The three games carry the same engine file but each downloads its own.
 
-## Proposal: rebuild both inside the app
+## The first proposal: rebuild both inside the app (not what was done)
 Pages of the app open at once, work offline, use the lessons' text and count toward the streak, reviews and coins. Golden Hour stays in Godot (it is a 3D ward).
 
 **Pathway Lab becomes "Run the cell".** The pathway is drawn as it is (cycles as circles, with branches). The learner places enzymes chosen from true look-alikes of the same pathway, then runs it: molecules flow, ATP and NADH are counted. Then faults: "lactate is rising, what broke?", "insulin arrives, which valve opens?". Levels: Build, Run, Fault, Boss (fed to starving across joined pathways). Steps missed return on later days.

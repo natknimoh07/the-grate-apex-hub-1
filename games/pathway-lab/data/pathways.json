@@ -196,8 +196,8 @@
     {
      "t": "m",
      "n": "Succinyl-CoA",
-     "i": "High-energy thioester. Also the starting material for heme synthesis.",
-     "h": "High-energy thioester that also feeds heme synthesis."
+     "i": "High-energy thioester. Also the starting material for haem synthesis.",
+     "h": "High-energy thioester that also feeds haem synthesis."
     },
     {
      "t": "e",
@@ -314,22 +314,22 @@
   },
   {
    "id": "bile",
-   "name": "Heme to Bilirubin",
+   "name": "Haem to Bilirubin",
    "subj": "Biochemistry",
-   "blurb": "What happens to haemoglobin when old red cells die, from heme to the pigment in stool.",
+   "blurb": "What happens to haemoglobin when old red cells die, from haem to the pigment in stool.",
    "color": "#9acd32",
    "nodes": [
     {
      "t": "m",
-     "n": "Heme",
+     "n": "Haem",
      "i": "Released from haemoglobin when macrophages in the spleen and liver break down red cells at about 120 days.",
      "h": "Released from haemoglobin when old red cells are destroyed."
     },
     {
      "t": "e",
-     "n": "Heme oxygenase",
-     "i": "Opens the heme ring using O2 and NADPH, releasing iron and carbon monoxide. The only endogenous source of CO.",
-     "h": "Opens the heme ring and releases iron and carbon monoxide."
+     "n": "Haem oxygenase",
+     "i": "Opens the haem ring using O2 and NADPH, releasing iron and carbon monoxide. The only endogenous source of CO.",
+     "h": "Opens the haem ring and releases iron and carbon monoxide."
     },
     {
      "t": "m",
@@ -1388,7 +1388,7 @@
   },
   {
    "id": "hemesyn",
-   "name": "Heme Synthesis",
+   "name": "Haem Synthesis",
    "subj": "Biochemistry",
    "blurb": "Mitochondrial and cytosolic steps, and the porphyria linked to each enzyme.",
    "color": "#34d3ee",
@@ -1402,8 +1402,8 @@
     {
      "t": "e",
      "n": "ALA synthase",
-     "i": "Rate-limiting and needs vitamin B6. Inhibited by heme. Defective in X-linked sideroblastic anaemia.",
-     "h": "Rate-limiting, needs vitamin B6, repressed by heme."
+     "i": "Rate-limiting and needs vitamin B6. Inhibited by haem. Defective in X-linked sideroblastic anaemia.",
+     "h": "Rate-limiting, needs vitamin B6, repressed by haem."
     },
     {
      "t": "m",
@@ -1491,7 +1491,7 @@
     },
     {
      "t": "m",
-     "n": "Heme",
+     "n": "Haem",
      "i": "Used in haemoglobin, myoglobin and cytochromes.",
      "h": "Final iron-containing porphyrin."
     }
@@ -1888,7 +1888,7 @@
     {
      "t": "s",
      "n": "Erythroblasts in marrow",
-     "i": "Take up transferrin through the transferrin receptor for heme synthesis.",
+     "i": "Take up transferrin through the transferrin receptor for haem synthesis.",
      "h": "Main consumers of iron."
     }
    ]

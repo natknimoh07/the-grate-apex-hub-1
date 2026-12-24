@@ -48,5 +48,5 @@ func build() -> void:
 		var p := cfg.duplicate()
 		p["mode"] = mode
 		Router.go("game", p))
-	content.add_child(start)
+	bottom_bar(start)   # always in view, also on a small phone
 	start.grab_focus.call_deferred()

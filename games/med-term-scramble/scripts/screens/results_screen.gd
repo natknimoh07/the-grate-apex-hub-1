@@ -10,10 +10,14 @@ func build() -> void:
 	Audio.play("results")
 
 	content.add_child(UI.eyebrow(String(s.get("mode_title", "")) + " · complete"))
-	var heading := "Final Leaderboard" if mode == "multi" else ("Case Closed" if bool(s.get("case_solved", false)) else ("Case Review" if mode == "case" else "Round Complete"))
+	var heading := "Final Leaderboard" if mode == "multi" else ("Pack level done" if String(s.get("pack", "")) != "" else "Case Closed" if bool(s.get("case_solved", false)) else ("Case Review" if mode == "case" else "Round Complete"))
 	content.add_child(UI.title(heading, 40))
 	if mode == "case":
 		content.add_child(UI.label(String(s.get("case_title", "")), 18, "muted"))
+
+	if mode == "parts":
+		content.add_child(Stars.new(int(s.get("stars", 0)), 32))
+	content.add_child(XpNote.new())
 
 	# Score
 	var sc := UI.card(content, 4, "hema")
@@ -93,8 +97,21 @@ func build() -> void:
 		if mode == "multi":
 			Router.go("multi")
 		else:
-			Router.go("game", replay))
+			Router.go("parts" if mode == "parts" else "game", replay))
 	brow.add_child(again)
+	if mode == "parts":
+		again.text = "Play another ten" if String(s["pack"]) == "" else "Play again"
+		var levels: Array = WordParts.LEVELS.keys()
+		var at := levels.find(String(s["level"]))
+		if at >= 0 and at + 1 < levels.size():
+			var next := UI.button("Next: " + String(WordParts.LEVELS[levels[at + 1]]["title"]), "accent", 52)
+			next.custom_minimum_size.x = 200
+			next.pressed.connect(func(): Router.go("parts", {"pack": s["pack"], "level": levels[at + 1]}))
+			brow.add_child(next)
+		var others := UI.button("All packs", "ghost", 52)
+		others.custom_minimum_size.x = 200
+		others.pressed.connect(func(): Router.go("packs"))
+		brow.add_child(others)
 	var menu := UI.button("Main menu", "ghost", 52)
 	menu.custom_minimum_size.x = 200
 	menu.pressed.connect(func():
@@ -117,5 +134,5 @@ func build() -> void:
 			var tl := UI.label(term, 16, "fg", "mono", false)
 			row.add_child(tl)
 			row.add_child(UI.label(String(d.get("definition", "")), 13, "muted"))
-			row.add_child(UI.label(("%.1fs · +%d" % [float(r["time"]), int(r["points"])]) if ok else "missed", 14, "muted", "mono", false))
+			row.add_child(UI.label(("%.1fs · +%d" % [float(r["time"]), int(r["points"])]) if ok else ("+%d, second try" % int(r["points"]) if int(r["points"]) > 0 else "missed"), 14, "muted", "mono", false))
 			rv.add_child(row)

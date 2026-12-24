@@ -230,7 +230,7 @@ function ApexArena({ courseId, available }: { courseId?: string; available: stri
             );
           })
         )}
-        <Button label="Back to Study" variant="ghost" onPress={() => router.replace(routes.learn())} style={styles.ghost} />
+        <Button label="Back to Study" onDark variant="ghost" onPress={() => router.replace(routes.learn())} style={styles.ghost} />
       </Arena>
     );
   }
@@ -268,7 +268,7 @@ function ApexArena({ courseId, available }: { courseId?: string; available: stri
         {error ? <Text style={styles.warning}>{error}</Text> : null}
         <View style={styles.actions}>
           <Button label="Enter the arena" variant="apex" size="lg" trailing="⚡" onPress={() => void begin()} />
-          <Button label="Not now" variant="ghost" onPress={() => router.back()} style={styles.ghost} />
+          <Button label="Not now" onDark variant="ghost" onPress={() => router.back()} style={styles.ghost} />
         </View>
       </Arena>
     );
@@ -341,8 +341,8 @@ function ApexArena({ courseId, available }: { courseId?: string; available: stri
       {error ? <Text style={styles.warning}>{error}</Text> : null}
       <View style={styles.actions}>
         <Button label="Run again" variant="apex" trailing="⚡" onPress={() => void begin()} />
-        {outcome ? <Button label="See every answer" variant="secondary" onPress={() => router.push(routes.results(outcome.attempt.id))} /> : null}
-        <Button label="Leave the arena" variant="ghost" onPress={() => router.replace(routes.learn())} style={styles.ghost} />
+        {outcome ? <Button label="See every answer" onDark variant="secondary" onPress={() => router.push(routes.results(outcome.attempt.id))} /> : null}
+        <Button label="Leave the arena" onDark variant="ghost" onPress={() => router.replace(routes.learn())} style={styles.ghost} />
       </View>
       <XpToast reward={xpReward} onHide={() => setXpReward(null)} />
     </Arena>

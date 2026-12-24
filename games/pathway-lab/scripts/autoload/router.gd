@@ -6,6 +6,9 @@ const SCREENS := {
 	"pathway": "res://scripts/screens/pathway_screen.gd",
 	"learn": "res://scripts/screens/learn_screen.gd",
 	"play": "res://scripts/screens/play_screen.gd",
+	"flow": "res://scripts/screens/flow_screen.gd",
+	"day": "res://scripts/screens/day_screen.gd",
+	"repair": "res://scripts/screens/repair_screen.gd",
 	"results": "res://scripts/screens/results_screen.gd",
 	"progress": "res://scripts/screens/progress_screen.gd",
 	"settings": "res://scripts/screens/settings_screen.gd",
@@ -60,7 +63,7 @@ func _fade_to(alpha: float) -> void:
 ## A theme change rebuilds the screen so every colour updates (not mid-round).
 func _on_style_changed() -> void:
 	host.theme = Style.theme
-	if current and current_name != "play":
+	if current and current_name not in ["play", "flow", "day", "repair"]:
 		var n := current_name
 		var p := current_params
 		current.queue_free()

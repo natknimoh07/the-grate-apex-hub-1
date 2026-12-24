@@ -6,7 +6,7 @@ import { after, beforeEach, test } from 'node:test';
 
 import webpush from 'web-push';
 
-import { dueSlot, openSlotKeys, recentSlotKeys } from '../api/_push-logic.mjs';
+import { dueSlot, openSlotKeys, recentSlotKeys, slotClock } from '../api/_push-logic.mjs';
 import handler from '../api/reminders.mjs';
 
 const real = { fetch: globalThis.fetch, now: Date.now, send: webpush.sendNotification, vapid: webpush.setVapidDetails, env: { ...process.env } };
@@ -128,7 +128,7 @@ test('the slots open now are named by day, zone and hour, and old ones are forgo
 
 test('each slot is sent once: on time, or by the next run when the first was missed', async () => {
   learner('ama');
-  const first = await run('2026-12-24T08:05:00Z', { via: 'vercel-8' });
+  const first = await run('2026-12-24T08:35:00Z', { via: 'vercel-8' });
   assert.equal(first.slots.pushes, 1);
   await run('2026-12-24T08:37:00Z');
   await run('2026-12-24T10:20:00Z');
@@ -137,13 +137,13 @@ test('each slot is sent once: on time, or by the next run when the first was mis
   await run('2026-12-24T20:01:00Z');
   await run('2026-12-24T21:40:00Z');
   assert.deepEqual(sent.slice(1), ['ama: Have you practised your weakest 20?', 'ama: Have you stamped a friend today?']);
-  await run('2026-12-25T08:05:00Z');
+  await run('2026-12-25T08:35:00Z');
   assert.equal(sent.length, 4, 'and again the next day');
 });
 
 test('a run with nothing to send reads one document', async () => {
   learner('ama');
-  await run('2026-12-24T08:05:00Z');
+  await run('2026-12-24T08:35:00Z');
   for (const at of ['2026-12-24T08:37:00Z', '2026-12-24T12:07:00Z']) {
     calls = 0;
     await run(at);
@@ -155,7 +155,7 @@ test('learners in other time zones and with their own evening hour get theirs', 
   learner('ama');
   learner('kofi', { tz: 360 });
   learner('esi', { hour: 21 });
-  await run('2026-12-24T08:05:00Z'); // Ghana's morning; the run also learns the zones and hours
+  await run('2026-12-24T08:35:00Z'); // Ghana's morning; the run also learns the zones and hours
   assert.deepEqual(sent.map((line) => line.split(':')[0]), ['ama', 'esi']);
   await run('2026-12-24T14:37:00Z'); // 08:37 for Kofi
   assert.equal(sent.at(-1), 'kofi: Have you done your Daily 10?');
@@ -179,7 +179,7 @@ test('two runs at the same moment send one reminder', async () => {
     state = { fields: { ...state.fields, ...fieldsFor({ sentSlots: ['2026-12-24|0|8'] }) }, version: state.version + 1 };
     return 0;
   };
-  const report = await run('2026-12-24T08:05:00Z');
+  const report = await run('2026-12-24T08:35:00Z');
   assert.equal(report.slots.skipped, 'another run sent these');
   assert.deepEqual(sent, []);
 });
@@ -187,7 +187,7 @@ test('two runs at the same moment send one reminder', async () => {
 test('no free reads or writes left: nothing is sent, and a later run catches up', async () => {
   learner('ama');
   hooks.query = 429;
-  assert.equal((await run('2026-12-24T08:05:00Z')).status, 500);
+  assert.equal((await run('2026-12-24T08:35:00Z')).status, 500);
   hooks = { read: 429 };
   assert.equal((await run('2026-12-24T08:37:00Z')).status, 500);
   hooks = { write: 429 };
@@ -200,7 +200,7 @@ test('no free reads or writes left: nothing is sent, and a later run catches up'
 
 test('a dry run counts and changes nothing', async () => {
   learner('ama');
-  const report = await run('2026-12-24T08:05:00Z', { dry: '1' });
+  const report = await run('2026-12-24T08:35:00Z', { dry: '1' });
   assert.equal(report.slots.learners, 1);
   assert.equal(report.slots.pushes, 0);
   assert.equal(state, null);
@@ -223,4 +223,19 @@ test('every run writes one log line: counts or the reason it failed, never who',
   assert.match(lines[0], /^REMINDERS \(slots, vercel\): .*"learners":1,"pushes":1/);
   assert.match(lines[1], /^REMINDERS failed \(slots, github\): .*429/);
   assert.ok(!lines.join().includes('ama'));
+});
+
+test('the morning reminder waits for 08:30, however early in the hour a run starts', async () => {
+  assert.equal(slotClock(Date.parse('2026-12-24T08:29:59Z')).hour, 7);
+  assert.equal(slotClock(Date.parse('2026-12-24T08:30:00Z')).hour, 8);
+  assert.equal(slotClock(Date.parse('2026-12-24T13:05:00Z')).hour, 13, 'the other slots open on the hour');
+  assert.deepEqual(openSlotKeys(Date.parse('2026-12-24T08:29:00Z'), [0]), []);
+  learner('ama');
+  learner('ravi', { tz: -330 }); // UTC+5:30
+  await run('2026-12-24T02:45:00Z'); // 08:15 for Ravi
+  await run('2026-12-24T08:01:00Z', { via: 'vercel-8' });
+  assert.deepEqual(sent.filter((line) => line.startsWith('ama')), []);
+  await run('2026-12-24T08:31:00Z');
+  await run('2026-12-24T09:20:00Z', { via: 'vercel-8-again' });
+  assert.deepEqual(sent.filter((line) => line.startsWith('ama')), ['ama: Have you done your Daily 10?'], 'sent once');
 });

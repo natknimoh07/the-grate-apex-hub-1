@@ -5,6 +5,8 @@ func build() -> void:
 	top_bar()
 	content.add_child(UI.eyebrow("Play on your own · choose a mode"))
 	content.add_child(UI.title("Single player"))
+	_mode_card("Word Parts", "Crack the code of medical words: meet the parts, build terms, read them, then name them from a patient. 12 packs.", "Choose a pack",
+		func(): Router.go("packs"), "good")
 	_mode_card("Classic Scramble", "The core game. Unscramble each term before time runs out. Speed and streaks score big.", "Play Classic",
 		func(): Router.go("setup", {"mode": "classic"}), "hema")
 	_mode_card("Medical Rush", "Solve the scramble, then answer a lightning clinical challenge about that term for bonus points.", "Play Medical Rush",

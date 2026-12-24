@@ -29,7 +29,13 @@ export type Step = {
   where?: string;
   does?: string;
   block?: Block;
+  /** What the step makes (+) or uses (−) for one starting molecule, as its lesson counts it. */
+  energy?: Partial<Record<Currency, number>>;
+  /** Cannot run backwards, where the lesson says so. */
+  oneWay?: true;
 };
+
+export type Currency = 'ATP' | 'GTP' | 'NADH' | 'FADH₂' | 'NADPH' | 'H⁺ pumped';
 
 export type Signal = {
   id: string;
@@ -38,6 +44,8 @@ export type Signal = {
   effect: 'faster' | 'slower';
   /** The step it acts on (an `enzyme` of the pathway). */
   acts: string;
+  /** Other steps the same signal acts on, which count as right too. */
+  also?: string[];
   why: string;
 };
 
@@ -51,6 +59,10 @@ export type Pathway = {
   /** Branches that leave (or join) the chain, drawn under the substance they touch. */
   side?: { at: string; enzyme: string; to: string; does?: string }[];
   signals?: Signal[];
+  /** A cycle: the last substance goes back to step number `from` (0 = the first); `back` says what goes round. */
+  loop?: { from: number; back: string };
+  /** What the energy is counted for, e.g. "one glucose". */
+  per?: string;
   /** Words for chains where nothing really "piles up" (clotting factors, collagen). */
   words?: { up: string; down: string; askUp: string; askDown: string };
   note: string;

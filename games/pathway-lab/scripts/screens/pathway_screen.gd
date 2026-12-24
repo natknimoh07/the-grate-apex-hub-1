@@ -61,19 +61,19 @@ func build() -> void:
 	lh.add_child(UI.icon("right", 20, "muted"))
 	_ignore_mouse(lh)
 
-	# the two modes
+	# the ways to play
 	var grid := GridContainer.new()
 	grid.columns = 2 if column_width() >= 560 else 1
 	grid.add_theme_constant_override("h_separation", 12)
 	grid.add_theme_constant_override("v_separation", 12)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_child(grid)
-	_mode_card(grid, "fill", "Fill the gaps", "Drag the missing enzymes and steps into the chain. Watch out for decoys.")
-	_mode_card(grid, "arrange", "Arrange the order", "Every step is shuffled. Put them back in sequence, first to last.")
+	for m in PD.modes(p):
+		_mode_card(grid, m, PD.MODES[m]["title"], PD.MODES[m]["about"])
 
 	# difficulty
 	var dc := UI.card(content, 10)
-	dc.add_child(UI.label("DIFFICULTY", 11, "muted", "mono", false))
+	dc.add_child(UI.label("DIFFICULTY · FILL AND ARRANGE", 11, "muted", "mono", false))
 	var opts: Array = []
 	for k in ["relaxed", "standard", "expert"]:
 		opts.append([PathwayRound.DIFFICULTY[k]["label"], k])
@@ -105,7 +105,7 @@ func _mode_card(parent: Control, mode: String, title: String, about: String) -> 
 	var card := ClickCard.new(PD.color(p))
 	card.size_flags_vertical = Control.SIZE_FILL
 	parent.add_child(card)
-	card.pressed.connect(func(): Router.go("play", {"pid": pid, "mode": mode, "difficulty": _diff}))
+	card.pressed.connect(func(): PD.play(pid, mode, {"difficulty": _diff}))
 	var v := UI.vbox(8)
 	card.add_child(v)
 	v.add_child(_mode_icon(mode))
@@ -132,7 +132,17 @@ func _mode_icon(mode: String) -> Control:
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.draw.connect(func():
 		var col := Style.c("accent")
-		if mode == "fill":
+		if mode == "run":
+			c.draw_line(Vector2(3, 15), Vector2(60, 15), col, 2.0, true)
+			for k in 3:
+				c.draw_circle(Vector2(12 + k * 18, 15), 5.0, Style.c("warn") if k == 1 else col)
+			c.draw_polyline(PackedVector2Array([Vector2(55, 10), Vector2(61, 15), Vector2(55, 20)]), col, 2.0, true)
+		elif mode == "fix":
+			c.draw_line(Vector2(3, 15), Vector2(22, 15), col, 2.0, true)
+			c.draw_line(Vector2(42, 15), Vector2(61, 15), Color(col, 0.35), 2.0, true)
+			c.draw_line(Vector2(26, 9), Vector2(38, 21), Style.c("bad"), 3.0, true)
+			c.draw_line(Vector2(38, 9), Vector2(26, 21), Style.c("bad"), 3.0, true)
+		elif mode == "fill":
 			var a := StyleBoxFlat.new()
 			a.draw_center = false
 			a.border_color = col

@@ -2,6 +2,26 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-24-battle-fixes",
+      "date": "2026-12-24",
+      "title": "Smoother battles and live rooms",
+      "points": [
+        "Battles show your friend's name, and the Battles window closes when the room opens.",
+        "Med Term Scramble rooms carry on when the host leaves.",
+        "Buttons on the battle and Apex Challenge pages are easy to read in light mode."
+      ]
+    },
+    {
+      "id": "2026-12-24-new-games",
+      "date": "2026-12-24",
+      "title": "Pathway Lab and Med Term Scramble grew",
+      "points": [
+        "Pathway Lab: run 15 pathways to count their energy, then find the broken enzyme from the patient.",
+        "Med Term Scramble: a new Word Parts mode teaches you to build and read medical terms. 309 terms now.",
+        "Stars follow your account, levels earn XP, and what you miss comes back on later days."
+      ]
+    },
+    {
       "id": "2026-12-24-new-look",
       "date": "2026-12-24",
       "title": "A cleaner, smoother look",

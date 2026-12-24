@@ -1,0 +1,56 @@
+// Sending a challenge (found 2026-12-24 by playing one through): both players' names, and the Battles
+// popup leaving the screen when the room opens.
+import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+test('a challenge carries both names when the battle settings hold none', async () => {
+  process.env.FIRESTORE_EMULATOR_HOST = 'emulator.test';
+  process.env.FIREBASE_AUTH_EMULATOR_HOST = 'emulator.test';
+  const docs = {
+    'battleProfiles/amaamaama': { blocked: { arrayValue: {} } },
+    'battleProfiles/kofikofi': { blocked: { arrayValue: {} } },
+    'users/amaamaama': { username: { stringValue: 'ama_k' } },
+    'users/kofikofi': { username: { stringValue: 'kofi.b' } },
+  };
+  const real = globalThis.fetch;
+  globalThis.fetch = async (url, options = {}) => {
+    const { pathname } = new URL(String(url));
+    const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
+    if (pathname.startsWith('/battle-bank/')) return new Response(readFileSync(new URL(`../public${pathname}`, import.meta.url)));
+    if (pathname.endsWith(':commit')) {
+      const { update } = JSON.parse(options.body).writes[0];
+      docs[update.name.split('/documents/')[1]] = update.fields;
+      return json({});
+    }
+    if (pathname.endsWith(':runQuery')) return json([{}]);
+    const fields = docs[pathname.split('/documents/')[1]];
+    return fields ? json({ name: pathname, fields, updateTime: '2026-12-24T00:00:00Z' }) : json({ error: { status: 'NOT_FOUND', message: 'missing' } }, 404);
+  };
+  try {
+    const { default: handler } = await import('../api/battle.mjs');
+    const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+    const token = `${part({ alg: 'none' })}.${part({ sub: 'amaamaama', user_id: 'amaamaama', aud: 'grate-apex', iss: 'https://securetoken.google.com/grate-apex', exp: 4e9, iat: 1 })}.`;
+    let status = 0;
+    let reply = null;
+    const res = { setHeader() {}, status(code) { status = code; return res; }, json(body) { reply = body; return res; } };
+    await handler({
+      method: 'POST',
+      headers: { host: 'app.test', authorization: `Bearer ${token}` },
+      body: { action: 'create', opponent: { uid: 'kofikofi' }, course: { kind: 'hb', id: 'med-terms', name: 'Medical terms', topicIds: [], topicNames: [] }, count: 10, difficulty: 'mixed' },
+    }, res);
+    assert.equal(status, 200, JSON.stringify(reply));
+    assert.deepEqual([reply.room.challenger.name, reply.room.opponent.name], ['ama_k', 'kofi.b']);
+  } finally {
+    globalThis.fetch = real;
+    delete process.env.FIRESTORE_EMULATOR_HOST;
+    delete process.env.FIREBASE_AUTH_EMULATOR_HOST;
+  }
+});
+
+test('a page is frozen only after a popup has had time to close', () => {
+  const tabs = readFileSync(new URL('../src/components/app-tabs.web.tsx', import.meta.url), 'utf8');
+  assert.match(tabs, /<Freeze freeze=\{!focused && left\}>/);
+  assert.match(tabs, /FREEZE_AFTER_MS = MOTION\.standard \+ 250/);
+});

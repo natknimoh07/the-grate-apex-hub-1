@@ -779,7 +779,7 @@ func _process(delta: float) -> void:
 			rush_bar.value = maxf(0.0, rush_time / Scoring.RUSH_TIME)
 		if rush_time <= 0.0:
 			_on_rush_choice(-1)
-	if mode == "multi" and Net.is_host and not finished:
+	if mode == "multi" and not finished:
 		host_accum += delta
 		if host_accum >= 0.5:
 			host_accum = 0.0
@@ -926,6 +926,15 @@ func _on_room(data: Dictionary) -> void:
 func _host_check() -> void:
 	var room: Dictionary = Net.room
 	if String(room.get("status", "")) != "playing" or advanced_for == index or index < 0:
+		return
+	if not Net.is_host:
+		# The host moves everyone on 4 seconds after time is up. If that never comes, the host has
+		# gone (closed the page, lost the connection): the next player takes over, then the one after.
+		var turn := Net.next_hosts().find(Net.my_id())
+		var waited := (Time.get_ticks_msec() - q_started_ms) / 1000.0
+		if turn >= 0 and waited > time_limit + 9.0 + 5.0 * turn:
+			Net.is_host = true
+			Net.patch_room({"host": Net.my_id()})
 		return
 	var players: Dictionary = room.get("players", {})
 	var all_done := not players.is_empty()
