@@ -29,6 +29,7 @@ const SECTION_LABELS: [string, string][] = [
   ['/learn/lesson', 'Lesson'],
   ['/learn/course', 'Course'],
   ['/learn/sign-language', 'Ghanaian Sign Language'],
+  ['/learn/lesson-videos', 'Lesson videos'],
   ['/learn/sign-lesson', 'Ghanaian Sign Language'],
   ['/learn/fatty-acid-biosynthesis', 'Topic'],
   ['/learn', 'Study'],

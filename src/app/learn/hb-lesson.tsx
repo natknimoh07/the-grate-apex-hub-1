@@ -12,8 +12,7 @@ import { LectureSource } from '@/components/learning/lecture-source';
 import { LessonPicture } from '@/components/learning/lesson-picture';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { PicturePages } from '@/components/learning/picture-pages';
-import { ChannelVideos } from '@/components/learning/channel-videos';
-import { LessonVideoCard } from '@/components/learning/lesson-video';
+import { LessonVideos } from '@/components/learning/lesson-videos';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
@@ -350,9 +349,8 @@ function LegacyLessonScreen() {
           </View>
         </PressableCard>
       ) : null}
-      {/* The Apex Explained video that matches this lesson, if there is one. */}
-      <LessonVideoCard lessonId={meta.id} />
-      <ChannelVideos lessonId={meta.id} />
+      {/* One video for this lesson, if there is one; it opens the lesson's videos page. */}
+      <LessonVideos lessonId={meta.id} />
       <LessonToolTabs tabs={tabs} active={tab} onChange={(next) => {
         setTab(next);
         scroll.current?.scrollTo({ y: 0, animated: false });

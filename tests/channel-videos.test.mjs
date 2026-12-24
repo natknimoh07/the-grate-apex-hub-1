@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
 
-const { CHANNEL_VIDEOS, CHANNEL_LESSON_VIDEOS, channelVideosFor, firstChannelVideos } = await import('@/data/channel-videos');
-const { isYoutubeId, lessonVideoFor, videoById } = await import('@/data/apex-explained');
+const { CHANNEL_VIDEOS, CHANNEL_LESSON_VIDEOS, channelVideosFor } = await import('@/data/channel-videos');
+const { isYoutubeId, LESSON_VIDEOS, videoById } = await import('@/data/apex-explained');
 
 it('every channel video has a valid, unique id, a title and its channel', () => {
   assert.equal(new Set(CHANNEL_VIDEOS.map((video) => video.id)).size, CHANNEL_VIDEOS.length);
@@ -27,8 +27,11 @@ it('lessons with channel videos exist, and every video listed is known', async (
   assert.deepEqual(channelVideosFor(undefined), []);
 });
 
-it('a lesson shows exactly one video before "Show more", our own first', () => {
-  for (const lessonId of Object.keys(CHANNEL_LESSON_VIDEOS)) {
-    assert.equal((lessonVideoFor(lessonId) ? 1 : 0) + firstChannelVideos(lessonId).length, 1, lessonId);
+it('a lesson lists all its videos, our own first', async () => {
+  const { lessonVideosFor } = await import('@/data/video-library');
+  for (const lessonId of new Set([...Object.keys(LESSON_VIDEOS), ...Object.keys(CHANNEL_LESSON_VIDEOS)])) {
+    const ours = LESSON_VIDEOS[lessonId]?.videoId;
+    assert.deepEqual(lessonVideosFor(lessonId).map((video) => video.id), [...(ours ? [ours] : []), ...(CHANNEL_LESSON_VIDEOS[lessonId] ?? [])], lessonId);
   }
+  assert.deepEqual(lessonVideosFor(undefined), []);
 });

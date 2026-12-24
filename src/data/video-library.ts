@@ -54,6 +54,13 @@ export function libraryVideos(): readonly LibraryVideo[] {
 
 export const libraryVideo = (id: string | undefined) => libraryVideos().find((video) => video.id === id);
 
+/** A lesson's videos, best first; ours always leads. A lesson page shows only the first (owner, 2026-12-24). */
+export function lessonVideosFor(lessonId: string | undefined): LibraryVideo[] {
+  if (!lessonId) return [];
+  const ids = [LESSON_VIDEOS[lessonId]?.videoId, ...(CHANNEL_LESSON_VIDEOS[lessonId] ?? [])];
+  return ids.flatMap((id) => libraryVideo(id) ?? []);
+}
+
 export type VideoOwner = 'ours' | 'teachers';
 export const ownerOf = (video: LibraryVideo): VideoOwner => (video.channel ? 'teachers' : 'ours');
 
