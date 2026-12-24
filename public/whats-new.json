@@ -4,9 +4,10 @@
     {
       "id": "2026-12-24-resume-practice",
       "date": "2026-12-24",
-      "title": "Resume keeps all your practice questions",
+      "title": "Explain it fully is back; Resume fixed",
       "points": [
-        "Resuming a saved course practice could drop some questions. You now get the same ones back, on any device."
+        "Resuming a saved course practice could drop some questions. You now get the same ones back, on any device.",
+        "Learn by answering: tap Explain it fully to open the longer explanation again."
       ]
     },
     {
@@ -34,7 +35,7 @@
       "date": "2026-12-24",
       "title": "Fuller Learn by answering, clearer quiz buttons",
       "points": [
-        "Explanations, slide warnings and textbook notes now show on the cards.",
+        "Slide warnings and textbook notes now show on the cards.",
         "More questions on the key points of each section.",
         "On phones, Finish is further from Check answer."
       ]
