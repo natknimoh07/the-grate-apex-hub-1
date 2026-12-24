@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { baseIdsOf, drawFromPool, mergePool, mergeStores, missedBaseIds, rotationNote } from '../src/data/learning/rotation-rules.ts';
+import { baseIdsOf, drawFromPool, inDrawOrder, mergePool, mergeStores, missedBaseIds, rotationNote } from '../src/data/learning/rotation-rules.ts';
 
 const pool = (n) => Array.from({ length: n }, (_, i) => ({ id: `q${i}` }));
 
@@ -80,4 +80,12 @@ test('the note tells the learner the app remembers', () => {
   assert.match(rotationNote(draw), /remembers/);
   const later = drawFromPool({ pool: pool(700), size: 30, state: { round: 1, seen: pool(30).map((q) => q.id) }, seed: 's' });
   assert.match(rotationNote(later), /answered 30 of 700/);
+});
+
+test('a resumed practice gets its questions back in the order they were dealt', () => {
+  // HB practice builds its screens from the order, so the bank's order would drop saved questions on resume.
+  const bank = pool(50);
+  const dealt = drawFromPool({ pool: bank, size: 20, seed: 'x' }).picked.map((question) => question.id);
+  assert.deepEqual(inDrawOrder(dealt, bank, (question) => question.id).map((question) => question.id), dealt);
+  assert.deepEqual(inDrawOrder(['q3', 'gone', 'q1'], bank, (question) => question.id).map((question) => question.id), ['q3', 'q1']);
 });

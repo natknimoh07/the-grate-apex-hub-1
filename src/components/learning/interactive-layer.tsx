@@ -584,15 +584,12 @@ function StartSimple({ description, words, styles }: { description: string; word
 const escapeText = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'learn' }>; styles: ReturnType<typeof createStyles> }) {
+  const [open, setOpen] = useState(false);
   return (
     <Card style={styles.learnCard}>
       <Text style={styles.kicker}>LEARN</Text>
       <Text style={styles.learnTitle}>{step.title}</Text>
       {step.blocks ? <LegacyBlocks blocks={step.blocks} /> : null}
-      {step.explain?.map((paragraph, index) => (
-        <MarkedText key={`explain-${index}`} text={paragraph} style={styles.body} />
-      ))}
-      {step.explain?.length && step.body.length ? <Text style={styles.modelTitle}>FROM THE LECTURE</Text> : null}
       {step.body.map((paragraph, index) => (
         <MarkedText key={index} text={paragraph} style={styles.body} />
       ))}
@@ -631,6 +628,12 @@ function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'l
             </View>
           ))}
         </View>
+      ) : null}
+      {step.explain?.length ? (
+        <>
+          <Button label={open ? 'Hide the full explanation' : 'Explain it fully'} variant="ghost" size="sm" onPress={() => setOpen(!open)} />
+          {open ? step.explain.map((paragraph, index) => <MarkedText key={index} text={paragraph} style={styles.body} />) : null}
+        </>
       ) : null}
       {step.notes?.map((note, index) => (
         <View key={index} style={[styles.note, note.kind === 'check' && styles.noteCheck]}>
