@@ -752,6 +752,8 @@ Tests: `tests/admin-tools.test.mjs`.
 
 * The APK is a Trusted Web Activity around the live site (built with PWABuilder, package `com.grateapex.app`), so every push to master reaches installed apps with no new APK. `public/.well-known/assetlinks.json` must keep the signing key's fingerprint (`tests/deploy-wiring.test.mjs`). The signing key is NOT in the repo. See `docs/android-app.md`.
 
+* **Home-screen widget and GrAte Apex notification sound (2026-12-23):** built into Android app version 1.1.0 (native code in the Android project outside the repo, beside the signing key). The widget asks `GET /api/learners?widget=<secret>&day=` (`api/_widget.mjs`; only the hash of the secret is stored, in `widgetTokens/{uid}`, which no rule opens). Settings has "Add the home-screen widget", which hands the app its secret; it is **shown to admins only until the 1.1.0 APK replaces `public/downloads/grateapex.apk`** (an older app cannot open it). `tests/widget.test.mjs`.
+
 ### Offline study
 
 * `public/sw.js` keeps the app shell, scripts, pages already visited, question banks (`/curriculum/*.json`, shown from the saved copy and refreshed in the background) and lecture diagrams (`/figures/*`). Banks and diagrams live in the `grateapex-offline-v1` cache, which app updates never delete.

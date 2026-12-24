@@ -5,11 +5,14 @@
 // Firebase read per account per search session, on the free plan's daily read
 // allowance. The server reads it once and keeps it for everyone for a few hours;
 // brand-new accounts are still found by the app's own name-start lookups.
+// Also the Android home-screen widget (api/_widget.mjs): GET ?widget=<secret>&day=..., and
+// POST {action:'widget-token'} from a signed-in learner makes the secret.
 // Only what search needs: names and picture, and only learners who let students find them.
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
 import { DB, idOf, plain } from './_league-store.mjs';
+import { createWidgetToken, widgetData } from './_widget.mjs';
 
 const PROJECT = 'grate-apex';
 const KEYS = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'));
@@ -45,14 +48,29 @@ async function readDirectory(token) {
 
 export default async function handler(req, res) {
   res.setHeader('cache-control', 'no-store');
-  if (req.method !== 'GET') return res.status(405).json({ error: 'GET only.' });
+  if (req.method === 'GET' && req.query?.widget) {
+    const [status, body] = await widgetData(String(req.query.widget), String(req.query.day ?? ''));
+    return res.status(status).json(body);
+  }
+  const widgetToken = req.method === 'POST';
+  if (req.method !== 'GET' && !widgetToken) return res.status(405).json({ error: 'GET only.' });
   const account = serviceAccount();
   if (!account && !process.env.FIRESTORE_EMULATOR_HOST) return res.status(503).json({ error: 'Not set up.', code: 'not-configured' });
   const token = String(req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
+  let uid = '';
   try {
-    await jwtVerify(token, KEYS, { issuer: `https://securetoken.google.com/${PROJECT}`, audience: PROJECT });
+    uid = String((await jwtVerify(token, KEYS, { issuer: `https://securetoken.google.com/${PROJECT}`, audience: PROJECT })).payload.sub ?? '');
   } catch {
     return res.status(401).json({ error: 'Please sign in again.', code: 'auth' });
+  }
+  if (widgetToken) {
+    if (req.body?.action !== 'widget-token' || !uid) return res.status(400).json({ error: 'Unknown action.' });
+    try {
+      return res.status(200).json({ token: await createWidgetToken(uid) });
+    } catch (error) {
+      console.error('Widget token failed:', error);
+      return res.status(502).json({ error: 'Could not connect the widget.', code: 'upstream' });
+    }
   }
   if (!cache || Date.now() - cache.at > KEEP_MS) {
     const entry = { at: Date.now(), list: (account ? adminToken(account) : Promise.resolve('')).then(readDirectory) };
