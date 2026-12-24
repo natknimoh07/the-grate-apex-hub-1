@@ -38,4 +38,10 @@ export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
 /** The picture on the "Anatomy drills" button of the HB2 Anatomy course page: the old woodcut figure that was the course card before 2026-12-20 (owner's request, 2026-12-21). */
 export const ANATOMY_DRILLS_COVER: CourseCover = { src: '/images/course-covers/anatomy-drills-v1.jpg', width: 464, height: 720, alt: 'Old woodcut of a standing figure with the blood vessels drawn on the body' };
 
+/** The picture on Connect's XP battles card (owner's picture, 2026-12-24). */
+export const BATTLE_COVER: CourseCover = { src: '/images/battles/xp-battle-v1.jpg', width: 626, height: 376, alt: 'VS between a blue podium and a red podium' };
+
+/** The picture on Explore's Apex Explained card (owner's picture, 2026-12-24). */
+export const APEX_EXPLAINED_COVER: CourseCover = { src: '/images/explore/apex-explained-v1.jpg', width: 480, height: 640, alt: 'Someone studying on a tablet by a desk lamp, with city lights at night outside' };
+
 export const courseCover = (courseId: string | null | undefined): CourseCover | null => (courseId ? COURSE_COVERS[courseId] ?? null : null);

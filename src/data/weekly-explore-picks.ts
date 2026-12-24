@@ -78,8 +78,11 @@ function candidates(): Candidate[] {
   return out;
 }
 
+/** Cards in each Explore section (concepts, connections, research): two, so learners are not overwhelmed (owner, 2026-12-24). */
+export const EXPLORE_PER_SECTION = 2;
+
 /** This week's course concepts and connections: `count` of each, from different topics where possible. */
-export function weeklyCoursePicks(time = Date.now(), count = 3) {
+export function weeklyCoursePicks(time = Date.now(), count = EXPLORE_PER_SECTION) {
   const week = mondayKey(time);
   const all = candidates();
   const pick = (category: 'concept' | 'connection') => {

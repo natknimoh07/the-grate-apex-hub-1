@@ -30,8 +30,8 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { EXPLORE_TEAM, getExploreAnnouncements, getItemsByCategory, type ExploreAnnouncement, type ExploreItem } from '@/data/explore';
 import { ABOUT_US } from '@/data/about';
 import { useWeeklyExploreSession } from '@/data/weekly-explore';
-import { weeklyCoursePicks } from '@/data/weekly-explore-picks';
-import { type LiveResearch, useWeeklyResearch } from '@/data/weekly-research';
+import { EXPLORE_PER_SECTION, weeklyCoursePicks } from '@/data/weekly-explore-picks';
+import { type LiveResearch, pickResearch, useWeeklyResearch } from '@/data/weekly-research';
 import { useNow } from '@/data/learning/use-learning';
 
 function DiscoveryCard({ item }: { item: ExploreItem }) {
@@ -133,11 +133,19 @@ export default function ExploreScreen() {
   const weeklySession = useWeeklyExploreSession();
   const [noEmailApp, setNoEmailApp] = useState(false);
   const emailUs = () => void openContactEmail().then((opened) => setNoEmailApp(!opened));
-  const weeklyItems = weeklySession?.items ?? [];
   // Refreshed every Monday: course concepts and connections, and live research.
   const now = useNow();
   const week = useMemo(() => weeklyCoursePicks(now), [now]);
   const research = useWeeklyResearch();
+  // Two cards a section (owner, 2026-12-24): this week's session if the team published one, then the
+  // week's course picks or live research; the standing items only fill a gap.
+  const sessionItems = weeklySession?.week_start === week.week ? weeklySession.items ?? [] : [];
+  const sessionOf = (category: ExploreItem['category']) => sessionItems.filter((item) => item.category === category);
+  const concepts = [...sessionOf('concept'), ...week.concepts, ...getItemsByCategory('concept')].slice(0, EXPLORE_PER_SECTION);
+  const connections = [...sessionOf('connection'), ...week.connections, ...getItemsByCategory('connection')].slice(0, EXPLORE_PER_SECTION);
+  const sessionResearch = sessionOf('research').slice(0, EXPLORE_PER_SECTION);
+  const papers = pickResearch(research.items, EXPLORE_PER_SECTION - sessionResearch.length);
+  const earlierResearch = research.status === 'loading' ? [] : getItemsByCategory('research').slice(0, EXPLORE_PER_SECTION - sessionResearch.length - papers.length);
   const updated = new Date(`${week.week}T00:00:00`).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' });
   const upcoming = weeklySession ? new Date(`${weeklySession.week_start}T00:00:00`) > new Date() : false;
   const weekLabel = weeklySession
@@ -179,15 +187,15 @@ export default function ExploreScreen() {
 
       <View style={styles.weekPill}><Pill label={`This week · updated ${updated}`} tone="gold" /><Text style={styles.weekNote}>New concepts, connections and research every Monday.</Text></View>
       <SectionHeader title="Medical concepts" subtitle="This week’s ideas, mostly from your courses." style={styles.firstSection} />
-      <CardGrid minItemWidth={280} maxColumns={2}>{[...week.concepts, ...getItemsByCategory('concept'), ...weeklyItems.filter((item) => item.category === 'concept')].map((item) => <DiscoveryCard key={item.id} item={item} />)}</CardGrid>
+      <CardGrid minItemWidth={280} maxColumns={2}>{concepts.map((item) => <DiscoveryCard key={item.id} item={item} />)}</CardGrid>
 
       <SectionHeader title="Connections" subtitle="From basic science to the patient." style={styles.section} />
-      <CardGrid minItemWidth={280} maxColumns={2}>{[...week.connections, ...getItemsByCategory('connection'), ...weeklyItems.filter((item) => item.category === 'connection')].map((item) => <DiscoveryCard key={item.id} item={item} />)}</CardGrid>
+      <CardGrid minItemWidth={280} maxColumns={2}>{connections.map((item) => <DiscoveryCard key={item.id} item={item} />)}</CardGrid>
 
       <SectionHeader title="Emerging research" subtitle="New peer-reviewed studies from Europe PMC. Extra reading, not course material." style={styles.section} />
       {research.status === 'loading' ? <Text style={styles.weekNote}>Finding this week’s research…</Text> : null}
       {research.status === 'offline' ? <Text style={styles.weekNote}>This week’s research did not load. Showing earlier summaries.</Text> : null}
-      <CardGrid minItemWidth={280} maxColumns={2}>{research.items.map((item) => <LiveResearchCard key={item.id} item={item} />)}{[...getItemsByCategory('research'), ...weeklyItems.filter((item) => item.category === 'research')].map((item) => <DiscoveryCard key={item.id} item={item} />)}</CardGrid>
+      <CardGrid minItemWidth={280} maxColumns={2}>{sessionResearch.map((item) => <DiscoveryCard key={item.id} item={item} />)}{papers.map((item) => <LiveResearchCard key={item.id} item={item} />)}{earlierResearch.map((item) => <DiscoveryCard key={item.id} item={item} />)}</CardGrid>
       </>
       ) : null}
 

@@ -26,6 +26,7 @@ import { elevation, Paper, Radius, Type, type ThemeColors } from '@/constants/th
 import { markQuest } from '@/data/daily-quest';
 import { spotQuestionFor } from '@/data/figure-practice';
 import { getFigure, getSpot } from '@/data/figures';
+import { FIGURE_SHAPES } from '@/data/figures/shapes';
 import { pinIsAtLabel, pointerFor, zoomOffset } from '@/data/figures/pointer';
 import { getMicrograph } from '@/data/micrographs/pictures';
 import { recordAnswer } from '@/data/learning/actions';
@@ -206,13 +207,25 @@ type PinTone = 'idle' | 'selected' | 'done' | 'wrong';
  * pointing to a structure"). An arrow, as in a practical exam: its tip touches the part and nothing is
  * drawn on the part itself (the ring and crosshair used before covered small structures). The arrow
  * comes from the side with the most room (data/figures/pointer.ts), and the picture away from the
- * part is dimmed. Never a line from the covered label: that was a guess (2026-12-22). Where the pin is
+ * part is dimmed. Never a line from the covered label: that was a guess (2026-12-22). Where the part
+ * is traced (data/figures/shapes.ts) the whole part is shaded; where the pin is
  * only at the printed label (pinIsAtLabel), the covered label gets a red box instead of an arrow.
  */
 function TargetMark({ spot, figure }: { spot: FigureSpot; figure: LessonFigure }) {
   const w = figure.width;
   const h = figure.height;
   const big = Math.max(w, h);
+  const shape = FIGURE_SHAPES[figure.id]?.[spot.id];
+  if (shape) {
+    const outline = `M${shape.map(([x, y]) => `${(x * w) / 100} ${(y * h) / 100}`).join('L')}Z`;
+    return (
+      <Svg pointerEvents="none" width="100%" height="100%" viewBox={`0 0 ${w} ${h}`} style={StyleSheet.absoluteFill}>
+        <Path d={`M0 0H${w}V${h}H0Z ${outline}`} fill="#0B1220" fillOpacity={0.35} fillRule="evenodd" />
+        <Path d={outline} fill="#12B5A5" fillOpacity={0.45} stroke="#FFFFFF" strokeWidth={big * 0.012} strokeLinejoin="round" />
+        <Path d={outline} fill="none" stroke="#0B7F78" strokeWidth={big * 0.006} strokeLinejoin="round" />
+      </Svg>
+    );
+  }
   if (pinIsAtLabel(spot, figure)) {
     const pad = big * 0.006;
     return (
@@ -556,6 +569,7 @@ export function QuestionFigure({ figure: ref, revealed, onReady }: { figure: { i
   const figure = getFigure(ref.id);
   if (!figure) return null;
   const target = getSpot(figure, ref.spot);
+  const shaded = !!target && !!FIGURE_SHAPES[figure.id]?.[target.id];
   const atLabel = !!target && pinIsAtLabel(target, figure);
   return (
     <View style={styles.questionFigure}>
@@ -564,7 +578,7 @@ export function QuestionFigure({ figure: ref, revealed, onReady }: { figure: { i
         {figure.spots.filter((spot) => !(revealed && spot.id === target?.id)).map((spot) => <Covers key={spot.id} spot={spot} />)}
         {target ? <TargetMark spot={target} figure={figure} /> : null}
       </Canvas>
-      {atLabel ? <Text style={[styles.muted, styles.follow]}>The red box covers the part’s name. Follow its line to the part. If it has no line, the box is on the part.</Text> : target ? (
+      {shaded ? <Text style={[styles.muted, styles.follow]}>The marked part is shaded green.</Text> : atLabel ? <Text style={[styles.muted, styles.follow]}>The red box covers the part’s name. Follow its line to the part. If it has no line, the box is on the part.</Text> : target ? (
         <View style={styles.zoomRow}>
           <Button label={near ? 'Show the whole picture' : 'Zoom in on the arrow'} size="sm" variant="secondary" onPress={() => setNear(!near)} />
           <Text style={styles.muted}>The tip of the arrow touches the part.</Text>

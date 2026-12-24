@@ -205,3 +205,22 @@ test('a dry run counts and changes nothing', async () => {
   assert.equal(report.slots.pushes, 0);
   assert.equal(state, null);
 });
+
+test('every run writes one log line: counts or the reason it failed, never who', async () => {
+  learner('ama');
+  const lines = [];
+  const kept = { log: console.log, error: console.error };
+  console.log = (line) => lines.push(String(line));
+  console.error = (line) => lines.push(String(line));
+  try {
+    await run('2026-12-24T17:05:00Z', { via: 'vercel-17' });
+    hooks = { read: 429 };
+    await run('2026-12-24T20:05:00Z');
+  } finally {
+    Object.assign(console, kept);
+  }
+  assert.equal(lines.length, 2);
+  assert.match(lines[0], /^REMINDERS \(slots, vercel\): .*"learners":1,"pushes":1/);
+  assert.match(lines[1], /^REMINDERS failed \(slots, github\): .*429/);
+  assert.ok(!lines.join().includes('ama'));
+});

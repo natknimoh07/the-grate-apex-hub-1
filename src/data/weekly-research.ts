@@ -99,6 +99,12 @@ async function fetchTheme(theme: { theme: string; terms: readonly string[] }, ti
     });
 }
 
+/** The papers to show: the newest of each theme first, so two cards are two different themes. */
+export function pickResearch<T extends { theme: string }>(items: readonly T[], count: number): T[] {
+  const firsts = items.filter((item, index) => items.findIndex((other) => other.theme === item.theme) === index);
+  return [...firsts, ...items.filter((item) => !firsts.includes(item))].slice(0, count);
+}
+
 const KEY = 'grateapex_weekly_research';
 
 /** This week's research (cached on the device for the week). */
