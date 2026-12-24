@@ -135,6 +135,7 @@ service cloud.firestore {
           && request.auth.uid != uid
           && !blockedBy(uid)
           && notificationOk(uid, nid)
+          && noteTextOk(nid)
           && request.resource.data.type in ['like', 'comment', 'reshare', 'follow', 'reply', 'support', 'message', 'battle', 'cheer']
           && (request.resource.data.fromName ==
               get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
@@ -291,6 +292,23 @@ service cloud.firestore {
         || (type == 'support' && exists(/databases/$(database)/documents/admins/$(me)));
     }
 
+    // The words on a bell note. Someone I don't know can only follow, like or comment: a follow has no
+    // words, a like shows the post's own title, a comment its own words (2026-12-24 audit: a note could
+    // carry any message, such as a made-up link, to a stranger).
+    function noteTextOk(nid) {
+      let type = request.resource.data.type;
+      let said = request.resource.data.get('text', '');
+      let part = nid.split('_');
+      return said is string && said.size() <= 100
+        && (said == ''
+          || (type == 'like'
+            && get(/databases/$(database)/documents/posts/$(part[1])).data.title[0:said.size()] == said)
+          || (type in ['comment', 'reply']
+            && get(/databases/$(database)/documents/posts/$(part[1])/replies/$(part[2])).data.body[0:said.size()] == said)
+          || (type in ['comment', 'reply'] && said == 'Sent a voice comment')
+          || type in ['reshare', 'message', 'battle', 'cheer', 'support']);
+    }
+
     // ─── Apex Coins (2026-10-25) ───────────────────────────────────────────────
     // Coins come in only with an entry in users/{uid}/coinLog/{kind}_{ref}, created once, for
     // something the rules can check (src/data/apex-coins.ts):
@@ -343,7 +361,10 @@ service cloud.firestore {
         || (e.kind == 'refund'
           && exists(coinLogPath(uid, 'spend_' + e.ref))
           && get(coinLogPath(uid, 'spend_' + e.ref)).data.amount == e.amount)
+        // The balance names this one payment (coinEntry), so a single payment can't be written down
+        // several times, or also be a gift, and then be refunded (2026-12-24 audit).
         || (e.kind == 'spend'
+          && getAfter(/databases/$(database)/documents/users/$(uid)).data.get('coinEntry', '') == 'spend_' + e.ref
           && coinsOf(getAfter(/databases/$(database)/documents/users/$(uid)).data)
              == coinsOf(get(/databases/$(database)/documents/users/$(uid)).data) - e.amount);
     }
@@ -382,6 +403,9 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid', 'login'])
         && loginIsMine()
         && name.matches('^[a-z0-9_]{3,20}$')
+        // Only the name on the learner's own profile (saved in the same batch), so nobody can
+        // collect names they do not use (2026-12-24 audit).
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.username == name
         // The verified names (VERIFIED_USERNAMES and BLUE_VERIFIED_USERNAMES in src/data/verified.ts;
         // keep this list in step) can't be claimed from the app: their owners may predate the
         // registry, so a free entry would let someone else take the name and its tick. An admin
@@ -567,6 +591,14 @@ service cloud.firestore {
     // friendship), so since 2026-11-10 a new friends-only post is an empty shell here and its
     // words and pictures are in posts/{id}/private/content, which only the author and their
     // friends can open (src/data/community.ts). Posts from someone who blocked me can't be opened.
+    // Photos, videos and voice notes are the app's own uploads (Cloudinary), never a link to another site.
+    function mediaOk(data) {
+      let media = data.get('media', []);
+      return media is list && media.size() <= 3
+        && (media.size() < 1 || media[0].url.matches('^https://res[.]cloudinary[.]com/.*'))
+        && (media.size() < 2 || media[1].url.matches('^https://res[.]cloudinary[.]com/.*'))
+        && (media.size() < 3 || media[2].url.matches('^https://res[.]cloudinary[.]com/.*'));
+    }
     match /posts/{postId} {
       allow get: if postVisible(postId);
       allow list: if request.auth != null;
@@ -574,6 +606,13 @@ service cloud.firestore {
         && request.resource.data.authorName ==
            get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username
         && request.resource.data.replyCount == 0
+        // A new post starts at zero, is dated now, and brings no poll results (2026-12-24 audit).
+        && request.resource.data.get('likeCount', 0) == 0
+        && request.resource.data.get('viewCount', 0) == 0
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.get('lastActivityAt', request.time) == request.time
+        && (!('poll' in request.resource.data) || request.resource.data.poll.keys().hasOnly(['q', 'opts', 'multi', 'anon']))
+        && mediaOk(request.resource.data)
         && (!('visibility' in request.resource.data) || request.resource.data.visibility in ['everyone', 'friends'])
         && (request.resource.data.get('visibility', 'everyone') == 'friends'
           ? (request.resource.data.get('title', '') == '' && request.resource.data.get('body', '') == ''
@@ -594,7 +633,13 @@ service cloud.firestore {
               || request.resource.data.get('authorName', null) ==
                  get(/databases/$(database)/documents/users/$(request.auth.uid)).data.username)
           && request.resource.data.get('createdAt', null) == resource.data.get('createdAt', null)
-          && request.resource.data.get('poll', null) == resource.data.get('poll', null))
+          && request.resource.data.get('poll', null) == resource.data.get('poll', null)
+          // The like, comment and view counts only move with a like, comment or view (below), and who
+          // may see a post is chosen once (2026-12-24 audit).
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['likeCount', 'replyCount', 'viewCount', 'visibility'])
+          && request.resource.data.get('title', '').size() <= 120
+          && request.resource.data.get('body', '').size() <= 2000
+          && mediaOk(request.resource.data))
         || (postVisible(postId) && (
             (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['replyCount', 'lastActivityAt'])
             && request.resource.data.replyCount == resource.data.replyCount + 1)
@@ -868,7 +913,9 @@ service cloud.firestore {
         // Friends only: each follows the other.
         && exists(/databases/$(database)/documents/follows/$(request.auth.uid + '_' + request.resource.data.to))
         && exists(/databases/$(database)/documents/follows/$(request.resource.data.to + '_' + request.auth.uid))
-        // The sender paid in the same batch.
+        // The sender paid in the same batch, for this gift only: one payment used to cover several
+        // gifts written together (2026-12-24 audit).
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('coinEntry', '') == 'sent_' + id
         && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('coins', 0) >= request.resource.data.amount
         && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('coins', 0)
              == get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('coins', 0) - request.resource.data.amount;

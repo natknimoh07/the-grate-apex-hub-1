@@ -192,18 +192,6 @@ export function watchLiveDataFailover(onChange: (active: boolean) => void, onErr
   );
 }
 
-/** Permanently routes XP and live league reads/writes to GrAte Apex live after quota exhaustion. */
-export async function activateLiveDataFailover(reason: string) {
-  if (!liveQuizFirebaseConfigured) throw new LiveQuizServerError(503, 'The separate GrAte Apex live Firebase project is not configured.');
-  await call<{ failover: boolean }>('activate-data-fallback', { reason: reason.slice(0, 80) });
-  liveDataFailover = true;
-  liveDataFailoverCheckedAt = Date.now();
-}
-
-/** Server-side write for the current learner's shared live league row in failover mode. */
-export const saveLiveLeagueFallbackRow = (input: { week: string; tier: number; username: string; weeklyXp: number; league?: Record<string, unknown> }) =>
-  call<{ saved: boolean }>('save-league-fallback-row', input);
-
 export function isPrimaryFirestoreQuotaError(error: unknown) {
   const value = error as { code?: unknown; message?: unknown } | null;
   return String(value?.code ?? '').toLowerCase() === 'resource-exhausted'

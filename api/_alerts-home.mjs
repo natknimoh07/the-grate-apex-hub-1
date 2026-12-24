@@ -195,6 +195,22 @@ export async function noteMatchesReality({ mainDb, feedDb, me, to, type, id }) {
   return false;
 }
 
+/**
+ * The words a note may carry (security audit, 2026-12-24: any text could be put in a stranger's bell
+ * with a follow or a like). A follow has none; a like shows the post's title and a comment its own
+ * words, both read from the feed; the rest are only between friends, or from an admin.
+ */
+async function noteText({ feedDb, type, id, asked }) {
+  const part = id.split('_');
+  if (type === 'follow') return '';
+  if (type === 'like') return (await feedDb.doc(`posts/${part[1]}`).get()).data()?.title ?? '';
+  if (type === 'comment' || type === 'reply') {
+    const reply = (await feedDb.doc(`posts/${part[1]}/replies/${part[2]}`).get()).data();
+    return reply?.body || (reply?.media ? 'Sent a voice comment' : '');
+  }
+  return asked;
+}
+
 /** Leaves a bell note for `to`, after checking it. Returns `{ sent: boolean }`; a repeat of the same note is not sent twice. */
 export async function sendNote({ mainDb, homeDb, feedDb, uid, body }) {
   const to = typeof body?.to === 'string' ? body.to : '';
@@ -206,7 +222,8 @@ export async function sendNote({ mainDb, homeDb, feedDb, uid, body }) {
   const fromName = await usernameOf(mainDb, uid);
   if (!fromName) throw new AlertsHomeError(400, 'Choose a username first.');
   const note = { type, from: uid, fromName, read: false, createdAt: new Date() };
-  if (typeof body?.text === 'string' && body.text.trim()) note.text = body.text.trim().slice(0, 100);
+  const words = String((await noteText({ feedDb, type, id, asked: typeof body?.text === 'string' ? body.text : '' })) ?? '').trim();
+  if (words) note.text = words.slice(0, 100);
   if (type === 'battle' && typeof body?.battleId === 'string' && /^b[a-z0-9]+$/.test(body.battleId)) note.battleId = body.battleId;
   try {
     await homeDb.doc(`users/${to}/notifications/${id}`).set(note, { exists: false });

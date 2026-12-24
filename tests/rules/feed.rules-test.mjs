@@ -69,11 +69,25 @@ await check('nobody reads the list of friends who may open it', false, send('GET
 await check('nobody reads the server\'s username record', false, send('GET', 'feedUsers/ann', as('ann')));
 
 // ── posting
-await check('I can post under my own name', true, send('PATCH', 'posts/n1', as('ben'), { ...post, authorUid: 'ben', authorName: 'ben' }));
-await check('I cannot post under someone else\'s name', false, send('PATCH', 'posts/n2', as('ben'), { ...post, authorUid: 'ben', authorName: 'ann' }));
-await check('I cannot post as someone else', false, send('PATCH', 'posts/n3', as('ben'), post));
-await check('a friends-only post cannot be made from the app (the server makes it)', false, send('PATCH', 'posts/n4', as('ben'), { ...post, authorUid: 'ben', authorName: 'ben', visibility: 'friends', title: '', body: '' }));
-await check('a post with a too-short title is refused', false, send('PATCH', 'posts/n5', as('ben'), { ...post, authorUid: 'ben', authorName: 'ben', title: 'ab' }));
+const { createdAt: _seeded, ...fresh } = { ...post, authorUid: 'ben', authorName: 'ben' };
+const newPost = (id, extra = {}, time = ['createdAt', 'lastActivityAt']) => commit(as('ben'), [{ path: `posts/${id}`, data: { ...fresh, ...extra }, time }]);
+const photo = (url) => ({ media: [{ t: 'image', url }] });
+await check('I can post under my own name', true, newPost('n1'));
+await check('a post with a photo from the app', true, newPost('n6', photo('https://res.cloudinary.com/x/a.jpg')));
+await check('a photo from another site is refused', false, newPost('n7', photo('https://evil.example/a.jpg')));
+await check('a new poll', true, newPost('n8', { poll: { q: 'Which?', opts: ['a', 'b'], multi: false, anon: true } }));
+await check('a poll that brings its own results', false, newPost('n9', { poll: { q: 'Which?', opts: ['a', 'b'], multi: false, anon: true, v: 1, counts: [900, 0], total: 900 } }));
+await check('a post born with likes', false, newPost('n10', { likeCount: 500 }));
+await check('a post born with views', false, newPost('n11', { viewCount: 500 }));
+await check('a post dated in the future', false, newPost('n12', { createdAt: 99999999999999 }, ['lastActivityAt']));
+await check('the author can not raise their own likes', false, commit(as('ben'), [{ path: 'posts/n1', data: { likeCount: 900 }, only: ['likeCount'] }]));
+await check('the author can not raise their own views', false, commit(as('ben'), [{ path: 'posts/n1', data: { viewCount: 900 }, only: ['viewCount'] }]));
+await check('the author can still edit their words', true, commit(as('ben'), [{ path: 'posts/n1', data: { body: 'Edited words' }, only: ['body'] }]));
+await check('the author can like their own post once', true, commit(as('ben'), [{ path: 'posts/n1/likes/ben', data: { username: 'ben', createdAt: 1 } }, { path: 'posts/n1', data: { likeCount: 1 }, only: ['likeCount'] }]));
+await check('I cannot post under someone else\'s name', false, newPost('n2', { authorName: 'ann' }));
+await check('I cannot post as someone else', false, newPost('n3', { authorUid: 'ann', authorName: 'ann' }));
+await check('a friends-only post cannot be made from the app (the server makes it)', false, newPost('n4', { visibility: 'friends', title: '', body: '' }));
+await check('a post with a too-short title is refused', false, newPost('n5', { title: 'ab' }));
 await check('the author deletes their post', true, send('DELETE', 'posts/n1', as('ben')));
 await check('someone else cannot delete it', false, send('DELETE', 'posts/p1', as('ben')));
 

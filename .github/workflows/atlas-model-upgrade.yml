@@ -24,6 +24,10 @@ jobs:
   pipeline:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    # Typed-in values reach the scripts as settings, never as part of a command.
+    env:
+      CONFIG_PATH: ${{ inputs.config_path }}
+      LITE_RATIO: ${{ inputs.lite_ratio }}
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender and source tools
@@ -40,10 +44,10 @@ jobs:
         run: |
           BLEND="$(cat atlas-upgrade/source/BLEND_PATH)"
           blender -b "$BLEND" --python-exit-code 1 -P atlas-upgrade/pipeline/export_collections.py -- \
-            --config "${{ inputs.config_path }}" \
+            --config "$CONFIG_PATH" \
             --only skeletal,muscular_insertions \
             --out atlas-upgrade/output/glb \
-            --lite-ratio "${{ inputs.lite_ratio }}"
+            --lite-ratio "$LITE_RATIO"
           python3 - <<'PY'
           from pathlib import Path
           required = ['skeletal.glb', 'skeletal-lite.glb', 'muscular_insertions.glb', 'muscular_insertions-lite.glb']
@@ -58,9 +62,9 @@ jobs:
         run: |
           BLEND="$(cat atlas-upgrade/source/BLEND_PATH)"
           blender -b "$BLEND" --python-exit-code 1 -P atlas-upgrade/pipeline/export_collections.py -- \
-            --config "${{ inputs.config_path }}" \
+            --config "$CONFIG_PATH" \
             --out atlas-upgrade/output/glb \
-            --lite-ratio "${{ inputs.lite_ratio }}"
+            --lite-ratio "$LITE_RATIO"
       - name: Upload inventory and exports
         uses: actions/upload-artifact@v4
         with:
