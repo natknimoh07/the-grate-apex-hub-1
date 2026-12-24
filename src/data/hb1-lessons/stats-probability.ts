@@ -56,6 +56,13 @@ export const statsProbability: Hb1Lesson = {
         ] },
         { k: 'p', x: '<mark>Classical probability <b>assumes</b> equal likelihood (a fair die); empirical probability <b>observes</b>: roll the die 6000 times and use the frequencies.</mark> With enough trials the two agree (the law of large numbers).' },
         { k: 'box', title: 'The complement', tone: 'formula', blocks: [{ k: 'p', x: 'P(A′) = 1 − P(A). Its main use: <b>“at least one”</b> = 1 − P(none), far simpler than adding every case.' }] },
+        { k: 'h', x: 'Which approach is it?', l: 3 },
+        { k: 'table', head: ['The question says…', 'Approach'], rows: [
+          { c: ['“A fair die is rolled”, “a card is drawn at random”', 'Classical'] },
+          { c: ['“Of the last 200 patients, 30 had…”', 'Empirical: 30/200 = 0.15'] },
+          { c: ['“The doctor is 70% sure that…”', 'Subjective'] },
+        ] },
+        { k: 'p', x: 'To test whether a list can be a probability distribution, check two axioms: every value lies between 0 and 1, and they add up to exactly 1. For 0.2, 0.5, 0.4 the sum is 1.1, so it cannot. For “at least one”: three independent tests that each miss a disease with chance 0.1 all miss it with chance 0.1³ = 0.001, so at least one finds it with chance <b>0.999</b>.' },
       ],
     },
     {

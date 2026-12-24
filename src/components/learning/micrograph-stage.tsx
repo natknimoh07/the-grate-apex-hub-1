@@ -11,7 +11,7 @@ import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'reac
 import Svg, { Defs, Ellipse, G, Mask, Polyline, Rect } from 'react-native-svg';
 
 import { figureUri, LoadingPicture } from '@/components/learning/figure-view';
-import { Button } from '@/components/ui/button';
+import { useLayoutWidth } from '@/components/side-panel-store';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
@@ -173,6 +173,9 @@ function WorkStage({ question, picture, value, onChange, onClear, revealed, onRe
   const colors = useTheme();
   const { key } = setOfTissue(picture.tissue);
   const all = leavesOf(key);
+  // The picture beside the question where there is room.
+  const wide = useLayoutWidth() >= 900;
+  const [listed, setListed] = useState(false);
   const [path, setPath] = useState<number[]>(() => (typeof value === 'number' ? pathTo(key, all[value]) ?? [] : []));
   const { steps, tissue } = walk(key, path);
   const now = tissue === null ? steps[steps.length - 1] : null;
@@ -216,54 +219,67 @@ function WorkStage({ question, picture, value, onChange, onClear, revealed, onRe
     );
   }
 
+  // One question at a time (owner, 2026-12-24: "I do not know if I am being asked a question or to
+  // cross out certain possibilities"): the question and its answers in one box, what is ruled out
+  // said in words, and the full list only when asked for.
+  const list = (names: readonly string[]) => names.map((item) => TISSUES[item].name).join(', ');
+  const beforeStep = path.length ? steps[path.length - 1] : null;
+  const justOut = beforeStep ? leavesOf(beforeStep).filter((item) => !left.has(item)) : [];
   return (
-    <View style={styles.stage}>
-      <MicroPicture picture={picture} onReady={onReady} />
-      {path.length ? (
-        <View style={styles.steps}>
-          {path.map((option, i) => (
-            <Interactive key={i} onPress={() => back(i)} accessibilityRole="button" accessibilityLabel={`Change: ${steps[i].ask} ${steps[i].options[option].label}`} style={({ hovered }) => [styles.step, hovered && styles.stepHover]}>
-              <Icon name="check" size={15} color={colors.primaryText} />
-              <Text style={styles.stepText}>
-                {steps[i].ask} <Text style={styles.stepAnswer}>{steps[i].options[option].label}</Text>
-              </Text>
-              <Text style={styles.change}>Change</Text>
+    <View style={[styles.stage, wide && styles.stageWide]}>
+      <View style={wide ? styles.sidePicture : undefined}>
+        <MicroPicture picture={picture} onReady={onReady} />
+      </View>
+      <View style={[styles.sideAsk, wide && styles.sideAskWide]}>
+        {now ? (
+          <View style={styles.askBox}>
+            <Text style={styles.askCount}>Question {path.length + 1} of {path.length + mostSteps(now)}{fewestSteps(now) !== mostSteps(now) ? ' at most' : ''}</Text>
+            <Text style={styles.askText} accessibilityRole="header" accessibilityLiveRegion="polite">{now.ask}</Text>
+            <Text style={styles.hint}>Look at the picture and tap one answer.</Text>
+            {now.options.map((option, i) => (
+              <Interactive key={option.label} onPress={() => answer(i)} accessibilityRole="button" accessibilityLabel={option.label} style={({ hovered }) => [styles.option, hovered && styles.optionHover]}>
+                <View style={styles.letter}><Text style={styles.letterText}>{String.fromCharCode(65 + i)}</Text></View>
+                <Text style={styles.optionText}>{option.label}</Text>
+              </Interactive>
+            ))}
+          </View>
+        ) : (
+          <View style={styles.found}>
+            <Text style={styles.askCount}>Your answers lead to</Text>
+            <Text style={styles.foundText} accessibilityLiveRegion="polite">{TISSUES[tissue!].name}</Text>
+            <Text style={styles.hint}>Happy with it? Press Check answer. If not, change one of your answers below.</Text>
+          </View>
+        )}
+        {path.length ? (
+          <View style={styles.answers}>
+            <Text style={styles.noteTitle}>Your answers so far</Text>
+            {path.map((option, i) => (
+              <Interactive key={i} onPress={() => back(i)} accessibilityRole="button" accessibilityLabel={`Change: ${steps[i].ask} ${steps[i].options[option].label}`} style={({ hovered }) => [styles.step, hovered && styles.stepHover]}>
+                <Text style={styles.stepText}>
+                  {i + 1}. {steps[i].ask} <Text style={styles.stepAnswer}>{steps[i].options[option].label}</Text>
+                </Text>
+                <Text style={styles.change}>Change</Text>
+              </Interactive>
+            ))}
+            {justOut.length ? <Text style={styles.hint}>Your last answer ruled out: {list(justOut)}.</Text> : null}
+          </View>
+        ) : null}
+        {now ? (
+          <View style={styles.answers}>
+            <Interactive onPress={() => setListed(!listed)} accessibilityRole="button" accessibilityState={{ expanded: listed }} style={styles.listToggle}>
+              <Text style={styles.change}>{listed ? 'Hide' : 'Show'} the {left.size} it could still be</Text>
             </Interactive>
-          ))}
-        </View>
-      ) : null}
-      {now ? (
-        <View style={styles.ask}>
-          <Text style={styles.askText} accessibilityLiveRegion="polite">{now.ask}</Text>
-          {now.options.map((option, i) => (
-            <Interactive key={option.label} onPress={() => answer(i)} accessibilityRole="button" accessibilityLabel={option.label} style={({ hovered }) => [styles.option, hovered && styles.optionHover]}>
-              <Text style={styles.optionText}>{option.label}</Text>
-              <Icon name="chevronRight" size={15} color={colors.textTertiary} />
-            </Interactive>
-          ))}
-        </View>
-      ) : (
-        <View style={styles.found}>
-          <Text style={styles.foundText} accessibilityLiveRegion="polite">
-            Your clues lead to: <Text style={styles.stepAnswer}>{TISSUES[tissue!].name}</Text>
-          </Text>
-          <Text style={styles.hint}>Check your answer, or change a clue above.</Text>
-          <Button label="Start again" size="sm" variant="ghost" onPress={() => back(0)} />
-        </View>
-      )}
-      <View>
-        <Text style={styles.hint}>{left.size === all.length ? `It could be any of these ${all.length}:` : `Still possible: ${left.size} of ${all.length}`}</Text>
-        <View style={styles.chips}>
-          {all.map((item) => (
-            <View key={item} style={[styles.chip, !left.has(item) && styles.chipOut]}>
-              <Text style={[styles.chipText, !left.has(item) && styles.chipTextOut]}>{TISSUES[item].name}</Text>
-            </View>
-          ))}
-        </View>
+            {listed ? <Text style={styles.hint}>{list([...left])}. The app works this list out from your answers: you do not cross anything out.</Text> : null}
+          </View>
+        ) : null}
       </View>
     </View>
   );
 }
+
+/** How many questions are still to come on a ladder, this one included. */
+const mostSteps = (step: KeyStep): number => 1 + Math.max(...step.options.map((option) => (typeof option.to === 'string' ? 0 : mostSteps(option.to))));
+const fewestSteps = (step: KeyStep): number => 1 + Math.min(...step.options.map((option) => (typeof option.to === 'string' ? 0 : fewestSteps(option.to))));
 
 /** In the feedback: what to look for, what each number on the picture is, and what the learner's choice looks like instead. */
 export function MicrographNotes({ question, value }: { question: ChoiceQuestion; value: Answer | undefined }) {
@@ -333,18 +349,22 @@ const createStyles = (colors: ThemeColors) =>
     stepText: { flex: 1, minWidth: 0, fontSize: 13.5, lineHeight: 19, color: colors.textSecondary },
     stepAnswer: { fontWeight: '700', color: colors.text },
     change: { fontSize: 12.5, lineHeight: 19, fontWeight: '600', color: colors.primaryText },
-    ask: { gap: 8 },
-    askText: { fontSize: 16, lineHeight: 22, fontWeight: '700', color: colors.text },
-    option: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-    optionHover: { borderColor: colors.primaryBorder, backgroundColor: colors.surfaceMuted },
-    optionText: { flexShrink: 1, fontSize: 15, lineHeight: 21, color: colors.text },
-    found: { gap: 4, padding: 12, borderRadius: 10, backgroundColor: colors.primarySubtle, alignItems: 'flex-start' },
-    foundText: { fontSize: 15.5, lineHeight: 22, color: colors.text },
-    chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 6 },
-    chip: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, borderWidth: 1, borderColor: colors.primaryBorder, backgroundColor: colors.primarySubtle },
-    chipOut: { borderColor: colors.border, backgroundColor: 'transparent' },
-    chipText: { fontSize: 12, lineHeight: 16, color: colors.primaryText },
-    chipTextOut: { color: colors.textTertiary, textDecorationLine: 'line-through' },
+    stageWide: { flexDirection: 'row', alignItems: 'flex-start', gap: 20 },
+    sidePicture: { flexGrow: 1, flexBasis: 0, minWidth: 0 },
+    sideAsk: { gap: 14 },
+    sideAskWide: { flexGrow: 1, flexBasis: 0, minWidth: 0 },
+    askBox: { gap: 8, padding: 14, borderRadius: Radius.md, borderWidth: 1, borderColor: colors.primaryBorder, backgroundColor: colors.primarySubtle },
+    askCount: { fontSize: 12.5, lineHeight: 18, fontWeight: '700', color: colors.primaryText },
+    askText: { fontSize: 19, lineHeight: 26, fontWeight: '700', color: colors.text },
+    option: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.surface },
+    optionHover: { borderColor: colors.primary, backgroundColor: colors.surfaceMuted },
+    letter: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.borderStrong },
+    letterText: { fontSize: 13, lineHeight: 17, fontWeight: '700', color: colors.textSecondary },
+    optionText: { flex: 1, minWidth: 0, fontSize: 15.5, lineHeight: 22, fontWeight: '600', color: colors.text },
+    found: { gap: 4, padding: 14, borderRadius: Radius.md, borderWidth: 1, borderColor: colors.primaryBorder, backgroundColor: colors.primarySubtle },
+    foundText: { fontSize: 19, lineHeight: 26, fontWeight: '700', color: colors.text },
+    answers: { gap: 2 },
+    listToggle: { alignSelf: 'flex-start', paddingVertical: 4 },
     notes: { gap: 10, marginTop: 8 },
     noteBlock: { gap: 2 },
     noteTitle: { fontSize: 13, lineHeight: 19, fontWeight: '700', color: colors.text },

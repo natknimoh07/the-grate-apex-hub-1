@@ -1,6 +1,7 @@
 // Biochemistry → Vitamin A and Vision (HB2), written from Guyton and Hall and Lehninger (see content.ts) and
 // turned into a topic by compact.ts. Its id matches the past-question topic "vitamin-a-and-vision".
 import { contentTopics } from '@/data/content-catalog';
+import { visionPictures } from '@/data/figures/biochem-pictures';
 import type { SourceReference } from '@/data/lesson-types';
 import { buildTopic } from '@/data/topics/build';
 import { compactLessons } from '@/data/topics/compact';
@@ -25,4 +26,5 @@ export const vitaminAAndVision = buildTopic({
   lessons: compact.lessons,
   questions: compact.questions,
   discrepancies: [],
+  pictures: visionPictures,
 });

@@ -8,10 +8,11 @@ import { ClassAccessCard } from '@/components/learning/class-access-card';
 import { MemoryDistribution, MemoryStateBadge } from '@/components/learning/memory-ui';
 import { MemoryMap } from '@/components/learning/memory-map';
 import { DrillLaunchers, TopicMicrographs } from '@/components/learning/anatomy-drills';
-import { drillsFor } from '@/data/anatomy-drills';
+import { drillsFor, EMBRYOLOGY } from '@/data/anatomy-drills';
 import { microSetsFor } from '@/data/micrographs';
 import { Breadcrumbs, StatTile, BackLink } from '@/components/learning/nav-bits';
 import { NextActionHero } from '@/components/learning/next-action-card';
+import { LessonPicture } from '@/components/learning/lesson-picture';
 import { LectureSource } from '@/components/learning/lecture-source';
 import { lessonLectureLabel } from '@/data/lesson-lecture';
 import { ClampText } from '@/components/ui/clamp-text';
@@ -110,7 +111,7 @@ export function TopicScreen({ topicId }: { topicId: string | undefined }) {
 
       {drillsFor(topic.id) ? (
         <Card style={styles.progressCard}>
-          <Text style={styles.cardKicker}>LEARN WHERE THINGS ARE</Text>
+          <Text style={styles.cardKicker}>{topic.id === EMBRYOLOGY ? 'LEARN WHAT HAPPENS WHEN' : 'LEARN WHERE THINGS ARE'}</Text>
           <DrillLaunchers drills={drillsFor(topic.id)!} compact />
         </Card>
       ) : null}
@@ -227,10 +228,9 @@ function LessonRow({ lesson, now }: { lesson: LessonProgress; now: number }) {
         accessibilityLabel={`Lesson ${lesson.index + 1}: ${lesson.lesson.title}. ${LESSON_STATUS_LABEL[lesson.status]}.`}
         style={({ hovered }) => [styles.lessonTop, styles.lessonLink, hovered && styles.lessonLinkHover]}
       >
-        <View style={[styles.lessonNumber, done && styles.lessonNumberDone]}>
-          <Text style={[styles.lessonNumberText, done && styles.lessonNumberTextDone]}>{done ? '✓' : lesson.index + 1}</Text>
-        </View>
+        <LessonPicture lessonId={lesson.lessonId} icon={String(lesson.index + 1)} size={48} done={done} />
         <View style={styles.lessonInfo}>
+          <Text style={styles.lessonCount}>Lesson {lesson.index + 1}</Text>
           <Text style={styles.lessonTitle}>{lesson.lesson.title}</Text>
           <Text style={styles.lessonDescription} numberOfLines={2}>
             {lesson.lesson.description}
@@ -295,17 +295,7 @@ function createStyles(colors: ThemeColors) {
     lessonTop: { flexDirection: 'row', gap: 12 },
     lessonLink: { borderRadius: 12, margin: -6, padding: 6 },
     lessonLinkHover: { backgroundColor: colors.surfaceMuted },
-    lessonNumber: {
-      width: 38,
-      height: 38,
-      borderRadius: 11,
-      backgroundColor: colors.surfaceMuted,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    lessonNumberDone: { backgroundColor: colors.successSubtle },
-    lessonNumberText: { fontSize: 15, fontWeight: '800', color: colors.text },
-    lessonNumberTextDone: { color: colors.successText },
+    lessonCount: { fontSize: 12, fontWeight: '700', color: colors.textSecondary, marginBottom: -4 },
     lessonInfo: { flex: 1, minWidth: 0, gap: 5 },
     lessonTitle: { fontSize: 16, fontWeight: '800', color: colors.text },
     lessonDescription: { fontSize: 13, lineHeight: 19, color: colors.textSecondary },

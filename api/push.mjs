@@ -2,6 +2,7 @@
 //   { chat, to }              a new 1:1 message          (kind "dm", the default)
 //   { kind: 'group', group }  a new message in a group   (sent to every other member)
 //   { kind: 'follow', to }    "started following you"
+//   { kind: 'cheer', note, to }  a friend congratulated you (the bell note's id)
 //   { kind: 'like', post, to }               someone liked your post
 //   { kind: 'comment', post, comment, to }   a comment on your post, or a reply to your comment
 //   { kind: 'battle', battle, to }           "challenged you to a battle"
@@ -30,9 +31,10 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 import webpush from 'web-push';
 
 import { adminToken, adminTokenOrNull } from './_admin.mjs';
+import { alertsHomeAccount, alertsHomeIsEight } from './_alerts-home.mjs';
 import { chatHomeAccount, chatHomeIsSix } from './_chat-home.mjs';
 import { feedHomeAccount, feedHomeIsSeven } from './_feed-home.mjs';
-import { battleResultMessage, battleSide, BATTLE_ID, mergeDevices, pushAddress, USER_ID } from './_push-logic.mjs';
+import { battleResultMessage, battleSide, BATTLE_ID, cheerPush, mergeDevices, pushAddress, USER_ID } from './_push-logic.mjs';
 
 const PROJECT = 'grate-apex';
 const FIRESTORE = `https://firestore.googleapis.com/v1/projects/${PROJECT}/databases/(default)/documents`;
@@ -81,6 +83,20 @@ async function feedRead(path, token, withTime = false) {
   if (!response.ok) return null;
   const doc = await response.json();
   return withTime ? { ...fieldsOf(doc), __created: Date.parse(doc.createTime) } : fieldsOf(doc);
+}
+
+// Bell notes in grate-apex-8 (when switched on). Only the owner may read their notes, so a
+// congratulation is checked with the service account of whichever project holds them.
+const ALERTS_HOME = alertsHomeIsEight() ? alertsHomeAccount() : null;
+
+async function noteRead(path, admin) {
+  const bearer = ALERTS_HOME ? await adminToken(ALERTS_HOME) : admin;
+  if (!bearer) return null;
+  const project = ALERTS_HOME ? ALERTS_HOME.project_id : PROJECT;
+  const response = await fetch(`https://firestore.googleapis.com/v1/projects/${project}/databases/(default)/documents/${path}`, { headers: { authorization: `Bearer ${bearer}` } });
+  if (!response.ok) return null;
+  const doc = await response.json();
+  return { ...fieldsOf(doc), __created: Date.parse(doc.createTime) };
 }
 
 async function read(path, token) {
@@ -347,6 +363,18 @@ export default async function handler(req, res) {
       tag: `follow:${sender}`,
       href: `/social/person?user=${encodeURIComponent(sender)}`,
     });
+    return res.status(200).json({ sent });
+  }
+
+  if (kind === 'cheer') {
+    const to = String(body.to ?? '');
+    const id = String(body.note ?? '');
+    if (!USER_ID.test(to) || to === sender || !/^cheer_[A-Za-z0-9]{6,64}_[a-z0-9-]{1,60}$/.test(id)) return res.status(400).json({ error: 'Bad request.' });
+    if (tooSoon(`${sender}:cheer:${to}:${id}`, 60_000)) return res.status(429).json({ error: 'Slow down.' });
+    const note = await noteRead(`users/${to}/notifications/${id}`, admin);
+    const payload = cheerPush({ note, id, sender, created: note?.__created });
+    if (!payload) return res.status(409).json({ error: 'No new congratulation to announce.' });
+    const sent = await deliver(await person(to), 'socialEngagement', payload);
     return res.status(200).json({ sent });
   }
 

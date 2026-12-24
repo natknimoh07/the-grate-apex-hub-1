@@ -23,6 +23,7 @@ export const HB1_ALGEBRA_FACTS: PastFactsByLesson = {
     fact('3c3167 5f79d2', 'Use the point–slope form y − y₁ = m(x − x₁). Through (3, 5) and (7, 13) the slope is 2, so y = 2x − 1, which crosses the x-axis at x = 1/2. A line with slope 3 through (−2, 5) is y − 5 = 3(x + 2), that is y = 3x + 11.'),
   ],
   'algebra-11': [
+    fact('00a521 3c36e0', 'Partial fractions: first cancel any factor shared by the top and the bottom, so (x² + 3x + 2)/(x(x + 1)) becomes (x + 2)/x. Then put one constant over each linear factor and find it at the value that makes that factor zero: (4x + 6)/(x(x + 2)) = 3/x + 1/(x + 2).'),
     fact('223f3f 3d9733', 'Partial fractions: for (7x + 11)/((x + 1)(x + 3)) put A/(x + 1) + B/(x + 3) and find A and B by substituting x = −1 and x = −3, giving 2/(x + 1) + 5/(x + 3). For a repeated factor (x + 1)² use the terms A/(x + 1) + B/(x + 1)²: (3x + 5)/(x + 1)² = 3/(x + 1) + 2/(x + 1)².'),
     fact('923590', 'Before splitting a rational function into partial fractions, check the degrees: if the numerator has the same or a higher degree than the denominator, divide first (polynomial long division). (2x² + 5x + 4)/((x + 1)(x + 2)) is such a case.'),
   ],

@@ -218,7 +218,7 @@
   {
    "id": "hb2-biochemistry",
    "name": "Biochemistry",
-   "total": 8375,
+   "total": 8357,
    "topics": [
     {
      "id": "fatty-acid-biosynthesis",
@@ -226,7 +226,7 @@
      "easy": 600,
      "medium": 75,
      "hard": 9,
-     "unrated": 55
+     "unrated": 54
     },
     {
      "id": "cholesterol-and-bile-biosynthesis",
@@ -234,7 +234,7 @@
      "easy": 379,
      "medium": 51,
      "hard": 6,
-     "unrated": 84
+     "unrated": 82
     },
     {
      "id": "heme-metabolism",
@@ -298,7 +298,7 @@
      "easy": 689,
      "medium": 0,
      "hard": 0,
-     "unrated": 170
+     "unrated": 155
     },
     {
      "id": "nucleic-acids",
@@ -1696,7 +1696,7 @@
   {
    "id": "medgen",
    "name": "Basic Medical Genetics",
-   "total": 5366,
+   "total": 5357,
    "topics": [
     {
      "id": "22q11.2",
@@ -1848,7 +1848,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 411
+     "unrated": 409
     },
     {
      "id": "Cell Structure & Organelles",
@@ -1856,7 +1856,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 536
+     "unrated": 533
     },
     {
      "id": "Cells",
@@ -2136,7 +2136,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 377
+     "unrated": 376
     },
     {
      "id": "Gene structure",
@@ -2392,7 +2392,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 616
+     "unrated": 614
     },
     {
      "id": "Mutagens",
@@ -2640,7 +2640,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 482
+     "unrated": 481
     },
     {
      "id": "Sex-linkage",
@@ -8593,7 +8593,7 @@
   {
    "id": "biochemistry",
    "name": "Biochemistry",
-   "total": 1445,
+   "total": 1460,
    "topics": [
     {
      "id": "Achromic point",
@@ -9404,6 +9404,14 @@
      "unrated": 6
     },
     {
+     "id": "other",
+     "title": "other",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 15
+    },
+    {
      "id": "Overview",
      "title": "Overview",
      "easy": 0,
@@ -9856,7 +9864,7 @@
   {
    "id": "physiology",
    "name": "Physiology",
-   "total": 929,
+   "total": 930,
    "topics": [
     {
      "id": "Action potential",
@@ -10488,7 +10496,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 2
+     "unrated": 3
     },
     {
      "id": "Muscle tissue",
@@ -10975,7 +10983,7 @@
   {
    "id": "anatomy",
    "name": "Anatomy",
-   "total": 2634,
+   "total": 2635,
    "topics": [
     {
      "id": "A Brief History of Anatomy",
@@ -11399,7 +11407,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 6
+     "unrated": 7
     },
     {
      "id": "Cleavage",
@@ -12127,7 +12135,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 7
+     "unrated": 8
     },
     {
      "id": "Nerve structure",
@@ -12975,7 +12983,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 605
+     "unrated": 604
     }
    ]
   },

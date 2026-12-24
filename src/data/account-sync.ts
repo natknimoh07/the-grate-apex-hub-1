@@ -66,6 +66,18 @@ export function saveSynced(name: string, value: unknown) {
   timer = setTimeout(() => void flush(), 3000);
 }
 
+/** Sends what is waiting now (the learner is leaving the app). */
+export function flushSynced() {
+  if (!timer) return;
+  clearTimeout(timer);
+  void flush();
+}
+
+// A page that is left may never run its timers again.
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSynced(); });
+}
+
 async function flush() {
   timer = null;
   const uid = await currentUid();

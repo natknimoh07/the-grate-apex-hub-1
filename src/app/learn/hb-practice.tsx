@@ -16,6 +16,7 @@ import { ErrorScreen, LoadingState } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
 import { setPendingXpReward } from '@/components/xp-toast';
 import { Type, type ThemeColors } from '@/constants/theme';
+import { markQuest } from '@/data/daily-quest';
 import { APEX } from '@/data/learning/apex';
 import { XP_RULES } from '@/data/learning/xp-rules';
 import { HB1_PAPER_MOCKS, PAPER_MOCK_MINUTES, pickHb1PaperMock } from '@/data/paper-mock-rules';
@@ -439,6 +440,8 @@ function LegacyPracticeAttempt() {
     }
     const percent = total ? (correct / total) * 100 : 0;
     const answered = asked.filter((question) => isAnswerComplete(question, session.answers[question.id])).length;
+    // Daily quest "Finish a quiz": a finished HB practice counts, like every quiz handed in on /learn/quiz.
+    if (answered > 0 && !apex) void markQuest('quiz').catch(() => undefined);
     const base = apex ? XP_RULES.apex.completion : XP_RULES.lessonQuiz.completion;
     const bonus = apex
       ? percent >= 90 ? XP_RULES.apex.bonusAt90 : percent >= 75 ? XP_RULES.apex.bonusAt75 : percent >= 50 ? XP_RULES.apex.bonusAt50 : 0

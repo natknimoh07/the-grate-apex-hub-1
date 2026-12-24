@@ -8,10 +8,12 @@ import { webStyle } from '@/components/ui/web';
 import { cssTransition, SPRING } from '@/constants/motion';
 import { ORadius } from '@/constants/originate';
 import { elevation, type ThemeColors } from '@/constants/theme';
+import { segmentWidths } from '@/data/segment-widths';
 import { useExperience } from '@/hooks/use-experience';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
-// Equal-width segments with a thumb that springs to the selection.
+// Equal-width segments with a thumb that springs to the selection. Where a
+// label would be cut off, longer labels get more room, then a second line.
 export function SegmentedControl<T extends string>({
   options,
   value,
@@ -32,12 +34,15 @@ export function SegmentedControl<T extends string>({
   const originate = useExperience() === 'originate';
   const [width, setWidth] = useState(0);
   const index = Math.max(0, options.findIndex((option) => option.value === value));
-  const segment = width > 0 ? (width - 6) / options.length : 0;
+  // The track has 3 px of padding and a 1 px border on each side.
+  const { widths, wrap } = segmentWidths(options.map((option) => (option.count ? `${option.label} ${option.count}` : option.label)), width > 0 ? width - 8 : 0);
+  const segment = widths[index] ?? 0;
+  const left = widths.slice(0, index).reduce((sum, part) => sum + part, 0);
   const x = useSharedValue(0);
 
   useEffect(() => {
-    x.value = reduceMotion ? index * segment : withSpring(index * segment, SPRING.snappy);
-  }, [index, segment, x, reduceMotion]);
+    x.value = reduceMotion ? left : withSpring(left, SPRING.snappy);
+  }, [left, x, reduceMotion]);
 
   const thumb = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
 
@@ -49,7 +54,7 @@ export function SegmentedControl<T extends string>({
       accessibilityLabel={label}
     >
       {segment > 0 ? <Animated.View style={[styles.thumb, elevation(colors, 1), originate && styles.thumbOriginate, { width: segment }, thumb]} /> : null}
-      {options.map((option) => {
+      {options.map((option, i) => {
         const selected = option.value === value;
         return (
           <Interactive
@@ -58,9 +63,9 @@ export function SegmentedControl<T extends string>({
             accessibilityRole="tab"
             accessibilityState={{ selected }}
             accessibilityLabel={option.count ? `${option.label}, ${option.count}` : option.label}
-            style={[styles.segment, originate && styles.segmentOriginate]}
+            style={[styles.segment, originate && styles.segmentOriginate, width > 0 && { flexGrow: 0, flexShrink: 0, flexBasis: widths[i] }]}
           >
-            <Text style={[styles.label, selected && styles.labelSelected]} numberOfLines={1}>
+            <Text style={[styles.label, selected && styles.labelSelected]} numberOfLines={wrap ? 2 : 1}>
               {option.label}
               {option.count ? <Text style={styles.count}> {option.count}</Text> : null}
             </Text>
@@ -92,8 +97,8 @@ function createStyles(colors: ThemeColors) {
     trackOriginate: { borderRadius: ORadius.control + 3, borderColor: colors.border, backgroundColor: colors.surfaceSunken },
     thumbOriginate: { borderRadius: ORadius.control, backgroundColor: colors.surfaceElevated, borderWidth: 1, borderColor: colors.borderStrong },
     segmentOriginate: { minHeight: 38 },
-    segment: { flex: 1, minHeight: 34, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-    label: { fontSize: 13.5, fontWeight: '700', color: colors.textSecondary, ...webStyle(cssTransition('color')) },
+    segment: { flex: 1, minHeight: 34, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+    label: { textAlign: 'center', fontSize: 13, fontWeight: '700', color: colors.textSecondary, ...webStyle(cssTransition('color')) },
     labelSelected: { color: colors.text },
     count: { color: colors.accentText, fontWeight: '800' },
   });

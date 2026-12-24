@@ -15,6 +15,8 @@ import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card'
 import { MemoryStateBadge } from '@/components/learning/memory-ui';
 import { Breadcrumbs } from '@/components/learning/nav-bits';
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
+import { PathwayPractice } from '@/components/learning/pathway-practice';
+import { pathwaysFor } from '@/data/pathways';
 import { ReadingLayer } from '@/components/learning/reading-layer';
 import { LessonToolTabs } from '@/components/learning/lesson-tools';
 import { LamlaLesson } from '@/components/learning/quick-summaries';
@@ -56,10 +58,10 @@ import { useAuth } from '@/hooks/use-auth';
 import { param, routes } from '@/lib/routes';
 
 type View3 = 'learn' | 'read' | 'summary';
-type AiView = 'ask' | 'cards' | 'tutor';
+type AiView = 'ask' | 'cards' | 'tutor' | 'pathway';
 type LessonTab = View3 | AiView | 'quiz';
-const AI_LABEL: Record<AiView, string> = { tutor: 'AI Tutor', ask: 'Ask AI', cards: 'Flashcards' };
-const AI_ICON: Record<AiView, IconName> = { tutor: 'sparkle', ask: 'sparkle', cards: 'reinforce' };
+const AI_LABEL: Record<AiView, string> = { tutor: 'AI Tutor', ask: 'Ask AI', cards: 'Flashcards', pathway: 'Pathways' };
+const AI_ICON: Record<AiView, IconName> = { tutor: 'sparkle', ask: 'sparkle', cards: 'reinforce', pathway: 'challenge' };
 
 // /learn/lesson?lesson=<lesson id>[&layer=learn|read][&restart=1]
 export default function LessonRoute() {
@@ -125,6 +127,7 @@ function LessonPlayer({
 
   // Ask AI / AI Flashcards take over the main column while open.
   const [ai, setAi] = useState<AiView | null>(null);
+  const pathways = pathwaysFor(lesson?.id);
   const [view, setView] = useState<View3>(() => {
     if (requestedLayer) return requestedLayer;
     if (!hasInteractive) return 'read';
@@ -500,7 +503,7 @@ function LessonPlayer({
 
   const main = ai ? (
     <View style={styles.main}>
-      {ai === 'tutor' ? <VoiceTutorPanel lesson={aiLesson} /> : ai === 'ask' ? <AskAiPanel lesson={aiLesson} /> : <LessonFlashcards cards={deck} lesson={aiLesson} />}
+      {ai === 'pathway' ? <PathwayPractice pathways={pathways} /> : ai === 'tutor' ? <VoiceTutorPanel lesson={aiLesson} /> : ai === 'ask' ? <AskAiPanel lesson={aiLesson} /> : <LessonFlashcards cards={deck} lesson={aiLesson} />}
     </View>
   ) : lessonMain;
 
@@ -511,7 +514,7 @@ function LessonPlayer({
 
   function openTab(next: LessonTab) {
     if (next === 'quiz') router.push(routes.lessonQuiz(lesson!.id, { masteryCheck: !completed }));
-    else if (next === 'ask' || next === 'cards' || next === 'tutor') openAi(next);
+    else if (next === 'ask' || next === 'cards' || next === 'tutor' || next === 'pathway') openAi(next);
     else goTo(next);
   }
 
@@ -554,7 +557,7 @@ function LessonPlayer({
               { id: 'read', label: 'Read', icon: 'book' },
               { id: 'summary', label: 'LAMLA', icon: 'xp' },
               { id: 'quiz', label: 'Quiz', icon: 'check', disabled: quizSize === 0 },
-              ...((hasInteractive ? ['cards', 'ask'] : ['cards', 'tutor', 'ask']) as AiView[]).map((id) => ({ id, label: AI_LABEL[id], icon: AI_ICON[id] })),
+              ...([...(pathways.length ? ['pathway'] : []), ...(hasInteractive ? ['cards', 'ask'] : ['cards', 'tutor', 'ask'])] as AiView[]).map((id) => ({ id, label: AI_LABEL[id], icon: AI_ICON[id] })),
             ]}
             active={ai ?? view}
             onChange={openTab}

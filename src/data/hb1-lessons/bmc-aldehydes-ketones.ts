@@ -214,6 +214,13 @@ export const bmcKetones: Hb1Lesson = {
           'A <b>hemiacetal</b> has a <b>hydroxy group and an alkoxy group on the same carbon</b>; it forms when an alcohol adds across C=O (the –OR portion bonds to the carbonyl carbon).',
           '<b>Reductive amination</b> turns an aldehyde or ketone plus an amine into a new amine, through an imine intermediate.',
         ] },
+        { k: 'h', x: 'Hemiacetal or acetal?', l: 3 },
+        { k: 'p', x: 'Both come from adding an alcohol to a C=O. Look at the one carbon that carries <b>two</b> oxygens, and ask what is on each of them.' },
+        { k: 'table', head: ['', 'On the same carbon', 'Example', 'Made from'], rows: [
+          { c: ['<b>Hemiacetal</b>', 'one –OH and one –OR', 'CH<sub>3</sub>–O–CH<sub>2</sub>–OH', 'carbonyl + 1 alcohol'] },
+          { c: ['<b>Acetal</b>', 'two –OR, no –OH', 'CH<sub>3</sub>–O–CH<sub>2</sub>–O–CH<sub>3</sub>', 'hemiacetal + 1 more alcohol, losing water'] },
+        ] },
+        { k: 'p', x: 'So an acetal has more alkoxy groups than a hemiacetal. If the two groups are on <b>different</b> carbons, as in CH<sub>3</sub>–O–CH<sub>2</sub>CH<sub>2</sub>–OH, the compound is only an ether and an alcohol. Acid and water turn an acetal back into the carbonyl compound and two alcohol molecules.' },
       ],
     },
   ],

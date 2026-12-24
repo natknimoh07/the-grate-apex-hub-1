@@ -48,7 +48,7 @@ export const FEATURES: readonly Feature[] = [
   { id: 'customQuiz', name: 'Custom quiz', blurb: 'Pick the lessons, the number of questions and a timer.', href: '/learn/custom-quiz' },
   { id: 'scheduledMock', name: 'Scheduled mock exams', blurb: 'One-attempt mocks that open at a set time, with your class.', href: '/learn/mocks' },
   { id: 'label', name: 'Label a diagram', blurb: 'A lecture diagram with its labels covered.', href: '/learn/label' },
-  { id: 'drills', name: 'Anatomy drills', blurb: 'Find each part in 3D, work out what an injury hits, and learn to read micrographs.', href: '/learn/anatomy-drills' },
+  { id: 'drills', name: 'Anatomy drills', blurb: 'Find each part in 3D, work out what an injury hits, learn to read micrographs, and put Embryology in order.', href: '/learn/anatomy-drills' },
   { id: 'tutor', name: 'Voice tutor', blurb: 'Talk a topic through out loud.', href: '/learn/tutor' },
   { id: 'planner', name: 'Timetable and plans', blurb: 'Your weekly calendar and a lesson path for your goals.', href: '/learn/planner' },
   { id: 'simulations', name: 'Simulations', blurb: 'See physiology move instead of reading about it.', href: '/learn/physiology' },
@@ -267,6 +267,7 @@ export function featureForQuiz(quiz: BackfillInput['quizzes'][number]): FeatureI
 /** Which feature an XP reward was for, from its key (`${sourceType}:${sourceId}`). */
 export function featureForAwardKey(key: string): FeatureId | null {
   if (key.startsWith('milestone:')) return null;
+  if (key.startsWith('practice:cheer:')) return null; // the thank-you XP for congratulating a friend is not practice
   if (key.startsWith('quiz:battle-room:') || key.startsWith('quiz:battle:')) return 'battles';
   if (key.startsWith('apex:')) return 'apexChallenge';
   if (key.startsWith('review:')) return 'review';

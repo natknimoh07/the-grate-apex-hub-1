@@ -3,6 +3,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text, TextInput } from '@/components/ui/text';
 import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
 
+import { NOTE_TITLES } from '@/components/learning/reading-layer';
 import { type AiLesson, ExplainSimplyButton } from '@/components/learning/ai-study';
 import { FigureExplorer } from '@/components/learning/figure-view';
 import { IllustrationFigure } from '@/components/learning/illustration';
@@ -583,12 +584,15 @@ function StartSimple({ description, words, styles }: { description: string; word
 const escapeText = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'learn' }>; styles: ReturnType<typeof createStyles> }) {
-  const [open, setOpen] = useState(false);
   return (
     <Card style={styles.learnCard}>
       <Text style={styles.kicker}>LEARN</Text>
       <Text style={styles.learnTitle}>{step.title}</Text>
       {step.blocks ? <LegacyBlocks blocks={step.blocks} /> : null}
+      {step.explain?.map((paragraph, index) => (
+        <MarkedText key={`explain-${index}`} text={paragraph} style={styles.body} />
+      ))}
+      {step.explain?.length && step.body.length ? <Text style={styles.modelTitle}>FROM THE LECTURE</Text> : null}
       {step.body.map((paragraph, index) => (
         <MarkedText key={index} text={paragraph} style={styles.body} />
       ))}
@@ -628,11 +632,17 @@ function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'l
           ))}
         </View>
       ) : null}
-      {step.explain?.length ? (
-        <>
-          <Button label={open ? 'Hide the full explanation' : 'Explain it fully'} variant="ghost" size="sm" onPress={() => setOpen(!open)} />
-          {open ? step.explain.map((paragraph, index) => <MarkedText key={index} text={paragraph} style={styles.body} />) : null}
-        </>
+      {step.notes?.map((note, index) => (
+        <View key={index} style={[styles.note, note.kind === 'check' && styles.noteCheck]}>
+          <Text style={[styles.modelTitle, note.kind === 'check' && styles.noteCheckTitle]}>{NOTE_TITLES[note.kind]}</Text>
+          <Text style={styles.modelPoint}>{note.text}</Text>
+        </View>
+      ))}
+      {step.textbookNote ? (
+        <View style={styles.extra}>
+          <Text style={styles.modelTitle}>FROM THE TEXTBOOK (SUMMARISED)</Text>
+          <Text style={styles.modelPoint}>{step.textbookNote}</Text>
+        </View>
       ) : null}
     </Card>
   );
@@ -653,6 +663,9 @@ function createStyles(colors: ThemeColors) {
     term: { borderLeftWidth: 3, borderLeftColor: colors.primary, paddingLeft: 10 },
     termName: { fontSize: 14, fontWeight: '800', color: colors.text },
     termMeaning: { fontSize: 14, lineHeight: 20, color: colors.textSecondary },
+    note: { borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 12, marginTop: 8, gap: 4 },
+    noteCheck: { borderColor: colors.errorBorder, backgroundColor: colors.errorSubtle },
+    noteCheckTitle: { color: colors.error },
     keyPoint: { backgroundColor: colors.accentSubtle, borderRadius: 12, padding: 12, marginTop: 6 },
     keyPointText: { fontSize: 14, lineHeight: 20, fontWeight: '700', color: colors.accentText },
     revealCard: { marginTop: -6, marginBottom: 16 },

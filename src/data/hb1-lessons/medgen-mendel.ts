@@ -74,6 +74,20 @@ export const medgenMendel: Hb1Lesson = {
           'Cystic fibrosis carriers with two affected children: the next child still has a <b>1/4</b> risk (each birth is independent).',
           'For multi-gene crosses, work out each gene separately and <b>multiply</b> (e.g. a five-gene question may come to 9/64).',
         ] }] },
+        { k: 'h', x: 'Work backwards: from the offspring to the parents', l: 3 },
+        { k: 'p', x: 'Many questions give the numbers and ask for the parents. Take <b>one gene at a time</b> and match its ratio.' },
+        { k: 'table', head: ['Offspring for one gene', 'Parents'], rows: [
+          { c: ['3 dominant : 1 recessive', 'Aa × Aa'] },
+          { c: ['1 dominant : 1 recessive', 'Aa × aa'] },
+          { c: ['All dominant', 'At least one parent is AA'] },
+          { c: ['All recessive', 'aa × aa'] },
+        ] },
+        { k: 'p', x: 'Example: pigmented tall × pigmented dwarf maize gives 3 pigmented : 1 unpigmented and 1 tall : 1 dwarf. Pigment 3 : 1 means Pp × Pp; height 1 : 1 means Tt × tt. The parents are <b>Pp Tt × Pp tt</b>.' },
+        { k: 'box', title: 'Two sums that come up every year', tone: 'formula', blocks: [{ k: 'ul', items: [
+          'One exact genotype: multiply. AaBbCc × AaBbCc gives AABbcc with chance ¼ × ½ × ¼ = <b>1/32</b>.',
+          'A <b>healthy</b> brother or sister of a child with a recessive disease is a carrier with chance <b>2/3</b>, not ½, because aa has already been ruled out.',
+          'Two carriers of two recessive diseases: chance of at least one disease = 1 − (¾ × ¾) = <b>7/16</b>.',
+        ] }] },
       ],
     },
     {

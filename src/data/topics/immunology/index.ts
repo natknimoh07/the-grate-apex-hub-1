@@ -5,6 +5,7 @@
 //   questions.ts    — the topic question bank (quiz layer)
 import { sectionQuestions } from '@/data/topics/immunology/section-questions';
 import { contentTopics } from '@/data/content-catalog';
+import { immunologyPictures } from '@/data/figures/biochem-pictures';
 import { buildTopic } from '@/data/topics/build';
 import { compactLessons } from '@/data/topics/compact';
 import { lessons as moreSpecs } from '@/data/topics/immunology/content-more';
@@ -32,6 +33,7 @@ const built = buildTopic({
   lessons: [...lessons, ...more.lessons],
   questions: [...questions, ...sectionQuestions, ...lessonQuestions, ...more.questions],
   discrepancies,
+  pictures: immunologyPictures,
   diagrams: [],
 });
 

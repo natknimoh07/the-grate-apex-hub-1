@@ -1,4 +1,4 @@
-import { ANDROID_APK_SIZE, ANDROID_APK_URL, inAndroidApp } from '@/lib/android-app';
+import { ANDROID_APK_SIZE, ANDROID_APK_URL, connectAndroidWidget, inAndroidApp } from '@/lib/android-app';
 import { LIVE_SITE, LIVE_SITE_LABEL } from '@/lib/live-site';
 import { Href, router, useLocalSearchParams } from 'expo-router';
 
@@ -174,6 +174,7 @@ export default function SettingsScreen() {
   // Read once: inside the Android app there is nothing to download.
   const [androidApp] = useState(inAndroidApp);
   const [shareNotice, setShareNotice] = useState<string | null>(null);
+  const [widgetNotice, setWidgetNotice] = useState<string | null>(null);
 
   useEffect(() => {
     if (!user?.id) return;
@@ -673,6 +674,16 @@ export default function SettingsScreen() {
             <View style={styles.flex}>
               <Text style={styles.optionLabel}>Download the Android app</Text>
               <Text style={styles.optionDescription}>APK, {ANDROID_APK_SIZE}. Open the file on your phone and allow installing it when Android asks. It updates itself with every new feature.</Text>
+            </View>
+            <Icon name="chevronRight" size={18} color={colors.textTertiary} />
+          </Interactive>
+        ) : null}
+        {Platform.OS === 'web' && androidApp && isAdmin ? (
+          <Interactive onPress={() => { setWidgetNotice('Connecting…'); void connectAndroidWidget().then(setWidgetNotice); }} accessibilityRole="button" accessibilityLabel="Add the home-screen widget" style={styles.optionRow}>
+            <Icon name="download" size={18} color={colors.primaryText} />
+            <View style={styles.flex}>
+              <Text style={styles.optionLabel}>Add the home-screen widget</Text>
+              <Text style={styles.optionDescription}>{widgetNotice ?? 'Shows your streak and today\'s quests on your phone\'s home screen. Needs the latest version of the Android app.'}</Text>
             </View>
             <Icon name="chevronRight" size={18} color={colors.textTertiary} />
           </Interactive>

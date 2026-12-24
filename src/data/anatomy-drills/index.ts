@@ -12,10 +12,12 @@
 // themselves are in visuals/ and scenes.ts, shown by components/learning/drill-stage.tsx.
 import { findLesson, getTopic, getTopicQuestions, isTrackableConcept, registerExtraQuestions } from '@/data/curriculum';
 import { getFigure } from '@/data/figures';
+import { type AnatomyDrill, drillTitle } from '@/data/exam-practice-rules';
 import type { Lesson } from '@/data/lesson-types';
 import type { ChoiceQuestion, OrderQuestion, Question } from '@/data/questions';
 
 import { drills as cardiovascular } from './cardiovascular-system-gross';
+import { drills as embryology } from './embryology';
 import { drills as gastrointestinal } from './gastrointestinal-system-gross';
 import { MODEL_FINDS } from './finds';
 import { drills as headAndNeck } from './head-and-neck';
@@ -24,19 +26,24 @@ import { drills as generalAnatomy } from './general-anatomy';
 import { drills as organology } from './organology';
 import { drills as respiratory } from './respiratory-system-gross';
 import { DRILL_SCENES } from './scenes';
-import type { HitCase, LayerDrill, TopicDrills, WhyCard } from './types';
+import { daysOf } from './timeline';
+import type { HitCase, LayerDrill, TopicDrills, WhenDrill } from './types';
 import { drills as upperLimb } from './upper-limb';
 import { drills as urinary } from './urinary-system-gross';
 
-export type { HitCase, LayerDrill, TopicDrills, WhyCard } from './types';
+export type { HitCase, LayerDrill, TopicDrills, WhenDrill, WhyCard } from './types';
 
 /** In course order (as builtTopics). */
-export const allDrills: readonly TopicDrills[] = [organology, generalAnatomy, cardiovascular, respiratory, gastrointestinal, urinary, upperLimb, headAndNeck, neuroanatomy];
+export const allDrills: readonly TopicDrills[] = [organology, generalAnatomy, cardiovascular, respiratory, gastrointestinal, urinary, upperLimb, headAndNeck, neuroanatomy, embryology];
+
+/** Embryology's drills are about time, not place, so they have their own part of the page and their own names. */
+export const EMBRYOLOGY = 'embryology';
+export const grossDrills = allDrills.filter((item) => item.topicId !== EMBRYOLOGY);
 
 export const drillsFor = (topicId: string | undefined | null): TopicDrills | undefined =>
   allDrills.find((item) => item.topicId === topicId);
 
-export type DrillKind = 'layers' | 'cases' | 'find';
+export type DrillKind = AnatomyDrill;
 export const drillQuestionId = (topicId: string, kind: DrillKind, id: string) => `drill:${topicId}:${kind}:${id}`;
 
 // Words too common in anatomy to tell concepts apart.
@@ -92,7 +99,7 @@ export function layerQuestion(topicId: string, item: LayerDrill): OrderQuestion 
     items: item.items,
     explanation: item.explanation,
     skill: 'sequence',
-    label: 'Stack the layers',
+    label: drillTitle(topicId, 'layers'),
   };
 }
 
@@ -105,8 +112,24 @@ export function caseQuestion(topicId: string, item: HitCase): ChoiceQuestion {
     answer: 0,
     explanation: item.explanation,
     skill: 'application',
-    label: 'What gets hit?',
+    label: drillTitle(topicId, 'cases'),
     clinical: true,
+  };
+}
+
+export function whenQuestion(topicId: string, item: WhenDrill): ChoiceQuestion {
+  // In the order of time, so the options read like the timeline shown afterwards.
+  const options = [item.answer, ...item.wrong].sort((a, b) => (daysOf(a)?.[1] ?? 0) - (daysOf(b)?.[1] ?? 0));
+  return {
+    ...base(topicId, 'when', item, `${item.event} ${item.explanation}`),
+    type: 'choice',
+    prompt: item.event,
+    options,
+    answer: options.indexOf(item.answer),
+    fixedOrder: true,
+    explanation: item.explanation,
+    skill: 'recall',
+    label: drillTitle(topicId, 'when'),
   };
 }
 
@@ -197,6 +220,7 @@ function build() {
   for (const topic of allDrills) {
     const layers = topic.layers.map((item) => layerQuestion(topic.topicId, item));
     const cases = topic.cases.map((item) => caseQuestion(topic.topicId, item));
+    const when = (topic.when ?? []).map((item) => whenQuestion(topic.topicId, item));
     const models = modelFinds(topic.topicId);
     const find = [...models, ...figureFinds(topic.topicId)];
     // Each part is one station: named or tapped, in turn, so one station never answers another.
@@ -204,8 +228,8 @@ function build() {
       const on = question.find as { scene: string; refs: readonly string[] };
       return i % 2 || TAP_ONLY.has(`${on.scene}:${on.refs[question.answer]}`) ? question : nameStation(topic.topicId, question);
     });
-    byTopic.set(topic.topicId, { layers, cases, find, stations });
-    all.push(...layers, ...cases, ...find, ...stations.filter((question) => question.model));
+    byTopic.set(topic.topicId, { layers, cases, find, when, stations });
+    all.push(...layers, ...cases, ...when, ...find, ...stations.filter((question) => question.model));
   }
   registerExtraQuestions(all);
   built = { all, byTopic };

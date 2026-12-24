@@ -26,7 +26,7 @@ import { saveSynced, syncedValue } from '@/data/account-sync';
 // flashcards with spaced repetition, the glossary, mnemonics, key facts and the
 // lesson's step-by-step process. (The review calendar lives in Study.)
 
-export type ToolTab = 'read' | 'cards' | 'glossary' | 'mnemonics' | 'facts' | 'steps' | 'practice' | 'ask' | 'aicards' | 'questions' | 'tutor' | 'learn' | 'lamla';
+export type ToolTab = 'read' | 'cards' | 'glossary' | 'mnemonics' | 'facts' | 'steps' | 'practice' | 'ask' | 'aicards' | 'questions' | 'tutor' | 'learn' | 'lamla' | 'problems' | 'pathway' | 'kinetics' | 'identify';
 export type ToolTabInfo = { id: ToolTab; label: string; icon: IconName };
 
 /** The ways to study a lesson, in one row that scrolls sideways on a phone (both lesson pages). */

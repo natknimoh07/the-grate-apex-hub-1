@@ -239,10 +239,11 @@
             "I and II only",
             "II and III only",
             "I only",
-            "III only"
+            "III only",
+            "I and III only"
           ],
-          "a": 3,
-          "e": "Azaserine mimics glutamine. PALA, not azaserine, inhibits aspartate transcarbamoylase. Azaserine can also block glutamine-dependent enzymes such as CTP synthetase, which would make I and III true, but that combination isn't an option. The key (I only) matches your copy; check it with your lecturer.",
+          "a": 5,
+          "e": "Azaserine looks like glutamine, so it blocks enzymes that take an amino group from glutamine, among them CTP synthetase and the early steps of purine synthesis. Aspartate transcarbamoylase does not use glutamine; its inhibitor is PALA. Note on this question: I and III are true, but the paper had no such option (its key was “I only”), so the right one was added.",
           "t": "",
           "tp": "nucleic-acids"
         },
@@ -807,10 +808,11 @@
             "I and II only",
             "II and III only",
             "I only",
-            "III only"
+            "III only",
+            "I and III only"
           ],
-          "a": 3,
-          "e": "Azaserine mimics glutamine. PALA, not azaserine, inhibits aspartate transcarbamoylase. Azaserine can also block glutamine-dependent enzymes such as CTP synthetase, which would make I and III true, but that combination isn't an option. The key (I only) matches your copy; check it with your lecturer.",
+          "a": 5,
+          "e": "Azaserine looks like glutamine, so it blocks enzymes that take an amino group from glutamine, among them CTP synthetase and the early steps of purine synthesis. Aspartate transcarbamoylase does not use glutamine; its inhibitor is PALA. Note on this question: I and III are true, but the paper had no such option (its key was “I only”), so the right one was added.",
           "t": "",
           "tp": "nucleic-acids"
         },
@@ -1947,8 +1949,8 @@
             "True",
             "False"
           ],
-          "a": 0,
-          "e": "",
+          "a": 1,
+          "e": "Lysine is hydroxylated only in the sequence –X–Lys–Gly–, so the modified lysine lies just before a glycine: on its amino side, not its carboxyl side. Note on this question: our copy marked this true, which contradicts the lecture’s rule for prolyl and lysyl hydroxylase.",
           "t": "",
           "tp": "collagen-synthesis"
         },
@@ -2115,8 +2117,8 @@
             "True",
             "False"
           ],
-          "a": 1,
-          "e": "",
+          "a": 0,
+          "e": "The carboxy-terminal propeptides have disulphide bonds both within each chain and between the three chains (the links that line the chains up for the helix). The amino-terminal propeptides have only bonds within a chain. Note on this question: our copy marked this false; the carboxy-terminal propeptides have both kinds.",
           "t": "",
           "tp": "collagen-synthesis"
         },
@@ -3735,8 +3737,8 @@
             "True",
             "False"
           ],
-          "a": 0,
-          "e": "This follows the key on your copy.",
+          "a": 1,
+          "e": "The enzymes that rebuild 11-cis-retinal work in light as well. In bright light rhodopsin is bleached faster than it is rebuilt; in the dark rebuilding catches up, so the pigment builds up again and the eye adapts. Note on this question: our copy marked this true, but it is the pigment that builds up in the dark, not the enzymes that switch on.",
           "t": "",
           "tp": "vitamin-a-and-vision"
         },
@@ -4047,8 +4049,8 @@
             "True",
             "False"
           ],
-          "a": 1,
-          "e": "",
+          "a": 0,
+          "e": "When light turns 11-cis-retinal into all-trans-retinal, the Schiff base (the link to the lysine of opsin) loses its proton as metarhodopsin II forms. Metarhodopsin II is the active form: it switches on transducin, cGMP falls, the sodium channels close and the membrane hyperpolarises. Note on this question: our copy marked this false; loss of the proton is the step that makes the active form.",
           "t": "",
           "tp": "vitamin-a-and-vision"
         },
@@ -4060,7 +4062,7 @@
             "False"
           ],
           "a": 0,
-          "e": "",
+          "e": "The Schiff base is hydrolysed when all-trans-retinal leaves opsin (bleaching). Note on this question: this follows our copy. Strictly, the channels have already closed by then: hydrolysis comes after the active form, metarhodopsin II, has done its work.",
           "t": "",
           "tp": "vitamin-a-and-vision"
         },
@@ -4630,7 +4632,7 @@
             "False"
           ],
           "a": 1,
-          "e": "Lead's classic targets are ALA dehydratase and ferrochelatase, so exam keys treat this as false.",
+          "e": "Lead’s two main targets are ALA dehydratase and ferrochelatase. Note on this question: the paper marks this false. Larger textbooks add that lead also slows coproporphyrinogen oxidase, which is why coproporphyrin rises in the urine in lead poisoning.",
           "t": "",
           "tp": "heme-metabolism"
         },
@@ -5193,8 +5195,8 @@
             "True",
             "False"
           ],
-          "a": 0,
-          "e": "",
+          "a": 1,
+          "e": "The sickle change is at position 6, close to the amino-terminal end of the β chain. Peptides meant to cover that sticky patch copy the sequence around it, so they match the amino-terminal region, not the carboxyl-terminal one. Note on this question: our copy marked this true.",
           "t": "",
           "tp": "oxygen-carriers"
         },
@@ -6294,11 +6296,11 @@
           "id": "5f80ec",
           "q": "In myoglobin:\nI. The N-terminal non-helical region is made up of two amino acid residues designated NA1 and NA2.\nII. The oxygen-binding site is the sixth co-ordination position of the haem iron.\nIII. The carboxyl-terminal non-helical region comprises five amino acids termed H1 through to H5.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statements I and II are true. The C-terminal non-helical region is HC1–HC5, not H1–H5, so III is false.",
@@ -6309,11 +6311,11 @@
           "id": "b90d1d",
           "q": "The following statements are true:\nI. The affinity of free haem for carbon monoxide and oxygen is about the same.\nII. In myoglobin and haemoglobin, the binding affinity for CO is about 200 times that of O₂.\nIII. The hindered haem environment ensures a reduction in affinity for carbon monoxide and reversible binding of oxygen.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 2,
           "e": "Free haem binds CO about 25,000 times more strongly than O₂, so I is false. The protein’s hindered haem pocket cuts the CO advantage to about 200-fold and allows reversible O₂ binding.",
@@ -6324,11 +6326,11 @@
           "id": "f4ef07",
           "q": "An active site in haemoglobin:\nI. Has histidine F8 attached.\nII. Has histidine E7 attached.\nIII. Can bind CO₂, O₂ and CO.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "The proximal histidine F8 binds the iron and the distal histidine E7 lies next to the bound oxygen. The haem binds O₂ and CO; CO₂ binds to the N-terminal amino groups of the globin chains, so III is false.",
@@ -6339,11 +6341,11 @@
           "id": "f715bc",
           "q": "Concerning protein structure:\nI. Primary structure is when the protein has only one polypeptide chain.\nII. An example of secondary structure of a protein is the α-helix.\nIII. Primary structure is the sequence of amino acids in a protein.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 2,
           "e": "Primary structure is the amino acid sequence (not the number of chains). The α-helix is a secondary structure.",
@@ -6354,11 +6356,11 @@
           "id": "cff565",
           "q": "The hindered haem environment ensures that:\nI. Haemoglobin is not easily oxygenated.\nII. There is decreased affinity for CO₂.\nIII. There is reversible binding of O₂.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 4,
           "e": "The pocket keeps Fe²⁺ from oxidising and lowers the affinity for CO, so oxygen binds reversibly. It does not make oxygenation difficult, and CO₂ is not bound at the haem.",
@@ -6369,11 +6371,11 @@
           "id": "8b9a18",
           "q": "Conserved amino acids in the haemoglobin polypeptide chains include:\nI. Histidine E7.\nII. Histidine F8.\nIII. Glycine B6.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "The two haem-linked histidines (E7, F8) and glycine B6 (needed for the close B–E helix contact) are conserved.",
@@ -6384,11 +6386,11 @@
           "id": "cae930",
           "q": "The allosteric properties of haemoglobin include:\nI. Co-operative binding of O₂.\nII. Conformational changes in structure brought about by an increase in [H⁺].\nIII. The non-sigmoidal nature of the haemoglobin oxygen dissociation curve.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Haemoglobin binds O₂ co-operatively (a sigmoid curve) and H⁺ changes its conformation (the Bohr effect), so III is false.",
@@ -6399,11 +6401,11 @@
           "id": "f0a45e",
           "q": "The allosteric properties of haemoglobin include:\nI. The inability of CO₂ to produce any conformational change on binding to haemoglobin.\nII. Changes in oxygen affinity brought about by the binding of 2,3-BPG.\nIII. The tendency to shift from the R to the T form when haemoglobin binds H⁺.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 2,
           "e": "CO₂ binding (carbamate formation) does favour the T form, so I is false; 2,3-BPG lowers oxygen affinity and H⁺ pushes haemoglobin from R to T.",
@@ -6414,11 +6416,11 @@
           "id": "95e469",
           "q": "The functions of the polypeptide chains of haemoglobin include:\nI. Prevention of oxidation of the haem iron.\nII. Creation of a hindered haem environment.\nIII. Increasing the affinity of binding of carbon monoxide.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "The globin protects the iron from oxidation and creates the hindered pocket that reduces CO affinity, so III is false.",
@@ -6429,11 +6431,11 @@
           "id": "83e1e5",
           "q": "The following statements are true:\nI. Binding of 2,3-BPG to haemoglobin causes a shift from the T to the R quaternary structure.\nII. For any given pO₂ beyond zero torr, oxygen saturation is higher for myoglobin than for haemoglobin.\nIII. The binding of CO₂ to haemoglobin favours the deoxyhaemoglobin (T) quaternary structure.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 2,
           "e": "2,3-BPG stabilises the T form (it moves haemoglobin towards T, not R), so I is false. Myoglobin has a higher affinity, and CO₂ binding favours the T form.",
@@ -6444,11 +6446,11 @@
           "id": "ab1f06",
           "q": "The functions of the distal histidine (His E7) in haemoglobin include:\nI. Prevention of oxidation of Fe²⁺ to Fe³⁺.\nII. Encouraging linear binding of CO at the active site.\nIII. Increasing the affinity of binding of CO to haemoglobin.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 3,
           "e": "His E7 helps keep the iron reduced, but it forces CO to bind at an angle (it discourages linear binding) and so lowers CO affinity.",
@@ -6459,11 +6461,11 @@
           "id": "58bd27",
           "q": "In sickle cell trait:\nI. More than 50% of the haemoglobin in the red blood cells is HbS.\nII. Some red blood cells carry only HbA while others carry only HbS.\nIII. Both HbS and HbA molecules are present in all the red blood cells.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 4,
           "e": "Note on this question: the printed key was C. In the heterozygote HbA is the larger share (about 60%) and every red cell holds both HbA and HbS, so only statement III is true.",
@@ -6474,11 +6476,11 @@
           "id": "8c9184",
           "q": "In sickle cell anaemia:\nI. Normally no HbF is detected.\nII. The concentration of HbS is too low for sickling to occur at normal oxygen levels.\nIII. Deoxygenation of the tissues can trigger a sickling crisis.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 4,
           "e": "Note on this question: the printed key was A. Patients keep some HbF (it protects against sickling), and in HbS disease the HbS concentration is high enough for sickling when haemoglobin is deoxygenated, so only statement III is true.",
@@ -9543,10 +9545,11 @@
             "I and II only",
             "II and III only",
             "I only",
-            "III only"
+            "III only",
+            "I and III only"
           ],
-          "a": 3,
-          "e": "Azaserine is a glutamine analogue. Note that it can also block glutamine-dependent enzymes such as CTP synthetase; the key is I only.",
+          "a": 5,
+          "e": "Azaserine looks like glutamine, so it blocks enzymes that take an amino group from glutamine, among them CTP synthetase and the early steps of purine synthesis. Aspartate transcarbamoylase does not use glutamine; its inhibitor is PALA. Note on this question: I and III are true, but the paper had no such option (its key was “I only”), so the right one was added.",
           "t": "Nucleotide metabolism",
           "tp": "nucleic-acids"
         },
@@ -10292,11 +10295,11 @@
           "id": "f771a6",
           "q": "The metabolic fate of oxaloacetate includes:\nI. condensing with acetyl-CoA and committing to the TCA cycle.\nII. conversion to glucose.\nIII. conversion to aspartate.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Statement II: Oxaloacetate is an intermediate of gluconeogenesis. Statement III: By transamination with glutamate. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10307,11 +10310,11 @@
           "id": "fdaafc",
           "q": "The generation of ammonia in the reaction catalysed by glutamate dehydrogenase:\nI. requires the participation of NAD⁺ or NADP⁺.\nII. may be reversed to consume ammonia when it is present in excess.\nIII. is enhanced by an increased ATP/ADP or GTP/GDP ratio.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statement III: ATP and GTP inhibit the enzyme; ADP and GDP activate it. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10322,11 +10325,11 @@
           "id": "0ef64d",
           "q": "The accumulation of ammonia may lead to:\nI. impaired protein synthesis.\nII. decreased synthesis of ATP.\nIII. impaired impulse conduction.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Statement II: Ammonia drains α-ketoglutarate from the TCA cycle. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10337,11 +10340,11 @@
           "id": "65c4fd",
           "q": "Which of these amino acids can result in maple syrup disease during catabolism of their carbon chain:\nI. leucine.\nII. valine.\nIII. isoleucine.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10352,11 +10355,11 @@
           "id": "b346b7",
           "q": "Tyrosinaemia is characterized by the following:\nI. type III tyrosinaemia is associated with a deficiency of p-hydroxyphenylpyruvate dioxygenase.\nII. type I tyrosinaemia is associated with increased susceptibility to hepatorenal disease and hepatic cancers.\nIII. type II tyrosinaemia is associated with a deficiency of fumarylacetoacetase.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statement III: Fumarylacetoacetase is deficient in type I; type II is a deficiency of tyrosine aminotransferase. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10367,11 +10370,11 @@
           "id": "ad71a3",
           "q": "Tyrosinaemia type II is associated with:\nI. intellectual disability.\nII. eye and skin lesions.\nIII. seizures.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10382,11 +10385,11 @@
           "id": "9e9666",
           "q": "Phenylketonuria:\nI. the slight lightening of skin and hair pigmentation is due to defective phenylalanine hydroxylase.\nII. may be characterised by high levels of phenylpyruvic acid in the urine of affected subjects.\nIII. may be due to a deficiency of tetrahydrobiopterin.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Statement I: Less tyrosine is made, so there is less melanin. Statement III: Defects in making or recycling the cofactor BH4 cause atypical (malignant) PKU. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10397,11 +10400,11 @@
           "id": "59344a",
           "q": "Deficiency of the following enzymes may be characterized by the following:\nI. ornithine transcarbamoylase and citrullinaemia.\nII. argininosuccinate lyase and argininosuccinic aciduria.\nIII. carbamoyl phosphate synthetase I and hyperammonaemia.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 2,
           "e": "Statement I: Citrullinaemia is a deficiency of argininosuccinate synthetase; ornithine transcarbamoylase deficiency gives hyperammonaemia with orotic aciduria. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10412,14 +10415,15 @@
           "id": "38d2d0",
           "q": "The urea cycle:\nI. synthesis of carbamoyl phosphate is enhanced by amino acid ingestion.\nII. ornithine transcarbamoylase is also active in the cytosol of humans.\nIII. the generation of a mole of urea requires the expenditure of four ATPs.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only",
+            "I and III only"
           ],
-          "a": 0,
-          "e": "Note on this question: The printed key marks A (I, II and III), but statement II is false, and the printed answer codes have no option for I and III only. The original options are preserved. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
+          "a": 5,
+          "e": "Amino acids raise N-acetylglutamate, which switches on carbamoyl phosphate synthetase I, so I is true. Ornithine transcarbamoylase works in the mitochondrial matrix, so II is false. One turn costs four high-energy phosphate bonds (3 ATP, one of them split to AMP), so III is true. Note on this question: the paper marked “I, II and III” and had no option for I and III only, so the right one was added.",
           "t": "",
           "tp": "amino-acid-metabolism"
         },
@@ -10427,11 +10431,11 @@
           "id": "22d02b",
           "q": "Ammonia is toxic because:\nI. it inhibits the Na⁺/K⁺-ATPase system.\nII. it reverses the glutamate dehydrogenase reaction.\nIII. it impedes synthesis of the neurotransmitter gamma-aminobutyric acid.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Statement II: Excess ammonia pushes α-ketoglutarate to glutamate, depleting the TCA cycle. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10442,11 +10446,11 @@
           "id": "7cca1d",
           "q": "Cystathionuria is associated with the following:\nI. reduced affinity of cystathionine γ-lyase (for pyridoxal phosphate).\nII. deficiency of biotin.\nIII. deficiency of cystathionine β-synthase.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 3,
           "e": "Statement III: That deficiency causes homocystinuria. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10457,11 +10461,11 @@
           "id": "15a286",
           "q": "Homocystinuria is caused by:\nI. methionine synthase.\nII. pyridoxal phosphate.\nIII. deficiency of cystathionine β-synthase.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 4,
           "e": "Only statement III matches the source key: cystathionine β-synthase deficiency causes classical homocystinuria. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10472,11 +10476,11 @@
           "id": "42e0ab",
           "q": "Isovaleryl acidemia is characterized by:\nI. speech defects.\nII. mild mental retardation.\nIII. a cheesy (sweaty feet) odour.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 2,
           "e": "Statement III: Isovaleric acid accumulates. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10487,11 +10491,11 @@
           "id": "cd1f53",
           "q": "The carbon skeleton of cysteine is metabolised to:\nI. pyruvate.\nII. taurine.\nIII. glutathione.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statement III: Glutathione is a tripeptide made from glutamate, cysteine and glycine; cysteine is built into it, not broken down to it. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10502,11 +10506,11 @@
           "id": "d8078b",
           "q": "Intermittent branch chain ketonuria is characterized by:\nI. symptoms appearing early in life.\nII. being a variant of maple syrup urine disease.\nIII. deficiency of the α-keto acid dehydrogenase complex.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 2,
           "e": "Statement I: It is a milder variant with attacks in later childhood, often triggered by infection. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10517,11 +10521,11 @@
           "id": "e9ff08",
           "q": "α-keto acid dehydrogenase complex is synonymous to:\nI. the pyruvate dehydrogenase complex.\nII. glutamate dehydrogenase.\nIII. malate dehydrogenase.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 3,
           "e": "Statement I: Both have E1, E2 and E3 and use thiamine pyrophosphate, lipoate, CoA, FAD and NAD⁺. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10532,11 +10536,11 @@
           "id": "3b368d",
           "q": "The components of folic acid are:\nI. para-aminobenzoic acid.\nII. a substituted pteridine.\nIII. glutamine.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statement III: It carries glutamate, not glutamine. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10547,11 +10551,11 @@
           "id": "ccea74",
           "q": "The following groups of amino acids are purely glycogenic:\nI. serine, alanine, threonine.\nII. aspartate, cysteine, histidine.\nIII. isoleucine, asparagine, threonine.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statement III: Isoleucine is both glucogenic and ketogenic. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10562,11 +10566,11 @@
           "id": "1268ff",
           "q": "The following amino acids are both glycogenic and ketogenic:\nI. isoleucine.\nII. tyrosine.\nIII. serine.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statement III: Serine is purely glucogenic. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10577,11 +10581,11 @@
           "id": "d03d1b",
           "q": "The carbon skeletons of the following amino acids are converted to acetyl CoA:\nI. tyrosine.\nII. isoleucine.\nIII. tryptophan.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10592,11 +10596,11 @@
           "id": "557bb4",
           "q": "Polar uncharged amino acids:\nI. serine.\nII. cysteine.\nIII. methionine.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statement III: Methionine is non-polar. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -10607,11 +10611,11 @@
           "id": "c6e5ae",
           "q": "The following are polar positively charged amino acids:\nI. arginine.\nII. glutamine.\nIII. glutamate.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 3,
           "e": "Statement II: Glutamine is polar but uncharged. Statement III: Glutamate is negatively charged. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11848,11 +11852,11 @@
           "id": "91ea43",
           "q": "Inborn errors of metabolism:\nI. may be manifested early in life.\nII. may be manifested later in life.\nIII. dependent on external factors.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11863,11 +11867,11 @@
           "id": "71cd40",
           "q": "The biochemical consequences of metabolic block involve:\nI. a reduction in substrate concentration.\nII. interference with feedback mechanisms.\nIII. reduced formation of product.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 2,
           "e": "Statement I: The substrate accumulates behind the block. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11878,11 +11882,11 @@
           "id": "50c7c7",
           "q": "Initial specimen for detection of inborn errors of metabolism:\nI. red cell haemolysates.\nII. skin biopsies.\nIII. urine.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 4,
           "e": "Statement I: Enzyme assays on cells come later, to confirm. Statement II: Biopsies are used to confirm the diagnosis. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11893,11 +11897,11 @@
           "id": "206028",
           "q": "Specimen for prenatal screening for inborn error of metabolism include:\nI. a chorionic villus sample.\nII. amniotic fluid.\nIII. a liver biopsy.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11908,11 +11912,11 @@
           "id": "d239da",
           "q": "Neonatal screening for inborn error focuses on a disease:\nI. relatively common in the population.\nII. treatable.\nIII. easily tested.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11923,11 +11927,11 @@
           "id": "701619",
           "q": "Late clinical findings of inborn errors of metabolism may include:\nI. failure to thrive.\nII. persistent jaundice.\nIII. intellectual disability.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11938,11 +11942,11 @@
           "id": "67d4b4",
           "q": "Routine laboratory investigations for inborn error of metabolism related acid-base disturbance:\nI. blood gases.\nII. bicarbonate.\nIII. plasma ammonia.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statement III: Ammonia is measured separately, to look for urea cycle defects. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11953,11 +11957,11 @@
           "id": "a34096",
           "q": "Management of inborn errors of metabolism focuses on:\nI. limiting precursors in the affected pathway.\nII. reducing the accumulated products.\nIII. supplying the deficient enzyme.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11968,11 +11972,11 @@
           "id": "a4e7e8",
           "q": "Phenylketonuria:\nI. has an incidence of 1 in 100,000 live births.\nII. is associated with light hair, eyes and skin.\nIII. is an autosomal recessive condition.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 2,
           "e": "Statement I: It is about 1 in 10,000 to 15,000. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11983,11 +11987,11 @@
           "id": "10395c",
           "q": "Classic galactosaemia is as a result of a defect in the enzyme:\nI. galactokinase.\nII. UDP-galactose-4-epimerase.\nIII. galactose-1-phosphate uridylyltransferase.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 4,
           "e": "Statement I: Galactokinase deficiency gives a milder galactosaemia (cataracts). Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -11998,11 +12002,11 @@
           "id": "07daff",
           "q": "Precursor amino acids in the inborn error of metabolism methyl malonic aciduria:\nI. isoleucine.\nII. leucine.\nIII. serine.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 3,
           "e": "Statement I: Isoleucine, valine, methionine and threonine are broken down through propionyl-CoA. Statement II: Leucine is broken down to acetyl-CoA and acetoacetate, not through propionyl-CoA. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -12013,11 +12017,11 @@
           "id": "e4a612",
           "q": "Tay Sachs disease presents with:\nI. muscle weakness.\nII. diminished muscle tone.\nIII. deterioration of cognitive processes.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -12028,11 +12032,11 @@
           "id": "a88c85",
           "q": "What is likely to be the complications exhibited by a child with severe combined immunodeficiency:\nI. infection from vaccination.\nII. severe yeast infections.\nIII. greater susceptibility to infection than siblings.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -12043,11 +12047,11 @@
           "id": "5911f7",
           "q": "These conditions are due to mutations in transport proteins:\nI. Menkes syndrome.\nII. cystinosis.\nIII. thalassaemia.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statement I: A copper transporter (ATP7A). Statement II: The lysosomal cystine transporter (cystinosin). Statement III: Thalassaemia is reduced synthesis of globin chains. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -12058,11 +12062,11 @@
           "id": "931e7d",
           "q": "In osteogenesis imperfecta:\nI. the gene COL1A1 is implicated.\nII. triple helix formation is slow.\nIII. cross-linking of the protein fibres is compact.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 1,
           "e": "Statement III: Collagen fibres are abnormal and poorly cross-linked. Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -12073,11 +12077,11 @@
           "id": "4b7d06",
           "q": "Inborn errors of metabolism caused by mutation in hormonal receptor genes:\nI. dwarfism.\nII. vitamin D-dependent rickets.\nIII. testicular feminisation.",
           "o": [
-            "A. I, II and III",
-            "B. I and II only",
-            "C. II and III only",
-            "D. I only",
-            "E. III only"
+            "I, II and III",
+            "I and II only",
+            "II and III only",
+            "I only",
+            "III only"
           ],
           "a": 0,
           "e": "Note on this question: The A–E answer-code options reproduce the choices printed in the source paper.",
@@ -13362,7 +13366,7 @@
             "Protein phosphatase"
           ],
           "a": 3,
-          "e": "",
+          "e": "Protein kinase A activates inhibitor-1. Active inhibitor-1 then switches off the phosphatase, so HMG-CoA reductase stays phosphorylated and inactive. Note on this question: inhibitor-1 binds the phosphatase and blocks it; it does not phosphorylate it. The phosphatase is still the enzyme meant.",
           "t": "",
           "tp": "cholesterol-and-bile-biosynthesis"
         },
@@ -14393,7 +14397,7 @@
         },
         {
           "id": "74acda",
-          "q": "Histamine is produced from histidine by histidine decarboxylase with the help of: A. NAD B. FMN C. HS-CoA D. B6-PO₄",
+          "q": "Histamine is produced from histidine by histidine decarboxylase with the help of:",
           "o": [
             "NAD",
             "FMN",
@@ -14407,7 +14411,7 @@
         },
         {
           "id": "d0fd17",
-          "q": "Which amino acid is NOT found in proteins? A. β-alanine B. Proline C. Tryptophan D. Tyrosine",
+          "q": "Which amino acid is NOT found in proteins?",
           "o": [
             "β-alanine",
             "Proline",
@@ -14421,7 +14425,7 @@
         },
         {
           "id": "08fad5",
-          "q": "Which amino acid does NOT occur in proteins? A. β-Alanine B. Proline C. Tyrosine D. Arginine",
+          "q": "Which amino acid does NOT occur in proteins?",
           "o": [
             "β-Alanine",
             "Proline",
@@ -14435,7 +14439,7 @@
         },
         {
           "id": "db0d20",
-          "q": "Hypopigmentation of skin and sclera results in: A. Vitiligo B. Melanosis C. Albinism D. Addison’s disease",
+          "q": "Hypopigmentation of skin and sclera results in:",
           "o": [
             "Vitiligo",
             "Melanosis",
@@ -14449,7 +14453,7 @@
         },
         {
           "id": "921673",
-          "q": "Which amino acid disrupts α-helix formation? A. Proline B. Serine C. Glycine D. Alanine",
+          "q": "Which amino acid disrupts α-helix formation?",
           "o": [
             "Proline",
             "Serine",
@@ -14463,7 +14467,7 @@
         },
         {
           "id": "a6de12",
-          "q": "Which of the following is a clinical presentation of hypercholesterolemia? A. Cardiac events B. Plasma cholesterol < 3.14 mmol/L C. Xanthane in upper arm D. Pale stool E. Impotency",
+          "q": "Which of the following is a clinical presentation of hypercholesterolemia?",
           "o": [
             "Cardiac events",
             "Plasma cholesterol < 3.14 mmol/L",
@@ -14478,7 +14482,7 @@
         },
         {
           "id": "646298",
-          "q": "Which amino acid does NOT form an α-helix? A. Valine B. Proline C. Tyrosine D. Tryptophan",
+          "q": "Which amino acid does NOT form an α-helix?",
           "o": [
             "Valine",
             "Proline",
@@ -14492,7 +14496,7 @@
         },
         {
           "id": "e45f25",
-          "q": "Neonatal convulsions due to lack of GABA from glutamate is due to deficiency of: A. Glutamate dehydrogenase B. Pyridoxine C. Folate D. Thiamine",
+          "q": "Neonatal convulsions due to lack of GABA from glutamate is due to deficiency of:",
           "o": [
             "Glutamate dehydrogenase",
             "Pyridoxine",
@@ -14506,7 +14510,7 @@
         },
         {
           "id": "28cca5",
-          "q": "Richner–Hanhart syndrome is due to defect in: A. Tyrosinase B. Phenylalanine hydroxylase C. Hepatic tyrosine aminotransferase",
+          "q": "Richner–Hanhart syndrome is due to defect in:",
           "o": [
             "Tyrosinase",
             "Phenylalanine hydroxylase",
@@ -14519,7 +14523,7 @@
         },
         {
           "id": "239882",
-          "q": "Histamine is produced from histidine by: A. Decarboxylation B. Methylation C. Phosphorylation D. Isomerization",
+          "q": "Histamine is produced from histidine by:",
           "o": [
             "Decarboxylation",
             "Methylation",
@@ -14533,7 +14537,7 @@
         },
         {
           "id": "2f948a",
-          "q": "Which amino acid cannot form an α-helix? A. Proline B. Valine C. Tryptophan D. Tyrosine",
+          "q": "Which amino acid cannot form an α-helix?",
           "o": [
             "Proline",
             "Valine",
@@ -14547,7 +14551,7 @@
         },
         {
           "id": "5c3cbd",
-          "q": "Which clinical presentation is contrary to hypercholesterolemia? A. Xanthoma B. Recurrent heart attacks C. Impotency D. Cholesterol < 3.5 mmol/L",
+          "q": "Which clinical presentation is contrary to hypercholesterolemia?",
           "o": [
             "Xanthoma",
             "Recurrent heart attacks",
@@ -14561,7 +14565,7 @@
         },
         {
           "id": "43259d",
-          "q": "Endothelial dysfunction is associated with: A. Hyperuricemia B. Hypercholesterolemia C. Hypoglycemia D. Hyperkalemia",
+          "q": "Endothelial dysfunction is associated with:",
           "o": [
             "Hyperuricemia",
             "Hypercholesterolemia",
@@ -14575,7 +14579,7 @@
         },
         {
           "id": "535b7e",
-          "q": "Which result indicates LOW plasma cholesterol? A. < 3.5 mmol/L B. 5.2 mmol/L C. 6.8 mmol/L D. 7.0 mmol/L",
+          "q": "Which result indicates LOW plasma cholesterol?",
           "o": [
             "< 3.5 mmol/L",
             "5.2 mmol/L",
@@ -14589,7 +14593,7 @@
         },
         {
           "id": "3e561b",
-          "q": "Chronic effect of hypocholesterolemia includes: A. Atherosclerosis B. Hormone deficiency C. Xanthomas D. Gallstones",
+          "q": "Chronic effect of hypocholesterolemia includes:",
           "o": [
             "Atherosclerosis",
             "Hormone deficiency",
@@ -14603,7 +14607,7 @@
         },
         {
           "id": "5c8efb",
-          "q": "Cysteine is non-essential because: A. It is not needed B. It can be synthesized from methionine C. It is ketogenic D. It is aromatic",
+          "q": "Cysteine is non-essential because:",
           "o": [
             "It is not needed",
             "It can be synthesized from methionine",
@@ -14617,7 +14621,7 @@
         },
         {
           "id": "21e33e",
-          "q": "Methionine is glucogenic because it forms: A. Acetyl-CoA B. Succinyl-CoA C. Fumarate D. Pyruvate",
+          "q": "Methionine is glucogenic because it forms:",
           "o": [
             "Acetyl-CoA",
             "Succinyl-CoA",
@@ -14631,7 +14635,7 @@
         },
         {
           "id": "3fec08",
-          "q": "The most powerful reducing agent in cells is: A. NADH B. FADH₂ C. NADPH D. FMNH₂",
+          "q": "The most powerful reducing agent in cells is:",
           "o": [
             "NADH",
             "FADH₂",
@@ -14645,7 +14649,7 @@
         },
         {
           "id": "12e30c",
-          "q": "Enzyme that transfers malonyl group from CoA to ACP: A. Acetyl-CoA carboxylase B. Malonyl-CoA:ACP transferase C. Fatty acid synthase D. Thiolase",
+          "q": "Enzyme that transfers malonyl group from CoA to ACP:",
           "o": [
             "Acetyl-CoA carboxylase",
             "Malonyl-CoA:ACP transferase",
@@ -14659,7 +14663,7 @@
         },
         {
           "id": "9f3fbc",
-          "q": "Serotonin is derived from: A. Tyrosine B. Phenylalanine C. Tryptophan D. Histidine",
+          "q": "Serotonin is derived from:",
           "o": [
             "Tyrosine",
             "Phenylalanine",
@@ -14673,7 +14677,7 @@
         },
         {
           "id": "af7cf8",
-          "q": "Which amino acid is aromatic? A. Alanine B. Tyrosine C. Lysine D. Proline",
+          "q": "Which amino acid is aromatic?",
           "o": [
             "Alanine",
             "Tyrosine",
@@ -14687,7 +14691,7 @@
         },
         {
           "id": "972bdf",
-          "q": "Which amino acid is imino? A. Glycine B. Proline C. Serine D. Threonine",
+          "q": "Which amino acid is imino?",
           "o": [
             "Glycine",
             "Proline",
@@ -14701,7 +14705,7 @@
         },
         {
           "id": "86cbb7",
-          "q": "A deficiency of tyrosinase leads to: A. PKU B. Albinism C. Alkaptonuria D. Maple syrup urine disease",
+          "q": "A deficiency of tyrosinase leads to:",
           "o": [
             "PKU",
             "Albinism",
@@ -14715,7 +14719,7 @@
         },
         {
           "id": "126cbc",
-          "q": "GABA is synthesized from glutamate via: A. Transamination B. Decarboxylation C. Hydroxylation D. Oxidation",
+          "q": "GABA is synthesized from glutamate via:",
           "o": [
             "Transamination",
             "Decarboxylation",
@@ -14729,7 +14733,7 @@
         },
         {
           "id": "039b21",
-          "q": "Which amino acid is sulfur-containing? A. Valine B. Cysteine C. Lysine D. Histidine",
+          "q": "Which amino acid is sulfur-containing?",
           "o": [
             "Valine",
             "Cysteine",
@@ -14743,7 +14747,7 @@
         },
         {
           "id": "603533",
-          "q": "A cholesterol level of 7.0 mmol/L indicates: A. Low B. Normal C. High D. Very low",
+          "q": "A cholesterol level of 7.0 mmol/L indicates:",
           "o": [
             "Low",
             "Normal",
@@ -14757,7 +14761,7 @@
         },
         {
           "id": "1dd60a",
-          "q": "Xanthomas are due to deposition of: A. Triglycerides B. Cholesterol esters C. Phospholipids D. Glycolipids",
+          "q": "Xanthomas are due to deposition of:",
           "o": [
             "Triglycerides",
             "Cholesterol esters",
@@ -14771,7 +14775,7 @@
         },
         {
           "id": "20cb24",
-          "q": "A pale stool suggests: A. Hypercholesterolemia B. Obstructive jaundice C. PKU D. Albinism",
+          "q": "A pale stool suggests:",
           "o": [
             "Hypercholesterolemia",
             "Obstructive jaundice",
@@ -14787,11 +14791,11 @@
           "id": "b5c60a",
           "q": "Assertion: Cysteine is a non-essential amino acid. Reason: Cysteine is involved in protein and metabolite production.",
           "o": [
-            "A. Both Assertion and Reason are true, and Reason correctly explains Assertion.",
-            "B. Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
-            "C. Assertion is true, but Reason is false.",
-            "D. Assertion is false, but Reason is true.",
-            "E. Both Assertion and Reason are false."
+            "Both Assertion and Reason are true, and Reason correctly explains Assertion.",
+            "Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
+            "Assertion is true, but Reason is false.",
+            "Assertion is false, but Reason is true.",
+            "Both Assertion and Reason are false."
           ],
           "a": 1,
           "e": "Both statements are true, but cysteine’s metabolic roles do not explain why it is non-essential; it can be synthesised from methionine and serine.",
@@ -14802,11 +14806,11 @@
           "id": "e3ad8f",
           "q": "Assertion: Methionine is glucogenic. Reason: It provides intermediates for glucose synthesis.",
           "o": [
-            "A. Both Assertion and Reason are true, and Reason correctly explains Assertion.",
-            "B. Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
-            "C. Assertion is true, but Reason is false.",
-            "D. Assertion is false, but Reason is true.",
-            "E. Both Assertion and Reason are false."
+            "Both Assertion and Reason are true, and Reason correctly explains Assertion.",
+            "Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
+            "Assertion is true, but Reason is false.",
+            "Assertion is false, but Reason is true.",
+            "Both Assertion and Reason are false."
           ],
           "a": 0,
           "e": "Both statements are true: methionine catabolism yields succinyl-CoA, a glucogenic intermediate.",
@@ -14817,11 +14821,11 @@
           "id": "27d113",
           "q": "Assertion: Serotonin is a derivative of tryptophan. Reason: Tryptophan is a precursor of dopamine.",
           "o": [
-            "A. Both Assertion and Reason are true, and Reason correctly explains Assertion.",
-            "B. Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
-            "C. Assertion is true, but Reason is false.",
-            "D. Assertion is false, but Reason is true.",
-            "E. Both Assertion and Reason are false."
+            "Both Assertion and Reason are true, and Reason correctly explains Assertion.",
+            "Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
+            "Assertion is true, but Reason is false.",
+            "Assertion is false, but Reason is true.",
+            "Both Assertion and Reason are false."
           ],
           "a": 2,
           "e": "Serotonin comes from tryptophan, while dopamine is derived from tyrosine.",
@@ -14832,11 +14836,11 @@
           "id": "bb31c8",
           "q": "Assertion: Proline disrupts α-helix formation. Reason: Proline introduces a rigid kink in the polypeptide chain.",
           "o": [
-            "A. Both Assertion and Reason are true, and Reason correctly explains Assertion.",
-            "B. Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
-            "C. Assertion is true, but Reason is false.",
-            "D. Assertion is false, but Reason is true.",
-            "E. Both Assertion and Reason are false."
+            "Both Assertion and Reason are true, and Reason correctly explains Assertion.",
+            "Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
+            "Assertion is true, but Reason is false.",
+            "Assertion is false, but Reason is true.",
+            "Both Assertion and Reason are false."
           ],
           "a": 0,
           "e": "Both statements are true; proline’s rigid cyclic structure introduces a kink in a helix.",
@@ -14847,11 +14851,11 @@
           "id": "8c430f",
           "q": "Assertion: Hypercholesterolemia increases risk of endothelial dysfunction. Reason: Excess LDL promotes oxidative injury to endothelium.",
           "o": [
-            "A. Both Assertion and Reason are true, and Reason correctly explains Assertion.",
-            "B. Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
-            "C. Assertion is true, but Reason is false.",
-            "D. Assertion is false, but Reason is true.",
-            "E. Both Assertion and Reason are false."
+            "Both Assertion and Reason are true, and Reason correctly explains Assertion.",
+            "Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
+            "Assertion is true, but Reason is false.",
+            "Assertion is false, but Reason is true.",
+            "Both Assertion and Reason are false."
           ],
           "a": 0,
           "e": "Both statements are true; oxidised LDL contributes to endothelial injury.",
@@ -14862,11 +14866,11 @@
           "id": "7175c5",
           "q": "Assertion: Histamine causes redness and edema. Reason: It increases vascular permeability.",
           "o": [
-            "A. Both Assertion and Reason are true, and Reason correctly explains Assertion.",
-            "B. Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
-            "C. Assertion is true, but Reason is false.",
-            "D. Assertion is false, but Reason is true.",
-            "E. Both Assertion and Reason are false."
+            "Both Assertion and Reason are true, and Reason correctly explains Assertion.",
+            "Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
+            "Assertion is true, but Reason is false.",
+            "Assertion is false, but Reason is true.",
+            "Both Assertion and Reason are false."
           ],
           "a": 1,
           "e": "Both statements are true, but increased permeability explains the edema, not the redness (which is chiefly from vasodilation). The reason is therefore not the full explanation.",
@@ -14877,11 +14881,11 @@
           "id": "342e0f",
           "q": "Assertion: β-alanine is not found in proteins. Reason: It is a component of coenzyme A.",
           "o": [
-            "A. Both Assertion and Reason are true, and Reason correctly explains Assertion.",
-            "B. Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
-            "C. Assertion is true, but Reason is false.",
-            "D. Assertion is false, but Reason is true.",
-            "E. Both Assertion and Reason are false."
+            "Both Assertion and Reason are true, and Reason correctly explains Assertion.",
+            "Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
+            "Assertion is true, but Reason is false.",
+            "Assertion is false, but Reason is true.",
+            "Both Assertion and Reason are false."
           ],
           "a": 1,
           "e": "Both are true, but being a component of coenzyme A does not explain why β-alanine is not proteinogenic.",
@@ -14892,11 +14896,11 @@
           "id": "7777fa",
           "q": "Assertion: Pyridoxine deficiency causes seizures. Reason: PLP is required for GABA synthesis.",
           "o": [
-            "A. Both Assertion and Reason are true, and Reason correctly explains Assertion.",
-            "B. Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
-            "C. Assertion is true, but Reason is false.",
-            "D. Assertion is false, but Reason is true.",
-            "E. Both Assertion and Reason are false."
+            "Both Assertion and Reason are true, and Reason correctly explains Assertion.",
+            "Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
+            "Assertion is true, but Reason is false.",
+            "Assertion is false, but Reason is true.",
+            "Both Assertion and Reason are false."
           ],
           "a": 0,
           "e": "Both statements are true: pyridoxal phosphate is needed for glutamate decarboxylase and GABA synthesis.",
@@ -14907,11 +14911,11 @@
           "id": "52b4cb",
           "q": "Assertion: Tyrosinase deficiency causes albinism. Reason: Tyrosinase is needed for melanin synthesis.",
           "o": [
-            "A. Both Assertion and Reason are true, and Reason correctly explains Assertion.",
-            "B. Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
-            "C. Assertion is true, but Reason is false.",
-            "D. Assertion is false, but Reason is true.",
-            "E. Both Assertion and Reason are false."
+            "Both Assertion and Reason are true, and Reason correctly explains Assertion.",
+            "Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
+            "Assertion is true, but Reason is false.",
+            "Assertion is false, but Reason is true.",
+            "Both Assertion and Reason are false."
           ],
           "a": 0,
           "e": "Both statements are true: tyrosinase catalyses melanin synthesis, so deficiency can cause albinism.",
@@ -14922,11 +14926,11 @@
           "id": "6c75b4",
           "q": "Assertion: NADPH is the strongest reducing agent in cells. Reason: It donates electrons in reductive biosynthesis.",
           "o": [
-            "A. Both Assertion and Reason are true, and Reason correctly explains Assertion.",
-            "B. Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
-            "C. Assertion is true, but Reason is false.",
-            "D. Assertion is false, but Reason is true.",
-            "E. Both Assertion and Reason are false."
+            "Both Assertion and Reason are true, and Reason correctly explains Assertion.",
+            "Both Assertion and Reason are true, but Reason does not correctly explain Assertion.",
+            "Assertion is true, but Reason is false.",
+            "Assertion is false, but Reason is true.",
+            "Both Assertion and Reason are false."
           ],
           "a": 0,
           "e": "Both statements are true; NADPH donates reducing equivalents for biosynthesis.",
@@ -15076,7 +15080,7 @@
       "questions": [
         {
           "id": "05ec2d",
-          "q": "Determine the enzyme that is competitively inhibited by statin drugs A. HMG-CoA Reductase B. AMP activated kinase C. AMPK kinase D. HMG-CoA Reductase phosphatase E. PKA",
+          "q": "Determine the enzyme that is competitively inhibited by statin drugs",
           "o": [
             "HMG-CoA Reductase",
             "AMP activated kinase",
@@ -15085,13 +15089,13 @@
             "PKA"
           ],
           "a": 0,
-          "e": "Statins are structural look-alikes of hydroxymethylglutaryl coenzyme A (the",
+          "e": "Statins look like hydroxymethylglutaryl coenzyme A (HMG-CoA), the substrate of HMG-CoA reductase, so they compete with it for the active site. This is the rate-limiting step of cholesterol synthesis.",
           "t": "Biochemistry HB2 mid-semester · Q1",
           "tp": "cholesterol-and-bile-biosynthesis"
         },
         {
           "id": "307385",
-          "q": "Which of these enzymes deactivate HMG-CoA Reductase A. HMG-CoA Reductase B. AMP activated kinase C. AMPK kinase D. HMG-CoA Reductase phosphatase E. PKA",
+          "q": "Which of these enzymes deactivate HMG-CoA Reductase",
           "o": [
             "HMG-CoA Reductase",
             "AMP activated kinase",
@@ -15100,13 +15104,13 @@
             "PKA"
           ],
           "a": 1,
-          "e": "Hydroxymethylglutaryl coenzyme A reductase is active when dephosphorylated",
+          "e": "HMG-CoA reductase is active when dephosphorylated. AMP-activated kinase adds a phosphate to it and switches it off, so the cell stops making cholesterol when its energy is low.",
           "t": "Biochemistry HB2 mid-semester · Q2",
           "tp": "cholesterol-and-bile-biosynthesis"
         },
         {
           "id": "4407ac",
-          "q": "Which enzyme activates AMP activated kinase A. HMG-CoA Reductase B. AMP activated kinase C. AMPK kinase D. HMG-CoA Reductase phosphatase E. PKA",
+          "q": "Which enzyme activates AMP activated kinase",
           "o": [
             "HMG-CoA Reductase",
             "AMP activated kinase",
@@ -15115,13 +15119,13 @@
             "PKA"
           ],
           "a": 2,
-          "e": "Adenosine monophosphate-activated protein kinase must itself be",
+          "e": "AMP-activated protein kinase must itself be phosphorylated before it works; the enzyme that does this is AMPK kinase.",
           "t": "Biochemistry HB2 mid-semester · Q3",
           "tp": "cholesterol-and-bile-biosynthesis"
         },
         {
           "id": "3aa226",
-          "q": "If PPI-1a deactivated HMG-CoA Reductase, by what enzyme is PPI-1 activated A. HMG-CoA Reductase B. AMP activated kinase C. AMPK kinase D. HMG-CoA Reductase phosphatase E. PKA",
+          "q": "If PPI-1a deactivated HMG-CoA Reductase, by what enzyme is PPI-1 activated",
           "o": [
             "HMG-CoA Reductase",
             "AMP activated kinase",
@@ -15130,13 +15134,13 @@
             "PKA"
           ],
           "a": 4,
-          "e": "Phosphoprotein phosphatase inhibitor-1 becomes active only after it is",
+          "e": "Phosphoprotein phosphatase inhibitor-1 becomes active only after it is phosphorylated by protein kinase A, which cAMP has switched on. It then blocks the phosphatase.",
           "t": "Biochemistry HB2 mid-semester · Q4",
           "tp": "cholesterol-and-bile-biosynthesis"
         },
         {
           "id": "7acea9",
-          "q": "cAMP indirectly deactivates HMG-CoA Reductase, through which protein is this effect mediated A. HMG-CoA Reductase B. AMP activated kinase C. AMPK kinase D. HMG-CoA Reductase phosphatase E. PKA",
+          "q": "cAMP indirectly deactivates HMG-CoA Reductase, through which protein is this effect mediated",
           "o": [
             "HMG-CoA Reductase",
             "AMP activated kinase",
@@ -15145,13 +15149,13 @@
             "PKA"
           ],
           "a": 3,
-          "e": "Chain of events: glucagon → cyclic adenosine monophosphate ↑ → protein Note on this question: “indirectly” makes the phosphatase the best answer; cAMP first activates protein kinase A in the pathway.",
+          "e": "Glucagon raises cAMP, cAMP activates protein kinase A, protein kinase A activates phosphatase inhibitor-1, and inhibitor-1 blocks the phosphatase. HMG-CoA reductase then stays phosphorylated, which is its inactive form. Note on this question: “indirectly” makes the phosphatase the best answer; the first protein cAMP activates is protein kinase A.",
           "t": "Biochemistry HB2 mid-semester · Q5",
           "tp": "cholesterol-and-bile-biosynthesis"
         },
         {
           "id": "3dfd08",
-          "q": "Determine which of these clinical presentations may indicate hypercholesterolaemia A. Plasma cholesterol level higher than 7.0mmol/l B. Low bile salts and acids C. Unable to absorb dietary fat D. HMG-CoA Reductase is deficient E. Patient may not suffer from heart attack",
+          "q": "Determine which of these clinical presentations may indicate hypercholesterolaemia",
           "o": [
             "Plasma cholesterol level higher than 7.0mmol/l",
             "Low bile salts and acids",
@@ -15160,13 +15164,13 @@
             "Patient may not suffer from heart attack"
           ],
           "a": 0,
-          "e": "Desirable total plasma cholesterol is below about 5.2 millimoles per litre; values",
+          "e": "Desirable total plasma cholesterol is below about 5.2 mmol/L; values above about 6.2 mmol/L are high, so more than 7.0 mmol/L is hypercholesterolaemia. The other options go with low cholesterol or poor fat digestion.",
           "t": "Biochemistry HB2 mid-semester · Q6",
           "tp": "cholesterol-and-bile-biosynthesis"
         },
         {
           "id": "02156e",
-          "q": "Low emulsification may lead to one of these clinical presentations A. Plasma cholesterol level higher than 7.0mmol/l B. Low bile salts and acids C. Unable to absorb dietary fat D. HMG-CoA Reductase is deficient E. Patient may not suffer from heart attack",
+          "q": "Low emulsification may lead to one of these clinical presentations",
           "o": [
             "Plasma cholesterol level higher than 7.0mmol/l",
             "Low bile salts and acids",
@@ -15175,13 +15179,13 @@
             "Patient may not suffer from heart attack"
           ],
           "a": 2,
-          "e": "Bile salts emulsify fat into tiny droplets and form micelles so pancreatic lipase",
+          "e": "Bile salts emulsify fat into tiny droplets and form micelles, so that pancreatic lipase can reach it and its products can be absorbed. With poor emulsification dietary fat stays in the gut (steatorrhoea).",
           "t": "Biochemistry HB2 mid-semester · Q8",
           "tp": "cholesterol-and-bile-biosynthesis"
         },
         {
           "id": "a374f1",
-          "q": "Besides congenital enzyme deficiency which of these conditions could result in hypocholesterolaemia A. Plasma cholesterol level higher than 7.0mmol/l B. Low bile salts and acids C. Unable to absorb dietary fat D. HMG-CoA Reductase is deficient E. Patient may not suffer from heart attack",
+          "q": "Besides congenital enzyme deficiency which of these conditions could result in hypocholesterolaemia",
           "o": [
             "Plasma cholesterol level higher than 7.0mmol/l",
             "Low bile salts and acids",
@@ -15190,13 +15194,13 @@
             "Patient may not suffer from heart attack"
           ],
           "a": 2,
-          "e": "The congenital enzyme deficiency is D (no hydroxymethylglutaryl coenzyme A",
+          "e": "The congenital enzyme deficiency is D (no HMG-CoA reductase, so little cholesterol is made). The other way to have too little is not to absorb it: when dietary fat cannot be absorbed, cholesterol is lost with it.",
           "t": "Biochemistry HB2 mid-semester · Q10",
           "tp": "cholesterol-and-bile-biosynthesis"
         },
         {
           "id": "de8d9d",
-          "q": "11. Fatty acids are covalently linked to acyl carrier proteins during synthesis I. ACP1 II. ACP2 III. Acetyl-CoA: ACP transacylase IV. Malonyl-CoA: ACP transacylase V. Keto Acyl: ACP Synthase\nSelect the code matching the correct statements.",
+          "q": "Fatty acids are covalently linked to acyl carrier proteins during synthesis\nI. ACP1\nII. ACP2\nIII. Acetyl-CoA: ACP transacylase\nIV. Malonyl-CoA: ACP transacylase\nV. Keto Acyl: ACP Synthase\nSelect the code matching the correct statements.",
           "o": [
             "I only",
             "I and II only",
@@ -15205,13 +15209,13 @@
             "I and V"
           ],
           "a": 1,
-          "e": "Fatty acid synthase is a dimer; each monomer has its own acyl carrier protein",
+          "e": "Fatty acid synthase is a dimer, and each half has its own acyl carrier protein (ACP1 and ACP2). The growing chain is held on them by a thioester bond. The transacylases and the synthase act on the chain; they are not carriers.",
           "t": "Biochemistry HB2 mid-semester · Q11",
           "tp": "fatty-acid-biosynthesis"
         },
         {
           "id": "9a7046",
-          "q": "13. ……… transfers Acetyl group from CoA to cysteinyl-S on ACP I. ACP1 II. ACP2 III. Acetyl-CoA: ACP transacylase IV. Malonyl-CoA: ACP transacylase V. Keto Acyl: ACP Synthase\nSelect the code matching the correct statements.",
+          "q": "……… transfers Acetyl group from CoA to cysteinyl-S on ACP\nI. ACP1\nII. ACP2\nIII. Acetyl-CoA: ACP transacylase\nIV. Malonyl-CoA: ACP transacylase\nV. Keto Acyl: ACP Synthase\nSelect the code matching the correct statements.",
           "o": [
             "I only",
             "I and II only",
@@ -15220,13 +15224,13 @@
             "I and V"
           ],
           "a": 2,
-          "e": "Acetyl transacylase moves the acetyl group from coenzyme A, via the carrier,",
+          "e": "Acetyl transacylase moves the acetyl group from coenzyme A, by way of the carrier protein, to the cysteine –SH of the synthase. Note on this question: the printed codes have no “III only”, so the one that holds III (acetyl-CoA:ACP transacylase) is the best answer.",
           "t": "Biochemistry HB2 mid-semester · Q13",
           "tp": "fatty-acid-biosynthesis"
         },
         {
           "id": "6484c0",
-          "q": "14. ……… transfers Malonyl group from CoA to pantetheinyl-S on ACP I. ACP1 II. ACP2 III. Acetyl-CoA: ACP transacylase IV. Malonyl-CoA: ACP transacylase V. Keto Acyl: ACP Synthase\nSelect the code matching the correct statements.",
+          "q": "……… transfers Malonyl group from CoA to pantetheinyl-S on ACP\nI. ACP1\nII. ACP2\nIII. Acetyl-CoA: ACP transacylase\nIV. Malonyl-CoA: ACP transacylase\nV. Keto Acyl: ACP Synthase\nSelect the code matching the correct statements.",
           "o": [
             "I only",
             "I and II only",
@@ -15235,13 +15239,13 @@
             "I and V"
           ],
           "a": 3,
-          "e": "Malonyl transacylase loads malonyl onto the pantetheine thiol of the acyl carrier",
+          "e": "Malonyl transacylase loads the malonyl group onto the pantetheine –SH of the acyl carrier protein. Note on this question: the printed codes have no “IV only”, so the one that holds IV (malonyl-CoA:ACP transacylase) is the best answer.",
           "t": "Biochemistry HB2 mid-semester · Q14",
           "tp": "fatty-acid-biosynthesis"
         },
         {
           "id": "20c169",
-          "q": "15. In this reaction CO2 departs from malonylCoA reducing ACP I. ACP1 II. ACP2 III. Acetyl-CoA: ACP transacylase IV. Malonyl-CoA: ACP transacylase V. Keto Acyl: ACP Synthase\nSelect the code matching the correct statements.",
+          "q": "In this reaction CO2 departs from malonylCoA reducing ACP\nI. ACP1\nII. ACP2\nIII. Acetyl-CoA: ACP transacylase\nIV. Malonyl-CoA: ACP transacylase\nV. Keto Acyl: ACP Synthase\nSelect the code matching the correct statements.",
           "o": [
             "I only",
             "I and II only",
@@ -15250,13 +15254,13 @@
             "I and V"
           ],
           "a": 4,
-          "e": "In the condensation step, ketoacyl synthase joins the acetyl group to the",
+          "e": "In the condensation step, ketoacyl synthase joins the acetyl group to the malonyl group on the carrier protein. The malonyl group gives off CO₂, and losing it drives the reaction. Note on this question: the best code is the one that holds V (ketoacyl-ACP synthase) with its carrier protein.",
           "t": "Biochemistry HB2 mid-semester · Q15",
           "tp": "fatty-acid-biosynthesis"
         },
         {
           "id": "10c9a0",
-          "q": "16. Reduction of the keto group to alcohol requires I. NADPH II. β-keto-Acyl: ACP reductase III. Enoyl-ACP reductase IV. ACP1 &ACP2; V. ACP-acyl transferase\nSelect the code matching the correct statements.",
+          "q": "Reduction of the keto group to alcohol requires\nI. NADPH\nII. β-keto-Acyl: ACP reductase\nIII. Enoyl-ACP reductase\nIV. ACP1 &ACP2\nV. ACP-acyl transferase\nSelect the code matching the correct statements.",
           "o": [
             "I only",
             "I and II only",
@@ -15265,13 +15269,13 @@
             "IV and V"
           ],
           "a": 1,
-          "e": "Step 2 of the cycle: β-ketoacyl reductase reduces the C=O to a hydroxyl",
+          "e": "After condensation, β-ketoacyl reductase reduces the C=O to a hydroxyl group, using NADPH as the donor. So the step needs both I and II.",
           "t": "Biochemistry HB2 mid-semester · Q16",
           "tp": "fatty-acid-biosynthesis"
         },
         {
           "id": "188dd2",
-          "q": "17. The enoyl group is reduced to give a saturated group catalysed by I. NADPH II. β-keto-Acyl: ACP reductase III. Enoyl-ACP reductase IV. ACP1 &ACP2; V. ACP-acyl transferase\nSelect the code matching the correct statements.",
+          "q": "The enoyl group is reduced to give a saturated group catalysed by\nI. NADPH\nII. β-keto-Acyl: ACP reductase\nIII. Enoyl-ACP reductase\nIV. ACP1 &ACP2\nV. ACP-acyl transferase\nSelect the code matching the correct statements.",
           "o": [
             "I only",
             "I and II only",
@@ -15280,13 +15284,13 @@
             "IV and V"
           ],
           "a": 2,
-          "e": "Step 4: enoyl reductase reduces the C=C double bond, giving a saturated acyl",
+          "e": "Enoyl reductase reduces the C=C double bond and gives a saturated acyl group; the hydrogen comes from NADPH. So the step needs I and III.",
           "t": "Biochemistry HB2 mid-semester · Q17",
           "tp": "fatty-acid-biosynthesis"
         },
         {
           "id": "2decfe",
-          "q": "18. The transfer of acyl group between the ACPs involve I. NADPH II. β-keto-Acyl: ACP reductase III. Enoyl-ACP reductase IV. ACP1 &ACP2; V. ACP-acyl transferase\nSelect the code matching the correct statements.",
+          "q": "The transfer of acyl group between the ACPs involve\nI. NADPH\nII. β-keto-Acyl: ACP reductase\nIII. Enoyl-ACP reductase\nIV. ACP1 &ACP2\nV. ACP-acyl transferase\nSelect the code matching the correct statements.",
           "o": [
             "I only",
             "I and II only",
@@ -15295,13 +15299,13 @@
             "IV and V"
           ],
           "a": 4,
-          "e": "After each cycle the saturated acyl chain is passed from the pantetheine arm of",
+          "e": "After each cycle the saturated acyl chain is passed from the pantetheine arm of one carrier protein to the synthase of the other half, so that a new malonyl group can be loaded. The transfer needs the carrier proteins and a transferase.",
           "t": "Biochemistry HB2 mid-semester · Q18",
           "tp": "fatty-acid-biosynthesis"
         },
         {
           "id": "f6727e",
-          "q": "19. Most potent reducing agent in fatty acid synthesis I. NADPH II. β-keto-Acyl: ACP reductase III. Enoyl-ACP reductase IV. ACP1 &ACP2; V. ACP-acyl transferase\nSelect the code matching the correct statements.",
+          "q": "Most potent reducing agent in fatty acid synthesis\nI. NADPH\nII. β-keto-Acyl: ACP reductase\nIII. Enoyl-ACP reductase\nIV. ACP1 &ACP2\nV. ACP-acyl transferase\nSelect the code matching the correct statements.",
           "o": [
             "I only",
             "I and II only",
@@ -15310,13 +15314,13 @@
             "IV and V"
           ],
           "a": 0,
-          "e": "Reduced nicotinamide adenine dinucleotide phosphate supplies all the reducing",
+          "e": "NADPH supplies all the reducing power of fatty acid synthesis: two for every two carbons added.",
           "t": "Biochemistry HB2 mid-semester · Q19",
           "tp": "fatty-acid-biosynthesis"
         },
         {
           "id": "98ab82",
-          "q": "20. Constitute substrate carries arm of the synthase complex I. NADPH II. β-keto-Acyl: ACP reductase III. Enoyl-ACP reductase IV. ACP1 &ACP2; V. ACP-acyl transferase\nSelect the code matching the correct statements.",
+          "q": "Constitute substrate carries arm of the synthase complex\nI. NADPH\nII. β-keto-Acyl: ACP reductase\nIII. Enoyl-ACP reductase\nIV. ACP1 &ACP2\nV. ACP-acyl transferase\nSelect the code matching the correct statements.",
           "o": [
             "I only",
             "I and II only",
@@ -15325,13 +15329,13 @@
             "IV and V"
           ],
           "a": 3,
-          "e": "The 'swinging arm' is the 4'-phosphopantetheine group of the acyl carrier",
+          "e": "The “swinging arm” is the 4′-phosphopantetheine group of the acyl carrier protein. It carries the growing chain from one active site to the next.",
           "t": "Biochemistry HB2 mid-semester · Q20",
           "tp": "fatty-acid-biosynthesis"
         },
         {
           "id": "a4e1f6",
-          "q": "21. In the light of Reactive Oxidative Species (ROS) I. Reactive Oxidative Species are generated as a consequent to the body's own natural processes II. Diseases processes can generate reactive radicals in presence of hydrogen peroxide III. Reactive Oxidative Species can be generated consequent to tissue damage\nSelect the code matching the correct statements.",
+          "q": "In the light of Reactive Oxidative Species (ROS)\nI. Reactive Oxidative Species are generated as a consequent to the body's own natural processes\nII. Diseases processes can generate reactive radicals in presence of hydrogen peroxide\nIII. Reactive Oxidative Species can be generated consequent to tissue damage\nSelect the code matching the correct statements.",
           "o": [
             "I, II and III",
             "I and II only",
@@ -15340,13 +15344,13 @@
             "None"
           ],
           "a": 0,
-          "e": "(i) True: normal processes such as the mitochondrial electron transport chain,",
+          "e": "All three are true. Normal processes such as the mitochondrial electron transport chain leak superoxide; in disease, superoxide and hydrogen peroxide with iron give hydroxyl radicals; and damaged tissue makes more of them (inflammation, reperfusion, iron set free).",
           "t": "Biochemistry HB2 mid-semester · Q21",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "eec099",
-          "q": "22. Consider Reactive Oxidative Species in-vivo I. They may be involved in the process of aging II. Anti-oxidants can slow down in-vivo reactive oxidative reactions III. Multiple Sclerosis, Atherosclerosis, HIV-infections can all be caused by ROS\nSelect the code matching the correct statements.",
+          "q": "Consider Reactive Oxidative Species in-vivo\nI. They may be involved in the process of aging\nII. Anti-oxidants can slow down in-vivo reactive oxidative reactions\nIII. Multiple Sclerosis, Atherosclerosis, HIV-infections can all be caused by ROS\nSelect the code matching the correct statements.",
           "o": [
             "I, II and III",
             "I and II only",
@@ -15361,7 +15365,7 @@
         },
         {
           "id": "d82de1",
-          "q": "25. Consider the following statements; select the correct one(s) I. Oxidative protein damage occurs during x-ray crystallography II. Oxidative protein damage consequent to a free radical attack can impair the functioning of receptors III. Oxidative protein damage consequent to a free radical attack cannot impair the activities of antibodies\nSelect the code matching the correct statements.",
+          "q": "Consider the following statements; select the correct one(s)\nI. Oxidative protein damage occurs during x-ray crystallography\nII. Oxidative protein damage consequent to a free radical attack can impair the functioning of receptors\nIII. Oxidative protein damage consequent to a free radical attack cannot impair the activities of antibodies\nSelect the code matching the correct statements.",
           "o": [
             "I, II and III",
             "I and II only",
@@ -15370,13 +15374,13 @@
             "None"
           ],
           "a": 1,
-          "e": "(i) True: X-rays are ionising radiation; they split water into hydroxyl radicals,",
+          "e": "I is true: X-rays are ionising radiation, which splits water into hydroxyl radicals. II is true: oxidised receptors bind and signal badly. III is false: antibodies are proteins too, so oxidation can spoil them as well.",
           "t": "Biochemistry HB2 mid-semester · Q25",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "f444ee",
-          "q": "26. The following are rich sources of anti-oxidants I. coffee II. almond nuts III. mushrooms\nSelect the code matching the correct statements.",
+          "q": "The following are rich sources of anti-oxidants\nI. coffee\nII. almond nuts\nIII. mushrooms\nSelect the code matching the correct statements.",
           "o": [
             "I, II and III",
             "I and II only",
@@ -15391,22 +15395,23 @@
         },
         {
           "id": "f90bc2",
-          "q": "27. The following are generally intracellular anti-oxidant defences I. Urate II. Alpha-tocopherol III. Transferrin\nSelect the code matching the correct statements.",
+          "q": "The following are generally intracellular anti-oxidant defences\nI. Urate\nII. Alpha-tocopherol\nIII. Transferrin\nSelect the code matching the correct statements.",
           "o": [
             "I, II and III",
             "I and II only",
             "II and III only",
             "I only",
-            "None"
+            "None",
+            "II only"
           ],
-          "a": 2,
-          "e": "Alpha-tocopherol (vitamin E) sits inside cell membranes and is a key",
+          "a": 5,
+          "e": "α-Tocopherol sits inside cell membranes, so it protects the cell from within. Urate is mainly an antioxidant of the plasma, and transferrin works in the plasma too, where it holds iron so that it cannot start the Fenton reaction. Note on this question: the paper marked “II and III only”, but transferrin is an extracellular (plasma) protein, so the right option was added.",
           "t": "Biochemistry HB2 mid-semester · Q27",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "3f5af1",
-          "q": "28. The following are generally extra-cellular anti-oxidant defenses I. Lactoferrin II. Ceruloplasmin III. Haptoglobin\nSelect the code matching the correct statements.",
+          "q": "The following are generally extra-cellular anti-oxidant defenses\nI. Lactoferrin\nII. Ceruloplasmin\nIII. Haptoglobin\nSelect the code matching the correct statements.",
           "o": [
             "I, II and III",
             "I and II only",
@@ -15421,7 +15426,7 @@
         },
         {
           "id": "17e17a",
-          "q": "29. The following anti-oxidants remove free radicals by directly reacting with them catalytically; I. GSH II. Vit. C III. Urate\nSelect the code matching the correct statements.",
+          "q": "The following anti-oxidants remove free radicals by directly reacting with them catalytically\nI. GSH\nII. Vit. C\nIII. Urate\nSelect the code matching the correct statements.",
           "o": [
             "I, II and III",
             "I and II only",
@@ -15430,13 +15435,13 @@
             "None"
           ],
           "a": 4,
-          "e": "'Catalytic' removal is done by enzymes, which are not used up: superoxide",
+          "e": "“Catalytic” removal is done by enzymes, which are not used up: superoxide dismutase, catalase and glutathione peroxidase. Glutathione, vitamin C and urate give up an electron themselves and must then be renewed, so none of the three is right.",
           "t": "Biochemistry HB2 mid-semester · Q29",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "5bed27",
-          "q": "30. The following anti-oxidants remove free radicals by directly reacting with them non-catalytically; I. GSH II. Vit. E III. Urate\nSelect the code matching the correct statements.",
+          "q": "The following anti-oxidants remove free radicals by directly reacting with them non-catalytically\nI. GSH\nII. Vit. E\nIII. Urate\nSelect the code matching the correct statements.",
           "o": [
             "I, II and III",
             "I and II only",
@@ -15445,115 +15450,115 @@
             "None"
           ],
           "a": 0,
-          "e": "Reduced glutathione, vitamin E and urate all donate an electron or hydrogen",
+          "e": "Reduced glutathione, vitamin E and urate all give an electron or a hydrogen atom to the radical themselves. They are used up as they do so, which is what “non-catalytically” means.",
           "t": "Biochemistry HB2 mid-semester · Q30",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "0c4a0b",
-          "q": "Consider the following in relationship to lipid peroxidation: A. Formation of peroxides in the membrane causes de-rearrangement B. Lipid peroxides are cleaved by phospholipase A2 to give rise to peroxy-nitrites C. Lipid peroxides are cleaved by phospholipase A2 to generate superoxides D. Formation of peroxides in the membrane causes an abstraction of alkyl groups from a peroxyl radicals E. Formation of alkoxyl moieties result from an abstraction of terminal alkyl group",
+          "q": "Consider the following in relationship to lipid peroxidation:",
           "o": [
             "Formation of peroxides in the membrane causes de-rearrangement",
             "Lipid peroxides are cleaved by phospholipase A2 to give rise to peroxy-nitrites",
             "Lipid peroxides are cleaved by phospholipase A2 to generate superoxides",
-            "Formation of peroxides in the membrane causes an abstraction of alkyl groups from",
+            "Formation of peroxides in the membrane causes an abstraction of alkyl groups from a peroxyl radicals",
             "Formation of alkoxyl moieties result from an abstraction of terminal alkyl group"
           ],
           "a": 0,
-          "e": "Lipid peroxides are more polar than normal fatty acid tails, so they disturb the",
+          "e": "Lipid peroxides are more polar than normal fatty acid tails, so they disturb the packing of the membrane and its lipids shift out of place. Phospholipase A₂ cuts the damaged fatty acids out; it does not make superoxide or peroxynitrite.",
           "t": "Biochemistry HB2 mid-semester · Q31",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "214744",
-          "q": "Which of the following is likely to be associated with lipid peroxidation? A. Intermittent generation of OH* can combine with O2 to give only alkoxyl radicals B. Hydroxyl radicals during lipid peroxidation can generate peroxyl moieties to give rise to alkoxyl radicals C. Free radicals reactions during lipid peroxidation can combine with nearby saturated fatty acids D. Hydroxyl radicals during lipid peroxidation can combine with O2 to give peroxyl radicals capable of abstracting H* and forming peroxides E. Alkoxyl radicals can fragment by β-scission to release superoxides",
+          "q": "Which of the following is likely to be associated with lipid peroxidation?",
           "o": [
             "Intermittent generation of OH* can combine with O2 to give only alkoxyl radicals",
-            "Hydroxyl radicals during lipid peroxidation can generate peroxyl moieties to give rise",
-            "Free radicals reactions during lipid peroxidation can combine with nearby saturated",
-            "Hydroxyl radicals during lipid peroxidation can combine with O2 to give peroxyl",
+            "Hydroxyl radicals during lipid peroxidation can generate peroxyl moieties to give rise to alkoxyl radicals",
+            "Free radicals reactions during lipid peroxidation can combine with nearby saturated fatty acids",
+            "Hydroxyl radicals during lipid peroxidation can combine with O2 to give peroxyl radicals capable of abstracting H* and forming peroxides",
             "Alkoxyl radicals can fragment by β-scission to release superoxides"
           ],
           "a": 3,
-          "e": "Lipid peroxidation chain: initiation — a hydroxyl radical removes a hydrogen",
+          "e": "Initiation: a hydroxyl radical takes a hydrogen atom from a polyunsaturated fatty acid. Propagation: the lipid radical joins O₂ to give a peroxyl radical, which takes a hydrogen from the next fatty acid and becomes a lipid peroxide. Option D describes this chain.",
           "t": "Biochemistry HB2 mid-semester · Q32",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "4ceba7",
-          "q": "Different anti-oxidants are needed to protect oxidative stress and cell injury A. True B. False",
+          "q": "Different anti-oxidants are needed to protect oxidative stress and cell injury",
           "o": [
             "True",
             "False"
           ],
           "a": 0,
-          "e": "No single antioxidant covers everything: water-soluble ones (vitamin C,",
+          "e": "No single antioxidant covers everything: water-soluble ones (vitamin C, glutathione, urate) work in the cytosol and plasma, fat-soluble ones (vitamin E, carotenoids) in membranes, and enzymes remove superoxide and peroxides.",
           "t": "Biochemistry HB2 mid-semester · Q33",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "5be5e0",
-          "q": "Failure to find lipid peroxidation does not rule out the occurrence of oxidative stress A. True B. False",
+          "q": "Failure to find lipid peroxidation does not rule out the occurrence of oxidative stress",
           "o": [
             "True",
             "False"
           ],
           "a": 0,
-          "e": "Oxidative stress can damage proteins or DNA without measurable lipid",
+          "e": "Oxidative stress can damage proteins or DNA without any measurable lipid peroxidation, so a negative test for lipid peroxides does not rule it out.",
           "t": "Biochemistry HB2 mid-semester · Q34",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "d6c8bf",
-          "q": "DNA and proteins damage are associated with free-radical associated injurious events A. True B. False",
+          "q": "DNA and proteins damage are associated with free-radical associated injurious events",
           "o": [
             "True",
             "False"
           ],
           "a": 0,
-          "e": "Hydroxyl radicals oxidise DNA bases (for example 8-oxoguanine), cause strand",
+          "e": "Hydroxyl radicals oxidise DNA bases (for example to 8-oxoguanine), break DNA strands, and oxidise and cross-link proteins.",
           "t": "Biochemistry HB2 mid-semester · Q35",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "97c508",
-          "q": "A chain-breaking anti-oxidant such as Vit. E is therapeutic event A. True B. False",
+          "q": "A chain-breaking anti-oxidant such as Vit. E is therapeutic event",
           "o": [
             "True",
             "False"
           ],
           "a": 0,
-          "e": "Vitamin E donates a hydrogen atom to lipid peroxyl radicals, stopping the",
+          "e": "Vitamin E gives a hydrogen atom to lipid peroxyl radicals and stops the chain reaction in the membrane, which is why it is called chain-breaking and is used as a treatment.",
           "t": "Biochemistry HB2 mid-semester · Q36",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "37b9f7",
-          "q": "Ascorbic acid, Zinc and Selenium are recommended supplementary antioxidant therapies A. True B. False",
+          "q": "Ascorbic acid, Zinc and Selenium are recommended supplementary antioxidant therapies",
           "o": [
             "True",
             "False"
           ],
           "a": 0,
-          "e": "Vitamin C is a direct antioxidant; zinc is a cofactor of copper-zinc superoxide",
+          "e": "Vitamin C is a direct antioxidant; zinc is part of copper–zinc superoxide dismutase, and selenium is part of glutathione peroxidase.",
           "t": "Biochemistry HB2 mid-semester · Q38",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "9da07a",
-          "q": "Protein degeneration which is consequent to free radical attack occurs at the molecular level A. True B. False",
+          "q": "Protein degeneration which is consequent to free radical attack occurs at the molecular level",
           "o": [
             "True",
             "False"
           ],
           "a": 0,
-          "e": "Radicals attack individual amino acid residues and peptide bonds (oxidation,",
+          "e": "Radicals attack single amino acid residues and peptide bonds (oxidation, cross-linking, cutting of the chain). That is damage to molecules; cells and tissues suffer later.",
           "t": "Biochemistry HB2 mid-semester · Q39",
           "tp": "free-radicals-and-oxygen-toxicity"
         },
         {
           "id": "38aa5f",
-          "q": "PKU, MSUD and alkaptonuria are inheritable disease BECAUSE PKU, MSUD and alkaptonuria are caused by defects in protein metabolism. A. Assertion true, reason true, and the reason is the correct explanation B. Assertion true, reason true, but the reason is NOT a correct explanation C. Assertion true, reason false D. Assertion false, reason true E. Both assertion and reason false",
+          "q": "PKU, MSUD and alkaptonuria are inheritable disease BECAUSE PKU, MSUD and alkaptonuria are caused by defects in protein metabolism.",
           "o": [
             "Assertion true, reason true, and the reason is the correct explanation",
             "Assertion true, reason true, but the reason is NOT a correct explanation",
@@ -15562,13 +15567,13 @@
             "Both assertion and reason false"
           ],
           "a": 1,
-          "e": "Assertion true: phenylketonuria, maple syrup urine disease and alkaptonuria are",
+          "e": "Both are true. Phenylketonuria, maple syrup urine disease and alkaptonuria are inherited (autosomal recessive), and each is a fault in amino acid breakdown. But they are inherited because the gene for the enzyme is changed, not because the pathway is one of protein metabolism.",
           "t": "Biochemistry HB2 mid-semester · Q41",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "f3a356",
-          "q": "Vitiligo and albinism are diseases affecting the skin BECAUSE Vitiligo and albinism are inheritable. A. Assertion true, reason true, and the reason is the correct explanation B. Assertion true, reason true, but the reason is NOT a correct explanation C. Assertion true, reason false D. Assertion false, reason true E. Both assertion and reason false",
+          "q": "Vitiligo and albinism are diseases affecting the skin BECAUSE Vitiligo and albinism are inheritable.",
           "o": [
             "Assertion true, reason true, and the reason is the correct explanation",
             "Assertion true, reason true, but the reason is NOT a correct explanation",
@@ -15577,13 +15582,13 @@
             "Both assertion and reason false"
           ],
           "a": 2,
-          "e": "Assertion true: both affect skin pigmentation. Reason false: albinism is inherited",
+          "e": "The assertion is true: both affect skin pigment. The reason is marked false because only albinism is an inherited enzyme defect (tyrosinase); vitiligo is an acquired, mostly autoimmune loss of melanocytes. Note on this question: vitiligo does run in some families, but it is not inherited in a simple pattern.",
           "t": "Biochemistry HB2 mid-semester · Q42",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "d681bf",
-          "q": "Tryptophan is involved in the synthesis of serotonin BECAUSE Tryptophan is a precursor to the neurotransmitter dopamine. A. Assertion true, reason true, and the reason is the correct explanation B. Assertion true, reason true, but the reason is NOT a correct explanation C. Assertion true, reason false D. Assertion false, reason true E. Both assertion and reason false",
+          "q": "Tryptophan is involved in the synthesis of serotonin BECAUSE Tryptophan is a precursor to the neurotransmitter dopamine.",
           "o": [
             "Assertion true, reason true, and the reason is the correct explanation",
             "Assertion true, reason true, but the reason is NOT a correct explanation",
@@ -15592,13 +15597,13 @@
             "Both assertion and reason false"
           ],
           "a": 2,
-          "e": "Assertion true: tryptophan → 5-hydroxytryptophan → serotonin. Reason false:",
+          "e": "The assertion is true: tryptophan → 5-hydroxytryptophan → serotonin. The reason is false: dopamine is made from tyrosine.",
           "t": "Biochemistry HB2 mid-semester · Q43",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "5d3b5e",
-          "q": "Lysine is an essential amino acid BECAUSE lysine cannot be synthesized by the human body and must be obtained from the diet. A. Assertion true, reason true, and the reason is the correct explanation B. Assertion true, reason true, but the reason is NOT a correct explanation C. Assertion true, reason false D. Assertion false, reason true E. Both assertion and reason false",
+          "q": "Lysine is an essential amino acid BECAUSE lysine cannot be synthesized by the human body and must be obtained from the diet.",
           "o": [
             "Assertion true, reason true, and the reason is the correct explanation",
             "Assertion true, reason true, but the reason is NOT a correct explanation",
@@ -15613,7 +15618,7 @@
         },
         {
           "id": "6e0b68",
-          "q": "Histidinaemia is associated with elevated blood, CSF and urinary excretion of histidine and its metabolites BECAUSE Histidinaemia is characterized by decreased concentration of urocanic acid in blood and skin. A. Assertion true, reason true, and the reason is the correct explanation B. Assertion true, reason true, but the reason is NOT a correct explanation C. Assertion true, reason false D. Assertion false, reason true E. Both assertion and reason false",
+          "q": "Histidinaemia is associated with elevated blood, CSF and urinary excretion of histidine and its metabolites BECAUSE Histidinaemia is characterized by decreased concentration of urocanic acid in blood and skin.",
           "o": [
             "Assertion true, reason true, and the reason is the correct explanation",
             "Assertion true, reason true, but the reason is NOT a correct explanation",
@@ -15622,13 +15627,13 @@
             "Both assertion and reason false"
           ],
           "a": 1,
-          "e": "Histidinaemia is a deficiency of histidase (histidine ammonia-lyase), which",
+          "e": "Histidinaemia is a lack of histidase, which turns histidine into urocanic acid. So histidine rises in blood, CSF and urine, and urocanic acid falls in blood and skin. Both are results of the same block; one does not cause the other.",
           "t": "Biochemistry HB2 mid-semester · Q45",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "60af34",
-          "q": "All the following are sulphur containing amino acids found in proteins except A. Cysteine B. Cystine C. Methionine D. Threonine",
+          "q": "All the following are sulphur containing amino acids found in proteins except",
           "o": [
             "Cysteine",
             "Cystine",
@@ -15636,13 +15641,13 @@
             "Threonine"
           ],
           "a": 3,
-          "e": "Cysteine (thiol group), cystine (two cysteines joined by a disulphide bridge) and",
+          "e": "Cysteine (a thiol group), cystine (two cysteines joined by a disulphide bridge) and methionine (a thioether) all contain sulphur. Threonine has a hydroxyl group and no sulphur.",
           "t": "Biochemistry HB2 mid-semester · Q47",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "333c02",
-          "q": "An aromatic amino acid is A. Lysine B. Tyrosine C. Taurine D. Arginine",
+          "q": "An aromatic amino acid is",
           "o": [
             "Lysine",
             "Tyrosine",
@@ -15650,13 +15655,13 @@
             "Arginine"
           ],
           "a": 1,
-          "e": "Tyrosine has a phenol (benzene) ring. The aromatic amino acids are",
+          "e": "Tyrosine has a phenol (benzene) ring. The aromatic amino acids are phenylalanine, tyrosine and tryptophan. Lysine and arginine are basic, and taurine is a sulphonic acid that is not found in proteins.",
           "t": "Biochemistry HB2 mid-semester · Q48",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "01f607",
-          "q": "Urea is formed from A. citrulline B. argininosuccinate C. arginine D. ornithine",
+          "q": "Urea is formed from",
           "o": [
             "citrulline",
             "argininosuccinate",
@@ -15670,7 +15675,7 @@
         },
         {
           "id": "0e4531",
-          "q": "An essential amino acid in man is A. Aspartate B. Tyrosine C. Methionine D. Serine",
+          "q": "An essential amino acid in man is",
           "o": [
             "Aspartate",
             "Tyrosine",
@@ -15678,13 +15683,13 @@
             "Serine"
           ],
           "a": 2,
-          "e": "Essential amino acids (memory aid 'PVT TIM HALL': phenylalanine, valine,",
+          "e": "The essential amino acids are phenylalanine, valine, threonine, tryptophan, isoleucine, methionine, histidine, arginine (in growth), leucine and lysine (“PVT TIM HALL”). Methionine is on the list; aspartate, tyrosine and serine can be made in the body.",
           "t": "Biochemistry HB2 mid-semester · Q50",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "cd7ac6",
-          "q": "Which one of the following is semi essential amino acid for humans? A. Valine B. Arginine C. Lysine D. Tyrosine",
+          "q": "Which one of the following is semi essential amino acid for humans?",
           "o": [
             "Valine",
             "Arginine",
@@ -15692,13 +15697,13 @@
             "Tyrosine"
           ],
           "a": 1,
-          "e": "Arginine is made in the urea cycle, but during growth (children, pregnancy) the",
+          "e": "Arginine is made in the urea cycle, but during growth and pregnancy the body needs more than it can make, so it must then come from food: semi-essential.",
           "t": "Biochemistry HB2 mid-semester · Q52",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "f6f249",
-          "q": "The amino acid with a nonpolar side chain is A. Serine B. Valine C. Asparagine D. Threonine",
+          "q": "The amino acid with a nonpolar side chain is",
           "o": [
             "Serine",
             "Valine",
@@ -15706,13 +15711,13 @@
             "Threonine"
           ],
           "a": 1,
-          "e": "Valine has a branched hydrocarbon (isopropyl) side chain — non-polar. Serine",
+          "e": "Valine has a branched hydrocarbon (isopropyl) side chain, which is non-polar. Serine and threonine have –OH groups and asparagine has an amide group, all polar.",
           "t": "Biochemistry HB2 mid-semester · Q54",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "cee2a5",
-          "q": "A ketogenic amino acid is A. Valine B. Cysteine C. isoleucine D. Threonine",
+          "q": "A ketogenic amino acid is",
           "o": [
             "Valine",
             "Cysteine",
@@ -15720,13 +15725,13 @@
             "Threonine"
           ],
           "a": 2,
-          "e": "Isoleucine is both ketogenic and glucogenic: it is broken down to acetyl",
+          "e": "Isoleucine is both ketogenic and glucogenic: it is broken down to acetyl-CoA and propionyl-CoA. Valine and cysteine are only glucogenic. Note on this question: threonine can also give some acetyl-CoA, but isoleucine is the one usually listed as ketogenic.",
           "t": "Biochemistry HB2 mid-semester · Q55",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "5cbe9c",
-          "q": "During hypersensitivity skin test a patient received an allergen subcutaneously, after which the patient developed skin redness, edema, and pain due to histamine action. This biogenic amine is produced as the result of the following transformation of histidine amino acid: A. Decarboxylation B. Methylation C. Phosphorylation D. Isomerization",
+          "q": "During hypersensitivity skin test a patient received an allergen subcutaneously, after which the patient developed skin redness, edema, and pain due to histamine action. This biogenic amine is produced as the result of the following transformation of histidine amino acid:",
           "o": [
             "Decarboxylation",
             "Methylation",
@@ -15734,13 +15739,13 @@
             "Isomerization"
           ],
           "a": 0,
-          "e": "Histidine decarboxylase (pyridoxal phosphate-dependent) removes the carboxyl",
+          "e": "Histidine decarboxylase, with pyridoxal phosphate, removes the carboxyl group of histidine as CO₂ and leaves histamine.",
           "t": "Biochemistry HB2 mid-semester · Q56",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "47a962",
-          "q": "Examination of a patient suffering from cancer of the urinary bladder revealed high rate of serotonin and hydroxyanthranilic acid. It is caused by excess of the following amino acid in the organism: A. Tryptophan B. Histidine C. Methionine D. Tyrosine",
+          "q": "Examination of a patient suffering from cancer of the urinary bladder revealed high rate of serotonin and hydroxyanthranilic acid. It is caused by excess of the following amino acid in the organism:",
           "o": [
             "Tryptophan",
             "Histidine",
@@ -15748,13 +15753,13 @@
             "Tyrosine"
           ],
           "a": 0,
-          "e": "Serotonin comes from tryptophan (hydroxylation then decarboxylation), and",
+          "e": "Serotonin comes from tryptophan (hydroxylation, then decarboxylation), and hydroxyanthranilic acid is made when tryptophan is broken down by the kynurenine pathway. Too much of both points to too much tryptophan.",
           "t": "Biochemistry HB2 mid-semester · Q57",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "b2419b",
-          "q": "Glutamate decarboxylation results in formation of inhibitory transmitter in CNS. Name it: A. GABA B. Glutathione C. Histamine D. Serotonin",
+          "q": "Glutamate decarboxylation results in formation of inhibitory transmitter in CNS. Name it:",
           "o": [
             "GABA",
             "Glutathione",
@@ -15762,13 +15767,13 @@
             "Serotonin"
           ],
           "a": 0,
-          "e": "Glutamate decarboxylase removes the carboxyl group of glutamate to form",
+          "e": "Glutamate decarboxylase, with pyridoxal phosphate, removes the carboxyl group of glutamate to form GABA (γ-aminobutyric acid), the main inhibitory transmitter of the brain.",
           "t": "Biochemistry HB2 mid-semester · Q58",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "ffbb34",
-          "q": "In a child in urine were detected phenylpyruvate and phenylacetate. What enzyme insufficiency causes this phenomenon? A. Phenylalanine hydroxylase B. Tyrosine-3-monooxygenase C. Fumarylacetoacetate hydrolase D. Cystathionine-β-synthase",
+          "q": "In a child in urine were detected phenylpyruvate and phenylacetate. What enzyme insufficiency causes this phenomenon?",
           "o": [
             "Phenylalanine hydroxylase",
             "Tyrosine-3-monooxygenase",
@@ -15776,13 +15781,13 @@
             "Cystathionine-β-synthase"
           ],
           "a": 0,
-          "e": "This is phenylketonuria. Without phenylalanine hydroxylase, phenylalanine",
+          "e": "This is phenylketonuria. Without phenylalanine hydroxylase, phenylalanine cannot become tyrosine; it piles up and is turned into phenylpyruvate, phenyllactate and phenylacetate, which leave in the urine.",
           "t": "Biochemistry HB2 mid-semester · Q59",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "ea1123",
-          "q": "The principal end product of protein metabolism, which is excreted in the greatest quantity in human urine, is: A. Urea B. Glutamine C. Ammonium and its salts D. Uric acid",
+          "q": "The principal end product of protein metabolism, which is excreted in the greatest quantity in human urine, is:",
           "o": [
             "Urea",
             "Glutamine",
@@ -15790,19 +15795,19 @@
             "Uric acid"
           ],
           "a": 0,
-          "e": "Amino groups from protein breakdown are converted to urea in the liver; urea",
+          "e": "Amino groups from protein breakdown are turned into urea in the liver, and urea is the main nitrogen compound in urine (about 80–90% of its nitrogen). Uric acid comes from purines.",
           "t": "Biochemistry HB2 mid-semester · Q60",
           "tp": "amino-acid-metabolism"
         },
         {
           "id": "515339",
-          "q": "Which clinical presentation may indicate an impairment of dietary fat absorption? A. Plasma cholesterol level higher than 7.0 mmol/L B. Low bile salts and acids C. Unable to absorb dietary fat D. HMG-CoA reductase is deficient E. Patient may not suffer from heart attack",
+          "q": "Which clinical presentation may indicate an impairment of dietary fat absorption?",
           "o": [
-            "A. Plasma cholesterol level higher than 7.0 mmol/L",
-            "B. Low bile salts and acids",
-            "C. Unable to absorb dietary fat",
-            "D. HMG-CoA reductase is deficient",
-            "E. Patient may not suffer from heart attack"
+            "Plasma cholesterol level higher than 7.0 mmol/L",
+            "Low bile salts and acids",
+            "Unable to absorb dietary fat",
+            "HMG-CoA reductase is deficient",
+            "Patient may not suffer from heart attack"
           ],
           "a": 2,
           "e": "The direct presentation is fat malabsorption (often steatorrhoea). Note on this question: low bile salts in option B can cause impaired fat absorption, but C describes the clinical problem itself.",
@@ -15811,13 +15816,13 @@
         },
         {
           "id": "d1fd40",
-          "q": "Which clinical presentation is contrary to hypercholesterolaemia? A. Plasma cholesterol level higher than 7.0 mmol/L B. Low bile salts and acids C. Unable to absorb dietary fat D. HMG-CoA reductase is deficient E. Patient may not suffer from heart attack",
+          "q": "Which clinical presentation is contrary to hypercholesterolaemia?",
           "o": [
-            "A. Plasma cholesterol level higher than 7.0 mmol/L",
-            "B. Low bile salts and acids",
-            "C. Unable to absorb dietary fat",
-            "D. HMG-CoA reductase is deficient",
-            "E. Patient may not suffer from heart attack"
+            "Plasma cholesterol level higher than 7.0 mmol/L",
+            "Low bile salts and acids",
+            "Unable to absorb dietary fat",
+            "HMG-CoA reductase is deficient",
+            "Patient may not suffer from heart attack"
           ],
           "a": 4,
           "e": "The paper intends E: saying the patient may not suffer a heart attack is contrary to the increased cardiovascular risk associated with severe hypercholesterolaemia. Note on this question: HMG-CoA reductase deficiency (D) can also produce low cholesterol, so the options are not perfectly exclusive; Q10 clarifies the intended distinction.",
@@ -15826,7 +15831,7 @@
         },
         {
           "id": "9dbd61",
-          "q": "Acetyl-CoAs are covalently linked to acyl carrier proteins during synthesis. Which listed components are the carriers? I. ACP1 II. ACP2 III. Acetyl-CoA:ACP transacylase IV. Malonyl-CoA:ACP transacylase V. Ketoacyl-ACP synthase",
+          "q": "Acetyl-CoAs are covalently linked to acyl carrier proteins during synthesis. Which listed components are the carriers?\nI. ACP1\nII. ACP2\nIII. Acetyl-CoA:ACP transacylase\nIV. Malonyl-CoA:ACP transacylase\nV. Ketoacyl-ACP synthase",
           "o": [
             "I only",
             "I and II only",
@@ -15841,7 +15846,7 @@
         },
         {
           "id": "3d4c77",
-          "q": "Considering the eukaryotic cell, which listed locations can be sources of reactive oxygen species? I. Nucleus II. Mitochondria III. Cytoplasm",
+          "q": "Considering the eukaryotic cell, which listed locations can be sources of reactive oxygen species?\nI. Nucleus\nII. Mitochondria\nIII. Cytoplasm",
           "o": [
             "I, II and III",
             "I and II only",
@@ -15856,7 +15861,7 @@
         },
         {
           "id": "5f188a",
-          "q": "Which listed structures can be sources of reactive oxygen species? I. Lysosomes II. Cell membranes III. Mitochondria",
+          "q": "Which listed structures can be sources of reactive oxygen species?\nI. Lysosomes\nII. Cell membranes\nIII. Mitochondria",
           "o": [
             "I, II and III (the printed option reads “I & IV”; corrected from the malformed code table)",
             "I and II only",
@@ -15871,7 +15876,7 @@
         },
         {
           "id": "fb55c7",
-          "q": "Oncogenesis can [occur] during lipid peroxidation. A. True B. False",
+          "q": "Oncogenesis can [occur] during lipid peroxidation.",
           "o": [
             "True",
             "False"
@@ -15883,7 +15888,7 @@
         },
         {
           "id": "bbab44",
-          "q": "DNA damage can result in the generation of reactive oxygen species. A. True B. False",
+          "q": "DNA damage can result in the generation of reactive oxygen species.",
           "o": [
             "True",
             "False"
@@ -15897,11 +15902,11 @@
           "id": "58b9a3",
           "q": "Fructose is absorbed directly into the bloodstream BECAUSE fructose is one of the dietary monosaccharides.",
           "o": [
-            "A. Both Assertion and Reason are true, and the Reason correctly explains the Assertion.",
-            "B. Both Assertion and Reason are true, but the Reason does not correctly explain the Assertion.",
-            "C. The Assertion is true, but the Reason is false.",
-            "D. The Assertion is false, but the Reason is true.",
-            "E. Both the Assertion and the Reason are false."
+            "Both Assertion and Reason are true, and the Reason correctly explains the Assertion.",
+            "Both Assertion and Reason are true, but the Reason does not correctly explain the Assertion.",
+            "The Assertion is true, but the Reason is false.",
+            "The Assertion is false, but the Reason is true.",
+            "Both the Assertion and the Reason are false."
           ],
           "a": 0,
           "e": "Both statements are true, and the reason explains why no further digestion is needed before absorption. Fructose crosses the apical enterocyte membrane through GLUT5 and exits toward portal blood through GLUT2. This item is about carbohydrate absorption, outside the four primary HB2 topics in these papers.",
@@ -15912,10 +15917,10 @@
           "id": "611e14",
           "q": "Non-essential amino acids:",
           "o": [
-            "A. are not components of tissue proteins",
-            "B. may be synthesized in the body from essential amino acids",
-            "C. have no role in metabolism",
-            "D. can be synthesized in the body in diseased states"
+            "are not components of tissue proteins",
+            "may be synthesized in the body from essential amino acids",
+            "have no role in metabolism",
+            "can be synthesized in the body in diseased states"
           ],
           "a": 1,
           "e": "B. Non-essential amino acids can be synthesised by the body; tyrosine can be made from phenylalanine and cysteine from methionine. Note on this question: the left edge of options C and D is cut off in the scan; the bracketed wording is reconstructed from the readable text and the answer booklet.",

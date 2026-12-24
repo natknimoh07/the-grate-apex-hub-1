@@ -48,6 +48,18 @@ describe('learn by answering', () => {
     }
   });
 
+  it('shows the explanation, the notes and what the textbook adds, without a tap', () => {
+    for (const { lesson, guided } of lessons) {
+      const cards = guided.steps.filter((step) => step.type === 'learn');
+      const shown = flat(cards.flatMap((step) => [...(step.explain ?? []), ...step.body]).join(' '));
+      for (const chunk of lesson.chunks) {
+        for (const paragraph of chunk.teach ?? []) assert.ok(shown.includes(flat(paragraph)), `${lesson.id}: explanation missing`);
+        for (const note of chunk.notes ?? []) assert.ok(cards.some((step) => step.notes?.includes(note)), `${lesson.id}: note missing`);
+        if (chunk.textbookNote) assert.ok(cards.some((step) => step.textbookNote === chunk.textbookNote), `${lesson.id}: textbook note missing`);
+      }
+    }
+  });
+
   it('gives the same steps every time', () => {
     for (const { topic, lesson, guided } of lessons.slice(0, 30)) {
       const again = guidedLesson(topic.id, lesson, getLessonQuestions(lesson.id).filter((question) => question.usage !== 'learn'));

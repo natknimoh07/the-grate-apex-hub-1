@@ -111,9 +111,11 @@ export default function PastQuestionsScreen() {
   const { session } = useAuth();
   const own = readClassSelection(session?.user.user_metadata);
 
-  // Default to the learner's own class/semester tab.
+  // The learner's own class and semester until they pick a tab. Worked out on
+  // every draw: after a refresh the class is only known a moment later.
   const defaultTab: Tab = startTab ?? (own?.classId === 'HB2' ? 'hb2s1' : own?.classId === 'HB1' && own.semester === 2 ? 'hb1s2' : 'hb1s1');
-  const [tab, setTab] = useState<Tab>(defaultTab);
+  const [picked, setTab] = useState<Tab | null>(null);
+  const tab = picked ?? defaultTab;
   const [list, setList] = useState<CoursePapers[] | null>(null);
   // Past questions are sorted by topic too: HB2 (scripts/sort-past-questions-by-topic.mjs)
   // and HB1 (scripts/sort-hb1-past-questions-by-topic.mjs).

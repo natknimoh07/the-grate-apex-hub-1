@@ -39,7 +39,7 @@ const TOOLS: readonly FindItem[] = FEATURES.filter((feature) => !LEFT_OUT.includ
   detail: feature.blurb,
   href: OPENS[feature.id] ?? feature.href,
   icon: feature.id === 'ai' ? 'sparkle' : SOCIAL.includes(feature.id) ? 'social' : 'reinforce',
-  words: feature.id === 'highYield' ? 'past questions past papers exam predicted' : feature.id === 'ai' ? 'chat ask assistant tutor' : feature.id === 'mock' ? 'exam test' : feature.id === 'drills' ? 'micrograph histology slides microanatomy tissue 3d' : undefined,
+  words: feature.id === 'highYield' ? 'past questions past papers exam predicted' : feature.id === 'ai' ? 'chat ask assistant tutor' : feature.id === 'mock' ? 'exam test' : feature.id === 'drills' ? 'micrograph histology slides microanatomy tissue 3d embryology timeline days weeks' : undefined,
 }));
 
 const PAGES: readonly FindItem[] = [

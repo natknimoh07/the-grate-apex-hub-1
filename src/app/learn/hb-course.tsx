@@ -10,6 +10,7 @@ import { ComputerTip } from '@/components/learning/computer-tip';
 import { SimulationLibrary } from '@/components/learning/simulation-library';
 import { SkeletonAtlas } from '@/components/learning/skeleton-atlas';
 import { TopicGlyph } from '@/components/learning/glyphs';
+import { LessonPicture } from '@/components/learning/lesson-picture';
 import { CourseCoverImage } from '@/components/learning/course-cover';
 import { LegacyCourseTile } from '@/components/learning/legacy-course-tile';
 import { CoursePracticeModes } from '@/components/learning/course-practice-modes';
@@ -179,17 +180,18 @@ export default function LegacyCourseScreen() {
       {/* Anatomy drills moved here from the Study page (owner, 2026-12-19). They are written from the
           HB2 gross anatomy topics, so only the HB2 Anatomy course shows them. */}
       {course.id === 'hb2-anatomy' && lessons.length ? (
-        <PressableCard onPress={() => router.push(routes.anatomyDrills())} accessibilityRole="button" accessibilityLabel="Anatomy drills. Stack the layers, work out what an injury hits, learn why each part sits where it does, and learn to read micrographs." style={styles.drillCard}>
+        <PressableCard onPress={() => router.push(routes.anatomyDrills())} accessibilityRole="button" accessibilityLabel="Anatomy drills. Stack the layers, work out what an injury hits, learn why each part sits where it does, learn to read micrographs, and put Embryology in order." style={styles.drillCard}>
           {/* The woodcut figure, big and whole, down the left side of the card (owner, 2026-12-22). */}
           <CourseCoverImage cover={ANATOMY_DRILLS_COVER} style={[styles.drillPicture, { width: wideHeader ? 190 : 118 }]} />
           <View style={styles.drillBody}>
             <Text style={styles.drillTitle}>Anatomy drills</Text>
-            <Text style={styles.summary}>Stack the layers, work out what an injury hits, learn why each part sits where it does, and learn to read micrographs.</Text>
+            <Text style={styles.summary}>Stack the layers, work out what an injury hits, learn why each part sits where it does, learn to read micrographs, and learn what happens when in Embryology.</Text>
             <View style={styles.drillPills}>
               <Pill label="Stack the layers" tone="primary" />
               <Pill label="What gets hit?" tone="primary" />
               <Pill label="Why is it there?" tone="primary" />
               <Pill label="Read micrographs" tone="primary" />
+              <Pill label="Embryology timeline" tone="primary" />
             </View>
             <View style={styles.drillOpen}>
               <Text style={styles.drillOpenText}>Open the drills</Text>
@@ -323,7 +325,7 @@ export default function LegacyCourseScreen() {
                 <Card style={styles.lessonCard}>
                   <Interactive onPress={() => router.push(routes.legacyLesson(lesson.id))} accessibilityRole="button" accessibilityLabel={`${lesson.title}. ${isDone ? 'Completed' : started ? 'In progress' : 'Not started'}`} style={styles.lessonBody}>
                   <View style={styles.lessonTop}>
-                    <View style={styles.lessonIcon}><Text style={styles.lessonEmoji}>{lesson.icon || course.icon}</Text></View>
+                    <LessonPicture lessonId={lesson.id} icon={lesson.icon || course.icon} size={48} />
                     <View style={styles.flex}>
                       <Text style={styles.lessonTitle}>{lesson.title}</Text>
                       <Pill label={isDone ? 'Completed' : started ? 'In progress' : 'Not started'} tone={isDone ? 'success' : started ? 'primary' : 'neutral'} />
@@ -436,8 +438,6 @@ function createStyles(colors: ThemeColors) {
     lessonCard: { gap: 10 },
     lessonBody: { gap: 10 },
     lessonTop: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-    lessonIcon: { width: 48, height: 48, borderRadius: 14, backgroundColor: colors.surfaceMuted, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
-    lessonEmoji: { fontSize: 24 },
     lessonTitle: { ...Type.title3, color: colors.text, marginBottom: 4 },
     summary: { fontSize: 13.5, lineHeight: 20, color: colors.textSecondary },
     lessonFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 },

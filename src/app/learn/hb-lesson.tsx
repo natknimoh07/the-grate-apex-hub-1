@@ -9,11 +9,21 @@ import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card'
 import { LessonReferences } from '@/components/learning/lesson-references';
 import { ComputerTip } from '@/components/learning/computer-tip';
 import { LectureSource } from '@/components/learning/lecture-source';
+import { LessonPicture } from '@/components/learning/lesson-picture';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
+import { PicturePages } from '@/components/learning/picture-pages';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
+import { ArthropodPractice } from '@/components/learning/arthropod-practice';
+import { GENETICS_TOOLS, GeneticsTools } from '@/components/learning/genetics-tools';
+import { EnzymeKinetics, KINETICS_LESSONS } from '@/components/learning/enzyme-kinetics';
+import { PathwayPractice } from '@/components/learning/pathway-practice';
+import { hasArthropods } from '@/data/arthropod-id';
+import { pathwaysFor } from '@/data/pathways';
+import { WorkedProblems } from '@/components/learning/worked-problems';
+import { problemsFor } from '@/data/worked-problems';
 import { AidsPanel, GlossaryPanel, LessonToolTabs, StepsPanel, type ToolTab, type ToolTabInfo } from '@/components/learning/lesson-tools';
 import { AskAiFab, AskAiPanel, LessonFlashcards } from '@/components/learning/ai-study';
 import { LessonPracticePanel, type PracticeChoice } from '@/components/learning/lesson-practice-panel';
@@ -47,6 +57,7 @@ import {
   plainText,
   saveLegacySectionProgress,
 } from '@/data/legacy-study';
+import { markQuest } from '@/data/daily-quest';
 import { completeLesson, useProgress } from '@/data/progress';
 import { finishLesson } from '@/data/learning/actions';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -65,7 +76,7 @@ export default function LegacyLessonRoute() {
   return <LegacyLessonScreen key={param(params.lesson) ?? ''} />;
 }
 
-const tabFrom = (name: string | undefined): ToolTab => (name === 'cards' || name === 'glossary' || name === 'learn' || name === 'lamla' ? name : 'read');
+const tabFrom = (name: string | undefined): ToolTab => (name === 'cards' || name === 'glossary' || name === 'learn' || name === 'lamla' || name === 'problems' || name === 'pathway' || name === 'kinetics' || name === 'identify' ? name : 'read');
 
 function LegacyLessonScreen() {
   const drafts = useQuizDrafts();
@@ -176,6 +187,8 @@ function LegacyLessonScreen() {
   async function finishHb1() {
     const xp = lessonCompletionXp(undefined);
     const awarded = await completeLesson(meta!.id, 'biochemistry', xp, undefined, meta!.title);
+    // Daily quest "Finish a lesson" (finishLesson does the same for HB2 lessons, even on a repeat).
+    void markQuest('lesson').catch(() => undefined);
     if (awarded) setPendingXpReward({ amount: xp, message: `Lesson completed · ${meta!.title}` });
     const session = getLessonSession(meta!.id);
     if (session) saveLessonSession({ ...session, phase: 'complete' });
@@ -253,6 +266,7 @@ function LegacyLessonScreen() {
     <View style={styles.reader}>
       <Text style={styles.crumb}>Section {index + 1} of {total}{section?.kicker ? ` · ${plainText(section.kicker)}` : ''}</Text>
       <Rich x={section?.title ?? ''} style={styles.sectionTitle} />
+      {localLesson ? <PicturePages lesson={localLesson} section={localLesson.chunks[index]?.title} /> : null}
       <TermContext.Provider value={(word, meaning) => setTerm({ word, meaning })}>
         <LegacyBlocks blocks={section?.blocks ?? []} />
       </TermContext.Provider>
@@ -268,8 +282,15 @@ function LegacyLessonScreen() {
   const extras = body.extras;
   // The panel rises in when the tab or the section changes, never while the learner is inside one.
   const panelKey = tab === 'read' ? `read:${finished ? 'done' : index}` : tab;
+  const problems = problemsFor(meta.id);
+  const tools = GENETICS_TOOLS[meta.id] ?? [];
+  const pathways = pathwaysFor(meta.id);
   const tabs: ToolTabInfo[] = [
     { id: 'read', label: 'Read', icon: 'book' },
+    ...(problems.length || tools.length ? [{ id: 'problems' as const, label: tools.length ? 'Crosses and pedigrees' : 'Worked problems', icon: 'edit' as const }] : []),
+    ...(hasArthropods(meta.id) ? [{ id: 'identify' as const, label: 'Name the arthropod', icon: 'search' as const }] : []),
+    ...(KINETICS_LESSONS.includes(meta.id) ? [{ id: 'kinetics' as const, label: 'Graphs', icon: 'challenge' as const }] : []),
+    ...(pathways.length ? [{ id: 'pathway' as const, label: 'Pathways', icon: 'challenge' as const }] : []),
     ...(meta.subject ? [] : [{ id: 'learn' as const, label: 'Learn by answering', icon: 'challenge' as const }, { id: 'lamla' as const, label: 'LAMLA mode', icon: 'reinforce' as const }]),
     { id: 'cards' as const, label: cards.length ? `Flashcards (${cards.length})` : 'Flashcards', icon: 'reinforce' as const },
     ...(glossary.length ? [{ id: 'glossary' as const, label: 'Glossary', icon: 'lesson' as const }] : []),
@@ -284,6 +305,11 @@ function LegacyLessonScreen() {
     tab === 'practice' ? practicePanel
     : tab === 'learn' && !meta.subject ? <Hb1Learn meta={meta} body={body} aiLesson={aiLesson} completed={done} completing={completing} onComplete={() => void completeFromLearn()} onRead={() => openTab('read')} onLamla={() => openTab('lamla')} onOpenSection={openSection} />
     : tab === 'lamla' && !meta.subject ? <Hb1Lamla meta={meta} body={body} onOpenSection={openSection} />
+    : tab === 'identify' && hasArthropods(meta.id) ? <ArthropodPractice lessonId={meta.id} />
+    : tab === 'kinetics' && KINETICS_LESSONS.includes(meta.id) ? <EnzymeKinetics />
+    : tab === 'pathway' && pathways.length ? <PathwayPractice pathways={pathways} />
+    : tab === 'problems' && tools.length ? <GeneticsTools tools={tools} problems={problems} />
+    : tab === 'problems' && problems.length ? <WorkedProblems templates={problems} />
     : tab === 'cards' ? <LessonFlashcards cards={cards} lesson={aiLesson} />
     : tab === 'glossary' ? <GlossaryPanel glossary={glossary} />
     : tab === 'tutor' && aiLesson ? <VoiceTutorPanel lesson={aiLesson} />
@@ -298,7 +324,7 @@ function LegacyLessonScreen() {
     <Screen ref={scroll} width="wide">
       <BackLinkWithTimer fallback={course ? routes.legacyCourse(course.id) : routes.learn()} />
       <View style={styles.head}>
-        <Text style={styles.icon}>{meta.icon}</Text>
+        {meta.subject ? <Text style={styles.icon}>{meta.icon}</Text> : <LessonPicture lessonId={meta.id} icon={meta.icon} size={64} />}
         <View style={styles.flex}>
           <Text style={styles.title}>{meta.title}</Text>
           {meta.sub ? <Text style={styles.sub}>{meta.sub}</Text> : null}

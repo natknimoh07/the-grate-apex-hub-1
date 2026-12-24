@@ -9,7 +9,7 @@ const { stripMarks } = await import('@/data/lesson-marks');
 
 const norm = (s) => stripMarks(String(s)).toLowerCase().replace(/[“”"’']/g, '').replace(/\s*\([^)]*\)/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-describe('pin notes from the lecture', () => {
+describe('pin notes from the lecture and the lesson', () => {
   it('belong to a real pin, name its part, and give most pins a note', () => {
     const spots = new Map();
     for (const f of allFigures) for (const s of f.spots) spots.set(`${f.id}#${s.id}`, { f, s });
@@ -24,12 +24,27 @@ describe('pin notes from the lecture', () => {
     assert.ok(withNote / spots.size >= 0.4, `only ${withNote} of ${spots.size} pins have a note`);
   });
 
-  it('every note is a sentence of that topic\u2019s own lecture text', () => {
+  it('notes written from standard anatomy are a sensible length, used, and leave few pins bare', async () => {
+    const { WRITTEN_PIN_NOTES } = await import('@/data/figures/pin-notes-written');
+    const labels = new Set();
+    const bare = [];
+    for (const f of allFigures) for (const s of f.spots) {
+      labels.add(s.label.toLowerCase().replace(/\s+/g, ' ').trim());
+      if (!s.note) bare.push(`${f.id}#${s.id} ${s.label}`);
+    }
+    for (const [label, note] of Object.entries(WRITTEN_PIN_NOTES)) {
+      assert.ok(labels.has(label), `"${label}" matches no pin`);
+      assert.ok(note.length >= 30 && note.length <= 200 && /[.]$/.test(note), `${label}: note length or full stop`);
+    }
+    assert.equal(bare.length, 0, `pins without a note: ${bare.join('; ')}`);
+  });
+
+  it('every note is a sentence of that topic\u2019s own lecture or lesson text', () => {
     const texts = new Map();
     for (const { topic } of builtTopics) {
       const parts = [];
       for (const l of topic.lessons) for (const c of l.chunks) {
-        parts.push(...(c.paragraphs ?? []), ...(c.keyPoints ?? []));
+        parts.push(...(c.paragraphs ?? []), ...(c.keyPoints ?? []), ...(c.teach ?? []));
         for (const t of c.terms ?? []) parts.push(t.term, t.meaning);
         for (const s of c.steps ?? []) parts.push(s.label, s.detail ?? '');
         for (const r of c.table?.rows ?? []) parts.push(...r);
@@ -38,7 +53,7 @@ describe('pin notes from the lecture', () => {
     }
     for (const [key, note] of Object.entries(PIN_NOTES)) {
       const topic = key.split(':')[0];
-      assert.ok(texts.get(topic).replace(/ /g, '').includes(norm(note).replace(/ /g, '')), `${key}: not in the lecture text`);
+      assert.ok(texts.get(topic).replace(/ /g, '').includes(norm(note).replace(/ /g, '')), `${key}: not in the lecture or lesson text`);
     }
   });
 });

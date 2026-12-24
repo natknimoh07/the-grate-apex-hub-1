@@ -127,7 +127,7 @@ function OlderBattleScreen() {
   useEffect(() => {
     if (!battle || !uid || battleStatus(battle, uid) !== 'won') return;
     let live = true;
-    void awardXp({ sourceType: 'quiz', sourceId: `battle:${battle.id}`, amount: BATTLE_WIN_XP, label: `Battle won · ${battle.course.name}` })
+    void awardXp({ sourceType: 'quiz', sourceId: `battle:${battle.id}`, amount: BATTLE_WIN_XP, label: `Battle won · ${battle.course.name}`, countsAsActivity: 'first' })
       .then((xp) => {
         if (!live || xp <= 0) return;
         setPendingXpReward({ amount: xp, message: `Battle won · ${battle.course.name}` });

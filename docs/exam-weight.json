@@ -1,0 +1,7152 @@
+{
+ "bmc": {
+  "asked": 296,
+  "taught": 185,
+  "sections": [
+   {
+    "lesson": "bmc-alcohols",
+    "title": "Alcohols",
+    "section": "Ethers, sulfur analogues, polyols and inorganic esters",
+    "asked": 49,
+    "notTaught": 11,
+    "words": 556,
+    "need": 28.6,
+    "ids": [
+     "18paznm",
+     "1ceq573",
+     "15q02rf",
+     "bnycu0",
+     "1mgmnm8",
+     "1llxx2p",
+     "uwgayp",
+     "8s0j7x",
+     "1o1ictr",
+     "a0wzps",
+     "cs230f"
+    ]
+   },
+   {
+    "lesson": "bmc-alkanes",
+    "title": "Hydrocarbons & Alkanes",
+    "section": "Isomerism",
+    "asked": 33,
+    "notTaught": 8,
+    "words": 285,
+    "need": 20.9,
+    "ids": [
+     "1wyzt2g",
+     "1uing39",
+     "vi5w7s",
+     "1c8dzzw",
+     "56mbcz",
+     "106eauw",
+     "qlexl1",
+     "n6r0g5"
+    ]
+   },
+   {
+    "lesson": "bmc-alkanes",
+    "title": "Hydrocarbons & Alkanes",
+    "section": "Hydrocarbon derivatives and alkanes in medicine",
+    "asked": 15,
+    "notTaught": 9,
+    "words": 373,
+    "need": 11.8,
+    "ids": [
+     "dno6wx",
+     "1g9scea",
+     "13k0s4",
+     "127xn6i",
+     "sdjwv8",
+     "1te2hkg",
+     "1475aow",
+     "1tebspx",
+     "l120sf"
+    ]
+   },
+   {
+    "lesson": "bmc-ketones",
+    "title": "Ketones",
+    "section": "Acetone, hemiacetals and reductive amination",
+    "asked": 15,
+    "notTaught": 6,
+    "words": 265,
+    "need": 10.2,
+    "ids": [
+     "4bueh9",
+     "zhdjbh",
+     "1bjf4g9",
+     "q37uur",
+     "m1w0v3",
+     "c1nqdt"
+    ]
+   },
+   {
+    "lesson": "bmc-04",
+    "title": "Aromatic Compounds",
+    "section": "Common names, fused rings and unusual rings",
+    "asked": 19,
+    "notTaught": 7,
+    "words": 580,
+    "need": 9.3,
+    "ids": [
+     "7cjxes",
+     "1ipffbm",
+     "vhmf7x",
+     "sxt9bu",
+     "19xmlcw",
+     "5o8yht",
+     "1p6gqa8"
+    ]
+   },
+   {
+    "lesson": "bmc-03",
+    "title": "Carboxylic Acids",
+    "section": "Hydroxy and dicarboxylic acids, drugs, and reduction",
+    "asked": 15,
+    "notTaught": 6,
+    "words": 336,
+    "need": 9.3,
+    "ids": [
+     "p08lxf",
+     "170ttws",
+     "6pte8z",
+     "1jnizqt",
+     "1pa5hdj",
+     "1qdskm3"
+    ]
+   },
+   {
+    "lesson": "bmc-aldehydes-ketones",
+    "title": "Aldehydes",
+    "section": "Naming aldehydes and reducing carbonyls",
+    "asked": 9,
+    "notTaught": 5,
+    "words": 111,
+    "need": 8.1,
+    "ids": [
+     "tfja09",
+     "1kzm69f",
+     "cxx4zk",
+     "1i3el5n",
+     "1szvivv"
+    ]
+   },
+   {
+    "lesson": "bmc-alkanes",
+    "title": "Hydrocarbons & Alkanes",
+    "section": "Properties and reactions",
+    "asked": 9,
+    "notTaught": 6,
+    "words": 352,
+    "need": 6.1,
+    "ids": [
+     "1m7gm5z",
+     "1hy2a2",
+     "1yxrr3c",
+     "lcop9g",
+     "11838ck",
+     "nutayo"
+    ]
+   },
+   {
+    "lesson": "bmc-alkanes",
+    "title": "Hydrocarbons & Alkanes",
+    "section": "Naming alkanes",
+    "asked": 10,
+    "notTaught": 6,
+    "words": 506,
+    "need": 6,
+    "ids": [
+     "qv01bu",
+     "6z4env",
+     "11qpozd",
+     "9rtdfc",
+     "1uj3a4w",
+     "7lbiny"
+    ]
+   },
+   {
+    "lesson": "bmc-02",
+    "title": "Alkyl Halides",
+    "section": "Halogenated compounds in use, and bond trends",
+    "asked": 8,
+    "notTaught": 5,
+    "words": 269,
+    "need": 5.6,
+    "ids": [
+     "ydnfgs",
+     "5d3u32",
+     "1remmmh",
+     "139i9df",
+     "11hmzpu"
+    ]
+   },
+   {
+    "lesson": "bmc-04",
+    "title": "Aromatic Compounds",
+    "section": "Benzene: unsaturated but unreactive",
+    "asked": 5,
+    "notTaught": 5,
+    "words": 304,
+    "need": 5,
+    "ids": [
+     "17jey7d",
+     "gt9ndg",
+     "fkofja",
+     "17wp3qg",
+     "186w9ss"
+    ]
+   },
+   {
+    "lesson": "bmc-05",
+    "title": "Alkenes",
+    "section": "Electrophilic addition and Markovnikov’s rule",
+    "asked": 14,
+    "notTaught": 2,
+    "words": 366,
+    "need": 4.4,
+    "ids": [
+     "8en9he",
+     "14qvtc5"
+    ]
+   },
+   {
+    "lesson": "bmc-05",
+    "title": "Alkenes",
+    "section": "Naming alkenes",
+    "asked": 4,
+    "notTaught": 3,
+    "words": 69,
+    "need": 4.1,
+    "ids": [
+     "9ff1lb",
+     "gwv6zb",
+     "1lqoehw"
+    ]
+   },
+   {
+    "lesson": "bmc-03",
+    "title": "Carboxylic Acids",
+    "section": "Naming carboxylic acids",
+    "asked": 6,
+    "notTaught": 3,
+    "words": 161,
+    "need": 4,
+    "ids": [
+     "5e2fza",
+     "7eh6qn",
+     "1o4g02h"
+    ]
+   },
+   {
+    "lesson": "bmc-05",
+    "title": "Alkenes",
+    "section": "Which alkenes have cis/trans forms, and more reactions",
+    "asked": 10,
+    "notTaught": 3,
+    "words": 341,
+    "need": 3.7,
+    "ids": [
+     "1gm8z58",
+     "8hnljj",
+     "1usdcsh"
+    ]
+   },
+   {
+    "lesson": "bmc-02",
+    "title": "Alkyl Halides",
+    "section": "Nucleophilic substitution: SN1 and SN2",
+    "asked": 4,
+    "notTaught": 3,
+    "words": 323,
+    "need": 3,
+    "ids": [
+     "hxrlfv",
+     "1fkgbbo",
+     "zyvjiy"
+    ]
+   },
+   {
+    "lesson": "bmc-aldehydes-ketones",
+    "title": "Aldehydes",
+    "section": "Nucleophilic addition and reduction",
+    "asked": 4,
+    "notTaught": 3,
+    "words": 321,
+    "need": 3,
+    "ids": [
+     "1grbc4",
+     "1nwjsw8",
+     "11zpmuf"
+    ]
+   },
+   {
+    "lesson": "bmc-alkanes",
+    "title": "Hydrocarbons & Alkanes",
+    "section": "Hydrocarbons: saturated and unsaturated",
+    "asked": 6,
+    "notTaught": 1,
+    "words": 215,
+    "need": 1.3,
+    "ids": [
+     "mumt6h"
+    ]
+   },
+   {
+    "lesson": "bmc-acid-derivatives",
+    "title": "Carboxylic Acid Derivatives",
+    "section": "Naming esters and making derivatives",
+    "asked": 7,
+    "notTaught": 0,
+    "words": 172,
+    "need": 1.3,
+    "ids": []
+   },
+   {
+    "lesson": "bmc-aldehydes-ketones",
+    "title": "Aldehydes",
+    "section": "Oxidation and the Tollens’ test",
+    "asked": 5,
+    "notTaught": 1,
+    "words": 181,
+    "need": 1.2,
+    "ids": [
+     "16wq7sn"
+    ]
+   },
+   {
+    "lesson": "bmc-01",
+    "title": "Amines",
+    "section": "Diazonium salts and ring atoms in heterocycles",
+    "asked": 3,
+    "notTaught": 1,
+    "words": 115,
+    "need": 1.1,
+    "ids": [
+     "1a47he3"
+    ]
+   },
+   {
+    "lesson": "bmc-alkanes",
+    "title": "Hydrocarbons & Alkanes",
+    "section": "By the end of this lecture, you will be able to…",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 124,
+    "need": 1,
+    "ids": [
+     "1asir3y"
+    ]
+   },
+   {
+    "lesson": "bmc-alkanes",
+    "title": "Hydrocarbons & Alkanes",
+    "section": "The alkane family",
+    "asked": 3,
+    "notTaught": 1,
+    "words": 362,
+    "need": 1,
+    "ids": [
+     "1yvoh2w"
+    ]
+   },
+   {
+    "lesson": "bmc-alkanes",
+    "title": "Hydrocarbons & Alkanes",
+    "section": "Counting carbons and spotting isomers",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 86,
+    "need": 1,
+    "ids": [
+     "gxyhlt"
+    ]
+   },
+   {
+    "lesson": "bmc-04",
+    "title": "Aromatic Compounds",
+    "section": "Classes and heterocyclic aromatics",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 120,
+    "need": 1,
+    "ids": [
+     "1y5m072"
+    ]
+   }
+  ]
+ },
+ "behavioural": {
+  "asked": 212,
+  "taught": 154,
+  "sections": [
+   {
+    "lesson": "behavioural-learning",
+    "title": "Learning: Classical and Operant Conditioning",
+    "section": "Operant conditioning",
+    "asked": 53,
+    "notTaught": 6,
+    "words": 456,
+    "need": 26.8,
+    "ids": [
+     "119espd",
+     "1pxxn7w",
+     "13u5alx",
+     "1r54i86",
+     "1tpwjjs",
+     "1o8y9wj"
+    ]
+   },
+   {
+    "lesson": "behavioural-01",
+    "title": "Overview of Psychology and Research Methods",
+    "section": "Early thinkers, schools and professions",
+    "asked": 20,
+    "notTaught": 6,
+    "words": 225,
+    "need": 13.2,
+    "ids": [
+     "1pu14nx",
+     "ec16zi",
+     "wtsvma",
+     "124d7jl",
+     "112gl0g",
+     "1gexf77"
+    ]
+   },
+   {
+    "lesson": "behavioural-learning",
+    "title": "Learning: Classical and Operant Conditioning",
+    "section": "Classical conditioning",
+    "asked": 27,
+    "notTaught": 4,
+    "words": 535,
+    "need": 10.8,
+    "ids": [
+     "s8j8qf",
+     "1mmansq",
+     "1sq4bvc",
+     "4brlb2"
+    ]
+   },
+   {
+    "lesson": "behavioural-01",
+    "title": "Overview of Psychology and Research Methods",
+    "section": "Goals, relevance, paradigms and specialisations",
+    "asked": 12,
+    "notTaught": 3,
+    "words": 258,
+    "need": 5.8,
+    "ids": [
+     "3no7v0",
+     "1vfpu2x",
+     "g47g7r"
+    ]
+   },
+   {
+    "lesson": "behavioural-02",
+    "title": "Theoretical Paradigms in Psychology",
+    "section": "Behaviourism",
+    "asked": 11,
+    "notTaught": 3,
+    "words": 230,
+    "need": 5.6,
+    "ids": [
+     "1to0ynz",
+     "ezmvjy",
+     "eyz1pa"
+    ]
+   },
+   {
+    "lesson": "behavioural-01",
+    "title": "Overview of Psychology and Research Methods",
+    "section": "Research methods",
+    "asked": 6,
+    "notTaught": 5,
+    "words": 359,
+    "need": 5,
+    "ids": [
+     "2k0ycv",
+     "kzia7d",
+     "x3pzcv",
+     "qfs2rb",
+     "1bns84r"
+    ]
+   },
+   {
+    "lesson": "behavioural-learning",
+    "title": "Learning: Classical and Operant Conditioning",
+    "section": "Worked examples: what the scenario is testing",
+    "asked": 12,
+    "notTaught": 1,
+    "words": 217,
+    "need": 4.3,
+    "ids": [
+     "k0e7g2"
+    ]
+   },
+   {
+    "lesson": "behavioural-01",
+    "title": "Overview of Psychology and Research Methods",
+    "section": "Origins, pseudo-psychology and parapsychology",
+    "asked": 10,
+    "notTaught": 1,
+    "words": 171,
+    "need": 3.9,
+    "ids": [
+     "19l2jrm"
+    ]
+   },
+   {
+    "lesson": "behavioural-01",
+    "title": "Overview of Psychology and Research Methods",
+    "section": "What psychology is (and is not)",
+    "asked": 6,
+    "notTaught": 3,
+    "words": 183,
+    "need": 3.7,
+    "ids": [
+     "1ra9v9s",
+     "1v1f8qd",
+     "1dhnpok"
+    ]
+   },
+   {
+    "lesson": "behavioural-02",
+    "title": "Theoretical Paradigms in Psychology",
+    "section": "Why several approaches?",
+    "asked": 6,
+    "notTaught": 3,
+    "words": 195,
+    "need": 3.6,
+    "ids": [
+     "5iwd9a",
+     "1avz7d8",
+     "3qcxf"
+    ]
+   },
+   {
+    "lesson": "behavioural-02",
+    "title": "Theoretical Paradigms in Psychology",
+    "section": "The psychodynamic approach",
+    "asked": 4,
+    "notTaught": 3,
+    "words": 366,
+    "need": 3,
+    "ids": [
+     "1dgi267",
+     "1vi2cdu",
+     "hkz0zi"
+    ]
+   },
+   {
+    "lesson": "behavioural-02",
+    "title": "Theoretical Paradigms in Psychology",
+    "section": "Cognitive, biological and biopsychosocial approaches",
+    "asked": 6,
+    "notTaught": 2,
+    "words": 218,
+    "need": 2.3,
+    "ids": [
+     "632jgn",
+     "1a1p7s9"
+    ]
+   },
+   {
+    "lesson": "behavioural-02",
+    "title": "Theoretical Paradigms in Psychology",
+    "section": "The humanistic approach",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 237,
+    "need": 2,
+    "ids": [
+     "1fn4xu3",
+     "1u36wsh"
+    ]
+   },
+   {
+    "lesson": "behavioural-03",
+    "title": "Biological Foundations of Behaviour",
+    "section": "The three brains and the lobes",
+    "asked": 6,
+    "notTaught": 2,
+    "words": 481,
+    "need": 2,
+    "ids": [
+     "qdsq1s",
+     "i0kpo1"
+    ]
+   },
+   {
+    "lesson": "behavioural-03",
+    "title": "Biological Foundations of Behaviour",
+    "section": "Hormones, heredity and practice",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 350,
+    "need": 2,
+    "ids": [
+     "1upugef",
+     "deycv4"
+    ]
+   },
+   {
+    "lesson": "behavioural-04",
+    "title": "Motivation",
+    "section": "Theories of motivation",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 454,
+    "need": 2,
+    "ids": [
+     "1iauxji",
+     "1q138id"
+    ]
+   },
+   {
+    "lesson": "behavioural-personality",
+    "title": "Personality",
+    "section": "Neo-Freudians and humanistic theories",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 216,
+    "need": 2,
+    "ids": [
+     "sczdl0",
+     "yhv37a"
+    ]
+   },
+   {
+    "lesson": "behavioural-learning",
+    "title": "Learning: Classical and Operant Conditioning",
+    "section": "Basic and other forms of learning",
+    "asked": 3,
+    "notTaught": 1,
+    "words": 108,
+    "need": 1.2,
+    "ids": [
+     "7vd0kz"
+    ]
+   },
+   {
+    "lesson": "behavioural-04",
+    "title": "Motivation",
+    "section": "The biological basis: motivation to eat",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 264,
+    "need": 1,
+    "ids": [
+     "2nfrtb"
+    ]
+   },
+   {
+    "lesson": "behavioural-04",
+    "title": "Motivation",
+    "section": "Types and range of motivation",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 155,
+    "need": 1,
+    "ids": [
+     "1ycv37m"
+    ]
+   },
+   {
+    "lesson": "behavioural-learning",
+    "title": "Learning: Classical and Operant Conditioning",
+    "section": "What learning is",
+    "asked": 3,
+    "notTaught": 1,
+    "words": 133,
+    "need": 1,
+    "ids": [
+     "10xh7vg"
+    ]
+   },
+   {
+    "lesson": "behavioural-memory",
+    "title": "Memory and Intelligence",
+    "section": "Retrieving and forgetting",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 191,
+    "need": 1,
+    "ids": [
+     "1h1n5py"
+    ]
+   },
+   {
+    "lesson": "behavioural-memory",
+    "title": "Memory and Intelligence",
+    "section": "Improving memory",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 98,
+    "need": 1,
+    "ids": [
+     "1ocdjot"
+    ]
+   },
+   {
+    "lesson": "behavioural-personality",
+    "title": "Personality",
+    "section": "What personality is",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 146,
+    "need": 1,
+    "ids": [
+     "1eupfyv"
+    ]
+   },
+   {
+    "lesson": "behavioural-personality",
+    "title": "Personality",
+    "section": "Trait, social-cognitive and behaviourist views",
+    "asked": 3,
+    "notTaught": 1,
+    "words": 237,
+    "need": 1,
+    "ids": [
+     "k8vcak"
+    ]
+   }
+  ]
+ },
+ "physiology": {
+  "asked": 288,
+  "taught": 214,
+  "sections": [
+   {
+    "lesson": "physiology-02",
+    "title": "Homeostasis, Control Systems and Signal Transduction",
+    "section": "Receptors: intracellular and cell-surface",
+    "asked": 8,
+    "notTaught": 6,
+    "words": 409,
+    "need": 6,
+    "ids": [
+     "jf6hh7",
+     "1lw8a0w",
+     "th0o4b",
+     "j47elk",
+     "2ylxyp",
+     "3w92ab"
+    ]
+   },
+   {
+    "lesson": "physiology-07",
+    "title": "Communication Between Cells: Synapses and Junctions",
+    "section": "The chemical synapse",
+    "asked": 9,
+    "notTaught": 6,
+    "words": 366,
+    "need": 6,
+    "ids": [
+     "dhk6nk",
+     "1oojinp",
+     "1bu2w4z",
+     "zif9zt",
+     "14bu3mn",
+     "1ldvan2"
+    ]
+   },
+   {
+    "lesson": "physiology-07",
+    "title": "Communication Between Cells: Synapses and Junctions",
+    "section": "The autonomic neuroeffector junction",
+    "asked": 15,
+    "notTaught": 4,
+    "words": 454,
+    "need": 5.8,
+    "ids": [
+     "7ouj6k",
+     "85kpjy",
+     "pa6esw",
+     "e7xanp"
+    ]
+   },
+   {
+    "lesson": "physiology-04",
+    "title": "Skeletal Muscle: Structure, Contraction and Mechanics",
+    "section": "Motor units, twitches and summation",
+    "asked": 14,
+    "notTaught": 3,
+    "words": 398,
+    "need": 5,
+    "ids": [
+     "1h8cars",
+     "16q8lks",
+     "646b61"
+    ]
+   },
+   {
+    "lesson": "physiology-05",
+    "title": "Cardiac Muscle: Action Potentials, Pacemakers and Contraction",
+    "section": "Excitation–contraction coupling and relaxation",
+    "asked": 8,
+    "notTaught": 5,
+    "words": 356,
+    "need": 5,
+    "ids": [
+     "gasqmh",
+     "1c9eits",
+     "x44kaa",
+     "gu9d57",
+     "dae201"
+    ]
+   },
+   {
+    "lesson": "physiology-05",
+    "title": "Cardiac Muscle: Action Potentials, Pacemakers and Contraction",
+    "section": "Mechanical properties and Frank–Starling",
+    "asked": 10,
+    "notTaught": 4,
+    "words": 343,
+    "need": 4.7,
+    "ids": [
+     "1b93aqt",
+     "ab0325",
+     "64044b",
+     "6a3d29"
+    ]
+   },
+   {
+    "lesson": "physiology-05",
+    "title": "Cardiac Muscle: Action Potentials, Pacemakers and Contraction",
+    "section": "Pacemaker tissue and the pacemaker potential",
+    "asked": 8,
+    "notTaught": 4,
+    "words": 384,
+    "need": 4,
+    "ids": [
+     "1rkr8fj",
+     "69kizf",
+     "cf2350",
+     "e48f8d"
+    ]
+   },
+   {
+    "lesson": "physiology-04",
+    "title": "Skeletal Muscle: Structure, Contraction and Mechanics",
+    "section": "Muscle tissue",
+    "asked": 5,
+    "notTaught": 3,
+    "words": 154,
+    "need": 3.6,
+    "ids": [
+     "o9gsr4",
+     "1tddcep",
+     "19al836"
+    ]
+   },
+   {
+    "lesson": "physiology-04",
+    "title": "Skeletal Muscle: Structure, Contraction and Mechanics",
+    "section": "From whole muscle to myofibril",
+    "asked": 11,
+    "notTaught": 2,
+    "words": 327,
+    "need": 3.4,
+    "ids": [
+     "83qtw1",
+     "1jq8s17"
+    ]
+   },
+   {
+    "lesson": "physiology-07",
+    "title": "Communication Between Cells: Synapses and Junctions",
+    "section": "Neurotransmitters",
+    "asked": 5,
+    "notTaught": 2,
+    "words": 130,
+    "need": 2.9,
+    "ids": [
+     "1nkxtb1",
+     "1d4cxa9"
+    ]
+   },
+   {
+    "lesson": "physiology-01",
+    "title": "Body Fluids, the Cell Membrane and Membrane Transport",
+    "section": "Membrane proteins and carbohydrates",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 392,
+    "need": 2,
+    "ids": [
+     "23c65e",
+     "s9etgy"
+    ]
+   },
+   {
+    "lesson": "physiology-01",
+    "title": "Body Fluids, the Cell Membrane and Membrane Transport",
+    "section": "Vesicular transport",
+    "asked": 5,
+    "notTaught": 2,
+    "words": 296,
+    "need": 2,
+    "ids": [
+     "1bef7ts",
+     "1uie69c"
+    ]
+   },
+   {
+    "lesson": "physiology-02",
+    "title": "Homeostasis, Control Systems and Signal Transduction",
+    "section": "What homeostasis is",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 380,
+    "need": 2,
+    "ids": [
+     "1xei3qs",
+     "1mjgnaw"
+    ]
+   },
+   {
+    "lesson": "physiology-02",
+    "title": "Homeostasis, Control Systems and Signal Transduction",
+    "section": "Negative feedback",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 180,
+    "need": 2,
+    "ids": [
+     "1o1rvzl",
+     "rg4frj"
+    ]
+   },
+   {
+    "lesson": "physiology-02",
+    "title": "Homeostasis, Control Systems and Signal Transduction",
+    "section": "Second messengers and amplification",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 391,
+    "need": 2,
+    "ids": [
+     "1ndmri4",
+     "15pekss"
+    ]
+   },
+   {
+    "lesson": "physiology-04",
+    "title": "Skeletal Muscle: Structure, Contraction and Mechanics",
+    "section": "Excitation and excitation–contraction coupling",
+    "asked": 6,
+    "notTaught": 2,
+    "words": 255,
+    "need": 2,
+    "ids": [
+     "4lphia",
+     "6fvc7u"
+    ]
+   },
+   {
+    "lesson": "physiology-04",
+    "title": "Skeletal Muscle: Structure, Contraction and Mechanics",
+    "section": "The cross-bridge cycle and sliding filaments",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 344,
+    "need": 2,
+    "ids": [
+     "145lzvr",
+     "1d1pewo"
+    ]
+   },
+   {
+    "lesson": "physiology-04",
+    "title": "Skeletal Muscle: Structure, Contraction and Mechanics",
+    "section": "Fibre types and the length–tension relationship",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 303,
+    "need": 2,
+    "ids": [
+     "1te5f7r",
+     "7gwp1n"
+    ]
+   },
+   {
+    "lesson": "physiology-06",
+    "title": "Smooth Muscle and the Three Muscle Types Compared",
+    "section": "Smooth muscle structure",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 321,
+    "need": 2,
+    "ids": [
+     "sytr64",
+     "kmkz4g"
+    ]
+   },
+   {
+    "lesson": "physiology-08",
+    "title": "Blood: Cells, Groups and Haemostasis",
+    "section": "Red blood cells",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 693,
+    "need": 2,
+    "ids": [
+     "83j2i8",
+     "bb6466"
+    ]
+   },
+   {
+    "lesson": "physiology-08",
+    "title": "Blood: Cells, Groups and Haemostasis",
+    "section": "Making red cells",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 644,
+    "need": 2,
+    "ids": [
+     "1deecgm",
+     "f7da4o"
+    ]
+   },
+   {
+    "lesson": "physiology-08",
+    "title": "Blood: Cells, Groups and Haemostasis",
+    "section": "Haemostasis and the clotting cascade",
+    "asked": 5,
+    "notTaught": 2,
+    "words": 484,
+    "need": 2,
+    "ids": [
+     "idetkl",
+     "4e27e0"
+    ]
+   },
+   {
+    "lesson": "physiology-ans",
+    "title": "The Autonomic Nervous System",
+    "section": "Single and dual innervation",
+    "asked": 4,
+    "notTaught": 0,
+    "words": 51,
+    "need": 1.4,
+    "ids": []
+   },
+   {
+    "lesson": "physiology-ans",
+    "title": "The Autonomic Nervous System",
+    "section": "Heart rate, receptors and rest-and-digest",
+    "asked": 4,
+    "notTaught": 0,
+    "words": 64,
+    "need": 1.2,
+    "ids": []
+   },
+   {
+    "lesson": "physiology-03",
+    "title": "Excitable Tissues: Neurons, Membrane Potentials and Sensory Receptors",
+    "section": "Twitch latent period",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 31,
+    "need": 1.1,
+    "ids": [
+     "13n81ur"
+    ]
+   }
+  ]
+ },
+ "biochemistry": {
+  "asked": 258,
+  "taught": 173,
+  "sections": [
+   {
+    "lesson": "biochemistry-01",
+    "title": "Introduction to Biochemistry and the Design of Metabolism",
+    "section": "Catabolism and anabolism",
+    "asked": 47,
+    "notTaught": 17,
+    "words": 565,
+    "need": 33.4,
+    "ids": [
+     "1xt1ede",
+     "jqxy71",
+     "kzrm4k",
+     "1ba7igb",
+     "hc20ts",
+     "fjw2kn",
+     "l0aw4m",
+     "ysmir2",
+     "1qig62y",
+     "1ekfaey",
+     "xcbqan",
+     "fxb7ou",
+     "dwq4qk",
+     "15udoa3",
+     "1aq0anv",
+     "122w2s",
+     "5f7su2"
+    ]
+   },
+   {
+    "lesson": "biochemistry-02",
+    "title": "Enzymes",
+    "section": "Cofactors, coenzymes and prosthetic groups",
+    "asked": 17,
+    "notTaught": 6,
+    "words": 339,
+    "need": 10.3,
+    "ids": [
+     "q7toqb",
+     "1s0z3bq",
+     "k14iyz",
+     "1nq8w3i",
+     "9894rk",
+     "1aw2p1z"
+    ]
+   },
+   {
+    "lesson": "biochemistry-02",
+    "title": "Enzymes",
+    "section": "What enzymes are",
+    "asked": 18,
+    "notTaught": 3,
+    "words": 364,
+    "need": 7.5,
+    "ids": [
+     "wcm0j2",
+     "1ptlcvk",
+     "n9i0sp"
+    ]
+   },
+   {
+    "lesson": "biochemistry-prac-blood-tubes",
+    "title": "Practical 3: Blood Collection, Tubes and Anticoagulants",
+    "section": "Plasma, serum and the tubes",
+    "asked": 8,
+    "notTaught": 7,
+    "words": 378,
+    "need": 7,
+    "ids": [
+     "1bg7199",
+     "slsjic",
+     "egnlv1",
+     "1frfflu",
+     "1qtiyg3",
+     "9a4l4u",
+     "1nc0eoo"
+    ]
+   },
+   {
+    "lesson": "biochemistry-04",
+    "title": "Gluconeogenesis",
+    "section": "Regulation of gluconeogenesis",
+    "asked": 6,
+    "notTaught": 6,
+    "words": 366,
+    "need": 6,
+    "ids": [
+     "1k5c0a0",
+     "1dad011",
+     "1and0f7",
+     "639lag",
+     "ss8qao",
+     "1pocavi"
+    ]
+   },
+   {
+    "lesson": "biochemistry-02",
+    "title": "Enzymes",
+    "section": "Enzyme inhibition",
+    "asked": 11,
+    "notTaught": 3,
+    "words": 414,
+    "need": 3.3,
+    "ids": [
+     "t03nyw",
+     "1s92vj5",
+     "1b74fsd"
+    ]
+   },
+   {
+    "lesson": "biochemistry-02",
+    "title": "Enzymes",
+    "section": "How enzymes grip their substrate",
+    "asked": 7,
+    "notTaught": 1,
+    "words": 108,
+    "need": 3.2,
+    "ids": [
+     "qwjt2i"
+    ]
+   },
+   {
+    "lesson": "biochemistry-04",
+    "title": "Gluconeogenesis",
+    "section": "The three bypasses",
+    "asked": 4,
+    "notTaught": 3,
+    "words": 300,
+    "need": 3,
+    "ids": [
+     "e1nvij",
+     "dsc3z6",
+     "9f2fll"
+    ]
+   },
+   {
+    "lesson": "biochemistry-05",
+    "title": "Fructose and Galactose Metabolism",
+    "section": "Fructose: sources and absorption",
+    "asked": 6,
+    "notTaught": 3,
+    "words": 297,
+    "need": 3,
+    "ids": [
+     "z0kqwj",
+     "1wpetc7",
+     "mrb80e"
+    ]
+   },
+   {
+    "lesson": "biochemistry-01",
+    "title": "Introduction to Biochemistry and the Design of Metabolism",
+    "section": "Metabolism",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 274,
+    "need": 2,
+    "ids": [
+     "6p73h4",
+     "acp6mf"
+    ]
+   },
+   {
+    "lesson": "biochemistry-02",
+    "title": "Enzymes",
+    "section": "Naming and classification",
+    "asked": 6,
+    "notTaught": 2,
+    "words": 245,
+    "need": 2,
+    "ids": [
+     "1ciq5ef",
+     "arz9aj"
+    ]
+   },
+   {
+    "lesson": "biochemistry-02",
+    "title": "Enzymes",
+    "section": "Enzyme kinetics",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 166,
+    "need": 2,
+    "ids": [
+     "170mfhp",
+     "y9g1f4"
+    ]
+   },
+   {
+    "lesson": "biochemistry-02",
+    "title": "Enzymes",
+    "section": "Ribozymes and enzymes at work",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 210,
+    "need": 2,
+    "ids": [
+     "1m7rf17",
+     "n5jg9a"
+    ]
+   },
+   {
+    "lesson": "biochemistry-03",
+    "title": "Carbohydrate Metabolism and Glycolysis",
+    "section": "Carbohydrate metabolism: the big picture",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 286,
+    "need": 2,
+    "ids": [
+     "1ujx988",
+     "1ndv5te"
+    ]
+   },
+   {
+    "lesson": "biochemistry-03",
+    "title": "Carbohydrate Metabolism and Glycolysis",
+    "section": "The pay-off phase: steps 6–10",
+    "asked": 8,
+    "notTaught": 2,
+    "words": 334,
+    "need": 2,
+    "ids": [
+     "gq94tl",
+     "1vikfq4"
+    ]
+   },
+   {
+    "lesson": "biochemistry-05",
+    "title": "Fructose and Galactose Metabolism",
+    "section": "Disorders of fructose metabolism",
+    "asked": 5,
+    "notTaught": 2,
+    "words": 203,
+    "need": 2,
+    "ids": [
+     "18mrljv",
+     "1m5fy8g"
+    ]
+   },
+   {
+    "lesson": "biochemistry-06",
+    "title": "The Krebs (Citric Acid) Cycle",
+    "section": "An amphibolic cycle and anaplerotic reactions",
+    "asked": 9,
+    "notTaught": 0,
+    "words": 210,
+    "need": 1.9,
+    "ids": []
+   },
+   {
+    "lesson": "biochemistry-05",
+    "title": "Fructose and Galactose Metabolism",
+    "section": "Disorders of galactose metabolism",
+    "asked": 5,
+    "notTaught": 1,
+    "words": 166,
+    "need": 1.4,
+    "ids": [
+     "1m10w56"
+    ]
+   },
+   {
+    "lesson": "biochemistry-03",
+    "title": "Carbohydrate Metabolism and Glycolysis",
+    "section": "The fate of pyruvate",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 75,
+    "need": 1.1,
+    "ids": [
+     "1myxcw2"
+    ]
+   },
+   {
+    "lesson": "biochemistry-01",
+    "title": "Introduction to Biochemistry and the Design of Metabolism",
+    "section": "What biochemistry is",
+    "asked": 4,
+    "notTaught": 1,
+    "words": 217,
+    "need": 1,
+    "ids": [
+     "1wxufe"
+    ]
+   },
+   {
+    "lesson": "biochemistry-01",
+    "title": "Introduction to Biochemistry and the Design of Metabolism",
+    "section": "Regulation of pathways",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 128,
+    "need": 1,
+    "ids": [
+     "hmbm6m"
+    ]
+   },
+   {
+    "lesson": "biochemistry-01",
+    "title": "Introduction to Biochemistry and the Design of Metabolism",
+    "section": "Gibbs free energy and energy currencies",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 301,
+    "need": 1,
+    "ids": [
+     "1j9x99g"
+    ]
+   },
+   {
+    "lesson": "biochemistry-02",
+    "title": "Enzymes",
+    "section": "Structure and the active site",
+    "asked": 7,
+    "notTaught": 1,
+    "words": 356,
+    "need": 1,
+    "ids": [
+     "6qqb4b"
+    ]
+   },
+   {
+    "lesson": "biochemistry-02",
+    "title": "Enzymes",
+    "section": "What changes the rate of an enzyme reaction",
+    "asked": 4,
+    "notTaught": 1,
+    "words": 248,
+    "need": 1,
+    "ids": [
+     "5vtlzu"
+    ]
+   },
+   {
+    "lesson": "biochemistry-03",
+    "title": "Carbohydrate Metabolism and Glycolysis",
+    "section": "How glucose enters cells",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 142,
+    "need": 1,
+    "ids": [
+     "1b4kwna"
+    ]
+   }
+  ]
+ },
+ "anatomy": {
+  "asked": 1222,
+  "taught": 845,
+  "sections": [
+   {
+    "lesson": "anatomy-02",
+    "title": "The Skeleton: Axial and Appendicular",
+    "section": "The upper limb",
+    "asked": 107,
+    "notTaught": 4,
+    "words": 912,
+    "need": 46.1,
+    "ids": [
+     "gtm2r4",
+     "71lsvc",
+     "lv3ft5",
+     "c5ar"
+    ]
+   },
+   {
+    "lesson": "anatomy-02",
+    "title": "The Skeleton: Axial and Appendicular",
+    "section": "The skull",
+    "asked": 66,
+    "notTaught": 14,
+    "words": 511,
+    "need": 40.6,
+    "ids": [
+     "1o80e2j",
+     "7eru02",
+     "1vgz3l8",
+     "y5d8dl",
+     "1smbr4",
+     "18mkxw6",
+     "wbkvu7",
+     "qq34ys",
+     "az32nm",
+     "cn7vfo",
+     "11gdg28",
+     "1d4qd7p",
+     "1xermaz",
+     "1wpfg7"
+    ]
+   },
+   {
+    "lesson": "anatomy-02",
+    "title": "The Skeleton: Axial and Appendicular",
+    "section": "The lower limb",
+    "asked": 69,
+    "notTaught": 14,
+    "words": 866,
+    "need": 37.7,
+    "ids": [
+     "atxgbl",
+     "1cb67ly",
+     "1kk4qmw",
+     "tv4xgw",
+     "adqxqm",
+     "1met51u",
+     "lsmpjn",
+     "2r3a3v",
+     "1rabh5y",
+     "3zzpmj",
+     "qna4yj",
+     "5llajg",
+     "1dungg4",
+     "15cn3mu"
+    ]
+   },
+   {
+    "lesson": "anatomy-02",
+    "title": "The Skeleton: Axial and Appendicular",
+    "section": "Bones: types, shapes and landmarks",
+    "asked": 55,
+    "notTaught": 14,
+    "words": 369,
+    "need": 36.9,
+    "ids": [
+     "1qa30sd",
+     "1lw35at",
+     "1qic7oj",
+     "1onr3tf",
+     "1ki6qw5",
+     "nakb78",
+     "1gw1dt6",
+     "o746hk",
+     "133q42d",
+     "12y5z3x",
+     "prbwe8",
+     "bd2og7",
+     "1fkzlu9",
+     "1e3ve0i"
+    ]
+   },
+   {
+    "lesson": "anatomy-03",
+    "title": "Joints (Arthrology)",
+    "section": "The main joints of the limbs",
+    "asked": 54,
+    "notTaught": 13,
+    "words": 1216,
+    "need": 24.8,
+    "ids": [
+     "4p0h9r",
+     "1lnviag",
+     "pbz2ia",
+     "6z7xzt",
+     "paiuv4",
+     "1scknnk",
+     "14vt2jt",
+     "10s55eq",
+     "y301os",
+     "ggn3eo",
+     "d02yr9",
+     "18qn15w",
+     "1etd288"
+    ]
+   },
+   {
+    "lesson": "anatomy-01",
+    "title": "Introduction to Human Anatomy",
+    "section": "The body systems and the general plan of the body",
+    "asked": 29,
+    "notTaught": 15,
+    "words": 393,
+    "need": 24.6,
+    "ids": [
+     "n1xlx5",
+     "1x9or1j",
+     "youcj3",
+     "v9pfrj",
+     "e2trjs",
+     "awr7tq",
+     "fxjnz4",
+     "1kx1bpr",
+     "1spouhj",
+     "hd15k3",
+     "1lx3k68",
+     "nqx2nd",
+     "1ek6ji8",
+     "122kr5g",
+     "1wzugad"
+    ]
+   },
+   {
+    "lesson": "anatomy-05",
+    "title": "Connective Tissue, Cartilage, Bone and Blood",
+    "section": "Bone tissue",
+    "asked": 33,
+    "notTaught": 14,
+    "words": 485,
+    "need": 24.4,
+    "ids": [
+     "v1nucv",
+     "fww70b",
+     "1vjisk1",
+     "1ptxj66",
+     "f3ocjq",
+     "ace0q8",
+     "4j3akw",
+     "1dbk9k0",
+     "176dys2",
+     "6l0ry4",
+     "1uy9aqi",
+     "1i9rccb",
+     "rnthi2",
+     "1nkux90"
+    ]
+   },
+   {
+    "lesson": "anatomy-02",
+    "title": "The Skeleton: Axial and Appendicular",
+    "section": "The vertebrae, region by region",
+    "asked": 45,
+    "notTaught": 8,
+    "words": 654,
+    "need": 22.3,
+    "ids": [
+     "zpl8xm",
+     "si04mf",
+     "1hnxxau",
+     "n8uewl",
+     "1o23ouj",
+     "4a93ql",
+     "fimzmz",
+     "402x2l"
+    ]
+   },
+   {
+    "lesson": "anatomy-05",
+    "title": "Connective Tissue, Cartilage, Bone and Blood",
+    "section": "Cartilage",
+    "asked": 38,
+    "notTaught": 8,
+    "words": 436,
+    "need": 21.6,
+    "ids": [
+     "1en8zqd",
+     "1m5m8kp",
+     "pga0e8",
+     "7xaf2i",
+     "kyto3h",
+     "dnkgyb",
+     "g6wf0q",
+     "717o7x"
+    ]
+   },
+   {
+    "lesson": "anatomy-09",
+    "title": "Male Reproductive System",
+    "section": "Male infertility terms and assisted reproduction",
+    "asked": 19,
+    "notTaught": 11,
+    "words": 130,
+    "need": 18.9,
+    "ids": [
+     "1clvg6r",
+     "1exizx6",
+     "354xno",
+     "15490kw",
+     "1vl4jzk",
+     "1i3rq6m",
+     "5cj3pk",
+     "kvy8fz",
+     "1s4f7rf",
+     "15oqeid",
+     "pg3k8z"
+    ]
+   },
+   {
+    "lesson": "anatomy-04",
+    "title": "Epithelium and Glands",
+    "section": "Tissues and the epithelium",
+    "asked": 23,
+    "notTaught": 7,
+    "words": 290,
+    "need": 14.9,
+    "ids": [
+     "9rl9cn",
+     "9n47rz",
+     "ga9ntz",
+     "18a14eg",
+     "1vlhrep",
+     "1embhvf",
+     "haq862"
+    ]
+   },
+   {
+    "lesson": "anatomy-05",
+    "title": "Connective Tissue, Cartilage, Bone and Blood",
+    "section": "What connective tissue is",
+    "asked": 21,
+    "notTaught": 7,
+    "words": 228,
+    "need": 14.7,
+    "ids": [
+     "id1re2",
+     "19mo2ni",
+     "1g3hwku",
+     "plw06i",
+     "29qb2m",
+     "19pg5gc",
+     "1cate2a"
+    ]
+   },
+   {
+    "lesson": "anatomy-04",
+    "title": "Epithelium and Glands",
+    "section": "Simple epithelia",
+    "asked": 18,
+    "notTaught": 8,
+    "words": 245,
+    "need": 13.9,
+    "ids": [
+     "tqjtag",
+     "y5v2ih",
+     "1mnn7k3",
+     "17jqyj5",
+     "czo9wu",
+     "12xdilj",
+     "1cu8brw",
+     "d50816"
+    ]
+   },
+   {
+    "lesson": "anatomy-04",
+    "title": "Epithelium and Glands",
+    "section": "Classifying epithelia and their surfaces",
+    "asked": 19,
+    "notTaught": 9,
+    "words": 380,
+    "need": 13.8,
+    "ids": [
+     "atrhoy",
+     "jix4y9",
+     "qgmcm6",
+     "pwezic",
+     "dnrbxc",
+     "10init0",
+     "1idizao",
+     "1rcdfod",
+     "54io6r"
+    ]
+   },
+   {
+    "lesson": "anatomy-02",
+    "title": "The Skeleton: Axial and Appendicular",
+    "section": "The pelvic girdle",
+    "asked": 29,
+    "notTaught": 5,
+    "words": 526,
+    "need": 12.9,
+    "ids": [
+     "1imrafg",
+     "13qokot",
+     "10e0r3s",
+     "1c6ewms",
+     "294lmi"
+    ]
+   },
+   {
+    "lesson": "anatomy-10",
+    "title": "Early Embryology: Fertilisation to Week 3",
+    "section": "Fertilisation",
+    "asked": 19,
+    "notTaught": 8,
+    "words": 427,
+    "need": 12.2,
+    "ids": [
+     "j026ko",
+     "1mwgel6",
+     "8zdwt0",
+     "7te3ce",
+     "n7hfo1",
+     "g3a1l8",
+     "w69wxh",
+     "16rls68"
+    ]
+   },
+   {
+    "lesson": "anatomy-05",
+    "title": "Connective Tissue, Cartilage, Bone and Blood",
+    "section": "Vitamins, hormones and bone disorders",
+    "asked": 18,
+    "notTaught": 7,
+    "words": 401,
+    "need": 11,
+    "ids": [
+     "18ci2u9",
+     "13o01nq",
+     "1m6s1k6",
+     "1g0f48k",
+     "o1u140",
+     "10tf1nf",
+     "5avwgv"
+    ]
+   },
+   {
+    "lesson": "anatomy-07",
+    "title": "Nervous Tissue",
+    "section": "The nervous system and its divisions",
+    "asked": 13,
+    "notTaught": 9,
+    "words": 391,
+    "need": 10.6,
+    "ids": [
+     "1b4py48",
+     "1bnvu6f",
+     "1emm6e7",
+     "12ona6x",
+     "1fni9nc",
+     "3mutfq",
+     "dlqg6o",
+     "16jfnnq",
+     "qe7w53"
+    ]
+   },
+   {
+    "lesson": "anatomy-02",
+    "title": "The Skeleton: Axial and Appendicular",
+    "section": "The vertebral column and its curves",
+    "asked": 19,
+    "notTaught": 5,
+    "words": 327,
+    "need": 10.4,
+    "ids": [
+     "w7jt2t",
+     "vl7k1x",
+     "1fcf3zx",
+     "1w4r412",
+     "pctrsb"
+    ]
+   },
+   {
+    "lesson": "anatomy-08",
+    "title": "Female Reproductive System",
+    "section": "Ovarian follicles",
+    "asked": 16,
+    "notTaught": 7,
+    "words": 398,
+    "need": 10,
+    "ids": [
+     "uifurp",
+     "btrpec",
+     "4xby61",
+     "htk6ax",
+     "vji64w",
+     "1vv4b5w",
+     "1w0hx9s"
+    ]
+   },
+   {
+    "lesson": "anatomy-05",
+    "title": "Connective Tissue, Cartilage, Bone and Blood",
+    "section": "Cells of connective tissue",
+    "asked": 14,
+    "notTaught": 6,
+    "words": 261,
+    "need": 9.7,
+    "ids": [
+     "10g5z8b",
+     "17w75hm",
+     "1yvg2rk",
+     "1ahia33",
+     "12ufiya",
+     "5ogkbn"
+    ]
+   },
+   {
+    "lesson": "anatomy-09",
+    "title": "Male Reproductive System",
+    "section": "Spermatogenesis",
+    "asked": 12,
+    "notTaught": 9,
+    "words": 426,
+    "need": 9.7,
+    "ids": [
+     "11tlb16",
+     "1009kaf",
+     "1lobkrl",
+     "fnld5x",
+     "jrk8ec",
+     "rypw7p",
+     "1c0bndd",
+     "av9bsb",
+     "1d6gxwu"
+    ]
+   },
+   {
+    "lesson": "anatomy-02",
+    "title": "The Skeleton: Axial and Appendicular",
+    "section": "The thoracic cage: sternum and ribs",
+    "asked": 21,
+    "notTaught": 4,
+    "words": 399,
+    "need": 9.5,
+    "ids": [
+     "1iqvgvl",
+     "1rf4za6",
+     "1i4wb60",
+     "1he4esc"
+    ]
+   },
+   {
+    "lesson": "anatomy-05",
+    "title": "Connective Tissue, Cartilage, Bone and Blood",
+    "section": "Bone development and growth",
+    "asked": 19,
+    "notTaught": 5,
+    "words": 425,
+    "need": 9.2,
+    "ids": [
+     "toehbb",
+     "qnl5x0",
+     "q0t07c",
+     "wco28q",
+     "olrlar"
+    ]
+   },
+   {
+    "lesson": "anatomy-04",
+    "title": "Epithelium and Glands",
+    "section": "Glands",
+    "asked": 10,
+    "notTaught": 8,
+    "words": 354,
+    "need": 8.6,
+    "ids": [
+     "w3h1cq",
+     "45n5pb",
+     "e43rkr",
+     "fdjlm9",
+     "1a6uhvx",
+     "1y6c5sx",
+     "172hh7e",
+     "28qgiw"
+    ]
+   }
+  ]
+ },
+ "entomology": {
+  "asked": 105,
+  "taught": 65,
+  "sections": [
+   {
+    "lesson": "entomology-01",
+    "title": "Introduction to Medical Entomology and Insect Biology",
+    "section": "Insect body systems",
+    "asked": 8,
+    "notTaught": 4,
+    "words": 216,
+    "need": 5.3,
+    "ids": [
+     "a6x3b",
+     "1t5u49l",
+     "1m8ejpg",
+     "ve91mj"
+    ]
+   },
+   {
+    "lesson": "entomology-04",
+    "title": "Lice and Bed Bugs",
+    "section": "Louse-borne diseases and control",
+    "asked": 5,
+    "notTaught": 3,
+    "words": 647,
+    "need": 3,
+    "ids": [
+     "1en9hp1",
+     "190tso",
+     "bbewo9"
+    ]
+   },
+   {
+    "lesson": "entomology-01",
+    "title": "Introduction to Medical Entomology and Insect Biology",
+    "section": "Adaptations for parasitism",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 362,
+    "need": 2,
+    "ids": [
+     "yvb5p1",
+     "tfnjpm"
+    ]
+   },
+   {
+    "lesson": "entomology-01",
+    "title": "Introduction to Medical Entomology and Insect Biology",
+    "section": "Insect body parts, development and reproduction: terms to know",
+    "asked": 7,
+    "notTaught": 2,
+    "words": 313,
+    "need": 2,
+    "ids": [
+     "1g3v5ff",
+     "10v3fkv"
+    ]
+   },
+   {
+    "lesson": "entomology-02",
+    "title": "Mosquitoes: Biology, Behaviour and Control",
+    "section": "Control and insecticides",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 414,
+    "need": 2,
+    "ids": [
+     "bxz5qb",
+     "iff5qt"
+    ]
+   },
+   {
+    "lesson": "entomology-03",
+    "title": "Anopheline and Culicine Mosquitoes: Malaria, Filariasis and Arboviruses",
+    "section": "Anopheles: the African malaria mosquito",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 215,
+    "need": 2,
+    "ids": [
+     "1kpg285",
+     "1iqm5i9"
+    ]
+   },
+   {
+    "lesson": "entomology-04",
+    "title": "Lice and Bed Bugs",
+    "section": "Lice: permanent ectoparasites",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 237,
+    "need": 2,
+    "ids": [
+     "dohz4s",
+     "1mao22"
+    ]
+   },
+   {
+    "lesson": "entomology-04",
+    "title": "Lice and Bed Bugs",
+    "section": "The body louse",
+    "asked": 5,
+    "notTaught": 2,
+    "words": 329,
+    "need": 2,
+    "ids": [
+     "19n5fqc",
+     "km53mb"
+    ]
+   },
+   {
+    "lesson": "entomology-harm",
+    "title": "How Arthropods Harm Us: Venoms, Allergies and Injuries",
+    "section": "Stings and venoms",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 284,
+    "need": 2,
+    "ids": [
+     "y8jb0h",
+     "1w53o1t"
+    ]
+   },
+   {
+    "lesson": "entomology-01",
+    "title": "Introduction to Medical Entomology and Insect Biology",
+    "section": "Arthropods and insect orders",
+    "asked": 6,
+    "notTaught": 1,
+    "words": 207,
+    "need": 1.4,
+    "ids": [
+     "7mhp50"
+    ]
+   },
+   {
+    "lesson": "entomology-01",
+    "title": "Introduction to Medical Entomology and Insect Biology",
+    "section": "Growth and metamorphosis",
+    "asked": 6,
+    "notTaught": 1,
+    "words": 232,
+    "need": 1.1,
+    "ids": [
+     "626498"
+    ]
+   },
+   {
+    "lesson": "entomology-01",
+    "title": "Introduction to Medical Entomology and Insect Biology",
+    "section": "What medical entomology is",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 249,
+    "need": 1,
+    "ids": [
+     "1tv9qqx"
+    ]
+   },
+   {
+    "lesson": "entomology-02",
+    "title": "Mosquitoes: Biology, Behaviour and Control",
+    "section": "Diptera and the mosquito family",
+    "asked": 3,
+    "notTaught": 1,
+    "words": 129,
+    "need": 1,
+    "ids": [
+     "1cfipdq"
+    ]
+   },
+   {
+    "lesson": "entomology-02",
+    "title": "Mosquitoes: Biology, Behaviour and Control",
+    "section": "Life cycle",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 194,
+    "need": 1,
+    "ids": [
+     "h3olml"
+    ]
+   },
+   {
+    "lesson": "entomology-02",
+    "title": "Mosquitoes: Biology, Behaviour and Control",
+    "section": "Genera, mating and WHOPES classes",
+    "asked": 3,
+    "notTaught": 1,
+    "words": 128,
+    "need": 1,
+    "ids": [
+     "1hhqz6l"
+    ]
+   },
+   {
+    "lesson": "entomology-03",
+    "title": "Anopheline and Culicine Mosquitoes: Malaria, Filariasis and Arboviruses",
+    "section": "Culicine mosquitoes",
+    "asked": 6,
+    "notTaught": 1,
+    "words": 341,
+    "need": 1,
+    "ids": [
+     "dvpzii"
+    ]
+   },
+   {
+    "lesson": "entomology-03",
+    "title": "Anopheline and Culicine Mosquitoes: Malaria, Filariasis and Arboviruses",
+    "section": "Arboviruses and yellow fever",
+    "asked": 9,
+    "notTaught": 1,
+    "words": 445,
+    "need": 1,
+    "ids": [
+     "vib1en"
+    ]
+   },
+   {
+    "lesson": "entomology-04",
+    "title": "Lice and Bed Bugs",
+    "section": "Bed bugs",
+    "asked": 7,
+    "notTaught": 1,
+    "words": 612,
+    "need": 1,
+    "ids": [
+     "11alhv1"
+    ]
+   },
+   {
+    "lesson": "entomology-05",
+    "title": "Sandflies, Leishmaniasis and the Scabies Mite",
+    "section": "The scabies mite: Sarcoptes scabiei",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 615,
+    "need": 1,
+    "ids": [
+     "ri2c33"
+    ]
+   },
+   {
+    "lesson": "entomology-07",
+    "title": "Ticks: Hard and Soft Ticks",
+    "section": "Ticks at a glance",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 335,
+    "need": 1,
+    "ids": [
+     "qewgpf"
+    ]
+   },
+   {
+    "lesson": "entomology-08",
+    "title": "Cockroaches",
+    "section": "Cockroach biology",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 295,
+    "need": 1,
+    "ids": [
+     "utxtf4"
+    ]
+   },
+   {
+    "lesson": "entomology-10",
+    "title": "Flies and Myiasis",
+    "section": "Enteric, urinary and blood-sucking myiasis",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 314,
+    "need": 1,
+    "ids": [
+     "1r953w1"
+    ]
+   },
+   {
+    "lesson": "entomology-vector-control",
+    "title": "Vector Control: IVM and Mosquito Control",
+    "section": "What integrated vector management is",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 159,
+    "need": 1,
+    "ids": [
+     "1ge2p5l"
+    ]
+   },
+   {
+    "lesson": "entomology-vector-control",
+    "title": "Vector Control: IVM and Mosquito Control",
+    "section": "The IVM process",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 224,
+    "need": 1,
+    "ids": [
+     "adwj4v"
+    ]
+   },
+   {
+    "lesson": "entomology-vector-control",
+    "title": "Vector Control: IVM and Mosquito Control",
+    "section": "Methods of mosquito control",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 252,
+    "need": 1,
+    "ids": [
+     "11abcpu"
+    ]
+   }
+  ]
+ },
+ "cellstruct": {
+  "asked": 80,
+  "taught": 55,
+  "sections": [
+   {
+    "lesson": "cellstruct-01",
+    "title": "Microscopy Fundamentals and Optics",
+    "section": "Resolution and numerical aperture",
+    "asked": 15,
+    "notTaught": 8,
+    "words": 574,
+    "need": 8.3,
+    "ids": [
+     "1qdm7zb",
+     "1yhpue3",
+     "nb935e",
+     "1750si2",
+     "1n67lhc",
+     "bfzdnx",
+     "uk0nce",
+     "ddi00k"
+    ]
+   },
+   {
+    "lesson": "cellstruct-01",
+    "title": "Microscopy Fundamentals and Optics",
+    "section": "Lens defects (aberrations)",
+    "asked": 9,
+    "notTaught": 4,
+    "words": 296,
+    "need": 4.8,
+    "ids": [
+     "dc7qsz",
+     "uy7ejv",
+     "1j2mu7s",
+     "14iehhv"
+    ]
+   },
+   {
+    "lesson": "cellstruct-02",
+    "title": "Light Microscopy Techniques and Electron Microscopy",
+    "section": "Ways of getting contrast with light",
+    "asked": 11,
+    "notTaught": 3,
+    "words": 431,
+    "need": 3.1,
+    "ids": [
+     "184axcp",
+     "15yqkvr",
+     "18isg4w"
+    ]
+   },
+   {
+    "lesson": "cellstruct-03",
+    "title": "Cell Fundamentals",
+    "section": "The cell and cell theory",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 261,
+    "need": 3,
+    "ids": [
+     "bwv6ud",
+     "i2b3bj",
+     "15hk3yj"
+    ]
+   },
+   {
+    "lesson": "cellstruct-02",
+    "title": "Light Microscopy Techniques and Electron Microscopy",
+    "section": "Ultraviolet and fluorescence microscopy",
+    "asked": 6,
+    "notTaught": 2,
+    "words": 262,
+    "need": 2,
+    "ids": [
+     "dov8kf",
+     "xqj08z"
+    ]
+   },
+   {
+    "lesson": "cellstruct-02",
+    "title": "Light Microscopy Techniques and Electron Microscopy",
+    "section": "Electron microscopy",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 404,
+    "need": 2,
+    "ids": [
+     "1srropj",
+     "nch765"
+    ]
+   },
+   {
+    "lesson": "cellstruct-02",
+    "title": "Light Microscopy Techniques and Electron Microscopy",
+    "section": "Preparing specimens",
+    "asked": 5,
+    "notTaught": 2,
+    "words": 628,
+    "need": 2,
+    "ids": [
+     "1760qzl",
+     "1l9dces"
+    ]
+   },
+   {
+    "lesson": "cellstruct-04",
+    "title": "Cytoplasmic Organelles",
+    "section": "Vacuoles, lysosomes, the rough ER and origins",
+    "asked": 5,
+    "notTaught": 0,
+    "words": 83,
+    "need": 1.5,
+    "ids": []
+   },
+   {
+    "lesson": "cellstruct-01",
+    "title": "Microscopy Fundamentals and Optics",
+    "section": "Compound and dissecting microscopes",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 194,
+    "need": 1,
+    "ids": [
+     "3dkvjj"
+    ]
+   },
+   {
+    "lesson": "cellstruct-01",
+    "title": "Microscopy Fundamentals and Optics",
+    "section": "Resolution and useful magnification",
+    "asked": 3,
+    "notTaught": 0,
+    "words": 67,
+    "need": 0.7,
+    "ids": []
+   },
+   {
+    "lesson": "cellstruct-01",
+    "title": "Microscopy Fundamentals and Optics",
+    "section": "Why we need microscopes",
+    "asked": 2,
+    "notTaught": 0,
+    "words": 256,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "cellstruct-01",
+    "title": "Microscopy Fundamentals and Optics",
+    "section": "Magnification, parfocal and working distance",
+    "asked": 4,
+    "notTaught": 0,
+    "words": 177,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "cellstruct-03",
+    "title": "Cell Fundamentals",
+    "section": "Prokaryotes and eukaryotes",
+    "asked": 3,
+    "notTaught": 0,
+    "words": 298,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "cellstruct-04",
+    "title": "Cytoplasmic Organelles",
+    "section": "Lysosomes",
+    "asked": 1,
+    "notTaught": 0,
+    "words": 319,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "cellstruct-04",
+    "title": "Cytoplasmic Organelles",
+    "section": "The nucleus",
+    "asked": 1,
+    "notTaught": 0,
+    "words": 254,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "cellstruct-04",
+    "title": "Cytoplasmic Organelles",
+    "section": "Centrosome and cytoskeleton",
+    "asked": 5,
+    "notTaught": 0,
+    "words": 633,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "cellstruct-05",
+    "title": "Plasma Membrane and Cell Fractionation",
+    "section": "The fluid mosaic membrane",
+    "asked": 1,
+    "notTaught": 0,
+    "words": 303,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "cellstruct-05",
+    "title": "Plasma Membrane and Cell Fractionation",
+    "section": "Cell fractionation: breaking cells",
+    "asked": 1,
+    "notTaught": 0,
+    "words": 300,
+    "need": 0,
+    "ids": []
+   }
+  ]
+ },
+ "biolchem": {
+  "asked": 218,
+  "taught": 141,
+  "sections": [
+   {
+    "lesson": "biolchem-01",
+    "title": "Elemental Composition of Cells",
+    "section": "Where the elements came from",
+    "asked": 12,
+    "notTaught": 4,
+    "words": 280,
+    "need": 6.5,
+    "ids": [
+     "1fhak2e",
+     "1p7xeao",
+     "1wzrt0x",
+     "1iog0se"
+    ]
+   },
+   {
+    "lesson": "biolchem-07",
+    "title": "Proteins",
+    "section": "Amino acids and proteins: points that questions test",
+    "asked": 14,
+    "notTaught": 2,
+    "words": 204,
+    "need": 6.5,
+    "ids": [
+     "1cd90ro",
+     "13lo5gu"
+    ]
+   },
+   {
+    "lesson": "biolchem-04",
+    "title": "Bond Formation and Molecules",
+    "section": "Isomerism",
+    "asked": 11,
+    "notTaught": 6,
+    "words": 626,
+    "need": 6,
+    "ids": [
+     "194lhcg",
+     "1vrfzb7",
+     "1e51whh",
+     "19wmz3t",
+     "18jo04",
+     "17hpooc"
+    ]
+   },
+   {
+    "lesson": "biolchem-02",
+    "title": "Evolution of Living Organisms",
+    "section": "Chemical evolution",
+    "asked": 11,
+    "notTaught": 5,
+    "words": 389,
+    "need": 5.6,
+    "ids": [
+     "1sxm5rl",
+     "1n0hjsx",
+     "1u9g8el",
+     "1ghshw2",
+     "se813e"
+    ]
+   },
+   {
+    "lesson": "biolchem-02",
+    "title": "Evolution of Living Organisms",
+    "section": "Polymers, protocells and metabolism",
+    "asked": 10,
+    "notTaught": 5,
+    "words": 520,
+    "need": 5,
+    "ids": [
+     "1xp3wa3",
+     "z9b2v6",
+     "16s20j1",
+     "1s6wmfp",
+     "rbvd3g"
+    ]
+   },
+   {
+    "lesson": "biolchem-07",
+    "title": "Proteins",
+    "section": "Peptides and protein structure",
+    "asked": 7,
+    "notTaught": 5,
+    "words": 383,
+    "need": 5,
+    "ids": [
+     "1ayowll",
+     "hw8jx5",
+     "sorqew",
+     "182r25j",
+     "1vzhqyk"
+    ]
+   },
+   {
+    "lesson": "biolchem-05",
+    "title": "Carbohydrates",
+    "section": "Monosaccharides",
+    "asked": 11,
+    "notTaught": 4,
+    "words": 385,
+    "need": 4.7,
+    "ids": [
+     "1bpeev9",
+     "q9nt1i",
+     "1g2lnvn",
+     "13u3q2s"
+    ]
+   },
+   {
+    "lesson": "biolchem-03",
+    "title": "Atomic Structure and Periodic Chemistry",
+    "section": "Periodic properties",
+    "asked": 5,
+    "notTaught": 4,
+    "words": 520,
+    "need": 4,
+    "ids": [
+     "1gzmz4z",
+     "1x4rdaz",
+     "3tn6gg",
+     "ut8bxq"
+    ]
+   },
+   {
+    "lesson": "biolchem-06",
+    "title": "Nucleic Acids",
+    "section": "DNA structure",
+    "asked": 6,
+    "notTaught": 4,
+    "words": 400,
+    "need": 4,
+    "ids": [
+     "qnpr57",
+     "lk35yw",
+     "1pujmj1",
+     "21amhk"
+    ]
+   },
+   {
+    "lesson": "biolchem-07",
+    "title": "Proteins",
+    "section": "What proteins do",
+    "asked": 8,
+    "notTaught": 3,
+    "words": 476,
+    "need": 3,
+    "ids": [
+     "2aghek",
+     "15xjngu",
+     "134y9d7"
+    ]
+   },
+   {
+    "lesson": "biolchem-05",
+    "title": "Carbohydrates",
+    "section": "Disaccharides",
+    "asked": 8,
+    "notTaught": 1,
+    "words": 197,
+    "need": 2.5,
+    "ids": [
+     "15v94ik"
+    ]
+   },
+   {
+    "lesson": "biolchem-02",
+    "title": "Evolution of Living Organisms",
+    "section": "What is life?",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 237,
+    "need": 2,
+    "ids": [
+     "7a2q7w",
+     "16f8yzq"
+    ]
+   },
+   {
+    "lesson": "biolchem-04",
+    "title": "Bond Formation and Molecules",
+    "section": "Polarity and intermolecular forces",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 415,
+    "need": 2,
+    "ids": [
+     "1rfc55",
+     "i2jjy"
+    ]
+   },
+   {
+    "lesson": "biolchem-05",
+    "title": "Carbohydrates",
+    "section": "Polysaccharides",
+    "asked": 9,
+    "notTaught": 2,
+    "words": 365,
+    "need": 2,
+    "ids": [
+     "ubga4v",
+     "19wt9ty"
+    ]
+   },
+   {
+    "lesson": "biolchem-06",
+    "title": "Nucleic Acids",
+    "section": "Nucleotides",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 286,
+    "need": 2,
+    "ids": [
+     "1siyfnw",
+     "klesu7"
+    ]
+   },
+   {
+    "lesson": "biolchem-06",
+    "title": "Nucleic Acids",
+    "section": "RNA and nucleotide analogues",
+    "asked": 6,
+    "notTaught": 2,
+    "words": 345,
+    "need": 2,
+    "ids": [
+     "vh0ub3",
+     "om04aa"
+    ]
+   },
+   {
+    "lesson": "biolchem-07",
+    "title": "Proteins",
+    "section": "Amino acids",
+    "asked": 8,
+    "notTaught": 2,
+    "words": 407,
+    "need": 2,
+    "ids": [
+     "u8oxeo",
+     "6fyjtg"
+    ]
+   },
+   {
+    "lesson": "biolchem-08",
+    "title": "Enzymes",
+    "section": "What enzymes do",
+    "asked": 3,
+    "notTaught": 2,
+    "words": 301,
+    "need": 2,
+    "ids": [
+     "grqxqn",
+     "hnw1vx"
+    ]
+   },
+   {
+    "lesson": "biolchem-10",
+    "title": "Lipids",
+    "section": "Membrane lipids",
+    "asked": 5,
+    "notTaught": 2,
+    "words": 317,
+    "need": 2,
+    "ids": [
+     "1tftyff",
+     "yln2cf"
+    ]
+   },
+   {
+    "lesson": "biolchem-08",
+    "title": "Enzymes",
+    "section": "Isoenzymes, cofactors and vitamins",
+    "asked": 6,
+    "notTaught": 1,
+    "words": 175,
+    "need": 1.8,
+    "ids": [
+     "5l74mu"
+    ]
+   },
+   {
+    "lesson": "biolchem-01",
+    "title": "Elemental Composition of Cells",
+    "section": "Elements in cells",
+    "asked": 7,
+    "notTaught": 1,
+    "words": 406,
+    "need": 1,
+    "ids": [
+     "evaqbj"
+    ]
+   },
+   {
+    "lesson": "biolchem-02",
+    "title": "Evolution of Living Organisms",
+    "section": "Theories of the origin of life",
+    "asked": 6,
+    "notTaught": 1,
+    "words": 375,
+    "need": 1,
+    "ids": [
+     "1djhjqt"
+    ]
+   },
+   {
+    "lesson": "biolchem-03",
+    "title": "Atomic Structure and Periodic Chemistry",
+    "section": "From Democritus to the quantum atom",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 436,
+    "need": 1,
+    "ids": [
+     "18q7uts"
+    ]
+   },
+   {
+    "lesson": "biolchem-03",
+    "title": "Atomic Structure and Periodic Chemistry",
+    "section": "Quantum numbers and electron configuration",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 299,
+    "need": 1,
+    "ids": [
+     "1yfjlsz"
+    ]
+   },
+   {
+    "lesson": "biolchem-03",
+    "title": "Atomic Structure and Periodic Chemistry",
+    "section": "The periodic table",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 185,
+    "need": 1,
+    "ids": [
+     "yclpv3"
+    ]
+   }
+  ]
+ },
+ "medgen": {
+  "asked": 4644,
+  "taught": 2518,
+  "sections": [
+   {
+    "lesson": "medgen-history",
+    "title": "History and Foundations of Genetics",
+    "section": "Landmarks in the history of genetics",
+    "asked": 217,
+    "notTaught": 129,
+    "words": 656,
+    "need": 229.3,
+    "ids": [
+     "cx3ryr",
+     "wv4uiq",
+     "1ogio7",
+     "wbd9d9",
+     "1lgh818",
+     "5o90zb",
+     "t1kaom",
+     "cjnav",
+     "14th1u5",
+     "1ca7ybu",
+     "1k1snje",
+     "1i88fa9",
+     "1h8tuwp",
+     "kcjcat",
+     "xjx3x1",
+     "1a7isyp",
+     "1ltowj2",
+     "qfpgpu",
+     "191zmfe",
+     "2qv642",
+     "2xr7c",
+     "1pmytaz",
+     "zhez7q",
+     "11z3jwy",
+     "b0ezsf",
+     "6aliws",
+     "1p44lc2",
+     "iypgwb",
+     "10lb9be",
+     "1sp3bs8",
+     "12ufg1n",
+     "dzvfrw",
+     "1fd859r",
+     "y9jtay",
+     "1sx6xf3",
+     "lvioow",
+     "1b730go",
+     "ihsgxk",
+     "1i5z27t",
+     "53gig",
+     "1v7s2by",
+     "cus3dk",
+     "35hxp1",
+     "1u2judv",
+     "9l251i",
+     "dmgyx0",
+     "2b5fd9",
+     "6180e4",
+     "29b62e",
+     "3d643f",
+     "9fc34c",
+     "9d7f0e",
+     "90ac86",
+     "11616d",
+     "0e5123",
+     "03fbe8",
+     "a177f2",
+     "c39d79",
+     "0180ea",
+     "996640",
+     "f83890",
+     "be5862",
+     "c805fc",
+     "3855ef",
+     "99f2da",
+     "92ea38",
+     "a03bfc",
+     "0f901d",
+     "c75d45",
+     "fab6d1",
+     "09fb51",
+     "1afbed",
+     "f0b4d2",
+     "a63c91",
+     "1150b7",
+     "6f8a14",
+     "00e2ee",
+     "345108",
+     "3dfaef",
+     "bb4978",
+     "cb9136",
+     "590ed4",
+     "e5ed29",
+     "70c753",
+     "724423",
+     "30cf8c",
+     "5f911c",
+     "64aed5",
+     "8deeea",
+     "0f77f2",
+     "8d2a7d",
+     "f0c81b",
+     "82cfbd",
+     "e8a9d9",
+     "c60a71",
+     "7d6d36",
+     "7d68e9",
+     "d9bbb4",
+     "062fd2",
+     "334e6a",
+     "fdb90b",
+     "d9dd09",
+     "7c0025",
+     "e55e28",
+     "f52fae",
+     "678cf3",
+     "1d78ad",
+     "4c9a82",
+     "cb213b",
+     "30dd2d",
+     "2c4762",
+     "9e6dec",
+     "be9791",
+     "07eb20",
+     "68bb20",
+     "6e85c7",
+     "23d3b5",
+     "71b165",
+     "d5722a",
+     "7aaf6f",
+     "21df13",
+     "0c2a5e",
+     "b09df4",
+     "e20ea9",
+     "f79795",
+     "4bc6c8",
+     "65cb32",
+     "c12e12",
+     "7ca680"
+    ]
+   },
+   {
+    "lesson": "medgen-02",
+    "title": "Chromatin, Chromosome Structure and Karyotype",
+    "section": "The nucleus and special chromosomes",
+    "asked": 216,
+    "notTaught": 109,
+    "words": 792,
+    "need": 207.1,
+    "ids": [
+     "1lvk3gw",
+     "1x9hai7",
+     "1tiu3z9",
+     "12kgesq",
+     "53mwa6",
+     "5z5bwu",
+     "50bo7g",
+     "sd72qx",
+     "104fw2i",
+     "uu41by",
+     "18g9zc7",
+     "1otdldm",
+     "1o5uzox",
+     "c0ipls",
+     "43zdbn",
+     "2wldya",
+     "qxczoe",
+     "207cq3",
+     "16h8u8u",
+     "1546ir7",
+     "pmecw1",
+     "v6lqam",
+     "2ra653",
+     "1dhrz57",
+     "14annw4",
+     "9a5vgo",
+     "4sug47",
+     "qgizgm",
+     "15nskhi",
+     "1gr26dk",
+     "pfiiiu",
+     "c02883",
+     "3e3cfc",
+     "e07604",
+     "65f812",
+     "377ac2",
+     "3839dd",
+     "0186bd",
+     "d3991c",
+     "a8b23b",
+     "2b0434",
+     "638f9a",
+     "448c64",
+     "9554e5",
+     "a761aa",
+     "2256ea",
+     "1b06a8",
+     "5fa5b6",
+     "52839e",
+     "3c8fbd",
+     "5faddf",
+     "afe549",
+     "5f2a85",
+     "1da557",
+     "88ab77",
+     "70e897",
+     "a15def",
+     "53cce4",
+     "6b1150",
+     "9e4743",
+     "e5677f",
+     "8aed97",
+     "38e4a4",
+     "2f2364",
+     "7d93f6",
+     "cf882e",
+     "833e54",
+     "73b30a",
+     "eb8ace",
+     "dc6108",
+     "e6d74e",
+     "b8c454",
+     "6f4070",
+     "33a58b",
+     "36b69a",
+     "7379ea",
+     "9265ed",
+     "f2d040",
+     "1e0e36",
+     "5990d2",
+     "3e3b80",
+     "109bc3",
+     "bf2e42",
+     "5bb112",
+     "8e396b",
+     "90705f",
+     "919fb7",
+     "84231b",
+     "35309d",
+     "42c43d",
+     "83fbce",
+     "309a71",
+     "c951a1",
+     "a291f5",
+     "d23a05",
+     "13540f",
+     "dca9c5",
+     "870cf7",
+     "15e227",
+     "f5fd42",
+     "edc9c7",
+     "dbab90",
+     "a0b602",
+     "4abf96",
+     "100662",
+     "47d9e1",
+     "a056eb",
+     "2dee81",
+     "105fa3"
+    ]
+   },
+   {
+    "lesson": "medgen-03",
+    "title": "Cell Cycle, Mitosis and Meiosis",
+    "section": "More on the cell cycle and division",
+    "asked": 222,
+    "notTaught": 98,
+    "words": 788,
+    "need": 199.2,
+    "ids": [
+     "zvjpk3",
+     "18vpm55",
+     "l3mt1a",
+     "1qd9eo4",
+     "19ugaq",
+     "1yksrxw",
+     "yq1os9",
+     "xcwzvk",
+     "85np34",
+     "12054t5",
+     "k7sxwt",
+     "1gt51gw",
+     "pn29z5",
+     "jor2gl",
+     "vgyp7",
+     "1u4fi2s",
+     "19x8evh",
+     "1tjnjai",
+     "15jtkvb",
+     "1sy9u1s",
+     "hu1w36",
+     "8za2th",
+     "y5jpog",
+     "1d68jqf",
+     "90t7ef",
+     "185e3c",
+     "33f854",
+     "7d95cf",
+     "0209fe",
+     "445f29",
+     "513f8f",
+     "50bc8a",
+     "1e6e72",
+     "6f95ed",
+     "7fa61e",
+     "7d589d",
+     "4ac51a",
+     "f3ce10",
+     "f0cb78",
+     "df5b54",
+     "c3a8c8",
+     "4e2d3c",
+     "0deada",
+     "6d8acd",
+     "74755a",
+     "2e7397",
+     "fe1d06",
+     "853c93",
+     "3cc0d1",
+     "46e231",
+     "15ad2f",
+     "a6c1b9",
+     "045c8a",
+     "61b76d",
+     "ff6db2",
+     "548aca",
+     "68393e",
+     "8ee655",
+     "4defed",
+     "81cd50",
+     "11ec36",
+     "7ac3b1",
+     "0d6ca8",
+     "142cd4",
+     "e9c218",
+     "b26ddb",
+     "181476",
+     "1f5371",
+     "e69d3e",
+     "1830da",
+     "1baa66",
+     "dad38c",
+     "f122ac",
+     "f77b3e",
+     "e449cb",
+     "07480a",
+     "23be65",
+     "cdae46",
+     "cfcf5e",
+     "7c3103",
+     "f48d65",
+     "0f380d",
+     "d6d35a",
+     "be1957",
+     "fb4f1e",
+     "47227d",
+     "75f528",
+     "c53ca5",
+     "5cb071",
+     "daf301",
+     "c0eb33",
+     "e20b05",
+     "2b0cde",
+     "47a23a",
+     "6e1f45",
+     "c50d93",
+     "a52595",
+     "c02a8c"
+    ]
+   },
+   {
+    "lesson": "medgen-04",
+    "title": "Mendelian Genetics and Inheritance Patterns",
+    "section": "Mendel and his two laws",
+    "asked": 152,
+    "notTaught": 65,
+    "words": 350,
+    "need": 136.6,
+    "ids": [
+     "1ldrsw5",
+     "1lrv5u4",
+     "1qgehde",
+     "1adiplu",
+     "12p6yaa",
+     "3r19mt",
+     "170xo7g",
+     "15002d6",
+     "1dn5e82",
+     "1imprx7",
+     "58cv9a",
+     "1ys86i2",
+     "mg-geneint-ratio",
+     "mg-geneint-purple-genotype",
+     "6ef371",
+     "8aaed0",
+     "77f8c1",
+     "588d81",
+     "94455d",
+     "7978ff",
+     "ee3b76",
+     "f31988",
+     "0f9587",
+     "792a95",
+     "aba24f",
+     "f33057",
+     "7e5a37",
+     "99be4f",
+     "b17f46",
+     "d2cbff",
+     "670d7e",
+     "39d10a",
+     "091ef1",
+     "2ac27c",
+     "118748",
+     "9a1011",
+     "41e28c",
+     "eb3081",
+     "86f48a",
+     "aa2303",
+     "21b0c7",
+     "4dfe23",
+     "5f3dba",
+     "254a4e",
+     "8dea69",
+     "00bca1",
+     "c50294",
+     "813d2a",
+     "c54871",
+     "ac76b2",
+     "2e3130",
+     "bbc010",
+     "979d3a",
+     "dc002f",
+     "ee7e9f",
+     "7c5f4d",
+     "57499f",
+     "d85c42",
+     "9af98f",
+     "f019e7",
+     "d6390c",
+     "366de5",
+     "e0dd8a",
+     "7554f9",
+     "2ef985"
+    ]
+   },
+   {
+    "lesson": "medgen-genomics",
+    "title": "Genomics, Repeated DNA, Transposons and DNA Fingerprinting",
+    "section": "Transposons: jumping genes",
+    "asked": 147,
+    "notTaught": 66,
+    "words": 571,
+    "need": 132.4,
+    "ids": [
+     "iajq15",
+     "sug5ft",
+     "17rym02",
+     "24nd10",
+     "1hnngys",
+     "sznhn2",
+     "h6ijuc",
+     "1cfu8g2",
+     "b1jdeu",
+     "12w6xay",
+     "14tzft5",
+     "v2why4",
+     "15zu7vl",
+     "e44a39",
+     "11ivtd1",
+     "yq24kr",
+     "177qh2i",
+     "9efda4",
+     "53e5aa",
+     "ba00ff",
+     "19efb7",
+     "eb8aee",
+     "afbc96",
+     "af32be",
+     "312fa4",
+     "f6fdb6",
+     "36751d",
+     "f28aeb",
+     "a70b46",
+     "aa9c31",
+     "9e828f",
+     "26ef9a",
+     "4d00c9",
+     "772902",
+     "dcbe36",
+     "3b9511",
+     "66091f",
+     "4d62db",
+     "b4a73f",
+     "51be33",
+     "82f44e",
+     "a35933",
+     "fa76d0",
+     "57d1c0",
+     "09ae2f",
+     "326773",
+     "b9ea96",
+     "260d02",
+     "64d0fd",
+     "a05b3f",
+     "8cb520",
+     "11486f",
+     "7cdc94",
+     "7b6273",
+     "f465fa",
+     "5a7493",
+     "9123d3",
+     "00b323",
+     "2851fe",
+     "fbd1a9",
+     "73354f",
+     "aaf869",
+     "477dd4",
+     "a8a58e",
+     "e2b281",
+     "18d63d"
+    ]
+   },
+   {
+    "lesson": "medgen-06",
+    "title": "Molecular Genetics: Gene Structure and Mutation",
+    "section": "Mutations",
+    "asked": 129,
+    "notTaught": 57,
+    "words": 447,
+    "need": 115.9,
+    "ids": [
+     "14ffsyr",
+     "1r714ed",
+     "wyf9fy",
+     "1lddftc",
+     "1d76tbh",
+     "1ka09wo",
+     "1fm7x99",
+     "v3wc39",
+     "15cyl11",
+     "16kof14",
+     "1fkxqfh",
+     "ut1jmi",
+     "1lp46zs",
+     "457cc5",
+     "61a83f",
+     "93fe72",
+     "b238f6",
+     "5b2e4c",
+     "abdf9a",
+     "348dc9",
+     "298dd9",
+     "7d6218",
+     "dd1e73",
+     "8c0932",
+     "1aa2d3",
+     "2bf10d",
+     "aba685",
+     "028316",
+     "b394d7",
+     "50a496",
+     "d6bdd8",
+     "60d0ee",
+     "059ed4",
+     "b0fb52",
+     "88cccc",
+     "9d044d",
+     "c8c768",
+     "37582d",
+     "d2c44f",
+     "32d2f9",
+     "af47f2",
+     "6cc39e",
+     "52303f",
+     "7d2f04",
+     "bea2aa",
+     "51f303",
+     "9278e2",
+     "766bc2",
+     "ff1cd1",
+     "325e3d",
+     "73a7aa",
+     "9604e3",
+     "6ef42b",
+     "711c94",
+     "047d8a",
+     "420aaf",
+     "2c7d98"
+    ]
+   },
+   {
+    "lesson": "medgen-08",
+    "title": "Gene Regulation and Biostatistics for Genetics",
+    "section": "Regulating genes",
+    "asked": 112,
+    "notTaught": 64,
+    "words": 574,
+    "need": 112.8,
+    "ids": [
+     "cmdjst",
+     "2xzz6w",
+     "1ezuqr3",
+     "14wvd9y",
+     "1co75mv",
+     "64gxyp",
+     "3mf4mz",
+     "g38w7t",
+     "q9hfv1",
+     "ol4te2",
+     "1xk4n1w",
+     "5330c5",
+     "cf5d1e",
+     "bde60a",
+     "807752",
+     "cbe01e",
+     "e727da",
+     "c05f25",
+     "0555c1",
+     "eb20cf",
+     "0012c0",
+     "c1c870",
+     "555ae6",
+     "629094",
+     "017664",
+     "25bbd6",
+     "5b9468",
+     "14e8f2",
+     "42d461",
+     "a84177",
+     "2d5be3",
+     "fc0af1",
+     "ad1b6f",
+     "adb515",
+     "12f253",
+     "90ee5a",
+     "37db50",
+     "7c0aa7",
+     "0a9b83",
+     "5b92eb",
+     "116f0a",
+     "c58219",
+     "234545",
+     "dbf36b",
+     "c8e21d",
+     "bf66ea",
+     "72a075",
+     "2ba0af",
+     "67195d",
+     "a3a2f7",
+     "f13df5",
+     "87d08e",
+     "5f2f58",
+     "eb5b40",
+     "7d048b",
+     "efc57b",
+     "58c0cc",
+     "16835e",
+     "0bd444",
+     "42e130",
+     "811743",
+     "11ea23",
+     "448e0c",
+     "2c4a34"
+    ]
+   },
+   {
+    "lesson": "medgen-04",
+    "title": "Mendelian Genetics and Inheritance Patterns",
+    "section": "Beyond simple dominance",
+    "asked": 139,
+    "notTaught": 46,
+    "words": 420,
+    "need": 110.3,
+    "ids": [
+     "dl58b3",
+     "196xy3s",
+     "19dyiua",
+     "1s2q8gz",
+     "18d0hyf",
+     "1vh9g1h",
+     "o05rdz",
+     "im81bk",
+     "492qgy",
+     "18480ys",
+     "mho8jz",
+     "1iqpnfj",
+     "180bmi4",
+     "qnrrc6",
+     "14bvury",
+     "q21hp0",
+     "mg-geneint-type",
+     "9ad03c",
+     "6ec104",
+     "49856e",
+     "e468a9",
+     "81745f",
+     "c29e56",
+     "bee1e6",
+     "2056ce",
+     "773c22",
+     "9c5787",
+     "a7861c",
+     "f5c17b",
+     "dc67a7",
+     "4865b5",
+     "7df3c9",
+     "cedbd9",
+     "964d65",
+     "1240a1",
+     "c3dfd4",
+     "5f2013",
+     "b49df0",
+     "34ad23",
+     "a245af",
+     "52e28c",
+     "eda0ba",
+     "6367cf",
+     "1d7bf2",
+     "0c0e56",
+     "734185"
+    ]
+   },
+   {
+    "lesson": "medgen-04",
+    "title": "Mendelian Genetics and Inheritance Patterns",
+    "section": "Crosses and ratios",
+    "asked": 116,
+    "notTaught": 50,
+    "words": 560,
+    "need": 101,
+    "ids": [
+     "18bojkv",
+     "xmyad7",
+     "f38qtb",
+     "6y99wi",
+     "19kc7cq",
+     "wuoshd",
+     "1fg5ir1",
+     "18ijxlr",
+     "gxki6i",
+     "13luiow",
+     "0c8f7f",
+     "237c06",
+     "441ab7",
+     "b1e3f5",
+     "40c598",
+     "036243",
+     "3c1ae7",
+     "d8d555",
+     "567082",
+     "ad8171",
+     "874ae4",
+     "5ccb65",
+     "bfc90f",
+     "e4f9a0",
+     "09211a",
+     "eaeead",
+     "fede0b",
+     "60bafe",
+     "240bac",
+     "aefd61",
+     "df1f81",
+     "1360f0",
+     "cfb33c",
+     "585a09",
+     "c56f27",
+     "8d6904",
+     "e4fcbc",
+     "003acc",
+     "128f20",
+     "f56c55",
+     "136bd0",
+     "559621",
+     "f625d9",
+     "6307fe",
+     "6bbd5d",
+     "aaaf41",
+     "96a490",
+     "6c748d",
+     "11a346",
+     "427e98"
+    ]
+   },
+   {
+    "lesson": "medgen-02",
+    "title": "Chromatin, Chromosome Structure and Karyotype",
+    "section": "The human karyotype",
+    "asked": 107,
+    "notTaught": 41,
+    "words": 383,
+    "need": 89.7,
+    "ids": [
+     "1gv5a7r",
+     "1rcvdhv",
+     "csrm1",
+     "jo7qpn",
+     "icgjpk",
+     "1vw87ga",
+     "1f9hfzr",
+     "w50fx2",
+     "d4ktv2",
+     "f00f5k",
+     "14tjt00",
+     "1hqmdr8",
+     "tew4ql",
+     "1mypqib",
+     "1bvxjdu",
+     "132xns0",
+     "2iqiun",
+     "c8545d",
+     "fbdc04",
+     "780f5d",
+     "d3212d",
+     "f7747f",
+     "31a936",
+     "195ce4",
+     "083992",
+     "9fffa5",
+     "a6c5e7",
+     "5bfc5e",
+     "ef12db",
+     "26f00f",
+     "b65c70",
+     "4e802b",
+     "8c69ef",
+     "335317",
+     "e87499",
+     "0aa9a9",
+     "02d8d4",
+     "bb6640",
+     "c0844e",
+     "eb81c8",
+     "ae7637"
+    ]
+   },
+   {
+    "lesson": "medgen-04",
+    "title": "Mendelian Genetics and Inheritance Patterns",
+    "section": "Pedigrees and linkage",
+    "asked": 88,
+    "notTaught": 47,
+    "words": 375,
+    "need": 86.3,
+    "ids": [
+     "5r1k7z",
+     "1rlqtru",
+     "15w7wwu",
+     "b2qbgn",
+     "qykm3h",
+     "479fpu",
+     "1wok0qa",
+     "rxaotb",
+     "1s8rlnz",
+     "1ppriyg",
+     "1xdk2h0",
+     "1gqtjmt",
+     "129774",
+     "874183",
+     "afd9da",
+     "f2cc7f",
+     "cf21ef",
+     "22a048",
+     "77ac3f",
+     "a87a12",
+     "32bb7a",
+     "69439b",
+     "0f09be",
+     "f54f0a",
+     "211a1b",
+     "a85498",
+     "0f9297",
+     "2221a7",
+     "8caa29",
+     "90f464",
+     "33cad9",
+     "e1e65e",
+     "186888",
+     "55dcc2",
+     "5cc66b",
+     "a8c55c",
+     "b1a8d9",
+     "fdd6d0",
+     "96a264",
+     "ce5f56",
+     "c34852",
+     "814f5f",
+     "97f571",
+     "699b56",
+     "7e93fd",
+     "8ad577",
+     "704ea1"
+    ]
+   },
+   {
+    "lesson": "medgen-history",
+    "title": "History and Foundations of Genetics",
+    "section": "Before Mendel",
+    "asked": 76,
+    "notTaught": 49,
+    "words": 169,
+    "need": 84.9,
+    "ids": [
+     "1wck2m8",
+     "la8b0b",
+     "8d0edc",
+     "84b575",
+     "44a1d6",
+     "e3aec6",
+     "7631d5",
+     "8ca51b",
+     "ba5273",
+     "3e0bca",
+     "795263",
+     "e6f214",
+     "0b0e78",
+     "1c708e",
+     "515349",
+     "66a1b8",
+     "d32c98",
+     "21cd1f",
+     "5f789e",
+     "f4e5e2",
+     "3c23f3",
+     "8e8a43",
+     "7c238f",
+     "93993e",
+     "075e8f",
+     "0ca8be",
+     "fd4aa9",
+     "7d01a5",
+     "d98007",
+     "681777",
+     "d941bf",
+     "1639af",
+     "6c4526",
+     "41c81f",
+     "3d3a28",
+     "aa6e9c",
+     "6704f2",
+     "0483af",
+     "13d410",
+     "d3d090",
+     "711ce3",
+     "9faca6",
+     "b0da2a",
+     "10e48e",
+     "a5350f",
+     "8b6354",
+     "32fed3",
+     "68e118",
+     "09950a"
+    ]
+   },
+   {
+    "lesson": "medgen-microdeletion",
+    "title": "Microdeletion Syndromes, Imprinting and Chromosomal Microarray",
+    "section": "How microdeletions are detected",
+    "asked": 73,
+    "notTaught": 50,
+    "words": 349,
+    "need": 82.1,
+    "ids": [
+     "h8vio6",
+     "1o0x5lu",
+     "1dtz3to",
+     "1vkink1",
+     "1gj22dl",
+     "15704z8",
+     "1yaidf6",
+     "1q4mzw0",
+     "niilj",
+     "5cdb18",
+     "69ec86",
+     "5465cb",
+     "9cf1e7",
+     "0a179a",
+     "3bbadd",
+     "26eed4",
+     "fb8bb6",
+     "222b39",
+     "3afebc",
+     "a98ab6",
+     "d04da8",
+     "61dbd5",
+     "b8e9ef",
+     "d48809",
+     "974e5b",
+     "aeed72",
+     "776e2c",
+     "3e0f7a",
+     "1ca42c",
+     "df06ac",
+     "949ede",
+     "6c1482",
+     "7a4a25",
+     "b0118d",
+     "559b11",
+     "805fbb",
+     "5ecef3",
+     "838f57",
+     "8da233",
+     "d19b48",
+     "70eb95",
+     "d6024a",
+     "ccd198",
+     "aef62d",
+     "154c58",
+     "e0ec82",
+     "b99ef8",
+     "ba0918",
+     "f1a5c1",
+     "4cbf5f"
+    ]
+   },
+   {
+    "lesson": "medgen-history",
+    "title": "History and Foundations of Genetics",
+    "section": "Chromosomes, genes and DNA",
+    "asked": 82,
+    "notTaught": 34,
+    "words": 327,
+    "need": 70.9,
+    "ids": [
+     "1l576xk",
+     "22loca",
+     "x6bcvf",
+     "1fcgrue",
+     "2zncrw",
+     "1vwonzr",
+     "z98tud",
+     "5sz14d",
+     "13avqut",
+     "cur95j",
+     "1e18r49",
+     "067378",
+     "3f2b3e",
+     "c9e183",
+     "6345c7",
+     "cffcd0",
+     "34c861",
+     "9b26d0",
+     "43195f",
+     "f26422",
+     "fe262c",
+     "010d9e",
+     "867a66",
+     "14f61a",
+     "7908b8",
+     "9f4bf0",
+     "fa5ce8",
+     "064104",
+     "9aa117",
+     "8173c4",
+     "18dce7",
+     "16eeb0",
+     "b1ed68",
+     "d3f3ca"
+    ]
+   },
+   {
+    "lesson": "medgen-05",
+    "title": "Sex Determination, Sex-Linkage, Blood Groups and Syndromes",
+    "section": "Chromosome syndromes",
+    "asked": 81,
+    "notTaught": 32,
+    "words": 353,
+    "need": 68.1,
+    "ids": [
+     "2hqfou",
+     "50mbtw",
+     "v9hno5",
+     "1cicww4",
+     "1tmeu9w",
+     "1d76ngc",
+     "1q5wqgy",
+     "twyzqz",
+     "1e4vyxb",
+     "tdh0q6",
+     "4y7h25",
+     "cmlfi6",
+     "rnwoua",
+     "5a803b",
+     "61db62",
+     "251bc8",
+     "1032e1",
+     "ed2c23",
+     "42861e",
+     "99d8f4",
+     "231d53",
+     "be9da9",
+     "2e17ea",
+     "fecda6",
+     "31bc8c",
+     "ea8f29",
+     "3e35d2",
+     "a76c90",
+     "19daba",
+     "d0227e",
+     "c6a33e",
+     "056595"
+    ]
+   },
+   {
+    "lesson": "medgen-03",
+    "title": "Cell Cycle, Mitosis and Meiosis",
+    "section": "Meiosis",
+    "asked": 83,
+    "notTaught": 29,
+    "words": 409,
+    "need": 65.4,
+    "ids": [
+     "c8id46",
+     "13vezho",
+     "2f2b42",
+     "272fec",
+     "35ff30",
+     "85007d",
+     "e8116d",
+     "3edf29",
+     "5e0e47",
+     "e81f27",
+     "201fa6",
+     "5e121d",
+     "f7dd87",
+     "1d5520",
+     "2fb563",
+     "337bbc",
+     "4db7d1",
+     "4c611d",
+     "34133a",
+     "17ff1b",
+     "7952e7",
+     "902d62",
+     "f1ef83",
+     "b714b5",
+     "a11fcf",
+     "147f17",
+     "df53a8",
+     "bf4dbb",
+     "2551bb"
+    ]
+   },
+   {
+    "lesson": "medgen-microdeletion",
+    "title": "Microdeletion Syndromes, Imprinting and Chromosomal Microarray",
+    "section": "The deletion and duplication syndromes to know",
+    "asked": 63,
+    "notTaught": 34,
+    "words": 450,
+    "need": 59.9,
+    "ids": [
+     "1i0ow7e",
+     "19rfh2y",
+     "172hgdv",
+     "1jymcm1",
+     "a7d8b0",
+     "ea1a93",
+     "4a7b13",
+     "497d5f",
+     "2bdbb4",
+     "139e9c",
+     "e0ddf6",
+     "43bc49",
+     "7f3b5d",
+     "ce0c1b",
+     "ceeb17",
+     "48e0db",
+     "4c05b0",
+     "cc7c0e",
+     "0b86c6",
+     "f43ab3",
+     "f9c842",
+     "ea8472",
+     "959777",
+     "d5c5a5",
+     "bca0b5",
+     "57b705",
+     "d38e5c",
+     "497f57",
+     "394973",
+     "2d9717",
+     "9cd71d",
+     "0bc7dc",
+     "01b13a",
+     "086417"
+    ]
+   },
+   {
+    "lesson": "medgen-probability",
+    "title": "Probability, Chi-square, Pedigrees and Mitochondrial Inheritance",
+    "section": "Mitochondrial inheritance and disease",
+    "asked": 64,
+    "notTaught": 34,
+    "words": 549,
+    "need": 59.1,
+    "ids": [
+     "1k24gkw",
+     "1s6f4dv",
+     "n81gcj",
+     "d0mx96",
+     "1q3vapn",
+     "z161nt",
+     "fn7zpc",
+     "1zrjdv",
+     "um93ez",
+     "uzrhp2",
+     "vkp4lg",
+     "30k90",
+     "gj5huo",
+     "16w8e27",
+     "12bce3",
+     "0fa220",
+     "87cc07",
+     "422a0e",
+     "6a0910",
+     "1b017b",
+     "f983a2",
+     "2810c7",
+     "28f540",
+     "afcc1f",
+     "438cdf",
+     "4900e0",
+     "795707",
+     "ca0301",
+     "987733",
+     "046ccf",
+     "2d9a49",
+     "820a07",
+     "e1d9b2",
+     "630ff5"
+    ]
+   },
+   {
+    "lesson": "medgen-microdeletion",
+    "title": "Microdeletion Syndromes, Imprinting and Chromosomal Microarray",
+    "section": "Deletions, duplications and how they arise",
+    "asked": 58,
+    "notTaught": 33,
+    "words": 344,
+    "need": 57.7,
+    "ids": [
+     "qg7p2y",
+     "1l5t29u",
+     "if65y9",
+     "1pgtf5o",
+     "148m3fx",
+     "8hfy44",
+     "13txjsc",
+     "knvyz5",
+     "1njetwj",
+     "147u9v6",
+     "1k1z02o",
+     "9ef6wo",
+     "ve9a5t",
+     "795ff6",
+     "abcf5d",
+     "87677a",
+     "e724db",
+     "85cb0b",
+     "65bebf",
+     "ccf1be",
+     "f416f8",
+     "447d48",
+     "10ef66",
+     "abc855",
+     "f7608d",
+     "d57171",
+     "5c884b",
+     "88293f",
+     "4dd56d",
+     "8dc79c",
+     "8c05b9",
+     "42878e",
+     "6f8429"
+    ]
+   },
+   {
+    "lesson": "medgen-05",
+    "title": "Sex Determination, Sex-Linkage, Blood Groups and Syndromes",
+    "section": "Sex determination",
+    "asked": 57,
+    "notTaught": 32,
+    "words": 283,
+    "need": 57,
+    "ids": [
+     "2a2tio",
+     "ca9di0",
+     "1g0ata1",
+     "s1lqe7",
+     "4do8f4",
+     "1jb2olw",
+     "1pc3doq",
+     "12fjze8",
+     "1tlrjai",
+     "1pryr0h",
+     "1xtuf62",
+     "9zoo8f",
+     "c01504",
+     "c9a696",
+     "5ac0b1",
+     "56841e",
+     "d6cd82",
+     "cceb53",
+     "075b5e",
+     "9285fc",
+     "021b5d",
+     "828e1d",
+     "111434",
+     "5f4414",
+     "5aaa3d",
+     "d0b589",
+     "283371",
+     "8a265f",
+     "d953fa",
+     "d4d0d7",
+     "870a1b",
+     "add673"
+    ]
+   },
+   {
+    "lesson": "medgen-06",
+    "title": "Molecular Genetics: Gene Structure and Mutation",
+    "section": "Topoisomerases and the tRNA anticodon",
+    "asked": 59,
+    "notTaught": 30,
+    "words": 213,
+    "need": 56.8,
+    "ids": [
+     "1rz0j2e",
+     "edee4f",
+     "f99625",
+     "ae0dee",
+     "3ccaf9",
+     "7ee274",
+     "b1b7c1",
+     "f103ea",
+     "edb74a",
+     "d2cf38",
+     "839bbe",
+     "ef7de4",
+     "118068",
+     "9bbb7e",
+     "a24711",
+     "a4c1ec",
+     "312944",
+     "74dbab",
+     "266561",
+     "0251ba",
+     "290584",
+     "7d31d1",
+     "663f2e",
+     "60f118",
+     "0d5d77",
+     "a91e9d",
+     "20d58b",
+     "8206b3",
+     "c0382d",
+     "ae2d37"
+    ]
+   },
+   {
+    "lesson": "medgen-05",
+    "title": "Sex Determination, Sex-Linkage, Blood Groups and Syndromes",
+    "section": "Sex-linked inheritance",
+    "asked": 72,
+    "notTaught": 24,
+    "words": 363,
+    "need": 55.5,
+    "ids": [
+     "1g398u9",
+     "ogud7m",
+     "1mskewb",
+     "q5eaz",
+     "1k9ct6u",
+     "pnntbh",
+     "1bv8xh7",
+     "1s8txdp",
+     "1tn4aps",
+     "9yi6iu",
+     "1uptbyz",
+     "10016e",
+     "008be7",
+     "e452fd",
+     "82f154",
+     "a49497",
+     "a732a1",
+     "5f8eb0",
+     "9cf598",
+     "735c25",
+     "e4ef35",
+     "4db428",
+     "b00351",
+     "7cc5ce"
+    ]
+   },
+   {
+    "lesson": "medgen-history",
+    "title": "History and Foundations of Genetics",
+    "section": "What genetics is",
+    "asked": 53,
+    "notTaught": 31,
+    "words": 231,
+    "need": 54.6,
+    "ids": [
+     "1o4gqaa",
+     "iwmzr5",
+     "1rr7ojk",
+     "12rh4ul",
+     "19v604n",
+     "1l0alj1",
+     "8ny9h",
+     "1v9lk6e",
+     "ovb3fd",
+     "k5uccu",
+     "8quwz3",
+     "16amr3z",
+     "16ku0t8",
+     "dace7a",
+     "a9f9f5",
+     "f4cc3a",
+     "cbc7d2",
+     "841304",
+     "fb3455",
+     "c3d7ae",
+     "62dceb",
+     "0e64e4",
+     "ae3860",
+     "b1e1c0",
+     "8cd32d",
+     "51d68d",
+     "ebbf6d",
+     "94ae1e",
+     "9c4efc",
+     "a1e62b",
+     "bc3a96"
+    ]
+   },
+   {
+    "lesson": "medgen-history",
+    "title": "History and Foundations of Genetics",
+    "section": "Basic genetic concepts",
+    "asked": 59,
+    "notTaught": 29,
+    "words": 328,
+    "need": 54.4,
+    "ids": [
+     "pds2f9",
+     "r2hx0w",
+     "1fbv20x",
+     "1q3wjqe",
+     "rzrrwp",
+     "hv4yfc",
+     "1nxictf",
+     "bqa4j3",
+     "abb3ce",
+     "dec282",
+     "044065",
+     "fa782e",
+     "433732",
+     "98e93e",
+     "37cd3f",
+     "838c8a",
+     "4d0f60",
+     "c1d458",
+     "e75fce",
+     "376cd6",
+     "c8ad7a",
+     "0aceaf",
+     "671193",
+     "36b3b3",
+     "ad93d3",
+     "3d2061",
+     "29259b",
+     "f103aa",
+     "a2ee49"
+    ]
+   },
+   {
+    "lesson": "medgen-05",
+    "title": "Sex Determination, Sex-Linkage, Blood Groups and Syndromes",
+    "section": "Blood groups",
+    "asked": 53,
+    "notTaught": 32,
+    "words": 425,
+    "need": 53.2,
+    "ids": [
+     "zncd31",
+     "5xa2dn",
+     "ljgfmd",
+     "1d80rjg",
+     "15guwb2",
+     "1bi1xks",
+     "6egynf",
+     "lls38a",
+     "buk5nt",
+     "1pazox8",
+     "13x81gl",
+     "t11umk",
+     "rj03c",
+     "5z2rg4",
+     "3w1f55",
+     "1d2u014",
+     "410eb5",
+     "9e6985",
+     "b70fb9",
+     "87d388",
+     "1ddaa8",
+     "30afcd",
+     "1b3547",
+     "ad5148",
+     "e64854",
+     "e0a254",
+     "f57120",
+     "4ebc51",
+     "a19909",
+     "ed2d9b",
+     "27da0a",
+     "3d448d"
+    ]
+   }
+  ]
+ },
+ "stats": {
+  "asked": 105,
+  "taught": 33,
+  "sections": [
+   {
+    "lesson": "stats-03",
+    "title": "Descriptive Statistics",
+    "section": "Grouped frequency tables (for the past questions)",
+    "asked": 18,
+    "notTaught": 18,
+    "words": 379,
+    "need": 22.3,
+    "ids": [
+     "s0j9yo",
+     "17vkb6t",
+     "1ehmkqg",
+     "5pdhhh",
+     "neul8b",
+     "z0jgxm",
+     "116avf3",
+     "uf72ay",
+     "10ognbf",
+     "1peftcu",
+     "odj6n7",
+     "1olfnvy",
+     "58bkfb",
+     "1opz3cf",
+     "1pjxrl",
+     "1ds2npp",
+     "hr1g4c",
+     "1g7buos"
+    ]
+   },
+   {
+    "lesson": "stats-04",
+    "title": "Probability, Bayes’ Theorem and Counting",
+    "section": "Three ways to assign probability, and the axioms",
+    "asked": 10,
+    "notTaught": 7,
+    "words": 273,
+    "need": 8.6,
+    "ids": [
+     "1eqgxye",
+     "atug7w",
+     "163bs2j",
+     "1aasmyz",
+     "6la6wp",
+     "g5eczh",
+     "12yjto7"
+    ]
+   },
+   {
+    "lesson": "stats-04",
+    "title": "Probability, Bayes’ Theorem and Counting",
+    "section": "Combining events",
+    "asked": 8,
+    "notTaught": 6,
+    "words": 405,
+    "need": 6,
+    "ids": [
+     "1uivah6",
+     "rj9kv6",
+     "1ds31ie",
+     "1xuoq77",
+     "134c0gx",
+     "1461wq0"
+    ]
+   },
+   {
+    "lesson": "stats-03",
+    "title": "Descriptive Statistics",
+    "section": "Quartiles, deciles, percentiles and the boxplot",
+    "asked": 10,
+    "notTaught": 5,
+    "words": 396,
+    "need": 5.1,
+    "ids": [
+     "xjm63o",
+     "cm9p7o",
+     "142e5im",
+     "aks3xa",
+     "1adpq1"
+    ]
+   },
+   {
+    "lesson": "stats-04",
+    "title": "Probability, Bayes’ Theorem and Counting",
+    "section": "Total probability and Bayes’ theorem",
+    "asked": 6,
+    "notTaught": 5,
+    "words": 297,
+    "need": 5,
+    "ids": [
+     "1uez8su",
+     "htja0k",
+     "1o7trc3",
+     "5gbozr",
+     "1ktcj20"
+    ]
+   },
+   {
+    "lesson": "stats-05",
+    "title": "Random Variables and Discrete Distributions",
+    "section": "Random variables, PMF, PDF and CDF",
+    "asked": 10,
+    "notTaught": 5,
+    "words": 479,
+    "need": 5,
+    "ids": [
+     "kmu28j",
+     "1ueqtb5",
+     "1b7m53w",
+     "13v8k6",
+     "1oruf2d"
+    ]
+   },
+   {
+    "lesson": "stats-03",
+    "title": "Descriptive Statistics",
+    "section": "Dispersion: range, variance, standard deviation",
+    "asked": 9,
+    "notTaught": 3,
+    "words": 213,
+    "need": 4.8,
+    "ids": [
+     "1pp2zu5",
+     "xi7ojj",
+     "1e6674t"
+    ]
+   },
+   {
+    "lesson": "stats-03",
+    "title": "Descriptive Statistics",
+    "section": "Central tendency: mean, median, mode",
+    "asked": 6,
+    "notTaught": 4,
+    "words": 182,
+    "need": 4.7,
+    "ids": [
+     "16t83na",
+     "1qqx0md",
+     "18c19m",
+     "6o71q7"
+    ]
+   },
+   {
+    "lesson": "stats-02",
+    "title": "Data Collection and Statistical Investigation",
+    "section": "The questionnaire",
+    "asked": 4,
+    "notTaught": 4,
+    "words": 232,
+    "need": 4,
+    "ids": [
+     "ou3wzd",
+     "1mqubji",
+     "bamlop",
+     "17d93b7"
+    ]
+   },
+   {
+    "lesson": "stats-04",
+    "title": "Probability, Bayes’ Theorem and Counting",
+    "section": "The language of probability",
+    "asked": 4,
+    "notTaught": 4,
+    "words": 314,
+    "need": 4,
+    "ids": [
+     "1kz80jo",
+     "e5efrv",
+     "1pd3go9",
+     "zwgiy2"
+    ]
+   },
+   {
+    "lesson": "stats-06",
+    "title": "Continuous Distributions: Uniform, Exponential, Gamma and Normal",
+    "section": "The continuous uniform distribution",
+    "asked": 4,
+    "notTaught": 4,
+    "words": 170,
+    "need": 4,
+    "ids": [
+     "z3plf1",
+     "1gsj2tg",
+     "s1zqgh",
+     "1unatg0"
+    ]
+   },
+   {
+    "lesson": "stats-04",
+    "title": "Probability, Bayes’ Theorem and Counting",
+    "section": "Counting: permutations and combinations",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 281,
+    "need": 2,
+    "ids": [
+     "12ldgv6",
+     "nyh4yl"
+    ]
+   },
+   {
+    "lesson": "stats-01",
+    "title": "Introduction to Statistics and Basic Concepts",
+    "section": "The six IVPPSS terms",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 219,
+    "need": 1,
+    "ids": [
+     "16bew9t"
+    ]
+   },
+   {
+    "lesson": "stats-01",
+    "title": "Introduction to Statistics and Basic Concepts",
+    "section": "Variables and scales of measurement",
+    "asked": 4,
+    "notTaught": 1,
+    "words": 475,
+    "need": 1,
+    "ids": [
+     "1vyq7ay"
+    ]
+   },
+   {
+    "lesson": "stats-02",
+    "title": "Data Collection and Statistical Investigation",
+    "section": "Data and where it comes from",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 233,
+    "need": 1,
+    "ids": [
+     "2cybva"
+    ]
+   },
+   {
+    "lesson": "stats-02",
+    "title": "Data Collection and Statistical Investigation",
+    "section": "The nine stages of an investigation, and ethics",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 322,
+    "need": 1,
+    "ids": [
+     "57kgdj"
+    ]
+   },
+   {
+    "lesson": "stats-06",
+    "title": "Continuous Distributions: Uniform, Exponential, Gamma and Normal",
+    "section": "The normal distribution and z-scores",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 408,
+    "need": 1,
+    "ids": [
+     "1tezdwo"
+    ]
+   },
+   {
+    "lesson": "stats-02",
+    "title": "Data Collection and Statistical Investigation",
+    "section": "Census, study designs and honest analysis",
+    "asked": 4,
+    "notTaught": 0,
+    "words": 111,
+    "need": 0.6,
+    "ids": []
+   },
+   {
+    "lesson": "stats-05",
+    "title": "Random Variables and Discrete Distributions",
+    "section": "The Poisson distribution",
+    "asked": 1,
+    "notTaught": 0,
+    "words": 307,
+    "need": 0,
+    "ids": []
+   }
+  ]
+ },
+ "algebra": {
+  "asked": 134,
+  "taught": 49,
+  "sections": [
+   {
+    "lesson": "algebra-08",
+    "title": "Matrices: Operations, Determinants, Inverses and Linear Systems",
+    "section": "What a matrix is",
+    "asked": 11,
+    "notTaught": 7,
+    "words": 285,
+    "need": 8.9,
+    "ids": [
+     "19rdaqr",
+     "pe2853",
+     "1l803gx",
+     "abc9de",
+     "5ee808",
+     "c39297",
+     "89e721"
+    ]
+   },
+   {
+    "lesson": "algebra-02",
+    "title": "Equations, Simultaneous Equations and Polynomials",
+    "section": "Equations, domains and solution sets",
+    "asked": 7,
+    "notTaught": 5,
+    "words": 164,
+    "need": 6.5,
+    "ids": [
+     "1gk5z3f",
+     "1dqvgya",
+     "00a521",
+     "418b69",
+     "631f2b"
+    ]
+   },
+   {
+    "lesson": "algebra-01",
+    "title": "Summation Notation and Set Theory",
+    "section": "Sets and the number sets",
+    "asked": 15,
+    "notTaught": 4,
+    "words": 426,
+    "need": 6.2,
+    "ids": [
+     "a6a2c6",
+     "159ca8",
+     "de2a51",
+     "4f24b5"
+    ]
+   },
+   {
+    "lesson": "algebra-05",
+    "title": "Permutations, Combinations and the Binomial Theorem",
+    "section": "Combinations",
+    "asked": 6,
+    "notTaught": 6,
+    "words": 296,
+    "need": 6,
+    "ids": [
+     "5cbd11",
+     "f65a35",
+     "618490",
+     "927248",
+     "8a276c",
+     "e74561"
+    ]
+   },
+   {
+    "lesson": "algebra-06",
+    "title": "The Straight Line: Distance, Gradient, Equations and Angles",
+    "section": "Gradient",
+    "asked": 5,
+    "notTaught": 5,
+    "words": 147,
+    "need": 5.7,
+    "ids": [
+     "1xn2ov",
+     "570970",
+     "9cb5f8",
+     "13202c",
+     "be0a3a"
+    ]
+   },
+   {
+    "lesson": "algebra-05",
+    "title": "Permutations, Combinations and the Binomial Theorem",
+    "section": "Factorials and permutations",
+    "asked": 5,
+    "notTaught": 5,
+    "words": 415,
+    "need": 5,
+    "ids": [
+     "c60wbq",
+     "t8pige",
+     "e36536",
+     "fe9238",
+     "1d2c31"
+    ]
+   },
+   {
+    "lesson": "algebra-02",
+    "title": "Equations, Simultaneous Equations and Polynomials",
+    "section": "Cubic equations",
+    "asked": 10,
+    "notTaught": 3,
+    "words": 295,
+    "need": 4.3,
+    "ids": [
+     "x3olgg",
+     "16zg5dr",
+     "1bnt5ze"
+    ]
+   },
+   {
+    "lesson": "algebra-03",
+    "title": "Logarithms, Indices, Exponential Equations and Quadratic Functions",
+    "section": "The graph of a quadratic (past papers)",
+    "asked": 6,
+    "notTaught": 3,
+    "words": 497,
+    "need": 3,
+    "ids": [
+     "krd1s1",
+     "9080bf",
+     "08a8da"
+    ]
+   },
+   {
+    "lesson": "algebra-numbers",
+    "title": "Number Classes, Intervals, Radicals, Absolute Value and Inequalities",
+    "section": "Classifying numbers",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 202,
+    "need": 3,
+    "ids": [
+     "1mm4nvt",
+     "15m6dki",
+     "17vd0yl"
+    ]
+   },
+   {
+    "lesson": "algebra-04",
+    "title": "Sequences and Series: APs, GPs and Applications",
+    "section": "Past-paper extras: Σ sums, log series and partial fractions",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 326,
+    "need": 3,
+    "ids": [
+     "10w327m",
+     "1e0xuki",
+     "3d9733"
+    ]
+   },
+   {
+    "lesson": "algebra-05",
+    "title": "Permutations, Combinations and the Binomial Theorem",
+    "section": "The binomial theorem",
+    "asked": 5,
+    "notTaught": 3,
+    "words": 471,
+    "need": 3,
+    "ids": [
+     "1bhrk4t",
+     "fsmg8r",
+     "rcxedu"
+    ]
+   },
+   {
+    "lesson": "algebra-06",
+    "title": "The Straight Line: Distance, Gradient, Equations and Angles",
+    "section": "Points, distance and midpoint",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 180,
+    "need": 3,
+    "ids": [
+     "fb003f",
+     "ba89ce",
+     "0f8d98"
+    ]
+   },
+   {
+    "lesson": "algebra-06",
+    "title": "The Straight Line: Distance, Gradient, Equations and Angles",
+    "section": "Parallel, perpendicular and special lines",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 295,
+    "need": 3,
+    "ids": [
+     "w98nxm",
+     "b3eba5",
+     "3c3167"
+    ]
+   },
+   {
+    "lesson": "algebra-06",
+    "title": "The Straight Line: Distance, Gradient, Equations and Angles",
+    "section": "Distance from a point to a line",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 269,
+    "need": 3,
+    "ids": [
+     "1fufvwk",
+     "3869fc",
+     "24d4a6"
+    ]
+   },
+   {
+    "lesson": "algebra-diff-business",
+    "title": "Differentiation in Business: Marginal Cost, Revenue and Profit",
+    "section": "The business functions",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 140,
+    "need": 3,
+    "ids": [
+     "x8kr37",
+     "57e88e",
+     "3e6f15"
+    ]
+   },
+   {
+    "lesson": "algebra-diffeq",
+    "title": "Differential Equations and Partial Derivatives",
+    "section": "Differential equations",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 475,
+    "need": 3,
+    "ids": [
+     "de59d9",
+     "0dd01f",
+     "223f3f"
+    ]
+   },
+   {
+    "lesson": "algebra-numbers",
+    "title": "Number Classes, Intervals, Radicals, Absolute Value and Inequalities",
+    "section": "Solving inequalities",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 219,
+    "need": 2,
+    "ids": [
+     "1udu3j3",
+     "e97a47"
+    ]
+   },
+   {
+    "lesson": "algebra-numbers",
+    "title": "Number Classes, Intervals, Radicals, Absolute Value and Inequalities",
+    "section": "Absolute value",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 303,
+    "need": 2,
+    "ids": [
+     "13r9ntv",
+     "1u2q09y"
+    ]
+   },
+   {
+    "lesson": "algebra-07",
+    "title": "Trigonometry: Ratios, Identities and Equations",
+    "section": "Angles and the trigonometric ratios",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 138,
+    "need": 2,
+    "ids": [
+     "16vf9te",
+     "8a5d47"
+    ]
+   },
+   {
+    "lesson": "algebra-11",
+    "title": "Integration: Rules, Substitution and Partial Fractions",
+    "section": "Partial fractions",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 544,
+    "need": 2,
+    "ids": [
+     "923590",
+     "f88d3c"
+    ]
+   },
+   {
+    "lesson": "algebra-01",
+    "title": "Summation Notation and Set Theory",
+    "section": "Sigma (summation) notation",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 432,
+    "need": 1,
+    "ids": [
+     "58b958"
+    ]
+   },
+   {
+    "lesson": "algebra-02",
+    "title": "Equations, Simultaneous Equations and Polynomials",
+    "section": "Linear equations and simultaneous equations",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 367,
+    "need": 1,
+    "ids": [
+     "98d2c7"
+    ]
+   },
+   {
+    "lesson": "algebra-02",
+    "title": "Equations, Simultaneous Equations and Polynomials",
+    "section": "Extraneous roots and trigonometric equations as quadratics",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 112,
+    "need": 1,
+    "ids": [
+     "7e7dbf"
+    ]
+   },
+   {
+    "lesson": "algebra-03",
+    "title": "Logarithms, Indices, Exponential Equations and Quadratic Functions",
+    "section": "What a logarithm is",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 406,
+    "need": 1,
+    "ids": [
+     "3c36e0"
+    ]
+   },
+   {
+    "lesson": "algebra-04",
+    "title": "Sequences and Series: APs, GPs and Applications",
+    "section": "Arithmetic progressions",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 522,
+    "need": 1,
+    "ids": [
+     "1hidzss"
+    ]
+   }
+  ]
+ },
+ "compapp": {
+  "asked": 248,
+  "taught": 172,
+  "sections": [
+   {
+    "lesson": "compapp-01",
+    "title": "Getting Started with Excel",
+    "section": "Entering text, numbers, dates and times",
+    "asked": 17,
+    "notTaught": 7,
+    "words": 377,
+    "need": 10.8,
+    "ids": [
+     "1v7webk",
+     "1gwf5y4",
+     "10mmoxs",
+     "1jkpvlu",
+     "tich4h",
+     "1q65ffn",
+     "a7pmxg"
+    ]
+   },
+   {
+    "lesson": "compapp-03",
+    "title": "Excel Functions",
+    "section": "Maths, trigonometric and statistical functions",
+    "asked": 27,
+    "notTaught": 4,
+    "words": 646,
+    "need": 9.4,
+    "ids": [
+     "luih1n",
+     "10rk669",
+     "g23j6u",
+     "1hq9wh0"
+    ]
+   },
+   {
+    "lesson": "compapp-02",
+    "title": "Formulas, Operators and Cell Referencing",
+    "section": "Cell references",
+    "asked": 11,
+    "notTaught": 7,
+    "words": 408,
+    "need": 7.4,
+    "ids": [
+     "1364a6c",
+     "18brueq",
+     "ip31e5",
+     "15yprq",
+     "o9nzo6",
+     "14dwcsa",
+     "1883ynt"
+    ]
+   },
+   {
+    "lesson": "compapp-05",
+    "title": "Printing Worksheets",
+    "section": "From worksheet to paper",
+    "asked": 10,
+    "notTaught": 4,
+    "words": 246,
+    "need": 5.9,
+    "ids": [
+     "76ipqy",
+     "19mt0gf",
+     "15qn5we",
+     "229hze"
+    ]
+   },
+   {
+    "lesson": "compapp-08",
+    "title": "PowerPoint Fundamentals",
+    "section": "Slides, layouts and views",
+    "asked": 9,
+    "notTaught": 4,
+    "words": 213,
+    "need": 5.8,
+    "ids": [
+     "ks4n9z",
+     "120qm6y",
+     "dygt56",
+     "5kivjo"
+    ]
+   },
+   {
+    "lesson": "compapp-08",
+    "title": "PowerPoint Fundamentals",
+    "section": "Starting a presentation",
+    "asked": 7,
+    "notTaught": 4,
+    "words": 153,
+    "need": 5.6,
+    "ids": [
+     "aqv4br",
+     "uwq3po",
+     "11nnjlg",
+     "203z3n"
+    ]
+   },
+   {
+    "lesson": "compapp-01",
+    "title": "Getting Started with Excel",
+    "section": "Filling data automatically",
+    "asked": 9,
+    "notTaught": 5,
+    "words": 564,
+    "need": 5,
+    "ids": [
+     "njuf9v",
+     "j1sxm6",
+     "1tmrbz6",
+     "1nn7cu1",
+     "1fw49xr"
+    ]
+   },
+   {
+    "lesson": "compapp-04",
+    "title": "Formatting Worksheets",
+    "section": "Columns, hiding and grouped sheets",
+    "asked": 8,
+    "notTaught": 4,
+    "words": 310,
+    "need": 4.1,
+    "ids": [
+     "5nuu2p",
+     "7c4csd",
+     "1fakk15",
+     "rpleq1"
+    ]
+   },
+   {
+    "lesson": "compapp-01",
+    "title": "Getting Started with Excel",
+    "section": "Spreadsheets and their uses",
+    "asked": 10,
+    "notTaught": 2,
+    "words": 284,
+    "need": 3.5,
+    "ids": [
+     "pyn2pq",
+     "1dt3ups"
+    ]
+   },
+   {
+    "lesson": "compapp-05",
+    "title": "Printing Worksheets",
+    "section": "Print area, page breaks and preview",
+    "asked": 10,
+    "notTaught": 3,
+    "words": 357,
+    "need": 3.5,
+    "ids": [
+     "1jo55aq",
+     "1714jwj",
+     "1i35c0m"
+    ]
+   },
+   {
+    "lesson": "compapp-03",
+    "title": "Excel Functions",
+    "section": "Functions and arguments",
+    "asked": 6,
+    "notTaught": 3,
+    "words": 284,
+    "need": 3,
+    "ids": [
+     "y4pug5",
+     "1hofxgr",
+     "1ckv4zl"
+    ]
+   },
+   {
+    "lesson": "compapp-03",
+    "title": "Excel Functions",
+    "section": "Entering functions and AutoSum",
+    "asked": 5,
+    "notTaught": 3,
+    "words": 251,
+    "need": 3,
+    "ids": [
+     "17h8hrd",
+     "1bh5zok",
+     "1sfm4yw"
+    ]
+   },
+   {
+    "lesson": "compapp-06",
+    "title": "Excel Files and Workbook Management",
+    "section": "Saving, naming and protecting",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 296,
+    "need": 3,
+    "ids": [
+     "ddvxu6",
+     "182soyh",
+     "85tv5n"
+    ]
+   },
+   {
+    "lesson": "compapp-01",
+    "title": "Getting Started with Excel",
+    "section": "AutoComplete, clearing, deleting and inserting",
+    "asked": 10,
+    "notTaught": 1,
+    "words": 285,
+    "need": 2.4,
+    "ids": [
+     "1e428yt"
+    ]
+   },
+   {
+    "lesson": "compapp-02",
+    "title": "Formulas, Operators and Cell Referencing",
+    "section": "Operators and order of evaluation",
+    "asked": 5,
+    "notTaught": 2,
+    "words": 242,
+    "need": 2,
+    "ids": [
+     "1st05xg",
+     "vpu47w"
+    ]
+   },
+   {
+    "lesson": "compapp-03",
+    "title": "Excel Functions",
+    "section": "Date and time functions",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 242,
+    "need": 2,
+    "ids": [
+     "169ytoc",
+     "okvs0t"
+    ]
+   },
+   {
+    "lesson": "compapp-03",
+    "title": "Excel Functions",
+    "section": "Text and financial functions",
+    "asked": 11,
+    "notTaught": 2,
+    "words": 444,
+    "need": 2,
+    "ids": [
+     "1p5ljmw",
+     "fks95e"
+    ]
+   },
+   {
+    "lesson": "compapp-04",
+    "title": "Formatting Worksheets",
+    "section": "Number formats",
+    "asked": 8,
+    "notTaught": 2,
+    "words": 347,
+    "need": 2,
+    "ids": [
+     "yvqj15",
+     "11j8iu1"
+    ]
+   },
+   {
+    "lesson": "compapp-07",
+    "title": "Charts, Sorting and Filtering",
+    "section": "Sorting and filtering",
+    "asked": 4,
+    "notTaught": 2,
+    "words": 392,
+    "need": 2,
+    "ids": [
+     "1uaphyn",
+     "zo4msi"
+    ]
+   },
+   {
+    "lesson": "compapp-08",
+    "title": "PowerPoint Fundamentals",
+    "section": "Text, themes and backgrounds",
+    "asked": 6,
+    "notTaught": 2,
+    "words": 378,
+    "need": 2,
+    "ids": [
+     "1srs6n0",
+     "18mmvda"
+    ]
+   },
+   {
+    "lesson": "compapp-08",
+    "title": "PowerPoint Fundamentals",
+    "section": "Saving and file formats",
+    "asked": 3,
+    "notTaught": 1,
+    "words": 104,
+    "need": 1.2,
+    "ids": [
+     "1pgnl1h"
+    ]
+   },
+   {
+    "lesson": "compapp-02",
+    "title": "Formulas, Operators and Cell Referencing",
+    "section": "Naming cells and ranges",
+    "asked": 4,
+    "notTaught": 1,
+    "words": 301,
+    "need": 1,
+    "ids": [
+     "6r5qf7"
+    ]
+   },
+   {
+    "lesson": "compapp-03",
+    "title": "Excel Functions",
+    "section": "Logical and lookup functions",
+    "asked": 7,
+    "notTaught": 1,
+    "words": 653,
+    "need": 1,
+    "ids": [
+     "1iclxvj"
+    ]
+   },
+   {
+    "lesson": "compapp-05",
+    "title": "Printing Worksheets",
+    "section": "Headers and footers",
+    "asked": 3,
+    "notTaught": 1,
+    "words": 144,
+    "need": 1,
+    "ids": [
+     "1ykzce5"
+    ]
+   },
+   {
+    "lesson": "compapp-06",
+    "title": "Excel Files and Workbook Management",
+    "section": "Workbooks, opening and importing",
+    "asked": 6,
+    "notTaught": 1,
+    "words": 239,
+    "need": 1,
+    "ids": [
+     "6hjjif"
+    ]
+   }
+  ]
+ },
+ "commskills": {
+  "asked": 101,
+  "taught": 60,
+  "sections": [
+   {
+    "lesson": "commskills-writing",
+    "title": "Writing Skills: Paragraphs, Summaries, Usage and Comprehension",
+    "section": "Comprehension",
+    "asked": 14,
+    "notTaught": 8,
+    "words": 314,
+    "need": 11.1,
+    "ids": [
+     "1tidcg9",
+     "111zbrp",
+     "goblqt",
+     "1lumosl",
+     "1p8j3av",
+     "10scpcb",
+     "k0h77t",
+     "1rzxg5b"
+    ]
+   },
+   {
+    "lesson": "commskills-writing",
+    "title": "Writing Skills: Paragraphs, Summaries, Usage and Comprehension",
+    "section": "Building a paragraph (Lecture 5)",
+    "asked": 15,
+    "notTaught": 5,
+    "words": 657,
+    "need": 5,
+    "ids": [
+     "156vbx1",
+     "g01bh4",
+     "q8utdm",
+     "uk7zwy",
+     "1tj75mf"
+    ]
+   },
+   {
+    "lesson": "commskills-06",
+    "title": "Errors in Sentences",
+    "section": "Shift constructions",
+    "asked": 4,
+    "notTaught": 4,
+    "words": 436,
+    "need": 4,
+    "ids": [
+     "81disz",
+     "165noo9",
+     "xe44ek",
+     "uq0953"
+    ]
+   },
+   {
+    "lesson": "commskills-03",
+    "title": "Punctuation Marks in English",
+    "section": "Titles, quotations and capitals",
+    "asked": 5,
+    "notTaught": 3,
+    "words": 464,
+    "need": 3,
+    "ids": [
+     "ro72t4",
+     "dhxll1",
+     "24vlfv"
+    ]
+   },
+   {
+    "lesson": "commskills-writing",
+    "title": "Writing Skills: Paragraphs, Summaries, Usage and Comprehension",
+    "section": "Summary writing",
+    "asked": 5,
+    "notTaught": 3,
+    "words": 200,
+    "need": 3,
+    "ids": [
+     "afl0y8",
+     "1nkhmcl",
+     "eiazls"
+    ]
+   },
+   {
+    "lesson": "commskills-04",
+    "title": "Concord in English",
+    "section": "Notional, situational and grammatical concord",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 332,
+    "need": 2,
+    "ids": [
+     "1tc9pwn",
+     "jewjh1"
+    ]
+   },
+   {
+    "lesson": "commskills-05",
+    "title": "The Sentence",
+    "section": "Imperative, exclamatory, and form vs function",
+    "asked": 6,
+    "notTaught": 2,
+    "words": 451,
+    "need": 2,
+    "ids": [
+     "axbplp",
+     "1t2jcky"
+    ]
+   },
+   {
+    "lesson": "commskills-06",
+    "title": "Errors in Sentences",
+    "section": "Sentence fragments",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 468,
+    "need": 2,
+    "ids": [
+     "pyw9yr",
+     "1n9lmy9"
+    ]
+   },
+   {
+    "lesson": "commskills-writing",
+    "title": "Writing Skills: Paragraphs, Summaries, Usage and Comprehension",
+    "section": "Prepositions and spelling",
+    "asked": 2,
+    "notTaught": 2,
+    "words": 278,
+    "need": 2,
+    "ids": [
+     "1w2ehbt",
+     "1n8cr2c"
+    ]
+   },
+   {
+    "lesson": "commskills-01",
+    "title": "Word Classes (Parts of Speech)",
+    "section": "Nouns",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 516,
+    "need": 1,
+    "ids": [
+     "1gpf53v"
+    ]
+   },
+   {
+    "lesson": "commskills-01",
+    "title": "Word Classes (Parts of Speech)",
+    "section": "Verbs",
+    "asked": 3,
+    "notTaught": 1,
+    "words": 433,
+    "need": 1,
+    "ids": [
+     "1druwh0"
+    ]
+   },
+   {
+    "lesson": "commskills-01",
+    "title": "Word Classes (Parts of Speech)",
+    "section": "The closed classes",
+    "asked": 7,
+    "notTaught": 1,
+    "words": 691,
+    "need": 1,
+    "ids": [
+     "1v88sbn"
+    ]
+   },
+   {
+    "lesson": "commskills-03",
+    "title": "Punctuation Marks in English",
+    "section": "Punctuation and the end marks",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 263,
+    "need": 1,
+    "ids": [
+     "19ctf3j"
+    ]
+   },
+   {
+    "lesson": "commskills-03",
+    "title": "Punctuation Marks in English",
+    "section": "The comma",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 400,
+    "need": 1,
+    "ids": [
+     "if1ukl"
+    ]
+   },
+   {
+    "lesson": "commskills-03",
+    "title": "Punctuation Marks in English",
+    "section": "Colon and semicolon",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 450,
+    "need": 1,
+    "ids": [
+     "mhn7h4"
+    ]
+   },
+   {
+    "lesson": "commskills-04",
+    "title": "Concord in English",
+    "section": "What concord is",
+    "asked": 4,
+    "notTaught": 1,
+    "words": 242,
+    "need": 1,
+    "ids": [
+     "120b9zy"
+    ]
+   },
+   {
+    "lesson": "commskills-04",
+    "title": "Concord in English",
+    "section": "Long subjects and special words",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 315,
+    "need": 1,
+    "ids": [
+     "yeo3v9"
+    ]
+   },
+   {
+    "lesson": "commskills-06",
+    "title": "Errors in Sentences",
+    "section": "Parallelism",
+    "asked": 2,
+    "notTaught": 1,
+    "words": 259,
+    "need": 1,
+    "ids": [
+     "1hzttdb"
+    ]
+   },
+   {
+    "lesson": "commskills-writing",
+    "title": "Writing Skills: Paragraphs, Summaries, Usage and Comprehension",
+    "section": "Spelling rules (Lecture 4)",
+    "asked": 1,
+    "notTaught": 1,
+    "words": 534,
+    "need": 1,
+    "ids": [
+     "b9dc51"
+    ]
+   },
+   {
+    "lesson": "commskills-01",
+    "title": "Word Classes (Parts of Speech)",
+    "section": "Nine classes and three tests",
+    "asked": 1,
+    "notTaught": 0,
+    "words": 250,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "commskills-01",
+    "title": "Word Classes (Parts of Speech)",
+    "section": "Adjectives and adverbs",
+    "asked": 2,
+    "notTaught": 0,
+    "words": 297,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "commskills-02",
+    "title": "Ambiguity in Communication",
+    "section": "Structural ambiguity: six sources",
+    "asked": 2,
+    "notTaught": 0,
+    "words": 488,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "commskills-03",
+    "title": "Punctuation Marks in English",
+    "section": "Hyphen, dash and apostrophe",
+    "asked": 1,
+    "notTaught": 0,
+    "words": 394,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "commskills-04",
+    "title": "Concord in English",
+    "section": "Past questions worked",
+    "asked": 1,
+    "notTaught": 0,
+    "words": 327,
+    "need": 0,
+    "ids": []
+   },
+   {
+    "lesson": "commskills-05",
+    "title": "The Sentence",
+    "section": "Clause elements and patterns",
+    "asked": 3,
+    "notTaught": 0,
+    "words": 212,
+    "need": 0,
+    "ids": []
+   }
+  ]
+ },
+ "hb2-anatomy": {
+  "asked": 1703,
+  "taught": 592,
+  "sections": [
+   {
+    "lesson": "embryology-11",
+    "title": "Early Embryology: Infertility, Contraception, IVF and Cloning",
+    "section": "In vitro fertilization and cloning",
+    "asked": 60,
+    "notTaught": 58,
+    "words": 489,
+    "need": 81.9,
+    "ids": [
+     "33fc0e",
+     "b138a3",
+     "966152",
+     "9716c4",
+     "2b4952",
+     "99aaff",
+     "027488",
+     "0b9966",
+     "9b0011",
+     "e8bd61",
+     "5109d7",
+     "b6247b",
+     "b47898",
+     "279f17",
+     "156a07",
+     "9c3c5d",
+     "7c9294",
+     "d0591b",
+     "bec937",
+     "496e3a",
+     "f48820",
+     "827d8c",
+     "cee2ad",
+     "f9823a",
+     "e5b58e",
+     "a5907f",
+     "5c4f38",
+     "b06095",
+     "2a39dc",
+     "4feec8",
+     "7a2b72",
+     "e2b2dd",
+     "e80dcf",
+     "ac76ee",
+     "e2eb19",
+     "bd35b0",
+     "c367c6",
+     "dc68f8",
+     "d5c080",
+     "3fd7cc",
+     "9d6418",
+     "80f9a6",
+     "9a5cc0",
+     "ab3895",
+     "4afcb3",
+     "e7d3ae",
+     "103748",
+     "a1269f",
+     "23327c",
+     "a19ebe",
+     "55446d",
+     "622838",
+     "f9d287",
+     "83a7e2",
+     "4185f4",
+     "b54036",
+     "95b37a",
+     "1914e1"
+    ]
+   },
+   {
+    "lesson": "histology-2",
+    "title": "General Histology: Connective Tissue: Cells, Fibres and Fat",
+    "section": "White and brown adipose tissue",
+    "asked": 29,
+    "notTaught": 27,
+    "words": 338,
+    "need": 37.3,
+    "ids": [
+     "ef3e32",
+     "c1310b",
+     "665bdb",
+     "de63c3",
+     "86a0ec",
+     "32e920",
+     "cfeb9b",
+     "5ca053",
+     "7e6a38",
+     "019f54",
+     "4d2964",
+     "121fad",
+     "f32e05",
+     "6395b9",
+     "3699ae",
+     "20cc2e",
+     "9dc00c",
+     "5a437e",
+     "c78953",
+     "de98f3",
+     "78f6e7",
+     "957f2f",
+     "57ccce",
+     "e283ec",
+     "92f78c",
+     "b2c4c0",
+     "0c0189"
+    ]
+   },
+   {
+    "lesson": "embryology-11",
+    "title": "Early Embryology: Infertility, Contraception, IVF and Cloning",
+    "section": "Contraception",
+    "asked": 25,
+    "notTaught": 22,
+    "words": 301,
+    "need": 30.7,
+    "ids": [
+     "4c5a58",
+     "d0589a",
+     "ef6a5c",
+     "f75736",
+     "88b153",
+     "06c41c",
+     "c7e397",
+     "4b6394",
+     "51c5d6",
+     "49f5a9",
+     "7da5ae",
+     "675894",
+     "41ec4b",
+     "38ba47",
+     "33a05d",
+     "30e2c5",
+     "1a1f09",
+     "7f64a2",
+     "6a6782",
+     "cc19d6",
+     "ea6904",
+     "5e87ec"
+    ]
+   },
+   {
+    "lesson": "histology-6",
+    "title": "General Histology: Endocrine Glands and the Kidney",
+    "section": "The kidney",
+    "asked": 36,
+    "notTaught": 17,
+    "words": 369,
+    "need": 30.4,
+    "ids": [
+     "79584a",
+     "5edf29",
+     "7662d4",
+     "409d35",
+     "937ae8",
+     "a8e4e0",
+     "0c9c20",
+     "647af9",
+     "ae026f",
+     "1c7203",
+     "f1217a",
+     "912b0a",
+     "7db095",
+     "f9cfd6",
+     "d6fd23",
+     "cde1e2",
+     "846f02"
+    ]
+   },
+   {
+    "lesson": "embryology-14",
+    "title": "Early Embryology: Development of the Pharynx, Face, Palate, Lungs and Diaphragm",
+    "section": "The face and palate: clefts",
+    "asked": 25,
+    "notTaught": 20,
+    "words": 222,
+    "need": 29.7,
+    "ids": [
+     "2a190f",
+     "1dd258",
+     "889a2c",
+     "4404af",
+     "8cd33c",
+     "3a50b6",
+     "c40627",
+     "dcd82f",
+     "418330",
+     "0e897b",
+     "c9964a",
+     "44d1ed",
+     "d6b680",
+     "d22612",
+     "181087",
+     "5cf25c",
+     "1a42a4",
+     "345a69",
+     "703683",
+     "203055"
+    ]
+   },
+   {
+    "lesson": "general-anatomy-3",
+    "title": "General Anatomy: The Axial Skeleton: Skull, Vertebral Column, Ribs and Sternum",
+    "section": "The skull, sutures and fontanelles",
+    "asked": 32,
+    "notTaught": 17,
+    "words": 495,
+    "need": 26.8,
+    "ids": [
+     "ff967e",
+     "49b46a",
+     "5af3fa",
+     "bcf63d",
+     "c1b41a",
+     "3d371f",
+     "daa3ee",
+     "052b81",
+     "f0bb09",
+     "2f12d8",
+     "eae342",
+     "3fe35b",
+     "e77297",
+     "02384b",
+     "1b5e44",
+     "94a4d6",
+     "753ea3"
+    ]
+   },
+   {
+    "lesson": "histology-7",
+    "title": "General Histology: The Male and Female Reproductive Organs",
+    "section": "The testis, epididymis and seminal vesicle",
+    "asked": 34,
+    "notTaught": 15,
+    "words": 460,
+    "need": 26.3,
+    "ids": [
+     "4f6e4a",
+     "6f9aa4",
+     "7cec1f",
+     "9ee896",
+     "df7e57",
+     "d3a634",
+     "2e9bd0",
+     "4689fc",
+     "a0bbe8",
+     "d388fc",
+     "fb17ad",
+     "d3650f",
+     "bf63cf",
+     "2ffb0b",
+     "d054c3"
+    ]
+   },
+   {
+    "lesson": "embryology-17",
+    "title": "Early Embryology: When Fertilization Fails: Gametes and an Unexplained-Infertility Case",
+    "section": "Making sperm: the lecture’s details",
+    "asked": 36,
+    "notTaught": 13,
+    "words": 394,
+    "need": 26.1,
+    "ids": [
+     "67093b",
+     "292d11",
+     "5b88de",
+     "f9b74d",
+     "d3a45b",
+     "788439",
+     "c1d49e",
+     "09b472",
+     "da41ce",
+     "a37152",
+     "59a0b0",
+     "a52a79",
+     "a98ecc"
+    ]
+   },
+   {
+    "lesson": "embryology-11",
+    "title": "Early Embryology: Infertility, Contraception, IVF and Cloning",
+    "section": "Causes of infertility",
+    "asked": 23,
+    "notTaught": 17,
+    "words": 217,
+    "need": 25.8,
+    "ids": [
+     "aef342",
+     "e5cb53",
+     "0a535f",
+     "d039e2",
+     "d2c970",
+     "72b12e",
+     "59d70b",
+     "4e4e6b",
+     "09d237",
+     "ec51e2",
+     "25f61c",
+     "23016f",
+     "69dfe0",
+     "f70973",
+     "76f540",
+     "8d6256",
+     "78ec30"
+    ]
+   },
+   {
+    "lesson": "histology-1",
+    "title": "General Histology: Epithelium, Cell Junctions and Glands",
+    "section": "Glands and modes of secretion",
+    "asked": 22,
+    "notTaught": 18,
+    "words": 330,
+    "need": 24.9,
+    "ids": [
+     "4bd65e",
+     "55447b",
+     "fd8508",
+     "a50508",
+     "3a69c1",
+     "23ff97",
+     "be9241",
+     "b51bb4",
+     "695a0d",
+     "8d67a1",
+     "7bbc79",
+     "5ff45a",
+     "434d56",
+     "d505d8",
+     "062104",
+     "ec43eb",
+     "eed283",
+     "ab01b0"
+    ]
+   },
+   {
+    "lesson": "histology-4",
+    "title": "General Histology: Muscle and Nervous Tissue",
+    "section": "Skeletal, cardiac and smooth muscle",
+    "asked": 18,
+    "notTaught": 16,
+    "words": 292,
+    "need": 21.4,
+    "ids": [
+     "9b4709",
+     "5324e5",
+     "4f9f6b",
+     "73935a",
+     "098f88",
+     "412276",
+     "f0c44f",
+     "116efa",
+     "b2fa05",
+     "612561",
+     "0bc3af",
+     "ba11d7",
+     "d24857",
+     "7d5dca",
+     "510107",
+     "190ad4"
+    ]
+   },
+   {
+    "lesson": "histology-1",
+    "title": "General Histology: Epithelium, Cell Junctions and Glands",
+    "section": "Characteristics and classification of epithelia",
+    "asked": 20,
+    "notTaught": 15,
+    "words": 329,
+    "need": 20.9,
+    "ids": [
+     "539b21",
+     "a55544",
+     "95f639",
+     "d1b6df",
+     "4e58be",
+     "c0e739",
+     "2a0a61",
+     "d5638b",
+     "696832",
+     "5eda40",
+     "5ee07a",
+     "019447",
+     "ec0ea4",
+     "583a68",
+     "ca9c84"
+    ]
+   },
+   {
+    "lesson": "embryology-9",
+    "title": "Early Embryology: Oogenesis and the Ovarian Cycle",
+    "section": "Follicle development",
+    "asked": 21,
+    "notTaught": 14,
+    "words": 285,
+    "need": 20.9,
+    "ids": [
+     "4ca612",
+     "b5a683",
+     "770b44",
+     "af78f2",
+     "33ab86",
+     "c9d873",
+     "5415af",
+     "2d9825",
+     "22ca51",
+     "988384",
+     "b99c91",
+     "1a280d",
+     "89df68",
+     "1974ed"
+    ]
+   },
+   {
+    "lesson": "histology-3",
+    "title": "General Histology: Cartilage and Bone",
+    "section": "Growth of cartilage",
+    "asked": 20,
+    "notTaught": 12,
+    "words": 192,
+    "need": 19.6,
+    "ids": [
+     "47e24e",
+     "aa5428",
+     "2dee05",
+     "8457b0",
+     "1ea7fc",
+     "95e608",
+     "cf33db",
+     "d9085f",
+     "03e7c4",
+     "82cd0a",
+     "877da6",
+     "c9f08f"
+    ]
+   },
+   {
+    "lesson": "general-anatomy-2",
+    "title": "General Anatomy: Bones as Organs: Types, Structure and Markings",
+    "section": "Functions of the skeleton and the types of bone",
+    "asked": 19,
+    "notTaught": 14,
+    "words": 324,
+    "need": 19.5,
+    "ids": [
+     "c0cfa1",
+     "5e08bb",
+     "83880b",
+     "cd6f3e",
+     "879b40",
+     "8ffd5a",
+     "a410e1",
+     "c1f76a",
+     "53eb3e",
+     "626461",
+     "c4eeee",
+     "e08f46",
+     "1406ac",
+     "06ae41"
+    ]
+   },
+   {
+    "lesson": "embryology-15",
+    "title": "Early Embryology: Development of the Urogenital System, Neural Crest and Brain",
+    "section": "Sexual differentiation",
+    "asked": 17,
+    "notTaught": 14,
+    "words": 245,
+    "need": 19.4,
+    "ids": [
+     "34dddf",
+     "b18f18",
+     "07224f",
+     "3d32c1",
+     "69af70",
+     "27176a",
+     "bdffb7",
+     "e6ff19",
+     "701f02",
+     "454045",
+     "7ecdce",
+     "d35dbb",
+     "ac7325",
+     "ad6380"
+    ]
+   },
+   {
+    "lesson": "general-anatomy-3",
+    "title": "General Anatomy: The Axial Skeleton: Skull, Vertebral Column, Ribs and Sternum",
+    "section": "The types of vertebrae",
+    "asked": 21,
+    "notTaught": 11,
+    "words": 181,
+    "need": 19.2,
+    "ids": [
+     "40c1a4",
+     "4eda41",
+     "c30600",
+     "20364d",
+     "af9a8e",
+     "777743",
+     "1f822a",
+     "9868ca",
+     "3f7e51",
+     "f67713",
+     "4ae6df"
+    ]
+   },
+   {
+    "lesson": "embryology-10",
+    "title": "Early Embryology: Implantation, the Placental Hormones and Birth",
+    "section": "Implantation and the decidual reaction",
+    "asked": 17,
+    "notTaught": 13,
+    "words": 191,
+    "need": 19.1,
+    "ids": [
+     "eff311",
+     "51eb16",
+     "79b746",
+     "5c219e",
+     "6f6f77",
+     "012333",
+     "cd70ac",
+     "a63daa",
+     "88a658",
+     "ee4462",
+     "e2f91b",
+     "1862cc",
+     "3d33ed"
+    ]
+   },
+   {
+    "lesson": "general-anatomy-4",
+    "title": "General Anatomy: The Bones of the Limbs, Girdles and Pelvis",
+    "section": "The shoulder girdle and the bones of the upper limb",
+    "asked": 19,
+    "notTaught": 12,
+    "words": 355,
+    "need": 17.1,
+    "ids": [
+     "48614f",
+     "7ab595",
+     "53c1f0",
+     "0eec2d",
+     "1d7edb",
+     "c20d80",
+     "345647",
+     "1135fb",
+     "e3ae1a",
+     "c8fce1",
+     "28c5cc",
+     "cfafd4"
+    ]
+   },
+   {
+    "lesson": "histology-7",
+    "title": "General Histology: The Male and Female Reproductive Organs",
+    "section": "The uterus, cervix and vulva",
+    "asked": 18,
+    "notTaught": 11,
+    "words": 253,
+    "need": 16.8,
+    "ids": [
+     "f90797",
+     "b669cd",
+     "5c00ec",
+     "1052c6",
+     "08c56d",
+     "f718a9",
+     "48728a",
+     "3ab59e",
+     "dfa305",
+     "fc098e",
+     "4481b7"
+    ]
+   },
+   {
+    "lesson": "histology-2",
+    "title": "General Histology: Connective Tissue: Cells, Fibres and Fat",
+    "section": "Collagen, reticular and elastic fibres",
+    "asked": 13,
+    "notTaught": 13,
+    "words": 256,
+    "need": 16.3,
+    "ids": [
+     "c9fe2d",
+     "6d1d60",
+     "e2f624",
+     "8c19c8",
+     "8d89ec",
+     "0f3241",
+     "c37f5a",
+     "1a068e",
+     "cf1dc1",
+     "b1fd6b",
+     "c678e4",
+     "e40f1f",
+     "07b10c"
+    ]
+   },
+   {
+    "lesson": "embryology-10",
+    "title": "Early Embryology: Implantation, the Placental Hormones and Birth",
+    "section": "hCG and progesterone",
+    "asked": 13,
+    "notTaught": 12,
+    "words": 177,
+    "need": 16.3,
+    "ids": [
+     "8955dd",
+     "2bc6f2",
+     "01145d",
+     "c10825",
+     "9e1c81",
+     "636f2b",
+     "559230",
+     "1d59bd",
+     "038735",
+     "52a78c",
+     "874d09",
+     "5b3129"
+    ]
+   },
+   {
+    "lesson": "general-anatomy-3",
+    "title": "General Anatomy: The Axial Skeleton: Skull, Vertebral Column, Ribs and Sternum",
+    "section": "The vertebral column and its curvatures",
+    "asked": 19,
+    "notTaught": 9,
+    "words": 207,
+    "need": 15.9,
+    "ids": [
+     "4cf750",
+     "6c07ae",
+     "59d819",
+     "7d82e6",
+     "cdb100",
+     "e9b945",
+     "e68db3",
+     "2e0ded",
+     "003e16"
+    ]
+   },
+   {
+    "lesson": "histology-5",
+    "title": "General Histology: Skin and the Lymphoid Organs",
+    "section": "Lymph nodes, spleen and the lymphatic system",
+    "asked": 13,
+    "notTaught": 12,
+    "words": 207,
+    "need": 15.9,
+    "ids": [
+     "8b5c35",
+     "f0a4f0",
+     "9a39c0",
+     "251dc4",
+     "180436",
+     "a2e73c",
+     "56983d",
+     "f0e1ae",
+     "de4f4d",
+     "2e08ad",
+     "fc4a43",
+     "d99fd0"
+    ]
+   },
+   {
+    "lesson": "embryology-9",
+    "title": "Early Embryology: Oogenesis and the Ovarian Cycle",
+    "section": "The corpus luteum",
+    "asked": 14,
+    "notTaught": 11,
+    "words": 166,
+    "need": 15.9,
+    "ids": [
+     "34010f",
+     "d077e7",
+     "ec6f8d",
+     "79eb79",
+     "acec6b",
+     "20b7b6",
+     "7f495e",
+     "cca9f4",
+     "a52a4f",
+     "0a3e64",
+     "a44d5d"
+    ]
+   }
+  ]
+ },
+ "hb2-biochemistry": {
+  "asked": 1140,
+  "taught": 670,
+  "sections": [
+   {
+    "lesson": "collagen-synthesis-3",
+    "title": "Collagen and Elastin: Making Collagen: Hydroxylation and Glycosylation",
+    "section": "Where hydroxylation happens",
+    "asked": 39,
+    "notTaught": 9,
+    "words": 392,
+    "need": 23.6,
+    "ids": [
+     "317498",
+     "04510c",
+     "adc926",
+     "4287ca",
+     "375fdf",
+     "4ed11e",
+     "0cc866",
+     "1ff5f5",
+     "e327b6"
+    ]
+   },
+   {
+    "lesson": "collagen-synthesis-4",
+    "title": "Collagen and Elastin: Fibre Assembly and Cross-Links",
+    "section": "Procollagen peptidases control fibre formation",
+    "asked": 19,
+    "notTaught": 15,
+    "words": 286,
+    "need": 20.9,
+    "ids": [
+     "f5b936",
+     "35c37e",
+     "8513e6",
+     "5afc54",
+     "74b8cf",
+     "2ba0b8",
+     "625e2e",
+     "66bb98",
+     "918c22",
+     "07e775",
+     "75df8e",
+     "1ca783",
+     "221f29",
+     "7ac029",
+     "6e4058"
+    ]
+   },
+   {
+    "lesson": "inborn-errors-of-metabolism-7",
+    "title": "Inborn Errors of Metabolism: Receptor Defects, Ketogenesis Defects, Lipoprotein Disorders and Sickling",
+    "section": "Sickle cell disease: the vicious cycle and anti-sickling agents",
+    "asked": 20,
+    "notTaught": 13,
+    "words": 256,
+    "need": 19.8,
+    "ids": [
+     "b1fe3b",
+     "098978",
+     "1e5258",
+     "cc3ba2",
+     "cda49c",
+     "e22fc1",
+     "1b6073",
+     "11b3b5",
+     "00329e",
+     "d4b10d",
+     "8c9184",
+     "3cded3",
+     "6b6d15"
+    ]
+   },
+   {
+    "lesson": "vitamin-a-and-vision-3",
+    "title": "Vitamin A and Vision: Phototransduction: from Light to Nerve Impulse",
+    "section": "Switching the signal off: recovery",
+    "asked": 24,
+    "notTaught": 11,
+    "words": 289,
+    "need": 19.4,
+    "ids": [
+     "a72152",
+     "4ce563",
+     "0f54b8",
+     "e9efc8",
+     "ebacfa",
+     "efbf38",
+     "baf8f0",
+     "26f7a9",
+     "636370",
+     "8e6d1f",
+     "f97a49"
+    ]
+   },
+   {
+    "lesson": "hormones-endocrine-biochemistry-1",
+    "title": "Endocrine System: Hormones: The Endocrine System and Hormones",
+    "section": "The endocrine glands",
+    "asked": 25,
+    "notTaught": 11,
+    "words": 355,
+    "need": 19.1,
+    "ids": [
+     "3ec778",
+     "21a570",
+     "960b8d",
+     "86345e",
+     "213839",
+     "2ac54b",
+     "112f48",
+     "3a6f25",
+     "268e8a",
+     "5b0f08",
+     "3dc2ca"
+    ]
+   },
+   {
+    "lesson": "collagen-synthesis-3",
+    "title": "Collagen and Elastin: Making Collagen: Hydroxylation and Glycosylation",
+    "section": "Melting and the stability of the helix",
+    "asked": 24,
+    "notTaught": 10,
+    "words": 437,
+    "need": 16.5,
+    "ids": [
+     "c275de",
+     "3a87cf",
+     "fe2235",
+     "64698c",
+     "bff1c7",
+     "db8c83",
+     "fbeb39",
+     "2f9359",
+     "0b18a6",
+     "da3f76"
+    ]
+   },
+   {
+    "lesson": "hormones-endocrine-biochemistry-2",
+    "title": "Endocrine System: Hormones: Hormone Classes and Second Messengers",
+    "section": "Structural categories",
+    "asked": 27,
+    "notTaught": 7,
+    "words": 360,
+    "need": 16,
+    "ids": [
+     "4fe290",
+     "16a9be",
+     "af2fd0",
+     "b6cef9",
+     "e659d4",
+     "02495a",
+     "1398d7"
+    ]
+   },
+   {
+    "lesson": "cholesterol-and-bile-biosynthesis-2",
+    "title": "Cholesterol and Bile Biosynthesis: Acetyl-CoA to Mevalonate",
+    "section": "Stage 2: HMG-CoA reductase",
+    "asked": 23,
+    "notTaught": 5,
+    "words": 337,
+    "need": 12.3,
+    "ids": [
+     "4d641f",
+     "3fd927",
+     "800cba",
+     "1c9443",
+     "3a97ee"
+    ]
+   },
+   {
+    "lesson": "vitamin-a-and-vision-3",
+    "title": "Vitamin A and Vision: Phototransduction: from Light to Nerve Impulse",
+    "section": "The dark current and the role of cGMP",
+    "asked": 14,
+    "notTaught": 7,
+    "words": 209,
+    "need": 11.4,
+    "ids": [
+     "706c73",
+     "b80eb0",
+     "ccf801",
+     "8810d7",
+     "ca98fc",
+     "372dcf",
+     "7ba086"
+    ]
+   },
+   {
+    "lesson": "amino-acid-metabolism-7",
+    "title": "Amino Acid Metabolism: Tyrosine, Tryptophan, Histidine and Serine",
+    "section": "Disorders of tyrosine metabolism",
+    "asked": 18,
+    "notTaught": 8,
+    "words": 492,
+    "need": 10.9,
+    "ids": [
+     "52b499",
+     "d1cff9",
+     "b346b7",
+     "5a9c37",
+     "28cca5",
+     "52b4cb",
+     "38aa5f",
+     "f3a356"
+    ]
+   },
+   {
+    "lesson": "amino-acid-metabolism-8",
+    "title": "Amino Acid Metabolism: Sulfur-Containing Amino Acids",
+    "section": "Homocystinuria and cystathioninuria",
+    "asked": 15,
+    "notTaught": 7,
+    "words": 343,
+    "need": 10.2,
+    "ids": [
+     "7da20c",
+     "7cca1d",
+     "15a286",
+     "963d7b",
+     "d0584a",
+     "7777fa",
+     "817e48"
+    ]
+   },
+   {
+    "lesson": "oxygen-carriers-2",
+    "title": "Oxygen Carriers: Myoglobin and Haemoglobin: The Active Site: Histidines, Oxidation and CO",
+    "section": "Keeping the iron ferrous",
+    "asked": 13,
+    "notTaught": 7,
+    "words": 289,
+    "need": 9.9,
+    "ids": [
+     "b65112",
+     "6254b3",
+     "15742e",
+     "5e6218",
+     "f4ef07",
+     "cff565",
+     "95e469"
+    ]
+   },
+   {
+    "lesson": "inborn-errors-of-metabolism-7",
+    "title": "Inborn Errors of Metabolism: Receptor Defects, Ketogenesis Defects, Lipoprotein Disorders and Sickling",
+    "section": "Inherited lipoprotein disorders",
+    "asked": 12,
+    "notTaught": 7,
+    "words": 250,
+    "need": 9.9,
+    "ids": [
+     "9d7051",
+     "d848b4",
+     "27d5e9",
+     "16e508",
+     "32229b",
+     "55b2f6",
+     "3dfd08"
+    ]
+   },
+   {
+    "lesson": "collagen-synthesis-2",
+    "title": "Collagen and Elastin: Collagen Types and the Triple Helix",
+    "section": "Tropocollagen: the triple-stranded helical rod",
+    "asked": 17,
+    "notTaught": 4,
+    "words": 234,
+    "need": 9.6,
+    "ids": [
+     "65a211",
+     "4c3fd7",
+     "24b8cf",
+     "898f23"
+    ]
+   },
+   {
+    "lesson": "hormones-endocrine-biochemistry-2",
+    "title": "Endocrine System: Hormones: Hormone Classes and Second Messengers",
+    "section": "What a hormone does",
+    "asked": 8,
+    "notTaught": 8,
+    "words": 213,
+    "need": 9.3,
+    "ids": [
+     "3c0f7d",
+     "5593c9",
+     "bde93e",
+     "4cfbb2",
+     "5593cw",
+     "c6cc55",
+     "bde93k",
+     "5ea875"
+    ]
+   },
+   {
+    "lesson": "oxygen-carriers-5",
+    "title": "Oxygen Carriers: Myoglobin and Haemoglobin: The Thalassaemias",
+    "section": "Alpha thalassaemia",
+    "asked": 15,
+    "notTaught": 5,
+    "words": 369,
+    "need": 7.9,
+    "ids": [
+     "e61c44",
+     "dfa020",
+     "fe315c",
+     "00a8aa",
+     "2dc515"
+    ]
+   },
+   {
+    "lesson": "vitamin-a-and-vision-2",
+    "title": "Vitamin A and Vision: Rhodopsin and the Visual Cycle",
+    "section": "Photolysis (bleaching) and regeneration of the pigment",
+    "asked": 8,
+    "notTaught": 7,
+    "words": 246,
+    "need": 7.9,
+    "ids": [
+     "50cae2",
+     "32699f",
+     "8c9c29",
+     "8fcebd",
+     "071983",
+     "a3ffec",
+     "8473b1"
+    ]
+   },
+   {
+    "lesson": "collagen-synthesis-5",
+    "title": "Collagen and Elastin: Collagen Disorders",
+    "section": "Dermatoparaxis",
+    "asked": 10,
+    "notTaught": 5,
+    "words": 178,
+    "need": 7.8,
+    "ids": [
+     "1a6cdd",
+     "6fecbc",
+     "4980e8",
+     "eb009a",
+     "32debb"
+    ]
+   },
+   {
+    "lesson": "vitamin-a-and-vision-2",
+    "title": "Vitamin A and Vision: Rhodopsin and the Visual Cycle",
+    "section": "Retinal: why it suits vision",
+    "asked": 7,
+    "notTaught": 7,
+    "words": 218,
+    "need": 7.8,
+    "ids": [
+     "a318e7",
+     "8d152c",
+     "ddee6b",
+     "835a2f",
+     "2c6cd3",
+     "dddf52",
+     "47530f"
+    ]
+   },
+   {
+    "lesson": "hormones-endocrine-biochemistry-1",
+    "title": "Endocrine System: Hormones: The Endocrine System and Hormones",
+    "section": "Target-cell specificity",
+    "asked": 14,
+    "notTaught": 4,
+    "words": 286,
+    "need": 7.4,
+    "ids": [
+     "8c9e0a",
+     "1fd2cc",
+     "3365ea",
+     "248bcc"
+    ]
+   },
+   {
+    "lesson": "collagen-synthesis-1",
+    "title": "Collagen and Elastin: Structural Proteins, the Matrix and Repair",
+    "section": "Cells of connective tissue",
+    "asked": 10,
+    "notTaught": 5,
+    "words": 226,
+    "need": 7.2,
+    "ids": [
+     "3907f1",
+     "4c890b",
+     "a24cd9",
+     "63b56a",
+     "b0b754"
+    ]
+   },
+   {
+    "lesson": "amino-acid-metabolism-3",
+    "title": "Amino Acid Metabolism: General Reactions of Amino Acids",
+    "section": "Decarboxylation",
+    "asked": 14,
+    "notTaught": 3,
+    "words": 241,
+    "need": 7,
+    "ids": [
+     "b4e01e",
+     "27d113",
+     "d681bf"
+    ]
+   },
+   {
+    "lesson": "vitamin-a-and-vision-3",
+    "title": "Vitamin A and Vision: Phototransduction: from Light to Nerve Impulse",
+    "section": "Hyperpolarisation of the rod",
+    "asked": 8,
+    "notTaught": 5,
+    "words": 192,
+    "need": 6.6,
+    "ids": [
+     "36e84c",
+     "62cc4f",
+     "b9f202",
+     "84bd83",
+     "abd2b3"
+    ]
+   },
+   {
+    "lesson": "amino-acid-metabolism-2",
+    "title": "Amino Acid Metabolism: Classifying Amino Acids",
+    "section": "Glucogenic and ketogenic",
+    "asked": 12,
+    "notTaught": 4,
+    "words": 278,
+    "need": 6.5,
+    "ids": [
+     "dd7dae",
+     "1268ff",
+     "d03d1b",
+     "e3ad8f"
+    ]
+   },
+   {
+    "lesson": "collagen-synthesis-3",
+    "title": "Collagen and Elastin: Making Collagen: Hydroxylation and Glycosylation",
+    "section": "Overview of collagen synthesis",
+    "asked": 8,
+    "notTaught": 5,
+    "words": 232,
+    "need": 6.1,
+    "ids": [
+     "44449d",
+     "ef61bd",
+     "8b490f",
+     "4a89b5",
+     "bb31c8"
+    ]
+   }
+  ]
+ },
+ "hb2-physiology": {
+  "asked": 1030,
+  "taught": 745,
+  "sections": [
+   {
+    "lesson": "gastrointestinal-physiology-6",
+    "title": "Gastrointestinal Physiology: Control of the Gut",
+    "section": "Endocrine and paracrine control",
+    "asked": 20,
+    "notTaught": 8,
+    "words": 411,
+    "need": 12.9,
+    "ids": [
+     "3f3315",
+     "badbde",
+     "e205ba",
+     "193796",
+     "d42b80",
+     "9af00f",
+     "19dad4",
+     "2bc15c"
+    ]
+   },
+   {
+    "lesson": "endocrinology-6",
+    "title": "Endocrinology: The Endocrine Pancreas",
+    "section": "Diabetes mellitus",
+    "asked": 10,
+    "notTaught": 7,
+    "words": 500,
+    "need": 7,
+    "ids": [
+     "0496a0",
+     "ce4a2c",
+     "7f8ec4",
+     "8ce644",
+     "ecf91c",
+     "c71ea1",
+     "209412"
+    ]
+   },
+   {
+    "lesson": "gastrointestinal-physiology-4",
+    "title": "Gastrointestinal Physiology: Saliva and Gastric Juice",
+    "section": "Intrinsic factor, enzymes and gastrin",
+    "asked": 10,
+    "notTaught": 5,
+    "words": 238,
+    "need": 7,
+    "ids": [
+     "50eeac",
+     "ada07a",
+     "291eb0",
+     "81a807",
+     "5faa3a"
+    ]
+   },
+   {
+    "lesson": "renal-physiology-2",
+    "title": "Renal Physiology: Glomerular Filtration",
+    "section": "Extrinsic control",
+    "asked": 14,
+    "notTaught": 4,
+    "words": 430,
+    "need": 5.6,
+    "ids": [
+     "2d36bf",
+     "7211fa",
+     "ed7f50",
+     "e27844"
+    ]
+   },
+   {
+    "lesson": "gastrointestinal-physiology-2",
+    "title": "Gastrointestinal Physiology: Digestion and Absorption of Nutrients",
+    "section": "Carbohydrate: digestion",
+    "asked": 16,
+    "notTaught": 2,
+    "words": 410,
+    "need": 4.9,
+    "ids": [
+     "60ca96",
+     "526edf"
+    ]
+   },
+   {
+    "lesson": "gastrointestinal-physiology-5",
+    "title": "Gastrointestinal Physiology: Pancreatic and Intestinal Secretion",
+    "section": "Three phases of pancreatic secretion",
+    "asked": 13,
+    "notTaught": 2,
+    "words": 292,
+    "need": 4.9,
+    "ids": [
+     "926f67",
+     "5856cc"
+    ]
+   },
+   {
+    "lesson": "cardiovascular-physiology-4",
+    "title": "Cardiovascular Physiology: Circulation 1, Part 4 (Vessels, Flow and Blood Pressure)",
+    "section": "Measuring blood pressure",
+    "asked": 9,
+    "notTaught": 4,
+    "words": 339,
+    "need": 4.3,
+    "ids": [
+     "4531a8",
+     "bc40b5",
+     "ba5628",
+     "29e248"
+    ]
+   },
+   {
+    "lesson": "cardiovascular-physiology-4",
+    "title": "Cardiovascular Physiology: Circulation 1, Part 4 (Vessels, Flow and Blood Pressure)",
+    "section": "Flow, pressure and resistance",
+    "asked": 10,
+    "notTaught": 3,
+    "words": 316,
+    "need": 4.1,
+    "ids": [
+     "116afe",
+     "df50f9",
+     "e13546"
+    ]
+   },
+   {
+    "lesson": "cardiovascular-physiology-8",
+    "title": "Cardiovascular Physiology: Circulation 4 (Regional Circulations)",
+    "section": "Renal and skeletal muscle circulations",
+    "asked": 14,
+    "notTaught": 2,
+    "words": 400,
+    "need": 4,
+    "ids": [
+     "059a12",
+     "ebd7e3"
+    ]
+   },
+   {
+    "lesson": "respiratory-physiology-8",
+    "title": "Respiratory Physiology: Control of Breathing and Respiratory Reflexes",
+    "section": "Chemoreceptors",
+    "asked": 5,
+    "notTaught": 4,
+    "words": 505,
+    "need": 4,
+    "ids": [
+     "1e1842",
+     "ec4224",
+     "acdba9",
+     "590a48"
+    ]
+   },
+   {
+    "lesson": "gastrointestinal-physiology-2",
+    "title": "Gastrointestinal Physiology: Digestion and Absorption of Nutrients",
+    "section": "Lipid: absorption",
+    "asked": 8,
+    "notTaught": 4,
+    "words": 374,
+    "need": 4,
+    "ids": [
+     "8bf12c",
+     "fd4615",
+     "49e797",
+     "f10c68"
+    ]
+   },
+   {
+    "lesson": "gastrointestinal-physiology-3",
+    "title": "Gastrointestinal Physiology: Absorption of Water, Electrolytes, Minerals and Vitamins",
+    "section": "Iron",
+    "asked": 5,
+    "notTaught": 4,
+    "words": 406,
+    "need": 4,
+    "ids": [
+     "31862c",
+     "e904d6",
+     "f6ec29",
+     "35df4c"
+    ]
+   },
+   {
+    "lesson": "gastrointestinal-physiology-7",
+    "title": "Gastrointestinal Physiology: Motility I: Smooth Muscle, Swallowing and the Stomach",
+    "section": "Swallowing",
+    "asked": 6,
+    "notTaught": 4,
+    "words": 518,
+    "need": 4,
+    "ids": [
+     "8fe496",
+     "1c5cf2",
+     "a481a0",
+     "00e751"
+    ]
+   },
+   {
+    "lesson": "cardiovascular-physiology-1",
+    "title": "Cardiovascular Physiology: Circulation 1, Part 1 (The Heart: Conduction and the Cardiac Cycle)",
+    "section": "The conducting system",
+    "asked": 7,
+    "notTaught": 3,
+    "words": 362,
+    "need": 3,
+    "ids": [
+     "82e7be",
+     "7268a3",
+     "e48f8d"
+    ]
+   },
+   {
+    "lesson": "cardiovascular-physiology-2",
+    "title": "Cardiovascular Physiology: Circulation 1, Part 2 (Pulse, JVP, Heart Sounds and Murmurs)",
+    "section": "Murmurs and bruits",
+    "asked": 7,
+    "notTaught": 3,
+    "words": 413,
+    "need": 3,
+    "ids": [
+     "a5d258",
+     "b78d89",
+     "7fed64"
+    ]
+   },
+   {
+    "lesson": "cardiovascular-physiology-9",
+    "title": "Cardiovascular Physiology: Circulation 5 (The ECG and Cardiac Rhythms)",
+    "section": "What the ECG records",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 236,
+    "need": 3,
+    "ids": [
+     "355065",
+     "64a120",
+     "f4ca6c"
+    ]
+   },
+   {
+    "lesson": "cardiovascular-physiology-9",
+    "title": "Cardiovascular Physiology: Circulation 5 (The ECG and Cardiac Rhythms)",
+    "section": "Heart block",
+    "asked": 4,
+    "notTaught": 3,
+    "words": 408,
+    "need": 3,
+    "ids": [
+     "cf2350",
+     "54469c",
+     "314267"
+    ]
+   },
+   {
+    "lesson": "respiratory-physiology-3",
+    "title": "Respiratory Physiology: Compliance, Surfactant and the Work of Breathing",
+    "section": "Surfactant",
+    "asked": 4,
+    "notTaught": 3,
+    "words": 300,
+    "need": 3,
+    "ids": [
+     "dc1877",
+     "741f32",
+     "5d6b13"
+    ]
+   },
+   {
+    "lesson": "respiratory-physiology-4",
+    "title": "Respiratory Physiology: Ventilation, Dead Space and the Pulmonary Circulation",
+    "section": "Dead Space",
+    "asked": 3,
+    "notTaught": 3,
+    "words": 284,
+    "need": 3,
+    "ids": [
+     "ca098b",
+     "6dba13",
+     "3fd0e1"
+    ]
+   },
+   {
+    "lesson": "respiratory-physiology-4",
+    "title": "Respiratory Physiology: Ventilation, Dead Space and the Pulmonary Circulation",
+    "section": "The Pulmonary Circulation",
+    "asked": 4,
+    "notTaught": 3,
+    "words": 392,
+    "need": 3,
+    "ids": [
+     "25a367",
+     "a4e4bd",
+     "483155"
+    ]
+   },
+   {
+    "lesson": "endocrinology-7",
+    "title": "Endocrinology: Calcium Metabolism",
+    "section": "Hormones, organs and absorption",
+    "asked": 4,
+    "notTaught": 3,
+    "words": 256,
+    "need": 3,
+    "ids": [
+     "152bde",
+     "ada7e5",
+     "361830"
+    ]
+   },
+   {
+    "lesson": "renal-physiology-7",
+    "title": "Renal Physiology: Acid–Base Balance",
+    "section": "The lungs",
+    "asked": 4,
+    "notTaught": 3,
+    "words": 311,
+    "need": 3,
+    "ids": [
+     "92ec8d",
+     "df9d8a",
+     "0de4e5"
+    ]
+   },
+   {
+    "lesson": "gastrointestinal-physiology-3",
+    "title": "Gastrointestinal Physiology: Absorption of Water, Electrolytes, Minerals and Vitamins",
+    "section": "Vitamins",
+    "asked": 7,
+    "notTaught": 2,
+    "words": 229,
+    "need": 2.6,
+    "ids": [
+     "0ed1b9",
+     "bb47a7"
+    ]
+   },
+   {
+    "lesson": "renal-physiology-3",
+    "title": "Renal Physiology: Tubular Reabsorption and Secretion",
+    "section": "Segment by segment",
+    "asked": 11,
+    "notTaught": 2,
+    "words": 391,
+    "need": 2.6,
+    "ids": [
+     "9ff3a5",
+     "1dd930"
+    ]
+   },
+   {
+    "lesson": "gastrointestinal-physiology-2",
+    "title": "Gastrointestinal Physiology: Digestion and Absorption of Nutrients",
+    "section": "Protein: digestion",
+    "asked": 9,
+    "notTaught": 2,
+    "words": 337,
+    "need": 2.3,
+    "ids": [
+     "febc1d",
+     "5377fh"
+    ]
+   }
+  ]
+ }
+}

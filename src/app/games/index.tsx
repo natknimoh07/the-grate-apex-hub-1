@@ -116,7 +116,7 @@ export default function GamesScreen() {
             meta={game.genre}
             onPress={() => play(game)}
             accessibilityLabel={`Play ${game.title}. ${game.bestFor}`}
-            leading={<View style={[styles.swatch, { backgroundColor: game.loadingColor }]}><Text style={[styles.swatchText, { color: game.accent }]}>{game.title.charAt(0)}</Text></View>}
+            leading={<CourseCoverImage cover={game.cover} style={styles.thumb} />}
           />
         ))}
       </List>
@@ -163,8 +163,7 @@ function createStyles(colors: ThemeColors) {
     spacer: { flexGrow: 1 },
 
     section: { marginTop: 32 },
-    swatch: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
-    swatchText: { ...Type.headline, fontWeight: '800' },
+    thumb: { width: 42, height: 56, borderRadius: Radius.sm },
     note: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginTop: 20 },
     noteText: { flex: 1, ...Type.callout, color: colors.textSecondary },
   });

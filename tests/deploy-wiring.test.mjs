@@ -162,3 +162,16 @@ describe('Question banks are fresh', () => {
     assert.match(read('src/app/learn/hb-practice.tsx'), /bankHasAll\(saved, listed\) \? saved : await loadLegacyBank\(course\.id, \{ fresh: true \}\)/);
   });
 });
+
+it('every 3D page tells the browser where "three" is before it asks for any library', () => {
+  // The other way round, the atlas opened once and then failed on every later visit (2026-12-24).
+  for (const page of ['atlas/anatomy.html', 'sim3d/drill.html', 'sim3d/organ.html']) {
+    const html = readFileSync(new URL(`../public/${page}`, import.meta.url), 'utf8');
+    const map = html.indexOf('type="importmap"');
+    assert.ok(map > 0, `${page} has no import map`);
+    for (const early of ['rel="modulepreload"', 'type="module"']) {
+      const at = html.indexOf(early);
+      assert.ok(at < 0 || at > map, `${page}: ${early} comes before the import map`);
+    }
+  }
+});

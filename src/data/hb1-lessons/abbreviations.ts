@@ -190,6 +190,7 @@ export const COURSE_ABBREVIATIONS: Record<string, Meanings> = {
     ETC: 'electron transport chain',
     PDH: 'pyruvate dehydrogenase',
     PFK: 'phosphofructokinase',
+    PEPCK: 'phosphoenolpyruvate carboxykinase',
     KG: 'ketoglutarate',
     CK: 'creatine kinase',
     MB: 'its muscle–brain form, found mostly in heart muscle',

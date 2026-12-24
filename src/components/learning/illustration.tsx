@@ -8,7 +8,7 @@
 import { LIVE_SITE } from '@/lib/live-site';
 import { Image } from 'expo-image';
 import { useState, type ReactNode } from 'react';
-import { Linking, Platform, StyleSheet, View } from 'react-native';
+import { Linking, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { Sheet } from '@/components/ui/sheet';
@@ -28,12 +28,18 @@ const SIDE_WIDTH = 320;
 // subject (owner, 2026-11-12), so it gets a wider column.
 export const SLIDE_SIDE_WIDTH = 420;
 
+const PHONE = 700;
+
 export function IllustrationFigure({ item, side = false }: { item: Illustration; side?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const [open, setOpen] = useState(false);
   // Photos of real bodies (data/cadaver-photos.ts) stay blurred until the learner taps "Show".
   const [shown, setShown] = useState(!item.realSpecimen);
   const ratio = item.width / item.height;
+  // On a phone the sheet is no wider than the page, so an opened picture is drawn at its own size
+  // and slid sideways: the words on a 600-wide drawing are too small to read at 330.
+  const phone = useLayoutWidth() < PHONE;
+  const bigWidth = Math.min(Math.max(item.width, 620), 900);
   return (
     <View style={[styles.figure, side && styles.figureSide]}>
       <Interactive
@@ -52,6 +58,7 @@ export function IllustrationFigure({ item, side = false }: { item: Illustration;
           )}
         </View>
       </Interactive>
+      {phone && shown ? <Text style={styles.enlarge}>Tap the picture to enlarge it</Text> : null}
       <Text style={styles.caption}>
         {item.label ? <Text style={styles.label}>{`${item.label}  `}</Text> : null}
         {item.caption}
@@ -79,9 +86,20 @@ export function IllustrationFigure({ item, side = false }: { item: Illustration;
         <Text style={[styles.credit, styles.creditPlain]}>{`Image: ${item.credit}`}</Text>
       )}
       <Sheet visible={open} onClose={() => setOpen(false)} title="Picture" subtitle={item.credit} width={1000}>
-        <View style={[styles.big, { aspectRatio: ratio }]}>
-          <Image source={{ uri: uriOf(item.src) }} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel={item.caption} />
-        </View>
+        {phone ? (
+          <>
+            <Text style={styles.enlarge}>Slide it sideways to see the rest</Text>
+            <ScrollView horizontal style={styles.slide}>
+              <View style={[styles.big, { width: bigWidth, height: bigWidth / ratio }]}>
+                <Image source={{ uri: uriOf(item.src) }} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel={item.caption} />
+              </View>
+            </ScrollView>
+          </>
+        ) : (
+          <View style={[styles.big, { aspectRatio: ratio }]}>
+            <Image source={{ uri: uriOf(item.src) }} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel={item.caption} />
+          </View>
+        )}
         <Text style={styles.bigCaption}>{item.label ? `${item.label}. ` : ''}{item.caption}</Text>
         {item.note ? <Text style={styles.bigNote}>{item.note}</Text> : null}
       </Sheet>
@@ -138,6 +156,8 @@ function createStyles(colors: ThemeColors) {
     coverText: { fontSize: 13, color: '#fff', textAlign: 'center' },
     creditPlain: { textDecorationLine: 'none' },
     big: { width: '100%', backgroundColor: Paper, borderRadius: Radius.md, overflow: 'hidden' },
+    slide: { flexGrow: 0 },
+    enlarge: { ...Type.caption, color: colors.textSecondary, marginVertical: 2 },
     bigCaption: { ...Type.callout, color: colors.textSecondary, marginTop: 10 },
   });
 }

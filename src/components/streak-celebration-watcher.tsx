@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
+import { StreakCelebrationModal } from '@/components/streak-celebration';
 import {
-  StreakCelebrationModal,
   clearStreakCelebration,
   getPendingStreakCelebration,
   subscribeStreakCelebration,
   type StreakCelebrationData,
-} from '@/components/streak-celebration';
+} from '@/data/streak-celebration';
 
 // Mounted once in _layout.tsx alongside the other watchers.
 // Listens for streak events triggered by progress.ts and shows the modal.

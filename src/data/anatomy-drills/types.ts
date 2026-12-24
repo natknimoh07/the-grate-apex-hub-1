@@ -20,6 +20,20 @@ export type LayerDrill = {
   explanation: string;
   /** The lesson concept it tests, when the automatic match picks the wrong one. */
   conceptId?: string;
+  /** A picture of the same lesson, shown once answered (Embryology). */
+  picture?: string;
+};
+
+/** "Which day or week?" (Embryology, 2026-12-24): when an event happens. Every option is a time `daysOf` can read. */
+export type WhenDrill = {
+  id: string;
+  lessonId: string;
+  event: string;
+  answer: string;
+  wrong: [string, string, string];
+  explanation: string;
+  conceptId?: string;
+  picture?: string;
 };
 
 export type HitCase = {
@@ -32,6 +46,7 @@ export type HitCase = {
   explanation: string;
   /** The lesson concept it tests, when the automatic match picks the wrong one. */
   conceptId?: string;
+  picture?: string;
 };
 
 export type WhyCard = {
@@ -39,6 +54,7 @@ export type WhyCard = {
   lessonId: string;
   question: string;
   answer: string;
+  picture?: string;
 };
 
 export type TopicDrills = {
@@ -46,4 +62,6 @@ export type TopicDrills = {
   layers: LayerDrill[];
   cases: HitCase[];
   why: WhyCard[];
+  /** Only Embryology has these. */
+  when?: WhenDrill[];
 };

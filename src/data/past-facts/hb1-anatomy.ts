@@ -28,6 +28,7 @@ export const HB1_ANATOMY_FACTS: PastFactsByLesson = {
     fact('1uk96pe', 'Temporary lordosis (an increased lumbar curve) is seen in obese people and in pregnant women, because the centre of gravity shifts forward.'),
   ],
   'anatomy-04': [
+    fact('on38a5 haq862 1ysfiv1', 'Epithelium is found on the border separating the external environment from the internal environment of the body, so it takes part in the exchange of all materials that enter or leave. In some sites, such as the nose, taste buds and inner ear, it contains sensory cells.'),
     fact('pwezic', 'A cell with both microvilli and cilia belongs to a surface that does absorption and moves material, such as the efferent ductules of the testis.'),
     fact('1kxj4i7 n3rybo', 'Transitional epithelium suits a chamber that keeps changing volume, such as the bladder, because its surface (umbrella) cells flatten when it fills and dome up when it is empty. Tight junctions are not abundant in stratified epithelia that resist mechanical force; those rely on desmosomes.'),
     fact('3kkq1p 14jv5ke 18qo2e8', 'Epithelial tissue is made of closely packed cells with very little matrix and no blood vessels (it is avascular) and it sits on a basement membrane. Any area exposed to the outside environment is covered by it.'),
@@ -63,6 +64,10 @@ export const HB1_ANATOMY_FACTS: PastFactsByLesson = {
     fact('1j53rhf', 'An epithelium that must resist abrasion and still allow some secretion (as in parts of the oral cavity) is stratified squamous, with glands secreting onto the surface through ducts.'),
   ],
   'anatomy-05': [
+    fact('1w6v9yq', 'Hyaluronic acid is the principal constituent of the ground substance in soft (loose) connective tissues. It holds water, so the ground substance is a gel that nutrients can diffuse through.'),
+    fact('av3y4', 'Adipose tissue acts as a shock absorber in the soles of the feet and the palms. It also gives thermal insulation and stores metabolic fuel. It has many blood capillaries, and its cells are not phagocytic.'),
+    fact('i4ciad 8ktlzn suzjqq 1fn82ar', 'The extracellular matrix of connective tissue is made of fibres (collagen, elastic fibres and reticular fibres) in a ground substance that contains hyaluronic acid. Histamine and heparin are not components of the matrix: mast cells keep them in their granules.'),
+    fact('1q3sivl epx3f5', 'The perichondrium is a layer of dense connective tissue round cartilage; it contains blood vessels, which feed the cartilage by diffusion. Aponeuroses are flattened sheets of dense connective tissue connected to sheets of muscle.'),
     fact('19mo2ni plw06i', 'Connective tissue has three components: cells, fibres and ground substance. The fibres and ground substance together are the extracellular matrix.'),
     fact('10pjimo oyquae 19pg5gc', 'The extracellular matrix is made of fibres and ground substance; the cells are not part of the matrix.'),
     fact('lr75qg 11j10ph 1y4vn9e', 'Connective tissue usually contains a large amount of matrix, with cells scattered in it.'),

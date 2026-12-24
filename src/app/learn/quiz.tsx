@@ -21,11 +21,12 @@ import { currentMemoryModel } from '@/data/learning/state';
 import { nowMs } from '@/data/learning/time';
 import { XP_RULES } from '@/data/learning/xp-rules';
 import { isAnswerComplete } from '@/data/questions';
-import { drillQuestions } from '@/data/anatomy-drills';
+import { drillQuestions, EMBRYOLOGY } from '@/data/anatomy-drills';
 import { comeBack, MICRO_DRILLS, micrographQuestions, scopeTitle } from '@/data/micrographs';
 import { checkDailyQuizAvailable, completeDailyQuiz, markQuest, SPRINT_POOL, SPRINT_SECONDS } from '@/data/daily-practice';
 import { drillLength, examBanks, examTitle, type ExamSettings, markWeakestDone, mockPool, paperMockQuestions, parseExam, examCovers, spotterKey, spotterPool, stationTime } from '@/data/exam-practice';
 import { PAPER_MOCK_APP, PAPER_MOCK_PAST, PAPER_MOCKS } from '@/data/paper-mock-rules';
+import { loadSprintRecord, noteSprint } from '@/data/sprint-record';
 import { pastCourseForSubject } from '@/data/past-question-topics';
 import { pastCourseOf, pastQuestionsFor, usePastQuestions } from '@/data/past-questions';
 import { useProgress } from '@/data/progress';
@@ -200,7 +201,9 @@ function buildPlan(input: {
       attemptMode: 'practice',
       title: examTitle(exam, topic.title),
       subtitle:
-        exam.drill === 'layers'
+        exam.topic === EMBRYOLOGY
+          ? `${exam.drill === 'when' ? 'Something happens in the embryo: pick when. The answer is shown on a timeline of the pregnancy.' : exam.drill === 'layers' ? 'Put the events in the order they happen.' : 'One step of development fails. Work out what the baby, or the pregnancy, is left with.'} ${size} of ${pool.length} questions.`
+          : exam.drill === 'layers'
           ? `Put the structures in order — front to back, outside in, or along a route — as your lecture lists them. ${size} of ${pool.length} from ${topic.title}.`
           : exam.drill === 'find'
           ? `Tap the named part on a 3D model or a lecture diagram, as in a practical exam. ${size} of ${pool.length} from ${topic.title}.`
@@ -565,6 +568,7 @@ function QuizScreen({
     setError(null);
     try {
       await Promise.all([ensureQuestionHistoryLoaded(), ensureQuizHistoryLoaded()]);
+      if (exam?.kind === 'sprint') void loadSprintRecord(); // the best so far, ready by the end
       const now = nowMs();
       const nextSeed = exam?.kind === 'daily'
         ? `daily:${createLearningRecordId()}`
@@ -688,6 +692,7 @@ function QuizScreen({
       customQuiz: plan.customQuiz,
     });
     if (exam?.kind === 'weakest') void markWeakestDone();
+    if (exam?.kind === 'sprint') await noteSprint(outcome.attempt.id, outcome.attempt.score);
     const extra = outcome.milestones.reduce((sum, item) => sum + item.xp, 0);
     if (outcome.xpApplied !== 0 || extra !== 0) {
       setPendingXpReward({

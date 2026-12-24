@@ -677,14 +677,25 @@ export async function deleteCommunityPost(postId: string) {
  * Best effort: the like or comment itself is what matters. `id` makes a repeat
  * (like, unlike, like again) a single notification: the rules refuse the second write.
  */
-async function notifyAccount(to: string, me: { uid: string; username: string }, type: 'like' | 'comment' | 'reply', text: string, push: Record<string, string>, id?: string) {
-  if (to === me.uid) return;
+async function notifyAccount(to: string, me: { uid: string; username: string }, type: 'like' | 'comment' | 'reply' | 'cheer', text: string, push: Record<string, string>, id?: string): Promise<boolean> {
+  if (to === me.uid) return false;
   // On grate-apex-8 the server checks the note is real and leaves it (api/_alerts-home.mjs).
   const ref = id ? doc(db, 'users', to, 'notifications', id) : doc(collection(db, 'users', to, 'notifications'));
   const wrote = ALERTS_ON_GRATE_APEX_8
     ? await sendBellNote({ to, type, ...(id ? { id } : {}), ...(text ? { text: text.slice(0, 100) } : {}) })
     : await setDoc(ref, { type, from: me.uid, fromName: me.username, ...(text ? { text: text.slice(0, 100) } : {}), read: false, createdAt: Date.now() }).then(() => true, () => false);
   if (wrote) void announceInteraction({ ...push, to });
+  return wrote;
+}
+
+/**
+ * A congratulation for a friend's milestone: a bell note with the id `cheer_<me>_<milestone key>`, so each
+ * sender can congratulate each milestone once, and the database rules can check that the milestone is
+ * real (data/activity-rules.ts). True when the note was left.
+ */
+export async function sendCheerNote(to: string, id: string, text: string): Promise<boolean> {
+  const me = await myUsername();
+  return notifyAccount(to, me, 'cheer', text, { kind: 'cheer', note: id }, id);
 }
 
 /** Like or unlike; returns whether the post is now liked. */
@@ -894,7 +905,7 @@ function toStory(uid: string, id: string, d: Record<string, any>): CommunityStor
 // The stories strip costs one query per person followed: kept a few minutes, so moving
 // around the app doesn't read them all again (2026-10-26, the free plan's daily reads).
 // Posting or deleting my own story clears it.
-const STORIES_KEEP_MS = 3 * 60_000;
+const STORIES_KEEP_MS = 10 * 60_000; // one read per followed learner each time (2026-12-23: 3 minutes was too often for the main project)
 let storiesCache: { uid: string; at: number; list: Promise<CommunityStory[]> } | null = null;
 
 export async function listLiveStories(): Promise<CommunityStory[]> {

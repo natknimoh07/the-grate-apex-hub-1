@@ -55,13 +55,22 @@ function fakeProject(seed = {}, { pageSize = 2 } = {}) {
   const collectionOf = (path) => ({
     id: path.split('/').pop(),
     path,
-    where: (field, op, value) => ({
-      get: async () => ({
-        docs: childrenOf(path)
-          .filter((key) => (op === 'array-contains' ? (docs.get(key).data[field] ?? []).includes(value) : docs.get(key).data[field] === value))
-          .map((key) => ({ id: key.split('/').pop(), ref: refOf(key), data: () => structuredClone(docs.get(key).data) })),
-      }),
-    }),
+    where: (field, op, value) => {
+      const millis = (item) => (item instanceof Date ? item.getTime() : Number(item) || 0);
+      const keep = (data) => (op === 'array-contains' ? (data[field] ?? []).includes(value) : op === '>' ? millis(data[field]) > millis(value) : data[field] === value);
+      const state = { order: null, max: null };
+      const self = {
+        orderBy: (orderField, dir = 'asc') => { state.order = { field: orderField, sign: dir === 'desc' ? -1 : 1 }; return self; },
+        limit: (n) => { state.max = n; return self; },
+        get: async () => {
+          let keys = childrenOf(path).filter((key) => keep(docs.get(key).data));
+          if (state.order) keys = keys.sort((a, b) => state.order.sign * (millis(docs.get(a).data[state.order.field]) - millis(docs.get(b).data[state.order.field])));
+          if (state.max) keys = keys.slice(0, state.max);
+          return { docs: keys.map((key) => ({ id: key.split('/').pop(), ref: refOf(key), fields: docs.get(key).fields, data: () => structuredClone(docs.get(key).data) })) };
+        },
+      };
+      return self;
+    },
     list: async (max = 1000, start) => {
       const keys = childrenOf(path);
       const from = start ? Number(start) : 0;
@@ -173,7 +182,7 @@ test('the move copies my chats and groups with their messages, and nothing of ot
   const home = fakeProject();
   let result = await moveChats({ mainDb: main.db, homeDb: home.db, uid: 'a' });
   while (!result.done) result = await moveChats({ mainDb: main.db, homeDb: home.db, uid: 'a' });
-  const copied = [...home.docs.keys()].filter((key) => key !== 'chatMoves/a').sort();
+  const copied = [...home.docs.keys()].filter((key) => key !== 'chatMoves/a' && !key.startsWith('chatCopies/')).sort();
   assert.deepEqual(copied, [
     'chats/a_b', 'chats/a_b/messages/m1', 'chats/a_b/messages/m2', 'chats/a_b/messages/m3',
     'friendStreaks/a_b',
@@ -183,6 +192,28 @@ test('the move copies my chats and groups with their messages, and nothing of ot
   assert.deepEqual(home.docs.get('chats/a_b').fields, main.docs.get('chats/a_b').fields, 'copied exactly');
   // Once done, asking again costs nothing and changes nothing.
   assert.deepEqual(await moveChats({ mainDb: main.db, homeDb: home.db, uid: 'a' }), { done: true });
+});
+
+test('a chat copied whole for one member is not read again in full for the next (2026-12-23)', async () => {
+  const main = fakeProject(mainSeed());
+  const home = fakeProject();
+  let result = await moveChats({ mainDb: main.db, homeDb: home.db, uid: 'a' });
+  while (!result.done) result = await moveChats({ mainDb: main.db, homeDb: home.db, uid: 'a' });
+  assert.equal(home.docs.get('chatCopies/chats_a_b').data.done, true);
+  // An older app version left one more message in the main project after the copy.
+  main.docs.set('chats/a_b/messages/m4', { data: { from: 'b', text: 'late', createdAt: 4 }, fields: { __raw: { from: 'b', text: 'late', createdAt: 4 } } });
+  const listed = [];
+  const realCollection = main.db.collection;
+  main.db.collection = (path) => {
+    const collection = realCollection(path);
+    return { ...collection, list: (...args) => { listed.push(path); return collection.list(...args); } };
+  };
+  result = await moveChats({ mainDb: main.db, homeDb: home.db, uid: 'b' });
+  while (!result.done) result = await moveChats({ mainDb: main.db, homeDb: home.db, uid: 'b' });
+  assert.ok(!listed.includes('chats/a_b/messages'), 'the shared chat is not listed again');
+  assert.ok(listed.includes('chats/b_x/messages'), "b's other chat is copied in full the first time");
+  assert.ok(home.docs.has('chats/a_b/messages/m4'), 'the newer message arrives');
+  assert.equal(new Date(home.docs.get('chatCopies/chats_a_b').data.newest).getTime(), 4);
 });
 
 test('the move never overwrites what is already in grate-apex-6, and carries on after a stop', async () => {
