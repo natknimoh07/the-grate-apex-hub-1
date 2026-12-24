@@ -14,6 +14,7 @@
 import { signInWithCustomToken } from 'firebase/auth';
 import type { Firestore, Unsubscribe } from 'firebase/firestore';
 
+import { noteOutcome, type NoteOutcome } from '@/data/cheer-queue-rules';
 import { auth, db } from '@/lib/firebase';
 import { grateApex8Auth, grateApex8Db, grateApex8FirebaseConfigured } from '@/lib/grate-apex-8-firebase';
 import { API_BASE } from '@/lib/live-site';
@@ -41,7 +42,7 @@ export async function serverAlerts<T = Record<string, unknown>>(action: AlertsAc
     throw new Error('No connection. Check your internet and try again.');
   }
   const data = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(String(data?.error ?? 'Notifications could not be reached. Try again in a moment.'));
+  if (!response.ok) throw Object.assign(new Error(String(data?.error ?? 'Notifications could not be reached. Try again in a moment.')), { status: response.status });
   return data as T;
 }
 
@@ -94,10 +95,17 @@ export function whenAlertsReady(start: () => Unsubscribe, onFail?: (error: unkno
  * Leaves a bell note for someone on grate-apex-8, through the server (it checks the note is real and
  * writes my real username). Returns whether a new note was left. Only used while ALERTS_ON_GRATE_APEX_8.
  */
-export async function sendBellNote(note: { to: string; type: 'like' | 'comment' | 'reply' | 'follow' | 'reshare' | 'message' | 'battle' | 'cheer' | 'support'; id?: string; text?: string; battleId?: string }): Promise<boolean> {
+export async function sendBellNote(note: BellNote): Promise<boolean> {
+  return (await leaveBellNote(note)) === 'sent';
+}
+
+type BellNote = { to: string; type: 'like' | 'comment' | 'reply' | 'follow' | 'reshare' | 'message' | 'battle' | 'cheer' | 'support'; id?: string; text?: string; battleId?: string };
+
+/** The same, saying what became of it, so a note that only has to wait can be sent again later. */
+export async function leaveBellNote(note: BellNote): Promise<NoteOutcome> {
   try {
-    return (await serverAlerts<{ sent?: boolean }>('note-send', note)).sent === true;
-  } catch {
-    return false;
+    return noteOutcome(200, await serverAlerts<{ sent?: boolean; already?: boolean }>('note-send', note));
+  } catch (error) {
+    return noteOutcome((error as { status?: number }).status);
   }
 }

@@ -211,7 +211,7 @@ async function noteText({ feedDb, type, id, asked }) {
   return asked;
 }
 
-/** Leaves a bell note for `to`, after checking it. Returns `{ sent: boolean }`; a repeat of the same note is not sent twice. */
+/** Leaves a bell note for `to`, after checking it. Returns `{ sent: boolean }`; a repeat of the same note is not sent twice (`already: true`). */
 export async function sendNote({ mainDb, homeDb, feedDb, uid, body }) {
   const to = typeof body?.to === 'string' ? body.to : '';
   const type = typeof body?.type === 'string' ? body.type : '';
@@ -228,7 +228,7 @@ export async function sendNote({ mainDb, homeDb, feedDb, uid, body }) {
   try {
     await homeDb.doc(`users/${to}/notifications/${id}`).set(note, { exists: false });
   } catch (error) {
-    if (error?.code === 9) return { sent: false }; // the same note is already there
+    if (error?.code === 9) return { sent: false, already: true }; // the same note is already there
     throw error;
   }
   return { sent: true };

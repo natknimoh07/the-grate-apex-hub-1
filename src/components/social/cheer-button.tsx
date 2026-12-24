@@ -9,7 +9,7 @@ import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { CHEER_XP, CHEERS, cheerText, type ActivityKind, type CheerId } from '@/data/activity-rules';
-import { hasCheered, sendCheer, useCheersVersion } from '@/data/cheers';
+import { hasCheered, isCheerWaiting, sendCheer, useCheersVersion } from '@/data/cheers';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // "Congratulate" under a friend's major milestone on Connect's Friend activity card
@@ -31,14 +31,15 @@ export function CheerButton({ friendId, friendName, kind, title, milestoneKey }:
     const outcome = await sendCheer(friendId, { ...item, m: milestoneKey }, cheer);
     setBusy(null);
     if (outcome.ok) {
-      setResult({ ok: true, text: outcome.xp > 0 ? `Sent! +${outcome.xp} XP for cheering a friend on.` : 'Sent! Your friend will see it in their bell.' });
-      setTimeout(() => { setOpen(false); setResult(null); }, 1600);
+      setResult({ ok: true, text: outcome.waiting ? 'Saved. It can’t be delivered right now, so the app will send it for you later.' : outcome.xp > 0 ? `Sent! +${outcome.xp} XP for cheering a friend on.` : 'Sent! Your friend will see it in their bell.' });
+      setTimeout(() => { setOpen(false); setResult(null); }, outcome.waiting ? 3500 : 1600);
     } else {
       setResult({ ok: false, text: outcome.reason === 'already' ? 'You already congratulated them on this.' : 'Could not send it just now. Try again in a moment.' });
     }
   }
 
   if (done && !open) return <Pill label="Congratulated" tone="success" />;
+  if (isCheerWaiting(friendId, milestoneKey) && !open) return <Pill label="Sends later" />;
   return (
     <>
       <Button label="Congratulate" size="sm" variant="secondary" icon={<Icon name="heart" size={14} color={colors.error} />} onPress={() => { setResult(null); setOpen(true); }} />

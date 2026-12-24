@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { addMilestoneKey, cheerNoteId, CHEERS, cheerText, isMajor, lessonCountMilestone, levelMilestone, MILESTONE_KEYS_KEPT, parseRecent, slugKey, streakMilestone } from '../src/data/activity-rules.ts';
-import { noteMatchesReality } from '../api/_alerts-home.mjs';
+import { cleanWaiting, noteOutcome } from '../src/data/cheer-queue-rules.ts';
+import { handleAlertsAction, noteMatchesReality } from '../api/_alerts-home.mjs';
 import { cheerPush } from '../api/_push-logic.mjs';
 
 test('only the milestones the owner listed can be congratulated', () => {
@@ -75,4 +76,24 @@ test('a phone alert is sent only for the sender’s own new congratulation', () 
   assert.equal(make({ sender: 'someone' }), null);
   assert.equal(make({ note: { ...note, type: 'message' } }), null);
   assert.equal(make({ note: null }), null);
+});
+
+test('with the free daily reads used up a congratulation waits; a refused one does not', async () => {
+  const quota = Object.assign(new Error('Quota exceeded.'), { code: 'RESOURCE_EXHAUSTED' });
+  const out = { doc: () => ({ get: async () => { throw quota; } }) };
+  const answer = await handleAlertsAction({ action: 'note-send', mainAdmin: { db: out }, homeAdmin: { db: out }, feedAdmin: { db: out }, uid: 'me', body: { to: 'ama', type: 'cheer', id: 'cheer_me_level-5', text: 'x' } });
+  assert.equal(noteOutcome(answer.status, answer.body), 'later');
+  assert.equal(noteOutcome(undefined), 'later'); // no connection
+  assert.equal(noteOutcome(429), 'later');
+  assert.equal(noteOutcome(403), 'refused');
+  assert.equal(noteOutcome(200, { sent: true }), 'sent');
+  assert.equal(noteOutcome(200, { sent: false, already: true }), 'already');
+  assert.equal(noteOutcome(200, { sent: false }), 'refused');
+});
+
+test('waiting congratulations are kept once each, for 14 days', () => {
+  const now = Date.now();
+  const item = { to: 'ama', m: 'level-5', k: 'level', t: 'Level 5', cheer: 'party', at: now };
+  assert.deepEqual(cleanWaiting([item, item, { ...item, m: 'level-10', at: now - 15 * 86_400_000 }, { ...item, cheer: 'nope' }, null], now), [item]);
+  assert.deepEqual(cleanWaiting('broken', now), []);
 });

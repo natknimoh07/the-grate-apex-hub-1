@@ -33,7 +33,8 @@ import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } fr
 import { FEED_ON_GRATE_APEX_7, feedDb, feedReady, feedSyncSoon, serverFeed } from '@/data/feed-home';
 import { friendshipEnded } from '@/data/friendship-ended';
 import { emailContentReport } from '@/data/admin-tools';
-import { ALERTS_ON_GRATE_APEX_8, sendBellNote } from '@/data/alerts-home';
+import { ALERTS_ON_GRATE_APEX_8, leaveBellNote, sendBellNote } from '@/data/alerts-home';
+import type { NoteOutcome } from '@/data/cheer-queue-rules';
 import { readPresence, watchPresence } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceInteraction } from '@/lib/web-push';
@@ -677,7 +678,7 @@ export async function deleteCommunityPost(postId: string) {
  * Best effort: the like or comment itself is what matters. `id` makes a repeat
  * (like, unlike, like again) a single notification: the rules refuse the second write.
  */
-async function notifyAccount(to: string, me: { uid: string; username: string }, type: 'like' | 'comment' | 'reply' | 'cheer', text: string, push: Record<string, string>, id?: string): Promise<boolean> {
+async function notifyAccount(to: string, me: { uid: string; username: string }, type: 'like' | 'comment' | 'reply', text: string, push: Record<string, string>, id?: string): Promise<boolean> {
   if (to === me.uid) return false;
   // On grate-apex-8 the server checks the note is real and leaves it (api/_alerts-home.mjs).
   const ref = id ? doc(db, 'users', to, 'notifications', id) : doc(collection(db, 'users', to, 'notifications'));
@@ -691,11 +692,17 @@ async function notifyAccount(to: string, me: { uid: string; username: string }, 
 /**
  * A congratulation for a friend's milestone: a bell note with the id `cheer_<me>_<milestone key>`, so each
  * sender can congratulate each milestone once, and the database rules can check that the milestone is
- * real (data/activity-rules.ts). True when the note was left.
+ * real (data/activity-rules.ts). Says what became of it: `later` means it can be sent again as it is.
  */
-export async function sendCheerNote(to: string, id: string, text: string): Promise<boolean> {
+export async function sendCheerNote(to: string, id: string, text: string): Promise<NoteOutcome> {
   const me = await myUsername();
-  return notifyAccount(to, me, 'cheer', text, { kind: 'cheer', note: id }, id);
+  if (to === me.uid) return 'refused';
+  const outcome = ALERTS_ON_GRATE_APEX_8
+    ? await leaveBellNote({ to, type: 'cheer', id, text })
+    : await setDoc(doc(db, 'users', to, 'notifications', id), { type: 'cheer', from: me.uid, fromName: me.username, text, read: false, createdAt: Date.now() })
+      .then((): NoteOutcome => 'sent', (error): NoteOutcome => (error?.code === 'permission-denied' ? 'refused' : 'later'));
+  if (outcome === 'sent') void announceInteraction({ kind: 'cheer', note: id, to });
+  return outcome;
 }
 
 /** Like or unlike; returns whether the post is now liked. */
