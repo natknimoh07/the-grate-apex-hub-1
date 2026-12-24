@@ -6,7 +6,7 @@ const PENALTY := 1.25  ## Mistakes cost a little more in the 3D ward than in the
 const PASS := 80
 const VITAL_TASKS := [["wash", "Wash hands"], ["curtain", "Curtain"], ["greet", "Greet"], ["pulse", "Pulse"],
 	["resp", "Breathing"], ["bp", "BP"], ["temp", "Temp"], ["spo2", "SpO₂"]]
-const VITAL_DOTS := {"wash": [Vector3(3.2, 1.3, -2.1), 0.1], "curtain": [Vector3(2, 2.2, 0.6), 0.14],
+const VITAL_DOTS := {"wash": [Vector3(3.2, 1.3, -2.1), 0.1], "curtain": [Vector3(1.95, 1.75, -1.15), 0.14],
 	"greet": ["mouth", 0.08], "temp": ["forehead", 0.07],
 	"resp": ["chest", 0.1], "bp": ["upper_arm", 0.08],
 	"pulse": ["wrist", 0.06], "spo2": ["finger", 0.05]}
@@ -72,7 +72,7 @@ func _build() -> void:
 	view_box.gui_input.connect(_on_view_input)
 	add_child(view_box)
 	# Phones in a browser draw the page at 2-3x for their sharp screens; the 3D ward is drawn
-	# at half that and scaled up (the flat colours and outlines barely change), so it stays smooth.
+	# at half that and scaled up, so it stays smooth.
 	if OS.has_feature("web_android") or OS.has_feature("web_ios"):
 		view_box.stretch_shrink = 2
 	var sv := SubViewport.new()
@@ -102,6 +102,10 @@ func _build() -> void:
 	hud.add_child(back)
 	for key in ["Safety", "Dignity"]:
 		hud.add_child(_meter_pill(key))
+	var help := _pill_button("?")
+	help.tooltip_text = "How to play"
+	help.pressed.connect(func(): HowTo.open(self))
+	hud.add_child(help)
 	hud_tasks = HFlowContainer.new()
 	hud_tasks.add_theme_constant_override("h_separation", 5)
 	hud_tasks.add_theme_constant_override("v_separation", 5)
@@ -181,6 +185,7 @@ func say(text: String, buttons: Array = [], extra: Control = null, heading: Stri
 	_count_button = null
 	_heart = null
 	_bar = null
+	ward.mentor.talk(clampf(text.length() * 0.035, 1.2, 5.0))
 	var row := UI.hbox(10)
 	panel_box.add_child(row)
 	row.add_child(UI.avatar("R", 38))

@@ -5,6 +5,9 @@ extends Screen
 func build() -> void:
 	var top := UI.hbox(8)
 	content.add_child(top)
+	var how := UI.button("How to play", "ghost", 36)
+	how.pressed.connect(func(): HowTo.open(self))
+	top.add_child(how)
 	top.add_child(UI.spacer())
 	var settings := UI.button("Settings", "ghost", 36)
 	settings.pressed.connect(func(): Router.go("settings"))
@@ -22,6 +25,10 @@ func build() -> void:
 		_readiness_card(i)
 
 	content.add_child(UI.label("Prototype. A phone game builds knowledge, order, speed and judgement. Hands-on skills only become safe through supervised practice. Ranges, steps and checklists must follow your school's protocols and be reviewed by a lecturer or clinician.", 13, "muted"))
+
+
+func _enter_tree() -> void:
+	HowTo.first_time.call_deferred(self)
 
 
 func _hero() -> void:

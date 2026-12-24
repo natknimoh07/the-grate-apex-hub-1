@@ -30,7 +30,7 @@ func _defaults() -> Dictionary:
 	return {
 		"version": 1,
 		"settings": {"sfx": true, "music": false, "volume": 0.8, "music_volume": 0.3, "theme": "auto",
-			"reduced_motion": false, "difficulty": "standard"},
+			"reduced_motion": false, "seen_help": false, "difficulty": "standard"},
 		"best": {},        # "<pathway>:<mode>" -> best score
 		"stars": {},       # "<pathway>:<mode>" -> best stars (0-3)
 		"studied": {},     # pathway -> true once Learn mode was finished

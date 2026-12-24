@@ -6,6 +6,9 @@ const LOGO_WORD := "SCRAMBLE"
 func build() -> void:
 	var top := UI.hbox(8)
 	content.add_child(top)
+	var how := UI.button("How to play", "ghost", 36)
+	how.pressed.connect(func(): HowTo.open(self))
+	top.add_child(how)
 	top.add_child(UI.spacer())
 	var theme_btn := UI.button("Theme: " + String(SaveData.settings["theme"]).capitalize(), "ghost", 36)
 	theme_btn.pressed.connect(_cycle_theme)
@@ -64,6 +67,10 @@ func build() -> void:
 		grid.add_child(b)
 
 	content.add_child(UI.label("%d medical terms · %d categories · %d clinical cases" % [GameData.terms.size(), GameData.CATEGORIES.size(), GameData.cases.size()], 13, "muted", "mono"))
+
+
+func _enter_tree() -> void:
+	HowTo.first_time.call_deferred(self)
 
 
 func _logo_tiles() -> HFlowContainer:

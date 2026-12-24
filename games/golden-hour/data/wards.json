@@ -5,32 +5,8 @@
    "intro": "Mr Amoah needs his bed freshened and some help with washing. Tap the gold dots and do it with care.",
    "props": [
     {
-     "shape": "box",
-     "color": "9aa5ad",
-     "pos": [
-      1.5,
-      0.5,
-      1.45
-     ],
-     "size": [
-      0.7,
-      0.9,
-      0.5
-     ]
-    },
-    {
-     "shape": "box",
-     "color": "ffffff",
-     "pos": [
-      1.5,
-      1,
-      1.45
-     ],
-     "size": [
-      0.6,
-      0.06,
-      0.4
-     ]
+     "shape": "set",
+     "name": "trolley"
     }
    ],
    "tasks": [
@@ -51,9 +27,9 @@
      "id": "curtain",
      "label": "Curtain",
      "at": [
-      2,
-      2.2,
-      0.6
+      1.95,
+      1.75,
+      -1.15
      ],
      "view": "cur",
      "type": "bar",
@@ -225,43 +201,12 @@
    "intro": "Mr Amoah needs a cannula and an injection. Take it step by step.",
    "props": [
     {
-     "shape": "box",
-     "color": "9aa5ad",
-     "pos": [
-      1.5,
-      0.5,
-      1.45
-     ],
-     "size": [
-      0.7,
-      0.9,
-      0.5
-     ]
+     "shape": "set",
+     "name": "trolley"
     },
     {
-     "shape": "box",
-     "color": "ffffff",
-     "pos": [
-      1.5,
-      1,
-      1.45
-     ],
-     "size": [
-      0.6,
-      0.06,
-      0.4
-     ]
-    },
-    {
-     "shape": "cylinder",
-     "color": "d94b4b",
-     "pos": [
-      1.95,
-      0.55,
-      1.2
-     ],
-     "radius": 0.18,
-     "height": 0.2
+     "shape": "set",
+     "name": "sharps"
     }
    ],
    "tasks": [
@@ -503,32 +448,8 @@
    "intro": "The medication trolley is ready. Check everything, every time.",
    "props": [
     {
-     "shape": "box",
-     "color": "9aa5ad",
-     "pos": [
-      1.5,
-      0.5,
-      1.45
-     ],
-     "size": [
-      0.7,
-      0.9,
-      0.5
-     ]
-    },
-    {
-     "shape": "box",
-     "color": "ffffff",
-     "pos": [
-      1.5,
-      1,
-      1.45
-     ],
-     "size": [
-      0.6,
-      0.06,
-      0.4
-     ]
+     "shape": "set",
+     "name": "trolley"
     }
    ],
    "tasks": [
@@ -780,7 +701,6 @@
     {
      "shape": "person",
      "pose": "clutch_chest",
-     "color": "d94b4b",
      "pos": [
       -1.4,
       0,
@@ -789,21 +709,15 @@
      "mood": "pain",
      "sweat": true,
      "breath": 26,
-     "hair": "2a2a2a"
+     "model": "kwame"
     },
     {
-     "shape": "chair",
-     "pos": [
-      0,
-      0,
-      1.9
-     ],
-     "color": "6b7a86"
+     "shape": "set",
+     "name": "chair_a"
     },
     {
      "shape": "person",
      "pose": "sit_ankle",
-     "color": "4b7bd9",
      "pos": [
       0,
       0,
@@ -811,23 +725,15 @@
      ],
      "mood": "neutral",
      "bandage": true,
-     "female": true,
-     "skin": "6e4630",
-     "hair": "161616"
+     "model": "esi"
     },
     {
-     "shape": "chair",
-     "pos": [
-      1.4,
-      0,
-      1.9
-     ],
-     "color": "6b7a86"
+     "shape": "set",
+     "name": "chair_b"
     },
     {
      "shape": "person",
      "pose": "sit",
-     "color": "6ab04c",
      "pos": [
       1.4,
       0,
@@ -835,8 +741,7 @@
      ],
      "mood": "worried",
      "breath": 24,
-     "skin": "a26b48",
-     "hair": "3a2a1e"
+     "model": "yaw"
     }
    ],
    "tasks": [
@@ -1017,32 +922,8 @@
    "intro": "The full night shift. Vitals, medicines, a new admission and a patient getting worse.",
    "props": [
     {
-     "shape": "box",
-     "color": "9aa5ad",
-     "pos": [
-      1.5,
-      0.5,
-      1.45
-     ],
-     "size": [
-      0.7,
-      0.9,
-      0.5
-     ]
-    },
-    {
-     "shape": "box",
-     "color": "ffffff",
-     "pos": [
-      1.5,
-      1,
-      1.45
-     ],
-     "size": [
-      0.6,
-      0.06,
-      0.4
-     ]
+     "shape": "set",
+     "name": "trolley"
     }
    ],
    "tasks": [
