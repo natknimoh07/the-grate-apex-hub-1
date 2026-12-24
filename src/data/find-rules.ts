@@ -51,6 +51,7 @@ const PAGES: readonly FindItem[] = [
   { id: 'page-feed', kind: 'page', title: 'Feed', detail: 'Stories and posts', href: '/', icon: 'home', words: 'home stories posts' },
   { id: 'page-connect', kind: 'page', title: 'Connect', detail: 'League, battles, groups and messages', href: '/social', icon: 'social', words: 'league leaderboard rank' },
   { id: 'page-you', kind: 'page', title: 'You', detail: 'Your profile and circle', href: '/profile', icon: 'profile', words: 'profile picture avatar' },
+  { id: 'page-videos', kind: 'page', title: 'Apex Explained', detail: 'Video lessons, ours and by other teachers', href: '/explore/videos', icon: 'play', words: 'videos youtube watch sam webster ninja nerd armando hasudungan shotgun histology' },
   { id: 'page-guide', kind: 'page', title: 'App guide', detail: 'What each part of the app does', href: '/explore?part=guide', icon: 'info', words: 'help how to tutorial ranks journey xp rules' },
   { id: 'page-new', kind: 'page', title: 'What’s new', detail: 'The latest updates', href: '/explore?part=new', icon: 'announcement', words: 'whats new changes updates' },
   { id: 'page-team', kind: 'page', title: 'Team and contact', detail: 'Who makes the app, email and WhatsApp help', href: '/explore?part=about', icon: 'mail', words: 'support help whatsapp email about us meet the team' },

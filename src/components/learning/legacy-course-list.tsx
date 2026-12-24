@@ -104,7 +104,7 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
               </Interactive>
               {next ? (
                 <Interactive
-                  onPress={() => router.push(signs ? routes.signLanguage(course.semester, next.id) : course.subject ? routes.lesson(next.id) : routes.legacyLesson(next.id))}
+                  onPress={() => router.push(signs ? routes.signLesson(next.id) : course.subject ? routes.lesson(next.id) : routes.legacyLesson(next.id))}
                   accessibilityRole="link"
                   accessibilityLabel={`Up next in ${course.name}: ${next.title}`}
                   style={({ hovered }) => [styles.next, hovered && styles.hovered]}

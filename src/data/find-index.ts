@@ -36,7 +36,7 @@ export async function loadStudyItems(selection: ClassSelection | null | undefine
     for (const lesson of lessons) {
       items.push({
         id: `lesson-${lesson.id}`, kind: 'lesson', title: lesson.title, icon: 'lesson', detail: course.name,
-        href: `/learn/sign-language?semester=${course.semester}&lesson=${lesson.id}`,
+        href: `/learn/sign-lesson?lesson=${lesson.id}`,
         words: lesson.videos.flatMap((video) => video.words ?? []).join(' '),
       });
     }
