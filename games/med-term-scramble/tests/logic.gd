@@ -112,6 +112,12 @@ func _progress() -> void:
 	SaveData._take_in({"owner": "second", "epoch": 0, "numbers": {"s:blood:parts": 1}, "repairs": {}})
 	check(SaveData.data["stars"] == {"blood:parts": 1} and SaveData.data["owner"] == "second", "another learner starts from their own account")
 	SaveData.data = keep
+	# a room whose host leaves goes on with the next player
+	Net.room = {"host": "b", "players": {"c": {}, "b": {}, "a": {}}}
+	check(Net.next_hosts() == ["a", "c"], "who takes over from the host, in one order for everybody")
+	Net.room = {"host": "b", "players": {"b": {}}}
+	check(Net.next_hosts().is_empty(), "nobody left to take over")
+	Net.room = {}
 
 
 ## Every screen opens, and the results of each kind of round.

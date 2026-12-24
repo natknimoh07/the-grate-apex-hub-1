@@ -1,7 +1,7 @@
 import Tabs from 'expo-router/js-tabs';
 import { Freeze } from 'react-freeze';
 import { CrashBoundary } from '@/components/crash-boundary';
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { type Href, router, useGlobalSearchParams, useIsFocused, useSegments } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
@@ -45,6 +45,17 @@ const NAV_PATHS = Object.fromEntries(NAV_ITEMS.map((item) => [item.route, item.p
 function FreezeWhenBlurred({ children }: { children: ReactNode }) {
   const focused = useIsFocused();
   const page = useRef<View>(null);
+  // Not at once: a popup that closes and opens another page in the same tap ("Send challenge") needs
+  // its closing moment first. Frozen before that, it stayed on top of the new page.
+  const [left, setLeft] = useState(!focused);
+  useEffect(() => {
+    if (focused) return;
+    const timer = setTimeout(() => setLeft(true), FREEZE_AFTER_MS);
+    return () => {
+      clearTimeout(timer);
+      setLeft(false);
+    };
+  }, [focused]);
   // A page that comes on screen rises in softly. One short browser animation of transform and opacity
   // (no JavaScript per frame, no re-render), and none with reduced motion.
   useEffect(() => {
@@ -53,13 +64,15 @@ function FreezeWhenBlurred({ children }: { children: ReactNode }) {
   }, [focused]);
   return (
     <View ref={page} style={styles.page}>
-      <Freeze freeze={!focused}>
+      <Freeze freeze={!focused && left}>
         <CrashBoundary>{children}</CrashBoundary>
       </Freeze>
     </View>
   );
 }
 
+/** Longer than a popup takes to close (components/ui/sheet.tsx). */
+const FREEZE_AFTER_MS = MOTION.standard + 250;
 const PAGE_ENTER = [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }];
 
 export default function AppTabs() {

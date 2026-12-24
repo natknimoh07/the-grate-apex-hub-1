@@ -426,13 +426,13 @@ export default async function handler(req, res) {
       if (!settingsKnown) {
         return res.status(503).json({ error: 'This learner needs to open Connect once so their battle settings can sync. Ask them to open Connect, then try again.' });
       }
-      let profileData = mine.snap.data?.() ?? {};
-      if (mine.pending && typeof profileData.username !== 'string') {
-        const me = await admin.db.doc(`users/${uid}`).get().catch(() => null);
-        profileData = { ...profileData, username: me?.data?.()?.username };
-      }
       if (Array.isArray(otherData.blocked) && otherData.blocked.includes(uid)) return res.status(403).json({ error: 'You can’t challenge this learner.' });
-      body = { ...body, name: typeof profileData.username === 'string' ? profileData.username : null, opponent: { ...(body.opponent ?? {}), name: typeof otherData.username === 'string' ? otherData.username : null } };
+      // Battle settings made since battles moved to grate-apex-4 hold no name: the account has it.
+      const named = async (settings, id) => (typeof settings.username === 'string' && settings.username
+        ? settings
+        : { ...settings, username: (await admin.db.doc(`users/${id}`).get().catch(() => null))?.data?.()?.username });
+      const [profileData, opponentData] = await Promise.all([named(mine.snap.data?.() ?? {}, uid), named(otherData, opponentUid)]);
+      body = { ...body, name: typeof profileData.username === 'string' ? profileData.username : null, opponent: { ...(body.opponent ?? {}), name: typeof opponentData.username === 'string' ? opponentData.username : null } };
     } else if (body.action === 'create') {
       const opponentUid = String(body.opponent?.uid ?? '');
       const known = /^[A-Za-z0-9]{6,64}$/.test(opponentUid);
@@ -470,7 +470,7 @@ export default async function handler(req, res) {
         });
         if (route.battleRoute === 'grate-apex-3') {
           const retryStore = firestoreStore(appDataBackupAdmin.db, alertsHomeIsEight() && alertsHomeAccount() ? restAdmin(alertsHomeAccount()).db : admin.db);
-          const reply = await handleBattle({ uid, body, store: retryStore, loadBank: (course) => loadBank(base, course) });
+          const reply = await handleBattle({ uid, body, store: retryStore, loadBank: (course) => loadBank(origin(req), course) });
           return res.status(200).json({ ...reply, dataProject: 'grate-apex-3' });
         }
       } catch (fallbackError) {

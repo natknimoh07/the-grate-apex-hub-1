@@ -109,13 +109,24 @@ func patch_room(fields: Dictionary) -> void:
 func leave() -> void:
 	_poll.stop()
 	if code != "":
-		if is_host and String(room.get("status", "")) == "lobby":
+		var next := next_hosts()
+		if is_host and (String(room.get("status", "")) == "lobby" or next.is_empty()):
 			_request(HTTPClient.METHOD_DELETE, "rooms/" + code)
 		elif String(room.get("status", "")) != "ended":
+			if is_host:
+				patch_room({"host": next[0]})
 			_request(HTTPClient.METHOD_DELETE, "rooms/%s/players/%s" % [code, my_id()])
 	code = ""
 	is_host = false
 	room = {}
+
+
+## The other players, in the order they would take over from a host who is gone (the same on every device).
+func next_hosts() -> Array:
+	var ids: Array = (room.get("players", {}) as Dictionary).keys()
+	ids.erase(String(room.get("host", "")))
+	ids.sort()
+	return ids
 
 
 func stop_polling() -> void:
@@ -135,6 +146,7 @@ func _on_poll() -> void:
 		return
 	if res["data"] is Dictionary:
 		room = res["data"]
+		is_host = String(room.get("host", "")) == my_id()
 		room_updated.emit(room)
 	else:
 		connection_error.emit("The room was closed by the host.")
