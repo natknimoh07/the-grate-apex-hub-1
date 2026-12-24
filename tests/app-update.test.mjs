@@ -119,4 +119,12 @@ describe('what is new in each update', () => {
     // The option in Settings.
     assert.match(read('src/app/settings.tsx'), /<AppUpdatesRow \/>/);
   });
+
+  it('offers an update at most once a day per device (2026-12-23: each Update now restarts the app and its Firebase reads)', () => {
+    const watcher = read('src/components/app-update-watcher.tsx');
+    assert.match(watcher, /OFFER_EVERY_MS = 24 \* 60 \* 60_000/);
+    assert.match(watcher, /if \(offeredFor\.current === null && offeredRecently\(\)\) return;/, 'not offered again within a day');
+    assert.match(watcher, /update\.ready && offered && !open && !later/, 'the chip only when offered');
+    assert.match(watcher, /shownFor\.current === null/, 'the popup once a visit');
+  });
 });

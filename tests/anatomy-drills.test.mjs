@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
-const { allDrills, drillQuestions, ensureDrillQuestions } = await import('@/data/anatomy-drills');
+const { allDrills, grossDrills, drillQuestions, ensureDrillQuestions } = await import('@/data/anatomy-drills');
 const { builtTopics } = await import('@/data/topics');
 const { getQuestion, getConceptEntry, conceptKey } = await import('@/data/curriculum');
 const { lessonToText } = await import('@/data/ai-study');
@@ -39,6 +39,7 @@ function grounded(text, lessonText, share, label) {
 }
 
 const anatomyTopics = builtTopics.map(({ topic }) => topic).filter((topic) => topic.subject === 'anatomy' && topic.section === 'Gross Anatomy');
+const drillTopics = builtTopics.map(({ topic }) => topic).filter((topic) => allDrills.some((drills) => drills.topicId === topic.id));
 
 describe('anatomy drills', () => {
   it('cover every gross anatomy topic', () => {
@@ -53,11 +54,11 @@ describe('anatomy drills', () => {
 
   it('are written from their own lesson', () => {
     for (const drills of allDrills) {
-      const topic = anatomyTopics.find((item) => item.id === drills.topicId);
-      assert.ok(topic, `${drills.topicId}: not a gross anatomy topic`);
+      const topic = drillTopics.find((item) => item.id === drills.topicId);
+      assert.ok(topic, `${drills.topicId}: not a topic`);
       const text = new Map(topic.lessons.map((lesson) => [lesson.id, lessonToText(lesson)]));
       const ids = new Set();
-      for (const [kind, list] of [['layers', drills.layers], ['cases', drills.cases], ['why', drills.why]]) {
+      for (const [kind, list] of [['layers', drills.layers], ['cases', drills.cases], ['when', drills.when ?? []], ['why', drills.why]]) {
         for (const item of list) {
           const label = `${drills.topicId} ${kind} ${item.id}`;
           assert.ok(!ids.has(`${kind}:${item.id}`), `${label}: repeated id`);
@@ -73,6 +74,9 @@ describe('anatomy drills', () => {
             assert.equal(new Set([item.answer, ...item.wrong]).size, 4, `${label}: options must differ`);
             grounded(item.answer.replace(/\(.*?\)/g, ''), lesson, 0.5, `${label} answer`);
             grounded(item.explanation, lesson, 0.75, `${label} explanation`);
+          } else if (kind === 'when') {
+            grounded(item.event, lesson, 0.5, `${label} event`);
+            grounded(item.explanation, lesson, 0.75, `${label} explanation`);
           } else {
             grounded(item.answer, lesson, 0.7, `${label} answer`);
           }
@@ -85,9 +89,9 @@ describe('anatomy drills', () => {
   it('become quiz questions tied to a concept of their lesson', () => {
     ensureDrillQuestions();
     for (const drills of allDrills) {
-      for (const kind of ['layers', 'cases', 'find']) {
+      for (const kind of ['layers', 'cases', 'when', 'find']) {
         const questions = drillQuestions(drills.topicId, kind);
-        if (kind !== 'find') assert.equal(questions.length, drills[kind].length);
+        if (kind !== 'find') assert.equal(questions.length, (drills[kind] ?? []).length);
         for (const question of questions) {
           assert.equal(getQuestion(question.id), question, `${question.id}: not registered`);
           const entry = getConceptEntry(conceptKey(drills.topicId, question.conceptId));
@@ -100,7 +104,7 @@ describe('anatomy drills', () => {
 
   it('have a "Find it" for every topic, answered on a real picture', () => {
     const problems = [];
-    for (const drills of allDrills) {
+    for (const drills of grossDrills) {
       const questions = drillQuestions(drills.topicId, 'find');
       assert.ok(questions.length >= 8, `${drills.topicId}: only ${questions.length} to find`);
       const text = norm(builtTopics.find(({ topic }) => topic.id === drills.topicId).topic.lessons.map(lessonToText).join(' '));
@@ -129,7 +133,7 @@ describe('anatomy drills', () => {
   });
 
   it('survive the quiz link', () => {
-    for (const drill of ['layers', 'cases', 'find']) {
+    for (const drill of ['layers', 'cases', 'find', 'when']) {
       const exam = { kind: 'drill', topic: 'upper-limb', drill };
       assert.deepEqual(parseExam((name) => examQuery(exam)[name]?.toString()), exam);
     }

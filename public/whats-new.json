@@ -12,6 +12,66 @@
       ]
     },
     {
+      "id": "2026-12-24-atlas-reopens",
+      "date": "2026-12-24",
+      "title": "The 3D atlas opens every time",
+      "points": [
+        "The atlas could open once and then fail when you came back to it. That is fixed.",
+        "Button labels are no longer cut off on phones, for example the exam times and the class tabs.",
+        "The streak page shows your number of days again."
+      ]
+    },
+    {
+      "id": "2026-12-24-embryology-drills",
+      "date": "2026-12-24",
+      "title": "Embryology drills: what happens when",
+      "points": [
+        "Anatomy drills has an Embryology side: put events in order, pick the day or week, and work out what goes wrong.",
+        "After each answer you see where it falls on a timeline of the pregnancy, and a picture from your lesson.",
+        "Open it from Anatomy, then Anatomy drills, or from the Embryology topic page."
+      ]
+    },
+    {
+      "id": "2026-12-24-fuller-learn-cards",
+      "date": "2026-12-24",
+      "title": "Fuller Learn by answering, clearer quiz buttons",
+      "points": [
+        "Explanations, slide warnings and textbook notes now show on the cards.",
+        "More questions on the key points of each section.",
+        "On phones, Finish is further from Check answer."
+      ]
+    },
+    {
+      "id": "2026-12-24-reminders",
+      "date": "2026-12-24",
+      "title": "Study reminders now arrive",
+      "points": [
+        "Daily 10, spaced review, weakest 20 and streak reminders were not being sent. They are again.",
+        "Choose which ones you get, your quiet hours and how many a day in Settings, under Notifications.",
+        "“Update ready” now shows at most once a day."
+      ]
+    },
+    {
+      "id": "2026-12-23-micrograph-drills",
+      "date": "2026-12-23",
+      "title": "Micrograph drills: learn to read slides",
+      "points": [
+        "Anatomy drills has a Microanatomy side: Name it, Work it out, Same or not? and Tap it, with 220 micrographs.",
+        "After you answer, the clues light up on the picture, and you see why your choice was wrong.",
+        "A tissue you miss comes back in a different picture. The Spotter's micrographs no longer show their names."
+      ]
+    },
+    {
+      "id": "2026-12-23-study-engine",
+      "date": "2026-12-23",
+      "title": "Smarter revision, and Exam readiness",
+      "points": [
+        "HB1 lessons now appear in Daily 10 and Spaced review.",
+        "New Exam readiness page on Study shows what to study next.",
+        "Right twice in a row? You may be asked to type the answer."
+      ]
+    },
+    {
       "id": "2026-12-23-graphs-explained",
       "date": "2026-12-23",
       "title": "Physiology graphs, clearer and explained",

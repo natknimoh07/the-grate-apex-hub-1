@@ -52,6 +52,12 @@ const POST_ID = /^[A-Za-z0-9]{6,64}$/;
 const NOTE_TYPES = new Set(['like', 'comment', 'reply', 'follow', 'reshare', 'message', 'battle', 'support']);
 const NOTES_PER_LEARNER = 100;
 const COPY_BATCH = 20;
+const NOTES_CHECK_EVERY_MS = 30 * 60_000; // how often a learner's starts look in the main project for notes
+
+const millisOf = (value) => {
+  const time = value instanceof Date ? value.getTime() : typeof value === 'number' ? value : Date.parse(String(value ?? ''));
+  return Number.isFinite(time) ? time : 0;
+};
 
 async function copyDocs(homeDb, items) {
   let created = 0;
@@ -111,11 +117,36 @@ export async function moveAlerts({ mainDb, homeDb, uid, budgetMs = 7000, now = D
     await globalRef.set({ questionFlags: true, questionReports: true, done: true, at: new Date() });
   }
 
-  // Only the notes that are not there yet are written (this runs at every start; reading what is already
-  // here costs reads, which are far more plentiful on the free plan than writes).
-  const have = new Set((await homeDb.collection(`users/${uid}/notifications`).list(NOTES_PER_LEARNER * 3)).docs.map((item) => item.id));
-  const notes = await mainDb.collection(`users/${uid}/notifications`).orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get();
-  await copyDocs(homeDb, notes.docs.filter((item) => !have.has(item.id)).map((item) => ({ path: `users/${uid}/notifications/${item.id}`, fields: item.fields })));
+  // My notes. This runs at every start, and it used to read my newest 100 notes in the main project each
+  // time: with many starts a day (every "Update now" is one) that used up the main project's free daily
+  // reads (2026-12-23). Now a marker here (alertMoves/{uid}, nothing in the app reads it) keeps when the
+  // main project was last looked at and the time of the newest note copied: the main project is asked at
+  // most every NOTES_CHECK_EVERY_MS, and after the first copy only for notes newer than that one (an empty
+  // answer costs one read). Notes still arrive there only from older app versions.
+  const markerRef = homeDb.doc(`alertMoves/${uid}`);
+  const marker = (await markerRef.get()).data?.() ?? {};
+  const checkedAt = millisOf(marker.checkedAt);
+  if (checkedAt && now() - checkedAt < NOTES_CHECK_EVERY_MS) return { done: true };
+  const newest = millisOf(marker.newest);
+  const mainNotes = mainDb.collection(`users/${uid}/notifications`);
+  let fresh;
+  let looked; // every note read there, so the marker moves on even when all of them were here already
+  if (newest) {
+    looked = fresh = (await mainNotes.where('createdAt', '>', new Date(newest)).orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get()).docs;
+  } else {
+    // First time: only the notes that are not here yet are written (reads here are plentiful, writes are not).
+    const have = new Set((await homeDb.collection(`users/${uid}/notifications`).list(NOTES_PER_LEARNER * 3)).docs.map((item) => item.id));
+    looked = (await mainNotes.orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get()).docs;
+    fresh = looked.filter((item) => !have.has(item.id));
+  }
+  await copyDocs(homeDb, fresh.map((item) => ({ path: `users/${uid}/notifications/${item.id}`, fields: item.fields })));
+  const latest = looked.reduce((most, item) => Math.max(most, millisOf(item.data().createdAt)), newest);
+  try {
+    await markerRef.set({ checkedAt: new Date(now()), newest: latest ? new Date(latest) : null });
+  } catch (error) {
+    // grate-apex-8 out of writes: the notes are copied; the next start just looks again.
+    if (!isQuotaError(error)) throw error;
+  }
   return { done: true };
 }
 

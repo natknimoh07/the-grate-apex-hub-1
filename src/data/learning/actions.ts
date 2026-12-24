@@ -6,6 +6,8 @@
 //   2. then the game reward (XP, milestones) — rewards never alter what
 //      was recorded as correct or incorrect
 //   3. then the event log (timeline / analytics)
+import { bankLessonOf, buildBankIdeas } from '@/data/learning/bank-ideas';
+import { examHorizon } from '@/data/learning/exam-horizon';
 import {
   conceptKey,
   findLesson,
@@ -18,7 +20,7 @@ import { logLearningEvent } from '@/data/learning/events';
 import { getLessonSession, saveLessonSession, type LessonSession, openLessonSession } from '@/data/learning/lesson-sessions';
 import type { MemoryModel } from '@/data/learning/memory';
 import type { Confidence } from '@/data/learning/scheduler';
-import { currentMemoryModel } from '@/data/learning/state';
+import { completionsFromProgress, currentMemoryModel } from '@/data/learning/state';
 import { touchClock } from '@/data/learning/use-learning';
 import {
   apexXp,
@@ -33,7 +35,8 @@ import { awardXp, completeLesson, getProgressSnapshot, hasAward, type XpSourceTy
 import { awardApexCoins } from '@/data/apex-coins';
 import { consumePowerup, grantPowerup, returnPowerup } from '@/data/learning/powerups';
 import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
-import { type QuestionAttempt, recordQuestionAttempts } from '@/data/question-history';
+import { noteForStats } from '@/data/question-stats';
+import { getQuestionHistory, type QuestionAttempt, recordQuestionAttempts } from '@/data/question-history';
 import { type AttemptKind, type CustomQuizSettings, type QuizAttempt, recordQuizAttempt, syncQuizAttemptToCloud } from '@/data/quiz-history';
 import type { RecallPrompt } from '@/data/lesson-types';
 import { guidedFor, guidedVersion } from '@/data/guided-lesson';
@@ -63,6 +66,14 @@ export function attemptFor(
   };
 }
 
+/** Records answers and notes them for the anonymous question totals (data/question-stats.ts). */
+function recordAndCount(attempts: Parameters<typeof recordQuestionAttempts>[0]) {
+  const before = getQuestionHistory();
+  const done = recordQuestionAttempts(attempts);
+  void noteForStats(attempts, before);
+  return done;
+}
+
 /** The wrong option picked in a multiple-choice question (for confused pairs). */
 function chosenOption(question: Question, answer: Answer | undefined): string | undefined {
   if (question.type !== 'choice' || typeof answer !== 'number') return undefined;
@@ -78,7 +89,7 @@ export async function recordAnswer(
   confidence?: Confidence
 ) {
   const correct = isAnswerCorrect(question, answer);
-  await recordQuestionAttempts([attemptFor(question, correct, mode, sessionId, Date.now(), { answer, confidence })]);
+  await recordAndCount([attemptFor(question, correct, mode, sessionId, Date.now(), { answer, confidence })]);
   touchClock();
   return correct;
 }
@@ -218,16 +229,25 @@ function newlyMastered(before: MemoryModel, after: MemoryModel, keys: Set<string
   return out;
 }
 
+/** HB1 lessons due for review, leaving out this session's own answers. */
+function dueBankLessons(sessionId: string | undefined, now: number): Set<string> {
+  const attempts = getQuestionHistory().filter((attempt) => !sessionId || attempt.sessionId !== sessionId);
+  const ideas = buildBankIdeas(attempts, completionsFromProgress(getProgressSnapshot()), now, examHorizon());
+  return new Set([...ideas.values()].filter((idea) => idea.due).map((idea) => idea.lessonId));
+}
+
 export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcome> {
   const { questions, answers, sessionId } = submission;
   const at = Date.now();
   const before = currentMemoryModel(at, sessionId);
+  // HB1 lessons that were due before these answers (for the review reward).
+  const bankDueBefore = dueBankLessons(sessionId, at);
 
   // 1. Learning outcome: record every answered question not yet recorded.
   const pending = questions.filter(
     (question) => !submission.recordedIds.has(question.id) && isAnswerComplete(question, answers[question.id])
   );
-  await recordQuestionAttempts(
+  await recordAndCount(
     pending.map((question) =>
       attemptFor(question, isAnswerCorrect(question, answers[question.id]), submission.mode, sessionId, at, {
         answer: answers[question.id],
@@ -256,6 +276,8 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
     correctQuestions
       .map((question) => (question.conceptId && question.topicId ? conceptKey(question.topicId, question.conceptId) : null))
       .filter((key): key is string => Boolean(key && before.concepts.get(key)?.due))
+  ).size + new Set(
+    correctQuestions.map((question) => bankLessonOf(question.id)).filter((id): id is string => Boolean(id && bankDueBefore.has(id)))
   ).size;
 
   // 2. Reward.

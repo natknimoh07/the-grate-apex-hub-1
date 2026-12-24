@@ -25,6 +25,7 @@ import { CHAT_ACTIONS, handleChatAction } from './_chat-home.mjs';
 import { FEED_ACTIONS, handleFeedAction } from './_feed-home.mjs';
 import { ALERTS_ACTIONS, alertsHomeAccount, alertsHomeIsEight, handleAlertsAction } from './_alerts-home.mjs';
 import { ADMIN_ACTIONS, handleAdminAction } from './_admin-tools.mjs';
+import { handleStatsAction, STATS_ACTIONS } from './_question-stats.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -242,6 +243,12 @@ export default async function handler(req, res) {
   // and leaving a note for someone (api/_alerts-home.mjs). Used only when EXPO_PUBLIC_ALERTS_HOME is set.
   if (ALERTS_ACTIONS.has(body.action)) {
     const result = await handleAlertsAction({ action: body.action, mainAdmin: admin, uid, body });
+    return res.status(result.status).json(result.body);
+  }
+
+  // Anonymous right/wrong totals per question (api/_question-stats.mjs).
+  if (STATS_ACTIONS.has(body.action)) {
+    const result = await handleStatsAction({ body });
     return res.status(result.status).json(result.body);
   }
 

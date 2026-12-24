@@ -1,7 +1,10 @@
 import { useMemo, useSyncExternalStore } from 'react';
 
 import { useLessonSessions } from '@/data/learning/lesson-sessions';
-import type { MemoryModel } from '@/data/learning/memory';
+import { buildBankIdeas } from '@/data/learning/bank-ideas';
+import { examHorizon, subscribeExamHorizon } from '@/data/learning/exam-horizon';
+import type { ConceptMemory, MemoryModel } from '@/data/learning/memory';
+import { useExamDate } from '@/data/exam-plan';
 import type { LearningInputs } from '@/data/learning/progress-model';
 import { completionsFromProgress, getMemoryModel } from '@/data/learning/state';
 import { type ProgressData, useProgress } from '@/data/progress';
@@ -51,6 +54,7 @@ export type LearningSnapshot = {
   attempts: readonly QuestionAttempt[];
   quizzes: readonly QuizAttempt[];
   memory: MemoryModel;
+  bankIdeas: Map<string, ConceptMemory>;
   inputs: LearningInputs;
   now: number;
   historyReady: boolean;
@@ -64,6 +68,8 @@ export function useLearning(): LearningSnapshot {
   const sessions = useLessonSessions();
   const legacy = useLegacySchedules();
   const current = useNow();
+  useExamDate(); // loads the exam date, which the review schedule is planned around
+  const examAt = useSyncExternalStore(subscribeExamHorizon, examHorizon, examHorizon);
 
   const completions = completionsFromProgress(progress);
   const memory = getMemoryModel(attempts, completions, legacy, current);
@@ -79,7 +85,14 @@ export function useLearning(): LearningSnapshot {
     [completions, memory, quizzes, sessions, current]
   );
 
+  // HB1 lessons as ideas beside the HB2 concepts (learning/bank-ideas.ts).
+  const bankIdeas = useMemo(
+    () => buildBankIdeas(attempts, completions, current, examAt),
+    [attempts, completions, current, examAt]
+  );
+
   return {
+    bankIdeas,
     progress,
     attempts,
     quizzes,

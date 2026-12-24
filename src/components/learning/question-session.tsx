@@ -4,6 +4,7 @@ import { Text } from '@/components/ui/text';
 
 import { QuestionCard } from '@/components/question-card';
 import { isDrillQuestionId } from '@/data/anatomy-drills';
+import { isMicrographQuestionId } from '@/data/micrographs';
 import { DRILL_MODELS, prefetchDrillModel } from '@/components/learning/drill-model';
 import { OwnerPdfExport } from '@/components/learning/owner-pdf-export';
 import { QuestionNote } from '@/components/learning/question-note';
@@ -323,10 +324,20 @@ export function QuestionSession({
     }
     // A lucky guess waits like a wrong answer, so its note can be read; a drill waits so its picture
     // (the part lighting up, the layers coming off) can be watched.
-    if (correct && confidence[question.id] !== 'guess' && !isDrillQuestionId(question.id)) {
+    if (correct && confidence[question.id] !== 'guess' && !isDrillQuestionId(question.id) && !isMicrographQuestionId(question.id)) {
       clearTimer();
       advanceTimer.current = setTimeout(() => go(index + 1), AUTO_ADVANCE_CORRECT_MS);
     }
+  }
+
+  // "Work it out": the last clue was changed, so there is no answer until the clues lead somewhere again.
+  function clearAnswer() {
+    if (!question || recorded.has(question.id)) return;
+    setAnswers((previous) => {
+      const next = { ...previous };
+      delete next[question.id];
+      return next;
+    });
   }
 
   function skip() {
@@ -542,6 +553,7 @@ export function QuestionSession({
             onStar={() => void toggleStar(question.id).catch(() => undefined)}
             value={answers[question.id]}
             onChange={select}
+            onClear={clearAnswer}
             revealed={isChecked}
             heading={`QUESTION ${index + 1} OF ${total}`}
             shuffleSeed={`${seed}:${question.id}`}
@@ -590,11 +602,15 @@ export function QuestionSession({
               />
             )}
           </View>
+          {/* On phones, ending the quiz sits well below the answer buttons, so one is not tapped for the other. */}
           {!desktop ? (
-            <Button label={submitLabel} variant="ghost" onPress={requestFinish} disabled={submitting || leaving} style={styles.finishLink} />
-          ) : null}
-          {!desktop && onSaveExit ? (
-            <Button label={exitWarning ? 'Leave mock' : 'Save & exit'} variant="ghost" onPress={requestLeave} disabled={submitting} loading={leaving} style={styles.finishLink} />
+            <View style={styles.endBlock}>
+              <Text style={styles.endLabel}>Done for now?</Text>
+              <Button label={submitLabel} variant="secondary" size="sm" onPress={requestFinish} disabled={submitting || leaving} />
+              {onSaveExit ? (
+                <Button label={exitWarning ? 'Leave mock' : 'Save & exit'} variant="ghost" size="sm" onPress={requestLeave} disabled={submitting} loading={leaving} />
+              ) : null}
+            </View>
           ) : null}
         </>
       ) : (
@@ -692,7 +708,8 @@ function createStyles(colors: ThemeColors) {
     reason: { marginBottom: 8 },
     actions: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
     actionsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-    finishLink: { marginTop: 8, alignSelf: 'center' },
+    endBlock: { marginTop: 40, paddingTop: 18, borderTopWidth: 1, borderTopColor: colors.border, alignItems: 'center', gap: 10 },
+    endLabel: { fontSize: 12, fontWeight: '600', color: colors.textTertiary },
     finishCard: { gap: 10 },
     finishTitle: { fontSize: 18, fontWeight: '800', color: colors.text },
     finishText: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },

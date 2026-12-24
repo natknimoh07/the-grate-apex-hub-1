@@ -4,6 +4,9 @@
 // directly — so content data stays separate from rendering logic.
 //
 // Indexes are built lazily, once, the first time they are needed.
+import { baseQuestionId } from '@/data/learning/question-ids';
+import { PAST_QUESTION_CONCEPTS } from '@/data/past-question-concepts';
+import { typedForm } from '@/data/typed-form';
 import { contentTopics } from '@/data/content-catalog';
 import type {
   ConceptCoverage,
@@ -244,12 +247,17 @@ export function getLessonPastQuestions(lessonId: string): Question[] {
 }
 
 export function getQuestion(questionId: string | undefined | null): Question | undefined {
-  return questionId ? (questions().byId.get(questionId) ?? extraQuestions.get(questionId)) : undefined;
+  if (!questionId) return undefined;
+  const found = questions().byId.get(questionId) ?? extraQuestions.get(questionId);
+  if (found || !questionId.endsWith(':type')) return found;
+  // The typed form of a question (data/typed-form.ts) is made from the question itself.
+  const base = getQuestion(baseQuestionId(questionId));
+  return (base && typedForm(base)) ?? undefined;
 }
 
 export function getQuestionsByIds(ids: string[]): Question[] {
   const index = questions();
-  return ids.map((id) => index.byId.get(id) ?? extraQuestions.get(id)).filter((q): q is Question => Boolean(q));
+  return ids.map((id) => index.byId.get(id) ?? getQuestion(id)).filter((q): q is Question => Boolean(q));
 }
 
 export function getRecall(recallId: string | undefined | null): RecallPrompt | undefined {
@@ -275,8 +283,28 @@ export function hasLessonQuiz(lessonId: string) {
 }
 
 // The concept a question (or recall prompt) tests, as a concept key.
+// Past exam questions → the lesson idea each one tests (data/past-question-concepts.ts),
+// so answering one counts towards what the learner knows, before its paper even loads.
+let pastLinkIndex: { conceptOf: Map<string, string>; count: Map<string, number> } | null = null;
+function pastLinks() {
+  if (pastLinkIndex) return pastLinkIndex;
+  pastLinkIndex = { conceptOf: new Map(), count: new Map() };
+  for (const [course, byConcept] of Object.entries(PAST_QUESTION_CONCEPTS)) {
+    for (const [key, ids] of Object.entries(byConcept)) {
+      const list = ids.split(' ');
+      for (const id of list) pastLinkIndex.conceptOf.set(`legacy:${course}:${id}`, key);
+      pastLinkIndex.count.set(key, (pastLinkIndex.count.get(key) ?? 0) + list.length);
+    }
+  }
+  return pastLinkIndex;
+}
+
+/** How many past exam questions test this idea (how often the papers ask it). */
+export const pastCountForConcept = (key: string) => pastLinks().count.get(key) ?? 0;
+
 export function conceptKeyForItem(itemId: string, fallback?: { lessonId?: string; concept?: string }) {
-  const key = questions().conceptOf.get(itemId);
+  const id = baseQuestionId(itemId);
+  const key = questions().conceptOf.get(id) ?? pastLinks().conceptOf.get(id);
   if (key) return key;
   if (fallback?.lessonId && fallback.concept) return conceptKeyByName(fallback.lessonId, fallback.concept);
   return undefined;

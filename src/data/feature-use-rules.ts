@@ -13,7 +13,7 @@
 
 export const FEATURE_IDS = [
   'lessons', 'practice', 'highYield', 'mock', 'review', 'flashcards', 'apexChallenge', 'daily', 'ai', 'focus',
-  'weakest', 'spotter', 'sprint', 'pairs', 'customQuiz', 'scheduledMock', 'label', 'drills', 'tutor', 'planner',
+  'readiness', 'weakest', 'spotter', 'sprint', 'pairs', 'customQuiz', 'scheduledMock', 'label', 'drills', 'tutor', 'planner',
   'simulations', 'starred', 'battles', 'liveQuiz', 'groups', 'messages', 'stumps', 'stories', 'games', 'goals',
 ] as const;
 
@@ -40,6 +40,7 @@ export const FEATURES: readonly Feature[] = [
   { id: 'daily', name: 'Daily 10', blurb: 'Ten questions a day from what you have studied.', href: '/learn' },
   { id: 'ai', name: 'Apex AI', blurb: 'Ask anything: concepts, memory tricks and quick quizzes.', href: '/learn/chat' },
   { id: 'focus', name: 'Focus timer', blurb: '25 minutes of study, 5 of rest. It keeps your streak.', href: '/learn/focus' },
+  { id: 'readiness', name: 'Exam readiness', blurb: 'How ready you are for each course, and what to study next.', href: '/learn/readiness' },
   { id: 'weakest', name: 'Your weakest 20', blurb: 'The questions you miss most, worst first.', href: '/learn' },
   { id: 'spotter', name: 'Spotter', blurb: 'Timed stations on pictures and 3D models, on the topic you pick.', href: '/learn/spotter' },
   { id: 'sprint', name: '2-minute sprint', blurb: 'As many right answers as you can in two minutes.', href: '/learn/quiz?exam=sprint' },
@@ -47,7 +48,7 @@ export const FEATURES: readonly Feature[] = [
   { id: 'customQuiz', name: 'Custom quiz', blurb: 'Pick the lessons, the number of questions and a timer.', href: '/learn/custom-quiz' },
   { id: 'scheduledMock', name: 'Scheduled mock exams', blurb: 'One-attempt mocks that open at a set time, with your class.', href: '/learn/mocks' },
   { id: 'label', name: 'Label a diagram', blurb: 'A lecture diagram with its labels covered.', href: '/learn/label' },
-  { id: 'drills', name: 'Anatomy drills', blurb: 'Stack the layers, find each part in 3D and work out what an injury hits.', href: '/learn/anatomy-drills' },
+  { id: 'drills', name: 'Anatomy drills', blurb: 'Find each part in 3D, work out what an injury hits, learn to read micrographs, and put Embryology in order.', href: '/learn/anatomy-drills' },
   { id: 'tutor', name: 'Voice tutor', blurb: 'Talk a topic through out loud.', href: '/learn/tutor' },
   { id: 'planner', name: 'Timetable and plans', blurb: 'Your weekly calendar and a lesson path for your goals.', href: '/learn/planner' },
   { id: 'simulations', name: 'Simulations', blurb: 'See physiology move instead of reading about it.', href: '/learn/physiology' },
@@ -70,7 +71,7 @@ type Params = Record<string, string | string[] | undefined>;
 const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
 
 const EXAM_KINDS: Record<string, FeatureId> = {
-  mock: 'mock', spotter: 'spotter', daily: 'daily', sprint: 'sprint', pairs: 'pairs', weakest: 'weakest', drill: 'drills',
+  mock: 'mock', spotter: 'spotter', daily: 'daily', sprint: 'sprint', pairs: 'pairs', weakest: 'weakest', drill: 'drills', micro: 'drills',
 };
 
 /** Practice on an original course (/learn/hb-practice), from its query. */
@@ -91,6 +92,7 @@ const PAGES: Record<string, FeatureId> = {
   '/learn/mocks': 'scheduledMock',
   '/learn/mock-session': 'scheduledMock',
   '/learn/spotter': 'spotter',
+  '/learn/readiness': 'readiness',
   '/learn/review': 'review',
   '/learn/custom-quiz': 'customQuiz',
   '/learn/label': 'label',

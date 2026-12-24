@@ -5,7 +5,8 @@
 // answered wrongly last time waits in "Fix your mistakes". True/false and
 // type-the-answer versions count for the question they came from; matching
 // rounds are left out (they mix four questions). Pure, for tests.
-import { applyAnswer, emptyMemory, isDue, type MemoryRecord } from '@/data/learning/scheduler';
+import { dueBeforeExam, examHorizon } from '@/data/learning/exam-horizon';
+import { applyAnswer, emptyMemory, type MemoryRecord } from '@/data/learning/scheduler';
 import type { QuestionAttempt } from '@/data/question-history';
 
 export type LegacyQuestionMemory = { course: string; questionId: string; record: MemoryRecord };
@@ -31,9 +32,9 @@ export function legacyQuestionMemory(attempts: readonly Pick<QuestionAttempt, 'q
 }
 
 /** A course's questions due for spaced review now (most overdue first) and those missed last time. */
-export function legacyReviewFor(course: string, memory: Map<string, LegacyQuestionMemory>, now: number) {
+export function legacyReviewFor(course: string, memory: Map<string, LegacyQuestionMemory>, now: number, examAt: number | null = examHorizon()) {
   const own = [...memory.values()].filter((item) => item.course === course);
-  const due = own.filter((item) => isDue(item.record, now)).sort((a, b) => (a.record.dueAt ?? 0) - (b.record.dueAt ?? 0)).map((item) => item.questionId);
+  const due = own.filter((item) => dueBeforeExam(item.record, examAt, now)).sort((a, b) => (a.record.dueAt ?? 0) - (b.record.dueAt ?? 0)).map((item) => item.questionId);
   const missed = own.filter((item) => item.record.lastResult === 'incorrect').map((item) => item.questionId);
   return { due, missed, tracked: own.length };
 }

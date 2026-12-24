@@ -7,7 +7,7 @@ import {
   dayNumber, liveStampStreak, nextStampStreak, QUEST_COUNT, QUEST_IDS, questRows, questSetFor, stampDayXp, stampMilestoneXp,
 } from '../src/data/learning/quest-rules.ts';
 import {
-  daysBetween, inQuietHours, SLOT_HOURS, slotAllowedByLimit, slotAtHour, slotHoursToCheck, slotMessage,
+  daysBetween, inQuietHours, SLOT_HOURS, slotAllowedByLimit, slotAtHour, slotMessage,
 } from '../api/_push-logic.mjs';
 
 const all = () => true;
@@ -84,7 +84,6 @@ describe('The day\'s reminder slots', () => {
     assert.equal(slotAtHour(21), null);
     assert.equal(slotAtHour(21, 21), 'evening');
     assert.equal(slotAtHour(20, 21), null);
-    assert.ok(slotHoursToCheck([21]).has(21));
   });
 
   it('asks about each habit once, in its own slot, and skips what is done', () => {
@@ -187,7 +186,7 @@ describe('Quiet hours, the daily limit and the notification sound', () => {
     assert.match(screen, /Reminders a day/);
     const handler = readFileSync(new URL('../api/reminders.mjs', import.meta.url), 'utf8');
     assert.match(handler, /inQuietHours\(hour, limits\.quietFrom, limits\.quietTo\)/);
-    assert.match(handler, /slotAllowedByLimit\(slot, limits\.maxPerDay\)/);
+    assert.match(handler, /slotAllowedByLimit\(due\.slot, limits\.maxPerDay\)/);
   });
 
   it('has its own chime in the app and its own buzz outside it', () => {
@@ -200,14 +199,17 @@ describe('Quiet hours, the daily limit and the notification sound', () => {
   });
 });
 
-describe('The hourly runner', () => {
-  it('is set up: GitHub Actions every hour, Vercel fallback, no more daily streak or review run', () => {
+describe('The reminder runs', () => {
+  it('are set up: Vercel at each slot, GitHub Actions through the day, no more daily streak or review run', () => {
     const workflow = readFileSync(new URL('../.github/workflows/reminders.yml', import.meta.url), 'utf8');
-    assert.match(workflow, /cron: '\d+ \* \* \* \*'/);
+    assert.match(workflow, /cron: '[\d,]+ \* \* \* \*'/);
     assert.match(workflow, /job=slots/);
     assert.match(workflow, /secrets\.CRON_SECRET/);
     const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
-    assert.ok(vercel.crons.some((cron) => cron.path === '/api/reminders?job=slots&via=vercel'));
+    const slotRuns = vercel.crons.filter((cron) => cron.path.startsWith('/api/reminders?job=slots'));
+    assert.deepEqual(slotRuns.map((cron) => Number(cron.schedule.split(' ')[1])), Object.values(SLOT_HOURS), 'one Vercel run at each slot, Ghana time');
+    assert.equal(new Set(slotRuns.map((cron) => cron.path)).size, 4, 'each with its own address');
+    for (const cron of vercel.crons) assert.match(cron.schedule, /^\d+ \d+ \* \* [*\d]$/, 'the free plan runs a cron at most once a day');
     const handler = readFileSync(new URL('../api/reminders.mjs', import.meta.url), 'utf8');
     assert.match(handler, /const runStreak = only === 'streak'/);
     assert.match(handler, /const runReview = only === 'review'/);

@@ -26,6 +26,7 @@ import { elevation, Paper, Radius, Type, type ThemeColors } from '@/constants/th
 import { markQuest } from '@/data/daily-quest';
 import { spotQuestionFor } from '@/data/figure-practice';
 import { getFigure, getSpot } from '@/data/figures';
+import { getMicrograph } from '@/data/micrographs/pictures';
 import { recordAnswer } from '@/data/learning/actions';
 import { chipDone, labelChips, labelFits } from '@/data/learning/label-it';
 import { labelDiagramXp } from '@/data/learning/xp-rules';
@@ -36,7 +37,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 // Pictures are served from public/ by the website; the phone app loads
 // them from the live site.
 const SITE = LIVE_SITE;
-const figureUri = (src: string) => (Platform.OS === 'web' || /^https?:\/\//i.test(src) ? src : `${SITE}${src}`);
+export const figureUri = (src: string) => (Platform.OS === 'web' || /^https?:\/\//i.test(src) ? src : `${SITE}${src}`);
 const pct = (fraction: number) => `${fraction * 100}%` as const;
 // A real dissection photo (data/figures/cadaver.ts) rather than a lecture slide's diagram.
 const kindOf = (figure: LessonFigure) => (figure.credit ? 'Dissection photo' : 'Lecture diagram');
@@ -53,19 +54,23 @@ const QUESTION_MAX_HEIGHT = 280;
 // The preview card in a lesson.
 const PREVIEW_HEIGHT = 120;
 
+type PictureQuestion = { figure?: { id: string }; image?: string; micro?: { pics: readonly string[] } };
+const microUris = (question: PictureQuestion) => (question.micro?.pics ?? []).flatMap((id) => getMicrograph(id)?.src ?? []).map(figureUri);
+
 /** The picture a question shows (a lecture diagram or a past paper's picture), or null. */
-export function questionPictureUri(question: { figure?: { id: string }; image?: string }): string | null {
+export function questionPictureUri(question: PictureQuestion): string | null {
   if (question.image) return figureUri(question.image);
+  if (question.micro) return microUris(question)[0] ?? null;
   const figure = question.figure ? getFigure(question.figure.id) : undefined;
   return figure ? figureUri(figure.src) : null;
 }
 
 /** Starts downloading the pictures of the next questions, so they are ready when reached. */
 export function prefetchQuestionPictures(
-  questions: readonly { figure?: { id: string }; image?: string }[],
+  questions: readonly PictureQuestion[],
   alreadyPrefetched?: Set<string>
 ) {
-  const uris = [...new Set(questions.map(questionPictureUri).filter((uri): uri is string => Boolean(uri)))]
+  const uris = [...new Set(questions.flatMap((question) => (question.micro ? microUris(question) : [questionPictureUri(question)])).filter((uri): uri is string => Boolean(uri)))]
     .filter((uri) => !alreadyPrefetched?.has(uri));
   uris.forEach((uri) => alreadyPrefetched?.add(uri));
   if (uris.length) void Image.prefetch(uris).catch(() => undefined);
@@ -76,7 +81,7 @@ export function prefetchQuestionPictures(
  * loaded (timed questions start their clock only then), and "Try again" if it
  * fails.
  */
-function Picture({ uri, label, onReady }: { uri: string; label: string; onReady?: () => void }) {
+export function LoadingPicture({ uri, label, onReady }: { uri: string; label: string; onReady?: () => void }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -119,7 +124,7 @@ export function QuestionImage({ src, label = 'Diagram for this question', onRead
   return (
     <>
       <View style={[styles.canvas, styles.questionImage]}>
-        <Picture uri={figureUri(src)} label={label} onReady={onReady} />
+        <LoadingPicture uri={figureUri(src)} label={label} onReady={onReady} />
       </View>
       {credit ? (
         <Text style={styles.imageCredit}>
@@ -141,7 +146,7 @@ function Canvas({ figure, children, label, maxHeight, onReady }: { figure: Lesso
   const aspectRatio = figure.width / figure.height;
   return (
     <View style={[styles.canvas, { aspectRatio, maxWidth: Math.min(1100, height * aspectRatio) }]}>
-      <Picture uri={figureUri(figure.src)} label={label} onReady={onReady} />
+      <LoadingPicture uri={figureUri(figure.src)} label={label} onReady={onReady} />
       {children}
     </View>
   );

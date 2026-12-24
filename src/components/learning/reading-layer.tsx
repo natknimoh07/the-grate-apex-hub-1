@@ -21,7 +21,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 // to revise: key ideas, definitions, pathways, comparisons, high-yield
 // points, common confusions — and where each statement comes from.
 
-const NOTE_TITLES: Record<LessonNote['kind'], string> = {
+export const NOTE_TITLES: Record<LessonNote['kind'], string> = {
   check: 'CHECK WITH YOUR LECTURER',
   clarified: 'CLARIFIED — THE SLIDES DISAGREE',
   textbook: 'TEXTBOOK EXPLANATION',

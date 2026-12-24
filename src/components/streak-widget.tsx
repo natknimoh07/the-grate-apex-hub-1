@@ -497,12 +497,14 @@ function createCompactStyles(colors: ThemeColors) {
 // ── Full widget styles ─────────────────────────────────────────────────────────
 
 function createFullStyles(colors: ThemeColors) {
-  const cardBg = colors.surface === '#FFFEFC' ? '#0D1526' : colors.surface;
+  // Legacy's light theme shows a dark card; every other theme uses its own surface.
+  const darkCard = colors.surface === '#FFFEFC';
+  const cardBg = darkCard ? '#0D1526' : colors.surface;
   return StyleSheet.create({
     card: {
       backgroundColor: cardBg,
       borderRadius: 28,
-      paddingTop: 8,
+      paddingTop: 24,
       paddingBottom: 24,
       paddingHorizontal: 24,
       alignItems: 'center',
@@ -538,7 +540,7 @@ function createFullStyles(colors: ThemeColors) {
     count: {
       fontSize: 56,
       fontWeight: '900',
-      color: '#FFFFFF',
+      color: darkCard ? '#FFFFFF' : colors.text,
       lineHeight: 62,
       letterSpacing: -1.5,
     },
@@ -554,7 +556,7 @@ function createFullStyles(colors: ThemeColors) {
     statusText: {
       fontSize: 14,
       fontWeight: '500',
-      color: 'rgba(255,255,255,0.62)',
+      color: darkCard ? 'rgba(255,255,255,0.62)' : colors.textSecondary,
       textAlign: 'center',
       lineHeight: 20,
       marginBottom: 20,

@@ -21,7 +21,8 @@ import { currentMemoryModel } from '@/data/learning/state';
 import { nowMs } from '@/data/learning/time';
 import { XP_RULES } from '@/data/learning/xp-rules';
 import { isAnswerComplete } from '@/data/questions';
-import { drillQuestions } from '@/data/anatomy-drills';
+import { drillQuestions, EMBRYOLOGY } from '@/data/anatomy-drills';
+import { comeBack, MICRO_DRILLS, micrographQuestions, scopeTitle } from '@/data/micrographs';
 import { checkDailyQuizAvailable, completeDailyQuiz, markQuest, SPRINT_POOL, SPRINT_SECONDS } from '@/data/daily-practice';
 import { drillLength, examBanks, examTitle, type ExamSettings, markWeakestDone, mockPool, paperMockQuestions, parseExam, examCovers, spotterKey, spotterPool, stationTime } from '@/data/exam-practice';
 import { PAPER_MOCK_APP, PAPER_MOCK_PAST, PAPER_MOCKS } from '@/data/paper-mock-rules';
@@ -199,7 +200,9 @@ function buildPlan(input: {
       attemptMode: 'practice',
       title: examTitle(exam, topic.title),
       subtitle:
-        exam.drill === 'layers'
+        exam.topic === EMBRYOLOGY
+          ? `${exam.drill === 'when' ? 'Something happens in the embryo: pick when. The answer is shown on a timeline of the pregnancy.' : exam.drill === 'layers' ? 'Put the events in the order they happen.' : 'One step of development fails. Work out what the baby, or the pregnancy, is left with.'} ${size} of ${pool.length} questions.`
+          : exam.drill === 'layers'
           ? `Put the structures in order — front to back, outside in, or along a route — as your lecture lists them. ${size} of ${pool.length} from ${topic.title}.`
           : exam.drill === 'find'
           ? `Tap the named part on a 3D model or a lecture diagram, as in a practical exam. ${size} of ${pool.length} from ${topic.title}.`
@@ -207,6 +210,23 @@ function buildPlan(input: {
       request: { scope: { kind: 'questions', questionIds: pool.map((question) => question.id) }, strategy: 'random', size },
       backHref: routes.anatomyDrills(exam.topic),
       crumbs: [{ label: 'Anatomy drills', href: routes.anatomyDrills(exam.topic) }],
+      customQuiz: { lessonIds: [], size, feedback: 'instant', exam },
+    };
+  }
+  if (exam?.kind === 'micro') {
+    const pool = micrographQuestions(exam.scope, exam.drill);
+    const about = MICRO_DRILLS.find((item) => item.id === exam.drill);
+    if (pool.length === 0 || !about) return null;
+    const size = drillLength(exam.size, pool.length);
+    const back = routes.micrographDrills(exam.scope);
+    return {
+      kind: 'practice',
+      attemptMode: 'practice',
+      title: examTitle(exam, scopeTitle(exam.scope)),
+      subtitle: `${about.detail} ${size} of ${pool.length} from ${scopeTitle(exam.scope)}. A tissue you missed last time comes back in a different picture.`,
+      request: { scope: { kind: 'questions', questionIds: pool.map((question) => question.id) }, strategy: 'random', size },
+      backHref: back,
+      crumbs: [{ label: 'Micrograph drills', href: back }],
       customQuiz: { lessonIds: [], size, feedback: 'instant', exam },
     };
   }
@@ -333,6 +353,7 @@ function draftKey(plan: QuizPlan, practiceIds?: string[]): string {
   if (exam?.kind === 'weakest') return 'exam:weakest';
   // Each drill keeps its own place: one topic's unfinished drill is never offered in another's.
   if (exam?.kind === 'drill') return `exam:drill:${exam.topic}:${exam.drill}`;
+  if (exam?.kind === 'micro') return `exam:micro:${exam.scope}:${exam.drill}`;
   if (exam) return `exam:${exam.kind}`;
   if (plan.kind === 'practice') {
     const ids = plan.customQuiz
@@ -353,6 +374,7 @@ function rotationKey(plan: QuizPlan, practiceIds?: string[]): string | null {
   if (exam?.kind === 'mock') return exam.paper ? null : `mock:${exam.bank}`;
   if (exam?.kind === 'spotter') return spotterKey(exam);
   if (exam?.kind === 'drill') return `drill:${exam.topic}:${exam.drill}`;
+  if (exam?.kind === 'micro') return `micro:${exam.scope}:${exam.drill}`;
   if (exam) return null;
   if (plan.kind === 'practice' && plan.customQuiz) return draftKey(plan, practiceIds);
   return null;
@@ -575,15 +597,18 @@ function QuizScreen({
         await loadSeenPools();
         const ids = request.scope.questionIds;
         const missed = missedBaseIds(getQuestionHistory());
+        const wanted = request.size !== undefined && request.size < ids.length ? request.size : Infinity;
+        // Micrograph drills: a tissue missed the last time comes back first, in a different picture.
+        const again = exam?.kind === 'micro' && wanted !== Infinity ? comeBack(ids.map((id) => ({ id })), getQuestionHistory(), wanted) : [];
         const draw = drawFromPool({
-          pool: ids.map((id) => ({ id })),
-          size: request.size !== undefined && request.size < ids.length ? request.size : Infinity,
+          pool: ids.filter((id) => !again.includes(id)).map((id) => ({ id })),
+          size: wanted === Infinity ? wanted : wanted - again.length,
           state: poolState(poolName),
           seed: nextSeed,
           missed: (id) => missed.has(id),
         });
         if (draw.next.round !== (poolState(poolName)?.round ?? 1)) savePoolState(poolName, draw.next);
-        drawn = { ...request, scope: { kind: 'questions', questionIds: draw.picked.map((entry) => entry.id) }, size: draw.picked.length };
+        drawn = { ...request, scope: { kind: 'questions', questionIds: [...again, ...draw.picked.map((entry) => entry.id)] }, size: again.length + draw.picked.length };
         rotation.current = { key: poolName, poolIds: ids, marked: new Set() };
         setRotationText(rotationNote(draw));
       }
@@ -730,6 +755,8 @@ function QuizScreen({
                 ? 'SPOTTER'
                 : exam?.kind === 'drill'
                   ? 'ANATOMY DRILL'
+                  : exam?.kind === 'micro'
+                  ? 'MICROGRAPH DRILL'
                   : exam?.kind === 'sprint'
                   ? '2-MINUTE SPRINT'
                   : exam?.kind === 'daily'

@@ -6,8 +6,8 @@
 //   → say it in your own words (recall)
 //
 // Nothing new is written here: the cards are the section's own text (lecture facts, lists, table,
-// terms, pictures, past-paper statements and common confusions, with the full textbook explanation a
-// tap away), and the questions are the lesson's own checkpoints and quiz bank. A section with no
+// terms, pictures, past-paper statements and common confusions, with the teaching explanation, the
+// section's notes and what the textbook adds, all shown), and the questions are the lesson's own checkpoints and quiz bank. A section with no
 // question of its own (some picture pages) joins the part before it. Pure, for tests
 // (tests/guided-lessons.test.mjs); the same input always gives the same steps, so a saved place in a
 // lesson means the same step on every device.
@@ -18,7 +18,7 @@ import { contentWords, questionText, sectionMatcher } from '@/data/learning/sect
 import type { Question } from '@/data/questions';
 
 /** Raise this when the way parts are built changes, so half-finished lessons start again cleanly. */
-export const GUIDED_VERSION = 1;
+export const GUIDED_VERSION = 2;
 
 export type GuidedPart = {
   title: string;
@@ -76,6 +76,17 @@ function sectionCards(lesson: Lesson, chunk: LessonChunk, index: number, asked: 
   const figures = chunkFigures(chunk);
   const images = illustrationsFor(lesson.id, chunk.title, index + 1);
   const highlight = highlightOf(chunk);
+  // The explanation is read, not tapped open: its paragraphs are shared across the section's cards, in order.
+  const teaching = chunk.paragraphs?.length ? (chunk.teach ?? []) : [];
+  const explainOf = bodies.map((_, n) => teaching.filter((_, i) => Math.floor((i * bodies.length) / teaching.length) === n));
+  // Each note goes on the card whose words it is most about, so a warning sits beside its fact.
+  const cardWords = bodies.map((body, n) => new Set(contentWords([...body, ...explainOf[n]].join(' '))));
+  const notesOf: NonNullable<Learn['notes']>[] = bodies.map(() => []);
+  for (const note of chunk.notes ?? []) {
+    const words = contentWords(note.text);
+    const scores = cardWords.map((set) => words.filter((word) => set.has(word)).length);
+    notesOf[scores.indexOf(Math.max(...scores))].push(note);
+  }
   return bodies.map((body, n) => {
     const first = n === 0;
     const last = n === bodies.length - 1;
@@ -85,7 +96,9 @@ function sectionCards(lesson: Lesson, chunk: LessonChunk, index: number, asked: 
       body,
       sourceRefs: chunk.sourceRefs,
       ...(first && images.length ? { images } : {}),
-      ...(first && chunk.paragraphs?.length && chunk.teach?.length ? { explain: chunk.teach } : {}),
+      ...(explainOf[n].length ? { explain: explainOf[n] } : {}),
+      ...(notesOf[n].length ? { notes: notesOf[n] } : {}),
+      ...(last && chunk.textbookNote ? { textbookNote: chunk.textbookNote } : {}),
       ...(last && figures.length ? { figures } : {}),
       ...(last && chunk.steps?.length ? { steps: chunk.steps } : {}),
       ...(last && chunk.terms?.length ? { terms: chunk.terms } : {}),
@@ -130,6 +143,31 @@ function chooseQuestions(authored: Ask[], bank: Question[], facts: string, targe
     chosen.push({ type: 'ask', question });
   }
   return chosen;
+}
+
+/** The most questions a part gains to cover key points nothing else asks about. */
+export const EXTRA_PER_PART = 4;
+
+/** A question covers a key point when it uses at least half of its words. */
+export function covers(question: Question, point: string): boolean {
+  const words = contentWords(point);
+  const asked = new Set(contentWords(questionText(question)));
+  return words.length > 0 && words.filter((word) => asked.has(word)).length / words.length >= 0.5;
+}
+
+/** Adds a bank question for each key point no chosen question covers, where the bank has one. */
+function coverPoints(chosen: Ask[], bank: readonly Question[], points: readonly string[]): Ask[] {
+  const out = [...chosen];
+  const used = new Set(out.map((step) => step.question.id));
+  for (const point of points) {
+    if (out.length - chosen.length >= EXTRA_PER_PART) break;
+    if (out.some((step) => covers(step.question, point))) continue;
+    const found = bank.find((question) => !used.has(question.id) && !isDiagram(question) && covers(question, point));
+    if (!found) continue;
+    used.add(found.id);
+    out.push({ type: 'ask', question: found });
+  }
+  return out;
 }
 
 /** One reading section, ready to be made into a part. */
@@ -187,7 +225,8 @@ export function assemble(about: About, input: SectionInput[], simulations: Inter
     const texts = members.flatMap((section) => section.cardTexts);
     const checkpoints = members.flatMap((section) => section.authored);
     const target = Math.max(3, Math.min(6, cards.length + 1));
-    const questions = chooseQuestions(checkpoints, members.flatMap((section) => section.bank), texts.join(' '), target);
+    const bank = members.flatMap((section) => section.bank);
+    const questions = coverPoints(chooseQuestions(checkpoints, bank, texts.join(' '), target), bank, members.flatMap((section) => section.points));
 
     // Guess first: a hand-written checkpoint if there is one, else a plain multiple-choice question.
     const openerAt = checkpoints.length ? 0 : Math.max(0, questions.findIndex((step) => step.question.type === 'choice' && !isDiagram(step.question) && !isAssertion(step.question)));
@@ -266,7 +305,7 @@ export function guidedLesson(topicId: string, lesson: Lesson, bank: readonly Que
     return {
       title: chunk.title,
       cards,
-      cardTexts: cards.map((card) => [card.title, ...card.body, ...(card.table?.rows.flat() ?? []), ...(card.terms?.flatMap((t) => [t.term, t.meaning]) ?? [])].join(' ')),
+      cardTexts: cards.map((card) => [card.title, ...(card.explain ?? []), ...card.body, ...(card.table?.rows.flat() ?? []), ...(card.terms?.flatMap((t) => [t.term, t.meaning]) ?? [])].join(' ')),
       authored: authored[i],
       bank: banked[i],
       recalls: recalls[i],

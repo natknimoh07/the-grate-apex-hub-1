@@ -53,8 +53,12 @@ export const allPastQuestions = (courseId: string): Question[] => [...(loaded.ge
 /** A topic's past questions, once its course has loaded (empty before). */
 export const pastQuestionsFor = (courseId: string, topicId: string): Question[] => loaded.get(courseId)?.get(topicId) ?? [];
 
-/** The HB2 course a past question belongs to ("legacy:hb2-anatomy:1a2b3c" → "hb2-anatomy"). */
-export const pastCourseOf = (questionId: string) => /^legacy:(hb2-[a-z]+):/.exec(questionId)?.[1] ?? null;
+/**
+ * The course bank a question comes from ("legacy:hb2-anatomy:1a2b3c" → "hb2-anatomy", "legacy:bmc:alk01" →
+ * "bmc"), so it can be loaded before the question is asked. Matching rounds are made on the spot: null.
+ */
+export const pastCourseOf = (questionId: string) =>
+  questionId.includes(':match:') ? null : /^legacy:([a-z0-9-]+):/.exec(questionId)?.[1] ?? null;
 
 /** Loads these courses' past questions; true once they are ready (or could not be loaded). */
 export function usePastQuestions(courseIds: readonly string[]) {

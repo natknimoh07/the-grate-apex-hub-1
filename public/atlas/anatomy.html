@@ -926,6 +926,14 @@
       #hint { top: 50%; }
     }
   </style>
+  <!-- This map must come before the modulepreload links. After them, a browser that already had the libraries saved
+       read them before it knew what "three" means, and the atlas failed on every visit but the first (2026-12-24). -->
+  <script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/build/three.module.min.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
   <!-- Speed: the 3D libraries import each other in layers, so without these hints the browser finds them one layer
        at a time (a round trip each). Listing them lets it fetch them all at once, together with the first model. -->
   <link rel="modulepreload" href="./vendor/three/build/three.module.min.js">
@@ -962,12 +970,6 @@
       } catch (e) { }
     })();
   </script>
-  <script type="importmap">
-{ "imports": {
-    "three": "./vendor/three/build/three.module.min.js",
-    "three/addons/": "./vendor/three/examples/jsm/"
-} }
-</script>
 </head>
 
 <body>

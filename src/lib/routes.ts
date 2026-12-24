@@ -137,6 +137,8 @@ export const routes = {
   focusTimer: () => '/learn/focus' as Href,
   /** "Label a diagram": a lecture diagram to label (2026-10-28). */
   labelDiagram: () => '/learn/label' as Href,
+  /** Micrograph drills (2026-12-23): the Microanatomy half of the drills page, optionally on one set (`epithelium`…) or topic. */
+  micrographDrills: (scope?: string | null) => `/learn/anatomy-drills${query({ part: 'micro', set: valid(scope) ? scope : undefined })}` as Href,
   /** Anatomy drills (2026-10-28): layers, cases and why cards, optionally opened on one topic. */
   anatomyDrills: (topicId?: string | null) => `/learn/anatomy-drills${query({ topic: valid(topicId) ? topicId : undefined })}` as Href,
 

@@ -76,6 +76,38 @@ export function dailyMixIds(
   return ids;
 }
 
+/**
+ * Fills a session up with more questions from the same ideas, in turn. An HB1
+ * lesson is one idea, so one each would leave a learner of two lessons with two
+ * questions. Missed ones first, then the longest unseen; at most `perIdea` new
+ * ones from any lesson.
+ */
+export function topUpIds<T>(
+  ids: readonly string[],
+  ideas: readonly T[],
+  questionsFor: (idea: T) => string[],
+  questionMemory: (id: string) => QuestionMemory | undefined,
+  size = DAILY_MIX_SIZE,
+  perIdea = 5
+): string[] {
+  const out = [...ids];
+  const taken = new Set(out);
+  const rank = (id: string) => (questionMemory(id)?.lastCorrect === false ? -1 : (questionMemory(id)?.lastSeenAt ?? 0));
+  const queues = ideas.map((idea) =>
+    questionsFor(idea).filter((id) => !taken.has(id)).sort((a, b) => rank(a) - rank(b)).slice(0, perIdea)
+  );
+  while (out.length < size && queues.some((queue) => queue.length > 0)) {
+    for (const queue of queues) {
+      const next = queue.shift();
+      if (next && !taken.has(next) && out.length < size) {
+        out.push(next);
+        taken.add(next);
+      }
+    }
+  }
+  return out;
+}
+
 // ── Confused pairs ──────────────────────────────────────────────────
 
 /** A wrong answer: the option picked and the right one. */

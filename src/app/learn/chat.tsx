@@ -329,7 +329,7 @@ function createStyles(colors: ThemeColors) {
     who: { ...Type.overline, color: colors.primaryText },
     message: { fontSize: 14.5, lineHeight: 22, color: colors.text },
     hint: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },
-    composer: { gap: 10 },
+    composer: { gap: 10, marginTop: 14 },
     input: { minHeight: 74, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: Radius.md, backgroundColor: colors.surfaceSunken, padding: 12, color: colors.text, fontSize: 14.5, textAlignVertical: 'top' },
     problem: { gap: 10 },
     section: { marginTop: 30 },
