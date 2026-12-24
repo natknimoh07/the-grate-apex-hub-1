@@ -105,5 +105,5 @@ export function resetSeenPoolsForTests() {
   loadedUid = undefined;
 }
 
-export { baseIdsOf, baseQuestionId, drawFromPool, missedBaseIds, rotationNote } from '@/data/learning/rotation-rules';
+export { baseIdsOf, baseQuestionId, drawFromPool, inDrawOrder, missedBaseIds, rotationNote } from '@/data/learning/rotation-rules';
 export type { Draw, PoolState } from '@/data/learning/rotation-rules';
