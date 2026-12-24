@@ -77,7 +77,7 @@ export default function ChooseExperienceScreen() {
       <PageHeader
         eyebrow="Your app"
         title="Choose your interface"
-        subtitle="There are two interfaces to choose from. Yours changes how the app looks and is laid out — not your account, progress, friends, messages, achievements or XP. You can change it any time in Settings."
+        subtitle="This changes only how the app looks. You can switch any time in Settings."
       />
       <View style={styles.list} accessibilityRole="radiogroup">
         {EXPERIENCES.map((id) => {

@@ -4,7 +4,6 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { TopicGlyph } from '@/components/learning/glyphs';
-import { TopicSummaryLink } from '@/components/learning/quick-summaries';
 import { ClassAccessCard } from '@/components/learning/class-access-card';
 import { MemoryDistribution, MemoryStateBadge } from '@/components/learning/memory-ui';
 import { MemoryMap } from '@/components/learning/memory-map';
@@ -15,6 +14,7 @@ import { Breadcrumbs, StatTile, BackLink } from '@/components/learning/nav-bits'
 import { NextActionHero } from '@/components/learning/next-action-card';
 import { LectureSource } from '@/components/learning/lecture-source';
 import { lessonLectureLabel } from '@/data/lesson-lecture';
+import { ClampText } from '@/components/ui/clamp-text';
 import { Button } from '@/components/ui/button';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
@@ -171,7 +171,7 @@ export function TopicScreen({ topicId }: { topicId: string | undefined }) {
       {action ? <NextActionHero action={action} /> : null}
       <SectionHeader
         title="Lessons"
-        subtitle="Learn by answering, read, or revise in LAMLA mode, then take the quiz. Lessons are never locked."
+        subtitle={`${progress.completed} of ${progress.total} done. Open any lesson, in any order.`}
         style={styles.lessonsHeader}
       />
       {progress.lessons.map((lesson) => (
@@ -199,11 +199,10 @@ export function TopicScreen({ topicId }: { topicId: string | undefined }) {
           <Text style={styles.title} accessibilityRole="header">
             {topic.title}
           </Text>
-          <Text style={styles.description}>{topic.description}</Text>
+          <ClampText style={styles.description}>{topic.description}</ClampText>
           {topic.source ? <Text style={styles.source}>{topic.source}</Text> : null}
         </View>
       </View>
-      <TopicSummaryLink topic={topic} />
       <Columns main={main} side={side} sideWidth={360} />
     </Screen>
   );

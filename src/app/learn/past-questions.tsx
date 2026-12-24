@@ -166,14 +166,14 @@ export default function PastQuestionsScreen() {
   return (
     <Screen width="content">
       <BackLink fallback={routes.learn()} />
-      <PageHeader eyebrow="Study" title="Apex High Yield" subtitle="Real past papers and predicted papers from your courses. Sit one as an exam: the answers are shown at the end, like the real paper." />
+      <PageHeader eyebrow="Study" title="Apex High Yield" subtitle="Real and predicted papers. Answers are shown at the end." />
       {onlyCourse && !showAll ? (
         <View style={styles.onlyRow}>
           <Text style={styles.summary}>Showing {tabCourses(tab).find((course) => course.id === onlyCourse)?.name ?? 'this course'} only.</Text>
           <Button label="Show every course" variant="ghost" size="sm" onPress={() => setShowAll(true)} />
         </View>
       ) : null}
-      <Text style={styles.remember}>The app remembers every question you answer, on this device and your account. Stop whenever you like: next time you only get new questions from the same paper or topic, until you have been through them all. Then a new round starts, with the ones you missed first.</Text>
+      <Text style={styles.remember}>Stop whenever you like. You get only new questions until a set is finished.</Text>
       <View style={styles.switch}>
         <SegmentedControl label="Class and semester" options={tabOptions} value={tab} onChange={(value) => setTab(value as Tab)} />
       </View>
@@ -193,7 +193,7 @@ export default function PastQuestionsScreen() {
           <LoadingState label="Sorting the questions by topic…" />
         ) : (
           <>
-            <Text style={styles.summary}>Past questions on a topic, from all the papers, drawn at random. Sit them as an exam: the answers are shown at the end.</Text>
+            <Text style={styles.summary}>Questions on one topic from all the papers. Answers are shown at the end.</Text>
             <View style={styles.switch}>
               <SegmentedControl
                 label="How many questions?"

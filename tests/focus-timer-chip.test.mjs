@@ -30,9 +30,10 @@ test('every Study tile is in exactly one group', () => {
   const grouped = [...source.matchAll(/ids: \[([^\]]*)\]/g)].flatMap((match) => [...match[1].matchAll(/'([a-z-]+)'/g)].map((id) => id[1]));
   assert.equal(new Set(grouped).size, grouped.length, 'a tile is in two groups');
   for (const id of tiles.filter((id) => id !== 'dailyQuest')) {
-    if (['past', 'daily', 'sprint', 'pairs', 'label', 'review', 'custom', 'starred', 'scheduled-mocks', 'planner', 'mock', 'spotter', 'weakest', 'focus', 'chat', 'readiness'].includes(id)) {
+    if (['past', 'daily', 'sprint', 'pairs', 'label', 'review', 'custom', 'starred', 'scheduled-mocks', 'planner', 'mock', 'spotter', 'weakest', 'focus', 'readiness'].includes(id)) {
       assert.ok(grouped.includes(id), `tile ${id} is in no group, so it would not show`);
     }
   }
-  assert.equal(grouped.length, 16);
+  // 15: the Apex AI tile was removed (owner, 2026-12-23); its button stays on Study.
+  assert.equal(grouped.length, 15);
 });

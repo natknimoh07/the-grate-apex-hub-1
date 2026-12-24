@@ -155,11 +155,11 @@ export function QuestionOfTheDay({ onReady }: { onReady?: (open: boolean) => voi
     return revealed ? (
         <View style={styles.footer}>
           {status === 'elsewhere' ? (
-            <Text style={styles.result}>You already answered today’s question — on another device or in the original app. Come back tomorrow.</Text>
+            <Text style={styles.result}>You already answered today’s question on another device. Come back tomorrow.</Text>
           ) : (
             <Text style={styles.result}>{isAnswerCorrect(question!, answer) ? 'Correct — nice start to the day.' : 'Not this time — see why above.'}{earned ? ` +${earned} XP` : ''}</Text>
           )}
-          {status === 'not-saved' ? <Text style={styles.note}>Your answer is saved on this device only. It will count once you’re back online.</Text> : null}
+          {status === 'not-saved' ? <Text style={styles.note}>Saved on this device. It counts once you’re back online.</Text> : null}
           {status === 'local' ? <Text style={styles.note}>Sign in to add your answer to today’s class results.</Text> : null}
           {share ? <Text style={styles.note}>{share}</Text> : null}
           {entry ? (

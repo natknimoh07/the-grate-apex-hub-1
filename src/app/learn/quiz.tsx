@@ -233,7 +233,7 @@ function buildPlan(input: {
       kind: 'practice',
       attemptMode: 'practice',
       title: examTitle(exam),
-      subtitle: `As many as you can in ${SPRINT_SECONDS / 60} minutes, from the lessons you have studied. Answers show as you go; only the questions you answered count.`,
+      subtitle: `As many as you can in ${SPRINT_SECONDS / 60} minutes, from lessons you have studied.`,
       // Only lessons really studied; filled in when the sprint starts (start()).
       request: { scope: { kind: 'curriculum' }, filters: { types: ['choice'] }, strategy: 'random', size: SPRINT_POOL },
       backHref: routes.learn(),
@@ -248,7 +248,7 @@ function buildPlan(input: {
       kind: 'practice',
       attemptMode: 'practice',
       title: examTitle(exam),
-      subtitle: `The ${questions.length} question${questions.length === 1 ? '' : 's'} you have missed most, worst first. Get them right twice in a row and they leave the list.`,
+      subtitle: `The ${questions.length} question${questions.length === 1 ? '' : 's'} you miss most. Two right in a row and one leaves the list.`,
       request: { scope: { kind: 'questions', questionIds: questions.map((question) => question.id) }, size: questions.length },
       backHref: routes.learn(),
       crumbs: [{ label: 'Your weakest 20' }],
@@ -312,7 +312,7 @@ function buildPlan(input: {
       title: found.lesson.title,
       subtitle: isCheck
         ? `Already know this? Score ${XP_RULES.masteryCheckPercent}% or more and the lesson is completed for you.`
-        : 'Every question is from this lesson. Each attempt draws a fresh mix of up to 30: new questions first, then the ones you found hard.',
+        : 'New questions first, then the ones you found hard.',
       lessonId,
       topicId: found.topic.id,
       request: { scope: { kind: 'lesson', lessonId }, size: LESSON_QUIZ_SIZE },
@@ -332,7 +332,7 @@ function buildPlan(input: {
       kind: 'topic',
       attemptMode: 'topic-quiz',
       title: `${topic.title} — cumulative quiz`,
-      subtitle: 'Questions from every lesson you have completed in this topic, weighted towards what needs review.',
+      subtitle: 'From the lessons you have finished in this topic.',
       topicId,
       request: { scope: { kind: 'topic', topicId }, filters: { learnedOnly: true }, size: TOPIC_QUIZ_SIZE },
       backHref: routes.topic(topicId),
@@ -771,8 +771,8 @@ function QuizScreen({
       {plan.lessonId && !lessonDone && plan.kind === 'lesson' ? (
         <InlineNotice
           tone="info"
-          title="YOU HAVE NOT COMPLETED THIS LESSON YET"
-          message={`Learn it first, or take this quiz as a mastery check: score ${XP_RULES.masteryCheckPercent}%+ and the lesson is completed for you.`}
+          title="You have not completed this lesson yet"
+          message={`Learn it first, or score ${XP_RULES.masteryCheckPercent}%+ here to complete it.`}
         />
       ) : null}
 
@@ -818,7 +818,7 @@ function QuizScreen({
           <Text style={styles.modeTitle}>
             You are on question {Math.min(saved.index + 1, saved.itemIds.length)} of {saved.itemIds.length}.
           </Text>
-          <Text style={styles.modeText}>Carry on where you stopped, or start a fresh quiz (this clears the saved one).</Text>
+          <Text style={styles.modeText}>Carry on, or start fresh (this clears the saved one).</Text>
           <View style={styles.startRow}>
             <Button label="Resume quiz" onPress={() => restore(saved)} />
           </View>

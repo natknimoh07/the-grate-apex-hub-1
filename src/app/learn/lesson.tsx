@@ -16,8 +16,12 @@ import { MemoryStateBadge } from '@/components/learning/memory-ui';
 import { Breadcrumbs } from '@/components/learning/nav-bits';
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
 import { ReadingLayer } from '@/components/learning/reading-layer';
+import { LessonToolTabs } from '@/components/learning/lesson-tools';
 import { LamlaLesson } from '@/components/learning/quick-summaries';
+import { ClampText } from '@/components/ui/clamp-text';
 import { Button } from '@/components/ui/button';
+import { Disclosure } from '@/components/ui/disclosure';
+import type { IconName } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { Columns, Screen } from '@/components/ui/screen';
@@ -53,7 +57,9 @@ import { param, routes } from '@/lib/routes';
 
 type View3 = 'learn' | 'read' | 'summary';
 type AiView = 'ask' | 'cards' | 'tutor';
+type LessonTab = View3 | AiView | 'quiz';
 const AI_LABEL: Record<AiView, string> = { tutor: 'AI Tutor', ask: 'Ask AI', cards: 'Flashcards' };
+const AI_ICON: Record<AiView, IconName> = { tutor: 'sparkle', ask: 'sparkle', cards: 'reinforce' };
 
 // /learn/lesson?lesson=<lesson id>[&layer=learn|read][&restart=1]
 export default function LessonRoute() {
@@ -151,7 +157,7 @@ function LessonPlayer({
         }
       } catch (problem) {
         console.warn('Could not start lesson session:', problem);
-        if (!cancelled) setError('Your place in this lesson could not be saved on this device. You can still learn; progress will save when you complete the lesson.');
+        if (!cancelled) setError('Your place could not be saved on this device. Your progress still saves when you complete the lesson.');
       } finally {
         if (!cancelled) setReady(true);
       }
@@ -357,7 +363,7 @@ function LessonPlayer({
   const deck = ai === 'cards' ? (() => { const body = lessonBody(lesson); return buildLessonDeck({ lessonId: lesson.id, ...body, glossary: glossaryOf(body.sections), questions: deckQuestionsFrom(getLessonQuizBank(lesson.id)) }); })() : [];
   const lessonMain = (
     <View style={styles.main}>
-      {error ? <InlineNotice tone="error" title="SOMETHING WENT WRONG" message={error} /> : null}
+      {error ? <InlineNotice tone="error" title="Something went wrong" message={error} /> : null}
 
       {/* The Apex Explained video (or part of it) that matches this lesson, if there is one. */}
       <LessonVideoCard lessonId={lesson.id} />
@@ -367,7 +373,7 @@ function LessonPlayer({
           <Text style={styles.doneTitle}>✓ Lesson completed</Text>
           <Text style={styles.doneText}>
             {finish?.awarded ? `+${finish.xp} XP · +${LESSON_COINS} Apex Coins. ` : ''}
-            {concepts.length} concept{concepts.length === 1 ? '' : 's'} scheduled for their first review tomorrow — retrieval then is what makes it stick.
+            {concepts.length} concept{concepts.length === 1 ? '' : 's'} come back for review tomorrow.
           </Text>
           {finish?.milestones.map((item) => (
             <Text key={item.label} style={styles.milestone}>
@@ -416,7 +422,7 @@ function LessonPlayer({
 
       {view === 'learn' && hasInteractive && (!session || session.phase === 'complete') ? (
         <Card style={styles.sideCard}>
-          <Text style={styles.doneText}>You have completed this lesson. Practise the interactive steps again any time.</Text>
+          <Text style={styles.doneText}>Lesson completed. Go through the steps again any time.</Text>
           <Button label="Practise interactively" onPress={() => router.replace(routes.lesson(lesson.id, { layer: 'learn', restart: true }))} />
         </Card>
       ) : null}
@@ -426,15 +432,14 @@ function LessonPlayer({
           {hasInteractive && !completed && session?.phase === 'interactive' ? (
             <InlineNotice
               tone="info"
-              message="You jumped ahead to the reading. The questions are still waiting: learning by answering makes this stick far better."
+              message="The questions are still waiting in Learn, and they help this stick."
             />
           ) : null}
           {completed && !finish && concepts.some((item) => item.memory) ? (
             <Card tone="primary" style={styles.recallFirst}>
               <Text style={styles.completeTitle}>Recall first, then re-read</Text>
               <Text style={styles.doneText}>
-                Coming back to revise? Retrieving before re-reading is what strengthens memory. Try a short check on this
-                lesson&apos;s concepts first.
+                A short check first makes the reading stick.
               </Text>
               <Button
                 label="Quick recall check · 10 questions"
@@ -446,7 +451,7 @@ function LessonPlayer({
             // Opened straight on the reading (a read link): the reader is one tap away, never a jump.
             <Card style={styles.sideCard}>
               <Text style={styles.completeTitle}>Read section by section</Text>
-              <Text style={styles.doneText}>{lesson.chunks.length} sections, one page at a time, with Next to move on.</Text>
+              <Text style={styles.doneText}>{lesson.chunks.length} sections, one page at a time.</Text>
               <View style={styles.doneActions}>
                 <Button label="Start reading" onPress={openReader} />
                 <Button label="Back to topic" variant="ghost" onPress={() => router.push(routes.topic(topic.id))} />
@@ -459,7 +464,7 @@ function LessonPlayer({
             <Card tone="primary" style={styles.completeCard}>
               <Text style={styles.completeTitle}>Finished the lesson?</Text>
               <Text style={styles.doneText}>
-                Completing it schedules its {concepts.length} concepts for spaced review and unlocks the quiz as the next step.
+                Its {concepts.length} concepts will come back for review.
               </Text>
               <Button
                 label={`Complete lesson · +${xp} XP`}
@@ -504,6 +509,12 @@ function LessonPlayer({
     scrollTop();
   }
 
+  function openTab(next: LessonTab) {
+    if (next === 'quiz') router.push(routes.lessonQuiz(lesson!.id, { masteryCheck: !completed }));
+    else if (next === 'ask' || next === 'cards' || next === 'tutor') openAi(next);
+    else goTo(next);
+  }
+
   return (
     <View style={styles.screen}>
       <Screen ref={scrollRef} width="wide">
@@ -521,59 +532,33 @@ function LessonPlayer({
         <Text style={styles.title} accessibilityRole="header">
           {lesson.title}
         </Text>
-        <Text style={styles.description}>{lesson.description}</Text>
+        <ClampText style={styles.description}>{lesson.description}</ClampText>
         <LectureSource text={lessonLectureLabel(lesson)} lessonId={lesson.id} style={styles.lectureSource} />
         <PastBuiltIntro lessonId={lesson.id} />
-        <View style={styles.headerPills}>
-          {completed ? <Pill label="Completed" tone="success" /> : null}
-          <Pill label={`${concepts.length} concepts`} />
-        </View>
-
+        {completed ? <Pill label="Completed" tone="success" style={styles.headerPills} /> : null}
         {lesson.objectives && lesson.objectives.length > 0 ? (
-          <Card tone="muted" style={styles.objectives}>
-            <Text style={styles.kicker}>WHAT YOU’LL LEARN</Text>
+          // One line until it is opened, so the learning itself starts on the first screen of a phone.
+          <Disclosure title={`What you’ll learn · ${lesson.objectives.length}`} style={styles.objectives}>
             {lesson.objectives.map((objective, i) => (
               <Text key={i} style={styles.objective}>
                 • {objective}
               </Text>
             ))}
-          </Card>
+          </Disclosure>
         ) : null}
 
-        <View style={styles.tabs} accessibilityRole="tablist">
-          {(['learn', 'read', 'summary'] as View3[]).map((layer, i) => (
-            <Interactive
-              key={layer}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: view === layer }}
-              disabled={layer === 'learn' && !hasInteractive}
-              onPress={() => goTo(layer)}
-              style={({ hovered }) => [styles.tab, view === layer && !ai && styles.tabActive, hovered && styles.tabHover]}
-            >
-              <Text style={[styles.tabText, view === layer && !ai && styles.tabTextActive]}>
-                {i + 1} · {layer === 'learn' ? 'Learn' : layer === 'read' ? 'Read' : 'LAMLA'}
-              </Text>
-            </Interactive>
-          ))}
-          <Interactive
-            accessibilityRole="tab"
-            disabled={quizSize === 0}
-            onPress={() => router.push(routes.lessonQuiz(lesson.id, { masteryCheck: !completed }))}
-            style={({ hovered }) => [styles.tab, hovered && styles.tabHover]}
-          >
-            <Text style={styles.tabText}>4 · Quiz</Text>
-          </Interactive>
-          {((hasInteractive ? ['ask', 'cards'] : ['tutor', 'ask', 'cards']) as AiView[]).map((layer) => (
-            <Interactive
-              key={layer}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: ai === layer }}
-              onPress={() => openAi(layer)}
-              style={({ hovered }) => [styles.tab, ai === layer && styles.tabActive, hovered && styles.tabHover]}
-            >
-              <Text style={[styles.tabText, ai === layer && styles.tabTextActive]}>{AI_LABEL[layer]}</Text>
-            </Interactive>
-          ))}
+        <View accessibilityRole="tablist">
+          <LessonToolTabs<LessonTab>
+            tabs={[
+              { id: 'learn', label: 'Learn', icon: 'challenge', disabled: !hasInteractive },
+              { id: 'read', label: 'Read', icon: 'book' },
+              { id: 'summary', label: 'LAMLA', icon: 'xp' },
+              { id: 'quiz', label: 'Quiz', icon: 'check', disabled: quizSize === 0 },
+              ...((hasInteractive ? ['cards', 'ask'] : ['cards', 'tutor', 'ask']) as AiView[]).map((id) => ({ id, label: AI_LABEL[id], icon: AI_ICON[id] })),
+            ]}
+            active={ai ?? view}
+            onChange={openTab}
+          />
         </View>
 
         {view === 'read' && !ai ? <ComputerTip id="lessons" /> : null}
@@ -593,26 +578,10 @@ function createStyles(colors: ThemeColors) {
     title: { fontSize: 28, fontWeight: '800', lineHeight: 35, color: colors.text },
     description: { fontSize: 15, lineHeight: 22, color: colors.textSecondary, marginTop: 4 },
     lectureSource: { marginTop: 8 },
-    headerPills: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
-    objectives: { marginTop: 16, gap: 4 },
+    headerPills: { marginTop: 10 },
+    objectives: { marginTop: 14, marginBottom: 16 },
     objective: { fontSize: 14, lineHeight: 21, color: colors.text },
     kicker: { fontSize: 11, fontWeight: '800', letterSpacing: 1.1, color: colors.textTertiary, marginBottom: 6 },
-    tabs: {
-      flexDirection: 'row',
-      flexWrap: 'wrap',
-      gap: 6,
-      marginTop: 18,
-      marginBottom: 16,
-      padding: 4,
-      borderRadius: 14,
-      backgroundColor: colors.surfaceMuted,
-      alignSelf: 'flex-start',
-    },
-    tab: { paddingVertical: 8, paddingHorizontal: 14, borderRadius: 10 },
-    tabActive: { backgroundColor: colors.surface },
-    tabHover: { backgroundColor: colors.surface },
-    tabText: { fontSize: 13, fontWeight: '700', color: colors.textSecondary },
-    tabTextActive: { color: colors.text },
     main: { gap: 14 },
     side: { gap: 14 },
     sideCard: { gap: 8 },

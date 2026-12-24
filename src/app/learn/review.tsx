@@ -266,14 +266,14 @@ function ReviewScreen({
         {scopeLabel}
       </Text>
       <Text style={styles.subtitle}>
-        Retrieval at the right time is what turns a lesson into long-term memory. Review picks what you are most likely to be forgetting.
+        What you are most likely to forget comes first.
       </Text>
 
       {nothingYet ? (
         <EmptyState
           icon="reinforce"
           title="Nothing to review yet"
-          message="Complete a lesson and its concepts will be scheduled here — first tomorrow, then at growing intervals."
+          message="Finish a lesson and it comes back here tomorrow."
           action={{ label: 'Go to Study', onPress: () => router.push(routes.learn()) }}
         />
       ) : (

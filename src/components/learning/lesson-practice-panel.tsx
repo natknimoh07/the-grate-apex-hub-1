@@ -78,7 +78,7 @@ export function LessonPracticePanel({ lesson, aiLesson, resumeLabel, onStart, on
       ) : counts === null ? (
         <Text style={styles.text}>Getting your questions ready…</Text>
       ) : effectiveTotal === 0 ? (
-        <Text style={styles.text}>This lesson has no ready-made practice questions yet. Write your own with the AI below.</Text>
+        <Text style={styles.text}>No ready-made questions yet. Make some with the AI below.</Text>
       ) : (
         <>
           <Text style={styles.text}>What do you want to practise?</Text>
@@ -87,7 +87,7 @@ export function LessonPracticePanel({ lesson, aiLesson, resumeLabel, onStart, on
           ) : (
             <Text style={styles.note}>{effective === 'past' ? 'Past exam questions on this lesson.' : 'Questions GrateApex wrote for this lesson.'}</Text>
           )}
-          {effective === 'past' ? <Text style={styles.note}>Past questions are real exam questions on this lesson. They carry a gold “Past exam question” tag.</Text> : null}
+          {effective === 'past' ? <Text style={styles.note}>Real exam questions carry a gold “Past exam question” tag.</Text> : null}
           {effectiveTotal > 10 ? (
             <>
               <Text style={styles.text}>How many questions?</Text>
@@ -101,7 +101,7 @@ export function LessonPracticePanel({ lesson, aiLesson, resumeLabel, onStart, on
       {aiLesson ? (
         <Card tone="muted" style={styles.more}>
           <Text style={styles.moreTitle}>Want more questions?</Text>
-          <Text style={styles.text}>Not satisfied with what is here? The AI writes new multiple-choice questions from this lesson, as many sets as you like.</Text>
+          <Text style={styles.text}>Want more? The AI writes new questions from this lesson.</Text>
           {!moreOpen ? (
             <Button label="Generate more questions with AI" variant="secondary" icon={<Icon name="sparkle" size={16} color={colors.text} />} onPress={() => setMoreOpen(true)} />
           ) : (

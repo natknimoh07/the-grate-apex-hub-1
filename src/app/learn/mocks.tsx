@@ -32,7 +32,7 @@ export default function ScheduledMocksScreen() {
     <Screen width="learning">
       <BackLink fallback={'/learn' as never} />
       <Text style={styles.title}>Scheduled mock exams</Text>
-      <Text style={styles.subtitle}>Each mock opens for 36 hours. Once you start, you have one attempt and the full timer to finish.</Text>
+      <Text style={styles.subtitle}>Opens for 36 hours. You get one attempt, with the full timer.</Text>
       {SCHEDULED_MOCKS.map((mock) => {
         const state = mockWindowState(mock);
         const attempt = attempts[mock.id];
@@ -48,7 +48,7 @@ export default function ScheduledMocksScreen() {
             <Text style={styles.meta}>{mock.course} · {mock.questions.length} questions · {Math.round(mock.seconds / 60)} minutes</Text>
             <Text style={styles.meta}>Opens {time(mock.opensAt)}</Text>
             <Text style={styles.meta}>Closes {time(mock.closesAt)}</Text>
-            {finished ? <Text style={styles.meta}>Your attempt is submitted. You can review your result from your quiz history.</Text> : null}
+            {finished ? <Text style={styles.meta}>Submitted. See your result in your quiz history.</Text> : null}
             {!ready ? <Text style={styles.meta}>Checking your attempt…</Text> : null}
             <Button
               label={label}

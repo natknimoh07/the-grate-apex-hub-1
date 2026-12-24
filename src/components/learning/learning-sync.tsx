@@ -107,7 +107,7 @@ export function LearningSync() {
   if (online || !session) return null;
   return (
     <View pointerEvents="none" style={[styles.offlineNotice, { top: insets.top + 8 }]} accessibilityRole="alert">
-      <Text style={[styles.offlineText, { color: colors.warningText }]}>Offline mode · learning progress is saved on this device and will sync when you’re back online.</Text>
+      <Text style={[styles.offlineText, { color: colors.warningText }]}>Offline · your progress is saved here and will sync later.</Text>
     </View>
   );
 }

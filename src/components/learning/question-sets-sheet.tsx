@@ -45,7 +45,7 @@ export function QuestionSetsSheet({ visible, onClose, courseId, sets, subtitle }
       <View style={styles.body}>
         <Text style={styles.label}>How many questions?</Text>
         <SegmentedControl label="How many questions?" options={[...SET_COUNTS.map((value) => ({ value: String(value), label: String(value) })), { value: '0', label: 'All' }]} value={count} onChange={setCount} />
-        <Text style={styles.note}>The app remembers every question you answer, on this device and your account. Come back any time: you only get new questions from a set until you have been through all of it, then a new round starts with the ones you missed first.</Text>
+        <Text style={styles.note}>You get only new questions until a set is finished, then the ones you missed first.</Text>
         {sets.map((set) => {
           const saved = findPractice(drafts, courseId, set.id);
           const done = Math.min(poolState(`${courseId}:set:${set.id}`)?.seen.length ?? 0, set.count);

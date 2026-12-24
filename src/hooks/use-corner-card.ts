@@ -2,9 +2,7 @@ import { usePathname } from 'expo-router';
 import { useWindowDimensions } from 'react-native';
 
 import { useTabBarClearance } from '@/components/floating-tab-bar';
-import { isDesktopWidth } from '@/constants/theme';
-
-const FAB_HEIGHT = 46;
+import { FAB, isDesktopWidth } from '@/constants/theme';
 
 // Not over the first-run steps, lessons, quizzes, games, open chats or the full-screen Wrapped.
 const HIDDEN_ON = /^\/(login|onboarding|choose-experience|choose-username|suggested|class-selection|privacy|terms|widget|wrapped|live|games\/|learn\/(quiz|lesson|hb-lesson|hb-practice|review|apex|mock-session|chat|tutor|focus)|social\/(battle|message))/;
@@ -19,7 +17,7 @@ export function useCornerCard() {
     desktop,
     hidden: HIDDEN_ON.test(pathname),
     place: desktop
-      ? ({ position: 'absolute', right: 24, bottom: onStudy ? 28 + FAB_HEIGHT + 14 : 56, width: 360 } as const)
-      : ({ position: 'absolute', left: 12, right: 12, bottom: clearance + (onStudy ? 14 + FAB_HEIGHT + 12 : 14) } as const),
+      ? ({ position: 'absolute', right: 24, bottom: onStudy ? FAB.desktopBottom + FAB.size + FAB.gap : 56, width: 360 } as const)
+      : ({ position: 'absolute', left: 12, right: 12, bottom: clearance + FAB.gap + (onStudy ? FAB.size + FAB.gap : 0) } as const),
   };
 }

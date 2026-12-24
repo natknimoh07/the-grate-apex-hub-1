@@ -1,9 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 
-import { useTabBarClearance } from '@/components/floating-tab-bar';
+import { AiFab } from '@/components/learning/ai-fab';
 import { closeSidePanel, openSidePanel, updateSidePanel, useSidePanel, useSidePanelAvailable } from '@/components/side-panel';
 import { FlashcardsPanel } from '@/components/learning/lesson-tools';
 import { Button } from '@/components/ui/button';
@@ -14,7 +14,7 @@ import { Sheet } from '@/components/ui/sheet';
 import { InlineNotice } from '@/components/ui/state-views';
 import { Text, TextInput } from '@/components/ui/text';
 import { MarkdownMessage } from '@/components/chat/markdown-message';
-import { elevation, isDesktopWidth, Radius, Type, type ThemeColors } from '@/constants/theme';
+import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { AI_CARDS_KEY, aiCards, mergeCards, parseSavedCards } from '@/data/ai-study';
 import { newAiChatId } from '@/data/ai-chat-history';
 import { getTutorChat, listLessonChats, saveTutorChat, type TutorChatSummary } from '@/data/tutor-chats';
@@ -239,10 +239,6 @@ export function AskAiPanel({ lesson, focus, autoAsk, embedded = false, docked = 
 // Place it in a full-screen container (position: absolute, bottom right).
 
 export function AskAiFab({ lesson, focus }: { lesson: AiLesson | null; focus?: string }) {
-  const styles = useThemedStyles(createStyles);
-  const colors = useTheme();
-  const { width } = useWindowDimensions();
-  const clearance = useTabBarClearance();
   const [open, setOpen] = useState(false);
   const docked = useSidePanelAvailable();
   const panelId = lesson ? `ask-ai:${lesson.id}` : '';
@@ -257,7 +253,6 @@ export function AskAiFab({ lesson, focus }: { lesson: AiLesson | null; focus?: s
   useEffect(() => { updateSidePanel(panelId, { subtitle }); }, [panelId, subtitle]);
 
   if (!lesson) return null;
-  const bottom = isDesktopWidth(width) ? 28 : clearance + 14;
   const toggle = () => {
     if (!docked) { setOpen(true); return; }
     if (panelOpen) closeSidePanel(panelId);
@@ -265,15 +260,7 @@ export function AskAiFab({ lesson, focus }: { lesson: AiLesson | null; focus?: s
   };
   return (
     <>
-      <Interactive
-        onPress={toggle}
-        accessibilityRole="button"
-        accessibilityLabel={panelOpen ? 'Close Ask AI' : 'Ask AI about what you are reading'}
-        style={({ hovered, pressed }) => [styles.fab, { bottom }, elevation(colors, 3), hovered && styles.fabHover, pressed && styles.fabPressed]}
-      >
-        <Icon name={panelOpen ? 'close' : 'sparkle'} size={18} color={colors.onPrimary} />
-        <Text style={styles.fabText}>{panelOpen ? 'Close AI' : 'Ask AI'}</Text>
-      </Interactive>
+      <AiFab label={panelOpen ? 'Close AI' : 'Ask AI'} name={panelOpen ? 'Close Ask AI' : 'Ask AI about what you are reading'} icon={panelOpen ? 'close' : 'sparkle'} onPress={toggle} />
       <Sheet visible={open && !docked} onClose={() => setOpen(false)} title="Ask AI" subtitle={subtitle} width={640}>
         <AskAiPanel lesson={lesson} focus={focus} embedded />
       </Sheet>
@@ -625,9 +612,5 @@ function createStyles(colors: ThemeColors) {
     feedback: { fontSize: 14, lineHeight: 21, fontWeight: '600' },
     feedbackRight: { color: colors.success },
     feedbackWrong: { color: colors.error },
-    fab: { position: 'absolute', right: 20, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 12, paddingHorizontal: 18, borderRadius: 999, backgroundColor: colors.primary, zIndex: 20 },
-    fabHover: { opacity: 0.92 },
-    fabPressed: { transform: [{ scale: 0.97 }] },
-    fabText: { fontSize: 15, fontWeight: '800', color: colors.onPrimary },
   });
 }

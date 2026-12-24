@@ -82,7 +82,7 @@ export default function GamesScreen() {
       <PageHeader
         eyebrow="Study games"
         title="Games"
-        subtitle="Study games for a quick break that still counts. Pick one, play a round, and come back to your lessons sharper."
+        subtitle="Study games for a quick break that still counts."
       />
 
       <View style={styles.facts}>
@@ -124,7 +124,7 @@ export default function GamesScreen() {
       <Card tone="muted" style={styles.note}>
         <Icon name="info" size={18} color={colors.textSecondary} />
         <Text style={styles.noteText}>
-          Each game saves its own progress in this browser. Once you have opened a game it also plays without a connection.
+          Progress is saved in this browser. Games you have opened also work offline.
         </Text>
       </Card>
     </Screen>

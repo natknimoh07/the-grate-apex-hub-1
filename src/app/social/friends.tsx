@@ -88,7 +88,7 @@ export default function FriendsScreen() {
           ))}
         </View>
       ) : social.status === 'ready' ? (
-        <EmptyState icon="social" title="No friends yet" message="Search for classmates above, or share your username so they can find you." />
+        <EmptyState icon="social" title="No friends yet" message="Search for classmates above, or share your username." />
       ) : null}
     </Screen>
   );
@@ -154,7 +154,7 @@ function UsernameCard({ username }: { username: string | null }) {
   return (
     <View style={styles.card}>
       <Text style={styles.cardLabel}>{username ? 'CHANGE YOUR USERNAME' : 'CHOOSE A USERNAME'}</Text>
-      <Text style={styles.rowDetail}>So classmates can find you. 3–20 lowercase letters, numbers or underscores.{username ? ` After a change you can’t change it again for ${USERNAME_CHANGE_DAYS} days.` : ''}</Text>
+      <Text style={styles.rowDetail}>3–20 lowercase letters, numbers or underscores.{username ? ` After a change you can’t change it again for ${USERNAME_CHANGE_DAYS} days.` : ''}</Text>
       <View style={styles.inputRow}>
         <TextInput
           value={value}
@@ -183,7 +183,7 @@ function ShareActivityCard({ share }: { share: boolean }) {
     <View style={[styles.card, styles.usernameRow]}>
       <View style={styles.rowInfo}>
         <Text style={styles.rowName}>Share my activity with friends</Text>
-        <Text style={styles.rowDetail}>Friends see when you complete a lesson, a topic or the Apex Challenge — never your answers or scores.</Text>
+        <Text style={styles.rowDetail}>Friends see what you complete, never your answers or scores.</Text>
         {error ? <Text style={styles.error}>{error}</Text> : null}
       </View>
       <Switch

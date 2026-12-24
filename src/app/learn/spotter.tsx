@@ -69,7 +69,7 @@ export default function SpotterBuilderScreen() {
 
   const topicBlock: BuilderBlock = {
     label: 'Topic',
-    hint: 'Pick one or more. The number is how many stations it has; topics with no pictures yet are not listed.',
+    hint: 'Pick one or more. The number shows its stations.',
     body: (
       <View style={styles.chips}>
         {chip('all', 'All topics', picked.length === 0, () => setPicked([]), 'checkbox')}
@@ -98,7 +98,7 @@ export default function SpotterBuilderScreen() {
     <ExamBuilder
       eyebrow="Practical practice"
       title="Spotter"
-      subtitle="Timed stations, like a practical exam: look at the picture or 3D model, name what is marked or tap the part asked for, and move on when the clock runs out. Each clock starts once its picture has loaded."
+      subtitle="Timed stations, like a practical exam. Name the part or tap it before the clock runs out."
       ready={ready}
       choices={[
         {

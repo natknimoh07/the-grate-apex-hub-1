@@ -85,7 +85,7 @@ const navigationOptions: { value: TabBarMode; label: string; description: string
   {
     value: 'autoHide',
     label: 'Auto-hide',
-    description: 'Phones: the tab bar slides away while you scroll down and returns when you scroll up. Laptops: the side navigation waits at the left edge.',
+    description: 'Hides while you scroll down. On laptops it waits at the left edge.',
   },
   {
     value: 'alwaysVisible',
@@ -104,7 +104,7 @@ const notificationOptions: { key: NotificationCategory; label: string; descripti
   { key: 'learningReminders', label: 'Learning reminders', description: 'Lessons and reviews you planned to complete.' },
   { key: 'dailyTenReminders', label: 'Daily 10 reminder', description: 'Morning: have you done your Daily 10? Skipped once it is done.' },
   { key: 'reviewReminders', label: 'Spaced review reminder', description: 'Midday: when topics are due for review. Skipped once you have reviewed.' },
-  { key: 'weakestReminders', label: 'Weakest 20 reminder', description: 'Afternoon: your most-missed questions. Skipped once you have practised them.' },
+  { key: 'weakestReminders', label: 'Weakest 20 reminder', description: 'Afternoons: the questions you miss most.' },
   { key: 'stampReminders', label: 'Stamp a friend reminder', description: 'Evening: stamp a friend to keep your stamp streak and earn XP.' },
   { key: 'goalReminders', label: 'Goal reminders', description: 'Progress toward your personal goals.' },
   { key: 'streakReminders', label: 'Streak reminders', description: 'A reminder in the evening when your learning streak is at risk.' },
@@ -357,11 +357,11 @@ export default function SettingsScreen() {
       <SettingsSection id="privacy">
         <PrivacySwitch label="Show my activity to friends" value={privacy.activityVisible} onChange={(value) => void setPrivacyPreference('activityVisible', value)} />
         <PrivacySwitch label="Show when I’m online and last seen" value={privacy.shareOnlineStatus} onChange={(value) => void setPrivacyPreference('shareOnlineStatus', value)} />
-        <Text style={styles.optionDescription}>People you message see “Online” or when you were last seen. When this is off you can’t see theirs either. It turns off automatically when you sign out.</Text>
+        <Text style={styles.optionDescription}>People you message see when you are online. When off, you can’t see theirs. It turns off when you sign out.</Text>
         <PrivacySwitch label="Read receipts" value={privacy.readReceipts} onChange={(value) => void setPrivacyPreference('readReceipts', value)} />
-        <Text style={styles.optionDescription}>Blue ticks show when a message has been read. When this is off, others don’t see when you’ve read their messages and you don’t see theirs.</Text>
+        <Text style={styles.optionDescription}>Blue ticks show a message was read. When off, neither side sees them.</Text>
         <PrivacySwitch label="Let students find me" value={privacy.discoverable} onChange={(value) => void setPrivacyPreference('discoverable', value)} />
-        <Text style={styles.optionDescription}>When this is off, you don’t show up when students who aren’t your friends search for people.</Text>
+        <Text style={styles.optionDescription}>When off, only friends can find you in search.</Text>
         <BlockedPeople />
         {/* Profile visibility, who may message you and who may send requests were saved but never
             applied (security audit, 2026-11-10), so they are shown as coming soon (data honesty). */}
@@ -375,7 +375,7 @@ export default function SettingsScreen() {
           <Icon name="sparkle" size={18} color={colors.primaryText} />
           <View style={styles.flex}>
             <Text style={styles.optionLabel}>Feature suggestions</Text>
-            <Text style={styles.optionDescription}>When you open the app, a small card shows a feature you are not using. Saved on this device.</Text>
+            <Text style={styles.optionDescription}>A small card about a feature you have not tried. Saved on this device.</Text>
           </View>
           <Switch
             value={!cardsOff}
@@ -385,12 +385,12 @@ export default function SettingsScreen() {
             accessibilityLabel="Feature suggestions"
           />
         </View>
-        <Text style={styles.optionDescription}>Choose which updates you want. When device notifications are enabled, new eligible updates can also appear outside the app.</Text>
+        <Text style={styles.optionDescription}>Choose which updates you want.</Text>
         <View style={styles.optionRow}>
           <Icon name="bell" size={18} color={colors.primaryText} />
           <View style={styles.flex}>
             <Text style={styles.optionLabel}>Push notification preference</Text>
-            <Text style={styles.optionDescription}>Allow browser notifications for new updates while GrAte Apex Hub is in the background.</Text>
+            <Text style={styles.optionDescription}>Get alerts when the app is in the background.</Text>
           </View>
           <Switch
             value={pushNotificationsEnabled}
@@ -463,7 +463,7 @@ export default function SettingsScreen() {
       {EXPERIENCES_ENABLED ? (
         <SettingsSection id="interface">
           <Text style={styles.optionLabel}>{isExperience(user?.profile?.experience) ? EXPERIENCE_INFO[user.profile.experience].name : 'Not chosen yet'}</Text>
-          <Text style={styles.optionDescription}>Changes how the app looks and is laid out. Your account, progress, friends, messages, achievements, XP and theme stay as they are.</Text>
+          <Text style={styles.optionDescription}>Changes only how the app looks. Your account and progress stay the same.</Text>
           <Button label="Change interface" variant="secondary" size="sm" onPress={() => router.push('/choose-experience?from=settings' as Href)} />
         </SettingsSection>
       ) : null}
@@ -473,7 +473,7 @@ export default function SettingsScreen() {
       </SettingsSection>
 
       <SettingsSection id="text-size">
-        <Text style={styles.optionDescription}>Font size changes text while preserving the page layout. Zoom changes the whole web app.</Text>
+        <Text style={styles.optionDescription}>Font size changes only text. Zoom changes the whole app.</Text>
         <Text style={styles.optionLabel}>Font size</Text>
         <View style={styles.zoomOptions}>
           {([{ value: 'small', label: 'Small' }, { value: 'default', label: 'Default' }, { value: 'large', label: 'Large' }, { value: 'extra_large', label: 'Extra Large' }] as const).map((option) => (
@@ -498,7 +498,7 @@ export default function SettingsScreen() {
             ))}
           </View>
         ) : null}
-        {Platform.OS !== 'web' ? <Text style={styles.optionDescription}>App zoom is currently available in the web experience. Native screens continue to respect your device accessibility settings.</Text> : null}
+        {Platform.OS !== 'web' ? <Text style={styles.optionDescription}>Zoom works on the web. Phone apps follow your device settings.</Text> : null}
       </SettingsSection>
 
       <SettingsSection id="navigation">
@@ -550,7 +550,7 @@ export default function SettingsScreen() {
         <View style={styles.optionRow}>
           <View style={styles.flex}>
             <Text style={styles.optionLabel}>Sound effects</Text>
-            <Text style={styles.optionDescription}>A short, quiet chime or low note when you check an answer. Taps are silent. Saved on this device.</Text>
+            <Text style={styles.optionDescription}>A quiet note when you check an answer. Saved on this device.</Text>
           </View>
           <Switch
             value={feedbackPrefs.sound}
@@ -563,7 +563,7 @@ export default function SettingsScreen() {
         <View style={styles.optionRow}>
           <View style={styles.flex}>
             <Text style={styles.optionLabel}>Vibration</Text>
-            <Text style={styles.optionDescription}>A small buzz when you tap and answer, on phones that allow it (most Android phones; iPhones do not let websites vibrate).</Text>
+            <Text style={styles.optionDescription}>A small buzz when you tap and answer. Not available on iPhones.</Text>
           </View>
           <Switch
             value={feedbackPrefs.vibration}
@@ -591,7 +591,7 @@ export default function SettingsScreen() {
           <Icon name="play" size={18} color={colors.primaryText} />
           <View style={styles.flex}>
             <Text style={styles.optionLabel}>Replay the introduction</Text>
-            <Text style={styles.optionDescription}>The interactive tour of how GrAte Apex Hub works. Nothing in it affects your progress.</Text>
+            <Text style={styles.optionDescription}>See how the app works. It does not change your progress.</Text>
           </View>
           <Icon name="chevronRight" size={18} color={colors.textTertiary} />
         </Interactive>
@@ -654,7 +654,7 @@ export default function SettingsScreen() {
       </SettingsSection>
 
       <SettingsSection id="install">
-        <Text style={styles.optionDescription}>Install GrAte Apex Hub from your browser and open it once while online. Lessons and your saved progress remain available on this device offline; new learning activity syncs to your account when you reconnect.</Text>
+        <Text style={styles.optionDescription}>Install it and open it once online. Lessons then work offline and sync when you reconnect.</Text>
         <View style={styles.optionRow}>
           <View style={styles.flex}>
             <Text style={styles.optionLabel}>iPhone and iPad</Text>
@@ -691,7 +691,7 @@ export default function SettingsScreen() {
       </SettingsSection>
 
       <SettingsSection id="share">
-        <Text style={styles.optionDescription}>Invite a classmate to study with you. After a successful share, earn one 1.5× XP power-up per day for your next lesson or quiz.</Text>
+        <Text style={styles.optionDescription}>Share with a classmate to earn a 1.5× XP boost, once a day.</Text>
         <Button label={sharingApp ? 'Sharing…' : 'Share GrAte Apex Hub'} variant="secondary" icon={<Icon name="share" size={17} color={colors.text} />} onPress={() => void shareApp()} disabled={sharingApp} />
         {shareNotice ? <Text style={styles.optionDescription} accessibilityLiveRegion="polite">{shareNotice}</Text> : null}
       </SettingsSection>

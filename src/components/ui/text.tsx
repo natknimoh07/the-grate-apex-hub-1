@@ -41,6 +41,9 @@ function scaledSize(flat: Flat, scale: number) {
 // The family of the Text this one sits inside: a nested span (a bold word in a
 // serif paragraph) keeps its paragraph's face unless it sets its own.
 const ParentFamily = createContext<string | undefined>(undefined);
+// Inside another Text: a bold word or a linked word keeps the size of its line. (It used to
+// fall back to 14px, so lesson headings and marked words were drawn too small: 2026-12-23.)
+const InsideText = createContext(false);
 
 /** Originate's adjustments for one piece of text. */
 function originateStyle(flat: Flat, parentFamily: string | undefined) {
@@ -77,6 +80,7 @@ export const Text = forwardRef<RNText, TextProps>(function Text({ style, childre
   const originate = useExperience() === 'originate';
   const fontSizePreference = useFontSizePreference();
   const parentFamily = useContext(ParentFamily);
+  const nested = useContext(InsideText);
   const font = useExperienceFont(style, false);
   const fontScale = FONT_SCALE[fontSizePreference] ?? 1;
   const scaledStyle = fontScale === 1 ? style : [style, scaledSize((StyleSheet.flatten(style) ?? {}) as Flat, fontScale)];
@@ -84,11 +88,14 @@ export const Text = forwardRef<RNText, TextProps>(function Text({ style, childre
     const flat = (StyleSheet.flatten(style) ?? {}) as Flat;
     const label = isLabelStyle(flat);
     const own = originateStyle(flat, parentFamily);
+    const size = (StyleSheet.flatten(own) as Flat | undefined)?.fontSize ?? flat.fontSize ?? (nested ? undefined : 14);
     return (
       <ParentFamily.Provider value={own.fontFamily ?? parentFamily}>
-        <RNText ref={ref} {...rest} style={[scaledStyle, own, { fontSize: (StyleSheet.flatten(own)?.fontSize ?? flat.fontSize ?? 14) * fontScale }, fontScale !== 1 && typeof flat.lineHeight === 'number' ? { lineHeight: flat.lineHeight * fontScale } : null]}>
+        <InsideText.Provider value>
+        <RNText ref={ref} {...rest} style={[scaledStyle, own, size === undefined ? null : { fontSize: size * fontScale }, fontScale !== 1 && typeof flat.lineHeight === 'number' ? { lineHeight: flat.lineHeight * fontScale } : null]}>
           {label ? sentenceCaseChildren(children) : children}
         </RNText>
+        </InsideText.Provider>
       </ParentFamily.Provider>
     );
   }

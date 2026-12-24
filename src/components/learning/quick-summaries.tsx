@@ -50,7 +50,7 @@ export function LamlaView({ lamla, round }: { lamla: Lamla; round?: ReactNode })
       <Card tone="primary" style={styles.intro}>
         <Text style={styles.kicker}>LAMLA MODE</Text>
         {lamla.about ? <Text style={styles.pointText}>{lamla.about}</Text> : null}
-        <Text style={styles.introText}>Haven’t read this yet? That’s fine. Read a part, then tap “Now test me” and say the missing words.</Text>
+        <Text style={styles.introText}>Read a part, then tap “Now test me” and say the missing words.</Text>
       </Card>
 
       {lamla.sections.map((section) => (
@@ -134,25 +134,10 @@ export function LamlaLesson({ lesson, round = true }: { lesson: Lesson; round?: 
   return <LamlaView lamla={lamla} round={round ? <Hb2QuestionRound lessonIds={[lesson.id]} /> : null} />;
 }
 
-/** Compact entry point on the topic page; keeps the lesson list visible. */
-export function TopicSummaryLink({ topic }: { topic: Topic }) {
-  const styles = useThemedStyles(createStyles);
-  return (
-    <Card style={styles.topicCard} tone="primary">
-      <View style={styles.topicHeader}>
-        <View style={styles.flex}>
-          <Text style={styles.kicker}>SHORT ON TIME?</Text>
-          <Text style={styles.topicTitle}>LAMLA mode</Text>
-        </View>
-        <Pill label={`${topic.lessons.length} lessons`} />
-      </View>
-      <Text style={styles.topicDescription}>Last-minute revision of the whole topic: read each part, test yourself on it, then five past questions.</Text>
-      <Button label="Open LAMLA mode" trailing="chevronRight" onPress={() => router.push(routes.topicSummary(topic.id))} />
-    </Card>
-  );
-}
-
-/** A whole topic in LAMLA mode: a lesson opens when tapped, then five past questions from the topic. */
+/**
+ * A whole topic in LAMLA mode (/learn/topic-summary, kept for old links: LAMLA is offered inside each lesson,
+ * not on the topic page; owner, 2026-12-23): a lesson opens when tapped, then five past questions from the topic.
+ */
 export function TopicSummaryPage({ topic }: { topic: Topic }) {
   const styles = useThemedStyles(createStyles);
   const [openLesson, setOpenLesson] = useState<string | null>(null);
@@ -170,7 +155,7 @@ export function TopicSummaryPage({ topic }: { topic: Topic }) {
             <Text style={styles.heroTitle} accessibilityRole="header">{topic.title}</Text>
           </View>
         </View>
-        <Text style={styles.heroDescription}>Last-minute revision. Open a lesson, read each part, then test yourself on it. Finish with five past questions at the bottom.</Text>
+        <Text style={styles.heroDescription}>Last-minute revision: read a part, test yourself, then five past questions.</Text>
         <Pill label={`${topic.lessons.length} lessons`} />
       </Card>
 
@@ -223,8 +208,6 @@ function createStyles(colors: ThemeColors) {
     why: { fontSize: 13.5, lineHeight: 20, color: colors.textSecondary },
     confusion: { gap: 3, paddingVertical: 4 },
     wrong: { fontSize: 14, lineHeight: 20, color: colors.error, fontWeight: '600' },
-    topicCard: { gap: 12, marginBottom: 20 },
-    topicHeader: { flexDirection: 'row', alignItems: 'center', gap: 10 },
     flex: { flex: 1, minWidth: 0 },
     topicTitle: { ...Type.title2, color: colors.text, marginTop: 2 },
     topicDescription: { fontSize: 13, lineHeight: 19, color: colors.textSecondary },

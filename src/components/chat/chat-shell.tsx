@@ -83,7 +83,7 @@ export function ChatShell({ friendId, groupId, name }: { friendId?: string | nul
             <View style={styles.empty}>
               <View style={styles.emptyIcon}><Icon name="comment" size={36} color={colors.primaryText} /></View>
               <Text style={styles.emptyTitle}>Your messages</Text>
-              <Text style={styles.emptyText}>Send private messages, photos, documents and voice notes to your friends.</Text>
+              <Text style={styles.emptyText}>Private messages, photos, files and voice notes.</Text>
               <Button label="Find classmates" variant="secondary" onPress={() => router.push('/social/friends' as Href)} />
             </View>
           )}

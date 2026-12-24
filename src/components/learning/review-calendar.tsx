@@ -146,7 +146,7 @@ function DayAgenda({ day, max = 5, compact = false }: { day: CalendarDay; max?: 
           {lowMastery} of these {lowMastery === 1 ? 'is' : 'are'} below 60% mastery — reviewing on time is what moves them up.
         </Text>
       ) : (
-        <Text style={styles.effect}>Reviewing on schedule keeps these from slipping and lengthens the next interval.</Text>
+        <Text style={styles.effect}>Review on time and the next gap grows.</Text>
       )}
       {day.isToday ? (
         <Button label="Start review" trailing="→" onPress={() => router.push(routes.review({ focus: 'due' }))} style={styles.cta} />

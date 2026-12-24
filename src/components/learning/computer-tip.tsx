@@ -19,9 +19,9 @@ export function ComputerTip({ id }: { id: ComputerTipId }) {
     <View style={styles.tip}>
       <Icon name="info" size={18} color={colors.primaryText} style={styles.icon} />
       <View style={styles.flex}>
-        <Text style={styles.title}>Works here, easier on a computer</Text>
+        <Text style={styles.title}>Easier on a computer</Text>
         <Text style={styles.text}>{BETTER_ON_COMPUTER[id].body}</Text>
-        <Text style={styles.text}>{`Open ${LIVE_SITE_LABEL} and sign in with the same account.`}</Text>
+        <Text style={styles.text}>{`Open ${LIVE_SITE_LABEL} there.`}</Text>
         <Interactive onPress={() => closeComputerTip(id)} accessibilityRole="button" style={styles.close}>
           <Text style={styles.closeText}>Got it</Text>
         </Interactive>
@@ -35,7 +35,7 @@ export function BetterOnComputerCard() {
   const styles = useThemedStyles(createStyles);
   return (
     <Card style={styles.card}>
-      <Text style={styles.text}>{`Everything works on your phone. These are easier on a laptop or desktop: open ${LIVE_SITE_LABEL} in its browser and sign in with the same account, and your progress is there too.`}</Text>
+      <Text style={styles.text}>{`Everything works on your phone. These are easier on a computer: sign in at ${LIVE_SITE_LABEL} with the same account.`}</Text>
       {Object.values(BETTER_ON_COMPUTER).map((item) => (
         <View key={item.title}>
           <Text style={styles.title}>{item.title}</Text>

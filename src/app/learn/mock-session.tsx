@@ -174,7 +174,7 @@ export default function MockSessionScreen() {
         <Card style={styles.card}>
           <Text style={styles.title}>{mock.title}</Text>
           <Text style={styles.muted}>{mock.course} · {mock.questions.length} questions · {Math.floor(mock.seconds / 60)} minutes</Text>
-          <Text style={styles.muted}>Answers save as you go. You will see the correct answers after you submit or the timer runs out.</Text>
+          <Text style={styles.muted}>Answers save as you go. Correct answers show after you submit or time runs out.</Text>
           {mock.preview ? <Text style={styles.muted}>This is a one-time test mock to check the exam flow.</Text> : null}
           {error ? <Text style={styles.error}>{error}</Text> : null}
           <Button label={state === 'open' ? 'Start my one attempt' : state === 'upcoming' ? 'This mock is not open yet' : 'This mock is closed'} disabled={state !== 'open' || starting} loading={starting} onPress={() => void start()} />

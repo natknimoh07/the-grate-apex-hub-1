@@ -332,7 +332,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
       {attempt.kind === 'mastery-check' ? (
         <InlineNotice
           tone={attempt.percentage >= XP_RULES.masteryCheckPercent ? 'success' : 'warning'}
-          title={attempt.percentage >= XP_RULES.masteryCheckPercent ? 'MASTERY DEMONSTRATED' : 'NOT YET'}
+          title={attempt.percentage >= XP_RULES.masteryCheckPercent ? 'Mastery shown' : 'Not yet'}
           message={
             attempt.percentage >= XP_RULES.masteryCheckPercent
               ? 'You scored 80% or more, so this lesson is now marked complete and its concepts are scheduled for review.'
@@ -382,7 +382,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
           ) : null}
         </>
       ) : rows.length > 0 ? (
-        <InlineNotice tone="success" title="NOTHING MISSED" message="Every question was answered correctly." />
+        <InlineNotice tone="success" title="Nothing missed" message="Every question was answered correctly." />
       ) : null}
     </View>
   );
@@ -422,11 +422,11 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
           </Text>
           {sureness.confidentMistakes.length > 0 ? (
             <Text style={styles.queueNote}>
-              Sure but wrong means something was learned wrongly. Read those explanations first: they come back for review sooner.
+              Read these explanations first. They come back sooner.
             </Text>
           ) : null}
           {sureness.luckyGuesses.length > 0 ? (
-            <Text style={styles.queueNote}>Lucky guesses are not counted as known yet: they come back sooner than answers you were sure of.</Text>
+            <Text style={styles.queueNote}>Lucky guesses come back sooner too.</Text>
           ) : null}
           {calibrated !== null ? <Text style={styles.queueNote}>Your confidence matched your answers {calibrated}% of the time.</Text> : null}
           {sureness.confidentMistakes.length + sureness.luckyGuesses.length > 0 && attempt.kind !== 'apex' ? (

@@ -111,7 +111,7 @@ function LegacyPracticeAttempt() {
         const kept = wanted ? pool.filter((item) => wanted.has(idOf(item))) : [];
         rotation.current = { key: rotateKey, poolIds: pool.map(idOf), marked: new Set() };
         if (kept.length) {
-          setRotationText('Carrying on with the questions you were given. The app remembers every question you answer.');
+          setRotationText('Carrying on where you stopped.');
           return kept;
         }
         const missed = missedBaseIds(getQuestionHistory());
@@ -508,7 +508,7 @@ function LegacyPracticeAttempt() {
           <Text style={styles.resultTitle}>{reviewing ? `${title} · mistakes` : title}</Text>
           <Pill label={`${percent}%`} tone={percent >= 75 ? 'success' : percent >= 50 ? 'gold' : 'neutral'} />
           <Text style={styles.resultText}>{result.xp > 0 ? `+${result.xp} XP` : reviewing ? 'Mistakes round — no extra XP.' : 'XP for this practice was already earned today.'}</Text>
-          {practice.kind === 'prepost' && practice.phase === 'pre' ? <Text style={styles.resultText}>Now study the course, then take the post-test to see how much you’ve improved.</Text> : null}
+          {practice.kind === 'prepost' && practice.phase === 'pre' ? <Text style={styles.resultText}>Study the course, then take the post-test to see how you improved.</Text> : null}
           {practice.kind === 'prepost' && practice.phase === 'post' && result.pre != null ? <Text style={styles.resultText}>Pre-test {result.pre}% → post-test {percent}% ({percent - result.pre >= 0 ? '+' : ''}{percent - result.pre} points)</Text> : null}
           <View style={styles.resultActions}>
             {practice.kind !== 'prepost' && result.missed.length > 0 ? (
@@ -564,7 +564,7 @@ function LegacyPracticeAttempt() {
 /** "110 questions": a matching round asks four at once, so it counts as four (as on the lesson's Practice button). */
 function questionCountLabel(questions: readonly Question[]) {
   const asked = questions.reduce((sum, question) => sum + (question.type === 'match' ? question.pairs.length : 1), 0);
-  return asked === questions.length ? `${asked} questions` : `${asked} questions on ${questions.length} screens (a matching round asks several at once)`;
+  return asked === questions.length ? `${asked} questions` : `${asked} questions on ${questions.length} screens`;
 }
 
 function createStyles(colors: ThemeColors) {

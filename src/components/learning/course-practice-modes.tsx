@@ -54,7 +54,7 @@ export function CoursePracticeModes({ course, lessons, sets }: { course: LegacyC
 
   const tiles: Tile[] = [
     { id: 'predicted', icon: 'achievement', title: 'Predicted Tests', detail: predicted.length ? `${predicted.length} predicted papers, plus ${MOCK_TESTS} mock exams of ${MOCK_SIZE} questions. Answers are shown at the end, like the real paper.` : `Sit one of ${MOCK_TESTS} full mock exams of ${MOCK_SIZE} questions. Answers are shown at the end, like the real paper.`, onPress: () => setSheet('predicted') },
-    { id: 'custom', icon: 'grid', title: 'Custom Quiz Builder', detail: 'Pick your lessons, number of questions, timing and when you see the answers.', onPress: () => setSheet('custom') },
+    { id: 'custom', icon: 'grid', title: 'Custom Quiz Builder', detail: 'Pick the lessons, length and timing.', onPress: () => setSheet('custom') },
     { id: 'drill', icon: 'timer', title: 'Timed Drill', detail: detailFor('drill', `Rapid fire with a countdown on every question (${DRILL.questions} questions, ${DRILL.seconds} seconds each). Beat the clock.`), onPress: () => open('drill', () => routes.legacyPractice({ course: course.id, drill: true })) },
     { id: 'past', icon: 'book', title: 'Past questions', detail: `${past.length} paper${past.length === 1 ? '' : 's'}, ${pastQuestions.toLocaleString()} questions from real past papers. Choose by paper or by topic, and how many.`, onPress: () => router.push(`/learn/past-questions?course=${encodeURIComponent(course.id)}&view=topic` as never), hidden: past.length === 0 },
     {

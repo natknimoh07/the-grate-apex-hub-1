@@ -639,7 +639,7 @@ export function QuestionSession({
               {unanswered} question{unanswered === 1 ? ' is' : 's are'} unanswered.
             </Text>
             <Text style={styles.finishText}>
-              You can go back and answer them, or finish now. Unanswered questions are not counted as correct.
+              Go back, or finish now. Unanswered questions do not count as correct.
             </Text>
             <View style={styles.actionsWrap}>
               <Button label="Continue answering" variant="secondary" onPress={resumeAnswering} />

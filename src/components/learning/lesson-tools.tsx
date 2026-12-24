@@ -13,6 +13,8 @@ import { ProgressBar } from '@/components/ui/progress-bar';
 import { CheerBanner } from '@/components/learning/cheer-banner';
 import { uriOf } from '@/components/learning/illustration';
 import { Text, TextInput } from '@/components/ui/text';
+import { webStyle } from '@/components/ui/web';
+import { cssTransition } from '@/constants/motion';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import type { AiLessonText } from '@/data/ai-context';
 import { cardCounts, type CardImage, type CardState, type Flashcard, nextLabel, rateCard, studyQueue } from '@/data/flashcards';
@@ -27,7 +29,8 @@ import { saveSynced, syncedValue } from '@/data/account-sync';
 export type ToolTab = 'read' | 'cards' | 'glossary' | 'mnemonics' | 'facts' | 'steps' | 'practice' | 'ask' | 'aicards' | 'questions' | 'tutor' | 'learn' | 'lamla';
 export type ToolTabInfo = { id: ToolTab; label: string; icon: IconName };
 
-export function LessonToolTabs({ tabs, active, onChange }: { tabs: readonly ToolTabInfo[]; active: ToolTab; onChange: (tab: ToolTab) => void }) {
+/** The ways to study a lesson, in one row that scrolls sideways on a phone (both lesson pages). */
+export function LessonToolTabs<T extends string>({ tabs, active, onChange }: { tabs: readonly { id: T; label: string; icon: IconName; disabled?: boolean }[]; active: T; onChange: (tab: T) => void }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   return (
@@ -35,7 +38,7 @@ export function LessonToolTabs({ tabs, active, onChange }: { tabs: readonly Tool
       {tabs.map((tab) => {
         const on = tab.id === active;
         return (
-          <Interactive key={tab.id} onPress={() => onChange(tab.id)} accessibilityRole="tab" accessibilityState={{ selected: on }} style={({ hovered }) => [styles.tab, on && styles.tabOn, hovered && !on && styles.tabHover]}>
+          <Interactive key={tab.id} onPress={() => onChange(tab.id)} disabled={tab.disabled} accessibilityRole="tab" accessibilityState={{ selected: on }} style={({ hovered, pressed }) => [styles.tab, on && styles.tabOn, hovered && !on && styles.tabHover, pressed && styles.tabPressed]}>
             <Icon name={tab.icon} size={15} color={on ? colors.onPrimary : colors.textSecondary} />
             <Text style={[styles.tabText, on && styles.tabTextOn]} numberOfLines={1}>{tab.label}</Text>
           </Interactive>
@@ -142,7 +145,7 @@ type Session = { mode: Mode; queue: Flashcard[]; index: number; flipped: boolean
 export type FlashcardLabels = { title: string; intro: string; front: string; back: string; hint: string };
 const TERM_LABELS: FlashcardLabels = {
   title: 'Flashcards',
-  intro: 'See the card, say the answer out loud, flip, then tap whether you got it right. Cards you miss come back sooner; cards you know wait longer.',
+  intro: 'Say the answer, flip, then mark it. Missed cards come back sooner.',
   front: 'QUESTION',
   back: 'ANSWER',
   hint: 'Say the answer out loud, then tap to flip.',
@@ -309,8 +312,8 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
   const pictures = cards.filter((card) => card.image).length;
   const options: { mode: Mode; title: string; detail: string; icon: IconName; disabled?: boolean }[] = [
     { mode: 'study', title: `Study now (${studyNow.length})`, detail: `${counts.fresh} new · ${counts.learning} learning · ${counts.due} to review`, icon: 'reinforce', disabled: studyNow.length === 0 },
-    { mode: 'quick', title: 'Quick recall check', detail: '5 random cards, a minute or less. Doesn’t change your schedule.', icon: 'timer' },
-    { mode: 'all', title: `All cards (${cards.length})`, detail: `Go through every card in this set${pictures ? `, ${pictures} with pictures` : ''}. Doesn’t change your schedule.`, icon: 'grid' },
+    { mode: 'quick', title: 'Quick recall check', detail: '5 random cards. Doesn’t change your schedule.', icon: 'timer' },
+    { mode: 'all', title: `All cards (${cards.length})`, detail: `Every card${pictures ? `, ${pictures} with pictures` : ''}. Doesn’t change your schedule.`, icon: 'grid' },
     { mode: 'missed', title: `Missed (${missed.length})`, detail: 'Cards you marked wrong last time.', icon: 'close', disabled: missed.length === 0 },
   ];
   return (
@@ -338,9 +341,10 @@ function createStyles(colors: ThemeColors) {
     flex: { flex: 1, minWidth: 0 },
     tabsWrap: { flexGrow: 0, marginBottom: 16 },
     tabs: { gap: 8, paddingVertical: 2 },
-    tab: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 9, paddingHorizontal: 14, borderRadius: 999, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    tab: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingHorizontal: 14, ...webStyle(cssTransition('transform, background-color, border-color')), borderRadius: 999, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     tabOn: { backgroundColor: colors.primary, borderColor: colors.primary },
     tabHover: { borderColor: colors.primaryBorder },
+    tabPressed: { transform: [{ scale: 0.96 }] },
     tabText: { fontSize: 13.5, fontWeight: '700', color: colors.text, maxWidth: 240 },
     tabTextOn: { color: colors.onPrimary },
     panel: { gap: 12 },

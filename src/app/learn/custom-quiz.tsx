@@ -128,7 +128,7 @@ export default function CustomQuizBuilderScreen() {
       <PageHeader
         eyebrow="Study"
         title="Custom quiz"
-        subtitle="Choose a class, then a semester, a course and its topics. Quizzes come from the lecture questions and real past questions."
+        subtitle="Build a quiz from lecture questions and real past questions."
       />
       {levels.length > 1 ? (
         <View style={styles.levelSwitch}>
@@ -151,7 +151,7 @@ export default function CustomQuizBuilderScreen() {
       <View style={styles.sectionHeader}>
         <View style={styles.sectionCopy}>
           <Text style={styles.sectionTitle}>Choose lessons</Text>
-          <Text style={styles.sectionDetail}>Select a whole topic, pick individual lessons, or take a topic’s past questions on their own.</Text>
+          <Text style={styles.sectionDetail}>Pick whole topics, single lessons, or only past questions.</Text>
         </View>
         <Pill label={`${availableQuestionIds.length} questions`} tone={availableQuestionIds.length ? 'primary' : 'neutral'} />
       </View>
@@ -258,7 +258,7 @@ export default function CustomQuizBuilderScreen() {
             value={feedback}
             onChange={setFeedback}
           />
-          <Text style={styles.settingHint}>See explanations after each answer, or finish all questions first.</Text>
+          <Text style={styles.settingHint}>After each answer, or all at the end.</Text>
         </View>
         <View style={styles.setting}>
           <Text style={styles.settingLabel}>Timed drill</Text>

@@ -514,6 +514,17 @@ export function elevation(colors: ThemeColors, level: 0 | 1 | 2 | 3): ViewStyle 
   }
 }
 
+// ── Glass ────────────────────────────────────────────────────────────
+// The blur behind floating layers (components/ui/glass.tsx). How solid each one
+// is comes from data/glass-rules.ts, so its text always reads.
+export const Glass = { blur: 16, saturate: 170 } as const;
+
+// Round controls that float in a top corner (Back, the lesson timer).
+export const FLOATING_CONTROL = 44;
+
+// The floating AI button (components/learning/ai-fab.tsx).
+export const FAB = { size: 48, gap: 14, edge: 16, desktopBottom: 28 } as const;
+
 // GRATEAPEX layout helpers.
 //
 // Screens are written once, mobile-first, and widen on larger viewports

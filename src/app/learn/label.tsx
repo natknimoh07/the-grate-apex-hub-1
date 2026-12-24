@@ -39,7 +39,7 @@ export default function LabelDiagramScreen() {
   return (
     <Screen width="learning">
       <BackLink fallback={'/learn' as never} />
-      <PageHeader eyebrow="Study" title="Label a diagram" subtitle="The labels are covered. Pick a name, then tap the pin it belongs to. Diagrams come from the lessons you have studied." />
+      <PageHeader eyebrow="Study" title="Label a diagram" subtitle="Pick a name, then tap its pin. From lessons you have studied." />
       <ComputerTip id="diagrams" />
       {figure ? (
         <Card style={styles.card}>

@@ -47,7 +47,7 @@ export default function StarredScreen() {
   return (
     <Screen width="learning">
       <BackLink fallback={'/learn' as never} />
-      <PageHeader eyebrow="Learn" title="Starred questions" subtitle="Questions you starred while practising. Practise them again whenever you like." />
+      <PageHeader eyebrow="Learn" title="Starred questions" subtitle="Questions you starred while practising." />
 
       {questions.length === 0 ? (
         <Card style={styles.empty}>

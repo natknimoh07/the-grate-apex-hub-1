@@ -7,11 +7,11 @@ import { useSyncExternalStore } from 'react';
 // differently on a wide screen (the study games are made for phones, so they are not here).
 
 export const BETTER_ON_COMPUTER = {
-  simulations: { title: 'Physiology simulations', body: 'The picture is larger and stays beside the questions, its labels are easier to read, and the organs open in 3D.' },
-  atlas: { title: '3D anatomy atlas', body: 'There is more room for the body, and a mouse makes it easier to turn, zoom and pick small structures.' },
-  diagrams: { title: 'Lecture diagrams', body: 'Diagrams are larger, so close pins and small labels are easier to tell apart.' },
-  drills: { title: 'Anatomy drills and Spotter', body: 'The 3D models and diagrams are larger, so small nerves, vessels and joints are easier to see and pick. A picture with small parts says so.' },
-  lessons: { title: 'Reading lessons', body: 'Ask AI opens beside the text, pictures sit next to what they explain, and wide tables fit without scrolling sideways.' },
+  simulations: { title: 'Physiology simulations', body: 'Bigger pictures beside the questions, and organs in 3D.' },
+  atlas: { title: '3D anatomy atlas', body: 'More room, and a mouse makes it easier to turn and pick small parts.' },
+  diagrams: { title: 'Lecture diagrams', body: 'Larger diagrams, so close pins are easier to tell apart.' },
+  drills: { title: 'Anatomy drills and Spotter', body: 'Larger models, so small nerves and vessels are easier to pick.' },
+  lessons: { title: 'Reading lessons', body: 'Ask AI and pictures sit beside the text, and wide tables fit.' },
 } as const;
 
 export type ComputerTipId = keyof typeof BETTER_ON_COMPUTER;

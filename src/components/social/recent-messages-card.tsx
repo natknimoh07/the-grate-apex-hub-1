@@ -121,7 +121,7 @@ export function RecentMessagesCard() {
       {chats && friends.length === 0 ? (
         <View style={styles.empty}>
           <Text style={styles.emptyTitle}>{social.status === 'loading' ? 'Loading your friends…' : 'Make friends to start messaging'}</Text>
-          <Text style={styles.note}>Follow classmates; when they follow you back you can message each other, share notes and battle.</Text>
+          <Text style={styles.note}>When a classmate follows you back, you can message each other.</Text>
           {social.people.some((person) => person.relationship === 'incoming') ? (
             <View style={styles.actions}>
               <Button label="Follow back requests" variant="secondary" onPress={() => router.push('/social/friends' as Href)} />

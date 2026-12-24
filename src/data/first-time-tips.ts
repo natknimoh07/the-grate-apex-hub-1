@@ -11,14 +11,14 @@ const KEY = 'grateapex_first_time_tips';
 export type TipId = 'feed' | 'read' | 'quiz' | 'review' | 'planner' | 'apex' | 'explore' | 'connect';
 
 export const TIPS: Record<TipId, { title: string; body: string }> = {
-  feed: { title: 'Your Feed', body: 'Your social space: watch and share Stories, post photos, videos and study moments, and like, comment on, reply to and reshare friends’ posts.' },
-  read: { title: 'The reading version', body: 'Every lesson also has a reading version: the full explanation, the slide sources, high-yield points and common confusions. Use it to revise.' },
-  quiz: { title: 'Lesson quizzes', body: 'Choose feedback after each answer or at the end, like an exam. Results show your strengths, what to revise, and let you practise the ones you missed.' },
-  review: { title: 'Review', body: 'Each concept you studied comes back just before you would forget it. Your review calendar in Study shows what is due and when.' },
-  planner: { title: 'Your planner', body: 'Build your weekly timetable here, and set lesson, XP or streak goals in Your progress. Your next step is always waiting in Study.' },
-  apex: { title: 'The Apex Challenge', body: 'A timed run across a whole course: fast, serious and separate from lesson quizzes. Your best score is your benchmark. Battle a friend in Connect.' },
-  explore: { title: 'Explore', body: 'How each part of GrAte Apex Hub works, announcements, what is coming next, the study games and the team behind the app.' },
-  connect: { title: 'Connect', body: 'Follow classmates and message friends or groups with photos, documents and voice notes (swipe a message to reply). Keep friend streaks going and join study groups.' },
+  feed: { title: 'Your Feed', body: 'Your social space: Stories, posts and photos from friends.' },
+  read: { title: 'The reading version', body: 'Every lesson can also be read in full, with its slide sources.' },
+  quiz: { title: 'Lesson quizzes', body: 'See answers as you go, or at the end like an exam.' },
+  review: { title: 'Review', body: 'What you studied comes back just before you would forget it.' },
+  planner: { title: 'Your planner', body: 'Build your weekly timetable here. Set goals in Your progress.' },
+  apex: { title: 'The Apex Challenge', body: 'A timed run across a whole course. Try to beat your best score.' },
+  explore: { title: 'Explore', body: 'How the app works, what is new, study games and the team.' },
+  connect: { title: 'Connect', body: 'Follow classmates, send messages and join study groups.' },
 };
 
 type State = { ready: boolean; on: boolean; seen: TipId[] };

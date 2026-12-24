@@ -30,10 +30,10 @@ export function OfflineStudyCard() {
   useEffect(() => { queueMicrotask(() => { void refresh(); }); }, [refresh]);
 
   if (!offlineSupported()) {
-    return <Text style={styles.description}>Saving study material for offline use works in the web app. Open GrAte Apex Hub in your browser, or install it from the browser menu, to use it.</Text>;
+    return <Text style={styles.description}>Offline saving works in the web app. Open GrAte Apex Hub in your browser.</Text>;
   }
   if (!selection) {
-    return <Text style={styles.description}>Choose your class first (Learn → class selection). Offline study saves the lessons and question banks for your class.</Text>;
+    return <Text style={styles.description}>Choose your class first, then save its lessons and questions.</Text>;
   }
 
   async function save() {
@@ -62,7 +62,7 @@ export function OfflineStudyCard() {
   return (
     <>
       <Text style={styles.description}>
-        Save your class’s lessons, question banks and lecture diagrams on this device to revise without data. This downloads a few megabytes, so do it on Wi-Fi if you can. Anything you open is also kept automatically for next time.
+        Save your class’s lessons, questions and diagrams on this device. A few megabytes, so use Wi-Fi if you can.
       </Text>
       <View style={styles.status}>
         <Text style={styles.label}>

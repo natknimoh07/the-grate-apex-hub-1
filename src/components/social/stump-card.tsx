@@ -302,7 +302,7 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
   const order = question ? stumpOptionOrder(question) : [];
 
   return (
-    <Sheet visible={open} onClose={onClose} title="Stamp a friend" subtitle="Send this question to the feed, to friends or to groups. Stamping a friend in your chat keeps your friend streak.">
+    <Sheet visible={open} onClose={onClose} title="Stamp a friend" subtitle="Send this question to the feed, friends or groups.">
       {question ? (
         <View style={styles.composer}>
           <View style={styles.preview}>
@@ -381,7 +381,7 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
               {(groups ?? []).map((group) => (
                 <PickRow key={group.id} label={group.name} detail={`${group.memberUids.length} members`} on={pickedGroups.includes(group.id)} onPress={() => setPickedGroups((list) => toggle(list, group.id))} leading={<Avatar name={group.name} size={32} />} />
               ))}
-              {!friends.length ? <Text style={styles.muted}>Friends who follow you back appear here, so you can stamp them in your chat.</Text> : null}
+              {!friends.length ? <Text style={styles.muted}>Friends who follow you back appear here.</Text> : null}
               <TextInput
                 value={note}
                 onChangeText={setNote}

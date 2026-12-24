@@ -4,7 +4,8 @@ import { Text } from '@/components/ui/text';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSpring } from 'react-native-reanimated';
 
 import { Interactive } from '@/components/ui/interactive';
-import { SPRING } from '@/constants/motion';
+import { webStyle } from '@/components/ui/web';
+import { cssTransition, SPRING } from '@/constants/motion';
 import { ORadius } from '@/constants/originate';
 import { elevation, type ThemeColors } from '@/constants/theme';
 import { useExperience } from '@/hooks/use-experience';
@@ -27,7 +28,7 @@ export function SegmentedControl<T extends string>({
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const reduceMotion = useReducedMotion();
-  // Originate: radius 8 track, a bordered (not shadowed) thumb.
+  // Originate: a sunken track with a raised thumb, so the chosen part is the brightest in every theme.
   const originate = useExperience() === 'originate';
   const [width, setWidth] = useState(0);
   const index = Math.max(0, options.findIndex((option) => option.value === value));
@@ -47,7 +48,7 @@ export function SegmentedControl<T extends string>({
       accessibilityRole="tablist"
       accessibilityLabel={label}
     >
-      {segment > 0 ? <Animated.View style={[styles.thumb, originate ? styles.thumbOriginate : elevation(colors, 1), { width: segment }, thumb]} /> : null}
+      {segment > 0 ? <Animated.View style={[styles.thumb, elevation(colors, 1), originate && styles.thumbOriginate, { width: segment }, thumb]} /> : null}
       {options.map((option) => {
         const selected = option.value === value;
         return (
@@ -57,7 +58,7 @@ export function SegmentedControl<T extends string>({
             accessibilityRole="tab"
             accessibilityState={{ selected }}
             accessibilityLabel={option.count ? `${option.label}, ${option.count}` : option.label}
-            style={styles.segment}
+            style={[styles.segment, originate && styles.segmentOriginate]}
           >
             <Text style={[styles.label, selected && styles.labelSelected]} numberOfLines={1}>
               {option.label}
@@ -88,10 +89,11 @@ function createStyles(colors: ThemeColors) {
       borderRadius: 9,
       backgroundColor: colors.surfaceElevated,
     },
-    trackOriginate: { borderRadius: ORadius.control, borderColor: colors.border, backgroundColor: colors.surfaceMuted },
-    thumbOriginate: { borderRadius: ORadius.control - 2, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+    trackOriginate: { borderRadius: ORadius.control + 3, borderColor: colors.border, backgroundColor: colors.surfaceSunken },
+    thumbOriginate: { borderRadius: ORadius.control, backgroundColor: colors.surfaceElevated, borderWidth: 1, borderColor: colors.borderStrong },
+    segmentOriginate: { minHeight: 38 },
     segment: { flex: 1, minHeight: 34, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-    label: { fontSize: 13, fontWeight: '700', color: colors.textSecondary },
+    label: { fontSize: 13.5, fontWeight: '700', color: colors.textSecondary, ...webStyle(cssTransition('color')) },
     labelSelected: { color: colors.text },
     count: { color: colors.accentText, fontWeight: '800' },
   });
