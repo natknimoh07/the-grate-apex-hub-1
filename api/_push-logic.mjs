@@ -261,7 +261,8 @@ export function leagueNudge(rows, uid, tier) {
 // "Notifications should be sent throughout the day at various times but not too disturbing."
 // Every learner gets at most four reminders a day, in their own local time, each about one thing:
 //
-//   08:00  Daily 10          "Have you done your Daily 10?"
+//   08:30  Daily 10          "Have you done your Daily 10?" (08:30, not 08:00: Firebase's free daily reads
+//          come back at about 08:00 GMT; owner, 2026-12-24)
 //   13:00  Spaced review     "N topics are due. Have you done your spaced review?"
 //   17:00  Your weakest 20   "Have you practised your weakest 20?"
 //   20:00  Streak at risk, or "Have you stamped a friend today?" (a learner's own reminder hour, if
@@ -274,6 +275,18 @@ export function leagueNudge(rows, uid, tier) {
 // before sending them, and a late run still sends a slot that was missed (dueSlot).
 
 export const SLOT_HOURS = { morning: 8, midday: 13, afternoon: 17, evening: 20 };
+/** The morning slot opens this many minutes past its hour; the others open on the hour. */
+export const MORNING_FROM_MINUTE = 30;
+
+/**
+ * The learner's day and hour as the slots count them: until the morning slot opens (08:30) it is still
+ * "7 o'clock", so no run, however early in the hour, can send the morning reminder before its time.
+ */
+export function slotClock(time, tzOffsetMinutes = 0) {
+  const day = localDay(time, tzOffsetMinutes);
+  const minute = new Date(time - (Number(tzOffsetMinutes) || 0) * 60_000).getUTCMinutes();
+  return day.hour === SLOT_HOURS.morning && minute < MORNING_FROM_MINUTE ? { ...day, hour: day.hour - 1 } : day;
+}
 /** A review reminder is worth sending when at least this many topics are due. */
 export const SLOT_REVIEW_MIN_DUE = 3;
 /** Past this many days away, the daily reminders stop. */
@@ -343,7 +356,7 @@ export const slotKey = (day, tz, start) => `${day}|${tz}|${start}`;
 export function openSlotKeys(now, zones, extraHours = []) {
   const starts = [...new Set([...Object.values(SLOT_HOURS), ...extraHours.filter((h) => Number.isInteger(h) && h >= 0 && h <= 23)])];
   return [...new Set(zones)].flatMap((tz) => {
-    const { key, hour } = localDay(now, tz);
+    const { key, hour } = slotClock(now, tz);
     return starts.filter((start) => start <= hour && hour <= slotEnds(start)).map((start) => slotKey(key, tz, start));
   });
 }

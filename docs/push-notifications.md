@@ -9,7 +9,7 @@ honour each learner's switches in Settings → Notifications.
 | Follow, like, comment | `api/push.mjs` | right after the action | Friend requests / Social engagement |
 | **Battle challenge** ("@x challenged you") | `api/push.mjs`, `kind: 'battle'` | when the challenge is sent | Battles |
 | **Battle result** (won / lost / drawn / declined / "played your battle") | `api/push.mjs`, `kind: 'battle-result'` | when the other player finishes or declines | Battles |
-| **Daily 10** ("Have you done your Daily 10?") | `api/reminders.mjs?job=slots` (Vercel at each slot, GitHub Actions as catch-up) | 08:00 the learner's time, if not done today | Learning reminders |
+| **Daily 10** ("Have you done your Daily 10?") | `api/reminders.mjs?job=slots` (Vercel at each slot, GitHub Actions as catch-up) | 08:30 the learner's time, if not done today | Learning reminders |
 | **Spaced review** ("7 topics are due for review") | same | 13:00, if 3 or more topics are due and the review is not done today | Learning reminders |
 | **Your weakest 20** | same | 17:00, if not done today and there are weak questions | Learning reminders |
 | **Streak at risk** ("Your 5-day streak is at risk") or **Stamp a friend** | same | 20:00 (or the learner's own reminder hour): the streak first, otherwise the stamp, unless stamped today | Streak / Learning reminders |
