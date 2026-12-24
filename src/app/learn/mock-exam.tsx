@@ -37,7 +37,7 @@ export default function MockExamBuilderScreen() {
             setMinutes(String(defaultMockMinutes(Number(value))));
           },
         },
-        { label: 'Time for the whole paper', hint: 'About a minute a question is the usual exam pace.', value: minutes, options: MOCK_MINUTES.map((value) => ({ value: String(value), label: value < 60 ? `${value} min` : `${value / 60} h${value % 60 ? ` ${value % 60}` : ''}` })), onChange: setMinutes },
+        { label: 'Time for the whole paper', hint: 'About a minute a question is the usual exam pace.', value: minutes, options: MOCK_MINUTES.map((value) => ({ value: String(value), label: value < 60 ? `${value} min` : `${Math.floor(value / 60)} h${value % 60 ? ` ${value % 60}` : ''}` })), onChange: setMinutes },
       ]}
       available={available}
       summary={`${count} questions from ${available.toLocaleString()} past questions in ${SUBJECT_NAME[subject]}, ${minutes} minutes. A new mix every time.`}

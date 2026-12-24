@@ -16,9 +16,9 @@ import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { lessonToText } from '@/data/ai-study';
 import { ANATOMY_DRILLS_COVER } from '@/data/course-covers';
-import { drillQuestions, type TopicDrills, type WhyCard } from '@/data/anatomy-drills';
+import { type DrillKind, drillQuestions, EMBRYOLOGY, type TopicDrills, type WhyCard } from '@/data/anatomy-drills';
 import { findLesson } from '@/data/curriculum';
-import { DRILL_SIZES, drillLength, type MicroDrill } from '@/data/exam-practice-rules';
+import { DRILL_SIZES, drillLength, drillTitle, type MicroDrill } from '@/data/exam-practice-rules';
 import { MICRO_DRILLS, micrographQuestions, microSetsFor } from '@/data/micrographs';
 import { drillSize, setDrillSize, subscribeDrillSize } from '@/data/drill-size';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -26,46 +26,44 @@ import { routes } from '@/lib/routes';
 
 // The picture behind a reason (3D model or lecture diagram): only downloaded when a card is turned over.
 const WhyPicture = lazy(() => import('@/components/learning/drill-stage').then((module) => ({ default: module.WhyPicture })));
+const DrillPhoto = lazy(() => import('@/components/learning/drill-after').then((module) => ({ default: module.DrillPhoto })));
+
+/** What the flip cards are called: Embryology asks about time, the rest about place. */
+export const whyTitle = (topicId: string) => (topicId === EMBRYOLOGY ? 'Why does it happen?' : 'Why is it there?');
 
 /** The four ways in, for one topic (drills page and topic page). */
 export function DrillLaunchers({ drills, compact, hideWhy }: { drills: TopicDrills; compact?: boolean; hideWhy?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const size = useSyncExternalStore(subscribeDrillSize, drillSize, drillSize);
-  const items: { icon: IconName; title: string; detail: string; count: number; onPress: () => void }[] = [
-    {
-      icon: 'grid',
-      title: 'Stack the layers',
-      detail: 'Put structures in order — front to back, outside in, along a route.',
-      count: drills.layers.length,
-      onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'layers', size })),
-    },
-    {
-      icon: 'warning',
-      title: 'What gets hit?',
-      detail: 'An injury, a needle, a blockage: work out what it reaches or what follows.',
-      count: drills.cases.length,
-      onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'cases', size })),
-    },
-    {
-      icon: 'search',
-      title: 'Find it',
-      detail: 'A name is given: tap the part on a 3D model or a lecture diagram, as in a practical exam.',
-      count: drillQuestions(drills.topicId, 'find').length,
-      onPress: () => router.push(routes.exam({ kind: 'drill', topic: drills.topicId, drill: 'find', size })),
-    },
+  const topicId = drills.topicId;
+  const time = topicId === EMBRYOLOGY;
+  const quiz: { icon: IconName; drill: DrillKind; detail: string }[] = time
+    ? [
+        { icon: 'grid', drill: 'layers', detail: 'Put the steps of development in the order they happen.' },
+        { icon: 'clock', drill: 'when', detail: 'An event is given: pick when it happens, then see it on a timeline of the pregnancy.' },
+        { icon: 'warning', drill: 'cases', detail: 'One step fails: work out what the baby, or the pregnancy, is left with.' },
+      ]
+    : [
+        { icon: 'grid', drill: 'layers', detail: 'Put structures in order — front to back, outside in, along a route.' },
+        { icon: 'warning', drill: 'cases', detail: 'An injury, a needle, a blockage: work out what it reaches or what follows.' },
+        { icon: 'search', drill: 'find', detail: 'A name is given: tap the part on a 3D model or a lecture diagram, as in a practical exam.' },
+      ];
+  const items: { icon: IconName; title: string; detail: string; count: number; why?: boolean; onPress: () => void }[] = [
+    ...quiz.map(({ icon, drill, detail }) => ({ icon, title: drillTitle(topicId, drill), detail, count: drillQuestions(topicId, drill).length, onPress: () => router.push(routes.exam({ kind: 'drill', topic: topicId, drill, size })) })),
     {
       icon: 'info',
-      title: 'Why is it there?',
-      detail: 'The reason behind a position. Reasons stick far better than lists.',
+      title: whyTitle(topicId),
+      detail: time ? 'The reason behind a step. Reasons stick far better than lists.' : 'The reason behind a position. Reasons stick far better than lists.',
       count: drills.why.length,
-      onPress: () => router.push(routes.anatomyDrills(drills.topicId)),
+      why: true,
+      onPress: () => router.push(routes.anatomyDrills(topicId)),
     },
   ];
   return (
     <View style={[styles.launchers, compact && styles.launchersCompact]}>
       <DrillSizePicker />
-      {items.filter((item) => !(hideWhy && item.title === 'Why is it there?')).map((item) => (
-        <LaunchRow key={item.title} icon={item.icon} title={item.title} detail={item.detail} count={item.count} asks={item.title === 'Why is it there?' ? undefined : drillLength(size, item.count)} onPress={item.onPress} compact={compact} />
+      {items.filter((item) => !(hideWhy && item.why)).map((item) => (
+        <LaunchRow key={item.title} icon={item.icon} title={item.title} detail={item.detail} count={item.count} asks={item.why ? undefined : drillLength(size, item.count)} onPress={item.onPress} compact={compact} />
       ))}
     </View>
   );
@@ -168,7 +166,7 @@ export function WhyCards({ cards, topicId }: { cards: readonly WhyCard[]; topicI
     <Card style={styles.why}>
       <View style={styles.whyHead}>
         <Text style={styles.kicker}>
-          WHY IS IT THERE? · {index + 1} OF {cards.length}
+          {whyTitle(topicId).toUpperCase()} · {index + 1} OF {cards.length}
         </Text>
         {rated > 0 ? <Text style={styles.muted}>{known} of {rated} known</Text> : null}
       </View>
@@ -180,7 +178,7 @@ export function WhyCards({ cards, topicId }: { cards: readonly WhyCard[]; topicI
             <Text style={styles.answerText}>{card.answer}</Text>
           </View>
           <Suspense fallback={null}>
-            <WhyPicture key={card.id} topicId={topicId} id={card.id} />
+            {card.picture ? <DrillPhoto key={card.id} topicId={topicId} kind="why" id={card.id} /> : <WhyPicture key={card.id} topicId={topicId} id={card.id} />}
           </Suspense>
           <View style={styles.row}>
             <Button label="I knew it" size="sm" onPress={() => rate(true)} />
@@ -191,7 +189,7 @@ export function WhyCards({ cards, topicId }: { cards: readonly WhyCard[]; topicI
                 focus={card.question}
                 question={`${card.question} Explain the reason from the lecture in a few simple steps, then give me one way to remember it.`}
                 label="Ask AI more"
-                title="Why is it there?"
+                title={whyTitle(topicId)}
                 hint="Ask AI explains the reason using this lesson"
               />
             ) : null}

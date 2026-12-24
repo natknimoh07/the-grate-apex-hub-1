@@ -49,6 +49,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // The 3D model or labelled diagram of an Anatomy drill: only downloaded when a drill is opened.
 const DrillStage = lazy(() => import('@/components/learning/drill-stage'));
+const DrillAfter = lazy(() => import('@/components/learning/drill-after'));
 const MicrographStage = lazy(() => import('@/components/learning/micrograph-stage'));
 const MicrographNotes = lazy(() => import('@/components/learning/micrograph-stage').then((module) => ({ default: module.MicrographNotes })));
 
@@ -335,6 +336,11 @@ export function QuestionCard({
             </Text>
           ) : question.explanation ? (
             <Text style={styles.feedbackText}>{question.explanation}</Text>
+          ) : null}
+          {question.id.startsWith('drill:embryology:') ? (
+            <Suspense fallback={null}>
+              <DrillAfter key={`after:${question.id}`} question={question} value={value} />
+            </Suspense>
           ) : null}
           {micrograph ? (
             <Suspense fallback={null}>

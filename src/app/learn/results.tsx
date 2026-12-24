@@ -53,6 +53,7 @@ const MAX_TRUSTED_SECONDS = 24 * 60 * 60;
 // How many answer reviews are drawn at first, and how many each "Show more" adds.
 const REVIEW_PAGE = 8;
 const DrillStage = lazy(() => import('@/components/learning/drill-stage'));
+const DrillAfter = lazy(() => import('@/components/learning/drill-after'));
 const MicrographStage = lazy(() => import('@/components/learning/micrograph-stage'));
 
 const KIND_LABEL: Record<AttemptKind, string> = {
@@ -619,6 +620,11 @@ function QuestionReview({ row, index, onStump }: { row: Row; index: number; onSt
         {correctAnswerText(row.question)}
       </Text>
       {row.question.explanation ? <Text style={styles.reviewExplanation}>{row.question.explanation}</Text> : null}
+      {!row.correct && row.question.id.startsWith('drill:embryology:') ? (
+        <Suspense fallback={null}>
+          <DrillAfter question={row.question} value={row.answer} />
+        </Suspense>
+      ) : null}
       <AiExplain item={{ ...explainItem(row.question, row.answer), ...(row.correct ? { picked: null } : {}) }} getLesson={() => aiLessonForQuestion(row.question)} />
       {onStump ? <Button label="Stamp a friend" size="sm" variant="ghost" onPress={onStump} style={styles.stumpButton} accessibilityLabel="Send this question to the feed, friends or groups for them to answer" /> : null}
     </Card>

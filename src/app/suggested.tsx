@@ -123,7 +123,7 @@ function createStyles(colors: ThemeColors) {
     handle: { fontSize: 13, color: colors.textSecondary },
     bio: { fontSize: 13, lineHeight: 18, color: colors.textSecondary },
     error: { fontSize: 13, color: colors.error },
-    communityCard: { gap: 14, marginTop: 8, padding: 18 },
+    communityCard: { gap: 14, marginTop: 8, marginBottom: 14, padding: 18 },
     communityTitle: { ...Type.title3, color: colors.text },
     socialLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     socialLink: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 999, backgroundColor: colors.primarySubtle, borderWidth: 1, borderColor: colors.primaryBorder },

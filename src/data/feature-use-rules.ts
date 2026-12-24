@@ -48,7 +48,7 @@ export const FEATURES: readonly Feature[] = [
   { id: 'customQuiz', name: 'Custom quiz', blurb: 'Pick the lessons, the number of questions and a timer.', href: '/learn/custom-quiz' },
   { id: 'scheduledMock', name: 'Scheduled mock exams', blurb: 'One-attempt mocks that open at a set time, with your class.', href: '/learn/mocks' },
   { id: 'label', name: 'Label a diagram', blurb: 'A lecture diagram with its labels covered.', href: '/learn/label' },
-  { id: 'drills', name: 'Anatomy drills', blurb: 'Find each part in 3D, work out what an injury hits, and learn to read micrographs.', href: '/learn/anatomy-drills' },
+  { id: 'drills', name: 'Anatomy drills', blurb: 'Find each part in 3D, work out what an injury hits, learn to read micrographs, and put Embryology in order.', href: '/learn/anatomy-drills' },
   { id: 'tutor', name: 'Voice tutor', blurb: 'Talk a topic through out loud.', href: '/learn/tutor' },
   { id: 'planner', name: 'Timetable and plans', blurb: 'Your weekly calendar and a lesson path for your goals.', href: '/learn/planner' },
   { id: 'simulations', name: 'Simulations', blurb: 'See physiology move instead of reading about it.', href: '/learn/physiology' },

@@ -9,7 +9,7 @@ import { ClassAccessCard } from '@/components/learning/class-access-card';
 import { MemoryDistribution, MemoryStateBadge } from '@/components/learning/memory-ui';
 import { MemoryMap } from '@/components/learning/memory-map';
 import { DrillLaunchers, TopicMicrographs } from '@/components/learning/anatomy-drills';
-import { drillsFor } from '@/data/anatomy-drills';
+import { drillsFor, EMBRYOLOGY } from '@/data/anatomy-drills';
 import { microSetsFor } from '@/data/micrographs';
 import { Breadcrumbs, StatTile, BackLink } from '@/components/learning/nav-bits';
 import { NextActionHero } from '@/components/learning/next-action-card';
@@ -110,7 +110,7 @@ export function TopicScreen({ topicId }: { topicId: string | undefined }) {
 
       {drillsFor(topic.id) ? (
         <Card style={styles.progressCard}>
-          <Text style={styles.cardKicker}>LEARN WHERE THINGS ARE</Text>
+          <Text style={styles.cardKicker}>{topic.id === EMBRYOLOGY ? 'LEARN WHAT HAPPENS WHEN' : 'LEARN WHERE THINGS ARE'}</Text>
           <DrillLaunchers drills={drillsFor(topic.id)!} compact />
         </Card>
       ) : null}
