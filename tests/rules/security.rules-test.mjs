@@ -94,6 +94,10 @@ check('the author can not put someone else’s name on the post', await commit(a
 // Everyday actions on a public post still work (same batches as src/data/community.ts and stumps.ts).
 check('a stranger likes a public post (like + count)', await commit(yaw, [{ path: `posts/${pub}/likes/${yaw.uid}`, data: { username: yaw.username }, now: ['createdAt'] }, { path: `posts/${pub}`, data: { likeCount: 1 }, mask: ['likeCount'] }]), 'allowed');
 check('a stranger comments on a public post (comment + count)', await commit(yaw, [{ path: `posts/${pub}/replies/r0${run}`, data: { body: 'Great', authorUid: yaw.uid, authorName: yaw.username }, now: ['createdAt'] }, { path: `posts/${pub}`, data: { replyCount: 1 }, mask: ['replyCount'], now: ['lastActivityAt'] }]), 'allowed');
+check('the author can not raise their own likes', await commit(ama, [{ path: `posts/${pub}`, data: { likeCount: 500 }, mask: ['likeCount'] }]), 'denied');
+check('the author can not open a post to others later', await commit(ama, [{ path: `posts/${fp}`, data: { visibility: 'everyone' }, mask: ['visibility'] }]), 'denied');
+check('a post born with likes', await commit(ama, [{ path: `posts/px${run}`, data: { board: 'general', title: 'Hello all', body: 'Hello everyone', authorUid: ama.uid, authorName: ama.username, replyCount: 0, likeCount: 99, visibility: 'everyone' }, now: ['createdAt', 'lastActivityAt'] }]), 'denied');
+check('a poll post that brings its results', await commit(ama, [{ path: `posts/py${run}`, data: { board: 'general', title: 'Hello all', body: 'Hello everyone', authorUid: ama.uid, authorName: ama.username, replyCount: 0, likeCount: 0, visibility: 'everyone', poll: { q: 'a?', opts: ['a', 'b'], multi: false, anon: true, v: 1 } }, now: ['createdAt', 'lastActivityAt'] }]), 'denied');
 check('a stranger answers a stamp on a public post', await commit(yaw, [{ path: `posts/${pub}/stumpAnswers/${yaw.uid}`, data: { username: yaw.username, pick: 1, ok: true }, now: ['at'] }]), 'allowed');
 check('a friend reads a friends-only post’s shell', await read(kofi, `posts/${fp}`), 'allowed');
 check('the author deletes a friends-only post with its content',await commit(ama, [{ delete: `posts/${fp}/private/content` }, { delete: `posts/${fp}` }]), 'allowed');
@@ -116,14 +120,17 @@ check('bad can not leave ama a bell note', await commit(bad, [{ path: `users/${a
 
 // ── Bell notes must match what happened ──────────────────────────────────────
 const note = (to, id, data) => ({ path: `users/${to.uid}/notifications/${id}`, data: { from: data.from.uid, fromName: data.from.username, read: false, type: data.type, ...(data.text ? { text: data.text } : {}) } });
+check('follow note carrying a message', await commit(yaw, [note(ama, `follow_${yaw.uid}`, { from: yaw, type: 'follow', text: 'Claim your prize at evil.example' })]), 'denied');
 check('follow note after a real follow', await commit(yaw, [note(ama, `follow_${yaw.uid}`, { from: yaw, type: 'follow' })]), 'allowed');
 check('follow note with a made-up id', await commit(yaw, [note(ama, `random${run}`, { from: yaw, type: 'follow' })]), 'denied');
 check('follow note without following', await commit(kofi, [note(yaw, `follow_${kofi.uid}`, { from: kofi, type: 'follow' })]), 'denied');
 await seed(`posts/${pub}/likes/${yaw.uid}`, { username: yaw.username });
+check('like note with words that are not the post’s', await commit(yaw, [note(ama, `like_${pub}_${yaw.uid}`, { from: yaw, type: 'like', text: 'Claim your prize' })]), 'denied');
 check('like note for a real like', await commit(yaw, [note(ama, `like_${pub}_${yaw.uid}`, { from: yaw, type: 'like', text: 'Hello all' })]), 'allowed');
 check('like note without liking', await commit(kofi, [note(ama, `like_${pub}_${kofi.uid}`, { from: kofi, type: 'like', text: 'any words' })]), 'denied');
 check('like note sent to someone who is not the author', await commit(yaw, [note(kofi, `like_${pub}_${yaw.uid}`, { from: yaw, type: 'like' })]), 'denied');
 await seed(`posts/${pub}/replies/c1${run}`, { body: 'Nice post', authorUid: yaw.uid, authorName: yaw.username });
+check('comment note with other words', await commit(yaw, [note(ama, `comment_${pub}_c1${run}`, { from: yaw, type: 'comment', text: 'Claim your prize' })]), 'denied');
 check('comment note for a real comment', await commit(yaw, [note(ama, `comment_${pub}_c1${run}`, { from: yaw, type: 'comment', text: 'Nice post' })]), 'allowed');
 check('comment note for someone else’s comment', await commit(kofi, [note(ama, `comment_${pub}_c1${run}`, { from: kofi, type: 'comment', text: 'Nice post' })]), 'denied');
 await seed(`posts/${pub}/replies/c2${run}`, { body: 'Thanks', authorUid: kofi.uid, authorName: kofi.username, parentId: `c1${run}` });
@@ -143,10 +150,13 @@ check('a congratulation from someone who is not a friend', await commit(yaw, [no
 
 // ── Username entries: the hidden login must be the account's own ─────────────
 const legacy = { uid: `old${run}`, token: tokenFor(`old${run}`, `old_${run}@grateapex.app`) };
-check('an original-app account claims a name with its own login', await commit(legacy, [{ path: `usernames/n1${run}`, data: { uid: legacy.uid, login: `old_${run}` } }]), 'allowed');
+check('an original-app account claims a name with its own login', await commit(legacy, [{ path: `usernames/n1${run}`, data: { uid: legacy.uid, login: `old_${run}` } }, { path: `users/${legacy.uid}`, data: { username: `n1${run}` } }]), 'allowed');
 check('…or with someone else’s login', await commit(legacy, [{ path: `usernames/n2${run}`, data: { uid: legacy.uid, login: 'kofi_a' } }]), 'denied');
 check('a new account with a made-up login', await commit(yaw, [{ path: `usernames/n3${run}`, data: { uid: yaw.uid, login: 'kofi_a' } }]), 'denied');
-check('a new account without a login', await commit(yaw, [{ path: `usernames/n4${run}`, data: { uid: yaw.uid } }]), 'allowed');
+check('collecting a name without using it', await commit(yaw, [{ path: `usernames/n4${run}`, data: { uid: yaw.uid } }]), 'denied');
+check('claiming two names for one profile', await commit(yaw, ['n4', 'n5'].map((n) => ({ path: `usernames/${n}${run}`, data: { uid: yaw.uid } })).concat({ path: `users/${yaw.uid}`, data: { username: `n4${run}` }, mask: ['username'], now: ['usernameChangedAt'] })), 'denied');
+check('registering the name already on my profile', await commit(kofi, [{ path: `usernames/${kofi.username}`, data: { uid: kofi.uid } }]), 'allowed');
+check('changing my name (entry and profile together)', await commit(yaw, [{ path: `usernames/n4${run}`, data: { uid: yaw.uid } }, { path: `users/${yaw.uid}`, data: { username: `n4${run}` }, mask: ['username'], now: ['usernameChangedAt'] }]), 'allowed');
 
 console.log(failures ? `\n${failures} FAILED` : '\nAll passed.');
 process.exit(failures ? 1 : 0);

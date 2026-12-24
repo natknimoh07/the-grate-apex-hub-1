@@ -19,6 +19,9 @@ on:
     - cron: '7,37 * * * *'
   workflow_dispatch:
 
+# This run needs nothing from GitHub itself.
+permissions: {}
+
 jobs:
   send:
     runs-on: ubuntu-latest

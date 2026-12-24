@@ -128,7 +128,8 @@ export async function sendApexCoins(recipientId: string, amount: number): Promis
       const snap = await tx.get(userRef);
       const current = coinsOf(snap.data());
       if (current < amount) throw new Error('Insufficient coins.');
-      tx.update(userRef, { coins: current - amount });
+      // coinEntry names the gift this payment is for: the rules allow one gift per payment.
+      tx.update(userRef, { coins: current - amount, coinEntry: `sent_${giftRef.id}` });
       tx.set(giftRef, { from: user.uid, to: recipientId, amount, status: 'pending', createdAt: serverTimestamp() });
       return current - amount;
     });
@@ -245,7 +246,8 @@ export async function spendApexCoins(amount: number): Promise<CoinPayment> {
     const current = coinsOf(snap.data());
     if (current < amount) throw new Error(`You need ${amount} Apex Coins for this. You have ${current}.`);
     if (logged) tx.set(doc(db, 'users', user.uid, 'coinLog', `spend_${ref}`), { kind: 'spend', amount, ref, at: serverTimestamp() });
-    tx.update(userRef, { coins: current - amount });
+    // coinEntry names this payment, so the rules can tie one payment to one log entry.
+    tx.update(userRef, { coins: current - amount, ...(logged ? { coinEntry: `spend_${ref}` } : {}) });
     return { balance: current - amount, ref };
   });
   try {

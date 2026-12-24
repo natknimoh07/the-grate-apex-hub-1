@@ -92,3 +92,44 @@ describe('secrets stay out of files Expo reads', () => {
     assert.match(read('scripts/security/_store.mjs'), /--env-file=\.env\.server/);
   });
 });
+
+describe('security audit of 2026-12-24', () => {
+  it('shows the account\'s own name in the league, whatever the app says', async () => {
+    const { realUsername } = await import('../api/_real-username.mjs');
+    const project = (docs, reads = []) => ({ reads, db: { doc: (path) => ({ get: async () => { reads.push(path); if (docs === 'down') throw new Error('429'); return { exists: path in docs, data: () => docs[path] }; } }) } });
+    const feed = project({ 'feedUsers/u1': { username: 'ama' } });
+    const main = project({ 'users/u1': { username: 'ama' }, 'users/u2': { username: 'kofi_new' } });
+    const memory = new Map();
+    assert.equal(await realUsername({ mainAdmin: main, feedAdmin: feed, uid: 'u1', claimed: 'ama', memory }), 'ama');
+    assert.equal(main.reads.length, 0, 'the main project is not read when the names agree');
+    assert.equal(await realUsername({ mainAdmin: main, feedAdmin: feed, uid: 'u1', claimed: 'ama', memory }), 'ama');
+    assert.equal(feed.reads.length, 1, 'a checked name is remembered');
+    assert.equal(await realUsername({ mainAdmin: main, feedAdmin: feed, uid: 'u1', claimed: 'theapexhub', memory }), 'ama');
+    assert.equal(await realUsername({ mainAdmin: main, feedAdmin: project({ 'feedUsers/u2': { username: 'kofi' } }), uid: 'u2', claimed: 'kofi_new', memory: new Map() }), 'kofi_new', 'a rename shows at once');
+    assert.equal(await realUsername({ mainAdmin: project('down'), feedAdmin: project('down'), uid: 'u3', claimed: 'Yaw', memory: new Map() }), 'yaw');
+  });
+
+  it('fetches question banks only from this app\'s own addresses', async () => {
+    const { origin } = await import('../api/battle.mjs');
+    assert.equal(origin({ headers: { 'x-forwarded-host': 'evil.example' } }), 'https://grateapex.vercel.app');
+    assert.equal(origin({ headers: { host: 'localhost.evil.example' } }), 'https://grateapex.vercel.app');
+    assert.equal(origin({ headers: { host: 'localhost:3000' } }), 'http://localhost:3000');
+    assert.equal(origin({ headers: {} }), 'https://grateapex.vercel.app');
+  });
+
+  it('counts Live Quiz calls against the same limit as everything else', async () => {
+    const { handleLiveQuiz } = await import('../api/_live-quiz.mjs');
+    let status = 0;
+    const res = { status(code) { status = code; return this; }, json() { return this; } };
+    const admin = { auth: { verifyIdToken: async () => ({ uid: 'u1' }) } };
+    await handleLiveQuiz({ req: { headers: { authorization: 'Bearer x' } }, res, admin, body: { liveAction: 'catalog' }, tooMany: () => true });
+    assert.equal(status, 429);
+    assert.match(read('api/battle.mjs'), /handleLiveQuiz\(\{[^}]*tooMany/);
+  });
+
+  it('names the payment or gift each coin change is for (the rules allow one each)', () => {
+    const coins = read('src/data/apex-coins.ts');
+    assert.match(coins, /coinEntry: `sent_\$\{giftRef\.id\}`/);
+    assert.match(coins, /coinEntry: `spend_\$\{ref\}`/);
+  });
+});

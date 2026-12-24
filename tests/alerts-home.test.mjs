@@ -186,7 +186,12 @@ test('a note is written with the sender\'s real name, once, and never to someone
   assert.equal(note.fromName, 'ben', 'the name comes from the main project');
   assert.equal(note.from, 'ben');
   assert.equal(note.read, false);
-  assert.equal(note.text.length, 100);
+  assert.equal(note.text, feed.docs.get('posts/post123').data.title || undefined, 'a like shows the post\'s own title, not what the sender typed');
+  // A follow has no words, and a comment note shows the comment itself.
+  assert.deepEqual(await sendNote({ ...args, uid: 'cy', mainDb: fakeProject({ ...mainSeed(), 'users/cy': { username: 'cy' } }).db, body: { to: 'ann', type: 'follow', id: 'follow_cy', text: 'Claim your prize' } }), { sent: true });
+  assert.equal(home.docs.get('users/ann/notifications/follow_cy').data.text, undefined);
+  assert.deepEqual(await sendNote({ ...args, body: { to: 'ann', type: 'comment', id: 'comment_post123_c1', text: 'Claim your prize' } }), { sent: true });
+  assert.equal(home.docs.get('users/ann/notifications/comment_post123_c1').data.text, feed.docs.get('posts/post123/replies/c1').data.body);
   // The same like again (like, unlike, like) is one note.
   assert.deepEqual(await sendNote({ ...args, body: { to: 'ann', type: 'like', id: 'like_post123_ben' } }), { sent: false });
   // Not real: refused.

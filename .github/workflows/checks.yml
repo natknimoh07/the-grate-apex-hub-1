@@ -9,6 +9,10 @@ on:
     branches: [master]
   pull_request:
 
+# The checks only read the code: the key GitHub gives this run can change nothing.
+permissions:
+  contents: read
+
 jobs:
   checks:
     runs-on: ubuntu-latest

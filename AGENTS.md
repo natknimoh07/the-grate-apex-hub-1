@@ -122,6 +122,17 @@ There is intentionally no `src/app/learn/_layout.tsx` unless the project owner s
 * **Checks:** `tests/rules/security.rules-test.mjs` on the local Firestore emulator (Java at `C:\Users\User\AppData\Local\GrateApexAndroid\jdk\bin\java.exe`, jar in `~/.cache/firebase/emulators/`, started with `--rules firestore.grate-apex.rules --port 8085`; it accepts unsigned tokens, no Auth emulator needed); `tests/security-fixes.test.mjs` runs in `npm test`.
 * **Known limits:** battle questions are also in the study banks every device downloads for offline study, so their answers can't be hidden from a determined cheater; XP, leagues and coins are written by the learner's own app (scoring on the server is a later job).
 
+**Second audit, 2026-12-24** (rules for the main project and grate-apex-7 **need publishing**, after the app with these changes is live: an app opened before then can't send coin gifts until it is updated):
+
+* **One payment, one use:** a coin payment names what it is for in `users/{uid}.coinEntry` (`spend_<ref>` or `sent_<gift id>`), and the rules allow one log entry or one gift per payment.
+* **Posts:** a new post starts with no likes or views, is dated by the server, brings no poll results and only Cloudinary media (`mediaOk`); the author can't change the counts or who may see it. A new field on a poll needs adding to the `hasOnly` list in both files.
+* **Bell notes carry only real words:** a follow has none, a like shows the post's title, a comment its own words (`noteText` in `api/_alerts-home.mjs`, `noteTextOk` in the rules).
+* **Username entries** can only be created for the name on the learner's own profile, in the same batch.
+* **League rows** show the account's own username (`api/_real-username.mjs`), not what the app sends.
+* **Server:** Live Quiz counts against the same per-learner limit as the other actions; its two unused league actions were removed; question banks are fetched only from our own addresses (`origin` in `api/battle.mjs`).
+* **Packages:** never run a plain `npm audit fix`: on 2026-12-24 it moved Expo's packages and the web build failed ("reading 'OS'") while every test passed. Update single packages, then run `npx expo export --platform web`.
+* Rules checks: `coins.rules-test.mjs` no longer needs the Auth emulator.
+
 ## Current data structure
 
 Inventory of every file in `content/` (topics, sources, annotations, outlines):
