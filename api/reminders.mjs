@@ -508,7 +508,11 @@ export default async function handler(req, res) {
       report.weekly = { checked: active, ...(await sendAll(jobs, dry)) };
     }
   } catch (problem) {
-    return res.status(500).json({ error: problem instanceof Error ? problem.message : 'The reminders failed.', ...report });
+    const error = problem instanceof Error ? problem.message : 'The reminders failed.';
+    console.error(`REMINDERS failed (${only || 'daily'}, ${via}): ${error}`);
+    return res.status(500).json({ error, ...report });
   }
+  // One line per run in Vercel → Logs (search "REMINDERS"): counts only, never who.
+  console.log(`REMINDERS (${only || 'daily'}, ${via}): ${JSON.stringify(report)}`);
   return res.status(200).json(report);
 }
