@@ -25,6 +25,7 @@ const TITLES: Record<string, (name: string) => string> = {
   reshare: (name) => `${name} reposted your post`,
   message: (name) => `New message from ${name}`,
   battle: (name) => `${name} challenged you to a battle`,
+  cheer: (name) => `${name} congratulated you 🎉`,
   support: () => 'Reply from GrAte Apex Hub support',
 };
 
@@ -52,11 +53,11 @@ function apply(docs: readonly QueryDocumentSnapshot[]) {
         ? `/social/battle?id=${encodeURIComponent(d.battleId)}`
         : kind === 'message'
           ? '/social/messages'
-          : kind === 'follow'
+          : kind === 'follow' || kind === 'cheer'
             ? `/social/person?user=${encodeURIComponent(String(d.from ?? ''))}`
             : '/') as Href,
-      icon: kind === 'battle' ? 'challenge' : kind === 'follow' ? 'profile' : kind === 'like' ? 'heart' : kind === 'reshare' ? 'repost' : kind === 'message' ? 'comment' : 'comment',
-      tone: kind === 'battle' ? 'gold' : kind === 'follow' ? 'gold' : 'primary',
+      icon: kind === 'battle' ? 'challenge' : kind === 'follow' ? 'profile' : kind === 'like' ? 'heart' : kind === 'reshare' ? 'repost' : kind === 'cheer' ? 'heart' : kind === 'message' ? 'comment' : 'comment',
+      tone: kind === 'battle' || kind === 'follow' || kind === 'cheer' ? 'gold' : 'primary',
     };
   });
   if (JSON.stringify(next.map((n) => [n.id, n.read])) !== JSON.stringify(items.map((n) => [n.id, n.read]))) {

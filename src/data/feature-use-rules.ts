@@ -267,6 +267,7 @@ export function featureForQuiz(quiz: BackfillInput['quizzes'][number]): FeatureI
 /** Which feature an XP reward was for, from its key (`${sourceType}:${sourceId}`). */
 export function featureForAwardKey(key: string): FeatureId | null {
   if (key.startsWith('milestone:')) return null;
+  if (key.startsWith('practice:cheer:')) return null; // the thank-you XP for congratulating a friend is not practice
   if (key.startsWith('quiz:battle-room:') || key.startsWith('quiz:battle:')) return 'battles';
   if (key.startsWith('apex:')) return 'apexChallenge';
   if (key.startsWith('review:')) return 'review';

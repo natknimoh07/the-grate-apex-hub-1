@@ -133,6 +133,14 @@ check('message note to a friend', await commit(kofi, [note(ama, `m${run}`, { fro
 check('message note to a stranger', await commit(yaw, [note(kofi, `m${run}`, { from: yaw, type: 'message', text: 'hi' })]), 'denied');
 check('a note with someone else’s name', await commit(yaw, [{ path: `users/${ama.uid}/notifications/x${run}`, data: { type: 'follow', from: yaw.uid, fromName: 'theapexhub', read: false } }]), 'denied');
 
+// ── Congratulations: between friends, for a milestone on the friend's profile ───
+await seed(`users/${ama.uid}`, { username: ama.username, milestoneKeys: ['level-5', 'streak-7-2026-12-23'] });
+check('a friend congratulates a real milestone', await commit(kofi, [note(ama, `cheer_${kofi.uid}_level-5`, { from: kofi, type: 'cheer', text: '🎉 Congratulations on reaching Level 5!' })]), 'allowed');
+check('the same congratulation twice', await commit(kofi, [note(ama, `cheer_${kofi.uid}_level-5`, { from: kofi, type: 'cheer', text: 'again' })]), 'denied');
+check('a congratulation for a milestone that is not there', await commit(kofi, [note(ama, `cheer_${kofi.uid}_level-10`, { from: kofi, type: 'cheer' })]), 'denied');
+check('a congratulation in someone else’s id', await commit(kofi, [note(ama, `cheer_${yaw.uid}_streak-7-2026-12-23`, { from: kofi, type: 'cheer' })]), 'denied');
+check('a congratulation from someone who is not a friend', await commit(yaw, [note(ama, `cheer_${yaw.uid}_level-5`, { from: yaw, type: 'cheer' })]), 'denied');
+
 // ── Username entries: the hidden login must be the account's own ─────────────
 const legacy = { uid: `old${run}`, token: tokenFor(`old${run}`, `old_${run}@grateapex.app`) };
 check('an original-app account claims a name with its own login', await commit(legacy, [{ path: `usernames/n1${run}`, data: { uid: legacy.uid, login: `old_${run}` } }]), 'allowed');

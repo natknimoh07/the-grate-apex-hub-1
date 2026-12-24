@@ -33,6 +33,7 @@ import { ensureLegacyScheduleLoaded, resetLegacyReviewSchedule } from '@/data/re
 import { ensureQuestionHistoryLoaded, getQuestionHistory, resetQuestionHistory } from '@/data/question-history';
 import { ensureQuizHistoryLoaded, resetQuizHistory } from '@/data/quiz-history';
 import { dayKey } from '@/data/learning/time';
+import { levelMilestone, lessonCountMilestone, slugKey, streakMilestone } from '@/data/activity-rules';
 import type { XpBreakdown } from '@/data/learning/xp-rules';
 import { grantPowerup } from '@/data/learning/powerups';
 import { triggerStreakCelebration } from '@/components/streak-celebration';
@@ -664,6 +665,8 @@ async function updateStreak(now = Date.now()) {
   progress.streakFreezes = result.state.freezes;
   if (result.lost) progress.lostStreak = result.lost;
   if (progress.streak > previous) await awardStreakPowerups(previous, progress.streak);
+  const streakDays = streakMilestone(previous, progress.streak);
+  if (streakDays) shareMilestone({ k: 'streak', t: `${streakDays}-day streak`, m: slugKey('streak', streakDays, dayKey(now)) });
   // A new day on the streak: celebrate it (components/streak-celebration.tsx).
   if (prevDate !== progress.lastActivityDate) triggerStreakCelebration({ streak: progress.streak, isNew: progress.streak > previous });
 }
@@ -714,6 +717,20 @@ async function awardStreakPowerups(previous: number, current: number) {
   }
 }
 
+/**
+ * A major milestone friends can congratulate (data/activity-rules.ts): written on the learner's own
+ * profile in the background, once. Best effort, like the other friend activity.
+ */
+function shareMilestone(item: { k: 'streak' | 'level' | 'lessons'; t: string; m: string }) {
+  void import('@/data/activity-share').then((share) => share.shareActivity(item)).catch(() => undefined);
+}
+
+/** A new level worth cheering (every 5th), after XP was added. */
+function noteLevelUp(before: number) {
+  const level = levelMilestone(before, progress.level);
+  if (level) shareMilestone({ k: 'level', t: `Level ${level}`, m: slugKey('level', level) });
+}
+
 /** A reward earned on this device: counted at once, sent to the account in the background. */
 function addLedgerEntry(entry: Omit<XpEntry, 'synced'>) {
   progress.awardedKeys.push(entry.key);
@@ -749,7 +766,9 @@ export async function awardXp(input: {
   if (input.countsAsActivity !== false) await updateStreak();
   // A penalty never takes the total below 0 (the account applies the same rule).
   const amount = Math.max(net, -progress.xp);
+  const levelBefore = progress.level;
   const applied = addLedgerEntry({ key, sourceType: input.sourceType, sourceId: input.sourceId, amount, label: input.label, at: Date.now() });
+  noteLevelUp(levelBefore);
 
   await saveProgress();
   notify();
@@ -817,6 +836,8 @@ export async function completeLesson(lessonId: string, _subject: Subject, xp: nu
     return false;
   }
 
+  const lessonsBefore = progress.completedLessons.length;
+  const levelBefore = progress.level;
   progress.completedLessons.push(lessonId);
   progress.lessonCompletedAt[lessonId] = at;
   progress.lessonsCompleted = progress.completedLessons.length;
@@ -830,7 +851,10 @@ export async function completeLesson(lessonId: string, _subject: Subject, xp: nu
   void import('@/data/activity-share').then((share) => share.shareActivity({ k: 'lesson', t: label, at })).catch(() => undefined);
   if (!progress.awardedKeys.includes(key)) {
     addLedgerEntry({ key, sourceType: 'lesson', sourceId: lessonId, amount: xp, label: `Lesson completed · ${label}`, at });
+    noteLevelUp(levelBefore);
   }
+  const lessonCount = lessonCountMilestone(lessonsBefore, progress.completedLessons.length);
+  if (lessonCount) shareMilestone({ k: 'lessons', t: `${lessonCount} lessons`, m: slugKey('lessons', lessonCount) });
 
   await saveProgress();
   notify();

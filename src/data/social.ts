@@ -20,7 +20,7 @@ import {
 
 import { subscribeToLearningAuthChanges } from '@/data/learning-sync';
 import { rankSuggestions, relationshipOf } from '@/data/friend-suggestions';
-import { describeRecent, parseRecent } from '@/data/activity-rules';
+import { describeRecent, isMajor, parseRecent } from '@/data/activity-rules';
 import { freshestWeeklyXp, friendWeeklyXp } from '@/data/friend-weekly-xp';
 import { readLeagueTable, weekKey } from '@/data/leagues';
 import { rankAndFilterCandidates, tokenizeWords } from '@/data/social-search';
@@ -74,6 +74,8 @@ export type SocialActivity = {
   subtitle: string;
   xpEarned: number;
   occurredAt: number;
+  /** Set on a major milestone a friend can congratulate. */
+  milestoneKey?: string;
   topicId?: string;
   lessonId?: string;
 };
@@ -301,7 +303,15 @@ export async function refreshFriendPresence() {
 // Friend activity (owner, 2026-12-21): each friend's latest milestones sit on their own profile
 // (data/activity-rules.ts), which the friends list already reads, so this costs no extra reads.
 // A friend who has switched "Share my activity" off shows nothing.
-const ACTIVITY_TYPE = { lesson: 'LESSON_COMPLETED', topic: 'TOPIC_COMPLETED', apex: 'APEX_CHALLENGE_COMPLETED' } as const;
+const ACTIVITY_TYPE = {
+  lesson: 'LESSON_COMPLETED',
+  topic: 'TOPIC_COMPLETED',
+  apex: 'APEX_CHALLENGE_COMPLETED',
+  streak: 'STREAK_MILESTONE',
+  league: 'LEAGUE_PROMOTION',
+  level: 'LEVEL_REACHED',
+  lessons: 'LESSON_COUNT',
+} as const;
 
 function friendActivity(people: readonly SocialPerson[], profileOf: (uid: string) => Record<string, any> | undefined): SocialActivity[] {
   return people
@@ -323,6 +333,8 @@ function friendActivity(people: readonly SocialPerson[], profileOf: (uid: string
         subtitle: describeRecent(item),
         xpEarned: 0,
         occurredAt: item.at,
+        // A major milestone friends can congratulate (data/activity-rules.ts).
+        ...(isMajor(item) ? { milestoneKey: item.m } : {}),
       }));
     })
     .sort((a, b) => b.at - a.at)
