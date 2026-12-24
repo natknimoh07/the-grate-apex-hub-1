@@ -9,7 +9,9 @@ import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card'
 import { LessonReferences } from '@/components/learning/lesson-references';
 import { ComputerTip } from '@/components/learning/computer-tip';
 import { LectureSource } from '@/components/learning/lecture-source';
+import { LessonPicture } from '@/components/learning/lesson-picture';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
+import { PicturePages } from '@/components/learning/picture-pages';
 import { LessonVideoCard } from '@/components/learning/lesson-video';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
@@ -54,6 +56,7 @@ import {
   plainText,
   saveLegacySectionProgress,
 } from '@/data/legacy-study';
+import { markQuest } from '@/data/daily-quest';
 import { completeLesson, useProgress } from '@/data/progress';
 import { finishLesson } from '@/data/learning/actions';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -183,6 +186,8 @@ function LegacyLessonScreen() {
   async function finishHb1() {
     const xp = lessonCompletionXp(undefined);
     const awarded = await completeLesson(meta!.id, 'biochemistry', xp, undefined, meta!.title);
+    // Daily quest "Finish a lesson" (finishLesson does the same for HB2 lessons, even on a repeat).
+    void markQuest('lesson').catch(() => undefined);
     if (awarded) setPendingXpReward({ amount: xp, message: `Lesson completed · ${meta!.title}` });
     const session = getLessonSession(meta!.id);
     if (session) saveLessonSession({ ...session, phase: 'complete' });
@@ -260,6 +265,7 @@ function LegacyLessonScreen() {
     <View style={styles.reader}>
       <Text style={styles.crumb}>Section {index + 1} of {total}{section?.kicker ? ` · ${plainText(section.kicker)}` : ''}</Text>
       <Rich x={section?.title ?? ''} style={styles.sectionTitle} />
+      {localLesson ? <PicturePages lesson={localLesson} section={localLesson.chunks[index]?.title} /> : null}
       <TermContext.Provider value={(word, meaning) => setTerm({ word, meaning })}>
         <LegacyBlocks blocks={section?.blocks ?? []} />
       </TermContext.Provider>
@@ -315,7 +321,7 @@ function LegacyLessonScreen() {
     <Screen ref={scroll} width="wide">
       <BackLinkWithTimer fallback={course ? routes.legacyCourse(course.id) : routes.learn()} />
       <View style={styles.head}>
-        <Text style={styles.icon}>{meta.icon}</Text>
+        {meta.subject ? <Text style={styles.icon}>{meta.icon}</Text> : <LessonPicture lessonId={meta.id} icon={meta.icon} size={64} />}
         <View style={styles.flex}>
           <Text style={styles.title}>{meta.title}</Text>
           {meta.sub ? <Text style={styles.sub}>{meta.sub}</Text> : null}

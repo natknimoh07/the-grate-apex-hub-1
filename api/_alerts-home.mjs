@@ -49,7 +49,7 @@ export class AlertsHomeError extends Error {
 
 const ID = /^[A-Za-z0-9_-]{1,120}$/;
 const POST_ID = /^[A-Za-z0-9]{6,64}$/;
-const NOTE_TYPES = new Set(['like', 'comment', 'reply', 'follow', 'reshare', 'message', 'battle', 'support']);
+const NOTE_TYPES = new Set(['like', 'comment', 'reply', 'follow', 'reshare', 'message', 'battle', 'cheer', 'support']);
 const NOTES_PER_LEARNER = 100;
 const COPY_BATCH = 20;
 const NOTES_CHECK_EVERY_MS = 30 * 60_000; // how often a learner's starts look in the main project for notes
@@ -184,6 +184,13 @@ export async function noteMatchesReality({ mainDb, feedDb, me, to, type, id }) {
     return parent.exists && parent.data().authorUid === to;
   }
   if (type === 'reshare' || type === 'message' || type === 'battle') return friends(mainDb, me, to);
+  if (type === 'cheer') {
+    // cheer_<me>_<milestone key>: friends, and the milestone is on the friend's profile (activity-rules.ts).
+    if (part.length !== 3 || part[0] !== 'cheer' || part[1] !== me || !/^[a-z0-9-]{1,60}$/.test(part[2])) return false;
+    if (!(await friends(mainDb, me, to))) return false;
+    const keys = (await mainDb.doc(`users/${to}`).get()).data()?.milestoneKeys;
+    return Array.isArray(keys) && keys.includes(part[2]);
+  }
   if (type === 'support') return exists(mainDb, `admins/${me}`);
   return false;
 }

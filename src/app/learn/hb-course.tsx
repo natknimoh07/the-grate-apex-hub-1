@@ -10,6 +10,7 @@ import { ComputerTip } from '@/components/learning/computer-tip';
 import { SimulationLibrary } from '@/components/learning/simulation-library';
 import { SkeletonAtlas } from '@/components/learning/skeleton-atlas';
 import { TopicGlyph } from '@/components/learning/glyphs';
+import { LessonPicture } from '@/components/learning/lesson-picture';
 import { CourseCoverImage } from '@/components/learning/course-cover';
 import { LegacyCourseTile } from '@/components/learning/legacy-course-tile';
 import { CoursePracticeModes } from '@/components/learning/course-practice-modes';
@@ -324,7 +325,7 @@ export default function LegacyCourseScreen() {
                 <Card style={styles.lessonCard}>
                   <Interactive onPress={() => router.push(routes.legacyLesson(lesson.id))} accessibilityRole="button" accessibilityLabel={`${lesson.title}. ${isDone ? 'Completed' : started ? 'In progress' : 'Not started'}`} style={styles.lessonBody}>
                   <View style={styles.lessonTop}>
-                    <View style={styles.lessonIcon}><Text style={styles.lessonEmoji}>{lesson.icon || course.icon}</Text></View>
+                    <LessonPicture lessonId={lesson.id} icon={lesson.icon || course.icon} size={48} />
                     <View style={styles.flex}>
                       <Text style={styles.lessonTitle}>{lesson.title}</Text>
                       <Pill label={isDone ? 'Completed' : started ? 'In progress' : 'Not started'} tone={isDone ? 'success' : started ? 'primary' : 'neutral'} />
@@ -437,8 +438,6 @@ function createStyles(colors: ThemeColors) {
     lessonCard: { gap: 10 },
     lessonBody: { gap: 10 },
     lessonTop: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-    lessonIcon: { width: 48, height: 48, borderRadius: 14, backgroundColor: colors.surfaceMuted, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
-    lessonEmoji: { fontSize: 24 },
     lessonTitle: { ...Type.title3, color: colors.text, marginBottom: 4 },
     summary: { fontSize: 13.5, lineHeight: 20, color: colors.textSecondary },
     lessonFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 },

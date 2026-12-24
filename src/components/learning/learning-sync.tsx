@@ -4,7 +4,7 @@ import { Text } from '@/components/ui/text';
 
 import { useLearning } from '@/data/learning/use-learning';
 import { syncLearningEvents } from '@/data/learning/events';
-import { syncLearningProgress, watchCloudProgress } from '@/data/progress';
+import { refreshSavedProgress, syncLearningProgress, watchCloudProgress } from '@/data/progress';
 import { syncQuestionHistory } from '@/data/question-history';
 import { projectScheduleToCloud, syncLegacyReviewSchedule } from '@/data/review';
 import { syncQuizHistory } from '@/data/quiz-history';
@@ -73,11 +73,13 @@ export function LearningSync() {
     const onOffline = () => setOnline(false);
     const onFocus = () => {
       if (Platform.OS === 'web' && typeof navigator !== 'undefined') setOnline(navigator.onLine);
+      void refreshSavedProgress().catch(() => undefined);
       void syncLocalLearning();
     };
     const onAppState = (state: string) => {
       if (state === 'active') {
         if (Platform.OS === 'web' && typeof navigator !== 'undefined') setOnline(navigator.onLine);
+        void refreshSavedProgress().catch(() => undefined);
         void syncLocalLearning();
       }
     };

@@ -27,3 +27,33 @@ export function inAndroidApp(): boolean {
     return document.referrer.startsWith(`android-app://${ANDROID_PACKAGE}`);
   }
 }
+
+/** The link that opens the Android app's widget set-up screen with the learner's widget secret. */
+export const widgetLinkFor = (secret: string) =>
+  `intent://widget/${encodeURIComponent(secret)}#Intent;scheme=grateapex;package=${ANDROID_PACKAGE};end`;
+
+/**
+ * Connects the Android home-screen widget (owner, 2026-12-23): asks the server for a secret for this
+ * learner (api/learners.mjs, signed-in learners only) and hands it to the installed app, which keeps
+ * it and starts showing the widget's numbers. Returns a sentence to show the learner.
+ */
+export async function connectAndroidWidget(): Promise<string> {
+  const { auth } = await import('@/lib/firebase');
+  const { API_BASE } = await import('@/lib/live-site');
+  const token = await auth.currentUser?.getIdToken();
+  if (!token) return 'Please sign in first.';
+  let secret = '';
+  try {
+    const response = await fetch(`${API_BASE}/api/learners`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+      body: JSON.stringify({ action: 'widget-token' }),
+    });
+    secret = ((await response.json()) as { token?: string }).token ?? '';
+  } catch {
+    secret = '';
+  }
+  if (!secret) return 'Could not connect the widget. Check your internet and try again.';
+  window.location.href = widgetLinkFor(secret);
+  return 'Opening the widget set-up. Follow the message from the app to put the widget on your home screen.';
+}

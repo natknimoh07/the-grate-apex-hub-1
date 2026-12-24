@@ -18,6 +18,7 @@ import { MemoryDistribution } from '@/components/learning/memory-ui';
 import { countStates } from '@/data/learning/memory';
 import { MEMORY_STATE_ORDER } from '@/data/learning/scheduler';
 import { usePastQuestions } from '@/data/past-questions';
+import { useSprintRecord } from '@/data/sprint-record';
 import { NextActionHero, NextActionList } from '@/components/learning/next-action-card';
 import { PersonalGoalsCard } from '@/components/learning/personal-goals-card';
 import { TimePicker } from '@/components/learning/time-picker';
@@ -111,9 +112,10 @@ export default function LearnScreen() {
   const bankDue = useMemo(() => [...bankIdeas.values()].filter((idea) => idea.due).length, [bankIdeas]);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- recomputed when answers or quizzes change
   const pairs = useMemo(() => myConfusedPairs(), [attempts, quizzes]);
+  const sprintRecord = useSprintRecord();
   const sprintBest = useMemo(
-    () => bestSprint(quizzes.filter((quiz) => quiz.customQuiz?.exam?.kind === 'sprint').map((quiz) => quiz.score)),
-    [quizzes]
+    () => bestSprint([...quizzes.filter((quiz) => quiz.customQuiz?.exam?.kind === 'sprint').map((quiz) => quiz.score), ...(sprintRecord ? [sprintRecord.best] : [])]),
+    [quizzes, sprintRecord]
   );
   const [openingPairs, setOpeningPairs] = useState(false);
   const [part, setPart] = usePagePart('part', STUDY_PARTS, 'courses');

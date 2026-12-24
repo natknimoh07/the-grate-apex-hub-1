@@ -21,7 +21,7 @@ import { param, routes } from '@/lib/routes';
 // there?" flip cards. Embryology (2026-12-24) has its own part: order, time, what goes wrong and why. Everything is written from the topic's own lessons.
 export default function AnatomyDrillsScreen() {
   const styles = useThemedStyles(createStyles);
-  const params = useLocalSearchParams<{ topic?: string | string[]; part?: string | string[]; set?: string | string[] }>();
+  const params = useLocalSearchParams<{ topic?: string | string[]; part?: string | string[]; set?: string | string[]; view?: string | string[] }>();
   const drills = drillsFor(param(params.topic)) ?? grossDrills[0];
   const topic = getTopic(drills.topicId);
   const micro = param(params.part) === 'micro';
@@ -31,6 +31,17 @@ export default function AnatomyDrillsScreen() {
   const inTopic = microSetsFor(asked);
   const scope = inTopic.length === 1 ? inTopic[0].id : inTopic.length || microSet(asked) ? asked : 'all';
   const scopes = [{ id: 'all', title: 'All mixed' }, ...(inTopic.length > 1 ? [{ id: asked, title: `All of ${scopeTitle(asked)}` }] : []), ...MICRO_SETS];
+
+  // "Why is it there?" is a page of its own: only the cards (owner, 2026-12-24).
+  if (param(params.view) === 'why') {
+    return (
+      <Screen width="learning">
+        <BackLink fallback={routes.anatomyDrills(drills.topicId)} />
+        <PageHeader eyebrow={topic?.title ?? 'Anatomy drills'} title={whyTitle(drills.topicId)} subtitle="Think of the reason first, then reveal it." />
+        <WhyCards key={drills.topicId} cards={drills.why} topicId={drills.topicId} />
+      </Screen>
+    );
+  }
 
   return (
     <Screen width="learning">
@@ -72,9 +83,7 @@ export default function AnatomyDrillsScreen() {
       </View>}
       <SectionHeader title={topic?.title ?? 'Drills'} subtitle="Answers count towards your memory of each idea, like any quiz." right={topic ? <Text style={styles.link} onPress={() => router.push(routes.topic(topic.id))}>Open topic</Text> : undefined} />
       {embryo ? null : <ComputerTip id="drills" />}
-      <DrillLaunchers drills={drills} hideWhy />
-      <SectionHeader title={whyTitle(drills.topicId)} subtitle="Think of the reason first, then reveal it." style={styles.section} />
-      <WhyCards key={drills.topicId} cards={drills.why} topicId={drills.topicId} />
+      <DrillLaunchers drills={drills} />
         </>
       )}
     </Screen>
@@ -91,7 +100,6 @@ function createStyles(colors: ThemeColors) {
     chipHover: { borderColor: colors.primaryBorder },
     chipText: { fontSize: 13, fontWeight: '600', color: colors.text },
     chipTextOn: { color: colors.onPrimary },
-    section: { marginTop: 18 },
     link: { fontSize: 13, fontWeight: '700', color: colors.primaryText },
   });
 }

@@ -101,6 +101,6 @@ describe('Run the Cell', () => {
   });
 });
 
-test('the last card dealt always belongs on the map', () => {
+it('the last card dealt always belongs on the map', () => {
   for (const board of FULL_MAPS) for (let seed = 1; seed < 40; seed += 1) assert.notEqual(deal(board, 'steps', FULL_MAPS, makeRng(seed)).at(-1).cell, null, board.id);
 });

@@ -5,6 +5,7 @@ import { findLesson, getSubjectTopics } from '@/data/curriculum';
 import { isLegacyLessonId } from '@/data/legacy-ids';
 import type { SubjectId } from '@/data/lesson-types';
 import {
+  type AccountStreak,
   forgetCompletionsCache,
   getAuthenticatedLearningUserId,
   loadCloudProgress,
@@ -33,9 +34,11 @@ import { ensureLegacyScheduleLoaded, resetLegacyReviewSchedule } from '@/data/re
 import { ensureQuestionHistoryLoaded, getQuestionHistory, resetQuestionHistory } from '@/data/question-history';
 import { ensureQuizHistoryLoaded, resetQuizHistory } from '@/data/quiz-history';
 import { dayKey } from '@/data/learning/time';
+import { levelMilestone, lessonCountMilestone, slugKey, streakMilestone } from '@/data/activity-rules';
 import type { XpBreakdown } from '@/data/learning/xp-rules';
 import { grantPowerup } from '@/data/learning/powerups';
-import { triggerStreakCelebration } from '@/components/streak-celebration';
+import { triggerStreakCelebration } from '@/data/streak-celebration';
+import { mergeProgressCopies } from '@/data/learning/progress-merge';
 import {
   applyActivity,
   canRestore,
@@ -94,6 +97,7 @@ export type ProgressData = {
   streakFreezes: number; // 0..MAX_FREEZES, used automatically for missed days
   freezeWeeks: string[]; // weeks (Monday keys) that already earned a freeze
   lostStreak: LostStreak | null; // the last streak that ended, while it can be restored
+  resetAt: number; // when the learner last reset their progress on this device (0 = never)
 
   subjects: {
     anatomy: { progress: number };
@@ -149,6 +153,7 @@ const progress: ProgressData = {
   streakFreezes: 0,
   freezeWeeks: [],
   lostStreak: null,
+  resetAt: 0,
   subjects: {
     anatomy: { progress: 0 },
     biochemistry: { progress: 0 },
@@ -166,12 +171,50 @@ function notify() {
   listeners.forEach((listener) => listener());
 }
 
+const STORAGE_KEY = 'grateapex_progress';
+// The saved copy as this open copy of the app last read or wrote it. When the saved one is
+// different, another open copy (a second tab, the installed app) has saved since.
+let lastSaved: string | null = null;
+
+/** Takes in what another open copy of the app has saved. Device only: no Firebase reads. */
+async function absorbSavedProgress() {
+  const userId = await getAuthenticatedLearningUserId();
+  const saved = await readLearningCache(STORAGE_KEY).catch(() => null);
+  if (!saved || saved === lastSaved || (await getAuthenticatedLearningUserId()) !== userId) return false;
+  try {
+    Object.assign(progress, mergeProgressCopies(progress, parseSaved(JSON.parse(saved))));
+  } catch (error) {
+    console.log('Could not read the saved progress:', error);
+    return false;
+  }
+  lastSaved = saved;
+  progress.level = levelFor(progress.xp);
+  progress.lessonsCompleted = progress.completedLessons.length;
+  syncSubjectProgress();
+  return true;
+}
+
 async function saveProgress() {
   try {
-    await writeLearningCache('grateapex_progress', JSON.stringify(progress));
+    await absorbSavedProgress();
+    const next = JSON.stringify(progress);
+    await writeLearningCache(STORAGE_KEY, next);
+    lastSaved = next;
   } catch (error) {
     console.log('Could not save progress:', error);
   }
+}
+
+/** The learner came back to the app: show what they did in another open copy of it. */
+export async function refreshSavedProgress() {
+  await ensureProgressLoaded();
+  if (await absorbSavedProgress()) notify();
+}
+
+/** Progress as it should be before anything is added to it. */
+async function progressReady() {
+  await ensureProgressLoaded();
+  await absorbSavedProgress();
 }
 
 function asNumberRecord(value: unknown): Record<string, number> {
@@ -183,42 +226,51 @@ function asNumberRecord(value: unknown): Record<string, number> {
   );
 }
 
+/** A saved copy, checked field by field. */
+function parseSaved(data: Record<string, unknown>): Omit<ProgressData, 'level' | 'subjects' | 'lessonsCompleted'> {
+  const strings = (value: unknown) => (Array.isArray(value) ? value.filter((item: unknown): item is string => typeof item === 'string') : []);
+  // A copy saved before the shared ledger (no cloudXp): its total was the account's
+  // as far as this device knew, and every entry in it was already counted there.
+  const shared = typeof data.cloudXp === 'number';
+  const total = Math.max(0, Number(data.xp) || 0);
+  const xpLedger = (Array.isArray(data.xpLedger) ? (data.xpLedger as XpEntry[]) : [])
+    .filter((entry) => entry && typeof entry.key === 'string' && typeof entry.amount === 'number' && typeof entry.at === 'number')
+    .map((entry) => ({ ...entry, synced: shared ? entry.synced !== false : true }))
+    .slice(0, LEDGER_LIMIT * 2);
+  const cloudXp = shared ? Math.max(0, Number(data.cloudXp) || 0) : total;
+  return {
+    xp: localXp(cloudXp, xpLedger),
+    streak: Number(data.streak) || 0,
+    lastActivityDate: typeof data.lastActivityDate === 'string' ? data.lastActivityDate : null,
+    completedLessons: strings(data.completedLessons),
+    lessonCompletedAt: asNumberRecord(data.lessonCompletedAt),
+    xpLedger,
+    awardedKeys: Array.isArray(data.awardedKeys) ? strings(data.awardedKeys) : xpLedger.map((entry) => entry.key),
+    cloudXp,
+    cloudSeq: Math.max(0, Number(data.cloudSeq) || 0),
+    ledgerBackfilled: data.ledgerBackfilled === true,
+    streakFreezes: clampFreezes(data.streakFreezes),
+    freezeWeeks: strings(data.freezeWeeks).slice(-30),
+    lostStreak: parseLost(data.lostStreak),
+    resetAt: Number(data.resetAt) || 0,
+  };
+}
+
 async function loadProgress() {
   let hasLocalProgress = false;
   try {
     const requestedUserId = await getAuthenticatedLearningUserId();
-    const saved = await readLearningCache('grateapex_progress');
+    const saved = await readLearningCache(STORAGE_KEY);
     if ((await getAuthenticatedLearningUserId()) !== requestedUserId) return;
 
     if (saved) {
-      const data = JSON.parse(saved);
+      const data = JSON.parse(saved) as Record<string, unknown>;
       hasLocalProgress = true;
-      progress.xp = Math.max(0, Number(data.xp) || 0);
-      progress.level = levelFor(progress.xp);
-      progress.streak = Number(data.streak) || 0;
-      progress.lastActivityDate = typeof data.lastActivityDate === 'string' ? data.lastActivityDate : null;
-      progress.completedLessons = Array.isArray(data.completedLessons)
-        ? data.completedLessons.filter((id: unknown): id is string => typeof id === 'string')
-        : [];
+      lastSaved = saved;
+      if (typeof data.cloudXp !== 'number') legacyFloorXp = Math.max(0, Number(data.xp) || 0);
+      Object.assign(progress, parseSaved(data));
       progress.lessonsCompleted = progress.completedLessons.length;
-      progress.lessonCompletedAt = asNumberRecord(data.lessonCompletedAt);
-      // A copy saved before the shared ledger (no cloudXp): its total was the account's
-      // as far as this device knew, and every entry in it was already counted there.
-      const shared = typeof data.cloudXp === 'number';
-      progress.xpLedger = (Array.isArray(data.xpLedger) ? (data.xpLedger as XpEntry[]) : [])
-        .filter((entry) => entry && typeof entry.key === 'string' && typeof entry.amount === 'number' && typeof entry.at === 'number')
-        .map((entry) => ({ ...entry, synced: shared ? entry.synced !== false : true }))
-        .slice(0, LEDGER_LIMIT * 2);
-      progress.awardedKeys = Array.isArray(data.awardedKeys) ? data.awardedKeys : progress.xpLedger.map((entry) => entry.key);
-      progress.cloudXp = shared ? Math.max(0, Number(data.cloudXp) || 0) : progress.xp;
-      progress.cloudSeq = Math.max(0, Number(data.cloudSeq) || 0);
-      progress.ledgerBackfilled = data.ledgerBackfilled === true;
-      if (!shared) legacyFloorXp = progress.xp;
-      progress.xp = localXp(progress.cloudXp, progress.xpLedger);
       progress.level = levelFor(progress.xp);
-      progress.streakFreezes = clampFreezes(data.streakFreezes);
-      progress.freezeWeeks = Array.isArray(data.freezeWeeks) ? data.freezeWeeks.filter((week: unknown): week is string => typeof week === 'string').slice(-30) : [];
-      progress.lostStreak = parseLost(data.lostStreak);
       noteLapse();
       syncSubjectProgress();
       notify();
@@ -295,8 +347,15 @@ async function syncProgressWithCloud(hasLocalProgress: boolean) {
   const requestedUserId = await getAuthenticatedLearningUserId();
   if (!requestedUserId) return;
   const remote = await loadCloudProgress();
-  if (!remote) return;
   if ((await getAuthenticatedLearningUserId()) !== requestedUserId) return;
+  if (!remote) {
+    // The account can't be read just now: the answers on this device still say which days were studied.
+    if (await repairStreakFromHistory()) {
+      await saveProgress();
+      notify();
+    }
+    return;
+  }
 
   const remoteDate = remote.stats?.last_activity_date ?? null;
   const localDate = progress.lastActivityDate;
@@ -459,6 +518,17 @@ export async function syncLearningProgress() {
 // device is ahead (more XP or more lessons) this device syncs at once, at most every 20 s.
 const WATCH_SYNC_GAP_MS = 20_000;
 
+/** Studied on another device since this one last knew: its streak is the account's now. */
+function takeAccountStreak(account: AccountStreak) {
+  if (!account.day || account.day <= (progress.lastActivityDate ?? '')) return false;
+  progress.lastActivityDate = account.day;
+  progress.streak = account.streak;
+  progress.streakFreezes = clampFreezes(account.freezes);
+  progress.freezeWeeks = [...new Set([...progress.freezeWeeks, ...account.freezeWeeks])].sort().slice(-30);
+  progress.lostStreak = parseLost(account.lost);
+  return true;
+}
+
 export function watchCloudProgress(userId: string): () => void {
   let timer: ReturnType<typeof setTimeout> | null = null;
   let lastRun = 0;
@@ -469,12 +539,13 @@ export function watchCloudProgress(userId: string): () => void {
   let stopCompletions: (() => void) | null = null;
   const startFallbackXp = () => {
     if (stopFallbackXp) return;
-    stopFallbackXp = watchCloudXpLedger(userId, (ledger, completedLessons) => {
+    stopFallbackXp = watchCloudXpLedger(userId, (ledger, completedLessons, streak) => {
       void ensureProgressLoaded().then(async () => {
         if ((await getAuthenticatedLearningUserId()) !== userId) return;
         const before = `${progress.xp}|${progress.cloudSeq}`;
         applyCloudLedger(ledger);
         let changed = before !== `${progress.xp}|${progress.cloudSeq}`;
+        if (takeAccountStreak(streak)) changed = true;
         for (const row of completedLessons) {
           if (!findLesson(row.lessonId) && !isLegacyLessonId(row.lessonId)) continue;
           if (!progress.completedLessons.includes(row.lessonId)) {
@@ -664,8 +735,23 @@ async function updateStreak(now = Date.now()) {
   progress.streakFreezes = result.state.freezes;
   if (result.lost) progress.lostStreak = result.lost;
   if (progress.streak > previous) await awardStreakPowerups(previous, progress.streak);
+  const streakDays = streakMilestone(previous, progress.streak);
+  if (streakDays) shareMilestone({ k: 'streak', t: `${streakDays}-day streak`, m: slugKey('streak', streakDays, dayKey(now)) });
   // A new day on the streak: celebrate it (components/streak-celebration.tsx).
-  if (prevDate !== progress.lastActivityDate) triggerStreakCelebration({ streak: progress.streak, isNew: progress.streak > previous });
+  if (prevDate !== progress.lastActivityDate) void celebrateStreak(dayKey(now), { streak: progress.streak, isNew: progress.streak > previous });
+}
+
+const CELEBRATED_KEY = 'grateapex_streak_celebrated';
+let celebratedDay: string | null = null;
+
+/** The streak pop-up, once a day and never again that day, however often the app is opened (owner, 2026-12-24). */
+async function celebrateStreak(day: string, data: { streak: number; isNew: boolean }) {
+  const mark = `${await getAuthenticatedLearningUserId()}|${day}`;
+  if (celebratedDay === mark) return;
+  celebratedDay = mark;
+  if ((await readLearningCache(CELEBRATED_KEY).catch(() => null)) === mark) return;
+  await writeLearningCache(CELEBRATED_KEY, mark).catch(() => undefined);
+  triggerStreakCelebration(data);
 }
 
 /** A freeze for every week with FREEZE_LESSONS completed lessons (up to MAX_FREEZES stored). */
@@ -714,6 +800,20 @@ async function awardStreakPowerups(previous: number, current: number) {
   }
 }
 
+/**
+ * A major milestone friends can congratulate (data/activity-rules.ts): written on the learner's own
+ * profile in the background, once. Best effort, like the other friend activity.
+ */
+function shareMilestone(item: { k: 'streak' | 'level' | 'lessons'; t: string; m: string }) {
+  void import('@/data/activity-share').then((share) => share.shareActivity(item)).catch(() => undefined);
+}
+
+/** A new level worth cheering (every 5th), after XP was added. */
+function noteLevelUp(before: number) {
+  const level = levelMilestone(before, progress.level);
+  if (level) shareMilestone({ k: 'level', t: `Level ${level}`, m: slugKey('level', level) });
+}
+
 /** A reward earned on this device: counted at once, sent to the account in the background. */
 function addLedgerEntry(entry: Omit<XpEntry, 'synced'>) {
   progress.awardedKeys.push(entry.key);
@@ -735,13 +835,13 @@ export async function awardXp(input: {
   sourceId: string;
   amount: number | XpBreakdown;
   label: string;
-  countsAsActivity?: boolean;
+  countsAsActivity?: boolean | 'first'; // 'first': only when the reward is new (a page that may be opened again)
 }): Promise<number> {
-  await ensureProgressLoaded();
+  await progressReady();
   const key = `${input.sourceType}:${input.sourceId}`;
   if (progress.awardedKeys.includes(key)) {
     // No second reward, but the learning still counts for the streak.
-    if (input.countsAsActivity !== false) await recordActivity();
+    if ((input.countsAsActivity ?? true) === true) await recordActivity();
     return 0;
   }
 
@@ -749,7 +849,9 @@ export async function awardXp(input: {
   if (input.countsAsActivity !== false) await updateStreak();
   // A penalty never takes the total below 0 (the account applies the same rule).
   const amount = Math.max(net, -progress.xp);
+  const levelBefore = progress.level;
   const applied = addLedgerEntry({ key, sourceType: input.sourceType, sourceId: input.sourceId, amount, label: input.label, at: Date.now() });
+  noteLevelUp(levelBefore);
 
   await saveProgress();
   notify();
@@ -760,7 +862,7 @@ export async function awardXp(input: {
 // Records study activity for the streak without any XP (e.g. a review
 // session whose reward was already given, or a flashcard session).
 export async function markStudyActivity() {
-  await ensureProgressLoaded();
+  await progressReady();
   await recordActivity();
 }
 
@@ -781,7 +883,7 @@ export function streakProtection(now = Date.now()) {
  * If the learner has studied since, the old streak carries on through today.
  */
 export async function restoreLostStreak(at = Date.now()) {
-  await ensureProgressLoaded();
+  await progressReady();
   const today = dayKey(at);
   if (!progress.lostStreak || !canRestore(progress.lostStreak, today)) throw new Error('There is no lost streak to restore.');
   const restored = restoredState({ streak: progress.streak, lastActivityDate: progress.lastActivityDate, freezes: progress.streakFreezes }, progress.lostStreak, today);
@@ -798,7 +900,7 @@ export async function restoreLostStreak(at = Date.now()) {
 
 /** Spends freezes (e.g. to protect a friend streak). False when there are not enough. */
 export async function spendStreakFreezes(count: number) {
-  await ensureProgressLoaded();
+  await progressReady();
   const n = Math.max(1, Math.floor(count));
   if (progress.streakFreezes < n) return false;
   progress.streakFreezes -= n;
@@ -809,7 +911,7 @@ export async function spendStreakFreezes(count: number) {
 }
 
 export async function completeLesson(lessonId: string, _subject: Subject, xp: number, at = Date.now(), title?: string) {
-  await ensureProgressLoaded();
+  await progressReady();
 
   // Prevent duplicate XP (doing a lesson again still counts for the streak)
   if (progress.completedLessons.includes(lessonId)) {
@@ -817,6 +919,8 @@ export async function completeLesson(lessonId: string, _subject: Subject, xp: nu
     return false;
   }
 
+  const lessonsBefore = progress.completedLessons.length;
+  const levelBefore = progress.level;
   progress.completedLessons.push(lessonId);
   progress.lessonCompletedAt[lessonId] = at;
   progress.lessonsCompleted = progress.completedLessons.length;
@@ -830,7 +934,10 @@ export async function completeLesson(lessonId: string, _subject: Subject, xp: nu
   void import('@/data/activity-share').then((share) => share.shareActivity({ k: 'lesson', t: label, at })).catch(() => undefined);
   if (!progress.awardedKeys.includes(key)) {
     addLedgerEntry({ key, sourceType: 'lesson', sourceId: lessonId, amount: xp, label: `Lesson completed · ${label}`, at });
+    noteLevelUp(levelBefore);
   }
+  const lessonCount = lessonCountMilestone(lessonsBefore, progress.completedLessons.length);
+  if (lessonCount) shareMilestone({ k: 'lessons', t: `${lessonCount} lessons`, m: slugKey('lessons', lessonCount) });
 
   await saveProgress();
   notify();
@@ -861,6 +968,8 @@ function resetProgress() {
   progress.streakFreezes = 0;
   progress.freezeWeeks = [];
   progress.lostStreak = null;
+  progress.resetAt = 0;
+  lastSaved = null;
   SUBJECTS.forEach((subject) => {
     progress.subjects[subject].progress = 0;
   });
@@ -888,6 +997,7 @@ export async function resetAllLearningProgress() {
   if ((await getAuthenticatedLearningUserId()) !== userId) throw new Error('Your account changed. Please sign in again.');
 
   resetProgress();
+  progress.resetAt = Date.now(); // another open copy must not bring the old progress back
   await saveProgress();
   await Promise.all([
     resetLearningEvents(),

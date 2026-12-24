@@ -12,6 +12,52 @@
       ]
     },
     {
+      "id": "2026-12-24-saving-and-pointers",
+      "date": "2026-12-24",
+      "title": "Your lessons and streak are kept",
+      "points": [
+        "Finished lessons and your streak stay saved when you leave the app, and the streak message shows once a day.",
+        "“Work it out” now asks one clear question at a time, and diagrams mark the part you must name more clearly.",
+        "Beat your best 2-minute sprint and the app congratulates you."
+      ]
+    },
+    {
+      "id": "2026-12-24-lesson-pictures",
+      "date": "2026-12-24",
+      "title": "A picture for every lesson",
+      "points": [
+        "Every HB1 and HB2 lesson in the lists now has its own picture, so you can spot it at a glance.",
+        "Molecules, cells, tissues, graphs and more, drawn for GrAte Apex."
+      ]
+    },
+    {
+      "id": "2026-12-24-congratulation-alerts",
+      "date": "2026-12-24",
+      "title": "Congratulations reach your phone",
+      "points": [
+        "When a friend congratulates you, you now get a notification even if the app is closed."
+      ]
+    },
+    {
+      "id": "2026-12-24-anatomy-picture-pages",
+      "date": "2026-12-24",
+      "title": "Anatomy pictures, one page at a time",
+      "points": [
+        "Go through a lesson's pictures page by page, each with what to notice.",
+        "Every embryology section now has a drawing.",
+        "Every part on a diagram now has a short note."
+      ]
+    },
+    {
+      "id": "2026-12-24-quests-auto-tick",
+      "date": "2026-12-24",
+      "title": "Daily quests now tick by themselves",
+      "points": [
+        "Finish any lesson, HB1 included, and Finish a lesson ticks without opening the quest.",
+        "Finish a practice or quiz anywhere and Finish a quiz ticks too."
+      ]
+    },
+    {
       "id": "2026-12-24-hb1-biochemistry-practice",
       "date": "2026-12-24",
       "title": "HB1 and Biochemistry: practise by doing",
@@ -166,6 +212,15 @@
         "Every simulation has three new experiments, and asks for the reason after each prediction and challenge.",
         "The picture and the main number stay in view while you answer, and phones show the organ straight away.",
         "Finished simulations get a tick and come back after a few days so you remember them."
+      ]
+    },
+    {
+      "id": "2026-12-23-congratulate-friends",
+      "date": "2026-12-23",
+      "title": "Congratulate your friends",
+      "points": [
+        "Cheer a friend’s big moment on Connect: a finished topic, a streak, a league promotion or a new level.",
+        "You get 5 XP as a thank-you, and they see it in their bell."
       ]
     },
     {

@@ -18,42 +18,9 @@ import { router } from 'expo-router';
 import { Button } from '@/components/ui/button';
 import { MOTION, SPRING } from '@/constants/motion';
 import { Type, type ThemeColors } from '@/constants/theme';
+import type { StreakCelebrationData } from '@/data/streak-celebration';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
-
-// ── Types ──────────────────────────────────────────────────────────────────────
-
-export type StreakCelebrationData = {
-  streak: number;
-  isNew: boolean; // true = streak grew today, false = already active today
-};
-
-// ── In-memory singleton (no persistence — only for the current session) ─────────
-// progress.ts calls triggerStreakCelebration() once the streak updates.
-// StreakCelebrationWatcher (in _layout.tsx) renders the modal when it fires.
-
-let pendingCelebration: StreakCelebrationData | null = null;
-const celebrationListeners = new Set<(data: StreakCelebrationData | null) => void>();
-
-export function triggerStreakCelebration(data: StreakCelebrationData) {
-  if (data.streak < 1) return;
-  pendingCelebration = data;
-  celebrationListeners.forEach((l) => l(data));
-}
-
-export function clearStreakCelebration() {
-  pendingCelebration = null;
-  celebrationListeners.forEach((l) => l(null));
-}
-
-export function subscribeStreakCelebration(fn: (data: StreakCelebrationData | null) => void) {
-  celebrationListeners.add(fn);
-  return () => { celebrationListeners.delete(fn); };
-}
-
-export function getPendingStreakCelebration() {
-  return pendingCelebration;
-}
 
 // ── Message copy ───────────────────────────────────────────────────────────────
 
