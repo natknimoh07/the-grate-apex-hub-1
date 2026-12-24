@@ -9,7 +9,7 @@ honour each learner's switches in Settings → Notifications.
 | Follow, like, comment | `api/push.mjs` | right after the action | Friend requests / Social engagement |
 | **Battle challenge** ("@x challenged you") | `api/push.mjs`, `kind: 'battle'` | when the challenge is sent | Battles |
 | **Battle result** (won / lost / drawn / declined / "played your battle") | `api/push.mjs`, `kind: 'battle-result'` | when the other player finishes or declines | Battles |
-| **Daily 10** ("Have you done your Daily 10?") | `api/reminders.mjs?job=slots` (GitHub Actions, every hour) | 08:00 the learner's time, if not done today | Learning reminders |
+| **Daily 10** ("Have you done your Daily 10?") | `api/reminders.mjs?job=slots` (Vercel at each slot, GitHub Actions as catch-up) | 08:00 the learner's time, if not done today | Learning reminders |
 | **Spaced review** ("7 topics are due for review") | same | 13:00, if 3 or more topics are due and the review is not done today | Learning reminders |
 | **Your weakest 20** | same | 17:00, if not done today and there are weak questions | Learning reminders |
 | **Streak at risk** ("Your 5-day streak is at risk") or **Stamp a friend** | same | 20:00 (or the learner's own reminder hour): the streak first, otherwise the stamp, unless stamped today | Streak / Learning reminders |
@@ -26,14 +26,17 @@ runs on a schedule and reads every learner's data with a Firebase **service acco
 2. Vercel → Settings → Environment Variables, add (then redeploy):
    * `FIREBASE_SERVICE_ACCOUNT` = the whole JSON file (or that JSON in base64)
    * `CRON_SECRET` = any long random text (Vercel sends it to the cron itself)
-3. **The day's reminders run every hour from GitHub Actions** (`.github/workflows/reminders.yml`),
-   because Vercel's free plan runs a cron only once a day. Add the repo secret **`CRON_SECRET`**
-   (GitHub → the repo → Settings → Secrets and variables → Actions → New repository secret; the same
-   text as `CRON_SECRET` in Vercel). Test it from the Actions tab (Reminders → Run workflow) or with
+3. **The day's reminders** run from Vercel at each of the four slots in Ghana time (`vercel.json`: one cron
+   per slot, because the free plan runs a cron once a day, some time within its hour) and from GitHub
+   Actions (`.github/workflows/reminders.yml`), which serves other time zones and catches up a missed slot.
+   GitHub does not keep to its schedule, so a slot can still be sent up to 3 hours late; what was sent is
+   written to `systemStatus/pushSlots` first, so nothing goes out twice. GitHub needs the repo secret
+   **`CRON_SECRET`** (GitHub → the repo → Settings → Secrets and variables → Actions; the same text as
+   `CRON_SECRET` in Vercel). Test it from the Actions tab (Reminders → Run workflow) or with
    `curl -H "Authorization: Bearer <CRON_SECRET>" "https://grateapex.vercel.app/api/reminders?job=slots&dry=1"`.
-   `vercel.json` still runs `/api/reminders` daily at 18:00 UTC (league nudge and weekly summary on
-   Sundays, and the list of learners' time zones) and, as a fallback, the 17:00 slot at 17:30 UTC,
-   which does nothing while the hourly run is working.
+   Each run's answer says how many learners and devices it reached (`learners`, `pushes`); Vercel also runs
+   `/api/reminders` daily at 18:00 UTC (league nudge and weekly summary on Sundays, and the list of
+   learners' time zones).
 
 Keep the service account private: it can read and write the whole database. Never put it in the app.
 
@@ -77,5 +80,5 @@ does not. If it fails, update `api/_push-logic.mjs` to match.
 
 ## The learner's own limits, and the sound (2026-12-22)
 
-* Settings → Notifications → **Quiet hours** (default 22:00–07:00; equal hours mean none) and **Reminders a day** (1–4, default 4) are saved in the account's notification preferences (`quietFrom`, `quietTo`, `maxPerDay`). The hourly run skips a slot inside the quiet hours (`inQuietHours`) and keeps only the most useful slots for a smaller number (`slotAllowedByLimit`: 3 drops the weakest 20, 2 keeps Daily 10 and the evening one, 1 keeps the Daily 10). Each reminder also has its own switch.
+* Settings → Notifications → **Quiet hours** (default 22:00–07:00; equal hours mean none) and **Reminders a day** (1–4, default 4) are saved in the account's notification preferences (`quietFrom`, `quietTo`, `maxPerDay`). A run skips a slot inside the quiet hours (`inQuietHours`) and keeps only the most useful slots for a smaller number (`slotAllowedByLimit`: 3 drops the weakest 20, 2 keeps Daily 10 and the evening one, 1 keeps the Daily 10). Each reminder also has its own switch.
 * **Sound:** a web app cannot choose the phone's alert sound. Alerts that arrive with the app closed carry GrAte Apex's own buzz (`APEX_VIBRATION` in `public/sw.js`); while the app is open a new alert plays GrAte Apex's own chime (`apexChime` in `src/lib/feedback.ts`, follows Settings → Sounds). A real custom sound outside the app, and a home-screen widget, need a new native Android build (the Trusted Web Activity project in `GRATEAPEX-signing\\package\\source`).

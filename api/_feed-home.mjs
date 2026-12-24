@@ -53,6 +53,7 @@ export class FeedHomeError extends Error {
 }
 
 const ID = /^[A-Za-z0-9_-]{1,128}$/;
+const NEWER_CHECK_EVERY_MS = 10 * 60_000; // how often anyone's feed move looks in the main project for newer posts
 const NEWEST_POSTS = 300; // the feed shows the newest; older posts of other people are not copied
 const SUB_LIMIT = 500; // likes, comments, views and stamp answers kept per post
 const COPY_BATCH = 20;
@@ -277,6 +278,9 @@ export async function moveFeed({ mainDb, homeDb, uid, budgetMs = 7000, now = Dat
   if (!(await moveAuthorPosts({ mainDb, homeDb, authorId: uid, timeUp, friendsCache }))) return { done: false };
 
   // 3. Newer: posts made after the last one copied (by an older version of the app, in the main project).
+  // Asked of the main project at most every NEWER_CHECK_EVERY_MS for everybody together (2026-12-23: every
+  // start and every 5 minutes on the feed, for every learner, helped use up the main project's free reads).
+  if (globalSnap.exists && now() - millisOf(global.checkedAt) < NEWER_CHECK_EVERY_MS) return { done: true };
   const newer = await mainDb.collection('posts').where('createdAt', '>', new Date(latest)).orderBy('createdAt', 'asc').limit(100).get();
   let moved = latest;
   for (const post of newer.docs) {
@@ -284,9 +288,12 @@ export async function moveFeed({ mainDb, homeDb, uid, budgetMs = 7000, now = Dat
     const copied = await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
     if (copied) moved = Math.max(moved, copied.createdAt);
   }
-  if (moved > latest) {
-    latest = moved;
-    await saveGlobal();
+  if (moved > latest) latest = moved;
+  try {
+    await globalRef.set({ done: globalDone, latest, finished: [], checkedAt: new Date(now()), at: new Date() });
+  } catch (error) {
+    // grate-apex-7 out of writes: what was copied stays; the next call just looks again.
+    if (!isQuotaError(error)) throw error;
   }
   return { done: true };
 }

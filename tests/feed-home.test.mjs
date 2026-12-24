@@ -185,18 +185,26 @@ test('one post is copied with its likes, comments and private words, and never o
 test('the move copies the newest posts and every block once, then my posts, then newer posts', async () => {
   const main = fakeProject(mainSeed());
   const home = fakeProject();
-  assert.deepEqual(await moveFeed({ mainDb: main.db, homeDb: home.db, uid: 'a' }), { done: true });
+  let clock = Date.parse('2026-12-24T09:00:00Z');
+  const now = () => clock;
+  assert.deepEqual(await moveFeed({ mainDb: main.db, homeDb: home.db, uid: 'a', now }), { done: true });
   for (const path of ['posts/p1', 'posts/p2', 'posts/p3', 'posts/p1/likes/b', 'blocks/a_c', 'feedMoves/global', 'feedMoves/a']) assert.ok(home.docs.has(path), `${path} is copied`);
   assert.equal(home.docs.get('feedMoves/global').data.done, true);
   assert.equal(home.docs.get('feedMoves/global').data.latest, 3000);
-  // A post made in the main project by an older app version reaches the new feed on the next step.
+  // A post made in the main project by an older app version reaches the new feed at the next look,
+  // which is at most every 10 minutes for everybody together (2026-12-23).
   main.docs.set('posts/p4', { data: { authorUid: 'c', authorName: 'cy', title: 'From an old app', body: 'hello there', createdAt: new Date(5000), visibility: 'everyone' }, fields: { __raw: { authorUid: 'c', authorName: 'cy', title: 'From an old app', body: 'hello there', createdAt: new Date(5000), visibility: 'everyone' } } });
-  await moveFeed({ mainDb: main.db, homeDb: home.db, uid: 'b' });
+  clock += 5 * 60_000;
+  await moveFeed({ mainDb: main.db, homeDb: home.db, uid: 'a', now });
+  assert.ok(!home.docs.has('posts/p4'), 'not looked for within 10 minutes');
+  clock += 6 * 60_000;
+  await moveFeed({ mainDb: main.db, homeDb: home.db, uid: 'b', now });
   assert.ok(home.docs.has('posts/p4'));
   assert.equal(home.docs.get('feedMoves/global').data.latest, 5000);
   // Asking again changes nothing.
   const before = home.docs.size;
-  await moveFeed({ mainDb: main.db, homeDb: home.db, uid: 'a' });
+  clock += 11 * 60_000;
+  await moveFeed({ mainDb: main.db, homeDb: home.db, uid: 'a', now });
   assert.equal(home.docs.size, before);
 });
 

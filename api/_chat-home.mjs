@@ -163,6 +163,7 @@ export async function addGroupMember({ mainDb, homeDb, uid, groupId, friendId })
 // in the app can read it) so a move cut short by the time limit carries on.
 const COPY_BATCH = 20;
 const MESSAGE_LIMIT = 50000; // per conversation (the move carries on in steps, so long chats are copied whole)
+const NEWER_LIMIT = 500; // messages left in the main project after the first copy, per later move
 
 async function copyDocs(homeDb, items) {
   let created = 0;
@@ -176,9 +177,39 @@ async function copyOne(mainDb, homeDb, path) {
   return snap.exists;
 }
 
+const millisOf = (value) => {
+  const time = value instanceof Date ? value.getTime() : typeof value === 'number' ? value : Date.parse(String(value ?? ''));
+  return Number.isFinite(time) ? time : 0;
+};
+const newestOf = (docs, start = 0) => docs.reduce((most, item) => Math.max(most, millisOf(item.data().createdAt)), start);
+
+/**
+ * A chat or group already copied whole for one member is not read again in full for the next (2026-12-23:
+ * each member of a group used to read all its messages from the main project, which used up its free daily
+ * reads). The marker chatCopies/{kind}_{id} here (nothing in the app reads it) keeps the time of the newest
+ * message copied; later moves copy only messages newer than that (left in the main project by older app
+ * versions), an empty answer costing one read.
+ */
+async function copyNewerMessages({ mainDb, homeDb, base, markerRef, marker }) {
+  const since = millisOf(marker.newest);
+  const newer = await mainDb.collection(`${base}/messages`).where('createdAt', '>', new Date(since)).orderBy('createdAt', 'asc').limit(NEWER_LIMIT).get();
+  await copyOne(mainDb, homeDb, base);
+  if (newer.docs.length) {
+    await copyDocs(homeDb, newer.docs.map((item) => ({ path: `${base}/messages/${item.id}`, fields: item.fields })));
+    await markerRef.set({ done: true, newest: new Date(newestOf(newer.docs, since)), at: new Date() });
+  }
+  return { done: true };
+}
+
 /** Copies one chat or group (and what hangs off it). Returns { done, token } when the time ran out. */
 async function copyConversation({ mainDb, homeDb, kind, id, resume, timeUp }) {
   const base = `${kind}/${id}`;
+  const markerRef = homeDb.doc(`chatCopies/${kind}_${id}`);
+  if (!resume) {
+    const marker = (await markerRef.get()).data?.() ?? {};
+    if (marker.done === true) return copyNewerMessages({ mainDb, homeDb, base, markerRef, marker });
+  }
+  let newest = millisOf(resume?.newest);
   if (!resume) {
     await copyOne(mainDb, homeDb, base);
     if (kind === 'chats') await copyOne(mainDb, homeDb, `friendStreaks/${id}`);
@@ -192,11 +223,13 @@ async function copyConversation({ mainDb, homeDb, kind, id, resume, timeUp }) {
   do {
     const page = await mainDb.collection(`${base}/messages`).list(300, token);
     await copyDocs(homeDb, page.docs.map((item) => ({ path: `${base}/messages/${item.id}`, fields: item.fields })));
+    newest = newestOf(page.docs, newest);
     copied += page.docs.length;
     token = page.nextPageToken ?? undefined;
     if (token && (copied >= MESSAGE_LIMIT)) token = undefined;
-    if (token && timeUp()) return { done: false, token, copied };
+    if (token && timeUp()) return { done: false, token, copied, newest };
   } while (token);
+  await markerRef.set({ done: true, newest: new Date(newest), at: new Date() });
   return { done: true };
 }
 
@@ -234,7 +267,7 @@ export async function moveChats({ mainDb, homeDb, uid, budgetMs = 7000, now = Da
       finished.add(key);
       current = null;
     } else {
-      current = { key, token: result.token, copied: result.copied };
+      current = { key, token: result.token, copied: result.copied, newest: result.newest ? new Date(result.newest) : null };
       await save({});
       return { done: false };
     }

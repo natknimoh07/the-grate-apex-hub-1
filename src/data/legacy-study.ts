@@ -109,6 +109,7 @@ let lessonList: Promise<LegacyLessonMeta[]> | null = null;
 // reads used up: Firebase then keeps retrying quietly for about ten seconds), and every HB1 course
 // page waited behind it (2026-12-18, "I tap and it takes a while before something opens").
 const SLOW_LIST_MS = 3000;
+const LESSON_LIST_KEEP_MS = 12 * 60 * 60_000;
 
 /** Every original lesson's title and sections (the list is open to any signed-in student). */
 export function loadLegacyLessonList(): Promise<LegacyLessonMeta[]> {
@@ -119,13 +120,24 @@ export function loadLegacyLessonList(): Promise<LegacyLessonMeta[]> {
       if (list?.length) return list;
       throw error;
     };
-    const fromDatabase = () => getDocs(collection(db, 'lessons'))
-      .then((snap) => snap.docs.map((item) => ({ ...(item.data() as Omit<LegacyLessonMeta, 'id'>), id: item.id, course: item.id.split('-')[0] })))
-      .then((list) => {
-        void writeOffline('lesson-list', list);
-        return list;
-      })
-      .catch(saved);
+    // The whole list is one read per lesson in the main project, and it was asked at every start (the
+    // Learn page's next step for HB1, Study, Find anything), which helped use up the project's free daily
+    // reads (2026-12-23). The list changes rarely, so a copy saved in the last LESSON_LIST_KEEP_MS is used
+    // as it is; after that the database is asked again (and its answer saved).
+    const fromDatabase = async () => {
+      const savedAt = Number(await readOffline<number>('lesson-list-at')) || 0;
+      if (Date.now() - savedAt < LESSON_LIST_KEEP_MS) {
+        const list = await readOffline<LegacyLessonMeta[]>('lesson-list');
+        if (list?.length) return list;
+      }
+      return getDocs(collection(db, 'lessons'))
+        .then((snap) => snap.docs.map((item) => ({ ...(item.data() as Omit<LegacyLessonMeta, 'id'>), id: item.id, course: item.id.split('-')[0] })))
+        .then((list) => {
+          void writeOffline('lesson-list', list).then((ok) => (ok ? writeOffline('lesson-list-at', Date.now()) : false));
+          return list;
+        })
+        .catch(saved);
+    };
     // The late answer still saves the newest copy for next time.
     const fromDatabaseOrSaved = () => answerOrFallback(
       fromDatabase(),

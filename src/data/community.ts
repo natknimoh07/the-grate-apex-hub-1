@@ -894,7 +894,7 @@ function toStory(uid: string, id: string, d: Record<string, any>): CommunityStor
 // The stories strip costs one query per person followed: kept a few minutes, so moving
 // around the app doesn't read them all again (2026-10-26, the free plan's daily reads).
 // Posting or deleting my own story clears it.
-const STORIES_KEEP_MS = 3 * 60_000;
+const STORIES_KEEP_MS = 10 * 60_000; // one read per followed learner each time (2026-12-23: 3 minutes was too often for the main project)
 let storiesCache: { uid: string; at: number; list: Promise<CommunityStory[]> } | null = null;
 
 export async function listLiveStories(): Promise<CommunityStory[]> {

@@ -48,6 +48,19 @@ async function liveNotes(): Promise<UpdateNote[]> {
   return response.ok ? parseUpdateNotes(await response.json()) : [];
 }
 
+// At most once a day (owner, 2026-12-23: "fewer updates"): on a day with many new versions, every "Update now"
+// restarted the app and its start-up reads used up the main Firebase project's free daily reads. The popup
+// (or, on a busy page, the chip) is offered at most every OFFER_EVERY_MS per device; in between a new version
+// waits in Settings → Help → App updates, and the app opened afresh starts on it anyway.
+const OFFERED_KEY = 'grateapex_update_offered_at';
+const OFFER_EVERY_MS = 24 * 60 * 60_000;
+const offeredRecently = () => {
+  try { return typeof localStorage !== 'undefined' && Date.now() - (Number(localStorage.getItem(OFFERED_KEY)) || 0) < OFFER_EVERY_MS; } catch { return false; }
+};
+const saveOffered = () => {
+  try { localStorage.setItem(OFFERED_KEY, String(Date.now())); } catch { /* private window: offered again next time */ }
+};
+
 // "Later" is remembered for this visit only (the tab), so the next visit can ask again.
 const readLater = () => {
   try { return typeof sessionStorage === 'undefined' ? false : sessionStorage.getItem(LATER_KEY) === '1'; } catch { return false; }
@@ -63,6 +76,9 @@ export function AppUpdateWatcher() {
   const update = useAppUpdate();
   const [open, setOpen] = useState(false);
   const [later, setLater] = useState(readLater);
+  // Whether this visit offers the update it found (at most once a day per device, see OFFER_EVERY_MS).
+  const [offered, setOffered] = useState(false);
+  const offeredFor = useRef<string | null>(null);
   const busyRef = useRef(false);
   const laterRef = useRef(later);
   const shownFor = useRef<string | null>(null);
@@ -88,8 +104,15 @@ export function AppUpdateWatcher() {
         if (!live || live === current) return;
         const notes = notesSince(await liveNotes().catch(() => []), BUILT_WITH_NOTES);
         setAppUpdate({ ready: true, notes, version: live });
-        // The popup once per version, never on a busy page, and not again after "Later" this visit.
-        if (!busyRef.current && !laterRef.current && shownFor.current !== live) {
+        // Offered (popup or chip) at most once a day; Settings → Help → App updates always has it.
+        if (offeredFor.current !== live) {
+          if (offeredFor.current === null && offeredRecently()) return;
+          offeredFor.current = live;
+          saveOffered();
+          setOffered(true);
+        }
+        // The popup once a visit, never on a busy page, and not again after "Later" this visit.
+        if (!busyRef.current && !laterRef.current && shownFor.current === null) {
           shownFor.current = live;
           setOpen(true);
         }
@@ -130,7 +153,7 @@ export function AppUpdateWatcher() {
 
   return (
     <>
-      {update.ready && !open && !later ? (
+      {update.ready && offered && !open && !later ? (
         <Interactive onPress={() => setOpen(true)} accessibilityRole="button" accessibilityLabel="Update ready. See what is new" style={styles.chip}>
           <Icon name="download" size={15} color={colors.primaryText} />
           <Text style={styles.chipText}>Update ready</Text>

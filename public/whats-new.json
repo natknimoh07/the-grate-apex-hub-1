@@ -12,6 +12,16 @@
       ]
     },
     {
+      "id": "2026-12-24-reminders",
+      "date": "2026-12-24",
+      "title": "Study reminders now arrive",
+      "points": [
+        "Daily 10, spaced review, weakest 20 and streak reminders were not being sent. They are again.",
+        "Choose which ones you get, your quiet hours and how many a day in Settings, under Notifications.",
+        "“Update ready” now shows at most once a day."
+      ]
+    },
+    {
       "id": "2026-12-23-micrograph-drills",
       "date": "2026-12-23",
       "title": "Micrograph drills: learn to read slides",

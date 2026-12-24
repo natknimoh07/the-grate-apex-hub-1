@@ -1,20 +1,21 @@
 // GET /api/reminders
 //   Authorization: Bearer <CRON_SECRET>      (Vercel adds this itself when CRON_SECRET is set)
-//   ?job=slots              the day's reminders (see below); run EVERY HOUR by GitHub Actions
-//                           (.github/workflows/reminders.yml), because Vercel's free plan runs a cron only once a day
+//   ?job=slots              the day's reminders (see below). Vercel runs it once at each of the four hours in Ghana
+//                           time (vercel.json; the free plan allows each cron once a day), and GitHub Actions
+//                           (.github/workflows/reminders.yml) through the day for other time zones and as a catch-up
 //   ?job=streak | review | league | weekly   run only one job (for testing)
 //   no job                  the daily Vercel run: the league nudge and the weekly summary on Sundays, and a refresh of
-//                           the time zones the hourly run looks at (it sends no reminder itself)
+//                           the time zones the slot runs look at (it sends no reminder itself)
 //   ?dry=1                 count who WOULD be alerted, send nothing
-//   ?via=vercel            the fallback Vercel run of the slots; it does nothing while GitHub Actions has run in the last 3 hours
-//   ?force=1               run the slots again in an hour that already ran
+//   ?via=vercel            only says who asked (kept in the state as lastRunBy)
+//   ?force=1               send the slots of this hour again, even if they were sent
 //
 // THE DAY'S SLOTS (owner, 2026-12-22): reminders go out through the day in each learner's own time, at most four
 // a day, each about one thing: 08:00 Daily 10, 13:00 spaced review, 17:00 weakest 20, 20:00 streak at risk or
 // stamp a friend. A slot is skipped when its habit is already done (the app writes the ticks to
 // progress/{uid}.synced.quests), when the learner switched it off, or when nothing is waiting. The rules are in
 // _push-logic.mjs (slotMessage). Reads: the run first reads one small document (systemStatus/pushSlots: the time
-// zones learners are in) and stops at once when no learner is at a slot hour; otherwise it reads only learners
+// zones learners are in and the slots already sent) and stops at once when nothing is left to send; otherwise it reads only learners
 // active in the last two weeks (a query, not the whole collection).
 //
 // Scheduled pushes that no learner's app can send for itself, because the
@@ -35,7 +36,7 @@
 import webpush from 'web-push';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
-import { inQuietHours, inReminderHours, isSundayLocal, leagueNudge, leagueWeek, localDay, localWeekStart, mergeDevices, pushAddress, REVIEW_MIN_DUE, reviewDueCount, SLOT_AWAY_DAYS, slotAllowedByLimit, slotAtHour, slotHoursToCheck, slotMessage, streakAtRisk, weeklySummary } from './_push-logic.mjs';
+import { inQuietHours, inReminderHours, isSundayLocal, leagueNudge, leagueWeek, localDay, localWeekStart, mergeDevices, dueSlot, openSlotKeys, pushAddress, REVIEW_MIN_DUE, recentSlotKeys, reviewDueCount, SLOT_AWAY_DAYS, slotAllowedByLimit, slotKey, slotMessage, streakAtRisk, weeklySummary } from './_push-logic.mjs';
 
 // The live site: notification pictures must be full addresses.
 const SITE = 'https://grateapex.vercel.app';
@@ -336,29 +337,31 @@ async function leagueJob(token, now) {
 
 // ── The day's slots ───────────────────────────────────────────────────
 const STATE_PATH = '/systemStatus/pushSlots';
-const HOUR_MS = 3_600_000;
 
+/** What the last runs wrote down. A read that fails stops the run: sending without it could send a reminder twice. */
 async function readSlotState(token) {
-  try {
-    const response = await api(token, STATE_PATH);
-    return response.ok ? fieldsOf(await response.json()) : {};
-  } catch {
-    return {};
-  }
+  const response = await api(token, STATE_PATH);
+  if (response.status === 404) return { state: {}, version: null };
+  if (!response.ok) throw new Error(`Could not read the reminders already sent (${response.status}).`);
+  const doc = await response.json();
+  return { state: fieldsOf(doc), version: doc.updateTime ?? null };
 }
 
-const intArray = (values) => ({ arrayValue: { values: values.map((value) => ({ integerValue: String(Math.round(value)) })) } });
+const fieldValue = (value) =>
+  Array.isArray(value) ? { arrayValue: { values: value.map(fieldValue) } } : typeof value === 'string' ? { stringValue: value } : { integerValue: String(Math.round(value)) };
 
-async function writeSlotState(token, patch) {
-  const fields = {};
-  for (const [key, value] of Object.entries(patch)) {
-    fields[key] = Array.isArray(value) ? intArray(value) : typeof value === 'string' ? { stringValue: value } : { integerValue: String(Math.round(value)) };
-  }
+/**
+ * Saves part of the state. With `version` it saves only over the state that was read: false means another run
+ * saved first (or the database refused), so this run must look again before it sends anything.
+ */
+async function writeSlotState(token, patch, version) {
+  const mask = Object.keys(patch).map((field) => `updateMask.fieldPaths=${encodeURIComponent(field)}`).join('&');
+  const only = version === undefined ? '' : version ? `&currentDocument.updateTime=${encodeURIComponent(version)}` : '&currentDocument.exists=false';
+  const fields = Object.fromEntries(Object.entries(patch).map(([key, value]) => [key, fieldValue(value)]));
   try {
-    const mask = Object.keys(fields).map((field) => `updateMask.fieldPaths=${encodeURIComponent(field)}`).join('&');
-    await api(token, `${STATE_PATH}?${mask}`, { method: 'PATCH', body: JSON.stringify({ fields }) });
+    return (await api(token, `${STATE_PATH}?${mask}${only}`, { method: 'PATCH', body: JSON.stringify({ fields }) })).ok;
   } catch {
-    // The next run simply reads an older state.
+    return false;
   }
 }
 
@@ -380,19 +383,15 @@ async function activeLearners(token, now) {
   return (await response.json()).filter((row) => row.document).map((row) => ({ id: idOf(row.document), ...fieldsOf(row.document) }));
 }
 
+const keysIn = (state) => (Array.isArray(state.sentSlots) ? state.sentSlots.filter((key) => typeof key === 'string') : []);
+const zonesIn = (state) => (Array.isArray(state.zones) && state.zones.length ? state.zones.map(Number) : [0]);
+const hoursIn = (state) => (Array.isArray(state.extraHours) ? state.extraHours.map(Number) : []);
+
 async function slotsJob(token, now, { via, force, dry, noSend }) {
-  const state = await readSlotState(token);
-  if (!noSend && via === 'vercel' && now - (Number(state.lastExternalRunAt) || 0) < 3 * HOUR_MS) return { skipped: 'the hourly run is working', jobs: [] };
-  const hourKey = new Date(now).toISOString().slice(0, 13);
-  if (!noSend && !force && !dry && state.lastHour === hourKey) return { skipped: 'this hour already ran', jobs: [] };
-  const zones = Array.isArray(state.zones) && state.zones.length ? state.zones.map(Number) : [0];
-  const hours = slotHoursToCheck(Array.isArray(state.extraHours) ? state.extraHours.map(Number) : []);
-  const someoneAtASlot = zones.some((tz) => hours.has(localDay(now, tz).hour));
-  const stamp = dry || noSend ? {} : { lastHour: hourKey, lastRunAt: now, ...(via === 'vercel' ? {} : { lastExternalRunAt: now }) };
-  if (!someoneAtASlot && !noSend) {
-    if (Object.keys(stamp).length) await writeSlotState(token, stamp);
-    return { skipped: 'no learner is at a slot hour', jobs: [] };
-  }
+  let { state, version } = await readSlotState(token);
+  const sent = new Set(force ? [] : keysIn(state));
+  // One read is all an hour with nothing to send costs.
+  if (!noSend && !openSlotKeys(now, zonesIn(state), hoursIn(state)).some((key) => !sent.has(key))) return { skipped: 'nothing to send at this hour', jobs: [] };
 
   const candidates = await activeLearners(token, now);
   const users = await usersWithDevices(token, candidates.map((item) => item.id), ['webPush', 'preferences.notification_preferences']);
@@ -407,19 +406,27 @@ async function slotsJob(token, now, { via, force, dry, noSend }) {
     seenZones.add(tz);
     if (Number.isInteger(devices[0].hour)) seenHours.add(devices[0].hour);
     if (noSend) continue;
-    const { key, hour } = localDay(now, tz);
-    const slot = slotAtHour(hour, typeof devices[0].hour === 'number' ? devices[0].hour : undefined);
-    if (!slot) continue;
+    const { key: today, hour } = localDay(now, tz);
+    const due = dueSlot(hour, typeof devices[0].hour === 'number' ? devices[0].hour : undefined);
+    if (!due) continue;
+    const key = slotKey(today, tz, due.start);
+    if (sent.has(key)) continue;
     // The learner's own limits (Settings → Notifications): quiet hours and reminders a day.
     const limits = user?.preferences?.notification_preferences ?? {};
-    if (inQuietHours(hour, limits.quietFrom, limits.quietTo) || !slotAllowedByLimit(slot, limits.maxPerDay)) continue;
-    pending.push({ item, user, tz, today: key, slot });
+    if (inQuietHours(hour, limits.quietFrom, limits.quietTo) || !slotAllowedByLimit(due.slot, limits.maxPerDay)) continue;
+    pending.push({ item, user, tz, today, slot: due.slot, key });
   }
+  const seen = { zones: [...seenZones], extraHours: [...seenHours] };
+  if (noSend) {
+    if (!dry) await writeSlotState(token, seen);
+    return { checked: candidates.length, zones: seen.zones, jobs: [] };
+  }
+
   // Review counts are read only for those in the midday slot.
   const midday = pending.filter((entry) => entry.slot === 'midday');
   const schedules = midday.length ? await getMany(token, 'progress', midday.map((entry) => entry.item.id), ['reviewSchedule']) : new Map();
-  const jobs = [];
-  for (const { item, user, tz, today, slot } of pending) {
+  let jobs = [];
+  for (const { item, user, tz, today, slot, key } of pending) {
     const message = slotMessage(slot, {
       today, tz, now,
       lastActivityDate: item.lastActivityDate,
@@ -431,10 +438,22 @@ async function slotsJob(token, now, { via, force, dry, noSend }) {
     const devices = devicesFor(user, message.kind, message.pref);
     if (!devices.length) continue;
     const { kind, pref, image, ...rest } = message;
-    jobs.push({ devices, payload: { ...rest, ...(image ? { image: `${SITE}/images/push/${image}.png` } : {}) } });
+    jobs.push({ slot: key, devices, payload: { ...rest, ...(image ? { image: `${SITE}/images/push/${image}.png` } : {}) } });
   }
-  if (!dry) await writeSlotState(token, { ...stamp, zones: [...seenZones], extraHours: [...seenHours] });
-  return { checked: candidates.length, zones: [...seenZones], jobs };
+
+  // Write down what is about to go out, before it goes out. If another run got there first, look again and
+  // send only what it did not. If it cannot be written down, nothing is sent (the next run tries again).
+  const open = openSlotKeys(now, [...zonesIn(state), ...seen.zones], [...hoursIn(state), ...seen.extraHours]);
+  for (let attempt = 0; !dry; attempt++) {
+    const stamp = { ...seen, sentSlots: recentSlotKeys([...new Set([...keysIn(state), ...open])], now), lastRunAt: now, lastRunBy: via || 'github' };
+    if (await writeSlotState(token, stamp, version)) break;
+    if (attempt === 2) throw new Error('Could not write down the reminders, so none were sent.');
+    ({ state, version } = await readSlotState(token));
+    const taken = new Set(keysIn(state));
+    if (!force) jobs = jobs.filter((job) => !taken.has(job.slot));
+    if (!jobs.length) return { skipped: 'another run sent these', jobs: [] };
+  }
+  return { checked: candidates.length, zones: seen.zones, jobs };
 }
 
 export default async function handler(req, res) {
@@ -456,7 +475,7 @@ export default async function handler(req, res) {
   const runStreak = only === 'streak'; // the once-a-day versions; the slots replace them
   const runReview = only === 'review';
   const runSlots = only === 'slots';
-  const via = req.query?.via === 'vercel' ? 'vercel' : 'github';
+  const via = String(req.query?.via ?? '').startsWith('vercel') ? 'vercel' : 'github';
   const runLeague = only ? only === 'league' : new Date(now).getUTCDay() === 0; // Sundays
   const runWeekly = only ? only === 'weekly' : new Date(now).getUTCDay() === 0; // Sundays (each learner's own Sunday evening is checked inside)
   webpush.setVapidDetails('https://grateapex.vercel.app', publicKey, privateKey);
@@ -468,7 +487,7 @@ export default async function handler(req, res) {
       const { jobs, ...info } = await slotsJob(token, now, { via, force: req.query?.force === '1', dry, noSend: false });
       report.slots = { ...info, ...(await sendAll(jobs, dry)) };
     } else if (!only) {
-      // The daily Vercel run: keep the list of learners' time zones fresh for the hourly run.
+      // The daily Vercel run: keep the list of learners' time zones fresh for the slot runs.
       const { jobs, ...info } = await slotsJob(token, now, { via: 'vercel', force: true, dry, noSend: true });
       report.zones = info;
     }
