@@ -48,7 +48,7 @@ func _defaults() -> Dictionary:
 		"xp": 0,
 		"stats": _default_stats(),
 		"achievements": {},
-		"settings": {"sfx": true, "music": true, "volume": 0.8, "music_volume": 0.4, "theme": "auto", "reduced_motion": false},
+		"settings": {"sfx": true, "music": true, "volume": 0.8, "music_volume": 0.4, "theme": "auto", "reduced_motion": false, "seen_help": false},
 		"leaderboard": [],
 		"stars": {},       # "<pack>:<level>" -> best stars of the word-part levels
 		"repairs": {},     # missed TERM -> {due, step, at}: comes back after 1, 3, 7, 21 days

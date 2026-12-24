@@ -1,0 +1,224 @@
+{
+"floor": {
+"color": "#ffffff",
+"pattern": "terrazzo",
+"rough": 0.32,
+"shine": 0.5
+},
+"wall": {
+"color": "#efe9d8",
+"pattern": "plaster",
+"rough": 0.9,
+"shine": 0.2
+},
+"dado": {
+"color": "#a9cbbb",
+"pattern": "plaster",
+"rough": 0.45,
+"shine": 0.4
+},
+"line": {
+"color": "#3f7f6b",
+"pattern": "",
+"rough": 0.5,
+"shine": 0.4
+},
+"skirting": {
+"color": "#6d7f78",
+"pattern": "",
+"rough": 0.5,
+"shine": 0.4
+},
+"ceiling": {
+"color": "#f3f1ea",
+"pattern": "",
+"rough": 0.95,
+"shine": 0.1
+},
+"lamp": {
+"color": "#ffffff",
+"pattern": "",
+"rough": 1,
+"shine": 0
+},
+"white": {
+"color": "#eef0ef",
+"pattern": "",
+"rough": 0.4,
+"shine": 0.5
+},
+"cream": {
+"color": "#e9e2cf",
+"pattern": "",
+"rough": 0.42,
+"shine": 0.5
+},
+"blue": {
+"color": "#4d7fa6",
+"pattern": "",
+"rough": 0.45,
+"shine": 0.5
+},
+"steel": {
+"color": "#aeb6bb",
+"pattern": "",
+"rough": 0.28,
+"shine": 0.9
+},
+"chrome": {
+"color": "#c9d0d4",
+"pattern": "",
+"rough": 0.16,
+"shine": 1.0
+},
+"dark": {
+"color": "#23292e",
+"pattern": "",
+"rough": 0.5,
+"shine": 0.4
+},
+"rubber": {
+"color": "#33383c",
+"pattern": "",
+"rough": 0.8,
+"shine": 0.2
+},
+"wood": {
+"color": "#a9774a",
+"pattern": "wood",
+"rough": 0.5,
+"shine": 0.4
+},
+"sheet": {
+"color": "#f1f3f2",
+"pattern": "linen",
+"rough": 0.95,
+"shine": 0.15
+},
+"blanket": {
+"color": "#3f6d9c",
+"pattern": "knit",
+"rough": 1,
+"shine": 0.1
+},
+"blanket2": {
+"color": "#7f9f7a",
+"pattern": "knit",
+"rough": 1,
+"shine": 0.1
+},
+"drape": {
+"color": "#c9d8c4",
+"pattern": "linen",
+"rough": 0.95,
+"shine": 0.1
+},
+"mattress": {
+"color": "#dfe7ea",
+"pattern": "linen",
+"rough": 0.8,
+"shine": 0.2
+},
+"tile": {
+"color": "#f4f6f5",
+"pattern": "tiles",
+"rough": 0.18,
+"shine": 0.6
+},
+"ceramic": {
+"color": "#fbfbf9",
+"pattern": "",
+"rough": 0.12,
+"shine": 0.7
+},
+"red": {
+"color": "#c23b34",
+"pattern": "",
+"rough": 0.45,
+"shine": 0.5
+},
+"yellow": {
+"color": "#edbd27",
+"pattern": "",
+"rough": 0.42,
+"shine": 0.5
+},
+"green": {
+"color": "#3a8f63",
+"pattern": "",
+"rough": 0.5,
+"shine": 0.4
+},
+"cork": {
+"color": "#b98d5d",
+"pattern": "plaster",
+"rough": 0.95,
+"shine": 0.1
+},
+"paper": {
+"color": "#f7f4ea",
+"pattern": "",
+"rough": 0.9,
+"shine": 0.1
+},
+"paper2": {
+"color": "#f3dc8c",
+"pattern": "",
+"rough": 0.9,
+"shine": 0.1
+},
+"paper3": {
+"color": "#bfdcec",
+"pattern": "",
+"rough": 0.9,
+"shine": 0.1
+},
+"water": {
+"color": "#cfe6ee",
+"pattern": "",
+"rough": 0.1,
+"shine": 0.7
+},
+"seat": {
+"color": "#3c6f8f",
+"pattern": "",
+"rough": 0.5,
+"shine": 0.4
+},
+"door": {
+"color": "#7fa79a",
+"pattern": "",
+"rough": 0.5,
+"shine": 0.4
+},
+"glass": {
+"color": "#d8ebee",
+"pattern": "",
+"rough": 0.08,
+"shine": 0.8
+},
+"screen": {
+"color": "#ffffff",
+"pattern": "",
+"rough": 0.3,
+"shine": 0.4
+},
+"outside": {
+"color": "#ffffff",
+"pattern": "",
+"rough": 1,
+"shine": 0
+},
+"curtain": {
+"color": "#7fb0b4",
+"pattern": "linen",
+"rough": 0.95,
+"shine": 0.1
+},
+"fluid": {
+"color": "#eaf3f3",
+"pattern": "",
+"rough": 0.1,
+"shine": 0.8
+}
+}
