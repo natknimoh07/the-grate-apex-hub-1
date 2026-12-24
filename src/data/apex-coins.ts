@@ -230,6 +230,12 @@ export async function catchUpLessonCoins(lessons: readonly { id: string; xp: num
   const none = { lessons: 0, coins: 0 };
   if (!user) return none;
   const settled = new Set<string>(JSON.parse((await AsyncStorage.getItem(SETTLED_KEY(user.uid)).catch(() => null)) ?? '[]') as string[]);
+  // The server did not know the sign language lessons on their first day (2026-12-24):
+  // any it refused then are asked for once more.
+  if (!settled.has('gsl-recheck')) {
+    for (const id of [...settled]) if (id.startsWith('gsl-')) settled.delete(id);
+    settled.add('gsl-recheck');
+  }
   const todo = lessons.filter((lesson) => LESSON_ID.test(lesson.id) && !settled.has(lesson.id));
   if (!todo.length) return none;
   // The lessons already paid (one read per entry, once per device).
