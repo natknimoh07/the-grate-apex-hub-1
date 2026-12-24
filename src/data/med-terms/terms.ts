@@ -1,5 +1,5 @@
-// Med Term Builder: the word parts and the terms built from them. British spelling; every term is a
-// word the lessons use (tests/med-term-builder.test.mjs checks it). Meanings are standard dictionary ones.
+// Med Term Scramble: the word parts and the terms built from them. British spelling; every term is a
+// word the lessons use (tests/med-terms.test.mjs checks it). Meanings are standard dictionary ones.
 //
 // PARTS: "the spellings of one part = its meaning = where it stands" (front, root, end).
 // PACKS: "part|part|part ; what the term means ; a patient or a fact, without the term".

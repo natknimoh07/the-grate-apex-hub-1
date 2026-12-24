@@ -32,7 +32,7 @@ import { friendlyError } from '@/lib/errors';
 // questions and a difficulty. A battle is a live room refereed by the server
 // (components/social/battle-room.tsx, data/battle-rooms.ts). Battles from before then
 // (each played in your own time) are kept under "Earlier".
-/** Every class can race on medical terms (questions from Med Term Builder). */
+/** Every class can race on medical terms (questions from Med Term Scramble). */
 const MEDICAL_TERMS = { id: 'med-terms', name: 'Medical terms' };
 
 export function BattlesCard() {
@@ -65,7 +65,7 @@ export function BattlesCard() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // `/social?battle=<course id>`: straight to a new battle on that course (Med Term Builder's race button).
+  // `/social?battle=<course id>`: straight to a new battle on that course (Med Term Scramble's race button).
   const { battle: wanted } = useLocalSearchParams<{ battle?: string }>();
   useEffect(() => {
     if (!wanted) return;

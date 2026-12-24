@@ -272,6 +272,7 @@ export function featureForAwardKey(key: string): FeatureId | null {
   if (key.startsWith('apex:')) return 'apexChallenge';
   if (key.startsWith('review:')) return 'review';
   if (key.startsWith('practice:label-diagram:')) return 'label';
+  if (key.startsWith('practice:game:')) return 'games';
   if (key.startsWith('practice:ai-questions:')) return 'ai';
   const course = /^practice:hb:[^:]+:(.+):[^:]+$/.exec(key);
   if (course) {

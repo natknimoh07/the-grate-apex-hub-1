@@ -1,7 +1,9 @@
 import { GamePlayer } from '@/components/explore/game-player';
-import { OLD_MED_TERM_SCRAMBLE } from '@/data/games';
+import { getStudyGame } from '@/data/games';
 
-// Plays the first Med Term Scramble (public/game-builds/med-term-scramble/); the page itself is GamePlayer.
+const game = getStudyGame('med-term-scramble')!;
+
+// Plays Med Term Scramble (public/game-builds/med-term-scramble/); the page itself is GamePlayer.
 export default function MedTermScrambleScreen() {
-  return <GamePlayer game={OLD_MED_TERM_SCRAMBLE} />;
+  return <GamePlayer game={game} />;
 }

@@ -1,17 +1,9 @@
-// Run the Cell: which levels a map has, and what its Run and Fix levels ask. Everything comes from
-// data/pathways (the lessons' own facts). Pure; tests/run-the-cell.test.mjs.
+// Pathway Lab: what the Run it and Fix it levels of a map ask. Everything comes from
+// data/pathways (the lessons' own facts). Pure; tests/pathway-lab-maps.test.mjs.
 import { blockedSteps, buildsUp, chainOf, type Currency, type Pathway, type Signal, wordsOf } from '@/data/pathways/types';
 import type { Rng } from '@/data/worked-problems/types';
 
-import { type Board, shuffled } from './board';
-
-export type LevelId = 'steps' | 'substances' | 'run' | 'fix';
-export const LEVELS: Record<LevelId, { title: string; detail: string }> = {
-  steps: { title: 'Build it', detail: 'Put every step in its place. Some cards do not belong.' },
-  substances: { title: 'Fill it', detail: 'The steps are there. Now place what they make.' },
-  run: { title: 'Run it', detail: 'Count the energy, then answer the signals.' },
-  fix: { title: 'Fix it', detail: 'Something broke. Find it from the patient.' },
-};
+import { shuffled } from './board';
 
 const stepCell = (pathway: Pathway, enzyme: string) => pathway.steps.findIndex((step) => step.enzyme === enzyme) * 2 + 1;
 
@@ -74,10 +66,4 @@ export function faults(pathway: Pathway, rng: Rng, most = 5): Fault[] {
     ask: wordsOf(pathway).askUp,
     up: buildsUp(pathway, step.enzyme).map((name) => chain.indexOf(name) * 2).filter((cell) => cell >= 0),
   }));
-}
-
-export function levelsOf(board: Board): LevelId[] {
-  const pathway = board.pathway;
-  if (!pathway) return ['steps', 'substances'];
-  return ['steps', 'substances', ...(runTasks(pathway).length >= 2 ? (['run'] as const) : []), 'fix'];
 }

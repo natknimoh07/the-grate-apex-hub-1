@@ -1,6 +1,6 @@
-import { type Href, useFocusEffect } from 'expo-router';
+import { type Href, router, useFocusEffect } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { createElement, useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { BackLink } from '@/components/learning/nav-bits';
@@ -9,6 +9,8 @@ import { Button } from '@/components/ui/button';
 import { PageHeader, Screen } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import { type ThemeColors } from '@/constants/theme';
+import { answerGame } from '@/data/game-progress';
+import { parseGameMessage } from '@/data/game-progress-rules';
 import { LIVE_SITE, type StudyGame } from '@/data/games';
 import { usePageZoomPreference } from '@/data/settings';
 import { useDisplayName } from '@/data/user';
@@ -19,7 +21,9 @@ const GAMES_HREF = '/games' as string as Href;
 
 // Plays a study game (a Godot web build in public/game-builds/, listed in src/data/games.ts).
 // The learner's name and light/dark choice are passed to the game in the URL.
-// The game keeps its own progress in this browser, and once played it also
+// Pathway Lab and Med Term Scramble also tell the app their progress and finished levels
+// (data/game-progress.ts), so stars follow the account and levels earn XP. Each game keeps
+// a copy in this browser, and once played it also
 // opens with no connection (public/sw.js keeps a copy).
 // Like a chat, the game takes the whole screen: no bottom bar, no card around it.
 export function GamePlayer({ game }: { game: StudyGame }) {
@@ -29,8 +33,7 @@ export function GamePlayer({ game }: { game: StudyGame }) {
   const query = new URLSearchParams({ theme: scheme === 'dark' ? 'dark' : 'light', ...(name ? { name } : {}) }).toString();
   // The live site serves play.html as /play (clean URLs), so ask for /play there
   // and skip the redirect; `npm run web` only knows the real file name.
-  const build = game.buildPath ?? '';
-  const page = isLocalPreview() ? build : build.replace(/\.html$/, '');
+  const page = isLocalPreview() ? game.buildPath : game.buildPath.replace(/\.html$/, '');
   const src = `${page}?${query}`;
   // Settings → Appearance → page zoom scales the whole page; the game is drawn
   // at its own sharpness, so it is set back to 100% (otherwise it is resampled and blurry).
@@ -50,6 +53,25 @@ export function GamePlayer({ game }: { game: StudyGame }) {
     };
   }, []));
 
+  // Only this game's own frame, on this same site, is listened to.
+  const frame = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (Platform.OS !== 'web') return;
+    const onMessage = (event: MessageEvent) => {
+      const from = frame.current?.contentWindow;
+      if (!from || event.source !== from || event.origin !== window.location.origin) return;
+      const message = parseGameMessage(event.data);
+      if (message?.type === 'open') router.push('/social?battle=med-terms' as Href);
+      else if (message) {
+        void answerGame(game, message)
+          .then((reply) => { if (reply) from.postMessage({ to: 'grateapex-game', ...reply }, window.location.origin); })
+          .catch(() => undefined); // not saved now: the game keeps its own copy and sends it again
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [game]);
+
   if (Platform.OS === 'web') {
     return (
       <View style={styles.page}>
@@ -57,12 +79,15 @@ export function GamePlayer({ game }: { game: StudyGame }) {
           <BackLink fallback={GAMES_HREF} label="Back to Games" />
           <Text style={styles.barTitle} numberOfLines={1}>{game.title}</Text>
         </View>
-        {open ? createElement('iframe', {
-          src,
-          title: game.title,
-          allow: 'autoplay; fullscreen',
-          style: { flex: 1, width: '100%', minHeight: 0, border: 0, display: 'block', backgroundColor: game.loadingColor, ...(pageZoom !== 100 ? { zoom: 100 / pageZoom } : null) },
-        }) : null}
+        {open ? (
+          <iframe
+            ref={frame}
+            src={src}
+            title={game.title}
+            allow="autoplay; fullscreen"
+            style={{ flex: 1, width: '100%', minHeight: 0, border: 0, display: 'block', backgroundColor: game.loadingColor, ...(pageZoom !== 100 ? { zoom: 100 / pageZoom } : null) }}
+          />
+        ) : null}
       </View>
     );
   }

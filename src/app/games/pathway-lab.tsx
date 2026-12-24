@@ -1,7 +1,9 @@
 import { GamePlayer } from '@/components/explore/game-player';
-import { OLD_PATHWAY_LAB } from '@/data/games';
+import { getStudyGame } from '@/data/games';
 
-// Plays the first Pathway Lab (public/game-builds/pathway-lab/); the page itself is GamePlayer.
+const game = getStudyGame('pathway-lab')!;
+
+// Plays Pathway Lab (public/game-builds/pathway-lab/); the page itself is GamePlayer.
 export default function PathwayLabScreen() {
-  return <GamePlayer game={OLD_PATHWAY_LAB} />;
+  return <GamePlayer game={game} />;
 }

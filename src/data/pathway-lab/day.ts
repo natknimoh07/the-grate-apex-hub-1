@@ -1,4 +1,4 @@
-// Run the Cell, the last level: one liver from dinner to starvation. The learner sets every valve for
+// Pathway Lab, the last level: one liver from dinner to starvation. The learner sets every valve for
 // each state. From the lesson "How It All Connects" (biochemistry-connects): its table of four states.
 
 export type Valve = { id: string; name: string; does: string };

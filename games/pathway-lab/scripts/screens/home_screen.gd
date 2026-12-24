@@ -39,15 +39,17 @@ func build() -> void:
 	holder.add_theme_constant_override("margin_right", int(maxf(0.0, column_width() - 460.0)))
 	holder.add_child(metro)
 	head.add_child(holder)
-	head.add_child(UI.label("Pick a pathway, then drag the missing enzymes and steps into place or put the whole sequence in order. Tap any step to read a short explanation. New here? Open a pathway and choose Learn it first.", 16, "muted"))
+	head.add_child(UI.label("Pick a pathway, then rebuild it: fill the gaps or put every step in order. Fifteen of them also run: follow the energy, answer the signals and find what is broken in a patient. New here? Open a pathway and choose Learn it first.", 16, "muted"))
 
 	_progress_strip()
 	_daily_card()
-	_weak_card()
+	if not _repair_card():
+		_weak_card()
+	_day_card()
 
 	var filt := UI.vbox(10)
 	content.add_child(filt)
-	var opts: Array = [["All", "All"]]
+	var opts: Array = [["All", "All"], ["Run and fix", "Run and fix"]]
 	for s in PD.subjects:
 		opts.append([s, s])
 	filt.add_child(UI.chips(opts, _filter, func(v): _filter = String(v); _refresh()))
@@ -82,7 +84,7 @@ func _progress_strip() -> void:
 	content.add_child(row)
 	var done := PD.pathways.filter(func(p): return SaveData.completed(String(p["id"]))).size()
 	_mini_stat(row, "%d / %d" % [done, PD.pathways.size()], "Pathways complete")
-	_mini_stat(row, "%d / %d" % [SaveData.stars_total(), PD.pathways.size() * 6], "Stars")
+	_mini_stat(row, "%d / %d" % [SaveData.stars_total(), PD.stars_possible(PD.pathways)], "Stars")
 	_mini_stat(row, str(SaveData.daily_streak()), "Daily streak")
 
 
@@ -125,6 +127,41 @@ func _daily_card() -> void:
 	v.add_child(UI.label(String(p["blurb"]), 15, "muted"))
 	_route(v, p, col)
 	_ignore_mouse(v)
+
+
+## Steps missed on earlier days that are waiting to be asked again.
+func _repair_card() -> bool:
+	var n := SaveData.due_steps().size()
+	if n == 0:
+		return false
+	_tap_card("hint", "warn", "%d step%s to repair" % [n, "" if n == 1 else "s"], "You missed %s before. Steps come back after 1, 3, 7 and 21 days until they stick." % ("it" if n == 1 else "them"),
+		func(): Router.go("repair"))
+	return true
+
+
+func _day_card() -> void:
+	var st := int(SaveData.data["day"])
+	var h := _tap_card("clock", "accent", "One liver, from dinner to starvation", "Set every pathway on or off as a meal turns into a fast, then meet a patient with no insulin.",
+		func(): Router.go("day"))
+	if st > 0:
+		h.add_child(UI.stars(st, 14))
+		h.move_child(h.get_child(-1), 2)
+
+
+func _tap_card(icon: String, color: String, title: String, about: String, action: Callable) -> HBoxContainer:
+	var card := ClickCard.new(Style.c(color))
+	content.add_child(card)
+	card.pressed.connect(action)
+	var h := UI.hbox(12)
+	card.add_child(h)
+	h.add_child(UI.icon(icon, 26, color))
+	var v := UI.vbox(2)
+	h.add_child(v)
+	v.add_child(UI.label(title, 17, "fg", "bold"))
+	v.add_child(UI.label(about, 14, "muted"))
+	h.add_child(UI.icon("right", 20, "muted"))
+	_ignore_mouse(h)
+	return h
 
 
 func _weak_card() -> void:
@@ -186,9 +223,11 @@ func _card(p: Dictionary) -> Control:
 	top.add_child(UI.spacer())
 	if SaveData.is_studied(pid):
 		top.add_child(UI.icon("book", 16, "muted"))
+	if p.get("full", false):
+		top.add_child(UI.pill("Run · Fix", "good"))
 	if pid == PD.daily_id():
 		top.add_child(UI.pill("Today", "warn"))
-	v.add_child(UI.label(String(p["name"]), 21, "fg", "display"))
+	v.add_child(UI.label(String(p["name"]), 21 if String(p["name"]).length() < 26 else 18, "fg", "display"))
 	var blurb := UI.label(String(p["blurb"]), 13, "muted")
 	blurb.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(blurb)
@@ -198,15 +237,16 @@ func _card(p: Dictionary) -> Control:
 	var ne := PD.enzyme_count(p)
 	var txt := "%d steps" % (p["nodes"] as Array).size()
 	if ne > 0:
-		txt += " · %d enzymes" % ne
+		txt += " · %d enzyme%s" % [ne, "" if ne == 1 else "s"]
 	var best := SaveData.best_any(pid)
 	if best > 0:
 		txt += " · best %d" % best
 	meta.add_child(UI.label(txt, 12, "muted", "mono", false))
 	meta.add_child(UI.spacer())
-	var st := maxi(SaveData.stars(pid, "fill"), SaveData.stars(pid, "arrange"))
+	var st := SaveData.stars_of(p)
 	if st > 0:
-		meta.add_child(UI.stars(st, 14))
+		meta.add_child(UI.label("%d / %d" % [st, PD.modes(p).size() * 3], 12, "muted", "mono", false))
+		meta.add_child(UI.stars(1, 14, 1))
 	_ignore_mouse(v)
 	return card
 

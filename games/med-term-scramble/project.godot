@@ -17,6 +17,7 @@ GameData="*res://scripts/autoload/game_data.gd"
 SaveData="*res://scripts/autoload/save_data.gd"
 Style="*res://scripts/autoload/style.gd"
 Audio="*res://scripts/autoload/audio.gd"
+AppLink="*res://scripts/autoload/app_link.gd"
 Net="*res://scripts/autoload/net.gd"
 Router="*res://scripts/autoload/router.gd"
 

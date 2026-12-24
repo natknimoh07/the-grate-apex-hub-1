@@ -10,10 +10,113 @@ func check(ok: bool, what: String) -> void:
 		printerr("FAIL ", what)
 
 
+## Run it and Fix it: every question points at real cells, and every map is drawn with neighbours side by side.
+func _full() -> void:
+	var full := PD.pathways.filter(func(p): return p.get("full", false))
+	check(full.size() == 15, "15 full pathways")
+	for p in full:
+		var n: int = (p["nodes"] as Array).size()
+		var name := String(p["name"])
+		check(PD.modes(p).has("fix"), "%s can be fixed" % name)
+		for t in p["tasks"]:
+			for c in (t["cells"] if t["kind"] == "tap" else t["accept"] + [t["cell"]]):
+				check(int(c) % 2 == 1 and int(c) < n, "%s: task cell %s is a step" % [name, c])
+		for f in p["faults"]:
+			check(int(f["cell"]) % 2 == 1 and int(f["cell"]) < n and not (f["up"] as Array).is_empty(), "%s: fault %s" % [name, f["name"]])
+			for u in f["up"]:
+				check(int(u) % 2 == 0 and f["levels"][str(int(u))] == "high", "%s: what piles up is a substance shown as high" % name)
+		for cols in [2, 4]:
+			var l := FlowMap.layout(n, int(p["ring"]), cols)
+			var seen := {}
+			for s in l["spots"]:
+				check(not seen.has(s) and s.x >= 0 and s.x < cols, "%s: one place each, %d columns" % [name, cols])
+				seen[s] = true
+			for e in l["edges"]:
+				var d: Vector2i = (l["spots"][e.x] - l["spots"][e.y]).abs()
+				check(d.x + d.y == 1, "%s: cells %d and %d are neighbours (%d columns)" % [name, e.x, e.y, cols])
+
+
+## Plays Run it and Fix it to the end through the screen itself: once perfectly, once always wrong.
+func _screens() -> void:
+	var root := Control.new()
+	add_child(root)
+	Router.setup(root)
+	var play := func(p: Dictionary, mode: String, right: bool) -> Dictionary:
+		var s: Control = load("res://scripts/screens/flow_screen.gd").new()
+		s.set("params", {"pid": p["id"], "mode": mode})
+		s.size = Vector2(420, 780)
+		add_child(s)
+		var guard := 0
+		while guard < 200:
+			guard += 1
+			var it: Dictionary = s.items[s.turn]
+			var last: bool = s.turn + 1 >= s.items.size()
+			match s.stage:
+				"ask":
+					var cells: Array = s._answers(it)
+					if right:
+						for c in cells:
+							s._tap(c)
+					else:
+						s._tap(range(1, p["nodes"].size(), 2).filter(func(c): return not s._accepted(it).has(c))[0])
+					if s.stage == "ask":
+						s._check()
+				"way":
+					s._way(it["effect"])
+				"find":
+					s._tap(int(it["cell"]) if right else (3 if int(it["cell"]) == 1 else 1))
+				"pile":
+					s._tap(int(it["up"][0]) if right else range(0, p["nodes"].size(), 2).filter(func(c): return not (it["up"] as Array).has(float(c)))[0])
+				"after":
+					if last:
+						break
+					s._next()
+		var out := {"misses": s.misses, "turns": s.turn + 1, "items": s.items.size(), "stage": s.stage}
+		s.queue_free()
+		return out
+	for p in PD.pathways.filter(func(q): return q.get("full", false)):
+		for mode in ["run", "fix"]:
+			if not PD.modes(p).has(mode):
+				continue
+			var a: Dictionary = play.call(p, mode, true)
+			check(a["stage"] == "after" and a["turns"] == a["items"] and a["misses"] == 0, "%s %s: played perfectly (%s)" % [p["name"], mode, a])
+			var b: Dictionary = play.call(p, mode, false)
+			check(b["stage"] == "after" and b["turns"] == b["items"] and b["misses"] >= b["items"], "%s %s: played badly still ends (%s)" % [p["name"], mode, b])
+	await get_tree().process_frame
+
+
+## Stars, repairs and what goes to the account.
+func _progress() -> void:
+	var keep := SaveData.data.duplicate(true)
+	SaveData.reset_progress()
+	var p := PD.get_pathway("full-glycolysis")
+	SaveData.record_round({"pid": p["id"], "mode": "run", "score": 500, "stars": 2, "win": true, "missed": [1], "clean": [3]})
+	var key := "full-glycolysis|" + String(p["nodes"][1]["n"])
+	check(SaveData.stars_total() == 2 and SaveData.completed(p["id"]), "a run counts")
+	check(SaveData.data["repairs"].has(key) and SaveData.due_steps().is_empty(), "a missed step waits until tomorrow")
+	SaveData.data["repairs"][key]["due"] = AppLink.day(-1)
+	check(SaveData.due_steps() == [key], "then it is due")
+	SaveData.answer_repair(key, true)
+	check(SaveData.data["repairs"][key]["due"] == AppLink.day(3) and SaveData.due_steps().is_empty(), "right: back in 3 days")
+	var sent := SaveData.shared_progress()
+	check(sent["numbers"]["s:full-glycolysis:run"] == 2, "stars go to the account")
+	SaveData._take_in({"epoch": sent["epoch"], "numbers": {"s:tca:fix": 3, "s:full-glycolysis:run": 1}, "repairs": {}})
+	check(SaveData.stars("tca", "fix") == 3 and SaveData.stars("full-glycolysis", "run") == 2, "the better stars of two devices")
+	SaveData._take_in({"epoch": float(sent["epoch"]) + 1.0, "numbers": {}, "repairs": {}})
+	check(SaveData.stars_total() == 0, "a reset on another device clears this one")
+	# a second learner on the same browser does not get the first one's stars
+	SaveData.data["owner"] = "first"
+	SaveData._take_in({"owner": "first", "epoch": SaveData.data["epoch"], "numbers": {"s:tca:drop": 2}, "repairs": {}})
+	check(int(SaveData.data["stars"].get("tca:drop", 0)) == 2, "the same learner keeps the stars")
+	SaveData._take_in({"owner": "second", "epoch": 0, "numbers": {"s:tca:drop": 1}, "repairs": {}})
+	check(SaveData.data["stars"] == {"tca:drop": 1} and SaveData.data["owner"] == "second", "another learner starts from their own account")
+	SaveData.data = keep
+
+
 func _ready() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7
-	check(PD.pathways.size() == 70, "70 pathways loaded (%d)" % PD.pathways.size())
+	check(PD.pathways.size() == 73, "73 pathways loaded (%d)" % PD.pathways.size())
 	var steps := 0
 	for p in PD.pathways:
 		var n: int = (p["nodes"] as Array).size()
@@ -66,6 +169,13 @@ func _ready() -> void:
 				a.move(cur, target)
 			check(a.check() == n and a.over and a.win, "%s %s: sorted order wins" % [name, diff])
 			check(a.stars() == 3 if a.wrong + a.hints_used <= 1 else a.stars() == 2, "%s: arrange stars" % name)
+		# every decoy: not in the pathway under another spelling
+		for d in PD.decoys(p, ["e", "m", "s", "r"], 3, rng):
+			for nd in p["nodes"]:
+				check(PD.plain(d["n"]) != PD.plain(nd["n"]), "%s: decoy %s is really a step" % [name, d["n"]])
+	_full()
+	await _screens()
+	_progress()
 	# timing out
 	var p0: Dictionary = PD.pathways[0]
 	var t := PathwayRound.new(p0, "fill", "standard")

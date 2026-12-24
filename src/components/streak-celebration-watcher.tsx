@@ -1,4 +1,6 @@
+import { usePathname } from 'expo-router';
 import { useEffect, useState } from 'react';
+
 import { StreakCelebrationModal } from '@/components/streak-celebration';
 import {
   clearStreakCelebration,
@@ -14,6 +16,8 @@ export function StreakCelebrationWatcher() {
     () => getPendingStreakCelebration()
   );
 
+  const inGame = usePathname().startsWith('/games/');
+
   useEffect(() => {
     return subscribeStreakCelebration((next) => setData(next));
   }, []);
@@ -23,7 +27,8 @@ export function StreakCelebrationWatcher() {
     setData(null);
   }
 
-  if (!data) return null;
+  // Never over a game being played: it waits until the learner leaves the game.
+  if (!data || inGame) return null;
 
   return <StreakCelebrationModal data={data} onDismiss={dismiss} />;
 }

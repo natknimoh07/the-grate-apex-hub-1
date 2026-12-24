@@ -35,7 +35,7 @@ export function warmUpGame(buildPath: string) {
 export function useGameWarmUp() {
   useEffect(() => {
     if (Platform.OS !== 'web') return;
-    const timer = setTimeout(() => STUDY_GAMES.forEach((game) => { if (game.buildPath) warmUpGame(game.buildPath); }), 2500);
+    const timer = setTimeout(() => STUDY_GAMES.forEach((game) => warmUpGame(game.buildPath)), 2500);
     return () => clearTimeout(timer);
   }, []);
 }

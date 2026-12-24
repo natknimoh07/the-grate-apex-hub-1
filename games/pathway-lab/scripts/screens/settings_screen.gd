@@ -52,7 +52,7 @@ func build() -> void:
 
 	var danger := UI.card(content, 10)
 	danger.add_child(UI.label("PROGRESS", 11, "muted", "mono", false))
-	danger.add_child(UI.label("Your scores, stars and studied pathways are kept on this device.", 14, "muted"))
+	danger.add_child(UI.label("Your scores, stars and studied pathways are kept on this device" + (" and on your GrAte Apex account." if AppLink.inside else "."), 14, "muted"))
 	var reset := UI.button("Reset all progress", "ghost", 44)
 	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	reset.pressed.connect(func():

@@ -6,6 +6,8 @@ const SCREENS := {
 	"modes": "res://scripts/screens/modes_screen.gd",
 	"setup": "res://scripts/screens/setup_screen.gd",
 	"cases": "res://scripts/screens/cases_screen.gd",
+	"packs": "res://scripts/screens/packs_screen.gd",
+	"parts": "res://scripts/screens/parts_screen.gd",
 	"game": "res://scripts/screens/game_screen.gd",
 	"results": "res://scripts/screens/results_screen.gd",
 	"multi": "res://scripts/screens/multiplayer_screen.gd",
@@ -62,7 +64,7 @@ func _fade_to(alpha: float) -> void:
 
 func _on_style_changed() -> void:
 	host.theme = Style.theme
-	if current and current_name != "game":
+	if current and current_name not in ["game", "parts"]:
 		var n := current_name
 		var p := current_params
 		current.queue_free()

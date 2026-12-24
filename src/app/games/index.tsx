@@ -124,7 +124,7 @@ export default function GamesScreen() {
       <Card tone="muted" style={styles.note}>
         <Icon name="info" size={18} color={colors.textSecondary} />
         <Text style={styles.noteText}>
-          Run the Cell and Med Term Builder keep your stars on your account, on every device. Golden Hour saves its progress in this browser. Once you have opened a game it also plays without a connection.
+          Pathway Lab and Med Term Scramble keep your stars on your account, on every device. Golden Hour saves its progress in this browser. Once you have opened a game it also plays without a connection.
         </Text>
       </Card>
     </Screen>

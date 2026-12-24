@@ -17,12 +17,13 @@ func build() -> void:
 	var pid := String(p["id"])
 	var mode := String(s["mode"])
 	var win := bool(s["win"])
+	var timed_mode := mode in ["fill", "arrange"]
 
 	top_bar("‹ Pathways", "home")
 	var head := UI.vbox(6)
 	content.add_child(head)
-	head.add_child(UI.eyebrow("%s · %s · %s" % [p["name"], "Fill the gaps" if mode == "fill" else "Arrange the order", PathwayRound.DIFFICULTY[s["difficulty"]]["label"]]))
-	head.add_child(UI.title("Pathway complete" if win else "Time's up", 44))
+	head.add_child(UI.eyebrow(" · ".join(PackedStringArray([p["name"], PD.MODES[mode]["title"]] + ([PathwayRound.DIFFICULTY[s["difficulty"]]["label"]] if timed_mode else [])))))
+	head.add_child(UI.title("Pathway complete" if timed_mode and win else {"run": "It runs", "fix": "All patients seen"}[mode] if win else "Time's up", 44))
 
 	var row := UI.flow(12)
 	head.add_child(row)
@@ -32,6 +33,7 @@ func build() -> void:
 		row.add_child(UI.pill("New best", "warn"))
 	if bool(params.get("daily", false)):
 		row.add_child(UI.pill("Today's pathway done · %d-day streak" % SaveData.daily_streak(), "good"))
+	row.add_child(XpNote.new())
 	head.add_child(UI.label(_verdict(), 16, "muted"))
 
 	var grid := GridContainer.new()
@@ -42,24 +44,33 @@ func build() -> void:
 	content.add_child(grid)
 	var score_label := _stat(grid, "0", "Score")
 	_stat(grid, "%d%%" % int(s["accuracy"]), "Accuracy")
-	var tu := int(s["time_used"])
-	_stat(grid, ("%d:%02d" % [tu / 60, tu % 60]) if bool(s["timed"]) else "No clock", "Time used")
-	_stat(grid, "%d / %d" % [int(s["hints_used"]), PathwayRound.HINTS], "Hints used")
+	if timed_mode:
+		var tu := int(s["time_used"])
+		_stat(grid, ("%d:%02d" % [tu / 60, tu % 60]) if bool(s["timed"]) else "No clock", "Time used")
+		_stat(grid, "%d / %d" % [int(s["hints_used"]), PathwayRound.HINTS], "Hints used")
+	else:
+		_stat(grid, str(int(s["wrong"])), "Misses")
+		_stat(grid, str(int(s["best_combo"])), "Best run")
 	_count_up(score_label, int(s["score"]))
 
 	var btns := UI.flow(10)
 	content.add_child(btns)
 	var again := UI.button("Play again", "primary", 48)
-	again.pressed.connect(func(): Router.go("play", {"pid": pid, "mode": mode, "difficulty": s["difficulty"]}))
+	again.pressed.connect(func(): PD.play(pid, mode, {"difficulty": s["difficulty"]} if timed_mode else {}))
 	btns.add_child(again)
 	var missed: Array = s.get("missed", [])
 	if not missed.is_empty():
 		var pr := UI.button("Practise the %d missed step%s" % [missed.size(), "" if missed.size() == 1 else "s"], "soft", 48)
-		pr.pressed.connect(func(): Router.go("play", {"pid": pid, "mode": "fill", "difficulty": s["difficulty"], "focus": missed}))
+		pr.pressed.connect(func(): Router.go("play", {"pid": pid, "mode": "fill", "focus": missed}.merged({"difficulty": s["difficulty"]} if timed_mode else {})))
 		btns.add_child(pr)
-	var other := "arrange" if mode == "fill" else "fill"
-	var ob := UI.button("Try " + ("Arrange the order" if other == "arrange" else "Fill the gaps"), "ghost", 48)
-	ob.pressed.connect(func(): Router.go("play", {"pid": pid, "mode": other, "difficulty": s["difficulty"]}))
+	# the next way to play this pathway, one not won yet if there is one
+	var ways: Array = PD.modes(p)
+	var at := ways.find(mode)
+	var rest: Array = ways.slice(at + 1) + ways.slice(0, at)
+	var unwon := rest.filter(func(m): return SaveData.stars(pid, m) == 0)
+	var other := String((unwon if not unwon.is_empty() else rest)[0])
+	var ob := UI.button("Next: " + String(PD.MODES[other]["title"]), "ghost", 48)
+	ob.pressed.connect(func(): PD.play(pid, other))
 	btns.add_child(ob)
 	var home := UI.button("Choose another pathway", "ghost", 48)
 	home.pressed.connect(func(): Router.go("home"))
@@ -104,7 +115,7 @@ func _verdict() -> String:
 	var extra := (" Best run: %d in a row." % combo) if combo >= 3 else ""
 	match st:
 		3:
-			return "Clean run: at most one slip." + extra
+			return ("Clean run: at most one slip." if String(s["mode"]) in ["fill", "arrange"] else "Clean run: not one miss.") + extra
 		2:
 			return "Nearly there: a few slips. One more go for three stars." + extra
 	return "Done, with several slips. Learn it first, then come back for more stars." + extra

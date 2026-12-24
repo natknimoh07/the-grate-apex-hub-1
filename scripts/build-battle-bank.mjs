@@ -22,7 +22,7 @@ import { join } from 'node:path';
 
 import { getSubjectTopics, getTopicQuestions } from '@/data/curriculum';
 import { HB2_COURSES } from '@/data/hb2-study';
-import { battleQuestions, TERM_PACKS } from '@/data/med-term-builder';
+import { battleQuestions, TERM_PACKS } from '@/data/med-terms';
 import { plainText } from '@/data/legacy-questions';
 import { OTHER_PAST_TOPIC, PAST_TOPICS } from '@/data/past-question-topics';
 import { makeRng } from '@/data/worked-problems/types';
@@ -158,7 +158,7 @@ export function buildBattleBanks() {
     courses.push(summary(id, source.name, all, sorted));
   }
 
-  // Medical terms, from Med Term Builder (src/data/med-term-builder): open to every class.
+  // Medical terms, from Med Term Scramble (src/data/med-terms): open to every class.
   const terms = battleQuestions(makeRng);
   files['med-terms'] = { id: 'med-terms', name: 'Medical terms', questions: terms };
   courses.push(summary('med-terms', 'Medical terms', terms, new Map(TERM_PACKS.map((pack) => [pack.id, pack.title]))));
