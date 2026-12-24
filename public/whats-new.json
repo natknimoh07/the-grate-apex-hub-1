@@ -12,6 +12,15 @@
       ]
     },
     {
+      "id": "2026-12-24-quests-auto-tick",
+      "date": "2026-12-24",
+      "title": "Daily quests now tick by themselves",
+      "points": [
+        "Finish any lesson, HB1 included, and Finish a lesson ticks without opening the quest.",
+        "Finish a practice or quiz anywhere and Finish a quiz ticks too."
+      ]
+    },
+    {
       "id": "2026-12-24-hb1-biochemistry-practice",
       "date": "2026-12-24",
       "title": "HB1 and Biochemistry: practise by doing",

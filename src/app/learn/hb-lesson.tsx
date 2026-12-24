@@ -55,6 +55,7 @@ import {
   plainText,
   saveLegacySectionProgress,
 } from '@/data/legacy-study';
+import { markQuest } from '@/data/daily-quest';
 import { completeLesson, useProgress } from '@/data/progress';
 import { finishLesson } from '@/data/learning/actions';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -184,6 +185,8 @@ function LegacyLessonScreen() {
   async function finishHb1() {
     const xp = lessonCompletionXp(undefined);
     const awarded = await completeLesson(meta!.id, 'biochemistry', xp, undefined, meta!.title);
+    // Daily quest "Finish a lesson" (finishLesson does the same for HB2 lessons, even on a repeat).
+    void markQuest('lesson').catch(() => undefined);
     if (awarded) setPendingXpReward({ amount: xp, message: `Lesson completed · ${meta!.title}` });
     const session = getLessonSession(meta!.id);
     if (session) saveLessonSession({ ...session, phase: 'complete' });
