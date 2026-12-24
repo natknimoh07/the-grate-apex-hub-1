@@ -115,5 +115,5 @@ it('sentence and fact questions are sound, and the right answer is not the longe
     assert.ok(right < 1.5 * others || right - others < 8, `the right answer stands out: ${question.ask}`);
     return right > others;
   });
-  assert.ok(longest.length / facts.length <= 0.25, `longest is right in ${longest.length} of ${facts.length}: ${longest.map((q) => q.ask).join(' | ')}`);
+  assert.ok(longest.length / facts.length <= 0.15, `longest is right in ${longest.length} of ${facts.length}: ${longest.map((q) => q.ask).join(' | ')}`);
 });
