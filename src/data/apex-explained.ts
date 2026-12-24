@@ -5,13 +5,16 @@
 // stored in the app or on Cloudinary. To add a video, add one entry to APEX_VIDEOS
 // with its 11-character YouTube id (the part after "watch?v=").
 
-export type ApexSubjectId = 'physiology' | 'biochemistry' | 'anatomy' | 'chemistry';
+export type ApexSubjectId = 'physiology' | 'biochemistry' | 'anatomy' | 'chemistry' | 'genetics' | 'psychology' | 'statistics';
 
 export const APEX_SUBJECTS: readonly { id: ApexSubjectId; label: string }[] = [
   { id: 'physiology', label: 'Physiology' },
   { id: 'biochemistry', label: 'Biochemistry' },
   { id: 'anatomy', label: 'Anatomy' },
   { id: 'chemistry', label: 'Chemistry' },
+  { id: 'genetics', label: 'Cells and genetics' },
+  { id: 'psychology', label: 'Psychology' },
+  { id: 'statistics', label: 'Statistics' },
 ];
 
 export type ApexChapter = { at: string; label: string };

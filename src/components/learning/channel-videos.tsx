@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
+import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
@@ -10,6 +11,9 @@ import { watchUrl } from '@/data/apex-explained';
 import { channelVideosFor } from '@/data/channel-videos';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
+/** How many show before "Show more". */
+const FIRST = 2;
+
 // Videos by other YouTube teachers that match a lesson, each credited to its channel.
 // Nothing loads from YouTube until one is tapped. Shows nothing for a lesson with none.
 export function ChannelVideos({ lessonId }: { lessonId?: string }) {
@@ -17,10 +21,13 @@ export function ChannelVideos({ lessonId }: { lessonId?: string }) {
   const colors = useTheme();
   const videos = channelVideosFor(lessonId);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [allFor, setAllFor] = useState<string | undefined>();
   if (!videos.length) return null;
+  // One left over is shown, not hidden behind a button.
+  const shown = allFor === lessonId || videos.length <= FIRST + 1 ? videos : videos.slice(0, FIRST);
   return (
     <View style={styles.wrap}>
-      {videos.map((video) => {
+      {shown.map((video) => {
         const open = openId === video.id;
         return (
           <View key={video.id} style={styles.wrap}>
@@ -48,6 +55,7 @@ export function ChannelVideos({ lessonId }: { lessonId?: string }) {
           </View>
         );
       })}
+      {shown.length < videos.length ? <Button label={`Show ${videos.length - shown.length} more videos`} variant="secondary" onPress={() => setAllFor(lessonId)} /> : null}
     </View>
   );
 }

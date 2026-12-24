@@ -10,6 +10,7 @@ it('every channel video has a valid, unique id, a title and its channel', () => 
   for (const video of CHANNEL_VIDEOS) {
     assert.ok(isYoutubeId(video.id), video.id);
     assert.ok(video.title.trim() && video.channel.trim(), video.id);
+    assert.doesNotMatch(video.title, /\p{Extended_Pictographic}|#\w/u, video.title);
     assert.equal(videoById(video.id), undefined, `${video.id} is one of our own videos`);
   }
 });
@@ -21,6 +22,7 @@ it('lessons with channel videos exist, and every video listed is known', async (
   for (const [lessonId, ids] of Object.entries(CHANNEL_LESSON_VIDEOS)) {
     assert.ok(real.has(lessonId), `no lesson called ${lessonId}`);
     assert.equal(channelVideosFor(lessonId).length, ids.length, lessonId);
+    assert.equal(new Set(ids).size, ids.length, lessonId);
   }
   assert.deepEqual(channelVideosFor(undefined), []);
 });

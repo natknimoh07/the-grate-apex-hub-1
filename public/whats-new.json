@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-24-more-teachers",
+      "date": "2026-12-24",
+      "title": "545 more videos from seven teachers",
+      "points": [
+        "Medicosis, Dirty Medicine, Andrey K, Noted Anatomist and more now sit inside the lessons they match.",
+        "Practical picture tests for anatomy and histology are there too.",
+        "Explore → Apex Explained → Other teachers: choose a teacher or a subject, or search."
+      ]
+    },
+    {
       "id": "2026-12-24-video-pages",
       "date": "2026-12-24",
       "title": "New pages for videos and sign language",
