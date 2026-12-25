@@ -8,7 +8,7 @@ import type { LegacyThemeDef } from '@/data/legacy-themes';
 export const CHRISTMAS_THEME: LegacyThemeDef = {
   id: 'christmas', icon: '🎄', name: 'Christmas', desc: 'Santa rides past a snowy peak, under red, green and gold lights.', unlock: 0, light: false, ach: 'xmas',
   bg1: '#1245c4', bg2: '#0e3596', bg3: '#0b2c86', ink: '#ffffff', silver: '#d3dffb', dim: '#a9bdf0',
-  panel: 'rgba(255,255,255,0.07)', panelBrd: 'rgba(255,214,120,0.32)', accent: '#fdc00a', gold: '#ffd34d',
+  panel: 'rgba(255,255,255,0.07)', panelBrd: 'rgba(255,214,120,0.32)', accent: '#fdc00a', gold: '#ffd34d', highlight: '#214cb0',
 };
 
 // Browsers keep these pictures for a year (vercel.json), so a changed picture needs a new name (-v2).

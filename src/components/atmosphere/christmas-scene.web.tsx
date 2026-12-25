@@ -30,7 +30,7 @@ const CSS = `
 [data-xmas="foot"]{opacity:.85}
 [data-xmas="page"]:not([data-lively]) [data-xmas="foot"]{opacity:.6}
 [data-xmas="page"]>[data-xmas="snow"]{opacity:.6}
-[data-xmas="page"][data-glass] [data-xmas="foot"],[data-xmas="page"][data-glass]>[data-xmas="snow"]{opacity:.4}
+[data-xmas="page"][data-faint] [data-xmas="foot"],[data-xmas="page"][data-faint]>[data-xmas="snow"]{opacity:.4}
 [data-xmas="lights"]{background-image:url(${ART.lights.phone});animation:gaXmasGlow 1900ms ease-in-out infinite alternate}
 @media (min-width:600px){
   [data-xmas="sky"]{height:max(294px,14.6vw);background-image:url(${ART.sky.wide});background-size:max(100%,2016px) 100%}
@@ -80,7 +80,7 @@ export function ChristmasPage({ glass = false }: { glass?: boolean }) {
   useChristmasCss();
   const lively = usePathname() === '/';
   return (
-    <div aria-hidden data-xmas="page" data-lively={lively ? '' : undefined} data-glass={glass ? '' : undefined}>
+    <div aria-hidden data-xmas="page" data-lively={lively ? '' : undefined} data-faint={glass ? '' : undefined}>
       <div data-xmas="sky" />
       <div data-xmas="foot" />
       {lively && !glass ? <div data-xmas="lights" /> : null}
