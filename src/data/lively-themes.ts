@@ -20,6 +20,8 @@ export type LivelyScene = {
   drift?: LivelyDrift;
   /** How much of the top (of 290) may go out of sight on large screens. Less where the sky holds something. */
   spareSky?: number;
+  /** Legacy keeps its own page look: its words are light where OrigiNate's are dark, so one soft drawing can't suit both. */
+  notOnLegacyPages?: boolean;
   /** This film is as wide as the laptop picture, so nothing beside it stands still. */
   wideFilm?: boolean;
 };
@@ -41,7 +43,7 @@ export const LIVELY_SCENES: Readonly<Record<`${ThemeFamily}:${string}`, LivelySc
   'legacy:desert': { art: 'desert', about: 'Camels crossing the dunes as the sand blows.', drift: 'sand', spareSky: 70 },
   'legacy:retro': { art: 'retro', about: 'A pixel doctor running for coins.', wideFilm: true, spareSky: 60 },
   'legacy:lavender': { art: 'lavender', about: 'Lavender swaying at sunset.', drift: 'pollen' },
-  'legacy:rainbow': { art: 'rainbow', about: 'A rainbow as the last rain falls.', drift: 'drizzle', spareSky: 24 },
+  'legacy:rainbow': { art: 'rainbow', about: 'A rainbow as the last rain falls.', drift: 'drizzle', spareSky: 24, notOnLegacyPages: true },
   'legacy:parchment': { art: 'parchment', about: 'An anatomy scroll by candlelight.' },
   'legacy:aurora': { art: 'aurora', about: 'Northern lights over a still lake.' },
   'legacy:valentine': { art: 'valentine', about: 'Heart balloons above pink clouds.', drift: 'hearts' },

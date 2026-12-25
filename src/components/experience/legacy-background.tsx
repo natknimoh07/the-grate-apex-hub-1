@@ -38,7 +38,8 @@ export function LegacyBackground({ lively = false }: { lively?: boolean }) {
   const legacyId = useLegacyThemePreference();
   const scheme = useResolvedColorScheme();
   const christmas = useChristmasTheme();
-  const scene = useLivelyTheme();
+  const livelyTheme = useLivelyTheme();
+  const scene = livelyTheme?.notOnLegacyPages ? null : livelyTheme;
   const { width, height } = useWindowDimensions();
 
   // The theme's gradient, plus a readability veil where its colours are too far apart for its text.

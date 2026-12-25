@@ -24,23 +24,23 @@ const HARDEST = {
   'violet': ['#402f53', '#482361'],
   'emerald': ['#2f3b35', '#2f3b34'],
   'apex-night': ['#283376', '#273377'],
-  'daylight': ['#caeaff', '#cbeaff'],
-  'blossom': ['#ffdcf0', '#ffdaf1'],
+  'daylight': ['#d9e9ff', '#d9e9ff'],
+  'blossom': ['#ffdde7', '#ffdcea'],
   'charcoal': ['#2f2d22', '#2f2d21'],
   'blackout': ['#3c2b19', '#0e2258'],
-  'matcha': ['#c4e392', '#c2e488'],
+  'matcha': ['#c4e49a', '#bfe596'],
   'gold': ['#2c2a19', '#2c2a19'],
   'cyberpunk': ['#30364b', '#44313d'],
-  'desert': ['#fcd293', '#fdd28e'],
+  'desert': ['#fed394', '#ffd1a3'],
   'retro': ['#2b353c', '#3a3322'],
-  'lavender': ['#ffcdff', '#feccff'],
-  'rainbow': ['#8f74eb', '#9074ea'],
-  'parchment': ['#ffdec7', '#ffe0c8'],
+  'lavender': ['#fcd6f1', '#ffd4f6'],
+  'rainbow': ['#9075ec', '#9175eb'],
+  'parchment': ['#f6ecdc', '#f6ecdc'],
   'aurora': ['#173b3b', '#173a3b'],
   'valentine': ['#5f283a', '#5f283b'],
   'new-year': ['#3a3235', '#293738'],
   'independence': ['#2c4924', '#2c4924'],
-  'easter': ['#e5edff', '#f9eae2'],
+  'easter': ['#fde9de', '#ffe9d6'],
   'eid-al-fitr': ['#333c34', '#3a3b28'],
   'eid-al-adha': ['#3d3331', '#42322b'],
 };
@@ -91,6 +91,10 @@ describe('lively themes', () => {
       for (const experience of ['originate', 'originals']) {
         const colors = themeColorsFor(experience, ...look);
         const page = pageBackdrops(experience, ...look);
+        if (experience === 'originals' && scene.notOnLegacyPages) continue;
+        // The hardest spot was measured for this theme's own kind of words, light or dark: the same in both looks.
+        const light = (of) => contrastRatio(of.text, '#000000') > contrastRatio(of.text, '#ffffff');
+        assert.equal(light(colors), light(themeColorsFor('originate', ...look)), key);
         for (const spot of HARDEST[scene.art]) for (const [token, least] of [['text', 4.5], ['textSecondary', 4.5], ['textTertiary', 3], ['primaryText', 3]]) {
           for (const back of page) {
             const seen = experience === 'originals' ? composite(withAlpha(spot, glass), back) : spot;
