@@ -97,6 +97,8 @@ type SettingsData = {
    * uses the legacy theme, the other experiences the newer one.
    */
   themeFamily: ThemeFamily | null;
+  /** Lively: a moving scene on the Feed for themes that have one (data/lively-themes.ts). Off = Plain, the themes as they always were. */
+  livelyThemes: boolean;
 };
 
 export type { ThemeFamily };
@@ -125,6 +127,7 @@ const defaultSettings: SettingsData = {
   streakReminderHour: null,
   legacyTheme: 'dark', // the original app's default
   themeFamily: null,
+  livelyThemes: false,
 };
 
 type PrivacySettings = Pick<SettingsData, 'profileVisibility' | 'activityVisible' | 'messagingPermission' | 'friendRequestPermission' | 'discoverable' | 'shareOnlineStatus' | 'readReceipts'>;
@@ -228,6 +231,7 @@ async function loadSettings() {
       // theme it already uses, and a signed-in learner's own choice arrives from
       // their account (applyAccountLook).
       themeFamily: isThemeFamily(data?.themeFamily) ? data.themeFamily : data?.hybridThemeFamily === 'originals' ? 'legacy' : saved ? null : 'newer',
+      livelyThemes: data?.livelyThemes === true,
     };
 
     notify();
@@ -260,6 +264,7 @@ async function saveSettings() {
             appearance: settings.appearance,
             legacy_theme: settings.legacyTheme,
             theme_family: settings.themeFamily,
+            lively_themes: settings.livelyThemes,
             font_size: settings.fontSize,
             zoom: settings.pageZoom,
             navigation_auto_hide: (await getTabBarModePreference()) === 'autoHide',
@@ -305,11 +310,11 @@ let lastAccountLook: string | null = null;
 export async function applyAccountLook(userId: string, preferences: unknown) {
   if (!preferences || typeof preferences !== 'object') return;
   const data = preferences as Record<string, unknown>;
-  const key = JSON.stringify([userId, data.appearance, data.legacy_theme, data.theme_family, data.font_size, data.zoom]);
+  const key = JSON.stringify([userId, data.appearance, data.legacy_theme, data.theme_family, data.lively_themes, data.font_size, data.zoom]);
   if (key === lastAccountLook) return;
   lastAccountLook = key;
   await ensureSettingsLoaded();
-  const next: Pick<SettingsData, 'appearance' | 'legacyTheme' | 'themeFamily' | 'fontSize' | 'pageZoom'> = {
+  const next: Pick<SettingsData, 'appearance' | 'legacyTheme' | 'themeFamily' | 'livelyThemes' | 'fontSize' | 'pageZoom'> = {
     appearance: isAppearance(data.appearance) ? data.appearance : settings.appearance,
     legacyTheme: isLegacyThemeId(data.legacy_theme) ? data.legacy_theme : settings.legacyTheme,
     // Same reading as syncSettingsFromAccount below.
@@ -320,6 +325,7 @@ export async function applyAccountLook(userId: string, preferences: unknown) {
         : typeof data.appearance === 'string'
           ? null
           : settings.themeFamily,
+    livelyThemes: typeof data.lively_themes === 'boolean' ? data.lively_themes : settings.livelyThemes,
     fontSize: ['small', 'default', 'large', 'extra_large'].includes(String(data.font_size))
       ? (data.font_size as FontSizePreference)
       : settings.fontSize,
@@ -355,6 +361,7 @@ export async function syncSettingsFromAccount(userId: string) {
           : typeof data.appearance === 'string'
             ? null // an account from before theme families: keep its appearance
             : settings.themeFamily,
+      livelyThemes: typeof data.lively_themes === 'boolean' ? data.lively_themes : settings.livelyThemes,
       fontSize: ['small', 'default', 'large', 'extra_large'].includes(data.font_size)
         ? (data.font_size as FontSizePreference)
         : settings.fontSize,
@@ -585,6 +592,18 @@ export function useThemeFamilyPreference(): ThemeFamily | null {
 export async function setThemeFamilyPreference(themeFamily: ThemeFamily) {
   await ensureSettingsLoaded();
   settings = { ...settings, themeFamily };
+  notify();
+  await saveSettings();
+}
+
+/** Lively (moving scenes) or Plain (the themes' colours only). */
+export function useLivelyThemesPreference(): boolean {
+  return useSyncExternalStore(subscribe, () => settings.livelyThemes, () => defaultSettings.livelyThemes);
+}
+
+export async function setLivelyThemesPreference(livelyThemes: boolean) {
+  await ensureSettingsLoaded();
+  settings = { ...settings, livelyThemes };
   notify();
   await saveSettings();
 }

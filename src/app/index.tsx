@@ -4,7 +4,9 @@ import { Text } from '@/components/ui/text';
 
 import { ApexCoinButton } from '@/components/apex-coin-button';
 import { ChristmasFeedScene, ChristmasFeedSpace } from '@/components/atmosphere/christmas-scene';
+import { LivelyFeedScene, LivelyFeedSpace } from '@/components/atmosphere/lively-scene';
 import { useChristmasTheme } from '@/components/atmosphere/use-christmas-theme';
+import { useLivelyTheme } from '@/components/atmosphere/use-lively-theme';
 import { ContinueWhereYouLeftOff } from '@/components/learning/quiz-in-progress-card';
 import { ApexHighYieldBeacon } from '@/components/learning/apex-high-yield-beacon';
 import { LogoMark } from '@/components/logo-mark';
@@ -17,6 +19,7 @@ import { IconButton } from '@/components/ui/icon-button';
 import { setFindOpen } from '@/components/quick-find-store';
 import { Screen } from '@/components/ui/screen';
 import { Type, type ThemeColors } from '@/constants/theme';
+import { withAlpha } from '@/data/experience-style';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { isHighYieldPromoActive } from '@/data/high-yield-promo';
 // Feed is the social front door: people's stories and posts. Course progress,
@@ -26,16 +29,19 @@ export default function HomeScreen() {
   const wide = useWindowDimensions().width >= 1100;
   // The Christmas theme: Santa rides past behind the header (data/christmas-theme.ts).
   const christmas = useChristmasTheme();
+  // A lively theme: its own moving scene there (data/lively-themes.ts).
+  const lively = useLivelyTheme();
 
   return (
     <Screen width="wide">
       {christmas ? <ChristmasFeedScene /> : null}
+      {lively ? <LivelyFeedScene scene={lively} /> : null}
       <View style={[styles.feedColumn, wide && styles.feedColumnWide]}>
       <View style={styles.header}>
-        <View style={styles.brand}>
+        <View style={[styles.brand, lively && styles.onScene, lively && styles.brandOnScene]}>
           <LogoMark height={30} />
         </View>
-        <View style={styles.headerActions}>
+        <View style={[styles.headerActions, lively && styles.onScene]}>
           <IconButton icon="search" label="Find anything" onPress={() => setFindOpen(true)} />
           <NotificationBell />
           <ApexCoinButton />
@@ -43,6 +49,7 @@ export default function HomeScreen() {
         </View>
       </View>
       {christmas ? <ChristmasFeedSpace /> : null}
+      {lively ? <LivelyFeedSpace scene={lively} /> : null}
 
       <ContinueWhereYouLeftOff />
       <FeedWelcome />
@@ -80,6 +87,9 @@ function createStyles(colors: ThemeColors) {
     header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 18 },
     brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     headerActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    // Over a lively theme's picture, bright or dark: the logo and buttons keep the page's own colour behind them.
+    onScene: { backgroundColor: withAlpha(colors.background, 0.82), borderRadius: 14 },
+    brandOnScene: { paddingHorizontal: 10 },
     feedColumn: { width: '100%', maxWidth: 760, alignSelf: 'center' },
     feedColumnWide: { maxWidth: 1040 },
     promo: { marginBottom: 18 },

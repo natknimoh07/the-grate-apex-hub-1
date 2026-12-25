@@ -25,7 +25,7 @@ export const SETTINGS_GROUPS: readonly { title: string; sections: readonly Setti
     title: 'Look and layout',
     sections: [
       { id: 'interface', title: 'Interface', icon: 'grid', detail: 'OrigiNate or Legacy', words: 'originate legacy change look experience' },
-      { id: 'themes', title: 'Themes', icon: 'sparkle', detail: 'Colours, light and dark', words: 'dark mode light mode night colour color appearance system' },
+      { id: 'themes', title: 'Themes', icon: 'sparkle', detail: 'Colours, light and dark, plain or lively', words: 'moving scene animated background lively plain dark mode light mode night colour color appearance system' },
       { id: 'text-size', title: 'Font size and zoom', icon: 'search', detail: 'Make text or the whole app larger', words: 'bigger smaller text letters accessibility' },
       { id: 'navigation', title: 'Navigation', icon: 'sidebar', detail: 'Keep the menu in view or hide it', words: 'sidebar tab bar auto hide menu' },
     ],

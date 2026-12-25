@@ -72,3 +72,12 @@ export function nextCard(list: readonly CardFeature[], log: CardLog): CardFeatur
   }
   return best;
 }
+
+/** The lively-themes card comes back at most this many times if it is never answered. */
+export const LIVELY_CARD_TIMES = 4;
+/** `seen`: how often this device has shown it ('0', '1'…), or 'answered' once the learner tapped or closed it. */
+export function livelyCardWanted(seen: string | null) {
+  if (seen === null) return true;
+  const times = Number(seen);
+  return Number.isInteger(times) && times >= 0 && times < LIVELY_CARD_TIMES;
+}

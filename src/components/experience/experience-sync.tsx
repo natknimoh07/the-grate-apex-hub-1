@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { useAchievementStore, useAchievements } from '@/data/achievements-store';
 import { ACHIEVEMENTS } from '@/data/achievements';
-import { specialThemeStart } from '@/data/holidays';
+import { studiedOnSpecialDay } from '@/data/holidays';
 import { useLearning } from '@/data/learning/use-learning';
 import { DEFAULT_LEGACY_THEME, legacyThemeById } from '@/data/legacy-theme-colors';
 import { useProgress, waitForProgressSync } from '@/data/progress';
@@ -107,9 +107,9 @@ export function useThemeLocks() {
   const { states } = useAchievements();
   const { recorded } = useAchievementStore();
   const { isAdmin } = useIsAdmin();
-  // Every study time on this account (answers, quizzes, lessons): the special-day
-  // themes' 24 hours start at the first study on their day.
-  const { attempts, quizzes, now } = useLearning();
+  // Every study time on this account (answers, quizzes, lessons): one study on a
+  // special day opens its theme for good.
+  const { attempts, quizzes } = useLearning();
   const studyTimes = useMemo(
     () => [...attempts.map((item) => item.attemptedAt), ...quizzes.map((item) => item.completedAt), ...Object.values(progress.lessonCompletedAt)],
     [attempts, quizzes, progress.lessonCompletedAt]
@@ -122,13 +122,13 @@ export function useThemeLocks() {
         xp: progress.xp,
         achievementLevels: levels,
         isAdmin,
-        special: { start: (achievement) => specialThemeStart(achievement, studyTimes), now },
+        studiedOn: (achievement) => studiedOnSpecialDay(achievement, studyTimes),
         achievement: (id) => {
           const found = ACHIEVEMENTS.find((item) => item.id === id);
           return found ? { name: found.name, desc: found.goal(found.levels[0]) } : undefined;
         },
       });
     },
-    [progress.xp, states, recorded, isAdmin, studyTimes, now]
+    [progress.xp, states, recorded, isAdmin, studyTimes]
   );
 }
