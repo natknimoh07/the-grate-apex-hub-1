@@ -1,8 +1,8 @@
 // Stump a friend (data/stumps.ts):
 //   StumpCard      the question inside a feed post or a chat message. Pick an
 //                  option, check it, then see the answer and the explanation.
-//                  Who got it right or wrong is shown ONLY to the learner who
-//                  sent it, so nobody is afraid to have a go.
+//                  The learner who sent it sees only the percentage who got it
+//                  right and wrong, never names, so nobody is afraid to have a go.
 //   StumpComposer  the sheet that sends a question — to the feed, to friends
 //                  (each in your private chat) and to groups, in any mix.
 //                  Opened from quiz results and from the stump button in a chat.
@@ -26,6 +26,7 @@ import { useFriendStreakBadges } from '@/data/friend-streak-badges';
 import { type GroupSummary, listMyGroups } from '@/data/group-chat';
 import type { ChoiceQuestion } from '@/data/questions';
 import { personName, type SocialPerson, useSocial } from '@/data/social';
+import { stumpPercentages } from '@/data/feed-suggestion-rules';
 import { answerStump, canLoadStumpQuestion, LETTERS, listStumpAnswers, loadStumpQuestion, sendStump, STUMP_NOTE_MAX, stumpOptionOrder, stumpQuestion, type StumpAnswer, type StumpSendResult } from '@/data/stumps';
 import { addStampShortcut, removeStampShortcut, SHORTCUT_LIMIT, SHORTCUT_NAME_MAX, useStampShortcuts } from '@/data/stamp-shortcuts';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -93,12 +94,9 @@ export function StumpCard({ postId, question, stump, authorId, authorName, ownId
     }
   }
 
-  // The sender's private view: each answerer and how they did.
-  const right = (answers ?? []).filter((answer) => answer.ok).length;
-  const nameOf = (answer: StumpAnswer) => {
-    const person = people.find((item) => item.userId === answer.userId);
-    return person ? personName(person) : answer.username ? `@${answer.username}` : 'A learner';
-  };
+  // The sender's private view: the share who got it right and wrong, no names.
+  const total = answers?.length ?? 0;
+  const share = stumpPercentages((answers ?? []).filter((answer) => answer.ok).length, total);
 
   return (
     <View style={styles.card}>
@@ -137,29 +135,36 @@ export function StumpCard({ postId, question, stump, authorId, authorName, ownId
       {!revealed ? (
         <View style={styles.row}>
           <Button label="Check answer" size="sm" onPress={() => void check()} loading={busy} disabled={choice === null || busy || answers === null} />
-          <Text style={styles.muted}>One try, and it counts as revision. Only {authorName} sees how you did.</Text>
+          <Text style={styles.muted}>One try, and it counts as revision. Your name is never listed with your answer.</Text>
         </View>
       ) : (
         <View style={styles.reveal}>
           {mine ? <Text style={[styles.verdict, mine.ok ? styles.rightText : styles.wrongText]}>{mine.ok ? 'You got it.' : 'Not this time.'}</Text> : <Text style={styles.verdict}>Your question</Text>}
           {question.explanation ? <Text style={styles.explanation}>{question.explanation}</Text> : null}
-          {mine ? <Text style={styles.muted}>Your answer is private: only {authorName} sees how you did.</Text> : null}
+          {mine ? <Text style={styles.muted}>Your answer is private: {authorName} sees percentages, not names.</Text> : null}
         </View>
       )}
       {error ? <Text style={styles.errorLine}>{error}</Text> : null}
       {isMine && answers ? (
         <View style={styles.results}>
           <Text style={styles.resultsTitle}>
-            {answers.length === 0 ? 'Nobody has answered yet.' : `${right} of ${answers.length} got it right`}
+            {total === 0 ? 'Nobody has answered yet.' : `${total} ${total === 1 ? 'answer' : 'answers'}`}
           </Text>
-          {answers.map((answer) => (
-            <View key={answer.userId} style={styles.resultRow}>
-              <Icon name={answer.ok ? 'check' : 'close'} size={14} color={answer.ok ? colors.successText : colors.error} />
-              <Text style={styles.resultName} numberOfLines={1}>{nameOf(answer)}</Text>
-              <Text style={[styles.resultVerdict, answer.ok ? styles.rightText : styles.wrongText]}>{answer.ok ? 'got it' : 'missed it'}</Text>
-            </View>
-          ))}
-          <Text style={styles.muted}>Only you can see who got it right or wrong.</Text>
+          {total ? (
+            <>
+              <View style={styles.resultRow}>
+                <Icon name="check" size={14} color={colors.successText} />
+                <Text style={styles.resultName}>Got it right</Text>
+                <Text style={[styles.resultVerdict, styles.rightText]}>{share.right}%</Text>
+              </View>
+              <View style={styles.resultRow}>
+                <Icon name="close" size={14} color={colors.error} />
+                <Text style={styles.resultName}>Got it wrong</Text>
+                <Text style={[styles.resultVerdict, styles.wrongText]}>{share.wrong}%</Text>
+              </View>
+            </>
+          ) : null}
+          <Text style={styles.muted}>Only you can see these results.</Text>
         </View>
       ) : null}
     </View>

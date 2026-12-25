@@ -2,7 +2,7 @@ import { LIVE_SITE } from '@/lib/live-site';
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, Platform, Share, StyleSheet, TextInput, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
@@ -18,6 +18,9 @@ import { routes } from '@/lib/routes';
 import { ReportSheet, type ReportTarget } from '@/components/social/report-sheet';
 import { useIsAdmin } from '@/components/experience/experience-sync';
 import { removeCommentAsAdmin, removePostAsAdmin } from '@/data/admin-tools';
+import { FeedSuggestionsRow } from '@/components/social/feed-suggestions';
+import { suggestionSlot } from '@/data/feed-suggestion-rules';
+import { useFeedSuggestions } from '@/data/feed-suggestions';
 import { StumpCard, useStumpQuestion } from '@/components/social/stump-card';
 import { PollComposer, PostPoll } from '@/components/social/poll-card';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -47,6 +50,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const social = useSocial();
+  const suggestions = useFeedSuggestions();
   const { user } = useAuth();
   const displayName = useDisplayName();
   const [posts, setPosts] = useState<CommunityPost[]>([]);
@@ -372,9 +376,16 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
       {error ? <Card style={styles.errorCard}><Text style={styles.errorTitle}>Community feed issue</Text><Text style={styles.muted}>{error}</Text><Button label="Try again" size="sm" variant="secondary" onPress={() => void refresh()} /></Card> : null}
       {loading ? <Text style={styles.muted}>Loading posts…</Text> : null}
       {!loading && !posts.length && !error ? <Card style={styles.empty}><Icon name="social" size={22} color={colors.primaryText} /><Text style={styles.emptyTitle}>Your feed is ready for your circle</Text><Text style={styles.muted}>Posts from people across GrAte Apex Hub will appear here.</Text></Card> : null}
-      {posts.filter((post) => !hiddenIds.includes(post.id) && isPostVisible(post)).map((post) => (
-        <PostCard key={post.id} post={post} socialPeople={social.people} ownId={user?.id ?? social.userId} ownName={displayName || 'You'} onOpen={() => void openPost(post)} onLike={() => void like(post)} onComment={() => void openPost(post)} onReshare={() => void repost(post)} onShare={() => void sharePost(post)} onReport={() => report('post', post.id, `post by ${post.author_name ? `@${post.author_name}` : 'a learner'}`)} onDelete={() => confirmDeletePost(post)} onSeen={() => markSeen(post)} />
-      ))}
+      {posts.filter((post) => !hiddenIds.includes(post.id) && isPostVisible(post)).map((post, index) => {
+        // The main Feed only (not one person's posts): people to follow after every 10 posts.
+        const slot = authorId ? null : suggestionSlot(index);
+        return (
+        <Fragment key={post.id}>
+        <PostCard post={post} socialPeople={social.people} ownId={user?.id ?? social.userId} ownName={displayName || 'You'} onOpen={() => void openPost(post)} onLike={() => void like(post)} onComment={() => void openPost(post)} onReshare={() => void repost(post)} onShare={() => void sharePost(post)} onReport={() => report('post', post.id, `post by ${post.author_name ? `@${post.author_name}` : 'a learner'}`)} onDelete={() => confirmDeletePost(post)} onSeen={() => markSeen(post)} />
+        {slot === null ? null : <FeedSuggestionsRow slot={slot} suggestions={suggestions} />}
+        </Fragment>
+        );
+      })}
       <ReportSheet target={reportTarget} reporter={displayName || 'a learner'} onClose={() => setReportTarget(null)} onHide={hidePost} onDone={(message) => { setReportTarget(null); setNotice(message); }} />
       <Sheet visible={composeOpen} onClose={() => { setComposeOpen(false); setVisibility('everyone'); }} title="Create a post" subtitle="Share something with the GrAte Apex Hub community.">
         <View style={styles.composeSheet}>
