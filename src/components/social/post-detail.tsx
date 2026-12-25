@@ -136,7 +136,7 @@ export function PostDetail({
       {post.poll ? (
         <PostPoll postId={post.id} poll={post.poll} nameOf={(uid) => (uid === ownId ? 'You' : (() => { const person = people.find((item) => item.userId === uid); return person ? personName(person) : null; })())} />
       ) : post.stump && stumped ? (
-        <StumpCard postId={post.id} question={stumped} stump={post.stump} authorId={post.author_id} authorName={name} ownId={ownId} people={people} />
+        <StumpCard postId={post.id} question={stumped} stump={post.stump} authorId={post.author_id} ownId={ownId} />
       ) : displayBody(post) ? (
         <View style={styles.row}>
           <PersonAvatar uid={post.author_id} uri={friend?.avatarUrl ?? null} name={name} size={32} />

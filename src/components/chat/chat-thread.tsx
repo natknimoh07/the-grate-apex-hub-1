@@ -406,9 +406,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
                           postId={message.id}
                           stump={{ qid: share.id, note: share.note ?? '' }}
                           authorId={message.sender_id}
-                          authorName={senderName(message)}
                           ownId={user?.id ?? null}
-                          people={social.people}
                           chat={{ answers: chatStumpAnswers(messages, message.id, groupAnswers.get(message.id)), answer: (pick, question) => answerStumpHere(message, question, pick) }}
                           fallback={<StumpUnavailable text={share.text} note={share.note} />}
                         />

@@ -16,9 +16,18 @@ export function rotateForSlot<T>(people: readonly T[], slot: number): T[] {
   return [...people.slice(start), ...people.slice(0, start)];
 }
 
-/** Whole percentages of right and wrong answers that always add up to 100. */
-export function stumpPercentages(right: number, total: number): { right: number; wrong: number } {
-  if (total <= 0) return { right: 0, wrong: 0 };
-  const share = Math.round((right / total) * 100);
-  return { right: share, wrong: 100 - share };
+/**
+ * The share of learners who chose each option, by the option's index in the
+ * question. Whole percentages that add up to 100 (the largest remainders are
+ * rounded up), or all 0 when nobody has answered.
+ */
+export function stumpOptionPercentages(picks: readonly number[], optionCount: number): number[] {
+  const counts = Array.from({ length: optionCount }, (_, index) => picks.filter((pick) => pick === index).length);
+  const total = counts.reduce((sum, count) => sum + count, 0);
+  if (!total) return counts;
+  const exact = counts.map((count) => (count / total) * 100);
+  const shares = exact.map(Math.floor);
+  const left = 100 - shares.reduce((sum, share) => sum + share, 0);
+  [...exact.keys()].sort((a, b) => (exact[b] - shares[b]) - (exact[a] - shares[a]) || a - b).slice(0, left).forEach((index) => { shares[index] += 1; });
+  return shares;
 }

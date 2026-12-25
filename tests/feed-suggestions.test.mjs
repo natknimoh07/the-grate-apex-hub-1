@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { rotateForSlot, stumpPercentages, suggestionSlot } from '../src/data/feed-suggestion-rules.ts';
+import { rankSuggestions } from '../src/data/friend-suggestions.ts';
+import { rotateForSlot, stumpOptionPercentages, suggestionSlot } from '../src/data/feed-suggestion-rules.ts';
 
 test('a row of suggestions follows every tenth post', () => {
   const slots = Array.from({ length: 25 }, (_, index) => suggestionSlot(index));
@@ -13,8 +14,45 @@ test('later rows start with other people and keep everyone', () => {
   assert.deepEqual(rotateForSlot([], 2), []);
 });
 
-test('stamp percentages add up to 100', () => {
-  assert.deepEqual(stumpPercentages(4, 15), { right: 27, wrong: 73 });
-  assert.deepEqual(stumpPercentages(1, 8), { right: 13, wrong: 87 });
-  assert.deepEqual(stumpPercentages(0, 0), { right: 0, wrong: 0 });
+test('each stamp option shows the share who chose it, adding up to 100', () => {
+  assert.deepEqual(stumpOptionPercentages([0, 1, 2], 4), [34, 33, 33, 0]);
+  assert.deepEqual(stumpOptionPercentages([3, 3, 3, 1], 4), [0, 25, 0, 75]);
+  assert.deepEqual(stumpOptionPercentages([], 3), [0, 0, 0]);
+  assert.deepEqual(stumpOptionPercentages([1, 9, NaN], 2), [0, 100]); // an unreadable answer is left out
+});
+
+const person = (uid, extra = {}) => ({ uid, username: uid, ...extra });
+
+test('Feed suggestions: linked people first, someone new in every fourth place', () => {
+  const list = rankSuggestions({
+    me: { uid: 'me', hall: 'HB1', semester: 1 },
+    following: [person('pal')],
+    followers: Array.from({ length: 20 }, (_, i) => person(`fan${i}`)),
+    secondDegree: [],
+    top: Array.from({ length: 30 }, (_, i) => person(`new${i}`, { hall: 'HB2' })),
+    max: 16,
+    mixNewFrom: 2,
+  });
+  assert.equal(list.length, 16);
+  assert.deepEqual(list.flatMap((item, index) => (item.uid.startsWith('new') ? [[index, item.uid]] : [])), [[3, 'new2'], [7, 'new3'], [11, 'new4'], [15, 'new5']]);
+});
+
+test('Feed suggestions: friends and followers of the people I follow, and classmates outside the top', () => {
+  const pal = person('pal');
+  const list = rankSuggestions({
+    me: { uid: 'me', hall: 'HB1', semester: 1 },
+    following: [pal],
+    followers: [],
+    secondDegree: [{ via: pal, follows: [person('both'), person('star')], followers: [person('both'), person('fan'), person('me')] }],
+    top: [...Array.from({ length: 60 }, (_, i) => person(`new${i}`)), person('mate', { hall: 'HB1', semester: 1 })],
+    max: 16,
+    mixNewFrom: 0,
+  });
+  const reasons = Object.fromEntries(list.map((item) => [item.uid, item.reason]));
+  assert.equal(reasons.both, 'Friends with @pal');
+  assert.equal(reasons.star, 'Followed by @pal');
+  assert.equal(reasons.fan, 'Follows @pal');
+  assert.equal(reasons.mate, 'Same class: HB1');
+  assert.ok(!('me' in reasons) && !('pal' in reasons));
+  assert.equal(list.length, 16); // new people fill the rest
 });

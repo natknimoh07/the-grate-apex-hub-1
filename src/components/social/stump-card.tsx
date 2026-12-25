@@ -1,8 +1,8 @@
 // Stump a friend (data/stumps.ts):
 //   StumpCard      the question inside a feed post or a chat message. Pick an
 //                  option, check it, then see the answer and the explanation.
-//                  The learner who sent it sees only the percentage who got it
-//                  right and wrong, never names, so nobody is afraid to have a go.
+//                  The learner who sent it sees the percentage who chose
+//                  each option, never names, so nobody is afraid to have a go.
 //   StumpComposer  the sheet that sends a question — to the feed, to friends
 //                  (each in your private chat) and to groups, in any mix.
 //                  Opened from quiz results and from the stump button in a chat.
@@ -25,8 +25,8 @@ import type { StumpRef } from '@/data/community';
 import { useFriendStreakBadges } from '@/data/friend-streak-badges';
 import { type GroupSummary, listMyGroups } from '@/data/group-chat';
 import type { ChoiceQuestion } from '@/data/questions';
-import { personName, type SocialPerson, useSocial } from '@/data/social';
-import { stumpPercentages } from '@/data/feed-suggestion-rules';
+import { personName, useSocial } from '@/data/social';
+import { stumpOptionPercentages } from '@/data/feed-suggestion-rules';
 import { answerStump, canLoadStumpQuestion, LETTERS, listStumpAnswers, loadStumpQuestion, sendStump, STUMP_NOTE_MAX, stumpOptionOrder, stumpQuestion, type StumpAnswer, type StumpSendResult } from '@/data/stumps';
 import { addStampShortcut, removeStampShortcut, SHORTCUT_LIMIT, SHORTCUT_NAME_MAX, useStampShortcuts } from '@/data/stamp-shortcuts';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -41,9 +41,7 @@ type StumpCardProps = {
   question: ChoiceQuestion;
   stump: StumpRef;
   authorId: string;
-  authorName: string; // the sender, as the post or chat shows them
   ownId: string | null;
-  people: readonly SocialPerson[];
   /** Set for a stump sent in a chat. */
   chat?: ChatStumpSource;
 };
@@ -56,7 +54,7 @@ export function StumpById({ fallback, ...card }: Omit<StumpCardProps, 'question'
   return <StumpCard {...card} question={question} />;
 }
 
-export function StumpCard({ postId, question, stump, authorId, authorName, ownId, people, chat }: StumpCardProps) {
+export function StumpCard({ postId, question, stump, authorId, ownId, chat }: StumpCardProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const order = useMemo(() => stumpOptionOrder(question), [question]);
@@ -94,9 +92,9 @@ export function StumpCard({ postId, question, stump, authorId, authorName, ownId
     }
   }
 
-  // The sender's private view: the share who got it right and wrong, no names.
+  // The sender's private view: the share who chose each option, no names.
   const total = answers?.length ?? 0;
-  const share = stumpPercentages((answers ?? []).filter((answer) => answer.ok).length, total);
+  const shares = isMine && total ? stumpOptionPercentages((answers ?? []).map((answer) => answer.pick), question.options.length) : null;
 
   return (
     <View style={styles.card}>
@@ -121,11 +119,15 @@ export function StumpCard({ postId, question, stump, authorId, authorName, ownId
               onPress={() => setChoice(index)}
               accessibilityRole="radio"
               accessibilityState={{ checked: picked }}
-              accessibilityLabel={`Option ${LETTERS[position]}: ${question.options[index]}`}
+              accessibilityLabel={`Option ${LETTERS[position]}: ${question.options[index]}${shares ? `. ${shares[index]}% chose this` : ''}`}
               style={({ hovered }) => [styles.option, styles[tone], hovered && tone === 'idle' && styles.hover]}
             >
               <Text style={[styles.letter, tone === 'right' && styles.rightText, tone === 'wrong' && styles.wrongText]}>{LETTERS[position]}</Text>
-              <Text style={styles.optionText}>{question.options[index]}</Text>
+              <View style={styles.optionBody}>
+                <Text style={styles.optionText}>{question.options[index]}</Text>
+                {shares ? <View style={styles.track}><View style={[styles.fill, isAnswer && styles.fillRight, { width: `${shares[index]}%` }]} /></View> : null}
+              </View>
+              {shares ? <Text style={[styles.share, isAnswer && styles.rightText]}>{shares[index]}%</Text> : null}
               {revealed && isAnswer ? <Icon name="check" size={16} color={colors.successText} /> : null}
               {revealed && picked && !isAnswer ? <Icon name="close" size={16} color={colors.error} /> : null}
             </Interactive>
@@ -135,13 +137,12 @@ export function StumpCard({ postId, question, stump, authorId, authorName, ownId
       {!revealed ? (
         <View style={styles.row}>
           <Button label="Check answer" size="sm" onPress={() => void check()} loading={busy} disabled={choice === null || busy || answers === null} />
-          <Text style={styles.muted}>One try, and it counts as revision. Your name is never listed with your answer.</Text>
+          <Text style={styles.muted}>One try, and it counts as revision.</Text>
         </View>
       ) : (
         <View style={styles.reveal}>
           {mine ? <Text style={[styles.verdict, mine.ok ? styles.rightText : styles.wrongText]}>{mine.ok ? 'You got it.' : 'Not this time.'}</Text> : <Text style={styles.verdict}>Your question</Text>}
           {question.explanation ? <Text style={styles.explanation}>{question.explanation}</Text> : null}
-          {mine ? <Text style={styles.muted}>Your answer is private: {authorName} sees percentages, not names.</Text> : null}
         </View>
       )}
       {error ? <Text style={styles.errorLine}>{error}</Text> : null}
@@ -150,20 +151,6 @@ export function StumpCard({ postId, question, stump, authorId, authorName, ownId
           <Text style={styles.resultsTitle}>
             {total === 0 ? 'Nobody has answered yet.' : `${total} ${total === 1 ? 'answer' : 'answers'}`}
           </Text>
-          {total ? (
-            <>
-              <View style={styles.resultRow}>
-                <Icon name="check" size={14} color={colors.successText} />
-                <Text style={styles.resultName}>Got it right</Text>
-                <Text style={[styles.resultVerdict, styles.rightText]}>{share.right}%</Text>
-              </View>
-              <View style={styles.resultRow}>
-                <Icon name="close" size={14} color={colors.error} />
-                <Text style={styles.resultName}>Got it wrong</Text>
-                <Text style={[styles.resultVerdict, styles.wrongText]}>{share.wrong}%</Text>
-              </View>
-            </>
-          ) : null}
           <Text style={styles.muted}>Only you can see these results.</Text>
         </View>
       ) : null}
@@ -442,7 +429,12 @@ function createStyles(colors: ThemeColors) {
     right: { borderColor: colors.successBorder, backgroundColor: colors.successSubtle },
     wrong: { borderColor: colors.errorBorder, backgroundColor: colors.errorSubtle },
     letter: { width: 18, fontWeight: '800', color: colors.textSecondary },
-    optionText: { ...Type.callout, flex: 1, color: colors.text },
+    optionBody: { flex: 1, minWidth: 0, gap: 6 },
+    optionText: { ...Type.callout, color: colors.text },
+    track: { height: 5, borderRadius: 3, overflow: 'hidden', backgroundColor: colors.border },
+    fill: { height: 5, borderRadius: 3, backgroundColor: colors.textTertiary },
+    fillRight: { backgroundColor: colors.successText },
+    share: { ...Type.callout, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
     rightText: { color: colors.successText },
     wrongText: { color: colors.error },
     errorLine: { ...Type.caption, color: colors.error },
@@ -452,9 +444,6 @@ function createStyles(colors: ThemeColors) {
     explanation: { ...Type.callout, color: colors.textSecondary },
     results: { gap: 6, borderTopWidth: 1, borderTopColor: colors.divider, paddingTop: 10 },
     resultsTitle: { ...Type.callout, fontWeight: '700', color: colors.text },
-    resultRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    resultName: { ...Type.callout, flex: 1, color: colors.text },
-    resultVerdict: { ...Type.caption, fontWeight: '700' },
     muted: { ...Type.caption, color: colors.textTertiary, flexShrink: 1 },
     composer: { gap: 12 },
     preview: { gap: 6, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 12, backgroundColor: colors.surfaceMuted },

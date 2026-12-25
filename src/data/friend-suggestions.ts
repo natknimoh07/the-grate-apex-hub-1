@@ -20,12 +20,14 @@ export function rankSuggestions(input: {
   following: Edge[];
   followers: Edge[];
   /** For each of my follows (first few): who they follow. */
-  secondDegree: { via: Edge; follows: Edge[] }[];
+  secondDegree: { via: Edge; follows: Edge[]; followers?: Edge[] }[];
   /** Top students by XP (scores collection), highest first. */
   top: ScoreRow[];
   max?: number;
+  /** The Feed's list: people you have a link with, with someone new in every fourth place. The number moves the new people on (the day). */
+  mixNewFrom?: number;
 }): Suggestion[] {
-  const { me, following, followers, secondDegree, top, max = 8 } = input;
+  const { me, following, followers, secondDegree, top, max = 8, mixNewFrom } = input;
   const mine = new Set(following.map((edge) => edge.uid));
   const found = new Map<string, Suggestion & { best: number }>();
 
@@ -46,17 +48,35 @@ export function rankSuggestions(input: {
   };
 
   followers.forEach((edge) => add(edge, 1000, 'Follows you'));
-  secondDegree.forEach(({ via, follows }) => follows.forEach((edge) => add(edge, 3, `Followed by @${via.username ?? 'a friend'}`, { sharedConnections: 1 })));
+  secondDegree.forEach(({ via, follows, followers: fans = [] }) => {
+    const name = `@${via.username ?? 'a friend'}`;
+    const followed = new Set(follows.map((edge) => edge.uid));
+    const fanIds = new Set(fans.map((edge) => edge.uid));
+    follows.forEach((edge) => add(edge, 3, fanIds.has(edge.uid) ? `Friends with ${name}` : `Followed by ${name}`, { sharedConnections: 1 }));
+    fans.forEach((edge) => { if (!followed.has(edge.uid)) add(edge, 3, `Follows ${name}`, { sharedConnections: 1 }); });
+  });
   top.forEach((row, index) => {
     const sameClass = Boolean(me.hall) && row.hall === me.hall && (me.semester == null || row.semester === me.semester);
-    add({ uid: row.uid, username: row.username }, (sameClass ? 3 : 0) + (index < 15 ? 1 : 0), sameClass ? `Same class: ${row.hall}` : 'Top student', { sameClass });
+    add({ uid: row.uid, username: row.username }, (sameClass ? 3 : 0) + (index < 15 ? 1 : 0), sameClass ? `Same class: ${row.hall}` : index < 15 ? 'Top student' : 'New to you', { sameClass });
   });
 
-  return [...found.values()]
-    .filter((suggestion) => suggestion.score > 0)
-    .sort((a, b) => b.score - a.score)
-    .slice(0, max)
-    .map(({ best: _best, ...suggestion }) => suggestion);
+  const all = [...found.values()].sort((a, b) => b.score - a.score);
+  const chosen = mixNewFrom === undefined ? all.filter((suggestion) => suggestion.score > 0).slice(0, max) : mixInNew(all, max, mixNewFrom);
+  return chosen.map(({ best: _best, ...suggestion }) => suggestion);
+}
+
+/** Linked people first, but every fourth place goes to someone new; either kind fills in when the other runs out. */
+function mixInNew<T extends Suggestion>(ranked: readonly T[], max: number, from: number): T[] {
+  const linked = ranked.filter((person) => person.score >= 1000 || person.sameClass || person.sharedConnections > 0);
+  const others = ranked.filter((person) => !linked.includes(person));
+  const start = others.length ? from % others.length : 0;
+  const fresh = [...others.slice(start), ...others.slice(0, start)];
+  const mixed: T[] = [];
+  while (mixed.length < max && (linked.length || fresh.length)) {
+    const next = (mixed.length % 4 === 3 ? fresh.shift() ?? linked.shift() : linked.shift() ?? fresh.shift());
+    if (next) mixed.push(next);
+  }
+  return mixed;
 }
 
 /** Relationship from the two directions of follows: mutual = friends. */

@@ -6,10 +6,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { blockedLearners } from '@/data/community';
-import { getRecommendedFriends, sendFriendRequest, type SocialRecommendation, useSocial } from '@/data/social';
+import { getFeedRecommendations, sendFriendRequest, type SocialRecommendation, useSocial } from '@/data/social';
 
 const KEEP_MS = 24 * 60 * 60_000;
-const listKey = (uid: string) => `grateapex_feed_suggestions:${uid}`;
+const listKey = (uid: string) => `grateapex_feed_suggestions_mixed:${uid}`;
 const dismissedKey = (uid: string) => `grateapex_feed_suggestions_hidden:${uid}`;
 
 async function readJson<T>(key: string): Promise<T | null> {
@@ -24,7 +24,7 @@ async function readJson<T>(key: string): Promise<T | null> {
 async function loadSuggestions(uid: string): Promise<SocialRecommendation[]> {
   const saved = await readJson<{ at: number; people: SocialRecommendation[] }>(listKey(uid));
   if (saved && Date.now() - saved.at < KEEP_MS) return saved.people;
-  const people = await getRecommendedFriends();
+  const people = await getFeedRecommendations();
   await AsyncStorage.setItem(listKey(uid), JSON.stringify({ at: Date.now(), people })).catch(() => undefined);
   return people;
 }

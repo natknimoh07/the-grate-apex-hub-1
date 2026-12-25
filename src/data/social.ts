@@ -652,9 +652,30 @@ export function getRecommendedFriends(): Promise<SocialRecommendation[]> {
   return suggestions.list;
 }
 
-async function buildRecommendedFriends(me: string): Promise<SocialRecommendation[]> {
-  const [mine, following, followers, top] = await Promise.all([
-    getDoc(doc(db, 'users', me)),
+/**
+ * The longer list for the rows in the Feed: also people who follow the people
+ * you follow, more of your class, and always some new people. It reads more, so
+ * data/feed-suggestions.ts asks for it once a day.
+ */
+export function getFeedRecommendations(): Promise<SocialRecommendation[]> {
+  const me = auth.currentUser?.uid;
+  return me ? buildRecommendedFriends(me, true) : Promise.resolve([]);
+}
+
+type ScoreRow = { uid: string; username?: string; hall?: string; semester?: number };
+
+/** Learners in my class (not only the top students). */
+async function classmatesOf(hall: unknown, semester: unknown): Promise<ScoreRow[]> {
+  if (typeof hall !== 'string' || !hall) return [];
+  const snap = await getDocs(query(collection(db, 'scores'), where('hall', '==', hall), ...(typeof semester === 'number' ? [where('semester', '==', semester)] : []), limit(40)));
+  return snap.docs.map((item) => ({ uid: item.id, ...(item.data() as Omit<ScoreRow, 'uid'>) }));
+}
+
+async function buildRecommendedFriends(me: string, forFeed = false): Promise<SocialRecommendation[]> {
+  const myDoc = getDoc(doc(db, 'users', me));
+  const [mine, classmates, following, followers, top] = await Promise.all([
+    myDoc,
+    forFeed ? myDoc.then((snap) => classmatesOf(snap.data()?.hall, snap.data()?.semester)).catch(() => []) : Promise.resolve<ScoreRow[]>([]),
     followEdges(me, 'following'),
     followEdges(me, 'followers'),
     getDocs(query(collection(db, 'scores'), orderBy('xp', 'desc'), limit(60)))
@@ -662,13 +683,25 @@ async function buildRecommendedFriends(me: string): Promise<SocialRecommendation
       .catch(() => []),
   ]);
   const secondDegree = await Promise.all(
-    following.slice(0, 6).map((via) => followEdges(via.uid, 'following', 100).then((follows) => ({ via, follows })).catch(() => ({ via, follows: [] })))
+    following.slice(0, 6).map(async (via) => {
+      const [follows, fans] = await Promise.all([
+        followEdges(via.uid, 'following', forFeed ? 50 : 100).catch(() => []),
+        forFeed ? followEdges(via.uid, 'followers', 50).catch(() => []) : Promise.resolve([]),
+      ]);
+      return { via, follows, followers: fans };
+    })
   );
+  const topIds = new Set(top.map((row) => row.uid));
   const profile = mine.data() ?? {};
-  const ranked = rankSuggestions({ me: { uid: me, hall: profile.hall || null, semester: profile.semester ?? null }, following, followers, secondDegree, top });
+  const ranked = rankSuggestions({ me: { uid: me, hall: profile.hall || null, semester: profile.semester ?? null }, following, followers, secondDegree,
+    top: [...top, ...classmates.filter((row) => !topIds.has(row.uid))],
+    ...(forFeed ? { max: 16, mixNewFrom: Math.floor(Date.now() / 86_400_000) } : {}),
+  });
   const details = await readPeople(ranked.map((suggestion) => suggestion.uid));
   const followsMe = new Set(followers.map((edge) => edge.uid));
-  return ranked.map((suggestion) => ({
+  // "Let students find me" switched off: not suggested, unless they follow you.
+  const findable = (uid: string) => followsMe.has(uid) || details.get(uid)?.profile.preferences?.privacy_preferences?.discoverable !== false;
+  return ranked.filter((suggestion) => findable(suggestion.uid)).map((suggestion) => ({
     ...toPerson(
       suggestion.uid,
       followsMe.has(suggestion.uid) ? 'incoming' : 'none',
