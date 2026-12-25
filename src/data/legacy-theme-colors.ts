@@ -4,13 +4,17 @@
 // app's fixed shell colours (tab bar, sidebar). Nothing is blended with this
 // app's palettes. Pure, for tests.
 import type { ThemeColors } from '@/constants/theme';
+import { CHRISTMAS_THEME } from '@/data/christmas-theme';
 import { contrastRatio } from '@/data/contrast';
 import { RANKS } from '@/data/ranks';
 import { EXTRA_THEMES } from '@/data/extra-themes';
 import { LEGACY_THEMES, legacyColorsOf, type LegacyThemeDef } from '@/data/legacy-themes';
 
-/** The original themes plus the two this app added, all drawn the same way. */
-export const LEGACY_STYLE_THEMES: readonly LegacyThemeDef[] = [...LEGACY_THEMES, ...EXTRA_THEMES];
+/** The original themes (Christmas redrawn, data/christmas-theme.ts) plus the ones this app added, all drawn the same way. */
+export const LEGACY_STYLE_THEMES: readonly LegacyThemeDef[] = [
+  ...LEGACY_THEMES.map((theme) => (theme.id === CHRISTMAS_THEME.id ? CHRISTMAS_THEME : theme)),
+  ...EXTRA_THEMES,
+];
 
 export const DEFAULT_LEGACY_THEME = 'dark'; // the original app's default
 
