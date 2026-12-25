@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-25-christmas-santa",
+      "date": "2026-12-25",
+      "title": "Santa rides through the Christmas theme",
+      "points": [
+        "The Christmas theme is new: Santa sledges past a snowy peak, under red, green and gold lights.",
+        "Study on 25 December and it opens for 24 hours. Choose it in Settings → Themes.",
+        "Santa moves on the Feed only. Lessons and questions stay still, so they are easy to read."
+      ]
+    },
+    {
       "id": "2026-12-24-back-and-pull-down",
       "date": "2026-12-24",
       "title": "Pull pop-ups down, and a better Back",

@@ -3,6 +3,8 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { ApexCoinButton } from '@/components/apex-coin-button';
+import { ChristmasFeedScene, ChristmasFeedSpace } from '@/components/atmosphere/christmas-scene';
+import { useChristmasTheme } from '@/components/atmosphere/use-christmas-theme';
 import { ContinueWhereYouLeftOff } from '@/components/learning/quiz-in-progress-card';
 import { ApexHighYieldBeacon } from '@/components/learning/apex-high-yield-beacon';
 import { LogoMark } from '@/components/logo-mark';
@@ -22,9 +24,12 @@ import { isHighYieldPromoActive } from '@/data/high-yield-promo';
 export default function HomeScreen() {
   const styles = useThemedStyles(createStyles);
   const wide = useWindowDimensions().width >= 1100;
+  // The Christmas theme: Santa rides past behind the header (data/christmas-theme.ts).
+  const christmas = useChristmasTheme();
 
   return (
     <Screen width="wide">
+      {christmas ? <ChristmasFeedScene /> : null}
       <View style={[styles.feedColumn, wide && styles.feedColumnWide]}>
       <View style={styles.header}>
         <View style={styles.brand}>
@@ -37,6 +42,7 @@ export default function HomeScreen() {
           <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
         </View>
       </View>
+      {christmas ? <ChristmasFeedSpace /> : null}
 
       <ContinueWhereYouLeftOff />
       <FeedWelcome />

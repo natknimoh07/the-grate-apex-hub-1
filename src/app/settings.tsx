@@ -55,6 +55,7 @@ import { normalise } from '@/data/find-rules';
 import { usePagePart } from '@/hooks/use-page-part';
 import { setDisplayName, useDisplayName } from '@/data/user';
 import { ABOUT_US } from '@/data/about';
+import { CHRISTMAS_ART, CHRISTMAS_THEME } from '@/data/christmas-theme';
 import { EXPLORE_TEAM } from '@/data/explore';
 import { grantPowerup } from '@/data/learning/powerups';
 import { dayKey } from '@/data/learning/time';
@@ -844,7 +845,8 @@ function PrivacySwitch({ label, value, onChange }: { label: string; value: boole
 // A miniature of the theme: its page light, a card and its accent.
 // A theme's preview in the current experience's style: its page background
 // (Originate: the atmosphere light; The Originals and Hybrid: the original
-// gradient), a card, two text lines and the button colour.
+// gradient), a card, two text lines and the button colour. Christmas shows its
+// own scene, with a smaller card so Santa is seen beside it.
 function ThemeSwatch({ scheme, split, legacyId }: { scheme?: ThemeSwatchScheme; split?: boolean; legacyId?: string }) {
   const styles = useThemedStyles(createStyles);
   const experience = useExperience();
@@ -862,9 +864,11 @@ function ThemeSwatch({ scheme, split, legacyId }: { scheme?: ThemeSwatchScheme; 
       background = wash.bg;
       image = `linear-gradient(160deg, ${wash.colors.join(', ')})`;
     }
+    const scene = !name && legacyId === CHRISTMAS_THEME.id;
+    if (scene) image = `url(${CHRISTMAS_ART.preview})`;
     return (
-      <View key={name ?? 'legacy'} style={[styles.swatchHalf, { backgroundColor: background }, webStyle({ backgroundImage: image })]}>
-        <View style={[styles.swatchCard, { backgroundColor: palette.surface, borderColor: palette.hairline }]}>
+      <View key={name ?? 'legacy'} style={[styles.swatchHalf, { backgroundColor: background }, webStyle({ backgroundImage: image }), scene && styles.swatchScene]}>
+        <View style={[styles.swatchCard, scene && styles.swatchCardSmall, { backgroundColor: palette.surface, borderColor: palette.hairline }]}>
           <View style={[styles.swatchLine, { backgroundColor: palette.text, opacity: 0.85 }]} />
           <View style={[styles.swatchLine, styles.swatchLineShort, { backgroundColor: palette.textTertiary }]} />
           <View style={[styles.swatchPill, { backgroundColor: palette.primary }]} />
@@ -1076,7 +1080,9 @@ function createStyles(colors: ThemeColors) {
     check: { width: 18, height: 18, borderRadius: 9, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
     swatch: { height: 74, borderRadius: 11, overflow: 'hidden', flexDirection: 'row' },
     swatchHalf: { flex: 1, padding: 10, justifyContent: 'flex-end' },
+    swatchScene: webStyle({ backgroundSize: 'cover', backgroundPosition: 'center' }),
     swatchCard: { borderRadius: 7, padding: 7, gap: 4, borderWidth: 1 },
+    swatchCardSmall: { width: '44%' },
     swatchLine: { height: 4, borderRadius: 2, width: '70%' },
     swatchLineShort: { width: '45%' },
     swatchPill: { height: 8, width: 26, borderRadius: 4, marginTop: 2 },
