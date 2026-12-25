@@ -887,7 +887,7 @@ function ThemeSwatch({ scheme, split, legacyId, lively = false }: { scheme?: The
 // Plain or Lively (owner, 2026-12-25): one choice for every theme that has a moving scene.
 const THEME_STYLES = [
   { lively: false, label: 'Plain', description: 'Each theme’s colours only. Nothing moves.' },
-  { lively: true, label: 'Lively', description: 'A moving scene at the top of your Feed. Lessons and questions stay still.' },
+  { lively: true, label: 'Lively', description: 'A moving scene at the top of your Feed, and a faint touch of it on other pages. Lessons and questions stay still.' },
 ] as const;
 
 function ThemeStyleChoice({ lively }: { lively: boolean }) {

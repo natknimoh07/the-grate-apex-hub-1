@@ -2,7 +2,8 @@
 //   Plain    the theme as it always was: its colours, unchanged
 //   Lively   the same colours, with a moving scene of what the theme is named after at the top of the Feed
 // The learner chooses in Settings → Themes (settings.livelyThemes; Plain unless they choose).
-// Only the Feed moves: lessons and questions stay still. Christmas always wears its own scene
+// Only the Feed moves. Behind every page is a faint, still drawing of the same scene, at the top and
+// the foot (owner, 2026-12-25: "subtle, do not overdo it"); lessons and questions get an even fainter one. Christmas always wears its own scene
 // (data/christmas-theme.ts). System, Dark, Light and brat have no scene; MSA waits for its logo.
 // Every scene is this app's own drawing. Shown by components/atmosphere/lively-scene.web.tsx.
 // Pure, for tests.
@@ -19,6 +20,8 @@ export type LivelyScene = {
   drift?: LivelyDrift;
   /** How much of the top (of 290) may go out of sight on large screens. Less where the sky holds something. */
   spareSky?: number;
+  /** Legacy keeps its own page look: its words are light where OrigiNate's are dark, so one soft drawing can't suit both. */
+  notOnLegacyPages?: boolean;
   /** This film is as wide as the laptop picture, so nothing beside it stands still. */
   wideFilm?: boolean;
 };
@@ -40,7 +43,7 @@ export const LIVELY_SCENES: Readonly<Record<`${ThemeFamily}:${string}`, LivelySc
   'legacy:desert': { art: 'desert', about: 'Camels crossing the dunes as the sand blows.', drift: 'sand', spareSky: 70 },
   'legacy:retro': { art: 'retro', about: 'A pixel doctor running for coins.', wideFilm: true, spareSky: 60 },
   'legacy:lavender': { art: 'lavender', about: 'Lavender swaying at sunset.', drift: 'pollen' },
-  'legacy:rainbow': { art: 'rainbow', about: 'A rainbow as the last rain falls.', drift: 'drizzle', spareSky: 24 },
+  'legacy:rainbow': { art: 'rainbow', about: 'A rainbow as the last rain falls.', drift: 'drizzle', spareSky: 24, notOnLegacyPages: true },
   'legacy:parchment': { art: 'parchment', about: 'An anatomy scroll by candlelight.' },
   'legacy:aurora': { art: 'aurora', about: 'Northern lights over a still lake.' },
   'legacy:valentine': { art: 'valentine', about: 'Heart balloons above pink clouds.', drift: 'hearts' },
@@ -66,8 +69,15 @@ export function livelyArt(scene: LivelyScene) {
     wide: `${file(`${scene.art}-wide`)}.webp`,
     /** The small picture in Settings and on the card. */
     preview: `${file(`${scene.art}-small`)}.webp`,
+    /** The faint, still drawing behind every page: the scene, softened towards the page's own colour. */
+    page: `${file(`${scene.art}-page`)}.webp`,
+    pageWide: `${file(`${scene.art}-page-wide`)}.webp`,
   } as const;
 }
+
+// Pages the learner reads or answers on.
+const READING = /^\/(learn\/.|games\/|live|privacy|terms|social\/(battle|message))/;
+export const isReadingPage = (pathname: string) => READING.test(pathname);
 
 // The scenes are drawn for a phone 390 wide and 290 tall, with the page's own content from 268 down.
 // On laptops the same scene, 1040 wide, stays around the film. Larger scenes lose some of the top, so

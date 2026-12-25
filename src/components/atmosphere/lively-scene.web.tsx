@@ -1,3 +1,4 @@
+import { usePathname } from 'expo-router';
 import { type CSSProperties, useInsertionEffect } from 'react';
 import { View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
@@ -5,9 +6,14 @@ import { useReducedMotion } from 'react-native-reanimated';
 import { useSilentFilm } from '@/components/atmosphere/use-silent-film';
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { isDesktopWidth } from '@/constants/theme';
-import { type LivelyDrift, type LivelyScene, livelyArt, livelyFeedPlace } from '@/data/lively-themes';
+import { type LivelyDrift, type LivelyScene, isReadingPage, livelyArt, livelyFeedPlace } from '@/data/lively-themes';
 
-// The moving scene at the top of the Feed for a lively theme (data/lively-themes.ts): a short silent
+// What a lively theme draws (data/lively-themes.ts):
+//
+//   LivelyPage       behind every page: a faint, still drawing of the scene, at the top and the foot
+//   LivelyFeedScene  at the top of the Feed: the scene itself, moving
+//
+// The moving scene is a short silent
 // film, the same scene as a still picture around it on laptops, and small things drifting over it
 // (sand, petals, rain). The drift is CSS animation of transform and opacity only, which the browser
 // runs without JavaScript. With reduced motion, or to save data, only the still picture shows.
@@ -80,6 +86,18 @@ const CSS = `
 [data-lively-drift="up"]{bottom:calc(-1 * var(--tile-h));animation:gaLivelyUp linear infinite}
 [data-lively-drift="across"]{left:calc(-1 * var(--tile-w));animation:gaLivelyAcross linear infinite}
 [data-lively-drift="twinkle"]{will-change:opacity;animation:gaLivelyTwinkle ease-in-out infinite alternate}
+[data-lively-page]{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+[data-lively-page][data-glass]{opacity:.55}
+[data-lively-page="reading"]{opacity:.6}
+[data-lively-page="reading"][data-glass]{opacity:.35}
+[data-lively-page]>div{position:absolute;left:0;right:0;background-image:var(--page);background-repeat:no-repeat}
+[data-lively-page]>[data-at="top"]{top:0;height:74.4vw;background-size:100% auto;background-position:50% 0;-webkit-mask-image:linear-gradient(#000 30%,rgba(0,0,0,.55) 65%,transparent);mask-image:linear-gradient(#000 30%,rgba(0,0,0,.55) 65%,transparent)}
+[data-lively-page]>[data-at="foot"]{bottom:0;height:42vw;background-size:100% auto;background-position:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
+@media (min-width:781px){
+  [data-lively-page]>div{background-image:var(--page-wide)}
+  [data-lively-page]>[data-at="top"]{height:max(300px,27.9vw);background-size:max(100%,1076px) auto}
+  [data-lively-page]>[data-at="foot"]{height:max(170px,15.5vw);background-size:max(100%,1076px) auto}
+}
 @keyframes gaLivelyDown{to{transform:translate3d(0,var(--tile-h),0)}}
 @keyframes gaLivelyUp{to{transform:translate3d(0,calc(-1 * var(--tile-h)),0)}}
 @keyframes gaLivelyAcross{to{transform:translate3d(var(--tile-w),0,0)}}
@@ -105,6 +123,24 @@ const mask = (image: string): CSSProperties => ({ maskImage: image, WebkitMaskIm
 const MELT = 'linear-gradient(#000 76%, rgba(0,0,0,.86) 81%, rgba(0,0,0,.6) 87%, rgba(0,0,0,.3) 93%, rgba(0,0,0,.1) 97%, transparent)';
 const SIDES = 'linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent)';
 const middle = (width: number): CSSProperties => ({ width, marginLeft: -width / 2 });
+
+/**
+ * Behind every page while a lively theme is on (Atmosphere, LegacyBackground). Still, and faint enough
+ * to read over: it was softened until every text colour of the theme reads well (tests/lively-themes.test.mjs).
+ * `glass`: the page's cards are see-through (Legacy), so it is fainter still.
+ * The Feed has the scene itself at the top, so there only the foot shows.
+ */
+export function LivelyPage({ scene, glass = false }: { scene: LivelyScene; glass?: boolean }) {
+  useLivelyCss();
+  const pathname = usePathname();
+  const art = livelyArt(scene);
+  return (
+    <div aria-hidden data-lively-page={isReadingPage(pathname) ? 'reading' : ''} data-glass={glass ? '' : undefined} style={{ '--page': `url(${art.page})`, '--page-wide': `url(${art.pageWide})` } as CSSProperties}>
+      {pathname === '/' ? null : <div data-at="top" />}
+      <div data-at="foot" />
+    </div>
+  );
+}
 
 /** Behind the Feed's header. It scrolls away with the page, and the film stops once out of sight. */
 export function LivelyFeedScene({ scene }: { scene: LivelyScene }) {

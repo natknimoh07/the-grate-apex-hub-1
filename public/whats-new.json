@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-25-lively-pages",
+      "date": "2026-12-25",
+      "title": "Lively themes reach every page",
+      "points": [
+        "On Lively, each page now has a faint touch of your theme, such as dunes or northern lights.",
+        "It stays still and soft, so lessons and questions are as easy to read as before. Plain is unchanged."
+      ]
+    },
+    {
       "id": "2026-12-25-lively-themes",
       "date": "2026-12-25",
       "title": "Lively themes: 25 moving scenes",
