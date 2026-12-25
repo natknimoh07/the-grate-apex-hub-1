@@ -1,26 +1,28 @@
 import { router, usePathname } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { AppState, StyleSheet, View } from 'react-native';
+import { AppState, Image, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
 
 import { notificationsDue, snoozeNotificationPrompt } from '@/components/notification-prompt';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { IconButton } from '@/components/ui/icon-button';
+import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { readClassSelection } from '@/data/class-curriculum';
 import { dailyMixPool, myConfusedPairs } from '@/data/daily-practice';
 import { weakestCount } from '@/data/exam-practice';
 import { cardFeatures, NEW_OPEN_AFTER_MS, nextCard } from '@/data/feature-card-rules';
-import { cardsAreOff, loadCardsOff, noteCardShown, readCardLog, setLaunchCard, useLaunchCard } from '@/data/feature-cards';
+import { answerLivelyCard, cardsAreOff, livelyCardDue, loadCardsOff, noteCardShown, noteLivelyCardShown, readCardLog, setLaunchCard, useLaunchCard } from '@/data/feature-cards';
 import type { FeatureId } from '@/data/feature-use-rules';
 import { tipForPage, useFirstTimeTip } from '@/data/first-time-tips';
 import { curriculumProgress } from '@/data/learning/progress-model';
 import { studiedLessonIds } from '@/data/learning/selection';
 import { useLearning } from '@/data/learning/use-learning';
+import { LIVELY_SCENES, livelyArt } from '@/data/lively-themes';
 import { waitForProgressSync } from '@/data/progress';
-import { usePushNotificationsPreference } from '@/data/settings';
+import { useLivelyThemesPreference, usePushNotificationsPreference } from '@/data/settings';
 import { useAuth } from '@/hooks/use-auth';
 import { useCornerCard } from '@/hooks/use-corner-card';
 import { useFeatureStanding } from '@/hooks/use-feature-standing';
@@ -74,6 +76,7 @@ export function LaunchCard() {
     <>
       {choosing && uid ? <Chooser key={key} uid={uid} classId={readClassSelection(user?.user_metadata)?.classId ?? null} onDone={() => setDue(null)} /> : null}
       <FeatureCard blocked={hidden || Boolean(tip)} />
+      <LivelyCard uid={uid} blocked={hidden || Boolean(tip)} />
     </>
   );
 }
@@ -83,6 +86,7 @@ function Chooser({ uid, classId, onDone }: { uid: string; classId: string | null
   const { progress, inputs, memory, now, historyReady } = useLearning();
   const { ranked, tally, ready } = useFeatureStanding();
   const pushOn = usePushNotificationsPreference();
+  const lively = useLivelyThemesPreference();
   const [synced, setSynced] = useState<'waiting' | 'yes' | 'slow'>('waiting');
   const decided = useRef(false);
 
@@ -97,6 +101,13 @@ function Chooser({ uid, classId, onDone }: { uid: string; classId: string | null
     if (decided.current || synced === 'waiting' || !ready || !historyReady) return;
     decided.current = true;
     void (async () => {
+      // The new lively themes come first, until the learner has answered (or already wears one).
+      if (!cardsAreOff() && !lively && (await livelyCardDue(uid))) {
+        setLaunchCard({ kind: 'lively' });
+        await noteLivelyCardShown(uid);
+        onDone();
+        return;
+      }
       const log = await readCardLog(uid);
       const shownBefore = Object.keys(log.shown).length > 0;
       // About once a week, and never for a learner who has not finished a lesson, this opening's card is notifications.
@@ -162,6 +173,48 @@ function FeatureCard({ blocked }: { blocked: boolean }) {
   );
 }
 
+const SHOWN_ON_CARD = ['legacy:desert', 'legacy:aurora', 'legacy:cyberpunk', 'legacy:pink'] as const;
+
+/** The invitation to the lively themes: tapping it opens Settings at the themes, where Plain or Lively is chosen. */
+function LivelyCard({ uid, blocked }: { uid: string | null; blocked: boolean }) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
+  const card = useLaunchCard();
+  const { place } = useCornerCard();
+  const reduceMotion = useReducedMotion();
+  if (blocked || !uid || card?.kind !== 'lively') return null;
+  const answer = () => {
+    setLaunchCard(null);
+    void answerLivelyCard(uid);
+  };
+  const open = () => {
+    answer();
+    router.push(freshLink('/settings?section=themes'));
+  };
+  return (
+    <Animated.View entering={reduceMotion ? undefined : FadeInDown.duration(260)} style={[styles.card, place]} accessibilityRole="alert">
+      <Interactive onPress={open} accessibilityRole="button" accessibilityLabel="Try the lively themes. Opens Settings, Themes." style={styles.pictures}>
+        {SHOWN_ON_CARD.map((key) => (
+          <Image key={key} source={{ uri: livelyArt(LIVELY_SCENES[key]).preview }} style={styles.picture} accessibilityIgnoresInvertColors />
+        ))}
+      </Interactive>
+      <View style={styles.head}>
+        <View style={styles.icon}><Icon name="sparkle" size={18} color={colors.primaryText} /></View>
+        <View style={styles.flex}>
+          <Text style={styles.reason}>New</Text>
+          <Text style={styles.title}>Themes that move</Text>
+          <Text style={styles.text}>Sand, rain, northern lights and more, at the top of your Feed. Choose Lively in Themes.</Text>
+        </View>
+        <IconButton icon="close" label="Close" size={32} onPress={answer} />
+      </View>
+      <View style={styles.actions}>
+        <Button label="Not now" variant="ghost" size="sm" onPress={answer} />
+        <Button label="See themes" size="sm" onPress={open} />
+      </View>
+    </Animated.View>
+  );
+}
+
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     card: { zIndex: 63, gap: 10, padding: 14, borderRadius: 14, backgroundColor: colors.surfaceElevated, borderWidth: 1, borderColor: colors.border, boxShadow: `0px 12px 32px ${colors.shadowStrong}` },
@@ -171,6 +224,8 @@ function createStyles(colors: ThemeColors) {
     reason: { fontSize: 12.5, lineHeight: 17, color: colors.textSecondary },
     title: { ...Type.headline, color: colors.text },
     text: { fontSize: 13.5, lineHeight: 19, color: colors.textSecondary },
+    pictures: { flexDirection: 'row', gap: 6 },
+    picture: { flex: 1, height: 58, borderRadius: 9 },
     actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8 },
   });
 }

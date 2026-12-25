@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-25-lively-themes",
+      "date": "2026-12-25",
+      "title": "Lively themes: 25 moving scenes",
+      "points": [
+        "Settings → Themes → Lively: camels in Desert Dune, rain in Cyberpunk, falling petals in Blossom and more.",
+        "Prefer your theme as it was? Stay on Plain. Lessons and questions stay still either way.",
+        "Special-day themes, such as New Year and Easter, are now yours to keep once unlocked."
+      ]
+    },
+    {
       "id": "2026-12-25-christmas-keep",
       "date": "2026-12-25",
       "title": "The Christmas theme is yours to keep",

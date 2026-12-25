@@ -44,26 +44,18 @@ export const EASTER_DAYS: ReadonlySet<string> = new Set(Array.from({ length: 205
 export const EID_AL_FITR_DAYS = withNeighbours(EID_AL_FITR);
 export const EID_AL_ADHA_DAYS = withNeighbours(EID_AL_ADHA);
 
-// ── Special-day themes: 24 hours ───────────────────────────────────────────
-// A special-day theme (Christmas, Valentine, New Year, Independence, Easter,
-// both Eids) opens for 24 hours from the learner's first study on its day,
-// then locks again until that day comes round (owner's decision, 2026-10-18).
-// Christmas is the exception: once unlocked it is kept for good (owner, 2026-12-25).
+// ── Special-day themes ─────────────────────────────────────────────────────
+// A special-day theme (Christmas, Valentine, New Year, Independence, Easter, both Eids) unlocks with
+// the learner's first study on its day, in any year, and is then kept for good (owner, 2026-12-25;
+// before that they closed again after 24 hours).
 
-export const SPECIAL_THEME_HOURS = 24;
-
-type SpecialDay = {
-  label: string;
-  isDay: (day: string) => boolean;
-  /** Unlocked once, the theme stays open for good. */
-  keep?: boolean;
-};
+type SpecialDay = { label: string; isDay: (day: string) => boolean };
 const onDate = (monthDay: string) => (day: string) => day.slice(5) === monthDay;
 const inSet = (days: ReadonlySet<string>) => (day: string) => days.has(day);
 
 /** The special day of each special-day theme's achievement (achievements.ts ids). */
 export const SPECIAL_DAYS: Readonly<Record<string, SpecialDay>> = {
-  xmas: { label: '25 December', isDay: onDate('12-25'), keep: true },
+  xmas: { label: '25 December', isDay: onDate('12-25') },
   val: { label: '14 February', isDay: onDate('02-14') },
   ny: { label: '1 January', isDay: onDate('01-01') },
   gh: { label: '6 March', isDay: onDate('03-06') },
@@ -78,26 +70,10 @@ export const localDayKey = (time: number) => {
   return key(d.getFullYear(), d.getMonth() + 1, d.getDate());
 };
 
-/**
- * When the theme's 24 hours began: the learner's first study on the most recent
- * of its special days, or null if they never studied on one.
- */
-export function specialThemeStart(achievement: string, studyTimes: Iterable<number>): number | null {
+/** Has the learner ever studied on this theme's day? */
+export function studiedOnSpecialDay(achievement: string, studyTimes: Iterable<number>): boolean {
   const special = SPECIAL_DAYS[achievement];
-  if (!special) return null;
-  const firstByDay = new Map<string, number>();
-  for (const time of studyTimes) {
-    if (!(time > 0)) continue;
-    const day = localDayKey(time);
-    if (!special.isDay(day)) continue;
-    const seen = firstByDay.get(day);
-    if (seen === undefined || time < seen) firstByDay.set(day, time);
-  }
-  const latest = [...firstByDay.keys()].sort().pop();
-  return latest ? firstByDay.get(latest)! : null;
-}
-
-/** True while the theme's 24 hours are running. */
-export function specialThemeOpen(start: number | null, now: number) {
-  return start !== null && now >= start && now < start + SPECIAL_THEME_HOURS * 3_600_000;
+  if (!special) return false;
+  for (const time of studyTimes) if (time > 0 && special.isDay(localDayKey(time))) return true;
+  return false;
 }

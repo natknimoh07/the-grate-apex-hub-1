@@ -29,6 +29,8 @@ import {
   setPageZoomPreference,
   chooseLegacyTheme,
   chooseNewerTheme,
+  setLivelyThemesPreference,
+  useLivelyThemesPreference,
   useLegacyThemePreference,
   setPushNotificationsPreference,
   setAnswerBouncePreference,
@@ -56,6 +58,7 @@ import { usePagePart } from '@/hooks/use-page-part';
 import { setDisplayName, useDisplayName } from '@/data/user';
 import { ABOUT_US } from '@/data/about';
 import { CHRISTMAS_ART, CHRISTMAS_THEME } from '@/data/christmas-theme';
+import { livelyArt, livelyScene } from '@/data/lively-themes';
 import { EXPLORE_TEAM } from '@/data/explore';
 import { grantPowerup } from '@/data/learning/powerups';
 import { dayKey } from '@/data/learning/time';
@@ -845,9 +848,9 @@ function PrivacySwitch({ label, value, onChange }: { label: string; value: boole
 // A miniature of the theme: its page light, a card and its accent.
 // A theme's preview in the current experience's style: its page background
 // (Originate: the atmosphere light; The Originals and Hybrid: the original
-// gradient), a card, two text lines and the button colour. Christmas shows its
-// own scene, with a smaller card so Santa is seen beside it.
-function ThemeSwatch({ scheme, split, legacyId }: { scheme?: ThemeSwatchScheme; split?: boolean; legacyId?: string }) {
+// gradient), a card, two text lines and the button colour. A theme that wears a
+// scene (Christmas, and every lively theme) shows it, with a smaller card so it is seen.
+function ThemeSwatch({ scheme, split, legacyId, lively = false }: { scheme?: ThemeSwatchScheme; split?: boolean; legacyId?: string; lively?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const experience = useExperience();
   const render = (name: ThemeSwatchScheme | null) => {
@@ -864,8 +867,10 @@ function ThemeSwatch({ scheme, split, legacyId }: { scheme?: ThemeSwatchScheme; 
       background = wash.bg;
       image = `linear-gradient(160deg, ${wash.colors.join(', ')})`;
     }
-    const scene = !name && legacyId === CHRISTMAS_THEME.id;
-    if (scene) image = `url(${CHRISTMAS_ART.preview})`;
+    const moving = lively && !split ? livelyScene(family, name ?? legacyId ?? '') : null;
+    const picture = !name && legacyId === CHRISTMAS_THEME.id ? CHRISTMAS_ART.preview : moving ? livelyArt(moving).preview : null;
+    const scene = picture !== null;
+    if (scene) image = `url(${picture})`;
     return (
       <View key={name ?? 'legacy'} style={[styles.swatchHalf, { backgroundColor: background }, webStyle({ backgroundImage: image }), scene && styles.swatchScene]}>
         <View style={[styles.swatchCard, scene && styles.swatchCardSmall, { backgroundColor: palette.surface, borderColor: palette.hairline }]}>
@@ -879,6 +884,39 @@ function ThemeSwatch({ scheme, split, legacyId }: { scheme?: ThemeSwatchScheme; 
   return <View style={styles.swatch}>{legacyId ? render(null) : split ? [render('light'), render('dark')] : render(scheme ?? 'dark')}</View>;
 }
 
+// Plain or Lively (owner, 2026-12-25): one choice for every theme that has a moving scene.
+const THEME_STYLES = [
+  { lively: false, label: 'Plain', description: 'Each theme’s colours only. Nothing moves.' },
+  { lively: true, label: 'Lively', description: 'A moving scene at the top of your Feed. Lessons and questions stay still.' },
+] as const;
+
+function ThemeStyleChoice({ lively }: { lively: boolean }) {
+  const styles = useThemedStyles(createStyles);
+  return (
+    <View style={styles.themeStyle}>
+      <Text style={styles.optionLabel}>Theme style</Text>
+      <View style={styles.themeStyleRow} accessibilityRole="radiogroup" accessibilityLabel="Theme style">
+        {THEME_STYLES.map((option) => {
+          const selected = option.lively === lively;
+          return (
+            <Interactive
+              key={option.label}
+              onPress={() => void setLivelyThemesPreference(option.lively)}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: selected }}
+              accessibilityLabel={`${option.label}. ${option.description}`}
+              style={[styles.zoomOption, styles.themeStyleOption, selected && styles.zoomOptionSelected]}
+            >
+              <Text style={[styles.zoomText, styles.themeStyleText, selected && styles.zoomTextSelected]}>{option.label}</Text>
+            </Interactive>
+          );
+        })}
+      </View>
+      <Text style={styles.optionDescription}>{THEME_STYLES[lively ? 1 : 0].description}</Text>
+    </View>
+  );
+}
+
 // Every theme in one grid (data/theme-catalog.ts): four are free, the rest
 // unlock with XP. Each preview is drawn the way the current experience draws it.
 function ThemeGrid({ desktop, systemScheme }: { desktop: boolean; systemScheme: 'light' | 'dark' }) {
@@ -890,14 +928,16 @@ function ThemeGrid({ desktop, systemScheme }: { desktop: boolean; systemScheme: 
   const { isAdmin } = useIsAdmin();
   const lockOf = useThemeLocks();
   const level = legacyLevel(useProgress().xp);
+  const lively = useLivelyThemesPreference();
   return (
     <>
+      <ThemeStyleChoice lively={lively} />
       <Text style={[styles.optionDescription, styles.legacyLevel]}>You&apos;re Level {level}. Earn XP to unlock more themes — every theme works in every experience.</Text>
       <View style={[styles.themeGrid, desktop && styles.themeGridDesktop]}>
         {THEME_CATALOG.filter((entry) => !entry.adminOnly || isAdmin).map((entry) => {
           const lock = lockOf(entry);
           const selected = entry.family === family && (entry.family === 'newer' ? appearance === entry.id : legacyTheme === entry.id);
-          const detail = lock.unlocked ? entry.description : themeLockText(lock);
+          const detail = !lock.unlocked ? themeLockText(lock) : (lively && livelyScene(entry.family, entry.id)?.about) || entry.description;
           return (
             <Interactive
               key={entry.key}
@@ -915,9 +955,9 @@ function ThemeGrid({ desktop, systemScheme }: { desktop: boolean; systemScheme: 
               ]}
             >
               {entry.family === 'newer' ? (
-                <ThemeSwatch scheme={entry.id === 'system' ? systemScheme : (entry.id as ThemeSwatchScheme)} split={entry.id === 'system'} />
+                <ThemeSwatch scheme={entry.id === 'system' ? systemScheme : (entry.id as ThemeSwatchScheme)} split={entry.id === 'system'} lively={lively} />
               ) : (
-                <ThemeSwatch legacyId={entry.id} />
+                <ThemeSwatch legacyId={entry.id} lively={lively && entry.key !== 'legacy:msa'} />
               )}
               <View style={styles.themeText}>
                 <View style={styles.themeTitleRow}>
@@ -1050,6 +1090,10 @@ function createStyles(colors: ThemeColors) {
       color: colors.text,
       backgroundColor: colors.surfaceSunken,
     },
+    themeStyle: { gap: 8, marginBottom: 18 },
+    themeStyleRow: { flexDirection: 'row', gap: 8 },
+    themeStyleOption: { flex: 1, minHeight: 46 },
+    themeStyleText: { fontSize: 15 },
     themeGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
     themeFamily: { ...Type.overline, color: colors.textTertiary, marginTop: 14, marginBottom: 8 },
     legacyLevel: { marginTop: -4, marginBottom: 10 },

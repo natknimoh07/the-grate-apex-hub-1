@@ -157,7 +157,7 @@ describe('Appearance: one list of themes (owner rules, 2026-10-10)', async () =>
   it('every other theme unlocks with XP (and the seasonal themes need their achievement; brat is admins-only)', () => {
     const seasonal = { xmas: 1, val: 1, ny: 1, gh: 1, easter: 1, eidfitr: 1, eidadha: 1 };
     for (const entry of THEME_CATALOG) {
-      if (themeLock(entry, base).unlocked) continue;
+      if (themeLock(entry, base).unlocked || entry.id === 'msa') continue;
       const rich = themeLock(entry, { xp: 1_000_000, achievementLevels: seasonal, isAdmin: true });
       assert.equal(rich.unlocked, true, entry.name);
     }
@@ -165,13 +165,18 @@ describe('Appearance: one list of themes (owner rules, 2026-10-10)', async () =>
       const entry = THEME_CATALOG.find((item) => item.id === id);
       assert.equal(themeLock(entry, { ...base, xp: 1_000_000 }).kind, 'achievement', id);
     }
-    const msa = THEME_CATALOG.find((entry) => entry.id === 'msa');
-    assert.equal(themeLockText(themeLock(msa, base)), 'Unlocks at Level 15 (2,100 XP)');
-    assert.equal(themeLock(msa, { ...base, xp: 2100 }).unlocked, true, 'free: no theme is paid for');
     const apex = THEME_CATALOG.find((entry) => entry.key === 'newer:apex');
     assert.equal(themeLockText(themeLock(apex, base)), 'Unlocks at Level 2 (150 XP)');
     assert.equal(themeLock(apex, { ...base, xp: 150 }).unlocked, true);
     assert.equal(themeLock(THEME_CATALOG.find((entry) => entry.id === 'brat'), { ...base, xp: 1_000_000 }).unlocked, false);
+  });
+  it('MSA is closed to everyone until its logo arrives (owner, 2026-12-25)', () => {
+    const msa = THEME_CATALOG.find((entry) => entry.id === 'msa');
+    for (const isAdmin of [false, true]) {
+      const lock = themeLock(msa, { ...base, xp: 1_000_000, isAdmin });
+      assert.equal(lock.kind, 'hold');
+      assert.match(themeLockText(lock), /Closed for now/);
+    }
   });
   it('the free themes come first, Apex Legacy at the top', () => {
     assert.equal(THEME_CATALOG[0].name, 'Apex Legacy');

@@ -3,15 +3,15 @@
 // and only four free themes — Apex Legacy, System, Dark and Light. Every other
 // theme unlocks with XP (the original level: 1 + every 150 XP), and brat stays
 // admins-only. The special-day themes (Christmas, Valentine, New Year,
-// Independence, Easter, both Eids) open for 24 hours from the learner's first
-// study on their day, then lock again until that day comes round (data/holidays.ts);
-// Christmas, once unlocked, is kept for good (owner, 2026-12-25).
+// Independence, Easter, both Eids) unlock with the learner's first study on their
+// day and are then kept for good (owner, 2026-12-25; data/holidays.ts). MSA is
+// closed to everyone until its logo arrives (owner, 2026-12-25).
 // Everything is free: no theme is paid for (owner, 2026-10-18).
 //
 // Under the hood a theme is still one of this app's palettes ('newer') or one
 // of the original app's themes ('legacy'), so saved choices keep working.
 // Pure, for tests.
-import { SPECIAL_DAYS, specialThemeOpen } from '@/data/holidays';
+import { SPECIAL_DAYS } from '@/data/holidays';
 import { LEGACY_STYLE_THEMES, legacyLevel } from '@/data/legacy-theme-colors';
 import type { ThemeFamily } from '@/data/theme-portrayal';
 
@@ -70,15 +70,19 @@ export const THEME_CATALOG: readonly ThemeEntry[] = [
   }),
 ].sort((a, b) => rank(a) - rank(b) || (a.key === 'legacy:dark' ? -1 : b.key === 'legacy:dark' ? 1 : 0));
 
+/** Themes closed to everyone for now, whatever their level (owner, 2026-12-25: MSA, until its logo arrives). */
+export const THEMES_ON_HOLD: ReadonlySet<string> = new Set(['legacy:msa']);
+
 export type ThemeLock =
   | { unlocked: true }
   | { unlocked: false; kind: 'admin' }
-  /** A special-day theme outside its 24 hours (`ended`: the learner had them, and they are over). */
-  | { unlocked: false; kind: 'special'; day: string; ended: boolean; keep?: boolean }
+  | { unlocked: false; kind: 'hold' }
+  /** A special-day theme this learner has not unlocked yet. */
+  | { unlocked: false; kind: 'special'; day: string }
   | { unlocked: false; kind: 'achievement'; name: string; desc: string }
   | { unlocked: false; kind: 'level'; level: number };
 
-/** Is this theme open to the learner? Admin-only first, then the achievement, then the level. */
+/** Is this theme open to the learner? On hold and admin-only first, then the achievement, then the level. */
 export function themeLock(
   entry: ThemeEntry,
   input: {
@@ -86,21 +90,18 @@ export function themeLock(
     achievementLevels: Readonly<Record<string, number>>;
     isAdmin: boolean;
     achievement?: (id: string) => { name: string; desc: string } | undefined;
-    /** Special-day themes: when each one's 24 hours began (by achievement id), and the time now. */
-    special?: { start: (achievement: string) => number | null; now: number };
+    /** Special-day themes: has the learner ever studied on that day (by achievement id)? */
+    studiedOn?: (achievement: string) => boolean;
   }
 ): ThemeLock {
+  if (THEMES_ON_HOLD.has(entry.key)) return { unlocked: false, kind: 'hold' };
   if (entry.adminOnly && !input.isAdmin) return { unlocked: false, kind: 'admin' };
-  // A special-day theme: open for its 24 hours, or kept for good (admins can always try it).
+  // A special-day theme: one study on its day opens it for good (admins can always try it).
   const day = entry.ach ? SPECIAL_DAYS[entry.ach] : undefined;
-  if (day && input.special && !input.isAdmin) {
-    const start = input.special.start(entry.ach!);
-    if (day.keep) {
-      // The achievement is saved on the account, so the theme stays open even if old study times are not loaded.
-      const earned = start !== null || (input.achievementLevels[entry.ach!] ?? 0) >= 1;
-      return earned ? { unlocked: true } : { unlocked: false, kind: 'special', day: day.label, ended: false, keep: true };
-    }
-    return specialThemeOpen(start, input.special.now) ? { unlocked: true } : { unlocked: false, kind: 'special', day: day.label, ended: start !== null };
+  if (day && input.studiedOn && !input.isAdmin) {
+    // The achievement is saved on the account, so the theme stays open even if old study times are not loaded.
+    const earned = input.studiedOn(entry.ach!) || (input.achievementLevels[entry.ach!] ?? 0) >= 1;
+    return earned ? { unlocked: true } : { unlocked: false, kind: 'special', day: day.label };
   }
   if (entry.ach && (input.achievementLevels[entry.ach] ?? 0) < 1) {
     const info = input.achievement?.(entry.ach);
@@ -115,12 +116,8 @@ export const xpForLevel = (level: number) => Math.max(0, (level - 1) * 150);
 
 export function themeLockText(lock: Exclude<ThemeLock, { unlocked: true }>) {
   if (lock.kind === 'admin') return 'Admins only';
-  if (lock.kind === 'special') {
-    if (lock.keep) return `Study on ${lock.day} to unlock it and keep it.`;
-    return lock.ended
-      ? `Your 24 hours with it have ended. Study on ${lock.day} to open it again.`
-      : `Study on ${lock.day} to use it for 24 hours.`;
-  }
+  if (lock.kind === 'hold') return 'Closed for now. It’s coming back with a new look.';
+  if (lock.kind === 'special') return `Study on ${lock.day} to unlock it and keep it.`;
   if (lock.kind === 'achievement') return `Earn the “${lock.name}” achievement: ${lock.desc}`;
   return `Unlocks at Level ${lock.level} (${xpForLevel(lock.level).toLocaleString()} XP)`;
 }
