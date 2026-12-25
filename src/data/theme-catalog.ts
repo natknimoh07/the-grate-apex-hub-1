@@ -4,7 +4,8 @@
 // theme unlocks with XP (the original level: 1 + every 150 XP), and brat stays
 // admins-only. The special-day themes (Christmas, Valentine, New Year,
 // Independence, Easter, both Eids) open for 24 hours from the learner's first
-// study on their day, then lock again until that day comes round (data/holidays.ts).
+// study on their day, then lock again until that day comes round (data/holidays.ts);
+// Christmas, once unlocked, is kept for good (owner, 2026-12-25).
 // Everything is free: no theme is paid for (owner, 2026-10-18).
 //
 // Under the hood a theme is still one of this app's palettes ('newer') or one
@@ -73,7 +74,7 @@ export type ThemeLock =
   | { unlocked: true }
   | { unlocked: false; kind: 'admin' }
   /** A special-day theme outside its 24 hours (`ended`: the learner had them, and they are over). */
-  | { unlocked: false; kind: 'special'; day: string; ended: boolean }
+  | { unlocked: false; kind: 'special'; day: string; ended: boolean; keep?: boolean }
   | { unlocked: false; kind: 'achievement'; name: string; desc: string }
   | { unlocked: false; kind: 'level'; level: number };
 
@@ -90,10 +91,15 @@ export function themeLock(
   }
 ): ThemeLock {
   if (entry.adminOnly && !input.isAdmin) return { unlocked: false, kind: 'admin' };
-  // A special-day theme: open for its 24 hours only (admins can always try it).
+  // A special-day theme: open for its 24 hours, or kept for good (admins can always try it).
   const day = entry.ach ? SPECIAL_DAYS[entry.ach] : undefined;
   if (day && input.special && !input.isAdmin) {
     const start = input.special.start(entry.ach!);
+    if (day.keep) {
+      // The achievement is saved on the account, so the theme stays open even if old study times are not loaded.
+      const earned = start !== null || (input.achievementLevels[entry.ach!] ?? 0) >= 1;
+      return earned ? { unlocked: true } : { unlocked: false, kind: 'special', day: day.label, ended: false, keep: true };
+    }
     return specialThemeOpen(start, input.special.now) ? { unlocked: true } : { unlocked: false, kind: 'special', day: day.label, ended: start !== null };
   }
   if (entry.ach && (input.achievementLevels[entry.ach] ?? 0) < 1) {
@@ -110,6 +116,7 @@ export const xpForLevel = (level: number) => Math.max(0, (level - 1) * 150);
 export function themeLockText(lock: Exclude<ThemeLock, { unlocked: true }>) {
   if (lock.kind === 'admin') return 'Admins only';
   if (lock.kind === 'special') {
+    if (lock.keep) return `Study on ${lock.day} to unlock it and keep it.`;
     return lock.ended
       ? `Your 24 hours with it have ended. Study on ${lock.day} to open it again.`
       : `Study on ${lock.day} to use it for 24 hours.`;

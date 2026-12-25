@@ -36,15 +36,32 @@ describe('special-day themes last 24 hours', () => {
     assert.equal(specialThemeOpen(null, start), false);
   });
   it('the theme list follows it, and says how to open it again', () => {
-    const christmas = THEME_CATALOG.find((entry) => entry.id === 'christmas');
-    const start = at(2026, 12, 25, 9);
-    const input = (now, admin = false) => ({ xp: 0, achievementLevels: { xmas: 1 }, isAdmin: admin, special: { start: () => start, now } });
-    assert.equal(themeLock(christmas, input(start + HOUR)).unlocked, true);
-    const ended = themeLock(christmas, input(start + 25 * HOUR));
+    const valentine = THEME_CATALOG.find((entry) => entry.id === 'valentine');
+    const start = at(2027, 2, 14, 9);
+    const input = (now, admin = false) => ({ xp: 0, achievementLevels: { val: 1 }, isAdmin: admin, special: { start: () => start, now } });
+    assert.equal(themeLock(valentine, input(start + HOUR)).unlocked, true);
+    const ended = themeLock(valentine, input(start + 25 * HOUR));
     assert.equal(ended.kind, 'special');
-    assert.equal(themeLockText(ended), 'Your 24 hours with it have ended. Study on 25 December to open it again.');
-    assert.equal(themeLock(christmas, input(start + 25 * HOUR, true)).unlocked, true, 'admins can always try it');
+    assert.equal(themeLockText(ended), 'Your 24 hours with it have ended. Study on 14 February to open it again.');
+    assert.equal(themeLock(valentine, input(start + 25 * HOUR, true)).unlocked, true, 'admins can always try it');
     const never = themeLock(THEME_CATALOG.find((entry) => entry.id === 'eidfitr'), { xp: 0, achievementLevels: {}, isAdmin: false, special: { start: () => null, now: start } });
     assert.match(themeLockText(never), /^Study on Eid al-Fitr to use it for 24 hours/);
+  });
+});
+
+describe('the Christmas theme is kept once unlocked (owner, 2026-12-25)', () => {
+  const christmas = THEME_CATALOG.find((entry) => entry.id === 'christmas');
+  const morning = new Date(2026, 11, 25, 9).getTime();
+  const lockAt = (now, start, levels = {}) => themeLock(christmas, { xp: 0, achievementLevels: levels, isAdmin: false, special: { start: () => start, now } });
+  it('stays open the next day, in July and years later', () => {
+    for (const now of [morning + 25 * 3_600_000, new Date(2027, 6, 1).getTime(), new Date(2035, 0, 1).getTime()]) assert.equal(lockAt(now, morning).unlocked, true);
+  });
+  it('stays open from the achievement saved on the account alone', () => {
+    assert.equal(lockAt(morning, null, { xmas: 1 }).unlocked, true);
+  });
+  it('is still locked for learners who never studied on 25 December, and says what to do', () => {
+    const lock = lockAt(new Date(2026, 11, 27).getTime(), null, { xmas: 0 });
+    assert.equal(lock.unlocked, false);
+    assert.equal(themeLockText(lock), 'Study on 25 December to unlock it and keep it.');
   });
 });

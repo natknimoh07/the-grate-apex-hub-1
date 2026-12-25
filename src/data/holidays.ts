@@ -48,16 +48,22 @@ export const EID_AL_ADHA_DAYS = withNeighbours(EID_AL_ADHA);
 // A special-day theme (Christmas, Valentine, New Year, Independence, Easter,
 // both Eids) opens for 24 hours from the learner's first study on its day,
 // then locks again until that day comes round (owner's decision, 2026-10-18).
+// Christmas is the exception: once unlocked it is kept for good (owner, 2026-12-25).
 
 export const SPECIAL_THEME_HOURS = 24;
 
-type SpecialDay = { label: string; isDay: (day: string) => boolean };
+type SpecialDay = {
+  label: string;
+  isDay: (day: string) => boolean;
+  /** Unlocked once, the theme stays open for good. */
+  keep?: boolean;
+};
 const onDate = (monthDay: string) => (day: string) => day.slice(5) === monthDay;
 const inSet = (days: ReadonlySet<string>) => (day: string) => days.has(day);
 
 /** The special day of each special-day theme's achievement (achievements.ts ids). */
 export const SPECIAL_DAYS: Readonly<Record<string, SpecialDay>> = {
-  xmas: { label: '25 December', isDay: onDate('12-25') },
+  xmas: { label: '25 December', isDay: onDate('12-25'), keep: true },
   val: { label: '14 February', isDay: onDate('02-14') },
   ny: { label: '1 January', isDay: onDate('01-01') },
   gh: { label: '6 March', isDay: onDate('03-06') },
