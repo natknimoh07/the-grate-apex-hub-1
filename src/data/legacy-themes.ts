@@ -10,6 +10,7 @@ export type LegacyThemeDef = {
   bg1: string; bg2: string; bg3: string; ink: string; silver: string; dim: string;
   panel: string; panelBrd: string; accent: string; gold: string; light: boolean;
   gradient?: string[]; // optional custom background gradient (rainbow)
+  highlight?: string;  // this app only: OrigiNate's highlighted cards, where the accent mixed into the page turns grey (gold on blue)
   ach?: string;        // achievement id that must be earned to unlock this theme (see achievements.ts)
   adminOnly?: boolean; // only shown to (and usable by) admins
 };

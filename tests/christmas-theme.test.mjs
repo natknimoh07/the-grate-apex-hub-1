@@ -77,4 +77,12 @@ describe('the Christmas theme', () => {
       }
     }
   });
+
+  it('highlighted cards are a clear blue, not gold mixed into grey, and their words read well', () => {
+    const colors = themeColorsFor('originate', 'dark', 'christmas', 'legacy');
+    for (const token of ['primarySubtle', 'accentSubtle', 'infoSubtle', 'warningSubtle', 'navActiveSubtle']) assert.equal(colors[token], CHRISTMAS_THEME.highlight, token);
+    for (const token of ['text', 'textSecondary', 'primaryText', 'accentText']) assert.ok(contrastRatio(colors[token], CHRISTMAS_THEME.highlight) >= 4.5, token);
+    // Every other theme keeps the tint of its own accent.
+    for (const theme of LEGACY_STYLE_THEMES) if (theme.id !== 'christmas') assert.equal(theme.highlight, undefined, theme.id);
+  });
 });
