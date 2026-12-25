@@ -10,3 +10,7 @@ export function LivelyFeedScene(_props: { scene: LivelyScene }) {
 export function LivelyFeedSpace(_props: { scene: LivelyScene }) {
   return null;
 }
+
+export function LivelyPage(_props: { scene: LivelyScene; glass?: boolean }) {
+  return null;
+}

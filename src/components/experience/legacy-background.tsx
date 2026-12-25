@@ -3,8 +3,10 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { ChristmasAtmosphere } from '@/components/atmosphere/christmas-atmosphere';
 import { ChristmasPage } from '@/components/atmosphere/christmas-scene';
+import { LivelyPage } from '@/components/atmosphere/lively-scene';
 import { PageMotifs } from '@/components/atmosphere/page-motifs';
 import { useChristmasTheme } from '@/components/atmosphere/use-christmas-theme';
+import { useLivelyTheme } from '@/components/atmosphere/use-lively-theme';
 import { Text } from '@/components/ui/text';
 import { webStyle } from '@/components/ui/web';
 import { legacyGradientAngle, withAlpha } from '@/data/experience-style';
@@ -23,7 +25,7 @@ import { isChristmasSeasonActive } from '@/data/christmas-season';
 //   Hybrid        — the same gradient wash (from whichever theme colours it),
 //                   with this app's drawn line motifs in place of the emoji.
 //
-// The Christmas theme draws its own scenery over the gradient instead of the emoji or motifs.
+// The Christmas theme and the lively themes draw their own scenery over the gradient instead of the emoji or motifs.
 
 const AMBIENT = [
   { e: '🧪', top: '8%', left: '78%' }, { e: '🫀', top: '22%', left: '6%' }, { e: '🩻', top: '38%', left: '84%' },
@@ -36,6 +38,7 @@ export function LegacyBackground({ lively = false }: { lively?: boolean }) {
   const legacyId = useLegacyThemePreference();
   const scheme = useResolvedColorScheme();
   const christmas = useChristmasTheme();
+  const scene = useLivelyTheme();
   const { width, height } = useWindowDimensions();
 
   // The theme's gradient, plus a readability veil where its colours are too far apart for its text.
@@ -66,8 +69,8 @@ export function LegacyBackground({ lively = false }: { lively?: boolean }) {
         </Svg>
       )}
       {page.scrim ? <View style={[StyleSheet.absoluteFill, { backgroundColor: withAlpha(page.scrim.color, page.scrim.alpha) }]} /> : null}
-      {christmas ? <ChristmasPage glass /> : isChristmasSeasonActive() ? <ChristmasAtmosphere /> : null}
-      {christmas ? null : experience === 'originals' ? (
+      {christmas ? <ChristmasPage glass /> : scene ? <LivelyPage scene={scene} glass /> : isChristmasSeasonActive() ? <ChristmasAtmosphere /> : null}
+      {christmas || scene ? null : experience === 'originals' ? (
         <View style={StyleSheet.absoluteFill}>
           {AMBIENT.map((a) => (
             <Text key={a.e} style={[styles.emoji, { top: a.top, left: a.left, opacity: light ? 0.1 : 0.12 }]}>
