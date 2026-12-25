@@ -16,15 +16,19 @@ export function rotateForSlot<T>(people: readonly T[], slot: number): T[] {
   return [...people.slice(start), ...people.slice(0, start)];
 }
 
+/** How many of these answers chose each option. */
+export function countPicks(picks: readonly number[], optionCount: number): number[] {
+  return Array.from({ length: optionCount }, (_, index) => picks.filter((pick) => pick === index).length);
+}
+
 /**
  * The share of learners who chose each option, by the option's index in the
  * question. Whole percentages that add up to 100 (the largest remainders are
  * rounded up), or all 0 when nobody has answered.
  */
-export function stumpOptionPercentages(picks: readonly number[], optionCount: number): number[] {
-  const counts = Array.from({ length: optionCount }, (_, index) => picks.filter((pick) => pick === index).length);
+export function stumpOptionPercentages(counts: readonly number[]): number[] {
   const total = counts.reduce((sum, count) => sum + count, 0);
-  if (!total) return counts;
+  if (!total) return counts.map(() => 0);
   const exact = counts.map((count) => (count / total) * 100);
   const shares = exact.map(Math.floor);
   const left = 100 - shares.reduce((sum, share) => sum + share, 0);

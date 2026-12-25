@@ -2,6 +2,14 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-25-stamp-results-for-all",
+      "date": "2026-12-25",
+      "title": "Answer a stamp, see how everyone did",
+      "points": [
+        "After you answer a stamp, each option shows the percentage of people who chose it."
+      ]
+    },
+    {
       "id": "2026-12-25-stamp-option-percentages",
       "date": "2026-12-25",
       "title": "See what people chose on your stamps",

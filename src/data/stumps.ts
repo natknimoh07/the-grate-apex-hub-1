@@ -13,8 +13,9 @@
 // can be shared. Answering is also saved in the learner's question history
 // (as practice), so it counts as revision. It earns no XP.
 //
-// Privacy (owner, 2026-10-18: answers must be private): only the sharer sees
-// who got it right or wrong; everyone else sees just their own result. Answers
+// Privacy (owner, 2026-10-18: answers must be private): nobody is shown who chose
+// what. The sharer and everyone who has answered see the percentage who chose each
+// option (owner, 2026-12-25); the server counts them (stampCounts below). Answers
 // are saved where the rules let only the answerer and the sharer read them:
 //   posts/{id}/stumpAnswers/{uid}            feed stumps
 //   groups/{gid}/stumpAnswers/{mid}_{uid}    group stumps (to = the sharer)
@@ -22,6 +23,7 @@
 // Until the new rules are published, saving falls back to the old public way
 // (a reply / a group message), and older answers are still read from there.
 import { recordFriendStamp } from '@/data/stamp-streak';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { collection, doc, getDoc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, setDoc, type Unsubscribe, where } from 'firebase/firestore';
 
 import { sendChatMessage } from '@/data/chat';
@@ -34,14 +36,14 @@ import { sendGroupMessage } from '@/data/group-chat';
 import { getQuestionHistory, recordQuestionAttempts } from '@/data/question-history';
 import { type ChoiceQuestion, needsDrillPicture, type Question, stableShuffle } from '@/data/questions';
 import { chatDb, chatReady, whenChatReady } from '@/data/chat-home';
-import { feedDb, feedReady } from '@/data/feed-home';
+import { feedDb, feedReady, serverFeed } from '@/data/feed-home';
 import { announceGroupMessage, announceMessage } from '@/lib/web-push';
 import { track } from '@/lib/analytics';
 
 export const STUMP_NOTE_MAX = 200;
 export const LETTERS = 'ABCDEFGH';
 
-export type StumpAnswer = { userId: string; username: string | null; pick: number; ok: boolean; at: string };
+export type StumpAnswer = { userId: string; username: string | null; pick: number; ok: boolean; at: string; /** Saved the old public way, so the server's counts leave it out. */ old?: boolean };
 
 /** Questions that can be shared: multiple choice with a single right answer. */
 export function canStump(question: Question | undefined | null): question is ChoiceQuestion {
@@ -104,21 +106,20 @@ export function firstAnswers(list: readonly StumpAnswer[], blocked: ReadonlySet<
     });
 }
 
-/** Answers I can see on a feed stump: all of them on my own, otherwise only mine. */
+/** My answer to a feed stump, and any answers saved the old public way. Everyone else's are only counted (stampCounts). */
 export async function listStumpAnswers(postId: string, sharerId?: string | null): Promise<StumpAnswer[]> {
   const me = (await myUsername().catch(() => null))?.uid ?? null;
   await feedReady().catch(() => undefined);
   const privateAnswers = collection(feedDb, 'posts', postId, 'stumpAnswers');
   const [legacy, hidden, blocked] = await Promise.all([
-    // Answers saved before the private rules (public replies).
-    getDocs(query(collection(feedDb, 'posts', postId, 'replies'), orderBy('createdAt', 'asc'), limit(300))).then((snap) => snap.docs.flatMap((item) => {
+    // Answers saved before the private rules (public replies). Asking for the field finds only those, so ordinary comments are not read.
+    getDocs(query(collection(feedDb, 'posts', postId, 'replies'), orderBy('stump.pick'), limit(300))).then((snap) => snap.docs.flatMap((item) => {
       const d = item.data();
       if (!d.stump || typeof d.stump.pick !== 'number') return [];
-      return [{ userId: String(d.authorUid ?? ''), username: typeof d.authorName === 'string' ? d.authorName : null, pick: d.stump.pick as number, ok: d.stump.ok === true, at: isoOf(d.createdAt) }];
+      return [{ userId: String(d.authorUid ?? ''), username: typeof d.authorName === 'string' ? d.authorName : null, pick: d.stump.pick as number, ok: d.stump.ok === true, at: isoOf(d.createdAt), old: true }];
     })).catch(() => [] as StumpAnswer[]),
-    (me && sharerId === me
-      ? getDocs(query(privateAnswers, limit(500))).then((snap) => snap.docs.map((item) => ({ id: item.id, d: item.data() })))
-      : me ? getDoc(doc(privateAnswers, me)).then((item) => (item.exists() ? [{ id: item.id, d: item.data() }] : [])) : Promise.resolve([])
+    (me && sharerId !== me
+      ? getDoc(doc(privateAnswers, me)).then((item) => (item.exists() ? [{ id: item.id, d: item.data() }] : [])) : Promise.resolve([])
     ).catch(() => []),
     blockedLearners(),
   ]);
@@ -154,6 +155,41 @@ export async function answerStump(postId: string, question: ChoiceQuestion, pick
   return { userId: me.uid, username: me.username, pick, ok, at: new Date().toISOString() };
 }
 
+/** Where a stamp was sent, for its results: a feed post, or a message in a group. */
+export type StampPlace = { postId: string } | { groupId: string; stumpId: string };
+
+const ANSWERED_KEEP_MS = 24 * 60 * 60_000;
+const SENT_KEEP_MS = 2 * 60_000;
+const COUNTS_KEPT = 200;
+const countsKey = (uid: string) => `grateapex_stamp_counts:${uid}`;
+type SavedCounts = Record<string, { at: number; counts: number[] }>;
+let saved: { uid: string; all: Promise<SavedCounts> } | null = null;
+
+function savedCounts(uid: string): Promise<SavedCounts> {
+  if (saved?.uid !== uid) {
+    saved = { uid, all: AsyncStorage.getItem(countsKey(uid)).then((raw) => (raw ? (JSON.parse(raw) as SavedCounts) : {})).catch(() => ({})) };
+  }
+  return saved.all;
+}
+
+/**
+ * How many people chose each option, by the option's index in the question. The
+ * server gives it only to the sender and to someone who has answered. To save
+ * the free daily reads, a stamp I answered is asked about once a day on this
+ * device; my own stamps, whenever I open them (at most every 2 minutes).
+ */
+export async function stampCounts(me: string, place: StampPlace, options: number, sent: boolean): Promise<number[]> {
+  const all = await savedCounts(me);
+  const key = Object.values(place).join('/');
+  const kept = all[key];
+  if (kept && kept.counts.length === options && Date.now() - kept.at < (sent ? SENT_KEEP_MS : ANSWERED_KEEP_MS)) return kept.counts;
+  const { counts } = await serverFeed<{ counts: number[] }>('stamp-results', { ...place, options, sent });
+  all[key] = { at: Date.now(), counts };
+  Object.keys(all).sort((x, y) => all[y].at - all[x].at).slice(COUNTS_KEPT).forEach((old) => { delete all[old]; });
+  void AsyncStorage.setItem(countsKey(me), JSON.stringify(all)).catch(() => undefined);
+  return counts;
+}
+
 /** Answering counts as revision in the learning engine (no XP). */
 function recordStumpPractice(question: ChoiceQuestion, ok: boolean) {
   void recordQuestionAttempts([
@@ -172,8 +208,7 @@ function recordStumpPractice(question: ChoiceQuestion, ok: boolean) {
 // (data/friend-streaks.ts).
 //
 // Answers are not shown as chat bubbles: the stump card reads them. As on the
-// feed, only the sender sees who got it right or wrong; everyone else sees
-// just their own result. In a group, answers are private documents
+// feed, everyone who answered sees percentages, never names. In a group, answers are private documents
 // (groups/{gid}/stumpAnswers, see the top of this file), so other members
 // can't read them at all.
 
@@ -234,37 +269,34 @@ export function chatStumpAnswers(messages: readonly CommunityMessage[], stumpMes
   const fromMessages = messages.flatMap((message) => {
     const share = message.share;
     if (share?.kind !== 'stumpAnswer' || share.id !== stumpMessageId || typeof share.pick !== 'number') return [];
-    return [{ userId: message.sender_id, username: share.username, pick: share.pick, ok: share.ok === true, at: message.created_at }];
+    return [{ userId: message.sender_id, username: share.username, pick: share.pick, ok: share.ok === true, at: message.created_at, old: true }];
   });
   return firstAnswers([...fromMessages, ...extra]);
 }
 
 /**
- * A group's private stump answers I may read, live, by stump message id: the
- * answers to my stumps, and my own answers. Empty until the rules allow it.
+ * My own private answers to a group's stumps, live, by stump message id. Answers
+ * to my stumps are only counted (stampCounts), not read.
  */
 export function watchGroupStumpAnswers(groupId: string, me: string, onAnswers: (byStump: ReadonlyMap<string, StumpAnswer[]>) => void): Unsubscribe {
-  const toMe = new Map<string, StumpAnswer & { stump: string }>();
   const fromMe = new Map<string, StumpAnswer & { stump: string }>();
   const emit = () => {
     const byStump = new Map<string, StumpAnswer[]>();
-    for (const answer of [...toMe.values(), ...fromMe.values()]) byStump.set(answer.stump, [...(byStump.get(answer.stump) ?? []), answer]);
+    for (const answer of fromMe.values()) byStump.set(answer.stump, [...(byStump.get(answer.stump) ?? []), answer]);
     onAnswers(byStump);
   };
-  const listen = (field: 'to' | 'from', into: Map<string, StumpAnswer & { stump: string }>) => whenChatReady(() => onSnapshot(
-    query(collection(chatDb, 'groups', groupId, 'stumpAnswers'), where(field, '==', me), limit(500)),
+  return whenChatReady(() => onSnapshot(
+    query(collection(chatDb, 'groups', groupId, 'stumpAnswers'), where('from', '==', me), limit(500)),
     (snap) => {
-      into.clear();
+      fromMe.clear();
       for (const item of snap.docs) {
         const d = item.data({ serverTimestamps: 'estimate' });
-        into.set(item.id, { stump: String(d.stump ?? ''), userId: String(d.from ?? ''), username: typeof d.username === 'string' ? d.username : null, pick: Number(d.pick), ok: d.ok === true, at: isoOf(d.at) });
+        fromMe.set(item.id, { stump: String(d.stump ?? ''), userId: String(d.from ?? ''), username: typeof d.username === 'string' ? d.username : null, pick: Number(d.pick), ok: d.ok === true, at: isoOf(d.at) });
       }
       emit();
     },
     () => {} // the private rules are not published yet
   ));
-  const stops = [listen('to', toMe), listen('from', fromMe)];
-  return () => stops.forEach((stop) => stop());
 }
 
 /** Saves my answer to a stump in a chat. One try: an earlier answer is returned unchanged. */

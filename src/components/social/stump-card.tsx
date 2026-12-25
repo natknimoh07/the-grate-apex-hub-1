@@ -1,8 +1,8 @@
 // Stump a friend (data/stumps.ts):
 //   StumpCard      the question inside a feed post or a chat message. Pick an
 //                  option, check it, then see the answer and the explanation.
-//                  The learner who sent it sees the percentage who chose
-//                  each option, never names, so nobody is afraid to have a go.
+//                  The sender and everyone who has answered see the
+//                  percentage who chose each option, never names.
 //   StumpComposer  the sheet that sends a question — to the feed, to friends
 //                  (each in your private chat) and to groups, in any mix.
 //                  Opened from quiz results and from the stump button in a chat.
@@ -26,15 +26,15 @@ import { useFriendStreakBadges } from '@/data/friend-streak-badges';
 import { type GroupSummary, listMyGroups } from '@/data/group-chat';
 import type { ChoiceQuestion } from '@/data/questions';
 import { personName, useSocial } from '@/data/social';
-import { stumpOptionPercentages } from '@/data/feed-suggestion-rules';
-import { answerStump, canLoadStumpQuestion, LETTERS, listStumpAnswers, loadStumpQuestion, sendStump, STUMP_NOTE_MAX, stumpOptionOrder, stumpQuestion, type StumpAnswer, type StumpSendResult } from '@/data/stumps';
+import { countPicks, stumpOptionPercentages } from '@/data/feed-suggestion-rules';
+import { answerStump, canLoadStumpQuestion, LETTERS, listStumpAnswers, loadStumpQuestion, sendStump, stampCounts, STUMP_NOTE_MAX, stumpOptionOrder, stumpQuestion, type StumpAnswer, type StumpSendResult } from '@/data/stumps';
 import { addStampShortcut, removeStampShortcut, SHORTCUT_LIMIT, SHORTCUT_NAME_MAX, useStampShortcuts } from '@/data/stamp-shortcuts';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 const errorText = (caught: unknown, fallback: string) => (caught instanceof Error && caught.message ? caught.message : fallback);
 
 /** A stump inside a chat: its answers come from the chat's messages, and answering sends a message. */
-export type ChatStumpSource = { answers: readonly StumpAnswer[]; answer: (pick: number, question: ChoiceQuestion) => Promise<StumpAnswer> };
+export type ChatStumpSource = { groupId?: string; answers: readonly StumpAnswer[]; answer: (pick: number, question: ChoiceQuestion) => Promise<StumpAnswer> };
 
 type StumpCardProps = {
   postId: string; // the feed post id, or the chat message id
@@ -92,9 +92,22 @@ export function StumpCard({ postId, question, stump, authorId, ownId, chat }: St
     }
   }
 
-  // The sender's private view: the share who chose each option, no names.
-  const total = answers?.length ?? 0;
-  const shares = isMine && total ? stumpOptionPercentages((answers ?? []).map((answer) => answer.pick), question.options.length) : null;
+  // The share who chose each option, once I have answered (or if I sent it). In a direct chat both
+  // people have the answers; everywhere else the server gives the counts.
+  const groupId = chat?.groupId;
+  const fromServer = revealed && (!chat || Boolean(groupId));
+  const optionCount = question.options.length;
+  const [counted, setCounted] = useState<number[] | null>(null);
+  useEffect(() => {
+    if (!fromServer || !ownId) return;
+    let live = true;
+    stampCounts(ownId, groupId ? { groupId, stumpId: postId } : { postId }, optionCount, isMine).then((counts) => { if (live) setCounted(counts); }).catch(() => undefined);
+    return () => { live = false; };
+  }, [fromServer, ownId, groupId, postId, optionCount, isMine]);
+  const readable = countPicks((answers ?? []).filter((answer) => !fromServer || answer.old).map((answer) => answer.pick), optionCount);
+  const counts = !revealed || !answers || (fromServer && !counted) ? null : readable.map((count, index) => count + (fromServer ? counted?.[index] ?? 0 : 0));
+  const total = counts?.reduce((sum, count) => sum + count, 0) ?? 0;
+  const shares = counts && total ? stumpOptionPercentages(counts) : null;
 
   return (
     <View style={styles.card}>
@@ -146,12 +159,11 @@ export function StumpCard({ postId, question, stump, authorId, ownId, chat }: St
         </View>
       )}
       {error ? <Text style={styles.errorLine}>{error}</Text> : null}
-      {isMine && answers ? (
+      {counts ? (
         <View style={styles.results}>
           <Text style={styles.resultsTitle}>
             {total === 0 ? 'Nobody has answered yet.' : `${total} ${total === 1 ? 'answer' : 'answers'}`}
           </Text>
-          <Text style={styles.muted}>Only you can see these results.</Text>
         </View>
       ) : null}
     </View>

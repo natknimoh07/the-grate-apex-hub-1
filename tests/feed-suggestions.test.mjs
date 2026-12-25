@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { rankSuggestions } from '../src/data/friend-suggestions.ts';
-import { rotateForSlot, stumpOptionPercentages, suggestionSlot } from '../src/data/feed-suggestion-rules.ts';
+import { countPicks, rotateForSlot, stumpOptionPercentages, suggestionSlot } from '../src/data/feed-suggestion-rules.ts';
 
 test('a row of suggestions follows every tenth post', () => {
   const slots = Array.from({ length: 25 }, (_, index) => suggestionSlot(index));
@@ -15,10 +15,10 @@ test('later rows start with other people and keep everyone', () => {
 });
 
 test('each stamp option shows the share who chose it, adding up to 100', () => {
-  assert.deepEqual(stumpOptionPercentages([0, 1, 2], 4), [34, 33, 33, 0]);
-  assert.deepEqual(stumpOptionPercentages([3, 3, 3, 1], 4), [0, 25, 0, 75]);
-  assert.deepEqual(stumpOptionPercentages([], 3), [0, 0, 0]);
-  assert.deepEqual(stumpOptionPercentages([1, 9, NaN], 2), [0, 100]); // an unreadable answer is left out
+  assert.deepEqual(stumpOptionPercentages([1, 1, 1, 0]), [34, 33, 33, 0]);
+  assert.deepEqual(stumpOptionPercentages([0, 1, 0, 3]), [0, 25, 0, 75]);
+  assert.deepEqual(stumpOptionPercentages([0, 0, 0]), [0, 0, 0]);
+  assert.deepEqual(countPicks([1, 9, NaN], 2), [0, 1]); // an unreadable answer is left out
 });
 
 const person = (uid, extra = {}) => ({ uid, username: uid, ...extra });

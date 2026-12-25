@@ -407,7 +407,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
                           stump={{ qid: share.id, note: share.note ?? '' }}
                           authorId={message.sender_id}
                           ownId={user?.id ?? null}
-                          chat={{ answers: chatStumpAnswers(messages, message.id, groupAnswers.get(message.id)), answer: (pick, question) => answerStumpHere(message, question, pick) }}
+                          chat={{ groupId: isGroup ? chatId ?? undefined : undefined, answers: chatStumpAnswers(messages, message.id, groupAnswers.get(message.id)), answer: (pick, question) => answerStumpHere(message, question, pick) }}
                           fallback={<StumpUnavailable text={share.text} note={share.note} />}
                         />
                         <Text style={styles.stumpTime}>{new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</Text>

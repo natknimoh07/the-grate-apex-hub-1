@@ -201,7 +201,24 @@ export function restAdmin(account = serviceAccount()) {
 
   function query(parent, collectionId, allDescendants, field, op, value) {
     const extra = { order: null, max: null };
+    const filters = field ? [{ field, op, value }] : [];
+    const whereOf = () => {
+      const all = filters.map((item) => ({ fieldFilter: { field: { fieldPath: fieldPath(item.field) }, op: OPERATORS[item.op] ?? 'EQUAL', value: encode(item.value) } }));
+      return all.length > 1 ? { compositeFilter: { op: 'AND', filters: all } } : all[0];
+    };
     const self = {
+      where(nextField, nextOp, nextValue) {
+        filters.push({ field: nextField, op: nextOp, value: nextValue });
+        return self;
+      },
+      /** How many documents match, counted by the database: one read per 1,000, not one each (2026-12-25). */
+      async count() {
+        const structuredQuery = { from: [{ collectionId, allDescendants }], ...(filters.length ? { where: whereOf() } : {}) };
+        const rows = await call(`${firestoreBase}/${parent}:runAggregationQuery`, { method: 'POST', body: { structuredAggregationQuery: { structuredQuery, aggregations: [{ alias: 'n', count: {} }] } } });
+        const total = (Array.isArray(rows) ? rows : [rows]).find((row) => row?.result)?.result.aggregateFields?.n?.integerValue;
+        if (total === undefined) throw new Error('The database gave no count.');
+        return Number(total);
+      },
       orderBy(orderField, direction = 'asc') {
         extra.order = { field: { fieldPath: fieldPath(orderField) }, direction: direction === 'desc' ? 'DESCENDING' : 'ASCENDING' };
         return self;
@@ -212,7 +229,7 @@ export function restAdmin(account = serviceAccount()) {
       },
       async get() {
         const structuredQuery = { from: [{ collectionId, allDescendants }] };
-        if (field) structuredQuery.where = { fieldFilter: { field: { fieldPath: fieldPath(field) }, op: OPERATORS[op] ?? 'EQUAL', value: encode(value) } };
+        if (filters.length) structuredQuery.where = whereOf();
         if (extra.order) structuredQuery.orderBy = [extra.order];
         if (extra.max) structuredQuery.limit = extra.max;
         const rows = await call(`${firestoreBase}/${parent}:runQuery`, { method: 'POST', body: { structuredQuery } });
