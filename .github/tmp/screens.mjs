@@ -64,6 +64,7 @@ async function visit(who, size, shots, { reduced = false } = {}) {
   for (const [name, go, wait = 4000, act] of shots) {
     if (go) await page.goto(BASE + go, { waitUntil: 'load' });
     await page.waitForTimeout(wait);
+    await dismiss(page);
     if (act) await act(page);
     const state = await page.evaluate(() => {
       const box = (e) => { if (!e) return null; const r = e.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); };
@@ -81,6 +82,7 @@ async function visit(who, size, shots, { reduced = false } = {}) {
   await context.close();
 }
 
+const card = (page) => page.getByText('Christmas', { exact: true }).first().scrollIntoViewIfNeeded().then(() => page.waitForTimeout(900)).catch((e) => console.log('no card', e.message.slice(0, 80)));
 const PHONE = { width: 390, height: 844 }, LAPTOP = { width: 1366, height: 768 };
 const dismiss = async (page) => { for (const label of [/not now/i, /^close$/i, /^got it$/i, /^later$/i, /maybe later/i]) { const b = page.getByRole('button', { name: label }).first(); if (await b.isVisible().catch(() => false)) await b.click({ timeout: 1500 }).catch(() => {}); } await page.waitForTimeout(600); };
 const down = (y) => (page) => page.evaluate((to) => { for (const e of document.querySelectorAll('div')) if (e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY) && e.clientHeight > 300 && e.getBoundingClientRect().width > 0) e.scrollTop = to; }, y).then(() => page.waitForTimeout(700));
@@ -89,19 +91,16 @@ try {
   const ama = await learner('ama_test'), kofi = await learner('kofi_test', { experience: 'originals' }), esi = await learner('esi_test', { theme: 'ocean' }), yaw = await learner('yaw_test', { studied: false });
   const now = Date.now();
   const posts = [['Merry Christmas everyone! Finished Physiology of Blood this morning, then rice and stew.', 12, 4], ['Who is doing past questions tonight? I have two hours before church.', 7, 9], ['The new Apex Challenge humbled me today.', 21, 3]];
-  for (const [i, [text, likes, replies]] of posts.entries()) await seed(`posts/post${i}`, { authorUid: kofi.uid, authorName: 'kofi_test', text, createdAt: new Date(now - (i + 1) * 1_800_000), likeCount: likes, replyCount: replies, visibility: 'everyone' });
+  for (const [i, [text, likes, replies]] of posts.entries()) await seed(`posts/post${i}`, { authorUid: kofi.uid, authorName: 'kofi_test', text, body: text, content: text, createdAt: new Date(now - (i + 1) * 1_800_000), likeCount: likes, replyCount: replies, visibility: 'everyone' });
 
   const LESSON = '/learn/lesson?lesson=blood-coagulation-and-fibrinolysis-1';
   await visit(ama, PHONE, [
-    ['phone-1-feed', null, 1000, dismiss], ['phone-2-feed-wave', '/', 9000], ['phone-3-feed-down', null, 200, down(420)], ['phone-4-study', '/learn', 5000], ['phone-5-lesson', LESSON, 7000], ['phone-6-lesson-down', null, 200, down(700)],
-    ['phone-7-explore', '/explore', 4000], ['phone-8-connect', '/social', 4000], ['phone-9-you', '/profile', 4000], ['phone-10-themes', '/settings?section=themes', 5000, down(560)], ['phone-11-quiz', '/learn/quiz?lesson=blood-coagulation-and-fibrinolysis-1&attempt=1', 6000],
+    ['phone-1-feed', null, 1500], ['phone-4-study', '/learn', 5000], ['phone-10-themes', '/settings?section=themes', 5000, card], ['phone-12-quiz', '/learn/quiz?lesson=blood-coagulation-and-fibrinolysis-1&attempt=1', 6000, (page) => page.getByRole('button', { name: /start quiz/i }).click().then(() => page.waitForTimeout(3500)).catch((e) => console.log('quiz', e.message.slice(0, 80)))],
   ]);
-  await visit(ama, LAPTOP, [['laptop-1-feed', null, 1000, dismiss], ['laptop-2-feed-wave', '/', 9000], ['laptop-3-study', '/learn', 5000], ['laptop-4-lesson', LESSON, 6000], ['laptop-5-themes', '/settings?section=themes', 5000, down(500)]]);
-  await visit(kofi, PHONE, [['legacy-1-feed', null, 1000, dismiss], ['legacy-2-feed', '/', 8000], ['legacy-3-study', '/learn', 5000], ['legacy-4-lesson', LESSON, 6000]]);
-  await visit(kofi, LAPTOP, [['legacy-5-laptop', '/', 9000]]);
-  await visit(ama, PHONE, [['still-1-feed', '/', 4000]], { reduced: true });
-  await visit(esi, PHONE, [['other-1-feed', '/', 5000]]);
-  await visit(yaw, PHONE, [['locked-1-feed', '/', 7000]]);
+  await visit(ama, LAPTOP, [['laptop-3-study', '/learn', 5000], ['laptop-5-themes', '/settings?section=themes', 5000, card], ['laptop-2-feed', '/', 10500]]);
+  await visit(kofi, PHONE, [['legacy-2-feed', '/', 10000], ['legacy-3-study', '/learn', 5000], ['legacy-4-lesson', LESSON, 6000]]);
+  await visit(kofi, LAPTOP, [['legacy-5-laptop', '/', 10500], ['legacy-6-laptop-study', '/learn', 5000]]);
+  await visit(esi, PHONE, [['other-1-feed', '/', 5000]], { reduced: true });
 } catch (error) {
   console.log('STOPPED', error);
 } finally {
