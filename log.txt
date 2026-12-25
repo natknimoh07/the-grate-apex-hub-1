@@ -1,0 +1,65 @@
+[36m[1mi  emulators:[22m[39m Starting emulators: auth, firestore
+[36m[1mi  emulators:[22m[39m Detected demo project ID "demo-grateapex", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+[33m[1m⚠  firestore:[22m[39m Cloud Firestore Emulator does not support multiple databases yet.
+[33m[1m⚠  firestore:[22m[39m Did not find a Cloud Firestore rules file specified in a firebase.json config file.
+[33m[1m⚠  firestore:[22m[39m The emulator will default to allowing all reads and writes. Learn more about this option: https://firebase.google.com/docs/emulator-suite/install_and_configure#security_rules_configuration.
+[33m[1m⚠ [22m[39m It appears you are running in a CI environment. You can avoid downloading the Firestore Emulator repeatedly by caching the /home/runner/.cache/firebase/emulators directory.
+[36m[1mi  firestore:[22m[39m downloading cloud-firestore-emulator-v1.23.0.jar...
+
+[36m[1mi  firestore:[22m[39m Firestore Emulator logging to [1mfirestore-debug.log[22m
+[32m[1m✔  firestore:[22m[39m Firestore Emulator was started in standard edition.
+[32m[1m✔  firestore:[22m[39m Firestore Emulator UI websocket is running on 9150.
+[36m[1mi [22m[39m Running script: [1mnode screens.mjs[22m
+a1-feed {"at":"/","scene":[0,0,390,290],"page":"","film":{"box":[0,0,390,290],"paused":false,"t":3.4,"shown":"1"},"backgrounds":0,"lively":[],"snow":2,"sideways":0}
+a2-connect {"at":"/social","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+a3-study {"at":"/learn","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+a4-explore {"at":"/explore","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+a5-you {"at":"/profile","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+a6-lesson {"at":"/learn/lesson","scene":null,"page":"reading","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+a7-quiz {"at":"/learn/quiz","scene":null,"page":"reading","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+a8-settings {"at":"/settings","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+  Lively files asked for: eid-al-fitr-page-v1.webp, eid-al-fitr-v1.mp4, eid-al-fitr-v1.webp
+b1-study {"at":"/learn","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+b2-connect {"at":"/social","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+  Lively files asked for: eid-al-fitr-page-wide-v1.webp, eid-al-fitr-v1.mp4, eid-al-fitr-wide-v1.webp
+c1-study {"at":"/learn","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+c2-explore {"at":"/explore","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+  Lively files asked for: independence-page-v1.webp, independence-v1.mp4, independence-v1.webp
+d1-study {"at":"/learn","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+d2-you {"at":"/profile","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+  Lively files asked for: valentine-page-v1.webp, valentine-v1.mp4, valentine-v1.webp
+e1-study {"at":"/learn","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+e2-explore {"at":"/explore","scene":null,"page":"","film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+  Lively files asked for: apex-night-page-v1.webp, apex-night-v1.mp4, apex-night-v1.webp
+f1-plain-study {"at":"/learn","scene":null,"film":null,"backgrounds":0,"lively":[],"snow":0,"sideways":0}
+  Lively files asked for: aurora-small-v1.webp, blossom-small-v1.webp, cyberpunk-small-v1.webp, desert-small-v1.webp
+page errors: 
+ama_test@example.com 390: Unexpected token '<'
+ama_test@example.com 390: Unexpected token '<'
+ama_test@example.com 390: Unexpected token '<'
+ama_test@example.com 390: Unexpected token '<'
+ama_test@example.com 390: Unexpected token '<'
+ama_test@example.com 390: Unexpected token '<'
+ama_test@example.com 390: Unexpected token '<'
+ama_test@example.com 390: Unexpected token '<'
+ama_test@example.com 390: Unexpected token '<'
+ama_test@example.com 1366: Unexpected token '<'
+ama_test@example.com 1366: Unexpected token '<'
+ama_test@example.com 1366: Unexpected token '<'
+kofi_test@example.com 390: Unexpected token '<'
+kofi_test@example.com 390: Unexpected token '<'
+kofi_test@example.com 390: Unexpected token '<'
+esi_test@example.com 390: Unexpected token '<'
+esi_test@example.com 390: Unexpected token '<'
+esi_test@example.com 390: Unexpected token '<'
+yaw_test@example.com 390: Unexpected token '<'
+yaw_test@example.com 390: Unexpected token '<'
+yaw_test@example.com 390: Unexpected token '<'
+abena_test@example.com 390: Unexpected token '<'
+abena_test@example.com 390: Unexpected token '<'
+[32m[1m✔ [22m[39m Script exited successfully (code 0)
+[36m[1mi  emulators:[22m[39m Shutting down emulators.
+[36m[1mi  firestore:[22m[39m Stopping Firestore Emulator
+[36m[1mi  auth:[22m[39m Stopping Authentication Emulator
+[36m[1mi  hub:[22m[39m Stopping emulator hub
+[36m[1mi  logging:[22m[39m Stopping Logging Emulator
