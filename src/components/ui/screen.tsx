@@ -165,16 +165,19 @@ export function Columns({
   sideWidth = 340,
   gap = 24,
   sideFirstOnMobile = false,
+  stretchSide = false,
 }: {
   main: ReactNode;
   side: ReactNode;
   sideWidth?: number;
   gap?: number;
   sideFirstOnMobile?: boolean;
+  /** The side column runs the whole height of the row, so something in it can stick while scrolling. */
+  stretchSide?: boolean;
 }) {
   const desktop = isDesktopWidth(useLayoutWidth());
   const mainColumn = <View key="main" style={desktop ? { flex: 1, minWidth: 0 } : undefined}>{main}</View>;
-  const sideColumn = <View key="side" style={desktop ? { width: sideWidth } : undefined}>{side}</View>;
+  const sideColumn = <View key="side" style={desktop ? [{ width: sideWidth }, stretchSide && { alignSelf: 'stretch' }] : undefined}>{side}</View>;
   return (
     <View style={desktop ? { flexDirection: 'row', alignItems: 'flex-start', gap } : { gap }}>
       {!desktop && sideFirstOnMobile ? [sideColumn, mainColumn] : [mainColumn, sideColumn]}

@@ -26,6 +26,7 @@ export function LessonStartChoice({
   parts,
   sections,
   completed,
+  learnDone = false,
   back,
   onLearn,
   onRead,
@@ -42,6 +43,8 @@ export function LessonStartChoice({
   parts: number;
   sections: number;
   completed: boolean;
+  /** "Learn by answering" has been finished: it wears a tick. */
+  learnDone?: boolean;
   back: Href;
   onLearn: () => void;
   onRead: () => void;
@@ -66,9 +69,9 @@ export function LessonStartChoice({
         {/* The best way in, first and brightest; the others are calmer. */}
         <Option
           main
-          icon="challenge"
+          icon={learnDone ? 'check' : 'challenge'}
           title="Learn by answering"
-          badge={completed ? undefined : 'Best the first time'}
+          badge={learnDone ? '✓ Done' : completed ? undefined : 'Best the first time'}
           detail={`${parts} short part${parts === 1 ? '' : 's'}, with questions as you go.`}
           onPress={onLearn}
         />

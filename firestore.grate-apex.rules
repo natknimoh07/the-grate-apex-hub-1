@@ -433,6 +433,23 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
     }
 
+    // Lesson notes, typed or written with a stylus: one document per lesson, private to the owner
+    // (src/data/lesson-pads.ts).
+    match /progress/{uid}/lessonPads/{padId} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && padId.size() <= 600
+        && request.resource.data.keys().hasOnly(['lessonId', 'title', 'group', 'topic', 'text', 'ink', 'at', 'savedAt'])
+        && request.resource.data.lessonId is string && request.resource.data.lessonId.size() <= 200
+        && request.resource.data.title is string && request.resource.data.title.size() <= 200
+        && request.resource.data.group is string && request.resource.data.group.size() <= 120
+        && request.resource.data.topic is string && request.resource.data.topic.size() <= 200
+        && request.resource.data.text is string && request.resource.data.text.size() <= 20000
+        && request.resource.data.ink is string && request.resource.data.ink.size() <= 300000
+        && request.resource.data.at is number
+        && request.resource.data.savedAt == request.time;
+    }
+
     // Quiz attempts (new app): one document per attempt, private to the owner.
     // The id is the attempt's UUID, made once on the device, so sending an attempt
     // again can never add a second copy; attempts are never edited. They carry no

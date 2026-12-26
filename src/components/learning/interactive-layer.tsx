@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text, TextInput } from '@/components/ui/text';
 import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated';
@@ -9,6 +9,7 @@ import { FigureExplorer } from '@/components/learning/figure-view';
 import { IllustrationFigure } from '@/components/learning/illustration';
 import { LessonTable } from '@/components/learning/legacy-blocks';
 import { MarkedText } from '@/components/learning/marked-text';
+import { markLearnDone } from '@/data/learn-done';
 import { SimulationStepView } from '@/components/learning/simulations/simulation-step';
 import { LegacyBlocks } from '@/components/learning/legacy-blocks';
 import { PathwaySteps } from '@/components/pathway-steps';
@@ -125,6 +126,11 @@ export function InteractiveLayer({
   const currentPart = entry ? partOfStep(parts, entry.step) : -1;
   const partDone = (part: GuidedPart) => Array.from({ length: part.to - part.from }, (_, i) => part.from + i).every((p) => done.has(p));
   const skipped = parts.filter((part) => !partDone(part));
+  // Every part done: the lesson keeps a tick for it (data/learn-done.ts).
+  const allDone = finished && queue.length > 0 && skipped.length === 0;
+  useEffect(() => {
+    if (allDone) void markLearnDone(lesson.id);
+  }, [allDone, lesson.id]);
 
   function clearStep() {
     setAnswer(undefined);
@@ -256,7 +262,10 @@ export function InteractiveLayer({
     return (
       <View style={styles.finished}>
         <Card style={styles.summary}>
-          <Text style={styles.kicker}>{skipped.length ? 'ALMOST THERE' : 'ALL PARTS COMPLETE'}</Text>
+          {skipped.length === 0 ? (
+            <View style={styles.doneMark} accessibilityLabel="Done"><Icon name="check" size={30} color="#FFFFFF" strokeWidth={3} /></View>
+          ) : null}
+          <Text style={styles.kicker}>{skipped.length ? 'ALMOST THERE' : 'DONE · ALL PARTS COMPLETE'}</Text>
           <Text style={styles.summaryTitle}>{skipped.length ? `${skipped.length} part${skipped.length === 1 ? '' : 's'} still to do` : 'You worked through the whole lesson.'}</Text>
           {session.checkpoints > 0 ? (
             <Text style={styles.body}>
@@ -690,6 +699,7 @@ function createStyles(colors: ThemeColors) {
     actionsNarrow: { flexDirection: 'column-reverse', alignItems: 'stretch' },
     summary: { gap: 10 },
     finished: { gap: 14 },
+    doneMark: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', alignSelf: 'center', backgroundColor: colors.success },
     partCard: { marginBottom: 14, gap: 6 },
     partHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
     partCount: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.primaryText },

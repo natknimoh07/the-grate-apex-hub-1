@@ -45,6 +45,7 @@ import { contentTopics } from '@/data/content-catalog';
 import { prepareWeakest, useWeakestDoneToday, weakestCount } from '@/data/exam-practice';
 import { bankCoursesOf, bestSprint, dailyMixPool, myConfusedPairs, preparePairDrill, useQuestMarks } from '@/data/daily-practice';
 import { useQuizHistory } from '@/data/quiz-history';
+import { NOTES_MIN_WIDTH } from '@/components/learning/lesson-notes';
 import { DailyQuestCard } from '@/components/learning/daily-quest-card';
 import type { QuestId } from '@/data/learning/quest-rules';
 import { ApexHighYieldBeacon } from '@/components/learning/apex-high-yield-beacon';
@@ -67,7 +68,7 @@ import { LIVE_SITE } from '@/lib/live-site';
 
 // The Study tiles in groups, in the order shown (owner, 2026-12-19). Every tile id is in one group.
 const TILE_GROUPS: readonly { label: string; ids: readonly string[] }[] = [
-  { label: 'Start here', ids: ['past', 'daily', 'review', 'weakest'] },
+  { label: 'Start here', ids: ['past', 'daily', 'review', 'weakest', 'notes'] },
   { label: 'Quick practice', ids: ['sprint', 'pairs', 'label', 'starred'] },
   { label: 'Build and rehearse', ids: ['custom', 'spotter', 'mock', 'scheduled-mocks'] },
   // Apex AI is not a tile: its button is always on the page (owner, 2026-12-23).
@@ -85,6 +86,8 @@ export default function LearnScreen() {
   const colors = useTheme();
   const { width } = useWindowDimensions();
   const compactWelcome = width < 900;
+  // Notes are written on laptops, tablets and other wide screens (components/learning/lesson-notes.tsx).
+  const wideForNotes = width >= NOTES_MIN_WIDTH;
   const originate = useExperience() === 'originate';
   const { user } = useAuth();
   const { greeting } = useGreeting();
@@ -494,6 +497,7 @@ export default function LearnScreen() {
       onPress: () => router.push(routes.review({ focus: dueTotal > 0 ? 'due' : 'mixed' })),
       disabled: trackedTotal === 0,
     },
+    { id: 'notes', icon: 'edit', title: 'Review notes', detail: 'What you wrote beside your lessons.', onPress: () => router.push('/learn/notes' as never) },
     { id: 'custom', icon: 'edit', title: 'Custom quiz', detail: 'Your lessons, your questions, your timer.', onPress: () => router.push(routes.customQuizBuilder()) },
     { id: 'starred', icon: 'star', title: 'Starred questions', detail: 'The questions you starred.', onPress: () => router.push('/learn/starred' as never) },
     { id: 'scheduled-mocks', icon: 'timer', title: 'Scheduled mock exams', detail: 'Timed mocks at set times. One attempt.', onPress: () => router.push(routes.scheduledMocks()) },
@@ -510,7 +514,7 @@ export default function LearnScreen() {
     { id: 'readiness', icon: 'chart', title: 'Exam readiness', detail: 'Often examined, not yet strong for you.', onPress: () => router.push('/learn/readiness' as never) },
     { id: 'focus', icon: 'timer', title: 'Focus timer', detail: 'Study in blocks, with rests between.', onPress: () => router.push(routes.focusTimer()) },
   ];
-  const studyTiles = allStudyTiles.filter((tile) => !doneToday.has(tile.id));
+  const studyTiles = allStudyTiles.filter((tile) => !doneToday.has(tile.id) && (tile.id !== 'notes' || wideForNotes));
   // The tiles in the order a learner meets them (owner, 2026-12-19): exam papers and what is due
   // today first, then quick drills, then building a quiz and rehearsing the exam, then planning
   // and help. Each group has a small label; a group with no tiles left today is not drawn.

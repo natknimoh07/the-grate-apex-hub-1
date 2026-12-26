@@ -27,9 +27,12 @@ import type { IconName } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { Columns, Screen } from '@/components/ui/screen';
+import { LessonNotes } from '@/components/learning/lesson-notes';
+import { useLayoutWidth } from '@/components/side-panel-store';
+import { useLearnDone } from '@/data/learn-done';
 import { ErrorScreen, InlineNotice, LoadingState } from '@/components/ui/state-views';
 import { XpReward, XpToast } from '@/components/xp-toast';
-import type { ThemeColors } from '@/constants/theme';
+import { isDesktopWidth, type ThemeColors } from '@/constants/theme';
 import { pastCourseForSubject } from '@/data/past-question-topics';
 import { usePastQuestions } from '@/data/past-questions';
 import { conceptKey, findLesson, getCourseInfo, getLessonQuizBank, isTrackableConcept } from '@/data/curriculum';
@@ -104,6 +107,8 @@ function LessonPlayer({
   // The lesson's quiz also asks the past exam questions about it, once they are loaded.
   usePastQuestions(foundTopic ? [pastCourseForSubject(foundTopic.subject)] : []);
   const sessions = useLessonSessions();
+  const notesBeside = isDesktopWidth(useLayoutWidth());
+  const learnDone = useLearnDone(lessonId, lessonId ? sessions[lessonId] : undefined);
   const { progress, memory, now } = useLearning();
   const [xpReward, setXpReward] = useState<XpReward | null>(null);
   const [finish, setFinish] = useState<LessonFinish | null>(null);
@@ -226,6 +231,7 @@ function LessonPlayer({
         parts={guided?.parts.length ?? 0}
         sections={lesson.chunks.length}
         completed={completed}
+        learnDone={learnDone}
         back={routes.topic(topic.id)}
         onLearn={() => {
           if (completed) {
@@ -298,6 +304,7 @@ function LessonPlayer({
     }
   }
 
+  const notesInfo = { lessonId: lesson.id, title: lesson.title, group: subject.name, topic: topic.title };
   const outline = (
     <View style={styles.side}>
       <QuizInProgressCard lessonId={lesson?.id} />
@@ -326,10 +333,10 @@ function LessonPlayer({
               accessibilityState={{ selected: active }}
               style={({ hovered }) => [styles.outlineRow, active && styles.outlineActive, hovered && styles.outlineHover]}
             >
-              <Text style={[styles.outlineNumber, active && styles.outlineNumberActive]}>{i + 1}</Text>
+              <Text style={[styles.outlineNumber, active && styles.outlineNumberActive, layer === 'learn' && learnDone && styles.outlineNumberDone]}>{layer === 'learn' && learnDone ? '✓' : i + 1}</Text>
               <View style={styles.flex}>
                 <Text style={styles.outlineLabel}>{label}</Text>
-                <Text style={styles.outlineDetail}>{detail}</Text>
+                <Text style={styles.outlineDetail}>{layer === 'learn' && learnDone ? `Done · ${detail}` : detail}</Text>
               </View>
             </Interactive>
           );
@@ -365,6 +372,7 @@ function LessonPlayer({
           ))}
         </Card>
       ) : null}
+      {notesBeside ? <LessonNotes info={notesInfo} beside /> : null}
     </View>
   );
 
@@ -561,7 +569,7 @@ function LessonPlayer({
         <View accessibilityRole="tablist">
           <LessonToolTabs<LessonTab>
             tabs={[
-              { id: 'learn', label: 'Learn', icon: 'challenge', disabled: !hasInteractive },
+              { id: 'learn', label: 'Learn', icon: 'challenge', disabled: !hasInteractive, done: learnDone },
               { id: 'read', label: 'Read', icon: 'book' },
               { id: 'summary', label: 'LAMLA', icon: 'xp' },
               { id: 'quiz', label: 'Quiz', icon: 'check', disabled: quizSize === 0 },
@@ -573,7 +581,8 @@ function LessonPlayer({
         </View>
 
         {view === 'read' && !ai ? <ComputerTip id="lessons" /> : null}
-        <Columns main={main} side={outline} sideWidth={320} />
+        {notesBeside ? null : <LessonNotes info={notesInfo} beside={false} />}
+        <Columns main={main} side={outline} sideWidth={320} stretchSide />
       </Screen>
       {view === 'read' && !ai ? <AskAiFab lesson={aiLesson} /> : null}
       <XpToast reward={xpReward} onHide={() => setXpReward(null)} />
@@ -594,7 +603,7 @@ function createStyles(colors: ThemeColors) {
     objective: { fontSize: 14, lineHeight: 21, color: colors.text },
     kicker: { fontSize: 11, fontWeight: '800', letterSpacing: 1.1, color: colors.textTertiary, marginBottom: 6 },
     main: { gap: 14 },
-    side: { gap: 14 },
+    side: { gap: 14, flexGrow: 1 },
     sideCard: { gap: 8 },
     outlineRow: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 8, borderRadius: 10 },
     outlineActive: { backgroundColor: colors.primarySubtle },
@@ -612,6 +621,7 @@ function createStyles(colors: ThemeColors) {
       overflow: 'hidden',
     },
     outlineNumberActive: { backgroundColor: colors.primary, color: colors.onPrimary },
+    outlineNumberDone: { backgroundColor: colors.success, color: '#FFFFFF' },
     outlineLabel: { fontSize: 14, fontWeight: '700', color: colors.text },
     outlineDetail: { fontSize: 12, color: colors.textTertiary },
     conceptRow: { gap: 4, paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: colors.divider },

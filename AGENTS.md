@@ -362,6 +362,12 @@ Details and rules: `docs/study-boosts.md`; pure rules checked by `tests/learning
 
 `src/lib/web-scrolling.ts` (web only, started in `_layout.tsx`): page content ignores the mouse while scrolling (hover redraws caused 200–790 ms freezes), keyboard keys scroll the page without clicking first, and wide windows show a thin scrollbar (`Screen` passes `showsVerticalScrollIndicator` on desktop).
 
+## Lesson notes, Learn-by-answering tick, Ask AI glow (owner, 2026-12-26)
+
+* **Notes beside a lesson** (`components/learning/lesson-notes.tsx`, both lesson pages): "My notes" in the empty right column (it sticks while scrolling; `Columns stretchSide` in `lesson.tsx`), with Type and Write tabs (stylus, finger or mouse: `drawing-pad.web.tsx`, lines kept as points; palm touches are ignored once a pen is used). On a tablet too narrow for the column it is a button that opens a sheet; phones (under 700 px) have no notes. One note per lesson, sorted by course and topic on **Review notes** (`/learn/notes`, a Study tile in "Start here", wide screens). Store `data/lesson-pads.ts` (device at once, account 5 s later, `progress/{uid}/lessonPads/{lesson}` on the main project; one read per lesson opened on a wide screen, all on the Review page), pure rules `lesson-pads-rules.ts`, `tests/lesson-pads.test.mjs`. **The rule in `firestore.grate-apex.rules` needs publishing**; until then notes stay on the device and are sent later.
+* **Done tick** (`data/learn-done.ts`, `synced.learnDone`): finishing every part of Learn by answering ticks the finish card, the Learn tab, the side list and the start choice.
+* **Ask AI glows** on the lesson tool row (`LessonToolTabs`).
+
 ## HB1 lesson reading: counts, tables, abbreviations, fractions (owner, 2026-11-07)
 
 * **Practice count = practice questions:** a lesson's "Practice · N questions" comes with the app (`HB1_PRACTICE_IDS`), its questions from `public/curriculum/<course>.json`. The service worker used to serve the saved bank first, so after a bank update the practice used the old one (Blood: 110 shown, 60 asked). Banks now come from the network first (`BANK_WAIT_MS` in `public/sw.js`; the saved copy only offline or when slow), and `hb-practice.tsx` fetches the bank again (`loadLegacyBank(…, { fresh: true })`, once per visit) when it lacks a listed question (`bankHasAll`). The practice header counts a matching round as its 4 questions. `tests/deploy-wiring.test.mjs`.

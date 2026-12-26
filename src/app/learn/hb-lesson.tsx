@@ -5,6 +5,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { type ScrollView, StyleSheet, View } from 'react-native';
 
 import { useLayoutWidth } from '@/components/side-panel-store';
+import { LessonNotes } from '@/components/learning/lesson-notes';
+import { useLearnDone } from '@/data/learn-done';
+import { getSubjectInfo } from '@/data/subjects';
 import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card';
 import { LessonReferences } from '@/components/learning/lesson-references';
 import { ComputerTip } from '@/components/learning/computer-tip';
@@ -106,6 +109,7 @@ function LegacyLessonScreen() {
     setTab(tabFrom(param(params.tab)));
   }
   const sessions = useLessonSessions();
+  const learnDone = useLearnDone(lessonId, lessonId ? sessions[lessonId] : undefined);
   const [completing, setCompleting] = useState(false);
   // The lesson's study tools (data/flashcards.ts): its key words as a glossary and flashcards.
   const glossary = useMemo(() => (body ? glossaryOf(body.sections) : []), [body]);
@@ -247,7 +251,14 @@ function LegacyLessonScreen() {
   );
 
   // HB2 lessons are this app's own lessons: they list their references at the end.
-  const localLesson = findLesson(meta.id)?.lesson;
+  const local = findLesson(meta.id);
+  const localLesson = local?.lesson;
+  const notesInfo = {
+    lessonId: meta.id,
+    title: plainText(meta.title),
+    group: local ? getSubjectInfo(local.topic.subject).name : course?.name ?? 'Lessons',
+    topic: local ? local.topic.title : meta.section ?? course?.name ?? 'Lessons',
+  };
 
   const reader = finished ? (
     <Card style={styles.finished}>
@@ -292,7 +303,7 @@ function LegacyLessonScreen() {
     ...(hasArthropods(meta.id) ? [{ id: 'identify' as const, label: 'Name the arthropod', icon: 'search' as const }] : []),
     ...(KINETICS_LESSONS.includes(meta.id) ? [{ id: 'kinetics' as const, label: 'Graphs', icon: 'challenge' as const }] : []),
     ...(pathways.length ? [{ id: 'pathway' as const, label: 'Pathways', icon: 'challenge' as const }] : []),
-    ...(meta.subject ? [] : [{ id: 'learn' as const, label: 'Learn by answering', icon: 'challenge' as const }, { id: 'lamla' as const, label: 'LAMLA mode', icon: 'reinforce' as const }]),
+    ...(meta.subject ? [] : [{ id: 'learn' as const, label: 'Learn by answering', icon: 'challenge' as const, done: learnDone }, { id: 'lamla' as const, label: 'LAMLA mode', icon: 'reinforce' as const }]),
     { id: 'cards' as const, label: cards.length ? `Flashcards (${cards.length})` : 'Flashcards', icon: 'reinforce' as const },
     ...(glossary.length ? [{ id: 'glossary' as const, label: 'Glossary', icon: 'lesson' as const }] : []),
     ...(extras?.mnemonics?.length ? [{ id: 'mnemonics' as const, label: 'Mnemonics', icon: 'sparkle' as const }] : []),
@@ -341,11 +352,11 @@ function LegacyLessonScreen() {
         <PressableCard onPress={() => (meta.subject ? router.push(routes.lesson(meta.id, { layer: 'learn' })) : openTab('learn'))} accessibilityLabel="Learn this lesson step by step, from the basics" style={styles.modeCard}>
           <View style={styles.modeIcon}><Icon name="challenge" size={20} color={colors.onPrimary} /></View>
           <View style={styles.flex}>
-            <Text style={styles.modeTitle}>{midway ? 'Continue where you left off' : done ? 'Learn it again, step by step' : 'New to this? Start here'}</Text>
+            <Text style={styles.modeTitle}>{midway ? 'Continue where you left off' : learnDone ? '✓ Learn by answering done' : done ? 'Learn it again, step by step' : 'New to this? Start here'}</Text>
             <Text style={styles.modeText}>Short steps from the basics, with questions as you go.</Text>
           </View>
           <View style={styles.modeGo}>
-            <Text style={styles.modeGoText}>{midway ? 'Continue' : 'Start'}</Text>
+            <Text style={styles.modeGoText}>{midway ? 'Continue' : learnDone ? 'Again' : 'Start'}</Text>
             <Icon name="chevronRight" size={16} color={colors.onPrimary} />
           </View>
         </PressableCard>
@@ -357,10 +368,14 @@ function LegacyLessonScreen() {
         scroll.current?.scrollTo({ y: 0, animated: false });
       }} />
       {tab === 'read' && !finished ? <ComputerTip id="lessons" /> : null}
+      {wide ? null : <LessonNotes info={notesInfo} beside={false} />}
       {wide ? (
         <View style={styles.columns}>
           <Enter key={panelKey} style={styles.main}>{panel}</Enter>
-          <View style={styles.side}>{tab === 'read' ? outline : null}</View>
+          <View style={styles.side}>
+            {tab === 'read' ? outline : null}
+            <LessonNotes info={notesInfo} beside />
+          </View>
         </View>
       ) : (
         <View style={styles.stack}>
@@ -464,7 +479,7 @@ function createStyles(colors: ThemeColors) {
     modeGoText: { fontSize: 13.5, fontWeight: '800', color: colors.onPrimary },
     // Wider reading column on big screens (owner, 2026-10-31: use the space).
     main: { flex: 1, minWidth: 0, maxWidth: 1000 },
-    side: { width: 300 },
+    side: { width: 300, alignSelf: 'stretch' },
     stack: { gap: 18 },
     reader: { gap: 4 },
     crumb: { ...Type.overline, color: colors.primaryText, marginBottom: 6 },

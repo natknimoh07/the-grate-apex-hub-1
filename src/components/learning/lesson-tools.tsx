@@ -8,6 +8,7 @@ import { Rich } from '@/components/learning/legacy-blocks';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
+import { Glow } from '@/components/ui/tile-grid';
 import { Pill } from '@/components/ui/pill';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { CheerBanner } from '@/components/learning/cheer-banner';
@@ -27,22 +28,26 @@ import { saveSynced, syncedValue } from '@/data/account-sync';
 // lesson's step-by-step process. (The review calendar lives in Study.)
 
 export type ToolTab = 'read' | 'cards' | 'glossary' | 'mnemonics' | 'facts' | 'steps' | 'practice' | 'ask' | 'aicards' | 'questions' | 'tutor' | 'learn' | 'lamla' | 'problems' | 'pathway' | 'kinetics' | 'identify';
-export type ToolTabInfo = { id: ToolTab; label: string; icon: IconName };
+export type ToolTabInfo = { id: ToolTab; label: string; icon: IconName; done?: boolean };
 
 /** The ways to study a lesson, in one row that scrolls sideways on a phone (both lesson pages). */
-export function LessonToolTabs<T extends string>({ tabs, active, onChange }: { tabs: readonly { id: T; label: string; icon: IconName; disabled?: boolean }[]; active: T; onChange: (tab: T) => void }) {
+export function LessonToolTabs<T extends string>({ tabs, active, onChange }: { tabs: readonly { id: T; label: string; icon: IconName; disabled?: boolean; done?: boolean }[]; active: T; onChange: (tab: T) => void }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs} style={styles.tabsWrap}>
       {tabs.map((tab) => {
         const on = tab.id === active;
-        return (
-          <Interactive key={tab.id} onPress={() => onChange(tab.id)} disabled={tab.disabled} accessibilityRole="tab" accessibilityState={{ selected: on }} style={({ hovered, pressed }) => [styles.tab, on && styles.tabOn, hovered && !on && styles.tabHover, pressed && styles.tabPressed]}>
-            <Icon name={tab.icon} size={15} color={on ? colors.onPrimary : colors.textSecondary} />
+        // Ask AI glows so learners notice it (owner, 2026-12-26).
+        const lit = tab.id === 'ask';
+        const button = (
+          <Interactive key={tab.id} onPress={() => onChange(tab.id)} disabled={tab.disabled} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={tab.done ? `${tab.label}, done` : tab.label} style={({ hovered, pressed }) => [styles.tab, lit && styles.tabLit, on && styles.tabOn, hovered && !on && styles.tabHover, pressed && styles.tabPressed]}>
+            <Icon name={tab.icon} size={15} color={on ? colors.onPrimary : lit ? colors.accentText : colors.textSecondary} />
             <Text style={[styles.tabText, on && styles.tabTextOn]} numberOfLines={1}>{tab.label}</Text>
+            {tab.done ? <View style={styles.tick}><Icon name="check" size={10} color="#FFFFFF" strokeWidth={3} /></View> : null}
           </Interactive>
         );
+        return lit ? <Glow key={tab.id} color={colors.accentText} radius={999} active={!on}>{button}</Glow> : button;
       })}
     </ScrollView>
   );
@@ -339,11 +344,14 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, minWidth: 0 },
-    tabsWrap: { flexGrow: 0, marginBottom: 16 },
-    tabs: { gap: 8, paddingVertical: 2 },
+    // Room inside the row for the Ask AI glow, which a scrolling row would otherwise cut off.
+    tabsWrap: { flexGrow: 0, marginTop: -10, marginBottom: 6, marginHorizontal: -8 },
+    tabs: { gap: 8, paddingVertical: 12, paddingHorizontal: 8, alignItems: 'center' },
     tab: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, paddingHorizontal: 14, ...webStyle(cssTransition('transform, background-color, border-color')), borderRadius: 999, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     tabOn: { backgroundColor: colors.primary, borderColor: colors.primary },
     tabHover: { borderColor: colors.primaryBorder },
+    tabLit: { borderColor: colors.accentText, borderWidth: 1.5 },
+    tick: { width: 16, height: 16, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.success },
     tabPressed: { transform: [{ scale: 0.96 }] },
     tabText: { fontSize: 13.5, fontWeight: '700', color: colors.text, maxWidth: 240 },
     tabTextOn: { color: colors.onPrimary },

@@ -1,0 +1,154 @@
+import { useEffect, useMemo, useState } from 'react';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+
+import { CAN_DRAW, DrawingPad } from '@/components/learning/drawing-pad';
+import { Button } from '@/components/ui/button';
+import { Icon } from '@/components/ui/icon';
+import { Card, Interactive } from '@/components/ui/interactive';
+import { SegmentedControl } from '@/components/ui/segmented-control';
+import { Sheet } from '@/components/ui/sheet';
+import { Text, TextInput } from '@/components/ui/text';
+import { webStyle } from '@/components/ui/web';
+import { Radius, Type, type ThemeColors } from '@/constants/theme';
+import { flushPads, loadPad, savePad, usePads } from '@/data/lesson-pads';
+import { MAX_TEXT, type PadInfo, PAGE_STEP, pageHeightFor, type Stroke } from '@/data/lesson-pads-rules';
+import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+
+// The notes beside a lesson (owner, 2026-12-26): type, or write with a stylus. For laptops, tablets
+// and other wide screens: in the empty column beside the lesson (`beside`), where it follows the
+// reader down the page; on a narrower tablet, a "My notes" button that opens it. Phones have neither.
+
+export const NOTES_MIN_WIDTH = 700;
+
+export function LessonNotes({ info, beside }: { info: PadInfo; beside: boolean }) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
+  const { width, height } = useWindowDimensions();
+  const [open, setOpen] = useState(false);
+  if (width < NOTES_MIN_WIDTH) return null;
+
+  const sheet = (
+    <Sheet visible={open} onClose={() => { setOpen(false); flushPads(); }} title="My notes" subtitle={info.title} width={760}>
+      {open ? <NotePad info={info} height={Math.max(320, height - 330)} /> : null}
+    </Sheet>
+  );
+  if (!beside) {
+    return (
+      <View style={styles.opener}>
+        <Button label="My notes" variant="secondary" size="sm" icon={<Icon name="edit" size={15} color={colors.text} />} onPress={() => setOpen(true)} />
+        {sheet}
+      </View>
+    );
+  }
+  return (
+    // Sticks to the top while the lesson scrolls, under the floating timer.
+    <View style={[styles.sticky, webStyle({ position: 'sticky', top: 64 })]}>
+      <Card style={styles.card}>
+        <View style={styles.head}>
+          <Text style={styles.title}>My notes</Text>
+          <Interactive onPress={() => setOpen(true)} accessibilityRole="button" style={styles.bigger}>
+            <Text style={styles.biggerText}>Bigger</Text>
+          </Interactive>
+        </View>
+        {/* One editor at a time: while the big one is open, this one rests. */}
+        {open ? <Text style={styles.hint}>Open in the big view.</Text> : <NotePad info={info} height={Math.max(260, Math.min(520, height - 330))} />}
+      </Card>
+      {sheet}
+    </View>
+  );
+}
+
+function NotePad({ info, height }: { info: PadInfo; height: number }) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
+  const pad = usePads()[info.lessonId];
+  const [ready, setReady] = useState<string | null>(null);
+  const [mode, setMode] = useState<'type' | 'write'>(() => (pad && !pad.text && pad.strokes.length && CAN_DRAW ? 'write' : 'type'));
+  const [tool, setTool] = useState<number | 'erase'>(0);
+  const [undo, setUndo] = useState<Stroke[][]>([]);
+  const [wanted, setWanted] = useState(0);
+  const [full, setFull] = useState(false);
+  const inks = useMemo(() => [colors.text, colors.primaryText, colors.error, colors.successText], [colors]);
+  const strokes = pad?.strokes ?? [];
+  const pageHeight = pageHeightFor(strokes, wanted);
+
+  // The account's copy is looked for first, so a note from another device is not written over.
+  useEffect(() => {
+    let live = true;
+    void loadPad(info.lessonId).finally(() => { if (live) setReady(info.lessonId); });
+    return () => { live = false; flushPads(); };
+  }, [info.lessonId]);
+
+  if (ready !== info.lessonId) return <Text style={styles.hint}>Getting your notes…</Text>;
+
+  const draw = (next: Stroke[]) => {
+    const fits = savePad(info, { strokes: next });
+    setFull(!fits);
+    if (fits) setUndo((list) => [...list.slice(-29), [...strokes]]);
+  };
+  const takeBack = () => {
+    const before = undo[undo.length - 1];
+    if (!before) return;
+    setUndo(undo.slice(0, -1));
+    savePad(info, { strokes: before });
+  };
+
+  return (
+    <View style={styles.pad}>
+      {CAN_DRAW ? (
+        <SegmentedControl label="Type or write" value={mode} onChange={setMode} options={[{ value: 'type', label: 'Type' }, { value: 'write', label: 'Write' }]} />
+      ) : null}
+      {mode === 'type' || !CAN_DRAW ? (
+        <TextInput
+          value={pad?.text ?? ''}
+          onChangeText={(text) => savePad(info, { text })}
+          placeholder="Type your notes for this lesson"
+          placeholderTextColor={colors.textTertiary}
+          accessibilityLabel="Your notes for this lesson"
+          multiline
+          maxLength={MAX_TEXT}
+          style={[styles.input, { height }]}
+        />
+      ) : (
+        <>
+          <View style={styles.tools}>
+            {inks.map((ink, i) => (
+              <Interactive key={i} onPress={() => setTool(i)} accessibilityRole="button" accessibilityLabel={`${['Ink', 'Blue', 'Red', 'Green'][i]} pen`} accessibilityState={{ selected: tool === i }} style={[styles.swatch, tool === i && styles.swatchOn]}>
+                <View style={[styles.dot, { backgroundColor: ink }]} />
+              </Interactive>
+            ))}
+            <Button label="Eraser" size="sm" variant={tool === 'erase' ? 'primary' : 'ghost'} onPress={() => setTool(tool === 'erase' ? 0 : 'erase')} />
+            <Button label="Undo" size="sm" variant="ghost" disabled={!undo.length} onPress={takeBack} />
+          </View>
+          <ScrollView style={[styles.page, { maxHeight: height }]}>
+            <DrawingPad strokes={strokes} onChange={draw} tool={tool} inks={inks} height={pageHeight} paper={colors.surfaceSunken} />
+          </ScrollView>
+          <Button label="Longer page" size="sm" variant="ghost" onPress={() => setWanted(pageHeight + PAGE_STEP)} />
+          {full ? <Text style={styles.warning}>This page is full. Rub something out to write more.</Text> : null}
+        </>
+      )}
+      <Text style={styles.hint}>Saved as you go. Find them under Study, Practise, Review notes.</Text>
+    </View>
+  );
+}
+
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    opener: { alignSelf: 'flex-start', marginBottom: 12 },
+    sticky: { marginTop: 14, zIndex: 1 },
+    card: { gap: 8, padding: 14 },
+    head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+    title: { ...Type.headline, color: colors.text },
+    bigger: { paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999 },
+    biggerText: { fontSize: 13, fontWeight: '700', color: colors.primaryText },
+    pad: { gap: 8 },
+    input: { borderWidth: 1, borderColor: colors.borderStrong, borderRadius: Radius.md, backgroundColor: colors.surfaceSunken, padding: 12, color: colors.text, fontSize: 14.5, lineHeight: 22, textAlignVertical: 'top' },
+    tools: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
+    swatch: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: 'transparent' },
+    swatchOn: { borderColor: colors.primary },
+    dot: { width: 16, height: 16, borderRadius: 8 },
+    page: { flexGrow: 0, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: Radius.md },
+    hint: { fontSize: 12, lineHeight: 17, color: colors.textTertiary },
+    warning: { fontSize: 12.5, lineHeight: 18, color: colors.error },
+  });
+}

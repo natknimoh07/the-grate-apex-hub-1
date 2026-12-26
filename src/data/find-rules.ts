@@ -36,6 +36,7 @@ const TOOLS: readonly FindItem[] = FEATURES.filter((feature) => !LEFT_OUT.includ
 }));
 
 const PAGES: readonly FindItem[] = [
+  { id: 'page-notes', kind: 'page', title: 'Review notes', detail: 'What you wrote beside your lessons', href: '/learn/notes', icon: 'edit', words: 'my notes stylus handwriting written' },
   { id: 'page-timetable', kind: 'page', title: 'Exam timetable', detail: 'Your class’s mid-semester papers', href: '/learn?open=timetable', icon: 'calendar', words: 'midsem mid-sem dates' },
   { id: 'page-progress', kind: 'page', title: 'My Progress', detail: 'Topics, quiz results, XP and streak', href: '/progress', icon: 'chart', words: 'scores marks history results coins' },
   { id: 'page-achievements', kind: 'page', title: 'Achievements', detail: 'Milestones and boosts', href: '/achievements', icon: 'achievement', words: 'badges power-ups' },
