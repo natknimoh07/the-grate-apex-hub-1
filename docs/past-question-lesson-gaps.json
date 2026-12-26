@@ -1,7 +1,50 @@
 {
  "about": "Past questions that no lesson of their topic covers well (scripts/past-questions-by-lesson.mjs). They stay in By topic and the custom quiz; a lesson should be updated to teach each concept (AGENTS.md, \"When new past questions are added\").",
  "gaps": {
-  "hb2-anatomy": [],
+  "hb2-anatomy": [
+   {
+    "id": "8af24c",
+    "topic": "respiratory-system-micro",
+    "best": "respiratory-system-micro-3",
+    "coverage": 0.43
+   },
+   {
+    "id": "6b42f3",
+    "topic": "histology",
+    "best": "histology-5",
+    "coverage": 0.39
+   },
+   {
+    "id": "1ede75",
+    "topic": "histology",
+    "best": "histology-1",
+    "coverage": 0.37
+   },
+   {
+    "id": "ecf8be",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.24
+   },
+   {
+    "id": "ef8924",
+    "topic": "histology",
+    "best": "histology-7",
+    "coverage": 0.17
+   },
+   {
+    "id": "8a92a0",
+    "topic": "respiratory-system-gross",
+    "best": "respiratory-system-gross-5",
+    "coverage": 0.68
+   },
+   {
+    "id": "2cc01a",
+    "topic": "cardiovascular-system-gross",
+    "best": "cardiovascular-system-gross-1",
+    "coverage": 0.26
+   }
+  ],
   "hb2-biochemistry": []
  }
 }

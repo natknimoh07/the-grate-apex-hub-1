@@ -20,7 +20,7 @@
 //
 // Usage:  node scripts/sort-past-questions-by-topic.mjs [--samples <topic id>]
 
-import { readFileSync, writeFileSync } from 'fs';
+import { existsSync, readFileSync, writeFileSync } from 'fs';
 
 // Order matters only for ties: earlier topics win.
 const TOPICS = {
@@ -143,6 +143,11 @@ const OVERRIDES = {
     '8943ff': 'organology', '6a7608': 'organology', f5fd53: 'organology', a1bdde: 'organology', '583a68': 'organology',
   },
 };
+
+// Batch 12 of HB2 Anatomy (2026-12-26): topics written by import-hb2-anatomy-past-questions-12.mjs, each checked by hand.
+if (existsSync(new URL('./anatomy-batch-12-topics.json', import.meta.url))) {
+  Object.assign(OVERRIDES['hb2-anatomy'], JSON.parse(readFileSync(new URL('./anatomy-batch-12-topics.json', import.meta.url), 'utf8')));
+}
 
 const OPTIONS_WEIGHT = 1;
 const QUESTION_WEIGHT = 2;

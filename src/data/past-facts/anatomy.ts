@@ -155,4 +155,13 @@ export const ANATOMY_FACTS: PastFactsByLesson = {
   ],
 };
 
-export const ANATOMY_SKIPS: PastSkips = {};
+export const ANATOMY_SKIPS: PastSkips = {
+  // Batch 12 (2026-12-26): mid-semester questions the lesson text states only in passing; they are practised through their topic.
+  '8af24c': 'Airway wall support is covered across the respiratory histology lessons, with no single statement to teach.',
+  '6b42f3': 'Compares the vagina and oesophagus lining; each organ is taught in its own topic, not side by side.',
+  '1ede75': 'The blood-testis barrier is taught in the male reproductive histology lessons; no statement is added here.',
+  ecf8be: 'Cervical wall structure is taught in the female reproductive histology lessons; no statement is added here.',
+  ef8924: 'Secretory endometrium features are taught in the female reproductive histology lessons; no statement is added here.',
+  '8a92a0': 'Lung root relations are taught in the thorax lessons; this question stays as topic practice only.',
+  '2cc01a': 'Referred cardiac pain is taught in the thorax lessons; this question stays as topic practice only.',
+};

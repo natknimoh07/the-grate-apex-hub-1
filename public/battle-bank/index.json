@@ -4,7 +4,7 @@
   {
    "id": "hb2-anatomy",
    "name": "Anatomy",
-   "total": 3950,
+   "total": 4054,
    "topics": [
     {
      "id": "organology",
@@ -28,7 +28,7 @@
      "easy": 133,
      "medium": 35,
      "hard": 0,
-     "unrated": 0
+     "unrated": 10
     },
     {
      "id": "respiratory-system-gross",
@@ -36,7 +36,7 @@
      "easy": 137,
      "medium": 35,
      "hard": 0,
-     "unrated": 0
+     "unrated": 5
     },
     {
      "id": "gastrointestinal-system-gross",
@@ -44,7 +44,7 @@
      "easy": 197,
      "medium": 50,
      "hard": 0,
-     "unrated": 15
+     "unrated": 18
     },
     {
      "id": "urinary-system-gross",
@@ -84,7 +84,7 @@
      "easy": 103,
      "medium": 0,
      "hard": 0,
-     "unrated": 529
+     "unrated": 571
     },
     {
      "id": "cardiovascular-system-micro",
@@ -92,7 +92,7 @@
      "easy": 94,
      "medium": 20,
      "hard": 0,
-     "unrated": 5
+     "unrated": 21
     },
     {
      "id": "respiratory-system-micro",
@@ -100,7 +100,7 @@
      "easy": 94,
      "medium": 20,
      "hard": 0,
-     "unrated": 68
+     "unrated": 79
     },
     {
      "id": "gastrointestinal-system-micro",
@@ -117,6 +117,14 @@
      "medium": 46,
      "hard": 0,
      "unrated": 556
+    },
+    {
+     "id": "other",
+     "title": "Other topics",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 17
     }
    ]
   },
