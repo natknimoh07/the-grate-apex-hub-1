@@ -2,7 +2,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { FigureExplorer } from '@/components/learning/figure-view';
-import { WithIllustrations } from '@/components/learning/illustration';
+import { WithIllustrations, wrapPieces } from '@/components/learning/illustration';
 import { LessonReferences } from '@/components/learning/lesson-references';
 import { MarkedText } from '@/components/learning/marked-text';
 import { PicturePages } from '@/components/learning/picture-pages';
@@ -10,6 +10,7 @@ import { RelatedLessons } from '@/components/learning/related-lessons';
 import { PathwaySteps } from '@/components/pathway-steps';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Card } from '@/components/ui/interactive';
+import { webStyle } from '@/components/ui/web';
 import { Fonts, type ThemeColors } from '@/constants/theme';
 import { chunkFigures, type Lesson, type LessonChunk, type LessonChunkKind, type LessonNote } from '@/data/lesson-types';
 import { illustrationsFor } from '@/data/illustrations';
@@ -132,20 +133,15 @@ function ReadingSection({ lessonId, chunk, index, total }: { lessonId: string; c
         {chunk.title}
       </Text>
 
-      {/* The section's teaching, with any pictures beside it (data/illustrations.ts). */}
+      {/* The section's teaching, with any pictures among it (data/illustrations.ts). */}
       <WithIllustrations
         items={illustrationsFor(lessonId, chunk.title, index + 1)}
-        lead={chunk.teach?.slice(0, 1).map((paragraph, i) => (
-          <View key={`teach-${i}`}>
+        paragraphs={(chunk.teach ?? []).map((paragraph, i) => (
+          <View key={`teach-${i}`} style={wrapPieces}>
             <MarkedText text={paragraph} style={[styles.paragraph, serif]} />
           </View>
         ))}
-        rest={chunk.teach?.slice(1).map((paragraph, i) => (
-          <View key={`teach-${i + 1}`}>
-            <MarkedText text={paragraph} style={[styles.paragraph, serif]} />
-          </View>
-        ))}
-      />
+      >
 
       {chunk.teach?.length ? (
         <View style={[styles.kickerRow, styles.keyPointsHeading]}>
@@ -155,7 +151,7 @@ function ReadingSection({ lessonId, chunk, index, total }: { lessonId: string; c
       ) : null}
 
       {chunk.paragraphs?.map((paragraph, i) => (
-        <View key={i}>
+        <View key={i} style={wrapPieces}>
           <MarkedText text={paragraph} style={[styles.paragraph, serif]} />
         </View>
       ))}
@@ -165,7 +161,7 @@ function ReadingSection({ lessonId, chunk, index, total }: { lessonId: string; c
       {chunkFigures(chunk).map((id) => <FigureExplorer key={id} figureId={id} />)}
 
       {chunk.terms ? (
-        <View style={styles.terms}>
+        <View style={[styles.terms, wrapPieces]}>
           {chunk.terms.map((term) => (
             <View key={term.term} style={styles.term}>
               <Text style={styles.termName}>{term.term}</Text>
@@ -241,6 +237,8 @@ function ReadingSection({ lessonId, chunk, index, total }: { lessonId: string; c
         </View>
       ) : null}
 
+      </WithIllustrations>
+
       {lectureSource || textbookSource ? (
         <Text style={styles.sourceLine}>
           Source: {[lectureSource, textbookSource].filter(Boolean).join(' · ')}
@@ -258,11 +256,11 @@ function createStyles(colors: ThemeColors) {
     keyPointsHeading: { marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border },
     sectionKicker: { fontSize: 11, fontWeight: '800', letterSpacing: 1.1, color: colors.textTertiary },
     sectionTitle: { fontSize: 21, fontWeight: '800', lineHeight: 28, color: colors.text, marginBottom: 10 },
-    paragraph: { fontSize: 16, lineHeight: 26, color: colors.textSecondary, marginBottom: 12 },
+    paragraph: { ...webStyle({ display: 'block' }), fontSize: 16, lineHeight: 26, color: colors.textSecondary, marginBottom: 12 },
     // Originate: lesson text in Source Serif, in the main text colour.
     serif: { fontFamily: Fonts.serif, fontSize: 17, lineHeight: 28, color: colors.text },
-    terms: { gap: 10, marginBottom: 10 },
-    term: { borderLeftWidth: 3, borderLeftColor: colors.primary, paddingLeft: 12 },
+    terms: { marginBottom: 0 },
+    term: { borderLeftWidth: 3, borderLeftColor: colors.primary, paddingLeft: 12, marginBottom: 10 },
     termName: { fontSize: 15, fontWeight: '800', color: colors.text },
     termMeaning: { fontSize: 15, lineHeight: 22, color: colors.textSecondary, marginTop: 1 },
     tableScroll: { flexGrow: 1 },

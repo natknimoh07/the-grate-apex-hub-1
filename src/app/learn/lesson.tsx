@@ -51,6 +51,8 @@ import { describeDue } from '@/data/learning/time';
 import { useLearning } from '@/data/learning/use-learning';
 import { lessonCompletionXp } from '@/data/learning/xp-rules';
 import { getSubjectInfo } from '@/data/subjects';
+import { clearLessonPlace, loadLessonPlaces } from '@/data/lesson-place';
+import { useLessonPlace } from '@/hooks/use-lesson-place';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { guidedFor } from '@/data/guided-lesson';
 import { starterTerms } from '@/data/learning/start-terms';
@@ -158,12 +160,22 @@ function LessonPlayer({
     router.push(routes.lessonQuiz(lesson.id, { masteryCheck }));
   };
 
+  // Where the learner is, for their next visit (this device only). Reading section by section has its own page.
+  const asking = choosing && !(!completed && isHalfway(saved));
+  const place = useLessonPlace({
+    page: 'lesson',
+    lessonId: lesson?.id,
+    spot: ready && !classLocked && !asking && !ai && !finish && !(view === 'read' && sectioned) ? { tab: view, section: 0 } : null,
+    scroll: scrollRef,
+  });
+
   // Start (or resume) the lesson session once.
   useEffect(() => {
     if (!lesson || classLocked) return;
     let cancelled = false;
     void (async () => {
       try {
+        await loadLessonPlaces();
         if (!completed || restart || requestedLayer === 'learn') {
           // A half-finished run is kept; only "Restart", or a run already finished, starts again.
           const started = await beginLesson(lesson.id, { restart: restart || (completed && saved?.phase === 'reading') });
@@ -287,6 +299,7 @@ function LessonPlayer({
     try {
       const result = await finishLesson(lesson.id);
       setFinish(result);
+      clearLessonPlace(lesson.id);
       if (result.awarded) {
         const total = result.xp + result.milestones.reduce((sum, item) => sum + item.xp, 0);
         setXpReward({
@@ -536,7 +549,7 @@ function LessonPlayer({
 
   return (
     <View style={styles.screen}>
-      <Screen ref={scrollRef} width="wide">
+      <Screen ref={scrollRef} width="wide" onScrolled={place.onScrolled} onContentHeight={place.onContentHeight}>
         <BackLinkWithTimer fallback={'/learn' as never} />
         <Breadcrumbs
           items={[

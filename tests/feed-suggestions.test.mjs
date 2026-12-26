@@ -4,9 +4,12 @@ import { test } from 'node:test';
 import { rankSuggestions } from '../src/data/friend-suggestions.ts';
 import { countPicks, rotateForSlot, stumpOptionPercentages, suggestionSlot } from '../src/data/feed-suggestion-rules.ts';
 
-test('a row of suggestions follows every tenth post', () => {
-  const slots = Array.from({ length: 25 }, (_, index) => suggestionSlot(index));
-  assert.deepEqual(slots.flatMap((slot, index) => (slot === null ? [] : [[index, slot]])), [[9, 0], [19, 1]]);
+test('a row of suggestions follows the first two posts, then every three or four', () => {
+  const at = Array.from({ length: 60 }, (_, index) => [suggestionSlot(index), index + 1]).filter(([slot]) => slot !== null);
+  assert.deepEqual(at.slice(0, 5), [[0, 2], [1, 5], [2, 9], [3, 13], [4, 16]]);
+  const gaps = at.slice(1).map(([, posts], i) => posts - at[i][1]);
+  assert.deepEqual([...new Set(gaps)].sort(), [3, 4]);
+  assert.deepEqual(at.map(([slot]) => slot), at.map((_, i) => i));
 });
 
 test('later rows start with other people and keep everyone', () => {

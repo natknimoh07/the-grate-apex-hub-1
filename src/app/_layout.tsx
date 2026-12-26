@@ -38,6 +38,7 @@ import { useResolvedColorScheme, useTheme } from '@/hooks/use-theme';
 import { loadWebFonts } from '@/lib/web-fonts';
 import { routes } from '@/lib/routes';
 import { initAnalytics } from '@/lib/analytics';
+import { startAppGlow } from '@/hooks/use-app-glow';
 import { warmPagesSoon } from '@/lib/warm-pages';
 import { installPageLoadWatch } from '@/lib/page-loads';
 import { PageLoadingNotice } from '@/components/page-loading-notice';
@@ -236,6 +237,7 @@ export default function TabLayout() {
     initAnalytics();
     // Get the most-used pages ready in idle time, so a tap opens them at once (lib/warm-pages.ts).
     warmPagesSoon();
+    startAppGlow();
     installWebScrolling();
     installCrashReporting();
   }, []);

@@ -655,7 +655,7 @@ export function getRecommendedFriends(): Promise<SocialRecommendation[]> {
 /**
  * The longer list for the rows in the Feed: also people who follow the people
  * you follow, more of your class, and always some new people. It reads more, so
- * data/feed-suggestions.ts asks for it once a day.
+ * data/feed-suggestions.ts asks for it once every three days.
  */
 export function getFeedRecommendations(): Promise<SocialRecommendation[]> {
   const me = auth.currentUser?.uid;
@@ -667,7 +667,7 @@ type ScoreRow = { uid: string; username?: string; hall?: string; semester?: numb
 /** Learners in my class (not only the top students). */
 async function classmatesOf(hall: unknown, semester: unknown): Promise<ScoreRow[]> {
   if (typeof hall !== 'string' || !hall) return [];
-  const snap = await getDocs(query(collection(db, 'scores'), where('hall', '==', hall), ...(typeof semester === 'number' ? [where('semester', '==', semester)] : []), limit(40)));
+  const snap = await getDocs(query(collection(db, 'scores'), where('hall', '==', hall), ...(typeof semester === 'number' ? [where('semester', '==', semester)] : []), limit(25)));
   return snap.docs.map((item) => ({ uid: item.id, ...(item.data() as Omit<ScoreRow, 'uid'>) }));
 }
 
@@ -678,15 +678,15 @@ async function buildRecommendedFriends(me: string, forFeed = false): Promise<Soc
     forFeed ? myDoc.then((snap) => classmatesOf(snap.data()?.hall, snap.data()?.semester)).catch(() => []) : Promise.resolve<ScoreRow[]>([]),
     followEdges(me, 'following'),
     followEdges(me, 'followers'),
-    getDocs(query(collection(db, 'scores'), orderBy('xp', 'desc'), limit(60)))
+    getDocs(query(collection(db, 'scores'), orderBy('xp', 'desc'), limit(forFeed ? 30 : 60)))
       .then((snap) => snap.docs.map((item) => ({ uid: item.id, ...(item.data() as { username?: string; hall?: string; semester?: number }) })))
       .catch(() => []),
   ]);
   const secondDegree = await Promise.all(
-    following.slice(0, 6).map(async (via) => {
+    following.slice(0, forFeed ? 5 : 6).map(async (via) => {
       const [follows, fans] = await Promise.all([
-        followEdges(via.uid, 'following', forFeed ? 50 : 100).catch(() => []),
-        forFeed ? followEdges(via.uid, 'followers', 50).catch(() => []) : Promise.resolve([]),
+        followEdges(via.uid, 'following', forFeed ? 25 : 100).catch(() => []),
+        forFeed ? followEdges(via.uid, 'followers', 25).catch(() => []) : Promise.resolve([]),
       ]);
       return { via, follows, followers: fans };
     })

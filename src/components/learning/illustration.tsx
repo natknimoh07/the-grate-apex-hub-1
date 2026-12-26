@@ -2,20 +2,22 @@
 // encyclopaedia article (owner, 2026-10-31). Data: data/illustrations.ts.
 //   IllustrationFigure  one picture with its caption and credit (a real
 //                       dissection photo stays blurred until tapped)
-//   WithIllustrations   lays a section's text and its pictures out together:
-//                       side by side when the page is wide enough, the
-//                       pictures after the opening paragraph otherwise
+//   BesidePicture       sets a picture at the right on wide web screens, with
+//                       the words beside it and then under it
+//   WithIllustrations   lays a section's text and its pictures out together
 import { LIVE_SITE } from '@/lib/live-site';
 import { Image } from 'expo-image';
-import { useState, type ReactNode } from 'react';
+import { Fragment, useState, type ReactNode } from 'react';
 import { Linking, Platform, ScrollView, StyleSheet, View } from 'react-native';
 
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { Sheet } from '@/components/ui/sheet';
 import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
+import { webStyle } from '@/components/ui/web';
 import { Paper, Radius, Type, type ThemeColors } from '@/constants/theme';
 import type { Illustration } from '@/data/illustrations';
+import { placeFor } from '@/data/picture-flow';
 import { useThemedStyles } from '@/hooks/use-theme';
 
 export const uriOf = (src: string) => (Platform.OS === 'web' || /^https?:\/\//i.test(src) ? src : `${LIVE_SITE}${src}`);
@@ -107,38 +109,43 @@ export function IllustrationFigure({ item, side = false }: { item: Illustration;
   );
 }
 
-/**
- * A reading section's opening text with its pictures: beside it on wide
- * screens, after the first paragraph on phones and tablets.
- */
-export function WithIllustrations({ items, lead, rest }: { items: Illustration[]; lead: ReactNode; rest?: ReactNode }) {
-  const styles = useThemedStyles(createStyles);
-  const width = useLayoutWidth();
-  if (!items.length) return <>{lead}{rest}</>;
-  if (width >= SIDE_BY_SIDE) {
-    return (
-      <View style={styles.row}>
-        <View style={styles.text}>{lead}{rest}</View>
-        <View style={[styles.side, items.some((item) => item.slide) && { width: SLIDE_SIDE_WIDTH }]}>
-          {items.map((item) => <IllustrationFigure key={item.src} item={item} side />)}
-        </View>
-      </View>
-    );
-  }
+/** Are pictures set beside the words here? (Text wrapping round a picture exists only on the web.) */
+export const usePicturesBeside = () => useLayoutWidth() >= SIDE_BY_SIDE && Platform.OS === 'web';
+
+/** Holds words and the pictures among them, so the words run round a picture and then under it at the full width. */
+export const wrapRoot = webStyle({ display: 'flow-root' });
+/** A list, or anything else made of pieces, whose pieces each take the room there is beside or under a picture. */
+// (`alignContent`: a box with any other value counts as one solid block, kept narrow from top to bottom.)
+export const wrapPieces = webStyle({ display: 'block', alignContent: 'normal' });
+
+/** One picture among the words: at the right with the words round it (`beside`), or on its own line. The views are the same either way. */
+export function BesidePicture({ item, beside, width = SIDE_WIDTH }: { item: Illustration; beside: boolean; width?: number }) {
   return (
-    <>
-      {lead}
-      {items.map((item) => <IllustrationFigure key={item.src} item={item} />)}
-      {rest}
-    </>
+    // Drawn above the words' own boxes, which reach under it and would take its taps.
+    <View style={beside ? [webStyle({ float: 'right', clear: 'both' }), { width, maxWidth: '46%', marginLeft: 22, marginBottom: 10, zIndex: 1 }] : null}>
+      <IllustrationFigure item={item} side={beside} />
+    </View>
+  );
+}
+
+/**
+ * A reading section's text with its pictures: spread through the paragraphs from the first one on.
+ * On wide web screens the words, and what comes after them (`children`), run round each picture.
+ */
+export function WithIllustrations({ items, paragraphs, children }: { items: Illustration[]; paragraphs: ReactNode[]; children?: ReactNode }) {
+  const beside = usePicturesBeside();
+  const pictureAt = (at: number) => items.filter((_, i) => placeFor(i, items.length, Math.max(1, paragraphs.length)) === at)
+    .map((item) => <BesidePicture key={item.src} item={item} beside={beside} width={item.slide ? SLIDE_SIDE_WIDTH : SIDE_WIDTH} />);
+  return (
+    <View style={beside && items.length ? wrapRoot : null}>
+      {paragraphs.length ? paragraphs.map((paragraph, i) => <Fragment key={i}>{paragraph}{pictureAt(i)}</Fragment>) : pictureAt(0)}
+      {children}
+    </View>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    row: { flexDirection: 'row', alignItems: 'flex-start', gap: 20 },
-    text: { flex: 1, minWidth: 0 },
-    side: { width: SIDE_WIDTH, gap: 12 },
     figure: { marginVertical: 10, gap: 4, alignSelf: 'stretch' },
     figureSide: { marginVertical: 2 },
     frame: { borderRadius: Radius.md, overflow: 'hidden' },

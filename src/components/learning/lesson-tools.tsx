@@ -47,7 +47,7 @@ export function LessonToolTabs<T extends string>({ tabs, active, onChange }: { t
             {tab.done ? <View style={styles.tick}><Icon name="check" size={10} color="#FFFFFF" strokeWidth={3} /></View> : null}
           </Interactive>
         );
-        return lit ? <Glow key={tab.id} color={colors.accentText} radius={999} active={!on}>{button}</Glow> : button;
+        return lit ? <Glow key={tab.id} name="ask-ai" color={colors.accentText} radius={999} active={!on}>{button}</Glow> : button;
       })}
     </ScrollView>
   );

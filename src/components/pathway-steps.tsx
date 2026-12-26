@@ -1,6 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
+import { wrapPieces } from '@/components/learning/illustration';
 import { ThemeColors } from '@/constants/theme';
 import { LessonStep } from '@/data/lesson-types';
 import { useThemedStyles } from '@/hooks/use-theme';
@@ -10,7 +11,7 @@ export function PathwaySteps({ steps }: { steps: LessonStep[] }) {
   const styles = useThemedStyles(createStyles);
 
   return (
-    <View style={styles.steps}>
+    <View style={[styles.steps, wrapPieces]}>
       {steps.map((step, index) => {
         const isLast = index === steps.length - 1;
 

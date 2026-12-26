@@ -4,6 +4,7 @@
 import { useMemo } from 'react';
 import { StyleSheet, type TextStyle, View } from 'react-native';
 
+import { wrapPieces } from '@/components/learning/illustration';
 import { Rich } from '@/components/learning/legacy-blocks';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
@@ -23,9 +24,9 @@ export function MarkedText({ text, style }: { text: string; style?: (TextStyle |
         segment.kind === 'text' ? (
           <Rich key={i} x={rich(segment.text)} style={base} />
         ) : (
-          <View key={i} style={[styles.list, { marginBottom: base.marginBottom ?? 12 }]}>
+          <View key={i} style={[wrapPieces, { marginBottom: base.marginBottom ?? 12 }]}>
             {segment.items.map((item, j) => (
-              <View key={j} style={styles.item}>
+              <View key={j} style={[styles.item, j < segment.items.length - 1 && styles.itemGap]}>
                 <Text style={[base, styles.marker]}>{segment.ordered ? `${j + 1}.` : '•'}</Text>
                 <Rich x={rich(item)} style={[base, styles.itemText]} />
               </View>
@@ -39,8 +40,8 @@ export function MarkedText({ text, style }: { text: string; style?: (TextStyle |
 
 const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
-    list: { gap: 6 },
     item: { flexDirection: 'row', alignItems: 'flex-start' },
+    itemGap: { marginBottom: 6 },
     marker: { minWidth: 24, marginBottom: 0, color: colors.primaryText, fontWeight: '600' },
     itemText: { flex: 1, marginBottom: 0 },
   });

@@ -1,14 +1,14 @@
 // The people suggested between the posts in the Feed. Working the list out reads
 // many follows and profiles, and the free plan's daily reads are limited, so it
 // is only asked for once a learner scrolls down to a row, and the answer is
-// then kept on the device for a day.
+// then kept on the device for three days (nearly everyone reaches the first row).
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { blockedLearners } from '@/data/community';
 import { getFeedRecommendations, sendFriendRequest, type SocialRecommendation, useSocial } from '@/data/social';
 
-const KEEP_MS = 24 * 60 * 60_000;
+const KEEP_MS = 3 * 24 * 60 * 60_000;
 const listKey = (uid: string) => `grateapex_feed_suggestions_mixed:${uid}`;
 const dismissedKey = (uid: string) => `grateapex_feed_suggestions_hidden:${uid}`;
 

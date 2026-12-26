@@ -9,6 +9,7 @@ import { Pill } from '@/components/ui/pill';
 import { Text } from '@/components/ui/text';
 import { ORadius } from '@/constants/originate';
 import { TABLET_BREAKPOINT, Type, type ThemeColors } from '@/constants/theme';
+import { useAppGlow } from '@/hooks/use-app-glow';
 import { useExperience } from '@/hooks/use-experience';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
@@ -21,8 +22,10 @@ export type Tile = { id: string; icon: IconName; title: string; detail: string; 
 // the glow, still.
 const GLOW_CSS = `
 @keyframes gaTileGlow{from{opacity:.3}to{opacity:1}}
-[data-tile-glow]{animation:gaTileGlow 1.7s ease-in-out infinite alternate}
-@media (prefers-reduced-motion: reduce){[data-tile-glow]{animation:none;opacity:.7}}
+[data-tile-glow]{transition:opacity .8s ease-out}
+[data-tile-glow="on"]{animation:gaTileGlow 1.7s ease-in-out infinite alternate}
+[data-tile-glow="off"]{opacity:0}
+@media (prefers-reduced-motion: reduce){[data-tile-glow="on"]{animation:none;opacity:.7}}
 `;
 let glowCssAdded = false;
 function addGlowCss() {
@@ -37,23 +40,25 @@ function addGlowCss() {
 /**
  * The glow behind a featured tile; the tile itself stays the same size as the others. Also used for
  * the Question of the Day (`color`: the gold reward accent, `radius`: the card's corner) until it is answered.
+ * `name` says which thing it is: it glows for one minute from when it is first seen (hooks/use-app-glow.ts).
  */
-export function Glow({ children, color, radius: cornerRadius, active = true, soft = false }: { children: ReactNode; color?: string; radius?: number; active?: boolean; soft?: boolean }) {
+export function Glow({ name, children, color, radius: cornerRadius, active = true, soft = false }: { name: string; children: ReactNode; color?: string; radius?: number; active?: boolean; soft?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const originate = useExperience() === 'originate';
+  const { glowing, seenRef } = useAppGlow(name, active);
   useEffect(addGlowCss, []);
   const radius = cornerRadius ?? (originate ? ORadius.card : 22);
   const tint = color ?? colors.primary;
   // `soft`: a faint, wide halo (hex alpha on the colour) instead of the bright one, for the Question of the Day (owner, 2026-12-20: "reduce the intensity").
   const shadow = soft ? `0px 0px 18px 0px ${tint}40` : `0px 0px 20px 4px ${tint}, 0px 0px 3px 2px ${color ?? colors.primaryBorder}`;
-  const glow = Platform.OS === 'web' ? { dataSet: { tileGlow: '1' } } : {};
+  const glow = Platform.OS === 'web' ? { dataSet: { tileGlow: glowing ? 'on' : 'off' } } : {};
   return (
-    <View style={styles.glowWrap}>
+    <View ref={seenRef} style={styles.glowWrap}>
       {active ? <View
         pointerEvents="none"
         {...glow}
-        style={[styles.glow, { borderRadius: radius, boxShadow: shadow } as never, Platform.OS !== 'web' && { opacity: 0.7 }]}
+        style={[styles.glow, { borderRadius: radius, boxShadow: shadow } as never, Platform.OS !== 'web' && { opacity: glowing ? 0.7 : 0 }]}
       /> : null}
       {children}
     </View>
@@ -98,7 +103,7 @@ function TileCards({ tiles, columns }: { tiles: readonly Tile[]; columns: number
               <Text style={styles.compactDetail} numberOfLines={2}>{tile.detail}</Text>
             </PressableCard>
           );
-          return tile.featured ? <Glow key={tile.id}>{card}</Glow> : card;
+          return tile.featured ? <Glow key={tile.id} name={`tile:${tile.id}`}>{card}</Glow> : card;
         })}
       </CardGrid>
     );
@@ -119,7 +124,7 @@ function TileCards({ tiles, columns }: { tiles: readonly Tile[]; columns: number
             </View>
           </PressableCard>
         );
-        return tile.featured ? <Glow key={tile.id}>{card}</Glow> : card;
+        return tile.featured ? <Glow key={tile.id} name={`tile:${tile.id}`}>{card}</Glow> : card;
       })}
     </CardGrid>
   );

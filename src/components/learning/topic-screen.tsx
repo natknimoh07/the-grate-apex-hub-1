@@ -38,6 +38,7 @@ import { useLearning } from '@/data/learning/use-learning';
 import { getSubjectInfo } from '@/data/subjects';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { useAuth } from '@/hooks/use-auth';
+import { continueLesson } from '@/lib/continue-lesson';
 import { routes } from '@/lib/routes';
 
 export function TopicScreen({ topicId }: { topicId: string | undefined }) {
@@ -217,13 +218,16 @@ function LessonRow({ lesson, now }: { lesson: LessonProgress; now: number }) {
     lesson.status === 'quiz-passed' ? 'gold' : lesson.status === 'completed' ? 'success' : lesson.status === 'in-progress' ? 'primary' : 'neutral';
   const primaryLabel = done ? 'Re-read' : lesson.inSession ? 'Continue' : 'Start';
 
+  // Continue goes back to the part of the last visit (lib/continue-lesson.ts).
+  const open = () => { if (!done && lesson.inSession) void continueLesson(lesson.lessonId); else router.push(routes.lesson(lesson.lessonId)); };
+
   // A plain card: the title area and the buttons are separate tap targets
   // (never a button inside a button — invalid on web and confusing for
   // keyboard and screen-reader users).
   return (
     <Card style={styles.lessonCard}>
       <Interactive
-        onPress={() => router.push(routes.lesson(lesson.lessonId))}
+        onPress={open}
         accessibilityRole="link"
         accessibilityLabel={`Lesson ${lesson.index + 1}: ${lesson.lesson.title}. ${LESSON_STATUS_LABEL[lesson.status]}.`}
         style={({ hovered }) => [styles.lessonTop, styles.lessonLink, hovered && styles.lessonLinkHover]}
@@ -248,7 +252,7 @@ function LessonRow({ lesson, now }: { lesson: LessonProgress; now: number }) {
         </View>
       </Interactive>
       <View style={styles.lessonActions}>
-        <Button label={primaryLabel} size="sm" variant={done ? 'secondary' : 'primary'} onPress={() => router.push(routes.lesson(lesson.lessonId))} />
+        <Button label={primaryLabel} size="sm" variant={done ? 'secondary' : 'primary'} onPress={open} />
         {hasQuiz ? (
           <Button
             label={done ? 'Quiz' : 'Test out'}

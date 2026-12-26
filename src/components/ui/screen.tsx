@@ -44,8 +44,11 @@ export const Screen = forwardRef<
     width?: keyof typeof WIDTHS;
     contentStyle?: StyleProp<ViewStyle>;
     background?: string;
+    /** How far down the page is, and how tall it is, while it scrolls. */
+    onScrolled?: (y: number, contentHeight: number) => void;
+    onContentHeight?: (contentHeight: number) => void;
   }
->(function Screen({ children, width = 'content', contentStyle, background }, ref) {
+>(function Screen({ children, width = 'content', contentStyle, background, onScrolled, onContentHeight }, ref) {
   const styles = useThemedStyles(createStyles);
   // The room the page really has (less the Ask AI panel while it is docked open).
   const windowWidth = useLayoutWidth();
@@ -56,12 +59,17 @@ export const Screen = forwardRef<
   const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
     tabBarScroll.onScroll(event);
     back.onScroll(event);
+    onScrolled?.(event.nativeEvent.contentOffset.y, event.nativeEvent.contentSize.height);
   };
   return (
     <FloatingBackProvider value={back.register}>
     <ScrollView
       {...tabBarScroll}
       onScroll={onScroll}
+      onContentSizeChange={(contentWidth, contentHeight) => {
+        tabBarScroll.onContentSizeChange?.(contentWidth, contentHeight);
+        onContentHeight?.(contentHeight);
+      }}
       ref={ref}
       style={[styles.scroll, background ? { backgroundColor: background } : null]}
       contentContainerStyle={[

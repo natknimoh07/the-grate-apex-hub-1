@@ -63,6 +63,7 @@ import { useGreeting } from '@/hooks/use-greeting';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { isHighYieldPromoActive } from '@/data/high-yield-promo';
 import { param, routes } from '@/lib/routes';
+import { openNextAction } from '@/lib/continue-lesson';
 import { isPreviewHost, wrappedSeason } from '@/data/wrapped-rules';
 import { LIVE_SITE } from '@/lib/live-site';
 
@@ -447,7 +448,7 @@ export default function LearnScreen() {
     else if (step === 'review') router.push(routes.review({ focus: dueTotal > 0 ? 'due' : 'mixed' }));
     else if (step === 'weakest') void openWeakest();
     else if (step === 'label') router.push(routes.labelDiagram());
-    else if (step === 'lesson') router.push(lessonAction ? lessonAction.href : routes.learn());
+    else if (step === 'lesson') { if (lessonAction) openNextAction(lessonAction); else router.push(routes.learn()); }
     else if (step === 'quiz') router.push(routes.customQuizBuilder());
     else if (step === 'sprint') router.push(routes.exam({ kind: 'sprint' }));
     else router.push('/social' as never);
@@ -560,7 +561,7 @@ export default function LearnScreen() {
           lessonsDoneToday={lessonsDoneToday}
           reviewsDue={dueTotal}
           now={now}
-          onContinue={() => router.push(lessonAction ? lessonAction.href : routes.learn())}
+          onContinue={() => { if (lessonAction) openNextAction(lessonAction); else router.push(routes.learn()); }}
           onWeakest={weakest > 0 ? () => void openWeakest() : undefined}
         />
       ) : null}

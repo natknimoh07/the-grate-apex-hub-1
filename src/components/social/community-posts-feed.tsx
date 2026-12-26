@@ -377,7 +377,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
       {loading ? <Text style={styles.muted}>Loading posts…</Text> : null}
       {!loading && !posts.length && !error ? <Card style={styles.empty}><Icon name="social" size={22} color={colors.primaryText} /><Text style={styles.emptyTitle}>Your feed is ready for your circle</Text><Text style={styles.muted}>Posts from people across GrAte Apex Hub will appear here.</Text></Card> : null}
       {posts.filter((post) => !hiddenIds.includes(post.id) && isPostVisible(post)).map((post, index) => {
-        // The main Feed only (not one person's posts): people to follow after every 10 posts.
+        // The main Feed only (not one person's posts): people to follow after the first two posts, then every three or four.
         const slot = authorId ? null : suggestionSlot(index);
         return (
         <Fragment key={post.id}>

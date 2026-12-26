@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
-import { IllustrationFigure, SIDE_BY_SIDE, SLIDE_SIDE_WIDTH } from '@/components/learning/illustration';
-import { useLayoutWidth } from '@/components/side-panel-store';
+import { BesidePicture, SLIDE_SIDE_WIDTH, usePicturesBeside, wrapPieces, wrapRoot } from '@/components/learning/illustration';
+import { flowBlocks } from '@/data/picture-flow';
+import { webStyle } from '@/components/ui/web';
 import { FigureExplorer } from '@/components/learning/figure-view';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, type TextStyle, View, type ViewStyle } from 'react-native';
@@ -197,39 +198,16 @@ type IllusBlock = Extract<Block, { k: 'illus' }>;
 const toIllustration = (b: IllusBlock) => ({ src: b.src, width: b.w, height: b.h, caption: b.cap, credit: b.credit, sourceUrl: b.url, label: b.num, note: b.note, licenseUrl: b.lic, realSpecimen: b.real });
 
 /**
- * A section's blocks. A lecture-slide picture page (an `illus` block with `side`,
- * owner 2026-11-12: "one image gets one page and is shown on the right") puts the
- * picture beside all of the section's text on wide screens, and first on phones.
+ * A section's blocks, set like a textbook page (owner, 2026-12-26): on wide web screens a picture sits at the
+ * right, the words run beside it and then use the full width under it (data/picture-flow.ts). `inside`: the
+ * blocks of a box, step or card, too narrow for that. The views are the same at every width.
  */
-export function LegacyBlocks({ blocks }: { blocks: readonly Block[] }) {
-  const width = useLayoutWidth();
-  const beside = blocks.filter((b): b is IllusBlock => b.k === 'illus' && b.side === 1);
-  if (!beside.length) return <BlockList blocks={blocks} />;
-  const rest = blocks.filter((b) => !(b.k === 'illus' && b.side === 1));
-  const pictures = beside.map((b, i) => <IllustrationFigure key={`side-${i}`} item={toIllustration(b)} side={width >= SIDE_BY_SIDE} />);
-  if (width >= SIDE_BY_SIDE) {
-    return (
-      <View style={sideLayout.row}>
-        <View style={sideLayout.text}>
-          <BlockList blocks={rest} />
-        </View>
-        <View style={sideLayout.side}>{pictures}</View>
-      </View>
-    );
-  }
-  return (
-    <>
-      {pictures}
-      <BlockList blocks={rest} />
-    </>
-  );
+export function LegacyBlocks({ blocks, inside = false }: { blocks: readonly Block[]; inside?: boolean }) {
+  const wraps = usePicturesBeside() && !inside && blocks.some((b) => b.k === 'illus');
+  const flow = useMemo(() => flowBlocks(blocks), [blocks]);
+  if (inside) return <BlockList blocks={flow} wraps={false} />;
+  return <View style={wraps ? wrapRoot : null}><BlockList blocks={flow} wraps={wraps} /></View>;
 }
-
-const sideLayout = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'flex-start', gap: 20 },
-  text: { flex: 1, minWidth: 0 },
-  side: { width: SLIDE_SIDE_WIDTH, gap: 12 },
-});
 
 // "Guess first, then tap to reveal": the answer stays hidden until tapped (micrograph atlas pages).
 function RevealBlock({ title, blocks }: { title: string; blocks: readonly Block[] }) {
@@ -242,19 +220,19 @@ function RevealBlock({ title, blocks }: { title: string; blocks: readonly Block[
         <Rich x={title} style={[styles.boxTitle, styles.revealTitle, { color: colors.accentText }]} />
         <Text style={[styles.revealHint, { color: colors.accentText }]}>{open ? 'Hide' : 'Tap to reveal'}</Text>
       </Interactive>
-      {open ? <LegacyBlocks blocks={blocks} /> : null}
+      {open ? <LegacyBlocks blocks={blocks} inside /> : null}
     </View>
   );
 }
 
-function BlockList({ blocks }: { blocks: readonly Block[] }) {
+function BlockList({ blocks, wraps }: { blocks: readonly { block: Block; beside: boolean }[]; wraps: boolean }) {
   const styles = useThemedStyles(createStyles);
   // Originate: lesson text is set in Source Serif, like a textbook (docs/design-system.md).
   const serif = useExperience() === 'originate' ? styles.serif : null;
   const colors = useTheme();
   return (
     <>
-      {blocks.map((b, i) => {
+      {blocks.map(({ block: b, beside }, i) => {
         switch (b.k) {
           case 'p':
             return <Rich key={i} x={b.x} style={serif ? [b.lede ? styles.lede : styles.p, serif] : b.lede ? styles.lede : styles.p} />;
@@ -262,7 +240,7 @@ function BlockList({ blocks }: { blocks: readonly Block[] }) {
             return <Rich key={i} x={b.x} style={b.l === 3 ? styles.h3 : styles.h4} />;
           case 'ul':
             return (
-              <View key={i} style={styles.list}>
+              <View key={i} style={[styles.list, wraps && wrapPieces]}>
                 {b.items.map((item, j) => (
                   <View key={j} style={styles.li}>
                     <Text style={styles.bullet}>{b.ol ? `${j + 1}.` : item.startsWith('– ') ? '' : '•'}</Text>
@@ -285,7 +263,7 @@ function BlockList({ blocks }: { blocks: readonly Block[] }) {
             return (
               <View key={i} style={[styles.box, { borderLeftColor: color }]}>
                 {b.title ? <Rich x={b.title} style={[styles.boxTitle, { color }]} /> : null}
-                <LegacyBlocks blocks={b.blocks} />
+                <LegacyBlocks blocks={b.blocks} inside />
               </View>
             );
           }
@@ -299,7 +277,7 @@ function BlockList({ blocks }: { blocks: readonly Block[] }) {
                 </View>
                 <View style={styles.flex}>
                   <Rich x={b.title} style={styles.stepTitle} />
-                  {b.blocks ? <LegacyBlocks blocks={b.blocks} /> : null}
+                  {b.blocks ? <LegacyBlocks blocks={b.blocks} inside /> : null}
                   {b.tags?.length ? (
                     <View style={styles.tags}>
                       {b.tags.map((tag, j) => (
@@ -314,11 +292,11 @@ function BlockList({ blocks }: { blocks: readonly Block[] }) {
             );
           case 'cards':
             return (
-              <View key={i}>
+              <View key={i} style={wraps ? wrapPieces : null}>
                 {b.items.map((card, j) => (
                   <View key={j} style={styles.card}>
                     {card.title ? <Rich x={card.title} style={styles.cardTitle} /> : null}
-                    <LegacyBlocks blocks={card.blocks} />
+                    <LegacyBlocks blocks={card.blocks} inside />
                   </View>
                 ))}
               </View>
@@ -341,7 +319,7 @@ function BlockList({ blocks }: { blocks: readonly Block[] }) {
           case 'lfig':
             return <FigureExplorer key={i} figureId={b.id} />;
           case 'illus':
-            return <IllustrationFigure key={i} item={{ src: b.src, width: b.w, height: b.h, caption: b.cap, credit: b.credit, sourceUrl: b.url, label: b.num, note: b.note, licenseUrl: b.lic, realSpecimen: b.real }} />;
+            return <BesidePicture key={i} item={toIllustration(b)} beside={wraps && beside} width={SLIDE_SIDE_WIDTH} />;
           default:
             return null;
         }
@@ -353,11 +331,12 @@ function BlockList({ blocks }: { blocks: readonly Block[] }) {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, minWidth: 0 },
-    p: { ...Type.body, fontSize: 15.5, lineHeight: 25, color: colors.text, marginBottom: 12 },
+    // `block`: so a paragraph's lines run round a picture and then under it (components/learning/illustration.tsx).
+    p: { ...webStyle({ display: 'block' }), ...Type.body, fontSize: 15.5, lineHeight: 25, color: colors.text, marginBottom: 12 },
     serif: { fontFamily: Fonts.serif, fontSize: 17, lineHeight: 28 },
-    lede: { fontSize: 17, lineHeight: 27, color: colors.text, marginBottom: 14, fontWeight: '600' },
-    h3: { ...Type.title3, color: colors.text, marginTop: 8, marginBottom: 8 },
-    h4: { fontSize: 15.5, fontWeight: '700', color: colors.primaryText, marginTop: 6, marginBottom: 6 },
+    lede: { ...webStyle({ display: 'block' }), fontSize: 17, lineHeight: 27, color: colors.text, marginBottom: 14, fontWeight: '600' },
+    h3: { ...webStyle({ display: 'block' }), ...Type.title3, color: colors.text, marginTop: 8, marginBottom: 8 },
+    h4: { ...webStyle({ display: 'block' }), fontSize: 15.5, fontWeight: '700', color: colors.primaryText, marginTop: 6, marginBottom: 6 },
     muted: { fontSize: 12, color: colors.textTertiary },
     list: { marginBottom: 12 },
     li: { flexDirection: 'row', marginBottom: 6 },

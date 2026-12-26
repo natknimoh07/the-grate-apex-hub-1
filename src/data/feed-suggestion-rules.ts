@@ -1,12 +1,19 @@
 // "Suggested for you" cards between the posts in the Feed, and the stamp
 // results shown as percentages. Pure, so it can be tested (npm test).
 
-/** A row of follow suggestions comes after every this many posts. */
-export const POSTS_BETWEEN_SUGGESTIONS = 10;
+/** The first row of follow suggestions comes after this many posts (owner, 2026-12-26). */
+export const POSTS_BEFORE_SUGGESTIONS = 2;
+/** Then a row after every three or four posts: a mixed order that stays the same, so rows never move while scrolling. */
+const GAPS = [3, 4, 4, 3, 4, 3, 3, 4];
 
 /** Which row of suggestions follows the post at this place (0, 1, …), or null. */
 export function suggestionSlot(postIndex: number): number | null {
-  return (postIndex + 1) % POSTS_BETWEEN_SUGGESTIONS === 0 ? (postIndex + 1) / POSTS_BETWEEN_SUGGESTIONS - 1 : null;
+  let after = POSTS_BEFORE_SUGGESTIONS;
+  for (let slot = 0; after <= postIndex + 1; slot += 1) {
+    if (after === postIndex + 1) return slot;
+    after += GAPS[slot % GAPS.length];
+  }
+  return null;
 }
 
 /** Each later row starts three people further on, so rows don't all look the same. */

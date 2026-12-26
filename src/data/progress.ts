@@ -29,6 +29,7 @@ import {
 } from '@/data/learning/xp-ledger';
 import { ensureEventsLoaded, resetLearningEvents } from '@/data/learning/events';
 import { ensureLessonSessionsLoaded, resetLessonSessions } from '@/data/learning/lesson-sessions';
+import { resetLessonPlaces } from '@/data/lesson-place';
 import { ensurePowerupsLoaded, resetPowerups } from '@/data/learning/powerups';
 import { ensureLegacyScheduleLoaded, resetLegacyReviewSchedule } from '@/data/review';
 import { ensureQuestionHistoryLoaded, getQuestionHistory, resetQuestionHistory } from '@/data/question-history';
@@ -1002,6 +1003,7 @@ export async function resetAllLearningProgress() {
   await Promise.all([
     resetLearningEvents(),
     resetLessonSessions(),
+    resetLessonPlaces(),
     resetPowerups(),
     resetLegacyReviewSchedule(),
     resetQuestionHistory(),

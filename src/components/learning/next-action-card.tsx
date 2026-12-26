@@ -1,4 +1,3 @@
-import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 import Svg, { Circle, Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
@@ -11,6 +10,7 @@ import { webStyle } from '@/components/ui/web';
 import { ProgressBar } from '@/components/ui/progress-bar';
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { elevation, Radius, TABLET_BREAKPOINT, Type, type ThemeColors } from '@/constants/theme';
+import { openNextAction } from '@/lib/continue-lesson';
 import type { NextAction } from '@/data/learning/next-action';
 import { useExperience } from '@/hooks/use-experience';
 import { useResolvedColorScheme, useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -55,7 +55,7 @@ function NextActionPlain({ action }: { action: NextAction }) {
       <Text style={styles.plainKind}>{KIND_LABEL[action.kind]}</Text>
       <Text style={styles.plainTitle}>{action.title}</Text>
       <Text style={styles.plainDetail}>{action.detail}</Text>
-      <Button label={action.cta} onPress={() => router.push(action.href)} style={styles.plainButton} />
+      <Button label={action.cta} onPress={() => openNextAction(action)} style={styles.plainButton} />
     </Card>
   );
 }
@@ -79,7 +79,7 @@ export function NextStepCard({ action, done, total }: { action: NextAction; done
             <Text style={styles.stepDetail} numberOfLines={2}>{action.detail}</Text>
           </View>
         </View>
-        <Button label={action.cta} trailing="arrowRight" size="lg" fullWidth={!wide} onPress={() => router.push(action.href)} />
+        <Button label={action.cta} trailing="arrowRight" size="lg" fullWidth={!wide} onPress={() => openNextAction(action)} />
       </View>
       {total > 0 ? (
         <View style={styles.stepProgress}>
@@ -123,7 +123,7 @@ function NextActionGlow({ action }: { action: NextAction }) {
       </View>
       <Text style={styles.heroTitle}>{action.title}</Text>
       <Text style={styles.heroDetail}>{action.detail}</Text>
-      <Button label={action.cta} trailing="→" variant="gold" size="lg" onPress={() => router.push(action.href)} style={styles.heroButton} />
+      <Button label={action.cta} trailing="→" variant="gold" size="lg" onPress={() => openNextAction(action)} style={styles.heroButton} />
     </View>
   );
 }
@@ -137,7 +137,7 @@ export function NextActionList({ actions }: { actions: NextAction[] }) {
   if (originate) {
     return (
       <List>
-        {actions.map((action) => <ListRow key={action.id} title={action.title} detail={action.detail} onPress={() => router.push(action.href)} />)}
+        {actions.map((action) => <ListRow key={action.id} title={action.title} detail={action.detail} onPress={() => openNextAction(action)} />)}
       </List>
     );
   }
@@ -146,7 +146,7 @@ export function NextActionList({ actions }: { actions: NextAction[] }) {
       {actions.map((action, index) => (
         <Interactive
           key={action.id}
-          onPress={() => router.push(action.href)}
+          onPress={() => openNextAction(action)}
           accessibilityLabel={`${action.title}. ${action.detail}`}
           style={({ hovered }) => [styles.row, index > 0 && styles.rowDivider, hovered && styles.rowHover]}
         >

@@ -24,6 +24,7 @@ import { usePastQuestions } from '@/data/past-questions';
 import { useProgress } from '@/data/progress';
 import { signCourseLessons } from '@/data/sign-language';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { continueLesson } from '@/lib/continue-lesson';
 import { routes } from '@/lib/routes';
 
 /**
@@ -104,7 +105,7 @@ export function LegacyCourseList({ courses, selection, headerRight }: { courses:
               </Interactive>
               {next ? (
                 <Interactive
-                  onPress={() => router.push(signs ? routes.signLesson(next.id) : course.subject ? routes.lesson(next.id) : routes.legacyLesson(next.id))}
+                  onPress={() => { if (!signs && course.subject) void continueLesson(next.id); else router.push(signs ? routes.signLesson(next.id) : routes.legacyLesson(next.id)); }}
                   accessibilityRole="link"
                   accessibilityLabel={`Up next in ${course.name}: ${next.title}`}
                   style={({ hovered }) => [styles.next, hovered && styles.hovered]}

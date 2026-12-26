@@ -6,6 +6,7 @@ import { Pill } from '@/components/ui/pill';
 import { PressableCard } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
+import { useAppGlow } from '@/hooks/use-app-glow';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 type Props = {
@@ -19,6 +20,7 @@ type Props = {
 export function ApexHighYieldBeacon({ title, description, actionLabel, highlighted = true }: Props) {
   const colors = useTheme();
   const styles = useThemedStyles(createStyles);
+  const { glowing, seenRef } = useAppGlow('high-yield-beacon', highlighted);
 
   return (
     <PressableCard
@@ -28,13 +30,14 @@ export function ApexHighYieldBeacon({ title, description, actionLabel, highlight
       tone={highlighted ? 'primary' : 'outline'}
       style={[
         styles.card,
-        highlighted && {
-          borderColor: colors.primary,
+        highlighted && { borderColor: colors.primary },
+        // The halo is for the first minute after it is seen.
+        highlighted && glowing && {
           boxShadow: `0px 0px 0px 2px ${colors.primarySubtle}, 0px 0px 24px 3px ${colors.primaryBorder}, 0px 8px 24px ${colors.shadowStrong}`,
         },
       ]}
     >
-      <View style={styles.topRow}>
+      <View ref={seenRef} style={styles.topRow}>
         <View style={styles.icon}><Icon name="book" size={20} color={colors.primaryText} /></View>
         <View style={styles.copy}>
           <View style={styles.kickerRow}>

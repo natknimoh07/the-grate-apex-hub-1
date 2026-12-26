@@ -63,6 +63,9 @@ import {
 import { markQuest } from '@/data/daily-quest';
 import { completeLesson, useProgress } from '@/data/progress';
 import { finishLesson } from '@/data/learning/actions';
+import { clearLessonPlace, lessonPlace, loadLessonPlaces } from '@/data/lesson-place';
+import { openingSection } from '@/data/lesson-place-rules';
+import { useLessonPlace } from '@/hooks/use-lesson-place';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
 import { friendlyError } from '@/lib/errors';
@@ -79,7 +82,10 @@ export default function LegacyLessonRoute() {
   return <LegacyLessonScreen key={param(params.lesson) ?? ''} />;
 }
 
-const tabFrom = (name: string | undefined): ToolTab => (name === 'cards' || name === 'practice' || name === 'glossary' || name === 'learn' || name === 'lamla' || name === 'problems' || name === 'pathway' || name === 'kinetics' || name === 'identify' ? name : 'read');
+const tabFrom = (name: string | undefined): ToolTab => (name === 'cards' || name === 'practice' || name === 'glossary' || name === 'learn' || name === 'lamla' || name === 'problems' || name === 'pathway' || name === 'kinetics' || name === 'identify' || name === 'mnemonics' || name === 'facts' || name === 'steps' ? name : 'read');
+
+/** Tabs that are not a part of the lesson to come back to. */
+const PLACELESS: readonly ToolTab[] = ['ask', 'tutor', 'practice'];
 
 function LegacyLessonScreen() {
   const drafts = useQuizDrafts();
@@ -106,7 +112,8 @@ function LegacyLessonScreen() {
   const [lastAsked, setLastAsked] = useState(asked);
   if (asked !== lastAsked) {
     setLastAsked(asked);
-    setTab(tabFrom(param(params.tab)));
+    // A link that names no tab (Continue) opens the part of the last visit.
+    setTab(tabFrom(param(params.tab) ?? lessonPlace('reader', `${lessonId}`)?.tab));
   }
   const sessions = useLessonSessions();
   const learnDone = useLearnDone(lessonId, lessonId ? sessions[lessonId] : undefined);
@@ -123,16 +130,18 @@ function LegacyLessonScreen() {
   useEffect(() => {
     if (!lessonId) return;
     let live = true;
-    Promise.all([loadLegacyLessonMeta(lessonId), loadLegacyLessonBody(lessonId), loadLegacySectionProgress()])
+    Promise.all([loadLegacyLessonMeta(lessonId), loadLegacyLessonBody(lessonId), loadLegacySectionProgress(), loadLessonPlaces()])
       .then(([found, lessonBody, read]) => {
         if (!live) return;
         setMeta(found);
         setBody(lessonBody);
         const already = read[lessonId] ?? 0;
+        const place = lessonPlace('reader', lessonId);
         setReadCount(already);
         const requested = Number(param(params.section));
         const total = lessonBody.sections.length;
-        setIndex(Number.isInteger(requested) && requested >= 1 && requested <= total ? requested - 1 : Math.min(already, Math.max(0, total - 1)));
+        setIndex(Number.isInteger(requested) && requested >= 1 && requested <= total ? requested - 1 : openingSection(place, already, total));
+        if (place && !param(params.section) && !param(params.tab)) setTab(tabFrom(place.tab));
       })
       .catch((problem) => { if (live) setError(friendlyError(problem, 'This lesson could not be loaded.')); });
     return () => { live = false; };
@@ -148,6 +157,15 @@ function LegacyLessonScreen() {
       .catch(() => undefined);
     return () => { live = false; };
   }, [meta]);
+
+  // Where the learner is, for their next visit (this device only).
+  const place = useLessonPlace({
+    page: 'reader',
+    lessonId,
+    spot: body && meta && !finished && !PLACELESS.includes(tab) ? { tab, section: index } : null,
+    read: readCount,
+    scroll,
+  });
 
   if (!lessonId) return <ErrorScreen title="No lesson chosen" message="Open a lesson from Study." primary={{ label: 'Back to Study', onPress: () => router.replace(routes.learn()) }} />;
   if (error) return <ErrorScreen title="Lesson unavailable" message={error} primary={{ label: 'Back to Study', onPress: () => router.replace(routes.learn()) }} />;
@@ -182,6 +200,7 @@ function LegacyLessonScreen() {
       const result = await finishLesson(meta!.id);
       if (result.awarded) setPendingXpReward({ amount: result.xp, message: `Lesson completed · ${meta!.title}` });
       setFinished({ xp: result.xp });
+      clearLessonPlace(meta!.id);
     } else {
       await finishHb1();
     }
@@ -197,6 +216,7 @@ function LegacyLessonScreen() {
     const session = getLessonSession(meta!.id);
     if (session) saveLessonSession({ ...session, phase: 'complete' });
     setFinished({ xp: awarded ? xp : 0 });
+    clearLessonPlace(meta!.id);
   }
 
   async function completeFromLearn() {
@@ -333,7 +353,7 @@ function LegacyLessonScreen() {
 
   return (
     <View style={styles.screen}>
-    <Screen ref={scroll} width="wide">
+    <Screen ref={scroll} width="wide" onScrolled={place.onScrolled} onContentHeight={place.onContentHeight}>
       <BackLinkWithTimer fallback={course ? routes.legacyCourse(course.id) : routes.learn()} />
       <View style={styles.head}>
         {meta.subject ? <Text style={styles.icon}>{meta.icon}</Text> : <LessonPicture lessonId={meta.id} icon={meta.icon} size={64} />}

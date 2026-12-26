@@ -132,7 +132,7 @@ export function QuestionOfTheDay({ onReady }: { onReady?: (open: boolean) => voi
   );
   const question_ = <QuestionCard question={question} value={answer} onChange={status === 'open' ? setAnswer : () => undefined} revealed={revealed} shuffleSeed={day} compact />;
 
-  // A gold glow keeps pulsing until today's question is answered (owner, 2026-12-20), so nobody scrolls past it.
+  // A gold glow pulses until today's question is answered (owner, 2026-12-20), for a minute from when it is first seen.
   const card = (
     <Card style={[styles.card, status === 'open' && !revealed && { borderColor: `${colors.accent}99` }]}>
       {wide ? null : details}
@@ -149,7 +149,7 @@ export function QuestionOfTheDay({ onReady }: { onReady?: (open: boolean) => voi
     </Card>
   );
   // The wrapper stays when the glow goes, so answering does not rebuild the question.
-  return <Glow soft active={status === 'open' && !revealed} color={colors.accent} radius={originate ? 12 : 22}>{card}</Glow>;
+  return <Glow name="question-of-the-day" soft active={status === 'open' && !revealed} color={colors.accent} radius={originate ? 12 : 22}>{card}</Glow>;
 
   function after() {
     return revealed ? (
