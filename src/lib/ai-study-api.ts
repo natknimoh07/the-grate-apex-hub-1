@@ -56,7 +56,7 @@ export type ExplainItem = {
 };
 
 /** "Explain with AI": why the right answer is right, from the lecture text when there is some. */
-export async function explainWithAi(lesson: { title: string; text: string } | null, item: ExplainItem, question: string | null, history: readonly ChatTurn[]): Promise<string> {
+export async function explainWithAi(lesson: { id?: string; title: string; text: string } | null, item: ExplainItem, question: string | null, history: readonly ChatTurn[]): Promise<string> {
   const data = await call<{ answer: string }>({ mode: 'explain', lesson: lesson ?? undefined, item, question: question ?? undefined, history: history.slice(-8) });
   return data.answer;
 }
@@ -83,4 +83,11 @@ export async function judgeTypedAnswer(lesson: { title: string; text: string } |
   } catch {
     return null;
   }
+}
+
+/** A learner says an AI answer is wrong. The server checks it against a textbook and a trusted online source; nothing changes unless both back the learner. */
+export type ChallengeOutcome = { status: 'verified' | 'rejected' | 'unclear'; message: string };
+
+export async function challengeAiAnswer(lesson: { id: string; title: string }, claim: string, answer: string, question?: string): Promise<ChallengeOutcome> {
+  return call<ChallengeOutcome>({ mode: 'challenge', lesson, claim, answer: answer.slice(0, 1500), question: question?.slice(0, 500) });
 }

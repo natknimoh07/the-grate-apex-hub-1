@@ -3,6 +3,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 
+import { AiChallenge } from '@/components/learning/ai-challenge';
 import { AiFab } from '@/components/learning/ai-fab';
 import { closeSidePanel, openSidePanel, updateSidePanel, useSidePanel, useSidePanelAvailable } from '@/components/side-panel';
 import { FlashcardsPanel } from '@/components/learning/lesson-tools';
@@ -171,6 +172,7 @@ export function AskAiPanel({ lesson, focus, autoAsk, embedded = false, docked = 
               <Card tone={turn.role === 'user' ? 'primary' : 'surface'} style={styles.bubble}>
                 <Text style={styles.who}>{turn.role === 'user' ? 'You' : 'Ask AI'}</Text>
                 {turn.role === 'model' ? <MarkdownMessage text={turn.text} /> : <Text selectable style={styles.message}>{turn.text}</Text>}
+                {turn.role === 'model' && i === turns.length - 1 && !busy ? <AiChallenge lesson={lesson} answer={turn.text} question={turns[i - 1]?.text} /> : null}
               </Card>
             </View>
           ))}

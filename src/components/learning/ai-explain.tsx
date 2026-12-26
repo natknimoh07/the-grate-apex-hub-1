@@ -11,6 +11,7 @@ import type { AiLessonText } from '@/data/ai-context';
 import { newAiChatId } from '@/data/ai-chat-history';
 import { saveTutorChat } from '@/data/tutor-chats';
 import { AiError, type ChatTurn, type ExplainItem, explainWithAi } from '@/lib/ai-study-api';
+import { AiChallenge } from '@/components/learning/ai-challenge';
 import { MarkdownMessage } from '@/components/chat/markdown-message';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
@@ -44,6 +45,7 @@ export function AiExplain({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const lesson = useRef<Promise<AiLessonText | null> | null>(null);
+  const lessonInfo = useRef<{ id: string; title: string } | null>(null);
   // Saved to the learner's AI chats (Apex AI → Recent AI chats), one thread per opening.
   const saved = useRef<{ id: string; createdAt: string } | null>(null);
   const busyRef = useRef(false);
@@ -62,7 +64,8 @@ export function AiExplain({
     try {
       if (!lesson.current) lesson.current = getLesson ? getLesson().catch(() => null) : Promise.resolve(null);
       const context = await lesson.current;
-      const answer = await explainWithAi(context ? { title: context.title, text: context.text } : null, item, question, history);
+      lessonInfo.current = context ? { id: context.id, title: context.title } : null;
+      const answer = await explainWithAi(context ? { id: context.id, title: context.title, text: context.text } : null, item, question, history);
       const finished: ChatTurn[] = [...history, { role: 'user', text: question }, { role: 'model', text: answer }];
       if (alive.current) setTurns(finished);
       saved.current ??= { id: newAiChatId('explain'), createdAt: new Date().toISOString() };
@@ -111,6 +114,7 @@ export function AiExplain({
 
   // The first question is asked for the learner, so it is not shown as a bubble.
   const shown = turns.slice(1);
+  const challengeLesson = lessonInfo.current;
   return (
     <Card tone="muted" style={styles.box}>
       <View style={styles.head}>
@@ -122,6 +126,7 @@ export function AiExplain({
         <View key={i} style={turn.role === 'user' ? styles.userTurn : styles.modelTurn}>
           {turn.role === 'user' ? <Text style={styles.who}>You asked</Text> : null}
           {turn.role === 'user' ? <Text selectable style={styles.userText}>{turn.text}</Text> : <MarkdownMessage text={turn.text} />}
+          {turn.role === 'model' && i === shown.length - 1 && !busy ? <AiChallenge lesson={challengeLesson} answer={turn.text} question={i > 0 ? shown[i - 1]?.text : undefined} /> : null}
         </View>
       ))}
       {busy ? <Text style={styles.thinking}>Thinking…</Text> : null}

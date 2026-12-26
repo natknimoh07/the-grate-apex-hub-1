@@ -1,6 +1,8 @@
 // POST /api/ai  (Authorization: Bearer <the learner's Firebase ID token>)
 //
 //   { mode: 'ask',        lesson: { title, text }, question, history?: [{ role, text }] }
+//   { mode: 'challenge', lesson: { id, title }, claim, answer?, question? }  A learner says an AI answer is wrong: checked
+//     against a textbook and a trusted online source (api/_ai-corrections.mjs). Replies { status, message }.
 //   { mode: 'tutor',      lesson: { title, text }, question, history?: [{ role, text }] }
 //     The lesson voice tutor (spoken aloud by the browser): a short, plain spoken reply that
 //     teaches the lesson in order, one idea then one question. Replies { answer }.
@@ -31,6 +33,8 @@
 //  - each learner gets a small number of requests per few minutes.
 // Keys live in Vercel's settings; at least one of CHAT_API_KEY / GEMINI_API_KEY is needed.
 import { createRemoteJWKSet, jwtVerify } from 'jose';
+
+import { correctionsBlock, correctionsFor, handleChallenge } from './_ai-corrections.mjs';
 
 import { busyMessage, geminiCall, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
 import { GRADE_RULES, gradeBlock, parseGrade } from './_grade.mjs';
@@ -284,7 +288,7 @@ export default async function handler(req, res) {
   const title = text(body?.lesson?.title, 200) || 'Lesson';
   const lessonText = text(body?.lesson?.text, MAX_LESSON_CHARS);
   // Explaining an answer works without lesson text (e.g. a past-paper question): the AI then says it is going beyond the slides.
-  if (!lessonText && mode !== 'explain' && mode !== 'judge') return res.status(400).json({ error: 'This lesson has no text to work from.', code: 'no-lesson' });
+  if (!lessonText && mode !== 'explain' && mode !== 'judge' && mode !== 'challenge') return res.status(400).json({ error: 'This lesson has no text to work from.', code: 'no-lesson' });
   const lessonBlock = lessonText ? `LESSON: ${title}\n"""\n${lessonText}\n"""` : 'LESSON: (no lecture text was available for this item)';
 
   // The conversation must start with, and alternate from, a user turn.
@@ -303,17 +307,27 @@ export default async function handler(req, res) {
   }
 
   try {
+    // Facts that learners challenged and a textbook plus a trusted online source confirmed (api/_ai-corrections.mjs).
+    const lessonId = typeof body?.lesson?.id === 'string' ? body.lesson.id : '';
+    const corrections = mode === 'ask' || mode === 'tutor' || mode === 'explain' ? correctionsBlock(await correctionsFor(lessonId)) : '';
+    const withCorrections = (rules) => (corrections ? `${rules}\n\n${corrections}` : rules);
+
+    if (mode === 'challenge') {
+      const outcome = await handleChallenge({ uid, lessonId, title, claim: body?.claim, answer: body?.answer, question: body?.question, generate });
+      return res.status(outcome.status === 'rate' ? 429 : outcome.status === 'invalid' ? 400 : outcome.status === 'unavailable' ? 503 : 200).json(outcome);
+    }
+
     if (mode === 'ask') {
       const question = text(body?.question, MAX_QUESTION_CHARS);
       if (!question) return res.status(400).json({ error: 'Type a question first.', code: 'no-question' });
-      const answer = await generate({ system: `${ASK_RULES}\n\n${lessonBlock}`, turns: chatTurns(question), maxTokens: 4096 });
+      const answer = await generate({ system: `${withCorrections(ASK_RULES)}\n\n${lessonBlock}`, turns: chatTurns(question), maxTokens: 4096 });
       return res.status(200).json({ answer });
     }
 
     if (mode === 'tutor') {
       const question = text(body?.question, MAX_QUESTION_CHARS);
       if (!question) return res.status(400).json({ error: 'Say something first.', code: 'no-question' });
-      const answer = await generate({ system: `${TUTOR_RULES}\n\n${lessonBlock}`, turns: chatTurns(question, MAX_TUTOR_HISTORY), maxTokens: 400 });
+      const answer = await generate({ system: `${withCorrections(TUTOR_RULES)}\n\n${lessonBlock}`, turns: chatTurns(question, MAX_TUTOR_HISTORY), maxTokens: 400 });
       return res.status(200).json({ answer });
     }
 
@@ -321,7 +335,7 @@ export default async function handler(req, res) {
       const item = itemBlock(body?.item);
       if (!item) return res.status(400).json({ error: 'There is no question to explain.', code: 'no-item' });
       const question = text(body?.question, MAX_QUESTION_CHARS) || (body?.item?.kind === 'card' ? 'Explain this flashcard to me.' : body?.item?.picked ? 'Why is my answer wrong, and why is the correct answer right?' : 'Explain why this answer is correct.');
-      const answer = await generate({ system: `${EXPLAIN_RULES}\n\n${lessonBlock}\n\n${item}`, turns: chatTurns(question), maxTokens: 2048 });
+      const answer = await generate({ system: `${withCorrections(EXPLAIN_RULES)}\n\n${lessonBlock}\n\n${item}`, turns: chatTurns(question), maxTokens: 2048 });
       return res.status(200).json({ answer });
     }
 
