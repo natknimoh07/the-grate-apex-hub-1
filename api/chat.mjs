@@ -20,6 +20,7 @@
 // environment variables and never reach the app.
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
+import { correctionsBlock, correctionsFor, GENERAL_ID } from './_ai-corrections.mjs';
 import { busyMessage, geminiCall, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
 
 const PROJECT = 'grate-apex';
@@ -150,7 +151,10 @@ export default async function handler(req, res) {
     .filter((turn) => turn.content);
   while (history.length && history[0].role !== 'user') history.shift();
   const voice = body?.voice === true;
-  const messages = [{ role: 'system', content: voice ? VOICE_RULES : RULES }, ...history, { role: 'user', content: message }];
+  // Facts that learners challenged and a textbook and a trusted online source confirmed (api/_ai-corrections.mjs).
+  const corrections = correctionsBlock(await correctionsFor(GENERAL_ID));
+  const rules = voice ? VOICE_RULES : RULES;
+  const messages = [{ role: 'system', content: corrections ? `${rules}\n\n${corrections}` : rules }, ...history, { role: 'user', content: message }];
   const maxTokens = voice ? 400 : 4096;
 
   let last = 'upstream';

@@ -4,6 +4,7 @@ import { router } from 'expo-router';
 
 import { Button } from '@/components/ui/button';
 import { MarkdownMessage } from '@/components/chat/markdown-message';
+import { AiChallenge } from '@/components/learning/ai-challenge';
 import { BackLink } from '@/components/learning/nav-bits';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
@@ -73,6 +74,12 @@ async function answerFor(context: AiChatContext, message: string, history: ChatT
     return explainWithAi(lesson ? { title: lesson.title, text: lesson.text } : null, context.item, message, history);
   }
   return askStudyChat(message, history);
+}
+
+/** What a challenge is filed under: the chat's own lesson, or the general chat's shared place (no lesson). */
+function challengeLesson(context: AiChatContext, question?: string): { id: string; title: string } {
+  if (context.lessonId) return { id: context.lessonId, title: context.lessonTitle ?? 'Study question' };
+  return { id: 'apex-chat', title: (question ?? 'Study question').slice(0, 120) };
 }
 
 export default function StudyChatScreen() {
@@ -238,6 +245,13 @@ export default function StudyChatScreen() {
               <Card tone={turn.role === 'user' ? 'primary' : 'surface'} style={styles.bubble}>
                 <Text style={styles.who}>{turn.role === 'user' ? 'You' : MODEL_NAME[context.kind]}</Text>
                 {turn.role === 'model' ? <MarkdownMessage text={turn.text} /> : <Text selectable style={styles.message}>{turn.text}</Text>}
+                {turn.role === 'model' && i === turns.length - 1 && !busy && context.kind !== 'voice' ? (
+                  <AiChallenge
+                    lesson={challengeLesson(context, turns[i - 1]?.text)}
+                    answer={turn.text}
+                    question={turns[i - 1]?.text}
+                  />
+                ) : null}
               </Card>
             </View>
           ))}

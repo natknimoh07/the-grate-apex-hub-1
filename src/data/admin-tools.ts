@@ -9,7 +9,7 @@ import { ALERTS_ON_GRATE_APEX_8, sendBellNote } from '@/data/alerts-home';
 import { auth, db } from '@/lib/firebase';
 import { API_BASE } from '@/lib/live-site';
 
-export type AdminAction = 'admin-moderate' | 'admin-health' | 'stats-hard';
+export type AdminAction = 'admin-moderate' | 'admin-health' | 'stats-hard' | 'ai-challenges' | 'ai-challenge-decide';
 
 /** A call to the admin part of /api/battle with the learner's main sign-in. */
 export async function serverAdmin<T = Record<string, unknown>>(action: AdminAction, body: Record<string, unknown> = {}): Promise<T> {
@@ -43,6 +43,19 @@ export type HardQuestions = {
   courses: { course: string; answered: number; kept: number; checked: number; hard: { id: string; right: number; total: number }[] }[];
 };
 export const loadHardQuestions = (courses: string[]) => serverAdmin<HardQuestions>('stats-hard', { courses });
+
+// ─── AI challenges (api/_ai-corrections.mjs) ───────────────────────────────
+export type AiLink = { title: string; url: string };
+export type AiChallengeReport = {
+  configured: boolean;
+  /** Challenges the server could not confirm with both a textbook and an online source. */
+  pending: { key: string; lessonId: string; claim: string; count: number; at: string }[];
+  /** Corrections the AI is using now. `by` is "admin" when an admin wrote it instead of the two-source check. */
+  corrections: { lessonId: string; key: string; correction: string; by: string; textbook: AiLink[]; online: AiLink[]; at: string }[];
+};
+export const loadAiChallenges = () => serverAdmin<AiChallengeReport>('ai-challenges');
+export const decideAiChallenge = (op: 'dismiss' | 'accept' | 'remove', key: string, lessonId: string, correction?: string) =>
+  serverAdmin<{ done: boolean }>('ai-challenge-decide', { op, key, lessonId, ...(correction ? { correction } : {}) });
 
 // ─── Reports from learners (supportTickets) ──────────────────────────────────
 export type Ticket = {

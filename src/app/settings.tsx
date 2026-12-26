@@ -653,6 +653,20 @@ export default function SettingsScreen() {
         ) : null}
         {isAdmin ? (
           <Interactive
+            onPress={() => router.push('/learn/ai-challenges' as Href)}
+            accessibilityLabel="AI challenges"
+            style={({ hovered }) => [styles.optionRow, styles.rowDivider, hovered && styles.rowHover]}
+          >
+            <Icon name="flag" size={18} color={colors.primaryText} />
+            <View style={styles.flex}>
+              <Text style={styles.optionLabel}>AI challenges</Text>
+              <Text style={styles.optionDescription}>Admins only: answers learners said were wrong that could not be confirmed, and the corrections the AI uses.</Text>
+            </View>
+            <Icon name="chevronRight" size={18} color={colors.textTertiary} />
+          </Interactive>
+        ) : null}
+        {isAdmin ? (
+          <Interactive
             onPress={() => router.push('/learn/admin-health' as Href)}
             accessibilityLabel="Project health"
             style={({ hovered }) => [styles.optionRow, styles.rowDivider, hovered && styles.rowHover]}

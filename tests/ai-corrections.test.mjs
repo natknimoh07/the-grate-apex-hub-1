@@ -140,3 +140,54 @@ test('corrections are capped and a database that fails does not stop answers', a
   const many = Array.from({ length: 40 }, (_, i) => ({ correction: `Fact ${i}` }));
   assert.equal(correctionsBlock(many).split('\n').filter((line) => /^\d+\. /.test(line)).length, 25);
 });
+
+// ── Admin page ──
+import { adminChallengeAction, adminChallengeReport } from '../api/_ai-corrections.mjs';
+
+function listingDb() {
+  const db = fakeDb();
+  const baseDoc = db.doc;
+  db.doc = (path) => ({ ...baseDoc(path), async update(changes) { const data = db.store.get(path); if (!data) throw new Error('missing'); db.store.set(path, { ...data, ...changes }); } });
+  db.collection = (name) => ({ list: async () => ({ docs: [...db.store.entries()].filter(([path]) => path.startsWith(`${name}/`)).map(([path, data]) => ({ id: path.split('/')[1], data: () => data })) }) });
+  return db;
+}
+
+test('the admin page lists unconfirmed challenges and the corrections in use', async () => {
+  const db = listingDb();
+  const key = challengeKey('l1', 'something is off in this answer');
+  db.store.set(`aiChallenges/${key}`, { lessonId: 'l1', claim: 'something is off in this answer', status: 'unclear', count: 2, at: '2026-12-26T10:00:00Z' });
+  db.store.set('aiChallenges/other', { lessonId: 'l1', claim: 'x', status: 'rejected', at: '2026-12-26T09:00:00Z' });
+  db.store.set('lessonCorrections/l1', { lessonId: 'l1', items: [{ key: 'k1', correction: 'A fact.', textbook: [], online: [] }] });
+  const report = await adminChallengeReport({ db });
+  assert.equal(report.pending.length, 1);
+  assert.equal(report.pending[0].key, key);
+  assert.equal(report.corrections.length, 1);
+  assert.equal((await adminChallengeReport({ db: null })).configured, false);
+});
+
+test('an admin can dismiss, accept in their own words, and remove again', async () => {
+  const db = listingDb();
+  const claim = 'something is off in this answer';
+  const key = challengeKey('l1', claim);
+  db.store.set(`aiChallenges/${key}`, { lessonId: 'l1', claim, status: 'unclear', count: 1, at: 'a' });
+
+  assert.equal((await adminChallengeAction({ op: 'accept', key, lessonId: 'l1', correction: 'short', db })).status, 400);
+  assert.equal((await adminChallengeAction({ op: 'accept', key: 'nope', lessonId: 'l1', correction: 'A full correct sentence.', db })).status, 400);
+
+  assert.equal((await adminChallengeAction({ op: 'accept', key, lessonId: 'l1', correction: 'PFK-1 is inhibited by ATP and citrate.', db })).status, 200);
+  assert.equal(db.store.get(`aiChallenges/${key}`).status, 'verified');
+  const items = db.store.get('lessonCorrections/l1').items;
+  assert.equal(items.length, 1);
+  assert.equal(items[0].by, 'admin');
+  assert.match(correctionsBlock(await correctionsFor('l1', { db })), /PFK-1/);
+
+  assert.equal((await adminChallengeAction({ op: 'remove', key, lessonId: 'l1', db })).status, 200);
+  assert.equal(db.store.get('lessonCorrections/l1').items.length, 0);
+  assert.equal(db.store.get(`aiChallenges/${key}`).status, 'dismissed');
+  assert.deepEqual(await correctionsFor('l1', { db }), []);
+
+  db.store.set(`aiChallenges/${key}`, { lessonId: 'l1', claim, status: 'unclear', count: 1, at: 'a' });
+  assert.equal((await adminChallengeAction({ op: 'dismiss', key, lessonId: 'l1', db })).status, 200);
+  assert.equal(db.store.get(`aiChallenges/${key}`).status, 'dismissed');
+  assert.equal((await adminChallengeAction({ op: 'bogus', key, lessonId: 'l1', db })).status, 400);
+});

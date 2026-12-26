@@ -32,6 +32,9 @@ const FETCH_TIMEOUT_MS = 8_000;
 const clean = (value, max) => String(value ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 const LESSON_ID = /^[A-Za-z0-9_.:-]{1,120}$/;
 
+/** Apex AI's general chat has no lesson, so its verified corrections are kept under this one name. */
+export const GENERAL_ID = 'apex-chat';
+
 export const lessonKey = (value) => {
   const id = String(value ?? '').trim();
   return LESSON_ID.test(id) ? id : null;
@@ -223,6 +226,7 @@ const REPLY = {
   rejected: 'Thank you for flagging it. The textbook and online sources we checked support the AI’s answer, so nothing was changed.',
   unclear: 'Thank you for flagging it. We could not confirm it with both a textbook and a trusted online source, so nothing was changed. Please check your lecture notes or textbook.',
 };
+REPLY.dismissed = REPLY.unclear;
 
 /**
  * Handles one challenge. `generate` is api/ai.mjs's model caller. Returns { status, message, correction? } where
@@ -244,7 +248,7 @@ export async function handleChallenge({ uid, lessonId, title, claim, answer, que
   } catch {
     // Not being able to read the log does not stop a check.
   }
-  if (before && ['verified', 'rejected', 'unclear'].includes(before.status)) {
+  if (before && ['verified', 'rejected', 'unclear', 'dismissed'].includes(before.status)) {
     void ref.update({ count: FieldValue.increment(1) }).catch(() => undefined);
     return { status: before.status, message: REPLY[before.status], ...(before.status === 'verified' ? { correction: before.correction } : {}) };
   }
@@ -275,4 +279,53 @@ export async function pendingChallenges(db = correctionsDb(), limit = 50) {
   if (!db) return [];
   const { docs } = await db.collection('aiChallenges').list(200);
   return docs.map((doc) => doc.data()).filter((row) => row?.status === 'unclear').sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, limit);
+}
+
+// ── Admin tools (api/_admin-tools.mjs checks first that the caller is an admin) ──
+
+/** What the admin page shows: unconfirmed challenges and the corrections now in use. Two small, capped lists. */
+export async function adminChallengeReport({ db = correctionsDb() } = {}) {
+  if (!db) return { configured: false, pending: [], corrections: [] };
+  const pending = (await pendingChallenges(db, 50)).map((row) => ({ key: challengeKey(row.lessonId, row.claim), lessonId: row.lessonId, claim: row.claim, count: row.count ?? 1, at: row.at }));
+  const { docs } = await db.collection('lessonCorrections').list(100);
+  const corrections = docs.flatMap((doc) => {
+    const data = doc.data();
+    return (Array.isArray(data?.items) ? data.items : []).map((item) => ({ lessonId: data.lessonId ?? doc.id, key: item.key, correction: item.correction, by: item.by ?? 'checked', textbook: item.textbook ?? [], online: item.online ?? [], at: item.at }));
+  });
+  return { configured: true, pending, corrections };
+}
+
+/**
+ * An admin's decision. 'dismiss' closes an unconfirmed challenge; 'accept' turns one into a correction in the
+ * admin's own words (no textbook or online passage is attached, and it is marked as by an admin); 'remove'
+ * takes a correction out again and closes its challenge, so a repeat of the claim is not verified a second time.
+ */
+export async function adminChallengeAction({ op, key, lessonId, correction, db = correctionsDb(), now = Date.now() }) {
+  if (!db) return { status: 503, body: { error: 'Challenges are not connected on the server.' } };
+  const id = lessonKey(lessonId);
+  const challenge = String(key ?? '');
+  if (!id || !/^[a-f0-9]{24}$/.test(challenge)) return { status: 400, body: { error: 'That challenge could not be found.' } };
+  const ref = db.doc(`aiChallenges/${challenge}`);
+  const at = new Date(now).toISOString();
+  if (op === 'dismiss') {
+    await ref.update({ status: 'dismissed', at }).catch(() => undefined);
+    return { status: 200, body: { done: true } };
+  }
+  if (op === 'accept') {
+    const text = clean(correction, 300);
+    if (text.length < 12) return { status: 400, body: { error: 'Write the correct fact in a full sentence first.' } };
+    await saveCorrection(db, id, { key: challenge, correction: text, textbook: [], online: [], by: 'admin', at });
+    await ref.update({ status: 'verified', correction: text, at }).catch(() => undefined);
+    return { status: 200, body: { done: true } };
+  }
+  if (op === 'remove') {
+    const lessonRef = db.doc(`lessonCorrections/${id}`);
+    const snap = await lessonRef.get();
+    const items = snap.exists && Array.isArray(snap.data()?.items) ? snap.data().items : [];
+    await lessonRef.set({ lessonId: id, items: items.filter((item) => item.key !== challenge), at }, snap.exists ? { updateTime: snap.updateTime } : { exists: false });
+    cache.delete(id);
+    await ref.update({ status: 'dismissed', at }).catch(() => undefined);
+    return { status: 200, body: { done: true } };
+  }
+  return { status: 400, body: { error: 'Unknown choice.' } };
 }
