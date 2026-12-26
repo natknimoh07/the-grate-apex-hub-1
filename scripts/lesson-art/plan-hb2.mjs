@@ -13,6 +13,7 @@ const TOPICS = {
   'nucleic-acids': ['biochemistry', { 1: 'nucleotide', 2: 'purine', 3: '♻️', 4: 'pyrimidine', 5: 'dna', 6: 'fork', 7: 'dnaBreak', 8: 'transcription', 9: 'ribosome', 10: 'operon', 11: 'toggle', 12: '🎗️', 13: 'plasmid', 14: 'gel' }],
   immunology: ['biochemistry', { 1: '📜', 2: '🛡️', 3: '🦠', 4: 'whiteCells', 5: 'cytokines', 6: 'antigen', 7: 'antibody', 8: 'antibodyTrio', 9: 'complementPore', 10: 'phage', 11: '🤧' }],
   'vitamin-a-and-vision': ['biochemistry', { 1: '🥕', 2: 'rhodopsin', 3: 'rodCone' }],
+  'biochemistry-practicals': ['biochemistry', { 1: '🧪', 2: '🩸', 3: 'membraneHit', 4: '🍋' }],
 
   'cardiovascular-physiology': ['physiology', { 1: 'heart', 2: '🩺', 3: 'starling', 4: 'vesselFlow', 5: 'capillaryBed', 6: '🎛️', 7: '📉', 8: '🗺️', 9: 'ecg' }],
   'respiratory-physiology': ['physiology', { 1: 'lungs', 2: 'spirogram', 3: 'loop', 4: 'alveolus', 5: 'o2Curve', 6: 'bohr', 7: 'gasExchange', 8: '🧠', 9: '🏔️' }],
@@ -22,6 +23,7 @@ const TOPICS = {
   'renal-physiology': ['physiology', { 1: 'kidney', 2: 'glomerulus', 3: 'tubule', 4: 'henle', 5: 'dipstick', 6: 'bladder', 7: 'phScale' }],
   'reproductive-physiology': ['physiology', { 1: 'testis', 2: 'sperm', 3: 'feedback', 4: '♂️', 5: 'follicle', 6: 'hormoneWaves', 7: '🗓️', 8: '🌱', 9: 'blastocyst', 10: '🤱' }],
   'special-senses': ['physiology', { 1: 'eye', 2: '👓', 3: 'rodCone', 4: '👁️', 5: 'colourMix', 6: '👂', 7: 'cochlea', 8: 'canals', 9: '👅', 10: '👃' }],
+  'physiology-practicals': ['physiology', { 1: '🩸', 2: 'neuron', 3: '💉' }],
   'metabolism-and-temperature': ['physiology', { 1: '🔥', 2: '🍎', 3: '🌡️', 4: '🤒' }],
 
   organology: ['anatomy', { 1: 'liver', 2: 'gutWall', 3: '🔢', 4: '🔬', 5: '🔍' }],

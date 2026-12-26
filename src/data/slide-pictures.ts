@@ -9,6 +9,7 @@
 // public/figures/organology/s<slide>.jpg, for study within the course, like the
 // lecture diagrams in data/figures/. They have no outside link, so the credit
 // shows as plain text.
+import { PRACTICAL_PICTURES } from '@/data/practical-pictures';
 import { EMBRYOLOGY_PICTURES } from '@/data/embryology-pictures';
 import { GI_SLIDE_PICTURES } from '@/data/gi-slide-pictures';
 import { HB2_DECK_PICTURES } from '@/data/hb2-deck-pictures';
@@ -71,7 +72,7 @@ const SIZES: Record<number, [number, number]> = {
   74: [1024, 768],
 };
 
-const BASE_SLIDE_PICTURES: Record<string, Record<string, Illustration[]>> = { ...GI_SLIDE_PICTURES, ...LECTURE_PICTURES, ...HB2_MICRO_PICTURES, ...EMBRYOLOGY_PICTURES, ...Object.fromEntries(
+const BASE_SLIDE_PICTURES: Record<string, Record<string, Illustration[]>> = { ...PRACTICAL_PICTURES, ...GI_SLIDE_PICTURES, ...LECTURE_PICTURES, ...HB2_MICRO_PICTURES, ...EMBRYOLOGY_PICTURES, ...Object.fromEntries(
   ([1, 2, 3, 4, 5] as const).map((n) => [
     lessonIdOf(n),
     Object.fromEntries(

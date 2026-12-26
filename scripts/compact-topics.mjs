@@ -14,6 +14,8 @@ const TOPICS = [
   { id: 'general-anatomy', first: 1, module: '@/data/topics/general-anatomy/content', stem: 'general-anatomy' },
   { id: 'immunology', first: 11, module: '@/data/topics/immunology/content-more', stem: 'immunology-more' },
   { id: 'vitamin-a-and-vision', first: 1, module: '@/data/topics/vitamin-a-and-vision/content', stem: 'vitamin-a-and-vision' },
+  { id: 'biochemistry-practicals', first: 1, module: '@/data/topics/biochemistry-practicals/content', stem: 'biochemistry-practicals' },
+  { id: 'physiology-practicals', first: 1, module: '@/data/topics/physiology-practicals/content', stem: 'physiology-practicals' },
   { id: 'endocrinology', first: 8, module: '@/data/topics/endocrinology/content-more', stem: 'endocrinology-more' },
   { id: 'central-nervous-system', first: 10, module: '@/data/topics/central-nervous-system/content-more', stem: 'central-nervous-system-more' },
   { id: 'inborn-errors-of-metabolism', first: 7, module: '@/data/topics/inborn-errors-of-metabolism/content-more', stem: 'inborn-errors-of-metabolism-more' },

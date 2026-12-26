@@ -77,6 +77,10 @@ export const COIN_LESSONS = [
  "biochemistry-prac-lab-skills",
  "biochemistry-prac-units",
  "biochemistry-prac-urinalysis",
+ "biochemistry-practicals-1",
+ "biochemistry-practicals-2",
+ "biochemistry-practicals-3",
+ "biochemistry-practicals-4",
  "biolchem-01",
  "biolchem-02",
  "biolchem-03",
@@ -389,6 +393,9 @@ export const COIN_LESSONS = [
  "physiology-07",
  "physiology-08",
  "physiology-ans",
+ "physiology-practicals-1",
+ "physiology-practicals-2",
+ "physiology-practicals-3",
  "renal-physiology-1",
  "renal-physiology-2",
  "renal-physiology-3",
@@ -573,6 +580,12 @@ export const COIN_TOPICS = {
   "vitamin-a-and-vision-2",
   "vitamin-a-and-vision-3"
  ],
+ "biochemistry-practicals": [
+  "biochemistry-practicals-1",
+  "biochemistry-practicals-2",
+  "biochemistry-practicals-3",
+  "biochemistry-practicals-4"
+ ],
  "cardiovascular-physiology": [
   "cardiovascular-physiology-1",
   "cardiovascular-physiology-2",
@@ -660,6 +673,11 @@ export const COIN_TOPICS = {
   "special-senses-8",
   "special-senses-9",
   "special-senses-10"
+ ],
+ "physiology-practicals": [
+  "physiology-practicals-1",
+  "physiology-practicals-2",
+  "physiology-practicals-3"
  ],
  "metabolism-and-temperature": [
   "metabolism-and-temperature-1",

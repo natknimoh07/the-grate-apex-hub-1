@@ -40,6 +40,8 @@ import { textbookPages as cardiovascularSystemMicro } from '@/data/textbook-refs
 import { textbookPages as respiratorySystemMicro } from '@/data/textbook-refs/respiratory-system-micro';
 import { textbookPages as inbornMore } from '@/data/textbook-refs/inborn-errors-of-metabolism-more';
 import { textbookPages as vitaminAAndVision } from '@/data/textbook-refs/vitamin-a-and-vision';
+import { textbookPages as biochemistryPracticals } from '@/data/textbook-refs/biochemistry-practicals';
+import { textbookPages as physiologyPractical } from '@/data/textbook-refs/physiology-practicals';
 import { textbookPages as generalAnatomy } from '@/data/textbook-refs/general-anatomy';
 import { textbookPages as generalHistology } from '@/data/textbook-refs/general-histology';
 import { textbookPages as embryologyLectures } from '@/data/textbook-refs/embryology';
@@ -72,6 +74,8 @@ const byTopic: Record<string, TextbookPages> = {
   "respiratory-system-gross": respiratorySystemGross,
   "histology": generalHistology,
   "vitamin-a-and-vision": vitaminAAndVision,
+  "biochemistry-practicals": biochemistryPracticals,
+  "physiology-practicals": physiologyPractical,
   "inborn-errors-of-metabolism": inbornMore,
   "general-anatomy": generalAnatomy,
   "special-senses": specialSenses,

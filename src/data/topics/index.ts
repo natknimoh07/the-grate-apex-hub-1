@@ -40,10 +40,12 @@ import { respiratoryMicro } from '@/data/topics/respiratory-system-micro';
 import { embryology } from '@/data/topics/embryology';
 import { generalHistology } from '@/data/topics/general-histology';
 import { generalAnatomy } from '@/data/topics/general-anatomy';
+import { biochemistryPracticals } from '@/data/topics/biochemistry-practicals';
+import { physiologyPractical } from '@/data/topics/physiology-practicals';
 import { vitaminAAndVision } from '@/data/topics/vitamin-a-and-vision';
 import { gastrointestinalMicro } from '@/data/topics/gastrointestinal-system-micro';
 
 // Anatomy topics are in HB2 Gross Anatomy course order (Organology first: owner, 2026-11-12).
-export const builtTopics: BuiltTopic[] = [fattyAcidBiosynthesis, cholesterolAndBileBiosynthesis, hemeMetabolism, oxygenCarriers, bloodCoagulation, hormones, inbornErrors, collagenAndElastin, freeRadicals, aminoAcidMetabolism, nucleicAcids, immunology, vitaminAAndVision, cardiovascularPhysiology, respiratoryPhysiology, centralNervousSystem, endocrinology, gastrointestinalPhysiology, renalPhysiology, reproductivePhysiology, specialSenses, metabolismAndTemperature, organology, generalAnatomy, cardiovascularGross, respiratoryGross, gastrointestinalGross, urinaryGross, upperLimb, headAndNeck, neuroanatomy, generalHistology, cardiovascularMicro, respiratoryMicro, gastrointestinalMicro, embryology];
+export const builtTopics: BuiltTopic[] = [fattyAcidBiosynthesis, cholesterolAndBileBiosynthesis, hemeMetabolism, oxygenCarriers, bloodCoagulation, hormones, inbornErrors, collagenAndElastin, freeRadicals, aminoAcidMetabolism, nucleicAcids, immunology, vitaminAAndVision, biochemistryPracticals, cardiovascularPhysiology, respiratoryPhysiology, centralNervousSystem, endocrinology, gastrointestinalPhysiology, renalPhysiology, reproductivePhysiology, specialSenses, physiologyPractical, metabolismAndTemperature, organology, generalAnatomy, cardiovascularGross, respiratoryGross, gastrointestinalGross, urinaryGross, upperLimb, headAndNeck, neuroanatomy, generalHistology, cardiovascularMicro, respiratoryMicro, gastrointestinalMicro, embryology];
 
 applyPastFacts(builtTopics);

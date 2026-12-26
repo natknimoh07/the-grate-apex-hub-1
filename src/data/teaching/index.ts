@@ -39,6 +39,8 @@ import { teaching as reproductivePhysiology } from '@/data/teaching/reproductive
 import { teaching as respiratoryPhysiology } from '@/data/teaching/respiratory-physiology';
 import { teaching as respiratorySystemMicro } from '@/data/teaching/respiratory-system-micro';
 import { teaching as vitaminAAndVision } from '@/data/teaching/vitamin-a-and-vision';
+import { teaching as biochemistryPracticals } from '@/data/teaching/biochemistry-practicals';
+import { teaching as physiologyPractical } from '@/data/teaching/physiology-practicals';
 import { teaching as generalAnatomy } from '@/data/teaching/general-anatomy';
 import { teaching as generalHistology } from '@/data/teaching/general-histology';
 import { teaching as embryologyLectures } from '@/data/teaching/embryology';
@@ -84,6 +86,8 @@ const byTopic: Record<string, Teaching> = {
   'gastrointestinal-system-micro': gastrointestinalSystemMicro,
   histology: generalHistology,
   'vitamin-a-and-vision': vitaminAAndVision,
+  'biochemistry-practicals': biochemistryPracticals,
+  'physiology-practicals': physiologyPractical,
   'general-anatomy': generalAnatomy,
   'special-senses': specialSenses,
   'metabolism-and-temperature': metabolismAndTemperature,

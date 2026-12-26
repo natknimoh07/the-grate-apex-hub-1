@@ -123,7 +123,7 @@
   {
    "id": "hb2-physiology",
    "name": "Physiology",
-   "total": 6387,
+   "total": 6429,
    "topics": [
     {
      "id": "cardiovascular-physiology",
@@ -190,6 +190,14 @@
      "unrated": 52
     },
     {
+     "id": "physiology-practicals",
+     "title": "Physiology Practicals",
+     "easy": 42,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 0
+    },
+    {
      "id": "metabolism-and-temperature",
      "title": "Metabolism and Body Temperature",
      "easy": 51,
@@ -218,7 +226,7 @@
   {
    "id": "hb2-biochemistry",
    "name": "Biochemistry",
-   "total": 8357,
+   "total": 8434,
    "topics": [
     {
      "id": "fatty-acid-biosynthesis",
@@ -323,6 +331,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 82
+    },
+    {
+     "id": "biochemistry-practicals",
+     "title": "Biochemistry Practicals",
+     "easy": 77,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 0
     },
     {
      "id": "fructose-and-galactose",

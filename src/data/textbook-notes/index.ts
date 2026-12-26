@@ -41,6 +41,8 @@ import { notes as cardiovascularSystemMicro } from '@/data/textbook-notes/cardio
 import { notes as respiratorySystemMicro } from '@/data/textbook-notes/respiratory-system-micro';
 import { notes as inbornMore } from '@/data/textbook-notes/inborn-errors-of-metabolism-more';
 import { notes as vitaminAAndVision } from '@/data/textbook-notes/vitamin-a-and-vision';
+import { notes as biochemistryPracticals } from '@/data/textbook-notes/biochemistry-practicals';
+import { notes as physiologyPractical } from '@/data/textbook-notes/physiology-practicals';
 import { notes as generalAnatomy } from '@/data/textbook-notes/general-anatomy';
 import { notes as generalHistology } from '@/data/textbook-notes/general-histology';
 import { notes as embryologyLectures } from '@/data/textbook-notes/embryology';
@@ -73,6 +75,8 @@ const byTopic: Record<string, TextbookNotes> = {
   'respiratory-system-gross': respiratorySystemGross,
   histology: generalHistology,
   'vitamin-a-and-vision': vitaminAAndVision,
+  'biochemistry-practicals': biochemistryPracticals,
+  'physiology-practicals': physiologyPractical,
   'inborn-errors-of-metabolism': inbornMore,
   'general-anatomy': generalAnatomy,
   'special-senses': specialSenses,

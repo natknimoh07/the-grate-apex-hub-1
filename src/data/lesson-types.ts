@@ -477,7 +477,7 @@ export type Lesson = {
 // A part of a subject that groups its topics (owner request: anatomy is
 // taught as gross anatomy, microanatomy and embryology). Shown on the
 // topic path, topic cards, the topic page and the HB2 course path.
-export type TopicSection = 'Gross Anatomy' | 'Microanatomy' | 'Embryology';
+export type TopicSection = 'Gross Anatomy' | 'Microanatomy' | 'Embryology' | 'Practicals';
 
 export type Topic = {
   id: string; // same as the topic id in content-catalog.ts
