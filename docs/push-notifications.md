@@ -7,6 +7,7 @@ honour each learner's switches in Settings → Notifications.
 | --- | --- | --- | --- |
 | New message, group message | `api/push.mjs` (the sender's app asks for it) | right after sending | Messages |
 | Follow, like, comment | `api/push.mjs` | right after the action | Friend requests / Social engagement |
+| **New post** ("@x shared a new post") | `api/push.mjs`, `kind: 'post'` (`api/_post-alerts.mjs`) | right after posting: every active learner, or only friends for a friends-only post; at most one per author every 10 minutes, none in quiet hours. Needs `grate-apex-8` and one reminder run first (it leaves the list of devices) | New posts |
 | **Battle challenge** ("@x challenged you") | `api/push.mjs`, `kind: 'battle'` | when the challenge is sent | Battles |
 | **Battle result** (won / lost / drawn / declined / "played your battle") | `api/push.mjs`, `kind: 'battle-result'` | when the other player finishes or declines | Battles |
 | **Daily 10** ("Have you done your Daily 10?") | `api/reminders.mjs?job=slots` (Vercel at each slot, GitHub Actions as catch-up) | 08:30 the learner's time, if not done today | Learning reminders |

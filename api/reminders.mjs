@@ -45,6 +45,7 @@ import webpush from 'web-push';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
 import { alertsHomeAccount } from './_alerts-home.mjs';
+import { audienceDocs } from './_post-alerts.mjs';
 import { learningPlaces, newestRecord } from './_learning-home.mjs';
 import { slotClock, inQuietHours, inReminderHours, isSundayLocal, leagueNudge, leagueWeek, localDay, localWeekStart, mergeDevices, dueSlot, openSlotKeys, pushAddress, REVIEW_MIN_DUE, recentSlotKeys, reviewDueCount, SLOT_AWAY_DAYS, slotAllowedByLimit, slotKey, slotMessage, streakAtRisk, weeklySummary } from './_push-logic.mjs';
 
@@ -416,6 +417,22 @@ async function saveCopies(home, users) {
   }
 }
 
+/**
+ * Leaves the list of learners a new post is announced to (api/_post-alerts.mjs), made from what this run has
+ * just read, so announcing a post reads no learner. A failure never stops the reminders.
+ */
+async function savePostAudience(home, users, now) {
+  try {
+    for (const { path, data } of audienceDocs(users, now)) {
+      const fields = Object.fromEntries(Object.entries(data).map(([key, value]) => [key, fieldValue(value)]));
+      const response = await api(home.token, `/${path}`, { method: 'PATCH', body: JSON.stringify({ fields }) }, home.db);
+      if (!response.ok) throw new Error(`refused (${response.status})`);
+    }
+  } catch (problem) {
+    console.warn(`Post audience not saved: ${problem?.message ?? problem}`);
+  }
+}
+
 async function readCopies(home, ids) {
   const copies = await getMany(home.token, 'reminderCopies', ids, ['data'], home.db);
   return new Map([...copies].map(([id, { data }]) => {
@@ -436,6 +453,7 @@ async function slotLearners(token, places, home, state, now, dry) {
     const candidates = await activeLearners(places, since, fields);
     const users = await usersWithDevices(token, candidates.map((item) => item.id), ['webPush', 'preferences.notification_preferences']);
     const copied = home.own && !dry && (await saveCopies(home, users));
+    if (home.own && !dry) await savePostAudience(home, users, now);
     return { candidates, users, mainOut: false, copied };
   } catch (problem) {
     const others = places.filter((place) => place.db !== DB);

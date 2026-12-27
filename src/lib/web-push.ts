@@ -204,6 +204,11 @@ export async function announceGift(type: 'coins' | 'boost', giftId: string, to: 
   await announce({ kind: 'gift', type, gift: giftId, to });
 }
 
+/** My new post: the server alerts everyone, or only my friends when it is friends-only (api/_post-alerts.mjs). */
+export async function announcePost(postId: string) {
+  await announce({ kind: 'post', post: postId });
+}
+
 /** A like or a comment/reply on someone's post: { kind: 'like', post, to } or { kind: 'comment', post, comment, to }. */
 export async function announceInteraction(body: Record<string, string>) {
   await announce(body);

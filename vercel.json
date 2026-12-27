@@ -52,6 +52,9 @@
     "api/reminders.mjs": {
       "maxDuration": 60
     },
+    "api/push.mjs": {
+      "maxDuration": 60
+    },
     "api/delete-account.mjs": {
       "maxDuration": 60
     },

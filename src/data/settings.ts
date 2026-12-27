@@ -32,7 +32,7 @@ export type NotificationCategory =
   | 'friendActivity' | 'friendRequests' | 'messages' | 'groupActivity'
   | 'studyReminders' | 'learningReminders' | 'goalReminders' | 'streakReminders'
   | 'dailyTenReminders' | 'reviewReminders' | 'weakestReminders' | 'stampReminders'
-  | 'announcements' | 'socialEngagement' | 'battles' | 'league' | 'weeklySummary';
+  | 'announcements' | 'newPosts' | 'socialEngagement' | 'battles' | 'league' | 'weeklySummary';
 export type NotificationPreferences = Record<NotificationCategory, boolean>;
 
 /**
@@ -59,6 +59,7 @@ const defaultNotificationPreferences: NotificationPreferences = {
   weakestReminders: true,
   stampReminders: true,
   announcements: true,
+  newPosts: true,
   socialEngagement: true,
   battles: true,
   league: true,

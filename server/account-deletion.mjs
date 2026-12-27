@@ -246,6 +246,13 @@ export async function deleteFromProject({ db, FieldValue, name, username }, uid,
     documents += 1;
     await gone(db.doc(`admins/${uid}`));
     await gone(db.doc(`reminderCopies/${uid}`)); // devices and switches the reminders use when the main project is out of reads
+    await gone(db.doc(`postAlerts/${uid}`));
+    // The list new posts are announced to (api/_post-alerts.mjs) may hold their devices: dropped whole, and made again by the next reminder run.
+    await db.doc('systemStatus/postAudience').get().then(async (head) => {
+      if (!head.exists) return;
+      for (let part = 0; part < (Number(head.data().parts) || 0); part += 1) await db.doc(`systemStatus/postAudience_${part}`).delete();
+      await db.doc('systemStatus/postAudience').delete();
+    });
     await db.recursiveDelete(db.doc(`learningOverflow/${uid}`)); // answers saved here while grate-apex-live was out of writes
     for (const report of (await db.collection('questionReports').where('uid', '==', uid).get()).docs) {
       await report.ref.delete();

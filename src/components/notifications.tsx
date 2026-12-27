@@ -21,6 +21,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { clearAppBadge, showDeviceNotification } from '@/lib/device-notifications';
 import { apexChime } from '@/lib/feedback';
 import { markAppSeenToday, registerWebPush } from '@/lib/web-push';
+import { usePostNotifications } from '@/data/post-notifications';
 import { useMessageNotifications } from '@/data/message-notifications';
 import { markAccountNotificationsRead, useAccountNotifications } from '@/data/account-notifications';
 import { sendFriendRequest } from '@/data/social';
@@ -66,6 +67,7 @@ export function useNotifications() {
   // Exam-day reminders for the learner's own class (HB1 and HB2 only): the bell, and a
   // device alert when the app is in the background. Shown once each (the seen list below).
   const { user } = useAuth();
+  const posts = usePostNotifications(social.people, user?.id ?? null, now);
   const examClass = readClassSelection(user?.user_metadata)?.classId;
   const exams = useMemo<AppNotification[]>(
     () => examReminders(activeTimetable(), examClass, now).map((item): AppNotification => ({ ...item, group: 'learning', icon: 'calendar', tone: 'primary', href: '/learn?open=timetable' as never })),
@@ -78,6 +80,7 @@ export function useNotifications() {
         ...messages,
         ...promotions,
         ...account,
+        ...posts,
         ...socialAppNotifications(social.notifications),
         ...buildNotifications({
           memory,
@@ -91,7 +94,7 @@ export function useNotifications() {
           simulations,
         }),
       ].filter((item) => preferences[preferenceFor(item)]).sort((a, b) => b.at - a.at),
-    [exams, messages, promotions, account, social.notifications, memory, events, progress.streak, progress.lastActivityDate, progress.xp, now, reviewedToday, quest, simulations, preferences]
+    [exams, messages, promotions, account, posts, social.notifications, memory, events, progress.streak, progress.lastActivityDate, progress.xp, now, reviewedToday, quest, simulations, preferences]
   );
   const read = useMemo(() => new Set([...localRead, ...readSocialNotificationIds(social.notifications), ...account.filter((item) => item.read).map((item) => item.id)]), [localRead, social.notifications, account]);
   const unread = items.filter((item) => !read.has(item.id)).length;
@@ -100,6 +103,7 @@ export function useNotifications() {
 
 export function preferenceFor(item: AppNotification) {
   if (item.id.startsWith('acct:')) return ((item as { kind?: string }).kind === 'follow' ? 'friendRequests' : 'socialEngagement') as 'friendRequests' | 'socialEngagement';
+  if (item.id.startsWith('post:')) return 'newPosts' as const;
   if (item.id.startsWith('msg:')) return 'messages' as const;
   if (item.id.startsWith('league:')) return 'league' as const;
   if (item.id.startsWith('inapp:')) return 'socialEngagement' as const;
@@ -123,7 +127,7 @@ const STARTUP_QUIET_MS = 15_000;
 const APP_STARTED = Date.now();
 // These come to the device from the server (api/push.mjs) even with the app
 // closed, so the app does not alert them a second time.
-const SERVER_PUSHED = ['msg:', 'acct:', 'social:', 'inapp:', 'league:', 'quest-'];
+const SERVER_PUSHED = ['msg:', 'acct:', 'post:', 'social:', 'inapp:', 'league:', 'quest-'];
 
 function loadSeen(): Set<string> {
   try {

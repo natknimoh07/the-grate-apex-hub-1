@@ -113,6 +113,7 @@ const notificationOptions: { key: NotificationCategory; label: string; descripti
   { key: 'goalReminders', label: 'Goal reminders', description: 'Progress toward your personal goals.' },
   { key: 'streakReminders', label: 'Streak reminders', description: 'A reminder in the evening when your learning streak is at risk.' },
   { key: 'announcements', label: 'Announcements', description: 'Platform news and feature updates.' },
+  { key: 'newPosts', label: 'New posts', description: 'When a friend, or anyone posting for everyone, shares something on the feed.' },
   { key: 'socialEngagement', label: 'Social engagement', description: 'Reactions and replies to your posts.' },
   { key: 'battles', label: 'Battles', description: 'Challenges from friends and how your battles ended.' },
   { key: 'league', label: 'League', description: 'Your weekly league standing and promotions.' },

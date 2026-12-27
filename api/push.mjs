@@ -6,6 +6,7 @@
 //   { kind: 'like', post, to }               someone liked your post
 //   { kind: 'comment', post, comment, to }   a comment on your post, or a reply to your comment
 //   { kind: 'battle', battle, to }           "challenged you to a battle"
+//   { kind: 'post', post }                   a new post: every active learner, or only friends when it is friends-only (api/_post-alerts.mjs)
 //   { kind: 'test' }                         a test push to the caller's own devices (returns each device's status)
 //   { kind: 'battle-result', battle, to }    the other player played / declined / finished a battle
 //   { kind: 'battle-accepted', battle, to }  the challenged player joined the room
@@ -33,7 +34,9 @@ import webpush from 'web-push';
 import { adminToken, adminTokenOrNull } from './_admin.mjs';
 import { alertsHomeAccount, alertsHomeIsEight } from './_alerts-home.mjs';
 import { chatHomeAccount, chatHomeIsSix } from './_chat-home.mjs';
-import { feedHomeAccount, feedHomeIsSeven } from './_feed-home.mjs';
+import { restAdmin } from './_admin-rest.mjs';
+import { feedHomeAccount, feedHomeIsSeven, friendsOf } from './_feed-home.mjs';
+import { blockedWith, claimPostAlert, postPush, postRecipients, readAudience } from './_post-alerts.mjs';
 import { battleResultMessage, battleSide, BATTLE_ID, cheerPush, mergeDevices, pushAddress, USER_ID } from './_push-logic.mjs';
 
 const PROJECT = 'grate-apex';
@@ -376,6 +379,46 @@ export default async function handler(req, res) {
     if (!payload) return res.status(409).json({ error: 'No new congratulation to announce.' });
     const sent = await deliver(await person(to), 'socialEngagement', payload);
     return res.status(200).json({ sent });
+  }
+
+  if (kind === 'post') {
+    const postId = String(body.post ?? '');
+    if (!/^[A-Za-z0-9]{6,64}$/.test(postId)) return res.status(400).json({ error: 'Bad request.' });
+    if (tooSoon(`${sender}:post:${postId}`, 60_000)) return res.status(429).json({ error: 'Slow down.' });
+    // The post must be the sender's own and new; everything said about it comes from the post itself.
+    const post = await feedRead(`posts/${postId}`, token, true);
+    if (!post || post.authorUid !== sender || !(Date.now() - post.__created < FRESH)) return res.status(409).json({ error: 'No new post to announce.' });
+    const home = alertsHomeAccount(); // the list of learners is kept in grate-apex-8
+    if (!home || !admin) return res.status(200).json({ sent: 0 });
+    try {
+      const now = Date.now();
+      const homeDb = restAdmin(home).db;
+      const mainDb = restAdmin().db;
+      const friendsOnly = post.visibility === 'friends';
+      const audience = await readAudience(homeDb, now);
+      if (!audience?.length) return res.status(200).json({ sent: 0 });
+      const [blocked, friends, profile, words] = await Promise.all([
+        blockedWith(mainDb, sender),
+        friendsOnly ? friendsOf(mainDb, sender).then((list) => new Set(list)) : null,
+        read(`users/${sender}`, token),
+        friendsOnly && !post.title && !post.body ? feedRead(`posts/${postId}/private/content`, token) : null,
+      ]);
+      if (!(await claimPostAlert(homeDb, sender, postId, now))) return res.status(429).json({ error: 'Already announced.' });
+      const people = postRecipients({ audience, author: sender, blocked, friends, now });
+      const payload = JSON.stringify(postPush({ username: typeof profile?.username === 'string' ? profile.username : null, author: sender, post: { ...post, ...(words ?? {}) } }));
+      const devices = people.flatMap((person) => person.devices);
+      let sent = 0;
+      for (let i = 0; i < devices.length; i += 100) { // in groups, so a slow push service cannot stall everything
+        const results = await Promise.allSettled(devices.slice(i, i + 100).map((device) => webpush.sendNotification(device, payload, { TTL: 6 * 3600, urgency: 'normal', timeout: 8_000 })));
+        sent += results.filter((result) => result.status === 'fulfilled').length;
+      }
+      console.log(`POST ALERT: ${friendsOnly ? 'friends' : 'everyone'}, ${people.length} learners, ${sent} of ${devices.length} devices`); // counts only, never who
+      return res.status(200).json({ sent });
+    } catch (error) {
+      // Out of free reads, say: nobody is alerted rather than someone who blocked the author. The bell still shows the post.
+      console.warn('Post alert not sent:', error?.message ?? error);
+      return res.status(503).json({ error: 'Could not send the alerts just now.' });
+    }
   }
 
   if (kind === 'like' || kind === 'comment') {

@@ -35,9 +35,10 @@ import { friendshipEnded } from '@/data/friendship-ended';
 import { emailContentReport } from '@/data/admin-tools';
 import { ALERTS_ON_GRATE_APEX_8, leaveBellNote, sendBellNote } from '@/data/alerts-home';
 import type { NoteOutcome } from '@/data/cheer-queue-rules';
+import { noteFeedPosts } from '@/data/post-notifications';
 import { readPresence, watchPresence } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
-import { announceInteraction } from '@/lib/web-push';
+import { announceInteraction, announcePost } from '@/lib/web-push';
 
 export type CommunityMedia = {
   uri: string;
@@ -333,7 +334,9 @@ export async function listCommunityFeed(limitCount = 20): Promise<CommunityPost[
   await feedReady();
   feedSyncSoon();
   const [snap, blocked] = await Promise.all([getDocs(query(collection(feedDb, 'posts'), orderBy('createdAt', 'desc'), limit(limitCount))), blockedLearners()]);
-  return postsFrom(snap.docs.filter((item) => !blocked.has(String(item.data().authorUid))));
+  const posts = await postsFrom(snap.docs.filter((item) => !blocked.has(String(item.data().authorUid))));
+  noteFeedPosts(auth.currentUser?.uid ?? null, posts); // the bell's "new post" entries, with no reads of their own
+  return posts;
 }
 
 // The private words of friends-only posts (data/private-posts.ts), kept for 10 minutes: a post's
@@ -626,6 +629,12 @@ export async function createVoicePost(
  * refused, so it goes up the old way, with its words in the post.
  */
 async function writePost(ref: ReturnType<typeof doc>, data: DocumentData): Promise<string> {
+  const id = await savePost(ref, data);
+  void announcePost(id); // best effort: the post itself is what matters
+  return id;
+}
+
+async function savePost(ref: ReturnType<typeof doc>, data: DocumentData): Promise<string> {
   await feedReady();
   if (data.visibility !== 'friends') {
     await setDoc(ref, data);
