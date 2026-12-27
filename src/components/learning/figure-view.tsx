@@ -22,6 +22,7 @@ import { Interactive } from '@/components/ui/interactive';
 import { Sheet } from '@/components/ui/sheet';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Text } from '@/components/ui/text';
+import { ZoomPane } from '@/components/ui/zoom-pane';
 import { elevation, Paper, Radius, Type, type ThemeColors } from '@/constants/theme';
 import { markQuest } from '@/data/daily-quest';
 import { spotQuestionFor } from '@/data/figure-practice';
@@ -345,6 +346,7 @@ export function FigureExplorerBody({ figure, initialMode = 'explore', onLabelled
   return (
     <View style={styles.block}>
       <ModeRow figure={figure} mode={mode} onChange={switchMode} />
+      <ZoomPane key={figure.id} picture={false}>
       <Canvas figure={figure} label={`${figure.title} — ${kindOf(figure).toLowerCase()}`}>
         {testing ? <Masks figure={figure} /> : null}
         {testing ? figure.spots.filter((item) => !isShown(item.id)).map((item) => <Covers key={item.id} spot={item} />) : null}
@@ -360,6 +362,7 @@ export function FigureExplorerBody({ figure, initialMode = 'explore', onLabelled
         ))}
         {spot && (!testing || isShown(spot.id)) ? <Bubble spot={spot} text={spot.label} /> : null}
       </Canvas>
+      </ZoomPane>
       <View style={styles.panel} accessibilityLiveRegion="polite">
         {spot ? (
           testing && !isShown(spot.id) ? (
@@ -505,6 +508,7 @@ function LabelBoard({ figure, onDone }: { figure: LessonFigure; onDone?: (right:
 
   return (
     <>
+      <ZoomPane key={figure.id} picture={false}>
       <Canvas figure={figure} label={`${figure.title} — ${kindOf(figure).toLowerCase()} to label`}>
         <Masks figure={figure} />
         {figure.spots.filter((item) => !placed.has(item.id)).map((item) => <Covers key={item.id} spot={item} />)}
@@ -519,6 +523,7 @@ function LabelBoard({ figure, onDone }: { figure: LessonFigure; onDone?: (right:
           />
         ))}
       </Canvas>
+      </ZoomPane>
       <View style={styles.panel} accessibilityLiveRegion="polite">
         {done ? (
           <>
