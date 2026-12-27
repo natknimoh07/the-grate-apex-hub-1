@@ -1,4 +1,4 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, type TextStyle, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { FigureExplorer } from '@/components/learning/figure-view';
@@ -256,7 +256,7 @@ function createStyles(colors: ThemeColors) {
     keyPointsHeading: { marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border },
     sectionKicker: { fontSize: 11, fontWeight: '800', letterSpacing: 1.1, color: colors.textTertiary },
     sectionTitle: { fontSize: 21, fontWeight: '800', lineHeight: 28, color: colors.text, marginBottom: 10 },
-    paragraph: { ...webStyle({ display: 'block' }), fontSize: 16, lineHeight: 26, color: colors.textSecondary, marginBottom: 12 },
+    paragraph: { ...webStyle({ display: 'block' }), fontSize: 16, lineHeight: 26, color: colors.textSecondary, marginBottom: 12 } as TextStyle,
     // Originate: lesson text in Source Serif, in the main text colour.
     serif: { fontFamily: Fonts.serif, fontSize: 17, lineHeight: 28, color: colors.text },
     terms: { marginBottom: 0 },
