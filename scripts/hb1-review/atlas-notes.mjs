@@ -30,7 +30,9 @@ function dump(v) {
 
 const SECTION = /^(\s{4})(\{"id".*\})(,?)\s*$/;
 
-// Tips that depend on how the picture was taken, found from its own title and text.
+// Tips that depend on how the picture was taken, guessed from its own title and text. The "cut across" /
+// "cut lengthways" tips this wrote were often wrong for the picture: each was corrected by eye on
+// 2026-12-24 (cut across, lengthways, both, or no tip), so do not run this again over those pages.
 function viewTip(section) {
   const text = (section.title + ' ' + JSON.stringify(section.blocks).slice(0, 4000)).toLowerCase();
   if (/low power|low-power|overview/.test(text)) return 'This is a low-power view: name the layers or the pattern first, and only then zoom in on the cells.';

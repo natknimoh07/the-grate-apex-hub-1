@@ -29,6 +29,7 @@ import { spotQuestionFor } from '@/data/figure-practice';
 import { getFigure, getSpot } from '@/data/figures';
 import { figureShape, shapePath } from '@/data/figures/shapes';
 import { pinIsAtLabel, pointerFor, zoomOffset } from '@/data/figures/pointer';
+import { figureTip } from '@/data/figures/tips';
 import { getMicrograph } from '@/data/micrographs/pictures';
 import { recordAnswer } from '@/data/learning/actions';
 import { chipDone, labelChips, labelFits } from '@/data/learning/label-it';
@@ -209,8 +210,9 @@ type PinTone = 'idle' | 'selected' | 'done' | 'wrong';
  * drawn on the part itself (the ring and crosshair used before covered small structures). The arrow
  * comes from the side with the most room (data/figures/pointer.ts), and the picture away from the
  * part is dimmed. Never a line from the covered label: that was a guess (2026-12-22). Where the part
- * is traced (data/figures/shapes.ts) the whole part is shaded; where the pin is
- * only at the printed label (pinIsAtLabel), the covered label gets a red box instead of an arrow.
+ * is traced (data/figures/shapes.ts) the whole part is shaded. Where the pin is only at the printed
+ * label (pinIsAtLabel), the arrow goes to the part's measured point (data/figures/tips.ts), and a part
+ * with none gets a red box on its covered label instead.
  */
 function TargetMark({ spot, figure }: { spot: FigureSpot; figure: LessonFigure }) {
   const w = figure.width;
@@ -227,7 +229,8 @@ function TargetMark({ spot, figure }: { spot: FigureSpot; figure: LessonFigure }
       </Svg>
     );
   }
-  if (pinIsAtLabel(spot, figure)) {
+  const onPart = figureTip(figure.id, spot.id);
+  if (!onPart && pinIsAtLabel(spot, figure)) {
     const pad = big * 0.006;
     return (
       <Svg pointerEvents="none" width="100%" height="100%" viewBox={`0 0 ${w} ${h}`} style={StyleSheet.absoluteFill}>
@@ -238,7 +241,7 @@ function TargetMark({ spot, figure }: { spot: FigureSpot; figure: LessonFigure }
       </Svg>
     );
   }
-  const { tip, tail, dx, dy } = pointerFor(spot, figure, big * 0.13);
+  const { tip, tail, dx, dy } = pointerFor({ ...spot, ...onPart }, figure, big * 0.13);
   const light = big * 0.13; // the clear area around the part
   const dim = `M0 0H${w}V${h}H0Z M${tip.x - light} ${tip.y}a${light} ${light} 0 1 0 ${light * 2} 0a${light} ${light} 0 1 0 ${-light * 2} 0Z`;
   // The arrow's outline: a thin tail widening to a clear head.
@@ -575,10 +578,11 @@ export function QuestionFigure({ figure: ref, revealed, onReady }: { figure: { i
   if (!figure) return null;
   const target = getSpot(figure, ref.spot);
   const shaded = !!target && !!figureShape(figure.id, target.id);
-  const atLabel = !!target && pinIsAtLabel(target, figure);
+  const onPart = target ? figureTip(figure.id, target.id) : null;
+  const atLabel = !!target && !onPart && pinIsAtLabel(target, figure);
   return (
     <View style={styles.questionFigure}>
-      <Canvas figure={figure} maxHeight={questionHeight} onReady={onReady} zoomOn={near ? target : undefined} label={`${figure.title} — ${kindOf(figure).toLowerCase()}${target ? ', one part marked' : ''}`}>
+      <Canvas figure={figure} maxHeight={questionHeight} onReady={onReady} zoomOn={near && target ? { ...target, ...onPart } : undefined} label={`${figure.title} — ${kindOf(figure).toLowerCase()}${target ? ', one part marked' : ''}`}>
         <Masks figure={figure} />
         {figure.spots.filter((spot) => !(revealed && spot.id === target?.id)).map((spot) => <Covers key={spot.id} spot={spot} />)}
         {target ? <TargetMark spot={target} figure={figure} /> : null}
