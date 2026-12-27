@@ -1,7 +1,8 @@
 import { router, type Href } from 'expo-router';
 import { type ReactNode, useEffect, useState, useSyncExternalStore } from 'react';
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
-import { doc, getDoc } from 'firebase/firestore';
+import { readPerson } from '@/data/people-cache';
+import { PICTURE_KEEP_MS } from '@/data/people-cache-rules';
 
 import { BattleButton, BattleFormLine } from '@/components/social/battle-profile';
 import { Avatar } from '@/components/ui/avatar';
@@ -17,7 +18,6 @@ import { legacyRank } from '@/data/legacy-theme-colors';
 import { getPublicProfile, type PublicProfile, sendFriendRequest, unfollowLearner } from '@/data/social';
 import { useAuth } from '@/hooks/use-auth';
 import { useThemedStyles } from '@/hooks/use-theme';
-import { db } from '@/lib/firebase';
 import { routes } from '@/lib/routes';
 import { friendlyError } from '@/lib/errors';
 
@@ -44,8 +44,8 @@ const accounts = new Map<string, Promise<Account>>();
 function accountOf(uid: string) {
   let promise = accounts.get(uid);
   if (!promise) {
-    promise = getDoc(doc(db, 'users', uid))
-      .then((snap) => ({ picture: (snap.data()?.avatar_url as string) || (snap.data()?.photo as string) || null, username: (snap.data()?.username as string) || null }))
+    promise = readPerson('users', uid, PICTURE_KEEP_MS)
+      .then((found) => ({ picture: (found?.data.avatar_url as string) || (found?.data.photo as string) || null, username: (found?.data.username as string) || null }))
       .catch(() => ({ picture: null, username: null }));
     accounts.set(uid, promise);
   }

@@ -52,7 +52,7 @@ export function CoinGiftSync() {
     const timer = setInterval(() => void collect(), EVERY_MS);
     let lastAt = Date.now();
     const onVisible = () => {
-      if (document.visibilityState !== 'visible' || Date.now() - lastAt < 2 * 60_000) return;
+      if (document.visibilityState !== 'visible' || Date.now() - lastAt < 10 * 60_000) return;
       lastAt = Date.now();
       void collect();
     };

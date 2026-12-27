@@ -20,6 +20,7 @@ import {
 
 import { subscribeToLearningAuthChanges } from '@/data/learning-sync';
 import { rankSuggestions, relationshipOf } from '@/data/friend-suggestions';
+import { readPerson, readPersonNow } from '@/data/people-cache';
 import { describeRecent, isMajor, parseRecent } from '@/data/activity-rules';
 import { freshestWeeklyXp, friendWeeklyXp } from '@/data/friend-weekly-xp';
 import { readLeagueTable, weekKey } from '@/data/leagues';
@@ -170,15 +171,17 @@ async function readDismissed(userId: string): Promise<Set<string>> {
 
 type PersonData = { profile: Record<string, any>; score: Record<string, any>; presence?: PresenceFields | null };
 
-async function readPeople(uids: string[]): Promise<Map<string, PersonData>> {
+// Profiles and scores come from the device's copy while it is fresh (data/people-cache.ts), so a
+// start no longer reads every follower again. `readAt` is the age of the oldest profile used.
+async function readPeople(uids: string[]): Promise<Map<string, PersonData> & { readAt: number }> {
   const unique = [...new Set(uids)];
   const [profiles, scores, presence] = await Promise.all([
-    Promise.all(unique.map((uid) => getDoc(doc(db, 'users', uid)).catch(() => null))),
-    Promise.all(unique.map((uid) => getDoc(doc(db, 'scores', uid)).catch(() => null))),
+    Promise.all(unique.map((uid) => readPerson('users', uid))),
+    Promise.all(unique.map((uid) => readPerson('scores', uid))),
     readPresenceMany(unique).catch(() => ({ available: false, found: new Map<string, PresenceFields>() })),
   ]);
-  const people = new Map<string, PersonData>();
-  unique.forEach((uid, i) => people.set(uid, { profile: profiles[i]?.data() ?? {}, score: scores[i]?.data() ?? {}, presence: presence.found.get(uid) ?? null }));
+  const people = Object.assign(new Map<string, PersonData>(), { readAt: Math.min(Date.now(), ...profiles.flatMap((item) => (item ? [item.at] : []))) });
+  unique.forEach((uid, i) => people.set(uid, { profile: profiles[i]?.data ?? {}, score: scores[i]?.data ?? {}, presence: presence.found.get(uid) ?? null }));
   return people;
 }
 
@@ -242,8 +245,9 @@ async function loadSocial(userId: string, attempt = 0): Promise<void> {
       return [toPerson(uid, relationship, friendshipId, since, mine?.username ?? theirs?.username ?? null, details.get(uid))];
     });
 
-    presenceReadAt = Date.now();
-    activityReadAt = Date.now();
+    // Older copies count as older reads, so Connect fetches fresh dots and activity when opened.
+    presenceReadAt = details.readAt;
+    activityReadAt = details.readAt;
     setState({
       status: 'ready',
       error: null,
@@ -352,9 +356,9 @@ export async function refreshFriendActivity() {
   activityReadAt = Date.now();
   const friends = state.people.filter((person) => person.relationship === 'friends').slice(0, 25);
   if (!friends.length) return;
-  const snaps = await Promise.all(friends.map((person) => getDoc(doc(db, 'users', person.userId)).catch(() => null)));
+  const snaps = await Promise.all(friends.map((person) => readPersonNow('users', person.userId)));
   if (state.userId !== uid) return;
-  const fresh = new Map(friends.flatMap((person, i) => (snaps[i]?.exists() ? [[person.userId, snaps[i]!.data() as Record<string, any>] as const] : [])));
+  const fresh = new Map(friends.flatMap((person, i) => (snaps[i]?.data.username ? [[person.userId, snaps[i]!.data] as const] : [])));
   if (!fresh.size) { activityReadAt = 0; return; } // nothing came back: try again at the next visit
   // Friends that could not be read keep what was shown before.
   const kept = state.activity.filter((item) => !fresh.has(item.userId));
@@ -394,7 +398,17 @@ function startFor(userId: string | null) {
   if (!userId) return;
 
   setState({ status: 'loading' });
-  void loadSocial(userId);
+  loading = loadSocial(userId);
+}
+
+let loading: Promise<void> = Promise.resolve();
+
+/** Who `uid` follows, from the friends list already being loaded; null when it could not be. */
+export async function followingFromSocial(uid: string): Promise<string[] | null> {
+  ensureStarted();
+  await loading;
+  if (state.userId !== uid || state.status !== 'ready') return null;
+  return state.people.filter((person) => person.relationship === 'friends' || person.relationship === 'outgoing').map((person) => person.userId);
 }
 
 let started = false;

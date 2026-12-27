@@ -36,7 +36,9 @@ import { emailContentReport } from '@/data/admin-tools';
 import { ALERTS_ON_GRATE_APEX_8, leaveBellNote, sendBellNote } from '@/data/alerts-home';
 import type { NoteOutcome } from '@/data/cheer-queue-rules';
 import { noteFeedPosts } from '@/data/post-notifications';
-import { readPresence, watchPresence } from '@/data/presence-store';
+import { readPresence, readPresenceMany, watchPresence } from '@/data/presence-store';
+import { mayHaveStory } from '@/data/people-cache-rules';
+import { followingFromSocial } from '@/data/social';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceInteraction, announcePost } from '@/lib/web-push';
 
@@ -978,12 +980,18 @@ function forgetStories() {
 }
 
 async function readLiveStories(me: string): Promise<CommunityStory[]> {
+  // Who I follow comes from the friends list the app loads anyway; asked for only if that failed.
   const [following, blocked] = await Promise.all([
-    getDocs(query(collection(db, 'follows'), where('follower', '==', me), limit(50))).then((snap) => snap.docs.map((item) => String(item.data().followee))),
+    followingFromSocial(me).then(async (known) => known
+      ?? (await getDocs(query(collection(db, 'follows'), where('follower', '==', me), limit(50)))).docs.map((item) => String(item.data().followee))),
     blockedLearners(),
   ]);
-  const people = [me, ...following.filter((uid) => uid !== me && !blocked.has(uid))];
+  const followed = following.filter((uid) => uid !== me && !blocked.has(uid)).slice(0, 50);
   const now = Date.now();
+  // Only people whose app has been open lately (grate-apex-5 presence) can have a live story: asking
+  // for everyone's cost one read of the main project each, even when they had none.
+  const { found } = await readPresenceMany(followed).catch(() => ({ found: new Map<string, PresenceFields>() }));
+  const people = [me, ...followed.filter((uid) => mayHaveStory(found.get(uid), now))];
   const lists = await Promise.all(
     people.map(async (uid) => {
       const snap = await getDocs(query(collection(db, 'users', uid, 'stories'), orderBy('createdAt', 'desc'), limit(15))).catch(() => null);

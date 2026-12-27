@@ -2,11 +2,12 @@
 // whole history at every start (up to 200 quiz results, 1,500 learning events and 150 days of
 // answers), which used up the free daily reads. The device already holds that history, so after one
 // full read it asks only for records the database saved since last time (`savedAt`, written by the
-// server). A full read is still made every few days, and whenever this device holds fewer records
+// server). A full read is still made every week (every 3 days until 2026-12-28: it was the largest
+// read of grate-apex-live), and whenever this device holds fewer records
 // than it did (storage cleared or full), so nothing can stay missing. Pure: tests/cloud-cursor.test.mjs.
 
 /** A full read at least this often: it also re-sends anything an earlier upload missed. */
-export const FULL_EVERY_MS = 3 * 24 * 60 * 60_000;
+export const FULL_EVERY_MS = 7 * 24 * 60 * 60_000;
 /** Asked again from a little before the newest record seen, so none saved at the same moment is skipped. */
 export const OVERLAP_MS = 10 * 60_000;
 /** Records made this close before the last sync may still have been waiting to be sent. */

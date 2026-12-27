@@ -1466,11 +1466,11 @@ export async function saveCloudLearningEvents(events: CloudLearningEvent[]) {
   const userId = await getUserId();
   if (!userId) return;
 
-  const save = async (store: LearningStore) => Promise.all(events.map(async (event) => {
-    const ref = doc(store.database, store.root, userId, 'learningEvents', event.id);
-    if ((await getDoc(ref)).exists()) return;
-    await setDoc(ref, { ...event, savedAt: serverTimestamp() });
-  }));
+  // Written without reading first (2026-12-28: that was a read for every event saved). The rules let
+  // an event be created only, so one that is already there is refused, which means it is saved.
+  const save = async (store: LearningStore) => Promise.all(events.map((event) =>
+    setDoc(doc(store.database, store.root, userId, 'learningEvents', event.id), { ...event, savedAt: serverTimestamp() })
+      .catch((error) => { if (!isPermissionDenied(error)) throw error; })));
   try {
     let store = await learningStore();
     try {
