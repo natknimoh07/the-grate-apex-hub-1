@@ -2,7 +2,7 @@
 // Read tab (reading-layer.tsx). HB2 lesson pages get the same marks through data/hb2-study.ts.
 // Text without marks looks exactly as before.
 import { useMemo } from 'react';
-import { StyleSheet, type StyleProp, type TextStyle, View } from 'react-native';
+import { StyleSheet, type TextStyle, View } from 'react-native';
 
 import { wrapPieces } from '@/components/learning/illustration';
 import { Rich } from '@/components/learning/legacy-blocks';
@@ -14,7 +14,7 @@ import { useThemedStyles } from '@/hooks/use-theme';
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rich = (text: string) => marksToTags(escape(text));
 
-export function MarkedText({ text, style }: { text: string; style?: StyleProp<TextStyle> }) {
+export function MarkedText({ text, style }: { text: string; style?: (TextStyle | null | undefined | false)[] | TextStyle }) {
   const styles = useThemedStyles(createStyles);
   const segments = useMemo(() => markSegments(text), [text]);
   const base = StyleSheet.flatten(style) ?? {};
