@@ -161,6 +161,10 @@ const ICONS = {
   challenge: ({ color, filled, sw }) => (
     <Path d="M13.4 3 5.6 13.4h6.1l-1.1 7.6 7.8-10.4h-6.1z" {...stroke(color, sw)} fill={filled ? color : 'none'} />
   ),
+  // Crossed swords: XP battles.
+  swords: ({ color, sw }) => (
+    <Path d="M4 4h3.2l9.6 9.6M4 4v3.2l9.6 9.6M20 4h-3.2l-4.2 4.2M20 4v3.2l-4.2 4.2M10.4 13.6l-3.2 3.2M12.6 18.6l5.8-5.8M11.4 18.6l-5.8-5.8M16.4 16.4l3.6 3.6M7.6 16.4 4 20" {...stroke(color, sw)} />
+  ),
   course: ({ color, sw }) => (
     <>
       <Path d="M12 3.6 3.6 8 12 12.4 20.4 8z" {...stroke(color, sw)} />

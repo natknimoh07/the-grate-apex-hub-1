@@ -2,6 +2,7 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { BattleButton, BattleFormLine } from '@/components/social/battle-profile';
 import { BackLink } from '@/components/learning/nav-bits';
 import { CommunityPostsFeed } from '@/components/social/community-posts-feed';
 import { FollowListSheet, type FollowTab } from '@/components/social/follow-list-sheet';
@@ -18,6 +19,7 @@ import { legacyRank } from '@/data/legacy-theme-colors';
 import { getPublicProfile, type PublicProfile, sendFriendRequest, unfollowLearner } from '@/data/social';
 import { useAuth } from '@/hooks/use-auth';
 import { useThemedStyles } from '@/hooks/use-theme';
+import { auth } from '@/lib/firebase';
 import { param } from '@/lib/routes';
 import { friendlyError } from '@/lib/errors';
 
@@ -73,6 +75,7 @@ export default function PersonScreen() {
   if (error && !profile) return <ErrorScreen title="Profile unavailable" message={error} primary={{ label: 'Try again', onPress: () => { setError(null); void load(); } }} />;
   if (!profile) return <LoadingState />;
 
+  const mine = profile.userId === auth.currentUser?.uid;
   const friends = profile.iFollow && profile.followsMe;
   const name = profile.displayName || profile.username || 'Learner';
   const rank = profile.totalXp !== null ? legacyRank(profile.totalXp) : null;
@@ -101,11 +104,13 @@ export default function PersonScreen() {
             </Text>
           ) : null}
           {profile.bio ? <Text style={styles.bio}>{profile.bio}</Text> : null}
+          {mine ? null : <BattleFormLine uid={profile.userId} name={profile.username} align="left" />}
           <View style={styles.actions}>
             <Button label={profile.iFollow ? 'Following' : profile.followsMe ? 'Follow back' : 'Follow'} variant={profile.iFollow ? 'secondary' : 'primary'} size="sm" loading={busy} onPress={() => void toggleFollow()} />
             {friends ? (
               <Button label="Message" variant="secondary" size="sm" onPress={() => router.push({ pathname: '/social/message', params: { friend: profile.userId, name } } as never)} />
             ) : null}
+            {mine ? null : <BattleButton person={{ userId: profile.userId, name, avatarUrl: profile.avatarUrl }} />}
           </View>
           {error ? <Text style={styles.error}>{error}</Text> : null}
         </View>

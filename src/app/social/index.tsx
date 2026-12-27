@@ -14,6 +14,7 @@ import { WeeklyChallengeCard } from '@/components/social/connect-challenges';
 import { LeagueCard } from '@/components/social/league-card';
 import { CheerButton } from '@/components/social/cheer-button';
 import type { ActivityKind } from '@/data/activity-rules';
+import { BattleBoardCard } from '@/components/social/battle-board';
 import { BattlesCard } from '@/components/social/battles-card';
 import { StudyGamesCard } from '@/components/social/study-games-card';
 import { RecentMessagesCard } from '@/components/social/recent-messages-card';
@@ -135,6 +136,7 @@ export default function SocialScreen() {
           <View style={styles.column}>
             {/* Battles and games come first (owner, 2026-12-27). */}
             <BattlesCard />
+            <BattleBoardCard />
             <StudyGamesCard />
             {circle}
             <LeagueCard />

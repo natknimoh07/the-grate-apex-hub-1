@@ -17,6 +17,7 @@ import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { acceptBattle, type Battle, battleRecord, battleStatus, type BattleStatus, declineBattle, watchBattles } from '@/data/battles';
 import { available, BATTLE_RULES, type BankCourse, type BattleCount, type BattleDifficulty, type BattleMode, DIFFICULTY_OPTIONS, difficultyName, MODE_OPTIONS, modeName, rivalOfWeek, type StakeKind, stakeWord, tierFor } from '@/data/battle-race-rules';
 import { acceptRace, createRace, declineRace, loadBattleIndex, placeBounty, raceMode, type RacePlayer, raceView, seedBattleBlockListToLive, type RaceRoom, type RaceStats, serverNow, setStakesOff, takeBountyBack, watchMyRaces } from '@/data/battle-rooms';
+import { takeBattlePlan } from '@/data/battle-start';
 import { readApexCoinBalance } from '@/data/apex-coins';
 import { announceBattleResult, announceRace } from '@/lib/web-push';
 import { readClassSelection } from '@/data/class-curriculum';
@@ -61,6 +62,13 @@ export function BattlesCard() {
   const [courseKey, setCourseKey] = useState<string | null>(null);
   const [selectedTopicIds, setSelectedTopicIds] = useState<string[]>([]);
   const [topicSearch, setTopicSearch] = useState('');
+  // A course outside my class's list, when the battle was started from one of its lessons.
+  const [planned, setPlanned] = useState<{ kind: 'hb'; id: string; name: string } | null>(null);
+  const chooseCourse = useCallback((key: string, topicIds: string[] = []) => {
+    setCourseKey(key);
+    setSelectedTopicIds(topicIds);
+    setTopicSearch('');
+  }, []);
   const [bankIndex, setBankIndex] = useState<BankCourse[] | null>(null);
   const [topicsLoading, setTopicsLoading] = useState(false);
   const [count, setCount] = useState<BattleCount>(10);
@@ -86,11 +94,20 @@ export function BattlesCard() {
   const { battle: wanted } = useLocalSearchParams<{ battle?: string }>();
   useEffect(() => {
     if (!wanted) return;
-    if (wanted !== 'new') setCourseKey(`hb:${wanted}`);
+    const plan = takeBattlePlan(); // someone, or a topic, chosen on another page (data/battle-start.ts)
+    if (wanted !== 'new') chooseCourse(`hb:${wanted}`);
+    if (plan?.on) {
+      setPlanned({ kind: 'hb', id: plan.on.courseId, name: plan.on.courseName });
+      chooseCourse(`hb:${plan.on.courseId}`, plan.on.topicIds);
+    }
+    if (plan) {
+      setMode('duel');
+      setPlaces([plan.person ? { userId: plan.person.userId, name: plan.person.name, avatarUrl: plan.person.avatarUrl ?? null } : null]);
+    }
     setPicking(true);
     setOpen(true);
     router.setParams({ battle: '' });
-  }, [wanted]);
+  }, [wanted, chooseCourse]);
 
   // Live only while Connect is on screen: the listeners follow every opponent's
   // profile, and Connect stays open in the background once visited.
@@ -156,8 +173,9 @@ export function BattlesCard() {
   // Courses to battle on: the learner's class courses, else HB2's three (this app's own topics).
   const courses = useMemo(() => {
     const mine = legacyCoursesForClass(readClassSelection(user?.user_metadata));
-    return [...(mine.length ? mine : HB2_COURSES), MEDICAL_TERMS].map((course) => ({ kind: 'hb' as const, id: course.id, name: course.name }));
-  }, [user?.user_metadata]);
+    const list = [...(mine.length ? mine : HB2_COURSES), MEDICAL_TERMS].map((course) => ({ kind: 'hb' as const, id: course.id, name: course.name }));
+    return planned && !list.some((course) => course.id === planned.id) ? [planned, ...list] : list;
+  }, [user?.user_metadata, planned]);
 
   const defaultPeople = useMemo(() => {
     // Friends who are online come first: they can accept within the 5 minutes.
@@ -252,10 +270,6 @@ export function BattlesCard() {
 
   // The topics come from the battle bank, the same file the server picks questions from,
   // so every topic with questions shows (e.g. Fatty Acid Biosynthesis in Biochemistry).
-  useEffect(() => {
-    setSelectedTopicIds([]);
-    setTopicSearch('');
-  }, [courseKey]);
   useEffect(() => {
     if (!picking || bankIndex) return;
     let live = true;
@@ -425,7 +439,7 @@ export function BattlesCard() {
               {courses.map((course) => {
                 const key = `${course.kind}:${course.id}`;
                 return (
-                  <Interactive key={key} onPress={() => setCourseKey(key)} accessibilityRole="radio" accessibilityState={{ checked: courseKey === key }} style={[styles.chip, courseKey === key && styles.chipOn]}>
+                  <Interactive key={key} onPress={() => { if (key !== courseKey) chooseCourse(key); }} accessibilityRole="radio" accessibilityState={{ checked: courseKey === key }} style={[styles.chip, courseKey === key && styles.chipOn]}>
                     <Text style={styles.chipText}>{course.name}</Text>
                   </Interactive>
                 );

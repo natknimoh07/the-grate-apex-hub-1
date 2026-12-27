@@ -642,6 +642,55 @@ export function weekAgainst(stats, uid, now) {
 /** Is a revenge match against `uid` still open? */
 export const revengeOpen = (stats, uid, now) => (stats?.revenge?.[uid]?.until ?? 0) > now;
 
+// ── The weekly board: most wins since Monday, by class (owner, 2026-12-27) ──
+
+/** Wins over the same person that count on the board each week, so two friends can't trade wins for the crown. */
+export const BOARD_WINS_EACH = 5;
+export const BOARD_TOP = 20;
+
+/** The board (`battleBoards/{Monday}`) with a finished battle added. `classOf`: uid → class, for players new on it. */
+export function addToBoard(board, room, classOf = {}) {
+  const rows = { ...(board?.rows ?? {}) };
+  for (const uid of room.players) {
+    const { result } = historyEntry(room, uid);
+    const old = rows[uid] ?? { wins: 0, losses: 0, draws: 0, beat: {}, cls: classOf[uid] ?? null };
+    const row = { ...old, name: room.names?.[uid] ?? old.name ?? null, at: room.endedAt };
+    if (result === 'loss') row.losses += 1;
+    else if (result === 'draw') row.draws += 1;
+    else {
+      const rivals = rivalsOf(room, uid);
+      if (rivals.some((rival) => (old.beat?.[rival] ?? 0) < BOARD_WINS_EACH)) {
+        row.wins += 1;
+        row.wonAt = room.endedAt;
+      }
+      row.beat = { ...(old.beat ?? {}), ...Object.fromEntries(rivals.map((rival) => [rival, (old.beat?.[rival] ?? 0) + 1])) };
+    }
+    rows[uid] = row;
+  }
+  return { of: weekOf(room.endedAt), rows };
+}
+
+/** Everyone with a win, best first: most wins, then fewest losses, then whoever got there first. */
+export function rankBoard(board, cls = null) {
+  return Object.entries(board?.rows ?? {})
+    .filter(([, row]) => row.wins > 0 && (!cls || row.cls === cls))
+    .sort(([a, x], [b, y]) => y.wins - x.wins || x.losses - y.losses || (x.wonAt ?? 0) - (y.wonAt ?? 0) || (a < b ? -1 : 1))
+    .map(([uid, row], i) => ({ uid, name: row.name ?? null, wins: row.wins, losses: row.losses, draws: row.draws, place: i + 1 }));
+}
+
+/** Number 1 in their class right now: they wear the crown. */
+export const wearsCrown = (board, uid) => {
+  const cls = board?.rows?.[uid]?.cls;
+  return Boolean(cls) && rankBoard(board, cls)[0]?.uid === uid;
+};
+
+/** The board as one learner sees it: a table per class with anyone on it, and one for everyone. */
+export function boardFor(board, uid) {
+  const classes = [...new Set(Object.values(board?.rows ?? {}).filter((row) => row.wins > 0 && row.cls).map((row) => row.cls))].sort();
+  const table = (id, ranked) => ({ id, total: ranked.length, top: ranked.slice(0, BOARD_TOP), mine: ranked.find((row) => row.uid === uid) ?? null });
+  return { myClass: board?.rows?.[uid]?.cls ?? null, tables: [...classes.map((id) => table(id, rankBoard(board, id))), table('all', rankBoard(board))] };
+}
+
 /** A finished battle, as one line of each player's history. `mine` and `theirs` are the sides' scores. */
 export function historyEntry(room, uid) {
   const rivals = rivalsOf(room, uid);

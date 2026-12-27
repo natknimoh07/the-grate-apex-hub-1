@@ -11,6 +11,7 @@ import { GroupInfoSheet } from '@/components/chat/group-info';
 import { canSwipe, SwipeToReply } from '@/components/chat/swipe-to-reply';
 import { Avatar } from '@/components/ui/avatar';
 import { router } from 'expo-router';
+import { startBattle } from '@/data/battle-start';
 import { deleteGroupMessage, type GroupInfo, reactToGroupMessage, sendGroupMessage, watchGroup, watchGroupMessages } from '@/data/group-chat';
 import { clock, useVoiceRecorder, voiceNotesSupported, VoiceNotePlayer } from '@/components/social/voice-note';
 import { Button } from '@/components/ui/button';
@@ -522,6 +523,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
         <View style={styles.composer}>
           <Interactive onPress={() => setEmojiOpen((value) => !value)} accessibilityLabel="Emoji" style={styles.tool}><Text style={styles.emojiButton}>🙂</Text></Interactive>
           <Interactive onPress={() => openStump()} disabled={!chatId} accessibilityRole="button" accessibilityLabel={isGroup ? 'Stamp the group with a question' : `Stamp ${title} with a question (keeps your friend streak)`} style={styles.tool}><Icon name="challenge" size={21} color={colors.primaryText} /></Interactive>
+          {!isGroup && friendId ? <Interactive onPress={() => startBattle({ person: { userId: friendId, name: title } })} accessibilityRole="button" accessibilityLabel={`Challenge ${title} to an XP battle`} style={styles.tool}><Icon name="swords" size={21} color={colors.primaryText} /></Interactive> : null}
           <Interactive onPress={() => setPollOpen(true)} disabled={!chatId} accessibilityRole="button" accessibilityLabel="Create a poll" style={styles.tool}><Icon name="chart" size={21} color={colors.text} /></Interactive>
           <TextInput
             ref={input}
