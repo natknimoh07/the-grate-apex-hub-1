@@ -5,19 +5,14 @@ import { Buffer } from 'node:buffer';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-test('a challenge carries both names when the battle settings hold none', async () => {
+/** Sends one challenge from amaamaama through the real endpoint, over an in-memory Firestore. */
+async function challenge(docs, body) {
   process.env.FIRESTORE_EMULATOR_HOST = 'emulator.test';
   process.env.FIREBASE_AUTH_EMULATOR_HOST = 'emulator.test';
-  const docs = {
-    'battleProfiles/amaamaama': { blocked: { arrayValue: {} } },
-    'battleProfiles/kofikofi': { blocked: { arrayValue: {} } },
-    'users/amaamaama': { username: { stringValue: 'ama_k' } },
-    'users/kofikofi': { username: { stringValue: 'kofi.b' } },
-  };
   const real = globalThis.fetch;
   globalThis.fetch = async (url, options = {}) => {
     const { pathname } = new URL(String(url));
-    const json = (body, status = 200) => new Response(JSON.stringify(body), { status });
+    const json = (reply, status = 200) => new Response(JSON.stringify(reply), { status });
     if (pathname.startsWith('/battle-bank/')) return new Response(readFileSync(new URL(`../public${pathname}`, import.meta.url)));
     if (pathname.endsWith(':commit')) {
       const { update } = JSON.parse(options.body).writes[0];
@@ -32,21 +27,46 @@ test('a challenge carries both names when the battle settings hold none', async 
     const { default: handler } = await import('../api/battle.mjs');
     const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
     const token = `${part({ alg: 'none' })}.${part({ sub: 'amaamaama', user_id: 'amaamaama', aud: 'grate-apex', iss: 'https://securetoken.google.com/grate-apex', exp: 4e9, iat: 1 })}.`;
-    let status = 0;
-    let reply = null;
-    const res = { setHeader() {}, status(code) { status = code; return res; }, json(body) { reply = body; return res; } };
+    const out = { status: 0, reply: null };
+    const res = { setHeader() {}, status(code) { out.status = code; return res; }, json(reply) { out.reply = reply; return res; } };
     await handler({
       method: 'POST',
       headers: { host: 'app.test', authorization: `Bearer ${token}` },
-      body: { action: 'create', opponent: { uid: 'kofikofi' }, course: { kind: 'hb', id: 'med-terms', name: 'Medical terms', topicIds: [], topicNames: [] }, count: 10, difficulty: 'mixed' },
+      body: { action: 'create', course: { kind: 'hb', id: 'med-terms', name: 'Medical terms', topicIds: [], topicNames: [] }, count: 10, difficulty: 'mixed', ...body },
     }, res);
-    assert.equal(status, 200, JSON.stringify(reply));
-    assert.deepEqual([reply.room.challenger.name, reply.room.opponent.name], ['ama_k', 'kofi.b']);
+    return out;
   } finally {
     globalThis.fetch = real;
     delete process.env.FIRESTORE_EMULATOR_HOST;
     delete process.env.FIREBASE_AUTH_EMULATOR_HOST;
   }
+}
+
+/** Four learners; `blocks` says who each of them has blocked. */
+const learners = (blocks = {}) => Object.fromEntries([['amaamaama', 'ama_k'], ['kofikofi', 'kofi.b'], ['yawyawyaw', 'yaw.m'], ['efuaefua', 'efua_o']].flatMap(([uid, username]) => [
+  [`battleProfiles/${uid}`, { blocked: { arrayValue: { values: (blocks[uid] ?? []).map((id) => ({ stringValue: id })) } } }],
+  [`users/${uid}`, { username: { stringValue: username } }],
+  ...(blocks[uid] ?? []).map((id) => [`blocks/${uid}_${id}`, { at: { integerValue: '1' } }]),
+]));
+const TAG = { mode: 'tag', partner: { uid: 'efuaefua' }, opponents: [{ uid: 'kofikofi' }, { uid: 'yawyawyaw' }] };
+
+test('a challenge carries both names when the battle settings hold none', async () => {
+  const { status, reply } = await challenge(learners(), { opponent: { uid: 'kofikofi' } });
+  assert.equal(status, 200, JSON.stringify(reply));
+  assert.deepEqual([reply.room.challenger.name, reply.room.opponent.name], ['ama_k', 'kofi.b']);
+});
+
+test('a tag team carries every real name, whatever the app claims', async () => {
+  const { status, reply } = await challenge(learners(), { ...TAG, name: 'boss', names: { kofikofi: 'fake' }, partner: { uid: 'efuaefua', name: 'fake' } });
+  assert.equal(status, 200, JSON.stringify(reply));
+  assert.deepEqual(reply.room.names, { amaamaama: 'ama_k', efuaefua: 'efua_o', kofikofi: 'kofi.b', yawyawyaw: 'yaw.m' });
+});
+
+test('nobody is challenged by someone they blocked', async () => {
+  const blocked = learners({ yawyawyaw: ['amaamaama'] });
+  assert.equal((await challenge(blocked, { opponent: { uid: 'yawyawyaw' } })).status, 403);
+  assert.equal((await challenge(blocked, TAG)).status, 403);
+  assert.ok(!Object.keys(blocked).some((path) => path.startsWith('battleRooms/')), 'no room was made');
 });
 
 test('a page is frozen only after a popup has had time to close', () => {

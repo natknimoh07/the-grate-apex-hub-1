@@ -1,8 +1,8 @@
 // XP battles: the server referee (owner, 2026-10-26: "no score fakes"). The app sends
 // every action here with the learner's sign-in token; server/battle-referee.mjs marks
-// answers against keys only this server can read and writes the room both players watch.
+// answers against keys only this server can read and writes the room every player watches.
 //
-//   POST /api/battle  { action: 'create' | 'accept' | 'decline' | 'ready' | 'answer' | 'leave' | 'get' | 'mine', ... }
+//   POST /api/battle  { action: 'create' | 'accept' | 'decline' | 'ready' | 'answer' | 'sudden' | 'leave' | 'get' | 'mine', ... }
 //
 // Auth is verified against FIREBASE_SERVICE_ACCOUNT. Battle state lives in grate-apex-4
 // (GRATE_APEX_4_SERVICE_ACCOUNT) beside scheduled mocks (owner, 2026-12-12), so learning,
@@ -13,11 +13,11 @@
 // grate-apex-3 as before.
 // Account notifications remain best-effort in the main project.
 // Questions come from this deployment's public/battle-bank/*.json.
-import { BattleError, handleBattle } from '../server/battle-referee.mjs';
+import { BattleError, handleBattle, invitedTo } from '../server/battle-referee.mjs';
 import { isQuotaError, restAdmin } from './_admin-rest.mjs';
 import { serviceAccount } from './_admin.mjs';
 import { handleLiveQuiz } from './_live-quiz.mjs';
-import { handleCoinAction } from '../server/coin-bank.mjs';
+import { handleCoinAction, payBattleStreak } from '../server/coin-bank.mjs';
 import { checkedLeagueBody, handleXpAction } from '../server/xp-bank.mjs';
 import { activateAppDataFallback, appDataRoute, appLeagueEntry, moveLearningToLive, saveAppLeagueRow } from './_app-data.mjs';
 import { handleScheduledMock } from './_scheduled-mock.mjs';
@@ -33,7 +33,7 @@ import { handleStatsAction, STATS_ACTIONS } from './_question-stats.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
-const keys = new Map(); // room -> answers (they never change, so one read per room per server instance)
+const keys = new Map(); // room -> { answers, spare } (they never change, so one read per room per server instance)
 const MIRROR_AT = '_battleMirrorAt';
 
 function withoutMirrorAt(value) {
@@ -87,7 +87,7 @@ const clean = (value) => withoutMovePending(withoutMirrorAt(value));
  * battles used before. When those can't be read, battles carry on with a provisional record that
  * is merged with the old one later, instead of stopping until the daily reset.
  */
-function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null) {
+function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null, mainAdmin = null) {
   const mirror = async (path, value) => {
     if (!mirrorDb || mirrorDb === db) return;
     try { await mirrorDb.doc(path).set(withoutMirrorAt(value)); } catch { /* Keep the active battle responsive if a mirror is unavailable. */ }
@@ -109,18 +109,18 @@ function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null) 
     },
     async createRoom(room, key) {
       await db.doc(`battleKeys/${room.id}`).set(key, { exists: false });
-      keys.set(room.id, key.answers);
+      keys.set(room.id, { answers: key.answers, spare: key.spare ?? [] });
       await db.doc(`battleRooms/${room.id}`).set(withoutMirrorAt(room), { exists: false });
       await Promise.all([mirror(`battleKeys/${room.id}`, key), mirror(`battleRooms/${room.id}`, room)]);
     },
     async getKey(id) {
-      if (keys.has(id)) return { answers: keys.get(id) };
+      if (keys.has(id)) return keys.get(id);
       const { snap } = await read(`battleKeys/${id}`, 'key');
-      const answers = snap.exists ? snap.data().answers : null;
-      if (answers) keys.set(id, answers);
-      if (answers) void mirror(`battleKeys/${id}`, snap.data());
+      const key = snap.exists && snap.data().answers ? { answers: snap.data().answers, spare: snap.data().spare ?? [] } : null;
+      if (key) keys.set(id, key);
+      if (key) void mirror(`battleKeys/${id}`, snap.data());
       if (keys.size > 500) keys.delete(keys.keys().next().value);
-      return answers ? { answers } : null;
+      return key;
     },
     async getStats(uid) {
       const { snap, pending } = await read(`battleStats/${uid}`, 'stats');
@@ -141,7 +141,7 @@ function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null) 
       await Promise.all(rooms.map((room) => mirror(`battleRooms/${room.id}`, room)));
       return rooms;
     },
-    async notify(to, { from, fromName, roomId, course, count }) {
+    async notify(to, { from, fromName, roomId, course, count, mode }) {
       // The bell on the other player's account (the same shape the app writes).
       const id = `race_${roomId}`;
       await notificationDb.doc(`users/${to}/notifications/${id}`).set({
@@ -149,10 +149,14 @@ function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null) 
         from,
         fromName: fromName ?? '',
         roomId,
-        text: `challenged you to a ${count}-question ${course} battle`,
+        text: `challenged you to a ${count}-question ${course} ${mode === 'triple' ? 'triple threat' : mode === 'tag' ? 'tag team battle' : 'battle'}`,
         read: false,
         createdAt: new Date(),
       }, { exists: false });
+    },
+    /** Apex Coins for every 5th win in a row (they live on the account, in the main project). */
+    async payCoins(uid, roomId) {
+      if (mainAdmin) await payBattleStreak({ mainAdmin, uid, roomId });
     },
   };
 }
@@ -414,7 +418,6 @@ export default async function handler(req, res) {
     return res.status(200).json({ saved: true });
   }
 
-  const opponentUid = body.action === 'create' ? String(body.opponent?.uid ?? '') : '';
   try {
     const battleDb = battleAdmin?.db ?? admin.db;
     // Battles are no longer copied into grate-apex-3 on every read and write (owner, 2026-12-12):
@@ -422,60 +425,50 @@ export default async function handler(req, res) {
     const mirrorDb = null;
     // A challenge's bell note goes where bell notes live (grate-apex-8 once they moved there).
     const notificationsDb = alertsHomeIsEight() && alertsHomeAccount() ? restAdmin(alertsHomeAccount()).db : admin.db;
-    const store = firestoreStore(battleDb, notificationsDb, mirrorDb, mover);
+    const store = firestoreStore(battleDb, notificationsDb, mirrorDb, mover, admin);
     const base = origin(req);
-    // Both players' names come from their own profiles, never from what the app sends, and a
+    // Everyone's names come from their own profiles, never from what the app sends, and a
     // learner can't challenge someone who has blocked them (2026-11-10 audit).
-    if (body.action === 'create' && battleAdmin) {
-      if (!/^[A-Za-z0-9]{6,64}$/.test(opponentUid)) return res.status(400).json({ error: 'Choose who to battle.' });
-      const [mine, theirs] = await Promise.all([battleProfile(uid), battleProfile(opponentUid)]);
-      let other = theirs.snap;
-      let otherData = other.data?.() ?? {};
-      if (!battlesOnGrateApex4 && !other.exists && battleAdmin === appDataBackupAdmin && liveQuizAdmin) {
-        const fromLive = await liveQuizAdmin.db.doc(`battleProfiles/${opponentUid}`).get().catch(() => null);
-        if (fromLive?.exists) {
-          otherData = fromLive.data?.() ?? {};
-          await battleAdmin.db.doc(`battleProfiles/${opponentUid}`).set(otherData);
-          other = await battleAdmin.db.doc(`battleProfiles/${opponentUid}`).get();
+    if (body.action === 'create') {
+      const guests = invitedTo(body, uid).invited.map((person) => person.uid);
+      const usernameIn = (data) => (typeof data?.username === 'string' && data.username ? data.username : null);
+      const account = (id) => admin.db.doc(`users/${id}`).get().then((snap) => snap.data?.() ?? null).catch(() => null);
+      // The account's name, or its copy in grate-apex-7 when the main project can't be read.
+      const accountName = async (id) => usernameIn(await account(id)) ?? usernameIn((await usernameAdmin()?.db.doc(`feedUsers/${id}`).get().catch(() => null))?.data?.());
+      const blockedInAccount = async (id) => (await admin.db.doc(`blocks/${id}_${uid}`).get()).exists;
+
+      /** One invited learner: { name, blocked: [uids] }, or { error } when they can't be challenged. */
+      const guest = async (id) => {
+        if (!battleAdmin) return { name: await accountName(id), blocked: (await blockedInAccount(id).catch(() => false)) ? [uid] : [] };
+        const { snap, pending } = await battleProfile(id);
+        let known = snap.exists;
+        let settings = snap.data?.() ?? {};
+        if (!battlesOnGrateApex4 && !known && battleAdmin === appDataBackupAdmin && liveQuizAdmin) {
+          const fromLive = await liveQuizAdmin.db.doc(`battleProfiles/${id}`).get().catch(() => null);
+          if (fromLive?.exists) {
+            settings = fromLive.data?.() ?? {};
+            await battleAdmin.db.doc(`battleProfiles/${id}`).set(settings);
+            known = true;
+          }
         }
-      }
-      let settingsKnown = other.exists && Array.isArray(otherData.blocked);
-      if (!settingsKnown && theirs.pending) {
+        // Battle settings made since battles moved to grate-apex-4 hold no name: the account has it.
+        const name = usernameIn(settings) ?? await accountName(id);
+        if (known && Array.isArray(settings.blocked)) return { name, blocked: settings.blocked };
         // Their battle settings are still in the old project, which can't be read until its
         // daily reset. The account project's block list decides instead, so the battle goes on.
-        const [block, account] = await Promise.all([
-          admin.db.doc(`blocks/${opponentUid}_${uid}`).get(),
-          admin.db.doc(`users/${opponentUid}`).get().catch(() => null),
-        ]);
-        if (block.exists) return res.status(403).json({ error: 'You can’t challenge this learner.' });
-        const username = otherData.username ?? account?.data?.()?.username;
-        otherData = { ...otherData, ...(typeof username === 'string' ? { username } : {}), blocked: [] };
-        settingsKnown = true;
-      }
-      if (!settingsKnown) {
-        return res.status(503).json({ error: 'This learner needs to open Connect once so their battle settings can sync. Ask them to open Connect, then try again.' });
-      }
-      if (Array.isArray(otherData.blocked) && otherData.blocked.includes(uid)) return res.status(403).json({ error: 'You can’t challenge this learner.' });
-      // Battle settings made since battles moved to grate-apex-4 hold no name: the account has it.
-      const named = async (settings, id) => (typeof settings.username === 'string' && settings.username
-        ? settings
-        : { ...settings, username: (await admin.db.doc(`users/${id}`).get().catch(() => null))?.data?.()?.username });
-      const [profileData, opponentData] = await Promise.all([named(mine.snap.data?.() ?? {}, uid), named(otherData, opponentUid)]);
-      body = { ...body, name: typeof profileData.username === 'string' ? profileData.username : null, opponent: { ...(body.opponent ?? {}), name: typeof opponentData.username === 'string' ? opponentData.username : null } };
-    } else if (body.action === 'create') {
-      const opponentUid = String(body.opponent?.uid ?? '');
-      const known = /^[A-Za-z0-9]{6,64}$/.test(opponentUid);
-      const [profile, other, blocked] = await Promise.all([
-        admin.db.doc(`users/${uid}`).get().catch(() => null),
-        known ? admin.db.doc(`users/${opponentUid}`).get().catch(() => null) : null,
-        known ? admin.db.doc(`blocks/${opponentUid}_${uid}`).get().catch(() => null) : null,
-      ]);
-      if (blocked?.exists) return res.status(403).json({ error: 'You can’t challenge this learner.' });
-      const nameOf = (snap) => {
-        const name = snap?.data?.()?.username;
-        return typeof name === 'string' && name ? name : null;
+        if (pending) return { name, blocked: (await blockedInAccount(id)) ? [uid] : [] };
+        return { error: `${name ? `@${name}` : 'This learner'} needs to open Connect once so their battle settings can sync. Ask them to open Connect, then try again.` };
       };
-      body = { ...body, name: nameOf(profile), opponent: { ...(body.opponent ?? {}), name: nameOf(other) } };
+      const [myName, ...found] = await Promise.all([
+        battleAdmin ? battleProfile(uid).then(({ snap }) => usernameIn(snap.data?.()) ?? accountName(uid)) : accountName(uid),
+        ...guests.map(guest),
+      ]);
+      if (found.some((person) => person.blocked?.includes(uid))) return res.status(403).json({ error: guests.length > 1 ? 'You can’t challenge one of these learners.' : 'You can’t challenge this learner.' });
+      // Three or four players: nobody is put in a room with someone they have blocked.
+      if (found.some((person) => person.blocked?.some((id) => guests.includes(id)))) return res.status(403).json({ error: 'These learners can’t battle together. Choose someone else.' });
+      const missing = found.find((person) => person.error);
+      if (missing) return res.status(503).json({ error: missing.error });
+      body = { ...body, name: myName, names: Object.fromEntries(guests.map((id, i) => [id, found[i].name ?? ''])) };
     }
     const reply = await handleBattle({ uid, body, store, loadBank: (course) => loadBank(base, course) });
     return res.status(200).json(reply);
@@ -498,7 +491,7 @@ export default async function handler(req, res) {
           reason: 'live-battle-firestore-quota-exceeded',
         });
         if (route.battleRoute === 'grate-apex-3') {
-          const retryStore = firestoreStore(appDataBackupAdmin.db, alertsHomeIsEight() && alertsHomeAccount() ? restAdmin(alertsHomeAccount()).db : admin.db);
+          const retryStore = firestoreStore(appDataBackupAdmin.db, alertsHomeIsEight() && alertsHomeAccount() ? restAdmin(alertsHomeAccount()).db : admin.db, null, null, admin);
           const reply = await handleBattle({ uid, body, store: retryStore, loadBank: (course) => loadBank(origin(req), course) });
           return res.status(200).json({ ...reply, dataProject: 'grate-apex-3' });
         }

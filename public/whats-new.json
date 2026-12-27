@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-27-battle-modes",
+      "date": "2026-12-27",
+      "title": "Bigger XP battles",
+      "points": [
+        "Play one on one, triple threat or tag team, and see everyone's last 5 battles before you start.",
+        "Combos pay up to +8, a wrong answer costs 2, and a level battle goes to sudden death.",
+        "Build a win streak, take revenge within 24 hours, and beat your rival of the week."
+      ]
+    },
+    {
       "id": "2026-12-27-new-post-alerts",
       "date": "2026-12-27",
       "title": "Know when someone posts",

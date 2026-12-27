@@ -1,19 +1,21 @@
 // The XP battle referee (api/battle.mjs runs it on Vercel). The app never writes a
 // score: it sends each tap here, this marks it against answers only the server holds,
-// and writes the room that both players watch. So nobody can fake a score.
+// and writes the room that every player watches. So nobody can fake a score.
 //
-// Firestore (written only with the service account; firestore.grate-apex.rules lets the two
-// players read their room and everyone signed in read battle records):
-//   battleRooms/{id}   the room: players, questions (no answers), both players' live
+// Firestore (written only with the service account; firestore.grate-apex-4.rules lets a room's
+// players read it and everyone signed in read battle records):
+//   battleRooms/{id}   the room: players, questions (no answers), every player's live
 //                      progress and score, the result (answers revealed once it is over)
-//   battleKeys/{id}    the answers, never readable by the app
-//   battleStats/{uid}  a player's record, battle points, tier and last 15 battles
+//   battleKeys/{id}    { answers, spare }: the answers and the sudden death questions, never readable by the app
+//   battleStats/{uid}  a player's record, battle points, tier, win streak, last 15 battles, this
+//                      week's score against each one-on-one opponent, and open revenge matches
 //
 // Everything here goes through a small `store` (tests pass an in-memory one) and
 // `loadBank` (the course's public/battle-bank file), so the whole referee is tested
 // by tests/battle-race.test.mjs without a network.
 import {
-  accept, addToStats, answer, BattleError, COUNTS, decline, DIFFICULTIES, leave, newRoom, pickQuestions, publicRoom, ready, settle, tierFor,
+  accept, addToStats, answer, BattleError, COUNTS, decline, DIFFICULTIES, formOf, leave, MODES, newRoom, pickQuestions, pickSpares, publicRoom,
+  ready, revengeOpen, settle, suddenAnswer, tierFor, weekAgainst,
 } from '../api/_battle-rules.mjs';
 
 export { BattleError };
@@ -52,7 +54,7 @@ async function update(store, id, change) {
   throw new BattleError(503, 'The battle is busy. Try again.');
 }
 
-/** The record and tier of both players, updated once a battle has just ended. */
+/** Every player's record and tier, updated once a battle has just ended, and any streak coins paid. */
 async function recordResult(store, before, room) {
   if (room.status !== 'done' || before?.status === 'done') return;
   await Promise.all(room.players.map(async (uid) => {
@@ -60,11 +62,14 @@ async function recordResult(store, before, room) {
       const found = await store.getStats(uid);
       try {
         await store.saveStats(uid, addToStats(found?.stats, room, uid), found?.version ?? null);
-        return;
+        break;
       } catch (error) {
         if (error?.code !== 9 || attempt === ATTEMPTS - 1) throw error;
       }
     }
+    // The battle is already saved: a problem in the coins' project must not spoil the result.
+    const coins = room.bonuses?.[uid]?.find((bonus) => bonus.coins);
+    if (coins) await store.payCoins?.(uid, room.id).catch((error) => console.error('Battle streak coins failed:', error));
   }));
 }
 
@@ -77,17 +82,29 @@ function checkCourse(course) {
   return { kind, id, name: text(course.name, 60) || id, topicIds, topicNames };
 }
 
+/** Who is invited, in the order of MODES[mode].teams: { uid, name } each, all different and not the challenger. */
+export function invitedTo(body, uid) {
+  const mode = Object.hasOwn(MODES, String(body.mode ?? 'duel')) ? String(body.mode ?? 'duel') : null;
+  if (!mode) throw new BattleError(400, 'Choose a match type.');
+  const list = mode === 'duel' ? [body.opponent] : mode === 'tag' ? [body.partner, ...(Array.isArray(body.opponents) ? body.opponents : [])] : body.opponents;
+  const invited = (Array.isArray(list) ? list : []).map((person) => ({ uid: text(person?.uid, 64), name: text(body.names?.[person?.uid] ?? person?.name, 40) || null }));
+  if (invited.length !== MODES[mode].invited || invited.some((person) => !USER.test(person.uid))) {
+    throw new BattleError(400, mode === 'duel' ? 'Choose who to battle.' : mode === 'triple' ? 'Choose two people to battle.' : 'Choose a teammate and two people to battle.');
+  }
+  if (invited.some((person) => person.uid === uid)) throw new BattleError(400, 'Challenge someone else.');
+  if (new Set(invited.map((person) => person.uid)).size !== invited.length) throw new BattleError(400, 'Choose a different person for each place.');
+  return { mode, invited };
+}
+
 /**
  * One request from a signed-in player: { action, ... }. Returns the JSON to send back.
- * Actions: create, accept, decline, ready, answer, leave, get, mine.
+ * Actions: create, accept, decline, ready, answer, sudden, leave, get, mine.
  */
 export async function handleBattle({ uid, body, store, loadBank, now = () => Date.now() }) {
   const action = String(body?.action ?? '');
 
   if (action === 'create') {
-    const opponentUid = text(body.opponent?.uid, 64);
-    if (!USER.test(opponentUid)) throw new BattleError(400, 'Choose who to battle.');
-    if (opponentUid === uid) throw new BattleError(400, 'Challenge someone else.');
+    const { mode, invited } = invitedTo(body, uid);
     const count = Number(body.count);
     if (!COUNTS.includes(count)) throw new BattleError(400, 'Choose 10, 20 or 30 questions.');
     const difficulty = DIFFICULTIES.includes(body.difficulty) ? body.difficulty : 'mixed';
@@ -97,27 +114,35 @@ export async function handleBattle({ uid, body, store, loadBank, now = () => Dat
     const at = now();
     const id = roomId(at);
     const { questions, answers, note } = pickQuestions(bank, { topicIds: course.topicIds, difficulty, count, seed: id });
-    const [mine, theirs] = await Promise.all([store.getStats(uid), store.getStats(opponentUid)]);
-    const tiers = { [uid]: tierFor(mine?.stats?.points ?? 0).id, [opponentUid]: tierFor(theirs?.stats?.points ?? 0).id };
+    const spare = pickSpares(bank, { topicIds: course.topicIds, difficulty, seed: id, used: questions.map((question) => question.id) });
+    const players = [uid, ...invited.map((person) => person.uid)];
+    const records = await Promise.all(players.map((player) => store.getStats(player).then((found) => found?.stats ?? null)));
+    const each = (value) => Object.fromEntries(players.map((player, i) => [player, value(records[i], i)]));
+    const duel = mode === 'duel';
     const room = newRoom({
       id,
       now: at,
+      mode,
       challenger: { uid, name: text(body.name, 40) || null },
-      opponent: { uid: opponentUid, name: text(body.opponent?.name, 40) || null },
+      invited,
       course: { ...course, name: text(bank.name, 60) || course.name },
       count,
       difficulty,
       questions,
       note,
-      tiers,
+      tiers: each((stats) => tierFor(stats?.points ?? 0).id),
+      form: each((stats) => formOf(stats, at)),
+      // One on one: this week's score so far, and who is here for revenge.
+      week: duel ? weekAgainst(records[0], players[1], at) : null,
+      revenge: duel ? players.filter((_, i) => revengeOpen(records[i], players[1 - i], at)) : null,
       rematchOf: ID.test(String(body.rematchOf ?? '')) ? body.rematchOf : null,
     });
-    await store.createRoom(room, { answers, expiresAt: at + 60 * 60_000 });
+    await store.createRoom(room, { answers, spare, expiresAt: at + 60 * 60_000 });
     if (room.rematchOf) {
-      // Point the old room at the new one so the other player is taken to the rematch.
-      await update(store, room.rematchOf, (old) => (old.players.includes(uid) && old.players.includes(opponentUid) && !old.rematch ? { ...old, rematch: id } : old)).catch(() => undefined);
+      // Point the old room at the new one so the other players are taken to the rematch.
+      await update(store, room.rematchOf, (old) => (old.players.length === players.length && players.every((player) => old.players.includes(player)) && !old.rematch ? { ...old, rematch: id } : old)).catch(() => undefined);
     }
-    await store.notify?.(opponentUid, { from: uid, fromName: room.challenger.name ?? '', roomId: id, course: room.course.name, count, difficulty }).catch(() => undefined);
+    await Promise.all(invited.map((person) => store.notify?.(person.uid, { from: uid, fromName: room.challenger.name ?? '', roomId: id, course: room.course.name, count, difficulty, mode }).catch(() => undefined)));
     return { room: publicRoom(room), now: at };
   }
 
@@ -130,9 +155,9 @@ export async function handleBattle({ uid, body, store, loadBank, now = () => Dat
 
   const id = String(body?.id ?? '');
   if (!ID.test(id)) throw new BattleError(400, 'Bad battle.');
-  // Answers are needed to mark an answer and to reveal them at the end.
-  let answers = null;
-  const key = async () => (answers ??= (await store.getKey(id))?.answers ?? null);
+  // Answers are needed to mark an answer and to reveal them at the end; spares for sudden death.
+  let held = null;
+  const key = async () => (held ??= await store.getKey(id));
 
   if (action === 'get') {
     const found = await store.getRoom(id);
@@ -154,9 +179,14 @@ export async function handleBattle({ uid, body, store, loadBank, now = () => Dat
     leave: async (room, at) => leave(room, uid, at, await key()),
     answer: async (room, at) => {
       const pick = body.pick === 'skip' ? 'skip' : Number(body.pick);
-      const answersNow = await key();
-      if (!answersNow) throw new BattleError(500, 'The answers for this battle are missing.');
-      return answer(room, uid, { index: Number(body.index), pick }, at, answersNow);
+      const secret = await key();
+      if (!secret?.answers) throw new BattleError(500, 'The answers for this battle are missing.');
+      return answer(room, uid, { index: Number(body.index), pick }, at, secret);
+    },
+    sudden: async (room, at) => {
+      const secret = await key();
+      if (room.sudden && !secret?.spare?.length) throw new BattleError(500, 'The answers for this battle are missing.');
+      return suddenAnswer(room, uid, { round: Number(body.round), pick: Number(body.pick) }, at, secret);
     },
   };
   const step = steps[action];

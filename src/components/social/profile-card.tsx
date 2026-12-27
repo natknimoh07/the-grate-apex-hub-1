@@ -36,18 +36,34 @@ export function openProfileCard(uid: string | null | undefined) {
   setOpen(uid);
 }
 
-const pictures = new Map<string, Promise<string | null>>();
+type Account = { picture: string | null; username: string | null };
+const accounts = new Map<string, Promise<Account>>();
 
-/** A learner's profile picture from their account (cached), for places that only know their uid. */
-function pictureOf(uid: string) {
-  let promise = pictures.get(uid);
+/** A learner's picture and username from their account (cached), for places that only know their uid. */
+function accountOf(uid: string) {
+  let promise = accounts.get(uid);
   if (!promise) {
     promise = getDoc(doc(db, 'users', uid))
-      .then((snap) => (snap.data()?.avatar_url as string) || (snap.data()?.photo as string) || null)
-      .catch(() => null);
-    pictures.set(uid, promise);
+      .then((snap) => ({ picture: (snap.data()?.avatar_url as string) || (snap.data()?.photo as string) || null, username: (snap.data()?.username as string) || null }))
+      .catch(() => ({ picture: null, username: null }));
+    accounts.set(uid, promise);
   }
   return promise;
+}
+
+/** Usernames for people whose name did not come with the data: looks up only the missing ones. */
+export function useUsernames(people: readonly { uid: string; name: string | null | undefined }[]) {
+  const [found, setFound] = useState<Record<string, string>>({});
+  const missing = [...new Set(people.filter((person) => !person.name).map((person) => person.uid))].sort().join(',');
+  useEffect(() => {
+    if (!missing) return;
+    let live = true;
+    for (const uid of missing.split(',')) {
+      void accountOf(uid).then(({ username }) => { if (live && username) setFound((current) => ({ ...current, [uid]: username })); });
+    }
+    return () => { live = false; };
+  }, [missing]);
+  return (uid: string, name?: string | null) => name || found[uid] || null;
 }
 
 type AvatarProps = Parameters<typeof Avatar>[0];
@@ -60,7 +76,7 @@ export function PersonAvatar({ uid, ...avatar }: AvatarProps & { uid: string | n
   useEffect(() => {
     if (!uid || !needsPicture) return;
     let live = true;
-    void pictureOf(uid).then((uri) => { if (live) setFetched({ uid, uri }); });
+    void accountOf(uid).then(({ picture: uri }) => { if (live) setFetched({ uid, uri }); });
     return () => { live = false; };
   }, [uid, needsPicture]);
   const uri = avatar.uri ?? (fetched && fetched.uid === uid ? fetched.uri : null);

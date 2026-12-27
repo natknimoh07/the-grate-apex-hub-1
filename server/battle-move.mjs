@@ -9,7 +9,7 @@
 // waits for the reset, and nobody's earlier wins are hidden by a fresh record.
 //
 // api/battle.mjs uses this; tests/battle-move.test.mjs runs it against in-memory projects.
-import { tierFor } from '../api/_battle-rules.mjs';
+import { runOfWins, streakOf, tierFor } from '../api/_battle-rules.mjs';
 
 export const MOVE_PENDING = '_movePending';
 /** After a quota error the old project is left alone this long, so failing reads don't pile up. */
@@ -45,6 +45,12 @@ export function mergeMovedStats(old, provisional) {
     .sort((a, b) => number(b.at) - number(a.at))
     .slice(0, RECENT_MAX);
   merged.tier = tierFor(merged.points).id;
+  // Unbroken since the move started: the older run carries on. Otherwise the new record knows best.
+  merged.streak = number(fresh.losses) ? streakOf(fresh) : Math.max(streakOf(old) + streakOf(fresh), runOfWins(merged.recent));
+  merged.bestStreak = Math.max(number(old.bestStreak), number(fresh.bestStreak), merged.streak);
+  if (fresh.week) merged.week = fresh.week;
+  if (fresh.coinDay) merged.coinDay = fresh.coinDay;
+  if (old.revenge || fresh.revenge) merged.revenge = { ...(old.revenge ?? {}), ...(fresh.revenge ?? {}) };
   return merged;
 }
 

@@ -3,6 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { CourseCoverImage } from '@/components/learning/course-cover';
+import { flame, LastFive } from '@/components/social/battle-form';
+import { useUsernames } from '@/components/social/profile-card';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -13,8 +15,8 @@ import { Sheet } from '@/components/ui/sheet';
 import { Text, TextInput } from '@/components/ui/text';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { acceptBattle, type Battle, battleRecord, battleStatus, type BattleStatus, declineBattle, watchBattles } from '@/data/battles';
-import { available, BATTLE_RULES, type BankCourse, type BattleCount, type BattleDifficulty, DIFFICULTY_OPTIONS, difficultyName, tierFor } from '@/data/battle-race-rules';
-import { acceptRace, createRace, declineRace, loadBattleIndex, raceView, seedBattleBlockListToLive, type RaceRoom, type RaceStats, serverNow, watchMyRaces } from '@/data/battle-rooms';
+import { available, BATTLE_RULES, type BankCourse, type BattleCount, type BattleDifficulty, type BattleMode, DIFFICULTY_OPTIONS, difficultyName, MODE_OPTIONS, modeName, rivalOfWeek, tierFor } from '@/data/battle-race-rules';
+import { acceptRace, createRace, declineRace, loadBattleIndex, raceMode, type RacePlayer, raceView, seedBattleBlockListToLive, type RaceRoom, type RaceStats, serverNow, watchMyRaces } from '@/data/battle-rooms';
 import { announceBattleResult, announceRace } from '@/lib/web-push';
 import { readClassSelection } from '@/data/class-curriculum';
 import { BATTLE_COVER } from '@/data/course-covers';
@@ -22,7 +24,7 @@ import { locallyBlockedLearners } from '@/data/community';
 import { HB2_COURSES } from '@/data/hb2-study';
 import { legacyCoursesForClass } from '@/data/legacy-study';
 import { useProgress } from '@/data/progress';
-import { personName, predictLearners, searchLearners, useSocial, type SocialPerson } from '@/data/social';
+import { personName, predictLearners, refreshFriendPresence, searchLearners, useSocial, type SocialPerson } from '@/data/social';
 import { rankAndFilterCandidates } from '@/data/social-search';
 import { useAuth } from '@/hooks/use-auth';
 import { useExperience } from '@/hooks/use-experience';
@@ -48,8 +50,9 @@ export function BattlesCard() {
   const [open, setOpen] = useState(false);
   const [picking, setPicking] = useState(false);
   const [battles, setBattles] = useState<Battle[]>([]);
-  const [opponentId, setOpponentId] = useState<string | null>(null);
-  const [selectedOpponent, setSelectedOpponent] = useState<SocialPerson | null>(null);
+  const [mode, setMode] = useState<BattleMode>('duel');
+  // One place for each person to invite, in the order of PLACES[mode].
+  const [places, setPlaces] = useState<(Chosen | null)[]>([null]);
   const [friendSearchOpen, setFriendSearchOpen] = useState(false);
   const [friendSearch, setFriendSearch] = useState('');
   const [remoteResults, setRemoteResults] = useState<SocialPerson[]>([]);
@@ -146,7 +149,8 @@ export function BattlesCard() {
   }, [user?.user_metadata]);
 
   const defaultPeople = useMemo(() => {
-    const friends = social.people.filter((person) => person.relationship === 'friends');
+    // Friends who are online come first: they can accept within the 5 minutes.
+    const friends = social.people.filter((person) => person.relationship === 'friends').sort((a, b) => Number(b.isOnline) - Number(a.isOnline));
     return friends.length ? friends : social.people;
   }, [social.people]);
 
@@ -156,21 +160,57 @@ export function BattlesCard() {
     const local = predictLearners(trimmed, social.people);
     return rankAndFilterCandidates([...local, ...remoteResults], trimmed, 20);
   }, [friendSearch, defaultPeople, social.people, remoteResults]);
+  // Online dots are read again when the picker opens (at most every 10 minutes).
+  useEffect(() => { if (picking) void refreshFriendPresence(); }, [picking]);
+
+  const chooseMode = (next: BattleMode) => {
+    setMode(next);
+    // Whoever is already chosen stays, as an opponent.
+    const kept = places.filter((person): person is Chosen => Boolean(person));
+    setPlaces(PLACES[next].map((_, i) => kept[next === 'tag' ? i - 1 : i] ?? null));
+  };
+  /** Tapping someone puts them in the next free place, or takes them out again. */
+  const choose = (person: Chosen) => setPlaces((current) => {
+    if (current.some((item) => item?.userId === person.userId)) return current.map((item) => (item?.userId === person.userId ? null : item));
+    const free = current.indexOf(null);
+    const at = free === -1 ? current.length - 1 : free;
+    return current.map((item, i) => (i === at ? person : item));
+  });
+  const everyone = places.every(Boolean);
+
   const selectedCourse = courses.find((item) => `${item.kind}:${item.id}` === courseKey) ?? null;
   const record = battleRecord(battles, uid);
   const tier = tierFor(stats?.points ?? 0);
   const openRooms = rooms.filter((room) => room.open && !(room.status === 'invited' && serverNow() > room.expiresAt));
-  const waitingOnMe = openRooms.filter((room) => (room.status === 'invited' && room.opponent.uid === uid) || (room.status === 'lobby' && !room.ready?.[uid]) || room.status === 'live').length;
+  const waitingOnMe = openRooms.filter((room) => (room.status === 'invited' && room.challenger.uid !== uid && !room.accepted?.[uid]) || (room.status === 'lobby' && !room.ready?.[uid]) || room.status === 'live').length;
   const yourTurn = waitingOnMe + battles.filter((battle) => battleStatus(battle, uid) === 'waiting-for-you').length;
   // Open battles first; finished ones and the older battles are one switch away
   // (owner, 2026-10-24: not everything at once).
   const [view, setView] = useState<BattleView>('open');
   const recent = stats?.recent ?? [];
+  const rival = rivalOfWeek(stats?.week, serverNow());
+  const revenges = Object.entries(stats?.revenge ?? {}).filter(([, item]) => item.until > serverNow()).sort(([, a], [, b]) => a.until - b.until);
+  const nameOf = useUsernames([
+    ...openRooms.flatMap((room) => raceView(room, uid).people),
+    ...recent.flatMap((entry) => entry.against ?? [{ uid: entry.with, name: entry.withName }]),
+    ...(rival ? [{ uid: rival.uid, name: rival.name }] : []),
+    ...revenges.map(([id, item]) => ({ uid: id, name: item.name })),
+  ]);
+  const handle = (id: string, name?: string | null) => `@${nameOf(id, name) ?? '…'}`;
+  const handles = (people: readonly RacePlayer[]) => people.map((person) => handle(person.uid, person.name)).join(' and ');
+  /** Opens the picker with this person already chosen, one on one. */
+  const challenge = (id: string, name?: string | null) => {
+    const known = social.people.find((person) => person.userId === id);
+    setMode('duel');
+    setPlaces([{ userId: id, name: known ? personName(known) : handle(id, name), avatarUrl: known?.avatarUrl ?? null }]);
+    setPicking(true);
+  };
   const olderOpen = battles.filter((battle) => OPEN.has(battleStatus(battle, uid)));
 
   const bankCourse = bankIndex?.find((course) => course.id === selectedCourse?.id) ?? null;
   const topicOptions = useMemo(() => (bankCourse?.topics ?? []).map((topic) => ({ id: topic.id, name: topic.title })), [bankCourse]);
-  const supply = bankCourse ? available(bankCourse.topics, selectedTopicIds, difficulty) : null;
+  const allTopics = topicOptions.length > 0 && selectedTopicIds.length === topicOptions.length;
+  const supply = bankCourse && selectedTopicIds.length ? available(bankCourse.topics, selectedTopicIds, difficulty) : null;
   const rated = bankCourse ? bankCourse.topics.some((topic) => topic.easy + topic.medium + topic.hard > 0) : true;
 
   // The topics come from the battle bank, the same file the server picks questions from,
@@ -191,25 +231,22 @@ export function BattlesCard() {
   }, [picking, bankIndex]);
 
   async function send() {
-    const person =
-      (selectedOpponent && selectedOpponent.userId === opponentId)
-        ? selectedOpponent
-        : visiblePeople.find((item) => item.userId === opponentId) ??
-          social.people.find((item) => item.userId === opponentId) ??
-          remoteResults.find((item) => item.userId === opponentId);
     const course = selectedCourse;
-    if (!person || !course || busy) return;
+    if (!everyone || !course || !selectedTopicIds.length || busy) return;
     setBusy(true);
     setError(null);
     try {
       const selectedTopics = topicOptions.filter((topic) => selectedTopicIds.includes(topic.id));
+      const invite = places.map((person) => ({ uid: person!.userId }));
       const room = await createRace({
-        opponent: { uid: person.userId, name: person.username },
-        course: { kind: 'hb', id: course.id, name: course.name, topicIds: selectedTopicIds, topicNames: selectedTopics.map((topic) => topic.name) },
+        mode,
+        ...(mode === 'duel' ? { opponent: invite[0] } : mode === 'triple' ? { opponents: invite } : { partner: invite[0], opponents: invite.slice(1) }),
+        // Every topic is sent as an empty list, so the room just names the course.
+        course: { kind: 'hb', id: course.id, name: course.name, topicIds: allTopics ? [] : selectedTopicIds, topicNames: allTopics ? [] : selectedTopics.map((topic) => topic.name) },
         count,
         difficulty,
       });
-      void announceRace('race', room.id, person.userId); // their phone is alerted (best effort)
+      for (const person of invite) void announceRace('race', room.id, person.uid); // their phones are alerted (best effort)
       refreshRooms.current?.();
       setOpen(false);
       setPicking(false);
@@ -233,12 +270,12 @@ export function BattlesCard() {
         <CourseCoverImage cover={BATTLE_COVER} style={styles.cover} />
         <View style={styles.entryBody}>
           <Text style={styles.entryTitle}>Battles</Text>
-          <Text style={styles.entryText}>Race a friend through the same questions, live. Most XP wins.</Text>
+          <Text style={styles.entryText}>Race friends through the same questions, live. One on one, triple threat or tag team.</Text>
         </View>
         {yourTurn ? <Pill label={`${yourTurn} your turn`} tone="gold" /> : <Icon name="chevronRight" size={18} color={colors.textTertiary} />}
       </PressableCard>
 
-      <Sheet visible={open} onClose={() => { setOpen(false); setPicking(false); }} title={originals ? '⚔️ Battles' : 'Battles'} subtitle={`Race a friend through the same questions. Right +${BATTLE_RULES.right} XP, wrong ${BATTLE_RULES.wrong}. Most XP wins.`}>
+      <Sheet visible={open} onClose={() => { setOpen(false); setPicking(false); }} title={originals ? '⚔️ Battles' : 'Battles'} subtitle={`Race friends through the same questions. Right +${BATTLE_RULES.right} XP, wrong −${-BATTLE_RULES.wrong}. Most XP wins.`}>
         <View style={styles.stats}>
           <View>
             <Text style={styles.statLabel}>BATTLE TIER</Text>
@@ -249,11 +286,47 @@ export function BattlesCard() {
             <Text style={styles.statLabel}>RECORD</Text>
             <Text style={styles.statRecord}>{stats?.wins ?? 0}W · {stats?.losses ?? 0}L · {stats?.draws ?? 0}D</Text>
             <Text style={styles.tierNext}>{progress.xp.toLocaleString()} XP in all</Text>
+            <View style={styles.formRow}><LastFive last={recent.map((entry) => entry.result)} size={19} /></View>
           </View>
         </View>
+        {(stats?.streak ?? 0) >= BATTLE_RULES.flameFrom ? (
+          <Text style={styles.onFire}>{flame(stats?.streak).trim()} wins in a row{(stats!.streak! % BATTLE_RULES.coinStreak) ? ` · ${BATTLE_RULES.coinStreak - (stats!.streak! % BATTLE_RULES.coinStreak)} more for +${BATTLE_RULES.streakCoins} Apex Coins` : ''}</Text>
+        ) : null}
+        {rival && !picking ? (
+          <View style={[styles.item, styles.rival]}>
+            <View style={styles.flex}>
+              <Text style={styles.statLabel}>RIVAL OF THE WEEK</Text>
+              <Text style={styles.itemTitle}>You {rival.wins}, {handle(rival.uid, rival.name)} {rival.losses}</Text>
+              <Text style={styles.itemNote}>Starts again on Monday</Text>
+            </View>
+            <Button label="Battle" size="sm" onPress={() => challenge(rival.uid, rival.name)} />
+          </View>
+        ) : null}
+        {!picking ? revenges.slice(0, 3).map(([id, item]) => (
+          <View key={id} style={[styles.item, styles.rival]}>
+            <View style={styles.flex}>
+              <Text style={styles.itemTitle}>Take revenge on {handle(id, item.name)}</Text>
+              <Text style={styles.itemNote}>{`${Math.max(1, Math.ceil((item.until - serverNow()) / 3_600_000))} h left · win for +${BATTLE_RULES.revenge} XP more`}</Text>
+            </View>
+            <Button label="Revenge" size="sm" onPress={() => challenge(id, item.name)} />
+          </View>
+        )) : null}
 
         {picking ? (
           <View style={styles.picker}>
+            <Text style={styles.pickLabel}>Match type</Text>
+            <SegmentedControl label="Match type" value={mode} onChange={chooseMode} options={MODE_OPTIONS} />
+            <Text style={styles.itemNote}>{MODE_OPTIONS.find((option) => option.value === mode)!.hint}</Text>
+            {mode !== 'duel' ? (
+              <View style={styles.places}>
+                {PLACES[mode].map((label, i) => (
+                  <Interactive key={label} onPress={() => { const person = places[i]; if (person) choose(person); }} disabled={!places[i]} dimDisabled={false} accessibilityLabel={places[i] ? `${label}: ${places[i]!.name}. Tap to remove` : `${label}: not chosen yet`} style={[styles.place, places[i] && styles.chipOn]}>
+                    <Text style={styles.placeLabel}>{label}</Text>
+                    <Text style={places[i] ? styles.chipText : styles.placeEmpty} numberOfLines={1}>{places[i]?.name ?? 'Choose'}</Text>
+                  </Interactive>
+                ))}
+              </View>
+            ) : null}
             <View style={styles.sectionHeading}>
               <Text style={styles.pickLabel}>Who?</Text>
               <Button label={friendSearchOpen ? 'Close search' : 'Search friends'} variant="ghost" size="sm" icon={<Icon name="search" size={14} color={colors.textSecondary} />} onPress={() => { setFriendSearchOpen((open) => !open); setFriendSearch(''); }} />
@@ -273,21 +346,20 @@ export function BattlesCard() {
             {visiblePeople.length ? (
               <View style={styles.chips}>
                 {visiblePeople.map((person) => {
-                  const isSelected = opponentId === person.userId;
+                  const isSelected = places.some((item) => item?.userId === person.userId);
                   const isFriend = person.relationship === 'friends';
                   return (
                     <Interactive
                       key={person.userId}
-                      onPress={() => {
-                        setOpponentId(person.userId);
-                        setSelectedOpponent(person);
-                      }}
-                      accessibilityRole="radio"
+                      onPress={() => choose({ userId: person.userId, name: personName(person), avatarUrl: person.avatarUrl })}
+                      accessibilityRole={mode === 'duel' ? 'radio' : 'checkbox'}
                       accessibilityState={{ checked: isSelected }}
+                      accessibilityLabel={`${personName(person)}${person.isOnline ? ', online' : ''}`}
                       style={[styles.chip, isSelected && styles.chipOn]}
                     >
                       <Avatar uri={person.avatarUrl} name={personName(person)} size={22} />
                       <Text style={styles.chipText}>{personName(person)}</Text>
+                      {person.isOnline ? <View style={styles.online} /> : null}
                       {isFriend ? (
                         <Text style={styles.chipTag}>Friend</Text>
                       ) : person.username ? (
@@ -304,6 +376,8 @@ export function BattlesCard() {
             ) : (
               <Text style={styles.muted}>Search a name or username to challenge them.</Text>
             )}
+            {/* Someone chosen from a rival or revenge card may not be in the list below. */}
+            {mode === 'duel' && places[0] && !visiblePeople.some((person) => person.userId === places[0]!.userId) ? <Text style={styles.muted}>Chosen: {places[0].name}</Text> : null}
             <Text style={styles.pickLabel}>On what?</Text>
             <View style={styles.chips}>
               {courses.map((course) => {
@@ -317,22 +391,21 @@ export function BattlesCard() {
             </View>
             {selectedCourse ? (
               <>
-                <Text style={styles.pickLabel}>Topics (all are chosen until you pick some)</Text>
+                <View style={styles.sectionHeading}>
+                  <Text style={styles.pickLabel}>Topics{topicOptions.length ? ` (${selectedTopicIds.length} of ${topicOptions.length} chosen)` : ''}</Text>
+                  {topicOptions.length ? <Button label={allTopics ? 'Clear all' : 'All topics'} size="sm" variant={allTopics ? 'ghost' : 'secondary'} onPress={() => setSelectedTopicIds(allTopics ? [] : topicOptions.map((topic) => topic.id))} /> : null}
+                </View>
                 {topicsLoading ? <Text style={styles.muted}>Loading topics…</Text> : topicOptions.length ? (
                   <>
                     {topicOptions.length > 8 ? <TextInput value={topicSearch} onChangeText={setTopicSearch} placeholder="Find a topic" placeholderTextColor={colors.textTertiary} style={styles.searchInput} accessibilityLabel="Search battle topics" /> : null}
                     <ScrollView style={styles.topicList} nestedScrollEnabled>
                       <View style={styles.chips}>
                         {topicOptions.filter((topic) => topic.name.toLowerCase().includes(topicSearch.trim().toLowerCase())).map((topic) => {
-                          const selected = selectedTopicIds.length === 0 || selectedTopicIds.includes(topic.id);
+                          const selected = selectedTopicIds.includes(topic.id);
                           return (
                             <Interactive
                               key={topic.id}
-                              onPress={() => setSelectedTopicIds((current) => {
-                                if (current.length === 0) return topicOptions.filter((item) => item.id !== topic.id).map((item) => item.id);
-                                const next = current.includes(topic.id) ? current.filter((id) => id !== topic.id) : [...current, topic.id];
-                                return next.length === topicOptions.length ? [] : next;
-                              })}
+                              onPress={() => setSelectedTopicIds((current) => (current.includes(topic.id) ? current.filter((id) => id !== topic.id) : [...current, topic.id]))}
                               accessibilityRole="checkbox"
                               accessibilityState={{ checked: selected }}
                               style={[styles.chip, selected && styles.chipOn]}
@@ -343,6 +416,7 @@ export function BattlesCard() {
                         })}
                       </View>
                     </ScrollView>
+                    {!selectedTopicIds.length ? <Text style={styles.muted}>Tap the topics you want, or All topics.</Text> : null}
                   </>
                 ) : bankIndex ? <Text style={styles.muted}>This course has no battle questions yet.</Text> : null}
 
@@ -379,10 +453,10 @@ export function BattlesCard() {
                 {!rated ? <Text style={styles.muted}>This course's questions have no difficulty set yet, so its battles are Mixed.</Text> : null}
               </>
             ) : null}
-            <Text style={styles.muted}>{`They have ${BATTLE_RULES.inviteMinutes} minutes to accept. Then you both press Ready and start together.`}</Text>
+            <Text style={styles.muted}>{mode === 'duel' ? `They have ${BATTLE_RULES.inviteMinutes} minutes to accept. Then you both press Ready and start together.` : `Everyone has ${BATTLE_RULES.inviteMinutes} minutes to accept. Then you all press Ready and start together.`}</Text>
             <View style={styles.row}>
               <Button label="Cancel" variant="ghost" onPress={() => setPicking(false)} />
-              <Button label="Send challenge" onPress={() => void send()} loading={busy} disabled={!opponentId || !courseKey || topicsLoading || Boolean(supply && supply.total < count)} />
+              <Button label="Send challenge" onPress={() => void send()} loading={busy} disabled={!everyone || !selectedCourse || !selectedTopicIds.length || topicsLoading || Boolean(supply && supply.total < count)} />
             </View>
           </View>
         ) : (
@@ -407,20 +481,24 @@ export function BattlesCard() {
           <View style={styles.list}>
             {openRooms.length === 0 ? <Text style={styles.muted}>{picking ? 'No open battles.' : 'No open battles. Challenge a friend to get started.'}</Text> : null}
             {openRooms.map((room) => {
-              const { them, iAmChallenger } = raceView(room, uid);
+              const { rivals, mates, people, iAmChallenger } = raceView(room, uid);
               const left = room.expiresAt - serverNow();
+              const minutes = Math.max(0, Math.ceil(left / 60_000));
+              const invitedMe = room.status === 'invited' && !iAmChallenger && !room.accepted?.[uid];
+              const waiting = people.filter((person) => person.uid !== room.challenger.uid && !room.accepted?.[person.uid]);
+              const facing = `${mates.length ? `with ${handles(mates)} ` : ''}against ${handles(rivals)}`;
               const line = room.status === 'invited'
-                ? (iAmChallenger ? `Waiting for @${them.name ?? 'them'} · expires in ${Math.max(0, Math.ceil(left / 60_000))} min` : `From @${them.name ?? 'someone'} · ${Math.max(0, Math.ceil(left / 60_000))} min left to accept`)
-                : room.status === 'lobby' ? `Room open with @${them.name ?? 'them'} · ${room.ready?.[uid] ? 'you are ready' : 'press Ready'}` : `Live with @${them.name ?? 'them'}`;
+                ? (invitedMe ? `From ${handle(room.challenger.uid, room.challenger.name)} · ${minutes} min left to accept` : `Waiting for ${handles(waiting)} · expires in ${minutes} min`)
+                : room.status === 'lobby' ? `Room open ${facing} · ${room.ready?.[uid] ? 'you are ready' : 'press Ready'}` : `Live ${facing}`;
               return (
                 <View key={room.id} style={styles.item}>
                   <View style={styles.flex}>
-                    <Text style={styles.itemTitle}>{room.course.name} · {room.count} · {difficultyName(room.difficulty)}</Text>
+                    <Text style={styles.itemTitle}>{raceMode(room) === 'duel' ? '' : `${modeName(raceMode(room))} · `}{room.course.name} · {room.count} · {difficultyName(room.difficulty)}</Text>
                     <Text style={styles.muted}>{line}</Text>
                   </View>
-                  {room.status === 'invited' && !iAmChallenger ? (
+                  {invitedMe ? (
                     <View style={styles.row}>
-                      <Button label="Accept & join" size="sm" onPress={() => { void acceptRace(room.id).then(() => { void announceRace('race-accepted', room.id, them.uid); enter(room); }).catch((problem) => setError(friendlyError(problem, 'The battle could not be joined.'))); }} />
+                      <Button label="Accept & join" size="sm" onPress={() => { void acceptRace(room.id).then(() => { void announceRace('race-accepted', room.id, room.challenger.uid); enter(room); }).catch((problem) => setError(friendlyError(problem, 'The battle could not be joined.'))); }} />
                       <Button label="Decline" size="sm" variant="ghost" onPress={() => { void declineRace(room.id).then(() => refreshRooms.current?.()).catch((problem) => setError(friendlyError(problem, 'The challenge could not be declined.'))); }} />
                     </View>
                   ) : (
@@ -434,10 +512,10 @@ export function BattlesCard() {
           <View style={styles.list}>
             {recent.length === 0 ? <Text style={styles.muted}>Finished battles show here, with the score and the XP you earned.</Text> : null}
             {recent.map((entry) => (
-              <Interactive key={entry.id} onPress={() => { setOpen(false); router.push({ pathname: '/social/battle', params: { room: entry.id } } as never); }} style={styles.item} accessibilityLabel={`${entry.course} against @${entry.withName ?? 'someone'}: ${entry.result}`}>
+              <Interactive key={entry.id} onPress={() => { setOpen(false); router.push({ pathname: '/social/battle', params: { room: entry.id } } as never); }} style={styles.item} accessibilityLabel={`${entry.course} against ${handles(entry.against ?? [{ uid: entry.with, name: entry.withName }])}: ${entry.result}`}>
                 <View style={styles.flex}>
-                  <Text style={styles.itemTitle}>{entry.course} · {entry.count} · {difficultyName(entry.difficulty)}</Text>
-                  <Text style={styles.muted}>With @{entry.withName ?? 'someone'} · {entry.mine}–{entry.theirs} XP · +{entry.xp} XP earned</Text>
+                  <Text style={styles.itemTitle}>{(entry.mode ?? 'duel') === 'duel' ? '' : `${modeName(entry.mode)} · `}{entry.course} · {entry.count} · {difficultyName(entry.difficulty)}</Text>
+                  <Text style={styles.muted}>{entry.mates?.length ? `With ${handles(entry.mates)} against` : 'Against'} {handles(entry.against ?? [{ uid: entry.with, name: entry.withName }])} · {entry.mine}–{entry.theirs} XP · +{entry.xp} XP earned</Text>
                 </View>
                 <Pill label={entry.result === 'win' ? 'Won' : entry.result === 'loss' ? 'Lost' : 'Draw'} tone={entry.result === 'win' ? 'success' : entry.result === 'loss' ? 'error' : 'gold'} />
               </Interactive>
@@ -487,6 +565,8 @@ export function BattlesCard() {
   );
 }
 
+type Chosen = { userId: string; name: string; avatarUrl: string | null };
+const PLACES: Record<BattleMode, string[]> = { duel: ['Opponent'], triple: ['Opponent 1', 'Opponent 2'], tag: ['Your teammate', 'Opponent 1', 'Opponent 2'] };
 type BattleView = 'open' | 'recent' | 'earlier';
 // Still needs someone: a challenge to accept or decline, a turn to play, or a reply to come.
 const OPEN = new Set<BattleStatus>(['incoming-challenge', 'waiting-for-you', 'waiting-for-response', 'waiting-for-them']);
@@ -505,6 +585,15 @@ function createStyles(colors: ThemeColors) {
     statValue: { ...Type.title1, color: colors.text },
     statRecord: { fontSize: 18, fontWeight: '800', color: colors.text, marginTop: 4 },
     tierNext: { fontSize: 12, color: colors.textTertiary, marginTop: 2 },
+    formRow: { marginTop: 8 },
+    onFire: { fontSize: 13.5, fontWeight: '800', color: colors.text, marginBottom: 10 },
+    rival: { marginBottom: 10 },
+    itemNote: { fontSize: 12.5, color: colors.textTertiary },
+    places: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    place: { flexGrow: 1, flexBasis: 100, gap: 2, padding: 10, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    placeLabel: { fontSize: 11.5, fontWeight: '700', color: colors.textTertiary },
+    placeEmpty: { fontSize: 13, color: colors.textTertiary },
+    online: { width: 9, height: 9, borderRadius: 5, backgroundColor: '#22C55E' },
     warn: { color: colors.error },
     picker: { gap: 8 },
     sectionHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

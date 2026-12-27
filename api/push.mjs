@@ -35,6 +35,7 @@ import { adminToken, adminTokenOrNull } from './_admin.mjs';
 import { alertsHomeAccount, alertsHomeIsEight } from './_alerts-home.mjs';
 import { chatHomeAccount, chatHomeIsSix } from './_chat-home.mjs';
 import { restAdmin } from './_admin-rest.mjs';
+import { modeOf, nameIn, resultFor, teamOf, teamScore } from './_battle-rules.mjs';
 import { feedHomeAccount, feedHomeIsSeven, friendsOf } from './_feed-home.mjs';
 import { blockedWith, claimPostAlert, postPush, postRecipients, readAudience } from './_post-alerts.mjs';
 import { battleResultMessage, battleSide, BATTLE_ID, cheerPush, mergeDevices, pushAddress, USER_ID } from './_push-logic.mjs';
@@ -303,24 +304,30 @@ export default async function handler(req, res) {
     const to = String(body.to ?? '');
     if (!/^r[a-z0-9]{8,24}$/.test(roomId) || !USER_ID.test(to) || to === sender) return res.status(400).json({ error: 'Bad request.' });
     if (tooSoon(`${sender}:${kind}:${roomId}`, kind === 'race-result' ? 10 * 60_000 : 30_000)) return res.status(429).json({ error: 'Slow down.' });
-    // The room is readable by its two players; until those rules are published, read it with the service account.
+    // The room is readable by its players; until those rules are published, read it with the service account.
     const room = (await read(`battleRooms/${roomId}`, token)) ?? (admin ? await read(`battleRooms/${roomId}`, admin) : null);
     const players = Array.isArray(room?.players) ? room.players.map(String) : [];
     if (!room || !players.includes(sender) || !players.includes(to)) return res.status(403).json({ error: 'Not your battle.' });
     const other = await person(to);
-    const senderName = room.challenger?.uid === sender ? room.challenger?.name : room.opponent?.name;
+    const senderName = nameIn(room, sender);
     const who = typeof senderName === 'string' && senderName ? `@${senderName}` : 'Your friend';
     const course = String(room.course?.name ?? 'a course').slice(0, 40);
     const href = `/social/battle?room=${encodeURIComponent(roomId)}`;
     let payload = null;
     if (kind === 'race' && room.status === 'invited' && room.challenger?.uid === sender && Date.now() - Number(room.createdAt) < FRESH) {
-      payload = { title: `${who} challenged you to an XP battle`, body: `${course} · ${Number(room.count) || 10} questions. Accept within 5 minutes.` };
-    } else if (kind === 'race-accepted' && room.opponent?.uid === sender && (room.status === 'lobby' || room.status === 'live')) {
+      const mode = modeOf(room);
+      const title = mode === 'triple' ? `${who} challenged you to a triple threat`
+        : mode !== 'tag' ? `${who} challenged you to an XP battle`
+          : teamOf(room, to) === teamOf(room, sender) ? `${who} wants you on their team` : `${who} challenged you to a tag team battle`;
+      payload = { title, body: `${course} · ${Number(room.count) || 10} questions. Accept within 5 minutes.` };
+    } else if (kind === 'race-accepted' && room.challenger?.uid !== sender && (room.status === 'lobby' || room.status === 'live')) {
       payload = { title: `${who} joined your battle room`, body: `${course} is ready. Tap to join and press Ready.` };
+    } else if (kind === 'race-accepted' && room.status === 'invited' && room.accepted?.[sender]) {
+      payload = { title: `${who} accepted your challenge`, body: `${course} · waiting for everyone to accept.` };
     } else if (kind === 'race-result' && room.status === 'done') {
-      const mine = Number(room.sides?.[to]?.score) || 0;
-      const theirs = Number(room.sides?.[sender]?.score) || 0;
-      const outcome = room.winner === 'draw' ? 'It was a draw' : room.winner === to ? 'You won' : 'You lost';
+      const mine = teamScore(room, teamOf(room, to));
+      const theirs = teamScore(room, teamOf(room, sender));
+      const outcome = { draw: 'It was a draw', win: 'You won', loss: 'You lost' }[resultFor(room, to)];
       payload = { title: `${outcome} against ${who}`, body: `${course} · ${mine} – ${theirs} XP. Tap for the result.` };
     }
     if (!payload) return res.status(409).json({ error: 'Nothing to announce.' });

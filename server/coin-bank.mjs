@@ -5,9 +5,12 @@
 //   apex    +10  an Apex Challenge saved on the account, at least a second a question, once each
 //   topic   +5   a topic that exists, with its lessons done
 //   quest   +5   one of the daily quests, today (a day either side), at most five a day
+//   battle  +10  every 5th XP battle won in a row, once a day. Only the battle referee asks for it
+//                (payBattleStreak); an app that sends this kind is refused.
 //
 // Each kind also has a daily limit. Gifts, spending and refunds stay in the app: the rules can
 // check those completely. The entries are the same as before (users/{uid}/coinLog/{kind}_{ref}).
+import { STREAK_COINS } from '../api/_battle-rules.mjs';
 import { COIN_LESSONS, COIN_TOPICS } from './coin-catalog.mjs';
 
 export const COIN_AMOUNT = { lesson: 10, apex: 10, topic: 5, quest: 5 };
@@ -63,14 +66,21 @@ export async function handleCoinAction({ mainAdmin, liveAdmin, uid, body, now = 
   const kind = String(body.kind ?? '');
   const ref = String(body.ref ?? '');
   if (!Object.hasOwn(COIN_AMOUNT, kind) || !/^[A-Za-z0-9_-]{1,120}$/.test(ref)) return no(400, 'That reward does not exist.', 'unknown');
+  return pay({ mainAdmin, uid, kind, ref, amount: COIN_AMOUNT[kind], most: COIN_DAILY_LIMIT[kind], now, check: () => problemWith({ kind, ref, mainAdmin, liveAdmin, uid, now }) });
+}
+
+/** The coins for winning XP battles in a row (server/battle-referee.mjs decides when). */
+export const payBattleStreak = ({ mainAdmin, uid, roomId, now = Date.now() }) => pay({ mainAdmin, uid, kind: 'battle', ref: roomId, amount: STREAK_COINS, most: 1, now });
+
+/** Pays a reward once, within its daily limit. */
+async function pay({ mainAdmin, uid, kind, ref, amount, most, now, check = null }) {
   const { db } = mainAdmin;
   const entry = `${kind}_${ref}`;
   const logPath = `users/${uid}/coinLog/${entry}`;
   if ((await db.doc(logPath).get()).exists) return { status: 200, body: { balance: null } };
-  const problem = await problemWith({ kind, ref, mainAdmin, liveAdmin, uid, now });
+  const problem = await check?.();
   if (problem) return problem;
 
-  const amount = COIN_AMOUNT[kind];
   const today = dayOf(now);
   // Quests are counted by the day they belong to, so tomorrow's can't be taken today as well.
   const counter = kind === 'quest' ? `quest-${ref.slice(0, 10)}` : kind;
@@ -80,7 +90,7 @@ export async function handleCoinAction({ mainAdmin, liveAdmin, uid, body, now = 
     const saved = daySnap.exists ? daySnap.data() : {};
     // Quest counts are kept for the days a quest can still be claimed; the rest start again daily.
     const counts = Object.fromEntries(Object.entries(saved.counts ?? {}).filter(([name]) => (name.startsWith('quest-') ? name.slice(6) >= dayOf(now - 3 * DAY_MS) : saved.day === today)));
-    if ((Number(counts[counter]) || 0) >= COIN_DAILY_LIMIT[kind]) return no(429, 'You have earned the most coins of this kind for today. The rest are added another day.', 'daily-limit');
+    if ((Number(counts[counter]) || 0) >= most) return no(429, 'You have earned the most coins of this kind for today. The rest are added another day.', 'daily-limit');
     const balance = coinsOf(user.data()) + amount;
     try {
       await db.commit([
