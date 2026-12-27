@@ -24,7 +24,7 @@
 // Apex AI (api/chat.mjs), so the keys never reach the app:
 //   1. any OpenAI-compatible service (Groq by default): CHAT_API_KEY,
 //      optional CHAT_API_BASE and CHAT_MODEL
-//   2. Gemini: GEMINI_API_KEY (optional GEMINI_MODEL)
+//   2. Gemini: GEMINI_API_KEY, then GEMINI_API_KEY_2 (and _3, _4) when the first is used up (optional GEMINI_MODEL)
 // A provider that is missing or fails hands over to the next one.
 //  - the learner must be signed in (the ID token is verified against Google's
 //    keys for the grate-apex project, exactly like api/push.mjs);
@@ -36,7 +36,7 @@ import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 import { correctionsBlock, correctionsFor, handleChallenge } from './_ai-corrections.mjs';
 
-import { busyMessage, geminiCall, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
+import { busyMessage, GEMINI_KEY_NAMES, geminiCall, geminiKeyAt, hasGeminiKey, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
 import { GRADE_RULES, gradeBlock, parseGrade } from './_grade.mjs';
 import { JUDGE_RULES, judgeBlock, parseJudge } from './_judge.mjs';
 
@@ -171,8 +171,9 @@ async function openAiCompatible({ system, turns, maxTokens, json }) {
   return output;
 }
 
-async function gemini({ system, turns, maxTokens, json }) {
-  const key = process.env.GEMINI_API_KEY;
+// `index` picks GEMINI_API_KEY, GEMINI_API_KEY_2, ...: each key has its own free allowance.
+async function gemini({ system, turns, maxTokens, json }, index = 0) {
+  const key = geminiKeyAt(index);
   if (!key) return null;
   const generationConfig = { maxOutputTokens: maxTokens };
   if (json) generationConfig.responseMimeType = 'application/json';
@@ -183,7 +184,7 @@ async function gemini({ system, turns, maxTokens, json }) {
   };
   let data;
   try {
-    data = await geminiCall({ key, configured: process.env.GEMINI_MODEL, body, timeoutMs: 45_000, label: 'Lesson AI (Gemini)' });
+    data = await geminiCall({ key, keyTag: String(index), configured: process.env.GEMINI_MODEL, body, timeoutMs: 45_000, label: 'Lesson AI (Gemini)' });
   } catch (problem) {
     throw new ProviderError(problem instanceof ModelCallError && [429, 503].includes(problem.status) ? 'busy' : 'upstream', waitOf(problem));
   }
@@ -193,7 +194,7 @@ async function gemini({ system, turns, maxTokens, json }) {
   return output;
 }
 
-const PROVIDERS = [openAiCompatible, gemini];
+const PROVIDERS = [openAiCompatible, ...GEMINI_KEY_NAMES.map((_, index) => (request) => gemini(request, index))];
 
 // Tries each configured provider in turn; throws the last failure if none answers.
 // The error's retryAfterMs is the soonest a provider is back, set only when every
@@ -270,7 +271,7 @@ function parseCards(raw, count) {
 export default async function handler(req, res) {
   res.setHeader('cache-control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only.' });
-  if (!process.env.CHAT_API_KEY && !process.env.GEMINI_API_KEY) return res.status(503).json({ error: 'AI study help is not set up yet.', code: 'not-configured' });
+  if (!process.env.CHAT_API_KEY && !hasGeminiKey()) return res.status(503).json({ error: 'AI study help is not set up yet.', code: 'not-configured' });
 
   const token = String(req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
   let uid;

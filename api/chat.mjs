@@ -13,7 +13,7 @@
 //        CHAT_API_KEY   the key
 //        CHAT_API_BASE  default https://api.groq.com/openai/v1
 //        CHAT_MODEL     optional; otherwise the best model the key can use
-//   2. Gemini (the same GEMINI_API_KEY as api/ai.mjs):
+//   2. Gemini (the same GEMINI_API_KEY, then GEMINI_API_KEY_2, as api/ai.mjs):
 //        GEMINI_CHAT_MODEL  optional (default gemini-3.1-flash-lite)
 // Retired or overloaded models are skipped automatically (api/_ai-models.mjs).
 // Set whichever you have; at least one key is needed. Keys live in Vercel's
@@ -21,7 +21,7 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 import { correctionsBlock, correctionsFor, GENERAL_ID } from './_ai-corrections.mjs';
-import { busyMessage, geminiCall, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
+import { busyMessage, GEMINI_KEY_NAMES, geminiCall, geminiKeyAt, hasGeminiKey, ModelCallError, openAiCompatibleCall } from './_ai-models.mjs';
 
 const PROJECT = 'grate-apex';
 const KEYS = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'));
@@ -97,8 +97,9 @@ async function openAiCompatible(messages, maxTokens = 4096) {
   return output;
 }
 
-async function gemini(messages, maxTokens = 4096) {
-  const key = process.env.GEMINI_API_KEY;
+// `index` picks GEMINI_API_KEY, GEMINI_API_KEY_2, ...: each key has its own free allowance.
+async function gemini(messages, maxTokens = 4096, index = 0) {
+  const key = geminiKeyAt(index);
   if (!key) return null;
   const configured = process.env.GEMINI_CHAT_MODEL || process.env.GEMINI_MODEL;
   const contents = [];
@@ -109,7 +110,7 @@ async function gemini(messages, maxTokens = 4096) {
   }
   let data;
   try {
-    data = await geminiCall({ key, configured, body: { systemInstruction: { parts: [{ text: messages.find((m) => m.role === 'system')?.content ?? RULES }] }, contents, generationConfig: { maxOutputTokens: maxTokens } }, timeoutMs: 20_000, label: 'Apex AI (Gemini)' });
+    data = await geminiCall({ key, keyTag: String(index), configured, body: { systemInstruction: { parts: [{ text: messages.find((m) => m.role === 'system')?.content ?? RULES }] }, contents, generationConfig: { maxOutputTokens: maxTokens } }, timeoutMs: 20_000, label: 'Apex AI (Gemini)' });
   } catch (problem) {
     const status = problem instanceof ModelCallError ? problem.status : 0;
     throw new ProviderError([429, 503].includes(status) ? 'busy' : 'upstream', status, waitOf(problem));
@@ -122,13 +123,13 @@ async function gemini(messages, maxTokens = 4096) {
 
 const PROVIDERS = [
   ['primary', openAiCompatible],
-  ['gemini', gemini],
+  ...GEMINI_KEY_NAMES.map((_, index) => [index === 0 ? 'gemini' : `gemini-${index + 1}`, (messages, maxTokens) => gemini(messages, maxTokens, index)]),
 ];
 
 export default async function handler(req, res) {
   res.setHeader('cache-control', 'no-store');
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only.' });
-  if (!process.env.CHAT_API_KEY && !process.env.GEMINI_API_KEY) return res.status(503).json({ error: 'Apex AI is not set up yet.', code: 'not-configured' });
+  if (!process.env.CHAT_API_KEY && !hasGeminiKey()) return res.status(503).json({ error: 'Apex AI is not set up yet.', code: 'not-configured' });
 
   const token = String(req.headers.authorization ?? '').replace(/^Bearer\s+/i, '');
   let uid;

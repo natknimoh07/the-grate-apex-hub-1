@@ -206,6 +206,23 @@ export async function openAiCompatibleCall({ key, base = DEFAULT_BASE, configure
   throw last ?? new ModelCallError(404, 'no usable model');
 }
 
+/**
+ * The Gemini keys, in the order they are tried (setting names only: values stay in Vercel).
+ * A second key has its own free allowance, so when the first is used up the next answers.
+ */
+export const GEMINI_KEY_NAMES = ['GEMINI_API_KEY', 'GEMINI_API_KEY_2', 'GEMINI_API_KEY_3', 'GEMINI_API_KEY_4'];
+
+/** The key at this place in the list, or '' when that setting is empty. */
+export function geminiKeyAt(index, env = process.env) {
+  const name = GEMINI_KEY_NAMES[index];
+  return name ? String(env[name] ?? '').trim() : '';
+}
+
+/** True when at least one Gemini key is set. */
+export function hasGeminiKey(env = process.env) {
+  return GEMINI_KEY_NAMES.some((_, index) => geminiKeyAt(index, env));
+}
+
 /** Gemini's statuses worth trying another model for: gone, rate-limited, overloaded, failing. */
 const GEMINI_RETRY = new Set([404, 429, 500, 503, 504]);
 
@@ -213,9 +230,11 @@ const GEMINI_RETRY = new Set([404, 429, 500, 503, 504]);
  * POST …/models/{model}:generateContent, moving to another Flash model when one is
  * overloaded or gone. Returns the parsed JSON reply; throws ModelCallError otherwise.
  */
-export async function geminiCall({ key, configured, body, timeoutMs, label, fetchImpl = fetch, maxModels = 4 }) {
-  const id = (model) => `gemini|${model}`;
-  const all = unique([working.get('gemini'), configured, ...GEMINI_FALLBACKS]).filter((model) => !gone.has(id(model)));
+export async function geminiCall({ key, keyTag = '', configured, body, timeoutMs, label, fetchImpl = fetch, maxModels = 4 }) {
+  // Free allowances belong to each key, so what is learned about a model (resting, gone, working) is kept per key.
+  const workingId = keyTag ? `gemini#${keyTag}` : 'gemini';
+  const id = (model) => `${workingId}|${model}`;
+  const all = unique([working.get(workingId), configured, ...GEMINI_FALLBACKS]).filter((model) => !gone.has(id(model)));
   const models = all.filter((model) => !isResting(id(model))).slice(0, maxModels);
   let last = null;
   for (const model of models) {
@@ -226,8 +245,8 @@ export async function geminiCall({ key, configured, body, timeoutMs, label, fetc
       signal: AbortSignal.timeout(timeoutMs),
     });
     if (response.ok) {
-      if (working.get('gemini') !== model) console.log(`${label}: AI answered with ${model}`);
-      working.set('gemini', model);
+      if (working.get(workingId) !== model) console.log(`${label}: AI answered with ${model}`);
+      working.set(workingId, model);
       return response.json();
     }
     const detail = await response.text().catch(() => '');
@@ -236,7 +255,7 @@ export async function geminiCall({ key, configured, body, timeoutMs, label, fetc
     if (response.status === 404) gone.add(id(model));
     if (response.status === 429) rest(id(model), detail, response.headers?.get?.('retry-after'));
     if (!GEMINI_RETRY.has(response.status)) throw last;
-    if (working.get('gemini') === model) working.delete('gemini');
+    if (working.get(workingId) === model) working.delete(workingId);
   }
   const back = soonestBack(all.map(id));
   if (back != null && (!last || last.status === 429)) throw new ModelCallError(429, last?.detail ?? 'every model is resting', back);

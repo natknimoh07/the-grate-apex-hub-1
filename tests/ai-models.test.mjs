@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 
-import { busyMessage, geminiCall, isDailyLimit, isModelGone, limitWaitMs, ModelCallError, openAiCompatibleCall, rankChatModels, resetModelMemory } from '../api/_ai-models.mjs';
+import { busyMessage, geminiCall, geminiKeyAt, hasGeminiKey, isDailyLimit, isModelGone, limitWaitMs, ModelCallError, openAiCompatibleCall, rankChatModels, resetModelMemory } from '../api/_ai-models.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 const GONE = { error: { message: 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', type: 'invalid_request_error', code: 'model_not_found' } };
@@ -155,4 +155,26 @@ test('limit waits are read from Groq, Gemini and retry-after; the learner is tol
   assert.equal(busyMessage(17 * 60_000), 'The AI has used up its free allowance for now. Try again in about 20 minutes.');
   assert.equal(busyMessage(70 * 60_000), 'The AI has used up its free allowance for now. Try again in about an hour.');
   assert.equal(busyMessage(3 * 3_600_000), 'The AI has used up its free allowance for now. Try again in about 3 hours.');
+});
+
+// A second Gemini key has its own free allowance (GEMINI_API_KEY_2).
+test('the second Gemini key is read, and each key rests on its own', async () => {
+  assert.equal(hasGeminiKey({}), false);
+  assert.equal(hasGeminiKey({ GEMINI_API_KEY_2: 'b' }), true);
+  assert.equal(geminiKeyAt(0, { GEMINI_API_KEY: ' a ', GEMINI_API_KEY_2: 'b' }), 'a');
+  assert.equal(geminiKeyAt(1, { GEMINI_API_KEY: 'a', GEMINI_API_KEY_2: 'b' }), 'b');
+  assert.equal(geminiKeyAt(1, { GEMINI_API_KEY: 'a' }), '');
+
+  const USED_UP = { error: { code: 429, message: 'Quota exceeded for metric ... per day', status: 'RESOURCE_EXHAUSTED' } };
+  const asked = [];
+  const impl = async (url, init) => {
+    const key = init.headers['x-goog-api-key'];
+    asked.push(key);
+    return key === 'one' ? json(429, USED_UP) : json(200, { candidates: [{ content: { parts: [{ text: 'ok' }] } }] });
+  };
+  const call = (key, keyTag) => geminiCall({ key, keyTag, configured: 'gemini-3.1-flash-lite', body: {}, timeoutMs: 5000, label: 'test', fetchImpl: impl });
+  await assert.rejects(call('one', '0'), ModelCallError);
+  // key one's models are resting, but key two is still asked (resting is not shared between keys)
+  assert.ok((await call('two', '1')).candidates);
+  assert.ok(asked.includes('two'));
 });
