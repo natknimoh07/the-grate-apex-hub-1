@@ -38,8 +38,8 @@ export function LessonToolTabs<T extends string>({ tabs, active, onChange }: { t
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabs} style={styles.tabsWrap}>
       {tabs.map((tab) => {
         const on = tab.id === active;
-        // Ask AI glows so learners notice it (owner, 2026-12-26).
-        const lit = tab.id === 'ask';
+        // Ask AI and AI Tutor glow so learners notice them (owner, 2026-12-26 and 12-27).
+        const lit = tab.id === 'ask' || tab.id === 'tutor';
         const button = (
           <Interactive key={tab.id} onPress={() => onChange(tab.id)} disabled={tab.disabled} accessibilityRole="tab" accessibilityState={{ selected: on }} accessibilityLabel={tab.done ? `${tab.label}, done` : tab.label} style={({ hovered, pressed }) => [styles.tab, lit && styles.tabLit, on && styles.tabOn, hovered && !on && styles.tabHover, pressed && styles.tabPressed]}>
             <Icon name={tab.icon} size={15} color={on ? colors.onPrimary : lit ? colors.accentText : colors.textSecondary} />
@@ -47,7 +47,7 @@ export function LessonToolTabs<T extends string>({ tabs, active, onChange }: { t
             {tab.done ? <View style={styles.tick}><Icon name="check" size={10} color="#FFFFFF" strokeWidth={3} /></View> : null}
           </Interactive>
         );
-        return lit ? <Glow key={tab.id} name="ask-ai" color={colors.accentText} radius={999} active={!on}>{button}</Glow> : button;
+        return lit ? <Glow key={tab.id} name={tab.id === 'tutor' ? 'ai-tutor' : 'ask-ai'} color={colors.accentText} radius={999} active={!on}>{button}</Glow> : button;
       })}
     </ScrollView>
   );
