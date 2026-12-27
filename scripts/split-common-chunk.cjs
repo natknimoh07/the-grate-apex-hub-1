@@ -31,6 +31,7 @@ const TOPIC_FILE_DIRS = [
   'anatomy-drills',
   'figures/pictures',
   'figures/shapes',
+  'figures/tips',
   'figures',
 ];
 

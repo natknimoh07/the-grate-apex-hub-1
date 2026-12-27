@@ -15,7 +15,9 @@ const earn = (mainAdmin, kind, ref, liveAdmin = memoryAdmin(), now = NOW) => han
 
 describe('earned coins', () => {
   it('the list of lessons and topics is up to date (run scripts/build-coin-catalog.mjs)', async () => {
-    assert.equal(readFileSync(new URL('../server/coin-catalog.mjs', import.meta.url), 'utf8'), await coinCatalog());
+    // A Windows checkout turns the generated file's LF into CRLF (core.autocrlf), so compare the text itself.
+    const onDisk = readFileSync(new URL('../server/coin-catalog.mjs', import.meta.url), 'utf8');
+    assert.equal(onDisk.replace(/\r\n/g, '\n'), (await coinCatalog()).replace(/\r\n/g, '\n'));
   });
 
   it('pays for the sign language lessons too', async () => {

@@ -36,6 +36,34 @@ test('a pin that is only beside its printed label is never shown as an arrow on 
   assert.equal(at('cardiovascular-physiology:heart', 'Aorta'), false);
 });
 
+test('an arrow on a part whose pin is at its label uses a measured point: a real part, on the picture, not hidden by a cover', async () => {
+  const { TIPS_BY_TOPIC, figureTip } = await import('../src/data/figures/tips.ts');
+  const { figureShape } = await import('../src/data/figures/shapes.ts');
+  let count = 0;
+  for (const [topic, figures] of Object.entries(TIPS_BY_TOPIC)) {
+    for (const [name, rows] of Object.entries(figures)) {
+      const id = `${topic}:${name}`;
+      const figure = allFigures.find((item) => item.id === id);
+      assert.ok(figure, id);
+      assert.equal(new Set(rows.map((row) => row.split(' ')[0])).size, rows.length, `${id}: a part is listed twice`);
+      for (const row of rows) {
+        const spotId = row.split(' ')[0];
+        const spot = figure.spots.find((item) => item.id === spotId);
+        assert.ok(spot, `${id} ${spotId}`);
+        const tip = figureTip(id, spotId);
+        assert.ok(tip.x > 0 && tip.x < 1 && tip.y > 0 && tip.y < 1, `${id} ${row}`);
+        const covers = [...(figure.masks ?? []), ...figure.spots.flatMap((item) => item.boxes ?? [])];
+        assert.ok(!covers.some(([x, y, w, h]) => tip.x > x && tip.x < x + w && tip.y > y && tip.y < y + h), `${id} ${row}: hidden under a covered label`);
+        assert.equal(figureShape(id, spotId), null, `${id} ${spotId}: shaded parts need no arrow`);
+        const { tail } = pointerFor({ ...spot, ...tip }, figure, Math.max(figure.width, figure.height) * 0.13);
+        assert.ok(tail.x >= 0 && tail.x <= figure.width && tail.y >= 0 && tail.y <= figure.height, `${id} ${spotId}: arrow leaves the picture`);
+        count += 1;
+      }
+    }
+  }
+  assert.ok(count >= 850);
+});
+
 test('every shaded part belongs to a diagram, stays inside it, and covers its pin where the pin is on the part', async () => {
   const { SHAPES_BY_TOPIC, figureShape } = await import('../src/data/figures/shapes.ts');
   const traced = Object.entries(SHAPES_BY_TOPIC).flatMap(([topic, figures]) => Object.entries(figures).map(([name, parts]) => [`${topic}:${name}`, parts]));
