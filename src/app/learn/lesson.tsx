@@ -1,6 +1,7 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { BattleOnThis } from '@/components/social/battle-on-this';
 import { Text } from '@/components/ui/text';
 
 import { AskAiFab, AskAiPanel, LessonFlashcards } from '@/components/learning/ai-study';
@@ -419,6 +420,7 @@ function LessonPlayer({
             ) : null}
             <Button label="Back to topic" variant="ghost" onPress={() => router.push(routes.topic(topic.id))} />
           </View>
+          <BattleOnThis topicId={topic.id} />
         </Card>
       ) : null}
 

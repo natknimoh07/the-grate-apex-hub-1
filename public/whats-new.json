@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-27-battles-everywhere",
+      "date": "2026-12-27",
+      "title": "Battles, right where you are",
+      "points": [
+        "A challenge now pops up with Accept and Decline, wherever you are in the app. It waits while you do a quiz.",
+        "Challenge friends after a lesson or quiz, from their profile, or from the swords button in a chat.",
+        "Win and share the picture. The most wins in your class each week wears the crown on the new battle board."
+      ]
+    },
+    {
       "id": "2026-12-27-battle-modes",
       "date": "2026-12-27",
       "title": "Bigger XP battles",

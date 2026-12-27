@@ -25,7 +25,7 @@ export type RaceCourse = { kind: 'hb'; id: string; name: string; topicIds: strin
 export type RacePlayer = { uid: string; name: string | null };
 export type RaceResult = 'win' | 'loss' | 'draw';
 /** A player as the battle was made: the last 5 results (newest first) and their wins in a row. */
-export type RaceForm = { last: RaceResult[]; streak: number; bounty?: number };
+export type RaceForm = { last: RaceResult[]; streak: number; bounty?: number; crown?: boolean };
 export type RaceBonus = { kind: 'win' | 'revenge' | 'breaker' | 'giant' | 'streak'; xp?: number; points?: number; coins?: number; against?: string; streak?: number };
 /** Sudden death: one question, the first right answer wins. `past` keeps the ones played, with answers. */
 export type RaceSudden = {
@@ -155,8 +155,18 @@ export type CreateRace = {
 };
 
 export const createRace = (input: CreateRace) => call<{ room: RaceRoom }>('create', input).then((reply) => reply.room);
-export const acceptRace = (id: string) => call<{ room: RaceRoom }>('accept', { id }).then((reply) => reply.room);
-export const declineRace = (id: string) => call<{ room: RaceRoom }>('decline', { id }).then((reply) => reply.room);
+// Invites answered on this device, wherever that was, so the pop-up does not offer them again.
+let answered: readonly string[] = [];
+const answeredListeners = new Set<() => void>();
+export const answeredInvites = () => answered;
+export const watchAnsweredInvites = (listener: () => void) => { answeredListeners.add(listener); return () => { answeredListeners.delete(listener); }; };
+const answerInvite = (action: 'accept' | 'decline') => (id: string) => call<{ room: RaceRoom }>(action, { id }).then((reply) => {
+  answered = [...answered, id];
+  answeredListeners.forEach((listener) => listener());
+  return reply.room;
+});
+export const acceptRace = answerInvite('accept');
+export const declineRace = answerInvite('decline');
 export const readyRace = (id: string) => call<{ room: RaceRoom }>('ready', { id }).then((reply) => reply.room);
 export const leaveRace = (id: string) => call<{ room: RaceRoom }>('leave', { id }).then((reply) => reply.room);
 export const getRace = (id: string) => call<{ room: RaceRoom }>('get', { id }).then((reply) => reply.room);
@@ -167,6 +177,24 @@ export const syncBattleBlockListToLive = (blockedIds: readonly string[]) =>
 /** Seeds this signed-in learner's known blocks in the battle database without clearing existing entries. */
 export const seedBattleBlockListToLive = (blockedIds: readonly string[]) =>
   call<{ saved: boolean }>('seed-block-list', { blockedIds });
+
+export type BoardRow = { uid: string; name: string | null; wins: number; losses: number; draws: number; place: number };
+/** One table of the weekly board: a class ("HB2"), or "all". */
+export type BoardTable = { id: string; total: number; top: BoardRow[]; mine: BoardRow | null };
+/** Most battle wins since Monday. Asked for only when the board is opened. */
+export const loadBattleBoard = () => call<{ of: string; myClass: string | null; tables: BoardTable[] }>('board');
+
+export type BattleForm = { last: RaceResult[]; streak: number; tier: string; played: number; crown: boolean; week: { wins: number; losses: number } | null };
+const forms = new Map<string, { at: number; form: Promise<BattleForm> }>();
+/** Someone's battle form for their profile (kept for two minutes). */
+export function battleFormOf(uid: string): Promise<BattleForm> {
+  const kept = forms.get(uid);
+  if (kept && Date.now() - kept.at < 120_000) return kept.form;
+  const form = call<BattleForm>('record', { uid });
+  forms.set(uid, { at: Date.now(), form });
+  form.catch(() => forms.delete(uid));
+  return form;
+}
 
 /** Marks one answer (an option index, or 'skip') to my current question. */
 export const answerRace = (id: string, index: number, pick: number | 'skip') =>

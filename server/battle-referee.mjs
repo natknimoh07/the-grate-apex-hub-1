@@ -7,6 +7,7 @@
 //   battleRooms/{id}   the room: players, questions (no answers), every player's live
 //                      progress and score, the result (answers revealed once it is over)
 //   battleKeys/{id}    { answers, spare }: the answers and the sudden death questions, never readable by the app
+//   battleBoards/{Monday}  everyone's wins that week (server only; read through the `board` action)
 //   battleStats/{uid}  a player's record, battle points, tier, win streak, last 15 battles, this
 //                      week's score against each one-on-one opponent, and open revenge matches
 //
@@ -14,8 +15,8 @@
 // `loadBank` (the course's public/battle-bank file), so the whole referee is tested
 // by tests/battle-race.test.mjs without a network.
 import {
-  accept, addToStats, answer, answerRaise, BattleError, BOUNTY_BACK_MS, COUNTS, decline, DIFFICULTIES, FLAME_FROM, formOf, goAllIn, holdOf, leave, MODES, MOST_BOUNTIES, MOST_STAKE, newRoom, pickQuestions, pickSpares, publicRoom,
-  raise, ready, revengeOpen, settle, STAKE_KINDS, STAKES, streakOf, suddenAnswer, tierFor, weekAgainst,
+  accept, addToBoard, addToStats, answer, answerRaise, BattleError, boardFor, BOUNTY_BACK_MS, COUNTS, decline, DIFFICULTIES, FLAME_FROM, formOf, goAllIn, holdOf, leave, MODES, MOST_BOUNTIES, MOST_STAKE, newRoom, pickQuestions, pickSpares, publicRoom,
+  raise, ready, revengeOpen, settle, STAKE_KINDS, STAKES, streakOf, suddenAnswer, tierFor, weekAgainst, wearsCrown, weekOf,
 } from '../api/_battle-rules.mjs';
 
 export { BattleError };
@@ -103,8 +104,26 @@ async function recordResult(store, before, room) {
     const coins = room.bonuses?.[uid]?.find((bonus) => bonus.coins);
     if (coins) await store.payCoins?.(uid, room.id).catch((error) => console.error('Battle streak coins failed:', error));
   }));
+  // The board is a bonus: a problem with it must not spoil the result.
+  await recordOnBoard(store, room).catch((error) => console.error('Battle board failed:', error));
   // Written on the room before anything is paid, so a payment that fails is tried again later.
   return claims.length ? (await update(store, room.id, (current) => ({ ...current, claims }))).room : room;
+}
+
+/** This week's board with the battle added: one read and one write a battle, and a class looked up once a week. */
+async function recordOnBoard(store, room) {
+  if (!store.getBoard) return;
+  const week = weekOf(room.endedAt);
+  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+    const found = await store.getBoard(week);
+    const fresh = room.players.filter((uid) => !found?.board?.rows?.[uid]);
+    const classOf = Object.fromEntries(await Promise.all(fresh.map(async (uid) => [uid, await store.classOf(uid).catch(() => null)])));
+    try {
+      return await store.saveBoard(week, addToBoard(found?.board, room, classOf), found?.version ?? null);
+    } catch (error) {
+      if (![6, 9].includes(error?.code) || attempt === ATTEMPTS - 1) throw error;
+    }
+  }
 }
 
 /** A finished or cancelled battle that still has coins to hand over. */
@@ -234,13 +253,30 @@ export function invitedTo(body, uid) {
 /**
  * One request from a signed-in player: { action, ... }. Returns the JSON to send back.
  * Actions: create, accept, decline, ready, answer, sudden, leave, get, mine,
- * raise, match, fold, allin, and stakes, bounty, bounty-back (about the player, not a room).
+ * raise, match, fold, allin, board (this week's most wins), record (someone's form, for their profile), and stakes, bounty, bounty-back (about the player, not a room).
  */
 export async function handleBattle({ uid, body, store, loadBank, now = () => Date.now() }) {
   const action = String(body?.action ?? '');
   if (action === 'stakes') return { stats: await changeStats(store, uid, (stats) => ({ ...stats, noStakes: body.off === true })), now: now() };
   if (action === 'bounty') return placeBounty({ store, uid, body, now: now() });
   if (action === 'bounty-back') return takeBountyBack({ store, uid, body, now: now() });
+
+  if (action === 'board') {
+    const at = now();
+    const found = await store.getBoard?.(weekOf(at));
+    return { ...boardFor(found?.board, uid), of: weekOf(at), now: at };
+  }
+  if (action === 'record') {
+    const who = text(body.uid, 64);
+    if (!USER.test(who)) throw new BattleError(400, 'Choose someone.');
+    const at = now();
+    const [found, board] = await Promise.all([store.getStats(who), store.getBoard?.(weekOf(at)).catch(() => null)]);
+    const stats = found?.stats;
+    const { last, streak } = formOf(stats, at);
+    // Their score against me this week, turned round to my side.
+    const week = weekAgainst(stats, uid, at);
+    return { last, streak, tier: tierFor(stats?.points ?? 0).id, played: stats?.played ?? 0, crown: wearsCrown(board?.board, who), week: week ? { wins: week.losses, losses: week.wins } : null, now: at };
+  }
 
   if (action === 'create') {
     const { mode, invited } = invitedTo(body, uid);
@@ -261,7 +297,10 @@ export async function handleBattle({ uid, body, store, loadBank, now = () => Dat
     const { questions, answers, note } = pickQuestions(bank, { topicIds: course.topicIds, difficulty, count, seed: id });
     const spare = pickSpares(bank, { topicIds: course.topicIds, difficulty, seed: id, used: questions.map((question) => question.id) });
     const players = [uid, ...invited.map((person) => person.uid)];
-    const records = await Promise.all(players.map((player) => store.getStats(player).then((found) => found?.stats ?? null)));
+    const [board, ...records] = await Promise.all([
+      Promise.resolve(store.getBoard?.(weekOf(at))).then((found) => found?.board ?? null).catch(() => null),
+      ...players.map((player) => store.getStats(player).then((found) => found?.stats ?? null)),
+    ]);
     const each = (value) => Object.fromEntries(players.map((player, i) => [player, value(records[i], i)]));
     const duel = mode === 'duel';
     if (stake) {
@@ -283,7 +322,7 @@ export async function handleBattle({ uid, body, store, loadBank, now = () => Dat
       questions,
       note,
       tiers: each((stats) => tierFor(stats?.points ?? 0).id),
-      form: each((stats) => formOf(stats, at)),
+      form: Object.fromEntries(players.map((player, i) => [player, { ...formOf(records[i], at), ...(wearsCrown(board, player) ? { crown: true } : {}) }])),
       // One on one: this week's score so far, and who is here for revenge.
       week: duel ? weekAgainst(records[0], players[1], at) : null,
       revenge: duel ? players.filter((_, i) => revengeOpen(records[i], players[1 - i], at)) : null,

@@ -7,8 +7,8 @@ import { Platform } from 'react-native';
 
 const KEY = 'grateapex_return_to';
 
-/** Only links into the study pages are kept (never login, settings or anything odd). */
-export const isReturnPath = (path: string) => /^\/learn\/[a-z-]+(\?[^#\s]*)?$/.test(path);
+/** Only links into the study pages, or to a new battle (a shared win), are kept (never login, settings or anything odd). */
+export const isReturnPath = (path: string) => /^\/(learn\/[a-z-]+(\?[^#\s]*)?|social\?battle=[a-z0-9-]+)$/.test(path);
 
 export function rememberReturnTo() {
   if (Platform.OS !== 'web' || typeof window === 'undefined') return;

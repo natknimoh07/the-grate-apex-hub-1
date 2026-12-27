@@ -15,7 +15,7 @@
 // grate-apex-2), and older copies can still sit in the project a learner used before. So every
 // project in `deps.otherProjects` is cleared of the learner's own records first:
 //   xpLedgers/{uid} with every subcollection · learningMoves/{uid} · leagueEntries/{uid} and their
-//   row in that week's and last week's leagueTables · battleStats/{uid} · battleProfiles/{uid} ·
+//   row in that week's and last week's leagueTables · battleStats/{uid} · battleProfiles/{uid} · battleBoards rows ·
 //   scheduledMockAttempts/{mock}/learners/{uid} · their Live Quiz participant and answer documents.
 // Not removed there: battle rooms and Live Quiz sessions, which belong to the other players too.
 // Order: data first, login last — if anything fails, the request can simply be
@@ -172,6 +172,16 @@ export async function deleteFromProject({ db, FieldValue, name, username }, uid,
   await db.recursiveDelete(ledger);
   documents += 1;
   await gone(db.doc(`learningMoves/${uid}`));
+
+  // Their row on this week's and last week's battle boards.
+  const monday = Date.now() - ((new Date().getUTCDay() + 6) % 7) * 86_400_000;
+  for (const at of [monday, monday - 7 * 86_400_000]) {
+    const board = db.doc(`battleBoards/${new Date(at).toISOString().slice(0, 10)}`);
+    if (Object.hasOwn((await board.get()).data?.()?.rows ?? {}, uid)) {
+      await board.update({ [`rows.${uid}`]: FieldValue.delete() });
+      documents += 1;
+    }
+  }
 
   // Battles and mocks: the learner's own documents. Rooms stay, as the opponent shares them.
   for (const path of [`battleStats/${uid}`, `battleProfiles/${uid}`]) await gone(db.doc(path));

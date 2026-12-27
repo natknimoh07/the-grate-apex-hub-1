@@ -7,6 +7,8 @@ import test from 'node:test';
 
 import { deleteAccount, deleteFromProject } from '../server/account-deletion.mjs';
 
+// This week's battle board.
+const MONDAY = new Date(Date.now() - ((new Date().getUTCDay() + 6) % 7) * 86_400_000).toISOString().slice(0, 10);
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const DELETE = Symbol('delete');
 const FieldValue = { delete: () => DELETE };
@@ -64,6 +66,7 @@ test('a project loses the learner\'s learning, league, battle, mock and Live Qui
     'battleStats/me': { wins: 2 },
     'battleProfiles/me': { name: 'me' },
     'battleStats/friend': { wins: 1 },
+    [`battleBoards/${MONDAY}`]: { of: MONDAY, rows: { me: { wins: 3 }, friend: { wins: 1 } } },
     'battleRooms/r1': { players: ['me', 'friend'] },
     'scheduledMockAttempts/algebra/learners/me': { index: 1 },
     'scheduledMockAttempts/algebra/learners/friend': { index: 2 },
@@ -77,6 +80,7 @@ test('a project loses the learner\'s learning, league, battle, mock and Live Qui
   const count = await deleteFromProject(project, 'me', ['algebra']);
   const left = [...project.docs.keys()].sort();
   assert.deepEqual(left, [
+    `battleBoards/${MONDAY}`,
     'battleRooms/r1',
     'battleStats/friend',
     'leagueEntries/friend',

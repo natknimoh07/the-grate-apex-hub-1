@@ -3,6 +3,7 @@ import { type ReactNode, useEffect, useState, useSyncExternalStore } from 'react
 import { type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 import { doc, getDoc } from 'firebase/firestore';
 
+import { BattleButton, BattleFormLine } from '@/components/social/battle-profile';
 import { Avatar } from '@/components/ui/avatar';
 import { EnlargeableAvatar } from '@/components/ui/avatar-lightbox';
 import { Button } from '@/components/ui/button';
@@ -50,6 +51,9 @@ function accountOf(uid: string) {
   }
   return promise;
 }
+
+/** A learner's profile picture (cached), or null. */
+export const pictureOf = (uid: string) => accountOf(uid).then(({ picture }) => picture);
 
 /** Usernames for people whose name did not come with the data: looks up only the missing ones. */
 export function useUsernames(people: readonly { uid: string; name: string | null | undefined }[]) {
@@ -103,6 +107,7 @@ export function ProfileCardHost() {
 
 function ProfileCardSheet({ uid, onClose }: { uid: string | null; onClose: () => void }) {
   const styles = useThemedStyles(createStyles);
+  const mine = useAuth().user?.uid === uid;
   const [profile, setProfile] = useState<PublicProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -167,10 +172,12 @@ function ProfileCardSheet({ uid, onClose }: { uid: string | null; onClose: () =>
             <Text style={styles.meta}>{[shown.classLabel, rank ? `Level ${rank.level} · ${rank.title}` : null, shown.totalXp != null ? `${shown.totalXp.toLocaleString()} XP` : null].filter(Boolean).join(' · ')}</Text>
           ) : null}
           {shown.bio ? <Text style={styles.bio}>{shown.bio}</Text> : null}
+          {mine ? null : <BattleFormLine uid={shown.userId} name={shown.username} />}
           {error ? <Text style={styles.error}>{error}</Text> : null}
           <View style={styles.actions}>
             <Button label={shown.iFollow ? 'Following' : shown.followsMe ? 'Follow back' : 'Follow'} variant={shown.iFollow ? 'secondary' : 'primary'} size="sm" loading={busy} onPress={() => void toggleFollow()} />
             {friends ? <Button label="Message" variant="secondary" size="sm" onPress={() => go({ pathname: '/social/message', params: { friend: shown.userId, name } } as never)} /> : null}
+            {mine ? null : <BattleButton person={{ userId: shown.userId, name, avatarUrl: shown.avatarUrl }} onPress={onClose} />}
             <Button label="View profile" variant="ghost" size="sm" onPress={() => go(routes.profile(shown.userId))} />
           </View>
         </View>

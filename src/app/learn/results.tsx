@@ -6,6 +6,7 @@ import { useSprintRecord } from '@/data/sprint-record';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { lazy, Suspense, useCallback, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { BattleOnThis } from '@/components/social/battle-on-this';
 import { Text } from '@/components/ui/text';
 
 import { MemoryStateBadge } from '@/components/learning/memory-ui';
@@ -529,6 +530,8 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
           ))}
         </Card>
       ) : null}
+
+      <BattleOnThis topicId={topic?.id} lessonId={attempt.lessonId} courseId={attempt.courseId} />
 
       <View style={styles.actions}>
         {attempt.wrongQuestionIds.length > 0 && attempt.kind !== 'apex' ? (

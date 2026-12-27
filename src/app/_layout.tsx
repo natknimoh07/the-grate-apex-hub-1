@@ -21,6 +21,7 @@ import { CoinGiftSync } from '@/components/coin-gift-sync';
 import { ExperienceSync } from '@/components/experience/experience-sync';
 import { LearningSync } from '@/components/learning/learning-sync';
 import { DeviceNotificationBridge } from '@/components/notifications';
+import { BattleInvitePopup } from '@/components/social/battle-invite-popup';
 import { PageTitle } from '@/components/page-title';
 import { StreakCelebrationWatcher } from '@/components/streak-celebration-watcher';
 import { EXPERIENCES_ENABLED, heldExperience, isExperienceSkippedInMemory, loadExperienceSkipped, needsExperience, saveHeldExperience } from '@/data/experience';
@@ -298,6 +299,7 @@ export default function TabLayout() {
               <QuickFind />
               <AchievementWatcher />
               <DeviceNotificationBridge />
+              <BattleInvitePopup />
               <StreakCelebrationWatcher />
             </AppGuard>
           ) : (

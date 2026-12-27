@@ -4,6 +4,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 
 import { Arena, Countdown, Rule } from '@/components/learning/apex-arena';
 import { flame, LastFive } from '@/components/social/battle-form';
+import { ShareWin } from '@/components/social/battle-share-win';
 import { PersonAvatar, useUsernames } from '@/components/social/profile-card';
 import { Button } from '@/components/ui/button';
 import { Interactive } from '@/components/ui/interactive';
@@ -18,6 +19,7 @@ import {
   acceptRace, type AnswerResult, answerRace, answerRaise, answerSudden, createRace, declineRace, getRace, goAllIn, leaveRace, leaveRaceSoon, placeBounty, type RaceBonus, raceHold, raceMode, type RacePlayer,
   type RaceRoom, type RaceSide, raceStake, type RaceTeam, raceView, raiseRace, readyRace, samePlayers, serverNow, watchRace,
 } from '@/data/battle-rooms';
+import { winCard } from '@/data/battle-win-rules';
 import { awardXp } from '@/data/progress';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -168,7 +170,7 @@ function Versus({ room, uid, styles, status }: Pick<Shared, 'room' | 'uid' | 'st
     return (
       <View key={player.uid} style={[styles.side, small && styles.sideSmall]}>
         <PersonAvatar uid={player.uid} name={player.name ?? label} size={small ? 56 : 76} ring="gold" />
-        <Text style={[styles.name, small && styles.nameSmall]} numberOfLines={1}>{label}{flame(form?.streak)}</Text>
+        <Text style={[styles.name, small && styles.nameSmall]} numberOfLines={1}>{form?.crown ? '👑 ' : ''}{label}{flame(form?.streak)}</Text>
         {form ? <LastFive last={form.last} size={small ? 15 : 21} onDark /> : null}
         {room.tiers?.[player.uid] ? <Text style={styles.tier}>{tierName(room.tiers[player.uid])} tier</Text> : null}
         {status ? <View style={styles.statusPill}><Pill label={status === 'ready' ? (done ? 'Ready' : 'Not ready') : done ? 'Accepted' : 'Invited'} tone={done ? 'success' : 'neutral'} /></View> : null}
@@ -811,6 +813,7 @@ function Results({ room, uid, busy, error, act, apply, styles }: Shared) {
         <Button label={review ? 'Hide answers' : 'See the answers'} onDark variant="secondary" onPress={() => setReview((open) => !open)} />
         <Button label="Back to Connect" onDark variant="ghost" onPress={() => router.replace('/social')} />
       </View>
+      {result === 'win' ? <ShareWin courseId={room.course.id} card={winCard({ sides: teams.map((team) => ({ mine: team.mine, score: team.score, people: team.players })), course: room.course.name, count: room.count, ended: Math.max(0, ...rivals.map((rival) => room.form?.[rival.uid]?.streak ?? 0)) })} /> : null}
       {review ? (
         <View style={styles.review}>
           {room.questions.map((question, i) => {

@@ -2,7 +2,7 @@
 // every action here with the learner's sign-in token; server/battle-referee.mjs marks
 // answers against keys only this server can read and writes the room every player watches.
 //
-//   POST /api/battle  { action: 'create' | 'accept' | 'decline' | 'ready' | 'answer' | 'sudden' | 'leave' | 'get' | 'mine', ... }
+//   POST /api/battle  { action: 'create' | 'accept' | 'decline' | 'ready' | 'answer' | 'sudden' | 'leave' | 'get' | 'mine' | 'board' | 'record', ... }
 //
 // Auth is verified against FIREBASE_SERVICE_ACCOUNT. Battle state lives in grate-apex-4
 // (GRATE_APEX_4_SERVICE_ACCOUNT) beside scheduled mocks (owner, 2026-12-12), so learning,
@@ -153,6 +153,21 @@ function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null, 
         read: false,
         createdAt: new Date(),
       }, { exists: false });
+    },
+    /** The week's battle board (server only: no rule opens it). */
+    async getBoard(week) {
+      const snap = await db.doc(`battleBoards/${week}`).get();
+      return snap.exists ? { board: snap.data(), version: snap.updateTime } : null;
+    },
+    async saveBoard(week, board, version) {
+      await db.doc(`battleBoards/${week}`).set(board, version ? { updateTime: version } : { exists: false });
+      // A new week: only this board and last week's are kept.
+      if (!version) await db.doc(`battleBoards/${new Date(Date.parse(week) - 14 * 86_400_000).toISOString().slice(0, 10)}`).delete().catch(() => {});
+    },
+    /** The class on a learner's own account, for the board. */
+    async classOf(uid) {
+      const hall = mainAdmin ? (await mainAdmin.db.doc(`users/${uid}`).get()).data?.()?.hall : null;
+      return typeof hall === 'string' && /^(HB|MB)[1-3]$/.test(hall) ? hall : null;
     },
     /** Apex Coins for every 5th win in a row (they live on the account, in the main project). */
     async payCoins(uid, roomId) {

@@ -38,6 +38,8 @@ describe('share cards', () => {
   it('reopen only study links after signing in', () => {
     assert.ok(isReturnPath('/learn/quiz?practice=a,b&attempt=1'));
     assert.ok(isReturnPath('/learn/anatomy-drills'));
+    assert.ok(isReturnPath('/social?battle=hb2-anatomy'), 'a shared win opens a new battle');
+    assert.ok(!isReturnPath('/social'));
     assert.ok(!isReturnPath('/login'));
     assert.ok(!isReturnPath('/settings'));
     assert.ok(!isReturnPath('//evil.example/learn/quiz'));

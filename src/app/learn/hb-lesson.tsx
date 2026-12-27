@@ -37,6 +37,7 @@ import { legacyToText } from '@/data/ai-study';
 import { glossaryOf } from '@/data/flashcards';
 import { buildLessonDeck, type DeckQuestion } from '@/data/lesson-cards';
 import { lessonDeckQuestions } from '@/data/lesson-practice-counts';
+import { BattleOnThis } from '@/components/social/battle-on-this';
 import { Button } from '@/components/ui/button';
 import { Enter } from '@/components/ui/enter';
 import { Icon } from '@/components/ui/icon';
@@ -292,6 +293,7 @@ function LegacyLessonScreen() {
         <Button label="Learn by answering" variant="secondary" onPress={() => { if (meta.subject) { setFinished(null); router.push(routes.lesson(meta.id, { layer: 'learn' })); } else openTab('learn'); }} />
         <Button label="Back to the course" variant="secondary" onPress={() => router.push(course ? routes.legacyCourse(course.id) : routes.learn())} />
       </View>
+      <BattleOnThis topicId={local?.topic.id} lessonId={meta.id} courseId={course?.id} />
       <StudyAids body={body} />
     </Card>
   ) : (
