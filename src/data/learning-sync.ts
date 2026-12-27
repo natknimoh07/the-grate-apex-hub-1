@@ -17,6 +17,7 @@ import {
   type Firestore,
   type Unsubscribe,
   arrayUnion,
+  Timestamp,
   where,
 } from 'firebase/firestore';
 import { onAuthStateChanged } from 'firebase/auth';
@@ -154,6 +155,23 @@ export type CloudLearningEvent = {
   refId: string | null;
   data: Record<string, unknown> | null;
 };
+
+/**
+ * A read of part of the history. `ok` is true only when the database itself answered (not the
+ * browser's copy, and no error), so the caller knows it may remember how far it has read.
+ */
+export type CloudRead<T> = { rows: T[]; cursor: number; ok: boolean };
+const failedRead = <T,>(): CloudRead<T> => ({ rows: [], cursor: 0, ok: false });
+const newestSaved = (docs: readonly { data: () => Record<string, unknown> }[]) => docs.reduce((most, item) => Math.max(most, toMillis(item.data().savedAt) || 0), 0);
+/** Only what the database saved after `since` (see data/learning/cloud-cursor.ts). */
+const savedAfter = (base: ReturnType<typeof collection>, since: number, max: number) => query(base, where('savedAt', '>', Timestamp.fromMillis(since)), orderBy('savedAt', 'asc'), limit(max));
+
+/** Whose records and which project a sync mark belongs to. */
+export async function learningSyncKey(): Promise<string | null> {
+  const userId = await getUserId();
+  if (!userId) return null;
+  return `${userId}:${(await learningStore()).route}`;
+}
 
 const QUESTION_ATTEMPT_LIMIT = 5000;
 const LEARNING_EVENT_LIMIT = 1500;
@@ -974,17 +992,14 @@ export async function uploadCloudXpEvents(uploads: readonly LedgerUpload[], stat
 // the learner (firestore.grate-apex.rules). `scores/{uid}` is only the public leaderboard
 // summary and never holds attempts.
 
-export async function loadCloudQuizAttempts(): Promise<CloudQuizAttempt[]> {
+export async function loadCloudQuizAttempts(since: number | null = null): Promise<CloudRead<CloudQuizAttempt>> {
   const userId = await getUserId();
-  if (!userId) return [];
+  if (!userId) return failedRead();
 
   try {
     const store = await learningStore();
-    const attemptsQuery = query(
-      learningSubcollection(store, userId, 'attempts'),
-      orderBy('completedAt', 'desc'),
-      limit(200)
-    );
+    const base = learningSubcollection(store, userId, 'attempts');
+    const attemptsQuery = since === null ? query(base, orderBy('completedAt', 'desc'), limit(200)) : savedAfter(base, since, 200);
     const snap = await getDocs(attemptsQuery);
 
     const attempts = snap.docs.map((docSnap) => {
@@ -1007,7 +1022,7 @@ export async function loadCloudQuizAttempts(): Promise<CloudQuizAttempt[]> {
     if (store.route !== 'grate-apex-3') {
       void mirrorLearningSubcollection(userId, 'attempts', snap.docs.map((item) => ({ id: item.id, data: item.data() } as { id: string; data: Record<string, unknown> })));
     }
-    return attempts;
+    return { rows: attempts, cursor: newestSaved(snap.docs), ok: !snap.metadata.fromCache };
   } catch (error) {
     const store = await learningStore();
     if (store.route !== 'grate-apex-3' && isPrimaryFirestoreQuotaError(error)) {
@@ -1019,7 +1034,7 @@ export async function loadCloudQuizAttempts(): Promise<CloudQuizAttempt[]> {
       }
     }
     console.warn('Could not load quiz attempts from Firestore:', error);
-    return [];
+    return failedRead();
   }
 }
 
@@ -1105,27 +1120,33 @@ function questionAttemptOf(id: string, value: Record<string, any>): CloudQuestio
 // read per answer, 5,000 reads to load), which used up grate-apex-live's free daily allowance.
 let deepLoadNext = true;
 
-async function readAttemptDays(store: LearningStore, userId: string, days: number): Promise<{ rows: AttemptRow[]; migratedAt: number | null; unavailable: boolean }> {
+async function readAttemptDays(store: LearningStore, userId: string, days: number, since: number | null) {
+  const base = collection(store.database, store.root, userId, ATTEMPT_DAYS);
   try {
     const [mark, snap] = await Promise.all([
       getDoc(doc(store.database, store.root, userId, ATTEMPT_DAYS, MIGRATED_MARK)),
-      getDocs(query(collection(store.database, store.root, userId, ATTEMPT_DAYS), orderBy('day', 'desc'), limit(days))),
+      getDocs(since === null ? query(base, orderBy('day', 'desc'), limit(days)) : savedAfter(base, since, days)),
     ]);
-    return { rows: snap.docs.flatMap((item) => rowsOfDay(item.data())), migratedAt: mark.exists() ? toMillis(mark.data()?.at) || 1 : null, unavailable: false };
+    return {
+      rows: snap.docs.flatMap((item) => rowsOfDay(item.data())), migratedAt: mark.exists() ? toMillis(mark.data()?.at) || 1 : null,
+      unavailable: false, cursor: newestSaved(snap.docs), ok: !snap.metadata.fromCache,
+    };
   } catch (error) {
     // The rules for the day documents are not published yet: carry on the old way.
-    if ((error as { code?: string })?.code === 'permission-denied') return { rows: [], migratedAt: null, unavailable: true };
+    if ((error as { code?: string })?.code === 'permission-denied') return { rows: [] as AttemptRow[], migratedAt: null, unavailable: true, cursor: 0, ok: false };
     throw error;
   }
 }
 
 /** The older one-document-per-answer records (all of them before the move into days; only newer ones after). */
-async function readLegacyAttempts(store: LearningStore, userId: string, after: number | null): Promise<CloudQuestionAttempt[]> {
+async function readLegacyAttempts(store: LearningStore, userId: string, after: number | null, since: number | null): Promise<CloudQuestionAttempt[]> {
   const base = learningSubcollection(store, userId, 'questionAttempts');
   const snap = await getDocs(
     after === null
       ? query(base, orderBy('attemptedAt', 'asc'), limit(QUESTION_ATTEMPT_LIMIT))
-      : query(base, where('attemptedAt', '>', after - MIGRATION_SLACK_MS), orderBy('attemptedAt', 'asc'), limit(500)),
+      : since !== null
+        ? savedAfter(base, since, 500)
+        : query(base, where('attemptedAt', '>', after - MIGRATION_SLACK_MS), orderBy('attemptedAt', 'asc'), limit(500)),
   );
   return snap.docs.flatMap((item) => {
     const attempt = questionAttemptOf(item.id, item.data());
@@ -1150,9 +1171,9 @@ async function migrateAttemptsToDays(store: LearningStore, userId: string, rows:
   }
 }
 
-export async function loadCloudQuestionAttempts(): Promise<CloudQuestionAttempt[]> {
+export async function loadCloudQuestionAttempts(since: number | null = null): Promise<CloudRead<CloudQuestionAttempt>> {
   const userId = await getUserId();
-  if (!userId) return [];
+  if (!userId) return failedRead();
 
   try {
     const store = await learningStore();
@@ -1160,13 +1181,13 @@ export async function loadCloudQuestionAttempts(): Promise<CloudQuestionAttempt[
     const days = deep ? DAYS_ON_FIRST_LOAD : DAYS_ON_LATER_LOADS;
     const [legacyRoot, inDays, overflow] = await Promise.all([
       getDoc(learningRootDoc(store, userId)),
-      readAttemptDays(store, userId, days),
-      readOverflowAttempts(userId, days),
+      readAttemptDays(store, userId, days, since),
+      readOverflowAttempts(userId, days, since),
     ]);
     // Once moved into days, only answers newer than the move (made by an older app version) are read from
     // the old place; before that, all of them, and then they are moved.
-    const older = await readLegacyAttempts(store, userId, inDays.migratedAt);
-    if (inDays.migratedAt === null && !inDays.unavailable && deep) void migrateAttemptsToDays(store, userId, older);
+    const older = await readLegacyAttempts(store, userId, inDays.migratedAt, since);
+    if (inDays.migratedAt === null && !inDays.unavailable && deep && since === null) void migrateAttemptsToDays(store, userId, older);
     const fromRoot: CloudQuestionAttempt[] = [];
     for (const item of legacyRoot.data()?.questionAttempts ?? []) {
       if (item?.id && typeof item.id === 'string') {
@@ -1175,7 +1196,8 @@ export async function loadCloudQuestionAttempts(): Promise<CloudQuestionAttempt[
       }
     }
     deepLoadNext = false;
-    return mergeById<CloudQuestionAttempt>(fromRoot, older, inDays.rows as CloudQuestionAttempt[], overflow as CloudQuestionAttempt[]).slice(-QUESTION_ATTEMPT_LIMIT);
+    const rows = mergeById<CloudQuestionAttempt>(fromRoot, older, inDays.rows as CloudQuestionAttempt[], (overflow ?? []) as CloudQuestionAttempt[]).slice(-QUESTION_ATTEMPT_LIMIT);
+    return { rows, cursor: inDays.cursor, ok: inDays.ok && overflow !== null };
   } catch (error) {
     const store = await learningStore();
     if (store.route !== 'grate-apex-3' && isPrimaryFirestoreQuotaError(error)) {
@@ -1187,7 +1209,7 @@ export async function loadCloudQuestionAttempts(): Promise<CloudQuestionAttempt[
       }
     }
     console.warn('Could not load question attempts from Firestore:', error);
-    return [];
+    return failedRead();
   }
 }
 
@@ -1292,12 +1314,15 @@ if (typeof document !== 'undefined' && typeof document.addEventListener === 'fun
 }
 AppState.addEventListener('change', (state) => { if (state !== 'active') void flushCloudQuestionAttempts(); });
 
+/** How far back a watcher looks when nothing says how far this device has read. */
+const WATCH_BACK_MS = 60 * 60_000;
+
 /** Receives newly saved question attempts from the learner's other devices. */
-export function watchCloudQuestionAttempts(userId: string, onChange: (attempts: CloudQuestionAttempt[]) => void) {
+export function watchCloudQuestionAttempts(userId: string, onChange: (attempts: CloudQuestionAttempt[]) => void, since = Date.now() - WATCH_BACK_MS) {
   let active = true;
   let stop: Unsubscribe | null = null;
   let currentRoute: string | null = null;
-  const stopOverflow = watchOverflowAttempts(userId, (rows) => { if (active) onChange(rows as CloudQuestionAttempt[]); });
+  const stopOverflow = watchOverflowAttempts(userId, (rows) => { if (active) onChange(rows as CloudQuestionAttempt[]); }, since);
   const stopRoute = watchLearnerDataRoute(({ learningRoute }) => {
     if (!active || currentRoute === learningRoute) return;
     currentRoute = learningRoute;
@@ -1308,7 +1333,7 @@ export function watchCloudQuestionAttempts(userId: string, onChange: (attempts: 
       const mark = await getDoc(doc(store.database, store.root, userId, ATTEMPT_DAYS, MIGRATED_MARK)).catch(() => null);
       if (!active || currentRoute !== learningRoute || !mark?.exists()) return;
       stop = onSnapshot(
-        query(collection(store.database, store.root, userId, ATTEMPT_DAYS), orderBy('day', 'desc'), limit(30)),
+        savedAfter(collection(store.database, store.root, userId, ATTEMPT_DAYS), since, 30),
         (snap) => {
           if (snap.metadata.fromCache) return;
           onChange(snap.docs.flatMap((item) => rowsOfDay(item.data()) as CloudQuestionAttempt[]));
@@ -1393,15 +1418,17 @@ function learningEventOf(id: string, value: Record<string, any>): CloudLearningE
   return { id, type: value.type, at: toMillis(value.at), topicId: value.topicId, lessonId: value.lessonId, refId: value.refId, data: value.data };
 }
 
-export async function loadCloudLearningEvents(): Promise<CloudLearningEvent[]> {
+export async function loadCloudLearningEvents(since: number | null = null): Promise<CloudRead<CloudLearningEvent>> {
   const userId = await getUserId();
-  if (!userId) return [];
+  if (!userId) return failedRead();
 
   try {
     const store = await learningStore();
     const [legacy, stored] = await Promise.all([
       getDoc(learningRootDoc(store, userId)),
-      getDocs(query(learningSubcollection(store, userId, 'learningEvents'), orderBy('at', 'desc'), limit(LEARNING_EVENT_LIMIT))),
+      getDocs(since === null
+        ? query(learningSubcollection(store, userId, 'learningEvents'), orderBy('at', 'desc'), limit(LEARNING_EVENT_LIMIT))
+        : savedAfter(learningSubcollection(store, userId, 'learningEvents'), since, LEARNING_EVENT_LIMIT)),
     ]);
     const byId = new Map<string, CloudLearningEvent>();
     for (const item of legacy.data()?.learningEvents ?? []) {
@@ -1418,7 +1445,7 @@ export async function loadCloudLearningEvents(): Promise<CloudLearningEvent[]> {
     if (store.route !== 'grate-apex-3') {
       void mirrorLearningSubcollection(userId, 'learningEvents', events.map((event) => ({ id: event.id, data: event as unknown as Record<string, unknown> })));
     }
-    return events;
+    return { rows: events, cursor: newestSaved(stored.docs), ok: !stored.metadata.fromCache };
   } catch (error) {
     const store = await learningStore();
     if (store.route !== 'grate-apex-3' && isPrimaryFirestoreQuotaError(error)) {
@@ -1430,7 +1457,7 @@ export async function loadCloudLearningEvents(): Promise<CloudLearningEvent[]> {
       }
     }
     console.warn('Could not load learning events from Firestore:', error);
-    return [];
+    return failedRead();
   }
 }
 
@@ -1463,7 +1490,7 @@ export async function saveCloudLearningEvents(events: CloudLearningEvent[]) {
 }
 
 /** Receives new learning events from the learner's other devices. */
-export function watchCloudLearningEvents(userId: string, onChange: (events: CloudLearningEvent[]) => void) {
+export function watchCloudLearningEvents(userId: string, onChange: (events: CloudLearningEvent[]) => void, since = Date.now() - WATCH_BACK_MS) {
   let active = true;
   let stop: Unsubscribe | null = null;
   let currentRoute: string | null = null;
@@ -1474,7 +1501,7 @@ export function watchCloudLearningEvents(userId: string, onChange: (events: Clou
     void learningStore().then((store) => {
       if (!active || currentRoute !== learningRoute) return;
       stop = onSnapshot(
-        query(learningSubcollection(store, userId, 'learningEvents'), orderBy('at', 'desc'), limit(LEARNING_EVENT_LIMIT)),
+        savedAfter(learningSubcollection(store, userId, 'learningEvents'), since, LEARNING_EVENT_LIMIT),
         (snap) => {
           if (snap.metadata.fromCache) return;
           onChange(snap.docs.flatMap((item) => {

@@ -385,3 +385,26 @@ test('the apps carry on when the copy step fails, so a used-up allowance cannot 
     assert.doesNotMatch(source, /is still being moved\. Try again/, `${file} must not fail when the copy is slow`);
   }
 });
+
+test('a move stopped by a used-up allowance keeps what it copied, so it is not read again (2026-12-27)', async () => {
+  const main = fakeProject({ 'posts/p1': { authorUid: 'a', createdAt: 1 }, 'posts/p2': { authorUid: 'a', createdAt: 2 } });
+  const home = fakeProject();
+  let fail = true;
+  const read = [];
+  const mainDb = {
+    ...main.db,
+    doc: (path) => {
+      read.push(path);
+      if (fail && path === 'posts/p2') throw new Error('runQuery failed (429)');
+      return main.db.doc(path);
+    },
+  };
+  const args = { mainDb, homeDb: home.db, authorId: 'a', timeUp: () => false, friendsCache: new Map() };
+  await assert.rejects(moveAuthorPosts(args), /429/);
+  assert.deepEqual(home.docs.get('feedMoves/a').data.copied, ['p1']);
+  fail = false;
+  read.length = 0;
+  assert.equal(await moveAuthorPosts(args), true);
+  assert.equal(read.includes('posts/p1'), false);
+  assert.equal(home.docs.has('posts/p2'), true);
+});

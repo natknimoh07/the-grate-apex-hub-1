@@ -8,11 +8,13 @@ import {
   createLearningRecordId,
   getAuthenticatedLearningUserId,
   loadCloudQuizAttempts,
+  learningSyncKey,
   readLearningCache,
   saveCloudQuizAttempt,
   subscribeToLearningAuthChanges,
   writeLearningCache,
 } from '@/data/learning-sync';
+import { nextMark, parseMark, planRead } from '@/data/learning/cloud-cursor';
 import { track } from '@/lib/analytics';
 
 // One saved record per finished quiz / review / Apex run, so learners can
@@ -230,7 +232,10 @@ function toCloudAttempt(attempt: QuizAttempt): CloudQuizAttempt {
 // attempts this device knows the account lacks are uploaded (2026-10-26: reading them on
 // every sync helped use up the free plan's daily reads).
 const CLOUD_ATTEMPTS_KEEP_MS = 30 * 60_000;
-let cloudKnown: { userId: string; at: number; ids: Set<string> } | null = null;
+// `after`: after a short read, `ids` holds only what was new, and results older than this are
+// already in the account.
+let cloudKnown: { userId: string; at: number; ids: Set<string>; after: number } | null = null;
+const MARK_KEY = 'grateapex_sync_mark_quizzes';
 
 async function hydrateQuizHistory() {
   const requestedUserId = await getAuthenticatedLearningUserId();
@@ -238,13 +243,21 @@ async function hydrateQuizHistory() {
   if (cloudKnown?.userId === requestedUserId && Date.now() - cloudKnown.at < CLOUD_ATTEMPTS_KEEP_MS) {
     const known = cloudKnown;
     for (const attempt of attempts) {
-      if (known.ids.has(attempt.id)) continue;
+      if (known.ids.has(attempt.id) || attempt.completedAt < known.after) continue;
       if (await saveCloudQuizAttempt(toCloudAttempt(attempt))) known.ids.add(attempt.id);
     }
     return;
   }
-  const remote = await loadCloudQuizAttempts();
+  // Only what the account saved since last time, unless a full read is due (learning/cloud-cursor.ts).
+  const startedAt = Date.now();
+  const key = await learningSyncKey();
+  const mark = parseMark(await readLearningCache(MARK_KEY));
+  const plan = planRead(mark, key ?? '', attempts.length, startedAt);
+  const read = await loadCloudQuizAttempts(plan.since);
   if ((await getAuthenticatedLearningUserId()) !== requestedUserId) return;
+  const remote = read.rows;
+  // A failed short read is simply tried again at the next sync.
+  if (!read.ok && plan.since !== null) return;
   if (remote.length === 0 && attempts.length === 0) return;
 
   const combined = new Map<string, QuizAttempt>();
@@ -260,15 +273,16 @@ async function hydrateQuizHistory() {
   // Local records win: they carry answers, questions and XP lines.
   attempts.forEach((attempt) => combined.set(attempt.id, attempt));
   const remoteIds = new Set(remote.map((attempt) => attempt.id));
-  cloudKnown = { userId: requestedUserId, at: Date.now(), ids: remoteIds };
+  cloudKnown = { userId: requestedUserId, at: Date.now(), ids: remoteIds, after: plan.uploadAfter };
   attempts = Array.from(combined.values())
     .sort((a, b) => b.completedAt - a.completedAt)
     .slice(0, MAX_ATTEMPTS);
   notify();
   await saveLocalHistory();
+  if (read.ok && key) await writeLearningCache(MARK_KEY, JSON.stringify(nextMark(mark, key, plan, read.cursor, attempts.length, startedAt))).catch(() => undefined);
 
   for (const attempt of attempts) {
-    if (!remoteIds.has(attempt.id) && (await saveCloudQuizAttempt(toCloudAttempt(attempt)))) remoteIds.add(attempt.id);
+    if (!remoteIds.has(attempt.id) && attempt.completedAt >= plan.uploadAfter && (await saveCloudQuizAttempt(toCloudAttempt(attempt)))) remoteIds.add(attempt.id);
   }
 }
 

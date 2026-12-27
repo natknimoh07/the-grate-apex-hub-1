@@ -5,7 +5,7 @@
 // reading them from both places is safe): XP, lesson progress and the rest still wait on the device until
 // the allowance comes back at 08:00 GMT. Works only while grate-apex-8 is switched on (alerts-home.ts).
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { arrayUnion, collection, doc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, writeBatch, type Unsubscribe } from 'firebase/firestore';
+import { arrayUnion, collection, doc, getDocs, limit, onSnapshot, orderBy, query, serverTimestamp, writeBatch, type Unsubscribe, Timestamp, where } from 'firebase/firestore';
 
 import { alertsDb, alertsReady, ALERTS_ON_GRATE_APEX_8 } from '@/data/alerts-home';
 import { ATTEMPT_DAYS, type AttemptRow, nextResetAt, rowsOfDay, storable } from '@/data/question-attempt-days';
@@ -52,27 +52,32 @@ export async function writeOverflowDays(uid: string, groups: ReadonlyMap<string,
   }
 }
 
-/** The answers saved there (a few reads: one document per day with answers). */
-export async function readOverflowAttempts(uid: string, days: number): Promise<AttemptRow[]> {
+/** Only the days saved after `since`, or the newest days. */
+const overflowQuery = (uid: string, days: number, since: number | null) => (since === null
+  ? query(daysCollection(uid), orderBy('day', 'desc'), limit(days))
+  : query(daysCollection(uid), where('savedAt', '>', Timestamp.fromMillis(since)), orderBy('savedAt', 'asc'), limit(days)));
+
+/** The answers saved there (a few reads: one document per day with answers). Null when it could not be read. */
+export async function readOverflowAttempts(uid: string, days: number, since: number | null = null): Promise<AttemptRow[] | null> {
   if (!OVERFLOW_AVAILABLE) return [];
   try {
     await alertsReady();
-    const snap = await getDocs(query(daysCollection(uid), orderBy('day', 'desc'), limit(days)));
+    const snap = await getDocs(overflowQuery(uid, days, since));
     return snap.docs.flatMap((item) => rowsOfDay(item.data()));
   } catch {
-    return [];
+    return null;
   }
 }
 
 /** Answers saved there from another device, live. */
-export function watchOverflowAttempts(uid: string, onRows: (rows: AttemptRow[]) => void): Unsubscribe {
+export function watchOverflowAttempts(uid: string, onRows: (rows: AttemptRow[]) => void, since: number): Unsubscribe {
   if (!OVERFLOW_AVAILABLE) return () => undefined;
   let stopped = false;
   let stop: Unsubscribe = () => undefined;
   void alertsReady().then(() => {
     if (stopped) return;
     stop = onSnapshot(
-      query(daysCollection(uid), orderBy('day', 'desc'), limit(30)),
+      overflowQuery(uid, 30, since),
       (snap) => { if (!snap.metadata.fromCache) onRows(snap.docs.flatMap((item) => rowsOfDay(item.data()))); },
       () => undefined,
     );

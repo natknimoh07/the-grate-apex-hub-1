@@ -221,8 +221,15 @@ async function copyConversation({ mainDb, homeDb, kind, id, resume, timeUp }) {
   let token = resume?.token ?? undefined;
   let copied = resume?.copied ?? 0;
   do {
-    const page = await mainDb.collection(`${base}/messages`).list(300, token);
-    await copyDocs(homeDb, page.docs.map((item) => ({ path: `${base}/messages/${item.id}`, fields: item.fields })));
+    let page;
+    try {
+      page = await mainDb.collection(`${base}/messages`).list(300, token);
+      await copyDocs(homeDb, page.docs.map((item) => ({ path: `${base}/messages/${item.id}`, fields: item.fields })));
+    } catch (error) {
+      // Where it stopped goes with the error, so the next step does not read these pages again.
+      if (token) error.progress = { token, copied, newest };
+      throw error;
+    }
     newest = newestOf(page.docs, newest);
     copied += page.docs.length;
     token = page.nextPageToken ?? undefined;
@@ -262,7 +269,17 @@ export async function moveChats({ mainDb, homeDb, uid, budgetMs = 7000, now = Da
       return { done: false };
     }
     const resume = current?.key === key ? current : null;
-    const result = await copyConversation({ ...job, mainDb, homeDb, resume, timeUp });
+    let result;
+    try {
+      result = await copyConversation({ ...job, mainDb, homeDb, resume, timeUp });
+    } catch (error) {
+      // A used-up allowance (or any failure) must not lose the conversations already copied: they
+      // were read again in full at every retry, which used the next day's reads too (2026-12-27).
+      const { progress } = error;
+      if (progress) current = { key, token: progress.token, copied: progress.copied, newest: progress.newest ? new Date(progress.newest) : null };
+      await save({}).catch((problem) => console.warn('Could not save the move progress:', problem?.message ?? problem));
+      throw error;
+    }
     if (result.done) {
       finished.add(key);
       current = null;

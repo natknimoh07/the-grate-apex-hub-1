@@ -7,6 +7,7 @@
 // stories, chats), so the list's accounts are looked up once per session by
 // username (users and scores, readable by every signed-in learner) and the
 // tick is shown wherever that uid appears.
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
 import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore';
 
@@ -46,9 +47,42 @@ export function usernameSpellings(names: readonly string[] = [...VERIFIED_USERNA
   return [...new Set(names.flatMap((name) => [name, name[0].toUpperCase() + name.slice(1), name.toUpperCase()]))];
 }
 
+// Ticks are kept on the device for a day: looking them up again at every start cost about 50 reads
+// for the lists, and one for every other person shown (quota work, 2026-12-27).
+const TICKS_KEY = 'grateapex_verified_ticks';
+const TICKS_KEEP_MS = 24 * 60 * 60_000;
+type SavedTicks = {
+  /** The list's accounts, and which lists they were looked up for (a changed list is looked up again). */
+  list?: { at: number; names: string; uids: [string, VerifiedTier][] };
+  one: Record<string, { at: number; tier: VerifiedTier | null }>;
+};
+let savedTicks: Promise<SavedTicks> | null = null;
+const listNames = () => [VERIFIED_USERNAMES, BLUE_VERIFIED_USERNAMES, LEGEND_USERNAMES].map((names) => names.join(',')).join('|');
+const recent = (at: number) => Date.now() - at >= 0 && Date.now() - at < TICKS_KEEP_MS;
+
+function readTicks() {
+  savedTicks ??= AsyncStorage.getItem(TICKS_KEY)
+    .then((text) => {
+      const value = JSON.parse(text ?? '{}') as SavedTicks;
+      const one = Object.fromEntries(Object.entries(value.one ?? {}).filter(([, item]) => recent(item.at)));
+      return { list: value.list, one };
+    })
+    .catch(() => ({ one: {} }));
+  return savedTicks;
+}
+
+let tickSave: ReturnType<typeof setTimeout> | null = null;
+function saveTicks(ticks: SavedTicks) {
+  if (tickSave) return;
+  tickSave = setTimeout(() => {
+    tickSave = null;
+    void AsyncStorage.setItem(TICKS_KEY, JSON.stringify(ticks)).catch(() => undefined);
+  }, 1000);
+}
+
 let listUids: Promise<Map<string, VerifiedTier>> | null = null;
 
-/** The uids of the owner's verified usernames (one lookup per session). */
+/** The uids of the owner's verified usernames (one lookup a day on each device). */
 function verifiedListUids() {
   if (!listUids) {
     listUids = (async () => {
@@ -57,6 +91,8 @@ function verifiedListUids() {
         listUids = null;
         return new Map<string, VerifiedTier>();
       }
+      const ticks = await readTicks();
+      if (ticks.list && ticks.list.names === listNames() && recent(ticks.list.at)) return new Map(ticks.list.uids);
       // Firestore 'in' takes up to 30 values, so the spellings are looked up in batches.
       const spellings = usernameSpellings();
       const batches = Array.from({ length: Math.ceil(spellings.length / 30) }, (_, index) => spellings.slice(index * 30, index * 30 + 30));
@@ -69,6 +105,11 @@ function verifiedListUids() {
           const tier = verifiedTierOf(item.data().username as string);
           if (tier) uids.set(item.id, higherTier(uids.get(item.id), tier) ?? tier);
         }
+      }
+      // Kept only when the database answered every batch.
+      if (snaps.every((snap) => snap && !snap.metadata.fromCache)) {
+        ticks.list = { at: Date.now(), names: listNames(), uids: [...uids] };
+        saveTicks(ticks);
       }
       return uids;
     })();
@@ -83,7 +124,19 @@ export function verifiedTierOfUid(uid: string) {
   let promise = checked.get(uid);
   if (!promise) {
     promise = verifiedListUids()
-      .then(async (list) => list.get(uid) ?? ((await getDoc(doc(db, 'verified', uid)).then((snap) => snap.exists())) ? 'blue' : null))
+      .then(async (list) => {
+        const listed = list.get(uid);
+        if (listed) return listed;
+        const ticks = await readTicks();
+        if (ticks.one[uid]) return ticks.one[uid].tier;
+        const snap = await getDoc(doc(db, 'verified', uid));
+        const tier: VerifiedTier | null = snap.exists() ? 'blue' : null;
+        if (!snap.metadata.fromCache) {
+          ticks.one[uid] = { at: Date.now(), tier };
+          saveTicks(ticks);
+        }
+        return tier;
+      })
       .catch(() => null);
     checked.set(uid, promise);
   }

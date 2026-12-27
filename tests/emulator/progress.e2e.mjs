@@ -53,7 +53,7 @@ console.log('rules: firestore.grate-apex.rules (proposed)');
   const attempt = { id: crypto.randomUUID(), attemptType: 'lesson', courseId: 'biochemistry', lessonId: L1, score: 18, total: 25, percentage: 72, timeSeconds: 410, wrongConcepts: [], wrongQuestionIds: ['q1-3'], practice: false, completedAt: T };
   check('quiz attempt saved', (await sync.saveCloudQuizAttempt(attempt)) === true);
   check('sending it again changes nothing', (await sync.saveCloudQuizAttempt({ ...attempt, score: 25 })) === true && (await peek(`progress/${uid}/attempts/${attempt.id}`)).score === 18);
-  check('attempts load back', (await sync.loadCloudQuizAttempts()).map((a) => a.id).join() === attempt.id);
+  check('attempts load back', (await sync.loadCloudQuizAttempts()).rows.map((a) => a.id).join() === attempt.id);
 
   // Reset: only this app's data (and the shared XP).
   await sync.resetCloudLearningProgress();

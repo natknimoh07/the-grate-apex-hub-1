@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   collection,
   doc,
@@ -72,13 +73,30 @@ export async function claimWeeklyChallengeReward(): Promise<never> {
  * is no weekly XP in either app, so `weekly_xp` is the total until weekly
  * standings exist.
  */
-// The top 300 leaderboard entries are kept for 3 minutes: Connect reloads the
-// league every time it comes into view, and each load is 300 Firebase reads.
-let topScores: { at: number; rows: Promise<{ id: string; data: Record<string, any> }[]> } | null = null;
+// The top 300 leaderboard entries are kept for 30 minutes, also across restarts: each load is 300
+// Firebase reads (quota work, 2026-12-27; before, 3 minutes and lost at every restart). The
+// viewer's own entry is always read fresh.
+const TOP_KEY = 'grateapex_top_scores';
+const TOP_KEEP_MS = 30 * 60_000;
+type ScoreEntry = { id: string; data: Record<string, any> };
+let topScores: { at: number; rows: Promise<ScoreEntry[]> } | null = null;
+
+async function readTop(entry: { at: number }): Promise<ScoreEntry[]> {
+  const saved = await AsyncStorage.getItem(TOP_KEY).then((text) => JSON.parse(text ?? 'null') as { at: number; rows: ScoreEntry[] } | null).catch(() => null);
+  if (saved?.rows?.length && Date.now() - saved.at >= 0 && Date.now() - saved.at < TOP_KEEP_MS) {
+    entry.at = saved.at;
+    return saved.rows;
+  }
+  const snap = await getDocs(query(collection(db, 'scores'), orderBy('xp', 'desc'), limit(300)));
+  const rows = snap.docs.map((item) => ({ id: item.id, data: item.data() }));
+  if (!snap.metadata.fromCache) void AsyncStorage.setItem(TOP_KEY, JSON.stringify({ at: entry.at, rows })).catch(() => undefined);
+  return rows;
+}
 
 function leaderboardTop() {
-  if (!topScores || Date.now() - topScores.at > 3 * 60_000) {
-    const entry = { at: Date.now(), rows: getDocs(query(collection(db, 'scores'), orderBy('xp', 'desc'), limit(300))).then((snap) => snap.docs.map((item) => ({ id: item.id, data: item.data() }))) };
+  if (!topScores || Date.now() - topScores.at > TOP_KEEP_MS) {
+    const entry = { at: Date.now() } as { at: number; rows: Promise<ScoreEntry[]> };
+    entry.rows = readTop(entry);
     entry.rows.catch(() => { if (topScores === entry) topScores = null; });
     topScores = entry;
   }
@@ -88,9 +106,12 @@ function leaderboardTop() {
 export async function loadWeeklyLeague(): Promise<WeeklyLeagueEntry[]> {
   const viewerId = auth.currentUser?.uid ?? null;
   const rows = [...(await leaderboardTop())];
-  if (viewerId && !rows.some((row) => row.id === viewerId)) {
-    const mine = await getDoc(doc(db, 'scores', viewerId));
-    if (mine.exists()) rows.push({ id: mine.id, data: mine.data() });
+  if (viewerId) {
+    const mine = await getDoc(doc(db, 'scores', viewerId)).catch(() => null);
+    if (mine?.exists()) {
+      const at = rows.findIndex((row) => row.id === viewerId);
+      rows.splice(at < 0 ? rows.length : at, at < 0 ? 0 : 1, { id: mine.id, data: mine.data() });
+    }
   }
   const rankOf = (xp: unknown) => getRankProgress(Number(xp) || 0)?.rank ?? RANKS[0];
   const viewerRow = rows.find((row) => row.id === viewerId);

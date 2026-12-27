@@ -840,7 +840,7 @@ export async function blockCommunityUser(blockedId: string, friendshipId?: strin
   ]);
   friendshipEnded(blockedId);
   blockedOnline = null;
-  storiesCache = null;
+  forgetStories();
   void friendshipId;
 }
 
@@ -853,7 +853,7 @@ export async function unblockCommunityUser(blockedId: string) {
   await deleteDoc(doc(db, 'blocks', `${uid}_${blockedId}`)).catch(() => undefined);
   if (FEED_ON_GRATE_APEX_7) await feedReady().then(() => deleteDoc(doc(feedDb, 'blocks', `${uid}_${blockedId}`))).catch(() => undefined);
   blockedOnline = null;
-  storiesCache = null;
+  forgetStories();
 }
 
 export async function listPostComments(postId: string) {
@@ -940,10 +940,32 @@ export async function listLiveStories(): Promise<CommunityStory[]> {
   await auth.authStateReady();
   const me = await signedInUserId();
   if (storiesCache && storiesCache.uid === me && Date.now() - storiesCache.at < STORIES_KEEP_MS) return storiesCache.list;
-  const entry = { uid: me, at: Date.now(), list: readLiveStories(me) };
+  const entry = { uid: me, at: Date.now() } as NonNullable<typeof storiesCache>;
+  entry.list = savedStories(me, entry);
   storiesCache = entry;
   entry.list.catch(() => { if (storiesCache === entry) storiesCache = null; });
   return entry.list;
+}
+
+// The strip is also kept on the device for the same few minutes, so a restart or a reload doesn't
+// read every followed learner again (quota work, 2026-12-27).
+const STORIES_SAVED_KEY = 'grateapex_stories_strip';
+
+async function savedStories(me: string, entry: { at: number }): Promise<CommunityStory[]> {
+  const saved = await AsyncStorage.getItem(STORIES_SAVED_KEY).then((text) => JSON.parse(text ?? 'null') as { uid: string; at: number; list: CommunityStory[] } | null).catch(() => null);
+  if (saved?.uid === me && Array.isArray(saved.list) && Date.now() - saved.at >= 0 && Date.now() - saved.at < STORIES_KEEP_MS) {
+    entry.at = saved.at;
+    return saved.list.filter((story) => Date.parse(story.expires_at) > Date.now());
+  }
+  const list = await readLiveStories(me);
+  void AsyncStorage.setItem(STORIES_SAVED_KEY, JSON.stringify({ uid: me, at: entry.at, list })).catch(() => undefined);
+  return list;
+}
+
+/** My stories changed, or who I see: read them again next time. */
+function forgetStories() {
+  storiesCache = null;
+  void AsyncStorage.removeItem(STORIES_SAVED_KEY).catch(() => undefined);
 }
 
 async function readLiveStories(me: string): Promise<CommunityStory[]> {
@@ -977,7 +999,7 @@ export async function createCommunityStory(body: string, media?: CommunityMedia,
   const uploaded = media ? cleanMedia([await uploadMedia(media)])[0] : null;
   if (media && !uploaded) throw new Error('Upload failed.');
   const ref = doc(collection(db, 'users', me.uid, 'stories'));
-  storiesCache = null;
+  forgetStories();
   // Only a text-only story has a coloured background (the rules allow a `bg` field).
   const background = !uploaded && isStoryBg(bg) ? bg : undefined;
   await setDoc(ref, {
@@ -1013,7 +1035,7 @@ export async function deleteCommunityStory(storyId: string, mediaPath: string | 
   void mediaPath;
   const me = await signedInUserId();
   await deleteDoc(doc(db, 'users', me, 'stories', storyId));
-  storiesCache = null;
+  forgetStories();
 }
 
 export async function listOpenStudyGroups(): Promise<StudyGroup[]> {

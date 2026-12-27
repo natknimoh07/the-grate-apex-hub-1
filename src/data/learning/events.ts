@@ -4,12 +4,14 @@ import {
   createLearningRecordId,
   getAuthenticatedLearningUserId,
   loadCloudLearningEvents,
+  learningSyncKey,
   readLearningCache,
   saveCloudLearningEvents,
   subscribeToLearningAuthChanges,
   watchCloudLearningEvents,
   writeLearningCache,
 } from '@/data/learning-sync';
+import { nextMark, parseMark, planRead } from '@/data/learning/cloud-cursor';
 
 // The learning event log — a timeline of meaningful learning moments.
 //
@@ -87,8 +89,25 @@ async function load() {
   void mergeCloudEvents().catch((error) => console.log('Could not sync learning events:', error));
 }
 
-async function mergeCloudEvents() {
-  const remote = await loadCloudLearningEvents();
+const MARK_KEY = 'grateapex_sync_mark_events';
+let merging: Promise<void> | null = null;
+
+/** One at a time: a start asks twice (loading, then the sync). */
+function mergeCloudEvents() {
+  if (!merging) merging = mergeCloudEventsNow().finally(() => { merging = null; });
+  return merging;
+}
+
+async function mergeCloudEventsNow() {
+  // Only what the account saved since last time, unless a full read is due (learning/cloud-cursor.ts).
+  const startedAt = Date.now();
+  const key = await learningSyncKey();
+  const mark = parseMark(await readLearningCache(MARK_KEY));
+  const plan = planRead(mark, key ?? '', events.length, startedAt);
+  const read = await loadCloudLearningEvents(plan.since);
+  // A failed short read is simply tried again at the next sync.
+  if (!read.ok && plan.since !== null) return;
+  const remote = read.rows;
   const localIds = new Set(events.map((event) => event.id));
   const remoteIds = new Set(remote.map((event) => event.id));
   const byId = new Map(events.map((event) => [event.id, event]));
@@ -98,8 +117,9 @@ async function mergeCloudEvents() {
   events = Array.from(byId.values()).sort((a, b) => b.at - a.at).slice(0, LIMIT);
   notify();
   await save();
+  if (read.ok && key) await writeLearningCache(MARK_KEY, JSON.stringify(nextMark(mark, key, plan, read.cursor, events.length, startedAt))).catch(() => undefined);
   // Also retry local-only events when the cloud has no rows yet.
-  await saveCloudLearningEvents(events.filter((event) => localIds.has(event.id) && !remoteIds.has(event.id)));
+  await saveCloudLearningEvents(events.filter((event) => localIds.has(event.id) && !remoteIds.has(event.id) && event.at >= plan.uploadAfter));
 }
 
 function mergeRemoteEvents(remote: readonly LearningEvent[]) {
@@ -178,8 +198,11 @@ subscribeToLearningAuthChanges((userId) => {
   if (userId) {
     void ensureEventsLoaded().then(() => {
       if (activeLearningUserId !== userId || stopWatching) return;
-      stopWatching = watchCloudLearningEvents(userId, (remote) => {
-        if (activeLearningUserId === userId) mergeRemoteEvents(remote as LearningEvent[]);
+      void readLearningCache(MARK_KEY).catch(() => null).then((saved) => {
+        if (activeLearningUserId !== userId || stopWatching) return;
+        stopWatching = watchCloudLearningEvents(userId, (remote) => {
+          if (activeLearningUserId === userId) mergeRemoteEvents(remote as LearningEvent[]);
+        }, parseMark(saved)?.cursor || undefined);
       });
     });
   }

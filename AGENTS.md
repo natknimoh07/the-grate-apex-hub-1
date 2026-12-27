@@ -460,6 +460,14 @@ The app talks to nine Firebase projects. Details: `docs/app-data-failover.md`, `
 
 **Follow suggestions in the Feed** (owner, 2026-12-25, like Instagram): a sideways row of "Suggested for you" cards on the main Feed after the first two posts, then after every three or four (owner, 2026-12-26; `suggestionSlot`, a fixed mixed order) (`components/social/feed-suggestions.tsx`, `data/feed-suggestions.ts`, rules in `feed-suggestion-rules.ts`). People linked to you come first (they follow you, friends and followers of people you follow, your class), with someone new in every fourth place (`rankSuggestions` with `mixNewFrom`). The list is asked for only when a row is scrolled to, and kept on the device for three days, with smaller reads, because nearly everyone reaches the first row (free-plan reads). × hides a person on that device. `tests/feed-suggestions.test.mjs`.
 
+## Reading only what is new (owner, 2026-12-27: "so we do not run out of quota")
+
+* **Study history syncs from where it stopped** (`data/learning/cloud-cursor.ts`): answers, quiz attempts and learning events keep a mark on the device (`grateapex_sync_mark_*`), so a start asks only for records saved since (`savedAt >`, 10 minutes' overlap) and uploads only newer local ones. The whole history is read again every 3 days, on a new device, after a move of project, or when the device holds less than before. The live listeners start from the mark too. Keep this shape for any new synced collection: never re-read it all at each start.
+* **Copies kept on the device:** verified ticks (24 h), the top-300 scores (30 min; your own is always read), the stories strip (10 min; `forgetStories()` after any change to it).
+* **People search:** `api/_learner-directory.mjs` saves the account list in grate-apex-8 (`systemStatus/learnerDirectory*`, server only, 6 h; up to 48 h old if the main project has no reads left), so server copies no longer each read every account. No rules change.
+* **The chat and feed copy steps keep their progress when a quota error cuts them short**, so the next try does not start over.
+* Rules tests for every project are in `tests/rules/` (grate-apex-2 and -4 in `quiz-and-battles.rules-test.mjs`); run each on the local emulator with that project's rules file (Java 21: emulator 1.19.8).
+
 ## Friend activity and congratulations (owner, 2026-12-21 and 12-23)
 
 Connect's "Friend activity" card: each learner's app keeps its latest 6 milestones (title and time only, 14 days) on `users/{uid}.recentActivity`, read with the friend list (no extra reads). `share_activity` off records and shows nothing. Rules in `src/data/activity-rules.ts` (pure).

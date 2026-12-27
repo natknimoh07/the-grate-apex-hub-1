@@ -5,6 +5,7 @@ import {
   createLearningRecordId,
   getAuthenticatedLearningUserId,
   loadCloudQuestionAttempts,
+  learningSyncKey,
   readLearningCache,
   saveCloudQuestionAttempts,
   subscribeToLearningAuthChanges,
@@ -12,6 +13,8 @@ import {
   watchCloudQuestionAttempts,
   writeLearningCache,
 } from '@/data/learning-sync';
+import { nextMark, parseMark, planRead } from '@/data/learning/cloud-cursor';
+const MARK_KEY = 'grateapex_sync_mark_answers';
 
 // Every answered question and self-rated recall, oldest first (last 5000
 // kept). This log is the learner's canonical retrieval history: the
@@ -166,8 +169,16 @@ function hydrateQuestionHistory() {
 async function hydrateQuestionHistoryNow() {
   const requestedUserId = await getAuthenticatedLearningUserId();
   if (!requestedUserId) return;
-  const remote = await loadCloudQuestionAttempts();
+  // Only what the account saved since last time, unless a full read is due (learning/cloud-cursor.ts).
+  const startedAt = Date.now();
+  const key = await learningSyncKey();
+  const mark = parseMark(await readLearningCache(MARK_KEY));
+  const plan = planRead(mark, key ?? '', attempts.length, startedAt);
+  const read = await loadCloudQuestionAttempts(plan.since);
   if ((await getAuthenticatedLearningUserId()) !== requestedUserId) return;
+  const remote = read.rows;
+  // A failed short read is simply tried again at the next sync.
+  if (!read.ok && plan.since !== null) return;
   if (remote.length === 0 && attempts.length === 0) return;
 
   // Local records win: they keep the precise mode / partial flag, which
@@ -186,10 +197,11 @@ async function hydrateQuestionHistoryNow() {
     notify();
     await saveLocalHistory();
   }
+  if (read.ok && key) await writeLearningCache(MARK_KEY, JSON.stringify(nextMark(mark, key, plan, read.cursor, attempts.length, startedAt))).catch(() => undefined);
   // Upload only what the cloud did not have.
   const remoteIds = new Set(remote.map((attempt) => attempt.id));
   await saveCloudQuestionAttempts(
-    attempts.filter((attempt) => attempt.id && localIds.has(attempt.id) && !remoteIds.has(attempt.id)).map(toCloudAttempt)
+    attempts.filter((attempt) => attempt.id && localIds.has(attempt.id) && !remoteIds.has(attempt.id) && attempt.attemptedAt >= plan.uploadAfter).map(toCloudAttempt)
   );
 }
 
@@ -296,8 +308,11 @@ subscribeToLearningAuthChanges((userId) => {
   if (userId) {
     void ensureQuestionHistoryLoaded().then(() => {
       if (activeLearningUserId !== userId || stopWatching) return;
-      stopWatching = watchCloudQuestionAttempts(userId, (remote) => {
-        if (activeLearningUserId === userId) mergeRemoteAttempts(remote);
+      void readLearningCache(MARK_KEY).catch(() => null).then((saved) => {
+        if (activeLearningUserId !== userId || stopWatching) return;
+        stopWatching = watchCloudQuestionAttempts(userId, (remote) => {
+          if (activeLearningUserId === userId) mergeRemoteAttempts(remote);
+        }, parseMark(saved)?.cursor || undefined);
       });
     });
   }

@@ -98,7 +98,8 @@ describe('proposed rules: progress/{uid}/attempts', () => {
   it('UNCHANGED an attempt at scores/{attemptId} is still refused', async () => { await assertFails(setDoc(doc(db(ALICE), 'scores', ID), attempt())); });
   it('UNCHANGED scores/{uid} accepts only the leaderboard summary', async () => {
     await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'users', ALICE), { username: 'alice_a' }));
-    await assertSucceeds(setDoc(doc(db(ALICE), 'scores', ALICE), { username: 'alice_a', xp: 120, level: 2 }));
+    await assertSucceeds(setDoc(doc(db(ALICE), 'scores', ALICE), { username: 'alice_a', xp: 0, level: 1 }));
+    await assertFails(setDoc(doc(db(ALICE), 'scores', ALICE), { username: 'alice_a', xp: 120, level: 2 }));
     await assertFails(setDoc(doc(db(ALICE), 'scores', ALICE), { username: 'alice_a', xp: 120, attemptType: 'lesson', score: 18 }));
   });
 });
@@ -215,7 +216,7 @@ describe('proposed rules: coinTransfers (coin gifts between friends; never XP)',
   function send(uid, { paid = 30, data = gift(), id = 'g1' } = {}) {
     const f = db(uid);
     const batch = writeBatch(f);
-    if (paid !== null) batch.update(doc(f, 'users', uid), { coins: paid });
+    if (paid !== null) batch.update(doc(f, 'users', uid), { coins: paid, coinEntry: `sent_${id}` });
     batch.set(doc(f, 'coinTransfers', id), data);
     return batch.commit();
   }
@@ -225,7 +226,8 @@ describe('proposed rules: coinTransfers (coin gifts between friends; never XP)',
   function claim(uid, { coins = 25 } = {}) {
     const f = db(uid);
     const batch = writeBatch(f);
-    batch.update(doc(f, 'users', uid), { coins });
+    batch.update(doc(f, 'users', uid), { coins, coinEntry: 'gift_g1' });
+    batch.set(doc(f, 'users', uid, 'coinLog', 'gift_g1'), { kind: 'gift', ref: 'g1', amount: 20, at: serverTimestamp() });
     batch.update(doc(f, 'coinTransfers', 'g1'), { status: 'claimed', claimedAt: serverTimestamp() });
     return batch.commit();
   }

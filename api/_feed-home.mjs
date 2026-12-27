@@ -220,15 +220,34 @@ export async function copyPost({ mainDb, homeDb, postId, friendsCache }) {
   return { createdAt: millisOf(data.createdAt) };
 }
 
+/** Saves how far a move got, without hiding the error that stopped it. */
+const keepProgress = (ref, data) => ref.set(data).catch((error) => console.warn('Could not save the move progress:', error?.message ?? error));
+
 /** Copies one author's posts (create-only). Returns true when all of them are in; false when the time ran out. */
 export async function moveAuthorPosts({ mainDb, homeDb, authorId, timeUp, friendsCache }) {
   const markerRef = homeDb.doc(`feedMoves/${authorId}`);
   const marker = (await markerRef.get()).data?.() ?? {};
   if (marker.done === true) return true;
   const own = await mainDb.collection('posts').where('authorUid', '==', authorId).get();
-  for (const post of own.docs) {
-    if (timeUp()) return false;
-    await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
+  // The posts already copied are remembered, also when a step is cut short by the time limit or a
+  // used-up allowance: starting again from the first post read it (and its likes and comments) every
+  // time, and an author with many posts never finished (2026-12-27).
+  const copied = new Set(Array.isArray(marker.copied) ? marker.copied : []);
+  const before = copied.size;
+  const progress = () => (copied.size > before ? keepProgress(markerRef, { done: false, copied: [...copied], at: new Date() }) : null);
+  try {
+    for (const post of own.docs) {
+      if (copied.has(post.id)) continue;
+      if (timeUp()) {
+        await progress();
+        return false;
+      }
+      await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
+      copied.add(post.id);
+    }
+  } catch (error) {
+    await progress();
+    throw error;
   }
   await markerRef.set({ done: true, at: new Date() });
   return true;
@@ -260,15 +279,21 @@ export async function moveFeed({ mainDb, homeDb, uid, budgetMs = 7000, now = Dat
       await globalRef.set({ done: false, latest, finished: [...finished], blocks: true, at: new Date() });
     }
     const newest = await mainDb.collection('posts').orderBy('createdAt', 'desc').limit(NEWEST_POSTS).get();
-    for (const post of newest.docs) {
-      if (finished.has(post.id)) continue;
-      if (timeUp()) {
-        await globalRef.set({ done: false, latest, finished: [...finished], blocks: true, at: new Date() });
-        return { done: false };
+    const progress = () => ({ done: false, latest, finished: [...finished], blocks: true, at: new Date() });
+    try {
+      for (const post of newest.docs) {
+        if (finished.has(post.id)) continue;
+        if (timeUp()) {
+          await globalRef.set(progress());
+          return { done: false };
+        }
+        const copied = await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
+        finished.add(post.id);
+        if (copied) latest = Math.max(latest, copied.createdAt);
       }
-      const copied = await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
-      finished.add(post.id);
-      if (copied) latest = Math.max(latest, copied.createdAt);
+    } catch (error) {
+      await keepProgress(globalRef, progress());
+      throw error;
     }
     globalDone = true;
     await saveGlobal();

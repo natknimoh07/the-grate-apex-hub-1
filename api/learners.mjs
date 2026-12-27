@@ -11,12 +11,14 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 
 import { adminToken, serviceAccount } from './_admin.mjs';
+import { restAdmin } from './_admin-rest.mjs';
+import { alertsHomeAccount } from './_alerts-home.mjs';
+import { KEEP_MS, learnerDirectory } from './_learner-directory.mjs';
 import { DB, idOf, plain } from './_league-store.mjs';
 import { createWidgetToken, widgetData } from './_widget.mjs';
 
 const PROJECT = 'grate-apex';
 const KEYS = createRemoteJWKSet(new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'));
-const KEEP_MS = 6 * 3_600_000;
 const FIELDS = ['username', 'displayName', 'avatar_url', 'photo', 'discoverable', 'preferences.privacy_preferences.discoverable'];
 let cache = null; // { at, list: Promise }
 
@@ -73,7 +75,13 @@ export default async function handler(req, res) {
     }
   }
   if (!cache || Date.now() - cache.at > KEEP_MS) {
-    const entry = { at: Date.now(), list: (account ? adminToken(account) : Promise.resolve('')).then(readDirectory) };
+    const entry = { at: Date.now() };
+    const build = () => (account ? adminToken(account) : Promise.resolve('')).then(readDirectory);
+    const home = alertsHomeAccount();
+    entry.list = learnerDirectory({ db: home ? restAdmin(home).db : null, build }).then((found) => {
+      entry.at = found.at;
+      return found.list;
+    });
     cache = entry;
     entry.list.catch(() => { if (cache === entry) cache = null; });
   }
