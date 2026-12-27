@@ -74,12 +74,12 @@ async function europePmc(query, group, fetchImpl, size = 4) {
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
     const response = await fetchImpl(`${EUROPE_PMC}?${params}`, { signal: controller.signal, headers: { accept: 'application/json' } });
-    if (!response.ok) return [];
+    if (!response.ok) return null;
     const data = await response.json();
     const list = Array.isArray(data?.resultList?.result) ? data.resultList.result : [];
     return list.map((item) => passage(item, group)).filter(Boolean);
   } catch {
-    return [];
+    return null;
   } finally {
     clearTimeout(timer);
   }
@@ -87,26 +87,31 @@ async function europePmc(query, group, fetchImpl, size = 4) {
 
 /**
  * Textbook passages (Bookshelf books) and online passages (PubMed reviews) about the topic.
- * Any failure means fewer passages, never an error: with none the claim stays "unclear".
+ * Any failure means fewer passages, never an error: with none the claim stays "unclear". `failed` says that
+ * a search did not answer and left a side empty, so the claim has not really been checked.
  */
 export async function gatherEvidence({ title, claim, fetchImpl = fetch }) {
   const terms = searchTerms(title, claim);
-  if (terms.length < 2) return { textbook: [], online: [] };
+  if (terms.length < 2) return { textbook: [], online: [], failed: false };
   const attempt = async (words) => {
     const topic = words.join(' ');
     const [textbook, online] = await Promise.all([
       europePmc(`(${topic}) AND SRC:NBK`, 'textbook', fetchImpl),
       europePmc(`(${topic}) AND SRC:MED AND PUB_TYPE:"Review"`, 'online', fetchImpl),
     ]);
-    return { textbook, online };
+    return { textbook: textbook ?? [], online: online ?? [], textbookDown: textbook === null, onlineDown: online === null };
   };
-  let found = await attempt(terms);
+  const first = await attempt(terms);
+  let { textbook, online, textbookDown, onlineDown } = first;
   // Too many words can find nothing: try again with the first few.
-  if ((!found.textbook.length || !found.online.length) && terms.length > 3) {
+  if ((!textbook.length || !online.length) && terms.length > 3) {
     const wider = await attempt(terms.slice(0, 3));
-    found = { textbook: found.textbook.length ? found.textbook : wider.textbook, online: found.online.length ? found.online : wider.online };
+    if (!textbook.length) textbook = wider.textbook;
+    if (!online.length) online = wider.online;
+    textbookDown ||= wider.textbookDown;
+    onlineDown ||= wider.onlineDown;
   }
-  return found;
+  return { textbook, online, failed: (!textbook.length && textbookDown) || (!online.length && onlineDown) };
 }
 
 // ── The judge ───────────────────────────────────────────────────────
@@ -227,6 +232,7 @@ const REPLY = {
   unclear: 'Thank you for flagging it. We could not confirm it with both a textbook and a trusted online source, so nothing was changed. Please check your lecture notes or textbook.',
 };
 REPLY.dismissed = REPLY.unclear;
+const NOT_CHECKED = 'Thank you for flagging it. It could not be checked just now, so nothing was changed. Please try again later.';
 
 /**
  * Handles one challenge. `generate` is api/ai.mjs's model caller. Returns { status, message, correction? } where
@@ -248,13 +254,16 @@ export async function handleChallenge({ uid, lessonId, title, claim, answer, que
   } catch {
     // Not being able to read the log does not stop a check.
   }
-  if (before && ['verified', 'rejected', 'unclear', 'dismissed'].includes(before.status)) {
+  // An "unclear" that was never really checked (a source was down, or the judge's reply could not be read)
+  // is checked again. `settled` marks the ones that were.
+  if (before && (['verified', 'rejected', 'dismissed'].includes(before.status) || (before.status === 'unclear' && before.settled === true))) {
     void ref.update({ count: FieldValue.increment(1) }).catch(() => undefined);
     return { status: before.status, message: REPLY[before.status], ...(before.status === 'verified' ? { correction: before.correction } : {}) };
   }
 
   const evidence = await gatherEvidence({ title, claim: text, fetchImpl });
   let result = { status: 'unclear' };
+  let settled = !evidence.failed;
   if (evidence.textbook.length && evidence.online.length) {
     const turn = [
       `LESSON: ${clean(title, 200)}`,
@@ -263,15 +272,18 @@ export async function handleChallenge({ uid, lessonId, title, claim, answer, que
       `LEARNER\'S CLAIM: ${text}`,
     ].filter(Boolean).join('\n');
     const raw = await generate({ system: `${JUDGE_RULES}\n\n${evidenceBlock(evidence)}`, turns: [{ role: 'user', text: turn }], maxTokens: 700, json: true });
-    result = decide(parseVerdict(raw), evidence);
+    const verdict = parseVerdict(raw);
+    settled = Boolean(verdict);
+    result = decide(verdict, evidence);
   }
 
-  const record = { lessonId: id, claim: text, status: result.status, count: 1, at: new Date(now).toISOString(), ...(result.correction ? { correction: result.correction } : {}) };
-  await ref.set(record).catch(() => undefined);
+  const record = { lessonId: id, claim: text, status: result.status, settled, count: (before?.count ?? 0) + 1, at: new Date(now).toISOString(), ...(result.correction ? { correction: result.correction } : {}) };
+  // The correction is saved first: if that fails, the challenge is not marked "verified" and can be sent again.
   if (result.status === 'verified') {
     await saveCorrection(db, id, { key, correction: result.correction, textbook: result.textbook, online: result.online, at: record.at });
   }
-  return { status: result.status, message: REPLY[result.status], ...(result.correction ? { correction: result.correction } : {}) };
+  await ref.set(record).catch(() => undefined);
+  return { status: result.status, message: settled ? REPLY[result.status] : NOT_CHECKED, ...(result.correction ? { correction: result.correction } : {}) };
 }
 
 /** For admins: challenges that could not be confirmed, newest first. Reads one small, capped list. */

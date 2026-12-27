@@ -70,7 +70,7 @@ test('evidence comes from Europe PMC and a failing service gives none, never an 
   assert.equal(found.textbook[0].ref, 'T:NBK:NBK1');
   assert.equal(found.online[0].url, 'https://europepmc.org/article/MED/99');
   const down = await gatherEvidence({ title: 'Glycolysis', claim: 'phosphofructokinase is inhibited by ATP', fetchImpl: async () => { throw new Error('offline'); } });
-  assert.deepEqual(down, { textbook: [], online: [] });
+  assert.deepEqual(down, { textbook: [], online: [], failed: true });
   assert.match(evidenceBlock(down), /none found/);
   // A record with no real text is not evidence.
   const thin = await gatherEvidence({ title: 'Glycolysis', claim: 'phosphofructokinase is inhibited by ATP', fetchImpl: async () => ({ ok: true, json: async () => ({ resultList: { result: [{ id: 'NBK2', source: 'NBK', title: 'x', abstractText: 'short' }] } }) }) });
@@ -112,6 +112,32 @@ test('a learner who is wrong, or an AI that cannot be parsed, changes nothing', 
   const unclear = await handleChallenge({ ...base, generate: async () => 'not json', fetchImpl: europePmcFetch(), db: garbled });
   assert.equal(unclear.status, 'unclear');
   assert.equal((await correctionsFor('biochemistry-03', { db: wrong })).length, 0);
+});
+
+test('a claim that could not be checked is checked again later', async () => {
+  const judge = judgeSays({ verdict: 'ai_right', correction: '', textbook: [], online: [] });
+  const offline = async () => { throw new Error('offline'); };
+  for (const broken of [{ generate: judge, fetchImpl: offline }, { generate: async () => 'not json', fetchImpl: europePmcFetch() }]) {
+    const db = fakeDb();
+    const first = await handleChallenge({ ...base, ...broken, db });
+    assert.equal(first.status, 'unclear');
+    assert.match(first.message, /try again later/);
+    const second = await handleChallenge({ ...base, generate: judge, fetchImpl: europePmcFetch(), db });
+    assert.equal(second.status, 'rejected');
+    assert.equal(db.store.get(`aiChallenges/${challengeKey(base.lessonId, base.claim)}`).count, 2);
+  }
+});
+
+test('a correction that could not be saved is not marked verified, so it can be sent again', async () => {
+  const db = fakeDb();
+  const doc = db.doc;
+  let fail = true;
+  db.doc = (path) => ({ ...doc(path), async set(data) { if (fail && path.startsWith('lessonCorrections/')) throw new Error('out of writes'); db.store.set(path, data); } });
+  const generate = judgeSays({ verdict: 'learner_right', correction: 'ATP inhibits PFK-1.', textbook: ['T:NBK:NBK1'], online: ['O:MED:99'] });
+  await assert.rejects(handleChallenge({ ...base, generate, fetchImpl: europePmcFetch(), db }));
+  fail = false;
+  assert.equal((await handleChallenge({ ...base, generate, fetchImpl: europePmcFetch(), db })).status, 'verified');
+  assert.equal((await correctionsFor(base.lessonId, { db })).length, 1);
 });
 
 test('a repeated challenge returns the earlier result without asking the AI again', async () => {
