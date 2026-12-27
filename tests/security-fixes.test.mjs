@@ -68,7 +68,7 @@ describe('bell notes and blocking', () => {
 
   it('push alerts and battles check blocks on the server', () => {
     assert.match(read('api/push.mjs'), /blocks\/\$\{uid\}_\$\{sender\}/);
-    assert.match(read('api/battle.mjs'), /blocks\/\$\{opponentUid\}_\$\{uid\}/);
+    assert.match(read('api/battle.mjs'), /blocks\/\$\{id\}_\$\{uid\}/);
   });
 });
 

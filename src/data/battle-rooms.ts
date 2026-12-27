@@ -1,4 +1,4 @@
-// XP battles (owner, 2026-10-26): a live room for two players, refereed by the server.
+// XP battles (owner, 2026-10-26): a live room for two, three or four players, refereed by the server.
 // The app never writes a score. It asks the server (api/battle.mjs) to create, accept,
 // start and mark each tap, and watches the room the server writes (battleRooms/{id}).
 // Rules: api/_battle-rules.mjs (shown in the app by data/battle-race-rules.ts).
@@ -10,7 +10,7 @@
 import { signInWithCustomToken } from 'firebase/auth';
 import { collection, doc, onSnapshot, query, where, type Unsubscribe } from 'firebase/firestore';
 
-import type { BankCourse, BattleCount, BattleDifficulty } from '@/data/battle-race-rules';
+import { type BankCourse, type BattleCount, type BattleDifficulty, type BattleMode, sideScore, type StakeKind, type WeekScore } from '@/data/battle-race-rules';
 import { auth, db } from '@/lib/firebase';
 import { activateAppDataFailover, ensureAppDataSignIn, watchAppDataRoute, type BattleDataRoute } from '@/data/app-data-failover';
 import { liveQuizDb, liveQuizFirebaseConfigured } from '@/lib/live-quiz-firebase';
@@ -19,13 +19,57 @@ import { grateApex4Auth, grateApex4Db, grateApex4FirebaseConfigured } from '@/li
 import { API_BASE, LIVE_SITE_LABEL, SITE_BASE } from '@/lib/live-site';
 
 export type RaceStatus = 'invited' | 'lobby' | 'live' | 'done' | 'declined' | 'expired' | 'cancelled';
-export type RaceSide = { pos: number; score: number; right: number; wrong: number; skipped: number; streak: number; best: number; marks: string; lastAt: number; finishedAt: number; completed: boolean; left: boolean };
+export type RaceSide = { pos: number; score: number; right: number; wrong: number; skipped: number; streak: number; best: number; marks: string; lastAt: number; finishedAt: number; completed: boolean; left: boolean; allIn?: number | null };
 export type RaceQuestion = { id: string; topic: string; level: 'easy' | 'medium' | 'hard' | null; prompt: string; options: string[] };
 export type RaceCourse = { kind: 'hb'; id: string; name: string; topicIds: string[]; topicNames: string[] };
 export type RacePlayer = { uid: string; name: string | null };
+export type RaceResult = 'win' | 'loss' | 'draw';
+/** A player as the battle was made: the last 5 results (newest first) and their wins in a row. */
+export type RaceForm = { last: RaceResult[]; streak: number; bounty?: number };
+export type RaceBonus = { kind: 'win' | 'revenge' | 'breaker' | 'giant' | 'streak'; xp?: number; points?: number; coins?: number; against?: string; streak?: number };
+/** Sudden death: one question, the first right answer wins. `past` keeps the ones played, with answers. */
+export type RaceSudden = {
+  round: number;
+  players: string[];
+  question: RaceQuestion;
+  startAt: number;
+  endsAt: number;
+  picks: Record<string, { pick: number; right: boolean; at: number }>;
+  past: { question: RaceQuestion; answer: number; winner: string | null }[];
+};
 
+// The optional fields are missing on battles from before 2026-12-27 (one on one only).
 export type RaceRoom = {
   id: string;
+  v?: number;
+  mode?: BattleMode;
+  teams?: Record<string, string>;
+  names?: Record<string, string | null>;
+  accepted?: Record<string, boolean>;
+  declinedBy?: string | null;
+  sudden?: RaceSudden | null;
+  winners?: string[] | null;
+  level?: string[] | null;
+  bonuses?: Record<string, RaceBonus[]> | null;
+  form?: Record<string, RaceForm> | null;
+  /** One on one: this week's score before this battle, from the challenger's side. */
+  week?: WeekScore | null;
+  /** Who is playing for revenge. */
+  revenge?: string[] | null;
+  /** Extra rules the challenger picked: XP or Apex Coins each, raise or fold, all in. */
+  stake?: number;
+  stakeIn?: StakeKind;
+  canRaise?: boolean;
+  allInRule?: boolean;
+  raise?: { by: string; to: string; answerBy: number; status: 'waiting' | 'matched' | 'folded' | 'off' } | null;
+  folded?: string | null;
+  /** XP or coins each player gets back at the end, their own set aside included. */
+  pot?: Record<string, number> | null;
+  /** Bounties the winners collect. */
+  claims?: { target: string; total: number; each: number }[] | null;
+  paidOut?: boolean;
+  /** Cancelled at Ready: whose coins could not be set aside. */
+  closedFor?: { reason: 'coins' | 'xp' | 'move' | 'day' | 'same'; uid: string } | null;
   players: string[];
   challenger: RacePlayer;
   opponent: RacePlayer;
@@ -51,9 +95,9 @@ export type RaceRoom = {
   rematch: string | null;
 };
 
-export type RaceHistoryEntry = { id: string; at: number; course: string; count: number; difficulty: string; with: string; withName: string | null; mine: number; theirs: number; result: 'win' | 'loss' | 'draw'; xp: number };
-export type RaceStats = { wins: number; losses: number; draws: number; points: number; played: number; tier?: string; recent: RaceHistoryEntry[] };
-export type AnswerResult = { right: boolean; skip: boolean; correct: number; score: number; streak: number };
+export type RaceHistoryEntry = { id: string; at: number; course: string; count: number; difficulty: string; with: string; withName: string | null; mine: number; theirs: number; result: RaceResult; xp: number; mode?: BattleMode; against?: RacePlayer[]; mates?: RacePlayer[] };
+export type RaceStats = { wins: number; losses: number; draws: number; points: number; played: number; tier?: string; recent: RaceHistoryEntry[]; streak?: number; bestStreak?: number; week?: { of: string; with: Record<string, WeekScore> }; revenge?: Record<string, { name: string | null; until: number }>; noStakes?: boolean; bounty?: { amount: number }[]; placed?: Record<string, { amount: number; at: number; name: string | null }> };
+export type AnswerResult = { right: boolean; skip: boolean; correct: number; gained?: number; score: number; streak: number };
 
 export class BattleServerError extends Error {
   status: number;
@@ -93,11 +137,21 @@ async function call<T>(action: string, body: Record<string, unknown> = {}): Prom
 }
 
 export type CreateRace = {
-  opponent: { uid: string; name: string | null };
+  mode?: BattleMode;
+  /** One on one. */
+  opponent?: { uid: string };
+  /** Tag team: my teammate. */
+  partner?: { uid: string };
+  /** Triple threat and tag team: the two against me. */
+  opponents?: { uid: string }[];
   course: RaceCourse;
   count: BattleCount;
   difficulty: BattleDifficulty;
   rematchOf?: string | null;
+  stake?: number;
+  stakeIn?: StakeKind;
+  canRaise?: boolean;
+  allIn?: boolean;
 };
 
 export const createRace = (input: CreateRace) => call<{ room: RaceRoom }>('create', input).then((reply) => reply.room);
@@ -117,6 +171,26 @@ export const seedBattleBlockListToLive = (blockedIds: readonly string[]) =>
 /** Marks one answer (an option index, or 'skip') to my current question. */
 export const answerRace = (id: string, index: number, pick: number | 'skip') =>
   call<{ room: RaceRoom; result: AnswerResult }>('answer', { id, index, pick });
+
+/** Raise or fold: double the stake, then match it or fold. */
+export const raiseRace = (id: string) => call<{ room: RaceRoom }>('raise', { id }).then((reply) => reply.room);
+export const answerRaise = (id: string, match: boolean) => call<{ room: RaceRoom }>(match ? 'match' : 'fold', { id }).then((reply) => reply.room);
+/** All in on my next question, before I see it. */
+export const goAllIn = (id: string, index: number) => call<{ room: RaceRoom }>('allin', { id, index }).then((reply) => reply.room);
+
+/** Whether others may ask me to play for coins or put a bounty on me. */
+export const setStakesOff = (off: boolean) => call<{ stats: RaceStats }>('stakes', { off }).then((reply) => reply.stats);
+export const placeBounty = (uid: string, amount: number, name: string) => call<{ stats: RaceStats; bounty: number }>('bounty', { uid, amount, name });
+export const takeBountyBack = (uid: string) => call<{ stats: RaceStats; back: number }>('bounty-back', { uid });
+
+/** What each player had set aside at the start: the stake, and room for one raise. */
+export const raceHold = (room: RaceRoom) => (room.stake ?? 0) * (room.canRaise ? 2 : 1);
+/** What each player is playing for now. */
+export const raceStake = (room: RaceRoom) => (room.stake ?? 0) * (room.raise?.status === 'matched' ? 2 : 1);
+
+/** My one pick on a sudden death question. */
+export const answerSudden = (id: string, round: number, pick: number) =>
+  call<{ room: RaceRoom; result: { right: boolean; correct: number } }>('sudden', { id, round, pick });
 
 /** Leaving the page mid-battle (best effort, also when the tab is closing). */
 export function leaveRaceSoon(id: string) {
@@ -308,17 +382,39 @@ export function loadBattleIndex(): Promise<BankCourse[]> {
   return bankIndex;
 }
 
-/** The room from one player's side. */
+/** One side of a battle: a player, or a tag team. */
+export type RaceTeam = { id: string; players: RacePlayer[]; score: number; mine: boolean; result: RaceResult | null };
+
+export const raceMode = (room: RaceRoom): BattleMode => room.mode ?? 'duel';
+const teamOf = (room: RaceRoom, uid: string) => room.teams?.[uid] ?? (uid === room.players[0] ? 'a' : 'b');
+
+/** win, loss or draw for one player of a finished battle. */
+export function raceResult(room: RaceRoom, uid: string): RaceResult | null {
+  if (room.status !== 'done') return null;
+  if (room.winner === 'draw') return !room.level || room.level.includes(uid) ? 'draw' : 'loss';
+  return (room.winners ?? [room.winner]).includes(uid) ? 'win' : 'loss';
+}
+
+/** The room from one player's side: me, my teammates, my rivals, and every side with its score (mine first). */
 export function raceView(room: RaceRoom, uid: string) {
-  const meFirst = room.challenger.uid === uid;
-  const me = meFirst ? room.challenger : room.opponent;
-  const them = meFirst ? room.opponent : room.challenger;
-  return {
-    me,
-    them,
-    mine: room.sides[me.uid],
-    theirs: room.sides[them.uid],
-    iAmChallenger: meFirst,
-    result: room.status !== 'done' ? null : room.winner === 'draw' ? 'draw' as const : room.winner === uid ? 'win' as const : 'loss' as const,
-  };
+  const people: RacePlayer[] = room.players.map((id) => ({ uid: id, name: room.names?.[id] ?? (room.challenger.uid === id ? room.challenger.name : room.opponent.uid === id ? room.opponent.name : null) }));
+  const myTeam = teamOf(room, uid);
+  const me = people.find((person) => person.uid === uid) ?? people[0];
+  const mates = people.filter((person) => person.uid !== uid && teamOf(room, person.uid) === myTeam);
+  const rivals = people.filter((person) => teamOf(room, person.uid) !== myTeam);
+  const ids = [...new Set([myTeam, ...room.players.map((id) => teamOf(room, id))])];
+  const teams: RaceTeam[] = ids.map((id) => {
+    const players = id === myTeam ? [me, ...mates] : people.filter((person) => teamOf(room, person.uid) === id);
+    return { id, players, score: sideScore(players.map((person) => room.sides[person.uid]), room.count), mine: id === myTeam, result: raceResult(room, players[0].uid) };
+  });
+  return { me, mates, rivals, people, teams, mine: room.sides[uid], iAmChallenger: room.challenger.uid === uid, result: raceResult(room, uid) };
+}
+
+/** The same people in the same places again, for a rematch. */
+export function samePlayers(room: RaceRoom, uid: string): Pick<CreateRace, 'mode' | 'opponent' | 'partner' | 'opponents'> {
+  const { mates, rivals } = raceView(room, uid);
+  const only = ({ uid: id }: RacePlayer) => ({ uid: id });
+  const mode = raceMode(room);
+  if (mode === 'duel') return { mode, opponent: only(rivals[0]) };
+  return { mode, opponents: rivals.map(only), ...(mode === 'tag' ? { partner: only(mates[0]) } : {}) };
 }

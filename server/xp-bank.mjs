@@ -14,6 +14,8 @@
 // The ledger rules (trim, duplicates, never below 0) are those of src/data/learning/xp-ledger.ts;
 // tests/xp-bank.test.mjs checks the two agree.
 
+import { DAILY_STAKE, STAKED_WITH_SAME } from '../api/_battle-rules.mjs';
+
 export const DAILY_XP = 5000;
 const FIRST_DAYS = 3; // what an account starts with, so a first upload of older work is not cut
 const SAVED_DAYS = 14;
@@ -23,6 +25,9 @@ const MAX_UPLOADS = 500;
 /** Kept inside xpEvents because the learner's app can't change that field; the app ignores it (no amount). */
 const GUARD = '_guard';
 const TYPES = ['lesson', 'quiz', 'practice', 'review', 'apex', 'milestone'];
+
+/** Battle stakes are written by the server only: an app that could write one could play for nothing. */
+const STAKE_KEY = 'quiz:battle-stake:';
 
 const MOST = [
   [/^lesson:/, 150],
@@ -48,7 +53,7 @@ export function cleanUploads(list, now) {
   const out = [];
   for (const raw of list.slice(0, MAX_UPLOADS)) {
     const key = typeof raw?.key === 'string' ? raw.key : '';
-    if (key.length < 3 || key.length > 300 || !TYPES.includes(key.split(':')[0]) || !TYPES.includes(raw.type)) continue;
+    if (key.length < 3 || key.length > 300 || !TYPES.includes(key.split(':')[0]) || !TYPES.includes(raw.type) || key.startsWith(STAKE_KEY)) continue;
     if (!Number.isFinite(raw.amount) || !Number.isFinite(raw.at) || raw.at <= 0) continue;
     out.push({
       key,
@@ -92,7 +97,7 @@ export function bankUploads(stored, list, now = Date.now()) {
   const keys = Object.keys(events);
   const kept = keys.length <= LEDGER_LIMIT ? events
     : Object.fromEntries(keys.sort((a, b) => (Number(events[b]?.at) || 0) - (Number(events[a]?.at) || 0)).slice(0, LEDGER_LIMIT).map((key) => [key, events[key]]));
-  return { xp, xpEvents: kept, xpSeq: changed ? seq + 1 : seq, duplicates, changed, cut, guard: { left: Math.floor(left), seen: now } };
+  return { xp, xpEvents: kept, xpSeq: changed ? seq + 1 : seq, duplicates, changed, cut, guard: { ...guard, left: Math.floor(left), seen: now } };
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -148,7 +153,7 @@ export async function handleXpAction({ action, mainAdmin, liveAdmin, uid, body, 
     const guardBefore = stored.xpEvents?.[GUARD];
     const reset = action === 'xp-reset';
     const next = reset
-      ? { xp: 0, xpEvents: {}, xpSeq: Math.max(0, whole(stored.xpSeq)) + 1, changed: true, cut: 0, guard: { left: Math.floor(budgetNow(guardBefore, at)), seen: at } }
+      ? { xp: 0, xpEvents: {}, xpSeq: Math.max(0, whole(stored.xpSeq)) + 1, changed: true, cut: 0, guard: { ...guardBefore, left: Math.floor(budgetNow(guardBefore, at)), seen: at } }
       : bankUploads(stored, body.uploads, at);
     if (!next.changed) return { status: 200, body: publicLedger(next) };
     const streak = reset
@@ -167,6 +172,75 @@ export async function handleXpAction({ action, mainAdmin, liveAdmin, uid, body, 
     const scored = await saveScore(mainAdmin, uid, next.xp, streak).catch((error) => { console.warn('Leaderboard entry not updated:', String(error?.message ?? error).slice(0, 120)); return false; });
     return { status: 200, body: { ...publicLedger(next), scored } };
   }
+}
+
+// ─── Battle stakes in XP (owner, 2026-12-27) ───────────────────────────
+// The same three calls as Apex Coins (server/coin-bank.mjs): what is set aside at the start is one
+// ledger entry (−25), and the end of the battle turns that entry into the difference (+25, −25 or 0),
+// so XP that only came back never counts as earned. The day's limits sit in the guard.
+
+/** The XP that can be staked, or null while this learner's record has not moved here. */
+export async function xpBalance({ liveAdmin, uid }) {
+  if (!liveAdmin || !(await onLearningHome(liveAdmin, uid))) return null;
+  return Math.max(0, whole((await liveAdmin.db.doc(`xpLedgers/${uid}`).get()).data()?.xp));
+}
+
+/** `change(stored)` gives the new { xp, xpEvents } or { stop }; tried again when another device wrote in between. */
+async function changeLedger({ liveAdmin, uid }, change) {
+  const ref = liveAdmin.db.doc(`xpLedgers/${uid}`);
+  for (let attempt = 0; ; attempt++) {
+    const snap = await ref.get();
+    const stored = snap.exists ? snap.data() : {};
+    const next = change(stored);
+    if ('stop' in next) return next;
+    try {
+      await ref.update({ ...next, xpSeq: Math.max(0, whole(stored.xpSeq)) + 1, savedAt: new Date(), updatedAt: Date.now() }, snap.exists ? { updateTime: snap.updateTime } : { exists: false });
+      return next;
+    } catch (error) {
+      if (error?.code !== 9 || attempt >= 4) throw error;
+    }
+  }
+}
+
+/** Takes XP aside for a battle. Null when done, or why not: 'xp', 'day', 'same', 'move'. */
+export async function setXpAside({ mainAdmin, liveAdmin, uid, ref, amount, rivals = [], now = Date.now() }) {
+  if (!liveAdmin || !(await onLearningHome(liveAdmin, uid))) return 'move';
+  const key = `${STAKE_KEY}${ref}`;
+  const done = await changeLedger({ liveAdmin, uid }, (stored) => {
+    const { [GUARD]: guard, ...events } = stored.xpEvents ?? {};
+    if (events[key]) return { stop: null };
+    const xp = Math.max(0, whole(stored.xp));
+    if (xp < amount) return { stop: 'xp' };
+    const day = new Date(now).toISOString().slice(0, 10);
+    const today = guard?.stakes?.day === day ? guard.stakes : { day, total: 0, met: {} };
+    const met = { ...today.met };
+    for (const rival of rivals) met[rival] = (Number(met[rival]) || 0) + 1;
+    if (today.total + amount > DAILY_STAKE) return { stop: 'day' };
+    if (rivals.some((rival) => met[rival] > STAKED_WITH_SAME)) return { stop: 'same' };
+    return {
+      xp: xp - amount,
+      xpEvents: { ...events, [key]: { amount: -amount, at: now, label: 'XP battle stake', type: 'quiz' }, [GUARD]: { left: Math.floor(budgetNow(guard, now)), seen: now, stakes: { day, total: today.total + amount, met } } },
+    };
+  });
+  if ('stop' in done) return done.stop;
+  await saveScore(mainAdmin, uid, done.xp, {}).catch(() => false);
+  return null;
+}
+
+/** Gives this learner `amount` XP of a battle's pot, once, and only if they had put XP in. */
+export async function payXpBack({ mainAdmin, liveAdmin, uid, ref, amount }) {
+  const key = `${STAKE_KEY}${ref}`;
+  if (!liveAdmin) throw new Error('grate-apex-live is not connected.');
+  const done = await changeLedger({ liveAdmin, uid }, (stored) => {
+    const entry = stored.xpEvents?.[key];
+    if (!entry || entry.settled) return { stop: true };
+    const net = whole(entry.amount) + amount;
+    const label = net > 0 ? 'XP battle stake won' : net < 0 ? 'XP battle stake lost' : 'XP battle stake returned';
+    return { xp: Math.max(0, whole(stored.xp)) + amount, xpEvents: { ...stored.xpEvents, [key]: { ...entry, amount: net, label, settled: true } } };
+  });
+  if ('stop' in done) return false;
+  await saveScore(mainAdmin, uid, done.xp, {}).catch(() => false);
+  return true;
 }
 
 // ─── Leagues ───────────────────────────────────────────────────────────
