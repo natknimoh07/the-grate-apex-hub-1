@@ -315,13 +315,13 @@ test('win streaks: 5 in a row pays coins, and ending one pays the breaker', asyn
   assert.equal(g.store.docs.get('stats/amaAmaAma').data.streak, 5);
   assert.deepEqual(g.store.coins.map((item) => item.uid), ['amaAmaAma']);
   const ended = await duel(g, 'efuaEfuaE', 'amaAmaAma', 'efuaEfuaE');
-  assert.deepEqual(ended.form.amaAmaAma, { last: ['win', 'win', 'win', 'win', 'win'], streak: 5, coinsToday: true });
+  assert.deepEqual(ended.form.amaAmaAma, { last: ['win', 'win', 'win', 'win', 'win'], streak: 5, coinsToday: true, bounty: 0 });
   assert.ok(kinds(ended, 'efuaEfuaE').includes('breaker'));
   assert.equal(g.store.docs.get('stats/amaAmaAma').data.streak, 0);
   assert.equal(g.store.docs.get('stats/amaAmaAma').data.bestStreak, 5);
   // Records from before streaks work theirs out, and a draw does not end a run.
   assert.equal(runOfWins([{ result: 'win' }, { result: 'draw' }, { result: 'win' }, { result: 'loss' }]), 2);
-  assert.deepEqual(formOf(null, 0), { last: [], streak: 0, coinsToday: false });
+  assert.deepEqual(formOf(null, 0), { last: [], streak: 0, coinsToday: false, bounty: 0 });
 });
 
 test('giant killer: beating a higher tier earns 2 more battle points', async () => {

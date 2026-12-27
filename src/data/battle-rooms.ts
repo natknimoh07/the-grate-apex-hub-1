@@ -10,7 +10,7 @@
 import { signInWithCustomToken } from 'firebase/auth';
 import { collection, doc, onSnapshot, query, where, type Unsubscribe } from 'firebase/firestore';
 
-import { type BankCourse, type BattleCount, type BattleDifficulty, type BattleMode, sideScore, type WeekScore } from '@/data/battle-race-rules';
+import { type BankCourse, type BattleCount, type BattleDifficulty, type BattleMode, sideScore, type StakeKind, type WeekScore } from '@/data/battle-race-rules';
 import { auth, db } from '@/lib/firebase';
 import { activateAppDataFailover, ensureAppDataSignIn, watchAppDataRoute, type BattleDataRoute } from '@/data/app-data-failover';
 import { liveQuizDb, liveQuizFirebaseConfigured } from '@/lib/live-quiz-firebase';
@@ -19,13 +19,13 @@ import { grateApex4Auth, grateApex4Db, grateApex4FirebaseConfigured } from '@/li
 import { API_BASE, LIVE_SITE_LABEL, SITE_BASE } from '@/lib/live-site';
 
 export type RaceStatus = 'invited' | 'lobby' | 'live' | 'done' | 'declined' | 'expired' | 'cancelled';
-export type RaceSide = { pos: number; score: number; right: number; wrong: number; skipped: number; streak: number; best: number; marks: string; lastAt: number; finishedAt: number; completed: boolean; left: boolean };
+export type RaceSide = { pos: number; score: number; right: number; wrong: number; skipped: number; streak: number; best: number; marks: string; lastAt: number; finishedAt: number; completed: boolean; left: boolean; allIn?: number | null };
 export type RaceQuestion = { id: string; topic: string; level: 'easy' | 'medium' | 'hard' | null; prompt: string; options: string[] };
 export type RaceCourse = { kind: 'hb'; id: string; name: string; topicIds: string[]; topicNames: string[] };
 export type RacePlayer = { uid: string; name: string | null };
 export type RaceResult = 'win' | 'loss' | 'draw';
 /** A player as the battle was made: the last 5 results (newest first) and their wins in a row. */
-export type RaceForm = { last: RaceResult[]; streak: number };
+export type RaceForm = { last: RaceResult[]; streak: number; bounty?: number };
 export type RaceBonus = { kind: 'win' | 'revenge' | 'breaker' | 'giant' | 'streak'; xp?: number; points?: number; coins?: number; against?: string; streak?: number };
 /** Sudden death: one question, the first right answer wins. `past` keeps the ones played, with answers. */
 export type RaceSudden = {
@@ -56,6 +56,20 @@ export type RaceRoom = {
   week?: WeekScore | null;
   /** Who is playing for revenge. */
   revenge?: string[] | null;
+  /** Extra rules the challenger picked: XP or Apex Coins each, raise or fold, all in. */
+  stake?: number;
+  stakeIn?: StakeKind;
+  canRaise?: boolean;
+  allInRule?: boolean;
+  raise?: { by: string; to: string; answerBy: number; status: 'waiting' | 'matched' | 'folded' | 'off' } | null;
+  folded?: string | null;
+  /** XP or coins each player gets back at the end, their own set aside included. */
+  pot?: Record<string, number> | null;
+  /** Bounties the winners collect. */
+  claims?: { target: string; total: number; each: number }[] | null;
+  paidOut?: boolean;
+  /** Cancelled at Ready: whose coins could not be set aside. */
+  closedFor?: { reason: 'coins' | 'xp' | 'move' | 'day' | 'same'; uid: string } | null;
   players: string[];
   challenger: RacePlayer;
   opponent: RacePlayer;
@@ -82,7 +96,7 @@ export type RaceRoom = {
 };
 
 export type RaceHistoryEntry = { id: string; at: number; course: string; count: number; difficulty: string; with: string; withName: string | null; mine: number; theirs: number; result: RaceResult; xp: number; mode?: BattleMode; against?: RacePlayer[]; mates?: RacePlayer[] };
-export type RaceStats = { wins: number; losses: number; draws: number; points: number; played: number; tier?: string; recent: RaceHistoryEntry[]; streak?: number; bestStreak?: number; week?: { of: string; with: Record<string, WeekScore> }; revenge?: Record<string, { name: string | null; until: number }> };
+export type RaceStats = { wins: number; losses: number; draws: number; points: number; played: number; tier?: string; recent: RaceHistoryEntry[]; streak?: number; bestStreak?: number; week?: { of: string; with: Record<string, WeekScore> }; revenge?: Record<string, { name: string | null; until: number }>; noStakes?: boolean; bounty?: { amount: number }[]; placed?: Record<string, { amount: number; at: number; name: string | null }> };
 export type AnswerResult = { right: boolean; skip: boolean; correct: number; gained?: number; score: number; streak: number };
 
 export class BattleServerError extends Error {
@@ -134,6 +148,10 @@ export type CreateRace = {
   count: BattleCount;
   difficulty: BattleDifficulty;
   rematchOf?: string | null;
+  stake?: number;
+  stakeIn?: StakeKind;
+  canRaise?: boolean;
+  allIn?: boolean;
 };
 
 export const createRace = (input: CreateRace) => call<{ room: RaceRoom }>('create', input).then((reply) => reply.room);
@@ -153,6 +171,22 @@ export const seedBattleBlockListToLive = (blockedIds: readonly string[]) =>
 /** Marks one answer (an option index, or 'skip') to my current question. */
 export const answerRace = (id: string, index: number, pick: number | 'skip') =>
   call<{ room: RaceRoom; result: AnswerResult }>('answer', { id, index, pick });
+
+/** Raise or fold: double the stake, then match it or fold. */
+export const raiseRace = (id: string) => call<{ room: RaceRoom }>('raise', { id }).then((reply) => reply.room);
+export const answerRaise = (id: string, match: boolean) => call<{ room: RaceRoom }>(match ? 'match' : 'fold', { id }).then((reply) => reply.room);
+/** All in on my next question, before I see it. */
+export const goAllIn = (id: string, index: number) => call<{ room: RaceRoom }>('allin', { id, index }).then((reply) => reply.room);
+
+/** Whether others may ask me to play for coins or put a bounty on me. */
+export const setStakesOff = (off: boolean) => call<{ stats: RaceStats }>('stakes', { off }).then((reply) => reply.stats);
+export const placeBounty = (uid: string, amount: number, name: string) => call<{ stats: RaceStats; bounty: number }>('bounty', { uid, amount, name });
+export const takeBountyBack = (uid: string) => call<{ stats: RaceStats; back: number }>('bounty-back', { uid });
+
+/** What each player had set aside at the start: the stake, and room for one raise. */
+export const raceHold = (room: RaceRoom) => (room.stake ?? 0) * (room.canRaise ? 2 : 1);
+/** What each player is playing for now. */
+export const raceStake = (room: RaceRoom) => (room.stake ?? 0) * (room.raise?.status === 'matched' ? 2 : 1);
 
 /** My one pick on a sudden death question. */
 export const answerSudden = (id: string, round: number, pick: number) =>

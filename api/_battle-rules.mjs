@@ -18,6 +18,9 @@
 //   - No question twice in a battle. Nobody's XP is taken: each keeps what they earned
 //     (never below 0), and winners get a bonus, more for revenge or for ending a win streak.
 //   - Wins move you up the battle tiers (Bronze → Apex), faster against a higher tier.
+//   - Extra rules (owner, 2026-12-27), each off unless the challenger picks it and shown before
+//     anyone accepts: a stake in XP or Apex Coins (winner takes all), raise or fold, and all in.
+//     Coins are never bought with money, and only answers decide who wins them.
 // Files starting with "_" are not routes.
 
 export const RIGHT_XP = 5;
@@ -45,6 +48,19 @@ export const MODES = {
   triple: { invited: 2, teams: ['a', 'b', 'c'] },
   tag: { invited: 3, teams: ['a', 'a', 'b', 'b'] }, // the first one invited is the teammate
 };
+/** What each player may put in, in XP or Apex Coins (STAKE_KINDS). At most 50 a battle, a raise included, and 100 a day. */
+export const STAKES = [10, 25, 50];
+export const STAKE_KINDS = ['coins', 'xp'];
+export const MOST_STAKE = 50;
+export const DAILY_STAKE = 100;
+/** Staked battles a day between the same two people, so coins can't be passed on by losing. */
+export const STAKED_WITH_SAME = 3;
+export const RAISE_MS = 30_000;
+export const ALL_IN_RIGHT = 15;
+export const ALL_IN_WRONG = -10;
+/** Bounties: how many people may put one on the same player, and when an unclaimed one can be taken back. */
+export const MOST_BOUNTIES = 10;
+export const BOUNTY_BACK_MS = 7 * 24 * 60 * 60_000;
 export const COUNTS = [10, 20, 30];
 export const DIFFICULTIES = ['easy', 'medium', 'hard', 'mixed'];
 export const INVITE_MS = 5 * 60_000;
@@ -185,14 +201,15 @@ const rivalsOf = (room, uid) => room.players.filter((player) => teamOf(room, pla
  */
 export function pairPoints(a, b) {
   const [high, low] = [Math.max(a ?? 0, b ?? 0), Math.min(a ?? 0, b ?? 0)];
-  return high > 0 && low < 0 ? (high - 1) / 2 : (high + low) / 2;
+  return high > 0 && low === WRONG_XP ? (high - 1) / 2 : (high + low) / 2;
 }
 
-/** Each question's points from a player's marks ("rrws"), combos included. */
-export function pointsByQuestion(marks) {
+/** Each question's points from a player's marks ("rrws"), combos and their all in question included. */
+export function pointsByQuestion(marks, allIn = null) {
   let streak = 0;
-  return [...marks].map((mark) => {
+  return [...marks].map((mark, i) => {
     streak = mark === 'r' ? streak + 1 : 0;
+    if (i === allIn) return mark === 'r' ? ALL_IN_RIGHT : ALL_IN_WRONG;
     return mark === 'r' ? rightXp(streak) : mark === 'w' ? WRONG_XP : null;
   });
 }
@@ -204,7 +221,7 @@ export function pointsByQuestion(marks) {
 export function teamScore(room, team) {
   const sides = membersOf(room, team).map((uid) => room.sides[uid]);
   if (sides.length === 1) return sides[0].score;
-  const [a, b] = sides.map((side) => pointsByQuestion(side.marks));
+  const [a, b] = sides.map((side) => pointsByQuestion(side.marks, side.allIn));
   const settled = Math.min(...sides.map((side) => (side.finishedAt ? room.count : side.pos)));
   let score = 0;
   for (let i = 0; i < settled; i++) score += pairPoints(a[i], b[i]);
@@ -223,14 +240,14 @@ export function resultFor(room, uid) {
 // ── A battle room ─────────────────────────────────────────────────
 
 export function emptySide() {
-  return { pos: 0, score: 0, right: 0, wrong: 0, skipped: 0, streak: 0, best: 0, marks: '', lastAt: 0, finishedAt: 0, completed: false, left: false };
+  return { pos: 0, score: 0, right: 0, wrong: 0, skipped: 0, streak: 0, best: 0, marks: '', lastAt: 0, finishedAt: 0, completed: false, left: false, allIn: null };
 }
 
 /**
  * A new room (status "invited"): what every player can read. `invited` is in the order of
  * MODES[mode].teams. `form` is each player's record as the battle was made (formOf).
  */
-export function newRoom({ id, now, mode = 'duel', challenger, invited, course, count, difficulty, questions, note, tiers, form, week, revenge, rematchOf }) {
+export function newRoom({ id, now, mode = 'duel', challenger, invited, course, count, difficulty, questions, note, tiers, form, week, revenge, rematchOf, stake = 0, stakeIn = 'coins', canRaise = false, allInRule = false }) {
   const people = [challenger, ...invited];
   const players = people.map((person) => person.uid);
   const each = (value) => Object.fromEntries(players.map((uid, i) => [uid, value(people[i], i)]));
@@ -273,6 +290,16 @@ export function newRoom({ id, now, mode = 'duel', challenger, invited, course, c
     revenge: revenge ?? null,
     rematchOf: rematchOf ?? null,
     rematch: null,
+    stake,
+    stakeIn,
+    canRaise,
+    allInRule,
+    raise: null,
+    folded: null,
+    pot: null,
+    claims: null,
+    paidOut: false,
+    closedFor: null,
   };
 }
 
@@ -322,6 +349,63 @@ export function bonusesFor(room, winners) {
   }));
 }
 
+// ── Stakes ────────────────────────────────────────────────────────
+
+/** What the server sets aside from each player at the start: the stake, and room for one raise. */
+export const holdOf = (room) => (room.stake ?? 0) * (room.canRaise ? 2 : 1);
+/** What each player is really playing for: doubled once a raise was matched. */
+export const stakeNow = (room) => (room.stake ?? 0) * (room.raise?.status === 'matched' ? 2 : 1);
+
+/** The XP or coins each player gets at the end, what was set aside and not used included. A draw returns everything. */
+export function potFor(room, winners) {
+  if (!room.stake) return null;
+  const [hold, each] = [holdOf(room), stakeNow(room)];
+  if (!winners.length) return Object.fromEntries(room.players.map((uid) => [uid, hold]));
+  const won = (each * room.players.length) / winners.length;
+  return Object.fromEntries(room.players.map((uid) => [uid, hold - each + (winners.includes(uid) ? won : 0)]));
+}
+
+/** From halfway, one on one: double the stake. The other player must match it or fold. */
+export function raise(room, uid, now) {
+  assertPlayer(room, uid);
+  if (room.status !== 'live' || room.sudden || now < room.startAt) throw new BattleError(409, 'You can’t raise now.');
+  if (!room.canRaise) throw new BattleError(409, 'This battle is not played with raises.');
+  if (room.raise) throw new BattleError(409, 'The stake can be raised once a battle.');
+  const [me, them] = [room.sides[uid], room.sides[rivalsOf(room, uid)[0]]];
+  if (me.pos * 2 < room.count) throw new BattleError(409, 'You can raise from halfway.');
+  if (me.finishedAt || them.finishedAt) throw new BattleError(409, 'It is too late to raise.');
+  return { ...room, raise: { by: uid, to: rivalsOf(room, uid)[0], answerBy: now + RAISE_MS, status: 'waiting' } };
+}
+
+export function answerRaise(room, uid, match, now, key) {
+  assertPlayer(room, uid);
+  if (room.status !== 'live' || room.raise?.status !== 'waiting') throw new BattleError(409, 'There is no raise to answer.');
+  if (room.raise.to !== uid) throw new BattleError(403, 'The other player answers your raise.');
+  if (!match) return fold(room, now, key);
+  // Thinking about it does not count as going quiet.
+  return { ...room, raise: { ...room.raise, status: 'matched' }, sides: { ...room.sides, [uid]: { ...room.sides[uid], lastAt: now } } };
+}
+
+/** Folding ends the battle: the raiser wins the first stake. */
+function fold(room, now, key) {
+  const { by, to } = room.raise;
+  const sides = Object.fromEntries(room.players.map((uid) => [uid, finishSide(room.sides[uid], now)]));
+  const team = teamOf(room, by);
+  return conclude({ ...room, sides, folded: to, raise: { ...room.raise, status: 'folded' } }, team, [team], now, key?.answers);
+}
+
+/** Before seeing the next question: right pays 15, anything else costs 10. Once a battle, and it stays. */
+export function goAllIn(room, uid, { index }, now) {
+  assertPlayer(room, uid);
+  if (!room.allInRule) throw new BattleError(409, 'This battle is not played with all in.');
+  if (room.status !== 'live' || now < room.startAt) throw new BattleError(409, 'The battle is not running.');
+  const side = room.sides[uid];
+  if (side.finishedAt) throw new BattleError(409, 'You have finished this battle.');
+  if (Number.isInteger(side.allIn)) throw new BattleError(409, 'You have already gone all in.');
+  if (index !== side.pos + 1 || index >= room.count) throw new BattleError(409, 'You can only go all in on your next question.');
+  return { ...room, sides: { ...room.sides, [uid]: { ...side, allIn: index } } };
+}
+
 /** The room once `team` has won, or a draw between the `level` teams when it is null. */
 function conclude(room, team, level, now, answers) {
   const winners = team ? membersOf(room, team) : [];
@@ -336,6 +420,7 @@ function conclude(room, team, level, now, answers) {
     winner: winners[0] ?? 'draw',
     winners,
     level: team ? null : level.flatMap((id) => membersOf(room, id)),
+    pot: potFor(room, winners),
     bonuses,
     xp,
     answers: answers ?? room.answers,
@@ -424,11 +509,13 @@ export function settle(room, now, key) {
     if (now > room.sudden.endsAt + IDLE_MS || !key?.spare?.length) return conclude(room, null, room.sudden.level, now, key?.answers);
     return nextSudden(room, now, key);
   }
+  // No answer to a raise is a fold, so waiting it out is no way round it.
+  if (room.raise?.status === 'waiting' && now > room.raise.answerBy) return fold(room, now, key);
   let next = room;
   const tooLong = now > room.startAt + LONGEST_MS;
   for (const uid of room.players) {
     const side = next.sides[uid];
-    if (side.finishedAt) continue;
+    if (side.finishedAt || (room.raise?.status === 'waiting' && room.raise.to === uid)) continue;
     const quietSince = Math.max(side.lastAt, room.startAt);
     if (tooLong || now - quietSince > IDLE_MS) next = { ...next, sides: { ...next.sides, [uid]: finishSide(side, now, { left: true }) } };
   }
@@ -471,14 +558,17 @@ export function answer(room, uid, { index, pick }, now, key) {
   if (now < room.startAt) throw new BattleError(409, 'Wait for the countdown.');
   const side = room.sides[uid];
   if (side.finishedAt) throw new BattleError(409, 'You have finished this battle.');
+  if (room.raise?.status === 'waiting' && room.raise.to === uid) throw new BattleError(409, 'Match the raise or fold first.');
   if (index !== side.pos) throw new BattleError(409, 'That question has already been answered.');
   if (side.lastAt && now - side.lastAt < FASTEST_ANSWER_MS) throw new BattleError(429, 'Too fast.');
   const correct = key.answers[index];
-  const skip = pick === 'skip';
-  if (!skip && !(Number.isInteger(pick) && pick >= 0 && pick < room.questions[index].options.length)) throw new BattleError(400, 'Pick an option or skip.');
+  const allIn = side.allIn === index;
+  // Skipping an all in question is no way out of it.
+  const skip = pick === 'skip' && !allIn;
+  if (pick !== 'skip' && !(Number.isInteger(pick) && pick >= 0 && pick < room.questions[index].options.length)) throw new BattleError(400, 'Pick an option or skip.');
   const right = !skip && pick === correct;
   const streak = right ? side.streak + 1 : 0;
-  const gained = skip ? SKIP_XP : right ? rightXp(streak) : WRONG_XP;
+  const gained = allIn ? (right ? ALL_IN_RIGHT : ALL_IN_WRONG) : skip ? SKIP_XP : right ? rightXp(streak) : WRONG_XP;
   let next = {
     ...side,
     pos: side.pos + 1,
@@ -503,6 +593,10 @@ export function leave(room, uid, now, key) {
   if (room.status === 'lobby') return { ...room, status: 'cancelled', open: false, endedAt: now };
   if (room.status !== 'live') return room;
   if (room.sudden) return leaveSudden(room, uid, now, key);
+  if (room.raise?.status === 'waiting') {
+    if (room.raise.to === uid) return fold(room, now, key);
+    room = { ...room, raise: { ...room.raise, status: 'off' } }; // the raiser left: nothing to match
+  }
   const side = room.sides[uid];
   if (side.finishedAt) return room;
   return finish({ ...room, sides: { ...room.sides, [uid]: finishSide(side, now, { left: true }) } }, now, key);
@@ -532,9 +626,12 @@ export const dayOf = (now) => new Date(now).toISOString().slice(0, 10);
 /** The Monday of this week (Ghana time is UTC). */
 export const weekOf = (now) => dayOf(now - ((new Date(now).getUTCDay() + 6) % 7) * DAY_MS);
 
+/** Coins waiting for whoever beats this player next. */
+export const bountyOn = (stats) => (stats?.bounty ?? []).reduce((sum, item) => sum + item.amount, 0);
+
 /** What a room shows of a player before the battle: the last 5 results (newest first) and their win streak. */
 export function formOf(stats, now) {
-  return { last: (stats?.recent ?? []).slice(0, FORM_LENGTH).map((item) => item.result), streak: streakOf(stats), coinsToday: stats?.coinDay === dayOf(now) };
+  return { last: (stats?.recent ?? []).slice(0, FORM_LENGTH).map((item) => item.result), streak: streakOf(stats), coinsToday: stats?.coinDay === dayOf(now), bounty: bountyOn(stats) };
 }
 
 /** This week's one-on-one score between a player and someone else: { wins, losses, draws } or null. */
@@ -581,6 +678,8 @@ export function addToStats(stats, room, uid) {
     tier: tierFor(points).id,
     streak,
     bestStreak: Math.max(base.bestStreak ?? 0, streak),
+    // Whoever beat them collects it (server/battle-referee.mjs pays it from the record before this one).
+    bounty: entry.result === 'loss' ? [] : base.bounty ?? [],
     recent: [entry, ...(base.recent ?? [])].slice(0, 15),
   };
   if (bonuses.some((bonus) => bonus.coins)) next.coinDay = dayOf(now);

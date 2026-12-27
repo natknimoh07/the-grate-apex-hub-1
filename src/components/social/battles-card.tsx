@@ -15,8 +15,9 @@ import { Sheet } from '@/components/ui/sheet';
 import { Text, TextInput } from '@/components/ui/text';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { acceptBattle, type Battle, battleRecord, battleStatus, type BattleStatus, declineBattle, watchBattles } from '@/data/battles';
-import { available, BATTLE_RULES, type BankCourse, type BattleCount, type BattleDifficulty, type BattleMode, DIFFICULTY_OPTIONS, difficultyName, MODE_OPTIONS, modeName, rivalOfWeek, tierFor } from '@/data/battle-race-rules';
-import { acceptRace, createRace, declineRace, loadBattleIndex, raceMode, type RacePlayer, raceView, seedBattleBlockListToLive, type RaceRoom, type RaceStats, serverNow, watchMyRaces } from '@/data/battle-rooms';
+import { available, BATTLE_RULES, type BankCourse, type BattleCount, type BattleDifficulty, type BattleMode, DIFFICULTY_OPTIONS, difficultyName, MODE_OPTIONS, modeName, rivalOfWeek, type StakeKind, stakeWord, tierFor } from '@/data/battle-race-rules';
+import { acceptRace, createRace, declineRace, loadBattleIndex, placeBounty, raceMode, type RacePlayer, raceView, seedBattleBlockListToLive, type RaceRoom, type RaceStats, serverNow, setStakesOff, takeBountyBack, watchMyRaces } from '@/data/battle-rooms';
+import { readApexCoinBalance } from '@/data/apex-coins';
 import { announceBattleResult, announceRace } from '@/lib/web-push';
 import { readClassSelection } from '@/data/class-curriculum';
 import { BATTLE_COVER } from '@/data/course-covers';
@@ -64,6 +65,16 @@ export function BattlesCard() {
   const [topicsLoading, setTopicsLoading] = useState(false);
   const [count, setCount] = useState<BattleCount>(10);
   const [difficulty, setDifficulty] = useState<BattleDifficulty>('mixed');
+  // Extra rules: all off unless picked for this battle.
+  const [extras, setExtras] = useState(false);
+  const [stake, setStake] = useState(0);
+  const [stakeIn, setStakeIn] = useState<StakeKind>('coins');
+  const [raiseOn, setRaiseOn] = useState(false);
+  const [allInOn, setAllInOn] = useState(false);
+  const [coins, setCoins] = useState<number | null>(null);
+  const [bountyOpen, setBountyOpen] = useState(false);
+  const [bountyFor, setBountyFor] = useState<Chosen | null>(null);
+  const [bountyNote, setBountyNote] = useState<string | null>(null);
   const [rooms, setRooms] = useState<RaceRoom[]>([]);
   const [stats, setStats] = useState<RaceStats | null>(null);
   const refreshRooms = useRef<(() => void) | null>(null);
@@ -163,6 +174,31 @@ export function BattlesCard() {
   // Online dots are read again when the picker opens (at most every 10 minutes).
   useEffect(() => { if (picking) void refreshFriendPresence(); }, [picking]);
 
+  // The balance is read once each time the coin choices are opened.
+  useEffect(() => { if (extras || bountyOpen) void readApexCoinBalance().then(setCoins); }, [extras, bountyOpen]);
+  const canRaise = mode === 'duel' && stake > 0 && stake * 2 <= BATTLE_RULES.mostStake;
+  /** What must be there at the start: the stake, and room for one raise. */
+  const hold = stake * (canRaise && raiseOn ? 2 : 1);
+  const have = stakeIn === 'xp' ? progress.xp : coins;
+  const short = have !== null && hold > have;
+
+  /** A change to my coin settings or bounties: the reply holds my record as it now is. */
+  async function change(run: () => Promise<{ stats: RaceStats; note: string }>) {
+    setBusy(true);
+    setBountyNote(null);
+    try {
+      const { stats: next, note } = await run();
+      setStats(next);
+      setBountyNote(note);
+      setBountyFor(null);
+      void readApexCoinBalance().then(setCoins);
+    } catch (problem) {
+      setBountyNote(friendlyError(problem, 'That did not work. Try again.'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const chooseMode = (next: BattleMode) => {
     setMode(next);
     // Whoever is already chosen stays, as an opponent.
@@ -194,6 +230,7 @@ export function BattlesCard() {
     ...openRooms.flatMap((room) => raceView(room, uid).people),
     ...recent.flatMap((entry) => entry.against ?? [{ uid: entry.with, name: entry.withName }]),
     ...(rival ? [{ uid: rival.uid, name: rival.name }] : []),
+    ...Object.entries(stats?.placed ?? {}).map(([id, item]) => ({ uid: id, name: item.name })),
     ...revenges.map(([id, item]) => ({ uid: id, name: item.name })),
   ]);
   const handle = (id: string, name?: string | null) => `@${nameOf(id, name) ?? '…'}`;
@@ -245,6 +282,10 @@ export function BattlesCard() {
         course: { kind: 'hb', id: course.id, name: course.name, topicIds: allTopics ? [] : selectedTopicIds, topicNames: allTopics ? [] : selectedTopics.map((topic) => topic.name) },
         count,
         difficulty,
+        stake,
+        stakeIn,
+        canRaise: canRaise && raiseOn,
+        allIn: allInOn,
       });
       for (const person of invite) void announceRace('race', room.id, person.uid); // their phones are alerted (best effort)
       refreshRooms.current?.();
@@ -292,6 +333,7 @@ export function BattlesCard() {
         {(stats?.streak ?? 0) >= BATTLE_RULES.flameFrom ? (
           <Text style={styles.onFire}>{flame(stats?.streak).trim()} wins in a row{(stats!.streak! % BATTLE_RULES.coinStreak) ? ` · ${BATTLE_RULES.coinStreak - (stats!.streak! % BATTLE_RULES.coinStreak)} more for +${BATTLE_RULES.streakCoins} Apex Coins` : ''}</Text>
         ) : null}
+        {stats?.bounty?.length ? <Text style={styles.onFire}>There is a bounty of {stats.bounty.reduce((sum, item) => sum + item.amount, 0)} Apex Coins on you</Text> : null}
         {rival && !picking ? (
           <View style={[styles.item, styles.rival]}>
             <View style={styles.flex}>
@@ -453,15 +495,85 @@ export function BattlesCard() {
                 {!rated ? <Text style={styles.muted}>This course's questions have no difficulty set yet, so its battles are Mixed.</Text> : null}
               </>
             ) : null}
+            <View style={styles.sectionHeading}>
+              <View style={styles.flex}>
+                <Text style={styles.pickLabel}>Extra rules (optional)</Text>
+                <Text style={styles.itemNote}>{[stake ? `${stake} ${stakeWord(stakeIn)} each` : '', canRaise && raiseOn ? 'raise or fold' : '', allInOn ? 'all in' : ''].filter(Boolean).join(', ') || 'None. A normal battle.'}</Text>
+              </View>
+              <Button label={extras ? 'Hide' : 'Choose'} size="sm" variant="ghost" onPress={() => setExtras((now) => !now)} />
+            </View>
+            {extras ? (
+              <View style={styles.extras}>
+                <Text style={styles.chipText}>Winner takes all</Text>
+                <Text style={styles.itemNote}>Everyone puts in the same amount and the winner gets it all. {have === null ? '' : `You have ${have.toLocaleString()} ${stakeWord(stakeIn)}.`}</Text>
+                {stats?.noStakes ? <Text style={styles.muted}>You turned off staked battles. Turn them on under Stakes and bounties, at the bottom of Battles.</Text> : (
+                  <>
+                  <SegmentedControl label="Stake" value={stakeIn} onChange={setStakeIn} options={[{ value: 'coins', label: 'Apex Coins' }, { value: 'xp', label: 'XP' }]} />
+                  <View style={styles.chips}>
+                    {[0, ...BATTLE_RULES.stakes].map((amount) => (
+                      <Interactive key={amount} onPress={() => setStake(amount)} accessibilityRole="radio" accessibilityState={{ checked: stake === amount }} style={[styles.chip, stake === amount && styles.chipOn]}>
+                        <Text style={styles.chipText}>{amount ? `${amount} ${stakeWord(stakeIn)}` : 'No stake'}</Text>
+                      </Interactive>
+                    ))}
+                  </View>
+                  </>
+                )}
+                <Interactive onPress={() => setRaiseOn((now) => !now)} disabled={!canRaise} accessibilityRole="checkbox" accessibilityState={{ checked: canRaise && raiseOn, disabled: !canRaise }} style={[styles.extra, canRaise && raiseOn && styles.chipOn]}>
+                  <Text style={styles.chipText}>Raise or fold</Text>
+                  <Text style={styles.itemNote}>{canRaise ? `From halfway either of you can double the stake. ${stake * 2} ${stakeWord(stakeIn)} are set aside at the start and what is not used comes back.` : 'For one on one with a stake of 10 or 25.'}</Text>
+                </Interactive>
+                <Interactive onPress={() => setAllInOn((now) => !now)} accessibilityRole="checkbox" accessibilityState={{ checked: allInOn }} style={[styles.extra, allInOn && styles.chipOn]}>
+                  <Text style={styles.chipText}>All in</Text>
+                  <Text style={styles.itemNote}>Once each, before you see the next question: right +{BATTLE_RULES.allInRight} XP, wrong −{-BATTLE_RULES.allInWrong}. No stake needed.</Text>
+                </Interactive>
+                {short ? <Text style={[styles.muted, styles.warn]}>You need {hold} {stakeWord(stakeIn)} for this.</Text> : null}
+              </View>
+            ) : null}
             <Text style={styles.muted}>{mode === 'duel' ? `They have ${BATTLE_RULES.inviteMinutes} minutes to accept. Then you both press Ready and start together.` : `Everyone has ${BATTLE_RULES.inviteMinutes} minutes to accept. Then you all press Ready and start together.`}</Text>
             <View style={styles.row}>
               <Button label="Cancel" variant="ghost" onPress={() => setPicking(false)} />
-              <Button label="Send challenge" onPress={() => void send()} loading={busy} disabled={!everyone || !selectedCourse || !selectedTopicIds.length || topicsLoading || Boolean(supply && supply.total < count)} />
+              <Button label="Send challenge" onPress={() => void send()} loading={busy} disabled={!everyone || !selectedCourse || !selectedTopicIds.length || topicsLoading || short || Boolean(supply && supply.total < count)} />
             </View>
           </View>
         ) : (
           <Button label="+ Challenge someone" size="lg" fullWidth onPress={() => setPicking(true)} />
         )}
+
+        {!picking && bountyOpen ? (
+          <View style={styles.extras}>
+            <Text style={styles.chipText}>Bounties</Text>
+            <Text style={styles.itemNote}>Put Apex Coins on someone who has won {BATTLE_RULES.flameFrom} or more in a row. Whoever beats them first collects. You can take an unclaimed one back after {BATTLE_RULES.bountyDays} days. {coins === null ? '' : `You have ${coins.toLocaleString()} coins.`}</Text>
+            {Object.entries(stats?.placed ?? {}).map(([id, item]) => (
+              <View key={id} style={styles.item}>
+                <Text style={[styles.itemTitle, styles.flex]}>{item.amount} coins on {handle(id, item.name)}</Text>
+                <Button label="Take back" size="sm" variant="ghost" disabled={busy} onPress={() => void change(async () => { const { stats: next, back } = await takeBountyBack(id); return { stats: next, note: back ? `${back} coins are back.` : 'Someone already collected that one.' }; })} />
+              </View>
+            ))}
+            {!stats?.noStakes ? (
+              <>
+                <TextInput value={friendSearch} onChangeText={setFriendSearch} placeholder="Find someone by name or username" placeholderTextColor={colors.textTertiary} autoCapitalize="none" autoCorrect={false} style={styles.searchInput} accessibilityLabel="Search for someone to put a bounty on" />
+                <View style={styles.chips}>
+                  {visiblePeople.slice(0, 12).map((person) => (
+                    <Interactive key={person.userId} onPress={() => setBountyFor({ userId: person.userId, name: personName(person), avatarUrl: person.avatarUrl })} accessibilityRole="radio" accessibilityState={{ checked: bountyFor?.userId === person.userId }} style={[styles.chip, bountyFor?.userId === person.userId && styles.chipOn]}>
+                      <Text style={styles.chipText}>{personName(person)}</Text>
+                    </Interactive>
+                  ))}
+                </View>
+                {bountyFor ? (
+                  <View style={styles.chips}>
+                    {BATTLE_RULES.stakes.map((amount) => <Button key={amount} label={`Put ${amount} on ${bountyFor.name}`} size="sm" variant="secondary" disabled={busy || (coins !== null && coins < amount)} onPress={() => void change(async () => { const { stats: next, bounty } = await placeBounty(bountyFor.userId, amount, bountyFor.name); return { stats: next, note: `Placed. ${bounty} coins now wait for whoever beats ${bountyFor.name}.` }; })} />)}
+                  </View>
+                ) : null}
+              </>
+            ) : null}
+            <Interactive onPress={() => void change(async () => { const off = !stats?.noStakes; return { stats: await setStakesOff(off), note: off ? 'Nobody can ask you to play for a stake or put a bounty on you.' : 'You can play staked battles again.' }; })} disabled={busy} accessibilityRole="switch" accessibilityState={{ checked: !stats?.noStakes }} style={[styles.extra, !stats?.noStakes && styles.chipOn]}>
+              <Text style={styles.chipText}>Staked battles: {stats?.noStakes ? 'off' : 'on'}</Text>
+              <Text style={styles.itemNote}>Off: no stakes and no new bounties on you.</Text>
+            </Interactive>
+            {bountyNote ? <Text style={styles.muted}>{bountyNote}</Text> : null}
+          </View>
+        ) : null}
+        {!picking ? <Button label={bountyOpen ? 'Hide stakes and bounties' : 'Stakes and bounties'} variant="ghost" size="sm" onPress={() => { setBountyOpen((now) => !now); setBountyNote(null); setFriendSearch(''); }} /> : null}
 
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <View style={styles.viewSwitch}>
@@ -493,12 +605,12 @@ export function BattlesCard() {
               return (
                 <View key={room.id} style={styles.item}>
                   <View style={styles.flex}>
-                    <Text style={styles.itemTitle}>{raceMode(room) === 'duel' ? '' : `${modeName(raceMode(room))} · `}{room.course.name} · {room.count} · {difficultyName(room.difficulty)}</Text>
+                    <Text style={styles.itemTitle}>{raceMode(room) === 'duel' ? '' : `${modeName(raceMode(room))} · `}{room.course.name} · {room.count} · {difficultyName(room.difficulty)}{room.stake ? ` · ${room.stake} ${stakeWord(room.stakeIn)} each` : ''}</Text>
                     <Text style={styles.muted}>{line}</Text>
                   </View>
                   {invitedMe ? (
                     <View style={styles.row}>
-                      <Button label="Accept & join" size="sm" onPress={() => { void acceptRace(room.id).then(() => { void announceRace('race-accepted', room.id, room.challenger.uid); enter(room); }).catch((problem) => setError(friendlyError(problem, 'The battle could not be joined.'))); }} />
+                      <Button label={room.stake ? `Accept for ${room.stake} ${stakeWord(room.stakeIn)}` : 'Accept & join'} size="sm" onPress={() => { void acceptRace(room.id).then(() => { void announceRace('race-accepted', room.id, room.challenger.uid); enter(room); }).catch((problem) => setError(friendlyError(problem, 'The battle could not be joined.'))); }} />
                       <Button label="Decline" size="sm" variant="ghost" onPress={() => { void declineRace(room.id).then(() => refreshRooms.current?.()).catch((problem) => setError(friendlyError(problem, 'The challenge could not be declined.'))); }} />
                     </View>
                   ) : (
@@ -591,6 +703,8 @@ function createStyles(colors: ThemeColors) {
     itemNote: { fontSize: 12.5, color: colors.textTertiary },
     places: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     place: { flexGrow: 1, flexBasis: 100, gap: 2, padding: 10, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    extras: { gap: 8, padding: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surfaceMuted, marginTop: 8 },
+    extra: { gap: 2, padding: 10, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     placeLabel: { fontSize: 11.5, fontWeight: '700', color: colors.textTertiary },
     placeEmpty: { fontSize: 13, color: colors.textTertiary },
     online: { width: 9, height: 9, borderRadius: 5, backgroundColor: '#22C55E' },

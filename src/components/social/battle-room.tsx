@@ -13,10 +13,10 @@ import { LoadingState } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
 import { setPendingXpReward } from '@/components/xp-toast';
 import { Type, type ThemeColors } from '@/constants/theme';
-import { BATTLE_RULES, battleSummary, difficultyName, modeName, pointsByQuestion, streakLine, tierName } from '@/data/battle-race-rules';
+import { BATTLE_RULES, battleSummary, difficultyName, modeName, pointsByQuestion, stakeWord, streakLine, tierName } from '@/data/battle-race-rules';
 import {
-  acceptRace, type AnswerResult, answerRace, answerSudden, createRace, declineRace, getRace, leaveRace, leaveRaceSoon, type RaceBonus, raceMode, type RacePlayer, type RaceRoom,
-  type RaceSide, type RaceTeam, raceView, readyRace, samePlayers, serverNow, watchRace,
+  acceptRace, type AnswerResult, answerRace, answerRaise, answerSudden, createRace, declineRace, getRace, goAllIn, leaveRace, leaveRaceSoon, placeBounty, type RaceBonus, raceHold, raceMode, type RacePlayer,
+  type RaceRoom, type RaceSide, raceStake, type RaceTeam, raceView, raiseRace, readyRace, samePlayers, serverNow, watchRace,
 } from '@/data/battle-rooms';
 import { awardXp } from '@/data/progress';
 import { useAuth } from '@/hooks/use-auth';
@@ -51,6 +51,8 @@ const clock = (ms: number) => {
 };
 
 const at = (name: string | null | undefined) => (name ? `@${name}` : 'your rival');
+/** "25 XP" or "25 coins". */
+const inStake = (room: RaceRoom, amount: number) => `${amount} ${stakeWord(room.stakeIn)}`;
 /** "@ama", "@ama and @kofi". */
 const list = (people: readonly RacePlayer[]) => people.map((person) => at(person.name)).join(' and ');
 const others = (room: RaceRoom, uid: string) => room.players.filter((player) => player !== uid);
@@ -135,7 +137,8 @@ function newer(current: RaceRoom | null, next: RaceRoom) {
   if (rank(next) < rank(current) && rank(current) !== 9) return current;
   const sudden = (room: RaceRoom) => (room.sudden ? 1000 + room.sudden.round * 10 + Object.keys(room.sudden.picks).length : 0);
   const progress = (room: RaceRoom) => sudden(room) + room.players.reduce((sum, player) => sum + (room.sides[player]?.pos ?? 0) + (room.sides[player]?.finishedAt ? 1 : 0), 0)
-    + Object.values(room.ready ?? {}).filter(Boolean).length + Object.values(room.accepted ?? {}).filter(Boolean).length + (room.rematch ? 1 : 0);
+    + Object.values(room.ready ?? {}).filter(Boolean).length + Object.values(room.accepted ?? {}).filter(Boolean).length + (room.rematch ? 1 : 0)
+    + (room.raise ? (room.raise.status === 'waiting' ? 1 : 2) : 0) + room.players.filter((player) => Number.isInteger(room.sides[player]?.allIn)).length + (room.claims ? 1 : 0) + (room.paidOut ? 1 : 0);
   return rank(next) === rank(current) && progress(next) < progress(current) ? current : next;
 }
 
@@ -191,6 +194,11 @@ function Versus({ room, uid, styles, status }: Pick<Shared, 'room' | 'uid' | 'st
 function Stakes({ room, uid, styles }: Pick<Shared, 'room' | 'uid' | 'styles'>) {
   const { rivals, iAmChallenger } = raceView(room, uid);
   const lines: string[] = [];
+  if (room.stake) lines.push(`${room.stake} ${room.stakeIn === 'xp' ? 'XP' : 'Apex Coins'} each. ${raceMode(room) === 'tag' ? 'The winning team shares' : 'The winner takes'} all ${room.stake * room.players.length}`);
+  for (const rival of rivals) {
+    const bounty = room.form?.[rival.uid]?.bounty;
+    if (bounty) lines.push(`Bounty on ${at(rival.name)}: ${bounty} Apex Coins for beating them`);
+  }
   if (room.week) {
     const [mine, theirs] = iAmChallenger ? [room.week.wins, room.week.losses] : [room.week.losses, room.week.wins];
     lines.push(`This week: You ${mine}, ${at(rivals[0].name)} ${theirs}`);
@@ -217,6 +225,9 @@ function RulesList({ room, styles }: Pick<Shared, 'room' | 'styles'>) {
       <Rule text="Most XP wins. Level on XP? Sudden death: one more question, first right answer wins" />
       <Rule text={`Leaving the room, or ${BATTLE_RULES.idleSeconds} seconds without answering, finishes you where you are`} />
       <Rule text={`Keep the XP from your own answers. ${mode === 'tag' ? 'Each winner' : 'The winner'} gets +${BATTLE_RULES.winBonus} more`} />
+      {room.stake ? <Rule text={`Winner takes all: ${inStake(room, room.stake)} each. A draw gives everyone theirs back`} /> : null}
+      {room.canRaise ? <Rule text={`Raise or fold: once, from halfway, either of you can double the stake to ${room.stake! * 2}. The other has ${BATTLE_RULES.raiseSeconds} seconds to match it, or folds and loses the first ${room.stake}. ${inStake(room, room.stake! * 2)} are set aside at the start, and what is not used comes back`} /> : null}
+      {room.allInRule ? <Rule text={`All in: once, before you see your next question. Right +${BATTLE_RULES.allInRight} XP, wrong −${-BATTLE_RULES.allInWrong}, and no skipping it`} /> : null}
       {room.note ? <Rule text={room.note} /> : null}
     </View>
   );
@@ -249,7 +260,7 @@ function Invite({ room, uid, busy, error, act, styles }: Shared) {
           <Button label={iAmChallenger ? 'Withdraw challenge' : 'Pull out'} onDark variant="ghost" loading={busy === 'decline'} onPress={() => void act('decline', () => declineRace(room.id))} />
         ) : (
           <>
-            <Button label="Accept & join room" variant="apex" size="lg" loading={busy === 'accept'} onPress={() => void act('accept', async () => {
+            <Button label={room.stake ? `Accept for ${inStake(room, room.stake)}` : 'Accept & join room'} variant="apex" size="lg" loading={busy === 'accept'} onPress={() => void act('accept', async () => {
               const next = await acceptRace(room.id);
               void announceRace('race-accepted', room.id, room.challenger.uid);
               return next;
@@ -293,6 +304,8 @@ function Lobby({ room, uid, busy, error, act, styles }: Shared) {
 function useOverdue(room: RaceRoom, waiting: boolean, apply: Shared['apply']) {
   const due = room.sudden
     ? room.sudden.endsAt
+    : room.raise?.status === 'waiting'
+      ? room.raise.answerBy
     : waiting
       ? Math.min(...room.players.map((player) => room.sides[player]).filter((side) => !side.finishedAt).map((side) => Math.max(side.lastAt, room.startAt) + BATTLE_RULES.idleSeconds * 1000))
       : Infinity;
@@ -342,6 +355,7 @@ function Live(props: Shared) {
     );
   }
   if (room.sudden) return <Sudden key={room.sudden.round} {...props} />;
+  if (room.raise?.status === 'waiting' && room.raise.to === uid) return <Raised {...props} />;
   if (finished) return <Waiting room={props.room} uid={props.uid} styles={props.styles} />;
   return <Play {...props} />;
 }
@@ -446,9 +460,52 @@ function Sudden({ room, uid, apply, styles }: Shared) {
   );
 }
 
+/** The other player doubled the stake: match it or fold. */
+function Raised({ room, uid, busy, error, act, styles }: Shared) {
+  useTicker(true, 250);
+  const { rivals, teams } = raceView(room, uid);
+  const left = Math.max(0, Math.ceil((room.raise!.answerBy - serverNow()) / 1000));
+  return (
+    <Arena intensity="high">
+      <Text style={styles.kicker}>{at(rivals[0].name).toUpperCase()} RAISED · {left}s</Text>
+      <Text style={[styles.big, styles.goldText]}>{inStake(room, room.stake! * 2)}</Text>
+      <Text style={styles.lead}>{teams.map((team) => `${teamName(team)} ${team.score} XP`).join(', ')}. Match it and the winner takes {inStake(room, room.stake! * 4)}. Fold and you lose {room.stake}.</Text>
+      <Text style={styles.muted}>No answer is a fold.</Text>
+      {error ? <Text style={styles.error}>{error}</Text> : null}
+      <View style={styles.actions}>
+        <Button label={`Match ${room.stake! * 2}`} variant="apex" size="lg" loading={busy === 'match'} onPress={() => void act('match', () => answerRaise(room.id, true))} />
+        <Button label="Fold" onDark variant="ghost" loading={busy === 'fold'} onPress={() => void act('fold', () => answerRaise(room.id, false))} />
+      </View>
+    </Arena>
+  );
+}
+
 type Feedback = { index: number; pick: number | 'skip'; result: AnswerResult | null };
 
-function Play({ room, uid, act, apply, styles }: Shared) {
+function StakeLine({ room, styles }: Pick<Shared, 'room' | 'styles'>) {
+  return room.stake ? <Text style={styles.muted}>{inStake(room, raceStake(room))} each{room.raise?.status === 'waiting' ? ` · waiting for them to match your raise` : room.raise?.status === 'matched' ? ' · raise matched' : ''}</Text> : null;
+}
+
+/** The buttons of the extra rules this battle is played with: all in, and raising the stake. */
+function ExtraPlays({ room, uid, busy, act, index, locked }: Pick<Shared, 'room' | 'uid' | 'busy' | 'act'> & { index: number; locked: boolean }) {
+  const [raising, setRaising] = useState(false);
+  const { mine, rivals } = raceView(room, uid);
+  const canGoAllIn = room.allInRule && !Number.isInteger(mine.allIn) && index + 1 < room.count;
+  const canRaise = room.canRaise && !room.raise && mine.pos * 2 >= room.count && !room.sides[rivals[0].uid].finishedAt;
+  return (
+    <>
+        {canGoAllIn ? <Button label="All in on the next one" onDark variant="secondary" loading={busy === 'allin'} disabled={locked} onPress={() => void act('allin', () => goAllIn(room.id, index + 1))} /> : null}
+        {canRaise ? (raising ? (
+          <>
+            <Button label={`Yes, ${inStake(room, room.stake! * 2)} each`} variant="apex" size="sm" loading={busy === 'raise'} onPress={() => void act('raise', () => raiseRace(room.id))} />
+            <Button label="Don’t raise" onDark variant="ghost" size="sm" onPress={() => setRaising(false)} />
+          </>
+        ) : <Button label={`Raise to ${inStake(room, room.stake! * 2)}`} onDark variant="secondary" onPress={() => setRaising(true)} />) : null}
+    </>
+  );
+}
+
+function Play({ room, uid, busy, error, act, apply, styles }: Shared) {
   const { mine } = raceView(room, uid);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
@@ -482,7 +539,7 @@ function Play({ room, uid, act, apply, styles }: Shared) {
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || !question) return;
       const key = event.key.toLowerCase();
-      if (key === 's') return void pick('skip');
+      if (key === 's') return mine.allIn === index ? undefined : void pick('skip'); // an all in question can't be skipped
       const number = /^[1-6]$/.test(key) ? Number(key) - 1 : LETTERS.map((letter) => letter.toLowerCase()).indexOf(key);
       if (number >= 0 && number < question.options.length) {
         event.preventDefault();
@@ -491,9 +548,10 @@ function Play({ room, uid, act, apply, styles }: Shared) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [pick, question]);
+  }, [pick, question, mine.allIn, index]);
 
   if (!question) return <Waiting room={room} uid={uid} styles={styles} />;
+  const allIn = mine.allIn === index;
   const run = feedback?.result?.streak ?? mine.streak;
   const streak = index + 1 < room.count || run >= 5 ? streakLine(run) : null;
 
@@ -502,7 +560,8 @@ function Play({ room, uid, act, apply, styles }: Shared) {
       <RaceBar room={room} uid={uid} styles={styles} />
       <View style={styles.questionHead}>
         <Text style={styles.kicker}>QUESTION {index + 1} OF {room.count}{question.level ? ` · ${difficultyName(question.level).toUpperCase()}` : ''}</Text>
-        {streak ? <Text style={styles.streak}>{streak}</Text> : null}
+        {allIn ? <Text style={styles.streak}>ALL IN: right +{BATTLE_RULES.allInRight}, wrong −{-BATTLE_RULES.allInWrong}</Text> : streak ? <Text style={styles.streak}>{streak}</Text> : null}
+        <StakeLine room={room} styles={styles} />
       </View>
       <View style={styles.questionCard}>
         <Text style={styles.prompt}>{question.prompt}</Text>
@@ -529,9 +588,11 @@ function Play({ room, uid, act, apply, styles }: Shared) {
           })}
         </View>
       </View>
-      {problem ? <Text style={styles.error}>{problem}</Text> : null}
+      {problem ?? error ? <Text style={styles.error}>{problem ?? error}</Text> : null}
+      {Number.isInteger(mine.allIn) && mine.allIn! > index ? <Text style={styles.stake}>You are all in on the next question</Text> : null}
       <View style={styles.playActions}>
-        <Button label="Skip (0 XP)" onDark variant="secondary" disabled={Boolean(feedback)} onPress={() => void pick('skip')} />
+        <ExtraPlays room={room} uid={uid} busy={busy} act={act} index={index} locked={Boolean(feedback)} />
+        <Button label="Skip (0 XP)" onDark variant="secondary" disabled={Boolean(feedback) || allIn} onPress={() => void pick('skip')} />
         {leaving ? (
           <>
             <Text style={styles.muted}>Leave? You finish with {mine.score} XP.</Text>
@@ -572,7 +633,43 @@ function bonusLine(bonus: RaceBonus, nameOf: (uid: string | undefined) => string
   return `+${bonus.coins} Apex Coins for ${bonus.streak} wins in a row`;
 }
 
-function Results({ room, uid, busy, error, act, styles }: Shared) {
+/** What the coins came to for this player, one line each. */
+function coinLines(room: RaceRoom, uid: string, nameOf: (uid: string | undefined) => string) {
+  const lines: string[] = [];
+  if (room.stake && room.pot) {
+    const net = (room.pot[uid] ?? 0) - raceHold(room);
+    const kind = room.stakeIn === 'xp' ? 'XP' : 'Apex Coins';
+    lines.push(net > 0 ? `+${net} ${kind} from the stake` : net < 0 ? `−${-net} ${kind}: the winner takes the stake` : 'Your stake came back');
+  }
+  for (const claim of room.claims ?? []) {
+    if (claim.target === uid) lines.push('The bounty on you was collected');
+    else if (room.winners?.includes(uid) && claim.each) lines.push(`+${claim.each} Apex Coins: the bounty on ${nameOf(claim.target)}`);
+  }
+  return lines;
+}
+
+/** Someone on a run just beat you: put coins on them for whoever beats them next. */
+function BountyOffer({ rival, styles }: { rival: RacePlayer } & Pick<Shared, 'styles'>) {
+  const [state, setState] = useState<{ busy?: boolean; note?: string; done?: boolean }>({});
+  const place = async (amount: number) => {
+    setState({ busy: true });
+    try {
+      const { bounty } = await placeBounty(rival.uid, amount, rival.name ?? '');
+      setState({ done: true, note: `Bounty placed. ${bounty} Apex Coins wait for whoever beats ${at(rival.name)}.` });
+    } catch (problem) {
+      setState({ note: friendlyError(problem, 'The bounty could not be placed.') });
+    }
+  };
+  return (
+    <View style={styles.stakes}>
+      {state.done ? null : <Text style={styles.muted}>{at(rival.name)} is on a run. Put a bounty of Apex Coins on them?</Text>}
+      {state.done ? null : <View style={styles.actions}>{BATTLE_RULES.stakes.map((amount) => <Button key={amount} label={`${amount} coins`} onDark variant="secondary" size="sm" disabled={state.busy} onPress={() => void place(amount)} />)}</View>}
+      {state.note ? <Text style={styles.muted}>{state.note}</Text> : null}
+    </View>
+  );
+}
+
+function Results({ room, uid, busy, error, act, apply, styles }: Shared) {
   const { me, rivals, people, teams, mine, result } = raceView(room, uid);
   const mode = raceMode(room);
   const [reward, setReward] = useState(0);
@@ -595,6 +692,17 @@ function Results({ room, uid, busy, error, act, styles }: Shared) {
     return () => { live = false; };
   }, [room.id, earned, result, room.course.name, leavers]);
 
+  // Coins that could not be handed over at the end are tried again when a player opens the result.
+  const owed = !room.paidOut && Boolean(room.pot || room.claims);
+  const latest = useRef(apply);
+  useEffect(() => { latest.current = apply; });
+  useEffect(() => {
+    if (!owed) return;
+    let live = true;
+    const timer = setTimeout(() => void getRace(room.id).then((next) => { if (live) latest.current(next); }).catch(() => undefined), 4_000);
+    return () => { live = false; clearTimeout(timer); };
+  }, [owed, room.id]);
+
   const nameOf = (player: string | undefined) => at(people.find((person) => person.uid === player)?.name);
   const winners = people.filter((person) => (room.winners ?? [room.winner]).includes(person.uid));
   const level = teams.filter((team) => team.score === Math.max(...teams.map((item) => item.score))).length > 1;
@@ -602,7 +710,9 @@ function Results({ room, uid, busy, error, act, styles }: Shared) {
   const headline = result === 'win' ? (mode === 'tag' ? 'Your team won' : 'You won') : room.winner === 'draw' ? 'Draw' : mode === 'tag' ? 'Their team won' : `${list(winners)} won`;
   const winnerWord = result === 'win' ? 'you' : list(winners);
   const best = Math.max(...teams.filter((team) => team.result !== 'win').map((team) => team.score));
-  const why = room.winner === 'draw'
+  const why = room.folded
+    ? `${room.folded === uid ? 'You' : nameOf(room.folded)} folded.`
+    : room.winner === 'draw'
     ? (room.sudden ? 'Level on XP, and nobody got a sudden death question.' : 'Level on XP and nobody finished first.')
     : suddenWinner
       ? `Level on XP. ${suddenWinner === uid ? 'You' : nameOf(suddenWinner)} got the sudden death question first.`
@@ -610,14 +720,15 @@ function Results({ room, uid, busy, error, act, styles }: Shared) {
         ? (room.v === 2 ? `Level on XP, and ${winnerWord} stayed to the end.` : `Level on XP: ${winnerWord} answered everything first.`)
         : `Won by ${teams.find((team) => team.result === 'win')!.score - best} XP.`;
   const bonuses = room.bonuses?.[uid] ?? [];
-  const points = pointsByQuestion(mine.marks);
+  const coins = coinLines(room, uid, nameOf);
+  const points = pointsByQuestion(mine.marks, mine.allIn);
   // This week's score between the two of us, with this battle in it.
   const week = mode === 'duel' && room.v === 2 ? [me, rivals[0]].map((person, i) => {
     const before = room.week ? ((room.challenger.uid === uid) === (i === 0) ? room.week.wins : room.week.losses) : 0;
     return before + (room.winner === person.uid ? 1 : 0);
   }) : null;
 
-  async function rematch() {
+  async function rematch(stake = room.stake ?? 0) {
     await act('rematch', async () => {
       const next = await createRace({
         ...samePlayers(room, uid),
@@ -625,6 +736,10 @@ function Results({ room, uid, busy, error, act, styles }: Shared) {
         count: room.count,
         difficulty: room.difficulty,
         rematchOf: room.id,
+        stake,
+        stakeIn: room.stakeIn,
+        canRaise: Boolean(stake && room.canRaise),
+        allIn: room.allInRule,
       });
       announceAll('race', next, others(next, uid));
       router.replace({ pathname: '/social/battle', params: { room: next.id } } as never);
@@ -680,13 +795,18 @@ function Results({ room, uid, busy, error, act, styles }: Shared) {
           {bonuses.map((bonus) => <Text key={bonus.kind} style={styles.stake}>{bonusLine(bonus, nameOf)}</Text>)}
         </View>
       ) : null}
+      {coins.length ? <View style={styles.stakes}>{coins.map((line) => <Text key={line} style={styles.stake}>{line}</Text>)}</View> : null}
+      {result === 'loss' && mode === 'duel' && (room.form?.[rivals[0].uid]?.streak ?? 0) + 1 >= BATTLE_RULES.flameFrom ? <BountyOffer rival={rivals[0]} styles={styles} /> : null}
       {result === 'loss' && mode === 'duel' && room.v === 2 && !room.revenge?.includes(rivals[0].uid) ? <Text style={styles.muted}>Beat {at(rivals[0].name)} within {BATTLE_RULES.revengeHours} hours and your revenge pays +{BATTLE_RULES.revenge} XP more.</Text> : null}
       {error ? <Text style={styles.error}>{error}</Text> : null}
       <View style={styles.actions}>
         {room.rematch ? (
           <Button label="Join the rematch" variant="apex" size="lg" onPress={() => router.replace({ pathname: '/social/battle', params: { room: room.rematch! } } as never)} />
         ) : (
-          <Button label="Rematch" variant="apex" size="lg" trailing="⚔" loading={busy === 'rematch'} onPress={() => void rematch()} />
+          <>
+            <Button label={room.stake ? `Rematch for ${inStake(room, room.stake)}` : 'Rematch'} variant="apex" size="lg" trailing="⚔" loading={busy === 'rematch'} onPress={() => void rematch()} />
+            {room.stake ? <Button label="Rematch, no stake" onDark variant="secondary" disabled={busy === 'rematch'} onPress={() => void rematch(0)} /> : null}
+          </>
         )}
         <Button label={review ? 'Hide answers' : 'See the answers'} onDark variant="secondary" onPress={() => setReview((open) => !open)} />
         <Button label="Back to Connect" onDark variant="ghost" onPress={() => router.replace('/social')} />
@@ -698,7 +818,7 @@ function Results({ room, uid, busy, error, act, styles }: Shared) {
             const answer = room.answers?.[i];
             return (
               <View key={question.id} style={styles.reviewItem}>
-                <Text style={[styles.reviewMark, mark === 'r' ? styles.rightText : mark === 'w' ? styles.wrongText : null]}>{mark === 'r' ? `+${room.v === 2 ? points[i] : BATTLE_RULES.right}` : mark === 'w' ? `−${room.v === 2 ? -BATTLE_RULES.wrong : 1}` : mark === 's' ? 'skip' : '—'}</Text>
+                <Text style={[styles.reviewMark, mark === 'r' ? styles.rightText : mark === 'w' ? styles.wrongText : null]}>{mark === 'r' ? `+${room.v === 2 ? points[i] : BATTLE_RULES.right}` : mark === 'w' ? `−${room.v === 2 ? -(points[i] ?? 0) : 1}` : mark === 's' ? 'skip' : '—'}</Text>
                 <View style={styles.flex}>
                   <Text style={styles.reviewPrompt}>{i + 1}. {question.prompt}</Text>
                   {answer !== undefined && answer !== null ? <Text style={styles.reviewAnswer}>Answer: {question.options[answer]}</Text> : null}
@@ -724,7 +844,11 @@ function Results({ room, uid, busy, error, act, styles }: Shared) {
 function Closed({ room, uid, busy, error, act, styles }: Shared) {
   const { people, rivals } = raceView(room, uid);
   const decliner = room.declinedBy ?? room.opponent.uid;
-  const message = room.status === 'expired'
+  const short = room.closedFor;
+  const who = short?.uid === uid ? 'You' : at(people.find((person) => person.uid === short?.uid)?.name);
+  const message = short
+    ? `${short.reason === 'same' ? 'You have played enough staked battles with each other today.' : `${who} ${short.reason === 'coins' || short.reason === 'xp' ? (short.uid === uid ? 'do not have' : 'does not have') + ` enough ${short.reason === 'xp' ? 'XP' : 'Apex Coins'}.` : short.reason === 'move' ? 'can’t stake XP yet.' : (short.uid === uid ? 'have' : 'has') + ` reached the limit of ${BATTLE_RULES.dailyStake} staked a day.`}`} Anything set aside came back.`
+    : room.status === 'expired'
     ? `The challenge expired: everyone has to accept it within ${BATTLE_RULES.inviteMinutes} minutes, then press Ready within 5.`
     : room.status === 'declined'
       ? (decliner === uid ? 'You declined this battle.' : `${at((people.find((person) => person.uid === decliner) ?? rivals[0]).name)} declined this battle.`)
@@ -736,8 +860,8 @@ function Closed({ room, uid, busy, error, act, styles }: Shared) {
         <Text style={styles.muted}>{message}</Text>
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <View style={styles.actions}>
-          <Button label="Challenge again" variant="apex" loading={busy === 'again'} onPress={() => void act('again', async () => {
-            const next = await createRace({ ...samePlayers(room, uid), course: room.course, count: room.count, difficulty: room.difficulty });
+          <Button label={short ? 'Play without a stake' : 'Challenge again'} variant="apex" loading={busy === 'again'} onPress={() => void act('again', async () => {
+            const next = await createRace({ ...samePlayers(room, uid), course: room.course, count: room.count, difficulty: room.difficulty, stake: short ? 0 : room.stake, stakeIn: room.stakeIn, canRaise: !short && room.canRaise, allIn: room.allInRule });
             announceAll('race', next, others(next, uid));
             router.replace({ pathname: '/social/battle', params: { room: next.id } } as never);
           })} />

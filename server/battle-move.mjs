@@ -50,6 +50,9 @@ export function mergeMovedStats(old, provisional) {
   merged.bestStreak = Math.max(number(old.bestStreak), number(fresh.bestStreak), merged.streak);
   if (fresh.week) merged.week = fresh.week;
   if (fresh.coinDay) merged.coinDay = fresh.coinDay;
+  if (fresh.noStakes !== undefined) merged.noStakes = fresh.noStakes;
+  if (old.bounty || fresh.bounty) merged.bounty = [...(old.bounty ?? []), ...(fresh.bounty ?? [])];
+  if (old.placed || fresh.placed) merged.placed = { ...(old.placed ?? {}), ...(fresh.placed ?? {}) };
   if (old.revenge || fresh.revenge) merged.revenge = { ...(old.revenge ?? {}), ...(fresh.revenge ?? {}) };
   return merged;
 }

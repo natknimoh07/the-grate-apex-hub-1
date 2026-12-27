@@ -23,6 +23,14 @@ export const BATTLE_RULES = {
   streakCoins: 10,
   giantPoints: 2,
   suddenSeconds: 20,
+  /** Extra rules, each off unless the challenger picks it. */
+  stakes: [10, 25, 50],
+  mostStake: 50,
+  dailyStake: 100,
+  raiseSeconds: 30,
+  allInRight: 15,
+  allInWrong: -10,
+  bountyDays: 7,
 };
 
 export type BattleMode = 'duel' | 'triple' | 'tag';
@@ -33,14 +41,19 @@ export const MODE_OPTIONS: { value: BattleMode; label: string; hint: string }[] 
 ];
 export const modeName = (value: string | null | undefined) => MODE_OPTIONS.find((option) => option.value === value)?.label ?? 'One on one';
 
+/** What a stake is played for. */
+export type StakeKind = 'coins' | 'xp';
+export const stakeWord = (kind: StakeKind | undefined) => (kind === 'xp' ? 'XP' : 'coins');
+
 /** What a right answer is worth when it makes `streak` in a row. */
 export const rightXp = (streak: number) => BATTLE_RULES.combo.find((step) => streak >= step.from)?.xp ?? BATTLE_RULES.right;
 
-/** Each question's points from a player's marks ("rrws"), combos included (null: skipped). */
-export function pointsByQuestion(marks: string): (number | null)[] {
+/** Each question's points from a player's marks ("rrws"), combos and their all in question included (null: skipped). */
+export function pointsByQuestion(marks: string, allIn: number | null = null): (number | null)[] {
   let streak = 0;
-  return [...marks].map((mark) => {
+  return [...marks].map((mark, i) => {
     streak = mark === 'r' ? streak + 1 : 0;
+    if (i === allIn) return mark === 'r' ? BATTLE_RULES.allInRight : BATTLE_RULES.allInWrong;
     return mark === 'r' ? rightXp(streak) : mark === 'w' ? BATTLE_RULES.wrong : null;
   });
 }
@@ -48,14 +61,14 @@ export function pointsByQuestion(marks: string): (number | null)[] {
 /** Tag team: what a question is worth to the team (see pairPoints in api/_battle-rules.mjs). */
 export function pairPoints(a: number | null | undefined, b: number | null | undefined) {
   const [high, low] = [Math.max(a ?? 0, b ?? 0), Math.min(a ?? 0, b ?? 0)];
-  return high > 0 && low < 0 ? (high - 1) / 2 : (high + low) / 2;
+  return high > 0 && low === BATTLE_RULES.wrong ? (high - 1) / 2 : (high + low) / 2;
 }
 
-type ScoredSide = { score: number; marks: string; pos: number; finishedAt: number };
+type ScoredSide = { score: number; marks: string; pos: number; finishedAt: number; allIn?: number | null };
 /** A side's score: one player's own, or a tag team's (a question counts once both have answered it). */
 export function sideScore(sides: readonly ScoredSide[], count: number) {
   if (sides.length === 1) return sides[0].score;
-  const [a, b] = sides.map((side) => pointsByQuestion(side.marks));
+  const [a, b] = sides.map((side) => pointsByQuestion(side.marks, side.allIn));
   const settled = Math.min(...sides.map((side) => (side.finishedAt ? count : side.pos)));
   let score = 0;
   for (let i = 0; i < settled; i++) score += pairPoints(a[i], b[i]);

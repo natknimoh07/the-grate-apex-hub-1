@@ -17,8 +17,8 @@ import { BattleError, handleBattle, invitedTo } from '../server/battle-referee.m
 import { isQuotaError, restAdmin } from './_admin-rest.mjs';
 import { serviceAccount } from './_admin.mjs';
 import { handleLiveQuiz } from './_live-quiz.mjs';
-import { handleCoinAction, payBattleStreak } from '../server/coin-bank.mjs';
-import { checkedLeagueBody, handleXpAction } from '../server/xp-bank.mjs';
+import { balanceOf, handleCoinAction, payBack, payBattleStreak, setAside } from '../server/coin-bank.mjs';
+import { checkedLeagueBody, handleXpAction, payXpBack, setXpAside, xpBalance } from '../server/xp-bank.mjs';
 import { activateAppDataFallback, appDataRoute, appLeagueEntry, moveLearningToLive, saveAppLeagueRow } from './_app-data.mjs';
 import { handleScheduledMock } from './_scheduled-mock.mjs';
 import { battleMover, moveMemory, MOVE_PENDING, withoutMovePending } from '../server/battle-move.mjs';
@@ -87,7 +87,7 @@ const clean = (value) => withoutMovePending(withoutMirrorAt(value));
  * battles used before. When those can't be read, battles carry on with a provisional record that
  * is merged with the old one later, instead of stopping until the daily reset.
  */
-function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null, mainAdmin = null) {
+function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null, mainAdmin = null, xpAdmin = null) {
   const mirror = async (path, value) => {
     if (!mirrorDb || mirrorDb === db) return;
     try { await mirrorDb.doc(path).set(withoutMirrorAt(value)); } catch { /* Keep the active battle responsive if a mirror is unavailable. */ }
@@ -157,6 +157,18 @@ function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null, 
     /** Apex Coins for every 5th win in a row (they live on the account, in the main project). */
     async payCoins(uid, roomId) {
       if (mainAdmin) await payBattleStreak({ mainAdmin, uid, roomId });
+    },
+    /** Stakes and bounties: the learner's balance, taking coins aside, and paying them out. */
+    coins: mainAdmin && {
+      balance: (uid) => balanceOf({ mainAdmin, uid }),
+      setAside: (move) => setAside({ mainAdmin, ...move }),
+      payBack: (move) => payBack({ mainAdmin, ...move }),
+    },
+    /** The same for stakes in XP, which lives in grate-apex-live. */
+    xp: mainAdmin && xpAdmin && {
+      balance: (uid) => xpBalance({ liveAdmin: xpAdmin, uid }),
+      setAside: (move) => setXpAside({ mainAdmin, liveAdmin: xpAdmin, ...move }),
+      payBack: (move) => payXpBack({ mainAdmin, liveAdmin: xpAdmin, ...move }),
     },
   };
 }
@@ -425,7 +437,7 @@ export default async function handler(req, res) {
     const mirrorDb = null;
     // A challenge's bell note goes where bell notes live (grate-apex-8 once they moved there).
     const notificationsDb = alertsHomeIsEight() && alertsHomeAccount() ? restAdmin(alertsHomeAccount()).db : admin.db;
-    const store = firestoreStore(battleDb, notificationsDb, mirrorDb, mover, admin);
+    const store = firestoreStore(battleDb, notificationsDb, mirrorDb, mover, admin, liveQuizAdmin);
     const base = origin(req);
     // Everyone's names come from their own profiles, never from what the app sends, and a
     // learner can't challenge someone who has blocked them (2026-11-10 audit).
