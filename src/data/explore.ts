@@ -314,7 +314,7 @@ export const EXPLORE_GUIDE: readonly ExploreGuideEntry[] = [
   { title: 'Practice question types', detail: 'Multiple choice, type the answer, true or false and matching rounds, plus timed Apex Challenges for every course.', status: 'available' },
   { title: 'Profiles and follows', detail: 'Tap anyone’s picture or name for their profile card: posts, followers, following, level and bio. Follow, follow back, and message once you follow each other. Gold and blue ticks mark verified accounts.', status: 'available' },
   { title: 'Study', detail: 'Follow the course structure, study lessons, answer quizzes and revisit concepts through spaced review.', status: 'available' },
-  { title: 'Connect', detail: 'Opens on your messages: recent chats with unread ones marked, friends to start a chat with, or a quick way to find classmates. Below: your learning this week, the league, battles, study groups and friend activity.', status: 'available' },
+  { title: 'Connect', detail: 'Opens on your messages: recent chats with unread ones marked, friends to start a chat with, or a quick way to find classmates. Below: battles and games, your study circle, the league, your learning this week and friend activity.', status: 'available' },
   { title: 'You', detail: 'Show your name and avatar alongside your learning identity and achievements.', status: 'available' },
   { title: 'Interfaces and themes', detail: 'Choose one of two interfaces — Legacy or OrigiNate — and any theme. Each interface draws a theme its own way; some themes unlock as you level up.', status: 'available' },
   { title: 'Apex Coin gifts', detail: 'Send Apex Coins to friends who follow you back — coins only, never XP. Switches on once the database rules are updated.', status: 'coming-soon' },

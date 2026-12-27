@@ -133,11 +133,12 @@ export default function SocialScreen() {
         sideWidth={width >= 1180 ? 380 : 340}
         main={
           <View style={styles.column}>
+            {/* Battles and games come first (owner, 2026-12-27). */}
+            <BattlesCard />
+            <StudyGamesCard />
             {circle}
             <LeagueCard />
             <LearningWeekCard />
-            <BattlesCard />
-            <StudyGamesCard />
           </View>
         }
         side={
