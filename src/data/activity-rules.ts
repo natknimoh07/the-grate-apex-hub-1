@@ -16,7 +16,7 @@
 export type ActivityKind = 'lesson' | 'topic' | 'apex' | 'streak' | 'league' | 'level' | 'lessons';
 export type RecentActivity = { k: ActivityKind; t: string; at: number; m?: string };
 
-export const ACTIVITY_DAYS = 14;
+export const ACTIVITY_DAYS = 7;
 export const ACTIVITY_KEPT = 6;
 /** How many milestone keys the profile keeps (the newest). */
 export const MILESTONE_KEYS_KEPT = 12;
@@ -31,7 +31,7 @@ export const LESSON_COUNT_MILESTONES = [10, 25, 50, 100] as const;
 /** Every 5th level (5, 10, 15…): a level is only 150 XP, so every one would flood the feed. */
 export const LEVEL_EVERY = 5;
 
-/** What the profile holds, cleaned: only well-formed items from the last 14 days, newest first. */
+/** What the profile holds, cleaned: only well-formed items from the last 7 days, newest first. */
 export function parseRecent(value: unknown, now = Date.now()): RecentActivity[] {
   if (!Array.isArray(value)) return [];
   const items: RecentActivity[] = [];
@@ -47,7 +47,7 @@ export function parseRecent(value: unknown, now = Date.now()): RecentActivity[] 
   return items.sort((a, b) => b.at - a.at);
 }
 
-/** The list after a new milestone: the same milestone is kept once (its newest time), at most 6, none older than 14 days. */
+/** The list after a new milestone: the same milestone is kept once (its newest time), at most 6, none older than 7 days. */
 export function addRecent(current: unknown, item: RecentActivity, now = Date.now()): RecentActivity[] {
   const title = item.t.trim().slice(0, 120);
   const kept = parseRecent(current, now).filter((old) => !(old.k === item.k && old.t === title));

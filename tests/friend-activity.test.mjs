@@ -20,9 +20,9 @@ test('only the latest few milestones are kept', () => {
   assert.equal(list[0].t, 'Lesson 9');
 });
 
-test('milestones older than 14 days, odd shapes and far-future times are dropped', () => {
+test('milestones older than 7 days, odd shapes and far-future times are dropped', () => {
   const cleaned = parseRecent([
-    { k: 'lesson', t: 'Old', at: NOW - 15 * DAY },
+    { k: 'lesson', t: 'Old', at: NOW - 8 * DAY },
     { k: 'lesson', t: 'Fine', at: NOW - DAY },
     { k: 'bad', t: 'Wrong kind', at: NOW },
     { k: 'topic', t: 'Future', at: NOW + 5 * DAY },

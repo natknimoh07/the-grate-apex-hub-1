@@ -53,7 +53,7 @@ export default function SocialScreen() {
     <Card style={styles.card}>
       <View style={styles.cardHeader}>
         <Text style={styles.cardTitle}>Friend activity</Text>
-        <Pill label="Last 14 days" />
+        <Pill label="Last 7 days" />
       </View>
       {social.activity.length > 0 ? (
         <View style={styles.activityList}>
