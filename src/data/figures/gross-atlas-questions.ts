@@ -115,6 +115,12 @@ export const ATLAS_BLOCKED: Record<string, string> = {
   '9cbad3b6dcd0f16d89': 'a research map of islet density, not a course picture',
   '75ab8de317c48615d4': 'a computational mesh made from MRI, not a course picture',
   ec256cdcfdcb995715: 'bronchopulmonary segments as bare letters with no key: it cannot teach or be answered',
+  '00d97fd455b2978efd': 'heart, great vessels and aorta together (reported): it fits both the aorta and the great-vessels objectives',
+  f7783257f17ba45683: 'aorta and branches with Basque labels and no great vessels (reported): it does not fit the objective it was given',
+  db7949a5b4b4d6bacd: 'a wax votive offering shaped like a heart, a museum object and not an anatomy picture',
+  '0b890757611a8b4e1b': 'a whole-body vascular plate (reported as the wrong region): a region question cannot be answered from it',
+  '6005a977678718c2e8': 'a clinic photograph of a 3D-printed pulmonary artery model, not a course picture',
+  '98bb5d73f9328ee93e': 'a general picture of the heart (reported): it fits several heart objectives, so the answer is not single',
 };
 
 /** Atlas reference questions for one system, built from the rights-audited Commons manifest. */
