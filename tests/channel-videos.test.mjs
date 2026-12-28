@@ -30,8 +30,8 @@ it('lessons with channel videos exist, and every video listed is known', async (
 it('a lesson lists all its videos, our own first', async () => {
   const { lessonVideosFor } = await import('@/data/video-library');
   for (const lessonId of new Set([...Object.keys(LESSON_VIDEOS), ...Object.keys(CHANNEL_LESSON_VIDEOS)])) {
-    const ours = LESSON_VIDEOS[lessonId]?.videoId;
-    assert.deepEqual(lessonVideosFor(lessonId).map((video) => video.id), [...(ours ? [ours] : []), ...(CHANNEL_LESSON_VIDEOS[lessonId] ?? [])], lessonId);
+    const ours = (LESSON_VIDEOS[lessonId] ?? []).map((link) => link.videoId);
+    assert.deepEqual(lessonVideosFor(lessonId).map((video) => video.id), [...ours, ...(CHANNEL_LESSON_VIDEOS[lessonId] ?? [])], lessonId);
   }
   assert.deepEqual(lessonVideosFor(undefined), []);
 });
