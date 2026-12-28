@@ -8,7 +8,7 @@ import { Interactive, PressableCard } from '@/components/ui/interactive';
 import { SectionHeader } from '@/components/ui/screen';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
-import { lessonVideoFor, thumbnailUrl } from '@/data/apex-explained';
+import { thumbnailUrl, videoPartsFor } from '@/data/apex-explained';
 import { lessonVideosFor } from '@/data/video-library';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
@@ -25,7 +25,7 @@ export function LessonVideos({ lessonId }: { lessonId?: string }) {
   const video = videos[0];
   if (!lessonId || !video) return null;
   const more = videos.length - 1;
-  const parts = video.channel ? [] : (lessonVideoFor(lessonId)?.parts ?? []);
+  const parts = video.channel ? [] : videoPartsFor(lessonId, video.id);
   return (
     <View style={styles.wrap}>
       <SectionHeader

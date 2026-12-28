@@ -1,7 +1,7 @@
 // Every video in the app in one list, for the video pages (/explore/videos and /explore/watch; owner,
 // 2026-12-24): our own Apex Explained videos (apex-explained.ts) and the ones by other teachers on
 // YouTube (channel-videos.ts). Other teachers' videos are always shown under their channel's name.
-import { APEX_SUBJECTS, APEX_VIDEOS, type ApexSubjectId, type ApexVideo, LESSON_VIDEOS } from '@/data/apex-explained';
+import { APEX_SUBJECTS, APEX_VIDEOS, type ApexSubjectId, type ApexVideo, LESSON_VIDEOS, ourVideosFor } from '@/data/apex-explained';
 import { CHANNEL_LESSON_VIDEOS, CHANNEL_VIDEOS } from '@/data/channel-videos';
 import { findLesson } from '@/data/curriculum';
 
@@ -43,7 +43,7 @@ export function libraryVideos(): readonly LibraryVideo[] {
     for (const id of ids) lessonsOf.set(id, [...(lessonsOf.get(id) ?? []), lessonId]);
   }
   all = [
-    ...APEX_VIDEOS.map((video) => ({ ...video, lessonIds: Object.keys(LESSON_VIDEOS).filter((id) => LESSON_VIDEOS[id].videoId === video.id) })),
+    ...APEX_VIDEOS.map((video) => ({ ...video, lessonIds: Object.keys(LESSON_VIDEOS).filter((id) => LESSON_VIDEOS[id].some((link) => link.videoId === video.id)) })),
     ...CHANNEL_VIDEOS.map((video) => {
       const lessonIds = lessonsOf.get(video.id) ?? [];
       return { ...video, lessonIds, subject: lessonIds.map(subjectOfLesson).find(isSubject) ?? 'anatomy' };
@@ -57,7 +57,7 @@ export const libraryVideo = (id: string | undefined) => libraryVideos().find((vi
 /** A lesson's videos, best first; ours always leads. A lesson page shows only the first (owner, 2026-12-24). */
 export function lessonVideosFor(lessonId: string | undefined): LibraryVideo[] {
   if (!lessonId) return [];
-  const ids = [LESSON_VIDEOS[lessonId]?.videoId, ...(CHANNEL_LESSON_VIDEOS[lessonId] ?? [])];
+  const ids = [...ourVideosFor(lessonId).map((link) => link.videoId), ...(CHANNEL_LESSON_VIDEOS[lessonId] ?? [])];
   return ids.flatMap((id) => libraryVideo(id) ?? []);
 }
 

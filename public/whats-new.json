@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-28-more-our-videos",
+      "date": "2026-12-28",
+      "title": "7 more Apex Explained videos",
+      "points": [
+        "New from our team: amino acids, the urea cycle, cholesterol, alkynes, the cardiac cycle and inside the heart.",
+        "Find them in Explore, or in the Watch section of the matching lesson, opened at the part you need."
+      ]
+    },
+    {
       "id": "2026-12-27-battles-everywhere",
       "date": "2026-12-27",
       "title": "Battles, right where you are",

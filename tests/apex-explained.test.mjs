@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-const { APEX_SUBJECTS, APEX_VIDEOS, LESSON_VIDEOS, chapterSeconds, embedUrl, isYoutubeId, lessonVideoFor, thumbnailUrl, videoById, videosBySubject, watchUrl } = await import('@/data/apex-explained');
+const { APEX_SUBJECTS, APEX_VIDEOS, LESSON_VIDEOS, chapterSeconds, embedUrl, isYoutubeId, ourVideosFor, thumbnailUrl, videoById, videoPartsFor, videosBySubject, watchUrl } = await import('@/data/apex-explained');
 
 describe('Apex Explained videos', () => {
   it('has valid, unique YouTube ids', () => {
@@ -49,10 +49,10 @@ describe('Apex Explained videos', () => {
 
 describe('videos inside Study lessons', () => {
   it('point at a listed video, with parts that run forwards inside it', () => {
-    for (const [lessonId, link] of Object.entries(LESSON_VIDEOS)) {
+    for (const [lessonId, link] of Object.entries(LESSON_VIDEOS).flatMap(([id, links]) => links.map((item) => [id, item]))) {
       const video = videoById(link.videoId);
       assert.ok(video, `${lessonId}: no video ${link.videoId}`);
-      assert.equal(lessonVideoFor(lessonId), link);
+      assert.deepEqual(videoPartsFor(lessonId, link.videoId), link.parts ?? []);
       const length = chapterSeconds(video.length);
       for (const part of link.parts ?? []) {
         const start = chapterSeconds(part.start);
@@ -64,8 +64,19 @@ describe('videos inside Study lessons', () => {
         }
       }
     }
-    assert.equal(lessonVideoFor('no-such-lesson'), undefined);
-    assert.equal(lessonVideoFor(undefined), undefined);
+    assert.deepEqual(ourVideosFor('no-such-lesson'), []);
+    assert.deepEqual(ourVideosFor(undefined), []);
+    assert.deepEqual(videoPartsFor('bmc-05', 'no-such-video'), []);
+  });
+  it('a lesson can have two of ours, each with its own parts', () => {
+    for (const [lessonId, links] of Object.entries(LESSON_VIDEOS)) {
+      assert.ok(links.length, lessonId);
+      assert.equal(new Set(links.map((link) => link.videoId)).size, links.length, lessonId);
+      for (const { parts = [] } of links) assert.equal(new Set(parts.map((part) => part.label)).size, parts.length, lessonId);
+    }
+    assert.deepEqual(ourVideosFor('bmc-05').map((link) => link.videoId), ['f6IggA9kXCk', 'UOAI90OJKpc']);
+    assert.deepEqual(videoPartsFor('bmc-05', 'f6IggA9kXCk'), []);
+    assert.equal(videoPartsFor('bmc-05', 'UOAI90OJKpc')[0].label, 'Halogenation');
   });
   it('are only linked to lessons that exist', async () => {
     const { builtTopics } = await import('../src/data/topics/index.ts');

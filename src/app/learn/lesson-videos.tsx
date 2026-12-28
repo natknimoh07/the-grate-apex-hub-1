@@ -11,7 +11,7 @@ import { ErrorScreen } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
 import { YoutubePlayer } from '@/components/ui/youtube-player';
 import { Type, type ThemeColors } from '@/constants/theme';
-import { chapterSeconds, lessonVideoFor, thumbnailUrl, watchUrl } from '@/data/apex-explained';
+import { chapterSeconds, thumbnailUrl, videoPartsFor, watchUrl } from '@/data/apex-explained';
 import { findLesson } from '@/data/curriculum';
 import { type LibraryVideo, lessonVideosFor } from '@/data/video-library';
 import { useHb1Titles } from '@/hooks/use-hb1-titles';
@@ -88,7 +88,7 @@ function LessonVideosScreen({ lessonId, videos, chosen }: { lessonId: string; vi
 function Player({ video, lessonId, playing, onPlay }: { video: LibraryVideo; lessonId: string; playing: boolean; onPlay: () => void }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
-  const parts = video.channel ? [] : (lessonVideoFor(lessonId)?.parts ?? []);
+  const parts = video.channel ? [] : videoPartsFor(lessonId, video.id);
   // -1 is the whole video; otherwise the part of it that this lesson needs.
   const [part, setPart] = useState(0);
   const current = parts[part];
