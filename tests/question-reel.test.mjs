@@ -1,0 +1,91 @@
+// The full-screen questions on the feed and the feed's older pages (owner, 2026-12-28).
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+
+import { MIN_ANSWERS, pageInView, pageTops, reelScore, saysSomething, scrollToExplanation, stampQueue, withNewestPage, withOlderPage, wrongToReview } from '../src/data/question-reel-rules.ts';
+import { explainBlocks, isPicked } from '../src/lib/explain-blocks.ts';
+
+const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
+const post = (id, author = 'friend', stump = true) => ({ id, author_id: author, stump: stump ? { qid: `q-${id}` } : null });
+const ids = (list) => list.map((item) => item.id);
+
+test('the tapped question comes first, then those below it, then those above, without my own', () => {
+  const feed = [post('a'), post('text', 'friend', false), post('b'), post('mine', 'me'), post('c')];
+  assert.deepEqual(ids(stampQueue(feed, 'b', 'me')), ['b', 'c', 'a']);
+  assert.deepEqual(ids(stampQueue(feed, 'a', 'me')), ['a', 'b', 'c']);
+});
+
+test('loading the newest page again keeps the older posts, unless there would be a gap', () => {
+  const shown = ['d', 'c', 'b', 'a'].map((id) => post(id));
+  assert.deepEqual(ids(withNewestPage(shown, [post('e'), post('d')]).posts), ['e', 'd', 'c', 'b', 'a']);
+  assert.deepEqual(withNewestPage(shown, [post('g'), post('f')]).kept, false);
+  assert.deepEqual(ids(withNewestPage(shown, [post('g'), post('f')]).posts), ['g', 'f']);
+  // A post deleted from the newest page goes.
+  assert.deepEqual(ids(withNewestPage(shown, [post('d'), post('b')]).posts), ['d', 'b', 'a']);
+  assert.deepEqual(ids(withOlderPage(shown, [post('a'), post('z')])), ['d', 'c', 'b', 'a', 'z']);
+});
+
+test('after the feed come the questions got wrong and not yet put right, due ones first', () => {
+  const record = (questionId, lastCorrect, wrongCount, lastSeenAt) => ({ questionId, lastCorrect, wrongCount, lastSeenAt });
+  const records = [record('right', true, 0, 1), record('put-right', true, 4, 1), record('old', false, 1, 1), record('new', false, 1, 9), record('often', false, 3, 9), record('due', false, 1, 5)];
+  assert.deepEqual(wrongToReview(records, (id) => id === 'due' || id === 'right'), ['due', 'often', 'old', 'new']);
+});
+
+test('the page in view, when an answer has made one taller than the screen', () => {
+  const tops = pageTops([900, 600, 0]);
+  assert.deepEqual(tops, [0, 900, 1500]);
+  assert.equal(pageInView(tops, 300, 600), 0);
+  assert.equal(pageInView(tops, 900, 600), 1);
+  assert.equal(pageInView(tops, 1500, 600), 2);
+});
+
+test('an answer scrolls to the explanation, but never pushes the options off the top', () => {
+  assert.equal(scrollToExplanation({ pageTop: 1000, optionsTop: 100, boxBottom: 500, height: 600 }), 1000);
+  assert.equal(scrollToExplanation({ pageTop: 1000, optionsTop: 200, boxBottom: 650, height: 600 }), 1062);
+  assert.equal(scrollToExplanation({ pageTop: 1000, optionsTop: 100, boxBottom: 1400, height: 600 }), 1088);
+});
+
+test('the score: a wrong answer resets the streak and the best one is kept', () => {
+  const answers = [true, true, false, true].map((ok, index) => ({ key: String(index), ok, review: index === 3 }));
+  assert.deepEqual(reelScore(answers), { done: 4, right: 3, reviews: 1, streak: 1, best: 2 });
+  assert.deepEqual(reelScore([]), { done: 0, right: 0, reviews: 0, streak: 0, best: 0 });
+});
+
+test('an explanation that only names a slide is not shown', () => {
+  for (const empty of ['Slide 24.', 'Slides 3-5', 'slides 3, 4 and 5.', '', null]) assert.equal(saysSomething(empty), false);
+  assert.equal(saysSomething('Slide 24. The heart has four chambers.'), true);
+});
+
+test('Explain with AI: every option in its own block, even with a colon inside an option', () => {
+  const options = ['Ratio 2:1', 'NADPH: an electron donor', 'ATP', 'CoA'];
+  const blocks = explainBlocks('✓ NADPH: an electron donor: It gives electrons.\n**✕ ATP:** It gives energy.\n✕ Ratio 2:1: That is a ratio.\nIt is not a molecule.\n✕ CoA: It carries acyl groups.\nMemory tip: P for pay.', options);
+  assert.deepEqual(blocks.map((block) => block.kind), ['right', 'wrong', 'wrong', 'wrong', 'tip']);
+  assert.equal(blocks[0].option, 'NADPH: an electron donor');
+  assert.equal(blocks[0].text, 'It gives electrons.');
+  assert.equal(blocks[2].option, 'Ratio 2:1');
+  assert.equal(blocks[2].text, 'That is a ratio. It is not a molecule.');
+  assert.ok(isPicked(blocks[1].option, 'ATP'));
+  assert.equal(isPicked(blocks[1].option, null), false);
+  // Anything else is shown as plain text.
+  assert.equal(explainBlocks('NADPH is right because it gives electrons.', options), null);
+});
+
+test('the AI is asked about every option, by its words and not its letter', () => {
+  const server = read('api/ai.mjs');
+  assert.match(server, /Write one ✕ line for every option that is not correct/);
+  assert.match(server, /Never call an option by a letter or a number/);
+  assert.match(server, /item\?\.everyOption === true/);
+  assert.match(read('src/components/question-card.tsx'), /everyOption: true/);
+});
+
+test('full-screen questions: phones only, no XP, no timed reads, and few answers give no percentages', () => {
+  const reel = read('src/components/social/question-reel.tsx');
+  assert.doesNotMatch(reel, /submitQuiz|awardXp|addXp|setInterval|onSnapshot/);
+  assert.match(reel, /recordAnswer\(item\.question, pick, 'review'\)/);
+  assert.equal(MIN_ANSWERS, 5);
+  const feed = read('src/components/social/community-posts-feed.tsx');
+  assert.match(feed, /!authorId && phone && post\.author_id !==/);
+  // Older pages never make "new post" bell entries.
+  assert.match(read('src/data/community.ts'), /if \(!after\) noteFeedPosts/);
+});

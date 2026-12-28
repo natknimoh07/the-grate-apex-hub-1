@@ -49,6 +49,8 @@ export type ExplainItem = {
   kind: 'question' | 'card';
   prompt: string;
   options?: string[];
+  /** Multiple choice: the first answer goes through every option (lib/explain-blocks.ts). */
+  everyOption?: boolean;
   correct: string;
   picked?: string | null;
   explanation?: string;

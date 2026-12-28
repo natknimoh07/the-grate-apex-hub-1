@@ -18,7 +18,9 @@ import {
   writeBatch,
   limitToLast,
   onSnapshot,
+  startAfter,
   type DocumentData,
+  type QueryDocumentSnapshot,
   type Unsubscribe,
 } from 'firebase/firestore';
 
@@ -31,6 +33,7 @@ import { findMyUsername } from '@/lib/my-username';
 import { cleanMedia, optimized, safeUrl, uploadMedia, uploadVoiceNote } from '@/lib/media';
 import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
 import { FEED_ON_GRATE_APEX_7, feedDb, feedReady, feedSyncSoon, serverFeed } from '@/data/feed-home';
+import { FEED_PAGE } from '@/data/question-reel-rules';
 import { friendshipEnded } from '@/data/friendship-ended';
 import { emailContentReport } from '@/data/admin-tools';
 import { ALERTS_ON_GRATE_APEX_8, leaveBellNote, sendBellNote } from '@/data/alerts-home';
@@ -331,14 +334,23 @@ export async function locallyBlockedLearners(): Promise<Set<string>> {
   }
 }
 
-export async function listCommunityFeed(limitCount = 20): Promise<CommunityPost[]> {
+export const listCommunityFeed = async (limitCount = FEED_PAGE): Promise<CommunityPost[]> => (await feedPage(null, limitCount)).posts;
+
+/** Where the next older page starts; null when there is none. */
+export type FeedCursor = QueryDocumentSnapshot | null;
+
+/** One page of the feed: the newest posts, or (with `after`) the ones before it. Older pages are read only when scrolled to. */
+export async function feedPage(after: FeedCursor, limitCount = FEED_PAGE): Promise<{ posts: CommunityPost[]; next: FeedCursor }> {
   await auth.authStateReady();
   await feedReady();
-  feedSyncSoon();
-  const [snap, blocked] = await Promise.all([getDocs(query(collection(feedDb, 'posts'), orderBy('createdAt', 'desc'), limit(limitCount))), blockedLearners()]);
+  if (!after) feedSyncSoon();
+  const [snap, blocked] = await Promise.all([
+    getDocs(query(collection(feedDb, 'posts'), orderBy('createdAt', 'desc'), ...(after ? [startAfter(after)] : []), limit(limitCount))),
+    blockedLearners(),
+  ]);
   const posts = await postsFrom(snap.docs.filter((item) => !blocked.has(String(item.data().authorUid))));
-  noteFeedPosts(auth.currentUser?.uid ?? null, posts); // the bell's "new post" entries, with no reads of their own
-  return posts;
+  if (!after) noteFeedPosts(auth.currentUser?.uid ?? null, posts); // the bell's "new post" entries, with no reads of their own
+  return { posts, next: snap.docs.length < limitCount ? null : snap.docs[snap.docs.length - 1] };
 }
 
 // The private words of friends-only posts (data/private-posts.ts), kept for 10 minutes: a post's

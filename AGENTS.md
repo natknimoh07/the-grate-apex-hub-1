@@ -526,6 +526,15 @@ Connect → Battles. A live race for two, three or four, refereed by the server 
   * `tests/battle-prominent.test.mjs`.
 * Tests: `tests/battle-race.test.mjs` plays whole battles against the referee with an in-memory database.
 
+## Full-screen questions on the feed (owner, 2026-12-28; phones only)
+
+* On a phone, tapping a Stamp a friend question on the feed opens it full screen (`components/social/question-reel.tsx`; order, paging, score and scroll rules in `data/question-reel-rules.ts`, wrong answers to review in `data/question-reel.ts`). Computers, chats and my own stamps keep the ordinary card.
+* Swipe up for the next, down for the one before. Order: the tapped stamp, the other unanswered stamps (older posts are loaded, up to 80 more per opening), then the questions the learner **got wrong while studying** and has not got right since (`wrongToReview`; owner: "questions you got wrong in your study that need to be reviewed"), due ones first, up to 20. Never topics they had right. With none left: "You're all caught up".
+* One tap answers. Percentages need 5 answers. The explanation shows after right **and** wrong; one that only says "Slide N" is left out and nothing is made up. After a right answer the next comes in 5 seconds unless the screen is touched; a wrong one always waits.
+* Double tap likes a stamp, or stars a review question (never an option). Review answers are recorded as spaced review (`recordAnswer(…, 'review')`). **No XP here.**
+* **The feed loads 20 older posts at a time** as its bottom is reached (`feedPage`), and a refresh keeps them (`withNewestPage`). Posts are never deleted by the app; before this only the newest 20 could be seen.
+* **Explain with AI goes through every option** (all quizzes, `everyOption` in `ExplainItem`): why the right one is right, why each other one is wrong, a memory tip. The layout is set by `EXPLAIN_RULES` in `api/ai.mjs` and drawn from `lib/explain-blocks.ts`; an answer in any other shape shows as plain text. Tests: `tests/question-reel.test.mjs`.
+
 ## Stories (Instagram-style)
 
 Stories live in `users/{uid}/stories` (rules already allow them; nothing to deploy). The data is in `src/data/community.ts` (`listLiveStories`, `createCommunityStory`, `STORY_BACKGROUNDS`), the strip of rings and the composer are in `src/components/social/social-activity-feed.tsx`, and the full-screen viewer is `src/components/social/story-viewer.tsx`.

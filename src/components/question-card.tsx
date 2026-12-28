@@ -130,6 +130,7 @@ export function explainItem(question: Question, value: Answer | undefined): Expl
     kind: 'question',
     prompt: question.prompt,
     options: question.type === 'choice' || question.type === 'multi' ? question.options : question.type === 'match' ? question.pairs.map((pair) => pair.left) : undefined,
+    ...(question.type === 'choice' || question.type === 'multi' ? { everyOption: true } : {}),
     correct: correctAnswerText(question),
     picked,
     explanation: question.explanation,

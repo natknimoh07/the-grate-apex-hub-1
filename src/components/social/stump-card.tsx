@@ -44,6 +44,10 @@ type StumpCardProps = {
   ownId: string | null;
   /** Set for a stump sent in a chat. */
   chat?: ChatStumpSource;
+  /** My answer, when it was just given somewhere else (the full-screen questions). */
+  answered?: StumpAnswer;
+  /** Phones, on the feed: a tap opens the question full screen (question-reel.tsx) instead of choosing here. */
+  onOpen?: () => void;
 };
 
 /** A stump by its question id: loads a past-paper question first if needed; `fallback` when it can't be found. */
@@ -54,12 +58,13 @@ export function StumpById({ fallback, ...card }: Omit<StumpCardProps, 'question'
   return <StumpCard {...card} question={question} />;
 }
 
-export function StumpCard({ postId, question, stump, authorId, ownId, chat }: StumpCardProps) {
+export function StumpCard({ postId, question, stump, authorId, ownId, chat, answered, onOpen }: StumpCardProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const order = useMemo(() => stumpOptionOrder(question), [question]);
   const [loaded, setLoaded] = useState<StumpAnswer[] | null>(null);
-  const [saved, setSaved] = useState<StumpAnswer | null>(null);
+  const [savedHere, setSaved] = useState<StumpAnswer | null>(null);
+  const saved = savedHere ?? answered ?? null;
   const [choice, setChoice] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -117,7 +122,7 @@ export function StumpCard({ postId, question, stump, authorId, ownId, chat }: St
         <Pill label={question.concept} style={styles.concept} />
       </View>
       {stump.note ? <Text style={styles.note}>{stump.note}</Text> : null}
-      <Text style={styles.prompt}>{question.prompt}</Text>
+      {onOpen ? <Interactive onPress={onOpen} accessibilityRole="button" accessibilityLabel={`Open full screen: ${question.prompt}`}><Text style={styles.prompt}>{question.prompt}</Text></Interactive> : <Text style={styles.prompt}>{question.prompt}</Text>}
       {question.figure ? <QuestionFigure figure={question.figure} revealed={revealed} /> : null}
       <View style={styles.options}>
         {order.map((index, position) => {
@@ -127,10 +132,10 @@ export function StumpCard({ postId, question, stump, authorId, ownId, chat }: St
           return (
             <Interactive
               key={index}
-              disabled={revealed || busy}
+              disabled={!onOpen && (revealed || busy)}
               dimDisabled={false}
-              onPress={() => setChoice(index)}
-              accessibilityRole="radio"
+              onPress={onOpen ?? (() => setChoice(index))}
+              accessibilityRole={onOpen ? 'button' : 'radio'}
               accessibilityState={{ checked: picked }}
               accessibilityLabel={`Option ${LETTERS[position]}: ${question.options[index]}${shares ? `. ${shares[index]}% chose this` : ''}`}
               style={({ hovered }) => [styles.option, styles[tone], hovered && tone === 'idle' && styles.hover]}
@@ -147,7 +152,12 @@ export function StumpCard({ postId, question, stump, authorId, ownId, chat }: St
           );
         })}
       </View>
-      {!revealed ? (
+      {!revealed && onOpen ? (
+        <View style={styles.row}>
+          <Button label="Answer full screen" size="sm" onPress={onOpen} />
+          <Text style={styles.muted}>Then swipe for more questions.</Text>
+        </View>
+      ) : !revealed ? (
         <View style={styles.row}>
           <Button label="Check answer" size="sm" onPress={() => void check()} loading={busy} disabled={choice === null || busy || answers === null} />
           <Text style={styles.muted}>One try, and it counts as revision.</Text>
