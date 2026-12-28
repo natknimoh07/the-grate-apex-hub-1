@@ -113,3 +113,10 @@ test('the battle challenge popup is solid in every theme, and the full-screen qu
   assert.match(reel, /<Atmosphere mood="calm" \/> : <LegacyBackground \/>/);
   assert.doesNotMatch(reel, /'#[0-9A-Fa-f]{6}'|"#[0-9A-Fa-f]{6}"/, 'theme colours only');
 });
+
+test('questions that arrive while the last page is showing are not skipped', () => {
+  const reel = read('src/components/social/question-reel.tsx');
+  // The browser rests on (snaps to) the page it shows, so the last page must be a new one when questions go in above it.
+  assert.match(reel, /key=\{`end:\$\{items\.length\}`\}/);
+  assert.match(reel, /overflowAnchor: 'none'/);
+});

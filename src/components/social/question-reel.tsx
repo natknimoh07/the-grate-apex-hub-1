@@ -281,7 +281,9 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
                   /> : <FriendsPage people={item.people} suggestions={suggestions} />}
                 </View>
               ))}
-              <View key="end" style={[styles.end, { minHeight: height }, SNAP_PAGE]}>
+              {/* A new page each time questions arrive: they go in above it, and a browser that is resting on it (while the
+                  first question loads, always) keeps showing the page it snapped to, so it skipped them (owner, 2026-12-28). */}
+              <View key={`end:${items.length}`} style={[styles.end, { minHeight: height }, SNAP_PAGE]}>
                 {finished ? <CaughtUp score={score} missed={missed} onClose={onClose} /> : <Text style={styles.hint}>Finding your next question…</Text>}
               </View>
             </ScrollView>
@@ -522,7 +524,7 @@ function CaughtUp({ score, missed, onClose }: { score: ReturnType<typeof reelSco
   );
 }
 
-const SNAP = Platform.OS === 'web' ? webStyle({ scrollSnapType: 'y mandatory', overscrollBehavior: 'contain', touchAction: 'pan-y' }) : null;
+const SNAP = Platform.OS === 'web' ? webStyle({ scrollSnapType: 'y mandatory', overscrollBehavior: 'contain', overflowAnchor: 'none', touchAction: 'pan-y' }) : null;
 const SNAP_PAGE = Platform.OS === 'web' ? webStyle({ scrollSnapAlign: 'start', scrollSnapStop: 'always' }) : null;
 const NO_SELECT = Platform.OS === 'web' ? webStyle({ userSelect: 'none', cursor: 'default' }) : null;
 
