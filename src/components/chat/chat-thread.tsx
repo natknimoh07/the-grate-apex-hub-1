@@ -94,6 +94,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   const [searching, setSearching] = useState(false);
   const [search, setSearch] = useState('');
   const [emojiOpen, setEmojiOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
   // Stump a friend from the chat (data/stumps.ts): the question being sent, and those already offered.
   const [stumpQ, setStumpQ] = useState<ChoiceQuestion | null>(null);
@@ -512,6 +513,16 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
           <Text style={styles.formatHint}>Formatting: *bold*  _italic_  ~strike~  `code`</Text>
         </View>
       ) : null}
+      {moreOpen && !voice.recording ? (
+        // Everything that is not typing lives here, with its name, so the message box has room.
+        <View style={styles.moreTray}>
+          <TrayButton icon="challenge" label="Stamp" hint={isGroup ? 'Stamp the group with a question' : `Stamp ${title} with a question (keeps your friend streak)`} disabled={!chatId} onPress={() => { setMoreOpen(false); openStump(); }} />
+          {!isGroup && friendId ? <TrayButton icon="swords" label="Battle" hint={`Challenge ${title} to an XP battle`} onPress={() => { setMoreOpen(false); startBattle({ person: { userId: friendId, name: title } }); }} /> : null}
+          <TrayButton icon="chart" label="Poll" hint="Create a poll" disabled={!chatId} onPress={() => { setMoreOpen(false); setPollOpen(true); }} />
+          <TrayButton icon="image" label="Photo" hint="Send photos or videos" disabled={!chatId || busy} onPress={() => { setMoreOpen(false); void sendPhotos(); }} />
+          <TrayButton icon="attach" label="Document" hint="Send a document" disabled={!chatId || busy} onPress={() => { setMoreOpen(false); sendDocument(); }} />
+        </View>
+      ) : null}
       {voice.recording ? (
         <View style={styles.composer}>
           <View style={styles.recDot} />
@@ -521,10 +532,8 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
         </View>
       ) : (
         <View style={styles.composer}>
-          <Interactive onPress={() => setEmojiOpen((value) => !value)} accessibilityLabel="Emoji" style={styles.tool}><Text style={styles.emojiButton}>🙂</Text></Interactive>
-          <Interactive onPress={() => openStump()} disabled={!chatId} accessibilityRole="button" accessibilityLabel={isGroup ? 'Stamp the group with a question' : `Stamp ${title} with a question (keeps your friend streak)`} style={styles.tool}><Icon name="challenge" size={21} color={colors.primaryText} /></Interactive>
-          {!isGroup && friendId ? <Interactive onPress={() => startBattle({ person: { userId: friendId, name: title } })} accessibilityRole="button" accessibilityLabel={`Challenge ${title} to an XP battle`} style={styles.tool}><Icon name="swords" size={21} color={colors.primaryText} /></Interactive> : null}
-          <Interactive onPress={() => setPollOpen(true)} disabled={!chatId} accessibilityRole="button" accessibilityLabel="Create a poll" style={styles.tool}><Icon name="chart" size={21} color={colors.text} /></Interactive>
+          <Interactive onPress={() => { setMoreOpen((value) => !value); setEmojiOpen(false); }} accessibilityRole="button" accessibilityLabel={moreOpen ? 'Close more options' : 'More options: stamp, battle, poll, photo, document'} accessibilityState={{ expanded: moreOpen }} style={styles.tool}><Icon name={moreOpen ? 'close' : 'plus'} size={22} color={colors.primaryText} /></Interactive>
+          <Interactive onPress={() => { setEmojiOpen((value) => !value); setMoreOpen(false); }} accessibilityLabel="Emoji" style={styles.tool}><Text style={styles.emojiButton}>🙂</Text></Interactive>
           <TextInput
             ref={input}
             value={draft}
@@ -543,13 +552,9 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
           {busy ? <ActivityIndicator color={colors.primaryText} /> : null}
           {draft.trim() ? (
             <Interactive onPress={() => void send()} accessibilityRole="button" accessibilityLabel="Send" style={styles.sendButton}><Icon name="send" size={18} color={colors.onPrimary} filled /></Interactive>
-          ) : (
-            <>
-              {canRecord ? <Interactive onPress={() => void voice.start()} disabled={!chatId || busy} accessibilityLabel="Record a voice note" style={styles.tool}><Icon name="mic" size={21} color={colors.text} /></Interactive> : null}
-              <Interactive onPress={() => void sendPhotos()} disabled={!chatId || busy} accessibilityLabel="Send photos or videos" style={styles.tool}><Icon name="image" size={21} color={colors.text} /></Interactive>
-              <Interactive onPress={sendDocument} disabled={!chatId || busy} accessibilityLabel="Send a document" style={styles.tool}><Icon name="attach" size={21} color={colors.text} /></Interactive>
-            </>
-          )}
+          ) : canRecord ? (
+            <Interactive onPress={() => { setMoreOpen(false); void voice.start(); }} disabled={!chatId || busy} accessibilityRole="button" accessibilityLabel="Record a voice note" style={styles.tool}><Icon name="mic" size={21} color={colors.text} /></Interactive>
+          ) : null}
         </View>
       )}
       {voice.error ? <Text style={styles.notice}>{voice.error}</Text> : null}
@@ -672,6 +677,17 @@ function QuickButton({ icon, label, onPress }: { icon: IconName; label: string; 
   return <Interactive onPress={onPress} accessibilityLabel={label} style={styles.quickButton}><Icon name={icon} size={15} color={colors.textSecondary} /></Interactive>;
 }
 
+function TrayButton({ icon, label, hint, onPress, disabled }: { icon: IconName; label: string; hint: string; onPress: () => void; disabled?: boolean }) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
+  return (
+    <Interactive onPress={onPress} disabled={disabled} accessibilityRole="button" accessibilityLabel={hint} style={styles.trayButton}>
+      <View style={styles.trayIcon}><Icon name={icon} size={22} color={colors.primaryText} /></View>
+      <Text style={styles.trayLabel} numberOfLines={1}>{label}</Text>
+    </Interactive>
+  );
+}
+
 function MenuRow({ icon, label, onPress, danger }: { icon: IconName; label: string; onPress: () => void; danger?: boolean }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
@@ -781,8 +797,12 @@ function createStyles(colors: ThemeColors) {
     formatHint: { width: '100%', fontSize: 12, color: colors.textTertiary, paddingHorizontal: 6, paddingTop: 4 },
     composer: { flexDirection: 'row', alignItems: 'center', gap: 6, margin: 12, marginTop: 8, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 999, borderWidth: 1.5, borderColor: colors.borderStrong, backgroundColor: colors.surface },
     tool: { padding: 8, borderRadius: 999 },
+    moreTray: { flexDirection: 'row', justifyContent: 'space-around', marginHorizontal: 12, paddingVertical: 10, paddingHorizontal: 4, borderRadius: 20, backgroundColor: colors.surfaceMuted },
+    trayButton: { flex: 1, maxWidth: 96, alignItems: 'center', gap: 6, borderRadius: Radius.md },
+    trayIcon: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+    trayLabel: { fontSize: 12, color: colors.textSecondary },
     emojiButton: { fontSize: 21 },
-    input: { flex: 1, minHeight: 38, maxHeight: 120, paddingVertical: 8, paddingHorizontal: 6, color: colors.text, fontSize: 14.5, textAlignVertical: 'center', borderWidth: 0, ...(webStyle({ outlineStyle: 'none', outlineWidth: 0 }) as object) },
+    input: { flex: 1, minWidth: 0, minHeight: 38, maxHeight: 120, paddingVertical: 8, paddingHorizontal: 6, color: colors.text, fontSize: 14.5, textAlignVertical: 'center', borderWidth: 0, ...(webStyle({ outlineStyle: 'none', outlineWidth: 0 }) as object) },
     sendButton: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary },
     recDot: { width: 10, height: 10, borderRadius: 5, marginLeft: 8, backgroundColor: colors.error },
     recText: { flex: 1, fontSize: 14, fontWeight: '700', color: colors.text },
