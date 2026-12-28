@@ -1,6 +1,6 @@
 // What follows the friends' questions full screen (components/social/question-reel.tsx): the questions
 // this learner got wrong while studying (owner, 2026-12-28) and has not got right since. Multiple choice
-// only, because they are answered with one tap.
+// only, so every page is answered the same way.
 import { conceptKeyForItem, getQuestion } from '@/data/curriculum';
 import { askableBankQuestion, isBankTopic } from '@/data/learning/bank-ideas';
 import type { ConceptMemory } from '@/data/learning/memory';

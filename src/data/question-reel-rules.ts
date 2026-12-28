@@ -59,6 +59,12 @@ export function pageInView(tops: readonly number[], scrolled: number, height: nu
   return page;
 }
 
+/** A page of suggested friends comes after this many answers, then after every so many more. */
+const PEOPLE_AFTER = 4;
+const PEOPLE_EVERY = 6;
+export const PEOPLE_ON_PAGE = 5;
+export const peopleDue = (answered: number) => answered >= PEOPLE_AFTER && (answered - PEOPLE_AFTER) % PEOPLE_EVERY === 0;
+
 type Record = { questionId: string; lastCorrect: boolean; wrongCount: number; lastSeenAt: number };
 
 /** Questions whose last answer was wrong: those due for review first, then missed most often, then longest ago. */

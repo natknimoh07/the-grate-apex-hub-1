@@ -1,13 +1,15 @@
 // The questions on the feed, one to a screen (owner, 2026-12-28; phones only): tap a Stamp a friend
 // question and swipe from one to the next, like Instagram. Friends' stamps come first (older posts are
 // loaded as you go), then the questions they got wrong while studying. Double tap likes a stamp, or stars a review
-// question. Right moves on by itself, wrong waits. Nothing here earns XP. Rules: data/question-reel-rules.ts.
+// question. Suggested friends come up between questions. Right moves on by itself, wrong waits. Nothing here earns XP. Rules: data/question-reel-rules.ts.
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Atmosphere } from '@/components/atmosphere/atmosphere';
+import { LegacyBackground } from '@/components/experience/legacy-background';
 import { AiExplain } from '@/components/learning/ai-explain';
 import { QuestionFigure, QuestionImage } from '@/components/learning/figure-view';
 import { QuestionReportLink } from '@/components/learning/question-report';
@@ -23,32 +25,40 @@ import { Type, type ThemeColors } from '@/constants/theme';
 import { aiLessonForQuestion, courseNameForQuestion } from '@/data/ai-context';
 import type { CommunityPost } from '@/data/community';
 import { findLesson } from '@/data/curriculum';
+import { withAlpha } from '@/data/experience-style';
+import type { FeedSuggestions } from '@/data/feed-suggestions';
 import { countPicks, stumpOptionPercentages } from '@/data/feed-suggestion-rules';
 import { recordAnswer } from '@/data/learning/actions';
 import { useLearning } from '@/data/learning/use-learning';
 import { reviewReel } from '@/data/question-reel';
-import { FEED_PAGE, MIN_ANSWERS, NEXT_AFTER_SECONDS, OLDER_POSTS_MAX, pageInView, pageTops, type ReelAnswer, reelScore, saysSomething, scrollToExplanation, stampQueue } from '@/data/question-reel-rules';
+import { FEED_PAGE, MIN_ANSWERS, NEXT_AFTER_SECONDS, OLDER_POSTS_MAX, pageInView, pageTops, PEOPLE_ON_PAGE, peopleDue, type ReelAnswer, reelScore, saysSomething, scrollToExplanation, stampQueue } from '@/data/question-reel-rules';
 import type { ChoiceQuestion } from '@/data/questions';
 import { personName, type SocialPerson } from '@/data/social';
 import { toggleStar, useStarredIds } from '@/data/starred-questions';
 import { answerStump, LETTERS, listStumpAnswers, loadStumpQuestion, stampCounts, stumpOptionOrder, type StumpAnswer } from '@/data/stumps';
-import { useThemedStyles } from '@/hooks/use-theme';
+import { useExperience } from '@/hooks/use-experience';
+import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { useCloseOnBack } from '@/lib/close-on-back';
 import { correctFeedback, wrongFeedback } from '@/lib/feedback';
 import { routes } from '@/lib/routes';
 
 type StampItem = { key: string; post: CommunityPost; question: ChoiceQuestion; before: StumpAnswer | null; /** Answers saved the old public way: the server's counts leave them out. */ old: number[] };
 type Item = StampItem | { key: string; post: null; question: ChoiceQuestion };
+/** Suggested friends between two questions. Chosen when the page is added, so nobody moves while someone is adding them. */
+type PeoplePage = { key: string; people: FeedSuggestions['people'] };
+type Page = Item | PeoplePage;
+const isQuestion = (page: Page): page is Item => 'question' in page;
 type Reply = { pick: number; ok: boolean; counts: number[] | null; problem?: boolean; /** Answered before this opening. */ earlier?: boolean };
 
 /** Loads the next older page of the feed: the posts I may see, how many were read, and whether there are more. */
 export type LoadOlder = () => Promise<{ posts: CommunityPost[]; more: boolean }>;
 
-export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike, onComments, onAnswered, onClose, waiting }: {
+export function QuestionReel({ tappedId, posts, ownId, people, suggestions, loadOlder, onLike, onComments, onAnswered, onClose, waiting }: {
   tappedId: string;
   posts: readonly CommunityPost[];
   ownId: string | null;
   people: readonly SocialPerson[];
+  suggestions: FeedSuggestions;
   loadOlder: LoadOlder;
   onLike: (post: CommunityPost) => void;
   onComments: (post: CommunityPost) => void;
@@ -59,18 +69,22 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
   waiting: boolean;
 }) {
   const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
+  const experience = useExperience();
   const insets = useSafeAreaInsets();
   const reduceMotion = useReducedMotion();
   const { bankIdeas } = useLearning();
   const starred = useStarredIds();
   useCloseOnBack(true, onClose);
 
-  const [items, setItems] = useState<Item[]>([]);
+  const [items, setItems] = useState<Page[]>([]);
   const [finished, setFinished] = useState(false);
   const [round, setRound] = useState(0);
   const [page, setPage] = useState(0);
   const [height, setHeight] = useState(0);
   const [replies, setReplies] = useState<Record<string, Reply>>({});
+  /** Options tapped but not checked yet: they can still be changed. */
+  const [picked, setPicked] = useState<Record<string, number>>({});
   const [given, setGiven] = useState<ReelAnswer[]>([]);
   const [held, setHeld] = useState<ReadonlySet<string>>(new Set());
   const [aiOpen, setAiOpen] = useState<string | null>(null);
@@ -78,7 +92,7 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
   const [heart, setHeart] = useState(0);
 
   const scroller = useRef<ScrollView>(null);
-  const heights = useRef<number[]>([]);
+  const heights = useRef(new Map<string, number>());
   const scrolled = useRef(0);
   const pool = useRef<CommunityPost[]>(stampQueue(posts, tappedId, ownId));
   const older = useRef({ left: OLDER_POSTS_MAX, more: true });
@@ -130,7 +144,9 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
   }, [fill, finished, items.length, page, round]);
 
   // ─── Answering ─────────────────────────────────────────────────────
-  const current = items[page];
+  const here = items[page];
+  const current = here && isQuestion(here) ? here : undefined;
+  const friendsPage = here && !isQuestion(here) ? here : undefined;
   const reply = current ? replies[current.key] : undefined;
 
   const loadCounts = useCallback(async (item: StampItem) => {
@@ -157,19 +173,30 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
     }
   }, [loadCounts, onAnswered]);
 
-  function choose(item: Item, pick: number) {
-    if (replies[item.key]) return;
+  function check(item: Item) {
+    const pick = picked[item.key];
+    if (replies[item.key] || pick === undefined) return;
     const ok = pick === item.question.answer;
     (ok ? correctFeedback : wrongFeedback)();
     setReplies((all) => ({ ...all, [item.key]: { pick, ok, counts: null } }));
     setGiven((all) => [...all, { key: item.key, ok, review: !item.post }]);
     void save(item, pick);
+    // Suggested friends: asked for at the first answer (the list is kept for three days), then a page of them now and then.
+    suggestions.want();
+    const answered = given.length + 1;
+    if (!peopleDue(answered)) return;
+    setItems((list) => {
+      const seen = new Set(list.flatMap((entry) => (isQuestion(entry) ? [] : entry.people.map((person) => person.userId))));
+      const next = suggestions.people.filter((person) => !seen.has(person.userId) && !suggestions.followed.includes(person.userId)).slice(0, PEOPLE_ON_PAGE);
+      const at = list.findIndex((entry) => entry.key === item.key);
+      return next.length ? [...list.slice(0, at + 1), { key: `people:${answered}`, people: next }, ...list.slice(at + 1)] : list;
+    });
   }
 
   // The tapped question may have been answered before: it opens with its answer showing.
   const first = items[0];
   useEffect(() => {
-    if (!first?.post || !first.before) return;
+    if (!first || !isQuestion(first) || !first.post || !first.before) return;
     const { pick, ok } = first.before;
     queueMicrotask(() => {
       setReplies((all) => (all[first.key] ? all : { ...all, [first.key]: { pick, ok, counts: null, earlier: true } }));
@@ -178,19 +205,22 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
   }, [first, loadCounts]);
 
   // ─── Moving between questions ──────────────────────────────────────
+  // By key, because a page of friends can be put in between.
+  const topsOf = useCallback(() => pageTops([...items.map((item) => heights.current.get(item.key) ?? 0), 0]), [items]);
   const goTo = useCallback((index: number) => {
-    const y = pageTops([...heights.current, 0])[index];
+    const y = topsOf()[index];
     if (y !== undefined) scroller.current?.scrollTo({ y, animated: !reduceMotion });
-  }, [reduceMotion]);
-  function showExplanation(index: number, optionsTop: number, boxBottom: number) {
-    const y = scrollToExplanation({ pageTop: pageTops(heights.current)[index] ?? 0, optionsTop, boxBottom, height });
+  }, [reduceMotion, topsOf]);
+  /** Brings the Check button or the explanation into view. */
+  function reveal(index: number, optionsTop: number, boxBottom: number) {
+    const y = scrollToExplanation({ pageTop: topsOf()[index] ?? 0, optionsTop, boxBottom, height });
     if (index === page && y > scrolled.current) scroller.current?.scrollTo({ y, animated: !reduceMotion });
   }
   const counting = Boolean(current && reply?.ok && !reply.earlier && !reply.problem && !held.has(current.key) && !waiting && !sending && aiOpen !== current.key);
   const hold = () => { if (counting && current) setHeld((all) => new Set(all).add(current.key)); };
 
   const score = reelScore(given);
-  const missed = items.filter((item) => given.some((answer) => answer.key === item.key && !answer.ok));
+  const missed = items.filter(isQuestion).filter((item) => given.some((answer) => answer.key === item.key && !answer.ok));
   const friend = current?.post ? people.find((person) => person.userId === current.post.author_id) : undefined;
   const live = current?.post ? posts.find((post) => post.id === current.post.id) ?? current.post : null;
   const from = !current ? '' : !current.post ? 'Time to review' : friend ? personName(friend) : current.post.author_name ? `@${current.post.author_name}` : 'A learner';
@@ -204,11 +234,13 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
   return (
     <Modal visible animationType={reduceMotion ? 'none' : 'slide'} onRequestClose={onClose} statusBarTranslucent>
       <View style={[styles.root, { paddingTop: insets.top }]} onTouchStart={hold} accessibilityViewIsModal>
+        {/* The same page background as the rest of the app, in the theme the learner chose. */}
+        {experience === 'originate' ? <Atmosphere mood="calm" /> : <LegacyBackground />}
         <View style={styles.top}>
-          <Interactive onPress={onClose} accessibilityRole="button" accessibilityLabel="Back to the feed" style={styles.close}><Icon name="close" size={22} color="#FFFFFF" /></Interactive>
+          <Interactive onPress={onClose} accessibilityRole="button" accessibilityLabel="Back to the feed" style={styles.close}><Icon name="close" size={22} color={colors.text} /></Interactive>
           {current ? (
             <>
-              {current.post ? <PersonAvatar uid={current.post.author_id} uri={friend?.avatarUrl ?? null} name={from.replace('@', '')} size={38} /> : <View style={styles.reviewMark}><Icon name="reinforce" size={18} color="#FFFFFF" /></View>}
+              {current.post ? <PersonAvatar uid={current.post.author_id} uri={friend?.avatarUrl ?? null} name={from.replace('@', '')} size={38} /> : <View style={styles.reviewMark}><Icon name="reinforce" size={18} color={colors.onPrimary} /></View>}
               <View style={styles.who}>
                 <Text style={styles.name} numberOfLines={1}>{from}</Text>
                 <Text style={styles.concept} numberOfLines={1}>{current.question.concept}</Text>
@@ -216,6 +248,7 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
               <Text style={styles.streak} accessibilityLabel={`${score.streak} right in a row`}>🔥 {score.streak}</Text>
             </>
           ) : null}
+          {friendsPage ? <View style={styles.who}><Text style={styles.name}>Suggested friends</Text><Text style={styles.concept}>More friends, more questions</Text></View> : null}
         </View>
 
         <View style={styles.stage} onLayout={(event) => setHeight(event.nativeEvent.layout.height)}>
@@ -228,22 +261,24 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
               keyboardShouldPersistTaps="handled"
               onScroll={(event) => {
                 scrolled.current = event.nativeEvent.contentOffset.y;
-                setPage(pageInView(pageTops([...heights.current.slice(0, items.length), 0]), scrolled.current, height));
+                setPage(pageInView(topsOf(), scrolled.current, height));
               }}
             >
               {items.map((item, index) => (
-                <View key={item.key} style={[{ minHeight: height }, SNAP_PAGE]} onLayout={(event) => { heights.current[index] = event.nativeEvent.layout.height; }}>
-                  <QuestionPage
+                <View key={item.key} style={[{ minHeight: height }, SNAP_PAGE]} onLayout={(event) => { heights.current.set(item.key, event.nativeEvent.layout.height); }}>
+                  {isQuestion(item) ? <QuestionPage
                     item={item}
                     reply={replies[item.key]}
                     wide={aiOpen === item.key}
-                    onChoose={(pick) => choose(item, pick)}
+                    picked={picked[item.key]}
+                    onChoose={(pick) => setPicked((all) => ({ ...all, [item.key]: pick }))}
                     onDoubleTap={() => doubleTap(item)}
                     onRetry={() => { const last = replies[item.key]; if (last) { setReplies((all) => ({ ...all, [item.key]: { ...last, problem: false } })); void save(item, last.pick); } }}
                     onAi={(open) => setAiOpen(open ? item.key : null)}
                     onLesson={onClose}
-                    onExplained={(optionsTop, boxBottom) => showExplanation(index, optionsTop, boxBottom)}
-                  />
+                    onCheck={() => check(item)}
+                    onReveal={(optionsTop, boxBottom) => reveal(index, optionsTop, boxBottom)}
+                  /> : <FriendsPage people={item.people} suggestions={suggestions} />}
                 </View>
               ))}
               <View key="end" style={[styles.end, { minHeight: height }, SNAP_PAGE]}>
@@ -255,11 +290,11 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
             <View style={styles.rail} pointerEvents="box-none">
               {live ? (
                 <>
-                  <RailButton icon="heart" on={Boolean(live.my_reaction)} colour="#FF5A6E" text={String(live.reactions)} label={live.my_reaction ? 'Unlike this question' : 'Like this question'} onPress={() => onLike(live)} />
+                  <RailButton icon="heart" on={Boolean(live.my_reaction)} colour={colors.error} text={String(live.reactions)} label={live.my_reaction ? 'Unlike this question' : 'Like this question'} onPress={() => onLike(live)} />
                   <RailButton icon="comment" text={String(live.comments)} label={`Comments, ${live.comments}`} onPress={() => onComments(live)} />
                 </>
               ) : (
-                <RailButton icon="star" on={starred.has(current.question.id)} colour="#FDC00A" text={starred.has(current.question.id) ? 'Saved' : 'Save'} label={starred.has(current.question.id) ? 'Remove the star from this question' : 'Star this question'} onPress={() => void toggleStar(current.question.id).catch(() => undefined)} />
+                <RailButton icon="star" on={starred.has(current.question.id)} colour={colors.accentText} text={starred.has(current.question.id) ? 'Saved' : 'Save'} label={starred.has(current.question.id) ? 'Remove the star from this question' : 'Star this question'} onPress={() => void toggleStar(current.question.id).catch(() => undefined)} />
               )}
               <RailButton icon="share" text="Send" label="Send this question to a friend" onPress={() => setSending(current.question)} />
             </View>
@@ -268,7 +303,7 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
         </View>
 
         <View style={[styles.foot, { paddingBottom: 12 + insets.bottom }]}>
-          {counting && current ? <Countdown key={current.key} onDone={() => goTo(page + 1)} /> : current ? <Text style={styles.hint}>{reply ? 'Swipe up for the next question' : 'Swipe up to skip'}</Text> : null}
+          {counting && current ? <Countdown key={current.key} onDone={() => goTo(page + 1)} /> : friendsPage ? <Text style={styles.hint}>Swipe up for the next question</Text> : current ? <Text style={styles.hint}>{reply ? 'Swipe up for the next question' : 'Swipe up to skip'}</Text> : null}
         </View>
       </View>
       <StumpComposer question={sending} onClose={() => setSending(null)} />
@@ -277,13 +312,15 @@ export function QuestionReel({ tappedId, posts, ownId, people, loadOlder, onLike
 }
 
 /** One question. Longer than the screen, it scrolls to its end first and the next swipe moves on. */
-function QuestionPage({ item, reply, wide, onChoose, onDoubleTap, onRetry, onAi, onLesson, onExplained }: {
-  item: Item; reply: Reply | undefined; /** The AI explanation takes the whole width. */ wide: boolean;
+function QuestionPage({ item, reply, picked, wide, onChoose, onDoubleTap, onRetry, onAi, onLesson, onCheck, onReveal }: {
+  item: Item; reply: Reply | undefined; /** Tapped, not checked yet. */ picked: number | undefined; /** The AI explanation takes the whole width. */ wide: boolean;
   onChoose: (pick: number) => void; onDoubleTap: () => void; onRetry: () => void; onAi: (open: boolean) => void; onLesson: () => void;
-  /** The explanation has appeared: where the options start and where it ends, on this page. */
-  onExplained: (optionsTop: number, boxBottom: number) => void;
+  onCheck: () => void;
+  /** The Check button or the explanation has appeared: where the options start and where it ends, on this page. */
+  onReveal: (optionsTop: number, boxBottom: number) => void;
 }) {
   const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
   const { question } = item;
   const order = useMemo(() => stumpOptionOrder(question), [question]);
   const lastTap = useRef(0);
@@ -315,18 +352,24 @@ function QuestionPage({ item, reply, wide, onChoose, onDoubleTap, onRetry, onAi,
               disabled={Boolean(reply)}
               dimDisabled={false}
               onPress={() => onChoose(index)}
-              accessibilityRole="button"
-              accessibilityLabel={`Option ${LETTERS[position]}: ${question.options[index]}${right ? '. Correct answer' : wrong ? '. Your answer, wrong' : ''}${share === undefined ? '' : `. ${share}% chose this`}`}
-              style={[styles.option, right && styles.optionRight, wrong && styles.optionWrong]}
+              accessibilityRole="radio"
+              accessibilityState={{ checked: reply ? reply.pick === index : picked === index }}
+              accessibilityLabel={`Option ${LETTERS[position]}: ${question.options[index]}${right ? '. Correct answer' : wrong ? '. Your answer, wrong' : !reply && picked === index ? '. Chosen' : ''}${share === undefined ? '' : `. ${share}% chose this`}`}
+              style={[styles.option, !reply && picked === index && styles.optionPicked, right && styles.optionRight, wrong && styles.optionWrong]}
             >
               {reply ? <View style={[styles.bar, right && styles.barRight, wrong && styles.barWrong, { width: share === undefined ? (right || wrong ? '100%' : 0) : `${share}%` }]} /> : null}
               <Text style={styles.letter}>{LETTERS[position]}</Text>
               <Text style={styles.optionText}>{withoutLetter(question.options[index], LETTERS[position])}</Text>
               {share === undefined ? null : <Text style={styles.share}>{share}%</Text>}
-              {right || wrong ? <Icon name={right ? 'check' : 'close'} size={16} color="#FFFFFF" /> : null}
+              {right || wrong ? <Icon name={right ? 'check' : 'close'} size={16} color={right ? colors.successText : colors.error} /> : null}
             </Interactive>
           );
         })}
+        {!reply && picked !== undefined ? (
+          <View onLayout={(event) => { const { y, height } = event.nativeEvent.layout; onReveal(optionsTop.current, optionsTop.current + y + height); }}>
+            <Button label="Check answer" fullWidth onPress={onCheck} />
+          </View>
+        ) : null}
         {reply && item.post && reply.counts ? <Text style={styles.answers}>{total >= MIN_ANSWERS ? `${total} people have answered` : 'You’re one of the first to answer'}</Text> : null}
         {reply?.problem ? (
           <View style={styles.box}>
@@ -342,7 +385,7 @@ function QuestionPage({ item, reply, wide, onChoose, onDoubleTap, onRetry, onAi,
               if (explained.current || reply.earlier) return;
               explained.current = true;
               const { y, height } = event.nativeEvent.layout;
-              onExplained(optionsTop.current, optionsTop.current + y + height);
+              onReveal(optionsTop.current, optionsTop.current + y + height);
             }}
           >
             <Text style={[styles.verdict, reply.ok ? styles.rightText : styles.wrongText]}>{reply.ok ? 'Correct.' : 'Not quite.'}</Text>
@@ -370,13 +413,46 @@ function QuestionPage({ item, reply, wide, onChoose, onDoubleTap, onRetry, onAi,
 /** Some options are written with their letter ("A. Both are true"), which is already beside them. */
 const withoutLetter = (option: string, letter: string) => (option.startsWith(`${letter}. `) ? option.slice(3) : option);
 
-function RailButton({ icon, text, label, on = false, colour = '#FFFFFF', onPress }: { icon: IconName; text: string; label: string; on?: boolean; colour?: string; onPress: () => void }) {
+function RailButton({ icon, text, label, on = false, colour, onPress }: { icon: IconName; text: string; label: string; on?: boolean; colour?: string; onPress: () => void }) {
   const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
   return (
     <Interactive onPress={onPress} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ selected: on }} style={styles.railButton}>
-      <Icon name={icon} size={27} color={on ? colour : '#FFFFFF'} filled={on} />
+      <Icon name={icon} size={27} color={on && colour ? colour : colors.text} filled={on} />
       <Text style={styles.railText}>{text}</Text>
     </Interactive>
+  );
+}
+
+/** People to follow, between two questions. */
+function FriendsPage({ people, suggestions }: { people: FeedSuggestions['people']; suggestions: FeedSuggestions }) {
+  const styles = useThemedStyles(createStyles);
+  return (
+    <View style={styles.friends}>
+      <Text style={styles.caughtTitle} accessibilityRole="header">People you may know</Text>
+      <Text style={styles.hint}>Add some, or swipe up to carry on.</Text>
+      {people.map((person) => {
+        const name = personName(person);
+        const done = suggestions.followed.includes(person.userId);
+        return (
+          <View key={person.userId} style={styles.friend}>
+            <PersonAvatar uid={person.userId} uri={person.avatarUrl} name={name} size={46} />
+            <View style={styles.who}>
+              <Text style={styles.name} numberOfLines={1}>{name}</Text>
+              <Text style={styles.concept} numberOfLines={1}>{person.reason ?? 'Suggested for you'}</Text>
+            </View>
+            <Button
+              label={done ? 'Following' : person.relationship === 'incoming' ? 'Follow back' : 'Follow'}
+              size="sm"
+              variant={done ? 'secondary' : 'primary'}
+              disabled={done}
+              onPress={() => void suggestions.follow(person.userId)}
+              accessibilityLabel={done ? `Following ${name}` : `Follow ${name}`}
+            />
+          </View>
+        );
+      })}
+    </View>
   );
 }
 
@@ -446,41 +522,40 @@ function CaughtUp({ score, missed, onClose }: { score: ReturnType<typeof reelSco
   );
 }
 
-// Dark navy whatever the theme, and always solid: Legacy's own cards are see-through and some of its themes are light.
-const NAVY = { page: '#050B24', card: '#0C1640', text: '#FFFFFF', muted: '#A9BCF0', gold: '#FDC00A' };
 const SNAP = Platform.OS === 'web' ? webStyle({ scrollSnapType: 'y mandatory', overscrollBehavior: 'contain', touchAction: 'pan-y' }) : null;
 const SNAP_PAGE = Platform.OS === 'web' ? webStyle({ scrollSnapAlign: 'start', scrollSnapStop: 'always' }) : null;
 const NO_SELECT = Platform.OS === 'web' ? webStyle({ userSelect: 'none', cursor: 'default' }) : null;
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    root: { flex: 1, backgroundColor: NAVY.page },
+    root: { flex: 1, backgroundColor: colors.background },
     top: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 60, paddingHorizontal: 12 },
     close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    reviewMark: { width: 38, height: 38, borderRadius: 19, backgroundColor: '#1245C4', alignItems: 'center', justifyContent: 'center' },
+    reviewMark: { width: 38, height: 38, borderRadius: 19, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
     who: { flex: 1, minWidth: 0 },
-    name: { fontSize: 15.5, lineHeight: 21, fontWeight: '700', color: NAVY.text },
-    concept: { fontSize: 13, lineHeight: 18, color: NAVY.muted },
-    streak: { fontSize: 17, fontWeight: '800', color: NAVY.gold, paddingRight: 6 },
+    name: { fontSize: 15.5, lineHeight: 21, fontWeight: '700', color: colors.text },
+    concept: { fontSize: 13, lineHeight: 18, color: colors.textSecondary },
+    streak: { fontSize: 17, fontWeight: '800', color: colors.accentText, paddingRight: 6 },
     stage: { flex: 1, minHeight: 0 },
     scroll: { flex: 1 },
     page: { flexGrow: 1, paddingHorizontal: 16, paddingTop: 14 },
-    note: { fontSize: 14.5, lineHeight: 21, color: NAVY.muted, marginBottom: 8 },
-    prompt: { ...Type.title2, color: NAVY.text, paddingBottom: 18 },
+    note: { fontSize: 14.5, lineHeight: 21, color: colors.textSecondary, marginBottom: 8 },
+    prompt: { ...Type.title2, color: colors.text, paddingBottom: 18 },
     picture: { borderRadius: 14, overflow: 'hidden', backgroundColor: colors.surfaceElevated, marginBottom: 14, marginRight: 62, padding: 8 },
     column: { gap: 10, paddingRight: 62 },
     columnWide: { paddingRight: 0 },
-    option: { minHeight: 54, flexDirection: 'row', alignItems: 'center', gap: 11, borderWidth: 1.5, borderColor: '#33448A', borderRadius: 14, backgroundColor: NAVY.card, paddingHorizontal: 12, paddingVertical: 10, overflow: 'hidden' },
-    optionRight: { borderColor: '#5FCB7E' },
-    optionWrong: { borderColor: '#F47272' },
-    bar: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: '#24367A' },
-    barRight: { backgroundColor: '#1B7A43' },
-    barWrong: { backgroundColor: '#96303A' },
-    letter: { fontSize: 15, fontWeight: '700', color: NAVY.muted },
-    optionText: { flex: 1, fontSize: 15.5, lineHeight: 21, color: NAVY.text },
-    share: { fontSize: 14, fontWeight: '700', color: NAVY.text },
-    answers: { fontSize: 12.5, color: NAVY.muted },
-    box: { gap: 7, borderRadius: 14, padding: 14, backgroundColor: colors.surfaceElevated },
+    option: { minHeight: 54, flexDirection: 'row', alignItems: 'center', gap: 11, borderWidth: 1.5, borderColor: colors.border, borderRadius: 14, backgroundColor: colors.surface, paddingHorizontal: 12, paddingVertical: 10, overflow: 'hidden' },
+    optionPicked: { borderColor: colors.primaryText, borderWidth: 2, backgroundColor: withAlpha(colors.primary, 0.14) },
+    optionRight: { borderColor: colors.success },
+    optionWrong: { borderColor: colors.error },
+    bar: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: withAlpha(colors.primary, 0.16) },
+    barRight: { backgroundColor: withAlpha(colors.success, 0.26) },
+    barWrong: { backgroundColor: withAlpha(colors.error, 0.22) },
+    letter: { fontSize: 15, fontWeight: '700', color: colors.textSecondary },
+    optionText: { flex: 1, fontSize: 15.5, lineHeight: 21, color: colors.text },
+    share: { fontSize: 14, fontWeight: '700', color: colors.text },
+    answers: { fontSize: 12.5, color: colors.textSecondary },
+    box: { gap: 7, borderRadius: 14, padding: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surfaceElevated },
     verdict: { ...Type.headline },
     rightText: { color: colors.successText },
     wrongText: { color: colors.error },
@@ -492,21 +567,23 @@ function createStyles(colors: ThemeColors) {
     empty: { flexGrow: 1, minHeight: 60 },
     rail: { position: 'absolute', right: 6, bottom: 8, alignItems: 'center', gap: 8 },
     railButton: { width: 56, minHeight: 52, alignItems: 'center', justifyContent: 'center', gap: 2 },
-    railText: { fontSize: 12, color: NAVY.text, textAlign: 'center' },
+    railText: { fontSize: 12, color: colors.text, textAlign: 'center' },
     burst: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center' },
     burstText: { fontSize: 96, lineHeight: 120 },
     foot: { minHeight: 52, paddingTop: 8, paddingHorizontal: 18, justifyContent: 'center' },
     countdown: { gap: 7 },
-    track: { height: 5, borderRadius: 3, overflow: 'hidden', backgroundColor: '#24367A' },
-    trackFill: { height: 5, borderRadius: 3, backgroundColor: NAVY.gold },
-    hint: { fontSize: 13.5, lineHeight: 19, textAlign: 'center', color: NAVY.muted },
+    track: { height: 5, borderRadius: 3, overflow: 'hidden', backgroundColor: colors.track },
+    trackFill: { height: 5, borderRadius: 3, backgroundColor: colors.accent },
+    hint: { fontSize: 13.5, lineHeight: 19, textAlign: 'center', color: colors.textSecondary },
+    friends: { flexGrow: 1, justifyContent: 'center', gap: 10, padding: 16 },
+    friend: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, padding: 12 },
     end: { justifyContent: 'center', padding: 20 },
     caught: { alignItems: 'center', gap: 8 },
     party: { fontSize: 72, lineHeight: 92 },
-    caughtTitle: { ...Type.title1, color: NAVY.text, textAlign: 'center' },
+    caughtTitle: { ...Type.title1, color: colors.text, textAlign: 'center' },
     stats: { flexDirection: 'row', gap: 9, marginVertical: 18, alignSelf: 'stretch' },
-    stat: { flex: 1, alignItems: 'center', gap: 3, borderRadius: 14, borderWidth: 1, borderColor: '#33448A', backgroundColor: NAVY.card, paddingVertical: 14 },
-    statValue: { fontSize: 21, fontWeight: '800', color: NAVY.text },
+    stat: { flex: 1, alignItems: 'center', gap: 3, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, paddingVertical: 14 },
+    statValue: { fontSize: 21, fontWeight: '800', color: colors.text },
     stretch: { alignSelf: 'stretch' },
     missedButton: { minHeight: 48, justifyContent: 'center' },
   });

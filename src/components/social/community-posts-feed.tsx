@@ -447,6 +447,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
           posts={posts.filter(visible)}
           ownId={user?.id ?? social.userId}
           people={social.people}
+          suggestions={suggestions}
           loadOlder={loadOlder}
           onLike={like}
           onComments={(post) => void openPost(post)}

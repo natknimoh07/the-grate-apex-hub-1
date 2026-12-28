@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-import { MIN_ANSWERS, pageInView, pageTops, reelScore, saysSomething, scrollToExplanation, stampQueue, withNewestPage, withOlderPage, wrongToReview } from '../src/data/question-reel-rules.ts';
+import { MIN_ANSWERS, pageInView, pageTops, peopleDue, reelScore, saysSomething, scrollToExplanation, stampQueue, withNewestPage, withOlderPage, wrongToReview } from '../src/data/question-reel-rules.ts';
 import { contrastRatio, solidApexSurface } from '../src/data/contrast.ts';
 import { LEGACY_STYLE_THEMES, legacyThemeColors } from '../src/data/legacy-theme-colors.ts';
 import { explainBlocks, isPicked } from '../src/lib/explain-blocks.ts';
@@ -86,13 +86,20 @@ test('full-screen questions: phones only, no XP, no timed reads, and few answers
   assert.doesNotMatch(reel, /submitQuiz|awardXp|addXp|setInterval|onSnapshot/);
   assert.match(reel, /recordAnswer\(item\.question, pick, 'review'\)/);
   assert.equal(MIN_ANSWERS, 5);
+  // A tap only picks; the Check answer button marks it.
+  assert.match(reel, /<Button label="Check answer" fullWidth onPress=\{onCheck\}/);
+  assert.match(reel, /onChoose=\{\(pick\) => setPicked\(/);
   const feed = read('src/components/social/community-posts-feed.tsx');
   assert.match(feed, /!authorId && phone && post\.author_id !==/);
   // Older pages never make "new post" bell entries.
   assert.match(read('src/data/community.ts'), /if \(!after\) noteFeedPosts/);
 });
 
-test('the battle challenge popup and the full-screen questions are solid in every theme', () => {
+test('suggested friends come after 4 answers, then every 6', () => {
+  assert.deepEqual(Array.from({ length: 20 }, (_, answered) => answered).filter(peopleDue), [4, 10, 16]);
+});
+
+test('the battle challenge popup is solid in every theme, and the full-screen questions wear the theme', () => {
   for (const theme of LEGACY_STYLE_THEMES) {
     const colors = legacyThemeColors(theme);
     const card = solidApexSurface(colors);
@@ -102,5 +109,7 @@ test('the battle challenge popup and the full-screen questions are solid in ever
     assert.match(colors.apexBackground, /^#[0-9a-f]{6}$/i, theme.id);
   }
   assert.match(read('src/components/social/battle-invite-popup.tsx'), /backgroundColor: solidApexSurface\(colors\)/);
-  assert.doesNotMatch(read('src/components/social/question-reel.tsx'), /colors\.(surface|apex\w+)\b/);
+  const reel = read('src/components/social/question-reel.tsx');
+  assert.match(reel, /<Atmosphere mood="calm" \/> : <LegacyBackground \/>/);
+  assert.doesNotMatch(reel, /'#[0-9A-Fa-f]{6}'|"#[0-9A-Fa-f]{6}"/, 'theme colours only');
 });
