@@ -15,6 +15,7 @@ import { markAccountNotificationsRead, useAccountNotifications } from '@/data/ac
 import { inviteToShow, invitesToCheck } from '@/data/battle-invite-rules';
 import { BATTLE_RULES, modeName, stakeWord } from '@/data/battle-race-rules';
 import { acceptRace, answeredInvites, declineRace, getRace, raceMode, type RaceRoom, serverNow, watchAnsweredInvites } from '@/data/battle-rooms';
+import { solidApexSurface } from '@/data/contrast';
 import { useNotificationPreferences } from '@/data/settings';
 import { useSocial } from '@/data/social';
 import { useAuth } from '@/hooks/use-auth';
@@ -107,7 +108,7 @@ export function BattleInvitePopup() {
           {problem?.id === room.id ? <Text style={styles.text}>{problem.text}</Text> : null}
           <View style={styles.row}>
             <Button label="Accept" variant="apex" loading={busy === 'accept'} disabled={busy === 'decline'} onPress={() => void answer('accept')} style={styles.flex} />
-            <Button label="Decline" onDark variant="secondary" loading={busy === 'decline'} disabled={busy === 'accept'} onPress={() => void answer('decline')} style={styles.flex} />
+            <Button label="Decline" onDark variant="secondary" loading={busy === 'decline'} disabled={busy === 'accept'} onPress={() => void answer('decline')} style={[styles.flex, styles.decline]} />
           </View>
           <View style={styles.track}><View style={[styles.fill, { width: `${Math.min(100, (left / (BATTLE_RULES.inviteMinutes * 60_000)) * 100)}%` }]} /></View>
           <Text style={styles.left}>{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, '0')} left</Text>
@@ -121,9 +122,10 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     layer: { position: 'absolute', top: 12, left: 0, right: 0, zIndex: 80, alignItems: 'center', paddingHorizontal: 12 },
     width: { width: '100%', maxWidth: 420 },
-    card: { gap: 12, padding: 16, borderRadius: 22, backgroundColor: colors.apexSurface, borderWidth: 1.5, borderColor: colors.apexGlow, boxShadow: `0px 14px 34px ${colors.shadowStrong}` },
+    card: { gap: 12, padding: 16, borderRadius: 22, backgroundColor: solidApexSurface(colors), borderWidth: 1.5, borderColor: colors.apexGlow, boxShadow: `0px 14px 34px ${colors.shadowStrong}` },
     row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
     flex: { flex: 1, minWidth: 0, gap: 3 },
+    decline: { backgroundColor: colors.apexBackground },
     title: { fontSize: 16, lineHeight: 21, fontWeight: '800', color: colors.apexText },
     text: { fontSize: 13, lineHeight: 18, color: colors.apexMuted },
     stake: { fontSize: 13, fontWeight: '800', color: colors.apexGlow },

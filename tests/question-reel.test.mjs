@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 import { MIN_ANSWERS, pageInView, pageTops, reelScore, saysSomething, scrollToExplanation, stampQueue, withNewestPage, withOlderPage, wrongToReview } from '../src/data/question-reel-rules.ts';
+import { contrastRatio, solidApexSurface } from '../src/data/contrast.ts';
+import { LEGACY_STYLE_THEMES, legacyThemeColors } from '../src/data/legacy-theme-colors.ts';
 import { explainBlocks, isPicked } from '../src/lib/explain-blocks.ts';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
@@ -88,4 +90,17 @@ test('full-screen questions: phones only, no XP, no timed reads, and few answers
   assert.match(feed, /!authorId && phone && post\.author_id !==/);
   // Older pages never make "new post" bell entries.
   assert.match(read('src/data/community.ts'), /if \(!after\) noteFeedPosts/);
+});
+
+test('the battle challenge popup and the full-screen questions are solid in every theme', () => {
+  for (const theme of LEGACY_STYLE_THEMES) {
+    const colors = legacyThemeColors(theme);
+    const card = solidApexSurface(colors);
+    assert.match(card, /^#[0-9a-f]{6}$/i, theme.id);
+    assert.ok(contrastRatio(colors.apexText, card) >= 4.5, `${theme.id}: the words must read on the popup`);
+    assert.match(colors.surfaceElevated, /^#[0-9a-f]{6}$/i, theme.id);
+    assert.match(colors.apexBackground, /^#[0-9a-f]{6}$/i, theme.id);
+  }
+  assert.match(read('src/components/social/battle-invite-popup.tsx'), /backgroundColor: solidApexSurface\(colors\)/);
+  assert.doesNotMatch(read('src/components/social/question-reel.tsx'), /colors\.(surface|apex\w+)\b/);
 });
