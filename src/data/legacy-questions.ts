@@ -25,7 +25,7 @@ export const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
   'legacy:bmc:alk25': ['CH3Cl', 'CH3Cl + HCl', 'CH3Cl and hydrogen chloride', 'chloromethane and HCl', 'chloromethane and hydrogen chloride', 'methyl chloride and HCl', 'methyl chloride and hydrogen chloride', 'chloromethane', 'methyl chloride'],
 };
 
-export type BankQuestion = { id: string; q: string; o: string[]; a: number; e: string; t: string; p?: string[]; kind?: 'input'; ans?: string; img?: string; tp?: string };
+export type BankQuestion = { id: string; q: string; o: string[]; a: number; e: string; t: string; p?: string[]; kind?: 'input'; ans?: string; img?: string; tp?: string; /** "Select all that apply": every right option (`a` is the first, for older copies of the app). */ as?: number[] };
 
 // ── Rich text (the original mini-markup: <b> <i> <sub> <sup> <term d="…">) ──
 // Plus fractions, drawn as a numerator over a bar over a denominator (owner, 2026-11-07: "use math
@@ -118,6 +118,7 @@ export function toQuestion(q: BankQuestion, base: Base): Question {
   const common = { id: `legacy:${base.course}:${q.id}`, prompt: plainText(q.q), concept: base.concept || q.t || 'General', explanation: q.e ? plainText(q.e) : undefined, topicId: base.course, lessonId: base.lessonId, usage: 'quiz' as const, reviewEligible: false, image: q.img, past: q.tp !== undefined ? true : undefined };
   if (q.kind === 'input' || !q.o?.length || q.a < 0) return { ...common, type: 'type', accept: [String(q.ans ?? '')] };
   const options = q.o.map(plainText);
+  if (q.as?.length) return { ...common, type: 'multi', options, answers: q.as };
   const trueFalse = options.length === 2 && /^true$/i.test(options[0]) && /^false$/i.test(options[1]);
   // Letters naming the parts of a diagram (A, B, C…) stay in order.
   const letters = options.every((option) => /^[A-E]$/.test(option));

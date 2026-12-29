@@ -44,7 +44,7 @@ function bank(course) {
 
 /** One bank question as a battle question, or null when it can't be raced on. */
 function fromBank(q, topic, set) {
-  if (q.img || q.kind === 'input' || !Array.isArray(q.o) || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length)) return null;
+  if (q.img || q.as || q.kind === 'input' || !Array.isArray(q.o) || q.o.length < 2 || !(q.a >= 0 && q.a < q.o.length)) return null;
   const options = q.o.map((option) => clean(plainText(option)));
   if (options.some((option) => !option) || new Set(options).size !== options.length) return null;
   const trueFalse = options.length === 2 && /^true$/i.test(options[0]) && /^false$/i.test(options[1]);

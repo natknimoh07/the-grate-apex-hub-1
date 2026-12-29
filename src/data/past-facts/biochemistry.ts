@@ -3,29 +3,29 @@ import { fact, type PastFactsByLesson, type PastSkips } from '@/data/past-facts/
 export const BIOCHEMISTRY_FACTS: PastFactsByLesson = {
   // ── Collagen ──────────────────────────────────────────────
   'collagen-synthesis-2': [
-    fact('1673f2 65a211', 'The collagen molecule is called tropocollagen. It is made of three polypeptide chains, not four, wound together into one rope-like triple helix.'),
-    fact('0e8244', 'Each of the three chains is itself a left-handed helix with three amino acid residues per turn (not six), and the three chains twist round one another to the right.'),
-    fact('24b8cf', 'Type I collagen is built from two α1(I) chains and one α2(I) chain, written [α1(I)]₂α2(I). A molecule of three identical α1(I) chains, [α1(I)]₃, is not the usual type I collagen.'),
-    fact('ca0d84 c2eb4c 317498', 'Glycine, the smallest amino acid, occupies every third place (Gly-X-Y). With only a hydrogen as its side chain it lets the three chains come very close together in the middle of the triple helix, and it widens the range of shapes the chain can fold into. It has nothing to do with fitting proline rings into the helix; those sit on the outside.'),
+    fact('f5aa40 075483', 'The collagen molecule is called tropocollagen. It is made of three polypeptide chains, not four, wound together into one rope-like triple helix.'),
+    fact('f5aa40', 'Each of the three chains is itself a left-handed helix with three amino acid residues per turn (not six), and the three chains twist round one another to the right.'),
+    fact('075483', 'Type I collagen is built from two α1(I) chains and one α2(I) chain, written [α1(I)]₂α2(I). A molecule of three identical α1(I) chains, [α1(I)]₃, is not the usual type I collagen.'),
+    fact('92ee3f', 'Glycine, the smallest amino acid, occupies every third place (Gly-X-Y). With only a hydrogen as its side chain it lets the three chains come very close together in the middle of the triple helix, and it widens the range of shapes the chain can fold into. It has nothing to do with fitting proline rings into the helix; those sit on the outside.'),
   ],
   'collagen-synthesis-3': [
-    fact('9bb3ac 35a40a 4a89b5', 'Lysyl hydroxylase has Fe²⁺ at its active site (with vitamin C, oxygen and α-ketoglutarate, like prolyl hydroxylase). It works on the new chain before the triple helix forms, and the lysines it modifies sit in the Y position of the Gly-X-Y repeat, so they lie on the carboxyl side of a glycine.'),
-    fact('3a3471 d765e3', 'Lysyl oxidase, a copper enzyme, acts on the ε-amino groups of lysine and hydroxylysine in the collagen outside the cell and turns them into aldehydes that form the covalent cross-links. Lysyl hydroxylase is not part of cross-linking: it only modifies lysine earlier, inside the cell.'),
+    fact('89a8dd 389638', 'Lysyl hydroxylase has Fe²⁺ at its active site (with vitamin C, oxygen and α-ketoglutarate, like prolyl hydroxylase). It works on the new chain before the triple helix forms, and the lysines it modifies sit in the Y position of the Gly-X-Y repeat, so they lie on the carboxyl side of a glycine.'),
+    fact('546b84 75bc46', 'Lysyl oxidase, a copper enzyme, acts on the ε-amino groups of lysine and hydroxylysine in the collagen outside the cell and turns them into aldehydes that form the covalent cross-links. Lysyl hydroxylase is not part of cross-linking: it only modifies lysine earlier, inside the cell.'),
   ],
   'collagen-synthesis-4': [
     fact('dc33e5', 'Collagen is not made entirely outside the cell. The chains are made and modified inside the cell as procollagen, secreted, and only then trimmed and cross-linked in the matrix.'),
-    fact('07e775', 'The propeptides at the two ends of procollagen have a different amino acid sequence from the rest of the chain: they do not have the repeating Gly-X-Y pattern. The C-terminal propeptide helps the three chains find each other and line up.'),
-    fact('1ca783', 'The procollagen peptidases (an N-peptidase, ADAMTS-2, and a C-peptidase, BMP-1) are metalloproteases, but they are not matrix metalloproteases like the collagenases.'),
-    fact('151ce5', 'Without a working N-procollagen peptidase, procollagen builds up in the skin because its propeptides are not removed. This is the cause of one form of Ehlers–Danlos syndrome.'),
-    fact('dcadd0 6e4058', 'Human collagenase (a matrix metalloprotease) cuts the triple helix at one specific site, giving a three-quarter and a one-quarter fragment that other proteases then break down. Collagenase from the bacterium Clostridium histolyticum is different: it cuts collagen at more than 200 sites.'),
+    fact('051525', 'The propeptides at the two ends of procollagen have a different amino acid sequence from the rest of the chain: they do not have the repeating Gly-X-Y pattern. The C-terminal propeptide helps the three chains find each other and line up.'),
+    fact('775854', 'The procollagen peptidases (an N-peptidase, ADAMTS-2, and a C-peptidase, BMP-1) are metalloproteases, but they are not matrix metalloproteases like the collagenases.'),
+    fact('775854', 'Without a working N-procollagen peptidase, procollagen builds up in the skin because its propeptides are not removed. This is the cause of one form of Ehlers–Danlos syndrome.'),
+    fact('1205d2', 'Human collagenase (a matrix metalloprotease) cuts the triple helix at one specific site, giving a three-quarter and a one-quarter fragment that other proteases then break down. Collagenase from the bacterium Clostridium histolyticum is different: it cuts collagen at more than 200 sites.'),
   ],
 
   // ── Haem ──────────────────────────────────────────────────
   'heme-metabolism-2': [
-    fact('7f5d21 809be8 eb0fd7', 'Four molecules of porphobilinogen are joined head to tail into a straight chain of four pyrroles (a polypyrryl methane, hydroxymethylbilane) by uroporphyrinogen I synthase. UPG III co-synthase then closes the ring in the way that makes uroporphyrinogen III, the isomer used for haem.'),
+    fact('eceb94 93532c', 'Four molecules of porphobilinogen are joined head to tail into a straight chain of four pyrroles (a polypyrryl methane, hydroxymethylbilane) by uroporphyrinogen I synthase. UPG III co-synthase then closes the ring in the way that makes uroporphyrinogen III, the isomer used for haem.'),
   ],
   'heme-metabolism-3': [
-    fact('a267bc 7751a0', 'Coproporphyrinogen III oxidase turns coproporphyrinogen III into protoporphyrinogen. It is not the classic target of lead: lead mainly blocks ALA dehydratase and ferrochelatase.'),
+    fact('3daf9c', 'Coproporphyrinogen III oxidase turns coproporphyrinogen III into protoporphyrinogen. It is not the classic target of lead: lead mainly blocks ALA dehydratase and ferrochelatase.'),
   ],
 
   // ── Immunology ────────────────────────────────────────────
@@ -38,30 +38,30 @@ export const BIOCHEMISTRY_FACTS: PastFactsByLesson = {
 
   // ── Oxygen carriers ───────────────────────────────────────
   'oxygen-carriers-2': [
-    fact('de1405 5669bf', 'Haemoglobin and myoglobin can bind oxygen only while the haem iron is ferrous (Fe²⁺). Iron in the +3 (ferric) state, as in methaemoglobin, cannot bind oxygen, so the site does not work properly.'),
-    fact('791ea1 167dc8', 'Oxygen binds to the iron atom of haem. Carbon monoxide binds the haem iron too, but carbon dioxide does not: it is carried by attaching to the N-terminal amino groups of the globin chains (carbamino groups).'),
+    fact('cee725', 'Haemoglobin and myoglobin can bind oxygen only while the haem iron is ferrous (Fe²⁺). Iron in the +3 (ferric) state, as in methaemoglobin, cannot bind oxygen, so the site does not work properly.'),
+    fact('ff197e cee725', 'Oxygen binds to the iron atom of haem. Carbon monoxide binds the haem iron too, but carbon dioxide does not: it is carried by attaching to the N-terminal amino groups of the globin chains (carbamino groups).'),
   ],
   'oxygen-carriers-4': [
-    fact('1c7477', 'In foetal haemoglobin the residue at position 143 of the γ chain is serine, where adult β chains have histidine. That histidine helps hold 2,3-BPG, so HbF binds 2,3-BPG less and has a higher oxygen affinity.'),
-    fact('81ee25 b1fe3b 682768 854ed5 098978', 'The vicious cycle of sickling: deoxygenated HbS polymerises and distorts the red cell; the stiff cells block small vessels; blocked vessels cause local hypoxaemia; and the lower oxygen makes more HbS polymerise, so more cells sickle. Haemolysis is a result of sickling, not a step in the cycle.'),
-    fact('0233bc', 'Sickling is reversible at first: when a sickled cell is oxygenated again the HbS fibres dissolve. After many cycles some cells are damaged for good and stay sickled.'),
-    fact('cc3ba2 cda49c a864da 1e5258 e22fc1', 'Anti-sickling oligopeptides are synthetic peptides whose sequence matches the carboxyl-terminal region of the βS chain. They copy the “sticky patch” (not the complementary site) and so inhibit the gelation of HbS in a stereo-specific way. They stop new fibres forming; they do not dissolve fibres already formed.'),
-    fact('9eff89 d6f5c0', 'Cyanate (an isocyanic acid derivative) enters red cells and permanently carbamoylates the α-amino groups of haemoglobin. This raises the oxygen affinity of HbS, so less of it is in the deoxy form that polymerises.'),
-    fact('59b856', 'Oxygen, intravenous fluids and pain relief are the usual supportive care in a sickle-cell crisis. New approaches to treatment aim at the disease itself, such as anti-sickling agents, drugs that raise foetal haemoglobin, and gene or marrow-based cures.'),
+    fact('ce1fc2', 'In foetal haemoglobin the residue at position 143 of the γ chain is serine, where adult β chains have histidine. That histidine helps hold 2,3-BPG, so HbF binds 2,3-BPG less and has a higher oxygen affinity.'),
+    fact('914384', 'The vicious cycle of sickling: deoxygenated HbS polymerises and distorts the red cell; the stiff cells block small vessels; blocked vessels cause local hypoxaemia; and the lower oxygen makes more HbS polymerise, so more cells sickle. Haemolysis is a result of sickling, not a step in the cycle.'),
+    fact('1b45df', 'Sickling is reversible at first: when a sickled cell is oxygenated again the HbS fibres dissolve. After many cycles some cells are damaged for good and stay sickled.'),
+    fact('f5e778', 'Anti-sickling oligopeptides are synthetic peptides whose sequence matches the carboxyl-terminal region of the βS chain. They copy the “sticky patch” (not the complementary site) and so inhibit the gelation of HbS in a stereo-specific way. They stop new fibres forming; they do not dissolve fibres already formed.'),
+    fact('1dbeb1', 'Cyanate (an isocyanic acid derivative) enters red cells and permanently carbamoylates the α-amino groups of haemoglobin. This raises the oxygen affinity of HbS, so less of it is in the deoxy form that polymerises.'),
+    fact('5ca95e', 'Oxygen, intravenous fluids and pain relief are the usual supportive care in a sickle-cell crisis. New approaches to treatment aim at the disease itself, such as anti-sickling agents, drugs that raise foetal haemoglobin, and gene or marrow-based cures.'),
   ],
 
   // ── Hormones ──────────────────────────────────────────────
   'hormones-endocrine-biochemistry-1': [
-    fact('3c0f7d', 'Specificity depends on the receptor: steroid hormones also show it, because they pass into the cell and bind receptors inside it that are specific to each steroid.'),
-    fact('0aa16f 91f55d', 'The hypothalamus makes releasing hormones, among them gonadotropin releasing hormone (GnRH) and corticotropin releasing factor (CRF or CRH).'),
-    fact('e659d4 02495a', 'The targets of luteinising hormone are the cells of the ovarian follicle (the theca cells make androgens, and the LH surge triggers ovulation) and the corpus luteum. This is true whoever the woman is: in polycystic ovary syndrome ovulation is rare and irregular, but any corpus luteum that forms still responds to LH.'),
+    fact('a88956', 'Specificity depends on the receptor: steroid hormones also show it, because they pass into the cell and bind receptors inside it that are specific to each steroid.'),
+    fact('5ad436', 'The hypothalamus makes releasing hormones, among them gonadotropin releasing hormone (GnRH) and corticotropin releasing factor (CRF or CRH).'),
+    fact('fcc145', 'The targets of luteinising hormone are the cells of the ovarian follicle (the theca cells make androgens, and the LH surge triggers ovulation) and the corpus luteum. This is true whoever the woman is: in polycystic ovary syndrome ovulation is rare and irregular, but any corpus luteum that forms still responds to LH.'),
   ],
   'hormones-endocrine-biochemistry-2': [
-    fact('b25f57', 'Prolactin is a protein hormone made in the anterior pituitary. It is not a fatty-acid derivative, and it does not come from the adrenal cortex, whose hormones are steroids.'),
+    fact('d3119d', 'Prolactin is a protein hormone made in the anterior pituitary. It is not a fatty-acid derivative, and it does not come from the adrenal cortex, whose hormones are steroids.'),
   ],
   'hormones-endocrine-biochemistry-3': [
-    fact('f93011', 'Growth hormone releasing hormone (GHRH) is controlled by negative feedback from growth hormone and IGF-1, not from ACTH.'),
-    fact('93003c', 'Growth hormone from the anterior pituitary stimulates protein synthesis directly in tissues, and also indirectly through IGF-1 made in the liver.'),
+    fact('44c0a2', 'Growth hormone releasing hormone (GHRH) is controlled by negative feedback from growth hormone and IGF-1, not from ACTH.'),
+    fact('c29a4a', 'Growth hormone from the anterior pituitary stimulates protein synthesis directly in tissues, and also indirectly through IGF-1 made in the liver.'),
   ],
 
   // ── Amino acids ───────────────────────────────────────────

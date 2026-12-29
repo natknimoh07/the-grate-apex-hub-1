@@ -145,6 +145,8 @@ for (const [subject, course] of Object.entries(COURSES)) {
       if (candidates.length === 0) continue;
       pool.push({ id: q.id, topic: q.tp, words: [...new Set(tokens(`${plainText(q.q)} ${(q.o ?? []).map(plainText).join(' ')} ${plainText(q.e ?? '')}`))] });
       let best;
+      // Put back together from True/False pieces (scripts/merge-split-statements.mjs).
+      const joined = Boolean(q.as) || / EXCEPT:$/.test(q.q);
       const factLesson = FACT_LESSON.get(q.id);
       const override = LESSON_OVERRIDES[course]?.[q.id] ?? (candidates.some((doc) => doc.lesson === factLesson) ? factLesson : undefined);
       const earlier = existingLessonByCourseAndQuestion.get(`${course}:${q.id}`);
@@ -163,10 +165,11 @@ for (const [subject, course] of Object.entries(COURSES)) {
         (gaps[course] ??= []).push({ id: q.id, topic: q.tp, why: 'no usable words' });
         continue;
       } else if (candidates.length === 1) {
-        if (scored[0].score < KEEP_COVERAGE) { (gaps[course] ??= []).push({ id: q.id, topic: q.tp, best: scored[0].doc.lesson, coverage: Math.round(scored[0].score * 100) / 100 }); continue; }
+        // A joined-up question always goes to its best lesson: its statements were practised there.
+        if (scored[0].score < KEEP_COVERAGE && !joined) { (gaps[course] ??= []).push({ id: q.id, topic: q.tp, best: scored[0].doc.lesson, coverage: Math.round(scored[0].score * 100) / 100 }); continue; }
         best = candidates[0];
       } else {
-        if (scored[0].score < MIN_COVERAGE || (scored[1] && scored[0].score < scored[1].score * MIN_MARGIN)) {
+        if (!joined && (scored[0].score < MIN_COVERAGE || (scored[1] && scored[0].score < scored[1].score * MIN_MARGIN))) {
           (gaps[course] ??= []).push({ id: q.id, topic: q.tp, best: scored[0].doc.lesson, coverage: Math.round(scored[0].score * 100) / 100 });
           continue;
         }
@@ -196,7 +199,8 @@ for (const [subject, course] of Object.entries(COURSES)) {
     const inTopic = pool.filter((entry) => entry.topic === doc.topic).length;
     const target = Math.min(MIN_PER_LESSON, Math.floor(inTopic / docs.filter((d) => d.topic === doc.topic).length));
     if (countOf(doc.lesson) >= target) continue;
-    const ranked = pool.filter((entry) => entry.topic === doc.topic).map((entry) => ({ entry, score: lessonScore(doc, entry) })).sort((a, b) => b.score - a.score);
+    // A question a past-paper statement teaches stays with that lesson.
+    const ranked = pool.filter((entry) => entry.topic === doc.topic && !FACT_LESSON.has(entry.id)).map((entry) => ({ entry, score: lessonScore(doc, entry) })).sort((a, b) => b.score - a.score);
     for (const { entry } of ranked) {
       if (countOf(doc.lesson) >= target) break;
       if (owner.get(entry.id) === doc.lesson) continue;

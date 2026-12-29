@@ -6,43 +6,50 @@
     "id": "8af24c",
     "topic": "respiratory-system-micro",
     "best": "respiratory-system-micro-3",
-    "coverage": 0.43
+    "coverage": 0.43,
+    "skipped": "Airway wall support is covered across the respiratory histology lessons, with no single statement to teach."
    },
    {
     "id": "6b42f3",
     "topic": "histology",
     "best": "histology-5",
-    "coverage": 0.39
+    "coverage": 0.39,
+    "skipped": "Compares the vagina and oesophagus lining; each organ is taught in its own topic, not side by side."
    },
    {
     "id": "1ede75",
     "topic": "histology",
     "best": "histology-1",
-    "coverage": 0.37
+    "coverage": 0.37,
+    "skipped": "The blood-testis barrier is taught in the male reproductive histology lessons; no statement is added here."
    },
    {
     "id": "ecf8be",
     "topic": "histology",
     "best": "histology-7",
-    "coverage": 0.24
+    "coverage": 0.24,
+    "skipped": "Cervical wall structure is taught in the female reproductive histology lessons; no statement is added here."
    },
    {
     "id": "ef8924",
     "topic": "histology",
     "best": "histology-7",
-    "coverage": 0.17
+    "coverage": 0.17,
+    "skipped": "Secretory endometrium features are taught in the female reproductive histology lessons; no statement is added here."
    },
    {
     "id": "8a92a0",
     "topic": "respiratory-system-gross",
     "best": "respiratory-system-gross-5",
-    "coverage": 0.68
+    "coverage": 0.68,
+    "skipped": "Lung root relations are taught in the thorax lessons; this question stays as topic practice only."
    },
    {
     "id": "2cc01a",
     "topic": "cardiovascular-system-gross",
     "best": "cardiovascular-system-gross-1",
-    "coverage": 0.26
+    "coverage": 0.26,
+    "skipped": "Referred cardiac pain is taught in the thorax lessons; this question stays as topic practice only."
    }
   ],
   "hb2-biochemistry": []

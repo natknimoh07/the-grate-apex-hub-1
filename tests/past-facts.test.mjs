@@ -30,7 +30,8 @@ test('every statement is on a real lesson, short, plain text, and names real que
       }
     }
   }
-  assert.ok(questions > 300, `only ${questions} questions are taught`);
+  // Lower than the 300 of before 2026-12-29: split True/False statements became whole questions.
+  assert.ok(questions > 250, `only ${questions} questions are taught`);
 });
 
 test('a lesson shows its statements, and each question goes to the lesson that teaches it', () => {
@@ -44,10 +45,11 @@ test('a lesson shows its statements, and each question goes to the lesson that t
 });
 
 test('a question is taught once, and a skipped question has a reason', () => {
-  const seen = new Set();
-  for (const facts of Object.values(PAST_FACTS)) for (const f of facts) for (const id of pastFactQuestionIds(f)) {
-    assert.ok(!seen.has(id), `${id} is taught by two statements`);
-    seen.add(id);
+  // A question with several options may have a statement for each, all in the one lesson that practises it.
+  const seen = new Map();
+  for (const [lessonId, facts] of Object.entries(PAST_FACTS)) for (const f of facts) for (const id of pastFactQuestionIds(f)) {
+    assert.ok(!seen.has(id) || seen.get(id) === lessonId, `${id} is taught by two lessons`);
+    seen.set(id, lessonId);
   }
   for (const [id, reason] of Object.entries(PAST_SKIPS)) {
     assert.ok(!seen.has(id), `${id} is both taught and skipped`);

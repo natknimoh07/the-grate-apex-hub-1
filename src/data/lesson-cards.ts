@@ -315,10 +315,10 @@ export function deckQuestionsFrom(questions: readonly { type?: string; prompt: s
 }
 
 /** Questions from an original course's bank file (`q`, `o`, `a`, `e`). */
-export function deckQuestionsFromBank(questions: readonly { q: string; o?: readonly string[]; a?: number; e?: string; kind?: string; img?: string }[]): DeckQuestion[] {
+export function deckQuestionsFromBank(questions: readonly { q: string; o?: readonly string[]; a?: number; e?: string; kind?: string; img?: string; as?: readonly number[] }[]): DeckQuestion[] {
   const out: DeckQuestion[] = [];
   for (const question of questions) {
-    if (question.kind === 'input' || question.img || !question.o || question.o.length < 2 || typeof question.a !== 'number' || question.a < 0) continue;
+    if (question.kind === 'input' || question.as || question.img || !question.o || question.o.length < 2 || typeof question.a !== 'number' || question.a < 0) continue;
     out.push({ prompt: question.q, options: question.o, answer: question.a, explanation: question.e });
   }
   return out;

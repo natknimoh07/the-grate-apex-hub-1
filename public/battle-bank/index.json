@@ -4,7 +4,7 @@
   {
    "id": "hb2-anatomy",
    "name": "Anatomy",
-   "total": 4054,
+   "total": 2694,
    "topics": [
     {
      "id": "organology",
@@ -12,7 +12,7 @@
      "easy": 48,
      "medium": 3,
      "hard": 0,
-     "unrated": 20
+     "unrated": 0
     },
     {
      "id": "general-anatomy",
@@ -20,7 +20,7 @@
      "easy": 69,
      "medium": 0,
      "hard": 0,
-     "unrated": 299
+     "unrated": 8
     },
     {
      "id": "cardiovascular-system-gross",
@@ -44,7 +44,7 @@
      "easy": 197,
      "medium": 50,
      "hard": 0,
-     "unrated": 18
+     "unrated": 3
     },
     {
      "id": "urinary-system-gross",
@@ -60,7 +60,7 @@
      "easy": 148,
      "medium": 30,
      "hard": 0,
-     "unrated": 49
+     "unrated": 0
     },
     {
      "id": "head-and-neck",
@@ -84,7 +84,7 @@
      "easy": 103,
      "medium": 0,
      "hard": 0,
-     "unrated": 571
+     "unrated": 111
     },
     {
      "id": "cardiovascular-system-micro",
@@ -92,7 +92,7 @@
      "easy": 94,
      "medium": 20,
      "hard": 0,
-     "unrated": 21
+     "unrated": 16
     },
     {
      "id": "respiratory-system-micro",
@@ -100,7 +100,7 @@
      "easy": 94,
      "medium": 20,
      "hard": 0,
-     "unrated": 79
+     "unrated": 12
     },
     {
      "id": "gastrointestinal-system-micro",
@@ -108,7 +108,7 @@
      "easy": 129,
      "medium": 30,
      "hard": 0,
-     "unrated": 35
+     "unrated": 10
     },
     {
      "id": "embryology",
@@ -116,7 +116,7 @@
      "easy": 390,
      "medium": 46,
      "hard": 0,
-     "unrated": 556
+     "unrated": 128
     },
     {
      "id": "other",
@@ -131,7 +131,7 @@
   {
    "id": "hb2-physiology",
    "name": "Physiology",
-   "total": 6429,
+   "total": 6379,
    "topics": [
     {
      "id": "cardiovascular-physiology",
@@ -139,7 +139,7 @@
      "easy": 1163,
      "medium": 55,
      "hard": 3,
-     "unrated": 240
+     "unrated": 190
     },
     {
      "id": "respiratory-physiology",
@@ -234,7 +234,7 @@
   {
    "id": "hb2-biochemistry",
    "name": "Biochemistry",
-   "total": 8434,
+   "total": 7881,
    "topics": [
     {
      "id": "fatty-acid-biosynthesis",
@@ -258,7 +258,7 @@
      "easy": 581,
      "medium": 75,
      "hard": 11,
-     "unrated": 56
+     "unrated": 1
     },
     {
      "id": "oxygen-carriers",
@@ -266,7 +266,7 @@
      "easy": 422,
      "medium": 43,
      "hard": 8,
-     "unrated": 119
+     "unrated": 13
     },
     {
      "id": "blood-coagulation-and-fibrinolysis",
@@ -274,7 +274,7 @@
      "easy": 341,
      "medium": 37,
      "hard": 1,
-     "unrated": 20
+     "unrated": 0
     },
     {
      "id": "hormones-endocrine-biochemistry",
@@ -282,7 +282,7 @@
      "easy": 237,
      "medium": 21,
      "hard": 1,
-     "unrated": 102
+     "unrated": 0
     },
     {
      "id": "inborn-errors-of-metabolism",
@@ -298,7 +298,7 @@
      "easy": 362,
      "medium": 176,
      "hard": 1,
-     "unrated": 193
+     "unrated": 1
     },
     {
      "id": "free-radicals-and-oxygen-toxicity",
@@ -306,7 +306,7 @@
      "easy": 739,
      "medium": 1,
      "hard": 0,
-     "unrated": 64
+     "unrated": 56
     },
     {
      "id": "amino-acid-metabolism",
@@ -338,7 +338,7 @@
      "easy": 40,
      "medium": 0,
      "hard": 0,
-     "unrated": 82
+     "unrated": 12
     },
     {
      "id": "biochemistry-practicals",
