@@ -1,6 +1,7 @@
 import { ScrollView, StyleSheet, type TextStyle, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
+import { ExplainPoint, PointAiContext } from '@/components/learning/explain-point';
 import { FigureExplorer } from '@/components/learning/figure-view';
 import { WithIllustrations, wrapPieces } from '@/components/learning/illustration';
 import { LessonReferences } from '@/components/learning/lesson-references';
@@ -13,6 +14,7 @@ import { Card } from '@/components/ui/interactive';
 import { webStyle } from '@/components/ui/web';
 import { Fonts, type ThemeColors } from '@/constants/theme';
 import { chunkFigures, type Lesson, type LessonChunk, type LessonChunkKind, type LessonNote } from '@/data/lesson-types';
+import { lessonToText } from '@/data/ai-study';
 import { illustrationsFor } from '@/data/illustrations';
 import { describeSourceRefs, describeTextbookRefs } from '@/data/source-labels';
 import { useExperience } from '@/hooks/use-experience';
@@ -74,12 +76,17 @@ export function ReadingLayer({ lesson }: { lesson: Lesson }) {
       {lesson.pastFacts && lesson.pastFacts.length > 0 ? (
         <Card style={styles.pastFacts}>
           <Text style={styles.sectionKicker}>ASKED IN PAST PAPERS</Text>
-          {lesson.pastFacts.map((point, index) => (
-            <View key={index} style={styles.bulletRow}>
-              <View style={styles.bulletDot} />
-              <Text style={styles.bulletText}>{point}</Text>
-            </View>
-          ))}
+          <PointAiContext.Provider value={{ id: lesson.id, title: lesson.title, text: lessonToText(lesson) }}>
+            {lesson.pastFacts.map((point, index) => (
+              <View key={index}>
+                <View style={styles.bulletRow}>
+                  <View style={styles.bulletDot} />
+                  <Text style={styles.bulletText}>{point}</Text>
+                </View>
+                <ExplainPoint point={point} />
+              </View>
+            ))}
+          </PointAiContext.Provider>
         </Card>
       ) : null}
 

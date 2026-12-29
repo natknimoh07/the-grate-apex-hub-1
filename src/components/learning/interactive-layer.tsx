@@ -11,6 +11,7 @@ import { LessonTable } from '@/components/learning/legacy-blocks';
 import { MarkedText } from '@/components/learning/marked-text';
 import { markLearnDone } from '@/data/learn-done';
 import { SimulationStepView } from '@/components/learning/simulations/simulation-step';
+import { ExplainPoint, PointAiContext } from '@/components/learning/explain-point';
 import { LegacyBlocks } from '@/components/learning/legacy-blocks';
 import { PathwaySteps } from '@/components/pathway-steps';
 import { QuestionCard } from '@/components/question-card';
@@ -322,7 +323,7 @@ export function InteractiveLayer({
           <Text style={styles.progressText}>{stepLabel}</Text>
         </View>
         <Animated.View key={`back:${peek}`} entering={reduceMotion ? undefined : FadeInDown.duration(220)}>
-          {pastStep.type === 'learn' ? <LearnCard step={pastStep} styles={styles} /> : null}
+          {pastStep.type === 'learn' ? <LearnCard step={pastStep} styles={styles} aiLesson={aiLesson} /> : null}
           {pastStep.type === 'ask' ? (
             <>
               <QuestionCard
@@ -400,7 +401,7 @@ export function InteractiveLayer({
       {position === 0 ? <StartSimple description={lesson.description} words={startTerms} styles={styles} /> : null}
 
       <Animated.View key={`${position}`} entering={reduceMotion ? undefined : FadeInDown.duration(220)}>
-        {step?.type === 'learn' ? <LearnCard step={step} styles={styles} /> : null}
+        {step?.type === 'learn' ? <LearnCard step={step} styles={styles} aiLesson={aiLesson} /> : null}
         {step?.type === 'learn' && aiLesson ? (
           <View style={styles.simpler}>
             <ExplainSimplyButton lesson={aiLesson} focus={step.title} />
@@ -592,9 +593,10 @@ function StartSimple({ description, words, styles }: { description: string; word
 
 const escapeText = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'learn' }>; styles: ReturnType<typeof createStyles> }) {
+function LearnCard({ step, styles, aiLesson }: { step: Extract<InteractiveStep, { type: 'learn' }>; styles: ReturnType<typeof createStyles>; aiLesson?: AiLesson }) {
   const [open, setOpen] = useState(false);
   return (
+    <PointAiContext.Provider value={aiLesson ?? null}>
     <Card style={styles.learnCard}>
       <Text style={styles.kicker}>LEARN</Text>
       <Text style={styles.learnTitle}>{step.title}</Text>
@@ -624,7 +626,12 @@ function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'l
       {step.asked?.length ? (
         <View style={styles.extra}>
           <Text style={styles.modelTitle}>ASKED IN PAST PAPERS</Text>
-          {step.asked.map((point, index) => <Text key={index} style={styles.modelPoint}>• {point}</Text>)}
+          {step.asked.map((point, index) => (
+            <View key={index}>
+              <Text style={styles.modelPoint}>• {point}</Text>
+              <ExplainPoint point={point} />
+            </View>
+          ))}
         </View>
       ) : null}
       {step.confusions?.length ? (
@@ -657,6 +664,7 @@ function LearnCard({ step, styles }: { step: Extract<InteractiveStep, { type: 'l
         </View>
       ) : null}
     </Card>
+    </PointAiContext.Provider>
   );
 }
 

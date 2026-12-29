@@ -28,6 +28,7 @@ import { pathwaysFor } from '@/data/pathways';
 import { WorkedProblems } from '@/components/learning/worked-problems';
 import { problemsFor } from '@/data/worked-problems';
 import { AidsPanel, GlossaryPanel, LessonToolTabs, StepsPanel, type ToolTab, type ToolTabInfo } from '@/components/learning/lesson-tools';
+import { ExplainPoint, PointAiContext } from '@/components/learning/explain-point';
 import { AskAiFab, AskAiPanel, LessonFlashcards } from '@/components/learning/ai-study';
 import { LessonPracticePanel, type PracticeChoice } from '@/components/learning/lesson-practice-panel';
 import { VoiceTutorPanel } from '@/components/learning/voice-tutor';
@@ -354,6 +355,7 @@ function LegacyLessonScreen() {
     : reader;
 
   return (
+    <PointAiContext.Provider value={aiLesson}>
     <View style={styles.screen}>
     <Screen ref={scroll} width="wide" onScrolled={place.onScrolled} onContentHeight={place.onContentHeight}>
       <BackLinkWithTimer fallback={course ? routes.legacyCourse(course.id) : routes.learn()} />
@@ -411,6 +413,7 @@ function LegacyLessonScreen() {
     </Screen>
     {tab === 'read' && !finished ? <AskAiFab lesson={aiLesson} focus={section ? plainText(section.title) : undefined} /> : null}
     </View>
+    </PointAiContext.Provider>
   );
 }
 
@@ -430,7 +433,7 @@ function StudyAids({ body }: { body: LegacyLessonBody }) {
           <Text style={styles.aidKind}>{group.kind.toUpperCase()}</Text>
           <Rich x={group.h} style={styles.aidHead} />
           <View style={styles.aidList}>
-            {group.lines.map((line, j) => <AidLine key={j} line={line} mnemonic={group.kind === 'Mnemonic'} />)}
+            {group.lines.map((line, j) => <AidLine key={j} line={line} mnemonic={group.kind === 'Mnemonic'} asked={group.h === 'Asked in past papers'} />)}
           </View>
         </View>
       ))}
@@ -457,7 +460,7 @@ function StudyAids({ body }: { body: LegacyLessonBody }) {
 
 // One study-aid line as a bullet (or its own number when it starts with one). A line written
 // "<b>Term</b> — explanation" (common confusions) shows the term on top, the explanation under it.
-function AidLine({ line, mnemonic }: { line: string; mnemonic: boolean }) {
+function AidLine({ line, mnemonic, asked }: { line: string; mnemonic: boolean; asked: boolean }) {
   const styles = useThemedStyles(createStyles);
   const numbered = /^\s*(\d+)[.)]\s+/.exec(line);
   const text = line.replace(/^\s*(?:[•·▪◦‣*-]|\d+[.)])\s+/, '');
@@ -478,6 +481,7 @@ function AidLine({ line, mnemonic }: { line: string; mnemonic: boolean }) {
         ) : (
           <Rich x={text} style={styles.aidLine} />
         )}
+        {asked ? <ExplainPoint point={text} /> : null}
       </View>
     </View>
   );

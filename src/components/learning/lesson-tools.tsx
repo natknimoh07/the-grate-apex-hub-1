@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { ExplainPoint } from '@/components/learning/explain-point';
 import { AiExplain } from '@/components/learning/ai-explain';
 import { Rich } from '@/components/learning/legacy-blocks';
 import { Button } from '@/components/ui/button';
@@ -88,9 +89,12 @@ export function AidsPanel({ title, intro, groups }: { title: string; intro: stri
         <Card key={index} style={styles.aid}>
           <Rich x={group.h} style={styles.aidHead} />
           {group.lines.map((line, j) => (
-            <View key={j} style={styles.aidLineRow}>
-              <View style={styles.bullet} />
-              <Rich x={line} style={styles.aidLine} />
+            <View key={j}>
+              <View style={styles.aidLineRow}>
+                <View style={styles.bullet} />
+                <Rich x={line} style={styles.aidLine} />
+              </View>
+              {group.h === 'Asked in past papers' ? <ExplainPoint point={line} /> : null}
             </View>
           ))}
         </Card>

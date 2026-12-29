@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { ExplainPoint } from '@/components/learning/explain-point';
 import { BesidePicture, SLIDE_SIDE_WIDTH, usePicturesBeside, wrapPieces, wrapRoot } from '@/components/learning/illustration';
 import { flowBlocks } from '@/data/picture-flow';
 import { webStyle } from '@/components/ui/web';
@@ -242,9 +243,12 @@ function BlockList({ blocks, wraps }: { blocks: readonly { block: Block; beside:
             return (
               <View key={i} style={[styles.list, wraps && wrapPieces]}>
                 {b.items.map((item, j) => (
-                  <View key={j} style={styles.li}>
-                    <Text style={styles.bullet}>{b.ol ? `${j + 1}.` : item.startsWith('– ') ? '' : '•'}</Text>
-                    <Rich x={item} style={serif ? [styles.p, styles.liText, serif] : [styles.p, styles.liText]} />
+                  <View key={j}>
+                    <View style={styles.li}>
+                      <Text style={styles.bullet}>{b.ol ? `${j + 1}.` : item.startsWith('– ') ? '' : '•'}</Text>
+                      <Rich x={item} style={serif ? [styles.p, styles.liText, serif] : [styles.p, styles.liText]} />
+                    </View>
+                    {b.asked ? <ExplainPoint point={item} /> : null}
                   </View>
                 ))}
               </View>

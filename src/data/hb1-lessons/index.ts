@@ -285,7 +285,7 @@ export function hb1LessonBody(lesson: Hb1Lesson): LegacyLessonBody {
   const sections = [...hb1ReadableSections(lesson)];
   // "Asked in past papers" (owner, 2026-12-22): ideas past exams ask that the lecture text does not state, as the last section.
   const facts = HB1_PAST_FACTS[lesson.id];
-  if (facts?.length) sections.push({ id: 'past-papers', title: 'Asked in past papers', kicker: 'ASKED IN PAST PAPERS', blocks: [{ k: 'p', x: 'Past exams ask these points, so know them.', lede: 1 }, { k: 'ul', items: facts.map((fact) => fact.t) }] });
+  if (facts?.length) sections.push({ id: 'past-papers', title: 'Asked in past papers', kicker: 'ASKED IN PAST PAPERS', blocks: [{ k: 'p', x: 'Past exams ask these points, so know them.', lede: 1 }, { k: 'ul', items: facts.map((fact) => fact.t), asked: 1 }] });
   const body = { sections, extras: lesson.extras };
   bodies.set(lesson.id, body);
   return body;

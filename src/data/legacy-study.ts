@@ -81,7 +81,7 @@ export type Rich = string;
 export type Block =
   | { k: 'p'; x: Rich; lede?: 1 }
   | { k: 'h'; x: Rich; l: 3 | 4 }
-  | { k: 'ul'; items: Rich[]; ol?: 1 }
+  | { k: 'ul'; items: Rich[]; ol?: 1; /** "Asked in past papers": each gets "Explain it simply". */ asked?: 1 }
   | { k: 'table'; head: Rich[]; rows: { c: Rich[] }[] }
   | { k: 'term'; name: Rich; def: Rich }
   | { k: 'box'; title: Rich; tone?: string; blocks: Block[] }
