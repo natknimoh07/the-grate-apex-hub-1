@@ -68,21 +68,23 @@ export function BattleOnThis({ topicId, lessonId, courseId }: BattlePlace) {
           ))}
         </View>
       ) : null}
-      <Button label={friends.length ? 'Someone else' : 'Choose who to battle'} variant={friends.length ? 'secondary' : 'apex'} onDark size="sm" loading={busy} onPress={() => void go(null)} />
+      <Button label={friends.length ? 'Someone else' : 'Choose who to battle'} variant={friends.length ? 'secondary' : 'primary'} size="sm" loading={busy} onPress={() => void go(null)} />
       {error ? <Text style={styles.text}>{error}</Text> : null}
     </View>
   );
 }
 
+// The learner's own theme colours (owner, 2026-12-29). The arena colours washed out on the light Legacy
+// themes: pale and accent words straight on the page's orange or sand.
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    card: { alignItems: 'center', gap: 10, padding: 20, borderRadius: 22, backgroundColor: colors.apexBackground, borderWidth: 1, borderColor: colors.apexGlow + '55', alignSelf: 'stretch' },
-    kicker: { ...Type.overline, letterSpacing: 1.2, color: colors.apexGlow },
-    title: { ...Type.title3, color: colors.apexText, textAlign: 'center' },
-    text: { fontSize: 13.5, lineHeight: 20, color: colors.apexMuted, textAlign: 'center' },
-    people: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6, marginVertical: 4 },
-    person: { alignItems: 'center', gap: 6, width: 72, borderRadius: 14, paddingVertical: 4 },
-    online: { position: 'absolute', right: 0, bottom: 0, width: 14, height: 14, borderRadius: 7, backgroundColor: '#22C55E', borderWidth: 2, borderColor: colors.apexBackground },
-    name: { fontSize: 12.5, fontWeight: '700', color: colors.apexText, maxWidth: 72 },
+    card: { alignItems: 'center', gap: 10, padding: 20, borderRadius: 22, backgroundColor: colors.surfaceElevated, borderWidth: 1, borderColor: colors.primaryBorder, alignSelf: 'stretch' },
+    kicker: { ...Type.overline, letterSpacing: 1.2, color: colors.accentText },
+    title: { ...Type.title3, color: colors.text, textAlign: 'center' },
+    text: { fontSize: 13.5, lineHeight: 20, color: colors.textSecondary, textAlign: 'center' },
+    people: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 4, marginVertical: 4 },
+    person: { alignItems: 'center', gap: 6, width: 62, borderRadius: 14, paddingVertical: 4 },
+    online: { position: 'absolute', right: 0, bottom: 0, width: 14, height: 14, borderRadius: 7, backgroundColor: '#22C55E', borderWidth: 2, borderColor: colors.surfaceElevated },
+    name: { fontSize: 12.5, fontWeight: '700', color: colors.text, maxWidth: 62 },
   });
 }
