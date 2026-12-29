@@ -1,5 +1,6 @@
 // The rules of the full-screen questions (components/social/question-reel.tsx). Pure: no app imports,
 // so tests/question-reel.test.mjs can check them.
+import { pointsOnlyAtSlide } from './question-why/pointer';
 
 /** Posts loaded each time the bottom of the feed is reached. */
 export const FEED_PAGE = 20;
@@ -89,5 +90,4 @@ export function reelScore(answers: readonly ReelAnswer[]) {
 }
 
 /** An explanation that only points at a slide ("Slide 24.") explains nothing here. */
-export const saysSomething = (explanation: string | null | undefined): explanation is string =>
-  Boolean(explanation?.trim()) && !/^slides?\s*[\d\s,&–-]+(and\s*\d+)?\.?$/i.test(explanation!.trim());
+export const saysSomething = (explanation: string | null | undefined): explanation is string => !pointsOnlyAtSlide(explanation);

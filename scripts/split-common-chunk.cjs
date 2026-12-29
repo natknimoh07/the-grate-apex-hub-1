@@ -24,6 +24,7 @@ const MIN_GROUP_BYTES = 40 * 1024;
 
 // Content folders whose files are named after a topic (teaching/<topic>.ts and so on).
 const TOPIC_FILE_DIRS = [
+  'question-why',
   'teaching',
   'textbook-notes',
   'textbook-refs',

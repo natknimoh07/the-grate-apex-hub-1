@@ -13,6 +13,7 @@
 //                   Review can reuse them, quizzes only as a top-up
 import { sourceFiles } from '@/data/content-catalog';
 import { textbookNoteFor } from '@/data/textbook-notes';
+import { explanationFor } from '@/data/question-why';
 import { teachingFor } from '@/data/teaching';
 import { textbookRefsFor } from '@/data/textbook-refs';
 import type {
@@ -427,6 +428,8 @@ export function buildTopic<K extends string>(draft: TopicDraft<K>): BuiltTopic {
 
     return {
       ...question,
+      // A real explanation where the draft's own only names a slide (data/question-why/).
+      explanation: explanationFor(draft.id, question.id, question.explanation),
       id: `${draft.id}:${question.id}`,
       concept: concept?.name ?? question.conceptId,
       subject: draft.subject,
