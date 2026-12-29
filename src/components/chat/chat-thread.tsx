@@ -27,6 +27,7 @@ import { contrastRatio } from '@/data/contrast';
 import { deleteCommunityMessage, getOrCreateFriendConversation, markConversationSeen, messageStatus, sendVoiceNote, VOICE_NOTE_MAX_SECONDS, watchConversationMessages, watchConversationMeta, type CommunityMessage, type ConversationMeta, type MessageStatus } from '@/data/community';
 import { FriendStreakNotice, useStreakNoticeHidden } from '@/components/chat/friend-streak-notice';
 import { PollCard, PollComposer } from '@/components/social/poll-card';
+import { ReelVideoCard } from '@/components/social/reel-share';
 import { StumpById, StumpComposer, StumpUnavailable } from '@/components/social/stump-card';
 import type { PollDef } from '@/data/polls';
 import type { ChoiceQuestion } from '@/data/questions';
@@ -400,6 +401,11 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
                           nameOf={(uid) => (uid === me ? 'You' : (() => { const person = social.people.find((item) => item.userId === uid); return person ? personName(person) : null; })())}
                           compact
                         />
+                        <Text style={styles.stumpTime}>{mine ? 'You · ' : isGroup ? `${senderName(message)} · ` : ''}{new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</Text>
+                      </View>
+                    ) : message.share?.kind === 'reel' ? (
+                      <View style={styles.stumpWrap}>
+                        <ReelVideoCard id={message.share.id} title={message.share.text} note={message.body} />
                         <Text style={styles.stumpTime}>{mine ? 'You · ' : isGroup ? `${senderName(message)} · ` : ''}{new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</Text>
                       </View>
                     ) : share ? (

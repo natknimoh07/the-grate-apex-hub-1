@@ -70,3 +70,7 @@ export function ensureContrast(color: string, backgrounds: readonly string[], mi
   }
   return target;
 }
+
+/** The dark card colour for something floating over a page. Legacy's cards are see-through, so its solid sheet colour stands in. */
+export const solidApexSurface = (colors: { apexSurface: string; surfaceElevated: string }): string =>
+  /^#[0-9a-f]{6}$/i.test(colors.apexSurface) ? colors.apexSurface : colors.surfaceElevated;

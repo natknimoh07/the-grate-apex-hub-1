@@ -13,6 +13,7 @@ import { saveTutorChat } from '@/data/tutor-chats';
 import { AiError, type ChatTurn, type ExplainItem, explainWithAi } from '@/lib/ai-study-api';
 import { AiChallenge } from '@/components/learning/ai-challenge';
 import { MarkdownMessage } from '@/components/chat/markdown-message';
+import { explainBlocks, isPicked } from '@/lib/explain-blocks';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // "Explain with AI" — a small button under a quiz answer, a reviewed answer or a
@@ -23,6 +24,10 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 const firstQuestion = (item: ExplainItem) =>
   item.kind === 'card'
     ? 'Explain this flashcard to me.'
+    : item.everyOption
+      ? item.picked
+        ? 'Why is my answer wrong, why is the correct answer right, and why is each of the other options wrong?'
+        : 'Explain why this answer is correct, and why each of the other options is wrong.'
     : item.picked
       ? 'Why is my answer wrong, and why is the correct answer right?'
       : 'Explain why this answer is correct.';
@@ -31,11 +36,14 @@ export function AiExplain({
   item,
   getLesson,
   label,
+  onOpenChange,
 }: {
   item: ExplainItem;
   /** Finds the lecture text to explain from (null: the AI says it is going beyond the slides). */
   getLesson?: () => Promise<AiLessonText | null>;
   label?: string;
+  /** Told when the explanation opens or is hidden. */
+  onOpenChange?: (open: boolean) => void;
 }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
@@ -88,6 +96,7 @@ export function AiExplain({
 
   function start() {
     setOpen(true);
+    onOpenChange?.(true);
     if (!turns.length) void ask(firstQuestion(item), []);
   }
 
@@ -120,12 +129,12 @@ export function AiExplain({
       <View style={styles.head}>
         <Icon name="sparkle" size={15} color={colors.primaryText} />
         <Text style={styles.title}>AI explanation</Text>
-        <Button label="Hide" variant="ghost" size="sm" onPress={() => setOpen(false)} />
+        <Button label="Hide" variant="ghost" size="sm" onPress={() => { setOpen(false); onOpenChange?.(false); }} />
       </View>
       {shown.map((turn, i) => (
         <View key={i} style={turn.role === 'user' ? styles.userTurn : styles.modelTurn}>
           {turn.role === 'user' ? <Text style={styles.who}>You asked</Text> : null}
-          {turn.role === 'user' ? <Text selectable style={styles.userText}>{turn.text}</Text> : <MarkdownMessage text={turn.text} />}
+          {turn.role === 'user' ? <Text selectable style={styles.userText}>{turn.text}</Text> : <ExplainAnswer text={turn.text} item={i === 0 ? item : null} />}
           {turn.role === 'model' && i === shown.length - 1 && !busy ? <AiChallenge lesson={challengeLesson} answer={turn.text} question={i > 0 ? shown[i - 1]?.text : undefined} /> : null}
         </View>
       ))}
@@ -152,6 +161,31 @@ export function AiExplain({
   );
 }
 
+/** The AI's answer: each option in its own box when it came that way, plain text otherwise. */
+export function ExplainAnswer({ text, item }: { text: string; item: ExplainItem | null }) {
+  const styles = useThemedStyles(createStyles);
+  const blocks = item?.everyOption ? explainBlocks(text, item.options) : null;
+  if (!blocks) return <MarkdownMessage text={text} />;
+  const firstWrong = blocks.findIndex((block) => block.kind === 'wrong');
+  return (
+    <View style={styles.blocks}>
+      {blocks.map((block, index) => {
+        const mine = block.kind === 'wrong' && isPicked(block.option, item?.picked);
+        return (
+          <View key={index} style={styles.blockWrap}>
+            {index === firstWrong ? <Text style={styles.blocksTitle}>Why the others are wrong</Text> : null}
+            <View style={[styles.block, block.kind === 'right' && styles.blockRight, mine && styles.blockMine, block.kind === 'tip' && styles.blockTip]}>
+              {block.option ? <Text selectable style={styles.blockOption}>{block.kind === 'right' ? '✓' : '✕'} {block.option}</Text> : null}
+              {mine ? <Text style={styles.blockPicked}>Your answer</Text> : null}
+              <Text selectable style={styles.blockText}>{block.kind === 'tip' ? <Text style={styles.blockOption}>Memory tip: </Text> : null}{block.text}</Text>
+            </View>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     openButton: { alignSelf: 'flex-start', marginTop: 6 },
@@ -167,5 +201,15 @@ function createStyles(colors: ThemeColors) {
     composer: { gap: 8 },
     input: { minHeight: 52, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: Radius.md, backgroundColor: colors.surfaceSunken, padding: 10, color: colors.text, fontSize: 14, textAlignVertical: 'top' },
     note: { fontSize: 12, color: colors.textTertiary },
+    blocks: { gap: 8 },
+    blockWrap: { gap: 8 },
+    blocksTitle: { ...Type.headline, color: colors.text, marginTop: 4 },
+    block: { gap: 2, borderRadius: Radius.md, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: colors.surface },
+    blockRight: { backgroundColor: colors.successSubtle },
+    blockMine: { backgroundColor: colors.errorSubtle },
+    blockTip: { backgroundColor: colors.accentSubtle },
+    blockOption: { fontSize: 14.5, lineHeight: 21, fontWeight: '700', color: colors.text },
+    blockPicked: { fontSize: 12, fontWeight: '700', color: colors.error },
+    blockText: { fontSize: 14.5, lineHeight: 21, color: colors.text },
   });
 }

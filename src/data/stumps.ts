@@ -221,6 +221,30 @@ function stumpShareText(question: ChoiceQuestion) {
   return [`Stamp a friend: ${question.prompt}`, options.join('\n')].join('\n').slice(0, 280);
 }
 
+/** Sends a shared item to each friend's chat and each group, counting in `result` what went out. */
+export async function sendToChats(share: MessageShare, note: string, targets: Pick<StumpTargets, 'friendIds' | 'groupIds'>, result: Pick<StumpSendResult, 'friends' | 'groups' | 'failed'>): Promise<void> {
+  for (const friendId of targets.friendIds) {
+    try {
+      const chatId = await getOrCreateFriendConversation(friendId);
+      await sendChatMessage(chatId, note, { share });
+      void announceMessage(chatId, friendId);
+      forgetFriendStreak(chatId);
+      result.friends += 1;
+    } catch {
+      result.failed += 1;
+    }
+  }
+  for (const groupId of targets.groupIds) {
+    try {
+      await sendGroupMessage(groupId, note, { share });
+      void announceGroupMessage(groupId);
+      result.groups += 1;
+    } catch {
+      result.failed += 1;
+    }
+  }
+}
+
 /** Sends one question wherever the learner chose. Partly failing sends still report what went out. */
 export async function sendStump(question: ChoiceQuestion, note: string, targets: StumpTargets): Promise<StumpSendResult> {
   const cleanNote = note.trim().slice(0, STUMP_NOTE_MAX);
@@ -232,26 +256,7 @@ export async function sendStump(question: ChoiceQuestion, note: string, targets:
   if (targets.feed) {
     try { await createStumpPost(question, cleanNote); result.feed = true; } catch { result.failed += 1; }
   }
-  for (const friendId of targets.friendIds) {
-    try {
-      const chatId = await getOrCreateFriendConversation(friendId);
-      await sendChatMessage(chatId, cleanNote, { share });
-      void announceMessage(chatId, friendId);
-      forgetFriendStreak(chatId);
-      result.friends += 1;
-    } catch {
-      result.failed += 1;
-    }
-  }
-  for (const groupId of targets.groupIds) {
-    try {
-      await sendGroupMessage(groupId, cleanNote, { share });
-      void announceGroupMessage(groupId);
-      result.groups += 1;
-    } catch {
-      result.failed += 1;
-    }
-  }
+  await sendToChats(share, cleanNote, targets, result);
   if (!result.feed && !result.friends && !result.groups) throw new Error('The question could not be sent. Check your connection and try again.');
   track('stamp_sent', { feed: result.feed, friends: result.friends, groups: result.groups });
   void recordFeatureUse('stumps');

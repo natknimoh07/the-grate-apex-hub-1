@@ -115,9 +115,9 @@ function AppGuard({ children }: { children: ReactNode }) {
     const onOnboarding = (segments[0] as string) === 'onboarding';
 
     // Privacy policy and terms are public (Google and visitors must be able
-    // to read them without an account).
+    // to read them without an account). So is a shared team video (/watch).
     const first = segments[0] as string;
-    if (first === 'privacy' || first === 'terms') return;
+    if (first === 'privacy' || first === 'terms' || first === 'watch') return;
 
     if (!session) {
       // Unauthenticated: push to /login unless already there.

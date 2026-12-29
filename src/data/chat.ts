@@ -47,6 +47,7 @@ const me = () => {
 /** A short preview of a message for replies, the chat list and notifications. */
 export function previewOf(message: { body: string; media?: Media[] | null; doc?: ChatDoc | null; audio?: unknown; share?: MessageShare | null }) {
   if (message.share?.kind === 'stump') return 'Stamp a friend question';
+  if (message.share?.kind === 'reel') return `Sent a video: ${message.share.text}`.slice(0, 120);
   if (message.share?.kind === 'poll') return `Poll: ${message.share.text}`.slice(0, 120);
   if (message.share?.kind === 'story') return `Replied to a story: ${plainChatText(message.body.trim())}`.slice(0, 120);
   if (message.share?.kind === 'stumpAnswer') return 'Answered a Stamp a friend question';

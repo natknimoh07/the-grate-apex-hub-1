@@ -9,11 +9,11 @@
 // tick is shown wherever that uid appears.
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useState } from 'react';
-import { collection, doc, getDoc, getDocs, query, where } from 'firebase/firestore';
+import { collection, doc, documentId, getDoc, getDocs, query, where } from 'firebase/firestore';
 
 import { auth, db } from '@/lib/firebase';
 
-export const VERIFIED_USERNAMES: readonly string[] = ['prince', 'theapexhub', 'originate', 'robotnik', 'stbretro', 'grate_apex', 'myuncletouchesme', 'grate_apex02', 'stickyfingers', 'retro', 'retr0', 'patricia_a', 'atu', 'grateapex_official', 'nate', 'echocircuitnkn07', 'ev', 'drev', 'heisgoddey', 'dennis', 'yeezy'];
+export const VERIFIED_USERNAMES: readonly string[] = ['prince', 'theapexhub', 'originate', 'robotnik', 'stbretro', 'grate_apex', 'myuncletouchesme', 'grate_apex02', 'stickyfingers', 'retro', 'retr0', 'patricia_a', 'atu', 'grateapex_official', 'nate', 'echocircuitnkn07', 'ev', 'drev', 'heisgoddey', 'dennis', 'yeezy', 'codeine'];
 export const BLUE_VERIFIED_USERNAMES: readonly string[] = ['bevelyn', 'amtul', 'akua', 'cupid', 'amtul_1'];
 // Legends (owner, 2026-11-05): the top 5 lifetime XP learners since the original app (July 2026).
 // They get a blue star instead of a tick, everywhere a tick is shown; it outranks gold and blue.
@@ -100,6 +100,22 @@ function verifiedListUids() {
         ['users', 'scores'].flatMap((name) => batches.map((batch) => getDocs(query(collection(db, name), where('username', 'in', batch))).catch(() => null)))
       );
       const uids = new Map<string, VerifiedTier>();
+      // The tick follows the account, not the name (owner, 2026-12-28): a username's registry entry
+      // (usernames/{name}, never deleted) keeps pointing at its account after a rename, so the listed
+      // names are also looked up there, and the renamed account keeps its tick.
+      const listed = [...VERIFIED_USERNAMES, ...BLUE_VERIFIED_USERNAMES, ...LEGEND_USERNAMES];
+      const registry = await Promise.all(
+        Array.from({ length: Math.ceil(listed.length / 30) }, (_, index) => listed.slice(index * 30, index * 30 + 30)).map((batch) =>
+          getDocs(query(collection(db, 'usernames'), where(documentId(), 'in', batch))).catch(() => null)
+        )
+      );
+      for (const snap of registry) {
+        for (const item of snap?.docs ?? []) {
+          const uid = item.data().uid;
+          const tier = verifiedTierOf(item.id);
+          if (typeof uid === 'string' && tier) uids.set(uid, higherTier(uids.get(uid), tier) ?? tier);
+        }
+      }
       for (const snap of snaps) {
         for (const item of snap?.docs ?? []) {
           const tier = verifiedTierOf(item.data().username as string);
@@ -107,7 +123,7 @@ function verifiedListUids() {
         }
       }
       // Kept only when the database answered every batch.
-      if (snaps.every((snap) => snap && !snap.metadata.fromCache)) {
+      if ([...snaps, ...registry].every((snap) => snap && !snap.metadata.fromCache)) {
         ticks.list = { at: Date.now(), names: listNames(), uids: [...uids] };
         saveTicks(ticks);
       }

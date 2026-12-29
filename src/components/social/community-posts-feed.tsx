@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Platform, Share, StyleSheet, TextInput, View } from 'react-native';
+import { Alert, Platform, Share, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { Avatar } from '@/components/ui/avatar';
@@ -14,6 +14,9 @@ import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { VideoPlayer } from '@/components/ui/video-player';
+import { type LoadOlder, QuestionReel } from '@/components/social/question-reel';
+import { withNewestPage, withOlderPage } from '@/data/question-reel-rules';
+import type { StumpAnswer } from '@/data/stumps';
 import { routes } from '@/lib/routes';
 import { ReportSheet, type ReportTarget } from '@/components/social/report-sheet';
 import { useIsAdmin } from '@/components/experience/experience-sync';
@@ -25,7 +28,7 @@ import { StumpCard, useStumpQuestion } from '@/components/social/stump-card';
 import { PollComposer, PostPoll } from '@/components/social/poll-card';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Sheet } from '@/components/ui/sheet';
-import { addPostComment, deletePostComment, createCommunityPost, createPollPost, createVoicePost, deleteCommunityPost, displayBody, listCommunityFeed, listPostsBy, listPostComments, recordPostView, setPostLike, type CommunityMedia, type CommunityPost } from '@/data/community';
+import { addPostComment, deletePostComment, createCommunityPost, createPollPost, createVoicePost, deleteCommunityPost, displayBody, type FeedCursor, feedPage, listPostsBy, listPostComments, recordPostView, setPostLike, type CommunityMedia, type CommunityPost } from '@/data/community';
 import { personName, type SocialPerson, useSocial } from '@/data/social';
 import { useDisplayName } from '@/data/user';
 import { useAuth } from '@/hooks/use-auth';
@@ -91,10 +94,32 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   };
   const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Older posts are loaded a page at a time, when the bottom of the feed is reached.
+  const shownPosts = useRef<CommunityPost[]>([]);
+  useEffect(() => { shownPosts.current = posts; }, [posts]);
+  const cursor = useRef<FeedCursor>(null);
+  const loadingOlder = useRef<ReturnType<LoadOlder> | null>(null);
+  const [more, setMore] = useState(false);
+  const [olderBusy, setOlderBusy] = useState(false);
+  const [olderFailed, setOlderFailed] = useState(false);
+  // Changes with each page, so the bottom of the feed looks again whether it is in view.
+  const [pagesLoaded, setPagesLoaded] = useState(0);
+  const [reelPost, setReelPost] = useState<string | null>(null);
+  const [answeredInReel, setAnsweredInReel] = useState<Record<string, StumpAnswer>>({});
+  const phone = useWindowDimensions().width < 700;
+
   const refresh = useCallback(async () => {
     setError(null);
     try {
-      const nextPosts = authorId ? await listPostsBy(authorId) : await listCommunityFeed();
+      let nextPosts: CommunityPost[];
+      if (authorId) nextPosts = await listPostsBy(authorId);
+      else {
+        await loadingOlder.current?.catch(() => undefined);
+        const newest = await feedPage(null);
+        const merged = withNewestPage(shownPosts.current, newest.posts);
+        nextPosts = merged.posts;
+        if (!merged.kept) { cursor.current = newest.next; setMore(Boolean(newest.next)); }
+      }
       setPosts(nextPosts);
       setSelectedPost((current) => current ? nextPosts.find((post) => post.id === current.id) ?? current : current);
     }
@@ -103,6 +128,45 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   }, [authorId]);
 
   useEffect(() => { queueMicrotask(() => { void refresh(); }); }, [refresh]);
+
+  const isPostVisible = useCallback(
+    (post: CommunityPost) => {
+      if (post.visibility !== 'friends') return true;
+      const myId = user?.id ?? social.userId;
+      if (post.author_id && myId && post.author_id === myId) return true;
+      return social.people.some((person) => person.userId === post.author_id && person.relationship === 'friends');
+    },
+    [user?.id, social.userId, social.people]
+  );
+
+  const visible = (post: CommunityPost) => !hiddenIds.includes(post.id) && isPostVisible(post);
+  const visibleNow = useRef(visible);
+  useEffect(() => { visibleNow.current = visible; });
+  /** The next older page: added to the feed, and given to the full-screen questions. */
+  const loadOlder = useCallback<LoadOlder>(() => {
+    loadingOlder.current ??= (async () => {
+      const after = cursor.current;
+      if (!after) return { posts: [], more: false };
+      setOlderBusy(true);
+      setOlderFailed(false);
+      try {
+        const page = await feedPage(after);
+        cursor.current = page.next;
+        setPosts((all) => withOlderPage(all, page.posts));
+        setMore(Boolean(page.next));
+        setPagesLoaded((count) => count + 1);
+        return { posts: page.posts.filter((post) => visibleNow.current(post)), more: Boolean(page.next) };
+      } catch (caught) {
+        setOlderFailed(true);
+        throw caught;
+      } finally {
+        setOlderBusy(false);
+        loadingOlder.current = null;
+      }
+    })();
+    return loadingOlder.current;
+  }, []);
+  const noteReelAnswer = useCallback((postId: string, answer: StumpAnswer) => setAnsweredInReel((all) => ({ ...all, [postId]: answer })), []);
 
   useEffect(() => {
     return () => {
@@ -125,16 +189,6 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
     setMedia((list) => [...list, ...picked].slice(0, 3));
     setError(null);
   }
-
-  const isPostVisible = useCallback(
-    (post: CommunityPost) => {
-      if (post.visibility !== 'friends') return true;
-      const myId = user?.id ?? social.userId;
-      if (post.author_id && myId && post.author_id === myId) return true;
-      return social.people.some((person) => person.userId === post.author_id && person.relationship === 'friends');
-    },
-    [user?.id, social.userId, social.people]
-  );
 
   async function publish(resharedPostId?: string) {
     if ((!draft.trim() && !media.length && !voice && !resharedPostId) || busy) return;
@@ -376,16 +430,32 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
       {error ? <Card style={styles.errorCard}><Text style={styles.errorTitle}>Community feed issue</Text><Text style={styles.muted}>{error}</Text><Button label="Try again" size="sm" variant="secondary" onPress={() => void refresh()} /></Card> : null}
       {loading ? <Text style={styles.muted}>Loading posts…</Text> : null}
       {!loading && !posts.length && !error ? <Card style={styles.empty}><Icon name="social" size={22} color={colors.primaryText} /><Text style={styles.emptyTitle}>Your feed is ready for your circle</Text><Text style={styles.muted}>Posts from people across GrAte Apex Hub will appear here.</Text></Card> : null}
-      {posts.filter((post) => !hiddenIds.includes(post.id) && isPostVisible(post)).map((post, index) => {
+      {posts.filter(visible).map((post, index) => {
         // The main Feed only (not one person's posts): people to follow after the first two posts, then every three or four.
         const slot = authorId ? null : suggestionSlot(index);
         return (
         <Fragment key={post.id}>
-        <PostCard post={post} socialPeople={social.people} ownId={user?.id ?? social.userId} ownName={displayName || 'You'} onOpen={() => void openPost(post)} onLike={() => void like(post)} onComment={() => void openPost(post)} onReshare={() => void repost(post)} onShare={() => void sharePost(post)} onReport={() => report('post', post.id, `post by ${post.author_name ? `@${post.author_name}` : 'a learner'}`)} onDelete={() => confirmDeletePost(post)} onSeen={() => markSeen(post)} />
+        <PostCard post={post} socialPeople={social.people} ownId={user?.id ?? social.userId} ownName={displayName || 'You'} onOpen={() => void openPost(post)} onLike={() => void like(post)} onComment={() => void openPost(post)} onReshare={() => void repost(post)} onShare={() => void sharePost(post)} onReport={() => report('post', post.id, `post by ${post.author_name ? `@${post.author_name}` : 'a learner'}`)} onDelete={() => confirmDeletePost(post)} onSeen={() => markSeen(post)} answered={answeredInReel[post.id]} onAnswerFull={!authorId && phone && post.author_id !== (user?.id ?? social.userId) ? () => { markSeen(post); setReelPost(post.id); } : undefined} />
         {slot === null ? null : <FeedSuggestionsRow slot={slot} suggestions={suggestions} />}
         </Fragment>
         );
       })}
+      {!authorId && more ? <OlderPosts key={pagesLoaded} auto={!olderFailed && !reelPost} busy={olderBusy} failed={olderFailed} onLoad={() => void loadOlder().catch(() => undefined)} /> : null}
+      {reelPost ? (
+        <QuestionReel
+          tappedId={reelPost}
+          posts={posts.filter(visible)}
+          ownId={user?.id ?? social.userId}
+          people={social.people}
+          suggestions={suggestions}
+          loadOlder={loadOlder}
+          onLike={like}
+          onComments={(post) => void openPost(post)}
+          onAnswered={noteReelAnswer}
+          onClose={() => setReelPost(null)}
+          waiting={Boolean(selectedPost)}
+        />
+      ) : null}
       <ReportSheet target={reportTarget} reporter={displayName || 'a learner'} onClose={() => setReportTarget(null)} onHide={hidePost} onDone={(message) => { setReportTarget(null); setNotice(message); }} />
       <Sheet visible={composeOpen} onClose={() => { setComposeOpen(false); setVisibility('everyone'); }} title="Create a post" subtitle="Share something with the GrAte Apex Hub community.">
         <View style={styles.composeSheet}>
@@ -504,9 +574,32 @@ function useSeenOnScreen(onSeen?: () => void) {
 
 const viewsLabel = (views: number) => `${views.toLocaleString()} ${views === 1 ? 'view' : 'views'}`;
 
-function PostCard({ post, socialPeople, ownId, ownName, onOpen, onLike, onComment, onReshare, onShare, onReport, onDelete, onSeen, verticalActions = false }: {
+/** The bottom of the feed: brings the next page as it comes near (web), with a button for when it does not. */
+function OlderPosts({ auto, busy, failed, onLoad }: { auto: boolean; busy: boolean; failed: boolean; onLoad: () => void }) {
+  const styles = useThemedStyles(createStyles);
+  const ref = useRef<View>(null);
+  const load = useRef(onLoad);
+  useEffect(() => { load.current = onLoad; }, [onLoad]);
+  useEffect(() => {
+    const node = ref.current as unknown as Element | null;
+    if (!auto || Platform.OS !== 'web' || !node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) { observer.disconnect(); load.current(); }
+    }, { rootMargin: '400px 0px' });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [auto]);
+  return (
+    <View ref={ref} collapsable={false} style={styles.older}>
+      {failed ? <Text style={styles.muted}>Older posts did not load. Check your connection.</Text> : null}
+      <Button label={busy ? 'Loading older posts…' : failed ? 'Try again' : 'Show older posts'} size="sm" variant="secondary" disabled={busy} onPress={onLoad} />
+    </View>
+  );
+}
+
+function PostCard({ post, socialPeople, ownId, ownName, onOpen, onLike, onComment, onReshare, onShare, onReport, onDelete, onSeen, answered, onAnswerFull, verticalActions = false }: {
   post: CommunityPost; socialPeople: readonly SocialPerson[]; ownId: string | null; ownName: string;
-  onOpen: () => void; onSeen?: () => void; verticalActions?: boolean;
+  onOpen: () => void; onSeen?: () => void; verticalActions?: boolean; answered?: StumpAnswer; onAnswerFull?: () => void;
   onLike: () => void; onComment: () => void; onReshare: () => void; onShare: () => void; onReport: () => void; onDelete: () => void;
 }) {
   const styles = useThemedStyles(createStyles);
@@ -526,7 +619,7 @@ function PostCard({ post, socialPeople, ownId, ownName, onOpen, onLike, onCommen
       <View style={verticalActions ? styles.postDetailLayout : undefined}>
       <View style={verticalActions ? styles.postDetailContent : styles.postContent}>
       <View style={styles.postHead}><View style={styles.postAuthor}><PersonAvatar uid={post.author_id} uri={friend?.avatarUrl ?? null} name={name} size={42} ring="subtle" /><Interactive onPress={() => router.push(post.author_id && post.author_id !== ownId ? routes.profile(post.author_id) : ('/profile' as never))} accessibilityRole="link" accessibilityLabel={`View ${name}'s profile`} style={styles.flex}><View style={styles.nameRow}><Text style={styles.author}>{name}</Text><VerifiedBadge username={post.author_name} uid={post.author_id} /></View><Text style={styles.muted}>{new Date(post.created_at).toLocaleString()}</Text></Interactive></View>{post.visibility === 'friends' ? <Pill label="Friends only" /> : null}{post.reshared_post_id ? <Pill label="Reposted" /> : null}{post.author_id === ownId ? <Button label="Delete" size="sm" variant="ghost" icon={<Icon name="trash" size={16} color={colors.error} />} onPress={onDelete} accessibilityLabel="Delete post" /> : null}</View>
-      {post.poll ? <PostPoll postId={post.id} poll={post.poll} nameOf={(uid) => (uid === ownId ? 'You' : (() => { const person = socialPeople.find((item) => item.userId === uid); return person ? personName(person) : null; })())} /> : post.stump && stumped ? <StumpCard postId={post.id} question={stumped} stump={post.stump} authorId={post.author_id} ownId={ownId} /> : displayBody(post) ? <Interactive onPress={onOpen} accessibilityRole="button" accessibilityLabel="Open post" style={styles.postBodyOpen}><Text style={styles.body}>{displayBody(post)}</Text></Interactive> : null}
+      {post.poll ? <PostPoll postId={post.id} poll={post.poll} nameOf={(uid) => (uid === ownId ? 'You' : (() => { const person = socialPeople.find((item) => item.userId === uid); return person ? personName(person) : null; })())} /> : post.stump && stumped ? <StumpCard postId={post.id} question={stumped} stump={post.stump} authorId={post.author_id} ownId={ownId} answered={answered} onOpen={onAnswerFull} /> : displayBody(post) ? <Interactive onPress={onOpen} accessibilityRole="button" accessibilityLabel="Open post" style={styles.postBodyOpen}><Text style={styles.body}>{displayBody(post)}</Text></Interactive> : null}
       {post.reshared_post_id ? (
         <View style={styles.reshareBox}>
           <Text style={styles.muted}>Original post by {resharedName}</Text>
@@ -565,6 +658,7 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     nameRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     feed: { gap: 12, marginBottom: 16 },
+    older: { alignItems: 'center', gap: 6, paddingVertical: 8 },
     notice: { ...Type.caption, color: colors.successText },
     composerCard: { gap: 12 },
     composerHeader: { flexDirection: 'row', alignItems: 'center', gap: 10 },

@@ -392,7 +392,7 @@ service cloud.firestore {
         // adds an entry by hand in the Firebase console when one is needed.
         && !(name in ['prince', 'theapexhub', 'originate', 'robotnik', 'stbretro', 'grate_apex', 'myuncletouchesme',
              'grate_apex02', 'stickyfingers', 'retro', 'retr0', 'patricia_a', 'atu', 'grateapex_official', 'nate',
-             'echocircuitnkn07', 'ev', 'drev', 'heisgoddey', 'dennis', 'yeezy', 'bevelyn', 'amtul', 'akua', 'cupid']);
+             'echocircuitnkn07', 'ev', 'drev', 'heisgoddey', 'dennis', 'yeezy', 'bevelyn', 'amtul', 'akua', 'cupid', 'amtul_1', 'codeine']);
       allow update: if resource.data.uid == request.auth.uid && request.resource.data.uid == request.auth.uid
         && request.resource.data.keys().hasOnly(['uid', 'login'])
         && loginIsMine();
