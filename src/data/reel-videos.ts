@@ -8,9 +8,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 export type ReelVideo = { id: string; title: string; file: string };
 
 export const REEL_VIDEOS: readonly ReelVideo[] = [
-  { id: 'lively-themes', title: 'Make your theme come alive', file: 'lively-themes-v1' },
+  { id: 'lively-themes', title: 'Make your theme come alive', file: 'lively-themes-v2' },
   { id: 'micrograph-drills', title: 'Micrograph drills for Microanatomy', file: 'micrograph-drills-v1' },
   { id: 'watch-videos', title: 'How to watch video lessons', file: 'watch-videos-v1' },
+  { id: 'gross-anatomy-film', title: 'Anatomy drills: gross anatomy in 3D', file: 'gross-anatomy-film-v1' },
+  { id: 'xp-battles-film', title: 'XP battles: challenge a classmate', file: 'xp-battles-film-v1' },
+  { id: 'study-games-film', title: 'Med Term Scramble and Pathway Lab', file: 'study-games-film-v1' },
+  { id: 'ways-to-study-film', title: 'Four ways to study a lesson', file: 'ways-to-study-film-v1' },
+  { id: 'study-page-film', title: 'The Study page: 33 days to the exam', file: 'study-page-film-v1' },
+  // Take this one out when HB3 opens.
+  { id: 'hb3-coming-soon', title: 'HB3 is coming soon', file: 'hb3-coming-soon-v1' },
 ];
 
 export const reelVideoUrl = (video: ReelVideo) => `/videos/reel/${video.file}.mp4`;
