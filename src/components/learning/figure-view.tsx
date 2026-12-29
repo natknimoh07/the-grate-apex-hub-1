@@ -406,7 +406,7 @@ function FigureCredit({ figure }: { figure: LessonFigure }) {
   const open = (url: string) => void Linking.openURL(url).catch(() => undefined);
   return (
     <View style={styles.creditRow}>
-      <Interactive onPress={() => open(credit.sourceUrl)} accessibilityRole="link">
+      <Interactive onPress={() => open(credit.sourceUrl)} accessibilityRole="link" style={styles.creditLink}>
         <Text style={styles.credit}>{`Photo: ${credit.author}, Wikimedia Commons`}</Text>
       </Interactive>
       <Interactive onPress={() => open(credit.licenseUrl)} accessibilityRole="link">
@@ -656,7 +656,7 @@ function createStyles(colors: ThemeColors) {
     pin_done: { backgroundColor: colors.success, borderColor: colors.surface },
     pin_wrong: { backgroundColor: colors.error, borderColor: colors.surface },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-    chip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    chip: { maxWidth: '100%', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     chipOn: { backgroundColor: colors.primary, borderColor: colors.primary },
     chipHover: { borderColor: colors.primaryBorder },
     chipText: { fontSize: 13, fontWeight: '600', color: colors.text },
@@ -672,6 +672,7 @@ function createStyles(colors: ThemeColors) {
     muted: { ...Type.caption, color: colors.textTertiary },
     caption: { ...Type.caption, color: colors.textTertiary },
     creditRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+    creditLink: { maxWidth: '100%' },
     credit: { fontSize: 11, color: colors.textTertiary, textDecorationLine: 'underline' },
     questionFigure: { marginVertical: 4 },
     questionImage: { height: QUESTION_MAX_HEIGHT, marginVertical: 4 },

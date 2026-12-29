@@ -75,7 +75,7 @@ export function IllustrationFigure({ item, side = false }: { item: Illustration;
       {/* Drawings made for the app (e.g. the chemistry structures) have no outside source to open. */}
       {item.sourceUrl ? (
         <View style={styles.creditRow}>
-          <Interactive onPress={() => void Linking.openURL(item.sourceUrl).catch(() => undefined)} accessibilityRole="link">
+          <Interactive onPress={() => void Linking.openURL(item.sourceUrl).catch(() => undefined)} accessibilityRole="link" style={styles.creditLink}>
             <Text style={styles.credit}>{`${item.realSpecimen ? 'Photo' : 'Image'}: ${item.credit}`}</Text>
           </Interactive>
           {/* CC BY-SA asks for a link to the licence itself. */}
@@ -149,6 +149,7 @@ function createStyles(colors: ThemeColors) {
     noteText: { fontSize: 13, lineHeight: 20, color: colors.text },
     bigNote: { ...Type.callout, color: colors.text, marginTop: 8 },
     credit: { fontSize: 11, color: colors.textTertiary, textDecorationLine: 'underline' },
+    creditLink: { maxWidth: '100%' },
     creditRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
     cover: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', padding: 16, gap: 4, backgroundColor: 'rgba(0,0,0,0.35)' },
     coverTitle: { fontSize: 15, fontWeight: '700', color: '#fff', textAlign: 'center' },

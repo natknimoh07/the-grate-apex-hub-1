@@ -279,7 +279,7 @@ function createStyles(colors: ThemeColors) {
     status: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
     statusTitle: { fontSize: 15, fontWeight: '900', color: colors.text },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-    chip: { borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10, backgroundColor: colors.surfaceMuted, borderWidth: 1, borderColor: colors.border },
+    chip: { maxWidth: '100%', borderRadius: 999, paddingVertical: 4, paddingHorizontal: 10, backgroundColor: colors.surfaceMuted, borderWidth: 1, borderColor: colors.border },
     chipOn: { backgroundColor: colors.primarySubtle, borderColor: colors.primaryBorder },
     chipText: { fontSize: 12, fontWeight: '800', color: colors.textTertiary },
     chipTextOn: { color: colors.primaryText },

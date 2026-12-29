@@ -6,6 +6,7 @@ import { describe, it } from 'node:test';
 import {
   dayNumber, liveStampStreak, nextStampStreak, QUEST_COUNT, QUEST_IDS, questRows, questSetFor, stampDayXp, stampMilestoneXp,
 } from '../src/data/learning/quest-rules.ts';
+import { questsFromRecords } from '../src/data/learning/quest-rules.ts';
 import {
   daysBetween, inQuietHours, SLOT_HOURS, slotAllowedByLimit, slotAtHour, slotMessage,
 } from '../api/_push-logic.mjs';
@@ -225,4 +226,17 @@ describe('The reminder runs', () => {
     const coins = readFileSync(new URL('../src/data/apex-coins.ts', import.meta.url), 'utf8');
     assert.match(coins, /awardQuestCoins/);
   });
+});
+
+it('work done anywhere is sensed from today\'s records only', () => {
+  const todayStart = 1000;
+  const quiz = (kind, completedAt, examKind) => ({ kind, completedAt, total: 5, ...(examKind ? { customQuiz: { exam: { kind: examKind } } } : {}) });
+  assert.deepEqual(
+    questsFromRecords({ todayStart, quizzes: [quiz('practice', 2000, 'weakest'), quiz('review', 500)], lessonTimes: [1500], stampedToday: false, weakestDone: false }),
+    ['weakest', 'lesson']
+  );
+  assert.deepEqual(
+    questsFromRecords({ todayStart, quizzes: [quiz('review', 2000, 'daily'), quiz('lesson', 2000)], lessonTimes: [999], stampedToday: true, weakestDone: false }),
+    ['daily', 'quiz', 'stamp']
+  );
 });

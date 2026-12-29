@@ -12,9 +12,12 @@ import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
-import { doneQuests, ensureQuestSet, noteWeakestLeft, questAwardId, useQuestMarks } from '@/data/daily-quest';
+import { doneQuests, ensureQuestSet, markQuest, noteWeakestLeft, questAwardId, useQuestMarks } from '@/data/daily-quest';
 import { DAILY_QUEST_XP, QUEST_COINS, type QuestId, questRows, stampDayXp } from '@/data/learning/daily-practice';
+import { useWeakestDoneToday } from '@/data/exam-practice';
+import { questsFromRecords } from '@/data/learning/quest-rules';
 import { awardXp, useProgress } from '@/data/progress';
+import { useQuizHistory } from '@/data/quiz-history';
 import { useStampStreak } from '@/data/stamp-streak';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
@@ -39,6 +42,21 @@ export function DailyQuestCard({
   const { seen, markSeen } = useCoinsExplained();
   const [claiming, setClaiming] = useState(false);
   const [explaining, setExplaining] = useState(false);
+  const quizzes = useQuizHistory();
+  const weakestDone = useWeakestDoneToday();
+
+  // Work done anywhere else (a Study tile, a reminder, another device) ticks its quest too.
+  useEffect(() => {
+    if (!ready) return;
+    const done = questsFromRecords({
+      todayStart: new Date().setHours(0, 0, 0, 0),
+      quizzes,
+      lessonTimes: Object.values(progress.lessonCompletedAt),
+      stampedToday: stamp.stampedToday,
+      weakestDone,
+    });
+    for (const id of done) if (!marks[id]) void markQuest(id).catch(() => undefined);
+  }, [ready, marks, quizzes, progress, stamp.stampedToday, weakestDone]);
 
   useEffect(() => {
     if (ready) noteWeakestLeft(weakestLeft);

@@ -239,7 +239,7 @@ function createStyles(colors: ThemeColors) {
     tiny: { fontSize: 11, lineHeight: 15, color: colors.textSecondary, textAlign: 'center' },
     choiceGroup: { gap: 6 },
     choices: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    chip: { minHeight: 40, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    chip: { maxWidth: '100%', minHeight: 40, justifyContent: 'center', paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     chipOn: { borderColor: colors.primary, backgroundColor: colors.primarySubtle },
     chipText: { fontSize: 14, fontWeight: '600', color: colors.textSecondary },
     chipTextOn: { color: colors.primaryText },

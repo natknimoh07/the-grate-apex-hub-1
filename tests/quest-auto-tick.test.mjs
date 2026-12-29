@@ -19,7 +19,9 @@ test('finishing an HB1 lesson ticks "Finish a lesson"', () => {
 
 test('handing in a quiz or review ticks its quest (quiz, review, sprint, weakest)', () => {
   const actions = source('data/learning/actions.ts');
-  for (const quest of ['sprint', 'weakest', 'review', 'quiz']) assert.match(actions, new RegExp(`'${quest}'`));
+  const rules = source('data/learning/quest-rules.ts');
+  for (const quest of ['sprint', 'weakest', 'review', 'quiz']) assert.match(rules, new RegExp(`'${quest}'`));
+  assert.match(actions, /const quest = questForQuiz\(/);
   assert.match(actions, /if \(quest\) void markQuest\(quest\)/);
 });
 

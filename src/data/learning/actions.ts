@@ -8,6 +8,7 @@
 //   3. then the event log (timeline / analytics)
 import { celebrate } from '@/data/celebration-queue';
 import { routes } from '@/lib/routes';
+import { questForQuiz } from '@/data/learning/quest-rules';
 import { bankLessonOf, buildBankIdeas } from '@/data/learning/bank-ideas';
 import { examHorizon } from '@/data/learning/exam-horizon';
 import {
@@ -310,12 +311,11 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
 
   // Daily quest (2026-12-22): each way of studying is its own quest. The Daily 10 is ticked when its
   // claim is made (completeDailyQuiz), so it is not ticked here.
-  const examKind = submission.customQuiz?.exam?.kind;
-  const quest = examKind === 'daily' || examKind === 'pairs' ? null
-    : examKind === 'sprint' ? 'sprint'
-    : examKind === 'weakest' ? 'weakest'
-    : submission.kind === 'review' ? 'review'
-    : answered.length > 0 && submission.kind !== 'apex' ? 'quiz' : null;
+  const quest = questForQuiz({
+    kind: submission.kind,
+    examKind: submission.customQuiz?.exam?.kind,
+    answered: answered.length,
+  });
   if (quest) void markQuest(quest).catch(() => undefined);
 
   const attempt = await recordQuizAttempt({

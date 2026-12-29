@@ -689,7 +689,7 @@ function createStyles(colors: ThemeColors) {
     againText: { fontSize: 15, lineHeight: 21, fontWeight: '700', color: colors.primaryText },
     explanation: { fontSize: 15, lineHeight: 23, color: colors.text },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    chip: { borderRadius: 999, borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface, paddingVertical: 9, paddingHorizontal: 14 },
+    chip: { maxWidth: '100%', borderRadius: 999, borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface, paddingVertical: 9, paddingHorizontal: 14 },
     chipRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     chipOn: { borderColor: colors.primary, backgroundColor: colors.primarySubtle },
     chipText: { fontSize: 13, fontWeight: '800', color: colors.textSecondary },

@@ -71,6 +71,44 @@ export function questRows(set: readonly QuestId[], done: ReadonlySet<QuestId> | 
   return { rows, complete: rows.length > 0 && doneCount === rows.length, doneCount };
 }
 
+// ── Sensing a quest done anywhere ────────────────────────────────────
+
+/** The quest a finished quiz counts for (null: none). The Daily 10 is ticked when its claim is made. */
+export function questForQuiz({ kind, examKind, answered }: { kind: string; examKind?: string; answered: number }): QuestId | null {
+  if (examKind === 'daily' || examKind === 'pairs') return null;
+  if (examKind === 'sprint') return 'sprint';
+  if (examKind === 'weakest') return 'weakest';
+  if (kind === 'review') return 'review';
+  return answered > 0 && kind !== 'apex' ? 'quiz' : null;
+}
+
+type DoneQuiz = { kind: string; completedAt: number; answered?: number; total: number; customQuiz?: { exam?: { kind?: string } } };
+
+/**
+ * What today's records show was done, however the learner got there (owner, 2026-12-29: work done
+ * from the Study tiles, a reminder or another device must tick its quest too).
+ */
+export function questsFromRecords(input: {
+  todayStart: number;
+  quizzes: readonly DoneQuiz[];
+  lessonTimes: readonly number[];
+  stampedToday: boolean;
+  weakestDone: boolean;
+}): QuestId[] {
+  const done = new Set<QuestId>();
+  for (const quiz of input.quizzes) {
+    if (quiz.completedAt < input.todayStart) continue;
+    const examKind = quiz.customQuiz?.exam?.kind;
+    if (examKind === 'daily') done.add('daily');
+    const quest = questForQuiz({ kind: quiz.kind, examKind, answered: quiz.answered ?? quiz.total });
+    if (quest) done.add(quest);
+  }
+  if (input.lessonTimes.some((at) => at >= input.todayStart)) done.add('lesson');
+  if (input.stampedToday) done.add('stamp');
+  if (input.weakestDone) done.add('weakest');
+  return QUEST_IDS.filter((id) => done.has(id));
+}
+
 // ── Stamp a friend: the streak and its XP ────────────────────────────
 
 /** Consecutive days on which the learner sent a stamp to a friend. */

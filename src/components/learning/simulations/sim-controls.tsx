@@ -120,7 +120,7 @@ function createStyles(colors: ThemeColors) {
     label: { flexShrink: 1, fontSize: 14, fontWeight: '800', color: colors.text },
     value: { fontSize: 14, fontWeight: '900', color: colors.primaryText },
     options: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-    option: { borderRadius: 999, borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface, paddingVertical: 8, paddingHorizontal: 13 },
+    option: { maxWidth: '100%', borderRadius: 999, borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface, paddingVertical: 8, paddingHorizontal: 13 },
     optionOn: { borderColor: colors.primary, backgroundColor: colors.primarySubtle },
     optionText: { fontSize: 13, fontWeight: '800', color: colors.textSecondary },
     optionTextOn: { color: colors.primaryText },
