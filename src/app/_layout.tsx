@@ -9,6 +9,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { Platform, View } from 'react-native';
 
 import { AchievementWatcher } from '@/components/achievements/achievement-watcher';
+import { CelebrationPopup } from '@/components/celebration-popup';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import AppTabs from '@/components/app-tabs';
 import { AppUpdateWatcher } from '@/components/app-update-watcher';
@@ -300,6 +301,7 @@ export default function TabLayout() {
               <AchievementWatcher />
               <DeviceNotificationBridge />
               <BattleInvitePopup />
+              <CelebrationPopup />
               <StreakCelebrationWatcher />
             </AppGuard>
           ) : (

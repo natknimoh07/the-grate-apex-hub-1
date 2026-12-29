@@ -6,6 +6,8 @@
 //   2. then the game reward (XP, milestones) — rewards never alter what
 //      was recorded as correct or incorrect
 //   3. then the event log (timeline / analytics)
+import { celebrate } from '@/data/celebration-queue';
+import { routes } from '@/lib/routes';
 import { bankLessonOf, buildBankIdeas } from '@/data/learning/bank-ideas';
 import { examHorizon } from '@/data/learning/exam-horizon';
 import {
@@ -143,6 +145,7 @@ async function awardTopicMilestone(topicId: string): Promise<MilestoneAward | nu
     label: `Topic completed · ${topic.title}`,
   });
   void logLearningEvent('TOPIC_COMPLETED', { topicId, refId: topicId });
+  celebrate({ id: `topic-${topicId}`, title: 'Topic completed!', body: `Congratulations, you finished every lesson in ${topic.title}.`, action: 'View topic', href: String(routes.topic(topic.id)) });
   void import('@/data/activity-share').then((share) => share.shareActivity({ k: 'topic', t: topic.title, m: slugKey('topic', String(topicId)) })).catch(() => undefined);
   void awardApexCoins('topic_completion', topicId).catch((error) => {
     if (typeof __DEV__ !== 'undefined' && __DEV__) console.warn('Could not award Apex Coins for topic completion.', error);

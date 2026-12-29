@@ -36,6 +36,7 @@ import { ensureQuestionHistoryLoaded, getQuestionHistory, resetQuestionHistory }
 import { ensureQuizHistoryLoaded, resetQuizHistory } from '@/data/quiz-history';
 import { dayKey } from '@/data/learning/time';
 import { levelMilestone, lessonCountMilestone, slugKey, streakMilestone } from '@/data/activity-rules';
+import { celebrate } from '@/data/celebration-queue';
 import type { XpBreakdown } from '@/data/learning/xp-rules';
 import { grantPowerup } from '@/data/learning/powerups';
 import { triggerStreakCelebration } from '@/data/streak-celebration';
@@ -812,7 +813,9 @@ function shareMilestone(item: { k: 'streak' | 'level' | 'lessons'; t: string; m:
 /** A new level worth cheering (every 5th), after XP was added. */
 function noteLevelUp(before: number) {
   const level = levelMilestone(before, progress.level);
-  if (level) shareMilestone({ k: 'level', t: `Level ${level}`, m: slugKey('level', level) });
+  if (!level) return;
+  shareMilestone({ k: 'level', t: `Level ${level}`, m: slugKey('level', level) });
+  celebrate({ id: `level-${level}`, title: `Level ${level} reached!`, body: 'Congratulations. Your study is adding up.', action: 'See your progress', href: '/progress' });
 }
 
 /** A reward earned on this device: counted at once, sent to the account in the background. */
@@ -938,7 +941,10 @@ export async function completeLesson(lessonId: string, _subject: Subject, xp: nu
     noteLevelUp(levelBefore);
   }
   const lessonCount = lessonCountMilestone(lessonsBefore, progress.completedLessons.length);
-  if (lessonCount) shareMilestone({ k: 'lessons', t: `${lessonCount} lessons`, m: slugKey('lessons', lessonCount) });
+  if (lessonCount) {
+    shareMilestone({ k: 'lessons', t: `${lessonCount} lessons`, m: slugKey('lessons', lessonCount) });
+    celebrate({ id: `lessons-${lessonCount}`, title: `${lessonCount} lessons completed!`, body: 'Congratulations on a big milestone.', action: 'See your progress', href: '/progress' });
+  }
 
   await saveProgress();
   notify();

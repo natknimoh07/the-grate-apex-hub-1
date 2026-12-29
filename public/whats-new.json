@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+    "id": "2026-12-29-celebration-popups",
+    "date": "2026-12-29",
+    "title": "Congratulations now pop up",
+    "points": [
+      "A friend's congratulations now appears on screen, no need to open the bell.",
+      "Finished topics, every 5th level and lesson milestones pop up too."
+    ]
+  },
+  {
       "id": "2026-12-29-friend-activity-week",
       "date": "2026-12-29",
       "title": "Friend activity: the past week",
