@@ -19,7 +19,7 @@ export const lessonQuestions4: Q[] = [
   // ─── S2 Who carries the Bohr protons ───────────────────────────────
   mcq('lq4-2-1', 'bohr-mechanism', 'Why does the Bohr effect work?', 'Groups on haemoglobin bind or release H⁺ depending on T or R state', ['The haem binds H⁺ directly', 'The iron changes its oxidation state in the cell in the fed state at the same time', 'The globin chains break apart'], { explanation: 'Slide 43.' }),
   mcq('lq4-2-2', 'bohr-mechanism', 'In which state do these groups bind H⁺ more strongly?', 'The T state (deoxy)', ['The R state (oxy) in most cells', 'Both equally', 'Neither'], { explanation: 'Salt bridges stabilise T.' }),
-  mcq('lq4-2-3', 'bohr-mechanism', 'Which groups do not contribute?', 'Those too basic or too acidic', ['Those exactly in the right range', 'Those bound to haem', 'Those on the surface only'], { explanation: 'They never change protonation.' }),
+  mcq('lq4-2-3', 'bohr-mechanism', 'Which ionisable groups on haemoglobin do not contribute to the Bohr effect?', 'Those too basic or too acidic', ['Those exactly in the right range', 'Those bound to haem', 'Those on the surface only'], { explanation: 'They never change protonation.' }),
   mcq('lq4-2-4', 'bohr-mechanism', 'Why do too-basic groups not contribute?', 'They stay protonated even in the lungs', ['They never bind H⁺ even in tissues under normal conditions', 'They are destroyed by oxygen', 'They bind only calcium'], { explanation: 'They never release H⁺.' }),
   mcq('lq4-2-5', 'bohr-mechanism', 'Where do contributing groups bind and release H⁺?', 'Bind in the tissues, release in the lungs', ['Bind in the lungs, release in the tissues', 'Bind and release only in the plasma', 'Never bind at all'], { explanation: 'Right range of pKa.' }),
   mcq('lq4-2-6', 'bohr-mechanism', 'What extra role does binding H⁺ in tissues serve?', 'It buffers the pH of the blood', ['It makes more haem in the fed state', 'It makes red cells', 'It makes CO₂'], { explanation: 'As acid is produced.' }),
@@ -39,7 +39,7 @@ export const lessonQuestions4: Q[] = [
   tf({ id: 'lq4-3-11', conceptId: 'bpg-binding', statement: 'BPG binds at the haem.', answer: false, explanation: 'In the central cavity.' }),
   // ─── S4 Why 2,3-BPG matters ────────────────────────────────────────
   mcq('lq4-4-1', 'bpg-p50', 'What would haemoglobin’s P50 be without BPG?', 'About 1 torr', ['About 26 torr', 'About 100 torr', 'About 760 torr'], { explanation: 'Like myoglobin.' }),
-  mcq('lq4-4-2', 'bpg-p50', 'What is its P50 with BPG?', 'About 26 torr', ['About 1 torr', 'About 2 torr', 'About 100 torr'], { explanation: 'A 26-fold change.' }),
+  mcq('lq4-4-2', 'bpg-p50', 'What is haemoglobin’s P50 with BPG?', 'About 26 torr', ['About 1 torr', 'About 2 torr', 'About 100 torr'], { explanation: 'A 26-fold change.' }),
   mcq('lq4-4-3', 'bpg-p50', 'What would happen at 26 torr without BPG?', 'Haemoglobin would stay saturated and release no oxygen', ['Haemoglobin would release all its oxygen', 'Haemoglobin would release half its oxygen in most cells', 'Haemoglobin would be destroyed'], { explanation: 'Slide 53.' }),
   mcq('lq4-4-4', 'bpg-p50', 'What fraction of oxygen is released with BPG at 26 torr?', 'About half', ['None', 'All', 'About a tenth'], { explanation: 'Half saturated.' }),
   mcq('lq4-4-5', 'bpg-p50', 'When does BPG rise?', 'At high altitude, in chronic lung disease and in anaemia', ['After a meal rich in fat', 'During sleep at sea level under normal conditions as part of the pathway', 'After cooling the body'], { explanation: 'Within a day or two.' }),

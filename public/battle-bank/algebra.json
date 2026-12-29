@@ -6,7 +6,7 @@
 {"id":"p:s1:1vhwung","topic":"Sigma Notation","level":null,"prompt":"(From the tutorial exercise) Evaluate Σ_{k=1}^{50} k².","options":["42,925","45,050","42,075","40,425"],"answer":0},
 {"id":"p:s1:wklonn","topic":"Sigma Notation","level":null,"prompt":"(From the tutorial exercise) Evaluate Σ_{k=4}^{92} k³.","options":["18,301,248","18,301,148","18,301,284","16,040,025"],"answer":0},
 {"id":"p:s1:1xeamq3","topic":"Sigma Notation","level":null,"prompt":"Apply Rule 2 (Σα = nα) to evaluate Σ_{k=1}^{9} 2 (the constant 2 summed nine times).","options":["20","18","16","11"],"answer":1},
-{"id":"p:s1:rpsfco","topic":"Sigma Notation","level":null,"prompt":"Evaluate Σ_{k=1}^{5} (3k − 2) by writing out the five terms.","options":["35","40","45","25"],"answer":0},
+{"id":"p:s1:rpsfco","topic":"Sigma Notation","level":null,"prompt":"Evaluate the sum of (3k − 2) for k = 1 to 5 by writing out the five terms.","options":["35","40","45","25"],"answer":0},
 {"id":"p:s1:1g6omt3","topic":"Set Theory Basics","level":null,"prompt":"If A = {1, 2}, how many elements are in its power set P(A)?","options":["3","4","2","8"],"answer":1},
 {"id":"p:s1:1kulqg3","topic":"Set Theory Basics","level":null,"prompt":"If a set A has 6 elements, how many elements are in its power set P(A)?","options":["128","32","64","36"],"answer":2},
 {"id":"p:s1:13k8093","topic":"Set Theory Basics","level":null,"prompt":"Given the universal set U = {1,2,3,...,10} and A = {1,2,3,4,5}, what is Aᶜ?","options":["{6, 7, 8, 9}","{1, 2, 3, 4, 5}","{6, 7, 8, 9, 10}","{5, 6, 7, 8, 9, 10}"],"answer":2},
