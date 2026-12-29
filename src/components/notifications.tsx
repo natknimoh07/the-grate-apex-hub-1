@@ -19,7 +19,7 @@ import { useNotificationPreferences, usePushNotificationsPreference } from '@/da
 import { markSocialNotificationsRead, readSocialNotificationIds, socialAppNotifications, useSocial } from '@/data/social';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { clearAppBadge, showDeviceNotification } from '@/lib/device-notifications';
-import { apexChime } from '@/lib/feedback';
+import { apexChime, loadChime } from '@/lib/feedback';
 import { markAppSeenToday, registerWebPush } from '@/lib/web-push';
 import { usePostNotifications } from '@/data/post-notifications';
 import { useMessageNotifications } from '@/data/message-notifications';
@@ -174,6 +174,12 @@ export function DeviceNotificationBridge() {
     return () => { live = false; };
   }, []);
   const [toast, setToast] = useState<AppNotification | null>(null);
+
+  // The chime is ready before the first alert; not while the app is still starting up.
+  useEffect(() => {
+    const timer = setTimeout(() => void loadChime(), STARTUP_QUIET_MS);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Opening the app (or coming back to it) clears the number on the app icon and
   // the alerts still waiting, and tells the daily reminders the learner has been in today.

@@ -6,7 +6,8 @@
 // - correct / wrong: a short, quiet chime or a low soft note when an answer is
 //   checked (QuestionCard) — the only sounds, where they mean something.
 //
-// Sounds are made by the browser (Web Audio), so there are no files to load.
+// Sounds are made by the browser (Web Audio), so there are no files to load, except the
+// notification chime, a small recording (apexChime below).
 // Vibration uses the phone's motor where the browser allows it (Android; Apple
 // does not let websites vibrate) and React Native's Vibration in the apps.
 // Both can be switched off in Settings → Sounds and vibration, on each device.
@@ -129,18 +130,69 @@ export function wrongFeedback() {
   vibrate([20, 40, 20]);
 }
 
+// ── The notification chime ───────────────────────────────────────────────
+// The opening notes of the GrAte Apex song, on its own marimba and bell (owner, 2026-12-29).
+const CHIME_FILE = '/audio/apex-chime-v1.mp3';
+const CHIME_VOLUME = 0.45;
+let chimeFile: Promise<ArrayBuffer | null> | null = null;
+let chimeSound: AudioBuffer | null = null;
+
+/** Fetches the chime (16 KB) once, so the first alert already has it. Never throws. */
+export function loadChime(): Promise<ArrayBuffer | null> {
+  if (Platform.OS !== 'web' || typeof fetch !== 'function') return Promise.resolve(null);
+  chimeFile ??= fetch(CHIME_FILE)
+    .then((response) => (response.ok ? response.arrayBuffer() : null))
+    .catch(() => null)
+    .then((file) => {
+      if (!file) chimeFile = null; // offline or failed: tried again at the next alert
+      return file;
+    });
+  return chimeFile;
+}
+
+function playChimeSound(ctx: AudioContext, sound: AudioBuffer) {
+  const source = ctx.createBufferSource();
+  const gain = ctx.createGain();
+  source.buffer = sound;
+  gain.gain.value = CHIME_VOLUME;
+  source.connect(gain).connect(ctx.destination);
+  source.start();
+}
+
+/** Plays the recording; false when it can't be (no file yet, or a browser that can't read it). */
+async function playChime(): Promise<boolean> {
+  const ctx = context();
+  if (!ctx) return true; // no sound at all on this device: the beeps can't play either
+  try {
+    if (!chimeSound) {
+      const file = await loadChime();
+      if (!file) return false;
+      chimeSound = await ctx.decodeAudioData(file.slice(0)); // a copy: decoding empties what it is given
+    }
+    playChimeSound(ctx, chimeSound);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
- * GrAte Apex's own notification sound (owner, 2026-12-22): three rising notes with a soft top, easy to
- * tell from a phone's default ping. Played when a new alert arrives while the app is open (the sound of
+ * GrAte Apex's own notification sound (owner, 2026-12-22; from the GrAte Apex song since 2026-12-29).
+ * The three beeps it had before are kept for when the recording can't be played. Played when a new alert arrives while the app is open (the sound of
  * an alert that arrives with the app closed belongs to the phone: a web app cannot choose it, so those
  * carry GrAte Apex's vibration pattern instead, APEX_VIBRATION in public/sw.js).
  */
 export function apexChime() {
-  play([
-    { from: 659, at: 0, length: 0.1, volume: 0.05, wave: 'sine' },
-    { from: 880, at: 0.1, length: 0.1, volume: 0.05, wave: 'sine' },
-    { from: 1319, at: 0.2, length: 0.3, volume: 0.06, wave: 'triangle' },
-  ]);
+  if (prefs.sound) {
+    void playChime().then((played) => {
+      if (played) return;
+      play([
+        { from: 659, at: 0, length: 0.1, volume: 0.05, wave: 'sine' },
+        { from: 880, at: 0.1, length: 0.1, volume: 0.05, wave: 'sine' },
+        { from: 1319, at: 0.2, length: 0.3, volume: 0.06, wave: 'triangle' },
+      ]);
+    });
+  }
   vibrate([60, 40, 60, 40, 160]);
 }
 
