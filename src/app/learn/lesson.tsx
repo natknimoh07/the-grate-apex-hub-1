@@ -414,11 +414,11 @@ function LessonPlayer({
             </Text>
           ))}
           <View style={styles.doneActions}>
-            {quizSize > 0 ? <Button label="Take the lesson quiz" trailing="→" onPress={() => openQuiz()} /> : null}
+            {quizSize > 0 ? <Button fullWidth label="Take the lesson quiz" trailing="→" onPress={() => openQuiz()} /> : null}
             {nextLesson ? (
-              <Button label={`Next: ${nextLesson.title}`} variant="secondary" onPress={() => router.push(routes.lesson(nextLesson.id))} />
+              <Button fullWidth label={`Next: ${nextLesson.title}`} variant="secondary" onPress={() => router.push(routes.lesson(nextLesson.id))} />
             ) : null}
-            <Button label="Back to topic" variant="ghost" onPress={() => router.push(routes.topic(topic.id))} />
+            <Button fullWidth label="Back to topic" variant="ghost" onPress={() => router.push(routes.topic(topic.id))} />
           </View>
           <BattleOnThis topicId={topic.id} />
         </Card>
@@ -662,6 +662,6 @@ function createStyles(colors: ThemeColors) {
     doneTitle: { fontSize: 20, fontWeight: '800', color: colors.successText },
     doneText: { fontSize: 14, lineHeight: 21, color: colors.textSecondary },
     milestone: { fontSize: 14, fontWeight: '700', color: colors.accentText },
-    doneActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 6 },
+    doneActions: { width: '100%', maxWidth: 360, alignSelf: 'center', gap: 10, marginTop: 8 },
   });
 }

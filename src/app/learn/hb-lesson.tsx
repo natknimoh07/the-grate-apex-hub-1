@@ -286,13 +286,19 @@ function LegacyLessonScreen() {
     <Card style={styles.finished}>
       <Enter kind="pop" style={styles.finishedMark}><Icon name="check" size={32} color={colors.background} strokeWidth={3} /></Enter>
       <Text style={styles.finishedTitle}>Lesson completed</Text>
-      <Text style={styles.finishedText}>{finished.xp > 0 ? `+${finished.xp} XP · +${LESSON_COINS} Apex Coins · ${meta.title}` : `${meta.title} — already completed earlier.`}</Text>
-      <Text style={styles.finishedText}>What next?</Text>
+      <Text style={styles.finishedName}>{meta.title}</Text>
+      {finished.xp > 0 ? (
+        <View style={styles.finishedRewards}>
+          <Pill label={`+${finished.xp} XP`} tone="primary" />
+          <Pill label={`+${LESSON_COINS} Apex Coins`} tone="success" />
+        </View>
+      ) : <Text style={styles.finishedText}>Already completed earlier.</Text>}
       <View style={styles.finishedActions}>
-        {course ? <Button label={savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : 'Practice questions'} onPress={() => { if (savedPractice) resumePractice(); else { setFinished(null); setTab('practice'); scroll.current?.scrollTo({ y: 0, animated: false }); } }} /> : null}
-        <Button label={cards.length ? `Flashcards (${cards.length})` : 'Flashcards'} variant="secondary" onPress={() => { setFinished(null); setTab('cards'); scroll.current?.scrollTo({ y: 0, animated: false }); }} />
-        <Button label="Learn by answering" variant="secondary" onPress={() => { if (meta.subject) { setFinished(null); router.push(routes.lesson(meta.id, { layer: 'learn' })); } else openTab('learn'); }} />
-        <Button label="Back to the course" variant="secondary" onPress={() => router.push(course ? routes.legacyCourse(course.id) : routes.learn())} />
+        <Text style={styles.finishedNext}>WHAT NEXT?</Text>
+        {course ? <Button fullWidth label={savedPractice ? `Resume practice · ${resumeLabel(savedPractice)}` : 'Practice questions'} icon={<Icon name="edit" size={17} color={colors.onPrimary} />} onPress={() => { if (savedPractice) resumePractice(); else { setFinished(null); setTab('practice'); scroll.current?.scrollTo({ y: 0, animated: false }); } }} /> : null}
+        <Button fullWidth label={cards.length ? `Flashcards (${cards.length})` : 'Flashcards'} variant="secondary" icon={<Icon name="reinforce" size={17} color={colors.text} />} onPress={() => { setFinished(null); setTab('cards'); scroll.current?.scrollTo({ y: 0, animated: false }); }} />
+        <Button fullWidth label="Learn by answering" variant="secondary" icon={<Icon name="challenge" size={17} color={colors.text} />} onPress={() => { if (meta.subject) { setFinished(null); router.push(routes.lesson(meta.id, { layer: 'learn' })); } else openTab('learn'); }} />
+        <Button fullWidth label="Back to the course" variant="ghost" onPress={() => router.push(course ? routes.legacyCourse(course.id) : routes.learn())} />
       </View>
       <BattleOnThis topicId={local?.topic.id} lessonId={meta.id} courseId={course?.id} />
       <StudyAids body={body} />
@@ -526,7 +532,11 @@ function createStyles(colors: ThemeColors) {
     finishedText: { fontSize: 15, color: colors.textSecondary, textAlign: 'center' },
     practicePanel: { alignItems: 'center', gap: 12, padding: 22 },
     countPicker: { alignSelf: 'stretch', gap: 8, marginTop: 4 },
-    finishedActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginTop: 6 },
+    finishedName: { fontSize: 15, lineHeight: 22, color: colors.textSecondary, textAlign: 'center', maxWidth: 360 },
+    finishedRewards: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
+    // One even column: every choice the same width, the main one first.
+    finishedActions: { alignSelf: 'center', width: '100%', maxWidth: 360, gap: 10, marginTop: 10, paddingTop: 16, borderTopWidth: 1, borderTopColor: colors.border },
+    finishedNext: { fontSize: 11, fontWeight: '800', letterSpacing: 1.1, color: colors.textTertiary, textAlign: 'center', marginBottom: 2 },
     aids: { gap: 14, marginTop: 22, alignSelf: 'stretch' },
     aidsTitle: { ...Type.title3, color: colors.text },
     aid: { gap: 6, paddingVertical: 16, paddingHorizontal: 18, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surfaceMuted },

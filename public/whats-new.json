@@ -2,6 +2,14 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-29-lesson-done-card",
+      "date": "2026-12-29",
+      "title": "A tidier lesson finish screen",
+      "points": [
+        "The choices after a lesson now line up in one neat column, with your rewards shown above."
+      ]
+    },
+    {
       "id": "2026-12-29-whole-past-questions",
       "date": "2026-12-29",
       "title": "Past questions are whole again",
