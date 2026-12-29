@@ -1,9 +1,9 @@
 // The full-screen questions on the feed and the feed's older pages (owner, 2026-12-28).
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import test from 'node:test';
 
-import { MIN_ANSWERS, pageInView, pageTops, peopleDue, reelScore, saysSomething, scrollToExplanation, stampQueue, withNewestPage, withOlderPage, wrongToReview } from '../src/data/question-reel-rules.ts';
+import { MIN_ANSWERS, pageInView, pageTops, peopleDue, pickVideo, reelScore, saysSomething, scrollToExplanation, stampQueue, videoDue, withNewestPage, withOlderPage, wrongToReview } from '../src/data/question-reel-rules.ts';
 import { contrastRatio, solidApexSurface } from '../src/data/contrast.ts';
 import { LEGACY_STYLE_THEMES, legacyThemeColors } from '../src/data/legacy-theme-colors.ts';
 import { explainBlocks, isPicked } from '../src/lib/explain-blocks.ts';
@@ -119,4 +119,43 @@ test('questions that arrive while the last page is showing are not skipped', () 
   // The browser rests on (snaps to) the page it shows, so the last page must be a new one when questions go in above it.
   assert.match(reel, /key=\{`end:\$\{items\.length\}`\}/);
   assert.match(reel, /overflowAnchor: 'none'/);
+});
+
+test('a team video comes after 7 answers, then every 6, never at the same time as friends', () => {
+  const due = Array.from({ length: 24 }, (_, answered) => answered).filter(videoDue);
+  assert.deepEqual(due, [7, 13, 19]);
+  assert.ok(due.every((answered) => !peopleDue(answered)));
+});
+
+test('videos come at random, each once before any comes again, never the same twice in a row', () => {
+  const ids = ['a', 'b', 'c'];
+  const orders = new Set();
+  for (let run = 0; run < 200; run += 1) {
+    let shown = [];
+    const seen = [];
+    for (let turn = 0; turn < 12; turn += 1) {
+      const next = pickVideo(ids, shown);
+      shown = next.shown;
+      seen.push(next.id);
+    }
+    for (let at = 0; at < 12; at += 3) assert.deepEqual([...seen.slice(at, at + 3)].sort(), ids);
+    seen.forEach((id, at) => assert.notEqual(id, seen[at + 1]));
+    orders.add(seen.slice(0, 3).join(''));
+  }
+  assert.equal(orders.size, 6);
+  // A new video comes before the round starts again, and one taken away is forgotten.
+  assert.equal(pickVideo(['a', 'b', 'c', 'new'], ['a', 'gone', 'b', 'c']).id, 'new');
+  assert.deepEqual(pickVideo(['only'], ['only']), { id: 'only', shown: ['only'] });
+  assert.equal(pickVideo([], []), null);
+});
+
+test('every team video and its still are in the app, small enough for a phone', async () => {
+  const { REEL_VIDEOS, reelVideoStill, reelVideoUrl } = await import('../src/data/reel-videos.ts');
+  assert.equal(new Set(REEL_VIDEOS.map((video) => video.id)).size, REEL_VIDEOS.length);
+  for (const video of REEL_VIDEOS) {
+    const file = new URL(`../public${reelVideoUrl(video)}`, import.meta.url);
+    assert.ok(existsSync(file), video.file);
+    assert.ok(statSync(file).size < 8e6, `${video.file} is too big: see AGENTS.md`);
+    assert.ok(existsSync(new URL(`../public${reelVideoStill(video)}`, import.meta.url)), video.file);
+  }
 });

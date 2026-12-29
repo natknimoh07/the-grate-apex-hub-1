@@ -66,6 +66,27 @@ const PEOPLE_EVERY = 6;
 export const PEOPLE_ON_PAGE = 5;
 export const peopleDue = (answered: number) => answered >= PEOPLE_AFTER && (answered - PEOPLE_AFTER) % PEOPLE_EVERY === 0;
 
+/** A video from the team comes half-way between two pages of friends: after 7 answers, then every 6. */
+const VIDEO_AFTER = 7;
+const VIDEO_EVERY = 6;
+export const videoDue = (answered: number) => answered >= VIDEO_AFTER && (answered - VIDEO_AFTER) % VIDEO_EVERY === 0;
+
+/**
+ * A video at random from those not seen this time round. When all have been seen a new round starts,
+ * never with the one just seen. `shown` is the round so far, with this one added.
+ */
+export function pickVideo(ids: readonly string[], shown: readonly string[], random: () => number = Math.random): { id: string; shown: string[] } | null {
+  let round = shown.filter((id) => ids.includes(id));
+  let left = ids.filter((id) => !round.includes(id));
+  if (!left.length) {
+    const last = round[round.length - 1];
+    left = ids.length > 1 ? ids.filter((id) => id !== last) : [...ids];
+    round = [];
+  }
+  const id = left[Math.floor(random() * left.length)];
+  return id === undefined ? null : { id, shown: [...round, id] };
+}
+
 type Record = { questionId: string; lastCorrect: boolean; wrongCount: number; lastSeenAt: number };
 
 /** Questions whose last answer was wrong: those due for review first, then missed most often, then longest ago. */

@@ -1,7 +1,7 @@
 // The questions on the feed, one to a screen (owner, 2026-12-28; phones only): tap a Stamp a friend
 // question and swipe from one to the next, like Instagram. Friends' stamps come first (older posts are
 // loaded as you go), then the questions they got wrong while studying. Double tap likes a stamp, or stars a review
-// question. Suggested friends come up between questions. Right moves on by itself, wrong waits. Nothing here earns XP. Rules: data/question-reel-rules.ts.
+// question. Suggested friends and the team's short videos take turns between questions. Right moves on by itself, wrong waits. Nothing here earns XP. Rules: data/question-reel-rules.ts.
 import { router } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -15,6 +15,7 @@ import { QuestionFigure, QuestionImage } from '@/components/learning/figure-view
 import { QuestionReportLink } from '@/components/learning/question-report';
 import { explainItem } from '@/components/question-card';
 import { PersonAvatar } from '@/components/social/profile-card';
+import { ReelVideoPage } from '@/components/social/reel-video';
 import { StumpComposer } from '@/components/social/stump-card';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
@@ -31,8 +32,9 @@ import { countPicks, stumpOptionPercentages } from '@/data/feed-suggestion-rules
 import { recordAnswer } from '@/data/learning/actions';
 import { useLearning } from '@/data/learning/use-learning';
 import { reviewReel } from '@/data/question-reel';
-import { FEED_PAGE, MIN_ANSWERS, NEXT_AFTER_SECONDS, OLDER_POSTS_MAX, pageInView, pageTops, PEOPLE_ON_PAGE, peopleDue, type ReelAnswer, reelScore, saysSomething, scrollToExplanation, stampQueue } from '@/data/question-reel-rules';
+import { FEED_PAGE, MIN_ANSWERS, NEXT_AFTER_SECONDS, OLDER_POSTS_MAX, pageInView, pageTops, PEOPLE_ON_PAGE, peopleDue, pickVideo, type ReelAnswer, reelScore, saysSomething, scrollToExplanation, stampQueue, videoDue } from '@/data/question-reel-rules';
 import type { ChoiceQuestion } from '@/data/questions';
+import { loadShownVideos, REEL_VIDEOS, type ReelVideo, saveShownVideos } from '@/data/reel-videos';
 import { personName, type SocialPerson } from '@/data/social';
 import { toggleStar, useStarredIds } from '@/data/starred-questions';
 import { answerStump, LETTERS, listStumpAnswers, loadStumpQuestion, stampCounts, stumpOptionOrder, type StumpAnswer } from '@/data/stumps';
@@ -46,8 +48,11 @@ type StampItem = { key: string; post: CommunityPost; question: ChoiceQuestion; b
 type Item = StampItem | { key: string; post: null; question: ChoiceQuestion };
 /** Suggested friends between two questions. Chosen when the page is added, so nobody moves while someone is adding them. */
 type PeoplePage = { key: string; people: FeedSuggestions['people'] };
-type Page = Item | PeoplePage;
+/** One of the team's short videos between two questions. `shown`: the round so far, saved once it is on screen. */
+type VideoPage = { key: string; video: ReelVideo; shown: string[] };
+type Page = Item | PeoplePage | VideoPage;
 const isQuestion = (page: Page): page is Item => 'question' in page;
+const isVideo = (page: Page): page is VideoPage => 'video' in page;
 type Reply = { pick: number; ok: boolean; counts: number[] | null; problem?: boolean; /** Answered before this opening. */ earlier?: boolean };
 
 /** Loads the next older page of the feed: the posts I may see, how many were read, and whether there are more. */
@@ -90,6 +95,12 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
   const [aiOpen, setAiOpen] = useState<string | null>(null);
   const [sending, setSending] = useState<ChoiceQuestion | null>(null);
   const [heart, setHeart] = useState(0);
+
+  /** The team's videos seen this time round, so each comes once before any comes again. */
+  const videosShown = useRef<string[]>([]);
+  useEffect(() => { void loadShownVideos().then((shown) => { videosShown.current = shown; }); }, []);
+  /** Sound is off until it is turned on, then stays on for the next videos of this opening. */
+  const [videoSound, setVideoSound] = useState(false);
 
   const scroller = useRef<ScrollView>(null);
   const heights = useRef(new Map<string, number>());
@@ -146,7 +157,9 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
   // ─── Answering ─────────────────────────────────────────────────────
   const here = items[page];
   const current = here && isQuestion(here) ? here : undefined;
-  const friendsPage = here && !isQuestion(here) ? here : undefined;
+  const friendsPage = here && 'people' in here ? here : undefined;
+  const videoPage = here && isVideo(here) ? here : undefined;
+  useEffect(() => { if (videoPage) void saveShownVideos(videoPage.shown); }, [videoPage]);
   const reply = current ? replies[current.key] : undefined;
 
   const loadCounts = useCallback(async (item: StampItem) => {
@@ -173,6 +186,11 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
     }
   }, [loadCounts, onAnswered]);
 
+  const putAfter = (key: string, page: Page) => setItems((list) => {
+    const at = list.findIndex((entry) => entry.key === key);
+    return [...list.slice(0, at + 1), page, ...list.slice(at + 1)];
+  });
+
   function check(item: Item) {
     const pick = picked[item.key];
     if (replies[item.key] || pick === undefined) return;
@@ -184,9 +202,17 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
     // Suggested friends: asked for at the first answer (the list is kept for three days), then a page of them now and then.
     suggestions.want();
     const answered = given.length + 1;
+    if (Platform.OS === 'web' && videoDue(answered)) {
+      const next = pickVideo(REEL_VIDEOS.map((video) => video.id), videosShown.current);
+      const video = REEL_VIDEOS.find((entry) => entry.id === next?.id);
+      if (next && video) {
+        videosShown.current = next.shown;
+        putAfter(item.key, { key: `video:${answered}`, video, shown: next.shown });
+      }
+    }
     if (!peopleDue(answered)) return;
     setItems((list) => {
-      const seen = new Set(list.flatMap((entry) => (isQuestion(entry) ? [] : entry.people.map((person) => person.userId))));
+      const seen = new Set(list.flatMap((entry) => ('people' in entry ? entry.people.map((person) => person.userId) : [])));
       const next = suggestions.people.filter((person) => !seen.has(person.userId) && !suggestions.followed.includes(person.userId)).slice(0, PEOPLE_ON_PAGE);
       const at = list.findIndex((entry) => entry.key === item.key);
       return next.length ? [...list.slice(0, at + 1), { key: `people:${answered}`, people: next }, ...list.slice(at + 1)] : list;
@@ -249,6 +275,7 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
             </>
           ) : null}
           {friendsPage ? <View style={styles.who}><Text style={styles.name}>Suggested friends</Text><Text style={styles.concept}>More friends, more questions</Text></View> : null}
+          {videoPage ? <View style={styles.who}><Text style={styles.name}>From the GrAte Apex team</Text><Text style={styles.concept} numberOfLines={1}>{videoPage.video.title}</Text></View> : null}
         </View>
 
         <View style={styles.stage} onLayout={(event) => setHeight(event.nativeEvent.layout.height)}>
@@ -278,7 +305,7 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
                     onLesson={onClose}
                     onCheck={() => check(item)}
                     onReveal={(optionsTop, boxBottom) => reveal(index, optionsTop, boxBottom)}
-                  /> : <FriendsPage people={item.people} suggestions={suggestions} />}
+                  /> : isVideo(item) ? <ReelVideoPage video={item.video} height={height} active={index === page && !waiting && !sending} near={Math.abs(index - page) <= 1} sound={videoSound} onSound={setVideoSound} /> : <FriendsPage people={item.people} suggestions={suggestions} />}
                 </View>
               ))}
               {/* A new page each time questions arrive: they go in above it, and a browser that is resting on it (while the
@@ -305,7 +332,7 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
         </View>
 
         <View style={[styles.foot, { paddingBottom: 12 + insets.bottom }]}>
-          {counting && current ? <Countdown key={current.key} onDone={() => goTo(page + 1)} /> : friendsPage ? <Text style={styles.hint}>Swipe up for the next question</Text> : current ? <Text style={styles.hint}>{reply ? 'Swipe up for the next question' : 'Swipe up to skip'}</Text> : null}
+          {counting && current ? <Countdown key={current.key} onDone={() => goTo(page + 1)} /> : friendsPage || videoPage ? <Text style={styles.hint}>Swipe up for the next question</Text> : current ? <Text style={styles.hint}>{reply ? 'Swipe up for the next question' : 'Swipe up to skip'}</Text> : null}
         </View>
       </View>
       <StumpComposer question={sending} onClose={() => setSending(null)} />
