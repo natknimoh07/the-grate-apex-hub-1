@@ -55,7 +55,7 @@ export const lungTree: LessonFigure = {
     { id: 'trachea', label: 'Trachea', x: 0.48, y: 0.04 },
     { id: 'right-superior-lobe', label: 'Right superior lobe', x: 0.34, y: 0.28 },
     { id: 'right-middle-lobe', label: 'Right middle lobe', x: 0.3, y: 0.68 },
-    { id: 'right-inferior-lobe', label: 'Right inferior lobe', x: 0.415, y: 0.71 },
+    { id: 'right-inferior-lobe', label: 'Right inferior lobe', x: 0.235, y: 0.84 },
     { id: 'left-superior-lobe', label: 'Left superior lobe', x: 0.69, y: 0.28 },
     { id: 'left-inferior-lobe', label: 'Left inferior lobe', x: 0.73, y: 0.8 },
     { id: 'left-main-bronchus', label: 'Main (primary) bronchus', x: 0.57, y: 0.32 },
