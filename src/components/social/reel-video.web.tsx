@@ -10,16 +10,20 @@ import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
+import { useReelLikes } from '@/data/reel-likes';
 import { reelVideoStill, reelVideoUrl } from '@/data/reel-videos';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 const FILM: CSSProperties = { display: 'block', width: '100%', height: '100%', objectFit: 'contain' };
 
-export function ReelVideoPage({ video, height, active, near, sound, onSound }: ReelVideoPageProps) {
+export function ReelVideoPage({ video, height, active, near, sound, onSound, signedIn, onShare, onHeart }: ReelVideoPageProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const film = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
+  const { likes, problem, like } = useReelLikes(video.id, near && signedIn);
+  const liked = likes?.mine ?? false;
+  const lastTap = useRef(0);
   const [state, setState] = useState<'stopped' | 'playing' | 'ended' | 'failed'>('stopped');
   /** Stopped by a tap: it stays stopped until the next tap. */
   const stopped = useRef(reduceMotion || savingData());
@@ -54,6 +58,17 @@ export function ReelVideoPage({ video, height, active, near, sound, onSound }: R
   }, [active]);
 
   function tap() {
+    // Double tap likes, as on a question. The first tap paused it, so it goes on playing.
+    const now = Date.now();
+    if (signedIn && state !== 'failed' && now - lastTap.current < 320) {
+      lastTap.current = 0;
+      stopped.current = false;
+      play();
+      onHeart?.();
+      if (!liked) void like(true);
+      return;
+    }
+    lastTap.current = now;
     if (state === 'failed') { film.current?.load(); setState('stopped'); }
     stopped.current = state === 'playing';
     if (state === 'playing') film.current?.pause(); else play();
@@ -90,6 +105,19 @@ export function ReelVideoPage({ video, height, active, near, sound, onSound }: R
         )}
         {state === 'failed' ? <Text style={styles.problem}>The video did not load. Check your connection, or swipe up to carry on.</Text> : null}
       </Interactive>
+      <View style={styles.rail} pointerEvents="box-none">
+        {problem ? <Text style={styles.problem}>Your like was not saved. Try again.</Text> : null}
+        {signedIn ? (
+          <Interactive onPress={() => void like(!liked)} accessibilityRole="button" accessibilityState={{ selected: liked }} accessibilityLabel={`${liked ? 'Unlike' : 'Like'} this video${likes ? `, ${likes.count} like${likes.count === 1 ? '' : 's'}` : ''}`} style={styles.railButton}>
+            <Icon name="heart" size={24} color={liked ? colors.error : colors.text} filled={liked} />
+            <Text style={styles.railText}>{likes ? String(likes.count) : 'Like'}</Text>
+          </Interactive>
+        ) : null}
+        <Interactive onPress={onShare} accessibilityRole="button" accessibilityLabel="Share this video" style={styles.railButton}>
+          <Icon name="share" size={24} color={colors.text} />
+          <Text style={styles.railText}>Share</Text>
+        </Interactive>
+      </View>
       <Interactive onPress={toggleSound} accessibilityRole="button" accessibilityLabel={sound ? 'Turn the sound off' : 'Turn the sound on'} style={styles.sound}>
         <Icon name={sound ? 'volume' : 'volumeOff'} size={20} color={colors.onPrimary} />
         {sound ? null : <Text style={styles.pillText}>Tap for sound</Text>}
@@ -105,6 +133,9 @@ function createStyles(colors: ThemeColors) {
     pill: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 48, paddingHorizontal: 20, borderRadius: 24, backgroundColor: colors.primary },
     pillText: { fontSize: 15, fontWeight: '700', color: colors.onPrimary },
     problem: { maxWidth: 280, padding: 12, borderRadius: 12, fontSize: 14, lineHeight: 20, textAlign: 'center', color: colors.text, backgroundColor: colors.surfaceElevated },
+    rail: { position: 'absolute', right: 14, bottom: 64, alignItems: 'flex-end', gap: 10 },
+    railButton: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceElevated },
+    railText: { fontSize: 11, lineHeight: 14, color: colors.text },
     sound: { position: 'absolute', right: 14, bottom: 10, minHeight: 44, minWidth: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 12, borderRadius: 22, backgroundColor: colors.primary },
   });
 }

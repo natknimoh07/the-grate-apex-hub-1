@@ -109,6 +109,8 @@ export const routes = {
       ? (`/learn/quiz${query({ topic: topicId, attempt: Date.now() })}` as Href)
       : fallback('topicQuiz', '/learn'),
 
+  /** One of the team's short videos on its own page, open to everyone (app/watch.tsx). */
+  teamVideo: (video: string) => `/watch${query({ v: video })}` as Href,
   practice: (questionIds: string[], from: { lessonId?: string; topicId?: string } = {}) =>
     questionIds.length > 0
       ? (`/learn/quiz${query({

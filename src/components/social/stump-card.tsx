@@ -418,7 +418,8 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
   );
 }
 
-function PickRow({ label, detail, on, onPress, leading, trailing }: { label: string; detail?: string; on: boolean; onPress: () => void; leading: ReactNode; trailing?: ReactNode }) {
+/** A friend or group to tick, here and when a video is sent (reel-share.tsx). */
+export function PickRow({ label, detail, on, onPress, leading, trailing }: { label: string; detail?: string; on: boolean; onPress: () => void; leading: ReactNode; trailing?: ReactNode }) {
   const styles = useThemedStyles(createStyles);
   return (
     <Interactive onPress={onPress} accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={label} style={styles.pickRow}>

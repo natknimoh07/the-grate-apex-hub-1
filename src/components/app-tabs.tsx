@@ -34,7 +34,7 @@ export default function AppTabs() {
   // Unauthenticated screens (login, forgot password, set new password) must
   // not show the authenticated navigation. The auth guard already keeps
   // signed-out users on /login; this simply hides the shell around it.
-  const isAuthRoute = ['login', 'onboarding', 'privacy', 'terms'].includes(segments[0] as string);
+  const isAuthRoute = ['login', 'onboarding', 'privacy', 'terms', 'watch'].includes(segments[0] as string);
   const isWidgetRoute = segments[0] === 'widget';
   const noBottomBar = hidesBottomBar(segments);
 
@@ -83,6 +83,7 @@ export default function AppTabs() {
         <Tabs.Screen name="choose-experience" options={{ href: null }} />
         <Tabs.Screen name="privacy" options={{ href: null }} />
         <Tabs.Screen name="terms" options={{ href: null }} />
+        <Tabs.Screen name="watch" options={{ href: null }} />
           <Tabs.Screen name="widget" options={{ href: null }} />
         <Tabs.Screen name="social/friends" options={{ href: null }} />
           <Tabs.Screen name="social/person" options={{ href: null }} />

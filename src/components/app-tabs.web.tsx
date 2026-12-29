@@ -89,7 +89,7 @@ export default function AppTabs() {
   const barLocked = useTabBarLocked(); // the atlas in full screen: no bottom bar over it
 
   // Unauthenticated screens must not show the authenticated navigation.
-  const isAuthRoute = ['login', 'onboarding', 'privacy', 'terms'].includes(segments[0] as string);
+  const isAuthRoute = ['login', 'onboarding', 'privacy', 'terms', 'watch'].includes(segments[0] as string);
   const params = useGlobalSearchParams<{ friend?: string; group?: string }>();
   const inChat = segments.join('/') === 'social/message' && Boolean(params.friend || params.group);
   const isWidgetRoute = segments[0] === 'widget';
@@ -161,6 +161,7 @@ export default function AppTabs() {
           <Tabs.Screen name="choose-experience" options={{ href: null }} />
           <Tabs.Screen name="privacy" options={{ href: null }} />
           <Tabs.Screen name="terms" options={{ href: null }} />
+          <Tabs.Screen name="watch" options={{ href: null }} />
           <Tabs.Screen name="widget" options={{ href: null }} />
           <Tabs.Screen name="social/friends" options={{ href: null }} />
           <Tabs.Screen name="social/person" options={{ href: null }} />

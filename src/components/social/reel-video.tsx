@@ -10,6 +10,11 @@ export type ReelVideoPageProps = {
   near: boolean;
   sound: boolean;
   onSound: (on: boolean) => void;
+  /** Only a signed-in learner can like. */
+  signedIn: boolean;
+  onShare: () => void;
+  /** Double tapped: show the big heart. */
+  onHeart?: () => void;
 };
 
 /** Team videos are shown on the web app only (question-reel.tsx adds no video pages elsewhere). */

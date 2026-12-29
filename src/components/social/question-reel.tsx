@@ -16,6 +16,7 @@ import { QuestionReportLink } from '@/components/learning/question-report';
 import { explainItem } from '@/components/question-card';
 import { PersonAvatar } from '@/components/social/profile-card';
 import { ReelVideoPage } from '@/components/social/reel-video';
+import { ReelShareSheet } from '@/components/social/reel-share';
 import { StumpComposer } from '@/components/social/stump-card';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
@@ -101,6 +102,7 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
   useEffect(() => { void loadShownVideos().then((shown) => { videosShown.current = shown; }); }, []);
   /** Sound is off until it is turned on, then stays on for the next videos of this opening. */
   const [videoSound, setVideoSound] = useState(false);
+  const [sharing, setSharing] = useState<ReelVideo | null>(null);
 
   const scroller = useRef<ScrollView>(null);
   const heights = useRef(new Map<string, number>());
@@ -305,7 +307,7 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
                     onLesson={onClose}
                     onCheck={() => check(item)}
                     onReveal={(optionsTop, boxBottom) => reveal(index, optionsTop, boxBottom)}
-                  /> : isVideo(item) ? <ReelVideoPage video={item.video} height={height} active={index === page && !waiting && !sending} near={Math.abs(index - page) <= 1} sound={videoSound} onSound={setVideoSound} /> : <FriendsPage people={item.people} suggestions={suggestions} />}
+                  /> : isVideo(item) ? <ReelVideoPage video={item.video} height={height} active={index === page && !waiting && !sharing} near={Math.abs(index - page) <= 1} sound={videoSound} onSound={setVideoSound} signedIn={Boolean(ownId)} onShare={() => setSharing(item.video)} onHeart={() => setHeart((count) => count + 1)} /> : <FriendsPage people={item.people} suggestions={suggestions} />}
                 </View>
               ))}
               {/* A new page each time questions arrive: they go in above it, and a browser that is resting on it (while the
@@ -336,6 +338,7 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
         </View>
       </View>
       <StumpComposer question={sending} onClose={() => setSending(null)} />
+      <ReelShareSheet video={sharing} onClose={() => setSharing(null)} />
     </Modal>
   );
 }

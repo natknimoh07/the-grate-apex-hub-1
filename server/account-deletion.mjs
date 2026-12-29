@@ -187,6 +187,14 @@ export async function deleteFromProject({ db, FieldValue, name, username }, uid,
   for (const path of [`battleStats/${uid}`, `battleProfiles/${uid}`]) await gone(db.doc(path));
   for (const mockId of scheduledMockIds) await gone(db.doc(`scheduledMockAttempts/${mockId}/learners/${uid}`));
 
+  // Likes on the team's short videos (server/reel-likes.mjs).
+  if (name === 'grate-apex-4') {
+    for (const like of (await db.collection('reelLikes').where('uid', '==', uid).get()).docs) {
+      await like.ref.delete();
+      documents += 1;
+    }
+  }
+
   // Chats and groups (grate-apex-6): the same as in the main project, plus the copy marker.
   if (name === 'grate-apex-6') {
     for (const group of (await db.collection('groups').where('memberUids', 'array-contains', uid).get()).docs) {

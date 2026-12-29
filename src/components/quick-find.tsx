@@ -18,7 +18,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { freshLink } from '@/lib/routes';
 
 const SUGGESTED = SUGGESTED_IDS.map((id) => FIXED_ITEMS.find((item) => item.id === id)).filter((item): item is FindItem => Boolean(item));
-const CLOSED_ON = ['login', 'onboarding', 'privacy', 'terms', 'widget', 'games'];
+const CLOSED_ON = ['login', 'onboarding', 'privacy', 'terms', 'watch', 'widget', 'games'];
 
 /**
  * "Find anything": one search for the learner's courses, topics and lessons, the study tools, the

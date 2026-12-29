@@ -26,6 +26,7 @@ import { presenceServiceAccount } from './_presence-project.mjs';
 import { CHAT_ACTIONS, handleChatAction } from './_chat-home.mjs';
 import { FEED_ACTIONS, feedHomeAccount, handleFeedAction } from './_feed-home.mjs';
 import { handleStampAction, STAMP_ACTIONS } from '../server/stamp-results.mjs';
+import { handleReelAction, REEL_ACTIONS } from '../server/reel-likes.mjs';
 import { realUsername } from './_real-username.mjs';
 import { ALERTS_ACTIONS, alertsHomeAccount, alertsHomeIsEight, handleAlertsAction } from './_alerts-home.mjs';
 import { ADMIN_ACTIONS, handleAdminAction } from './_admin-tools.mjs';
@@ -282,6 +283,12 @@ export default async function handler(req, res) {
   // How many people chose each option of a stamp, for those who answered it (server/stamp-results.mjs).
   if (STAMP_ACTIONS.has(body.action)) {
     const result = await handleStampAction({ mainAdmin: admin, uid, body });
+    return res.status(result.status).json(result.body);
+  }
+
+  // Likes on the team's short videos (server/reel-likes.mjs).
+  if (REEL_ACTIONS.has(body.action)) {
+    const result = await handleReelAction({ db: scheduledMockAdmin?.db ?? null, uid, body });
     return res.status(result.status).json(result.body);
   }
 
