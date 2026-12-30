@@ -16,9 +16,9 @@ export const REEL_VIDEOS: readonly ReelVideo[] = [
   { id: 'study-games-film', title: 'Med Term Scramble and Pathway Lab', file: 'study-games-film-v1' },
   { id: 'ways-to-study-film', title: 'Four ways to study a lesson', file: 'ways-to-study-film-v1' },
   { id: 'study-page-film', title: 'The Study page: 33 days to the exam', file: 'study-page-film-v1' },
-  { id: 'which-one-is-it', title: 'Micro drills: which one is it?', file: 'which-one-is-it-v1' },
-  { id: 'question-reels', title: 'Full-screen questions: start swiping', file: 'question-reels-v1' },
-  { id: 'practice-tools', title: 'Every practice tool and a daily plan', file: 'practice-tools-v1' },
+  { id: 'which-one-is-it', title: 'Micro drills: which one is it?', file: 'which-one-is-it-v2' },
+  { id: 'question-reels', title: 'Full-screen questions: start swiping', file: 'question-reels-v2' },
+  { id: 'practice-tools', title: 'Every practice tool and a daily plan', file: 'practice-tools-v2' },
   // Take this one out when HB3 opens.
   { id: 'hb3-coming-soon', title: 'HB3 is coming soon', file: 'hb3-coming-soon-v1' },
 ];
