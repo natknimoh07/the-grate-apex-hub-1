@@ -10,6 +10,7 @@ import { chatListPrefs, isChatMuted, onChatListPrefsChanged } from '@/data/chat-
 import { listMyConversations, onMyChatsChanged } from '@/data/community';
 import type { AppNotification } from '@/data/notifications';
 import { auth } from '@/lib/firebase';
+import { chatHref } from '@/lib/chat-links';
 
 let items: AppNotification[] = [];
 const listeners = new Set<() => void>();
@@ -31,7 +32,7 @@ export async function refreshMessageNotifications() {
         title: chat.otherName ? `New message from @${chat.otherName}` : 'New message',
         body: chat.lastText === 'Voice note' ? 'Sent you a recording' : chat.lastText,
         at: chat.lastAt,
-        href: `/social/message?friend=${encodeURIComponent(chat.otherId)}&name=${encodeURIComponent(chat.otherName ?? 'Friend')}` as Href,
+        href: chatHref('friend', chat.otherId, chat.otherName) as Href,
         icon: 'comment',
         tone: 'primary',
       }));

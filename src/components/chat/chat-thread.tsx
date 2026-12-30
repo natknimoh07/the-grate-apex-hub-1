@@ -41,6 +41,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { uploadMedia, uploadVoiceNote, type Media } from '@/lib/media';
 import { announceGroupMessage, announceMessage } from '@/lib/web-push';
 import { friendlyError } from '@/lib/errors';
+import { chatHref } from '@/lib/chat-links';
 
 const EMOJI = ['😀', '😂', '🥹', '😍', '😎', '🤔', '😴', '😭', '🔥', '❤️', '👍', '🙏', '🎉', '📚', '🧠', '💯', '✅', '🩺'];
 const STATUS_LABEL: Record<MessageStatus, string> = { sent: 'Sent', delivered: 'Delivered', read: 'Seen' };
@@ -577,7 +578,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
               ))}
             </View>
             <MenuRow icon="reply" label="Reply" onPress={() => startReply(menu)} />
-            {isGroup && menu.sender_id !== user?.id ? <MenuRow icon="comment" label={`Reply privately to ${senderName(menu)}`} onPress={() => { setMenu(null); router.push({ pathname: '/social/message', params: { friend: menu.sender_id, name: senderName(menu) } } as never); }} /> : null}
+            {isGroup && menu.sender_id !== user?.id ? <MenuRow icon="comment" label={`Reply privately to ${senderName(menu)}`} onPress={() => { setMenu(null); router.push(chatHref('friend', menu.sender_id, senderName(menu)) as never); }} /> : null}
             <MenuRow icon="forward" label="Forward" onPress={() => { setForward(menu); setMenu(null); }} />
             {menu.body && isWeb ? <MenuRow icon="copy" label="Copy" onPress={() => void copy(menu)} /> : null}
             <MenuRow icon="star" label={chatId && isStarred(prefs, chatId, menu.id) ? 'Unstar' : 'Star'} onPress={() => { toggleStar(chatId!, menu.id); setMenu(null); }} />

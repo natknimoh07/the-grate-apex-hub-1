@@ -18,11 +18,12 @@ import { personName, useSocial } from '@/data/social';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { friendlyError } from '@/lib/errors';
+import { chatHref } from '@/lib/chat-links';
 
 // A group opens as its group chat in Messages, where Group info lists the
 // members and the owner can add more.
 function groupChatHref(group: { id: string; name: string }) {
-  return `/social/message?group=${encodeURIComponent(group.id)}&name=${encodeURIComponent(group.name)}` as Href;
+  return chatHref('group', group.id, group.name) as Href;
 }
 
 export default function StudyGroupsScreen() {

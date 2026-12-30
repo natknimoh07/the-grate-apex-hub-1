@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 
+import { withoutName } from '@/lib/chat-links';
 import { isNotOurCrash } from '@/lib/crash-filter';
 import { auth } from '@/lib/firebase';
 import { API_BASE } from '@/lib/live-site';
@@ -19,7 +20,7 @@ export function reportCrash(error: unknown, where: string, extra?: string) {
     const signature = `${problem.name}: ${problem.message}`.slice(0, 300);
     if (sent.has(signature) || sent.size >= MAX_PER_VISIT) return;
     sent.add(signature);
-    const page = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.pathname + window.location.search : '';
+    const page = Platform.OS === 'web' && typeof window !== 'undefined' ? withoutName(window.location.pathname + window.location.search) : '';
     void fetch(`${API_BASE}/api/crash-report`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },

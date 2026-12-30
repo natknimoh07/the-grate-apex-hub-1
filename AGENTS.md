@@ -840,6 +840,8 @@ The full redesign rationale is in `docs/redesign-notes.md`.
 * **Vercel Web Analytics**: the script tag in `src/app/+html.tsx` (served by Vercel, no package); `public/sw.js` lets `/_vercel/` go straight to the network. Switched on in Vercel → Analytics. The free plan stops collecting after 50,000 events a month (paused on 2026-11-28 and 2026-12-11).
 * **Cloudflare Web Analytics** (owner, 2026-12-12: free, Cloudflare lists no monthly page view limit): the beacon script tag in `src/app/+html.tsx`, with the site token in `CLOUDFLARE_ANALYTICS_TOKEN` (not a secret). It follows moves between screens by itself. The service worker never touches it (it only handles this site's own requests). Data: Cloudflare → Web Analytics.
 
+* **What the privacy policy promises** (owner, 2026-12-30): `src/app/privacy.tsx` says how app use is counted, what crash reports hold, what AI providers get and what other learners can see. When any of that changes, change the policy in the same push, with its date. No page address may hold a person's name, because the visit counters and crash reports read addresses: make chat links with `chatHref` (`src/lib/chat-links.ts`), which remembers the name in memory only. `tests/privacy-promises.test.mjs`.
+
 ### Crash reports (2026-10-25)
 
 * Every page is wrapped in `CrashBoundary` (`src/components/crash-boundary.tsx`, through the tabs' `screenLayout` in both `app-tabs` files): a crash shows "Something went wrong" with Reload / Go to Study, the navigation stays, and a new page clears it.

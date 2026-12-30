@@ -16,6 +16,7 @@ import { personName, useSocial } from '@/data/social';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { friendlyError } from '@/lib/errors';
+import { chatHref } from '@/lib/chat-links';
 
 const MAX_MEMBERS = GROUP_MAX_MEMBERS; // you included
 
@@ -117,7 +118,7 @@ export function NewGroupSheet({ visible, onClose }: { visible: boolean; onClose:
     try {
       const { id, failed } = await createGroup({ name, description, memberUids: picked });
       close();
-      router.push(`/social/message?group=${encodeURIComponent(id)}&name=${encodeURIComponent(name.trim())}` as Href);
+      router.push(chatHref('group', id, name) as Href);
       if (failed.length) setError(`${failed.length} could not be added.`);
     } catch (problem) {
       setError(friendlyError(problem, 'The group could not be created.'));

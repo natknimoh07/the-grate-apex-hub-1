@@ -227,7 +227,7 @@ export default async function handler(req, res) {
       title: `@${name} in ${String(group.name ?? 'your group').slice(0, 40)}`,
       body: text,
       tag: `group:${groupId}`,
-      href: `/social/message?group=${encodeURIComponent(groupId)}&name=${encodeURIComponent(String(group.name ?? 'Group'))}`,
+      href: `/social/message?group=${encodeURIComponent(groupId)}`,
     };
     const others = members.filter((uid) => uid !== sender && /^[A-Za-z0-9]{6,64}$/.test(uid));
     const counts = await Promise.all(others.map(async (uid) => deliver(await person(uid), 'messages', payload)));
@@ -480,7 +480,7 @@ export default async function handler(req, res) {
     title: username ? `New message from @${username}` : 'New message',
     body: text,
     tag: `chat:${chatId}`,
-    href: `/social/message?friend=${encodeURIComponent(sender)}&name=${encodeURIComponent(username ?? 'Friend')}`,
+    href: `/social/message?friend=${encodeURIComponent(sender)}`,
   });
   return res.status(200).json({ sent });
 }

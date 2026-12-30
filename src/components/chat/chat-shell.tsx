@@ -13,6 +13,7 @@ import { webStyle } from '@/components/ui/web';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { usePageZoomPreference } from '@/data/settings';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { chatHref } from '@/lib/chat-links';
 
 // The part of the screen not covered by the phone keyboard (web only).
 const viewport = () => (Platform.OS === 'web' && typeof window !== 'undefined' ? window.visualViewport : null);
@@ -54,12 +55,12 @@ export function ChatShell({ friendId, groupId, name }: { friendId?: string | nul
   // An open chat needs a way back to the chats list (the chevron beside the profile picture).
   const onBack = () => goBack('/social/messages' as Href);
   const open = (id: string, label: string) => {
-    const href = `/social/message?friend=${encodeURIComponent(id)}&name=${encodeURIComponent(label)}` as Href;
+    const href = chatHref('friend', id, label) as Href;
     if (wide && (friendId || groupId)) router.replace(href);
     else router.push(href);
   };
   const openGroup = (id: string, label: string) => {
-    const href = `/social/message?group=${encodeURIComponent(id)}&name=${encodeURIComponent(label)}` as Href;
+    const href = chatHref('group', id, label) as Href;
     if (wide && (friendId || groupId)) router.replace(href);
     else router.push(href);
   };
