@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-30-rewards-explained",
+      "date": "2026-12-30",
+      "title": "Streaks, freezes, boosts and coins, explained",
+      "points": [
+        "Earn a freeze, a boost or a longer streak and the app now shows you what it does and how to use it.",
+        "XP boosts wait for you. Press Use now and the clock starts.",
+        "Apex Coins have a new look on Home. Tap yours to see what they are for."
+      ]
+    },
+    {
       "id": "2026-12-30-privacy-policy",
       "date": "2026-12-30",
       "title": "A clearer Privacy Policy",

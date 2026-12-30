@@ -59,7 +59,7 @@ export default function ProgressScreen() {
   const { progress, inputs, quizzes, attempts, reviews, now } = useLearning();
   const phone = useLayoutWidth() < 700;
   const powerups = usePowerups();
-  // Single-use power-ups apply automatically; timed boosts (achievement rewards) wait for activation.
+  // Single-use power-ups apply automatically; timed boosts (achievement rewards) wait until the learner starts them.
   const singleUse = powerups.filter((powerup) => powerup.kind !== 'timed');
   const timedBoosts = powerups.filter((powerup) => powerup.kind === 'timed');
   const [showAll, setShowAll] = useState(false);
@@ -149,8 +149,8 @@ export default function ProgressScreen() {
       <LevelProgressCard xp={progress.xp} />
 
       <Card style={styles.card}>
-        <SectionHeader title="Power-ups" subtitle={`${singleUse.length} ready${timedBoosts.length ? ` · ${timedBoosts.length} timed boost${timedBoosts.length === 1 ? '' : 's'} to activate` : ''}`} style={styles.noMargin} />
-        <Text style={styles.meta}>Your strongest boost is used on your next lesson or quiz.</Text>
+        <SectionHeader title="Power-ups" subtitle={`${singleUse.length} ready${timedBoosts.length ? ` · ${timedBoosts.length} timed boost${timedBoosts.length === 1 ? '' : 's'} waiting` : ''}`} style={styles.noMargin} />
+        <Text style={styles.meta}>Your strongest boost is used by itself on your next lesson or quiz. Timed boosts wait until you start them.</Text>
         {singleUse.length > 0 ? (
           <View style={styles.powerupRow}>
             {[1.5, 2, 2.5, 3].map((multiplier) => {
@@ -160,7 +160,7 @@ export default function ProgressScreen() {
           </View>
         ) : <Text style={styles.muted}>Finish a lesson or quiz to earn your first boost.</Text>}
         <Text style={styles.meta}>Streak boosts come at 7, 15, 30, 60, 90, 100, 150, 200, 365, 500 and 1,000 days.</Text>
-        {timedBoosts.length > 0 ? <Button label="Activate timed boosts in Achievements" variant="ghost" size="sm" onPress={() => router.push('/achievements' as Href)} /> : null}
+        {timedBoosts.length > 0 ? <Button label="Start a timed boost" variant="ghost" size="sm" onPress={() => router.push('/achievements' as Href)} /> : null}
       </Card>
 
       <Card style={styles.card}>

@@ -24,8 +24,8 @@ export function GiftBoostSheet({ visible, onClose, boostId }: { visible: boolean
   const social = useSocial();
   const inventory = usePowerups();
   const running = useActiveBoost();
-  // The boost running now can be given too (boosts start as soon as you get them, so it is
-  // often the only one you have): what is left of it goes to the friend.
+  // The boost running now can be given too (it may be the only
+  // one you have): what is left of it goes to the friend.
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (!visible || !running) return;

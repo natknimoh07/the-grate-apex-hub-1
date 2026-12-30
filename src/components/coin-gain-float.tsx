@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Animated, { runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 
+import { RewardArt } from '@/components/reward-art';
 import { Text } from '@/components/ui/text';
 import { MOTION, SPRING } from '@/constants/motion';
 import { elevation, type ThemeColors } from '@/constants/theme';
@@ -79,10 +80,7 @@ export function CoinGainFloat() {
         accessibilityLabel={`Earned ${current.amount} Apex Coins. ${current.label}`}
         style={[styles.pill, elevation(colors, 3), pillStyle]}
       >
-        <View style={styles.coin}>
-          <Image source={require('@/assets/images/grateapex-mark-letters.png')} style={styles.logoLayer} tintColor="#0A1F5C" resizeMode="contain" />
-          <Image source={require('@/assets/images/grateapex-mark-gold.png')} style={styles.logoLayer} resizeMode="contain" />
-        </View>
+        <RewardArt name="coin" size={36} />
         <View style={styles.text}>
           <Text style={styles.amount}>+{current.amount.toLocaleString()} Apex Coins</Text>
           <Text style={styles.label} numberOfLines={1}>{current.label}</Text>
@@ -96,8 +94,6 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     overlay: { position: 'absolute', top: 18, left: 0, right: 0, alignItems: 'center', zIndex: 60 },
     pill: { flexDirection: 'row', alignItems: 'center', gap: 10, maxWidth: '92%', paddingVertical: 8, paddingLeft: 8, paddingRight: 16, borderRadius: 999, backgroundColor: colors.surface, borderWidth: 1.5, borderColor: colors.accent },
-    coin: { width: 34, height: 34, borderRadius: 17, backgroundColor: colors.accent, borderWidth: 2, borderColor: colors.accentText, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-    logoLayer: { position: 'absolute', width: 23, height: 19 },
     text: { flexShrink: 1 },
     amount: { fontSize: 15, fontWeight: '800', color: colors.accentText },
     label: { fontSize: 12, color: colors.textSecondary },
