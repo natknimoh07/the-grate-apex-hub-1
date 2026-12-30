@@ -8,18 +8,21 @@ import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import { VideoPlayer } from '@/components/ui/video-player';
 import { ZoomPane } from '@/components/ui/zoom-pane';
+import { type ThemeColors } from '@/constants/theme';
+import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { useCloseOnBack } from '@/lib/close-on-back';
 import type { Media } from '@/lib/media';
 
 /** A chat's photos and videos full screen, inside the app: pinch to zoom, arrows for the others. */
 export function MediaViewer({ items, start, onClose }: { items: readonly Media[]; start: number; onClose: () => void }) {
   const [index, setIndex] = useState(start);
+  const styles = useThemedStyles(createStyles);
   const { height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   useCloseOnBack(true, onClose);
   const item = items[index];
   if (!item) return null;
-  const room = Math.max(240, height - insets.top - insets.bottom - 140);
+  const room = Math.max(240, height - insets.top - insets.bottom - 220);
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <View style={[styles.page, { paddingTop: insets.top + 8, paddingBottom: insets.bottom + 8 }]}>
@@ -47,18 +50,22 @@ export function MediaViewer({ items, start, onClose }: { items: readonly Media[]
 }
 
 function Round({ icon, label, onPress }: { icon: IconName; label: string; onPress: () => void }) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
   return (
     <Interactive onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={styles.round}>
-      <Icon name={icon} size={20} color="#FFFFFF" />
+      <Icon name={icon} size={20} color={colors.text} />
     </Interactive>
   );
 }
 
-const styles = StyleSheet.create({
-  page: { flex: 1, backgroundColor: '#050608', paddingHorizontal: 10, gap: 8 },
-  bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  count: { color: '#FFFFFF', fontSize: 13 },
-  stage: { flex: 1, justifyContent: 'center', overflow: 'hidden' },
-  round: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.14)' },
-  gap: { width: 44, height: 44 },
-});
+function createStyles(colors: ThemeColors) {
+  return StyleSheet.create({
+    page: { flex: 1, backgroundColor: colors.background, paddingHorizontal: 10, gap: 8 },
+    bar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    count: { color: colors.text, fontSize: 13 },
+    stage: { flex: 1, justifyContent: 'center' },
+    round: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceMuted },
+    gap: { width: 44, height: 44 },
+  });
+}

@@ -6,8 +6,10 @@ import Svg, { Path } from 'react-native-svg';
 
 import { ReportSheet, type ReportTarget } from '@/components/social/report-sheet';
 import { openProfileCard, PersonAvatar } from '@/components/social/profile-card';
+import { BestieLevelUp, BestiesSheet } from '@/components/social/besties-sheet';
 import { ChatBackdrop } from '@/components/chat/chat-backdrop';
 import { ChatText } from '@/components/chat/chat-text';
+import { ClosenessBar } from '@/components/chat/closeness-bar';
 import { MediaViewer } from '@/components/chat/media-viewer';
 import { GroupInfoSheet } from '@/components/chat/group-info';
 import { canSwipe, SwipeToReply } from '@/components/chat/swipe-to-reply';
@@ -26,6 +28,7 @@ import { VerifiedBadge } from '@/components/ui/verified-badge';
 import { webStyle } from '@/components/ui/web';
 import { Radius, ReadReceiptBlues, Type, type ThemeColors } from '@/constants/theme';
 import { hideMessage, isHidden, isStarred, previewOf, REACTIONS, reactToMessage, type ReplyRef, sendChatMessage, setTyping, toggleStar, togglePin, uploadChatDocument, useChatPrefs } from '@/data/chat';
+import { closenessOf } from '@/data/besties-rules';
 import { dayName, nearBottom, placeMessages } from '@/data/chat-layout';
 import { contrastRatio } from '@/data/contrast';
 import { deleteCommunityMessage, getOrCreateFriendConversation, markConversationSeen, messageStatus, sendVoiceNote, VOICE_NOTE_MAX_SECONDS, watchConversationMessages, watchConversationMeta, type CommunityMessage, type ConversationMeta, type MessageStatus } from '@/data/community';
@@ -36,8 +39,8 @@ import { StumpById, StumpComposer, StumpUnavailable } from '@/components/social/
 import type { PollDef } from '@/data/polls';
 import type { ChoiceQuestion } from '@/data/questions';
 import { answerChatStump, chatStumpAnswers, pickStumpQuestion, type StumpAnswer, watchGroupStumpAnswers } from '@/data/stumps';
-import { type FriendStreakStatus, todaysStreakKey } from '@/data/friend-streaks';
-import { loadFriendStreak } from '@/data/friend-streak-store';
+import { todaysStreakKey } from '@/data/friend-streaks';
+import { type FriendBond, loadFriendStreak } from '@/data/friend-streak-store';
 import { usePrivacyPreferences } from '@/data/settings';
 import { personName, useSocial } from '@/data/social';
 import { useAuth } from '@/hooks/use-auth';
@@ -162,7 +165,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   const pinned = pinnedId ? visible.find((message) => message.id === pinnedId) : undefined;
   // Friend streak: from the chat's recent days (not just the messages on screen),
   // reloaded only when today's part changes (the first stump from either of you).
-  const [streakInfo, setStreakInfo] = useState<FriendStreakStatus | null>(null);
+  const [streakInfo, setStreakInfo] = useState<FriendBond | null>(null);
   const [streakTick, setStreakTick] = useState(0);
   const streakKey = useMemo(() => todaysStreakKey(messages, me), [messages, me]);
   useEffect(() => {
@@ -172,9 +175,18 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
     return () => { live = false; };
   }, [isGroup, friendId, me, streakKey, streakTick]);
   const streak = streakInfo?.streak ?? 0;
+  // How close we are (data/besties-rules.ts): the messages on screen are the newest, the
+  // loaded value reaches further back; the fuller of the two counts. No extra reads.
+  const [bestiesOpen, setBestiesOpen] = useState(false);
+  const closeness = useMemo(() => {
+    if (isGroup || !me || !streakInfo) return null;
+    const live = closenessOf(messages.map((message) => ({ sender_id: message.sender_id, created_at: message.created_at, stump: message.share?.kind === 'stump', answer: message.share?.kind === 'stumpAnswer' })), me, friendId);
+    const loaded = streakInfo.closeness;
+    return live.points >= loaded.points ? live : { ...loaded, today: live.today };
+  }, [isGroup, me, friendId, messages, streakInfo]);
   const streakNotice = useStreakNoticeHidden(isGroup ? '' : friendId, streakInfo);
   const typing = Boolean(meta?.otherTyping && now() - meta.otherTyping < 7000);
-  const presence = isGroup ? `${group?.memberUids.length ?? 0} members${group?.description ? ` · ${group.description}` : ''}` : typing ? 'typing…' : meta?.otherOnline ? 'Active now' : meta?.otherLastSeen ? `Active ${ago(meta.otherLastSeen)}` : 'Messages with your friend';
+  const presence = isGroup ? `${group?.memberUids.length ?? 0} members${group?.description ? ` · ${group.description}` : ''}` : typing ? 'typing…' : meta?.otherOnline ? 'Active now' : meta?.otherLastSeen ? `Active ${ago(meta.otherLastSeen)}` : '';
   const last = visible[visible.length - 1];
   const lastMine = last && last.sender_id === user?.id ? last : null;
   const byId = new Map(messages.map((message) => [message.id, message]));
@@ -535,7 +547,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
                 <Icon name="chevronLeft" size={24} color={colors.text} strokeWidth={2.2} />
               </Interactive>
             ) : null}
-            {isGroup ? <Avatar name={title} size={42} ring="gold" /> : <PersonAvatar uid={friendId} uri={friend?.avatarUrl ?? null} name={title} size={42} status={meta?.otherOnline ? 'online' : null} />}
+            {isGroup ? <Avatar name={title} size={42} ring="gold" /> : <PersonAvatar uid={friendId} uri={friend?.avatarUrl ?? null} name={title} size={42} ring={closeness?.level?.id === 'bestie' ? 'gold' : undefined} status={meta?.otherOnline ? 'online' : null} />}
             <View style={styles.headText}>
               <View style={styles.nameRow}>
                 <Text style={styles.headName} numberOfLines={1}>{title}</Text>
@@ -553,11 +565,12 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
                   </Interactive>
                 ) : null}
               </View>
-              <Text style={[styles.presence, typing && styles.typing]} numberOfLines={1}>{presence}</Text>
+              {presence ? <Text style={[styles.presence, typing && styles.typing]} numberOfLines={1}>{presence}</Text> : null}
             </View>
             <Interactive onPress={() => { setSearching((value) => !value); setSearch(''); }} accessibilityRole="button" accessibilityLabel="Search in this chat" style={styles.headButton}><Icon name="search" size={20} color={colors.text} /></Interactive>
             <Interactive onPress={() => (isGroup ? setGroupInfo(true) : openProfileCard(friendId))} accessibilityRole="button" accessibilityLabel={isGroup ? 'Group info' : `${title}'s profile`} style={styles.headButton}><Icon name="info" size={20} color={colors.text} /></Interactive>
           </View>
+          {closeness ? <ClosenessBar closeness={closeness} onPress={() => setBestiesOpen(true)} /> : null}
           {!isGroup ? <FriendStreakNotice status={streakInfo} friendId={friendId} friendName={title} onChanged={() => setStreakTick((n) => n + 1)} hidden={streakNotice.hidden} onHide={streakNotice.hide} /> : null}
           </View>
           {searching ? <TextInput value={search} onChangeText={setSearch} placeholder="Search messages" placeholderTextColor={colors.textTertiary} accessibilityLabel="Search messages" style={styles.search} autoFocus /> : null}
@@ -684,6 +697,12 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
         }) : null}
       </Sheet>
 
+      {!isGroup && me ? (
+        <>
+          <BestiesSheet visible={bestiesOpen} onClose={() => setBestiesOpen(false)} friend={title} closeness={closeness} />
+          <BestieLevelUp me={me} friendId={friendId} friend={title} level={closeness?.level ?? null} />
+        </>
+      ) : null}
       {viewer ? <MediaViewer items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} /> : null}
 
       {/* Forward to a friend */}

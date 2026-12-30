@@ -1,6 +1,7 @@
 // Friend streaks, loaded and protected (rules: data/friend-streaks.ts).
 //
-//   load     the chat's recent messages (newest STREAK_WINDOW_DAYS days) plus the
+//   load     also how close the two are (data/besties-rules.ts), from the same messages:
+//            the chat's recent messages (newest STREAK_WINDOW_DAYS days) plus the
 //            days already covered by a freeze or restore, saved for both
 //            friends in friendStreaks/{chatId} (chat id = the two uids, sorted).
 //   protect  covers the missed days of a recently ended streak, paid with the
@@ -8,6 +9,7 @@
 import { arrayUnion, collection, doc, getDoc, getDocs, orderBy, query, serverTimestamp, setDoc, Timestamp, where } from 'firebase/firestore';
 
 import { refundApexCoins, spendApexCoins } from '@/data/apex-coins';
+import { type Closeness, closenessOf } from '@/data/besties-rules';
 import { friendStreakStatus, type FriendStreakStatus } from '@/data/friend-streaks';
 import { RESTORE_COST } from '@/data/learning/streak-rules';
 import { spendStreakFreezes, streakProtection } from '@/data/progress';
@@ -19,12 +21,15 @@ const CACHE_MS = 5 * 60_000;
 
 export const friendChatId = (a: string, b: string) => [a, b].sort().join('_');
 
-const cache = new Map<string, { at: number; status: FriendStreakStatus }>();
+/** The streak, and how close the two are, from the same read. */
+export type FriendBond = FriendStreakStatus & { closeness: Closeness };
+
+const cache = new Map<string, { at: number; status: FriendBond }>();
 
 // The chat's streak-relevant messages already read, so a reload asks Firebase
 // only for messages newer than the last one seen (the free plan counts every
 // document read; re-reading 400 days of messages each time added up fast).
-type StreakMessage = { sender_id: string; created_at: string; stump: boolean };
+type StreakMessage = { sender_id: string; created_at: string; stump: boolean; answer: boolean };
 const seenMessages = new Map<string, { messages: StreakMessage[]; newest: number }>();
 const listeners = new Set<() => void>();
 
@@ -51,7 +56,7 @@ async function coveredDays(chatId: string): Promise<string[]> {
 }
 
 /** The streak between me and a friend (cached for a few minutes; `fresh` reloads it). */
-export async function loadFriendStreak(friendId: string, options: { fresh?: boolean } = {}): Promise<FriendStreakStatus | null> {
+export async function loadFriendStreak(friendId: string, options: { fresh?: boolean } = {}): Promise<FriendBond | null> {
   const me = auth.currentUser?.uid;
   if (!me || !friendId || friendId === me) return null;
   const chatId = friendChatId(me, friendId);
@@ -71,11 +76,11 @@ export async function loadFriendStreak(friendId: string, options: { fresh?: bool
       if (!d.createdAt?.toMillis) return []; // still being sent: counted on the next load
       const at = d.createdAt.toMillis() as number;
       newest = Math.max(newest, at);
-      return [{ sender_id: String(d.from ?? ''), created_at: new Date(at).toISOString(), stump: d.share?.kind === 'stump' }];
+      return [{ sender_id: String(d.from ?? ''), created_at: new Date(at).toISOString(), stump: d.share?.kind === 'stump', answer: d.share?.kind === 'stumpAnswer' }];
     });
     const messages = [...(known?.messages ?? []).filter((message) => Date.parse(message.created_at) >= windowStart), ...fresh];
     seenMessages.set(chatId, { messages, newest });
-    const status = friendStreakStatus(messages, me, friendId, Date.now(), covered);
+    const status = { ...friendStreakStatus(messages, me, friendId, Date.now(), covered), closeness: closenessOf(messages, me, friendId) };
     cache.set(chatId, { at: Date.now(), status });
     return status;
   } catch {
