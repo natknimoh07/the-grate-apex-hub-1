@@ -24,7 +24,6 @@ import { LearningSync } from '@/components/learning/learning-sync';
 import { DeviceNotificationBridge } from '@/components/notifications';
 import { BattleInvitePopup } from '@/components/social/battle-invite-popup';
 import { PageTitle } from '@/components/page-title';
-import { StreakCelebrationWatcher } from '@/components/streak-celebration-watcher';
 import { EXPERIENCES_ENABLED, heldExperience, isExperienceSkippedInMemory, loadExperienceSkipped, needsExperience, saveHeldExperience } from '@/data/experience';
 import { needsOnboarding, saveHeldSignUpConsent, useOnboardingState } from '@/data/onboarding';
 import { syncProfileWithCloud } from '@/data/user';
@@ -50,6 +49,7 @@ import { installCrashReporting } from '@/lib/crash-report';
 import { useHomeUnderneath } from '@/lib/home-underneath';
 import { FirstTimeTips } from '@/components/first-time-tips';
 import { QuickFind } from '@/components/quick-find';
+import { RewardMoments } from '@/components/reward-moments';
 import { FeatureUseWatcher } from '@/components/feature-use-watcher';
 
 // A page script that is slow or stalls is retried and shown as "Opening…" (lib/page-loads.ts).
@@ -302,7 +302,7 @@ export default function TabLayout() {
               <DeviceNotificationBridge />
               <BattleInvitePopup />
               <CelebrationPopup />
-              <StreakCelebrationWatcher />
+              <RewardMoments />
             </AppGuard>
           ) : (
             // Pre-rendered web HTML: just the shell and the page title, so

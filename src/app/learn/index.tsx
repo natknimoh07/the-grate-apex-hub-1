@@ -49,6 +49,7 @@ import { useQuizHistory } from '@/data/quiz-history';
 import { NOTES_MIN_WIDTH } from '@/components/learning/lesson-notes';
 import { DailyQuestCard } from '@/components/learning/daily-quest-card';
 import type { QuestId } from '@/data/learning/quest-rules';
+import { RewardStrip } from '@/components/reward-strip';
 import { ApexHighYieldBeacon } from '@/components/learning/apex-high-yield-beacon';
 import { getNextActions } from '@/data/learning/next-action';
 import { studiedLessonIds } from '@/data/learning/selection';
@@ -554,6 +555,7 @@ export default function LearnScreen() {
       />
       {part === 'courses' ? (
       <Enter key="courses" style={styles.column}>
+      {viewingOwnClass ? <RewardStrip /> : null}
       {wrappedCard}
       {viewingOwnClass ? <PaperMockCard classId={ownSelection?.classId} now={now} /> : null}
       {/* The courses come first, then the Question of the Day (owner, 2026-12-20); it glows until it is answered. */}

@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Image, StyleSheet, type StyleProp, type TextStyle, View, type ViewStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type TextStyle, View, type ViewStyle } from 'react-native';
 import { Text, TextInput } from '@/components/ui/text';
 
 import { GiftBoostSheet } from '@/components/gift-boost-sheet';
+import { RewardArt } from '@/components/reward-art';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Interactive } from '@/components/ui/interactive';
@@ -74,10 +75,7 @@ export function ApexCoinWalletCard({
         accessibilityHint="Opens options to share coins with a friend."
         style={style}
       >
-        <View style={styles.coinIcon}>
-          <Image source={require('@/assets/images/grateapex-mark-letters.png')} style={[styles.coinLayer, { tintColor: colors.onPrimary }]} resizeMode="contain" />
-          <Image source={require('@/assets/images/grateapex-mark-gold.png')} style={styles.coinLayer} resizeMode="contain" />
-        </View>
+        <RewardArt name="coin" size={26} />
         <Text style={[styles.balance, valueStyle]}>{balance === null ? '—' : balance.toLocaleString()}</Text>
         <Text style={[styles.label, labelStyle]}>Apex Coins</Text>
       </Interactive>
@@ -95,8 +93,6 @@ export function ApexCoinWalletCard({
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    coinIcon: { width: 20, height: 20, position: 'relative' },
-    coinLayer: { position: 'absolute', width: 20, height: 17 },
     label: { color: colors.textSecondary },
     balance: { ...Type.numeral, fontSize: 22, color: colors.text, marginTop: 4 },
     detail: { ...Type.caption, color: colors.textSecondary, marginTop: 3 },

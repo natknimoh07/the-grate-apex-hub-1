@@ -39,6 +39,8 @@ import { levelMilestone, lessonCountMilestone, slugKey, streakMilestone } from '
 import { celebrate } from '@/data/celebration-queue';
 import type { XpBreakdown } from '@/data/learning/xp-rules';
 import { grantPowerup } from '@/data/learning/powerups';
+import { offerMoment, rememberFrozenDays } from '@/data/reward-moments';
+import { missedDayKeys } from '@/data/reward-moments-rules';
 import { triggerStreakCelebration } from '@/data/streak-celebration';
 import { mergeProgressCopies } from '@/data/learning/progress-merge';
 import {
@@ -736,18 +738,19 @@ async function updateStreak(now = Date.now()) {
   progress.lastActivityDate = result.state.lastActivityDate;
   progress.streakFreezes = result.state.freezes;
   if (result.lost) progress.lostStreak = result.lost;
+  if (result.freezesUsed > 0 && prevDate) void rememberFrozenDays(missedDayKeys(prevDate, dayKey(now)));
   if (progress.streak > previous) await awardStreakPowerups(previous, progress.streak);
   const streakDays = streakMilestone(previous, progress.streak);
   if (streakDays) shareMilestone({ k: 'streak', t: `${streakDays}-day streak`, m: slugKey('streak', streakDays, dayKey(now)) });
-  // A new day on the streak: celebrate it (components/streak-celebration.tsx).
-  if (prevDate !== progress.lastActivityDate) void celebrateStreak(dayKey(now), { streak: progress.streak, isNew: progress.streak > previous });
+  // A new day on the streak: celebrate it (components/reward-moments.tsx).
+  if (prevDate !== progress.lastActivityDate) void celebrateStreak(dayKey(now), { streak: progress.streak, isNew: progress.streak > previous, freezesUsed: result.freezesUsed });
 }
 
 const CELEBRATED_KEY = 'grateapex_streak_celebrated';
 let celebratedDay: string | null = null;
 
 /** The streak pop-up, once a day and never again that day, however often the app is opened (owner, 2026-12-24). */
-async function celebrateStreak(day: string, data: { streak: number; isNew: boolean }) {
+async function celebrateStreak(day: string, data: { streak: number; isNew: boolean; freezesUsed: number }) {
   const mark = `${await getAuthenticatedLearningUserId()}|${day}`;
   if (celebratedDay === mark) return;
   celebratedDay = mark;
@@ -762,6 +765,7 @@ function checkFreezeEarned(at: number) {
   if (!freezeEarned(Object.values(progress.lessonCompletedAt), week, progress.freezeWeeks, progress.streakFreezes)) return false;
   progress.streakFreezes = Math.min(MAX_FREEZES, progress.streakFreezes + 1);
   progress.freezeWeeks = [...progress.freezeWeeks, week].slice(-30);
+  offerMoment({ kind: 'freezeEarned', id: `freeze-earned:${week}`, freezes: progress.streakFreezes });
   return true;
 }
 
@@ -776,7 +780,8 @@ async function recordActivity() {
   }
 }
 
-const STREAK_POWERUPS = [
+/** Streak days that pay a boost (also shown on the streak pop-up). */
+export const STREAK_POWERUPS = [
   { days: 7, multiplier: 1.5 },
   { days: 15, multiplier: 1.5 },
   { days: 30, multiplier: 2 },
@@ -794,7 +799,8 @@ async function awardStreakPowerups(previous: number, current: number) {
   for (const milestone of STREAK_POWERUPS) {
     if (previous < milestone.days && current >= milestone.days) {
       try {
-        await grantPowerup('streak', String(milestone.days), milestone.multiplier);
+        const granted = await grantPowerup('streak', String(milestone.days), milestone.multiplier);
+        if (granted) offerMoment({ kind: 'boost', id: `boost:streak:${milestone.days}`, boostId: `streak:${milestone.days}`, multiplier: milestone.multiplier, reason: `For a ${milestone.days}-day streak`, more: 0 });
       } catch (error) {
         console.warn('Could not award a streak power-up:', error);
       }
