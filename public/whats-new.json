@@ -12,6 +12,12 @@
       ]
     },
     {
+      "id": "2026-12-30-congratulated",
+      "date": "2026-12-30",
+      "title": "Congratulate now shows it was sent",
+      "points": ["After you congratulate a friend, the button changes to Congratulated straight away."]
+    },
+    {
       "id": "2026-12-30-app-icon",
       "date": "2026-12-30",
       "title": "A neater app icon",

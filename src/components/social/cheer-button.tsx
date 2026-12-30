@@ -9,7 +9,7 @@ import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { CHEER_XP, CHEERS, cheerText, type ActivityKind, type CheerId } from '@/data/activity-rules';
-import { hasCheered, isCheerWaiting, sendCheer, useCheersVersion } from '@/data/cheers';
+import { sendCheer, useCheerState } from '@/data/cheers';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // "Congratulate" under a friend's major milestone on Connect's Friend activity card
@@ -18,11 +18,10 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 export function CheerButton({ friendId, friendName, kind, title, milestoneKey }: { friendId: string; friendName: string; kind: ActivityKind; title: string; milestoneKey: string }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
-  useCheersVersion();
+  const state = useCheerState(friendId, milestoneKey);
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState<CheerId | null>(null);
   const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
-  const done = hasCheered(friendId, milestoneKey);
   const item = { k: kind, t: title };
 
   async function send(cheer: CheerId) {
@@ -38,8 +37,8 @@ export function CheerButton({ friendId, friendName, kind, title, milestoneKey }:
     }
   }
 
-  if (done && !open) return <Pill label="Congratulated" tone="success" />;
-  if (isCheerWaiting(friendId, milestoneKey) && !open) return <Pill label="Sends later" />;
+  if (state === 'sent' && !open) return <Pill label="Congratulated" tone="success" />;
+  if (state === 'waiting' && !open) return <Pill label="Sends later" />;
   return (
     <>
       <Button label="Congratulate" size="sm" variant="secondary" icon={<Icon name="heart" size={14} color={colors.error} />} onPress={() => { setResult(null); setOpen(true); }} />
