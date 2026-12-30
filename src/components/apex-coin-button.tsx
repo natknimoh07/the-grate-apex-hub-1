@@ -4,6 +4,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { CoinShopRows } from '@/components/coin-shop-rows';
 import { RewardArt, type RewardArtName } from '@/components/reward-art';
+import { SendCoinsSheet } from '@/components/send-coins-sheet';
+import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Sheet } from '@/components/ui/sheet';
@@ -18,7 +20,6 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 const USES: { art: RewardArtName; title: string; text: string; href: string }[] = [
   { art: 'revive', title: 'Bring back a lost streak', text: `${RESTORE_COST} coins, within ${RESTORE_DAYS} days of losing it.`, href: '/progress' },
   { art: 'coins', title: 'Play for a stake in a battle', text: 'Winner takes all, only if everyone agrees.', href: '/social?battle=new' },
-  { art: 'coin', title: 'Share them with a friend', text: 'Send coins from the You tab.', href: '/profile' },
 ];
 const EARN: [string, number][] = [
   ['A lesson, the first time you finish it', LESSON_COINS],
@@ -36,6 +37,7 @@ export function ApexCoinButton() {
   const colors = useTheme();
   const { user } = useAuth();
   const [visible, setVisible] = useState(false);
+  const [sending, setSending] = useState(false);
   // The account is watched live (hooks/use-auth), so the balance is always current and
   // costs no reads. Until the account has been read, the copy kept on this device is shown
   // (it used to show "—" until then).
@@ -58,6 +60,7 @@ export function ApexCoinButton() {
             <RewardArt name="coins" size={104} />
             <Text style={styles.balance}>{balance === null ? 'Loading…' : balance.toLocaleString()}</Text>
             <Text style={styles.balanceLabel}>{balance === 1 ? 'Apex Coin' : 'Apex Coins'}</Text>
+            <Button label="Send coins to a friend" variant="gold" onPress={() => { setVisible(false); setSending(true); }} style={styles.send} />
           </View>
           <Text style={styles.heading}>Buy with coins</Text>
           <CoinShopRows />
@@ -82,6 +85,7 @@ export function ApexCoinButton() {
           ))}
         </View>
       </Sheet>
+      <SendCoinsSheet visible={sending} onClose={() => setSending(false)} />
     </>
   );
 }
@@ -95,6 +99,7 @@ function createStyles(colors: ThemeColors) {
     balancePanel: { alignItems: 'center', justifyContent: 'center', gap: 2, paddingVertical: 14, borderRadius: 16, backgroundColor: colors.accentSubtle },
     balanceLabel: { ...Type.callout, color: colors.accentText, fontWeight: '700' },
     balance: { ...Type.display, color: colors.text, fontSize: 32 },
+    send: { marginTop: 10 },
     heading: { ...Type.callout, color: colors.text, fontWeight: '800', marginTop: 6 },
     rewardRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.hairline },
     rewardText: { ...Type.callout, color: colors.textSecondary },

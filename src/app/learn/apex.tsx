@@ -1,3 +1,5 @@
+import { BoostChip } from '@/components/boost-chip';
+import { useHoldBoostOffer } from '@/components/boost-offer';
 import { BackLink } from '@/components/learning/nav-bits';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -65,6 +67,7 @@ function ApexArena({ courseId, available }: { courseId?: string; available: stri
   const [outcome, setOutcome] = useState<QuizOutcome | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [xpReward, setXpReward] = useState<XpReward | null>(null);
+  useHoldBoostOffer(phase !== 'intro');
   const responseMs = useRef<number[]>([]);
   const shownAt = useRef(0);
   const startedAt = useRef(0);
@@ -267,6 +270,7 @@ function ApexArena({ courseId, available }: { courseId?: string; available: stri
         {best >= 0 ? <Text style={[styles.body, { color: colors.apexMuted }]}>Your best so far: {best}%</Text> : null}
         {error ? <Text style={styles.warning}>{error}</Text> : null}
         <View style={styles.actions}>
+          <BoostChip single />
           <Button label="Enter the arena" variant="apex" size="lg" trailing="⚡" onPress={() => void begin()} />
           <Button label="Not now" onDark variant="ghost" onPress={() => router.back()} style={styles.ghost} />
         </View>

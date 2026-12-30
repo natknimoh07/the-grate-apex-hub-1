@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { BoostChip } from '@/components/boost-chip';
+import { useHoldBoostOffer } from '@/components/boost-offer';
 import { BackLink } from '@/components/learning/nav-bits';
 import { Arena, Countdown, Rule } from '@/components/learning/apex-arena';
 import { ApexDone, ApexRun, type ApexStats } from '@/components/learning/apex-run';
@@ -85,6 +86,7 @@ function LegacyPracticeAttempt() {
   // Apex Challenge: the arena intro, then 3 · 2 · 1 · GO, then the run (as on the Apex Challenge screen).
   const [apexPhase, setApexPhase] = useState<'intro' | 'countdown' | 'run'>(apex ? 'intro' : 'run');
   const [count, setCount] = useState<number>(APEX.countdownSeconds);
+  useHoldBoostOffer(apex && apexPhase !== 'intro');
   useEffect(() => {
     if (apexPhase !== 'countdown') return;
     const timer = setTimeout(() => {
@@ -420,7 +422,7 @@ function LegacyPracticeAttempt() {
     const bonus = percent >= 90 ? XP_RULES.apex.bonusAt90 : percent >= 75 ? XP_RULES.apex.bonusAt75 : percent >= 50 ? XP_RULES.apex.bonusAt50 : 0;
     const answered = Object.keys(stats.answers).length;
     const amount = answered > 0 ? XP_RULES.apex.completion + bonus + answered * XP_RULES.perQuestion : 0;
-    const xp = amount > 0 ? await awardXp({ sourceType: 'apex', sourceId: `hb:${course!.id}:apex:${runId}`, amount, label: `${course!.name} · Apex Challenge` }) : 0;
+    const { xp } = await withBoost(amount, (boosted) => awardXp({ sourceType: 'apex', sourceId: `hb:${course!.id}:apex:${runId}`, amount: boosted, label: `${course!.name} · Apex Challenge`, boost: false }), Date.now() - stats.avgMs * stats.total);
     if (xp > 0) setPendingXpReward({ amount: xp, message: `Apex Challenge · ${stats.correct}/${stats.total}` });
     setApexXp(xp);
   }
@@ -464,14 +466,14 @@ function LegacyPracticeAttempt() {
       ...(questionXp > 0 ? [{ label: `${answered} questions answered × ${XP_RULES.perQuestion} XP`, amount: questionXp }] : []),
       ...(bonus > 0 ? [{ label: 'Score bonus', amount: bonus }] : []),
     ];
-    // A running boost pays here too, like on HB2's quizzes (not in the Apex Challenge, as there).
     const award = (boosted: number) => awardXp({
       sourceType: apex ? 'apex' : 'practice',
       sourceId: `hb:${course!.id}:${settings.key}:${runId}`,
       amount: boosted,
       label: title,
+      boost: false,
     });
-    const { xp, line } = amount <= 0 ? { xp: 0, line: null } : apex ? { xp: await award(amount), line: null } : await withBoost(amount, award);
+    const { xp, line } = await withBoost(amount, award, Date.now() - session.timeSeconds * 1000);
     if (line) xpLines.push(line);
     if (xp > 0) setPendingXpReward({ amount: xp, message: `${title} · ${correct}/${total}` });
     // Every practice except the pre/post-test ends on the full results page (owner, 2026-11-02:
@@ -571,8 +573,8 @@ function LegacyPracticeAttempt() {
             <Text style={styles.title} numberOfLines={2}>{reviewing ? `${title} · mistakes` : title}</Text>
             <Text style={styles.sub}>{reviewing ? `${reviewing.questions.length} question${reviewing.questions.length === 1 ? '' : 's'} you missed, ${mode === 'submit' ? 'answers at the end' : 'answers shown as you go'}` : [questionCountLabel(questions), settings.seconds ? `${settings.seconds} seconds a question` : null, mode === 'submit' ? 'answers at the end, like the real paper' : 'answers after each question', settings.variants ? 'multiple choice, typing, true/false and matching' : null].filter(Boolean).join(' · ')}</Text>
             {rotationText && !reviewing ? <Text style={styles.note}>{rotationText}</Text> : null}
-            {/* It pays here, except in the Apex Challenge and a mistakes round. */}
-            {reviewing || apex ? null : <View style={styles.boost}><BoostChip /></View>}
+            {/* A mistakes round pays nothing. */}
+            {reviewing ? null : <View style={styles.boost}><BoostChip single /></View>}
           </View>
         }
       />

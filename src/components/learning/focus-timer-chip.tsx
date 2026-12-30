@@ -224,15 +224,15 @@ const restInks = (colors: ThemeColors) => [...barInks(colors), colors.successTex
 
 const floatingTimer = (shown: boolean) => <FocusTimerChip floating shown={shown} />;
 
-/** The Back link with a running boost and the focus timer at the right end of the same row (lesson pages). */
-export function BackLinkWithTimer({ fallback }: { fallback: Parameters<typeof BackLink>[0]['fallback'] }) {
+/** The Back link with the boost and the focus timer at the right end of the same row (lesson pages). `paid`: this lesson has given its XP. */
+export function BackLinkWithTimer({ fallback, paid = false }: { fallback: Parameters<typeof BackLink>[0]['fallback']; paid?: boolean }) {
   const styles = useThemedStyles(createStyles);
   useRegisterCorner(floatingTimer);
   return (
     <View style={styles.row}>
       <BackLink fallback={fallback} style={styles.noMargin} />
       <View style={styles.corner}>
-        <BoostChip />
+        <BoostChip single={!paid} />
         <FocusTimerChip />
       </View>
     </View>

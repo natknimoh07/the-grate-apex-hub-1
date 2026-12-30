@@ -5,8 +5,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Platform, Share, StyleSheet, TextInput, View } from 'react-native';
 
-import { PersonAvatar } from '@/components/social/profile-card';
-import { PickRow } from '@/components/social/stump-card';
+import { FriendPicker, PickRow, useFriends } from '@/components/social/friend-picker';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
@@ -17,7 +16,6 @@ import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { myUsername } from '@/data/community';
 import { type GroupSummary, listMyGroups } from '@/data/group-chat';
 import { REEL_VIDEOS, reelVideoStill, type ReelVideo } from '@/data/reel-videos';
-import { personName, useSocial } from '@/data/social';
 import { sendToChats, STUMP_NOTE_MAX } from '@/data/stumps';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { LIVE_SITE, SITE_BASE } from '@/lib/live-site';
@@ -58,7 +56,7 @@ export function ReelShareSheet({ video, onClose }: { video: ReelVideo | null; on
 function ShareForm({ video, onClose }: { video: ReelVideo; onClose: () => void }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
-  const friends = useSocial().people.filter((person) => person.relationship === 'friends');
+  const { friends, loading, error } = useFriends();
   const [groups, setGroups] = useState<GroupSummary[]>([]);
   const [friendIds, setFriendIds] = useState<string[]>([]);
   const [groupIds, setGroupIds] = useState<string[]>([]);
@@ -100,10 +98,7 @@ function ShareForm({ video, onClose }: { video: ReelVideo; onClose: () => void }
       {sent ? <Button label="Done" onPress={onClose} /> : (
         <>
           <Text style={styles.heading}>Friends</Text>
-          {friends.map((person) => (
-            <PickRow key={person.userId} label={personName(person)} on={friendIds.includes(person.userId)} onPress={() => setFriendIds((list) => toggle(list, person.userId))} leading={<PersonAvatar uid={person.userId} uri={person.avatarUrl} name={personName(person)} size={32} />} />
-          ))}
-          {friends.length ? null : <Text style={styles.muted}>Friends who follow you back appear here.</Text>}
+          <FriendPicker friends={friends} loading={loading} error={error} picked={friendIds} onPick={(person) => setFriendIds((list) => toggle(list, person.userId))} />
           {groups.length ? <Text style={styles.heading}>Groups</Text> : null}
           {groups.map((group) => (
             <PickRow key={group.id} label={group.name} detail={`${group.memberUids.length} members`} on={groupIds.includes(group.id)} onPress={() => setGroupIds((list) => toggle(list, group.id))} leading={<Avatar name={group.name} size={32} />} />

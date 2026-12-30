@@ -37,9 +37,9 @@ const MOST = [
   [/^practice:cheer:/, 15],
   [/^practice:stamp-streak:/, 90],
   [/^practice:stamp-milestone:/, 600],
-  [/^practice:atlas-quiz:/, 200],
+  [/^practice:atlas-quiz:/, 210],
   [/^practice:game:/, 60],
-  [/^quiz:battle-room:/, 600],
+  [/^quiz:battle-room:/, 900],
   [/^quiz:battle:/, 60],
 ];
 /** The most one reward can be worth. A long practice set pays per question, so the general limit is high. */

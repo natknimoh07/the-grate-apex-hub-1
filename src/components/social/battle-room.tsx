@@ -2,6 +2,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
+import { useHoldBoostOffer } from '@/components/boost-offer';
 import { Arena, Countdown, Rule } from '@/components/learning/apex-arena';
 import { flame, LastFive } from '@/components/social/battle-form';
 import { ShareWin } from '@/components/social/battle-share-win';
@@ -20,6 +21,7 @@ import {
   type RaceRoom, type RaceSide, raceStake, type RaceTeam, raceView, raiseRace, readyRace, samePlayers, serverNow, watchRace,
 } from '@/data/battle-rooms';
 import { winCard } from '@/data/battle-win-rules';
+import { boostTag } from '@/data/learning/powerups';
 import { awardXp } from '@/data/progress';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -75,6 +77,8 @@ export function BattleRoomScreen({ roomId }: { roomId: string }) {
   // A name the challenge did not carry is read from that player's profile, so nobody shows as "opponent".
   const people = useMemo(() => (room ? raceView(room, uid).people : []), [room, uid]);
   const nameOf = useUsernames(people);
+  // A boost is offered before the race (the invitation, the lobby), never over it or on its result.
+  useHoldBoostOffer(room?.status === 'live' || room?.status === 'done');
 
   // One live listener on the room, only while this page is on screen.
   useFocusEffect(useCallback(() => {
@@ -682,17 +686,17 @@ function Results({ room, uid, busy, error, act, apply, styles }: Shared) {
   // The XP the server worked out, added to my progress once (the same battle never pays twice).
   useEffect(() => {
     let live = true;
-    void awardXp({ sourceType: 'quiz', sourceId: `battle-room:${room.id}`, amount: earned, label: `XP battle · ${room.course.name}`, countsAsActivity: 'first' })
+    void awardXp({ sourceType: 'quiz', sourceId: `battle-room:${room.id}`, amount: earned, label: `XP battle · ${room.course.name}`, countsAsActivity: 'first', startedAt: room.startAt })
       .then((xp) => {
         if (!live || xp <= 0) return;
-        setPendingXpReward({ amount: xp, message: result === 'win' ? `Battle won · ${room.course.name}` : `XP battle · ${room.course.name}` });
+        setPendingXpReward({ amount: xp, message: `${result === 'win' ? 'Battle won' : 'XP battle'} · ${room.course.name}${boostTag()}` });
         setReward(xp);
       })
       .catch(() => undefined);
     // Someone left: tell them how it ended (best effort, once).
     for (const player of leavers ? leavers.split(',') : []) void announceRace('race-result', room.id, player);
     return () => { live = false; };
-  }, [room.id, earned, result, room.course.name, leavers]);
+  }, [room.id, earned, result, room.course.name, room.startAt, leavers]);
 
   // Coins that could not be handed over at the end are tried again when a player opens the result.
   const owed = !room.paidOut && Boolean(room.pot || room.claims);

@@ -22,6 +22,7 @@ import { getTutorChat, listLessonChats, saveTutorChat, type TutorChatSummary } f
 import type { Flashcard } from '@/data/flashcards';
 import { aiQuestionsXp, XP_RULES } from '@/data/learning/xp-rules';
 import { dayKey } from '@/data/learning/time';
+import { withBoost } from '@/data/learning/powerups';
 import { awardXp, hasAward } from '@/data/progress';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { AiError, askLessonAi, type ChatTurn, type LessonQuestion, makeLessonCards, makeLessonQuestions } from '@/lib/ai-study-api';
@@ -428,7 +429,8 @@ async function payAiQuestions(lesson: AiLesson, size: number): Promise<number | 
   for (let n = 1; n <= XP_RULES.aiQuestions.setsPerLessonPerDay; n += 1) {
     const sourceId = `ai-questions:${lesson.id}:${day}:${n}`;
     if (hasAward(`practice:${sourceId}`)) continue;
-    return awardXp({ sourceType: 'practice', sourceId, amount: aiQuestionsXp(size), label: `AI questions · ${lesson.title}` });
+    const { xp } = await withBoost(aiQuestionsXp(size), (amount) => awardXp({ sourceType: 'practice', sourceId, amount, label: `AI questions · ${lesson.title}`, boost: false }));
+    return xp;
   }
   return null;
 }

@@ -553,7 +553,7 @@ function LessonPlayer({
   return (
     <View style={styles.screen}>
       <Screen ref={scrollRef} width="wide" onScrolled={place.onScrolled} onContentHeight={place.onContentHeight}>
-        <BackLinkWithTimer fallback={'/learn' as never} />
+        <BackLinkWithTimer fallback={'/learn' as never} paid={completed} />
         <Breadcrumbs
           items={[
             { label: 'Study', href: routes.learn() },

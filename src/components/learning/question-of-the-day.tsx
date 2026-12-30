@@ -19,6 +19,7 @@ import { routes } from '@/lib/routes';
 import { useExperience } from '@/hooks/use-experience';
 import { setPendingXpReward } from '@/components/xp-toast';
 import { XP_RULES } from '@/data/learning/xp-rules';
+import { boostTag } from '@/data/learning/powerups';
 import { awardXp } from '@/data/progress';
 
 // Question of the Day (ported from the older Grate Apex Hub site).
@@ -105,7 +106,7 @@ export function QuestionOfTheDay({ onReady }: { onReady?: (open: boolean) => voi
     const xp = await awardXp({ sourceType: 'practice', sourceId: `qotd:${day}`, amount, label: 'Question of the Day' });
     if (xp > 0) {
       setEarned(xp);
-      setPendingXpReward({ amount: xp, message: correct ? 'Question of the Day · correct' : 'Question of the Day' });
+      setPendingXpReward({ amount: xp, message: `Question of the Day${correct ? ' · correct' : ''}${boostTag()}` });
     }
     readTally(day).then(setTally).catch(() => undefined);
   }
