@@ -307,7 +307,7 @@ function LessonPlayer({
         setXpReward({
           amount: total,
           message: 'Lesson completed!',
-          lines: [{ label: 'Lesson', amount: result.xp }, ...result.milestones.map((item) => ({ label: item.label, amount: item.xp }))],
+          lines: [{ label: 'Lesson', amount: result.xp - (result.boost?.amount ?? 0) }, ...(result.boost ? [result.boost] : []), ...result.milestones.map((item) => ({ label: item.label, amount: item.xp }))],
         });
       }
       scrollTop();

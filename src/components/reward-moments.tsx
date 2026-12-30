@@ -3,7 +3,8 @@ import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } fro
 import { AppState, Modal, Pressable, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { boostArt, RewardArt, type RewardArtName } from '@/components/reward-art';
+import { CoinShopRows } from '@/components/coin-shop-rows';
+import { badgeArt, boostArt, RewardArt, type RewardArtName } from '@/components/reward-art';
 import { Button } from '@/components/ui/button';
 import { Enter } from '@/components/ui/enter';
 import { Icon } from '@/components/ui/icon';
@@ -12,6 +13,7 @@ import { Text } from '@/components/ui/text';
 import { ORadius } from '@/constants/originate';
 import { elevation, Radius, type ThemeColors, Type } from '@/constants/theme';
 import { coinsOf, onCoinsGained, restoreStreakWithCoins } from '@/data/apex-coins';
+import { openBag } from '@/data/daily-quest';
 import { NEW_OPEN_AFTER_MS } from '@/data/feature-card-rules';
 import { activatePowerup, useActiveBoost, usePowerups } from '@/data/learning/powerups';
 import { canRestore, dayKeyOf, MAX_FREEZES, missedDays, RESTORE_COST, streakStatus, weekKeyOf } from '@/data/learning/streak-rules';
@@ -22,6 +24,7 @@ import { clearStreakCelebration, getPendingStreakCelebration, type StreakCelebra
 import { useAuth } from '@/hooks/use-auth';
 import { useExperience } from '@/hooks/use-experience';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { useWeeklyChallenge } from '@/hooks/use-weekly-challenge';
 import { useCloseOnBack } from '@/lib/close-on-back';
 import { friendlyError } from '@/lib/errors';
 import { routes } from '@/lib/routes';
@@ -181,6 +184,9 @@ function artOf(moment: RewardMoment): RewardArtName {
     case 'freezeEarned': return 'freeze';
     case 'boost': return boostArt(moment.multiplier);
     case 'streakLost': return 'revive';
+    case 'badge': return badgeArt(moment.month);
+    case 'friendQuest': return 'coins';
+    case 'bag': return moment.got ? 'bag-open' : 'bag';
     case 'coins': return 'coins';
   }
 }
@@ -200,6 +206,10 @@ function MomentBody(props: BodyProps) {
         {moment.kind === 'streak' ? <NextBoost streak={moment.streak} /> : null}
       </Frame>
     );
+  }
+  if (moment.kind === 'bag') return <BagBody {...props} moment={moment} />;
+  if (moment.kind === 'badge') {
+    return <Frame {...words} primary={{ label: hasNext ? 'Continue' : 'Got it', onPress: onNext }} secondary={hasNext ? undefined : { label: 'See my badges', onPress: () => { onClose(); router.push('/achievements' as Href); } }} />;
   }
   if (moment.kind === 'freezeEarned') {
     return <Frame {...words} primary={{ label: hasNext ? 'Continue' : 'Got it', onPress: onNext }}><FreezeSlots /></Frame>;
@@ -250,6 +260,31 @@ function BoostBody({ moment, words, hasNext, onNext, onClose, goStudy }: BodyPro
       </View>
     </Frame>
   );
+}
+
+/** The doctor's bag: tapped open, then what was inside. */
+function BagBody({ moment, words, hasNext, onNext }: BodyProps & { moment: Extract<RewardMoment, { kind: 'bag' }> }) {
+  const [error, setError] = useState<string | null>(null);
+  if (moment.got) {
+    return (
+      <Frame {...words} primary={{ label: hasNext ? 'Continue' : 'Got it', onPress: onNext }}>
+        <Got art="coin" text={`+${moment.got.coins} Apex Coins`} />
+        {moment.got.xp > 0 ? <Got art="streak" text={`+${moment.got.xp} XP`} /> : null}
+      </Frame>
+    );
+  }
+  async function open() {
+    const got = await openBag(moment.step).catch(() => null);
+    if (!got) { setError('This bag is already open. Its coins are on your account.'); return; }
+    openReward({ ...moment, id: 'bag:open', got });
+    onNext();
+  }
+  return <Frame {...words} error={error} primary={error ? { label: 'Got it', onPress: onNext } : { label: 'Open the bag', onPress: () => void open() }} secondary={error ? undefined : { label: 'Later', onPress: onNext }} />;
+}
+
+function Got({ art, text }: { art: RewardArtName; text: string }) {
+  const styles = useThemedStyles(createStyles);
+  return <View style={styles.note}><RewardArt name={art} size={40} /><Text style={[styles.noteText, styles.got]}>{text}</Text></View>;
 }
 
 function LostBody({ words, balance, onClose, goStudy }: BodyProps & { goStudy: () => void }) {
@@ -324,16 +359,21 @@ function FreezeSlots() {
   const styles = useThemedStyles(createStyles);
   const progress = useProgress();
   const protection = useMemo(() => streakProtection(), [progress]); // eslint-disable-line react-hooks/exhaustive-deps
+  const challenge = useWeeklyChallenge();
   return (
+    <>
     <View style={styles.note}>
       <View style={styles.slots}>
         {Array.from({ length: MAX_FREEZES }, (_, i) => <RewardArt key={i} name={i < protection.freezes ? 'freeze' : 'freeze-empty'} size={42} />)}
       </View>
       <Text style={styles.noteText}>
         <Text style={styles.strong}>{protection.freezes} of {MAX_FREEZES} freezes ready. </Text>
-        {freezeLine({ freezes: protection.freezes, lessonsThisWeek: protection.lessonsThisWeek, earnedThisWeek: protection.freezeEarnedThisWeek })}
+        {freezeLine({ freezes: protection.freezes, challenge, earnedThisWeek: protection.freezeEarnedThisWeek })}
       </Text>
     </View>
+    {/* An empty place can be filled with coins (owner, 2026-12-30). */}
+    {protection.freezes < MAX_FREEZES ? <CoinShopRows items={['freeze']} /> : null}
+    </>
   );
 }
 
@@ -377,6 +417,7 @@ function createStyles(colors: ThemeColors) {
     note: { width: '100%', flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, borderRadius: Radius.md, backgroundColor: colors.surfaceMuted },
     noteText: { flex: 1, fontSize: 14, lineHeight: 20, color: colors.textSecondary },
     slots: { flexDirection: 'row' },
+    got: { fontSize: 16, fontWeight: '700', color: colors.text },
     next: { width: '100%', gap: 6 },
     nextRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   });

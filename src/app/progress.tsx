@@ -6,7 +6,9 @@ import { Text } from '@/components/ui/text';
 import { MemoryDistribution } from '@/components/learning/memory-ui';
 import { streakProtection } from '@/data/progress';
 import { readApexCoinBalance, restoreStreakWithCoins } from '@/data/apex-coins';
-import { FREEZE_LESSONS, RESTORE_COST, RESTORE_DAYS } from '@/data/learning/streak-rules';
+import { RESTORE_COST, RESTORE_DAYS } from '@/data/learning/streak-rules';
+import { weeklyTitle } from '@/data/learning/weekly-rules';
+import { CoinShopRows } from '@/components/coin-shop-rows';
 import { StatTile, BackLink } from '@/components/learning/nav-bits';
 import { StreakStatTile } from '@/components/streak-widget';
 import { LevelProgressCard } from '@/components/level-progress';
@@ -32,6 +34,7 @@ import { usePowerups } from '@/data/learning/powerups';
 import type { QuizAttempt } from '@/data/quiz-history';
 import { getSubjectStatus, getSubjectStatusLabel, subjects } from '@/data/subjects';
 import { useThemedStyles } from '@/hooks/use-theme';
+import { useWeeklyChallenge } from '@/hooks/use-weekly-challenge';
 import { routes } from '@/lib/routes';
 import { friendlyError } from '@/lib/errors';
 
@@ -73,6 +76,7 @@ export default function ProgressScreen() {
   // Freezes, this week's lessons and any restorable streak (progress.streak* fields are in the snapshot).
   const protection = useMemo(() => streakProtection(now), [now, progress.streakFreezes, progress.lostStreak, progress.freezeWeeks, progress.lessonsCompleted]); // eslint-disable-line react-hooks/exhaustive-deps
   const canRecoverStreak = protection.canRestore;
+  const challenge = useWeeklyChallenge();
 
   useEffect(() => {
     let active = true;
@@ -174,8 +178,9 @@ export default function ProgressScreen() {
             ? 'This week’s freeze is earned.'
             : protection.freezes >= protection.maxFreezes
               ? 'Your freeze store is full.'
-              : `Complete ${FREEZE_LESSONS} lessons this week to earn a freeze: ${Math.min(protection.lessonsThisWeek, FREEZE_LESSONS)} of ${FREEZE_LESSONS} so far.`}
+              : `${weeklyTitle(challenge)} to earn a freeze: ${challenge.done} of ${challenge.target} so far.`}
         </Text>
+        <CoinShopRows />
         {coinError ? <Text style={styles.error}>{coinError}</Text> : null}
         {recoveryNotice ? <Text style={styles.success}>{recoveryNotice}</Text> : null}
         {canRecoverStreak && protection.lost ? (

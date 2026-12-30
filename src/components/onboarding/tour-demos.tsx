@@ -429,11 +429,11 @@ export function ProgressDemo({ done, onDone }: DemoProps) {
         <Text style={styles.strong}>{nextRankAt - xp} XP</Text> to your next rank — its name stays a surprise until you get there.
       </Text>
       <View style={styles.miniStats}>
-        <MiniStat icon="streak" value="5 lessons" label="weekly freeze" />
+        <MiniStat icon="streak" value="This week" label="earn a freeze" />
         <MiniStat icon="xp" value="100 coins" label="streak restore" />
       </View>
       {!done ? <Button label="Finish a lesson (example)" variant="gold" size="sm" onPress={onDone} style={styles.inlineStart} /> : null}
-      <DoneNote show={done} text="This is a preview: lessons earn XP, five lessons in a week earn a freeze, and 100 Apex Coins can restore a lost streak." />
+      <DoneNote show={done} text="This is a preview: lessons earn XP, your weekly challenge earns a streak freeze, and 100 Apex Coins can restore a lost streak." />
     </SimFrame>
   );
 }

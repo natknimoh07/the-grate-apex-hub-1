@@ -63,6 +63,23 @@ describe('earned coins', () => {
     assert.deepEqual(paid, [200, 200, 200, 200, 200, 429, 429, 429]);
   });
 
+  it('opens the doctor\'s bag only on quests it paid for: 5 coins at three, 10 at five, once each', async () => {
+    const admin = main();
+    const quests = ['daily', 'review', 'weakest', 'fix', 'stamp'];
+    const bag = async (step, now) => (await earn(admin, 'bag', `2026-12-24_${step}`, undefined, now));
+    for (const quest of quests.slice(0, 2)) await earn(admin, 'quest', `2026-12-24_${quest}`);
+    assert.equal((await bag(3)).body.code, 'not-yet');
+    await earn(admin, 'quest', '2026-12-24_weakest');
+    assert.equal((await bag(3)).body.balance, 5 + 15 + 5);
+    assert.equal((await bag(3)).body.balance, null, 'never twice');
+    assert.equal((await bag(5)).body.code, 'not-yet');
+    for (const quest of quests.slice(3)) await earn(admin, 'quest', `2026-12-24_${quest}`);
+    assert.equal((await bag(5, NOW + 86_400_000)).body.balance, 5 + 25 + 5 + 10, 'a bag not opened in time is still paid the next day');
+    assert.equal((await bag(4)).status, 400);
+    assert.equal((await earn(admin, 'bag', '2026-12-24_constructor')).status, 400);
+    assert.equal((await earn(admin, 'friend', '2026-12-21')).status, 400, 'only the server pays a friend quest');
+  });
+
   it('pays an Apex Challenge that is saved on the account and took a real amount of time', async () => {
     const attempt = (timeSeconds, attemptType = 'apex_challenge') => memoryAdmin({ [`xpLedgers/ama/attempts/${ID}`]: { attemptType, total: 20, timeSeconds } });
     assert.equal((await earn(main(), 'apex', ID, attempt(90))).body.balance, 15);

@@ -263,6 +263,9 @@ export async function deleteFromProject({ db, FieldValue, name, username }, uid,
     await db.recursiveDelete(db.doc(`users/${uid}`));
     documents += 1;
     await gone(db.doc(`admins/${uid}`));
+    // The weekly quest with a friend: the friend's own pointer then leads nowhere, which shows as no quest.
+    await gone(db.doc(`friendQuests/${uid}`));
+    for (const pair of (await db.collection('friendQuestPairs').where('players', 'array-contains', uid).get()).docs) await gone(pair.ref);
     await gone(db.doc(`reminderCopies/${uid}`)); // devices and switches the reminders use when the main project is out of reads
     await gone(db.doc(`postAlerts/${uid}`));
     // The list new posts are announced to (api/_post-alerts.mjs) may hold their devices: dropped whole, and made again by the next reminder run.

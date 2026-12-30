@@ -10,38 +10,11 @@ import { Pill } from '@/components/ui/pill';
 import { SectionHeader } from '@/components/ui/screen';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { loadFriendBattleResults, loadWeeklyLeague, type FriendBattleResults, type WeeklyLeagueEntry } from '@/data/connect-features';
-import { FREEZE_LESSONS } from '@/data/learning/streak-rules';
-import { streakProtection, useProgress } from '@/data/progress';
 import { createFriendChallenge, listFriendChallenges, respondToFriendChallenge, type FriendChallenge } from '@/data/community';
 import { publishedTopics, getTopic } from '@/data/curriculum';
 import { type SocialPerson, personName, useSocial } from '@/data/social';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { friendlyError } from '@/lib/errors';
-
-// Five lessons in a week earn a streak freeze, added automatically (data/progress.ts).
-export function WeeklyChallengeCard() {
-  const styles = useThemedStyles(createStyles);
-  const progress = useProgress();
-  const protection = useMemo(() => streakProtection(), [progress.lessonsCompleted, progress.streakFreezes, progress.freezeWeeks]); // eslint-disable-line react-hooks/exhaustive-deps
-  const done = Math.min(protection.lessonsThisWeek, FREEZE_LESSONS);
-  const complete = protection.freezeEarnedThisWeek || done >= FREEZE_LESSONS;
-  return (
-    <Card style={styles.card}>
-      <View style={styles.headingRow}>
-        <SectionHeader title="Weekly challenge" subtitle={`Finish ${FREEZE_LESSONS} lessons by Sunday to earn a streak freeze.`} style={[styles.noMargin, styles.headingText]} />
-        <Pill label={`${done}/${FREEZE_LESSONS}`} tone={complete ? 'success' : 'neutral'} />
-      </View>
-      <View style={styles.track}><View style={[styles.trackFill, { width: `${Math.round((done / FREEZE_LESSONS) * 100)}%` }]} /></View>
-      {protection.freezeEarnedThisWeek ? (
-        <Text style={styles.success}>This week’s freeze is yours. Freezes: {protection.freezes} of {protection.maxFreezes}.</Text>
-      ) : protection.freezes >= protection.maxFreezes ? (
-        <Text style={styles.muted}>Your freeze store is full ({protection.freezes} of {protection.maxFreezes}). Use one before you can earn another.</Text>
-      ) : (
-        <Text style={styles.muted}>Freezes: {protection.freezes} of {protection.maxFreezes}. A freeze covers one missed day of your streak, automatically.</Text>
-      )}
-    </Card>
-  );
-}
 
 export function WeeklyLeagueCard() {
   const styles = useThemedStyles(createStyles);

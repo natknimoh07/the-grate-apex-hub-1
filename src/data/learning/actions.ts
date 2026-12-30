@@ -34,16 +34,18 @@ import {
   reviewXp,
   XP_RULES,
   type XpBreakdown,
+  type XpLine,
 } from '@/data/learning/xp-rules';
 import { awardXp, completeLesson, getProgressSnapshot, hasAward, type XpSourceType } from '@/data/progress';
 import { awardApexCoins } from '@/data/apex-coins';
-import { consumePowerup, grantPowerup, returnPowerup } from '@/data/learning/powerups';
+import { consumePowerup, grantPowerup, returnPowerup, withBoost } from '@/data/learning/powerups';
 import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
 import { noteForStats } from '@/data/question-stats';
 import { getQuestionHistory, type QuestionAttempt, recordQuestionAttempts } from '@/data/question-history';
 import { type AttemptKind, type CustomQuizSettings, type QuizAttempt, recordQuizAttempt, syncQuizAttemptToCloud } from '@/data/quiz-history';
 import type { RecallPrompt } from '@/data/lesson-types';
 import { guidedFor, guidedVersion } from '@/data/guided-lesson';
+import { tickAnswerQuests } from '@/data/answer-quests';
 import { markQuest } from '@/data/daily-quest';
 
 export function attemptFor(
@@ -156,24 +158,18 @@ async function awardTopicMilestone(topicId: string): Promise<MilestoneAward | nu
 
 export type LessonFinish = {
   awarded: boolean;
+  /** Everything the lesson paid, a boost's share included. */
   xp: number;
+  boost: XpLine | null;
   milestones: MilestoneAward[];
 };
 
 export async function finishLesson(lessonId: string, via: 'lesson' | 'mastery-check' = 'lesson'): Promise<LessonFinish> {
   const found = findLesson(lessonId);
-  if (!found) return { awarded: false, xp: 0, milestones: [] };
+  if (!found) return { awarded: false, xp: 0, boost: null, milestones: [] };
   const alreadyComplete = getProgressSnapshot().completedLessons.includes(lessonId);
-  const powerup = alreadyComplete ? null : await consumePowerup();
-  const xp = Math.round(lessonCompletionXp(found.lesson.xp) * (powerup?.multiplier ?? 1));
-  let awarded: boolean;
-  try {
-    awarded = await completeLesson(lessonId, found.topic.subject, xp);
-  } catch (error) {
-    if (powerup) await returnPowerup(powerup);
-    throw error;
-  }
-  if (!awarded && powerup) await returnPowerup(powerup);
+  const { xp, line: boost } = await withBoost(alreadyComplete ? 0 : lessonCompletionXp(found.lesson.xp), async (amount) => ((await completeLesson(lessonId, found.topic.subject, amount)) ? amount : 0));
+  const awarded = xp > 0;
 
   const session = getLessonSession(lessonId);
   if (session) saveLessonSession({ ...session, phase: 'complete' });
@@ -187,7 +183,7 @@ export async function finishLesson(lessonId: string, via: 'lesson' | 'mastery-ch
     if (milestone) milestones.push(milestone);
   }
   touchClock();
-  return { awarded, xp: awarded ? xp : 0, milestones };
+  return { awarded, xp, boost, milestones };
 }
 
 // ─── Quizzes, reviews and Apex runs ──────────────────────────────────
@@ -317,6 +313,7 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
     answered: answered.length,
   });
   if (quest) void markQuest(quest).catch(() => undefined);
+  void tickAnswerQuests().catch(() => undefined);
 
   const attempt = await recordQuizAttempt({
     id: submission.attemptId,

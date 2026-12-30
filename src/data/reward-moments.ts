@@ -51,6 +51,11 @@ export function offerMoment(moment: RewardMoment) {
   emit({ waiting: addMoment(state.waiting, moment) });
 }
 
+/** It is no longer news: the learner has already dealt with it. */
+export function dropMoment(id: string) {
+  if (state.waiting.some((item) => item.id === id)) emit({ waiting: state.waiting.filter((item) => item.id !== id) });
+}
+
 /** The learner asked to see one (the flame, or the line on Study): shown at once and not counted. */
 export function openReward(moment: RewardMoment | null) {
   emit({ tapped: moment });

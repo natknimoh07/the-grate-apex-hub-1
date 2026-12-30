@@ -10,7 +10,7 @@ import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { Columns, PageHeader, Screen } from '@/components/ui/screen';
-import { WeeklyChallengeCard } from '@/components/social/connect-challenges';
+import { ThisWeekCard } from '@/components/learning/this-week-card';
 import { LeagueCard } from '@/components/social/league-card';
 import { CheerButton } from '@/components/social/cheer-button';
 import type { ActivityKind } from '@/data/activity-rules';
@@ -146,7 +146,7 @@ export default function SocialScreen() {
         side={
           <View style={styles.column}>
             {activityCard}
-            <WeeklyChallengeCard />
+            <ThisWeekCard />
           </View>
         }
       />

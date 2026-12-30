@@ -10,7 +10,8 @@ import { Button } from '@/components/ui/button';
 import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
-import { QUEST_COINS } from '@/data/learning/quest-rules';
+import { SHOP_PRICE } from '@/data/coin-shop';
+import { BAG_COINS, QUEST_COINS } from '@/data/learning/quest-rules';
 import { useThemedStyles } from '@/hooks/use-theme';
 
 const SEEN_KEY = 'grateapex_coins_explained';
@@ -47,12 +48,15 @@ export function CoinsExplainerSheet({ visible, onClose }: { visible: boolean; on
       <View style={styles.block}>
         <Text style={styles.heading}>How you earn them</Text>
         <Text style={styles.line}>• {QUEST_COINS} coins for every quest you finish in Today&apos;s quest (up to five a day).</Text>
+        <Text style={styles.line}>• Your doctor&apos;s bag: {BAG_COINS[3]} more at three quests, and {BAG_COINS[5]} more at all five.</Text>
+        <Text style={styles.line}>• 20 coins each for a weekly quest you finish with a friend.</Text>
         <Text style={styles.line}>• 10 coins the first time you finish a lesson.</Text>
         <Text style={styles.line}>• 10 coins for an Apex Challenge, and 5 for finishing a whole topic.</Text>
         <Text style={styles.line}>• Friends can send you coins as a gift.</Text>
       </View>
       <View style={styles.block}>
         <Text style={styles.heading}>What they are for</Text>
+        <Text style={styles.line}>• A streak freeze for {SHOP_PRICE.freeze} coins, and one XP boost a week for {SHOP_PRICE.boost}. Tap your coins on Home to buy.</Text>
         <Text style={styles.line}>• Saving a streak: if you miss a day and lose your streak, 100 coins bring it back within 3 days.</Text>
         <Text style={styles.line}>• Saving a friend streak the same way.</Text>
         <Text style={styles.line}>• Giving to a friend: open the coins on your profile and send some to someone who needs them.</Text>

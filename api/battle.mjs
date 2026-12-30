@@ -27,6 +27,7 @@ import { CHAT_ACTIONS, handleChatAction } from './_chat-home.mjs';
 import { FEED_ACTIONS, feedHomeAccount, handleFeedAction } from './_feed-home.mjs';
 import { handleStampAction, STAMP_ACTIONS } from '../server/stamp-results.mjs';
 import { handleReelAction, REEL_ACTIONS } from '../server/reel-likes.mjs';
+import { FRIEND_QUEST_ACTIONS, handleFriendQuest } from '../server/friend-quest.mjs';
 import { realUsername } from './_real-username.mjs';
 import { ALERTS_ACTIONS, alertsHomeAccount, alertsHomeIsEight, handleAlertsAction } from './_alerts-home.mjs';
 import { ADMIN_ACTIONS, handleAdminAction } from './_admin-tools.mjs';
@@ -365,6 +366,19 @@ export default async function handler(req, res) {
     } catch (error) {
       if (!isQuotaError(error)) console.error(`${body.action} failed:`, error);
       return res.status(503).json({ error: 'Your reward could not be saved just now. The app tries again.', code: isQuotaError(error) ? 'quota' : 'failed' });
+    }
+  }
+
+  // The weekly quest with a friend (owner, 2026-12-30), kept in grate-apex-8 by this server only.
+  if (FRIEND_QUEST_ACTIONS.has(body.action)) {
+    if (tooMany(uid)) return res.status(429).json({ error: 'Slow down a little.' });
+    const home = alertsHomeAccount() ? restAdmin(alertsHomeAccount()) : null;
+    try {
+      const result = await handleFriendQuest({ mainAdmin: admin, liveAdmin: liveQuizAdmin, home, notesDb: home && alertsHomeIsEight() ? home.db : admin.db, uid, body });
+      return res.status(result.status).json(result.body);
+    } catch (error) {
+      if (!isQuotaError(error)) console.error('Friend quest failed:', error);
+      return res.status(503).json({ error: isQuotaError(error) ? 'Quests with a friend have used today’s free allowance. They are back after 08:00 GMT.' : 'Could not reach your quest just now. Try again.', code: isQuotaError(error) ? 'quota' : 'failed' });
     }
   }
 

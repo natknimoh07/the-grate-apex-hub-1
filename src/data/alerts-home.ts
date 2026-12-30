@@ -24,9 +24,9 @@ export const ALERTS_ON_GRATE_APEX_8 = process.env.EXPO_PUBLIC_ALERTS_HOME === 'g
 /** The Firestore that holds bell notifications, question reports and their counters. */
 export const alertsDb: Firestore = ALERTS_ON_GRATE_APEX_8 ? grateApex8Db : db;
 
-type AlertsAction = 'alerts-token' | 'alerts-move' | 'note-send';
+type AlertsAction = 'alerts-token' | 'alerts-move' | 'note-send' | 'friend-quest';
 
-/** A call to the alerts part of /api/battle with the learner's main sign-in. */
+/** A call to what the server keeps in grate-apex-8 (through /api/battle), with the learner's main sign-in. */
 export async function serverAlerts<T = Record<string, unknown>>(action: AlertsAction, body: Record<string, unknown> = {}): Promise<T> {
   await auth.authStateReady();
   const token = await auth.currentUser?.getIdToken().catch(() => undefined);

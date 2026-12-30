@@ -2,6 +2,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { BoostChip } from '@/components/boost-chip';
 import { BackLink } from '@/components/learning/nav-bits';
 import { Arena, Countdown, Rule } from '@/components/learning/apex-arena';
 import { ApexDone, ApexRun, type ApexStats } from '@/components/learning/apex-run';
@@ -16,8 +17,10 @@ import { ErrorScreen, LoadingState } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
 import { setPendingXpReward } from '@/components/xp-toast';
 import { Type, type ThemeColors } from '@/constants/theme';
+import { tickAnswerQuests } from '@/data/answer-quests';
 import { markQuest } from '@/data/daily-quest';
 import { APEX } from '@/data/learning/apex';
+import { withBoost } from '@/data/learning/powerups';
 import { XP_RULES } from '@/data/learning/xp-rules';
 import { HB1_PAPER_MOCKS, PAPER_MOCK_MINUTES, pickHb1PaperMock } from '@/data/paper-mock-rules';
 import { bankHasAll, bankQuestions, buildPractice, legacyCourse, lessonQuestionTest, loadLegacyBank, loadLegacyLessonList, toQuestion } from '@/data/legacy-study';
@@ -449,6 +452,7 @@ function LegacyPracticeAttempt() {
     const answered = asked.filter((question) => isAnswerComplete(question, session.answers[question.id])).length;
     // Daily quest "Finish a quiz": a finished HB practice counts, like every quiz handed in on /learn/quiz.
     if (answered > 0 && !apex) void markQuest('quiz').catch(() => undefined);
+    void tickAnswerQuests().catch(() => undefined);
     const base = apex ? XP_RULES.apex.completion : XP_RULES.lessonQuiz.completion;
     const bonus = apex
       ? percent >= 90 ? XP_RULES.apex.bonusAt90 : percent >= 75 ? XP_RULES.apex.bonusAt75 : percent >= 50 ? XP_RULES.apex.bonusAt50 : 0
@@ -460,12 +464,15 @@ function LegacyPracticeAttempt() {
       ...(questionXp > 0 ? [{ label: `${answered} questions answered × ${XP_RULES.perQuestion} XP`, amount: questionXp }] : []),
       ...(bonus > 0 ? [{ label: 'Score bonus', amount: bonus }] : []),
     ];
-    const xp = amount > 0 ? await awardXp({
+    // A running boost pays here too, like on HB2's quizzes (not in the Apex Challenge, as there).
+    const award = (boosted: number) => awardXp({
       sourceType: apex ? 'apex' : 'practice',
       sourceId: `hb:${course!.id}:${settings.key}:${runId}`,
-      amount,
+      amount: boosted,
       label: title,
-    }) : 0;
+    });
+    const { xp, line } = amount <= 0 ? { xp: 0, line: null } : apex ? { xp: await award(amount), line: null } : await withBoost(amount, award);
+    if (line) xpLines.push(line);
     if (xp > 0) setPendingXpReward({ amount: xp, message: `${title} · ${correct}/${total}` });
     // Every practice except the pre/post-test ends on the full results page (owner, 2026-11-02:
     // "sometimes the full results page does not show, just the XP"), like the lesson quizzes.
@@ -564,6 +571,8 @@ function LegacyPracticeAttempt() {
             <Text style={styles.title} numberOfLines={2}>{reviewing ? `${title} · mistakes` : title}</Text>
             <Text style={styles.sub}>{reviewing ? `${reviewing.questions.length} question${reviewing.questions.length === 1 ? '' : 's'} you missed, ${mode === 'submit' ? 'answers at the end' : 'answers shown as you go'}` : [questionCountLabel(questions), settings.seconds ? `${settings.seconds} seconds a question` : null, mode === 'submit' ? 'answers at the end, like the real paper' : 'answers after each question', settings.variants ? 'multiple choice, typing, true/false and matching' : null].filter(Boolean).join(' · ')}</Text>
             {rotationText && !reviewing ? <Text style={styles.note}>{rotationText}</Text> : null}
+            {/* It pays here, except in the Apex Challenge and a mistakes round. */}
+            {reviewing || apex ? null : <View style={styles.boost}><BoostChip /></View>}
           </View>
         }
       />
@@ -580,6 +589,7 @@ function questionCountLabel(questions: readonly Question[]) {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     header: { gap: 4, marginBottom: 10 },
+    boost: { flexDirection: 'row', marginTop: 4 },
     apexKicker: { ...Type.overline, letterSpacing: 1.6, color: '#FDC00A', textAlign: 'center' },
     apexLead: { fontSize: 18, fontWeight: '700', textAlign: 'center', lineHeight: 26, color: colors.apexText },
     apexRules: { gap: 12, padding: 18, borderRadius: 18, borderWidth: 1, borderColor: 'rgba(253,192,10,0.28)', backgroundColor: 'rgba(10,20,60,0.55)' },

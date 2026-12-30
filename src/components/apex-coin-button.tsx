@@ -2,6 +2,7 @@ import { type Href, router } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { CoinShopRows } from '@/components/coin-shop-rows';
 import { RewardArt, type RewardArtName } from '@/components/reward-art';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
@@ -9,7 +10,7 @@ import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { coinsOf, LESSON_COINS } from '@/data/apex-coins';
-import { QUEST_COINS } from '@/data/learning/quest-rules';
+import { BAG_COINS, QUEST_COINS } from '@/data/learning/quest-rules';
 import { RESTORE_COST, RESTORE_DAYS } from '@/data/learning/streak-rules';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -23,6 +24,9 @@ const EARN: [string, number][] = [
   ['A lesson, the first time you finish it', LESSON_COINS],
   ['An Apex Challenge', 10],
   ['Each of today’s quests', QUEST_COINS],
+  ['Your doctor’s bag, at three quests', BAG_COINS[3]],
+  ['Your doctor’s bag, at all five', BAG_COINS[5]],
+  ['A weekly quest with a friend', 20],
   ['A finished topic', 5],
 ];
 
@@ -55,7 +59,9 @@ export function ApexCoinButton() {
             <Text style={styles.balance}>{balance === null ? 'Loading…' : balance.toLocaleString()}</Text>
             <Text style={styles.balanceLabel}>{balance === 1 ? 'Apex Coin' : 'Apex Coins'}</Text>
           </View>
-          <Text style={styles.heading}>What you can do with them</Text>
+          <Text style={styles.heading}>Buy with coins</Text>
+          <CoinShopRows />
+          <Text style={styles.heading}>What else they do</Text>
           {USES.map((use) => (
             <Interactive key={use.title} onPress={() => open(use.href)} accessibilityLabel={`${use.title}. ${use.text}`} style={styles.use}>
               <RewardArt name={use.art} size={46} />

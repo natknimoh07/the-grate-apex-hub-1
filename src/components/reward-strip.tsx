@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useBoostLeft } from '@/components/boost-chip';
 import { boostArt, RewardArt, type RewardArtName } from '@/components/reward-art';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/interactive';
@@ -8,7 +9,7 @@ import { ProgressBar } from '@/components/ui/progress-bar';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { coinsOf } from '@/data/apex-coins';
-import { activatePowerup, boostRemainingMs, useActiveBoost, usePowerups } from '@/data/learning/powerups';
+import { activatePowerup, useActiveBoost, usePowerups } from '@/data/learning/powerups';
 import { canRestore, dayKeyOf, RESTORE_COST } from '@/data/learning/streak-rules';
 import { useProgress } from '@/data/progress';
 import { restoreDaysLeft } from '@/data/reward-moments-rules';
@@ -27,22 +28,13 @@ export function RewardStrip() {
   const progress = useProgress();
   const running = useActiveBoost();
   const waiting = usePowerups().filter((item) => item.kind === 'timed');
-  const [now, setNow] = useState(() => Date.now());
+  const [today] = useState(() => dayKeyOf(Date.now()));
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => {
-    if (!running) return;
-    const tick = () => setNow(Date.now());
-    const first = setTimeout(tick, 0);
-    const timer = setInterval(tick, 1000);
-    return () => { clearTimeout(first); clearInterval(timer); };
-  }, [running]);
-
-  const left = running ? boostRemainingMs(running, Math.max(now, running.activatedAt)) : 0;
+  const left = useBoostLeft(running);
   if (running && left > 0) {
     const seconds = Math.ceil(left / 1000);
     return <Strip art={boostArt(running.multiplier)} title={`×${running.multiplier} XP is on`} text={`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} left. Every lesson and quiz pays more until then.`} part={seconds / running.durationSeconds} />;
   }
-  const today = dayKeyOf(now);
   const lost = progress.lostStreak;
   if (lost && canRestore(lost, today)) {
     const days = restoreDaysLeft(lost, today);

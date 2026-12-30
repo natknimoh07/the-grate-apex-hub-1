@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 import {
-  dayNumber, liveStampStreak, nextStampStreak, QUEST_COUNT, QUEST_IDS, questRows, questSetFor, stampDayXp, stampMilestoneXp,
+  BAG_COINS, bagState, dayNumber, liveStampStreak, nextStampStreak, QUEST_COUNT, QUEST_IDS, questRows, questSetFor, stampDayXp, stampMilestoneXp,
 } from '../src/data/learning/quest-rules.ts';
 import { questsFromRecords } from '../src/data/learning/quest-rules.ts';
 import {
@@ -25,14 +25,26 @@ describe('Today\'s five quests', () => {
     }
   });
 
-  it('never shows all eight, and lets each of the other five take turns', () => {
+  it('adds one quest made for the learner and one of the others, each taking turns', () => {
     const seen = new Map();
-    for (let d = 0; d < 5; d += 1) {
+    for (let d = 0; d < 15; d += 1) {
       const day = new Date(Date.UTC(2026, 11, 1 + d)).toISOString().slice(0, 10);
-      for (const id of questSetFor(day, all).slice(3)) seen.set(id, (seen.get(id) ?? 0) + 1);
+      const [personal, other] = questSetFor(day, all).slice(3);
+      assert.ok(['row', 'fix', 'past'].includes(personal), personal);
+      for (const id of [personal, other]) seen.set(id, (seen.get(id) ?? 0) + 1);
     }
-    assert.deepEqual([...seen.keys()].sort(), ['label', 'lesson', 'quiz', 'sprint', 'stamp']);
-    for (const count of seen.values()) assert.equal(count, 2, 'each turn-taker appears two days in five');
+    assert.deepEqual(Object.fromEntries([...seen].sort()), { fix: 5, label: 3, lesson: 3, past: 5, quiz: 3, row: 5, sprint: 3, stamp: 3 });
+  });
+
+  it('fills up with the others when nothing personal is possible, and never comes up short for a new learner', () => {
+    assert.equal(questSetFor('2026-12-22', (id) => !['row', 'fix', 'past'].includes(id)).length, QUEST_COUNT);
+    const newcomer = questSetFor('2026-12-22', (id) => ['label', 'lesson', 'quiz', 'stamp', 'past'].includes(id));
+    assert.deepEqual([...newcomer].sort(), ['label', 'lesson', 'past', 'quiz', 'stamp']);
+  });
+
+  it('says exactly what a personal quest asks for', () => {
+    const goals = { row: 8, fix: { course: 'hb2-biochemistry', name: 'Biochemistry', n: 5 } };
+    assert.deepEqual(questRows(['row', 'fix'], [], goals).rows.map((row) => row.label), ['Get 8 right in a row', 'Fix 5 old mistakes in Biochemistry']);
   });
 
   it('is the same for the whole day and replaces a quest that cannot be done', () => {
@@ -48,6 +60,22 @@ describe('Today\'s five quests', () => {
     assert.equal(rows.doneCount, 2);
     assert.equal(rows.complete, false);
     assert.ok(dayNumber('2026-12-22') > 0);
+  });
+});
+
+describe('The doctor\'s bag', () => {
+  it('opens at three and at five, one opening at a time', () => {
+    assert.deepEqual(bagState(2, []), { ready: null, next: 3, left: 1 });
+    assert.deepEqual(bagState(3, []), { ready: 3, next: 5, left: 2 });
+    assert.deepEqual(bagState(4, [3]), { ready: null, next: 5, left: 1 });
+    assert.equal(bagState(5, []).ready, 3, 'the first one is not lost');
+    assert.deepEqual(bagState(5, [3]), { ready: 5, next: null, left: 0 });
+    assert.equal(bagState(5, [3, 5]).ready, null);
+  });
+  it('says the same amounts and knows the same quests as the server that pays', async () => {
+    const bank = await import('../server/coin-bank.mjs');
+    assert.deepEqual({ ...BAG_COINS }, bank.BAG_COINS);
+    assert.deepEqual([...QUEST_IDS].sort(), [...bank.QUESTS].sort());
   });
 });
 

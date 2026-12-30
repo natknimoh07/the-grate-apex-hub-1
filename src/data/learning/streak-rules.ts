@@ -7,9 +7,11 @@
 //   • a streak FREEZE covers the missed day (one freeze per missed day; they
 //     are used automatically, and you can store up to MAX_FREEZES), or
 //   • you RESTORE it within RESTORE_DAYS days for RESTORE_COST Apex Coins.
-// Freezes are earned by completing FREEZE_LESSONS lessons in one week.
+// Freezes are earned with the week's challenge (weekly-rules.ts: about the learner's usual number of
+// lessons) or bought with Apex Coins (data/coin-shop.ts).
 
 export const MAX_FREEZES = 2;
+/** The week's goal for everybody until 2027-01-04, when it started to adapt (weekly-rules.ts). */
 export const FREEZE_LESSONS = 5;
 export const RESTORE_COST = 100;
 export const RESTORE_DAYS = 3;
@@ -120,8 +122,8 @@ export function restoredState(state: StreakState, lost: LostStreak, today: strin
   return { ...state, streak: lost.streak, lastActivityDate: addDays(today, -1) };
 }
 
-/** Freezes to add for this week: one when FREEZE_LESSONS lessons were completed in it (not already rewarded). */
-export function freezeEarned(lessonCompletedAt: readonly number[], weekKey: string, rewardedWeeks: readonly string[], freezes: number) {
+/** Freezes to add for this week: one when `goal` lessons were completed in it (not already rewarded). */
+export function freezeEarned(lessonCompletedAt: readonly number[], weekKey: string, rewardedWeeks: readonly string[], freezes: number, goal = FREEZE_LESSONS) {
   if (rewardedWeeks.includes(weekKey) || freezes >= MAX_FREEZES) return false;
-  return lessonCompletedAt.filter((at) => weekKeyOf(at) === weekKey).length >= FREEZE_LESSONS;
+  return lessonCompletedAt.filter((at) => weekKeyOf(at) === weekKey).length >= goal;
 }

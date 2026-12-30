@@ -51,6 +51,7 @@ import { type AttemptKind, type QuizAttempt, useQuizHistory } from '@/data/quiz-
 import { useRotatingCompliment, useRotatingRemark } from '@/hooks/use-learning-remark';
 import { longestRun, recapCheer } from '@/data/learning/cheers';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { useWeeklyChallenge } from '@/hooks/use-weekly-challenge';
 import { param, routes } from '@/lib/routes';
 
 const MAX_TRUSTED_SECONDS = 24 * 60 * 60;
@@ -214,6 +215,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
   const calibrated = calibration(sureness);
   const quizzes = useQuizHistory();
   const sprintRecord = useSprintRecord();
+  useWeeklyChallenge(); // the week's freeze arrives here when it was earned with questions
   const sprintBest = useMemo(
     () => bestSprint([...quizzes.filter((quiz) => quiz.customQuiz?.exam?.kind === 'sprint').map((quiz) => quiz.score), ...(sprintRecord ? [sprintRecord.best] : [])]),
     [quizzes, sprintRecord]

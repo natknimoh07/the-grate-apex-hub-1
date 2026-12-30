@@ -3,7 +3,7 @@ import { collection, doc, getDoc, getDocs, limit, query, runTransaction, serverT
 
 import { auth, db } from '@/lib/firebase';
 import { canRestore, RESTORE_COST } from '@/data/learning/streak-rules';
-import { QUEST_COINS } from '@/data/learning/quest-rules';
+import { BAG_COINS, type BagStep, QUEST_COINS } from '@/data/learning/quest-rules';
 import { dayKey } from '@/data/learning/time';
 import { serverReward } from '@/data/app-data-failover';
 import { restoreLostStreak, streakProtection } from '@/data/progress';
@@ -19,10 +19,11 @@ export const LESSON_COINS = 10;
 // in the same transaction. The rules (firestore.grate-apex.rules → coinLog) let the balance go up
 // only by a logged amount, once per entry, and only for something real: a lesson
 // completed (+10), an Apex Challenge played (+10), a topic finished (+5), a daily quest
-// finished (+5, once per quest per day), a friend's gift claimed, or a refund of an earlier payment. Spending writes a 'spend' entry, so
+// finished (+5, once per quest per day), the doctor's bag, the weekly quest with a friend, a friend's
+// gift claimed, or a refund of an earlier payment. Spending writes a 'spend' entry, so
 // a refund can only give back what was really paid. Until those rules are published the
 // old rules refuse coinLog, so each step falls back to the plain balance update.
-type CoinKind = 'lesson' | 'apex' | 'topic' | 'quest' | 'gift' | 'refund' | 'spend';
+type CoinKind = 'lesson' | 'apex' | 'topic' | 'quest' | 'bag' | 'gift' | 'refund' | 'spend';
 
 // ─── "+10 Apex Coins" ──────────────────────────────────────────────────
 // Coins earned (lessons, Apex Challenges, topics) are announced here; the floating
@@ -53,7 +54,7 @@ async function credit(kind: CoinKind, ref: string, amount: number, extra?: (tx: 
 
 // Coins that are earned are paid by the server, which checks that the lesson, topic, challenge or quest is
 // real and holds each kind to a daily limit (server/coin-bank.mjs, 2026-12-24).
-const EARNED: readonly CoinKind[] = ['lesson', 'apex', 'topic', 'quest'];
+const EARNED: readonly CoinKind[] = ['lesson', 'apex', 'topic', 'quest', 'bag'];
 const SERVER_SAID_NO = ['unknown', 'not-yet', 'daily-limit'];
 const refusal = (error: unknown) => String((error as { code?: unknown })?.code ?? '');
 
@@ -104,6 +105,11 @@ async function creditOnce(kind: CoinKind, ref: string, amount: number, extra?: (
 /** +5 Apex Coins for finishing one of today's quests, once per quest per day (the coin log entry is quest_<day>_<quest>). */
 export async function awardQuestCoins(day: string, quest: string): Promise<number | null> {
   return credit('quest', `${day}_${quest}`, QUEST_COINS);
+}
+
+/** The coins in the doctor's bag, paid when it is opened (the coin log entry is bag_<day>_<3|5>). The pop-up says how many. */
+export async function awardBagCoins(day: string, step: BagStep): Promise<number | null> {
+  return credit('bag', `${day}_${step}`, BAG_COINS[step], undefined, true);
 }
 
 /**
@@ -264,14 +270,19 @@ export async function catchUpLessonCoins(lessons: readonly { id: string; xp: num
 /** A coin payment: its id, so it can be refunded if the paid action fails. */
 export type CoinPayment = { balance: number; ref: string };
 
-/** Takes `amount` coins in one transaction; refuses (nothing taken) when the balance is too low. */
-export async function spendApexCoins(amount: number): Promise<CoinPayment> {
+/**
+ * Takes `amount` coins in one transaction; refuses (nothing taken) when the balance is too low.
+ * `once` names something that can be bought only once (this week's boost): its log entry is written
+ * once, so it can't be paid for again, on this device or another.
+ */
+export async function spendApexCoins(amount: number, once?: { ref: string; already: string }): Promise<CoinPayment> {
   const user = auth.currentUser;
   if (!user) throw new Error('Sign in to use Apex Coins.');
   const userRef = doc(db, 'users', user.uid);
-  const ref = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  const ref = once?.ref ?? `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
   const pay = (logged: boolean) => runTransaction(db, async (tx) => {
     const snap = await tx.get(userRef);
+    if (once && (await tx.get(doc(db, 'users', user.uid, 'coinLog', `spend_${ref}`))).exists()) throw new Error(once.already);
     const current = coinsOf(snap.data());
     if (current < amount) throw new Error(`You need ${amount} Apex Coins for this. You have ${current}.`);
     if (logged) tx.set(doc(db, 'users', user.uid, 'coinLog', `spend_${ref}`), { kind: 'spend', amount, ref, at: serverTimestamp() });
@@ -282,7 +293,7 @@ export async function spendApexCoins(amount: number): Promise<CoinPayment> {
   try {
     return await pay(true);
   } catch (error) {
-    if (!isRefused(error)) throw error;
+    if (!isRefused(error) || once) throw error;
     return pay(false); // coinLog rules not published yet
   }
 }

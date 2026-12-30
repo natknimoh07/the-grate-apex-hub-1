@@ -7,6 +7,7 @@ import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import { Radius, type ThemeColors } from '@/constants/theme';
+import { SHOP_PRICE } from '@/data/coin-shop';
 import { type FriendStreakStatus, STUMP_STREAKS_FROM } from '@/data/friend-streaks';
 import { protectFriendStreak } from '@/data/friend-streak-store';
 import { RESTORE_COST } from '@/data/learning/streak-rules';
@@ -98,7 +99,7 @@ export function FriendStreakNotice({ status, friendId, friendName, onChanged, hi
           <Button label={`Use ${days} freeze${days === 1 ? '' : 's'}`} size="sm" variant="secondary" onPress={() => void protect('freeze')} loading={busy === 'freeze'} disabled={!enough || busy !== null} accessibilityHint={`You have ${progress.streakFreezes}`} />
           <Button label={`Restore · ${RESTORE_COST} coins`} size="sm" onPress={() => void protect('coins')} loading={busy === 'coins'} disabled={busy !== null} />
         </View>
-        {!enough ? <Text style={styles.small}>You have {progress.streakFreezes} freeze{progress.streakFreezes === 1 ? '' : 's'}. Complete 5 lessons in a week to earn one.</Text> : null}
+        {!enough ? <Text style={styles.small}>You have {progress.streakFreezes} freeze{progress.streakFreezes === 1 ? '' : 's'}. Your weekly challenge earns one, or buy one for {SHOP_PRICE.freeze} coins.</Text> : null}
         {message ? <Text style={[styles.small, !message.ok && styles.error]}>{message.text}</Text> : null}
       </View>
     );

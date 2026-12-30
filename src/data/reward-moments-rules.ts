@@ -7,7 +7,10 @@
 //   • on opening the app: at most one
 //   • at most DAILY_MAX a day; whatever does not fit is still on Study, Progress and Achievements
 import { QUIET } from '@/data/battle-invite-rules';
-import { addDays, daysBetween, FREEZE_LESSONS, MAX_FREEZES, RESTORE_COST, RESTORE_DAYS, type LostStreak } from '@/data/learning/streak-rules';
+import { bagContents, type BagStep } from '@/data/learning/quest-rules';
+import { addDays, daysBetween, MAX_FREEZES, RESTORE_COST, RESTORE_DAYS, type LostStreak } from '@/data/learning/streak-rules';
+import { type WeeklyChallenge, weeklyLeft } from '@/data/learning/weekly-rules';
+import { BADGE_QUESTS, monthName } from '@/data/monthly-badge-rules';
 
 export const DAILY_MAX = 4;
 export const STUDY_MAX = 2;
@@ -21,11 +24,14 @@ export type RewardMoment =
   | { kind: 'streak'; id: string; streak: number; isNew: boolean; freezesUsed: number }
   | { kind: 'freezeEarned'; id: string; freezes: number }
   | { kind: 'boost'; id: string; boostId: string; multiplier: number; durationSeconds?: number; reason: string; more: number }
+  | { kind: 'badge'; id: string; month: string }
+  | { kind: 'friendQuest'; id: string; name: string; xp: number; coins: number }
+  | { kind: 'bag'; id: string; step: BagStep; got?: { coins: number; xp: number } }
   | { kind: 'coins'; id: string; balance: number };
 export type MomentKind = RewardMoment['kind'];
 
 /** Most important first. */
-const ORDER: readonly MomentKind[] = ['streakLost', 'freezeHolding', 'streak', 'freezeEarned', 'boost', 'coins'];
+const ORDER: readonly MomentKind[] = ['streakLost', 'freezeHolding', 'streak', 'freezeEarned', 'badge', 'friendQuest', 'bag', 'boost', 'coins'];
 const ON_OPENING: ReadonlySet<MomentKind> = new Set<MomentKind>(['streakLost', 'freezeHolding']);
 
 export type ShownLog = { day: string; count: number; seen: string[] };
@@ -96,13 +102,12 @@ export function missedDayKeys(lastActivityDate: string, today: string): string[]
 // ── Words ────────────────────────────────────────────────────────────
 
 const days = (n: number) => `${n} ${n === 1 ? 'day' : 'days'}`;
-const lessons = (n: number) => `${n} more ${n === 1 ? 'lesson' : 'lessons'}`;
 
 /** What the freeze slots mean today, in one line. */
-export function freezeLine({ freezes, lessonsThisWeek, earnedThisWeek }: { freezes: number; lessonsThisWeek: number; earnedThisWeek: boolean }): string {
+export function freezeLine({ freezes, challenge, earnedThisWeek }: { freezes: number; challenge: WeeklyChallenge; earnedThisWeek: boolean }): string {
   if (freezes >= MAX_FREEZES) return 'Each one covers a missed day by itself.';
   if (earnedThisWeek) return 'You earned this week’s freeze. Another can be earned from Monday.';
-  return `${lessons(Math.max(1, FREEZE_LESSONS - lessonsThisWeek))} by Sunday earns ${freezes ? 'another' : 'one'}.`;
+  return `${weeklyLeft(challenge)} by Sunday earns ${freezes ? 'another' : 'one'}.`;
 }
 
 /** The next streak day that pays a boost. */
@@ -132,7 +137,14 @@ export function momentWords(moment: RewardMoment, { today, balance }: { today: s
         body: `You missed ${days(moment.missed)}. Study today and your streak carries on.`,
       };
     case 'freezeEarned':
-      return { title: 'You earned a streak freeze', body: `That is ${FREEZE_LESSONS} lessons this week. If you miss a day, the freeze saves your streak by itself.` };
+      return { title: 'You earned a streak freeze', body: 'You finished this week’s challenge. If you miss a day, the freeze saves your streak by itself.' };
+    case 'badge':
+      return { title: `You earned the ${monthName(moment.month)} badge`, body: `${BADGE_QUESTS} quests in one month. It is yours to keep.` };
+    case 'friendQuest':
+      return { title: 'You two did it', body: `You and @${moment.name} earned ${moment.xp.toLocaleString()} XP together this week. That is ${moment.coins} Apex Coins each.` };
+    case 'bag':
+      if (moment.got) return { title: 'Inside your doctor’s bag', body: moment.step === 5 ? 'All five quests done. See you tomorrow.' : `Finish all five and it opens again: ${bagContents(5)}.` };
+      return { title: 'Your doctor’s bag is ready', body: `${moment.step === 5 ? 'All five quests are done' : `${moment.step} quests are done`}. Inside: ${bagContents(moment.step)}.` };
     case 'boost': {
       const more = moment.more ? ` You have ${moment.more} more waiting.` : '';
       return moment.durationSeconds

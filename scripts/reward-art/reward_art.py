@@ -291,6 +291,8 @@ def revive():
 def small_coin():
     bpy.context.scene.view_settings.exposure+=.42;coin((0,0,0),(math.pi/2-.06,0,-.05),1.22,small=True)
 S={'freeze':lambda:vial('full'),'freeze-empty':lambda:vial('empty'),'freeze-used':lambda:vial('used'),'boost-15':lambda:drip('×1.5','#5FE0A4','#0C8F59',.94),'boost-2':lambda:drip('×2','#6CB2FF','#1757D0',.94),'boost-25':lambda:drip('×2.5','#C598FF','#6A2FC8',.94),'boost-3':lambda:drip('×3','#FF9A72','#D42A14',.94),'bag':lambda:bag(False),'bag-open':lambda:bag(True),'revive':revive,'coin':small_coin,'coins':lambda:[coin((-.62,.25,-.42),(math.pi/2-.2,-.12,.35),.72),coin((.66,.2,-.4),(math.pi/2-.2,.14,-.4),.72),coin((0,-.3,.12),(math.pi/2-.14,0,-.08),.88)],'streak':lambda:flame(0,0,2.35,emit=.5)}
-os.makedirs('out',exist_ok=True)
-for n in sys.argv[1:]:
-    reset();S[n]();bpy.context.scene.render.filepath=os.path.abspath(f'out/{n}.png');bpy.ops.render.render(write_still=True)
+def render(pictures,names):
+    os.makedirs('out',exist_ok=True)
+    for n in names:
+        reset();pictures[n]();bpy.context.scene.render.filepath=os.path.abspath(f'out/{n}.png');bpy.ops.render.render(write_still=True)
+if __name__=='__main__':render(S,sys.argv[1:])

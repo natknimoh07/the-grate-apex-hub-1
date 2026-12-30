@@ -59,11 +59,13 @@ test('the week marks studied, frozen and open days', () => {
 });
 
 test('the words say what to do, in short lines', () => {
-  assert.match(freezeLine({ freezes: 0, lessonsThisWeek: 3, earnedThisWeek: false }), /^2 more lessons by Sunday earns one/);
-  assert.match(freezeLine({ freezes: 2, lessonsThisWeek: 0, earnedThisWeek: false }), /by itself/);
+  const challenge = { week: '2026-12-28', kind: 'lessons', target: 5, done: 3, complete: false };
+  assert.match(freezeLine({ freezes: 0, challenge, earnedThisWeek: false }), /^2 more lessons by Sunday earns one/);
+  assert.match(freezeLine({ freezes: 2, challenge, earnedThisWeek: false }), /by itself/);
   assert.deepEqual(nextStreakBoost(6, [{ days: 7, multiplier: 2 }, { days: 15, multiplier: 3 }]), { left: 1, multiplier: 2, days: 7, part: 6 / 7 });
   assert.ok(restoreDaysLeft({ streak: 12, on: '2026-12-29' }, TODAY) >= 1);
-  for (const moment of [streak(), { ...streak(), freezesUsed: 1 }, { kind: 'freezeHolding', id: 'h', streak: 9, missed: 1, freezes: 1 }, freeze, boost('b'), lost, coins]) {
+  for (const moment of [streak(), { ...streak(), freezesUsed: 1 }, { kind: 'freezeHolding', id: 'h', streak: 9, missed: 1, freezes: 1 }, freeze, boost('b'), lost, coins,
+    { kind: 'bag', id: 'b3', step: 3 }, { kind: 'bag', id: 'b5', step: 5, got: { coins: 10, xp: 25 } }, { kind: 'badge', id: 'm', month: '2027-09' }, { kind: 'friendQuest', id: 'f', name: 'a_long_username_here', xp: 2950, coins: 20 }]) {
     const { title, body } = momentWords(moment, { today: TODAY, balance: 40 });
     assert.ok(title.length <= 48, title);
     assert.ok(body.length <= 170, body);

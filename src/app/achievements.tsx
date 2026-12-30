@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { AchievementBadge } from '@/components/achievements/achievement-badge';
+import { BadgeShelf } from '@/components/badge-shelf';
 import { GiftBoostSheet } from '@/components/gift-boost-sheet';
 import { Button } from '@/components/ui/button';
 import { Sheet } from '@/components/ui/sheet';
@@ -41,6 +42,7 @@ export default function AchievementsScreen() {
         subtitle={`${completed} of ${states.length * 5} levels complete${ready ? '' : ' · still loading your earlier progress'}`}
       />
       <BoostPanel />
+      <BadgeShelf />
       {groups.map(({ group, items }) => (
         <View key={group} style={styles.section}>
           <SectionHeader title={group === 'GRATEAPEX' ? 'GrAte Apex Hub' : group} subtitle={`${items.reduce((n, s) => n + s.level, 0)} of ${items.length * 5} levels`} />

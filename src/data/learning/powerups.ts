@@ -7,9 +7,9 @@ import {
   writeLearningCache,
 } from '@/data/learning-sync';
 import { type ActiveBoost, boostRemainingMs, clampSeconds, pickReward } from '@/data/learning/boosts';
-import type { PowerupMultiplier } from '@/data/learning/xp-rules';
+import { boostLabel, type PowerupMultiplier } from '@/data/learning/xp-rules';
 
-export type PowerupSource = 'lesson' | 'quiz' | 'streak' | 'share' | 'achievement' | 'gift';
+export type PowerupSource = 'lesson' | 'quiz' | 'streak' | 'share' | 'achievement' | 'gift' | 'shop';
 export type Powerup = {
   id: string;
   source: PowerupSource;
@@ -147,6 +147,9 @@ export async function grantPowerup(
   return true;
 }
 
+/** Was this boost given before (on this device)? The shop asks about this week's. */
+export const hadPowerup = (source: PowerupSource, sourceId: string) => earnedKeys.has(`${source}:${sourceId}`);
+
 /**
  * Award one random timed boost for an achievement level. The pick is made
  * only here, once: the key (one per level) makes repeats a no-op, and the
@@ -253,6 +256,23 @@ export async function consumePowerup(): Promise<Powerup | null> {
   await save();
   notify();
   return powerup;
+}
+
+/**
+ * Pays a reward with the boost the learner has (HB1's lessons and practice, which award XP themselves):
+ * `pay` awards the boosted amount and says what was really paid. A single-use boost comes back when that
+ * is nothing.
+ */
+export async function withBoost(amount: number, pay: (boosted: number) => Promise<number>): Promise<{ xp: number; line: { label: string; amount: number } | null }> {
+  const powerup = amount > 0 ? await consumePowerup() : null;
+  const boosted = Math.round(amount * (powerup?.multiplier ?? 1));
+  let xp = 0;
+  try {
+    xp = await pay(boosted);
+  } finally {
+    if (powerup && xp <= 0) await returnPowerup(powerup);
+  }
+  return { xp, line: powerup && xp > 0 ? { label: boostLabel(powerup.multiplier), amount: boosted - amount } : null };
 }
 
 export async function returnPowerup(powerup: Powerup) {

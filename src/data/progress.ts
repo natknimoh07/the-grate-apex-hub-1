@@ -55,6 +55,7 @@ import {
   restoredState,
   weekKeyOf,
 } from '@/data/learning/streak-rules';
+import { weeklyLessonGoal } from '@/data/learning/weekly-rules';
 import { track } from '@/lib/analytics';
 import { db } from '@/lib/firebase';
 import { activateLearningFailover, watchLearnerDataRoute } from '@/data/app-data-failover';
@@ -759,10 +760,15 @@ async function celebrateStreak(day: string, data: { streak: number; isNew: boole
   triggerStreakCelebration(data);
 }
 
-/** A freeze for every week with FREEZE_LESSONS completed lessons (up to MAX_FREEZES stored). */
+/** A freeze for finishing the week's lessons (up to MAX_FREEZES stored). */
 function checkFreezeEarned(at: number) {
   const week = weekKeyOf(at);
-  if (!freezeEarned(Object.values(progress.lessonCompletedAt), week, progress.freezeWeeks, progress.streakFreezes)) return false;
+  const times = Object.values(progress.lessonCompletedAt);
+  if (!freezeEarned(times, week, progress.freezeWeeks, progress.streakFreezes, weeklyLessonGoal(times, week))) return false;
+  return giveWeeklyFreeze(week);
+}
+
+function giveWeeklyFreeze(week: string) {
   progress.streakFreezes = Math.min(MAX_FREEZES, progress.streakFreezes + 1);
   progress.freezeWeeks = [...progress.freezeWeeks, week].slice(-30);
   offerMoment({ kind: 'freezeEarned', id: `freeze-earned:${week}`, freezes: progress.streakFreezes });
@@ -906,6 +912,30 @@ export async function restoreLostStreak(at = Date.now()) {
   notify();
   void saveCloudProgress([], cloudStats());
   return progress.streak;
+}
+
+/**
+ * The week's freeze when its challenge was finished another way than completeLesson sees: with
+ * questions, or with fewer lessons because no more are left (hooks/use-weekly-challenge.ts).
+ */
+export async function collectWeeklyFreeze(week: string) {
+  await progressReady();
+  if (progress.freezeWeeks.includes(week) || progress.streakFreezes >= MAX_FREEZES) return;
+  giveWeeklyFreeze(week);
+  await saveProgress();
+  notify();
+  void saveCloudProgress([], cloudStats());
+}
+
+/** Adds a freeze that was bought (data/coin-shop.ts takes the coins). */
+export async function addFreeze() {
+  await progressReady();
+  if (progress.streakFreezes >= MAX_FREEZES) throw new Error(`You already have ${MAX_FREEZES} freezes, the most you can hold.`);
+  progress.streakFreezes += 1;
+  await saveProgress();
+  notify();
+  void saveCloudProgress([], cloudStats());
+  return progress.streakFreezes;
 }
 
 /** Spends freezes (e.g. to protect a friend streak). False when there are not enough. */

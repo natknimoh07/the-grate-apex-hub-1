@@ -5,6 +5,10 @@
 //   apex    +10  an Apex Challenge saved on the account, at least a second a question, once each
 //   topic   +5   a topic that exists, with its lessons done
 //   quest   +5   one of the daily quests, today (a day either side), at most five a day
+//   bag     +5 at three quests, +10 at five: the doctor's bag, only once that many of the day's quests
+//                were paid here (owner, 2026-12-30)
+//   friend  +20  the weekly quest with a friend, for both. Only server/friend-quest.mjs asks for it
+//                (payFriendQuest)
 //   battle  +10  every 5th XP battle won in a row, once a day. Only the battle referee asks for it
 //                (payBattleStreak); an app that sends this kind is refused.
 //
@@ -18,9 +22,12 @@
 import { DAILY_STAKE, STAKED_WITH_SAME, STREAK_COINS } from '../api/_battle-rules.mjs';
 import { COIN_LESSONS, COIN_TOPICS } from './coin-catalog.mjs';
 
-export const COIN_AMOUNT = { lesson: 10, apex: 10, topic: 5, quest: 5 };
-export const COIN_DAILY_LIMIT = { lesson: 40, apex: 15, topic: 10, quest: 5 };
-const QUESTS = ['daily', 'review', 'weakest', 'label', 'lesson', 'quiz', 'sprint', 'stamp'];
+export const COIN_AMOUNT = { lesson: 10, apex: 10, topic: 5, quest: 5, bag: 5 };
+export const COIN_DAILY_LIMIT = { lesson: 40, apex: 15, topic: 10, quest: 5, bag: 2 };
+/** The two openings of the doctor's bag (src/data/learning/quest-rules.ts shows the same amounts). */
+export const BAG_COINS = { 3: 5, 5: 10 };
+export const FRIEND_QUEST_COINS = 20;
+export const QUESTS = ['daily', 'review', 'weakest', 'label', 'lesson', 'quiz', 'sprint', 'stamp', 'row', 'fix', 'past'];
 const DAY_MS = 86_400_000;
 const lessons = new Set(COIN_LESSONS);
 
@@ -36,10 +43,10 @@ async function problemWith({ kind, ref, mainAdmin, liveAdmin, uid, now }) {
     if (/^[a-z0-9-]{1,120}$/.test(ref) && (await mainAdmin.db.doc(`lessons/${ref}`).get()).exists) return null;
     return no(400, 'That lesson does not exist.', 'unknown');
   }
-  if (kind === 'quest') {
-    const [day, quest, extra] = ref.split('_');
+  if (kind === 'quest' || kind === 'bag') {
+    const [day, what, extra] = ref.split('_');
     const at = Date.parse(`${day}T00:00:00Z`);
-    if (extra !== undefined || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !QUESTS.includes(quest)) return no(400, 'That quest does not exist.', 'unknown');
+    if (extra !== undefined || !/^\d{4}-\d{2}-\d{2}$/.test(day) || !(kind === 'bag' ? Object.hasOwn(BAG_COINS, what) : QUESTS.includes(what))) return no(400, 'That quest does not exist.', 'unknown');
     if (!Number.isFinite(at) || at > now + DAY_MS || now >= at + 3 * DAY_MS) return no(400, 'That quest is not from today.', 'unknown');
     return null;
   }
@@ -71,21 +78,31 @@ export async function handleCoinAction({ mainAdmin, liveAdmin, uid, body, now = 
   const kind = String(body.kind ?? '');
   const ref = String(body.ref ?? '');
   if (!Object.hasOwn(COIN_AMOUNT, kind) || !/^[A-Za-z0-9_-]{1,120}$/.test(ref)) return no(400, 'That reward does not exist.', 'unknown');
-  return pay({ mainAdmin, uid, kind, ref, amount: COIN_AMOUNT[kind], most: COIN_DAILY_LIMIT[kind], now, check: () => problemWith({ kind, ref, mainAdmin, liveAdmin, uid, now }) });
+  const bag = kind === 'bag' ? Number(ref.split('_')[1]) : 0;
+  return pay({
+    mainAdmin, uid, kind, ref, most: COIN_DAILY_LIMIT[kind], now,
+    amount: bag ? BAG_COINS[bag] ?? 0 : COIN_AMOUNT[kind],
+    check: () => problemWith({ kind, ref, mainAdmin, liveAdmin, uid, now }),
+    // The bag opens on quests that were paid here, not on the app's word.
+    needs: bag ? { counter: `quest-${ref.slice(0, 10)}`, count: bag } : null,
+  });
 }
 
 /** The coins for winning XP battles in a row (server/battle-referee.mjs decides when). */
 export const payBattleStreak = ({ mainAdmin, uid, roomId, now = Date.now() }) => pay({ mainAdmin, uid, kind: 'battle', ref: roomId, amount: STREAK_COINS, most: 1, now });
 
-/** What was counted today. Quest counts are kept for the days a quest can still be claimed; the rest start again daily. */
+/** The weekly quest with a friend: once a week each (server/friend-quest.mjs has checked it). */
+export const payFriendQuest = ({ mainAdmin, uid, week, now = Date.now() }) => pay({ mainAdmin, uid, kind: 'friend', ref: week, amount: FRIEND_QUEST_COINS, most: 2, now });
+
+/** What was counted today. Quest and bag counts are kept for the days a quest can still be claimed; the rest start again daily. */
 function countsToday(daySnap, now) {
   const saved = daySnap.exists ? daySnap.data() : {};
   const today = dayOf(now);
-  return { today, counts: Object.fromEntries(Object.entries(saved.counts ?? {}).filter(([name]) => (name.startsWith('quest-') ? name.slice(6) >= dayOf(now - 3 * DAY_MS) : saved.day === today))) };
+  return { today, counts: Object.fromEntries(Object.entries(saved.counts ?? {}).filter(([name]) => { const own = /^(?:quest|bag)-(.+)$/.exec(name); return own ? own[1] >= dayOf(now - 3 * DAY_MS) : saved.day === today; })) };
 }
 
 /** Pays a reward once, within its daily limit. */
-async function pay({ mainAdmin, uid, kind, ref, amount, most, now, check = null }) {
+async function pay({ mainAdmin, uid, kind, ref, amount, most, now, check = null, needs = null }) {
   const { db } = mainAdmin;
   const entry = `${kind}_${ref}`;
   const logPath = `users/${uid}/coinLog/${entry}`;
@@ -94,11 +111,12 @@ async function pay({ mainAdmin, uid, kind, ref, amount, most, now, check = null 
   if (problem) return problem;
 
   // Quests are counted by the day they belong to, so tomorrow's can't be taken today as well.
-  const counter = kind === 'quest' ? `quest-${ref.slice(0, 10)}` : kind;
+  const counter = kind === 'quest' || kind === 'bag' ? `${kind}-${ref.slice(0, 10)}` : kind;
   for (let attempt = 0; ; attempt++) {
     const [user, daySnap] = await Promise.all([db.doc(`users/${uid}`).get(), db.doc(`coinDays/${uid}`).get()]);
     if (!user.exists) return no(404, 'Your profile could not be found.', 'unknown');
     const { counts, today } = countsToday(daySnap, now);
+    if (needs && (Number(counts[needs.counter]) || 0) < needs.count) return no(409, 'Finish more of today’s quests first.', 'not-yet');
     if ((Number(counts[counter]) || 0) >= most) return no(429, 'You have earned the most coins of this kind for today. The rest are added another day.', 'daily-limit');
     const balance = coinsOf(user.data()) + amount;
     try {
