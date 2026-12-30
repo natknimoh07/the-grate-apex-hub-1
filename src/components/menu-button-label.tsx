@@ -21,7 +21,7 @@ export function MenuButtonLabel({ label, style }: { label: string; style: StyleP
   }, []);
   if (retired) return null;
   return (
-    <Text style={[style, webStyle(cssTransition('opacity', MOTION.standard * 2)), { opacity: faded ? 0 : 1 }]} numberOfLines={1}>
+    <Text style={[style, webStyle(cssTransition('opacity', MOTION.standard * 2)) as TextStyle, { opacity: faded ? 0 : 1 }]} numberOfLines={1}>
       {label}
     </Text>
   );
