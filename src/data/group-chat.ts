@@ -169,13 +169,17 @@ export async function listGroupMessages(groupId: string): Promise<GroupMessage[]
 }
 
 /** The group's newest 300 messages, live (one read per new message). */
-export function watchGroupMessages(groupId: string, onList: (list: GroupMessage[]) => void, onError: (error: unknown) => void): Unsubscribe {
-  return whenChatReady(() => onSnapshot(latestGroupMessages(groupId), { includeMetadataChanges: true }, (snap) => onList(snap.docs.map((item) => ({ ...groupMessageOf(groupId, item.id, item.data({ serverTimestamps: 'estimate' })), pending: item.metadata.hasPendingWrites }))), onError), onError);
+export function watchGroupMessages(groupId: string, onList: (list: GroupMessage[], saved: boolean) => void, onError: (error: unknown) => void): Unsubscribe {
+  return whenChatReady(() => onSnapshot(latestGroupMessages(groupId), { includeMetadataChanges: true }, (snap) => onList(snap.docs.map((item) => ({ ...groupMessageOf(groupId, item.id, item.data({ serverTimestamps: 'estimate' })), pending: item.metadata.hasPendingWrites })), snap.metadata.fromCache), onError), onError);
 }
 
-/** The group itself, live (members, name); null once it is gone or I left. */
+/** The group itself, live (members, name); null once it is gone or I left (not when it just can't be reached). */
 export function watchGroup(groupId: string, onInfo: (info: GroupInfo | null) => void): Unsubscribe {
-  return whenChatReady(() => onSnapshot(doc(chatDb, 'groups', groupId), (snap) => onInfo(snap.exists() ? infoOf(snap.id, snap.data({ serverTimestamps: 'estimate' })) : null), () => onInfo(null)), () => onInfo(null));
+  const failed = (error: unknown) => { if ((error as { code?: string } | null)?.code === 'permission-denied') onInfo(null); };
+  return whenChatReady(() => onSnapshot(doc(chatDb, 'groups', groupId), { includeMetadataChanges: true }, (snap) => {
+    if (snap.exists()) onInfo(infoOf(snap.id, snap.data({ serverTimestamps: 'estimate' })));
+    else if (!snap.metadata.fromCache) onInfo(null); // missing only from this device's copy says nothing
+  }, failed), () => {});
 }
 
 function groupMessageOf(groupId: string, id: string, d: DocumentData): GroupMessage {

@@ -31,7 +31,7 @@ import { hideMessage, isHidden, isStarred, previewOf, REACTIONS, reactToMessage,
 import { closenessOf } from '@/data/besties-rules';
 import { dayName, nearBottom, placeMessages } from '@/data/chat-layout';
 import { contrastRatio } from '@/data/contrast';
-import { deleteCommunityMessage, getOrCreateFriendConversation, markConversationSeen, messageStatus, sendVoiceNote, VOICE_NOTE_MAX_SECONDS, watchConversationMessages, watchConversationMeta, type CommunityMessage, type ConversationMeta, type MessageStatus } from '@/data/community';
+import { deleteCommunityMessage, getOrCreateFriendConversation, markConversationSeen, openFriendChat, messageStatus, sendVoiceNote, VOICE_NOTE_MAX_SECONDS, watchConversationMessages, watchConversationMeta, type CommunityMessage, type ConversationMeta, type MessageStatus } from '@/data/community';
 import { FriendStreakNotice, useStreakNoticeHidden } from '@/components/chat/friend-streak-notice';
 import { PollCard, PollComposer } from '@/components/social/poll-card';
 import { ReelVideoCard } from '@/components/social/reel-share';
@@ -48,6 +48,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { uploadMedia, uploadVoiceNote, type Media } from '@/lib/media';
 import { poster } from '@/lib/media-urls';
 import { announceGroupMessage, announceMessage } from '@/lib/web-push';
+import { CHAT_SAVED_ONLY_MESSAGE, chatProblem } from '@/data/chat-problems';
 import { friendlyError } from '@/lib/errors';
 import { chatHref } from '@/lib/chat-links';
 
@@ -69,6 +70,7 @@ function ago(at: number) {
 
 const clockTime = (at: number) => new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 const DOUBLE_TAP_MS = 320;
+const SAVED_ONLY_AFTER_MS = 8000; // how long saved messages show before saying the server has not answered
 const HEADER_RADIUS = 22;
 
 /** A conversation with a friend, like WhatsApp and Instagram messages. */
@@ -89,6 +91,8 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   const [meta, setMeta] = useState<ConversationMeta | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // Why only the messages saved on this device are showing (the server can't be reached).
+  const [savedOnly, setSavedOnly] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [reply, setReply] = useState<ReplyRef | null>(null);
   const [busy, setBusy] = useState(false);
@@ -115,10 +119,10 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
 
   useEffect(() => {
     let live = true;
-    queueMicrotask(() => { if (live) { setLoading(true); setMessages([]); setReply(null); setChatId(null); } });
-    (groupId ? Promise.resolve(groupId) : getOrCreateFriendConversation(friendId))
-      .then((id) => { if (live) setChatId(id); })
-      .catch((caught) => { if (live) { setError(friendlyError(caught, 'Could not open this conversation.')); setLoading(false); } });
+    queueMicrotask(() => { if (live) { setLoading(true); setMessages([]); setReply(null); setChatId(null); setError(null); setSavedOnly(null); } });
+    (groupId ? Promise.resolve({ id: groupId, problem: null }) : openFriendChat(friendId))
+      .then(({ id, problem }) => { if (live) { setSavedOnly(problem); setChatId(id); } })
+      .catch((caught) => { if (live) { setError(chatProblem(caught, 'Could not open this conversation.')); setLoading(false); } });
     return () => { live = false; };
   }, [friendId, groupId]);
 
@@ -128,15 +132,24 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   const { readReceipts, shareOnlineStatus } = privacy;
   useEffect(() => {
     if (!chatId || !me) return;
-    const onList = (list: CommunityMessage[]) => { setMessages(list); setError(null); setLoading(false); };
-    const onFail = (caught: unknown) => { setError(friendlyError(caught, 'Could not load messages.')); setLoading(false); };
+    // Saved messages show at once; if the server still has not answered a little later, say so.
+    let waiting: ReturnType<typeof setTimeout> | null = null;
+    const answered = () => { if (waiting) clearTimeout(waiting); waiting = null; };
+    const onList = (list: CommunityMessage[], saved: boolean) => {
+      setMessages(list);
+      setError(null);
+      if (list.length || !saved) setLoading(false);
+      if (!saved) { answered(); setSavedOnly(null); return; }
+      waiting ??= setTimeout(() => { setSavedOnly((why) => why ?? CHAT_SAVED_ONLY_MESSAGE); setLoading(false); }, SAVED_ONLY_AFTER_MS);
+    };
+    const onFail = (caught: unknown) => { answered(); setError(chatProblem(caught, 'Could not load messages.', isGroup)); setLoading(false); };
     const stops = isGroup
       ? [
           watchGroupMessages(chatId, onList, onFail),
           watchGroup(chatId, (info) => { setGroup(info); if (!info) { setError('This group could not be found.'); setLoading(false); } }),
         ]
       : [watchConversationMessages(chatId, onList, onFail), watchConversationMeta(chatId, me, { readReceipts, shareOnlineStatus }, setMeta)];
-    return () => stops.forEach((stop) => stop());
+    return () => { answered(); stops.forEach((stop) => stop()); };
   }, [chatId, isGroup, me, readReceipts, shareOnlineStatus]);
 
   // A group's private stump answers (to my stumps, and my own), live.
@@ -394,8 +407,8 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
           {/* Room for the floating header. A view, not padding: the web only reports the content growing. */}
           <View style={{ height: topHeight + 10 }} />
           {loading ? <ActivityIndicator color={colors.primaryText} style={styles.loading} /> : null}
-          {error ? <Text style={styles.empty}>{error} Messages work between friends who follow each other.</Text> : null}
-          {!loading && !error && !visible.length ? (
+          {error || savedOnly ? <Text style={styles.empty}>{error ?? savedOnly}</Text> : null}
+          {!loading && !error && !savedOnly && !visible.length ? (
             <View style={styles.hello}>
               {isGroup ? <Avatar name={title} size={96} ring="gold" /> : <PersonAvatar uid={friendId} uri={friend?.avatarUrl ?? null} name={title} size={96} ring="gold" />}
               <Text style={styles.helloName}>{title}</Text>
