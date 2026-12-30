@@ -216,7 +216,7 @@ export function LegacySidebar({ onNavigate }: { onNavigate: (route: string) => v
           {collapsed ? null : (
             <>
               <View style={{ flex: 1 }}>
-                <Text style={[styles.brandName, { color: C.text }]} numberOfLines={1}>GrAte Apex Hub</Text>
+                <Text style={[styles.brandName, { color: C.text }]} numberOfLines={2}>GrAte Apex Hub</Text>
               </View>
               <NotificationBell />
             </>
