@@ -45,7 +45,7 @@ export default function Root({ children }: { children: React.ReactNode }) {
 
         <link rel="manifest" href="/manifest.webmanifest" />
         <link rel="icon" type="image/png" sizes="192x192" href="/icons/grateapex-192-v2.png" />
-        <link rel="apple-touch-icon" href="/icons/grateapex-192-v2.png" />
+        <link rel="apple-touch-icon" href="/icons/grateapex-192-v3.png" />
         <script dangerouslySetInnerHTML={{ __html: christmasIcon }} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="GrAte Apex Hub" />
