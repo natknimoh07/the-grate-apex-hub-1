@@ -10,6 +10,7 @@ import { useLegacyPalette } from '@/components/experience/use-legacy-palette';
 import { useTheme, useUsesLegacyTheme } from '@/hooks/use-theme';
 import { LogoMark } from '@/components/logo-mark';
 import { activeNavPath, MOBILE_NAV_ITEMS, NAV_ITEMS } from '@/components/nav-items';
+import { MenuButtonLabel } from '@/components/menu-button-label';
 import { NotificationBell } from '@/components/notifications';
 import { showTabBar, useTabBarHidden } from '@/components/tab-bar-visibility';
 import { Avatar } from '@/components/ui/avatar';
@@ -237,8 +238,8 @@ export function LegacySidebar({ onNavigate }: { onNavigate: (route: string) => v
             accessibilityState={{ expanded: open }}
             style={({ pressed }) => [styles.item, styles.pin, hoveredItem === 'pin' && { borderColor: C.accent }, pressed && { opacity: 0.85 }, webStyle({ cursor: 'pointer' })]}
           >
-            <View style={styles.pinIcon}><Icon name="sidebar" size={22} color={C.silver} /></View>
-            {collapsed ? null : <Text style={[styles.itemLabel, { color: C.silver }]} numberOfLines={1}>{open ? 'Collapse menu' : 'Keep menu open'}</Text>}
+            <View style={[styles.pinIcon, hoveredItem !== 'pin' && styles.pinIconRest]}><Icon name="sidebar" size={22} color={C.silver} /></View>
+            {collapsed ? null : <MenuButtonLabel key={String(open)} label={open ? 'Collapse menu' : 'Keep menu open'} style={[styles.itemLabel, { color: C.silver }]} />}
           </Pressable>
         )}
         <View style={{ marginTop: hides ? 18 : 0 }} accessibilityRole="tablist">
@@ -319,6 +320,8 @@ const styles = StyleSheet.create({
   item: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 14, borderRadius: 14, marginBottom: 6, borderWidth: 1, borderColor: 'transparent' },
   pin: { marginTop: 18 },
   pinIcon: { width: 34 },
+  // A little lighter than the destinations' icons (owner, 2026-12-30).
+  pinIconRest: { opacity: 0.65 },
   itemIcon: { fontSize: 20, width: 34 },
   itemLabel: { fontSize: 15, fontWeight: '600' },
   me: { flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 16, borderWidth: 1 },

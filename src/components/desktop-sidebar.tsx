@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
+import { MenuButtonLabel } from '@/components/menu-button-label';
 import { LogoMark } from '@/components/logo-mark';
 import { activeNavPath, NAV_ITEMS, NavIconView } from '@/components/nav-items';
 import { Avatar } from '@/components/ui/avatar';
@@ -176,11 +177,9 @@ export function DesktopSidebar({ docked, canStayOpen }: { docked: boolean; canSt
             accessibilityState={{ expanded: pinned }}
             style={[styles.navItem, styles.pin, hovered === 'pin' && styles.navItemHovered]}
           >
-            <Icon name="sidebar" size={navIconSize} color={hovered === 'pin' ? colors.text : colors.navInactive} />
+            <Icon name="sidebar" size={navIconSize} color={hovered === 'pin' ? colors.text : colors.navInactive} style={hovered === 'pin' ? undefined : styles.pinIcon} />
             {collapsed ? null : (
-              <Text style={[styles.navLabel, hovered === 'pin' && styles.navLabelActive]} numberOfLines={1}>
-                {pinned ? 'Collapse menu' : 'Keep menu open'}
-              </Text>
+              <MenuButtonLabel key={String(pinned)} label={pinned ? 'Collapse menu' : 'Keep menu open'} style={[styles.navLabel, hovered === 'pin' && styles.navLabelActive]} />
             )}
           </Pressable>
         ) : null}
@@ -374,6 +373,8 @@ function createStyles(colors: ThemeColors) {
       ...webStyle({ cursor: 'pointer', outlineStyle: 'none', ...cssTransition('background-color', MOTION.micro) }),
     },
     pin: { marginBottom: 4 },
+    // A little lighter than the destinations' icons (owner, 2026-12-30).
+    pinIcon: { opacity: 0.65 },
     navItemHovered: { backgroundColor: colors.surfaceMuted },
     navItemActive: { backgroundColor: colors.navActiveSubtle },
     activeBar: {
