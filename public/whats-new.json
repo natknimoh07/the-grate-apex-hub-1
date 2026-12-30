@@ -12,6 +12,14 @@
       ]
     },
     {
+      "id": "2026-12-30-app-icon",
+      "date": "2026-12-30",
+      "title": "A neater app icon",
+      "points": [
+        "The GA logo on the app icon is now smaller, with more space around it."
+      ]
+    },
+    {
       "id": "2026-12-30-besties",
       "date": "2026-12-30",
       "title": "Besties, and a new message page",
