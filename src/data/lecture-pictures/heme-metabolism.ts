@@ -19,6 +19,18 @@ const pic = (deck: number, slide: number, image: string, width: number, height: 
   slide,
 });
 
+/** Owner, 2026-12-30: pictures the lesson text describes, cut from the slide. */
+const cut = (file: string, slide: number, width: number, height: number, caption: string, note: string): Illustration => ({
+  src: `/figures/heme-metabolism/${file}.jpg`,
+  width,
+  height,
+  caption,
+  credit: `Lecture slide ${slide}, ${LECTURE[Number(file[1])]} (Biochemistry)`,
+  sourceUrl: '',
+  note,
+  slide,
+});
+
 /** lesson id → reading-section title → its pictures. */
 export const HEME_SLIDE_PICTURES: Record<string, Record<string, Illustration[]>> = {
   [lesson(2)]: {
@@ -41,6 +53,14 @@ export const HEME_SLIDE_PICTURES: Record<string, Record<string, Illustration[]>>
     'Two compartments': [
       pic(1, 25, 'image18', 699, 960, 'The enzymes of haem synthesis, from glycine and succinate down to haem.',
         'Read from top to bottom: ALA synthase, ALA dehydratase, PBG deaminase, then the branch point at uroporphyrinogen (type I or III), uroporphyrinogen decarboxylase, coproporphyrinogen oxidase, protoporphyrinogen oxidase and, last, ferrochelatase, which puts Fe²⁺ into protoporphyrin IX to make haem. Only the type III route leads on to haem.'),
+      cut('h1-s24', 24, 1200, 796, 'Haem synthesis starts and ends in the mitochondrion.',
+        'The large shape is the mitochondrion. At the top left, succinyl-CoA and glycine make ALA, which leaves for the cytosol. The middle steps run along the bottom, from left to right, and join four rings into one. The intermediate then goes back in on the right, and ferrochelatase adds the iron at the top. The side chains are lettered A (acetate), P (propionate), M (methyl) and V (vinyl).'),
+    ],
+  },
+  [lesson(4)]: {
+    'Hemin keeps haem and globin in step': [
+      cut('h1-s29', 29, 1200, 809, 'Hemin controls both haem and globin.',
+        'The dark bar separates mitochondria from cytosol. Start at hemin, the oxidised form of haem, at the lower middle; a circled minus means “blocks”. Upwards, hemin holds back ALA synthase: its making and its entry into the mitochondrion. To the right, it prevents eIF2 from being inactivated, so globin can be made. Plenty of haem therefore means less new haem and more globin to use it.'),
     ],
   },
   [lesson(5)]: {
@@ -57,6 +77,10 @@ export const HEME_SLIDE_PICTURES: Record<string, Record<string, Illustration[]>>
     'Inside the macrophage': [
       pic(2, 12, 'image7', 595, 542, 'Old red cells are taken up by macrophages and the haem is broken down.',
         'Follow the red cell into the macrophage: it is digested in a phagolysosome, haem is split from globin, the globin goes to amino acids, the iron is stored (ferritin, haemosiderin) or released to transferrin, and the porphyrin becomes unconjugated bilirubin, which is carried away bound to albumin.'),
+    ],
+    'Haem oxygenase': [
+      cut('h2-s20', 20, 1079, 857, 'From haem to bilirubin, with everything released on the way.',
+        'Go down the centre. Haem oxygenase opens the ring using O₂ and NADPH (passed on by cytochrome P450 reductase). Three things come out: iron (Fe²⁺), carbon monoxide and biliverdin. Biliverdin reductase makes bilirubin; UGT adds glucuronic acid, giving the mono- and diglucuronide (BMG, BDG). Most is lost in the faeces, and some returns from the gut.'),
     ],
   },
   [lesson(7)]: {

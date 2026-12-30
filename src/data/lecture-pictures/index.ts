@@ -14,6 +14,10 @@ import { HORMONE_SLIDE_PICTURES } from '@/data/lecture-pictures/hormones-endocri
 import { IMMUNOLOGY_SLIDE_PICTURES } from '@/data/lecture-pictures/immunology';
 import { OXYGEN_SLIDE_PICTURES } from '@/data/lecture-pictures/oxygen-carriers';
 import { RESP_SLIDE_PICTURES } from '@/data/lecture-pictures/respiratory-physiology';
+import { AMINO_ACID_SLIDE_PICTURES } from '@/data/lecture-pictures/amino-acid-metabolism';
+import { COAGULATION_SLIDE_PICTURES } from '@/data/lecture-pictures/blood-coagulation-and-fibrinolysis';
+import { FATTY_ACID_SLIDE_PICTURES } from '@/data/lecture-pictures/fatty-acid-biosynthesis';
+import { INBORN_ERRORS_SLIDE_PICTURES } from '@/data/lecture-pictures/inborn-errors-of-metabolism';
 
 export const LECTURE_PICTURES: Record<string, Record<string, Illustration[]>> = {
   ...CVS_SLIDE_PICTURES,
@@ -29,4 +33,8 @@ export const LECTURE_PICTURES: Record<string, Record<string, Illustration[]>> = 
   ...FREE_RADICAL_SLIDE_PICTURES,
   ...HORMONE_SLIDE_PICTURES,
   ...IMMUNOLOGY_SLIDE_PICTURES,
+  ...AMINO_ACID_SLIDE_PICTURES,
+  ...COAGULATION_SLIDE_PICTURES,
+  ...FATTY_ACID_SLIDE_PICTURES,
+  ...INBORN_ERRORS_SLIDE_PICTURES,
 };

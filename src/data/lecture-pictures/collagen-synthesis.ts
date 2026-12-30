@@ -18,6 +18,18 @@ const pic = (slide: number, image: string, width: number, height: number, captio
   slide,
 });
 
+/** Owner, 2026-12-30: pictures the lesson text describes, cut from the slide. */
+const cut = (file: string, slide: number, width: number, height: number, caption: string, note: string): Illustration => ({
+  src: `/figures/collagen-synthesis/${file}.jpg`,
+  width,
+  height,
+  caption,
+  credit: `Lecture slide ${slide}, Collagen (Biochemistry)`,
+  sourceUrl: '',
+  note,
+  slide,
+});
+
 /** lesson id → reading-section title → its pictures. */
 export const COLLAGEN_SLIDE_PICTURES: Record<string, Record<string, Illustration[]>> = {
   [lesson(1)]: {
@@ -30,12 +42,32 @@ export const COLLAGEN_SLIDE_PICTURES: Record<string, Record<string, Illustration
     'The four phases of wound healing': [
       pic(11, 'image6', 708, 501, 'The four phases of acute wound healing.',
         'Read across the top: haemostasis (seconds to hours), the inflammatory phase (hours to days), the proliferative phase (days to a week) and remodelling (weeks to months). The coloured boxes list what happens in each phase, from vasoconstriction and platelet aggregation, through neutrophils and macrophages, to fibroblasts making collagen and finally the remodelled, stronger scar. Growth factors act throughout.'),
+      cut('k1-s9', 9, 1200, 548, 'TGF-β1 from platelets calls the cells that heal a wound.',
+        'Start with the platelets on the left, which release TGF-β1. The wedge shows its two effects: first it attracts cells (chemoattraction), then, where there is more of it, it activates them. Above, monocytes become macrophages, which release further signals and help new vessels to grow. Below, fibroblasts make more matrix and break down less.'),
     ],
   },
   [lesson(2)]: {
     Collagen: [
       pic(14, 'image7', 445, 555, 'Collagen fibrils seen in the electron microscope.',
         'Each layer is a sheet of collagen fibrils cut in a different direction: some lie along the plane of the section and show their regular cross-banding, and others are cut across and look like dots. The layers run at right angles to one another, a plywood-like arrangement that resists pulling in many directions. The scale bar is 5 µm.'),
+    ],
+  },
+  [lesson(3)]: {
+    'Overview of collagen synthesis': [
+      cut('k1-s34', 34, 1200, 698, 'Early steps in making procollagen.',
+        '(A) Three chains are being made on ribosomes. While they grow, prolyl and lysyl hydroxylase add OH groups. (B) The three finished chains wind together into a triple helix. Look at the red ends: they are extra segments that do not wind, and the C-terminal ones are joined by their SH groups, which lines the chains up. The ends are cut off later.'),
+    ],
+  },
+  [lesson(4)]: {
+    'Cross-links': [
+      cut('k1-s28', 28, 1076, 1121, 'Cross-links inside one collagen molecule and between molecules.',
+        'Each column is one collagen molecule, a triple helix. The dashed lines are covalent cross-links. One kind joins chains within the same molecule (intramolecular); the other joins neighbouring molecules (intermolecular). Notice that the molecules are staggered, not level. These links give collagen its strength when it is pulled.'),
+    ],
+  },
+  [lesson(5)]: {
+    'Ehlers-Danlos syndrome': [
+      cut('k1-s67', 67, 765, 1170, 'Collagen chains in Ehlers–Danlos syndrome type VII and in a healthy person.',
+        'Each peak is one kind of chain; heavier chains move less and lie further left. The healthy sample (bottom) has two peaks, α1 and α2. The patient’s (top) has two extra ones, pro-α1 and pro-α2: chains whose end pieces were never cut off. Collagen that keeps its ends cannot pack into strong fibres, so the joints are loose.'),
     ],
   },
   [lesson(6)]: {

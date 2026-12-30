@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-30-biochemistry-pictures",
+      "date": "2026-12-30",
+      "title": "See the slides in HB2 Biochemistry",
+      "points": [
+        "Lessons that described a lecture picture now show it, with a short note on how to read it.",
+        "New in Amino Acids, Inborn Errors, Free Radicals, Haemoglobin, Haem, Collagen, Clotting and Fatty Acids."
+      ]
+    },
+    {
       "id": "2026-12-29-three-more-reel-videos",
       "date": "2026-12-29",
       "title": "Three more short videos",
