@@ -387,6 +387,8 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Unknown request.', code: 'bad-mode' });
   } catch (problem) {
     const reason = problem instanceof Error ? problem.message : '';
+    // The one log line that means a learner got no answer (limits another model covered are only warnings).
+    if (problem instanceof ProviderError) console.error(`Lesson AI: no answer for the learner (${reason})`, problem.retryAfterMs == null ? '' : `back in ${Math.round(problem.retryAfterMs / 1000)}s`);
     if (reason === 'busy') return res.status(503).json({ error: busyMessage(problem instanceof ProviderError ? problem.retryAfterMs : null), code: 'busy' });
     if (reason === 'blocked') return res.status(422).json({ error: 'The AI could not answer that. Try rewording your question.', code: 'blocked' });
     return res.status(502).json({ error: 'The AI could not answer right now. Please try again.', code: 'upstream' });
