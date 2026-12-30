@@ -14,6 +14,8 @@ type NavigationSettings = {
   tabBarMode: TabBarMode;
   /** The learner picked the mode in Settings on THIS device (not only synced from the account). */
   chosenHere?: boolean;
+  /** "Always visible" side menu: kept fully open, or slim until the pointer is on it. Unset: each interface's own default. */
+  sidebarOpen?: boolean;
 };
 
 /**
@@ -82,6 +84,7 @@ async function load() {
         ? data.tabBarMode
         : defaultSettings.tabBarMode,
       chosenHere,
+      ...(typeof data?.sidebarOpen === 'boolean' ? { sidebarOpen: data.sidebarOpen } : null),
     };
 
     notify();
@@ -118,6 +121,19 @@ export function useTabBarMode(): TabBarMode {
     () => settings.tabBarMode,
     () => defaultSettings.tabBarMode
   );
+}
+
+/** Is the always-visible side menu kept fully open? `fallback` until the learner taps its button. */
+export function useSidebarOpen(fallback: boolean): boolean {
+  return useSyncExternalStore(subscribe, () => settings.sidebarOpen, () => undefined) ?? fallback;
+}
+
+/** Kept on this device only: a laptop and a tablet can differ. */
+export async function setSidebarOpen(sidebarOpen: boolean) {
+  await ensureLoaded();
+  settings = { ...settings, sidebarOpen };
+  notify();
+  await save();
 }
 
 // Applies immediately everywhere and is saved for next time.

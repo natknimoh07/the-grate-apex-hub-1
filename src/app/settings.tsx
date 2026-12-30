@@ -94,7 +94,7 @@ const navigationOptions: { value: TabBarMode; label: string; description: string
   {
     value: 'alwaysVisible',
     label: 'Always visible',
-    description: 'Keep the tab bar on screen and the side navigation docked.',
+    description: 'Keep the menu on screen. On laptops, its top button keeps it fully open or slim.',
   },
 ];
 

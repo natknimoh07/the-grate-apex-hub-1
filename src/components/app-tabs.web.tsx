@@ -18,9 +18,10 @@ import { webStyle } from '@/components/ui/web';
 import { CSS_EASE, cssTransition, MOTION } from '@/constants/motion';
 import { DESKTOP_BREAKPOINT } from '@/constants/theme';
 import { SidePanelHost } from '@/components/side-panel';
-import { SidebarResizeHandle } from '@/components/sidebar-resize';
+import { SidebarResizeHandle, useSidebarWidth } from '@/components/sidebar-resize';
 import { useTabBarLocked } from '@/components/tab-bar-visibility';
-import { useTabBarMode } from '@/data/navigation-settings';
+import { setSideMenuRoom } from '@/components/side-panel-store';
+import { useTabBarMode, useSidebarOpen } from '@/data/navigation-settings';
 import { useExperience } from '@/hooks/use-experience';
 import { pageHistoryRouter } from '@/lib/page-history';
 
@@ -104,6 +105,14 @@ export default function AppTabs() {
   // edge and an auto-hiding sidebar could never come back: while a game is open it stays docked.
   const onGame = segments[0] === 'games' && Boolean((segments as string[])[1]); // a game, not the Games list
   const docked = useRail && (mode === 'alwaysVisible' || onGame) && !originals;
+  // "Always visible" has a button that keeps the full menu open beside the page, or slim until the
+  // pointer is on it. OrigiNate starts slim and Legacy full, as they were.
+  const canStayOpen = mode === 'alwaysVisible';
+  const sidebarOpen = useSidebarOpen(originals);
+  const menuWidth = useSidebarWidth();
+  const menuRoom = docked && canStayOpen && sidebarOpen ? menuWidth : docked ? COLLAPSED_WIDTH : 0;
+  const extraRoom = Math.max(0, menuRoom - COLLAPSED_WIDTH);
+  useLayoutEffect(() => { setSideMenuRoom(extraRoom); }, [extraRoom]);
 
   return (
     <View style={styles.shell}>
@@ -114,12 +123,12 @@ export default function AppTabs() {
           app's gradient background (see experience/legacy-background). */}
       {experience === 'originate' ? <Atmosphere mood={mood} /> : <LegacyBackground lively={mood === 'lively' || mood === 'expressive'} />}
 
-      {useRail && !originals ? <DesktopSidebar docked={docked} /> : null}
+      {useRail && !originals ? <DesktopSidebar docked={docked} canStayOpen={canStayOpen} /> : null}
 
-      <View style={[styles.content, originals && styles.row, { paddingLeft: docked ? COLLAPSED_WIDTH : 0 }]}>
+      <View style={[styles.content, originals && styles.row, { paddingLeft: menuRoom }]}>
         {/* The original app's sidebar takes its own space beside the page. */}
         {useRail && originals ? <LegacySidebar onNavigate={(route) => router.navigate(NAV_PATHS[route] as Href)} /> : null}
-        {useRail && originals && !originalAutoHide ? <SidebarResizeHandle fallback={250} /> : null}
+        {useRail && originals && !originalAutoHide && sidebarOpen ? <SidebarResizeHandle fallback={250} /> : null}
         <View style={[styles.tabs, styles.row]}>
         <View style={styles.tabs}>
         <Tabs

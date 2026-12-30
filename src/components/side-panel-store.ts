@@ -12,6 +12,7 @@ export type Panel = { id: string; title: string; subtitle?: string; content: Rea
 
 let panel: Panel | null = null;
 let hosts = 0;
+let menu = 0; // room the side menu takes while it is kept open
 const listeners = new Set<() => void>();
 const emit = () => listeners.forEach((listener) => listener());
 const subscribe = (listener: () => void) => {
@@ -48,6 +49,13 @@ export function addSidePanelHost() {
   };
 }
 
+/** The extra room taken by a side menu kept open (0 when slim), so pages lay out for what is left. */
+export function setSideMenuRoom(room: number) {
+  if (menu === room) return;
+  menu = room;
+  emit();
+}
+
 export function useSidePanel() {
   return useSyncExternalStore(subscribe, () => panel, () => null);
 }
@@ -63,13 +71,14 @@ export function useSidePanelAvailable() {
 }
 
 /**
- * The width the page really has: the window, less the docked panel while it is
- * open. Layouts that pick one or two columns by width use this, so opening Ask AI
+ * The width the page really has: the window, less a side menu kept open and the docked
+ * panel while it is open. Layouts that pick one or two columns by width use this, so opening Ask AI
  * beside a lesson turns the page into one column instead of squeezing it
  * (owner, 2026-10-20: the panel pushed the lesson over).
  */
 export function useLayoutWidth() {
   const { width } = useWindowDimensions();
   const open = useSyncExternalStore(subscribe, () => panel !== null && hosts > 0, () => false);
-  return open && width >= SIDE_PANEL_MIN_WINDOW ? width - sidePanelWidth(width) : width;
+  const room = useSyncExternalStore(subscribe, () => menu, () => 0);
+  return (open && width >= SIDE_PANEL_MIN_WINDOW ? width - sidePanelWidth(width) : width) - room;
 }

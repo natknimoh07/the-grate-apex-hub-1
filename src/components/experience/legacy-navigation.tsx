@@ -1,5 +1,5 @@
 import { usePathname } from 'expo-router';
-import { isTabletDevice, useTabBarMode } from '@/data/navigation-settings';
+import { isTabletDevice, setSidebarOpen, useSidebarOpen, useTabBarMode } from '@/data/navigation-settings';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, Pressable, StyleSheet, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -14,6 +14,7 @@ import { NotificationBell } from '@/components/notifications';
 import { showTabBar, useTabBarHidden } from '@/components/tab-bar-visibility';
 import { Avatar } from '@/components/ui/avatar';
 import { VerifiedBadge } from '@/components/ui/verified-badge';
+import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { webStyle } from '@/components/ui/web';
 import { legacyRank } from '@/data/legacy-theme-colors';
@@ -174,7 +175,10 @@ export function LegacySidebar({ onNavigate }: { onNavigate: (route: string) => v
   // "@" only goes in front of a real username, never a full name or nothing.
   const handle = savedUsername ? `@${savedUsername}` : displayName;
 
-  const autoHide = useOriginalAutoHide();
+  const hides = useOriginalAutoHide();
+  // "Always visible" has a button: the full sidebar, or slim until the pointer is on it.
+  const open = useSidebarOpen(true);
+  const autoHide = hides || !open;
   const [hovered, setHovered] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
   const hideTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -212,13 +216,32 @@ export function LegacySidebar({ onNavigate }: { onNavigate: (route: string) => v
           {collapsed ? null : (
             <>
               <View style={{ flex: 1 }}>
-                <Text style={[styles.brandName, { color: C.text }]}>GrAte Apex Hub</Text>
+                <Text style={[styles.brandName, { color: C.text }]} numberOfLines={1}>GrAte Apex Hub</Text>
               </View>
               <NotificationBell />
             </>
           )}
         </View>
-        <View style={{ marginTop: 18 }} accessibilityRole="tablist">
+        {hides ? null : (
+          <Pressable
+            onPress={() => {
+              tapFeedback();
+              if (hideTimer.current) clearTimeout(hideTimer.current);
+              setHovered(false); // slim at once, even with the pointer still on it
+              void setSidebarOpen(!open);
+            }}
+            onHoverIn={() => setHoveredItem('pin')}
+            onHoverOut={() => setHoveredItem(null)}
+            accessibilityRole="button"
+            accessibilityLabel={open ? 'Collapse the menu' : 'Keep the menu open'}
+            accessibilityState={{ expanded: open }}
+            style={({ pressed }) => [styles.item, styles.pin, hoveredItem === 'pin' && { borderColor: C.accent }, pressed && { opacity: 0.85 }, webStyle({ cursor: 'pointer' })]}
+          >
+            <View style={styles.pinIcon}><Icon name="sidebar" size={22} color={C.silver} /></View>
+            {collapsed ? null : <Text style={[styles.itemLabel, { color: C.silver }]} numberOfLines={1}>{open ? 'Collapse menu' : 'Keep menu open'}</Text>}
+          </Pressable>
+        )}
+        <View style={{ marginTop: hides ? 18 : 0 }} accessibilityRole="tablist">
           {NAV_ITEMS.map((item) => {
             const focused = item.path === active;
             const hover = hoveredItem === item.path;
@@ -294,6 +317,8 @@ const styles = StyleSheet.create({
   brandLogo: { marginRight: 12 },
   brandName: { fontSize: 15, fontWeight: '800' },
   item: { flexDirection: 'row', alignItems: 'center', paddingVertical: 12, paddingHorizontal: 14, borderRadius: 14, marginBottom: 6, borderWidth: 1, borderColor: 'transparent' },
+  pin: { marginTop: 18 },
+  pinIcon: { width: 34 },
   itemIcon: { fontSize: 20, width: 34 },
   itemLabel: { fontSize: 15, fontWeight: '600' },
   me: { flexDirection: 'row', alignItems: 'center', padding: 12, borderRadius: 16, borderWidth: 1 },

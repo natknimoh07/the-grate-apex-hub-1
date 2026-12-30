@@ -12,6 +12,7 @@ import { SidebarResizeHandle, useSidebarWidth } from '@/components/sidebar-resiz
 import { webStyle } from '@/components/ui/web';
 import { cssTransition, MOTION } from '@/constants/motion';
 import { elevation, SIDEBAR_WIDTH, Type, type ThemeColors } from '@/constants/theme';
+import { setSidebarOpen, useSidebarOpen } from '@/data/navigation-settings';
 import { startOfDay } from '@/data/learning/time';
 import { useNow } from '@/data/learning/use-learning';
 import { useProgress } from '@/data/progress';
@@ -23,8 +24,8 @@ import { tapFeedback } from '@/lib/feedback';
 /**
  * GRATEAPEX desktop navigation rail.
  *
- * Docked ("Always visible" in Settings → Navigation): a full-height rail;
- * the content column is offset by SIDEBAR_WIDTH so nothing overlaps.
+ * Docked ("Always visible" in Settings → Navigation): a full-height rail, slim until
+ * the pointer is on it. Its button keeps it fully open beside the page, or slim again.
  *
  * Auto-hide: the rail waits off-screen and floats in over the page when
  * the pointer reaches the LEFT edge (like the Windows taskbar, on the
@@ -41,7 +42,7 @@ const FLOAT_INSET = 10;
 /** The slim rail's width (auto-hide mode). */
 export const COLLAPSED_WIDTH = 76;
 
-export function DesktopSidebar({ docked }: { docked: boolean }) {
+export function DesktopSidebar({ docked, canStayOpen }: { docked: boolean; canStayOpen: boolean }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const railWidth = useSidebarWidth();
@@ -66,7 +67,9 @@ export function DesktopSidebar({ docked }: { docked: boolean }) {
   // In "Always show" (docked), the slim rail is always visible and widens on hover.
   // In "Auto-hide" (!docked), the rail stays completely hidden until the pointer approaches the left edge.
   const shown = docked || revealed;
-  const collapsed = docked && !revealed;
+  const canPin = docked && canStayOpen;
+  const pinned = useSidebarOpen(false) && canPin;
+  const collapsed = docked && !revealed && !pinned;
 
   const clearTimer = () => {
     if (timer.current) clearTimeout(timer.current);
@@ -154,8 +157,33 @@ export function DesktopSidebar({ docked }: { docked: boolean }) {
       >
         <View style={styles.brandRow}>
           <LogoMark height={26} />
-          {collapsed ? null : <Text style={styles.wordmark}>GrAte Apex Hub</Text>}
+          {collapsed ? null : <Text style={styles.wordmark} numberOfLines={1}>GrAte Apex Hub</Text>}
         </View>
+
+        {canPin ? (
+          <Pressable
+            onPress={() => {
+              tapFeedback();
+              clearTimer();
+              // Slim at once, even with the pointer still on it.
+              setRevealed(false);
+              void setSidebarOpen(!pinned);
+            }}
+            onHoverIn={() => setHovered('pin')}
+            onHoverOut={() => setHovered(null)}
+            accessibilityRole="button"
+            accessibilityLabel={pinned ? 'Collapse the menu' : 'Keep the menu open'}
+            accessibilityState={{ expanded: pinned }}
+            style={[styles.navItem, styles.pin, hovered === 'pin' && styles.navItemHovered]}
+          >
+            <Icon name="sidebar" size={navIconSize} color={hovered === 'pin' ? colors.text : colors.navInactive} />
+            {collapsed ? null : (
+              <Text style={[styles.navLabel, hovered === 'pin' && styles.navLabelActive]} numberOfLines={1}>
+                {pinned ? 'Collapse menu' : 'Keep menu open'}
+              </Text>
+            )}
+          </Pressable>
+        ) : null}
 
         <View style={styles.navList}>
           {NAV_ITEMS.map((item) => {
@@ -345,6 +373,7 @@ function createStyles(colors: ThemeColors) {
       overflow: 'hidden',
       ...webStyle({ cursor: 'pointer', outlineStyle: 'none', ...cssTransition('background-color', MOTION.micro) }),
     },
+    pin: { marginBottom: 4 },
     navItemHovered: { backgroundColor: colors.surfaceMuted },
     navItemActive: { backgroundColor: colors.navActiveSubtle },
     activeBar: {
