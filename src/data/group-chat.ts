@@ -170,7 +170,7 @@ export async function listGroupMessages(groupId: string): Promise<GroupMessage[]
 
 /** The group's newest 300 messages, live (one read per new message). */
 export function watchGroupMessages(groupId: string, onList: (list: GroupMessage[]) => void, onError: (error: unknown) => void): Unsubscribe {
-  return whenChatReady(() => onSnapshot(latestGroupMessages(groupId), (snap) => onList(snap.docs.map((item) => groupMessageOf(groupId, item.id, item.data({ serverTimestamps: 'estimate' })))), onError), onError);
+  return whenChatReady(() => onSnapshot(latestGroupMessages(groupId), { includeMetadataChanges: true }, (snap) => onList(snap.docs.map((item) => ({ ...groupMessageOf(groupId, item.id, item.data({ serverTimestamps: 'estimate' })), pending: item.metadata.hasPendingWrites }))), onError), onError);
 }
 
 /** The group itself, live (members, name); null once it is gone or I left. */

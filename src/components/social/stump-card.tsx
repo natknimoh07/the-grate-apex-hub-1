@@ -23,6 +23,7 @@ import { Text } from '@/components/ui/text';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import type { StumpRef } from '@/data/community';
 import { useFriendStreakBadges } from '@/data/friend-streak-badges';
+import { BestieBadge } from '@/components/social/bestie-badge';
 import { type GroupSummary, listMyGroups } from '@/data/group-chat';
 import type { ChoiceQuestion } from '@/data/questions';
 import { personName, useSocial } from '@/data/social';
@@ -250,9 +251,9 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
   const colors = useTheme();
   const social = useSocial();
   const allFriends = social.people.filter((person) => person.relationship === 'friends');
-  // Friend streaks beside each friend, like Snapchat; friends you have a streak with come first (longest first).
+  // Friend streaks and friendship badges beside each friend: your closest come first, then the longest streaks.
   const streaks = useFriendStreakBadges(allFriends.map((person) => person.userId));
-  const friends = [...allFriends].sort((a, b) => (streaks[b.userId]?.streak ?? 0) - (streaks[a.userId]?.streak ?? 0));
+  const friends = [...allFriends].sort((a, b) => (streaks[b.userId]?.points ?? 0) - (streaks[a.userId]?.points ?? 0) || (streaks[b.userId]?.streak ?? 0) - (streaks[a.userId]?.streak ?? 0));
   // Shortcuts: a saved set of friends, picked with one tap.
   const shortcuts = useStampShortcuts();
   const [naming, setNaming] = useState<string | null>(null);
@@ -331,6 +332,12 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
             <>
               <Text style={styles.verdict}>Sent to {summary}.</Text>
               {sent.failed ? <Text style={styles.errorLine}>{sent.failed} could not be sent.</Text> : null}
+              {sent.friends ? (
+                <View style={styles.row}>
+                  <BestieBadge level="bestie" size={28} />
+                  <Text style={styles.muted}>+2 towards Bestie with each friend, on days you both join in (once a day).</Text>
+                </View>
+              ) : null}
               <View style={styles.row}>
                 {sent.feed ? <Button label="See it on Home" size="sm" variant="secondary" onPress={() => { onClose(); router.push('/'); }} /> : null}
                 <Button label="Done" size="sm" onPress={onClose} />
@@ -368,7 +375,7 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
               ) : null}
               {friends.length ? <Text style={styles.subSection}>Friends</Text> : null}
               {friends.map((person) => (
-                <PickRow key={person.userId} label={personName(person)} trailing={<FriendStreakBadge badge={streaks[person.userId]} size="sm" />} on={pickedFriends.includes(person.userId)} onPress={() => setPickedFriends((list) => toggle(list, person.userId))} leading={<PersonAvatar uid={person.userId} uri={person.avatarUrl} name={personName(person)} size={32} />} />
+                <PickRow key={person.userId} label={personName(person)} trailing={<><BestieBadge level={streaks[person.userId]?.level} size={20} /><FriendStreakBadge badge={streaks[person.userId]} size="sm" /></>} on={pickedFriends.includes(person.userId)} onPress={() => setPickedFriends((list) => toggle(list, person.userId))} leading={<PersonAvatar uid={person.userId} uri={person.avatarUrl} name={personName(person)} size={32} />} />
               ))}
               {pickedFriends.length >= 2 && shortcuts.length < SHORTCUT_LIMIT ? (
                 naming === null ? (

@@ -171,6 +171,8 @@ export type CommunityMessage = {
   media?: { t: 'image' | 'video'; url: string; w?: number; h?: number }[];
   doc?: { url: string; name: string } | null;
   fwd?: boolean;
+  /** Still on its way to the server (my own message, shown at once). */
+  pending?: boolean;
   /** A post or Stump a friend question sent inside the message (data/stumps.ts). */
   share?: MessageShare | null;
 };
@@ -1218,9 +1220,11 @@ export async function listConversationMessages(conversationId: string): Promise<
  * 50,000 reads a day; reading the whole chat every few seconds used it up).
  */
 export function watchConversationMessages(conversationId: string, onList: (list: CommunityMessage[]) => void, onError: (error: unknown) => void): Unsubscribe {
+  // Metadata changes too (they cost no reads): a message just sent shows a clock until the server has it.
   return whenChatReady(() => onSnapshot(
     latestMessages(conversationId),
-    (snap) => onList(snap.docs.map((item) => conversationMessageOf(conversationId, item.id, item.data({ serverTimestamps: 'estimate' })))),
+    { includeMetadataChanges: true },
+    (snap) => onList(snap.docs.map((item) => ({ ...conversationMessageOf(conversationId, item.id, item.data({ serverTimestamps: 'estimate' })), pending: item.metadata.hasPendingWrites }))),
     onError
   ), onError);
 }

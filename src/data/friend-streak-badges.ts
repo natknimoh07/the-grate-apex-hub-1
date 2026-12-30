@@ -8,7 +8,9 @@ import { useEffect, useSyncExternalStore } from 'react';
 import { loadFriendStreak, onFriendStreaksChanged } from '@/data/friend-streak-store';
 import { auth } from '@/lib/firebase';
 
-export type StreakBadge = { streak: number; atRisk: boolean; at: number };
+import type { BestieLevelId } from '@/data/bestie-art';
+
+export type StreakBadge = { streak: number; atRisk: boolean; at: number; /** Friendship level and points (data/besties-rules.ts). */ level?: BestieLevelId | null; points?: number };
 
 const KEY = 'grateapex_friend_streak_badges';
 const FRESH_MS = 10 * 60_000;
@@ -46,7 +48,7 @@ async function refresh(friendIds: readonly string[], limit: number) {
     try {
       const status = await loadFriendStreak(id);
       if (status) {
-        badges = { ...badges, [id]: { streak: status.streak, atRisk: status.atRisk, at: Date.now() } };
+        badges = { ...badges, [id]: { streak: status.streak, atRisk: status.atRisk, level: status.closeness.level?.id ?? null, points: status.closeness.points, at: Date.now() } };
         emit();
       }
     } finally {

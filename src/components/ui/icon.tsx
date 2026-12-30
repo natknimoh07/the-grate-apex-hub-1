@@ -386,6 +386,12 @@ const ICONS = {
       <Circle cx={18} cy={12} r={1.7} fill={color} />
     </>
   ),
+  smile: ({ color, sw }) => (
+    <>
+      <Circle cx={12} cy={12} r={8.5} {...stroke(color, sw)} />
+      <Path d="M8.6 14.2c.9 1.2 2.1 1.8 3.4 1.8s2.5-.6 3.4-1.8M9.2 9.7h.01M14.8 9.7h.01" {...stroke(color, sw)} />
+    </>
+  ),
   send: ({ color, filled, sw }) => <Path d="M4 11.6 20 4.4l-5.6 15.4-3-6.6z" {...stroke(color, sw)} fill={filled ? color : 'none'} />,
 } satisfies Record<string, Draw>;
 
