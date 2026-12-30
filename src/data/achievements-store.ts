@@ -26,7 +26,8 @@ import {
   ACHIEVEMENTS,
 } from '@/data/achievements';
 import { subscribeToLearningAuthChanges } from '@/data/learning-sync';
-import { describeBoost, grantAchievementBoost } from '@/data/learning/powerups';
+import { grantAchievementBoost } from '@/data/learning/powerups';
+import { offerMoment } from '@/data/reward-moments';
 import { curriculumProgress } from '@/data/learning/progress-model';
 import { useLearning } from '@/data/learning/use-learning';
 import { auth, db } from '@/lib/firebase';
@@ -100,11 +101,16 @@ export async function rewardLevels(claimed: readonly { id: string; level: number
     const def = ACHIEVEMENTS.find((item) => item.id === id);
     if (!def) continue;
     const pick = await grantAchievementBoost(`${id}:${level}`, random);
+    // A boost gets the reward pop-up (data/reward-moments.ts); the small notice is for a level without one.
+    if (pick) {
+      offerMoment({ kind: 'boost', id: `boost:${id}:${level}`, boostId: `achievement:${id}:${level}`, multiplier: pick.multiplier, durationSeconds: pick.durationSeconds, reason: `For ${levelTitle(def, level)}`, more: 0 });
+      continue;
+    }
     fresh.push({
       key: `${id}:${level}`,
       title: levelTitle(def, level),
       detail: def.goal(def.levels[level - 1]),
-      reward: pick ? describeBoost(pick) : null,
+      reward: null,
     });
   }
   if (fresh.length) setStore({ announcements: [...store.announcements, ...fresh] });

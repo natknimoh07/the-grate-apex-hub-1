@@ -1,10 +1,11 @@
 // The "you kept your streak" signal: data/progress.ts sends it, StreakCelebrationWatcher
-// (components/streak-celebration-watcher.tsx) shows it. Kept apart from the drawing so the
+// (components/reward-moments.tsx) shows it. Kept apart from the drawing so the
 // saving rules can be tested without the screens.
 
 export type StreakCelebrationData = {
   streak: number;
   isNew: boolean; // true = streak grew today, false = already active today
+  freezesUsed?: number; // freezes that covered missed days just now
 };
 
 let pendingCelebration: StreakCelebrationData | null = null;

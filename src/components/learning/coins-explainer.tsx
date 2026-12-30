@@ -55,7 +55,8 @@ export function CoinsExplainerSheet({ visible, onClose }: { visible: boolean; on
         <Text style={styles.heading}>What they are for</Text>
         <Text style={styles.line}>• Saving a streak: if you miss a day and lose your streak, 100 coins bring it back within 3 days.</Text>
         <Text style={styles.line}>• Saving a friend streak the same way.</Text>
-        <Text style={styles.line}>• Giving to a friend: open the coins on your profile and send some to someone who needs a boost.</Text>
+        <Text style={styles.line}>• Giving to a friend: open the coins on your profile and send some to someone who needs them.</Text>
+        <Text style={styles.line}>• Playing for a stake in an XP battle: winner takes all, and only if everyone agrees first.</Text>
       </View>
       <View style={styles.block}>
         <Text style={styles.heading}>Coins and XP</Text>
