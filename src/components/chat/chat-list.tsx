@@ -16,6 +16,7 @@ import { Text, TextInput } from '@/components/ui/text';
 import { VerifiedBadge } from '@/components/ui/verified-badge';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { isChatMuted, MUTE_ALWAYS, MUTE_CHOICES, muteChat, PIN_LIMIT, toggleArchivedChat, togglePinnedChat, useChatListPrefs } from '@/data/chat-list-prefs';
+import { chatProblem } from '@/data/chat-problems';
 import { listMyConversations, type ConversationSummary } from '@/data/community';
 import { useFriendStreakBadges } from '@/data/friend-streak-badges';
 import { personName, refreshFriendPresence, useSocial } from '@/data/social';
@@ -42,6 +43,7 @@ export function ChatList({ activeId, onOpen, onOpenGroup }: { activeId?: string 
   const social = useSocial();
   const [chats, setChats] = useState<ConversationSummary[] | null>(null);
   const [query, setQuery] = useState('');
+  const [problem, setProblem] = useState<string | null>(null);
   const [compose, setCompose] = useState(false);
   const [newGroup, setNewGroup] = useState(false);
   const [besties, setBesties] = useState(false);
@@ -58,9 +60,10 @@ export function ChatList({ activeId, onOpen, onOpenGroup }: { activeId?: string 
     let live = true;
     void refreshFriendPresence(); // friends' online dots (at most every 10 minutes)
     const load = async () => {
-      const [list, mine] = await Promise.all([listMyConversations(40).catch(() => [] as ConversationSummary[]), listMyGroups().catch(() => [] as GroupSummary[])]);
+      const [list, mine] = await Promise.all([listMyConversations(40).catch((caught) => { if (live) setProblem(chatProblem(caught, 'Your chats could not be loaded.')); return null; }), listMyGroups().catch(() => [] as GroupSummary[])]);
       if (!live) return;
-      setChats(list);
+      // A failed load keeps the chats already on screen.
+      if (list) { setChats(list); setProblem(null); }
       setGroups(mine);
     };
     void load();
@@ -127,7 +130,7 @@ export function ChatList({ activeId, onOpen, onOpenGroup }: { activeId?: string 
         </Interactive>
       </View>
       <ScrollView style={styles.rows}>
-        {chats === null ? <Text style={styles.muted}>Loading your chats…</Text> : null}
+        {problem ? <Text style={styles.muted}>{problem}</Text> : chats === null ? <Text style={styles.muted}>Loading your chats…</Text> : null}
         {!q && (showArchived || archivedCount) ? (
           <Interactive onPress={() => setShowArchived((value) => !value)} accessibilityRole="button" accessibilityLabel={showArchived ? 'Back to chats' : `Archived chats, ${archivedCount}`} style={({ hovered }) => [styles.row, hovered && styles.rowActive]}>
             <View style={styles.archiveIcon}><Icon name={showArchived ? 'chevronLeft' : 'archive'} size={20} color={colors.textSecondary} /></View>

@@ -18,7 +18,7 @@
 // Sending, reading, reacting, deleting and leaving then happen straight from the app, under
 // firestore.grate-apex-6.rules (members only).
 import { serviceAccount } from './_admin.mjs';
-import { restAdmin } from './_admin-rest.mjs';
+import { isQuotaError, restAdmin } from './_admin-rest.mjs';
 
 export const CHAT_ACCOUNT_VARIABLES = [
   'GRATEAPEX_6_SERVICE_ACCOUNT',
@@ -28,6 +28,8 @@ export const CHAT_ACCOUNT_VARIABLES = [
 ];
 export const CHAT_ACTIONS = new Set(['chat-token', 'chat-move', 'chat-open', 'chat-friendship', 'group-create', 'group-add-member']);
 export const GROUP_MAX_MEMBERS = 20;
+/** The same words as src/data/chat-problems.ts. */
+export const CHAT_QUOTA_MESSAGE = 'Chats have reached today’s limit and will be back around 08:00 GMT. Your messages are safe.';
 
 /** The service account for grate-apex-6, or null when none of the settings holds a usable key. */
 export function chatHomeAccount() {
@@ -71,8 +73,15 @@ async function usernameOf(mainDb, uid) {
  * used to do that by looking at the follows, which these rules cannot see).
  */
 async function matchChatToFriendship({ mainDb, ref, snap, uid, friendId }) {
-  const friends = await areFriends(mainDb, uid, friendId);
   const closed = snap.data().closed === true;
+  let friends;
+  try {
+    friends = await areFriends(mainDb, uid, friendId);
+  } catch (error) {
+    // The main project has no reads left today: the chat stays as it was when it was last checked.
+    if (isQuotaError(error)) return closed;
+    throw error;
+  }
   if (!friends && !closed) await ref.update({ closed: true });
   else if (friends && closed) await ref.update({ closed: false });
   return !friends;
@@ -309,6 +318,7 @@ export async function handleChatAction({ action, mainAdmin, uid, body, homeAdmin
   } catch (error) {
     if (error instanceof ChatHomeError) return { status: error.status, body: { error: error.message } };
     console.error(`Chat action ${action} failed:`, error);
+    if (isQuotaError(error)) return { status: 503, body: { error: CHAT_QUOTA_MESSAGE, code: 'chat-quota' } };
     return { status: 503, body: { error: 'Chats could not be reached. Try again in a moment.' } };
   }
 }

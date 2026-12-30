@@ -6,6 +6,7 @@ import {
   deleteField,
   doc,
   getDoc,
+  getDocFromCache,
   getDocs,
   increment,
   limit,
@@ -31,6 +32,7 @@ import { auth, db } from '@/lib/firebase';
 import { syncBattleBlockListToLive } from '@/data/battle-rooms';
 import { findMyUsername } from '@/lib/my-username';
 import { cleanMedia, optimized, safeUrl, uploadMedia, uploadVoiceNote } from '@/lib/media';
+import { CHAT_SAVED_ONLY_MESSAGE, chatProblem, ChatServerError, isChatOutage } from '@/data/chat-problems';
 import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
 import { FEED_ON_GRATE_APEX_7, feedDb, feedReady, feedSyncSoon, serverFeed } from '@/data/feed-home';
 import { FEED_PAGE } from '@/data/question-reel-rules';
@@ -1193,6 +1195,23 @@ export async function getOrCreateFriendConversation(friendId: string): Promise<s
   return id;
 }
 
+/**
+ * Opens a chat to read it. When chats can't be reached (the free daily reads used up, no internet), a chat
+ * this device has seen before opens from its saved copy, with `problem` saying why it may be out of date.
+ */
+export async function openFriendChat(friendId: string): Promise<{ id: string; problem: string | null }> {
+  try {
+    return { id: await getOrCreateFriendConversation(friendId), problem: null };
+  } catch (error) {
+    const me = auth.currentUser?.uid;
+    if (!me || !isChatOutage(error)) throw error;
+    const id = [me, friendId].sort().join('_');
+    const kept = await getDocFromCache(doc(chatDb, 'chats', id)).catch(() => null);
+    if (!kept?.exists()) throw error;
+    return { id, problem: chatProblem(error, 'Chats could not be reached.') };
+  }
+}
+
 function conversationMessageOf(conversationId: string, id: string, d: DocumentData): CommunityMessage {
   const audio = d.audio && typeof d.audio.url === 'string' ? { url: d.audio.url as string, seconds: Number(d.audio.d) || 0 } : null;
   return {
@@ -1218,13 +1237,14 @@ export async function listConversationMessages(conversationId: string): Promise<
  * The chat's newest 200 messages, live. Firebase sends only what changed, so an
  * open chat costs one read per new message (the project is on the free plan,
  * 50,000 reads a day; reading the whole chat every few seconds used it up).
+ * `saved`: these come from this device's copy; the server has not answered yet.
  */
-export function watchConversationMessages(conversationId: string, onList: (list: CommunityMessage[]) => void, onError: (error: unknown) => void): Unsubscribe {
+export function watchConversationMessages(conversationId: string, onList: (list: CommunityMessage[], saved: boolean) => void, onError: (error: unknown) => void): Unsubscribe {
   // Metadata changes too (they cost no reads): a message just sent shows a clock until the server has it.
   return whenChatReady(() => onSnapshot(
     latestMessages(conversationId),
     { includeMetadataChanges: true },
-    (snap) => onList(snap.docs.map((item) => ({ ...conversationMessageOf(conversationId, item.id, item.data({ serverTimestamps: 'estimate' })), pending: item.metadata.hasPendingWrites }))),
+    (snap) => onList(snap.docs.map((item) => ({ ...conversationMessageOf(conversationId, item.id, item.data({ serverTimestamps: 'estimate' })), pending: item.metadata.hasPendingWrites })), snap.metadata.fromCache),
     onError
   ), onError);
 }
@@ -1232,7 +1252,7 @@ export function watchConversationMessages(conversationId: string, onList: (list:
 // My chats, kept live by one listener and shared by the chats list, the bell
 // and the recent-messages card (they used to read every chat every 15–30 s).
 type ChatDoc = { id: string; data: DocumentData };
-type LiveChats = { uid: string; docs: ChatDoc[] | null; stop: Unsubscribe; waiting: ((ok: boolean) => void)[] };
+type LiveChats = { uid: string; docs: ChatDoc[] | null; /** The server has not answered and nothing is saved here. */ unreached?: boolean; stop: Unsubscribe; waiting: ((ok: boolean) => void)[] };
 let liveChats: LiveChats | null = null;
 const myChatsListeners = new Set<() => void>();
 
@@ -1255,6 +1275,12 @@ function myChatDocs(me: string): Promise<ChatDoc[] | null> {
     entry.stop = whenChatReady(() => onSnapshot(
       query(collection(chatDb, 'chats'), where('members', 'array-contains', me), limit(100)),
       (snap) => {
+        if (snap.empty && snap.metadata.fromCache && !entry.docs) {
+          entry.unreached = true; // not "no chats": nobody could say
+          entry.waiting.splice(0).forEach((resolve) => resolve(false));
+          return;
+        }
+        entry.unreached = false;
         entry.docs = snap.docs.map((item) => ({ id: item.id, data: item.data({ serverTimestamps: 'estimate' }) }));
         entry.waiting.splice(0).forEach((resolve) => resolve(true));
         myChatsListeners.forEach((listener) => listener());
@@ -1264,14 +1290,21 @@ function myChatDocs(me: string): Promise<ChatDoc[] | null> {
   }
   const entry = liveChats;
   if (entry.docs) return Promise.resolve(entry.docs);
+  if (entry.unreached) return Promise.resolve(null);
   return new Promise((resolve) => entry.waiting.push((ok) => resolve(ok ? entry.docs : null)));
 }
 
 /** My chats, most recent first (members contains me; sorted here so no extra index is needed). */
 export async function listMyConversations(max = 8): Promise<ConversationSummary[]> {
   const me = await signedInUserId();
-  const docs = (await myChatDocs(me))
-    ?? (await chatReady().then(() => getDocs(query(collection(chatDb, 'chats'), where('members', 'array-contains', me), limit(100))))).docs.map((item) => ({ id: item.id, data: item.data() }));
+  let docs = await myChatDocs(me);
+  if (!docs) {
+    await chatReady();
+    const snap = await getDocs(query(collection(chatDb, 'chats'), where('members', 'array-contains', me), limit(100)));
+    if (snap.empty && snap.metadata.fromCache) throw new ChatServerError(CHAT_SAVED_ONLY_MESSAGE, 0);
+    docs = snap.docs.map((item) => ({ id: item.id, data: item.data() }));
+    if (liveChats?.uid === me && !liveChats.docs && !snap.metadata.fromCache) liveChats.docs = docs;
+  }
   const millis = (value: unknown) => (value as { toMillis?: () => number } | null)?.toMillis?.() ?? 0;
   return docs
     .map((item) => {
