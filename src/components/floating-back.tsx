@@ -13,8 +13,9 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useM
 import { type NativeScrollEvent, type NativeSyntheticEvent, StyleSheet, View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
-import { GlassLayer } from '@/components/ui/glass';
-import { Icon } from '@/components/ui/icon';
+import { barInks, GlassLayer } from '@/components/ui/glass';
+import { Icon, type IconName } from '@/components/ui/icon';
+import { IconButton } from '@/components/ui/icon-button';
 import { Interactive } from '@/components/ui/interactive';
 import { webStyle } from '@/components/ui/web';
 import { cssTransition, MOTION } from '@/constants/motion';
@@ -50,6 +51,17 @@ export function useRegisterCorner(content: CornerContent) {
     register.corner(() => content);
     return () => register.corner(null);
   }, [content, register]);
+}
+
+/** Round icon buttons for the top right corner, on the same glass as the Back button. */
+export function FloatingIcons({ items }: { items: readonly { icon: IconName; label: string; onPress: () => void; badge?: number }[] }) {
+  const styles = useThemedStyles(createStyles);
+  return (
+    <View style={styles.icons}>
+      <GlassLayer radius={FLOATING_CONTROL / 2} inks={barInks} />
+      {items.map((item) => <IconButton key={item.label} {...item} size={FLOATING_CONTROL} style={styles.icon} />)}
+    </View>
+  );
 }
 
 /** Called by Screen: the page's Back target, and whether the floating copy shows. */
@@ -118,6 +130,8 @@ function createStyles(colors: ThemeColors) {
     shown: { opacity: 1, transform: [{ translateY: 0 }] },
     away: { opacity: 0, transform: [{ translateY: -12 }] },
     button: { width: FLOATING_CONTROL, height: FLOATING_CONTROL, borderRadius: FLOATING_CONTROL / 2, alignItems: 'center', justifyContent: 'center', ...elevation(colors, 2), ...webStyle(cssTransition('transform')) },
+    icons: { flexDirection: 'row', height: FLOATING_CONTROL, borderRadius: FLOATING_CONTROL / 2, ...elevation(colors, 2) },
+    icon: { borderRadius: FLOATING_CONTROL / 2 },
     hover: { transform: [{ scale: 1.05 }] },
     pressed: { transform: [{ scale: 0.94 }] },
   });

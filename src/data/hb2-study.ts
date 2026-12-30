@@ -123,13 +123,16 @@ function sectionOf(chunk: LessonChunk, index: number, lesson: Lesson): LocalSect
   return { id: `s${index + 1}`, title: escape(chunk.title), kicker: kicker || undefined, blocks };
 }
 
+/** The study-aid group whose first halves are wrong statements (shown struck through). */
+export const CONFUSIONS = 'Common confusions';
+
 /** A lesson as the original reader's sections plus its study aids. */
 export function lessonBody(lesson: Lesson): { sections: LocalSection[]; extras?: LocalExtras } {
   const facts: { h: string; lines: string[] }[] = [];
   if (lesson.summary?.length) facts.push({ h: 'Key points to remember', lines: lesson.summary.map(escape) });
   if (lesson.highYield?.length) facts.push({ h: 'High-yield for revision', lines: lesson.highYield.map(escape) });
   if (lesson.pastFacts?.length) facts.push({ h: 'Asked in past papers', lines: lesson.pastFacts.map(escape) });
-  if (lesson.confusions?.length) facts.push({ h: 'Common confusions', lines: lesson.confusions.map((item) => `<b>${escape(item.confusion)}</b> — ${escape(item.clarification)}`) });
+  if (lesson.confusions?.length) facts.push({ h: CONFUSIONS, lines: lesson.confusions.map((item) => `<b>${escape(item.confusion)}</b> — ${escape(item.clarification)}`) });
   return { sections: lesson.chunks.map((chunk, index) => sectionOf(chunk, index, lesson)), extras: facts.length ? { facts } : undefined };
 }
 

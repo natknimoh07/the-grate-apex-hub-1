@@ -16,6 +16,9 @@ import { LessonPicture } from '@/components/learning/lesson-picture';
 import { PastBuiltIntro } from '@/components/learning/past-built-intro';
 import { PicturePages } from '@/components/learning/picture-pages';
 import { LessonVideos } from '@/components/learning/lesson-videos';
+import { splitAidLine, useWrongLine } from '@/components/learning/wrong-statement';
+import { LessonHighlighter } from '@/components/learning/lesson-highlighter';
+import { CONFUSIONS } from '@/data/hb2-study';
 import { findLesson } from '@/data/curriculum';
 import { LegacyBlocks, Rich, TermContext } from '@/components/learning/legacy-blocks';
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
@@ -88,6 +91,8 @@ const tabFrom = (name: string | undefined): ToolTab => (name === 'cards' || name
 
 /** Tabs that are not a part of the lesson to come back to. */
 const PLACELESS: readonly ToolTab[] = ['ask', 'tutor', 'practice'];
+/** Tabs whose words can be highlighted: the lesson's own text and study aids. */
+const MARKABLE: readonly ToolTab[] = ['read', 'learn', 'lamla', 'glossary', 'mnemonics', 'facts', 'steps'];
 
 function LegacyLessonScreen() {
   const drafts = useQuizDrafts();
@@ -342,7 +347,7 @@ function LegacyLessonScreen() {
     { id: 'ask' as const, label: 'Ask AI', icon: 'sparkle' as const },
     ...(course ? [{ id: 'practice' as const, label: 'Practice', icon: 'edit' as const }] : []),
   ];
-  const panel =
+  const page =
     tab === 'practice' ? practicePanel
     : tab === 'learn' && !meta.subject ? <Hb1Learn meta={meta} body={body} aiLesson={aiLesson} completed={done} completing={completing} onComplete={() => void completeFromLearn()} onRead={() => openTab('read')} onLamla={() => openTab('lamla')} onOpenSection={openSection} />
     : tab === 'lamla' && !meta.subject ? <Hb1Lamla meta={meta} body={body} onOpenSection={openSection} />
@@ -359,6 +364,7 @@ function LegacyLessonScreen() {
     : tab === 'facts' && extras?.facts ? <AidsPanel title="Key facts" intro="The points to remember from this lesson." groups={extras.facts} />
     : tab === 'steps' && extras?.steps ? <StepsPanel steps={extras.steps} />
     : reader;
+  const panel = MARKABLE.includes(tab) ? <LessonHighlighter lessonId={meta.id}>{page}</LessonHighlighter> : page;
 
   return (
     <PointAiContext.Provider value={aiLesson}>
@@ -439,7 +445,7 @@ function StudyAids({ body }: { body: LegacyLessonBody }) {
           <Text style={styles.aidKind}>{group.kind.toUpperCase()}</Text>
           <Rich x={group.h} style={styles.aidHead} />
           <View style={styles.aidList}>
-            {group.lines.map((line, j) => <AidLine key={j} line={line} mnemonic={group.kind === 'Mnemonic'} asked={group.h === 'Asked in past papers'} />)}
+            {group.lines.map((line, j) => <AidLine key={j} line={line} mnemonic={group.kind === 'Mnemonic'} asked={group.h === 'Asked in past papers'} wrong={group.h === CONFUSIONS} />)}
           </View>
         </View>
       ))}
@@ -466,11 +472,12 @@ function StudyAids({ body }: { body: LegacyLessonBody }) {
 
 // One study-aid line as a bullet (or its own number when it starts with one). A line written
 // "<b>Term</b> — explanation" (common confusions) shows the term on top, the explanation under it.
-function AidLine({ line, mnemonic, asked }: { line: string; mnemonic: boolean; asked: boolean }) {
+function AidLine({ line, mnemonic, asked, wrong }: { line: string; mnemonic: boolean; asked: boolean; wrong: boolean }) {
   const styles = useThemedStyles(createStyles);
+  const struck = useWrongLine();
   const numbered = /^\s*(\d+)[.)]\s+/.exec(line);
   const text = line.replace(/^\s*(?:[•·▪◦‣*-]|\d+[.)])\s+/, '');
-  const split = /^<b>([\s\S]+?)<\/b>\s*[—–:-]\s*([\s\S]+)$/.exec(text);
+  const split = splitAidLine(text);
   return (
     <View style={styles.aidRow}>
       {numbered ? (
@@ -481,8 +488,8 @@ function AidLine({ line, mnemonic, asked }: { line: string; mnemonic: boolean; a
       <View style={styles.flex}>
         {split ? (
           <>
-            <Rich x={split[1]} style={styles.aidLineTitle} />
-            <Rich x={split[2]} style={styles.aidLine} />
+            <Rich x={split[0]} style={wrong ? [styles.aidLineTitle, struck] : styles.aidLineTitle} />
+            <Rich x={split[1]} style={styles.aidLine} />
           </>
         ) : (
           <Rich x={text} style={styles.aidLine} />

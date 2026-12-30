@@ -17,8 +17,9 @@ import {
   pastCountForConcept,
 } from '@/data/curriculum';
 import type { DifficultyLevel } from '@/data/lesson-types';
-import { beforeExam, examWeight } from '@/data/learning/exam-horizon';
+import { beforeExam, examHorizon, examWeight } from '@/data/learning/exam-horizon';
 import { baseQuestionId } from '@/data/learning/question-ids';
+import { type ReviewedAnswer, reviewedDueIdea } from '@/data/learning/review-credit';
 import {
   applyAnswer,
   applyLearned,
@@ -91,6 +92,8 @@ export type MemoryModel = {
   questions: Map<string, QuestionMemory>;
   /** Lessons that were completed or worked through step by step. */
   studiedLessons?: ReadonlySet<string>;
+  /** Answers that brought back an idea that was due, wherever they were given (learning/review-credit.ts). */
+  reviews?: readonly ReviewedAnswer[];
   computedAt: number;
 };
 
@@ -137,7 +140,7 @@ export function refreshMemoryModel(model: MemoryModel, now: number): MemoryModel
     const updated = conceptFromRecord(key, record, now, studiedLessons);
     if (updated) concepts.set(key, updated);
   }
-  return { concepts, questions: model.questions, studiedLessons, computedAt: now };
+  return { concepts, questions: model.questions, studiedLessons, reviews: model.reviews, computedAt: now };
 }
 
 /**
@@ -154,6 +157,7 @@ export function extendMemoryModel(
   const studiedLessons = new Set(previous.studiedLessons ?? []);
   const concepts = new Map(previous.concepts);
   const questions = new Map(previous.questions);
+  const reviews: ReviewedAnswer[] = [...(previous.reviews ?? [])];
 
   for (const attempt of additions) {
     const question = getQuestion(attempt.questionId);
@@ -197,11 +201,12 @@ export function extendMemoryModel(
       partial: attempt.partial,
       confidence: attempt.confidence,
     });
+    if (reviewedDueIdea(record, updated, examHorizon(), attempt.attemptedAt)) reviews.push({ attempt, lessonId: entry.lesson.id });
     const concept = conceptFromRecord(key, updated, now, studiedLessons);
     if (concept) concepts.set(key, concept);
   }
 
-  return refreshMemoryModel({ concepts, questions, studiedLessons, computedAt: Number.NaN }, now);
+  return refreshMemoryModel({ concepts, questions, studiedLessons, reviews, computedAt: Number.NaN }, now);
 }
 
 export function buildMemoryModel(input: {
@@ -213,6 +218,7 @@ export function buildMemoryModel(input: {
   const { now } = input;
   const records = new Map<string, MemoryRecord>();
   const questions = new Map<string, QuestionMemory>();
+  const reviews: ReviewedAnswer[] = [];
 
   const events: Event[] = [
     ...input.attempts.map((attempt): Event => ({ kind: 'answer', at: attempt.attemptedAt, attempt })),
@@ -283,17 +289,17 @@ export function buildMemoryModel(input: {
     if (!key) continue;
     const entry = getConceptEntry(key);
     if (!entry || !isTrackableConcept(entry.concept)) continue;
-    records.set(
-      key,
-      applyAnswer(recordFor(key), {
-        at: attempt.attemptedAt,
-        correct: attempt.correct,
-        mode: attempt.mode,
-        difficulty: question?.difficulty,
-        partial: attempt.partial,
-        confidence: attempt.confidence,
-      })
-    );
+    const record = recordFor(key);
+    const updated = applyAnswer(record, {
+      at: attempt.attemptedAt,
+      correct: attempt.correct,
+      mode: attempt.mode,
+      difficulty: question?.difficulty,
+      partial: attempt.partial,
+      confidence: attempt.confidence,
+    });
+    if (reviewedDueIdea(record, updated, examHorizon(), attempt.attemptedAt)) reviews.push({ attempt, lessonId: entry.lesson.id });
+    records.set(key, updated);
   }
 
   // Carry over earlier schedules for concepts with no history here.
@@ -326,7 +332,7 @@ export function buildMemoryModel(input: {
     if (concept) concepts.set(key, concept);
   }
 
-  return { concepts, questions, studiedLessons: studied, computedAt: now };
+  return { concepts, questions, studiedLessons: studied, reviews, computedAt: now };
 }
 
 /**

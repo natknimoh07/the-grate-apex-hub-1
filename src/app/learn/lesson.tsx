@@ -15,6 +15,7 @@ import { ClassAccessCard } from '@/components/learning/class-access-card';
 import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card';
 import { MemoryStateBadge } from '@/components/learning/memory-ui';
 import { Breadcrumbs } from '@/components/learning/nav-bits';
+import { LessonHighlighter } from '@/components/learning/lesson-highlighter';
 import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
 import { PathwayPractice } from '@/components/learning/pathway-practice';
 import { pathwaysFor } from '@/data/pathways';
@@ -536,7 +537,7 @@ function LessonPlayer({
     <View style={styles.main}>
       {ai === 'pathway' ? <PathwayPractice pathways={pathways} /> : ai === 'tutor' ? <VoiceTutorPanel lesson={aiLesson} /> : ai === 'ask' ? <AskAiPanel lesson={aiLesson} /> : <LessonFlashcards cards={deck} lesson={aiLesson} />}
     </View>
-  ) : lessonMain;
+  ) : <LessonHighlighter lessonId={lesson.id}>{lessonMain}</LessonHighlighter>;
 
   function openAi(next: AiView) {
     setAi(next);

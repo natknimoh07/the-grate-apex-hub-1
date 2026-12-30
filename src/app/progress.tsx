@@ -23,6 +23,7 @@ import { EmptyState } from '@/components/ui/state-views';
 import type { ThemeColors } from '@/constants/theme';
 import { findLesson, getTopic } from '@/data/curriculum';
 import { reviewConsistency } from '@/data/learning/calendar';
+import { asReviewAnswers } from '@/data/learning/review-credit';
 import { curriculumProgress, subjectProgress } from '@/data/learning/progress-model';
 import { describeAgo } from '@/data/learning/time';
 import { useLearning } from '@/data/learning/use-learning';
@@ -55,7 +56,7 @@ function attemptTitle(attempt: QuizAttempt) {
 // My Progress — the same canonical progression model as Home and Learn.
 export default function ProgressScreen() {
   const styles = useThemedStyles(createStyles);
-  const { progress, inputs, quizzes, attempts, now } = useLearning();
+  const { progress, inputs, quizzes, attempts, reviews, now } = useLearning();
   const phone = useLayoutWidth() < 700;
   const powerups = usePowerups();
   // Single-use power-ups apply automatically; timed boosts (achievement rewards) wait for activation.
@@ -67,7 +68,7 @@ export default function ProgressScreen() {
   const [coinError, setCoinError] = useState<string | null>(null);
   const [recoveryNotice, setRecoveryNotice] = useState<string | null>(null);
   const overall = useMemo(() => curriculumProgress(inputs), [inputs]);
-  const consistency = useMemo(() => reviewConsistency(attempts, now), [attempts, now]);
+  const consistency = useMemo(() => reviewConsistency(asReviewAnswers(attempts, reviews), now), [attempts, reviews, now]);
   const visible = showAll ? quizzes : quizzes.slice(0, RECENT_LIMIT);
   // Freezes, this week's lessons and any restorable streak (progress.streak* fields are in the snapshot).
   const protection = useMemo(() => streakProtection(now), [now, progress.streakFreezes, progress.lostStreak, progress.freezeWeeks, progress.lessonsCompleted]); // eslint-disable-line react-hooks/exhaustive-deps

@@ -2,6 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 import Svg, { Circle, Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 
+import { ContinuePhoto } from '@/components/learning/continue-photo';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
@@ -68,15 +69,18 @@ export function NextStepCard({ action, done, total }: { action: NextAction; done
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const wide = useLayoutWidth() >= TABLET_BREAKPOINT;
+  // "Continue where you left off" lies on a photo, so its words are light in every theme.
+  const photo = action.kind === 'resume-lesson';
   return (
     <Card tone="primary" style={styles.step}>
+      {photo ? <ContinuePhoto /> : null}
       <View style={[styles.stepRow, wide && styles.stepRowWide]}>
         <View style={styles.stepHead}>
           <View style={styles.stepIcon}><Icon name={KIND_ICON[action.kind]} size={22} color={colors.onPrimary} filled={action.kind === 'resume-lesson'} /></View>
           <View style={styles.rowText}>
-            <Text style={styles.stepKind}>{KIND_LABEL[action.kind]}</Text>
-            <Text style={styles.stepTitle} accessibilityRole="header">{action.title}</Text>
-            <Text style={styles.stepDetail} numberOfLines={2}>{action.detail}</Text>
+            <Text style={[styles.stepKind, photo && styles.onPhoto]}>{KIND_LABEL[action.kind]}</Text>
+            <Text style={[styles.stepTitle, photo && styles.onPhoto]} accessibilityRole="header">{action.title}</Text>
+            <Text style={[styles.stepDetail, photo && styles.onPhoto]} numberOfLines={2}>{action.detail}</Text>
           </View>
         </View>
         <Button label={action.cta} trailing="arrowRight" size="lg" fullWidth={!wide} onPress={() => openNextAction(action)} />
@@ -84,7 +88,7 @@ export function NextStepCard({ action, done, total }: { action: NextAction; done
       {total > 0 ? (
         <View style={styles.stepProgress}>
           <ProgressBar value={done / total} height={6} style={styles.rowText} label="Lessons completed in your class" />
-          <Text style={styles.stepCount}>{done} of {total} lessons</Text>
+          <Text style={[styles.stepCount, photo && styles.onPhoto]}>{done} of {total} lessons</Text>
         </View>
       ) : null}
     </Card>
@@ -98,6 +102,7 @@ function NextActionGlow({ action }: { action: NextAction }) {
   const heroStart = scheme === 'apex' ? colors.background : colors.rewardBackground;
   return (
     <View style={[styles.hero, elevation(colors, 2), { backgroundColor: colors.apexBackground }, webStyle({ backgroundImage: 'linear-gradient(135deg, ' + heroStart + ' 0%, ' + colors.apexSurface + ' 56%, ' + colors.apexBackground + ' 100%)' })]} accessibilityRole="summary">
+      {action.kind === 'resume-lesson' ? <ContinuePhoto /> : null}
       {/* Light inside the hero: a gold glow top-right, deep blue below. */}
       <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" preserveAspectRatio="none">
         <Defs>
@@ -180,6 +185,7 @@ function createStyles(colors: ThemeColors) {
     plainTitle: { ...Type.title3, color: colors.text },
     plainDetail: { ...Type.callout, color: colors.textSecondary, maxWidth: 560 },
     plainButton: { marginTop: 12, alignSelf: 'flex-start' },
+    onPhoto: { color: colors.apexText },
     step: { gap: 16, padding: 18 },
     stepRow: { gap: 16 },
     stepRowWide: { flexDirection: 'row', alignItems: 'center' },

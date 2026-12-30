@@ -5,6 +5,7 @@ import { Text } from '@/components/ui/text';
 
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
+import { FloatingIcons, useRegisterCorner } from '@/components/floating-back';
 import { IconButton } from '@/components/ui/icon-button';
 import { Interactive } from '@/components/ui/interactive';
 import { SegmentedControl } from '@/components/ui/segmented-control';
@@ -35,14 +36,18 @@ import { useStampStreak } from '@/data/stamp-streak';
 import { lessonSimulation } from '@/data/simulation-library';
 import { useSimulationRecords } from '@/data/simulation-progress';
 import { dueSimulations } from '@/data/simulations/progress-rules';
+import { ENOUGH_REVIEWS, reviewedSince } from '@/data/learning/review-credit';
 import { freshLink } from '@/lib/routes';
 
 type Filter = 'all' | 'learning' | 'updates';
 
 export function useNotifications() {
-  const { memory, progress, now, attempts } = useLearning();
+  const { memory, progress, now, attempts, reviews } = useLearning();
   const startOfToday = startOfDay(now);
-  const reviewedToday = useMemo(() => attempts.some((item) => item.mode === 'review' && item.attemptedAt >= startOfToday), [attempts, startOfToday]);
+  const reviewedToday = useMemo(
+    () => attempts.some((item) => item.mode === 'review' && item.attemptedAt >= startOfToday) || reviewedSince(reviews, startOfToday) >= ENOUGH_REVIEWS,
+    [attempts, reviews, startOfToday]
+  );
   const events = useLearningEvents();
   const questMarks = useQuestMarks();
   const stampToday = useStampStreak().stampedToday;
@@ -278,13 +283,25 @@ function markRead(ids: string[]) {
   void markAccountNotificationsRead(ids);
 }
 
+const floatingBell = () => <NotificationBell floating />;
+
+/** Connect's bell comes back in the top right corner when the learner scrolls up (floating-back.tsx). Put it inside a Screen. */
+export function NotificationBellWithCorner() {
+  useRegisterCorner(floatingBell);
+  return <NotificationBell />;
+}
+
 // The bell in the Home header: unread badge + the notification centre.
-export function NotificationBell() {
+export function NotificationBell({ floating = false }: { floating?: boolean }) {
   const [open, setOpen] = useState(false);
   const { unread } = useNotifications();
   return (
     <>
-      <IconButton icon="bell" label="Notifications" badge={unread} onPress={() => setOpen(true)} />
+      {floating ? (
+        <FloatingIcons items={[{ icon: 'bell', label: 'Notifications', badge: unread, onPress: () => setOpen(true) }]} />
+      ) : (
+        <IconButton icon="bell" label="Notifications" badge={unread} onPress={() => setOpen(true)} />
+      )}
       <NotificationCenter visible={open} onClose={() => setOpen(false)} />
     </>
   );

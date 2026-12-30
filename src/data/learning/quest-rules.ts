@@ -94,6 +94,8 @@ export function questsFromRecords(input: {
   lessonTimes: readonly number[];
   stampedToday: boolean;
   weakestDone: boolean;
+  /** Enough of what was due came back today, in review or anywhere else (learning/review-credit.ts). */
+  reviewDone?: boolean;
 }): QuestId[] {
   const done = new Set<QuestId>();
   for (const quiz of input.quizzes) {
@@ -106,6 +108,7 @@ export function questsFromRecords(input: {
   if (input.lessonTimes.some((at) => at >= input.todayStart)) done.add('lesson');
   if (input.stampedToday) done.add('stamp');
   if (input.weakestDone) done.add('weakest');
+  if (input.reviewDone) done.add('review');
   return QUEST_IDS.filter((id) => done.has(id));
 }
 

@@ -26,6 +26,7 @@ export function DailyQuestCard({
   canDo,
   ready,
   weakestLeft,
+  reviewDone,
 }: {
   onStep: (step: QuestId) => void;
   /** Whether a quest can be done now (e.g. something is due for review). Used once, to pick the day's five. */
@@ -33,6 +34,8 @@ export function DailyQuestCard({
   /** True once the learner's history is loaded, so `canDo` is not answering from an empty memory. */
   ready: boolean;
   weakestLeft: number;
+  /** Enough of what was due was answered today, wherever it was asked. */
+  reviewDone: boolean;
 }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
@@ -54,9 +57,10 @@ export function DailyQuestCard({
       lessonTimes: Object.values(progress.lessonCompletedAt),
       stampedToday: stamp.stampedToday,
       weakestDone,
+      reviewDone,
     });
     for (const id of done) if (!marks[id]) void markQuest(id).catch(() => undefined);
-  }, [ready, marks, quizzes, progress, stamp.stampedToday, weakestDone]);
+  }, [ready, marks, quizzes, progress, stamp.stampedToday, weakestDone, reviewDone]);
 
   useEffect(() => {
     if (ready) noteWeakestLeft(weakestLeft);

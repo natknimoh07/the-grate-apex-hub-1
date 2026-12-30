@@ -3,7 +3,8 @@ import { useMemo, useSyncExternalStore } from 'react';
 import { useLessonSessions } from '@/data/learning/lesson-sessions';
 import { buildBankIdeas } from '@/data/learning/bank-ideas';
 import { examHorizon, subscribeExamHorizon } from '@/data/learning/exam-horizon';
-import type { ConceptMemory, MemoryModel } from '@/data/learning/memory';
+import type { ConceptMemory, HistoryAttempt, MemoryModel } from '@/data/learning/memory';
+import { type ReviewedAnswer, studiedReviews } from '@/data/learning/review-credit';
 import { useExamDate } from '@/data/exam-plan';
 import type { LearningInputs } from '@/data/learning/progress-model';
 import { completionsFromProgress, getMemoryModel } from '@/data/learning/state';
@@ -55,6 +56,8 @@ export type LearningSnapshot = {
   quizzes: readonly QuizAttempt[];
   memory: MemoryModel;
   bankIdeas: Map<string, ConceptMemory>;
+  /** Answers that brought back something due, in review or anywhere else (learning/review-credit.ts). */
+  reviews: readonly HistoryAttempt[];
   inputs: LearningInputs;
   now: number;
   historyReady: boolean;
@@ -86,13 +89,15 @@ export function useLearning(): LearningSnapshot {
   );
 
   // HB1 lessons as ideas beside the HB2 concepts (learning/bank-ideas.ts).
-  const bankIdeas = useMemo(
-    () => buildBankIdeas(attempts, completions, current, examAt),
-    [attempts, completions, current, examAt]
-  );
+  const [bankIdeas, bankReviews] = useMemo(() => {
+    const reviewed: ReviewedAnswer[] = [];
+    return [buildBankIdeas(attempts, completions, current, examAt, reviewed), reviewed] as const;
+  }, [attempts, completions, current, examAt]);
+  const reviews = useMemo(() => [...studiedReviews(memory), ...bankReviews.map((item) => item.attempt)], [memory, bankReviews]);
 
   return {
     bankIdeas,
+    reviews,
     progress,
     attempts,
     quizzes,

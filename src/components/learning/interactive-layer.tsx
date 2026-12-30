@@ -8,6 +8,7 @@ import { type AiLesson, ExplainSimplyButton } from '@/components/learning/ai-stu
 import { FigureExplorer } from '@/components/learning/figure-view';
 import { IllustrationFigure } from '@/components/learning/illustration';
 import { LessonTable } from '@/components/learning/legacy-blocks';
+import { WrongStatement } from '@/components/learning/wrong-statement';
 import { MarkedText } from '@/components/learning/marked-text';
 import { markLearnDone } from '@/data/learn-done';
 import { SimulationStepView } from '@/components/learning/simulations/simulation-step';
@@ -639,7 +640,7 @@ function LearnCard({ step, styles, aiLesson }: { step: Extract<InteractiveStep, 
           <Text style={styles.modelTitle}>DON’T CONFUSE THESE</Text>
           {step.confusions.map((item, index) => (
             <View key={index}>
-              <Text style={styles.wrong}>✗ {item.confusion}</Text>
+              <WrongStatement text={item.confusion} style={styles.wrong} />
               <Text style={styles.modelPoint}>✓ {item.clarification}</Text>
             </View>
           ))}

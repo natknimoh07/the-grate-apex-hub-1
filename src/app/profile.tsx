@@ -20,6 +20,7 @@ import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { IconButton } from '@/components/ui/icon-button';
 import { CardGrid } from '@/components/ui/card-grid';
+import { FloatingIcons, useRegisterCorner } from '@/components/floating-back';
 import { setFindOpen } from '@/components/quick-find-store';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Columns, PageHeader, Screen, SectionHeader } from '@/components/ui/screen';
@@ -286,12 +287,7 @@ export default function ProfileScreen() {
   return (
     <Screen width="content">
       <BackLink fallback={'/' as never} />
-      <PageHeader title="You" subtitle="Your profile, friends and achievements." right={(
-        <View style={styles.headerActions}>
-          <IconButton icon="search" label="Find anything" onPress={() => setFindOpen(true)} />
-          <IconButton icon="settings" label="Settings" onPress={() => router.push('/settings')} />
-        </View>
-      )} />
+      <PageHeader title="You" subtitle="Your profile, friends and achievements." right={<HeaderActions />} />
       {identity}
       {menu}
       <AvatarPicker visible={avatarPickerOpen} onClose={() => setAvatarPickerOpen(false)} />
@@ -327,6 +323,24 @@ export default function ProfileScreen() {
         <FollowListSheet visible={followSheetOpen} onClose={() => setFollowSheetOpen(false)} uid={user.uid} tab={followTab} onTabChange={setFollowTab} counts={myCounts} />
       ) : null}
     </Screen>
+  );
+}
+
+const openFind = () => setFindOpen(true);
+const openSettings = () => router.push('/settings');
+const floatingActions = () => (
+  <FloatingIcons items={[{ icon: 'search', label: 'Find anything', onPress: openFind }, { icon: 'settings', label: 'Settings', onPress: openSettings }]} />
+);
+
+/** Search and Settings; they come back in the top right corner when the learner scrolls up, like the Back button. */
+function HeaderActions() {
+  const styles = useThemedStyles(createStyles);
+  useRegisterCorner(floatingActions);
+  return (
+    <View style={styles.headerActions}>
+      <IconButton icon="search" label="Find anything" onPress={openFind} />
+      <IconButton icon="settings" label="Settings" onPress={openSettings} />
+    </View>
   );
 }
 

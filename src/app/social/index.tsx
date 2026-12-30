@@ -5,7 +5,7 @@ import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { PersonLink } from '@/components/social/profile-card';
-import { NotificationBell } from '@/components/notifications';
+import { NotificationBellWithCorner } from '@/components/notifications';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
@@ -125,7 +125,7 @@ export default function SocialScreen() {
   return (
     <Screen width="content">
       <BackLink fallback={'/' as never} />
-      <PageHeader title="Connect" subtitle="Find classmates, message friends and study together." right={<NotificationBell />} />
+      <PageHeader title="Connect" subtitle="Find classmates, message friends and study together." right={<NotificationBellWithCorner />} />
       <FollowRequestsCard />
       <View style={styles.messages}>
         <RecentMessagesCard />

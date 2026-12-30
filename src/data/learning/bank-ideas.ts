@@ -8,6 +8,7 @@ import { HB1_IDEAS } from '@/data/hb1-ideas';
 import { beforeExam, examWeight } from '@/data/learning/exam-horizon';
 import type { ConceptMemory, HistoryAttempt, LessonCompletion } from '@/data/learning/memory';
 import { baseQuestionId } from '@/data/learning/question-ids';
+import { type ReviewedAnswer, reviewedDueIdea } from '@/data/learning/review-credit';
 import { applyAnswer, applyLearned, classify, emptyMemory, isDue, masteryEstimate, type MemoryRecord, reviewPriority } from '@/data/learning/scheduler';
 
 export const bankTopicId = (course: string) => `hb1:${course}`;
@@ -48,7 +49,9 @@ export function buildBankIdeas(
   attempts: readonly HistoryAttempt[],
   completions: readonly LessonCompletion[],
   now: number,
-  examAt: number | null = null
+  examAt: number | null = null,
+  /** Filled with the answers that brought back a finished lesson that was due. */
+  reviews?: ReviewedAnswer[]
 ): Map<string, ConceptMemory> {
   type Event = { at: number; lessonId: string; attempt?: HistoryAttempt };
   const events: Event[] = [];
@@ -67,12 +70,11 @@ export function buildBankIdeas(
   const records = new Map<string, MemoryRecord>();
   for (const { at, lessonId, attempt } of events) {
     const record = records.get(lessonId) ?? emptyMemory();
-    records.set(
-      lessonId,
-      attempt
-        ? applyAnswer(record, { at, correct: attempt.correct, mode: attempt.mode, partial: attempt.partial, confidence: attempt.confidence })
-        : applyLearned(record, at)
-    );
+    const updated = attempt
+      ? applyAnswer(record, { at, correct: attempt.correct, mode: attempt.mode, partial: attempt.partial, confidence: attempt.confidence })
+      : applyLearned(record, at);
+    if (reviews && attempt && finished.has(lessonId) && reviewedDueIdea(record, updated, examAt, at)) reviews.push({ attempt, lessonId });
+    records.set(lessonId, updated);
   }
 
   const out = new Map<string, ConceptMemory>();

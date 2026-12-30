@@ -6,6 +6,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { ExplainPoint } from '@/components/learning/explain-point';
 import { AiExplain } from '@/components/learning/ai-explain';
 import { Rich } from '@/components/learning/legacy-blocks';
+import { splitAidLine, useWrongLine } from '@/components/learning/wrong-statement';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
@@ -19,6 +20,7 @@ import { webStyle } from '@/components/ui/web';
 import { cssTransition } from '@/constants/motion';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import type { AiLessonText } from '@/data/ai-context';
+import { CONFUSIONS } from '@/data/hb2-study';
 import { cardCounts, type CardImage, type CardState, type Flashcard, nextLabel, rateCard, studyQueue } from '@/data/flashcards';
 import { type Cheer, currentRun, longestRun, recapCheer, streakCheer } from '@/data/learning/cheers';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -92,13 +94,27 @@ export function AidsPanel({ title, intro, groups }: { title: string; intro: stri
             <View key={j}>
               <View style={styles.aidLineRow}>
                 <View style={styles.bullet} />
-                <Rich x={line} style={styles.aidLine} />
+                <AidText line={line} wrong={group.h === CONFUSIONS} />
               </View>
               {group.h === 'Asked in past papers' ? <ExplainPoint point={line} /> : null}
             </View>
           ))}
         </Card>
       ))}
+    </View>
+  );
+}
+
+/** A study-aid line. In "Common confusions" the wrong half is struck through, with what is right under it. */
+function AidText({ line, wrong }: { line: string; wrong: boolean }) {
+  const styles = useThemedStyles(createStyles);
+  const struck = useWrongLine();
+  const halves = wrong ? splitAidLine(line) : null;
+  if (!halves) return <Rich x={line} style={styles.aidLine} />;
+  return (
+    <View style={styles.aidHalves}>
+      <Rich x={halves[0]} style={[styles.aidHalf, styles.aidWrong, struck]} />
+      <Rich x={halves[1]} style={styles.aidHalf} />
     </View>
   );
 }
@@ -370,6 +386,9 @@ function createStyles(colors: ThemeColors) {
     aidHead: { fontSize: 15.5, fontWeight: '800', color: colors.text },
     aidLineRow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
     bullet: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.accentText, marginTop: 8 },
+    aidHalves: { flex: 1, minWidth: 0 },
+    aidHalf: { fontSize: 14.5, lineHeight: 22, color: colors.text },
+    aidWrong: { fontWeight: '700' },
     aidLine: { flex: 1, fontSize: 14.5, lineHeight: 22, color: colors.text },
     stepRow: { flexDirection: 'row', gap: 12 },
     stepRail: { width: 30, alignItems: 'center' },

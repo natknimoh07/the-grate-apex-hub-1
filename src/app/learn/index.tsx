@@ -29,6 +29,7 @@ import { CardGrid } from '@/components/ui/card-grid';
 import { type Tile, TileGrid } from '@/components/ui/tile-grid';
 import { LearningWeekCard } from '@/components/learning/learning-week-card';
 import { ReviewCalendar } from '@/components/learning/review-calendar';
+import { asReviewAnswers, reviewedEnough, reviewedSince } from '@/data/learning/review-credit';
 import { RankProgressCard } from '@/components/rank-progress';
 import { TopicCard } from '@/components/learning/topic-card';
 import { Button } from '@/components/ui/button';
@@ -99,7 +100,7 @@ export default function LearnScreen() {
   const viewing = querySelection ?? ownSelection;
   const viewingOwnClass = sameClassSelection(viewing, ownSelection);
   const [browseOpen, setBrowseOpen] = useState(Boolean(querySelection && !viewingOwnClass));
-  const { progress, inputs, memory, bankIdeas, attempts, now, historyReady } = useLearning();
+  const { progress, inputs, memory, bankIdeas, attempts, reviews, now, historyReady } = useLearning();
   const season = wrappedSeason(now);
   // In a pull request's preview the card shows at once, so the owner can see it before Dec 16.
   const previewHost = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.hostname : null;
@@ -143,6 +144,9 @@ export default function LearnScreen() {
   const overall = useMemo(() => curriculumProgress(inputs), [inputs]);
   // Everything waiting for review: HB2 concepts and HB1 lessons together.
   const dueTotal = overall.due + bankDue;
+  // What was due and came back in a sprint, the Daily 10 or anywhere else counts as reviewed too.
+  const reviewAnswers = useMemo(() => asReviewAnswers(attempts, reviews), [attempts, reviews]);
+  const reviewDone = reviewedEnough(reviewedSince(reviews, new Date(now).setHours(0, 0, 0, 0)), dueTotal);
   const trackedTotal = overall.counts.tracked + bankIdeas.size;
   const bankCounts = countStates(bankIdeas.values());
   const allCounts = { ...overall.counts };
@@ -363,7 +367,7 @@ export default function LearnScreen() {
           subtitle={`${lessonsThisWeek} lessons and ${reviewsThisWeek} answers this week`}
           style={styles.calendarHeading}
         />
-        <ReviewCalendar memory={memory} attempts={attempts} now={now} />
+        <ReviewCalendar memory={memory} attempts={reviewAnswers} now={now} />
       </Card>
     </>
   );
@@ -461,7 +465,7 @@ export default function LearnScreen() {
   const finishedToday = quizzes.filter((quiz) => quiz.completedAt >= todayStart);
   const doneToday = new Set<string>([
     ...(questMarks.daily || finishedToday.some((quiz) => quiz.customQuiz?.exam?.kind === 'daily') ? ['daily'] : []),
-    ...(finishedToday.some((quiz) => quiz.kind === 'review') ? ['review'] : []),
+    ...(reviewDone || finishedToday.some((quiz) => quiz.kind === 'review') ? ['review'] : []),
     ...(finishedToday.some((quiz) => quiz.customQuiz?.exam?.kind === 'pairs') ? ['pairs'] : []),
     ...(weakestDone ? ['weakest'] : []),
   ]);
@@ -529,7 +533,7 @@ export default function LearnScreen() {
         subtitle={`${lessonsThisWeek} lessons and ${reviewsThisWeek} answers this week`}
         style={styles.calendarHeading}
       />
-      <ReviewCalendar memory={memory} attempts={attempts} now={now} />
+      <ReviewCalendar memory={memory} attempts={reviewAnswers} now={now} />
     </Card>
   );
   const qotd = <QuestionOfTheDay />;
@@ -565,7 +569,7 @@ export default function LearnScreen() {
           onWeakest={weakest > 0 ? () => void openWeakest() : undefined}
         />
       ) : null}
-      <DailyQuestCard onStep={questStep} canDo={questCanDo} ready={historyReady} weakestLeft={weakest} />
+      <DailyQuestCard onStep={questStep} canDo={questCanDo} ready={historyReady} weakestLeft={weakest} reviewDone={reviewDone} />
       </Enter>
       ) : null}
       {part === 'practise' ? (

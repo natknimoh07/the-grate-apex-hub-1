@@ -12,6 +12,7 @@ import { LessonTable } from '@/components/learning/legacy-blocks';
 import { MarkedText } from '@/components/learning/marked-text';
 import { BackLink, Breadcrumbs } from '@/components/learning/nav-bits';
 import { Hb2QuestionRound } from '@/components/learning/question-round';
+import { WrongStatement } from '@/components/learning/wrong-statement';
 import { Button } from '@/components/ui/button';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
@@ -111,7 +112,7 @@ export function LamlaView({ lamla, round }: { lamla: Lamla; round?: ReactNode })
           <Text style={styles.groupTitle}>Don’t confuse these</Text>
           {lamla.confusions.map((item, i) => (
             <View key={i} style={styles.confusion}>
-              <Text style={styles.wrong}>✗ {item.confusion}</Text>
+              <WrongStatement text={item.confusion} style={styles.wrong} />
               <Text style={styles.pointText}>✓ {item.clarification}</Text>
             </View>
           ))}

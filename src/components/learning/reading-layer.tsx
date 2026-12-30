@@ -8,6 +8,7 @@ import { LessonReferences } from '@/components/learning/lesson-references';
 import { MarkedText } from '@/components/learning/marked-text';
 import { PicturePages } from '@/components/learning/picture-pages';
 import { RelatedLessons } from '@/components/learning/related-lessons';
+import { WrongStatement } from '@/components/learning/wrong-statement';
 import { PathwaySteps } from '@/components/pathway-steps';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Card } from '@/components/ui/interactive';
@@ -95,7 +96,7 @@ export function ReadingLayer({ lesson }: { lesson: Lesson }) {
           <Text style={styles.sectionKicker}>COMMON CONFUSIONS</Text>
           {lesson.confusions.map((item, index) => (
             <View key={index} style={styles.confusion}>
-              <Text style={styles.confusionWrong}>✗ {item.confusion}</Text>
+              <WrongStatement text={item.confusion} style={styles.confusionWrong} />
               <Text style={styles.confusionRight}>✓ {item.clarification}</Text>
             </View>
           ))}
