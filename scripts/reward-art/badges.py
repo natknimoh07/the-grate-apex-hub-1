@@ -117,6 +117,10 @@ def heart():
 def lungs():
     lobe = flesh('#F7867F', '#B23246', near=.12)
     organ('lungs', [(r'(rightUpper|rightLower|leftUpper)', lobe), (r'(rightMiddle|leftLower)', flesh('#FB9C90', '#B23246', near=.12)), ('trachea', flesh('#F4F0E4', '#8FA6B8'))], size=1.8)
+    # The atlas's windpipe stops above the lungs: the two main airways are ours.
+    airway = flesh('#F4F0E4', '#8FA6B8')
+    tube([(-.05, -.42, .34), (-.055, -.42, .2), (-.15, -.42, .06), (-.34, -.4, -.06)], .068, airway)
+    tube([(-.05, -.42, .34), (-.045, -.42, .2), (.07, -.42, .08), (.3, -.4, -.02)], .06, airway)
 def kidneys():
     organ('kidneys', [('Kidney', flesh('#C4412F', '#6E1512')), ('suprarenals', flesh('#FFC857', '#B47A12')), ('aorta|renalArtery', flesh(*RED)), ('ivc|RenalVein', flesh(*BLUE)), ('pelvis|ureter', flesh('#FFD98A', '#C78B2B'))], cut=(1.05, 1.205), size=1.85)
 def brain():

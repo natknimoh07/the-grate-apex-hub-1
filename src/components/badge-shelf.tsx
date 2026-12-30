@@ -10,7 +10,7 @@ import { useMonthlyBadges } from '@/data/monthly-badge';
 import { BADGE_QUESTS, badgeShelf, badgeYear, FIRST_BADGE_MONTH, emblemOf, monthName, monthOf, questsInMonth } from '@/data/monthly-badge-rules';
 import { useThemedStyles } from '@/hooks/use-theme';
 
-/** The year's twelve monthly badges on Achievements: earned ones in colour, the rest behind a padlock. */
+/** The year's twelve monthly badges on Achievements: earned ones in colour, those still to come faded, a missed month behind a padlock. */
 export function BadgeShelf() {
   const styles = useThemedStyles(createStyles);
   const record = useMonthlyBadges();
@@ -26,7 +26,9 @@ export function BadgeShelf() {
           const note = earned ? 'Earned' : key === month ? `${questsInMonth(record, key)} of ${BADGE_QUESTS}` : '';
           return (
             <View key={key} style={styles.place} accessible accessibilityLabel={`${monthName(key)} badge, ${emblemOf(key)}${note ? `: ${note}` : ', not earned'}`}>
-              <RewardArt name={badgeArt(key, earned)} size={72} />
+              <View style={!earned && key >= month ? styles.coming : null}>
+                <RewardArt name={badgeArt(key, earned || key >= month)} size={84} />
+              </View>
               <Text style={[styles.name, earned && styles.earned]}>{monthName(key)}</Text>
               {note ? <Text style={styles.note}>{note}</Text> : null}
             </View>
@@ -42,8 +44,9 @@ export function BadgeShelf() {
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     section: { gap: 10 },
-    shelf: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    place: { width: 96, alignItems: 'center', gap: 2, paddingVertical: 8 },
+    shelf: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8 },
+    coming: { opacity: 0.45 },
+    place: { flexBasis: '33.33%', flexGrow: 0, maxWidth: 132, alignItems: 'center', gap: 2, paddingVertical: 8 },
     name: { fontSize: 13, color: colors.textSecondary },
     earned: { fontWeight: '700', color: colors.text },
     note: { fontSize: 12, color: colors.textSecondary },

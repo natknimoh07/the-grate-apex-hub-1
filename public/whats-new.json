@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-30-doctors-bag",
+      "date": "2026-12-30",
+      "title": "A doctor’s bag for your quests",
+      "points": [
+        "Finish three quests to open your doctor’s bag, then all five to open it again for more coins and XP.",
+        "Spend Apex Coins on a streak freeze, or on one XP boost a week. Tap your coins to see the shop.",
+        "New each week: a challenge that fits you, and a quest with a friend. Monthly badges start in January."
+      ]
+    },
+    {
       "id": "2026-12-30-besties",
       "date": "2026-12-30",
       "title": "Besties, and a new message page",

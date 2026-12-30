@@ -579,8 +579,10 @@ export default function LearnScreen() {
           onWeakest={weakest > 0 ? () => void openWeakest() : undefined}
         />
       ) : null}
-      <DailyQuestCard onStep={questStep} canDo={questCanDo} ready={historyReady} weakestLeft={weakest} reviewDone={reviewDone} courses={ownCourses} />
-      {ownSelection && viewingOwnClass ? <ThisWeekCard /> : null}
+      <View style={styles.pair}>
+        <View style={styles.half}><DailyQuestCard onStep={questStep} canDo={questCanDo} ready={historyReady} weakestLeft={weakest} reviewDone={reviewDone} courses={ownCourses} /></View>
+        {ownSelection && viewingOwnClass ? <View style={styles.half}><ThisWeekCard /></View> : null}
+      </View>
       </Enter>
       ) : null}
       {part === 'practise' ? (
@@ -771,6 +773,9 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     // Space between the big blocks of the page (courses, question of the day, quest…).
     column: { gap: 16 },
+    // Side by side where there is room for both, one under the other on phones.
+    pair: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
+    half: { flexGrow: 1, flexShrink: 1, flexBasis: 420, minWidth: 0 },
     tutorCard: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between', gap: 14, padding: 18 },
     tutorCopy: { flex: 1, minWidth: 230, gap: 4 },
     tutorEyebrowRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },

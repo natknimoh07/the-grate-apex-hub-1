@@ -38,7 +38,7 @@ import {
 } from '@/data/learning/xp-rules';
 import { awardXp, completeLesson, getProgressSnapshot, hasAward, type XpSourceType } from '@/data/progress';
 import { awardApexCoins } from '@/data/apex-coins';
-import { consumePowerup, grantPowerup, returnPowerup, withBoost } from '@/data/learning/powerups';
+import { consumePowerup, grantPowerup, withBoost } from '@/data/learning/powerups';
 import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
 import { noteForStats } from '@/data/question-stats';
 import { getQuestionHistory, type QuestionAttempt, recordQuestionAttempts } from '@/data/question-history';
