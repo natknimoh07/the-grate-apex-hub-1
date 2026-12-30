@@ -30,6 +30,8 @@ import { type Cheer, currentRun, streakCheer } from '@/data/learning/cheers';
 import { type Answer, isAnswerComplete, isAnswerCorrect, modelSceneOf, type Question } from '@/data/questions';
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
 import { useThemedStyles } from '@/hooks/use-theme';
+import { countQuizStep } from '@/data/usage';
+import { QUIZ_STEPS, quizStepReached } from '@/data/usage-rules';
 
 export type SessionItem = { question: Question; reason?: SelectionReason };
 export type FeedbackMode = 'instant' | 'submit';
@@ -265,6 +267,17 @@ export function QuestionSession({
 
   const answeredCount = items.filter((item) => isAnswerComplete(item.question, answers[item.question.id])).length;
   const unanswered = total - answeredCount;
+
+  // How far learners get, counted for the team (data/usage.ts). A resumed quiz carries on from its step.
+  const stepReached = quizStepReached(answeredCount, total);
+  const stepCounted = useRef(initial ? stepReached : -1);
+  useEffect(() => {
+    while (stepCounted.current < stepReached) {
+      stepCounted.current += 1;
+      countQuizStep(QUIZ_STEPS[stepCounted.current], attemptMode, total);
+    }
+  }, [stepReached, attemptMode, total]);
+
   const isChecked = question ? checked.has(question.id) : false;
   const isRecorded = question ? recorded.has(question.id) : false;
   const complete = question ? isAnswerComplete(question, answers[question.id]) : false;
@@ -378,6 +391,7 @@ export function QuestionSession({
         }
       }));
       await onSubmit({ answers, recordedIds: recorded, timeSeconds: secondsSince(startedAt), confidence });
+      countQuizStep('finish', attemptMode, total);
     } catch (problem) {
       console.warn('Could not submit:', problem);
       setError('Your answers could not be submitted. Nothing is lost — please try again.');

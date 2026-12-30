@@ -16,6 +16,7 @@ import { FIXED_ITEMS, findItems, type FindItem, KIND_LABEL, SUGGESTED_IDS } from
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { freshLink } from '@/lib/routes';
+import { countMissedSearch } from '@/data/usage';
 
 const SUGGESTED = SUGGESTED_IDS.map((id) => FIXED_ITEMS.find((item) => item.id === id)).filter((item): item is FindItem => Boolean(item));
 const CLOSED_ON = ['login', 'onboarding', 'privacy', 'terms', 'watch', 'widget', 'games'];
@@ -79,6 +80,16 @@ function FindBody({ classId, semester }: { classId?: string; semester?: number }
     () => (typed ? findItems([...lessons.items, ...FIXED_ITEMS], query) : [...lessons.items.filter((item) => item.kind === 'course'), ...SUGGESTED]),
     [lessons.items, query, typed],
   );
+
+  // Nothing found, and the learner has stopped typing: counted for the team (data/usage.ts), so a
+  // topic many people look for can be added.
+  const missed = typed && results.length === 0 && lessons.status === 'ready' ? query : null;
+  useEffect(() => {
+    if (!missed) return;
+    const timer = setTimeout(() => void countMissedSearch(missed), 2000);
+    return () => clearTimeout(timer);
+  }, [missed]);
+
   const current = Math.min(chosen, results.length - 1);
 
   const openItem = (item: FindItem) => {

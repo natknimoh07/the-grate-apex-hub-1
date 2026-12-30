@@ -29,10 +29,11 @@ export default function PrivacyScreen() {
             'We count how the app is used so we can see which parts help learners, fix what does not work and decide what to build next. We look at totals and trends, not at what one person is doing.',
           ],
           points: [
-            'What is counted: pages and features opened, actions such as finishing a lesson, quiz or battle, and general details such as the type of device and browser, the country or region, and how fast pages load.',
+            'What is counted: pages and features opened, actions such as finishing a lesson or battle, how far through a quiz people get, how often AI study help is used, your class and semester, and general details such as the type of device and browser, the country or region, and how fast pages load.',
             'Google Analytics links these counts to a code for your account, not to your name. We do not send it your name, email address, username, answers or messages.',
             'Vercel and Cloudflare also count visits to the web app and measure its speed.',
-            'If something breaks, the app sends us a crash report: the error, the page, your type of device and browser, the time and your account code. We use it only to find and fix the problem.',
+            'If a search in “Find anything” finds nothing, we count the words searched for, without your name or account, so we know what to add.',
+            'If something breaks, the app sends us a crash report: the error, the page, your type of device and browser, the time and your account code. We use it only to find and fix the problem, and keep totals of each error without your account code.',
           ],
         },
         {

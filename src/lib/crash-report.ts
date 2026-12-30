@@ -10,6 +10,12 @@ import { API_BASE } from '@/lib/live-site';
 // logs it (Vercel → Logs) and emails a short summary. A visit sends at most a few
 // reports, and the same error only once.
 
+/** Which version of the app this is: written into the page by the build (scripts/add-script-policy.mjs). */
+function runningRelease(): string {
+  if (Platform.OS !== 'web' || typeof document === 'undefined') return '';
+  return document.querySelector('meta[name="app-release"]')?.getAttribute('content') ?? '';
+}
+
 const MAX_PER_VISIT = 5;
 const sent = new Set<string>();
 
@@ -34,6 +40,7 @@ export function reportCrash(error: unknown, where: string, extra?: string) {
         platform: Platform.OS,
         agent: typeof navigator !== 'undefined' ? String(navigator.userAgent).slice(0, 300) : '',
         user: auth.currentUser?.uid ?? null,
+        release: runningRelease(),
         at: new Date().toISOString(),
       }),
     }).catch(() => undefined);

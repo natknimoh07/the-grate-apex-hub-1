@@ -33,6 +33,12 @@ export function withScriptPolicy(html) {
   return out;
 }
 
+/** Writes which commit this build is into the page, so a crash can be matched to a release. */
+export function withRelease(html, commit) {
+  if (!/^[a-f0-9]{7,40}$/.test(commit ?? '') || html.includes('<meta name="app-release"')) return html;
+  return html.replace(/<head([^>]*)>/i, (head) => `${head}<meta name="app-release" content="${commit.slice(0, 8)}"/>`);
+}
+
 function pages(folder) {
   return readdirSync(folder, { withFileTypes: true }).flatMap((item) => {
     const path = join(folder, item.name);
@@ -45,7 +51,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   for (const path of pages(process.argv[2] ?? 'dist')) {
     const html = readFileSync(path, 'utf8');
     if (!html.includes('/_expo/static/js/')) continue; // not a page of the app
-    writeFileSync(path, withScriptPolicy(html));
+    writeFileSync(path, withScriptPolicy(withRelease(html, process.env.VERCEL_GIT_COMMIT_SHA)));
     count += 1;
   }
   if (!count) throw new Error('No pages of the app were found to protect.');
