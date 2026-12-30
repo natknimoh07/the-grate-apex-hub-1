@@ -16,13 +16,15 @@ const ASPECT_RATIO = MARK_W / MARK_H;
 
 type LogoMarkProps = {
   height?: number;
+  /** Never wear the seasonal hat (the sign-in page). */
+  plain?: boolean;
 };
 
-export function LogoMark({ height = 32 }: LogoMarkProps) {
+export function LogoMark({ height = 32, plain = false }: LogoMarkProps) {
   const colors = useTheme();
   const [lit, setLit] = useState(false);
   // The Santa hat is only worn from 21 Dec 2026 to 3 Jan 2027 (data/seasonal-logo.ts).
-  const hat = santaHatOn();
+  const hat = !plain && santaHatOn();
 
   const displayHeight = height * 1.2;
   const size = { width: displayHeight * ASPECT_RATIO, height: displayHeight };

@@ -1,5 +1,6 @@
 
 import * as Linking from 'expo-linking';
+import { Image } from 'expo-image';
 import { Href, router } from 'expo-router';
 import { type ReactNode, useEffect, useState } from 'react';
 import {
@@ -18,6 +19,7 @@ import { LogoMark } from '@/components/logo-mark';
 import { Button } from '@/components/ui/button';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
+import { webStyle } from '@/components/ui/web';
 import { ThemeColors, Type } from '@/constants/theme';
 import { acceptCurrentLegalVersions, holdSignUpConsent, needsOnboarding, saveHeldSignUpConsent, useOnboardingState } from '@/data/onboarding';
 import { setDisplayName } from '@/data/user';
@@ -38,6 +40,7 @@ import { registerWithEmail, resolveSignInEmail } from '@/lib/accounts';
 import { auth } from '@/lib/firebase';
 import { cleanUsername, parseLoginIdentifier, validateUsername } from '@/lib/login-identifier';
 import { track } from '@/lib/analytics';
+import { SITE_BASE } from '@/lib/live-site';
 
 
 const HOME_HREF = '/' as Href;
@@ -81,7 +84,8 @@ const ONBOARDING_HREF = '/onboarding' as Href;
 //   reset       — "Forgot password?": email a reset link
 //   newPassword — opened from the reset link: choose a new password
 // The sign-in page is always drawn in Originate (owner, 2026-10-25), whichever
-// interface the learner chose: plain page, IBM Plex, flat cards, no shadows.
+// interface the learner chose. Its colours are the learner's own theme, or the device's light or dark
+// mode for someone who has not chosen one (the "system" default; owner, 2026-12-30).
 export default function LoginRoute() {
   return (
     <ExperiencePreview experience="originate">
@@ -137,12 +141,6 @@ function LoginScreen() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [passwordUpdated, setPasswordUpdated] = useState(false);
-
-  const canSubmit = email.trim() !== '' && password !== '' && !loading;
-  const canSendReset = email.trim() !== '' && !loading;
-  const canSignUp = username.trim() !== '' && email.trim() !== '' && password !== '' && signUpConfirm !== '' && acceptedTerms && !loading;
-  const canUpdatePassword =
-    newPassword !== '' && confirmPassword !== '' && !loading;
 
   // Detect when the user arrives from a password-reset email.
   useEffect(() => {
@@ -219,7 +217,11 @@ function LoginScreen() {
   }
 
   async function sendResetEmail() {
-    if (!canSendReset) return;
+    if (loading) return;
+    if (email.trim() === '') {
+      setError('Enter your email.');
+      return;
+    }
     setLoading(true);
     setError(null);
     setResetSent(false);
@@ -236,7 +238,11 @@ function LoginScreen() {
   }
 
   async function updatePassword() {
-    if (!canUpdatePassword) return;
+    if (loading) return;
+    if (newPassword === '' || confirmPassword === '') {
+      setError('Type your new password in both boxes.');
+      return;
+    }
 
     if (newPassword !== confirmPassword) {
       setError('The two passwords do not match.');
@@ -264,7 +270,12 @@ function LoginScreen() {
   }
 
   async function signIn() {
-    if (!canSubmit) return;
+    if (loading) return;
+    // The button is always ready to press, so say what is missing.
+    if (email.trim() === '' || password === '') {
+      setError(email.trim() === '' ? 'Enter your username or email.' : 'Enter your password.');
+      return;
+    }
 
     setLoading(true);
     setError(null);
@@ -289,7 +300,17 @@ function LoginScreen() {
   }
 
   async function signUp() {
-    if (!canSignUp) return;
+    if (loading) return;
+    const missing =
+      username.trim() === '' ? 'Choose a username.'
+        : email.trim() === '' ? 'Enter your email.'
+          : password === '' || signUpConfirm === '' ? 'Type your password in both boxes.'
+            : !acceptedTerms ? 'Please accept the Terms of Service and Privacy Policy to continue.'
+              : null;
+    if (missing) {
+      setError(missing);
+      return;
+    }
     if (password.length < MIN_PASSWORD) {
       setError(`Use at least ${MIN_PASSWORD} characters for your password.`);
       return;
@@ -379,7 +400,7 @@ function LoginScreen() {
           ? 'Create your account'
           : mode === 'checkEmail'
             ? 'Check your email'
-            : 'Sign in';
+            : 'Sign in to GrAte Apex';
   const subtitle =
     mode === 'newPassword'
       ? passwordUpdated
@@ -387,47 +408,33 @@ function LoginScreen() {
         : 'Choose a new password for your account.'
       : mode === 'reset'
         ? 'Enter your email and we’ll send you a reset link.'
-        : mode === 'signUp'
-          ? 'Learn alongside a supportive community. One step at a time — you’ve got this.'
-          : mode === 'checkEmail'
-            ? 'One more step to activate your account.'
-            : 'Welcome back to GrAte Apex Hub. Keep going — you’ve got this.';
+        : mode === 'checkEmail'
+          ? 'One more step to activate your account.'
+          : null;
 
   return (
     <View style={styles.screen}>
+      {isWide ? <BrandPanel styles={styles} /> : null}
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={[styles.container, isWide && styles.containerWide]}
         keyboardShouldPersistTaps="handled"
       >
-        <View style={[styles.layout, isWide && styles.layoutWide]}>
-          {isWide ? (
-            <BrandPanel styles={styles} colors={colors} />
-          ) : (
-            // Phones: identity first, then straight to the form.
+        <View style={styles.layout}>
+          {isWide ? null : (
+            // Phones: a small mark, then straight to the form.
             <View style={styles.mobileBrand}>
-              <LogoMark height={52} />
-              <Text style={styles.brandName}>GrAte Apex Hub</Text>
+              <LogoMark height={42} plain />
             </View>
           )}
 
-          <View style={[styles.formPanel, isWide && styles.formPanelWide]}>
-            <View style={styles.card}>
-              <Text style={styles.eyebrow}>
-                {mode === 'signIn'
-                  ? 'Welcome back'
-                  : mode === 'signUp'
-                    ? 'New to GrAte Apex Hub'
-                    : mode === 'checkEmail'
-                      ? 'Almost there'
-                      : mode === 'reset'
-                        ? 'Account recovery'
-                        : 'New password'}
-              </Text>
-              <Text style={styles.title} accessibilityRole="header">
+          <View>
+            <View>
+              <Text style={[styles.title, !isWide && styles.centred]} accessibilityRole="header">
                 {title}
               </Text>
-              <Text style={styles.subtitle}>{subtitle}</Text>
+              {subtitle ? <Text style={[styles.subtitle, !isWide && styles.centred]}>{subtitle}</Text> : null}
+              <View style={styles.titleGap} />
 
               {signedInWaiting || finishingGoogle ? (
                 <View style={styles.waiting} accessibilityRole="progressbar" accessibilityLabel="Signing you in">
@@ -451,7 +458,7 @@ function LoginScreen() {
                         Password changed. Sign in with your new password.
                       </Text>
                     </View>
-                    <Button label="Return to Sign In" size="lg" fullWidth onPress={() => switchMode('signIn')} />
+                    <Button label="Return to sign in" size="lg" fullWidth onPress={() => switchMode('signIn')} />
                   </>
                 ) : (
                   <>
@@ -494,7 +501,7 @@ function LoginScreen() {
 
                     {error ? <ErrorLine message={error} styles={styles} colors={colors} /> : null}
 
-                    <Button label="Update Password" size="lg" fullWidth loading={loading} disabled={!canUpdatePassword} onPress={updatePassword} style={styles.submit} />
+                    <Button label="Update password" size="lg" fullWidth loading={loading} onPress={updatePassword} style={styles.submit} />
                   </>
                 )
               ) : mode === 'signUp' ? (
@@ -610,7 +617,7 @@ function LoginScreen() {
 
                   {error ? <ErrorLine message={error} styles={styles} colors={colors} /> : null}
 
-                  <Button label="Create account" size="lg" fullWidth loading={loading} disabled={!canSignUp} onPress={signUp} style={styles.submit} />
+                  <Button label="Create account" size="lg" fullWidth loading={loading} onPress={signUp} style={styles.submit} />
 
                   <OrDivider styles={styles} />
                   <GoogleButton loading={googleLoading} disabled={loading} onPress={() => void continueWithGoogle()} styles={styles} />
@@ -635,7 +642,7 @@ function LoginScreen() {
                     <Text style={styles.hintText}>If this email already has a GrAte Apex Hub account, just sign in instead.</Text>
                   ) : null}
                   {error ? <ErrorLine message={error} styles={styles} colors={colors} /> : null}
-                  <Button label="Back to Sign In" size="lg" fullWidth onPress={() => switchMode('signIn')} style={styles.submit} />
+                  <Button label="Back to sign in" size="lg" fullWidth onPress={() => switchMode('signIn')} style={styles.submit} />
                   <Button
                     label={resendState === 'sent' ? 'Link sent again' : 'Resend the link'}
                     variant="ghost"
@@ -678,16 +685,15 @@ function LoginScreen() {
                   {error ? <ErrorLine message={error} styles={styles} colors={colors} /> : null}
 
                   <Button
-                    label={resetSent ? 'Send Again' : 'Send Reset Link'}
+                    label={resetSent ? 'Send again' : 'Send reset link'}
                     size="lg"
                     fullWidth
                     loading={loading}
-                    disabled={!canSendReset}
                     onPress={sendResetEmail}
                     style={styles.submit}
                   />
                   <Button
-                    label="Back to Sign In"
+                    label="Back to sign in"
                     variant="ghost"
                     icon={<Icon name="chevronLeft" size={16} color={colors.text} />}
                     onPress={() => switchMode('signIn')}
@@ -696,12 +702,15 @@ function LoginScreen() {
                 </>
               ) : (
                 <>
+                  <GoogleButton loading={googleLoading} disabled={loading} onPress={() => void continueWithGoogle()} styles={styles} />
+                  <OrDivider styles={styles} />
+
                   <Field label="Username or email" icon="profile" styles={styles} colors={colors}>
                     <TextInput
                       style={styles.input}
                       value={email}
                       onChangeText={setEmail}
-                      placeholder="Your username or you@example.com"
+                      placeholder="Username or email"
                       placeholderTextColor={colors.textTertiary}
                       autoCapitalize="none"
                       autoCorrect={false}
@@ -713,7 +722,17 @@ function LoginScreen() {
                     />
                   </Field>
 
-                  <Field label="Password" icon="key" styles={styles} colors={colors}>
+                  <Field
+                    label="Password"
+                    icon="key"
+                    styles={styles}
+                    colors={colors}
+                    action={
+                      <Interactive onPress={() => switchMode('reset')} accessibilityLabel="Forgot password?" style={styles.switchLink}>
+                        <Text style={styles.linkText}>Forgot password?</Text>
+                      </Interactive>
+                    }
+                  >
                     <TextInput
                       style={styles.input}
                       value={password}
@@ -732,16 +751,9 @@ function LoginScreen() {
                     <RevealButton shown={showPassword} onToggle={() => setShowPassword((shown) => !shown)} styles={styles} colors={colors} />
                   </Field>
 
-                  <Interactive onPress={() => switchMode('reset')} accessibilityLabel="Forgot password?" style={styles.forgot}>
-                    <Text style={styles.linkText}>Forgot password?</Text>
-                  </Interactive>
-
                   {error ? <ErrorLine message={error} styles={styles} colors={colors} /> : null}
 
-                  <Button label="Sign In" size="lg" fullWidth loading={loading} disabled={!canSubmit} onPress={signIn} style={styles.submit} />
-
-                  <OrDivider styles={styles} />
-                  <GoogleButton loading={googleLoading} disabled={loading} onPress={() => void continueWithGoogle()} styles={styles} />
+                  <Button label="Sign in" size="lg" fullWidth loading={loading} onPress={signIn} style={styles.submit} />
 
                   <View style={styles.switchRow}>
                     <Text style={styles.switchText}>New to GrAte Apex Hub?</Text>
@@ -756,12 +768,11 @@ function LoginScreen() {
               <Interactive onPress={() => router.push('/privacy' as Href)} accessibilityLabel="Privacy Policy" style={styles.switchLink}>
                 <Text style={styles.legalText}>Privacy Policy</Text>
               </Interactive>
-              <Text style={styles.legalText}>·</Text>
+              <Text style={styles.legalDot}>·</Text>
               <Interactive onPress={() => router.push('/terms' as Href)} accessibilityLabel="Terms of Service" style={styles.switchLink}>
                 <Text style={styles.legalText}>Terms of Service</Text>
               </Interactive>
             </View>
-            {!isWide ? <Text style={styles.mobileMotto}>Learn together. You’ve got this.</Text> : null}
           </View>
         </View>
       </ScrollView>
@@ -782,36 +793,20 @@ function isWrongUsernameOrPassword(code?: string | null) {
 
 type LoginStyles = ReturnType<typeof createStyles>;
 
-// Desktop: the brand side of the split screen.
-function BrandPanel({ styles, colors }: { styles: LoginStyles; colors: ThemeColors }) {
-  const points: { icon: IconName; title: string; text: string }[] = [
-    { icon: 'learn', title: 'Every course in your class', text: 'Short lessons, real practice, and review before you forget.' },
-    { icon: 'social', title: 'A community of students', text: 'Posts, study groups and messages with your classmates.' },
-    { icon: 'challenge', title: 'Compete and level up', text: 'Timed challenges, leagues, XP and themes to unlock.' },
-  ];
+// Laptops: one photo, the mark and one line. The photo is washed with the page's own colour and fades
+// into it towards the form, so there is no edge between them in either theme.
+function BrandPanel({ styles }: { styles: LoginStyles }) {
   return (
     <View style={styles.brandPanel}>
+      <View pointerEvents="none" aria-hidden style={styles.brandPhoto}>
+        <Image source={{ uri: `${SITE_BASE}/images/study/continue-reading.svg` }} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="center" />
+        <View style={styles.brandWash} />
+      </View>
       <View style={styles.brandHeader}>
-        <LogoMark height={68} />
+        <LogoMark height={44} plain />
         <Text style={styles.brandName}>GrAte Apex Hub</Text>
       </View>
-      <View style={styles.brandStatement}>
-        <Text style={styles.brandMotto}>Learn together. You’ve got this.</Text>
-        <Text style={styles.brandSubjects}>Learn · connect · rise together</Text>
-      </View>
-      <View style={styles.points}>
-        {points.map((point) => (
-          <View key={point.title} style={styles.point}>
-            <View style={styles.pointIcon}>
-              <Icon name={point.icon} size={18} color={colors.primaryText} />
-            </View>
-            <View style={styles.pointText}>
-              <Text style={styles.pointTitle}>{point.title}</Text>
-              <Text style={styles.pointBody}>{point.text}</Text>
-            </View>
-          </View>
-        ))}
-      </View>
+      <Text style={styles.brandMotto}>{'Learn together.\nRise together.'}</Text>
     </View>
   );
 }
@@ -819,12 +814,15 @@ function BrandPanel({ styles, colors }: { styles: LoginStyles; colors: ThemeColo
 // A labelled input shell: optional leading icon, and room for a trailing control.
 function Field({
   label,
+  action,
   icon,
   styles,
   colors,
   children,
 }: {
   label: string;
+  /** A link on the label's own line, at the right. */
+  action?: ReactNode;
   icon?: IconName;
   styles: LoginStyles;
   colors?: ThemeColors;
@@ -832,7 +830,10 @@ function Field({
 }) {
   return (
     <View style={styles.field}>
-      <Text style={styles.label}>{label}</Text>
+      <View style={styles.labelRow}>
+        <Text style={styles.label}>{label}</Text>
+        {action}
+      </View>
       <View style={styles.inputShell}>
         {icon && colors ? <Icon name={icon} size={18} color={colors.textTertiary} style={styles.inputIcon} /> : null}
         {children}
@@ -861,7 +862,6 @@ function RevealButton({
       style={({ hovered }) => [styles.reveal, hovered && styles.revealHover]}
     >
       <Icon name={shown ? 'eyeOff' : 'eye'} size={18} color={colors.textSecondary} />
-      <Text style={styles.revealText}>{shown ? 'Hide' : 'Show'}</Text>
     </Interactive>
   );
 }
@@ -1006,43 +1006,37 @@ function friendlyError(message?: string | null, code?: string | null) {
   return message || 'Authentication failed. Please try again.';
 }
 
+// Eased, so neither the start nor the end of the fade shows as a line.
+const PHOTO_FADE = 'linear-gradient(90deg, #000 30%, rgba(0,0,0,.92) 42%, rgba(0,0,0,.74) 54%, rgba(0,0,0,.5) 66%, rgba(0,0,0,.26) 78%, rgba(0,0,0,.08) 90%, transparent)';
+
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     // Its own plain page colour, so a Legacy learner's gradient does not show behind it.
-    screen: { flex: 1, backgroundColor: colors.background },
+    screen: { flex: 1, flexDirection: 'row', backgroundColor: colors.background },
     scrollView: { flex: 1 },
-    container: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 20, paddingTop: 40, paddingBottom: 60 },
+    container: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, paddingVertical: 32 },
     containerWide: { paddingHorizontal: 48, paddingVertical: 48 },
-    layout: { width: '100%', maxWidth: 440, alignSelf: 'center', gap: 22 },
-    layoutWide: { maxWidth: 1120, flexDirection: 'row', alignItems: 'center', gap: 64 },
+    layout: { width: '100%', maxWidth: 400, alignSelf: 'center', gap: 20 },
 
-    // Brand (desktop)
-    brandPanel: { flex: 1.1, minWidth: 0, gap: 32, justifyContent: 'center' },
-    brandHeader: { flexDirection: 'row', alignItems: 'center', gap: 16, alignSelf: 'flex-start' },
-    brandName: { fontSize: 24, fontWeight: '600', color: colors.logoLetters },
-    brandStatement: { gap: 8 },
-    brandMotto: { ...Type.display, fontSize: 40, lineHeight: 48, color: colors.text, maxWidth: 520 },
-    brandSubjects: { ...Type.callout, color: colors.textSecondary },
-    points: { maxWidth: 460, borderTopWidth: 1, borderTopColor: colors.border },
-    point: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: colors.border },
-    pointIcon: { width: 36, height: 36, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle },
-    pointText: { flex: 1, minWidth: 0 },
-    pointTitle: { ...Type.headline, color: colors.text },
-    pointBody: { ...Type.callout, color: colors.textSecondary, marginTop: 2 },
+    // Brand (laptops)
+    brandPanel: { flex: 1, minWidth: 0, justifyContent: 'space-between', padding: 48 },
+    brandPhoto: { ...StyleSheet.absoluteFill, overflow: 'hidden', ...webStyle({ maskImage: PHOTO_FADE, WebkitMaskImage: PHOTO_FADE }) },
+    brandWash: { ...StyleSheet.absoluteFill, backgroundColor: colors.background, opacity: 0.66 },
+    brandHeader: { flexDirection: 'row', alignItems: 'center', gap: 14, alignSelf: 'flex-start' },
+    brandName: { fontSize: 20, fontWeight: '600', color: colors.logoLetters },
+    brandMotto: { ...Type.display, fontSize: 40, lineHeight: 48, color: colors.text, maxWidth: 480 },
 
     // Brand (phones)
-    mobileBrand: { alignItems: 'flex-start', gap: 10, marginBottom: 4, paddingLeft: 8 },
-    mobileMotto: { ...Type.callout, color: colors.textSecondary, textAlign: 'center', marginTop: 16 },
+    mobileBrand: { alignItems: 'center' },
 
     // Form
-    formPanel: { width: '100%' },
-    formPanelWide: { width: 440, flexShrink: 0 },
-    card: { backgroundColor: colors.surface, borderRadius: 12, padding: 24, borderWidth: 1, borderColor: colors.border },
-    eyebrow: { ...Type.caption, fontWeight: '600', color: colors.primaryText, marginBottom: 4 },
     title: { ...Type.title1, color: colors.text },
-    subtitle: { ...Type.callout, color: colors.textSecondary, marginTop: 4, marginBottom: 24 },
+    subtitle: { ...Type.callout, color: colors.textSecondary, marginTop: 4 },
+    centred: { textAlign: 'center' },
+    titleGap: { height: 24 },
     field: { marginBottom: 14 },
-    label: { fontSize: 13, fontWeight: '600', color: colors.text, marginBottom: 6 },
+    labelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
+    label: { fontSize: 13, fontWeight: '600', color: colors.text },
     inputShell: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -1056,10 +1050,8 @@ function createStyles(colors: ThemeColors) {
     },
     inputIcon: { marginRight: 2 },
     input: { flex: 1, minWidth: 0, fontSize: 15, color: colors.text, paddingVertical: 12 },
-    reveal: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6, paddingHorizontal: 8, borderRadius: 8 },
+    reveal: { width: 40, height: 40, marginRight: -8, alignItems: 'center', justifyContent: 'center', borderRadius: 8 },
     revealHover: { backgroundColor: colors.surfaceMuted },
-    revealText: { fontSize: 13, fontWeight: '700', color: colors.textSecondary },
-    forgot: { alignSelf: 'flex-end', paddingVertical: 4, paddingHorizontal: 2, marginTop: -4, marginBottom: 8, borderRadius: 6 },
     linkText: { fontSize: 13.5, fontWeight: '700', color: colors.primaryText },
     submit: { marginTop: 8 },
     secondaryAction: { marginTop: 8, alignSelf: 'center' },
@@ -1116,6 +1108,7 @@ function createStyles(colors: ThemeColors) {
     switchRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 6, marginTop: 18 },
     switchText: { fontSize: 13.5, color: colors.textSecondary },
     legalRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 8, marginTop: 14 },
+    legalDot: { fontSize: 12.5, color: colors.textTertiary },
     legalText: { fontSize: 12.5, color: colors.textTertiary, textDecorationLine: 'underline' },
     switchLink: { borderRadius: 6, paddingHorizontal: 2, paddingVertical: 2 },
   });
