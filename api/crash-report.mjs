@@ -2,8 +2,11 @@
 // Every report is written to the function log (Vercel → Logs, search "CRASH"). The team is
 // emailed a short summary through Resend (RESEND_API_KEY or RESEND_KEY), at most once an hour
 // for the same error and at most 30 a day from one running copy of the function.
+// Totals per error, without the learner, are kept for the team (api/_usage-totals.mjs).
 // No sign-in is needed (a crash can happen before it); reports are size-limited and each
 // address may send only a few a minute.
+
+import { saveCrash } from './_usage-totals.mjs';
 
 const DESTINATION = 'theapexhub921@gmail.com';
 const clean = (value, max) => (typeof value === 'string' ? value.slice(0, max) : '');
@@ -52,8 +55,11 @@ export default async function handler(req, res) {
     at: clean(body.at, 40),
     stack: clean(body.stack, 4000),
     extra: clean(body.extra, 2000),
+    release: clean(body.release, 40),
   };
   console.error('CRASH', JSON.stringify(report));
+
+  const saved = saveCrash(report).catch(() => false);
 
   const key = process.env.RESEND_API_KEY || process.env.RESEND_KEY;
   if (key && shouldEmail(report.message)) {
@@ -83,5 +89,6 @@ export default async function handler(req, res) {
       console.warn('Resend could not be reached:', error);
     }
   }
+  await saved; // a function may stop as soon as it has answered
   return res.status(200).json({ received: true });
 }

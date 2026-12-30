@@ -31,6 +31,7 @@ import { realUsername } from './_real-username.mjs';
 import { ALERTS_ACTIONS, alertsHomeAccount, alertsHomeIsEight, handleAlertsAction } from './_alerts-home.mjs';
 import { ADMIN_ACTIONS, handleAdminAction } from './_admin-tools.mjs';
 import { handleStatsAction, STATS_ACTIONS } from './_question-stats.mjs';
+import { handleUsageAction, USAGE_ACTIONS } from './_usage-totals.mjs';
 
 const banks = new Map(); // course -> { at, bank }
 const BANK_REUSE_MS = 10 * 60_000;
@@ -302,6 +303,12 @@ export default async function handler(req, res) {
   // Anonymous right/wrong totals per question (api/_question-stats.mjs).
   if (STATS_ACTIONS.has(body.action)) {
     const result = await handleStatsAction({ body });
+    return res.status(result.status).json(result.body);
+  }
+
+  // Searches that found nothing, as totals only (api/_usage-totals.mjs).
+  if (USAGE_ACTIONS.has(body.action)) {
+    const result = await handleUsageAction({ body });
     return res.status(result.status).json(result.body);
   }
 

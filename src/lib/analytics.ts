@@ -8,7 +8,8 @@ import { app } from '@/lib/firebase';
 // lib/firebase.ts). Page views are counted automatically; the events below are
 // the few that show whether the app is working for learners:
 //   sign_up, login, lesson_complete (+ first_lesson_complete), quiz_complete,
-//   apex_challenge_complete, battle_start, battle_finish, stamp_sent.
+//   apex_challenge_complete, battle_start, battle_finish, stamp_sent, and (2026-12-30, data/usage.ts)
+//   feature_open, quiz_step, ai_request. The learner's class (HB1…) is a property of the visit.
 // Read them in the Firebase console → Analytics (or Google Analytics → Reports).
 //
 // Nothing personal is sent: no names, emails or answers, only the event, a few
@@ -60,6 +61,13 @@ export function initAnalytics() {
 export function track(name: string, params?: Params) {
   void load().then((a) => {
     if (a) a.mod.logEvent(a.analytics, name, params);
+  }).catch(() => undefined);
+}
+
+/** The learner's class and semester (e.g. 'HB2', '1'), so use can be compared between classes. */
+export function setAnalyticsClass(classId: string | null, semester: number | null) {
+  void load().then((a) => {
+    if (a) a.mod.setUserProperties(a.analytics, { class_id: classId, semester: semester ? String(semester) : null });
   }).catch(() => undefined);
 }
 

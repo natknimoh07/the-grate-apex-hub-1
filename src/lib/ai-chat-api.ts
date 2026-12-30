@@ -4,6 +4,7 @@ import { API_BASE, LIVE_SITE_LABEL } from '@/lib/live-site';
 
 import { auth } from '@/lib/firebase';
 import { AiError, type ChatTurn } from '@/lib/ai-study-api';
+import { countAiRequest } from '@/data/usage';
 
 const SERVER = API_BASE;
 
@@ -11,6 +12,7 @@ const SERVER = API_BASE;
 export async function askStudyChat(message: string, history: readonly ChatTurn[], options: { voice?: boolean } = {}): Promise<string> {
   const token = await auth.currentUser?.getIdToken().catch(() => undefined);
   if (!token) throw new AiError('Sign in to use Apex AI.');
+  countAiRequest(options.voice ? 'voice_chat' : 'chat');
   let response: Response;
   try {
     response = await fetch(`${SERVER}/api/chat`, {

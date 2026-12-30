@@ -6,6 +6,7 @@ import { recordAtlasQuiz } from '@/data/atlas-quiz';
 import { parseAtlasQuizMessage } from '@/data/learning/atlas-quiz-rules';
 import { ATLAS_PAGE, atlasFresh, atlasHash, atlasThemeVars } from '@/lib/atlas-theme';
 import { useTheme } from '@/hooks/use-theme';
+import { countFeatureOpen } from '@/data/usage';
 
 // The 3D anatomy atlas (web): the standalone viewer in public/atlas/anatomy.html, shown
 // inside the page and painted with the app's current theme. When the theme changes the
@@ -24,6 +25,8 @@ export function SkeletonAtlas() {
 
   // The address is fixed on first render: changing it later would reload the viewer.
   const [src] = useState(() => `${ATLAS_PAGE}${atlasFresh()}${atlasHash(vars)}`);
+
+  useEffect(() => countFeatureOpen('atlas'), []);
 
   // Send the current colours to the viewer (when it has loaded, and whenever the theme changes).
   const send = useCallback(() => {
