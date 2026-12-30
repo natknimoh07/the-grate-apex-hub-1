@@ -103,6 +103,8 @@ export type LegacyExtras = { mnemonics?: { h: Rich; lines: Rich[] }[]; facts?: {
 export type LegacyLessonBody = { sections: LegacySection[]; extras?: LegacyExtras };
 
 let lessonList: Promise<LegacyLessonMeta[]> | null = null;
+// When the list had to be made without the database (0: it was not).
+let listMissedAt = 0;
 
 // How long the lesson list waits for the database before it uses the copy saved on the last visit.
 // The database can be slow (a weak connection) or can stop answering altogether (its free daily
@@ -110,10 +112,14 @@ let lessonList: Promise<LegacyLessonMeta[]> | null = null;
 // page waited behind it (2026-12-18, "I tap and it takes a while before something opens").
 const SLOW_LIST_MS = 3000;
 const LESSON_LIST_KEEP_MS = 12 * 60 * 60_000;
+// After the database could not be read, how long the in-app lessons are used before it is asked again.
+const RETRY_LIST_MS = 5 * 60_000;
 
 /** Every original lesson's title and sections (the list is open to any signed-in student). */
 export function loadLegacyLessonList(): Promise<LegacyLessonMeta[]> {
+  if (lessonList && listMissedAt && Date.now() - listMissedAt > RETRY_LIST_MS) lessonList = null;
   if (!lessonList) {
+    listMissedAt = 0;
     // With no connection (or when the database cannot be reached) the copy saved on the last visit is used.
     const saved = async (error: unknown) => {
       const list = await readOffline<LegacyLessonMeta[]>('lesson-list');
@@ -153,6 +159,14 @@ export function loadLegacyLessonList(): Promise<LegacyLessonMeta[]> {
     lessonList = (isOffline()
       ? saved(new Error('You are offline and the lessons have not been saved on this device yet.'))
       : fromDatabaseOrSaved())
+      // Every HB1 course is written in the app now (data/hb1-lessons/). When the database cannot be read and
+      // this device has no saved copy (offline, or the main project's free daily reads used up: 2026-12-27, a
+      // learner's custom quiz did not come up), the in-app lessons are listed on their own instead of failing.
+      // The database is asked again a few minutes later.
+      .catch(() => {
+        listMissedAt = Date.now();
+        return [] as LegacyLessonMeta[];
+      })
       // HB1 lessons written in the app (data/hb1-lessons/) join their course, in lecture order.
       .then(async (list) => {
         const { HB1_LOCAL_LESSONS, hb1LessonMeta } = await local;
