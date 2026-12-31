@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-30-battle-arena",
+      "date": "2026-12-30",
+      "title": "XP battles have a real arena",
+      "points": [
+        "Battles now happen in a floodlit arena, with music that builds and sounds for right, wrong and combos.",
+        "Setting one up is three quick steps: who, what, rules. Same as last time takes one tap.",
+        "Want quiet? The speaker button at the top turns the battle music off."
+      ]
+    },
+    {
       "id": "2026-12-30-doctors-bag",
       "date": "2026-12-30",
       "title": "A doctor’s bag for your quests",

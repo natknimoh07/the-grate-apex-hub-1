@@ -2,18 +2,20 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
-import { Arena, Countdown, Rule } from '@/components/learning/apex-arena';
-import { flame, LastFive } from '@/components/social/battle-form';
+import { Confetti } from '@/components/confetti';
+import { Rule } from '@/components/learning/apex-arena';
+import { Answers, CORNERS, LETTERS, panel, Portrait, RaceBar, Versus } from '@/components/social/battle-arena-parts';
 import { ShareWin } from '@/components/social/battle-share-win';
-import { PersonAvatar, useUsernames } from '@/components/social/profile-card';
+import { arena, ArenaCount, ArenaText, BattlePicture, BattleStage, VictoryRays } from '@/components/social/battle-stage';
+import { useUsernames } from '@/components/social/profile-card';
 import { Button } from '@/components/ui/button';
-import { Interactive } from '@/components/ui/interactive';
-import { Pill } from '@/components/ui/pill';
-import { ProgressBar } from '@/components/ui/progress-bar';
+import { Disclosure } from '@/components/ui/disclosure';
 import { LoadingState } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
 import { setPendingXpReward } from '@/components/xp-toast';
-import { Type, type ThemeColors } from '@/constants/theme';
+import { canHover, webData, webStyle } from '@/components/ui/web';
+import { ARENA_COLORS, GOLD } from '@/data/battle-arena-colors';
+import { type BattleMusic, comboCall, comboSound, heat, raceMusic } from '@/data/battle-mood';
 import { BATTLE_RULES, battleSummary, difficultyName, modeName, pointsByQuestion, stakeWord, streakLine, tierName } from '@/data/battle-race-rules';
 import {
   acceptRace, type AnswerResult, answerRace, answerRaise, answerSudden, createRace, declineRace, getRace, goAllIn, leaveRace, leaveRaceSoon, placeBounty, type RaceBonus, raceHold, raceMode, type RacePlayer,
@@ -22,8 +24,8 @@ import {
 import { winCard } from '@/data/battle-win-rules';
 import { awardXp } from '@/data/progress';
 import { useAuth } from '@/hooks/use-auth';
-import { useTheme, useThemedStyles } from '@/hooks/use-theme';
-import { correctFeedback, wrongFeedback } from '@/lib/feedback';
+import { battleSound, useBattleMusic } from '@/lib/battle-sound';
+import { answerBuzz } from '@/lib/feedback';
 import { friendlyError } from '@/lib/errors';
 import { announceRace } from '@/lib/web-push';
 
@@ -33,9 +35,11 @@ import { announceRace } from '@/lib/web-push';
 // 5 battles under their name) → 3 · 2 · 1 → race through the same questions: a tap is
 // marked by the server at once and the next question follows. Right +5 (more in a combo),
 // wrong −2, skip 0 → level on XP: sudden death → results, the answers, XP earned, a rematch.
+// The look (owner, 2026-12-30) is the arena: battle-stage.tsx (the stage), battle-arena-parts.tsx (fighters,
+// race, answers), lib/battle-sound.ts (music and sounds).
 
 const FEEDBACK_MS = 650;
-const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+const CALL_MS = 1_250;
 
 /** Re-renders every `ms` while `on` (for countdowns). */
 function useTicker(on: boolean, ms = 250) {
@@ -65,8 +69,6 @@ function announceAll(kind: 'race' | 'race-result', room: RaceRoom, to: readonly 
 }
 
 export function BattleRoomScreen({ roomId }: { roomId: string }) {
-  const styles = useThemedStyles(createStyles);
-  const colors = useTheme();
   const { user } = useAuth();
   const uid = user?.uid ?? '';
   const [room, setRoom] = useState<RaceRoom | null>(null);
@@ -75,6 +77,7 @@ export function BattleRoomScreen({ roomId }: { roomId: string }) {
   // A name the challenge did not carry is read from that player's profile, so nobody shows as "opponent".
   const people = useMemo(() => (room ? raceView(room, uid).people : []), [room, uid]);
   const nameOf = useUsernames(people);
+  useBattleMusic(room?.players.includes(uid) ? musicFor(room, uid) : 'off');
 
   // One live listener on the room, only while this page is on screen.
   useFocusEffect(useCallback(() => {
@@ -99,36 +102,45 @@ export function BattleRoomScreen({ roomId }: { roomId: string }) {
   if (!uid) return <LoadingState label="Signing in…" />;
   if (!room) {
     return (
-      <Arena>
+      <BattleStage mood="calm">
         {error ? (
           <View style={styles.center}>
-            <Text style={styles.title}>Battle unavailable</Text>
+            <ArenaText size={30}>Battle unavailable</ArenaText>
             <Text style={styles.muted}>{error}</Text>
             <Button label="Back to Connect" variant="apex" onPress={() => router.replace('/social')} />
           </View>
         ) : <Text style={styles.muted}>Opening the battle room…</Text>}
-      </Arena>
+      </BattleStage>
     );
   }
   if (!room.players.includes(uid)) {
     return (
-      <Arena>
+      <BattleStage mood="calm">
         <View style={styles.center}>
-          <Text style={styles.title}>This battle is not yours</Text>
+          <ArenaText size={30}>This battle is not yours</ArenaText>
           <Button label="Back to Connect" variant="apex" onPress={() => router.replace('/social')} />
         </View>
-      </Arena>
+      </BattleStage>
     );
   }
 
   const apply = (next: RaceRoom) => setRoom((current) => newer(current, next));
-  const named: RaceRoom = { ...room, names: Object.fromEntries(people.map((person) => [person.uid, nameOf(person.uid, person.name)])) };
-  const shared = { room: named, uid, busy, error, act, apply, styles, colors };
+  const named: RaceRoom = { ...room, names: Object.fromEntries(people.map((person) => [person.uid, nameOf(person.uid, person.name) ?? (person.uid === uid ? user?.profile?.username ?? null : null)])) };
+  const shared = { room: named, uid, busy, error, act, apply };
   if (room.status === 'invited') return <Invite {...shared} />;
   if (room.status === 'lobby') return <Lobby {...shared} />;
   if (room.status === 'live') return <Live {...shared} />;
   if (room.status === 'done') return <Results {...shared} />;
   return <Closed {...shared} />;
+}
+
+/** The strings while people gather, the drums once the race is on, everything on a combo and at the end. */
+function musicFor(room: RaceRoom, uid: string): BattleMusic {
+  if (room.status === 'invited' || room.status === 'lobby') return 'lobby';
+  if (room.status !== 'live') return 'off';
+  if (room.sudden) return 'blaze';
+  const mine = room.sides[uid];
+  return mine.finishedAt ? 'race' : raceMusic(mine.streak, mine.pos, room.count);
 }
 
 /** The listener and the server's replies can arrive in any order: keep the one further along. */
@@ -152,48 +164,10 @@ type Shared = {
   act: (name: string, run: () => Promise<RaceRoom | void>) => Promise<void>;
   /** A room the server just sent back (newer than the listener's, often). */
   apply: (room: RaceRoom) => void;
-  styles: ReturnType<typeof createStyles>;
-  colors: ThemeColors;
 };
 
-type Status = 'accepted' | 'ready';
-
-/** Everyone in the battle, side by side: name, tier, last 5 battles, and who has accepted or is ready. */
-function Versus({ room, uid, styles, status }: Pick<Shared, 'room' | 'uid' | 'styles'> & { status?: Status }) {
-  const { teams } = raceView(room, uid);
-  const mode = raceMode(room);
-  const small = mode !== 'duel';
-  const person = (player: RacePlayer) => {
-    const form = room.form?.[player.uid];
-    const done = status === 'ready' ? room.ready?.[player.uid] : room.accepted?.[player.uid];
-    const label = player.uid === uid ? 'You' : at(player.name);
-    return (
-      <View key={player.uid} style={[styles.side, small && styles.sideSmall]}>
-        <PersonAvatar uid={player.uid} name={player.name ?? label} size={small ? 56 : 76} ring="gold" />
-        <Text style={[styles.name, small && styles.nameSmall]} numberOfLines={1}>{form?.crown ? '👑 ' : ''}{label}{flame(form?.streak)}</Text>
-        {form ? <LastFive last={form.last} size={small ? 15 : 21} onDark /> : null}
-        {room.tiers?.[player.uid] ? <Text style={styles.tier}>{tierName(room.tiers[player.uid])} tier</Text> : null}
-        {status ? <View style={styles.statusPill}><Pill label={status === 'ready' ? (done ? 'Ready' : 'Not ready') : done ? 'Accepted' : 'Invited'} tone={done ? 'success' : 'neutral'} /></View> : null}
-      </View>
-    );
-  };
-  return (
-    <View style={[styles.versus, small && styles.versusSmall]}>
-      {teams.map((team, i) => (
-        <View key={team.id} style={styles.versusTeam}>
-          {i > 0 ? <Text style={[styles.vs, small && styles.vsMini]}>VS</Text> : null}
-          <View style={styles.teamColumn}>
-            {mode === 'tag' ? <Text style={styles.teamLabel}>{team.mine ? 'YOUR TEAM' : 'AGAINST'}</Text> : null}
-            {team.players.map(person)}
-          </View>
-        </View>
-      ))}
-    </View>
-  );
-}
-
 /** This week's one-on-one score, and what is at stake before the first question. */
-function Stakes({ room, uid, styles }: Pick<Shared, 'room' | 'uid' | 'styles'>) {
+function Stakes({ room, uid }: Pick<Shared, 'room' | 'uid'>) {
   const { rivals, iAmChallenger } = raceView(room, uid);
   const lines: string[] = [];
   if (room.stake) lines.push(`${room.stake} ${room.stakeIn === 'xp' ? 'XP' : 'Apex Coins'} each. ${raceMode(room) === 'tag' ? 'The winning team shares' : 'The winner takes'} all ${room.stake * room.players.length}`);
@@ -211,14 +185,39 @@ function Stakes({ room, uid, styles }: Pick<Shared, 'room' | 'uid' | 'styles'>) 
   const onFire = rivals.find((rival) => (room.form?.[rival.uid]?.streak ?? 0) >= BATTLE_RULES.flameFrom);
   if (onFire) lines.push(`${at(onFire.name)} has won ${room.form![onFire.uid].streak} in a row. End it for +${BATTLE_RULES.breaker} XP`);
   if (!lines.length) return null;
-  return <View style={styles.stakes}>{lines.map((line) => <Text key={line} style={styles.stake}>{line}</Text>)}</View>;
+  return <View {...arena('up', { '--d': '.55s' })}><View style={styles.stakes}>{lines.map((line) => <Text key={line} style={styles.stake}>{line}</Text>)}</View></View>;
 }
 
-function RulesList({ room, styles }: Pick<Shared, 'room' | 'styles'>) {
+/** What this battle is, at a glance. */
+function MatchChips({ room }: Pick<Shared, 'room'>) {
+  const topics = room.course.topicNames ?? [];
+  const chips = [
+    `${room.count} questions`,
+    difficultyName(room.difficulty),
+    topics.length ? (topics.length > 2 ? `${topics.length} topics` : topics.join(', ')) : 'All topics',
+    room.stake ? `${inStake(room, room.stake)} each` : null,
+    room.canRaise ? 'Raise or fold' : null,
+    room.allInRule ? 'All in' : null,
+  ].filter((chip): chip is string => Boolean(chip));
+  return <View style={styles.chips}>{chips.map((chip) => <View key={chip} style={styles.chip}><Text style={styles.chipText}>{chip}</Text></View>)}</View>;
+}
+
+/** What it is about, over everything else on the page. */
+function Banner({ over, title }: { over: string; title: string }) {
+  return (
+    <View style={styles.banner}>
+      <Text style={styles.kicker}>{over}</Text>
+      <ArenaText size={title.length > 16 ? 25 : 32} glow>{title.toUpperCase()}</ArenaText>
+    </View>
+  );
+}
+
+function RulesList({ room }: Pick<Shared, 'room'>) {
   const mode = raceMode(room);
   const [five, three] = BATTLE_RULES.combo;
   return (
-    <View style={styles.rules}>
+    <Disclosure title="How it works" style={styles.rules}>
+     <View style={styles.rulesInner}>
       <Rule text={`${room.count} questions · ${difficultyName(room.difficulty)} · ${room.course.name}${room.course.topicNames?.length ? ` (${room.course.topicNames.slice(0, 4).join(', ')}${room.course.topicNames.length > 4 ? '…' : ''})` : ''}`} />
       {mode === 'triple' ? <Rule text="Triple threat: everyone for themselves, one winner" /> : null}
       {mode === 'tag' ? <Rule text="Tag team: each question scores your team the average of your two answers. Both right 5, one right and one skip 2.5, one right and one wrong 2, both skip 0, both wrong −2" /> : null}
@@ -231,11 +230,12 @@ function RulesList({ room, styles }: Pick<Shared, 'room' | 'styles'>) {
       {room.canRaise ? <Rule text={`Raise or fold: once, from halfway, either of you can double the stake to ${room.stake! * 2}. The other has ${BATTLE_RULES.raiseSeconds} seconds to match it, or folds and loses the first ${room.stake}. ${inStake(room, room.stake! * 2)} are set aside at the start, and what is not used comes back`} /> : null}
       {room.allInRule ? <Rule text={`All in: once, before you see your next question. Right +${BATTLE_RULES.allInRight} XP, wrong −${-BATTLE_RULES.allInWrong}, and no skipping it`} /> : null}
       {room.note ? <Rule text={room.note} /> : null}
-    </View>
+     </View>
+    </Disclosure>
   );
 }
 
-function Invite({ room, uid, busy, error, act, styles }: Shared) {
+function Invite({ room, uid, busy, error, act }: Shared) {
   useTicker(true, 500);
   const { mates, rivals, iAmChallenger } = raceView(room, uid);
   const mode = raceMode(room);
@@ -248,54 +248,69 @@ function Invite({ room, uid, busy, error, act, styles }: Shared) {
     : mode === 'tag'
       ? (mates.some((mate) => mate.uid === room.challenger.uid) ? `${host} wants you on their team against ${list(rivals)}.` : `${host} and ${list(rivals.filter((rival) => rival.uid !== room.challenger.uid))} want to battle you and ${list(mates)}.`)
       : mode === 'triple' ? `${host} wants a triple threat with you and ${list(rivals.filter((rival) => rival.uid !== room.challenger.uid))}.` : `${host} wants to battle you.`;
+  const share = Math.max(0, Math.min(1, left / (BATTLE_RULES.inviteMinutes * 60_000)));
   return (
-    <Arena>
-      <Text style={styles.kicker}>{iAmChallenger ? 'CHALLENGE SENT' : 'YOU HAVE BEEN CHALLENGED'}{mode === 'duel' ? '' : ` · ${modeName(mode).toUpperCase()}`} · {room.course.name.toUpperCase()}</Text>
-      <Versus room={room} uid={uid} styles={styles} status={mode === 'duel' ? undefined : 'accepted'} />
-      <Stakes room={room} uid={uid} styles={styles} />
-      <Text style={styles.lead}>{lead}</Text>
-      <Text style={styles.timer} accessibilityLiveRegion="polite">{left > 0 ? `Expires in ${clock(left)}` : 'Expiring…'}</Text>
-      <RulesList room={room} styles={styles} />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-      <View style={styles.actions}>
+    <BattleStage footer={(
+      <>
+        {error ? <Text style={styles.error}>{error}</Text> : null}
         {inAlready ? (
-          <Button label={iAmChallenger ? 'Withdraw challenge' : 'Pull out'} onDark variant="ghost" loading={busy === 'decline'} onPress={() => void act('decline', () => declineRace(room.id))} />
+          <Button label={iAmChallenger ? 'Withdraw challenge' : 'Pull out'} onDark variant="ghost" fullWidth loading={busy === 'decline'} onPress={() => void act('decline', () => declineRace(room.id))} />
         ) : (
           <>
-            <Button label={room.stake ? `Accept for ${inStake(room, room.stake)}` : 'Accept & join room'} variant="apex" size="lg" loading={busy === 'accept'} onPress={() => void act('accept', async () => {
+            <Button label={room.stake ? `Accept for ${inStake(room, room.stake)}` : 'Accept the challenge'} variant="apex" size="lg" fullWidth loading={busy === 'accept'} onPress={() => { battleSound('ready'); void act('accept', async () => {
               const next = await acceptRace(room.id);
               void announceRace('race-accepted', room.id, room.challenger.uid);
               return next;
-            })} />
-            <Button label="Decline" onDark variant="ghost" loading={busy === 'decline'} onPress={() => void act('decline', () => declineRace(room.id))} />
+            }); }} />
+            <Button label="Decline" onDark variant="ghost" fullWidth loading={busy === 'decline'} onPress={() => void act('decline', () => declineRace(room.id))} />
           </>
         )}
+      </>
+    )}>
+      <Banner over={`${iAmChallenger ? 'Challenge sent' : 'You have been challenged'}${mode === 'duel' ? '' : ` · ${modeName(mode)}`}`} title={room.course.name} />
+      <Versus room={room} uid={uid} status={mode === 'duel' ? undefined : 'accepted'} />
+      <MatchChips room={room} />
+      <Stakes room={room} uid={uid} />
+      <View style={styles.wait}>
+        <Text style={styles.lead}>{lead}</Text>
+        <View style={styles.fuse}><View style={[styles.fuseLeft, { width: `${share * 100}%` }]} /></View>
+        <Text style={styles.muted} accessibilityLiveRegion="polite">{left > 0 ? `Expires in ${clock(left)}` : 'Expiring…'}</Text>
       </View>
-    </Arena>
+      <RulesList room={room} />
+    </BattleStage>
   );
 }
 
-function Lobby({ room, uid, busy, error, act, styles }: Shared) {
+function Lobby({ room, uid, busy, error, act }: Shared) {
   useTicker(true, 1000);
   const iAmReady = room.ready?.[uid] === true;
   const waiting = raceView(room, uid).people.filter((person) => !room.ready?.[person.uid]);
   const mode = raceMode(room);
+  // A gong for each player who is set.
+  const set = room.players.filter((player) => room.ready?.[player]).length;
+  const heard = useRef(set);
+  useEffect(() => {
+    if (set > heard.current) battleSound('ready');
+    heard.current = set;
+  }, [set]);
   return (
-    <Arena>
-      <Text style={styles.kicker}>{mode === 'duel' ? 'BATTLE ROOM' : modeName(mode).toUpperCase()} · {room.course.name.toUpperCase()}</Text>
-      <Versus room={room} uid={uid} styles={styles} status="ready" />
-      <Stakes room={room} uid={uid} styles={styles} />
-      <Text style={styles.lead}>{iAmReady ? `Waiting for ${list(waiting)} to press Ready.` : 'Press Ready when you are set. You start together.'}</Text>
-      <RulesList room={room} styles={styles} />
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-      <View style={styles.actions}>
-        {!iAmReady ? <Button label="I'm ready" variant="apex" size="lg" trailing="⚔" loading={busy === 'ready'} onPress={() => void act('ready', () => readyRace(room.id))} /> : null}
-        <Button label="Leave room" onDark variant="ghost" loading={busy === 'leave'} onPress={() => void act('leave', async () => {
+    <BattleStage footer={(
+      <>
+        {error ? <Text style={styles.error}>{error}</Text> : null}
+        {!iAmReady ? <Button label="I'm ready" variant="apex" size="lg" fullWidth trailing="⚔" loading={busy === 'ready'} onPress={() => void act('ready', () => readyRace(room.id))} /> : null}
+        <Button label="Leave room" onDark variant="ghost" fullWidth loading={busy === 'leave'} onPress={() => void act('leave', async () => {
           await leaveRace(room.id);
           router.replace('/social');
         })} />
-      </View>
-    </Arena>
+      </>
+    )}>
+      <Banner over={mode === 'duel' ? 'Battle room' : modeName(mode)} title={room.course.name} />
+      <Versus room={room} uid={uid} status="ready" />
+      <MatchChips room={room} />
+      <Stakes room={room} uid={uid} />
+      <View style={styles.wait}><Text style={styles.lead}>{iAmReady ? `Waiting for ${list(waiting)} to press Ready.` : 'Press Ready when you are set. You start together.'}</Text></View>
+      <RulesList room={room} />
+    </BattleStage>
   );
 }
 
@@ -348,50 +363,32 @@ function Live(props: Shared) {
     };
   }, [room.id]));
 
+  // The countdown ends with a gong; joining late does not.
+  const counted = useRef(before);
+  useEffect(() => {
+    if (before) counted.current = true;
+    else if (counted.current) { counted.current = false; battleSound('go'); }
+  }, [before]);
+
   if (before) {
     const left = room.startAt - serverNow();
     return (
-      <Arena intensity="high">
-        <Countdown count={Math.min(3, Math.max(1, Math.ceil(left / 1000)))} total={3} />
-      </Arena>
+      <BattleStage>
+        <ArenaCount count={Math.min(3, Math.max(1, Math.ceil(left / 1000)))} onCount={() => battleSound('tick')} />
+        <Text style={styles.lead}>Answer fast. Answers lock instantly.</Text>
+      </BattleStage>
     );
   }
   if (room.sudden) return <Sudden key={room.sudden.round} {...props} />;
   if (room.raise?.status === 'waiting' && room.raise.to === uid) return <Raised {...props} />;
-  if (finished) return <Waiting room={props.room} uid={props.uid} styles={props.styles} />;
+  if (finished) return <Waiting room={props.room} uid={props.uid} />;
   return <Play {...props} />;
 }
 
 const teamName = (team: RaceTeam) => (team.mine ? (team.players.length > 1 ? 'Your team' : 'You') : team.players.length > 1 ? 'Their team' : at(team.players[0].name));
 
-function RaceBar({ room, uid, styles }: Pick<Shared, 'room' | 'uid' | 'styles'>) {
-  const colors = useTheme();
-  const { teams } = raceView(room, uid);
-  const row = (person: RacePlayer, side: RaceSide, mineRow: boolean, score: number) => {
-    const label = person.uid === uid ? 'You' : at(person.name);
-    return (
-      <View key={person.uid} style={styles.raceRow}>
-        <Text style={styles.raceName} numberOfLines={1}>{label}{flame(room.form?.[person.uid]?.streak)}</Text>
-        <ProgressBar value={side.pos / room.count} height={10} color={mineRow ? colors.apexGlow : colors.apexMuted} style={styles.raceTrack} label={`${label}: ${side.pos} of ${room.count}`} />
-        <Text style={styles.raceScore}>{score} XP</Text>
-        <Text style={styles.raceCount}>{side.finishedAt ? (side.left ? 'left' : 'done') : `${side.pos}/${room.count}`}</Text>
-      </View>
-    );
-  };
-  return (
-    <View style={styles.raceBar} accessibilityLiveRegion="polite">
-      {teams.map((team) => (
-        <View key={team.id} style={styles.raceTeam}>
-          {team.players.length > 1 ? <Text style={[styles.raceTeamScore, team.mine && styles.goldText]}>{teamName(team)} · {team.score} XP</Text> : null}
-          {team.players.map((person) => row(person, room.sides[person.uid], team.mine, room.sides[person.uid].score))}
-        </View>
-      ))}
-    </View>
-  );
-}
-
 /** Level on XP: one extra question at a time, the first right answer wins. */
-function Sudden({ room, uid, apply, styles }: Shared) {
+function Sudden({ room, uid, apply }: Shared) {
   useTicker(true, 100);
   const sudden = room.sudden!;
   const { mates } = raceView(room, uid);
@@ -404,6 +401,7 @@ function Sudden({ room, uid, apply, styles }: Shared) {
   const mine = picked ?? sudden.picks[uid]?.pick ?? null;
   const last = sudden.past.at(-1);
   const facing = raceView(room, uid).people.filter((person) => person.uid !== uid && sudden.players.includes(person.uid));
+  useEffect(() => { battleSound('sudden'); }, []);
 
   async function pick(choice: number) {
     if (mine !== null || !playing || before) return;
@@ -412,7 +410,8 @@ function Sudden({ room, uid, apply, styles }: Shared) {
     try {
       const { room: next, result } = await answerSudden(room.id, sudden.round, choice);
       setReply(result);
-      (result.right ? correctFeedback : wrongFeedback)();
+      answerBuzz(result.right);
+      battleSound(result.right ? 'combo5' : 'wrong');
       setTimeout(() => apply(next), FEEDBACK_MS);
     } catch (failure) {
       setPicked(null);
@@ -422,69 +421,60 @@ function Sudden({ room, uid, apply, styles }: Shared) {
 
   if (before) {
     return (
-      <Arena intensity="high">
-        <Text style={styles.kicker}>{sudden.round ? 'NOBODY GOT IT' : 'LEVEL ON XP'}</Text>
-        <Text style={[styles.big, styles.goldText]}>Sudden death</Text>
+      <BattleStage heat={2}>
+        <Text style={styles.kicker}>{sudden.round ? 'Nobody got it' : 'Level on XP'}</Text>
+        <View {...arena('slam')}><ArenaText size={48} color="#FF7A4D" glow>SUDDEN DEATH</ArenaText></View>
         {last ? <Text style={styles.muted}>The answer was: {last.question.options[last.answer]}</Text> : null}
         <Text style={styles.lead}>{playing ? 'One question. First right answer wins.' : `${list(facing)} play one more question. First right answer wins.`}</Text>
-        <Countdown count={Math.min(3, Math.max(1, Math.ceil((sudden.startAt - now) / 1000)))} total={3} />
-      </Arena>
+        <ArenaCount count={Math.min(3, Math.max(1, Math.ceil((sudden.startAt - now) / 1000)))} onCount={() => battleSound('tick')} />
+      </BattleStage>
     );
   }
   const seconds = Math.max(0, Math.ceil((sudden.endsAt - now) / 1000));
   const wrong = reply ? !reply.right : sudden.picks[uid]?.right === false;
   return (
-    <Arena intensity="low">
-      <Text style={styles.kicker}>SUDDEN DEATH · {seconds}s</Text>
-      <View style={styles.questionCard}>
+    <BattleStage mood="focus" heat={2} center={false}>
+      <View style={styles.suddenHead}>
+        <ArenaText size={26} color="#FF7A4D" glow>SUDDEN DEATH</ArenaText>
+        <ArenaText size={44} color={seconds <= 5 ? '#FF7A73' : GOLD} label={`${seconds} seconds left`}>{seconds}</ArenaText>
+      </View>
+      <View {...webData({ arena: 'question' })} style={styles.questionCard}>
         <Text style={styles.prompt}>{sudden.question.prompt}</Text>
-        <View style={styles.options}>
-          {sudden.question.options.map((option, i) => (
-            <Interactive
-              key={i}
-              onPress={() => void pick(i)}
-              disabled={mine !== null || !playing}
-              dimDisabled={false}
-              accessibilityLabel={`${LETTERS[i]}: ${option}`}
-              style={[styles.option, mine === i ? (reply?.right ? styles.optionRight : wrong ? styles.optionWrong : styles.optionChosen) : mine !== null ? styles.optionDim : null]}
-            >
-              <View style={styles.letter}><Text style={styles.letterText}>{LETTERS[i]}</Text></View>
-              <Text style={styles.optionText}>{option}</Text>
-            </Interactive>
-          ))}
-        </View>
+        <Answers name={`sudden${sudden.round}`} options={sudden.question.options} disabled={mine !== null || !playing} onPick={(i) => void pick(i)} tone={(i) => (mine === i ? (reply?.right ? 'right' : wrong ? 'wrong' : 'chosen') : mine !== null ? 'dim' : null)} />
       </View>
       {problem ? <Text style={styles.error}>{problem}</Text> : null}
       <Text style={styles.lead}>
         {!playing ? `${list(facing)} are playing for the win.` : reply?.right ? 'Right!' : wrong ? (mates.some((mate) => sudden.players.includes(mate.uid) && !sudden.picks[mate.uid]) ? 'Wrong. It is up to your teammate now.' : 'Wrong. If nobody gets it, there is another question.') : 'You get one answer.'}
       </Text>
-    </Arena>
+    </BattleStage>
   );
 }
 
 /** The other player doubled the stake: match it or fold. */
-function Raised({ room, uid, busy, error, act, styles }: Shared) {
+function Raised({ room, uid, busy, error, act }: Shared) {
   useTicker(true, 250);
   const { rivals, teams } = raceView(room, uid);
   const left = Math.max(0, Math.ceil((room.raise!.answerBy - serverNow()) / 1000));
+  useEffect(() => { battleSound('combo3'); }, []);
   return (
-    <Arena intensity="high">
-      <Text style={styles.kicker}>{at(rivals[0].name).toUpperCase()} RAISED · {left}s</Text>
-      <Text style={[styles.big, styles.goldText]}>{inStake(room, room.stake! * 2)}</Text>
+    <BattleStage heat={1} footer={(
+      <>
+        {error ? <Text style={styles.error}>{error}</Text> : null}
+        <Button label={`Match ${room.stake! * 2}`} variant="apex" size="lg" fullWidth loading={busy === 'match'} onPress={() => void act('match', () => answerRaise(room.id, true))} />
+        <Button label="Fold" onDark variant="ghost" fullWidth loading={busy === 'fold'} onPress={() => void act('fold', () => answerRaise(room.id, false))} />
+      </>
+    )}>
+      <Text style={styles.kicker}>{at(rivals[0].name)} raised · {left}s</Text>
+      <View {...arena('slam')}><ArenaText size={52} color={GOLD} glow>{inStake(room, room.stake! * 2).toUpperCase()}</ArenaText></View>
       <Text style={styles.lead}>{teams.map((team) => `${teamName(team)} ${team.score} XP`).join(', ')}. Match it and the winner takes {inStake(room, room.stake! * 4)}. Fold and you lose {room.stake}.</Text>
       <Text style={styles.muted}>No answer is a fold.</Text>
-      {error ? <Text style={styles.error}>{error}</Text> : null}
-      <View style={styles.actions}>
-        <Button label={`Match ${room.stake! * 2}`} variant="apex" size="lg" loading={busy === 'match'} onPress={() => void act('match', () => answerRaise(room.id, true))} />
-        <Button label="Fold" onDark variant="ghost" loading={busy === 'fold'} onPress={() => void act('fold', () => answerRaise(room.id, false))} />
-      </View>
-    </Arena>
+    </BattleStage>
   );
 }
 
 type Feedback = { index: number; pick: number | 'skip'; result: AnswerResult | null };
 
-function StakeLine({ room, styles }: Pick<Shared, 'room' | 'styles'>) {
+function StakeLine({ room }: Pick<Shared, 'room'>) {
   return room.stake ? <Text style={styles.muted}>{inStake(room, raceStake(room))} each{room.raise?.status === 'waiting' ? ` · waiting for them to match your raise` : room.raise?.status === 'matched' ? ' · raise matched' : ''}</Text> : null;
 }
 
@@ -507,13 +497,19 @@ function ExtraPlays({ room, uid, busy, act, index, locked }: Pick<Shared, 'room'
   );
 }
 
-function Play({ room, uid, busy, error, act, apply, styles }: Shared) {
+function Play({ room, uid, busy, error, act, apply }: Shared) {
   const { mine } = raceView(room, uid);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [leaving, setLeaving] = useState(false);
+  const [call, setCall] = useState<{ key: string; text: string; run: number } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+  useEffect(() => {
+    if (!call) return;
+    const done = setTimeout(() => setCall(null), CALL_MS);
+    return () => clearTimeout(done);
+  }, [call]);
   const index = feedback?.index ?? mine.pos;
   const question = room.questions[index];
 
@@ -523,7 +519,17 @@ function Play({ room, uid, busy, error, act, apply, styles }: Shared) {
     setFeedback({ index, pick: choice, result: null });
     try {
       const { result, room: marked } = await answerRace(room.id, index, choice);
-      if (choice !== 'skip') (result.right ? correctFeedback : wrongFeedback)();
+      if (choice === 'skip') battleSound('skip');
+      else {
+        answerBuzz(result.right);
+        battleSound(result.right ? 'right' : 'wrong', { combo: result.streak });
+        const big = result.right ? comboSound(result.streak) : null;
+        const words = big && comboCall(result.streak);
+        if (big && words) {
+          battleSound(big);
+          setCall({ key: `${index}`, text: words, run: result.streak });
+        }
+      }
       setFeedback({ index, pick: choice, result });
       timer.current = setTimeout(() => {
         apply(marked);
@@ -552,42 +558,48 @@ function Play({ room, uid, busy, error, act, apply, styles }: Shared) {
     return () => window.removeEventListener('keydown', onKey);
   }, [pick, question, mine.allIn, index]);
 
-  if (!question) return <Waiting room={room} uid={uid} styles={styles} />;
+  if (!question) return <Waiting room={room} uid={uid} />;
   const allIn = mine.allIn === index;
   const run = feedback?.result?.streak ?? mine.streak;
   const streak = index + 1 < room.count || run >= 5 ? streakLine(run) : null;
 
+  const answered = feedback?.result && feedback.pick !== 'skip' ? feedback.result : null;
+
   return (
-    <Arena intensity="low">
-      <RaceBar room={room} uid={uid} styles={styles} />
-      <View style={styles.questionHead}>
-        <Text style={styles.kicker}>QUESTION {index + 1} OF {room.count}{question.level ? ` · ${difficultyName(question.level).toUpperCase()}` : ''}</Text>
-        {allIn ? <Text style={styles.streak}>ALL IN: right +{BATTLE_RULES.allInRight}, wrong −{-BATTLE_RULES.allInWrong}</Text> : streak ? <Text style={styles.streak}>{streak}</Text> : null}
-        <StakeLine room={room} styles={styles} />
-      </View>
-      <View style={styles.questionCard}>
-        <Text style={styles.prompt}>{question.prompt}</Text>
-        <View style={styles.options}>
-          {question.options.map((option, i) => {
-            const chosen = feedback?.pick === i;
-            const result = feedback?.result;
-            const isCorrect = result && result.correct === i;
-            const tone = result ? (isCorrect ? styles.optionRight : chosen ? styles.optionWrong : styles.optionDim) : chosen ? styles.optionChosen : null;
-            return (
-              <Interactive
-                key={`${index}:${i}`}
-                onPress={() => void pick(i)}
-                disabled={Boolean(feedback)}
-                dimDisabled={false}
-                accessibilityLabel={`${LETTERS[i]}: ${option}`}
-                style={[styles.option, tone]}
-              >
-                <View style={styles.letter}><Text style={styles.letterText}>{LETTERS[i]}</Text></View>
-                <Text style={styles.optionText}>{option}</Text>
-                {result && isCorrect ? <Text style={styles.mark}>{chosen ? `+${result.gained ?? BATTLE_RULES.right}` : '✓'}</Text> : result && chosen && !result.right ? <Text style={styles.markWrong}>−{-(result.gained ?? BATTLE_RULES.wrong)}</Text> : null}
-              </Interactive>
-            );
-          })}
+    <BattleStage mood="focus" heat={heat(run)} center={false} overlay={(
+      <>
+        {answered ? <View key={`flash${index}`} {...webData({ arena: 'flash' })} style={[StyleSheet.absoluteFill, answered.right ? styles.flashRight : styles.flashWrong]} /> : null}
+        {call ? (
+          <View style={styles.call}>
+            <View key={call.key} {...webData({ arena: 'call' })}>
+              <ArenaText size={call.text.length > 8 ? 42 : 56} color={GOLD} glow>{call.text}</ArenaText>
+              <ArenaText size={34} glow>×{call.run}</ArenaText>
+            </View>
+          </View>
+        ) : null}
+      </>
+    )}>
+      <RaceBar room={room} uid={uid} middle={<><ArenaText size={20} label={`Question ${index + 1} of ${room.count}`}>{index + 1}<ArenaText size={13} color="#B4C4F4">/{room.count}</ArenaText></ArenaText>{question.level ? <Text style={styles.level}>{difficultyName(question.level)}</Text> : null}</>} />
+      {allIn || streak || room.stake ? (
+        <View style={styles.questionHead}>
+          {allIn ? <Text style={styles.streak}>All in: right +{BATTLE_RULES.allInRight}, wrong −{-BATTLE_RULES.allInWrong}</Text> : streak ? <Text key={run} {...webData({ arena: 'up' })} style={styles.streak}>{streak}</Text> : null}
+          <StakeLine room={room} />
+        </View>
+      ) : null}
+      <View key={index} {...webData({ arena: 'question' })}>
+        <View {...webData(answered && !answered.right ? { arena: 'shake' } : {})} style={styles.questionCard}>
+          <Text style={styles.prompt}>{question.prompt}</Text>
+          <Answers
+            name={`${index}`}
+            options={question.options}
+            disabled={Boolean(feedback)}
+            onPick={(i) => void pick(i)}
+            tone={(i) => {
+              const chosen = feedback?.pick === i;
+              return feedback?.result ? (feedback.result.correct === i ? 'right' : chosen ? 'wrong' : 'dim') : chosen ? 'chosen' : null;
+            }}
+            note={(i) => (!answered || feedback?.pick !== i ? null : answered.right ? `+${answered.gained ?? BATTLE_RULES.right}` : `−${-(answered.gained ?? BATTLE_RULES.wrong)}`)}
+          />
         </View>
       </View>
       {problem ?? error ? <Text style={styles.error}>{problem ?? error}</Text> : null}
@@ -605,24 +617,24 @@ function Play({ room, uid, busy, error, act, apply, styles }: Shared) {
           </>
         ) : <Button label="Leave" onDark variant="ghost" size="sm" onPress={() => setLeaving(true)} />}
       </View>
-      {Platform.OS === 'web' ? <Text style={styles.hint}>Keys: 1–{question.options.length} or A–{LETTERS[question.options.length - 1]} to answer · S to skip</Text> : null}
-    </Arena>
+      {canHover() ? <Text style={styles.hint}>Keys: 1–{question.options.length} or A–{LETTERS[question.options.length - 1]} to answer · S to skip</Text> : null}
+    </BattleStage>
   );
 }
 
-function Waiting({ room, uid, styles }: Pick<Shared, 'room' | 'uid' | 'styles'>) {
+function Waiting({ room, uid }: Pick<Shared, 'room' | 'uid'>) {
   useTicker(true, 1000);
   const { people, mine } = raceView(room, uid);
   const still = people.filter((person) => !room.sides[person.uid].finishedAt);
   const quiet = still.map((person) => ({ person, seconds: Math.round((serverNow() - Math.max(room.sides[person.uid].lastAt, room.startAt)) / 1000) })).filter((item) => item.seconds > 30);
   return (
-    <Arena intensity="low">
-      <Text style={styles.kicker}>{mine.left ? 'YOU LEFT THE BATTLE' : 'YOU FINISHED'}</Text>
-      <Text style={styles.big}>{mine.score} XP</Text>
+    <BattleStage mood="calm">
+      <Text style={styles.kicker}>{mine.left ? 'You left the battle' : 'You finished'}</Text>
+      <View {...arena('slam')}><ArenaText size={64} color={GOLD} glow>{mine.score} XP</ArenaText></View>
+      <RaceBar room={room} uid={uid} />
       <Text style={styles.lead}>{still.length ? `Waiting for ${list(still)} to finish. Stay here: if you are level, sudden death decides it.` : 'Working out the result…'}</Text>
-      <RaceBar room={room} uid={uid} styles={styles} />
       {quiet.map(({ person, seconds }) => <Text key={person.uid} style={styles.muted}>{at(person.name)} has not answered for {seconds} seconds. After {BATTLE_RULES.idleSeconds} they finish where they are.</Text>)}
-    </Arena>
+    </BattleStage>
   );
 }
 
@@ -651,7 +663,7 @@ function coinLines(room: RaceRoom, uid: string, nameOf: (uid: string | undefined
 }
 
 /** Someone on a run just beat you: put coins on them for whoever beats them next. */
-function BountyOffer({ rival, styles }: { rival: RacePlayer } & Pick<Shared, 'styles'>) {
+function BountyOffer({ rival }: { rival: RacePlayer }) {
   const [state, setState] = useState<{ busy?: boolean; note?: string; done?: boolean }>({});
   const place = async (amount: number) => {
     setState({ busy: true });
@@ -671,12 +683,15 @@ function BountyOffer({ rival, styles }: { rival: RacePlayer } & Pick<Shared, 'st
   );
 }
 
-function Results({ room, uid, busy, error, act, apply, styles }: Shared) {
+function Results({ room, uid, busy, error, act, apply }: Shared) {
   const { me, rivals, people, teams, mine, result } = raceView(room, uid);
   const mode = raceMode(room);
   const [reward, setReward] = useState(0);
   const earned = room.xp?.[uid] ?? 0;
   const [review, setReview] = useState(false);
+  // An old result opened from the list stays calm.
+  const [fresh] = useState(() => serverNow() - room.endedAt < 60_000);
+  useEffect(() => { if (fresh && result !== 'draw') battleSound(result === 'win' ? 'win' : 'lose'); }, [fresh, result]);
   const leavers = others(room, uid).filter((player) => room.sides[player].left).join(',');
 
   // The XP the server worked out, added to my progress once (the same battle never pays twice).
@@ -756,26 +771,37 @@ function Results({ room, uid, busy, error, act, apply, styles }: Shared) {
     </View>
   );
 
+  const won = result === 'win';
   return (
-    <Arena intensity={result === 'win' ? 'high' : 'low'}>
-      <Text style={styles.kicker}>BATTLE OVER · {room.course.name.toUpperCase()} · {room.count} · {difficultyName(room.difficulty).toUpperCase()}</Text>
-      <Text style={[styles.big, result === 'win' ? styles.goldText : null]}>{headline}</Text>
-      <Text style={styles.lead}>{why}</Text>
+    <BattleStage mood={won ? 'grand' : 'calm'} overlay={won && fresh ? <Confetti count={90} /> : null}>
+      <View style={styles.crown}>
+        {won ? <VictoryRays size={520} /> : null}
+        {won ? <View {...arena('slam')}><BattlePicture name="cup" width={176} /></View> : null}
+        <Text style={styles.kicker}>{room.course.name} · {room.count} questions · {difficultyName(room.difficulty)}</Text>
+        <View {...arena('slam')}><ArenaText size={headline.length > 12 ? 32 : 50} color={won ? GOLD : '#FFFFFF'} glow={won}>{headline.startsWith('@') ? headline : headline.toUpperCase()}</ArenaText></View>
+        <Text style={styles.lead}>{why}</Text>
+      </View>
       <View style={styles.scoreLine}>
         {teams.map((team, i) => (
-          <View key={team.id} style={styles.versusTeam}>
-            {i > 0 ? <Text style={styles.vsSmall}>–</Text> : null}
+          <View key={team.id} style={styles.scoreTeam}>
+            {i > 0 ? <ArenaText size={24} color="#B4C4F4">–</ArenaText> : null}
             <View style={[styles.scoreSide, teams.length > 2 && styles.scoreSideSmall]}>
               <View style={styles.scoreFaces}>
-                {team.players.map((person) => <PersonAvatar key={person.uid} uid={person.uid} name={person.name ?? 'You'} size={team.players.length > 1 || teams.length > 2 ? 46 : 56} ring={team.result === 'win' ? 'gold' : undefined} />)}
+                {team.players.map((person) => <Portrait key={person.uid} uid={person.uid} name={person.name} corner={CORNERS[i]} size={team.players.length > 1 || teams.length > 2 ? 50 : 66} dim={!won && team.mine && room.winner !== 'draw'} />)}
               </View>
-              <Text style={styles.scoreBig}>{team.score}</Text>
+              <ArenaText size={46} color={CORNERS[i]} glow={team.result === 'win'}>{team.score}</ArenaText>
               <Text style={styles.muted}>{team.players.map((person) => `${person.uid === uid ? 'You' : at(person.name)}${room.sides[person.uid].left ? ' (left)' : ''}`).join(' and ')}</Text>
             </View>
           </View>
         ))}
       </View>
       {week ? <Text style={styles.stake}>This week: You {week[0]}, {at(rivals[0].name)} {week[1]}</Text> : null}
+      <View style={styles.reward}>
+        <Text style={styles.rewardText}>{reward > 0 ? `+${reward} XP added to your progress` : earned > 0 ? `+${earned} XP` : 'No XP this time: wrong answers cancelled out the right ones.'}{won && !bonuses.length ? ` (includes the +${BATTLE_RULES.winBonus} win bonus)` : ''}</Text>
+        {bonuses.length && mine.score > 0 ? <Text style={styles.stake}>+{mine.score} XP from your answers</Text> : null}
+        {bonuses.map((bonus) => <Text key={bonus.kind} style={styles.stake}>{bonusLine(bonus, nameOf)}</Text>)}
+        {coins.map((line) => <Text key={line} style={styles.stake}>{line}</Text>)}
+      </View>
       <View style={styles.stats}>
         <View style={styles.statRow}>
           <Text style={styles.statLabel} />
@@ -790,15 +816,7 @@ function Results({ room, uid, busy, error, act, apply, styles }: Shared) {
         {stat('Time', (side) => `${battleSummary(side, room.startAt).seconds}s`)}
         {stat('Per question', (side) => `${battleSummary(side, room.startAt).perQuestion}s`)}
       </View>
-      <Text style={styles.reward}>{reward > 0 ? `+${reward} XP added to your progress` : earned > 0 ? `+${earned} XP` : 'No XP this time: wrong answers cancelled out the right ones.'}{result === 'win' && !bonuses.length ? ` (includes the +${BATTLE_RULES.winBonus} win bonus)` : ''}</Text>
-      {bonuses.length ? (
-        <View style={styles.stakes}>
-          {mine.score > 0 ? <Text style={styles.stake}>+{mine.score} XP from your answers</Text> : null}
-          {bonuses.map((bonus) => <Text key={bonus.kind} style={styles.stake}>{bonusLine(bonus, nameOf)}</Text>)}
-        </View>
-      ) : null}
-      {coins.length ? <View style={styles.stakes}>{coins.map((line) => <Text key={line} style={styles.stake}>{line}</Text>)}</View> : null}
-      {result === 'loss' && mode === 'duel' && (room.form?.[rivals[0].uid]?.streak ?? 0) + 1 >= BATTLE_RULES.flameFrom ? <BountyOffer rival={rivals[0]} styles={styles} /> : null}
+      {result === 'loss' && mode === 'duel' && (room.form?.[rivals[0].uid]?.streak ?? 0) + 1 >= BATTLE_RULES.flameFrom ? <BountyOffer rival={rivals[0]} /> : null}
       {result === 'loss' && mode === 'duel' && room.v === 2 && !room.revenge?.includes(rivals[0].uid) ? <Text style={styles.muted}>Beat {at(rivals[0].name)} within {BATTLE_RULES.revengeHours} hours and your revenge pays +{BATTLE_RULES.revenge} XP more.</Text> : null}
       {error ? <Text style={styles.error}>{error}</Text> : null}
       <View style={styles.actions}>
@@ -840,11 +858,11 @@ function Results({ room, uid, busy, error, act, apply, styles }: Shared) {
           ))}
         </View>
       ) : null}
-    </Arena>
+    </BattleStage>
   );
 }
 
-function Closed({ room, uid, busy, error, act, styles }: Shared) {
+function Closed({ room, uid, busy, error, act }: Shared) {
   const { people, rivals } = raceView(room, uid);
   const decliner = room.declinedBy ?? room.opponent.uid;
   const short = room.closedFor;
@@ -857,9 +875,9 @@ function Closed({ room, uid, busy, error, act, styles }: Shared) {
       ? (decliner === uid ? 'You declined this battle.' : `${at((people.find((person) => person.uid === decliner) ?? rivals[0]).name)} declined this battle.`)
       : 'This battle was cancelled.';
   return (
-    <Arena intensity="low">
+    <BattleStage mood="calm">
       <View style={styles.center}>
-        <Text style={styles.title}>{room.status === 'expired' ? 'Challenge expired' : room.status === 'declined' ? 'Declined' : 'Cancelled'}</Text>
+        <ArenaText size={34}>{room.status === 'expired' ? 'Challenge expired' : room.status === 'declined' ? 'Declined' : 'Cancelled'}</ArenaText>
         <Text style={styles.muted}>{message}</Text>
         {error ? <Text style={styles.error}>{error}</Text> : null}
         <View style={styles.actions}>
@@ -871,83 +889,60 @@ function Closed({ room, uid, busy, error, act, styles }: Shared) {
           <Button label="Back to Connect" onDark variant="ghost" onPress={() => router.replace('/social')} />
         </View>
       </View>
-    </Arena>
+    </BattleStage>
   );
 }
 
-function createStyles(colors: ThemeColors) {
-  return StyleSheet.create({
-    flex: { flex: 1, minWidth: 0 },
-    center: { alignItems: 'center', gap: 14 },
-    kicker: { ...Type.overline, letterSpacing: 1.4, color: colors.apexGlow, textAlign: 'center' },
-    title: { ...Type.title2, color: colors.apexText, textAlign: 'center' },
-    lead: { fontSize: 17, fontWeight: '700', textAlign: 'center', lineHeight: 25, color: colors.apexText },
-    muted: { fontSize: 13.5, color: colors.apexMuted, textAlign: 'center', lineHeight: 20 },
-    hint: { fontSize: 12, color: colors.apexMuted, textAlign: 'center', opacity: 0.8 },
-    error: { fontSize: 14, color: colors.error, textAlign: 'center', fontWeight: '700' },
-    timer: { ...Type.title3, color: colors.apexGlow, textAlign: 'center' },
-    versus: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 22, marginVertical: 8 },
-    side: { alignItems: 'center', gap: 8, width: 130 },
-    name: { fontSize: 15, fontWeight: '800', textAlign: 'center', color: colors.apexText },
-    sideSmall: { width: 90, gap: 6 },
-    nameSmall: { fontSize: 13.5 },
-    statusPill: { alignItems: 'center' },
-    versusSmall: { gap: 3 },
-    versusTeam: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3 },
-    teamColumn: { alignItems: 'center', gap: 16 },
-    teamLabel: { ...Type.overline, letterSpacing: 1.2, color: colors.apexMuted },
-    stakes: { gap: 6, alignItems: 'center' },
-    stake: { fontSize: 14.5, fontWeight: '800', color: colors.apexGlow, textAlign: 'center', lineHeight: 21 },
-    tier: { fontSize: 12, fontWeight: '700', color: colors.apexGlow },
-    vs: { ...Type.numeral, fontSize: 48, lineHeight: 56, color: colors.apexGlow },
-    vsMini: { fontSize: 20, lineHeight: 26 },
-    vsSmall: { ...Type.numeral, fontSize: 36, color: colors.apexMuted },
-    rules: { gap: 10, padding: 16, borderRadius: 18, backgroundColor: colors.apexSurface, borderWidth: 1, borderColor: colors.apexGlow + '33' },
-    actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 10, marginTop: 6 },
-    raceBar: { gap: 8, padding: 12, borderRadius: 16, backgroundColor: colors.apexSurface },
-    raceTeam: { gap: 6 },
-    raceTeamScore: { fontSize: 13.5, fontWeight: '900', color: colors.apexText },
-    raceRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-    raceName: { width: 92, fontSize: 13, fontWeight: '800', color: colors.apexText },
-    raceTrack: { flex: 1, backgroundColor: colors.apexBackground },
-    raceScore: { width: 58, textAlign: 'right', fontSize: 14, fontWeight: '800', color: colors.apexText },
-    raceCount: { width: 44, textAlign: 'right', fontSize: 12, color: colors.apexMuted },
-    goldText: { color: colors.apexGlow },
-    questionHead: { alignItems: 'center', gap: 4 },
-    streak: { fontSize: 14, fontWeight: '800', color: colors.apexGlow },
-    questionCard: { gap: 14, padding: 18, borderRadius: 20, backgroundColor: colors.apexSurface, borderWidth: 1, borderColor: colors.apexGlow + '22' },
-    prompt: { fontSize: 18, fontWeight: '700', lineHeight: 26, color: colors.apexText },
-    options: { gap: 10 },
-    option: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 10, paddingHorizontal: 12, borderRadius: 14, borderWidth: 1.5, borderColor: colors.apexMuted + '44', backgroundColor: colors.apexBackground },
-    optionChosen: { borderColor: colors.apexGlow },
-    optionRight: { borderColor: colors.success, backgroundColor: colors.success + '33' },
-    optionWrong: { borderColor: colors.error, backgroundColor: colors.error + '33' },
-    optionDim: { opacity: 0.55 },
-    letter: { width: 30, height: 30, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.apexSurface },
-    letterText: { fontSize: 13, fontWeight: '800', color: colors.apexGlow },
-    optionText: { flex: 1, fontSize: 15.5, lineHeight: 22, fontWeight: '600', color: colors.apexText },
-    mark: { fontSize: 14, fontWeight: '800', color: colors.success },
-    markWrong: { fontSize: 14, fontWeight: '800', color: colors.error },
-    playActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 10 },
-    big: { ...Type.numeral, fontSize: 52, lineHeight: 60, color: colors.apexText, textAlign: 'center' },
-    scoreLine: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 14 },
-    scoreFaces: { flexDirection: 'row', gap: 6 },
-    scoreSide: { alignItems: 'center', gap: 6, minWidth: 110 },
-    scoreSideSmall: { minWidth: 84, maxWidth: 104 },
-    scoreBig: { ...Type.numeral, fontSize: 40, lineHeight: 48, color: colors.apexText },
-    stats: { padding: 14, borderRadius: 16, backgroundColor: colors.apexSurface, gap: 8 },
-    statRow: { flexDirection: 'row', alignItems: 'center' },
-    statLabel: { flex: 1.3, fontSize: 12.5, color: colors.apexMuted },
-    statHead: { flex: 1, fontSize: 12.5, fontWeight: '800', color: colors.apexGlow, textAlign: 'center' },
-    statValue: { flex: 1, fontSize: 15, fontWeight: '800', color: colors.apexText, textAlign: 'center' },
-    reward: { fontSize: 15, fontWeight: '800', color: colors.apexGlow, textAlign: 'center' },
-    review: { gap: 10, padding: 14, borderRadius: 16, backgroundColor: colors.apexSurface },
-    reviewItem: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-    reviewMark: { width: 40, fontSize: 13, fontWeight: '800', color: colors.apexMuted },
-    rightText: { color: colors.success },
-    wrongText: { color: colors.error },
-    reviewPrompt: { fontSize: 14, lineHeight: 20, color: colors.apexText },
-    reviewAnswer: { fontSize: 13, color: colors.apexGlow, marginTop: 2 },
-  });
-}
-
+const colors = ARENA_COLORS;
+const styles = StyleSheet.create({
+  flex: { flex: 1, minWidth: 0 },
+  center: { alignItems: 'center', gap: 14 },
+  banner: { alignItems: 'center', gap: 4 },
+  kicker: { fontSize: 14, fontWeight: '700', color: GOLD, textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 8 },
+  lead: { fontSize: 16.5, fontWeight: '700', textAlign: 'center', lineHeight: 24, color: colors.text, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 8 },
+  muted: { fontSize: 13.5, color: colors.textSecondary, textAlign: 'center', lineHeight: 20, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 6 },
+  hint: { fontSize: 12.5, color: colors.textTertiary, textAlign: 'center' },
+  error: { fontSize: 14, color: colors.error, textAlign: 'center', fontWeight: '700' },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
+  chip: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, backgroundColor: panel.backgroundColor, borderWidth: 1, borderColor: panel.borderColor },
+  chipText: { fontSize: 13, fontWeight: '700', color: colors.text },
+  stakes: { gap: 6, alignItems: 'center', paddingVertical: 10, paddingHorizontal: 14, borderRadius: 16, borderWidth: 1, borderColor: 'rgba(255,198,61,0.45)', backgroundColor: 'rgba(40,29,6,0.86)' },
+  stake: { fontSize: 14.5, fontWeight: '800', color: '#FFD877', textAlign: 'center', lineHeight: 21 },
+  wait: { ...panel, gap: 8, alignItems: 'center' },
+  fuse: { alignSelf: 'stretch', height: 6, borderRadius: 6, backgroundColor: colors.track, overflow: 'hidden' },
+  fuseLeft: { height: 6, borderRadius: 6, backgroundColor: GOLD, ...webStyle({ boxShadow: '0 0 12px rgba(255,198,61,.9)' }) },
+  rules: { backgroundColor: panel.backgroundColor, borderWidth: 1, borderColor: panel.borderColor },
+  rulesInner: { gap: 10 },
+  actions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 10, marginTop: 6 },
+  questionHead: { alignItems: 'center', gap: 2 },
+  level: { fontSize: 11.5, fontWeight: '700', color: colors.textSecondary },
+  streak: { fontSize: 15, fontWeight: '800', color: GOLD, textAlign: 'center' },
+  questionCard: { ...panel, gap: 16, padding: 18 },
+  prompt: { fontSize: 19, fontWeight: '700', lineHeight: 27, color: colors.text },
+  playActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 10 },
+  flashRight: webStyle({ boxShadow: 'inset 0 0 120px rgba(61,220,132,.75)' }),
+  flashWrong: webStyle({ boxShadow: 'inset 0 0 130px rgba(255,70,60,.85)' }),
+  call: { position: 'absolute', left: 0, right: 0, top: 168, alignItems: 'center' },
+  suddenHead: { alignItems: 'center' },
+  crown: { alignItems: 'center', gap: 6 },
+  scoreLine: { ...panel, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
+  scoreTeam: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  scoreFaces: { flexDirection: 'row', gap: 6 },
+  scoreSide: { alignItems: 'center', gap: 6, minWidth: 116 },
+  scoreSideSmall: { minWidth: 82, maxWidth: 100 },
+  stats: { ...panel, gap: 8 },
+  statRow: { flexDirection: 'row', alignItems: 'center' },
+  statLabel: { flex: 1.3, fontSize: 13, color: colors.textSecondary },
+  statHead: { flex: 1, fontSize: 13, fontWeight: '800', color: GOLD, textAlign: 'center' },
+  statValue: { flex: 1, fontSize: 15, fontWeight: '800', color: colors.text, textAlign: 'center' },
+  reward: { gap: 6, alignItems: 'center', padding: 14, borderRadius: 18, borderWidth: 1.5, borderColor: GOLD, backgroundColor: 'rgba(40,29,6,0.88)' },
+  rewardText: { fontSize: 16, fontWeight: '800', color: colors.text, textAlign: 'center', lineHeight: 23 },
+  review: { ...panel, gap: 10 },
+  reviewItem: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
+  reviewMark: { width: 40, fontSize: 13, fontWeight: '800', color: colors.textSecondary },
+  rightText: { color: colors.success },
+  wrongText: { color: colors.error },
+  goldText: { color: GOLD },
+  reviewPrompt: { fontSize: 14, lineHeight: 20, color: colors.text },
+  reviewAnswer: { fontSize: 13, color: GOLD, marginTop: 2 },
+});

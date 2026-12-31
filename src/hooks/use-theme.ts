@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { createContext, useContext, useMemo } from 'react';
 
 import { ColorSchemeName, ThemeColors } from '@/constants/theme';
 import { useAppearancePreference, useLegacyThemePreference, useThemeFamilyPreference } from '@/data/settings';
@@ -33,13 +33,18 @@ export function useUsesLegacyTheme() {
   return useThemeFamily() === 'legacy';
 }
 
+const PaletteContext = createContext<ThemeColors | null>(null);
+/** One part of the app drawn in colours of its own whatever the learner's theme (the battle arena). */
+export const FixedPalette = PaletteContext.Provider;
+
 // The active GRATEAPEX color palette.
 export function useTheme(): ThemeColors {
+  const fixed = useContext(PaletteContext);
   const experience = useExperience();
   const scheme = useResolvedColorScheme();
   const legacyTheme = useLegacyThemePreference();
   const family = useThemeFamilyPreference();
-  return themeColorsFor(experience, scheme, legacyTheme, family);
+  return fixed ?? themeColorsFor(experience, scheme, legacyTheme, family);
 }
 
 // Builds a screen's styles from the active palette.

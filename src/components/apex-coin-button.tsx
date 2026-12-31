@@ -17,7 +17,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 const USES: { art: RewardArtName; title: string; text: string; href: string }[] = [
   { art: 'revive', title: 'Bring back a lost streak', text: `${RESTORE_COST} coins, within ${RESTORE_DAYS} days of losing it.`, href: '/progress' },
-  { art: 'coins', title: 'Play for a stake in a battle', text: 'Winner takes all, only if everyone agrees.', href: '/social?battle=new' },
+  { art: 'coins', title: 'Play for a stake in a battle', text: 'Winner takes all, only if everyone agrees.', href: '/social/new-battle' },
   { art: 'coin', title: 'Share them with a friend', text: 'Send coins from the You tab.', href: '/profile' },
 ];
 const EARN: [string, number][] = [

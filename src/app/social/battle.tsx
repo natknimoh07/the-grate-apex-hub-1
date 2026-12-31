@@ -3,9 +3,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { BackLink } from '@/components/learning/nav-bits';
-import { Arena, Countdown } from '@/components/learning/apex-arena';
 import { BattleIntro } from '@/components/social/battle-intro';
 import { BattleRoomScreen } from '@/components/social/battle-room';
+import { ArenaCount, BattleStage } from '@/components/social/battle-stage';
 import { QuestionSession, type SessionProgress, type SessionResult } from '@/components/learning/question-session';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/interactive';
@@ -257,9 +257,7 @@ function OlderBattleScreen() {
   }
   if (phase === 'countdown') {
     return (
-      <Arena intensity="high">
-        <Countdown count={count} total={3} />
-      </Arena>
+      <BattleStage><ArenaCount count={count} /></BattleStage>
     );
   }
 

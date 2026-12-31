@@ -40,6 +40,9 @@ export function useFeedbackPrefs(): Prefs {
   );
 }
 
+/** Are sound effects on? (For sounds made elsewhere: lib/battle-sound.ts.) */
+export const soundOn = () => prefs.sound;
+
 export function setFeedbackPref(name: keyof Prefs, on: boolean) {
   prefs = { ...prefs, [name]: on };
   listeners.forEach((listener) => listener());
@@ -114,6 +117,9 @@ export function tapFeedback() {
   lastTap = now;
   vibrate([8]);
 }
+
+/** Only the buzz of a right or wrong answer, where the page plays its own sound (XP battles). */
+export const answerBuzz = (right: boolean) => vibrate(right ? [15] : [20, 40, 20]);
 
 /** A right answer: two bright rising notes. */
 export function correctFeedback() {
