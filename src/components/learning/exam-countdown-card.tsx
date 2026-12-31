@@ -9,6 +9,7 @@ import { Text, TextInput } from '@/components/ui/text';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { setExamDate, useExamDate } from '@/data/exam-plan';
 import { dayKeyOf, examPlan, isValidExamDate, MAX_DAYS_AHEAD, REVISION_DAYS } from '@/data/exam-plan-rules';
+import { dayVoice, say } from '@/data/two-voices';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 
@@ -37,6 +38,7 @@ export function ExamCountdownCard({
   const { date, ready } = useExamDate();
   const [editing, setEditing] = useState(false);
   const today = dayKeyOf(now);
+  const voice = dayVoice(today, 'daily');
   if (!ready) return null;
 
   const plan = date ? examPlan({ today, examDate: date, lessonsLeft, lessonsDoneToday, reviewsDue }) : null;
@@ -47,12 +49,14 @@ export function ExamCountdownCard({
     : plan.phase === 'passed'
       ? 'Your exam date has passed'
       : plan.phase === 'exam-day'
-        ? 'Exam day. Good luck!'
+        ? say(voice, 'Exam day. Good luck!', 'Exam day. You go fit!')
         : plan.daysLeft === 1
           ? 'Your exam is tomorrow'
           : `${plan.daysLeft} days to your exam`;
   const sub = !plan
-    ? 'Set the date and get a plan for each day: lessons to finish, reviews, then mock exams.'
+    ? say(voice,
+      'Set the date and get a plan for each day: lessons to finish, reviews, then mock exams.',
+      'Exam dey come, so make we start learn now now. Set the date and get a plan for each day.')
     : plan.phase === 'passed'
       ? 'Set the date of your next exam to plan towards it.'
       : longDate(date!);
@@ -106,6 +110,7 @@ export function ExamCountdownCard({
           <Text style={styles.eyebrow}>EXAM COUNTDOWN</Text>
           <Text style={styles.title} accessibilityRole="header">{heading}</Text>
           <Text style={styles.sub}>{sub}</Text>
+          {plan?.phase === 'learn' ? <Text style={styles.sub}>{say(voice, 'Exams are coming. A little every day gets you there.', 'Exam dey come, so make we start learn now now.')}</Text> : null}
         </View>
         {plan && !editing ? <Button label="Change date" variant="ghost" size="sm" onPress={() => setEditing(true)} /> : null}
       </View>

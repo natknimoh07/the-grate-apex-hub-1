@@ -1,3 +1,5 @@
+import type { Voice } from '@/data/two-voices';
+
 export type TimeCategory =
   | 'lightning'
   | 'fast'
@@ -522,17 +524,74 @@ const compliments: Record<
   },
 };
 
+// The same remark in student pidgin (data/two-voices.ts): `strong` for mastery and excellent, `growing` for the rest.
+const pidginCompliments: Record<TimeCategory, { strong: string[]; growing: string[] }> = {
+  lightning: {
+    strong: [
+      'Eii, you fast pass light! You barb {topic}.',
+      'You finish sharp, and you get am right. {topic} be your thing.',
+    ],
+    growing: [
+      'You fast, but slow down small for {topic}. The marks dey there.',
+      'Speed dey. Now make we get {topic} right.',
+    ],
+  },
+  fast: {
+    strong: [
+      'Sharp work! You know {topic} well.',
+      'You no waste time at all. {topic} dey your head.',
+    ],
+    growing: [
+      'You dey move fast. Take your time small for {topic}.',
+      'The speed good. Now check the ones you miss for {topic}.',
+    ],
+  },
+  steady: {
+    strong: [
+      'You take your time, you get {topic} right. That be how to do am.',
+      'Steady work. {topic} dey your head now.',
+    ],
+    growing: [
+      'Your pace good. Small more practice, {topic} go enter.',
+      'You dey try. Go over {topic} small, then come again.',
+    ],
+  },
+  careful: {
+    strong: [
+      'You no rush am, and e pay. You know {topic}.',
+      'You think am well. {topic} no dey worry you.',
+    ],
+    growing: [
+      'You take your time, that one good. Read {topic} small again.',
+      'No rush. {topic} go enter small small.',
+    ],
+  },
+  persistent: {
+    strong: [
+      'You stay with {topic} and you get am. Respect.',
+      'You take time, you do {topic} well. Chale, you try.',
+    ],
+    growing: [
+      '{topic} hard small, but you no run. You go fit.',
+      'You stay with {topic} till the end. That be how people dey pass.',
+    ],
+  },
+};
+
 export function getCompliment(
   topic: string,
   percentage: number,
   seconds: number,
-  previouslySeen: Record<string, number> = {}
+  previouslySeen: Record<string, number> = {},
+  voice: Voice = 'english'
 ): Compliment {
   const timeCategory = getTimeCategory(seconds);
   const scoreCategory = getScoreCategory(percentage);
 
-  const availableCompliments =
-    compliments[timeCategory][scoreCategory];
+  const level = scoreCategory === 'mastery' || scoreCategory === 'excellent' ? 'strong' : 'growing';
+  const availableCompliments = voice === 'pidgin'
+    ? pidginCompliments[timeCategory][level].map((message, index) => ({ id: `pidgin-${timeCategory}-${level}-${index + 1}`, message }))
+    : compliments[timeCategory][scoreCategory];
 
   const lowestSeenCount = Math.min(
     ...availableCompliments.map(

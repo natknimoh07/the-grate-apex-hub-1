@@ -30,24 +30,24 @@ const miss = { right: false };
 test('a run is described with the answer that made it', () => {
   assert.equal(runView(rights(2), 0).run, 2);
   assert.equal(runView(rights(2), 0).cheer, null);
-  assert.equal(runView(rights(5), 0).cheer.title, '5 in a row');
+  assert.equal(runView(rights(5), 0, 1).cheer.title, '5 in a row');
   assert.equal(runView([...rights(4), miss], 0).ended, 4);
-  assert.match(runView([...rights(4), miss], 0).note, /skipped beat/);
+  assert.match(runView([...rights(4), miss], 0, 1).note, /skipped beat/);
   assert.equal(runView([...rights(2), miss], 0).note, null, 'a short run ends without a word');
-  assert.equal(runView([...rights(4), miss, ...rights(2)], 0).note, 'Back in rhythm');
+  assert.equal(runView([...rights(4), miss, ...rights(2)], 0, 1).note, 'Back in rhythm');
   assert.deepEqual(runView([], 0), { run: 0, cheer: null, record: false, note: null, ended: 0 });
 });
 
 test('a topic is named only when the whole run is on it and the quiz has others', () => {
   assert.equal(runView([{ right: true, topic: 'Heart' }, ...rights(3, 'Kidney')].slice(0, 4), 0).cheer, null);
-  assert.match(runView([{ right: false, topic: 'Heart' }, ...rights(5, 'Kidney')], 0).cheer.text, /All 5 on Kidney/);
+  assert.match(runView([{ right: false, topic: 'Heart' }, ...rights(5, 'Kidney')], 0, 1).cheer.text, /All 5 on Kidney/);
   assert.doesNotMatch(runView(rights(5, 'Kidney'), 0).cheer.text, /Kidney/);
 });
 
 test('the longest run yet is said once, and only when there was one worth beating', () => {
   assert.equal(runView(rights(3), 2).record, false);
   assert.equal(runView(rights(8), 7).record, true);
-  assert.match(runView(rights(8), 7).cheer.text, /longest run yet.*7/);
+  assert.match(runView(rights(8), 7, 1).cheer.text, /longest run yet.*7/);
   assert.equal(runView(rights(9), 7).record, false);
   assert.match(runView(rights(6), 8).note, /Two short/);
   assert.match(runView(rights(8), 8).note, /One more beats/);
