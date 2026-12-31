@@ -738,8 +738,7 @@ function QuizScreen({
               {plan.title}
             </Text>
             {rotationText ? <Text style={styles.rotationNote}>{rotationText}</Text> : null}
-            {/* Practice sets do not use a boost (submitQuiz), so it is not shown on them. */}
-            {plan.kind === 'practice' || plan.kind === 'review' ? null : <View style={styles.boost}><BoostChip /></View>}
+            <View style={styles.boost}><BoostChip single /></View>
           </View>
         }
       />
@@ -793,6 +792,7 @@ function QuizScreen({
         ) : (
           <Pill label={`−${XP_RULES.lessonQuiz.wrongPenalty} XP per wrong answer`} tone="warning" />
         )}
+        <View style={styles.boostLine}><BoostChip single /></View>
       </View>
 
       <Card style={styles.modeCard}>
@@ -883,6 +883,7 @@ function createStyles(colors: ThemeColors) {
     startRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 10, marginTop: 10 },
     sessionHeader: { gap: 6, marginBottom: 14 },
     boost: { flexDirection: 'row' },
+    boostLine: { flexDirection: 'row', width: '100%' },
     sessionTitle: { fontSize: 20, fontWeight: '800', color: colors.text },
     rotationNote: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 4 },
   });

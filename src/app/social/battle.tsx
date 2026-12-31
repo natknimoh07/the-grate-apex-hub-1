@@ -2,6 +2,7 @@ import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { useHoldBoostOffer } from '@/components/boost-offer';
 import { BackLink } from '@/components/learning/nav-bits';
 import { BattleIntro } from '@/components/social/battle-intro';
 import { BattleRoomScreen } from '@/components/social/battle-room';
@@ -19,6 +20,7 @@ import { acceptBattle, type Battle, type BattleLive, type BattleSide, BATTLE_SEC
 import { announceBattleResult } from '@/lib/web-push';
 import { getTopicQuestions } from '@/data/curriculum';
 import { bankQuestions, buildPractice, loadLegacyBank } from '@/data/legacy-study';
+import { boostTag } from '@/data/learning/powerups';
 import { awardXp } from '@/data/progress';
 import { isAnswerCorrect, type Question } from '@/data/questions';
 import { useAuth } from '@/hooks/use-auth';
@@ -89,6 +91,7 @@ function OlderBattleScreen() {
   const [reward, setReward] = useState(0);
   // The intro (you vs them in the arena), then 3 · 2 · 1, then the questions.
   const [phase, setPhase] = useState<'intro' | 'countdown' | 'play'>('intro');
+  useHoldBoostOffer(phase !== 'intro');
   const [count, setCount] = useState(3);
   useEffect(() => {
     if (phase !== 'countdown') return;
@@ -130,7 +133,7 @@ function OlderBattleScreen() {
     void awardXp({ sourceType: 'quiz', sourceId: `battle:${battle.id}`, amount: BATTLE_WIN_XP, label: `Battle won · ${battle.course.name}`, countsAsActivity: 'first' })
       .then((xp) => {
         if (!live || xp <= 0) return;
-        setPendingXpReward({ amount: xp, message: `Battle won · ${battle.course.name}` });
+        setPendingXpReward({ amount: xp, message: `Battle won · ${battle.course.name}${boostTag()}` });
         setReward(xp);
       })
       .catch(() => undefined);

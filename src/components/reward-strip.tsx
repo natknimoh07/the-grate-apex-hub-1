@@ -33,7 +33,7 @@ export function RewardStrip() {
   const left = useBoostLeft(running);
   if (running && left > 0) {
     const seconds = Math.ceil(left / 1000);
-    return <Strip art={boostArt(running.multiplier)} title={`×${running.multiplier} XP is on`} text={`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} left. Every lesson and quiz pays more until then.`} part={seconds / running.durationSeconds} />;
+    return <Strip art={boostArt(running.multiplier)} title={`×${running.multiplier} XP is on`} text={`${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')} left. Everything that gives XP pays more until then.`} part={seconds / running.durationSeconds} />;
   }
   const lost = progress.lostStreak;
   if (lost && canRestore(lost, today)) {

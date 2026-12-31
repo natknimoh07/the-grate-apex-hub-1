@@ -6,6 +6,7 @@ import { useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
+import { BoostChip } from '@/components/boost-chip';
 import { MemoryDistribution } from '@/components/learning/memory-ui';
 import { Breadcrumbs, StatTile, BackLink } from '@/components/learning/nav-bits';
 import { type FeedbackMode, QuestionSession, type SessionItem, type SessionResult } from '@/components/learning/question-session';
@@ -242,6 +243,7 @@ function ReviewScreen({
           <View style={styles.sessionHeader}>
             <Breadcrumbs items={[{ label: 'Study', href: routes.learn() }, { label: 'Review' }]} />
             <Text style={styles.sessionTitle}>Review · {scopeLabel}</Text>
+            <View style={styles.boost}><BoostChip single /></View>
           </View>
         }
       />
@@ -369,6 +371,7 @@ function createStyles(colors: ThemeColors) {
     sizeRow: { flexDirection: 'row', gap: 8 },
     size: { flex: 1, alignItems: 'center', borderWidth: 1.5, borderColor: colors.border, borderRadius: 14, paddingVertical: 10 },
     startRow: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10, marginTop: 6 },
+    boost: { flexDirection: 'row' },
     sessionHeader: { gap: 6, marginBottom: 14 },
     sessionTitle: { fontSize: 20, fontWeight: '800', color: colors.text },
   });

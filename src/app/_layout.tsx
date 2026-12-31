@@ -49,6 +49,7 @@ import { installCrashReporting } from '@/lib/crash-report';
 import { useHomeUnderneath } from '@/lib/home-underneath';
 import { FirstTimeTips } from '@/components/first-time-tips';
 import { QuickFind } from '@/components/quick-find';
+import { BoostOffer } from '@/components/boost-offer';
 import { RewardMoments } from '@/components/reward-moments';
 import { FeatureUseWatcher } from '@/components/feature-use-watcher';
 
@@ -303,6 +304,7 @@ export default function TabLayout() {
               <BattleInvitePopup />
               <CelebrationPopup />
               <RewardMoments />
+              <BoostOffer />
             </AppGuard>
           ) : (
             // Pre-rendered web HTML: just the shell and the page title, so

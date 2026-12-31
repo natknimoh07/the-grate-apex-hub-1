@@ -135,6 +135,10 @@ function LegacyLessonScreen() {
   // What Ask AI and AI Flashcards read: this lesson's own text.
   const aiLesson = useMemo(() => (body && meta ? { id: meta.id, title: meta.title, text: legacyToText(meta.title, body.sections, body.extras) } : null), [body, meta]);
 
+  // When this lesson was opened, so a boost that ends while it is being read still counts (withBoost).
+  const openedAt = useRef(0);
+  useEffect(() => { openedAt.current = Date.now(); }, [lessonId]);
+
   useEffect(() => {
     if (!lessonId) return;
     let live = true;
@@ -218,7 +222,7 @@ function LegacyLessonScreen() {
   async function finishHb1() {
     // A running boost pays here as it does on HB2 lessons (2026-12-30: HB1 used to get nothing from one).
     const again = getProgressSnapshot().completedLessons.includes(meta!.id);
-    const { xp, line } = await withBoost(again ? 0 : lessonCompletionXp(undefined), async (amount) => ((await completeLesson(meta!.id, 'biochemistry', amount, undefined, meta!.title)) ? amount : 0));
+    const { xp, line } = await withBoost(again ? 0 : lessonCompletionXp(undefined), async (amount) => ((await completeLesson(meta!.id, 'biochemistry', amount, undefined, meta!.title)) ? amount : 0), getLessonSession(meta!.id)?.startedAt ?? openedAt.current);
     // Daily quest "Finish a lesson" (finishLesson does the same for HB2 lessons, even on a repeat).
     void markQuest('lesson').catch(() => undefined);
     if (xp > 0) setPendingXpReward({ amount: xp, message: `Lesson completed · ${meta!.title}`, ...(line ? { lines: [{ label: 'Lesson', amount: xp - line.amount }, line] } : {}) });
@@ -372,7 +376,7 @@ function LegacyLessonScreen() {
     <PointAiContext.Provider value={aiLesson}>
     <View style={styles.screen}>
     <Screen ref={scroll} width="wide" onScrolled={place.onScrolled} onContentHeight={place.onContentHeight}>
-      <BackLinkWithTimer fallback={course ? routes.legacyCourse(course.id) : routes.learn()} />
+      <BackLinkWithTimer fallback={course ? routes.legacyCourse(course.id) : routes.learn()} paid={done} />
       <View style={styles.head}>
         {meta.subject ? <Text style={styles.icon}>{meta.icon}</Text> : <LessonPicture lessonId={meta.id} icon={meta.icon} size={64} />}
         <View style={styles.flex}>

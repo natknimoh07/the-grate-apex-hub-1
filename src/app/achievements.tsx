@@ -114,7 +114,7 @@ function BoostPanel() {
   const seconds = Math.floor((remaining % 60000) / 1000);
   return (
     <Card style={styles.boostCard}>
-      <SectionHeader title="Boosts" subtitle="More XP from lessons and quizzes, for up to an hour. The clock starts when you press Use now." />
+      <SectionHeader title="Boosts" subtitle="More XP from everything you do, for up to an hour. The clock starts when you press Use now." />
       {remaining > 0 && active ? (
         <View style={styles.activeRow} accessibilityLiveRegion="polite">
           <Pill label={`×${active.multiplier} XP active`} tone="gold" />

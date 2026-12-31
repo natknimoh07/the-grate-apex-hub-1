@@ -12,6 +12,25 @@
       ]
     },
     {
+      "id": "2026-12-30-boost-anywhere",
+      "date": "2026-12-30",
+      "title": "Boosts everywhere, and quicker sending",
+      "points": [
+        "An XP boost now counts for everything that gives XP, and you can start it in any lesson, quiz or battle.",
+        "Send Apex Coins straight from the coin button, and search for a friend whenever you send something.",
+        "Right answers in a row are now a heartbeat inside your answer. After a stamp, see who to stamp next."
+      ]
+    },
+    {
+      "id": "2026-12-30-chats-saved",
+      "date": "2026-12-30",
+      "title": "Chats that open even on busy days",
+      "points": [
+        "Chats you have opened are now kept on your device, so you can still read them when chats can’t be reached.",
+        "If chats reach the day’s limit, the app now says so and tells you when they will be back."
+      ]
+    },
+    {
       "id": "2026-12-30-doctors-bag",
       "date": "2026-12-30",
       "title": "A doctor’s bag for your quests",

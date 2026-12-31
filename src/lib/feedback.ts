@@ -130,6 +130,11 @@ export function correctFeedback() {
   vibrate([15]);
 }
 
+/** A milestone in a run of right answers: the phone beats twice, like a heart (no extra sound). */
+export function heartbeatFeedback() {
+  vibrate([25, 90, 45]);
+}
+
 /** A wrong answer: a low, soft "bonk" (gentle, not a buzzer). */
 export function wrongFeedback() {
   play([{ from: 260, to: 190, at: 0, length: 0.14, volume: 0.04, wave: 'sine' }]);

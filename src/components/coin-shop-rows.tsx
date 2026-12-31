@@ -40,7 +40,7 @@ export function CoinShopRows({ items = ['freeze', 'boost'] }: { items?: readonly
           title={`×${SHOP_BOOST.multiplier} XP for ${MINUTES} minutes`}
           text={boughtBoost ? 'Bought. The next one is on sale from Monday.' : 'One a week, so leagues stay fair.'}
           sold={boughtBoost ? 'Bought' : null}
-          done="It waits on Study until you press Use now."
+          done="It waits until you use it, in any lesson or quiz."
         />
       ) : null}
     </>

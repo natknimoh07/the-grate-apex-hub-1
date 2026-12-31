@@ -148,7 +148,7 @@ export function momentWords(moment: RewardMoment, { today, balance }: { today: s
     case 'boost': {
       const more = moment.more ? ` You have ${moment.more} more waiting.` : '';
       return moment.durationSeconds
-        ? { title: `You earned a ×${moment.multiplier} boost`, body: `${moment.reason}. Every lesson and quiz pays ×${moment.multiplier} XP for ${Math.round(moment.durationSeconds / 60)} minutes.${more}` }
+        ? { title: `You earned a ×${moment.multiplier} boost`, body: `${moment.reason}. Everything you do pays ×${moment.multiplier} XP for ${Math.round(moment.durationSeconds / 60)} minutes.${more}` }
         : { title: `You earned a ×${moment.multiplier} boost`, body: `${moment.reason}. Your next lesson or quiz pays ×${moment.multiplier} XP.${more}` };
     }
     case 'streakLost':

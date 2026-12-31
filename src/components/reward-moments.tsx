@@ -243,7 +243,7 @@ function BoostBody({ moment, words, hasNext, onNext, onClose, goStudy }: BodyPro
   const [error, setError] = useState<string | null>(null);
   const later: Action = { label: hasNext ? 'Continue' : 'Save for later', onPress: onNext };
   if (!moment.durationSeconds) return <Frame {...words} primary={{ label: hasNext ? 'Continue' : 'Got it', onPress: onNext }}><Note icon="check" text="It is used by itself. You don’t need to do anything." /></Frame>;
-  if (running) return <Frame {...words} primary={{ ...later, label: hasNext ? 'Continue' : 'Got it' }}><Note icon="timer" text="Another boost is running now. This one waits on Study until you start it." /></Frame>;
+  if (running) return <Frame {...words} primary={{ ...later, label: hasNext ? 'Continue' : 'Got it' }}><Note icon="timer" text="Another boost is running now. This one waits until you start it." /></Frame>;
   async function start() {
     try {
       await activatePowerup(moment.boostId);

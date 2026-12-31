@@ -38,7 +38,7 @@ import {
 } from '@/data/learning/xp-rules';
 import { awardXp, completeLesson, getProgressSnapshot, hasAward, type XpSourceType } from '@/data/progress';
 import { awardApexCoins } from '@/data/apex-coins';
-import { consumePowerup, grantPowerup, withBoost } from '@/data/learning/powerups';
+import { consumePowerup, grantPowerup, returnPowerup, withBoost } from '@/data/learning/powerups';
 import { type Answer, isAnswerComplete, isAnswerCorrect, type Question } from '@/data/questions';
 import { noteForStats } from '@/data/question-stats';
 import { getQuestionHistory, type QuestionAttempt, recordQuestionAttempts } from '@/data/question-history';
@@ -168,10 +168,10 @@ export async function finishLesson(lessonId: string, via: 'lesson' | 'mastery-ch
   const found = findLesson(lessonId);
   if (!found) return { awarded: false, xp: 0, boost: null, milestones: [] };
   const alreadyComplete = getProgressSnapshot().completedLessons.includes(lessonId);
-  const { xp, line: boost } = await withBoost(alreadyComplete ? 0 : lessonCompletionXp(found.lesson.xp), async (amount) => ((await completeLesson(lessonId, found.topic.subject, amount)) ? amount : 0));
+  const session = getLessonSession(lessonId);
+  const { xp, line: boost } = await withBoost(alreadyComplete ? 0 : lessonCompletionXp(found.lesson.xp), async (amount) => ((await completeLesson(lessonId, found.topic.subject, amount)) ? amount : 0), session?.startedAt);
   const awarded = xp > 0;
 
-  const session = getLessonSession(lessonId);
   if (session) saveLessonSession({ ...session, phase: 'complete' });
   void markQuest('lesson').catch(() => undefined);
 
@@ -262,9 +262,12 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
   const wrongQuestions = answered.filter((question) => !isAnswerCorrect(question, answers[question.id]));
   const total = questions.length;
   const percentage = total > 0 ? Math.round((correctQuestions.length / total) * 100) : 0;
+  // Only a marked quiz earns the next single-use boost, but every kind is paid with the one the learner
+  // has (owner, 2026-12-30: "be it lesson, sprint, daily ten or whatever").
   const earnsPowerup = answered.length > 0 && !submission.practice
     && (submission.kind === 'lesson' || submission.kind === 'topic' || submission.kind === 'mastery-check');
-  const powerup = earnsPowerup ? await consumePowerup() : null;
+  const powerup = answered.length > 0 && submission.awardRewards !== false ? await consumePowerup(at - submission.timeSeconds * 1000) : null;
+  const multiplier = powerup?.multiplier ?? 1;
 
   const after = currentMemoryModel(Date.now());
   const touched = new Set(
@@ -286,17 +289,17 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
   let sourceType: XpSourceType;
   switch (submission.kind) {
     case 'review':
-      xp = reviewXp({ recalledDue: dueRecalled, answered: answered.length });
+      xp = reviewXp({ recalledDue: dueRecalled, answered: answered.length, multiplier });
       sourceType = 'review';
       break;
     case 'apex':
-      xp = apexXp({ correct: correctQuestions.length, total, answered: answered.length });
+      xp = apexXp({ correct: correctQuestions.length, total, answered: answered.length, multiplier });
       sourceType = 'apex';
       break;
     default: {
       const customBuilderQuiz = Boolean(submission.customQuiz && !submission.customQuiz.exam);
       const kind = customBuilderQuiz ? 'custom' : submission.practice ? 'practice' : submission.kind === 'topic' ? 'topic' : submission.kind === 'mastery-check' ? 'mastery-check' : 'lesson';
-      xp = quizXp({ kind, correct: correctQuestions.length, answered: answered.length, total, multiplier: powerup?.multiplier ?? 1 });
+      xp = quizXp({ kind, correct: correctQuestions.length, answered: answered.length, total, multiplier });
       sourceType = submission.practice ? 'practice' : 'quiz';
     }
   }
@@ -349,8 +352,9 @@ export async function submitQuiz(submission: QuizSubmission): Promise<QuizOutcom
             ? `Topic quiz · ${getTopic(submission.topicId)?.title ?? ''}`
             : `Quiz · ${findLesson(submission.lessonId)?.lesson.title ?? ''}`;
   const xpApplied = answered.length > 0 && submission.awardRewards !== false
-    ? await awardXp({ sourceType, sourceId: attempt.id, amount: xp, label })
+    ? await awardXp({ sourceType, sourceId: attempt.id, amount: xp, label, boost: false })
     : 0;
+  if (powerup && xpApplied === 0) await returnPowerup(powerup); // nothing was paid with it
   if (earnsPowerup && submission.awardRewards !== false) await grantPowerup('quiz', attempt.id, 1.5);
 
   const milestones: MilestoneAward[] = [];
