@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { type Href, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -69,6 +69,10 @@ function LegacyPracticeAttempt() {
   const review = practice.kind === 'review' ? practice.which : null;
   const history = useQuestionHistory();
   const [reviewIds] = useState(() => (review && course ? new Set(legacyReviewFor(course.id, legacyQuestionMemory(history), Date.now())[review]) : null));
+  // Where this practice was started, and goes back to: a past paper or topic to Apex High Yield, the rest to the course.
+  const highYield = course && (practice.kind === 'pastTopic' || (practice.kind === 'set' && practice.exam));
+  const home: Href = highYield ? routes.highYield(course.id) : routes.legacyCourse(course?.id);
+  const homeLabel = highYield ? 'Back to Apex High Yield' : 'Back to the course';
   const attempt = param(params.attempt) ?? 'first';
   const [runId] = useState(() => `${Date.now().toString(36)}:${Math.random().toString(36).slice(2)}`);
   const [questions, setQuestions] = useState<Question[] | null>(null);
@@ -311,7 +315,7 @@ function LegacyPracticeAttempt() {
     const started = state.index > 0 || Object.keys(state.answers).length > 0 || state.skipped.length > 0;
     if (started) await writeDraft(state, true);
     finished.current = true;
-    router.replace(routes.legacyCourse(course!.id));
+    router.replace(home);
   }
 
   // Every question answered (or timed out) is remembered, so it is not offered again until the set is finished.
@@ -346,14 +350,14 @@ function LegacyPracticeAttempt() {
   );
 
   if (!course) return <ErrorScreen title="Course not found" message="Open practice from a course in Study." primary={{ label: 'Back to Study', onPress: () => router.replace(routes.learn()) }} />;
-  if (error) return <ErrorScreen title="Practice unavailable" message={error} primary={{ label: 'Back to the course', onPress: () => router.replace(routes.legacyCourse(course.id)) }} />;
+  if (error) return <ErrorScreen title="Practice unavailable" message={error} primary={{ label: homeLabel, onPress: () => router.replace(home) }} />;
   if (!questions || !draftReady) return <LoadingState label="Preparing your questions…" />;
 
   // An unfinished copy of this practice exists: carry on, or start again.
   if (saved && !continueSaved && !apex && !result) {
     return (
       <Screen width="learning">
-        <BackLink fallback={routes.legacyCourse(course.id)} />
+        <BackLink fallback={home} />
         <Card style={styles.header}>
           <Text style={styles.sub}>UNFINISHED PRACTICE</Text>
           <Text style={styles.title}>{saved.title || title}</Text>
@@ -504,7 +508,7 @@ function LegacyPracticeAttempt() {
         practice: false,
         xp: { net: xp, lines: xp > 0 ? xpLines : [] },
         questions: asked,
-        coursePractice: { title, retake: `/learn/hb-practice?${again.toString()}`, back: routes.legacyCourse(course!.id) as string, backLabel: 'Back to the course' },
+        coursePractice: { title, retake: `/learn/hb-practice?${again.toString()}`, back: home as string, backLabel: homeLabel },
       });
       router.replace(routes.results(saved.id));
       return;
@@ -542,7 +546,7 @@ function LegacyPracticeAttempt() {
               />
             ) : null}
             {practice.kind !== 'prepost' ? <Button label="Try again" onPress={() => router.replace(`/learn/hb-practice?${new URLSearchParams({ ...Object.fromEntries(Object.entries(params).map(([key, value]) => [key, String(param(value) ?? '')])), attempt: String(Date.now()) })}` as never)} /> : null}
-            <Button label="Back to the course" variant="secondary" onPress={() => router.replace(routes.legacyCourse(course!.id))} />
+            <Button label={homeLabel} variant="secondary" onPress={() => router.replace(home)} />
           </View>
         </Card>
       </Screen>
@@ -570,7 +574,7 @@ function LegacyPracticeAttempt() {
         reviewNote={null}
         header={
           <View style={styles.header}>
-            <BackLink fallback={routes.legacyCourse(course.id)} />
+            <BackLink fallback={home} />
             <Text style={styles.title} numberOfLines={2}>{reviewing ? `${title} · mistakes` : title}</Text>
             <Text style={styles.sub}>{reviewing ? `${reviewing.questions.length} question${reviewing.questions.length === 1 ? '' : 's'} you missed, ${mode === 'submit' ? 'answers at the end' : 'answers shown as you go'}` : [questionCountLabel(questions), settings.seconds ? `${settings.seconds} seconds a question` : null, mode === 'submit' ? 'answers at the end, like the real paper' : 'answers after each question', settings.variants ? 'multiple choice, typing, true/false and matching' : null].filter(Boolean).join(' · ')}</Text>
             {rotationText && !reviewing ? <Text style={styles.note}>{rotationText}</Text> : null}

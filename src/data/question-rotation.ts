@@ -79,6 +79,11 @@ export async function rememberDraw(seed: string, ids: readonly string[]) {
 
 export const poolState = (poolKey: string): PoolState | undefined => store[poolKey];
 
+/** Every question of a course answered this round in any of its pools (Apex High Yield's progress). */
+export function seenInCourse(courseId: string): string[] {
+  return Object.entries(store).flatMap(([key, state]) => (key.startsWith(`${courseId}:`) ? state.seen : []));
+}
+
 /** Saves where a pool stands after a draw (a new round resets what was answered). */
 export function savePoolState(poolKey: string, next: PoolState) {
   const current = store[poolKey];

@@ -399,7 +399,8 @@ def cup():
 
 MAKE = {'arena-tall': lambda: arena(False), 'arena-wide': lambda: arena(True), 'vs': vs, 'cup': cup, **{f'tier-{t}': (lambda t=t: tier(t)) for t in TIERS}}
 os.makedirs(OUT, exist_ok=True)
-for name in [a for a in sys.argv[1:] if a in MAKE] or MAKE:
+# KIT_ONLY: scripts/high-yield-art/ borrows the building blocks above without rendering these.
+for name in [] if os.environ.get('KIT_ONLY') else [a for a in sys.argv[1:] if a in MAKE] or MAKE:
     MAKE[name]()
     bpy.context.scene.render.filepath = os.path.abspath(f'{OUT}/{name}.png')
     bpy.ops.render.render(write_still=True)

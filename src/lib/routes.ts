@@ -67,6 +67,8 @@ export const routes = {
   simulations: () => '/learn/physiology?tab=simulations' as Href,
   legacyLesson: (lessonId: string | null | undefined, section?: number, tab?: 'cards' | 'glossary' | 'learn' | 'lamla' | 'practice') =>
     valid(lessonId) ? (`/learn/hb-lesson${query({ lesson: lessonId, section, tab, t: tab === 'learn' ? Date.now() : undefined })}` as Href) : fallback('legacyLesson', '/learn'),
+  /** Apex High Yield: past and predicted papers, all of a class's courses or one of them. */
+  highYield: (courseId?: string, view?: 'paper') => (courseId ? `/learn/high-yield${query({ course: courseId, view })}` : '/learn/past-questions') as Href,
   legacyPractice: (options: {
     course: string; lesson?: string; lessonCount?: number; lessonSource?: 'app' | 'past'; set?: string; setCount?: number | 'all'; pastTopic?: string; pastTopicCount?: number; apex?: boolean; review?: 'due' | 'missed';
     exam?: boolean; mock?: number; paper?: string; drill?: boolean; prepost?: 'pre' | 'post';

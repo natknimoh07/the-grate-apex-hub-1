@@ -90,6 +90,7 @@ export default function AppTabs() {
           <Tabs.Screen name="suggested" options={{ href: null }} />
           <Tabs.Screen name="social/battle" options={{ href: null }} />
           <Tabs.Screen name="social/new-battle" options={{ href: null }} />
+          <Tabs.Screen name="learn/high-yield" options={{ href: null }} />
           <Tabs.Screen name="learn/hb-course" options={{ href: null }} />
           <Tabs.Screen name="learn/sign-language" options={{ href: null }} />
           <Tabs.Screen name="learn/sign-lesson" options={{ href: null }} />

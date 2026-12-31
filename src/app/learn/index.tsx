@@ -462,7 +462,7 @@ export default function LearnScreen() {
       const ids = goals?.fix ? mistakesToFix(goals.fix.course) : [];
       if (ids.length) router.push(routes.practice(ids)); else void openWeakest();
     }
-    else if (step === 'past') router.push(`/learn/past-questions?course=${goals?.past?.course ?? ''}&view=topic` as never);
+    else if (step === 'past') router.push(routes.highYield(goals?.past?.course));
     else if (step === 'sprint') router.push(routes.exam({ kind: 'sprint' }));
     else router.push('/social' as never);
   }

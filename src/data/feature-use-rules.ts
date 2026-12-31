@@ -87,6 +87,7 @@ const PAGES: Record<string, FeatureId> = {
   '/learn/lesson': 'lessons',
   '/learn/flashcards': 'flashcards',
   '/learn/past-questions': 'highYield',
+  '/learn/high-yield': 'highYield',
   '/learn/apex': 'apexChallenge',
   '/learn/mock-exam': 'mock',
   '/learn/mocks': 'scheduledMock',
