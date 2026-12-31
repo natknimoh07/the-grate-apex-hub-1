@@ -29,7 +29,11 @@ import { formatDuration, secondsSince } from '@/data/learning/time';
 import { noteRun, useBestRun } from '@/data/best-run';
 import { getTopic } from '@/data/curriculum';
 import { type RunResult, type RunView, runView } from '@/data/learning/cheers';
+import { measuredDifficulty } from '@/data/learning/measured-difficulty';
+import { baseQuestionId } from '@/data/learning/question-ids';
+import { getQuestionHistory } from '@/data/question-history';
 import { type Answer, isAnswerComplete, isAnswerCorrect, modelSceneOf, type Question } from '@/data/questions';
+import { hardQuestionLines } from '@/data/two-voices';
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { countQuizStep } from '@/data/usage';
@@ -159,6 +163,17 @@ export function QuestionSession({
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { if (exitRequest > 0) setLeaveConfirming(true); }, [exitRequest]);
   const [startedAt] = useState(() => Date.now() - (initial?.elapsed ?? 0) * 1000);
+  const sitting = Math.floor(startedAt / 1000);
+  // A word before a question that is hard, or that this learner got wrong last time (data/two-voices.ts).
+  const [hardLines] = useState(() => {
+    const last = new Map<string, { at: number; right: boolean }>();
+    for (const answer of getQuestionHistory()) {
+      const id = baseQuestionId(answer.questionId);
+      if (answer.attemptedAt >= (last.get(id)?.at ?? 0)) last.set(id, { at: answer.attemptedAt, right: answer.correct });
+    }
+    const hard = items.filter(({ question: item }) => (measuredDifficulty(item.id) ?? item.difficulty) === 'advanced' || last.get(baseQuestionId(item.id))?.right === false);
+    return hardQuestionLines(hard.map((item) => item.question.id), sitting);
+  });
   const [elapsed, setElapsed] = useState(initial?.elapsed ?? 0);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -328,7 +343,7 @@ export function QuestionSession({
     }
     const correct = isAnswerCorrect(question, answer);
     const results = [...run.results, { right: correct, topic: getTopic(question.topicId)?.title ?? null }];
-    const view = runView(results, bestRun);
+    const view = runView(results, bestRun, sitting);
     setRun({ results, view, questionId: question.id });
     if (view.ended) void noteRun(view.ended).catch(() => undefined);
     runLength.current = view.run;
@@ -586,6 +601,7 @@ export function QuestionSession({
             showMeta
             onPictureReady={() => markPictureReady(question.id)}
             guessed={confidence[question.id] === 'guess'}
+            nudge={mode === 'instant' && !isChecked && !perQuestionSeconds && !timeLimitSeconds ? hardLines.get(question.id) : undefined}
             // With the answer that made it, then small on the next question.
             run={mode === 'instant' && (!isChecked || run.questionId === question.id) ? run.view : null}
             stampable={attemptMode === 'practice' || attemptMode === 'lesson-quiz' || attemptMode === 'mastery-check'}

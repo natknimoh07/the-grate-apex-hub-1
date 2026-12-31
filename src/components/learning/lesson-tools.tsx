@@ -24,6 +24,7 @@ import { CONFUSIONS } from '@/data/hb2-study';
 import { cardCounts, type CardImage, type CardState, type Flashcard, nextLabel, rateCard, studyQueue } from '@/data/flashcards';
 import { noteRun, useBestRun } from '@/data/best-run';
 import { longestRun, recapCheer, runView } from '@/data/learning/cheers';
+import { voiceOf } from '@/data/two-voices';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { saveSynced, syncedValue } from '@/data/account-sync';
 
@@ -166,7 +167,7 @@ const shuffled = <T,>(list: readonly T[]) => [...list].sort(() => Math.random() 
 // study: what is due, with its schedule;  quick/all: no schedule change;  missed: cards last marked wrong;
 // review: a second look at the cards of the round just finished (all of them, or only the ones missed).
 type Mode = 'study' | 'quick' | 'all' | 'missed' | 'review';
-type Session = { mode: Mode; queue: Flashcard[]; index: number; flipped: boolean; scheduled: boolean; results: Record<string, boolean>; order: boolean[] };
+type Session = { mode: Mode; queue: Flashcard[]; index: number; flipped: boolean; scheduled: boolean; results: Record<string, boolean>; order: boolean[]; sitting: number };
 
 export type FlashcardLabels = { title: string; intro: string; front: string; back: string; hint: string };
 const TERM_LABELS: FlashcardLabels = {
@@ -223,7 +224,7 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
   const studyNow = useMemo(() => studyQueue(cards, states, now), [cards, states, now]);
 
   function begin(mode: Mode, queue: Flashcard[], scheduled: boolean) {
-    if (queue.length) setSession({ mode, queue, index: 0, flipped: false, scheduled, results: {}, order: [] });
+    if (queue.length) setSession({ mode, queue, index: 0, flipped: false, scheduled, results: {}, order: [], sitting: Math.floor(timeNow() / 1000) });
   }
   function start(mode: Mode) {
     const at = timeNow();
@@ -251,7 +252,7 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
     }
     const order = [...session.order, right];
     // A run is measured against the longest one when it ends: at a miss, or with the deck.
-    const view = runView(order.map((item) => ({ right: item })), bestRun);
+    const view = runView(order.map((item) => ({ right: item })), bestRun, session.sitting);
     const over = view.ended || (session.index + 1 >= queue.length ? view.run : 0);
     if (over) void noteRun(over).catch(() => undefined);
     setNow(at);
@@ -276,7 +277,7 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
     const seen = [...new Map(session.queue.map((card) => [card.id, card])).values()];
     const wrong = seen.filter((card) => session.results[card.id] === false);
     const right = seen.length - wrong.length;
-    const recap = recapCheer({ right, total: seen.length, longest: longestRun(session.order) });
+    const recap = recapCheer({ right, total: seen.length, longest: longestRun(session.order), voice: voiceOf(session.sitting) });
     return (
       <View style={styles.panel}>
         <Card style={styles.doneCard}>
@@ -298,7 +299,7 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
   if (session) {
     const card = session.queue[session.index];
     const at = now;
-    const run = runView(session.order.map((right) => ({ right })), bestRun);
+    const run = runView(session.order.map((right) => ({ right })), bestRun, session.sitting);
     return (
       <View style={styles.panel}>
         <View style={styles.sessionHead}>
