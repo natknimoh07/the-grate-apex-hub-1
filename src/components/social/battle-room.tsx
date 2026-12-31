@@ -17,7 +17,7 @@ import { setPendingXpReward } from '@/components/xp-toast';
 import { canHover, webData, webStyle } from '@/components/ui/web';
 import { ARENA_COLORS, GOLD } from '@/data/battle-arena-colors';
 import { type BattleMusic, comboCall, comboSound, heat, raceMusic } from '@/data/battle-mood';
-import { BATTLE_RULES, battleSummary, difficultyName, modeName, pointsByQuestion, stakeWord, streakLine, tierName } from '@/data/battle-race-rules';
+import { BATTLE_RULES, battleSummary, difficultyName, modeName, pointsByQuestion, stakeWord, streakLine } from '@/data/battle-race-rules';
 import {
   acceptRace, type AnswerResult, answerRace, answerRaise, answerSudden, createRace, declineRace, getRace, goAllIn, leaveRace, leaveRaceSoon, placeBounty, type RaceBonus, raceHold, raceMode, type RacePlayer,
   type RaceRoom, type RaceSide, raceStake, type RaceTeam, raceView, raiseRace, readyRace, samePlayers, serverNow, watchRace,
@@ -575,8 +575,8 @@ function Play({ room, uid, busy, error, act, apply }: Shared) {
         {answered ? <View key={`flash${index}`} {...webData({ arena: 'flash' })} style={[StyleSheet.absoluteFill, answered.right ? styles.flashRight : styles.flashWrong]} /> : null}
         {call ? (
           <View style={styles.call}>
-            <View key={call.key} {...webData({ arena: 'call' })}>
-              <ArenaText size={call.text.length > 8 ? 42 : 56} color={GOLD} glow>{call.text}</ArenaText>
+            <View key={call.key} {...webData({ arena: 'call' })} style={styles.callBand}>
+              <ArenaText size={call.text.length > 8 ? 34 : 44} color={GOLD} glow>{call.text}</ArenaText>
               <ArenaText size={34} glow>×{call.run}</ArenaText>
             </View>
           </View>
@@ -926,7 +926,8 @@ const styles = StyleSheet.create({
   playActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: 10 },
   flashRight: webStyle({ boxShadow: 'inset 0 0 120px rgba(61,220,132,.75)' }),
   flashWrong: webStyle({ boxShadow: 'inset 0 0 130px rgba(255,70,60,.85)' }),
-  call: { position: 'absolute', left: 0, right: 0, top: 168, alignItems: 'center' },
+  call: { position: 'absolute', left: 0, right: 0, top: 150, alignItems: 'center' },
+  callBand: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 30, paddingHorizontal: 60, ...webStyle({ background: 'radial-gradient(closest-side, rgba(4,6,15,.97) 55%, rgba(4,6,15,0))' }) },
   suddenHead: { alignItems: 'center' },
   crown: { alignItems: 'center', gap: 6 },
   scoreLine: { ...panel, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },

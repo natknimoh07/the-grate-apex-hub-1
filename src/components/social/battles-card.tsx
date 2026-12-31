@@ -58,12 +58,12 @@ export function BattlesCard() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Links to `/social?battle=<course id>` (shared wins, older links) go on to the new battle page.
+  // Links to `/social?battle=<course id>` (shared wins, older links) turn into the new battle page, so Back does not open it again.
   const { battle: wanted } = useLocalSearchParams<{ battle?: string }>();
   useEffect(() => {
     if (!wanted) return;
     router.setParams({ battle: '' });
-    router.push(`/social/new-battle?t=${Date.now()}${wanted === 'new' ? '' : `&course=${encodeURIComponent(wanted)}`}` as never);
+    router.replace(`/social/new-battle?t=${Date.now()}${wanted === 'new' ? '' : `&course=${encodeURIComponent(wanted)}`}` as never);
   }, [wanted]);
 
   // Live only while Connect is on screen: the listeners follow every opponent's

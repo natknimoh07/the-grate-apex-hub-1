@@ -1,4 +1,4 @@
-import { router, useFocusEffect } from 'expo-router';
+import { router, useFocusEffect, useIsFocused } from 'expo-router';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
@@ -14,7 +14,7 @@ import { Interactive } from '@/components/ui/interactive';
 import { Text, TextInput } from '@/components/ui/text';
 import { readApexCoinBalance } from '@/data/apex-coins';
 import { ARENA_COLORS, GOLD } from '@/data/battle-arena-colors';
-import { available, BATTLE_RULES, type BankCourse, type BattleCount, type BattleDifficulty, type BattleMode, DIFFICULTY_OPTIONS, difficultyName, MODE_OPTIONS, modeName, rivalOfWeek, type StakeKind, stakeWord, tierFor } from '@/data/battle-race-rules';
+import { available, BATTLE_RULES, type BankCourse, type BattleCount, type BattleDifficulty, type BattleMode, DIFFICULTY_OPTIONS, difficultyName, MODE_OPTIONS, rivalOfWeek, type StakeKind, stakeWord, tierFor } from '@/data/battle-race-rules';
 import { createRace, loadBattleIndex, serverNow } from '@/data/battle-rooms';
 import { saveLastSetup, useKeptBattleStats, useSavedSetup } from '@/data/battle-setup';
 import { battleAgain, type Chosen, nextStep, parseLastSetup, placePerson, placesFor, PLACES, type SetupStep, toggleTopic } from '@/data/battle-setup-rules';
@@ -92,7 +92,8 @@ export function BattleSetup({ course: wantedCourse, planKey }: { course?: string
 
   // The phone's Back goes one step back, like the arrow.
   const goBack = () => (step > 1 ? setStep((step - 1) as SetupStep) : router.canGoBack() ? router.back() : router.replace('/social'));
-  useCloseOnBack(step > 1, () => setStep((now) => Math.max(1, now - 1) as SetupStep));
+  // Only while on screen: the page stays loaded behind the battle it opened.
+  useCloseOnBack(useIsFocused() && step > 1, () => setStep((now) => Math.max(1, now - 1) as SetupStep));
 
   // The learner's class courses, else HB2's three (this app's own topics).
   const courses = useMemo(() => {
@@ -117,9 +118,11 @@ export function BattleSetup({ course: wantedCourse, planKey }: { course?: string
   const short = have !== null && hold > have;
 
   const choose = (person: Chosen) => {
-    const next = placePerson(places, person);
-    setPlaces(next);
-    if (mode === 'duel' && next[0]) setStep(nextStep(true, Boolean(course)));
+    // One on one: a tap chooses and moves on, also on the person already chosen.
+    if (mode === 'duel') {
+      setPlaces([person]);
+      setStep(nextStep(true, Boolean(course)));
+    } else setPlaces(placePerson(places, person));
   };
   const chooseMode = (next: BattleMode) => {
     setMode(next);

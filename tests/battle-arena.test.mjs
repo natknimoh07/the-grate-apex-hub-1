@@ -81,5 +81,5 @@ test('words on the arena are easy to read whatever theme the learner wears', () 
 test('the page is reached from everywhere, and hidden from the menus', () => {
   for (const file of ['src/components/app-tabs.web.tsx', 'src/components/app-tabs.tsx']) assert.match(read(file), /name="social\/new-battle" options=\{\{ href: null \}\}/);
   assert.match(read('src/data/battle-start.ts'), /\/social\/new-battle\?t=/);
-  assert.match(read('src/components/social/battles-card.tsx'), /router\.push\(`\/social\/new-battle\?t=/, 'older links to ?battle= still work');
+  assert.match(read('src/components/social/battles-card.tsx'), /router\.replace\(`\/social\/new-battle\?t=/, 'older links to ?battle= still work');
 });

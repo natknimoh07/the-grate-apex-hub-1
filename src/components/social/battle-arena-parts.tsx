@@ -11,7 +11,7 @@ import { Text } from '@/components/ui/text';
 import { webData, webStyle } from '@/components/ui/web';
 import { BLUE, GOLD, PANEL, PANEL_LINE, RED } from '@/data/battle-arena-colors';
 import { tierName } from '@/data/battle-race-rules';
-import { type RaceForm, raceMode, type RacePlayer, type RaceRoom, type RaceSide, raceView } from '@/data/battle-rooms';
+import { type RaceForm, raceMode, type RaceRoom, type RaceSide, raceView } from '@/data/battle-rooms';
 
 // The pieces of the battle arena: the fighters in their corners, the race at the top of the screen, and the
 // answers. Used by the battle room and the page that sets a battle up.
@@ -193,7 +193,9 @@ export type AnswerTone = 'right' | 'wrong' | 'chosen' | 'dim' | null;
 export function Answers({ options, tone, note, disabled, onPick, name }: { options: readonly string[]; tone: (i: number) => AnswerTone; note?: (i: number) => string | null; disabled: boolean; onPick: (i: number) => void; name: string }) {
   return (
     <View style={styles.options}>
-      {options.map((option, i) => {
+      {options.map((words, i) => {
+        // Some questions write the letter in the answer too ("A. Both…").
+        const option = words.startsWith(`${LETTERS[i]}. `) ? words.slice(3) : words;
         const now = tone(i);
         const extra = note?.(i);
         return (
