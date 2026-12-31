@@ -4,6 +4,7 @@ import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { useSyncExternalStore } from 'react';
 
 import type { IconName } from '@/components/ui/icon';
+import { progressCopy } from '@/data/account-sync';
 import { getTopic } from '@/data/curriculum';
 import { getExploreItems, isNewItem } from '@/data/explore';
 import type { LearningEvent } from '@/data/learning/events';
@@ -171,11 +172,13 @@ export function buildNotifications({ memory, events, streak, lastActivityDate, x
 // (`notificationsRead`, owner-only in the live rules), so a notification read
 // on one device is read on every device signed in to the account. Other
 // devices pick up new marks when the app opens, comes back to the screen, or
-// at most every 2 minutes while it is open.
+// at most every half hour while it is open.
 
 const STORAGE_KEY = 'grateapex_notifications_read';
 const LIMIT = 400;
-const REMOTE_EVERY_MS = 2 * 60 * 1000;
+// The first look uses the read of progress/{uid} the app makes at sign-in anyway; it is read again only this
+// long after (every 2 minutes until 2026-12-31, on every return to the app).
+const REMOTE_EVERY_MS = 30 * 60 * 1000;
 let read = new Set<string>();
 let owner: string | null | undefined; // the account `read` belongs to (undefined = not loaded)
 let loading: Promise<void> | null = null;
@@ -218,9 +221,12 @@ async function load() {
     }
   }
   if (!uid || Date.now() - remoteAt < REMOTE_EVERY_MS) return;
+  const first = remoteAt === 0;
   remoteAt = Date.now();
   try {
-    const remote = idsOf((await getDoc(doc(db, 'progress', uid))).data()?.notificationsRead);
+    const account = first ? await progressCopy() : (await getDoc(doc(db, 'progress', uid))).data() ?? {};
+    if (!account) { remoteAt = 0; return; } // not read: never taken for "nothing read yet"
+    const remote = idsOf(account.notificationsRead);
     if (owner !== uid) return;
     addMarks(remote);
     // This device read things the account doesn't know about yet.
@@ -260,10 +266,7 @@ export function markNotificationsRead(ids: string[]) {
 // Coming back to the app picks up marks made on other devices.
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && listeners.size) {
-      remoteAt = 0;
-      void refresh();
-    }
+    if (document.visibilityState === 'visible' && listeners.size) void refresh();
   });
 }
 

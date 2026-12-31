@@ -42,6 +42,7 @@ let mainState; // what the main project wrote down before the slots moved to gra
 let commits; // how many copies of devices were written, each time
 let sent; // titles, in order
 let calls;
+let reads = []; // documents of the main project read by id
 let hooks; // { read, query, live, write, main, ticks }: a status to answer with instead, or a function run first (`main` refuses every read there)
 
 const device = (id, extra = {}) => ({ endpoint: `https://fcm.googleapis.com/${id}`, keys: { p256dh: 'p', auth: 'a' }, ...extra });
@@ -124,6 +125,7 @@ globalThis.fetch = async (url, init = {}) => {
     if (hooks.ticks && JSON.parse(init.body).documents[0].includes('/progress/')) return answer(hooks.ticks, {});
     return answer(200, JSON.parse(init.body).documents.map((full) => {
       const path = full.split('/documents/')[1];
+      if (!live) reads.push(path);
       return docs.has(live + path) ? { found: { name: full, fields: fieldsFor(docs.get(live + path)) } } : { missing: full };
     }));
   }
@@ -340,6 +342,24 @@ test('the copy is written only when something changed, and an old one is not use
   assert.deepEqual(sent, ['kofi: Have you done your Daily 10?'], 'the switch Ama turned off is respected');
   assert.equal((await run('2026-12-26T20:05:00Z')).status, 500, 'more than two days old');
   assert.equal(sent.length, 1);
+});
+
+// 2026-12-31: every run read every active learner's profile and devices in the main project again.
+test('after the morning run, only learners with a device are read in the main project', async () => {
+  for (let i = 0; i < 30; i++) {
+    learner(`quiet${i}`);
+    docs.delete(`pushDevices/quiet${i}`);
+  }
+  learner('ama');
+  await run('2026-12-24T08:35:00Z');
+  reads = [];
+  learner('new');
+  await run('2026-12-24T17:05:00Z');
+  assert.deepEqual(reads.filter((path) => /^(users|pushDevices)\//.test(path)).sort(), ['pushDevices/new', 'users/ama', 'users/new']);
+  assert.deepEqual(sent.slice(1).sort(), ['ama: Have you practised your weakest 20?', 'new: Have you practised your weakest 20?']);
+  reads = [];
+  await run('2026-12-25T08:35:00Z');
+  assert.ok(reads.includes('pushDevices/quiet0'), 'everyone is looked at again the next morning');
 });
 
 test('without a copy, or when grate-apex-live is also out, nothing is sent and nothing is ticked off', async () => {

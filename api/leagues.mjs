@@ -65,11 +65,27 @@ export async function claimLearnerSettlement(store, week, now = Date.now(), memo
       memory.set(week, at);
       return false;
     }
-    await ref.set({ week, at: now });
+    await ref.set({ week, at: now, ...(saved?.week === week && saved.doneAt ? { doneAt: saved.doneAt } : {}) });
   }
   memory.set(week, now);
   if (memory.size > 20) memory.delete(memory.keys().next().value);
   return true;
+}
+
+/**
+ * The daily 09:00 run reads every learner's league in both projects twice over and writes them again (about 2,000
+ * reads and 500 writes), to catch a week the midnight run could not settle and copies left on an old tier. Once
+ * such a run has gone through for the week, the rest of the week's runs have nothing to find (2026-12-31): they
+ * read one small document and stop. Monday and Tuesday always run, for apps that sent their last figure late.
+ */
+const SETTLED_PATH = 'systemStatus/leagueSettlement';
+export async function dailyRunNeeded(store, week, now = Date.now()) {
+  if (!store || [1, 2].includes(new Date(now).getUTCDay())) return true;
+  const saved = (await store.db.doc(SETTLED_PATH).get()).data?.();
+  return !(saved?.week === week && Number(saved.doneAt) > 0);
+}
+export async function noteDailyRun(store, week, now = Date.now()) {
+  await store?.db.doc(SETTLED_PATH).set({ week, at: now, doneAt: now });
 }
 
 /**
@@ -462,7 +478,11 @@ export default async function handler(req, res) {
   };
   // The daily 09:00 run (no extra schedule needed: the plan allows three) first gives the backups
   // every learner's current league, so a copy left on an old tier is put right within a day.
-  if (authorization.role === 'cron' && req.query?.retry === '1') await syncNow(false).catch((problem) => console.warn('League sync skipped:', problem));
+  const daily = authorization.role === 'cron' && req.query?.retry === '1';
+  const leagueHome = serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT') ? restAdmin(serviceAccount('GRATE_APEX_3_FIREBASE_SERVICE_ACCOUNT')) : null;
+  const endedWeek = leagueWeek(Date.now() - 7 * 86_400_000);
+  if (daily && !(await dailyRunNeeded(leagueHome, endedWeek).catch(() => true))) return res.status(200).json({ week: endedWeek, skipped: 'settled-already' });
+  if (daily) await syncNow(false).catch((problem) => console.warn('League sync skipped:', problem));
   if (req.query?.sync === '1') {
     if (authorization.role !== 'cron') return res.status(403).json({ error: 'Only the scheduled job can sync leagues.' });
     try {
@@ -524,6 +544,7 @@ export default async function handler(req, res) {
           console.warn('Main-project leftovers not settled:', problem);
         }
       }
+      if (daily && leftovers && !asked) await noteDailyRun(backup, week).catch((problem) => console.warn('League run not noted:', problem));
       return res.status(200).json(leftovers ? { ...report, leftovers } : report);
     }
 

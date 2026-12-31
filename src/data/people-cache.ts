@@ -3,11 +3,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { doc, getDoc } from 'firebase/firestore';
 
-import { freshPerson, keptFields, type PeopleKept, type PeopleKind, PEOPLE_KEEP_MS, prunePeople } from '@/data/people-cache-rules';
+import { freshPerson, keptFields, type KeptPerson, type PeopleKept, type PeopleKind, PEOPLE_KEEP_MS, prunePeople } from '@/data/people-cache-rules';
 import { auth, db } from '@/lib/firebase';
 import { spareStore } from '@/lib/spare-store';
 
-const KEY = 'grateapex_people';
+const KEY = 'grateapex_people_2'; // _2: copies with the bio and class, which profiles show (left out by mistake from 2026-12-28)
 let kept: Promise<PeopleKept> | null = null;
 let timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -40,6 +40,11 @@ export async function readPersonNow(kind: PeopleKind, uid: string) {
     saveSoon(all);
   }
   return { data, at };
+}
+
+/** What the device remembers about someone, however old, without reading anything. */
+export async function rememberedPerson(kind: PeopleKind, uid: string): Promise<KeptPerson | undefined> {
+  return (await load())[`${kind}:${uid}`];
 }
 
 /** The remembered copy while it is fresh, otherwise the database; an old copy if that fails. */

@@ -12,7 +12,7 @@
 // only RECORDS the levels already reached — earned before rewards existed — so
 // existing students are recognised but not flooded with boosts.
 import { useMemo, useSyncExternalStore } from 'react';
-import { doc, getDoc, runTransaction } from 'firebase/firestore';
+import { doc, runTransaction } from 'firebase/firestore';
 
 import {
   type AchievementState,
@@ -25,6 +25,7 @@ import {
   NO_LEGACY,
   ACHIEVEMENTS,
 } from '@/data/achievements';
+import { progressCopy } from '@/data/account-sync';
 import { subscribeToLearningAuthChanges } from '@/data/learning-sync';
 import { grantAchievementBoost } from '@/data/learning/powerups';
 import { offerMoment } from '@/data/reward-moments';
@@ -60,8 +61,8 @@ export async function loadLegacyAchievementStats(uid: string) {
   if (store.legacyFor === uid || legacyLoading === uid) return;
   legacyLoading = uid;
   try {
-    const snap = await getDoc(doc(db, 'progress', uid));
-    if (auth.currentUser?.uid === uid) setStore({ legacy: legacyStats(snap.data()), legacyFor: uid });
+    const data = await progressCopy(); // the one read of it made at sign-in
+    if (data && auth.currentUser?.uid === uid) setStore({ legacy: legacyStats(data), legacyFor: uid });
   } catch (error) {
     console.warn('Could not read earlier achievement progress:', error);
   } finally {

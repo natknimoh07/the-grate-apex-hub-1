@@ -23,6 +23,7 @@
 // one row per learner. A learner's app writes only its own row (the rules allow nothing
 // else), 20 s after its XP last changed; the league card listens to that one document,
 // so every device shows the same table, and a change costs one read per viewer.
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { collection, doc, type DocumentReference, type Unsubscribe, getDoc, getDocFromCache, getDocFromServer, getDocs, limit, onSnapshot, query, runTransaction, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore';
 
 import { getLeagueOutcome, type LeagueOutcome } from '@/data/ranks';
@@ -180,14 +181,25 @@ export function mergeTableRows(base: readonly LeagueRow[], live: readonly League
   return standings([...byId.values()]);
 }
 
+// The row last saved, also across restarts: every start used to save the same row again (2026-12-31).
 let lastRowWrite = '';
+const ROW_KEY = 'grateapex_league_row_saved';
+const ROW_KEEP_MS = 12 * 60 * 60_000;
+
+async function rowAlreadySaved(mark: string) {
+  if (mark === lastRowWrite) return true;
+  if (lastRowWrite) return false;
+  const saved = await AsyncStorage.getItem(ROW_KEY).then((text) => JSON.parse(text ?? 'null') as { mark: string; at: number } | null).catch(() => null);
+  return saved?.mark === mark && Date.now() >= saved.at && Date.now() - saved.at < ROW_KEEP_MS;
+}
 
 /** My row in the shared table (the rules let me write only this one). Skipped without a username. */
 async function saveMyTableRow(uid: string, week: string, tier: number, weeklyXp: number, username: string | null | undefined, league?: LeagueEntry) {
   if (!username) return;
   const mark = `${uid}|${week}|${tier}|${weeklyXp}|${JSON.stringify(league ?? null)}`;
-  if (mark === lastRowWrite) return;
+  if (await rowAlreadySaved(mark)) return;
   lastRowWrite = mark;
+  const saved = () => void AsyncStorage.setItem(ROW_KEY, JSON.stringify({ mark, at: Date.now() })).catch(() => undefined);
   try {
     if (await getLeagueDataRoute().catch(() => 'main' as const) !== 'main') {
       await saveAppLeagueFallbackRow({ week, tier: clampTier(tier), username, weeklyXp, league: league as unknown as Record<string, unknown> });
@@ -195,6 +207,7 @@ async function saveMyTableRow(uid: string, week: string, tier: number, weeklyXp:
       // Only the main project gets the row: it is no longer copied into the backups (owner, 2026-12-12).
       await setDoc(doc(db, 'leagueTables', leagueTableId(week, tier)), { week, tier: clampTier(tier), rows: { [uid]: { username, weeklyXp, at: serverTimestamp() } } }, { merge: true });
     }
+    saved();
   } catch (error) {
     if (isPrimaryFirestoreQuotaError(error)) {
       try {

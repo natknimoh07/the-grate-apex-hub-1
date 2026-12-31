@@ -56,6 +56,10 @@ const PROJECT = 'grate-apex';
 const DB = `projects/${PROJECT}/databases/(default)/documents`;
 const MAX_PUSHES = 2000; // a safety stop for one run
 const COPY_KEEPS_MS = 2 * 86_400_000; // how old the copy of devices and switches may be when it is used
+// Every active learner's profile and devices are read in the main project once a day (the 08:30 run). The day's
+// other runs know from the copy in grate-apex-8 who has a device at all, and read only those learners' switches
+// there (2026-12-31: each run read everyone again, about 5 times a day).
+const DEVICES_KEEP_MS = 20 * 3_600_000;
 
 /** A read that was refused; `db` and `status` say where and why. */
 class ReadError extends Error {
@@ -451,6 +455,14 @@ async function slotLearners(token, places, home, state, now, dry) {
   const fields = ['streak', 'lastActivityDate'];
   try {
     const candidates = await activeLearners(places, since, fields);
+    if (devicesKnown(home, state, now)) {
+      const users = await knownLearners(token, home, candidates.map((item) => item.id), dry).catch((problem) => {
+        if (mainIsOut(problem)) throw problem;
+        console.warn(`Reminder copies not used: ${problem?.message ?? problem}`); // everyone is read, as in the morning
+        return null;
+      });
+      if (users) return { candidates, users, mainOut: false, copied: false };
+    }
     const users = await usersWithDevices(token, candidates.map((item) => item.id), ['webPush', 'preferences.notification_preferences']);
     const copied = home.own && !dry && (await saveCopies(home, users));
     if (home.own && !dry) await savePostAudience(home, users, now);
@@ -462,6 +474,27 @@ async function slotLearners(token, places, home, state, now, dry) {
     const candidates = await activeLearners(others, since, fields);
     return { candidates, users: await readCopies(home, candidates.map((item) => item.id)), mainOut: true, copied: false };
   }
+}
+
+const devicesKnown = (home, state, now) => home.own && now - Number(state.copiedAt) >= 0 && now - Number(state.copiedAt) < DEVICES_KEEP_MS;
+
+/**
+ * Devices from the copy, switches from the main project: only of learners who have a device to alert, so a
+ * reminder switched off counts at once. Learners with no copy yet (new, or back after a while) are read whole.
+ */
+async function knownLearners(token, home, ids, dry) {
+  const users = await readCopies(home, ids);
+  const reachable = ids.filter((id) => devicesFor(users.get(id)).length);
+  const [switches, others] = await Promise.all([
+    getMany(token, 'users', reachable, ['preferences.notification_preferences']),
+    usersWithDevices(token, ids.filter((id) => !users.has(id)), ['webPush', 'preferences.notification_preferences']),
+  ]);
+  const before = new Map(reachable.map((id) => [id, copyOf(users.get(id))]));
+  for (const [id, user] of switches) users.set(id, { webPush: users.get(id).webPush, preferences: user.preferences });
+  for (const [id, user] of others) users.set(id, user);
+  const changed = new Map([...users].filter(([id, user]) => others.has(id) || (before.has(id) && before.get(id) !== copyOf(user))));
+  if (changed.size && !dry) await saveCopies(home, changed);
+  return users;
 }
 
 /** The quest ticks, kept only in the main project: none when it cannot be read. */
@@ -503,6 +536,9 @@ async function slotsJob(token, places, now, { via, force, dry, noSend }) {
   const sent = new Set(force ? [] : keysIn(state));
   // One read is all an hour with nothing to send costs.
   if (!noSend && !openSlotKeys(now, zonesIn(state), hoursIn(state)).some((key) => !sent.has(key))) return { skipped: 'nothing to send at this hour', jobs: [] };
+
+  // The daily look at who is where: the morning's reminders have just done the same.
+  if (noSend && devicesKnown(home, state, now)) return { skipped: 'known since this morning', jobs: [] };
 
   const { candidates, users, mainOut, copied } = await slotLearners(token, places, home, state, now, dry);
   const seenZones = new Set();

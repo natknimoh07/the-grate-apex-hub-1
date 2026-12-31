@@ -364,13 +364,20 @@ export function watchMyRaces(uid: string, onRooms: (rooms: RaceRoom[]) => void, 
     const subscribe = () => {
       if (stopped || mode !== target || generation !== currentGeneration) return;
       const targetDb = battleDb(target);
-      stopRooms = onSnapshot(query(collection(targetDb, 'battleRooms'), where('players', 'array-contains', uid)), (snap) => {
+      // Only the rooms still open: it used to read every battle this learner ever played each time the card
+      // showed. A database that can't answer that without its own index refuses it (no reads), and is asked as before.
+      const listen = (openOnly: boolean): (() => void) => onSnapshot(query(collection(targetDb, 'battleRooms'), where('players', 'array-contains', uid), ...(openOnly ? [where('open', '==', true)] : [])), (snap) => {
         onRooms(snap.docs.map((item) => item.data() as RaceRoom).filter((room) => room.open).sort((a, b) => b.createdAt - a.createdAt));
       }, (error) => {
+        if (openOnly && (error as { code?: string }).code === 'failed-precondition' && !stopped && mode === target && generation === currentGeneration) {
+          stopRooms = listen(false);
+          return;
+        }
         if (denied(error)) return startServer();
         reportQuota(error, target);
         onError(error);
       });
+      stopRooms = listen(true);
       stopStats = onSnapshot(doc(targetDb, 'battleStats', uid), (snap) => onStats(snap.exists() ? (snap.data() as RaceStats) : null), (error) => {
         if (denied(error)) return startServer();
         reportQuota(error, target);

@@ -27,6 +27,10 @@ const WEEK_CHECK_MS = 30 * 60_000; // notices a new week while the app stays ope
 // changed, so everyone's league table is up to date without reading anyone's leaderboard entry.
 // A write, no reads (20 s, not 2 min: owner, 2026-11-14, the table should feel live).
 const WEEKLY_XP_SAVE_MS = 20_000;
+// While XP keeps coming in (a quiz, a sprint) it is saved at most this often: each save is two reads and two
+// writes in grate-apex-3, and a read for everyone looking at that table (2026-12-31).
+const WEEKLY_XP_GAP_MS = 90_000;
+let weeklyXpSavedAt = 0;
 
 let items: AppNotification[] = [];
 const listeners = new Set<() => void>();
@@ -65,7 +69,11 @@ export function LeaguePromotionWatcher() {
   const xp = useProgress().xp;
   useEffect(() => {
     if (!uid || !league) return;
-    const timer = setTimeout(() => void saveWeeklyLeagueXp(league, username).catch(() => {}), WEEKLY_XP_SAVE_MS);
+    const wait = Math.max(WEEKLY_XP_SAVE_MS, Math.min(WEEKLY_XP_GAP_MS, weeklyXpSavedAt + WEEKLY_XP_GAP_MS - Date.now()));
+    const timer = setTimeout(() => {
+      weeklyXpSavedAt = Date.now();
+      void saveWeeklyLeagueXp(league, username).catch(() => {});
+    }, wait);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `league` is followed through leagueKey
   }, [uid, xp, leagueKey, username]);
