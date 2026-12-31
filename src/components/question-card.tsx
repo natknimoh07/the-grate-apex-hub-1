@@ -81,6 +81,8 @@ type QuestionCardProps = {
   onClear?: () => void;
   /** Practice: a lightning "Stamp a friend" button under the answer. */
   stampable?: boolean;
+  /** A word of encouragement before a hard question is answered (data/two-voices.ts). */
+  nudge?: string;
   /** Right answers in a row, shown as part of the answer (run-pulse.tsx). */
   run?: RunView | null;
 };
@@ -162,6 +164,7 @@ export function QuestionCard({
   guessed = false,
   stampable = false,
   onClear,
+  nudge,
   run = null,
 }: QuestionCardProps) {
   const styles = useThemedStyles(createStyles);
@@ -252,6 +255,7 @@ export function QuestionCard({
           {question.clinical ? <Pill label="Clinical" tone="success" /> : null}
         </View>
       ) : null}
+      {nudge && !revealed && !compact ? <Text style={styles.nudge}>{nudge}</Text> : null}
 
       {((question.type === 'choice' && !question.find && question.micro?.drill !== 'work' && question.micro?.drill !== 'tap') || question.type === 'multi') && (
         <OptionsInput
@@ -761,6 +765,7 @@ function createStyles(colors: ThemeColors) {
     prompt: { ...Type.title3, fontSize: 19, lineHeight: 27, marginBottom: 16, color: colors.text },
     promptCompact: { fontSize: 20, lineHeight: 28 },
     meta: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: -6, marginBottom: 14 },
+    nudge: { ...Type.callout, color: colors.primaryText, marginTop: -4, marginBottom: 12 },
     hint: { fontSize: 13, color: colors.textTertiary, marginBottom: 10, lineHeight: 18 },
 
     option: {

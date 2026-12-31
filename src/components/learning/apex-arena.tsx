@@ -10,23 +10,27 @@ import { Text } from '@/components/ui/text';
 import { isWeb, webStyle } from '@/components/ui/web';
 import { SPRING } from '@/constants/motion';
 import { Type } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { ARENA_COLORS } from '@/data/battle-arena-colors';
+import { FixedPalette, useTheme } from '@/hooks/use-theme';
 
 // The Apex Challenge arena (its lit stage, the 3-2-1 countdown and the rule
 // rows), shared by the Apex Challenge screen and course Apex runs.
 
+// Always in the arena's own dark colours (FixedPalette), whatever the learner's theme: light Legacy themes
+// lent it see-through cards, which came out grey (owner, 2026-12-31).
 // The arena: a deep stage lit from above by gold rays, with a slow pulse
 // behind the content. Deliberately unlike a lesson quiz. `intensity`
 // dims the light while questions are on screen, so reading stays easy.
 export function Arena({ children, scroll = true, intensity = 'high' }: { children: ReactNode; scroll?: boolean; intensity?: 'high' | 'low' }) {
-  const colors = useTheme();
   const tabBarScroll = useTabBarScroll();
   const inner = <View style={styles.inner}>{children}</View>;
   return (
-    <View style={[styles.arena, { backgroundColor: colors.apexBackground }]}>
-      <ArenaLight intensity={intensity} />
-      {scroll ? <ScrollView {...tabBarScroll} contentContainerStyle={styles.scroll}>{inner}</ScrollView> : <View style={styles.scroll}>{inner}</View>}
-    </View>
+    <FixedPalette value={ARENA_COLORS}>
+      <View style={[styles.arena, { backgroundColor: ARENA_COLORS.apexBackground }]}>
+        <ArenaLight intensity={intensity} />
+        {scroll ? <ScrollView {...tabBarScroll} contentContainerStyle={styles.scroll}>{inner}</ScrollView> : <View style={styles.scroll}>{inner}</View>}
+      </View>
+    </FixedPalette>
   );
 }
 

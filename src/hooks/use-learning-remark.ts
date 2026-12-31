@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { getCompliment } from '@/data/compliments';
 import { getLearningRemark } from '@/data/remarks';
+import type { Voice } from '@/data/two-voices';
 
 // Learning remarks and pace compliments rotate with persistent usage
 // tracking, so the same remark does not repeat when alternatives exist.
@@ -47,14 +48,14 @@ export function useRotatingRemark(viewKey: string, percentage: number, weakConce
   return remark;
 }
 
-export function useRotatingCompliment(viewKey: string, topic: string, percentage: number, seconds: number | null) {
+export function useRotatingCompliment(viewKey: string, topic: string, percentage: number, seconds: number | null, voice: Voice = 'english') {
   const [message, setMessage] = useState('');
   useEffect(() => {
     if (seconds === null) return;
     let cancelled = false;
     void (async () => {
       const usage = await readUsage(COMPLIMENT_USAGE_KEY);
-      const selected = getCompliment(topic, percentage, seconds, usage);
+      const selected = getCompliment(topic, percentage, seconds, usage, voice);
       try {
         await AsyncStorage.setItem(
           COMPLIMENT_USAGE_KEY,

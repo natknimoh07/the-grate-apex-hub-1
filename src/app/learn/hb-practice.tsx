@@ -11,6 +11,7 @@ import { ApexWordmark } from '@/components/motion/apex-wordmark';
 import { type FeedbackMode, QuestionSession, type SessionProgress, type SessionResult } from '@/components/learning/question-session';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/interactive';
+import { ARENA_COLORS } from '@/data/battle-arena-colors';
 import { deleteQuizDraft, getQuizDraft, type QuizDraft, saveQuizDraft } from '@/data/quiz-drafts';
 import { Pill } from '@/components/ui/pill';
 import { Screen } from '@/components/ui/screen';
@@ -593,7 +594,7 @@ function createStyles(colors: ThemeColors) {
     header: { gap: 4, marginBottom: 10 },
     boost: { flexDirection: 'row', marginTop: 4 },
     apexKicker: { ...Type.overline, letterSpacing: 1.6, color: '#FDC00A', textAlign: 'center' },
-    apexLead: { fontSize: 18, fontWeight: '700', textAlign: 'center', lineHeight: 26, color: colors.apexText },
+    apexLead: { fontSize: 18, fontWeight: '700', textAlign: 'center', lineHeight: 26, color: ARENA_COLORS.apexText },
     apexRules: { gap: 12, padding: 18, borderRadius: 18, borderWidth: 1, borderColor: 'rgba(253,192,10,0.28)', backgroundColor: 'rgba(10,20,60,0.55)' },
     apexActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 8 },
     title: { ...Type.title2, color: colors.text },

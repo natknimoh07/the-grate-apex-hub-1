@@ -83,3 +83,8 @@ test('the page is reached from everywhere, and hidden from the menus', () => {
   assert.match(read('src/data/battle-start.ts'), /\/social\/new-battle\?t=/);
   assert.match(read('src/components/social/battles-card.tsx'), /router\.replace\(`\/social\/new-battle\?t=/, 'older links to ?battle= still work');
 });
+
+test('the Apex Challenge arena keeps its own dark colours in every theme too', () => {
+  assert.match(read('src/components/learning/apex-arena.tsx'), /<FixedPalette value=\{ARENA_COLORS\}>/);
+  for (const file of ['src/app/learn/apex.tsx', 'src/app/learn/hb-practice.tsx', 'src/components/learning/apex-run.tsx']) assert.match(read(file), /ARENA_COLORS/, file);
+});

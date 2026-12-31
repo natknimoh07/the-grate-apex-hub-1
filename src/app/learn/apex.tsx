@@ -17,6 +17,7 @@ import { Interactive } from '@/components/ui/interactive';
 import { isWeb, webStyle } from '@/components/ui/web';
 import { XpToast, type XpReward } from '@/components/xp-toast';
 import { Type } from '@/constants/theme';
+import { ARENA_COLORS } from '@/data/battle-arena-colors';
 import { courseCatalog, getCourseInfo, getCourseTopics, getTopicQuestions } from '@/data/curriculum';
 import { logSessionStart, submitQuiz, type QuizOutcome } from '@/data/learning/actions';
 import { APEX } from '@/data/learning/apex';
@@ -56,7 +57,7 @@ export default function ApexRoute() {
 }
 
 function ApexArena({ courseId, available }: { courseId?: string; available: string[] }) {
-  const colors = useTheme();
+  const colors = ARENA_COLORS;
   const { inputs } = useLearning();
   const [phase, setPhase] = useState<Phase>('intro');
   const [items, setItems] = useState<SelectedQuestion[]>([]);

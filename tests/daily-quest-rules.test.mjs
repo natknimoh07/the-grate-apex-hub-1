@@ -117,7 +117,7 @@ describe('The day\'s reminder slots', () => {
 
   it('asks about each habit once, in its own slot, and skips what is done', () => {
     const morning = slotMessage('morning', base);
-    assert.match(morning.title, /Daily 10/);
+    assert.match(`${morning.title} ${morning.body}`, /Daily 10/);
     assert.equal(slotMessage('morning', { ...base, synced: { quests: { day: base.today, done: ['daily'] } } }), null);
     // yesterday's ticks do not count today
     assert.ok(slotMessage('morning', { ...base, synced: { quests: { day: '2026-12-21', done: ['daily'] } } }));
@@ -133,10 +133,10 @@ describe('The day\'s reminder slots', () => {
 
   it('evening: the streak first, then the stamp, and nothing once stamped', () => {
     const atRisk = slotMessage('evening', { ...base, lastActivityDate: '2026-12-21' });
-    assert.match(atRisk.title, /4-day streak is at risk/);
+    assert.match(atRisk.title, /4-day streak/);
     assert.equal(atRisk.kind, 'streakReminders');
     const stamp = slotMessage('evening', base);
-    assert.match(stamp.title, /stamped a friend/);
+    assert.match(stamp.title, /stamp(ed)? (a|your) friend/);
     assert.match(slotMessage('evening', { ...base, synced: { stampStreak: { last: '2026-12-21', count: 3, start: '2026-12-19' } } }).body, /3-day stamp streak/);
     assert.equal(slotMessage('evening', { ...base, synced: { stampStreak: { last: '2026-12-22', count: 3, start: '2026-12-20' } } }), null);
     assert.equal(slotMessage('evening', { ...base, synced: { quests: { day: base.today, done: ['stamp'] } } }), null);

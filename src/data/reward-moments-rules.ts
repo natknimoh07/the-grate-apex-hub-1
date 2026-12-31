@@ -11,6 +11,7 @@ import { bagContents, type BagStep } from '@/data/learning/quest-rules';
 import { addDays, daysBetween, MAX_FREEZES, RESTORE_COST, RESTORE_DAYS, type LostStreak } from '@/data/learning/streak-rules';
 import { type WeeklyChallenge, weeklyLeft } from '@/data/learning/weekly-rules';
 import { BADGE_QUESTS, monthName } from '@/data/monthly-badge-rules';
+import { dayVoice, say } from '@/data/two-voices';
 
 export const DAILY_MAX = 4;
 export const STUDY_MAX = 2;
@@ -124,24 +125,28 @@ export function restoreDaysLeft(lost: LostStreak, today: string) {
 }
 
 export function momentWords(moment: RewardMoment, { today, balance }: { today: string; balance: number | null }): { title: string; body: string } {
+  // Streaks are said in pidgin on half of the days (data/two-voices.ts). What costs coins, and how things work, stays in English.
+  const voice = dayVoice(today, 'evening');
   switch (moment.kind) {
     case 'streak': {
       const title = `${moment.streak}-day streak`;
-      if (moment.freezesUsed > 0) return { title, body: `${moment.freezesUsed === 1 ? 'A freeze covered the day' : `${moment.freezesUsed} freezes covered the days`} you missed.` };
-      if (!moment.isNew) return { title, body: 'Study a little every day to keep it going.' };
-      return { title, body: moment.streak === 1 ? 'Day one. Study again tomorrow to make it two.' : 'You studied today, so it is safe until tomorrow night.' };
+      if (moment.freezesUsed > 0) return { title, body: say(voice, `${moment.freezesUsed === 1 ? 'A freeze covered the day' : `${moment.freezesUsed} freezes covered the days`} you missed.`, `${moment.freezesUsed === 1 ? 'A freeze cover the day' : `${moment.freezesUsed} freezes cover the days`} you miss.`) };
+      if (!moment.isNew) return { title, body: say(voice, 'Study a little every day to keep it going.', 'Learn small every day, make e no die.') };
+      return { title, body: moment.streak === 1
+        ? say(voice, 'Day one. Study again tomorrow to make it two.', 'Day one be this. Come learn tomorrow, make e turn two.')
+        : say(voice, 'You studied today, so it is safe until tomorrow night.', 'You learn today, so e safe till tomorrow night.') };
     }
     case 'freezeHolding':
       return {
         title: `${moment.missed === 1 ? 'A freeze is' : 'Freezes are'} holding your ${moment.streak}-day streak`,
-        body: `You missed ${days(moment.missed)}. Study today and your streak carries on.`,
+        body: say(voice, `You missed ${days(moment.missed)}. Study today and your streak carries on.`, `You miss ${days(moment.missed)}. Make you no let your streak die oo, do one quiz sharp.`),
       };
     case 'freezeEarned':
       return { title: 'You earned a streak freeze', body: 'You finished this week’s challenge. If you miss a day, the freeze saves your streak by itself.' };
     case 'badge':
       return { title: `You earned the ${monthName(moment.month)} badge`, body: `${BADGE_QUESTS} quests in one month. It is yours to keep.` };
     case 'friendQuest':
-      return { title: 'You two did it', body: `You and @${moment.name} earned ${moment.xp.toLocaleString()} XP together this week. That is ${moment.coins} Apex Coins each.` };
+      return { title: say(voice, 'You two did it', 'Chale, you two do am! 🎉'), body: `You and @${moment.name} earned ${moment.xp.toLocaleString()} XP together this week. That is ${moment.coins} Apex Coins each.` };
     case 'bag':
       if (moment.got) return { title: 'Inside your doctor’s bag', body: moment.step === 5 ? 'All five quests done. See you tomorrow.' : `Finish all five and it opens again: ${bagContents(5)}.` };
       return { title: 'Your doctor’s bag is ready', body: `${moment.step === 5 ? 'All five quests are done' : `${moment.step} quests are done`}. Inside: ${bagContents(moment.step)}.` };
