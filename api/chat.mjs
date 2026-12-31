@@ -172,6 +172,8 @@ export default async function handler(req, res) {
       else wait = wait == null ? ms : Math.min(wait, ms);
     }
   }
+  // The one log line that means a learner got no answer (limits another model covered are only warnings).
+  console.error(`Apex AI: no answer for the learner (${last})`, untimed ? '' : `back in ${Math.round((wait ?? 0) / 1000)}s`);
   if (last === 'busy') return res.status(503).json({ error: busyMessage(untimed ? null : wait), code: 'busy' });
   if (last === 'blocked') return res.status(422).json({ error: 'The AI could not answer that. Try rewording your message.', code: 'blocked' });
   return res.status(502).json({ error: 'The AI could not answer right now. Please try again.', code: 'upstream' });
