@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { Icon } from '@/components/ui/icon';
@@ -9,7 +9,7 @@ import { Sheet } from '@/components/ui/sheet';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { SET_COUNTS } from '@/data/practice-modes';
-import { loadSeenPools, poolState } from '@/data/question-rotation';
+import { useSeenPools } from '@/data/question-rotation';
 import { findPractice, resumeHref, resumeLabel, useQuizDrafts } from '@/hooks/use-quiz-drafts';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
@@ -26,13 +26,7 @@ export function QuestionSetsSheet({ visible, onClose, courseId, sets, subtitle }
   const colors = useTheme();
   const drafts = useQuizDrafts();
   const [count, setCount] = useState('30');
-  const [, setLoaded] = useState(0);
-  useEffect(() => {
-    if (!visible) return;
-    let live = true;
-    void loadSeenPools().then(() => { if (live) setLoaded((value) => value + 1); });
-    return () => { live = false; };
-  }, [visible]);
+  const pools = useSeenPools();
 
   function open(set: QuestionSet) {
     onClose();
@@ -48,7 +42,7 @@ export function QuestionSetsSheet({ visible, onClose, courseId, sets, subtitle }
         <Text style={styles.note}>You get only new questions until a set is finished, then the ones you missed first.</Text>
         {sets.map((set) => {
           const saved = findPractice(drafts, courseId, set.id);
-          const done = Math.min(poolState(`${courseId}:set:${set.id}`)?.seen.length ?? 0, set.count);
+          const done = Math.min(pools[`${courseId}:set:${set.id}`]?.seen.length ?? 0, set.count);
           return (
             <Interactive key={set.id} onPress={() => open(set)} accessibilityRole="button" accessibilityLabel={`${set.name}, ${set.count} questions`} style={({ hovered }) => [styles.row, hovered && styles.rowHover]}>
               <View style={styles.flex}>

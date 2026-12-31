@@ -18,7 +18,7 @@ import { baseQuestionId } from '@/data/learning/rotation-rules';
 import { LEGACY_COURSES, type LegacyCourse, loadLegacyBank } from '@/data/legacy-study';
 import { PAST_TOPICS } from '@/data/past-question-topics';
 import { useQuestionHistory } from '@/data/question-history';
-import { loadSeenPools, poolState, seenInCourse } from '@/data/question-rotation';
+import { seenInCourse, useSeenPools } from '@/data/question-rotation';
 import type { QuizDraft } from '@/data/quiz-drafts';
 import { useAuth } from '@/hooks/use-auth';
 import { findPractice, resumeHref, resumeLabel, useQuizDrafts } from '@/hooks/use-quiz-drafts';
@@ -67,22 +67,16 @@ function useYields(courses: readonly LegacyCourse[]) {
 /** What the learner has answered in these courses: the answer history, and what the app remembers of each paper and topic. */
 function useAnswers(courses: readonly LegacyCourse[]): Answers {
   const history = useQuestionHistory();
-  const [remembered, setRemembered] = useState(0);
-  useEffect(() => {
-    let live = true;
-    void loadSeenPools().then(() => { if (live) setRemembered((now) => now + 1); });
-    return () => { live = false; };
-  }, []);
+  const pools = useSeenPools();
   return useMemo(() => {
-    void remembered; // the pools are kept outside React: this says they have arrived
     const latest = new Map<string, { at: number; right: boolean }>();
     for (const answer of history) {
       if (!answer.questionId.startsWith('legacy:')) continue;
       const id = baseQuestionId(answer.questionId);
       if ((latest.get(id)?.at ?? -1) <= answer.attemptedAt) latest.set(id, { at: answer.attemptedAt, right: answer.correct });
     }
-    return answersFrom(new Map([...latest].map(([id, value]) => [id, value.right])), courses.flatMap((course) => seenInCourse(course.id)));
-  }, [history, remembered, courses]);
+    return answersFrom(new Map([...latest].map(([id, value]) => [id, value.right])), courses.flatMap((course) => seenInCourse(pools, course.id)));
+  }, [history, pools, courses]);
 }
 
 const HIGH_YIELD_DRAFT = /^hb:([^:]+):(paper|topic)-(?!mock-)(.+)$/;
@@ -103,6 +97,7 @@ function latestDraft(drafts: readonly QuizDraft[], courses: readonly LegacyCours
 /** Opens a topic or paper: straight back into an unfinished one, else the sheet that asks how many. */
 function useSitting(drafts: QuizDraft[], answers: Answers) {
   const [sitting, setSitting] = useState<Sitting | null>(null);
+  const pools = useSeenPools();
   const draftOf = (course: LegacyCourse, kind: 'topic' | 'paper', id: string) => findPractice(drafts, course.id, `${kind}-${id}`);
   const open = (course: LegacyCourse, kind: 'topic' | 'paper', item: YieldTopic | YieldPaper) => {
     const saved = draftOf(course, kind, item.id);
@@ -112,7 +107,7 @@ function useSitting(drafts: QuizDraft[], answers: Answers) {
       title: item.title,
       course: 'detail' in item && item.detail ? `${course.name} · ${item.detail}` : course.name,
       value: standing(item.ids, answers),
-      thisRound: poolState(`${course.id}:${kind === 'paper' ? 'set' : 'topic'}:${item.id}`)?.seen.length ?? 0,
+      thisRound: pools[`${course.id}:${kind === 'paper' ? 'set' : 'topic'}:${item.id}`]?.seen.length ?? 0,
       start: (size) => router.push(kind === 'paper'
         ? routes.legacyPractice({ course: course.id, set: item.id, exam: true, setCount: size || undefined })
         : routes.legacyPractice({ course: course.id, pastTopic: item.id, pastTopicCount: size })),

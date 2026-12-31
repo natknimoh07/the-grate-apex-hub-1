@@ -7,8 +7,9 @@
 // Not used where repeating is the point: spaced review, Daily 10, your weakest 20, sprints, the
 // confused-pairs drill, "practise wrong answers" and fixed mock papers.
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useSyncExternalStore } from 'react';
 
-import { saveSynced, syncedValue } from '@/data/account-sync';
+import { progressCopy, saveSynced, syncedValue } from '@/data/account-sync';
 import { baseQuestionId, mergeStores, type PoolState, type PoolStore } from '@/data/learning/rotation-rules';
 
 // ── The store: this device, merged with the account ────────────────────
@@ -18,7 +19,9 @@ const SYNC = 'seenPools';
 const MAX_POOLS = 400;
 type Wire = Record<string, { r: number; s: string }>;
 
+// Never changed in place: every change makes a new object, which is how screens notice (useSeenPools).
 let store: PoolStore = {};
+const listeners = new Set<() => void>();
 let ready: Promise<PoolStore> | null = null;
 let loadedUid: string | null | undefined;
 
@@ -33,9 +36,14 @@ const fromWire = (value: unknown): PoolStore => {
   return out;
 };
 
+function change(next: PoolStore) {
+  store = next;
+  listeners.forEach((listener) => listener());
+}
+
 function persist() {
-  const keys = Object.keys(store);
-  if (keys.length > MAX_POOLS) for (const key of keys.slice(0, keys.length - MAX_POOLS)) delete store[key];
+  const entries = Object.entries(store);
+  if (entries.length > MAX_POOLS) change(Object.fromEntries(entries.slice(-MAX_POOLS)));
   void AsyncStorage.setItem(KEY, JSON.stringify(toWire(store))).catch(() => undefined);
   saveSynced(SYNC, toWire(store));
 }
@@ -46,12 +54,14 @@ export function loadSeenPools(uid?: string | null): Promise<PoolStore> {
   loadedUid = uid;
   ready = (async () => {
     const local = fromWire(JSON.parse((await AsyncStorage.getItem(KEY).catch(() => null)) ?? '{}'));
-    store = mergeStores(store, local);
+    change(mergeStores(store, local));
     const remote = await syncedValue<Wire>(SYNC).catch(() => undefined);
     if (remote) {
       const before = JSON.stringify(toWire(store));
-      store = mergeStores(store, fromWire(remote));
+      change(mergeStores(store, fromWire(remote)));
       if (JSON.stringify(toWire(store)) !== before) persist();
+    } else if (!(await progressCopy().catch(() => null))) {
+      ready = null; // the account could not be read: the next screen that needs it asks again
     }
     return store;
   })();
@@ -79,16 +89,31 @@ export async function rememberDraw(seed: string, ids: readonly string[]) {
 
 export const poolState = (poolKey: string): PoolState | undefined => store[poolKey];
 
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  void loadSeenPools();
+  return () => { listeners.delete(listener); };
+}
+
+/**
+ * What is remembered, for a screen that shows it: it is drawn again when the account's copy arrives. A screen must
+ * use this, never poolState(): React Compiler can't see that something outside React changed, so on a new device
+ * the page kept showing nothing answered (2026-12-31).
+ */
+export function useSeenPools(): PoolStore {
+  return useSyncExternalStore(subscribe, () => store, () => store);
+}
+
 /** Every question of a course answered this round in any of its pools (Apex High Yield's progress). */
-export function seenInCourse(courseId: string): string[] {
-  return Object.entries(store).flatMap(([key, state]) => (key.startsWith(`${courseId}:`) ? state.seen : []));
+export function seenInCourse(pools: PoolStore, courseId: string): string[] {
+  return Object.entries(pools).flatMap(([key, state]) => (key.startsWith(`${courseId}:`) ? state.seen : []));
 }
 
 /** Saves where a pool stands after a draw (a new round resets what was answered). */
 export function savePoolState(poolKey: string, next: PoolState) {
   const current = store[poolKey];
   if (current && current.round === next.round && current.seen.length === next.seen.length) return;
-  store[poolKey] = next;
+  change({ ...store, [poolKey]: next });
   persist();
 }
 
@@ -99,7 +124,7 @@ export function markSeen(poolKey: string, ids: readonly string[]) {
   const have = new Set(current.seen);
   const added = base.filter((id) => !have.has(id));
   if (!added.length) return;
-  store[poolKey] = { round: current.round, seen: [...current.seen, ...new Set(added)] };
+  change({ ...store, [poolKey]: { round: current.round, seen: [...current.seen, ...new Set(added)] } });
   persist();
 }
 
@@ -111,4 +136,4 @@ export function resetSeenPoolsForTests() {
 }
 
 export { baseIdsOf, baseQuestionId, drawFromPool, inDrawOrder, missedBaseIds, rotationNote } from '@/data/learning/rotation-rules';
-export type { Draw, PoolState } from '@/data/learning/rotation-rules';
+export type { Draw, PoolState, PoolStore } from '@/data/learning/rotation-rules';

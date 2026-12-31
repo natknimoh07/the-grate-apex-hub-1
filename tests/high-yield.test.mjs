@@ -83,3 +83,18 @@ test('a course has its own page, so Back goes home, course, questions one step a
   assert.match(read('src/app/learn/past-questions.tsx'), /<Redirect href=\{routes\.highYield\(course/, 'older links with ?course= still work');
   assert.match(read('src/app/learn/hb-practice.tsx'), /const home: Href = highYield \? routes\.highYield/);
 });
+
+// Owner, 2026-12-31: "fix the progress not showing the first time too". React Compiler skipped the redraw when the
+// account's answers arrived, because the screens read them from a plain variable.
+test('screens that show what has been answered follow the store, so they redraw when it arrives', () => {
+  for (const file of ['src/components/learning/high-yield-pages.tsx', 'src/components/learning/question-sets-sheet.tsx']) {
+    assert.match(read(file), /= useSeenPools\(\);/, file);
+    assert.doesNotMatch(read(file), /poolState\(|loadSeenPools/, `${file} must not read the store behind React's back`);
+  }
+  const store = read('src/data/question-rotation.ts');
+  assert.match(store, /useSyncExternalStore\(subscribe, \(\) => store/);
+  assert.doesNotMatch(store, /store\[[^\]]+\] = |delete store\[/, 'the store is replaced, never changed in place');
+  assert.equal(store.match(/^ *store = /gm).length, 2, 'only change() and the test hook replace it');
+  // The stamp streak had the same fault: it stayed 0 on the quest card and in the bell.
+  assert.match(read('src/data/stamp-streak.ts'), /useSyncExternalStore\(follow, standing, standing\)/);
+});
