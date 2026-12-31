@@ -528,7 +528,7 @@ const compliments: Record<
 const pidginCompliments: Record<TimeCategory, { strong: string[]; growing: string[] }> = {
   lightning: {
     strong: [
-      'Eii, you fast pass light! You barb {topic}.',
+      'Eii, you fast pass light! You barb {topic}. ⚡',
       'You finish sharp, and you get am right. {topic} be your thing.',
     ],
     growing: [
@@ -538,7 +538,7 @@ const pidginCompliments: Record<TimeCategory, { strong: string[]; growing: strin
   },
   fast: {
     strong: [
-      'Sharp work! You know {topic} well.',
+      'Sharp work! You know {topic} well. 🎯',
       'You no waste time at all. {topic} dey your head.',
     ],
     growing: [
@@ -549,7 +549,7 @@ const pidginCompliments: Record<TimeCategory, { strong: string[]; growing: strin
   steady: {
     strong: [
       'You take your time, you get {topic} right. That be how to do am.',
-      'Steady work. {topic} dey your head now.',
+      'Steady work. {topic} dey your head now. 🧠',
     ],
     growing: [
       'Your pace good. Small more practice, {topic} go enter.',
@@ -559,7 +559,7 @@ const pidginCompliments: Record<TimeCategory, { strong: string[]; growing: strin
   careful: {
     strong: [
       'You no rush am, and e pay. You know {topic}.',
-      'You think am well. {topic} no dey worry you.',
+      'You think am well. {topic} no dey worry you. 👏',
     ],
     growing: [
       'You take your time, that one good. Read {topic} small again.',
@@ -568,11 +568,11 @@ const pidginCompliments: Record<TimeCategory, { strong: string[]; growing: strin
   },
   persistent: {
     strong: [
-      'You stay with {topic} and you get am. Respect.',
+      'You stay with {topic} and you get am. Respect. 🫡',
       'You take time, you do {topic} well. Chale, you try.',
     ],
     growing: [
-      '{topic} hard small, but you no run. You go fit.',
+      '{topic} hard small, but you no run. You go fit. 💪',
       'You stay with {topic} till the end. That be how people dey pass.',
     ],
   },

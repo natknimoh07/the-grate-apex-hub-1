@@ -63,13 +63,13 @@ export function buildNotifications({ memory, events, streak, lastActivityDate, x
   if (quest) {
     const day = dayKey(now);
     if (!quest.dailyDone && quest.dailyPossible && hour >= QUEST_ASK_FROM.daily) {
-      items.push({ id: `quest-daily-${day}`, group: 'learning', ...inVoice('daily', { title: 'Have you done your Daily 10 today?', body: 'Ten mixed questions on what you are about to forget. Takes about three minutes.' }, { title: 'Chale, how far?', body: 'You learn finish anaa you still dey top? Your Daily 10 dey wait, three minutes and you finish.' }), at: today + QUEST_ASK_FROM.daily * 3_600_000, href: '/learn?open=daily' as Href, icon: 'reinforce', tone: 'primary' });
+      items.push({ id: `quest-daily-${day}`, group: 'learning', ...inVoice('daily', { title: 'Have you done your Daily 10 today?', body: 'Ten mixed questions on what you are about to forget. Takes about three minutes.' }, { title: 'Chale, how far? 👋', body: 'You learn finish anaa you still dey top? Your Daily 10 dey wait, three minutes and you finish.' }), at: today + QUEST_ASK_FROM.daily * 3_600_000, href: '/learn?open=daily' as Href, icon: 'reinforce', tone: 'primary' });
     }
     if (!quest.weakestDone && (quest.weakestLeft ?? 0) > 0 && hour >= QUEST_ASK_FROM.weakest) {
-      items.push({ id: `quest-weakest-${day}`, group: 'learning', ...inVoice('weakest', { title: 'Have you practised your weakest 20?', body: 'The questions you miss most are waiting. A few minutes now makes them stick.' }, { title: 'Your weakest 20 dey wait', body: 'These questions hard small, but you go fit. Do them now, e go stick.' }), at: today + QUEST_ASK_FROM.weakest * 3_600_000, href: '/learn?open=weakest' as Href, icon: 'challenge', tone: 'warning' });
+      items.push({ id: `quest-weakest-${day}`, group: 'learning', ...inVoice('weakest', { title: 'Have you practised your weakest 20?', body: 'The questions you miss most are waiting. A few minutes now makes them stick.' }, { title: 'Your weakest 20 dey wait 🎯', body: 'These questions hard small, but you go fit. Do them now, e go stick.' }), at: today + QUEST_ASK_FROM.weakest * 3_600_000, href: '/learn?open=weakest' as Href, icon: 'challenge', tone: 'warning' });
     }
     if (!quest.stampDone && hour >= QUEST_ASK_FROM.stamp) {
-      items.push({ id: `quest-stamp-${day}`, group: 'learning', ...inVoice('evening', { title: 'Have you stamped a friend today?', body: 'Send a friend a question. Stamp every day for more XP each time.' }, { title: 'You stamp your friend today anaa?', body: 'Send one question give your friend. Stamp every day, the XP go dey rise.' }), at: today + QUEST_ASK_FROM.stamp * 3_600_000, href: '/social' as Href, icon: 'sparkle', tone: 'gold' });
+      items.push({ id: `quest-stamp-${day}`, group: 'learning', ...inVoice('evening', { title: 'Have you stamped a friend today?', body: 'Send a friend a question. Stamp every day for more XP each time.' }, { title: 'You stamp your friend today anaa? 👀', body: 'Send one question give your friend. Stamp every day, the XP go dey rise.' }), at: today + QUEST_ASK_FROM.stamp * 3_600_000, href: '/social' as Href, icon: 'sparkle', tone: 'gold' });
     }
   }
   const concepts = Array.from(memory.concepts.values()).filter((concept) => concept.dueAt !== null);
@@ -81,7 +81,7 @@ export function buildNotifications({ memory, events, streak, lastActivityDate, x
     items.push({
       id: `due-${dayKey(now)}`,
       group: 'learning',
-      title: say(dayVoice(dayKey(now), 'review'), 'Your next reinforcement is ready.', 'Your review dey wait'),
+      title: say(dayVoice(dayKey(now), 'review'), 'Your next reinforcement is ready.', 'Your review dey wait 🧠'),
       body: `${dueToday.length} concept${dueToday.length === 1 ? '' : 's'} due today${overdue.length ? ` · ${overdue.length} overdue` : ''}. ${say(dayVoice(dayKey(now), 'review'), 'Reviewing now protects your mastery.', 'Do am now, make you no forget.')}`,
       at: today,
       href: routes.review({ focus: 'due' }),
@@ -110,7 +110,7 @@ export function buildNotifications({ memory, events, streak, lastActivityDate, x
     items.push({
       id: `streak-${dayKey(now)}`,
       group: 'learning',
-      ...inVoice('evening', { title: 'Keep the momentum.', body: `Complete a lesson today to keep your ${streak}-day streak.` }, { title: `Your ${streak}-day streak`, body: 'Make you no let your streak die oo, do one quiz sharp.' }),
+      ...inVoice('evening', { title: 'Keep the momentum.', body: `Complete a lesson today to keep your ${streak}-day streak.` }, { title: `Your ${streak}-day streak 🔥`, body: 'Make you no let your streak die oo, do one quiz sharp.' }),
       at: today,
       href: routes.learn(),
       icon: 'streak',

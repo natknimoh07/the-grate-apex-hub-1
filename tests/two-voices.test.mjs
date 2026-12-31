@@ -28,16 +28,18 @@ test('the voices take turns, so it is half and half', () => {
   }
 });
 
+const plain = (text) => text.replace(/\s?\p{Extended_Pictographic}/gu, '');
+
 test('the owner\u2019s five lines are in the app, word for word', () => {
   const five = streakCheer(5, 0, 'pidgin');
-  assert.equal(`${five.title} ${five.text}`, 'You get five in a row! Chale, you dey bee.');
-  assert.ok([...hardQuestionLines(['a'], 1).values()].includes('This question e hard small, but you go fit.'));
+  assert.equal(plain(`${five.title} ${five.text}`), 'You get five in a row! Chale, you dey bee.');
+  assert.deepEqual([...hardQuestionLines(['a'], 1).values()].map(plain), ['This question e hard small, but you go fit.']);
   const day = days.find((item) => dayVoice(item, 'evening') === 'pidgin');
   const holding = momentWords({ kind: 'freezeHolding', id: 'h', streak: 5, missed: 1, freezes: 1 }, { today: day, balance: 0 });
   assert.match(holding.body, /Make you no let your streak die oo, do one quiz sharp\./);
   const morning = days.find((item) => pidginDay(item, 'morning'));
   const alert = slotMessage('morning', { today: morning, lastActivityDate: morning, streak: 4, synced: {} });
-  assert.match(`${alert.title} ${alert.body}`, /^Chale, how far\? You learn finish anaa you still dey top\?/);
+  assert.match(plain(`${alert.title} ${alert.body}`), /^Chale, how far\? You learn finish anaa you still dey top\?/);
   assert.match(readFileSync('src/components/learning/exam-countdown-card.tsx', 'utf8'), /Exam dey come, so make we start learn now now\./);
 });
 
@@ -82,4 +84,26 @@ test('a hard question gets a word now and then, not every time', () => {
   assert.deepEqual([...lines.keys()], ['q0', 'q4', 'q8', 'q12', 'q16']);
   assert.equal(new Set(lines.values()).size, 2);
   assert.equal(voiceOf(0), 'english');
+});
+
+test('emojis: at most one to a remark, none when a run ends, and the English stays plain', () => {
+  const count = (text) => (text.match(/\p{Extended_Pictographic}/gu) ?? []).length;
+  for (const run of STREAK_MILESTONES) {
+    for (const seed of [0, 1]) {
+      const { title, text } = streakCheer(run, seed, 'pidgin');
+      assert.ok(count(title + text) <= 1, text);
+      assert.equal(count(Object.values(streakCheer(run, seed)).join(' ')), 0);
+    }
+  }
+  for (const right of [0, 6, 12, 16, 19, 20]) {
+    const { title, text } = recapCheer({ right, total: 20, longest: 5, voice: 'pidgin' });
+    assert.ok(count(title + text) <= 1, title);
+  }
+  for (const sitting of [0, 1]) assert.equal(count(runView([...rights(4), { right: false }], 0, sitting).note), 0);
+  for (const day of days) {
+    for (const slot of ['morning', 'midday', 'afternoon', 'evening']) {
+      const { title, body } = slotMessage(slot, { today: day, lastActivityDate: day, streak: 4, synced: {}, due: 9 });
+      assert.equal(count(title + body), pidginDay(day, slot) ? 1 : 0);
+    }
+  }
 });

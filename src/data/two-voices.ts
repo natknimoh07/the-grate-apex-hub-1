@@ -36,6 +36,6 @@ export function hardQuestionLines(hard: readonly string[], sitting: number): Map
   return new Map(
     hard
       .filter((_, index) => index % NUDGE_EVERY === 0)
-      .map((id, turn) => [id, say(voiceOf(sitting + turn), 'A harder one. Take your time, you can do this.', 'This question e hard small, but you go fit.')])
+      .map((id, turn) => [id, say(voiceOf(sitting + turn), 'A harder one. Take your time, you can do this.', 'This question e hard small, but you go fit. 💪')])
   );
 }

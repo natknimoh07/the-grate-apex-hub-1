@@ -49,7 +49,7 @@ export function ExamCountdownCard({
     : plan.phase === 'passed'
       ? 'Your exam date has passed'
       : plan.phase === 'exam-day'
-        ? say(voice, 'Exam day. Good luck!', 'Exam day. You go fit!')
+        ? say(voice, 'Exam day. Good luck!', 'Exam day. You go fit! 💪')
         : plan.daysLeft === 1
           ? 'Your exam is tomorrow'
           : `${plan.daysLeft} days to your exam`;
@@ -110,7 +110,7 @@ export function ExamCountdownCard({
           <Text style={styles.eyebrow}>EXAM COUNTDOWN</Text>
           <Text style={styles.title} accessibilityRole="header">{heading}</Text>
           <Text style={styles.sub}>{sub}</Text>
-          {plan?.phase === 'learn' ? <Text style={styles.sub}>{say(voice, 'Exams are coming. A little every day gets you there.', 'Exam dey come, so make we start learn now now.')}</Text> : null}
+          {plan?.phase === 'learn' ? <Text style={styles.sub}>{say(voice, 'Exams are coming. A little every day gets you there.', 'Exam dey come, so make we start learn now now. 📚')}</Text> : null}
         </View>
         {plan && !editing ? <Button label="Change date" variant="ghost" size="sm" onPress={() => setEditing(true)} /> : null}
       </View>

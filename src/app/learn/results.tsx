@@ -371,7 +371,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
       <Card style={styles.card}>
         <Text style={styles.kicker}>YOUR LEARNING REMARK</Text>
         <Text style={styles.body}>{remark || 'Analysing your performance…'}</Text>
-        <Text style={styles.body}>{recap.title}{/[.!?]$/.test(recap.title) ? '' : '.'} {recap.text}</Text>
+        <Text style={styles.body}>{recap.title}{/[.!?]/.test(recap.title) ? '' : '.'} {recap.text}</Text>
         <View style={styles.divider} />
         <Text style={styles.kicker}>YOUR PACE</Text>
         <Text style={styles.body}>{pace}</Text>

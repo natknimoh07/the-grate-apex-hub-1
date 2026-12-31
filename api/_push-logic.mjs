@@ -415,7 +415,7 @@ function slotReminder(slot, { today, lastActivityDate, streak, synced, due = 0, 
     return {
       title: 'Have you done your Daily 10?',
       body: 'Ten mixed questions, about three minutes. A good way to start the day.',
-      pidgin: { title: 'Chale, how far?', body: 'You learn finish anaa you still dey top? Your Daily 10 dey wait, three minutes and you finish.' },
+      pidgin: { title: 'Chale, how far? 👋', body: 'You learn finish anaa you still dey top? Your Daily 10 dey wait, three minutes and you finish.' },
       tag, kind: 'learningReminders', pref: 'dailyTenReminders', href: '/learn?open=daily&from=push',
       actions: [{ action: 'daily', title: 'Start Daily 10', href: '/learn?open=daily&from=push' }],
     };
@@ -425,7 +425,7 @@ function slotReminder(slot, { today, lastActivityDate, streak, synced, due = 0, 
     return {
       title: `${due} topics are due for review`,
       body: 'Have you done your spaced review? A few minutes now helps you remember them.',
-      pidgin: { title: `${due} topics dey wait for review`, body: 'Do am now, make you no forget. E no go keep long.' },
+      pidgin: { title: `${due} topics dey wait for review 🧠`, body: 'Do am now, make you no forget. E no go keep long.' },
       tag, kind: 'learningReminders', pref: 'reviewReminders', href: '/learn/review?focus=due&from=push', image: 'review',
       actions: [{ action: 'review', title: 'Review now', href: '/learn/review?focus=due&from=push' }],
     };
@@ -435,7 +435,7 @@ function slotReminder(slot, { today, lastActivityDate, streak, synced, due = 0, 
     return {
       title: 'Have you practised your weakest 20?',
       body: 'The questions you miss most are waiting for you. Twenty questions, then you are done for the day.',
-      pidgin: { title: 'Your weakest 20 dey wait', body: 'These questions hard small, but you go fit. Do them now, e go stick.' },
+      pidgin: { title: 'Your weakest 20 dey wait 🎯', body: 'These questions hard small, but you go fit. Do them now, e go stick.' },
       tag, kind: 'learningReminders', pref: 'weakestReminders', href: '/learn?open=weakest&from=push',
       actions: [{ action: 'weakest', title: 'Start weakest 20', href: '/learn?open=weakest&from=push' }],
     };
@@ -445,7 +445,7 @@ function slotReminder(slot, { today, lastActivityDate, streak, synced, due = 0, 
     return {
       title: `Your ${streak}-day streak is at risk`,
       body: 'Complete a lesson today to keep it going.',
-      pidgin: { title: `Your ${streak}-day streak`, body: 'Make you no let your streak die oo, do one quiz sharp.' },
+      pidgin: { title: `Your ${streak}-day streak 🔥`, body: 'Make you no let your streak die oo, do one quiz sharp.' },
       tag: `streak:${today}`, kind: 'streakReminders', pref: 'streakReminders', href: '/learn?from=push', image: 'streak',
       actions: [
         { action: 'study', title: 'Continue lesson', href: '/learn?from=push' },
@@ -461,7 +461,7 @@ function slotReminder(slot, { today, lastActivityDate, streak, synced, due = 0, 
     title: 'Have you stamped a friend today?',
     body: alive ? `Keep your ${stamp.count}-day stamp streak going: today's stamp is worth more XP.` : 'Send a friend a question. Stamp every day and each stamp earns more XP.',
     pidgin: {
-      title: 'You stamp your friend today anaa?',
+      title: 'You stamp your friend today anaa? 👀',
       body: alive ? `Make you no let your ${stamp.count}-day stamp streak die oo. Today's stamp get more XP.` : 'Send one question give your friend. Stamp every day, the XP go dey rise.',
     },
     tag, kind: 'learningReminders', pref: 'stampReminders', href: '/social?from=push',

@@ -24,18 +24,18 @@ const BY_MILESTONE: Record<number, string[]> = {
   50: ['Fifty right in one sitting. Superb.'],
 };
 
-// Student pidgin ("shark": someone who tops the class; "barb": to understand).
+// Student pidgin ("shark": someone who tops the class; "barb": to understand). An emoji on some, never two (owner, 2026-12-31: "do not overdo it").
 const PIDGIN_BY_MILESTONE: Record<number, string[]> = {
-  3: ['Chale, you start well.', 'You dey flow. No stop.'],
-  5: ['Chale, you dey bee.'],
-  7: ['You no dey miss at all.', 'You barb this one paa.'],
-  10: ['Chale, you be shark.'],
+  3: ['Chale, you start well. 👏', 'You dey flow. No stop.'],
+  5: ['Chale, you dey bee. 🔥'],
+  7: ['You no dey miss at all. 🎯', 'You barb this one paa.'],
+  10: ['Chale, you be shark. 🦈'],
   15: ['This one be exam level.'],
-  20: ['You no dey joke at all.'],
-  25: ['Herh, you sharp paa.'],
+  20: ['You no dey joke at all. 💪'],
+  25: ['Herh, you sharp paa. ⚡'],
   30: ['You learn hard, now e dey show.'],
-  40: ['Nobody fit stop you.'],
-  50: ['You be the real shark.'],
+  40: ['Nobody fit stop you. 🚀'],
+  50: ['You be the real shark. 🏆'],
 };
 const WORDS: Record<number, string> = { 3: 'three', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine', 10: 'ten' };
 
@@ -82,7 +82,7 @@ export function runView(results: readonly RunResult[], best: number, sitting = 0
   const voice = runVoice(run, sitting);
   const record = best >= RECORD_FROM && run === best + 1;
   const milestone = streakCheer(run, results.length, voice);
-  if (record) return { run, record, ended: 0, note: null, cheer: { title: runTitle(run, voice), text: say(voice, `Your longest run yet. The old one was ${best}.`, `This one be your longest run. The old one be ${best}.`) } };
+  if (record) return { run, record, ended: 0, note: null, cheer: { title: runTitle(run, voice), text: say(voice, `Your longest run yet. The old one was ${best}.`, `This one be your longest run. The old one be ${best}. 🏆`) } };
   // Said only when it means something: a quiz of several topics, with the whole run on one of them.
   const last = results.slice(-run);
   const topic = last[0].topic ?? null;
@@ -155,9 +155,9 @@ function pidginRecap(right: number, total: number, longest: number): Cheer {
   const percent = total > 0 ? Math.round((right / total) * 100) : 0;
   const run = longest >= 3 ? ` Your best run: ${longest} in a row.` : '';
   if (total === 0) return { title: 'You start!', text: 'Every card you look at dey count.' };
-  if (percent === 100) return { title: 'You get everything!', text: `Every one right. Chale, you be shark.${run}` };
-  if (percent >= 90) return { title: 'You dey bee!', text: `${right} of ${total}. E left small.${run}` };
-  if (percent >= 75) return { title: 'You do well!', text: `${right} of ${total} right. You dey barb am.${run}` };
+  if (percent === 100) return { title: 'You get everything! 🎉', text: `Every one right. Chale, you be shark.${run}` };
+  if (percent >= 90) return { title: 'You dey bee! 🔥', text: `${right} of ${total}. E left small.${run}` };
+  if (percent >= 75) return { title: 'You do well! 👏', text: `${right} of ${total} right. You dey barb am.${run}` };
   if (percent >= 50) return { title: 'You try!', text: `${right} of ${total} right. The ones you miss go come back make you learn am.${run}` };
-  return { title: 'You no give up!', text: `${right} of ${total} right. No worry, do am again, e go stick.${run}` };
+  return { title: 'You no give up! 💪', text: `${right} of ${total} right. No worry, do am again, e go stick.${run}` };
 }

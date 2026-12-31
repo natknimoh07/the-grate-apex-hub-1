@@ -146,7 +146,7 @@ export function momentWords(moment: RewardMoment, { today, balance }: { today: s
     case 'badge':
       return { title: `You earned the ${monthName(moment.month)} badge`, body: `${BADGE_QUESTS} quests in one month. It is yours to keep.` };
     case 'friendQuest':
-      return { title: say(voice, 'You two did it', 'Chale, you two do am!'), body: `You and @${moment.name} earned ${moment.xp.toLocaleString()} XP together this week. That is ${moment.coins} Apex Coins each.` };
+      return { title: say(voice, 'You two did it', 'Chale, you two do am! 🎉'), body: `You and @${moment.name} earned ${moment.xp.toLocaleString()} XP together this week. That is ${moment.coins} Apex Coins each.` };
     case 'bag':
       if (moment.got) return { title: 'Inside your doctor’s bag', body: moment.step === 5 ? 'All five quests done. See you tomorrow.' : `Finish all five and it opens again: ${bagContents(5)}.` };
       return { title: 'Your doctor’s bag is ready', body: `${moment.step === 5 ? 'All five quests are done' : `${moment.step} quests are done`}. Inside: ${bagContents(moment.step)}.` };
