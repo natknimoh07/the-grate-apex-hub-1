@@ -7,6 +7,7 @@ import { friendlyError } from '@/lib/errors';
 import { auth, db } from '@/lib/firebase';
 import { isInstalledPwa } from '@/lib/google-auth';
 import { API_BASE } from '@/lib/live-site';
+import { clearSpareRecords } from '@/lib/spare-store';
 
 // Firebase only deletes an account that signed in within the last 5 minutes
 // (otherwise "auth/requires-recent-login"). Check this BEFORE deleting any
@@ -77,6 +78,8 @@ async function clearLocalCache(userId: string) {
   } catch {
     // Leftover cache is harmless
   }
+  // Records that no longer fitted in the first storage (data/learning/cache-store.ts).
+  await clearSpareRecords(userId).catch(() => undefined);
 }
 
 export async function deleteMyAccount(options: { password?: string } = {}): Promise<{ error: string | null }> {

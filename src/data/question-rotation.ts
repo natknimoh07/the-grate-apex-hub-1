@@ -11,6 +11,8 @@ import { useSyncExternalStore } from 'react';
 
 import { progressCopy, saveSynced, syncedValue } from '@/data/account-sync';
 import { baseQuestionId, mergeStores, type PoolState, type PoolStore } from '@/data/learning/rotation-rules';
+import { readLearningCache, subscribeToLearningAuthChanges, writeLearningCache } from '@/data/learning-sync';
+import { auth } from '@/lib/firebase';
 
 // ── The store: this device, merged with the account ────────────────────
 
@@ -22,8 +24,10 @@ type Wire = Record<string, { r: number; s: string }>;
 // Never changed in place: every change makes a new object, which is how screens notice (useSeenPools).
 let store: PoolStore = {};
 const listeners = new Set<() => void>();
-let ready: Promise<PoolStore> | null = null;
-let loadedUid: string | null | undefined;
+let device: Promise<void> | null = null; // this device's copy has been read
+let ready: Promise<void> | null = null; // and the account's
+/** Whose answers `store` holds: null when signed out, undefined until the sign-in is known. */
+let owner: string | null | undefined;
 
 const toWire = (value: PoolStore): Wire => Object.fromEntries(Object.entries(value).map(([key, state]) => [key, { r: state.round, s: state.seen.join(' ') }]));
 const fromWire = (value: unknown): PoolStore => {
@@ -41,50 +45,95 @@ function change(next: PoolStore) {
   listeners.forEach((listener) => listener());
 }
 
-function persist() {
-  const entries = Object.entries(store);
-  if (entries.length > MAX_POOLS) change(Object.fromEntries(entries.slice(-MAX_POOLS)));
-  void AsyncStorage.setItem(KEY, JSON.stringify(toWire(store))).catch(() => undefined);
-  saveSynced(SYNC, toWire(store));
+/** Another learner on this device starts with nothing of the last one's. */
+function follow(uid: string | null) {
+  if (owner === uid) return;
+  owner = uid;
+  device = null;
+  ready = null;
+  change({});
 }
 
-/** Loads what this device and the account remember (once; later calls are instant). */
-export function loadSeenPools(uid?: string | null): Promise<PoolStore> {
-  if (ready && loadedUid === uid) return ready;
-  loadedUid = uid;
-  ready = (async () => {
-    const local = fromWire(JSON.parse((await AsyncStorage.getItem(KEY).catch(() => null)) ?? '{}'));
-    change(mergeStores(store, local));
-    const remote = await syncedValue<Wire>(SYNC).catch(() => undefined);
-    if (remote) {
-      const before = JSON.stringify(toWire(store));
-      change(mergeStores(store, fromWire(remote)));
-      if (JSON.stringify(toWire(store)) !== before) persist();
-    } else if (!(await progressCopy().catch(() => null))) {
-      ready = null; // the account could not be read: the next screen that needs it asks again
-    }
-    return store;
-  })();
-  return ready;
+const signedIn = () => auth.currentUser?.uid ?? null;
+const isStill = (uid: string) => owner === uid && signedIn() === uid;
+
+/**
+ * This learner's own copy of a record on this device. Until 2026-12-31 both records had no account in their name:
+ * that old copy goes once to the learner the device's other old records went to (readLearningCache), then is removed.
+ */
+async function readOwn<T>(key: string, uid: string): Promise<Record<string, T>> {
+  const saved = await readLearningCache(key).catch(() => null);
+  if (saved !== null && (await AsyncStorage.getItem(`${key}:${uid}`).catch(() => null)) === saved && (await AsyncStorage.getItem(key).catch(() => null)) === saved) {
+    await AsyncStorage.removeItem(key).catch(() => undefined);
+  }
+  try {
+    return (JSON.parse(saved ?? '{}') ?? {}) as Record<string, T>;
+  } catch {
+    return {}; // a damaged copy: the next save replaces it
+  }
+}
+
+// Read before it is saved: a resumed quiz marks answers before anything else asked for the pools, and saving then
+// would replace all of them with that one. The device's copy never waits for the account.
+function persist() {
+  const uid = owner;
+  if (!uid) return;
+  void readDevice(uid).then(() => {
+    if (!isStill(uid)) return;
+    const entries = Object.entries(store);
+    if (entries.length > MAX_POOLS) change(Object.fromEntries(entries.slice(-MAX_POOLS)));
+    void writeLearningCache(KEY, JSON.stringify(toWire(store))).catch(() => undefined);
+  });
+  void loadSeenPools().then(() => { if (isStill(uid)) saveSynced(SYNC, toWire(store)); });
+}
+
+const readDevice = (uid: string) => (device ??= readOwn(KEY, uid).then((saved) => {
+  if (isStill(uid)) change(mergeStores(store, fromWire(saved)));
+}));
+
+/** Loads what this device and the account remember of the signed-in learner (once; later calls are instant). */
+export async function loadSeenPools(): Promise<PoolStore> {
+  await auth.authStateReady();
+  follow(signedIn());
+  if (owner) await (ready ??= load(owner));
+  return store;
+}
+
+async function load(uid: string) {
+  await readDevice(uid);
+  const remote = await syncedValue<Wire>(SYNC).catch(() => undefined);
+  const reached = remote !== undefined || Boolean(await progressCopy().catch(() => null));
+  if (!isStill(uid)) return;
+  if (remote) {
+    const before = JSON.stringify(toWire(store));
+    change(mergeStores(store, fromWire(remote)));
+    if (JSON.stringify(toWire(store)) !== before) persist();
+  } else if (!reached) {
+    ready = null; // the account could not be read: the next screen that needs it asks again
+  }
 }
 
 // A draw is remembered for the attempt it was made for, so resuming an unfinished practice (or a screen
-// that opens twice) gets the same questions even though some of them are now marked as answered.
+// that opens twice) gets the same questions even though some of them are now marked as answered. Kept per account:
+// the seed is made from the link, so the same link opened by another learner has the same one.
 const DRAWS_KEY = 'grateapex_rotation_draws';
 const MAX_DRAWS = 30;
 
 export async function recallDraw(seed: string): Promise<string[] | null> {
-  const all = JSON.parse((await AsyncStorage.getItem(DRAWS_KEY).catch(() => null)) ?? '{}') as Record<string, string[]>;
-  return all[seed] ?? null;
+  const uid = signedIn();
+  return uid ? ((await readOwn<string[]>(DRAWS_KEY, uid))[seed] ?? null) : null;
 }
 
 export async function rememberDraw(seed: string, ids: readonly string[]) {
-  const all = JSON.parse((await AsyncStorage.getItem(DRAWS_KEY).catch(() => null)) ?? '{}') as Record<string, string[]>;
+  const uid = signedIn();
+  if (!uid) return;
+  const all = await readOwn<string[]>(DRAWS_KEY, uid);
+  if (signedIn() !== uid) return;
   delete all[seed];
   all[seed] = [...ids];
   const keys = Object.keys(all);
   for (const key of keys.slice(0, Math.max(0, keys.length - MAX_DRAWS))) delete all[key];
-  await AsyncStorage.setItem(DRAWS_KEY, JSON.stringify(all)).catch(() => undefined);
+  await writeLearningCache(DRAWS_KEY, JSON.stringify(all)).catch(() => undefined);
 }
 
 export const poolState = (poolKey: string): PoolState | undefined => store[poolKey];
@@ -131,9 +180,15 @@ export function markSeen(poolKey: string, ids: readonly string[]) {
 /** Test hook: forget everything in memory. */
 export function resetSeenPoolsForTests() {
   store = {};
+  device = null;
   ready = null;
-  loadedUid = undefined;
+  owner = undefined;
 }
+
+subscribeToLearningAuthChanges((uid) => {
+  follow(uid);
+  if (uid && listeners.size) void loadSeenPools(); // a screen that shows it is open
+});
 
 export { baseIdsOf, baseQuestionId, drawFromPool, inDrawOrder, missedBaseIds, rotationNote } from '@/data/learning/rotation-rules';
 export type { Draw, PoolState, PoolStore } from '@/data/learning/rotation-rules';
