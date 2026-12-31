@@ -5,9 +5,9 @@
 // project, so importing this file never breaks anything.
 import { getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
 
 import { app as grateApexApp, auth as grateApexAuth, db as grateApexDb } from '@/lib/firebase';
+import { firestoreWithBrowserCopy } from '@/lib/firestore-browser-copy';
 
 const grateApex7Config = {
   apiKey: process.env.EXPO_PUBLIC_GRATE_APEX_7_FIREBASE_API_KEY,
@@ -31,4 +31,4 @@ const grateApex7App = grateApex7FirebaseConfigured
   : grateApexApp;
 
 export const grateApex7Auth = grateApex7FirebaseConfigured ? getAuth(grateApex7App) : grateApexAuth;
-export const grateApex7Db = grateApex7FirebaseConfigured ? getFirestore(grateApex7App) : grateApexDb;
+export const grateApex7Db = grateApex7FirebaseConfigured ? firestoreWithBrowserCopy(grateApex7App, 'grateapex_7_memory_until') : grateApexDb;

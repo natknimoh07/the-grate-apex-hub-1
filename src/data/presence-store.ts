@@ -82,12 +82,27 @@ export async function readPresence(uid: string): Promise<PresenceFields | null> 
   }
 }
 
+// The friends list, the stories strip and Connect ask about the same people within seconds of each other:
+// an answer (also "no document") is used again for this long instead of being read twice (2026-12-31).
+const PRESENCE_KEEP_MS = 2 * 60_000;
+const lately = new Map<string, { at: number; answer: Promise<PresenceFields | null> }>();
+
+function presenceOf(uid: string): Promise<PresenceFields | null> {
+  const known = lately.get(uid);
+  if (known && Date.now() - known.at < PRESENCE_KEEP_MS) return known.answer;
+  const answer = getDoc(doc(grateApex5Db, PRESENCE_COLLECTION, uid)).then((snap) => (snap.exists() ? (snap.data() as PresenceFields) : null));
+  const entry = { at: Date.now(), answer };
+  lately.set(uid, entry);
+  answer.catch(() => { if (lately.get(uid) === entry) lately.delete(uid); });
+  return answer;
+}
+
 /** Several people's presence documents. `available` is false when grate-apex-5 cannot be used at all. */
 export async function readPresenceMany(uids: string[]): Promise<{ available: boolean; found: Map<string, PresenceFields> }> {
   const found = new Map<string, PresenceFields>();
   if (!uids.length || !(await presenceHomeReady())) return { available: false, found };
-  const snaps = await Promise.all(uids.map((uid) => getDoc(doc(grateApex5Db, PRESENCE_COLLECTION, uid)).catch(() => null)));
-  uids.forEach((uid, i) => { if (snaps[i]?.exists()) found.set(uid, snaps[i]!.data() as PresenceFields); });
+  const answers = await Promise.all(uids.map((uid) => presenceOf(uid).catch(() => null)));
+  uids.forEach((uid, i) => { if (answers[i]) found.set(uid, answers[i]!); });
   return { available: true, found };
 }
 

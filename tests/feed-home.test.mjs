@@ -192,18 +192,18 @@ test('the move copies the newest posts and every block once, then my posts, then
   assert.equal(home.docs.get('feedMoves/global').data.done, true);
   assert.equal(home.docs.get('feedMoves/global').data.latest, 3000);
   // A post made in the main project by an older app version reaches the new feed at the next look,
-  // which is at most every 10 minutes for everybody together (2026-12-23).
+  // which is at most every hour for everybody together (2026-12-31; 10 minutes before).
   main.docs.set('posts/p4', { data: { authorUid: 'c', authorName: 'cy', title: 'From an old app', body: 'hello there', createdAt: new Date(5000), visibility: 'everyone' }, fields: { __raw: { authorUid: 'c', authorName: 'cy', title: 'From an old app', body: 'hello there', createdAt: new Date(5000), visibility: 'everyone' } } });
-  clock += 5 * 60_000;
+  clock += 30 * 60_000;
   await moveFeed({ mainDb: main.db, homeDb: home.db, uid: 'a', now });
-  assert.ok(!home.docs.has('posts/p4'), 'not looked for within 10 minutes');
-  clock += 6 * 60_000;
+  assert.ok(!home.docs.has('posts/p4'), 'not looked for within the hour');
+  clock += 31 * 60_000;
   await moveFeed({ mainDb: main.db, homeDb: home.db, uid: 'b', now });
   assert.ok(home.docs.has('posts/p4'));
   assert.equal(home.docs.get('feedMoves/global').data.latest, 5000);
   // Asking again changes nothing.
   const before = home.docs.size;
-  clock += 11 * 60_000;
+  clock += 61 * 60_000;
   await moveFeed({ mainDb: main.db, homeDb: home.db, uid: 'a', now });
   assert.equal(home.docs.size, before);
 });

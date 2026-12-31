@@ -3,8 +3,8 @@
 // the main project again. A copy is now saved in grate-apex-8 (server only: its rules refuse the
 // app, so nothing needs publishing) and used for KEEP_MS. If the main project has no reads left,
 // an older copy (up to STALE_MS) is better than no search. Files starting with "_" are not routes.
-export const KEEP_MS = 6 * 3_600_000;
-export const STALE_MS = 48 * 3_600_000;
+export const KEEP_MS = 12 * 3_600_000; // every account is read twice a day (4 times until 2026-12-31)
+export const STALE_MS = 72 * 3_600_000;
 const PART_CHARS = 900_000; // under Firestore's 1 MB a document: saved as plain ASCII, one byte a character
 const HEAD = 'systemStatus/learnerDirectory';
 

@@ -140,6 +140,21 @@ function tooSoon(key, ms) {
   return false;
 }
 
+// Messages come in runs, and each one read the profile, devices and blocks of everyone it goes to again: up to
+// 57 reads of the main project for one message in a full group (2026-12-31). While this server instance is awake
+// it remembers them for five minutes, so a switch, a new device or a block can take that long to count for
+// message alerts. Only messages use this; every other kind reads as before.
+const PEOPLE_KEEP_MS = 5 * 60_000;
+const messagePeople = new Map();
+export async function rememberedFor(key, readIt, now = Date.now(), memory = messagePeople) {
+  const kept = memory.get(key);
+  if (kept && now >= kept.at && now - kept.at < PEOPLE_KEEP_MS) return kept.value;
+  const value = await readIt();
+  if (memory.size > 2000) memory.clear();
+  if (value) memory.set(key, { at: now, value }); // no answer, or a block, is never remembered
+  return value;
+}
+
 export default async function handler(req, res) {
   // GET: whether this server can read private push addresses (pushDevices/{uid}).
   // The app moves a device's address off the public profile only when it can.
@@ -181,6 +196,12 @@ export default async function handler(req, res) {
     if (blocked || (!profile && !own)) return null;
     return { ...(profile ?? {}), webPush: mergeDevices(own?.webPush, profile?.webPush) };
   }
+
+  /** The same for a message alert, remembered for a few minutes; only what an alert needs. */
+  const personForMessage = (uid) => rememberedFor(`${uid}<${sender}`, async () => {
+    const found = await person(uid);
+    return found && { preferences: found.preferences, webPush: found.webPush };
+  });
 
   /** Sends one payload to everything a person has registered; returns how many pushes went out. */
   async function deliver(recipient, preference, payload, report) {
@@ -230,7 +251,7 @@ export default async function handler(req, res) {
       href: `/social/message?group=${encodeURIComponent(groupId)}`,
     };
     const others = members.filter((uid) => uid !== sender && /^[A-Za-z0-9]{6,64}$/.test(uid));
-    const counts = await Promise.all(others.map(async (uid) => deliver(await person(uid), 'messages', payload)));
+    const counts = await Promise.all(others.map(async (uid) => deliver(await personForMessage(uid), 'messages', payload)));
     return res.status(200).json({ sent: counts.reduce((total, count) => total + count, 0) });
   }
 
@@ -473,8 +494,10 @@ export default async function handler(req, res) {
   if (!members.includes(sender) || !members.includes(to)) return res.status(403).json({ error: 'Not your chat.' });
   if (chat.lastFrom !== sender || !(Date.now() - Number(chat.lastAt) < FRESH)) return res.status(409).json({ error: 'No new message to announce.' });
 
-  const [recipient, profile] = await Promise.all([person(to), read(`users/${sender}`, token)]);
-  const username = typeof profile?.username === 'string' ? profile.username : null;
+  const [recipient, username] = await Promise.all([
+    personForMessage(to),
+    rememberedFor(`name:${sender}`, async () => { const name = (await read(`users/${sender}`, token))?.username; return typeof name === 'string' ? name : null; }),
+  ]);
   const text = chat.lastText === 'Voice note' ? 'Sent you a recording' : String(chat.lastText ?? '').slice(0, 140);
   const sent = await deliver(recipient, 'messages', {
     title: username ? `New message from @${username}` : 'New message',

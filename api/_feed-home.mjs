@@ -53,7 +53,7 @@ export class FeedHomeError extends Error {
 }
 
 const ID = /^[A-Za-z0-9_-]{1,128}$/;
-const NEWER_CHECK_EVERY_MS = 10 * 60_000; // how often anyone's feed move looks in the main project for newer posts
+const NEWER_CHECK_EVERY_MS = 60 * 60_000; // how often anyone's feed move looks in the main project for newer posts
 const NEWEST_POSTS = 300; // the feed shows the newest; older posts of other people are not copied
 const SUB_LIMIT = 500; // likes, comments, views and stamp answers kept per post
 const COPY_BATCH = 20;
@@ -306,12 +306,17 @@ export async function moveFeed({ mainDb, homeDb, uid, budgetMs = 7000, now = Dat
   // Asked of the main project at most every NEWER_CHECK_EVERY_MS for everybody together (2026-12-23: every
   // start and every 5 minutes on the feed, for every learner, helped use up the main project's free reads).
   if (globalSnap.exists && now() - millisOf(global.checkedAt) < NEWER_CHECK_EVERY_MS) return { done: true };
-  const newer = await mainDb.collection('posts').where('createdAt', '>', new Date(latest)).orderBy('createdAt', 'asc').limit(100).get();
   let moved = latest;
-  for (const post of newer.docs) {
-    if (timeUp()) break;
-    const copied = await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
-    if (copied) moved = Math.max(moved, copied.createdAt);
+  try {
+    const newer = await mainDb.collection('posts').where('createdAt', '>', new Date(latest)).orderBy('createdAt', 'asc').limit(100).get();
+    for (const post of newer.docs) {
+      if (timeUp()) break;
+      const copied = await copyPost({ mainDb, homeDb, postId: post.id, friendsCache });
+      if (copied) moved = Math.max(moved, copied.createdAt);
+    }
+  } catch (error) {
+    // The main project is out of reads for the day: looked at again in an hour, not by every learner's start.
+    if (!isQuotaError(error)) throw error;
   }
   if (moved > latest) latest = moved;
   try {

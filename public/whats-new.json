@@ -12,6 +12,16 @@
       ]
     },
     {
+      "id": "2026-12-31-fewer-busy-days",
+      "date": "2026-12-31",
+      "title": "Fewer busy days, and full profiles again",
+      "points": [
+        "The app now asks its database for much less, so chats, the feed and leagues should stay open longer each day.",
+        "What you have already opened shows again sooner, even on a weak connection.",
+        "Bios and classes are back on other learners’ profiles."
+      ]
+    },
+    {
       "id": "2026-12-31-small-pidgin",
       "date": "2026-12-31",
       "title": "Chale, the app dey speak pidgin now",

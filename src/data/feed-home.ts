@@ -15,6 +15,7 @@ import type { Firestore, Unsubscribe } from 'firebase/firestore';
 
 import { auth, db } from '@/lib/firebase';
 import { grateApex7Auth, grateApex7Db, grateApex7FirebaseConfigured } from '@/lib/grate-apex-7-firebase';
+import { noteVisit, visitDue } from '@/data/visit-marks';
 import { API_BASE } from '@/lib/live-site';
 
 export const FEED_ON_GRATE_APEX_7 = process.env.EXPO_PUBLIC_FEED_HOME === 'grate-apex-7' && grateApex7FirebaseConfigured;
@@ -45,7 +46,12 @@ export async function serverFeed<T = Record<string, unknown>>(action: FeedAction
 }
 
 const MOVE_STEPS = 40; // each step is a few seconds of copying on the server
-const SYNC_EVERY_MS = 5 * 60_000;
+// The server asks the main project for newer posts at most once an hour for everybody (api/_feed-home.mjs),
+// so a device asks no more often than that, restarts included (every start and every 5 minutes until 2026-12-31).
+const SYNC_EVERY_MS = 60 * 60_000;
+// The sign-in is kept by the browser: the token call is for a new device or account, after a rename
+// (lib/accounts.ts forgets this mark), and once a day.
+const TOKEN_EVERY_MS = 24 * 60 * 60_000;
 
 let ready: { uid: string; done: Promise<void> } | null = null;
 let lastSync = 0;
@@ -60,9 +66,21 @@ export function feedReady(): Promise<void> {
     if (ready?.uid === uid) return ready.done;
     const done = (async () => {
       await grateApex7Auth.authStateReady();
-      // The token call also writes my username where the rules can read it, so it runs on every start.
-      const { customToken } = await serverFeed<{ customToken: string }>('feed-token');
-      if (grateApex7Auth.currentUser?.uid !== uid) await signInWithCustomToken(grateApex7Auth, customToken);
+      // The token call also writes my username where the rules can read it.
+      const signedIn = grateApex7Auth.currentUser?.uid === uid;
+      if (!signedIn || (await visitDue('feed-token', uid, TOKEN_EVERY_MS))) {
+        try {
+          const { customToken } = await serverFeed<{ customToken: string }>('feed-token');
+          if (!signedIn) await signInWithCustomToken(grateApex7Auth, customToken);
+          await noteVisit('feed-token', uid);
+        } catch (error) {
+          if (!signedIn) throw error; // already signed in: the feed works, asked again at the next start
+        }
+      }
+      if (!(await visitDue('feed-move', uid, SYNC_EVERY_MS))) {
+        lastSync = Date.now();
+        return;
+      }
       // Signed in: the feed works. If the copy of older posts fails (the free daily writes of the project
       // used up, say) or is not finished, carry on with what is already there and try again soon.
       try {
@@ -70,6 +88,7 @@ export function feedReady(): Promise<void> {
           const result = await serverFeed<{ done?: boolean }>('feed-move');
           if (result.done) {
             lastSync = Date.now();
+            await noteVisit('feed-move', uid);
             return;
           }
         }
@@ -84,7 +103,7 @@ export function feedReady(): Promise<void> {
   })();
 }
 
-/** Brings in posts made in the main project by older app versions, at most every 5 minutes. Fire and forget. */
+/** Brings in posts made in the main project by older app versions, at most once an hour. Fire and forget. */
 export function feedSyncSoon(): void {
   if (!FEED_ON_GRATE_APEX_7 || Date.now() - lastSync < SYNC_EVERY_MS) return;
   lastSync = Date.now();

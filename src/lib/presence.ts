@@ -2,9 +2,9 @@
 // while it is open (components/online-presence-sync.tsx). Pure, for tests.
 
 /** How often an open app refreshes its presence (also on opening and leaving the app). */
-export const PRESENCE_EVERY_MS = 3 * 60_000;
+export const PRESENCE_EVERY_MS = 4 * 60_000;
 /** Someone counts as online for this long after their last presence write. */
-export const ONLINE_WITHIN_MS = 5 * 60_000;
+export const ONLINE_WITHIN_MS = 6 * 60_000;
 
 const PRESENCE_FIELDS = new Set(['isOnline', 'lastSeen', 'appActiveAt']);
 

@@ -1,8 +1,9 @@
-import { collection, deleteDoc, doc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore';
+import { deleteDoc, getCountFromServer, getDocs, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useEffect, useSyncExternalStore } from 'react';
 
 import { auth } from '@/lib/firebase';
 import { watchLearnerDataRoute } from '@/data/app-data-failover';
+import { changeKeptList, keptList } from '@/data/kept-list';
 import { activeLearningStorage, deleteLearningMirror, learningStorageCollection, learningStorageDoc, mirrorLearningRecords, retryLearningOperationOnQuota } from '@/data/learning-storage';
 
 // Personal notes on questions (a mnemonic, why you got it wrong). One document each,
@@ -41,24 +42,30 @@ async function load() {
     return;
   }
   const version = routeVersion;
-  let store = await activeLearningStorage();
+  const store = await activeLearningStorage();
   const loadKey = `${uid}:${store.route}`;
   if (loadedFor === loadKey) return;
-  const loaded = await getDocs(learningStorageCollection(store, uid, 'notes'))
-    .then((result) => ({ store, result }))
-    .catch((problem) => retryLearningOperationOnQuota(store, problem, (next) => getDocs(learningStorageCollection(next, uid, 'notes'))));
-  store = loaded.store;
-  const snap = loaded.result;
+  // Kept on the device: a start asks how many there are, not for every one of them (data/kept-list-rules.ts).
+  const rows = await keptList<Note>(listName(uid, store.route), {
+    count: async () => (await getCountFromServer(learningStorageCollection(store, uid, 'notes'))).data().count,
+    read: async () => {
+      const { result: snap } = await getDocs(learningStorageCollection(store, uid, 'notes'))
+        .then((result) => ({ store, result }))
+        .catch((problem) => retryLearningOperationOnQuota(store, problem, (next) => getDocs(learningStorageCollection(next, uid, 'notes'))));
+      return {
+        items: snap.docs.map((item): Note => [String(item.data().questionId ?? decodeURIComponent(item.id)), String(item.data().text ?? '')]),
+        fromCache: snap.metadata.fromCache,
+      };
+    },
+  });
   if (version !== routeVersion) return load();
-  current = new Map(
-    snap.docs.map((item) => [String(item.data().questionId ?? decodeURIComponent(item.id)), String(item.data().text ?? '')])
-  );
-  loadedFor = `${uid}:${store.route}`;
+  current = new Map(rows);
+  loadedFor = loadKey;
   emit();
-  if (store.route !== 'grate-apex-3') {
-    void mirrorLearningRecords(uid, 'notes', snap.docs.map((item) => ({ id: item.id, data: item.data() })));
-  }
 }
+/** A question's id and what the learner wrote about it. */
+type Note = [string, string];
+const listName = (uid: string, route: string) => `notes:${uid}:${route}`;
 
 export function ensureNotesLoaded(): Promise<void> {
   if (!loading) loading = load().catch(() => undefined).finally(() => { loading = null; });
@@ -104,6 +111,7 @@ export async function saveQuestionNote(questionId: string, text: string): Promis
     } catch (problem) {
       store = (await retryLearningOperationOnQuota(store, problem, write)).store;
     }
+    await changeKeptList<Note>(listName(uid, store.route), (rows) => [...rows.filter(([id]) => id !== questionId), ...(clean ? [[questionId, clean] as Note] : [])]);
     if (clean && store.route !== 'grate-apex-3') {
       void mirrorLearningRecords(uid, 'notes', [{ id: encodeURIComponent(questionId), data: { questionId: questionId.slice(0, 200), text: clean } }]);
     } else if (!clean) await deleteLearningMirror(uid, 'notes', encodeURIComponent(questionId));

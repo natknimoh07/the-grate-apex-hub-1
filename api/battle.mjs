@@ -139,7 +139,9 @@ function firestoreStore(db, notificationDb = db, mirrorDb = null, mover = null, 
       await mirror(`battleStats/${uid}`, stats);
     },
     async openRooms(uid) {
-      const { docs } = await db.collection('battleRooms').where('players', 'array-contains', uid).get();
+      // Only the open ones, not every battle ever played (code 9: this database needs an index for that; ask as before).
+      const mine = () => db.collection('battleRooms').where('players', 'array-contains', uid);
+      const { docs } = await mine().where('open', '==', true).get().catch((error) => { if (error?.code !== 9) throw error; return mine().get(); });
       const rooms = docs.map((item) => clean(item.data())).filter((room) => room.open).slice(0, 20);
       await Promise.all(rooms.map((room) => mirror(`battleRooms/${room.id}`, room)));
       return rooms;

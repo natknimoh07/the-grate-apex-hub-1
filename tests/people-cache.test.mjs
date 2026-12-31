@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-import { freshPerson, keptFields, mayHaveStory, PEOPLE_KEEP_MS, PEOPLE_MAX, PICTURE_KEEP_MS, prunePeople, STORY_QUIET_MS } from '../src/data/people-cache-rules.ts';
+import { freshPerson, keptFields, mayHaveStory, PEOPLE_KEEP_MS, PEOPLE_MAX, PICTURE_KEEP_MS, CLOSED_KEEP_MS, prunePeople, STORY_QUIET_MS } from '../src/data/people-cache-rules.ts';
 
 const NOW = Date.parse('2026-12-28T12:00:00Z');
 const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
@@ -23,7 +23,7 @@ test('a copy is used until it is too old', () => {
 
 test('old and surplus copies are dropped, newest kept', () => {
   const kept = Object.fromEntries(Array.from({ length: PEOPLE_MAX + 5 }, (_, i) => [`users:${i}`, { at: NOW - i, data: {} }]));
-  kept.old = { at: NOW - PICTURE_KEEP_MS, data: {} };
+  kept.old = { at: NOW - CLOSED_KEEP_MS, data: {} };
   const pruned = prunePeople(kept, NOW);
   assert.equal(Object.keys(pruned).length, PEOPLE_MAX);
   assert.ok(pruned['users:0'] && !pruned.old);
@@ -38,7 +38,7 @@ test('stories are looked for unless the app has been closed longer than a story 
 });
 
 test('the app uses them, and learning events are saved without reading first', () => {
-  assert.match(read('src/data/social.ts'), /readPerson\('users', uid\)/);
+  assert.match(read('src/data/social.ts'), /readPerson\('users', uid, keepMs\(/);
   assert.match(read('src/data/community.ts'), /mayHaveStory\(/);
   const events = /export async function saveCloudLearningEvents[\s\S]*?\n}/.exec(read('src/data/learning-sync.ts'))[0];
   assert.doesNotMatch(events, /getDoc\(/);

@@ -43,7 +43,7 @@ import type { NoteOutcome } from '@/data/cheer-queue-rules';
 import { noteFeedPosts } from '@/data/post-notifications';
 import { readPresence, readPresenceMany, watchPresence } from '@/data/presence-store';
 import { mayHaveStory } from '@/data/people-cache-rules';
-import { followingFromSocial } from '@/data/social';
+import { followingFromSocial, followsRemoved } from '@/data/social';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceInteraction, announcePost } from '@/lib/web-push';
 
@@ -396,11 +396,36 @@ async function visiblePostData(id: string, data: DocumentData): Promise<Document
 
 // Whether I liked each post, remembered for the session: checking costs one read per post,
 // and the feed is shown again and again (2026-10-26, the free plan's daily reads). Liking
-// or unliking here updates it; a like given on another device shows after a reload.
-let likedPosts: { uid: string; known: Map<string, boolean> } = { uid: '', known: new Map() };
+// or unliking here updates it. Also kept on the device for three days (2026-12-31: every opening of
+// the feed asked again, 20 reads a page), so a like given on another device can take that long to show.
+const LIKED_KEY = 'grateapex_liked_posts';
+const LIKED_KEEP_MS = 3 * 24 * 60 * 60_000;
+let likedPosts: { uid: string; known: Map<string, boolean>; at: Map<string, number>; loaded: Promise<void> } | null = null;
 function likedPostsOf(uid: string) {
-  if (likedPosts.uid !== uid) likedPosts = { uid, known: new Map() };
-  return likedPosts.known;
+  if (likedPosts?.uid !== uid) {
+    const known = new Map<string, boolean>();
+    const at = new Map<string, number>();
+    const loaded = AsyncStorage.getItem(`${LIKED_KEY}:${uid}`).then((text) => {
+      for (const [id, liked, when] of JSON.parse(text ?? '[]') as [string, 0 | 1, number][]) {
+        if (known.has(id) || Date.now() - when > LIKED_KEEP_MS) continue;
+        known.set(id, liked === 1);
+        at.set(id, when);
+      }
+    }).catch(() => undefined);
+    likedPosts = { uid, known, at, loaded };
+  }
+  return likedPosts;
+}
+let likedSave: ReturnType<typeof setTimeout> | null = null;
+function noteLiked(uid: string, postId: string, liked: boolean) {
+  const mine = likedPostsOf(uid);
+  mine.known.set(postId, liked);
+  mine.at.set(postId, Date.now());
+  if (likedSave) clearTimeout(likedSave);
+  likedSave = setTimeout(() => {
+    const newest = [...mine.at].sort((a, b) => b[1] - a[1]).slice(0, 400);
+    void AsyncStorage.setItem(`${LIKED_KEY}:${uid}`, JSON.stringify(newest.map(([id, when]) => [id, mine.known.get(id) ? 1 : 0, when]))).catch(() => undefined);
+  }, 1000);
 }
 
 /** Post documents as shown: with my like, and the original of a reshare. Friends-only posts I may not see are left out. */
@@ -408,12 +433,13 @@ async function postsFrom(found: readonly { id: string; data: () => DocumentData 
   const shown = await Promise.all(found.map(async (item) => ({ id: item.id, d: await visiblePostData(item.id, item.data()) })));
   const rows = shown.filter((row): row is { id: string; d: DocumentData } => row.d !== null);
   const userId = auth.currentUser?.uid ?? null;
-  const known = userId ? likedPostsOf(userId) : new Map<string, boolean>();
+  if (userId) await likedPostsOf(userId).loaded;
+  const known = userId ? likedPostsOf(userId).known : new Map<string, boolean>();
   const liked = await Promise.all(rows.map((item) => {
     if (!userId) return Promise.resolve(false);
     const have = known.get(item.id);
     if (have !== undefined) return Promise.resolve(have);
-    return getDoc(doc(feedDb, 'posts', item.id, 'likes', userId)).then((like) => { known.set(item.id, like.exists()); return like.exists(); }).catch(() => false);
+    return getDoc(doc(feedDb, 'posts', item.id, 'likes', userId)).then((like) => { if (!like.metadata.fromCache) noteLiked(userId, item.id, like.exists()); return like.exists(); }).catch(() => false);
   }));
   const originals = new Map<string, Record<string, any>>();
   await Promise.all(
@@ -738,14 +764,14 @@ export async function setPostLike(postId: string, on: boolean): Promise<void> {
   await feedReady();
   const likeRef = doc(feedDb, 'posts', postId, 'likes', me.uid);
   const liked = (await getDoc(likeRef)).exists();
-  likedPostsOf(me.uid).set(postId, liked);
+  noteLiked(me.uid, postId, liked);
   if (liked === on) return;
   const batch = writeBatch(feedDb);
   if (liked) batch.delete(likeRef);
   else batch.set(likeRef, { username: me.username, createdAt: serverTimestamp() });
   batch.update(doc(feedDb, 'posts', postId), { likeCount: increment(liked ? -1 : 1) });
   await batch.commit();
-  likedPostsOf(me.uid).set(postId, !liked);
+  noteLiked(me.uid, postId, !liked);
   if (!liked) {
     void getDoc(doc(feedDb, 'posts', postId)).then((post) => {
       const d = post.data();
@@ -865,6 +891,7 @@ export async function blockCommunityUser(blockedId: string, friendshipId?: strin
     deleteDoc(doc(db, 'follows', `${uid}_${blockedId}`)).catch(() => undefined),
     deleteDoc(doc(db, 'follows', `${blockedId}_${uid}`)).catch(() => undefined),
   ]);
+  await followsRemoved(uid, blockedId);
   friendshipEnded(blockedId);
   blockedOnline = null;
   forgetStories();
@@ -960,7 +987,7 @@ function toStory(uid: string, id: string, d: Record<string, any>): CommunityStor
 // The stories strip costs one query per person followed: kept a few minutes, so moving
 // around the app doesn't read them all again (2026-10-26, the free plan's daily reads).
 // Posting or deleting my own story clears it.
-const STORIES_KEEP_MS = 10 * 60_000; // one read per followed learner each time (2026-12-23: 3 minutes was too often for the main project)
+const STORIES_KEEP_MS = 20 * 60_000; // one read per followed learner each time (3 minutes until 2026-12-23, 10 until 2026-12-31)
 let storiesCache: { uid: string; at: number; list: Promise<CommunityStory[]> } | null = null;
 
 export async function listLiveStories(): Promise<CommunityStory[]> {
