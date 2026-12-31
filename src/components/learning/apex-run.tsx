@@ -10,6 +10,7 @@ import { Icon } from '@/components/ui/icon';
 import { Text } from '@/components/ui/text';
 import { isWeb } from '@/components/ui/web';
 import { Type } from '@/constants/theme';
+import { ARENA_COLORS } from '@/data/battle-arena-colors';
 import { recordAnswer } from '@/data/learning/actions';
 import { APEX } from '@/data/learning/apex';
 import { type Answer, isAnswerCorrect, type Question } from '@/data/questions';
@@ -128,7 +129,7 @@ function Stat({ label, value }: { label: string; value: string }) {
 
 /** The arena's results: score, accuracy, speed, best streak and XP. */
 export function ApexDone({ title, stats, xp, onAgain, onLeave }: { title: string; stats: ApexStats; xp: number | null; onAgain: () => void; onLeave: () => void }) {
-  const colors = useTheme();
+  const colors = ARENA_COLORS;
   const percentage = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
   return (
     <Arena>

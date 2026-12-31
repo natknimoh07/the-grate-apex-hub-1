@@ -17,6 +17,7 @@ import type { Firestore, Unsubscribe } from 'firebase/firestore';
 import { noteOutcome, type NoteOutcome } from '@/data/cheer-queue-rules';
 import { auth, db } from '@/lib/firebase';
 import { grateApex8Auth, grateApex8Db, grateApex8FirebaseConfigured } from '@/lib/grate-apex-8-firebase';
+import { noteVisit, visitDue } from '@/data/visit-marks';
 import { API_BASE } from '@/lib/live-site';
 
 export const ALERTS_ON_GRATE_APEX_8 = process.env.EXPO_PUBLIC_ALERTS_HOME === 'grate-apex-8' && grateApex8FirebaseConfigured;
@@ -24,9 +25,9 @@ export const ALERTS_ON_GRATE_APEX_8 = process.env.EXPO_PUBLIC_ALERTS_HOME === 'g
 /** The Firestore that holds bell notifications, question reports and their counters. */
 export const alertsDb: Firestore = ALERTS_ON_GRATE_APEX_8 ? grateApex8Db : db;
 
-type AlertsAction = 'alerts-token' | 'alerts-move' | 'note-send';
+type AlertsAction = 'alerts-token' | 'alerts-move' | 'note-send' | 'friend-quest';
 
-/** A call to the alerts part of /api/battle with the learner's main sign-in. */
+/** A call to what the server keeps in grate-apex-8 (through /api/battle), with the learner's main sign-in. */
 export async function serverAlerts<T = Record<string, unknown>>(action: AlertsAction, body: Record<string, unknown> = {}): Promise<T> {
   await auth.authStateReady();
   const token = await auth.currentUser?.getIdToken().catch(() => undefined);
@@ -47,6 +48,11 @@ export async function serverAlerts<T = Record<string, unknown>>(action: AlertsAc
 }
 
 const MOVE_STEPS = 30;
+// Both calls read the main project on the server, and used to run at every start (2026-12-31). The sign-in is
+// kept by the browser, so the token call is only for a new device or account, and once a day for the admin
+// mark; the copy only brings notes left in the main project by copies of the app older than 2026-12-19.
+const TOKEN_EVERY_MS = 24 * 60 * 60_000;
+const MOVE_EVERY_MS = 24 * 60 * 60_000;
 
 let ready: { uid: string; done: Promise<void> } | null = null;
 
@@ -60,14 +66,23 @@ export function alertsReady(): Promise<void> {
     if (ready?.uid === uid) return ready.done;
     const done = (async () => {
       await grateApex8Auth.authStateReady();
-      const { customToken } = await serverAlerts<{ customToken: string }>('alerts-token');
-      if (grateApex8Auth.currentUser?.uid !== uid) await signInWithCustomToken(grateApex8Auth, customToken);
+      const signedIn = grateApex8Auth.currentUser?.uid === uid;
+      if (!signedIn || (await visitDue('alerts-token', uid, TOKEN_EVERY_MS))) {
+        try {
+          const { customToken } = await serverAlerts<{ customToken: string }>('alerts-token');
+          if (!signedIn) await signInWithCustomToken(grateApex8Auth, customToken);
+          await noteVisit('alerts-token', uid);
+        } catch (error) {
+          if (!signedIn) throw error; // already signed in: the bell works, asked again at the next start
+        }
+      }
+      if (!(await visitDue('alerts-move', uid, MOVE_EVERY_MS))) return;
       // Signed in: they work. If the copy fails (the project's free daily writes used up, say) or is not
       // finished, carry on with what is already there; the next start continues it.
       try {
         for (let step = 0; step < MOVE_STEPS; step += 1) {
           const result = await serverAlerts<{ done?: boolean }>('alerts-move');
-          if (result.done) return;
+          if (result.done) return void (await noteVisit('alerts-move', uid));
         }
       } catch (error) {
         console.warn('The notification copy did not finish; carrying on:', error);

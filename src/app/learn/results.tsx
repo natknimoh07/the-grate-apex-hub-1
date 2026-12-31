@@ -50,7 +50,9 @@ import { canStump } from '@/data/stumps';
 import { type AttemptKind, type QuizAttempt, useQuizHistory } from '@/data/quiz-history';
 import { useRotatingCompliment, useRotatingRemark } from '@/hooks/use-learning-remark';
 import { longestRun, recapCheer } from '@/data/learning/cheers';
+import { voiceOf } from '@/data/two-voices';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { useWeeklyChallenge } from '@/hooks/use-weekly-challenge';
 import { param, routes } from '@/lib/routes';
 
 const MAX_TRUSTED_SECONDS = 24 * 60 * 60;
@@ -214,6 +216,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
   const calibrated = calibration(sureness);
   const quizzes = useQuizHistory();
   const sprintRecord = useSprintRecord();
+  useWeeklyChallenge(); // the week's freeze arrives here when it was earned with questions
   const sprintBest = useMemo(
     () => bestSprint([...quizzes.filter((quiz) => quiz.customQuiz?.exam?.kind === 'sprint').map((quiz) => quiz.score), ...(sprintRecord ? [sprintRecord.best] : [])]),
     [quizzes, sprintRecord]
@@ -255,9 +258,11 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
   // The best run of right answers, in the order the questions were asked (owner, 2026-12-22: appreciate the effort).
   const wrongSet = new Set(attempt.wrongQuestionIds);
   const bestRun = longestRun(attempt.questionIds.map((id) => !wrongSet.has(id) && (attempt.answers ? attempt.answers[id] !== undefined : true)));
-  const recap = recapCheer({ right: attempt.score, total: attempt.answered || attempt.total, longest: bestRun });
+  // One of the two remarks is in pidgin and the other in English; they swap from one result to the next (data/two-voices.ts).
+  const turn = Math.floor(attempt.completedAt / 1000);
+  const recap = recapCheer({ right: attempt.score, total: attempt.answered || attempt.total, longest: bestRun, voice: voiceOf(turn) });
   const remark = useRotatingRemark(attempt.id, attempt.percentage, conceptStatus.weak.length);
-  const pace = useRotatingCompliment(attempt.id, topicLabel, attempt.percentage, validTime ? attempt.timeSeconds : null);
+  const pace = useRotatingCompliment(attempt.id, topicLabel, attempt.percentage, validTime ? attempt.timeSeconds : null, voiceOf(turn + 1));
 
   const lessonsToRevisit = Array.from(
     new Set(conceptStatus.weak.map((item) => (item.key ? getConceptEntry(item.key)?.lesson.id : item.lessonId)).filter((id): id is string => Boolean(id)))
@@ -366,7 +371,7 @@ function ResultsView({ attempt }: { attempt: QuizAttempt }) {
       <Card style={styles.card}>
         <Text style={styles.kicker}>YOUR LEARNING REMARK</Text>
         <Text style={styles.body}>{remark || 'Analysing your performance…'}</Text>
-        <Text style={styles.body}>{recap.title} {recap.text}</Text>
+        <Text style={styles.body}>{recap.title}{/[.!?]/.test(recap.title) ? '' : '.'} {recap.text}</Text>
         <View style={styles.divider} />
         <Text style={styles.kicker}>YOUR PACE</Text>
         <Text style={styles.body}>{pace}</Text>

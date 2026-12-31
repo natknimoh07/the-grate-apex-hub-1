@@ -1,3 +1,5 @@
+import { BoostChip } from '@/components/boost-chip';
+import { useHoldBoostOffer } from '@/components/boost-offer';
 import { BackLink } from '@/components/learning/nav-bits';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -15,6 +17,7 @@ import { Interactive } from '@/components/ui/interactive';
 import { isWeb, webStyle } from '@/components/ui/web';
 import { XpToast, type XpReward } from '@/components/xp-toast';
 import { Type } from '@/constants/theme';
+import { ARENA_COLORS } from '@/data/battle-arena-colors';
 import { courseCatalog, getCourseInfo, getCourseTopics, getTopicQuestions } from '@/data/curriculum';
 import { logSessionStart, submitQuiz, type QuizOutcome } from '@/data/learning/actions';
 import { APEX } from '@/data/learning/apex';
@@ -54,7 +57,7 @@ export default function ApexRoute() {
 }
 
 function ApexArena({ courseId, available }: { courseId?: string; available: string[] }) {
-  const colors = useTheme();
+  const colors = ARENA_COLORS;
   const { inputs } = useLearning();
   const [phase, setPhase] = useState<Phase>('intro');
   const [items, setItems] = useState<SelectedQuestion[]>([]);
@@ -65,6 +68,7 @@ function ApexArena({ courseId, available }: { courseId?: string; available: stri
   const [outcome, setOutcome] = useState<QuizOutcome | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [xpReward, setXpReward] = useState<XpReward | null>(null);
+  useHoldBoostOffer(phase !== 'intro');
   const responseMs = useRef<number[]>([]);
   const shownAt = useRef(0);
   const startedAt = useRef(0);
@@ -267,6 +271,7 @@ function ApexArena({ courseId, available }: { courseId?: string; available: stri
         {best >= 0 ? <Text style={[styles.body, { color: colors.apexMuted }]}>Your best so far: {best}%</Text> : null}
         {error ? <Text style={styles.warning}>{error}</Text> : null}
         <View style={styles.actions}>
+          <BoostChip single />
           <Button label="Enter the arena" variant="apex" size="lg" trailing="⚡" onPress={() => void begin()} />
           <Button label="Not now" onDark variant="ghost" onPress={() => router.back()} style={styles.ghost} />
         </View>

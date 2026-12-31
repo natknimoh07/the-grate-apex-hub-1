@@ -48,7 +48,10 @@ import { bankCoursesOf, bestSprint, dailyMixPool, myConfusedPairs, preparePairDr
 import { useQuizHistory } from '@/data/quiz-history';
 import { NOTES_MIN_WIDTH } from '@/components/learning/lesson-notes';
 import { DailyQuestCard } from '@/components/learning/daily-quest-card';
-import type { QuestId } from '@/data/learning/quest-rules';
+import { ThisWeekCard } from '@/components/learning/this-week-card';
+import type { QuestGoals, QuestId } from '@/data/learning/quest-rules';
+import { mistakesToFix } from '@/data/answer-quests';
+import { RewardStrip } from '@/components/reward-strip';
 import { ApexHighYieldBeacon } from '@/components/learning/apex-high-yield-beacon';
 import { getNextActions } from '@/data/learning/next-action';
 import { studiedLessonIds } from '@/data/learning/selection';
@@ -170,6 +173,7 @@ export default function LearnScreen() {
   const offeredIds = viewing ? subjectsForClass(viewing) : [];
   const offeredSubjects = subjects.filter((subject) => offeredIds.includes(subject.id));
   const legacyCourses = legacyCoursesForClass(viewing);
+  const ownCourses = legacyCoursesForClass(ownSelection).map((course) => course.id);
   const welcomeBadge = viewingOwnClass
     ? <Pill label="My curriculum" tone="primary" />
     : viewing ? <Pill label="Read-only preview" tone="neutral" /> : null;
@@ -447,18 +451,23 @@ export default function LearnScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- opened once per link
   }, [params.open, linkKey, nextLesson, lastLessonId, pairs.length]));
   // Today's quest rows (owner, 2026-12-22): each quest opens its own thing.
-  function questStep(step: QuestId) {
+  function questStep(step: QuestId, goals: QuestGoals | null) {
     if (step === 'daily') openDaily();
     else if (step === 'review') router.push(routes.review({ focus: dueTotal > 0 ? 'due' : 'mixed' }));
     else if (step === 'weakest') void openWeakest();
     else if (step === 'label') router.push(routes.labelDiagram());
     else if (step === 'lesson') { if (lessonAction) openNextAction(lessonAction); else router.push(routes.learn()); }
-    else if (step === 'quiz') router.push(routes.customQuizBuilder());
+    else if (step === 'quiz' || step === 'row') router.push(routes.customQuizBuilder());
+    else if (step === 'fix') {
+      const ids = goals?.fix ? mistakesToFix(goals.fix.course) : [];
+      if (ids.length) router.push(routes.practice(ids)); else void openWeakest();
+    }
+    else if (step === 'past') router.push(`/learn/past-questions?course=${goals?.past?.course ?? ''}&view=topic` as never);
     else if (step === 'sprint') router.push(routes.exam({ kind: 'sprint' }));
     else router.push('/social' as never);
   }
   // Which quests are possible today (used once, to pick the day's five).
-  const questCanDo = (id: QuestId) => id === 'daily' ? dailyIds.length > 0 : id === 'review' ? dueTotal > 0 : id === 'weakest' ? weakest > 0 : id === 'sprint' ? overall.counts.tracked > 0 : true;
+  const questCanDo = (id: QuestId) => id === 'daily' ? dailyIds.length > 0 : id === 'review' ? dueTotal > 0 : id === 'weakest' ? weakest > 0 : id === 'sprint' || id === 'row' ? overall.counts.tracked > 0 : true;
   // Done for today (owner, 2026-10-31: "for one day it is enough"): the Daily 10, a spaced
   // review, the confused pairs and the weakest 20 leave the tiles once finished today and
   // come back tomorrow. A note under the heading says what is done.
@@ -554,6 +563,7 @@ export default function LearnScreen() {
       />
       {part === 'courses' ? (
       <Enter key="courses" style={styles.column}>
+      {viewingOwnClass ? <RewardStrip /> : null}
       {wrappedCard}
       {viewingOwnClass ? <PaperMockCard classId={ownSelection?.classId} now={now} /> : null}
       {/* The courses come first, then the Question of the Day (owner, 2026-12-20); it glows until it is answered. */}
@@ -569,7 +579,10 @@ export default function LearnScreen() {
           onWeakest={weakest > 0 ? () => void openWeakest() : undefined}
         />
       ) : null}
-      <DailyQuestCard onStep={questStep} canDo={questCanDo} ready={historyReady} weakestLeft={weakest} reviewDone={reviewDone} />
+      <View style={styles.pair}>
+        <View style={styles.half}><DailyQuestCard onStep={questStep} canDo={questCanDo} ready={historyReady} weakestLeft={weakest} reviewDone={reviewDone} courses={ownCourses} /></View>
+        {ownSelection && viewingOwnClass ? <View style={styles.half}><ThisWeekCard /></View> : null}
+      </View>
       </Enter>
       ) : null}
       {part === 'practise' ? (
@@ -760,6 +773,9 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     // Space between the big blocks of the page (courses, question of the day, quest…).
     column: { gap: 16 },
+    // Side by side where there is room for both, one under the other on phones.
+    pair: { flexDirection: 'row', flexWrap: 'wrap', gap: 16 },
+    half: { flexGrow: 1, flexShrink: 1, flexBasis: 420, minWidth: 0 },
     tutorCard: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', justifyContent: 'space-between', gap: 14, padding: 18 },
     tutorCopy: { flex: 1, minWidth: 230, gap: 4 },
     tutorEyebrowRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },

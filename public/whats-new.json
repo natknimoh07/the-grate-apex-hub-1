@@ -2,19 +2,129 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2026-12-31-battle-arena",
+      "date": "2026-12-31",
+      "title": "XP battles have a real arena",
+      "points": [
+        "Battles now happen in a floodlit arena, with music that builds and sounds for right, wrong and combos.",
+        "Setting one up is three quick steps: who, what, rules. Same as last time takes one tap.",
+        "The speaker button turns the music off. The Apex Challenge keeps its dark arena in every theme too."
+      ]
+    },
+    {
+      "id": "2026-12-31-fewer-busy-days",
+      "date": "2026-12-31",
+      "title": "Fewer busy days, and full profiles again",
+      "points": [
+        "The app now asks its database for much less, so chats, the feed and leagues should stay open longer each day.",
+        "What you have already opened shows again sooner, even on a weak connection.",
+        "Bios and classes are back on other learners’ profiles."
+      ]
+    },
+    {
+      "id": "2026-12-31-small-pidgin",
+      "date": "2026-12-31",
+      "title": "Chale, the app dey speak pidgin now",
+      "points": [
+        "Half of the cheers and reminders are now in pidgin: runs, results, streaks and the exam countdown.",
+        "Lessons, questions and explanations stay in English."
+      ]
+    },
+    {
+      "id": "2026-12-30-boost-anywhere",
+      "date": "2026-12-30",
+      "title": "Boosts everywhere, and quicker sending",
+      "points": [
+        "An XP boost now counts for everything that gives XP, and you can start it in any lesson, quiz or battle.",
+        "Send Apex Coins straight from the coin button, and search for a friend whenever you send something.",
+        "Right answers in a row are now a heartbeat inside your answer. After a stamp, see who to stamp next."
+      ]
+    },
+    {
+      "id": "2026-12-30-chats-saved",
+      "date": "2026-12-30",
+      "title": "Chats that open even on busy days",
+      "points": [
+        "Chats you have opened are now kept on your device, so you can still read them when chats can’t be reached.",
+        "If chats reach the day’s limit, the app now says so and tells you when they will be back."
+      ]
+    },
+    {
+      "id": "2026-12-30-doctors-bag",
+      "date": "2026-12-30",
+      "title": "A doctor’s bag for your quests",
+      "points": [
+        "Finish three quests to open your doctor’s bag, then all five to open it again for more coins and XP.",
+        "Spend Apex Coins on a streak freeze, or on one XP boost a week. Tap your coins to see the shop.",
+        "New each week: a challenge that fits you, and a quest with a friend. Monthly badges start in January."
+      ]
+    },
+    {
+      "id": "2026-12-30-congratulated",
+      "date": "2026-12-30",
+      "title": "Congratulate now shows it was sent",
+      "points": ["After you congratulate a friend, the button changes to Congratulated straight away."]
+    },
+    {
+      "id": "2026-12-30-app-icon",
+      "date": "2026-12-30",
+      "title": "A neater app icon",
+      "points": [
+        "The GA logo on the app icon is now smaller, with more space around it."
+      ]
+    },
+    {
+      "id": "2026-12-30-besties",
+      "date": "2026-12-30",
+      "title": "Besties, and a new message page",
+      "points": [
+        "Message and stamp friends to become Study buddies, Close friends, then Besties.",
+        "Messages send at once, the Stamp button sits beside the box, and photos open full screen.",
+        "Double tap a message for a heart. Hold it for more."
+      ]
+    },
+    {
+      "id": "2026-12-30-reel-study-tips",
+      "date": "2026-12-30",
+      "title": "New clips between your questions",
+      "points": [
+        "Swiping through questions on your phone? Short clips about ways to study now appear too.",
+        "Daily 10, weakest 20, battles, the spotter and the AI tutor."
+      ]
+    },
+    {
+      "id": "2026-12-30-rewards-explained",
+      "date": "2026-12-30",
+      "title": "Streaks, freezes, boosts and coins, explained",
+      "points": [
+        "Earn a freeze, a boost or a longer streak and the app now shows you what it does and how to use it.",
+        "XP boosts wait for you. Press Use now and the clock starts.",
+        "Apex Coins have a new look on Home. Tap yours to see what they are for."
+      ]
+    },
+    {
+      "id": "2026-12-30-privacy-policy",
+      "date": "2026-12-30",
+      "title": "A clearer Privacy Policy",
+      "points": [
+        "It now explains how we count app use, what crash reports hold and how AI study help works.",
+        "It also says exactly what other learners can see. Read it in Settings → Legal."
+      ]
+    },
+    {
+      "id": "2026-12-30-menu-logo",
+      "date": "2026-12-30",
+      "title": "Tap the logo for the side menu",
+      "points": [
+        "On laptops with the menu always visible, tap the logo to keep it fully open or slim."
+      ]
+    },
+    {
       "id": "2026-12-30-sign-in-page",
       "date": "2026-12-30",
       "title": "A cleaner sign-in page",
       "points": [
         "Signing in is simpler, with Google first and clear messages when something is missing."
-      ]
-    },
-    {
-      "id": "2026-12-30-side-menu",
-      "date": "2026-12-30",
-      "title": "Keep the side menu open",
-      "points": [
-        "On laptops with the menu always visible, tap its top button to keep it fully open or slim."
       ]
     },
     {

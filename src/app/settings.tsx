@@ -94,7 +94,7 @@ const navigationOptions: { value: TabBarMode; label: string; description: string
   {
     value: 'alwaysVisible',
     label: 'Always visible',
-    description: 'Keep the menu on screen. On laptops, its top button keeps it fully open or slim.',
+    description: 'Keep the menu on screen. On laptops, tap the logo to keep it fully open or slim.',
   },
 ];
 

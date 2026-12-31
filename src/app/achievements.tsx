@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
 import { AchievementBadge } from '@/components/achievements/achievement-badge';
+import { BadgeShelf } from '@/components/badge-shelf';
 import { GiftBoostSheet } from '@/components/gift-boost-sheet';
 import { Button } from '@/components/ui/button';
 import { Sheet } from '@/components/ui/sheet';
@@ -16,7 +17,7 @@ import { Radius, type ThemeColors, Type } from '@/constants/theme';
 import { type AchievementGroup, type AchievementState } from '@/data/achievements';
 import { useAchievements } from '@/data/achievements-store';
 import { describeGiftBoost } from '@/data/boost-gifts';
-import { boostRemainingMs, describeBoost, MIN_GIFT_SECONDS, RUNNING_BOOST_ID, usePowerups, useActiveBoost } from '@/data/learning/powerups';
+import { activatePowerup, boostRemainingMs, describeBoost, MIN_GIFT_SECONDS, RUNNING_BOOST_ID, usePowerups, useActiveBoost } from '@/data/learning/powerups';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // /achievements — hidden; reached from You (profile) and the level-complete
@@ -41,6 +42,7 @@ export default function AchievementsScreen() {
         subtitle={`${completed} of ${states.length * 5} levels complete${ready ? '' : ' · still loading your earlier progress'}`}
       />
       <BoostPanel />
+      <BadgeShelf />
       {groups.map(({ group, items }) => (
         <View key={group} style={styles.section}>
           <SectionHeader title={group === 'GRATEAPEX' ? 'GrAte Apex Hub' : group} subtitle={`${items.reduce((n, s) => n + s.level, 0)} of ${items.length * 5} levels`} />
@@ -112,7 +114,7 @@ function BoostPanel() {
   const seconds = Math.floor((remaining % 60000) / 1000);
   return (
     <Card style={styles.boostCard}>
-      <SectionHeader title="Boosts" subtitle="More XP from lessons and quizzes, for up to an hour. They run one after another." />
+      <SectionHeader title="Boosts" subtitle="More XP from everything you do, for up to an hour. The clock starts when you press Use now." />
       {remaining > 0 && active ? (
         <View style={styles.activeRow} accessibilityLiveRegion="polite">
           <Pill label={`×${active.multiplier} XP active`} tone="gold" />
@@ -124,7 +126,7 @@ function BoostPanel() {
       {timed.map((item) => (
         <View key={item.id} style={styles.boostRow}>
           <Text style={styles.boostText}>{describeBoost(item)}{item.source === 'gift' ? ' · gift' : ''}</Text>
-          <Pill label="Up next" tone="neutral" />
+          <Button label="Use now" size="sm" disabled={remaining > 0} onPress={() => void activatePowerup(item.id).catch(() => undefined)} accessibilityLabel={`Use ${describeBoost(item)} now`} />
           <Button label="Gift" size="sm" variant="ghost" onPress={() => setGift({ id: item.id })} accessibilityLabel={`Gift ${describeBoost(item)} to a friend`} />
         </View>
       ))}
@@ -136,7 +138,7 @@ function BoostPanel() {
       ))}
       {inventory.length > 0 || remaining >= MIN_GIFT_SECONDS * 1000 ? <Button label="Gift a boost to a friend" variant="secondary" size="sm" icon={<Icon name="sparkle" size={15} color={colors.text} />} onPress={() => setGift({ id: null })} style={styles.giftButton} /> : null}
       <GiftBoostSheet visible={gift !== null} boostId={gift?.id ?? null} onClose={() => setGift(null)} />
-      {remaining > 0 && timed.length > 0 ? <Text style={styles.muted}>One boost at a time: {timed.length === 1 ? 'the next one starts' : 'the next ones start'} by itself when this one ends.</Text> : null}
+      {remaining > 0 && timed.length > 0 ? <Text style={styles.muted}>One boost runs at a time. {timed.length === 1 ? 'The other one waits' : 'The others wait'} until you start {timed.length === 1 ? 'it' : 'them'}.</Text> : null}
     </Card>
   );
 }

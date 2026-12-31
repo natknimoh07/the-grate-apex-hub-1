@@ -61,7 +61,7 @@ export function GamePlayer({ game }: { game: StudyGame }) {
       const from = frame.current?.contentWindow;
       if (!from || event.source !== from || event.origin !== window.location.origin) return;
       const message = parseGameMessage(event.data);
-      if (message?.type === 'open') router.push('/social?battle=med-terms' as Href);
+      if (message?.type === 'open') router.push(`/social/new-battle?course=med-terms&t=${Date.now()}` as Href);
       else if (message) {
         void answerGame(game, message)
           .then((reply) => { if (reply) from.postMessage({ to: 'grateapex-game', ...reply }, window.location.origin); })

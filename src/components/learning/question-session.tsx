@@ -2,6 +2,7 @@ import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
+import { useHoldBoostOffer } from '@/components/boost-offer';
 import { QuestionCard } from '@/components/question-card';
 import { isDrillQuestionId } from '@/data/anatomy-drills';
 import { isMicrographQuestionId } from '@/data/micrographs';
@@ -25,11 +26,18 @@ import { judgeAnswerWithAi, needsAiJudge } from '@/data/ai-judge';
 import { recordAnswer } from '@/data/learning/actions';
 import type { SelectionReason } from '@/data/learning/selection';
 import { formatDuration, secondsSince } from '@/data/learning/time';
-import { CheerBanner } from '@/components/learning/cheer-banner';
-import { type Cheer, currentRun, streakCheer } from '@/data/learning/cheers';
+import { noteRun, useBestRun } from '@/data/best-run';
+import { getTopic } from '@/data/curriculum';
+import { type RunResult, type RunView, runView } from '@/data/learning/cheers';
+import { measuredDifficulty } from '@/data/learning/measured-difficulty';
+import { baseQuestionId } from '@/data/learning/question-ids';
+import { getQuestionHistory } from '@/data/question-history';
 import { type Answer, isAnswerComplete, isAnswerCorrect, modelSceneOf, type Question } from '@/data/questions';
+import { hardQuestionLines } from '@/data/two-voices';
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
 import { useThemedStyles } from '@/hooks/use-theme';
+import { countQuizStep } from '@/data/usage';
+import { QUIZ_STEPS, quizStepReached } from '@/data/usage-rules';
 
 export type SessionItem = { question: Question; reason?: SelectionReason };
 export type FeedbackMode = 'instant' | 'submit';
@@ -66,6 +74,8 @@ const REASON_LABEL: Partial<Record<SelectionReason, { label: string; tone: 'warn
 // Correct answers move on by themselves after a moment; wrong answers
 // wait, so the explanation can be read.
 const AUTO_ADVANCE_CORRECT_MS = 1300;
+/** Longer when the answer brings something to read: a milestone in a run, or a new best. */
+const AUTO_ADVANCE_CHEER_MS = 2800;
 // A picture that never reports it has loaded still lets the clock start after this long.
 const PICTURE_WAIT_MS = 25_000;
 // A 3D model is bigger, and a phone asks before opening it.
@@ -144,11 +154,26 @@ export function QuestionSession({
   const [submitting, setSubmitting] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const [judging, setJudging] = useState(false);
-  // Right answers in a row, checked one by one: a short cheer at 3, 5, 10 … (data/learning/cheers.ts).
-  const [run, setRun] = useState<{ results: boolean[]; cheer: Cheer | null; cheers: number }>({ results: [], cheer: null, cheers: 0 });
+  // Right answers in a row, checked one by one, shown with the answer (data/learning/cheers.ts).
+  const [run, setRun] = useState<{ results: RunResult[]; view: RunView | null; questionId: string | null }>({ results: [], view: null, questionId: null });
+  const bestRun = useBestRun();
+  // A run is measured against the longest one when it has ended: at a miss, or when the quiz is left.
+  const runLength = useRef(0);
+  useEffect(() => () => { void noteRun(runLength.current).catch(() => undefined); }, []);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { if (exitRequest > 0) setLeaveConfirming(true); }, [exitRequest]);
   const [startedAt] = useState(() => Date.now() - (initial?.elapsed ?? 0) * 1000);
+  const sitting = Math.floor(startedAt / 1000);
+  // A word before a question that is hard, or that this learner got wrong last time (data/two-voices.ts).
+  const [hardLines] = useState(() => {
+    const last = new Map<string, { at: number; right: boolean }>();
+    for (const answer of getQuestionHistory()) {
+      const id = baseQuestionId(answer.questionId);
+      if (answer.attemptedAt >= (last.get(id)?.at ?? 0)) last.set(id, { at: answer.attemptedAt, right: answer.correct });
+    }
+    const hard = items.filter(({ question: item }) => (measuredDifficulty(item.id) ?? item.difficulty) === 'advanced' || last.get(baseQuestionId(item.id))?.right === false);
+    return hardQuestionLines(hard.map((item) => item.question.id), sitting);
+  });
   const [elapsed, setElapsed] = useState(initial?.elapsed ?? 0);
   const [timeLeft, setTimeLeft] = useState<number | null>(null);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -231,6 +256,8 @@ export function QuestionSession({
 
   // The whole paper's time limit (mock exams): at zero the answers are handed in, like the real exam.
   const paperLeft = timeLimitSeconds ? Math.max(0, timeLimitSeconds - elapsed) : null;
+  // A clock is running: the boost offer does not slide over the question (components/boost-offer.tsx).
+  useHoldBoostOffer(Boolean(timeLimitSeconds || perQuestionSeconds));
   const finishRef = useRef<() => Promise<void>>(async () => undefined);
   const timeUpRef = useRef(false);
   useEffect(() => {
@@ -265,6 +292,17 @@ export function QuestionSession({
 
   const answeredCount = items.filter((item) => isAnswerComplete(item.question, answers[item.question.id])).length;
   const unanswered = total - answeredCount;
+
+  // How far learners get, counted for the team (data/usage.ts). A resumed quiz carries on from its step.
+  const stepReached = quizStepReached(answeredCount, total);
+  const stepCounted = useRef(initial ? stepReached : -1);
+  useEffect(() => {
+    while (stepCounted.current < stepReached) {
+      stepCounted.current += 1;
+      countQuizStep(QUIZ_STEPS[stepCounted.current], attemptMode, total);
+    }
+  }, [stepReached, attemptMode, total]);
+
   const isChecked = question ? checked.has(question.id) : false;
   const isRecorded = question ? recorded.has(question.id) : false;
   const complete = question ? isAnswerComplete(question, answers[question.id]) : false;
@@ -304,11 +342,11 @@ export function QuestionSession({
       setJudging(false);
     }
     const correct = isAnswerCorrect(question, answer);
-    setRun((previous) => {
-      const results = [...previous.results, correct];
-      const earned = correct ? streakCheer(currentRun(results), previous.cheers) : null;
-      return { results, cheer: earned ? { ...earned } : previous.cheer, cheers: previous.cheers + (earned ? 1 : 0) };
-    });
+    const results = [...run.results, { right: correct, topic: getTopic(question.topicId)?.title ?? null }];
+    const view = runView(results, bestRun, sitting);
+    setRun({ results, view, questionId: question.id });
+    if (view.ended) void noteRun(view.ended).catch(() => undefined);
+    runLength.current = view.run;
     setChecked((previous) => new Set(previous).add(question.id));
     setRecorded((previous) => new Set(previous).add(question.id));
     try {
@@ -326,7 +364,7 @@ export function QuestionSession({
     // (the part lighting up, the layers coming off) can be watched.
     if (correct && confidence[question.id] !== 'guess' && !isDrillQuestionId(question.id) && !isMicrographQuestionId(question.id)) {
       clearTimer();
-      advanceTimer.current = setTimeout(() => go(index + 1), AUTO_ADVANCE_CORRECT_MS);
+      advanceTimer.current = setTimeout(() => go(index + 1), view.cheer ? AUTO_ADVANCE_CHEER_MS : AUTO_ADVANCE_CORRECT_MS);
     }
   }
 
@@ -378,6 +416,7 @@ export function QuestionSession({
         }
       }));
       await onSubmit({ answers, recordedIds: recorded, timeSeconds: secondsSince(startedAt), confidence });
+      countQuizStep('finish', attemptMode, total);
     } catch (problem) {
       console.warn('Could not submit:', problem);
       setError('Your answers could not be submitted. Nothing is lost — please try again.');
@@ -545,7 +584,6 @@ export function QuestionSession({
           {showReasons && current.reason && REASON_LABEL[current.reason] ? (
             <Pill label={REASON_LABEL[current.reason]!.label} tone={REASON_LABEL[current.reason]!.tone} style={styles.reason} />
           ) : null}
-          <CheerBanner cheer={run.cheer} />
           <QuestionCard
             key={question.id}
             question={question}
@@ -563,6 +601,9 @@ export function QuestionSession({
             showMeta
             onPictureReady={() => markPictureReady(question.id)}
             guessed={confidence[question.id] === 'guess'}
+            nudge={mode === 'instant' && !isChecked && !perQuestionSeconds && !timeLimitSeconds ? hardLines.get(question.id) : undefined}
+            // With the answer that made it, then small on the next question.
+            run={mode === 'instant' && (!isChecked || run.questionId === question.id) ? run.view : null}
             stampable={attemptMode === 'practice' || attemptMode === 'lesson-quiz' || attemptMode === 'mastery-check'}
           />
           {complete && !timedOut.has(question.id) && !(mode === 'instant' && isChecked) ? (

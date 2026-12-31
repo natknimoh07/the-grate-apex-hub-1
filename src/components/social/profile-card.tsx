@@ -20,6 +20,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 import { friendlyError } from '@/lib/errors';
+import { chatHref } from '@/lib/chat-links';
 
 // Tap anyone's profile picture → their profile card (like other social apps):
 // picture, name with the gold tick, posts / followers / following, level and
@@ -176,7 +177,7 @@ function ProfileCardSheet({ uid, onClose }: { uid: string | null; onClose: () =>
           {error ? <Text style={styles.error}>{error}</Text> : null}
           <View style={styles.actions}>
             <Button label={shown.iFollow ? 'Following' : shown.followsMe ? 'Follow back' : 'Follow'} variant={shown.iFollow ? 'secondary' : 'primary'} size="sm" loading={busy} onPress={() => void toggleFollow()} />
-            {friends ? <Button label="Message" variant="secondary" size="sm" onPress={() => go({ pathname: '/social/message', params: { friend: shown.userId, name } } as never)} /> : null}
+            {friends ? <Button label="Message" variant="secondary" size="sm" onPress={() => go(chatHref('friend', shown.userId, name) as never)} /> : null}
             {mine ? null : <BattleButton person={{ userId: shown.userId, name, avatarUrl: shown.avatarUrl }} onPress={onClose} />}
             <Button label="View profile" variant="ghost" size="sm" onPress={() => go(routes.profile(shown.userId))} />
           </View>

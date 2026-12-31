@@ -147,7 +147,7 @@ test('the move copies every report and counter once, and my newest bell notes ea
   // A note left by an older app version arrives at the next start; one already read here stays read.
   home.docs.get('users/ann/notifications/n1').data.read = true;
   main.docs.set('users/ann/notifications/n3', { data: { type: 'comment', from: 'ben', read: false, createdAt: 3000 }, fields: { __raw: { type: 'comment', from: 'ben', read: false, createdAt: 3000 } } });
-  clock += 31 * 60_000;
+  clock += 13 * 3_600_000;
   await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
   assert.ok(home.docs.has('users/ann/notifications/n3'));
   assert.equal(home.docs.get('users/ann/notifications/n1').data.read, true);
@@ -277,16 +277,16 @@ test('the bell copy writes only the notes that are not there yet', async () => {
   let created = 0;
   const original = home.db.createMissing;
   home.db.createMissing = async (items) => { created += items.length; return original(items); };
-  clock += 31 * 60_000;
+  clock += 13 * 3_600_000;
   await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
   assert.equal(created, 0, 'a second start writes nothing');
   main.docs.set('users/ann/notifications/n9', { data: { type: 'like', from: 'ben', read: false, createdAt: 9000 }, fields: { __raw: { type: 'like', from: 'ben', read: false, createdAt: 9000 } } });
-  clock += 31 * 60_000;
+  clock += 13 * 3_600_000;
   await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
   assert.equal(created, 1, 'only the new note is written');
 });
 
-test('the bell copy reads the main project at most every half hour, and then only newer notes (2026-12-23)', async () => {
+test('the bell copy reads the main project at most every 12 hours, and then only newer notes (2026-12-23, longer since 2026-12-31)', async () => {
   const main = fakeProject(mainSeed());
   const home = fakeProject();
   let clock = Date.parse('2026-12-24T09:00:00Z');
@@ -303,14 +303,14 @@ test('the bell copy reads the main project at most every half hour, and then onl
       orderBy: (...args) => { asked += 1; return collection.orderBy(...args); },
     };
   };
-  clock += 5 * 60_000;
+  clock += 60 * 60_000;
   await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
   await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
-  assert.equal(asked, 0, 'starts within half an hour do not read the main project');
+  assert.equal(asked, 0, 'starts within 12 hours do not read the main project');
   main.docs.set('users/ann/notifications/n4', { data: { type: 'like', from: 'ben', read: false, createdAt: 4000 }, fields: { __raw: { type: 'like', from: 'ben', read: false, createdAt: 4000 } } });
-  clock += 30 * 60_000;
+  clock += 12 * 3_600_000;
   await moveAlerts({ mainDb: main.db, homeDb: home.db, uid: 'ann', now });
-  assert.equal(asked, 1, 'one look after half an hour');
+  assert.equal(asked, 1, 'one look after 12 hours');
   assert.ok(home.docs.has('users/ann/notifications/n4'), 'the newer note arrives');
   assert.ok(home.docs.get('alertMoves/ann').data.newest instanceof Date);
 });

@@ -52,7 +52,7 @@ const POST_ID = /^[A-Za-z0-9]{6,64}$/;
 const NOTE_TYPES = new Set(['like', 'comment', 'reply', 'follow', 'reshare', 'message', 'battle', 'cheer', 'support']);
 const NOTES_PER_LEARNER = 100;
 const COPY_BATCH = 20;
-const NOTES_CHECK_EVERY_MS = 30 * 60_000; // how often a learner's starts look in the main project for notes
+const NOTES_CHECK_EVERY_MS = 12 * 60 * 60_000; // how often a learner's starts look in the main project for notes
 
 const millisOf = (value) => {
   const time = value instanceof Date ? value.getTime() : typeof value === 'number' ? value : Date.parse(String(value ?? ''));
@@ -132,7 +132,13 @@ export async function moveAlerts({ mainDb, homeDb, uid, budgetMs = 7000, now = D
   let fresh;
   let looked; // every note read there, so the marker moves on even when all of them were here already
   if (newest) {
-    looked = fresh = (await mainNotes.where('createdAt', '>', new Date(newest)).orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get()).docs;
+    try {
+      looked = fresh = (await mainNotes.where('createdAt', '>', new Date(newest)).orderBy('createdAt', 'desc').limit(NOTES_PER_LEARNER).get()).docs;
+    } catch (error) {
+      // The main project is out of reads for the day: everything newer than 2026-12-19 is already here.
+      if (!isQuotaError(error)) throw error;
+      return { done: true };
+    }
   } else {
     // First time: only the notes that are not here yet are written (reads here are plentiful, writes are not).
     const have = new Set((await homeDb.collection(`users/${uid}/notifications`).list(NOTES_PER_LEARNER * 3)).docs.map((item) => item.id));
@@ -211,8 +217,23 @@ async function noteText({ feedDb, type, id, asked }) {
   return asked;
 }
 
+/** The same database, reading each document at most once: a note's post or comment was read twice (2026-12-31). */
+function readOnce(db) {
+  const seen = new Map();
+  return {
+    doc: (path) => ({
+      get: () => {
+        if (!seen.has(path)) seen.set(path, db.doc(path).get());
+        return seen.get(path);
+      },
+    }),
+  };
+}
+
 /** Leaves a bell note for `to`, after checking it. Returns `{ sent: boolean }`; a repeat of the same note is not sent twice (`already: true`). */
-export async function sendNote({ mainDb, homeDb, feedDb, uid, body }) {
+export async function sendNote({ mainDb: main, homeDb, feedDb: feed, uid, body }) {
+  const mainDb = readOnce(main);
+  const feedDb = readOnce(feed);
   const to = typeof body?.to === 'string' ? body.to : '';
   const type = typeof body?.type === 'string' ? body.type : '';
   if (!ID.test(to) || to === uid || !NOTE_TYPES.has(type)) throw new AlertsHomeError(400, 'Bad request.');

@@ -37,9 +37,9 @@ const MOST = [
   [/^practice:cheer:/, 15],
   [/^practice:stamp-streak:/, 90],
   [/^practice:stamp-milestone:/, 600],
-  [/^practice:atlas-quiz:/, 200],
+  [/^practice:atlas-quiz:/, 210],
   [/^practice:game:/, 60],
-  [/^quiz:battle-room:/, 600],
+  [/^quiz:battle-room:/, 900],
   [/^quiz:battle:/, 60],
 ];
 /** The most one reward can be worth. A long practice set pays per question, so the general limit is high. */
@@ -127,8 +127,18 @@ async function onLearningHome(liveAdmin, uid) {
 }
 
 /** The leaderboard entry follows the account's XP. The XP itself is safe already, so a failure is only logged. */
+const profiles = new Map(); // read once in five minutes: a quiz sends several rewards one after the other
+const PROFILE_KEEP_MS = 5 * 60_000;
+async function profileOf(mainAdmin, uid) {
+  const kept = profiles.get(uid);
+  if (kept && Date.now() - kept.at < PROFILE_KEEP_MS) return kept.profile;
+  const { username, hall, semester } = (await mainAdmin.db.doc(`users/${uid}`).get()).data() ?? {};
+  if (profiles.size > 2000) profiles.clear();
+  if (username) profiles.set(uid, { at: Date.now(), profile: { username, hall, semester } });
+  return { username, hall, semester };
+}
 async function saveScore(mainAdmin, uid, xp, streak) {
-  const profile = (await mainAdmin.db.doc(`users/${uid}`).get()).data();
+  const profile = await profileOf(mainAdmin, uid);
   if (!/^[a-z0-9_]{3,20}$/.test(profile?.username ?? '')) return false;
   const fields = {
     username: profile.username,

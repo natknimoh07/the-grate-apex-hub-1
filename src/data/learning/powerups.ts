@@ -6,19 +6,18 @@ import {
   subscribeToLearningAuthChanges,
   writeLearningCache,
 } from '@/data/learning-sync';
-import { type ActiveBoost, boostRemainingMs, clampSeconds, pickReward } from '@/data/learning/boosts';
-import type { PowerupMultiplier } from '@/data/learning/xp-rules';
+import { type ActiveBoost, boostCovers, boostRemainingMs, clampSeconds, pickReward } from '@/data/learning/boosts';
+import { boostLabel, type PowerupMultiplier } from '@/data/learning/xp-rules';
 
-export type PowerupSource = 'lesson' | 'quiz' | 'streak' | 'share' | 'achievement' | 'gift';
+export type PowerupSource = 'lesson' | 'quiz' | 'streak' | 'share' | 'achievement' | 'gift' | 'shop';
 export type Powerup = {
   id: string;
   source: PowerupSource;
   sourceId: string;
   multiplier: Exclude<PowerupMultiplier, 1>;
   earnedAt: number;
-  /** 'single' (default): multiplies the next lesson or quiz. 'timed': starts as soon
-   *  as it is received (or when the running one ends) and multiplies every lesson
-   *  and quiz until it expires. */
+  /** 'single' (default): multiplies the next lesson, quiz or practice. 'timed': waits until the learner
+   *  starts it (activatePowerup), then multiplies everything that gives XP until it expires. */
   kind?: 'single' | 'timed';
   /** Timed boosts only; never more than MAX_POWERUP_SECONDS. */
   durationSeconds?: number;
@@ -32,6 +31,8 @@ const EMPTY: readonly Powerup[] = [];
 let inventory: Powerup[] = [];
 let earnedKeys = new Set<string>();
 let active: ActiveBoost | null = null;
+/** The last boost that was started: a quiz begun while it ran is still paid with it (boostCovers). */
+let last: ActiveBoost | null = null;
 let loadPromise: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
@@ -39,36 +40,19 @@ function notify() {
   listeners.forEach((listener) => listener());
 }
 
-/**
- * Starts the next timed boost if none is running (owner, 2026-10-24: a boost should
- * work as soon as you get it, not wait to be activated). One at a time, so an effect
- * is never extended or stacked; the next one starts when the running one ends.
- * Returns true when one was started (the caller saves).
- */
-function startNextTimed(now: number): boolean {
-  if (boostRemainingMs(active, now) > 0) return false;
-  const next = inventory.find((item) => item.kind === 'timed');
-  if (!next) {
-    if (active) active = null;
-    return false;
-  }
-  active = { id: next.id, multiplier: next.multiplier, activatedAt: now, durationSeconds: clampSeconds(next.durationSeconds), seenAt: now };
-  inventory = inventory.filter((item) => item.id !== next.id);
-  return true;
-}
-
-// While the app is open, the next boost starts the moment the running one ends.
+// Timed boosts wait for the learner to press "Use now" (owner, 2026-12-30: they used to start the
+// moment they were earned, so many ran out unseen). One runs at a time, never stacked or extended.
+// While the app is open, the screens hear about it when the running one ends.
 let endTimer: ReturnType<typeof setTimeout> | null = null;
-function scheduleNextStart() {
+function scheduleEnd() {
   if (endTimer) clearTimeout(endTimer);
   endTimer = null;
   const left = boostRemainingMs(active, Date.now());
   if (left <= 0) return;
   endTimer = setTimeout(() => {
     endTimer = null;
-    if (startNextTimed(Date.now())) void save();
+    if (boostRemainingMs(active, Date.now()) <= 0) active = null;
     notify();
-    scheduleNextStart();
   }, left + 250);
 }
 
@@ -78,7 +62,7 @@ function ordered(items: Powerup[]) {
 
 async function save() {
   try {
-    await writeLearningCache(STORAGE_KEY, JSON.stringify({ inventory, earnedKeys: [...earnedKeys], active }));
+    await writeLearningCache(STORAGE_KEY, JSON.stringify({ inventory, earnedKeys: [...earnedKeys], active, last }));
   } catch (error) {
     console.warn('Could not save power-ups:', error);
   }
@@ -94,7 +78,7 @@ async function load() {
     if (!saved) return;
     const parsed: unknown = JSON.parse(saved);
     if (!parsed || typeof parsed !== 'object') return;
-    const data = parsed as { inventory?: unknown; earnedKeys?: unknown; active?: unknown };
+    const data = parsed as { inventory?: unknown; earnedKeys?: unknown; active?: unknown; last?: unknown };
     inventory = Array.isArray(data.inventory)
       ? data.inventory.filter((item): item is Powerup => Boolean(item) && typeof item === 'object'
         && typeof (item as Powerup).id === 'string'
@@ -109,9 +93,9 @@ async function load() {
     active = savedActive && typeof savedActive === 'object' && boostRemainingMs(savedActive, Date.now()) > 0
       ? { ...savedActive, durationSeconds: clampSeconds(savedActive.durationSeconds) }
       : null;
-    // Boosts that were waiting to be activated (before 2026-10-24) start now, one at a time.
-    if (startNextTimed(Date.now())) await save();
-    scheduleNextStart();
+    const savedLast = (data.last ?? data.active) as ActiveBoost | null | undefined;
+    last = savedLast && typeof savedLast === 'object' && [1.5, 2, 2.5, 3].includes(savedLast.multiplier) ? savedLast : null;
+    scheduleEnd();
     notify();
   } catch (error) {
     console.warn('Could not load power-ups:', error);
@@ -144,6 +128,7 @@ export async function resetPowerups() {
   inventory = [];
   earnedKeys = new Set();
   active = null;
+  last = null;
   await save();
   notify();
 }
@@ -162,11 +147,13 @@ export async function grantPowerup(
     ? { id: key, source, sourceId, multiplier, earnedAt: Date.now(), kind: 'timed', durationSeconds: clampSeconds(durationSeconds) }
     : { id: key, source, sourceId, multiplier, earnedAt: Date.now() };
   inventory = ordered([...inventory, item]);
-  if (item.kind === 'timed' && startNextTimed(Date.now())) scheduleNextStart();
   await save();
   notify();
   return true;
 }
+
+/** Was this boost given before (on this device)? The shop asks about this week's. */
+export const hadPowerup = (source: PowerupSource, sourceId: string) => earnedKeys.has(`${source}:${sourceId}`);
 
 /**
  * Award one random timed boost for an achievement level. The pick is made
@@ -190,8 +177,9 @@ export async function activatePowerup(id: string): Promise<ActiveBoost> {
   const item = inventory.find((candidate) => candidate.id === id && candidate.kind === 'timed');
   if (!item) throw new Error('That boost is not in your inventory.');
   active = { id: item.id, multiplier: item.multiplier, activatedAt: now, durationSeconds: clampSeconds(item.durationSeconds), seenAt: now };
+  last = active;
   inventory = inventory.filter((candidate) => candidate.id !== id);
-  scheduleNextStart();
+  scheduleEnd();
   await save();
   notify();
   return active;
@@ -216,10 +204,8 @@ export const MIN_GIFT_SECONDS = 60;
 
 /**
  * Takes the boost that is running now (to gift what is left of it to a friend):
- * it stops for you, and the time left travels as a timed boost. Boosts start the
- * moment they arrive (owner, 2026-10-24), so this is often the only boost a learner
- * has. The next waiting boost, if any, starts straight away. Null when none is running
- * or less than a minute is left.
+ * it stops for you, and the time left travels as a timed boost. Null when none is
+ * running or less than a minute is left.
  */
 export async function takeRunningBoost(): Promise<Powerup | null> {
   await ensureLoaded();
@@ -228,8 +214,8 @@ export async function takeRunningBoost(): Promise<Powerup | null> {
   if (!active || left < MIN_GIFT_SECONDS) return null;
   const item: Powerup = { id: `${active.id}:rest:${now}`, source: 'gift', sourceId: active.id, multiplier: active.multiplier, earnedAt: now, kind: 'timed', durationSeconds: clampSeconds(left) };
   active = null;
-  startNextTimed(now);
-  scheduleNextStart();
+  last = null; // what is left of it is the friend's now
+  scheduleEnd();
   await save();
   notify();
   return item;
@@ -256,26 +242,36 @@ export function useActiveBoost(): ActiveBoost | null {
   );
 }
 
-export async function consumePowerup(): Promise<Powerup | null> {
+/**
+ * How much a reward given now is multiplied by: the running timed boost's, or 1. `startedAt`: when what
+ * is being paid was begun, so it still counts when the boost ended on the way (boostCovers).
+ */
+export async function runningMultiplier(startedAt?: number): Promise<PowerupMultiplier> {
   await ensureLoaded();
-  // A running timed boost applies to every lesson and quiz until it expires.
+  return boostCovers(last, startedAt, Date.now()) ? last!.multiplier : 1;
+}
+
+/** " · ×2 boost" while one runs, for the line that says what was earned. */
+export const boostTag = () => {
+  const boost = activeBoostNow();
+  return boost ? ` · ×${boost.multiplier} boost` : '';
+};
+
+/** The boost for a lesson, quiz or practice handed in now: the running one, or a single-use one, which is used up. */
+export async function consumePowerup(startedAt?: number): Promise<Powerup | null> {
+  await ensureLoaded();
+  // A timed boost applies to everything until it expires, and to what was begun before it did.
   const now = Date.now();
-  if (active && boostRemainingMs(active, now) > 0) {
-    active = { ...active, seenAt: now };
+  if (last && boostCovers(last, startedAt, now)) {
+    if (active) active = { ...active, seenAt: now };
+    last = { ...last, seenAt: now };
     await save();
-    return { id: `${active.id}:active`, source: 'achievement', sourceId: active.id, multiplier: active.multiplier, earnedAt: active.activatedAt, kind: 'timed' };
+    return { id: `${last.id}:active`, source: 'achievement', sourceId: last.id, multiplier: last.multiplier, earnedAt: last.activatedAt, kind: 'timed' };
   }
   if (active) {
     active = null; // expired (or the clock went back): stop applying it
     await save();
     notify();
-  }
-  // The next timed boost starts straight away and applies to this one.
-  if (startNextTimed(now)) {
-    scheduleNextStart();
-    await save();
-    notify();
-    return { id: `${active!.id}:active`, source: 'achievement', sourceId: active!.id, multiplier: active!.multiplier, earnedAt: active!.activatedAt, kind: 'timed' };
   }
   // Otherwise the strongest single-use power-up.
   const powerup = inventory.find((item) => item.kind !== 'timed');
@@ -286,13 +282,29 @@ export async function consumePowerup(): Promise<Powerup | null> {
   return powerup;
 }
 
+/**
+ * Pays for a finished lesson, practice or round with the boost the learner has: `pay` awards the boosted
+ * amount (with `boost: false`, so awardXp does not multiply it again) and says what was really paid. A
+ * single-use boost comes back when that is nothing. Small rewards (a stamp, the question of the day)
+ * go straight to awardXp: a running boost counts there too, but never uses up a single-use one.
+ */
+export async function withBoost(amount: number, pay: (boosted: number) => Promise<number>, startedAt?: number): Promise<{ xp: number; line: { label: string; amount: number } | null }> {
+  const powerup = amount > 0 ? await consumePowerup(startedAt) : null;
+  const boosted = Math.round(amount * (powerup?.multiplier ?? 1));
+  let xp = 0;
+  try {
+    xp = await pay(boosted);
+  } finally {
+    if (powerup && xp <= 0) await returnPowerup(powerup);
+  }
+  return { xp, line: powerup && xp > 0 ? { label: boostLabel(powerup.multiplier), amount: boosted - amount } : null };
+}
+
 export async function returnPowerup(powerup: Powerup) {
   await ensureLoaded();
   if (powerup.id.endsWith(':active')) return; // a running boost was not used up
   if (inventory.some((item) => item.id === powerup.id)) return;
   inventory = ordered([powerup, ...inventory]);
-  // A timed boost that comes back (a gift that could not be sent) runs again straight away.
-  if (powerup.kind === 'timed' && startNextTimed(Date.now())) scheduleNextStart();
   await save();
   notify();
 }
@@ -303,6 +315,7 @@ subscribeToLearningAuthChanges(() => {
   inventory = [];
   earnedKeys = new Set();
   active = null;
+  last = null;
   loadPromise = null;
   notify();
   void ensureLoaded();

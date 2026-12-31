@@ -2,7 +2,6 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 import { Dimensions, Platform } from 'react-native';
 import { doc, setDoc } from 'firebase/firestore';
-import { menuLabelRetired } from '@/data/menu-button-rules';
 import { auth, db } from '@/lib/firebase';
 
 // Navigation preferences for this device.
@@ -17,8 +16,8 @@ type NavigationSettings = {
   chosenHere?: boolean;
   /** "Always visible" side menu: kept fully open, or slim until the pointer is on it. Unset: each interface's own default. */
   sidebarOpen?: boolean;
-  /** When the learner first tapped that button: its words go a week later. */
-  sidebarTappedAt?: number;
+  /** The card explaining that the logo opens and slims the menu was closed (or the logo tapped). */
+  menuCardSeen?: boolean;
 };
 
 /**
@@ -48,6 +47,7 @@ const defaultSettings: NavigationSettings = {
 
 let settings: NavigationSettings = { ...defaultSettings };
 let loadPromise: Promise<void> | null = null;
+let loaded = false;
 
 const listeners = new Set<() => void>();
 
@@ -81,20 +81,17 @@ async function load() {
     const data = JSON.parse(saved);
 
     const chosenHere = data?.chosenHere === true;
-    const tappedAt = typeof data?.sidebarTappedAt === 'number' ? data.sidebarTappedAt : undefined;
-    // Tapped before the date was kept: the week starts now.
-    const undated = tappedAt === undefined && typeof data?.sidebarOpen === 'boolean';
     settings = {
       // On a tablet only a choice made on the tablet counts (an earlier synced one doesn't).
       tabBarMode: isTabBarMode(data?.tabBarMode) && (!tablet || chosenHere)
         ? data.tabBarMode
         : defaultSettings.tabBarMode,
       chosenHere,
-      ...(typeof data?.sidebarOpen === 'boolean' ? { sidebarOpen: data.sidebarOpen, sidebarTappedAt: tappedAt ?? Date.now() } : null),
+      ...(typeof data?.sidebarOpen === 'boolean' ? { sidebarOpen: data.sidebarOpen } : null),
+      menuCardSeen: data?.menuCardSeen === true,
     };
 
     notify();
-    if (undated) await save();
   } catch (error) {
     console.log('Could not load navigation settings:', error);
   }
@@ -102,7 +99,10 @@ async function load() {
 
 function ensureLoaded() {
   if (!loadPromise) {
-    loadPromise = load();
+    loadPromise = load().finally(() => {
+      loaded = true;
+      notify();
+    });
   }
 
   return loadPromise;
@@ -135,15 +135,22 @@ export function useSidebarOpen(fallback: boolean): boolean {
   return useSyncExternalStore(subscribe, () => settings.sidebarOpen, () => undefined) ?? fallback;
 }
 
-/** The words beside the menu button have gone for good on this device. */
-export function useMenuLabelRetired(): boolean {
-  return useSyncExternalStore(subscribe, () => menuLabelRetired(settings.sidebarTappedAt, Date.now()), () => false);
+/** False until the saved settings say the logo card was never closed, so it can't flash up. */
+export function useMenuCardSeen(): boolean {
+  return useSyncExternalStore(subscribe, () => !loaded || settings.menuCardSeen === true, () => true);
+}
+
+export async function dismissMenuCard() {
+  await ensureLoaded();
+  settings = { ...settings, menuCardSeen: true };
+  notify();
+  await save();
 }
 
 /** Kept on this device only: a laptop and a tablet can differ. */
 export async function setSidebarOpen(sidebarOpen: boolean) {
   await ensureLoaded();
-  settings = { ...settings, sidebarOpen, sidebarTappedAt: settings.sidebarTappedAt ?? Date.now() };
+  settings = { ...settings, sidebarOpen, menuCardSeen: true };
   notify();
   await save();
 }

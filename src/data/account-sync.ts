@@ -13,7 +13,8 @@ import { deleteField, doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '@/lib/firebase';
 
 // The whole progress document as read at sign-in; synced records are under `synced`.
-let cache: { uid: string; data: Promise<Record<string, unknown>> } | null = null;
+let cache: { uid: string; data: Promise<Record<string, unknown>>; failedAt?: number } | null = null;
+const RETRY_MS = 60_000; // after a read that failed, before it is tried again
 
 async function currentUid() {
   await auth.authStateReady();
@@ -23,13 +24,14 @@ async function currentUid() {
 async function progressDocument(): Promise<Record<string, unknown> | null> {
   const uid = await currentUid();
   if (!uid) return null;
-  if (cache?.uid !== uid) {
-    cache = {
+  if (cache?.uid !== uid || (cache.failedAt && Date.now() - cache.failedAt > RETRY_MS)) {
+    const entry: NonNullable<typeof cache> = {
       uid,
       data: getDoc(doc(db, 'progress', uid))
         .then((snap) => ({ ...(snap.data() ?? {}), synced: { ...((snap.data()?.synced ?? {}) as Record<string, unknown>) } }))
-        .catch(() => ({ synced: {} })),
+        .catch(() => { entry.failedAt = Date.now(); return { synced: {} }; }),
     };
+    cache = entry;
   }
   return cache.data;
 }
@@ -44,6 +46,12 @@ export async function syncedValue<T>(name: string): Promise<T | undefined> {
 export async function progressField<T>(name: string): Promise<T | undefined> {
   const data = await progressDocument();
   return data?.[name] as T | undefined;
+}
+
+/** The whole of progress/{uid} from the same sign-in read (don't change it). Null when it could not be read. */
+export async function progressCopy(): Promise<Record<string, unknown> | null> {
+  const data = await progressDocument();
+  return cache?.failedAt ? null : data;
 }
 
 /** Saves a top-level field of progress/{uid} now (null removes it). */

@@ -1,5 +1,6 @@
 import { Platform } from 'react-native';
 
+import { withoutName } from '@/lib/chat-links';
 import { isNotOurCrash } from '@/lib/crash-filter';
 import { auth } from '@/lib/firebase';
 import { API_BASE } from '@/lib/live-site';
@@ -8,6 +9,12 @@ import { API_BASE } from '@/lib/live-site';
 // without the learner doing anything. Each report goes to api/crash-report.mjs, which
 // logs it (Vercel → Logs) and emails a short summary. A visit sends at most a few
 // reports, and the same error only once.
+
+/** Which version of the app this is: written into the page by the build (scripts/add-script-policy.mjs). */
+function runningRelease(): string {
+  if (Platform.OS !== 'web' || typeof document === 'undefined') return '';
+  return document.querySelector('meta[name="app-release"]')?.getAttribute('content') ?? '';
+}
 
 const MAX_PER_VISIT = 5;
 const sent = new Set<string>();
@@ -19,7 +26,7 @@ export function reportCrash(error: unknown, where: string, extra?: string) {
     const signature = `${problem.name}: ${problem.message}`.slice(0, 300);
     if (sent.has(signature) || sent.size >= MAX_PER_VISIT) return;
     sent.add(signature);
-    const page = Platform.OS === 'web' && typeof window !== 'undefined' ? window.location.pathname + window.location.search : '';
+    const page = Platform.OS === 'web' && typeof window !== 'undefined' ? withoutName(window.location.pathname + window.location.search) : '';
     void fetch(`${API_BASE}/api/crash-report`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
@@ -33,6 +40,7 @@ export function reportCrash(error: unknown, where: string, extra?: string) {
         platform: Platform.OS,
         agent: typeof navigator !== 'undefined' ? String(navigator.userAgent).slice(0, 300) : '',
         user: auth.currentUser?.uid ?? null,
+        release: runningRelease(),
         at: new Date().toISOString(),
       }),
     }).catch(() => undefined);

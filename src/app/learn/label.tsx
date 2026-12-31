@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { router } from 'expo-router';
 
+import { BoostChip } from '@/components/boost-chip';
 import { ComputerTip } from '@/components/learning/computer-tip';
 import { FigureExplorerBody } from '@/components/learning/figure-view';
 import { BackLink } from '@/components/learning/nav-bits';
@@ -41,6 +42,7 @@ export default function LabelDiagramScreen() {
       <BackLink fallback={'/learn' as never} />
       <PageHeader eyebrow="Study" title="Label a diagram" subtitle="Pick a name, then tap its pin. From lessons you have studied." />
       <ComputerTip id="diagrams" />
+      <View style={styles.boost}><BoostChip single /></View>
       {figure ? (
         <Card style={styles.card}>
           <View style={styles.head}>
@@ -67,6 +69,7 @@ export default function LabelDiagramScreen() {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
+    boost: { flexDirection: 'row' },
     card: { gap: 12 },
     head: { flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap' },
     flex: { flex: 1, minWidth: 200 },

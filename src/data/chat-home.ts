@@ -12,8 +12,10 @@
 import { signInWithCustomToken } from 'firebase/auth';
 import type { Firestore, Unsubscribe } from 'firebase/firestore';
 
+import { ChatServerError } from '@/data/chat-problems';
 import { auth, db } from '@/lib/firebase';
 import { grateApex6Auth, grateApex6Db, grateApex6FirebaseConfigured } from '@/lib/grate-apex-6-firebase';
+import { noteVisit, visitDue } from '@/data/visit-marks';
 import { API_BASE } from '@/lib/live-site';
 
 export const CHAT_ON_GRATE_APEX_6 = process.env.EXPO_PUBLIC_CHAT_HOME === 'grate-apex-6' && grateApex6FirebaseConfigured;
@@ -36,14 +38,20 @@ export async function serverChat<T = Record<string, unknown>>(action: ChatAction
       body: JSON.stringify({ action, ...body }),
     });
   } catch {
-    throw new Error('No connection. Check your internet and try again.');
+    throw new ChatServerError('No connection. Check your internet and try again.', 0);
   }
   const data = await response.json().catch(() => null);
-  if (!response.ok) throw new Error(String(data?.error ?? 'Chats could not be reached. Try again in a moment.'));
+  if (!response.ok) throw new ChatServerError(String(data?.error ?? 'Chats could not be reached. Try again in a moment.'), response.status, data?.code === 'chat-quota');
   return data as T;
 }
 
 const MOVE_STEPS = 40; // each step is a few seconds of copying on the server
+const COPIED_CHECK_MS = 30 * 24 * 60 * 60_000;
+
+let copiedFor: string | null = null;
+
+/** True once every older chat of the signed-in learner is here, so nothing older can still arrive. */
+export const chatCopyFinished = () => !CHAT_ON_GRATE_APEX_6 || (copiedFor !== null && copiedFor === auth.currentUser?.uid);
 
 let ready: { uid: string; done: Promise<void> } | null = null;
 
@@ -61,12 +69,14 @@ export function chatReady(): Promise<void> {
         const { customToken } = await serverChat<{ customToken: string }>('chat-token');
         await signInWithCustomToken(grateApex6Auth, customToken);
       }
+      // Copied whole before: never needed again on this device (one check a month, in case).
+      if (!(await visitDue('chat-move', uid, COPIED_CHECK_MS))) { copiedFor = uid; return; }
       // Signed in: chats work. If copying older chats fails (the project's free daily writes used up, say)
       // or is not finished, carry on with what is already there; the next start continues the copy.
       try {
         for (let step = 0; step < MOVE_STEPS; step += 1) {
           const result = await serverChat<{ done?: boolean }>('chat-move');
-          if (result.done) return;
+          if (result.done) { copiedFor = uid; await noteVisit('chat-move', uid); return; }
         }
       } catch (error) {
         console.warn('The chat copy did not finish; carrying on:', error);

@@ -2,6 +2,8 @@ import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
+import { BestieBadge } from '@/components/social/bestie-badge';
+import { BestiesIntro, BestiesSheet } from '@/components/social/besties-sheet';
 import { FriendStreakBadge } from '@/components/social/friend-streak-badge';
 import { PersonAvatar } from '@/components/social/profile-card';
 import { NewGroupSheet } from '@/components/chat/group-info';
@@ -14,6 +16,7 @@ import { Text, TextInput } from '@/components/ui/text';
 import { VerifiedBadge } from '@/components/ui/verified-badge';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { isChatMuted, MUTE_ALWAYS, MUTE_CHOICES, muteChat, PIN_LIMIT, toggleArchivedChat, togglePinnedChat, useChatListPrefs } from '@/data/chat-list-prefs';
+import { chatProblem } from '@/data/chat-problems';
 import { listMyConversations, type ConversationSummary } from '@/data/community';
 import { useFriendStreakBadges } from '@/data/friend-streak-badges';
 import { personName, refreshFriendPresence, useSocial } from '@/data/social';
@@ -40,8 +43,10 @@ export function ChatList({ activeId, onOpen, onOpenGroup }: { activeId?: string 
   const social = useSocial();
   const [chats, setChats] = useState<ConversationSummary[] | null>(null);
   const [query, setQuery] = useState('');
+  const [problem, setProblem] = useState<string | null>(null);
   const [compose, setCompose] = useState(false);
   const [newGroup, setNewGroup] = useState(false);
+  const [besties, setBesties] = useState(false);
   const [groups, setGroups] = useState<GroupSummary[]>([]);
   const prefs = useChatListPrefs();
   const [showArchived, setShowArchived] = useState(false);
@@ -55,9 +60,10 @@ export function ChatList({ activeId, onOpen, onOpenGroup }: { activeId?: string 
     let live = true;
     void refreshFriendPresence(); // friends' online dots (at most every 10 minutes)
     const load = async () => {
-      const [list, mine] = await Promise.all([listMyConversations(40).catch(() => [] as ConversationSummary[]), listMyGroups().catch(() => [] as GroupSummary[])]);
+      const [list, mine] = await Promise.all([listMyConversations(40).catch((caught) => { if (live) setProblem(chatProblem(caught, 'Your chats could not be loaded.')); return null; }), listMyGroups().catch(() => [] as GroupSummary[])]);
       if (!live) return;
-      setChats(list);
+      // A failed load keeps the chats already on screen.
+      if (list) { setChats(list); setProblem(null); }
       setGroups(mine);
     };
     void load();
@@ -115,12 +121,16 @@ export function ChatList({ activeId, onOpen, onOpenGroup }: { activeId?: string 
       ) : null}
       <View style={styles.sectionRow}>
         <Text style={styles.section}>Messages</Text>
+        <Interactive onPress={() => setBesties(true)} accessibilityRole="button" accessibilityLabel="How besties work" style={styles.bestiesLink}>
+          <BestieBadge level="bestie" size={20} />
+          <Text style={styles.requestsText}>Besties</Text>
+        </Interactive>
         <Interactive onPress={() => router.push('/social/friends' as Href)} accessibilityRole="link" style={styles.requests}>
           <Text style={styles.requestsText}>Requests{requests ? ` (${requests})` : ''}</Text>
         </Interactive>
       </View>
       <ScrollView style={styles.rows}>
-        {chats === null ? <Text style={styles.muted}>Loading your chats…</Text> : null}
+        {problem ? <Text style={styles.muted}>{problem}</Text> : chats === null ? <Text style={styles.muted}>Loading your chats…</Text> : null}
         {!q && (showArchived || archivedCount) ? (
           <Interactive onPress={() => setShowArchived((value) => !value)} accessibilityRole="button" accessibilityLabel={showArchived ? 'Back to chats' : `Archived chats, ${archivedCount}`} style={({ hovered }) => [styles.row, hovered && styles.rowActive]}>
             <View style={styles.archiveIcon}><Icon name={showArchived ? 'chevronLeft' : 'archive'} size={20} color={colors.textSecondary} /></View>
@@ -156,6 +166,7 @@ export function ChatList({ activeId, onOpen, onOpenGroup }: { activeId?: string 
                 <View style={styles.nameRow}>
                   <Text style={[styles.name, chat.unread && styles.bold]} numberOfLines={1}>{label}</Text>
                   <VerifiedBadge username={person?.username ?? chat.otherName} uid={chat.otherId} size={13} />
+                  <BestieBadge level={streaks[chat.otherId]?.level} size={18} />
                   {flags(chat.id)}
                   <FriendStreakBadge badge={streaks[chat.otherId]} size="sm" />
                 </View>
@@ -168,6 +179,8 @@ export function ChatList({ activeId, onOpen, onOpenGroup }: { activeId?: string 
         {chats && !rows.length && !showArchived ? <Text style={styles.muted}>{q ? 'No chats match.' : friends.length ? 'No chats yet — tap a friend above to say hello.' : 'Follow classmates; when they follow you back you can message each other.'}</Text> : null}
       </ScrollView>
 
+      <BestiesSheet visible={besties} onClose={() => setBesties(false)} />
+      <BestiesIntro uid={user?.id} ready={friends.length > 0} />
       <Sheet visible={compose} onClose={() => setCompose(false)} title="New message" width={420}>
         <Interactive onPress={() => { setCompose(false); setNewGroup(true); }} accessibilityRole="button" style={styles.composeRow}>
           <View style={styles.groupIcon}><Icon name="social" size={20} color={colors.onPrimary} /></View>
@@ -238,7 +251,8 @@ function createStyles(colors: ThemeColors) {
     starter: { width: 70, alignItems: 'center', gap: 4 },
     starterName: { fontSize: 12, color: colors.textSecondary, textAlign: 'center' },
     sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 6 },
-    section: { ...Type.headline, color: colors.text },
+    section: { ...Type.headline, color: colors.text, flex: 1 },
+    bestiesLink: { flexDirection: 'row', alignItems: 'center', gap: 4, padding: 4, marginRight: 10 },
     requests: { padding: 4 },
     requestsText: { fontSize: 13.5, fontWeight: '700', color: colors.textSecondary },
     rows: { flex: 1 },

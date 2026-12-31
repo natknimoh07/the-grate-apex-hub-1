@@ -4,7 +4,7 @@ const CACHE_NAME = 'grateapex-pwa-v15';
 // CACHE_PREFIX on purpose: an app update must never delete what a learner saved.
 const OFFLINE_CACHE = 'grateapex-offline-v1';
 const CACHE_PREFIX = 'grateapex-pwa-';
-const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/grateapex-192-v2.png', '/icons/grateapex-512-v2.png'];
+const APP_SHELL = ['/', '/manifest.webmanifest', '/icons/grateapex-192-v3.png', '/icons/grateapex-512-v3.png'];
 const CACHEABLE_DESTINATIONS = new Set(['font', 'image', 'script', 'style']);
 // How long a question bank may take from the network before the saved copy is shown instead.
 const BANK_WAIT_MS = 1500;

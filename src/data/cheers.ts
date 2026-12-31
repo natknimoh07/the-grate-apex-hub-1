@@ -20,8 +20,7 @@ let sent = new Set<string>();
 let waiting: WaitingCheer[] = [];
 let loadedFor: string | null = null;
 const listeners = new Set<() => void>();
-let version = 0;
-const emit = () => { version += 1; listeners.forEach((listener) => listener()); };
+const emit = () => { listeners.forEach((listener) => listener()); };
 
 const sentId = (friendId: string, key: string) => `${friendId}:${key}`;
 const awardKey = (friendId: string, key: string) => `practice:cheer:${key}:${friendId}`;
@@ -68,13 +67,17 @@ export function hasCheered(friendId: string, key: string) {
   return sent.has(sentId(friendId, key)) || hasAward(awardKey(friendId, key));
 }
 
-/** Re-renders when a congratulation is sent; also loads what this device remembers. */
-export function useCheersVersion() {
-  return useSyncExternalStore(
-    (listener) => { listeners.add(listener); void load(); return () => { listeners.delete(listener); }; },
-    () => version,
-    () => version,
-  );
+export type CheerState = 'sent' | 'waiting' | null;
+
+const subscribe = (listener: () => void) => { listeners.add(listener); void load(); return () => { listeners.delete(listener); }; };
+
+/**
+ * Whether this milestone is already congratulated, re-rendering when that changes. The answer itself is
+ * what React watches: with the React compiler, a value read on the side stays as it was first seen.
+ */
+export function useCheerState(friendId: string, key: string): CheerState {
+  const read = (): CheerState => (hasCheered(friendId, key) ? 'sent' : isCheerWaiting(friendId, key) ? 'waiting' : null);
+  return useSyncExternalStore(subscribe, read, read);
 }
 
 async function xpPaidToday(uid: string, today: string) {
@@ -119,6 +122,7 @@ const deliver = (uid: string, item: WaitingCheer) =>
 /** After delivery: remember it, and pay the thank-you XP (once per milestone per friend, the first CHEER_XP_PER_DAY a day). */
 async function settle(uid: string, item: WaitingCheer): Promise<number> {
   sent.add(sentId(item.to, item.m));
+  emit(); // "Congratulated" at once; the XP follows
   void AsyncStorage.setItem(`${SENT_KEY}:${uid}`, JSON.stringify([...sent].slice(-SENT_KEPT))).catch(() => undefined);
   let xp = 0;
   const today = dayKey(Date.now());
@@ -127,7 +131,6 @@ async function settle(uid: string, item: WaitingCheer): Promise<number> {
     xp = await awardXp({ sourceType: 'practice', sourceId: `cheer:${item.m}:${item.to}`, amount: CHEER_XP, label: 'Congratulated a friend', countsAsActivity: false }).catch(() => 0);
     if (xp > 0) await AsyncStorage.setItem(`${DAY_KEY}:${uid}`, JSON.stringify({ day: today, n: paid + 1 })).catch(() => undefined);
   }
-  emit();
   return xp;
 }
 

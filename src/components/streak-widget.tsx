@@ -23,10 +23,12 @@ import { router } from 'expo-router';
 import { SPRING } from '@/constants/motion';
 import { Radius, elevation, Type, type ThemeColors } from '@/constants/theme';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { dayKeyOf } from '@/data/learning/streak-rules';
 import { useProgress } from '@/data/progress';
 import { getStreakStatus } from '@/data/progression';
 import { routes } from '@/lib/routes';
 import { triggerStreakCelebration } from '@/data/streak-celebration';
+import { dayVoice } from '@/data/two-voices';
 import { Interactive } from '@/components/ui/interactive';
 
 // ── Flame illustration ────────────────────────────────────────────────────────
@@ -42,8 +44,9 @@ const FLAME = {
   innerBottom: '#FFD24A',
 } as const;
 
-const OUTER_PATH = 'M50 4 C56 22 76 38 76 66 C76 88 64 106 50 112 C36 106 24 88 24 66 C24 52 31 44 35 32 C37 45 44 50 47 44 C42 34 44 18 50 4Z';
-const INNER_PATH = 'M50 56 C56 66 64 74 64 86 C64 97 57 104 50 106 C43 104 36 97 36 86 C36 74 44 66 50 56Z';
+// Rounder since 2026-12-30 (owner: "too taller than wide"); the same outline as the reward pictures (scripts/reward-art).
+const OUTER_PATH = 'M53 4 C57 23 88 40 88 72 C88 96 71 112 50 112 C29 112 12 96 12 72 C12 56 22 46 27 31 C31 43 38 49 43 44 C39 31 43 15 53 4Z';
+const INNER_PATH = 'M51 56 C56 67 68 74 68 89 C68 101 60 108 50 108 C40 108 32 101 32 89 C32 76 45 69 51 56Z';
 
 function OuterFlame({ size, id }: { size: number; id: string }) {
   return (
@@ -231,6 +234,7 @@ export function FlameSvg({ size }: { size: number }) {
 // ── Status labels ──────────────────────────────────────────────────────────────
 
 function getStatusText(streak: number, status: ReturnType<typeof getStreakStatus>): string {
+  if (dayVoice(dayKeyOf(Date.now()), 'evening') === 'pidgin') return pidginStatus(streak, status);
   if (status === 'none') return 'Start your streak today';
   if (status === 'lapsed') return 'Streak ended — restart today';
   if (status === 'continueToday') return `Keep your ${streak}-day streak alive`;
@@ -239,6 +243,18 @@ function getStatusText(streak: number, status: ReturnType<typeof getStreakStatus
   if (streak >= 7) return `${streak} days of dedication`;
   if (streak === 1) return 'Day 1 — great start!';
   return `${streak} days in a row`;
+}
+
+/** The same in pidgin, on half of the days (data/two-voices.ts). Short: the tile has one line. */
+function pidginStatus(streak: number, status: ReturnType<typeof getStreakStatus>): string {
+  if (status === 'none') return 'Start your streak today';
+  if (status === 'lapsed') return 'No worry, start again today';
+  if (status === 'continueToday') return 'Make e no die oo';
+  if (streak >= 100) return `${streak} days. You be boss`;
+  if (streak >= 30) return `${streak} days. You no dey joke`;
+  if (streak >= 7) return `${streak} days. You dey bee`;
+  if (streak === 1) return 'Day 1. You start well';
+  return `${streak} days. No stop`;
 }
 
 // ── Streak stat tile (matches StatTile layout on My Progress page) ──────────────

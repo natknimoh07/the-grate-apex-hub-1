@@ -21,7 +21,9 @@ import { Enter } from '@/components/ui/enter';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
-import { correctFeedback, wrongFeedback } from '@/lib/feedback';
+import { correctFeedback, heartbeatFeedback, wrongFeedback } from '@/lib/feedback';
+import { RunChip, RunStrip } from '@/components/learning/run-pulse';
+import type { RunView } from '@/data/learning/cheers';
 import { webData, webStyle } from '@/components/ui/web';
 import { SPRING } from '@/constants/motion';
 import { elevation, Type, type ThemeColors } from '@/constants/theme';
@@ -79,6 +81,10 @@ type QuestionCardProps = {
   onClear?: () => void;
   /** Practice: a lightning "Stamp a friend" button under the answer. */
   stampable?: boolean;
+  /** A word of encouragement before a hard question is answered (data/two-voices.ts). */
+  nudge?: string;
+  /** Right answers in a row, shown as part of the answer (run-pulse.tsx). */
+  run?: RunView | null;
 };
 
 function choiceOrder(question: Extract<Question, { type: 'choice' | 'multi' }>, seed: string) {
@@ -158,6 +164,8 @@ export function QuestionCard({
   guessed = false,
   stampable = false,
   onClear,
+  nudge,
+  run = null,
 }: QuestionCardProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
@@ -172,9 +180,12 @@ export function QuestionCard({
   // that opens already answered (results, looking back) stays quiet.
   const wasRevealed = useRef(revealed);
   useEffect(() => {
-    if (revealed && !wasRevealed.current) (correct ? correctFeedback : wrongFeedback)();
+    if (revealed && !wasRevealed.current) {
+      (correct ? correctFeedback : wrongFeedback)();
+      if (correct && run?.cheer) heartbeatFeedback();
+    }
     wasRevealed.current = revealed;
-  }, [revealed, correct]);
+  }, [revealed, correct, run]);
 
   // Feedback motion: a small pop and a springing check when right; a
   // quiet settle when wrong (clear, but never punishing — no shaking).
@@ -208,6 +219,7 @@ export function QuestionCard({
       {headingParts.length > 0 || onStar ? (
         <View style={styles.headRow}>
           <Text style={styles.heading}>{headingParts.join(' · ')}</Text>
+          {run && !revealed ? <RunChip run={run.run} /> : null}
           {onStar ? (
             <Interactive onPress={onStar} accessibilityRole="button" accessibilityLabel={starred ? 'Remove star from this question' : 'Star this question'} accessibilityState={{ selected: starred }} style={styles.starButton}>
               <Icon name="star" size={18} color={starred ? colors.accent : colors.textTertiary} filled={starred} />
@@ -243,6 +255,7 @@ export function QuestionCard({
           {question.clinical ? <Pill label="Clinical" tone="success" /> : null}
         </View>
       ) : null}
+      {nudge && !revealed && !compact ? <Text style={styles.nudge}>{nudge}</Text> : null}
 
       {((question.type === 'choice' && !question.find && question.micro?.drill !== 'work' && question.micro?.drill !== 'tap') || question.type === 'multi') && (
         <OptionsInput
@@ -309,7 +322,10 @@ export function QuestionCard({
             <Text style={[styles.feedbackTitle, correct ? styles.feedbackTitleCorrect : styles.feedbackTitleIncorrect]}>
               {correct ? 'Correct.' : 'Not quite.'}
             </Text>
+            {correct && run && !run.cheer ? <View style={styles.run}><RunChip run={run.run} fresh /></View> : null}
           </View>
+          {correct && run?.cheer ? <RunStrip view={run} /> : null}
+          {correct && run?.note ? <Text style={styles.runNote}>{run.note}</Text> : null}
 
           {!correct && yourAnswer ? (
             <Text style={styles.feedbackLine}>
@@ -354,6 +370,7 @@ export function QuestionCard({
           <View style={styles.feedbackFooter}>
             <Text style={styles.conceptText}>Concept tested: {question.concept}</Text>
             {!correct && reviewNote ? <Text style={styles.reviewNote}>{reviewNote}</Text> : null}
+            {!correct && run?.note ? <Text style={styles.conceptText}>{run.note}</Text> : null}
           </View>
 
           <AiExplain key={question.id} item={{ ...explainItem(question, value), ...(correct ? { picked: null } : {}) }} getLesson={() => aiLessonForQuestion(question)} />
@@ -748,6 +765,7 @@ function createStyles(colors: ThemeColors) {
     prompt: { ...Type.title3, fontSize: 19, lineHeight: 27, marginBottom: 16, color: colors.text },
     promptCompact: { fontSize: 20, lineHeight: 28 },
     meta: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: -6, marginBottom: 14 },
+    nudge: { ...Type.callout, color: colors.primaryText, marginTop: -4, marginBottom: 12 },
     hint: { fontSize: 13, color: colors.textTertiary, marginBottom: 10, lineHeight: 18 },
 
     option: {
@@ -864,6 +882,8 @@ function createStyles(colors: ThemeColors) {
     feedbackIncorrect: { backgroundColor: colors.warningSubtle },
     feedbackTitle: { fontSize: 16, fontWeight: '800' },
     feedbackHeader: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    run: { marginLeft: 'auto' },
+    runNote: { fontSize: 13, lineHeight: 19, fontWeight: '600', color: colors.successText },
     feedbackMark: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
     feedbackMarkCorrect: { backgroundColor: colors.success },
     feedbackMarkIncorrect: { backgroundColor: colors.warningBorder },

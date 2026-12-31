@@ -22,6 +22,7 @@ import { useThemedStyles } from '@/hooks/use-theme';
 import { auth } from '@/lib/firebase';
 import { param } from '@/lib/routes';
 import { friendlyError } from '@/lib/errors';
+import { chatHref } from '@/lib/chat-links';
 
 // /social/person?user=<uid> — another learner's profile: who they are, their
 // real follower / following counts, Follow (or Follow back / Following),
@@ -108,7 +109,7 @@ export default function PersonScreen() {
           <View style={styles.actions}>
             <Button label={profile.iFollow ? 'Following' : profile.followsMe ? 'Follow back' : 'Follow'} variant={profile.iFollow ? 'secondary' : 'primary'} size="sm" loading={busy} onPress={() => void toggleFollow()} />
             {friends ? (
-              <Button label="Message" variant="secondary" size="sm" onPress={() => router.push({ pathname: '/social/message', params: { friend: profile.userId, name } } as never)} />
+              <Button label="Message" variant="secondary" size="sm" onPress={() => router.push(chatHref('friend', profile.userId, name) as never)} />
             ) : null}
             {mine ? null : <BattleButton person={{ userId: profile.userId, name, avatarUrl: profile.avatarUrl }} />}
           </View>

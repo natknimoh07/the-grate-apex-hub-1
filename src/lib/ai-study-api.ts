@@ -4,6 +4,7 @@ import { API_BASE, LIVE_SITE_LABEL } from '@/lib/live-site';
 
 import { auth } from '@/lib/firebase';
 import { stripMarkdown } from '@/lib/markdown';
+import { countAiRequest } from '@/data/usage';
 
 const SERVER = API_BASE;
 
@@ -13,6 +14,7 @@ export class AiError extends Error {}
 async function call<T>(payload: Record<string, unknown>): Promise<T> {
   const token = await auth.currentUser?.getIdToken().catch(() => undefined);
   if (!token) throw new AiError('Sign in to use AI study help.');
+  countAiRequest(String(payload.mode ?? 'other'));
   let response: Response;
   try {
     response = await fetch(`${SERVER}/api/ai`, { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` }, body: JSON.stringify(payload) });

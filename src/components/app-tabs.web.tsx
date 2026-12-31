@@ -20,6 +20,7 @@ import { DESKTOP_BREAKPOINT } from '@/constants/theme';
 import { SidePanelHost } from '@/components/side-panel';
 import { SidebarResizeHandle, useSidebarWidth } from '@/components/sidebar-resize';
 import { useTabBarLocked } from '@/components/tab-bar-visibility';
+import { MenuLogoCard } from '@/components/menu-logo-card';
 import { setSideMenuRoom } from '@/components/side-panel-store';
 import { useTabBarMode, useSidebarOpen } from '@/data/navigation-settings';
 import { useExperience } from '@/hooks/use-experience';
@@ -131,6 +132,8 @@ export default function AppTabs() {
         {useRail && originals && !originalAutoHide && sidebarOpen ? <SidebarResizeHandle fallback={250} /> : null}
         <View style={[styles.tabs, styles.row]}>
         <View style={styles.tabs}>
+        {/* Only where the logo really does it: a laptop or tablet with the menu always visible. */}
+        {useRail && canStayOpen && (originals ? !originalAutoHide : docked) ? <MenuLogoCard /> : null}
         <Tabs
           // One entry per visit, in step with the browser's Back (lib/page-history.ts).
           backBehavior="fullHistory"
@@ -176,6 +179,7 @@ export default function AppTabs() {
           <Tabs.Screen name="social/person" options={{ href: null }} />
           <Tabs.Screen name="suggested" options={{ href: null }} />
           <Tabs.Screen name="social/battle" options={{ href: null }} />
+          <Tabs.Screen name="social/new-battle" options={{ href: null }} />
           <Tabs.Screen name="learn/hb-course" options={{ href: null }} />
           <Tabs.Screen name="learn/sign-language" options={{ href: null }} />
           <Tabs.Screen name="learn/sign-lesson" options={{ href: null }} />

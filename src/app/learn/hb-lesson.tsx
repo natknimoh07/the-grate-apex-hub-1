@@ -54,6 +54,7 @@ import { ErrorScreen, LoadingState } from '@/components/ui/state-views';
 import { Text } from '@/components/ui/text';
 import { setPendingXpReward } from '@/components/xp-toast';
 import { Type, type ThemeColors } from '@/constants/theme';
+import { withBoost } from '@/data/learning/powerups';
 import { lessonCompletionXp } from '@/data/learning/xp-rules';
 import {
   legacyCourse,
@@ -66,7 +67,7 @@ import {
   saveLegacySectionProgress,
 } from '@/data/legacy-study';
 import { markQuest } from '@/data/daily-quest';
-import { completeLesson, useProgress } from '@/data/progress';
+import { completeLesson, getProgressSnapshot, useProgress } from '@/data/progress';
 import { finishLesson } from '@/data/learning/actions';
 import { clearLessonPlace, lessonPlace, loadLessonPlaces } from '@/data/lesson-place';
 import { openingSection } from '@/data/lesson-place-rules';
@@ -133,6 +134,10 @@ function LegacyLessonScreen() {
   );
   // What Ask AI and AI Flashcards read: this lesson's own text.
   const aiLesson = useMemo(() => (body && meta ? { id: meta.id, title: meta.title, text: legacyToText(meta.title, body.sections, body.extras) } : null), [body, meta]);
+
+  // When this lesson was opened, so a boost that ends while it is being read still counts (withBoost).
+  const openedAt = useRef(0);
+  useEffect(() => { openedAt.current = Date.now(); }, [lessonId]);
 
   useEffect(() => {
     if (!lessonId) return;
@@ -205,7 +210,7 @@ function LegacyLessonScreen() {
     if (meta!.subject) {
       // HB2: this app's lesson, finished the same way as on its lesson page (XP, power-ups, topic milestones).
       const result = await finishLesson(meta!.id);
-      if (result.awarded) setPendingXpReward({ amount: result.xp, message: `Lesson completed · ${meta!.title}` });
+      if (result.awarded) setPendingXpReward({ amount: result.xp, message: `Lesson completed · ${meta!.title}`, ...(result.boost ? { lines: [{ label: 'Lesson', amount: result.xp - result.boost.amount }, result.boost] } : {}) });
       setFinished({ xp: result.xp });
       clearLessonPlace(meta!.id);
     } else {
@@ -215,14 +220,15 @@ function LegacyLessonScreen() {
   }
 
   async function finishHb1() {
-    const xp = lessonCompletionXp(undefined);
-    const awarded = await completeLesson(meta!.id, 'biochemistry', xp, undefined, meta!.title);
+    // A running boost pays here as it does on HB2 lessons (2026-12-30: HB1 used to get nothing from one).
+    const again = getProgressSnapshot().completedLessons.includes(meta!.id);
+    const { xp, line } = await withBoost(again ? 0 : lessonCompletionXp(undefined), async (amount) => ((await completeLesson(meta!.id, 'biochemistry', amount, undefined, meta!.title)) ? amount : 0), getLessonSession(meta!.id)?.startedAt ?? openedAt.current);
     // Daily quest "Finish a lesson" (finishLesson does the same for HB2 lessons, even on a repeat).
     void markQuest('lesson').catch(() => undefined);
-    if (awarded) setPendingXpReward({ amount: xp, message: `Lesson completed · ${meta!.title}` });
+    if (xp > 0) setPendingXpReward({ amount: xp, message: `Lesson completed · ${meta!.title}`, ...(line ? { lines: [{ label: 'Lesson', amount: xp - line.amount }, line] } : {}) });
     const session = getLessonSession(meta!.id);
     if (session) saveLessonSession({ ...session, phase: 'complete' });
-    setFinished({ xp: awarded ? xp : 0 });
+    setFinished({ xp });
     clearLessonPlace(meta!.id);
   }
 
@@ -370,7 +376,7 @@ function LegacyLessonScreen() {
     <PointAiContext.Provider value={aiLesson}>
     <View style={styles.screen}>
     <Screen ref={scroll} width="wide" onScrolled={place.onScrolled} onContentHeight={place.onContentHeight}>
-      <BackLinkWithTimer fallback={course ? routes.legacyCourse(course.id) : routes.learn()} />
+      <BackLinkWithTimer fallback={course ? routes.legacyCourse(course.id) : routes.learn()} paid={done} />
       <View style={styles.head}>
         {meta.subject ? <Text style={styles.icon}>{meta.icon}</Text> : <LessonPicture lessonId={meta.id} icon={meta.icon} size={64} />}
         <View style={styles.flex}>

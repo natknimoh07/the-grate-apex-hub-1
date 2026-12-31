@@ -1,6 +1,7 @@
 import { Redirect, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { BoostChip } from '@/components/boost-chip';
 import { Text } from '@/components/ui/text';
 
 import { Breadcrumbs, BackLink } from '@/components/learning/nav-bits';
@@ -737,6 +738,7 @@ function QuizScreen({
               {plan.title}
             </Text>
             {rotationText ? <Text style={styles.rotationNote}>{rotationText}</Text> : null}
+            <View style={styles.boost}><BoostChip single /></View>
           </View>
         }
       />
@@ -790,6 +792,7 @@ function QuizScreen({
         ) : (
           <Pill label={`−${XP_RULES.lessonQuiz.wrongPenalty} XP per wrong answer`} tone="warning" />
         )}
+        <View style={styles.boostLine}><BoostChip single /></View>
       </View>
 
       <Card style={styles.modeCard}>
@@ -879,6 +882,8 @@ function createStyles(colors: ThemeColors) {
     modeText: { fontSize: 13, lineHeight: 18, color: colors.textSecondary },
     startRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', gap: 10, marginTop: 10 },
     sessionHeader: { gap: 6, marginBottom: 14 },
+    boost: { flexDirection: 'row' },
+    boostLine: { flexDirection: 'row', width: '100%' },
     sessionTitle: { fontSize: 20, fontWeight: '800', color: colors.text },
     rotationNote: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 4 },
   });

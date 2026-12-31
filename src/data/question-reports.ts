@@ -1,9 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { collection, doc, getDoc, getDocs, limit, query, runTransaction, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore';
+import { collection, doc, getCountFromServer, getDoc, getDocs, limit, query, runTransaction, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 
 import { questionKey, questionUnderReview, type QuestionFlag, type ReportReason } from '@/data/question-report-rules';
 import { alertsDb, alertsReady } from '@/data/alerts-home';
+import { keptList } from '@/data/kept-list';
 import { auth } from '@/lib/firebase';
 import { API_BASE } from '@/lib/live-site';
 
@@ -151,17 +152,31 @@ async function remember(questionId: string) {
 let flagged: Promise<Map<string, QuestionFlag>> | null = null;
 const listeners = new Set<() => void>();
 
+const FLAGS_MAX = 500;
+let flagsChanged = false; // an admin closed a report here: read them again
+const flagsQuery = () => query(collection(alertsDb, 'questionFlags'), where('wrong', '>=', 2), limit(FLAGS_MAX));
+
+// Kept on the device (data/kept-list-rules.ts): up to 500 documents were read by every learner at every start.
 function loadFlagged(): Promise<Map<string, QuestionFlag>> {
   if (flagged) return flagged;
-  const loading: Promise<Map<string, QuestionFlag>> = alertsReady().then(() => getDocs(query(collection(alertsDb, 'questionFlags'), where('wrong', '>=', 2), limit(500))))
-    .then((snap) => {
-      const map = new Map<string, QuestionFlag>();
-      snap.forEach((item) => {
-        const data = item.data() as Partial<QuestionFlag>;
-        if (typeof data.qid === 'string') map.set(data.qid, { qid: data.qid, count: data.count ?? 0, wrong: data.wrong ?? 0, cleared: data.cleared ?? 0 });
-      });
-      return map;
-    })
+  const fresh = flagsChanged;
+  flagsChanged = false;
+  const loading: Promise<Map<string, QuestionFlag>> = alertsReady()
+    .then(() => keptList<QuestionFlag>('question-flags', {
+      max: FLAGS_MAX,
+      count: async () => (await getCountFromServer(flagsQuery())).data().count,
+      read: async () => {
+        const snap = await getDocs(flagsQuery());
+        return {
+          items: snap.docs.map((item) => {
+            const data = item.data() as Partial<QuestionFlag>;
+            return { qid: typeof data.qid === 'string' ? data.qid : '', count: data.count ?? 0, wrong: data.wrong ?? 0, cleared: data.cleared ?? 0 };
+          }),
+          fromCache: snap.metadata.fromCache,
+        };
+      },
+    }, fresh))
+    .then((flags) => new Map(flags.filter((flag) => flag.qid).map((flag) => [flag.qid, flag])))
     .catch(() => new Map<string, QuestionFlag>());
   flagged = loading;
   void loading.then(() => listeners.forEach((listener) => listener()));
@@ -207,5 +222,6 @@ export async function closeReport(report: QuestionReport, status: 'fixed' | 'dis
   const wrong = (flag.data()?.wrong as number | undefined) ?? 0;
   if (flag.exists()) await updateDoc(flagRef, { cleared: wrong });
   flagged = null;
+  flagsChanged = true;
 }
 

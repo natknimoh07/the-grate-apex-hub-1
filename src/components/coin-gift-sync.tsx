@@ -1,4 +1,4 @@
-import { router } from 'expo-router';
+import { router, usePathname } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -11,15 +11,20 @@ import { claimIncomingCoins } from '@/data/apex-coins';
 import { claimIncomingBoosts, describeGiftBoost } from '@/data/boost-gifts';
 import { deliverWaitingCheers } from '@/data/cheers';
 import { personName, useSocial } from '@/data/social';
+import { noteVisit, visitDue } from '@/data/visit-marks';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // Collects gifts from friends — Apex Coins (data/apex-coins.ts) and XP boosts
 // (data/boost-gifts.ts) — on sign-in and then every few minutes, and says
 // what arrived and from whom.
-// Every 15 minutes, and whenever the app comes back to the front (each check is two
-// queries, so it is kept rare on Firebase's free plan; gifts are not urgent).
-const EVERY_MS = 15 * 60_000;
+// Each check is two queries in the main project, so it is kept rare on Firebase's free plan: at most
+// every 40 minutes on a device, restarts included (every 15 minutes and at every start until 2026-12-31).
+// A gift alert on the phone opens You or Achievements, where a check is made sooner (GIFT_PAGES).
+const EVERY_MS = 40 * 60_000;
+const CHEERS_MS = 15 * 60_000;
+const SOON_MS = 3 * 60_000;
+const GIFT_PAGES = new Set(['/profile', '/achievements']);
 
 type Arrival = { key: string; from: string; what: string; kind: 'coins' | 'boost' };
 
@@ -33,36 +38,46 @@ export function CoinGiftSync() {
   const people = useRef(social.people);
   useEffect(() => { people.current = social.people; }, [social.people]);
 
+  const onGiftPage = GIFT_PAGES.has(usePathname());
+  const check = useRef<((everyMs: number) => Promise<void>) | null>(null);
+
   useEffect(() => {
     if (!uid) return;
+    const me = uid;
     let live = true;
     const nameOf = (id: string) => {
       const person = people.current.find((item) => item.userId === id);
       return person ? personName(person) : 'A friend';
     };
-    async function collect() {
-      void deliverWaitingCheers(); // congratulations that could not be sent earlier (data/cheers.ts)
+    async function collect(everyMs: number) {
+      if (!(await visitDue('gifts', me, everyMs)) || !live) return;
+      await noteVisit('gifts', me);
       const found: Arrival[] = [];
       await claimIncomingCoins((gift) => found.push({ key: `c:${gift.from}:${Date.now()}:${found.length}`, from: nameOf(gift.from), what: `${gift.amount.toLocaleString()} Apex Coins`, kind: 'coins' }));
       const boosts = await claimIncomingBoosts();
       boosts.forEach((boost) => found.push({ key: `b:${boost.id}`, from: boost.fromName, what: describeGiftBoost(boost), kind: 'boost' }));
       if (live && found.length) setArrivals((current) => [...current, ...found]);
     }
-    void collect();
-    const timer = setInterval(() => void collect(), EVERY_MS);
-    let lastAt = Date.now();
+    check.current = collect;
+    const look = () => {
+      void deliverWaitingCheers(); // congratulations that could not be sent earlier (data/cheers.ts)
+      void collect(EVERY_MS);
+    };
+    look();
+    const timer = setInterval(look, CHEERS_MS);
     const onVisible = () => {
-      if (document.visibilityState !== 'visible' || Date.now() - lastAt < 10 * 60_000) return;
-      lastAt = Date.now();
-      void collect();
+      if (document.visibilityState === 'visible') look();
     };
     if (typeof document !== 'undefined') document.addEventListener('visibilitychange', onVisible);
     return () => {
       live = false;
+      check.current = null;
       clearInterval(timer);
       if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', onVisible);
     };
   }, [uid]);
+
+  useEffect(() => { if (onGiftPage) void check.current?.(SOON_MS); }, [onGiftPage, uid]);
 
   const hasBoost = arrivals.some((item) => item.kind === 'boost');
   return (

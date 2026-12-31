@@ -22,6 +22,7 @@ import { studiedLessonIds } from '@/data/learning/selection';
 import { useLearning } from '@/data/learning/use-learning';
 import { LIVELY_SCENES, livelyArt } from '@/data/lively-themes';
 import { waitForProgressSync } from '@/data/progress';
+import { useRewardMoments } from '@/data/reward-moments';
 import { useLivelyThemesPreference, usePushNotificationsPreference } from '@/data/settings';
 import { useAuth } from '@/hooks/use-auth';
 import { useCornerCard } from '@/hooks/use-corner-card';
@@ -49,6 +50,8 @@ export function LaunchCard() {
   const { hidden } = useCornerCard();
   const pathname = usePathname();
   const tip = useFirstTimeTip(user ? tipForPage(pathname) : null);
+  // A streak pop-up was this opening's message (reward-moments.tsx): the card waits for the next one.
+  const { openingShown } = useRewardMoments();
   // The device's own copy of the profile will do when the database can't be reached (it has the username).
   const known = Boolean(user?.profileLoaded || user?.user_metadata?.username);
   const key = uid && known ? `${uid}:${opening}` : null;
@@ -71,12 +74,12 @@ export function LaunchCard() {
   }, [key]);
 
   // A first-time tip is already on screen, or the learner is in the middle of something: wait.
-  const choosing = key !== null && due === key && !hidden && !tip;
+  const choosing = key !== null && due === key && !hidden && !tip && !openingShown;
   return (
     <>
       {choosing && uid ? <Chooser key={key} uid={uid} classId={readClassSelection(user?.user_metadata)?.classId ?? null} onDone={() => setDue(null)} /> : null}
-      <FeatureCard blocked={hidden || Boolean(tip)} />
-      <LivelyCard uid={uid} blocked={hidden || Boolean(tip)} />
+      <FeatureCard blocked={hidden || Boolean(tip) || openingShown} />
+      <LivelyCard uid={uid} blocked={hidden || Boolean(tip) || openingShown} />
     </>
   );
 }

@@ -28,6 +28,7 @@ import {
   where,
   writeBatch,
 } from 'firebase/firestore';
+import { forgetVisit } from '@/data/visit-marks';
 
 import { classSelectionMetadata, type ClassSelection } from '@/data/class-curriculum';
 import { auth, db } from '@/lib/firebase';
@@ -168,6 +169,7 @@ export async function chooseUsername(raw: string) {
     }
     throw error;
   }
+  await forgetVisit('feed-token', user.uid); // the feed must learn the new name (data/feed-home.ts)
   // A first username for a new Google account is when that account is created.
   if (!current) track('sign_up', { method: 'google' });
   return username;

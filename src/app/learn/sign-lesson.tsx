@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { PreviousNext } from '@/components/learning/previous-next';
-import { BackLink } from '@/components/learning/nav-bits';
+import { BackLinkWithTimer } from '@/components/learning/focus-timer-chip';
 import { lessonTools, Tools } from '@/components/learning/sign-tools';
 import { Button } from '@/components/ui/button';
 import { Pill } from '@/components/ui/pill';
@@ -16,6 +16,7 @@ import { setPendingXpReward } from '@/components/xp-toast';
 import { Type, type ThemeColors } from '@/constants/theme';
 import { markQuest } from '@/data/daily-quest';
 import { lessonCompletionXp } from '@/data/learning/xp-rules';
+import { withBoost } from '@/data/learning/powerups';
 import { completeLesson, useProgress } from '@/data/progress';
 import { SIGN_LANGUAGE_CHANNEL, SIGN_LESSONS, signLesson, type SignLesson } from '@/data/sign-language';
 import { useThemedStyles } from '@/hooks/use-theme';
@@ -36,6 +37,7 @@ function SignLessonScreen({ lesson }: { lesson: SignLesson }) {
   const done = useProgress().completedLessons.includes(lesson.id);
   const [videoId, setVideoId] = useState(lesson.videos[0].id);
   const [saving, setSaving] = useState(false);
+  const [openedAt] = useState(() => Date.now()); // a boost that ends during the video still counts
   const video = lesson.videos.find((item) => item.id === videoId) ?? lesson.videos[0];
   const at = SIGN_LESSONS.indexOf(lesson);
   const tools = lessonTools(lesson);
@@ -46,11 +48,10 @@ function SignLessonScreen({ lesson }: { lesson: SignLesson }) {
     if (saving) return;
     setSaving(true);
     try {
-      const xp = lessonCompletionXp(undefined);
       // HB1 lessons are recorded the same way (hb-lesson.tsx); the subject is not used for them.
-      const awarded = await completeLesson(lesson.id, 'biochemistry', xp, undefined, `Sign Language: ${lesson.title}`);
+      const { xp } = await withBoost(done ? 0 : lessonCompletionXp(undefined), async (amount) => ((await completeLesson(lesson.id, 'biochemistry', amount, undefined, `Sign Language: ${lesson.title}`)) ? amount : 0), openedAt);
       void markQuest('lesson').catch(() => undefined);
-      if (awarded) setPendingXpReward({ amount: xp, message: `Lesson completed · ${lesson.title}` });
+      if (xp > 0) setPendingXpReward({ amount: xp, message: `Lesson completed · ${lesson.title}` });
     } finally {
       setSaving(false);
     }
@@ -58,7 +59,7 @@ function SignLessonScreen({ lesson }: { lesson: SignLesson }) {
 
   return (
     <Screen width="learning">
-      <BackLink fallback={routes.signLanguage(lesson.semester)} />
+      <BackLinkWithTimer fallback={routes.signLanguage(lesson.semester)} paid={done} />
       <View style={styles.head}>
         <Text style={styles.meta}>Ghanaian Sign Language · Semester {lesson.semester} · {lesson.part}</Text>
         <Text style={styles.title} accessibilityRole="header">{lesson.title}</Text>

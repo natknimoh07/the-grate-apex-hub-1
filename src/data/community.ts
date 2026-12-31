@@ -6,6 +6,7 @@ import {
   deleteField,
   doc,
   getDoc,
+  getDocFromCache,
   getDocs,
   increment,
   limit,
@@ -31,6 +32,7 @@ import { auth, db } from '@/lib/firebase';
 import { syncBattleBlockListToLive } from '@/data/battle-rooms';
 import { findMyUsername } from '@/lib/my-username';
 import { cleanMedia, optimized, safeUrl, uploadMedia, uploadVoiceNote } from '@/lib/media';
+import { CHAT_SAVED_ONLY_MESSAGE, chatProblem, ChatServerError, isChatOutage } from '@/data/chat-problems';
 import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
 import { FEED_ON_GRATE_APEX_7, feedDb, feedReady, feedSyncSoon, serverFeed } from '@/data/feed-home';
 import { FEED_PAGE } from '@/data/question-reel-rules';
@@ -41,7 +43,7 @@ import type { NoteOutcome } from '@/data/cheer-queue-rules';
 import { noteFeedPosts } from '@/data/post-notifications';
 import { readPresence, readPresenceMany, watchPresence } from '@/data/presence-store';
 import { mayHaveStory } from '@/data/people-cache-rules';
-import { followingFromSocial } from '@/data/social';
+import { followingFromSocial, followsRemoved } from '@/data/social';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceInteraction, announcePost } from '@/lib/web-push';
 
@@ -171,6 +173,8 @@ export type CommunityMessage = {
   media?: { t: 'image' | 'video'; url: string; w?: number; h?: number }[];
   doc?: { url: string; name: string } | null;
   fwd?: boolean;
+  /** Still on its way to the server (my own message, shown at once). */
+  pending?: boolean;
   /** A post or Stump a friend question sent inside the message (data/stumps.ts). */
   share?: MessageShare | null;
 };
@@ -392,11 +396,36 @@ async function visiblePostData(id: string, data: DocumentData): Promise<Document
 
 // Whether I liked each post, remembered for the session: checking costs one read per post,
 // and the feed is shown again and again (2026-10-26, the free plan's daily reads). Liking
-// or unliking here updates it; a like given on another device shows after a reload.
-let likedPosts: { uid: string; known: Map<string, boolean> } = { uid: '', known: new Map() };
+// or unliking here updates it. Also kept on the device for three days (2026-12-31: every opening of
+// the feed asked again, 20 reads a page), so a like given on another device can take that long to show.
+const LIKED_KEY = 'grateapex_liked_posts';
+const LIKED_KEEP_MS = 3 * 24 * 60 * 60_000;
+let likedPosts: { uid: string; known: Map<string, boolean>; at: Map<string, number>; loaded: Promise<void> } | null = null;
 function likedPostsOf(uid: string) {
-  if (likedPosts.uid !== uid) likedPosts = { uid, known: new Map() };
-  return likedPosts.known;
+  if (likedPosts?.uid !== uid) {
+    const known = new Map<string, boolean>();
+    const at = new Map<string, number>();
+    const loaded = AsyncStorage.getItem(`${LIKED_KEY}:${uid}`).then((text) => {
+      for (const [id, liked, when] of JSON.parse(text ?? '[]') as [string, 0 | 1, number][]) {
+        if (known.has(id) || Date.now() - when > LIKED_KEEP_MS) continue;
+        known.set(id, liked === 1);
+        at.set(id, when);
+      }
+    }).catch(() => undefined);
+    likedPosts = { uid, known, at, loaded };
+  }
+  return likedPosts;
+}
+let likedSave: ReturnType<typeof setTimeout> | null = null;
+function noteLiked(uid: string, postId: string, liked: boolean) {
+  const mine = likedPostsOf(uid);
+  mine.known.set(postId, liked);
+  mine.at.set(postId, Date.now());
+  if (likedSave) clearTimeout(likedSave);
+  likedSave = setTimeout(() => {
+    const newest = [...mine.at].sort((a, b) => b[1] - a[1]).slice(0, 400);
+    void AsyncStorage.setItem(`${LIKED_KEY}:${uid}`, JSON.stringify(newest.map(([id, when]) => [id, mine.known.get(id) ? 1 : 0, when]))).catch(() => undefined);
+  }, 1000);
 }
 
 /** Post documents as shown: with my like, and the original of a reshare. Friends-only posts I may not see are left out. */
@@ -404,12 +433,13 @@ async function postsFrom(found: readonly { id: string; data: () => DocumentData 
   const shown = await Promise.all(found.map(async (item) => ({ id: item.id, d: await visiblePostData(item.id, item.data()) })));
   const rows = shown.filter((row): row is { id: string; d: DocumentData } => row.d !== null);
   const userId = auth.currentUser?.uid ?? null;
-  const known = userId ? likedPostsOf(userId) : new Map<string, boolean>();
+  if (userId) await likedPostsOf(userId).loaded;
+  const known = userId ? likedPostsOf(userId).known : new Map<string, boolean>();
   const liked = await Promise.all(rows.map((item) => {
     if (!userId) return Promise.resolve(false);
     const have = known.get(item.id);
     if (have !== undefined) return Promise.resolve(have);
-    return getDoc(doc(feedDb, 'posts', item.id, 'likes', userId)).then((like) => { known.set(item.id, like.exists()); return like.exists(); }).catch(() => false);
+    return getDoc(doc(feedDb, 'posts', item.id, 'likes', userId)).then((like) => { if (!like.metadata.fromCache) noteLiked(userId, item.id, like.exists()); return like.exists(); }).catch(() => false);
   }));
   const originals = new Map<string, Record<string, any>>();
   await Promise.all(
@@ -734,14 +764,14 @@ export async function setPostLike(postId: string, on: boolean): Promise<void> {
   await feedReady();
   const likeRef = doc(feedDb, 'posts', postId, 'likes', me.uid);
   const liked = (await getDoc(likeRef)).exists();
-  likedPostsOf(me.uid).set(postId, liked);
+  noteLiked(me.uid, postId, liked);
   if (liked === on) return;
   const batch = writeBatch(feedDb);
   if (liked) batch.delete(likeRef);
   else batch.set(likeRef, { username: me.username, createdAt: serverTimestamp() });
   batch.update(doc(feedDb, 'posts', postId), { likeCount: increment(liked ? -1 : 1) });
   await batch.commit();
-  likedPostsOf(me.uid).set(postId, !liked);
+  noteLiked(me.uid, postId, !liked);
   if (!liked) {
     void getDoc(doc(feedDb, 'posts', postId)).then((post) => {
       const d = post.data();
@@ -861,6 +891,7 @@ export async function blockCommunityUser(blockedId: string, friendshipId?: strin
     deleteDoc(doc(db, 'follows', `${uid}_${blockedId}`)).catch(() => undefined),
     deleteDoc(doc(db, 'follows', `${blockedId}_${uid}`)).catch(() => undefined),
   ]);
+  await followsRemoved(uid, blockedId);
   friendshipEnded(blockedId);
   blockedOnline = null;
   forgetStories();
@@ -956,7 +987,7 @@ function toStory(uid: string, id: string, d: Record<string, any>): CommunityStor
 // The stories strip costs one query per person followed: kept a few minutes, so moving
 // around the app doesn't read them all again (2026-10-26, the free plan's daily reads).
 // Posting or deleting my own story clears it.
-const STORIES_KEEP_MS = 10 * 60_000; // one read per followed learner each time (2026-12-23: 3 minutes was too often for the main project)
+const STORIES_KEEP_MS = 20 * 60_000; // one read per followed learner each time (3 minutes until 2026-12-23, 10 until 2026-12-31)
 let storiesCache: { uid: string; at: number; list: Promise<CommunityStory[]> } | null = null;
 
 export async function listLiveStories(): Promise<CommunityStory[]> {
@@ -1191,6 +1222,23 @@ export async function getOrCreateFriendConversation(friendId: string): Promise<s
   return id;
 }
 
+/**
+ * Opens a chat to read it. When chats can't be reached (the free daily reads used up, no internet), a chat
+ * this device has seen before opens from its saved copy, with `problem` saying why it may be out of date.
+ */
+export async function openFriendChat(friendId: string): Promise<{ id: string; problem: string | null }> {
+  try {
+    return { id: await getOrCreateFriendConversation(friendId), problem: null };
+  } catch (error) {
+    const me = auth.currentUser?.uid;
+    if (!me || !isChatOutage(error)) throw error;
+    const id = [me, friendId].sort().join('_');
+    const kept = await getDocFromCache(doc(chatDb, 'chats', id)).catch(() => null);
+    if (!kept?.exists()) throw error;
+    return { id, problem: chatProblem(error, 'Chats could not be reached.') };
+  }
+}
+
 function conversationMessageOf(conversationId: string, id: string, d: DocumentData): CommunityMessage {
   const audio = d.audio && typeof d.audio.url === 'string' ? { url: d.audio.url as string, seconds: Number(d.audio.d) || 0 } : null;
   return {
@@ -1216,11 +1264,14 @@ export async function listConversationMessages(conversationId: string): Promise<
  * The chat's newest 200 messages, live. Firebase sends only what changed, so an
  * open chat costs one read per new message (the project is on the free plan,
  * 50,000 reads a day; reading the whole chat every few seconds used it up).
+ * `saved`: these come from this device's copy; the server has not answered yet.
  */
-export function watchConversationMessages(conversationId: string, onList: (list: CommunityMessage[]) => void, onError: (error: unknown) => void): Unsubscribe {
+export function watchConversationMessages(conversationId: string, onList: (list: CommunityMessage[], saved: boolean) => void, onError: (error: unknown) => void): Unsubscribe {
+  // Metadata changes too (they cost no reads): a message just sent shows a clock until the server has it.
   return whenChatReady(() => onSnapshot(
     latestMessages(conversationId),
-    (snap) => onList(snap.docs.map((item) => conversationMessageOf(conversationId, item.id, item.data({ serverTimestamps: 'estimate' })))),
+    { includeMetadataChanges: true },
+    (snap) => onList(snap.docs.map((item) => ({ ...conversationMessageOf(conversationId, item.id, item.data({ serverTimestamps: 'estimate' })), pending: item.metadata.hasPendingWrites })), snap.metadata.fromCache),
     onError
   ), onError);
 }
@@ -1228,7 +1279,7 @@ export function watchConversationMessages(conversationId: string, onList: (list:
 // My chats, kept live by one listener and shared by the chats list, the bell
 // and the recent-messages card (they used to read every chat every 15–30 s).
 type ChatDoc = { id: string; data: DocumentData };
-type LiveChats = { uid: string; docs: ChatDoc[] | null; stop: Unsubscribe; waiting: ((ok: boolean) => void)[] };
+type LiveChats = { uid: string; docs: ChatDoc[] | null; /** The server has not answered and nothing is saved here. */ unreached?: boolean; stop: Unsubscribe; waiting: ((ok: boolean) => void)[] };
 let liveChats: LiveChats | null = null;
 const myChatsListeners = new Set<() => void>();
 
@@ -1251,6 +1302,12 @@ function myChatDocs(me: string): Promise<ChatDoc[] | null> {
     entry.stop = whenChatReady(() => onSnapshot(
       query(collection(chatDb, 'chats'), where('members', 'array-contains', me), limit(100)),
       (snap) => {
+        if (snap.empty && snap.metadata.fromCache && !entry.docs) {
+          entry.unreached = true; // not "no chats": nobody could say
+          entry.waiting.splice(0).forEach((resolve) => resolve(false));
+          return;
+        }
+        entry.unreached = false;
         entry.docs = snap.docs.map((item) => ({ id: item.id, data: item.data({ serverTimestamps: 'estimate' }) }));
         entry.waiting.splice(0).forEach((resolve) => resolve(true));
         myChatsListeners.forEach((listener) => listener());
@@ -1260,14 +1317,21 @@ function myChatDocs(me: string): Promise<ChatDoc[] | null> {
   }
   const entry = liveChats;
   if (entry.docs) return Promise.resolve(entry.docs);
+  if (entry.unreached) return Promise.resolve(null);
   return new Promise((resolve) => entry.waiting.push((ok) => resolve(ok ? entry.docs : null)));
 }
 
 /** My chats, most recent first (members contains me; sorted here so no extra index is needed). */
 export async function listMyConversations(max = 8): Promise<ConversationSummary[]> {
   const me = await signedInUserId();
-  const docs = (await myChatDocs(me))
-    ?? (await chatReady().then(() => getDocs(query(collection(chatDb, 'chats'), where('members', 'array-contains', me), limit(100))))).docs.map((item) => ({ id: item.id, data: item.data() }));
+  let docs = await myChatDocs(me);
+  if (!docs) {
+    await chatReady();
+    const snap = await getDocs(query(collection(chatDb, 'chats'), where('members', 'array-contains', me), limit(100)));
+    if (snap.empty && snap.metadata.fromCache) throw new ChatServerError(CHAT_SAVED_ONLY_MESSAGE, 0);
+    docs = snap.docs.map((item) => ({ id: item.id, data: item.data() }));
+    if (liveChats?.uid === me && !liveChats.docs && !snap.metadata.fromCache) liveChats.docs = docs;
+  }
   const millis = (value: unknown) => (value as { toMillis?: () => number } | null)?.toMillis?.() ?? 0;
   return docs
     .map((item) => {

@@ -26,6 +26,7 @@ const TITLES: Record<string, (name: string) => string> = {
   message: (name) => `New message from ${name}`,
   battle: (name) => `${name} challenged you to a battle`,
   cheer: (name) => `${name} congratulated you 🎉`,
+  friendquest: (name) => `${name} started a quest with you`,
   support: () => 'Reply from GrAte Apex Hub support',
 };
 
@@ -53,11 +54,13 @@ function apply(docs: readonly QueryDocumentSnapshot[]) {
         ? `/social/battle?id=${encodeURIComponent(d.battleId)}`
         : kind === 'message'
           ? '/social/messages'
+          : kind === 'friendquest'
+            ? '/social'
           : kind === 'follow' || kind === 'cheer'
             ? `/social/person?user=${encodeURIComponent(String(d.from ?? ''))}`
             : '/') as Href,
-      icon: kind === 'battle' ? 'challenge' : kind === 'follow' ? 'profile' : kind === 'like' ? 'heart' : kind === 'reshare' ? 'repost' : kind === 'cheer' ? 'heart' : kind === 'message' ? 'comment' : 'comment',
-      tone: kind === 'battle' || kind === 'follow' || kind === 'cheer' ? 'gold' : 'primary',
+      icon: kind === 'battle' || kind === 'friendquest' ? 'challenge' : kind === 'follow' ? 'profile' : kind === 'like' ? 'heart' : kind === 'reshare' ? 'repost' : kind === 'cheer' ? 'heart' : kind === 'message' ? 'comment' : 'comment',
+      tone: kind === 'battle' || kind === 'follow' || kind === 'cheer' || kind === 'friendquest' ? 'gold' : 'primary',
     };
   });
   if (JSON.stringify(next.map((n) => [n.id, n.read])) !== JSON.stringify(items.map((n) => [n.id, n.read]))) {

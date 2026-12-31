@@ -9,6 +9,7 @@ import { type ReactNode, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 
+import { BoostChip } from '@/components/boost-chip';
 import { useRegisterCorner } from '@/components/floating-back';
 import { BackLink } from '@/components/learning/nav-bits';
 import { Button } from '@/components/ui/button';
@@ -223,14 +224,17 @@ const restInks = (colors: ThemeColors) => [...barInks(colors), colors.successTex
 
 const floatingTimer = (shown: boolean) => <FocusTimerChip floating shown={shown} />;
 
-/** The Back link with the focus timer at the right end of the same row (lesson pages). */
-export function BackLinkWithTimer({ fallback }: { fallback: Parameters<typeof BackLink>[0]['fallback'] }) {
+/** The Back link with the boost and the focus timer at the right end of the same row (lesson pages). `paid`: this lesson has given its XP. */
+export function BackLinkWithTimer({ fallback, paid = false }: { fallback: Parameters<typeof BackLink>[0]['fallback']; paid?: boolean }) {
   const styles = useThemedStyles(createStyles);
   useRegisterCorner(floatingTimer);
   return (
     <View style={styles.row}>
       <BackLink fallback={fallback} style={styles.noMargin} />
-      <FocusTimerChip />
+      <View style={styles.corner}>
+        <BoostChip single={!paid} />
+        <FocusTimerChip />
+      </View>
     </View>
   );
 }
@@ -239,6 +243,7 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginBottom: 18 },
     noMargin: { marginBottom: 0 },
+    corner: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     chip: { minWidth: FLOATING_CONTROL, height: FLOATING_CONTROL, borderRadius: FLOATING_CONTROL / 2, paddingHorizontal: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, ...webStyle(cssTransition('transform, border-color, background-color')) },
     chipOn: { paddingLeft: 8, paddingRight: 14 },
     chipStudy: { borderColor: colors.primaryBorder, backgroundColor: colors.primarySubtle },

@@ -5,10 +5,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useEffect, useSyncExternalStore } from 'react';
 
+import { badgesToRefresh } from '@/data/friend-streak-saving';
 import { loadFriendStreak, onFriendStreaksChanged } from '@/data/friend-streak-store';
 import { auth } from '@/lib/firebase';
 
-export type StreakBadge = { streak: number; atRisk: boolean; at: number };
+import type { BestieLevelId } from '@/data/bestie-art';
+
+export type StreakBadge = { streak: number; atRisk: boolean; at: number; /** Friendship level and points (data/besties-rules.ts). */ level?: BestieLevelId | null; points?: number };
 
 const KEY = 'grateapex_friend_streak_badges';
 const FRESH_MS = 10 * 60_000;
@@ -22,6 +25,8 @@ async function loadSaved() {
   if (!uid || loadedFor === uid) return;
   loadedFor = uid;
   badges = {};
+  asked.clear();
+  changed.clear();
   try {
     const saved = JSON.parse((await AsyncStorage.getItem(`${KEY}:${uid}`)) ?? '{}') as Record<string, StreakBadge>;
     if (auth.currentUser?.uid === uid && saved && typeof saved === 'object') badges = { ...saved, ...badges };
@@ -36,40 +41,43 @@ function save() {
   if (uid) void AsyncStorage.setItem(`${KEY}:${uid}`, JSON.stringify(badges)).catch(() => {});
 }
 
-const refreshing = new Set<string>();
-/** Loads the streaks of these friends (the first `limit`, oldest value first), one at a time. */
+// When each badge was last asked for (also when it failed), and whose streak just changed.
+const asked = new Map<string, number>();
+const changed = new Set<string>();
+/** Loads the streaks of these friends, one at a time: at most `limit` every 10 minutes, longest unseen first. */
 async function refresh(friendIds: readonly string[], limit: number) {
   await loadSaved();
-  const stale = friendIds.filter((id) => !refreshing.has(id) && Date.now() - (badges[id]?.at ?? 0) > FRESH_MS).slice(0, limit);
-  for (const id of stale) {
-    refreshing.add(id);
-    try {
-      const status = await loadFriendStreak(id);
-      if (status) {
-        badges = { ...badges, [id]: { streak: status.streak, atRisk: status.atRisk, at: Date.now() } };
-        emit();
-      }
-    } finally {
-      refreshing.delete(id);
-    }
+  const now = Date.now();
+  const lastLook = (id: string) => Math.max(badges[id]?.at ?? 0, asked.get(id) ?? 0);
+  const next = badgesToRefresh(friendIds, lastLook, changed, now, FRESH_MS, limit);
+  for (const id of next) { asked.set(id, now); changed.delete(id); }
+  for (const id of next) {
+    const status = await loadFriendStreak(id);
+    if (!status) continue;
+    badges = { ...badges, [id]: { streak: status.streak, atRisk: status.atRisk, level: status.closeness.level?.id ?? null, points: status.closeness.points, at: Date.now() } };
+    emit();
   }
-  if (stale.length) save();
+  if (next.length) save();
 }
 
 let watching = false;
 function watch() {
   if (watching) return;
   watching = true;
-  // A stamp sent (or a freeze used) changes a streak: those friends are loaded again.
-  onFriendStreaksChanged(() => {
-    badges = Object.fromEntries(Object.entries(badges).map(([id, badge]) => [id, { ...badge, at: 0 }]));
+  // A stamp sent (or a freeze used) changes one streak: that friend's is loaded again.
+  onFriendStreaksChanged((chatId) => {
+    const me = auth.currentUser?.uid;
+    const id = me ? chatId.split('_').find((uid) => uid !== me) : undefined;
+    if (!id) return;
+    changed.add(id);
+    badges = { ...badges };
     emit();
   });
 }
 
 /**
- * The streak badges of these friends. The first `refreshLimit` are loaded again
- * when their value is older than 10 minutes (each load reads that chat's new messages).
+ * The streak badges of these friends. At most `refreshLimit` are loaded again
+ * every 10 minutes (each load reads that chat's new messages).
  */
 export function useFriendStreakBadges(friendIds: readonly string[], refreshLimit = 12): Record<string, StreakBadge> {
   const value = useSyncExternalStore(

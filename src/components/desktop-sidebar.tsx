@@ -3,7 +3,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '@/components/ui/text';
 
-import { MenuButtonLabel } from '@/components/menu-button-label';
 import { LogoMark } from '@/components/logo-mark';
 import { activeNavPath, NAV_ITEMS, NavIconView } from '@/components/nav-items';
 import { Avatar } from '@/components/ui/avatar';
@@ -156,13 +155,10 @@ export function DesktopSidebar({ docked, canStayOpen }: { docked: boolean; canSt
         role="navigation"
         aria-hidden={!shown}
       >
+        {/* The logo is the button that keeps the menu open or slims it (owner, 2026-12-30). */}
         <View style={styles.brandRow}>
-          <LogoMark height={26} />
-          {collapsed ? null : <Text style={styles.wordmark} numberOfLines={1}>GrAte Apex Hub</Text>}
-        </View>
-
-        {canPin ? (
           <Pressable
+            disabled={!canPin}
             onPress={() => {
               tapFeedback();
               clearTimer();
@@ -170,19 +166,15 @@ export function DesktopSidebar({ docked, canStayOpen }: { docked: boolean; canSt
               setRevealed(false);
               void setSidebarOpen(!pinned);
             }}
-            onHoverIn={() => setHovered('pin')}
-            onHoverOut={() => setHovered(null)}
-            accessibilityRole="button"
-            accessibilityLabel={pinned ? 'Collapse the menu' : 'Keep the menu open'}
-            accessibilityState={{ expanded: pinned }}
-            style={[styles.navItem, styles.pin, hovered === 'pin' && styles.navItemHovered]}
+            accessibilityRole={canPin ? 'button' : undefined}
+            accessibilityLabel={canPin ? (pinned ? 'Collapse the menu' : 'Keep the menu open') : undefined}
+            accessibilityState={canPin ? { expanded: pinned } : undefined}
+            style={canPin ? webStyle({ cursor: 'pointer' }) : undefined}
           >
-            <Icon name="sidebar" size={navIconSize} color={hovered === 'pin' ? colors.text : colors.navInactive} style={hovered === 'pin' ? undefined : styles.pinIcon} />
-            {collapsed ? null : (
-              <MenuButtonLabel key={String(pinned)} label={pinned ? 'Collapse menu' : 'Keep menu open'} style={[styles.navLabel, hovered === 'pin' && styles.navLabelActive]} />
-            )}
+            <LogoMark height={26} />
           </Pressable>
-        ) : null}
+          {collapsed ? null : <Text style={styles.wordmark} numberOfLines={1}>GrAte Apex Hub</Text>}
+        </View>
 
         <View style={styles.navList}>
           {NAV_ITEMS.map((item) => {
@@ -372,9 +364,6 @@ function createStyles(colors: ThemeColors) {
       overflow: 'hidden',
       ...webStyle({ cursor: 'pointer', outlineStyle: 'none', ...cssTransition('background-color', MOTION.micro) }),
     },
-    pin: { marginBottom: 4 },
-    // A little lighter than the destinations' icons (owner, 2026-12-30).
-    pinIcon: { opacity: 0.65 },
     navItemHovered: { backgroundColor: colors.surfaceMuted },
     navItemActive: { backgroundColor: colors.navActiveSubtle },
     activeBar: {

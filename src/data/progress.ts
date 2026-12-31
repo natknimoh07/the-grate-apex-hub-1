@@ -30,7 +30,7 @@ import {
 import { ensureEventsLoaded, resetLearningEvents } from '@/data/learning/events';
 import { ensureLessonSessionsLoaded, resetLessonSessions } from '@/data/learning/lesson-sessions';
 import { resetLessonPlaces } from '@/data/lesson-place';
-import { ensurePowerupsLoaded, resetPowerups } from '@/data/learning/powerups';
+import { ensurePowerupsLoaded, grantPowerup, resetPowerups, runningMultiplier } from '@/data/learning/powerups';
 import { ensureLegacyScheduleLoaded, resetLegacyReviewSchedule } from '@/data/review';
 import { ensureQuestionHistoryLoaded, getQuestionHistory, resetQuestionHistory } from '@/data/question-history';
 import { ensureQuizHistoryLoaded, resetQuizHistory } from '@/data/quiz-history';
@@ -38,7 +38,8 @@ import { dayKey } from '@/data/learning/time';
 import { levelMilestone, lessonCountMilestone, slugKey, streakMilestone } from '@/data/activity-rules';
 import { celebrate } from '@/data/celebration-queue';
 import type { XpBreakdown } from '@/data/learning/xp-rules';
-import { grantPowerup } from '@/data/learning/powerups';
+import { offerMoment, rememberFrozenDays } from '@/data/reward-moments';
+import { missedDayKeys } from '@/data/reward-moments-rules';
 import { triggerStreakCelebration } from '@/data/streak-celebration';
 import { mergeProgressCopies } from '@/data/learning/progress-merge';
 import {
@@ -53,6 +54,7 @@ import {
   restoredState,
   weekKeyOf,
 } from '@/data/learning/streak-rules';
+import { weeklyLessonGoal } from '@/data/learning/weekly-rules';
 import { track } from '@/lib/analytics';
 import { db } from '@/lib/firebase';
 import { activateLearningFailover, watchLearnerDataRoute } from '@/data/app-data-failover';
@@ -736,18 +738,19 @@ async function updateStreak(now = Date.now()) {
   progress.lastActivityDate = result.state.lastActivityDate;
   progress.streakFreezes = result.state.freezes;
   if (result.lost) progress.lostStreak = result.lost;
+  if (result.freezesUsed > 0 && prevDate) void rememberFrozenDays(missedDayKeys(prevDate, dayKey(now)));
   if (progress.streak > previous) await awardStreakPowerups(previous, progress.streak);
   const streakDays = streakMilestone(previous, progress.streak);
   if (streakDays) shareMilestone({ k: 'streak', t: `${streakDays}-day streak`, m: slugKey('streak', streakDays, dayKey(now)) });
-  // A new day on the streak: celebrate it (components/streak-celebration.tsx).
-  if (prevDate !== progress.lastActivityDate) void celebrateStreak(dayKey(now), { streak: progress.streak, isNew: progress.streak > previous });
+  // A new day on the streak: celebrate it (components/reward-moments.tsx).
+  if (prevDate !== progress.lastActivityDate) void celebrateStreak(dayKey(now), { streak: progress.streak, isNew: progress.streak > previous, freezesUsed: result.freezesUsed });
 }
 
 const CELEBRATED_KEY = 'grateapex_streak_celebrated';
 let celebratedDay: string | null = null;
 
 /** The streak pop-up, once a day and never again that day, however often the app is opened (owner, 2026-12-24). */
-async function celebrateStreak(day: string, data: { streak: number; isNew: boolean }) {
+async function celebrateStreak(day: string, data: { streak: number; isNew: boolean; freezesUsed: number }) {
   const mark = `${await getAuthenticatedLearningUserId()}|${day}`;
   if (celebratedDay === mark) return;
   celebratedDay = mark;
@@ -756,12 +759,18 @@ async function celebrateStreak(day: string, data: { streak: number; isNew: boole
   triggerStreakCelebration(data);
 }
 
-/** A freeze for every week with FREEZE_LESSONS completed lessons (up to MAX_FREEZES stored). */
+/** A freeze for finishing the week's lessons (up to MAX_FREEZES stored). */
 function checkFreezeEarned(at: number) {
   const week = weekKeyOf(at);
-  if (!freezeEarned(Object.values(progress.lessonCompletedAt), week, progress.freezeWeeks, progress.streakFreezes)) return false;
+  const times = Object.values(progress.lessonCompletedAt);
+  if (!freezeEarned(times, week, progress.freezeWeeks, progress.streakFreezes, weeklyLessonGoal(times, week))) return false;
+  return giveWeeklyFreeze(week);
+}
+
+function giveWeeklyFreeze(week: string) {
   progress.streakFreezes = Math.min(MAX_FREEZES, progress.streakFreezes + 1);
   progress.freezeWeeks = [...progress.freezeWeeks, week].slice(-30);
+  offerMoment({ kind: 'freezeEarned', id: `freeze-earned:${week}`, freezes: progress.streakFreezes });
   return true;
 }
 
@@ -776,7 +785,8 @@ async function recordActivity() {
   }
 }
 
-const STREAK_POWERUPS = [
+/** Streak days that pay a boost (also shown on the streak pop-up). */
+export const STREAK_POWERUPS = [
   { days: 7, multiplier: 1.5 },
   { days: 15, multiplier: 1.5 },
   { days: 30, multiplier: 2 },
@@ -794,7 +804,8 @@ async function awardStreakPowerups(previous: number, current: number) {
   for (const milestone of STREAK_POWERUPS) {
     if (previous < milestone.days && current >= milestone.days) {
       try {
-        await grantPowerup('streak', String(milestone.days), milestone.multiplier);
+        const granted = await grantPowerup('streak', String(milestone.days), milestone.multiplier);
+        if (granted) offerMoment({ kind: 'boost', id: `boost:streak:${milestone.days}`, boostId: `streak:${milestone.days}`, multiplier: milestone.multiplier, reason: `For a ${milestone.days}-day streak`, more: 0 });
       } catch (error) {
         console.warn('Could not award a streak power-up:', error);
       }
@@ -834,12 +845,16 @@ export function hasAward(key: string) {
 
 // Applies an XP reward once per source. Returns the XP actually applied
 // (0 when the reward was already given). The total never drops below 0.
+// A running boost multiplies every reward here (owner, 2026-12-30: "whatever activity that gives XP …
+// must be affected"), so anything new that pays XP gets it by itself.
 export async function awardXp(input: {
   sourceType: XpSourceType;
   sourceId: string;
   amount: number | XpBreakdown;
   label: string;
   countsAsActivity?: boolean | 'first'; // 'first': only when the reward is new (a page that may be opened again)
+  boost?: false; // the amount already has the boost in it (withBoost, submitQuiz)
+  startedAt?: number; // when what is being paid was begun: a boost that ended on the way still counts
 }): Promise<number> {
   await progressReady();
   const key = `${input.sourceType}:${input.sourceId}`;
@@ -849,12 +864,15 @@ export async function awardXp(input: {
     return 0;
   }
 
-  const net = typeof input.amount === 'number' ? Math.round(input.amount) : input.amount.net;
+  const plain = typeof input.amount === 'number' ? Math.round(input.amount) : input.amount.net;
+  const gained = typeof input.amount === 'number' ? Math.max(0, plain) : input.amount.gained;
+  const times = input.boost === false || gained <= 0 ? 1 : await runningMultiplier(input.startedAt);
+  const net = plain + Math.round(gained * times) - gained;
   if (input.countsAsActivity !== false) await updateStreak();
   // A penalty never takes the total below 0 (the account applies the same rule).
   const amount = Math.max(net, -progress.xp);
   const levelBefore = progress.level;
-  const applied = addLedgerEntry({ key, sourceType: input.sourceType, sourceId: input.sourceId, amount, label: input.label, at: Date.now() });
+  const applied = addLedgerEntry({ key, sourceType: input.sourceType, sourceId: input.sourceId, amount, label: times > 1 ? `${input.label} · ×${times} boost` : input.label, at: Date.now() });
   noteLevelUp(levelBefore);
 
   await saveProgress();
@@ -900,6 +918,30 @@ export async function restoreLostStreak(at = Date.now()) {
   notify();
   void saveCloudProgress([], cloudStats());
   return progress.streak;
+}
+
+/**
+ * The week's freeze when its challenge was finished another way than completeLesson sees: with
+ * questions, or with fewer lessons because no more are left (hooks/use-weekly-challenge.ts).
+ */
+export async function collectWeeklyFreeze(week: string) {
+  await progressReady();
+  if (progress.freezeWeeks.includes(week) || progress.streakFreezes >= MAX_FREEZES) return;
+  giveWeeklyFreeze(week);
+  await saveProgress();
+  notify();
+  void saveCloudProgress([], cloudStats());
+}
+
+/** Adds a freeze that was bought (data/coin-shop.ts takes the coins). */
+export async function addFreeze() {
+  await progressReady();
+  if (progress.streakFreezes >= MAX_FREEZES) throw new Error(`You already have ${MAX_FREEZES} freezes, the most you can hold.`);
+  progress.streakFreezes += 1;
+  await saveProgress();
+  notify();
+  void saveCloudProgress([], cloudStats());
+  return progress.streakFreezes;
 }
 
 /** Spends freezes (e.g. to protect a friend streak). False when there are not enough. */

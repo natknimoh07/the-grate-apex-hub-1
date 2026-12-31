@@ -59,6 +59,9 @@ export type XpBreakdown = {
   multiplier: number;
 };
 
+/** The line that says what a boost added ("+20 from your boost"). */
+export const boostLabel = (multiplier: number) => `From your ×${multiplier} boost`;
+
 function clampTask(amount: number) {
   return Math.max(XP_RULES.taskMin, Math.min(XP_RULES.taskMax, Math.round(amount)));
 }
@@ -73,7 +76,7 @@ function finish(lines: XpLine[], multiplier: number): XpBreakdown {
   const gained = Math.round(positive * multiplier);
   const out = [...lines];
   if (multiplier > 1 && positive > 0) {
-    out.push({ label: `Powerup ×${multiplier}`, amount: gained - positive });
+    out.push({ label: boostLabel(multiplier), amount: gained - positive });
   }
   return { lines: out, gained, penalty, net: gained + penalty, multiplier };
 }

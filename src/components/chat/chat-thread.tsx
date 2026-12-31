@@ -1,12 +1,16 @@
 import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Linking, Platform, ScrollView, StyleSheet, TextInput as RNTextInput, View } from 'react-native';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Linking, type NativeScrollEvent, type NativeSyntheticEvent, Platform, ScrollView, StyleSheet, TextInput as RNTextInput, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { ReportSheet, type ReportTarget } from '@/components/social/report-sheet';
 import { openProfileCard, PersonAvatar } from '@/components/social/profile-card';
+import { BestieLevelUp, BestiesSheet } from '@/components/social/besties-sheet';
+import { ChatBackdrop } from '@/components/chat/chat-backdrop';
 import { ChatText } from '@/components/chat/chat-text';
+import { ClosenessBar } from '@/components/chat/closeness-bar';
+import { MediaViewer } from '@/components/chat/media-viewer';
 import { GroupInfoSheet } from '@/components/chat/group-info';
 import { canSwipe, SwipeToReply } from '@/components/chat/swipe-to-reply';
 import { Avatar } from '@/components/ui/avatar';
@@ -15,6 +19,7 @@ import { startBattle } from '@/data/battle-start';
 import { deleteGroupMessage, type GroupInfo, reactToGroupMessage, sendGroupMessage, watchGroup, watchGroupMessages } from '@/data/group-chat';
 import { clock, useVoiceRecorder, voiceNotesSupported, VoiceNotePlayer } from '@/components/social/voice-note';
 import { Button } from '@/components/ui/button';
+import { barInks, GlassLayer } from '@/components/ui/glass';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Sheet } from '@/components/ui/sheet';
@@ -23,8 +28,10 @@ import { VerifiedBadge } from '@/components/ui/verified-badge';
 import { webStyle } from '@/components/ui/web';
 import { Radius, ReadReceiptBlues, Type, type ThemeColors } from '@/constants/theme';
 import { hideMessage, isHidden, isStarred, previewOf, REACTIONS, reactToMessage, type ReplyRef, sendChatMessage, setTyping, toggleStar, togglePin, uploadChatDocument, useChatPrefs } from '@/data/chat';
+import { closenessOf } from '@/data/besties-rules';
+import { dayName, nearBottom, placeMessages } from '@/data/chat-layout';
 import { contrastRatio } from '@/data/contrast';
-import { deleteCommunityMessage, getOrCreateFriendConversation, markConversationSeen, messageStatus, sendVoiceNote, VOICE_NOTE_MAX_SECONDS, watchConversationMessages, watchConversationMeta, type CommunityMessage, type ConversationMeta, type MessageStatus } from '@/data/community';
+import { deleteCommunityMessage, getOrCreateFriendConversation, markConversationSeen, openFriendChat, messageStatus, sendVoiceNote, VOICE_NOTE_MAX_SECONDS, watchConversationMessages, watchConversationMeta, type CommunityMessage, type ConversationMeta, type MessageStatus } from '@/data/community';
 import { FriendStreakNotice, useStreakNoticeHidden } from '@/components/chat/friend-streak-notice';
 import { PollCard, PollComposer } from '@/components/social/poll-card';
 import { ReelVideoCard } from '@/components/social/reel-share';
@@ -32,15 +39,18 @@ import { StumpById, StumpComposer, StumpUnavailable } from '@/components/social/
 import type { PollDef } from '@/data/polls';
 import type { ChoiceQuestion } from '@/data/questions';
 import { answerChatStump, chatStumpAnswers, pickStumpQuestion, type StumpAnswer, watchGroupStumpAnswers } from '@/data/stumps';
-import { type FriendStreakStatus, todaysStreakKey } from '@/data/friend-streaks';
-import { loadFriendStreak } from '@/data/friend-streak-store';
+import { todaysStreakKey } from '@/data/friend-streaks';
+import { type FriendBond, loadFriendStreak } from '@/data/friend-streak-store';
 import { usePrivacyPreferences } from '@/data/settings';
 import { personName, useSocial } from '@/data/social';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { uploadMedia, uploadVoiceNote, type Media } from '@/lib/media';
+import { poster } from '@/lib/media-urls';
 import { announceGroupMessage, announceMessage } from '@/lib/web-push';
+import { CHAT_SAVED_ONLY_MESSAGE, chatProblem } from '@/data/chat-problems';
 import { friendlyError } from '@/lib/errors';
+import { chatHref } from '@/lib/chat-links';
 
 const EMOJI = ['😀', '😂', '🥹', '😍', '😎', '🤔', '😴', '😭', '🔥', '❤️', '👍', '🙏', '🎉', '📚', '🧠', '💯', '✅', '🩺'];
 const STATUS_LABEL: Record<MessageStatus, string> = { sent: 'Sent', delivered: 'Delivered', read: 'Seen' };
@@ -58,14 +68,10 @@ function ago(at: number) {
   return `${Math.round(hours / 24)}d ago`;
 }
 
-function dayLabel(at: number) {
-  const date = new Date(at);
-  const today = new Date();
-  const time = date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-  if (date.toDateString() === today.toDateString()) return `Today ${time}`;
-  if (today.getTime() - at < 7 * 86_400_000) return `${date.toLocaleDateString([], { weekday: 'short' })} ${time}`;
-  return date.toLocaleDateString([], { day: 'numeric', month: 'short', year: 'numeric' });
-}
+const clockTime = (at: number) => new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const DOUBLE_TAP_MS = 320;
+const SAVED_ONLY_AFTER_MS = 8000; // how long saved messages show before saying the server has not answered
+const HEADER_RADIUS = 22;
 
 /** A conversation with a friend, like WhatsApp and Instagram messages. */
 export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?: string; groupId?: string | null; name?: string | null; /** Phones: returns to the chats list. */ onBack?: () => void }) {
@@ -85,6 +91,8 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   const [meta, setMeta] = useState<ConversationMeta | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  // Why only the messages saved on this device are showing (the server can't be reached).
+  const [savedOnly, setSavedOnly] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
   const [reply, setReply] = useState<ReplyRef | null>(null);
   const [busy, setBusy] = useState(false);
@@ -101,14 +109,20 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   const [stumpQ, setStumpQ] = useState<ChoiceQuestion | null>(null);
   const offered = useRef(new Set<string>());
   const scroll = useRef<ScrollView>(null);
+  // Reading older messages is left alone: the chat follows new ones only from the bottom.
+  const atBottom = useRef(true);
+  const [away, setAway] = useState<{ lastId: string | null } | null>(null);
+  const [topHeight, setTopHeight] = useState(68);
+  const [viewer, setViewer] = useState<{ items: NonNullable<CommunityMessage['media']>; start: number } | null>(null);
+  const tapped = useRef<{ id: string; at: number } | null>(null);
   const input = useRef<RNTextInput>(null);
 
   useEffect(() => {
     let live = true;
-    queueMicrotask(() => { if (live) { setLoading(true); setMessages([]); setReply(null); setChatId(null); } });
-    (groupId ? Promise.resolve(groupId) : getOrCreateFriendConversation(friendId))
-      .then((id) => { if (live) setChatId(id); })
-      .catch((caught) => { if (live) { setError(friendlyError(caught, 'Could not open this conversation.')); setLoading(false); } });
+    queueMicrotask(() => { if (live) { setLoading(true); setMessages([]); setReply(null); setChatId(null); setError(null); setSavedOnly(null); } });
+    (groupId ? Promise.resolve({ id: groupId, problem: null }) : openFriendChat(friendId))
+      .then(({ id, problem }) => { if (live) { setSavedOnly(problem); setChatId(id); } })
+      .catch((caught) => { if (live) { setError(chatProblem(caught, 'Could not open this conversation.')); setLoading(false); } });
     return () => { live = false; };
   }, [friendId, groupId]);
 
@@ -118,15 +132,24 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   const { readReceipts, shareOnlineStatus } = privacy;
   useEffect(() => {
     if (!chatId || !me) return;
-    const onList = (list: CommunityMessage[]) => { setMessages(list); setError(null); setLoading(false); };
-    const onFail = (caught: unknown) => { setError(friendlyError(caught, 'Could not load messages.')); setLoading(false); };
+    // Saved messages show at once; if the server still has not answered a little later, say so.
+    let waiting: ReturnType<typeof setTimeout> | null = null;
+    const answered = () => { if (waiting) clearTimeout(waiting); waiting = null; };
+    const onList = (list: CommunityMessage[], saved: boolean) => {
+      setMessages(list);
+      setError(null);
+      if (list.length || !saved) setLoading(false);
+      if (!saved) { answered(); setSavedOnly(null); return; }
+      waiting ??= setTimeout(() => { setSavedOnly((why) => why ?? CHAT_SAVED_ONLY_MESSAGE); setLoading(false); }, SAVED_ONLY_AFTER_MS);
+    };
+    const onFail = (caught: unknown) => { answered(); setError(chatProblem(caught, 'Could not load messages.', isGroup)); setLoading(false); };
     const stops = isGroup
       ? [
           watchGroupMessages(chatId, onList, onFail),
           watchGroup(chatId, (info) => { setGroup(info); if (!info) { setError('This group could not be found.'); setLoading(false); } }),
         ]
       : [watchConversationMessages(chatId, onList, onFail), watchConversationMeta(chatId, me, { readReceipts, shareOnlineStatus }, setMeta)];
-    return () => stops.forEach((stop) => stop());
+    return () => { answered(); stops.forEach((stop) => stop()); };
   }, [chatId, isGroup, me, readReceipts, shareOnlineStatus]);
 
   // A group's private stump answers (to my stumps, and my own), live.
@@ -155,7 +178,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   const pinned = pinnedId ? visible.find((message) => message.id === pinnedId) : undefined;
   // Friend streak: from the chat's recent days (not just the messages on screen),
   // reloaded only when today's part changes (the first stump from either of you).
-  const [streakInfo, setStreakInfo] = useState<FriendStreakStatus | null>(null);
+  const [streakInfo, setStreakInfo] = useState<FriendBond | null>(null);
   const [streakTick, setStreakTick] = useState(0);
   const streakKey = useMemo(() => todaysStreakKey(messages, me), [messages, me]);
   useEffect(() => {
@@ -165,9 +188,18 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
     return () => { live = false; };
   }, [isGroup, friendId, me, streakKey, streakTick]);
   const streak = streakInfo?.streak ?? 0;
+  // How close we are (data/besties-rules.ts): the messages on screen are the newest, the
+  // loaded value reaches further back; the fuller of the two counts. No extra reads.
+  const [bestiesOpen, setBestiesOpen] = useState(false);
+  const closeness = useMemo(() => {
+    if (isGroup || !me || !streakInfo) return null;
+    const live = closenessOf(messages.map((message) => ({ sender_id: message.sender_id, created_at: message.created_at, stump: message.share?.kind === 'stump', answer: message.share?.kind === 'stumpAnswer' })), me, friendId);
+    const loaded = streakInfo.closeness;
+    return live.points >= loaded.points ? live : { ...loaded, today: live.today };
+  }, [isGroup, me, friendId, messages, streakInfo]);
   const streakNotice = useStreakNoticeHidden(isGroup ? '' : friendId, streakInfo);
   const typing = Boolean(meta?.otherTyping && now() - meta.otherTyping < 7000);
-  const presence = isGroup ? `${group?.memberUids.length ?? 0} members${group?.description ? ` · ${group.description}` : ''}` : typing ? 'typing…' : meta?.otherOnline ? 'Active now' : meta?.otherLastSeen ? `Active ${ago(meta.otherLastSeen)}` : 'Messages with your friend';
+  const presence = isGroup ? `${group?.memberUids.length ?? 0} members${group?.description ? ` · ${group.description}` : ''}` : typing ? 'typing…' : meta?.otherOnline ? 'Active now' : meta?.otherLastSeen ? `Active ${ago(meta.otherLastSeen)}` : '';
   const last = visible[visible.length - 1];
   const lastMine = last && last.sender_id === user?.id ? last : null;
   const byId = new Map(messages.map((message) => [message.id, message]));
@@ -192,21 +224,48 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
     }
   }
 
-  async function send(extras: { media?: Media[]; doc?: { url: string; name: string } } = {}) {
-    if (!chatId || busy) return;
-    if (!draft.trim() && !extras.media && !extras.doc) return;
-    setBusy(true);
+  // Web: a textarea starts two lines tall, so it is sized to what is typed.
+  useLayoutEffect(() => {
+    const box = input.current as unknown as HTMLTextAreaElement | null;
+    if (!isWeb || !box?.style) return;
+    box.style.height = '0px';
+    box.style.height = `${Math.min(120, box.scrollHeight)}px`;
+  }, [draft, voice.recording]);
+
+  const toBottom = (animated = false) => {
+    atBottom.current = true;
+    setAway(null);
+    scroll.current?.scrollToEnd({ animated });
+  };
+  function onScroll({ nativeEvent: { contentOffset, layoutMeasurement, contentSize } }: NativeSyntheticEvent<NativeScrollEvent>) {
+    const bottom = nearBottom(contentOffset.y, layoutMeasurement.height, contentSize.height);
+    if (bottom === atBottom.current) return;
+    atBottom.current = bottom;
+    setAway(bottom ? null : { lastId: visible[visible.length - 1]?.id ?? null });
+  }
+  /** Keeps the end in view while the reader is there (new messages, pictures arriving, the keyboard). */
+  const follow = () => { if (!search && atBottom.current) scroll.current?.scrollToEnd({ animated: false }); };
+
+  // The message shows at once (with a clock until the server has it), so the
+  // next one can be typed straight away. If it is refused, the words come back.
+  function send(extras: { media?: Media[]; doc?: { url: string; name: string } } = {}, typed = draft) {
+    if (!chatId) return;
+    if (!typed.trim() && !extras.media && !extras.doc) return;
+    if (typed.trim().length > 500) { setNotice('Messages can be up to 500 characters.'); return; }
+    const fromBox = typed === draft;
+    const replying = reply;
     setNotice(null);
-    try {
-      if (isGroup) { await sendGroupMessage(chatId, draft, { reply, ...extras }); void announceGroupMessage(chatId); }
-      else { await sendChatMessage(chatId, draft, { reply, ...extras }); void announceMessage(chatId, friendId); }
-      setDraft('');
-      setReply(null);
-    } catch (caught) {
+    if (fromBox) setDraft('');
+    setReply(null);
+    toBottom();
+    const sending = isGroup
+      ? sendGroupMessage(chatId, typed, { reply: replying, ...extras }).then(() => announceGroupMessage(chatId))
+      : sendChatMessage(chatId, typed, { reply: replying, ...extras }).then(() => announceMessage(chatId, friendId));
+    sending.catch((caught) => {
       setNotice(friendlyError(caught, 'Could not send this message.'));
-    } finally {
-      setBusy(false);
-    }
+      if (fromBox) setDraft((current) => current || typed);
+      setReply((current) => current ?? replying);
+    });
   }
 
   async function sendPhotos() {
@@ -219,7 +278,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
         return uploadMedia({ uri: asset.uri, type, mimeType: asset.mimeType ?? undefined, filename: asset.fileName ?? undefined, size: asset.fileSize ?? undefined });
       }));
       setBusy(false);
-      await send({ media });
+      send({ media });
     } catch (caught) {
       setNotice(friendlyError(caught, 'Could not send these photos.'));
       setBusy(false);
@@ -241,7 +300,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
       try {
         const uploaded = await uploadChatDocument({ uri: '', name: file.name, size: file.size, file });
         setBusy(false);
-        await send({ doc: uploaded });
+        send({ doc: uploaded });
       } catch (caught) {
         setNotice(friendlyError(caught, 'Could not send this document.'));
         setBusy(false);
@@ -279,6 +338,20 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
     setReply({ mid: message.id, from: message.sender_id, text: previewOf(message) });
     setMenu(null);
     input.current?.focus();
+  }
+
+  /** A second tap on the same message soon after the first: a heart, like Instagram. */
+  function tapMessage(message: CommunityMessage) {
+    const last = tapped.current;
+    tapped.current = { id: message.id, at: now() };
+    if (last?.id !== message.id || now() - last.at > DOUBLE_TAP_MS) return;
+    tapped.current = null;
+    if (message.reactions?.[user?.id ?? ''] !== REACTIONS[0]) void react(message, REACTIONS[0]);
+  }
+
+  function openMedia(url: string) {
+    const items = visible.flatMap((message) => message.media ?? []);
+    setViewer({ items, start: Math.max(0, items.findIndex((item) => item.url === url)) });
   }
 
   async function copy(message: CommunityMessage) {
@@ -324,183 +397,211 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   }
 
   // ── Rendering ──
+  const placed = placeMessages(shown);
+  const unseen = away ? visible.slice(visible.findIndex((message) => message.id === away.lastId) + 1).filter((message) => message.sender_id !== me).length : 0;
   return (
     <View style={styles.thread}>
-      <View style={[styles.header, onBack && styles.headerPhone]}>
-        {onBack ? (
-          <Interactive onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to chats" style={styles.backButton}>
-            <Icon name="chevronLeft" size={24} color={colors.text} strokeWidth={2.2} />
-          </Interactive>
-        ) : null}
-        {isGroup ? <Avatar name={title} size={onBack ? 40 : 44} ring="gold" /> : <PersonAvatar uid={friendId} uri={friend?.avatarUrl ?? null} name={title} size={onBack ? 40 : 44} status={meta?.otherOnline ? 'online' : null} />}
-        <View style={styles.headText}>
-          <View style={styles.nameRow}>
-            <Text style={styles.headName} numberOfLines={1}>{title}</Text>
-            {isGroup ? null : <VerifiedBadge username={friend?.username} uid={friendId} size={15} />}
-            {streak > 0 ? (
-              <View style={styles.streakBadge} accessibilityLabel={`${streak}-day friend streak`}>
-                <Icon name="streak" size={14} color={colors.accentText} filled />
-                <Text style={styles.streak}>{streak}</Text>
+      <View style={styles.stage}>
+        <ChatBackdrop />
+        <ScrollView ref={scroll} style={styles.list} contentContainerStyle={styles.listContent} onScroll={onScroll} scrollEventThrottle={32} onContentSizeChange={follow} onLayout={follow}>
+          {/* Room for the floating header. A view, not padding: the web only reports the content growing. */}
+          <View style={{ height: topHeight + 10 }} />
+          {loading ? <ActivityIndicator color={colors.primaryText} style={styles.loading} /> : null}
+          {error || savedOnly ? <Text style={styles.empty}>{error ?? savedOnly}</Text> : null}
+          {!loading && !error && !savedOnly && !visible.length ? (
+            <View style={styles.hello}>
+              {isGroup ? <Avatar name={title} size={96} ring="gold" /> : <PersonAvatar uid={friendId} uri={friend?.avatarUrl ?? null} name={title} size={96} ring="gold" />}
+              <Text style={styles.helloName}>{title}</Text>
+              <Text style={styles.empty}>{isGroup ? 'Say hello or share what you’re studying.' : 'Start the conversation.'}</Text>
+              <View style={styles.starters}>
+                <Button label="Say hi" variant="secondary" size="sm" disabled={!chatId} onPress={() => send({}, 'Hi!')} />
+                <Button label="Stamp a question" size="sm" disabled={!chatId} onPress={() => openStump()} />
+                {!isGroup && friendId ? <Button label="Battle" variant="secondary" size="sm" onPress={() => startBattle({ person: { userId: friendId, name: title } })} /> : null}
               </View>
-            ) : null}
-            {streakInfo?.lost && streakNotice.hidden ? (
-              <Interactive onPress={streakNotice.show} accessibilityRole="button" accessibilityLabel={`Your ${streakInfo.lost.streak}-day streak with ${title} ended. Restore it`} style={styles.restoreChip}>
-                <Icon name="streak" size={13} color={colors.warningStrong} />
-                <Text style={styles.restoreText}>Restore streak</Text>
+            </View>
+          ) : null}
+          {search.trim() ? <Text style={styles.searchCount}>{shown.length} message{shown.length === 1 ? '' : 's'} found</Text> : null}
+          {shown.map((message, index) => {
+            const mine = message.sender_id === user?.id;
+            const at = Date.parse(message.created_at);
+            const place = placed[index];
+            const replied = message.reply ? byId.get(message.reply.mid) : undefined;
+            const share = message.share?.kind === 'stump' ? message.share : null;
+            const poll = message.share?.kind === 'poll' ? message.share.poll ?? null : null;
+            const starred = Boolean(chatId && isStarred(prefs, chatId, message.id));
+            const foot = place.last || starred || message.pending;
+            const cardFoot = `${mine ? 'You · ' : isGroup ? `${senderName(message)} · ` : ''}${clockTime(at)}`;
+            return (
+              <View key={message.id} style={place.first ? styles.groupStart : null}>
+                {place.newDay ? <View style={styles.dayPill}><Text style={styles.day}>{dayName(at)}</Text></View> : null}
+                <SwipeToReply onReply={() => startReply(message)} enabled={canSwipe}>
+                  <View style={[styles.row, mine ? styles.rowMine : styles.rowTheirs]}>
+                    {!mine ? <View style={styles.avatarSlot}>{place.last ? <PersonAvatar uid={message.sender_id} uri={isGroup ? null : friend?.avatarUrl ?? null} name={senderName(message)} size={28} /> : null}</View> : null}
+                    <View style={[styles.stack, mine && styles.stackMine]}>
+                      {isGroup && !mine && place.first ? <Text style={styles.sender}>{senderName(message)}</Text> : null}
+                      {poll && chatId ? (
+                        <View style={styles.stumpWrap}>
+                          <PollCard
+                            host={isGroup ? { host: 'group', groupId: chatId, messageId: message.id } : { host: 'chat', chatId, messageId: message.id }}
+                            poll={poll}
+                            nameOf={(uid) => (uid === me ? 'You' : (() => { const person = social.people.find((item) => item.userId === uid); return person ? personName(person) : null; })())}
+                            compact
+                          />
+                          <Text style={styles.stumpTime}>{cardFoot}</Text>
+                        </View>
+                      ) : message.share?.kind === 'reel' ? (
+                        <View style={styles.stumpWrap}>
+                          <ReelVideoCard id={message.share.id} title={message.share.text} note={message.body} />
+                          <Text style={styles.stumpTime}>{cardFoot}</Text>
+                        </View>
+                      ) : share ? (
+                        <View style={styles.stumpWrap}>
+                          <StumpById
+                            postId={message.id}
+                            stump={{ qid: share.id, note: share.note ?? '' }}
+                            authorId={message.sender_id}
+                            ownId={user?.id ?? null}
+                            chat={{ groupId: isGroup ? chatId ?? undefined : undefined, answers: chatStumpAnswers(messages, message.id, groupAnswers.get(message.id)), answer: (pick, question) => answerStumpHere(message, question, pick) }}
+                            fallback={<StumpUnavailable text={share.text} note={share.note} />}
+                          />
+                          <Text style={styles.stumpTime}>{clockTime(at)}</Text>
+                        </View>
+                      ) : (
+                        <Interactive
+                          onLongPress={() => setMenu(message)}
+                          onContextMenu={() => setMenu(message)}
+                          onPress={() => tapMessage(message)}
+                          accessibilityLabel={`${mine ? 'You' : title}: ${previewOf(message)}. Double tap for a heart, hold for actions`}
+                          style={({ hovered }) => [styles.bubbleWrap, hovered && styles.hovered]}
+                        >
+                          {({ hovered }) => (
+                            <View style={[styles.bubbleLine, mine && styles.bubbleLineMine]}>
+                              <View style={[styles.bubble, mine ? styles.mine : styles.theirs, mine ? [!place.first && styles.mineJoinTop, !place.last && styles.mineJoinBottom] : [!place.first && styles.theirsJoinTop, !place.last && styles.theirsJoinBottom], (message.media?.length && !message.body) ? styles.mediaBubble : null]}>
+                                {message.fwd ? <Text style={[styles.fwd, mine && styles.mineSoft]}>↪ Forwarded</Text> : null}
+                                {message.share?.kind === 'story' ? (
+                                  // A reply to a story (data/story-replies.ts): the story it answers, like Instagram.
+                                  <View style={[styles.quote, mine ? styles.quoteMine : styles.quoteTheirs, styles.storyQuote]}>
+                                    {message.share.img ? (
+                                      <Image source={{ uri: message.share.img }} style={styles.storyThumb} contentFit="cover" />
+                                    ) : (
+                                      <View style={[styles.storyThumb, styles.storyThumbText, { backgroundColor: message.share.bg ?? colors.primary }]}>
+                                        <Text style={styles.storyThumbWords} numberOfLines={4}>{message.share.text}</Text>
+                                      </View>
+                                    )}
+                                    <View style={styles.storyQuoteText}>
+                                      <Text style={[styles.quoteWho, mine && styles.mineText]}>{mine ? (message.share.uid === user?.id ? 'You replied to your story' : `You replied to ${nameOfUid(message.share.uid)}’s story`) : 'Replied to your story'}</Text>
+                                      {message.share.img && message.share.text && !['Photo', 'Video', 'Story'].includes(message.share.text) ? <Text style={[styles.quoteText, mine && styles.mineSoft]} numberOfLines={2}>{message.share.text}</Text> : null}
+                                    </View>
+                                  </View>
+                                ) : null}
+                                {message.reply ? (
+                                  <View style={[styles.quote, mine ? styles.quoteMine : styles.quoteTheirs]}>
+                                    <Text style={[styles.quoteWho, mine && styles.mineText]}>{message.reply.from === user?.id ? 'You' : nameOfUid(message.reply.from)}</Text>
+                                    <Text style={[styles.quoteText, mine && styles.mineSoft]} numberOfLines={2}>{replied ? previewOf(replied) : message.reply.text}</Text>
+                                  </View>
+                                ) : null}
+                                {message.media?.length ? (
+                                  <View style={styles.mediaGrid}>
+                                    {message.media.map((item) => (
+                                      <Interactive key={item.url} onPress={() => openMedia(item.url)} onLongPress={() => setMenu(message)} accessibilityLabel={item.t === 'video' ? 'Play video' : 'View photo'}>
+                                        <Image source={{ uri: item.t === 'video' ? poster(item.url) : item.url }} style={[styles.media, message.media!.length > 1 && styles.mediaSmall]} contentFit="cover" />
+                                        {item.t === 'video' ? <View style={styles.play}><Icon name="play" size={18} color="#FFFFFF" filled /></View> : null}
+                                      </Interactive>
+                                    ))}
+                                  </View>
+                                ) : null}
+                                {message.doc ? (
+                                  <Interactive onPress={() => void Linking.openURL(message.doc!.url)} accessibilityRole="link" style={[styles.doc, mine && styles.docMine]}>
+                                    <Icon name="lesson" size={20} color={mine ? colors.onPrimary : colors.primaryText} />
+                                    <Text style={[styles.docName, mine && styles.mineText]} numberOfLines={2}>{message.doc.name}</Text>
+                                  </Interactive>
+                                ) : null}
+                                {message.audio ? <VoiceNotePlayer url={message.audio.url} seconds={message.audio.seconds} color={mine ? colors.onPrimary : colors.primaryText} trackColor={mine ? colors.onPrimaryMuted : colors.track} /> : null}
+                                {message.body ? <ChatText text={message.body} style={[styles.text, mine && styles.mineText]} codeBackground={mine ? 'rgba(255,255,255,0.18)' : colors.surface} /> : null}
+                                {foot ? (
+                                  <View style={styles.meta}>
+                                    {starred ? <Icon name="star" size={11} color={mine ? colors.onPrimaryMuted : colors.accentText} filled /> : null}
+                                    <Text style={[styles.time, mine && styles.mineSoft]}>{clockTime(at)}</Text>
+                                    {mine && message.pending ? <Icon name="clock" size={11} color={colors.onPrimaryMuted} label="Sending" /> : mine && meta && !isGroup ? <Ticks status={messageStatus(message, meta)} color={colors.onPrimaryMuted} read={readBlue} /> : null}
+                                  </View>
+                                ) : null}
+                              </View>
+                              {canHover ? (
+                                // Always in place (only faded out), so the message never shifts when the
+                                // pointer arrives, and it stays for a moment after it leaves: easy to reach.
+                                <View style={[styles.quick, mine && styles.quickMine, hovered ? styles.quickShown : styles.quickHidden]}>
+                                  <QuickButton icon="heart" label="React" onPress={() => setMenu(message)} />
+                                  <QuickButton icon="reply" label="Reply" onPress={() => startReply(message)} />
+                                  <QuickButton icon="more" label="More" onPress={() => setMenu(message)} />
+                                </View>
+                              ) : null}
+                            </View>
+                          )}
+                        </Interactive>
+                      )}
+                      <Reactions message={message} me={user?.id} onPress={() => setWho(message)} />
+                    </View>
+                  </View>
+                </SwipeToReply>
+              </View>
+            );
+          })}
+          {lastMine && meta && !search && !isGroup && !lastMine.pending ? <Text style={styles.seen}>{STATUS_LABEL[messageStatus(lastMine, meta)]}{messageStatus(lastMine, meta) === 'read' && meta.otherSeenAt ? ` ${ago(meta.otherSeenAt)}` : ''}</Text> : null}
+          {typing ? <View style={styles.typingBubble}><Text style={styles.typingDots}>• • •</Text></View> : null}
+        </ScrollView>
+
+        {/* Floats over the messages: who this is, search, and what needs attention. */}
+        <View style={styles.top} pointerEvents="box-none" onLayout={(event) => setTopHeight(Math.round(event.nativeEvent.layout.height))}>
+          <View style={styles.headerCard}>
+          <GlassLayer radius={HEADER_RADIUS} inks={barInks} />
+          <View style={styles.header}>
+            {onBack ? (
+              <Interactive onPress={onBack} accessibilityRole="button" accessibilityLabel="Back to chats" style={styles.backButton}>
+                <Icon name="chevronLeft" size={24} color={colors.text} strokeWidth={2.2} />
               </Interactive>
             ) : null}
-          </View>
-          <Text style={[styles.presence, typing && styles.typing]} numberOfLines={1}>{presence}</Text>
-        </View>
-        <Interactive onPress={() => { setSearching((value) => !value); setSearch(''); }} accessibilityRole="button" accessibilityLabel="Search in this chat" style={styles.headButton}><Icon name="search" size={20} color={colors.text} /></Interactive>
-        <Interactive onPress={() => (isGroup ? setGroupInfo(true) : openProfileCard(friendId))} accessibilityRole="button" accessibilityLabel={isGroup ? 'Group info' : `${title}'s profile`} style={styles.headButton}><Icon name="info" size={20} color={colors.text} /></Interactive>
-      </View>
-      {!isGroup ? <FriendStreakNotice status={streakInfo} friendId={friendId} friendName={title} onChanged={() => setStreakTick((n) => n + 1)} hidden={streakNotice.hidden} onHide={streakNotice.hide} /> : null}
-      {searching ? <TextInput value={search} onChangeText={setSearch} placeholder="Search messages" placeholderTextColor={colors.textTertiary} accessibilityLabel="Search messages" style={styles.search} autoFocus /> : null}
-      {pinned ? (
-        <Interactive onPress={() => togglePin(chatId!, pinned.id)} accessibilityLabel="Pinned message. Tap to unpin" style={styles.pinned}>
-          <Icon name="pin" size={15} color={colors.accentText} filled />
-          <Text style={styles.pinnedText} numberOfLines={1}>{previewOf(pinned)}</Text>
-        </Interactive>
-      ) : null}
-
-      <ScrollView ref={scroll} style={styles.list} contentContainerStyle={styles.listContent} onContentSizeChange={() => { if (!search) scroll.current?.scrollToEnd({ animated: false }); }}>
-        {loading ? <ActivityIndicator color={colors.primaryText} style={styles.loading} /> : null}
-        {error ? <Text style={styles.empty}>{error} Messages work between friends who follow each other.</Text> : null}
-        {!loading && !error && !visible.length ? (
-          <View style={styles.hello}>
-            {isGroup ? <Avatar name={title} size={88} ring="gold" /> : <PersonAvatar uid={friendId} uri={friend?.avatarUrl ?? null} name={title} size={88} ring="gold" />}
-            <Text style={styles.helloName}>{title}</Text>
-            <Text style={styles.empty}>{isGroup ? 'Say hello or share what you’re studying.' : `Stamp ${title} with a question to start a friend streak: tap the stamp button beside the message box.`}</Text>
-          </View>
-        ) : null}
-        {search.trim() ? <Text style={styles.searchCount}>{shown.length} message{shown.length === 1 ? '' : 's'} found</Text> : null}
-        {shown.map((message, index) => {
-          const mine = message.sender_id === user?.id;
-          const at = Date.parse(message.created_at);
-          const prev = shown[index - 1];
-          const next = shown[index + 1];
-          const newDay = !prev || at - Date.parse(prev.created_at) > 60 * 60_000;
-          const lastOfGroup = !next || next.sender_id !== message.sender_id;
-          const replied = message.reply ? byId.get(message.reply.mid) : undefined;
-          const share = message.share?.kind === 'stump' ? message.share : null;
-          const poll = message.share?.kind === 'poll' ? message.share.poll ?? null : null;
-          return (
-            <View key={message.id}>
-              {newDay ? <Text style={styles.day}>{dayLabel(at)}</Text> : null}
-              <SwipeToReply onReply={() => startReply(message)} enabled={canSwipe}>
-                <View style={[styles.row, mine ? styles.rowMine : styles.rowTheirs]}>
-                  {!mine ? <View style={styles.avatarSlot}>{lastOfGroup ? <PersonAvatar uid={message.sender_id} uri={isGroup ? null : friend?.avatarUrl ?? null} name={senderName(message)} size={28} /> : null}</View> : null}
-                  <View style={[styles.stack, mine && styles.stackMine]}>
-                    {isGroup && !mine && (!prev || prev.sender_id !== message.sender_id) ? <Text style={styles.sender}>{senderName(message)}</Text> : null}
-                    {poll && chatId ? (
-                      <View style={styles.stumpWrap}>
-                        <PollCard
-                          host={isGroup ? { host: 'group', groupId: chatId, messageId: message.id } : { host: 'chat', chatId, messageId: message.id }}
-                          poll={poll}
-                          nameOf={(uid) => (uid === me ? 'You' : (() => { const person = social.people.find((item) => item.userId === uid); return person ? personName(person) : null; })())}
-                          compact
-                        />
-                        <Text style={styles.stumpTime}>{mine ? 'You · ' : isGroup ? `${senderName(message)} · ` : ''}{new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</Text>
-                      </View>
-                    ) : message.share?.kind === 'reel' ? (
-                      <View style={styles.stumpWrap}>
-                        <ReelVideoCard id={message.share.id} title={message.share.text} note={message.body} />
-                        <Text style={styles.stumpTime}>{mine ? 'You · ' : isGroup ? `${senderName(message)} · ` : ''}{new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</Text>
-                      </View>
-                    ) : share ? (
-                      <View style={styles.stumpWrap}>
-                        <StumpById
-                          postId={message.id}
-                          stump={{ qid: share.id, note: share.note ?? '' }}
-                          authorId={message.sender_id}
-                          ownId={user?.id ?? null}
-                          chat={{ groupId: isGroup ? chatId ?? undefined : undefined, answers: chatStumpAnswers(messages, message.id, groupAnswers.get(message.id)), answer: (pick, question) => answerStumpHere(message, question, pick) }}
-                          fallback={<StumpUnavailable text={share.text} note={share.note} />}
-                        />
-                        <Text style={styles.stumpTime}>{new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</Text>
-                      </View>
-                    ) : (
-                    <Interactive
-                      onLongPress={() => setMenu(message)}
-                      onContextMenu={() => setMenu(message)}
-                      onPress={canSwipe ? () => setMenu(message) : undefined}
-                      accessibilityLabel={`${mine ? 'You' : title}: ${previewOf(message)}. Actions`}
-                      style={({ hovered }) => [styles.bubbleWrap, hovered && styles.hovered]}
-                    >
-                      {({ hovered }) => (
-                        <View style={[styles.bubbleLine, mine && styles.bubbleLineMine]}>
-                          <View style={[styles.bubble, mine ? styles.mine : styles.theirs, (message.media?.length && !message.body) ? styles.mediaBubble : null]}>
-                            {message.fwd ? <Text style={[styles.fwd, mine && styles.mineSoft]}>↪ Forwarded</Text> : null}
-                            {message.share?.kind === 'story' ? (
-                              // A reply to a story (data/story-replies.ts): the story it answers, like Instagram.
-                              <View style={[styles.quote, mine ? styles.quoteMine : styles.quoteTheirs, styles.storyQuote]}>
-                                {message.share.img ? (
-                                  <Image source={{ uri: message.share.img }} style={styles.storyThumb} contentFit="cover" />
-                                ) : (
-                                  <View style={[styles.storyThumb, styles.storyThumbText, { backgroundColor: message.share.bg ?? colors.primary }]}>
-                                    <Text style={styles.storyThumbWords} numberOfLines={4}>{message.share.text}</Text>
-                                  </View>
-                                )}
-                                <View style={styles.storyQuoteText}>
-                                  <Text style={[styles.quoteWho, mine && styles.mineText]}>{mine ? (message.share.uid === user?.id ? 'You replied to your story' : `You replied to ${nameOfUid(message.share.uid)}’s story`) : 'Replied to your story'}</Text>
-                                  {message.share.img && message.share.text && !['Photo', 'Video', 'Story'].includes(message.share.text) ? <Text style={[styles.quoteText, mine && styles.mineSoft]} numberOfLines={2}>{message.share.text}</Text> : null}
-                                </View>
-                              </View>
-                            ) : null}
-                            {message.reply ? (
-                              <View style={[styles.quote, mine ? styles.quoteMine : styles.quoteTheirs]}>
-                                <Text style={[styles.quoteWho, mine && styles.mineText]}>{message.reply.from === user?.id ? 'You' : nameOfUid(message.reply.from)}</Text>
-                                <Text style={[styles.quoteText, mine && styles.mineSoft]} numberOfLines={2}>{replied ? previewOf(replied) : message.reply.text}</Text>
-                              </View>
-                            ) : null}
-                            {message.media?.length ? (
-                              <View style={styles.mediaGrid}>
-                                {message.media.map((item) => (
-                                  <Interactive key={item.url} onPress={() => void Linking.openURL(item.url)} accessibilityLabel={item.t === 'video' ? 'Open video' : 'Open photo'}>
-                                    <Image source={{ uri: item.url }} style={[styles.media, message.media!.length > 1 && styles.mediaSmall]} contentFit="cover" />
-                                    {item.t === 'video' ? <View style={styles.play}><Icon name="play" size={18} color="#FFFFFF" filled /></View> : null}
-                                  </Interactive>
-                                ))}
-                              </View>
-                            ) : null}
-                            {message.doc ? (
-                              <Interactive onPress={() => void Linking.openURL(message.doc!.url)} accessibilityRole="link" style={[styles.doc, mine && styles.docMine]}>
-                                <Icon name="lesson" size={20} color={mine ? colors.onPrimary : colors.primaryText} />
-                                <Text style={[styles.docName, mine && styles.mineText]} numberOfLines={2}>{message.doc.name}</Text>
-                              </Interactive>
-                            ) : null}
-                            {message.audio ? <VoiceNotePlayer url={message.audio.url} seconds={message.audio.seconds} color={mine ? colors.onPrimary : colors.primaryText} trackColor={mine ? colors.onPrimaryMuted : colors.track} /> : null}
-                            {message.body ? <ChatText text={message.body} style={[styles.text, mine && styles.mineText]} codeBackground={mine ? 'rgba(255,255,255,0.18)' : colors.surface} /> : null}
-                            <View style={styles.meta}>
-                              {chatId && isStarred(prefs, chatId, message.id) ? <Icon name="star" size={11} color={mine ? colors.onPrimaryMuted : colors.accentText} filled /> : null}
-                              <Text style={[styles.time, mine && styles.mineSoft]}>{new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</Text>
-                              {mine && meta && !isGroup ? <Ticks status={messageStatus(message, meta)} color={colors.onPrimaryMuted} read={readBlue} /> : null}
-                            </View>
-                          </View>
-                          {canHover ? (
-                            // Always in place (only faded out), so the message never shifts when the
-                            // pointer arrives, and it stays for a moment after it leaves: easy to reach.
-                            <View style={[styles.quick, mine && styles.quickMine, hovered ? styles.quickShown : styles.quickHidden]}>
-                              <QuickButton icon="heart" label="React" onPress={() => setMenu(message)} />
-                              <QuickButton icon="reply" label="Reply" onPress={() => startReply(message)} />
-                              <QuickButton icon="more" label="More" onPress={() => setMenu(message)} />
-                            </View>
-                          ) : null}
-                        </View>
-                      )}
-                    </Interactive>
-                    )}
-                    <Reactions message={message} me={user?.id} onPress={() => setWho(message)} />
+            {isGroup ? <Avatar name={title} size={42} ring="gold" /> : <PersonAvatar uid={friendId} uri={friend?.avatarUrl ?? null} name={title} size={42} ring={closeness?.level?.id === 'bestie' ? 'gold' : undefined} status={meta?.otherOnline ? 'online' : null} />}
+            <View style={styles.headText}>
+              <View style={styles.nameRow}>
+                <Text style={styles.headName} numberOfLines={1}>{title}</Text>
+                {isGroup ? null : <VerifiedBadge username={friend?.username} uid={friendId} size={15} />}
+                {streak > 0 ? (
+                  <View style={styles.streakBadge} accessibilityLabel={`${streak}-day friend streak`}>
+                    <Icon name="streak" size={14} color={colors.accentText} filled />
+                    <Text style={styles.streak}>{streak}</Text>
                   </View>
-                </View>
-              </SwipeToReply>
+                ) : null}
+                {streakInfo?.lost && streakNotice.hidden ? (
+                  <Interactive onPress={streakNotice.show} accessibilityRole="button" accessibilityLabel={`Your ${streakInfo.lost.streak}-day streak with ${title} ended. Restore it`} style={styles.restoreChip}>
+                    <Icon name="streak" size={13} color={colors.warningStrong} />
+                    <Text style={styles.restoreText}>Restore streak</Text>
+                  </Interactive>
+                ) : null}
+              </View>
+              {presence ? <Text style={[styles.presence, typing && styles.typing]} numberOfLines={1}>{presence}</Text> : null}
             </View>
-          );
-        })}
-        {lastMine && meta && !search && !isGroup ? <Text style={styles.seen}>{STATUS_LABEL[messageStatus(lastMine, meta)]}{messageStatus(lastMine, meta) === 'read' && meta.otherSeenAt ? ` ${ago(meta.otherSeenAt)}` : ''}</Text> : null}
-        {typing ? <View style={styles.typingBubble}><Text style={styles.typingDots}>• • •</Text></View> : null}
-      </ScrollView>
+            <Interactive onPress={() => { setSearching((value) => !value); setSearch(''); }} accessibilityRole="button" accessibilityLabel="Search in this chat" style={styles.headButton}><Icon name="search" size={20} color={colors.text} /></Interactive>
+            <Interactive onPress={() => (isGroup ? setGroupInfo(true) : openProfileCard(friendId))} accessibilityRole="button" accessibilityLabel={isGroup ? 'Group info' : `${title}'s profile`} style={styles.headButton}><Icon name="info" size={20} color={colors.text} /></Interactive>
+          </View>
+          {closeness ? <ClosenessBar closeness={closeness} onPress={() => setBestiesOpen(true)} /> : null}
+          {!isGroup ? <FriendStreakNotice status={streakInfo} friendId={friendId} friendName={title} onChanged={() => setStreakTick((n) => n + 1)} hidden={streakNotice.hidden} onHide={streakNotice.hide} /> : null}
+          </View>
+          {searching ? <TextInput value={search} onChangeText={setSearch} placeholder="Search messages" placeholderTextColor={colors.textTertiary} accessibilityLabel="Search messages" style={styles.search} autoFocus /> : null}
+          {pinned ? (
+            <Interactive onPress={() => togglePin(chatId!, pinned.id)} accessibilityLabel="Pinned message. Tap to unpin" style={styles.pinned}>
+              <Icon name="pin" size={15} color={colors.accentText} filled />
+              <Text style={styles.pinnedText} numberOfLines={1}>{previewOf(pinned)}</Text>
+            </Interactive>
+          ) : null}
+        </View>
+
+        {away ? (
+          <Interactive onPress={() => toBottom(true)} accessibilityRole="button" accessibilityLabel={unseen ? `${unseen} new message${unseen === 1 ? '' : 's'}. Jump to latest` : 'Jump to latest'} style={styles.jump}>
+            {unseen ? <Text style={styles.jumpText}>{unseen} new</Text> : null}
+            <Icon name="chevronDown" size={18} color={colors.text} />
+          </Interactive>
+        ) : null}
+      </View>
 
       {notice ? <Text style={styles.notice} onPress={() => setNotice(null)}>{notice}</Text> : null}
       {reply ? (
@@ -522,7 +623,6 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
       {moreOpen && !voice.recording ? (
         // Everything that is not typing lives here, with its name, so the message box has room.
         <View style={styles.moreTray}>
-          <TrayButton icon="challenge" label="Stamp" hint={isGroup ? 'Stamp the group with a question' : `Stamp ${title} with a question (keeps your friend streak)`} disabled={!chatId} onPress={() => { setMoreOpen(false); openStump(); }} />
           {!isGroup && friendId ? <TrayButton icon="swords" label="Battle" hint={`Challenge ${title} to an XP battle`} onPress={() => { setMoreOpen(false); startBattle({ person: { userId: friendId, name: title } }); }} /> : null}
           <TrayButton icon="chart" label="Poll" hint="Create a poll" disabled={!chatId} onPress={() => { setMoreOpen(false); setPollOpen(true); }} />
           <TrayButton icon="image" label="Photo" hint="Send photos or videos" disabled={!chatId || busy} onPress={() => { setMoreOpen(false); void sendPhotos(); }} />
@@ -537,30 +637,35 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
           <Button label="Send" size="sm" icon={<Icon name="send" size={15} color={colors.onPrimary} />} onPress={() => void sendVoice()} />
         </View>
       ) : (
-        <View style={styles.composer}>
-          <Interactive onPress={() => { setMoreOpen((value) => !value); setEmojiOpen(false); }} accessibilityRole="button" accessibilityLabel={moreOpen ? 'Close more options' : 'More options: stamp, battle, poll, photo, document'} accessibilityState={{ expanded: moreOpen }} style={styles.tool}><Icon name={moreOpen ? 'close' : 'plus'} size={22} color={colors.primaryText} /></Interactive>
-          <Interactive onPress={() => { setEmojiOpen((value) => !value); setMoreOpen(false); }} accessibilityLabel="Emoji" style={styles.tool}><Text style={styles.emojiButton}>🙂</Text></Interactive>
-          <TextInput
-            ref={input}
-            value={draft}
-            onChangeText={(text) => { setDraft(text); if (chatId) void setTyping(chatId, text.length > 0); }}
-            placeholder="Message…"
-            placeholderTextColor={colors.textSecondary}
-            accessibilityLabel="Write a message"
-            maxLength={500}
-            multiline
-            onKeyPress={(event) => {
-              const native = event.nativeEvent as unknown as { key: string; shiftKey?: boolean };
-              if (isWeb && native.key === 'Enter' && !native.shiftKey) { (event as unknown as { preventDefault?: () => void }).preventDefault?.(); void send(); }
-            }}
-            style={styles.input}
-          />
-          {busy ? <ActivityIndicator color={colors.primaryText} /> : null}
-          {draft.trim() ? (
-            <Interactive onPress={() => void send()} accessibilityRole="button" accessibilityLabel="Send" style={styles.sendButton}><Icon name="send" size={18} color={colors.onPrimary} filled /></Interactive>
-          ) : canRecord ? (
-            <Interactive onPress={() => { setMoreOpen(false); void voice.start(); }} disabled={!chatId || busy} accessibilityRole="button" accessibilityLabel="Record a voice note" style={styles.tool}><Icon name="mic" size={21} color={colors.text} /></Interactive>
-          ) : null}
+        <View style={styles.composeRow}>
+          <Interactive onPress={() => { setMoreOpen((value) => !value); setEmojiOpen(false); }} accessibilityRole="button" accessibilityLabel={moreOpen ? 'Close more options' : 'More options: battle, poll, photo, document'} accessibilityState={{ expanded: moreOpen }} style={styles.roundTool}><Icon name={moreOpen ? 'close' : 'plus'} size={22} color={colors.primaryText} /></Interactive>
+          <View style={styles.inputPill}>
+            <TextInput
+              ref={input}
+              value={draft}
+              onChangeText={(text) => { setDraft(text); if (chatId) void setTyping(chatId, text.length > 0); }}
+              onFocus={() => { setMoreOpen(false); }}
+              placeholder="Message…"
+              placeholderTextColor={colors.textSecondary}
+              accessibilityLabel="Write a message"
+              maxLength={500}
+              multiline
+              onKeyPress={(event) => {
+                const native = event.nativeEvent as unknown as { key: string; shiftKey?: boolean };
+                if (isWeb && native.key === 'Enter' && !native.shiftKey) { (event as unknown as { preventDefault?: () => void }).preventDefault?.(); send(); }
+              }}
+              style={styles.input}
+            />
+            {busy ? <ActivityIndicator color={colors.primaryText} /> : null}
+            <Interactive onPress={() => { setEmojiOpen((value) => !value); setMoreOpen(false); }} accessibilityRole="button" accessibilityLabel="Emoji" style={styles.tool}><Icon name="smile" size={21} color={colors.textSecondary} /></Interactive>
+          </View>
+          {/* Always in reach: stamping is how friend streaks are kept. */}
+          <Interactive onPress={() => { setMoreOpen(false); setEmojiOpen(false); openStump(); }} disabled={!chatId} accessibilityRole="button" accessibilityLabel={isGroup ? 'Stamp the group with a question' : `Stamp ${title} with a question`} style={styles.stampButton}><Icon name="challenge" size={22} color={colors.accentText} /></Interactive>
+          {draft.trim() || !canRecord ? (
+            <Interactive onPress={() => send()} disabled={!draft.trim()} accessibilityRole="button" accessibilityLabel="Send" style={styles.sendButton}><Icon name="send" size={19} color={colors.onPrimary} filled /></Interactive>
+          ) : (
+            <Interactive onPress={() => { setMoreOpen(false); void voice.start(); }} disabled={!chatId || busy} accessibilityRole="button" accessibilityLabel="Record a voice note" style={styles.sendButton}><Icon name="mic" size={21} color={colors.onPrimary} /></Interactive>
+          )}
         </View>
       )}
       {voice.error ? <Text style={styles.notice}>{voice.error}</Text> : null}
@@ -577,7 +682,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
               ))}
             </View>
             <MenuRow icon="reply" label="Reply" onPress={() => startReply(menu)} />
-            {isGroup && menu.sender_id !== user?.id ? <MenuRow icon="comment" label={`Reply privately to ${senderName(menu)}`} onPress={() => { setMenu(null); router.push({ pathname: '/social/message', params: { friend: menu.sender_id, name: senderName(menu) } } as never); }} /> : null}
+            {isGroup && menu.sender_id !== user?.id ? <MenuRow icon="comment" label={`Reply privately to ${senderName(menu)}`} onPress={() => { setMenu(null); router.push(chatHref('friend', menu.sender_id, senderName(menu)) as never); }} /> : null}
             <MenuRow icon="forward" label="Forward" onPress={() => { setForward(menu); setMenu(null); }} />
             {menu.body && isWeb ? <MenuRow icon="copy" label="Copy" onPress={() => void copy(menu)} /> : null}
             <MenuRow icon="star" label={chatId && isStarred(prefs, chatId, menu.id) ? 'Unstar' : 'Star'} onPress={() => { toggleStar(chatId!, menu.id); setMenu(null); }} />
@@ -604,6 +709,14 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
           );
         }) : null}
       </Sheet>
+
+      {!isGroup && me ? (
+        <>
+          <BestiesSheet visible={bestiesOpen} onClose={() => setBestiesOpen(false)} friend={title} closeness={closeness} />
+          <BestieLevelUp me={me} friendId={friendId} friend={title} level={closeness?.level ?? null} />
+        </>
+      ) : null}
+      {viewer ? <MediaViewer items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} /> : null}
 
       {/* Forward to a friend */}
       {isGroup && group ? <GroupInfoSheet visible={groupInfo} group={group} onClose={() => setGroupInfo(false)} onChanged={() => {}} onReport={() => { setGroupInfo(false); setReport({ type: 'user', id: group.ownerUid, label: `group “${group.name}”` }); }} /> : null}
@@ -721,7 +834,10 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     flex: { flex: 1, minWidth: 0 },
     thread: { flex: 1, minHeight: 0 },
-    header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.divider },
+    stage: { flex: 1, minHeight: 0 },
+    top: { position: 'absolute', left: 0, right: 0, top: 0, paddingHorizontal: 8, paddingTop: 8 },
+    headerCard: { borderRadius: HEADER_RADIUS },
+    header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, paddingVertical: 8 },
     headText: { flex: 1, minWidth: 0 },
     nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     headName: { ...Type.headline, color: colors.text, flexShrink: 1 },
@@ -732,19 +848,21 @@ function createStyles(colors: ThemeColors) {
     presence: { fontSize: 12.5, color: colors.textSecondary },
     typing: { color: colors.successText, fontWeight: '700' },
     headButton: { padding: 8, borderRadius: 999 },
-    headerPhone: { gap: 8, paddingHorizontal: 10 },
-    backButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 999, marginLeft: -6 },
-    search: { marginHorizontal: 16, marginTop: 10, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, color: colors.text, backgroundColor: colors.surfaceSunken },
+    backButton: { width: 36, height: 44, alignItems: 'center', justifyContent: 'center', borderRadius: 999, marginLeft: -4 },
+    search: { marginTop: 8, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 8, color: colors.text, backgroundColor: colors.surface },
     searchCount: { fontSize: 12, color: colors.textTertiary, textAlign: 'center' },
-    pinned: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 16, marginTop: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 12, backgroundColor: colors.accentSubtle },
+    pinned: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 12, backgroundColor: colors.surfaceElevated, borderWidth: 1, borderColor: colors.accent },
     pinnedText: { flex: 1, fontSize: 13, color: colors.text },
     list: { flex: 1 },
-    listContent: { padding: 16, gap: 3, flexGrow: 1, justifyContent: 'flex-end' },
+    listContent: { paddingHorizontal: 12, paddingBottom: 12, gap: 2, flexGrow: 1, justifyContent: 'flex-end' },
     loading: { marginTop: 30 },
-    hello: { alignItems: 'center', gap: 8, marginBottom: 20 },
+    hello: { alignItems: 'center', gap: 8, marginBottom: 20, alignSelf: 'center', maxWidth: 360, padding: 20, borderRadius: 24, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
     helloName: { ...Type.title3, color: colors.text },
+    starters: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8, marginTop: 8 },
     empty: { fontSize: 13.5, color: colors.textTertiary, textAlign: 'center' },
-    day: { fontSize: 11.5, color: colors.textTertiary, textAlign: 'center', marginVertical: 12 },
+    groupStart: { marginTop: 8 },
+    dayPill: { alignSelf: 'center', marginVertical: 10, paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999, backgroundColor: colors.surfaceElevated, borderWidth: 1, borderColor: colors.border },
+    day: { fontSize: 11.5, fontWeight: '600', color: colors.textSecondary },
     row: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
     rowMine: { justifyContent: 'flex-end' },
     rowTheirs: { justifyContent: 'flex-start' },
@@ -757,8 +875,12 @@ function createStyles(colors: ThemeColors) {
     bubbleLine: { flexDirection: 'row', alignItems: 'center', gap: 6, maxWidth: '100%', minWidth: 0 },
     bubbleLineMine: { flexDirection: 'row-reverse' },
     bubble: { paddingHorizontal: 13, paddingVertical: 8, borderRadius: 20, gap: 4, maxWidth: 520, minWidth: 0, flexShrink: 1 },
-    mine: { backgroundColor: colors.primary, borderBottomRightRadius: 6 },
-    theirs: { backgroundColor: colors.surfaceMuted, borderWidth: 1, borderColor: colors.border, borderBottomLeftRadius: 6 },
+    mine: { backgroundColor: colors.primary, borderWidth: 1, borderColor: colors.primary },
+    theirs: { backgroundColor: colors.surfaceElevated, borderWidth: 1, borderColor: colors.border },
+    mineJoinTop: { borderTopRightRadius: 6 },
+    mineJoinBottom: { borderBottomRightRadius: 6 },
+    theirsJoinTop: { borderTopLeftRadius: 6 },
+    theirsJoinBottom: { borderBottomLeftRadius: 6 },
     mediaBubble: { padding: 4 },
     fwd: { fontSize: 11.5, fontStyle: 'italic', color: colors.textTertiary },
     quote: { borderLeftWidth: 3, borderRadius: 8, paddingVertical: 4, paddingHorizontal: 8, minWidth: 0, maxWidth: '100%' },
@@ -801,15 +923,20 @@ function createStyles(colors: ThemeColors) {
     emojiKey: { padding: 6, borderRadius: 10 },
     emojiText: { fontSize: 22 },
     formatHint: { width: '100%', fontSize: 12, color: colors.textTertiary, paddingHorizontal: 6, paddingTop: 4 },
-    composer: { flexDirection: 'row', alignItems: 'center', gap: 6, margin: 12, marginTop: 8, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 999, borderWidth: 1.5, borderColor: colors.borderStrong, backgroundColor: colors.surface },
+    composer: { flexDirection: 'row', alignItems: 'center', gap: 6, margin: 10, marginTop: 8, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 999, borderWidth: 1.5, borderColor: colors.borderStrong, backgroundColor: colors.surface },
+    composeRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 6, paddingHorizontal: 8, paddingTop: 8, paddingBottom: 10, borderTopWidth: 1, borderTopColor: colors.divider },
+    roundTool: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceMuted },
+    inputPill: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 4, paddingLeft: 12, paddingRight: 4, minHeight: 44, borderRadius: 22, borderWidth: 1.5, borderColor: colors.borderStrong, backgroundColor: colors.surface },
+    stampButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.accentSubtle, borderWidth: 1.5, borderColor: colors.accent },
     tool: { padding: 8, borderRadius: 999 },
     moreTray: { flexDirection: 'row', justifyContent: 'space-around', marginHorizontal: 12, paddingVertical: 10, paddingHorizontal: 4, borderRadius: 20, backgroundColor: colors.surfaceMuted },
     trayButton: { flex: 1, maxWidth: 96, alignItems: 'center', gap: 6, borderRadius: Radius.md },
     trayIcon: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
     trayLabel: { fontSize: 12, color: colors.textSecondary },
-    emojiButton: { fontSize: 21 },
-    input: { flex: 1, minWidth: 0, minHeight: 38, maxHeight: 120, paddingVertical: 8, paddingHorizontal: 6, color: colors.text, fontSize: 14.5, textAlignVertical: 'center', borderWidth: 0, ...(webStyle({ outlineStyle: 'none', outlineWidth: 0 }) as object) },
-    sendButton: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary },
+    input: { flex: 1, minWidth: 0, minHeight: 36, maxHeight: 120, paddingVertical: 8, paddingHorizontal: 2, color: colors.text, fontSize: 14.5, textAlignVertical: 'center', borderWidth: 0, ...(webStyle({ outlineStyle: 'none', outlineWidth: 0 }) as object) },
+    jump: { position: 'absolute', right: 12, bottom: 12, flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 40, minWidth: 40, justifyContent: 'center', paddingHorizontal: 11, borderRadius: 999, backgroundColor: colors.surfaceElevated, borderWidth: 1, borderColor: colors.borderStrong },
+    jumpText: { fontSize: 12.5, fontWeight: '700', color: colors.primaryText },
+    sendButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary },
     recDot: { width: 10, height: 10, borderRadius: 5, marginLeft: 8, backgroundColor: colors.error },
     recText: { flex: 1, fontSize: 14, fontWeight: '700', color: colors.text },
     menu: { gap: 2 },

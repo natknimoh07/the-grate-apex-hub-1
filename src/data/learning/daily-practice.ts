@@ -15,7 +15,6 @@ export const SPRINT_SECONDS = 120;
 export const SPRINT_POOL = 40;
 export const PAIR_DRILL_SIZE = 12;
 export * from '@/data/learning/quest-rules';
-export { QUEST_ALL_XP as DAILY_QUEST_XP } from '@/data/learning/quest-rules';
 
 // ── Daily 10 ────────────────────────────────────────────────────────
 

@@ -13,12 +13,13 @@ import { listMyConversations, type ConversationSummary } from '@/data/community'
 import { personName, refreshFriendPresence, useSocial } from '@/data/social';
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { chatHref } from '@/lib/chat-links';
 
 // Below this width the three shortcuts no longer fit on one line: the two quiet ones share a row, the main one gets its own.
 const PHONE_WIDTH = 560;
 
 const openChat = (friendId: string, name: string) =>
-  router.push({ pathname: '/social/message', params: { friend: friendId, name } } as never);
+  router.push(chatHref('friend', friendId, name) as never);
 
 function when(at: number) {
   const date = new Date(at);

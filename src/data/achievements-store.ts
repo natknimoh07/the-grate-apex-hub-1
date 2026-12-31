@@ -12,7 +12,7 @@
 // only RECORDS the levels already reached — earned before rewards existed — so
 // existing students are recognised but not flooded with boosts.
 import { useMemo, useSyncExternalStore } from 'react';
-import { doc, getDoc, runTransaction } from 'firebase/firestore';
+import { doc, runTransaction } from 'firebase/firestore';
 
 import {
   type AchievementState,
@@ -25,8 +25,10 @@ import {
   NO_LEGACY,
   ACHIEVEMENTS,
 } from '@/data/achievements';
+import { progressCopy } from '@/data/account-sync';
 import { subscribeToLearningAuthChanges } from '@/data/learning-sync';
-import { describeBoost, grantAchievementBoost } from '@/data/learning/powerups';
+import { grantAchievementBoost } from '@/data/learning/powerups';
+import { offerMoment } from '@/data/reward-moments';
 import { curriculumProgress } from '@/data/learning/progress-model';
 import { useLearning } from '@/data/learning/use-learning';
 import { auth, db } from '@/lib/firebase';
@@ -59,8 +61,8 @@ export async function loadLegacyAchievementStats(uid: string) {
   if (store.legacyFor === uid || legacyLoading === uid) return;
   legacyLoading = uid;
   try {
-    const snap = await getDoc(doc(db, 'progress', uid));
-    if (auth.currentUser?.uid === uid) setStore({ legacy: legacyStats(snap.data()), legacyFor: uid });
+    const data = await progressCopy(); // the one read of it made at sign-in
+    if (data && auth.currentUser?.uid === uid) setStore({ legacy: legacyStats(data), legacyFor: uid });
   } catch (error) {
     console.warn('Could not read earlier achievement progress:', error);
   } finally {
@@ -100,11 +102,16 @@ export async function rewardLevels(claimed: readonly { id: string; level: number
     const def = ACHIEVEMENTS.find((item) => item.id === id);
     if (!def) continue;
     const pick = await grantAchievementBoost(`${id}:${level}`, random);
+    // A boost gets the reward pop-up (data/reward-moments.ts); the small notice is for a level without one.
+    if (pick) {
+      offerMoment({ kind: 'boost', id: `boost:${id}:${level}`, boostId: `achievement:${id}:${level}`, multiplier: pick.multiplier, durationSeconds: pick.durationSeconds, reason: `For ${levelTitle(def, level)}`, more: 0 });
+      continue;
+    }
     fresh.push({
       key: `${id}:${level}`,
       title: levelTitle(def, level),
       detail: def.goal(def.levels[level - 1]),
-      reward: pick ? describeBoost(pick) : null,
+      reward: null,
     });
   }
   if (fresh.length) setStore({ announcements: [...store.announcements, ...fresh] });

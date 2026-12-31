@@ -51,7 +51,7 @@ export default function SuggestedScreen() {
       }
     }
     setBusy(null);
-    void refreshSocial();
+    void refreshSocial(false);
   }
 
   const left = (accounts ?? []).filter((account) => !following(account.uid)).map((account) => account.uid);

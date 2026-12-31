@@ -5,9 +5,9 @@
 // project, so importing this file never breaks anything.
 import { getApps, initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
 
 import { app as grateApexApp, auth as grateApexAuth, db as grateApexDb } from '@/lib/firebase';
+import { firestoreWithBrowserCopy } from '@/lib/firestore-browser-copy';
 
 const grateApex6Config = {
   apiKey: process.env.EXPO_PUBLIC_GRATE_APEX_6_FIREBASE_API_KEY,
@@ -31,4 +31,5 @@ const grateApex6App = grateApex6FirebaseConfigured
   : grateApexApp;
 
 export const grateApex6Auth = grateApex6FirebaseConfigured ? getAuth(grateApex6App) : grateApexAuth;
-export const grateApex6Db = grateApex6FirebaseConfigured ? getFirestore(grateApex6App) : grateApexDb;
+// Chats read are kept in the browser too, so they still open when the project's free reads are used up.
+export const grateApex6Db = grateApex6FirebaseConfigured ? firestoreWithBrowserCopy(grateApex6App, 'grateapex_chats_memory_until') : grateApexDb;

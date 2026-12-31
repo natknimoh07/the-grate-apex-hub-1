@@ -1,82 +1,117 @@
 // Friend streaks, loaded and protected (rules: data/friend-streaks.ts).
 //
-//   load     the chat's recent messages (newest STREAK_WINDOW_DAYS days) plus the
+//   load     also how close the two are (data/besties-rules.ts), from the same messages:
+//            the chat's recent messages (newest STREAK_WINDOW_DAYS days) plus the
 //            days already covered by a freeze or restore, saved for both
 //            friends in friendStreaks/{chatId} (chat id = the two uids, sorted).
 //   protect  covers the missed days of a recently ended streak, paid with the
 //            learner's own streak freezes (one per day) or RESTORE_COST coins.
 import { arrayUnion, collection, doc, getDoc, getDocs, orderBy, query, serverTimestamp, setDoc, Timestamp, where } from 'firebase/firestore';
 
+import { isChatOutage } from '@/data/chat-problems';
 import { refundApexCoins, spendApexCoins } from '@/data/apex-coins';
+import { type Closeness, closenessOf } from '@/data/besties-rules';
 import { friendStreakStatus, type FriendStreakStatus } from '@/data/friend-streaks';
 import { RESTORE_COST } from '@/data/learning/streak-rules';
 import { spendStreakFreezes, streakProtection } from '@/data/progress';
-import { chatDb, chatReady } from '@/data/chat-home';
+import { chatCopyFinished, chatDb, chatReady } from '@/data/chat-home';
+import { FULL_READ_EVERY_MS, type KeptChat, packChat, STREAK_WINDOW_DAYS, type StreakMessage, trimForStreak, unpackChat } from '@/data/friend-streak-saving';
+import { readLearningCache, writeLearningCache } from '@/data/learning-sync';
 import { auth } from '@/lib/firebase';
 
-const STREAK_WINDOW_DAYS = 400;
 const CACHE_MS = 5 * 60_000;
 
 export const friendChatId = (a: string, b: string) => [a, b].sort().join('_');
 
-const cache = new Map<string, { at: number; status: FriendStreakStatus }>();
+/** The streak, and how close the two are, from the same read. */
+export type FriendBond = FriendStreakStatus & { closeness: Closeness };
+
+const cache = new Map<string, { at: number; status: FriendBond }>();
 
 // The chat's streak-relevant messages already read, so a reload asks Firebase
 // only for messages newer than the last one seen (the free plan counts every
 // document read; re-reading 400 days of messages each time added up fast).
-type StreakMessage = { sender_id: string; created_at: string; stump: boolean };
-const seenMessages = new Map<string, { messages: StreakMessage[]; newest: number }>();
-const listeners = new Set<() => void>();
+// Also kept on the device (data/friend-streak-saving.ts), so this holds after the
+// app is closed; before 2026-12-30 every opening read all of them again.
+const seenMessages = new Map<string, KeptChat>();
+const listeners = new Set<(chatId: string) => void>();
+const savedKey = (chatId: string) => `grateapex_friend_chat:${chatId}`;
+
+async function keptChat(chatId: string, me: string, friendId: string): Promise<KeptChat | null> {
+  const known = seenMessages.get(chatId);
+  if (known) return known;
+  const saved = unpackChat(await readLearningCache(savedKey(chatId)).catch(() => null), me, friendId);
+  if (saved) seenMessages.set(chatId, saved);
+  return saved;
+}
 
 /** Called when a friend streak changes (sent message, freeze used), so screens can reload. */
-export function onFriendStreaksChanged(listener: () => void) {
+export function onFriendStreaksChanged(listener: (chatId: string) => void) {
   listeners.add(listener);
   return () => { listeners.delete(listener); };
 }
 
 export function forgetFriendStreak(chatId: string) {
   cache.delete(chatId);
-  listeners.forEach((listener) => listener());
+  listeners.forEach((listener) => listener(chatId));
 }
 
-async function coveredDays(chatId: string): Promise<string[]> {
+/** Null when it could not be read. */
+async function coveredDays(chatId: string): Promise<string[] | null> {
   try {
     await chatReady();
     const snap = await getDoc(doc(chatDb, 'friendStreaks', chatId));
+    if (!snap.exists() && snap.metadata.fromCache) return null;
     const list = snap.data()?.covered;
     return Array.isArray(list) ? list.filter((day): day is string => typeof day === 'string') : [];
   } catch {
-    return []; // rules not deployed yet, or offline
+    return null; // rules not deployed yet, or offline
   }
 }
 
 /** The streak between me and a friend (cached for a few minutes; `fresh` reloads it). */
-export async function loadFriendStreak(friendId: string, options: { fresh?: boolean } = {}): Promise<FriendStreakStatus | null> {
+export async function loadFriendStreak(friendId: string, options: { fresh?: boolean } = {}): Promise<FriendBond | null> {
   const me = auth.currentUser?.uid;
   if (!me || !friendId || friendId === me) return null;
   const chatId = friendChatId(me, friendId);
   const hit = cache.get(chatId);
   if (hit && !options.fresh && Date.now() - hit.at < CACHE_MS) return hit.status;
   try {
-    const windowStart = Date.now() - STREAK_WINDOW_DAYS * 86_400_000;
-    const known = seenMessages.get(chatId);
-    const since = Math.max(windowStart, known?.newest ?? 0);
-    const [snap, covered] = await Promise.all([
-      chatReady().then(() => getDocs(query(collection(chatDb, 'chats', chatId, 'messages'), where('createdAt', known ? '>' : '>=', Timestamp.fromMillis(since)), orderBy('createdAt', 'asc')))),
+    const now = Date.now();
+    const kept = await keptChat(chatId, me, friendId);
+    const whole = !kept || now - kept.fullAt > FULL_READ_EVERY_MS;
+    const messagesSince = whole
+      ? where('createdAt', '>=', Timestamp.fromMillis(now - STREAK_WINDOW_DAYS * 86_400_000))
+      : where('createdAt', '>', Timestamp.fromMillis(kept.newest));
+    const [snap, coveredNow] = await Promise.all([
+      chatReady().then(() => getDocs(query(collection(chatDb, 'chats', chatId, 'messages'), messagesSince, orderBy('createdAt', 'asc')))).catch((error) => {
+        if (!isChatOutage(error)) throw error;
+        return null;
+      }),
       coveredDays(chatId),
     ]);
-    let newest = known?.newest ?? 0;
-    const fresh = snap.docs.flatMap((item) => {
+    // Answered from this device's copy only: some messages may be missing, so nothing is saved from it.
+    const answered = snap !== null && !snap.metadata.fromCache;
+    if (!answered && !kept) return null;
+    let newest = whole && answered ? 0 : kept?.newest ?? 0;
+    const fresh = (snap?.docs ?? []).flatMap((item): StreakMessage[] => {
       const d = item.data();
       if (!d.createdAt?.toMillis) return []; // still being sent: counted on the next load
       const at = d.createdAt.toMillis() as number;
       newest = Math.max(newest, at);
-      return [{ sender_id: String(d.from ?? ''), created_at: new Date(at).toISOString(), stump: d.share?.kind === 'stump' }];
+      return [{ sender_id: String(d.from ?? ''), created_at: new Date(at).toISOString(), stump: d.share?.kind === 'stump', answer: d.share?.kind === 'stumpAnswer' }];
     });
-    const messages = [...(known?.messages ?? []).filter((message) => Date.parse(message.created_at) >= windowStart), ...fresh];
-    seenMessages.set(chatId, { messages, newest });
-    const status = friendStreakStatus(messages, me, friendId, Date.now(), covered);
-    cache.set(chatId, { at: Date.now(), status });
+    const covered = coveredNow ?? kept?.covered ?? [];
+    const messages = trimForStreak(whole && answered ? fresh : [...(kept?.messages ?? []), ...fresh], now);
+    const status = { ...friendStreakStatus(messages, me, friendId, now, covered), closeness: closenessOf(messages, me, friendId, now) };
+    if (!answered) return status;
+    const next: KeptChat = { messages, newest, fullAt: whole ? now : kept.fullAt, covered };
+    seenMessages.set(chatId, next);
+    // Not while older chats are still being copied over: those messages are older than `newest`.
+    if (chatCopyFinished() && (whole || fresh.length || covered.length !== kept.covered.length)) {
+      void writeLearningCache(savedKey(chatId), packChat(next, me)).catch(() => undefined);
+    }
+    cache.set(chatId, { at: now, status });
     return status;
   } catch {
     return null; // no chat yet, or offline

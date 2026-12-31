@@ -4,6 +4,7 @@ import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { useSyncExternalStore } from 'react';
 
 import type { IconName } from '@/components/ui/icon';
+import { progressCopy } from '@/data/account-sync';
 import { getTopic } from '@/data/curriculum';
 import { getExploreItems, isNewItem } from '@/data/explore';
 import type { LearningEvent } from '@/data/learning/events';
@@ -11,6 +12,7 @@ import type { MemoryModel } from '@/data/learning/memory';
 import { dayKey, DAY_MS, endOfDay, startOfDay } from '@/data/learning/time';
 import { getStreakStatus } from '@/data/progression';
 import { getRankProgress } from '@/data/ranks';
+import { type DailyLine, dayVoice, say } from '@/data/two-voices';
 import { auth, db } from '@/lib/firebase';
 import { routes } from '@/lib/routes';
 
@@ -57,16 +59,18 @@ export function buildNotifications({ memory, events, streak, lastActivityDate, x
   const items: AppNotification[] = [];
   const today = startOfDay(now);
   const hour = new Date(now).getHours();
+  // Half of these are in pidgin, by the day (data/two-voices.ts); phone alerts take the same turns.
+  const inVoice = (line: DailyLine, english: { title: string; body: string }, pidgin: { title: string; body: string }) => say(dayVoice(dayKey(now), line), english, pidgin);
   if (quest) {
     const day = dayKey(now);
     if (!quest.dailyDone && quest.dailyPossible && hour >= QUEST_ASK_FROM.daily) {
-      items.push({ id: `quest-daily-${day}`, group: 'learning', title: 'Have you done your Daily 10 today?', body: 'Ten mixed questions on what you are about to forget. Takes about three minutes.', at: today + QUEST_ASK_FROM.daily * 3_600_000, href: '/learn?open=daily' as Href, icon: 'reinforce', tone: 'primary' });
+      items.push({ id: `quest-daily-${day}`, group: 'learning', ...inVoice('daily', { title: 'Have you done your Daily 10 today?', body: 'Ten mixed questions on what you are about to forget. Takes about three minutes.' }, { title: 'Chale, how far? 👋', body: 'You learn finish anaa you still dey top? Your Daily 10 dey wait, three minutes and you finish.' }), at: today + QUEST_ASK_FROM.daily * 3_600_000, href: '/learn?open=daily' as Href, icon: 'reinforce', tone: 'primary' });
     }
     if (!quest.weakestDone && (quest.weakestLeft ?? 0) > 0 && hour >= QUEST_ASK_FROM.weakest) {
-      items.push({ id: `quest-weakest-${day}`, group: 'learning', title: 'Have you practised your weakest 20?', body: 'The questions you miss most are waiting. A few minutes now makes them stick.', at: today + QUEST_ASK_FROM.weakest * 3_600_000, href: '/learn?open=weakest' as Href, icon: 'challenge', tone: 'warning' });
+      items.push({ id: `quest-weakest-${day}`, group: 'learning', ...inVoice('weakest', { title: 'Have you practised your weakest 20?', body: 'The questions you miss most are waiting. A few minutes now makes them stick.' }, { title: 'Your weakest 20 dey wait 🎯', body: 'These questions hard small, but you go fit. Do them now, e go stick.' }), at: today + QUEST_ASK_FROM.weakest * 3_600_000, href: '/learn?open=weakest' as Href, icon: 'challenge', tone: 'warning' });
     }
     if (!quest.stampDone && hour >= QUEST_ASK_FROM.stamp) {
-      items.push({ id: `quest-stamp-${day}`, group: 'learning', title: 'Have you stamped a friend today?', body: 'Send a friend a question. Stamp every day for more XP each time.', at: today + QUEST_ASK_FROM.stamp * 3_600_000, href: '/social' as Href, icon: 'sparkle', tone: 'gold' });
+      items.push({ id: `quest-stamp-${day}`, group: 'learning', ...inVoice('evening', { title: 'Have you stamped a friend today?', body: 'Send a friend a question. Stamp every day for more XP each time.' }, { title: 'You stamp your friend today anaa? 👀', body: 'Send one question give your friend. Stamp every day, the XP go dey rise.' }), at: today + QUEST_ASK_FROM.stamp * 3_600_000, href: '/social' as Href, icon: 'sparkle', tone: 'gold' });
     }
   }
   const concepts = Array.from(memory.concepts.values()).filter((concept) => concept.dueAt !== null);
@@ -78,8 +82,8 @@ export function buildNotifications({ memory, events, streak, lastActivityDate, x
     items.push({
       id: `due-${dayKey(now)}`,
       group: 'learning',
-      title: 'Your next reinforcement is ready.',
-      body: `${dueToday.length} concept${dueToday.length === 1 ? '' : 's'} due today${overdue.length ? ` · ${overdue.length} overdue` : ''}. Reviewing now protects your mastery.`,
+      title: say(dayVoice(dayKey(now), 'review'), 'Your next reinforcement is ready.', 'Your review dey wait 🧠'),
+      body: `${dueToday.length} concept${dueToday.length === 1 ? '' : 's'} due today${overdue.length ? ` · ${overdue.length} overdue` : ''}. ${say(dayVoice(dayKey(now), 'review'), 'Reviewing now protects your mastery.', 'Do am now, make you no forget.')}`,
       at: today,
       href: routes.review({ focus: 'due' }),
       icon: 'reinforce',
@@ -107,8 +111,7 @@ export function buildNotifications({ memory, events, streak, lastActivityDate, x
     items.push({
       id: `streak-${dayKey(now)}`,
       group: 'learning',
-      title: 'Keep the momentum.',
-      body: `Complete a lesson today to keep your ${streak}-day streak.`,
+      ...inVoice('evening', { title: 'Keep the momentum.', body: `Complete a lesson today to keep your ${streak}-day streak.` }, { title: `Your ${streak}-day streak 🔥`, body: 'Make you no let your streak die oo, do one quiz sharp.' }),
       at: today,
       href: routes.learn(),
       icon: 'streak',
@@ -171,11 +174,13 @@ export function buildNotifications({ memory, events, streak, lastActivityDate, x
 // (`notificationsRead`, owner-only in the live rules), so a notification read
 // on one device is read on every device signed in to the account. Other
 // devices pick up new marks when the app opens, comes back to the screen, or
-// at most every 2 minutes while it is open.
+// at most every half hour while it is open.
 
 const STORAGE_KEY = 'grateapex_notifications_read';
 const LIMIT = 400;
-const REMOTE_EVERY_MS = 2 * 60 * 1000;
+// The first look uses the read of progress/{uid} the app makes at sign-in anyway; it is read again only this
+// long after (every 2 minutes until 2026-12-31, on every return to the app).
+const REMOTE_EVERY_MS = 30 * 60 * 1000;
 let read = new Set<string>();
 let owner: string | null | undefined; // the account `read` belongs to (undefined = not loaded)
 let loading: Promise<void> | null = null;
@@ -218,9 +223,12 @@ async function load() {
     }
   }
   if (!uid || Date.now() - remoteAt < REMOTE_EVERY_MS) return;
+  const first = remoteAt === 0;
   remoteAt = Date.now();
   try {
-    const remote = idsOf((await getDoc(doc(db, 'progress', uid))).data()?.notificationsRead);
+    const account = first ? await progressCopy() : (await getDoc(doc(db, 'progress', uid))).data() ?? {};
+    if (!account) { remoteAt = 0; return; } // not read: never taken for "nothing read yet"
+    const remote = idsOf(account.notificationsRead);
     if (owner !== uid) return;
     addMarks(remote);
     // This device read things the account doesn't know about yet.
@@ -260,10 +268,7 @@ export function markNotificationsRead(ids: string[]) {
 // Coming back to the app picks up marks made on other devices.
 if (typeof document !== 'undefined') {
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && listeners.size) {
-      remoteAt = 0;
-      void refresh();
-    }
+    if (document.visibilityState === 'visible' && listeners.size) void refresh();
   });
 }
 
