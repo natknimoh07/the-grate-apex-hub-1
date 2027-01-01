@@ -104,7 +104,7 @@ export const biolchemElements: Hb1Lesson = {
     ['Over 99% of cell mass is made of', 'C, H, O, N, P and S', ['Na, K, Ca, Mg, Cl, Fe', 'C, H, O, Fe, Cu, Zn', 'He, Ne, Ar, Kr, Xe, Rn'], 'The bulk elements.', 'Cell elements'],
     ['Which is a trace element?', 'Zinc', ['Carbon', 'Nitrogen', 'Oxygen'], 'Also Fe, Cu, Se, I…', 'Cell elements'],
     ['Major elements of cells are mostly', 'p-block non-metals', ['d-block metals', 'f-block metals', 'Inert noble gases'], 'They form covalent bonds.', 'Cell elements'],
-    ['Trace elements are found mainly in', 'Fluids bathing the cells', ['The organic compounds', 'The cell walls only', 'The nucleic acid chains'], 'Major ones are in organic compounds.', 'Cell elements'],
+    ['Trace elements are found mainly in', 'Fluids bathing the cells', ['The organic compounds', 'The cell walls only', 'The nucleic acid chains'], 'The lecture puts the minor (trace) elements mainly in the fluids that bathe the cells, while the major elements sit in the organic compounds.', 'Cell elements'],
     ['Similar ions in seawater and blood suggest that', 'Our ancestry is from the sea', ['Blood is made of seawater', 'The sea came from animals', 'Ions never change in nature'], 'A reason for inclusion.', 'Inclusion'],
     ['“Chemical democracy” means', 'Most groups are used by cells', ['All elements are equally common', 'Cells vote on their elements', 'Only metals are used by cells'], '15 of 18 groups.', 'Inclusion'],
     ['Which block has no representative in cells?', 'f-block', ['s-block', 'p-block', 'd-block'], 'Lanthanides and actinides.', 'Inclusion'],
