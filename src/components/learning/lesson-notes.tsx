@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, type TextInput as Field, useWindowDimensions, View } from 'react-native';
 
 import { CAN_DRAW, DrawingPad } from '@/components/learning/drawing-pad';
 import { Button } from '@/components/ui/button';
@@ -12,6 +12,7 @@ import { webStyle } from '@/components/ui/web';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { flushPads, loadPad, savePad, usePads } from '@/data/lesson-pads';
 import { MAX_TEXT, type PadInfo, PAGE_STEP, pageHeightFor, type Stroke } from '@/data/lesson-pads-rules';
+import { notesKeys, useNotesShortcut } from '@/hooks/use-notes-shortcut';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // The notes beside a lesson (owner, 2026-12-26): type, or write with a stylus. For laptops, tablets
@@ -20,22 +21,40 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 export const NOTES_MIN_WIDTH = 700;
 
+/** New notes are added after what is already there: the cursor goes to the end. */
+function writeAtEnd(field: Field | null) {
+  if (!field) return;
+  field.focus();
+  const box = field as unknown as Partial<HTMLTextAreaElement>;
+  box.setSelectionRange?.(box.value?.length ?? 0, box.value?.length ?? 0);
+}
+
 export function LessonNotes({ info, beside }: { info: PadInfo; beside: boolean }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const { width, height } = useWindowDimensions();
   const [open, setOpen] = useState(false);
+  const field = useRef<Field>(null);
+  // The shortcut goes to the notes already beside the lesson (Esc comes back); otherwise it opens them.
+  useNotesShortcut(() => {
+    if (!open && beside && field.current) {
+      writeAtEnd(field.current);
+      return;
+    }
+    if (open) flushPads();
+    setOpen(!open);
+  }, width >= NOTES_MIN_WIDTH);
   if (width < NOTES_MIN_WIDTH) return null;
 
   const sheet = (
     <Sheet visible={open} onClose={() => { setOpen(false); flushPads(); }} title="My notes" subtitle={info.title} width={760}>
-      {open ? <NotePad info={info} height={Math.max(320, height - 330)} /> : null}
+      {open ? <NotePad info={info} height={Math.max(320, height - 330)} autoFocus onEscape={() => { setOpen(false); flushPads(); }} /> : null}
     </Sheet>
   );
   if (!beside) {
     return (
       <View style={styles.opener}>
-        <Button label="My notes" variant="secondary" size="sm" icon={<Icon name="edit" size={15} color={colors.text} />} onPress={() => setOpen(true)} />
+        <Button label="My notes" variant="secondary" size="sm" icon={<Icon name="edit" size={15} color={colors.text} />} shortcut={notesKeys()} onPress={() => setOpen(true)} />
         {sheet}
       </View>
     );
@@ -45,24 +64,29 @@ export function LessonNotes({ info, beside }: { info: PadInfo; beside: boolean }
     <View style={[styles.sticky, webStyle({ position: 'sticky', top: 64 })]}>
       <Card style={styles.card}>
         <View style={styles.head}>
-          <Text style={styles.title}>My notes</Text>
+          <View style={styles.name}>
+            <Text style={styles.title}>My notes</Text>
+            {notesKeys() ? <Text style={styles.keys}>{notesKeys()}</Text> : null}
+          </View>
           <Interactive onPress={() => setOpen(true)} accessibilityRole="button" style={styles.bigger}>
             <Text style={styles.biggerText}>Bigger</Text>
           </Interactive>
         </View>
         {/* One editor at a time: while the big one is open, this one rests. */}
-        {open ? <Text style={styles.hint}>Open in the big view.</Text> : <NotePad info={info} height={Math.max(260, Math.min(520, height - 330))} />}
+        {open ? <Text style={styles.hint}>Open in the big view.</Text> : <NotePad info={info} height={Math.max(260, Math.min(520, height - 330))} field={field} onEscape={() => field.current?.blur()} />}
       </Card>
       {sheet}
     </View>
   );
 }
 
-function NotePad({ info, height }: { info: PadInfo; height: number }) {
+export function NotePad({ info, height, autoFocus, field, onEscape }: { info: PadInfo; height: number; autoFocus?: boolean; field?: RefObject<Field | null>; onEscape?: () => void }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const pad = usePads()[info.lessonId];
   const [ready, setReady] = useState<string | null>(null);
+  const own = useRef<Field>(null);
+  const input = field ?? own;
   const [mode, setMode] = useState<'type' | 'write'>(() => (pad && !pad.text && pad.strokes.length && CAN_DRAW ? 'write' : 'type'));
   const [tool, setTool] = useState<number | 'erase'>(0);
   const [undo, setUndo] = useState<Stroke[][]>([]);
@@ -79,7 +103,10 @@ function NotePad({ info, height }: { info: PadInfo; height: number }) {
     return () => { live = false; flushPads(); };
   }, [info.lessonId]);
 
-  if (ready !== info.lessonId) return <Text style={styles.hint}>Getting your notes…</Text>;
+  const isReady = ready === info.lessonId;
+  useEffect(() => { if (autoFocus && isReady) writeAtEnd(input.current); }, [autoFocus, isReady, input]);
+
+  if (!isReady) return <Text style={styles.hint}>Getting your notes…</Text>;
 
   const draw = (next: Stroke[]) => {
     const fits = savePad(info, { strokes: next });
@@ -100,6 +127,9 @@ function NotePad({ info, height }: { info: PadInfo; height: number }) {
       ) : null}
       {mode === 'type' || !CAN_DRAW ? (
         <TextInput
+          ref={input}
+          // N is only a letter in here, so Esc is the way out.
+          onKeyPress={(event) => { if (event.nativeEvent.key === 'Escape') onEscape?.(); }}
           value={pad?.text ?? ''}
           onChangeText={(text) => savePad(info, { text })}
           placeholder="Type your notes for this lesson"
@@ -127,7 +157,7 @@ function NotePad({ info, height }: { info: PadInfo; height: number }) {
           {full ? <Text style={styles.warning}>This page is full. Rub something out to write more.</Text> : null}
         </>
       )}
-      <Text style={styles.hint}>Saved as you go. Find them under Study, Practise, Review notes.</Text>
+      <Text style={styles.hint}>Saved as you go.{onEscape && notesKeys() && mode === 'type' ? ' Press Esc to leave the notes.' : ''} Find them under Study, Practise, Review notes.</Text>
     </View>
   );
 }
@@ -138,6 +168,8 @@ function createStyles(colors: ThemeColors) {
     sticky: { marginTop: 14, zIndex: 1 },
     card: { gap: 8, padding: 14 },
     head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+    name: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    keys: { fontSize: 12, color: colors.textTertiary },
     title: { ...Type.headline, color: colors.text },
     bigger: { paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999 },
     biggerText: { fontSize: 13, fontWeight: '700', color: colors.primaryText },

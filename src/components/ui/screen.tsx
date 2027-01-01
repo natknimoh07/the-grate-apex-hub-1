@@ -174,6 +174,7 @@ export function Columns({
   gap = 24,
   sideFirstOnMobile = false,
   stretchSide = false,
+  stacked = false,
 }: {
   main: ReactNode;
   side: ReactNode;
@@ -182,8 +183,10 @@ export function Columns({
   sideFirstOnMobile?: boolean;
   /** The side column runs the whole height of the row, so something in it can stick while scrolling. */
   stretchSide?: boolean;
+  /** One column whatever the width: the main part keeps all the room (a video with notes beside it). */
+  stacked?: boolean;
 }) {
-  const desktop = isDesktopWidth(useLayoutWidth());
+  const desktop = isDesktopWidth(useLayoutWidth()) && !stacked;
   const mainColumn = <View key="main" style={desktop ? { flex: 1, minWidth: 0 } : undefined}>{main}</View>;
   const sideColumn = <View key="side" style={desktop ? [{ width: sideWidth }, stretchSide && { alignSelf: 'stretch' }] : undefined}>{side}</View>;
   return (

@@ -8,6 +8,7 @@ import { isDrillQuestionId } from '@/data/anatomy-drills';
 import { isMicrographQuestionId } from '@/data/micrographs';
 import { DRILL_MODELS, prefetchDrillModel } from '@/components/learning/drill-model';
 import { OwnerPdfExport } from '@/components/learning/owner-pdf-export';
+import { NotesHere, useNotesDocked } from '@/components/learning/notes-here';
 import { QuestionNote } from '@/components/learning/question-note';
 import { ConfidenceToggle, confidenceNote } from '@/components/learning/confidence-toggle';
 import type { Confidence } from '@/data/learning/scheduler';
@@ -35,6 +36,7 @@ import { getQuestionHistory } from '@/data/question-history';
 import { type Answer, isAnswerComplete, isAnswerCorrect, modelSceneOf, type Question } from '@/data/questions';
 import { hardQuestionLines } from '@/data/two-voices';
 import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts';
+import { useQuestionPadInfos } from '@/hooks/use-lesson-pad-infos';
 import { useThemedStyles } from '@/hooks/use-theme';
 import { countQuizStep } from '@/data/usage';
 import { QUIZ_STEPS, quizStepReached } from '@/data/usage-rules';
@@ -485,6 +487,11 @@ export function QuestionSession({
     ['Enter']
   );
 
+  // The lesson's notes, for the question on screen. Not in a mock exam, where they would give answers away.
+  const notes = useQuestionPadInfos(timeLimitSeconds || exitWarning ? undefined : question);
+
+  const notesOpen = useNotesDocked();
+
   // One square per question: answered, skipped, right / wrong once checked, and the current one.
   // The side card shows them on computers; phones get them as a strip under the progress bar.
   const questionDots = items.map((item, i) => {
@@ -622,6 +629,7 @@ export function QuestionSession({
           {mode === 'instant' && isChecked && confidenceNote(confidence[question.id], isAnswerCorrect(question, answers[question.id])) ? (
             <Text style={styles.confidenceNote}>{confidenceNote(confidence[question.id], isAnswerCorrect(question, answers[question.id]))}</Text>
           ) : null}
+          <NotesHere infos={notes} style={styles.notes} />
           <QuestionNote key={`note:${question.id}`} questionId={question.id} />
           <View style={styles.actions}>
             <Button label="Back" variant="ghost" onPress={() => go(index - 1)} disabled={index === 0} />
@@ -674,7 +682,7 @@ export function QuestionSession({
     <View style={styles.screen}>
       <OwnerPdfExport questions={items.map((item) => item.question)} />
       <Screen ref={scrollRef} width="wide">
-        {desktop ? <Columns main={main} side={navigator} sideWidth={300} /> : main}
+        {desktop ? <Columns main={main} side={navigator} sideWidth={300} stacked={notesOpen} /> : main}
       </Screen>
 
       {confirming ? (
@@ -712,6 +720,7 @@ export function QuestionSession({
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     screen: { flex: 1 },
+    notes: { alignSelf: 'flex-start', marginTop: 12 },
     questionTimer: { marginBottom: 8 },
     confidenceNote: { marginTop: 10, fontSize: 13, lineHeight: 19, color: colors.textSecondary },
     modeSwitch: { gap: 6, marginBottom: 14, maxWidth: 460 },

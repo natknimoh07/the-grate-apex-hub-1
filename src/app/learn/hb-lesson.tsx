@@ -7,7 +7,6 @@ import { type ScrollView, StyleSheet, View } from 'react-native';
 import { useLayoutWidth } from '@/components/side-panel-store';
 import { LessonNotes } from '@/components/learning/lesson-notes';
 import { useLearnDone } from '@/data/learn-done';
-import { getSubjectInfo } from '@/data/subjects';
 import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card';
 import { LessonReferences } from '@/components/learning/lesson-references';
 import { ComputerTip } from '@/components/learning/computer-tip';
@@ -71,6 +70,7 @@ import { completeLesson, getProgressSnapshot, useProgress } from '@/data/progres
 import { finishLesson } from '@/data/learning/actions';
 import { clearLessonPlace, lessonPlace, loadLessonPlaces } from '@/data/lesson-place';
 import { openingSection } from '@/data/lesson-place-rules';
+import { padInfoOf } from '@/hooks/use-lesson-pad-infos';
 import { useLessonPlace } from '@/hooks/use-lesson-place';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
@@ -286,12 +286,7 @@ function LegacyLessonScreen() {
   // HB2 lessons are this app's own lessons: they list their references at the end.
   const local = findLesson(meta.id);
   const localLesson = local?.lesson;
-  const notesInfo = {
-    lessonId: meta.id,
-    title: plainText(meta.title),
-    group: local ? getSubjectInfo(local.topic.subject).name : course?.name ?? 'Lessons',
-    topic: local ? local.topic.title : meta.section ?? course?.name ?? 'Lessons',
-  };
+  const notesInfo = padInfoOf(meta);
 
   const reader = finished ? (
     <Card style={styles.finished}>

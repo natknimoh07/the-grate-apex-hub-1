@@ -33,6 +33,7 @@ import {
   topicProgress,
 } from '@/data/learning/progress-model';
 import { describeAgo, describeDue } from '@/data/learning/time';
+import { TopicLearnCard } from '@/components/learning/topic-learn-card';
 import { QuizInProgressCard } from '@/components/learning/quiz-in-progress-card';
 import { useLearning } from '@/data/learning/use-learning';
 import { getSubjectInfo } from '@/data/subjects';
@@ -171,6 +172,7 @@ export function TopicScreen({ topicId }: { topicId: string | undefined }) {
   const main = (
     <View style={styles.main}>
       {action ? <NextActionHero action={action} /> : null}
+      <TopicLearnCard topicId={topic.id} />
       <SectionHeader
         title="Lessons"
         subtitle={`${progress.completed} of ${progress.total} done. Open any lesson, in any order.`}

@@ -91,6 +91,9 @@ export const routes = {
   topic: (topicId: string | null | undefined) =>
     valid(topicId) ? (`/learn/topic${query({ topic: topicId })}` as Href) : fallback('topic', '/learn'),
 
+  /** Learn by answering for the whole topic; `again` starts a finished topic from the beginning. */
+  topicLearn: (topicId: string | null | undefined, options: { again?: boolean } = {}) =>
+    valid(topicId) ? (`/learn/topic-learn${query({ topic: topicId, again: options.again ? 1 : undefined })}` as Href) : fallback('topicLearn', '/learn'),
   topicSummary: (topicId: string | null | undefined) =>
     valid(topicId) ? (`/learn/topic-summary${query({ topic: topicId })}` as Href) : fallback('topicSummary', '/learn'),
 

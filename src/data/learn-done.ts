@@ -25,7 +25,8 @@ async function load() {
   if (remote) { done = { ...remote, ...done }; emit(); }
 }
 
-const ensureLoaded = () => (loading ??= load());
+export const ensureLearnDoneLoaded = () => (loading ??= load());
+const ensureLoaded = ensureLearnDoneLoaded;
 
 export async function markLearnDone(lessonId: string) {
   await ensureLoaded();
@@ -45,6 +46,15 @@ export function useLearnDone(lessonId: string | undefined, session?: LessonSessi
   useEffect(() => { void ensureLoaded(); }, []);
   return Boolean(lessonId && (all[lessonId] || sessionAllDone(session)));
 }
+
+/** Every lesson finished by answering (when), for a whole topic's run. */
+export function useLearnDoneAll(): Done {
+  const all = useSyncExternalStore((listener) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, () => done, () => EMPTY);
+  useEffect(() => { void ensureLoaded(); }, []);
+  return all;
+}
+
+export const learnDoneNow = (): Done => done;
 
 let account: string | null | undefined;
 subscribeToLearningAuthChanges((userId) => {

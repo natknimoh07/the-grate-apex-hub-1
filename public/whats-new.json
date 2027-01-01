@@ -2,6 +2,24 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2027-01-01-notes-shortcut",
+      "date": "2027-01-01",
+      "title": "Take notes while you watch or answer",
+      "points": [
+        "On a laptop, press N on a video or a question and your lesson notes open beside it.",
+        "What you write is added to that lesson’s notes. Press Esc to close them."
+      ]
+    },
+    {
+      "id": "2027-01-01-topic-learn",
+      "date": "2027-01-01",
+      "title": "Learn a whole topic by answering",
+      "points": [
+        "Open any HB2 topic and tap Learn by answering to go through all its lessons in one go.",
+        "Stop any time and your place is saved. Already covered it? Go through it again."
+      ]
+    },
+    {
       "id": "2027-01-01-calmer-dark-themes",
       "date": "2027-01-01",
       "title": "Easier-on-the-eyes dark themes",
