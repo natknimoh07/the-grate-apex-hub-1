@@ -2,6 +2,14 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2027-01-01-notes-video",
+      "date": "2027-01-01",
+      "title": "New video: press N and share your notes",
+      "points": [
+        "Look out for it between the full-screen questions on the Feed."
+      ]
+    },
+    {
       "id": "2027-01-01-cleaner-feed",
       "date": "2027-01-01",
       "title": "A cleaner Feed on laptops",
