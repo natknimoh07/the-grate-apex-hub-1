@@ -30,7 +30,7 @@ export function GamePlayer({ game }: { game: StudyGame }) {
   const styles = useThemedStyles(createStyles);
   const scheme = useResolvedColorScheme();
   const name = useDisplayName();
-  const query = new URLSearchParams({ theme: scheme === 'dark' ? 'dark' : 'light', ...(name ? { name } : {}) }).toString();
+  const query = new URLSearchParams({ theme: scheme === 'dark' || scheme === 'classicdark' ? 'dark' : 'light', ...(name ? { name } : {}) }).toString();
   // The live site serves play.html as /play (clean URLs), so ask for /play there
   // and skip the redirect; `npm run web` only knows the real file name.
   const page = isLocalPreview() ? game.buildPath : game.buildPath.replace(/\.html$/, '');

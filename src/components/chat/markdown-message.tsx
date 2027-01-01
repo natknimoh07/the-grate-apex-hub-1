@@ -1,5 +1,6 @@
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 
+import { emphasisColor } from '@/data/emphasis';
 import { Text } from '@/components/ui/text';
 import { Radius, type ThemeColors } from '@/constants/theme';
 import { useThemedStyles } from '@/hooks/use-theme';
@@ -106,7 +107,7 @@ function createStyles(colors: ThemeColors) {
     body: { fontSize: 14.5, lineHeight: 22, color: colors.text },
     h2: { fontSize: 17, lineHeight: 24, fontWeight: '800', color: colors.text, marginTop: 4 },
     h3: { fontSize: 15.5, lineHeight: 22, fontWeight: '700', color: colors.text, marginTop: 2 },
-    bold: { fontWeight: '800', color: colors.text },
+    bold: { fontWeight: '800', color: emphasisColor(colors) ?? colors.text },
     italic: { fontStyle: 'italic' },
     inlineCode: { fontFamily: MONO, fontSize: 13, color: colors.primaryText, backgroundColor: colors.surfaceSunken },
     inlineMath: { fontStyle: 'italic', color: colors.primaryText },

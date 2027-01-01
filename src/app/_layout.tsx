@@ -260,7 +260,7 @@ export default function TabLayout() {
   // Light / Dark from Settings ("System" follows the device).
   const scheme = useResolvedColorScheme();
   const colors = useTheme();
-  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+  const base = scheme === 'dark' || scheme === 'classicdark' ? DarkTheme : DefaultTheme;
 
   // Navigation background matches GRATEAPEX surfaces, so no white
   // flashes appear behind screens in dark mode.
