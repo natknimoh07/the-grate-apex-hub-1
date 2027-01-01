@@ -162,6 +162,9 @@ export async function loadAllPads(): Promise<void> {
   }
 }
 
+/** My note for a lesson as it stands on this device (after loadPad). */
+export const padNow = (lessonId: string): Pad | undefined => pads[lessonId];
+
 export function usePads(): Pads {
   const all = useSyncExternalStore(subscribe, () => pads, () => EMPTY);
   useEffect(() => { void auth.authStateReady().then(ensureDevice); }, []);

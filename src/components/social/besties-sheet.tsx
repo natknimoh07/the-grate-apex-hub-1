@@ -18,7 +18,7 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 const STEPS: { icon: IconName; title: string; detail: string }[] = [
   { icon: 'comment', title: 'Message', detail: `You both chat: +${POINTS.bothMessage}` },
-  { icon: 'challenge', title: 'Stamp', detail: `A question each: +${POINTS.stamp} each` },
+  { icon: 'challenge', title: 'Stamp or notes', detail: `A question, or your review notes: +${POINTS.stamp} each` },
   { icon: 'check', title: 'Answer', detail: `Answer theirs: +${POINTS.answer} each` },
   { icon: 'heart', title: 'Get closer', detail: 'Come back tomorrow' },
 ];
@@ -55,7 +55,7 @@ function Loop() {
 export function BestiesSheet({ visible, onClose, friend, closeness }: { visible: boolean; onClose: () => void; friend?: string; closeness?: Closeness | null }) {
   const styles = useThemedStyles(createStyles);
   return (
-    <Sheet visible={visible} onClose={onClose} title="Make a bestie" subtitle="Messaging and stamping bring you closer." width={440} footer={<Button label="Got it" onPress={onClose} />}>
+    <Sheet visible={visible} onClose={onClose} title="Make a bestie" subtitle="Messages, stamps and notes bring you closer." width={440} footer={<Button label="Got it" onPress={onClose} />}>
       {friend && closeness ? (
         <View style={styles.now}>
           <Text style={styles.stepTitle}>You and {friend}: {closeness.points} points{closeness.level ? ` · ${closeness.level.name}` : ''}</Text>
@@ -72,7 +72,7 @@ export function BestiesSheet({ visible, onClose, friend, closeness }: { visible:
           </View>
         ))}
       </View>
-      <Text style={styles.small}>Points count over the last {BESTIE_DAYS} days, on days you both join in. Messages alone stop at Close friend: stamping makes a Bestie. Only the two of you see it.</Text>
+      <Text style={styles.small}>Points count over the last {BESTIE_DAYS} days, on days you both join in. Messages alone stop at Close friend: stamps or notes make a Bestie. Only the two of you see it.</Text>
     </Sheet>
   );
 }

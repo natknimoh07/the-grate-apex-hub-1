@@ -216,7 +216,7 @@ export async function refreshSavedProgress() {
 }
 
 /** Progress as it should be before anything is added to it. */
-async function progressReady() {
+export async function progressReady() {
   await ensureProgressLoaded();
   await absorbSavedProgress();
 }

@@ -34,8 +34,14 @@ import { contrastRatio } from '@/data/contrast';
 import { deleteCommunityMessage, getOrCreateFriendConversation, markConversationSeen, openFriendChat, messageStatus, sendVoiceNote, VOICE_NOTE_MAX_SECONDS, watchConversationMessages, watchConversationMeta, type CommunityMessage, type ConversationMeta, type MessageStatus } from '@/data/community';
 import { FriendStreakNotice, useStreakNoticeHidden } from '@/components/chat/friend-streak-notice';
 import { PollCard, PollComposer } from '@/components/social/poll-card';
+import { GroupNotesSheet, NoteAskCard, NoteCard, NoteReader } from '@/components/chat/note-cards';
+import { type NoteChat, PickNoteSheet, ShareNoteSheet } from '@/components/social/note-share';
 import { ReelVideoCard } from '@/components/social/reel-share';
 import { StumpById, StumpComposer, StumpUnavailable } from '@/components/social/stump-card';
+import { loadPad, padNow } from '@/data/lesson-pads';
+import { isEmptyPad, type Pad } from '@/data/lesson-pads-rules';
+import { claimThanks, thankForNote } from '@/data/note-share';
+import { isQuietShare, keepsStreak, thanksByNote } from '@/data/note-share-rules';
 import type { PollDef } from '@/data/polls';
 import type { ChoiceQuestion } from '@/data/questions';
 import { answerChatStump, chatStumpAnswers, pickStumpQuestion, type StumpAnswer, watchGroupStumpAnswers } from '@/data/stumps';
@@ -171,8 +177,8 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   }, [isGroup, chatId, lastFromThem, readReceipts]);
 
   const readBlue = [...ReadReceiptBlues].sort((a, b) => contrastRatio(b, colors.primary) - contrastRatio(a, colors.primary))[0];
-  // Answers to stumps are read by the stump's card, not shown as bubbles.
-  const visible = useMemo(() => messages.filter((message) => message.share?.kind !== 'stumpAnswer' && !(chatId && isHidden(prefs, chatId, message.id))), [messages, prefs, chatId]);
+  // Answers to stumps and thank-yous for notes are read by their card, not shown as bubbles.
+  const visible = useMemo(() => messages.filter((message) => !isQuietShare(message.share?.kind) && !(chatId && isHidden(prefs, chatId, message.id))), [messages, prefs, chatId]);
   const shown = search.trim() ? visible.filter((message) => message.body.toLowerCase().includes(search.trim().toLowerCase())) : visible;
   const pinnedId = chatId ? prefs.pinned[chatId] : undefined;
   const pinned = pinnedId ? visible.find((message) => message.id === pinnedId) : undefined;
@@ -193,10 +199,25 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
   const [bestiesOpen, setBestiesOpen] = useState(false);
   const closeness = useMemo(() => {
     if (isGroup || !me || !streakInfo) return null;
-    const live = closenessOf(messages.map((message) => ({ sender_id: message.sender_id, created_at: message.created_at, stump: message.share?.kind === 'stump', answer: message.share?.kind === 'stumpAnswer' })), me, friendId);
+    const live = closenessOf(messages.map((message) => ({ sender_id: message.sender_id, created_at: message.created_at, stump: keepsStreak(message.share), answer: message.share?.kind === 'stumpAnswer' })), me, friendId);
     const loaded = streakInfo.closeness;
     return live.points >= loaded.points ? live : { ...loaded, today: live.today };
   }, [isGroup, me, friendId, messages, streakInfo]);
+  // Review notes in this chat (data/note-share.ts): the one being read, the one being sent, and thank-yous.
+  const thanks = useMemo(() => thanksByNote(messages), [messages]);
+  const [reading, setReading] = useState<CommunityMessage | null>(null);
+  const [pickNote, setPickNote] = useState(false);
+  const [noteToSend, setNoteToSend] = useState<Pad | null>(null);
+  const [groupNotesOpen, setGroupNotesOpen] = useState(false);
+  useEffect(() => {
+    if (!me) return;
+    const mine = messages.filter((message) => message.sender_id === me && message.share?.kind === 'note' && message.share.ok);
+    const due = mine.flatMap((message) => (thanks.get(message.id) ?? []).map((from) => ({ messageId: message.id, from })));
+    if (!due.length) return;
+    let live = true;
+    void claimThanks(due).then((xp) => { if (live && xp > 0) setNotice(`Your notes helped. +${xp} XP.`); });
+    return () => { live = false; };
+  }, [messages, thanks, me]);
   const streakNotice = useStreakNoticeHidden(isGroup ? '' : friendId, streakInfo);
   const typing = Boolean(meta?.otherTyping && now() - meta.otherTyping < 7000);
   const presence = isGroup ? `${group?.memberUids.length ?? 0} members${group?.description ? ` · ${group.description}` : ''}` : typing ? 'typing…' : meta?.otherOnline ? 'Active now' : meta?.otherLastSeen ? `Active ${ago(meta.otherLastSeen)}` : '';
@@ -329,6 +350,17 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
     setStumpQ(question);
   }
 
+  const noteChat: NoteChat = { ...(isGroup ? { groupId: chatId ?? undefined } : { friendId }), name: title };
+  /** Answering "send me your notes": my note for that lesson, ready to send. */
+  async function sendAskedNotes(message: CommunityMessage) {
+    const lessonId = message.share?.id;
+    if (!lessonId) return;
+    await loadPad(lessonId);
+    const pad = padNow(lessonId);
+    if (pad && !isEmptyPad(pad)) setNoteToSend(pad);
+    else setNotice('You have no notes for this lesson yet. Write some beside the lesson, then send them.');
+  }
+
   async function answerStumpHere(stump: CommunityMessage, question: ChoiceQuestion, pick: number) {
     if (!chatId) throw new Error('This chat is not ready yet.');
     return answerChatStump({ chatId, groupId: isGroup ? chatId : undefined, friendId, sharerId: stump.sender_id }, stump.id, question, pick, chatStumpAnswers(messages, stump.id, groupAnswers.get(stump.id)));
@@ -453,6 +485,18 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
                         <View style={styles.stumpWrap}>
                           <ReelVideoCard id={message.share.id} title={message.share.text} note={message.body} />
                           <Text style={styles.stumpTime}>{cardFoot}</Text>
+                        </View>
+                      ) : message.share?.kind === 'note' || message.share?.kind === 'noteAsk' ? (
+                        <View style={styles.stumpWrap}>
+                          {message.share.kind === 'note' ? (
+                            <NoteCard message={message} mine={mine} thanks={(thanks.get(message.id) ?? []).map(nameOfUid)} onOpen={() => setReading(message)} />
+                          ) : (
+                            <NoteAskCard message={message} mine={mine} asker={senderName(message)} onSend={() => void sendAskedNotes(message)} />
+                          )}
+                          <View style={styles.noteFoot}>
+                            <Text style={styles.stumpTime}>{cardFoot}</Text>
+                            <Interactive onPress={() => setMenu(message)} accessibilityRole="button" accessibilityLabel="More for this message" style={styles.noteMore}><Icon name="more" size={15} color={colors.textTertiary} /></Interactive>
+                          </View>
                         </View>
                       ) : share ? (
                         <View style={styles.stumpWrap}>
@@ -624,6 +668,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
         // Everything that is not typing lives here, with its name, so the message box has room.
         <View style={styles.moreTray}>
           {!isGroup && friendId ? <TrayButton icon="swords" label="Battle" hint={`Challenge ${title} to an XP battle`} onPress={() => { setMoreOpen(false); startBattle({ person: { userId: friendId, name: title } }); }} /> : null}
+          <TrayButton icon="edit" label="Notes" hint={isGroup ? 'See and share review notes' : 'Send your review notes'} disabled={!chatId} onPress={() => { setMoreOpen(false); if (isGroup) setGroupNotesOpen(true); else setPickNote(true); }} />
           <TrayButton icon="chart" label="Poll" hint="Create a poll" disabled={!chatId} onPress={() => { setMoreOpen(false); setPollOpen(true); }} />
           <TrayButton icon="image" label="Photo" hint="Send photos or videos" disabled={!chatId || busy} onPress={() => { setMoreOpen(false); void sendPhotos(); }} />
           <TrayButton icon="attach" label="Document" hint="Send a document" disabled={!chatId || busy} onPress={() => { setMoreOpen(false); sendDocument(); }} />
@@ -638,7 +683,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
         </View>
       ) : (
         <View style={styles.composeRow}>
-          <Interactive onPress={() => { setMoreOpen((value) => !value); setEmojiOpen(false); }} accessibilityRole="button" accessibilityLabel={moreOpen ? 'Close more options' : 'More options: battle, poll, photo, document'} accessibilityState={{ expanded: moreOpen }} style={styles.roundTool}><Icon name={moreOpen ? 'close' : 'plus'} size={22} color={colors.primaryText} /></Interactive>
+          <Interactive onPress={() => { setMoreOpen((value) => !value); setEmojiOpen(false); }} accessibilityRole="button" accessibilityLabel={moreOpen ? 'Close more options' : 'More options: battle, notes, poll, photo, document'} accessibilityState={{ expanded: moreOpen }} style={styles.roundTool}><Icon name={moreOpen ? 'close' : 'plus'} size={22} color={colors.primaryText} /></Interactive>
           <View style={styles.inputPill}>
             <TextInput
               ref={input}
@@ -683,7 +728,7 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
             </View>
             <MenuRow icon="reply" label="Reply" onPress={() => startReply(menu)} />
             {isGroup && menu.sender_id !== user?.id ? <MenuRow icon="comment" label={`Reply privately to ${senderName(menu)}`} onPress={() => { setMenu(null); router.push(chatHref('friend', menu.sender_id, senderName(menu)) as never); }} /> : null}
-            <MenuRow icon="forward" label="Forward" onPress={() => { setForward(menu); setMenu(null); }} />
+            {menu.share ? null : <MenuRow icon="forward" label="Forward" onPress={() => { setForward(menu); setMenu(null); }} />}
             {menu.body && isWeb ? <MenuRow icon="copy" label="Copy" onPress={() => void copy(menu)} /> : null}
             <MenuRow icon="star" label={chatId && isStarred(prefs, chatId, menu.id) ? 'Unstar' : 'Star'} onPress={() => { toggleStar(chatId!, menu.id); setMenu(null); }} />
             <MenuRow icon="pin" label={pinnedId === menu.id ? 'Unpin' : 'Pin'} onPress={() => { togglePin(chatId!, menu.id); setMenu(null); }} />
@@ -719,7 +764,28 @@ export function ChatThread({ friendId = '', groupId, name, onBack }: { friendId?
       {viewer ? <MediaViewer items={viewer.items} start={viewer.start} onClose={() => setViewer(null)} /> : null}
 
       {/* Forward to a friend */}
-      {isGroup && group ? <GroupInfoSheet visible={groupInfo} group={group} onClose={() => setGroupInfo(false)} onChanged={() => {}} onReport={() => { setGroupInfo(false); setReport({ type: 'user', id: group.ownerUid, label: `group “${group.name}”` }); }} /> : null}
+      {isGroup && group ? <GroupInfoSheet visible={groupInfo} group={group} onClose={() => setGroupInfo(false)} onChanged={() => {}} onNotes={() => { setGroupInfo(false); setGroupNotesOpen(true); }} onReport={() => { setGroupInfo(false); setReport({ type: 'user', id: group.ownerUid, label: `group “${group.name}”` }); }} /> : null}
+      <NoteReader
+        message={reading}
+        writer={reading ? senderName(reading) : ''}
+        mine={reading?.sender_id === me}
+        thanked={Boolean(me && reading && thanks.get(reading.id)?.includes(me))}
+        onThank={async (message) => { if (chatId) await thankForNote({ chatId, friendId, isGroup }, message.id); }}
+        onSendBack={isGroup ? undefined : () => { setReading(null); setPickNote(true); }}
+        onClose={() => setReading(null)}
+      />
+      {isGroup && chatId ? (
+        <GroupNotesSheet
+          groupId={chatId}
+          visible={groupNotesOpen}
+          nameOf={senderName}
+          onOpen={(message) => { setGroupNotesOpen(false); setReading(message); }}
+          onShare={() => { setGroupNotesOpen(false); setPickNote(true); }}
+          onClose={() => setGroupNotesOpen(false)}
+        />
+      ) : null}
+      <PickNoteSheet visible={pickNote} onClose={() => setPickNote(false)} onPick={(pad) => { setPickNote(false); setNoteToSend(pad); }} />
+      <ShareNoteSheet pad={noteToSend} chat={noteChat} onClose={() => setNoteToSend(null)} onSent={(words) => { setNotice(words); setStreakTick((n) => n + 1); toBottom(); }} />
       <PollComposer visible={pollOpen} onClose={() => setPollOpen(false)} onSend={sendPoll} where={isGroup ? `the group${group?.name ? ` “${group.name}”` : ''}` : `your chat with ${title}`} />
       <StumpComposer
         question={stumpQ}
@@ -949,6 +1015,8 @@ function createStyles(colors: ThemeColors) {
     menuLabel: { fontSize: 15, fontWeight: '600', color: colors.text },
     whoRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8 },
     stumpWrap: { width: 340, maxWidth: '100%', gap: 4 },
+    noteMore: { minWidth: 32, minHeight: 28, alignItems: 'center', justifyContent: 'center' },
+    noteFoot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end', gap: 8 },
     stumpTime: { fontSize: 11, color: colors.textTertiary, alignSelf: 'flex-end' },
     whoName: { flex: 1, fontSize: 14.5, color: colors.text },
     check: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: colors.borderStrong },

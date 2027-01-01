@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2027-01-01-share-notes",
+      "date": "2027-01-01",
+      "title": "Share your review notes",
+      "points": [
+        "Send your notes to friends and groups. With a friend, a note keeps your streak, just like a stamp.",
+        "+2 XP for each note you send, and +3 XP more when a friend taps Thank you.",
+        "No notes on a lesson? Ask a friend for theirs. Groups keep everyone’s notes in one place."
+      ]
+    },
+    {
       "id": "2027-01-01-notes-shortcut",
       "date": "2027-01-01",
       "title": "Take notes while you watch or answer",

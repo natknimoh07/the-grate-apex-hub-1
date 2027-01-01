@@ -2,6 +2,7 @@ import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, type TextInput as Field, useWindowDimensions, View } from 'react-native';
 
 import { CAN_DRAW, DrawingPad } from '@/components/learning/drawing-pad';
+import { AskForNotesSheet, ShareNoteSheet } from '@/components/social/note-share';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
@@ -11,13 +12,13 @@ import { Text, TextInput } from '@/components/ui/text';
 import { webStyle } from '@/components/ui/web';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { flushPads, loadPad, savePad, usePads } from '@/data/lesson-pads';
-import { MAX_TEXT, type PadInfo, PAGE_STEP, pageHeightFor, type Stroke } from '@/data/lesson-pads-rules';
+import { isEmptyPad, MAX_TEXT, type PadInfo, PAGE_STEP, pageHeightFor, type Stroke } from '@/data/lesson-pads-rules';
 import { notesKeys, useNotesShortcut } from '@/hooks/use-notes-shortcut';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 // The notes beside a lesson (owner, 2026-12-26): type, or write with a stylus. For laptops, tablets
 // and other wide screens: in the empty column beside the lesson (`beside`), where it follows the
-// reader down the page; on a narrower tablet, a "My notes" button that opens it. Phones have neither.
+// reader down the page; on a narrower tablet, a "My notes" button that opens it. Phones have neither: there, only "Ask a friend for notes".
 
 export const NOTES_MIN_WIDTH = 700;
 
@@ -44,7 +45,8 @@ export function LessonNotes({ info, beside }: { info: PadInfo; beside: boolean }
     if (open) flushPads();
     setOpen(!open);
   }, width >= NOTES_MIN_WIDTH);
-  if (width < NOTES_MIN_WIDTH) return null;
+  // Phones have no room to write, but can ask a friend for theirs.
+  if (width < NOTES_MIN_WIDTH) return <View style={styles.opener}><ShareOrAsk info={info} /></View>;
 
   const sheet = (
     <Sheet visible={open} onClose={() => { setOpen(false); flushPads(); }} title="My notes" subtitle={info.title} width={760}>
@@ -157,14 +159,36 @@ export function NotePad({ info, height, autoFocus, field, onEscape }: { info: Pa
           {full ? <Text style={styles.warning}>This page is full. Rub something out to write more.</Text> : null}
         </>
       )}
+      <ShareOrAsk info={info} />
       <Text style={styles.hint}>Saved as you go.{onEscape && notesKeys() && mode === 'type' ? ' Press Esc to leave the notes.' : ''} Find them under Study, Practise, Review notes.</Text>
     </View>
+  );
+}
+
+/** My note can be shared; with nothing written, a friend can be asked for theirs (owner, 2027-01-01). */
+function ShareOrAsk({ info }: { info: PadInfo }) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
+  const pad = usePads()[info.lessonId];
+  const [open, setOpen] = useState(false);
+  const written = pad && !isEmptyPad(pad) ? pad : null;
+  const [asking, setAsking] = useState(false);
+  return (
+    <>
+      {written ? (
+        <Button style={styles.start} label="Share my notes" variant="secondary" size="sm" icon={<Icon name="share" size={15} color={colors.text} />} onPress={() => { setAsking(false); setOpen(true); }} />
+      ) : (
+        <Button style={styles.start} label="Ask a friend for notes" variant="secondary" size="sm" icon={<Icon name="comment" size={15} color={colors.text} />} onPress={() => { setAsking(true); setOpen(true); }} />
+      )}
+      {asking ? <AskForNotesSheet info={info} visible={open} onClose={() => setOpen(false)} /> : <ShareNoteSheet pad={open ? written : null} onClose={() => setOpen(false)} />}
+    </>
   );
 }
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     opener: { alignSelf: 'flex-start', marginBottom: 12 },
+    start: { alignSelf: 'flex-start' },
     sticky: { marginTop: 14, zIndex: 1 },
     card: { gap: 8, padding: 14 },
     head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },

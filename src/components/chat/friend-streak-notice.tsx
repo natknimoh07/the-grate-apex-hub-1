@@ -94,7 +94,7 @@ export function FriendStreakNotice({ status, friendId, friendName, onChanged, hi
       <View style={styles.box}>
         <View style={styles.row}>
           <Icon name="streak" size={16} color={colors.warningStrong} />
-          <Text style={styles.text}>Your {status.lost.streak}-day streak with {friendName} ended: {days === 1 ? 'a day' : `${days} days`} without you both stamping each other.</Text>
+          <Text style={styles.text}>Your {status.lost.streak}-day streak with {friendName} ended: {days === 1 ? 'a day' : `${days} days`} without you both sending a stamp or review notes.</Text>
           {close(onHide)}
         </View>
         <View style={styles.actions}>
@@ -108,15 +108,15 @@ export function FriendStreakNotice({ status, friendId, friendName, onChanged, hi
   }
 
   if (status.atRisk && status.stumpsNeeded && !hidden) {
-    const waiting = !status.meToday ? `Stamp ${friendName} today` : !status.friendToday ? `${friendName} hasn’t stamped you today yet` : '';
+    const waiting = !status.meToday ? `Stamp ${friendName} or send your review notes` : !status.friendToday ? `${friendName} hasn’t sent you a stamp or notes today yet` : '';
     return (
       <View style={[styles.box, styles.soft]}>
         <View style={styles.row}>
           <Icon name="streak" size={16} color={colors.accentText} />
           <Text style={styles.text}>
             {say(voice,
-              `Keep your ${status.streak}-day streak: you both need to stamp each other today.`,
-              `Make you no let your ${status.streak}-day streak die oo. You two for stamp each other today.`)} {waiting}.
+              `Keep your ${status.streak}-day streak: you both need to send a stamp or review notes today.`,
+              `Make you no let your ${status.streak}-day streak die oo. You two for send stamp or review notes today.`)} {waiting}.
           </Text>
           {close(onHide)}
         </View>

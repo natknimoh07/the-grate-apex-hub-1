@@ -35,6 +35,8 @@ const MOST = [
   [/^practice:qotd:/, 45],
   [/^practice:daily-quest:/, 75],
   [/^practice:cheer:/, 15],
+  [/^practice:note-sent:/, 6],
+  [/^practice:note-thanks:/, 9],
   [/^practice:stamp-streak:/, 90],
   [/^practice:stamp-milestone:/, 600],
   [/^practice:atlas-quiz:/, 210],

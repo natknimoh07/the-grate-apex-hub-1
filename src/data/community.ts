@@ -26,6 +26,7 @@ import {
 } from 'firebase/firestore';
 
 import { recordFeatureUse } from '@/data/feature-use';
+import { readSharedPad, type SharedPad } from '@/data/note-share-rules';
 import { type Poll, type PollDef, pollOf } from '@/data/polls';
 import { isFriendsShell, PRIVATE_PART, splitFriendsPost, withPrivateWords } from '@/data/private-posts';
 import { auth, db } from '@/lib/firebase';
@@ -183,9 +184,10 @@ export type CommunityMessage = {
  * The message's `share` attachment, in the original app's shape ({kind, uid,
  * username, id, text}). This app adds two kinds: 'stump' (id = the question
  * id, plus the sender's note) and 'stumpAnswer' (id = the stump message id,
- * plus the picked option and whether it was right).
+ * plus the picked option and whether it was right). Review notes add 'note',
+ * 'noteThanks' and 'noteAsk' (data/note-share-rules.ts).
  */
-export type MessageShare = { kind: string; uid: string; username: string | null; id: string; text: string; note?: string; pick?: number; ok?: boolean; poll?: Poll | null; img?: string; bg?: string };
+export type MessageShare = { kind: string; uid: string; username: string | null; id: string; text: string; note?: string; pick?: number; ok?: boolean; poll?: Poll | null; img?: string; bg?: string; /** A shared review note (data/note-share-rules.ts). */ pad?: SharedPad | null };
 
 export function shareOf(value: unknown): MessageShare | null {
   if (!value || typeof value !== 'object') return null;
@@ -204,6 +206,7 @@ export function shareOf(value: unknown): MessageShare | null {
     ...(s.kind === 'poll' ? { poll: pollOf(s.poll) } : {}),
     // A reply to a story (data/story-replies.ts): the story's picture, or a text story's colour.
     ...(typeof s.img === 'string' && safeUrl(s.img) ? { img: s.img } : {}),
+    ...(s.kind === 'note' || s.kind === 'noteAsk' ? { pad: readSharedPad(s.pad) } : {}),
     ...(isStoryBg(s.bg) ? { bg: s.bg as string } : {}),
   };
 }
