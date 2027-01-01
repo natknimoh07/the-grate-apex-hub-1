@@ -85,7 +85,6 @@ function coursePracticeFeature(get: (key: string) => string | undefined): Featur
 
 const PAGES: Record<string, FeatureId> = {
   '/learn/lesson': 'lessons',
-  '/learn/topic-learn': 'lessons',
   '/learn/flashcards': 'flashcards',
   '/learn/past-questions': 'highYield',
   '/learn/high-yield': 'highYield',

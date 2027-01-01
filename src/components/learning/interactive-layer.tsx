@@ -67,7 +67,6 @@ export function InteractiveLayer({
   gradeText,
   onOpenSection,
   round,
-  run,
 }: {
   lesson: { id: string; title: string; description: string };
   session: LessonSession;
@@ -79,8 +78,6 @@ export function InteractiveLayer({
   onOpenSection: (section: number) => void;
   /** The past-question round shown once every part is done. */
   round: ReactNode;
-  /** Set when this lesson is one of a whole topic's run (/learn/topic-learn): its end leads to the next lesson. */
-  run?: { index: number; count: number; next: string | null; busy: boolean; onDone: () => void; onLater: () => void };
   /** The lesson's parts and their steps; the session's queue points into these. */
   guided: GuidedLesson;
   completed: boolean;
@@ -270,8 +267,8 @@ export function InteractiveLayer({
           {skipped.length === 0 ? (
             <View style={styles.doneMark} accessibilityLabel="Done"><Icon name="check" size={30} color="#FFFFFF" strokeWidth={3} /></View>
           ) : null}
-          <Text style={styles.kicker}>{skipped.length ? 'ALMOST THERE' : run ? `LESSON ${run.index + 1} OF ${run.count} DONE` : 'DONE · ALL PARTS COMPLETE'}</Text>
-          <Text style={styles.summaryTitle}>{skipped.length ? `${skipped.length} part${skipped.length === 1 ? '' : 's'} still to do` : run ? lesson.title : 'You worked through the whole lesson.'}</Text>
+          <Text style={styles.kicker}>{skipped.length ? 'ALMOST THERE' : 'DONE · ALL PARTS COMPLETE'}</Text>
+          <Text style={styles.summaryTitle}>{skipped.length ? `${skipped.length} part${skipped.length === 1 ? '' : 's'} still to do` : 'You worked through the whole lesson.'}</Text>
           {session.checkpoints > 0 ? (
             <Text style={styles.body}>
               {session.firstTryCorrect} of {session.checkpoints} question{session.checkpoints === 1 ? '' : 's'} right on the first try.
@@ -298,24 +295,15 @@ export function InteractiveLayer({
           ) : null}
         </Card>
 
-        {!run && skipped.length === 0 ? round : null}
+        {skipped.length === 0 ? round : null}
 
-        {run ? (
-          <Card style={styles.summary}>
-            {run.next ? <Text style={styles.body}>Next: {run.next}</Text> : null}
-            {skipped.length === 0 ? (
-              <Button label={run.next ? 'Carry on' : 'Finish the topic'} trailing="→" variant="gold" size="lg" loading={run.busy} onPress={run.onDone} />
-            ) : run.next ? (
-              <Button label="Go on, do these later" variant="secondary" onPress={run.onLater} />
-            ) : null}
-          </Card>
-        ) : <Card style={styles.summary}>
+        <Card style={styles.summary}>
           {!completed && skipped.length === 0 ? (
             <Button label="Complete lesson" variant="gold" size="lg" loading={completing} onPress={onComplete} />
           ) : null}
           <Button label="LAMLA mode (quick revision)" variant="secondary" onPress={onSummary} />
           <Button label="Read section by section" variant="ghost" onPress={onFinished} />
-        </Card>}
+        </Card>
       </View>
     );
   }

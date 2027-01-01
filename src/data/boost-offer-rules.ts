@@ -6,8 +6,8 @@ type Params = Record<string, string | string[] | undefined>;
 const one = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
 
 /** Pages where XP is earned. A new activity that pays XP needs its page here. */
-const XP_PAGES = /^\/(learn\/(lesson|topic-learn|hb-lesson|sign-lesson|quiz|review|hb-practice|apex|label)|social\/battle|games)$/;
-const LESSON_PAGES = /^\/learn\/(lesson|topic-learn|hb-lesson|sign-lesson)$/;
+const XP_PAGES = /^\/(learn\/(lesson|hb-lesson|sign-lesson|quiz|review|hb-practice|apex|label)|social\/battle|games)$/;
+const LESSON_PAGES = /^\/learn\/(lesson|hb-lesson|sign-lesson)$/;
 /** The 3D atlas pays for its quiz; the rest of these two pages does not pay. */
 const ATLAS_PAGES = /^\/learn\/(anatomy|hb-course)$/;
 

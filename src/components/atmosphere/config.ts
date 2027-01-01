@@ -38,7 +38,7 @@ export function moodForPath(pathname: string): AtmosphereMood {
   if (pathname.startsWith('/explore')) return 'expressive';
   if (pathname.startsWith('/social')) return 'lively';
   if (pathname.startsWith('/learn/quiz') || pathname.startsWith('/learn/review')) return 'focus';
-  if (pathname.startsWith('/learn/lesson') || pathname.startsWith('/learn/topic-learn')) return 'focus';
+  if (pathname.startsWith('/learn/lesson')) return 'focus';
   if (pathname.startsWith('/learn')) return 'calm';
   return 'quiet'; // profile, settings, progress
 }

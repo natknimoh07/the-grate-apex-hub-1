@@ -24,7 +24,6 @@ const SECTION_LABELS: [string, string][] = [
   ['/learn/review', 'Review'],
   ['/learn/apex', 'Apex Challenge'],
   ['/learn/flashcards', 'Flashcards'],
-  ['/learn/topic-learn', 'Learn by answering'],
   ['/learn/topic', 'Topic'],
   ['/learn/quiz', 'Quiz'],
   ['/learn/lesson', 'Lesson'],
