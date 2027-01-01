@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { Linking, Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ReelAbout } from '@/components/social/reel-about';
 import { ReelShareSheet, shareReelOutside } from '@/components/social/reel-share';
 import { ReelVideoPage } from '@/components/social/reel-video';
 import { Button } from '@/components/ui/button';
@@ -36,10 +37,7 @@ export default function WatchScreen() {
     <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]}>
       <View style={styles.top}>
         <Interactive onPress={leave} accessibilityRole="button" accessibilityLabel="Close the video" style={styles.close}><Icon name="close" size={22} color={colors.text} /></Interactive>
-        <View style={styles.who}>
-          <Text style={styles.name}>From the GrAte Apex team</Text>
-          <Text style={styles.title} numberOfLines={1}>{video?.title ?? 'Short videos'}</Text>
-        </View>
+        {video ? <ReelAbout video={video} /> : <Text style={styles.name}>Short videos</Text>}
       </View>
       <View style={styles.stage} onLayout={(event) => setHeight(event.nativeEvent.layout.height)}>
         {!video ? <Text style={styles.gone}>This video is no longer available.</Text>
@@ -58,9 +56,7 @@ function createStyles(colors: ThemeColors) {
     root: { flex: 1, backgroundColor: colors.background },
     top: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingHorizontal: 10 },
     close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    who: { flex: 1, minWidth: 0 },
     name: { fontSize: 15, fontWeight: '700', color: colors.text },
-    title: { fontSize: 13, color: colors.textSecondary },
     stage: { flex: 1, justifyContent: 'center' },
     gone: { padding: 14, textAlign: 'center', color: colors.text },
     foot: { padding: 12 },

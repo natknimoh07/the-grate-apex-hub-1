@@ -15,6 +15,7 @@ import { QuestionFigure, QuestionImage } from '@/components/learning/figure-view
 import { QuestionReportLink } from '@/components/learning/question-report';
 import { explainItem } from '@/components/question-card';
 import { PersonAvatar } from '@/components/social/profile-card';
+import { ReelAbout } from '@/components/social/reel-about';
 import { ReelVideoPage } from '@/components/social/reel-video';
 import { ReelShareSheet } from '@/components/social/reel-share';
 import { StumpComposer } from '@/components/social/stump-card';
@@ -277,7 +278,7 @@ export function QuestionReel({ tappedId, posts, ownId, people, suggestions, load
             </>
           ) : null}
           {friendsPage ? <View style={styles.who}><Text style={styles.name}>Suggested friends</Text><Text style={styles.concept}>More friends, more questions</Text></View> : null}
-          {videoPage ? <View style={styles.who}><Text style={styles.name}>From the GrAte Apex team</Text><Text style={styles.concept} numberOfLines={1}>{videoPage.video.title}</Text></View> : null}
+          {videoPage ? <ReelAbout key={videoPage.key} video={videoPage.video} /> : null}
         </View>
 
         <View style={styles.stage} onLayout={(event) => setHeight(event.nativeEvent.layout.height)}>
