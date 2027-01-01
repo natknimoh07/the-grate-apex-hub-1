@@ -138,7 +138,7 @@ export const cellstructOrganelles: Hb1Lesson = {
     ['Urate oxidase converts urate into allantoin, CO₂ and', 'H₂O₂', ['NH₃', 'Glucose', 'Urea'], 'Purine breakdown.', 'Peroxisomes'],
     ['Catalase breaks down H₂O₂ into', 'Water and oxygen', ['Hydrogen and oxygen', 'CO₂ and water', 'Ozone and water'], 'Protective.', 'Peroxisomes'],
     ['D-amino acids in the body come mainly from', 'Gut bacterial cell walls', ['Liver glycogen stores', 'Muscle protein breakdown', 'Dietary fats'], 'Degraded by D-amino acid oxidase.', 'Peroxisomes'],
-    ['New peroxisomes form by', 'Division of existing ones', ['Budding from the Golgi', 'Fusion of two lysosomes', 'Folding of the nucleus'], 'Like mitochondria.', 'Peroxisomes'],
+    ['New peroxisomes form by', 'Division of existing ones', ['Budding from the Golgi', 'Fusion of two lysosomes', 'Folding of the nucleus'], 'Peroxisomes grow and then divide in two, much as mitochondria do. They are not pinched off from the Golgi.', 'Peroxisomes'],
     ['Glyoxysomes contain the enzymes of the', 'Glyoxylate cycle', ['Urea (ornithine) cycle', 'Calvin cycle', 'Cori cycle'], 'Fat to sugar in seeds.', 'Microbodies'],
     ['Hydrogenosomes are found in', 'Anaerobic eukaryotes', ['Aerobic bacteria', 'Human liver cells', 'Fatty plant seed cells'], 'They release H₂.', 'Microbodies'],
     ['Lysosomes are formed in the', 'Golgi complex', ['Nucleolus', 'Mitochondria', 'Smooth ER only'], 'From trans cisternae.', 'Lysosomes'],

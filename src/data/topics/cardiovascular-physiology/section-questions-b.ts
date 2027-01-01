@@ -195,7 +195,7 @@ export const sectionQuestionsB: Q[] = [
     explanation: 'Via vagal afferents.',
   }),
   tf({ id: 's6-8-3', conceptId: 'vmc-influences', statement: 'Hypoxia and hypercapnia stimulate the VMC directly.', answer: true, explanation: 'Slides 33, 35.' }),
-  mcq('s6-8-4', 'vmc-influences', 'What do fear and grief cause?', 'Bradycardia and hypotension', ['Tachycardia and hypertension', 'Fever and sweating', 'No change'], {
+  mcq('s6-8-4', 'vmc-influences', 'What do overwhelming fear and grief cause, as in an emotional faint?', 'Bradycardia and hypotension', ['Tachycardia and hypertension', 'Fever and sweating', 'No change'], {
     explanation: 'Slide 37.',
   }),
   mcq('s6-8-5', 'vmc-influences', 'Through which structure does the cortex raise BP in anger?', 'The hypothalamus', ['The cerebellum', 'The spinal cord', 'The pituitary only'], {

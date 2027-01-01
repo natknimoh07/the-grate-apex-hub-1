@@ -5,6 +5,29 @@ import { NOT_TYPED_STEM, OPEN_WHICH, trueFalseStatement, typedAcceptVariants, wr
 
 // Other correct answers a learner reported (by question id), e.g. the calculated value behind a rounded answer.
 export const EXTRA_TYPED_ANSWERS: Record<string, string[]> = {
+  // Full check of every reported question (2027-01-01): the same answers in other words.
+  'cardiovascular-system-gross:q6-04': ['simple squamous', 'squamous epithelium', 'simple squamous epithelial tissue'],
+  'free-radicals-and-oxygen-toxicity:s1-4-1': ['reperfusion', 'during reperfusion', 'on reperfusion', 'at reperfusion', 'after reperfusion', 'when blood flow is restored', 'when the blood flow is restored', 'when blood returns', 'when the blood returns'],
+  'free-radicals-and-oxygen-toxicity:q1-17': ['short', 'very short half-lives', 'very brief', 'extremely short'],
+  'amino-acid-metabolism:s7-2-4': ['provides nitrogen', 'it provides nitrogen', 'nitrogen donor', 'it is a nitrogen donor', 'donates nitrogen', 'it donates the second nitrogen', 'provides the second nitrogen', 'it provides the second nitrogen', 'supplies nitrogen', 'it supplies nitrogen'],
+  'amino-acid-metabolism:s2-1-5': ['solubility', 'its solubility', 'solubility in water', 'water solubility', 'how soluble it is'],
+  'cholesterol-and-bile-biosynthesis:q5-13': ['sulfonic acid', 'sulphonic acid', 'sulfonic acid group', 'sulphonic acid group', 'sulfonate', 'sulphonate', 'SO3-'],
+  'cardiovascular-physiology:s6-7-4': ['raised ICP', 'increased ICP', 'high ICP', 'increased intracranial pressure', 'high intracranial pressure', 'elevated intracranial pressure', 'a rise in intracranial pressure', 'when intracranial pressure rises'],
+  'cardiovascular-physiology:q9-06': ['120-200 ms', '120 to 200 ms', '120-200 milliseconds', '0.12-0.20 seconds'],
+  'gastrointestinal-physiology:q7-03': ['ICC', 'cells of Cajal', 'Cajal cells', 'interstitial cell of Cajal', 'ICCs'],
+  'gastrointestinal-physiology:s9-5-2': ['2.5-3 mg/dL', 'above 2.5-3 mg/dL', 'above 2.5 mg/dL', 'over 2.5 mg/dL', 'more than 2.5-3 mg/dL'],
+  'organology:q4-11': ['visceral pericardium', 'the epicardium', 'visceral layer of serous pericardium'],
+  'legacy:compapp:1wn7bjk': ['left', 'to the left', 'on the left', 'left side', 'aligned left', 'aligned to the left'],
+  'legacy:compapp:cpst24': ['May, July, September', 'May, July and September', 'May, Jul and Sep'],
+  'legacy:biolchem:bcel04': ['20 million K', '20 million kelvin', '20 000 000 K', '20000000 K', '2 x 10^7 K', '20 x 10^6 K'],
+  'legacy:biolchem:bcel13': ['non-metals', 'p-block elements', 'p block elements', 'p-block', 'p-block nonmetals'],
+  'legacy:biolchem:bcel20': ['magnesium', 'Mg', 'magnesium ions', 'magnesium ion'],
+  'legacy:biolchem:bcel24': ['too big', 'large', 'big', 'larger'],
+  'legacy:biolchem:bcel25': ['three', '3', 'only three valence electrons', 'only 3 valence electrons', 'three outer electrons'],
+  'legacy:biolchem:bcel26': ['repulsion between lone pairs', 'repulsion of lone pairs', 'lone pair-lone pair repulsion', 'repulsion between the lone pairs'],
+  'legacy:biolchem:bcbo08': ['coordinate bonds', 'coordinate bond', 'coordinate covalent bonds', 'coordinate covalent bond', 'dative covalent bonds', 'dative covalent bond'],
+  'legacy:bmc:yne07': ['Lindlar catalyst', "Lindlar's catalyst", 'H2 and Lindlar catalyst', "H2 with Lindlar's catalyst", 'hydrogen with Lindlar catalyst', 'hydrogen and Lindlar catalyst'],
+  'legacy:bmc:ne8632': ['Lindlar catalyst', "Lindlar's catalyst", 'H2 and Lindlar catalyst', "H2 with Lindlar's catalyst", 'hydrogen with Lindlar catalyst', 'hydrogen and Lindlar catalyst'],
   // 0.61 x 560 / 1.4 = 244 nm, which the bank rounds to 240nm (its own explanation shows 244 nm).
   'legacy:cellstruct:1yhpue3': ['244 nm', '0.244 µm', '0.24 µm'],
   // Reported 2026-11-05: the answer is the prefix n- (normal); "n", "n-" and "normal" mean the same.

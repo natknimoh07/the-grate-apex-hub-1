@@ -157,7 +157,7 @@ export const biolchemBonds: Hb1Lesson = {
     ['A π bond', 'Exists only alongside a σ bond', ['Is stronger than a σ bond', 'Uses hybrid orbitals', 'Sets the shape of molecules'], 'Sideways overlap.', 'Bonds'],
     ['A triple bond consists of', 'One σ and two π bonds', ['Three σ bonds', 'Two σ and one π bond', 'Three π bonds'], 'A double bond is σ + π.', 'Bonds'],
     ['In NH₄⁺, the extra N–H bond is', 'A dative covalent bond', ['An electrovalent bond', 'A hydrogen bond', 'A van der Waals force'], 'N donates its lone pair.', 'Bonds'],
-    ['In haem, Fe²⁺ is held to pyrrole nitrogens by', 'Dative bonds', ['Ionic bonds', 'Hydrogen bonds', 'π bonds only'], 'Coordinate bonds.', 'Bonds'],
+    ['In haem, Fe²⁺ is held to pyrrole nitrogens by', 'Dative bonds', ['Ionic bonds', 'Hydrogen bonds', 'π bonds only'], 'Each pyrrole nitrogen gives both electrons of the shared pair to Fe²⁺. A bond in which one atom gives both electrons is a dative bond, also called a coordinate bond.', 'Bonds'],
     ['Carbon forms four bonds because a 2s electron is', 'Promoted to 2p', ['Removed completely', 'Paired with another', 'Moved to 3s'], 'Then sp³ hybridisation.', 'Hybridisation'],
     ['The bond angle in methane is about', '109.5°', ['120°', '180°', '104.5°'], 'Tetrahedral, sp³.', 'Hybridisation'],
     ['Ethene’s carbon atoms are', 'sp² hybridised', ['sp³ hybridised', 'sp hybridised', 'sp³d hybridised'], '120°, trigonal planar.', 'Hybridisation'],

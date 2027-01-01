@@ -4,7 +4,7 @@
   {
    "id": "hb2-anatomy",
    "name": "Anatomy",
-   "total": 2694,
+   "total": 2690,
    "topics": [
     {
      "id": "organology",
@@ -20,7 +20,7 @@
      "easy": 69,
      "medium": 0,
      "hard": 0,
-     "unrated": 8
+     "unrated": 4
     },
     {
      "id": "cardiovascular-system-gross",

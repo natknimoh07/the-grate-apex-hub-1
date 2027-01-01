@@ -42,7 +42,7 @@ export const PAST_QUESTION_LESSONS: Record<string, Record<string, string>> = {
     "gastrointestinal-system-micro-5": '9439aa 811337 3a0227 ec0bc6 7b526e',
     "gastrointestinal-system-micro-6": '830538 61996f',
     "general-anatomy-1": 'ea5961 9ab515 702159 fdccc8 e653ba 6df478 78e488 bc0de3 3517c1 8c42ae cbb7bf 1443f4',
-    "general-anatomy-2": '0fea0a 71128d 08cea6 5955b2 5c07d8 a410e1 c1f76a 53eb3e 626461 c4eeee 6ff7af 97ea72 05599b',
+    "general-anatomy-2": '0fea0a 71128d 08cea6 5955b2 5c07d8 a410e1 6ff7af 97ea72 05599b',
     "general-anatomy-3": '0abec8 008d20 d0c1a5 052f93 267cf1 e47bf5 b640f2 a59867 839668 aaa997 3839f5 5b0cec e8a7d2 e7e265 f88d03 7cf4ce 92ed80 e6a76d 1503f7 a2d5b0 ff6f49 b51c14 4570de 2ec77f 888c72 f7de07',
     "general-anatomy-4": 'e700d0 6e3016 b5bf7e 30e95d 7cc631 e8f725 d25652 2a3633 aea59e d44044 c8621c c9a2ec 9bdbc2',
     "general-anatomy-5": '66383b',
