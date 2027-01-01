@@ -16,7 +16,9 @@ test('the answer keys follow the lectures', () => {
   assert.equal(answer('biolchem', '19alnkf'), 'Too weak'); // Lecture 1: "Si-Si bonds are weak"
   assert.match(answer('biolchem', '1wua161'), /evolved in parallel/); // Lecture 2: the more plausible view
   assert.match(answer('biolchem', '1d3pi87'), /^Both nuclear magnetic resonance and X-ray/);
-  for (const id of ['19alnkf', '1wua161', '1d3pi87']) assert.match(question('biolchem', id).e, /^Note on this question:/);
+  assert.match(answer('biolchem', 'q9nt1i'), /C-2 keto group reacts with its C-5 hydroxyl/); // Lecture 5
+  assert.match(answer('biolchem', '1p7xeao'), /centres collapsed/);
+  for (const id of ['19alnkf', '1wua161', '1d3pi87', 'q9nt1i', '1p7xeao']) assert.match(question('biolchem', id).e, /^Note on this question:/);
 });
 
 test('the bones question is asked once, with all its options', () => {

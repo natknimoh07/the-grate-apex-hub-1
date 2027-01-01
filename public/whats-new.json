@@ -2,15 +2,6 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
-      "id": "2027-01-01-reported-questions",
-      "date": "2027-01-01",
-      "title": "Your question reports, checked",
-      "points": [
-        "Three Biological Chemistry answers were corrected and over 40 explanations rewritten.",
-        "Typed answers accept more correct wordings, and a wrong number is no longer forgiven as a typo."
-      ]
-    },
-    {
       "id": "2026-12-31-meiosis-notation",
       "date": "2026-12-31",
       "title": "Meiosis notation explained",
