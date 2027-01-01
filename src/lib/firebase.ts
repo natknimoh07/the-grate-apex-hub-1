@@ -1,3 +1,4 @@
+import { safeToReloadFor } from '@/data/firestore-recovery-rules';
 import { getApp, getApps, initializeApp } from 'firebase/app';
 import { connectAuthEmulator } from 'firebase/auth';
 import { connectFirestoreEmulator, type Firestore, getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
@@ -69,9 +70,10 @@ function watchBrowserCache() {
     } catch {
       return;
     }
-    // A stopped Firebase never recovers: on the sign-in or start page (nothing to lose) open
-    // again straight away, at most once a visit; elsewhere the next open uses memory.
-    const atStart = /^\/(login)?$/.test(location.pathname);
+    // A stopped Firebase never recovers: on a page with nothing in progress (start, sign-in, Study, Explore,
+    // You, Settings, Connect) open again straight away, at most once a visit; elsewhere (lessons, quizzes,
+    // chats) the next open uses memory, so nobody loses their work (crash report 2027-01-01, on /learn).
+    const atStart = safeToReloadFor(location.pathname);
     try {
       if (atStart && /INTERNAL ASSERTION FAILED/i.test(message) && !sessionStorage.getItem(MEMORY_UNTIL_KEY)) {
         sessionStorage.setItem(MEMORY_UNTIL_KEY, '1');
