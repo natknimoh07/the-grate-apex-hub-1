@@ -266,7 +266,6 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
         saveMyReposts(ownId, next);
         return next;
       });
-      setNotice('Reposted to the feed.');
       if (refreshTimer.current) clearTimeout(refreshTimer.current);
       refreshTimer.current = setTimeout(() => { void refresh(); }, REPOST_SEEN_MS);
     } catch (caught) { setError(getErrorMessage(caught, 'Could not repost this post.')); }
