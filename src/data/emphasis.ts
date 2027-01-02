@@ -17,3 +17,8 @@ export function emphasisColor(colors: Pick<ThemeColors, 'text' | 'textSecondary'
   // A theme whose highlight is too close to its text (Obsidian, Gold) borrows a warm gold or a sky blue.
   return [colors.primaryText, colors.accentText, '#FFC857', '#7CC4FF'].find((c) => clear(c) >= 60);
 }
+
+/** Lesson text in the Read part (owner, 2027-01-02): dark themes use the same main text colour as feed posts and settings. Light themes keep their softer one. */
+export function readingColor(colors: Pick<ThemeColors, 'text' | 'textSecondary'>): string {
+  return luminance(colors.text) < 0.4 ? colors.textSecondary : colors.text;
+}

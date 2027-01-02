@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-const { emphasisColor } = await import('@/data/emphasis');
+const { emphasisColor, readingColor } = await import('@/data/emphasis');
 const { pageBackdrops, surfacesFor, themeColorsFor } = await import('@/data/theme-colors');
 const { luminance, worstContrast } = await import('@/data/contrast');
 const { THEME_CATALOG } = await import('@/data/theme-catalog');
@@ -22,4 +22,13 @@ describe('bold words', () => {
       });
     }
   }
+});
+
+describe('lesson text in Read (owner, 2027-01-02)', () => {
+  it('is the main text colour in dark themes and stays softer in light ones', () => {
+    const dark = themeColorsFor('originate', 'dark', 'dark', 'newer');
+    const light = themeColorsFor('originate', 'light', 'dark', 'newer');
+    assert.equal(readingColor(dark), dark.text);
+    assert.equal(readingColor(light), light.textSecondary);
+  });
 });

@@ -25,6 +25,7 @@ import { Text } from '@/components/ui/text';
 import { ZoomPane } from '@/components/ui/zoom-pane';
 import { elevation, Paper, Radius, Type, type ThemeColors } from '@/constants/theme';
 import { markQuest } from '@/data/daily-quest';
+import { readingColor } from '@/data/emphasis';
 import { spotQuestionFor } from '@/data/figure-practice';
 import { getFigure, getSpot } from '@/data/figures';
 import { figureShape, shapePath } from '@/data/figures/shapes';
@@ -671,7 +672,7 @@ function createStyles(colors: ThemeColors) {
     panel: { gap: 6, padding: 12, borderRadius: Radius.md, backgroundColor: colors.surfaceMuted, minHeight: 48, justifyContent: 'center' },
     panelRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 },
     panelTitle: { ...Type.headline, color: colors.text },
-    body: { ...Type.callout, color: colors.textSecondary },
+    body: { ...Type.callout, color: readingColor(colors) },
     muted: { ...Type.caption, color: colors.textTertiary },
     caption: { ...Type.caption, color: colors.textTertiary },
     creditRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },

@@ -841,6 +841,7 @@ The full redesign rationale is in `docs/redesign-notes.md`.
 ### Themes
 
 * **Bold words in dark themes** (owner, 2027-01-01) also take the highlight colour, because weight alone is hard to see there: `emphasisColor` (`src/data/emphasis.ts`), used by `Rich` (lesson text) and AI answers. Use it for any new place that shows bold text inside a sentence. `tests/emphasis.test.mjs`.
+* **Lesson text in Read, dark themes** (owner, 2027-01-02) is the main text colour, the same as feed posts and settings, not `textSecondary`: `readingColor` (`src/data/emphasis.ts`). Light themes keep the softer colour; captions and sources stay quiet.
 
 * **Calmer dark themes** (owner, 2027-01-01: "too bluish"): Dark is black with blue highlights; Apex Redefined and Apex Legacy are a muted navy (Apex Legacy's colours are in `src/data/apex-legacy-theme.ts`). The first Dark is kept as **Classic Dark** (`classicdark`), admins only. Violet, Obsidian, Rosewood, Emerald and the battle arena are still built on its colours.
 * Every theme is in `src/data/theme-catalog.ts` (locks: level, achievement, admin, special). Everything is free: no theme is paid for (owner, 2026-10-18). Added themes live in `src/data/extra-themes.ts`.
