@@ -5,7 +5,7 @@ import { box, check, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3
 
 export const path1Haemodynamics: Hb1Lesson = {
   id: 'hb3path1-haemodynamics',
-  order: 8,
+  order: 9,
   title: 'Haemodynamic Disorders',
   summary: 'Dr Yolanda Ashie · Blood flow and Starling forces, oedema, hyperaemia and congestion, haemorrhage, haemostasis, thrombosis, embolism and infarction',
   minutes: 20,

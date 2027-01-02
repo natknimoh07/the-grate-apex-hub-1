@@ -5,7 +5,7 @@ import { box, lede, p, pic, points, sec, step, table, ul } from '@/data/hb3-less
 
 export const path1Repair: Hb1Lesson = {
   id: 'hb3path1-repair',
-  order: 7,
+  order: 8,
   title: 'Tissue Repair and Wound Healing',
   summary: 'Dr Bernard Petershie · Kinds of wound, regeneration or scar, the four phases of healing, what helps and hinders it, and when it goes wrong',
   minutes: 17,

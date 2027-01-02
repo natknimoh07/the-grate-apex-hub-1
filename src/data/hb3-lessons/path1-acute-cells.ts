@@ -5,7 +5,7 @@ import { box, check, lede, p, pic, points, sec, step, table, ul } from '@/data/h
 
 export const path1AcuteCells: Hb1Lesson = {
   id: 'hb3path1-acute-cells',
-  order: 3,
+  order: 6,
   title: 'Acute Inflammation 2: Leucocytes and Outcomes',
   summary: 'Prof. N. A. Titiloye · How leucocytes leave the blood, find the target and kill it, patterns and outcomes of acute inflammation, its effects on the whole body, and inherited defects',
   minutes: 18,

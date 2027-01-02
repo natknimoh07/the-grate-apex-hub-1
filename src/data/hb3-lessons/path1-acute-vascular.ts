@@ -5,7 +5,7 @@ import { box, check, lede, ol, p, pic, points, sec, step, table, ul } from '@/da
 
 export const path1AcuteVascular: Hb1Lesson = {
   id: 'hb3path1-acute-vascular',
-  order: 2,
+  order: 5,
   title: 'Acute Inflammation 1: Vessels and Fluid',
   summary: 'Prof. N. A. Titiloye · What inflammation is for, its causes and cardinal signs, the changes in blood vessels, why fluid leaks, and exudate versus transudate',
   minutes: 14,

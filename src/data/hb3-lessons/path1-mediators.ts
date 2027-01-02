@@ -5,7 +5,7 @@ import { box, check, lede, p, pic, points, sec, table, ul } from '@/data/hb3-les
 
 export const path1Mediators: Hb1Lesson = {
   id: 'hb3path1-mediators',
-  order: 5,
+  order: 4,
   title: 'Chemical Mediators of Inflammation',
   summary: 'Prof. N. A. Titiloye · Histamine and serotonin, arachidonic acid products, PAF, cytokines and chemokines, nitric oxide and oxygen radicals, complement, kinins and clotting',
   minutes: 20,
