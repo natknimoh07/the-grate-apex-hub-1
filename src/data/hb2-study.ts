@@ -57,6 +57,8 @@ function markedBlocks(text: string, terms: readonly { term: string; meaning: str
   let first = lede;
   return markSegments(text).map((segment): Block => {
     if (segment.kind === 'list') return { k: 'ul', items: segment.items.map((item) => richMarked(item, terms, used)), ...(segment.ordered ? { ol: 1 as const } : {}) };
+    if (segment.kind === 'heading') return { k: 'h', l: 3, x: marksToTags(escape(segment.text)) };
+    if (segment.kind === 'table') return { k: 'table', head: segment.head.map((cell) => marksToTags(escape(cell))), rows: segment.rows.map((row) => ({ c: row.map((cell) => richMarked(cell, terms, used)) })) };
     const block: Block = { k: 'p', x: richMarked(segment.text, terms, used), ...(first ? { lede: 1 as const } : {}) };
     first = false;
     return block;
@@ -73,6 +75,7 @@ const NOTE_LABEL = { check: 'Check with your lecturer', clarified: 'Clarified fr
 // Section and block shapes of data/legacy-study.ts (kept structural so this file stays pure).
 type Block =
   | { k: 'p'; x: string; lede?: 1 }
+  | { k: 'h'; l: 3; x: string }
   | { k: 'ul'; items: string[]; ol?: 1 }
   | { k: 'table'; head: string[]; rows: { c: string[] }[] }
   | { k: 'term'; name: string; def: string }

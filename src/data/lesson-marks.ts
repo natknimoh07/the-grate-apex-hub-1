@@ -8,12 +8,16 @@
 //   ==highlight==    the one line to remember in a section
 //   "\n- item"       a bulleted list (one item per line)
 //   "\n1. item"      a numbered list (the numbers are counted for you)
+//   "### Title"      a small heading (owner, 2027-01-02: the reading was clumped together)
+//   "| a | b |"      a table: one line for each row, the first is the head, no other rows needed
 // Lines before or after a list are ordinary text. Text without marks is shown as before, so topics
 // that have no marks are unchanged. Pure, for tests (tests/lesson-marks.test.mjs).
 
-export type MarkSegment = { kind: 'text'; text: string } | { kind: 'list'; ordered: boolean; items: string[] };
+export type MarkSegment = { kind: 'text'; text: string } | { kind: 'list'; ordered: boolean; items: string[] } | { kind: 'heading'; text: string } | { kind: 'table'; head: string[]; rows: string[][] };
 
 const BULLET = /^\s*-\s+(.*)$/;
+const HEADING = /^#{3}\s+(.*)$/;
+const ROW = /^\|(.+)\|$/;
 const NUMBERED = /^\s*\d+[.)]\s+(.*)$/;
 
 /** Splits a paragraph into its text and its lists: "Two reasons:\n1. a\n2. b" → text, then a numbered list. */
@@ -22,6 +26,19 @@ export function markSegments(text: string): MarkSegment[] {
   for (const raw of text.split('\n')) {
     const line = raw.trim();
     if (!line) continue;
+    const heading = HEADING.exec(line);
+    if (heading) {
+      out.push({ kind: 'heading', text: heading[1].trim() });
+      continue;
+    }
+    const row = ROW.exec(line);
+    if (row) {
+      const cells = row[1].split('|').map((cell) => cell.trim());
+      const table = out[out.length - 1];
+      if (table?.kind === 'table') table.rows.push(cells);
+      else out.push({ kind: 'table', head: cells, rows: [] });
+      continue;
+    }
     const bullet = BULLET.exec(line);
     const numbered = bullet ? null : NUMBERED.exec(line);
     const last = out[out.length - 1];
@@ -77,10 +94,18 @@ export function marksToTags(text: string): string {
   return out;
 }
 
+/** Every separate piece of writing in a segment. A table row reads as "Mast cells: release histamine." */
+function partsOf(segment: MarkSegment): string[] {
+  if (segment.kind === 'list') return segment.items;
+  if (segment.kind === 'heading') return [/[.?!:]$/.test(segment.text) ? segment.text : `${segment.text}:`];
+  if (segment.kind === 'text') return [segment.text];
+  return segment.rows.map(([first, ...rest]) => `${first}: ${rest.map((cell, i) => (rest.length > 1 && segment.head[i + 1] ? `${segment.head[i + 1]}, ${cell}` : cell)).join('. ')}`.replace(/\.?$/, '.'));
+}
+
 /** The text without its marks, lists written as sentences on one line (for Ask AI, previews and search). */
 export function stripMarks(text: string): string {
   return markSegments(text)
-    .map((segment) => (segment.kind === 'text' ? segment.text : segment.items.join(' ')))
+    .map((segment) => partsOf(segment).join(' '))
     .join(' ')
     .replace(/\*\*|==|\*/g, '');
 }
@@ -89,7 +114,7 @@ export function stripMarks(text: string): string {
 export function marksProblems(text: string): string[] {
   const problems: string[] = [];
   for (const segment of markSegments(text)) {
-    for (const part of segment.kind === 'text' ? [segment.text] : segment.items) {
+    for (const part of segment.kind === 'table' ? [...segment.head.slice(1), ...segment.rows.flat()] : partsOf(segment)) {
       const where = `"${part.slice(0, 70)}"`;
       if (!part.replace(/\*\*|==|\*/g, '').trim()) problems.push(`an empty line or list item in ${where}`);
       const open = { b: false, mark: false, i: false };

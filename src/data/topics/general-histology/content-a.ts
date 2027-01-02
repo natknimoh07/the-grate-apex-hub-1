@@ -122,10 +122,10 @@ export const lessonsA: CLesson[] = [
       'Compare white and brown fat',
     ],
     highYield: [
-      'Fibroblasts make the fibres and the ground substance (glycosaminoglycans); macrophages come from monocytes and phagocytose.',
-      'Collagen I: bone, tendon, skin; II: hyaline and elastic cartilage; III: reticular fibres; IV: basal lamina.',
-      'Aponeuroses and tendons are dense regular connective tissue; elastic tissue is not only fetal.',
-      'White fat: one large droplet (unilocular); brown fat: many droplets, many mitochondria, rich nerve supply.',
+      'Fibroblasts make the fibres and the ground substance (glycosaminoglycans). Macrophages come from monocytes and phagocytose.',
+      'Collagen I is in bone, tendon and skin.', 'Collagen II is in hyaline and elastic cartilage.', 'Collagen III makes reticular fibres.', 'Collagen IV is in the basal lamina.',
+      'Aponeuroses and tendons are dense regular connective tissue. Elastic tissue is not only fetal.',
+      'White fat: one large droplet (unilocular).', 'Brown fat: many droplets, many mitochondria, rich nerve supply.',
     ],
     confusions: [{ confusion: 'Macrophages and fibroblasts both make collagen.', clarification: 'Fibroblasts make the fibres and the ground substance; macrophages engulf debris and present antigens.' }],
     recall: ['Compare white and brown adipose tissue.', ['White: unilocular cells with one big lipid droplet, energy store, insulation; mobilised by sympathetic nerves and hormones.', 'Brown: multilocular cells with many mitochondria containing thermogenin (UCP1), heat production, rich blood supply and nerves.', 'Brown fat is abundant in newborns and scarce in adults.']],
@@ -135,8 +135,8 @@ export const lessonsA: CLesson[] = [
         kind: 'classification',
         facts: [
           'Fibroblasts synthesise collagen, elastic and reticular fibres and the glycosaminoglycans of the ground substance.',
-          'Macrophages are derived from blood monocytes; they phagocytose, present antigen and secrete cytokines.',
-          'Mast cells release histamine; plasma cells make antibodies; adipocytes store fat.',
+          'Macrophages are derived from blood monocytes.', 'They phagocytose, present antigen and secrete cytokines.',
+          'Mast cells release histamine.', 'Plasma cells make antibodies.', 'Adipocytes store fat.',
         ],
         teach: [
           'Connective tissue consists of cells scattered in an extracellular matrix of fibres and ground substance. The resident cell is the fibroblast, which makes the fibres and the ground substance: connective tissue fibres and glycosaminoglycans (the acid mucopolysaccharides) are synthesised by fibroblasts (and, in cartilage and bone, by chondroblasts and osteoblasts), not by macrophages or plasma cells. Fibroblasts are important in wound healing and their less active form is the fibrocyte.',
@@ -155,9 +155,9 @@ export const lessonsA: CLesson[] = [
         title: 'Collagen, reticular and elastic fibres',
         kind: 'classification',
         facts: [
-          'Type I: bone, tendon, skin, dentine; type II: hyaline and elastic cartilage; type III: reticular fibres; type IV: basal lamina.',
+          'Type I: bone, tendon, skin and dentine.', 'Type II: hyaline and elastic cartilage.', 'Type III: reticular fibres.', 'Type IV: basal lamina.',
           'Reticular fibres (type III) form the framework of lymphoid organs, the liver and bone marrow.',
-          'Elastic fibres (elastin and fibrillin) recoil; elastic connective tissue is present in adults, for example in the vocal ligaments and arteries.',
+          'Elastic fibres (elastin and fibrillin) recoil. Elastic connective tissue is present in adults, for example in the vocal ligaments and arteries.',
         ],
         teach: [
           'Collagen is the commonest protein of the body and has many types. Type I, the most abundant, forms thick bundles in bone, tendon, ligament, dermis and fibrocartilage. Type II forms the thin fibrils of hyaline and elastic cartilage. Type III, the reticular fibre, forms a fine meshwork that supports the soft organs: lymph nodes, spleen, liver and bone marrow, and also forms the early scar. Type IV does not form fibres but a mesh in the basal lamina under epithelia. A technician who identifies type III collagen is therefore looking at reticular tissue, and the cartilage collagen is type II.',
@@ -185,7 +185,7 @@ export const lessonsA: CLesson[] = [
         title: 'Types of connective tissue proper',
         kind: 'comparison',
         facts: [
-          'Loose connective tissue fills spaces and supports epithelia; dense regular connective tissue forms tendons, ligaments and aponeuroses.',
+          'Loose connective tissue fills spaces and supports epithelia.', 'Dense regular connective tissue forms tendons, ligaments and aponeuroses.',
           'Dense irregular connective tissue forms the dermis and organ capsules.',
           'An aponeurosis is a flat sheet of dense regular connective tissue, as in the anterior abdominal wall.',
         ],
@@ -205,9 +205,9 @@ export const lessonsA: CLesson[] = [
         title: 'White and brown adipose tissue',
         kind: 'comparison',
         facts: [
-          'White fat: unilocular cells (signet-ring appearance) with one large droplet; stores energy, insulates and cushions.',
-          'Brown fat: multilocular cells with many mitochondria; produces heat through uncoupling (thermogenin).',
-          'Both are mobilised through sympathetic stimulation; brown fat has a rich nerve and blood supply.',
+          'White fat: unilocular cells (signet-ring appearance) with one large droplet. It stores energy, insulates and cushions.',
+          'Brown fat: multilocular cells with many mitochondria. It produces heat through uncoupling (thermogenin).',
+          'Both are mobilised through sympathetic stimulation. Brown fat has a rich nerve and blood supply.',
         ],
         teach: [
           'White (unilocular) adipose tissue is the commonest fat. Each cell has one large lipid droplet that pushes the nucleus to the edge, giving the signet-ring appearance, and in sections the tissue looks like a meshwork of irregular polygonal profiles because the fat has been dissolved out during processing. It stores energy as triglycerides, insulates and cushions. Fat is mobilised when noradrenaline from sympathetic nerves and hormones such as adrenaline and glucagon activate hormone-sensitive lipase, which releases fatty acids into the blood, where they are carried on albumin.',
