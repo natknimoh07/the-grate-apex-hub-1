@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2027-01-02-answer-reposts",
+      "date": "2027-01-02",
+      "title": "Answer reshared questions on the spot",
+      "points": [
+        "Answer a reshared question, vote in a reshared poll or reply to a reshared post without looking for the original.",
+        "The reshare arrows now turn and show a tick once you have reshared something."
+      ]
+    },
+    {
       "id": "2027-01-02-clearer-reading",
       "date": "2027-01-02",
       "title": "Clearer lesson text in dark themes",

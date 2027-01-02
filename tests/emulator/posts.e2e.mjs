@@ -23,7 +23,7 @@ check('a too-short post is refused with a reason', /at least 3/.test((await fail
 const repost = await community.createCommunityPost('', undefined, post.id);
 check('a plain repost (no words) is accepted by the rules', Boolean(repost.id));
 const listedRepost = (await community.listCommunityFeed()).find((item) => item.id === repost.id);
-check('the repost shows the original and no placeholder text', listedRepost?.reshared_post_id === post.id && listedRepost?.body === '' && /Krebs/.test(String(listedRepost?.reshared_body)));
+check('the repost shows the original and no placeholder text', listedRepost?.reshared_post_id === post.id && listedRepost?.body === '' && /Krebs/.test(String(listedRepost?.reshared_post?.body)));
 const photo = await community.createCommunityPost('Lab practical diagram', { uri: 'file:///x.jpg', type: 'image', mimeType: 'image/jpeg', filename: 'x.jpg' });
 const photoDoc = await peek(`posts/${photo.id}`);
 check('a photo post is uploaded (stand-in, not the real Cloudinary) and saved with its Cloudinary address', uploads.length === 1 && photoDoc?.media?.length === 1 && photoDoc.media[0].t === 'image' && photoDoc.media[0].url.startsWith('https://res.cloudinary.com/'), photoDoc);
