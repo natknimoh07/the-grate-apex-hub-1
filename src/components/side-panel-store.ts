@@ -70,6 +70,18 @@ export function useSidePanelAvailable() {
   return hosted && width >= SIDE_PANEL_MIN_WINDOW;
 }
 
+// The slim side menu is see-through, so a page's picture runs behind it and no edge shows
+// (owner, 2027-01-02). 0 when there is no slim menu beside the page.
+let rail = 0;
+export function setRailRoom(room: number) {
+  if (room === rail) return;
+  rail = room;
+  emit();
+}
+export function useRailRoom() {
+  return useSyncExternalStore(subscribe, () => rail, () => 0);
+}
+
 /**
  * The width the page really has: the window, less a side menu kept open and the docked
  * panel while it is open. Layouts that pick one or two columns by width use this, so opening Ask AI

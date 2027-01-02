@@ -171,7 +171,7 @@ export function DesktopSidebar({ docked, canStayOpen }: { docked: boolean; canSt
             accessibilityState={canPin ? { expanded: pinned } : undefined}
             style={canPin ? webStyle({ cursor: 'pointer' }) : undefined}
           >
-            <LogoMark height={26} />
+            <LogoMark height={26} inButton />
           </Pressable>
           {collapsed ? null : <Text style={styles.wordmark} numberOfLines={1}>GrAte Apex Hub</Text>}
         </View>

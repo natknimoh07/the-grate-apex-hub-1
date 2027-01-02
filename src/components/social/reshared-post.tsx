@@ -1,15 +1,14 @@
 // The original inside a repost, used from where it is (owner, 2027-01-02): a question is answered and a
 // poll voted on here, and Reply opens the original's comments. Everything is saved on the original, so
 // there is one answer per learner and one set of results however many times it is reshared.
-import { Image } from 'expo-image';
 import { StyleSheet, View } from 'react-native';
 
+import { MediaCarousel, postMedia } from '@/components/social/media-carousel';
 import { PostPoll } from '@/components/social/poll-card';
 import { StumpById } from '@/components/social/stump-card';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
-import { VideoPlayer } from '@/components/ui/video-player';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { type CommunityPost, displayBody } from '@/data/community';
 import { personName, type SocialPerson } from '@/data/social';
@@ -35,6 +34,7 @@ export function ResharedPost({ post, people, ownId, ownName, answered, onAnswere
   };
   const author = original.author_id === ownId ? ownName : nameOf(original.author_id) ?? (original.author_name ? `@${original.author_name}` : 'a learner');
   const words = displayBody(original);
+  const media = postMedia(original).filter((item) => item.type !== 'audio');
   const body = words ? (
     <Interactive onPress={() => onOpen(original)} accessibilityRole="button" accessibilityLabel="Open the original post"><Text style={styles.body}>{words}</Text></Interactive>
   ) : null;
@@ -47,8 +47,8 @@ export function ResharedPost({ post, people, ownId, ownName, answered, onAnswere
       ) : original.stump ? (
         <StumpById postId={original.id} stump={original.stump} authorId={original.author_id} ownId={ownId} answered={answered} onAnswered={(answer) => onAnswered?.(original.id, answer)} fallback={body} />
       ) : body}
-      {original.media_url && original.media_type === 'image' ? <Image source={{ uri: original.media_url }} contentFit="cover" style={styles.image} accessibilityLabel="Reshared photo" /> : null}
-      {original.media_url && original.media_type === 'video' ? <VideoPlayer url={original.media_url} height={260} label="Reshared video" /> : null}
+      {/* Shaped like the original: a fixed box cut and blew up the picture (owner, 2027-01-02). */}
+      {media.length ? <MediaCarousel items={media} height={560} minHeight={200} adaptive fit="contain" onPress={() => onOpen(original)} /> : null}
       <Interactive onPress={() => onOpen(original)} accessibilityRole="button" accessibilityLabel={`Reply to ${author}, ${original.comments} comments`} style={styles.reply}>
         <Icon name="comment" size={16} color={colors.primaryText} />
         <Text style={styles.replyText}>Reply to {author}{original.comments ? ` · ${original.comments}` : ''}</Text>
@@ -62,7 +62,6 @@ function createStyles(colors: ThemeColors) {
     box: { gap: 9, borderWidth: 1, borderColor: colors.border, borderRadius: Radius.md, padding: 12, backgroundColor: colors.surfaceMuted },
     body: { ...Type.callout, color: colors.text, lineHeight: 21 },
     muted: { ...Type.caption, color: colors.textTertiary },
-    image: { width: '100%', height: 320, borderRadius: Radius.md, backgroundColor: colors.surfaceMuted },
     reply: { flexDirection: 'row', alignItems: 'center', gap: 7, alignSelf: 'flex-start', minHeight: 40 },
     replyText: { fontSize: 13.5, fontWeight: '700', color: colors.primaryText },
   });

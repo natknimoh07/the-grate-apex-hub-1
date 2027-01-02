@@ -4,7 +4,7 @@ import { View } from 'react-native';
 import { useReducedMotion } from 'react-native-reanimated';
 
 import { useSilentFilm } from '@/components/atmosphere/use-silent-film';
-import { useLayoutWidth } from '@/components/side-panel-store';
+import { useLayoutWidth, useRailRoom } from '@/components/side-panel-store';
 import { isDesktopWidth } from '@/constants/theme';
 import { type LivelyDrift, type LivelyScene, isReadingPage, livelyArt, livelyFeedPlace } from '@/data/lively-themes';
 
@@ -145,6 +145,8 @@ export function LivelyPage({ scene, glass = false }: { scene: LivelyScene; glass
 /** Behind the Feed's header. It scrolls away with the page, and the film stops once out of sight. */
 export function LivelyFeedScene({ scene }: { scene: LivelyScene }) {
   useLivelyCss();
+  // Behind the slim menu too: centred on the window, not on the room beside the menu.
+  const railRoom = useRailRoom();
   const pageWidth = useLayoutWidth();
   const place = livelyFeedPlace(pageWidth, scene.spareSky);
   const art = livelyArt(scene);
@@ -156,7 +158,7 @@ export function LivelyFeedScene({ scene }: { scene: LivelyScene }) {
   const picture = { ...middle(place.pictureWidth), ...ends };
   const tiles = { '--tile-w': `${Math.round(TILE.width * place.scale)}px`, '--tile-h': `${Math.round(TILE.height * place.scale)}px` } as CSSProperties;
   return (
-    <div aria-hidden data-lively-scene={scene.art} style={{ ...middle(pageWidth), height: place.height }}>
+    <div aria-hidden data-lively-scene={scene.art} style={{ ...middle(pageWidth), marginLeft: -(pageWidth + railRoom) / 2, height: place.height }}>
       <div style={{ position: 'absolute', top: -place.above, left: 0, right: 0, height: place.pictureHeight, ...mask(MELT) }}>
         <img src={place.wide ? art.wide : art.phone} alt="" style={picture} />
         {still ? null : (

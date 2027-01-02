@@ -14,6 +14,7 @@ import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { type LoadOlder, QuestionReel } from '@/components/social/question-reel';
 import { withNewestPage, withOlderPage } from '@/data/question-reel-rules';
+import { feedAfter, onFeedChange } from '@/data/feed-changes';
 import type { StumpAnswer } from '@/data/stumps';
 import { routes } from '@/lib/routes';
 import { ReportSheet, type ReportTarget } from '@/components/social/report-sheet';
@@ -50,8 +51,6 @@ import { useOpenLink } from '@/hooks/use-open-link';
 // Posts this learner chose "Not interested" for (this device only).
 const HIDDEN_KEY = 'grateapex_hidden_posts';
 
-/** How long the tick is seen before the feed loads the new repost at its top. */
-const REPOST_SEEN_MS = 1500;
 const UNDO_REPOST = 'Remove your reshare? The original post stays.';
 
 /** Everyone's posts (Feed), or one learner's posts (their profile, with authorId). */
@@ -98,7 +97,8 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
     setSelectedPost((current) => (current?.id === target.id ? null : current));
     void AsyncStorage.setItem(HIDDEN_KEY, JSON.stringify(next)).catch(() => {});
   };
-  const refreshTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Only the newest load is shown: one started before a post was made would take it off again.
+  const loads = useRef(0);
 
   // Older posts are loaded a page at a time, when the bottom of the feed is reached.
   const shownPosts = useRef<CommunityPost[]>([]);
@@ -116,16 +116,19 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
 
   const refresh = useCallback(async () => {
     setError(null);
+    const load = ++loads.current;
     try {
       let nextPosts: CommunityPost[];
       if (authorId) nextPosts = await listPostsBy(authorId);
       else {
         await loadingOlder.current?.catch(() => undefined);
         const newest = await feedPage(null);
+        if (load !== loads.current) return;
         const merged = withNewestPage(shownPosts.current, newest.posts);
         nextPosts = merged.posts;
         if (!merged.kept) { cursor.current = newest.next; setMore(Boolean(newest.next)); }
       }
+      if (load !== loads.current) return;
       setPosts(nextPosts);
       setSelectedPost((current) => current ? nextPosts.find((post) => post.id === current.id) ?? current : current);
     }
@@ -174,11 +177,11 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   }, []);
   const noteReelAnswer = useCallback((postId: string, answer: StumpAnswer) => setAnsweredInReel((all) => ({ ...all, [postId]: answer })), []);
 
-  useEffect(() => {
-    return () => {
-      if (refreshTimer.current) clearTimeout(refreshTimer.current);
-    };
-  }, []);
+  // A post made or removed anywhere shows here at once, then the newest page is read again.
+  useEffect(() => onFeedChange((change) => {
+    setPosts((all) => feedAfter(all, change, authorId));
+    if (change.kind === 'made') void refresh();
+  }), [authorId, refresh]);
 
   async function chooseMedia() {
     const permission = await ImagePicker.requestMediaLibraryPermissionsAsync();
@@ -209,7 +212,6 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
       setVisibility('everyone');
       setComposeOpen(false);
       setNotice(resharedPostId ? 'Reposted to your feed.' : visibility === 'friends' ? 'Your post is live for your friends.' : 'Your post is live for everyone.');
-      await refresh();
     } catch (caught) { setError(getErrorMessage(caught, 'Could not publish this post.')); }
     finally { setBusy(false); }
   }
@@ -265,8 +267,6 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
         saveMyReposts(ownId, next);
         return next;
       });
-      if (refreshTimer.current) clearTimeout(refreshTimer.current);
-      refreshTimer.current = setTimeout(() => { void refresh(); }, REPOST_SEEN_MS);
     } catch (caught) { setError(getErrorMessage(caught, 'Could not repost this post.')); }
     finally { setReposting(null); }
   }
@@ -285,7 +285,6 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   async function undoRepost(original: string, only?: string) {
     if (reposting) return;
     const ids = only ? [only] : myRepostsOf(original, posts, ownId, reposts);
-    if (refreshTimer.current) clearTimeout(refreshTimer.current);
     setReposting(original);
     setError(null);
     try {
