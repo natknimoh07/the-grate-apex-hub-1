@@ -1,146 +1,168 @@
 import type { Teaching } from '@/data/teaching/types';
 
 export const teaching: Teaching = {
-  'gastrointestinal-system-micro-1': {
-    0: [
-      '==The **digestive system** is best pictured as one long tube running through the body, from mouth to anus, with glands budding off it.== The tube itself is the alimentary canal: mouth, pharynx, oesophagus, stomach and the small and large intestines. The accessory organs, the tongue, teeth, salivary glands, pancreas, liver and gallbladder, either work food mechanically or pour secretions into the tube.',
-      'Its tasks follow the food: move it along, break it down with enzymes and acid, absorb the useful products, and get rid of what is left. The lining of the tube, the mucosa, is where all of this meets the body. Food in the lumen is technically still outside, so the mucosa has to absorb what is wanted while acting as a barrier and an immune frontier against everything else, which is why its structure changes so much from one region to the next.',
+  "gastrointestinal-system-micro-1": {
+    "0": [
+      "==The **digestive system** is *one long tube* from mouth to anus, with glands that open into it.==",
+      "### 1. The two parts\n| The tube (alimentary canal) | The accessory organs |\n| Mouth, pharynx, oesophagus, stomach, small and large intestines | Tongue, teeth, salivary glands, pancreas, liver, gallbladder |\n| Food passes through it | They work the food mechanically, or pour secretions into the tube |",
+      "### 2. Its jobs, in order\n>> **Move** the food\n>> **Digest** it with enzymes and acid\n>> **Absorb** what is useful\n>> **Get rid** of the rest",
+      "### 3. Why the lining matters\nThe lining is the **mucosa**. Food in the lumen is still *outside* the body. So the mucosa has two jobs.\n- It absorbs what we want.\n- It is a barrier and an immune defence against everything else.\nThis is why its structure changes so much from one region to the next."
     ],
-    1: [
-      'The mouth has two compartments. ==The **vestibule** is the slit between the teeth and gums on one side and the lips and cheeks on the other.== The oral **cavity** proper lies inside the arch of the teeth. With the teeth clenched, the two connect only behind the last molars, the retromolar region, which is why a feeding tube can be passed there in someone whose jaws are wired shut.',
-      'The cavity proper is enclosed by the teeth and gums in front and at the sides, the hard and soft palate above, and the tongue and floor of the mouth below, a muscular sling made by the mylohyoid and geniohyoid. At the back it narrows into the **fauces**, the gateway to the oropharynx. Saliva enters from the three pairs of major glands and many small minor glands, and rings of lymphoid tissue, the tonsils, stand guard at the exit.',
+    "1": [
+      "==The mouth has two parts: the **vestibule** and the oral **cavity** proper.==",
+      "### 1. The two parts\n| | Vestibule | Oral cavity proper |\n| **Where** | The slit between the teeth and gums on one side, and the lips and cheeks on the other | Inside the arch of the teeth |\n!! With the teeth clenched, they connect only *behind the last molars*, the **retromolar region**. A feeding tube can pass there when the jaws are wired shut.",
+      "### 2. Walls of the cavity proper\n@@ Front and sides | Teeth and gums\n@@ Above | Hard and soft palate\n@@ Below | Tongue and floor of the mouth, a muscular sling of **mylohyoid** and **geniohyoid**\n@@ Back | The **fauces**, the gateway to the oropharynx",
+      "### 3. What else is there\n- Saliva comes from *three pairs* of major glands and many small minor glands.\n- The tonsils, rings of lymphoid tissue, guard the exit."
     ],
-    2: [
-      '==All of the mouth is lined by stratified squamous epithelium, many cells thick, because food rubs against it.== What differs from place to place is whether the surface is keratinised and how firmly the lining is bound down. Where the **mucosa** must stretch and move, as in the cheeks, lips, floor of the mouth, soft palate and under the tongue, it is non-keratinised lining mucosa, with few short connective tissue papillae and a loose submucosa that lets it slide over the muscle.',
-      'Where chewing forces are greatest, on the gums and hard palate, the mucosa is masticatory: keratinised or **parakeratinised** for toughness, with long interlocking ridges of epithelium and connective tissue that resist shearing. Over the midline of the hard palate there is no submucosa, so the mucosa is bound straight to bone. The third type, specialised mucosa, covers the top and sides of the tongue and carries the papillae and taste buds.',
-      'Keratinisation comes in two forms. In orthokeratinised epithelium, like the skin, the surface cells are flat, pink, dead squames with no nuclei. In parakeratinised epithelium the surface cells make keratin but keep small shrunken nuclei, a common pattern on the gums. In the skin, parakeratosis is a sign of rapid turnover, as in psoriasis. Occasionally small sebaceous glands not attached to hairs appear in the cheeks or lips as yellowish Fordyce spots, a harmless finding.',
+    "2": [
+      "==*All* of the mouth is lined by **stratified squamous** epithelium, because food rubs against it.== What changes is how much keratin it has, and how firmly it is tied down.",
+      "### 1. The three types of **mucosa**\n| | Lining | Masticatory | Specialised |\n| **Where** | Cheeks, lips, floor of mouth, soft palate, under the tongue | *Gums and hard palate* | Top and sides of the tongue |\n| **Keratin** | None | Keratinised or **parakeratinised** | |\n| **Built for** | Stretching and moving. Few short papillae, and a loose submucosa that slides over muscle. | The force of chewing. Long interlocking ridges resist shearing. | Papillae and taste buds |\n!! Over the *midline of the hard palate* there is no submucosa. The mucosa is tied straight to bone.",
+      "### 2. Two kinds of keratin\n| | Orthokeratinised | Parakeratinised |\n| **Surface cells** | Flat, pink and dead, with *no nuclei* | They make keratin but keep *small shrunken nuclei* |\n| **Where** | Like the skin | Common on the gums |\nIn the skin, parakeratosis is a sign of fast turnover, as in **psoriasis**.",
+      "### 3. Fordyce spots\nThey are small yellowish sebaceous glands with no hairs, in the cheeks or lips. They are *harmless*."
     ],
-    3: [
-      'The lip is a fold of skin and mucosa around a core of skeletal muscle, the orbicularis oris, which shapes it for eating and speech. It has three surfaces, and moving across a section of a lip from outside to inside shows them in turn.',
-      'On the outside is ordinary thin skin with hair follicles, sebaceous glands and sweat glands. ==**In the middle** is the red **vermilion zone**, a transition between skin and mucosa.== Its keratinised epithelium is extremely thin and sits over tall connective tissue papillae full of capillaries, so the blood shows through as red. It has no glands of its own, which is why lips dry and crack easily and need licking to stay moist. Inside is lining mucosa: thick non-keratinised epithelium with many small labial salivary glands beneath it, the source of the small mucous cysts that form when one of their ducts is bitten.',
-    ],
+    "3": [
+      "==The **lip** is a fold of skin and mucosa round skeletal muscle, the **orbicularis oris**.== The muscle shapes it for eating and speech.",
+      "### 1. Its three surfaces, from outside to inside\n| Surface | What it is |\n| **Outside** | Ordinary thin skin with hair follicles, sebaceous glands and sweat glands |\n| **In the middle**, the **vermilion zone** | It changes from skin to mucosa. Very thin keratinised epithelium over tall papillae full of capillaries. |\n| **Inside** | Lining mucosa. Thick, non-keratinised, with many small labial salivary glands. |",
+      "### 2. Questions\n?? Why is the vermilion zone red?\n=> The epithelium is so thin that blood shows through.\n?? Why do lips dry and crack?\n=> The vermilion zone has *no glands* of its own. It needs licking to stay moist.\n?? What is a small mucous cyst of the lip?\n=> It forms when the duct of a labial gland is bitten."
+    ]
   },
-  'gastrointestinal-system-micro-2': {
-    0: [
-      '==The **tongue** is essentially a mass of skeletal muscle covered in mucosa.== Its intrinsic muscles change its shape, while the extrinsic muscles, anchored to bone, move it as a whole. Bundles of fibres run lengthwise, across and vertically, crossing each other at right angles, so the tongue can curl, flatten, narrow and point with great precision for speech, chewing and swallowing. Small glands lie between the muscle bundles.',
-      'The upper surface is divided by a V-shaped groove, the **sulcus terminalis**, into the front two-thirds in the mouth and the back third facing the pharynx. At the point of the V is a small pit, the **foramen caecum**, the place where the thyroid gland started as an outgrowth in the embryo and then migrated down the neck; leftover thyroid tissue can occasionally be found along this path. The front two-thirds is covered by papillae; the back third has lymphoid tissue, the lingual tonsil.',
+  "gastrointestinal-system-micro-2": {
+    "0": [
+      "==The **tongue** is mostly *skeletal muscle* covered in mucosa.==",
+      "### 1. The muscles\n@@ Intrinsic | They change its *shape*\n@@ Extrinsic | They are fixed to bone. They *move* the whole tongue.\nFibres run lengthwise, across and vertically, at right angles. So the tongue can curl, flatten, narrow and point, for speech, chewing and swallowing. Small glands lie between the bundles.",
+      "### 2. The upper surface\nThe V-shaped **sulcus terminalis** divides it.\n| | Front two-thirds | Back third |\n| **Faces** | The mouth | The pharynx |\n| **Has** | Papillae | The *lingual tonsil* (lymphoid tissue) |",
+      "### 3. The **foramen caecum**\nIt is a small pit at the point of the V.\n>> The **thyroid gland** starts here in the embryo\n>> It moves down the neck\n>> Leftover thyroid tissue can sometimes lie along this path"
     ],
-    1: [
-      '==**Papillae** are small projections of the lining, each a core of connective tissue covered by epithelium.== Filiform papillae are the tiny, pointed and most numerous ones, covering the whole front of the tongue. They are heavily keratinised and have no taste buds.',
-      'Their job is mechanical, giving the tongue a rough surface for gripping and licking food. Their keratin makes the tongue look whitish, and its build-up gives a coated tongue.',
-      'Fungiform papillae are mushroom-shaped and scattered among the filiform ones, especially at the tip. They carry taste buds on their top surface, and because their epithelium is thin and non-keratinised, their blood-filled cores show as red dots. Circumvallate papillae are the largest: about eight to twelve domes lined up just in front of the sulcus terminalis, each sunk in a circular trench whose walls are packed with taste buds. Serous **von Ebner’s glands** empty into the trench and constantly rinse it, clearing old tastes so new ones can be detected.',
-      'Foliate papillae are a series of parallel folds on the sides at the back of the tongue. In humans they are poorly developed and their taste buds mostly disappear in early childhood, although they remain prominent in many animals.',
+    "1": [
+      "==**Papillae** are small projections of the lining. Each is connective tissue covered by epithelium.==",
+      "### 1. The four types\n| Type | Shape and place | Taste buds? | What to know |\n| **Filiform** | Tiny and pointed. The *most numerous*, over the whole front. | *No* | Heavily keratinised. They grip and lick food. Their keratin makes the tongue whitish, and a build-up gives a *coated tongue*. |\n| **Fungiform** | Mushroom-shaped, among the filiform, especially at the tip | On the top | Thin and non-keratinised. They look like *red dots*. |\n| **Circumvallate** | The *largest*. 8 to 12 domes in front of the sulcus terminalis, each in a circular trench. | In the walls of the trench | **Von Ebner’s glands** rinse the trench |\n| **Foliate** | Parallel folds on the sides at the back | Mostly lost in early childhood | Poorly developed in humans, but prominent in many animals |",
+      "### 2. Von Ebner’s glands\nThey are *serous* glands. They wash old tastes out of the trench all the time, so new ones can be detected."
     ],
-    2: [
-      '==A **taste bud** is a pale, barrel-shaped cluster of cells set into the epithelium, reaching from the basement membrane to the surface, where a small **taste pore** lets dissolved substances in.== Because the buds sit within the epithelium, chemicals must dissolve in saliva before they can be tasted, which is why a dry mouth dulls **taste**.',
-      'Three cell types make up the bud. The neuroepithelial or gustatory cells are the receptors: their tips bear microvilli that reach into the pore, and their bases synapse with sensory nerve fibres. Supporting cells sit between them but make no synapses. Basal cells at the bottom are stem cells. Taste cells last only about ten days because they are exposed to hot, cold and chemically harsh food, so the basal cells constantly divide to replace them.',
+    "2": [
+      "==A **taste bud** is a pale, barrel-shaped group of cells in the epithelium, with a small **taste pore** at the top.==",
+      "### 1. The three cells\n| Cell | Job |\n| **Gustatory** (neuroepithelial) | The *receptors*. Microvilli reach into the pore, and the base synapses with sensory nerve fibres. |\n| **Supporting** | They sit between them. *No* synapses. |\n| **Basal** | *Stem cells* at the bottom |",
+      "### 2. Two facts to understand\n- Chemicals must **dissolve in saliva** first. So a dry mouth dulls **taste**.\n- Taste cells live only about **10 days**, because food is hot, cold or harsh. Basal cells divide all the time to replace them."
     ],
-    3: [
-      '==There are five basic **tastes**, **detected** in two ways.== Salty and sour are detected by ions passing directly through channels. Sodium from salt flows in through sodium channels and depolarises the cell.',
-      'Acids supply hydrogen ions, which both enter the cell and block potassium channels, also depolarising it. In each case the depolarisation opens calcium channels, calcium enters, and the cell releases neurotransmitter onto its nerve fibre.',
-      'Sweet, bitter and umami use receptors coupled to G proteins. Sweet substances bind a receptor made of the T1R2 and T1R3 subunits.',
-      'Umami, the savoury taste of glutamate in meat, cheese and tomatoes, binds T1R1 with T1R3, which is why monosodium glutamate makes food taste richer. Bitter compounds are detected by a family of about thirty T2R receptors, a wide net that helps us spot many different poisons. Their G protein activates phospholipase C, which makes inositol trisphosphate and releases calcium inside the cell, leading to transmitter release.',
-    ],
+    "3": [
+      "==There are *five* basic **tastes**, **detected** in two ways: through **channels** or through **receptors**.==",
+      "### 1. The five tastes\n| Taste | How it is detected |\n| **Salty** | *Channel.* Sodium flows in and depolarises the cell. |\n| **Sour** | *Channel.* Hydrogen ions enter the cell and also block potassium channels. |\n| **Sweet** | *Receptor* T1R2 + T1R3 |\n| **Umami** | *Receptor* T1R1 + T1R3. Savoury glutamate in meat, cheese and tomatoes. So monosodium glutamate makes food taste richer. |\n| **Bitter** | *Receptors* of the T2R family, about 30. They help us to spot many poisons. |",
+      "### 2. The two pathways\n:: Channels: salty and sour | The cell depolarises. | Calcium channels open. | Calcium enters. | Transmitter is released onto the nerve.\n:: G protein: sweet, bitter, umami | The G protein activates **phospholipase C**. | This makes inositol trisphosphate. | Calcium is released *inside* the cell. | Transmitter is released."
+    ]
   },
-  'gastrointestinal-system-micro-3': {
-    0: [
-      '==A **tooth** is made of three hard tissues around a soft core.== The crown above the gum is capped with enamel, the hardest substance in the body, almost entirely crystals of calcium hydroxyapatite packed into long rods. Enamel is made by ameloblasts before the tooth erupts.',
-      'These cells are then lost, so enamel cannot repair itself. Its growth lines record the daily and weekly rhythm in which it was laid down.',
-      'Beneath the enamel, and forming most of the tooth, is dentin, which is less mineralised and contains collagen, making it slightly flexible so the brittle enamel does not shatter. Odontoblasts lining the pulp make dentin throughout life and send long processes through tiny tubules within it.',
-      'This is why exposed dentin is sensitive and why the tooth can lay down new dentin in response to decay. Covering the root is cementum, a bone-like tissue made by cementoblasts, into which the fibres of the periodontal ligament insert, anchoring the tooth in its socket.',
-      'The pulp in the centre is loose connective tissue with blood vessels and nerves that enter through the apical foramen at the tip of the root. Because the tooth is held by a ligament rather than fused to bone, it can move slightly, which is what orthodontic braces exploit. Bacteria in dental plaque ferment sugars to acid, which dissolves enamel and starts caries; fluoride makes enamel crystals more resistant to acid.',
+  "gastrointestinal-system-micro-3": {
+    "0": [
+      "==A **tooth** has *three* hard tissues round a soft core.==",
+      "### 1. The four tissues\n| Tissue | Where | Made by | What to know |\n| **Enamel** | Over the crown, above the gum | **Ameloblasts**, before the tooth erupts | The *hardest* substance in the body. Calcium hydroxyapatite in long rods. |\n| **Dentin** | Beneath the enamel. Most of the tooth. | **Odontoblasts**, all through life | Less mineral, with collagen. Slightly flexible, so the brittle enamel does not shatter. |\n| **Cementum** | Over the root | **Cementoblasts** | Like bone. Fibres of the periodontal ligament fix into it and hold the tooth. |\n| **Pulp** | The centre | | Loose connective tissue. Vessels and nerves enter by the *apical foramen* at the tip of the root. |",
+      "### 2. Questions\n?? Why can enamel not repair itself?\n=> Ameloblasts are lost once the tooth erupts. Its growth lines record the daily and weekly rhythm in which it was made.\n?? Why is exposed dentin sensitive?\n=> Odontoblasts send long processes through tiny tubules in it. They can also lay down new dentin in response to decay.\n?? How do braces move teeth?\n=> A ligament holds the tooth, not bone. So it can move slightly.",
+      "### 3. Caries\n>> Bacteria in plaque ferment sugars\n>> Acid\n>> Enamel dissolves\n>> **Caries**\n**Fluoride** makes enamel crystals more resistant to acid."
     ],
-    1: [
-      '==**Salivary glands** are compound glands: branching ducts ending in clusters of secretory cells.== The cells come in two kinds. Serous cells make a thin, watery, protein-rich fluid containing **salivary** amylase to begin starch digestion and lysozyme to attack bacteria; they stain darkly with round nuclei. Mucous cells make mucin, which swells into slippery mucus that lubricates food; they look pale and foamy with flattened nuclei pushed to the base. Where serous cells cap the end of a mucous unit they appear as crescents, the serous demilunes.',
-      'The ducts do more than carry saliva. The first segment, the intercalated duct, has low cuboidal cells and adds bicarbonate. The next, the striated duct, has tall cells with basal folds packed with mitochondria, which power pumps that pull sodium and chloride out of the saliva and put potassium and bicarbonate in. Because the duct walls let little water follow, the saliva leaving the **gland** is hypotonic. The acinus with these two ducts forms one functional unit, the **salivon**.',
-      'Myoepithelial cells wrap around the acini and intercalated ducts like fingers and contract to squeeze secretion out. Because serous saliva needs adjusting, glands that are mainly serous have long, well-developed intercalated and striated ducts, whereas mucous glands, whose secretion is left as it is, have very short ones. Dry mouth, xerostomia, results when salivary flow fails, for instance after radiotherapy or from many drugs.',
+    "1": [
+      "==**Salivary glands** are compound glands. Branching ducts end in groups of secretory cells.==",
+      "### 1. Serous or mucous?\n| | Serous cells | Mucous cells |\n| **Fluid** | Thin, watery, rich in protein | Mucin, which becomes slippery mucus |\n| **Job** | **Salivary** amylase starts starch digestion. Lysozyme attacks bacteria. | It oils the food |\n| **Look** | *Dark*, with round nuclei | *Pale and foamy*, with flat nuclei at the base |\n**Serous demilunes** are crescents of serous cells that cap a mucous unit.",
+      "### 2. The ducts change the saliva\n>> **Acinus**\n>> **Intercalated duct** :: Low cuboidal cells. It adds *bicarbonate*.\n>> **Striated duct** :: Tall cells with basal folds full of mitochondria. Pumps take sodium and chloride *out*, and put potassium and bicarbonate *in*.\n>> **Hypotonic saliva** :: Little water follows, so saliva leaves the **gland** dilute\nAcinus + these two ducts = the **salivon**.",
+      "### 3. Which glands have long ducts?\n@@ Serous glands | *Long*, well-developed ducts. The saliva needs adjusting.\n@@ Mucous glands | *Very short* ducts. The secretion is left as it is.",
+      "### 4. Other points\n- **Myoepithelial cells** wrap round acini and intercalated ducts like fingers, and squeeze the secretion out.\n- **Xerostomia** is dry mouth. It can follow radiotherapy or many drugs."
     ],
-    2: [
-      '==The **three** pairs of **major glands** are told apart by their mixture of cells.== The parotid, the largest, lies in front of and below the ear. It is purely serous, producing watery saliva, and has many long intercalated and striated ducts.',
-      'Its duct crosses the cheek and opens opposite the upper second molar. In sections, fat cells scattered among the acini are another clue. The parotid is the commonest site of **salivary** tumours, most of them benign pleomorphic adenomas.',
-      'The submandibular gland under the jaw is mixed but mostly serous, with some mucous units capped by demilunes. It makes most of the resting saliva, and its duct runs forwards in the floor of the mouth to open beside the frenulum of the tongue, a route where salivary stones commonly lodge. The sublingual gland, the smallest, lies under the mucosa of the floor of the mouth and is mixed but mostly mucous, with short ducts and hardly any striated ducts; it opens by many small ducts.',
-      'Hundreds of minor salivary glands lie in the submucosa of the lips, cheeks, tongue and palate. They open directly through short ducts and keep the mouth moist between meals.',
+    "2": [
+      "==The **three** pairs of **major glands** are told apart by their *mixture of cells*.==",
+      "### 1. Compare them\n| | Parotid | Submandibular | Sublingual |\n| **Size** | Largest | | Smallest |\n| **Where** | In front of and below the ear | Under the jaw | Under the floor of the mouth |\n| **Cells** | *Purely serous* | Mixed, mostly *serous*, with demilunes | Mixed, mostly *mucous* |\n| **Ducts inside** | Many long intercalated and striated ducts | | Short, hardly any striated |\n| **Opens** | Opposite the *upper second molar*, after crossing the cheek | Beside the *frenulum* of the tongue | By many small ducts |",
+      "### 2. Clinical clues\n@@ Parotid | *Fat cells* among the acini in sections. The commonest site of **salivary** tumours, mostly benign **pleomorphic adenomas**.\n@@ Submandibular | It makes most of the *resting* saliva. *Stones* commonly lodge in its duct.",
+      "### 3. Minor salivary glands\nHundreds lie in the submucosa of the lips, cheeks, tongue and palate. They open by short ducts and keep the mouth moist between meals."
     ],
-    3: [
-      '==Where air and food enter the body, the throat is ringed by lymphoid tissue, Waldeyer’s ring, which samples whatever is breathed or swallowed and starts immune responses.== It consists of the paired palatine tonsils in the side walls of the oropharynx, the pharyngeal tonsil or adenoid in the roof of the nasopharynx, the paired tubal tonsils near the openings of the auditory tubes, and the lingual tonsil on the back of the tongue.',
-      'Each tonsil is a collection of lymphatic nodules under the epithelium. The palatine tonsils have deep crypts that increase their sampling surface but also trap debris and bacteria, which explains recurrent tonsillitis. An enlarged adenoid in a child can block the nose and the auditory tubes, causing mouth breathing and middle ear infections.',
-    ],
+    "3": [
+      "==**Waldeyer’s ring** is a ring of lymphoid tissue round the throat.== It tests what we breathe or swallow, and starts immune responses.",
+      "### 1. The tonsils in the ring\n| Tonsil | Where |\n| **Palatine** (pair) | Side walls of the oropharynx |\n| **Pharyngeal**, or adenoid | Roof of the nasopharynx |\n| **Tubal** (pair) | Near the openings of the auditory tubes |\n| **Lingual** | Back of the tongue |\nEach is a group of lymphatic nodules under the epithelium.",
+      "### 2. In the clinic\n>> Palatine tonsils have deep **crypts** :: More surface to sample\n>> But crypts trap debris and bacteria\n>> **Tonsillitis** keeps coming back",
+      ">> A child has a large adenoid\n>> The nose is blocked || The auditory tubes are blocked\n>> Mouth breathing || Middle ear infections"
+    ]
   },
-  'gastrointestinal-system-micro-4': {
-    0: [
-      '==From the oesophagus to the anus the gut wall follows one plan of four layers, and learning it once makes every region easier.== The innermost layer is the mucosa: the epithelium lining the lumen, a lamina propria of loose connective tissue with glands, capillaries and lymphoid cells beneath it, and a thin **muscularis mucosae** that lets the mucosa move and fold on its own.',
-      'Next comes the submucosa, denser connective tissue carrying the larger blood and lymph vessels and a nerve network, the submucosal plexus, which controls secretion. Then the muscularis externa, usually two layers of smooth muscle, an inner circular layer that squeezes the tube narrower and an outer longitudinal layer that shortens it; together they produce peristalsis, coordinated by the **myenteric plexus** lying between them.',
-      'The outer covering depends on position. Where the gut lies free in the peritoneal cavity it has a serosa, a slippery mesothelium on a little connective tissue, so the loops glide over each other. Where the gut is fixed to surrounding structures, as the oesophagus in the chest or parts of the colon on the back wall, it has an adventitia, plain connective tissue that blends with its surroundings.',
+  "gastrointestinal-system-micro-4": {
+    "0": [
+      "==From oesophagus to anus, the gut wall has the *same four layers*. Learn them once.==",
+      "### 1. The four layers, from inside out\n| Layer | What is in it |\n| **Mucosa** | Epithelium, **lamina propria** (loose connective tissue with glands, capillaries and lymphoid cells) and **muscularis mucosae**, which lets the mucosa move and fold |\n| **Submucosa** | Denser connective tissue with larger vessels and the **submucosal plexus**, which controls *secretion* |\n| **Muscularis externa** | *Inner circular* layer, which narrows the tube. *Outer longitudinal* layer, which shortens it. The **myenteric plexus** lies between them and controls **peristalsis**. |\n| **Outer covering** | Serosa or adventitia |",
+      "### 2. Serosa or adventitia?\n| | Serosa | Adventitia |\n| **Where** | Gut that is *free* in the peritoneal cavity | Gut that is *fixed*, such as the oesophagus in the chest, or parts of the colon on the back wall |\n| **What** | Slippery mesothelium on a little connective tissue | Plain connective tissue that blends with what is round it |\n| **Why** | Loops glide over each other | It holds the gut in place |"
     ],
-    1: [
-      '==The **oesophagus** is a muscular tube that carries food from the pharynx to the stomach, passing behind the trachea and heart and through the diaphragm.== It does not digest or absorb, it only transports, so its lining is built for protection: thick stratified squamous non-keratinised epithelium that resists abrasion from swallowed food.',
-      'Mucous glands in its submucosa lubricate the passage of food.\nIts muscle changes along its length:\n- The upper part is skeletal muscle under voluntary control continuing from the pharynx\n- The middle is mixed\n- The lower part is smooth muscle.\nAt its lower end a functional sphincter keeps stomach acid out. In **achalasia** this sphincter fails to relax because its nerve cells are lost, so food piles up above it. When acid repeatedly refluxes, the lower oesophageal lining can change into a columnar type, Barrett’s oesophagus, which carries a risk of cancer.',
+    "1": [
+      "==The **oesophagus** only *carries* food. It does not digest or absorb, so its lining is built for protection.== It runs from pharynx to stomach, behind the trachea and heart, and through the diaphragm.",
+      "### 1. The lining\n- It is thick **stratified squamous non-keratinised** epithelium. It resists rubbing.\n- Mucous glands in the submucosa oil the food.",
+      "### 2. The muscle changes along the way\n>> **Upper** :: *Skeletal*, voluntary, continuing from the pharynx\n>> **Middle** :: Mixed\n>> **Lower** :: *Smooth*",
+      "### 3. The lower sphincter\nIt is a *functional* sphincter that keeps stomach acid out.\n| Disease | What goes wrong | Result |\n| **Achalasia** | Nerve cells are lost, so the sphincter does *not relax* | Food piles up above it |\n| **Barrett’s oesophagus** | Acid refluxes again and again | The lining becomes *columnar*, with a risk of cancer |"
     ],
-    2: [
-      'The stomach’s job is to store food, mix it with acid and enzymes, and release it slowly into the intestine. Its lining is simple columnar epithelium of mucous cells, and it is dotted with **gastric pits** into which tubular glands open.\nHistologists divide the **stomach** by its glands, not its shape:\n- The cardia near the oesophagus\n- The fundus and body\n- The pylorus at the exit.',
-      '==In the empty stomach the mucosa and submucosa are thrown into folds called **rugae**.== They are *not* there to increase absorption; they simply flatten out as the stomach fills, letting it hold over a litre without the pressure rising much.',
-      'The proportion of pit to gland tells the **regions** apart. In the fundus and body the pits are short and the glands long, packed with acid- and enzyme-producing cells. In the cardia both pits and glands are short and mostly mucous. In the pylorus the pits are deep and the glands short and coiled, making mucus and containing gastrin-secreting G cells. So a section with long glands full of parietal and chief cells comes from the body, and one with deep pits and mucous glands comes from the pylorus.',
+    "2": [
+      "==The **stomach** stores food, mixes it with acid and enzymes, and lets it out slowly.==",
+      "### 1. The lining\n- Simple columnar epithelium of mucous cells\n- **Gastric pits**, into which tubular glands open\n- **Rugae**, folds of mucosa and submucosa in the empty stomach\n!! Rugae are *not* for absorption. They flatten as the stomach fills. It can hold over a litre with little rise in pressure.",
+      "### 2. Tell the **regions** apart by pit and gland\n| | Cardia | Fundus and body | Pylorus |\n| **Where** | Near the oesophagus | The main part | At the exit |\n| **Pits** | Short | *Short* | *Deep* |\n| **Glands** | Short, mostly mucous | *Long*, with acid and enzyme cells | Short and coiled, with mucus and gastrin-secreting **G cells** |\n!! Long glands full of parietal and chief cells = **body**. Deep pits and mucous glands = **pylorus**. Histologists divide the stomach by its *glands*, not its shape."
     ],
-    3: [
-      'The fundic **glands** contain several specialised **cells**. Parietal cells are large and pink, with a central nucleus like the yolk of a fried egg. They pump hydrogen ions into the gland lumen to make hydrochloric acid and also release intrinsic factor, which the ileum needs to absorb vitamin B12.',
-      'Their loss causes pernicious anaemia. Their pink colour comes from the many mitochondria that supply energy for the acid pumps.',
-      '==Chief cells, deeper in the glands, look blue because they are full of rough endoplasmic reticulum making protein.== They store pepsinogen in granules.',
-      'Acid in the lumen converts it to the active enzyme pepsin, which starts protein digestion. Making the enzyme in an inactive form protects the cells from digesting themselves.',
-      'Mucous cells on the surface and in the gland necks secrete a thick layer of mucus and bicarbonate that shields the lining from acid; when this barrier fails, an ulcer forms. Enteroendocrine cells scattered in the glands release hormones into the blood, notably the G cells of the pylorus, whose gastrin stimulates acid secretion.',
-    ],
+    "3": [
+      "==The fundic **glands** contain several special **cells**. The two to know best are **parietal** and **chief** cells.==",
+      "### 1. Compare the cells\n| Cell | Look | It makes |\n| **Parietal** | Large and *pink*. A central nucleus like the yolk of a fried egg. Many mitochondria power the acid pumps. | **Hydrochloric acid** and **intrinsic factor** |\n| **Chief** | *Blue*, deeper. Full of rough endoplasmic reticulum. | **Pepsinogen**, stored in granules |\n| **Mucous** | On the surface and in the necks | Thick mucus and bicarbonate, a *shield* |\n| **Enteroendocrine** | Scattered | Hormones into the blood. **G cells** of the pylorus make **gastrin**, which stimulates acid. |",
+      "### 2. Why we need intrinsic factor\n>> Parietal cells are lost\n>> No intrinsic factor\n>> The ileum cannot absorb **vitamin B12**\n>> **Pernicious anaemia**",
+      "### 3. Pepsinogen is made inactive\n>> Pepsinogen\n>> (acid in the lumen) **Pepsin**\n>> Protein digestion starts\nAn inactive form protects the cells from digesting *themselves*.",
+      "!! When the mucus shield fails, an **ulcer** forms."
+    ]
   },
-  'gastrointestinal-system-micro-5': {
-    0: [
-      '==The **small intestine** is where most digestion is completed and almost all nutrients are absorbed, so its whole design is about surface area.== Three levels of folding work together. The largest are the plicae circulares, permanent circular folds of mucosa and submucosa. On these stand villi, finger-like projections of the mucosa, each with a core of lamina propria containing capillaries and a central lymphatic. The absorptive cells on the villi carry thousands of microvilli, forming the brush border. Together they multiply the surface many hundreds of times.',
-      'Between the villi, the epithelium dips down into tubular glands, the **crypts of Lieberkühn**. Stem cells at the base of the crypts divide constantly, and new cells migrate up the villi and are shed from the tips within a few days, so the lining is renewed faster than almost any tissue, which is why chemotherapy so often causes diarrhoea.',
-      'The muscle coat moves the contents in two patterns: segmentation, rhythmic local contractions that mix food with enzymes and press it against the lining, and peristalsis, waves that push it onwards.',
+  "gastrointestinal-system-micro-5": {
+    "0": [
+      "==The **small intestine** absorbs almost all nutrients. Its whole design is about *surface area*.==",
+      "### 1. Three levels of folding\n>> **Plicae circulares** :: Permanent circular folds of mucosa *and* submucosa\n>> **Villi** :: Fingers of mucosa. The core of lamina propria has capillaries and a central lymphatic.\n>> **Microvilli** :: Thousands on each absorptive cell. They form the *brush border*.\nTogether they multiply the surface many hundreds of times.",
+      "### 2. The **crypts of Lieberkühn**\nThey are tubular glands between the villi.\n>> Stem cells at the base divide all the time\n>> New cells move up the villi\n>> They are shed from the tips within a few days\n!! The lining is renewed faster than almost any tissue. This is why **chemotherapy** so often causes *diarrhoea*.",
+      "### 3. Two kinds of movement\n@@ **Segmentation** | Rhythmic local contractions. They *mix* food with enzymes and press it on the lining.\n@@ **Peristalsis** | Waves that *push* it onwards"
     ],
-    1: [
-      'The three parts of the small intestine share villi, crypts and an epithelium of absorptive cells with goblet cells, so other clues are needed to tell them apart in a section. The **duodenum** has **Brunner’s glands** in its submucosa, unique to this region. They secrete alkaline mucus rich in bicarbonate that neutralises the acid arriving from the stomach, protecting the duodenal lining and creating the right pH for pancreatic enzymes.',
-      '==The **jejunum** has tall, numerous villi and the most prominent plicae circulares, reflecting its role as the main absorptive segment.== The **ileum** has fewer, shorter villi, more goblet cells, and large clusters of lymphoid nodules in its lamina propria and submucosa, the **Peyer’s patches**, which sample bacteria and antigens because the lower ileum is close to the bacteria-rich colon. A quick rule: Brunner’s glands mean duodenum, Peyer’s patches mean ileum.',
+    "1": [
+      "==All three parts have villi, crypts, absorptive cells and goblet cells. So we need *other clues*.==",
+      "### 1. Tell them apart\n| | **Duodenum** | **Jejunum** | **Ileum** |\n| **Clue** | **Brunner’s glands** in the submucosa | *Tall, many* villi and the biggest plicae circulares | **Peyer’s patches**, large lymphoid nodules in lamina propria and submucosa |\n| **Villi** | | Tall and numerous | Fewer and shorter, with more goblet cells |\n| **Why** | Alkaline mucus with bicarbonate neutralises stomach acid. It protects the lining, and gives pancreatic enzymes the right pH. | The *main* absorbing part | It samples bacteria and antigens, because the colon is near and full of bacteria |\n!! **Brunner’s glands = duodenum. Peyer’s patches = ileum.**"
     ],
-    2: [
-      '==The **large intestine** absorbs water and salts and forms and stores faeces.== Because digestion is finished, it has no villi and no plicae.',
-      'Its mucosa is a flat surface with straight, closely packed crypts lined largely by goblet cells. Their mucus lubricates the faeces, which become firmer as water is removed. Beneath the epithelium a thick collagen table regulates how water and salts pass into the capillaries, and fibroblasts around the crypts may help renew the lining.',
-      'The outer longitudinal muscle is gathered into three ribbons, the **taeniae coli**, which are shorter than the colon itself and pull it into pouches, the **haustra**. Fatty tags of the serosa, the omental appendices, hang from the surface. These features are seen on the caecum and colon but not on the rectum or **appendix**.',
-      'The appendix is a narrow blind tube off the caecum. Its wall is crowded with lymphoid nodules all the way round, so it acts as lymphoid tissue, and its muscle forms an even layer without taeniae. With age the nodules shrink and scar tissue often fills the lumen. If the narrow lumen is blocked by a hard piece of faeces or mucus, bacteria multiply behind it and cause appendicitis.',
+    "2": [
+      "==The **large intestine** absorbs water and salts, and forms and stores faeces. It has *no villi* and *no plicae*.==",
+      "### 1. The mucosa\n- It is flat, with straight, closely packed crypts.\n- **Goblet cells** line most of the crypts. Their mucus oils the faeces, which get firmer as water is removed.\n- A thick **collagen table** under the epithelium controls how water and salts pass to the capillaries.\n- Fibroblasts round the crypts may help to renew the lining.",
+      "### 2. Three features outside\n@@ **Taeniae coli** | Three ribbons of longitudinal muscle, *shorter* than the colon\n@@ **Haustra** | Pouches, because the taeniae pull the colon together\n@@ Omental appendices | Fatty tags of the serosa\nThey are on the caecum and colon, but *not* on the rectum or **appendix**.",
+      "### 3. The appendix\n- It is a narrow blind tube off the caecum.\n- Lymphoid nodules fill the wall *all the way round*.\n- Its muscle is an even layer, with no taeniae.\n- With age the nodules shrink, and scar tissue often fills the lumen.\n>> Hard faeces or mucus block the lumen\n>> Bacteria multiply behind it\n>> **Appendicitis**"
     ],
-    3: [
-      '==The **rectum** is the wide final segment of the large intestine.== Its mucosa resembles the colon’s, with long crypts rich in goblet cells, but the longitudinal muscle spreads out evenly instead of forming taeniae. Three or so crescent-shaped transverse folds, involving the circular muscle, project into its lumen and help hold faeces up until it is time to defecate.',
-      'The anal **canal** is short, and its lining changes from gut-type to skin-type over a few centimetres. Its upper part is lined by columnar epithelium like the rectum; a narrow transitional zone in the middle passes through stratified forms; and the lower part is stratified squamous, becoming keratinised and continuous with perianal skin. Because several epithelia meet in the transitional zone, it is a common site of cancer. Around the opening are large apocrine circumanal glands.',
-      'Two sphincters surround the canal: the internal sphincter, a thickening of the inner circular smooth muscle under automatic control, and outside it the external sphincter of skeletal muscle under voluntary control.',
+    "3": [
+      "==The **rectum** is the wide last part of the large intestine. The anal **canal** changes from *gut lining* to *skin*.==",
+      "### 1. The rectum\n- The mucosa is like the colon, with long crypts rich in goblet cells.\n- Longitudinal muscle is *even*. There are no taeniae.\n- About three crescent-shaped **transverse folds**, with circular muscle in them, help to hold faeces up until it is time.",
+      "### 2. The anal canal, from top to bottom\n>> **Upper** :: Columnar, like the rectum\n>> **Transitional zone** :: Narrow, with stratified forms. A *common site of cancer*, because several epithelia meet.\n>> **Lower** :: Stratified squamous, then keratinised. It continues with the skin round the anus.\nRound the opening are large apocrine **circumanal glands**.",
+      "### 3. The two sphincters\n| | Internal | External |\n| **Muscle** | *Smooth*, a thickening of the inner circular layer | *Skeletal*, outside it |\n| **Control** | Automatic | *Voluntary* |"
     ],
-    4: [
-      '==Along the **tract** the lining changes abruptly at a few **junctions**, and each change matches a change in function.== Where the oesophagus joins the stomach, tough stratified squamous epithelium built for protection gives way suddenly to simple columnar mucous epithelium built for secretion. Where the stomach meets the duodenum, gastric mucosa changes to intestinal mucosa with villi and Brunner’s glands appear in the submucosa. At the ileocaecal junction villi end and the flat colonic mucosa begins.',
-      'At the anorectal junction the columnar lining becomes stratified squamous again, the crypts and muscularis mucosae end, and the internal smooth muscle sphincter is replaced lower down by the skeletal external sphincter. These junctions are clinically important because tissue under stress at a boundary can change type or turn malignant.',
-    ],
+    "4": [
+      "==The lining changes *suddenly* at a few **junctions** of the **tract**. Each change fits a change in *function*.==",
+      "### 1. The four junctions\n| Junction | From | To |\n| **Oesophagus to stomach** | Stratified squamous, for protection | Simple columnar mucous, for secretion |\n| **Stomach to duodenum** | Gastric mucosa | Villi, with Brunner’s glands in the submucosa |\n| **Ileocaecal** | Villi end | Flat colonic mucosa |\n| **Anorectal** | Columnar. Crypts and muscularis mucosae end. | Stratified squamous. The skeletal external sphincter replaces the smooth internal one lower down. |\n!! Tissue under stress at a border can change type or turn *malignant*. This is why junctions matter in the clinic."
+    ]
   },
-  'gastrointestinal-system-micro-6': {
-    0: [
-      '==The **liver** is the largest gland in the body, weighing about one and a half kilograms, and lies mainly under the right ribs.== It is both an exocrine gland, producing bile, and a huge metabolic factory that processes nutrients from the gut, stores glycogen, makes plasma proteins and detoxifies drugs.',
-      'It is wrapped in a thin fibrous capsule, **Glisson’s capsule**, with peritoneum over most of it, and is divided into lobes and then into thousands of small lobules. It forms in the embryo as a bud of endoderm from the foregut, whose cells become the hepatocytes, large polygonal cells arranged in plates one or two cells thick. Blood reaches it through the portal vein and hepatic artery and leaves through the hepatic veins into the inferior vena cava.',
+  "gastrointestinal-system-micro-6": {
+    "0": [
+      "==The **liver** is the *largest gland* in the body, about 1.5 kg, mainly under the right ribs.==",
+      "### 1. Two roles\n@@ Exocrine gland | It makes **bile**\n@@ Metabolic factory | It handles nutrients from the gut, stores glycogen, makes plasma proteins and detoxifies drugs",
+      "### 2. How it is built\n- **Glisson’s capsule** is a thin fibrous wrap. Peritoneum covers most of it.\n- It is divided into lobes, then into thousands of small **lobules**.\n- **Hepatocytes** are large polygonal cells, in plates one or two cells thick.\n- In the embryo it is an endoderm bud of the *foregut*.",
+      "### 3. Blood supply\n>> **Portal vein** || **Hepatic artery**\n>> Liver\n>> **Hepatic veins**\n>> Inferior vena cava"
     ],
-    1: [
-      '==The **liver** can be divided into units in **three** ways, each useful for a different purpose.== The classic lobule is a hexagon centred on a central vein, with portal triads at its corners.',
-      'Each triad contains a branch of the portal vein, a branch of the hepatic artery and a bile duct. Blood from the triads trickles inwards through sinusoids between the hepatocyte plates to the central vein, so the classic lobule shows the path of blood.',
-      'The portal lobule takes the opposite view. It is a triangle drawn between three central veins with a **portal triad** in the middle, and it includes all the hepatocytes whose bile drains into that triad’s bile duct, so it represents the liver as an exocrine gland. Lymph forms in the space of Mall at the edge of the triad.',
-      'The liver acinus is a diamond whose short axis is the line between two portal triads and whose ends are two central veins. It is divided into zones by distance from the incoming blood. Zone 1, nearest the triads, gets the most oxygen and nutrients but also the first dose of toxins; zone 3, near the central vein, gets blood already depleted. So when blood flow falls, as in heart failure or shock, zone 3 cells die first, giving **centrilobular necrosis**, and fat accumulates there first; zone 1 cells survive longest and regenerate first.',
+    "1": [
+      "==The **liver** can be divided in **three** ways. Each answers a *different question*.==",
+      "### 1. The three units\n| | Classic lobule | Portal lobule | Liver acinus |\n| **Shape** | Hexagon | Triangle | Diamond |\n| **Centre** | *Central vein* | *Portal triad* | The line between two portal triads |\n| **Corners or ends** | Portal triads | Three central veins | Two central veins |\n| **It shows** | The path of *blood* | The path of *bile* (an exocrine gland) | *Oxygen* supply |",
+      "### 2. The **portal triad**\n- A branch of the portal vein\n- A branch of the hepatic artery\n- A bile duct\nLymph forms in the **space of Mall** at the edge of the triad.",
+      "### 3. Blood in the classic lobule\n>> Portal triads\n>> Sinusoids between the hepatocyte plates\n>> Central vein",
+      "### 4. Zones of the acinus\n| | Zone 1 | Zone 3 |\n| **Where** | Nearest the triads | Near the central vein |\n| **Gets** | The *most* oxygen and nutrients, but the first dose of toxins | Blood that is already used |\n| **In shock or heart failure** | Survives longest, and regenerates first | *Dies first* (**centrilobular necrosis**) |\n| **Fat** | | It builds up here first |"
     ],
-    2: [
-      '==**Bile** is made by hepatocytes and secreted into bile canaliculi, tiny channels that are *not* separate tubes but grooves between neighbouring hepatocytes sealed by tight junctions.== Bile flows outwards in them towards the portal triads, opposite to the blood, which flows inwards.',
-      'At the edge of the lobule the canaliculi drain into short ductules, the canals of Hering, lined partly by hepatocytes and partly by cholangiocytes. These canals hold stem-like cells that can regenerate both hepatocytes and duct cells, part of the reason a liver can regrow to its full size after more than half is removed. The ductules join bile ducts in the portal triads, lined by cuboidal cholangiocytes whose single primary cilium senses bile flow. These unite into the right and left hepatic ducts, then the common hepatic duct, which joins the cystic duct from the gallbladder to form the common bile duct.',
+    "2": [
+      "==**Bile** flows *outwards*, the opposite way to blood.== Hepatocytes make it and secrete it into **bile canaliculi**. These are *not* separate tubes. They are grooves between neighbouring hepatocytes, sealed by tight junctions.",
+      "### 1. The path of bile\n>> **Bile canaliculi**\n>> **Canals of Hering** :: Short ductules, lined partly by hepatocytes and partly by cholangiocytes\n>> **Bile ducts** in the triads :: Cuboidal cholangiocytes. Each has one primary cilium that *senses* flow.\n>> Right and left hepatic ducts\n>> Common hepatic duct\n>> (+ cystic duct from the gallbladder) **Common bile duct**",
+      "### 2. Why the liver can grow back\nThe canals of Hering hold *stem-like cells* that make new hepatocytes and duct cells. This is part of the reason the liver can return to full size after more than half is removed."
     ],
-    3: [
-      '==Hepatitis means inflammation of the liver, most often viral.== **Hepatitis** A spreads through contaminated food and water, has a short incubation and usually clears completely. Hepatitis B spreads through blood and body fluids, has a long incubation, and can become chronic, leading to cirrhosis and liver cancer. Hepatitis C is also blood-borne, often became chronic in the past after transfusions, and is strongly linked to liver cancer.',
-      '**Jaundice** is yellowing of the skin and eyes from excess bilirubin. It can arise before the liver, when too many red cells are broken down; within the liver, when damaged hepatocytes cannot process bilirubin; or after it, when bile cannot drain because the ducts are blocked by a stone or tumour.',
+    "3": [
+      "==**Hepatitis** means inflammation of the liver. It is most often *viral*.==",
+      "### 1. Three viruses\n| | A | B | C |\n| **Spread** | Contaminated *food and water* | *Blood and body fluids* | *Blood*. In the past, transfusions. |\n| **Incubation** | Short | Long | |\n| **Outcome** | Usually clears completely | It can become chronic, with cirrhosis and liver cancer | It often became chronic. Strongly linked to liver cancer. |",
+      "### 2. **Jaundice**\nIt is yellow skin and eyes from too much **bilirubin**.\n| Where the problem is | Cause |\n| **Before the liver** | Too many red cells are broken down |\n| **In the liver** | Damaged hepatocytes cannot process bilirubin |\n| **After the liver** | A stone or tumour blocks the ducts |"
     ],
-    4: [
-      '==The **gallbladder** is a small muscular sac under the liver that stores bile between meals and concentrates it by absorbing water.== When fat enters the duodenum, cholecystokinin is released and makes the gallbladder contract, pushing bile into the duodenum to emulsify fats.',
-      'Its wall is unusual. The lining is a single layer of tall columnar cells specialised for absorbing water, folded into many ridges when the organ is empty, with deep pockets between them that can look like glands in a section, though there are no glands except at the neck. There is no muscularis mucosae and no submucosa: the mucosa sits directly on a layer of smooth muscle and elastic tissue, covered by connective tissue and serosa. Because bile is concentrated so strongly, its components can crystallise as gallstones.',
+    "4": [
+      "==The **gallbladder** *stores* bile between meals and *concentrates* it by absorbing water.==",
+      "### 1. How it empties\n>> Fat enters the duodenum\n>> **Cholecystokinin** is released\n>> The gallbladder contracts\n>> Bile enters the duodenum and emulsifies fat",
+      "### 2. Its unusual wall\n- **Lining:** one layer of tall columnar cells that absorb water.\n- **Folds:** many ridges when it is empty. The deep pockets can look like glands. True glands are only at the *neck*.\n- **Missing:** there is *no muscularis mucosae* and *no submucosa*. The mucosa sits straight on smooth muscle and elastic tissue.\n- **Outside:** connective tissue and serosa.",
+      "!! Bile is concentrated so strongly that its parts can crystallise as **gallstones**."
     ],
-    5: [
-      'The **pancreas** has two quite different parts. Most of it is exocrine: grape-like serous acini whose cells are packed with enzyme granules for digesting proteins, fats and starch. ==The duct system begins inside the acini, where pale **centroacinar cells** form the start of the intercalated ducts; these drain to intralobular and interlobular ducts and finally the main pancreatic duct.== Unlike the salivary glands, the pancreas has no striated ducts, which helps tell it from the parotid under the microscope. The duct cells add bicarbonate under the hormone secretin.',
-      'Scattered among the acini are pale islands of endocrine cells, the **islets of Langerhans**, richly supplied with capillaries. Alpha cells secrete glucagon, which raises blood glucose; beta cells, the majority, secrete insulin, which lowers it; and delta cells secrete somatostatin, which damps both. Destruction of the beta cells causes type 1 diabetes.',
-    ],
-  },
+    "5": [
+      "==The **pancreas** has two parts: an *exocrine* part for enzymes and an *endocrine* part for hormones.==",
+      "### 1. The exocrine part (most of it)\nIt is grape-like serous acini, full of enzyme granules for proteins, fats and starch.\n>> **Centroacinar cells** :: Pale cells *inside* the acini. They start the duct system.\n>> Intercalated ducts\n>> Intralobular and interlobular ducts\n>> Main pancreatic duct\nDuct cells add bicarbonate when **secretin** tells them to.\n!! **Pancreas or parotid?** The pancreas has *no striated ducts*.",
+      "### 2. The endocrine part: **islets of Langerhans**\nThey are pale islands with many capillaries.\n| Cell | Hormone | Effect |\n| **Alpha** | Glucagon | It *raises* blood glucose |\n| **Beta** (the majority) | Insulin | It *lowers* blood glucose |\n| **Delta** | Somatostatin | It damps both |\nWhen beta cells are destroyed, the result is **type 1 diabetes**."
+    ]
+  }
 };

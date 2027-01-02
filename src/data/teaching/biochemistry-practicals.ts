@@ -53,7 +53,7 @@ export const teaching: Teaching = {
     ],
     "2": [
       "==The unknown is found by **proportion** to the standard.==",
-      "### 1. The formula\nResult in mg/dL = (sample absorbance ÷ standard absorbance) × 200",
+      "### 1. The formula\nResult in mg/dL = (sample absorbance ÷ standard absorbance) × 200.",
       "### 2. Example: cholesterol\n>> (0.40 ÷ 0.495) × 200 ≈ **162 mg/dL**\n>> (× 0.0258) About **4.2 mmol/L**",
       "### 3. Changing to mmol/L\n@@ Cholesterol | The factor is 1 ÷ **38.67**\n@@ Triglyceride | The factor is 1 ÷ **88.5**\nThey differ because the molar masses differ.",
       "### 4. LDL: the **Friedewald equation**\nLDL is rarely measured directly. VLDL carries about one fifth of the triglyceride as cholesterol.\n@@ In mg/dL | LDL = TC − HDL − TG ÷ 5\n@@ In mmol/L | LDL = TC − HDL − TG ÷ **2.2**\n**Example:** TC 5.6, HDL 1.4, TG 1.7 mmol/L gives 5.6 − 1.4 − 0.77 ≈ **3.4 mmol/L**.",
