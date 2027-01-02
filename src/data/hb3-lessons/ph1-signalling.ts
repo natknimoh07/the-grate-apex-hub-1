@@ -6,7 +6,8 @@ const DECK = 'Principles of Drug Action, Part 3: Signal Transduction (Dr George 
 
 export const ph1Signalling: Hb1Lesson = {
   id: 'hb3pharm1-signalling',
-  order: 3,
+  order: 10,
+  section: 'Principles of Drug Action',
   title: 'How Drugs Act: Signal Transduction',
   summary: 'Dr George Ainooson · Ligand-gated channels, G-protein-coupled receptors and their G proteins, second messengers and amplification, the adrenaline-cAMP and IP3-calcium pathways, crosstalk, and receptors in disease',
   minutes: 11,

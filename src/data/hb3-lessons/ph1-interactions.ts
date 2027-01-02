@@ -6,7 +6,8 @@ const DECK = 'General Introductory Pharmacology: Pharmacokinetics (Dr Arnold For
 
 export const ph1Interactions: Hb1Lesson = {
   id: 'hb3pharm1-interactions',
-  order: 11,
+  order: 7,
+  section: 'General and Introductory Pharmacology',
   title: 'Enzyme Induction, Inhibition and Drug Interactions',
   summary: 'Dr Arnold Forkuo Donkor · Inducers (CRAP GPS) and inhibitors (SICK FACES. COM), autoinduction and contraceptive failure, theophylline and smoking, metabolites that change a drug\'s action, two clinical cases, pharmacokinetic and pharmacodynamic interactions, and paracetamol toxicity',
   minutes: 11,

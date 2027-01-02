@@ -7,6 +7,7 @@ const DECK = 'Cholinergic Pharmacology (Dr Kwesi Boadu Mensah)';
 export const ph1Ans: Hb1Lesson = {
   id: 'hb3pharm1-ans',
   order: 13,
+  section: 'Pharmacology of Neuroeffector Systems',
   title: 'The Autonomic Nervous System',
   summary: 'Dr Kwesi Boadu Mensah · How the nervous system is organised, chemical transmission, the autonomic and somatic systems compared, the parasympathetic (craniosacral) and sympathetic (thoracolumbar) outflows, their transmitters, tone, and how they work together',
   minutes: 10,

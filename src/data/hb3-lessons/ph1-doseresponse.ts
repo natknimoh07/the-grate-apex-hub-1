@@ -6,7 +6,8 @@ const DECK = 'Principles of Drug Action, Part 4: Quantitative Drug-Receptor Inte
 
 export const ph1DoseResponse: Hb1Lesson = {
   id: 'hb3pharm1-doseresponse',
-  order: 4,
+  order: 11,
+  section: 'Principles of Drug Action',
   title: 'Dose-Response, Agonists and Combined Effects',
   summary: 'Dr George Ainooson · Occupation and activation, dose-response curves, potency, efficacy and slope, spare receptors, affinity and efficacy, full, partial and inverse agonists, constitutive activity, and additive, synergistic and antagonistic combinations',
   minutes: 11,

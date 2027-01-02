@@ -4,8 +4,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbSalmonella: Hb1Lesson = {
   id: 'hb3micro-salmonella',
-  order: 18,
-  section: 'Enterobacterales',
+  order: 14,
+  section: 'Gram-negative Bacilli',
   title: 'Enterobacteriaceae 2: <i>Salmonella</i>, <i>Shigella</i> and <i>Yersinia</i>',
   summary: 'Typhoid week by week, the Widal test and its limits, dysentery from ten organisms, plague and the rat flea',
   minutes: 13,

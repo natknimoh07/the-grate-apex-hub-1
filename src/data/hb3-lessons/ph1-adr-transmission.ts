@@ -6,7 +6,8 @@ const DECK = 'Autonomic Pharmacology: Adrenergic Pharmacology (Prof. Eric Boakye
 
 export const ph1AdrTransmission: Hb1Lesson = {
   id: 'hb3pharm1-adr-transmission',
-  order: 17,
+  order: 16,
+  section: 'Pharmacology of Neuroeffector Systems',
   title: 'Adrenergic Transmission and the Drugs That Change It',
   summary: 'Prof. Eric Boakye-Gyasi · The ANS and enteric nervous system, catecholamine synthesis and its inhibitors, storage, release and removal (uptake 1 and 2, MAO and COMT), tyramine and the cheese reaction, guanethidine, reserpine, reuptake inhibitors, amphetamine and the noradrenaline transporters',
   minutes: 15,

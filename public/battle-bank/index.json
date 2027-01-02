@@ -14444,7 +14444,7 @@
   {
    "id": "hb3micro",
    "name": "Medical Microbiology",
-   "total": 1147,
+   "total": 1159,
    "topics": [
     {
      "id": "A wall of wax",
@@ -14764,7 +14764,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 5
+     "unrated": 6
     },
     {
      "id": "Diagnosing and treating vaginosis",
@@ -14892,7 +14892,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 3
+     "unrated": 4
     },
     {
      "id": "Finding typhoid",
@@ -15068,7 +15068,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 3
+     "unrated": 7
     },
     {
      "id": "How it harms",
@@ -15324,7 +15324,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 1
+     "unrated": 2
     },
     {
      "id": "Naming the salmonellae",
@@ -15340,7 +15340,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 3
+     "unrated": 4
     },
     {
      "id": "Oxygen",
@@ -15492,7 +15492,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 3
+     "unrated": 4
     },
     {
      "id": "Systemic mycoses",
@@ -15580,7 +15580,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 1
+     "unrated": 3
     },
     {
      "id": "The genus <i>Bacillus</i>",
@@ -15629,6 +15629,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 4
+    },
+    {
+     "id": "The patient",
+     "title": "The patient",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
     },
     {
      "id": "The spectrum",
@@ -21931,7 +21939,7 @@
   {
    "id": "hb3pharm1",
    "name": "Pharmacology I",
-   "total": 1182,
+   "total": 1560,
    "topics": [
     {
      "id": "Absorption",
@@ -21940,6 +21948,38 @@
      "medium": 0,
      "hard": 0,
      "unrated": 1
+    },
+    {
+     "id": "ACE",
+     "title": "ACE",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "ACE inhibitors",
+     "title": "ACE inhibitors",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 5
+    },
+    {
+     "id": "Acid secretion",
+     "title": "Acid secretion",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 5
+    },
+    {
+     "id": "Action potential",
+     "title": "Action potential",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
     },
     {
      "id": "Actions",
@@ -21974,6 +22014,46 @@
      "unrated": 2
     },
     {
+     "id": "Aldosterone antagonists",
+     "title": "Aldosterone antagonists",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
+     "id": "Amiodarone",
+     "title": "Amiodarone",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Angina",
+     "title": "Angina",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Angiotensins",
+     "title": "Angiotensins",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Antacids",
+     "title": "Antacids",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Antagonism",
      "title": "Antagonism",
      "easy": 0,
@@ -21990,12 +22070,76 @@
      "unrated": 5
     },
     {
+     "id": "Antiemetics",
+     "title": "Antiemetics",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
+    },
+    {
+     "id": "Antifibrinolytics",
+     "title": "Antifibrinolytics",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Antiplatelet drugs",
+     "title": "Antiplatelet drugs",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Antispasmodics",
+     "title": "Antispasmodics",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Antithrombotic therapy",
+     "title": "Antithrombotic therapy",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
      "id": "Apparatus",
      "title": "Apparatus",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 5
+    },
+    {
+     "id": "ARBs",
+     "title": "ARBs",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "ARNIs",
+     "title": "ARNIs",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Atherosclerosis",
+     "title": "Atherosclerosis",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
     },
     {
      "id": "Autonomic pharmacology items (paper 1)",
@@ -22062,6 +22206,46 @@
      "unrated": 1
     },
     {
+     "id": "Blood pressure",
+     "title": "Blood pressure",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Blood supply",
+     "title": "Blood supply",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Calcium-channel blockers",
+     "title": "Calcium-channel blockers",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Carbonic anhydrase inhibitors",
+     "title": "Carbonic anhydrase inhibitors",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
+    },
+    {
+     "id": "Cardiac output",
+     "title": "Cardiac output",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Carriers",
      "title": "Carriers",
      "easy": 0,
@@ -22102,8 +22286,56 @@
      "unrated": 36
     },
     {
+     "id": "Class I",
+     "title": "Class I",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
+     "id": "Class III",
+     "title": "Class III",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Class IV",
+     "title": "Class IV",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Classes",
+     "title": "Classes",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
      "id": "Clearance",
      "title": "Clearance",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Clotting factors",
+     "title": "Clotting factors",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Coagulants",
+     "title": "Coagulants",
      "easy": 0,
      "medium": 0,
      "hard": 0,
@@ -22126,12 +22358,28 @@
      "unrated": 4
     },
     {
+     "id": "Compensation",
+     "title": "Compensation",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Concentration-time curve",
      "title": "Concentration-time curve",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 1
+    },
+    {
+     "id": "Conducting system",
+     "title": "Conducting system",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Decreased responsiveness",
@@ -22174,8 +22422,56 @@
      "unrated": 2
     },
     {
+     "id": "Desmopressin",
+     "title": "Desmopressin",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Diarrhoea",
+     "title": "Diarrhoea",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
+     "id": "Diazoxide",
+     "title": "Diazoxide",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Digoxin",
+     "title": "Digoxin",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
+     "id": "Digoxin toxicity",
+     "title": "Digoxin toxicity",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Disease",
      "title": "Disease",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Diuretics",
+     "title": "Diuretics",
      "easy": 0,
      "medium": 0,
      "hard": 0,
@@ -22214,6 +22510,14 @@
      "unrated": 3
     },
     {
+     "id": "Drug sites",
+     "title": "Drug sites",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
      "id": "Drug targets",
      "title": "Drug targets",
      "easy": 0,
@@ -22230,12 +22534,44 @@
      "unrated": 2
     },
     {
+     "id": "ECG",
+     "title": "ECG",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
      "id": "Elimination",
      "title": "Elimination",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 3
+    },
+    {
+     "id": "Emergencies",
+     "title": "Emergencies",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Emetics",
+     "title": "Emetics",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "ENaC blockers",
+     "title": "ENaC blockers",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
     },
     {
      "id": "End of semester, cholinergic items",
@@ -22252,6 +22588,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 2
+    },
+    {
+     "id": "Examination paper pages on gut and thyroid drugs",
+     "title": "Examination paper pages on gut and thyroid drugs",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 13
     },
     {
      "id": "Examination paper pages on kinetics, receptors and autonomic drugs",
@@ -22272,6 +22616,22 @@
     {
      "id": "Fibres",
      "title": "Fibres",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Fibrinolysis",
+     "title": "Fibrinolysis",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Fibrinolytics",
+     "title": "Fibrinolytics",
      "easy": 0,
      "medium": 0,
      "hard": 0,
@@ -22342,6 +22702,38 @@
      "unrated": 1
     },
     {
+     "id": "Gut pharmacology paper",
+     "title": "Gut pharmacology paper",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 40
+    },
+    {
+     "id": "Gut pharmacology trial 3",
+     "title": "Gut pharmacology trial 3",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 23
+    },
+    {
+     "id": "H. pylori",
+     "title": "H. pylori",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Haemostasis",
+     "title": "Haemostasis",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
      "id": "Half-life",
      "title": "Half-life",
      "easy": 0,
@@ -22350,8 +22742,40 @@
      "unrated": 4
     },
     {
+     "id": "Heparin",
+     "title": "Heparin",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
      "id": "Horner syndrome",
      "title": "Horner syndrome",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Hydralazine",
+     "title": "Hydralazine",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Hyperkalaemia",
+     "title": "Hyperkalaemia",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Hypokalaemia",
+     "title": "Hypokalaemia",
      "easy": 0,
      "medium": 0,
      "hard": 0,
@@ -22366,12 +22790,36 @@
      "unrated": 2
     },
     {
+     "id": "Individual drugs",
+     "title": "Individual drugs",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Induction",
      "title": "Induction",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 5
+    },
+    {
+     "id": "Infarction",
+     "title": "Infarction",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
+     "id": "Inflammation, autacoids and hormones paper",
+     "title": "Inflammation, autacoids and hormones paper",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Information",
@@ -22398,12 +22846,28 @@
      "unrated": 2
     },
     {
+     "id": "Inotropes",
+     "title": "Inotropes",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Interactions",
      "title": "Interactions",
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 2
+     "unrated": 3
+    },
+    {
+     "id": "Introduction",
+     "title": "Introduction",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
     },
     {
      "id": "Introductory pharmacology trial paper, 2023",
@@ -22462,6 +22926,14 @@
      "unrated": 5
     },
     {
+     "id": "Laxatives",
+     "title": "Laxatives",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
      "id": "Lipid solubility",
      "title": "Lipid solubility",
      "easy": 0,
@@ -22470,12 +22942,28 @@
      "unrated": 1
     },
     {
+     "id": "Loop diuretics",
+     "title": "Loop diuretics",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 5
+    },
+    {
      "id": "Mechanism",
      "title": "Mechanism",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 2
+    },
+    {
+     "id": "Mechanisms",
+     "title": "Mechanisms",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Metabolism",
@@ -22492,6 +22980,30 @@
      "medium": 0,
      "hard": 0,
      "unrated": 16
+    },
+    {
+     "id": "Minoxidil",
+     "title": "Minoxidil",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Mucosal defence",
+     "title": "Mucosal defence",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Mucosal protection",
+     "title": "Mucosal protection",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
     },
     {
      "id": "Muscarinic drugs",
@@ -22518,6 +23030,22 @@
      "unrated": 2
     },
     {
+     "id": "Nausea and vomiting",
+     "title": "Nausea and vomiting",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Nephron",
+     "title": "Nephron",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
      "id": "Neuromuscular blockers",
      "title": "Neuromuscular blockers",
      "easy": 0,
@@ -22526,12 +23054,44 @@
      "unrated": 3
     },
     {
+     "id": "Newer anticoagulants",
+     "title": "Newer anticoagulants",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Newer drugs",
+     "title": "Newer drugs",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Nicotinic receptors",
      "title": "Nicotinic receptors",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 1
+    },
+    {
+     "id": "Nitrates",
+     "title": "Nitrates",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
+     "id": "Nitroprusside",
+     "title": "Nitroprusside",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
     },
     {
      "id": "Nomenclature",
@@ -22556,6 +23116,22 @@
      "medium": 0,
      "hard": 0,
      "unrated": 1
+    },
+    {
+     "id": "Osmotic diuretics",
+     "title": "Osmotic diuretics",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Other agents",
+     "title": "Other agents",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Other routes",
@@ -22614,6 +23190,14 @@
      "unrated": 1
     },
     {
+     "id": "PHARM 482 examination pages (brain, inflammation, gut and infection drugs)",
+     "title": "PHARM 482 examination pages (brain, inflammation, gut and infection drugs)",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "PHARM 587 autonomic question booklet",
      "title": "PHARM 587 autonomic question booklet",
      "easy": 0,
@@ -22652,6 +23236,22 @@
      "medium": 0,
      "hard": 0,
      "unrated": 2
+    },
+    {
+     "id": "Platelets",
+     "title": "Platelets",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
+    },
+    {
+     "id": "Potassium-channel activators",
+     "title": "Potassium-channel activators",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
     },
     {
      "id": "Preparation",
@@ -22710,6 +23310,22 @@
      "unrated": 2
     },
     {
+     "id": "Renin",
+     "title": "Renin",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Renin inhibitors",
+     "title": "Renin inhibitors",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
      "id": "Responses",
      "title": "Responses",
      "easy": 0,
@@ -22758,12 +23374,28 @@
      "unrated": 35
     },
     {
+     "id": "Second semester paper",
+     "title": "Second semester paper",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 8
+    },
+    {
      "id": "Selectivity",
      "title": "Selectivity",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 2
+    },
+    {
+     "id": "SGLT2 inhibitors",
+     "title": "SGLT2 inhibitors",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Signalling",
@@ -22787,7 +23419,15 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 29
+     "unrated": 102
+    },
+    {
+     "id": "SMS 372 and SSM 392 papers",
+     "title": "SMS 372 and SSM 392 papers",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
     },
     {
      "id": "Sources",
@@ -22806,12 +23446,36 @@
      "unrated": 1
     },
     {
+     "id": "Special groups",
+     "title": "Special groups",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
      "id": "Specificity",
      "title": "Specificity",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 1
+    },
+    {
+     "id": "Stomach",
+     "title": "Stomach",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "Strategy",
+     "title": "Strategy",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
     },
     {
      "id": "Subdivisions",
@@ -22830,12 +23494,36 @@
      "unrated": 4
     },
     {
+     "id": "Symptoms",
+     "title": "Symptoms",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Synthesis",
      "title": "Synthesis",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 5
+    },
+    {
+     "id": "Systems Pharmacology 2 mid-semester",
+     "title": "Systems Pharmacology 2 mid-semester",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
+    },
+    {
+     "id": "Systems Pharmacology mid-semester (autacoids, diuretics, lungs, blood, lipids)",
+     "title": "Systems Pharmacology mid-semester (autacoids, diuretics, lungs, blood, lipids)",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 31
     },
     {
      "id": "Targets",
@@ -22852,6 +23540,30 @@
      "medium": 0,
      "hard": 0,
      "unrated": 2
+    },
+    {
+     "id": "Thiazides",
+     "title": "Thiazides",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 6
+    },
+    {
+     "id": "Thrombosis",
+     "title": "Thrombosis",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Tolerance",
+     "title": "Tolerance",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
     },
     {
      "id": "Tone",
@@ -22886,6 +23598,22 @@
      "unrated": 1
     },
     {
+     "id": "Treatment",
+     "title": "Treatment",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
+     "id": "Types of angina",
+     "title": "Types of angina",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 5
+    },
+    {
      "id": "Tyramine",
      "title": "Tyramine",
      "easy": 0,
@@ -22916,6 +23644,30 @@
      "medium": 0,
      "hard": 0,
      "unrated": 3
+    },
+    {
+     "id": "Vasodilators",
+     "title": "Vasodilators",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
+     "id": "Vitamin K",
+     "title": "Vitamin K",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "Vitamin K antagonists",
+     "title": "Vitamin K antagonists",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
     },
     {
      "id": "Volume of distribution",
@@ -22971,14 +23723,14 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 3
+     "unrated": 7
     }
    ]
   },
   {
    "id": "hb3pharm2",
    "name": "Pharmacology II",
-   "total": 1244,
+   "total": 866,
    "topics": [
     {
      "id": "Academic board combined paper (CNS, pituitary, pharmacogenomics)",
@@ -22989,340 +23741,12 @@
      "unrated": 63
     },
     {
-     "id": "ACE",
-     "title": "ACE",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "ACE inhibitors",
-     "title": "ACE inhibitors",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 5
-    },
-    {
-     "id": "Acid secretion",
-     "title": "Acid secretion",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 5
-    },
-    {
-     "id": "Action potential",
-     "title": "Action potential",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Aldosterone antagonists",
-     "title": "Aldosterone antagonists",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "Amiodarone",
-     "title": "Amiodarone",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Angina",
-     "title": "Angina",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Angiotensins",
-     "title": "Angiotensins",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Antacids",
-     "title": "Antacids",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Antiemetics",
-     "title": "Antiemetics",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 4
-    },
-    {
-     "id": "Antifibrinolytics",
-     "title": "Antifibrinolytics",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Antiplatelet drugs",
-     "title": "Antiplatelet drugs",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Antispasmodics",
-     "title": "Antispasmodics",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Antithrombotic therapy",
-     "title": "Antithrombotic therapy",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "ARBs",
-     "title": "ARBs",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "ARNIs",
-     "title": "ARNIs",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Atherosclerosis",
-     "title": "Atherosclerosis",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Blood pressure",
-     "title": "Blood pressure",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Blood supply",
-     "title": "Blood supply",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Calcium-channel blockers",
-     "title": "Calcium-channel blockers",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Carbonic anhydrase inhibitors",
-     "title": "Carbonic anhydrase inhibitors",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 4
-    },
-    {
-     "id": "Cardiac output",
-     "title": "Cardiac output",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Class I",
-     "title": "Class I",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "Class III",
-     "title": "Class III",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Class IV",
-     "title": "Class IV",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Classes",
-     "title": "Classes",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Clotting factors",
-     "title": "Clotting factors",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Coagulants",
-     "title": "Coagulants",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Compensation",
-     "title": "Compensation",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Conducting system",
-     "title": "Conducting system",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "Desmopressin",
-     "title": "Desmopressin",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Diarrhoea",
-     "title": "Diarrhoea",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "Diazoxide",
-     "title": "Diazoxide",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Digoxin",
-     "title": "Digoxin",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "Digoxin toxicity",
-     "title": "Digoxin toxicity",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Diuretics",
-     "title": "Diuretics",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Drug sites",
-     "title": "Drug sites",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "ECG",
-     "title": "ECG",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "Emergencies",
-     "title": "Emergencies",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Emetics",
-     "title": "Emetics",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "ENaC blockers",
-     "title": "ENaC blockers",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
      "id": "Examination paper pages on gut and thyroid drugs",
      "title": "Examination paper pages on gut and thyroid drugs",
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 15
+     "unrated": 2
     },
     {
      "id": "Ezetimibe",
@@ -23341,100 +23765,12 @@
      "unrated": 2
     },
     {
-     "id": "Fibrinolysis",
-     "title": "Fibrinolysis",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Fibrinolytics",
-     "title": "Fibrinolytics",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
      "id": "Gut pharmacology paper",
      "title": "Gut pharmacology paper",
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 42
-    },
-    {
-     "id": "Gut pharmacology trial 3",
-     "title": "Gut pharmacology trial 3",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 23
-    },
-    {
-     "id": "H. pylori",
-     "title": "H. pylori",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Haemostasis",
-     "title": "Haemostasis",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Heparin",
-     "title": "Heparin",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "Hydralazine",
-     "title": "Hydralazine",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Hyperkalaemia",
-     "title": "Hyperkalaemia",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Hypokalaemia",
-     "title": "Hypokalaemia",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Individual drugs",
-     "title": "Individual drugs",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
      "unrated": 2
-    },
-    {
-     "id": "Infarction",
-     "title": "Infarction",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
     },
     {
      "id": "Inflammation, autacoids and hormones paper",
@@ -23442,39 +23778,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 87
-    },
-    {
-     "id": "Inotropes",
-     "title": "Inotropes",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Interactions",
-     "title": "Interactions",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Introduction",
-     "title": "Introduction",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Laxatives",
-     "title": "Laxatives",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
+     "unrated": 84
     },
     {
      "id": "Lipid-lowering drugs",
@@ -23493,22 +23797,6 @@
      "unrated": 1
     },
     {
-     "id": "Loop diuretics",
-     "title": "Loop diuretics",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 5
-    },
-    {
-     "id": "Mechanisms",
-     "title": "Mechanisms",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
      "id": "Mid-semester, 2024/25",
      "title": "Mid-semester, 2024/25",
      "easy": 0,
@@ -23517,60 +23805,12 @@
      "unrated": 11
     },
     {
-     "id": "Minoxidil",
-     "title": "Minoxidil",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Mucosal defence",
-     "title": "Mucosal defence",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Mucosal protection",
-     "title": "Mucosal protection",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Nausea and vomiting",
-     "title": "Nausea and vomiting",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Nephron",
-     "title": "Nephron",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Newer anticoagulants",
-     "title": "Newer anticoagulants",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
      "id": "Newer drugs",
      "title": "Newer drugs",
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 3
+     "unrated": 1
     },
     {
      "id": "Niacin",
@@ -23579,38 +23819,6 @@
      "medium": 0,
      "hard": 0,
      "unrated": 2
-    },
-    {
-     "id": "Nitrates",
-     "title": "Nitrates",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "Nitroprusside",
-     "title": "Nitroprusside",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Osmotic diuretics",
-     "title": "Osmotic diuretics",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Other agents",
-     "title": "Other agents",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
     },
     {
      "id": "PHARM 382 examination pages (alcohol, drugs of abuse, brain and hormone drugs)",
@@ -23634,39 +23842,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 67
-    },
-    {
-     "id": "Platelets",
-     "title": "Platelets",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 4
-    },
-    {
-     "id": "Potassium-channel activators",
-     "title": "Potassium-channel activators",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Renin",
-     "title": "Renin",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Renin inhibitors",
-     "title": "Renin inhibitors",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
+     "unrated": 65
     },
     {
      "id": "Rx 25 mid-semester trial",
@@ -23682,7 +23858,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 112
+     "unrated": 104
     },
     {
      "id": "Sequestrants",
@@ -23693,20 +23869,12 @@
      "unrated": 1
     },
     {
-     "id": "SGLT2 inhibitors",
-     "title": "SGLT2 inhibitors",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
      "id": "SMS 371 paper",
      "title": "SMS 371 paper",
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 92
+     "unrated": 19
     },
     {
      "id": "SMS 372 and SSM 392 papers",
@@ -23714,15 +23882,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 129
-    },
-    {
-     "id": "Special groups",
-     "title": "Special groups",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
+     "unrated": 128
     },
     {
      "id": "Statins",
@@ -23733,36 +23893,12 @@
      "unrated": 5
     },
     {
-     "id": "Stomach",
-     "title": "Stomach",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Strategy",
-     "title": "Strategy",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "Symptoms",
-     "title": "Symptoms",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
      "id": "Systems Pharmacology 2 mid-semester",
      "title": "Systems Pharmacology 2 mid-semester",
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 30
+     "unrated": 26
     },
     {
      "id": "Systems Pharmacology II mid-semester",
@@ -23778,79 +23914,7 @@
      "easy": 0,
      "medium": 0,
      "hard": 0,
-     "unrated": 73
-    },
-    {
-     "id": "Thiazides",
-     "title": "Thiazides",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 6
-    },
-    {
-     "id": "Thrombosis",
-     "title": "Thrombosis",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Tolerance",
-     "title": "Tolerance",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Treatment",
-     "title": "Treatment",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "Types of angina",
-     "title": "Types of angina",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 5
-    },
-    {
-     "id": "Vasodilators",
-     "title": "Vasodilators",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "Vitamin K",
-     "title": "Vitamin K",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "Vitamin K antagonists",
-     "title": "Vitamin K antagonists",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 4
-    },
-    {
-     "id": "β-blockers",
-     "title": "β-blockers",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 4
+     "unrated": 42
     }
    ]
   },

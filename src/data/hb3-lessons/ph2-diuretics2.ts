@@ -6,7 +6,9 @@ const DECK = 'Renal Pharmacology: Diuretics (Prof. Eric Boakye-Gyasi, 2026)';
 
 export const ph2Diuretics2: Hb1Lesson = {
   id: 'hb3pharm2-diuretics2',
-  order: 2,
+  order: 26,
+  course: 'hb3pharm1',
+  section: 'Cardiovascular and Renal Pharmacology',
   pastTopics: ['renal'],
   title: 'Diuretics 2: Loop, Potassium-Sparing and Osmotic Diuretics',
   summary: 'Prof. Eric Boakye-Gyasi · Loop diuretics, hypokalaemia and its treatment, spironolactone and eplerenone, amiloride and triamterene, osmotic diuretics and mannitol, the vaptans, uses of diuretics, diuretic resistance, changing urine pH, hyperphosphataemia and hyperkalaemia',

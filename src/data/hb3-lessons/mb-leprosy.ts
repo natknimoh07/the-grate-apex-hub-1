@@ -5,12 +5,12 @@ import { box, check, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3
 
 export const mbLeprosy: Hb1Lesson = {
   id: 'hb3micro-leprosy',
-  order: 25,
-  section: 'Mycobacteria',
-  title: 'Leprosy and Buruli Ulcer',
-  summary: 'An organism that will not grow in vitro, the two ends of leprosy, nerve damage and deformity, multidrug therapy, and mycolactone',
+  order: 23,
+  section: 'Mycobacteria, Actinomyces and Nocardia',
+  title: 'Leprosy, Buruli Ulcer, Actinomyces and Nocardia',
+  summary: 'An organism that will not grow in vitro, the two ends of leprosy, nerve damage and deformity, multidrug therapy, mycolactone, and the branching bacteria Actinomyces and Nocardia',
   minutes: 12,
-  source: 'Mycobacterium leprae; Mycobacterium ulcerans',
+  source: 'Mycobacterium leprae; Mycobacterium ulcerans; Mycology (actinomycosis and nocardiosis)',
   quizId: 'mlp',
   quizName: 'Topic Review — Leprosy and Buruli Ulcer',
   sections: [
@@ -82,6 +82,15 @@ export const mbLeprosy: Hb1Lesson = {
       p('<b>Treatment</b> is by antibiotics, surgery, or both; several drugs are active in the test tube, but none reliably works alone.'),
       check('The lecture says <i>M. leprae</i> and <i>M. ulcerans</i> are “aerobic rod-shaped” and Gram-positive. They are <b>acid-fast</b> organisms whose wall is of the Gram-positive kind; the Gram stain itself is not used for them, and <i>M. ulcerans</i> grows best at a <b>low temperature</b>, 30–33 °C, not at 37 °C.'),
     ),
+    sec('myc-actino', 'Actinomycosis and nocardiosis', 'Branching bacteria that look like fungi',
+      lede('<mark>The deck places two diseases of branching <b>bacteria</b> beside the mycoses because they behave like them: <b>actinomycosis</b> and <b>nocardiosis</b>.</mark>'),
+      table(['', 'Actinomycosis', 'Nocardiosis'],
+        ['<b>Organism</b>', '<i>Actinomyces israelii</i> (commonest); Gram-positive branching organisms; the anaerobic forms are <b>normal mouth flora</b>; some live in soil', '<i>Nocardia asteroides</i>, <i>N. brasiliensis</i> and <i>Streptomyces</i>; <b>Nocardia is acid-fast</b>, <i>Streptomyces</i> is not'],
+        ['<b>Disease</b>', 'A hard, painless, slowly growing swelling that later <b>drains pus</b> and does not disseminate; face, neck, tongue, jaw, and the pelvis in women, abdomen and appendix', 'Lung infection (pneumonia) first, then abscess, sinus tract or cavity, then spread to the <b>brain and kidneys</b>; pus with granules'],
+        ['<b>Diagnosis</b>', 'Pus, sinus tract, sputum, biopsy; <b>sulphur granules</b>; Gram-positive branching rods in Y or V shapes', 'Sputum and pus; Gram stain shows coccal and rod forms; <b>acid-fast stain</b>; grows on most media'],
+        ['<b>Treatment</b>', '<b>Penicillin</b>', '<b>Sulphonamides</b> such as co-trimoxazole (trimethoprim–sulphamethoxazole), and surgical drainage'],
+      ),
+    ),
   ],
   extras: points(
     '<i>M. leprae</i> cannot be grown in vitro.',
@@ -103,5 +112,7 @@ export const mbLeprosy: Hb1Lesson = {
     ['Buruli ulcer typically begins as', 'A painless swelling of the skin', ['A painful red ulcer with ragged edges', 'A numb pale patch over a nerve', 'Blisters that peel in sheets'], 'It ulcerates within weeks.', 'Buruli ulcer'],
     ['Buruli ulcer is confirmed by real-time PCR for', 'The IS2404 sequence', ['The katG gene', 'The MPT64 antigen', 'The ESAT-6 protein'], 'It is the usual molecular test.', 'Buruli ulcer'],
     ['<i>Mycobacterium ulcerans</i> is cultured at', '30 to 33 °C', ['37 °C as for other mycobacteria', '42 °C as for campylobacters', 'Room temperature of 22 °C'], 'It grows in the cooler skin.', 'Buruli ulcer'],
+    ['Actinomycosis is treated with', 'Penicillin', ['Sulphonamides', 'Amphotericin B', 'Terbinafine'], 'Nocardiosis is the one treated with sulphonamides.', 'Actinomycosis and nocardiosis'],
+    ['Which organism is acid-fast?', '<i>Nocardia</i>', ['<i>Actinomyces israelii</i>', '<i>Streptomyces</i>', '<i>Candida albicans</i>'], 'Streptomyces is not acid-fast.', 'Actinomycosis and nocardiosis'],
   ],
 };

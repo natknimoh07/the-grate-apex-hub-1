@@ -6,7 +6,9 @@ const DECK = 'Pharmacology of Coagulants and Anticoagulants (Mr Ebenezer Ahenkan
 
 export const ph2Coag2: Hb1Lesson = {
   id: 'hb3pharm2-coag2',
-  order: 6,
+  order: 34,
+  course: 'hb3pharm1',
+  section: 'Coagulants and Anticoagulants',
   pastTopics: ['blood'],
   title: 'Anticoagulants, Antiplatelet Drugs and Fibrinolytics',
   summary: 'Mr Ebenezer Ahenkan · Warfarin and the other vitamin K antagonists, INR and interactions, heparin, low molecular weight heparins, factor Xa inhibitors, direct thrombin inhibitors, antiplatelet drugs, calcium removers for blood collection, fibrinolytics and the antifibrinolytics',

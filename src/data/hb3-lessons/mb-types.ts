@@ -6,7 +6,7 @@ import { box, check, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3
 export const mbTypes: Hb1Lesson = {
   id: 'hb3micro-types',
   order: 1,
-  section: 'The basics',
+  section: 'Introduction and Tools of Microbiology',
   title: 'Kinds of Bacteria, the Gram Stain and the Ziehl–Neelsen Stain',
   summary: 'Prof. P. K. Feglo · shape and arrangement, the two cell walls, how each stain works, and a map of the important bacteria',
   minutes: 11,

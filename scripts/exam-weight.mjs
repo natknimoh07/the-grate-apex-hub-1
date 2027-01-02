@@ -31,7 +31,7 @@ const { plainText } = await import('@/data/legacy-questions');
 
 const courses = {};
 const put = (course, lesson, title, section, body) => (courses[course] ??= []).push({ lesson, title, section, text: body, bag: new Set(words(`${section} ${body}`)), n: body.split(/\s+/).length });
-for (const l of HB1_LOCAL_LESSONS) for (const s of l.sections) put(l.id.split('-')[0], l.id, l.title, s.title, texts(s.blocks).join(' ').replace(/<[^>]+>/g, ' '));
+for (const l of HB1_LOCAL_LESSONS) for (const s of l.sections) put(l.course ?? l.id.split('-')[0], l.id, l.title, s.title, texts(s.blocks).join(' ').replace(/<[^>]+>/g, ' '));
 for (const [subject, course] of [['anatomy', 'hb2-anatomy'], ['biochemistry', 'hb2-biochemistry'], ['physiology', 'hb2-physiology']])
   for (const t of getSubjectTopics(subject)) for (const l of t.lessons) for (const c of l.chunks) put(course, l.id, `${t.title}: ${l.title}`, c.title, texts({ a: c.teach, b: c.paragraphs, c: c.steps, d: c.terms, e: c.table, f: c.keyPoints }).join(' '));
 

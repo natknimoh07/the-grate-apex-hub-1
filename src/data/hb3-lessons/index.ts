@@ -23,12 +23,15 @@ import { mbPseudomonas } from '@/data/hb3-lessons/mb-pseudomonas';
 import { mbHaemophilus } from '@/data/hb3-lessons/mb-haemophilus';
 import { mbZoonoses } from '@/data/hb3-lessons/mb-zoonoses';
 import { mbTb } from '@/data/hb3-lessons/mb-tb';
+import { mbTbCare } from '@/data/hb3-lessons/mb-tbcare';
 import { mbLeprosy } from '@/data/hb3-lessons/mb-leprosy';
 import { mbSyphilis } from '@/data/hb3-lessons/mb-syphilis';
 import { mbLepto } from '@/data/hb3-lessons/mb-lepto';
 import { mbChlamydia } from '@/data/hb3-lessons/mb-chlamydia';
 import { mbVaginosis } from '@/data/hb3-lessons/mb-vaginosis';
 import { mbMycology } from '@/data/hb3-lessons/mb-mycology';
+import { mbMycoses } from '@/data/hb3-lessons/mb-mycoses';
+import { mbOpportunistic } from '@/data/hb3-lessons/mb-opportunistic';
 import { mbAntifungals } from '@/data/hb3-lessons/mb-antifungals';
 import { pzIntro } from '@/data/hb3-lessons/pz-parasites';
 import { pzGut } from '@/data/hb3-lessons/pz-amoebae';
@@ -241,7 +244,7 @@ export const HB3_LESSONS: Hb1Lesson[] = [
   mbTypes, mbGrowth, mbControl, mbAntibiotics, mbGenetics,
   mbPathogenicity, mbStaph, mbStrep, mbNeisseria, mbRods,
   mbTetanus, mbGangrene, mbEnterobact, mbSalmonella, mbVibrio,
-  mbCampylo, mbPseudomonas, mbHaemophilus, mbZoonoses, mbTb,
+  mbCampylo, mbPseudomonas, mbHaemophilus, mbZoonoses, mbTb, mbTbCare,
   mbLeprosy, mbSyphilis, mbLepto, mbChlamydia, mbVaginosis,
-  mbMycology, mbAntifungals,
+  mbMycology, mbMycoses, mbOpportunistic, mbAntifungals,
 ];

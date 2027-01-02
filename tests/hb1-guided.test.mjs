@@ -16,7 +16,7 @@ const bank = (course) => {
 };
 
 const lessons = HB1_LOCAL_LESSONS.map((lesson) => {
-  const course = lesson.id.split('-')[0];
+  const course = lesson.course ?? lesson.id.split('-')[0];
   const mine = new Set(HB1_PRACTICE_IDS[lesson.id] ?? []);
   const questions = bank(course).filter((q) => mine.has(q.id)).map((q) => toQuestion(q, { course, lessonId: lesson.id, concept: q.t ?? '' }));
   const body = hb1LessonBody(lesson);

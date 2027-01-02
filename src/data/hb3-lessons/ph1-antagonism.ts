@@ -6,7 +6,8 @@ const DECK = 'Principles of Drug Action, Part 4: Quantitative Drug-Receptor Inte
 
 export const ph1Antagonism: Hb1Lesson = {
   id: 'hb3pharm1-antagonism',
-  order: 5,
+  order: 12,
+  section: 'Principles of Drug Action',
   title: 'Antagonism, Selectivity, Drug Safety and Tolerance',
   summary: 'Dr George Ainooson · Types of antagonism, competitive, non-competitive and uncompetitive antagonists, selectivity and specificity, the therapeutic window and index, and desensitisation, tachyphylaxis, tolerance and resistance',
   minutes: 12,

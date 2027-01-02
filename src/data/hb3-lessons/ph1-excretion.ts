@@ -6,7 +6,8 @@ const DECK = 'General Introductory Pharmacology: Pharmacokinetics (Dr Arnold For
 
 export const ph1Excretion: Hb1Lesson = {
   id: 'hb3pharm1-excretion',
-  order: 12,
+  order: 8,
+  section: 'General and Introductory Pharmacology',
   title: 'Drug Excretion, Clearance and Half-Life',
   summary: 'Dr Arnold Forkuo Donkor · Elimination, renal and minor routes of excretion, biliary excretion and molecular weight, renal clearance, plasma half-life and how many half-lives clear a drug, and first-order and zero-order kinetics',
   minutes: 9,

@@ -4,8 +4,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbZoonoses: Hb1Lesson = {
   id: 'hb3micro-zoonoses',
-  order: 23,
-  section: 'Parvobacteria',
+  order: 25,
+  section: 'Parvobacteria and Bacterial Vaginosis',
   title: 'Parvobacteria 2: <i>Brucella</i>, <i>Francisella</i>, <i>Pasteurella</i> and <i>Legionella</i>',
   summary: 'Undulant fever from milk, the agglutination tests and their traps, tularaemia, animal bites, and the air conditioner',
   minutes: 12,

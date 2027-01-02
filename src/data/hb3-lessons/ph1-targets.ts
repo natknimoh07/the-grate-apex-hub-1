@@ -6,7 +6,8 @@ const DECK = 'Principles of Drug Action, Part 2: Targets of Drug Action (Dr Geor
 
 export const ph1Targets: Hb1Lesson = {
   id: 'hb3pharm1-targets',
-  order: 2,
+  order: 9,
+  section: 'Principles of Drug Action',
   title: 'Targets of Drug Action',
   summary: 'Dr George Ainooson · Receptors, ion channels, enzymes and transporters, and the other things drugs act on: structural proteins, nucleic acids, membranes, fluid compartments and pH',
   minutes: 11,

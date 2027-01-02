@@ -4,8 +4,8 @@ import type { Hb1Lesson } from '@/data/hb1-lessons';
 
 export const mbAntifungals: Hb1Lesson = {
   id: 'hb3micro-antifungals',
-  order: 27,
-  section: 'Fungi',
+  order: 30,
+  section: 'Mycology',
   title: 'Antifungal Drugs',
   summary: 'Ergosterol, the wall and the nucleic acids: where each group of antifungals strikes, and what it is used for',
   minutes: 11,

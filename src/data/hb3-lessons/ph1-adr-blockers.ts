@@ -6,7 +6,8 @@ const DECK = 'Autonomic Pharmacology: Adrenergic Pharmacology (Prof. Eric Boakye
 
 export const ph1AdrBlockers: Hb1Lesson = {
   id: 'hb3pharm1-adr-blockers',
-  order: 20,
+  order: 19,
+  section: 'Pharmacology of Neuroeffector Systems',
   title: 'Adrenergic Antagonists: α- and β-Blockers',
   summary: 'Prof. Eric Boakye-Gyasi · Classes and selectivity of adrenoceptor antagonists, phenoxybenzamine, phentolamine and the prazosin group, uses in hypertension, phaeochromocytoma and prostatic enlargement, α2 blockers and yohimbine, adrenaline reversal, β-blocker generations, ISA, lipid solubility, vasodilating β-blockers, actions, uses, unwanted effects and the lecture\'s graph questions',
   minutes: 15,

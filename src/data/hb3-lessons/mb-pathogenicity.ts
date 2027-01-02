@@ -6,7 +6,7 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 export const mbPathogenicity: Hb1Lesson = {
   id: 'hb3micro-pathogenicity',
   order: 6,
-  section: 'The basics',
+  section: 'Normal Flora and Host Defence',
   title: 'Normal Flora and How Bacteria Cause Disease',
   summary: 'Residents and visitors, attaching, invading, escaping the phagocyte, exotoxin and endotoxin, carriers',
   minutes: 11,

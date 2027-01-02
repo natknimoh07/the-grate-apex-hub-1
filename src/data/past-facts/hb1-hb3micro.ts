@@ -268,11 +268,14 @@ export const HB1_HB3MICRO_FACTS: PastFactsByLesson = {
   ],
   'hb3micro-mycology': [
     fact('6f68ed1b 181acaa8 b2ff9583', 'Fungi live as single cells (yeasts) or filaments (moulds) and stain Gram positive. Most of medical importance grow easily but slowly, best a little below 37°C; dermatophytes grow at 25°C over more than five days.'),
+  ],
+  'hb3micro-mycoses': [
     fact('13a9a44b 20231a70', 'Dermatophytes are moulds of three genera (Trichophyton, Microsporum, Epidermophyton) that colonise and digest keratin. They keep one form and make two main kinds of asexual spore, macroconidia and microconidia.'),
     fact('8ad1cae5', 'Sporothrix schenckii, found in soil and on plants, causes a subcutaneous fungal infection after a prick.'),
     fact('23a00056', 'Systemic mycoses are mainly caused by dimorphic fungi, and by yeasts such as Cryptococcus, and are usually caught by breathing in the fungus.'),
-    fact('1942911f 6d021117', 'Candida overgrows when skin stays moist, after long courses of antibiotics, with catheters and with immunosuppressive drugs, and it can be passed on sexually.'),
-    fact('4e1781c0', 'Hyphae in sputum point to aspergillosis. Dimorphic fungi appear as yeasts or spherules in the body.'),
     fact('5c3a7ddc', 'Systemic mycoses such as histoplasmosis are mostly due to dimorphic fungi, start when spores are breathed in, and can be fatal without treatment once they spread.'),
   ],
-};
+  'hb3micro-opportunistic': [
+    fact('1942911f 6d021117', 'Candida overgrows when skin stays moist, after long courses of antibiotics, with catheters and with immunosuppressive drugs, and it can be passed on sexually.'),
+    fact('4e1781c0', 'Hyphae in sputum point to aspergillosis. Dimorphic fungi appear as yeasts or spherules in the body.'),
+  ],};

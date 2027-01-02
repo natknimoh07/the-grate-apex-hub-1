@@ -6,7 +6,8 @@ const DECK = 'General Introductory Pharmacology: Pharmacokinetics (Dr Arnold For
 
 export const ph1PkBasics: Hb1Lesson = {
   id: 'hb3pharm1-pk-basics',
-  order: 6,
+  order: 2,
+  section: 'General and Introductory Pharmacology',
   title: 'Pharmacology Terms, Drug Names and Drug Information',
   summary: 'Dr Arnold Forkuo Donkor · Definitions, the subdivisions of pharmacology, sources of drugs, drug discovery and its phases, withdrawn drugs, chemical, generic, official and trade names, pharmacopoeias, and the dose that makes the poison',
   minutes: 10,

@@ -6,7 +6,8 @@ const DECK = 'General Introductory Pharmacology: Pharmacokinetics (Dr Arnold For
 
 export const ph1Metabolism: Hb1Lesson = {
   id: 'hb3pharm1-metabolism',
-  order: 10,
+  order: 6,
+  section: 'General and Introductory Pharmacology',
   title: 'Drug Metabolism: Phase I and Phase II',
   summary: 'Dr Arnold Forkuo Donkor · Xenobiotics, what metabolism does (ending action, activating prodrugs, toxicity, cancer), phase I oxidation by cytochrome P450, reduction and hydrolysis, phase II conjugation, metabolism in the young and old, genetic differences, first-pass metabolism and the enterohepatic circulation',
   minutes: 14,

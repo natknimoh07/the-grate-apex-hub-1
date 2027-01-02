@@ -4,7 +4,9 @@ import { box, lede, ol, p, points, sec, table, ul } from '@/data/hb3-lessons/blo
 
 export const ph2Git2: Hb1Lesson = {
   id: 'hb3pharm2-git2',
-  order: 8,
+  order: 22,
+  course: 'hb3pharm1',
+  section: 'Gastrointestinal Pharmacology',
   pastTopics: ['gi'],
   title: 'Antiemetics, Motility Drugs, Laxatives and Antidiarrhoeals',
   summary: 'Prof. Cynthia Amaning Danquah · Nausea and vomiting and the CTZ, emetics, H1 antihistamines, phenothiazines, dopamine and 5-HT3 antagonists, motility stimulants, antispasmodics, the four groups of laxatives, and the treatment of diarrhoea',

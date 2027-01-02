@@ -6,7 +6,9 @@ const DECK = 'Control and Modification of Arterial Blood Pressure (Prof. Eric Bo
 
 export const ph2Vasodilators: Hb1Lesson = {
   id: 'hb3pharm2-vasodilators',
-  order: 4,
+  order: 24,
+  course: 'hb3pharm1',
+  section: 'Cardiovascular and Renal Pharmacology',
   title: 'Direct Vasodilators and Treating Hypertension',
   summary: 'Prof. Eric Boakye-Gyasi · Hydralazine, minoxidil, sodium nitroprusside and diazoxide, compensatory responses, monotherapy and stepped care, choosing a drug for the patient, the 2014 guideline, hypertensive emergencies and urgencies, isolated systolic hypertension, and hypertension in the elderly, diabetes, renal disease, pregnancy, children and surgery',
   minutes: 14,

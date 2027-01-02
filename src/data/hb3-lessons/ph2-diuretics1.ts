@@ -6,7 +6,9 @@ const DECK = 'Renal Pharmacology: Diuretics (Prof. Eric Boakye-Gyasi, 2026)';
 
 export const ph2Diuretics1: Hb1Lesson = {
   id: 'hb3pharm2-diuretics1',
-  order: 1,
+  order: 25,
+  course: 'hb3pharm1',
+  section: 'Cardiovascular and Renal Pharmacology',
   pastTopics: ['renal'],
   title: 'Diuretics 1: The Nephron, Carbonic Anhydrase Inhibitors, SGLT2 Inhibitors and Thiazides',
   summary: 'Prof. Eric Boakye-Gyasi · What diuretics do, sodium handling along the nephron, carbonic anhydrase inhibitors, SGLT2 inhibitors, and thiazide and thiazide-like diuretics: mechanism, calcium and diabetes insipidus, blood pressure, kinetics, uses and adverse effects',

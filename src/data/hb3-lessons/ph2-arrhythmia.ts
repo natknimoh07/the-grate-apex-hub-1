@@ -6,7 +6,9 @@ const DECK = 'Cardiovascular Pharmacology (Dr Arnold Forkuo Donkor, 2025)';
 
 export const ph2Arrhythmia: Hb1Lesson = {
   id: 'hb3pharm2-arrhythmia',
-  order: 13,
+  order: 27,
+  course: 'hb3pharm1',
+  section: 'Cardiovascular and Renal Pharmacology',
   title: 'Arrhythmias: How the Heart Beats and Goes Wrong',
   summary: 'Dr Arnold Forkuo Donkor · Causes of arrhythmia, ion channels and pumps, the kinds of cardiac cell, the conducting system, the action potential, the ECG, and delayed afterdepolarisations, reentry, abnormal automaticity and heart block',
   minutes: 13,

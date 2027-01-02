@@ -6,7 +6,8 @@ const DECK = 'Autonomic Pharmacology: Adrenergic Pharmacology (Prof. Eric Boakye
 
 export const ph1Sympathomimetics: Hb1Lesson = {
   id: 'hb3pharm1-sympathomimetics',
-  order: 19,
+  order: 18,
+  section: 'Pharmacology of Neuroeffector Systems',
   title: 'Adrenergic Agonists (Sympathomimetics)',
   summary: 'Prof. Eric Boakye-Gyasi · Direct, indirect and mixed sympathomimetics, receptor selectivity, α and β agonists and their uses, the baroreceptor reflex, adrenaline, noradrenaline, dopamine, phenylephrine, clonidine, dexmedetomidine, methyldopa, isoprenaline, dobutamine, fenoldopam, terbutaline and ephedrine, therapeutic uses, Horner syndrome and the lecture\'s questions',
   minutes: 15,

@@ -4,8 +4,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbEnterobact: Hb1Lesson = {
   id: 'hb3micro-enterobact',
-  order: 17,
-  section: 'Enterobacterales',
+  order: 13,
+  section: 'Gram-negative Bacilli',
   title: 'Enterobacteriaceae 1: <i>E. coli</i>, <i>Klebsiella</i> and <i>Proteus</i>',
   summary: 'O, H, K and Vi antigens, lactose on MacConkey, IMViC, the diarrhoeal <i>E. coli</i>, swarming <i>Proteus</i>, ESBL and carbapenem resistance',
   minutes: 13,

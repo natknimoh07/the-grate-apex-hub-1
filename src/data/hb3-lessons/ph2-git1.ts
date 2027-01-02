@@ -6,7 +6,9 @@ const DECK = 'Pharmacology of the Digestive System (Prof. Cynthia Amaning Danqua
 
 export const ph2Git1: Hb1Lesson = {
   id: 'hb3pharm2-git1',
-  order: 7,
+  order: 21,
+  course: 'hb3pharm1',
+  section: 'Gastrointestinal Pharmacology',
   pastTopics: ['gi'],
   title: 'Peptic Ulcer and Reflux: Drugs for Acid',
   summary: 'Prof. Cynthia Amaning Danquah · Stomach secretions, mucosal protection, control of acid secretion, peptic ulcer and GORD, H2 antagonists, proton pump inhibitors, antimuscarinics, misoprostol, chelates, antacids, alginates and H. pylori eradication',

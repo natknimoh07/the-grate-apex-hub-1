@@ -6,7 +6,8 @@ const DECK = 'General Introductory Pharmacology: Pharmacokinetics (Dr Arnold For
 
 export const ph1PkMovement: Hb1Lesson = {
   id: 'hb3pharm1-pk-movement',
-  order: 7,
+  order: 3,
+  section: 'General and Introductory Pharmacology',
   title: 'How Drugs Move: Properties, Ionisation and Permeation',
   summary: 'Dr Arnold Forkuo Donkor · ADME, molecular size, solubility, chirality, ionisation and the Henderson-Hasselbalch equation, partition coefficient and Lipinski\'s rule, drug binding forces, passive diffusion and Fick\'s law, ion trapping and urine pH, carriers and pinocytosis',
   minutes: 14,

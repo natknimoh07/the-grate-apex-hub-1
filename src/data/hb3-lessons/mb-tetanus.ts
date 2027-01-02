@@ -5,7 +5,7 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 export const mbTetanus: Hb1Lesson = {
   id: 'hb3micro-tetanus',
   order: 9,
-  section: 'Anaerobes and the clostridia',
+  section: 'Clostridia and Other Anaerobes',
   title: 'Clostridia 1: Anaerobes, Tetanus and Botulism',
   summary: 'Why anaerobes die in air, spore position, tetanospasmin and lockjaw, the four kinds of botulism',
   minutes: 13,

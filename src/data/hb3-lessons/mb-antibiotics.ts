@@ -5,8 +5,8 @@ import { box, check, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3
 
 export const mbAntibiotics: Hb1Lesson = {
   id: 'hb3micro-antibiotics',
-  order: 4,
-  section: 'The basics',
+  order: 5,
+  section: 'Genetics, Sterilisation and Antimicrobials',
   title: 'Antibiotics, Resistance and Susceptibility Testing',
   summary: 'Prof. P. K. Feglo · targets, four ways to resist, ESBL, disc diffusion step by step, MIC and breakpoints',
   minutes: 13,

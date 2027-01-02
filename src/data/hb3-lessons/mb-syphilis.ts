@@ -4,8 +4,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbSyphilis: Hb1Lesson = {
   id: 'hb3micro-syphilis',
-  order: 14,
-  section: 'Spirochaetes, Chlamydia and Mycoplasma',
+  order: 20,
+  section: 'Mycoplasma, Chlamydiae and Spirochaetes',
   title: 'Spirochaetes 1: Syphilis and Yaws',
   summary: 'An organism that cannot be grown, the stages of syphilis, congenital disease, screening and confirming tests, and yaws',
   minutes: 12,

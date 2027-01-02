@@ -6,7 +6,9 @@ const DECK = 'Control and Modification of Arterial Blood Pressure (Prof. Eric Bo
 
 export const ph2Raas: Hb1Lesson = {
   id: 'hb3pharm2-raas',
-  order: 3,
+  order: 23,
+  course: 'hb3pharm1',
+  section: 'Cardiovascular and Renal Pharmacology',
   title: 'Blood Pressure Control and the Renin-Angiotensin System',
   summary: 'Prof. Eric Boakye-Gyasi · Determinants and regulation of blood pressure, approaches to treating hypertension, renin and its control, angiotensinogen, ACE and ACE2, the angiotensins and their receptors, renin inhibitors, ACE inhibitors (captopril and the prodrugs) and angiotensin receptor blockers',
   minutes: 15,

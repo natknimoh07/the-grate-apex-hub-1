@@ -6,7 +6,8 @@ const DECK = 'Local Anaesthetics (Dr Aaron Opoku Antwi, 2026)';
 
 export const ph1La: Hb1Lesson = {
   id: 'hb3pharm1-la',
-  order: 16,
+  order: 20,
+  section: 'Membrane Stabilisers and Local Anaesthetics',
   title: 'Local Anaesthetics',
   summary: 'Dr Aaron Opoku Antwi · What local anaesthetics are, ideal properties, which nerve fibres are blocked first, uses, ester and amide chemistry, pKa and tissue pH, lipid solubility, vasoconstrictors, metabolism, sodium-channel block and use dependence, toxicity, the individual drugs and the techniques',
   minutes: 14,

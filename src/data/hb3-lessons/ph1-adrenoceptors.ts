@@ -6,7 +6,8 @@ const DECK = 'Autonomic Pharmacology: Adrenergic Pharmacology (Prof. Eric Boakye
 
 export const ph1Adrenoceptors: Hb1Lesson = {
   id: 'hb3pharm1-adrenoceptors',
-  order: 18,
+  order: 17,
+  section: 'Pharmacology of Neuroeffector Systems',
   title: 'Adrenoceptors',
   summary: 'Prof. Eric Boakye-Gyasi · α and β receptors and their agonist potency orders, α1, α2, β1, β2 and β3 subtypes, dopamine receptors, G-protein coupling and second messengers, presynaptic α2 feedback, the responses of each subtype, and biased agonists',
   minutes: 11,

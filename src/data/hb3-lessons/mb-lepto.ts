@@ -4,8 +4,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbLepto: Hb1Lesson = {
   id: 'hb3micro-lepto',
-  order: 15,
-  section: 'Spirochaetes, Chlamydia and Mycoplasma',
+  order: 19,
+  section: 'Mycoplasma, Chlamydiae and Spirochaetes',
   title: 'Spirochaetes 2: <i>Leptospira</i> and <i>Borrelia</i>',
   summary: 'Rats, flood water and protective boots; relapsing fever by louse and tick; Lyme disease and the ixodes tick',
   minutes: 11,

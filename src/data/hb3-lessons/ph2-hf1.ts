@@ -6,7 +6,9 @@ const DECK = 'Cardiovascular Pharmacology (Dr Arnold Forkuo Donkor, 2025)';
 
 export const ph2Hf1: Hb1Lesson = {
   id: 'hb3pharm2-hf1',
-  order: 11,
+  order: 29,
+  course: 'hb3pharm1',
+  section: 'Cardiovascular and Renal Pharmacology',
   title: 'Heart Failure: Diuretics and Digoxin',
   summary: 'Dr Arnold Forkuo Donkor · What heart failure is, its types, compensatory and neurohormonal changes, symptoms, goals and drug classes, diuretics, and the cardiac glycosides: actions, mechanism, toxicity and interactions',
   minutes: 15,

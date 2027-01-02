@@ -6,7 +6,7 @@ import { box, check, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3
 export const mbRods: Hb1Lesson = {
   id: 'hb3micro-rods',
   order: 12,
-  section: 'Gram-positive rods and oral flora',
+  section: 'Gram-positive Rods',
   title: 'Aerobic Gram-positive Rods: Anthrax, <i>B. cereus</i>, Diphtheria, <i>Listeria</i>',
   summary: 'Spores in the soil, the three forms of anthrax, fried rice and vomiting, the diphtheria membrane, listeriosis in pregnancy',
   minutes: 12,

@@ -6,7 +6,8 @@ const DECK = 'General Introductory Pharmacology: Pharmacokinetics (Dr Arnold For
 
 export const ph1Distribution: Hb1Lesson = {
   id: 'hb3pharm1-distribution',
-  order: 9,
+  order: 5,
+  section: 'General and Introductory Pharmacology',
   title: 'Drug Distribution and Volume of Distribution',
   summary: 'Dr Arnold Forkuo Donkor · What decides where a drug goes, blood flow, plasma protein binding and displacement, lipid solubility, size and ionisation, the blood-brain, placental and milk barriers, storage depots, volume of distribution, and the plasma concentration-time curve',
   minutes: 12,

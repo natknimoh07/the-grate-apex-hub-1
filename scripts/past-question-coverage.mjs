@@ -41,7 +41,7 @@ function blockTexts(blocks) {
 // course → { docs: [{ id, words:Set }], bankFile }
 const courses = new Map();
 for (const lesson of HB1_LOCAL_LESSONS) {
-  const course = lesson.id.split('-')[0];
+  const course = (lesson.course ?? lesson.id.split('-')[0]);
   const c = courses.get(course) ?? { docs: [], file: `public/curriculum/${course}.json` };
   c.docs.push({ id: lesson.id, words: new Set(words([lesson.title, lesson.summary, ...lesson.sections.flatMap((s) => [s.title, ...blockTexts(s.blocks)])].join(' '))) });
   courses.set(course, c);

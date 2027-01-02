@@ -6,7 +6,7 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 export const mbStrep: Hb1Lesson = {
   id: 'hb3micro-strep',
   order: 8,
-  section: 'Gram-positive cocci',
+  section: 'Gram-positive Cocci',
   title: 'Streptococci, the Pneumococcus and Enterococci',
   summary: 'Dr Alex Owusu-Ofori · haemolysis and Lancefield groups, sore throat to rheumatic fever, group B in newborns, pneumococcus',
   minutes: 13,

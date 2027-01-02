@@ -2,12 +2,13 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
-      "id": "2027-01-02-micro-groups",
+      "id": "2027-01-02-hb3-outlines",
       "date": "2027-01-02",
-      "title": "HB3 Microbiology is now in groups",
+      "title": "HB3 courses now follow your class outline",
       "points": [
-        "Lessons sit under headings such as Gram-positive cocci, Anaerobes and Curved Gram-negative rods.",
-        "Your finished lessons are still ticked."
+        "Microbiology and Pharmacology I are grouped in the order you are taught. Long lessons are now shorter parts.",
+        "Gut, heart, kidney and clotting drugs have moved to Pharmacology I.",
+        "Finished lessons stay ticked. Mycology and Tuberculosis have new parts to do."
       ]
     },
     {
@@ -17,6 +18,12 @@
       "points": [
         "Some lesson names, topics and picture notes showed stray symbols like <i>. They are gone."
       ]
+    },
+    {
+      "id": "2027-01-02-switch-account",
+      "date": "2027-01-02",
+      "title": "Switch account",
+      "points": ["Settings → Account now lets you move to another Google account without signing out first."]
     },
     {
       "id": "2027-01-02-pathology-order",

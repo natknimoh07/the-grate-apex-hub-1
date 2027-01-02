@@ -7,6 +7,7 @@ const DECK = 'Cholinergic Pharmacology (Dr Kwesi Boadu Mensah)';
 export const ph1Cholinergic: Hb1Lesson = {
   id: 'hb3pharm1-cholinergic',
   order: 14,
+  section: 'Pharmacology of Neuroeffector Systems',
   title: 'Acetylcholine, Its Release and the Anticholinesterases',
   summary: 'Dr Kwesi Boadu Mensah · Cholinergic neurones, muscarinic and nicotinic actions, making, storing and releasing acetylcholine, drugs and toxins that block it (hemicholinium, vesamicol, botulinum and tetanus toxins, magnesium, gentamicin, bungarotoxin, false transmitters), cholinesterases and the anticholinesterases',
   minutes: 14,

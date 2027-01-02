@@ -4,7 +4,9 @@ import { box, lede, ol, p, points, sec, table, ul } from '@/data/hb3-lessons/blo
 
 export const ph2Hf2: Hb1Lesson = {
   id: 'hb3pharm2-hf2',
-  order: 12,
+  order: 30,
+  course: 'hb3pharm1',
+  section: 'Cardiovascular and Renal Pharmacology',
   title: 'Heart Failure: Neurohormonal Blockers, Inotropes and Vasodilators',
   summary: 'Dr Arnold Forkuo Donkor · β-blockers and carvedilol, SGLT2 inhibitors, ACE inhibitors, angiotensin receptor blockers, sacubitril/valsartan, dobutamine, dopamine, milrinone, vasodilators and how nitrates relax vessels',
   minutes: 12,

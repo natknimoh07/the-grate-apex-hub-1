@@ -6,7 +6,8 @@ const DECK = 'General Introductory Pharmacology: Pharmacokinetics (Dr Arnold For
 
 export const ph1Absorption: Hb1Lesson = {
   id: 'hb3pharm1-absorption',
-  order: 8,
+  order: 4,
+  section: 'General and Introductory Pharmacology',
   title: 'Drug Absorption and Routes of Administration',
   summary: 'Dr Arnold Forkuo Donkor · Absorption, dosage forms, enteral, parenteral, topical and inhaled routes, the oral route with its advantages and problems, rate of absorption and bioavailability, injections, rectal, transdermal and other routes',
   minutes: 13,

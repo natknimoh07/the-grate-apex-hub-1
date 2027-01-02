@@ -4,8 +4,8 @@ import { box, check, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3
 
 export const mbGenetics: Hb1Lesson = {
   id: 'hb3micro-genetics',
-  order: 5,
-  section: 'The basics',
+  order: 3,
+  section: 'Genetics, Sterilisation and Antimicrobials',
   title: 'Bacterial Genetics: How Resistance and Toxins Spread',
   summary: 'From gene to protein, mutation, transformation, transduction and conjugation, plasmids and jumping genes, tracing an outbreak',
   minutes: 11,

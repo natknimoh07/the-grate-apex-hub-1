@@ -4,7 +4,9 @@ import { box, check, lede, p, points, sec, table, ul } from '@/data/hb3-lessons/
 
 export const ph2Antiarrhythmics: Hb1Lesson = {
   id: 'hb3pharm2-antiarrhythmics',
-  order: 14,
+  order: 28,
+  course: 'hb3pharm1',
+  section: 'Cardiovascular and Renal Pharmacology',
   title: 'Antiarrhythmic Drugs',
   summary: 'Dr Arnold Forkuo Donkor · The Vaughan Williams classes, class Ia, Ib and Ic, β-blockers, potassium-channel blockers, calcium-channel blockers, other useful agents, quinidine, procainamide, disopyramide, lidocaine, amiodarone, verapamil and the lecture case',
   minutes: 14,

@@ -186,6 +186,8 @@ export type Hb1QuizItem = [question: string, right: string, wrong: [string, stri
 export type Hb1Lesson = {
   /** `<course>-<name>`: the part before the first "-" is the course id. */
   id: string;
+  /** Only when the lesson is listed under another course than its id says (it was moved; the id stays, so progress is kept). */
+  course?: string;
   order: number;
   title: string;
   summary: string;
@@ -241,7 +243,8 @@ export const HB1_LOCAL_LESSONS: Hb1Lesson[] = [
   // So are the pictures drawn for the other courses (place-pictures.ts).
 ].map(withBmcPictures).map(withDrawnPictures);
 
-const courseOf = (lesson: Hb1Lesson) => lesson.id.split('-')[0];
+/** The course a lesson is listed under: its own `course`, else the one its id starts with (ids never change, so progress is kept). */
+export const courseOf = (lesson: Hb1Lesson) => lesson.course ?? lesson.id.split('-')[0];
 
 /** The lesson's quiz in the question bank's format (the answer's place is spread over A–D). */
 export function hb1QuizQuestions(lesson: Hb1Lesson): BankQuestion[] {

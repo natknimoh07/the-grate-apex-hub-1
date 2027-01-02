@@ -57,13 +57,13 @@ export const LEGACY_COURSES: readonly LegacyCourse[] = [
   { id: 'hb3path1', name: 'Pathology I', icon: '🔬', desc: 'How disease changes cells and tissues: inflammation, repair, blood flow and shock.', classId: 'HB3', semester: 1, gradient: ['#be123c', '#881337'] },
   { id: 'hb3comm1', name: 'Community Health I', icon: '🏘️', desc: 'Epidemiology and prevention: causes, measuring disease, study designs, screening and outbreaks.', classId: 'HB3', semester: 1, gradient: ['#4f7cd6', '#1c2f6b'] },
   { id: 'hb3beh1', name: 'Behavioural Science I', icon: '🧠', desc: 'Intelligence, memory, development and psychopathology.', classId: 'HB3', semester: 1, gradient: ['#a35be8', '#4c1d95'] },
-  { id: 'hb3pharm1', name: 'Pharmacology I', icon: '⚗️', desc: 'General principles: receptors, drug action, pharmacokinetics and drug interactions.', classId: 'HB3', semester: 1, gradient: ['#db2777', '#831843'] },
+  { id: 'hb3pharm1', name: 'Pharmacology I', icon: '⚗️', desc: 'General principles, drug action, nerves, gut, heart, kidney and clotting drugs.', classId: 'HB3', semester: 1, gradient: ['#db2777', '#831843'] },
   { id: 'hb3path2', name: 'Pathology II', icon: '🧬', desc: 'Cell injury, genetics, immune disease, environment, nutrition and infections.', classId: 'HB3', semester: 2, gradient: ['#c026d3', '#701a75'] },
   { id: 'hb3haem', name: 'Haematology', icon: '🩸', desc: 'Blood cells, anaemias, bleeding, clotting and blood cancers.', classId: 'HB3', semester: 2, gradient: ['#e11d48', '#881337'] },
   { id: 'hb3comm2', name: 'Community Health II', icon: '🏘️', desc: 'Community entry and diagnosis, surveillance, chronic diseases and health promotion.', classId: 'HB3', semester: 2, gradient: ['#0d9488', '#134e4a'] },
   { id: 'hb3beh2', name: 'Behavioural Science II', icon: '🎭', desc: 'Personality, its disorders, the whole patient, and medical ethics.', classId: 'HB3', semester: 2, gradient: ['#8b5cf6', '#4c1d95'] },
   { id: 'hb3paravir', name: 'Parasitology and Virology', icon: '🧫', desc: 'Viruses and parasites: spread, disease, diagnosis and prevention.', classId: 'HB3', semester: 2, gradient: ['#7c3aed', '#5b21b6'] },
-  { id: 'hb3pharm2', name: 'Pharmacology II', icon: '💊', desc: 'Drugs by body system, starting with lipid-lowering drugs.', classId: 'HB3', semester: 2, gradient: ['#db2777', '#9d174d'] },
+  { id: 'hb3pharm2', name: 'Pharmacology II', icon: '💊', desc: 'Hormones, inflammation, brain drugs and lipid-lowering drugs.', classId: 'HB3', semester: 2, gradient: ['#db2777', '#9d174d'] },
 ];
 
 export const legacyCourse = (id: string | undefined): LegacyCourse | null => LEGACY_COURSES.find((course) => course.id === id) ?? hb2Course(id);

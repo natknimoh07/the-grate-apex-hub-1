@@ -7,6 +7,7 @@ const DECK = 'Principles of Drug Action, Part 1: General Introduction (Dr George
 export const ph1Intro: Hb1Lesson = {
   id: 'hb3pharm1-intro',
   order: 1,
+  section: 'General and Introductory Pharmacology',
   title: 'Introduction to Pharmacology',
   summary: 'Dr George Ainooson · What pharmacology is, pharmacodynamics and pharmacokinetics, where drugs come from, how drugs are named, and what medicines are used for',
   minutes: 8,

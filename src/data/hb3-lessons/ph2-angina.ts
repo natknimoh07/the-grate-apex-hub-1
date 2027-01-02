@@ -6,7 +6,9 @@ const DECK = 'Cardiovascular Pharmacology (Dr Arnold Forkuo Donkor, 2025)';
 
 export const ph2Angina: Hb1Lesson = {
   id: 'hb3pharm2-angina',
-  order: 9,
+  order: 31,
+  course: 'hb3pharm1',
+  section: 'Cardiovascular and Renal Pharmacology',
   title: 'Ischaemic Heart Disease and Angina',
   summary: 'Dr Arnold Forkuo Donkor · Coronary artery disease and atherosclerosis, risk factors, stable, variant, unstable and silent angina, symptoms, the goals of treatment and how antianginal drugs lower the heart\'s oxygen demand',
   minutes: 11,

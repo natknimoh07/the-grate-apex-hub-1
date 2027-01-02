@@ -6,7 +6,9 @@ const DECK = 'Pharmacology of Coagulants and Anticoagulants (Mr Ebenezer Ahenkan
 
 export const ph2Coag1: Hb1Lesson = {
   id: 'hb3pharm2-coag1',
-  order: 5,
+  order: 33,
+  course: 'hb3pharm1',
+  section: 'Coagulants and Anticoagulants',
   pastTopics: ['blood'],
   title: 'Haemostasis and Coagulant Drugs',
   summary: 'Mr Ebenezer Ahenkan · Haemostasis, the platelet plug, the clotting factors and cascade, clot retraction and fibrinolysis, plasma fractions, vitamin K and desmopressin, thrombosis and its causes, and the principles of antithrombotic therapy',

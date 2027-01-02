@@ -4,7 +4,9 @@ import { box, check, lede, p, points, sec, table, ul } from '@/data/hb3-lessons/
 
 export const ph2Antianginals: Hb1Lesson = {
   id: 'hb3pharm2-antianginals',
-  order: 10,
+  order: 32,
+  course: 'hb3pharm1',
+  section: 'Cardiovascular and Renal Pharmacology',
   title: 'Antianginal Drugs and Myocardial Infarction',
   summary: 'Dr Arnold Forkuo Donkor · Organic nitrates and tolerance, β-blockers, nicorandil, calcium-channel blockers, ivabradine, ranolazine, trimetazidine, revascularisation, and the drugs used in myocardial infarction',
   minutes: 14,

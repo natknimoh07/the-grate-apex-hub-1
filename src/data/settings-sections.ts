@@ -52,7 +52,7 @@ export const SETTINGS_GROUPS: readonly { title: string; sections: readonly Setti
   {
     title: 'Account',
     sections: [
-      { id: 'account', title: 'Account', icon: 'key', detail: 'Sign out, reset progress or delete account', words: 'log out logout signout email remove erase' },
+      { id: 'account', title: 'Account', icon: 'profile', detail: 'Switch account, sign out or delete account', words: 'switch change another google log out logout signout email remove erase reset progress' },
     ],
   },
 ];

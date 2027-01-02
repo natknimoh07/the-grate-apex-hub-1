@@ -526,6 +526,7 @@ export const LESSON_ABBREVIATIONS: Record<string, Meanings> = {
   'hb3micro-tetanus': { SNARE: 'SNAP receptor (the fusion proteins)' },
   'hb3micro-enterobact': { KIA: 'Kligler iron agar' },
   'hb3micro-tb': { ZN: 'Ziehl–Neelsen stain', MDR: 'multidrug-resistant', XDR: 'extensively drug-resistant', PZA: 'pyrazinamide' },
+  'hb3micro-tbcare': { ZN: 'Ziehl–Neelsen stain', MDR: 'multidrug-resistant', XDR: 'extensively drug-resistant', PZA: 'pyrazinamide' },
   'hb3haem-sickle': { AS: 'sickle cell trait', SS: 'sickle cell disease', AC: 'haemoglobin C trait', SC: 'haemoglobin SC disease', CC: 'haemoglobin C disease', AA: 'normal haemoglobin' },
   'hb3haem-thalassaemia': { AS: 'sickle cell trait', SS: 'sickle cell disease' },
   'hb3path2-mendelian': { AA: 'two normal genes', AS: 'sickle cell trait', SS: 'sickle cell disease' },

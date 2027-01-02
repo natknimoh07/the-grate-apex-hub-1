@@ -7,6 +7,7 @@ const DECK = 'Cholinergic Pharmacology (Dr Kwesi Boadu Mensah)';
 export const ph1NicMusc: Hb1Lesson = {
   id: 'hb3pharm1-nicmusc',
   order: 15,
+  section: 'Pharmacology of Neuroeffector Systems',
   title: 'Nicotinic and Muscarinic Drugs',
   summary: 'Dr Kwesi Boadu Mensah · Nicotinic receptor subtypes, ganglion stimulants and blockers, potassium-channel blockers, non-depolarising and depolarising neuromuscular blockers and sugammadex, muscarinic receptor subtypes, muscarinic agonists, atropine, hyoscine and the other antimuscarinics',
   minutes: 14,

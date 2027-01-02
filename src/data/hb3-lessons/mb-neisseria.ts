@@ -5,7 +5,7 @@ import { box, check, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3
 export const mbNeisseria: Hb1Lesson = {
   id: 'hb3micro-neisseria',
   order: 11,
-  section: 'Gram-negative cocci',
+  section: 'Gram-negative Cocci',
   title: 'Neisseriaceae: Meningococcus and Gonococcus',
   summary: 'Oxidase and sugars, the meningitis belt, gonorrhoea and its complications, why there is a vaccine for one and not the other',
   minutes: 12,
