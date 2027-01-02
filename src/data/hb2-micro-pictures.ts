@@ -494,20 +494,20 @@ export const HB2_MICRO_PICTURES: Record<string, Record<string, Illustration[]>> 
     "src": "/figures/hb1-micro/fe033.jpg",
     "width": 181,
     "height": 206,
-    "caption": "Primary multilaminar follicle (high power).",
+    "caption": "Primary unilaminar follicle (high power).",
     "credit": "Lecture slide 33, Female Reproductive System Micro 2025",
     "sourceUrl": "",
-    "note": "Shows: Primary multilaminar follicle. An oocyte with a pink zona pellucida surrounded by several layers of granulosa cells. Look for: Pink zona pellucida; Several granulosa layers; No antrum yet.",
+    "note": "Shows: Primary unilaminar follicle. One layer of cuboidal follicle cells surrounds a large oocyte. Look for: One layer of cuboidal cells; Large pale oocyte; Stroma outside.",
     "slide": 33
    },
    {
     "src": "/figures/hb1-micro/fe045.jpg",
     "width": 295,
     "height": 224,
-    "caption": "Granulosa cells and zona pellucida.",
+    "caption": "Late primary follicle: granulosa cells and zona pellucida.",
     "credit": "Lecture slide 45, Female Reproductive System Micro 2025",
     "sourceUrl": "",
-    "note": "Shows: Secondary follicle. GC marks granulosa cells and ZP the zona pellucida round the oocyte. Look for: Granulosa cells; Zona pellucida; Oocyte nucleus.",
+    "note": "Shows: Primary multilaminar follicle. GC marks several layers of granulosa cells and ZP the zona pellucida round the oocyte; there is no antrum yet. Look for: Several granulosa layers (GC); Zona pellucida (ZP); No fluid space.",
     "slide": 45
    },
    {

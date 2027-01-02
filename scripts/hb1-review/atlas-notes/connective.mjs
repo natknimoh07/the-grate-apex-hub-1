@@ -1,5 +1,10 @@
 // Atlas notes for "Connective Tissue Atlas" (anatomy-05a): see atlas-notes/epithelium-simple.mjs for the format.
 export const concepts = {
+  elasticArtery: {
+    f: ['Many dark, <b>wavy lines</b> run side by side: they are <b>sheets of elastic tissue (elastic lamellae)</b>.', 'Smooth muscle cells and collagen fill the spaces between the sheets.'],
+    l: ['The wavy lines are continuous sheets, not muscle fibres: they have no nuclei and no cross-stripes.', 'The small white holes with lines on them belong to the picture’s labels, not to the tissue.'],
+    a: ['The wall of an elastic artery such as the aorta stretches when the heart pumps and springs back between beats, which keeps the blood flowing.', 'A muscular artery has mostly smooth muscle in its tunica media, with an elastic sheet on its inner and outer sides.'],
+  },
   ctTree: {
     f: ['Embryonic connective tissue (<b>mesenchyme</b> and <b>mucous</b> tissue) gives rise to connective tissue <b>proper</b>: loose (areolar, adipose, reticular) and dense (regular, irregular, elastic).', 'Specialised connective tissues are cartilage, bone and blood.'],
     l: ['All connective tissue = cells + fibres + ground substance; the mix of the three names the tissue.', 'Blood is a connective tissue because it has cells in a fluid matrix (plasma).'],
@@ -114,6 +119,7 @@ export const pages = {
   'x-ct035': 'denseRegular',
   'x-ct036': 'denseRegular',
   'x-ct038': 'elasticCT',
+  'x-p4-88': 'elasticArtery',
   'x-ct039': 'ctQuiz',
   'x-ct040': ['ctQuiz', 'Fat cells with loose tissue, vessels and a small nerve in the field: name the fat first, then the loose tissue around it.'],
   'x-ct041': 'denseIrregular',

@@ -28,6 +28,7 @@ export const HB1_ANATOMY_FACTS: PastFactsByLesson = {
     fact('1uk96pe', 'Temporary lordosis (an increased lumbar curve) is seen in obese people and in pregnant women, because the centre of gravity shifts forward.'),
   ],
   'anatomy-04': [
+    fact('gpcgpf', 'Merocrine secretion is also called eccrine secretion: the secretory granules are released by exocytosis through the apical membrane, and no part of the cell is lost.'),
     fact('on38a5 haq862 1ysfiv1', 'Epithelium is found on the border separating the external environment from the internal environment of the body, so it takes part in the exchange of all materials that enter or leave. In some sites, such as the nose, taste buds and inner ear, it contains sensory cells.'),
     fact('pwezic', 'A cell with both microvilli and cilia belongs to a surface that does absorption and moves material, such as the efferent ductules of the testis.'),
     fact('1kxj4i7 n3rybo', 'Transitional epithelium suits a chamber that keeps changing volume, such as the bladder, because its surface (umbrella) cells flatten when it fills and dome up when it is empty. Tight junctions are not abundant in stratified epithelia that resist mechanical force; those rely on desmosomes.'),
