@@ -14,12 +14,12 @@
 // free to use in an app without payment (Pexels licence: https://www.pexels.com/license/):
 //   hb3micro: https://www.pexels.com/photo/19728524/ (wkandark), Pexels licence
 //   hb3path1: https://www.pexels.com/photo/13949979/ (vladimirsrajber), Pexels licence
-//   hb3comm1: https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg (John Snow, 1854), public domain; cropped
+//   hb3comm1: https://www.pexels.com/photo/15290762/, Pexels licence
 //   hb3beh1: https://www.pexels.com/photo/17483868/ (Novoto Studio for Google DeepMind), Pexels licence; cropped
 //   hb3pharm1: https://www.pexels.com/photo/143654/ (freestocks), Pexels licence
 //   hb3path2: https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_of_the_urinary_bladder,_high_magnification.jpg, CC0
 //   hb3haem: https://www.pexels.com/photo/5149400/ (roger-brown-3435524), Pexels licence; cropped
-//   hb3comm2: https://www.pexels.com/photo/33303164/ (owoahene-photography), Pexels licence; cropped
+//   hb3comm2: https://www.pexels.com/photo/8248290/, Pexels licence
 //   hb3beh2: https://www.pexels.com/photo/7659869/ (thirdman), Pexels licence
 //   hb3paravir: https://www.pexels.com/photo/7542650/ (daniel-dan), Pexels licence
 //   hb3pharm2: https://www.pexels.com/photo/32210639/ (martabranco), Pexels licence
@@ -54,12 +54,12 @@ export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
   // HB3, both semesters (2027-01-02); sources and licences at the top of this file.
   'hb3micro': { src: '/images/course-covers/hb3-hb3micro-v1.jpg', width: 1470, height: 980, alt: 'A hand holding a glowing orange agar plate streaked with dark bacterial colonies' },
   'hb3path1': { src: '/images/course-covers/hb3-hb3path1-v1.jpg', width: 1470, height: 980, alt: 'A white laboratory microscope lit against a dark background' },
-  'hb3comm1': { src: '/images/course-covers/hb3-hb3comm1-v1.jpg', width: 1470, height: 980, alt: "John Snow's map of the 1854 London cholera outbreak, with deaths marked as black bars around the Broad Street pump" },
+  'hb3comm1': { src: '/images/course-covers/hb3-hb3comm1-v2.jpg', width: 1470, height: 980, alt: 'A health worker in gloves and a face shield giving a vaccination in the upper arm' },
   'hb3beh1': { src: '/images/course-covers/hb3-hb3beh1-v1.jpg', width: 1470, height: 980, alt: 'A computer drawing of a purple brain made of fine woven lines' },
   'hb3pharm1': { src: '/images/course-covers/hb3-hb3pharm1-v1.jpg', width: 1470, height: 980, alt: 'A pile of colourful tablets and capsules' },
   'hb3path2': { src: '/images/course-covers/hb3-hb3path2-v1.jpg', width: 1470, height: 980, alt: 'A pink and purple stained tissue section of squamous cell carcinoma under the microscope' },
   'hb3haem': { src: '/images/course-covers/hb3-hb3haem-v1.jpg', width: 1470, height: 980, alt: 'Models of red blood cells on a white background' },
-  'hb3comm2': { src: '/images/course-covers/hb3-hb3comm2-v1.jpg', width: 1470, height: 980, alt: 'Aerial view of Barekese, a town in the Ashanti Region of Ghana, with red roofs and a wide dirt road' },
+  'hb3comm2': { src: '/images/course-covers/hb3-hb3comm2-v2.jpg', width: 1470, height: 980, alt: 'A health worker in a white coat and mask speaking to a seated community group' },
   'hb3beh2': { src: '/images/course-covers/hb3-hb3beh2-v1.jpg', width: 1470, height: 980, alt: 'A patient explaining with open hands to a doctor holding a clipboard, faces not shown' },
   'hb3paravir': { src: '/images/course-covers/hb3-hb3paravir-v1.jpg', width: 1470, height: 980, alt: 'A computer drawing of green spiked virus particles on a dark background' },
   'hb3pharm2': { src: '/images/course-covers/hb3-hb3pharm2-v1.jpg', width: 1470, height: 980, alt: 'A blood pressure monitor, pill bottles and tablets on a printed heart tracing' },

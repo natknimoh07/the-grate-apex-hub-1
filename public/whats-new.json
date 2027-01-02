@@ -11,6 +11,18 @@
       ]
     },
     {
+      "id": "2027-01-02-introduction-look",
+      "date": "2027-01-02",
+      "title": "A calmer introduction",
+      "points": ["The introduction now follows your phone’s light or dark setting."]
+    },
+    {
+      "id": "2027-01-02-semester-button",
+      "date": "2027-01-02",
+      "title": "A tidier Apex High Yield",
+      "points": ["The row of semester tabs is now one small button beside “Pick a course”."]
+    },
+    {
       "id": "2027-01-02-feed-and-menu",
       "date": "2027-01-02",
       "title": "Feed and side menu fixes",

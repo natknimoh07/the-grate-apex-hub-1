@@ -7,9 +7,12 @@ import { BackLink } from '@/components/learning/nav-bits';
 import { Button } from '@/components/ui/button';
 import { CardGrid } from '@/components/ui/card-grid';
 import { Enter } from '@/components/ui/enter';
+import { Icon } from '@/components/ui/icon';
 import { Card } from '@/components/ui/interactive';
+import { List, ListRow } from '@/components/ui/list';
 import { Screen, SectionHeader } from '@/components/ui/screen';
 import { SegmentedControl } from '@/components/ui/segmented-control';
+import { Sheet } from '@/components/ui/sheet';
 import { InlineNotice, LoadingState } from '@/components/ui/state-views';
 import { readClassSelection } from '@/data/class-curriculum';
 import { HB2_COURSES } from '@/data/hb2-study';
@@ -21,6 +24,7 @@ import { useQuestionHistory } from '@/data/question-history';
 import { seenInCourse, useSeenPools } from '@/data/question-rotation';
 import type { QuizDraft } from '@/data/quiz-drafts';
 import { useAuth } from '@/hooks/use-auth';
+import { useTheme } from '@/hooks/use-theme';
 import { findPractice, resumeHref, resumeLabel, useQuizDrafts } from '@/hooks/use-quiz-drafts';
 import { routes } from '@/lib/routes';
 
@@ -31,12 +35,12 @@ import { routes } from '@/lib/routes';
 // (Two pages, because Back can't step from a page to itself: lib/page-history.ts.)
 // A tap on a topic or paper asks how many questions and starts; an unfinished one simply carries on.
 type Tab = 'hb1s1' | 'hb1s2' | 'hb2s1' | 'hb3s1' | 'hb3s2';
-const TABS: { value: Tab; label: string; name: string }[] = [
-  { value: 'hb1s1', label: 'HB1 · Sem 1', name: 'HB1 Semester 1' },
-  { value: 'hb1s2', label: 'HB1 · Sem 2', name: 'HB1 Semester 2' },
-  { value: 'hb2s1', label: 'HB2 · Sem 1', name: 'HB2 Semester 1' },
-  { value: 'hb3s1', label: 'HB3 · Sem 1', name: 'HB3 Semester 1' },
-  { value: 'hb3s2', label: 'HB3 · Sem 2', name: 'HB3 Semester 2' },
+const TABS: { value: Tab; classId: string; semester: number }[] = [
+  { value: 'hb3s1', classId: 'HB3', semester: 1 },
+  { value: 'hb3s2', classId: 'HB3', semester: 2 },
+  { value: 'hb2s1', classId: 'HB2', semester: 1 },
+  { value: 'hb1s1', classId: 'HB1', semester: 1 },
+  { value: 'hb1s2', classId: 'HB1', semester: 2 },
 ];
 const TOP = 6;
 /** Papers shown before "Show all": Medical Genetics has 34. */
@@ -123,6 +127,39 @@ function useSitting(drafts: QuizDraft[], answers: Answers) {
   return { open, resumeOf, sheet: <SitSheet sitting={sitting} onClose={() => setSitting(null)} /> };
 }
 
+/** The class and semester on show, as one small button that opens the list of them (owner, 2027-01-02: five tabs were crowded). */
+function SemesterPicker({ tabs, value, own, onChange }: { tabs: typeof TABS; value: Tab; own: ReturnType<typeof readClassSelection>; onChange: (tab: Tab) => void }) {
+  const colors = useTheme();
+  const [open, setOpen] = useState(false);
+  const shown = TABS.find((item) => item.value === value)!;
+  return (
+    <>
+      <Button
+        label={`${shown.classId} · Sem ${shown.semester}`}
+        variant="secondary"
+        size="sm"
+        trailing="chevronDown"
+        accessibilityLabel={`${shown.classId} Semester ${shown.semester}. Change semester`}
+        onPress={() => setOpen(true)}
+      />
+      <Sheet visible={open} onClose={() => setOpen(false)} title="Choose a semester">
+        <List>
+          {tabs.map((item) => (
+            <ListRow
+              key={item.value}
+              title={`${item.classId} · Semester ${item.semester}`}
+              detail={own?.classId === item.classId && own.semester === item.semester ? 'Your class' : undefined}
+              accessibilityLabel={`${item.classId} Semester ${item.semester}${item.value === value ? ', showing now' : ''}`}
+              trailing={item.value === value ? <Icon name="check" size={18} color={colors.primary} /> : null}
+              onPress={() => { onChange(item.value); setOpen(false); }}
+            />
+          ))}
+        </List>
+      </Sheet>
+    </>
+  );
+}
+
 export function HighYieldHome() {
   const { session } = useAuth();
   const own = readClassSelection(session?.user.user_metadata);
@@ -151,9 +188,6 @@ export function HighYieldHome() {
         papers={ready.reduce((sum, item) => sum + item.papers.length, 0)}
         resume={latestDraft(drafts, courses, loaded)}
       />
-      <View style={styles.switch}>
-        <SegmentedControl label="Class and semester" options={tabs.map(({ value, label }) => ({ value, label }))} value={tab} onChange={(value) => setPicked(value as Tab)} />
-      </View>
       {failed ? (
         <View style={styles.failed}>
           <InlineNotice tone="warning" message="Some papers could not be loaded. Check your connection." />
@@ -161,7 +195,7 @@ export function HighYieldHome() {
         </View>
       ) : null}
       <Enter key={tab} style={styles.part}>
-        <SectionHeader title="Pick a course" />
+        <SectionHeader title="Pick a course" right={<SemesterPicker tabs={tabs} value={tab} own={own} onChange={setPicked} />} />
         <CardGrid minItemWidth={320} maxColumns={3}>
           {courses.map((course) => {
             const item = loaded[course.id];
@@ -181,7 +215,7 @@ export function HighYieldHome() {
         </CardGrid>
         {top.length ? (
           <>
-            <SectionHeader title="Asked most" subtitle={`The topics ${TABS.find((item) => item.value === tab)?.name} past papers come back to.`} style={styles.section} />
+            <SectionHeader title="Asked most" subtitle={`The topics ${tab.slice(0, 3).toUpperCase()} Semester ${tab.slice(-1)} past papers come back to.`} style={styles.section} />
             <Card style={styles.list}>
               {top.map(({ courseId, topic }, index) => {
                 const course = courses.find((item) => item.id === courseId)!;
