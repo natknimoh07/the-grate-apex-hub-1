@@ -4,7 +4,7 @@
 // The text file: "# lesson-id", "## section index", then the paragraphs with an empty line between them.
 // The old text is read from git (the last commit on master), so a second run still compares with the original.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 
 const [stem, source, flag] = process.argv.slice(2);
 const file = `src/data/teaching/${stem}.ts`;
@@ -31,7 +31,12 @@ for (const block of readFileSync(source, 'utf8').split(/\n\s*\n/)) {
 
 const plain = (text) => text.toLowerCase().replace(/[*=#|>@!?:]/g, ' ').replace(/[–—]/g, '-');
 const stemOf = (word) => word.replace(/(?:ies|ied)$/, 'y').replace(/(?:ations?|ing|ions?|ed|es|ly|s|e)$/, '').slice(0, 7);
-const DULL = new Set('therefore because which their there these those where whereas while being between through about other others another still since under above below after before called known found lying within without wrong correct options usually reason several certain particular mostly mainly generally although however together themselves itself towards around among along every things thing first second third finally giving given gives making makes become becomes since shows explains explain statement appearance having helps example'.split(' ').map(stemOf));
+// Words met in many places in the lessons are ordinary English: only the rarer ones can carry a fact.
+const common = new Map();
+for (const name of readdirSync('src/data/teaching')) {
+  for (const word of new Set(plain(readFileSync(`src/data/teaching/${name}`, 'utf8')).split(/[^a-z]+/).map(stemOf))) common.set(word, (common.get(word) ?? 0) + 1);
+}
+const dull = (word) => (common.get(stemOf(word)) ?? 0) >= 12;
 let missing = 0;
 for (const [id, sections] of Object.entries(fresh)) {
   if (!old[id]) throw new Error(`no lesson ${id}`);
@@ -39,7 +44,7 @@ for (const [id, sections] of Object.entries(fresh)) {
     if (!old[id][n]) throw new Error(`no section ${id} ${n}`);
     const words = new Set(plain(paragraphs.join(' ')).split(/[^a-z0-9α-ω.%+]+/).map((word) => stemOf(word.replace(/\.$/, ''))));
     const text = plain(paragraphs.join(' '));
-    const lost = [...new Set(plain(old[id][n].join(' ')).split(/[^a-z0-9α-ω.%+]+/).map((word) => word.replace(/\.$/, '')))].filter((word) => (/\d/.test(word) ? !text.includes(word) : word.length >= 5 && !DULL.has(stemOf(word)) && !words.has(stemOf(word))));
+    const lost = [...new Set(plain(old[id][n].join(' ')).split(/[^a-z0-9α-ω.%+]+/).map((word) => word.replace(/\.$/, '')))].filter((word) => (/\d/.test(word) ? !text.includes(word) : word.length >= 5 && !dull(word) && !words.has(stemOf(word))));
     if (lost.length) console.log(`${id} §${n}: ${lost.join(', ')}`);
     missing += lost.length;
     if (/;/.test(paragraphs.join(' '))) console.log(`${id} §${n}: a semicolon`);

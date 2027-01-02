@@ -98,9 +98,11 @@ export function makePolish(topicMeanings: Meanings, polish: Record<string, Secti
     const p = polish[`${lessonNumber}.${index}`];
     let teach = chunk.teach ? [...chunk.teach] : undefined;
     let paragraphs = chunk.paragraphs ? [...chunk.paragraphs] : undefined;
-    if (p?.teach && teach) for (const [i, text] of Object.entries(p.teach)) teach[Number(i)] = text;
+    // A section rewritten for easy reading (it has its own headings) already has its lists, bold and highlights.
+    const easy = teach?.some((text) => /^### /m.test(text)) ?? false;
+    if (p?.teach && teach && !easy) for (const [i, text] of Object.entries(p.teach)) teach[Number(i)] = text;
     if (p?.paragraphs && paragraphs) for (const [i, text] of Object.entries(p.paragraphs)) paragraphs[Number(i)] = text;
-    if (p?.hl && teach) {
+    if (p?.hl && teach && !easy) {
       const [pi, si] = p.hl;
       const sentences = splitSentences(teach[pi] ?? '');
       if (teach[pi] && !marked(teach[pi]) && sentences[si]) {
@@ -114,7 +116,7 @@ export function makePolish(topicMeanings: Meanings, polish: Record<string, Secti
     const keys = keyPattern(chunk, p?.bold);
     const usedTeach = new Set<string>();
     const usedNotes = new Set<string>();
-    if (teach) teach = teach.map((t) => boldKeys(keepOwnNumbers(t), keys, usedTeach));
+    if (teach && !easy) teach = teach.map((t) => boldKeys(keepOwnNumbers(t), keys, usedTeach));
     if (paragraphs) paragraphs = paragraphs.map((t) => boldKeys(keepOwnNumbers(t), keys, usedNotes));
     return spell({ ...chunk, ...(teach ? { teach } : {}), ...(paragraphs ? { paragraphs } : {}) });
   };

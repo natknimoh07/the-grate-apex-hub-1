@@ -88,7 +88,8 @@ describe('textbook-style teaching', () => {
           if (!chunk.teach) return;
           const own = runs(JSON.stringify({ ...chunk, teach: undefined, textbookNote: undefined }), 14);
           for (const paragraph of chunk.teach) {
-            const shared = [...runs(paragraph, 14)].filter((run) => own.has(run));
+            // A table may set out the lecture's own table: the page then shows it once (alreadySetOut).
+            const shared = [...runs(paragraph.replace(/^(?:\||@@|::|>>).*$/gm, ''), 14)].filter((run) => own.has(run));
             assert.deepEqual(shared, [], `${lesson.id} §${index}: copies the slide text`);
           }
         });

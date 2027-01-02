@@ -1,200 +1,202 @@
 import type { Teaching } from '@/data/teaching/types';
 
 export const teaching: Teaching = {
-  'fatty-acid-biosynthesis-1': {
-    0: [
-      'Fat is the body’s long-term energy store. When we eat more than we need, the surplus is turned into fatty acids and stored as triglyceride in fat tissue; when we are short of fuel, those fatty acids are broken down again to release energy. To understand how fat is made, it helps to start with how it is broken down, because the two processes mirror each other.',
-      'A fatty acid is a long chain of carbon atoms, usually with an even number of them. In β-oxidation, which happens inside mitochondria, this chain is cut up into two-carbon pieces, each of which leaves as acetyl-CoA. Acetyl-CoA can then be burned in the citric acid (TCA) cycle to release energy.',
-      'Fatty acid synthesis does the opposite: it takes two-carbon units from acetyl-CoA and joins them together, step by step, to build a long chain. So acetyl-CoA sits at the crossroads: it is the end product of fat breakdown and the starting material for fat synthesis. As this topic will show, however, the cell does not simply run β-oxidation backwards; it uses a separate set of enzymes in a different part of the cell.',
+  "fatty-acid-biosynthesis-1": {
+    "0": [
+      "==**Fat** is the body’s long-term energy store. **Acetyl-CoA** sits at the crossroads between breaking it down and making it.==",
+      "### 1. When fat is made and when it is used\n:: We eat more than we need | The extra is turned into fatty acids. | It is stored as **triglyceride** in fat tissue.\n:: We are short of fuel | The fatty acids are broken down. | Energy is released.",
+      "### 2. Breakdown and synthesis mirror each other\nA **fatty acid** is a long chain of carbon atoms, usually an *even* number.\n| | β-oxidation | Fatty acid synthesis |\n| **What it does** | It cuts the chain into two-carbon pieces | It joins two-carbon units, step by step |\n| **Acetyl-CoA is** | The end product | The starting material |\n| **Where** | Inside the mitochondria | A different part of the cell |\nAcetyl-CoA from β-oxidation can be burned in the citric acid (**TCA**) cycle to release energy.",
+      "!! The cell does *not* simply run β-oxidation backwards. It uses a separate set of enzymes in a different place."
     ],
-    1: [
-      'Biochemistry introduces many enzyme names, and memorising them one by one is hard. It is much easier once you realise that most names are built to a pattern: the first part names the substance the enzyme works on, and the ending names the kind of reaction it carries out, finishing in "-ase". Learn the reaction words and you can work out what an unfamiliar enzyme does from its name alone.',
-      'A kinase moves a phosphate group from one molecule (usually ATP) to another, so it is a kind of transferase. A synthase joins smaller pieces together into a bigger molecule. A hydrolase breaks a bond by adding a molecule of water across it, the reaction called hydrolysis, which is how digestive enzymes break down food.',
-      'A hydratase also involves water, but in a different way: it adds water across a carbon–carbon double bond, turning it into a single bond carrying an –OH group, without splitting the molecule. Hydratases belong to the group of enzymes called lyases, which make or break bonds without using water to cut or adding electrons.',
+    "1": [
+      "==Most enzyme names follow a pattern: the first part is what it works **on**, and the ending is what it **does**.== Names end in “-ase”. Learn the reaction words and you can work out a new enzyme from its name.",
+      "### 1. The reaction words\n| Ending | What it does |\n| **Kinase** | It moves a phosphate group from one molecule (usually ATP) to another. It is a kind of transferase. |\n| **Synthase** | It joins smaller pieces into a bigger molecule |\n| **Hydrolase** | It breaks a bond by adding water across it. This is **hydrolysis**, which is how digestive enzymes break down food. |\n| **Hydratase** | It adds water across a carbon–carbon double bond |",
+      "### 2. Hydrolase or hydratase?\nBoth use water, but in different ways.\n:: Hydrolase | Water *splits* the molecule.\n:: Hydratase | The molecule is *not* split. | The double bond becomes a single bond with an –OH group. | It belongs to the **lyases**, which make or break bonds without using water to cut or adding electrons."
     ],
-    2: [
-      'Two enzyme names that are easy to confuse are synthase and synthetase. Both build a new molecule by forming chemical bonds, so the names sound almost interchangeable. The difference lies in where the energy comes from.',
-      'Building bonds usually requires energy. A synthetase gets that energy by breaking down ATP during the reaction itself: it cannot work without splitting ATP. A synthase does not split ATP; the reaction it catalyses is driven in some other way, for example because one of its substrates was already "energised" earlier.',
-      'This distinction matters in this topic. The large enzyme complex that builds fatty acids does not itself use ATP; the ATP is spent beforehand, when acetyl-CoA is activated to malonyl-CoA. So the correct name for the complex is fatty acid synthase, which is the term used throughout this course, even though the slides sometimes call it a synthetase.',
+    "2": [
+      "==Synthase and synthetase both build molecules. The difference is where the **energy** comes from.==",
+      "### 1. Compare the two\n| | Synthetase | Synthase |\n| **Splits ATP during the reaction?** | **Yes**. It cannot work without it. | **No** |\n| **Energy from** | ATP, in the reaction itself | Somewhere else, such as a substrate that was “energised” earlier |",
+      "### 2. Why it is called fatty acid *synthase*\n>> ATP is spent *first* :: Acetyl-CoA is activated to malonyl-CoA\n>> The large enzyme complex builds the fatty acid :: It uses no ATP itself\n!! The correct name is **fatty acid synthase**, and this course uses it. The slides sometimes call it a synthetase."
     ],
-    3: [
-      'Another pair of names that confuses students is hydratase and dehydratase. They sound alike, but they do opposite things, and both appear in this topic.',
-      'The prefix "de-" means removal. A hydratase adds water across a double bond, so the double bond disappears and an –OH group appears. A dehydratase removes water from a molecule, taking an –OH group and a neighbouring hydrogen away, which creates a double bond.',
-      'You will see both in the fat pathways. In β-oxidation, enoyl-CoA hydratase adds water to a double bond. In fatty acid synthesis, β-hydroxyacyl-ACP dehydratase does the reverse, removing water to make a double bond. The same "de-" rule applies elsewhere: a dehydrogenase removes hydrogen (that is, electrons) from its substrate.',
+    "3": [
+      "==A hydratase **adds** water. A **de**hydratase **removes** it.== The prefix “de-” means removal.",
+      "### 1. Compare the two\n| | Hydratase | Dehydratase |\n| **Water** | Added across a double bond | Removed: an –OH group and a neighbouring hydrogen |\n| **Double bond** | Disappears, and an –OH group appears | Is created |\n| **Example in this topic** | Enoyl-CoA hydratase, in β-oxidation | β-hydroxyacyl-ACP dehydratase, in synthesis |",
+      "!! The same rule works elsewhere. A **de**hydrogenase removes *hydrogen*, which means electrons, from its substrate."
     ],
-    4: [
-      'Every enzyme in fatty acid metabolism can be decoded with the same naming logic, which makes the pathway far easier to remember. Read the first part of the name to find what the enzyme acts on, and the ending to find what it does.',
-      'A carboxylase adds a carboxyl group, made from carbon dioxide: acetyl-CoA carboxylase adds one to acetyl-CoA. A transacylase moves an acyl group (a fatty acid chain or a piece of one) from one carrier to another, which is how acetyl and malonyl groups are loaded onto the synthase. A synthase joins two groups, so ketoacyl-ACP synthase creates the new carbon–carbon bond that lengthens the chain.',
-      'A reductase adds electrons to its substrate, here supplied by NADPH, which reduces a keto group or a double bond. A dehydratase removes water, and a dehydrogenase removes electrons and hands them to a carrier such as NAD⁺ or FAD. A thioesterase breaks a thioester bond (the bond that holds the chain on its carrier) by adding water, so it releases the finished fatty acid. A lyase splits a molecule without using water or oxidation, as ATP-citrate lyase does when it splits citrate.',
-    ],
+    "4": [
+      "==Every enzyme of fatty acid metabolism can be worked out from its name.== Read the first part for what it acts on. Read the ending for what it does.",
+      "### 1. The enzymes of this topic\n| Ending | What it does | Example |\n| **Carboxylase** | Adds a carboxyl group, made from carbon dioxide | Acetyl-CoA carboxylase adds one to acetyl-CoA |\n| **Transacylase** | Moves an acyl group (a fatty acid chain or a piece of one) between carriers | It loads acetyl and malonyl onto the synthase |\n| **Synthase** | Joins two groups | Ketoacyl-ACP synthase makes the new carbon–carbon bond that lengthens the chain |\n| **Reductase** | Adds electrons, here from NADPH | It reduces a keto group or a double bond |\n| **Dehydratase** | Removes water | |\n| **Dehydrogenase** | Removes electrons and gives them to a carrier | NAD⁺ or FAD |\n| **Thioesterase** | Breaks a thioester bond, which holds the chain on its carrier, by adding water | It releases the finished fatty acid |\n| **Lyase** | Splits a molecule without using water or oxidation | ATP-citrate lyase splits citrate |"
+    ]
   },
-  'fatty-acid-biosynthesis-2': {
-    0: [
-      'Metabolism has two directions. Catabolic pathways break large molecules into smaller ones and release energy; anabolic pathways build large molecules from small ones and consume energy. Fatty acid synthesis is anabolic: it takes two-carbon units and links them into a long chain, which costs both energy (ATP) and reducing power (electrons, carried by NADPH).',
-      'Because it consumes resources, the body only runs this pathway when resources are plentiful, in the fed state, after a meal. At that time, the liver takes up glucose from the blood. Some is stored as glycogen, but the liver’s glycogen store is small. The excess glucose is broken down to acetyl-CoA, which is then turned into fatty acids, packaged into triglyceride and sent to fat tissue for storage.',
-      'The process starts in the mitochondria. Glucose is broken down to pyruvate, which enters the mitochondria and becomes acetyl-CoA.',
-      'Acetyl-CoA joins oxaloacetate to form citrate in the TCA cycle. When the cell has plenty of energy, the TCA cycle slows and citrate builds up. This excess citrate leaves the mitochondria and carries acetyl groups out into the cytosol, where the enzymes of fatty acid synthesis are located. The final lesson of this topic shows exactly how this shuttle works.',
+  "fatty-acid-biosynthesis-2": {
+    "0": [
+      "==Fatty acid synthesis is **anabolic**. It runs only when the body is well fed.==",
+      "### 1. Two directions of metabolism\n:: Catabolic | Breaks large molecules into small ones. | *Releases* energy.\n:: Anabolic | Builds large molecules from small ones. | *Uses* energy.\nMaking fat costs **ATP** (energy) and **NADPH** (reducing power, which means electrons).",
+      "### 2. From a meal to stored fat\n>> After a meal the liver takes up glucose\n>> A little becomes glycogen :: The liver’s glycogen store is small || The extra becomes acetyl-CoA\n>> Fatty acids\n>> Packed into triglyceride\n>> Sent to fat tissue",
+      "### 3. How the acetyl group gets out of the mitochondria\n>> Glucose\n>> Pyruvate :: It enters the mitochondria\n>> Acetyl-CoA\n>> (joins oxaloacetate) **Citrate** :: In the TCA cycle\n>> (plenty of energy, so the cycle slows) Citrate builds up\n>> (it leaves the mitochondria) **Cytosol** :: The enzymes of fatty acid synthesis are here\nThe final lesson of this topic shows exactly how this shuttle works."
     ],
-    1: [
-      'Since β-oxidation removes two carbons at a time, it seems reasonable to suppose that the cell could make fatty acids by simply running β-oxidation in reverse. But a pathway that runs equally well in both directions cannot be controlled: the cell could not decide whether to store or burn fat, and would waste energy cycling between the two. So synthesis must differ in ways that make it run firmly in one direction.',
-      'Two key changes achieve this. First, the two-carbon building block is "activated": instead of using acetyl-CoA directly, the cell first attaches a carbon dioxide to it, making malonyl-CoA. This costs ATP, and it makes the chain-joining step energetically downhill.',
-      'Second, the reductions are carried out with NADPH. β-Oxidation removes electrons using FAD and NAD⁺; synthesis puts electrons back using NADPH, a strong electron donor kept at a high level in the cytosol. Add to this that synthesis happens in the cytosol while breakdown happens in the mitochondria, and the two pathways are kept apart and can be controlled independently.',
+    "1": [
+      "==Synthesis is *not* β-oxidation in reverse, because a pathway that runs both ways cannot be controlled.== The cell could not choose to store or burn fat, and would waste energy going round between the two.",
+      "### 1. Two changes drive it one way\n- **Activation:** A carbon dioxide is attached to acetyl-CoA to make **malonyl-CoA**. This costs ATP. It makes the chain-joining step energetically downhill.\n- **NADPH:** The reductions use NADPH, a strong electron donor kept at a high level in the cytosol.",
+      "### 2. Keeping them apart\n| | β-oxidation | Synthesis |\n| **Electrons** | *Removed*, by FAD and NAD⁺ | *Put back*, by NADPH |\n| **Place** | Mitochondria | Cytosol |",
+      "!! Because they are kept apart, they can be controlled independently."
     ],
-    2: [
-      'Fatty acid synthesis works as a repeating cycle. Each turn of the cycle adds two carbons to the chain, and it then goes round again until the chain is long enough.',
-      'Each turn has five stages. First, transfer: the building blocks, an acetyl group (to start the chain) and a malonyl group (to extend it), are loaded onto the synthase enzyme. Second, elongation: the two are joined together, and the chain becomes two carbons longer.',
-      'The joining step leaves a keto (C=O) group in the chain, which a finished fatty acid does not have. The next three stages remove it. Reduction turns the keto group into an alcohol (–OH) using NADPH. Dehydration removes water to create a double bond. A second reduction, again with NADPH, removes the double bond, leaving a saturated chain.',
-      'The cycle then repeats, with the growing chain taking the place of the original acetyl group. After enough turns, the chain reaches 16 carbons, and it is released from the enzyme as palmitate, the main product of fatty acid synthesis.',
-    ],
+    "2": [
+      "==Synthesis is a repeating cycle. Each turn adds **two carbons**.==",
+      "### 1. The five stages of one turn\n>> **1. Transfer** :: An acetyl group (to start) and a malonyl group (to extend) are loaded onto the synthase\n>> **2. Elongation** :: The two are joined. The chain is two carbons longer, with a keto (C=O) group.\n>> **3. Reduction** :: NADPH turns the keto group into an alcohol (–OH)\n>> **4. Dehydration** :: Water is removed, and a double bond forms\n>> **5. Second reduction** :: NADPH removes the double bond. The chain is saturated.\nStages 3 to 5 remove the keto group, because a finished fatty acid does not have one.",
+      "### 2. Then it goes round again\nThe growing chain takes the place of the original acetyl group. ==At **16 carbons** it is released as **palmitate**, the main product.=="
+    ]
   },
-  'fatty-acid-biosynthesis-3': {
-    0: [
-      'The first committed step of fatty acid synthesis prepares the building blocks. Acetyl-CoA on its own is not reactive enough to drive chain building, so it is "activated" by attaching a carbon dioxide molecule to it. The enzyme that does this is acetyl-CoA carboxylase; as its name tells you, it adds a carboxyl group to acetyl-CoA.',
-      'The product is malonyl-CoA. Its acyl part has three carbons: the two of the original acetyl group plus the new carboxyl carbon. Malonyl-CoA is the activated donor that will supply two carbons in every turn of the synthesis cycle.',
-      'Because this is the first step that commits acetyl-CoA to fat synthesis, it is the main control point of the pathway. When the body is fed and insulin is high, acetyl-CoA carboxylase is switched on; during fasting, hormones such as glucagon switch it off.',
+  "fatty-acid-biosynthesis-3": {
+    "0": [
+      "==The first committed step turns acetyl-CoA into **malonyl-CoA**.== Acetyl-CoA alone is not reactive enough to build a chain, so it is “activated”.",
+      "### 1. The reaction\n>> Acetyl-CoA :: Two carbons\n>> (**acetyl-CoA carboxylase** adds carbon dioxide) **Malonyl-CoA** :: Its acyl part has three carbons, two from acetyl and the new carboxyl carbon\nMalonyl-CoA is the activated donor. It gives two carbons in every turn of the cycle.",
+      "### 2. This is the main control point\n| State | Hormone | Acetyl-CoA carboxylase |\n| **Fed** | Insulin is high | **On** |\n| **Fasting** | Hormones such as glucagon | **Off** |"
     ],
-    1: [
-      'Acetyl-CoA carboxylase uses a helper molecule, biotin (a B vitamin), which is attached to the enzyme and acts as a temporary carrier for carbon dioxide. The reaction happens in two halves.',
-      'In the first half, carbon dioxide from bicarbonate is attached to biotin. This step needs energy, which comes from breaking down a molecule of ATP. In the second half, the enzyme swings the loaded biotin over to acetyl-CoA and passes the carbon dioxide on to it, forming malonyl-CoA. The reaction cannot easily run backwards.',
-      'This is where the energy for fatty acid synthesis is spent: one ATP is used for every malonyl-CoA that is made. Because each turn of the synthesis cycle uses one malonyl-CoA, every two carbons added to a fatty acid costs one ATP at this step.',
+    "1": [
+      "==Acetyl-CoA carboxylase uses **biotin**, a B vitamin, to carry carbon dioxide.== Biotin is attached to the enzyme.",
+      "### 1. The two halves of the reaction\n>> Carbon dioxide from **bicarbonate**\n>> (ATP is broken down) Carbon dioxide on **biotin**\n>> (the enzyme swings biotin over to acetyl-CoA) **Malonyl-CoA**\nThe reaction cannot easily run backwards.",
+      "### 2. The cost\n==**One ATP** is used for every malonyl-CoA.== Each turn of the cycle uses one malonyl-CoA. So every two carbons added cost one ATP at this step."
     ],
-    2: [
-      'It might seem strange to add a carbon dioxide to acetyl-CoA, only to lose it again. But this temporary carboxyl group is exactly what makes chain building possible.',
-      'Joining two acyl groups together to form a carbon–carbon bond is energetically uphill: on its own, the reaction would not go. When the malonyl group is joined to the growing chain, its carboxyl group is released as carbon dioxide. The loss of carbon dioxide releases energy, and the electrons from the broken bond are used to attack the growing chain and form the new carbon–carbon bond. Coupling the two makes the joining reaction strongly favourable.',
-      'So the cell adds carbon dioxide in one step in order to remove it in another. The carbon dioxide acts like a loaded spring: energy (from ATP) is stored when it is attached, and released when it leaves, driving the bond formation. In the first turn of the cycle, joining an acetyl group to a malonyl group this way produces a four-carbon chain, acetoacetyl-ACP.',
-    ],
+    "2": [
+      "==Carbon dioxide is added in one step so that it can be *removed* in the next. Its loss drives the chain-building.==",
+      "### 1. Like a loaded spring\n>> ATP attaches carbon dioxide :: Energy is stored\n>> Malonyl meets the growing chain\n>> Carbon dioxide leaves :: Energy is released\n>> The electrons from the broken bond attack the chain\n>> A new **carbon–carbon bond**",
+      "### 2. Questions to check yourself\n?? Why can’t two acyl groups just join by themselves?\n=> Making a carbon–carbon bond is energetically uphill. The reaction would not go.\n?? What makes it favourable?\n=> It is coupled to the loss of carbon dioxide.\n?? What is made in the first turn?\n=> An acetyl group and a malonyl group give a four-carbon chain, **acetoacetyl-ACP**."
+    ]
   },
-  'fatty-acid-biosynthesis-4': {
-    0: [
-      'In animals, all the reactions that build the fatty acid chain are carried out by a single large protein, the fatty acid synthase complex, which has several active sites, each catalysing one step. A key feature is that the growing chain is never released between steps: it stays attached to the complex throughout, so the intermediates are not lost and the steps follow each other efficiently.',
-      'The chain is held on the complex by two attachment points, which the lecture calls ACP₁ and ACP₂. ACP₁ holds the chain through the –SH group of a cysteine; it acts as a parking place for the acetyl group at the start, and later for the growing chain, while the next malonyl group is loaded.',
-      'ACP₂ holds the chain through the –SH at the end of a long, flexible arm, phosphopantetheine. This arm is what carries the chain from one active site to the next during the joining and reduction reactions, like a crane arm moving a load between workstations. Textbooks call ACP₂ the acyl carrier protein itself, and ACP₁ the cysteine of the ketoacyl synthase; the chemistry is the same, only the labels differ.',
+  "fatty-acid-biosynthesis-4": {
+    "0": [
+      "==In animals, one large protein, the **fatty acid synthase complex**, does all the steps, and the chain never leaves it.== It has several active sites, each for one step. Intermediates are not lost, and the steps follow each other efficiently.",
+      "### 1. The two places that hold the chain\n| | ACP₁ | ACP₂ |\n| **Holds the chain by** | The –SH of a **cysteine** | The –SH at the end of a long, flexible arm, **phosphopantetheine** |\n| **Its job** | A *parking place*. It holds the acetyl group at the start, and later the growing chain, while the next malonyl is loaded. | A *crane arm*. It carries the chain from one active site to the next during joining and reduction. |\n| **Textbook name** | The cysteine of the ketoacyl synthase | The **acyl carrier protein** itself |",
+      "!! ACP₁ and ACP₂ are the lecture’s names. The chemistry is the same. Only the labels differ."
     ],
-    1: [
-      'Before the first chain-building reaction, both attachment points on the synthase must be loaded. The building blocks arrive attached to coenzyme A, so they must be transferred from CoA onto the enzyme. The enzymes that do this are transacylases, which move acyl groups from one carrier to another.',
-      'First, acetyl-CoA:ACP transacylase transfers an acetyl group from CoA to the cysteine –SH of ACP₁. This acetyl group is the starting point, or primer, of the chain: its two carbons will end up at the far end of the finished fatty acid.',
-      'Second, malonyl-CoA:ACP transacylase transfers a malonyl group from CoA to the –SH at the end of the phosphopantetheine arm of ACP₂. Now the acetyl and malonyl groups are held side by side, ready to be joined.',
+    "1": [
+      "==Before the chain can grow, both places on the synthase must be **loaded**.== The building blocks arrive on coenzyme A. **Transacylases** move them onto the enzyme.",
+      "### 1. Loading\n>> Acetyl-CoA || Malonyl-CoA\n>> (acetyl-CoA:ACP transacylase, and malonyl-CoA:ACP transacylase) Acetyl on ACP₁ :: On the cysteine –SH || Malonyl on ACP₂ :: On the phosphopantetheine –SH\n>> Held side by side, ready to be joined",
+      "### 2. The primer\nThe acetyl group is the **primer**, or starting point. Its two carbons end up at the *far end* of the finished fatty acid."
     ],
-    2: [
-      'With the acetyl group on ACP₁ and the malonyl group on ACP₂, the ketoacyl-ACP synthase joins them. This is the step that actually lengthens the chain, the elongation stage of the cycle.',
-      'The malonyl group loses its extra carboxyl group as carbon dioxide; this is the same carbon that acetyl-CoA carboxylase attached. The energy released, and the electrons from the broken bond, are used to attack the acetyl group on ACP₁, forming a new carbon–carbon bond. The acetyl group moves across to join the malonyl remnant on ACP₂.',
-      'The product carries a keto (C=O) group on its β-carbon (the third carbon from the attachment point), so it is called a β-ketoacyl group. In the first round, a two-carbon acetyl group plus a three-carbon malonyl group, minus one carbon lost as carbon dioxide, gives a four-carbon chain, acetoacetyl-ACP.',
-      'Every condensation adds exactly two carbons, which is why natural fatty acids usually have an even number of carbons. The keto group must now be removed, by the three steps described in the next lesson, which are the reverse of three steps in β-oxidation.',
-    ],
+    "2": [
+      "==**Ketoacyl-ACP synthase** joins the two groups. This step lengthens the chain.== It is the elongation stage.",
+      "### 1. What happens\n>> Acetyl on ACP₁ || Malonyl on ACP₂\n>> (malonyl loses carbon dioxide) Energy and electrons are released :: The same carbon that acetyl-CoA carboxylase attached\n>> (they attack the acetyl group) A new carbon–carbon bond :: The acetyl moves across to ACP₂\n>> A **β-ketoacyl** group :: It has a keto (C=O) group on the β-carbon, the third from the attachment point",
+      "### 2. Count the carbons of the first round\n@@ Acetyl | 2\n@@ Malonyl | + 3\n@@ Carbon dioxide lost | − 1\n@@ **Acetoacetyl-ACP** | = **4**",
+      "!! Every condensation adds exactly two carbons. This is why natural fatty acids usually have an *even* number.",
+      "The keto group must now be removed by three steps, which are the reverse of three steps in β-oxidation. The next lesson describes them."
+    ]
   },
-  'fatty-acid-biosynthesis-5': {
-    0: [
-      'After the condensation step, the chain carries a keto (C=O) group on its β-carbon. But a saturated fatty acid has no oxygen along its chain; it is made only of –CH₂– units. Before the next two carbons can be added, the keto group must be turned into a plain –CH₂– group.',
-      'This is done in three steps: a reduction, a dehydration and a second reduction. Together they remove the oxygen and add the hydrogens needed to saturate the carbon.',
-      'These three steps are essentially the reverse of three steps of β-oxidation. In β-oxidation, a –CH₂–CH₂– bond is oxidised to a double bond, water is added, and the result is oxidised to a keto group. In synthesis, the keto group is reduced, water is removed, and the double bond is reduced. The chemistry mirrors itself, but different enzymes and carriers are used.',
+  "fatty-acid-biosynthesis-5": {
+    "0": [
+      "==After each joining step, the **keto group** must be turned into a plain –CH₂– group.== A saturated fatty acid has no oxygen along its chain.",
+      "### 1. Three steps do it\n>> Keto group (C=O)\n>> (**reduction**) –OH group\n>> (**dehydration**) Double bond\n>> (**second reduction**) –CH₂– :: Saturated",
+      "### 2. It mirrors β-oxidation\n| β-oxidation | Synthesis |\n| A –CH₂–CH₂– bond is oxidised to a double bond | The double bond is reduced |\n| Water is added | Water is removed |\n| The –OH is oxidised to a keto group | The keto group is reduced |",
+      "!! The chemistry mirrors itself, but the enzymes and carriers are different."
     ],
-    1: [
-      'In the first round, the chain is acetoacetyl-ACP, with four carbons and a keto group. Three enzymes on the synthase complex convert it to butyryl-ACP, a saturated four-carbon chain.',
-      'First, β-ketoacyl-ACP reductase (KR) reduces the keto group to an alcohol (–OH), using NADPH as the electron donor. The product is D-β-hydroxybutyryl-ACP. Note the "D": the synthesis pathway makes the D form, whereas β-oxidation makes the L form, a sign that different enzymes are involved.',
-      'Second, β-hydroxyacyl-ACP dehydratase (DH) removes a molecule of water, taking the –OH group and a hydrogen from the neighbouring carbon. This creates a double bond between the second and third carbons, in the trans configuration, giving crotonyl-ACP (trans-Δ²-butenoyl-ACP).',
-      'Third, enoyl-ACP reductase (ER) reduces the double bond, again using NADPH, adding two hydrogen atoms to make a saturated chain: butyryl-ACP. In β-oxidation, the corresponding double bond was created by an FAD-linked enzyme; here, NADPH provides the electrons to remove it. Each round therefore uses two NADPH.',
+    "1": [
+      "==Three enzymes turn **acetoacetyl-ACP** into **butyryl-ACP**, using **two NADPH**.==",
+      "### 1. The first round\n>> Acetoacetyl-ACP :: Four carbons, with a keto group\n>> (**KR**, β-ketoacyl-ACP reductase, with NADPH) D-β-hydroxybutyryl-ACP :: An –OH group\n>> (**DH**, β-hydroxyacyl-ACP dehydratase, removes water) Crotonyl-ACP :: Also called trans-Δ²-butenoyl-ACP\n>> (**ER**, enoyl-ACP reductase, with NADPH) **Butyryl-ACP** :: Saturated, four carbons",
+      "### 2. Details that are tested\n- **D or L?** Synthesis makes the **D** form. β-oxidation makes the **L** form. This is a sign that different enzymes are involved.\n- **The double bond** lies between the second and third carbons, and is *trans*. The water comes from the –OH group and a hydrogen of the neighbouring carbon.\n- **The last step** adds two hydrogen atoms. In β-oxidation an FAD-linked enzyme *made* this double bond. Here NADPH removes it."
     ],
-    2: [
-      'At the end of the first round, the saturated four-carbon chain is attached to the phosphopantetheine arm of ACP₂. But ACP₂ is the site where the next malonyl group must be loaded. So before the cycle can continue, the chain must move.',
-      'An acyltransferase moves the chain from ACP₂ to the cysteine –SH of ACP₁, the parking place where the original acetyl group sat. ACP₂ is now free to accept a new malonyl group from malonyl-CoA.',
-      'The cycle then repeats: condensation joins the chain on ACP₁ to the new malonyl group, adding two carbons; then reduction, dehydration and reduction saturate it. Each round lengthens the chain by two carbons: four, six, eight, and so on, up to sixteen.',
+    "2": [
+      "==Before the next turn, the chain must move from **ACP₂** back to **ACP₁**.== ACP₂ is needed for the next malonyl group.",
+      "### 1. Moving the chain\n>> The saturated chain is on ACP₂\n>> (an **acyltransferase** moves it) The chain is on ACP₁ :: The cysteine where the acetyl group first sat\n>> ACP₂ is free :: It takes a new malonyl group from malonyl-CoA\n>> Condensation :: Two carbons are added\n>> Reduction, dehydration, reduction",
+      "### 2. How the chain grows\n>> 4 carbons\n>> 6 carbons\n>> 8 carbons\n>> (and so on) **16 carbons**"
     ],
-    3: [
-      'Each turn of the cycle follows the same pattern.\nAfter two carbons are added, the β-keto group is fully saturated by three activities working in order:\n- The ketoreductase (KR)\n- The dehydratase (DH)\n- The enoyl reductase (ER).\nThe chain moves between these active sites while attached to the flexible phosphopantetheine arm of the acyl carrier protein, which swings it from one site to the next.',
-      'When the chain reaches 16 carbons, the cycle stops. In animals, the synthase’s active site cannot accommodate a longer chain, and a final enzyme, the thioesterase (TE), now acts. It breaks the thioester bond holding the chain on the carrier by adding water, releasing free palmitate (a saturated 16-carbon fatty acid) and freeing the carrier for the next round of synthesis.',
-      'In bacteria such as *E. coli*, the chain is not released as free palmitate; instead, palmitoyl-ACP is passed directly into the synthesis of membrane lipids such as triglycerides and phospholipids.',
+    "3": [
+      "==Each turn follows the same pattern. At **16 carbons** the cycle stops.==",
+      "### 1. The three activities, in order\n1. The ketoreductase (**KR**)\n2. The dehydratase (**DH**)\n3. The enoyl reductase (**ER**)\nThey fully saturate the β-keto group. The flexible phosphopantetheine arm of the acyl carrier protein swings the chain from one active site to the next.",
+      "### 2. How it ends\n>> 16 carbons :: The active site cannot hold a longer chain\n>> (**thioesterase**, TE, breaks the thioester bond by adding water) Free **palmitate** :: A saturated 16-carbon fatty acid\n>> The carrier is free for the next round",
+      "### 3. Animals and bacteria\n:: Animals | Free palmitate is released.\n:: Bacteria such as *E. coli* | It is *not* released. | Palmitoyl-ACP goes directly into membrane lipids, such as triglycerides and phospholipids."
     ],
-    4: [
-      'It is useful to be able to add up what is needed to make one molecule of palmitate. The chain is started by one acetyl group (from acetyl-CoA), which provides two carbons. The remaining fourteen carbons come from seven malonyl-CoA, two carbons each. So seven turns of the cycle are needed: the first worked example (acetyl to butyryl, four carbons), then six more turns to reach sixteen.',
-      'Each turn has two reductions, and each uses one NADPH, so making palmitate uses fourteen NADPH. Each turn also releases one carbon dioxide during condensation, so seven carbon dioxides are released, the same seven that were added when the malonyl-CoA was made.',
-      'The energy cost comes earlier: making each of the seven malonyl-CoA molecules uses one ATP, so seven ATP are spent. Putting it together, eight acetyl-CoA, seven ATP and fourteen NADPH produce one palmitate. This shows why synthesis needs a well-fed cell, with plenty of acetyl-CoA, ATP and NADPH.',
-    ],
+    "4": [
+      "==One palmitate needs **8 acetyl-CoA, 7 ATP and 14 NADPH**.==",
+      "### 1. Where each number comes from\n| What | How many | Why |\n| **Acetyl group** to start | 1 | It gives 2 carbons |\n| **Malonyl-CoA** | 7 | They give the other 14 carbons, two each |\n| **Turns of the cycle** | 7 | The first makes butyryl (4 carbons). Six more reach 16. |\n| **NADPH** | 14 | Two reductions in each turn |\n| **Carbon dioxide released** | 7 | One in each condensation. These are the same seven added to make malonyl-CoA. |\n| **ATP** | 7 | One for each malonyl-CoA |",
+      "!! This is why synthesis needs a well-fed cell, with plenty of acetyl-CoA, ATP and NADPH."
+    ]
   },
-  'fatty-acid-biosynthesis-6': {
-    0: [
-      'To compare synthesis with breakdown, we need to recall how β-oxidation works. It happens inside mitochondria, with the fatty acid attached to coenzyme A, and each round removes two carbons in four reactions.',
-      'First, acyl-CoA dehydrogenase removes two hydrogens from the chain, creating a double bond between the second and third carbons; the electrons go to FAD, making FADH₂. Second, enoyl-CoA hydratase adds water across this double bond, creating an –OH group on the third carbon (the β-carbon), in the L configuration.',
-      'Third, L-3-hydroxyacyl-CoA dehydrogenase removes two more hydrogens, turning the –OH group into a keto (C=O) group; the electrons go to NAD⁺, making NADH. Fourth, the enzyme thiolase (acetyl-CoA acyltransferase) uses a new coenzyme A to cut off the last two carbons as acetyl-CoA, leaving a chain that is two carbons shorter, ready for another round. The FADH₂ and NADH carry their electrons to the respiratory chain to make ATP.',
+  "fatty-acid-biosynthesis-6": {
+    "0": [
+      "==**β-Oxidation** happens in the mitochondria. Each round removes two carbons in four reactions.== The fatty acid is attached to coenzyme A.",
+      "### 1. The four reactions\n>> Fatty acyl-CoA\n>> (**acyl-CoA dehydrogenase**, FAD becomes FADH₂) A double bond :: Between the second and third carbons\n>> (**enoyl-CoA hydratase** adds water) An –OH on the β-carbon :: The third carbon, in the **L** form\n>> (**L-3-hydroxyacyl-CoA dehydrogenase**, NAD⁺ becomes NADH) A keto group\n>> (**thiolase**, with a new coenzyme A) Acetyl-CoA || A chain two carbons shorter :: Ready for another round\nThiolase is also called acetyl-CoA acyltransferase.",
+      "### 2. What the electrons do\nFADH₂ and NADH carry their electrons to the respiratory chain to make ATP."
     ],
-    1: [
-      'Lay the two pathways side by side and the mirror image becomes clear. Read the synthesis cycle backwards, and each of its steps undoes a step of β-oxidation.',
-      'β-Oxidation begins by creating a double bond with FAD; synthesis ends by removing a double bond with NADPH (enoyl-ACP reductase). β-Oxidation adds water to the double bond; synthesis removes water to create it (dehydratase). β-Oxidation oxidises an –OH group to a keto group with NAD⁺; synthesis reduces a keto group to an –OH group with NADPH (ketoacyl reductase). And β-oxidation cuts off a two-carbon unit as acetyl-CoA, whereas synthesis adds a two-carbon unit from malonyl, losing carbon dioxide in the process (ketoacyl synthase).',
-      'So the chemistry is the same in reverse, but every step uses a different enzyme, and the electron carriers differ. This is the key point: the cell uses separate machinery for the two directions, so it can switch one on while keeping the other off.',
+    "1": [
+      "==Read the synthesis cycle backwards, and each step undoes a step of β-oxidation.==",
+      "### 1. Side by side\n| β-oxidation | Synthesis | Synthesis enzyme |\n| *Makes* a double bond, with FAD | *Removes* a double bond, with NADPH | Enoyl-ACP reductase |\n| *Adds* water to the double bond | *Removes* water to make it | Dehydratase |\n| *Oxidises* –OH to a keto group, with NAD⁺ | *Reduces* a keto group to –OH, with NADPH | Ketoacyl reductase |\n| *Cuts off* two carbons as acetyl-CoA | *Adds* two carbons from malonyl, and loses carbon dioxide | Ketoacyl synthase |",
+      "!! **The key point:** The chemistry is the same in reverse, but every enzyme is different. So the cell can switch one pathway on and keep the other off."
     ],
-    2: [
-      'The differences between synthesis and β-oxidation can be summarised by asking a series of questions about each pathway. In which direction does the chain change? Synthesis adds two carbons per turn, supplied by malonyl; β-oxidation removes two carbons per turn, released as acetyl-CoA.',
-      'Where does it happen? Synthesis takes place in the cytosol; β-oxidation in the mitochondria. Keeping them in separate compartments stops them from undoing each other. What holds the intermediates? In synthesis, the acyl carrier protein (ACP) of the synthase; in β-oxidation, coenzyme A.',
-      'Which electron carriers are used? Synthesis uses NADPH to reduce the chain; β-oxidation uses FAD and NAD⁺ to oxidise it. Even the intermediates differ in shape: synthesis makes a D-hydroxy intermediate, while β-oxidation makes an L-hydroxy intermediate, showing that different enzymes handle them. These differences are what make the two pathways separate, controllable processes.',
+    "2": [
+      "==Ask the same questions of both pathways, and the differences become clear.==",
+      "### 1. The differences\n| Question | Synthesis | β-oxidation |\n| **How does the chain change?** | It gains two carbons per turn, from malonyl | It loses two carbons per turn, as acetyl-CoA |\n| **Where?** | Cytosol | Mitochondria |\n| **What holds the intermediates?** | **ACP**, the acyl carrier protein of the synthase | **Coenzyme A** |\n| **Which electron carriers?** | **NADPH**, which reduces | **FAD and NAD⁺**, which oxidise |\n| **Which hydroxy intermediate?** | **D** | **L** |",
+      "!! Separate compartments stop the two pathways from undoing each other. Different enzymes make both of them controllable."
     ],
-    3: [
-      'Why does synthesis use NADPH rather than NADH or FADH₂? The two molecules NADH and NADPH are almost identical chemically; the difference is a single phosphate group, which acts as a tag that lets enzymes tell them apart.',
-      'The cell uses this tag to keep two separate pools of electron carriers. NAD⁺ is used mainly in breakdown pathways, where it accepts electrons and is turned into NADH, which then feeds the respiratory chain. NADPH is used mainly in building pathways, where it donates electrons. In the cytosol, most of the NADP is kept in its reduced form, NADPH, so it is always ready to donate electrons.',
-      'Synthesis needs to put electrons into the chain twice in every turn, reducing a keto group and a double bond. NADPH is a stronger reducing agent in these conditions than FADH₂, so it can drive these reductions effectively. Having a separate carrier also means that fat synthesis does not compete with energy production for electrons.',
+    "3": [
+      "==NADH and NADPH differ by only one **phosphate group**. It is a tag that lets enzymes tell them apart.==",
+      "### 1. Two separate pools of electrons\n| | NAD⁺ / NADH | NADPH |\n| **Used in** | *Breakdown* pathways | *Building* pathways |\n| **What it does** | NAD⁺ accepts electrons. NADH then feeds the respiratory chain. | It donates electrons |\n| **In the cytosol** | | Most is kept reduced, always ready to donate |",
+      "### 2. Why synthesis uses NADPH\n- Each turn needs electrons *twice*: for the keto group and for the double bond.\n- NADPH is a stronger reducing agent than FADH₂ in these conditions.\n- With its own carrier, fat synthesis does not compete with energy production for electrons."
     ],
-    4: [
-      'So, is fatty acid synthesis just β-oxidation run backwards? The honest answer is "partly". The chemistry of the reduction, dehydration and reduction steps is indeed the reverse of three steps of β-oxidation, so the lecture can describe them as a reversal.',
-      'But in every other important way, synthesis is a distinct pathway. Its two-carbon unit is first activated to malonyl-CoA, spending ATP. It uses NADPH, not FAD and NAD⁺. Its intermediates are held on ACP, not coenzyme A. Its enzymes form one complex, in the cytosol rather than the mitochondria.',
-      'This separation is what allows the body to control fat metabolism: after a meal, it can switch on synthesis and switch off breakdown, and during fasting do the opposite, without the two pathways cancelling each other out.',
-    ],
+    "4": [
+      "==Is synthesis just β-oxidation run backwards? The honest answer is “partly”.==",
+      "### 1. What is the same and what is different\n:: The same | Reduction, dehydration and reduction are the reverse of three steps of β-oxidation. | So the lecture can call them a reversal.\n:: Different | The two-carbon unit is first activated to malonyl-CoA, which costs ATP. | It uses NADPH, not FAD and NAD⁺. | Intermediates are on ACP, not coenzyme A. | Its enzymes form one complex, in the cytosol.",
+      "### 2. Why the separation matters\n| | Synthesis | Breakdown |\n| **After a meal** | On | Off |\n| **During fasting** | Off | On |\nThe two pathways do not cancel each other out."
+    ]
   },
-  'fatty-acid-biosynthesis-7': {
-    0: [
-      'The fatty acid synthase complex stops when the chain reaches 16 carbons, so its product is always palmitate. Yet the body contains fatty acids of many different lengths, including some shorter and many longer than palmitate, and many with double bonds.',
-      'Palmitate is therefore the starting point for making the others. Shorter fatty acids can be made by trimming palmitate with β-oxidation, removing two carbons at a time. Longer fatty acids are made by separate elongation systems, which add further two-carbon units to palmitate. Other enzymes, desaturases, can introduce double bonds.',
+  "fatty-acid-biosynthesis-7": {
+    "0": [
+      "==The synthase always makes **palmitate** (16 carbons). Other fatty acids are made from it.==",
+      "### 1. From palmitate to the others\n>> **Palmitate**\n>> Shorter fatty acids :: β-oxidation trims two carbons at a time || Longer fatty acids :: Elongation systems add two carbons at a time || With double bonds :: Made by **desaturases**"
     ],
-    1: [
-      'The main system for making fatty acids longer than palmitate is located on the endoplasmic reticulum (ER). It works on fatty acids attached to coenzyme A, so palmitate must first be activated to palmitoyl-CoA.',
-      'The chemistry of each round is the same as in the synthase: two carbons are donated by malonyl-CoA, with loss of carbon dioxide; then the keto group is reduced, water is removed and the double bond is reduced, using NADPH. The difference is that each step is carried out by a separate enzyme rather than by one large complex, and the chain is carried on coenzyme A rather than on ACP.',
-      'The elongation enzymes work best on chains of up to 16 carbons. So the main product of adding one more round to palmitoyl-CoA is stearoyl-CoA, an 18-carbon saturated fatty acid. Stearate is very common in the body, and it can be desaturated to make oleate, the most common monounsaturated fatty acid.',
+    "1": [
+      "==The main elongation system is on the **endoplasmic reticulum (ER)**.== Palmitate must first be activated to **palmitoyl-CoA**.",
+      "### 1. One more round\n>> Palmitoyl-CoA :: 16 carbons\n>> (two carbons from malonyl-CoA, and carbon dioxide is lost) A keto group\n>> (reduce, remove water, reduce, with NADPH) **Stearoyl-CoA** :: 18 carbons, saturated\n>> (desaturated) **Oleate** :: The most common monounsaturated fatty acid",
+      "### 2. ER system or synthase?\n| | Synthase | ER elongation |\n| **Chemistry** | The same | The same |\n| **Enzymes** | One large complex | A *separate* enzyme for each step |\n| **Chain carried on** | ACP | Coenzyme A |\nThe elongation enzymes work best on chains of up to 16 carbons. So the main product is stearoyl-CoA. Stearate is very common in the body."
     ],
-    2: [
-      'Because the ER elongation enzymes prefer chains of 16 carbons or fewer, long saturated chains are poor substrates and are rarely elongated beyond 18 carbons. Unsaturated fatty acids behave differently.',
-      'Natural unsaturated fatty acids have their double bonds in the cis configuration, which puts a kink in the chain. A kinked chain is more compact; to the enzyme, it effectively looks shorter than its number of carbons suggests. So a long unsaturated fatty acid can still fit into the enzyme and be elongated further.',
-      'As a result, the body can make unsaturated fatty acids of 20, 22 and 24 carbons, and most very long fatty acids are polyunsaturated. These very long polyunsaturated fatty acids are important components of cell membranes, especially in the brain and retina, and are precursors of signalling molecules.',
+    "2": [
+      "==Saturated chains are rarely made longer than **18 carbons**. Unsaturated chains can reach **24**.==",
+      "### 1. Why?\n:: Long saturated chain | It is straight. | It is a poor substrate. | It is rarely elongated beyond 18 carbons.\n:: Unsaturated chain | Its *cis* double bonds put a **kink** in it. | It is more compact, so the enzyme “sees” a shorter chain. | It still fits, and can be elongated to **20, 22 and 24** carbons.",
+      "### 2. Why they matter\nMost very long fatty acids are **polyunsaturated**.\n- They are important parts of cell membranes, especially in the **brain and retina**.\n- They are precursors of signalling molecules."
     ],
-    3: [
-      'Unsaturated fatty acids are grouped into families by where their first double bond sits, counted from the methyl end of the chain, the end farthest from the carboxyl group. This end is called the omega end, so a fatty acid whose first double bond begins three carbons from it belongs to the omega-3 (n−3) family, and one whose first double bond begins six carbons from it belongs to the omega-6 (n−6) family.',
-      'Human desaturases can only add double bonds up to the ninth carbon counted from the carboxyl end. They therefore cannot create the double bonds near the methyl end that define these two families. Linoleic acid, an 18-carbon omega-6 fatty acid with two double bonds, and α-linolenic acid, an 18-carbon omega-3 fatty acid with three double bonds, must come from food, which is why they are called essential fatty acids.',
-      'Once eaten, these parents enter the same elongation and desaturation reactions described in this lesson. Linoleic acid is lengthened and desaturated to arachidonic acid, while α-linolenic acid gives rise to EPA and DHA. Each family keeps the position of its first double bond, so the body cannot turn an omega-6 fatty acid into an omega-3 one, and both kinds are needed in the diet.',
-      'Omega-3 fatty acids such as EPA and DHA are thought to have anti-inflammatory properties, because they compete with arachidonic acid and give mediators that are less inflammatory. Because the body makes them only slowly from α-linolenic acid, the main dietary source is marine: oily fish and fish oils, which carry EPA and DHA ready-made.',
+    "3": [
+      "==We cannot make **omega-3** and **omega-6** fatty acids from nothing, so their parents must come from food.==",
+      "### 1. What the names mean\nCount from the methyl end of the chain. This is the **omega** end, the farthest from the carboxyl group.\n- **Omega-3 (n−3):** The first double bond is three carbons from it.\n- **Omega-6 (n−6):** The first double bond is six carbons from it.",
+      "### 2. Why they are essential\nHuman desaturases add double bonds only up to the **ninth** carbon from the *carboxyl* end. They cannot reach the methyl end.",
+      "### 3. The two families\n| | Omega-6 | Omega-3 |\n| **Essential parent** | **Linoleic acid**: 18 carbons, 2 double bonds | **α-Linolenic acid**: 18 carbons, 3 double bonds |\n| **Becomes** | Arachidonic acid | EPA and DHA |\n| **How** | Elongation and desaturation | Elongation and desaturation |\n!! The first double bond never moves. The body *cannot* turn an omega-6 into an omega-3, so both are needed in the diet.",
+      "### 4. Omega-3 and inflammation\n- EPA and DHA are thought to have **anti-inflammatory** properties. They compete with arachidonic acid and give mediators that are less inflammatory.\n- The body makes them only slowly. The main source is marine: **oily fish and fish oils**, which carry them ready-made."
     ],
-    4: [
-      'A second elongation system exists inside the mitochondria, in the mitochondrial matrix. Its role is probably to make long fatty acids for the mitochondria’s own structures, such as their membranes.',
-      'Interestingly, this system works by reusing most of the enzymes of β-oxidation in reverse: the thiolase, the hydroxyacyl dehydrogenase and the hydratase can all run in the direction of synthesis. The one step that cannot be reversed is the first step of β-oxidation, the FAD-linked dehydrogenase. So the mitochondrial system replaces it with a different enzyme, an enoyl-CoA reductase that uses NADPH to reduce the double bond.',
+    "4": [
+      "==A second elongation system works in the **mitochondrial matrix**.== It probably makes long fatty acids for the mitochondria’s own structures, such as their membranes.",
+      "### 1. It runs β-oxidation in reverse\n| Enzyme | Can it run in reverse? |\n| **Thiolase** | Yes |\n| **Hydroxyacyl dehydrogenase** | Yes |\n| **Hydratase** | Yes |\n| **FAD-linked dehydrogenase** (the first step of β-oxidation) | **No** |\n!! The step that cannot be reversed is replaced by an **enoyl-CoA reductase**, which uses NADPH to reduce the double bond."
     ],
-    5: [
-      'Deck B includes an extra chart summarising fatty acid elongation in the ER. It is a screenshot added to the slides rather than part of the lecture, so it should be treated as background reading until the lecturer confirms that it is examinable.',
-      'The chart shows the same logic described in this lesson. A long-chain fatty acid is first activated by attaching coenzyme A, using the energy of ATP. It is then condensed with malonyl-CoA, adding two carbons, and the keto group is removed by reduction, dehydration and reduction.',
-      'The chart also shows what can happen next. Stearoyl-CoA can be desaturated to oleoyl-CoA by stearoyl-CoA desaturase, an enzyme that uses oxygen and NADPH, with electrons passed through cytochrome b5 and its reductase. And long-chain acyl-CoAs can be used to make sphingolipids such as ceramide and sphingomyelin, or attached to proteins.',
-    ],
+    "5": [
+      "==Deck B has an extra chart of fatty acid elongation in the ER.== It is a screenshot added to the slides, not part of the lecture. Treat it as background reading until the lecturer confirms that it is examinable.",
+      "### 1. What the chart shows\n>> Long-chain fatty acid\n>> (ATP attaches coenzyme A) Activated fatty acid\n>> (condensed with malonyl-CoA) Two carbons longer\n>> (reduction, dehydration, reduction) The keto group is removed",
+      "### 2. What can happen next\n- **Desaturation:** Stearoyl-CoA becomes oleoyl-CoA. **Stearoyl-CoA desaturase** uses oxygen and NADPH. The electrons pass through **cytochrome b5** and its reductase.\n- **Sphingolipids:** Long-chain acyl-CoAs are used to make ceramide and sphingomyelin.\n- **Proteins:** They can also be attached to proteins."
+    ]
   },
-  'fatty-acid-biosynthesis-8': {
-    0: [
-      'Fatty acid synthesis faces a practical problem of geography. The synthase and all the synthesis reactions are in the cytosol. But acetyl-CoA, the raw material, is mainly made inside the mitochondria, from pyruvate (from glucose) and from amino acids. And the inner mitochondrial membrane does not let acetyl-CoA through.',
-      'The cell solves this with a shuttle, the pyruvate–malate cycle, also called the citrate–pyruvate cycle. Instead of exporting acetyl-CoA directly, it packages the acetyl group into citrate, which can leave the mitochondria, and then unpacks it in the cytosol.',
-      'The shuttle does two jobs at once. It delivers acetyl groups to the cytosol, and as the carrier molecules are recycled, it converts NADH into NADPH, supplying some of the reducing power that synthesis needs. Because the shuttle starts with pyruvate from glycolysis, it also links fat synthesis to the breakdown of glucose.',
+  "fatty-acid-biosynthesis-8": {
+    "0": [
+      "==Acetyl-CoA is made *inside* the mitochondria but is needed *outside*, and it cannot cross the inner membrane.==",
+      "### 1. The problem and the answer\n>> Acetyl-CoA in the mitochondria :: From pyruvate (glucose) and amino acids\n>> (packed into) **Citrate** :: This can leave\n>> (unpacked in the cytosol) Acetyl-CoA :: Where the synthase is\nThis shuttle is the **pyruvate–malate cycle**, also called the **citrate–pyruvate cycle**.",
+      "### 2. It does more than one job\n- It delivers acetyl groups to the cytosol.\n- It changes NADH into **NADPH**, which gives some of the reducing power that synthesis needs.\n- It starts with pyruvate from glycolysis, so it links fat synthesis to the breakdown of glucose."
     ],
-    1: [
-      'The cycle is easiest to follow starting from glucose after a meal. In the cytosol, glycolysis breaks glucose down to pyruvate, which enters the mitochondria. There, the pyruvate dehydrogenase complex converts pyruvate into acetyl-CoA, and citrate synthase joins acetyl-CoA to oxaloacetate to make citrate, the first step of the TCA cycle.',
-      'When the cell has plenty of energy, citrate accumulates. A carrier in the mitochondrial membrane exports it to the cytosol. There, ATP-citrate lyase splits citrate back into acetyl-CoA and oxaloacetate; this reaction needs energy from ATP to proceed. The acetyl-CoA is now in the cytosol, ready to be made into malonyl-CoA and then into fatty acids.',
-      'The oxaloacetate cannot return to the mitochondria directly, so it is recycled. Malate dehydrogenase reduces it to malate, using electrons from NADH. Then malic enzyme oxidises malate to pyruvate, releasing carbon dioxide and passing the electrons to NADP⁺ to form NADPH.',
-      'Pyruvate re-enters the mitochondria, where pyruvate carboxylase, using ATP and carbon dioxide, turns it back into oxaloacetate, ready to accept another acetyl group. The cycle is complete.',
+    "1": [
+      "==Follow the cycle from glucose after a meal, out to the cytosol and back.==",
+      "### 1. Going out\n>> Glucose\n>> (glycolysis, in the cytosol) Pyruvate :: It enters the mitochondria\n>> (**pyruvate dehydrogenase complex**) Acetyl-CoA\n>> (**citrate synthase** adds oxaloacetate) Citrate :: It builds up when there is plenty of energy\n>> (a membrane carrier exports it, and **ATP-citrate lyase** splits it with ATP) Acetyl-CoA :: Becomes malonyl-CoA and then fatty acids || Oxaloacetate :: It must be recycled",
+      "### 2. Coming back\nOxaloacetate cannot return directly.\n>> Oxaloacetate\n>> (**malate dehydrogenase**, with electrons from NADH) Malate\n>> (**malic enzyme** makes NADPH and releases carbon dioxide) Pyruvate :: It re-enters the mitochondria\n>> (**pyruvate carboxylase**, with ATP and carbon dioxide) Oxaloacetate :: Ready for another acetyl group"
     ],
-    2: [
-      'It helps to keep track of where each step happens and what it costs or produces, because the cycle crosses the mitochondrial membrane twice.',
-      'In the mitochondria, three enzymes act. Pyruvate dehydrogenase turns pyruvate into acetyl-CoA, releasing carbon dioxide and producing NADH. Pyruvate carboxylase turns pyruvate into oxaloacetate, using ATP. Citrate synthase joins acetyl-CoA and oxaloacetate to form citrate.',
-      'In the cytosol, three more enzymes act. ATP-citrate lyase splits citrate into acetyl-CoA and oxaloacetate, using ATP. Malate dehydrogenase turns oxaloacetate into malate, using NADH. Malic enzyme turns malate into pyruvate, releasing carbon dioxide and making NADPH.',
-      'Overall, the cycle uses two ATP for every acetyl group delivered (one at ATP-citrate lyase and one at pyruvate carboxylase) and turns one NADH into one NADPH.',
+    "2": [
+      "==The cycle uses **two ATP** for each acetyl group, and turns one NADH into one NADPH.==",
+      "### 1. In the mitochondria\n| Enzyme | From | To | Cost or gain |\n| **Pyruvate dehydrogenase** | Pyruvate | Acetyl-CoA | Makes NADH, releases carbon dioxide |\n| **Pyruvate carboxylase** | Pyruvate | Oxaloacetate | Uses **ATP** |\n| **Citrate synthase** | Acetyl-CoA and oxaloacetate | Citrate | |",
+      "### 2. In the cytosol\n| Enzyme | From | To | Cost or gain |\n| **ATP-citrate lyase** | Citrate | Acetyl-CoA and oxaloacetate | Uses **ATP** |\n| **Malate dehydrogenase** | Oxaloacetate | Malate | Uses NADH |\n| **Malic enzyme** | Malate | Pyruvate | Makes **NADPH**, releases carbon dioxide |",
+      "!! The two ATP are used at ATP-citrate lyase and at pyruvate carboxylase. The cycle crosses the mitochondrial membrane twice."
     ],
-    3: [
-      'The most elegant part of the cycle is how it changes the type of electron carrier. In the cytosol, malate dehydrogenase takes electrons from NADH and puts them into oxaloacetate, making malate. Malic enzyme then takes electrons from malate and puts them onto NADP⁺, making NADPH.',
-      'So the electrons start on NADH and end on NADPH; malate is just the intermediate that carries them. This is what is meant by providing NADPH from NADH. Since NADH is produced in glycolysis, when glucose is plentiful, the cell can turn the reducing power from glucose breakdown into the form that fat synthesis needs.',
-      'Malic enzyme is one of the two major sources of NADPH in the cytosol of liver and fat cells. The other is the pentose phosphate pathway, which produces NADPH from glucose-6-phosphate. Together they supply the fourteen NADPH needed for each palmitate.',
+    "3": [
+      "==The electrons start on **NADH** and end on **NADPH**. Malate carries them between the two.==",
+      "### 1. The electron swap\n>> NADH :: Made in glycolysis, when glucose is plentiful\n>> (malate dehydrogenase puts them into oxaloacetate) **Malate**\n>> (malic enzyme puts them onto NADP⁺) **NADPH** :: The form that fat synthesis needs",
+      "### 2. Where the cytosol gets its NADPH\nThere are two major sources in liver and fat cells. Together they give the **fourteen** NADPH for each palmitate.\n:: Malic enzyme | From malate.\n:: Pentose phosphate pathway | From glucose-6-phosphate."
     ],
-    4: [
-      'The pyruvate–malate cycle ties fatty acid synthesis to the rest of metabolism in several ways. First, it solves the compartment problem: acetyl groups made in the mitochondria are delivered, as citrate, to the cytosol, where the synthase is. Second, it helps supply the NADPH that the two reduction steps of each cycle require, by converting NADH into NADPH through malic enzyme.',
-      'Third, it links fat synthesis to glucose use. Fatty acids are made when glucose is abundant: glycolysis supplies pyruvate to feed the cycle, and citrate only accumulates and leaves the mitochondria when the cell has more energy than it needs. This is why a diet rich in carbohydrate leads to fat being made and stored.',
-      'Finally, the cycle has a cost: it uses ATP at two points, at ATP-citrate lyase and pyruvate carboxylase. Making fat is an energy-consuming investment that the body makes only when it is well fed.',
-    ],
-  },
+    "4": [
+      "==The pyruvate–malate cycle ties fat synthesis to the rest of metabolism.==",
+      "### 1. Why it matters\n@@ Place | It moves acetyl groups from the mitochondria, as citrate, to the cytosol\n@@ NADPH | It changes NADH into NADPH through malic enzyme, for the two reduction steps of each turn\n@@ Glucose | Glycolysis supplies the pyruvate. Citrate builds up and leaves only when the cell has more energy than it needs.\n@@ Cost | It uses ATP at ATP-citrate lyase and at pyruvate carboxylase",
+      "!! This is why a diet rich in **carbohydrate** leads to fat being made and stored. Making fat costs energy, so the body does it only when it is well fed."
+    ]
+  }
 };

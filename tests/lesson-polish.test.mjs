@@ -35,6 +35,7 @@ for (const id of ids) {
         const [l, s] = key.split('.').map(Number);
         const lesson = topic.lessons[l - 1];
         const raw = teachingOf(id)[lesson.id]?.[s] ?? [];
+        if (raw.some((text) => /^### /m.test(text))) continue; // rewritten for easy reading: the polish leaves it alone
         const lecture = lesson.chunks[s].paragraphs ?? [];
         if (p.hl) {
           const [pi, si] = p.hl;
