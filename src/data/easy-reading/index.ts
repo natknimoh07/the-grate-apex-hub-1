@@ -5,6 +5,7 @@
 import { rechunk } from '@/data/lazy-chunk';
 import { plainStops } from '@/data/lesson-marks';
 import type { Lesson, LessonChunk } from '@/data/lesson-types';
+import type { EasyParagraphs } from '@/data/easy-reading/class-lessons';
 import type { Teaching } from '@/data/teaching/types';
 
 const FILES: Record<string, readonly (() => Promise<{ teaching: Teaching }>)[]> = {
@@ -47,6 +48,44 @@ const FILES: Record<string, readonly (() => Promise<{ teaching: Teaching }>)[]> 
   'upper-limb': [() => import('@/data/easy-reading/upper-limb')],
   'urinary-system-gross': [() => import('@/data/easy-reading/urinary-system-gross')],
 };
+/** The HB1 and HB3 courses: the easy-reading text of their longer paragraphs (data/easy-reading/class-lessons.ts). */
+const COURSES: Record<string, () => Promise<{ paragraphs: EasyParagraphs }>> = {
+  bmc: () => import('@/data/easy-reading/classes/bmc'),
+  behavioural: () => import('@/data/easy-reading/classes/behavioural'),
+  physiology: () => import('@/data/easy-reading/classes/physiology'),
+  biochemistry: () => import('@/data/easy-reading/classes/biochemistry'),
+  anatomy: () => import('@/data/easy-reading/classes/anatomy'),
+  entomology: () => import('@/data/easy-reading/classes/entomology'),
+  cellstruct: () => import('@/data/easy-reading/classes/cellstruct'),
+  biolchem: () => import('@/data/easy-reading/classes/biolchem'),
+  medgen: () => import('@/data/easy-reading/classes/medgen'),
+  stats: () => import('@/data/easy-reading/classes/stats'),
+  algebra: () => import('@/data/easy-reading/classes/algebra'),
+  compapp: () => import('@/data/easy-reading/classes/compapp'),
+  commskills: () => import('@/data/easy-reading/classes/commskills'),
+  hb3micro: () => import('@/data/easy-reading/classes/hb3micro'),
+  hb3path1: () => import('@/data/easy-reading/classes/hb3path1'),
+  hb3comm1: () => import('@/data/easy-reading/classes/hb3comm1'),
+  hb3beh1: () => import('@/data/easy-reading/classes/hb3beh1'),
+  hb3pharm1: () => import('@/data/easy-reading/classes/hb3pharm1'),
+  hb3path2: () => import('@/data/easy-reading/classes/hb3path2'),
+  hb3haem: () => import('@/data/easy-reading/classes/hb3haem'),
+  hb3comm2: () => import('@/data/easy-reading/classes/hb3comm2'),
+  hb3beh2: () => import('@/data/easy-reading/classes/hb3beh2'),
+  hb3paravir: () => import('@/data/easy-reading/classes/hb3paravir'),
+  hb3pharm2: () => import('@/data/easy-reading/classes/hb3pharm2'),
+};
+export const EASY_COURSES = Object.keys(COURSES);
+
+/** A lesson's easy-reading paragraphs (none without a connection: its pages are then set out from the usual text). */
+export async function loadEasyParagraphs(lessonId: string): Promise<Record<string, string>> {
+  try {
+    return (await COURSES[lessonId.split('-')[0]]?.())?.paragraphs[lessonId] ?? {};
+  } catch {
+    return {};
+  }
+}
+
 export const EASY_TOPICS = Object.keys(FILES);
 
 const loaded = new Map<string, Promise<Teaching>>();
@@ -64,6 +103,7 @@ export function loadEasyTeaching(topicId: string): Promise<Teaching> {
 /** Fetches every topic's text quietly (when Easy reading is turned on), so the lessons also open without a connection. */
 export async function keepEasyReading(): Promise<void> {
   for (const id of EASY_TOPICS) await loadEasyTeaching(id).catch(() => undefined);
+  for (const load of Object.values(COURSES)) await load().catch(() => undefined);
 }
 
 /** Every text in a value without semicolons (the owner's rule for these notes). */

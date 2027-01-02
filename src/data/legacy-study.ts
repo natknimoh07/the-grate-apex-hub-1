@@ -13,7 +13,7 @@
 //              and a finished lesson is recorded as a completion.
 import { SITE_BASE } from '@/lib/live-site';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { easyLesson } from '@/data/easy-reading';
+import { easyLesson, loadEasyParagraphs } from '@/data/easy-reading';
 import { easyReadingOn } from '@/data/settings';
 import { collection, doc, getDoc, getDocs } from 'firebase/firestore';
 
@@ -120,7 +120,8 @@ export type Block =
   | { k: 'illus'; src: string; w: number; h: number; cap: string; credit: string; url: string; num?: string; note?: string; lic?: string; real?: boolean; side?: 1 };
 export type LegacySection = { id: string; title: Rich; kicker?: string; blocks: Block[] };
 export type LegacyExtras = { mnemonics?: { h: Rich; lines: Rich[] }[]; facts?: { h: Rich; lines: Rich[] }[]; steps?: { title: string; items: { t: Rich; d: Rich }[] } };
-export type LegacyLessonBody = { sections: LegacySection[]; extras?: LegacyExtras };
+/** `usual`: the usual notes, when `sections` are the Easy reading ones (Learn by answering and LAMLA always use the usual ones). */
+export type LegacyLessonBody = { sections: LegacySection[]; extras?: LegacyExtras; usual?: LegacyLessonBody };
 
 let lessonList: Promise<LegacyLessonMeta[]> | null = null;
 // When the list had to be made without the database (0: it was not).
@@ -239,9 +240,9 @@ export async function loadLegacyLessonBody(id: string): Promise<LegacyLessonBody
   // Settings → Easy reading: the same lesson in the easy-reading text.
   if (local) return lessonBody((await easyReadingOn()) ? await easyLesson(local.topic.id, local.lesson) : local.lesson) as LegacyLessonBody;
   // HB1 lessons written in the app (data/hb1-lessons/), not in the database.
-  const { hb1LessonBody, hb1LocalLesson } = await loadHb1Lessons();
+  const { hb1EasyBody, hb1LessonBody, hb1LocalLesson } = await loadHb1Lessons();
   const hb1 = hb1LocalLesson(id);
-  if (hb1) return hb1LessonBody(hb1);
+  if (hb1) return (await easyReadingOn()) ? hb1EasyBody(hb1, await loadEasyParagraphs(hb1.id)) : hb1LessonBody(hb1);
   const hit = bodyCache.get(id);
   if (hit) return hit;
   const key = `grateapex_legacy_lesson_${id}`;
@@ -264,7 +265,7 @@ export async function loadLegacyLessonBody(id: string): Promise<LegacyLessonBody
     const fetched = getDoc(doc(db, 'lessonContent', id)).then((snap) => {
       if (!snap.exists()) throw new Error('This lesson has not been published yet.');
       const data = snap.data() as LegacyLessonBody;
-      const fresh = { sections: data.sections ?? [], extras: data.extras };
+      const fresh: LegacyLessonBody = { sections: data.sections ?? [], extras: data.extras };
       bodyCache.set(id, fresh);
       if (offlineSupported()) void writeOffline(`lesson/${id}`, fresh);
       else AsyncStorage.setItem(key, JSON.stringify(fresh)).catch(() => {});

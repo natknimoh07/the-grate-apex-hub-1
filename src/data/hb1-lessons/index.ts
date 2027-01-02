@@ -11,6 +11,7 @@
 // question bank (public/curriculum/<course>.json, one set per lesson), so practice,
 // review, Apex and battles find them; `pastTopics` adds the course's past questions on
 // the topic (their `tp`) to the lesson's practice. tests/hb1-lessons.test.mjs checks it.
+import { easySections, plainBlocks, plainMarkup } from '@/data/easy-reading/class-lessons';
 import type { BankQuestion } from '@/data/legacy-questions';
 import type { LegacyExtras, LegacyLessonBody, LegacyLessonMeta, LegacySection } from '@/data/legacy-study';
 
@@ -292,6 +293,15 @@ export function hb1LessonBody(lesson: Hb1Lesson): LegacyLessonBody {
   const body = { sections, extras: lesson.extras };
   bodies.set(lesson.id, body);
   return body;
+}
+
+/** The same page for Easy reading (Settings): `written` is the course's own text (data/easy-reading/classes/). */
+export function hb1EasyBody(lesson: Hb1Lesson, written: Record<string, string>): LegacyLessonBody {
+  const usual = hb1LessonBody(lesson);
+  const extra = usual.sections.slice(lesson.sections.length);
+  const sections = [...hb1ReadableSections({ id: lesson.id, sections: easySections(lesson.sections, written) }), ...extra];
+  const extras = usual.extras?.facts ? { ...usual.extras, facts: usual.extras.facts.map((group) => ({ ...group, lines: group.lines.map(plainMarkup) })) } : usual.extras;
+  return { sections: sections.map((section) => ({ ...section, blocks: plainBlocks(section.blocks) })), extras, usual };
 }
 
 export function hb1ReadableSections(lesson: Pick<Hb1Lesson, 'id' | 'sections'>): LegacySection[] {

@@ -8,7 +8,7 @@ type Shape = { k: string; side?: number; w?: number; h?: number };
 /** Wider than this (width ÷ height), a picture beside the words would be too small to read: it keeps the full width. */
 const WIDEST = 2;
 /** What can run beside a picture. */
-const WORDS = new Set(['p', 'h', 'ul', 'term', 'box', 'step', 'reveal']);
+const WORDS = new Set(['p', 'h', 'ul', 'term', 'box', 'step', 'reveal', 'flow', 'facts', 'qa', 'keys', 'remember']);
 
 /** Where picture number `index` of `pictures` goes among `parts` pieces of text: spread out, the first at the top. */
 export const placeFor = (index: number, pictures: number, parts: number) => Math.floor((index * parts) / pictures);

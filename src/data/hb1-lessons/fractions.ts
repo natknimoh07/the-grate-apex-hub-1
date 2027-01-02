@@ -15,6 +15,7 @@
 // Brackets that only grouped the division are dropped: the bar does their job. Pure, for tests
 // (tests/hb1-fractions.test.mjs; `node --import ./tests/register.mjs scripts/hb1-fractions-report.mjs`
 // lists every conversion).
+import { mapShape } from '@/data/reading-blocks';
 import type { Block, LegacySection } from '@/data/legacy-study';
 
 /** Lessons whose slashes are divisions (in the others "/" mostly means "and": Na⁺/K⁺, NAD⁺/NADH). */
@@ -312,7 +313,7 @@ function blocksWithFractions(blocks: readonly Block[], slashes: boolean): Block[
       case 'reveal': return { ...block, blocks: blocksWithFractions(block.blocks, slashes) };
       case 'step': return block.blocks ? { ...block, blocks: blocksWithFractions(block.blocks, slashes) } : block;
       case 'cards': return { ...block, items: block.items.map((item) => ({ ...item, blocks: blocksWithFractions(item.blocks, slashes) })) };
-      default: return block;
+      default: return mapShape(block, fix);
     }
   });
 }

@@ -363,8 +363,8 @@ function LegacyLessonScreen() {
   ];
   const page =
     tab === 'practice' ? practicePanel
-    : tab === 'learn' && !meta.subject ? <Hb1Learn meta={meta} body={body} aiLesson={aiLesson} completed={done} completing={completing} onComplete={() => void completeFromLearn()} onRead={() => openTab('read')} onLamla={() => openTab('lamla')} onOpenSection={openSection} />
-    : tab === 'lamla' && !meta.subject ? <Hb1Lamla meta={meta} body={body} onOpenSection={openSection} />
+    : tab === 'learn' && !meta.subject ? <Hb1Learn meta={meta} body={body.usual ?? body} aiLesson={aiLesson} completed={done} completing={completing} onComplete={() => void completeFromLearn()} onRead={() => openTab('read')} onLamla={() => openTab('lamla')} onOpenSection={openSection} />
+    : tab === 'lamla' && !meta.subject ? <Hb1Lamla meta={meta} body={body.usual ?? body} onOpenSection={openSection} />
     : tab === 'identify' && hasArthropods(meta.id) ? <ArthropodPractice lessonId={meta.id} />
     : tab === 'kinetics' && KINETICS_LESSONS.includes(meta.id) ? <EnzymeKinetics />
     : tab === 'pathway' && pathways.length ? <PathwayPractice pathways={pathways} />

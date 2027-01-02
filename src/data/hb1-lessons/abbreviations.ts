@@ -14,6 +14,7 @@
 // one (or is listed there as not being an abbreviation, e.g. an Excel function name). Meanings are
 // per course where the same letters mean different things (GC: guanine–cytosine in genetics, gas
 // chromatography in Biological Chemistry), and per lesson where needed (SV in Concord and in The Sentence).
+import { mapShape } from '@/data/reading-blocks';
 import { HB3_ABBREVIATIONS } from '@/data/hb3-lessons/abbreviations';
 import type { Block, LegacySection } from '@/data/legacy-study';
 
@@ -697,7 +698,7 @@ function blocksWithAbbreviations(blocks: readonly Block[], walk: Walk): Block[] 
       case 'cards': return { ...block, items: block.items.map((item) => ({ ...item, blocks: blocksWithAbbreviations(item.blocks, walk) })) };
       case 'illus': return { ...block, cap: fix(block.cap), ...(block.note ? { note: fix(block.note) } : {}) };
       case 'fig': return block.cap ? { ...block, cap: fix(block.cap) } : block;
-      default: return block;
+      default: return mapShape(block, (text) => fix(text));
     }
   });
 }
