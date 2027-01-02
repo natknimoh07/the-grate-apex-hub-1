@@ -470,8 +470,6 @@ export function QuestionSession({
     {
       Enter: () => {
         if (confirming || submitting) return;
-        // Enter inside the note box is a new line, not "next".
-        if (typeof document !== 'undefined' && document.activeElement?.tagName === 'TEXTAREA') return;
         if (!question) return requestFinish();
         if (mode === 'instant') {
           if (!isChecked && complete) void check();

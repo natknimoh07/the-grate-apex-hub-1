@@ -1,4 +1,3 @@
-import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, type TextInput as RNTextInput, useWindowDimensions, View } from 'react-native';
@@ -11,6 +10,8 @@ import { VoiceClipRecorder, type VoiceClip } from '@/components/social/voice-cli
 import { VoiceNotePlayer } from '@/components/social/voice-note';
 import { PersonAvatar } from '@/components/social/profile-card';
 import { PostPoll } from '@/components/social/poll-card';
+import { RepostIcon, type RepostState } from '@/components/social/repost-icon';
+import { ResharedPost } from '@/components/social/reshared-post';
 import { StumpCard, useStumpQuestion } from '@/components/social/stump-card';
 import { Icon, type IconName } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
@@ -23,6 +24,7 @@ import { VideoPlayer } from '@/components/ui/video-player';
 import { isDesktopWidth, Radius, Type, type ThemeColors } from '@/constants/theme';
 import { type CommunityPost, displayBody } from '@/data/community';
 import { personName, type SocialPerson } from '@/data/social';
+import type { StumpAnswer } from '@/data/stumps';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { routes } from '@/lib/routes';
 import { useCloseOnBack } from '@/lib/close-on-back';
@@ -42,6 +44,7 @@ const now = () => Date.now();
 // Video posts open in a dark viewer like Instagram reels, whatever the theme.
 const REEL_STAGE = '#000000';
 const REEL_INK = '#FFFFFF';
+const REEL_DONE = '#7BE0A0';
 
 /** Instagram-style short times: now, 5m, 3h, 2d, 1w. */
 function short(iso: string) {
@@ -62,11 +65,12 @@ function short(iso: string) {
  */
 export function PostDetail({
   post, comments, people, ownId, ownName, draft, onDraft, replyingTo, onReply, onCancelReply, onSend, busy, voice, onVoice,
-  onClose, onLike, onReshare, onShare, onReport, onReportComment, onDeleteComment, onDelete, isAdmin = false, onAdminRemovePost, onAdminRemoveComment,
+  repostState, onOpenOriginal, answered, onAnswered, onClose, onLike, onReshare, onShare, onReport, onReportComment, onDeleteComment, onDelete, isAdmin = false, onAdminRemovePost, onAdminRemoveComment,
 }: {
   post: CommunityPost | null; comments: readonly PostComment[]; people: readonly SocialPerson[]; ownId: string | null; ownName: string;
   draft: string; onDraft: (value: string) => void; replyingTo: string | null; onReply: (comment: PostComment) => void; onCancelReply: () => void; onSend: () => void; busy: boolean;
   voice: VoiceClip | null; onVoice: (clip: VoiceClip | null) => void;
+  repostState: RepostState; onOpenOriginal: (original: CommunityPost) => void; answered?: StumpAnswer; onAnswered: (postId: string, answer: StumpAnswer) => void;
   onClose: () => void; onLike: () => void; onReshare: () => void; onShare: () => void; onReport: () => void; onReportComment: (comment: PostComment) => void; onDeleteComment: (comment: PostComment) => void; onDelete: () => void;
   /** Admins can remove someone else's post or comment (data/admin-tools.ts). */
   isAdmin?: boolean; onAdminRemovePost?: () => void; onAdminRemoveComment?: (comment: PostComment) => void;
@@ -136,7 +140,7 @@ export function PostDetail({
       {post.poll ? (
         <PostPoll postId={post.id} poll={post.poll} nameOf={(uid) => (uid === ownId ? 'You' : (() => { const person = people.find((item) => item.userId === uid); return person ? personName(person) : null; })())} />
       ) : post.stump && stumped ? (
-        <StumpCard postId={post.id} question={stumped} stump={post.stump} authorId={post.author_id} ownId={ownId} />
+        <StumpCard postId={post.id} question={stumped} stump={post.stump} authorId={post.author_id} ownId={ownId} answered={answered} onAnswered={(answer) => onAnswered(post.id, answer)} />
       ) : displayBody(post) ? (
         <View style={styles.row}>
           <PersonAvatar uid={post.author_id} uri={friend?.avatarUrl ?? null} name={name} size={32} />
@@ -146,14 +150,7 @@ export function PostDetail({
           </View>
         </View>
       ) : null}
-      {post.reshared_post_id ? (
-        <View style={styles.reshare}>
-          <Text style={styles.meta}>Reposted</Text>
-          {post.reshared_body ? <Text style={styles.text}>{post.reshared_body}</Text> : null}
-          {post.reshared_media_url && post.reshared_media_type === 'image' ? <Image source={{ uri: post.reshared_media_url }} contentFit="cover" style={styles.reshareImage} accessibilityLabel="Reshared photo" /> : null}
-          {post.reshared_media_url && post.reshared_media_type === 'video' ? <VideoPlayer url={post.reshared_media_url} height={220} label="Reshared video" /> : null}
-        </View>
-      ) : null}
+      {post.reshared_post_id ? <ResharedPost post={post} people={people} ownId={ownId} ownName={ownName} answered={answered} onAnswered={onAnswered} onOpen={onOpenOriginal} /> : null}
     </>
   );
 
@@ -221,7 +218,9 @@ export function PostDetail({
       <View style={styles.actions}>
         <ActionIcon icon="heart" label={`${post.my_reaction ? 'Unlike' : 'Like'} post, ${post.reactions} likes`} onPress={onLike} active={Boolean(post.my_reaction)} />
         <ActionIcon icon="comment" label={`Comment, ${post.comments} comments`} onPress={focusInput} />
-        <ActionIcon icon="repost" label={`Repost, ${post.reshares} reshares`} onPress={onReshare} />
+        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted. Tap to remove your reshare' : 'Repost'} style={styles.action}>
+          <RepostIcon state={repostState} size={25} color={colors.text} doneColor={colors.successText} />
+        </Interactive>
         <ActionIcon icon="share" label="Share post" onPress={onShare} />
       </View>
       <View style={styles.counts}>
@@ -285,7 +284,9 @@ export function PostDetail({
         <View style={[styles.reelRail, !desktop && styles.reelRailPhone]}>
           <RailButton icon="heart" label={`${post.my_reaction ? 'Unlike' : 'Like'} post`} count={post.reactions} active={Boolean(post.my_reaction)} onPress={onLike} />
           <RailButton icon="comment" label="Comments" count={post.comments} onPress={() => setShowComments(true)} />
-          <RailButton icon="repost" label="Repost" count={post.reshares} onPress={onReshare} />
+          <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted. Tap to remove your reshare' : 'Repost'} style={styles.railButton}>
+            <RepostIcon state={repostState} size={28} color={REEL_INK} doneColor={REEL_DONE} />
+          </Interactive>
           <RailButton icon="share" label="Share post" onPress={onShare} />
           {isAdmin && !own && onAdminRemovePost ? <RailButton icon="trash" label="Remove post (admin)" onPress={onAdminRemovePost} /> : null}
           <RailButton icon={own ? 'trash' : 'more'} label={own ? 'Delete post' : 'Report post'} onPress={own ? onDelete : onReport} />
@@ -412,8 +413,6 @@ function createStyles(colors: ThemeColors) {
     metaAction: { fontSize: 12, fontWeight: '700', color: colors.textSecondary },
     none: { alignItems: 'center', gap: 4, paddingVertical: 28 },
     noneTitle: { ...Type.title3, color: colors.text },
-    reshare: { gap: 8, borderWidth: 1, borderColor: colors.border, borderRadius: Radius.md, padding: 12, backgroundColor: colors.surfaceMuted },
-    reshareImage: { width: '100%', height: 220, borderRadius: Radius.sm },
     bottom: { flexShrink: 0, borderTopWidth: 1, borderTopColor: colors.divider },
     actions: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingTop: 6 },
     action: { width: 42, height: 42, alignItems: 'center', justifyContent: 'center' },

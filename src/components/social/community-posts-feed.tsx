@@ -1,5 +1,4 @@
 import { LIVE_SITE } from '@/lib/live-site';
-import { Image } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { router } from 'expo-router';
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react';
@@ -13,7 +12,6 @@ import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
-import { VideoPlayer } from '@/components/ui/video-player';
 import { type LoadOlder, QuestionReel } from '@/components/social/question-reel';
 import { withNewestPage, withOlderPage } from '@/data/question-reel-rules';
 import type { StumpAnswer } from '@/data/stumps';
@@ -24,11 +22,15 @@ import { removeCommentAsAdmin, removePostAsAdmin } from '@/data/admin-tools';
 import { FeedSuggestionsRow } from '@/components/social/feed-suggestions';
 import { suggestionSlot } from '@/data/feed-suggestion-rules';
 import { useFeedSuggestions } from '@/data/feed-suggestions';
+import { RepostIcon, type RepostState } from '@/components/social/repost-icon';
+import { ResharedPost } from '@/components/social/reshared-post';
 import { StumpCard, useStumpQuestion } from '@/components/social/stump-card';
 import { PollComposer, PostPoll } from '@/components/social/poll-card';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Sheet } from '@/components/ui/sheet';
-import { addPostComment, deletePostComment, createCommunityPost, createPollPost, createVoicePost, deleteCommunityPost, displayBody, type FeedCursor, feedPage, listPostsBy, listPostComments, recordPostView, setPostLike, type CommunityMedia, type CommunityPost } from '@/data/community';
+import { addPostComment, deletePostComment, createCommunityPost, createPollPost, createVoicePost, deleteCommunityPost, displayBody, type FeedCursor, feedPage, listPostsBy, listPostComments, postExists, postLiked, recordPostView, setPostLike, type CommunityMedia, type CommunityPost } from '@/data/community';
+import { loadMyReposts, type MyReposts, saveMyReposts } from '@/data/my-reposts';
+import { changed, myRepostsOf, originalId } from '@/data/repost-rules';
 import { personName, type SocialPerson, useSocial } from '@/data/social';
 import { useDisplayName } from '@/data/user';
 import { useAuth } from '@/hooks/use-auth';
@@ -47,6 +49,10 @@ import { useOpenLink } from '@/hooks/use-open-link';
 
 // Posts this learner chose "Not interested" for (this device only).
 const HIDDEN_KEY = 'grateapex_hidden_posts';
+
+/** How long the tick is seen before the feed loads the new repost at its top. */
+const REPOST_SEEN_MS = 1500;
+const UNDO_REPOST = 'Remove your reshare? The original post stays.';
 
 /** Everyone's posts (Feed), or one learner's posts (their profile, with authorId). */
 export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId?: string; showComposer?: boolean } = {}) {
@@ -233,23 +239,78 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
     finally { setBusy(false); }
   }
 
-  // Repost: shares the original post (a repost of a repost shares its original).
+  // Posts I have reshared: the repost button shows a tick on them (data/my-reposts.ts).
+  const ownId = user?.id ?? social.userId;
+  const [reposts, setReposts] = useState<MyReposts>({});
+  const [reposting, setReposting] = useState<string | null>(null);
+  useEffect(() => {
+    if (!ownId) return;
+    let live = true;
+    void loadMyReposts(ownId).then((saved) => { if (live) setReposts((here) => ({ ...saved, ...here })); });
+    return () => { live = false; };
+  }, [ownId]);
+  const repostState = (post: CommunityPost): RepostState => (reposting === originalId(post) ? 'sending' : myRepostsOf(originalId(post), posts, ownId, reposts).length ? 'done' : 'idle');
+
+  // Repost: shares the original post (a repost of a repost shares its original), once. Tapped again, it offers to take it down.
   async function repost(post: CommunityPost) {
-    if (busy) return;
-    setBusy(true);
+    if (reposting || !ownId) return;
+    const id = originalId(post);
+    if (myRepostsOf(id, posts, ownId, reposts).length) { confirmUndoRepost(id); return; }
+    setReposting(id);
     setError(null);
     try {
-      await createCommunityPost('', undefined, post.reshared_post_id ?? post.id);
-      setNotice('Reposted to the feed.');
-      await refresh();
+      const made = await createCommunityPost('', undefined, id);
+      setReposts((all) => {
+        const next = { ...all, [id]: made.id };
+        saveMyReposts(ownId, next);
+        return next;
+      });
+      if (refreshTimer.current) clearTimeout(refreshTimer.current);
+      refreshTimer.current = setTimeout(() => { void refresh(); }, REPOST_SEEN_MS);
     } catch (caught) { setError(getErrorMessage(caught, 'Could not repost this post.')); }
-    finally { setBusy(false); }
+    finally { setReposting(null); }
+  }
+
+  /** Takes my reshares off the feed here; the original can then be reshared again. */
+  function forgetReposts(ids: readonly string[]) {
+    setPosts((all) => all.filter((item) => !ids.includes(item.id)));
+    setSelectedPost((current) => (current && ids.includes(current.id) ? null : current));
+    if (!ownId) return;
+    const next = Object.fromEntries(Object.entries(reposts).filter(([, mine]) => !ids.includes(mine)));
+    setReposts(next);
+    saveMyReposts(ownId, next);
+  }
+
+  /** Takes down my reshares of a post (the tick), or `only` one of them (Delete on it). */
+  async function undoRepost(original: string, only?: string) {
+    if (reposting) return;
+    const ids = only ? [only] : myRepostsOf(original, posts, ownId, reposts);
+    if (refreshTimer.current) clearTimeout(refreshTimer.current);
+    setReposting(original);
+    setError(null);
+    try {
+      // One deleted on another device is already gone.
+      for (const id of ids) if (await postExists(id)) await deleteCommunityPost(id);
+      forgetReposts(ids);
+    } catch (caught) { setError(getErrorMessage(caught, 'Could not remove your reshare.')); }
+    finally { setReposting(null); }
+  }
+
+  function confirmUndoRepost(original: string, only?: string) {
+    if (Platform.OS === 'web') {
+      if (globalThis.confirm(UNDO_REPOST)) void undoRepost(original, only);
+      return;
+    }
+    Alert.alert('Remove your reshare?', 'The original post stays.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Remove', style: 'destructive', onPress: () => { void undoRepost(original, only); } },
+    ]);
   }
 
   // The heart answers the tap at once and is saved behind it (owner, 2026-12-24); it goes back if the save fails.
   const showLike = useCallback((id: string, on: boolean) => {
-    const apply = (item: CommunityPost): CommunityPost => (item.id !== id || Boolean(item.my_reaction) === on ? item
-      : { ...item, my_reaction: on ? 'like' : null, reactions: Math.max(0, item.reactions + (on ? 1 : -1)) });
+    const apply = changed<CommunityPost>(id, (item) => (Boolean(item.my_reaction) === on ? item
+      : { ...item, my_reaction: on ? 'like' : null, reactions: Math.max(0, item.reactions + (on ? 1 : -1)) }));
     setPosts((all) => all.map(apply));
     setSelectedPost((item) => (item ? apply(item) : item));
   }, []);
@@ -291,7 +352,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   function markSeen(post: CommunityPost) {
     void recordPostView(post.id, post.author_id).then((counted) => {
       if (!counted) return;
-      const bump = (item: CommunityPost) => (item.id === post.id ? { ...item, views: (item.views ?? 0) + 1 } : item);
+      const bump = changed<CommunityPost>(post.id, (item) => ({ ...item, views: (item.views ?? 0) + 1 }));
       setPosts((all) => all.map(bump));
       setSelectedPost((current) => (current ? bump(current) : current));
     });
@@ -306,6 +367,14 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
     setReplyingTo(null);
     setReplyParent(null);
     setReplyVoice(null);
+    // The original of a repost comes without my like.
+    if (!posts.some((item) => item.id === post.id)) {
+      void postLiked(post.id).then((on) => {
+        const apply = changed<CommunityPost>(post.id, (item) => ({ ...item, my_reaction: on ? 'like' : null }));
+        setPosts((all) => all.map(apply));
+        setSelectedPost((current) => (current ? apply(current) : current));
+      }).catch(() => undefined);
+    }
     try { setComments(await listPostComments(post.id) as PostComment[]); }
     catch (caught) { setError(getErrorMessage(caught, 'Could not load comments.')); }
   }
@@ -320,7 +389,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
       setReplyingTo(null);
       setReplyParent(null);
       setComments(await listPostComments(selectedPost.id) as PostComment[]);
-      setPosts((all) => all.map((post) => post.id === selectedPost.id ? { ...post, comments: post.comments + 1 } : post));
+      setPosts((all) => all.map(changed(selectedPost.id, (post) => ({ ...post, comments: post.comments + 1 }))));
       setSelectedPost((post) => post?.id === selectedPost.id ? { ...post, comments: post.comments + 1 } : post);
     } catch (caught) { setError(getErrorMessage(caught, 'Could not add your comment.')); }
     finally { setBusy(false); }
@@ -333,7 +402,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
     try {
       await deletePostComment(postId, comment.id);
       setComments((list) => list.filter((item) => item.id !== comment.id));
-      setPosts((all) => all.map((post) => post.id === postId ? { ...post, comments: Math.max(0, post.comments - 1) } : post));
+      setPosts((all) => all.map(changed(postId, (post) => ({ ...post, comments: Math.max(0, post.comments - 1) }))));
       setSelectedPost((post) => post?.id === postId ? { ...post, comments: Math.max(0, post.comments - 1) } : post);
       setNotice('Comment deleted.');
     } catch (caught) { setError(getErrorMessage(caught, 'Could not delete the comment.')); }
@@ -373,7 +442,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
     try {
       await removeCommentAsAdmin(postId, comment.id);
       setComments((list) => list.filter((item) => item.id !== comment.id));
-      setPosts((all) => all.map((post) => post.id === postId ? { ...post, comments: Math.max(0, post.comments - 1) } : post));
+      setPosts((all) => all.map(changed(postId, (post) => ({ ...post, comments: Math.max(0, post.comments - 1) }))));
       setSelectedPost((post) => post?.id === postId ? { ...post, comments: Math.max(0, post.comments - 1) } : post);
       setNotice('Comment removed.');
     } catch (caught) { setError(getErrorMessage(caught, 'Could not remove the comment.')); }
@@ -392,6 +461,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
   }
 
   function confirmDeletePost(post: CommunityPost) {
+    if (post.reshared_post_id) { confirmUndoRepost(post.reshared_post_id, post.id); return; }
     if (Platform.OS === 'web') {
       if (globalThis.confirm('Delete this post and its attached photo or video?')) void deletePost(post);
       return;
@@ -435,7 +505,7 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
         const slot = authorId ? null : suggestionSlot(index);
         return (
         <Fragment key={post.id}>
-        <PostCard post={post} socialPeople={social.people} ownId={user?.id ?? social.userId} ownName={displayName || 'You'} onOpen={() => void openPost(post)} onLike={() => void like(post)} onComment={() => void openPost(post)} onReshare={() => void repost(post)} onShare={() => void sharePost(post)} onReport={() => report('post', post.id, `post by ${post.author_name ? `@${post.author_name}` : 'a learner'}`)} onDelete={() => confirmDeletePost(post)} onSeen={() => markSeen(post)} answered={answeredInReel[post.id]} onAnswerFull={!authorId && phone && post.author_id !== (user?.id ?? social.userId) ? () => { markSeen(post); setReelPost(post.id); } : undefined} />
+        <PostCard post={post} socialPeople={social.people} ownId={user?.id ?? social.userId} ownName={displayName || 'You'} onOpen={() => void openPost(post)} onLike={() => void like(post)} onComment={() => void openPost(post)} onReshare={() => void repost(post)} repostState={repostState(post)} onOpenOriginal={(original) => void openPost(original)} onAnswered={noteReelAnswer} onShare={() => void sharePost(post)} onReport={() => report('post', post.id, `post by ${post.author_name ? `@${post.author_name}` : 'a learner'}`)} onDelete={() => confirmDeletePost(post)} onSeen={() => markSeen(post)} answered={answeredInReel[originalId(post)]} onAnswerFull={!authorId && phone && post.author_id !== (user?.id ?? social.userId) ? () => { markSeen(post); setReelPost(post.id); } : undefined} />
         {slot === null ? null : <FeedSuggestionsRow slot={slot} suggestions={suggestions} />}
         </Fragment>
         );
@@ -525,6 +595,10 @@ export function CommunityPostsFeed({ authorId, showComposer = true }: { authorId
         onClose={() => setSelectedPost(null)}
         onLike={() => { if (selectedPost) void like(selectedPost); }}
         onReshare={() => { if (selectedPost) void repost(selectedPost); }}
+        repostState={selectedPost ? repostState(selectedPost) : 'idle'}
+        onOpenOriginal={(original) => void openPost(original)}
+        answered={selectedPost ? answeredInReel[originalId(selectedPost)] : undefined}
+        onAnswered={noteReelAnswer}
         onShare={() => { if (selectedPost) void sharePost(selectedPost); }}
         onReport={() => { if (selectedPost) report('post', selectedPost.id, `post by ${selectedPost.author_name ? `@${selectedPost.author_name}` : 'a learner'}`); }}
         onReportComment={(comment) => report('comment', selectedPost ? `${selectedPost.id}/${comment.id}` : comment.id, `comment by ${comment.author_name ? `@${comment.author_name}` : 'a learner'}`)}
@@ -597,17 +671,16 @@ function OlderPosts({ auto, busy, failed, onLoad }: { auto: boolean; busy: boole
   );
 }
 
-function PostCard({ post, socialPeople, ownId, ownName, onOpen, onLike, onComment, onReshare, onShare, onReport, onDelete, onSeen, answered, onAnswerFull, verticalActions = false }: {
+function PostCard({ post, socialPeople, ownId, ownName, onOpen, onLike, onComment, onReshare, onShare, onReport, onDelete, onSeen, answered, onAnswered, onAnswerFull, repostState, onOpenOriginal, verticalActions = false }: {
   post: CommunityPost; socialPeople: readonly SocialPerson[]; ownId: string | null; ownName: string;
   onOpen: () => void; onSeen?: () => void; verticalActions?: boolean; answered?: StumpAnswer; onAnswerFull?: () => void;
+  repostState: RepostState; onOpenOriginal: (original: CommunityPost) => void; onAnswered: (postId: string, answer: StumpAnswer) => void;
   onLike: () => void; onComment: () => void; onReshare: () => void; onShare: () => void; onReport: () => void; onDelete: () => void;
 }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const friend = socialPeople.find((person) => person.userId === post.author_id);
   const name = friend ? personName(friend) : post.author_id === ownId ? ownName : post.author_name ? `@${post.author_name}` : 'Username pending';
-  const resharedFriend = socialPeople.find((person) => person.userId === post.reshared_author_id);
-  const resharedName = post.reshared_author_id === ownId ? ownName : resharedFriend ? personName(resharedFriend) : 'Username pending';
   // A Stump a friend post shows its question card (the plain text is for the original app).
   // (A past-paper question loads its paper first; until then the post text shows.)
   const stumped = useStumpQuestion(post.stump?.qid);
@@ -619,24 +692,17 @@ function PostCard({ post, socialPeople, ownId, ownName, onOpen, onLike, onCommen
       <View style={verticalActions ? styles.postDetailLayout : undefined}>
       <View style={verticalActions ? styles.postDetailContent : styles.postContent}>
       <View style={styles.postHead}><View style={styles.postAuthor}><PersonAvatar uid={post.author_id} uri={friend?.avatarUrl ?? null} name={name} size={42} ring="subtle" /><Interactive onPress={() => router.push(post.author_id && post.author_id !== ownId ? routes.profile(post.author_id) : ('/profile' as never))} accessibilityRole="link" accessibilityLabel={`View ${name}'s profile`} style={styles.flex}><View style={styles.nameRow}><Text style={styles.author}>{name}</Text><VerifiedBadge username={post.author_name} uid={post.author_id} /></View><Text style={styles.muted}>{new Date(post.created_at).toLocaleString()}</Text></Interactive></View>{post.visibility === 'friends' ? <Pill label="Friends only" /> : null}{post.reshared_post_id ? <Pill label="Reposted" /> : null}{post.author_id === ownId ? <Button label="Delete" size="sm" variant="ghost" icon={<Icon name="trash" size={16} color={colors.error} />} onPress={onDelete} accessibilityLabel="Delete post" /> : null}</View>
-      {post.poll ? <PostPoll postId={post.id} poll={post.poll} nameOf={(uid) => (uid === ownId ? 'You' : (() => { const person = socialPeople.find((item) => item.userId === uid); return person ? personName(person) : null; })())} /> : post.stump && stumped ? <StumpCard postId={post.id} question={stumped} stump={post.stump} authorId={post.author_id} ownId={ownId} answered={answered} onOpen={onAnswerFull} /> : displayBody(post) ? <Interactive onPress={onOpen} accessibilityRole="button" accessibilityLabel="Open post" style={styles.postBodyOpen}><Text style={styles.body}>{displayBody(post)}</Text></Interactive> : null}
-      {post.reshared_post_id ? (
-        <View style={styles.reshareBox}>
-          <Text style={styles.muted}>Original post by {resharedName}</Text>
-          {post.reshared_body ? <Text style={styles.body}>{post.reshared_body}</Text> : null}
-          {post.reshared_media_url && post.reshared_media_type === 'image' ? <Image source={{ uri: post.reshared_media_url }} contentFit="cover" style={styles.image} accessibilityLabel="Reshared photo" /> : null}
-          {post.reshared_media_url && post.reshared_media_type === 'video' ? <VideoPlayer url={post.reshared_media_url} height={260} label="Reshared video" /> : null}
-        </View>
-      ) : null}
+      {post.poll ? <PostPoll postId={post.id} poll={post.poll} nameOf={(uid) => (uid === ownId ? 'You' : (() => { const person = socialPeople.find((item) => item.userId === uid); return person ? personName(person) : null; })())} /> : post.stump && stumped ? <StumpCard postId={post.id} question={stumped} stump={post.stump} authorId={post.author_id} ownId={ownId} answered={answered} onAnswered={(answer) => onAnswered(post.id, answer)} onOpen={onAnswerFull} /> : displayBody(post) ? <Interactive onPress={onOpen} accessibilityRole="button" accessibilityLabel="Open post" style={styles.postBodyOpen}><Text style={styles.body}>{displayBody(post)}</Text></Interactive> : null}
+      {post.reshared_post_id ? <ResharedPost post={post} people={socialPeople} ownId={ownId} ownName={ownName} answered={answered} onAnswered={onAnswered} onOpen={onOpenOriginal} /> : null}
       {postMedia(post).some((item) => item.type !== 'audio') ? <MediaCarousel items={postMedia(post).filter((item) => item.type !== 'audio')} height={560} minHeight={260} adaptive fit="contain" onPress={onOpen} /> : null}
       {postMedia(post).filter((item) => item.type === 'audio').map((item) => (
         <VoiceNotePlayer key={item.url} url={item.url} seconds={item.seconds ?? 0} color={colors.primaryText} trackColor={colors.border} />
       ))}
-      {!verticalActions ? <Text style={styles.counts}>{post.reactions} likes · {post.comments} comments · {post.reshares} reshares{views}</Text> : <Text style={styles.counts}>{post.reactions} likes{views}</Text>}
+      {!verticalActions ? <Text style={styles.counts}>{post.reactions} likes · {post.comments} comments{views}</Text> : <Text style={styles.counts}>{post.reactions} likes{views}</Text>}
       {!verticalActions ? <View style={styles.postActions}>
         <Interactive onPress={onLike} accessibilityRole="button" accessibilityLabel={post.my_reaction ? 'Unlike post' : 'Like post'} style={styles.action}><Icon name="heart" size={20} color={post.my_reaction ? colors.primaryText : colors.textSecondary} filled={Boolean(post.my_reaction)} /></Interactive>
         <Interactive onPress={onComment} accessibilityRole="button" accessibilityLabel={`Comment on post, ${post.comments} comments`} style={styles.action}><Icon name="comment" size={20} color={colors.textSecondary} /></Interactive>
-        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={`Repost, ${post.reshares} reshares`} style={styles.action}><Icon name="repost" size={20} color={colors.textSecondary} /></Interactive>
+        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted. Tap to remove your reshare' : 'Repost'} style={styles.action}><RepostIcon state={repostState} size={22} color={colors.textSecondary} doneColor={colors.successText} /></Interactive>
         <Interactive onPress={onShare} accessibilityRole="button" accessibilityLabel="Share post" style={styles.action}><Icon name="share" size={20} color={colors.textSecondary} /></Interactive>
         <Interactive onPress={onReport} accessibilityRole="button" accessibilityLabel="Report post" style={styles.action}><Icon name="warning" size={20} color={colors.textSecondary} /></Interactive>
       </View> : null}
@@ -644,7 +710,7 @@ function PostCard({ post, socialPeople, ownId, ownName, onOpen, onLike, onCommen
       {verticalActions ? <View style={styles.postActionsVertical}>
         <Interactive onPress={onLike} accessibilityRole="button" accessibilityLabel={`${post.my_reaction ? 'Unlike' : 'Like'} post, ${post.reactions} likes`} style={styles.railAction}><Icon name="heart" size={21} color={post.my_reaction ? colors.primaryText : colors.textSecondary} filled={Boolean(post.my_reaction)} /></Interactive>
         <Interactive onPress={onComment} accessibilityRole="button" accessibilityLabel={`Comment, ${post.comments} comments`} style={styles.railAction}><Icon name="comment" size={21} color={colors.textSecondary} /></Interactive>
-        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={`Repost, ${post.reshares} reshares`} style={styles.railAction}><Icon name="repost" size={21} color={colors.textSecondary} /></Interactive>
+        <Interactive onPress={onReshare} accessibilityRole="button" accessibilityLabel={repostState === 'done' ? 'Reposted. Tap to remove your reshare' : 'Repost'} style={styles.railAction}><RepostIcon state={repostState} size={22} color={colors.textSecondary} doneColor={colors.successText} /></Interactive>
         <Interactive onPress={onShare} accessibilityRole="button" accessibilityLabel="Share post" style={styles.railAction}><Icon name="share" size={21} color={colors.textSecondary} /></Interactive>
         <Interactive onPress={onReport} accessibilityRole="button" accessibilityLabel="Report post" style={styles.railAction}><Icon name="warning" size={19} color={colors.textSecondary} /></Interactive>
       </View> : null}
@@ -680,7 +746,6 @@ function createStyles(colors: ThemeColors) {
     image: { width: '100%', height: 320, borderRadius: 14, backgroundColor: colors.surfaceMuted },
     video: { minHeight: 180, borderRadius: 14, backgroundColor: colors.secondary, alignItems: 'center', justifyContent: 'center', gap: 8 },
     videoText: { ...Type.caption, color: colors.onSecondary },
-    reshareBox: { gap: 9, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 12, backgroundColor: colors.surfaceMuted },
     postActions: { flexDirection: 'row', borderTopWidth: 1, borderTopColor: colors.divider, paddingTop: 8, gap: 8 },
     postActionsVertical: { width: 62, alignItems: 'center', gap: 14, borderLeftWidth: 1, borderLeftColor: colors.divider, paddingLeft: 8, paddingTop: 8 },
     railAction: { minWidth: 48, minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingVertical: 3 },

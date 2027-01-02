@@ -59,3 +59,13 @@ describe('highlights', () => {
     assert.ok(copy['lesson-99'] && !copy['lesson-0']);
   });
 });
+
+it('a highlight keeps its colour, and another colour beside it stays its own', () => {
+  const text = 'Iron sits in the middle of haem and binds oxygen there.';
+  const one = addHighlight(text, [], { start: 0, end: 4 }, 2);
+  assert.equal(one[0].c, 2);
+  const two = addHighlight(text, one, { start: 4, end: 9 }, 3);
+  assert.deepEqual(two.map((item) => item.c), [2, 3]);
+  assert.equal(addHighlight(text, one, { start: 4, end: 9 }, 2).length, 1);
+  assert.equal('c' in addHighlight(text, [], { start: 0, end: 4 })[0], false);
+});

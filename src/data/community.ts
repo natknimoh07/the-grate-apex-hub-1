@@ -112,10 +112,8 @@ export type CommunityPost = {
   media_url?: string | null;
   media_list?: PostMedia[];
   reshared_post_id: string | null;
-  reshared_author_id?: string | null;
-  reshared_body?: string | null;
-  reshared_media_url?: string | null;
-  reshared_media_type?: string | null;
+  /** The original of a repost, as its own post (its `my_reaction` is not looked up: postLiked); null when it can't be shown. */
+  reshared_post?: CommunityPost | null;
   created_at: string;
   reactions: number;
   comments: number;
@@ -455,35 +453,35 @@ async function postsFrom(found: readonly { id: string; data: () => DocumentData 
   return rows.map((item, index) => {
     const d = item.d;
     const original = typeof d.resharedPostId === 'string' ? originals.get(d.resharedPostId) : undefined;
-    const media = Array.isArray(d.media) ? d.media[0] : null;
-    // A reshare shows the original post's photo or video.
-    const originalMedia = original && Array.isArray(original.media) ? original.media[0] : null;
-    return {
-      id: item.id,
-      author_id: String(d.authorUid ?? ''),
-      author_name: d.authorName ?? null,
-      author_avatar: null,
-      body: postText(d),
-      media_path: null,
-      media_type: media?.t === 'video' ? 'video' : media?.t === 'image' ? 'image' : null,
-      media_url: safeUrl(media?.url) ? (media.t === 'image' ? optimized(media.url) : media.url) : null,
-      media_list: mediaList(d.media),
-      reshared_post_id: typeof d.resharedPostId === 'string' ? d.resharedPostId : null,
-      reshared_author_id: original?.authorUid ?? null,
-      reshared_body: original ? postText(original) : null,
-      reshared_media_url: safeUrl(originalMedia?.url) ? (originalMedia.t === 'image' ? optimized(originalMedia.url) : originalMedia.url) : null,
-      reshared_media_type: originalMedia?.t === 'video' ? 'video' : originalMedia?.t === 'image' ? 'image' : null,
-      created_at: iso(d.createdAt),
-      reactions: Number(d.likeCount) || 0,
-      comments: Number(d.replyCount) || 0,
-      reshares: 0, // not counted by the shared rules
-      my_reaction: liked[index] ? 'like' : null,
-      stump: readStump(d),
-      poll: pollOf(d.poll),
-      views: readViews(d),
-      visibility: (d.visibility === 'friends' ? 'friends' : 'everyone') as 'everyone' | 'friends',
-    };
+    const shownOriginal = original ? shownPost(d.resharedPostId, original, known.get(d.resharedPostId) ?? false) : null;
+    return { ...shownPost(item.id, d, liked[index]), reshared_post: shownOriginal };
   });
+}
+
+/** One post's data as the feed shows it. */
+function shownPost(id: string, d: Record<string, any>, liked: boolean): CommunityPost {
+  const media = Array.isArray(d.media) ? d.media[0] : null;
+  return {
+    id,
+    author_id: String(d.authorUid ?? ''),
+    author_name: d.authorName ?? null,
+    author_avatar: null,
+    body: postText(d),
+    media_path: null,
+    media_type: media?.t === 'video' ? 'video' : media?.t === 'image' ? 'image' : null,
+    media_url: safeUrl(media?.url) ? (media.t === 'image' ? optimized(media.url) : media.url) : null,
+    media_list: mediaList(d.media),
+    reshared_post_id: typeof d.resharedPostId === 'string' ? d.resharedPostId : null,
+    created_at: iso(d.createdAt),
+    reactions: Number(d.likeCount) || 0,
+    comments: Number(d.replyCount) || 0,
+    reshares: 0, // not counted by the shared rules
+    my_reaction: liked ? 'like' : null,
+    stump: readStump(d),
+    poll: pollOf(d.poll),
+    views: readViews(d),
+    visibility: (d.visibility === 'friends' ? 'friends' : 'everyone') as 'everyone' | 'friends',
+  };
 }
 
 const readViews = (d: Record<string, any>) => (typeof d.viewCount === 'number' ? d.viewCount : null);
@@ -759,6 +757,25 @@ export async function sendCheerNote(to: string, id: string, text: string): Promi
       .then((): NoteOutcome => 'sent', (error): NoteOutcome => (error?.code === 'permission-denied' ? 'refused' : 'later'));
   if (outcome === 'sent') void announceInteraction({ kind: 'cheer', note: id, to });
   return outcome;
+}
+
+/** Whether I like this post (one read, only when this device doesn't know yet). */
+export async function postLiked(postId: string): Promise<boolean> {
+  const uid = auth.currentUser?.uid;
+  if (!uid) return false;
+  await likedPostsOf(uid).loaded;
+  const have = likedPostsOf(uid).known.get(postId);
+  if (have !== undefined) return have;
+  await feedReady();
+  const like = await getDoc(doc(feedDb, 'posts', postId, 'likes', uid));
+  if (!like.metadata.fromCache) noteLiked(uid, postId, like.exists());
+  return like.exists();
+}
+
+/** Whether a post is still there; when it can't be checked, it is taken to be. */
+export async function postExists(postId: string): Promise<boolean> {
+  await feedReady();
+  return getDoc(doc(feedDb, 'posts', postId)).then((snap) => snap.exists()).catch(() => true);
 }
 
 /** Like or unlike a post; one already that way is left alone, so its count stays right. */

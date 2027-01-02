@@ -2,20 +2,21 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { DrawingPad } from '@/components/learning/drawing-pad';
-import { Text } from '@/components/ui/text';
-import type { ThemeColors } from '@/constants/theme';
+import { NoteWords } from '@/components/learning/note-words';
 import { pageHeightFor, type Stroke } from '@/data/lesson-pads-rules';
+import { type Span, trimRich } from '@/data/note-format';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 /** A lesson note to read: its words, then its drawing (my own, or a friend's copy). */
-export function NoteContent({ text, strokes, lines }: { text: string; strokes: readonly Stroke[]; /** Show only so many lines of the words. */ lines?: number }) {
+export function NoteContent({ text, spans, strokes, lines }: { text: string; spans?: readonly Span[]; strokes: readonly Stroke[]; /** Show only so many lines of the words. */ lines?: number }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const inks = useMemo(() => [colors.text, colors.primaryText, colors.error, colors.successText], [colors]);
+  const words = useMemo(() => trimRich({ text, spans: [...(spans ?? [])] }), [text, spans]);
   const lowest = strokes.reduce((most, s) => s.p.reduce((m, v, i) => (i % 2 ? Math.max(m, v) : m), most), 0);
   return (
     <>
-      {text.trim() ? <Text style={styles.text} selectable numberOfLines={lines}>{text.trim()}</Text> : null}
+      {words.text ? <NoteWords rich={words} lines={lines} /> : null}
       {strokes.length ? (
         // To look at only: it takes no touches, so the page still scrolls over it.
         <View pointerEvents="none" style={styles.drawing}>
@@ -26,9 +27,8 @@ export function NoteContent({ text, strokes, lines }: { text: string; strokes: r
   );
 }
 
-function createStyles(colors: ThemeColors) {
+function createStyles() {
   return StyleSheet.create({
-    text: { fontSize: 15, lineHeight: 23, color: colors.text },
     drawing: { borderRadius: 12, overflow: 'hidden', maxWidth: 560, width: '100%' },
   });
 }

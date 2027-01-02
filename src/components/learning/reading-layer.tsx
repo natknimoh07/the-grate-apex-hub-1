@@ -17,6 +17,7 @@ import { webStyle } from '@/components/ui/web';
 import { Fonts, type ThemeColors } from '@/constants/theme';
 import { chunkFigures, type Lesson, type LessonChunk, type LessonChunkKind, type LessonNote } from '@/data/lesson-types';
 import { lessonToText } from '@/data/ai-study';
+import { readingColor } from '@/data/emphasis';
 import { illustrationsFor } from '@/data/illustrations';
 import { describeSourceRefs, describeTextbookRefs } from '@/data/source-labels';
 import { useExperience } from '@/hooks/use-experience';
@@ -258,6 +259,7 @@ function ReadingSection({ lessonId, chunk, index, total }: { lessonId: string; c
 }
 
 function createStyles(colors: ThemeColors) {
+  const reading = readingColor(colors); // data/emphasis.ts
   return StyleSheet.create({
     reading: { gap: 14 },
     section: { gap: 4 },
@@ -265,13 +267,13 @@ function createStyles(colors: ThemeColors) {
     keyPointsHeading: { marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border },
     sectionKicker: { fontSize: 11, fontWeight: '800', letterSpacing: 1.1, color: colors.textTertiary },
     sectionTitle: { fontSize: 21, fontWeight: '800', lineHeight: 28, color: colors.text, marginBottom: 10 },
-    paragraph: { ...webStyle({ display: 'block' }), fontSize: 16, lineHeight: 26, color: colors.textSecondary, marginBottom: 12 } as TextStyle,
+    paragraph: { ...webStyle({ display: 'block' }), fontSize: 16, lineHeight: 26, color: reading, marginBottom: 12 } as TextStyle,
     // Originate: lesson text in Source Serif, in the main text colour.
     serif: { fontFamily: Fonts.serif, fontSize: 17, lineHeight: 28, color: colors.text },
     terms: { marginBottom: 0 },
     term: { borderLeftWidth: 3, borderLeftColor: colors.primary, paddingLeft: 12, marginBottom: 10 },
     termName: { fontSize: 15, fontWeight: '800', color: colors.text },
-    termMeaning: { fontSize: 15, lineHeight: 22, color: colors.textSecondary, marginTop: 1 },
+    termMeaning: { fontSize: 15, lineHeight: 22, color: reading, marginTop: 1 },
     tableScroll: { flexGrow: 1 },
     table: {
       minWidth: '100%',
@@ -291,7 +293,7 @@ function createStyles(colors: ThemeColors) {
       paddingHorizontal: 10,
       fontSize: 13,
       lineHeight: 19,
-      color: colors.textSecondary,
+      color: reading,
       borderRightWidth: 1,
       borderRightColor: colors.divider,
     },
@@ -311,7 +313,7 @@ function createStyles(colors: ThemeColors) {
     noteTitleCheck: { color: colors.warningStrong },
     noteTitleLecturer: { color: colors.accentText },
     noteTitleNeutral: { color: colors.textTertiary },
-    noteText: { fontSize: 13, lineHeight: 20, color: colors.textSecondary },
+    noteText: { fontSize: 13, lineHeight: 20, color: reading },
     sourceLine: { fontSize: 11, lineHeight: 16, color: colors.textTertiary, marginTop: 10 },
     textbookNote: { marginTop: 12, padding: 12, gap: 6, borderRadius: 10, borderLeftWidth: 3, borderLeftColor: colors.primary, backgroundColor: colors.surfaceMuted },
     textbookKicker: { fontSize: 11, fontWeight: '800', letterSpacing: 1, color: colors.primaryText },

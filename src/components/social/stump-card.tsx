@@ -53,6 +53,8 @@ type StumpCardProps = {
   chat?: ChatStumpSource;
   /** My answer, when it was just given somewhere else (the full-screen questions). */
   answered?: StumpAnswer;
+  /** Told my answer when it is given here, so other cards with this question show it too. */
+  onAnswered?: (answer: StumpAnswer) => void;
   /** Phones, on the feed: a tap opens the question full screen (question-reel.tsx) instead of choosing here. */
   onOpen?: () => void;
 };
@@ -65,7 +67,7 @@ export function StumpById({ fallback, ...card }: Omit<StumpCardProps, 'question'
   return <StumpCard {...card} question={question} />;
 }
 
-export function StumpCard({ postId, question, stump, authorId, ownId, chat, answered, onOpen }: StumpCardProps) {
+export function StumpCard({ postId, question, stump, authorId, ownId, chat, answered, onAnswered, onOpen }: StumpCardProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const order = useMemo(() => stumpOptionOrder(question), [question]);
@@ -96,6 +98,7 @@ export function StumpCard({ postId, question, stump, authorId, ownId, chat, answ
     try {
       const answer = chat ? await chat.answer(choice, question) : await answerStump(postId, question, choice, authorId);
       setSaved(answer);
+      onAnswered?.(answer);
       if (!chat) setLoaded((list) => [...(list ?? []).filter((item) => item.userId !== answer.userId), answer]);
     } catch (caught) {
       setError(errorText(caught, 'Could not save your answer.'));

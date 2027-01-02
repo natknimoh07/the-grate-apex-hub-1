@@ -15,6 +15,7 @@ import { askStudyChat } from '@/lib/ai-chat-api';
 import { askLessonTutor, type ChatTurn } from '@/lib/ai-study-api';
 import { friendlyError } from '@/lib/errors';
 import { SegmentedControl } from '@/components/ui/segmented-control';
+import { pickVoice, VOICE_KEY } from '@/lib/read-aloud';
 import { heardSomething, rankVoices, speechChunks } from '@/lib/voice-speech';
 
 // The voice tutor (owner, 2026-12-19: "add an ai voice tutor"; "click a lesson and … there
@@ -56,7 +57,6 @@ function recognitionClass(): (new () => Recognition) | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-const VOICE_KEY = 'grateapex_tutor_voice';
 const RATE_KEY = 'grateapex_tutor_rate';
 type Speed = 'slow' | 'normal' | 'fast';
 const SPEED_RATE: Record<Speed, number> = { slow: 0.9, normal: 1, fast: 1.15 };
@@ -66,13 +66,6 @@ function saved(key: string): string {
 }
 function save(key: string, value: string) {
   try { window.localStorage.setItem(key, value); } catch { /* storage refused: the choice lasts for this visit */ }
-}
-
-/** The learner's chosen voice, else the best sounding English one the browser has. */
-function pickVoice(): SpeechSynthesisVoice | null {
-  const ranked = rankVoices(window.speechSynthesis.getVoices());
-  const chosen = saved(VOICE_KEY);
-  return ranked.find((v) => v.name === chosen) ?? ranked[0] ?? null;
 }
 
 function niceName(name: string): string {
