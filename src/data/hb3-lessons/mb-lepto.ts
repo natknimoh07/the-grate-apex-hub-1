@@ -6,7 +6,7 @@ export const mbLepto: Hb1Lesson = {
   id: 'hb3micro-lepto',
   order: 19,
   section: 'Mycoplasma, Chlamydiae and Spirochaetes',
-  title: 'Spirochaetes 2: <i>Leptospira</i> and <i>Borrelia</i>',
+  title: 'Spirochaetes 1: <i>Leptospira</i> and <i>Borrelia</i>',
   summary: 'Rats, flood water and protective boots; relapsing fever by louse and tick; Lyme disease and the ixodes tick',
   minutes: 11,
   source: 'Spirochaetes (Leptospira, Borreliae, Treponemes)',

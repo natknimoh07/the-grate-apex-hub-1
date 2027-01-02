@@ -6,7 +6,7 @@ export const mbSyphilis: Hb1Lesson = {
   id: 'hb3micro-syphilis',
   order: 20,
   section: 'Mycoplasma, Chlamydiae and Spirochaetes',
-  title: 'Spirochaetes 1: Syphilis and Yaws',
+  title: 'Spirochaetes 2: Syphilis and Yaws',
   summary: 'An organism that cannot be grown, the stages of syphilis, congenital disease, screening and confirming tests, and yaws',
   minutes: 12,
   source: 'Spirochaetes (Treponema)',
