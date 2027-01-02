@@ -1,6 +1,6 @@
 // Easy reading (owner, 2027-01-02): the same notes set out with small headings, tables, flow charts, cards, questions with
-// answers and key facts, in simpler words. A learner turns it on in Settings → Easy reading. It is off for everyone until
-// they do, and then lessons show the notes in data/teaching/ as they always were.
+// answers and key facts, in simpler words. It is on unless the learner turns it off in Settings → Easy reading, and then
+// lessons show the notes in data/teaching/ as they always were.
 // Each topic's text is its own download, fetched when a lesson of that topic is opened with Easy reading on.
 import { rechunk } from '@/data/lazy-chunk';
 import { plainStops } from '@/data/lesson-marks';

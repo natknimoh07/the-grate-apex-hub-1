@@ -23,11 +23,14 @@ export function paragraphKey(text: string): string {
 const bare = (text: string) => text.replace(/<[^>]+>/g, '');
 
 /** A lesson about punctuation shows semicolons on purpose, and a quoted example is never changed. */
-const KEEPS_STOPS = /semi-?colon|[“"][^”"]*;[^”"]*[”"]/i;
+function keepsStops(text: string): boolean {
+  const words = bare(text).replace(/&(?:[a-z]+|#\d+);/gi, '');
+  return /semi-?colon/i.test(words) || (words.match(/“[^”]*”|"[^"]*"/g) ?? []).some((quote) => quote.includes(';'));
+}
 
 /** Lesson markup without semicolons: each part its own sentence, a comma inside brackets. */
 export function plainMarkup(text: string): string {
-  if (!text.includes(';') || KEEPS_STOPS.test(text)) return text;
+  if (!text.includes(';') || keepsStops(text)) return text;
   let depth = 0;
   let out = '';
   for (let i = 0; i < text.length; i += 1) {

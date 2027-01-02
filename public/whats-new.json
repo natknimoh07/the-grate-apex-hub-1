@@ -2,6 +2,15 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2027-01-02-easy-reading-on",
+      "date": "2027-01-02",
+      "title": "Easy reading is now on, for every class",
+      "points": [
+        "HB1, HB2 and HB3 lessons now open in short lines, tables and flow charts, in simpler words. Nothing is left out.",
+        "Prefer the usual notes? Open Settings, then Easy reading, and turn it off."
+      ]
+    },
+    {
       "id": "2027-01-02-feed-and-menu",
       "date": "2027-01-02",
       "title": "Feed and side menu fixes",
@@ -17,7 +26,7 @@
       "title": "New: Easy reading for your lesson notes",
       "points": [
         "HB2 notes in simpler words, with headings, tables, flow charts and highlights. Every fact and picture is kept.",
-        "It is off until you turn it on: Settings, then Easy reading. Turn it off any time to get the usual notes back."
+        "Turn it off any time in Settings, then Easy reading, to get the usual notes back."
       ]
     },
     {

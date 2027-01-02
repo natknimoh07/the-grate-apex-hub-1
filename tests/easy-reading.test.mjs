@@ -1,4 +1,4 @@
-// Easy reading (owner, 2027-01-02): the notes set out with headings, tables and flow charts, for learners who turn it on in
+// Easy reading (owner, 2027-01-02): the notes set out with headings, tables and flow charts, on unless the learner turns it off in
 // Settings. "dont remove any information … simpler words and no semi colons … dont remove the pictures".
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -16,12 +16,14 @@ for (const { topic } of builtTopics) {
 }
 
 describe('easy reading', () => {
-  it('is off until the learner turns it on, and is kept on the account', () => {
+  it('is on unless the learner turned it off, and that is kept on the account', () => {
     const settings = readFileSync(new URL('../src/data/settings.ts', import.meta.url), 'utf8');
-    assert.match(settings, /easyReading: false,/);
-    assert.match(settings, /easyReading: data\?\.easyReading === true,/);
-    assert.match(settings, /easy_reading: settings\.easyReading,/);
-    assert.equal(settings.match(/typeof data\.easy_reading === 'boolean'/g).length, 2);
+    assert.match(settings, /easyReading: true,\n\s*easyReadingV2: true,/);
+    // An "off" saved while it was off for everyone was nobody's choice.
+    assert.match(settings, /easyReading: data\?\.easyReadingV2 === true \? data\.easyReading !== false : true,/);
+    assert.match(settings, /easy_reading_v2: settings\.easyReading,/);
+    assert.equal(settings.match(/typeof data\.easy_reading_v2 === 'boolean'/g).length, 2);
+    assert.ok(!/easy_reading\b(?!_v2)/.test(settings));
   });
 
   it('leaves the usual notes as they are', () => {

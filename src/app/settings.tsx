@@ -553,7 +553,7 @@ export default function SettingsScreen() {
         <View style={styles.optionRow}>
           <View style={styles.flex}>
             <Text style={styles.optionLabel}>Easy reading</Text>
-            <Text style={styles.optionDescription}>Shows lesson notes in simpler words, with headings, tables, flow charts and highlights. Turn it off to go back to the usual notes. For HB2 lessons now. HB1 comes next.</Text>
+            <Text style={styles.optionDescription}>Shows lesson notes in simpler words, with headings, tables, flow charts and highlights. It is on for all lessons. Turn it off to go back to the usual notes.</Text>
           </View>
           <Switch
             value={easyReading}
