@@ -61,7 +61,8 @@ export const teaching: Teaching = {
     "3": [
       "==The kidney keeps GFR *nearly steady* while blood pressure changes between about **80** and **180 mmHg**.== It does this by itself, without nerves or hormones from elsewhere. So it is called **autoregulation**. Without it, a rise in pressure would flood the tubules, and a fall would stop urine.",
       "### 1. **Myogenic** mechanism: the muscle reacts to *stretch*\n| Blood pressure | Afferent arteriole | Result |\n| *Rises* | It is stretched, so its muscle contracts. It gets *narrow*. | Less of the extra pressure reaches the glomerulus |\n| *Falls* | Its muscle relaxes. It gets *wide*. | More blood comes in |",
-      "### 2. **Tubuloglomerular feedback**: the tubule reacts to *salt*\nIt uses the **juxtaglomerular apparatus**.\n>> GFR *rises*\n>> Fluid moves faster, and more salt reaches the **macula densa**\n>> It releases **ATP** and **adenosine**\n>> The afferent arteriole *narrows*\n>> GFR comes back down\n>> GFR *falls*\n>> Less salt arrives, so the signal falls\n>> The arteriole *widens* :: **Nitric oxide** and **prostaglandins** help",
+      "### 2. **Tubuloglomerular feedback**: the tubule reacts to *salt*\nIt uses the **juxtaglomerular apparatus**.\n>> GFR *rises*\n>> Fluid moves faster, and more salt reaches the **macula densa**\n>> It releases **ATP** and **adenosine**\n>> The afferent arteriole *narrows*\n>> GFR comes back down",
+      "When GFR falls, the opposite happens.\n>> GFR *falls*\n>> Less salt arrives, so the signal falls\n>> The arteriole *widens* :: **Nitric oxide** and **prostaglandins** help",
       "!! Both use the same lever: the **width of the afferent arteriole**."
     ],
     "4": [
@@ -155,7 +156,7 @@ export const teaching: Teaching = {
     "2": [
       "==To measure **plasma flow** we need a substance that the kidney removes *almost completely*: **para-aminohippuric acid** (PAH).==",
       "### 1. How the kidney handles PAH\n>> About **a fifth** is filtered\n>> The tubules **secrete** nearly all the rest from the peritubular capillaries\n>> None is reabsorbed\n>> Almost all leaves in the urine\n- *Only* the kidneys remove PAH. So a vein in the arm has the same level as the **renal artery**. This makes it easy to sample.\n- The kidney clears only about **90%**, so the formula corrects for it.",
-      "### 2. From plasma flow to blood flow\n@@ **Renal plasma flow** | (U_PAH × V) / (0.9 × P_PAH)\n@@ **Renal blood flow** | renal plasma flow / (1 − haematocrit)\nThe **haematocrit** is the fraction of blood that is mostly red cells. The rest is plasma.",
+      "### 2. From plasma flow to blood flow\n@@ **Renal plasma flow** | (U_PAH × V) / (0.9 × P_PAH)\n@@ **Renal blood flow** | renal plasma flow / (1 − haematocrit)\nThe **haematocrit** is the fraction of blood made up of red cells. The rest is plasma.",
       "### 3. An example\n@@ Plasma flow | **650 mL**/min\n@@ Haematocrit | **0.45**\n@@ Blood flow | About **1180 mL**/min\n!! Two small organs get about **a fifth of the cardiac output**."
     ],
     "3": [
