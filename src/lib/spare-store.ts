@@ -45,6 +45,13 @@ async function run<T>(mode: IDBTransactionMode, action: (table: IDBObjectStore) 
   });
 }
 
+/** Removes every record whose name contains `part` (an account's id, when the account is deleted). */
+export async function clearSpareRecords(part: string) {
+  if (!spareStore) return;
+  const keys = await inTime(run<IDBValidKey[]>('readonly', (table) => table.getAllKeys()));
+  for (const key of keys) if (String(key).includes(part)) await inTime(run('readwrite', (table) => table.delete(key)));
+}
+
 export const spareStore: SpareStore | null =
   Platform.OS === 'web' && typeof indexedDB !== 'undefined'
     ? {

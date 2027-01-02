@@ -31,6 +31,7 @@ export function cleanShare(share: MessageShare): Record<string, unknown> {
   if (typeof share.ok === 'boolean') out.ok = share.ok;
   // A new poll: only what its author writes (the server adds the results as people vote).
   if (share.kind === 'poll' && share.poll) out.poll = { q: share.poll.q, opts: share.poll.opts, multi: share.poll.multi, anon: share.poll.anon };
+  if (share.pad) out.pad = { ...share.pad };
   if (share.kind === 'story') {
     if (share.img && safeUrl(share.img)) out.img = share.img;
     if (share.bg) out.bg = share.bg;
@@ -48,6 +49,9 @@ const me = () => {
 export function previewOf(message: { body: string; media?: Media[] | null; doc?: ChatDoc | null; audio?: unknown; share?: MessageShare | null }) {
   if (message.share?.kind === 'stump') return 'Stamp a friend question';
   if (message.share?.kind === 'reel') return `Sent a video: ${message.share.text}`.slice(0, 120);
+  if (message.share?.kind === 'note') return message.share.text.slice(0, 120);
+  if (message.share?.kind === 'noteAsk') return `Asked for notes: ${message.share.text}`.slice(0, 120);
+  if (message.share?.kind === 'noteThanks') return 'Said thank you for the review notes';
   if (message.share?.kind === 'poll') return `Poll: ${message.share.text}`.slice(0, 120);
   if (message.share?.kind === 'story') return `Replied to a story: ${plainChatText(message.body.trim())}`.slice(0, 120);
   if (message.share?.kind === 'stumpAnswer') return 'Answered a Stamp a friend question';

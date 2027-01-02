@@ -18,6 +18,9 @@ export function YoutubePlayer({ id, title, start = 0, end = 0 }: { id: string; t
       key={`${id}-${start}-${end}`}
       src={embedUrl(id, start, end)}
       title={title}
+      // A clicked video keeps the keyboard, so the page's shortcuts (notes) were not heard. The page gets
+      // it back once the pointer leaves the video; until then the player's own keys work.
+      onMouseLeave={() => { if (!document.fullscreenElement) frame.current?.blur(); }}
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
       allowFullScreen
       referrerPolicy="strict-origin-when-cross-origin"

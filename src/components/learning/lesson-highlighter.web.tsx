@@ -1,16 +1,18 @@
 // Highlighting in lessons (owner, 2026-12-30: "when you highlight a text, it gives you the option to
-// highlight"). Selecting words shows a Highlight button under them; tapping highlighted words offers to
-// remove the colour. The colour is painted by the browser over the page (the CSS Custom Highlight API), so
+// highlight"). Selecting words shows five highlight colours and Listen under them (owner, 2027-01-02);
+// tapping highlighted words offers to remove or change the colour. The colour is painted by the browser over the page (the CSS Custom Highlight API), so
 // the lesson's own text is never changed or rebuilt. A browser without it shows the lesson as before.
 import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
+import { ListenButtons } from '@/components/learning/listen-buttons';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import { elevation, Radius, type ThemeColors } from '@/constants/theme';
 import { addHighlight, findHighlight, highlightAt, MAX_HIGHLIGHT, type Span, trimSpan } from '@/data/highlight-rules';
 import { saveHighlights, useHighlights } from '@/data/lesson-highlights';
+import { HIGHLIGHTS, ON_HIGHLIGHT } from '@/data/note-format';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 const NAME = 'grateapex-mine';
@@ -20,13 +22,17 @@ const registry = () => (typeof CSS === 'undefined' ? undefined : (CSS as unknown
 const highlightClass = () => (globalThis as unknown as { Highlight?: HighlightClass }).Highlight;
 
 // Pages stay mounted behind the one on screen, so each lesson on them keeps its own share of the colour.
-const painted = new Map<object, Range[]>();
-function paint(page: object, ranges: Range[] | null) {
+type Painted = { range: Range; color: number };
+const painted = new Map<object, Painted[]>();
+/** 0 is the theme's own colour, from before there was a choice. */
+const nameOf = (color: number) => (color ? `${NAME}-${color}` : NAME);
+function paint(page: object, ranges: Painted[] | null) {
   const Highlight = highlightClass();
   if (!registry() || !Highlight) return;
   if (ranges?.length) painted.set(page, ranges);
   else painted.delete(page);
-  registry()!.set(NAME, new Highlight(...[...painted.values()].flat()));
+  const all = [...painted.values()].flat();
+  for (let color = 0; color <= HIGHLIGHTS.length; color += 1) registry()!.set(nameOf(color), new Highlight(...all.filter((item) => item.color === color).map((item) => item.range)));
 }
 
 function paintIn(colors: ThemeColors) {
@@ -37,7 +43,7 @@ function paintIn(colors: ThemeColors) {
     document.head.appendChild(tag);
   }
   // Every theme's accent is a bright colour, so the words on it are dark in every theme.
-  const css = `::highlight(${NAME}){background-color:${colors.accent};color:${colors.apexBackground}}`;
+  const css = [`::highlight(${NAME}){background-color:${colors.accent};color:${colors.apexBackground}}`, ...HIGHLIGHTS.map((item, i) => `::highlight(${nameOf(i + 1)}){background-color:${item.color};color:${ON_HIGHLIGHT}}`)].join('');
   if (tag.textContent !== css) tag.textContent = css;
 }
 
@@ -86,8 +92,8 @@ function caretAt(x: number, y: number): { node: Node; offset: number } | null {
   return range ? { node: range.startContainer, offset: range.startOffset } : null;
 }
 
-type Offer = { kind: 'add' | 'remove' | 'long'; span: Span; x: number; y: number };
-const OFFER_WIDTH = 190;
+type Offer = { kind: 'add' | 'remove' | 'long'; span: Span; words: string; x: number; y: number };
+const OFFER_WIDTH = 244;
 
 export function LessonHighlighter({ lessonId, children }: { lessonId: string; children: ReactNode }) {
   const styles = useThemedStyles(createStyles);
@@ -115,7 +121,7 @@ export function LessonHighlighter({ lessonId, children }: { lessonId: string; ch
       paint(root, items.flatMap((item) => {
         const span = findHighlight(text, item);
         const range = span && rangeOf(nodes, span);
-        return range ? [range] : [];
+        return range ? [{ range, color: item.c && item.c <= HIGHLIGHTS.length ? item.c : 0 }] : [];
       }));
     };
     draw();
@@ -165,7 +171,7 @@ export function LessonHighlighter({ lessonId, children }: { lessonId: string; ch
       });
       if (!span) { setOffer(null); return; }
       const kind = highlightAt(text, latest.current, span) ? 'remove' : span.end - span.start > MAX_HIGHLIGHT ? 'long' : 'add';
-      setOffer({ kind, span, ...placeUnder(range.getBoundingClientRect()) });
+      setOffer({ kind, span, words: text.slice(span.start, span.end), ...placeUnder(range.getBoundingClientRect()) });
     };
     const lookSoon = () => {
       clearTimeout(timer);
@@ -190,7 +196,7 @@ export function LessonHighlighter({ lessonId, children }: { lessonId: string; ch
       const range = span && rangeOf(nodes, span);
       // A tap beside the words can still name the nearest letter, so the finger must be on the colour itself.
       const on = range && [...range.getClientRects()].some((box) => event.clientX >= box.left - 2 && event.clientX <= box.right + 2 && event.clientY >= box.top - 2 && event.clientY <= box.bottom + 2);
-      if (range && on) setOffer({ kind: 'remove', span, ...placeUnder(range.getBoundingClientRect()) });
+      if (range && on) setOffer({ kind: 'remove', span, words: hit.q, ...placeUnder(range.getBoundingClientRect()) });
     };
     document.addEventListener('selectionchange', lookSoon);
     document.addEventListener('pointerdown', down, true);
@@ -216,13 +222,15 @@ export function LessonHighlighter({ lessonId, children }: { lessonId: string; ch
     return () => node.removeEventListener('mousedown', keep);
   }, [offer]);
 
-  function choose() {
+  /** A colour, or none to take the highlight away. */
+  function choose(color: number | null) {
     const text = (content.current as unknown as HTMLElement).textContent ?? '';
-    if (offer?.kind === 'add') saveHighlights(lessonId, addHighlight(text, items, offer.span));
-    if (offer?.kind === 'remove') {
-      const hit = highlightAt(text, items, offer.span);
-      saveHighlights(lessonId, items.filter((item) => item !== hit));
-    }
+    if (!offer) return;
+    const hit = offer.kind === 'remove' ? highlightAt(text, items, offer.span) : undefined;
+    const others = hit ? items.filter((item) => item !== hit) : items;
+    const span = (hit && findHighlight(text, hit)) ?? offer.span;
+    if (color === null) saveHighlights(lessonId, [...others]);
+    else saveHighlights(lessonId, addHighlight(text, others, span, color));
     window.getSelection()?.removeAllRanges();
     setOffer(null);
   }
@@ -232,14 +240,26 @@ export function LessonHighlighter({ lessonId, children }: { lessonId: string; ch
       <View ref={content}>{children}</View>
       {offer ? (
         <View ref={button} style={[styles.place, { left: offer.x, top: offer.y }]}>
-          {offer.kind === 'long' ? (
-            <View style={styles.offer}><Text style={styles.label}>Select a shorter part</Text></View>
-          ) : (
-            <Interactive onPress={choose} accessibilityLabel={offer.kind === 'add' ? 'Highlight the selected text' : 'Remove this highlight'} style={({ hovered }) => [styles.offer, hovered && styles.hover]}>
-              <Icon name={offer.kind === 'add' ? 'edit' : 'close'} size={16} color={colors.primaryText} />
-              <Text style={styles.label}>{offer.kind === 'add' ? 'Highlight' : 'Remove highlight'}</Text>
-            </Interactive>
-          )}
+          <View style={styles.offer}>
+            {offer.kind === 'long' ? <Text style={styles.label}>Select a shorter part to highlight it</Text> : (
+              <>
+                <View style={styles.colors}>
+                  {HIGHLIGHTS.map((item, i) => (
+                    <Interactive key={item.name} onPress={() => choose(i + 1)} accessibilityLabel={`Highlight ${item.name.toLowerCase()}`} style={({ hovered }) => [styles.swatch, hovered && styles.hover]}>
+                      <View style={[styles.dot, { backgroundColor: item.color }]} />
+                    </Interactive>
+                  ))}
+                </View>
+                {offer.kind === 'remove' ? (
+                  <Interactive onPress={() => choose(null)} accessibilityLabel="Remove this highlight" style={({ hovered }) => [styles.remove, hovered && styles.hover]}>
+                    <Icon name="close" size={15} color={colors.primaryText} />
+                    <Text style={styles.label}>Remove highlight</Text>
+                  </Interactive>
+                ) : null}
+              </>
+            )}
+            <ListenButtons text={offer.words} />
+          </View>
         </View>
       ) : null}
     </View>
@@ -250,7 +270,11 @@ const createStyles = (colors: ThemeColors) =>
   StyleSheet.create({
     frame: { position: 'relative' },
     place: { position: 'absolute', width: OFFER_WIDTH, alignItems: 'center', zIndex: 30 },
-    offer: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, borderRadius: Radius.pill, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.surface, ...elevation(colors, 2) },
+    offer: { width: '100%', gap: 6, padding: 7, borderRadius: Radius.lg, borderWidth: 1, borderColor: colors.borderStrong, backgroundColor: colors.surfaceElevated, ...elevation(colors, 2) },
+    colors: { flexDirection: 'row', justifyContent: 'space-between' },
+    swatch: { width: 44, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+    dot: { width: 27, height: 27, borderRadius: 14, borderWidth: 1, borderColor: colors.border },
+    remove: { minHeight: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: 10 },
     hover: { backgroundColor: colors.surfaceMuted },
     label: { fontSize: 14, fontWeight: '700', color: colors.text },
   });

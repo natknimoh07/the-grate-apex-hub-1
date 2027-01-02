@@ -346,6 +346,12 @@ const ICONS = {
   ),
   reply: ({ color, sw }) => <Path d="M9.5 7 4.5 12l5 5M5 12h9.5a5 5 0 0 1 5 5v1" {...stroke(color, sw)} />,
   forward: ({ color, sw }) => <Path d="m14.5 7 5 5-5 5M19 12H9.5a5 5 0 0 0-5 5v1" {...stroke(color, sw)} />,
+  print: ({ color, sw }) => (
+    <>
+      <Path d="M7.5 9V4.5h9V9M7.5 17H5.2a1.2 1.2 0 0 1-1.2-1.2v-5.6A1.2 1.2 0 0 1 5.2 9h13.6a1.2 1.2 0 0 1 1.2 1.2v5.6a1.2 1.2 0 0 1-1.2 1.2h-2.3" {...stroke(color, sw)} />
+      <Rect x={7.5} y={13.5} width={9} height={6} rx={0.8} {...stroke(color, sw)} />
+    </>
+  ),
   copy: ({ color, sw }) => (
     <>
       <Rect x={8.5} y={8.5} width={11} height={11} rx={2.2} {...stroke(color, sw)} />

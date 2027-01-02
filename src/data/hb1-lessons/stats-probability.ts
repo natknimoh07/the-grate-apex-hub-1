@@ -166,7 +166,7 @@ export const statsProbability: Hb1Lesson = {
     ['How many outcomes do three children (B or G) give?', '8', ['6', '7', '9'], '2³.', 'Basics'],
     ['P(exactly two girls in three children) is', '3/8', ['1/2', '2/8', '3/7'], 'BGG, GBG, GGB.', 'Basics'],
     ['P(sum of 7) with two fair dice is', '1/6', ['5/36', '7/36', '1/12'], '6 of 36.', 'Basics'],
-    ['Getting an odd number on one die is a', 'Compound event', ['Simple event', 'Sample point', 'Impossible event'], 'Three outcomes.', 'Basics'],
+    ['Getting an odd number on one die is a', 'Compound event', ['Simple event', 'Sample point', 'Impossible event'], 'An odd number can be 1, 3 or 5. An event made of two or more outcomes is a compound event. A simple event has one outcome, such as rolling a 3.', 'Basics'],
     ['Probabilities from patient records are', 'Empirical', ['Classical', 'Subjective', 'A priori'], 'Relative frequency.', 'Approaches'],
     ['Classical probability is also called', 'A priori probability', ['A posteriori probability', 'Subjective probability', 'Bayesian probability'], 'Worked out in advance.', 'Approaches'],
     ['A doctor’s “70% chance it clears” is', 'Subjective', ['Classical', 'Empirical', 'Axiomatic'], 'Degree of belief.', 'Approaches'],

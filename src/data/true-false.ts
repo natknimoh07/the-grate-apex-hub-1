@@ -109,6 +109,7 @@ export function trueFalseStatement(prompt: string, answer: string): string | nul
   if (match) {
     const words = match[1].split(' ');
     if (/^(does|do|did|is|are|was|were|can|will|has|have)$/i.test(words[0])) return null; // "What does free haem become…?"
+    if (/^(happens|happened|occurs)$/i.test(words[0])) return null; // "What happens when an alkene…?": no thing to name (report 2026-11-06).
     for (let i = 1; i <= Math.min(4, words.length - 1); i++) {
       const verb = words[i].toLowerCase();
       if (/^(does|do|did)$/.test(verb)) return null; // "Which enzyme does X inhibit?": the subject comes after the verb.
@@ -122,7 +123,8 @@ export function trueFalseStatement(prompt: string, answer: string): string | nul
   }
 
   // "Who first described…?" → "X first described…".
-  match = /^who (?!(?:did|does|do)\b)(.+)$/i.exec(body);
+  // WHO in capitals is the World Health Organization ("WHO and IHME databases are", report 2026-11-22).
+  match = /^WHO\b/.test(body) ? null : /^who (?!(?:did|does|do)\b)(.+)$/i.exec(body);
   if (match) return sentence(`${option} ${match[1]}`);
 
   // A sentence waiting for its answer: "Gluconeogenesis is organised as a" → "… as a linear pathway."
@@ -168,6 +170,16 @@ export function typedAcceptVariants(answer: string): string[] {
   } else if (/\(/.test(answer)) {
     // A longer bracket ("Leg (front side)") is a hint: the answer without it counts.
     out.push(answer.replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim());
+  }
+  // A short form in capitals counts as the answer when its letters really come from the words before it:
+  // "Sinoatrial (SA) node" → "SA node", "Luteinizing hormone (LH)" → "LH" (report 2026-11-21), never "Copper(II) acetate".
+  const shortForm = /^([A-Za-z -]+?)\s+\(([A-Z]{2,5})\)\s*([A-Za-z -]*)$/.exec(answer);
+  if (shortForm) {
+    const [, before, letters, rest] = shortForm;
+    const wordsBefore = before.split(/[\s-]+/);
+    const initials = wordsBefore.map((item) => item[0]).join('').toUpperCase() === letters;
+    const oneWord = wordsBefore.length === 1 && new RegExp(`^${letters.split('').join('.*')}`, 'i').test(before);
+    if (initials || (oneWord && rest)) out.push(`${letters} ${rest}`.trim());
   }
   const alt = new RegExp(`\\b(${word})(?:\\s*/\\s*|\\s+or\\s+)(${word})\\b`);
   const pair = alt.exec(answer);

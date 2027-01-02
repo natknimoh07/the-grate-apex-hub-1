@@ -124,7 +124,7 @@ export const statsIntro: Hb1Lesson = {
     ['Lung capacity is measured on the', 'Ratio scale', ['Interval scale', 'Ordinal scale', 'Nominal scale'], 'True zero.', 'Scales'],
     ['The scale with order but no equal intervals is', 'Ordinal', ['Nominal', 'Interval', 'Ratio'], 'E.g. injury severity.', 'Scales'],
     ['The only scale with a true zero is the', 'Ratio scale', ['Interval scale', 'Ordinal scale', 'Nominal scale'], 'Zero means none.', 'Scales'],
-    ['Nominal data are best shown with', 'Bar or pie charts', ['Histograms', 'Ogives', 'Frequency polygons'], 'Histograms suit interval/ratio.', 'Scales'],
+    ['Nominal data are best shown with', 'Bar or pie charts', ['Histograms', 'Ogives', 'Frequency polygons'], 'Nominal data are names or categories, such as blood group, so each category gets its own bar or slice. Histograms, polygons and ogives are for interval or ratio data.', 'Scales'],
     ['An IQ of zero not meaning “no intelligence” shows IQ is', 'Interval', ['Ratio', 'Nominal', 'Discrete'], 'No true zero.', 'Scales'],
     ['Severity of injury (fatal, serious, minor) is measured on the', 'Ordinal scale', ['Nominal scale', 'Interval scale', 'Ratio scale'], 'Ranked, unequal gaps.', 'Scales'],
     ['Employment status (employed, unemployed) is', 'Nominal', ['Ordinal', 'Interval', 'Ratio'], 'Labels only.', 'Scales'],

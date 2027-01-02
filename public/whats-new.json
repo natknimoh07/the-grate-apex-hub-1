@@ -20,12 +20,142 @@
       ]
     },
     {
+      "id": "2027-01-02-answer-reposts",
+      "date": "2027-01-02",
+      "title": "Answer reshared questions on the spot",
+      "points": [
+        "Answer a reshared question, vote in a reshared poll or reply to a reshared post without looking for the original.",
+        "The reshare arrows now turn and show a tick once you have reshared something.",
+        "Tap the tick to remove your reshare. The original post stays."
+      ]
+    },
+    {
+      "id": "2027-01-02-clearer-reading",
+      "date": "2027-01-02",
+      "title": "Clearer lesson text in dark themes",
+      "points": [
+        "Words in the Read part are now as bright as posts on the Feed."
+      ]
+    },
+    {
+      "id": "2027-01-02-notes-tools",
+      "date": "2027-01-02",
+      "title": "Make your notes yours, and hear them",
+      "points": [
+        "On a laptop or tablet, select words in your notes: bold, colours, lists, fonts, sizes. Undo with Ctrl+Z.",
+        "Select words in a lesson or a note and press Listen to hear them, or Slowly for a hard name.",
+        "Review notes: download as a PDF, print, or share on WhatsApp, email and more."
+      ]
+    },
+    {
+      "id": "2027-01-01-notes-video",
+      "date": "2027-01-01",
+      "title": "New video: press N and share your notes",
+      "points": [
+        "Look out for it between the full-screen questions on the Feed."
+      ]
+    },
+    {
+      "id": "2027-01-01-cleaner-feed",
+      "date": "2027-01-01",
+      "title": "A cleaner Feed on laptops",
+      "points": [
+        "Posts are now in the middle of the page. People to follow still show between the posts."
+      ]
+    },
+    {
+      "id": "2027-01-01-share-notes",
+      "date": "2027-01-01",
+      "title": "Share your review notes",
+      "points": [
+        "Send your notes to friends and groups. With a friend, a note keeps your streak, just like a stamp.",
+        "+2 XP for each note you send, and +3 XP more when a friend taps Thank you.",
+        "No notes on a lesson? Ask a friend for theirs. Groups keep everyone’s notes in one place."
+      ]
+    },
+    {
+      "id": "2027-01-01-notes-shortcut",
+      "date": "2027-01-01",
+      "title": "Take notes while you watch or answer",
+      "points": [
+        "On a laptop, press N on a video or a question and your lesson notes open beside it.",
+        "What you write is added to that lesson’s notes. Press Esc to close them."
+      ]
+    },
+    {
+      "id": "2027-01-01-calmer-dark-themes",
+      "date": "2027-01-01",
+      "title": "Easier-on-the-eyes dark themes",
+      "points": [
+        "Dark is now black with blue highlights.",
+        "Apex Legacy and Apex Redefined are a softer navy, so reading is lighter on the eyes.",
+        "Bold words now stand out in colour in dark themes."
+      ]
+    },
+    {
       "id": "2026-12-31-more-micrographs",
       "date": "2026-12-31",
       "title": "More micrographs of the digestive tract",
       "points": [
         "18 new pictures in the Micrograph drills: tongue, oesophagus, large intestine, appendix, liver and pancreas.",
         "See the same organ on different slides, so you learn the tissue and not one picture."
+      ]
+    },
+    {
+      "id": "2026-12-31-meiosis-notation",
+      "date": "2026-12-31",
+      "title": "Meiosis notation explained",
+      "points": [
+        "Early Embryology now shows the 2N/4C way textbooks count chromosomes and DNA in sperm formation."
+      ]
+    },
+    {
+      "id": "2026-12-31-high-yield",
+      "date": "2026-12-31",
+      "title": "Apex High Yield shows what is asked most",
+      "points": [
+        "Pick a course and see its topics in the order past papers ask about them, with how much you have answered.",
+        "Tap a topic or a paper, choose how many questions, and start.",
+        "Something unfinished? One tap on Continue takes you back to it."
+      ]
+    },
+    {
+      "id": "2026-12-31-battle-arena",
+      "date": "2026-12-31",
+      "title": "XP battles have a real arena",
+      "points": [
+        "Battles now happen in a floodlit arena, with music that builds and sounds for right, wrong and combos.",
+        "Setting one up is three quick steps: who, what, rules. Same as last time takes one tap.",
+        "The speaker button turns the music off. The Apex Challenge keeps its dark arena in every theme too."
+      ]
+    },
+    {
+      "id": "2026-12-31-fewer-busy-days",
+      "date": "2026-12-31",
+      "title": "Fewer busy days, and full profiles again",
+      "points": [
+        "The app now asks its database for much less, so chats, the feed and leagues should stay open longer each day.",
+        "What you have already opened shows again sooner, even on a weak connection.",
+        "Bios and classes are back on other learners’ profiles."
+      ]
+    },
+    {
+      "id": "2026-12-31-small-pidgin",
+      "date": "2026-12-31",
+      "title": "Chale, the app dey speak pidgin now",
+      "points": [
+        "Half of the cheers and reminders are now in pidgin: runs, results, streaks and the exam countdown.",
+        "Lessons, questions and explanations stay in English."
+      ]
+    },
+    {
+      "id": "2026-12-30-boost-anywhere",
+      "date": "2026-12-30",
+      "title": "Boosts everywhere, and quicker sending",
+      "points": [
+        "An XP boost now counts for everything that gives XP, and you can start it in any lesson, quiz or battle.",
+        "Send Apex Coins straight from the coin button, and search for a friend whenever you send something.",
+        "Right answers in a row are now a heartbeat inside your answer. After a stamp, see who to stamp next."
       ]
     },
     {
@@ -51,7 +181,9 @@
       "id": "2026-12-30-congratulated",
       "date": "2026-12-30",
       "title": "Congratulate now shows it was sent",
-      "points": ["After you congratulate a friend, the button changes to Congratulated straight away."]
+      "points": [
+        "After you congratulate a friend, the button changes to Congratulated straight away."
+      ]
     },
     {
       "id": "2026-12-30-app-icon",
@@ -138,7 +270,9 @@
       "id": "2026-12-29-three-more-reel-videos",
       "date": "2026-12-29",
       "title": "Three more short videos",
-      "points": ["New between full-screen questions: micro drills, how the full-screen questions work, and every practice tool."]
+      "points": [
+        "New between full-screen questions: micro drills, how the full-screen questions work, and every practice tool."
+      ]
     },
     {
       "id": "2026-12-29-team-films",
@@ -178,31 +312,40 @@
       ]
     },
     {
-    "id": "2026-12-29-celebration-popups",
-    "date": "2026-12-29",
-    "title": "Congratulations now pop up",
-    "points": [
-      "A friend's congratulations now appears on screen, no need to open the bell.",
-      "Finished topics, every 5th level and lesson milestones pop up too."
-    ]
-  },
-  {
+      "id": "2026-12-29-celebration-popups",
+      "date": "2026-12-29",
+      "title": "Congratulations now pop up",
+      "points": [
+        "A friend's congratulations now appears on screen, no need to open the bell.",
+        "Finished topics, every 5th level and lesson milestones pop up too."
+      ]
+    },
+    {
       "id": "2026-12-29-notification-chime",
       "date": "2026-12-29",
       "title": "A new notification sound",
-      "points": ["Alerts that arrive while the app is open now play GrAte Apex's own chime.", "Turn it off in Settings → Sounds and vibration."]
+      "points": [
+        "Alerts that arrive while the app is open now play GrAte Apex's own chime.",
+        "Turn it off in Settings → Sounds and vibration."
+      ]
     },
     {
       "id": "2026-12-29-friend-activity-week",
       "date": "2026-12-29",
       "title": "Friend activity: the past week",
-      "points": ["Friend activity on Connect now shows the last 7 days."]
+      "points": [
+        "Friend activity on Connect now shows the last 7 days."
+      ]
     },
     {
       "id": "2026-12-29-reel-videos",
       "date": "2026-12-29",
       "title": "Short videos between questions",
-      "points": ["In full-screen questions, a short GrAte Apex video now comes up now and then. Watch it, or swipe up to carry on.", "Double tap to like a video.", "Share it with friends and groups, or outside the app as a link."]
+      "points": [
+        "In full-screen questions, a short GrAte Apex video now comes up now and then. Watch it, or swipe up to carry on.",
+        "Double tap to like a video.",
+        "Share it with friends and groups, or outside the app as a link."
+      ]
     },
     {
       "id": "2026-12-29-real-explanations",
@@ -217,13 +360,17 @@
       "id": "2026-12-28-full-screen-stays",
       "date": "2026-12-28",
       "title": "Full-screen questions open properly",
-      "points": ["Answer full screen now stays on the question you tapped. Before, it could skip to the end."]
+      "points": [
+        "Answer full screen now stays on the question you tapped. Before, it could skip to the end."
+      ]
     },
     {
       "id": "2026-12-28-solid-battle-popup",
       "date": "2026-12-28",
       "title": "Clearer battle challenges",
-      "points": ["The XP battle popup is now a solid card in every theme, so the page behind no longer shows through."]
+      "points": [
+        "The XP battle popup is now a solid card in every theme, so the page behind no longer shows through."
+      ]
     },
     {
       "id": "2026-12-28-full-screen-questions",

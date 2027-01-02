@@ -4,22 +4,23 @@
 // app's fixed shell colours (tab bar, sidebar). Nothing is blended with this
 // app's palettes. Pure, for tests.
 import type { ThemeColors } from '@/constants/theme';
+import { APEX_LEGACY_THEME } from '@/data/apex-legacy-theme';
 import { CHRISTMAS_THEME } from '@/data/christmas-theme';
 import { contrastRatio } from '@/data/contrast';
 import { RANKS } from '@/data/ranks';
 import { EXTRA_THEMES } from '@/data/extra-themes';
 import { LEGACY_THEMES, legacyColorsOf, type LegacyThemeDef } from '@/data/legacy-themes';
 
-/** The original themes (Christmas redrawn, data/christmas-theme.ts) plus the ones this app added, all drawn the same way. */
+/** The original themes (Christmas and Apex Legacy redrawn, data/christmas-theme.ts, apex-legacy-theme.ts) plus the ones this app added, all drawn the same way. */
 export const LEGACY_STYLE_THEMES: readonly LegacyThemeDef[] = [
-  ...LEGACY_THEMES.map((theme) => (theme.id === CHRISTMAS_THEME.id ? CHRISTMAS_THEME : theme)),
+  ...LEGACY_THEMES.map((theme) => (theme.id === CHRISTMAS_THEME.id ? CHRISTMAS_THEME : theme.id === APEX_LEGACY_THEME.id ? APEX_LEGACY_THEME : theme)),
   ...EXTRA_THEMES,
 ];
 
 export const DEFAULT_LEGACY_THEME = 'dark'; // the original app's default
 
 export function legacyThemeById(id: string | null | undefined): LegacyThemeDef {
-  return LEGACY_STYLE_THEMES.find((theme) => theme.id === id) ?? LEGACY_THEMES.find((theme) => theme.id === DEFAULT_LEGACY_THEME)!;
+  return LEGACY_STYLE_THEMES.find((theme) => theme.id === id) ?? APEX_LEGACY_THEME;
 }
 
 /**
@@ -48,7 +49,7 @@ export function legacyThemeColors(def: LegacyThemeDef): ThemeColors {
   if (hit) return hit;
   const c = legacyColorsOf(def);
   // The original app's own shell colours (screens/Tabs.tsx).
-  const bar = c.light ? 'rgba(255,255,255,0.94)' : 'rgba(8,14,70,0.94)';
+  const bar = c.light ? 'rgba(255,255,255,0.94)' : def.id === APEX_LEGACY_THEME.id ? 'rgba(6,9,69,0.94)' : 'rgba(8,14,70,0.94)';
   const side = c.light ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,40,0.38)';
   const colors: ThemeColors = {
     primary: c.primary,

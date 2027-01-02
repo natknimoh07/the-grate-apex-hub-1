@@ -19,6 +19,7 @@ export const REEL_VIDEOS: readonly ReelVideo[] = [
   { id: 'which-one-is-it', title: 'Micro drills: which one is it?', file: 'which-one-is-it-v2' },
   { id: 'question-reels', title: 'Full-screen questions: start swiping', file: 'question-reels-v2' },
   { id: 'practice-tools', title: 'Every practice tool and a daily plan', file: 'practice-tools-v2' },
+  { id: 'share-your-notes', title: 'Press N, take notes and share them', file: 'share-your-notes-v1' },
   // Still pictures made into short clips (owner, 2026-12-30).
   { id: 'status-daily-10', title: 'Have you done your Daily 10?', file: 'status-daily-10-v1' },
   { id: 'status-weakest-20', title: 'Fix your weakest 20', file: 'status-weakest-20-v1' },

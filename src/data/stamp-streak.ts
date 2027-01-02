@@ -5,7 +5,7 @@
 // the XP goes through the ledger once per day (practice:stamp-streak:<day>), and the day also ticks the
 // "Stamp a friend" quest. Rules: data/learning/quest-rules.ts.
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { useEffect, useState } from 'react';
+import { useSyncExternalStore } from 'react';
 
 import { saveSynced, syncedValue } from '@/data/account-sync';
 import { markQuest } from '@/data/daily-quest';
@@ -79,15 +79,19 @@ export async function recordFriendStamp(): Promise<{ count: number; xp: number }
 
 /** The streak as it stands today (0 when a whole day was missed), and whether today's stamp is done. */
 export function useStampStreak(): { count: number; stampedToday: boolean } {
-  const [, setTick] = useState(0);
-  useEffect(() => {
-    const update = () => setTick((value) => value + 1);
-    listeners.add(update);
-    void load();
-    return () => {
-      listeners.delete(update);
-    };
-  }, []);
+  const [count, stamped] = useSyncExternalStore(follow, standing, standing).split('|');
+  return { count: Number(count), stampedToday: stamped === 'yes' };
+}
+
+function follow(listener: () => void) {
+  listeners.add(listener);
+  void load();
+  return () => { listeners.delete(listener); };
+}
+
+// As one string, so React can tell whether it changed. A plain redraw is not enough: React Compiler kept the
+// first answer (0, before the streak had loaded) for as long as the page was open (2026-12-31).
+function standing() {
   const today = localDay();
-  return { count: liveStampStreak(streak, today), stampedToday: streak?.last === today };
+  return `${liveStampStreak(streak, today)}|${streak?.last === today ? 'yes' : 'no'}`;
 }

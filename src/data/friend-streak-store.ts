@@ -12,6 +12,7 @@ import { isChatOutage } from '@/data/chat-problems';
 import { refundApexCoins, spendApexCoins } from '@/data/apex-coins';
 import { type Closeness, closenessOf } from '@/data/besties-rules';
 import { friendStreakStatus, type FriendStreakStatus } from '@/data/friend-streaks';
+import { keepsStreak } from '@/data/note-share-rules';
 import { RESTORE_COST } from '@/data/learning/streak-rules';
 import { spendStreakFreezes, streakProtection } from '@/data/progress';
 import { chatCopyFinished, chatDb, chatReady } from '@/data/chat-home';
@@ -99,7 +100,7 @@ export async function loadFriendStreak(friendId: string, options: { fresh?: bool
       if (!d.createdAt?.toMillis) return []; // still being sent: counted on the next load
       const at = d.createdAt.toMillis() as number;
       newest = Math.max(newest, at);
-      return [{ sender_id: String(d.from ?? ''), created_at: new Date(at).toISOString(), stump: d.share?.kind === 'stump', answer: d.share?.kind === 'stumpAnswer' }];
+      return [{ sender_id: String(d.from ?? ''), created_at: new Date(at).toISOString(), stump: keepsStreak(d.share), answer: d.share?.kind === 'stumpAnswer' }];
     });
     const covered = coveredNow ?? kept?.covered ?? [];
     const messages = trimForStreak(whole && answered ? fresh : [...(kept?.messages ?? []), ...fresh], now);

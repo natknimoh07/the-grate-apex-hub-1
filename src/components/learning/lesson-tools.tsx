@@ -13,7 +13,7 @@ import { Card, Interactive, PressableCard } from '@/components/ui/interactive';
 import { Glow } from '@/components/ui/tile-grid';
 import { Pill } from '@/components/ui/pill';
 import { ProgressBar } from '@/components/ui/progress-bar';
-import { CheerBanner } from '@/components/learning/cheer-banner';
+import { RunChip, RunStrip } from '@/components/learning/run-pulse';
 import { uriOf } from '@/components/learning/illustration';
 import { Text, TextInput } from '@/components/ui/text';
 import { webStyle } from '@/components/ui/web';
@@ -22,7 +22,9 @@ import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import type { AiLessonText } from '@/data/ai-context';
 import { CONFUSIONS } from '@/data/hb2-study';
 import { cardCounts, type CardImage, type CardState, type Flashcard, nextLabel, rateCard, studyQueue } from '@/data/flashcards';
-import { type Cheer, currentRun, longestRun, recapCheer, streakCheer } from '@/data/learning/cheers';
+import { noteRun, useBestRun } from '@/data/best-run';
+import { longestRun, recapCheer, runView } from '@/data/learning/cheers';
+import { voiceOf } from '@/data/two-voices';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { saveSynced, syncedValue } from '@/data/account-sync';
 
@@ -165,7 +167,7 @@ const shuffled = <T,>(list: readonly T[]) => [...list].sort(() => Math.random() 
 // study: what is due, with its schedule;  quick/all: no schedule change;  missed: cards last marked wrong;
 // review: a second look at the cards of the round just finished (all of them, or only the ones missed).
 type Mode = 'study' | 'quick' | 'all' | 'missed' | 'review';
-type Session = { mode: Mode; queue: Flashcard[]; index: number; flipped: boolean; scheduled: boolean; results: Record<string, boolean>; order: boolean[]; cheer: Cheer | null; cheers: number };
+type Session = { mode: Mode; queue: Flashcard[]; index: number; flipped: boolean; scheduled: boolean; results: Record<string, boolean>; order: boolean[]; sitting: number };
 
 export type FlashcardLabels = { title: string; intro: string; front: string; back: string; hint: string };
 const TERM_LABELS: FlashcardLabels = {
@@ -199,6 +201,7 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
   const colors = useTheme();
   const [states, setStates] = useState<Record<string, CardState>>({});
   const [session, setSession] = useState<Session | null>(null);
+  const bestRun = useBestRun();
   const [now, setNow] = useState(timeNow);
 
   useEffect(() => {
@@ -221,7 +224,7 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
   const studyNow = useMemo(() => studyQueue(cards, states, now), [cards, states, now]);
 
   function begin(mode: Mode, queue: Flashcard[], scheduled: boolean) {
-    if (queue.length) setSession({ mode, queue, index: 0, flipped: false, scheduled, results: {}, order: [], cheer: null, cheers: 0 });
+    if (queue.length) setSession({ mode, queue, index: 0, flipped: false, scheduled, results: {}, order: [], sitting: Math.floor(timeNow() / 1000) });
   }
   function start(mode: Mode) {
     const at = timeNow();
@@ -248,13 +251,14 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
       if (next.learning && next.due - at <= 20 * 60_000) queue = [...queue, card];
     }
     const order = [...session.order, right];
-    const run = currentRun(order);
-    const cheer = right ? streakCheer(run, session.cheers) : null;
+    // A run is measured against the longest one when it ends: at a miss, or with the deck.
+    const view = runView(order.map((item) => ({ right: item })), bestRun, session.sitting);
+    const over = view.ended || (session.index + 1 >= queue.length ? view.run : 0);
+    if (over) void noteRun(over).catch(() => undefined);
     setNow(at);
     setSession({
       ...session, queue, index: session.index + 1, flipped: false, order,
       results: { ...session.results, [card.id]: right && session.results[card.id] !== false },
-      cheer: cheer ?? (right ? session.cheer : null), cheers: session.cheers + (cheer ? 1 : 0),
     });
   }
 
@@ -273,7 +277,7 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
     const seen = [...new Map(session.queue.map((card) => [card.id, card])).values()];
     const wrong = seen.filter((card) => session.results[card.id] === false);
     const right = seen.length - wrong.length;
-    const recap = recapCheer({ right, total: seen.length, longest: longestRun(session.order) });
+    const recap = recapCheer({ right, total: seen.length, longest: longestRun(session.order), voice: voiceOf(session.sitting) });
     return (
       <View style={styles.panel}>
         <Card style={styles.doneCard}>
@@ -295,6 +299,7 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
   if (session) {
     const card = session.queue[session.index];
     const at = now;
+    const run = runView(session.order.map((right) => ({ right })), bestRun, session.sitting);
     return (
       <View style={styles.panel}>
         <View style={styles.sessionHead}>
@@ -302,7 +307,6 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
           <Button label="End" variant="ghost" size="sm" onPress={() => { setNow(timeNow()); setSession(null); }} />
         </View>
         <ProgressBar value={session.queue.length ? session.index / session.queue.length : 0} height={5} label="Cards done" />
-        <CheerBanner cheer={session.cheer} />
         <PressableCard onPress={() => setSession({ ...session, flipped: !session.flipped })} accessibilityLabel={session.flipped ? 'Card back. Tap to see the front' : 'Card front. Tap to flip'} style={styles.flashcard}>
           <Text style={styles.cardSide}>{session.flipped ? labels.back : (card.kind ? CARD_KIND[card.kind] : labels.front)}</Text>
           {card.from && !session.flipped ? <Text style={styles.cardFrom} numberOfLines={1}>{card.from}</Text> : null}
@@ -314,6 +318,10 @@ export function FlashcardsPanel({ cards, labels = TERM_LABELS, aiLesson, footer 
         {session.flipped && aiLesson ? (
           <AiExplain key={`${card.id}:${session.index}`} item={{ kind: 'card', prompt: plain(card.front), correct: plain(card.back) }} getLesson={() => Promise.resolve(aiLesson)} />
         ) : null}
+        {/* The run so far, by the buttons being tapped: what the last card did to it. */}
+        {run.cheer && !session.flipped ? <RunStrip key={`run:${session.index}`} view={run} />
+          : run.run > 1 ? <RunChip key={`run:${session.index}`} run={run.run} fresh={!session.flipped} />
+          : run.ended && !session.flipped ? <Text style={styles.cardHint}>{run.note}</Text> : null}
         {session.flipped ? (
           <View style={styles.ratings}>
             <Interactive onPress={() => answer(false)} accessibilityRole="button" accessibilityLabel={`I missed it${session.scheduled ? `, back in ${nextLabel(states[card.id], 'again', at)}` : ''}`} style={[styles.verdict, { borderColor: colors.errorBorder }]}>

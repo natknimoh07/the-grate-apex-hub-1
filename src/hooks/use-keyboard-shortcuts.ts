@@ -4,7 +4,8 @@ import { Platform } from 'react-native';
 // Keyboard shortcuts for web (laptops). Keys are matched on
 // KeyboardEvent.key, case-insensitively ('Enter', 'a', '1', 'ArrowRight').
 // Typing inside a text field is never intercepted, except keys listed in
-// `allowInInputs` (e.g. 'Enter' to check a typed answer).
+// `allowInInputs` (e.g. 'Enter' to check a typed answer). In a box for several lines
+// (notes) every key is typing: Enter is a new line there.
 export function useKeyboardShortcuts(
   handlers: Record<string, (() => void) | undefined>,
   enabled = true,
@@ -29,7 +30,7 @@ export function useKeyboardShortcuts(
       const typing =
         target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable);
       const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
-      if (typing && !allow.includes(key)) return;
+      if (typing && (target.tagName !== 'INPUT' || !allow.includes(key))) return;
       // A focused button handles its own Enter/Space.
       if (!typing && (key === 'Enter' || key === ' ') && target?.getAttribute('role') === 'button') return;
       const handler = ref.current[key];

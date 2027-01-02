@@ -124,9 +124,9 @@ const light = {
 
 export type ThemeColors = typeof light;
 
-// Layered dark neutrals + the same GRATEAPEX blue and gold.
-// Blues are brighter than the logo so they stay readable on dark.
-const dark: ThemeColors = {
+// The first Dark theme, kept for admins only (owner, 2027-01-01). The other dark
+// palettes below are built on it, so they look as they always did.
+const classicDark: ThemeColors = {
   primary: '#5A97FF',
   primaryPressed: '#4783F2',
   primaryText: '#A9C7FF',
@@ -212,6 +212,22 @@ const dark: ThemeColors = {
   backgroundSelected: '#262B36',
 };
 
+// Dark (owner, 2027-01-01: "too bluish … black and blue"): black page, neutral
+// charcoal cards and soft white words. Blue is kept for what can be tapped.
+const dark: ThemeColors = {
+  ...classicDark,
+  primary: '#4C8DFF', primaryPressed: '#3A7BF0', primaryText: '#8DB6FF', primarySubtle: '#0F1D38', primaryBorder: '#2C4F8C', onPrimary: '#04102B', onPrimaryMuted: '#17294F',
+  secondary: '#E4E4E7', onSecondary: '#09090B',
+  background: '#000000', surface: '#0C0D10', surfaceElevated: '#131418', surfaceMuted: '#111216', surfaceSunken: '#050506', track: '#222327',
+  text: '#E8E8EA', textSecondary: '#ABADB3', textTertiary: '#85878E', textDisabled: '#5B5D63',
+  border: '#222327', borderStrong: '#34363C', divider: '#1A1B1F',
+  info: '#8DB6FF', infoSubtle: '#0F1B33', infoText: '#A5C4FF',
+  tabBar: '#0A0B0D', tabBarBorder: '#222327', tabActive: '#8DB6FF', tabInactive: '#85878E',
+  navSurface: 'rgba(12, 13, 16, 0.92)', navActive: '#F4F4F5', navActiveSubtle: '#0F1D38', navInactive: '#8E9097',
+  rewardBackground: '#0B1226', focusRing: '#6EA0FF',
+  backgroundElement: '#111216', backgroundSelected: '#222327',
+};
+
 // Apex (default): the GRATEAPEX logo as a theme.
 // A bright, clear cobalt field (lit by the atmosphere layers), blue cards,
 // white text. Blue actions would disappear on a blue page, so "primary"
@@ -220,34 +236,34 @@ const apex: ThemeColors = {
   primary: '#FDC00A', // gold buttons, progress fills, selected states
   primaryPressed: '#E8AE00',
   primaryText: '#FFD04A', // gold highlight text (selected labels, links)
-  primarySubtle: '#145FC5', // selected backgrounds
-  primaryBorder: '#62A0FF',
-  onPrimary: '#0A1F5C', // navy text on gold
+  primarySubtle: '#1c52a8', // selected backgrounds
+  primaryBorder: '#5f8fe2',
+  onPrimary: '#0b1c50', // navy text on gold
   onPrimaryMuted: '#3D4E80',
-  secondary: '#FFFFFF',
-  onSecondary: '#0A2572',
+  secondary: '#f7f8fc',
+  onSecondary: '#0f2460',
 
   accent: '#FDC00A',
-  accentSubtle: '#2E3F7E',
+  accentSubtle: '#2d3a6f',
   accentText: '#FFD04A',
 
   // Surfaces (Apex)
-  background: '#1436B8', // saturated cobalt from the background reference
-  surface: '#102B98', // layered blue cards
-  surfaceElevated: '#1939AA', // heroes, sheets, popovers
-  surfaceMuted: '#142F9B', // quiet fills inside cards
-  surfaceSunken: '#0D237D',
-  track: '#142984',
+  background: '#162e84', // muted navy, easier to read on (owner, 2027-01-01)
+  surface: '#162b78', // layered navy cards
+  surfaceElevated: '#1d3686', // heroes, sheets, popovers
+  surfaceMuted: '#182e7a', // quiet fills inside cards
+  surfaceSunken: '#10205f',
+  track: '#1d3177',
 
-  text: '#FFFFFF',
-  textSecondary: '#DCE6FD',
+  text: '#f6f7fb',
+  textSecondary: '#d4def4',
   // Muted text stays well above the 4.5:1 contrast floor on cards and page.
-  textTertiary: '#B3C5F2',
-  textDisabled: '#8DA2D8',
+  textTertiary: '#acbbe0',
+  textDisabled: '#8596c1',
 
-  border: '#2847B4',
-  borderStrong: '#4666D2',
-  divider: '#1B369F',
+  border: '#2b4493',
+  borderStrong: '#475faf',
+  divider: '#203682',
   hairline: 'rgba(170, 200, 255, 0.14)',
   highlight: 'rgba(255, 255, 255, 0.10)',
 
@@ -264,26 +280,26 @@ const apex: ThemeColors = {
   warningSubtle: '#3D3170',
   warningBorder: '#B48A58',
   info: '#8FB8FF',
-  infoSubtle: '#172F91',
+  infoSubtle: '#1a3078',
   infoText: '#C9DCFF',
 
   // Legacy bar tokens
-  tabBar: '#0B1D72',
-  tabBarBorder: '#0B1D72',
+  tabBar: '#0e1c58',
+  tabBarBorder: '#0e1c58',
   tabActive: '#FDC00A',
-  tabInactive: '#A9BEF0',
-  navSurface: 'rgba(8, 24, 103, 0.88)',
+  tabInactive: '#a7b7df',
+  navSurface: 'rgba(16, 26, 60, 0.9)',
   navBorder: 'rgba(150, 185, 255, 0.18)',
   navActive: '#FDC00A',
   navActiveSubtle: 'rgba(253, 192, 10, 0.14)',
-  navInactive: '#B3C5F2',
+  navInactive: '#acbbe0',
 
-  rewardBackground: '#081D70',
+  rewardBackground: '#0c1c57',
   rewardMuted: '#C9D6F7',
 
   logoLetters: '#FFFFFF',
 
-  stateNew: '#6F8BD8',
+  stateNew: '#6d83c0',
   stateLearning: '#9CC3FF',
   stateStruggling: '#FF9A9A',
   stateRemembered: '#7BE0A0',
@@ -295,18 +311,18 @@ const apex: ThemeColors = {
   shadowStrong: 'rgba(2, 8, 40, 0.65)',
   overlay: 'rgba(3, 10, 40, 0.62)',
 
-  apexBackground: '#061052',
-  apexSurface: '#101F70',
+  apexBackground: '#081141',
+  apexSurface: '#13215d',
   apexText: '#FFFFFF',
   apexMuted: '#A9BCF0',
   apexGlow: '#FDC00A',
 
-  backgroundElement: '#1737A8',
-  backgroundSelected: '#122D91',
+  backgroundElement: '#1d3586',
+  backgroundSelected: '#162c75',
 };
 
 const violet: ThemeColors = {
-  ...dark,
+  ...classicDark,
   primary: '#B794FF', primaryPressed: '#A77AF7', primaryText: '#D4BEFF', primarySubtle: '#291A45', primaryBorder: '#684C9B', onPrimary: '#190D2B',
   accent: '#D9B8FF', accentSubtle: '#302044', accentText: '#E0C8FF',
   background: '#160F21', surface: '#21172E', surfaceElevated: '#2B1F3B', surfaceMuted: '#281D37', surfaceSunken: '#130D1C', track: '#392A4D',
@@ -315,7 +331,7 @@ const violet: ThemeColors = {
 };
 
 const black: ThemeColors = {
-  ...dark,
+  ...classicDark,
   primary: '#F4F4F5', primaryPressed: '#D4D4D8', primaryText: '#E4E4E7', primarySubtle: '#202024', primaryBorder: '#52525B', onPrimary: '#09090B',
   accent: '#FFFFFF', accentSubtle: '#222225', accentText: '#FAFAFA',
   background: '#000000', surface: '#09090B', surfaceElevated: '#111113', surfaceMuted: '#151517', surfaceSunken: '#000000', track: '#27272A',
@@ -324,7 +340,7 @@ const black: ThemeColors = {
 };
 
 const pink: ThemeColors = {
-  ...dark,
+  ...classicDark,
   primary: '#FF8FBC', primaryPressed: '#F06EA4', primaryText: '#FFB5D1', primarySubtle: '#421D32', primaryBorder: '#A04E76', onPrimary: '#32101F',
   accent: '#FFC1D7', accentSubtle: '#40202F', accentText: '#FFD0E0',
   background: '#211019', surface: '#2D1723', surfaceElevated: '#391D2C', surfaceMuted: '#351A28', surfaceSunken: '#1B0F16', track: '#4A293A',
@@ -333,14 +349,14 @@ const pink: ThemeColors = {
 };
 
 const emerald: ThemeColors = {
-  ...dark,
+  ...classicDark,
   primary: '#52D6A2', primaryPressed: '#38BC89', primaryText: '#7CE2B8', primarySubtle: '#15382E', primaryBorder: '#3D8F70', onPrimary: '#06251B',
   accent: '#8AE8C2', accentSubtle: '#17382E', accentText: '#A2F0D0',
   background: '#0D1915', surface: '#14231D', surfaceElevated: '#1B2D25', surfaceMuted: '#192A22', surfaceSunken: '#0A1410', track: '#2A4036',
   border: '#2A4036', borderStrong: '#3D5E4E', divider: '#20352B', tabBar: '#14231D', tabBarBorder: '#2A4036', tabActive: '#7CE2B8', navSurface: 'rgba(20, 35, 29, 0.92)', navBorder: 'rgba(124, 226, 184, 0.14)', navActive: '#A2F0D0', navActiveSubtle: '#15382E',
   focusRing: '#65DDAE', shadow: 'rgba(3, 14, 10, 0.5)', shadowStrong: 'rgba(3, 14, 10, 0.7)', overlay: 'rgba(2, 10, 7, 0.72)', backgroundElement: '#192A22', backgroundSelected: '#2A4036',
 };
-export const Colors = { light, dark, apex, violet, black, pink, emerald };
+export const Colors = { light, dark, apex, violet, black, pink, emerald, classicdark: classicDark };
 
 /** Read-receipt blues (messages): the one that stands out most on the bubble is used. */
 export const ReadReceiptBlues = ['#53BDEB', '#BFE9FF', '#1D8CF8', '#0A4FA8'] as const;

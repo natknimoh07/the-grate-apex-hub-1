@@ -168,7 +168,7 @@ export const algebraSets: Hb1Lesson = {
   ],
   quiz: [
     ['The five babies (3.2, 3.7, 1.4, 2.8, 3.3 kg) weigh in total', '14.4 kg', ['13.4 kg', '14.8 kg', '12.9 kg'], 'Add the five.', 'Summation'],
-    ['In Σ(k=1 to 5) k², the letter k is the', 'Index of summation', ['Summand', 'Upper limit', 'Constant term'], 'A dummy variable.', 'Summation'],
+    ['In Σ(k=1 to 5) k², the letter k is the', 'Index of summation', ['Summand', 'Upper limit', 'Constant term'], 'k is the index of summation: it takes the values 1, 2, 3, 4 and 5 in turn. k² is the summand and 5 is the upper limit.', 'Summation'],
     ['Σ(k=1 to n) k equals', 'n(n + 1)/2', ['n(n + 1)(2n + 1)/6', 'n²(n + 1)²/4', 'n(n − 1)/2'], 'Standard sum.', 'Summation'],
     ['Σ(k=1 to 50) k² equals', '42 925', ['1275', '42 500', '44 200'], '50 × 51 × 101 / 6.', 'Summation'],
     ['Σ(k=91 to 237) k equals', '24 108', ['28 203', '24 199', '23 940'], '28 203 − 4095.', 'Summation'],
@@ -178,7 +178,7 @@ export const algebraSets: Hb1Lesson = {
     ['A ⊂ B (proper subset) means A is in B and', 'Not equal to B', ['Equal to B', 'Larger than B', 'Disjoint from B'], 'Inclusion symbol.', 'Sets'],
     ['If A = {2, 4, 8}, n(A) is', '3', ['8', '14', '2'], 'Cardinality.', 'Sets'],
     ['−4 is best classified as', 'An integer, so rational and real', ['A natural number, so an integer', 'An irrational number (a surd)', 'A positive counting number'], 'Z includes negatives.', 'Sets'],
-    ['Which is irrational?', '√5', ['22/7', '√9', '0.75'], 'Not a fraction.', 'Sets'],
+    ['Which is irrational?', '√5', ['22/7', '√9', '0.75'], '√5 cannot be written as one whole number over another. 22/7 is already a fraction, √9 is 3, and 0.75 is 3/4.', 'Sets'],
     ['R \\ Q is the set of', 'Irrational numbers', ['Integers', 'Natural numbers', 'Complex numbers'], 'Reals minus rationals.', 'Sets'],
     ['A set with 4 elements has how many subsets?', '16', ['8', '4', '24'], '2⁴.', 'Power set'],
     ['For A = {1, 2}, which is FALSE?', '{1} ⊂ P(A)', ['{1} ∈ P(A)', '∅ ∈ P(A)', '∅ ⊂ P(A)'], '{1} is an element of P(A).', 'Power set'],

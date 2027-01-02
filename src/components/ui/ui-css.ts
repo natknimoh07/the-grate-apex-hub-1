@@ -20,16 +20,20 @@ export const UI_CSS = `
 }
 @keyframes gaEnter{from{opacity:0;transform:translateY(8px)}}
 @keyframes gaPop{from{opacity:0;transform:scale(.6)}}
+@keyframes gaWipe{from{transform:translateX(-100%)}}
+@keyframes gaWipeIn{from{transform:translateX(100%)}}
 @keyframes gaShimmer{from{opacity:.5}to{opacity:1}}
 [data-enter="rise"]{animation:gaEnter ${MOTION.standard}ms ${CSS_EASE.standard} backwards}
 [data-enter="pop"]{animation:gaPop ${MOTION.standard}ms ${CSS_EASE.emphasized} backwards}
+[data-enter="wipe"]{animation:gaWipe ${MOTION.special}ms linear backwards}
+[data-enter="wipe-in"]{animation:gaWipeIn ${MOTION.special}ms linear backwards}
 [data-shimmer]{animation:gaShimmer ${MOTION.special}ms ease-in-out infinite alternate}
 @media (prefers-reduced-motion: reduce) {
   [data-enter],[data-shimmer]{animation:none}
 }
 `;
 
-const ENTRANCES = ['gaEnter', 'gaPop'];
+const ENTRANCES = ['gaEnter', 'gaPop', 'gaWipe', 'gaWipeIn'];
 
 let added = false;
 export function installUiCss() {

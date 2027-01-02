@@ -32,13 +32,15 @@ export type ThemeEntry = {
 // Names for the learner. Look-alikes get different names so the list is clear.
 const NEWER: readonly Omit<ThemeEntry, 'key' | 'family'>[] = [
   { id: 'system', name: 'System', description: 'Follows your device: Light or Dark.', level: 1 },
-  { id: 'dark', name: 'Dark', description: 'Layered charcoal for night study.', level: 1 },
+  { id: 'dark', name: 'Dark', description: 'Black with blue highlights, for night study.', level: 1 },
   { id: 'light', name: 'Light', description: 'Soft off-white, easy in daylight.', level: 1 },
   { id: 'apex', name: 'Apex Redefined', description: 'The Apex blue, redrawn: cobalt and deep navy with gold highlights.', level: 2 },
   { id: 'black', name: 'Obsidian', description: 'True black surfaces with clean white accents.', level: 4 },
   { id: 'pink', name: 'Rosewood', description: 'A warm, dark rose palette with soft pink highlights.', level: 6 },
   { id: 'violet', name: 'Violet', description: 'A deep violet and lavender study space.', level: 7 },
   { id: 'emerald', name: 'Emerald', description: 'A deep green palette with mint highlights.', level: 9 },
+  // The first Dark theme (owner, 2027-01-01: moved to admin accounts).
+  { id: 'classicdark', name: 'Classic Dark', description: 'The earlier Dark, in blue-grey charcoal. (Admins only)', level: 1, adminOnly: true },
 ];
 
 /** Legacy themes: their names and unlock levels, where this list changes them. */

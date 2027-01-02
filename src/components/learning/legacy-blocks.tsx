@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { ExplainPoint } from '@/components/learning/explain-point';
 import { BesidePicture, SLIDE_SIDE_WIDTH, usePicturesBeside, wrapPieces, wrapRoot } from '@/components/learning/illustration';
+import { emphasisColor } from '@/data/emphasis';
 import { flowBlocks } from '@/data/picture-flow';
 import { webStyle } from '@/components/ui/web';
 import { FigureExplorer } from '@/components/learning/figure-view';
@@ -43,6 +44,7 @@ export function Rich({ x, style }: { x: string; style?: object | object[] }) {
 function Runs({ runs, style }: { runs: readonly Run[]; style?: object | object[] }) {
   const colors = useTheme();
   const tip = useContext(TermContext);
+  const emphasis = emphasisColor(colors);
   return (
     <>
       {runs.map((run: Run, i) => {
@@ -54,7 +56,10 @@ function Runs({ runs, style }: { runs: readonly Run[]; style?: object | object[]
           if (mapped) text = mapped;
           else st.fontSize = 11;
         }
-        if (run.b) st.fontWeight = '700';
+        if (run.b) {
+          st.fontWeight = '700';
+          if (emphasis) st.color = emphasis; // dark themes (data/emphasis.ts)
+        }
         if (run.i) st.fontStyle = 'italic';
         // A lesson's line to remember (==…== in the lesson text, data/lesson-marks.ts): a soft marker colour.
         if (run.hl) st.backgroundColor = colors.accentSubtle;

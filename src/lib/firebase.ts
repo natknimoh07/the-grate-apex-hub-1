@@ -1,3 +1,4 @@
+import { safeToReloadFor } from '@/data/firestore-recovery-rules';
 import { getApp, getApps, initializeApp } from 'firebase/app';
 import { connectAuthEmulator } from 'firebase/auth';
 import { connectFirestoreEmulator, type Firestore, getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager } from 'firebase/firestore';
@@ -19,6 +20,16 @@ const firebaseConfig = {
 export const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 // Sign-ins are saved on the device (web storage, or AsyncStorage on phones: lib/firebase-auth*.ts).
 export const auth = createAuth(app);
+
+// When the browser's copy fails — storage full ("not enough space"), blocked, or damaged
+// (Firebase then stops with "INTERNAL ASSERTION FAILED") — the app keeps Firebase in memory
+// for a week instead, so it still signs in and loads (crash reports, 2026-10-26 to 11-02).
+const MEMORY_UNTIL_KEY = 'grateapex_firestore_memory_until';
+const BROKEN_CACHE = /INTERNAL ASSERTION FAILED|IndexedDbTransactionError|PutOrAdd|not enough space|Database deleted/i;
+// These two must stay above `db`: makeFirestore() runs while this file loads. Below it they did not exist
+// yet, which looked like "storage is blocked", so the browser's copy was never used and every start read
+// everything again (found 2026-12-30; tests/quota-savings.test.mjs).
+
 export const db = makeFirestore();
 
 /**
@@ -41,12 +52,6 @@ function makeFirestore(): Firestore {
   return getFirestore(app);
 }
 
-// When the browser's copy fails — storage full ("not enough space"), blocked, or damaged
-// (Firebase then stops with "INTERNAL ASSERTION FAILED") — the app keeps Firebase in memory
-// for a week instead, so it still signs in and loads (crash reports, 2026-10-26 to 11-02).
-const MEMORY_UNTIL_KEY = 'grateapex_firestore_memory_until';
-const BROKEN_CACHE = /INTERNAL ASSERTION FAILED|IndexedDbTransactionError|PutOrAdd|not enough space|Database deleted/i;
-
 function browserCacheBroken() {
   if (webStorageBlocked) return true; // storage blocked for this site: the browser's database will be too
   try {
@@ -65,9 +70,10 @@ function watchBrowserCache() {
     } catch {
       return;
     }
-    // A stopped Firebase never recovers: on the sign-in or start page (nothing to lose) open
-    // again straight away, at most once a visit; elsewhere the next open uses memory.
-    const atStart = /^\/(login)?$/.test(location.pathname);
+    // A stopped Firebase never recovers: on a page with nothing in progress (start, sign-in, Study, Explore,
+    // You, Settings, Connect) open again straight away, at most once a visit; elsewhere (lessons, quizzes,
+    // chats) the next open uses memory, so nobody loses their work (crash report 2027-01-01, on /learn).
+    const atStart = safeToReloadFor(location.pathname);
     try {
       if (atStart && /INTERNAL ASSERTION FAILED/i.test(message) && !sessionStorage.getItem(MEMORY_UNTIL_KEY)) {
         sessionStorage.setItem(MEMORY_UNTIL_KEY, '1');

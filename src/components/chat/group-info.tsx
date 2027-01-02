@@ -21,7 +21,7 @@ import { chatHref } from '@/lib/chat-links';
 const MAX_MEMBERS = GROUP_MAX_MEMBERS; // you included
 
 /** Group info (like WhatsApp): name, description, members, add members (owner), leave, report. */
-export function GroupInfoSheet({ visible, group, onClose, onChanged, onReport }: { visible: boolean; group: GroupInfo; onClose: () => void; onChanged: () => void; onReport: () => void }) {
+export function GroupInfoSheet({ visible, group, onClose, onChanged, onNotes, onReport }: { visible: boolean; group: GroupInfo; onClose: () => void; onChanged: () => void; onNotes: () => void; onReport: () => void }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const { user } = useAuth();
@@ -66,6 +66,11 @@ export function GroupInfoSheet({ visible, group, onClose, onChanged, onReport }:
           {group.description ? <Text style={styles.description}>{group.description}</Text> : null}
         </View>
         {error ? <Text style={styles.error}>{error}</Text> : null}
+        <Interactive onPress={onNotes} accessibilityRole="button" style={styles.row}>
+          <View style={styles.addIcon}><Icon name="edit" size={18} color={colors.onPrimary} /></View>
+          <Text style={styles.rowName}>Group notes</Text>
+          <Icon name="chevronRight" size={16} color={colors.textTertiary} />
+        </Interactive>
         <Text style={styles.label}>{group.memberUids.length} MEMBERS</Text>
         {owner && group.memberUids.length < MAX_MEMBERS ? (
           <Interactive onPress={() => setAdding((value) => !value)} accessibilityRole="button" style={styles.row}>

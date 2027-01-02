@@ -1,6 +1,6 @@
 // Starting a battle from anywhere (owner, 2026-12-27): a lesson, a result, a profile, a chat or the
-// board says who and what on, and the picker on Connect opens with it filled in
-// (components/social/battles-card.tsx takes it with `takeBattlePlan`).
+// board says who and what on, and "set up a battle" opens with it filled in
+// (components/social/battle-setup.tsx reads it with `battlePlanFor`).
 import { router } from 'expo-router';
 
 import { getTopic } from '@/data/curriculum';
@@ -12,17 +12,14 @@ export type BattlePerson = { userId: string; name: string; avatarUrl?: string | 
 export type BattleOn = { courseId: string; courseName: string; topicIds: string[]; title: string };
 export type BattlePlan = { person?: BattlePerson | null; on?: BattleOn | null };
 
-let plan: BattlePlan | null = null;
-/** Opens the battle picker on Connect with this person and topic already chosen. */
+let plan: { key: string; plan: BattlePlan } | null = null;
+/** Opens "set up a battle" with this person and topic already chosen. */
 export function startBattle(next: BattlePlan) {
-  plan = next;
-  router.push(`/social?battle=new&t=${Date.now()}` as never);
+  plan = { key: String(Date.now()), plan: next };
+  router.push(`/social/new-battle?t=${plan.key}` as never);
 }
-export function takeBattlePlan() {
-  const taken = plan;
-  plan = null;
-  return taken;
-}
+/** What was chosen before the page was opened with this link; nothing after a refresh. */
+export const battlePlanFor = (key: string | undefined) => (key && plan?.key === key ? plan.plan : null);
 
 export type BattlePlace = { topicId?: string | null; lessonId?: string | null; courseId?: string | null };
 

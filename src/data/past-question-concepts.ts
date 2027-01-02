@@ -114,7 +114,7 @@ export const PAST_QUESTION_CONCEPTS: Record<string, Record<string, string>> = {
     "gastrointestinal-system-micro/tongue": '2f0cc5',
     "general-anatomy/l1-the-anatomical-position-and-the-planes": '9ab515 702159 8c42ae cbb7bf',
     "general-anatomy/l1-the-names-of-operations": 'ea5961 6df478 1443f4',
-    "general-anatomy/l2-functions-of-the-skeleton-and-the-types-": '0fea0a 71128d 5c07d8 a410e1 c1f76a 53eb3e 626461 c4eeee 6ff7af 97ea72',
+    "general-anatomy/l2-functions-of-the-skeleton-and-the-types-": '0fea0a 71128d 5c07d8 a410e1 6ff7af 97ea72',
     "general-anatomy/l2-the-parts-of-a-long-bone-and-bone-compos": '08cea6 5955b2',
     "general-anatomy/l3-ribs-and-the-sternum": '267cf1 3839f5 5b0cec 7cf4ce 1503f7 2ec77f 888c72',
     "general-anatomy/l3-the-skull-sutures-and-fontanelles": '0abec8 e47bf5 e8a7d2 e7e265 e6a76d a2d5b0 ff6f49 b51c14 4570de f7de07',

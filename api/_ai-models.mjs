@@ -16,6 +16,14 @@
 // When every model is resting, the error carries retryAfterMs, the soonest one is back,
 // and busyMessage() tells the learner roughly when to come back.
 // The model that worked is logged ("AI answered with …") so Vercel's logs show it.
+//
+// A request too big for one model (2026-12-30: qwen/qwen3.8-27b takes at most 7,000 input
+// tokens a minute and 1,000 output tokens, so long lessons and 8,192-token flashcard
+// requests answered 413 or 429 "Request too large") says nothing about that model's
+// allowance: the model is not rested and the next model is asked. Before, a 413 stopped
+// the Groq models (gpt-oss-20b was never asked) and such a 429 rested qwen for everyone.
+// A limit that another model then covers is a warning in the logs, not an error, so
+// Vercel's errors page counts only requests that got no answer (logged by the callers).
 
 const DEFAULT_BASE = 'https://api.groq.com/openai/v1';
 
@@ -124,6 +132,20 @@ export function rankChatModels(ids) {
   return usable.sort((a, b) => score(a) - score(b) || a.localeCompare(b));
 }
 
+/**
+ * True when this one request is too big for the model (pure): Groq's 413 and its 429
+ * "Request too large … (ITPM/OTPM)". Another model may still take it, and the model's
+ * allowance is not used up, so it must not rest.
+ */
+export function isTooLarge(status, detail) {
+  return status === 413 || ((status === 429 || status === 400) && /request too large|reduce your message size|exceed the enforced/i.test(String(detail ?? '')));
+}
+
+/** A limit or overload that the next model or provider may cover: logged as a warning. */
+const isPassing = (status, detail) => status === 429 || status === 503 || isTooLarge(status, detail);
+
+const logFailure = (label, model, status, detail) => (isPassing(status, detail) ? console.warn : console.error)(`${label} error`, model, status, detail.slice(0, 300));
+
 /** True when the service's answer means "this model does not exist / was retired". */
 export function isModelGone(status, detail) {
   if (status === 404) return true;
@@ -183,8 +205,10 @@ export async function openAiCompatibleCall({ key, base = DEFAULT_BASE, configure
       return response.json();
     }
     const detail = await response.text().catch(() => '');
-    console.error(`${label} error`, model, response.status, detail.slice(0, 300));
+    logFailure(label, model, response.status, detail);
     last = new ModelCallError(response.status, detail);
+    // Too big for this model only: ask the next one, and leave this one free for smaller requests.
+    if (isTooLarge(response.status, detail)) continue;
     if (isModelGone(response.status, detail)) {
       gone.add(id(model));
       if (working.get(base) === model) working.delete(base);
@@ -202,7 +226,7 @@ export async function openAiCompatibleCall({ key, base = DEFAULT_BASE, configure
     throw last; // bad key, outage: let the next provider try
   }
   const back = soonestBack(queue.map(id));
-  if (back != null && (!last || last.status === 429)) throw new ModelCallError(429, last?.detail ?? 'every model is resting', back);
+  if (back != null && (!last || last.status === 429 || isTooLarge(last.status, last.detail))) throw new ModelCallError(429, last?.detail ?? 'every model is resting', back);
   throw last ?? new ModelCallError(404, 'no usable model');
 }
 
@@ -250,7 +274,7 @@ export async function geminiCall({ key, keyTag = '', configured, body, timeoutMs
       return response.json();
     }
     const detail = await response.text().catch(() => '');
-    console.error(`${label} error`, model, response.status, detail.slice(0, 300));
+    logFailure(label, model, response.status, detail);
     last = new ModelCallError(response.status, detail);
     if (response.status === 404) gone.add(id(model));
     if (response.status === 429) rest(id(model), detail, response.headers?.get?.('retry-after'));

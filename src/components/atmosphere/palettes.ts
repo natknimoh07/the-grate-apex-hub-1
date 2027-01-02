@@ -21,17 +21,17 @@ export type AtmospherePalette = {
 
 export const ATMOSPHERE: Record<ColorSchemeName, AtmospherePalette> = {
   apex: {
-    base: '#132A9B',
-    fieldA: ['#4B83FF', 0.52],
-    fieldB: ['#080F63', 0.9],
-    fieldC: ['#070E4F', 0.88],
-    auroraA: ['#648EFF', 0.28],
-    auroraB: ['#6179E6', 0.14],
+    base: '#152875',
+    fieldA: ['#4a79df', 0.52],
+    fieldB: ['#0a124b', 0.9],
+    fieldC: ['#09103e', 0.88],
+    auroraA: ['#658ae5', 0.28],
+    auroraB: ['#5e72c7', 0.14],
     auroraC: ['#FDC00A', 0.12],
     grid: ['#D4E0FF', 0.035],
     ray: ['#CAD8FF', 0.055],
     gold: ['#FDC00A', 0.16],
-    vignette: ['#03083F', 0.32],
+    vignette: ['#04092f', 0.32],
     grain: 0.1,
     grainBlend: 'overlay',
   },
@@ -51,6 +51,13 @@ export const ATMOSPHERE: Record<ColorSchemeName, AtmospherePalette> = {
     grainBlend: 'multiply',
   },
   dark: {
+    base: '#000000',
+    fieldA: ['#2F6BD8', 0.09], fieldB: ['#15264A', 0.12], fieldC: ['#000000', 0.96],
+    auroraA: ['#4C8DFF', 0.08], auroraB: ['#3A66C4', 0.05], auroraC: ['#FDC00A', 0.03],
+    grid: ['#FFFFFF', 0.022], ray: ['#9DB6FF', 0.02], gold: ['#FDC00A', 0.035], vignette: ['#000000', 0.6],
+    grain: 0.05, grainBlend: 'overlay',
+  },
+  classicdark: {
     base: '#0B0D12',
     fieldA: ['#3678E7', 0.2],
     fieldB: ['#25458C', 0.24],

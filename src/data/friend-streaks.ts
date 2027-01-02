@@ -7,12 +7,15 @@
 //     before STUMP_STREAKS_FROM still counts when you both sent any message
 //     (a stump is a message too), so nobody lost a streak at the switch and
 //     everyone had a few days to learn the new rule.
+//   • A review note sent to the friend counts like a stamp (owner, 2027-01-01:
+//     data/note-share-rules.ts, keepsStreak). Below, "stump" means either.
 //   • Today counts once you have both stumped; until then the streak still
 //     stands on yesterday, and it is "at risk".
 //   • A whole day without both of you stumping ends it at midnight, unless the
 //     missed day is covered: either of you can spend a streak freeze (one per
 //     missed day) or Apex Coins to restore it, within RESTORE_DAYS days
 //     (data/friend-streak-store.ts saves the covered days for both of you).
+import { keepsStreak } from '@/data/note-share-rules';
 import { addDays, dayKeyOf, RESTORE_DAYS } from '@/data/learning/streak-rules';
 
 /** From this day on, only stumps keep a friend streak (day keys compare as text). */
@@ -102,7 +105,7 @@ export function friendStreakStatus(messages: readonly Message[], me: string, fri
  * done today's part. It changes only when that does, so a chat reloads the
  * streak on the first stump of the day, not on every message.
  */
-export function todaysStreakKey(messages: readonly (Message & { share?: { kind: string } | null })[], me: string | null, now = Date.now()): string {
+export function todaysStreakKey(messages: readonly (Message & { share?: { kind: string; ok?: boolean } | null })[], me: string | null, now = Date.now()): string {
   const today = dayKeyOf(now);
   const stumpsOnly = stumpsNeededOn(today);
   let mine = false;
@@ -110,7 +113,7 @@ export function todaysStreakKey(messages: readonly (Message & { share?: { kind: 
   for (const message of messages) {
     const at = Date.parse(message.created_at);
     if (!Number.isFinite(at) || dayKeyOf(at) !== today) continue;
-    if (stumpsOnly && !(message.stump || message.share?.kind === 'stump')) continue;
+    if (stumpsOnly && !(message.stump || keepsStreak(message.share))) continue;
     if (message.sender_id === me) mine = true;
     else theirs = true;
   }

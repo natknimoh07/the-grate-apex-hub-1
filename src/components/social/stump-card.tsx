@@ -11,10 +11,12 @@ import { type ReactNode, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { QuestionFigure } from '@/components/learning/figure-view';
+import { FriendPicker, PickRow, useFriends } from '@/components/social/friend-picker';
 import { FriendStreakBadge } from '@/components/social/friend-streak-badge';
 import { PersonAvatar } from '@/components/social/profile-card';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { Enter } from '@/components/ui/enter';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
@@ -26,11 +28,15 @@ import { useFriendStreakBadges } from '@/data/friend-streak-badges';
 import { BestieBadge } from '@/components/social/bestie-badge';
 import { type GroupSummary, listMyGroups } from '@/data/group-chat';
 import type { ChoiceQuestion } from '@/data/questions';
-import { personName, useSocial } from '@/data/social';
+import { closestFirst, namesOf, suggestFriends, type Suggestion } from '@/data/friend-picker-rules';
+import { personName, type SocialPerson } from '@/data/social';
 import { countPicks, stumpOptionPercentages } from '@/data/feed-suggestion-rules';
 import { answerStump, canLoadStumpQuestion, LETTERS, listStumpAnswers, loadStumpQuestion, sendStump, stampCounts, STUMP_NOTE_MAX, stumpOptionOrder, stumpQuestion, type StumpAnswer, type StumpSendResult } from '@/data/stumps';
 import { addStampShortcut, removeStampShortcut, SHORTCUT_LIMIT, SHORTCUT_NAME_MAX, useStampShortcuts } from '@/data/stamp-shortcuts';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+
+/** Groups shown before "Show all". */
+const FIRST_GROUPS = 3;
 
 const errorText = (caught: unknown, fallback: string) => (caught instanceof Error && caught.message ? caught.message : fallback);
 
@@ -47,6 +53,8 @@ type StumpCardProps = {
   chat?: ChatStumpSource;
   /** My answer, when it was just given somewhere else (the full-screen questions). */
   answered?: StumpAnswer;
+  /** Told my answer when it is given here, so other cards with this question show it too. */
+  onAnswered?: (answer: StumpAnswer) => void;
   /** Phones, on the feed: a tap opens the question full screen (question-reel.tsx) instead of choosing here. */
   onOpen?: () => void;
 };
@@ -59,7 +67,7 @@ export function StumpById({ fallback, ...card }: Omit<StumpCardProps, 'question'
   return <StumpCard {...card} question={question} />;
 }
 
-export function StumpCard({ postId, question, stump, authorId, ownId, chat, answered, onOpen }: StumpCardProps) {
+export function StumpCard({ postId, question, stump, authorId, ownId, chat, answered, onAnswered, onOpen }: StumpCardProps) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const order = useMemo(() => stumpOptionOrder(question), [question]);
@@ -90,6 +98,7 @@ export function StumpCard({ postId, question, stump, authorId, ownId, chat, answ
     try {
       const answer = chat ? await chat.answer(choice, question) : await answerStump(postId, question, choice, authorId);
       setSaved(answer);
+      onAnswered?.(answer);
       if (!chat) setLoaded((list) => [...(list ?? []).filter((item) => item.userId !== answer.userId), answer]);
     } catch (caught) {
       setError(errorText(caught, 'Could not save your answer.'));
@@ -249,11 +258,10 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
 }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
-  const social = useSocial();
-  const allFriends = social.people.filter((person) => person.relationship === 'friends');
+  const { friends: allFriends, loading, error: friendsError } = useFriends();
   // Friend streaks and friendship badges beside each friend: your closest come first, then the longest streaks.
   const streaks = useFriendStreakBadges(allFriends.map((person) => person.userId));
-  const friends = [...allFriends].sort((a, b) => (streaks[b.userId]?.points ?? 0) - (streaks[a.userId]?.points ?? 0) || (streaks[b.userId]?.streak ?? 0) - (streaks[a.userId]?.streak ?? 0));
+  const friends = closestFirst(allFriends, streaks, friendIds);
   // Shortcuts: a saved set of friends, picked with one tap.
   const shortcuts = useStampShortcuts();
   const [naming, setNaming] = useState<string | null>(null);
@@ -265,6 +273,11 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState<StumpSendResult | null>(null);
+  // After sending: each suggested friend stamped with one tap, by how it went.
+  const [next, setNext] = useState<Record<string, 'sending' | 'sent' | 'failed'>>({});
+  const [suggested, setSuggested] = useState<Suggestion<SocialPerson>[]>([]);
+  const [showOptions, setShowOptions] = useState(false);
+  const [allGroups, setAllGroups] = useState(false);
   const open = question !== null;
 
   // A fresh sheet each time it opens; a new question ("Another question") keeps
@@ -277,13 +290,17 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
     setPickedFriends([...friendIds]);
     setPickedGroups([...groupIds]);
     setSent(null);
+    setNext({});
     setError(null);
     setNote('');
+    setShowOptions(false);
+    setAllGroups(false);
   }
   const [shownQuestion, setShownQuestion] = useState(question?.id);
   if (shownQuestion !== question?.id) {
     setShownQuestion(question?.id);
     setSent(null);
+    setNext({});
     setError(null);
   }
   useEffect(() => {
@@ -303,6 +320,7 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
     try {
       const result = await sendStump(question, note, { feed: toFeed, friendIds: pickedFriends, groupIds: pickedGroups });
       setSent(result);
+      setSuggested(suggestFriends(friends, streaks, pickedFriends));
       onSent?.(result);
     } catch (caught) {
       setError(errorText(caught, 'Could not send this question.'));
@@ -311,135 +329,165 @@ export function StumpComposer({ question, onClose, feed = true, friendIds = [], 
     }
   }
 
-  const summary = sent
-    ? [sent.feed ? 'the feed' : null, sent.friends ? `${sent.friends} friend${sent.friends === 1 ? '' : 's'}` : null, sent.groups ? `${sent.groups} group${sent.groups === 1 ? '' : 's'}` : null].filter(Boolean).join(', ')
-    : '';
+  /** One tap: this question to one more friend. No note goes with it (yours may have been for someone else). */
+  async function sendNext(person: SocialPerson) {
+    if (!question || next[person.userId] === 'sending' || next[person.userId] === 'sent') return;
+    const id = person.userId;
+    setNext((state) => ({ ...state, [id]: 'sending' }));
+    const result = await sendStump(question, '', { feed: false, friendIds: [id], groupIds: [] }).catch(() => null);
+    setNext((state) => ({ ...state, [id]: result?.friends ? 'sent' : 'failed' }));
+  }
+
+  const nameOf = (id: string) => { const person = allFriends.find((item) => item.userId === id); return person ? personName(person) : 'a friend'; };
+  const targets = [toFeed ? 'the feed' : null, ...pickedFriends.map(nameOf), ...pickedGroups.map((id) => groups?.find((group) => group.id === id)?.name ?? 'a group')].filter((name): name is string => name !== null);
+  const summary = !sent ? '' : !sent.failed ? namesOf(targets, 3)
+    : [sent.feed ? 'the feed' : null, sent.friends ? `${sent.friends} friend${sent.friends === 1 ? '' : 's'}` : null, sent.groups ? `${sent.groups} group${sent.groups === 1 ? '' : 's'}` : null].filter(Boolean).join(', ');
   const order = question ? stumpOptionOrder(question) : [];
+  // Groups already chosen (a group's own chat) stay in the short list.
+  const shownGroups = allGroups ? groups ?? [] : (groups ?? []).filter((group, at) => at < FIRST_GROUPS || pickedGroups.includes(group.id));
+
+  // Always in view under the list, with who it goes to, however long the list is.
+  const footer = sent ? (
+    <View style={styles.actions}>
+      {onAnother ? <Button label="Another question" size="sm" variant="ghost" onPress={onAnother} style={styles.left} /> : null}
+      {sent.feed ? <Button label="See it on Home" size="sm" variant="secondary" onPress={() => { onClose(); router.push('/'); }} /> : null}
+      <Button label="Done" size="sm" onPress={onClose} />
+    </View>
+  ) : (
+    <View style={styles.actions}>
+      <Text style={[styles.to, !count && styles.toNobody]} numberOfLines={1}>{error ?? (count ? `To ${namesOf(targets)}` : 'Choose who gets it')}</Text>
+      <Button label={count > 1 ? `Send (${count})` : 'Send'} onPress={() => void send()} loading={busy} disabled={busy || !count} />
+    </View>
+  );
 
   return (
-    <Sheet visible={open} onClose={onClose} title="Stamp a friend" subtitle="Send this question to the feed, friends or groups.">
-      {question ? (
+    <Sheet visible={open} onClose={onClose} title={sent ? 'Stamped!' : 'Stamp a friend'} subtitle={sent ? undefined : 'Friends, a group or the feed.'} footer={question ? footer : undefined}>
+      {question && sent ? (
+        <Enter style={styles.composer}>
+          <Text style={styles.verdict} accessibilityLiveRegion="polite">Sent to {summary}.</Text>
+          {sent.failed ? <Text style={styles.errorLine}>{sent.failed} could not be sent.</Text> : null}
+          {sent.friends ? (
+            <View style={styles.bestie}>
+              <BestieBadge level="bestie" size={28} />
+              <Text style={styles.muted}>+2 towards Bestie with each friend, on days you both join in (once a day).</Text>
+            </View>
+          ) : null}
+          {suggested.length ? (
+            <View>
+              <Text style={styles.section}>Who else can answer it?</Text>
+              {suggested.map(({ person, reason }) => {
+                const state = next[person.userId];
+                return (
+                  <View key={person.userId} style={styles.suggestion}>
+                    <PersonAvatar uid={person.userId} uri={person.avatarUrl} name={personName(person)} size={38} />
+                    <View style={styles.pickText}>
+                      <View style={styles.pickNameRow}>
+                        <Text style={styles.pickLabel} numberOfLines={1}>{personName(person)}</Text>
+                        <BestieBadge level={streaks[person.userId]?.level} size={18} />
+                      </View>
+                      {state === 'failed' ? <Text style={styles.errorLine}>Not sent. Try again.</Text> : reason ? <Text style={styles.muted} numberOfLines={1}>{reason}</Text> : null}
+                    </View>
+                    {state === 'sent' ? (
+                      <Enter kind="pop" style={styles.sent}>
+                        <Icon name="check" size={16} color={colors.successText} strokeWidth={2.6} />
+                        <Text style={styles.sentText}>Sent</Text>
+                      </Enter>
+                    ) : <Button label="Stamp" size="sm" variant="secondary" loading={state === 'sending'} onPress={() => void sendNext(person)} accessibilityLabel={`Stamp ${personName(person)} with this question`} />}
+                  </View>
+                );
+              })}
+            </View>
+          ) : null}
+        </Enter>
+      ) : question ? (
         <View style={styles.composer}>
           <View style={styles.preview}>
-            <Text style={styles.prompt}>{question.prompt}</Text>
-            {order.map((index, position) => (
+            <Text style={styles.previewPrompt} numberOfLines={showOptions ? undefined : 3}>{question.prompt}</Text>
+            {showOptions ? order.map((index, position) => (
               <Text key={index} style={styles.previewOption}>{LETTERS[position]}. {question.options[index]}</Text>
-            ))}
-            <Text style={styles.muted}>The answer stays hidden until someone answers.</Text>
-            {onAnother && !sent ? <Button label="Another question" size="sm" variant="ghost" onPress={onAnother} style={styles.another} /> : null}
+            )) : null}
+            <View style={styles.previewActions}>
+              <Button label={showOptions ? 'Hide the options' : 'See the options'} size="sm" variant="ghost" onPress={() => setShowOptions(!showOptions)} />
+              {onAnother ? <Button label="Another question" size="sm" variant="ghost" onPress={onAnother} /> : null}
+            </View>
           </View>
-          {sent ? (
-            <>
-              <Text style={styles.verdict}>Sent to {summary}.</Text>
-              {sent.failed ? <Text style={styles.errorLine}>{sent.failed} could not be sent.</Text> : null}
-              {sent.friends ? (
-                <View style={styles.row}>
-                  <BestieBadge level="bestie" size={28} />
-                  <Text style={styles.muted}>+2 towards Bestie with each friend, on days you both join in (once a day).</Text>
-                </View>
-              ) : null}
-              <View style={styles.row}>
-                {sent.feed ? <Button label="See it on Home" size="sm" variant="secondary" onPress={() => { onClose(); router.push('/'); }} /> : null}
-                <Button label="Done" size="sm" onPress={onClose} />
-              </View>
-            </>
-          ) : (
-            <>
-              <Text style={styles.section}>Send to</Text>
-              <PickRow label="Post to the feed" detail="Everyone you share the feed with can answer." on={toFeed} onPress={() => setToFeed((value) => !value)} leading={<View style={styles.feedIcon}><Icon name="social" size={18} color={colors.primaryText} /></View>} />
-              {shortcuts.length ? <Text style={styles.subSection}>Shortcuts</Text> : null}
-              {shortcuts.length ? (
-                <View style={styles.shortcuts}>
-                  {shortcuts.map((shortcut) => {
-                    const ids = shortcut.friendIds.filter((id) => allFriends.some((person) => person.userId === id));
-                    const on = ids.length > 0 && ids.every((id) => pickedFriends.includes(id));
-                    return (
-                      <View key={shortcut.id} style={[styles.shortcut, on && styles.shortcutOn]}>
-                        <Interactive
-                          onPress={() => setPickedFriends((list) => (on ? list.filter((id) => !ids.includes(id)) : [...new Set([...list, ...ids])]))}
-                          accessibilityRole="checkbox"
-                          accessibilityState={{ checked: on }}
-                          accessibilityLabel={`Shortcut ${shortcut.name}: ${ids.length} friend${ids.length === 1 ? '' : 's'}`}
-                          style={styles.shortcutPick}
-                        >
-                          <Icon name="social" size={14} color={on ? colors.onPrimary : colors.primaryText} />
-                          <Text style={[styles.shortcutText, on && styles.shortcutTextOn]} numberOfLines={1}>{shortcut.name} · {ids.length}</Text>
-                        </Interactive>
-                        <Interactive onPress={() => removeStampShortcut(shortcut.id)} accessibilityRole="button" accessibilityLabel={`Delete the shortcut ${shortcut.name}`} style={styles.shortcutRemove}>
-                          <Icon name="close" size={12} color={on ? colors.onPrimary : colors.textSecondary} />
-                        </Interactive>
-                      </View>
-                    );
-                  })}
-                </View>
-              ) : null}
-              {friends.length ? <Text style={styles.subSection}>Friends</Text> : null}
-              {friends.map((person) => (
-                <PickRow key={person.userId} label={personName(person)} trailing={<><BestieBadge level={streaks[person.userId]?.level} size={20} /><FriendStreakBadge badge={streaks[person.userId]} size="sm" /></>} on={pickedFriends.includes(person.userId)} onPress={() => setPickedFriends((list) => toggle(list, person.userId))} leading={<PersonAvatar uid={person.userId} uri={person.avatarUrl} name={personName(person)} size={32} />} />
-              ))}
-              {pickedFriends.length >= 2 && shortcuts.length < SHORTCUT_LIMIT ? (
-                naming === null ? (
-                  <Button label={`Save these ${pickedFriends.length} friends as a shortcut`} size="sm" variant="ghost" onPress={() => setNaming('')} style={styles.another} />
-                ) : (
-                  <View style={styles.row}>
-                    <TextInput
-                      value={naming}
-                      onChangeText={setNaming}
-                      maxLength={SHORTCUT_NAME_MAX}
-                      autoFocus
-                      placeholder="Shortcut name, e.g. Lab partners"
-                      placeholderTextColor={colors.textTertiary}
-                      accessibilityLabel="Shortcut name"
-                      onSubmitEditing={() => { if (addStampShortcut(naming, pickedFriends)) setNaming(null); }}
-                      style={[styles.input, styles.flexInput]}
-                    />
-                    <Button label="Save" size="sm" disabled={!naming.trim()} onPress={() => { if (addStampShortcut(naming, pickedFriends)) setNaming(null); }} />
-                    <Button label="Cancel" size="sm" variant="ghost" onPress={() => setNaming(null)} />
+          <TextInput
+            value={note}
+            onChangeText={setNote}
+            maxLength={STUMP_NOTE_MAX}
+            placeholder="Add a note (optional)"
+            placeholderTextColor={colors.textTertiary}
+            accessibilityLabel="Note to go with the question"
+            style={styles.input}
+          />
+          {shortcuts.length ? (
+            <View style={styles.shortcuts}>
+              {shortcuts.map((shortcut) => {
+                const ids = shortcut.friendIds.filter((id) => allFriends.some((person) => person.userId === id));
+                const on = ids.length > 0 && ids.every((id) => pickedFriends.includes(id));
+                return (
+                  <View key={shortcut.id} style={[styles.shortcut, on && styles.shortcutOn]}>
+                    <Interactive
+                      onPress={() => setPickedFriends((list) => (on ? list.filter((id) => !ids.includes(id)) : [...new Set([...list, ...ids])]))}
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: on }}
+                      accessibilityLabel={`Shortcut ${shortcut.name}: ${ids.length} friend${ids.length === 1 ? '' : 's'}`}
+                      style={styles.shortcutPick}
+                    >
+                      <Icon name="social" size={14} color={on ? colors.onPrimary : colors.primaryText} />
+                      <Text style={[styles.shortcutText, on && styles.shortcutTextOn]} numberOfLines={1}>{shortcut.name} · {ids.length}</Text>
+                    </Interactive>
+                    <Interactive onPress={() => removeStampShortcut(shortcut.id)} accessibilityRole="button" accessibilityLabel={`Delete the shortcut ${shortcut.name}`} style={styles.shortcutRemove}>
+                      <Icon name="close" size={12} color={on ? colors.onPrimary : colors.textSecondary} />
+                    </Interactive>
                   </View>
-                )
-              ) : null}
-              {groups?.length ? <Text style={styles.subSection}>Groups</Text> : null}
-              {(groups ?? []).map((group) => (
-                <PickRow key={group.id} label={group.name} detail={`${group.memberUids.length} members`} on={pickedGroups.includes(group.id)} onPress={() => setPickedGroups((list) => toggle(list, group.id))} leading={<Avatar name={group.name} size={32} />} />
-              ))}
-              {!friends.length ? <Text style={styles.muted}>Friends who follow you back appear here.</Text> : null}
-              <TextInput
-                value={note}
-                onChangeText={setNote}
-                maxLength={STUMP_NOTE_MAX}
-                placeholder="Add a note (optional), e.g. “Bet you can’t get this one”"
-                placeholderTextColor={colors.textTertiary}
-                accessibilityLabel="Note to go with the question"
-                style={styles.input}
-              />
-              {error ? <Text style={styles.errorLine}>{error}</Text> : null}
+                );
+              })}
+            </View>
+          ) : null}
+          <View>
+            <PickRow label="The feed" detail="Everyone can answer." on={toFeed} onPress={() => setToFeed((value) => !value)} leading={<View style={styles.feedIcon}><Icon name="social" size={18} color={colors.primaryText} /></View>} />
+          <FriendPicker
+            key={session}
+            friends={friends}
+            loading={loading}
+            error={friendsError}
+            picked={pickedFriends}
+            onPick={(person) => setPickedFriends((list) => toggle(list, person.userId))}
+            trailing={(person) => <><BestieBadge level={streaks[person.userId]?.level} size={20} /><FriendStreakBadge badge={streaks[person.userId]} size="sm" /></>}
+          />
+          </View>
+          {pickedFriends.length >= 2 && shortcuts.length < SHORTCUT_LIMIT ? (
+            naming === null ? (
+              <Button label={`Save these ${pickedFriends.length} friends as a shortcut`} size="sm" variant="ghost" onPress={() => setNaming('')} style={styles.another} />
+            ) : (
               <View style={styles.row}>
-                <Button label={count ? `Send (${count})` : 'Send'} size="sm" onPress={() => void send()} loading={busy} disabled={busy || !count} />
-                <Button label="Cancel" size="sm" variant="ghost" onPress={onClose} />
+                <TextInput
+                  value={naming}
+                  onChangeText={setNaming}
+                  maxLength={SHORTCUT_NAME_MAX}
+                  autoFocus
+                  placeholder="Shortcut name, e.g. Lab partners"
+                  placeholderTextColor={colors.textTertiary}
+                  accessibilityLabel="Shortcut name"
+                  onSubmitEditing={() => { if (addStampShortcut(naming, pickedFriends)) setNaming(null); }}
+                  style={[styles.input, styles.flexInput]}
+                />
+                <Button label="Save" size="sm" disabled={!naming.trim()} onPress={() => { if (addStampShortcut(naming, pickedFriends)) setNaming(null); }} />
+                <Button label="Cancel" size="sm" variant="ghost" onPress={() => setNaming(null)} />
               </View>
-            </>
-          )}
+            )
+          ) : null}
+          {shownGroups.length ? <View>
+            <Text style={styles.subSection}>Groups</Text>
+            {shownGroups.map((group) => (
+              <PickRow key={group.id} label={group.name} detail={`${group.memberUids.length} members`} on={pickedGroups.includes(group.id)} onPress={() => setPickedGroups((list) => toggle(list, group.id))} leading={<Avatar name={group.name} size={34} />} />
+            ))}
+            {(groups?.length ?? 0) > shownGroups.length ? <Button label={`Show all ${groups!.length} groups`} size="sm" variant="ghost" onPress={() => setAllGroups(true)} style={styles.another} /> : null}
+          </View> : null}
         </View>
       ) : null}
     </Sheet>
-  );
-}
-
-/** A friend or group to tick, here and when a video is sent (reel-share.tsx). */
-export function PickRow({ label, detail, on, onPress, leading, trailing }: { label: string; detail?: string; on: boolean; onPress: () => void; leading: ReactNode; trailing?: ReactNode }) {
-  const styles = useThemedStyles(createStyles);
-  return (
-    <Interactive onPress={onPress} accessibilityRole="checkbox" accessibilityState={{ checked: on }} accessibilityLabel={label} style={styles.pickRow}>
-      {leading}
-      <View style={styles.pickText}>
-        <View style={styles.pickNameRow}>
-          <Text style={[styles.pickLabel, styles.pickName]} numberOfLines={1}>{label}</Text>
-          {trailing}
-        </View>
-        {detail ? <Text style={styles.muted} numberOfLines={1}>{detail}</Text> : null}
-      </View>
-      <View style={[styles.check, on && styles.checkOn]} />
-    </Interactive>
   );
 }
 
@@ -481,11 +529,19 @@ function createStyles(colors: ThemeColors) {
     another: { alignSelf: 'flex-start' },
     section: { ...Type.callout, fontWeight: '700', color: colors.text, marginTop: 4 },
     subSection: { ...Type.caption, fontWeight: '700', color: colors.textSecondary, marginTop: 4 },
-    pickRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6 },
     pickText: { flex: 1, minWidth: 0 },
-    pickLabel: { ...Type.callout, color: colors.text },
+    pickLabel: { ...Type.callout, color: colors.text, flexShrink: 1 },
     pickNameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-    pickName: { flexShrink: 1 },
+    actions: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 10 },
+    left: { marginRight: 'auto' },
+    to: { ...Type.callout, flex: 1, minWidth: 0, color: colors.text, fontWeight: '600' },
+    toNobody: { color: colors.textTertiary, fontWeight: '400' },
+    previewPrompt: { ...Type.callout, color: colors.text, fontWeight: '600' },
+    previewActions: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginLeft: -8 },
+    bestie: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+    suggestion: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 54, paddingVertical: 6 },
+    sent: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10 },
+    sentText: { ...Type.callout, fontWeight: '700', color: colors.successText },
     shortcuts: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
     shortcut: { flexDirection: 'row', alignItems: 'center', borderRadius: 999, borderWidth: 1, borderColor: colors.primaryBorder, backgroundColor: colors.primarySubtle, maxWidth: '100%' },
     shortcutOn: { backgroundColor: colors.primary, borderColor: colors.primary },
@@ -494,9 +550,7 @@ function createStyles(colors: ThemeColors) {
     shortcutTextOn: { color: colors.onPrimary },
     shortcutRemove: { paddingVertical: 6, paddingLeft: 4, paddingRight: 10 },
     flexInput: { flex: 1, minWidth: 160 },
-    feedIcon: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle },
-    check: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: colors.borderStrong },
-    checkOn: { backgroundColor: colors.primary, borderColor: colors.primary },
-    input: { minHeight: 42, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: Radius.md, backgroundColor: colors.surfaceSunken, paddingHorizontal: 12, color: colors.text, fontSize: 14 },
+    feedIcon: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle },
+    input: { minHeight: 42, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: Radius.md, backgroundColor: colors.surfaceSunken, paddingHorizontal: 12, color: colors.text, fontSize: 16 },
   });
 }

@@ -34,17 +34,17 @@ describe('original font rule (old-reference/src/Text.tsx)', () => {
 });
 
 describe('original colours as this app’s tokens', () => {
-  it('Dark: the original values, untouched', () => {
+  it('Apex Legacy: the calmer navy (owner, 2027-01-01)', () => {
     const c = legacyThemeColors(theme('dark'));
-    assert.equal(c.background, '#000266');
-    assert.equal(c.primary, '#8fb3ff');
+    assert.equal(c.background, '#060945');
+    assert.equal(c.primary, '#96b5f7');
     assert.equal(c.onPrimary, '#04123a');
-    assert.equal(c.accent, '#ffd34d'); // the original "accent" is the theme's gold
-    assert.equal(c.surface, 'rgba(255,255,255,0.06)');
-    assert.equal(c.border, 'rgba(255,255,255,0.12)');
-    assert.equal(c.textSecondary, '#c7cefa');
-    assert.equal(c.textTertiary, '#93a4e8');
-    assert.equal(c.tabBar, 'rgba(8,14,70,0.94)');
+    assert.equal(c.accent, '#fad054'); // the original "accent" is the theme's gold
+    assert.equal(c.surface, 'rgba(255,255,255,0.055)');
+    assert.equal(c.border, 'rgba(255,255,255,0.11)');
+    assert.equal(c.textSecondary, '#c6cceb');
+    assert.equal(c.textTertiary, '#95a1ce');
+    assert.equal(c.tabBar, 'rgba(6,9,69,0.94)');
     assert.equal(c.navSurface, 'rgba(0,0,40,0.38)');
   });
   it('light themes use the original light shell colours', () => {

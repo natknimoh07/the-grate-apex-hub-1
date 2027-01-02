@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { Avatar } from '@/components/ui/avatar';
+import { FriendPicker, useFriends } from '@/components/social/friend-picker';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
@@ -54,7 +54,7 @@ export function GiftBoostSheet({ visible, onClose, boostId }: { visible: boolean
     }
   }
 
-  const friends = social.people.filter((person) => person.relationship === 'friends');
+  const { friends, loading, error } = useFriends();
   const boost = choices.find((item) => item.id === chosen) ?? null;
   const myName = social.username ? `@${social.username}` : user?.displayName || 'A friend';
 
@@ -67,8 +67,8 @@ export function GiftBoostSheet({ visible, onClose, boostId }: { visible: boolean
       setMessage({ text: `${describeGiftBoost(boost)} sent to ${personName(friend)}. It reaches them the next time their app checks for gifts.`, ok: true });
       setChosen(null);
       setFriend(null);
-    } catch (error) {
-      setMessage({ text: friendlyError(error, 'The boost could not be sent. Please try again.'), ok: false });
+    } catch (caught) {
+      setMessage({ text: friendlyError(caught, 'The boost could not be sent. Please try again.'), ok: false });
     } finally {
       setBusy(false);
     }
@@ -105,18 +105,7 @@ export function GiftBoostSheet({ visible, onClose, boostId }: { visible: boolean
       )}
 
       <Text style={styles.label}>FRIEND</Text>
-      {friends.length ? (
-        <View style={styles.list}>
-          {friends.map((person) => (
-            <Interactive key={person.userId} onPress={() => { setFriend(person); setMessage(null); }} accessibilityRole="radio" accessibilityState={{ checked: friend?.userId === person.userId }} style={[styles.option, friend?.userId === person.userId && styles.optionOn]}>
-              <Avatar uri={person.avatarUrl} name={personName(person)} size={30} status={person.isOnline ? 'online' : null} />
-              <Text style={styles.optionText}>{personName(person)}</Text>
-            </Interactive>
-          ))}
-        </View>
-      ) : (
-        <Text style={styles.detail}>Add friends in Connect first. You need to follow each other.</Text>
-      )}
+      <FriendPicker key={openKey} single friends={friends} loading={loading} error={error} picked={friend ? [friend.userId] : []} onPick={(person) => { setFriend(person); setMessage(null); }} />
 
       {message ? <Text style={[styles.message, !message.ok && styles.error]} accessibilityRole="alert">{message.text}</Text> : null}
     </Sheet>

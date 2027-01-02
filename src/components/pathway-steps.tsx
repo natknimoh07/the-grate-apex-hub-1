@@ -3,6 +3,7 @@ import { Text } from '@/components/ui/text';
 
 import { wrapPieces } from '@/components/learning/illustration';
 import { ThemeColors } from '@/constants/theme';
+import { readingColor } from '@/data/emphasis';
 import { LessonStep } from '@/data/lesson-types';
 import { useThemedStyles } from '@/hooks/use-theme';
 
@@ -90,7 +91,7 @@ function createStyles(colors: ThemeColors) {
     detail: {
       fontSize: 14,
       lineHeight: 21,
-      color: colors.textSecondary,
+      color: readingColor(colors),
       marginTop: 3,
     },
   });

@@ -4,7 +4,8 @@
 import { collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore';
 import { useEffect, useSyncExternalStore } from 'react';
 
-import { inkSize, isEmptyPad, MAX_INK, MAX_TEXT, mergePad, type Pad, type PadInfo, parseInk, type Stroke } from '@/data/lesson-pads-rules';
+import { inkSize, isEmptyPad, MAX_INK, MAX_TEXT, mergePad, packInk, type Pad, type PadInfo, parseInk, richOf, spansInInk, type Stroke } from '@/data/lesson-pads-rules';
+import { slice, type Span } from '@/data/note-format';
 import { readLearningCache, subscribeToLearningAuthChanges, writeLearningCache } from '@/data/learning-sync';
 import { auth, db } from '@/lib/firebase';
 
@@ -58,6 +59,7 @@ function fromAccount(data: Record<string, unknown> | undefined): Pad | null {
     group: String(data.group ?? ''),
     topic: String(data.topic ?? ''),
     text: String(data.text ?? ''),
+    spans: spansInInk(String(data.text ?? ''), data.ink),
     strokes: parseInk(data.ink),
     at: Number(data.at) || 0,
   };
@@ -75,7 +77,7 @@ async function send(lessonId: string) {
     else {
       await setDoc(padRef(uid, lessonId), {
         lessonId, title: pad.title.slice(0, 200), group: pad.group.slice(0, 120), topic: pad.topic.slice(0, 200),
-        text: pad.text.slice(0, MAX_TEXT), ink: JSON.stringify(pad.strokes), at: pad.at, savedAt: serverTimestamp(),
+        text: pad.text.slice(0, MAX_TEXT), ink: packInk(pad), at: pad.at, savedAt: serverTimestamp(),
       });
     }
     const now = pads[lessonId];
@@ -102,14 +104,15 @@ function schedule(lessonId: string) {
   timers.set(lessonId, setTimeout(() => void send(lessonId), 5000));
 }
 
-/** Changes a lesson's note: typed text, strokes, or both. False when the drawing page is full. */
-export function savePad(info: PadInfo, changes: { text?: string; strokes?: Stroke[] }): boolean {
+/** Changes a lesson's note: typed text (with its formatting), strokes, or both. False when the drawing page is full. */
+export function savePad(info: PadInfo, changes: { text?: string; spans?: Span[]; strokes?: Stroke[] }): boolean {
   const before = pads[info.lessonId];
   if (changes.strokes && inkSize(changes.strokes) > MAX_INK && changes.strokes.length >= (before?.strokes.length ?? 0)) return false;
+  const words = changes.text === undefined ? richOf(before ?? { text: '' }) : { text: changes.text, spans: changes.spans ?? [] };
   const next: Pad = {
     ...before,
     ...info,
-    text: (changes.text ?? before?.text ?? '').slice(0, MAX_TEXT),
+    ...slice(words, 0, MAX_TEXT),
     strokes: changes.strokes ?? before?.strokes ?? [],
     at: Math.max(Date.now(), (before?.at ?? 0) + 1),
     dirty: true,
@@ -161,6 +164,9 @@ export async function loadAllPads(): Promise<void> {
     if (merged?.dirty) schedule(lessonId);
   }
 }
+
+/** My note for a lesson as it stands on this device (after loadPad). */
+export const padNow = (lessonId: string): Pad | undefined => pads[lessonId];
 
 export function usePads(): Pads {
   const all = useSyncExternalStore(subscribe, () => pads, () => EMPTY);

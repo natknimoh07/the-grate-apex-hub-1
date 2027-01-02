@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 
-import { busyMessage, geminiCall, geminiKeyAt, hasGeminiKey, isDailyLimit, isModelGone, limitWaitMs, ModelCallError, openAiCompatibleCall, rankChatModels, resetModelMemory } from '../api/_ai-models.mjs';
+import { busyMessage, geminiCall, geminiKeyAt, hasGeminiKey, isDailyLimit, isModelGone, isTooLarge, limitWaitMs, ModelCallError, openAiCompatibleCall, rankChatModels, resetModelMemory } from '../api/_ai-models.mjs';
 
 const json = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 const GONE = { error: { message: 'The model `llama-3.3-70b-versatile` does not exist or you do not have access to it.', type: 'invalid_request_error', code: 'model_not_found' } };
@@ -177,4 +177,75 @@ test('the second Gemini key is read, and each key rests on its own', async () =>
   // key one's models are resting, but key two is still asked (resting is not shared between keys)
   assert.ok((await call('two', '1')).candidates);
   assert.ok(asked.includes('two'));
+});
+
+// Replays 2026-12-27/30: qwen/qwen3.8-27b takes at most 7,000 input tokens a minute and
+// 1,000 output tokens, so long lessons answered 413 "Request too large" (and the Groq
+// models stopped there, gpt-oss-20b never asked) and 8,192-token flashcard requests answered
+// 429 "Request too large", which rested qwen for every learner.
+const tooLarge = (model, kind) => ({ error: { message: `Request too large for model \`${model}\` in organization \`org_x\` service tier \`on_demand\` on ${kind}: Limit 7000, Requested 7743, please reduce your message size and try again.`, type: 'tokens', code: 'rate_limit_exceeded' } });
+
+test('a request too big for one model goes to the next model, which is not rested', async () => {
+  assert.ok(isTooLarge(413, ''));
+  assert.ok(isTooLarge(429, 'Request too large for model `qwen/qwen3.8-27b` ... (OTPM): Limit 1000, Requested 1914. The request\'s expected output tokens exceed the enforced limit'));
+  assert.ok(!isTooLarge(429, dailyLimit('openai/gpt-oss-120b', '20m').error.message));
+
+  const asked = [];
+  let twentyUsedUp = false;
+  const impl = async (url, init) => {
+    if (url.endsWith('/models')) return json(200, { data: [] });
+    const { model, max_tokens: maxTokens } = JSON.parse(init.body);
+    asked.push(model);
+    if (model === 'openai/gpt-oss-120b' || (twentyUsedUp && model === 'openai/gpt-oss-20b')) return json(429, dailyLimit(model, '20m'));
+    if (model === 'qwen/qwen3.8-27b' && maxTokens > 1000) return json(413, tooLarge(model, 'input tokens per minute (ITPM)'));
+    return json(200, reply(`answer from ${model}`));
+  };
+  const call = (maxTokens) => openAiCompatibleCall({ key: 'k', payload: { messages: [], max_tokens: maxTokens }, timeoutMs: 5000, label: 'test', fetchImpl: impl });
+  const warn = console.warn;
+  console.warn = () => {};
+  try {
+    assert.equal((await call(8192)).choices[0].message.content, 'answer from openai/gpt-oss-20b');
+    // qwen was only too small for that request, not rested: when gpt-oss-20b is used up
+    // too, a smaller request still goes to qwen.
+    twentyUsedUp = true;
+    asked.length = 0;
+    assert.equal((await call(400)).choices[0].message.content, 'answer from qwen/qwen3.8-27b');
+    assert.deepEqual(asked, ['openai/gpt-oss-20b', 'qwen/qwen3.8-27b']);
+  } finally {
+    console.warn = warn;
+  }
+});
+
+test('too big for the free models while the best one rests: the learner is told it is busy and when to return', async () => {
+  const impl = async (url, init) => {
+    if (url.endsWith('/models')) return json(200, { data: [] });
+    const model = JSON.parse(init.body).model;
+    return model === 'openai/gpt-oss-120b' ? json(429, dailyLimit(model, '20m')) : json(413, tooLarge(model, 'input tokens per minute (ITPM)'));
+  };
+  const warn = console.warn;
+  console.warn = () => {};
+  try {
+    await assert.rejects(
+      openAiCompatibleCall({ key: 'k', payload: { messages: [] }, timeoutMs: 5000, label: 'test', fetchImpl: impl }),
+      (problem) => problem instanceof ModelCallError && problem.status === 429 && problem.retryAfterMs > 19 * 60_000,
+    );
+  } finally {
+    console.warn = warn;
+  }
+});
+
+test('limits that the next model covers are warnings, not errors, in the logs', async () => {
+  const { impl } = fakeGroq({ 'openai/gpt-oss-120b': '20m' });
+  const errors = [];
+  const warnings = [];
+  const [error, warn] = [console.error, console.warn];
+  console.error = (...args) => errors.push(args);
+  console.warn = (...args) => warnings.push(args);
+  try {
+    await openAiCompatibleCall({ key: 'k', payload: { messages: [] }, timeoutMs: 5000, label: 'test', fetchImpl: impl });
+  } finally {
+    [console.error, console.warn] = [error, warn];
+  }
+  assert.equal(errors.length, 0);
+  assert.equal(warnings.length, 1);
 });

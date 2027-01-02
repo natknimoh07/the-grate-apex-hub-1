@@ -20,7 +20,9 @@ import {
 
 import { subscribeToLearningAuthChanges } from '@/data/learning-sync';
 import { rankSuggestions, relationshipOf } from '@/data/friend-suggestions';
-import { readPerson, readPersonNow } from '@/data/people-cache';
+import { changeKeptList, keptList } from '@/data/kept-list';
+import { readPerson, readPersonNow, rememberedPerson } from '@/data/people-cache';
+import { CLOSED_KEEP_MS, freshPerson, PEOPLE_KEEP_MS, stillTrue } from '@/data/people-cache-rules';
 import { describeRecent, isMajor, parseRecent } from '@/data/activity-rules';
 import { freshestWeeklyXp, friendWeeklyXp } from '@/data/friend-weekly-xp';
 import { readLeagueTable, weekKey } from '@/data/leagues';
@@ -31,6 +33,7 @@ import { API_BASE } from '@/lib/live-site';
 import { auth, db } from '@/lib/firebase';
 import { feedDb, feedReady } from '@/data/feed-home';
 import { friendshipEnded } from '@/data/friendship-ended';
+import { grateApex5FirebaseConfigured } from '@/lib/grate-apex-5-firebase';
 import { ALERTS_ON_GRATE_APEX_8, sendBellNote } from '@/data/alerts-home';
 import { readPresenceMany } from '@/data/presence-store';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
@@ -145,10 +148,13 @@ const DISMISSED_KEY = 'grateapex_dismissed_follow_requests';
 
 type FollowEdge = { uid: string; username: string | null; since: number | null };
 
-async function followEdges(uid: string, direction: 'following' | 'followers', max = 500): Promise<FollowEdge[]> {
+type Direction = 'following' | 'followers';
+const followsOf = (uid: string, direction: Direction) => query(collection(db, 'follows'), where(direction === 'following' ? 'follower' : 'followee', '==', uid));
+
+async function readFollows(uid: string, direction: Direction, max: number): Promise<{ items: FollowEdge[]; fromCache: boolean }> {
   const mine = direction === 'following';
-  const snap = await getDocs(query(collection(db, 'follows'), where(mine ? 'follower' : 'followee', '==', uid), limit(max)));
-  return snap.docs.map((item) => {
+  const snap = await getDocs(query(followsOf(uid, direction), limit(max)));
+  const items = snap.docs.map((item) => {
     const d = item.data();
     return {
       uid: String(mine ? d.followee : d.follower),
@@ -156,6 +162,30 @@ async function followEdges(uid: string, direction: 'following' | 'followers', ma
       since: millis(d.createdAt),
     };
   });
+  return { items, fromCache: snap.metadata.fromCache };
+}
+
+const followEdges = async (uid: string, direction: Direction, max = 500): Promise<FollowEdge[]> => (await readFollows(uid, direction, max)).items;
+
+/** How many follow someone, or how many they follow, counted by the database: one read, not one each. */
+const countFollows = async (uid: string, direction: Direction) => (await getCountFromServer(followsOf(uid, direction))).data().count;
+
+// My own two lists are kept on the device (data/kept-list-rules.ts, 2026-12-31): every start used to read all
+// of them, up to 500 each way, from the main project. Now a start asks only how many there are.
+const MY_FOLLOWS_MAX = 500;
+const myListName = (uid: string, direction: Direction) => `${direction}:${uid}`;
+const myFollows = (uid: string, direction: Direction, fresh = false) => keptList<FollowEdge>(myListName(uid, direction), {
+  read: () => readFollows(uid, direction, MY_FOLLOWS_MAX),
+  count: () => countFollows(uid, direction),
+  max: MY_FOLLOWS_MAX,
+}, fresh);
+const putFollow = (uid: string, direction: Direction, edge: FollowEdge) => changeKeptList<FollowEdge>(myListName(uid, direction), (items) => [...items.filter((item) => item.uid !== edge.uid), edge]);
+const dropFollow = (uid: string, direction: Direction, other: string) => changeKeptList<FollowEdge>(myListName(uid, direction), (items) => items.filter((item) => item.uid !== other));
+
+/** Blocking someone removes both follows (data/community.ts): the lists on this device follow. */
+export async function followsRemoved(uid: string, other: string) {
+  await Promise.all([dropFollow(uid, 'following', other), dropFollow(uid, 'followers', other)]);
+  if (state.userId === uid) void loadSocial(uid);
 }
 
 // Requests "declined" on this device. The rules let only the follower delete a
@@ -173,12 +203,19 @@ type PersonData = { profile: Record<string, any>; score: Record<string, any>; pr
 
 // Profiles and scores come from the device's copy while it is fresh (data/people-cache.ts), so a
 // start no longer reads every follower again. `readAt` is the age of the oldest profile used.
-async function readPeople(uids: string[]): Promise<Map<string, PersonData> & { readAt: number }> {
+// Whose presence is read (one read each in grate-apex-5): the people whose online dot is shown (`dots`), and
+// those whose copy is due to be read again, because someone whose app has been closed since can't have changed.
+const noPresence = { available: false, found: new Map<string, PresenceFields>() };
+async function readPeople(uids: string[], dots: (uid: string) => boolean = () => true): Promise<Map<string, PersonData> & { readAt: number }> {
   const unique = [...new Set(uids)];
-  const [profiles, scores, presence] = await Promise.all([
-    Promise.all(unique.map((uid) => readPerson('users', uid))),
-    Promise.all(unique.map((uid) => readPerson('scores', uid))),
-    readPresenceMany(unique).catch(() => ({ available: false, found: new Map<string, PresenceFields>() })),
+  const kept = await Promise.all(unique.map((uid) => Promise.all([rememberedPerson('users', uid), rememberedPerson('scores', uid)])));
+  const now = Date.now();
+  const ask = unique.filter((uid, i) => dots(uid) || kept[i].some((entry) => entry && !freshPerson(entry, now, PEOPLE_KEEP_MS)));
+  const presence = await readPresenceMany(ask).catch(() => noPresence);
+  const keepMs = (uid: string, entry: (typeof kept)[number][number]) => (stillTrue(entry, presence.found.get(uid), now) ? CLOSED_KEEP_MS : PEOPLE_KEEP_MS);
+  const [profiles, scores] = await Promise.all([
+    Promise.all(unique.map((uid, i) => readPerson('users', uid, keepMs(uid, kept[i][0])))),
+    Promise.all(unique.map((uid, i) => readPerson('scores', uid, keepMs(uid, kept[i][1])))),
   ]);
   const people = Object.assign(new Map<string, PersonData>(), { readAt: Math.min(Date.now(), ...profiles.flatMap((item) => (item ? [item.at] : []))) });
   unique.forEach((uid, i) => people.set(uid, { profile: profiles[i]?.data ?? {}, score: scores[i]?.data ?? {}, presence: presence.found.get(uid) ?? null }));
@@ -217,22 +254,22 @@ function toPerson(uid: string, relationship: Relationship, friendshipId: string 
   };
 }
 
-async function loadSocial(userId: string, attempt = 0): Promise<void> {
+async function loadSocial(userId: string, attempt = 0, fresh = false): Promise<void> {
   try {
     // Opening a page directly (or the installed app resuming) can query before
     // the sign-in is ready; wait for it so the friends list doesn't fail.
     await auth.authStateReady();
     const [userSnap, following, followers, dismissed] = await Promise.all([
       getDoc(doc(db, 'users', userId)),
-      followEdges(userId, 'following'),
-      followEdges(userId, 'followers'),
+      myFollows(userId, 'following', fresh),
+      myFollows(userId, 'followers', fresh),
       readDismissed(userId),
     ]);
     const userData = userSnap.data() || {};
     const iFollow = new Map(following.map((edge) => [edge.uid, edge]));
     const followsMe = new Map(followers.map((edge) => [edge.uid, edge]));
     const uids = [...new Set([...iFollow.keys(), ...followsMe.keys()])].filter((uid) => uid !== userId);
-    const details = await readPeople(uids);
+    const details = await readPeople(uids, (uid) => iFollow.has(uid) && followsMe.has(uid));
 
     const people = uids.flatMap((uid) => {
       const mine = iFollow.get(uid);
@@ -262,7 +299,7 @@ async function loadSocial(userId: string, attempt = 0): Promise<void> {
     // Try again twice before saying so; a list already loaded stays on screen.
     if (attempt < 2) {
       await new Promise((resolve) => setTimeout(resolve, 1200 * (attempt + 1)));
-      if (state.userId === userId) return loadSocial(userId, attempt + 1);
+      if (state.userId === userId) return loadSocial(userId, attempt + 1, fresh);
       return;
     }
     if (state.people.length) setState({ status: 'ready', error: null });
@@ -270,10 +307,10 @@ async function loadSocial(userId: string, attempt = 0): Promise<void> {
   }
 }
 
-export async function refreshSocial() {
-  suggestions = null; // a follow changed: suggestions are rebuilt next time
+/** Reads the friends list again. `fresh`: from the database (Try again), not this device's follow lists. */
+export async function refreshSocial(fresh = true) {
   if (!state.userId) return;
-  await loadSocial(state.userId);
+  await loadSocial(state.userId, 0, fresh);
 }
 
 // Friends' online dots: read with the friends list, then again when Connect or the chats
@@ -287,10 +324,11 @@ export async function refreshFriendPresence() {
   presenceReadAt = Date.now();
   const friends = state.people.filter((person) => person.relationship === 'friends').slice(0, 30);
   if (!friends.length) return;
-  // Online status is read from grate-apex-5; a friend with no presence there yet (an older app, or
-  // grate-apex-5 not reachable) is read from their profile in the main project, as before.
-  const presence = await readPresenceMany(friends.map((person) => person.userId)).catch(() => ({ available: false, found: new Map<string, PresenceFields>() }));
-  const rest = friends.filter((person) => !presence.found.has(person.userId));
+  // Online status is read from grate-apex-5. A friend with no presence there has not opened the app since it
+  // moved (2026-12-17), so they are not online and nothing is asked of the main project; only a build without
+  // grate-apex-5 reads their profiles, as before.
+  const presence = await readPresenceMany(friends.map((person) => person.userId)).catch(() => noPresence);
+  const rest = grateApex5FirebaseConfigured ? [] : friends;
   const snaps = await Promise.all(rest.map((person) => getDoc(doc(db, 'users', person.userId)).catch(() => null)));
   if (state.userId !== uid) return;
   const online = new Map<string, boolean>([
@@ -345,9 +383,10 @@ function friendActivity(people: readonly SocialPerson[], profileOf: (uid: string
     .slice(0, 40);
 }
 
-// Looked up again when Connect opens, at most every 10 minutes and for at most 25 friends (the
+// Looked up again when Connect opens, at most every 20 minutes and for at most 25 friends (the
 // friends list is read once when the app starts, so new milestones would not show until then).
-const ACTIVITY_REFRESH_MS = 10 * 60_000;
+// Friends whose app has been closed since their profile was read have nothing new: they are not read.
+const ACTIVITY_REFRESH_MS = 20 * 60_000;
 let activityReadAt = 0;
 
 export async function refreshFriendActivity() {
@@ -356,7 +395,12 @@ export async function refreshFriendActivity() {
   activityReadAt = Date.now();
   const friends = state.people.filter((person) => person.relationship === 'friends').slice(0, 25);
   if (!friends.length) return;
-  const snaps = await Promise.all(friends.map((person) => readPersonNow('users', person.userId)));
+  const presence = await readPresenceMany(friends.map((person) => person.userId)).catch(() => noPresence);
+  const now = Date.now();
+  const snaps = await Promise.all(friends.map(async (person) => {
+    const entry = await rememberedPerson('users', person.userId);
+    return entry && stillTrue(entry, presence.found.get(person.userId), now) ? (entry as { at: number; data: Record<string, any> }) : readPersonNow('users', person.userId);
+  }));
   if (state.userId !== uid) return;
   const fresh = new Map(friends.flatMap((person, i) => (snaps[i]?.data.username ? [[person.userId, snaps[i]!.data] as const] : [])));
   if (!fresh.size) { activityReadAt = 0; return; } // nothing came back: try again at the next visit
@@ -463,6 +507,7 @@ export async function sendFriendRequest(targetUserId: string) {
     followeeName: theirs.data()?.username ?? null,
     createdAt: serverTimestamp(),
   });
+  await putFollow(me, 'following', { uid: targetUserId, username: theirs.data()?.username ?? null, since: Date.now() });
   if (myName) {
     // Their bell (both apps). Best effort: the follow above is what matters. One note per
     // follower (id follow_<me>, checked by the rules since 2026-11-10), so following and
@@ -474,7 +519,7 @@ export async function sendFriendRequest(targetUserId: string) {
     // And a push to their phone, if they have alerts on (best effort).
     void announceFollow(targetUserId);
   }
-  await refreshSocial();
+  await refreshSocial(false);
 }
 
 /** Accept = follow them back. Decline = hide the request on this device (only they can remove their follow). */
@@ -489,7 +534,7 @@ export async function respondToFriendRequest(friendshipId: string, accept: boole
   const dismissed = await readDismissed(me);
   dismissed.add(follower);
   await AsyncStorage.setItem(`${DISMISSED_KEY}:${me}`, JSON.stringify([...dismissed])).catch(() => undefined);
-  await refreshSocial();
+  await refreshSocial(false);
 }
 
 /** Unfollow: cancels a request, or ends a friendship from my side. Only my own follow can be removed. */
@@ -500,8 +545,9 @@ export async function removeFriendship(friendshipId: string) {
   if (follower !== me && followee !== me) throw new Error('That connection isn’t yours to remove.');
   const other = follower === me ? followee : follower;
   await deleteDoc(doc(db, 'follows', followId(me, other)));
+  await dropFollow(me, 'following', other);
   friendshipEnded(other);
-  await refreshSocial();
+  await refreshSocial(false);
 }
 
 // Reserves the name and updates the profile in one batch, as the shared rules
@@ -648,22 +694,34 @@ export async function searchLearners(searchQuery: string): Promise<SocialPerson[
  * your follows follow, classmates in your hall, and top students (scores).
  * People you already follow and yourself are left out.
  */
-let suggestions: { uid: string; at: number; list: Promise<SocialRecommendation[]> } | null = null;
+let suggestions: { uid: string; list: Promise<SocialRecommendation[]> } | null = null;
+const SUGGESTIONS_KEEP_MS = 24 * 60 * 60_000;
+const suggestionsKey = (uid: string) => `grateapex_suggested:${uid}`;
+
+async function savedOrBuiltSuggestions(me: string): Promise<SocialRecommendation[]> {
+  const saved = await AsyncStorage.getItem(suggestionsKey(me)).then((text) => JSON.parse(text ?? 'null') as { at: number; people: SocialRecommendation[] } | null).catch(() => null);
+  if (saved && Array.isArray(saved.people) && Date.now() >= saved.at && Date.now() - saved.at < SUGGESTIONS_KEEP_MS) return saved.people;
+  const people = await buildRecommendedFriends(me);
+  if (people.length) await AsyncStorage.setItem(suggestionsKey(me), JSON.stringify({ at: Date.now(), people })).catch(() => undefined);
+  return people;
+}
 
 /**
- * Suggestions are rebuilt at most every 10 minutes (shared by Profile and the
- * feed's side panel): building them reads many follows and profiles, and the
- * project is on the free plan's daily read allowance.
+ * Suggestions are built once a day and kept on the device (shared by Profile and the feed's side panel):
+ * building them reads many follows and profiles in the main project. Until 2026-12-31 they were built again
+ * at every start and after every follow, up to 700 reads each time. People followed since are left out.
  */
-export function getRecommendedFriends(): Promise<SocialRecommendation[]> {
+export async function getRecommendedFriends(): Promise<SocialRecommendation[]> {
   const me = auth.currentUser?.uid;
-  if (!me) return Promise.resolve([]);
-  if (!suggestions || suggestions.uid !== me || Date.now() - suggestions.at > 10 * 60_000) {
-    const entry = { uid: me, at: Date.now(), list: buildRecommendedFriends(me) };
+  if (!me) return [];
+  if (!suggestions || suggestions.uid !== me) {
+    const entry = { uid: me, list: savedOrBuiltSuggestions(me) };
     entry.list.catch(() => { if (suggestions === entry) suggestions = null; });
     suggestions = entry;
   }
-  return suggestions.list;
+  const list = await suggestions.list;
+  const followed = new Set(state.people.filter((person) => person.relationship === 'friends' || person.relationship === 'outgoing').map((person) => person.userId));
+  return list.filter((person) => !followed.has(person.userId));
 }
 
 /**
@@ -690,16 +748,16 @@ async function buildRecommendedFriends(me: string, forFeed = false): Promise<Soc
   const [mine, classmates, following, followers, top] = await Promise.all([
     myDoc,
     forFeed ? myDoc.then((snap) => classmatesOf(snap.data()?.hall, snap.data()?.semester)).catch(() => []) : Promise.resolve<ScoreRow[]>([]),
-    followEdges(me, 'following'),
-    followEdges(me, 'followers'),
-    getDocs(query(collection(db, 'scores'), orderBy('xp', 'desc'), limit(forFeed ? 30 : 60)))
+    myFollows(me, 'following'),
+    myFollows(me, 'followers'),
+    getDocs(query(collection(db, 'scores'), orderBy('xp', 'desc'), limit(30)))
       .then((snap) => snap.docs.map((item) => ({ uid: item.id, ...(item.data() as { username?: string; hall?: string; semester?: number }) })))
       .catch(() => []),
   ]);
   const secondDegree = await Promise.all(
-    following.slice(0, forFeed ? 5 : 6).map(async (via) => {
+    following.slice(0, 5).map(async (via) => {
       const [follows, fans] = await Promise.all([
-        followEdges(via.uid, 'following', forFeed ? 25 : 100).catch(() => []),
+        followEdges(via.uid, 'following', 25).catch(() => []),
         forFeed ? followEdges(via.uid, 'followers', 25).catch(() => []) : Promise.resolve([]),
       ]);
       return { via, follows, followers: fans };
@@ -711,7 +769,7 @@ async function buildRecommendedFriends(me: string, forFeed = false): Promise<Soc
     top: [...top, ...classmates.filter((row) => !topIds.has(row.uid))],
     ...(forFeed ? { max: 16, mixNewFrom: Math.floor(Date.now() / 86_400_000) } : {}),
   });
-  const details = await readPeople(ranked.map((suggestion) => suggestion.uid));
+  const details = await readPeople(ranked.map((suggestion) => suggestion.uid), () => false);
   const followsMe = new Set(followers.map((edge) => edge.uid));
   // "Let students find me" switched off: not suggested, unless they follow you.
   const findable = (uid: string) => followsMe.has(uid) || details.get(uid)?.profile.preferences?.privacy_preferences?.discoverable !== false;
@@ -774,10 +832,17 @@ export type PublicProfile = {
 /** A learner's profile with real follower and following counts (users, scores, follows — all readable when signed in). */
 export async function getPublicProfile(uid: string): Promise<PublicProfile> {
   const me = auth.currentUser?.uid ?? null;
-  const [people, followers, following, posts] = await Promise.all([
+  // Counted by the database (one read each), and the two follows between us looked up by name: this used to
+  // read every follower and everyone they follow, up to 1,000 reads each time a profile was opened (2026-12-31).
+  const between = (follower: string | null, followee: string | null) => (follower && followee && follower !== followee
+    ? getDoc(doc(db, 'follows', followId(follower, followee))).then((snap) => snap.exists())
+    : Promise.resolve(false));
+  const [people, followers, following, iFollow, followsMe, posts] = await Promise.all([
     readPeople([uid]),
-    followEdges(uid, 'followers'),
-    followEdges(uid, 'following'),
+    countFollows(uid, 'followers'),
+    countFollows(uid, 'following'),
+    between(me, uid),
+    between(uid, me),
     feedReady().then(() => getCountFromServer(query(collection(feedDb, 'posts'), where('authorUid', '==', uid)))).then((snap) => snap.data().count).catch(() => 0),
   ]);
   const data = people.get(uid);
@@ -794,11 +859,11 @@ export async function getPublicProfile(uid: string): Promise<PublicProfile> {
     bio: typeof profile.bio === 'string' && profile.bio.trim() ? profile.bio.trim() : null,
     classLabel: hall ? `${hall}${semester ? ` · Semester ${semester}` : ''}` : null,
     totalXp: typeof score.xp === 'number' ? score.xp : null,
-    followers: followers.length,
-    following: following.length,
+    followers,
+    following,
     posts,
-    iFollow: Boolean(me && followers.some((edge) => edge.uid === me)),
-    followsMe: Boolean(me && following.some((edge) => edge.uid === me)),
+    iFollow,
+    followsMe,
   };
 }
 
@@ -807,8 +872,9 @@ export async function unfollowLearner(targetUserId: string) {
   const me = auth.currentUser?.uid;
   if (!me) throw new Error('Sign in first.');
   await deleteDoc(doc(db, 'follows', followId(me, targetUserId)));
+  await dropFollow(me, 'following', targetUserId);
   friendshipEnded(targetUserId);
-  await refreshSocial();
+  await refreshSocial(false);
 }
 
 export type FollowUser = {
@@ -822,9 +888,9 @@ export type FollowUser = {
 
 /** Returns the real learners who follow a user or who the user follows. */
 export async function getFollowList(uid: string, direction: 'followers' | 'following'): Promise<FollowUser[]> {
-  const edges = await followEdges(uid, direction);
+  const edges = uid === auth.currentUser?.uid ? await myFollows(uid, direction) : await followEdges(uid, direction);
   if (edges.length === 0) return [];
-  const people = await readPeople(edges.map((e) => e.uid));
+  const people = await readPeople(edges.map((e) => e.uid), () => false);
   return edges.map((edge) => {
     const data = people.get(edge.uid);
     const profile = data?.profile ?? {};

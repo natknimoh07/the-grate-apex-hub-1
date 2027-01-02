@@ -37,6 +37,19 @@ export function boostRemainingMs(active: ActiveBoost | null, now: number): numbe
   return Math.max(0, end - now);
 }
 
+/**
+ * Does this boost pay for something handed in now? While it runs, always. Once it has ended, only for
+ * what was begun while it ran, and never more than an hour after it was switched on (the cap above):
+ * a boost started for a quiz must not run out one question before the end of it.
+ */
+export function boostCovers(boost: ActiveBoost | null, startedAt: number | undefined, now: number): boolean {
+  if (!boost) return false;
+  if (boostRemainingMs(boost, now) > 0) return true;
+  if (startedAt === undefined || now < boost.seenAt) return false;
+  const end = boost.activatedAt + clampSeconds(boost.durationSeconds) * 1000;
+  return now >= end && startedAt < end && now - boost.activatedAt <= MAX_POWERUP_SECONDS * 1000;
+}
+
 /** A reward pick; deterministic when a random source is given (tests). */
 export function pickReward(random: () => number = Math.random) {
   return REWARD_POOL[Math.min(REWARD_POOL.length - 1, Math.max(0, Math.floor(random() * REWARD_POOL.length)))];

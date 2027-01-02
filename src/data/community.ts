@@ -26,6 +26,7 @@ import {
 } from 'firebase/firestore';
 
 import { recordFeatureUse } from '@/data/feature-use';
+import { readSharedPad, type SharedPad } from '@/data/note-share-rules';
 import { type Poll, type PollDef, pollOf } from '@/data/polls';
 import { isFriendsShell, PRIVATE_PART, splitFriendsPost, withPrivateWords } from '@/data/private-posts';
 import { auth, db } from '@/lib/firebase';
@@ -43,7 +44,7 @@ import type { NoteOutcome } from '@/data/cheer-queue-rules';
 import { noteFeedPosts } from '@/data/post-notifications';
 import { readPresence, readPresenceMany, watchPresence } from '@/data/presence-store';
 import { mayHaveStory } from '@/data/people-cache-rules';
-import { followingFromSocial } from '@/data/social';
+import { followingFromSocial, followsRemoved } from '@/data/social';
 import { mergePresence, ONLINE_WITHIN_MS, type PresenceFields } from '@/lib/presence';
 import { announceInteraction, announcePost } from '@/lib/web-push';
 
@@ -111,10 +112,8 @@ export type CommunityPost = {
   media_url?: string | null;
   media_list?: PostMedia[];
   reshared_post_id: string | null;
-  reshared_author_id?: string | null;
-  reshared_body?: string | null;
-  reshared_media_url?: string | null;
-  reshared_media_type?: string | null;
+  /** The original of a repost, as its own post (its `my_reaction` is not looked up: postLiked); null when it can't be shown. */
+  reshared_post?: CommunityPost | null;
   created_at: string;
   reactions: number;
   comments: number;
@@ -183,9 +182,10 @@ export type CommunityMessage = {
  * The message's `share` attachment, in the original app's shape ({kind, uid,
  * username, id, text}). This app adds two kinds: 'stump' (id = the question
  * id, plus the sender's note) and 'stumpAnswer' (id = the stump message id,
- * plus the picked option and whether it was right).
+ * plus the picked option and whether it was right). Review notes add 'note',
+ * 'noteThanks' and 'noteAsk' (data/note-share-rules.ts).
  */
-export type MessageShare = { kind: string; uid: string; username: string | null; id: string; text: string; note?: string; pick?: number; ok?: boolean; poll?: Poll | null; img?: string; bg?: string };
+export type MessageShare = { kind: string; uid: string; username: string | null; id: string; text: string; note?: string; pick?: number; ok?: boolean; poll?: Poll | null; img?: string; bg?: string; /** A shared review note (data/note-share-rules.ts). */ pad?: SharedPad | null };
 
 export function shareOf(value: unknown): MessageShare | null {
   if (!value || typeof value !== 'object') return null;
@@ -204,6 +204,7 @@ export function shareOf(value: unknown): MessageShare | null {
     ...(s.kind === 'poll' ? { poll: pollOf(s.poll) } : {}),
     // A reply to a story (data/story-replies.ts): the story's picture, or a text story's colour.
     ...(typeof s.img === 'string' && safeUrl(s.img) ? { img: s.img } : {}),
+    ...(s.kind === 'note' || s.kind === 'noteAsk' ? { pad: readSharedPad(s.pad) } : {}),
     ...(isStoryBg(s.bg) ? { bg: s.bg as string } : {}),
   };
 }
@@ -396,11 +397,36 @@ async function visiblePostData(id: string, data: DocumentData): Promise<Document
 
 // Whether I liked each post, remembered for the session: checking costs one read per post,
 // and the feed is shown again and again (2026-10-26, the free plan's daily reads). Liking
-// or unliking here updates it; a like given on another device shows after a reload.
-let likedPosts: { uid: string; known: Map<string, boolean> } = { uid: '', known: new Map() };
+// or unliking here updates it. Also kept on the device for three days (2026-12-31: every opening of
+// the feed asked again, 20 reads a page), so a like given on another device can take that long to show.
+const LIKED_KEY = 'grateapex_liked_posts';
+const LIKED_KEEP_MS = 3 * 24 * 60 * 60_000;
+let likedPosts: { uid: string; known: Map<string, boolean>; at: Map<string, number>; loaded: Promise<void> } | null = null;
 function likedPostsOf(uid: string) {
-  if (likedPosts.uid !== uid) likedPosts = { uid, known: new Map() };
-  return likedPosts.known;
+  if (likedPosts?.uid !== uid) {
+    const known = new Map<string, boolean>();
+    const at = new Map<string, number>();
+    const loaded = AsyncStorage.getItem(`${LIKED_KEY}:${uid}`).then((text) => {
+      for (const [id, liked, when] of JSON.parse(text ?? '[]') as [string, 0 | 1, number][]) {
+        if (known.has(id) || Date.now() - when > LIKED_KEEP_MS) continue;
+        known.set(id, liked === 1);
+        at.set(id, when);
+      }
+    }).catch(() => undefined);
+    likedPosts = { uid, known, at, loaded };
+  }
+  return likedPosts;
+}
+let likedSave: ReturnType<typeof setTimeout> | null = null;
+function noteLiked(uid: string, postId: string, liked: boolean) {
+  const mine = likedPostsOf(uid);
+  mine.known.set(postId, liked);
+  mine.at.set(postId, Date.now());
+  if (likedSave) clearTimeout(likedSave);
+  likedSave = setTimeout(() => {
+    const newest = [...mine.at].sort((a, b) => b[1] - a[1]).slice(0, 400);
+    void AsyncStorage.setItem(`${LIKED_KEY}:${uid}`, JSON.stringify(newest.map(([id, when]) => [id, mine.known.get(id) ? 1 : 0, when]))).catch(() => undefined);
+  }, 1000);
 }
 
 /** Post documents as shown: with my like, and the original of a reshare. Friends-only posts I may not see are left out. */
@@ -408,12 +434,13 @@ async function postsFrom(found: readonly { id: string; data: () => DocumentData 
   const shown = await Promise.all(found.map(async (item) => ({ id: item.id, d: await visiblePostData(item.id, item.data()) })));
   const rows = shown.filter((row): row is { id: string; d: DocumentData } => row.d !== null);
   const userId = auth.currentUser?.uid ?? null;
-  const known = userId ? likedPostsOf(userId) : new Map<string, boolean>();
+  if (userId) await likedPostsOf(userId).loaded;
+  const known = userId ? likedPostsOf(userId).known : new Map<string, boolean>();
   const liked = await Promise.all(rows.map((item) => {
     if (!userId) return Promise.resolve(false);
     const have = known.get(item.id);
     if (have !== undefined) return Promise.resolve(have);
-    return getDoc(doc(feedDb, 'posts', item.id, 'likes', userId)).then((like) => { known.set(item.id, like.exists()); return like.exists(); }).catch(() => false);
+    return getDoc(doc(feedDb, 'posts', item.id, 'likes', userId)).then((like) => { if (!like.metadata.fromCache) noteLiked(userId, item.id, like.exists()); return like.exists(); }).catch(() => false);
   }));
   const originals = new Map<string, Record<string, any>>();
   await Promise.all(
@@ -426,35 +453,35 @@ async function postsFrom(found: readonly { id: string; data: () => DocumentData 
   return rows.map((item, index) => {
     const d = item.d;
     const original = typeof d.resharedPostId === 'string' ? originals.get(d.resharedPostId) : undefined;
-    const media = Array.isArray(d.media) ? d.media[0] : null;
-    // A reshare shows the original post's photo or video.
-    const originalMedia = original && Array.isArray(original.media) ? original.media[0] : null;
-    return {
-      id: item.id,
-      author_id: String(d.authorUid ?? ''),
-      author_name: d.authorName ?? null,
-      author_avatar: null,
-      body: postText(d),
-      media_path: null,
-      media_type: media?.t === 'video' ? 'video' : media?.t === 'image' ? 'image' : null,
-      media_url: safeUrl(media?.url) ? (media.t === 'image' ? optimized(media.url) : media.url) : null,
-      media_list: mediaList(d.media),
-      reshared_post_id: typeof d.resharedPostId === 'string' ? d.resharedPostId : null,
-      reshared_author_id: original?.authorUid ?? null,
-      reshared_body: original ? postText(original) : null,
-      reshared_media_url: safeUrl(originalMedia?.url) ? (originalMedia.t === 'image' ? optimized(originalMedia.url) : originalMedia.url) : null,
-      reshared_media_type: originalMedia?.t === 'video' ? 'video' : originalMedia?.t === 'image' ? 'image' : null,
-      created_at: iso(d.createdAt),
-      reactions: Number(d.likeCount) || 0,
-      comments: Number(d.replyCount) || 0,
-      reshares: 0, // not counted by the shared rules
-      my_reaction: liked[index] ? 'like' : null,
-      stump: readStump(d),
-      poll: pollOf(d.poll),
-      views: readViews(d),
-      visibility: (d.visibility === 'friends' ? 'friends' : 'everyone') as 'everyone' | 'friends',
-    };
+    const shownOriginal = original ? shownPost(d.resharedPostId, original, known.get(d.resharedPostId) ?? false) : null;
+    return { ...shownPost(item.id, d, liked[index]), reshared_post: shownOriginal };
   });
+}
+
+/** One post's data as the feed shows it. */
+function shownPost(id: string, d: Record<string, any>, liked: boolean): CommunityPost {
+  const media = Array.isArray(d.media) ? d.media[0] : null;
+  return {
+    id,
+    author_id: String(d.authorUid ?? ''),
+    author_name: d.authorName ?? null,
+    author_avatar: null,
+    body: postText(d),
+    media_path: null,
+    media_type: media?.t === 'video' ? 'video' : media?.t === 'image' ? 'image' : null,
+    media_url: safeUrl(media?.url) ? (media.t === 'image' ? optimized(media.url) : media.url) : null,
+    media_list: mediaList(d.media),
+    reshared_post_id: typeof d.resharedPostId === 'string' ? d.resharedPostId : null,
+    created_at: iso(d.createdAt),
+    reactions: Number(d.likeCount) || 0,
+    comments: Number(d.replyCount) || 0,
+    reshares: 0, // not counted by the shared rules
+    my_reaction: liked ? 'like' : null,
+    stump: readStump(d),
+    poll: pollOf(d.poll),
+    views: readViews(d),
+    visibility: (d.visibility === 'friends' ? 'friends' : 'everyone') as 'everyone' | 'friends',
+  };
 }
 
 const readViews = (d: Record<string, any>) => (typeof d.viewCount === 'number' ? d.viewCount : null);
@@ -732,20 +759,39 @@ export async function sendCheerNote(to: string, id: string, text: string): Promi
   return outcome;
 }
 
+/** Whether I like this post (one read, only when this device doesn't know yet). */
+export async function postLiked(postId: string): Promise<boolean> {
+  const uid = auth.currentUser?.uid;
+  if (!uid) return false;
+  await likedPostsOf(uid).loaded;
+  const have = likedPostsOf(uid).known.get(postId);
+  if (have !== undefined) return have;
+  await feedReady();
+  const like = await getDoc(doc(feedDb, 'posts', postId, 'likes', uid));
+  if (!like.metadata.fromCache) noteLiked(uid, postId, like.exists());
+  return like.exists();
+}
+
+/** Whether a post is still there; when it can't be checked, it is taken to be. */
+export async function postExists(postId: string): Promise<boolean> {
+  await feedReady();
+  return getDoc(doc(feedDb, 'posts', postId)).then((snap) => snap.exists()).catch(() => true);
+}
+
 /** Like or unlike a post; one already that way is left alone, so its count stays right. */
 export async function setPostLike(postId: string, on: boolean): Promise<void> {
   const me = await myUsername();
   await feedReady();
   const likeRef = doc(feedDb, 'posts', postId, 'likes', me.uid);
   const liked = (await getDoc(likeRef)).exists();
-  likedPostsOf(me.uid).set(postId, liked);
+  noteLiked(me.uid, postId, liked);
   if (liked === on) return;
   const batch = writeBatch(feedDb);
   if (liked) batch.delete(likeRef);
   else batch.set(likeRef, { username: me.username, createdAt: serverTimestamp() });
   batch.update(doc(feedDb, 'posts', postId), { likeCount: increment(liked ? -1 : 1) });
   await batch.commit();
-  likedPostsOf(me.uid).set(postId, !liked);
+  noteLiked(me.uid, postId, !liked);
   if (!liked) {
     void getDoc(doc(feedDb, 'posts', postId)).then((post) => {
       const d = post.data();
@@ -865,6 +911,7 @@ export async function blockCommunityUser(blockedId: string, friendshipId?: strin
     deleteDoc(doc(db, 'follows', `${uid}_${blockedId}`)).catch(() => undefined),
     deleteDoc(doc(db, 'follows', `${blockedId}_${uid}`)).catch(() => undefined),
   ]);
+  await followsRemoved(uid, blockedId);
   friendshipEnded(blockedId);
   blockedOnline = null;
   forgetStories();
@@ -960,7 +1007,7 @@ function toStory(uid: string, id: string, d: Record<string, any>): CommunityStor
 // The stories strip costs one query per person followed: kept a few minutes, so moving
 // around the app doesn't read them all again (2026-10-26, the free plan's daily reads).
 // Posting or deleting my own story clears it.
-const STORIES_KEEP_MS = 10 * 60_000; // one read per followed learner each time (2026-12-23: 3 minutes was too often for the main project)
+const STORIES_KEEP_MS = 20 * 60_000; // one read per followed learner each time (3 minutes until 2026-12-23, 10 until 2026-12-31)
 let storiesCache: { uid: string; at: number; list: Promise<CommunityStory[]> } | null = null;
 
 export async function listLiveStories(): Promise<CommunityStory[]> {

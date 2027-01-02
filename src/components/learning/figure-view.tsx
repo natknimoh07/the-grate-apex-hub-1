@@ -25,6 +25,7 @@ import { Text } from '@/components/ui/text';
 import { ZoomPane } from '@/components/ui/zoom-pane';
 import { elevation, Paper, Radius, Type, type ThemeColors } from '@/constants/theme';
 import { markQuest } from '@/data/daily-quest';
+import { readingColor } from '@/data/emphasis';
 import { spotQuestionFor } from '@/data/figure-practice';
 import { getFigure, getSpot } from '@/data/figures';
 import { figureShape, shapePath } from '@/data/figures/shapes';
@@ -34,6 +35,7 @@ import { getMicrograph } from '@/data/micrographs/pictures';
 import { recordAnswer } from '@/data/learning/actions';
 import { chipDone, labelChips, labelFits } from '@/data/learning/label-it';
 import { labelDiagramXp } from '@/data/learning/xp-rules';
+import { withBoost } from '@/data/learning/powerups';
 import { awardXp } from '@/data/progress';
 import type { FigureSpot, LessonFigure } from '@/data/lesson-types';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
@@ -443,6 +445,7 @@ function LabelBoard({ figure, onDone }: { figure: LessonFigure; onDone?: (right:
   const [round, setRound] = useState(0);
   const [sessionId] = useState(() => `${figure.id}:${Date.now().toString(36)}:${Math.random().toString(36).slice(2)}`);
   const [earnedXp, setEarnedXp] = useState<number | null>(null);
+  const [boostLine, setBoostLine] = useState<string | null>(null);
   const chips = useMemo(() => labelChips(figure.spots, `${figure.id}:${round}`), [figure, round]);
   const [chip, setChip] = useState<string | null>(null);
   const [placed, setPlaced] = useState<ReadonlySet<string>>(new Set());
@@ -497,12 +500,13 @@ function LabelBoard({ figure, onDone }: { figure: LessonFigure; onDone?: (right:
       const right = firstRight + (tried.has(spot.id) ? 0 : 1);
       setMessage(null);
       void markQuest('label').catch(() => undefined);
-      void awardXp({
+      void withBoost(labelDiagramXp({ correct: right, total: figure.spots.length }).net, (amount) => awardXp({
         sourceType: 'practice',
         sourceId: `label-diagram:${sessionId}:${round}`,
-        amount: labelDiagramXp({ correct: right, total: figure.spots.length }),
+        amount,
         label: `Label diagram · ${figure.title}`,
-      }).then(setEarnedXp).catch(() => setEarnedXp(0));
+        boost: false,
+      })).then((paid) => { setEarnedXp(paid.xp); setBoostLine(paid.line?.label ?? null); }).catch(() => setEarnedXp(0));
       onDone?.(right, figure.spots.length);
     }
   }
@@ -537,7 +541,7 @@ function LabelBoard({ figure, onDone }: { figure: LessonFigure; onDone?: (right:
               <Button label="Again" size="sm" variant="secondary" onPress={restart} />
             </View>
             <Text style={styles.muted}>
-              {earnedXp === null ? 'Adding XP…' : earnedXp > 0 ? `+${earnedXp} XP earned` : 'XP already awarded for this round.'}
+              {earnedXp === null ? 'Adding XP…' : earnedXp > 0 ? `+${earnedXp} XP earned${boostLine ? ` · ${boostLine.toLowerCase()}` : ''}` : 'XP already awarded for this round.'}
             </Text>
           </>
         ) : (
@@ -668,7 +672,7 @@ function createStyles(colors: ThemeColors) {
     panel: { gap: 6, padding: 12, borderRadius: Radius.md, backgroundColor: colors.surfaceMuted, minHeight: 48, justifyContent: 'center' },
     panelRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 },
     panelTitle: { ...Type.headline, color: colors.text },
-    body: { ...Type.callout, color: colors.textSecondary },
+    body: { ...Type.callout, color: readingColor(colors) },
     muted: { ...Type.caption, color: colors.textTertiary },
     caption: { ...Type.caption, color: colors.textTertiary },
     creditRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },

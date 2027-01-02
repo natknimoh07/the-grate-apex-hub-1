@@ -248,6 +248,12 @@ function closeEnough(input: string, option: string) {
     return true;
   }
 
+  // A spelling slip is forgiven, a different number never is: "10 nm pores" is not "20 nm pores" (2027-01-01).
+  const digits = (text: string) => text.replace(/[^0-9]+/g, ' ').trim();
+  if (digits(typed) !== digits(expected)) {
+    return false;
+  }
+
   const allowed =
     expected.length >= 14 ? 2 : expected.length >= 8 ? 1 : 0;
 

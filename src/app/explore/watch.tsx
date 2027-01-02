@@ -4,6 +4,7 @@ import { Linking, StyleSheet, View } from 'react-native';
 
 import { VideoCard } from '@/components/explore/video-card';
 import { BackLink } from '@/components/learning/nav-bits';
+import { NotesHere } from '@/components/learning/notes-here';
 import { CardGrid } from '@/components/ui/card-grid';
 import { Icon } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
@@ -17,6 +18,7 @@ import { APEX_SUBJECTS, chapterSeconds, watchUrl } from '@/data/apex-explained';
 import { findLesson } from '@/data/curriculum';
 import { type LibraryVideo, libraryVideo, ownerOf, watchNext } from '@/data/video-library';
 import { useHb1Titles } from '@/hooks/use-hb1-titles';
+import { useLessonPadInfos } from '@/hooks/use-lesson-pad-infos';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { param, routes } from '@/lib/routes';
 
@@ -33,11 +35,13 @@ function WatchScreen({ video }: { video: LibraryVideo }) {
   const colors = useTheme();
   const [start, setStart] = useState(0);
   const hb1 = useHb1Titles(video.lessonIds.filter((id) => !findLesson(id)));
+  const notes = useLessonPadInfos(video.lessonIds);
   const subject = APEX_SUBJECTS.find((item) => item.id === video.subject)?.label;
   return (
     <Screen width="learning">
       <BackLink fallback={routes.videos(ownerOf(video))} />
       <View style={styles.video}><YoutubePlayer id={video.id} title={video.title} start={start} /></View>
+      <NotesHere infos={notes} style={styles.notes} inPage />
       <Text style={styles.title} accessibilityRole="header">{video.title}</Text>
       <Text style={styles.meta}>{[video.channel ? `Video by ${video.channel} on YouTube` : 'By The GrAte Apex Team', subject, video.length].filter(Boolean).join(' · ')}</Text>
       {video.summary ? <Text style={styles.text}>{video.summary}</Text> : null}
@@ -97,6 +101,7 @@ function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
     // The whole video fits a laptop's window.
     video: { width: '100%', maxWidth: 860, marginTop: 8 },
+    notes: { width: '100%', maxWidth: 860, marginTop: 12 },
     title: { ...Type.title2, color: colors.text, marginTop: 14 },
     meta: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 4 },
     text: { fontSize: 14.5, lineHeight: 21, color: colors.textSecondary, marginTop: 10 },

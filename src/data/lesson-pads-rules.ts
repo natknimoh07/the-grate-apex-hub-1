@@ -1,6 +1,8 @@
 // Lesson notes (owner, 2026-12-26): what a learner types or writes with a stylus beside a lesson.
 // Pure rules, checked by tests/lesson-pads.test.mjs; the store is data/lesson-pads.ts.
 
+import { join, packFormat, readFormat, type Rich, slice, type Span } from '@/data/note-format';
+
 /** The drawing page is this wide in its own units, so it looks the same on every screen. */
 export const PAGE_WIDTH = 1000;
 export const PAGE_HEIGHT = 1400;
@@ -15,6 +17,8 @@ export type PadInfo = { lessonId: string; title: string; group: string; topic: s
 
 export type Pad = PadInfo & {
   text: string;
+  /** Bold, colours, fonts… over `text` (data/note-format.ts). */
+  spans?: Span[];
   strokes: Stroke[];
   /** When it was last changed, on the device that changed it. */
   at: number;
@@ -26,6 +30,9 @@ export type Pad = PadInfo & {
 
 export const isEmptyPad = (pad: Pick<Pad, 'text' | 'strokes'>) => !pad.text.trim() && pad.strokes.length === 0;
 
+/** A pad's words with their formatting. */
+export const richOf = (pad: Pick<Pad, 'text' | 'spans'>): Rich => ({ text: pad.text, spans: pad.spans ?? [] });
+
 export const inkSize = (strokes: readonly Stroke[]) => JSON.stringify(strokes).length;
 
 export function parseInk(value: unknown): Stroke[] {
@@ -33,6 +40,28 @@ export function parseInk(value: unknown): Stroke[] {
   try {
     const list = JSON.parse(value) as Stroke[];
     return Array.isArray(list) ? list.filter((s) => s && Array.isArray(s.p) && s.p.length >= 2) : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * The account keeps the formatting as one more item at the end of `ink`, `{ f }`. It is not a line, so an
+ * app from before 2027-01-02 leaves it out (parseInk), and the database rules need no new field.
+ */
+export function packInk(pad: Pick<Pad, 'text' | 'spans' | 'strokes'>): string {
+  const plain = JSON.stringify(pad.strokes);
+  const f = packFormat(richOf(pad));
+  const all = f ? JSON.stringify([...pad.strokes, { f }]) : plain;
+  return all.length <= MAX_INK ? all : plain;
+}
+
+export function spansInInk(text: string, value: unknown): Span[] {
+  if (typeof value !== 'string' || !value.includes('"f"')) return [];
+  try {
+    const list = JSON.parse(value) as unknown;
+    const last = Array.isArray(list) ? (list[list.length - 1] as { f?: unknown } | undefined) : undefined;
+    return readFormat(text, last?.f);
   } catch {
     return [];
   }
@@ -79,10 +108,11 @@ export function mergePad(local: Pad | undefined, remote: Pad | null): Pad | unde
   if (!local.dirty) return account;
   if (remote.at === local.base) return local;
   const sameText = local.text.trim() === remote.text.trim();
+  const words = sameText ? (local.spans?.length ? richOf(local) : richOf(remote)) : !local.text.trim() ? richOf(remote) : !remote.text.trim() ? richOf(local) : join(richOf(remote), '\n\n', richOf(local));
   const known = new Set(remote.strokes.map((s) => JSON.stringify(s)));
   return {
     ...local,
-    text: sameText || !local.text.trim() ? remote.text : !remote.text.trim() ? local.text : `${remote.text}\n\n${local.text}`.slice(0, MAX_TEXT),
+    ...slice(words, 0, MAX_TEXT),
     strokes: [...remote.strokes, ...local.strokes.filter((s) => !known.has(JSON.stringify(s)))],
     base: remote.at,
   };

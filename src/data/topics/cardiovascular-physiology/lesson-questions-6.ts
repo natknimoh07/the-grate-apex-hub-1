@@ -58,7 +58,7 @@ export const lessonQuestions6: Q[] = [
   mcq('lq6-8-3', 'vmc-influences', 'What does sharp, brief pain do to BP?', 'Raises it', ['Lowers it', 'No effect', 'Stops the heart'], { explanation: 'Slide 33.' }),
   mcq('lq6-8-4', 'vmc-influences', 'What does prolonged severe pain do?', 'Causes vasodilatation, low BP and fainting', ['Raises BP', 'Raises heart rate only in the fed state at the same time', 'No effect'], { explanation: 'Slide 33.' }),
   mcq('lq6-8-5', 'vmc-influences', 'What does lung inflation do to the VMC?', 'Inhibits it, slightly lowering BP', ['Stimulates it', 'No effect', 'Blocks the vagus in the liver in most tissues'], { explanation: 'Vagal afferents.' }),
-  mcq('lq6-8-6', 'vmc-influences', 'What do fear and grief cause?', 'Bradycardia and hypotension', ['Tachycardia and hypertension', 'No change', 'Hypertension only'], { explanation: 'Slide 37.' }),
+  mcq('lq6-8-6', 'vmc-influences', 'What do overwhelming fear and grief cause, as in an emotional faint?', 'Bradycardia and hypotension', ['Tachycardia and hypertension', 'No change', 'Hypertension only'], { explanation: 'Slide 37.' }),
   // ─── S9 Cushing’s reflex ───────────────────────────────────────────
   mcq('lq6-9-1', 'cushing-reflex', 'What triggers Cushing’s reflex?', 'Raised intracranial pressure reducing blood flow to the VMC', ['Haemorrhage as part of the pathway during the first step in most cells', 'Standing up', 'Exercise'], { explanation: 'Ischaemia of the medulla.' }),
   mcq('lq6-9-2', 'cushing-reflex', 'What does the VMC do in response?', 'Greatly increases sympathetic activity, raising BP', ['Lowers BP', 'Stops sympathetic output at the same time in healthy people', 'Slows the heart directly'], { explanation: 'To restore medullary flow.' }),

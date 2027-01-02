@@ -48,7 +48,7 @@ const HARDEST = {
 describe('lively themes', () => {
   it('every theme has a scene but the plain ones, Christmas (its own) and MSA (on hold)', () => {
     const without = THEME_CATALOG.filter((entry) => !livelyScene(entry.family, entry.id)).map((entry) => entry.key).sort();
-    assert.deepEqual(without, ['legacy:brat', 'legacy:christmas', 'legacy:msa', 'newer:dark', 'newer:light', 'newer:system']);
+    assert.deepEqual(without, ['legacy:brat', 'legacy:christmas', 'legacy:msa', 'newer:classicdark', 'newer:dark', 'newer:light', 'newer:system']);
     const keys = new Set(THEME_CATALOG.map((entry) => entry.key));
     for (const key of Object.keys(LIVELY_SCENES)) assert.ok(keys.has(key), key);
     assert.equal(new Set(scenes.map((scene) => scene.art)).size, scenes.length);

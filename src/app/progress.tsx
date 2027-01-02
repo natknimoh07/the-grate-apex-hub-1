@@ -154,7 +154,7 @@ export default function ProgressScreen() {
 
       <Card style={styles.card}>
         <SectionHeader title="Power-ups" subtitle={`${singleUse.length} ready${timedBoosts.length ? ` · ${timedBoosts.length} timed boost${timedBoosts.length === 1 ? '' : 's'} waiting` : ''}`} style={styles.noMargin} />
-        <Text style={styles.meta}>Your strongest boost is used by itself on your next lesson or quiz. Timed boosts wait until you start them.</Text>
+        <Text style={styles.meta}>Your strongest boost is used by itself on your next lesson or quiz. A timed boost waits until you start it, then counts for everything that gives XP.</Text>
         {singleUse.length > 0 ? (
           <View style={styles.powerupRow}>
             {[1.5, 2, 2.5, 3].map((multiplier) => {

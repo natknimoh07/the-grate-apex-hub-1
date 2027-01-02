@@ -152,7 +152,7 @@ export const compappExcelStart: Hb1Lesson = {
     ['The serial number of 1/1/1902 is', '732', ['731', '365', '1902'], 'Two years of days, counted from 1.', 'Dates'],
     ['Excel stores a time as', 'A fraction of a day', ['A whole number of minutes', 'Plain text characters', 'Seconds counted since 1900'], '0.5 = noon.', 'Dates'],
     ['Ctrl + ; enters the', 'Current date', ['Current time', 'Sum of the column', 'Default format'], 'Ctrl + : for time.', 'Dates'],
-    ['AutoComplete does NOT complete entries that are', 'Only numbers or dates', ['Text entries alone', 'Text with numbers', 'Already in the column'], 'Text entries only.', 'AutoComplete'],
+    ['AutoComplete does NOT complete entries that are', 'Only numbers or dates', ['Text entries alone', 'Text with numbers', 'Already in the column'], 'AutoComplete finishes entries that are text, or text with numbers, and match one already in the column. It does not finish entries that are only numbers, dates or times.', 'AutoComplete'],
     ['The right way to erase a cell is', 'Del, or Clear', ['Typing a space over it', 'Pressing Ctrl + Z twice', 'Typing a zero over it'], 'A space is still data.', 'Editing'],
     ['Clear Contents removes', 'Contents, not formats', ['Formats only, keeping contents', 'Everything, including notes', 'The whole row the cell is in'], 'Clear options.', 'Editing'],
     ['Ctrl + − (minus) is used to', 'Delete cells, rows or columns', ['Insert a new worksheet tab', 'Subtract one cell from another', 'Zoom out of the sheet'], 'Ctrl + Shift + + inserts.', 'Editing'],
@@ -160,7 +160,7 @@ export const compappExcelStart: Hb1Lesson = {
     ['Double-clicking the fill handle of a formula', 'Copies it down the column', ['Deletes the formula entirely', 'Opens the Fill Series dialog', 'Hides the fill handle'], 'Automatic fill down.', 'Filling'],
     ['Holding Ctrl while dragging two selected numbers', 'Copies, not extends', ['Extends a growth series', 'Deletes the selected cells', 'Creates a line chart'], 'Suppresses AutoFill.', 'Filling'],
     ['Select the two cells “Jan” and “Mar”, then drag the fill handle. The next three cells contain', 'May, Jul, Sep', ['Apr, May, Jun', 'May, Jul, Aug', 'Feb, Apr, Jun'], 'Excel reads the two selected cells as a series that steps by two months (Jan, Mar), so it continues May, Jul, Sep.', 'Filling'],
-    ['In Fill → Series, the Growth type', 'Multiplies by the step', ['Adds the step value each time', 'Repeats the first value', 'Adds one day each time'], 'Linear adds.', 'Filling'],
+    ['In Fill → Series, the Growth type', 'Multiplies by the step', ['Adds the step value each time', 'Repeats the first value', 'Adds one day each time'], 'Growth multiplies each cell by the step value to get the next one: with a step of 2, 3 becomes 6, 12, 24. Linear adds the step value instead.', 'Filling'],
     ['A custom list may contain', 'Text (with or without numbers)', ['Only plain numbers', 'Only calendar dates', 'Formulas and functions'], 'Numbers must be text.', 'Filling'],
   ],
 };

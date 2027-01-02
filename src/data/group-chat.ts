@@ -7,6 +7,7 @@
 import { arrayRemove, collection, deleteDoc, deleteField, doc, type DocumentData, getDoc, getDocs, limit, limitToLast, onSnapshot, orderBy, query, serverTimestamp, setDoc, type Unsubscribe, updateDoc, where } from 'firebase/firestore';
 
 import { cleanShare, previewOf } from '@/data/chat';
+import { isQuietShare } from '@/data/note-share-rules';
 import { type CommunityMessage, type MessageShare, shareOf } from '@/data/community';
 import { chatDb, chatReady, CHAT_ON_GRATE_APEX_6, serverChat, whenChatReady } from '@/data/chat-home';
 import { auth, db } from '@/lib/firebase';
@@ -52,7 +53,7 @@ export const GROUP_MAX_MEMBERS = 20;
 
 /** The chats-list summary of a group from its latest shown message (stump answers are never shown). */
 export function groupSummaryOf(info: GroupInfo, recent: readonly DocumentData[]): GroupSummary {
-  const d = recent.find((item) => item.share?.kind !== 'stumpAnswer');
+  const d = recent.find((item) => !isQuietShare(item.share?.kind));
   const lastText = d ? previewOf({ body: String(d.text ?? ''), media: d.media, doc: d.doc, audio: d.audio, share: d.share }) || 'Message' : 'Group created';
   return { ...info, lastText, lastAt: d ? millis(d.createdAt) : info.createdAt, lastFrom: d ? String(d.authorUid ?? '') : null, lastName: d ? ((d.authorName as string) ?? null) : null };
 }
@@ -182,7 +183,7 @@ export function watchGroup(groupId: string, onInfo: (info: GroupInfo | null) => 
   }, failed), () => {});
 }
 
-function groupMessageOf(groupId: string, id: string, d: DocumentData): GroupMessage {
+export function groupMessageOf(groupId: string, id: string, d: DocumentData): GroupMessage {
   return {
     id,
     conversation_id: groupId,

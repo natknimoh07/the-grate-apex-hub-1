@@ -6,11 +6,11 @@ import { webStorageBlocked } from '@/lib/web-guards';
 
 // A Firestore that also keeps what it reads in the browser (IndexedDB), shared by all open tabs, so a
 // learner still sees what they opened before when the project can't be reached or its free daily reads are
-// used up. Used by grate-apex-6 (chats). If the browser refuses storage, or its copy breaks, that project
+// used up. Used by grate-apex-6 (chats), -7 (the feed) and -8 (the bell). If the browser refuses storage, or its copy breaks, that project
 // is kept in memory for a week instead, as before.
 //
 // Nothing here may run while this file is still loading: a function called before the constants below exist
-// fails, and that failure looks like "storage is blocked" (lib/firebase.ts has this problem, 2026-12-30).
+// fails, and that failure looks like "storage is blocked" (lib/firebase.ts had this problem until 2026-12-31).
 
 const MEMORY_DAYS = 7;
 const BROKEN_COPY = /INTERNAL ASSERTION FAILED|IndexedDbTransactionError|PutOrAdd|not enough space|Database deleted/i;

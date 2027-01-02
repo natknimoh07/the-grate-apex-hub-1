@@ -23,10 +23,12 @@ import { router } from 'expo-router';
 import { SPRING } from '@/constants/motion';
 import { Radius, elevation, Type, type ThemeColors } from '@/constants/theme';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
+import { dayKeyOf } from '@/data/learning/streak-rules';
 import { useProgress } from '@/data/progress';
 import { getStreakStatus } from '@/data/progression';
 import { routes } from '@/lib/routes';
 import { triggerStreakCelebration } from '@/data/streak-celebration';
+import { dayVoice } from '@/data/two-voices';
 import { Interactive } from '@/components/ui/interactive';
 
 // ── Flame illustration ────────────────────────────────────────────────────────
@@ -232,6 +234,7 @@ export function FlameSvg({ size }: { size: number }) {
 // ── Status labels ──────────────────────────────────────────────────────────────
 
 function getStatusText(streak: number, status: ReturnType<typeof getStreakStatus>): string {
+  if (dayVoice(dayKeyOf(Date.now()), 'evening') === 'pidgin') return pidginStatus(streak, status);
   if (status === 'none') return 'Start your streak today';
   if (status === 'lapsed') return 'Streak ended — restart today';
   if (status === 'continueToday') return `Keep your ${streak}-day streak alive`;
@@ -240,6 +243,18 @@ function getStatusText(streak: number, status: ReturnType<typeof getStreakStatus
   if (streak >= 7) return `${streak} days of dedication`;
   if (streak === 1) return 'Day 1 — great start!';
   return `${streak} days in a row`;
+}
+
+/** The same in pidgin, on half of the days (data/two-voices.ts). Short: the tile has one line. */
+function pidginStatus(streak: number, status: ReturnType<typeof getStreakStatus>): string {
+  if (status === 'none') return 'Start your streak today';
+  if (status === 'lapsed') return 'No worry, start again today';
+  if (status === 'continueToday') return 'Make e no die oo';
+  if (streak >= 100) return `${streak} days. You be boss`;
+  if (streak >= 30) return `${streak} days. You no dey joke`;
+  if (streak >= 7) return `${streak} days. You dey bee`;
+  if (streak === 1) return 'Day 1. You start well';
+  return `${streak} days. No stop`;
 }
 
 // ── Streak stat tile (matches StatTile layout on My Progress page) ──────────────

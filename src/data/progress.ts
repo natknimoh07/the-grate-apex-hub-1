@@ -30,7 +30,7 @@ import {
 import { ensureEventsLoaded, resetLearningEvents } from '@/data/learning/events';
 import { ensureLessonSessionsLoaded, resetLessonSessions } from '@/data/learning/lesson-sessions';
 import { resetLessonPlaces } from '@/data/lesson-place';
-import { ensurePowerupsLoaded, resetPowerups } from '@/data/learning/powerups';
+import { ensurePowerupsLoaded, grantPowerup, resetPowerups, runningMultiplier } from '@/data/learning/powerups';
 import { ensureLegacyScheduleLoaded, resetLegacyReviewSchedule } from '@/data/review';
 import { ensureQuestionHistoryLoaded, getQuestionHistory, resetQuestionHistory } from '@/data/question-history';
 import { ensureQuizHistoryLoaded, resetQuizHistory } from '@/data/quiz-history';
@@ -38,7 +38,6 @@ import { dayKey } from '@/data/learning/time';
 import { levelMilestone, lessonCountMilestone, slugKey, streakMilestone } from '@/data/activity-rules';
 import { celebrate } from '@/data/celebration-queue';
 import type { XpBreakdown } from '@/data/learning/xp-rules';
-import { grantPowerup } from '@/data/learning/powerups';
 import { offerMoment, rememberFrozenDays } from '@/data/reward-moments';
 import { missedDayKeys } from '@/data/reward-moments-rules';
 import { triggerStreakCelebration } from '@/data/streak-celebration';
@@ -217,7 +216,7 @@ export async function refreshSavedProgress() {
 }
 
 /** Progress as it should be before anything is added to it. */
-async function progressReady() {
+export async function progressReady() {
   await ensureProgressLoaded();
   await absorbSavedProgress();
 }
@@ -846,12 +845,16 @@ export function hasAward(key: string) {
 
 // Applies an XP reward once per source. Returns the XP actually applied
 // (0 when the reward was already given). The total never drops below 0.
+// A running boost multiplies every reward here (owner, 2026-12-30: "whatever activity that gives XP …
+// must be affected"), so anything new that pays XP gets it by itself.
 export async function awardXp(input: {
   sourceType: XpSourceType;
   sourceId: string;
   amount: number | XpBreakdown;
   label: string;
   countsAsActivity?: boolean | 'first'; // 'first': only when the reward is new (a page that may be opened again)
+  boost?: false; // the amount already has the boost in it (withBoost, submitQuiz)
+  startedAt?: number; // when what is being paid was begun: a boost that ended on the way still counts
 }): Promise<number> {
   await progressReady();
   const key = `${input.sourceType}:${input.sourceId}`;
@@ -861,12 +864,15 @@ export async function awardXp(input: {
     return 0;
   }
 
-  const net = typeof input.amount === 'number' ? Math.round(input.amount) : input.amount.net;
+  const plain = typeof input.amount === 'number' ? Math.round(input.amount) : input.amount.net;
+  const gained = typeof input.amount === 'number' ? Math.max(0, plain) : input.amount.gained;
+  const times = input.boost === false || gained <= 0 ? 1 : await runningMultiplier(input.startedAt);
+  const net = plain + Math.round(gained * times) - gained;
   if (input.countsAsActivity !== false) await updateStreak();
   // A penalty never takes the total below 0 (the account applies the same rule).
   const amount = Math.max(net, -progress.xp);
   const levelBefore = progress.level;
-  const applied = addLedgerEntry({ key, sourceType: input.sourceType, sourceId: input.sourceId, amount, label: input.label, at: Date.now() });
+  const applied = addLedgerEntry({ key, sourceType: input.sourceType, sourceId: input.sourceId, amount, label: times > 1 ? `${input.label} · ×${times} boost` : input.label, at: Date.now() });
   noteLevelUp(levelBefore);
 
   await saveProgress();

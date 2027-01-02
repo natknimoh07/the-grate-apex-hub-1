@@ -12,12 +12,12 @@ import { getTabBarModePreference, setTabBarModeFromAccount } from '@/data/naviga
 // Account-related settings (name, Google account, privacy, …) will come
 // from the future account/backend system — do not add them here.
 
-export type AppearancePreference = 'apex' | 'light' | 'dark' | 'system' | 'violet' | 'black' | 'pink' | 'emerald';
+export type AppearancePreference = 'apex' | 'light' | 'dark' | 'system' | 'violet' | 'black' | 'pink' | 'emerald' | 'classicdark';
 
 export const APPEARANCE_OPTIONS: { value: AppearancePreference; label: string; description: string }[] = [
   { value: 'apex', label: 'Apex', description: 'Cobalt and deep navy with gold highlights.' },
   { value: 'light', label: 'Light', description: 'Soft off-white, easy in daylight.' },
-  { value: 'dark', label: 'Dark', description: 'Layered charcoal for night study.' },
+  { value: 'dark', label: 'Dark', description: 'Black with blue highlights, for night study.' },
   { value: 'system', label: 'System', description: 'Follows your device: Light or Dark.' },
   { value: 'violet', label: 'Violet', description: 'A deep violet and lavender study space.' },
   { value: 'black', label: 'Pure black', description: 'True black surfaces with clean white accents.' },
@@ -188,6 +188,7 @@ function isAppearance(value: unknown): value is AppearancePreference {
     || value === 'black'
     || value === 'pink'
     || value === 'emerald'
+    || value === 'classicdark'
   );
 }
 

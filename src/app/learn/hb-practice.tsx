@@ -1,8 +1,9 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { type Href, router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { BoostChip } from '@/components/boost-chip';
+import { useHoldBoostOffer } from '@/components/boost-offer';
 import { BackLink } from '@/components/learning/nav-bits';
 import { Arena, Countdown, Rule } from '@/components/learning/apex-arena';
 import { ApexDone, ApexRun, type ApexStats } from '@/components/learning/apex-run';
@@ -10,6 +11,7 @@ import { ApexWordmark } from '@/components/motion/apex-wordmark';
 import { type FeedbackMode, QuestionSession, type SessionProgress, type SessionResult } from '@/components/learning/question-session';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/interactive';
+import { ARENA_COLORS } from '@/data/battle-arena-colors';
 import { deleteQuizDraft, getQuizDraft, type QuizDraft, saveQuizDraft } from '@/data/quiz-drafts';
 import { Pill } from '@/components/ui/pill';
 import { Screen } from '@/components/ui/screen';
@@ -67,6 +69,10 @@ function LegacyPracticeAttempt() {
   const review = practice.kind === 'review' ? practice.which : null;
   const history = useQuestionHistory();
   const [reviewIds] = useState(() => (review && course ? new Set(legacyReviewFor(course.id, legacyQuestionMemory(history), Date.now())[review]) : null));
+  // Where this practice was started, and goes back to: a past paper or topic to Apex High Yield, the rest to the course.
+  const highYield = course && (practice.kind === 'pastTopic' || (practice.kind === 'set' && practice.exam));
+  const home: Href = highYield ? routes.highYield(course.id) : routes.legacyCourse(course?.id);
+  const homeLabel = highYield ? 'Back to Apex High Yield' : 'Back to the course';
   const attempt = param(params.attempt) ?? 'first';
   const [runId] = useState(() => `${Date.now().toString(36)}:${Math.random().toString(36).slice(2)}`);
   const [questions, setQuestions] = useState<Question[] | null>(null);
@@ -85,6 +91,7 @@ function LegacyPracticeAttempt() {
   // Apex Challenge: the arena intro, then 3 · 2 · 1 · GO, then the run (as on the Apex Challenge screen).
   const [apexPhase, setApexPhase] = useState<'intro' | 'countdown' | 'run'>(apex ? 'intro' : 'run');
   const [count, setCount] = useState<number>(APEX.countdownSeconds);
+  useHoldBoostOffer(apex && apexPhase !== 'intro');
   useEffect(() => {
     if (apexPhase !== 'countdown') return;
     const timer = setTimeout(() => {
@@ -310,7 +317,7 @@ function LegacyPracticeAttempt() {
     const started = state.index > 0 || Object.keys(state.answers).length > 0 || state.skipped.length > 0;
     if (started) await writeDraft(state, true);
     finished.current = true;
-    router.replace(routes.legacyCourse(course!.id));
+    router.replace(home);
   }
 
   // Every question answered (or timed out) is remembered, so it is not offered again until the set is finished.
@@ -345,14 +352,14 @@ function LegacyPracticeAttempt() {
   );
 
   if (!course) return <ErrorScreen title="Course not found" message="Open practice from a course in Study." primary={{ label: 'Back to Study', onPress: () => router.replace(routes.learn()) }} />;
-  if (error) return <ErrorScreen title="Practice unavailable" message={error} primary={{ label: 'Back to the course', onPress: () => router.replace(routes.legacyCourse(course.id)) }} />;
+  if (error) return <ErrorScreen title="Practice unavailable" message={error} primary={{ label: homeLabel, onPress: () => router.replace(home) }} />;
   if (!questions || !draftReady) return <LoadingState label="Preparing your questions…" />;
 
   // An unfinished copy of this practice exists: carry on, or start again.
   if (saved && !continueSaved && !apex && !result) {
     return (
       <Screen width="learning">
-        <BackLink fallback={routes.legacyCourse(course.id)} />
+        <BackLink fallback={home} />
         <Card style={styles.header}>
           <Text style={styles.sub}>UNFINISHED PRACTICE</Text>
           <Text style={styles.title}>{saved.title || title}</Text>
@@ -422,7 +429,7 @@ function LegacyPracticeAttempt() {
     const bonus = percent >= 90 ? XP_RULES.apex.bonusAt90 : percent >= 75 ? XP_RULES.apex.bonusAt75 : percent >= 50 ? XP_RULES.apex.bonusAt50 : 0;
     const answered = Object.keys(stats.answers).length;
     const amount = answered > 0 ? XP_RULES.apex.completion + bonus + answered * XP_RULES.perQuestion : 0;
-    const xp = amount > 0 ? await awardXp({ sourceType: 'apex', sourceId: `hb:${course!.id}:apex:${runId}`, amount, label: `${course!.name} · Apex Challenge` }) : 0;
+    const { xp } = await withBoost(amount, (boosted) => awardXp({ sourceType: 'apex', sourceId: `hb:${course!.id}:apex:${runId}`, amount: boosted, label: `${course!.name} · Apex Challenge`, boost: false }), Date.now() - stats.avgMs * stats.total);
     if (xp > 0) setPendingXpReward({ amount: xp, message: `Apex Challenge · ${stats.correct}/${stats.total}` });
     setApexXp(xp);
   }
@@ -466,14 +473,14 @@ function LegacyPracticeAttempt() {
       ...(questionXp > 0 ? [{ label: `${answered} questions answered × ${XP_RULES.perQuestion} XP`, amount: questionXp }] : []),
       ...(bonus > 0 ? [{ label: 'Score bonus', amount: bonus }] : []),
     ];
-    // A running boost pays here too, like on HB2's quizzes (not in the Apex Challenge, as there).
     const award = (boosted: number) => awardXp({
       sourceType: apex ? 'apex' : 'practice',
       sourceId: `hb:${course!.id}:${settings.key}:${runId}`,
       amount: boosted,
       label: title,
+      boost: false,
     });
-    const { xp, line } = amount <= 0 ? { xp: 0, line: null } : apex ? { xp: await award(amount), line: null } : await withBoost(amount, award);
+    const { xp, line } = await withBoost(amount, award, Date.now() - session.timeSeconds * 1000);
     if (line) xpLines.push(line);
     if (xp > 0) setPendingXpReward({ amount: xp, message: `${title} · ${correct}/${total}` });
     // Every practice except the pre/post-test ends on the full results page (owner, 2026-11-02:
@@ -503,7 +510,7 @@ function LegacyPracticeAttempt() {
         practice: false,
         xp: { net: xp, lines: xp > 0 ? xpLines : [] },
         questions: asked,
-        coursePractice: { title, retake: `/learn/hb-practice?${again.toString()}`, back: routes.legacyCourse(course!.id) as string, backLabel: 'Back to the course' },
+        coursePractice: { title, retake: `/learn/hb-practice?${again.toString()}`, back: home as string, backLabel: homeLabel },
       });
       router.replace(routes.results(saved.id));
       return;
@@ -541,7 +548,7 @@ function LegacyPracticeAttempt() {
               />
             ) : null}
             {practice.kind !== 'prepost' ? <Button label="Try again" onPress={() => router.replace(`/learn/hb-practice?${new URLSearchParams({ ...Object.fromEntries(Object.entries(params).map(([key, value]) => [key, String(param(value) ?? '')])), attempt: String(Date.now()) })}` as never)} /> : null}
-            <Button label="Back to the course" variant="secondary" onPress={() => router.replace(routes.legacyCourse(course!.id))} />
+            <Button label={homeLabel} variant="secondary" onPress={() => router.replace(home)} />
           </View>
         </Card>
       </Screen>
@@ -569,12 +576,12 @@ function LegacyPracticeAttempt() {
         reviewNote={null}
         header={
           <View style={styles.header}>
-            <BackLink fallback={routes.legacyCourse(course.id)} />
+            <BackLink fallback={home} />
             <Text style={styles.title} numberOfLines={2}>{reviewing ? `${title} · mistakes` : title}</Text>
             <Text style={styles.sub}>{reviewing ? `${reviewing.questions.length} question${reviewing.questions.length === 1 ? '' : 's'} you missed, ${mode === 'submit' ? 'answers at the end' : 'answers shown as you go'}` : [questionCountLabel(questions), settings.seconds ? `${settings.seconds} seconds a question` : null, mode === 'submit' ? 'answers at the end, like the real paper' : 'answers after each question', settings.variants ? 'multiple choice, typing, true/false and matching' : null].filter(Boolean).join(' · ')}</Text>
             {rotationText && !reviewing ? <Text style={styles.note}>{rotationText}</Text> : null}
-            {/* It pays here, except in the Apex Challenge and a mistakes round. */}
-            {reviewing || apex ? null : <View style={styles.boost}><BoostChip /></View>}
+            {/* A mistakes round pays nothing. */}
+            {reviewing ? null : <View style={styles.boost}><BoostChip single /></View>}
           </View>
         }
       />
@@ -593,7 +600,7 @@ function createStyles(colors: ThemeColors) {
     header: { gap: 4, marginBottom: 10 },
     boost: { flexDirection: 'row', marginTop: 4 },
     apexKicker: { ...Type.overline, letterSpacing: 1.6, color: '#FDC00A', textAlign: 'center' },
-    apexLead: { fontSize: 18, fontWeight: '700', textAlign: 'center', lineHeight: 26, color: colors.apexText },
+    apexLead: { fontSize: 18, fontWeight: '700', textAlign: 'center', lineHeight: 26, color: ARENA_COLORS.apexText },
     apexRules: { gap: 12, padding: 18, borderRadius: 18, borderWidth: 1, borderColor: 'rgba(253,192,10,0.28)', backgroundColor: 'rgba(10,20,60,0.55)' },
     apexActions: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 10, marginTop: 8 },
     title: { ...Type.title2, color: colors.text },
