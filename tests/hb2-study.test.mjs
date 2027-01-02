@@ -36,7 +36,7 @@ test('rich text escapes and marks a key word once', () => {
   assert.equal((out.match(/<term/g) ?? []).length, 1);
   const runs = parseRich(out);
   assert.equal(runs.find((run) => run.term)?.term, 'A "B" vitamin');
-  assert.equal(plainText(out), 'Acetyl-CoA carboxylase uses biotin. pH < 7 and biotin again.');
+  assert.equal(plainText(out), 'Acetyl-CoA carboxylase uses biotin; pH < 7 and biotin again.');
 });
 
 test('practice mixes types, keeps original ids and is deterministic', () => {

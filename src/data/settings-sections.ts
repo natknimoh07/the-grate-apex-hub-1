@@ -33,6 +33,7 @@ export const SETTINGS_GROUPS: readonly { title: string; sections: readonly Setti
   {
     title: 'Studying',
     sections: [
+      { id: 'easy-reading', title: 'Easy reading', icon: 'book', detail: 'Lesson notes with headings, tables and flow charts', words: 'notes read simple words clear style mode old new summary lesson flowchart' },
       { id: 'quiz', title: 'Quiz experience', icon: 'challenge', detail: 'What happens after an answer', words: 'bounce animation questions' },
       { id: 'sounds', title: 'Sounds and vibration', icon: 'volume', detail: 'Chimes and buzzes when you answer', words: 'mute silent haptic audio' },
       { id: 'offline', title: 'Offline study', icon: 'download', detail: 'Keep a class on this device', words: 'download no internet data save' },

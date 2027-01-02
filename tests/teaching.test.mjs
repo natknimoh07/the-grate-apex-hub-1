@@ -9,7 +9,7 @@ import { describe, it } from 'node:test';
 
 const { builtTopics } = await import('@/data/topics');
 const { teachingOf, teachingTopics } = await import('@/data/teaching');
-const { markSegments, marksProblems } = await import('@/data/lesson-marks');
+const { marksProblems } = await import('@/data/lesson-marks');
 // Topics that spell out their short forms when built (src/data/spell-out.ts, topics/<topic>/spell-out.ts).
 const spellers = new Map();
 for (const id of teachingTopics) {
@@ -66,14 +66,13 @@ describe('textbook-style teaching', () => {
       for (const [lessonId, byIndex] of Object.entries(teachingOf(topicId))) {
         for (const [index, paragraphs] of Object.entries(byIndex)) {
           const where = `${lessonId} §${index}`;
-          assert.ok(paragraphs.length >= 2 && paragraphs.length <= 24, `${where}: ${paragraphs.length} paragraphs`);
+          assert.ok(paragraphs.length >= 2 && paragraphs.length <= 6, `${where}: ${paragraphs.length} paragraphs`);
           for (const paragraph of paragraphs) {
-            assert.ok(paragraph.length >= 15 && paragraph.length <= 1200, `${where}: a paragraph of ${paragraph.length} characters`);
+            assert.ok(paragraph.length >= 80 && paragraph.length <= 1200, `${where}: a paragraph of ${paragraph.length} characters`);
             // Only the lesson marks (data/lesson-marks.ts: **bold**, *italic*, ==highlight==, "- " and "1. " lists), well formed.
-            assert.ok(!/[<>`]/.test(paragraph.replace(/^(?:>>|=>) /gm, '')), `${where}: no HTML or code in teaching text`);
+            assert.ok(!/[<>`]/.test(paragraph), `${where}: no HTML or code in teaching text`);
             assert.deepEqual(marksProblems(paragraph), [], `${where}: marks`);
-            // A table, flow chart, card, list or key fact need not end like a sentence.
-            if (markSegments(paragraph).at(-1).kind === 'text') assert.ok(/[.!?:)”’]$/.test(paragraph.replace(/\*\*|==|\*/g, '').trim()), `${where}: a paragraph should end with a full stop`);
+            assert.ok(/[.!?)”’]$/.test(paragraph.replace(/\*\*|==|\*/g, '').trim()), `${where}: a paragraph should end with a full stop`);
             assert.ok(!/\bslides? \d/i.test(paragraph), `${where}: slide numbers belong in the key points, not the teaching`);
           }
         }
@@ -88,8 +87,7 @@ describe('textbook-style teaching', () => {
           if (!chunk.teach) return;
           const own = runs(JSON.stringify({ ...chunk, teach: undefined, textbookNote: undefined }), 14);
           for (const paragraph of chunk.teach) {
-            // A table may set out the lecture's own table: the page then shows it once (alreadySetOut).
-            const shared = [...runs(paragraph.replace(/^(?:\||@@|::|>>).*$/gm, ''), 14)].filter((run) => own.has(run));
+            const shared = [...runs(paragraph, 14)].filter((run) => own.has(run));
             assert.deepEqual(shared, [], `${lesson.id} §${index}: copies the slide text`);
           }
         });

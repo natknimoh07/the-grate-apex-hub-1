@@ -8,7 +8,6 @@ const { builtTopics } = await import('@/data/topics');
 const { stripMarks } = await import('@/data/lesson-marks');
 
 const norm = (s) => stripMarks(String(s)).toLowerCase().replace(/[“”"’']/g, '').replace(/\s*\([^)]*\)/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
-const stem = (word) => word.replace(/(?:ies|ied)$/, '').replace(/(?:ations?|ing|ions?|ed|es|ly|s|e)$/, '');
 
 describe('pin notes from the lecture and the lesson', () => {
   it('belong to a real pin, name its part, and give most pins a note', () => {
@@ -40,9 +39,7 @@ describe('pin notes from the lecture and the lesson', () => {
     assert.equal(bare.length, 0, `pins without a note: ${bare.join('; ')}`);
   });
 
-  // Owner, 2027-01: the teaching text is set out for easy reading (data/lesson-marks.ts), so a note taken from it may no longer
-  // stand there word for word. Then nearly all its words must still be in the topic's text: nothing is invented.
-  it('every note says what that topic\u2019s own lecture or lesson text says', () => {
+  it('every note is a sentence of that topic\u2019s own lecture or lesson text', () => {
     const texts = new Map();
     for (const { topic } of builtTopics) {
       const parts = [];
@@ -56,11 +53,7 @@ describe('pin notes from the lecture and the lesson', () => {
     }
     for (const [key, note] of Object.entries(PIN_NOTES)) {
       const topic = key.split(':')[0];
-      const text = texts.get(topic);
-      if (text.replace(/ /g, '').includes(norm(note).replace(/ /g, ''))) continue;
-      const words = [...new Set(norm(note).split(' ').filter((word) => word.length > 4).map(stem))];
-      const lost = words.filter((word) => !text.includes(word));
-      assert.ok(lost.length <= words.length * 0.25, `${key}: not in the lecture or lesson text (${lost.join(', ')})`);
+      assert.ok(texts.get(topic).replace(/ /g, '').includes(norm(note).replace(/ /g, '')), `${key}: not in the lecture or lesson text`);
     }
   });
 });

@@ -274,6 +274,7 @@ function pointsOf(chunk: LessonChunk): string[] {
   const leads = (chunk.paragraphs ?? chunk.teach ?? []).map((text) => {
     const first = markSegments(text).find((segment) => segment.kind !== 'heading');
     if (!first) return '';
+    if (first.kind === 'list') return first.items.join('; ');
     if (first.kind !== 'text') return statementsOf(first).join(' ');
     return (first.text.split(/(?<=[.!?])\s+/)[0] ?? '');
   });

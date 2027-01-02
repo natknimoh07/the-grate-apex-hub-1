@@ -9,7 +9,7 @@
 import { getLessonQuizBank, getSubjectTopics } from '@/data/curriculum';
 import { describeTextbookRefs } from '@/data/source-labels';
 import { lessonLectureLabel } from '@/data/lesson-lecture';
-import { alreadySetOut, markSegments, type MarkSegment, marksToTags, plainStops } from '@/data/lesson-marks';
+import { alreadySetOut, isEasyReading, markSegments, type MarkSegment, marksToTags, plainStops } from '@/data/lesson-marks';
 import { illustrationsFor } from '@/data/illustrations';
 import { chunkFigures, type Lesson, type LessonChunk, type LessonChunkKind, type SubjectId, type Topic } from '@/data/lesson-types';
 import type { Question } from '@/data/questions';
@@ -28,7 +28,7 @@ export const hb2Course = (id: string | null | undefined) => HB2_COURSES.find((co
 
 // ── Rich text: this app's plain text in the original mini-markup ──────
 
-const escape = (text: string) => plainStops(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const attr = (text: string) => escape(text).replace(/"/g, '&quot;');
 
 /** Plain text with the section's key words made tappable (first mention of each). */
@@ -112,9 +112,11 @@ function sectionOf(chunk: LessonChunk, index: number, lesson: Lesson): LocalSect
   if (index === 0 && lesson.objectives?.length) {
     blocks.push({ k: 'box', title: 'What you’ll learn', tone: 'recall', blocks: [{ k: 'ul', items: lesson.objectives.map(escape) }] });
   }
-  // The section taught in full first (data/teaching/), then the lecture's key points.
+  // The section taught in full first (data/teaching/, or data/easy-reading/ when the learner turned that on), then the lecture's key points.
+  const easy = isEasyReading(chunk.teach);
+  const neat = (text: string) => (easy ? plainStops(text) : text);
   const pictures = illustrationsFor(lesson.id, chunk.title, index + 1).map((item): Block => ({
-    k: 'illus', src: item.src, w: item.width, h: item.height, cap: plainStops(item.caption), credit: item.credit, url: item.sourceUrl, num: item.label, note: item.note && plainStops(item.note), lic: item.licenseUrl, real: item.realSpecimen,
+    k: 'illus', src: item.src, w: item.width, h: item.height, cap: neat(item.caption), credit: item.credit, url: item.sourceUrl, num: item.label, note: item.note && neat(item.note), lic: item.licenseUrl, real: item.realSpecimen,
     // A lecture-slide picture page (organology): the picture sits beside the whole section on wide screens.
     ...(item.slide ? { side: 1 as const } : {}),
   }));
@@ -125,9 +127,9 @@ function sectionOf(chunk: LessonChunk, index: number, lesson: Lesson): LocalSect
   });
   if (!chunk.teach?.length) blocks.push(...pictures);
   if (chunk.teach?.length) blocks.push({ k: 'p', x: '<b>Key points from the lecture</b>' });
-  // One fact a line, as bullets, when the lecture's points are short (they follow the teaching).
+  // Easy reading: one fact a line, as bullets, when the lecture's points are short (they follow the teaching).
   const points = (chunk.paragraphs ?? []).map((paragraph) => markSegments(paragraph));
-  if (chunk.teach?.length && points.length > 1 && points.every((point) => point.length === 1 && point[0].kind === 'text')) {
+  if (easy && points.length > 1 && points.every((point) => point.length === 1 && point[0].kind === 'text')) {
     blocks.push({ k: 'ul', items: (chunk.paragraphs ?? []).map((paragraph) => richMarked(paragraph, terms, used)) });
   } else for (const paragraph of chunk.paragraphs ?? []) blocks.push(...markedBlocks(paragraph, terms, used));
   for (const id of chunkFigures(chunk)) blocks.push({ k: 'lfig', id });
@@ -141,7 +143,7 @@ function sectionOf(chunk: LessonChunk, index: number, lesson: Lesson): LocalSect
   if (chunk.keyPoints?.length) blocks.push({ k: 'box', title: 'Key points', tone: 'gold', blocks: [{ k: 'ul', items: chunk.keyPoints.map((point) => richMarked(point, terms, used)) }] });
   for (const note of chunk.notes ?? []) blocks.push({ k: 'box', title: NOTE_LABEL[note.kind] ?? 'Note', tone: note.kind === 'check' ? 'red' : undefined, blocks: [{ k: 'p', x: marksToTags(escape(note.text)) }] });
   // Where to read more: the reference-textbook pages for this section.
-  const textbook = chunk.sourceRefs ? describeTextbookRefs(chunk.sourceRefs) : '';
+  const textbook = chunk.sourceRefs ? neat(describeTextbookRefs(chunk.sourceRefs)) : '';
   if (chunk.textbookNote) {
     blocks.push({ k: 'box', title: 'From the textbook (summarised)', blocks: [{ k: 'p', x: marksToTags(escape(chunk.textbookNote)) }, ...(textbook ? [{ k: 'p' as const, x: `<i>${escape(textbook)}</i>` }] : [])] });
   } else if (textbook) blocks.push({ k: 'box', title: 'Read more in the textbook', blocks: [{ k: 'p', x: escape(textbook) }] });

@@ -50,7 +50,7 @@ function flowStep(text: string): FlowStep {
 
 /**
  * No semicolons on a lesson page (owner, 2027-01-02): each part becomes its own sentence, and inside
- * brackets a comma is enough. Older text keeps its semicolons in the files; this is where they go.
+ * brackets a comma is enough. Used for Easy reading (data/easy-reading/).
  */
 export function plainStops(text: string): string {
   if (!text.includes(';')) return text;
@@ -77,7 +77,7 @@ export function plainStops(text: string): string {
 /** Splits a paragraph into its pieces: "Two reasons:\n1. a\n2. b" → text, then a numbered list. */
 export function markSegments(text: string): MarkSegment[] {
   const out: MarkSegment[] = [];
-  for (const raw of plainStops(text).split('\n')) {
+  for (const raw of text.split('\n')) {
     const line = raw.trim();
     if (!line) continue;
     const last = out[out.length - 1];
@@ -224,6 +224,9 @@ export function marksProblems(text: string): string[] {
   }
   return problems;
 }
+
+/** Whether a section's teaching is the easy-reading text (it always has its own small headings). */
+export const isEasyReading = (texts: readonly string[] | undefined) => texts?.some((text) => /^### /m.test(text)) ?? false;
 
 /** True when the text uses any marks or list lines. */
 export const hasMarks = (text: string) => /\*|==|\n|^(?:###|!!) /.test(text);

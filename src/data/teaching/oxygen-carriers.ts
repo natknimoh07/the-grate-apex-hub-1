@@ -1,146 +1,134 @@
 import type { Teaching } from '@/data/teaching/types';
 
 export const teaching: Teaching = {
-  "oxygen-carriers-1": {
-    "0": [
-      "==Oxygen dissolves poorly in water, so animals carry it on proteins: **myoglobin** and **haemoglobin**.== Plasma alone could carry only a tiny part of what the body needs.",
-      "### 1. Compare the two\n| | Myoglobin | Haemoglobin |\n| **Where** | Muscle, especially red muscle such as the heart and muscles used for sustained activity | Red blood cells |\n| **Structure** | One protein chain | Four chains |\n| **Job** | It **stores** oxygen and releases it when the cell runs low. It also helps oxygen to move to the mitochondria. | It **transports** oxygen from the lungs to the tissues |\n| **Carbon dioxide and hydrogen ions** | They hardly affect it | It carries them, and they change how strongly it binds oxygen |",
-      "!! Both bind oxygen through the same non-protein group, **haem**. So the differences must come from their *protein* parts."
+  'oxygen-carriers-1': {
+    0: [
+      'Oxygen dissolves poorly in water, so plasma alone could carry only a tiny fraction of what the body needs. Animals solve this with oxygen-binding proteins. Two of them are studied together because they are so similar in structure and yet so different in behaviour: myoglobin and haemoglobin.',
+      'Myoglobin is found in muscle, especially red muscle such as the heart and muscles used for sustained activity. It is a single protein chain and acts as an oxygen store inside the muscle cell, releasing oxygen when the cell’s supply runs low, and it helps oxygen move through the cell to the mitochondria.',
+      'Haemoglobin, in red blood cells, is a transport protein: it collects oxygen in the lungs and delivers it to the tissues. It also carries carbon dioxide and hydrogen ions, and these affect how strongly it binds oxygen, whereas they hardly affect myoglobin. Both proteins bind oxygen through the same non-protein group, haem, so the differences between them must come from their protein parts. Understanding these differences explains how blood delivers oxygen so efficiently.',
     ],
-    "1": [
-      "==Oxygen binds to the **iron** at the centre of haem, and only when the iron is **ferrous** (Fe²⁺).==",
-      "### 1. The six bonds of iron\n- **Four** go to the nitrogens of the porphyrin ring, in one plane.\n- **Two** more are free, one on each side of the ring. They are the **fifth and sixth coordination positions**.",
-      "### 2. Two oxidation states\n| | Ferrous, Fe²⁺ | Ferric, Fe³⁺ |\n| **Binds oxygen?** | Yes, reversibly | No |\n| **Haemoglobin is called** | Ferrohaemoglobin | Ferrihaemoglobin, better known as **methaemoglobin** |\n| **Myoglobin is called** | Ferromyoglobin | Ferrimyoglobin |",
-      "!! The protein must keep the iron ferrous. With too much methaemoglobin, the blood carries less oxygen and the patient may look **blue**."
+    1: [
+      'The oxygen-binding site of both proteins is the iron atom at the centre of haem. The iron is held by the four nitrogen atoms of the porphyrin ring, which lie in a plane around it. Iron can form six bonds altogether, so it has two more positions available, one on each side of the ring, called the fifth and sixth coordination positions.',
+      'Iron can be in two oxidation states. In the ferrous state (Fe²⁺), it can bind oxygen reversibly. In the ferric state (Fe³⁺), it cannot. The names of the proteins follow the state of their iron: haemoglobin with ferrous iron is ferrohaemoglobin, and with ferric iron, ferrihaemoglobin, better known as methaemoglobin. Myoglobin is named the same way: ferromyoglobin and ferrimyoglobin.',
+      'So a central job of the protein is to keep the iron in the ferrous state, as the next lesson explains. If too much haemoglobin becomes methaemoglobin, the blood carries less oxygen and the patient may look blue.',
     ],
-    "2": [
-      "==**Myoglobin** was the first protein whose three-dimensional structure was worked out, by **X-ray crystallography**.==",
-      "### 1. Its shape\n- It is compact and roughly globular.\n- About **three-quarters** of the chain is folded into α-helices.\n- There are **eight** helices, labelled **A to H** from the start of the chain.",
-      "### 2. How the residues are named\n| Name | What it means |\n| **A1, A2** | The first and second residues of helix A. The numbering carries on along each helix. |\n| **CD** | The stretch between helices C and D. Its first residue is CD1. |\n| **NA** | The few residues before helix A |\n| **HC** | The residues after helix H |",
-      "### 3. Why this is useful\nThe same names work for myoglobin and for haemoglobin chains of *any* species, even if their sequences and lengths differ. ==A residue with the same name, such as **F8**, sits in the same position in the folded structure.=="
+    2: [
+      'Myoglobin was the first protein whose three-dimensional structure was worked out, by X-ray crystallography. It is a compact, roughly globular molecule, and most of its chain, about three-quarters, is folded into α-helices. There are eight of them, labelled A to H in order from the start of the chain.',
+      'Residues are named by their position in these helices. So A1 is the opening residue of helix A, A2 follows it, and the numbering carries on along each helix. Stretches between helices are named after the two helices they connect, so the stretch between C and D is CD, and its first residue CD1. The few residues before helix A are NA, and those after helix H are HC.',
+      'This system is very useful because the same naming can be used for myoglobin and for the chains of haemoglobin from any species, even though their exact sequences and lengths differ. A residue with the same name, such as F8, occupies the same position in the folded structure, so it can be compared directly.',
     ],
-    "3": [
-      "==**Proline** is the best known residue that stops an **α-helix**.== Why a helix stops where it does is not fully understood.",
-      "### 1. How proline breaks a helix\n>> Its side chain loops back and joins its own backbone nitrogen\n>> A rigid five-membered ring forms\n>> The backbone cannot twist into a helix || The hydrogen needed for a hydrogen bond is gone\n>> Proline is found only at the *ends* of helices",
-      "### 2. Proline cannot explain everything\nMyoglobin has **eight** helices but only **four** prolines. Something else must end the others.\n- An example is the side chain of **serine** or **threonine**.\n- Its –OH group can hydrogen-bond with a backbone carbonyl group.\n- This takes the place of the bond that would continue the helix, so the helix ends."
+    3: [
+      'Why does an α-helix stop where it does? This is not fully understood, but some residues are known to break helices. The best known is proline. Proline’s side chain loops back and joins its own backbone nitrogen, forming a rigid five-membered ring. This ring prevents the backbone from twisting into the helical shape and removes the hydrogen that would normally form a hydrogen bond in the helix. So proline does not fit inside a helix and is found only at its ends.',
+      'Proline cannot explain everything, though: myoglobin has eight helices but only four prolines. Other factors must also end helices. One example is the side chain of serine or threonine, whose hydroxyl group can form a hydrogen bond with a backbone carbonyl group, taking the place of the bond that would continue the helix and so terminating it.',
     ],
-    "4": [
-      "==A protein folds mainly according to which amino acids want to **avoid water**.==",
-      "### 1. Inside or outside?\n| Residues | Where | Examples |\n| **Nonpolar** | Packed in the interior. Some are also on the surface. | Leucine, valine, methionine, phenylalanine |\n| **Charged** | Only outside | Glutamate, aspartate, lysine, arginine |\n| **Polar amides** | Only outside | Glutamine, asparagine |\n| **Both polar and nonpolar parts** | The nonpolar part faces in, and the polar part faces out | Threonine, tyrosine, tryptophan |",
-      "!! Only *two* polar residues lie in the interior: **two histidines**. They form the **oxygen-binding site** round the haem."
-    ]
+    4: [
+      'The way a protein folds is largely determined by which amino acids want to avoid water. Myoglobin shows this principle beautifully. Its interior consists almost entirely of nonpolar residues, such as leucine, valine, methionine and phenylalanine, which pack together away from the surrounding water. Its surface carries both polar and nonpolar residues.',
+      'Charged residues (glutamate, aspartate, lysine and arginine) and residues with polar amide groups (glutamine and asparagine) are not found inside the molecule; their charges and polar groups need to interact with water. Residues that have both a polar and a nonpolar part, such as threonine, tyrosine and tryptophan, are oriented so that their nonpolar part faces inwards and their polar part outwards.',
+      'There are only two polar residues in the interior: two histidines. Their presence in this water-free pocket is a clue that they must have a special role, and indeed they form the oxygen-binding site, around the haem.',
+    ],
   },
-  "oxygen-carriers-2": {
-    "0": [
-      "==The haem sits in a pocket between helices **E and F**, with a **histidine** on each side.==",
-      "### 1. The two histidines\n| | Proximal histidine, **F8** | Distal histidine, **E7** |\n| **Bonded to the iron?** | **Yes**, at the fifth position | **No** |\n| **Its job** | It is the *only* bond that holds the haem to the protein | It shapes the space where oxygen binds |\n| **Also** | Without oxygen, it pulls the iron slightly out of the plane of the ring | It hydrogen-bonds to the oxygen, protects the iron from oxidation, and makes it harder for carbon monoxide to bind |",
-      "!! Oxygen binds at the **sixth** position, on the same side as E7."
+  'oxygen-carriers-2': {
+    0: [
+      'The haem sits in a pocket of the protein, between helices E and F, and two histidines line this pocket on either side of the haem plane. They have very different roles.',
+      'The proximal histidine, F8, is bonded directly to the iron, occupying its fifth coordination position. This is the only bond holding the haem to the protein. Without oxygen, the iron sits slightly out of the plane of the ring, pulled towards this histidine.',
+      'On the opposite side of the haem, the sixth coordination position is where oxygen binds. The distal histidine, E7, lies nearby on this side but is not bonded to the iron. It shapes the space where oxygen binds: it forms a hydrogen bond with the bound oxygen, stabilising it, and, as we will see, it protects the iron from oxidation and makes it harder for carbon monoxide to bind.',
     ],
-    "1": [
-      "==Haem alone is a useless oxygen carrier. In water its iron is oxidised in a *moment*.==",
-      "### 1. What goes wrong with free haem\n>> Free haem binds oxygen\n>> Another haem comes close\n>> A sandwich forms :: haem–O₂–haem\n>> An electron leaves the iron\n>> **Methaem** :: Ferric iron, which cannot bind oxygen",
-      "### 2. How the protein prevents it\nThe haem is buried in a pocket. The distal histidine and other residues stop a second haem from coming near. The sandwich cannot form, so the iron stays ferrous.",
-      "!! The protein chain does *not* bind oxygen itself. It gives a sheltered place where haem can bind oxygen reversibly, over and over."
+    1: [
+      'Haem on its own cannot be a useful oxygen carrier. If free haem is placed in water, it binds oxygen only for a moment before its iron is oxidised to the ferric state, forming methaem, which cannot bind oxygen. This happens because two haem molecules can come together with an oxygen molecule sandwiched between them (haem–O₂–haem), and in this arrangement an electron is transferred from the iron, oxidising it.',
+      'In myoglobin and haemoglobin, the haem is buried in a pocket of the protein, and the distal histidine and other residues around the oxygen-binding site physically prevent a second haem from approaching. The sandwich cannot form, so the iron is protected from oxidation and stays in the ferrous state.',
+      'This is a good example of why proteins matter: the protein chain does not bind oxygen itself, but it provides a sheltered environment that lets the haem bind oxygen reversibly, over and over, for the whole life of the molecule.',
     ],
-    "2": [
-      "==**Carbon monoxide** binds haem iron much more tightly than oxygen does.==",
-      "### 1. How much more tightly?\n| | Carbon monoxide binds |\n| **Free haem** in solution | About **25,000** times more strongly than oxygen |\n| **Haem in myoglobin and haemoglobin** | About **200** times more strongly |",
-      "### 2. Why the protein weakens it\n:: Carbon monoxide | It wants iron, carbon and oxygen in a *straight* line. | The distal histidine is right above the iron, so there is no room. | It is forced to an angle, which weakens its bond.\n:: Oxygen | It naturally binds at an *angle*. | It is not affected.",
-      "### 3. Why this matters\nWe make a little carbon monoxide ourselves, when haem is broken down. Without this protection it would block a large part of our haemoglobin. The protection is not complete, so carbon monoxide poisoning is still dangerous."
+    2: [
+      'Carbon monoxide is dangerous because it binds haem iron much more tightly than oxygen does. Free haem in solution binds carbon monoxide about twenty-five thousand times more strongly than oxygen. If the same were true in the body, the small amounts of carbon monoxide that we make ourselves, from breaking down haem, would block a large fraction of our haemoglobin.',
+      'In myoglobin and haemoglobin, the preference for carbon monoxide is reduced to about two hundred times. The reason is geometry. Carbon monoxide prefers to bind with the iron, carbon and oxygen atoms in a straight line, standing straight up from the haem. Oxygen naturally binds at an angle. In the protein, the distal histidine sits right above the iron, so there is no room for carbon monoxide to stand straight up; it is forced to bind at an angle, which weakens its bond. Oxygen, which binds at an angle anyway, is not affected.',
+      'This protection is not complete, which is why carbon monoxide poisoning is still dangerous, but without it even our own carbon monoxide would be poisonous.',
     ],
-    "3": [
-      "==Residues that are the *same* in nearly all species are **conserved**, and they must be essential.== A change in them would have been harmful and was removed by evolution. Most other positions have changed over millions of years.",
-      "### 1. At the oxygen-binding site\n| Residue | Its job |\n| **Histidine F8** | It holds the iron |\n| **Histidine E7** | It shapes the oxygen site |\n| **Phenylalanine CD1 and leucine F4** | They touch the haem and help to hold it in its pocket |",
-      "### 2. For the structure\n| Residue | Its job |\n| **Glycine B6** | Helices B and E cross here. They are so close that only glycine’s single hydrogen fits. |\n| **Proline C2** | It ends a helix |\n| **Tyrosine HC2** | It forms a bond that links helices H and F |\n| **Threonine C4 and lysine H10** | The reason is not yet clear |"
-    ]
+    3: [
+      'Comparing the sequences of haemoglobin chains from many different species is a powerful way of discovering which residues matter. Over millions of years of evolution, most positions have changed from species to species, showing they are not critical. But a few positions have the same amino acid in all or nearly all species. These conserved residues must be essential, because any change to them would have been harmful and eliminated.',
+      'Several of the conserved residues are at the oxygen-binding site: the proximal histidine F8, which holds the iron; the distal histidine E7, which shapes the oxygen site; and phenylalanine CD1 and leucine F4, which contact the haem and help hold it in its pocket.',
+      'Others are needed for the structure. Glycine B6 is conserved because helices B and E cross each other at this point, so close together that there is no room for a side chain larger than glycine’s single hydrogen. Proline C2 terminates a helix, and tyrosine HC2 forms a bond linking helices H and F. Two others, threonine C4 and lysine H10, are conserved for reasons that are not yet clear.',
+    ],
   },
-  "oxygen-carriers-3": {
-    "0": [
-      "==**Haemoglobin** has four chains, each with its own haem.== Each chain is folded much like myoglobin.",
-      "### 1. Normal adult haemoglobin (haemoglobin A)\n@@ Formula | **α₂β₂**\n@@ α chains | Two, each with **141** amino acids\n@@ β chains | Two, each with **146** amino acids\n@@ Shape | Roughly spherical\n@@ Haems | Four, in pockets near the surface, quite far apart\n@@ Contacts | Each α chain touches *both* β chains",
-      "### 2. Why four is better than one\nThe chains influence each other. ==Binding oxygen to one changes how the others behave.== This makes haemoglobin much better than myoglobin at *delivering* oxygen."
+  'oxygen-carriers-3': {
+    0: [
+      'Haemoglobin is built from four protein chains, each folded much like a myoglobin molecule and each carrying its own haem. In normal adult haemoglobin (haemoglobin A), there are two α chains and two β chains, written α₂β₂. The α chains have 141 amino acids and the β chains 146.',
+      'The four chains pack together into a roughly spherical molecule. The four haems sit in pockets near the surface, quite far apart from each other. Each α chain is in contact with both β chains.',
+      'Although each chain could bind oxygen on its own, the fact that four are packed together is what gives haemoglobin its special properties. As we will see, the chains influence each other, so binding oxygen to one changes how the others behave. This is what makes haemoglobin so much better than myoglobin at delivering oxygen.',
     ],
-    "1": [
-      "==In an **allosteric** protein, binding at one site changes a different, distant site.== The word means “other shape”.",
-      "### 1. How it works\n>> A molecule binds at one site\n>> The protein changes shape\n>> Another site, far away, is changed",
-      "### 2. What acts on haemoglobin\nNone of these three binds at the haem, yet each changes how strongly the haems bind oxygen.\n- **Hydrogen ions**\n- **Carbon dioxide**\n- **2,3-bisphosphoglycerate** (2,3-BPG, also called 2,3-DPG), an organic phosphate made in red cells\n!! **Oxygen** acts allosterically too. Binding to one haem changes the affinity of the others. So haemoglobin releases oxygen where it is most needed."
+    1: [
+      'An allosteric protein is one in which the binding of a molecule at one site affects a different, distant site on the protein. The word means "other shape": the bound molecule changes the protein’s shape, and this shape change is transmitted to the other site.',
+      'Haemoglobin is the classic allosteric protein. Besides oxygen, it carries hydrogen ions and carbon dioxide, and it binds 2,3-bisphosphoglycerate (2,3-BPG, also called 2,3-DPG), an organic phosphate made in red cells. None of these binds at the haem, yet each changes how strongly the haems bind oxygen.',
+      'Oxygen itself acts allosterically on haemoglobin too: binding oxygen to one haem changes the affinity of the other haems. These allosteric effects let haemoglobin respond to the conditions in the tissues, releasing oxygen where it is most needed.',
     ],
-    "2": [
-      "==Haemoglobin has two shapes: **T** (tense) and **R** (relaxed).==",
-      "### 1. Compare them\n| | T state | R state |\n| **Name** | Deoxyhaemoglobin, *without* oxygen | Oxyhaemoglobin |\n| **Bonds between chains** | Many: hydrogen bonds, **salt bridges** and other weak forces | Many are broken |\n| **Affinity for oxygen** | **Low** | **High** |\n| **Bond at the α₁β₂ contact** | Tyrosine on α₁ with aspartate on β₂ | Aspartate on α₁ with asparagine on β₂ |\nSalt bridges are attractions between oppositely charged groups.",
-      "### 2. The two kinds of contact\n:: α₁ and β₁ (and α₂ and β₂) | Large, and changes little. | It holds each αβ pair together.\n:: α₁ and β₂ | The shape changes *here*. | The two αβ pairs rotate and slide across each other. | It is shaped like interlocking teeth (**dovetailed**), so only two positions are possible.\nThe molecule snaps between the two. There is no stable halfway state.",
-      "### 3. How oxygen causes the change\n>> Oxygen binds the iron\n>> The iron moves into the plane of the haem\n>> It pulls the proximal histidine and its helix\n>> The movement reaches the contacts between chains\n>> Salt bridges break\n>> The molecule moves to the **R** state"
+    2: [
+      'Haemoglobin exists in two main shapes. Deoxyhaemoglobin, without oxygen, has a tense (T) shape, held together by many bonds between the chains: hydrogen bonds, salt bridges (attractions between oppositely charged groups) and other weak forces. The T shape has a low affinity for oxygen. Oxyhaemoglobin has a relaxed (R) shape, in which many of those bonds have been broken; the R shape has a high affinity for oxygen.',
+      'The contacts between the chains are of two kinds. The contact between α₁ and β₁ (and α₂ and β₂) is large and changes little: it holds each αβ pair together. The contact between α₁ and β₂ is where the shape change happens. When oxygen binds, the two αβ pairs rotate relative to each other, and at this interface they slide across one another.',
+      'The interface is shaped like interlocking teeth (dovetailed), so it can only exist in two positions. In the T form, a tyrosine on α₁ forms a hydrogen bond with an aspartate on β₂.',
+      'In the R form, these bonds are broken, and a different pair forms instead, an aspartate on α₁ with an asparagine on β₂. The molecule snaps between the two positions, with no stable halfway state.',
+      'When oxygen binds to the iron, the iron moves into the plane of the haem, pulling the proximal histidine and its helix with it. This movement is passed on to the interfaces between the chains, breaking the salt bridges that held the T state together and pushing the whole molecule towards the R state.',
     ],
-    "3": [
-      "==Haemoglobin binds oxygen **cooperatively**: the first makes the next easier.==",
-      "### 1. Why the first is hard and the later ones easy\n>> First oxygen :: It must bind the T state. Breaking the bonds costs energy, so it binds weakly.\n>> Some bonds are broken\n>> The molecule moves towards the R state\n>> Later oxygens bind more easily",
-      "### 2. Myoglobin or haemoglobin?\n| | Myoglobin | Haemoglobin |\n| **Cooperative?** | No, it is a single chain | Yes |\n| **Affected by pH, carbon dioxide and 2,3-BPG?** | No | Yes. All three stabilise the **T** state. |\n| **Suits its role** | It stores oxygen and holds it until the cell is very short | It loads in the lungs and unloads in the tissues |"
+    3: [
+      'Myoglobin and haemoglobin both bind oxygen at a haem, but they behave very differently, and the difference comes from haemoglobin’s four chains.',
+      'Haemoglobin binds oxygen cooperatively: binding the first oxygen makes it easier to bind the next. The first oxygen has to bind to the T state, which has a low affinity and is held together by many bonds. Breaking those bonds costs energy, so the first oxygen binds weakly. But each oxygen that binds breaks some of the bonds and pushes the molecule towards the high-affinity R state, so the later oxygens bind more easily. Myoglobin, a single chain, shows no cooperativity.',
+      'Haemoglobin is also affected by pH and carbon dioxide, and regulated by 2,3-BPG, because all three stabilise its T state. Myoglobin is not affected by any of these. These differences suit their roles: myoglobin stores oxygen and holds it until the cell is very short, while haemoglobin must load oxygen in the lungs and unload it in the tissues.',
     ],
-    "4": [
-      "==The **oxygen dissociation curve** shows how saturation depends on the partial pressure of oxygen.== Saturation is the fraction of binding sites that hold oxygen.",
-      "### 1. The two curves\n| | Myoglobin | Haemoglobin |\n| **Shape** | **Hyperbolic**. It rises steeply, then levels off. | **Sigmoid** (S-shaped), because of cooperativity |\n| **P50** | About **1 torr** | About **26 torr** |\n| **Affinity** | Very high | Lower. The curve lies to the *right*. |\n**P50** is the pressure at which half the sites are occupied.",
-      "### 2. What happens in the body\n| | Lungs, about 100 torr | Working muscle, about 20 torr |\n| **Myoglobin** | Almost full | Still almost full, so it releases almost *none* |\n| **Haemoglobin** | Nearly full | Much less full, so it releases a *large part* |\nThe P50 of haemoglobin lies between the two pressures, on the steep part of the curve. This is just right for loading and unloading.",
-      "!! Myoglobin has the higher affinity at *every* pressure. So it can take oxygen from haemoglobin in the muscle capillaries."
-    ]
+    4: [
+      'The oxygen dissociation curve shows how the fraction of binding sites occupied by oxygen (the saturation) depends on the partial pressure of oxygen. It is the best way to see the difference between myoglobin and haemoglobin.',
+      'Myoglobin’s curve is hyperbolic: it rises steeply even at very low oxygen pressures and then levels off. Its P50, the pressure at which half the sites are occupied, is about 1 torr, very low, meaning myoglobin has a very high affinity for oxygen. Haemoglobin’s curve is sigmoid (S-shaped), because of cooperativity, and lies to the right, with a P50 of about 26 torr.',
+      'Now consider the oxygen pressures in the body: about 100 torr in the lungs and about 20 torr in the capillaries of working muscle. Myoglobin would be almost fully saturated at both pressures, so it would pick up oxygen in the lungs but release almost none in the tissues. Haemoglobin is nearly saturated at 100 torr, but at 20 torr it is much less saturated, so it releases a large part of its oxygen. Its P50 lies between the two pressures, on the steep part of the curve, which is exactly what is needed for loading in the lungs and unloading in the tissues.',
+      'Myoglobin, in turn, has a higher affinity than haemoglobin at every pressure, so it can take oxygen from haemoglobin in the muscle capillaries and hold it for the muscle’s use.',
+    ],
   },
-  "oxygen-carriers-4": {
-    "0": [
-      "==**The Bohr effect:** a fall in pH or a rise in carbon dioxide makes haemoglobin hold oxygen *less* strongly.== The curve shifts to the **right**. Myoglobin shows no such effect.",
-      "### 1. In the tissues and in the lungs\n| | Active tissues | Lungs |\n| **Carbon dioxide** | High | Falls, as it is breathed out |\n| **pH** | Low | Rises |\n| **Curve** | Shifts **right** | Shifts **left** |\n| **Haemoglobin** | *Releases* more oxygen | *Loads* more oxygen |\nSo the tissues that work hardest automatically get more oxygen.",
-      "### 2. The reverse: the Haldane effect\nBinding oxygen makes haemoglobin release hydrogen ions and carbon dioxide.\n!! Together, the two effects help oxygen and carbon dioxide to be exchanged in both the lungs and the tissues."
+  'oxygen-carriers-4': {
+    0: [
+      'Haemoglobin’s affinity for oxygen depends on the acidity and carbon dioxide level of its surroundings. A fall in pH (more hydrogen ions) or a rise in carbon dioxide shifts the dissociation curve to the right, meaning haemoglobin binds oxygen less strongly. This is the Bohr effect. Myoglobin shows no such effect.',
+      'This is exactly what the body needs. Active tissues produce carbon dioxide and acid, so the blood in their capillaries has a low pH and a high carbon dioxide level. There, the curve shifts to the right and haemoglobin releases more oxygen, so the tissues working hardest automatically receive more oxygen.',
+      'In the lungs, carbon dioxide is breathed out, so its level falls and the pH rises. The curve shifts to the left, and haemoglobin’s affinity increases, so it loads oxygen more completely. The reverse relationship, in which binding oxygen makes haemoglobin release hydrogen ions and carbon dioxide, is the Haldane effect. Together, they mean that oxygen and carbon dioxide help each other to be exchanged in both the lungs and the tissues.',
     ],
-    "1": [
-      "==The Bohr effect works because some groups on haemoglobin hold hydrogen ions *more strongly in the T state*.== There they form salt bridges that stabilise it.",
-      "### 1. Which groups count?\n| Group | In the tissues | In the lungs | Does it help? |\n| **Too basic** | Holds hydrogen ions | Still holds them | No |\n| **Too acidic** | Never binds them | Never binds them | No |\n| **Just the right range** | Binds them | Releases them | **Yes** |",
-      "### 2. A second benefit\nBy binding hydrogen ions in the tissues, these groups act as a **buffer**. They keep the pH of the blood steady as acid is made."
+    1: [
+      'The Bohr effect works because certain chemical groups on haemoglobin can pick up or release hydrogen ions, and their tendency to do so depends on whether haemoglobin is in the T or R state. In the T state (deoxyhaemoglobin), these groups bind hydrogen ions more strongly, because they form salt bridges that stabilise the T state.',
+      'Not every group that can bind hydrogen ions contributes. Groups that are too basic bind hydrogen ions so strongly that they stay protonated even in the lungs, so they never release them. Groups that are too acidic never bind hydrogen ions at all, even in the tissues.',
+      'Only groups whose binding strength lies in just the right range can bind hydrogen ions in the tissues and release them in the lungs, and these groups are responsible for the Bohr effect. By binding hydrogen ions in the tissues, they also act as a buffer, helping to keep the pH of the blood steady as acid is produced.',
     ],
-    "2": [
-      "==**2,3-BPG** binds only to *deoxyhaemoglobin* and holds it in the **T** state.== It is a small, highly negatively charged molecule made in red cells.",
-      "### 1. Where it binds\nOne molecule binds each haemoglobin, in the central cavity *between the two β chains*. Each β chain has three positive groups there.\n- The amino group at the start of the chain (with histidine NA2)\n- **Lysine 82**\n- **Histidine 143**\nThese **six** positive charges hold the negative 2,3-BPG.",
-      "### 2. Why only in the T state?\n:: T state | The cavity is wide. | 2,3-BPG fits and cross-links the two β chains.\n:: R state | The β chains move closer. | The cavity is narrow, so 2,3-BPG no longer fits.",
-      "!! Oxygen and 2,3-BPG are **mutually exclusive**. When 2,3-BPG is bound, oxygen binds less readily. Red cells have about as much 2,3-BPG as haemoglobin, so its effect is large."
+    2: [
+      '2,3-Bisphosphoglycerate (2,3-BPG) is a small, highly negatively charged molecule made in red cells. One molecule binds to each haemoglobin molecule, in a cavity at the centre of the molecule, between the two β chains.',
+      'The cavity is lined with positively charged groups, three from each β chain: the amino group at the start of the chain (and the histidine NA2), lysine 82 and histidine 143. These six positive charges attract the negative charges of 2,3-BPG, holding it in place.',
+      'The cavity is wide only in the T state. When haemoglobin switches to the R state, the β chains move closer together, narrowing the cavity so that 2,3-BPG no longer fits. So 2,3-BPG binds only to deoxyhaemoglobin, and by cross-linking the two β chains it stabilises the T state. Binding oxygen and binding 2,3-BPG are mutually exclusive: when 2,3-BPG is bound, oxygen binds less readily. Red cells contain about as much 2,3-BPG as haemoglobin, so it has a large effect.',
     ],
-    "3": [
-      "==Without 2,3-BPG, haemoglobin would release *no* oxygen to the tissues.==",
-      "### 1. The effect in numbers\n| | Without 2,3-BPG | With 2,3-BPG |\n| **P50** | About 1 torr, almost like myoglobin | About **26 torr**, a 26-fold drop in affinity |\n| **In the tissues, at about 26 torr** | Fully saturated | About half saturated |\n| **Oxygen released** | None | **Half** |",
-      "### 2. The body adjusts it\n>> Oxygen is short :: High altitude, chronic lung disease or anaemia\n>> (within a day or two) Red cells make more 2,3-BPG\n>> The curve shifts further right\n>> More oxygen is released",
-      "### 3. Stored blood\nBlood stored for transfusion slowly *loses* its 2,3-BPG. Its haemoglobin holds oxygen more tightly until the transfused red cells rebuild their supply."
+    3: [
+      'Without 2,3-BPG, haemoglobin would bind oxygen almost as tightly as myoglobin, with a P50 of about 1 torr. With 2,3-BPG, its P50 rises to about 26 torr, a 26-fold drop in affinity.',
+      'This matters enormously. In the capillaries of the tissues, the oxygen pressure is about 26 torr. Without 2,3-BPG, haemoglobin would remain fully saturated at this pressure and release no oxygen to the tissues. With 2,3-BPG, it is only about half saturated at this pressure, so it releases half its oxygen. 2,3-BPG is thus essential for oxygen delivery.',
+      'The body adjusts the amount of 2,3-BPG to its needs. When oxygen is in short supply, for example at high altitude, in chronic lung disease or in anaemia, red cells make more 2,3-BPG within a day or two. This shifts the curve further to the right, so more oxygen is released to the tissues. Conversely, blood stored for transfusion gradually loses its 2,3-BPG, so its haemoglobin holds on to oxygen more tightly, until the transfused red cells rebuild their supply.',
     ],
-    "4": [
-      "==**Fetal haemoglobin (HbF)** binds oxygen more tightly than the mother’s, so oxygen crosses the placenta to the fetus.==",
-      "### 1. Adult and fetal haemoglobin\n| | HbA | HbF |\n| **Chains** | α₂β₂ | **α₂γ₂** |\n| **Position 143 (H21)** | **Histidine**, positive | **Serine**, no positive charge |\n| **Holds 2,3-BPG** | Strongly | Weakly |\n| **Oxygen affinity** | Lower | **Higher** |\n| **Curve** | | To the *left* of the mother’s |",
-      "### 2. Step by step\n>> Fewer positive charges in the cavity\n>> Less 2,3-BPG binds\n>> Higher oxygen affinity\n>> At the placenta the mother’s haemoglobin releases oxygen, and the fetal one takes it\nAfter birth, γ chains are slowly replaced by β chains."
-    ]
+    4: [
+      'Before birth, the fetus must obtain its oxygen from its mother’s blood across the placenta. For oxygen to move from the mother’s haemoglobin to the fetus’s, the fetal haemoglobin must bind oxygen more tightly. Fetal haemoglobin (HbF) achieves this with a different chain: instead of two β chains, it has two γ chains, so it is α₂γ₂.',
+      'The key difference is at one position in the 2,3-BPG-binding cavity. In the β chain of adult haemoglobin, position 143 (H21) is histidine, which carries a positive charge and helps hold 2,3-BPG. In the γ chain, this position is serine, which has no positive charge. With fewer positive charges in the cavity, 2,3-BPG binds less strongly to fetal haemoglobin.',
+      'Since 2,3-BPG lowers oxygen affinity, binding less of it means fetal haemoglobin has a higher affinity for oxygen, and its dissociation curve lies to the left of the mother’s. At the oxygen pressures of the placenta, the mother’s haemoglobin releases oxygen and the fetal haemoglobin takes it up. After birth, γ chains are gradually replaced by β chains, and adult haemoglobin takes over.',
+    ],
   },
-  "oxygen-carriers-5": {
-    "0": [
-      "==In the **thalassaemias**, one kind of globin chain is made too slowly or not at all.== The body normally makes α and β chains in exactly matched amounts.",
-      "### 1. Thalassaemia or sickle cell disease?\n:: Thalassaemia | Too little of a *normal* chain.\n:: Sickle cell disease | An *abnormal* chain.",
-      "### 2. How the extra chain does harm\n>> Unpaired chains cannot form stable haemoglobin\n>> They clump inside developing red cells and damage their membranes\n>> Many cells die in the marrow before release :: **Ineffective erythropoiesis**\n>> The marrow expands to try to compensate",
-      "### 3. Where it is common\nIt is commonest from the Mediterranean, through Africa and the Middle East, to India and Southeast Asia. This is the old range of **falciparum malaria**.\n!! Carriers are partly protected against severe malaria. So the genes became frequent there, like the sickle cell gene."
+  'oxygen-carriers-5': {
+    0: [
+      'Adult haemoglobin is built from two α chains and two β chains, and the body normally makes the two kinds in exactly matched amounts. The thalassaemias are inherited conditions in which one kind of chain is made too slowly or not at all. They are not caused by an abnormal chain, as in sickle cell disease, but by too little of a normal one.',
+      'The harm comes as much from the chain that is in excess as from the one that is missing. Unpaired chains cannot form stable haemoglobin, so they clump and precipitate inside the developing red cells, damaging their membranes. Many of these cells are destroyed in the marrow before they are ever released, a process called ineffective erythropoiesis. The marrow then expands in an attempt to compensate.',
+      'The genes for thalassaemia are commonest in a band from the Mediterranean through Africa and the Middle East to India and Southeast Asia, matching the old range of falciparum malaria. Carriers are partly protected against severe malaria, so the genes became frequent there, in the same way as the sickle cell gene.',
     ],
-    "1": [
-      "==**Alpha thalassaemia** usually comes from *deleting* α genes. The more are lost, the worse it is.== Each person has **four**, two on each copy of **chromosome 16**.",
-      "### 1. Count the lost genes\n| Genes lost | Result |\n| **1** | No illness |\n| **2** | A mild trait, with small red cells but little anaemia |\n| **3** | **Haemoglobin H disease** |\n| **4** | **Hydrops fetalis**. The fetus dies in the womb. |",
-      "### 2. Losing three\n>> Too few α chains\n>> Extra β chains join in fours :: **Haemoglobin H (HbH)**\n>> It is unstable and holds oxygen too tightly\n>> Cells break down :: Moderate anaemia, an enlarged liver and spleen, and jaundice",
-      "### 3. Losing all four\n>> No α chains at all\n>> The fetus makes **Hb Barts** from four γ chains\n>> It holds oxygen so tightly that it cannot release it\n>> Severe swelling"
+    1: [
+      'Each person has four α-globin genes, two on each copy of chromosome 16, and alpha thalassaemia usually results from deleting some of them. The more genes are lost, the worse the condition. Losing one gene causes no illness. Losing two gives a mild trait with small red cells but little anaemia.',
+      'Losing three genes leaves too few α chains, so the surplus β chains group into fours, forming haemoglobin H. ==HbH holds oxygen too tightly and is unstable, so the cells break down, giving moderate anaemia, an enlarged liver and spleen, and jaundice.== Losing all four genes means no α chains can be made at all. Before birth the fetus forms Hb Barts from four γ chains, which binds oxygen so tightly it cannot release it to the tissues, so the fetus develops severe swelling, hydrops fetalis, and dies in the womb.',
     ],
-    "2": [
-      "==**Beta thalassaemia** usually comes from small **point mutations**, not deletions.== Each person has two β genes, so the severity depends on both.\n- **β⁺:** The gene still makes a little β chain.\n- **β⁰:** The gene makes none.",
-      "### 1. The three forms\n| Form | Genes | What happens |\n| **Trait (minor)** | One normal | The person is usually well, with mild anaemia and small red cells |\n| **Intermedia** | Two mildly reduced | Moderate anaemia. No regular transfusion is needed. |\n| **Major (Cooley’s anaemia)** | Two severely affected | Almost no normal adult haemoglobin. Transfusion is needed for life. |",
-      "!! The trait is easily mistaken for **iron deficiency**. But iron is normal, and **HbA₂ is raised**. This is the key test.",
-      "### 2. The major form\n>> In the first year, fetal haemoglobin declines\n>> Severe anaemia\n>> The marrow expands enormously :: The skull and facial bones thicken || Blood is made outside the marrow :: In the liver and spleen\n>> Regular transfusion for life\n>> **Iron builds up** in the heart, liver and endocrine glands\n>> Heart failure || Diabetes || Growth problems"
+    2: [
+      'Beta thalassaemia usually comes from small point mutations rather than deletions. Some mutated genes still make a little β chain, written β⁺, and others make none, written β⁰. Because each person has two β genes, the severity depends on what both carry.',
+      'With one normal gene, the trait or minor form, a person is usually well, with mild anaemia and small red cells. It is easily mistaken for iron deficiency, but iron levels are normal and HbA₂ is raised, which is the key test. With two mildly reduced genes, the intermedia form gives moderate anaemia that does not need regular transfusion.',
+      'With two severely affected genes, the major form or Cooley’s anaemia, almost no normal adult haemoglobin is made. The child becomes severely anaemic in the first year as fetal haemoglobin declines. The marrow expands enormously, thickening the skull and facial bones, and blood is made outside the marrow in the liver and spleen. Regular transfusion is needed for life, and the iron it brings in builds up in the heart, liver and endocrine glands, eventually causing heart failure, diabetes and growth problems.',
     ],
-    "3": [
-      "==A few **rare variants** are worth recognising.==",
-      "### 1. The variants\n| Variant | What is different | Behaves like |\n| **Haemoglobin Lepore** | Part of a **δ** chain is fused to part of a **β** chain, from unequal crossing-over between neighbouring genes | β thalassaemia |\n| **Haemoglobin Constant Spring** | The α chain is too long by **31** amino acids, because its **stop codon** is mutated. It is unstable and made in small amounts. | α thalassaemia |\n| **Hereditary persistence of fetal haemoglobin** | The switch from γ to β chains after birth does not happen | Usually harmless |",
-      "!! The last one shows why raising **HbF** can soften the effects of β thalassaemia."
+    3: [
+      'A few rare variants are worth recognising. Haemoglobin Lepore contains an abnormal chain made of part of a δ chain fused to part of a β chain, which arises from unequal crossing-over between the neighbouring genes; it behaves like a β thalassaemia. Haemoglobin Constant Spring has an α chain that is too long, with 31 extra amino acids because its stop codon is mutated; it is unstable and made in small amounts, so it behaves like an α thalassaemia.',
+      'In hereditary persistence of fetal haemoglobin, the switch from γ to β chains after birth does not happen, so adults keep making fetal haemoglobin. This is usually harmless, and it shows why raising HbF can soften the effects of β thalassaemia.',
     ],
-    "4": [
-      "==Diagnosis starts with a full **blood count** and film. Treatment of the major form rests on regular **transfusion**.==",
-      "### 1. Diagnosis\n| Test | What it shows |\n| **Blood count and film** | Small, pale red cells and **target cells** |\n| **Iron studies** | They rule out iron deficiency |\n| **Electrophoresis**, with HbA₂ and HbF | Raised **HbA₂** suggests β trait. Very high **HbF** with *no* HbA suggests the major form. |",
-      "### 2. Treatment of the major form\n| Treatment | Why |\n| **Regular transfusion** | It keeps haemoglobin high enough for normal growth and switches off the overactive marrow |\n| **Desferrioxamine**, a chelating drug | The body cannot excrete transfused iron. The drug binds it so that it leaves in the urine. **Vitamin C** increases this. |\n| **Removing the spleen** | If it is enlarged and overactive |\n| **Hormone replacement** | For glands damaged by iron |\n| **Matched bone marrow transplant** | It can *cure* the disease |",
-      "### 3. Prevention\nTwo carriers have a **one in four** chance, in each pregnancy, of a child with the major form.\n- Screening and genetic counselling of couples at risk.\n- Antenatal diagnosis from fetal blood or DNA, so parents can make an informed choice."
-    ]
-  }
+    4: [
+      'Diagnosis starts with a full blood count and film, which show small, pale red cells and target cells. Iron studies rule out iron deficiency. Haemoglobin electrophoresis and measurement of HbA₂ and HbF identify the type: a raised HbA₂ suggests β thalassaemia trait, and a very high HbF with no HbA suggests the major form.',
+      'Treatment of the major form rests on regular transfusion, which keeps the haemoglobin high enough for normal growth and switches off the overactive marrow. Because transfused iron cannot be excreted, chelating drugs such as desferrioxamine are given to bind it so it can leave in the urine, and vitamin C increases this excretion. An enlarged, overactive spleen may be removed, and hormone replacement treats the glands damaged by iron. A matched bone marrow transplant can cure the disease.',
+      'Because two carriers have a one-in-four chance with each pregnancy of a child with the major form, prevention relies on screening and genetic counselling of couples at risk, and on antenatal diagnosis from fetal blood or DNA so that parents can make an informed choice.',
+    ],
+  },
 };

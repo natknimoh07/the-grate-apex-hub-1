@@ -1,359 +1,359 @@
 import type { Teaching } from '@/data/teaching/types';
 
 export const teaching: Teaching = {
-  "central-nervous-system-1": {
-    "0": [
-      "==The **nervous system** is the body’s *fast* communication network.==\n| **Nerves** | **Hormones** |\n| *Milliseconds* | Seconds to hours |\nSpeed lets us pull a hand from a flame, keep our balance and follow a conversation.",
-      "### 1. Three basic parts\n>> **Sensory** :: It gathers information from outside and inside the body\n>> **Integrative** :: It processes this, compares it with memories, and decides\n>> **Motor** :: It acts. Muscles contract or glands secrete.",
-      "### 2. Two divisions\n| **Central (CNS)** | **Peripheral** |\n| Brain and spinal cord | Nerves that join the CNS to the rest of the body |\n==Integration happens in the **CNS**.==\n- It interprets what we sense, so we perceive the world.\n- It organises reflexes and behaviour.\n- Its highest levels do learning, memory, thought, emotion and the *planning of movement*."
+  'central-nervous-system-1': {
+    0: [
+      'The nervous system is the body’s fast communication network. Hormones can carry messages too, but they take seconds to hours; nerves carry them in milliseconds, which is what allows us to pull a hand from a flame, keep our balance or follow a conversation.',
+      'Like any communication network, it has three basic parts. A sensory part gathers information about the outside world and the inside of the body. An integrative part processes this information, compares it with memories and decides what to do. A motor part carries out the decision by making muscles contract or glands secrete.',
+      'Anatomically, the system is divided into the central nervous system (CNS), the brain and spinal cord, and the peripheral nervous system, the nerves that connect the CNS to the rest of the body. The CNS is where integration happens. It receives and interprets sensory information, so that we perceive the world; it organises reflexes and behaviour; and at its highest levels it is responsible for learning, memory, thought, emotion and the planning of voluntary movement.',
     ],
-    "1": [
-      "==Four words tell you *what* you are looking at and *where* it is.== Each **neuron** has a *cell body* and long fibres (**axons**).",
-      "### 1. The four words\n| | **Outside the CNS** | **Inside the CNS** |\n| **Group of cell bodies** | **Ganglion** | **Nucleus** |\n| **Bundle of fibres** | **Nerve** | **Tract** |",
-      "### 2. More about each\n@@ **Ganglion** | Example: the **dorsal root ganglion**, a swelling on each spinal nerve root. It holds the cell bodies of *sensory* neurons.\n@@ **Nucleus** | Its cells share one job. Do not confuse it with the nucleus *of a cell*.\n@@ **Nerve** | Only fibres, *no* cell bodies\n@@ **Tract** | Fibres that travel together from one place to another. Fatty **myelin** looks white, so tracts form the **white matter**."
+    1: [
+      'The nervous system is made of neurons, and each neuron has a cell body and long fibres (axons). Anatomists use different names for groups of cell bodies and groups of fibres, depending on whether they lie inside or outside the CNS. Learning these four words makes descriptions of the nervous system much easier to follow.',
+      'A group of nerve cell bodies outside the CNS is called a ganglion. A good example is the dorsal root ganglion, a swelling on each spinal nerve root that contains the cell bodies of the sensory neurons. A group of nerve cell bodies inside the CNS, with a shared function, is called a nucleus (not to be confused with the nucleus of a cell).',
+      'A bundle of nerve fibres outside the CNS is a nerve. Nerves contain only fibres, not cell bodies. A bundle of fibres inside the CNS travelling together from one place to another is called a tract. Because nerve fibres are coated with fatty myelin, which looks white, tracts form the white matter of the brain and spinal cord.',
+      'So the pattern is simple: outside the CNS, cell bodies are in ganglia and fibres are in nerves; inside the CNS, cell bodies are in nuclei and fibres are in tracts.',
     ],
-    "2": [
-      "==The **sensory system** brings information *in*.==\n>> **Receptors** detect the stimulus\n>> **Nerve pathways** carry it\n>> **Brain areas** interpret it",
-      "### 1. Do we notice it?\n| *We notice* | *We never notice* |\n| Sight, hearing, taste, smell | Blood pressure |\n| Touch, temperature, pain | How full the lungs are |\n| Position of joints | Acidity, concentration and glucose of blood |\n| Movement of the head | |\nThe brain still uses the second group to adjust the body.",
-      "### 2. Receptors are **transducers**\nThey turn one form of energy into *electrical signals*. The energy may be mechanical, thermal, chemical or electromagnetic.\n@@ **Adequate stimulus** | The type a receptor is *most sensitive* to. Light for the eye, sound for the ear.\n@@ A strong stimulus of another kind | It may still work. So a blow to the eye makes us “see stars”.\n@@ **Receptive field** | The area of the body, or of what we see, that *one* sensory neuron covers\n@@ **Special senses** | Vision, hearing, smell, taste and balance. They have complex organs in the head."
+    2: [
+      'The sensory system is the part of the nervous system that brings in information. It has three components: receptors that detect stimuli, nerve pathways that carry the information, and areas of the brain that interpret it. Some of this information reaches consciousness: we see, hear, taste, smell and feel touch, temperature, pain, the position of our joints and the movement of our head. But much of it never does: the brain is constantly informed about blood pressure, lung inflation, blood acidity, concentration and glucose, and uses this information to adjust the body without our being aware of it.',
+      'Receptors are transducers: they convert one form of energy, mechanical, thermal, chemical or electromagnetic, into the electrical signals that nerves use. Each kind of receptor is especially sensitive to one type of stimulus, called its adequate stimulus: light for the eye, sound for the ear. A strong enough stimulus of another kind may still activate it, which is why a blow to the eye can make us "see stars".',
+      'Each sensory neuron collects information from a particular area of the body or of the visual field, its receptive field. The special senses, vision, hearing, smell, taste and balance, have their own complex sense organs in the head.',
     ],
-    "3": [
-      "==We can sort receptors by *what they detect*, or by *where the stimulus comes from*.==",
-      "### 1. By what they detect\n| Receptor | Responds to | Examples |\n| **Mechanoreceptors** | Pressing, stretching, bending | Touch and pressure in skin, stretch in muscles and vessels, hair cells of the ear |\n| **Thermoreceptors** | Change in *temperature* | Some for cold, others for warmth |\n| **Nociceptors** | *Damage*, physical or chemical | Pain receptors |\n| **Electromagnetic receptors** | *Light* | Rods and cones of the retina |\n| **Chemoreceptors** | *Chemicals* | Taste and smell. Inside: oxygen, carbon dioxide, acidity, concentration of body fluids. |",
-      "### 2. By where the stimulus is\n| Receptor | Senses | Examples |\n| **Teleceptors** | Things *far away* | Eye, ear |\n| **Exteroceptors** | What is *right outside* | Touch in skin |\n| **Interoceptors** | The *inside*, the organs | |\n| **Proprioceptors** | *Position and movement* of the body | Muscles, tendons, joints |"
+    3: [
+      'Sensory receptors are often classified by the kind of stimulus they detect. Mechanoreceptors respond to mechanical deformation: being pressed, stretched or bent. They include receptors for touch and pressure in the skin, stretch receptors in muscles and blood vessels and the hair cells of the ear.',
+      'Thermoreceptors respond to changes in temperature; some detect cold and others warmth. Nociceptors, or pain receptors, respond to damage to tissue, whether caused by physical or chemical agents. Electromagnetic receptors respond to light: these are the rods and cones of the retina. Chemoreceptors respond to chemicals, as in taste and smell, and inside the body they monitor oxygen, carbon dioxide, acidity, the concentration of body fluids and other aspects of its chemistry.',
+      'Receptors can also be classified by where their stimuli come from. Some sense things far away (teleceptors, such as the eye and ear); others sense the immediate external environment, such as touch receptors in the skin (exteroceptors); others sense the internal environment and the organs (interoceptors); and some sense the position and movement of the body itself (proprioceptors, in muscles, tendons and joints).',
     ],
-    "4": [
-      "==A stimulus does *not* fire the nerve directly. It first makes a small local change, the **generator potential** (or receptor potential).==",
-      "### 1. Compare the two\n| | **Generator potential** | **Action potential** |\n| **Size** | *Graded*. A stronger stimulus makes it larger. | *All-or-none*, always the same |\n| **Travels?** | *No*. It stays and fades. | *Yes*, to the CNS |",
-      "### 2. From stimulus to signal\n>> Generator potentials add together (**summate**)\n>> The total reaches **threshold** at the start of the nerve fibre\n>> An action potential fires\n>> It fires *again and again* while the potential stays above threshold",
-      "### 3. How does the brain know how *strong* it is?\nAll action potentials are the same size. So the nerve uses two other ways.\n:: More often | A bigger generator potential makes the nerve fire *more frequently*\n:: More fibres | A strong stimulus spreads, and *more receptors* are activated"
+    4: [
+      'A stimulus does not fire a sensory nerve directly. Instead, the receptor first produces a small local electrical change, called a generator (or receptor) potential. This change is graded: the stronger the stimulus, the larger the generator potential. Unlike an action potential, it is not all-or-none and does not travel; it stays where it is produced and fades away.',
+      'Generator potentials from repeated or overlapping stimuli add together (summate). When the total depolarisation reaches threshold at the start of the sensory nerve fibre, an action potential is fired, which travels along the nerve to the CNS. As long as the generator potential stays above threshold, the nerve keeps firing.',
+      'This raises a puzzle: since action potentials are all-or-none and always the same size, how does the nerve signal how strong a stimulus is? It does so in two ways. A stronger stimulus produces a larger generator potential, which makes the nerve fire action potentials more frequently. And a stronger stimulus spreads further, activating more receptors and so more nerve fibres. The brain interprets the frequency of firing and the number of active fibres as intensity.',
     ],
-    "5": [
-      "==If a stimulus stays the same, many receptors slowly respond *less*. This is **adaptation**.== So we stop noticing our clothes, or a smell in a room.",
-      "### 1. Fast or slow?\n| | **Rapidly adapting (phasic)** | **Slowly adapting (tonic)** |\n| **Fire** | When a stimulus *starts or changes*, then silent | *As long as* it lasts |\n| **Good for** | Change and movement, such as a brush on the skin | Things the body must always control |\n| **Examples** | Touch, smell | Stretch receptors for *blood pressure* and lung inflation. Some temperature and pain receptors. |\n!! If pressure receptors adapted fast, the brain would *lose track* of the blood pressure. Pain hardly adapts, because it warns of *continuing damage*.",
-      "### 2. Touch is not equally sharp everywhere\n| *Most* sensitive, very many receptors | *Least* sensitive, few |\n| Lips, fingertips | Back of the neck, back of the calf |"
+    5: [
+      'If a stimulus is held steady, many receptors gradually respond less, firing fewer action potentials over time even though the stimulus has not changed. This is called adaptation. It is why we soon stop noticing our clothes against our skin, or a smell in a room.',
+      'Receptors differ greatly in how fast they adapt, and this suits their function. Rapidly adapting (phasic) receptors fire when a stimulus starts or changes, then fall silent. Touch receptors and smell receptors adapt quickly; they are good at detecting change and movement, such as something brushing against the skin. Touch is also not equally sharp everywhere, because receptors are unevenly spread: the lips and fingertips have very many and are the most sensitive, whereas the back of the neck and the back of the calf have few and are the least sensitive.',
+      'Slowly adapting (tonic) receptors keep firing as long as the stimulus lasts, so they report the continuing state of things. This is essential for receptors that monitor conditions the body must control constantly, such as the stretch receptors that detect blood pressure and lung inflation. If these adapted quickly, the brain would lose track of the blood pressure. Some temperature and pain receptors also adapt slowly; pain receptors adapting little makes sense, because pain warns of continuing damage.',
     ],
-    "6": [
-      "==All nerve impulses are the *same*. What we feel depends on **where the signal arrives in the brain**.==\nThis is **Müller’s doctrine of specific nerve energies**, or the **labelled-line** principle. Each pathway goes to its own area. Activity there always gives the same feeling, whatever started it.",
-      "### 1. What follows from this\nIf you stimulate a pathway *anywhere* along its length, it feels as if it came from the *receptors*. Surgeons have seen this.\n| They stimulate | The patient |\n| Visual cortex | Sees flashes of light |\n| Touch area | Feels touch on one part of the body |",
-      "### 2. Two things it explains\n@@ A blow to the eye | Flashes of light\n@@ After an **amputation** | The person feels the *missing limb*. Its nerves still reach the same part of the brain."
-    ]
+    6: [
+      'All nerve impulses are the same: electrical signals of the same kind travelling along nerve fibres. So how does the brain know whether a signal means light, sound or pain? The answer is that it depends on where the signal arrives in the brain. Each sensory pathway connects to a particular area of the brain, and activity in that area is felt as a particular sensation, whatever started it. This principle is called Müller’s doctrine of specific nerve energies, or the labelled-line principle.',
+      'A striking consequence is that stimulating a sensory pathway anywhere along its length produces the same sensation as stimulating its receptors, and the sensation is felt as if it came from the receptors. Surgeons have found that stimulating the visual cortex makes patients see flashes of light, and stimulating the touch area makes them feel a touch on a particular part of the body.',
+      'This explains why a blow to the eye can produce flashes of light, and why after an amputation a person may feel sensations in the missing limb: the nerves that once came from the limb are still connected to the same part of the brain, so activity in them is felt as coming from the limb.',
+    ],
   },
-  "central-nervous-system-2": {
-    "0": [
-      "==A **reflex** is an *automatic, fast* response. It is the same each time, and we do not think about it.==\nExamples are pulling your hand from a hot pan, blinking when something comes near the eye, and the **knee jerk**. Reflexes protect us and leave the brain free.",
-      "### 1. The **reflex arc** has five parts\n>> **Receptor** :: It detects the stimulus\n>> **Afferent neuron** :: Sensory, to the CNS\n>> **Integrating centre** :: Brain or cord. One synapse or many interneurons.\n>> **Efferent neuron** :: Motor, out\n>> **Effector** :: A muscle or gland responds",
-      "### 2. The **Bell–Magendie law**\n| | **Dorsal root** (back) | **Ventral root** (front) |\n| **Fibres** | *Sensory* in | *Motor* out |\n| **If damaged** | Loss of *sensation* | *Paralysis* |"
+  'central-nervous-system-2': {
+    0: [
+      'A reflex is an automatic, rapid response to a particular stimulus that happens the same way each time, without our having to think about it. Pulling your hand away from a hot pan, blinking when something approaches your eye and the knee jerk are all reflexes. They protect us and handle routine adjustments quickly, leaving the brain free for other things.',
+      'Every reflex is carried out by a circuit called a reflex arc, which has five parts. A receptor detects the stimulus. An afferent (sensory) neuron carries the signal to the CNS. An integrating centre in the brain or spinal cord processes it; this may be a single synapse or a network of interneurons. An efferent (motor) neuron carries the command out. And an effector, a muscle or gland, carries out the response.',
+      'In the spinal cord, sensory fibres always enter through the dorsal (back) root, and motor fibres always leave through the ventral (front) root. This rule is known as the Bell–Magendie law, and it explains why damage to a dorsal root causes loss of sensation and damage to a ventral root causes paralysis.',
     ],
-    "1": [
-      "==The **muscle spindle** is a sense organ *inside* the muscle. It measures **length**.==",
-      "### 1. Two kinds of muscle fibre\n| **Extrafusal** | **Intrafusal** |\n| Most fibres. They do the *work*. | A few, in a capsule. They form the *spindle*. |\n| Large **α** motor neurons | Small **γ** motor neurons |\nSpindles lie *in parallel* with ordinary fibres, attached at each end. Stretch the muscle, and you stretch the spindle too.",
-      "### 2. Two kinds of intrafusal fibre\nThey are named by their nuclei.\n@@ **Nuclear bag** | Nuclei in a cluster, in a swollen middle\n@@ **Nuclear chain** | Nuclei in a row",
-      "### 3. Two kinds of sensory ending, round the middle\n| | **Primary (Ia)** | **Secondary (II)** |\n| **On** | *Both* kinds, in a spiral | Chain fibres |\n| **Sense** | Stretch, above all *how fast* length changes | The *length* itself |\n!! The γ supply lets the brain *adjust the sensitivity* of the spindle."
+    1: [
+      'To understand muscle reflexes, we first need to know about the muscle spindle, a sense organ inside the muscle that measures its length. A skeletal muscle contains two kinds of muscle fibre. Most are ordinary extrafusal fibres, which do the work of contraction. Scattered among them are small spindles, each containing a few specialised intrafusal fibres wrapped in a capsule. The spindles lie in parallel with the ordinary fibres, attached to them at each end, so when the muscle is stretched, the spindles are stretched too.',
+      'There are two kinds of intrafusal fibre, named after the arrangement of their nuclei: nuclear bag fibres, with nuclei clustered in a swollen middle, and nuclear chain fibres, with nuclei in a row. Wrapped around their middles are sensory nerve endings. Primary (Ia) endings spiral around both kinds of fibre and respond to stretch, especially to how fast the length is changing. Secondary (II) endings, on the chain fibres, respond mainly to the length itself.',
+      'The intrafusal fibres have their own motor supply, small γ (gamma) motor neurons, separate from the large α motor neurons that supply the ordinary fibres. As we will see, the γ supply lets the brain adjust the sensitivity of the spindle.',
     ],
-    "2": [
-      "==The **stretch reflex** is the *simplest* reflex. A stretched muscle **contracts**.== It is the basis of the knee jerk.",
-      "### 1. The knee jerk, step by step\n>> Tap the tendon below the kneecap\n>> The **quadriceps** is stretched for a moment, and its spindles too\n>> Primary endings fire\n>> **Ia fibres** to the spinal cord\n>> (one synapse) **α motor neurons** of the *same* muscle\n>> Quadriceps contracts, and the leg kicks",
-      "### 2. Why it is so fast\nThere is only *one synapse*, so it is **monosynaptic**.",
-      "### 3. What it is for\nIt keeps **muscle length steady**. If a load is added or the body sways, the muscle contracts against the stretch. This keeps our *posture*.",
-      "### 4. What doctors test\nThe knee jerk and ankle jerk check every part of the arc.\n- Sensory nerve\n- Segment of the spinal cord\n- Motor nerve\n- Muscle"
+    2: [
+      'The stretch reflex is the simplest reflex in the body, and it is the basis of the knee jerk that doctors test. When a doctor taps the tendon below the kneecap, the tendon is pushed in, briefly stretching the thigh muscle (the quadriceps). The muscle spindles inside are stretched with it.',
+      'The stretch distorts the primary nerve endings wrapped around the spindle fibres, which fire a burst of action potentials. These travel along the sensory (Ia) fibres into the spinal cord, where they connect directly with the α motor neurons supplying the same muscle. The motor neurons fire, and the quadriceps contracts, kicking the leg forward.',
+      'There is only one synapse in this circuit, between the sensory and the motor neuron, so the stretch reflex is monosynaptic, which makes it very fast. Its everyday purpose is to keep muscle length steady: if a muscle is stretched unexpectedly, for example when a load is added or the body sways, it automatically contracts to resist the stretch, which helps us keep our posture.',
+      'Testing reflexes such as the knee jerk and ankle jerk is a quick way for doctors to check that each part of the arc is intact:\n- The sensory nerve\n- The spinal cord segment\n- The motor nerve\n- The muscle.',
     ],
-    "3": [
-      "==The **γ motor neurons** let the brain set *how sensitive* the spindles are.==",
-      "### 1. How they work\n>> γ neurons fire\n>> The *two ends* of each intrafusal fibre contract\n>> The *middle* cannot contract, so it is pulled tight\n>> The sensory endings are stretched, as if the whole muscle was\n>> The spindle is *more sensitive*\nNow a further stretch makes it fire more, and the muscle contracts more strongly.\nγ activity also keeps the spindle tight as the muscle *shortens*. So it can report length all through a movement.",
-      "### 2. Who controls them?\n*Descending tracts* from the brain. Activity rises with **anxiety** or alertness. So some anxious people have brisk reflexes.\n@@ **Jendrassik manoeuvre** | The patient clenches the teeth or pulls hooked hands apart. γ discharge rises, and weak reflexes are *easier to see*."
+    3: [
+      'The spindle has its own motor supply, the γ motor neurons, which lets the brain set how sensitive the spindles are. When the γ neurons fire, the two ends of each intrafusal fibre contract. The middle part, where the sensory endings are, cannot contract itself, so it is pulled taut from both ends. This stretches the sensory endings, as if the whole muscle had been stretched.',
+      'The result is that the spindle becomes more sensitive. A spindle that is already partly stretched by γ activity fires more strongly when the muscle is stretched further, sending more signals to the α motor neurons and producing a stronger contraction. γ activity also keeps the spindle taut as the muscle shortens, so the spindle can keep reporting length throughout a movement.',
+      'γ activity is controlled by descending tracts from the brain. It increases with anxiety or alertness, which is why some anxious people have brisk reflexes. Doctors use this to their advantage: if a patient’s reflexes are hard to elicit, asking them to clench their teeth or pull their hooked hands apart (the Jendrassik manoeuvre) increases γ discharge and makes the reflexes easier to see.',
     ],
-    "4": [
-      "==When one muscle contracts, its *opponent must relax*. This is **reciprocal innervation**.== The opponent is called the **antagonist**. Without this, the two would fight each other.",
-      "### 1. Example: biceps and triceps\n@@ **Biceps** | Bends the elbow\n@@ **Triceps** | Straightens it\n>> Ia fibres from a stretched biceps\n>> They excite biceps motor neurons || They excite **inhibitory interneurons** :: These hold back triceps motor neurons\n>> Biceps contracts || Triceps relaxes",
-      "### 2. Why it matters\nIt is part of many reflexes and voluntary movements. It makes them *smooth and efficient*.\n!! Disease of the brain or cord upsets this balance. Movements become *stiff and clumsy*."
+    4: [
+      'Most movements are produced by pairs of muscles that work against each other, such as the biceps, which bends the elbow, and the triceps, which straightens it. For one muscle to contract effectively, its opponent (the antagonist) must relax; otherwise they would simply fight each other.',
+      'The spinal cord arranges this automatically. When the Ia fibres from a stretched muscle excite its own motor neurons, they also send branches to inhibitory interneurons, which inhibit the motor neurons of the antagonist. So as the biceps contracts in a stretch reflex, the triceps relaxes. This arrangement is called reciprocal innervation, and it makes movement smooth and efficient.',
+      'Reciprocal innervation is built into many reflexes and voluntary movements. It is one reason that disease of the brain or spinal cord, which upsets this balance, can make movements stiff and clumsy.',
     ],
-    "5": [
-      "==The **Golgi tendon organ** measures **tension**, the *force* of the muscle.== It lies in the tendon, where it joins the muscle. It is *in series* with the fibres, like a link in a chain. So it is stretched whenever the muscle pulls.",
-      "### 1. The **inverse stretch reflex**\n>> Very high tension :: A strong contraction or a powerful stretch\n>> Tendon organs fire strongly\n>> **Inhibitory interneurons** in the cord\n>> Motor neurons of the *same* muscle are held back\n>> The muscle *relaxes*\nIt protects muscle and tendon from tearing. It also shares the force evenly among the fibres.",
-      "### 2. Compare the two sense organs\n| | **Muscle spindle** | **Golgi tendon organ** |\n| **Arranged** | In *parallel* | In *series* |\n| **Senses** | *Length* | *Tension* |\n| **Muscle** | *Contracts* | *Relaxes* |"
+    5: [
+      'The Golgi tendon organ is a second sense organ in muscle, but it measures something different. It lies in the tendon, at the junction with the muscle, connected to a small group of muscle fibres. Because it is in series with the muscle fibres, like a link in a chain, it is stretched whenever the muscle pulls on the tendon, so it measures tension, the force the muscle is producing.',
+      'When the tension becomes very high, through a strong contraction or a powerful stretch, the tendon organs fire strongly. Their signals enter the spinal cord and, through inhibitory interneurons, inhibit the motor neurons of the same muscle. The muscle relaxes.',
+      'This is called the inverse stretch reflex, because its effect is the opposite of the stretch reflex: instead of contracting, the muscle relaxes. It is a protective mechanism that stops a muscle from tearing itself or its tendon by producing too much force. It also helps distribute force evenly among the muscle fibres.',
+      'The comparison between the two sense organs is worth remembering: the muscle spindle is in parallel with the muscle fibres, senses length and makes the muscle contract; the Golgi tendon organ is in series, senses tension and makes the muscle relax.',
     ],
-    "6": [
-      "==**Muscle tone** is the slight, steady resistance you feel when you move a *relaxed* limb.==\nIt comes partly from the elastic muscle. But mostly it comes from *reflexes*. Spindles always send signals that keep a few motor units active.",
-      "### 1. Too little or too much\n| | **Hypotonia** (flaccidity) | **Hypertonia** |\n| **Limb** | *Floppy* | *Stiff* |\n| **Why** | The reflex arc is *broken*, or disease of the cerebellum | In **spasticity**, the brain’s control is lost and stretch reflexes are *overactive* |\n| **Example** | Damaged peripheral nerve or motor neurons | After a *stroke* |\nNormal tone is called **normotonic**.",
-      "### 2. The **withdrawal reflex**\n>> You touch something painful\n>> A chain of interneurons\n>> Muscles that *bend* the limb are excited || Muscles that *straighten* it are held back\n>> The limb pulls away\nIt uses several synapses, so it is **polysynaptic**."
-    ]
+    6: [
+      'Even at rest, a healthy muscle is not completely slack. If you move a relaxed limb, you feel a slight, steady resistance. This resistance to stretch is muscle tone. It comes partly from the elastic properties of the muscle, but mostly from a low level of reflex activity: the muscle spindles continuously send signals that keep a few motor units active.',
+      'Doctors grade muscle tone as normal (normotonic), reduced (hypotonic) or increased (hypertonic). Hypotonia, or flaccidity, means the limb feels floppy; it occurs when the reflex arc is broken, for example when a peripheral nerve or the motor neurons are damaged, or in disease of the cerebellum. Hypertonia means the limb is stiff; one form, spasticity, occurs when the brain’s control over the spinal reflexes is lost, as after a stroke, so the stretch reflexes become overactive.',
+      'Another important spinal reflex is the withdrawal reflex: touching something painful makes the limb pull away, through a chain of interneurons that excite the muscles that bend the limb and inhibit those that straighten it. Because it involves several synapses, it is polysynaptic.',
+    ],
   },
-  "central-nervous-system-3": {
-    "0": [
-      "==**Somatic sensations** come from the *body*, not from the special senses of the head.==",
-      "### 1. Three groups\n| Group | From | Examples |\n| **Cutaneous** | Skin | Touch, pressure, vibration, warmth, cold, pain |\n| **Deep** | Muscles, tendons, joints | Position, movement, deep pain |\n| **Visceral** | Organs | Full stomach or bladder, visceral pain |\nEach kind has its own receptors, its own pathway and its own brain area. All of them enter the cord by the **dorsal roots** and **dorsal horn**.",
-      "### 2. Three kinds of fibre\n| Fibre | Size and myelin | Speed | Carries |\n| **Aβ** | Large, myelinated | *Fastest* | Touch, pressure |\n| **Aδ** | Small, myelinated | Slower | Some touch, temperature, *sharp* pain |\n| **C** | Thinnest, *no* myelin | *Slowest* | *Slow* pain, temperature |\n!! Stub your toe, and you feel a *sharp* pain first, then a slow ache."
+  'central-nervous-system-3': {
+    0: [
+      'Somatic sensations are the sensations from the body, as opposed to the special senses of the head. They come in three groups. Cutaneous sensations come from the skin: touch, pressure, vibration, warmth, cold and pain. Deep sensations come from muscles, tendons and joints: the position and movement of the body and deep pain. Visceral sensations come from the internal organs, such as fullness of the stomach or bladder, and visceral pain.',
+      'Each kind of sensation has specialised receptors that convert the stimulus into action potentials, a dedicated pathway to the brain, and a particular area of the brain that receives it. All of these sensations enter the spinal cord through the dorsal roots and dorsal horn.',
+      'The nerve fibres carrying them differ in size and myelination, which determines how fast they conduct. Large, myelinated Aβ fibres conduct fastest and carry touch and pressure. Small myelinated Aδ fibres conduct more slowly and carry some touch, temperature and sharp pain. The thinnest, unmyelinated C fibres conduct slowest and carry slow pain and temperature. These differences explain why, when you stub your toe, you feel a sharp pain first and then a slower, aching one.',
     ],
-    "1": [
-      "==The **dorsal column pathway** (lemniscal pathway) carries *precise* sensation. It crosses in the **medulla**.==\nThere are two main pathways to the brain. They carry different things and cross at different levels. This is the first.",
-      "### 1. What it carries\n- **Fine touch**: exactly where, and how strong\n- **Vibration**\n- **Proprioception**: where our joints and limbs are",
-      "### 2. Its route\n>> Large sensory fibres enter the cord\n>> **Dorsal columns** :: Up on the *same* side, no crossing\n>> **Medulla** :: Synapse. The second neurons *cross*.\n>> **Medial lemniscus**\n>> **Thalamus** :: Third neurons start\n>> Somatic sensory cortex",
-      "### 3. Why it matters for movement\nWe must know where our limbs are to move well. Much of this also goes to the **cerebellum**.\n@@ **Sensory ataxia** | The pathway is damaged. Movements are clumsy and unsteady. It is *worse in the dark*, when the eyes cannot help."
+    1: [
+      'Sensations from the body reach the brain by two main pathways, which carry different kinds of information and cross to the other side of the CNS at different levels. The first is the dorsal column pathway, also called the lemniscal pathway. It carries information that must be precise: fine touch (exactly where and how strongly something touches us), vibration and proprioception, the sense of where our joints and limbs are.',
+      'Its large sensory fibres enter the spinal cord and turn upwards, ascending in the dorsal columns of the white matter on the same side as they entered. They travel all the way to the medulla without crossing. There they synapse, and the second neurons cross to the opposite side and ascend in a tract called the medial lemniscus to the thalamus. From there, third neurons project to the somatic sensory cortex.',
+      'Because it carries proprioception, the dorsal column system is essential for coordinated movement. Much of the proprioceptive information also goes to the cerebellum. When these pathways are damaged, the person cannot sense the position of their limbs, and their movements become clumsy and unsteady, a condition called sensory ataxia, which gets worse in the dark, when they cannot use their eyes to compensate.',
     ],
-    "2": [
-      "==The **spinothalamic pathway** (anterolateral) carries *less precise* sensation. It crosses in the **spinal cord**.==",
-      "### 1. What it carries\n- Pain and temperature\n- Crude touch and pressure\n- Itch and tickle\n- Sexual sensations",
-      "### 2. Its route\n>> Fibres enter the **dorsal horn** :: They synapse almost at once\n>> The second neurons *cross* within a segment or two\n>> Up in the **anterolateral** white matter\n>> Thalamus\n>> Cortex",
-      "### 3. Its two parts\n| **Lateral** tract | **Ventral (anterior)** tract |\n| *Pain and temperature* | *Crude touch* |",
-      "### 4. Touch travels in *both* pathways\nFine touch is in the dorsal columns, and crude touch is here.\n!! So damage to *one* pathway usually leaves some touch. Only extensive cord damage takes it all away."
+    2: [
+      'The second pathway is the spinothalamic, or anterolateral, pathway. It carries sensations that need less precision: pain, temperature, crude touch and pressure, itch, tickle and sexual sensations.',
+      'Its sensory fibres enter the dorsal horn and synapse almost immediately. The second neurons then cross to the opposite side of the spinal cord, within a segment or two of where the fibres entered, and ascend in the anterolateral part of the white matter to the thalamus, and from there to the cortex. So, unlike the dorsal columns, this pathway crosses in the spinal cord, not in the brainstem.',
+      'It has two parts. The lateral spinothalamic tract carries pain and temperature, and the ventral (anterior) spinothalamic tract carries crude touch.',
+      'Notice that touch travels in both pathways: fine touch in the dorsal columns and crude touch in the spinothalamic tract. That is why a person with damage to only one pathway usually still feels touch; only extensive damage to the cord abolishes it completely.',
     ],
-    "3": [
-      "==The two pathways cross at *different levels*. So the pattern of loss tells us *where the cord is damaged*.==",
-      "### 1. Damage to the **right half** of the cord\nThis is **Brown-Séquard syndrome**. Below the injury we find:\n| Lost | Side | Why |\n| **Fine touch, vibration, position** | *Right*, same side | They have *not yet* crossed |\n| **Pain, temperature** | *Left*, opposite side | They crossed *soon after entering* |\n| **Movement** (weakness) | *Right*, same side | Motor fibres *already* crossed in the brainstem |\n!! *Same side*: fine touch, vibration, position, movement. *Opposite side*: pain and temperature."
+    3: [
+      'The fact that the two sensory pathways cross at different levels has a very useful clinical consequence. It allows doctors to work out where damage to the spinal cord lies from the pattern of sensory loss.',
+      'Imagine an injury that damages exactly one half of the spinal cord, say the right side, at one level. The dorsal column fibres on the right side carry fine touch, vibration and position sense from the right side of the body, since they have not yet crossed; so these sensations are lost on the right side below the injury. The spinothalamic fibres on the right side, however, carry pain and temperature from the left side of the body, since they crossed soon after entering the cord; so pain and temperature are lost on the left side below the injury.',
+      'The motor pathways have already crossed in the brainstem, so the right side of the body is also weak below the injury. This combination, loss of fine touch, vibration, position sense and movement on the same side, with loss of pain and temperature on the opposite side, is called the Brown-Séquard syndrome.',
     ],
-    "4": [
-      "==The **somatic sensory cortex** is in the **postcentral gyrus** of the parietal lobe, just behind the central sulcus. It feels the *opposite* side of the body.==\nThere are two areas. **Area I** is the main one, and **area II** is smaller.",
-      "### 1. The body map: **sensory homunculus**, “little man”\nIt is *upside down*. Feet are at the top and the face at the bottom. It is also distorted, because size depends on the *number of receptors*.\n| *Huge* areas | *Small* areas |\n| Lips, tongue, fingers | Back, trunk |",
-      "### 2. If it is damaged\nFeeling is still there, but *crude*, because the **thalamus** can detect it. The person cannot:\n- Say exactly where it is\n- Judge fine differences in pressure or weight\n- Know an object by its shape and texture in the hand. This is **astereognosis**.",
-      "### 3. If the **somatic association areas** behind it are damaged\nThese areas join the information into one meaning.\n@@ **Amorphosynthesis** | The person is not aware of the *opposite side* of their body, and may not wash or dress it. Mostly with *right-sided* damage."
+    4: [
+      'Sensory information from the body finally reaches the somatic sensory cortex, which lies in the postcentral gyrus of the parietal lobe, just behind the central sulcus. Each side of the cortex receives sensation from the opposite side of the body. There are two areas: somatic sensory area I, the main one, and a smaller area II.',
+      'The body is mapped onto the cortex in an orderly way, but the map is upside down and distorted: the feet are at the top of the gyrus and the face at the bottom. The size of each body part on the map depends on how many receptors it has, not how big it is. The lips, tongue and fingers, which have many receptors and need fine discrimination, take up huge areas, while the back and trunk take up small areas. A figure drawn according to this map is called the sensory homunculus, "little man".',
+      'Much of what we know about this cortex comes from what is lost when it is damaged. A person with damage to it can still feel sensations crudely, because the thalamus can detect them, but cannot locate them precisely, judge fine differences in pressure or the weight of objects, or recognise objects by their shape and texture in the hand, which is called astereognosis.',
+      'Behind the sensory cortex, the somatic association areas integrate this information into a meaningful whole. When they are damaged, especially on the right side, a person may lose awareness of the opposite side of their body, failing to wash or dress it, a condition called amorphosynthesis.',
     ],
-    "5": [
-      "==Two kinds of skin receptor sense temperature. The brain *compares* them.== They lie just under the surface.\n| **Cold receptors** | **Warm receptors** |\n| Excited *below* normal skin temperature | Excited *above* it |\nTheir signals travel in the **lateral spinothalamic tract**.",
-      "### 1. They adapt only *partly*\n@@ Moderate temperatures | A warm bath feels hot at first, then less so\n@@ Extremes | The feeling *stays*, as a warning",
-      "### 2. When it becomes pain\n>> Skin above about **45 °C**\n>> Tissue begins to be damaged\n>> **Pain receptors** take over\n>> *Burning pain*, not heat\nExtreme cold becomes painful too."
-    ]
+    5: [
+      'We sense temperature with two kinds of receptor in the skin, just beneath its surface: cold receptors, which are excited by temperatures below the normal skin temperature, and warm receptors, excited by temperatures above it. We judge the temperature by comparing the activity of the two: the balance between them tells the brain how warm or cold the skin is. Their signals travel to the brain in the lateral spinothalamic tract.',
+      'Temperature receptors adapt partly: when you step into a warm bath, it feels hot at first, then less so. But they adapt only within a moderate range of temperatures; at extremes, the sensation persists, warning us of danger.',
+      'At very high or low temperatures, a different system takes over. When the skin is heated beyond about 45 °C, tissue begins to be damaged, pain receptors are activated and the sensation becomes burning pain rather than heat. Extreme cold similarly becomes painful.',
+    ],
   },
-  "central-nervous-system-4": {
-    "0": [
-      "==**Pain** is unpleasant but *essential*. It warns us that tissue is being damaged, and makes us stop it.==\nPeople born without pain have injuries and burns again and again. Some paralysed patients cannot feel discomfort from sitting still, so they get **pressure sores**.",
-      "### 1. Two types of pain\n| | **Fast pain** | **Slow pain** |\n| **Starts** | In a *fraction of a second* | A *second or more* later, then grows |\n| **Feels** | Sharp, pricking | Burning, aching, throbbing |\n| **Where** | *Well localised* | *Poorly* localised |\n| **Fibres** | **Aδ**, small, myelinated | **C**, thin, unmyelinated |\n| **From** | Mainly skin | Skin, *deep tissues and organs* |\n| **Example** | Needle prick, cut | Ongoing damage and *inflammation*. It can last long. |",
-      "### 2. Pain is also an *emotion*\nIt upsets us and makes us anxious. Its pathways connect to the **thalamus** and the areas for emotion."
+  'central-nervous-system-4': {
+    0: [
+      'Pain is unpleasant, but it is essential: it warns us that tissue is being damaged and makes us act to stop it. People born unable to feel pain suffer repeated injuries and burns, because nothing warns them. Even sitting still too long would damage the skin over our bones if discomfort did not make us shift our position; people who cannot feel this, such as some paralysed patients, develop pressure sores.',
+      'Pain comes in two types, carried by different nerve fibres. Fast pain is felt within a fraction of a second of an injury: a sharp, pricking, well-localised pain, such as from a needle prick or a cut. It is carried by small myelinated Aδ fibres, which conduct quickly. It is felt mainly in the skin and tells us exactly where the damage is.',
+      'Slow pain begins a second or more later and gradually increases. It is a burning, aching or throbbing pain, poorly localised, and it can last a long time. It is carried by thin unmyelinated C fibres, which conduct slowly, and it arises both from the skin and from deep tissues and organs. Slow pain is the kind associated with ongoing tissue damage and inflammation.',
+      'Pain is not only a sensation but also an emotion: it is distressing and makes us anxious. This is because pain pathways connect to the thalamus and the brain areas involved in emotion.',
     ],
-    "1": [
-      "==Pain receptors are just **free nerve endings**, with no special structure.==",
-      "### 1. Where they are\n| *Many* | *Fewer* |\n| Skin | Covering of bones, joint surfaces, artery walls, capsules of organs |\nIn deep tissues, extensive damage activates many endings and gives an *aching* pain.",
-      "### 2. They hardly adapt\nThey often become *more sensitive*, so pain can get worse with time. This makes sense, because it must protect us while the damage goes on.",
-      "### 3. What activates them\n- Mechanical damage\n- Extreme temperatures\n- Chemicals from damaged or inflamed tissue\n@@ The chemicals | **Bradykinin**, histamine, potassium, acids, proteolytic enzymes, **prostaglandins**\n!! **Aspirin** blocks the making of *prostaglandins*. So it relieves pain.",
-      "### 4. Two other causes\n@@ **Ischaemia** | Too little blood. Acid and other chemicals build up. A tight blood-pressure cuff hurts in this way.\n@@ **Muscle spasm** | It also squeezes the vessels and causes ischaemia"
+    1: [
+      'Pain receptors are simply free nerve endings, branching tips of sensory fibres with no special structure. They are plentiful in the skin and also found in deeper tissues, such as the covering of bones, joint surfaces, artery walls and the capsules of organs. Most deep tissues have fewer pain endings than the skin, but extensive damage activates many of them, producing an aching pain.',
+      'Unlike most receptors, pain receptors adapt very little. In fact, continued stimulation often makes them more sensitive, so pain may get worse with time. This makes sense: if pain faded while the damage continued, it would not protect us.',
+      'Pain receptors are activated by mechanical damage, extreme temperatures and chemicals. Damaged and inflamed tissues release chemicals that stimulate or sensitise them, including bradykinin, histamine, potassium, acids, proteolytic enzymes and prostaglandins. This explains why drugs such as aspirin, which block prostaglandin production, relieve pain.',
+      'Lack of blood flow (ischaemia) is a potent cause of pain, as anyone who has had a blood-pressure cuff left inflated knows: the tissue accumulates acid and other chemicals. Muscle spasm also causes pain, partly by squeezing the blood vessels and causing ischaemia.',
     ],
-    "2": [
-      "==Pain from the *skin* and pain from the *organs* feel very different.==",
-      "### 1. Compare them\n| | **Superficial** | **Deep and visceral** |\n| **Feels** | *Sharp* | *Dull, aching* |\n| **Where** | We know exactly | Hard to say |\n| **Comes with** | | Nausea, sweating, changes in blood pressure and heart rate |\nThe extra signs come because organ fibres travel with **autonomic nerves** and connect with autonomic centres.",
-      "### 2. What makes organs hurt?\n| *Not very sensitive* to | *Very sensitive* to |\n| Cutting, burning | Stretching |\n| | Spasm of smooth muscle |\n| | Chemical irritation |\n| | Ischaemia |\nSurgeons can cut the gut without pain. Organs have few pain endings, so the stimulus must be *widespread*.",
-      "### 3. Two more features\n- Muscles around contract by reflex. This gives the *rigid, guarded abdomen* of an inflamed organ.\n- It is often felt far from the organ. This is **referred pain**."
+    2: [
+      'Pain from the surface of the body and pain from deep tissues and internal organs feel quite different. Superficial pain, from the skin, is sharp and precisely located: we know exactly where it hurts.',
+      'Deep and visceral pain, from organs such as the gut, is dull, aching and hard to locate. It is often accompanied by nausea, sweating and changes in blood pressure and heart rate, because the sensory fibres from the organs travel alongside autonomic nerves and connect with autonomic centres.',
+      'Visceral pain also has its own triggers. The organs are not very sensitive to cutting or burning, and surgeons can cut the gut without the patient feeling pain. But they are very sensitive to stretching, to spasm of their smooth muscle, to chemical irritation and to ischaemia. Because organs have few pain endings, widespread stimulation is needed to produce pain. The surrounding muscles often contract reflexively, causing the rigid, guarded abdomen seen in inflammation of an abdominal organ. And visceral pain is often felt at a distance from the organ, as referred pain.',
     ],
-    "3": [
-      "==**Fast pain** has its own *direct* route with *few synapses*. So it is quick and precise.==",
-      "### 1. The route\n>> Pain receptor\n>> **Aδ fibre**, by the dorsal root\n>> **Dorsal horn** :: Synapse. The second neuron *crosses at once*.\n>> **Neospinothalamic tract** :: Part of the lateral spinothalamic tract. A few branches go to the **reticular formation**.\n>> **Thalamus**\n>> **Somatic sensory cortex** :: It locates the pain *exactly*",
-      "### 2. What follows from this\n@@ Few synapses | It is *fast*\n@@ The cortex | It is *precise*, so we know exactly where it hurts"
+    3: [
+      'Fast pain reaches the brain quickly through a dedicated pathway designed for speed and precise localisation. The pain receptor activates an Aδ fibre, which enters the spinal cord through the dorsal root and synapses in the dorsal horn.',
+      'The second neuron crosses immediately to the opposite side of the cord and ascends in the neospinothalamic tract, part of the lateral spinothalamic tract. It passes through the brainstem, sending a few branches to the reticular formation, and ends in the thalamus.',
+      'From the thalamus, signals go to the somatic sensory cortex, which can locate the pain precisely. So fast pain uses a direct route, with few synapses, from receptor to cortex, which gives it its speed and its precision.',
     ],
-    "4": [
-      "==**Slow pain** uses an *older, more spread-out* route with *many relays*.==",
-      "### 1. The route\n>> **C fibres** end in the *superficial* layers of the dorsal horn\n>> Relay neurons pass it to deeper layers\n>> The second neurons *cross*\n>> **Paleospinothalamic tract**\n>> *Most* end in the **brainstem** :: Reticular formation, roof of the midbrain, grey matter round the cerebral aqueduct || *Few* go straight to the **thalamus**",
-      "### 2. What follows from this\n@@ Many relays | The pain is *poorly localised*\n@@ Wide links in the brainstem | It *wakes* us and distresses us. So chronic pain disturbs sleep.",
-      "### 3. Its transmitter: **substance P**\n| Substance P | Slow pain |\n| Released slowly, builds up | Starts gradually and grows |\n| Removed slowly | *Lasts* after the stimulus stops |"
+    4: [
+      'Slow pain uses an older, more diffuse pathway. The C fibres enter the dorsal horn and end mainly in the superficial layers, from which relay neurons pass the signal to deeper layers.',
+      'The second neurons cross to the opposite side and ascend in the paleospinothalamic tract. Most of these fibres do not go straight to the thalamus; instead they end in the brainstem, in the reticular formation, the roof of the midbrain and the grey matter around the cerebral aqueduct. Only a small proportion reach the thalamus directly. Because of the many relays, slow pain is poorly localised, but its widespread connections in the brainstem make it very effective at arousing us and causing distress, which is why chronic pain disturbs sleep.',
+      'The transmitter at the C fibre endings in the cord is substance P. It is released slowly and builds up gradually, and is also removed slowly. This explains the features of slow pain: it starts gradually, increases in intensity with time and lasts after the stimulus has stopped.',
     ],
-    "5": [
-      "==The nervous system can **turn pain up or down**. So pain does not always match the injury.==\n| *Less* pain | *More* pain |\n| Soldiers wounded in battle may feel little until later | Anxiety |",
-      "### 1. The **gate control theory**\n>> You rub the sore area\n>> Large **touch fibres** are stimulated\n>> **Inhibitory interneurons** in the dorsal horn are active\n>> The “gate” *closes* on pain signals from the same area\n>> Less pain",
-      "### 2. What it explains\n- A child rubs or blows on a bump.\n- **Counter-irritants**, such as liniment, help.\n- **Acupuncture** and electrical nerve stimulation (**TENS**) help."
+    5: [
+      'The amount of pain we feel is not a fixed reflection of the injury. It varies with circumstances: soldiers wounded in battle sometimes feel little pain until later, while anxiety makes pain worse. This is because the nervous system can control the pain signals coming into it.',
+      'One way it does this is in the spinal cord. When large sensory fibres from touch receptors are stimulated, they activate inhibitory interneurons in the dorsal horn, which suppress the transmission of pain signals from the same area. The touch signals effectively "close a gate" on the pain signals, an idea known as the gate control theory.',
+      'This explains why rubbing an injured area eases the pain, why a child instinctively rubs or blows on a bump, and why counter-irritants such as liniment, and techniques such as acupuncture and electrical nerve stimulation (TENS), can relieve pain.',
     ],
-    "6": [
-      "==The brain makes its own *morphine-like* substances, the **endogenous opioids**.== They are **endorphins, enkephalins and dynorphins**. They bind the *same receptors* as morphine.",
-      "### 1. The chain that switches off pain\n>> Higher brain centres\n>> **Periaqueductal grey** :: Midbrain and upper pons\n>> **Raphe magnus nucleus** :: Lower pons and upper medulla\n>> **Dorsal horn** :: A pain-inhibiting complex of local interneurons\n>> They release **enkephalin**",
-      "### 2. What **enkephalin** does\n- It acts on the *incoming* pain fibres, so they release less transmitter.\n- It acts on the neurons that *receive* them.\n!! So the brain can stop pain *where it enters the cord*.",
-      "### 3. What this explains\n@@ Stress or excitement | Pain can be suppressed\n@@ **Morphine** | It works on the same receptors in the brainstem and cord\n@@ **Placebo effect** | A dummy treatment helps, and this system seems to be involved"
+    6: [
+      'The brain also has its own powerful system for suppressing pain, which works through natural morphine-like substances, the endogenous opioids: endorphins, enkephalins and dynorphins. These bind to the same receptors as morphine and other opioid drugs.',
+      'The system has three main parts that work in sequence. Neurons in the periaqueductal grey matter of the midbrain and upper pons, which receive input from higher brain centres, send signals down to the raphe magnus nucleus in the lower pons and upper medulla. From there, neurons descend to the dorsal horn of the spinal cord, where they activate a pain-inhibiting complex: local interneurons that release enkephalin.',
+      'Enkephalin blocks pain transmission by acting on the incoming pain fibres, reducing their release of transmitter, and on the neurons that receive them. So signals from the brain can switch off pain at the point where it enters the spinal cord.',
+      'This system explains how pain can be suppressed during stress or excitement, and how morphine works: it activates the same receptors in the brainstem and spinal cord. The placebo effect, where a dummy treatment relieves pain, also appears to involve this system.',
     ],
-    "7": [
-      "==Pain from an *organ* is often felt on the *body surface*, some distance away. This is **referred pain**.==",
-      "### 1. Examples\n| Organ | Felt in |\n| *Heart attack* | Left arm, jaw or neck |\n| *Gallbladder* | Right shoulder |",
-      "### 2. Why it happens\n>> Fibres from the organ and the skin enter the *same segment* of the cord\n>> They meet on the *same neurons*\n>> The brain is used to pain from skin\n>> It reads the signal as *skin* pain\n@@ **Dermatome** | The skin supplied by *one* spinal nerve root. Each organ develops with one segment, so its pain goes to that dermatome. The maps help to find the source.",
-      "### 3. **Headache** is usually referred pain too\nThe brain itself *cannot feel pain*. But the meninges, venous sinuses, tentorium and blood vessels can.\n| Causes *inside* the skull | Causes *outside* |\n| Inflammation of the meninges | Spasm of scalp and neck muscles |\n| Low CSF pressure, as after a lumbar puncture | Infection of the nasal sinuses |\n| Migraine | Eye problems |"
-    ]
+    7: [
+      'Pain from internal organs is often felt not in the organ but in a part of the body surface some distance away. This is referred pain. A classic example is the pain of a heart attack, which is often felt in the left arm, jaw or neck, and gallbladder pain felt in the right shoulder.',
+      'The usual explanation is that sensory fibres from the organ and from the skin area enter the same segment of the spinal cord and converge on the same neurons. The brain, which is used to receiving pain from the skin, misinterprets the signal as coming from the skin. Since each organ develops in the embryo with a particular segment of the cord, its pain is referred to the area of skin supplied by that segment, its dermatome. A dermatome is the area of skin supplied by the sensory fibres of a single spinal nerve root, and dermatome maps help doctors identify which organ or nerve root is the source of pain.',
+      'Headache is usually referred pain too. The brain tissue itself cannot feel pain, but the structures around it, the meninges, the venous sinuses, the tentorium and the blood vessels, are sensitive, and their pain is felt over the head. Causes inside the skull include inflammation of the meninges, low CSF pressure (as after a lumbar puncture) and migraine. Causes outside the skull include spasm of the scalp and neck muscles, infection of the nasal sinuses and eye problems.',
+    ],
   },
-  "central-nervous-system-5": {
-    "0": [
-      "==The CNS has two kinds of tissue: **grey matter** *processes*, and **white matter** *carries*.==",
-      "### 1. Compare them\n| | **Grey matter** | **White matter** |\n| **Made of** | Cell bodies, dendrites, *synapses* | Nerve *fibres*, mostly with **myelin**, which is pale |\n| **Job** | Neurons connect here: sensory, inter- and motor | Signals travel from place to place |\n| **In the brain** | Mostly *outside*, the **cerebral cortex** | Inside |\n| **In the spinal cord** | *Inside*, like a butterfly | *Outside*, the **tracts** |",
-      "### 2. Protection\nThree membranes, the **meninges**, wrap the brain and cord. **Cerebrospinal fluid** lies between them."
+  'central-nervous-system-5': {
+    0: [
+      'The CNS is made of two kinds of tissue that look different to the naked eye. Grey matter contains the nerve cell bodies, their dendrites and the synapses between neurons. This is where processing happens: where sensory neurons connect with interneurons, and interneurons with motor neurons. White matter consists of nerve fibres, most of them coated in fatty myelin, which gives it its pale colour. It carries signals from one place to another.',
+      'In the brain, the grey matter is mostly on the outside, as the cerebral cortex. In the spinal cord, the arrangement is reversed: a butterfly-shaped core of grey matter is surrounded by white matter, made up of the tracts that carry information up to and down from the brain.',
+      'Both the brain and the spinal cord are wrapped in three protective membranes, the meninges, with cerebrospinal fluid between them.',
     ],
-    "1": [
-      "==The **spinal cord** is a *pathway* and a *reflex centre*.==\n@@ Pathway | Sensory news goes *up* from most of the body below the head. Motor commands go *down* to the muscles.\n@@ Reflex centre | It can work *without the brain*",
-      "### 1. Where it ends\nIt starts at the base of the brainstem and ends at about **L2**. Below this there are only *nerve roots*.\n!! So a **lumbar puncture** needle goes in *below* this level, and the cord is safe.",
-      "### 2. In and out at each level\n>> Sensory cell body in the **dorsal root ganglion**, just outside the cord\n>> **Dorsal root**\n>> Grey matter :: Directly, or through interneurons\n>> Motor cell body in the **ventral horn**\n>> **Ventral root**\n>> Muscle"
+    1: [
+      'The spinal cord has two main roles. It is a pathway, carrying sensory information up from most of the body below the head to the brain, and motor commands down from the brain to the muscles. And it is a centre for reflexes, which it can carry out without the brain.',
+      'It begins at the base of the brainstem and runs down inside the vertebral column, ending at about the level of the second lumbar vertebra. Below that, the canal contains only the nerve roots going to lower levels. This is why a needle can be safely inserted below this level to sample CSF in a lumbar puncture.',
+      'At each level, nerves connect with the cord. A sensory neuron’s cell body sits in a dorsal root ganglion just outside the cord. Its fibre enters the cord through the dorsal root and connects in the grey matter, directly or through interneurons, with motor neurons. The motor neuron’s cell body lies in the ventral horn of the grey matter, and its fibre leaves the cord through the ventral root to reach the muscle.',
     ],
-    "2": [
-      "==Each **spinal nerve** is *mixed*. A dorsal (sensory) and a ventral (motor) root join to form it.==",
-      "### 1. There are **31 pairs**\n| Region | Pairs |\n| **Cervical** | 8 |\n| **Thoracic** | 12 |\n| **Lumbar** | 5 |\n| **Sacral** | 5 |\n| **Coccygeal** | 1 |\nEach leaves through a gap between two vertebrae.",
-      "### 2. The trick in the numbers\nThere are *7* cervical vertebrae but *8* cervical nerves.\n@@ **C1 to C7** | They leave *above* their vertebrae. C1 is between the first vertebra and the skull.\n@@ **C8** | It leaves below the seventh cervical vertebra\n@@ All the rest | *Below* the vertebra with the same number"
+    2: [
+      'The spinal nerves connect the spinal cord to the body. Each is formed by the joining of a dorsal (sensory) root and a ventral (motor) root, so every spinal nerve is mixed, carrying both sensory and motor fibres.',
+      'There are 31 pairs, named after the region of the spine where they leave: 8 cervical, 12 thoracic, 5 lumbar, 5 sacral and 1 coccygeal. Each nerve exits through a gap between two vertebrae.',
+      'There is a small trick to their numbering. There are 7 cervical vertebrae but 8 cervical nerves. The first cervical nerve leaves above the first vertebra, between it and the skull, and so the cervical nerves C1 to C7 leave above their vertebrae. C8 then leaves below the seventh cervical vertebra, and from there on every nerve leaves below the vertebra with the same number.',
     ],
-    "3": [
-      "==The *name* of a tract tells you **where it starts** and then **where it ends**.==",
-      "### 1. Two patterns\n| | **Name begins with “spino”** | **Name begins with a brain part** |\n| **Starts in** | Spinal cord | Brain |\n| **Direction** | *Up* (ascending) | *Down* (descending) |\n| **Type** | *Sensory* | *Motor* |\n| **Example** | **Spinothalamic**: cord to thalamus | **Corticospinal**: cortex to cord |"
+    3: [
+      'The spinal cord’s white matter contains many tracts, and their names usually tell you where they start and where they end. The first part of the name is the origin and the second part is the destination.',
+      'This makes it easy to work out whether a tract is sensory or motor. A tract whose name begins with "spino" starts in the spinal cord and goes up to the brain, so it is ascending and sensory. For example, the spinothalamic tract carries sensation from the spinal cord to the thalamus.',
+      'A tract whose name begins with a part of the brain starts in the brain and goes down to the cord, so it is descending and motor. For example, the corticospinal tract carries commands from the cerebral cortex to the spinal cord. Sensory tracts carry information up; motor tracts carry commands down.',
     ],
-    "4": [
-      "==Many spinal nerves first join in a network, a **plexus**, before they form the *named* nerves.==\nSo most named nerves carry fibres from *several* segments. Damage to one root rarely paralyses a whole muscle.",
-      "### 1. The four plexuses\n| Plexus | Main nerves | To |\n| **Cervical** | **Phrenic** | *Diaphragm* |\n| **Brachial** | Five nerves, below | Arm |\n| **Lumbar** | **Femoral**, **obturator**, genitofemoral | Front and inside of the thigh |\n| **Sacral** | **Gluteal**, **sciatic** | Buttock and most of the leg |\n!! A neck injury high enough to damage the phrenic roots can *stop breathing*.",
-      "### 2. Brachial plexus: five nerves\n| Nerve | To |\n| **Axillary** | Shoulder |\n| **Musculocutaneous** | Elbow flexors |\n| **Radial** | Extensors at the *back* of the arm |\n| **Median** and **ulnar** | Flexors of forearm and hand |",
-      "### 3. Lower limb\n@@ **Femoral** | Quadriceps\n@@ **Obturator** | Adductors\n@@ **Sciatic** | The *largest nerve in the body*. It divides into **tibial** and **common peroneal**."
+    4: [
+      'As the spinal nerves leave the vertebral column, many do not travel directly to their targets. Instead, nerves from several levels join, divide and rejoin in a network, called a plexus, before forming the named nerves of the limbs. This means that most named nerves carry fibres from several spinal segments, so damage to a single root rarely paralyses a whole muscle.',
+      'There are four main plexuses. The cervical plexus, in the neck, gives rise to the phrenic nerve, which supplies the diaphragm; that is why injury to the neck high enough to damage the phrenic roots can stop breathing. The brachial plexus supplies the arm through five main nerves: the axillary nerve to the shoulder, the musculocutaneous nerve to the elbow flexors, the radial nerve to the extensors at the back of the arm, and the median and ulnar nerves to the flexors of the forearm and hand.',
+      'The lumbar plexus supplies the front and inside of the thigh through the femoral nerve (to the quadriceps) and the obturator nerve (to the adductors), as well as the genitofemoral nerve. The sacral plexus supplies the buttock, through the gluteal nerves, and most of the leg through the sciatic nerve, the largest nerve in the body, which divides into the tibial and common peroneal nerves.',
     ],
-    "5": [
-      "==The **dorsal horn** is where sensation *first enters* the CNS. It is *not* a simple relay.== It has layers, the **laminae**, numbered from the back forwards.",
-      "### 1. Which fibres go where?\n| Lamina | Receives or does |\n| **I** | *Pain* (Aδ, C). Its large neurons help to form the spinothalamic tract. |\n| **II**, substantia gelatinosa | *Pain* (Aδ, C). Small *inhibitory interneurons* that control what passes. |\n| **III to VI** | *Ordinary touch* (large Aβ) |",
-      "### 2. Three kinds of neuron\n| Neuron | Responds to |\n| **Nociceptive-specific** | *Only* painful stimuli |\n| **Low-threshold** | *Only* harmless touch |\n| **Wide dynamic range**, mostly lamina V | *Both*. It fires more as the stimulus gets stronger. Its dendrites reach up to the layers with pain fibres. |",
-      "### 3. What changes the pain signal here\n- Its own interneurons\n- Touch fibres\n- Signals from the brain\nThis is the basis of *gate control* and of the brain’s *own pain relief*."
-    ]
+    5: [
+      'The dorsal horn is where sensory information first enters the CNS. It is organised into layers, called laminae, numbered from the back of the cord forwards, and different kinds of sensory fibre end in different laminae.',
+      'The superficial laminae, I and II, receive the pain fibres, the thin Aδ and C fibres from nociceptors. Lamina I contains large neurons whose fibres help form the spinothalamic tract. Lamina II, the substantia gelatinosa, is made mostly of small inhibitory interneurons, which regulate how signals pass through the dorsal horn. The deeper laminae, III to VI, receive the large Aβ fibres carrying ordinary touch.',
+      'The dorsal horn neurons can be classified by what they respond to. Nociceptive-specific neurons respond only to painful stimuli. Low-threshold neurons respond only to harmless touch. Wide dynamic range neurons, found especially in lamina V, respond to both, firing more as the stimulus gets stronger; their dendrites reach up into the superficial laminae, where they receive pain fibres.',
+      'The dorsal horn is therefore not a simple relay station. Its interneurons, inputs from touch fibres and descending signals from the brain all modify how pain signals are passed on, which is the basis of the gate control and the brain’s analgesic system.',
+    ],
   },
-  "central-nervous-system-6": {
-    "0": [
-      "==Every movement uses the *motor neurons* of the cord and cranial nerves. They are the **final common pathway**, the *only* way from the CNS to muscle.==",
-      "### 1. What they listen to\n>> Sensory fibres (reflexes) || Interneurons || Brainstem || Motor cortex\n>> The **motor neuron** adds up everything\n>> It fires, or it does not\nHigher centres act *directly*, or through *interneurons*, or through **γ motor neurons**, which adjust the spindles.",
-      "### 2. Three tasks of the motor system\n:: Voluntary movement | Produce it\n:: Posture | Adjust it, to give a *stable base*\n:: Coordination | Make many muscles work smoothly and accurately"
+  'central-nervous-system-6': {
+    0: [
+      'Every movement we make, voluntary or reflex, is ultimately produced by the motor neurons in the spinal cord and in the motor nuclei of the cranial nerves. They are the only route from the CNS to the muscles, so they are called the final common pathway.',
+      'These motor neurons receive inputs from many sources: from sensory fibres (the reflexes), from interneurons in the spinal cord, from the brainstem and from the motor cortex. They add up all these influences and decide whether to fire. The higher centres influence them in three ways: directly, through interneurons, or through the γ motor neurons, which adjust the muscle spindles.',
+      'The motor system has three tasks. It must produce voluntary movement; adjust posture, providing a stable base from which movements can be made; and coordinate the many muscles involved, so that movement is smooth and accurate.',
     ],
-    "1": [
-      "==The **primary motor cortex** sends the commands. It lies in the **precentral gyrus**, just in *front* of the central sulcus.==",
-      "### 1. Its map\n- It is upside down, with feet at the top and face at the bottom.\n- Hands, fingers, lips and tongue have the *largest* areas, for fine control.\n- It controls the *opposite* side. Parts of the face are controlled from *both* sides.\n- Cells are in **columns**. Each controls a small group of muscles, and gets sensation from the area it moves.",
-      "### 2. The areas that plan\n| Area | Job |\n| **Supplementary motor area** | It plans *sequences*, and sends them to the primary cortex |\n| **Premotor area** | It sets the *posture* for a movement, through brainstem, basal ganglia and thalamus |\n| **Parietal cortex**, behind the central sulcus | It guides movement with *sensory* information |\nThe first two lie in front of the primary motor cortex."
+    1: [
+      'Voluntary movement is controlled by several areas of the frontal lobe. The primary motor cortex lies in the precentral gyrus, just in front of the central sulcus, opposite the sensory cortex behind it. It sends the commands that drive the muscles.',
+      'Like the sensory cortex, it contains an upside-down map of the body, with the feet at the top and the face at the bottom, and the parts with fine control, the hands, fingers, lips and tongue, take up the largest areas. Each side of the cortex controls the opposite side of the body, except for parts of the face, which are controlled from both sides. The cells are arranged in columns, each controlling a small group of muscles and receiving sensory information from the area it moves.',
+      'In front of the primary motor cortex lie the premotor and supplementary motor areas, which plan movements before they are carried out. The supplementary area plans sequences of movements and sends its output to the primary motor cortex. The premotor area helps set the posture of the body for a movement, through connections with the brainstem, basal ganglia and thalamus. The parietal cortex behind the central sulcus also contributes, helping to guide movements using sensory information.',
     ],
-    "2": [
-      "==Some motor areas control *one special skill*. Damage there gives a *special problem*.==",
-      "### 1. The special areas\n| Area | Controls | If damaged |\n| **Broca’s area**, frontal lobe, usually *left* | Making *speech*: lips, tongue, larynx | *No sentences*. Maybe single words. The person still *understands*. |\n| Area near it | *Breathing* with speech | |\n| Eye movement area | *Voluntary* eye movements, and the head movements that go with them | |\n| Hand skills area, near the hand region | *Skilled* hand movements | **Apraxia**: no paralysis, but movements are uncoordinated and without purpose |"
+    2: [
+      'Some regions of the motor cortex control particular skills, and damage to them causes specific problems. Broca’s area, in the frontal lobe, usually on the left side, controls the production of speech. It coordinates the muscles of the lips, tongue and larynx; damage to it leaves the person unable to form sentences, though they may still manage single words and understand what they hear. A nearby area coordinates breathing with speech.',
+      'Other areas control voluntary eye movements, such as deliberately looking towards an object, and the closely associated movements of the head. An area involved in skilled hand movements lies near the hand region of the motor cortex. Damage to it leaves the person with no paralysis, but their hand movements become uncoordinated and purposeless, a condition called apraxia.',
     ],
-    "3": [
-      "==The **cortex**, **cerebellum** and **basal ganglia** work *together* to make a smooth movement.==\n>> Motor areas of the cortex *plan*\n>> **Corticospinal tracts** to the cord || **Corticobulbar tracts** to the brainstem || *Copies* to the **cerebellum**\n>> The cerebellum compares and corrects",
-      "### 1. Two parts of the cerebellum\n| **Middle and intermediate** | **Lateral** |\n| They compare the *plan* with what *really happens*, and adjust force and timing of each muscle | A feedback loop with motor and premotor areas. It plans the *sequence* before it starts. |"
+    3: [
+      'Making a voluntary movement involves a series of steps. First, the pattern of the movement is planned in the motor areas of the cortex, which then send commands down the corticospinal tracts to the spinal cord and the corticobulbar tracts to the brainstem.',
+      'At the same time, copies of the commands go to the cerebellum. The middle and intermediate parts of the cerebellum compare the intended movement with what is actually happening and smooth and coordinate it, adjusting the force and timing of each muscle.',
+      'The lateral parts of the cerebellum are part of a feedback loop with the motor and premotor areas, helping to plan and organise the sequence of movements in advance. In this way the cortex, cerebellum and basal ganglia work together to produce smooth, accurate movement.',
     ],
-    "4": [
-      "==The **corticospinal tract** (pyramidal tract) is the *main* pathway for voluntary movement.==\nIt starts mainly in the precentral gyrus, premotor and supplementary areas. Some fibres come from the sensory cortex.",
-      "### 1. The route\n>> Motor cortex\n>> **Cerebral peduncles** of the midbrain\n>> Pons\n>> Medulla :: Two ridges in front, the **pyramids**\n>> **Decussation of the pyramids** :: At the lower end\n>> *Most* cross :: **Lateral** tract || *Few* do not :: **Ventral (medial)** tract\n!! This crossing is why each side of the brain controls the *opposite* side of the body.",
-      "### 2. Two tracts\n| | **Lateral** | **Ventral** |\n| **Controls** | *Limbs*, most of all hands and fingers | *Trunk and neck* |\n| **Reaches motor neurons** | Many *directly* | Mostly by interneurons |\n| **Crossing** | In the medulla | Many cross *at the level where they end*, as trunk muscles of both sides work together |\nBoth help with the shoulders and hips."
+    4: [
+      'The main pathway for voluntary movement is the corticospinal tract, also called the pyramidal tract. Its fibres start mainly in the motor areas of the cortex, the precentral gyrus and the premotor and supplementary areas, with some from the sensory cortex.',
+      'From the cortex the fibres descend through the brain, passing through the cerebral peduncles of the midbrain and the pons, to the medulla, where they form two ridges on its front surface called the pyramids, which give the tract its name. At the lower end of the medulla, most fibres cross to the opposite side, at the decussation of the pyramids. This is why each side of the brain controls the opposite side of the body.',
+      'The crossed fibres form the lateral corticospinal tract, which runs down the side of the cord and controls the muscles of the limbs, especially those of the hands and fingers, which need fine control. Many of its fibres connect directly with the motor neurons.',
+      'The minority of fibres that do not cross form the ventral (medial) corticospinal tract, which controls the muscles of the trunk and neck, mostly through interneurons. Because trunk muscles must work together on both sides, many of these fibres cross at the level where they end. Both tracts help control the muscles of the shoulders and hips.',
     ],
-    "5": [
-      "==The **brainstem** keeps us *upright*. It controls the **antigravity muscles**, the extensors of the legs and back.==\nIt also has centres for breathing, heart and circulation, digestion, eye movements and balance.",
-      "### 1. Push and hold back\n| Nuclei | Effect | Tract |\n| **Pontine reticular** | *Excite*, naturally very active | Reticulospinal |\n| **Medullary reticular** | *Inhibit* | |\n| **Vestibular** | *Excite*, to keep balance. The inner ear tells them about the head. | Vestibulospinal |",
-      "### 2. When the cortex is cut off\nThe cortex normally keeps these in balance.\n>> Severe brain injury\n>> Lower centres are *released* from control\n>> The exciting centres win\n>> *Rigid extension* of the limbs"
+    5: [
+      'The brainstem, connecting the spinal cord to the brain, contains centres for many vital functions: breathing, the heart and circulation, digestion, eye movements and balance. It also plays a major role in posture, controlling the antigravity muscles that keep us upright: the extensors of the legs and back.',
+      'Two areas of the reticular formation have opposite effects on these muscles. The pontine reticular nuclei excite them, through the reticulospinal tracts, and are naturally very active. The medullary reticular nuclei inhibit them. The vestibular nuclei, which receive information about the position and movement of the head from the inner ear, also excite the antigravity muscles, through the vestibulospinal tract, to keep us balanced.',
+      'The cerebral cortex controls these centres, keeping their activity balanced. When the brain is damaged so that the higher centres are cut off, the activities controlled by lower centres are released from inhibition. If the excitatory brainstem centres become dominant, the antigravity muscles contract strongly, producing rigid extension of the limbs, which is seen in some patients with severe brain injuries.',
     ],
-    "6": [
-      "==Damage to the motor pathway gives *weakness or paralysis*. The level and side tell us where.==",
-      "### 1. Motor cortex or corticospinal pathway\nThe commonest cause is a **stroke**.\n- Weakness is on the *opposite* side.\n- Fine movements of hands and fingers suffer *most*.\n- If nearby areas are damaged too, muscles are first *floppy*, then *stiff* (**spastic**). The brain no longer holds back the spinal reflexes.",
-      "### 2. The cord is cut *completely*\nBelow the cut there is paralysis and no sensation.\n>> **Spinal shock** :: At first *all* spinal reflexes are gone too\n>> About two weeks\n>> Reflexes return and are *exaggerated*, with spasticity\n@@ Why the shock? | Not fully understood. It seems to be the sudden loss of the brain’s constant *stimulating* influence.\n@@ Why too strong later? | Neurons may become oversensitive, or new connections sprout\nThese people face muscle and protein loss, **pressure sores** that heal poorly, and trouble with bladder and bowel.",
-      "### 3. *Half* the cord: **Brown-Séquard syndrome**\n| *Same* side | *Opposite* side |\n| Paralysis | Loss of pain |\n| Loss of fine touch, vibration, position | Loss of temperature |"
+    6: [
+      'Damage to the motor cortex or the corticospinal pathway, most often from a stroke, causes weakness or paralysis on the opposite side of the body. Fine movements of the hands and fingers are affected most. If areas next to the motor cortex are also damaged, the muscles first become floppy and later stiff (spastic), because the brain’s inhibitory control over the spinal reflexes has been lost.',
+      'When the spinal cord is completely cut across, everything below the injury is paralysed, sensation is lost, and at first all the spinal reflexes below the cut disappear too. This is spinal shock. Its cause is not fully understood, but it seems to result from the sudden loss of the constant stimulating influence from the brain. Over the next couple of weeks, the reflexes return and become exaggerated, with spasticity, possibly because the neurons become oversensitive or new connections sprout.',
+      'People with complete spinal cord injury face many complications: muscle and protein loss, pressure sores that heal poorly, and problems with bladder and bowel control.',
+      'If only half of the cord is damaged, the result is the Brown-Séquard syndrome: paralysis and loss of fine touch, vibration and position sense on the same side, and loss of pain and temperature on the opposite side, as explained by where the pathways cross.',
     ],
-    "7": [
-      "==**Upper** motor neurons are in the *brain*. **Lower** motor neurons go *directly to muscle*. Damage to each looks different.==",
-      "### 1. Compare the damage\n| | **Lower motor neuron** | **Upper motor neuron** |\n| **Cell body** | Spinal cord and cranial nerve nuclei | Brain. Example: corticospinal tract. |\n| **Muscle** | Paralysed, *floppy* (**flaccid**) | Weak, *stiff* (**spastic**) |\n| **Reflexes** | *Lost*, the arc is broken | *Exaggerated*, no control from the brain |\n| **Wasting** | *Yes* (**atrophy**) | *Little*, impulses still come |\n| **Twitching** | **Fibrillation**. Fibres are oversensitive to stray acetylcholine. | |\n| **Example** | **Poliomyelitis**, nerve injury | **Stroke**, the commonest |\n!! This tells you if the damage is in the *brain or cord*, or in the *peripheral nerves*."
+    7: [
+      'Doctors distinguish two kinds of motor neuron, and damage to each produces a different pattern. Lower motor neurons are the motor neurons in the spinal cord and cranial nerve nuclei whose fibres go directly to the muscles. Upper motor neurons are the neurons in the brain whose fibres descend to control the lower motor neurons, such as those of the corticospinal tract.',
+      'When the lower motor neurons are damaged, the muscle loses its nerve supply completely. It becomes paralysed and floppy (flaccid), its reflexes are lost because the reflex arc is broken, and over time it wastes away (atrophy). Individual muscle fibres may twitch randomly (fibrillation), as they become oversensitive to stray acetylcholine. Poliomyelitis and nerve injuries are examples.',
+      'When the upper motor neurons are damaged, the lower motor neurons and reflex arcs are intact, but they lose the brain’s control. The muscles are weak, but they become stiff (spastic) and the reflexes become exaggerated, because the brain’s inhibition of the reflexes has been lost. The muscles do not waste much, because they still receive nerve impulses. A stroke is the commonest cause.',
+      'Recognising these two patterns helps doctors to locate the damage: in the brain or spinal cord, or in the peripheral nerves.',
     ],
-    "8": [
-      "==A **myotome** is the group of muscles supplied by *one* spinal segment.== It is nearly the same in everyone. So each movement tests one level.",
-      "### 1. Arm and breathing\n| Segment | Movement |\n| **C3, C4, C5** | *Diaphragm* |\n| **C5** | Bends the elbow |\n| **C6** | Bends the wrist back |\n| **C7** | Straightens the elbow |\n| **C8** | Bends the fingers |\n| **T1** | Spreads the fingers |\n| Thoracic | Chest wall and abdomen |\n!! An injury *above C3* is very dangerous. The person cannot breathe alone.",
-      "### 2. Leg and pelvis\n| Segment | Movement |\n| **L2** | Bends the hip |\n| **L3** | Straightens the knee |\n| **L4** | Pulls the foot up |\n| **L5** | Moves the toes |\n| **S1** | Pulls the foot down |\n| **S3 to S5** | Bladder, bowel, sexual organs |\nMyotomes and dermatomes *together* show the exact level of a spinal injury."
-    ]
+    8: [
+      'Each muscle receives its nerve supply from particular segments of the spinal cord. The group of muscles supplied by one spinal segment is called a myotome. The arrangement is much the same in everyone, so testing particular movements tells a doctor which segments of the cord or which nerve roots are working.',
+      'Some myotomes are especially useful to remember. The diaphragm is supplied by C3, C4 and C5, which is why an injury to the neck above C3 is so dangerous: the person cannot breathe on their own. In the arm, C5 bends the elbow, C6 bends the wrist back, C7 straightens the elbow, C8 bends the fingers and T1 spreads them. The thoracic segments supply the muscles of the chest wall and abdomen.',
+      'In the leg, L2 bends the hip, L3 straightens the knee, L4 pulls the foot up, L5 moves the toes and S1 pulls the foot down. The lowest sacral segments, S3 to S5, control the bladder, bowel and sexual organs. Together, the myotomes and dermatomes let doctors pinpoint the level of a spinal injury precisely.',
+    ],
   },
-  "central-nervous-system-7": {
-    "0": [
-      "==The **cerebellum** does not *start* movements. It makes them **smooth, accurate and coordinated**.==\nIts name is Latin for “little brain”. It lies at the back of the skull, below the occipital lobes and behind the brainstem. Three pairs of stalks join it to the brainstem. It is only about a *tenth* of the brain’s volume, but has more than *half* of its neurons.",
-      "### 1. What it does\n- Balance\n- Timing and force of muscles\n- *Learned skills*, such as riding a bicycle or playing an instrument, so they become automatic\n**Purkinje cells** are large neurons that give its output. They are central to this.",
-      "### 2. How it is divided\n@@ Three **lobes** | Anterior, posterior, flocculonodular\n@@ Two **hemispheres** | Joined by a narrow middle, the **vermis**",
-      "| Zone, lengthwise | Controls |\n| **Vermis** | Trunk, neck, shoulders, hips: *posture and balance* |\n| **Intermediate** | *Limbs*, mostly hands and feet |\n| **Lateral**, the largest | *Planning* of sequences, with the cortex |",
-      "### 3. Its output\nIt leaves by **deep nuclei**. The largest is the **dentate nucleus**, for *skilled* movements. If it is damaged, smooth movements become jerky and must be learned again."
+  'central-nervous-system-7': {
+    0: [
+      'The cerebellum, Latin for "little brain", sits at the back of the skull, below the occipital lobes of the cerebrum and behind the brainstem, to which it is connected by three pairs of stalks. Although it makes up only about a tenth of the brain’s volume, it contains more than half of its neurons.',
+      'Its job is not to start movements but to make them smooth, accurate and well-coordinated. It controls balance, coordinates the timing and force of muscle contractions, and stores learned motor skills, such as riding a bicycle or playing an instrument, so that they become automatic. Its Purkinje cells, large neurons that provide its output, are central to this refinement.',
+      'Anatomically it has three lobes, anterior, posterior and flocculonodular, and two hemispheres joined by a narrow middle part, the vermis. Functionally, it is divided lengthwise into zones. The vermis controls the muscles of the trunk, neck, shoulders and hips, and so posture and balance. The intermediate zone on each side controls the limbs, especially the hands and feet. The lateral zones, the largest, work with the cerebral cortex to plan sequences of movement.',
+      'The cerebellum sends its output through deep nuclei; the largest, the dentate nucleus, is involved in skilled movements. When it is damaged, movements that were smooth become jerky and have to be relearned.',
     ],
-    "1": [
-      "==The cerebellum must know two things: what the brain **wants**, and what the body is **really doing**.==",
-      "### 1. What the brain wants\n>> Motor, premotor and some sensory areas\n>> **Pons**\n>> Cerebellar hemisphere of the *other* side\nThis is the **corticopontocerebellar** pathway.\nThe **inferior olive** in the brainstem also sends news. It gets signals from motor cortex, basal ganglia and spinal cord.",
-      "### 2. What the body is doing\n| From | By | What |\n| Spindles, tendon organs, joints, touch | **Spinocerebellar tracts**, among the *fastest* in the body | Position and movement of limbs. Also which motor commands *reached* the cord. |\n| Inner ear | **Vestibular** system, to the flocculonodular lobe | Position and movement of the *head*, for balance |"
+    1: [
+      'To coordinate movement, the cerebellum needs to know two things: what movement the brain intends, and what the body is actually doing. It receives a huge amount of input to tell it both.',
+      'Information about the intended movement comes from the cerebral cortex. Fibres from the motor and premotor areas, and some sensory areas, relay in the pons, whose fibres pass to the cerebellar hemisphere of the other side (the corticopontocerebellar pathway). Other information comes from the inferior olive in the brainstem, which receives signals from the motor cortex, basal ganglia and spinal cord.',
+      'Information about what the body is doing comes from the periphery. The spinocerebellar tracts bring information from muscle spindles, tendon organs, joints and touch receptors about the position and movement of the limbs. These tracts are among the fastest-conducting pathways in the nervous system. They also tell the cerebellum which motor commands have reached the spinal cord. The vestibular system brings information about the position and movement of the head, which goes to the flocculonodular lobe and is used for balance.',
     ],
-    "2": [
-      "==After it compares, the cerebellum sends **corrections** through its *deep nuclei*.==\n>> Deep nuclei of the cerebellum\n>> Vestibular and reticular nuclei :: *Balance and posture* || Red nucleus and reticular formation || **Thalamus** :: Then motor cortex and basal ganglia",
-      "### 1. The result: good timing\nIt controls when *opposing* muscles contract and relax. One stops at just the right moment as the other takes over."
+    2: [
+      'Having compared the intended and actual movements, the cerebellum sends corrections through its deep nuclei to the parts of the brain that control movement.',
+      'Some of its output goes to the brainstem, to the vestibular and reticular nuclei, to help maintain balance and posture. Some goes to the red nucleus and reticular formation. And much of it goes through the thalamus to the motor cortex and to the basal ganglia, adjusting the commands they send.',
+      'Through these connections, the cerebellum controls the timing of contraction and relaxation of opposing muscles in the limbs, so that one muscle stops pulling at just the right moment as the other takes over. This is essential for smooth, accurate movement.',
     ],
-    "3": [
-      "==The cerebellum is an **error-correcting** system. It compares the *plan* with the *performance*.==\n>> The motor cortex sends a command to muscle\n>> A *copy* goes to the cerebellum :: The plan for the next fraction of a second || Muscles and joints send *feedback* :: What is really happening\n>> Compare\n>> Too fast, too slow or wrong direction?\n>> Correcting signals to motor cortex and brainstem\n>> Muscles that drive *and* oppose the movement are adjusted",
-      "### 1. It also **predicts**\nIt works out where each body part *will be* in a fraction of a second. So it switches muscles on and off *before* errors appear.\n- It controls fast changes in posture.\n- It helps the cortex with timing and order."
+    3: [
+      'The cerebellum works like an error-correcting system. When the motor cortex sends a command to the muscles, it also sends a copy to the cerebellum, telling it what movement is intended for the next fraction of a second. At the same time, the cerebellum receives feedback from receptors in the muscles and joints about the movement that is actually taking place.',
+      'The cerebellum compares the intention with the performance. If they do not match, because the limb is moving too fast or too slowly, or in the wrong direction, it sends correcting signals to the motor cortex and brainstem, adjusting the contraction of the muscles that drive the movement and the muscles that oppose it.',
+      'The cerebellum also predicts. It calculates where each part of the body will be over the next fraction of a second, so that it can switch muscles on and off in advance rather than waiting for errors to appear. This lets it control rapid changes in posture and helps the cortex plan the timing and order of a series of movements.',
     ],
-    "4": [
-      "==The cerebellum stops a limb **on target**. This is called **damping**.== A moving limb has momentum, like a pendulum. It tends to overshoot, swing back and overshoot again. The cerebellum activates the *opposing* muscles at the right time.",
-      "### 1. When damping is lost: **intention tremor**\n| | **Intention tremor** | **Parkinson’s tremor** |\n| **At rest** | *Absent* | *Present* |\n| **In movement** | It appears, and is *worse near the target* | |",
-      "### 2. **Ballistic movements**\nThese are so fast that feedback comes too late. Examples are typing, playing the piano and flicking the eyes. The cerebellum must *plan* how far to go and when to stop.\nWithout it, these movements:\n- Start slowly\n- Are weak\n- *Overshoot*, because the brake comes too late"
+    4: [
+      'Most movements have a natural tendency to swing like a pendulum: a limb moving towards a target has momentum, so it tends to overshoot, and then swings back and overshoots in the other direction. The cerebellum normally prevents this, a function called damping. It activates the opposing muscles at just the right time to stop the limb on target.',
+      'When the cerebellum is damaged, damping is lost. A limb reaching for an object overshoots, then corrects and overshoots again, so the hand oscillates as it nears the target. This is intention tremor: unlike the tremor of Parkinson’s disease, it is absent at rest and appears only during movement, getting worse as the target approaches.',
+      'Some movements are so fast, such as typing, playing the piano or flicking the eyes, that there is no time for feedback to correct them. These ballistic movements must be planned in advance: the cerebellum calculates how far the movement should go and when to stop it. Without the cerebellum, such movements start slowly, are weak, and overshoot their target, because the brake is not applied in time.',
     ],
-    "5": [
-      "==The **lateral** cerebellum plans the *next* movement while this one is still going on.==\nWriting, running and speaking are series of movements. Each must begin just as the last one ends. It does this with the premotor and sensory areas of the cortex.",
-      "### 1. When it is damaged\nEach single movement is still possible. But the next one comes *too early or too late*. The action is disjointed and clumsy.",
-      "### 2. It also predicts the *world*\nFrom sight and sound it judges how fast things move.\n- Can we cross before the car comes?\n- How fast are we coming near an object?\nPeople with cerebellar damage may find this hard."
+    5: [
+      'The lateral parts of the cerebellum work with the premotor and sensory areas of the cortex to plan movements in sequence. A smooth activity, such as writing, running or speaking, involves a series of movements, each of which must begin at precisely the right time as the previous one ends. The lateral cerebellum looks ahead, planning the next movement while the current one is in progress.',
+      'When it is damaged, a person can still make each individual movement, but the transitions go wrong: successive movements start too early or too late, and the whole action becomes disjointed and clumsy.',
+      'The cerebellum also has a predictive role that goes beyond movement. It helps judge, from what we see and hear, how fast things are moving relative to us, for example whether we will reach a moving car before it reaches us when crossing a road, or how fast we are approaching an object. People with cerebellar damage may struggle with such judgements.',
     ],
-    "6": [
-      "==Cerebellar damage gives *loss of coordination*, not loss of strength. The signs are on the **same side**.== Causes are stroke, tumour, alcohol and inherited disease.",
-      "### 1. The signs\n| Sign | What you see |\n| **Dysmetria** | The person overshoots or undershoots. In the finger–nose test they miss and correct (**past-pointing**). |\n| **Ataxia** | Unsteady, *wide-based*, staggering walk |\n| **Intention tremor** | Tremor *during* movement, as damping is lost |\n| **Nystagmus** | The eyes jerk, mostly when looking to one side |\n| **Dysdiadochokinesia** | No rapid alternating movements, such as turning the hand over and back |\n| **Dysarthria** | Slurred, irregular speech. The muscles of lips, tongue, larynx and breathing do not work together. |\n| **Scanning speech** | Words broken into separate syllables |\n| **Hypotonia** | Floppy muscles |\n| **Pendular reflexes** | The limb swings several times after the tap |\nPatients may also feel dizzy."
-    ]
+    6: [
+      'Damage to the cerebellum, from stroke, tumour, alcohol or inherited disease, produces a characteristic set of signs, all reflecting a loss of coordination rather than of strength. On the side of the damage, since each half of the cerebellum controls the same side of the body, movements become inaccurate and clumsy.',
+      'The person overshoots or undershoots targets (dysmetria), so that when asked to touch their nose and then the doctor’s finger, they miss and correct, past-pointing. Their movements are uncoordinated and their walking is unsteady, wide-based and staggering (ataxia). They develop a tremor during movement (intention tremor), because damping is lost. Their eyes may jerk back and forth involuntarily (nystagmus), especially when looking to one side.',
+      'They cannot make rapid alternating movements, such as quickly turning the hand over and back (dysdiadochokinesia). Their speech becomes slurred and irregular, because the muscles of the lips, tongue, larynx and breathing are poorly coordinated (dysarthria), sometimes with words broken into separate syllables (scanning speech). The muscles are floppy (hypotonia), and when a tendon reflex is tested, the limb may swing back and forth several times (pendular reflexes). Patients may also feel dizzy.',
+    ],
   },
-  "central-nervous-system-8": {
-    "0": [
-      "==The **basal ganglia** are *nuclei deep in each hemisphere*. They help to **control movement**.== They lie beside the thalamus, under the white matter. They also take part in learning, habits and emotions.",
-      "### 1. The five structures\n- **Caudate nucleus**\n- **Putamen**\n- **Globus pallidus**\n- **Subthalamic nucleus**\n- **Substantia nigra**, in the midbrain\n@@ **Striatum** | Caudate + putamen. It looks *striped*.\n@@ **Lentiform nucleus** | Putamen + globus pallidus",
-      "### 2. They work in a loop\n>> Cerebral cortex\n>> Basal ganglia\n>> Thalamus\n>> Motor areas of the cortex\nSo they *change* the commands of the cortex. They are not part of the pyramidal tract, so they were once called the **extrapyramidal system**."
+  'central-nervous-system-8': {
+    0: [
+      'The basal ganglia are a group of interconnected nuclei, masses of grey matter, deep inside each cerebral hemisphere, lying beside the thalamus and buried under the white matter. Their main role is in controlling movement, though they are also involved in learning, habits and emotions.',
+      'There are five main structures: the caudate nucleus, the putamen, the globus pallidus, the subthalamic nucleus and the substantia nigra in the midbrain. Some are grouped under combined names: the caudate nucleus and putamen together form the striatum, so called because of its striped appearance, and the putamen and globus pallidus form the lentiform nucleus.',
+      'The basal ganglia are organised as loops. They receive input from the cerebral cortex, process it and send their output to the thalamus, which sends it back to the motor areas of the cortex. In this way they modify the commands that the cortex sends. Because they influence movement without being part of the pyramidal (corticospinal) tract, they were historically called the extrapyramidal system.',
     ],
-    "1": [
-      "==There are two main circuits: **putamen** for *skills*, and **caudate** for *decisions*.==",
-      "### 1. Compare them\n| | **Putamen circuit** | **Caudate circuit** |\n| **Controls** | Complex, *learned and practised* movement | *Thinking*: what to do about what we see |\n| **Examples** | Writing letters, throwing or passing a ball, cutting with scissors | You see a snake. It helps to choose “turn and run”, and to start it. |\nBoth help us to learn and remember movements. In time they become *automatic*."
+    1: [
+      'The basal ganglia form two main circuits with the cortex, each with a different role. The putamen circuit controls complex, skilled patterns of movement that have been learned and practised: writing the letters of the alphabet, throwing or passing a ball, cutting with scissors. It helps run these sequences smoothly.',
+      'The caudate circuit is involved in the cognitive control of movement: deciding what movement to make in response to what we perceive and think. For example, when you see a snake, you must decide to turn and run, and the caudate circuit helps choose and start the appropriate pattern of movements.',
+      'Both circuits are involved in learning and memory of movements, allowing well-practised movements to be performed automatically, without conscious thought.',
     ],
-    "2": [
-      "==Movement is normal when the **transmitters are in balance**, above all *dopamine* and *acetylcholine* in the striatum.==",
-      "### 1. The three main ones\n| Transmitter | From → to | Effect |\n| **Dopamine** | Substantia nigra → caudate and putamen (**nigrostriatal pathway**) | *Inhibits* the striatum, as taught in this course |\n| **GABA** | Caudate and putamen → globus pallidus and substantia nigra | *Inhibits*. It is the brain’s main inhibitory transmitter. |\n| **Acetylcholine** | In the striatum, and from the cortex | *Excites* |\nNoradrenaline, serotonin and enkephalin also take part.\n!! When the balance is upset, *disease* begins. This also explains the treatment."
+    2: [
+      'The basal ganglia communicate using several neurotransmitters, and knowing them helps to explain the diseases that affect these structures and their treatment.',
+      'Dopamine is released by neurons that run from the substantia nigra to the caudate and putamen, the nigrostriatal pathway. In this course, it is taught as having an inhibitory effect on the striatum. GABA, the brain’s main inhibitory transmitter, is released by neurons from the caudate and putamen to the globus pallidus and substantia nigra. Acetylcholine, released within the striatum and by fibres from the cortex, is excitatory.',
+      'Other transmitters, including noradrenaline, serotonin and enkephalin, are also involved. The balance between these transmitters, especially between dopamine and acetylcholine in the striatum, is what keeps movement normal, and diseases of the basal ganglia arise when this balance is upset.',
     ],
-    "3": [
-      "==The basal ganglia work like a **brake**. They stop *unwanted* movements, and let the *wanted* one go.==",
-      "### 1. Sitting still, then moving\n| | Brake *on* | Brake *off* |\n| **Sitting still** | All movements | The postural reflexes that keep you upright |\n| **You move** | Some postural reflexes, so they do not oppose you. All other movements. | The movement you want |",
-      "### 2. Two groups of disorder\nThe balance is delicate, so small faults have large effects.\n| **Hypokinetic** | **Hyperkinetic** |\n| *Too little* movement, hard to start | *Too much*. Unwanted movements break through. |\n| **Akinesia**: sparse movement. **Bradykinesia**: slow movement. | |"
+    3: [
+      'Overall, the basal ganglia act as a brake. They inhibit unwanted movements, and when a movement is wanted, they release the brake on that movement while keeping it on for all the others.',
+      'Consider what happens when you sit still. Your brain must suppress all movements except the postural reflexes that keep you upright. When you decide to move, the basal ganglia must apply a brake to some of the postural reflexes, so they do not oppose the movement, while releasing the brake on the movement you want to make.',
+      'Because this system depends on a delicate balance of excitation and inhibition, small disturbances can cause large and unpredictable effects. Disorders of the basal ganglia fall into two groups. In hypokinetic disorders, it is difficult to start and carry out movements, which become sparse and slow (akinesia and bradykinesia). In hyperkinetic disorders, unwanted, involuntary movements break through.',
     ],
-    "4": [
-      "==In **Parkinson’s disease** the *dopamine* neurons of the **substantia nigra** slowly die.== Symptoms come only when *most* of them are lost.",
-      "### 1. How it works, as taught in this course\n>> Less dopamine\n>> Caudate and putamen are no longer held back\n>> They are *overactive*, and their exciting output wins\n>> Overactive muscles and **rigidity**\nOnce an activity has started, it is hard to *stop* it.",
-      "### 2. Three classic features\n| Feature | What you see |\n| **Tremor** *at rest* | Shaking, mostly of the hands, like *rolling a pill*. It often lessens with deliberate movement. |\n| **Rigidity** | Stiff through the whole movement. Smooth is **lead-pipe**. Jerky is **cogwheel**. |\n| **Bradykinesia** | Slow, and very hard to start. Mask-like face, shuffling walk, small handwriting. |",
-      "### 3. Treatment: restore the balance\n@@ **Levodopa** | The most common. The brain turns it into dopamine.\n@@ Drugs that *mimic* dopamine | They act like it\n@@ Drugs that *block acetylcholine* | They can help the tremor"
+    4: [
+      'Parkinson’s disease is the best-known disorder of the basal ganglia. It is caused by the slow, progressive death of the dopamine-producing neurons in the substantia nigra, so the striatum receives less and less dopamine. Symptoms appear only when most of these neurons have been lost.',
+      'In the explanation used in this course, dopamine normally holds back the caudate and putamen. When it is lost, these nuclei become overactive, and their excitatory output dominates, producing overactivity of the muscles and rigidity. Once an activity is started, it is hard to stop it.',
+      'The disease has three classic features. A tremor, a rhythmic shaking, present at rest, typically in the hands, which may look like rolling a pill between finger and thumb; it often lessens during deliberate movement. Rigidity, a stiffness of the muscles felt throughout the movement of a limb, sometimes smooth (lead-pipe) and sometimes jerky (cogwheel). And bradykinesia, a slowness of movement with great difficulty in starting it, so the person has a mask-like face, a shuffling walk and small handwriting.',
+      'Treatment aims to restore the balance, most commonly with levodopa, which the brain converts into dopamine, or drugs that mimic dopamine; drugs that block acetylcholine can also help the tremor.',
     ],
-    "5": [
-      "==In **hyperkinetic** disorders, *unwanted movements break through*. The type tells you which nucleus is damaged.==",
-      "### 1. Compare them\n| | **Chorea** | **Athetosis** | **Hemiballismus** |\n| **Movement** | *Rapid, jerky*, flowing from part to part | *Slow, writhing*, without a stop, mostly hands and fingers | *Sudden, violent flinging* of one arm and leg |\n| **Damage** | **Caudate** | **Lentiform nucleus** | **Subthalamic nucleus** of the *opposite* side, often a small stroke |",
-      "### 2. **Huntington’s disease**, the main cause of chorea\nIt is inherited as a **dominant** trait. It usually appears between **30 and 50** years.\n>> Neurons with **GABA** and **acetylcholine** in caudate and putamen die\n>> The brake is lost\n>> Dance-like movements of face and limbs, all the time || **Dementia** that gets worse"
-    ]
+    5: [
+      'In hyperkinetic disorders, the basal ganglia fail to suppress unwanted movements, so involuntary movements break through. The type of movement depends on which nucleus is damaged.',
+      'Chorea consists of rapid, irregular, jerky movements that flow from one part of the body to another, and is linked to damage to the caudate nucleus. Its most important cause is Huntington’s disease, an inherited disorder (passed on as a dominant trait) that usually appears between 30 and 50 years of age. The neurons of the caudate and putamen that release GABA and acetylcholine die, so the brake on movement is lost. Patients develop continuous, dance-like movements of the face and limbs, along with progressive dementia.',
+      'Athetosis consists of slow, writhing, continuous movements, especially of the hands and fingers, and is linked to damage in the lentiform nucleus. Hemiballismus consists of sudden, violent flinging movements of an arm and leg on one side of the body. It results from damage, often a small stroke, to the subthalamic nucleus on the opposite side, which normally restrains movement.',
+    ],
   },
-  "central-nervous-system-9": {
-    "0": [
-      "==The **brain** is the body’s *control centre*. It takes in information, processes it and sends commands.== Most commands go down the spinal cord. Brain and cord together are the **CNS**.",
-      "### 1. Its cells\n| **Neurons** | **Glial cells** |\n| *Billions*. They carry signals. | *Even more*. They feed, insulate and protect neurons. |",
-      "### 2. Its protection\n- The **skull**\n- Three thin **meninges**\n- **CSF**, which cushions it and carries nutrients and wastes\n@@ **Tentorium** | A fold of the meninges, like a tent. It separates the cerebrum above from cerebellum and brainstem below.\n@@ **Supratentorial** | A lesion *above* it\n@@ **Infratentorial** | A lesion *below* it, in cerebellum or brainstem",
-      "### 3. Its main parts\n| **Cerebrum**, the largest | **Cerebellum** |\n| Two hemispheres. Movement, sensation, thought, memory, emotion, speech. Each controls the *opposite* side. | Below and behind. Balance and coordination. |",
-      "### 4. The **ventricles**\nThese are fluid-filled spaces where CSF is made.\n>> Ventricles\n>> Central canal of the cord || Space round the brain, under the meninges\n>> CSF circulates round the *whole* CNS"
+  'central-nervous-system-9': {
+    0: [
+      'The brain is the body’s control centre. It receives information from the senses, processes it, and sends commands along nerve fibres, most of which travel down the spinal cord to the body. Together, the brain and spinal cord form the central nervous system. They are bathed in cerebrospinal fluid (CSF), which cushions them and carries nutrients and wastes.',
+      'The brain contains billions of neurons, the cells that carry signals, supported by even more glial cells, which nourish, insulate and protect them. It is protected by the skull and wrapped in three thin membranes, the meninges. One fold of the meninges, the tentorium, forms a tent-like shelf that separates the cerebellum and brainstem from the cerebrum above; doctors describe lesions as supratentorial (above it) or infratentorial (below it, in the cerebellum or brainstem).',
+      'The largest part of the brain is the cerebrum, made of two cerebral hemispheres, which control movement, sensation, thought, memory, emotion and speech. Because the nerve pathways cross as they leave the brain, each hemisphere controls the opposite side of the body. Below and behind the cerebrum lies the cerebellum, which controls balance and coordination.',
+      'Inside the brain are fluid-filled spaces, the ventricles, where CSF is made. They connect with the central canal of the spinal cord and with the space around the brain under the meninges, so that CSF can circulate around the whole CNS.',
     ],
-    "1": [
-      "==The **frontal lobe** is the largest. It makes us *who we are*: personality, judgement, planning, behaviour and control of emotion.==",
-      "### 1. Its parts\n| Part | Job |\n| Front, the **prefrontal cortex** | Complex thought, planning, showing emotion |\n| Lower part | Smell, instinctive drives and emotions |\n| Back part | *Motor areas*, and the area for speech |",
-      "### 2. When it is damaged\nCommon causes are head injury, stroke and tumour.\n| Where | What happens |\n| *Motor areas* | Paralysis on the *opposite* side |\n| **Broca’s area**, usually left | **Broca’s aphasia**. They know what to say and understand others, but *cannot get the words out*. |\n| *Further forward* | See below |\nDamage further forward gives:\n- No planning. They cannot do a task in order, such as making coffee.\n- **Perseveration**. They are stuck on one idea or action.\n- Less flexible thinking, and poor attention.\n- A changed *personality*. Unstable emotions, and behaviour that does not fit the situation.\n- Poor control of behaviour, and poor problem solving."
+    1: [
+      'The frontal lobe, at the front of each hemisphere, is the largest lobe and the one most associated with the qualities that make us individuals: personality, judgement, planning, behaviour and emotional control. Its front part, the prefrontal cortex, handles complex thought, planning, and emotional expression. Its lower part is involved in smell and in instinctive drives and emotions. Its back part contains the motor areas, including the area for speech.',
+      'Damage to the frontal lobe, most commonly from head injury, stroke or tumour, produces a wide range of problems depending on the area affected. Damage to the motor areas causes paralysis on the opposite side.',
+      'Damage further forward affects higher functions. The person may be unable to plan and carry out a task in the right order, such as making a cup of coffee. They may get stuck on one idea or action, repeating it (perseveration), and lose flexibility in their thinking. Their attention may be poor. Their personality may change: they may become emotionally unstable, behave inappropriately in social situations, and have difficulty controlling their behaviour and solving problems.',
+      'Damage to Broca’s area, usually on the left side, causes difficulty producing language (Broca’s aphasia): the person knows what they want to say and understands others, but struggles to get the words out.',
     ],
-    "2": [
-      "==The **temporal lobes**, at the sides, are for **hearing, memory and language**.== They tell one sound from another and help to form memories.",
-      "### 1. Left and right\n| *Left* | *Right* |\n| Memory for *words* | Memory for what we *see* |\n| Understanding language | Recognising objects and faces, and music |",
-      "### 2. Deep inside: the **limbic system**\nIt includes the **hippocampus** and **amygdala**, for emotion and memory. So *emotional memories* are stored here. Abnormal activity, as in some epilepsy, can give strange feelings such as *déjà vu*.",
-      "### 3. When it is damaged\n- **Prosopagnosia**: trouble recognising *faces*\n- **Wernicke’s aphasia**: trouble understanding speech. The person speaks *fluently but makes little sense*.\n- Loss of short-term memory, and disturbed long-term memory\n- Trouble attending to what is seen and heard, and naming objects\n- Changed behaviour, with sexual interest and aggression"
+    2: [
+      'The temporal lobes, at the sides of the brain, are concerned with hearing, memory and language. They let us distinguish one sound from another, and they play a key role in forming memories. On the left side, they are mainly concerned with verbal memory and understanding language; on the right, with visual memory, recognising objects and faces, and music.',
+      'Deep within the temporal lobes lie parts of the limbic system, including the hippocampus and the amygdala, which are involved in emotion and in forming memories. This is why the temporal lobes store emotional memories, and why abnormal activity there, as in some epilepsy, can cause strange experiences such as déjà vu.',
+      'Damage to the temporal lobe can therefore cause a variety of problems:\n- Difficulty recognising faces (prosopagnosia)\n- Difficulty understanding spoken language (Wernicke’s aphasia), in which the person speaks fluently but makes little sense\n- Loss of short-term memory and disturbed long-term memory\n- Difficulty attending to what is seen and heard and naming objects\n- Changes in behaviour, including sexual interest and aggression.',
     ],
-    "3": [
-      "==The **parietal lobes** *feel* and *understand* the body and the space around it.== They are at the top and back, behind the central sulcus. They join touch, shape, size, texture and weight, so we know objects in three dimensions.",
-      "### 1. Left and right\n| *Left* | *Right* |\n| Language: reading, writing, naming | *Space* around us |\n| Well-practised sequences of movement | Directing *attention* |",
-      "### 2. When it is damaged\n| Word | The person cannot |\n| **Anomia** | Name objects |\n| **Agraphia** | Write |\n| **Alexia** | Read |\n| **Dyscalculia** | Do arithmetic well |\nThey may also have trouble with:\n- Drawing\n- Telling left from right\n- Working hands with eyes\n- Attending to more than one thing\n!! Damage on the *right*, above all, can make a person *ignore one side* of their body or of space. Caring for themselves is then very hard."
+    3: [
+      'The parietal lobes, at the top and back of the brain behind the central sulcus, receive and interpret sensations from the body. They combine information about touch, shape, size, texture and weight to give us a three-dimensional understanding of objects and of the space around us.',
+      'The two sides have different specialities. The right parietal lobe is mainly concerned with spatial awareness and directing attention. The left is concerned with language skills such as reading, writing and naming objects, and with well-practised sequences of movement.',
+      'Damage to the parietal lobes causes problems that reflect these roles. The person may be unable to name objects (anomia), write (agraphia) or read (alexia), or may struggle with arithmetic (dyscalculia). They may have difficulty drawing, telling left from right or coordinating their hands with their eyes, and may be unable to attend to more than one thing at a time.',
+      'Damage, especially on the right, can cause a person to lose awareness of parts of their own body or of the space on one side, so they ignore it completely, which makes caring for themselves very difficult.',
     ],
-    "4": [
-      "==The **occipital lobes**, at the back, are for **vision**.==",
-      "### 1. Seeing and understanding\n| | **Primary visual cortex** | **Visual association areas** |\n| **Job** | It gives *conscious vision* from the eyes | They *interpret* it |\n| **If damaged** | *Blind*, with perfect eyes and optic nerves | They see, but it makes *no sense*. They may not know objects, colours, movement or written words. |\n@@ **Agnosia** | A failure to *recognise*",
-      "### 2. Other effects of damage\n- Loss of part of the field of vision\n- Hallucinations or visual illusions\n- Trouble finding where objects are"
+    4: [
+      'The occipital lobes, at the back of the brain, are concerned with vision. The primary visual cortex receives signals from the eyes and produces conscious vision. If it is destroyed, the person is blind, even though their eyes and optic nerves are perfect.',
+      'Around the primary visual cortex lie visual association areas, which interpret what is seen. If these are damaged but the primary cortex is spared, the person can see, but cannot make sense of what they are seeing: they may not recognise objects, colours, movement or written words. Such failures to recognise are called agnosias.',
+      'Damage to the occipital lobe can also cause loss of part of the field of vision, hallucinations or visual illusions, and difficulty locating objects in the surroundings.',
     ],
-    "5": [
-      "==The **brainstem** joins the brain to the cord, and controls what *keeps us alive*.== All pathways between brain and body pass through it. So damage is often *life-threatening*.",
-      "### 1. Three parts, from the top\n| Part | Controls |\n| **Midbrain**, smallest | *Visual reflexes*, such as the pupil and light. Some hearing reflexes. Some unconscious movement. |\n| **Pons** | It relays from cerebrum to *cerebellum*. Here is part of the reticular formation, with the **reticular activating system**: sleep and waking, consciousness, alertness. |\n| **Medulla** | *Heart, blood pressure, breathing, swallowing*. Main motor pathways *cross* here. |",
-      "### 2. What damage can do\n- Coma or altered consciousness\n- Disturbed heart rate, blood pressure and breathing\n- Trouble with speaking and swallowing\n- Problems with balance and movement, and dizziness\n- Disturbed sleep and poor attention"
+    5: [
+      'The brainstem connects the cerebrum and cerebellum to the spinal cord. All the nerve pathways between the brain and the body pass through it, and it contains the centres that control the functions we never think about: breathing, heart rate, blood pressure and swallowing. Damage to it is therefore often life-threatening.',
+      'It has three parts. The midbrain, the smallest and highest, controls visual reflexes such as the pupil’s response to light, some hearing reflexes and some unconscious control of movement. The pons, below it, relays signals from the cerebrum to the cerebellum and contains part of the reticular formation, including the reticular activating system, which controls sleep and wakefulness, consciousness and alertness. The medulla, at the bottom, controls the heart, blood pressure, breathing and swallowing, and it is where the major motor pathways cross, so that each side of the brain controls the opposite side of the body.',
+      'Damage to the brainstem can therefore cause coma or altered consciousness, disturbances of heart rate, blood pressure and breathing, difficulty speaking and swallowing, problems with balance and movement, dizziness, disturbed sleep and difficulty paying attention.',
     ],
-    "6": [
-      "==The **cerebral cortex** is the *highest level*: complex thought, perception and voluntary action.== The two hemispheres look alike, but their jobs differ. Each controls the *opposite* side.",
-      "### 1. Left and right, in most people\n| *Left* | *Right* |\n| **Language** and skilled movement | **Space** |\n| **Broca’s area** makes speech. **Wernicke’s area** understands it. | |\nAbout *seven in eight* people are right-handed, with a *dominant left* hemisphere.",
-      "### 2. A stroke on the *left* often gives\n- **Aphasia**, trouble with language\n- **Apraxia**, trouble with skilled movement\n- Weakness on the *right* side",
-      "### 3. The **corpus callosum**\nThis thick bundle of fibres lets the two sides share information. It was once cut to treat severe epilepsy. These are “**split-brain**” patients.\n- Each half still sees and acts, but the two *cannot talk*.\n- Each hand draws only what its *own* hemisphere sees.\n- The left half does not know what the right half saw. So the patient *cannot name it*."
+    6: [
+      'The cerebral cortex is the highest level of the nervous system, responsible for complex thought, perception and voluntary action. The two hemispheres look alike but are not identical in function. Each controls the opposite side of the body, and in most people language is handled by the left hemisphere while spatial perception is handled by the right.',
+      'Most people, about seven in eight, are right-handed and have a dominant left hemisphere that leads in language and skilled movement. Broca’s area, which produces speech, and Wernicke’s area, which understands it, are both in the left hemisphere in these people. That is why a stroke in the left hemisphere often causes difficulty with language (aphasia) and with skilled movement (apraxia), as well as weakness on the right side of the body.',
+      'The two hemispheres are connected by a thick bundle of nerve fibres, the corpus callosum, which lets them share information. When it is cut, a treatment once used for severe epilepsy, each hemisphere still perceives and acts, but they cannot communicate. Experiments on such "split-brain" patients showed that each hand draws only what its own hemisphere sees, and that the left, language hemisphere is unaware of what the right hemisphere has seen, so the patient cannot name it.',
     ],
-    "7": [
-      "==*Deep* in the brain, a few structures link the cortex with the rest of the body.==",
-      "### 1. Compare them\n| Structure | Main job |\n| **Thalamus** | Relay and *filter* for sensation |\n| **Hypothalamus** | *Homeostasis* |\n| **Limbic system** | *Emotion* and drives |\n| **Hippocampus** | *New long-term memories* |",
-      "### 2. **Thalamus**\nAlmost every sense passes through it, *all except smell*. It turns attention to what is important, and screens out distractions.",
-      "### 3. **Hypothalamus**, just below, small but vital\nIt keeps these at the right level:\n- Temperature and blood pressure\n- Fluid and salt\n- Hunger, thirst and body weight\n- Daily (**circadian**) rhythms\nIt works mostly through the **autonomic nervous system** and the **pituitary gland**. It also has a part in emotions.",
-      "### 4. **Limbic system**, a ring round the deep part of each hemisphere\n@@ Parts | Hippocampus, amygdala, cingulate gyrus, parts of thalamus and hypothalamus, olfactory cortex\n@@ Jobs | Emotion, drives, motivation, mood, pleasure and pain, smell, memory\n@@ If damaged | Too much eating, more sexual activity, unusual *docility*",
-      "### 5. **Hippocampus**, curved, in the temporal lobe\nOne famous patient had both removed.\n| *Lost* | *Kept* |\n| New memories of facts and events | Old memories |\n| | Short-term memory |\n| | Learning new motor skills |\n!! So *different kinds of memory* need *different parts* of the brain."
-    ]
-  }
+    7: [
+      'Deep in the centre of the brain lie structures that link the cortex with the rest of the body. The thalamus is a large relay station. Almost every sensory pathway, all except smell, passes through it on the way to the cortex. It does not just pass information on: it filters it, directing attention to what is important and screening out distractions.',
+      'Just below it lies the hypothalamus, small but vital. It is the main centre for homeostasis: it keeps body temperature, blood pressure, fluid and salt balance, hunger, thirst, body weight and the daily (circadian) rhythms at their proper levels, largely by controlling the autonomic nervous system and the pituitary gland. It is also involved in emotions.',
+      'The limbic system is a ring of structures around the deep part of each hemisphere, including the hippocampus, amygdala, cingulate gyrus, parts of the thalamus and hypothalamus and the olfactory cortex. It is concerned with emotion, drives, motivation, mood, pleasure and pain, smell and memory. Damage to it can cause dramatic changes, such as excessive eating, increased sexual activity and unusual docility.',
+      'The hippocampus, a curved structure in the temporal lobe, is needed to turn new experiences into long-term memories. A famous patient whose hippocampi were removed could no longer form new memories of facts and events, although he kept his old memories, his short-term memory and his ability to learn new motor skills. This showed that different kinds of memory depend on different parts of the brain.',
+    ],
+  },
 };

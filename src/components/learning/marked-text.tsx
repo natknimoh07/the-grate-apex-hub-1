@@ -9,10 +9,10 @@ import { LegacyBlocks, Rich } from '@/components/learning/legacy-blocks';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
 import { blockOf } from '@/data/hb2-study';
-import { markSegments, marksToTags, plainStops } from '@/data/lesson-marks';
+import { markSegments, marksToTags } from '@/data/lesson-marks';
 import { useThemedStyles } from '@/hooks/use-theme';
 
-const escape = (text: string) => plainStops(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rich = (text: string) => marksToTags(escape(text));
 
 export function MarkedText({ text, style }: { text: string; style?: (TextStyle | null | undefined | false)[] | TextStyle }) {

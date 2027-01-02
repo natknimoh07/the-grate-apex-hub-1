@@ -5,7 +5,8 @@ import { ExplainPoint, PointAiContext } from '@/components/learning/explain-poin
 import { FigureExplorer } from '@/components/learning/figure-view';
 import { WithIllustrations, wrapPieces } from '@/components/learning/illustration';
 import { LessonReferences } from '@/components/learning/lesson-references';
-import { alreadySetOut, plainStops } from '@/data/lesson-marks';
+import { useEasyLesson } from '@/hooks/use-easy-lesson';
+import { alreadySetOut } from '@/data/lesson-marks';
 import { MarkedText } from '@/components/learning/marked-text';
 import { PicturePages } from '@/components/learning/picture-pages';
 import { RelatedLessons } from '@/components/learning/related-lessons';
@@ -49,7 +50,8 @@ const KIND_ICON: Record<LessonChunkKind, IconName> = {
   classification: 'course',
 };
 
-export function ReadingLayer({ lesson }: { lesson: Lesson }) {
+export function ReadingLayer({ lesson: written }: { lesson: Lesson }) {
+  const lesson = useEasyLesson(written);
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
 
@@ -195,7 +197,7 @@ function ReadingSection({ lessonId, chunk, index, total }: { lessonId: string; c
               <View key={r} style={[styles.tableRow, r % 2 === 1 && styles.tableStripe]}>
                 {row.map((cell, i) => (
                   <Text key={i} style={[styles.tableCell, i === 0 && styles.tableFirst]}>
-                    {plainStops(cell)}
+                    {cell}
                   </Text>
                 ))}
               </View>

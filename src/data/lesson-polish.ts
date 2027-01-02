@@ -13,6 +13,7 @@
 // `MEANINGS` for the spell-out; `topics/<topic>/index.ts` ends with `withPolish(built, polishChunk)`.
 // tests/lesson-polish.test.mjs.
 import { lazyChunk } from '@/data/lazy-chunk';
+import { isEasyReading } from '@/data/lesson-marks';
 import type { LessonChunk } from '@/data/lesson-types';
 import { COMMON_MEANINGS, makeSpellOut, type Meanings } from '@/data/spell-out';
 
@@ -99,7 +100,7 @@ export function makePolish(topicMeanings: Meanings, polish: Record<string, Secti
     let teach = chunk.teach ? [...chunk.teach] : undefined;
     let paragraphs = chunk.paragraphs ? [...chunk.paragraphs] : undefined;
     // A section rewritten for easy reading (it has its own headings) already has its lists, bold and highlights.
-    const easy = teach?.some((text) => /^### /m.test(text)) ?? false;
+    const easy = isEasyReading(teach);
     if (p?.teach && teach && !easy) for (const [i, text] of Object.entries(p.teach)) teach[Number(i)] = text;
     if (p?.paragraphs && paragraphs) for (const [i, text] of Object.entries(p.paragraphs)) paragraphs[Number(i)] = text;
     if (p?.hl && teach && !easy) {

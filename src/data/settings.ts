@@ -100,6 +100,8 @@ type SettingsData = {
   themeFamily: ThemeFamily | null;
   /** Lively: a moving scene on the Feed for themes that have one (data/lively-themes.ts). Off = Plain, the themes as they always were. */
   livelyThemes: boolean;
+  /** Easy reading: lesson notes set out with headings, tables and flow charts (data/easy-reading/). Off until the learner turns it on (owner, 2027-01-02). */
+  easyReading: boolean;
 };
 
 export type { ThemeFamily };
@@ -129,6 +131,7 @@ const defaultSettings: SettingsData = {
   legacyTheme: 'dark', // the original app's default
   themeFamily: null,
   livelyThemes: false,
+  easyReading: false,
 };
 
 type PrivacySettings = Pick<SettingsData, 'profileVisibility' | 'activityVisible' | 'messagingPermission' | 'friendRequestPermission' | 'discoverable' | 'shareOnlineStatus' | 'readReceipts'>;
@@ -234,6 +237,7 @@ async function loadSettings() {
       // their account (applyAccountLook).
       themeFamily: isThemeFamily(data?.themeFamily) ? data.themeFamily : data?.hybridThemeFamily === 'originals' ? 'legacy' : saved ? null : 'newer',
       livelyThemes: data?.livelyThemes === true,
+      easyReading: data?.easyReading === true,
     };
 
     notify();
@@ -267,6 +271,7 @@ async function saveSettings() {
             legacy_theme: settings.legacyTheme,
             theme_family: settings.themeFamily,
             lively_themes: settings.livelyThemes,
+            easy_reading: settings.easyReading,
             font_size: settings.fontSize,
             zoom: settings.pageZoom,
             navigation_auto_hide: (await getTabBarModePreference()) === 'autoHide',
@@ -312,11 +317,11 @@ let lastAccountLook: string | null = null;
 export async function applyAccountLook(userId: string, preferences: unknown) {
   if (!preferences || typeof preferences !== 'object') return;
   const data = preferences as Record<string, unknown>;
-  const key = JSON.stringify([userId, data.appearance, data.legacy_theme, data.theme_family, data.lively_themes, data.font_size, data.zoom]);
+  const key = JSON.stringify([userId, data.appearance, data.legacy_theme, data.theme_family, data.lively_themes, data.easy_reading, data.font_size, data.zoom]);
   if (key === lastAccountLook) return;
   lastAccountLook = key;
   await ensureSettingsLoaded();
-  const next: Pick<SettingsData, 'appearance' | 'legacyTheme' | 'themeFamily' | 'livelyThemes' | 'fontSize' | 'pageZoom'> = {
+  const next: Pick<SettingsData, 'appearance' | 'legacyTheme' | 'themeFamily' | 'livelyThemes' | 'easyReading' | 'fontSize' | 'pageZoom'> = {
     appearance: isAppearance(data.appearance) ? data.appearance : settings.appearance,
     legacyTheme: isLegacyThemeId(data.legacy_theme) ? data.legacy_theme : settings.legacyTheme,
     // Same reading as syncSettingsFromAccount below.
@@ -328,6 +333,7 @@ export async function applyAccountLook(userId: string, preferences: unknown) {
           ? null
           : settings.themeFamily,
     livelyThemes: typeof data.lively_themes === 'boolean' ? data.lively_themes : settings.livelyThemes,
+    easyReading: typeof data.easy_reading === 'boolean' ? data.easy_reading : settings.easyReading,
     fontSize: ['small', 'default', 'large', 'extra_large'].includes(String(data.font_size))
       ? (data.font_size as FontSizePreference)
       : settings.fontSize,
@@ -364,6 +370,7 @@ export async function syncSettingsFromAccount(userId: string) {
             ? null // an account from before theme families: keep its appearance
             : settings.themeFamily,
       livelyThemes: typeof data.lively_themes === 'boolean' ? data.lively_themes : settings.livelyThemes,
+      easyReading: typeof data.easy_reading === 'boolean' ? data.easy_reading : settings.easyReading,
       fontSize: ['small', 'default', 'large', 'extra_large'].includes(data.font_size)
         ? (data.font_size as FontSizePreference)
         : settings.fontSize,
@@ -606,6 +613,24 @@ export function useLivelyThemesPreference(): boolean {
 export async function setLivelyThemesPreference(livelyThemes: boolean) {
   await ensureSettingsLoaded();
   settings = { ...settings, livelyThemes };
+  notify();
+  await saveSettings();
+}
+
+/** Easy reading (Settings → Easy reading): the lesson notes in data/easy-reading/. */
+export function useEasyReading(): boolean {
+  return useSyncExternalStore(subscribe, () => settings.easyReading, () => defaultSettings.easyReading);
+}
+
+/** The same choice, once this device's settings are read (for data/legacy-study.ts). */
+export async function easyReadingOn(): Promise<boolean> {
+  await ensureSettingsLoaded();
+  return settings.easyReading;
+}
+
+export async function setEasyReading(easyReading: boolean) {
+  await ensureSettingsLoaded();
+  settings = { ...settings, easyReading };
   notify();
   await saveSettings();
 }
