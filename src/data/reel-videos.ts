@@ -26,8 +26,6 @@ export const REEL_VIDEOS: readonly ReelVideo[] = [
   { id: 'status-battles', title: 'Challenge a friend to a battle', file: 'status-battles-v1' },
   { id: 'status-spotter', title: 'Ready for the spotter?', file: 'status-spotter-v1' },
   { id: 'status-ai-tutor', title: 'Talk it through with the AI tutor', file: 'status-ai-tutor-v1' },
-  // Take this one out when HB3 opens.
-  { id: 'hb3-coming-soon', title: 'HB3 is coming soon', file: 'hb3-coming-soon-v1' },
 ];
 
 export const reelVideoUrl = (video: ReelVideo) => `/videos/reel/${video.file}.mp4`;
