@@ -5,7 +5,7 @@ import { box, lede, p, pic, points, sec, table, ul } from '@/data/hb3-lessons/bl
 
 export const path1Histotech: Hb1Lesson = {
   id: 'hb3path1-histotech',
-  order: 12,
+  order: 2,
   title: 'Histopathology Techniques: Specimens to Grossing',
   summary: 'Mrs Naa-Anyima Boateng · Collecting, storing and transporting specimens safely, request forms, reception, and the categories and steps of grossing',
   minutes: 12,

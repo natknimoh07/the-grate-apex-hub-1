@@ -5,7 +5,7 @@ import { box, lede, p, pic, points, sec, table, ul } from '@/data/hb3-lessons/bl
 
 export const path1Chronic: Hb1Lesson = {
   id: 'hb3path1-chronic',
-  order: 6,
+  order: 7,
   title: 'Chronic Inflammation',
   summary: 'Prof. N. A. Titiloye · Causes of long-lasting inflammation, its cells (above all the macrophage), the histological patterns, granulomas and what follows',
   minutes: 11,

@@ -6,7 +6,7 @@ import { box, check, lede, p, pic, points, sec, step, table, ul } from '@/data/h
 
 export const path1CellCycle: Hb1Lesson = {
   id: 'hb3path1-cellcycle',
-  order: 10,
+  order: 11,
   title: 'The Cell Cycle and Its Control',
   summary: 'Dr Yolanda Ashie and Dr Bernard Petershie · Phases of the cycle, cyclins, CDKs and their inhibitors, Rb and p53, mitosis, and what goes wrong in disease',
   minutes: 14,

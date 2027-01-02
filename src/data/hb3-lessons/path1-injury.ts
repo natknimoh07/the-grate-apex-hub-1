@@ -5,7 +5,7 @@ import { box, lede, p, pic, points, sec, table, ul } from '@/data/hb3-lessons/bl
 
 export const path1Injury: Hb1Lesson = {
   id: 'hb3path1-injury',
-  order: 11,
+  order: 12,
   title: 'Cell Injury and Adaptation',
   summary: 'Dr Bernard Petershie · What injures cells, reversible and irreversible injury, necrosis and apoptosis, adaptations, and the things that accumulate or calcify',
   minutes: 18,

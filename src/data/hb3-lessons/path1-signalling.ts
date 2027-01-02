@@ -5,7 +5,7 @@ import { box, lede, p, pic, points, sec, step, table, ul } from '@/data/hb3-less
 
 export const path1Signalling: Hb1Lesson = {
   id: 'hb3path1-signalling',
-  order: 4,
+  order: 3,
   title: 'Cell Signalling and Receptors',
   summary: 'Prof. N. A. Titiloye · How cells talk: endocrine, paracrine and autocrine signals, the five receptor families, and how cells recognise microbes and damage',
   minutes: 12,

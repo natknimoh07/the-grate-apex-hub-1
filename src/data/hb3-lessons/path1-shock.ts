@@ -5,7 +5,7 @@ import { box, check, lede, p, pic, points, sec, step, table, ul } from '@/data/h
 
 export const path1Shock: Hb1Lesson = {
   id: 'hb3path1-shock',
-  order: 9,
+  order: 10,
   title: 'Shock',
   summary: 'Dr Yolanda Ashie · The types of shock and their causes, SIRS and sepsis, how septic shock happens, the three stages, organ changes and complications',
   minutes: 17,
