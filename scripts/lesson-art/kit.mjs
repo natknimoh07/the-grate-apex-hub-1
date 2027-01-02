@@ -11,6 +11,9 @@ export const GROUND = {
   entomology: ['#eda52f', '#9a4c0b'], medgen: ['#e0559b', '#741345'], physiology: ['#ee5a6f', '#7f1530'],
   biolchem: ['#1bb3a3', '#0c4f55'], cellstruct: ['#13aecb', '#0b4a63'], commskills: ['#f58338', '#94320c'],
   stats: ['#8f68ee', '#43209a'],
+  hb3path1: ['#be123c', '#5f0f2a'], hb3path2: ['#c2410c', '#5c1d08'], hb3haem: ['#dc2626', '#5f0a0a'], hb3micro: ['#0f9f6e', '#064e3b'],
+  hb3paravir: ['#0891b2', '#0b3f56'], hb3comm1: ['#4f7cd6', '#1c2f6b'], hb3comm2: ['#3b82a0', '#123c4d'], hb3beh1: ['#a35be8', '#4c1d95'],
+  hb3beh2: ['#c04ac0', '#5b1560'], hb3pharm1: ['#d99a1c', '#7a4a08'], hb3pharm2: ['#b9891f', '#5e3f08'],
 };
 
 export function picture(ground, draw) {
