@@ -1,261 +1,258 @@
 import type { Teaching } from '@/data/teaching/types';
 
 export const teaching: Teaching = {
-  'reproductive-physiology-1': {
-    0: [
-      'Reproduction is how living things make new individuals. It is unusual among body functions: a person can live a full, healthy life without ever reproducing, so it is not needed for the survival of the individual. But without it the species would die out, so it is essential for the survival of the species.',
-      'Sexual reproduction depends on two special cells, the gametes: sperm from the male and eggs (ova) from the female. Each carries only half the normal number of chromosomes, so when they join at fertilisation the new individual has a full set, half from each parent. This mixing of genes is why children resemble both parents but are not identical to either.',
-      'The reproductive system is the group of organs that makes the gametes, brings them together, and in the female, protects and nourishes the developing baby. The male and female systems are built differently, but they share the same plan: a pair of gonads (testes or ovaries) that make gametes and sex hormones, a set of ducts to carry the gametes, accessory glands, and external genitalia. They are also controlled by the same hormones from the hypothalamus and pituitary.',
+  "reproductive-physiology-1": {
+    "0": [
+      "==**Reproduction** is how living things make new individuals. We need it for the survival of the *species*, not of the person.== A person can live a full, healthy life without it.",
+      "### 1. Two special cells: **gametes**\n>> **Sperm** :: From the male || **Egg (ovum)** :: From the female\n>> Each has only *half* the chromosomes\n>> They join :: **Fertilisation**\n>> A new individual with a *full set*, half from each parent\nThis is why children look like both parents, but are not identical to either.",
+      "### 2. Male and female share the same plan\n| Part | Job |\n| **Gonads** (testes or ovaries) | They make gametes *and* sex hormones |\n| **Ducts** | They carry the gametes |\n| **Accessory glands** | |\n| **External genitalia** | |\n- The same hormones from the hypothalamus and pituitary control both.\n- The female system also *protects and feeds* the baby."
     ],
-    1: [
-      '==The male system has four kinds of part, each with a clear job.== The primary organs are the two testes, which have a dual function: they make sperm (spermatogenesis) and they make the male sex hormones, mainly testosterone (steroidogenesis).',
-      'The ducts carry sperm from the testes to the outside: the epididymis, where sperm mature and are stored, the ductus (vas) deferens, which carries them up into the pelvis, the ejaculatory duct, and finally the urethra, which in males carries both urine and semen.',
-      'The accessory glands, the seminal vesicles, the prostate and the bulbourethral (Cowper’s) glands, add fluids that mix with the sperm to make semen. These fluids feed the sperm, protect them and help them move. The external genitalia are the scrotum, which holds the testes outside the body to keep them cool, and the penis, which delivers semen into the female tract.',
+    "1": [
+      "==The male system has *four* kinds of part, each with a clear job.==",
+      "### 1. The four kinds\n| Part | Which | Job |\n| **Primary organs** | Two testes | They make *sperm* (**spermatogenesis**) and *hormones*, mainly testosterone (**steroidogenesis**) |\n| **Ducts** | Epididymis, vas deferens, ejaculatory duct, urethra | They carry sperm outside |\n| **Accessory glands** | Seminal vesicles, prostate, bulbourethral (Cowper’s) | Their fluid feeds, protects and moves sperm |\n| **External genitalia** | Scrotum and penis | The scrotum keeps the testes *cool*. The penis delivers semen. |",
+      "### 2. The path of sperm\n>> Testis\n>> **Epididymis** :: They mature and are stored\n>> **Ductus (vas) deferens** :: Up into the pelvis\n>> **Ejaculatory duct**\n>> **Urethra** :: In males it carries both urine and semen"
     ],
-    2: [
-      'Each testis is an oval organ about 4 cm long that hangs in the scrotum. It is wrapped in three layers. On the outside is the tunica vaginalis, a smooth double layer that came from the lining of the abdomen when the testis descended, letting the testis move freely. Beneath it is the tunica albuginea, a tough white capsule that sends partitions inwards, dividing the testis into about 250–300 lobules. Lining the inside of the capsule is the tunica vasculosa, a layer of blood vessels.',
-      'Each lobule contains one to four very long, tightly coiled seminiferous tubules, each about 80 cm long when uncoiled. This is where sperm are made, and the coiling packs an enormous length of sperm-making tube into a small organ. The sperm then pass through a short straight tubule into a network of channels, the rete testis, and leave the testis through the efferent ductules into the epididymis.',
-      'The blood supply has an important feature. The testicular artery comes down from the abdomen, while the veins form a tangled network around it, the pampiniform plexus, which makes up much of the spermatic cord. As we will see, this arrangement cools the arterial blood before it reaches the testis.',
+    "2": [
+      "==Each **testis** is an oval organ about 4 cm long that hangs in the scrotum.==",
+      "### 1. Its three layers, from outside in\n| Layer | What it is |\n| **Tunica vaginalis** | A smooth double layer from the lining of the abdomen. The testis can move freely. |\n| **Tunica albuginea** | A tough white capsule. It divides the testis into about 250–300 lobules. |\n| **Tunica vasculosa** | A layer of blood vessels |",
+      "### 2. The path inside\n>> **Seminiferous tubules** :: One to four in each lobule, tightly coiled, each about 80 cm long. *Sperm are made here*.\n>> Short straight tubule\n>> **Rete testis** :: A network of channels\n>> **Efferent ductules**\n>> Epididymis\nCoiling packs a huge length of tube into a small organ.",
+      "### 3. Blood supply\nThe testicular artery comes from the abdomen. Veins make a network round it, the **pampiniform plexus**, which is much of the spermatic cord.\n!! This arrangement *cools* the blood before it reaches the testis."
     ],
-    3: [
-      'A seminiferous tubule contains two kinds of cell: developing sperm cells at every stage, and the large Sertoli cells that look after them. Each Sertoli cell stretches from the outer wall of the tubule to its central space, and its branches wrap around many developing sperm, like a nurse holding several children. Sertoli cells feed the developing sperm, guide them towards the centre of the tubule as they mature, and make several hormones and proteins that control the process.',
-      'Neighbouring Sertoli cells are joined near their base by tight junctions, forming the blood–testis barrier. This divides the tubule into an outer basal compartment, where the earliest cells divide, and an inner compartment, where the later cells develop. The barrier matters because developing sperm carry new proteins that the immune system has never seen, and would attack. Keeping the later sperm cells sealed off from the blood protects them, and also gives them a carefully controlled environment.',
-      'Between the tubules, in the loose tissue around them, lie clusters of Leydig cells. These are the testis’s hormone factories: they make testosterone. They are almost absent in childhood and become active at puberty, when LH from the pituitary stimulates them. So the two jobs of the testis are done by different cells: sperm in the tubules, supported by Sertoli cells, and testosterone between the tubules, by Leydig cells.',
-    ],
+    "3": [
+      "==Two kinds of cell do the two jobs of the testis: **Sertoli cells** look after *sperm*, and **Leydig cells** make *testosterone*.==",
+      "### 1. Compare them\n| | **Sertoli cells** | **Leydig cells** |\n| **Where** | *Inside* the tubule, from wall to centre | *Between* the tubules, in clusters |\n| **Job** | They feed sperm, guide them to the centre, and make hormones and proteins | They make testosterone |\n| **Like** | A nurse who holds several children | A hormone factory |\n| **When** | | Almost absent in childhood. Active at puberty, by *LH*. |",
+      "### 2. The **blood–testis barrier**\nTight junctions join Sertoli cells near their base. They divide the tubule in two.\n| Outer (basal) part | Inner part |\n| The earliest cells divide | The later cells develop |\n>> Developing sperm have *new proteins*\n>> The immune system has never seen them, and would attack\n>> The barrier hides them from the blood\nIt also gives them a well controlled environment."
+    ]
   },
-  'reproductive-physiology-2': {
-    0: [
-      'Spermatogenesis is the process that turns stem cells into sperm. It starts at puberty and, unlike egg production, continues throughout a man’s life, producing millions of sperm every day. It happens in the seminiferous tubules and each sperm takes about 74 days to develop. It has three phases, each with a different purpose.',
-      'In the proliferative phase, stem cells called type A spermatogonia, sitting against the outer wall of the tubule, divide by mitosis. Some of the daughter cells stay as stem cells, so the supply never runs out; others become type B spermatogonia, which divide again and grow into primary spermatocytes. The purpose of this phase is to make large numbers of cells.',
-      'In the meiotic phase, the number of chromosomes is halved. Each primary spermatocyte undergoes the first meiotic division to form two secondary spermatocytes, each with half the chromosomes, and each of these quickly undergoes the second division to form two spermatids. So one primary spermatocyte gives four spermatids, each genetically different.',
-      'In the spermiogenic phase, the round spermatids are reshaped into sperm. Nothing divides any more; instead the cell builds a tail, packs its nucleus tightly, forms an enzyme cap (the acrosome) over the head and sheds most of its cytoplasm. Throughout the process, the cells remain joined by bridges of cytoplasm, so they mature in step, and each generation moves closer to the centre of the tubule, until the finished sperm are released into it, which is called spermiation.',
+  "reproductive-physiology-2": {
+    "0": [
+      "==**Spermatogenesis** turns stem cells into sperm. Each sperm takes about **74 days**.== It starts at puberty and goes on for life, with millions every day. It happens in the seminiferous tubules.",
+      "### 1. Three phases\n| Phase | Purpose | What happens |\n| **Proliferative** | To make *many* cells | **Mitosis**. Type A spermatogonia divide at the outer wall. Some stay as stem cells, so they never run out. Some become type B. |\n| **Meiotic** | To *halve* the chromosomes | Two divisions |\n| **Spermiogenic** | To *reshape* them | No more division |",
+      "### 2. The cells in order\n>> **Type A spermatogonium**\n>> **Type B spermatogonium** :: It divides again and grows\n>> **Primary spermatocyte** :: One\n>> (first meiotic division) **Secondary spermatocytes** :: Two, with half the chromosomes\n>> (second meiotic division) **Spermatids** :: Four, all genetically different\n>> **Sperm**",
+      "### 3. How a round spermatid becomes a sperm\n- It builds a *tail*.\n- It packs its nucleus tightly.\n- It makes an enzyme cap, the **acrosome**.\n- It sheds most of its cytoplasm.\nBridges of cytoplasm join the cells, so they mature together. Each generation moves nearer to the centre. At the end, sperm are released into the tubule. This is **spermiation**."
     ],
-    1: [
-      'A sperm is built for one purpose: to carry its father’s DNA to the egg. Everything unnecessary has been removed, and what remains is arranged in three parts, each with a clear job.',
-      'The head contains the nucleus, with its DNA tightly packed to make it small and protected. Over the front of the head sits the acrosome, a cap-like bag of digestive enzymes, which the sperm will release to cut its way through the coverings of the egg at fertilisation.',
-      'The midpiece is packed with mitochondria, wound in a spiral, which produce the energy (ATP) needed for swimming. The tail is a long flagellum built of microtubules, the same structure found in cilia, which beats in a whip-like motion to drive the sperm forward.\nSo the sperm is a delivery vehicle:\n- The head is the cargo\n- The midpiece the engine\n- The tail the propeller.',
+    "1": [
+      "==A **sperm** has *one* purpose: to carry the father’s DNA to the egg.== Everything it does not need is gone.",
+      "### 1. Its three parts\n| Part | What it has | Like |\n| **Head** | A nucleus with tightly packed *DNA*. In front is the **acrosome**, a cap of enzymes that cuts through the coverings of the egg. | The *cargo* |\n| **Midpiece** | A spiral of *mitochondria* that make ATP | The *engine* |\n| **Tail** | A long flagellum of *microtubules*, as in cilia. It beats like a whip. | The *propeller* |"
     ],
-    2: [
-      'Sperm leaving the testis are not yet ready to fertilise an egg: they cannot swim properly. They gain this ability in the epididymis, a long coiled tube on the back of the testis.',
-      'As the sperm pass slowly through it, over about two weeks, they mature. They develop the ability to swim forward, and their membranes are modified. The fluid in the epididymis, rich in proteins and ions, supports this process. The epididymis also acts as a store, keeping the sperm in a quiet, inactive state until they are needed, which saves their energy.',
-      'From the epididymis, sperm move into the vas deferens, where they are also stored, until ejaculation propels them along the ducts, mixing them with the fluids of the accessory glands to form semen.',
+    "2": [
+      "==Sperm from the testis *cannot swim properly*. They learn in the **epididymis**.== It is a long coiled tube on the back of the testis.",
+      "### 1. What the epididymis does\n| Job | How |\n| **Matures them** | About two weeks. They learn to swim forward, and their membranes change. The fluid is rich in proteins and ions. |\n| **Stores them** | Quiet and inactive, to save energy |",
+      "### 2. Then\n>> Epididymis\n>> **Vas deferens** :: Also a store\n>> (ejaculation) Mixed with fluid from the accessory glands\n>> **Semen**"
     ],
-    3: [
-      'Even after maturing in the epididymis, freshly ejaculated sperm can barely fertilise an egg. They need a final preparation, capacitation, which happens inside the female reproductive tract, triggered by the secretions of the vagina, uterus and uterine tubes. It takes several hours, which is why sperm can wait in the female tract for some time before fertilisation.',
-      'During capacitation, the proteins from seminal fluid that coated the sperm are stripped away. The sperm’s membrane is reorganised, losing cholesterol and becoming more fluid and fragile. Calcium flows into the sperm, cyclic AMP rises and the inside becomes slightly more alkaline.',
-      'These changes have two effects. The sperm switch to a more vigorous, whip-like swimming pattern, called hyperactivated motility, which helps them push through the layers around the egg. And their acrosome becomes ready to release its enzymes, the acrosome reaction, when it meets the egg. Making sperm wait until they are inside the female tract ensures that the acrosome is not released too early, before the sperm reaches the egg.',
-    ],
+    "3": [
+      "==Fresh sperm can hardly fertilise an egg. They need **capacitation**, which happens *inside the female tract*.== Fluids of the vagina, uterus and uterine tubes trigger it. It takes several hours, so sperm can wait for some time.",
+      "### 1. What changes\n>> Proteins from seminal fluid are stripped off\n>> The membrane loses cholesterol :: It is more fluid and fragile\n>> Calcium flows in, cyclic AMP rises, and the inside is slightly more alkaline\n>> **Hyperactivated motility** :: Strong, whip-like swimming through the layers round the egg || Ready for the **acrosome reaction** :: Enzymes are released when it meets the egg",
+      "### 2. Why wait?\n!! If the acrosome opened *too early*, the enzymes would be gone before the sperm reached the egg."
+    ]
   },
-  'reproductive-physiology-3': {
-    0: [
-      'Sperm production is controlled by the same chain of command as other hormones: the hypothalamus releases GnRH, which makes the anterior pituitary release two gonadotropins, LH and FSH. The two gonadotropins act on different cells. LH stimulates the Leydig cells to make testosterone. FSH acts on the Sertoli cells, which in turn support the developing sperm.',
-      'Testosterone is needed in the tubules in very high concentrations, much higher than in blood. Sertoli cells make this possible by making androgen-binding protein, which holds testosterone in the tubules, concentrating it 20–50 times above its level in the blood. FSH is needed to start sperm production at puberty, but once it is going, testosterone alone can maintain it.',
-      'The system controls itself by feedback. Testosterone feeds back on the hypothalamus and pituitary to reduce LH. Sertoli cells make inhibin, which specifically reduces FSH, so FSH is matched to the rate of sperm production, and they also make activin, which has the opposite effect, enhancing FSH. The pituitary hormones also protect developing germ cells from dying. Local factors, such as growth factors from Leydig cells, fine-tune the division of the developing cells. Some testosterone is converted to oestrogen inside the testis by the enzyme aromatase; inhibin reduces this.',
+  "reproductive-physiology-3": {
+    "0": [
+      "==**LH** acts on **Leydig** cells, and **FSH** acts on **Sertoli** cells.==",
+      "### 1. The chain\n>> Hypothalamus :: **GnRH**\n>> Anterior pituitary\n>> **LH** → Leydig cells → *testosterone* || **FSH** → Sertoli cells → *support for sperm*",
+      "### 2. Testosterone in the tubules\nSertoli cells make **androgen-binding protein**. It keeps testosterone in the tubules, *20–50 times* higher than in blood.\n@@ To *start* sperm production | FSH is needed, at puberty\n@@ To *keep it going* | Testosterone alone is enough",
+      "### 3. Feedback\n| Signal | From | Effect |\n| **Testosterone** | Leydig cells | *Less LH* |\n| **Inhibin** | Sertoli cells | *Less FSH*. So FSH matches the rate of sperm production. |\n| **Activin** | Sertoli cells | *More FSH* |",
+      "### 4. Small details\n- LH and FSH also protect germ cells from dying.\n- Growth factors from Leydig cells fine-tune cell division.\n- **Aromatase** turns some testosterone into oestrogen in the testis. Inhibin reduces this."
     ],
-    1: [
-      'Sperm production is surprisingly sensitive to heat: it works best at about 3 °C below body temperature. That is why the testes hang outside the body, in the scrotum, and the body has several ways of keeping them cool.',
-      'The most important is countercurrent heat exchange. The testicular artery, bringing warm blood from the body, runs down through the pampiniform plexus, a tangle of veins bringing cooler blood back up from the testis. Heat passes from the warm artery to the cool veins, so the arterial blood is already cooled before it reaches the testis, and the heat is returned to the body.',
-      'Two muscles adjust the position and surface of the scrotum. The cremaster muscle pulls the testes up towards the warm body when it is cold and lets them hang lower when it is warm. The dartos muscle in the scrotal skin contracts in the cold, wrinkling and reducing the surface for heat loss, and relaxes in warmth, increasing it. The scrotal skin also has many sweat glands, which probably help cooling.',
-      'Because sperm production is so delicate, many things can impair it: fever and anything that heats the testes; lack of vitamins A, B and E; anabolic steroids, which suppress the body’s own gonadotropins; toxic metals such as cadmium and lead; X-rays; pollutants such as dioxin; alcohol; and infections. A testis that never descends into the scrotum stays too warm to make sperm.',
+    "1": [
+      "==Sperm production works best about **3 °C below** body temperature.== This is why the testes hang *outside* the body.",
+      "### 1. **Countercurrent heat exchange**, the most important\n>> Warm blood comes down in the testicular artery\n>> Cool blood goes up in the pampiniform plexus round it\n>> Heat passes from artery to veins\n>> The testis gets *cool* blood, and heat goes back to the body",
+      "### 2. Two muscles, and sweat\n| | In the cold | In the warm |\n| **Cremaster** | It pulls the testes *up* to the body | They hang *lower* |\n| **Dartos**, in the skin | It contracts. The skin *wrinkles*, with less surface. | It relaxes. More surface. |\nThe skin also has many sweat glands, which probably help.",
+      "### 3. What harms sperm production\n- Fever, and anything that heats the testes\n- Lack of vitamins A, B and E\n- Anabolic steroids, which suppress the body’s own gonadotropins\n- Cadmium and lead\n- X-rays\n- Pollutants such as dioxin\n- Alcohol\n- Infections\n!! A testis that never descends stays *too warm* to make sperm."
     ],
-    2: [
-      'Semen is the fluid ejaculated at orgasm. Surprisingly, sperm make up only a small part of it, about 2–3%; the rest is fluid from the accessory glands, and each gland contributes something useful. The fluids are released in a particular order.',
-      'First come a few drops from the bulbourethral (Cowper’s) glands, just before emission. This mucus may lubricate and helps give semen its sticky, jelly-like texture. Next comes the prostate fluid, about a third of the volume. It is alkaline and contains citric acid, zinc and enzymes, including prostate-specific antigen. Its alkalinity neutralises traces of acidic urine in the urethra and the acidity of the vagina, which would otherwise kill sperm; its enzymes later liquefy the semen so the sperm can swim free; and zinc helps stabilise the sperm’s DNA.',
-      'Last comes the largest contribution, about 60%, from the seminal vesicles. It contains fructose, the sperm’s main fuel, as well as mucus, amino acids and prostaglandins, which may stimulate contractions of the female tract that help move semen upwards.',
-      'A normal ejaculate is 1.5–5 mL, slightly alkaline, and contains at least 15 million sperm per millilitre. Fewer sperm than this reduces fertility, which is why semen analysis is one of the first tests when a couple has difficulty conceiving.',
-    ],
+    "2": [
+      "==Sperm are only about **2–3%** of **semen**. The rest is fluid from the glands, released *in order*.==",
+      "### 1. The order\n| Order | Gland | Share | What it gives |\n| **1st** | **Bulbourethral (Cowper’s)** | A few drops | Mucus. It may lubricate, and makes semen sticky like jelly. |\n| **2nd** | **Prostate** | About a *third* | Alkaline. Citric acid, zinc, enzymes such as prostate-specific antigen. |\n| **3rd** | **Seminal vesicles** | About *60%* | **Fructose**, the main fuel. Mucus, amino acids, prostaglandins. |",
+      "### 2. Why each matters\n@@ Alkaline | It neutralises acid from urine and the vagina, which would kill sperm\n@@ Enzymes | They turn semen liquid later, so sperm swim free\n@@ Zinc | It keeps sperm DNA stable\n@@ Prostaglandins | They may make the female tract contract and move semen up",
+      "### 3. A normal sample\n| Measure | Normal |\n| **Volume** | 1.5–5 mL |\n| **pH** | Slightly alkaline |\n| **Sperm** | At least *15 million per millilitre* |\nFewer sperm means less fertility. So **semen analysis** is one of the first tests when a couple has difficulty conceiving."
+    ]
   },
-  'reproductive-physiology-4': {
-    0: [
-      'Testosterone is a steroid, so it does not dissolve well in blood and most of it travels bound to proteins. About two-thirds is bound tightly to sex hormone–binding globulin (SHBG), about a third is bound loosely to albumin and other proteins, and only 1–2% is free. The free hormone is the active part, but the loosely bound fraction can easily let go, so the free and loosely bound fractions together are called bioavailable testosterone. Anything that changes the level of SHBG therefore changes how much testosterone is actually available.',
-      'Testosterone is released in pulses, roughly every hour, because GnRH is released in pulses, and it also follows a daily rhythm, highest in the morning.',
-      'Its level rises to adult values at three times in life, each with a purpose. In the first three months of fetal life, a burst of testosterone shapes the male body, forming the male genitalia. A second rise happens shortly after birth. The third rise, at puberty, brings about the changes of male adolescence and then maintains them throughout adulthood. Testosterone is broken down mainly in the liver into active products and into inactive forms that are excreted in urine and bile.',
+  "reproductive-physiology-4": {
+    "0": [
+      "==**Testosterone** travels mostly *bound to proteins*. Only **1–2%** is free and active.==",
+      "### 1. How it travels\n| Form | How much | Available? |\n| **Tightly bound** to SHBG (sex hormone–binding globulin) | About two-thirds | *No* |\n| **Loosely bound** to albumin and others | About a third | *Yes*, it lets go easily |\n| **Free** | 1–2% | *Yes* |\n**Bioavailable testosterone** = free + loosely bound.\n!! If SHBG changes, the *available* testosterone changes.",
+      "### 2. Its rhythm\n- Pulses about every hour, because GnRH comes in pulses.\n- Highest in the *morning*.",
+      "### 3. Three rises in life\n>> **Fetus**, first three months :: It forms the male genitalia\n>> **Shortly after birth**\n>> **Puberty** :: It brings the changes of male adolescence, and keeps them in adulthood",
+      "### 4. How it ends\nThe liver turns it into active products, and into inactive forms that leave in urine and bile."
     ],
-    1: [
-      'Testosterone acts mainly inside cells, like other steroids. But in many tissues it is first converted into a more powerful hormone. An enzyme, 5α-reductase, turns some testosterone into dihydrotestosterone (DHT), and another enzyme, aromatase, turns some into the oestrogen estradiol.',
-      'Testosterone and DHT bind the same androgen receptor inside the cell, but DHT binds much more tightly and is 3–10 times more potent. The hormone–receptor complex binds to DNA and switches on particular genes, so the cell makes new proteins that produce the hormone’s effects. Because DHT cannot be converted into oestrogen, its effects are purely male.',
-      'The two hormones have different jobs, which explains a revealing disorder. In 5α-reductase deficiency, a genetic male cannot make DHT. Testosterone can still build the internal male ducts, but DHT is needed to form the external genitalia, so the baby may be born with genitals that look ambiguous or female. At puberty, testosterone rises so much that it can partly do DHT’s work, and the child becomes strongly masculinised.',
+    "1": [
+      "==In many tissues, testosterone is first turned into a *stronger* hormone, **DHT**.==",
+      "### 1. Two enzymes change testosterone\n>> Testosterone\n>> (**5α-reductase**) **Dihydrotestosterone (DHT)** || Or by **aromatase**: **estradiol**, an oestrogen",
+      "### 2. Compare them\n| | Testosterone | DHT |\n| **Receptor** | The same androgen receptor, inside the cell | The same, but it binds *much more tightly* |\n| **Strength** | | *3–10 times* stronger |\n| **Becomes oestrogen?** | Yes | *No*. So its effects are purely male. |\n| **Before birth it builds** | The *internal* male ducts | The *external* genitalia |\nThe hormone and receptor bind DNA and switch genes on. The cell makes new proteins.",
+      "### 3. **5α-reductase deficiency**\n>> A genetic male cannot make DHT\n>> Internal ducts form, but external genitals look ambiguous or female at birth\n>> At puberty testosterone rises so much that it does part of DHT’s work\n>> The child becomes *strongly masculinised*"
     ],
-    2: [
-      'Testosterone and DHT are responsible for making a male body male, and their effects follow the stages of life.',
-      'Before birth, they cause the male internal ducts and external genitalia to form. At puberty, they make the reproductive organs grow, the scrotum, epididymis, vas deferens, seminal vesicles, prostate and penis, and they start sperm production and sex drive.',
-      'They also produce the visible secondary sexual characteristics. Hair grows on the face, chest, armpits and pubic area in the male pattern, while the hairline recedes at the temples. The skin makes more oil, which is why teenagers get acne. The larynx enlarges and the vocal cords thicken, deepening the voice.',
-      'Testosterone is also anabolic: it increases protein building and reduces protein breakdown, so muscle mass grows, and it increases bone mass and drives the pubertal growth spurt. It stimulates red blood cell production, which is why men have higher haemoglobin than women, and it lowers protective HDL cholesterol while raising VLDL, which may contribute to men’s higher risk of heart disease.',
+    "2": [
+      "==Testosterone and DHT *make a male body male*, at each stage of life.==",
+      "### 1. Before birth and at puberty\n@@ Before birth | Male internal ducts and external genitalia form\n@@ Puberty | Scrotum, epididymis, vas deferens, seminal vesicles, prostate and penis grow. Sperm production and sex drive start.",
+      "### 2. Secondary sexual characteristics\n| Part | Change |\n| **Hair** | Grows on face, chest, armpits and pubic area. The hairline goes back at the temples. |\n| **Skin** | More oil, so *acne* |\n| **Larynx** | Larger, with thicker vocal cords. *Deep voice*. |",
+      "### 3. Effects on the whole body\n| Effect | Result |\n| **Anabolic** | More protein built and less broken down. *Muscle* grows. |\n| **Bone** | More mass, and the growth spurt |\n| **Red blood cells** | More. Men have higher haemoglobin. |\n| **Fats in blood** | *Lower HDL*, *higher VLDL*. This may add to men’s higher risk of heart disease. |"
     ],
-    3: [
-      'The testes form inside the abdomen near the kidneys, and before birth they move down into the scrotum. This descent happens in two phases. In the first, the testes move from the back of the abdomen down to the groin, a step that depends on a hormone called insulin-like hormone 3 (INSL3). In the second, they pass through the inguinal canal into the scrotum, which depends on androgens.',
-      'Cryptorchidism, meaning "hidden testis", is failure of one or both testes to descend. It is common in premature babies, up to 30%, because descent normally finishes late in pregnancy, and occurs in about 3–4% of full-term boys. Many testes complete their descent during the first year.',
-      'If a testis stays in the abdomen or groin, it is kept at body temperature, which is too warm for sperm production, so it gradually becomes unable to make sperm; if both are affected, the man may be sterile. Undescended testes also carry a higher risk of cancer. Treatment is surgery to bring the testis down into the scrotum, ideally in early childhood; hormone treatment with gonadotropins works in a minority of cases.',
+    "3": [
+      "==The testes form in the *abdomen*, near the kidneys. They must *descend* to the **scrotum** before birth.==",
+      "### 1. Two phases\n>> Back of the abdomen\n>> (**INSL3**, insulin-like hormone 3) Groin\n>> (**androgens**) Through the inguinal canal to the scrotum",
+      "### 2. **Cryptorchidism** (“hidden testis”)\nOne or both testes do not descend.\n@@ Premature babies | Up to 30%, because descent finishes late in pregnancy\n@@ Full-term boys | About 3–4%\nMany finish their descent in the first year.",
+      "### 3. Why it must be treated\n>> The testis is too warm\n>> Slowly it cannot make sperm :: If both are affected, the man may be *sterile* || Higher risk of *cancer*\n!! Treatment is **surgery**, best in early childhood. Hormone treatment with gonadotropins works in only a few."
     ],
-    4: [
-      'Hypogonadism means the body makes too little testosterone. As with other hormone chains, the fault can lie in the gland itself or above it. In primary hypogonadism, the testes fail; LH and FSH then rise because the feedback brake is lost. In secondary hypogonadism, the fault is in the hypothalamus or pituitary, which do not send enough LH and FSH, so the testes are not stimulated. It may be present from birth or follow injury, infection or other illness.',
-      'Its effects depend on when the deficiency begins, because they reflect which of testosterone’s jobs have not been done. In fetal life, the male genitalia do not form properly, and the baby may appear female or have ambiguous or underdeveloped genitalia.',
-      'If it starts before puberty, the changes of puberty do not happen: the person keeps a high voice, has little muscle, little body hair and small genitals, and because testosterone normally closes the growth plates, the long bones keep growing, giving long arms and legs. If it begins in adulthood, the changes already made mostly stay, but the person loses sex drive and erections, becomes infertile, loses muscle and beard growth, gains fat, and develops weak bones (osteoporosis) and sometimes breast tissue (gynaecomastia).',
-    ],
+    "4": [
+      "==**Hypogonadism** means *too little* testosterone.== It may be present from birth, or follow injury, infection or other illness.",
+      "### 1. Where is the fault?\n| | **Primary** | **Secondary** |\n| **Fault** | The *testes* | The *hypothalamus or pituitary* |\n| **LH and FSH** | *High*, because the brake is gone | *Low* |",
+      "### 2. The effects depend on *when* it starts\n| Starts | Effects |\n| **Fetal life** | Genitalia do not form properly. They may look female, ambiguous or underdeveloped. |\n| **Before puberty** | High voice, little muscle and body hair, small genitals. *Long arms and legs*, because the growth plates do not close. |\n| **Adulthood** | Changes already made mostly stay. Less sex drive, erections, fertility, muscle and beard. More fat, weak bones (*osteoporosis*), sometimes breast tissue (*gynaecomastia*). |"
+    ]
   },
-  'reproductive-physiology-5': {
-    0: [
-      'The female reproductive system has more jobs than the male: it must make eggs and hormones, receive sperm, provide the site for fertilisation, and then house, feed and finally deliver a growing baby.',
-      'The ovaries are the primary organs: they release mature eggs and make the female sex hormones, oestrogen and progesterone. The uterine (fallopian) tubes connect the ovaries to the uterus.',
-      'They catch the egg at ovulation, and fertilisation usually takes place inside them. The uterus is a thick-walled muscular organ where a fertilised egg implants and develops. The vagina receives the penis during intercourse, lets menstrual fluid out and forms the birth canal.',
-      'The external genitalia, the vulva, include the mons pubis, the labia majora and minora, the clitoris and the greater vestibular glands, which secrete lubricating fluid. The mammary glands are also part of the reproductive system: they are present in both sexes but normally develop and produce milk only in women, to feed the baby after birth.',
+  "reproductive-physiology-5": {
+    "0": [
+      "==The female system makes *eggs and hormones*, receives sperm, and then *houses, feeds and delivers* a baby.==",
+      "### 1. The parts\n| Part | Job |\n| **Ovaries**, the primary organs | They release eggs, and make **oestrogen** and **progesterone** |\n| **Uterine (fallopian) tubes** | They catch the egg. *Fertilisation* is usually here. |\n| **Uterus** | Thick muscle. The fertilised egg *implants and develops* here. |\n| **Vagina** | It receives the penis, lets menstrual fluid out, and is the birth canal |\n| **Vulva**, the external genitalia | Mons pubis, labia majora and minora, clitoris, and greater vestibular glands that lubricate |\n| **Mammary glands** | In both sexes. Normally only women’s develop and make milk. |"
     ],
-    1: [
-      'The ovaries are two almond-shaped organs, one on each side of the uterus. Each is covered by a single layer of cuboidal cells (the germinal epithelium), beneath which is a tough capsule, the tunica albuginea.',
-      'Inside, the ovary has two regions. The outer cortex is where eggs develop. It contains the follicles, each a single egg cell (oocyte) surrounded by supporting cells, at every stage of development. The inner medulla is loose connective tissue carrying the blood vessels, lymphatics and nerves that supply the ovary.',
-      'A follicle is to the ovary what a seminiferous tubule is to the testis: the place where the gamete develops. But it has a second role too: the cells around the egg make the ovary’s hormones, so the follicle is both an egg nursery and a hormone factory.',
+    "1": [
+      "==The **ovaries** are two almond-shaped organs, one on each side of the uterus.==",
+      "### 1. From outside to inside\n>> **Germinal epithelium** :: One layer of cuboidal cells\n>> **Tunica albuginea** :: A tough capsule\n>> **Cortex** :: **Follicles** at every stage. *Eggs develop here*.\n>> **Medulla** :: Loose connective tissue with vessels, lymphatics and nerves",
+      "### 2. The **follicle**\nIt is one egg cell (**oocyte**) with supporting cells round it. It has two jobs.\n@@ Egg nursery | The egg develops here, as sperm do in a seminiferous tubule\n@@ Hormone factory | The cells round the egg make the ovary’s hormones"
     ],
-    2: [
-      'Egg production, oogenesis, differs from sperm production in one striking way: a woman is born with all the eggs she will ever have, and the process is spread over decades, with long pauses.',
-      'It begins before birth. In the fetal ovary, germ cells multiply into oogonia, reaching about 7 million by mid-pregnancy. They then become primary oocytes, which start the first meiotic division and stop partway through it. They stay arrested at this stage for years, until puberty at the earliest and in some cases until the menopause, nearly 50 years later. This long wait may explain why older women have more eggs with chromosome errors.',
-      'Throughout life, oocytes are steadily lost: from about 2 million at birth to about 400,000 at puberty, and only 400–500 are ever ovulated. From puberty, each month a group of follicles starts to grow under FSH.',
-      'Usually one becomes dominant and the rest die. In the dominant follicle, the oocyte completes its first meiotic division just before ovulation. The division is unequal: one cell, the secondary oocyte, keeps nearly all the cytoplasm, which it will need as food for the embryo, while the other is a tiny polar body that degenerates.',
-      'The secondary oocyte then begins the second division and stops again. It completes it only if a sperm enters, producing the mature ovum and a second polar body. If no fertilisation occurs, the oocyte simply degenerates. So, unlike spermatogenesis, which turns one cell into four sperm, oogenesis turns one cell into one egg, with all the resources concentrated in it.',
+    "2": [
+      "==A woman is born with *all the eggs she will ever have*.== Making eggs is **oogenesis**. It takes decades, with long pauses.",
+      "### 1. The steps, with *two stops*\n>> **Oogonia** in the fetus :: About 7 million by mid-pregnancy\n>> **Primary oocyte** :: It starts the first meiotic division, then **STOPS** for years\n>> (just before ovulation) **Secondary oocyte** + first polar body\n>> It starts the second division, then **STOPS** again\n>> (*only* if a sperm enters) **Mature ovum** + second polar body\nIf there is no fertilisation, the oocyte breaks down.\n!! The first stop may last nearly 50 years. This may explain why older women have more eggs with *chromosome errors*.",
+      "### 2. Why the division is unequal\nThe secondary oocyte keeps nearly all the cytoplasm, as *food for the embryo*. The **polar body** is tiny and breaks down.",
+      "### 3. The number keeps falling\n| Time | Oocytes |\n| **Birth** | About 2 million |\n| **Puberty** | About 400,000 |\n| **Ever ovulated** | Only 400–500 |\nEach month **FSH** makes a group of follicles grow. Usually one becomes dominant and the rest die.",
+      "### 4. Sperm or egg?\n| Spermatogenesis | Oogenesis |\n| One cell → *four* sperm | One cell → *one* egg, with all the resources |"
     ],
-    3: [
-      'Each ovarian cycle has three phases:\n- A follicular phase, when follicles grow (its length varies, which is why cycles vary in length)\n- A brief ovulatory phase, lasting about a day\n- A luteal phase, which is almost always 13–14 days.\nAt the start of each cycle a group of about 30–40 resting follicles is recruited to grow.',
-      'The follicle grows through a series of stages. A primordial follicle is a resting oocyte surrounded by a single layer of flat granulosa cells. In a primary follicle, the granulosa cells become cuboidal, and the oocyte grows and lays down a protective glycoprotein coat, the zona pellucida.',
-      'In the secondary (preantral) follicle, the granulosa cells multiply into several layers, and under FSH the surrounding tissue forms two layers of theca cells: an inner, glandular, hormone-making theca interna and an outer theca externa. The oocyte has now grown about 60 times larger. Next, fluid-filled spaces appear among the granulosa cells and merge into a single cavity, the antrum. At this stage one follicle, the dominant follicle, grows fastest, and the others degenerate.',
-      'The dominant follicle becomes a mature (Graafian) follicle, up to about 2 cm across and filled with fluid. The oocyte, in its zona pellucida, sits on a stalk of granulosa cells, the cumulus oophorus, ready to be released.',
+    "3": [
+      "==Each ovarian cycle has *three* phases: **follicular, ovulatory, luteal**.==",
+      "### 1. The three phases\n| Phase | Length |\n| **Follicular** | It *varies*. This is why cycles differ in length. |\n| **Ovulatory** | About a day |\n| **Luteal** | Almost always *13–14 days* |",
+      "### 2. How a follicle grows\nAbout 30–40 resting follicles start at the beginning of each cycle.\n>> **Primordial** :: Resting. One layer of *flat* granulosa cells.\n>> **Primary** :: *Cuboidal* cells. The oocyte grows and makes the **zona pellucida**, a glycoprotein coat.\n>> **Secondary** (preantral) :: *Several layers*. Theca cells form, by FSH. The oocyte is now about 60 times larger.\n>> **Antral** :: Fluid spaces join into one cavity, the **antrum**. One follicle becomes *dominant* and the others break down.\n>> **Mature (Graafian)** :: Up to about 2 cm. The oocyte sits on a stalk, the **cumulus oophorus**.",
+      "### 3. Two layers of theca\n@@ **Theca interna** | Inner. Glandular, it *makes hormones*.\n@@ **Theca externa** | Outer"
     ],
-    4: [
-      'At ovulation, the mature follicle bulges from the surface of the ovary, its wall weakens and breaks, and the secondary oocyte is released, still surrounded by its zona pellucida and a cloud of cumulus cells. This usually happens about 14 days after the follicles were recruited, triggered by the LH surge. The oocyte is swept into the uterine tube, where it can be fertilised for about a day.',
-      'What remains of the follicle does not simply disappear: it becomes a temporary endocrine gland. At first, the empty follicle fills with blood and lymph (the corpus haemorrhagicum). Then the granulosa and theca cells multiply, fill with yellow fatty material, and become lutein cells, forming the corpus luteum, or yellow body. The corpus luteum secretes large amounts of progesterone, plus oestrogen, which prepare the uterus for a possible pregnancy.',
-      'If fertilisation and implantation do not occur, the corpus luteum lives for only about 14 days, then degenerates into a white scar, the corpus albicans. The fall in its hormones causes menstruation and allows a new cycle to begin. If pregnancy occurs, the embryo’s hormone hCG keeps the corpus luteum alive.',
-    ],
+    "4": [
+      "==At **ovulation**, the LH surge makes the follicle break, and the *secondary oocyte* is released.== This is usually about 14 days after the follicles were recruited. The zona pellucida and cumulus cells are still round it. It is swept into the uterine tube. It can be fertilised for about *a day*.",
+      "### 1. What happens to the empty follicle\n>> **Corpus haemorrhagicum** :: It fills with blood and lymph\n>> **Corpus luteum**, the yellow body :: Granulosa and theca cells become **lutein cells**. It makes a lot of *progesterone*, and oestrogen.\n>> *No pregnancy* :: It lives only about 14 days || *Pregnancy* :: **hCG** from the embryo keeps it alive\n>> **Corpus albicans** :: A white scar, if there is no pregnancy\nIts hormones prepare the uterus for pregnancy. When they fall, *menstruation* starts and a new cycle can begin."
+    ]
   },
-  'reproductive-physiology-6': {
-    0: [
-      'Each month the lining of the uterus, the endometrium, is built up, made ready to receive an embryo, and, if no pregnancy occurs, shed. This uterine cycle is driven by the hormones of the ovarian cycle, so the two together make up the menstrual cycle, conventionally counted from the first day of bleeding.',
-      'The endometrium has two layers. The deep stratum basale stays in place throughout and regrows the lining each month. The surface stratum functionale is the part that grows and is shed; it is supplied by long, coiled spiral arteries.',
-      'In the menstrual phase, about days 1–5, the functional layer breaks down and is shed with blood. In the proliferative phase, about days 6–14, rising oestrogen from the growing follicles rebuilds the functional layer: it thickens, and its glands and spiral arteries grow. Ovulation ends this phase. In the secretory phase, after ovulation, progesterone and oestrogen from the corpus luteum make the glands enlarge and secrete mucus and glycogen to nourish an embryo. This phase always lasts about 14 days, matching the life of the corpus luteum.',
-      'If no embryo implants, the corpus luteum fails and its hormones fall. Without progesterone, prostaglandins make the spiral arteries constrict, the functional layer is starved of blood, white cells and enzymes break it down, and contractions of the uterus shed it as menstrual flow. The blood does not clot because the breaking-down tissue releases fibrinolysin, which dissolves clots.',
+  "reproductive-physiology-6": {
+    "0": [
+      "==Each month the **endometrium** is *built up*, *made ready*, and, if there is no pregnancy, *shed*.== The menstrual cycle = the ovarian cycle + the uterine cycle. We count from the first day of bleeding.",
+      "### 1. Two layers\n| **Stratum basale** | **Stratum functionale** |\n| Deep. It *stays*, and regrows the lining. | Surface. It grows and is *shed*. Long coiled **spiral arteries** supply it. |",
+      "### 2. Three phases\n| Phase | Days | Hormone | What happens |\n| **Menstrual** | About 1–5 | All low | The functional layer is shed with blood |\n| **Proliferative** | About 6–14 | *Oestrogen* from follicles | It thickens. Glands and spiral arteries grow. Ovulation ends it. |\n| **Secretory** | Always about 14 days | *Progesterone* and oestrogen from the corpus luteum | Glands enlarge, and secrete mucus and glycogen to feed an embryo |",
+      "### 3. Why bleeding starts\n>> No embryo implants\n>> The corpus luteum fails, and progesterone falls\n>> **Prostaglandins** make the spiral arteries narrow\n>> The functional layer gets no blood\n>> White cells and enzymes break it down\n>> The uterus contracts and sheds it\n!! Menstrual blood does not clot, because the tissue releases **fibrinolysin**, which dissolves clots."
     ],
-    1: [
-      'The hormones of the ovarian cycle affect not only the uterus but other organs too, and these changes can be used to tell which phase of the cycle a woman is in.',
-      'Before ovulation, under oestrogen, the cervix produces copious, thin, watery, stretchy mucus, like raw egg white. This mucus helps sperm swim through, so it is most welcoming to sperm just at the fertile time.',
-      'Dried on a slide, it forms a fern-like pattern. After ovulation, progesterone makes the mucus thick and sticky, forming a barrier to sperm. The vaginal lining similarly thickens under oestrogen and becomes infiltrated with white cells under progesterone. In the breast, oestrogen makes the ducts grow, and progesterone makes the lobules and alveoli grow, which is why breasts may swell and feel tender before a period.',
-      'Progesterone also raises body temperature slightly, by about half to one degree. So a woman’s resting temperature, taken first thing in the morning, rises after ovulation and stays up until the next period.',
-      'This is one way of detecting ovulation. Other premenstrual changes, such as fluid retention, tension and headache, are linked to these hormonal shifts.',
+    "1": [
+      "==The cycle changes other organs too. So we can tell *which phase* a woman is in.==",
+      "### 1. Before and after ovulation\n| | Before: *oestrogen* | After: *progesterone* |\n| **Cervical mucus** | A lot, thin, watery, stretchy, like raw egg white. It dries like a *fern*. | Thick and sticky, a *barrier* to sperm |\n| **Vaginal lining** | It thickens | White cells enter it |\n| **Breast** | Ducts grow | Lobules and alveoli grow. They may swell and feel tender. |\n| **Body temperature** | Lower | *Higher*, by about half to one degree |\nThin mucus helps sperm to swim, just at the fertile time.",
+      "### 2. How to detect ovulation\n>> Take the resting temperature first thing each morning\n>> It rises after ovulation\n>> It stays up until the next period\nFluid retention, tension and headache before a period come from the same hormone changes."
     ],
-    2: [
-      'The menstrual cycle is run by a conversation between the hypothalamus, the pituitary and the ovary. The hypothalamus releases GnRH in pulses, which makes the pituitary release FSH and LH.',
-      'In the follicle, the two gonadotropins work together through two kinds of cell, the "two cells, two hormones" model. LH stimulates the theca cells to make androgens. These androgens cross to the neighbouring granulosa cells, where FSH switches on the enzyme aromatase that converts them into oestrogen (estradiol). So making oestrogen needs both cell types and both hormones.',
-      'For most of the cycle, oestrogen and inhibin exert negative feedback, holding FSH and LH down. But when oestrogen from the dominant follicle stays high for a couple of days, its effect flips to positive feedback: it makes the hypothalamus and pituitary release a large burst of LH, the LH surge. About 34–36 hours later, ovulation occurs. The LH surge also makes the oocyte complete its first meiotic division and switches on the enzymes that break open the follicle wall.',
-      'After ovulation, LH turns the empty follicle into the corpus luteum and keeps it going. The corpus luteum’s progesterone and oestrogen strongly inhibit FSH and LH, so no new follicles develop. Without pregnancy the corpus luteum fails after 12–16 days, its hormones fall, the brake is released, FSH rises and a new cycle begins. If pregnancy occurs, hCG from the embryo takes over LH’s job and keeps the corpus luteum alive until the placenta can make enough progesterone itself. Because the hypothalamus is part of the brain, stress, strenuous exercise, low body weight and emotional upset can disrupt the cycle.',
-    ],
+    "2": [
+      "==The **hypothalamus**, **pituitary** and **ovary** talk to each other to run the cycle.== The hypothalamus releases GnRH in pulses, and the pituitary releases FSH and LH.",
+      "### 1. “**Two cells, two hormones**”\n>> **LH** acts on **theca cells** :: They make *androgens*\n>> Androgens cross to the **granulosa cells**\n>> **FSH** switches on **aromatase** there\n>> **Oestrogen** (estradiol)",
+      "### 2. From *negative* to *positive* feedback\n>> Most of the cycle :: Oestrogen and inhibin hold FSH and LH *down*\n>> Oestrogen from the dominant follicle is high for a couple of days\n>> Feedback turns *positive* :: The **LH surge**\n>> (about 34–36 hours) **Ovulation**\nThe surge also makes the oocyte finish its first meiotic division. It switches on the enzymes that open the follicle wall.",
+      "### 3. After ovulation\n>> LH makes the corpus luteum and keeps it going\n>> Progesterone and oestrogen stop FSH and LH :: No new follicles\n>> *No pregnancy* :: It fails after 12–16 days, FSH rises and a new cycle begins || *Pregnancy* :: **hCG** does LH’s job until the placenta makes enough progesterone\n!! The hypothalamus is part of the brain. So stress, hard exercise, low weight and emotional upset can *disturb the cycle*."
+    ]
   },
-  'reproductive-physiology-7': {
-    0: [
-      'An anovulatory cycle is one in which no egg is released. Ovulation depends on every part of the control chain working: the hypothalamus releasing GnRH in pulses, the pituitary releasing FSH and LH, and the ovary responding with growing follicles and enough oestrogen to trigger the LH surge. A fault anywhere along this chain can stop ovulation.',
-      'At the top of the chain, the hypothalamus may stop releasing GnRH, for example in women who exercise intensely, lose a lot of weight or are under severe stress, because the brain treats these as signs that pregnancy would be unsafe. A high level of prolactin, often from a pituitary tumour, also stops ovulation, because prolactin suppresses GnRH. This is the same mechanism that prevents ovulation during breastfeeding.',
-      'Other causes include polycystic ovary syndrome, in which hormone imbalance leaves many small follicles that never mature, thyroid and adrenal disorders, diabetes, obesity and psychological stress. Without ovulation there is no corpus luteum and no progesterone, so periods become irregular, and conception is impossible.',
+  "reproductive-physiology-7": {
+    "0": [
+      "==In an **anovulatory cycle**, *no egg* is released.== Ovulation needs every link of the chain: GnRH in pulses, FSH and LH, and an ovary that makes follicles and enough oestrogen for the LH surge.",
+      "### 1. Where the chain breaks\n| Level | Cause |\n| **Hypothalamus** | Hard exercise, big weight loss, severe stress. The brain thinks pregnancy would be *unsafe*. |\n| **Pituitary** | High *prolactin*, often from a tumour. It suppresses GnRH. |\n| **Ovary** | **Polycystic ovary syndrome**. Hormone imbalance leaves many small follicles that never mature. |\n| **Others** | Thyroid and adrenal disorders, diabetes, obesity, psychological stress |\nBreastfeeding stops ovulation in the same way, by prolactin.",
+      "### 2. The result\n>> No ovulation\n>> No corpus luteum\n>> No progesterone\n>> Irregular periods || Conception is impossible"
     ],
-    1: [
-      'Abnormal menstrual bleeding is described by when, how often and how heavily bleeding occurs. Each pattern points towards different causes.',
-      'Amenorrhoea means no periods. It is primary if periods have never started by the age of 15, and secondary if periods stop for three months or more after they have started. The commonest cause of secondary amenorrhoea is pregnancy, followed by breastfeeding, weight loss, stress, eating disorders and strenuous exercise. All of these work by reducing oestrogen or disrupting its cycle, or, in rare cases, there is a physical blockage.',
-      'The frequency of periods can be abnormal. Oligomenorrhoea means infrequent periods, with gaps of over 36 days; it is common just after puberty and approaching menopause, and in women with a raised body weight. Polymenorrhoea means frequent periods, cycles shorter than 21 days, often with irregular ovulation and heavier bleeding.',
-      'The amount and pain of bleeding can also be abnormal. Menorrhagia means heavy bleeding, caused by hormonal imbalance (common around puberty and menopause) or by growths such as fibroids or polyps. Dysmenorrhoea means painful periods, caused mainly by prostaglandins released from the breaking-down endometrium, which make the uterus contract strongly; this is why anti-inflammatory drugs, which block prostaglandin production, relieve period pain.',
+    "1": [
+      "==We describe abnormal bleeding by *when*, *how often* and *how heavy*.==",
+      "### 1. The words\n| Word | Meaning | Common causes |\n| **Amenorrhoea** | *No* periods | See below |\n| **Oligomenorrhoea** | *Few*. Gaps of over 36 days. | Just after puberty, near menopause, raised body weight |\n| **Polymenorrhoea** | *Frequent*. Cycles under 21 days. | Often irregular ovulation and heavier bleeding |\n| **Menorrhagia** | *Heavy* | Hormonal imbalance (puberty, menopause), fibroids, polyps |\n| **Dysmenorrhoea** | *Painful* | Prostaglandins from the endometrium make the uterus contract strongly |",
+      "### 2. Two kinds of amenorrhoea\n| **Primary** | **Secondary** |\n| Never started by age *15* | Stopped for *three months* or more |\n| | Commonest cause: **pregnancy**. Then breastfeeding, weight loss, stress, eating disorders, hard exercise. |\nThese reduce oestrogen or disturb its cycle. Rarely there is a physical block.\n!! Anti-inflammatory drugs block prostaglandins. So they *relieve period pain*."
     ],
-    2: [
-      'Oestrogens are the main female sex hormones. The most important and powerful is 17β-estradiol; estrone and estriol are weaker forms. They are made mainly by the growing follicles, the corpus luteum and, in pregnancy, the placenta, with small amounts from the testes, adrenals, brain and fat. All oestrogen is made from androgens by the enzyme aromatase, which is why fat tissue, which contains aromatase, is a significant source after the menopause.',
-      'Like other steroids, oestrogens travel in the blood mostly bound to proteins (about 60% to albumin and 38% to sex hormone–binding globulin), with only about 2% free, and act on receptors inside and on the surface of cells.',
-      'Their effects follow a woman’s life. Before birth they shape the female tract; at puberty they produce the female secondary sexual characteristics, such as breast development and the female pattern of fat; they drive the adolescent growth spurt and then close the growth plates. In each cycle they make follicles develop, rebuild the endometrium, make the uterine muscle more excitable and make the breast ducts grow, and they contribute to sex drive.',
-      'They also have important effects elsewhere: they protect bone by reducing its breakdown, lower blood cholesterol, slightly increase protein building and cause some retention of salt and water. Losing these effects at the menopause explains the rise in osteoporosis and heart disease in older women.',
+    "2": [
+      "==**Oestrogens** are the main female sex hormones. The strongest is **17β-estradiol**.== Estrone and estriol are weaker.",
+      "### 1. Where they come from\n- Growing follicles, the corpus luteum and, in pregnancy, the placenta.\n- Small amounts from the testes, adrenals, brain and fat.\n- **Aromatase** makes all oestrogen from *androgens*. Fat has aromatase, so it is an important source after menopause.",
+      "### 2. How they travel\n@@ Albumin | About 60%\n@@ SHBG | About 38%\n@@ Free | Only about 2%\nTheir receptors are *inside* and *on the surface* of cells.",
+      "### 3. What they do through life\n| Time | Effect |\n| **Before birth** | They shape the female tract |\n| **Puberty** | Breasts, female fat pattern, growth spurt, then the growth plates *close* |\n| **Each cycle** | Follicles develop, endometrium is rebuilt, uterine muscle is more excitable, breast ducts grow, sex drive |",
+      "### 4. Effects elsewhere\n- They *protect bone*, because less is broken down.\n- They lower blood cholesterol.\n- They slightly increase protein building.\n- They keep some salt and water.\n!! After **menopause** these are lost. So *osteoporosis and heart disease* rise."
     ],
-    3: [
-      'Progestins are the hormones of pregnancy, and the most important is progesterone. It is made by the follicles, mainly by the corpus luteum after ovulation, by the placenta in pregnancy, and in small amounts by the testes. Progesterone is also the starting point for making the other steroid hormones. Like oestrogen, it travels mostly bound to proteins, with only about 2% free.',
-      'Most of its effects prepare for and protect a pregnancy, and many build on work already started by oestrogen. In the uterus, it turns the oestrogen-built endometrium into a secretory lining that can feed an embryo, and it makes the uterine muscle less excitable, so it does not contract and expel an embryo. Its name means "for gestation". In the breast, it makes the lobules and alveoli grow, preparing for milk production.',
-      'It also affects the rest of the body. It slightly raises body temperature, which is why temperature rises after ovulation. In large doses it causes the kidney to excrete more sodium. In the brain, it increases appetite and can make a woman sleepy, and it makes the respiratory centre more sensitive to carbon dioxide, so women breathe a little more deeply in the luteal phase and in pregnancy.',
+    "3": [
+      "==**Progesterone** is the hormone of *pregnancy*. Its name means “for gestation”.== It is the most important of the **progestins**.",
+      "### 1. Where it comes from\n- Follicles, and mainly the *corpus luteum* after ovulation\n- The placenta in pregnancy\n- A little from the testes\nIt is also the starting point for other steroid hormones. Only about 2% is free, and the rest is bound to proteins.",
+      "### 2. What it does\n| Part | Effect |\n| **Endometrium** | It turns into a *secretory* lining that can feed an embryo |\n| **Uterine muscle** | *Less* excitable, so it does not push the embryo out |\n| **Breast** | Lobules and alveoli grow, ready for milk |\n| **Temperature** | Slightly *higher* |\n| **Kidney** | In large doses, more sodium is lost |\n| **Brain** | More appetite, and sleepiness |\n| **Breathing** | The respiratory centre is more sensitive to carbon dioxide. Breathing is a little *deeper* in the luteal phase and pregnancy. |\nMany effects build on what oestrogen started."
     ],
-    4: [
-      'Besides the main sex steroids, the ovary and related tissues make two protein hormones with important supporting roles.',
-      'Relaxin is a peptide with a structure resembling that of proinsulin, made by the corpus luteum, the placenta and the lining of the pregnant uterus, under the influence of hCG. As its name suggests, it relaxes: it reduces contractions of the uterus during pregnancy, helping prevent miscarriage, and near term it loosens the joints of the pelvis and helps the cervix soften and widen, making room for birth.',
-      'Inhibin is made by the granulosa cells of the follicle. Its main job is to reduce FSH release from the pituitary, which helps make sure that only one follicle becomes dominant in each cycle. Locally, it also increases the ovary’s production of androgens, and androgens in turn stimulate more inhibin.',
-    ],
+    "4": [
+      "==Two *protein* hormones help: **relaxin** and **inhibin**.==",
+      "### 1. Compare them\n| | **Relaxin** | **Inhibin** |\n| **From** | Corpus luteum, placenta, lining of the pregnant uterus, under *hCG* | Granulosa cells of the follicle |\n| **Job** | It *relaxes* | It *lowers FSH* |\n| **Effect** | In pregnancy the uterus contracts less, which helps to prevent miscarriage. Near term, pelvic joints loosen and the cervix softens and widens. | Only *one* follicle becomes dominant |\n| **Extra** | Its structure is like proinsulin | In the ovary it increases androgens, and androgens increase inhibin |"
+    ]
   },
-  'reproductive-physiology-8': {
-    0: [
-      'Puberty is the period during which a child becomes sexually mature and able to produce gametes, usually between about 10 and 14 years in girls and 12 and 16 in boys. Its key event is the reawakening of the hypothalamus–pituitary–gonad system.',
-      'Throughout childhood, the hypothalamus releases very little GnRH, so the gonads are quiet. Puberty starts when the hypothalamus begins releasing GnRH in pulses, which drives the pituitary to release LH and FSH, which in turn wake up the ovaries or testes. The switch seems to be a group of hypothalamic neurons that make kisspeptin, acting on its receptor (GPR54).',
-      'Kisspeptin stimulates GnRH release, and the neurons that make it also release other signalling molecules (neurokinin B and dynorphin) that help regulate the process.',
-      'What makes the switch flip at a particular age is not fully understood, but body fat seems to matter: leptin, a hormone made by fat cells, may tell the brain that the body has enough energy stores for reproduction. This would explain why very thin girls and athletes may start their periods late.',
-      'The changes follow a typical order. In girls, breast development comes first, then pubic and armpit hair, and the first period (menarche) last. In boys, the testes and penis enlarge first, followed by pubic and armpit hair, muscle growth, deepening of the voice and facial hair. Puberty that starts unusually early (before about 8 in girls or 9 in boys) or late is a reason to look for an underlying cause.',
+  "reproductive-physiology-8": {
+    "0": [
+      "==**Puberty** starts when the hypothalamus *wakes up* and releases **GnRH** in pulses.== The child becomes sexually mature and can make gametes.\n@@ Girls | Usually about 10–14 years\n@@ Boys | Usually about 12–16 years",
+      "### 1. How it starts\n>> Childhood :: Very little GnRH. The gonads are quiet.\n>> **Kisspeptin** neurons switch on :: Receptor GPR54. They also release neurokinin B and dynorphin, which help to control it.\n>> **GnRH** in pulses\n>> LH and FSH\n>> Ovaries or testes wake up",
+      "### 2. Why at this age?\nThis is not fully understood. **Body fat** seems to matter. **Leptin** from fat cells may tell the brain that there is enough energy.\n!! So very thin girls and athletes may start periods *late*.",
+      "### 3. The order of changes\n| Girls | Boys |\n| Breasts *first* | Testes and penis *first* |\n| Pubic and armpit hair | Pubic and armpit hair |\n| First period (**menarche**) *last* | Muscle, deep voice, facial hair |\nLook for a cause if puberty is late, or very early (before about 8 in girls or 9 in boys)."
     ],
-    1: [
-      'The climacteric is the gradual transition out of the reproductive years. The word comes from the Greek for the rung of a ladder, a step in life. Men and women go through it very differently.',
-      'In women, the change is complete and fairly abrupt. With time, the ovaries run out of oocytes, and those that remain respond poorly to FSH. Follicles stop developing, so oestrogen falls, ovulation stops and no corpus luteum forms. Without oestrogen and progesterone, the endometrium is not built up, so periods stop. Menopause is defined as no periods for 12 months in a row, typically between 45 and 55. The loss of oestrogen causes hot flushes and night sweats, vaginal dryness, mood changes and, over the longer term, bone loss.',
-      'In men, the change, sometimes called andropause, is gradual. From about 40, testosterone slowly declines, and more of it is bound to SHBG, so less is available to tissues, while oestrogen rises. Men can remain fertile into their eighties, but they may experience lower energy and mood, more body fat and less muscle, reduced sex drive and erections, and bone loss.',
+    "1": [
+      "==The **climacteric** is the slow change *out of* the reproductive years.== The Greek word means the rung of a ladder, a step in life.",
+      "### 1. Women and men\n| | Women: **menopause** | Men: **andropause** |\n| **Speed** | Complete, and fairly *sudden* | *Gradual*, from about 40 |\n| **Fertility** | *Ends* | Possible into the eighties |\n| **Hormone** | Oestrogen *falls* | Testosterone slowly falls, and more is bound to SHBG. Oestrogen rises. |\n| **Effects** | Hot flushes, night sweats, vaginal dryness, mood changes, later *bone loss* | Less energy, mood, muscle, sex drive and erections. More fat, and bone loss. |",
+      "### 2. Why periods stop\n>> The ovaries run out of oocytes, and the rest respond poorly to FSH\n>> No follicles, so oestrogen falls\n>> No ovulation and no corpus luteum\n>> The endometrium is not built\n>> No periods\n**Menopause** = no periods for *12 months in a row*, typically between 45 and 55."
     ],
-    2: [
-      'The sexual response is the series of physical and emotional changes that happen during sexual arousal. It is usually described in four phases, remembered as EPOR: excitement, plateau, orgasm and resolution.',
-      'In the excitement phase, arousal begins: blood flow to the genitals increases, causing erection in men and swelling and lubrication in women, and heart rate and breathing quicken. In the plateau phase these changes intensify and are maintained. Orgasm is the brief peak, with rhythmic muscle contractions and, in men, ejaculation. In the resolution phase, the body returns to its resting state.',
-      'The timing of the phases often differs between men and women; for example, men usually have a period after orgasm during which another orgasm is not possible, while women may have several in succession.',
+    "2": [
+      "==The **sexual response** has four phases: **EPOR**.== It is the series of physical and emotional changes in sexual arousal.",
+      "### 1. The four phases\n>> **E**xcitement :: More blood to the genitals. Erection in men, swelling and lubrication in women. Faster heart and breathing.\n>> **P**lateau :: The changes grow stronger and are held\n>> **O**rgasm :: A brief peak. Rhythmic muscle contractions, and ejaculation in men.\n>> **R**esolution :: The body returns to rest",
+      "### 2. Men and women often differ\n@@ Men | After orgasm there is usually a period when another is not possible\n@@ Women | They may have several, one after the other"
     ],
-    3: [
-      'Erection is a blood-flow event: the penis becomes rigid because its spongy erectile tissue, the corpora cavernosa, fills with blood and is prevented from draining. The key step is relaxation of the smooth muscle in the walls of the arteries and the erectile tissue.',
-      'Sexual stimulation, whether from touch or from thoughts and images, is integrated in the sacral spinal cord, which sends parasympathetic signals through the pelvic nerves (nervi erigentes) to the penis. These nerves release nitric oxide (NO), the main chemical behind erection; the lining of the blood vessels also makes NO. NO activates an enzyme, guanylate cyclase, which makes cyclic GMP.',
-      'Cyclic GMP, along with cyclic AMP produced in response to other signals, lowers the calcium inside the smooth muscle cells. Low calcium means the muscle cannot contract, so it relaxes. The arteries widen, blood rushes into the erectile tissue, and the swelling tissue presses the draining veins against the tough outer coat, the tunica albuginea, trapping blood inside. This is the basis of drugs for erectile dysfunction: they block the enzyme that breaks down cyclic GMP, prolonging its effect.',
-      'Erection ends when sympathetic nerves release noradrenaline, which contracts the smooth muscle again through α receptors and inhibits the nerves that release vasodilators. The blood then drains away.',
-    ],
+    "3": [
+      "==**Erection** is a *blood-flow* event. Smooth muscle **relaxes**, blood comes in, and it cannot drain.==",
+      "### 1. The steps\n>> Touch, thoughts or images\n>> Sacral spinal cord\n>> Parasympathetic pelvic nerves (**nervi erigentes**)\n>> **Nitric oxide (NO)** :: The main chemical. The lining of vessels makes it too.\n>> **Guanylate cyclase** makes **cyclic GMP**\n>> Calcium in the muscle falls :: Cyclic AMP helps too\n>> Smooth muscle relaxes and arteries widen\n>> Blood fills the **corpora cavernosa**\n>> The veins are pressed on the **tunica albuginea**, so blood is trapped",
+      "### 2. How it ends\n>> Sympathetic nerves release **noradrenaline**\n>> **α receptors** make the muscle contract, and the relaxing nerves are stopped\n>> Blood drains away",
+      "!! Drugs for **erectile dysfunction** block the enzyme that breaks down *cyclic GMP*. So its effect lasts longer."
+    ]
   },
-  'reproductive-physiology-9': {
-    0: [
-      'Fertilisation is the joining of a sperm and an egg to form a new individual. It usually happens in the widest part of the uterine tube, the ampulla. The journey is very selective: of the many millions of sperm ejaculated, over 99% never even enter the cervix, being lost or killed by the acid of the vagina. Only about 1% reach the tube, becoming capacitated on the way.',
-      'To reach the egg, a sperm must pass through two barriers. First it pushes through the cloud of cumulus cells around the egg, using its vigorous, hyperactivated swimming and enzymes that break down the substance between the cells. Then it reaches the zona pellucida, the egg’s glycoprotein coat. A molecule on the sperm head binds a specific zona protein, ZP3, which is found only in eggs of the same species. This binding triggers the acrosome reaction: the acrosome releases its enzymes, which, together with the sperm’s swimming, digest a path through the zona.',
-      'The sperm then fuses with the egg’s membrane. This activates the egg: a wave of calcium sweeps through it from its internal stores. The calcium has two key effects. It completes the egg’s second meiotic division. And it causes the cortical reaction: granules just under the egg membrane release their contents, which harden the zona and destroy its sperm receptors, so no other sperm can enter. This block to polyspermy ensures that only one set of father’s chromosomes enters.',
-      'Inside the egg, the sperm’s nucleus and the egg’s nucleus form two pronuclei, which come together and combine their chromosomes, making a single cell with a full set of chromosomes, the zygote.',
+  "reproductive-physiology-9": {
+    "0": [
+      "==**Fertilisation** is the joining of a sperm and an egg, usually in the **ampulla** of the uterine tube.== This is its widest part.",
+      "### 1. A very hard journey\n- Over **99%** of sperm never enter the cervix. They are lost, or the acid of the vagina kills them.\n- Only about **1%** reach the tube. They are capacitated on the way.",
+      "### 2. The steps\n>> Through the **cumulus cells** :: Strong swimming and enzymes\n>> Reaches the **zona pellucida** :: The sperm head binds **ZP3**, found only in the same species\n>> **Acrosome reaction** :: Enzymes and swimming cut a path\n>> The sperm *fuses* with the egg membrane\n>> A wave of **calcium** in the egg, from its own stores\n>> The second meiotic division is completed || **Cortical reaction**\n>> Two **pronuclei** join :: The **zygote**, with a full set of chromosomes",
+      "### 3. The **block to polyspermy**\n>> Calcium wave\n>> Granules under the membrane release their contents\n>> The zona hardens, and its sperm receptors are destroyed\n!! *No other sperm* can enter. So there is only one set of father’s chromosomes."
     ],
-    1: [
-      'After fertilisation, the zygote begins dividing as it is swept along the uterine tube towards the uterus. After two to three days of rapid division, it becomes a solid ball of cells, the morula, which reaches the uterus about four days after fertilisation.',
-      'There, fluid collects inside it and it becomes a blastocyst: a hollow ball with two parts. A cluster of cells on one side, the inner cell mass, will become the embryo itself. The outer layer of cells, the trophoblast, will help form the placenta.',
-      'Meanwhile, under the influence of oestrogen and progesterone from the corpus luteum, the uterine lining has become thick, well supplied with blood and rich in nutrients.',
-      'Its cells swell into decidual cells. About a week after fertilisation, the blastocyst attaches to this lining, and the trophoblast at the point of contact forms two layers: an inner cytotrophoblast and an outer syncytiotrophoblast, in which the cell boundaries have broken down. The syncytiotrophoblast digests the lining, so the blastocyst sinks into it, and breaks into the mother’s blood vessels, so finger-like chorionic villi become bathed in maternal blood.',
-      'Fetal blood vessels then grow into these villi, and exchange between mother and fetus begins. Importantly, the villi secrete hCG, which keeps the corpus luteum alive and producing progesterone, so the lining is not shed and menstruation does not occur. hCG is also the hormone detected by pregnancy tests. The placenta is fully formed by the third to fourth month.',
+    "1": [
+      "==The embryo travels to the uterus and **implants** about a *week* after fertilisation.==",
+      "### 1. The journey\n>> **Zygote** :: It divides as it moves along the tube\n>> (2–3 days) **Morula** :: A solid ball\n>> (about day 4) It reaches the uterus\n>> **Blastocyst** :: A hollow ball with fluid\n>> (about 1 week) **Implantation**",
+      "### 2. Two parts of the blastocyst\n| **Inner cell mass** | **Trophoblast** |\n| It becomes the *embryo* | It helps to form the *placenta* |",
+      "### 3. How it sinks in\nThe lining is thick, full of blood and nutrients, because of oestrogen and progesterone. Its cells swell into **decidual cells**.\n| **Cytotrophoblast** | **Syncytiotrophoblast** |\n| Inner | Outer. It has no cell boundaries. It *digests the lining* and opens the mother’s vessels. |\n>> **Chorionic villi**, like fingers, lie in the mother’s blood\n>> Fetal blood vessels grow into them\n>> Exchange begins",
+      "### 4. Why periods stop\nThe villi secrete **hCG**. It keeps the corpus luteum alive, so progesterone continues and the lining stays.\n!! *Pregnancy tests* detect hCG. The placenta is complete by the third to fourth month."
     ],
-    2: [
-      'The placenta is the fetus’s lungs, gut, kidneys and endocrine gland, all at once. It is where the blood of mother and fetus come close, without mixing, so substances can be exchanged.',
-      'Its transport role is the most obvious. Oxygen and nutrients pass from mother to fetus, and carbon dioxide and wastes pass back, driven by concentration and electrical gradients. Some of the mother’s antibodies also cross, giving the baby temporary protection against infections for its first months, called passive immunity. At the same time, the placenta damps down the mother’s immune system so that it does not reject the fetus, which is genetically half foreign.',
-      'It is also an important endocrine organ. The syncytiotrophoblast makes hCG to keep the corpus luteum going early on, and then takes over its job by making large amounts of oestrogen and progesterone itself. It also makes human chorionic somatomammotropin (also called placental lactogen), which helps prepare the breast and adjusts the mother’s metabolism to supply the fetus with glucose, as well as relaxin and several other hormones and growth factors.',
-      'Early in pregnancy, before the fetal liver works, the placenta also acts metabolically, making glycogen, cholesterol and fatty acids to feed the embryo.',
+    "2": [
+      "==The **placenta** is the fetus’s *lungs, gut, kidneys and endocrine gland*, all at once.== The two bloods come close, but they do *not mix*.",
+      "### 1. What crosses\n| Mother → fetus | Fetus → mother |\n| Oxygen, nutrients | Carbon dioxide, wastes |\n| Some antibodies, **passive immunity** for the first months | |\nConcentration and electrical gradients drive this.",
+      "### 2. Its other jobs\n| Job | Details |\n| **Immune** | It quiets the mother’s immune system. The fetus is *half foreign*, and would be rejected. |\n| **Endocrine** | See below |\n| **Metabolic** | Early on, before the fetal liver works, it makes glycogen, cholesterol and fatty acids |",
+      "### 3. Its hormones\n@@ **hCG** | It keeps the corpus luteum going early on\n@@ Oestrogen and progesterone | Large amounts. It takes over from the corpus luteum.\n@@ **Human chorionic somatomammotropin** (placental lactogen) | It prepares the breast, and changes the mother’s metabolism to give glucose to the fetus\n@@ Others | Relaxin, other hormones and growth factors"
     ],
-    3: [
-      'Pregnancy changes almost every gland in the mother’s body, as her body adapts to support the fetus.',
-      'The high oestrogen and progesterone from the placenta suppress the release of FSH and LH from the pituitary, so no new follicles develop and ovulation stops during pregnancy. Oestrogen stimulates the thyroid, which may enlarge. The adrenal glands make more aldosterone and cortisol, causing the mother to retain salt and water, which increases her blood volume to supply the placenta.',
-      'In the second half of pregnancy, the mother’s tissues become less sensitive to insulin, partly because of placental hormones, so that more glucose remains in the blood for the fetus.',
-      'The pancreas responds by making more insulin. In some women it cannot keep up, which causes gestational diabetes. The parathyroid glands enlarge and release more PTH, helping supply the calcium the fetus needs to build its bones.',
-      'Beyond the glands, the mother’s whole body adjusts: the uterus and breasts enlarge, she gains weight, and her metabolism, blood, heart, breathing, kidneys and gut all change to meet the demands of pregnancy.',
-    ],
+    "3": [
+      "==Pregnancy changes almost *every gland* in the mother.==",
+      "### 1. Gland by gland\n| Gland | Change | Why |\n| **Pituitary** | *Less FSH and LH* | High oestrogen and progesterone. No new follicles or ovulation. |\n| **Thyroid** | It may enlarge | Oestrogen stimulates it |\n| **Adrenals** | More aldosterone and cortisol | Salt and water are kept. *More blood volume* for the placenta. |\n| **Pancreas** | More insulin | Tissues are *less sensitive* to insulin in the second half |\n| **Parathyroids** | They enlarge, more PTH | *Calcium* for the baby’s bones |",
+      "### 2. **Gestational diabetes**\n>> Placental hormones make the mother’s tissues less sensitive to insulin\n>> More glucose stays in the blood for the fetus\n>> The pancreas makes more insulin\n>> (if it cannot keep up) **Gestational diabetes**",
+      "### 3. The rest of the body\nThe uterus and breasts enlarge, and she gains weight. Her metabolism, blood, heart, breathing, kidneys and gut all change."
+    ]
   },
-  'reproductive-physiology-10': {
-    0: [
-      'Parturition, or childbirth, is the delivery of the baby and placenta, after about 38 weeks of development. Its timing is set largely by the fetus and placenta themselves, and it depends on hormones that switch the uterus from a quiet state to a strongly contracting one.',
-      'Throughout pregnancy, progesterone keeps the uterus quiet, while oestrogen makes it more excitable. Near term, the balance tips towards oestrogen. Oestrogen increases the number of oxytocin receptors in the uterine muscle, increases the gap junctions that link the muscle cells so that they contract together, and promotes the production of prostaglandins, while progesterone opposes all of these.',
-      'The fetus helps start the process. Near term, the placenta makes increasing amounts of CRH, which stimulates the fetal adrenal gland to make cortisol and a precursor (DHEAS) that the placenta turns into oestrogen. This raises oestrogen relative to progesterone, increases prostaglandins and oxytocin receptors, and prepares the uterus for coordinated contractions. Fetal cortisol also matures the baby’s lungs so it can breathe at birth.',
-      'Oxytocin, released in response to stretching of the cervix, strengthens contractions, and the number of its receptors rises over 100-fold by early labour. Prostaglandins raise calcium in the muscle cells: PGF2α is essential for labour to progress, and PGE2 helps soften (ripen) the cervix. Relaxin, earlier in pregnancy, keeps the uterus quiet and later loosens the pelvic ligaments.',
+  "reproductive-physiology-10": {
+    "0": [
+      "==**Parturition** (childbirth) happens when hormones switch the uterus from *quiet* to *strongly contracting*.== It is after about 38 weeks of development. The fetus and placenta mostly set the time.",
+      "### 1. The balance tips\n| **Progesterone** | **Oestrogen** |\n| It keeps the uterus *quiet* | It makes it *excitable* |\n| It opposes all of these → | More oxytocin receptors, more gap junctions, more prostaglandins |",
+      "### 2. The fetus helps to start it\n>> The placenta makes more and more **CRH**\n>> The fetal adrenal makes cortisol || The fetal adrenal makes **DHEAS**\n>> Cortisol matures the *lungs* || The placenta turns DHEAS into *oestrogen*\n>> More oestrogen than progesterone\n>> The uterus is ready to contract together",
+      "### 3. The hormones of labour\n| Hormone | Job |\n| **Oxytocin** | Stretch of the cervix releases it. It makes contractions stronger. Its receptors rise over *100-fold* by early labour. |\n| **PGF2α** | Needed for labour to go on. Prostaglandins raise calcium in the muscle. |\n| **PGE2** | It softens (*ripens*) the cervix |\n| **Relaxin** | Earlier it keeps the uterus quiet. Later it loosens the pelvic ligaments. |"
     ],
-    1: [
-      'Hormones prepare the uterus, but once labour begins, it is pushed forward by a mechanical positive feedback loop.',
-      'As the fetus grows, it stretches the uterus, which makes it more likely to contract. When labour starts, contractions push the baby’s head down against the cervix, stretching it. Stretch receptors in the cervix send nerve signals to the hypothalamus, which releases more oxytocin from the posterior pituitary. More oxytocin causes stronger contractions, which push the head harder against the cervix, which releases still more oxytocin. This loop builds labour to a climax and only stops when the baby is delivered.',
-      'Over the hours of labour, the contractions pull the cervix open until it is wide enough for the baby’s head to pass, and the head moves into the vagina. In the final stage, the mother adds the force of her abdominal muscles by bearing down, and the baby is born. Within minutes to an hour, further contractions separate and expel the placenta.',
-      'Because stretching of the uterus helps trigger labour, twins and other multiple pregnancies, which stretch the uterus more, tend to be delivered earlier.',
+    "1": [
+      "==Once labour begins, a **positive feedback** loop pushes it forward.==",
+      "### 1. The loop\n>> Contractions push the head on the cervix\n>> The cervix is stretched\n>> Nerve signals go to the hypothalamus\n>> The posterior pituitary releases oxytocin\n>> *Stronger* contractions, and the loop repeats\n!! It stops *only* when the baby is born.",
+      "### 2. The stages\n>> The cervix opens over hours, wide enough for the head\n>> The head moves into the vagina. The mother bears down with her abdominal muscles, and the baby is born.\n>> Within minutes to an hour, contractions push out the placenta",
+      "### 3. Twins come early\nA growing fetus stretches the uterus, and this makes it more likely to contract. Twins stretch it *more*, so they tend to come earlier."
     ],
-    2: [
-      'Milk production, lactogenesis, is prepared during pregnancy but switched on only after birth. During pregnancy, oestrogen, progesterone, rising prolactin and placental lactogen build the milk-producing machinery: ducts, lobules and alveoli.',
-      'Lactogenesis happens in three stages. In the first, late in pregnancy, the breast begins to make small amounts of milk components, but large-scale production is held back. The reason is that the high levels of oestrogen and progesterone from the placenta block prolactin’s milk-making action.',
-      'The second stage begins when the placenta is delivered and oestrogen and progesterone fall sharply. With prolactin high and the brake removed, copious milk secretion starts, usually about 40 hours after birth, and is largely established within five days.',
-      'In the third stage, milk production is controlled locally, by how much milk is removed. Milk that is left in the breast contains a substance called the feedback inhibitor of lactation, which slows production. So the more often and more completely the baby feeds, the more milk is made. This is why regular removal of milk is essential to keep it flowing. Long-term production needs both prolactin, to make the milk, and oxytocin, to let it out.',
+    "2": [
+      "==**Lactogenesis** (making milk) is prepared in pregnancy, but it is switched on only *after birth*.== In pregnancy, oestrogen, progesterone, prolactin and placental lactogen build the ducts, lobules and alveoli.",
+      "### 1. Three stages\n| Stage | When | What happens |\n| **1** | Late pregnancy | Small amounts only. High oestrogen and progesterone *block* prolactin. |\n| **2** | After the *placenta* is delivered | The block is gone. A lot of milk starts about 40 hours after birth, mostly set within five days. |\n| **3** | From then on | *Local* control, by how much milk is removed |",
+      "### 2. “The more you feed, the more you make”\n>> Milk is left in the breast\n>> It has the **feedback inhibitor of lactation**\n>> Less milk is made\n!! So feed *often* and *completely*.",
+      "### 3. Two hormones for the long term\n@@ Prolactin | To *make* milk\n@@ Oxytocin | To *let it out*"
     ],
-    3: [
-      'Milk made in the alveoli cannot simply be sucked out: it has to be squeezed into the ducts first. This is done by the milk ejection, or let-down, reflex, a reflex that runs from the nipple to the brain and back to the breast through the blood.',
-      'When the baby suckles, touch receptors around the nipple and areola send signals up sensory nerves to the paraventricular and supraoptic nuclei of the hypothalamus. These nuclei release oxytocin from the posterior pituitary into the blood. When oxytocin reaches the breast, it makes the myoepithelial cells wrapped around the alveoli contract, pushing the milk into the ducts, where the baby can draw it out.',
-      'Because the reflex passes through the brain, it can be learned and can be blocked. A mother may feel let-down simply on hearing her baby cry or seeing a picture, before the baby has even started feeding. On the other hand, pain, anxiety or emotional distress can suppress the reflex, which is why a relaxed environment helps breastfeeding.',
+    "3": [
+      "==The **let-down reflex** squeezes milk from the alveoli into the ducts.== The baby cannot just suck it out.",
+      "### 1. The milk ejection reflex\n>> The baby suckles\n>> Touch receptors round the nipple and areola\n>> Paraventricular and supraoptic nuclei of the hypothalamus\n>> The posterior pituitary releases **oxytocin** into blood\n>> **Myoepithelial cells** round the alveoli contract\n>> Milk goes into the ducts",
+      "### 2. It passes through the *brain*\n| Starts it | Stops it |\n| Hearing the baby *cry* | Pain |\n| Seeing a picture | Anxiety or distress |\n!! So a *relaxed* place helps breastfeeding."
     ],
-    4: [
-      'A woman who breastfeeds fully, feeding often day and night with little extra food for the baby, usually does not ovulate or menstruate for months. This lactational amenorrhoea is nature’s way of spacing pregnancies.',
-      'The mechanism starts with suckling, which releases β-endorphin in the hypothalamus. This has two effects. Most importantly, it inhibits the pulsatile release of GnRH, so the pituitary does not make the regular LH pulses needed for follicles to develop and ovulate. In addition, it suppresses dopamine, the hormone that normally holds prolactin down, so prolactin rises.',
-      'High prolactin keeps the milk flowing and also further inhibits GnRH. As feeding becomes less frequent, the suppression weakens and cycles return.',
-      'Milk itself changes over the first week. The first milk, colostrum, is especially rich in protein and in antibodies, mainly IgA, and lactoferrin, which protect the newborn’s gut against infection. It is also rich in fat-soluble vitamins but contains less fat and lactose. Mature milk, which follows, has less protein and antibody but much more lactose and fat, so it provides more energy for growth.',
-    ],
-  },
+    "4": [
+      "==A woman who breastfeeds *fully* usually does not ovulate for months. This is **lactational amenorrhoea**.== Full feeding means often, day and night, with little other food. It is nature’s way to space pregnancies.",
+      "### 1. How it works\n>> Suckling releases **β-endorphin** in the hypothalamus\n>> GnRH pulses stop :: No regular LH pulses, so no ovulation || Dopamine is held back :: **Prolactin** rises\n>> High prolactin keeps milk flowing, and holds GnRH down even more\nWhen feeding is less often, the cycles return.",
+      "### 2. Milk changes in the first week\n| | **Colostrum**, the first milk | **Mature milk** |\n| **Protein and antibodies** | *High*: IgA and lactoferrin protect the gut | Less |\n| **Fat-soluble vitamins** | *High* | |\n| **Fat and lactose** | Less | *High*, more energy for growth |"
+    ]
+  }
 };

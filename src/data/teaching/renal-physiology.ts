@@ -54,7 +54,7 @@ export const teaching: Teaching = {
     ],
     "2": [
       "==The **glomerular filtration rate** (GFR) is how much filtrate all the glomeruli make *each minute*.==",
-      "### 1. What it depends on\n@@ The push | **Net filtration pressure**\n@@ The barrier | Its **surface area** and **permeability**. Together these are the **filtration coefficient Kf**.\n**GFR = Kf × net filtration pressure**",
+      "### 1. What it depends on\n@@ The push | **Net filtration pressure**\n@@ The barrier | Its **surface area** and **permeability**. Together these are the **filtration coefficient Kf**.\n**GFR = Kf × net filtration pressure**.",
       "### 2. The numbers\n| Measure | Healthy adult |\n| **GFR** | About **120–125 mL** a minute |\n| **In a day** | About **180 litres** |\n| **Plasma volume** | Only about **3 litres**. So all of it is filtered about *60 times a day*. |\nThis looks wasteful, because almost all is taken back. But it lets the kidneys clear waste fast and adjust the body fluids minute by minute.",
       "### 3. In the clinic\n!! GFR is the **best single measure of kidney function**.\n>> Kidneys are damaged\n>> Fewer working nephrons\n>> GFR falls\n>> Wastes such as **creatinine** rise in the blood\nDoctors usually estimate GFR from blood creatinine."
     ],
@@ -144,7 +144,7 @@ export const teaching: Teaching = {
     "0": [
       "==**Clearance** is the **volume of plasma** that the kidneys *completely clear* of a substance in **one minute**.== We cannot look inside a kidney, but we can measure what goes *in* and what comes *out*.",
       "### 1. An example\n>> Plasma has **1 mg per mL** of a substance\n>> The kidneys excrete **100 mg** a minute\n>> They must have emptied **100 mL** of plasma\n>> Clearance = 100 mL/min\nIn reality the kidney takes a *little* from a *lot* of plasma. The sum treats it as cleaning a smaller volume completely.",
-      "### 2. The formula\n**clearance = (U × V) / P**\n@@ **U** | Concentration in *urine*\n@@ **V** | Urine *flow* per minute\n@@ U × V | The amount excreted per minute\n@@ **P** | Concentration in *plasma*",
+      "### 2. The formula\n**clearance = (U × V) / P**.\n@@ **U** | Concentration in *urine*\n@@ **V** | Urine *flow* per minute\n@@ U × V | The amount excreted per minute\n@@ **P** | Concentration in *plasma*",
       "### 3. What it tells us\nClearance shows everything the kidney does to a substance: filter, take back and secrete. With the right substance we can measure **GFR** or **renal blood flow**."
     ],
     "1": [

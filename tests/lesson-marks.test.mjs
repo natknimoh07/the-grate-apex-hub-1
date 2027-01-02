@@ -15,6 +15,9 @@ const lessonTexts = (lesson) =>
     [...(chunk.teach ?? []), ...(chunk.paragraphs ?? []), ...(chunk.keyPoints ?? [])].map((text) => ({ where: `${lesson.id} §${index}`, text }))
   );
 
+// Lines that break the prose up: lists, tables, flow charts, cards, key facts and questions (owner, 2027-01-01).
+const SET_OUT = /(^|\n)(- |\d+\. |\||>> |:: |@@ |\?\? )/;
+
 describe('lesson marks', () => {
   it('split a paragraph into text and lists', () => {
     assert.deepEqual(markSegments('Two reasons:\n1. First one.\n2. Second one.\nSo both matter.'), [
@@ -61,11 +64,11 @@ describe('lesson marks', () => {
       lesson.chunks.forEach((chunk, index) => {
         const text = [...(chunk.teach ?? []), ...(chunk.paragraphs ?? [])].join('\n');
         assert.match(text, /\*\*[^*]+\*\*/, `${lesson.id} §${index} (${chunk.title}): no bold key terms`);
-        if (/(^|\n)(- |\d+\. )/.test(text)) lists += 1;
+        if (SET_OUT.test(text)) lists += 1;
         if (/==/.test(text)) highlights += 1;
       });
     }
-    assert.ok(lists >= 60, `only ${lists} sections have a bulleted or numbered list`);
+    assert.ok(lists >= 60, `only ${lists} sections have their facts set out`);
     assert.ok(highlights >= 80, `only ${highlights} sections have a highlighted line`);
   });
 
@@ -81,11 +84,11 @@ describe('lesson marks', () => {
         const lecture = [...(chunk.paragraphs ?? []), ...(chunk.keyPoints ?? [])].join('\n');
         assert.match(taught, /\*\*[^*]+\*\*/, `${lesson.id} §${index} (${chunk.title}): the teaching has no bold key terms`);
         if (chunk.paragraphs?.length || chunk.keyPoints?.length) assert.match(lecture, /\*\*[^*]+\*\*/, `${lesson.id} §${index} (${chunk.title}): the lecture points have no bold key terms`);
-        if (/(^|\n)(- |\d+\. )/.test(taught)) lists += 1;
+        if (SET_OUT.test(taught)) lists += 1;
         if (/==/.test(taught + lecture)) highlights += 1;
       });
     }
-    assert.ok(lists >= Math.floor(sections * 0.7), `only ${lists} of ${sections} sections have a bulleted or numbered list in their teaching`);
+    assert.ok(lists >= Math.floor(sections * 0.7), `only ${lists} of ${sections} sections have their facts set out in their teaching`);
     assert.ok(highlights >= Math.floor(sections * 0.7), `only ${highlights} of ${sections} sections have a highlighted line`);
   });
 
