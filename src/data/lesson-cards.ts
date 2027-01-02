@@ -8,6 +8,7 @@
 //   blank     a sentence with one **bold** key word hidden
 //   fact      a key-facts or mnemonic group;  step  one step of the lesson's process
 //   question  one of the lesson's own practice questions, as a question and its answer
+import { shapeLines } from '@/data/reading-blocks';
 import { type CardImage, type Flashcard, hash } from '@/data/flashcards';
 import { parseRich, plainText, type Run } from '@/data/legacy-questions';
 
@@ -123,6 +124,7 @@ function gather(blocks: readonly AnyBlock[], out: Gathered = { text: [], blocks:
       const text = richOf(item);
       if (text) out.text.push(text);
     }
+    out.text.push(...shapeLines(block));
     if (block.k === 'term' && block.def) out.text.push(block.def);
     if (block.k === 'step') out.text.push(...(block.blocks ? gather(block.blocks).text : []));
     if (block.blocks && block.k !== 'reveal') gather(block.blocks, out);
@@ -141,7 +143,8 @@ const textOfBlocks = (blocks: readonly AnyBlock[]): string => {
       if (block.k === 'p' && block.x) parts.push(plainText(block.x));
       else if (block.k === 'ul') {
         for (const item of block.items ?? []) if (typeof item === 'string') parts.push(`• ${plainText(item)}`);
-      } else if (block.k === 'box' && block.title) parts.push(plainText(block.title));
+      } else if (shapeLines(block).length) parts.push(...shapeLines(block).map((line) => `• ${plainText(line)}`));
+      else if (block.k === 'box' && block.title) parts.push(plainText(block.title));
       if (block.blocks) walk(block.blocks);
     }
   };

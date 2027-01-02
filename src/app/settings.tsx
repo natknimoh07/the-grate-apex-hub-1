@@ -50,7 +50,10 @@ import {
   setPrivacyPreference,
   syncSettingsFromAccount,
   type NotificationCategory,
+  setEasyReading,
+  useEasyReading,
 } from '@/data/settings';
+import { keepEasyReading } from '@/data/easy-reading';
 import { SETTINGS_GROUPS, SETTINGS_SECTIONS } from '@/data/settings-sections';
 import { setCardsOff, useCardsOff } from '@/data/feature-cards';
 import { normalise } from '@/data/find-rules';
@@ -150,6 +153,7 @@ export default function SettingsScreen() {
   const streakReminderHour = useStreakReminderHour();
   const reminderLimits = useReminderLimits();
   const answerBounceEnabled = useAnswerBouncePreference();
+  const easyReading = useEasyReading();
   const feedbackPrefs = useFeedbackPrefs();
   const notificationPreferences = useNotificationPreferences();
   const tabBarMode = useTabBarMode();
@@ -545,6 +549,25 @@ export default function SettingsScreen() {
       </SettingsGroup>
 
       <SettingsGroup title="Studying">
+      <SettingsSection id="easy-reading">
+        <View style={styles.optionRow}>
+          <View style={styles.flex}>
+            <Text style={styles.optionLabel}>Easy reading</Text>
+            <Text style={styles.optionDescription}>Shows lesson notes in simpler words, with headings, tables, flow charts and highlights. Turn it off to go back to the usual notes. For HB2 lessons now. HB1 comes next.</Text>
+          </View>
+          <Switch
+            value={easyReading}
+            onValueChange={(on) => {
+              void setEasyReading(on);
+              if (on) void keepEasyReading();
+            }}
+            trackColor={{ false: colors.track, true: colors.primary }}
+            thumbColor={colors.surface}
+            accessibilityLabel="Easy reading"
+          />
+        </View>
+      </SettingsSection>
+
       <SettingsSection id="quiz">
         <View style={styles.optionRow}>
           <View style={styles.flex}>

@@ -13,6 +13,8 @@
 //              and a finished lesson is recorded as a completion.
 import { SITE_BASE } from '@/lib/live-site';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { easyLesson } from '@/data/easy-reading';
+import { easyReadingOn } from '@/data/settings';
 import { collection, doc, getDoc, getDocs } from 'firebase/firestore';
 
 import type { ClassSelection } from '@/data/class-curriculum';
@@ -93,6 +95,12 @@ export type Rich = string;
 export type Block =
   | { k: 'p'; x: Rich; lede?: 1 }
   | { k: 'h'; x: Rich; l: 3 | 4 }
+  // The easy-reading shapes (data/lesson-marks.ts); HB1 lessons write them as blocks.
+  | { k: 'flow'; steps: { label?: Rich; boxes: { title: Rich; detail?: Rich }[] }[] }
+  | { k: 'facts'; cards: { title: Rich; lines: Rich[] }[] }
+  | { k: 'qa'; items: { q: Rich; a: Rich[] }[] }
+  | { k: 'keys'; pairs: { key: Rich; fact: Rich }[] }
+  | { k: 'remember'; x: Rich }
   | { k: 'ul'; items: Rich[]; ol?: 1; /** "Asked in past papers": each gets "Explain it simply". */ asked?: 1 }
   | { k: 'table'; head: Rich[]; rows: { c: Rich[] }[] }
   | { k: 'term'; name: Rich; def: Rich }
@@ -228,7 +236,8 @@ export async function loadLegacyLessonMeta(id: string): Promise<LegacyLessonMeta
 
 export async function loadLegacyLessonBody(id: string): Promise<LegacyLessonBody> {
   const local = hb2LessonById(id);
-  if (local) return lessonBody(local.lesson) as LegacyLessonBody;
+  // Settings → Easy reading: the same lesson in the easy-reading text.
+  if (local) return lessonBody((await easyReadingOn()) ? await easyLesson(local.topic.id, local.lesson) : local.lesson) as LegacyLessonBody;
   // HB1 lessons written in the app (data/hb1-lessons/), not in the database.
   const { hb1LessonBody, hb1LocalLesson } = await loadHb1Lessons();
   const hb1 = hb1LocalLesson(id);

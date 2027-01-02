@@ -65,6 +65,7 @@ import {
   plainText,
   saveLegacySectionProgress,
 } from '@/data/legacy-study';
+import { useEasyReading } from '@/data/settings';
 import { markQuest } from '@/data/daily-quest';
 import { completeLesson, getProgressSnapshot, useProgress } from '@/data/progress';
 import { finishLesson } from '@/data/learning/actions';
@@ -160,6 +161,18 @@ function LegacyLessonScreen() {
     // The section param only picks the starting section.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lessonId]);
+
+  // Easy reading turned on or off while the lesson is open: the same section, in the other text.
+  const easyReading = useEasyReading();
+  const [drawnEasy, setDrawnEasy] = useState(easyReading);
+  useEffect(() => {
+    if (!lessonId || drawnEasy === easyReading) return;
+    let live = true;
+    loadLegacyLessonBody(lessonId)
+      .then((fresh) => { if (live) { setBody(fresh); setDrawnEasy(easyReading); } })
+      .catch(() => undefined);
+    return () => { live = false; };
+  }, [lessonId, easyReading, drawnEasy]);
 
   useEffect(() => {
     if (!meta) return;

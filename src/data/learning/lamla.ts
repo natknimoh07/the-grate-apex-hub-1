@@ -4,7 +4,7 @@
 // lines with their key words covered ("say it, then tap"). Also how often the section's ideas appear in past questions (most examined
 // first) and its tables; then the common confusions. Every line is the lesson's own text. Pure, for
 // tests (tests/lamla.test.mjs).
-import { markSegments, stripMarks } from '@/data/lesson-marks';
+import { alreadySetOut, markSegments, marksToTags, statementsOf, stripMarks } from '@/data/lesson-marks';
 import type { Lesson } from '@/data/lesson-types';
 import { contentWords, sectionMatcher } from '@/data/learning/section-match';
 
@@ -51,6 +51,10 @@ const BLANK = '_____';
 
 const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/** The tables written in the teaching itself. */
+const tablesIn = (texts: readonly string[]) =>
+  texts.flatMap((text) => markSegments(text)).flatMap((segment) => (segment.kind === 'table' ? [{ head: segment.head.map((cell) => marksToTags(escapeHtml(cell))), rows: segment.rows.map((row) => ({ c: row.map((cell) => marksToTags(escapeHtml(cell))) })) }] : []));
+
 /** The words a lesson puts in bold: what it wants remembered. */
 export const boldWords = (texts: readonly string[]) =>
   texts.flatMap((text) => [...text.matchAll(/\*\*([^*]+)\*\*/g)].map((match) => match[1].replace(/[.,;:]$/, '').trim())).filter((word) => word.length >= 3 && word.length <= 40);
@@ -64,7 +68,7 @@ export function lamlaSourceOf(lesson: Lesson): LamlaSource {
       keyPoints: chunk.keyPoints ?? [],
       paragraphs: chunk.paragraphs ?? chunk.teach ?? [],
       explain: chunk.teach ?? chunk.paragraphs ?? [],
-      tables: chunk.table ? [{ head: chunk.table.columns.map(escapeHtml), rows: chunk.table.rows.map((row) => ({ c: row.map(escapeHtml) })) }] : [],
+      tables: [...tablesIn(chunk.teach ?? []), ...(chunk.table && !alreadySetOut(chunk.table.rows.map((row) => row[0]), chunk.teach ?? []) ? [{ head: chunk.table.columns.map(escapeHtml), rows: chunk.table.rows.map((row) => ({ c: row.map(escapeHtml) })) }] : [])],
     })),
     listed: [...(lesson.highYield ?? []), ...(lesson.pastFacts ?? []), ...(lesson.summary ?? [])],
     terms: [...boldWords(lesson.chunks.flatMap((chunk) => [...(chunk.teach ?? []), ...(chunk.paragraphs ?? []), ...(chunk.keyPoints ?? [])])), ...lesson.chunks.flatMap((chunk) => (chunk.terms ?? []).map((item) => item.term)), ...lesson.concepts.map((concept) => concept.name)],
@@ -142,7 +146,7 @@ function same(a: string, b: string) {
 }
 
 const sentences = (text: string) =>
-  markSegments(text).flatMap((segment) => (segment.kind === 'list' ? segment.items : segment.text.split(/(?<=[.!?])\s+(?=[A-Z0-9*=])/)));
+  markSegments(text).flatMap((segment) => (segment.kind === 'text' ? segment.text.split(/(?<=[.!?])\s+(?=[A-Z0-9*=])/) : segment.kind === 'qa' ? [] : statementsOf(segment)));
 
 /** A line without its pointers to the source ("(slide 11)"): they are no use to memorise. */
 const tidy = (line: string) =>
