@@ -180,7 +180,9 @@ export function marksToTags(text: string): string {
       i += 1;
       continue;
     }
-    const hit = MARKS.find(({ mark }) => text.startsWith(mark, i));
+    // "***" that ends bold italics closes the italics first, as they were opened last.
+    const both = open.b && open.i && text.startsWith('***', i) && out.lastIndexOf('<i>') > out.lastIndexOf('<b>');
+    const hit = both ? MARKS[2] : MARKS.find(({ mark }) => text.startsWith(mark, i));
     if (hit) {
       out += open[hit.tag] ? `</${hit.tag}>` : `<${hit.tag}>`;
       open[hit.tag] = !open[hit.tag];
