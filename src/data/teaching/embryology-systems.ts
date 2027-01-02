@@ -73,7 +73,7 @@ export const teaching: Teaching = {
       "==The lungs begin as a bud from the floor of the **foregut**.== A septum separates the bud from the oesophagus.",
       "### 1. If they do not separate\n>> **Tracheo-oesophageal fistula** :: Often with oesophageal atresia\n>> Choking and cyanosis on the *first feed*",
       "### 2. The four overlapping periods\n| Period | When | What happens |\n| **Pseudoglandular** | Weeks 5 to 16 | The airways branch like a gland |\n| **Canalicular** | Weeks 16 to 26 | Respiratory bronchioles and capillaries appear. Gas exchange is *first possible*. |\n| **Terminal sac** | From week 26 | |\n| **Alveolar** | | It continues *after birth* |",
-      "### 3. **Surfactant**\n@@ Made by | **Type II pneumocytes**, from about week 24\n@@ What it is | A mixture of phospholipids\n@@ Job | It lowers surface tension, so the alveoli do not collapse when we breathe out\n@@ Too little | **Neonatal respiratory distress syndrome** in very premature babies\n@@ Help | Corticosteroids to the mother before preterm delivery speed up surfactant production",
+      "### 3. **Surfactant**\n@@ Made by | **Type II pneumocytes**, from about week 24\n@@ What it is | A mixture of phospholipids\n@@ Job | It lowers surface tension, so the alveoli do not collapse when we breathe out\n@@ Too little | A very premature baby is born without enough, and has **neonatal respiratory distress syndrome**\n@@ Help | Corticosteroids to the mother before preterm delivery speed up surfactant production",
       "!! **Medico-legal test:** The lungs of a stillborn baby that never breathed *sink* in water. If the baby has breathed, they *float*."
     ],
     "3": [

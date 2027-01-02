@@ -13,8 +13,10 @@ const objectOf = (text) => {
   // The files hold plain data only.
   return { head: text.slice(0, at), data: new Function(`return (${text.slice(at).replace(/;?\s*$/, '')})`)() };
 };
-const old = objectOf(execFileSync('git', ['show', `origin/master:${file}`], { encoding: 'utf8', maxBuffer: 1e8 })).data;
 const now = objectOf(readFileSync(file, 'utf8'));
+const onMaster = execFileSync('git', ['show', `origin/master:${file}`], { encoding: 'utf8', maxBuffer: 1e8 });
+// A file that was worked out from other data on master has no plain old text there: compare with the text as it stands.
+const old = /= (?:Object\.fromEntries)\(/.test(onMaster) ? now.data : objectOf(onMaster).data;
 
 let lesson = '';
 let index = '';

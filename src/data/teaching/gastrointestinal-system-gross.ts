@@ -208,7 +208,7 @@ export const teaching: Teaching = {
     "3": [
       "==The **spleen** is the *largest lymphoid organ*. It filters blood and fights infection.==\n- It removes old or damaged red cells and platelets.\n- It traps microbes and makes antibodies.\n!! Without a spleen, some bacterial infections are more likely. So these people are given *vaccines*.",
       "### 1. Where it is\nIt is high on the left, under ribs **9–11**, behind the stomach, against the diaphragm.\nIt is soft and full of blood. So it is the abdominal organ *most often injured*, above all with broken lower left ribs. It can bleed heavily.",
-      "### 2. When it is large\nA normal spleen *cannot be felt*. It must be much bigger.\n>> Ribs and ligaments stop it going up or back\n>> It grows *down and to the right lower abdomen*\n@@ **Notches** on its front edge | They help to tell it from a large left kidney\n@@ **Accessory spleens** | Small extra ones. If missed when the spleen is removed for a blood disorder, they can grow and the disease returns.",
+      "### 2. When it is large\nA normal spleen *cannot be felt*. It must be much bigger.\n>> Ribs and ligaments stop it going up or back\n>> It grows *down and to the right lower abdomen*\n@@ **Notches** on its front edge | We can sometimes feel them. They help to distinguish it from a large left kidney.\n@@ **Accessory spleens** | Small extra ones. If missed when the spleen is removed for a blood disorder, they can grow and the disease returns.",
       "### 3. Two folds of peritoneum\n| Fold to | It carries |\n| **Stomach** | Short gastric vessels |\n| **Back wall**, over the left kidney | Splenic artery and vein, and the *tail of the pancreas* |\nSurgeons must not hurt the tail of the pancreas or the stomach."
     ]
   },
