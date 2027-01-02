@@ -106,7 +106,7 @@ export function OnboardingTour({ replay = false }: { replay?: boolean }) {
       icon: 'profile',
       kicker: 'PROFILE & SETTINGS',
       title: 'Make it yours',
-      body: 'Pick a picture and a theme. You can change them any time.',
+      body: 'Pick a picture and a theme. The theme shows once you finish; you can change both any time.',
       tryIt: 'Make the app feel like yours (optional).',
       demo: (props) => <PersonaliseDemo {...props} />,
     },
@@ -293,7 +293,8 @@ export function OnboardingTour({ replay = false }: { replay?: boolean }) {
 
 function createStyles(colors: ThemeColors) {
   return StyleSheet.create({
-    root: { flex: 1 },
+    // Opaque: covers the app's own background, which follows the learner's interface and theme.
+    root: { flex: 1, backgroundColor: colors.background },
     flex: { flex: 1, minWidth: 0 },
     topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 20, paddingBottom: 10 },
     brand: { flexDirection: 'row', alignItems: 'center', gap: 10 },

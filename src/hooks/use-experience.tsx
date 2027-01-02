@@ -61,11 +61,17 @@ export function ExperiencePreview({ experience, children }: { experience: Experi
   return <PreviewContext.Provider value={experience}>{children}</PreviewContext.Provider>;
 }
 
+/** One part of the app always drawn in one experience (the introduction). Unlike a preview, it works as normal. */
+const FixedContext = createContext<ExperienceId | null>(null);
+export const FixedExperience = FixedContext.Provider;
+
 /** The experience to draw this part of the interface in. */
 export function useExperience(): ExperienceId {
   const preview = useContext(PreviewContext);
+  const fixed = useContext(FixedContext);
   const saved = useSyncExternalStore(subscribe, () => active, () => null);
   if (preview) return preview;
+  if (fixed) return fixed;
   if (!EXPERIENCES_ENABLED) return 'originate';
   return saved ?? DEFAULT_EXPERIENCE;
 }
