@@ -1,6 +1,7 @@
 // HB1 lessons in "Learn by answering" and LAMLA mode. An HB1 lesson is pages of blocks (paragraphs,
 // lists, tables, boxes, pictures) and a bank of questions, so its parts are built from those: the
 // cards show the lesson's own blocks exactly as the reading does, a few at a time. Pure, for tests.
+import { shapeLines } from '@/data/reading-blocks';
 import { legacyToText } from '@/data/ai-study';
 import { assemble, type GuidedLesson, type SectionInput, wordCount } from '@/data/learning/guided-parts';
 import { boldWords, type LamlaSource } from '@/data/learning/lamla';
@@ -37,7 +38,7 @@ const textsOf = (block: Block): string[] => {
   if (block.k === 'p' || block.k === 'h') return [block.x];
   if (block.k === 'ul') return block.items;
   if (block.k === 'term') return [`<b>${block.name}</b>: ${block.def}`];
-  return [];
+  return shapeLines(block);
 };
 
 /** HB1 pages are long: bigger cards than HB2's, so there are fewer taps. */

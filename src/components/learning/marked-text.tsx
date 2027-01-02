@@ -5,13 +5,14 @@ import { useMemo } from 'react';
 import { StyleSheet, type TextStyle, View } from 'react-native';
 
 import { wrapPieces } from '@/components/learning/illustration';
-import { LessonTable, Rich } from '@/components/learning/legacy-blocks';
+import { LegacyBlocks, Rich } from '@/components/learning/legacy-blocks';
 import { Text } from '@/components/ui/text';
 import type { ThemeColors } from '@/constants/theme';
-import { markSegments, marksToTags } from '@/data/lesson-marks';
+import { blockOf } from '@/data/hb2-study';
+import { markSegments, marksToTags, plainStops } from '@/data/lesson-marks';
 import { useThemedStyles } from '@/hooks/use-theme';
 
-const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escape = (text: string) => plainStops(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const rich = (text: string) => marksToTags(escape(text));
 
 export function MarkedText({ text, style }: { text: string; style?: (TextStyle | null | undefined | false)[] | TextStyle }) {
@@ -23,10 +24,10 @@ export function MarkedText({ text, style }: { text: string; style?: (TextStyle |
       {segments.map((segment, i) =>
         segment.kind === 'heading' ? (
           <Rich key={i} x={rich(segment.text)} style={[base, styles.heading]} />
-        ) : segment.kind === 'table' ? (
-          <LessonTable key={i} head={segment.head.map(rich)} rows={segment.rows.map((row) => ({ c: row.map(rich) }))} />
         ) : segment.kind === 'text' ? (
           <Rich key={i} x={rich(segment.text)} style={base} />
+        ) : segment.kind !== 'list' ? (
+          <LegacyBlocks key={i} blocks={[blockOf(segment, rich)]} inside />
         ) : (
           <View key={i} style={[wrapPieces, { marginBottom: base.marginBottom ?? 12 }]}>
             {segment.items.map((item, j) => (

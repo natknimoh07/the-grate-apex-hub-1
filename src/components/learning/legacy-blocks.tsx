@@ -4,6 +4,7 @@ import { BesidePicture, SLIDE_SIDE_WIDTH, usePicturesBeside, wrapPieces, wrapRoo
 import { emphasisColor } from '@/data/emphasis';
 import { flowBlocks } from '@/data/picture-flow';
 import { webStyle } from '@/components/ui/web';
+import { FactCards, FlowChart, KeyFacts, QuestionsAnswered, Remember } from '@/components/learning/reading-shapes';
 import { FigureExplorer } from '@/components/learning/figure-view';
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { Linking, ScrollView, StyleSheet, type TextStyle, View, type ViewStyle } from 'react-native';
@@ -243,7 +244,7 @@ function BlockList({ blocks, wraps }: { blocks: readonly { block: Block; beside:
           case 'p':
             return <Rich key={i} x={b.x} style={serif ? [b.lede ? styles.lede : styles.p, serif] : b.lede ? styles.lede : styles.p} />;
           case 'h':
-            return <Rich key={i} x={b.x} style={b.l === 3 ? styles.h3 : styles.h4} />;
+            return <Rich key={i} x={`<b>${b.x.replace(/<\/?b>/g, '')}</b>`} style={b.l === 3 ? styles.h3 : styles.h4} />;
           case 'ul':
             return (
               <View key={i} style={[styles.list, wraps && wrapPieces]}>
@@ -258,8 +259,21 @@ function BlockList({ blocks, wraps }: { blocks: readonly { block: Block; beside:
                 ))}
               </View>
             );
+          case 'flow':
+            return <View key={i} style={wraps ? wrapPieces : null}><FlowChart steps={b.steps} /></View>;
+          case 'facts':
+            return <View key={i} style={wraps ? wrapPieces : null}><FactCards cards={b.cards} /></View>;
+          case 'qa':
+            return <View key={i} style={wraps ? wrapPieces : null}><QuestionsAnswered items={b.items} /></View>;
+          case 'keys':
+            return <View key={i} style={wraps ? wrapPieces : null}><KeyFacts rows={b.pairs} /></View>;
+          case 'remember':
+            return <View key={i} style={wraps ? wrapPieces : null}><Remember x={b.x} /></View>;
           case 'table':
-            return <LessonTable key={i} head={b.head} rows={b.rows} />;
+            // Three columns or more need the whole width: beside a picture their long words would be cut in two.
+            return wraps && b.head.length > 2
+              ? <View key={i} style={webStyle({ clear: 'both' })}><LessonTable head={b.head} rows={b.rows} /></View>
+              : <LessonTable key={i} head={b.head} rows={b.rows} />;
           case 'term':
             return (
               <View key={i} style={styles.term}>

@@ -12,7 +12,7 @@
 // (tests/guided-lessons.test.mjs); the same input always gives the same steps, so a saved place in a
 // lesson means the same step on every device.
 import { illustrationsFor } from '@/data/illustrations';
-import { markSegments, stripMarks } from '@/data/lesson-marks';
+import { markSegments, statementsOf, stripMarks } from '@/data/lesson-marks';
 import { chunkFigures, type InteractiveStep, type Lesson, type LessonChunk, type RecallPrompt } from '@/data/lesson-types';
 import { contentWords, questionText, sectionMatcher } from '@/data/learning/section-match';
 import type { Question } from '@/data/questions';
@@ -272,9 +272,10 @@ function pointsOf(chunk: LessonChunk): string[] {
   const highlight = highlightOf(chunk);
   // The first sentence or list of each paragraph.
   const leads = (chunk.paragraphs ?? chunk.teach ?? []).map((text) => {
-    const [first] = markSegments(text);
+    const first = markSegments(text).find((segment) => segment.kind !== 'heading');
     if (!first) return '';
-    return first.kind === 'list' ? first.items.join('; ') : (first.text.split(/(?<=[.!?])\s+/)[0] ?? '');
+    if (first.kind !== 'text') return statementsOf(first).join(' ');
+    return (first.text.split(/(?<=[.!?])\s+/)[0] ?? '');
   });
   return [...(highlight ? [highlight] : []), ...leads];
 }
@@ -305,7 +306,7 @@ export function guidedLesson(topicId: string, lesson: Lesson, bank: readonly Que
     return {
       title: chunk.title,
       cards,
-      cardTexts: cards.map((card) => [card.title, ...(card.explain ?? []), ...card.body, ...(card.table?.rows.flat() ?? []), ...(card.terms?.flatMap((t) => [t.term, t.meaning]) ?? [])].join(' ')),
+      cardTexts: cards.map((card) => [card.title, ...(card.explain ?? []), ...card.body, ...(card.table?.rows.flat() ?? []), ...(card.terms?.flatMap((t) => [t.term, t.meaning]) ?? [])].join('\n')),
       authored: authored[i],
       bank: banked[i],
       recalls: recalls[i],

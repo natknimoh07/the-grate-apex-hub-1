@@ -4,6 +4,7 @@
 // Cards come from the lesson's own key words (term blocks and the tappable
 // words in its text). Schedules are kept on this device. The scheduling and
 // card extraction are pure, for tests.
+import { shapeLines } from '@/data/reading-blocks';
 import { parseRich, plainText } from '@/data/legacy-questions';
 
 export type Rating = 'again' | 'hard' | 'good' | 'easy';
@@ -75,6 +76,7 @@ export function glossaryOf(sections: readonly { title: string; blocks: readonly 
       if (block.k === 'term' && block.name && block.def) add(plainText(block.name), plainText(block.def));
       fromRich(block.x);
       fromRich(block.title);
+      shapeLines(block).forEach(fromRich);
       block.items?.forEach((item) => {
         if (typeof item === 'string') fromRich(item);
         else if (item && typeof item === 'object' && 'blocks' in item) walk((item as { blocks: AnyBlock[] }).blocks ?? []);

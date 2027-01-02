@@ -81,6 +81,12 @@ export type Rich = string;
 export type Block =
   | { k: 'p'; x: Rich; lede?: 1 }
   | { k: 'h'; x: Rich; l: 3 | 4 }
+  // The easy-reading shapes (data/lesson-marks.ts); HB1 lessons write them as blocks.
+  | { k: 'flow'; steps: { label?: Rich; boxes: { title: Rich; detail?: Rich }[] }[] }
+  | { k: 'facts'; cards: { title: Rich; lines: Rich[] }[] }
+  | { k: 'qa'; items: { q: Rich; a: Rich[] }[] }
+  | { k: 'keys'; pairs: { key: Rich; fact: Rich }[] }
+  | { k: 'remember'; x: Rich }
   | { k: 'ul'; items: Rich[]; ol?: 1; /** "Asked in past papers": each gets "Explain it simply". */ asked?: 1 }
   | { k: 'table'; head: Rich[]; rows: { c: Rich[] }[] }
   | { k: 'term'; name: Rich; def: Rich }

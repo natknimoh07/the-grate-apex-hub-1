@@ -5,6 +5,7 @@ import { ExplainPoint, PointAiContext } from '@/components/learning/explain-poin
 import { FigureExplorer } from '@/components/learning/figure-view';
 import { WithIllustrations, wrapPieces } from '@/components/learning/illustration';
 import { LessonReferences } from '@/components/learning/lesson-references';
+import { alreadySetOut, plainStops } from '@/data/lesson-marks';
 import { MarkedText } from '@/components/learning/marked-text';
 import { PicturePages } from '@/components/learning/picture-pages';
 import { RelatedLessons } from '@/components/learning/related-lessons';
@@ -179,7 +180,7 @@ function ReadingSection({ lessonId, chunk, index, total }: { lessonId: string; c
         </View>
       ) : null}
 
-      {chunk.table ? (
+      {chunk.table && !alreadySetOut(chunk.table.rows.map((row) => row[0]), chunk.teach ?? []) ? (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tableScroll}>
           <View style={styles.table}>
             <View style={[styles.tableRow, styles.tableHead]}>
@@ -193,7 +194,7 @@ function ReadingSection({ lessonId, chunk, index, total }: { lessonId: string; c
               <View key={r} style={[styles.tableRow, r % 2 === 1 && styles.tableStripe]}>
                 {row.map((cell, i) => (
                   <Text key={i} style={[styles.tableCell, i === 0 && styles.tableFirst]}>
-                    {cell}
+                    {plainStops(cell)}
                   </Text>
                 ))}
               </View>

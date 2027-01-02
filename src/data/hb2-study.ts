@@ -9,7 +9,7 @@
 import { getLessonQuizBank, getSubjectTopics } from '@/data/curriculum';
 import { describeTextbookRefs } from '@/data/source-labels';
 import { lessonLectureLabel } from '@/data/lesson-lecture';
-import { markSegments, marksToTags } from '@/data/lesson-marks';
+import { alreadySetOut, markSegments, type MarkSegment, marksToTags, plainStops } from '@/data/lesson-marks';
 import { illustrationsFor } from '@/data/illustrations';
 import { chunkFigures, type Lesson, type LessonChunk, type LessonChunkKind, type SubjectId, type Topic } from '@/data/lesson-types';
 import type { Question } from '@/data/questions';
@@ -28,7 +28,7 @@ export const hb2Course = (id: string | null | undefined) => HB2_COURSES.find((co
 
 // ── Rich text: this app's plain text in the original mini-markup ──────
 
-const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const escape = (text: string) => plainStops(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const attr = (text: string) => escape(text).replace(/"/g, '&quot;');
 
 /** Plain text with the section's key words made tappable (first mention of each). */
@@ -55,14 +55,27 @@ const richMarked = (text: string, terms: readonly { term: string; meaning: strin
 1. item"). */
 function markedBlocks(text: string, terms: readonly { term: string; meaning: string }[], used: Set<string>, lede = false): Block[] {
   let first = lede;
+  const rich = (x: string) => richMarked(x, terms, used);
   return markSegments(text).map((segment): Block => {
-    if (segment.kind === 'list') return { k: 'ul', items: segment.items.map((item) => richMarked(item, terms, used)), ...(segment.ordered ? { ol: 1 as const } : {}) };
-    if (segment.kind === 'heading') return { k: 'h', l: 3, x: marksToTags(escape(segment.text)) };
-    if (segment.kind === 'table') return { k: 'table', head: segment.head.map((cell) => marksToTags(escape(cell))), rows: segment.rows.map((row) => ({ c: row.map((cell) => richMarked(cell, terms, used)) })) };
-    const block: Block = { k: 'p', x: richMarked(segment.text, terms, used), ...(first ? { lede: 1 as const } : {}) };
+    if (segment.kind !== 'text') return blockOf(segment, rich);
+    const block: Block = { k: 'p', x: rich(segment.text), ...(first ? { lede: 1 as const } : {}) };
     first = false;
     return block;
   });
+}
+
+/** A piece of marked text as the page's block; `rich` writes one line of it. */
+export function blockOf(segment: Exclude<MarkSegment, { kind: 'text' }>, rich: (text: string) => string, title = (text: string) => marksToTags(escape(text))): Exclude<Block, { k: 'p' }> {
+  switch (segment.kind) {
+    case 'heading': return { k: 'h', l: 3, x: title(segment.text) };
+    case 'list': return { k: 'ul', items: segment.items.map(rich), ...(segment.ordered ? { ol: 1 as const } : {}) };
+    case 'table': return { k: 'table', head: segment.head.map(title), rows: segment.rows.map((row) => ({ c: row.map(rich) })) };
+    case 'flow': return { k: 'flow', steps: segment.steps.map(({ label, boxes }) => ({ ...(label ? { label: title(label) } : {}), boxes: boxes.map((box) => ({ title: rich(box.title), ...(box.detail ? { detail: rich(box.detail) } : {}) })) })) };
+    case 'cards': return { k: 'facts', cards: segment.cards.map((card) => ({ title: title(card.title), lines: card.lines.map(rich) })) };
+    case 'qa': return { k: 'qa', items: segment.items.map(({ q, a }) => ({ q: title(q), a: a.map(rich) })) };
+    case 'keys': return { k: 'keys', pairs: segment.rows.map(({ key, fact }) => ({ key: title(key), fact: rich(fact) })) };
+    case 'remember': return { k: 'remember', x: rich(segment.text) };
+  }
 }
 
 const KIND_LABEL: Record<LessonChunkKind, string> = {
@@ -76,6 +89,11 @@ const NOTE_LABEL = { check: 'Check with your lecturer', clarified: 'Clarified fr
 type Block =
   | { k: 'p'; x: string; lede?: 1 }
   | { k: 'h'; l: 3; x: string }
+  | { k: 'flow'; steps: { label?: string; boxes: { title: string; detail?: string }[] }[] }
+  | { k: 'facts'; cards: { title: string; lines: string[] }[] }
+  | { k: 'qa'; items: { q: string; a: string[] }[] }
+  | { k: 'keys'; pairs: { key: string; fact: string }[] }
+  | { k: 'remember'; x: string }
   | { k: 'ul'; items: string[]; ol?: 1 }
   | { k: 'table'; head: string[]; rows: { c: string[] }[] }
   | { k: 'term'; name: string; def: string }
@@ -96,7 +114,7 @@ function sectionOf(chunk: LessonChunk, index: number, lesson: Lesson): LocalSect
   }
   // The section taught in full first (data/teaching/), then the lecture's key points.
   const pictures = illustrationsFor(lesson.id, chunk.title, index + 1).map((item): Block => ({
-    k: 'illus', src: item.src, w: item.width, h: item.height, cap: item.caption, credit: item.credit, url: item.sourceUrl, num: item.label, note: item.note, lic: item.licenseUrl, real: item.realSpecimen,
+    k: 'illus', src: item.src, w: item.width, h: item.height, cap: plainStops(item.caption), credit: item.credit, url: item.sourceUrl, num: item.label, note: item.note && plainStops(item.note), lic: item.licenseUrl, real: item.realSpecimen,
     // A lecture-slide picture page (organology): the picture sits beside the whole section on wide screens.
     ...(item.slide ? { side: 1 as const } : {}),
   }));
@@ -107,12 +125,17 @@ function sectionOf(chunk: LessonChunk, index: number, lesson: Lesson): LocalSect
   });
   if (!chunk.teach?.length) blocks.push(...pictures);
   if (chunk.teach?.length) blocks.push({ k: 'p', x: '<b>Key points from the lecture</b>' });
-  for (const paragraph of chunk.paragraphs ?? []) blocks.push(...markedBlocks(paragraph, terms, used));
+  // One fact a line, as bullets, when the lecture's points are short (they follow the teaching).
+  const points = (chunk.paragraphs ?? []).map((paragraph) => markSegments(paragraph));
+  if (chunk.teach?.length && points.length > 1 && points.every((point) => point.length === 1 && point[0].kind === 'text')) {
+    blocks.push({ k: 'ul', items: (chunk.paragraphs ?? []).map((paragraph) => richMarked(paragraph, terms, used)) });
+  } else for (const paragraph of chunk.paragraphs ?? []) blocks.push(...markedBlocks(paragraph, terms, used));
   for (const id of chunkFigures(chunk)) blocks.push({ k: 'lfig', id });
   chunk.steps?.forEach((step, n) => {
     blocks.push({ k: 'step', n: String(n + 1), title: richMarked(step.label, terms, used), blocks: step.detail ? [{ k: 'p', x: richMarked(step.detail, terms, used) }] : undefined });
   });
-  if (chunk.table) blocks.push({ k: 'table', head: chunk.table.columns.map(escape), rows: chunk.table.rows.map((row) => ({ c: row.map(escape) })) });
+  // Not when the teaching has just set the same things out.
+  if (chunk.table && !alreadySetOut(chunk.table.rows.map((row) => row[0]), chunk.teach ?? [])) blocks.push({ k: 'table', head: chunk.table.columns.map(escape), rows: chunk.table.rows.map((row) => ({ c: row.map(escape) })) });
   // Key words not already tappable in the text get their own definition rows.
   for (const term of terms) if (!used.has(term.term.toLowerCase())) blocks.push({ k: 'term', name: escape(term.term), def: escape(term.meaning) });
   if (chunk.keyPoints?.length) blocks.push({ k: 'box', title: 'Key points', tone: 'gold', blocks: [{ k: 'ul', items: chunk.keyPoints.map((point) => richMarked(point, terms, used)) }] });
