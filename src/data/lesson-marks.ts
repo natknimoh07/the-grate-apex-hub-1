@@ -40,7 +40,7 @@ const ROW = /^\|(.+)\|$/;
 const cellsOf = (text: string) => text.split('|').map((cell) => cell.trim());
 
 function flowStep(text: string): FlowStep {
-  const arrow = /^\(([^)]+)\)\s+(.*)$/.exec(text);
+  const arrow = /^\(((?:[^()]|\([^()]*\))+)\)\s+(.*)$/.exec(text);
   const boxes = (arrow?.[2] ?? text).split('||').map((box) => {
     const [title, ...detail] = box.split('::').map((part) => part.trim());
     return detail.length ? { title, detail: detail.join(' ') } : { title };
