@@ -1,6 +1,7 @@
 // The small picture numbers after words in the Microanatomy lessons (owner, 2027-01-02).
 // Run with: npm test
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 const { addFigureRefs, figureRefsFor } = await import('@/data/figure-refs');
@@ -78,5 +79,35 @@ describe('small picture numbers', () => {
     for (const topic of publishedTopics) for (const lesson of topic.lessons) {
       if (!ids.has(lesson.id)) assert.ok(!strings(lessonBody(lesson)).some((text) => text.includes('<fig ')), lesson.id);
     }
+  });
+});
+
+// Owner, 2027-01-02: more lecture-slide pictures, opened from the numbers, without changing how the lessons look.
+describe('lecture pictures added for the small numbers (data/hb2-numbered-pictures.ts)', () => {
+  it('sit on real sections, exist, are credited and have their own note', async () => {
+    const { HB2_NUMBERED_PICTURES } = await import('@/data/hb2-numbered-pictures');
+    const notes = new Set();
+    for (const [id, sections] of Object.entries(HB2_NUMBERED_PICTURES)) {
+      const lesson = micro.find((item) => item.id === id);
+      for (const [title, items] of Object.entries(sections)) {
+        assert.ok(lesson?.chunks.some((chunk) => chunk.title === title), `${id}: no section "${title}"`);
+        for (const item of items) {
+          assert.ok(existsSync(new URL(`../public${item.src}`, import.meta.url)), `missing public${item.src}`);
+          assert.match(item.credit, /^Lecture slide \d+, |^OpenStax/);
+          assert.ok(item.note.length > 150 && item.note.includes('Look for:') && !notes.has(item.note), `${item.src}: note`);
+          notes.add(item.note);
+        }
+      }
+    }
+    assert.ok(notes.size >= 110);
+  });
+
+  it('a section keeps its layout: it gets a new picture in the page only when it had none', () => {
+    for (const lesson of micro) lesson.chunks.forEach((chunk, index) => {
+      const pictures = illustrationsFor(lesson.id, chunk.title, index + 1);
+      if (pictures.length) assert.ok(pictures.some((picture) => !picture.tapOnly), `${lesson.id} §${index + 1} shows a picture`);
+      const numbered = lessonBody(lesson).sections[index].blocks.filter((block) => block.tap);
+      assert.equal(numbered.length, pictures.filter((picture) => picture.tapOnly).length);
+    });
   });
 });

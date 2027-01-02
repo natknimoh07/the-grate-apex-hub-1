@@ -117,7 +117,7 @@ export type Block =
    * A picture beside the reading (data/illustrations.ts), in lessons built from this app's topics.
    * `side`: a lecture-slide picture page — beside the whole section on wide screens, first on phones.
    */
-  | { k: 'illus'; src: string; w: number; h: number; cap: string; credit: string; url: string; num?: string; note?: string; lic?: string; real?: boolean; side?: 1 };
+  | { k: 'illus'; src: string; w: number; h: number; cap: string; credit: string; url: string; num?: string; note?: string; lic?: string; real?: boolean; side?: 1; /** Opened from its small number only. */ tap?: 1 };
 export type LegacySection = { id: string; title: Rich; kicker?: string; blocks: Block[] };
 export type LegacyExtras = { mnemonics?: { h: Rich; lines: Rich[] }[]; facts?: { h: Rich; lines: Rich[] }[]; steps?: { title: string; items: { t: Rich; d: Rich }[] } };
 /** `usual`: the usual notes, when `sections` are the Easy reading ones (Learn by answering and LAMLA always use the usual ones). */

@@ -236,8 +236,9 @@ const toIllustration = (b: IllusBlock) => ({ src: b.src, width: b.w, height: b.h
  * blocks of a box, step or card, too narrow for that. The views are the same at every width.
  */
 export function LegacyBlocks({ blocks, inside = false }: { blocks: readonly Block[]; inside?: boolean }) {
-  const wraps = usePicturesBeside() && !inside && blocks.some((b) => b.k === 'illus');
-  const flow = useMemo(() => flowBlocks(blocks), [blocks]);
+  const wraps = usePicturesBeside() && !inside && blocks.some((b) => b.k === 'illus' && !b.tap);
+  // Pictures that open only from their small number are not drawn in the page.
+  const flow = useMemo(() => flowBlocks(blocks.filter((b) => !(b.k === 'illus' && b.tap))), [blocks]);
   // The picture whose small number in the words was tapped.
   const [shown, setShown] = useState<IllusBlock | null>(null);
   const [visible, setVisible] = useState(false);

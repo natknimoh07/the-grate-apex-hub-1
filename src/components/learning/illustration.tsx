@@ -32,6 +32,8 @@ const SIDE_WIDTH = 320;
 export const SLIDE_SIDE_WIDTH = 420;
 
 const PHONE = 700;
+/** The tallest an opened picture gets; wider and taller screens do not make it larger than this. */
+const BIG_MAX = 440;
 
 export function IllustrationFigure({ item, side = false }: { item: Illustration; side?: boolean }) {
   const styles = useThemedStyles(createStyles);
@@ -92,15 +94,20 @@ export function IllustrationFigure({ item, side = false }: { item: Illustration;
   );
 }
 
-/** A picture opened large, with its caption and note: by tapping it, or its small number in the words (legacy-blocks.tsx). */
+/**
+ * A picture opened with its caption and note: by tapping it, or its small number in the words (legacy-blocks.tsx).
+ * The whole picture shows at once, without scrolling (owner, 2027-01-02), about the size it has in the lessons;
+ * two fingers, a double tap or + make it larger.
+ */
 export function PictureSheet({ item, visible, onClose }: { item: Illustration; visible: boolean; onClose: () => void }) {
   const styles = useThemedStyles(createStyles);
-  const phone = useLayoutWidth() < PHONE;
   const { height: windowHeight } = useWindowDimensions();
+  // Room is left for the pop-up's title, the zoom buttons and the caption.
+  const tallest = Math.round(Math.min(BIG_MAX, windowHeight * 0.5));
   return (
-    <Sheet visible={visible} onClose={onClose} title="Picture" subtitle={item.credit} width={1000}>
-      <ZoomPane minHeight={phone ? Math.round(windowHeight * 0.45) : undefined}>
-        <View style={[styles.big, { aspectRatio: item.width / item.height }]}>
+    <Sheet visible={visible} onClose={onClose} title="Picture" subtitle={item.credit} width={760}>
+      <ZoomPane>
+        <View style={[styles.big, { aspectRatio: item.width / item.height, maxHeight: tallest, maxWidth: Math.round((tallest * item.width) / item.height) }]}>
           <Image source={{ uri: uriOf(item.src) }} style={StyleSheet.absoluteFill} contentFit="contain" accessibilityLabel={item.caption} />
         </View>
       </ZoomPane>
@@ -164,7 +171,7 @@ function createStyles(colors: ThemeColors) {
     coverTitle: { fontSize: 15, fontWeight: '700', color: '#fff', textAlign: 'center' },
     coverText: { fontSize: 13, color: '#fff', textAlign: 'center' },
     creditPlain: { textDecorationLine: 'none' },
-    big: { width: '100%', backgroundColor: Paper, borderRadius: Radius.md, overflow: 'hidden' },
+    big: { width: '100%', alignSelf: 'center', backgroundColor: Paper, borderRadius: Radius.md, overflow: 'hidden' },
     enlarge: { ...Type.caption, color: colors.textSecondary, marginVertical: 2 },
     bigCaption: { ...Type.callout, color: colors.textSecondary, marginTop: 10 },
   });

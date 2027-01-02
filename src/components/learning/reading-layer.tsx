@@ -147,7 +147,7 @@ function ReadingSection({ lessonId, chunk, index, total }: { lessonId: string; c
 
       {/* The section's teaching, with any pictures among it (data/illustrations.ts). */}
       <WithIllustrations
-        items={illustrationsFor(lessonId, chunk.title, index + 1)}
+        items={illustrationsFor(lessonId, chunk.title, index + 1).filter((item) => !item.tapOnly)}
         paragraphs={(chunk.teach ?? []).map((paragraph, i) => (
           <View key={`teach-${i}`} style={wrapPieces}>
             <MarkedText text={paragraph} style={[styles.paragraph, serif]} />

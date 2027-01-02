@@ -13,6 +13,7 @@ import { PRACTICAL_PICTURES } from '@/data/practical-pictures';
 import { EMBRYOLOGY_PICTURES } from '@/data/embryology-pictures';
 import { GI_SLIDE_PICTURES } from '@/data/gi-slide-pictures';
 import { HB2_DECK_PICTURES } from '@/data/hb2-deck-pictures';
+import { HB2_NUMBERED_PICTURES } from '@/data/hb2-numbered-pictures';
 import { HB2_MICRO_PICTURES } from '@/data/hb2-micro-pictures';
 import { LECTURE_PICTURES } from '@/data/lecture-pictures';
 import type { Illustration } from '@/data/illustrations';
@@ -110,4 +111,4 @@ function mergePictures(...maps: PictureMap[]): PictureMap {
 }
 
 /** lesson id → reading-section title → its slide pictures. */
-export const SLIDE_PICTURES: PictureMap = mergePictures(BASE_SLIDE_PICTURES, HB2_DECK_PICTURES);
+export const SLIDE_PICTURES: PictureMap = mergePictures(BASE_SLIDE_PICTURES, HB2_DECK_PICTURES, HB2_NUMBERED_PICTURES);

@@ -102,7 +102,7 @@ type Block =
   | { k: 'step'; n: string; title: string; tone?: string; blocks?: Block[] }
   | { k: 'lfig'; id: string }
   /** A picture beside the reading (data/illustrations.ts); `side`: beside the whole section on wide screens (a lecture-slide picture page). */
-  | { k: 'illus'; src: string; w: number; h: number; cap: string; credit: string; url: string; num?: string; note?: string; lic?: string; real?: boolean; side?: 1 };
+  | { k: 'illus'; src: string; w: number; h: number; cap: string; credit: string; url: string; num?: string; note?: string; lic?: string; real?: boolean; side?: 1; /** Opened from its small number in the words, not drawn in the page. */ tap?: 1 };
 export type LocalSection = { id: string; title: string; kicker?: string; blocks: Block[] };
 export type LocalExtras = { facts?: { h: string; lines: string[] }[] };
 
@@ -123,6 +123,7 @@ function sectionOf(chunk: LessonChunk, index: number, lesson: Lesson): LocalSect
     k: 'illus', src: item.src, w: item.width, h: item.height, cap: neat(item.caption), credit: item.credit, url: item.sourceUrl, num: item.label, note: item.note && neat(item.note), lic: item.licenseUrl, real: item.realSpecimen,
     // A lecture-slide picture page (organology): the picture sits beside the whole section on wide screens.
     ...(item.slide ? { side: 1 as const } : {}),
+    ...(item.tapOnly ? { tap: 1 as const } : {}),
   }));
   chunk.teach?.forEach((paragraph, n) => {
     blocks.push(...markedBlocks(paragraph, terms, used, refs, n === 0));

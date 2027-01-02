@@ -74,7 +74,7 @@ function sectionCards(lesson: Lesson, chunk: LessonChunk, index: number, asked: 
   if (!bodies.length) bodies.push([]);
 
   const figures = chunkFigures(chunk);
-  const images = illustrationsFor(lesson.id, chunk.title, index + 1);
+  const images = illustrationsFor(lesson.id, chunk.title, index + 1).filter((item) => !item.tapOnly);
   const highlight = highlightOf(chunk);
   // The explanation is read, not tapped open: its paragraphs are shared across the section's cards, in order.
   const teaching = chunk.paragraphs?.length ? (chunk.teach ?? []) : [];

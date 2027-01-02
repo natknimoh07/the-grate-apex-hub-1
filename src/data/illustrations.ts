@@ -42,6 +42,8 @@ export type Illustration = {
    * one picture per page, shown beside the whole page's text on wide screens.
    */
   slide?: number;
+  /** Opened from its small number in the words (data/micro-figure-refs.ts); not set in the page, so the lesson keeps its layout. */
+  tapOnly?: true;
 };
 
 const CREDIT = 'OpenStax, Anatomy and Physiology · CC BY 4.0';
