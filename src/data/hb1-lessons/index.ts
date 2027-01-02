@@ -12,7 +12,7 @@
 // review, Apex and battles find them; `pastTopics` adds the course's past questions on
 // the topic (their `tp`) to the lesson's practice. tests/hb1-lessons.test.mjs checks it.
 import { easySections, plainBlocks, plainMarkup } from '@/data/easy-reading/class-lessons';
-import type { BankQuestion } from '@/data/legacy-questions';
+import { plainText, type BankQuestion } from '@/data/legacy-questions';
 import type { LegacyExtras, LegacyLessonBody, LegacyLessonMeta, LegacySection } from '@/data/legacy-study';
 
 import { HB3_LESSONS } from '@/data/hb3-lessons';
@@ -253,17 +253,18 @@ export function hb1QuizQuestions(lesson: Hb1Lesson): BankQuestion[] {
   });
 }
 
+/** What lists and headers show. Titles and summaries are written with <i>…</i> and shown as plain text, so the tags come off here. */
 export function hb1LessonMeta(lesson: Hb1Lesson): LegacyLessonMeta {
   return {
     id: lesson.id,
     course: courseOf(lesson),
     order: lesson.order,
-    title: lesson.title,
+    title: plainText(lesson.title),
     sub: 'Guide',
     icon: '🧫',
-    summary: lesson.summary,
+    summary: plainText(lesson.summary),
     minutes: lesson.minutes,
-    sections: lesson.sections.map((section) => ({ id: section.id, title: section.title })),
+    sections: lesson.sections.map((section) => ({ id: section.id, title: plainText(section.title) })),
     qids: HB1_PRACTICE_IDS[lesson.id] ?? hb1QuizQuestions(lesson).map((question) => question.id),
     ptopics: lesson.pastTopics,
     psets: lesson.pastSets,

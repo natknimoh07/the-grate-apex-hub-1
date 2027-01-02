@@ -4,7 +4,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbHaemophilus: Hb1Lesson = {
   id: 'hb3micro-haemophilus',
-  order: 18,
+  order: 22,
+  section: 'Parvobacteria',
   title: 'Parvobacteria 1: <i>Haemophilus</i> and <i>Bordetella</i>',
   summary: 'X and V factors and satellitism, Hib meningitis and its vaccine, chancroid, and the stages of whooping cough',
   minutes: 13,

@@ -5,6 +5,7 @@ import { box, check, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3
 export const mbControl: Hb1Lesson = {
   id: 'hb3micro-control',
   order: 3,
+  section: 'The basics',
   title: 'Sterilisation, Disinfection and Hospital Infection',
   summary: 'What each word means, critical and non-critical items, autoclave and oven, chemicals and their limits, and infection control',
   minutes: 10,

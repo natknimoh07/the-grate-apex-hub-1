@@ -4,7 +4,8 @@ import type { Hb1Lesson } from '@/data/hb1-lessons';
 
 export const mbVaginosis: Hb1Lesson = {
   id: 'hb3micro-vaginosis',
-  order: 25,
+  order: 13,
+  section: 'Gram-positive rods and oral flora',
   title: 'Lactobacilli, Bacterial Vaginosis and Dental Caries',
   summary: 'How lactic acid guards the vagina, what happens when it goes, and how the same acid rots a tooth',
   minutes: 11,

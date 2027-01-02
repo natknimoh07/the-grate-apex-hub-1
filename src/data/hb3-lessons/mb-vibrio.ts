@@ -4,7 +4,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbVibrio: Hb1Lesson = {
   id: 'hb3micro-vibrio',
-  order: 15,
+  order: 20,
+  section: 'Curved Gram-negative rods',
   title: '<i>Vibrio</i> and Cholera',
   summary: 'Comma-shaped and oxidase positive, TCBS agar, how cholera toxin empties the gut, rehydration, <i>Aeromonas</i> and <i>Plesiomonas</i>',
   minutes: 13,

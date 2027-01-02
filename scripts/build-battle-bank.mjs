@@ -147,7 +147,7 @@ export function buildBattleBanks() {
         // The original labels: `tp` on HB1 papers is for Apex High Yield → By topic
         // (scripts/sort-hb1-past-questions-by-topic.mjs) and only covers the papers.
         const tag = q.t?.trim() || 'general';
-        if (!titles.has(tag)) titles.set(tag, tag === 'general' ? 'Other / general' : tag);
+        if (!titles.has(tag)) titles.set(tag, tag === 'general' ? 'Other / general' : plainText(tag)) /* the id keeps the bank's own label */;
         const item = fromBank(q, tag, set.id);
         if (item) questions.push(item);
       }

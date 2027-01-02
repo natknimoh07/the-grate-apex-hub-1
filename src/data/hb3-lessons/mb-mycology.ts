@@ -5,6 +5,7 @@ import type { Hb1Lesson } from '@/data/hb1-lessons';
 export const mbMycology: Hb1Lesson = {
   id: 'hb3micro-mycology',
   order: 26,
+  section: 'Fungi',
   title: 'Medical Mycology',
   summary: 'Yeasts and moulds, reproduction, the depths of mycosis from ringworm to systemic and opportunistic infection, actinomycosis and nocardiosis, laboratory methods, mycotoxins and treatment',
   minutes: 25,

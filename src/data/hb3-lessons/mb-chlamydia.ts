@@ -4,7 +4,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbChlamydia: Hb1Lesson = {
   id: 'hb3micro-chlamydia',
-  order: 24,
+  order: 16,
+  section: 'Spirochaetes, Chlamydia and Mycoplasma',
   title: '<i>Chlamydia</i> and <i>Mycoplasma</i>',
   summary: 'Two bodies in one life cycle, trachoma and the five Fs, genital infection and LGV, psittacosis, and bacteria without a wall',
   minutes: 12,

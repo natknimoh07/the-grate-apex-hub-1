@@ -203,7 +203,7 @@ function tone(colors: ThemeColors, name?: string) {
 }
 
 type IllusBlock = Extract<Block, { k: 'illus' }>;
-const toIllustration = (b: IllusBlock) => ({ src: b.src, width: b.w, height: b.h, caption: b.cap, credit: b.credit, sourceUrl: b.url, label: b.num, note: b.note, licenseUrl: b.lic, realSpecimen: b.real });
+const toIllustration = (b: IllusBlock) => ({ src: b.src, width: b.w, height: b.h, caption: plainText(b.cap), credit: b.credit, sourceUrl: b.url, label: b.num, note: b.note && plainText(b.note), licenseUrl: b.lic, realSpecimen: b.real });
 
 /**
  * A section's blocks, set like a textbook page (owner, 2026-12-26): on wide web screens a picture sits at the

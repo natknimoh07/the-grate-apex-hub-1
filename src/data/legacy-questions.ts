@@ -138,7 +138,7 @@ type Base = { course: string; lessonId?: string; concept: string };
 
 /** The original question, unchanged in meaning: multiple choice, or type-the-answer. */
 export function toQuestion(q: BankQuestion, base: Base): Question {
-  const common = { id: `legacy:${base.course}:${q.id}`, prompt: plainText(q.q), concept: base.concept || q.t || 'General', explanation: q.e ? plainText(q.e) : undefined, topicId: base.course, lessonId: base.lessonId, usage: 'quiz' as const, reviewEligible: false, image: q.img, past: q.tp !== undefined && !q.trial ? true : undefined };
+  const common = { id: `legacy:${base.course}:${q.id}`, prompt: plainText(q.q), concept: plainText(base.concept || q.t || 'General'), explanation: q.e ? plainText(q.e) : undefined, topicId: base.course, lessonId: base.lessonId, usage: 'quiz' as const, reviewEligible: false, image: q.img, past: q.tp !== undefined && !q.trial ? true : undefined };
   if (q.kind === 'input' || !q.o?.length || q.a < 0) return { ...common, type: 'type', accept: [String(q.ans ?? '')] };
   const options = q.o.map(plainText);
   if (q.as?.length) return { ...common, type: 'multi', options, answers: q.as };
@@ -176,7 +176,7 @@ export function buildPractice(source: readonly (BankQuestion & { setName?: strin
   const out: Question[] = [];
   const matchable: (BankQuestion & { setName?: string })[] = [];
   for (const q of pool) {
-    const concept = q.t || q.setName || 'General';
+    const concept = plainText(q.t || q.setName || 'General');
     const original = toQuestion(q, { ...base, concept });
     const roll = random();
     // A question about a picture is asked as written (a matching round or typed answer would drop the picture).
@@ -222,7 +222,7 @@ export function buildPractice(source: readonly (BankQuestion & { setName?: strin
       type: 'match',
       prompt: 'Match each question to its answer.',
       pairs: group.map((item) => ({ left: plainText(item.q), right: plainText(item.o[item.a]) })),
-      concept: group[0].t || 'General',
+      concept: plainText(group[0].t || 'General'),
       topicId: base.course,
       lessonId: base.lessonId,
       usage: 'quiz',

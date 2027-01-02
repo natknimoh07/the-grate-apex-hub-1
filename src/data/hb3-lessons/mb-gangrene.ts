@@ -4,7 +4,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbGangrene: Hb1Lesson = {
   id: 'hb3micro-gangrene',
-  order: 12,
+  order: 10,
+  section: 'Anaerobes and the clostridia',
   title: 'Clostridia 2: Gas Gangrene, <i>C. difficile</i> and Other Anaerobes',
   summary: 'Alpha toxin and the Nagler reaction, gas in the muscle, antibiotic diarrhoea, <i>Bacteroides</i> and friends',
   minutes: 13,

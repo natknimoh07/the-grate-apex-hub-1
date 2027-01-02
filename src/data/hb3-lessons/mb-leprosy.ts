@@ -5,7 +5,8 @@ import { box, check, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3
 
 export const mbLeprosy: Hb1Lesson = {
   id: 'hb3micro-leprosy',
-  order: 21,
+  order: 25,
+  section: 'Mycobacteria',
   title: 'Leprosy and Buruli Ulcer',
   summary: 'An organism that will not grow in vitro, the two ends of leprosy, nerve damage and deformity, multidrug therapy, and mycolactone',
   minutes: 12,

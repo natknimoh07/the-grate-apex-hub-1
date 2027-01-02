@@ -17,6 +17,7 @@ const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'));
 const { builtTopics } = await import('../src/data/topics/index.ts');
 const { PAST_QUESTION_LESSONS } = await import('../src/data/past-question-lessons.ts');
 const { HB1_LOCAL_LESSONS } = await import('../src/data/hb1-lessons/index.ts');
+const { plainText } = await import(new URL('../src/data/legacy-questions.ts', import.meta.url));
 const { HB1_PRACTICE_IDS } = await import('../src/data/hb1-lessons/practice-ids.ts');
 
 const STOP = new Set('the a an of to in on is are was were be by and or for with which following that this these those it its as at from not no all except one most true false about into than when what does do can may has have had their there also only'.split(' '));
@@ -68,7 +69,7 @@ function ideas() {
     const course = lesson.course ?? lesson.id.split('-')[0];
     if (!banks.has(course)) banks.set(course, new Map(read(`public/curriculum/${course}.json`).sets.flatMap((set) => set.questions).map((q) => [q.id, q])));
     const past = ids.filter((id) => banks.get(course).get(id)?.tp !== undefined).length;
-    out[lesson.id] = [course, lesson.title, past];
+    out[lesson.id] = [course, plainText(lesson.title), past];
   }
   return out;
 }

@@ -4,7 +4,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbCampylo: Hb1Lesson = {
   id: 'hb3micro-campylo',
-  order: 16,
+  order: 21,
+  section: 'Curved Gram-negative rods',
   title: '<i>Campylobacter</i> and <i>Helicobacter</i>',
   summary: 'Gull wings and darting motility, chicken and diarrhoea, Guillain–Barré, and the urease that makes peptic ulcer',
   minutes: 12,

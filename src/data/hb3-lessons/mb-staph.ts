@@ -5,6 +5,7 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 export const mbStaph: Hb1Lesson = {
   id: 'hb3micro-staph',
   order: 7,
+  section: 'Gram-positive cocci',
   title: 'Staphylococci',
   summary: 'Prof. Alex Owusu-Ofori · clusters and coagulase, boils to endocarditis, three toxin diseases, MRSA',
   minutes: 12,

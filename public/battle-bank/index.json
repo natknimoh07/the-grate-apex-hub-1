@@ -14447,214 +14447,6 @@
    "total": 1147,
    "topics": [
     {
-     "id": "<i>Acinetobacter</i>",
-     "title": "<i>Acinetobacter</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "<i>Aeromonas</i> and <i>Plesiomonas</i>",
-     "title": "<i>Aeromonas</i> and <i>Plesiomonas</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "<i>Bacillus cereus</i>",
-     "title": "<i>Bacillus cereus</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "<i>Bordetella pertussis</i>",
-     "title": "<i>Bordetella pertussis</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 4
-    },
-    {
-     "id": "<i>Brucella</i>",
-     "title": "<i>Brucella</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "<i>Burkholderia</i>",
-     "title": "<i>Burkholderia</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "<i>Campylobacter</i>",
-     "title": "<i>Campylobacter</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "<i>Clostridioides difficile</i>",
-     "title": "<i>Clostridioides difficile</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "<i>Clostridium perfringens</i>",
-     "title": "<i>Clostridium perfringens</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "<i>Escherichia coli</i>",
-     "title": "<i>Escherichia coli</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "<i>Francisella tularensis</i>",
-     "title": "<i>Francisella tularensis</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "<i>H. ducreyi</i> and chancroid",
-     "title": "<i>H. ducreyi</i> and chancroid",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "<i>H. influenzae</i> and Hib",
-     "title": "<i>H. influenzae</i> and Hib",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "<i>H. pylori</i>: who has it",
-     "title": "<i>H. pylori</i>: who has it",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "<i>Helicobacter pylori</i>",
-     "title": "<i>Helicobacter pylori</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "<i>Klebsiella</i>",
-     "title": "<i>Klebsiella</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 1
-    },
-    {
-     "id": "<i>Legionella</i>",
-     "title": "<i>Legionella</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "<i>Leptospira</i>",
-     "title": "<i>Leptospira</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "<i>Listeria</i>",
-     "title": "<i>Listeria</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "<i>Mycobacterium leprae</i>",
-     "title": "<i>Mycobacterium leprae</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "<i>Mycoplasma</i>",
-     "title": "<i>Mycoplasma</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "<i>Pasteurella</i>",
-     "title": "<i>Pasteurella</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "<i>Proteus</i>",
-     "title": "<i>Proteus</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "<i>Shigella</i> and dysentery",
-     "title": "<i>Shigella</i> and dysentery",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
-     "id": "<i>Shigella</i> in the laboratory",
-     "title": "<i>Shigella</i> in the laboratory",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 3
-    },
-    {
-     "id": "<i>Yersinia</i>",
-     "title": "<i>Yersinia</i>",
-     "easy": 0,
-     "medium": 0,
-     "hard": 0,
-     "unrated": 2
-    },
-    {
      "id": "A wall of wax",
      "title": "A wall of wax",
      "easy": 0,
@@ -14663,12 +14455,28 @@
      "unrated": 3
     },
     {
+     "id": "<i>Acinetobacter</i>",
+     "title": "Acinetobacter",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Actinomycosis and nocardiosis",
      "title": "Actinomycosis and nocardiosis",
      "easy": 0,
      "medium": 0,
      "hard": 0,
      "unrated": 2
+    },
+    {
+     "id": "<i>Aeromonas</i> and <i>Plesiomonas</i>",
+     "title": "Aeromonas and Plesiomonas",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
     },
     {
      "id": "Allergy, management and summary",
@@ -14719,6 +14527,14 @@
      "unrated": 5
     },
     {
+     "id": "<i>Bacillus cereus</i>",
+     "title": "Bacillus cereus",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Bacterial vaginosis",
      "title": "Bacterial vaginosis",
      "easy": 0,
@@ -14759,6 +14575,14 @@
      "unrated": 2
     },
     {
+     "id": "<i>Bordetella pertussis</i>",
+     "title": "Bordetella pertussis",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 4
+    },
+    {
      "id": "Botulism",
      "title": "Botulism",
      "easy": 0,
@@ -14775,8 +14599,24 @@
      "unrated": 2
     },
     {
+     "id": "<i>Brucella</i>",
+     "title": "Brucella",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Brucellosis in the patient",
      "title": "Brucellosis in the patient",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "<i>Burkholderia</i>",
+     "title": "Burkholderia",
      "easy": 0,
      "medium": 0,
      "hard": 0,
@@ -14789,6 +14629,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 4
+    },
+    {
+     "id": "<i>Campylobacter</i>",
+     "title": "Campylobacter",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Cell walls",
@@ -14845,6 +14693,22 @@
      "medium": 0,
      "hard": 0,
      "unrated": 50
+    },
+    {
+     "id": "<i>Clostridioides difficile</i>",
+     "title": "Clostridioides difficile",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "<i>Clostridium perfringens</i>",
+     "title": "Clostridium perfringens",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
     },
     {
      "id": "Coagulase-negative",
@@ -14991,6 +14855,14 @@
      "unrated": 4
     },
     {
+     "id": "<i>Escherichia coli</i>",
+     "title": "Escherichia coli",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
      "id": "Eye infection",
      "title": "Eye infection",
      "easy": 0,
@@ -15008,7 +14880,7 @@
     },
     {
      "id": "Finding <i>Campylobacter</i>",
-     "title": "Finding <i>Campylobacter</i>",
+     "title": "Finding Campylobacter",
      "easy": 0,
      "medium": 0,
      "hard": 0,
@@ -15041,6 +14913,14 @@
     {
      "id": "Food poisoning",
      "title": "Food poisoning",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "<i>Francisella tularensis</i>",
+     "title": "Francisella tularensis",
      "easy": 0,
      "medium": 0,
      "hard": 0,
@@ -15143,6 +15023,38 @@
      "unrated": 1
     },
     {
+     "id": "<i>H. ducreyi</i> and chancroid",
+     "title": "H. ducreyi and chancroid",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "<i>H. influenzae</i> and Hib",
+     "title": "H. influenzae and Hib",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "<i>H. pylori</i>: who has it",
+     "title": "H. pylori: who has it",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
+     "id": "<i>Helicobacter pylori</i>",
+     "title": "Helicobacter pylori",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
      "id": "Hospital",
      "title": "Hospital",
      "easy": 0,
@@ -15223,6 +15135,14 @@
      "unrated": 2
     },
     {
+     "id": "<i>Klebsiella</i>",
+     "title": "Klebsiella",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 1
+    },
+    {
      "id": "Laboratory",
      "title": "Laboratory",
      "easy": 0,
@@ -15237,6 +15157,30 @@
      "medium": 0,
      "hard": 0,
      "unrated": 1
+    },
+    {
+     "id": "<i>Legionella</i>",
+     "title": "Legionella",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "<i>Leptospira</i>",
+     "title": "Leptospira",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
+     "id": "<i>Listeria</i>",
+     "title": "Listeria",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
     },
     {
      "id": "Lyme disease",
@@ -15351,6 +15295,22 @@
      "unrated": 2
     },
     {
+     "id": "<i>Mycobacterium leprae</i>",
+     "title": "Mycobacterium leprae",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "<i>Mycoplasma</i>",
+     "title": "Mycoplasma",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
+    },
+    {
      "id": "Mycoplasma and Ureaplasma",
      "title": "Mycoplasma and Ureaplasma",
      "easy": 0,
@@ -15391,6 +15351,14 @@
      "unrated": 2
     },
     {
+     "id": "<i>Pasteurella</i>",
+     "title": "Pasteurella",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
      "id": "Pneumococcus",
      "title": "Pneumococcus",
      "easy": 0,
@@ -15421,6 +15389,14 @@
      "medium": 0,
      "hard": 0,
      "unrated": 1
+    },
+    {
+     "id": "<i>Proteus</i>",
+     "title": "Proteus",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
     },
     {
      "id": "Pseudomonas and related",
@@ -15461,6 +15437,22 @@
      "medium": 0,
      "hard": 0,
      "unrated": 2
+    },
+    {
+     "id": "<i>Shigella</i> and dysentery",
+     "title": "Shigella and dysentery",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "<i>Shigella</i> in the laboratory",
+     "title": "Shigella in the laboratory",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 3
     },
     {
      "id": "Simple stains",
@@ -15592,7 +15584,7 @@
     },
     {
      "id": "The genus <i>Bacillus</i>",
-     "title": "The genus <i>Bacillus</i>",
+     "title": "The genus Bacillus",
      "easy": 0,
      "medium": 0,
      "hard": 0,
@@ -15913,6 +15905,14 @@
     {
      "id": "Yaws",
      "title": "Yaws",
+     "easy": 0,
+     "medium": 0,
+     "hard": 0,
+     "unrated": 2
+    },
+    {
+     "id": "<i>Yersinia</i>",
+     "title": "Yersinia",
      "easy": 0,
      "medium": 0,
      "hard": 0,

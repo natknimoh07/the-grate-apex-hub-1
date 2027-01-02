@@ -42,7 +42,7 @@ export function parseRecent(value: unknown, now = Date.now()): RecentActivity[] 
     if (typeof t !== 'string' || t.length > 120) continue;
     if (at > now + DAY_MS || now - at > ACTIVITY_DAYS * DAY_MS) continue;
     const key = typeof m === 'string' && KEY_FORMAT.test(m) ? m : undefined;
-    items.push({ k: k as ActivityKind, t: t.trim(), at: Math.round(at), ...(key ? { m: key } : {}) });
+    items.push({ k: k as ActivityKind, t: t.replace(/<\/?(?:i|b|sub|sup)>/g, '').trim(), at: Math.round(at), ...(key ? { m: key } : {}) });
   }
   return items.sort((a, b) => b.at - a.at);
 }

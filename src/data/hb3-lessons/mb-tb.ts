@@ -4,7 +4,8 @@ import { box, check, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3
 
 export const mbTb: Hb1Lesson = {
   id: 'hb3micro-tb',
-  order: 20,
+  order: 24,
+  section: 'Mycobacteria',
   title: '<i>Mycobacterium tuberculosis</i>',
   summary: 'A waxy wall and the acid-fast stain, what happens after exposure, granuloma and cavity, smear, culture and the new molecular tests, case definitions, treatment and its side effects, drug resistance and prevention',
   minutes: 24,

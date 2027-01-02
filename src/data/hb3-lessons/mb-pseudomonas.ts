@@ -5,7 +5,8 @@ import { box, lede, ol, p, pic, points, sec, table, ul } from '@/data/hb3-lesson
 
 export const mbPseudomonas: Hb1Lesson = {
   id: 'hb3micro-pseudomonas',
-  order: 17,
+  order: 19,
+  section: 'Non-fermenting Gram-negative rods',
   title: '<i>Pseudomonas</i>, <i>Burkholderia</i> and <i>Acinetobacter</i>',
   summary: 'Green pigment and a grapelike smell, the hospital opportunist, biofilm and resistance, melioidosis, <i>Acinetobacter</i>',
   minutes: 13,

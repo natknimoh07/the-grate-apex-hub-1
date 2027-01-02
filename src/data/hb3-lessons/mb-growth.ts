@@ -5,6 +5,7 @@ import { box, check, h, lede, p, pic, points, sec, table, ul } from '@/data/hb3-
 export const mbGrowth: Hb1Lesson = {
   id: 'hb3micro-growth',
   order: 2,
+  section: 'The basics',
   title: 'Bacterial Growth and Culture Media',
   summary: 'What bacteria need, oxygen and temperature, the growth curve, kinds of media, and which plate for which organism',
   minutes: 12,
