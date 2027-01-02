@@ -12,7 +12,7 @@ export const teaching: Teaching = {
     "1": [
       "==A **hormone** is a chemical messenger made by a **ductless** gland and carried in the blood.==",
       "### 1. How it travels\n>> Endocrine gland\n>> (releases it into) The fluid around its cells\n>> Blood :: This is why endocrine glands have a very rich blood supply\n>> Cells in other tissues and organs",
-      "### 2. Hormones come from many places\n| Organ | Hormones | Its other job |\n| **Pancreas** | Released into the blood | Digestive enzymes, released through ducts |\n| **Gonads** | Sex hormones | Gametes |\n| **Stomach and small intestine** | Gut hormones | Digestion |\n| **Kidney** | Erythropoietin and renin | |",
+      "### 2. Hormones come from many places\nNot all come from endocrine glands alone. Some organs have both an **endocrine** part and an **exocrine** part.\n| Organ | Hormones | Its other job |\n| **Pancreas** | Released into the blood | Digestive enzymes, released through ducts |\n| **Gonads** | Sex hormones | Gametes |\n| **Stomach and small intestine** | Gut hormones | Digestion |\n| **Kidney** | Erythropoietin and renin | |",
       "### 3. Fat is an endocrine organ too\n- It is usually left out of drawings of the endocrine system.\n- It releases hormones such as **leptin**. They affect appetite, metabolism and inflammation.\n- It helps to control energy balance, and contributes to diseases such as **type 2 diabetes**.\n:: White fat | It stores energy.\n:: Brown fat | It burns energy to make heat."
     ],
     "2": [

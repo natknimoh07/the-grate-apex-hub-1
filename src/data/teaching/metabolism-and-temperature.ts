@@ -86,7 +86,7 @@ export const teaching: Teaching = {
     "1": [
       "==Too hot: skin blood flow rises and sweating starts. Too cold: skin vessels close and shivering starts.==",
       "### 1. The **responses**\n| | Overheated | Overcooled |\n| **Skin vessels** | Sympathetic tone is switched off, so they open and blood flow *increases* | Sympathetic nerves constrict them, so heat loss is cut |\n| **Sweating** | Activated | Reduced |\n| **Heat production** | Reduced | Shivering and chemical thermogenesis |\n| **Hairs** | | **Piloerection**. It is of little use in humans, but it traps air in furry animals. |\n| **Behaviour** | Seek shade, remove clothes | Curl up, put on clothes |",
-      "!! **Exam point:** In the cold, only *shivering* and *increased muscle tone* use muscle contraction. Reduced sweating does not."
+      "!! **Note:** In the cold, only *shivering* and *increased muscle tone* use muscle contraction. Reduced sweating does not."
     ],
     "2": [
       "==**Fever** is a rise in the **set point**. The thermostat has *not* failed.==",
