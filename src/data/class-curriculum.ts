@@ -1,3 +1,4 @@
+import { CLASS_CODE_HASH } from '@/data/class-code';
 import { getSubjectTopics } from '@/data/curriculum';
 import type { SubjectId } from '@/data/lesson-types';
 
@@ -11,6 +12,7 @@ export type ClassSelection = { classId: ClassId; semester: Semester };
 
 const SELECTION_KEY = 'grateapex_academic_selection';
 const TRIAL_KEY = 'grateapex_academic_trial';
+const CODE_KEY = 'grateapex_class_code';
 
 export function isClassId(value: unknown): value is ClassId {
   return typeof value === 'string' && CLASS_IDS.includes(value as ClassId);
@@ -107,15 +109,22 @@ export function firstIncompleteClassBefore(target: ClassSelection, current: Clas
   return null;
 }
 
+/** Saved on the account once the private access code is right (src/data/class-code.ts). */
+export const classCodeMetadata = () => ({ [CODE_KEY]: CLASS_CODE_HASH });
+export const openedByCode = (userMetadata: unknown) => Boolean(userMetadata && typeof userMetadata === 'object'
+  && (userMetadata as Record<string, unknown>)[CODE_KEY] === CLASS_CODE_HASH);
+
+/** `active`: later classes are open, by the trial or (with no end) by the access code. */
 export type AcademicTrial = { startedAt: number; expiresAt: number; active: boolean; used: boolean };
 export function readAcademicTrial(userMetadata: unknown, now = Date.now()): AcademicTrial {
   const value = userMetadata && typeof userMetadata === 'object' ? (userMetadata as Record<string, unknown>)[TRIAL_KEY] : null;
   const startedAt = value && typeof value === 'object' && typeof (value as Record<string, unknown>).startedAt === 'number'
     ? (value as Record<string, number>).startedAt
     : 0;
-  if (!startedAt) return { startedAt: 0, expiresAt: 0, active: false, used: false };
+  const byCode = openedByCode(userMetadata);
+  if (!startedAt) return { startedAt: 0, expiresAt: 0, active: byCode, used: false };
   const expiresAt = startedAt + ACADEMIC_TRIAL_DAYS * 24 * 60 * 60 * 1000;
-  return { startedAt, expiresAt, active: now < expiresAt, used: true };
+  return { startedAt, expiresAt, active: byCode || now < expiresAt, used: true };
 }
 
 export function academicTrialMetadata(startedAt: number) {

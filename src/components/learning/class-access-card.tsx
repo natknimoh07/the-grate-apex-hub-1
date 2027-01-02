@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Text } from '@/components/ui/text';
+import { Text, TextInput } from '@/components/ui/text';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card } from '@/components/ui/interactive';
 import { Pill } from '@/components/ui/pill';
 import { Type, type ThemeColors } from '@/constants/theme';
-import { ACADEMIC_TRIAL_DAYS, academicTrialMetadata, readAcademicTrial, type ClassSelection } from '@/data/class-curriculum';
+import { isClassCode } from '@/data/class-code';
+import { ACADEMIC_TRIAL_DAYS, academicTrialMetadata, classCodeMetadata, type ClassSelection } from '@/data/class-curriculum';
 import { useAuth } from '@/hooks/use-auth';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
@@ -28,6 +29,8 @@ export function ClassAccessCard({ target, current, lessonsComplete, lessonsTotal
   const { user } = useAuth();
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [code, setCode] = useState('');
+  const [checking, setChecking] = useState(false);
   const [now, setNow] = useState(0);
   useEffect(() => { const timer = setTimeout(() => setNow(Date.now()), 0); return () => clearTimeout(timer); }, []);
   const remaining = now && trialExpiresAt ? Math.max(0, Math.ceil((trialExpiresAt - now) / 86400000)) : 0;
@@ -52,6 +55,20 @@ export function ClassAccessCard({ target, current, lessonsComplete, lessonsTotal
       setError(friendlyError(err, 'The free trial could not be saved. Try again.'));
     }
   }
+  async function submitCode() {
+    if (checking || !user || !code.trim()) return;
+    setChecking(true);
+    setError(null);
+    try {
+      if (!(await isClassCode(code))) { setError('That code is not right. Check it and try again.'); return; }
+      await setDoc(doc(db, 'users', user.id), classCodeMetadata(), { merge: true });
+      onStartTrial();
+    } catch (err: any) {
+      setError(friendlyError(err, 'The code could not be saved. Try again.'));
+    } finally {
+      setChecking(false);
+    }
+  }
   return <Card style={styles.card} tone="insight">
     <View style={styles.heading}><View style={styles.icon}><Icon name="lock" size={20} color={colors.primaryText} /></View><View style={styles.copy}><Text style={styles.kicker}>NEXT LEVEL · {target.classId} · SEMESTER {target.semester}</Text><Text style={styles.title}>Finish the required content first</Text></View><Pill label="Locked" /></View>
     <Text style={styles.body}>Complete the lessons in {current.classId}, Semester {current.semester} to unlock this class. Levels open in order, and earlier classes remain available for review.</Text>
@@ -62,10 +79,14 @@ export function ClassAccessCard({ target, current, lessonsComplete, lessonsTotal
       <Button label="Pay to unlock · coming soon" variant="secondary" disabled />
       <Button label="Back to my class" variant="ghost" onPress={onBack} />
     </View>
+    <View style={styles.codeRow}>
+      <TextInput value={code} onChangeText={setCode} onSubmitEditing={() => void submitCode()} placeholder="Access code" placeholderTextColor={colors.textTertiary} accessibilityLabel="Access code" autoCapitalize="characters" autoCorrect={false} maxLength={40} style={styles.codeInput} />
+      <Button label="Use code" variant="secondary" onPress={() => void submitCode()} disabled={checking || !code.trim()} loading={checking} />
+    </View>
     <Text style={styles.footnote}>Your free trial opens future class content for 7 days. Payment options will be added later.</Text>
   </Card>;
 }
 
 function createStyles(colors: ThemeColors) { return StyleSheet.create({
-  card: { gap: 13, maxWidth: 760, padding: 20 }, heading: { flexDirection: 'row', alignItems: 'center', gap: 12 }, icon: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle }, copy: { flex: 1, gap: 3 }, kicker: { ...Type.overline, color: colors.primaryText }, title: { ...Type.title3, color: colors.text }, body: { ...Type.body, color: colors.textSecondary }, progress: { padding: 12, borderRadius: 12, backgroundColor: colors.surfaceMuted }, progressText: { fontSize: 13, fontWeight: '700', color: colors.text }, actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 9 }, footnote: { fontSize: 12, lineHeight: 18, color: colors.textTertiary }, error: { fontSize: 13, color: colors.error },
+  card: { gap: 13, maxWidth: 760, padding: 20 }, heading: { flexDirection: 'row', alignItems: 'center', gap: 12 }, icon: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle }, copy: { flex: 1, gap: 3 }, kicker: { ...Type.overline, color: colors.primaryText }, title: { ...Type.title3, color: colors.text }, body: { ...Type.body, color: colors.textSecondary }, progress: { padding: 12, borderRadius: 12, backgroundColor: colors.surfaceMuted }, progressText: { fontSize: 13, fontWeight: '700', color: colors.text }, actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 9 }, codeRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 9 }, codeInput: { flexGrow: 1, flexBasis: 180, maxWidth: 280, minHeight: 44, paddingHorizontal: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, color: colors.text, fontSize: 16 }, footnote: { fontSize: 12, lineHeight: 18, color: colors.textTertiary }, error: { fontSize: 13, color: colors.error },
 }); }
