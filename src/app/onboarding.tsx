@@ -1,6 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 
 import { OnboardingTour } from '@/components/onboarding/onboarding-tour';
+import { SystemLook } from '@/components/onboarding/system-look';
 import { param } from '@/lib/routes';
 
 // /onboarding[?replay=1] — the first-run introduction.
@@ -8,5 +9,9 @@ import { param } from '@/lib/routes';
 // Settings → "Replay the introduction" opens it with replay=1.
 export default function OnboardingScreen() {
   const { replay } = useLocalSearchParams<{ replay?: string | string[] }>();
-  return <OnboardingTour replay={param(replay) === '1'} />;
+  return (
+    <SystemLook>
+      <OnboardingTour replay={param(replay) === '1'} />
+    </SystemLook>
+  );
 }
