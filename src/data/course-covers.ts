@@ -1,4 +1,4 @@
-// Cover pictures for the HB2 courses (owner, 2026-12-20: "new topic cards for anatomy, physiology and
+// Cover pictures for the HB1, HB2 and HB3 courses (owner, 2026-12-20: "new topic cards for anatomy, physiology and
 // biochemistry HB2"). The files are web-sized copies of the pictures in
 // content/topic cards/ (Physiology at its full size, sharpened; Biochemistry enlarged 2x and sharpened), kept in public/images/course-covers/. `width` / `height` are the file's own
 // size: the card draws the picture in an SVG with that viewBox, filling its frame and cropping the
@@ -10,6 +10,19 @@
 // credit, so it is not used.
 // The eight pictures under 1,000 px wide were enlarged to 1,080 px and lightly sharpened on 2026-12-23, so
 // they stay crisp across a whole card; they hold no more detail than before (bigger originals would).
+// HB3 covers (added 2027-01-02): originals in content/topic cards/<course id>.jpg, web copies 1470x980. Every picture is
+// free to use in an app without payment (Pexels licence: https://www.pexels.com/license/):
+//   hb3micro: https://www.pexels.com/photo/19728524/ (wkandark), Pexels licence
+//   hb3path1: https://www.pexels.com/photo/13949979/ (vladimirsrajber), Pexels licence
+//   hb3comm1: https://commons.wikimedia.org/wiki/File:Snow-cholera-map-1.jpg (John Snow, 1854), public domain; cropped
+//   hb3beh1: https://www.pexels.com/photo/17483868/ (Novoto Studio for Google DeepMind), Pexels licence; cropped
+//   hb3pharm1: https://www.pexels.com/photo/143654/ (freestocks), Pexels licence
+//   hb3path2: https://commons.wikimedia.org/wiki/File:Histopathology_of_squamous_cell_carcinoma_of_the_urinary_bladder,_high_magnification.jpg, CC0
+//   hb3haem: https://www.pexels.com/photo/5149400/ (roger-brown-3435524), Pexels licence; cropped
+//   hb3comm2: https://www.pexels.com/photo/33303164/ (owoahene-photography), Pexels licence; cropped
+//   hb3beh2: https://www.pexels.com/photo/7659869/ (thirdman), Pexels licence
+//   hb3paravir: https://www.pexels.com/photo/7542650/ (daniel-dan), Pexels licence
+//   hb3pharm2: https://www.pexels.com/photo/32210639/ (martabranco), Pexels licence
 export type CourseCover = { src: string; width: number; height: number; alt: string;
   /** The part kept when the frame is shorter than the picture; the middle unless said. */
   focus?: 'top' };
@@ -38,6 +51,18 @@ export const COURSE_COVERS: Readonly<Record<string, CourseCover>> = {
   'gsl1': SIGN_LANGUAGE_COVER,
   'gsl2': SIGN_LANGUAGE_COVER,
   'hb2-biochemistry': { src: '/images/course-covers/hb2-biochemistry-v2.jpg', width: 1470, height: 980, alt: 'A laboratory bench with flasks of coloured liquid and shelves of bottles' },
+  // HB3, both semesters (2027-01-02); sources and licences at the top of this file.
+  'hb3micro': { src: '/images/course-covers/hb3-hb3micro-v1.jpg', width: 1470, height: 980, alt: 'A hand holding a glowing orange agar plate streaked with dark bacterial colonies' },
+  'hb3path1': { src: '/images/course-covers/hb3-hb3path1-v1.jpg', width: 1470, height: 980, alt: 'A white laboratory microscope lit against a dark background' },
+  'hb3comm1': { src: '/images/course-covers/hb3-hb3comm1-v1.jpg', width: 1470, height: 980, alt: "John Snow's map of the 1854 London cholera outbreak, with deaths marked as black bars around the Broad Street pump" },
+  'hb3beh1': { src: '/images/course-covers/hb3-hb3beh1-v1.jpg', width: 1470, height: 980, alt: 'A computer drawing of a purple brain made of fine woven lines' },
+  'hb3pharm1': { src: '/images/course-covers/hb3-hb3pharm1-v1.jpg', width: 1470, height: 980, alt: 'A pile of colourful tablets and capsules' },
+  'hb3path2': { src: '/images/course-covers/hb3-hb3path2-v1.jpg', width: 1470, height: 980, alt: 'A pink and purple stained tissue section of squamous cell carcinoma under the microscope' },
+  'hb3haem': { src: '/images/course-covers/hb3-hb3haem-v1.jpg', width: 1470, height: 980, alt: 'Models of red blood cells on a white background' },
+  'hb3comm2': { src: '/images/course-covers/hb3-hb3comm2-v1.jpg', width: 1470, height: 980, alt: 'Aerial view of Barekese, a town in the Ashanti Region of Ghana, with red roofs and a wide dirt road' },
+  'hb3beh2': { src: '/images/course-covers/hb3-hb3beh2-v1.jpg', width: 1470, height: 980, alt: 'A patient explaining with open hands to a doctor holding a clipboard, faces not shown' },
+  'hb3paravir': { src: '/images/course-covers/hb3-hb3paravir-v1.jpg', width: 1470, height: 980, alt: 'A computer drawing of green spiked virus particles on a dark background' },
+  'hb3pharm2': { src: '/images/course-covers/hb3-hb3pharm2-v1.jpg', width: 1470, height: 980, alt: 'A blood pressure monitor, pill bottles and tablets on a printed heart tracing' },
 };
 
 /** The picture on the "Anatomy drills" button of the HB2 Anatomy course page: the old woodcut figure that was the course card before 2026-12-20 (owner's request, 2026-12-21). */
