@@ -48,10 +48,14 @@ service cloud.firestore {
                 && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.username)).data.uid == request.auth.uid))
         && (request.resource.data.get('usernameChangedAt', null) == resource.data.get('usernameChangedAt', null)
             || request.resource.data.get('usernameChangedAt', null) == request.time)
-        && (!('photo' in request.resource.data)
+        // The photo and bio are checked only when this write changes them: an older value that
+        // breaks the rule (e.g. a Google picture) must not block every other save to the profile.
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['photo'])
+            || !('photo' in request.resource.data)
             || (request.resource.data.photo is string
                 && request.resource.data.photo.matches('^https://res\\.cloudinary\\.com/.*')))
-        && (!('bio' in request.resource.data)
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['bio'])
+            || !('bio' in request.resource.data)
             || (request.resource.data.bio is string && request.resource.data.bio.size() <= 160))
         // Class (hall + semester) is chosen once and then locked. To fix a mistake, an admin edits the
         // user's document in the Firebase console (set classLocked to false).
