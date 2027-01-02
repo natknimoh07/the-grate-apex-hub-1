@@ -2,6 +2,14 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2027-01-02-whats-new-video",
+      "date": "2027-01-02",
+      "title": "Video: what’s new since your last exams",
+      "points": [
+        "A two-minute tour of everything new in the app. It comes up between the full-screen questions on the Feed."
+      ]
+    },
+    {
       "id": "2027-01-02-picture-numbers",
       "date": "2027-01-02",
       "title": "Microanatomy: words that show their picture",
