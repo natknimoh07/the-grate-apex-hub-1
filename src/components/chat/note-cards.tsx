@@ -14,7 +14,7 @@ import { Type, type ThemeColors } from '@/constants/theme';
 import type { CommunityMessage } from '@/data/community';
 import type { GroupMessage } from '@/data/group-chat';
 import { keepNote, loadGroupNotes } from '@/data/note-share';
-import { groupNotes, sharedStrokes } from '@/data/note-share-rules';
+import { groupNotes, sharedSpans, sharedStrokes } from '@/data/note-share-rules';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { friendlyError } from '@/lib/errors';
 import { routes } from '@/lib/routes';
@@ -82,6 +82,7 @@ function Reading({ message, writer, mine, thanked, onThank, onSendBack, onClose 
   const pad = message.share!.pad!;
   const lessonId = message.share!.id;
   const strokes = useMemo(() => sharedStrokes(pad), [pad]);
+  const spans = useMemo(() => sharedSpans(pad), [pad]);
   const [busy, setBusy] = useState<'keep' | 'thank' | null>(null);
   const [said, setSaid] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
@@ -113,7 +114,7 @@ function Reading({ message, writer, mine, thanked, onThank, onSendBack, onClose 
 
   return (
     <View style={styles.reader}>
-      <NoteContent text={pad.text} strokes={strokes} />
+      <NoteContent text={pad.text} spans={spans} strokes={strokes} />
       {notice ? <Text style={styles.notice} accessibilityLiveRegion="polite">{notice}</Text> : null}
       {mine ? null : (
         <>

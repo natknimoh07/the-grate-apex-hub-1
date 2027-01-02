@@ -1,18 +1,20 @@
 import { type RefObject, useEffect, useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, type TextInput as Field, useWindowDimensions, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import { CAN_DRAW, DrawingPad } from '@/components/learning/drawing-pad';
-import { AskForNotesSheet, ShareNoteSheet } from '@/components/social/note-share';
+import { CAN_FORMAT, NoteEditor } from '@/components/learning/note-editor';
+import type { NoteEditorHandle } from '@/components/learning/note-editor-types';
+import { AskForNotesSheet, DownloadNote, ShareNoteSheet } from '@/components/social/note-share';
 import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { Card, Interactive } from '@/components/ui/interactive';
 import { SegmentedControl } from '@/components/ui/segmented-control';
 import { Sheet } from '@/components/ui/sheet';
-import { Text, TextInput } from '@/components/ui/text';
+import { Text } from '@/components/ui/text';
 import { webStyle } from '@/components/ui/web';
 import { Radius, Type, type ThemeColors } from '@/constants/theme';
 import { flushPads, loadPad, savePad, usePads } from '@/data/lesson-pads';
-import { isEmptyPad, MAX_TEXT, type PadInfo, PAGE_STEP, pageHeightFor, type Stroke } from '@/data/lesson-pads-rules';
+import { isEmptyPad, MAX_TEXT, type PadInfo, PAGE_STEP, pageHeightFor, richOf, type Stroke } from '@/data/lesson-pads-rules';
 import { notesKeys, useNotesShortcut } from '@/hooks/use-notes-shortcut';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
@@ -22,24 +24,17 @@ import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
 export const NOTES_MIN_WIDTH = 700;
 
-/** New notes are added after what is already there: the cursor goes to the end. */
-function writeAtEnd(field: Field | null) {
-  if (!field) return;
-  field.focus();
-  const box = field as unknown as Partial<HTMLTextAreaElement>;
-  box.setSelectionRange?.(box.value?.length ?? 0, box.value?.length ?? 0);
-}
-
 export function LessonNotes({ info, beside }: { info: PadInfo; beside: boolean }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const { width, height } = useWindowDimensions();
   const [open, setOpen] = useState(false);
-  const field = useRef<Field>(null);
+  const field = useRef<NoteEditorHandle>(null);
   // The shortcut goes to the notes already beside the lesson (Esc comes back); otherwise it opens them.
   useNotesShortcut(() => {
     if (!open && beside && field.current) {
-      writeAtEnd(field.current);
+      // New notes are added after what is already there: the cursor goes to the end.
+      field.current.focusEnd();
       return;
     }
     if (open) flushPads();
@@ -82,19 +77,23 @@ export function LessonNotes({ info, beside }: { info: PadInfo; beside: boolean }
   );
 }
 
-export function NotePad({ info, height, autoFocus, field, onEscape }: { info: PadInfo; height: number; autoFocus?: boolean; field?: RefObject<Field | null>; onEscape?: () => void }) {
+export function NotePad({ info, height, autoFocus, field, onEscape }: { info: PadInfo; height: number; autoFocus?: boolean; field?: RefObject<NoteEditorHandle | null>; onEscape?: () => void }) {
   const styles = useThemedStyles(createStyles);
   const colors = useTheme();
   const pad = usePads()[info.lessonId];
   const [ready, setReady] = useState<string | null>(null);
-  const own = useRef<Field>(null);
+  const own = useRef<NoteEditorHandle>(null);
   const input = field ?? own;
   const [mode, setMode] = useState<'type' | 'write'>(() => (pad && !pad.text && pad.strokes.length && CAN_DRAW ? 'write' : 'type'));
   const [tool, setTool] = useState<number | 'erase'>(0);
   const [undo, setUndo] = useState<Stroke[][]>([]);
+  const [history, setHistory] = useState({ undo: false, redo: false });
   const [wanted, setWanted] = useState(0);
   const [full, setFull] = useState(false);
   const inks = useMemo(() => [colors.text, colors.primaryText, colors.error, colors.successText], [colors]);
+  const words = pad?.text ?? '';
+  const spans = pad?.spans;
+  const rich = useMemo(() => richOf({ text: words, spans }), [words, spans]);
   const strokes = pad?.strokes ?? [];
   const pageHeight = pageHeightFor(strokes, wanted);
 
@@ -106,7 +105,7 @@ export function NotePad({ info, height, autoFocus, field, onEscape }: { info: Pa
   }, [info.lessonId]);
 
   const isReady = ready === info.lessonId;
-  useEffect(() => { if (autoFocus && isReady) writeAtEnd(input.current); }, [autoFocus, isReady, input]);
+  useEffect(() => { if (autoFocus && isReady) input.current?.focusEnd(); }, [autoFocus, isReady, input]);
 
   if (!isReady) return <Text style={styles.hint}>Getting your notes…</Text>;
 
@@ -124,22 +123,35 @@ export function NotePad({ info, height, autoFocus, field, onEscape }: { info: Pa
 
   return (
     <View style={styles.pad}>
-      {CAN_DRAW ? (
-        <SegmentedControl label="Type or write" value={mode} onChange={setMode} options={[{ value: 'type', label: 'Type' }, { value: 'write', label: 'Write' }]} />
-      ) : null}
+      <View style={styles.top}>
+        {CAN_DRAW ? (
+          <View style={styles.modes}>
+            <SegmentedControl label="Type or write" value={mode} onChange={setMode} options={[{ value: 'type', label: 'Type' }, { value: 'write', label: 'Write' }]} />
+          </View>
+        ) : null}
+        {CAN_FORMAT && mode === 'type' ? (
+          <>
+            <Interactive onPress={() => input.current?.undo()} disabled={!history.undo} accessibilityLabel="Undo (Ctrl+Z)" style={({ hovered }) => [styles.arrow, hovered && styles.arrowHover]}>
+              <Icon name="reply" size={18} color={colors.text} />
+            </Interactive>
+            <Interactive onPress={() => input.current?.redo()} disabled={!history.redo} accessibilityLabel="Redo (Ctrl+Y)" style={({ hovered }) => [styles.arrow, hovered && styles.arrowHover]}>
+              <Icon name="forward" size={18} color={colors.text} />
+            </Interactive>
+          </>
+        ) : null}
+      </View>
       {mode === 'type' || !CAN_DRAW ? (
-        <TextInput
+        // N is only a letter in here, so Esc is the way out.
+        <NoteEditor
           ref={input}
-          // N is only a letter in here, so Esc is the way out.
-          onKeyPress={(event) => { if (event.nativeEvent.key === 'Escape') onEscape?.(); }}
-          value={pad?.text ?? ''}
-          onChangeText={(text) => savePad(info, { text })}
+          rich={rich}
+          onChange={(next) => savePad(info, next)}
+          onHistory={(undoable, redoable) => setHistory({ undo: undoable, redo: redoable })}
+          onEscape={onEscape}
+          label="Your notes for this lesson"
           placeholder="Type your notes for this lesson"
-          placeholderTextColor={colors.textTertiary}
-          accessibilityLabel="Your notes for this lesson"
-          multiline
           maxLength={MAX_TEXT}
-          style={[styles.input, { height }]}
+          height={height}
         />
       ) : (
         <>
@@ -160,7 +172,7 @@ export function NotePad({ info, height, autoFocus, field, onEscape }: { info: Pa
         </>
       )}
       <ShareOrAsk info={info} />
-      <Text style={styles.hint}>Saved as you go.{onEscape && notesKeys() && mode === 'type' ? ' Press Esc to leave the notes.' : ''} Find them under Study, Practise, Review notes.</Text>
+      <Text style={styles.hint}>{CAN_FORMAT && mode === 'type' ? 'Select words to change how they look or to hear them. ' : ''}Saved as you go.{onEscape && notesKeys() && mode === 'type' ? ' Press Esc to leave the notes.' : ''} Find them under Study, Practise, Review notes.</Text>
     </View>
   );
 }
@@ -176,7 +188,10 @@ function ShareOrAsk({ info }: { info: PadInfo }) {
   return (
     <>
       {written ? (
-        <Button style={styles.start} label="Share my notes" variant="secondary" size="sm" icon={<Icon name="share" size={15} color={colors.text} />} onPress={() => { setAsking(false); setOpen(true); }} />
+        <View style={styles.send}>
+          <Button label="Share my notes" variant="secondary" size="sm" icon={<Icon name="share" size={15} color={colors.text} />} onPress={() => { setAsking(false); setOpen(true); }} />
+          <DownloadNote pad={written} />
+        </View>
       ) : (
         <Button style={styles.start} label="Ask a friend for notes" variant="secondary" size="sm" icon={<Icon name="comment" size={15} color={colors.text} />} onPress={() => { setAsking(true); setOpen(true); }} />
       )}
@@ -198,7 +213,11 @@ function createStyles(colors: ThemeColors) {
     bigger: { paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999 },
     biggerText: { fontSize: 13, fontWeight: '700', color: colors.primaryText },
     pad: { gap: 8 },
-    input: { borderWidth: 1, borderColor: colors.borderStrong, borderRadius: Radius.md, backgroundColor: colors.surfaceSunken, padding: 12, color: colors.text, fontSize: 14.5, lineHeight: 22, textAlignVertical: 'top' },
+    send: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+    top: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+    modes: { flex: 1, minWidth: 0 },
+    arrow: { width: 38, height: 38, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+    arrowHover: { backgroundColor: colors.surfaceMuted },
     tools: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
     swatch: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: 'transparent' },
     swatchOn: { borderColor: colors.primary },

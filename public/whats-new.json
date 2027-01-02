@@ -2,6 +2,16 @@
   "about": "What is new in each update, shown to learners in the 'Update ready' popup and in Settings → Help → App updates. Newest first. Each update: a unique id, the date, a short title (up to 48 characters) and 1–3 plain points (up to 120 characters each). Add one whenever you push something learners will notice.",
   "updates": [
     {
+      "id": "2027-01-02-notes-tools",
+      "date": "2027-01-02",
+      "title": "Make your notes yours, and hear them",
+      "points": [
+        "On a laptop or tablet, select words in your notes: bold, colours, lists, fonts, sizes. Undo with Ctrl+Z.",
+        "Select words in a lesson or a note and press Listen to hear them, or Slowly for a hard name.",
+        "Review notes: download as a PDF, print, or share on WhatsApp, email and more."
+      ]
+    },
+    {
       "id": "2027-01-01-notes-video",
       "date": "2027-01-01",
       "title": "New video: press N and share your notes",

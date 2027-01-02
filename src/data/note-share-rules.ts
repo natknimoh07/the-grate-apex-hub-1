@@ -7,7 +7,8 @@
 //   note        id = the lesson, `pad` = a copy of the note, ok = it counts (streak and XP)
 //   noteThanks  id = the note's message: "Thank you" from someone who got it
 //   noteAsk     id = the lesson, `pad` = its title and topic: "send me your notes on this"
-import { MAX_INK, MAX_TEXT, type Pad, type PadInfo, PAGE_WIDTH, parseInk, type Stroke } from '@/data/lesson-pads-rules';
+import { MAX_INK, MAX_TEXT, type Pad, type PadInfo, PAGE_WIDTH, parseInk, richOf, type Stroke } from '@/data/lesson-pads-rules';
+import { join, MAX_FORMAT, packFormat, readFormat, type SavedFormat, type Span, trimRich } from '@/data/note-format';
 
 export const NOTE_SENT_XP = 2;
 export const NOTE_THANKS_XP = 3;
@@ -15,7 +16,7 @@ export const NOTE_THANKS_XP = 3;
 export const NOTES_PAID_PER_DAY = 10;
 export const THANKS_PAID_PER_DAY = 10;
 
-export type SharedPad = { title: string; group: string; topic: string; text: string; ink: string };
+export type SharedPad = { title: string; group: string; topic: string; text: string; ink: string; /** The words' formatting, as JSON (older apps leave it out). */ fmt?: string };
 
 const MIN_WORDS = 5;
 const MIN_LINES_DRAWN = 5;
@@ -29,9 +30,24 @@ export function isRealNote(pad: Pick<Pad, 'text' | 'strokes'>): boolean {
   return words.size >= MIN_WORDS || pad.strokes.length >= MIN_LINES_DRAWN;
 }
 
-export const sharedPadOf = (pad: Pad): SharedPad => ({
-  title: pad.title.slice(0, 200), group: pad.group.slice(0, 120), topic: pad.topic.slice(0, 200), text: pad.text.trim().slice(0, MAX_TEXT), ink: pad.strokes.length ? JSON.stringify(pad.strokes) : '',
-});
+export function sharedPadOf(pad: Pad): SharedPad {
+  const words = trimRich(richOf(pad));
+  const fmt = packFormat(words);
+  return {
+    title: pad.title.slice(0, 200), group: pad.group.slice(0, 120), topic: pad.topic.slice(0, 200), text: words.text.slice(0, MAX_TEXT), ink: pad.strokes.length ? JSON.stringify(pad.strokes) : '',
+    ...(fmt ? { fmt: JSON.stringify(fmt) } : {}),
+  };
+}
+
+/** The formatting of a received note; only marks this app knows. */
+export function sharedSpans(pad: Pick<SharedPad, 'text' | 'fmt'>): Span[] {
+  if (!pad.fmt) return [];
+  try {
+    return readFormat(pad.text, JSON.parse(pad.fmt) as SavedFormat);
+  } catch {
+    return [];
+  }
+}
 
 /** The `pad` of a received message, held to the same sizes: it was written by someone else's app. */
 export function readSharedPad(value: unknown): SharedPad | null {
@@ -39,7 +55,7 @@ export function readSharedPad(value: unknown): SharedPad | null {
   const v = value as Record<string, unknown>;
   const words = (key: string, most: number) => (typeof v[key] === 'string' ? (v[key] as string).slice(0, most) : '');
   const ink = typeof v.ink === 'string' && v.ink.length <= MAX_INK ? v.ink : '';
-  return { title: words('title', 200), group: words('group', 120), topic: words('topic', 200), text: words('text', MAX_TEXT), ink };
+  return { title: words('title', 200), group: words('group', 120), topic: words('topic', 200), text: words('text', MAX_TEXT), ink, ...(typeof v.fmt === 'string' && v.fmt.length <= MAX_FORMAT ? { fmt: v.fmt } : {}) };
 }
 
 const LOWEST = 30_000;
@@ -82,12 +98,15 @@ export function withSent(sent: SentNotes, to: string, pad: Pick<Pad, 'lessonId' 
  * A friend's note put under my own for the same lesson. Nothing of mine is replaced. 'same': it is
  * there already; 'full': my note has no room for it.
  */
-export function addToMine(mine: Pick<Pad, 'text' | 'strokes'> | undefined, shared: SharedPad, from: string): { text: string; strokes: Stroke[] } | 'same' | 'full' {
-  const text = mine?.text.trim() ?? '';
+export function addToMine(mine: Pick<Pad, 'text' | 'spans' | 'strokes'> | undefined, shared: SharedPad, from: string): { text: string; spans: Span[]; strokes: Stroke[] } | 'same' | 'full' {
+  const words = trimRich(richOf(mine ?? { text: '' }));
+  const text = words.text;
   const strokes = mine?.strokes ?? [];
-  const theirs = shared.text.trim();
+  const friend = trimRich({ text: shared.text, spans: sharedSpans(shared) });
+  const theirs = friend.text;
   const drawn = sharedStrokes(shared);
-  const newText = theirs && !text.includes(theirs) ? `${text ? `${text}\n\n` : ''}From ${from}:\n${theirs}` : text;
+  const added = theirs && !text.includes(theirs) ? join(words, `${text ? '\n\n' : ''}From ${from}:\n`, friend) : words;
+  const newText = added.text;
   // Their drawing goes below mine. The shapes tell whether it is there already, wherever it was put.
   const shape = (s: Stroke) => JSON.stringify([s.c, s.p.length, s.p.map((n, i) => Math.round(n - s.p[i % 2]))]);
   const known = new Set(strokes.map(shape));
@@ -96,7 +115,7 @@ export function addToMine(mine: Pick<Pad, 'text' | 'strokes'> | undefined, share
   if (newText === text && !fresh.length) return 'same';
   const all = [...strokes, ...fresh];
   if (newText.length > MAX_TEXT || JSON.stringify(all).length > MAX_INK) return 'full';
-  return { text: newText, strokes: all };
+  return { ...added, strokes: all };
 }
 
 // ── In a chat ────────────────────────────────────────────────────────

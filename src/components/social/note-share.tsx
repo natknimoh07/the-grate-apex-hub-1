@@ -7,7 +7,7 @@ import { FriendPicker, PickRow, useFriends } from '@/components/social/friend-pi
 import { FriendStreakBadge } from '@/components/social/friend-streak-badge';
 import { Avatar } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Icon } from '@/components/ui/icon';
+import { Icon, type IconName } from '@/components/ui/icon';
 import { Interactive } from '@/components/ui/interactive';
 import { Sheet } from '@/components/ui/sheet';
 import { Text, TextInput } from '@/components/ui/text';
@@ -21,6 +21,7 @@ import { isRealNote, NOTE_SENT_XP, NOTE_THANKS_XP } from '@/data/note-share-rule
 import { STUMP_NOTE_MAX } from '@/data/stumps';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 import { friendlyError } from '@/lib/errors';
+import { canMakePages, downloadNotes, type NotesToSend, printNotes, shareNotesOutside } from '@/lib/note-pages';
 
 /** The chat a note is sent from: no one to choose. */
 export type NoteChat = { friendId?: string; groupId?: string; name: string };
@@ -42,7 +43,89 @@ function sentWords(result: NoteSendResult, chat?: NoteChat): string {
 export function ShareNoteSheet({ pad, chat, onClose, onSent }: { pad: Pad | null; chat?: NoteChat; onClose: () => void; onSent?: (words: string) => void }) {
   return (
     <Sheet visible={pad !== null} onClose={onClose} title="Share your notes" subtitle={pad?.title}>
-      {pad ? <ShareForm key={pad.lessonId} pad={pad} chat={chat} onClose={onClose} onSent={onSent} /> : null}
+      {pad ? <ShareWays key={pad.lessonId} pad={pad} chat={chat} onClose={onClose} onSent={onSent} /> : null}
+    </Sheet>
+  );
+}
+
+/** Inside the app, outside it, a PDF, or paper (owner, 2027-01-02). From a chat it goes straight to that chat. */
+function ShareWays({ pad, chat, onClose, onSent }: { pad: Pad; chat?: NoteChat; onClose: () => void; onSent?: (words: string) => void }) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
+  const [inside, setInside] = useState(Boolean(chat));
+  if (inside) return <ShareForm pad={pad} chat={chat} onClose={onClose} onSent={onSent} />;
+  return (
+    <View style={styles.list}>
+      <Interactive onPress={() => setInside(true)} accessibilityLabel="Send to a friend or group" style={({ hovered }) => [styles.pick, hovered && styles.pickHover]}>
+        <View style={styles.sign}><Icon name="social" size={18} color={colors.primaryText} /></View>
+        <View style={styles.words}>
+          <Text style={styles.name}>A friend or group</Text>
+          <Text style={styles.muted}>In the app. With a friend it counts for your streak.</Text>
+        </View>
+        <Icon name="chevronRight" size={16} color={colors.textTertiary} />
+      </Interactive>
+      <NotesOutside notes={{ pads: [pad], title: pad.title }} />
+    </View>
+  );
+}
+
+/** Share outside the app, download as a PDF, and print: for one note or a whole topic. */
+function NotesOutside({ notes }: { notes: NotesToSend }) {
+  const styles = useThemedStyles(createStyles);
+  const colors = useTheme();
+  const [busy, setBusy] = useState<string | null>(null);
+  const [said, setSaid] = useState<{ words: string; bad?: boolean } | null>(null);
+  async function run(name: string, work: () => Promise<string | null | void>) {
+    if (busy) return;
+    setBusy(name);
+    setSaid(null);
+    try {
+      const words = await work();
+      if (words) setSaid({ words });
+    } catch (problem) {
+      setSaid({ words: friendlyError(problem, 'Your notes could not be made into pages. Try again.'), bad: true });
+    } finally {
+      setBusy(null);
+    }
+  }
+  const way = (name: string, detail: string, icon: IconName, work: () => Promise<string | null | void>) => (
+    <Interactive onPress={() => void run(name, work)} disabled={busy !== null} accessibilityLabel={name} style={({ hovered }) => [styles.pick, hovered && styles.pickHover]}>
+      <View style={styles.sign}><Icon name={icon} size={18} color={colors.primaryText} /></View>
+      <View style={styles.words}>
+        <Text style={styles.name}>{name}</Text>
+        <Text style={styles.muted}>{busy === name ? 'Getting your pages ready…' : detail}</Text>
+      </View>
+    </Interactive>
+  );
+  return (
+    <>
+      {way('Outside the app', 'WhatsApp, Telegram, email and more', 'share', () => shareNotesOutside(notes))}
+      {canMakePages() ? way('Download as PDF', 'Keep it on your phone or laptop', 'download', () => downloadNotes(notes)) : null}
+      {canMakePages() ? way('Print', 'On paper, ready to revise', 'print', () => printNotes(notes)) : null}
+      {said ? <Text style={said.bad ? styles.error : styles.muted} accessibilityLiveRegion="polite">{said.words}</Text> : null}
+    </>
+  );
+}
+
+/** One press: the note as a PDF, under the note itself. */
+export function DownloadNote({ pad }: { pad: Pad }) {
+  const colors = useTheme();
+  const [state, setState] = useState<'' | 'busy' | 'done' | 'failed'>('');
+  if (!canMakePages()) return null;
+  const label = { '': 'Download', busy: 'Getting it ready…', done: 'Downloaded', failed: 'Try again' }[state];
+  const start = () => {
+    setState('busy');
+    downloadNotes({ pads: [pad], title: pad.title }).then(() => setState('done'), () => setState('failed'));
+  };
+  return <Button label={label} accessibilityLabel={`${label}: this note as a PDF`} variant="secondary" size="sm" disabled={state === 'busy'} icon={<Icon name={state === 'done' ? 'check' : 'download'} size={15} color={colors.text} />} onPress={start} />;
+}
+
+/** All my notes on a topic in one PDF. */
+export function TopicNotesSheet({ notes, onClose }: { notes: NotesToSend | null; onClose: () => void }) {
+  const styles = useThemedStyles(createStyles);
+  return (
+    <Sheet visible={notes !== null} onClose={onClose} title="All notes on this topic" subtitle={notes ? `${notes.title} · ${notes.pads.length} lessons` : undefined}>
+      {notes ? <View style={styles.list}><NotesOutside key={notes.title} notes={notes} /></View> : null}
     </Sheet>
   );
 }
@@ -222,6 +305,7 @@ function createStyles(colors: ThemeColors) {
     input: { minHeight: 46, borderWidth: 1, borderColor: colors.borderStrong, borderRadius: Radius.md, backgroundColor: colors.surfaceSunken, paddingHorizontal: 12, color: colors.text, fontSize: 16 },
     pick: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 54, paddingVertical: 8, paddingHorizontal: 12, borderRadius: Radius.md, borderWidth: 1, borderColor: colors.border },
     pickHover: { backgroundColor: colors.surfaceMuted },
+    sign: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primarySubtle },
     words: { flex: 1, minWidth: 0, gap: 2 },
     name: { fontSize: 14.5, fontWeight: '600', color: colors.text },
   });

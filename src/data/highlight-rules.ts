@@ -2,8 +2,8 @@
 // little of the text around them, not a position on the page, so it is found again at any screen size and on
 // every page that shows the same words (Read, the section reader, Learn by answering, LAMLA). Pure.
 
-/** `q` the words, `p` / `s` the text just before and after, `o` where they were. */
-export type TextHighlight = { q: string; p: string; s: string; o: number };
+/** `q` the words, `p` / `s` the text just before and after, `o` where they were, `c` the colour (HIGHLIGHTS in note-format.ts; none = the theme's own). */
+export type TextHighlight = { q: string; p: string; s: string; o: number; c?: number };
 export type LessonHighlights = { at: number; items: TextHighlight[] };
 export type AllHighlights = Record<string, LessonHighlights>;
 export type Span = { start: number; end: number };
@@ -51,18 +51,18 @@ export function trimSpan(text: string, span: Span): Span | null {
   return end > start ? { start, end } : null;
 }
 
-/** Highlights `span`; highlights it touches become one with it. */
-export function addHighlight(text: string, items: readonly TextHighlight[], span: Span): TextHighlight[] {
+/** Highlights `span`; highlights it runs into become one with it, and so do those of its colour right beside it. */
+export function addHighlight(text: string, items: readonly TextHighlight[], span: Span, c?: number): TextHighlight[] {
   let { start, end } = span;
   const kept: TextHighlight[] = [];
   for (const item of items) {
     const found = findHighlight(text, item);
-    if (found && found.start <= end && found.end >= start) {
+    if (found && (item.c === c ? found.start <= end && found.end >= start : found.start < end && found.end > start)) {
       start = Math.min(start, found.start);
       end = Math.max(end, found.end);
     } else kept.push(item);
   }
-  return [...kept, { q: text.slice(start, end), p: text.slice(Math.max(0, start - AROUND), start), s: text.slice(end, end + AROUND), o: start }];
+  return [...kept, { q: text.slice(start, end), p: text.slice(Math.max(0, start - AROUND), start), s: text.slice(end, end + AROUND), o: start, ...(c ? { c } : {}) }];
 }
 
 /** The highlight that holds all of `span` (a tapped letter, or a selection inside one). */
