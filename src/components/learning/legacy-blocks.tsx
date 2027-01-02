@@ -15,7 +15,7 @@ import { Interactive } from '@/components/ui/interactive';
 import { Text } from '@/components/ui/text';
 import { Fonts, Type, type ThemeColors } from '@/constants/theme';
 import { type Block, loadLegacyImage, parseRich, plainText, type Run } from '@/data/legacy-study';
-import { tableColumnWidths } from '@/data/table-layout';
+import { fitsBeside, tableColumnWidths } from '@/data/table-layout';
 import { useExperience } from '@/hooks/use-experience';
 import { useTheme, useThemedStyles } from '@/hooks/use-theme';
 
@@ -175,7 +175,8 @@ export function LessonTable({ head, rows }: { head: readonly string[]; rows: rea
           <View style={[styles.tr, styles.thRow]}>
             {head.map((h, j) => (
               <View key={j} style={[styles.cell, { width: widths[j] }, j === count - 1 && styles.cellLast]}>
-                <Rich x={h} style={styles.th} />
+                {/* Already bold: a bold word's own colour would be lost on the blue (data/emphasis.ts). */}
+                <Rich x={h.replace(/<\/?b>/g, '')} style={styles.th} />
               </View>
             ))}
           </View>
@@ -232,6 +233,15 @@ function RevealBlock({ title, blocks }: { title: string; blocks: readonly Block[
   );
 }
 
+/** Starts below the picture, with the whole width. */
+const underPicture = webStyle({ clear: 'both' });
+/** A table that is too big to sit beside a picture. Its heading goes under the picture with it. */
+function needsWidth(block?: Block): boolean {
+  if (block?.k !== 'table') return false;
+  const count = Math.max(block.head.length, ...block.rows.map((row) => row.c.length));
+  return !fitsBeside(Array.from({ length: count }, (_, k) => [block.head[k] ?? '', ...block.rows.map((row) => row.c[k] ?? '')].map((cell) => plainText(cell))));
+}
+
 function BlockList({ blocks, wraps }: { blocks: readonly { block: Block; beside: boolean }[]; wraps: boolean }) {
   const styles = useThemedStyles(createStyles);
   // Originate: lesson text is set in Source Serif, like a textbook (docs/design-system.md).
@@ -244,7 +254,7 @@ function BlockList({ blocks, wraps }: { blocks: readonly { block: Block; beside:
           case 'p':
             return <Rich key={i} x={b.x} style={serif ? [b.lede ? styles.lede : styles.p, serif] : b.lede ? styles.lede : styles.p} />;
           case 'h':
-            return <Rich key={i} x={`<b>${b.x.replace(/<\/?b>/g, '')}</b>`} style={b.l === 3 ? styles.h3 : styles.h4} />;
+            return <Rich key={i} x={`<b>${b.x.replace(/<\/?b>/g, '')}</b>`} style={[b.l === 3 ? styles.h3 : styles.h4, wraps && needsWidth(blocks[i + 1]?.block) && underPicture]} />;
           case 'ul':
             return (
               <View key={i} style={[styles.list, wraps && wrapPieces]}>
@@ -270,9 +280,8 @@ function BlockList({ blocks, wraps }: { blocks: readonly { block: Block; beside:
           case 'remember':
             return <View key={i} style={wraps ? wrapPieces : null}><Remember x={b.x} /></View>;
           case 'table':
-            // Three columns or more need the whole width: beside a picture their long words would be cut in two.
-            return wraps && b.head.length > 2
-              ? <View key={i} style={webStyle({ clear: 'both' })}><LessonTable head={b.head} rows={b.rows} /></View>
+            return wraps && needsWidth(b)
+              ? <View key={i} style={underPicture}><LessonTable head={b.head} rows={b.rows} /></View>
               : <LessonTable key={i} head={b.head} rows={b.rows} />;
           case 'term':
             return (
